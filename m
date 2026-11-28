@@ -2,42 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25FF606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 09:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83248606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 11:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaHFhKZd
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QnTNXeG5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F3C010E41A;
-	Sat, 28 Nov 2026 09:44:34 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D1D810E5E0
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 09:44:28 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B50FB41410;
- Sat, 28 Nov 2026 09:44:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44ECD1F00897;
- Sat, 28 Nov 2026 09:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795859067;
- bh=lr+v4ROKdlHbsY0t/6Pw8ZOBYX00SENHM0V9FRDf0xA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jaHFhKZd41pKVBz+AfdiuwDRkq7y+aVF/Um0dA8VYauul+T//Pt5K57Op24o7uYQq
- Uq/K8Uee+bYXpRz744KAx4EfKCV43lDm5A/0HFeN+c4IWerid54vuniv4w5oO8UpCX
- 8grGZQ32PcAu7WPhcklp4NdlcQOuCEVlltgqeyO/QBbmpbGhbIUuiPOT4iyZ2bPj+u
- 6F5Zw4i4wp9AhE1nSn7O2j04XuD/4VxnygMZXk1EuXVP3naZxJ/QZDD20ni6Gt1Jpc
- OIIyNmLyzcsCJ+wtgNGx3eU9uQwQyuFVBI6Ay2Po07R05e9dYhr1xTk0ohOYc6LbkH
- BkOEiGV0X66UQ==
-Message-ID: <sashiko-outbox-238596@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] accel/qaic: Free the DBC buffer on management transfer
- errors
-To: "Haoxiang Li" <haoxiang_li2024@163.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261128093322.1217738-1-haoxiang_li2024@163.com>
-References: <20261128093322.1217738-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id F086E10E065;
+	Sat, 28 Nov 2026 11:57:11 +0000 (UTC)
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com
+ [209.85.219.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A29B10E0E7
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 11:57:05 +0000 (UTC)
+Received: by mail-qv1-f45.google.com with SMTP id
+ 6a1803df08f44-921276742e3so80121846d6.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 03:57:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795867024; cv=none;
+ d=google.com; s=arc-20260327;
+ b=YjUXCNVJ4mY3iYOE7Rpi773CizklZJlByMXLMfvN6QvRrMOvsfyJ7T1W1Q1JMtG7CR
+ wLAtfAO3O12rmz+tm8z94h0j1l7elx/OIl/qxfuuH3PX7EmaRGX26U+2ny0EGeADOa9G
+ LI6NUTxAQLJRJUvyvGGhjrtD22HeD4WT+oq9m7ryFeHQqBv6NpImQBlcSJOLoHMchBky
+ aTudW69JuQzO+OQQCnS+AgwkEdYyNtdizGjX/qjlqPKUnwi5IYxZNSgqbAdJq9yK+Gg6
+ amhBS2QGs06+czorfPilv94Tf9ORrMIgwZ581JBcazI0WQngJNLUKdpKQpVMYqTIfLOq
+ T07g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
+ fh=w+96iirh8v9xzYoozEFbqVF9Qmca5uBDD3Eq1x1zpd4=;
+ b=OPB5OWnV3bNkxaFJtgGQgMouHhSg9fzbE7Zz26oXiu1jESjntDyaGWeoIpR8drGNNO
+ 5NnClGW3n22h6Py770D2g5geox8ncKre6kEr4ytWGC7To4T/R69pSScw6yl/IJM0aOck
+ tQBDSA0HZK93Z3U6IL9IwM/AqjnCQf0j0BN/Rzqeo+cohaef8Y3wtI0U6Lq0GTNbSvZD
+ W2eL+5azSzxOW4HspbWGbNTJWSTgyq0/yihxVL+IbSvdjZKNpHqsNGp52QDEwYOFhsYS
+ rxgDa75bLTvJfrWaVRG/Kf8fcn2sosBPYcXBL4Brlh+gednFO8pkGybl55R05BTdk5Od
+ BFRg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795867024;
+ x=1796471824; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
+ b=QnTNXeG5r5eDUhp6KbjwzvEFJ7brw76dPs0yvNZKNVOvpa+oJZMGE96zahPaNlOie9
+ lfEwN6EimYyMAvjufjHshVwF/eChJ3TR54ZXG3LmJVi5d4xmuBrSfuFat7CeoqNbyIZB
+ MKKhPlRzaKDBpNn2jG/ySl2kp4v9kqcUMAgQ0l7X8wIyBjNCxptKuhNdr/av6cgMv75n
+ pknZJZNq577gPfBWGzEb+CanccOY8Mx/eOaLVJAio326d9QG3RrNbBk2m8qHW84GjmyN
+ 5a14D6tlKCkqYiVrygJywCUAY8HRleeWnsTkgQ7LnuCXxrQYqowyPYFk89Qk1OL2gJVJ
+ yTDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795867024; x=1796471824;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
+ b=gVAQ2XvtqMr7WbVsu+HBSTXIXDOE5izNGrNIbc5TDmpZn3wmZHnhbqEMk8LkzzoGdj
+ zTIwYJU0Q7ykQ0QhTPM95AML7RhRaoKo+WCVY0qSQQZU7aMH4gq8DjoqivXD/2OXn3Bg
+ t8I2ONjNOQnBgTY0uCqRtI0fMLYX9nSHk9oOpBvHdXcsUWCR02NaqfxcdLPM9gmIdM8f
+ kaRnDbN7J3o9TUrqH+Ee1gs0OOmXAo61XAIddeyLB3qdiFCS8D6z7s6Y0+OxA2DGA1xg
+ SkoRwyI21sUBeczXt6WNo2McFrCS4JBn9e28Z6coGTgWw1ZMQVva6qhsrn6dZi+uLFJi
+ Ui3Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF7dYQLzobytJqjigYvmmTjk1CKitf/spncEqDKH00dvwAFdL6lFJe1lhNC4/czcr5TdYbOAUHKEtI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9Va7rz0BoAZ7OX1gTj3IeBApl88RTXa2yhLBer0ba0qrWI8Fq4
+ Jxo3qjx+h+qPQVG21goN01rosXH7cTwK6bRYxS+fMv9XygE5gb7Ok/HIpgzARg1IetQ2iuvkK1i
+ ROyucNitmhgrPo/AcsQTDpmP0UWTJ6dEvxUZKKicF6A==
+X-Gm-Gg: AZFdTZcBqkwE4YIbpBA/S2RCdirhGHHFe+hwwCacKHCAOBohQV5jpsOif2+dxwRAYDd
+ tgThb37hMuS8N9kzq7eI/Zz7z2y8OSHmN1ukRQTnES3BFFvdWot2gyC0I/ToPpnut+akjA1tDVe
+ NBxRh4c7RG8yLNCsVa85kfG4dXep/jxLzK9/+wBkUvP+xxBNrSIiGJbXAcp2RRnjg2Apn2OEdvD
+ nfT1MuKbVuursBG1g2wcHadHr1I9p8m3ZqGR+48clPglHhTXQusycsfp55k8Wf35bkNihTZ1213
+ OH3QQVqr+/0IHqCixGnqTwVOaYkPatKsf3uyoGOKvfPXBlkGesmCiUVU+d/FMPssD4PyXD3uMBG
+ 0dy37xX5jF/iWw4rtOjEIRZ+BGJJB76TKbavcBElb/xhMA6SsUEWDBMTccmedRjjns9YoqVSv72
+ MVktaO+QMQc8/PEdZlKGf6f9XtKIbvZra0w5o0RN9W
+X-Received: by 2002:a05:620a:44d4:b0:944:a46:5c1f with SMTP id
+ af79cd13be357-949ba9a3cddmr4674349185a.40.1795867024192; Sat, 28 Nov 2026
+ 03:57:04 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
+In-Reply-To: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sat, 28 Nov 2026 12:56:53 +0100
+X-Gm-Features: Aa3M54qNBEqtPjZ7TGseKLEMTlgJZCDptZfVFaaN0whu0pURN15ayQEVcC1qRrs
+Message-ID: <CAPsqS2TFHzgZm5mdpQbS+H2za6fmHGinTR6sgzgOSAVW9evgvQ@mail.gmail.com>
+Subject: Re: [PATCH v5 00/19] accel: ethosu: Cmd stream validation fixes
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 09:44:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,73 +103,126 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] accel/qaic: memory leak in encode_activate() [1]
---
+Hi Rob,
 
-commit 48133c97c10bb67d1f23799c52aaf49134fd456e
-Author: Haoxiang Li <haoxiang_li2024@163.com>
+On Fri, Nov 20, 2026 at 3:57=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
+ wrote:
+>
+> The series was getting a bit long, so I split out the cmd stream
+> validation fixes from the error path, close/unbind, lifetime, etc.
+> fixes. It's a mixture of AI reported issues, different solutions to
+> other posted issues and fixes[1] and my own fixes. It also adds U85 OFM
+> transpose, resize and IFM upscaling support.
+>
+> The series adds rejecting OFM transpose in cmd stream, but then a later
+> patch adds support for it. I did this so the rejection can be
+> backported, but maybe supporting OFM transpose is small enough that it
+> should just be backported too?
 
-accel/qaic: Free the DBC buffer on management transfer errors
+I think we should backport the whole series, TBH. Some of the patches
+you have marked with Fixes: depend on others that don't have it, and
+as far I can see these are all fixes. I have also run the series on
+the two previous stable releases of Mesa and haven't seen any
+regression.
 
-This commit frees the DBC buffer allocated during message encoding when
-a management transfer fails in qaic_manage_msg_xfer().
+I don't know of any other user of the driver, so I think it should be
+fine to backport, specially as these patches close security holes that
+could be abused.
 
-> diff --git a/drivers/accel/qaic/qaic_control.c b/drivers/accel/qaic/qaic_=
-control.c
-> index 2ccc55486aac0..f322887ec53e8 100644
-> --- a/drivers/accel/qaic/qaic_control.c
-> +++ b/drivers/accel/qaic/qaic_control.c
-> @@ -1250,6 +1250,8 @@ static int qaic_manage_msg_xfer(struct qaic_device =
-*qdev, struct qaic_user *usr,
-> =20
->  lock_failed:
->  	free_dma_xfers(qdev, resources);
-> +	if (ret)
-> +		free_dbc_buf(qdev, resources);
->  encode_failed:
->  	spin_lock(&wrappers->lock);
->  	list_for_each_entry_safe(wrapper, w, &wrappers->list, list)
+Regards,
 
-[Severity: High]
-This problem wasn't introduced by this patch, but can encode_activate()
-leak the DMA buffer in resources->buf [1] when a management message
-contains more than one QAIC_TRANS_ACTIVATE_FROM_USR transaction?
+Tomeu
 
-encode_message() loops over user_msg->count transactions and calls
-encode_activate() for each QAIC_TRANS_ACTIVATE_FROM_USR entry.  Each call
-allocates a coherent DMA buffer and overwrites resources->buf and
-resources->dma_addr without checking whether a buffer was already
-allocated for an earlier transaction in the same ioctl:
 
-drivers/accel/qaic/qaic_control.c:encode_activate() {
-	...
-	buf =3D dma_alloc_coherent(&qdev->pdev->dev, size, &dma_addr, GFP_KERNEL);
-	if (!buf)
-		return -ENOMEM;
-	...
-	resources->buf =3D buf;
-	resources->dma_addr =3D dma_addr;
-	...
-}
-
-Any earlier allocation in the same message is lost and cannot be freed by
-free_dbc_buf(), allowing userspace to exhaust coherent DMA memory.
-
-[1] https://sashiko.dev/#/bug/linux-ad70f5f2-e579-4654-84f6-691a5c89ecc1
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128093322.1217=
-738-1-haoxiang_li2024@163.com?part=3D1
+> Rob
+>
+> [1] https://lore.kernel.org/all/20260717061145.1478139-1-zhaoguohan@kylin=
+os.cn
+>
+> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> ---
+> Changes in v5:
+> - Drop all but cmd stream validation patches
+> - IFM upscaling also supported on U65
+> - Fix U85 shared DMA stride mode and mixed contiguous/strided U65 DMA.
+>   Ignore stale bounds for inactive weight and scale streams.
+> - Correct resize bounds for signed offsets and programmed input sizes.
+> - New patch to reject U85 IFM broadcasting on U65
+> - Fixes for handling multiple weight streams and U85 fast weights mode
+> - Handle accumulator size mismatch with IFM2 size and ensure ACC_FORMAT
+>   is set.
+> - Drop "accel: ethosu: Account for kernel dilation in IFM size" which
+>   wasn't correct.
+> - Link to v4: https://patch.msgid.link/20261029-ethosu-fixes-v4-0-4aa25e2=
+2578e@kernel.org
+>
+> Changes in v4:
+> - More patches added for existing issues raised by Sashiko in v3 and
+>   local runs
+> - Combined the 2 patches for unknown cmds and unhandled parameters into
+>   one patch
+> - Link to v3: https://patch.msgid.link/20260908-ethosu-fixes-v3-0-490fe21=
+5286f@kernel.org
+>
+> Changes in v3:
+> - Address Sashiko comments
+> - Another runtime-PM fix for driver remove()
+> - Add a fix for NHCWB16 bounds calculation
+> - Link to v2: https://patch.msgid.link/20260904-ethosu-fixes-v2-0-3767738=
+756a4@kernel.org
+>
+> Changes in v2:
+> - Dropped first 5 patches which are already applied
+> - Patches 11-17 and 19 are new patches with more cmd stream validation
+> - Add fix to diable clocks on PM setup failure
+> - Rework the runtime-PM to suspend after initialization and before
+>   drm_dev_register(). This simplifies the error clean-up in probe.
+> - Handle quiescing jobs before scheduler teardown
+> - Rework the cmd stream register initialization tracking to use a bitmap
+>   of registers instead of relying on initial state values.
+> - Handle U85 DMA 2D/3D modes correctly
+> - Link to v1: https://patch.msgid.link/20260827-ethosu-fixes-v1-0-346f9ea=
+8791c@kernel.org
+>
+> ---
+> Rob Herring (Arm) (19):
+>       accel: ethosu: Prevent command stream export
+>       accel: ethosu: Move DMA mode to src/dst struct
+>       accel: ethosu: Track command stream register setup
+>       accel: ethosu: Factor buffer bounds checks
+>       accel: ethosu: Fix NHCWB16 bounds calculation
+>       accel: ethosu: Validate secondary streams
+>       accel: ethosu: Reject unsupported commands and params
+>       accel: ethosu: Validate all feature map tiles
+>       accel: ethosu: Account for feature map element size
+>       accel: ethosu: Validate convolution parameter
+>       accel: ethosu: Validate accumulator input
+>       accel: ethosu: Restrict dynamic IFM2 weights
+>       accel: ethosu: Split U65 and U85 DMA length validation
+>       accel: ethosu: Validate OFM transpose
+>       accel: ethosu: Validate resize operations
+>       accel: ethosu: Ensure cmd stream is multiple of 4 bytes
+>       accel: ethosu: Require active weight streams setup
+>       accel: ethosu: Support IFM upscaling
+>       accel: ethosu: Reject IFM broadcast on U65
+>
+>  drivers/accel/ethosu/ethosu_device.h |   32 ++
+>  drivers/accel/ethosu/ethosu_gem.c    | 1009 ++++++++++++++++++++++++++++=
++++---
+>  2 files changed, 961 insertions(+), 80 deletions(-)
+> ---
+> base-commit: b4d01c788bfa50dc65ffb5fbc9db4135004c0e01
+> change-id: 20260827-ethosu-fixes-ee58386e9000
+>
+> Best regards,
+> --
+> Rob Herring (Arm) <robh@kernel.org>
+>
