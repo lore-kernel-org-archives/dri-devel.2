@@ -2,86 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345DE606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEEC606A323
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tl5+AtjT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrVkKvHM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8354D10E7DD;
-	Sat, 28 Nov 2026 17:16:43 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10F7610E7DD
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:16:37 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-490d59c3f0aso4141029f8f.1
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 09:16:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795886195; x=1796490995; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=jNYMppZjg59SlB0crJWhtTM6xqZHIPZ/g2F/6Oot1Wc=;
- b=tl5+AtjTuCPTK91SZvtLipVF/dL6tDW/pbUBB3T+JV7LaRVR/PHFvqlg3dFvUi0XbA
- 8Dfk89HPfeodcPTLBrbFS06LqDZs9JQLefrPNx9SkiF16F2V4kIzSlHxJqs2JlRnOIWY
- jYfPFCLMYzRTtL/YBZ4b5KuT7ppPF+329yNK8Mj06Fziwpy7WG2b6j8TH2CDbgT94XjQ
- Vldqz7Q/HcAnE17LJmSVU1Lu8TciuoyEeZg71abk8kwgDuOZk2etC5aZthb0r6vto/KF
- WUTUcS8QMrxIWMuZSDuUzaE/eK+D2B+gt/JCG7RvqxBKUv+JpYH3ttrvKIrb+FnNe+t7
- GYqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795886195; x=1796490995;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jNYMppZjg59SlB0crJWhtTM6xqZHIPZ/g2F/6Oot1Wc=;
- b=BoHu4CeGvZy2BS8tO09FU3WFd8UChTUKYyQU+Cfwgc8+rU9IauW63jQjmuQ0hgCl3J
- CJmJska0z4T++F+gDNge6lG2MZw4w9/jeYqNh0wJ8F6y/SBQriJE/zumZQNQTui0TnpP
- O/bZs8bEThyPEDC2qMVsy+BpATyDRREZQ8WLvMDGB2RmFoeK1ctKceE6pQF16sI0aheS
- Nwdsjs+HSyrPq/2ik7RjfrzvBuKPrxHpbau9yeXcd8ev2Y5hJITCg8/rSOF7TttNr9zw
- VDzwTNqvdg6CHdughaq0GIszAM2HuM4ytY1uyncnIjX2k/6TR0vqV6UXLyRs/2Dy+MHx
- GhNg==
-X-Gm-Message-State: APuU4Z/2qjMB5+GqWtqSiG9cO9tQx5s4H7k3N3uCe0XaQGgGN/pLDDSD
- vEspq2/gikpiL2EjOYuZTed54fTdrcZbDNtqV6b01e2m6KiVUPNM/svZ
-X-Gm-Gg: AZFdTZfXGEZm5VNNUX8ZP0MJrZ4unjRTfBeLAN2qD1qnx1L2SyUcxSkFPzWPgo0Wlcs
- rNZwKQCn4R7T1jwbDj3Ngl5oMmLWuaCOziNiPUJtwiBRMyuTZ8AkF5+4VoZFYrHpwcHHVcTPoB9
- 6ELQjZ+1DuiK8F4VI5aDro7MpB1IeHvnIYzVKTb/rsWj+9Ow+vt78SqeXRzbpnNuMSNE6HlKLly
- Ze2lElAKCqXGg4TdF88BgDrUkyOXC94mzh3vWzqPWSWmDWfgoSPaSZ4vcpwio0KrIdurta4d6eS
- qQxuzoGCPVsM1i2ts7b4eKlTkppPym801evLS1ntv0WxZ//AKWzSJ6hF83q6gPxep99YnLAxoLX
- zxcS0SL1Fkw93YjaAR0/p2/34RO4+jD+PnJVJNE35dJMAI3RwLb/YN2svEAARjWpzO6m4eFzl3k
- GmXy2DiYKJ+OjA7VlMFY4C7dRKjktk4sfZQLdEYTH7LwKZqZJBMEitvhr7g3a9KlrxZMlFk01eR
- UuBfEOiMYqljmYiRQ7h1I3RhLJt4Pdoy6glZY9MqpFZxf0wmGXxINuxaBLxc1X/FiBCGLEqPkfF
- 7sad8JNvmp81RAP7uA3cxaBY8vFpAC39L+SbVA==
-X-Received: by 2002:a05:6000:40ca:b0:4a3:976e:27a2 with SMTP id
- ffacd0b85a97d-4abb5146238mr55058904f8f.34.1795886195360; 
- Sat, 28 Nov 2026 09:16:35 -0800 (PST)
-Received: from [10.56.169.198] ([95.179.249.152])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6baa3c4dsm45654229f8f.46.2026.11.28.09.16.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 09:16:34 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Sat, 28 Nov 2026 18:15:25 +0100
-Subject: [PATCH 7/7] drm/vkms: add KUnit coverage for the 3D LUT and
- multiplier colorops
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-colorop-v1-7-dd79919f822b@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E36810E0DB;
+	Sat, 28 Nov 2026 17:26:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC6EE10E0DB
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:25:58 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4298A44173;
+ Sat, 28 Nov 2026 17:25:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AA21F00897;
+ Sat, 28 Nov 2026 17:25:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795886758;
+ bh=+z3pBEcAGVqqpCx5LZiUakGTf+bLW95MWD1bTdsthcQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=lrVkKvHMyQPxrqVx9C6J9CkCO0zeJ7yFU9qyWosFjFPSGLDGG12q5wjAxK4SAc2AD
+ Yn0j2M8tthyJRt5n5a9D/o2PzKrGXN5Og9xiQ6ijtDeb22GQjWck+xFwbp/lUfFHWe
+ nI5Eh9gBbSVxT7ZXyOHFv1Ec4Km0FuVibJx8yPePmqbN3exjYllB6G9gJiM2AbEi1y
+ UQhk/UAt34iIc5MMev8gmGxoZ0Mc9zwi5dfmVq2dngMep7XKtDgaO/k3/SFmzLorWH
+ V4Lrdbr9Dz2N49Rm6a3Evwwa5Y5WYc8i/YKoLZyALLkPVcnW2TvgY2jMm6Y9ID1YpU
+ C6DMDkn2DLoTA==
+Message-ID: <sashiko-outbox-238876@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/7] drm/vkms: add a programmable 1D LUT colorop
+To: "Oarora Etimis" <oaroraetimis@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261128-colorop-v1-4-dd79919f822b@gmail.com>
 References: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
-In-Reply-To: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Alex Hung <alex.hung@amd.com>, 
- Robert Mader <robert.mader@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, Simon Ser <contact@emersion.fr>, 
- Daniel Stone <daniels@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+ <20261128-colorop-v1-4-dd79919f822b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 17:25:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,148 +48,136 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-The 3D LUT test uses a 2x2x2 identity LUT with inputs that reach all six
-tetrahedra, and checks that values outside [0, 1] saturate. The
-multiplier test covers gains of 1.0, 0.5, 2.0 and -0.5.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/vkms: raw 64-bit divisions in
+  apply_lut32_to_channel_value() break 32-bit builds
+- [Medium] drm/vkms: NULL dereference on init failure in
+  vkms_initialize_color_pipeline()
+--
 
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
----
- drivers/gpu/drm/vkms/tests/vkms_color_test.c | 105 +++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
+commit 780023413d21504e42acdc03ff98ae1aafe4ed37
+Author: Oarora Etimis <oaroraetimis@gmail.com>
 
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-index 0d68de6462d9..15f71a977ed9 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-@@ -205,6 +205,108 @@ static void vkms_color_test_lut32_single_entry(struct kunit *test)
- 						     0xffff, LUT_RED));
- }
- 
-+/*
-+ * A 2x2x2 identity LUT: every corner maps the axis index to the same
-+ * value, so any input has to come back unchanged. The entries are ordered
-+ * with red as the fastest moving index, as the uapi documents.
-+ */
-+static const struct drm_color_lut32 test_lut3d_identity[] = {
-+	{ 0x00000000, 0x00000000, 0x00000000, 0 },
-+	{ 0xffffffff, 0x00000000, 0x00000000, 0 },
-+	{ 0x00000000, 0xffffffff, 0x00000000, 0 },
-+	{ 0xffffffff, 0xffffffff, 0x00000000, 0 },
-+	{ 0x00000000, 0x00000000, 0xffffffff, 0 },
-+	{ 0xffffffff, 0x00000000, 0xffffffff, 0 },
-+	{ 0x00000000, 0xffffffff, 0xffffffff, 0 },
-+	{ 0xffffffff, 0xffffffff, 0xffffffff, 0 },
-+};
-+
-+static void vkms_color_test_lut3d_identity(struct kunit *test)
-+{
-+	static const struct {
-+		u16 r, g, b;
-+	} cases[] = {
-+		{ 0x0000, 0x0000, 0x0000 },
-+		{ 0xffff, 0xffff, 0xffff },
-+		{ 0x8000, 0x8000, 0x8000 },
-+		{ 0xffff, 0x0000, 0x0000 },
-+		{ 0x0000, 0xffff, 0x0000 },
-+		{ 0x0000, 0x0000, 0xffff },
-+		{ 0x8000, 0x4000, 0x1000 },
-+		/* One input per tetrahedron the lists above do not reach. */
-+		{ 0x9000, 0x1000, 0x5000 },
-+		{ 0x5000, 0x1000, 0x9000 },
-+		{ 0x1000, 0x9000, 0x5000 },
-+		{ 0x1000, 0x5000, 0x9000 },
-+	};
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(cases); i++) {
-+		struct pixel_argb_s32 pixel = {
-+			.r = cases[i].r,
-+			.g = cases[i].g,
-+			.b = cases[i].b,
-+			.a = 0xffff,
-+		};
-+
-+		apply_3dlut_to_pixel(&pixel, test_lut3d_identity, 2);
-+
-+		KUNIT_EXPECT_EQ(test, cases[i].r, pixel.r);
-+		KUNIT_EXPECT_EQ(test, cases[i].g, pixel.g);
-+		KUNIT_EXPECT_EQ(test, cases[i].b, pixel.b);
-+		KUNIT_EXPECT_EQ(test, 0xffff, pixel.a);
-+	}
-+}
-+
-+/* A value outside [0, 1] saturates at the LUT input instead of wrapping. */
-+static void vkms_color_test_lut3d_clamp(struct kunit *test)
-+{
-+	struct pixel_argb_s32 pixel = {
-+		.r = -1,
-+		.g = 0x10000,
-+		.b = 0xffff,
-+		.a = 0xffff,
-+	};
-+
-+	apply_3dlut_to_pixel(&pixel, test_lut3d_identity, 2);
-+
-+	KUNIT_EXPECT_EQ(test, 0x0000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0xffff, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0xffff, pixel.b);
-+}
-+
-+static void vkms_color_test_multiplier(struct kunit *test)
-+{
-+	struct pixel_argb_s32 pixel;
-+
-+	/* 1.0 leaves the pixel unchanged. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 32);
-+	KUNIT_EXPECT_EQ(test, 0x8000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.b);
-+
-+	/* 0.5 halves every channel. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 31);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x1000, pixel.b);
-+
-+	/* 2.0 doubles every channel. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x4000, .g = 0x2000, .b = 0x1000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 33);
-+	KUNIT_EXPECT_EQ(test, 0x8000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.b);
-+
-+	/* A negative gain flips the sign; the composer clamps it at the end. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, (1ULL << 63) | (1ULL << 31));
-+	KUNIT_EXPECT_EQ(test, -0x4000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, -0x2000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, -0x1000, pixel.b);
-+}
-+
- static void vkms_color_srgb_inv_srgb(struct kunit *test)
- {
- 	u16 srgb, final;
-@@ -474,6 +576,9 @@ static struct kunit_case vkms_color_test_cases[] = {
- 	KUNIT_CASE(vkms_color_test_lut32_three_points),
- 	KUNIT_CASE(vkms_color_test_lut32_single_entry),
- 	KUNIT_CASE(vkms_color_test_lut32_descending),
-+	KUNIT_CASE(vkms_color_test_lut3d_identity),
-+	KUNIT_CASE(vkms_color_test_lut3d_clamp),
-+	KUNIT_CASE(vkms_color_test_multiplier),
- 	KUNIT_CASE(vkms_color_srgb_inv_srgb),
- 	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
- 	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
+drm/vkms: add a programmable 1D LUT colorop
 
--- 
-2.56.1
+This commit adds a 256-entry 1D LUT colorop with linear interpolation to
+the VKMS plane color pipeline, implements its lookup in the composer, and
+adds KUnit tests for the interpolation.
 
+> diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/v=
+kms_colorop.c
+> index 01b1ed2a59911..584305b0abfdd 100644
+> --- a/drivers/gpu/drm/vkms/vkms_colorop.c
+> +++ b/drivers/gpu/drm/vkms/vkms_colorop.c
+> @@ -119,6 +119,25 @@ static int vkms_initialize_color_pipeline(struct drm=
+_plane *plane, struct drm_pr
+> =20
+>  	drm_colorop_set_next_property(ops[i - 1], ops[i]);
+> =20
+> +	i++;
+> +
+> +	/* 6th op: 1D LUT */
+> +	ops[i] =3D kzalloc_obj(*ops[i]);
+> +	if (!ops[i]) {
+> +		drm_err(dev, "KMS: Failed to allocate colorop\n");
+> +		ret =3D -ENOMEM;
+> +		goto cleanup;
+> +	}
+> +
+> +	ret =3D drm_plane_colorop_curve_1d_lut_init(dev, ops[i], plane, &vkms_c=
+olorop_funcs,
+> +						  VKMS_LUT1D_SIZE,
+> +						  DRM_COLOROP_LUT1D_INTERPOLATION_LINEAR,
+> +						  DRM_COLOROP_FLAG_ALLOW_BYPASS);
+> +	if (ret)
+> +		goto cleanup;
+
+[Severity: Medium]
+Can this error jump dereference a NULL pointer in drm_colorop_cleanup()?
+
+If drm_plane_colorop_curve_1d_lut_init() -> drm_plane_colorop_init() fails
+in drm_mode_object_add(), it returns before setting ops[i]->dev or linking
+ops[i]->head:
+
+drivers/gpu/drm/drm_colorop.c:drm_plane_colorop_init() {
+	...
+	ret =3D drm_mode_object_add(dev, &colorop->base, DRM_MODE_OBJECT_COLOROP);
+	if (ret)
+		return ret;
+
+	colorop->base.properties =3D &colorop->properties;
+	colorop->dev =3D dev;
+	...
+	list_add_tail(&colorop->head, &config->colorop_list);
+	...
+}
+
+The cleanup loop in vkms_initialize_color_pipeline() iterates up to j <=3D i
+and calls drm_colorop_cleanup(ops[i]), which runs list_del(&colorop->head)
+on zeroed list pointers and dereferences colorop->dev.
+
+> diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/=
+vkms_composer.c
+> index 2cd909bc8adcf..e00d1d0b2f2d9 100644
+> --- a/drivers/gpu/drm/vkms/vkms_composer.c
+> +++ b/drivers/gpu/drm/vkms/vkms_composer.c
+[ ... ]
+> @@ -198,6 +201,61 @@ VISIBLE_IF_KUNIT u16 apply_lut_to_channel_value(cons=
+t struct vkms_color_lut *lut
+[ ... ]
+> +VISIBLE_IF_KUNIT u16 apply_lut32_to_channel_value(const struct drm_color=
+_lut32 *lut,
+> +						  u32 lut_size, u16 channel_value,
+> +						  enum lut_channel channel)
+> +{
+> +	u64 position;
+> +	u32 index, fraction;
+> +	s64 delta, result;
+> +	u16 floor_value, ceil_value;
+> +
+> +	if (!lut_size)
+> +		return channel_value;
+> +
+> +	if (lut_size =3D=3D 1)
+> +		return lut32_channel_value(&lut[0], channel);
+> +
+> +	position =3D (u64)channel_value * (lut_size - 1);
+> +	index =3D position / U16_MAX;
+> +
+> +	if (index >=3D lut_size - 1)
+> +		return lut32_channel_value(&lut[lut_size - 1], channel);
+> +
+> +	fraction =3D position - (u64)index * U16_MAX;
+> +
+> +	floor_value =3D lut32_channel_value(&lut[index], channel);
+> +	ceil_value =3D lut32_channel_value(&lut[index + 1], channel);
+> +
+> +	delta =3D (s64)ceil_value - (s64)floor_value;
+> +	result =3D (s64)floor_value +
+> +		 DIV_ROUND_CLOSEST(delta * fraction, (s64)U16_MAX);
+
+[Severity: High]
+Do the 64-bit divisions in apply_lut32_to_channel_value() break 32-bit
+builds?
+
+position is u64 and delta is s64, so dividing position by U16_MAX with /
+and dividing delta * fraction by (s64)U16_MAX with DIV_ROUND_CLOSEST() emit
+__udivdi3 and __divdi3 libcalls on 32-bit architectures, failing at link or
+modpost time when CONFIG_DRM_VKMS is enabled.  Using helpers from
+linux/math64.h such as div_u64_rem() and DIV_S64_ROUND_CLOSEST() avoids raw
+64-bit divisions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-colorop-v1=
+-0-dd79919f822b@gmail.com?part=3D4
