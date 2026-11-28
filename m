@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933DF606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 12:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC72D606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 12:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bK26jynr
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c7txoyHE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E03E10E06B;
-	Sat, 28 Nov 2026 12:32:28 +0000 (UTC)
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com
- [209.85.160.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 217BC10E06B
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 12:32:23 +0000 (UTC)
-Received: by mail-qt1-f179.google.com with SMTP id
- d75a77b69052e-55d2d380f6aso96197261cf.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 04:32:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795869142; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 44DEE10E5C1;
+	Sat, 28 Nov 2026 12:39:40 +0000 (UTC)
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com
+ [209.85.160.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0040C10E69D
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 12:39:33 +0000 (UTC)
+Received: by mail-qt1-f181.google.com with SMTP id
+ d75a77b69052e-55d30c054dfso89154951cf.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 04:39:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795869573; cv=none;
  d=google.com; s=arc-20260327;
- b=XKvJwv+okH/69VkPOy7I4swbDP3W16e1l3zjhBUQ/PN8kregkuRxxURYk+kEB5bxuS
- sGQM3CxfdvU5+6SdZlfRC5ovc65hS5xL8H5CPH3hszBa51BHoD6yAE7H9mBb/5vIx2LG
- Z/DQoMhXYjsq8A5fFoNWftjh4ksyYBPdx0pYgQKDF7atVsFaBhN/oYqwRTMmO7pNwD4u
- vshOzAmiwLp5y4g+snMgaRGm/340iEZSQEZofdz1R+qm83M+KJtYasbHMOQGjlQzt/GO
- foNm0zBjw6NXExa/AJ5X9iJWj51GY6QoifuFvV9hTKnMKo+4R/tqqaRs8TCQZ1sD1K5M
- T5sQ==
+ b=CxWjWgOEEqC1sNV0pP02FPwjFboJuJHQZF9fp/h1JlbeQYzD3ARxaloDCjM5QAwMEy
+ 5oLvHh8oUTficUxITk4RlasdKgAsipRUaJJU15jsI9bh0hZx+sEfhqVnxqUdLZpGg/KK
+ cxniNEMtqrnactFe1eVRyw4hu70h9NMUIlL63H2ZlecQZ/tuG7n275md2wxl3YLkuujX
+ H+G6YdExK7mLXIIHiHD4WZWapQfFj4IXaGp0Ga61cLVgAaz1vMl2G7dsXAY1RX+RZgKJ
+ SZDFjSIQnucy139eQr5IXQxdOA5oM7HsIFJWu6ODBW2707DnkHjyiFQySKucAGElZzIz
+ 8X+g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
- fh=0t3ctho2ff64Uh/5Kd1yJrdwaX9Gr/G36pesZ+yjIwc=;
- b=ND5TSGzuY+5LcM7q09qF215GtWE4eIcCRPZ10qAeKyRdQhfNVn51iLjwzH7lcGtPWj
- 12ndA4/2dyj5MBF60/Z4QbyuFzgptUfeHV4CwhJdbKbTjQlKXnYJI5s5BGbezdgHlNFd
- sJF2yCeAdGT5Mh30qnY6Ba2lEYhUya3zL2gKs1lnijN901l2N2CtAXan4tWrc1SIkfba
- 3BcKK799m+a3URp63AXulnoY6ZS5GFUTGrEbXAVEpDqiDGhxZ2pfXk73hvjvlLrbWH+k
- bSMKZ5w8nQUPBGntWgAfXd8SkMZcCsrd30/cX6J7AjPnF+8E6wflzHjzBNqZxCd3hIFk
- nnvA==; darn=lists.freedesktop.org
+ bh=LP5lwouaH4Bu3n5GkilT+zZHlYTgic3W8tCjtt3bVRk=;
+ fh=wHWE2AJgQk2YNIYaA0NjdiLcxlSwVL9uANlI86bG9Dc=;
+ b=OeSzjB0inwx6BE+5E/49xaDCeG+lweEgU/Xp3VV5vBX2anTfbgwFbOjALBRT3mwuiW
+ w+ZvWRq2hrnpPhVr4MQLCzPOmhfql6w0MOifY+dYCVmUQbTHoR16uio3lsIUnEAQgwGK
+ 1QcPUz5PtPrwqDfMTASp+JnEwEYA0d/+BQdsfq0VuiYnS1+rg90t5oR3/O/kfzn04pQT
+ kPxDeprjx8wy+feu+TsO3/Rnb9sIpQq6tUbohVvcL2JXppV2L777yZU1rtESb7WBOlOz
+ +AFNTv6RgjGONqlvAlk4WFE6zaOKL3Vnkj2iBmvK1lk6sI8hrqQC2MTe4A4H4gGjE5O+
+ 5+3g==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795869142;
- x=1796473942; darn=lists.freedesktop.org; 
+ d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795869573;
+ x=1796474373; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
- b=bK26jynrUXY6ynJ9sXBEA72Ed4+LZaP3oBubrYe7K4tH8Qr8fvtoU+9xYuaNfH3gln
- xrUySgcRrMYYwnmyZPFsCTo3+CPI0+LpRuP4h7YICxqRA84FU9O79D/KJZoVhYSbdHKA
- J2pytfd+r3YAScnjhWdRbck8gkMOqnYxs4veQtlQvZ9hvXb1eLetzpjpxynv52g56+bG
- uT9evl4KF8NRy6UkzlmygBAYkH7sPhRMVNXctpsdiyKz/560CGxt/vC8Wxrm7m2t8DA4
- 71Mx7/C7btZ8E1l9y7+rmGUsXSt/Y2W94zY9OPTivojNhD7Q0fpiVwzdHEU88NwFzkim
- IBng==
+ bh=LP5lwouaH4Bu3n5GkilT+zZHlYTgic3W8tCjtt3bVRk=;
+ b=c7txoyHEJaMn+vPgvIaJMbIXBjQWIlQsvZ2egvwplahtLXijxFuP7E7GHsGyomswFH
+ jDX+xiJ6sJFKeNIeJA5zOB3D4Y3ROx7cX3v+nHX6zkBZprrTxeQEGSemW6Jpz3RUGhaF
+ yE2YhYgmFQaeb9p5YbPxHeRyMqtP+crCgPotGuewT8aSnVXCBtn1CInt1qhzJpVrotj7
+ PnBwAKfSaHwMnhGBuebHgQwoIMfEqOTqwBkUSWCqNxCssSi0ZzkfZlXtnrbMUggyy7He
+ kIalKMEsxEdTf/Gcu6Wtp/M3sK0xl6h6jalQo6b20AxOgf3jz09buCulTwdmJd/bFRDG
+ vzFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795869142; x=1796473942;
+ d=1e100.net; s=20260707; t=1795869573; x=1796474373;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
- b=a0xchYzvFvw+3zja06Tyz5W/uz1YXTiYW32MRCuzDVgLf8FznbjUBUEiOtQEjNOzIA
- suJb3BqD/aseyxlAr3YXbFzPSwbulLPLw1x77Qay8VdQdb8FDBJBf6+5L+vt3EjD79UK
- mEY2rXnbNsBQ5ICNcDAIjx/Z/QuxLmV5v/6aX9sxMv7W10V69qZm8K83ZWiZvi9TGdXv
- 1Cwd/pq/XeR6qeB6Qt0muDpCV0wWatGOJh4PTcZbJUrU9BnqDqt80Q5T/uytIP/lgjO/
- /QsIbEW3OuVX3bEY4RSWj1AOI0nlGyt6/YKucA3pMf9kGJNuayfkqHoJkxNQQPqwEWCz
- 3VYw==
+ bh=LP5lwouaH4Bu3n5GkilT+zZHlYTgic3W8tCjtt3bVRk=;
+ b=q5KnhnpNfYBrBLyfwsFZq2Zbf6/0m/txxb0ZWeVIjAy/U90DQhN7UBWBs0ZD6wFTjJ
+ b3odC3YyZ0I34HHG+IGEgMNTMQ4tsMfJ1w7GkP2dFiPTlwwlORtkHKXsuUs8nE6DJMRw
+ xNRYOmFqBQtGjVDUE+o6aoOB2t0auc1NwiJ1w55Xk57Et6uDKyY6NW4TluBVDRaUdeEW
+ LW8PNUx+Qck95OIm+j7ims6HwayedXNemKcSNMkWhnsZT45pFzthuQzFlimXfUExDx5r
+ DQFakpv/cGsuUP8WbsCoA6UqWv8SgNg6PFpNGhKuOiQNaRt7cup7m5A7VCFbkHaarcj8
+ aS+w==
 X-Forwarded-Encrypted: i=1;
- AL+hErE/pXNtt38bTPzc5oNsZw7tgY/tCavJQTDKDCUclGadh5hFiLw1VB2a61n4ru6MIgiX56BiJquRqHM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8837qPJ9MKoF5tB2l0qg6nn7YgrKaY5cCjbc9848VZQ20e4csX
- 8v7THQauXxnjZ5K6UyuLw+Tqc/4luRRQR6JBDTMjYn6w3Dh77TdJ7FMOZcJnOvdLIBxlh+vGGVM
- wB1PPRY1ZHMgRW2zgAnZTExha3WRfiOuH9E/1qh2vQw==
-X-Gm-Gg: AZFdTZcynrZFM5WYWj4m2GS5toufdpkmhsw6hDa93bxirlSjNP2SDTWpKQAj623ftap
- j7w+73Wb1p7ABzi16ttb3GCzv4+HxAh0VH1KD98dUTINMDF001ShD9PYefmSJt3VrhaLIv3Wt5B
- UU1s2Mph1fUf7hvPJn3Lz1IQIfcu/A7Hw/q+tEmK5lK5DsRdF7J08Bwp922DdqU+tSUy4DN38d/
- 0XlyUXdl+4Z3wtnsmouXzFkVhQAHf5lk2P+TokZlmGqAzkUL6Zz3r2+gIrQg3iibj8q4z6pGAk5
- S2B2HzUPBjx6cypHU+PlZsbxrdY2ctPlKMHsayWLWyagy9PmI/5G/oH3j+udS6+szw/1/NxDHaa
- fCDxezzOxXnj2Os85aCNB/vyRCoTEnwToXaiwwuNmD0SUH/UhsxEZ7y97/D1jYMY0jhsvY0d+tO
- UcSP5nCcFZJRGMqBLvU50nK0fl4sROF5kSbceI1L7z3i4=
-X-Received: by 2002:a05:620a:6491:b0:93e:5dcb:eb9b with SMTP id
- af79cd13be357-949ba9b3b89mr4296589085a.42.1795869142029; Sat, 28 Nov 2026
- 04:32:22 -0800 (PST)
+ AL+hErEd3Gtrm5hiqFN8zG2wufNovZ1WlbXqPh9tGhLDcaSWRQs4EyetzW5arEcmx7YYEGfGqkzKU8Tlkm8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9tZT8ofPKn0yrLjUYARWVpre8KRGpqzp8EzerGwZblR0GHnHYj
+ NBU34L9+gXrWGyY2x0OFhG/dQDNTjtDZheRjQOmYQFe1oms4V/LRoW5n3LHFTZ9BEEZ8cxpRnpe
+ FXzFUeeqEezMkT83kKX6d35vDiJ3qEjeu3f0uYqPyWA==
+X-Gm-Gg: AZFdTZcbZ25JsudUTHruKRnW47i8Kz4WR3vQWQ3nPmZBtXUvCDWMNJWYnZN6HlJz5rs
+ Sea1IWRNxPOffRp096+6qTpluxft9es5NBOv5WpbSinxQIL/Hc4Zzg6n59Z3Dnso12so1m3ptUP
+ DOk7cmoS/yh6jINE13OJomjThvOXeWphx+NEzuL6X0xcjQgYRamTj0joK/93nqDw9sXSAZOtLQz
+ ffCrkY7xK5ursNs5hmguVZ9b8Moi5GVioykgBp/ragpdbWignhblL3q4l6b0iNNmgnrpUqWr827
+ M8sU4JCEJnDDBCKE0tiwFPY/uSMP+FUZiYE3yK8DBUTmFj9Mpq4+JGqrvpC4KKYZdiEvmSgonHP
+ nlbGznKn2TmDbS01QotjQDtyXzUee2wMC7ouTA5vLn8to18kcc1yq2XuRt/NCJK6+8v9sZ0bCNJ
+ HYrWaZiNzpxOdLlaiSo2k=
+X-Received: by 2002:a05:620a:4004:b0:93c:9c0b:3898 with SMTP id
+ af79cd13be357-949baa1565fmr4667037185a.59.1795869572920; Sat, 28 Nov 2026
+ 04:39:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
- <20261120-ethosu-fixes-v5-15-52d459acdb84@kernel.org>
-In-Reply-To: <20261120-ethosu-fixes-v5-15-52d459acdb84@kernel.org>
+ <20261120-ethosu-fixes-v5-18-52d459acdb84@kernel.org>
+In-Reply-To: <20261120-ethosu-fixes-v5-18-52d459acdb84@kernel.org>
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sat, 28 Nov 2026 13:32:10 +0100
-X-Gm-Features: Aa3M54oz6YEBVz4CgXKG8v0WOF26xVlZhTDNrqvmm_YzBRVyfpbh5y5XpFnLiRg
-Message-ID: <CAPsqS2TKu+m+0tzJmA-z_3oLsVMJeGZzy_=-fNLzW3YJrGe_xg@mail.gmail.com>
-Subject: Re: [PATCH v5 15/19] accel: ethosu: Validate resize operations
+Date: Sat, 28 Nov 2026 13:39:20 +0100
+X-Gm-Features: Aa3M54rdDX9otZl0YmDbbG5JXwSVr_ufI9n-5pDORB0v7vvtL9kARUZf-Qg0jf0
+Message-ID: <CAPsqS2TLe3eO23BewwJzkUr25X220oC-qTfBH4FeEzET=P2WWw@mail.gmail.com>
+Subject: Re: [PATCH v5 18/19] accel: ethosu: Support IFM upscaling
 To: "Rob Herring (Arm)" <robh@kernel.org>
 Cc: Oded Gabbay <ogabbay@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
  Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
@@ -117,93 +117,133 @@ Hi Rob,
 On Fri, Nov 20, 2026 at 3:58=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
  wrote:
 >
-> Resize input coordinates are controlled by the scale, offset, and step
-> registers. Require those values to be explicitly programmed and validate
-> their scale and step relationships before calculating feature-map bounds.
+> Track the IFM upscaling mode while validating command streams and
+> adjust feature-map bounds for its 2x resampling modes.
 >
-> KERNEL_WIDTH_M1 and KERNEL_HEIGHT_M1 specify the input dimensions for
-> resize, not a convolution footprint to add to each sampling coordinate.
-> Compute the final sampling position using the signed resize offset,
-> check it against the input dimensions, and include the upper sample
-> only for interpolation modes that use it.
+> Resize operations require no IFM upscaling, so reject a non-default
+> mode there. Ethos-U only defines upscaled IFM reads with unit kernel
+> strides and non-chained storage. Reject incompatible state when the
+> operation actually reads IFM, including elementwise operations, rather
+> than checking when registers are programmed.
 >
-> Pass zero-based maximum coordinates to feature-map validation, as for
-> other operations. Keep the block-step relationship based on the stored
-> M1 block dimensions, as required by the hardware.
+> Also enforce the pooling-mode restrictions: max/min cannot insert zeros,
+> and reduce_sum and argmax do not support IFM upscaling. The coordinate
+> reduction used for bounds checking must not be applied to these
+> undefined hardware configurations.
 >
 > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 > ---
 > v5:
->  - Use signed resize offsets and the programmed input dimensions.
->  - Account for interpolation mode when including an upper sample.
->  - Avoid adding input dimensions to the sampling footprint or converting
->    the maximum coordinate to an element count.
->  - Do not validate an accumulator input for resize as the accumulator is
->    never used for resize.
+>  - Reject various invalid modes
+>  - IFM upscaling is not U85 specific, but supported on U65 too
 >
-> v3:
->  - Fix width and height calculations to account for kernel size reported
->    by sashiko
->
-> v2:
->  - new patch
+> v4:
+>  - New patch
 > ---
->  drivers/accel/ethosu/ethosu_device.h |   8 ++
->  drivers/accel/ethosu/ethosu_gem.c    | 161 +++++++++++++++++++++++++++++=
-+++++-
->  2 files changed, 168 insertions(+), 1 deletion(-)
+>  drivers/accel/ethosu/ethosu_device.h |  7 ++++++
+>  drivers/accel/ethosu/ethosu_gem.c    | 46 ++++++++++++++++++++++++++++++=
+++++++
+>  2 files changed, 53 insertions(+)
 >
 > diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/=
 ethosu_device.h
-> index 368daac25acc..6aa7f035f32c 100644
+> index f8066a9cf610..40b7f28ae61d 100644
 > --- a/drivers/accel/ethosu/ethosu_device.h
 > +++ b/drivers/accel/ethosu/ethosu_device.h
-...
+> @@ -93,6 +93,12 @@ struct gen_pool;
+>
+>  #define NPU_CMD_CTRL_CMD1              BIT(14)
+>
+> +enum ethosu_ifm_upscale_mode {
+> +       NPU_IFM_UPSCALE_NONE,
+> +       NPU_IFM_UPSCALE_NEAREST,
+> +       NPU_IFM_UPSCALE_ZEROS,
+> +};
 > +
-> +static int calc_sizes_resize(struct drm_device *ddev,
-> +                            struct ethosu_validated_cmdstream_info *info=
+>  enum ethosu_cmds {
+>         NPU_OP_STOP =3D 0x0,
+>         NPU_OP_CONV =3D 0x2,
+> @@ -109,6 +115,7 @@ enum ethosu_cmds {
+>         NPU_SET_IFM_PAD_BOTTOM =3D 0x103,
+>         NPU_SET_IFM_DEPTH_M1 =3D 0x104,
+>         NPU_SET_IFM_PRECISION =3D 0x105,
+> +       NPU_SET_IFM_UPSCALE =3D 0x107,
+>         NPU_SET_IFM_BROADCAST =3D 0x108,
+>         NPU_SET_IFM_WIDTH0_M1 =3D 0x10a,
+>         NPU_SET_IFM_HEIGHT0_M1 =3D 0x10b,
+> diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/eth=
+osu_gem.c
+> index d2884d9922ae..b4544298742f 100644
+> --- a/drivers/accel/ethosu/ethosu_gem.c
+> +++ b/drivers/accel/ethosu/ethosu_gem.c
+> @@ -167,6 +167,7 @@ struct cmd_state {
+>         u8 acc_input_precision;
+>         bool fast_weights;
+>         u8 parallel_mode;
+> +       u8 ifm_upscale;
+>         struct dma_state dma;
+>         struct buffer scale[2];
+>         struct buffer weight[4];
+> @@ -402,6 +403,11 @@ static int feat_matrix_validate(struct ethosu_device=
+ *edev,
+>                     !cmd_state_reg_is_set(st, NPU_SET_IFM_PRECISION) ||
+>                     !cmd_state_reg_is_set(st, NPU_SET_IFM_DEPTH_M1))
+>                         return -EINVAL;
+> +               if (st->ifm_upscale &&
+> +                   (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_STRIDE) ||
+> +                    feat_matrix_chained(edev, fm) ||
+> +                    (st->ifm.stride_kernel & (BIT(0) | BIT(1) | BIT(6) |=
+ BIT(9)))))
+> +                       return -EINVAL;
+>                 if (feat_matrix_chained(edev, fm))
+>                         return 0;
+>                 if (!cmd_state_reg_is_set(st, NPU_SET_IFM_WIDTH0_M1) ||
+> @@ -745,6 +751,11 @@ static int calc_sizes_resize(struct drm_device *ddev=
 ,
-> +                            struct cmd_state *st, u16 mode)
-> +{
-> +       struct ethosu_device *edev =3D to_ethosu_device(ddev);
-> +       u32 ifm_width, ifm_height;
-> +       u64 len;
-> +       int ret;
-> +
-> +       if (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_WIDTH_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_HEIGHT_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_SCALE_N_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_SCALE_N_M1) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_OFFSET) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_OFFSET) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X) ||
-> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y))
+>         u64 len;
+>         int ret;
+>
+> +       if (st->ifm_upscale !=3D NPU_IFM_UPSCALE_NONE ||
+> +           feat_matrix_chained(edev, &st->ofm) ||
+> +           FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st->ofm.precision))
 > +               return -EINVAL;
 > +
-> +       ret =3D resize_axis_size(st, 0, st->ofm.width, st->ofm_blk_width,
-> +                              st->ifm.width, mode, &ifm_width);
-> +       if (ret)
-> +               return ret;
-> +       ret =3D resize_axis_size(st, 1, st->ofm.height[2], st->ofm_blk_he=
-ight,
-> +                              st->ifm.height[2], mode, &ifm_height);
-> +       if (ret)
-> +               return ret;
+>         if (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
+>             !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
+>             !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_WIDTH_M1) ||
+> @@ -811,6 +822,19 @@ static int weight_streams(struct ethosu_device *edev=
+, struct cmd_state *st,
+>         return 0;
+>  }
+>
+> +static u32 ifm_upscale_coord(u32 coord, u8 mode)
+> +{
+> +       switch (mode) {
+> +       case NPU_IFM_UPSCALE_NONE:
+> +               return coord;
+> +       case NPU_IFM_UPSCALE_NEAREST:
+> +       case NPU_IFM_UPSCALE_ZEROS:
+> +               return coord / 2;
+> +       }
 > +
-> +       ret =3D feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IF=
-M,
-> +                              ifm_width, ifm_height, st->ifm.depth, fals=
-e, &len);
+> +       return 0;
+> +}
+> +
+>  static int buffer_size(struct ethosu_validated_cmdstream_info *info,
+>                        struct cmd_state *st, struct buffer *buf, s8 regio=
+n,
+>                        u16 region_cmd, u16 base_cmd, u16 length_cmd, bool=
+ inactive)
+> @@ -871,6 +895,8 @@ static int calc_sizes(struct drm_device *ddev,
+>
+>                 if (ifm_height < 0 || ifm_width < 0)
+>                         return -EINVAL;
+> +             height =3D ifm_upscale_coord(height, st->ifm_upscale);
+> +             width =3D ifm_upscale_coord(width, st->ifm_upscale);
 
-If I'm not mistaken, st->ifm.depth contains IFM_DEPTH_M1, but the
-pseudocode in the U85 TRM at 3.10.11 shows the hardware using the
-depth in OFM_DEPTH_M1 instead. Can you please check?
-
-The same problem seems to happen for depthwise (3.10.3) and for
-pooling other than
-reduce_sum (3.10.10).
+The elementwise pseudocode in the U85 TRM (3.10.6) asserts that
+NPU_SET_IFM_UPSCALE.mode is none, so I don't think upscaling is defined
+for elementwise. Should this be rejected instead of halving the bounds?
 
 Regards,
 
