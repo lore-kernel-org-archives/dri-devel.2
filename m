@@ -2,73 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E036A606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 18:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09DA606A32C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 18:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhqAttKW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZCO4/vU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4412B10EA54;
-	Sat, 28 Nov 2026 18:20:13 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0326A10E4DF
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 18:20:05 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-48e47347279so5536883f8f.1
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 10:20:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 51D5810EA5F;
+	Sat, 28 Nov 2026 18:20:21 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7ED0310E4DF
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 18:20:11 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4a7b8abe209so7102046f8f.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 10:20:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795890003; x=1796494803; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1795890010; x=1796494810; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Sxmf31wuvdFLAP2JCKDxt/MTRVSqatXjBBVxj2QWWU0=;
- b=hhqAttKW2poM8dJn0qsHANWC/OtUFUA+OuUV8rxoEj05uHqaT95mKAaGEbQI7fSj0/
- XbPl3PLcpOcOMH1ABVY28nvetwFKtvMjdI14ua3gN53moM7Z8isB0cCwFddTy/hE9R1Q
- yVlM9QU2m9+KsNKxkX7K/yrXpL808tTc8XOqDlky9jWsBRRJUpThkoObGExGaALGYZl6
- NYR8AmxlO03WlISRYYcG1mztShJ9xar/R5BsWDSoag2BIVDunm1nWuvMze2v2N+lgTRC
- 7y2UR53mXXVgCGVSrTo2gueU6+dH7uNoy6wxDhvEarov5dojy5eiySXsvBIb/dSQInFQ
- 6y9g==
+ bh=x6sWMLFSiwe8IzSsAJeMU8+i5M78gSjDCJNNe9rSNYw=;
+ b=vZCO4/vU4VV0FDHyfMxXXZnAzSDpsfWGS03WnqVjzradNfYQMsFClvIxi6j/pcwhVo
+ fpySCjlJ0KaITEzqcsFbqmWYY+6VkiJcYG82ywohuSnWcToX2DK8xBiDoassnG+31ofx
+ z1ZPoMtPQJ0hQC1fJhL+vR/2ZinOHvuMR1ZEJs7ECU6mromVW6u3dI3b16VFnasXDb6I
+ tRX8Fpgjfe7BiIfji7UacfinEHJ1hvG91akU462EyBHNaCAASp72XxNGQE2/TOW8fvpg
+ mTjDyR4436MedHdFGaPSaK6e/El/T2dYGDpaQSBzepnyjODbvMRlF+6vflqpGIqi9GvF
+ DbWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795890003; x=1796494803;
+ d=1e100.net; s=20260707; t=1795890010; x=1796494810;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Sxmf31wuvdFLAP2JCKDxt/MTRVSqatXjBBVxj2QWWU0=;
- b=dqLIO94hbOK2BHJfa8Wwtme21xKYae9+pLLC6LujmXBHnNXwg605uuykQZb/fjkMUi
- XqipenpoCjtoI59AvZmRnubrp7J98SM2YAghQioeN1WmGDAiJgCrnv4FNFBmJWSxOOjD
- WwQM34HhmA0fX6ixebhmW62cDP/da8czASD4MJjeqgkt5Jl7XxxFcHcraBDij0s3XPqk
- h6JZQUekJlJJcgeyacy2stsu5bBvqeXO5xgU3z0tUHQ3+GQssepFeAGckZa7fRe3qsf0
- w7mDbCIBgNvyf9jeSWHsb2sppZU6HJLUaWi95pAUqzPh9/8rTaLP8dBGrCJElK3sETs/
- 1ntQ==
-X-Gm-Message-State: APuU4Z+gsTT2Q6KWjg6Xp3zOENGanPi4B74GU98hme8EdaUY5y1foejW
- KTjoDmA+QGFjw/SbgYq1ELl0ttWPkR3edmhhxJcjeJqcFZtNlsmb8kuP
-X-Gm-Gg: AZFdTZd37WmkuvYr9Bsy6n2/4xtqnYMRzCXTF6a2i4KB0b54oJtrwdk04oImuE+hezw
- CpRiC7YW0tFSn8tE0J5W4GfiAnAvYLXx0Wjtow/x5FiW7Fkpw+6IsnpApCLmSloWy3ZiP2pywT8
- Yxi6K1rOfzHLRTn37+lXzAVJGPPQG+/nPfWkABISx7Hz3MnZ+wIR/RxHWdR021XH0oG/UF9PZQ3
- 6WXqWdYde7FbI/T/y/w4HOE3WOm7XqRvPg9koYeP3tO2NMgF7qNMrcJbpPUtsmFPQBEBcN4775j
- vwh5w9C6wyJqrsLZ4guGnX5W8ueHZRWXTrojXyMdIE+ziHLw0mjXt9VOq0gRB9L85OkuLFvBLTI
- taL0X+DlJZQ7a85mrAViXfrAUkaKqfxFUUzk5tj8Rj+BxuR8ifb5POOf2oQbyMUSSW37VGJPj0u
- StfPrGjyXfgUI/bYRPAzFllaaAIpbkItd8gFmA6jqYgbZR6ov20jCNftOfbIf6CeyltESb4QhFs
- eAoKH3IjGeCJLyIgbDOd0Zhfrmso8tXUzlPntr71UddDfctZwuMTqq3s4xE/DHxOKwg/CEUhdv4
- SG4oTjD12XUUfzGqMLPkgbiaTXX+gqFkFRKAgA==
-X-Received: by 2002:a05:600c:a08b:b0:4bb:6651:9eda with SMTP id
- 5b1f17b1804b1-4bb88922ca4mr535707765e9.14.1795890003309; 
- Sat, 28 Nov 2026 10:20:03 -0800 (PST)
+ bh=x6sWMLFSiwe8IzSsAJeMU8+i5M78gSjDCJNNe9rSNYw=;
+ b=gCZ0QAGpjPloD6d3KHsC/DSpoiZXtryehN6OVqcI2zSaEB2BR8A8XV+cAhHhTYcviE
+ MVDkU2fQKeu0twv5DvqVcLpHiNeClDIik9Vmvvky3NKF8cNaOYUuG68/IjZmHhcEojpW
+ A0LdHjxBFSPLId5Tc8yuw5qJWYMvSSZmNt0jaLBWmtL+6za8HNKoXSp6XtNeiGkj34GS
+ rAqIm0sUrRQr00Y+ffgKdmbJeBM/lx8HG39OX4ODeZ4D12aVoJl2FtxS1XKUjXIBDrgM
+ nvywHlAquvRIqhbFZOFqTsUd+LGl/3iMF419M+W7u3xHM74mRSup6giohtcX2GAZaCf2
+ SHVQ==
+X-Gm-Message-State: APuU4Z/QU2eNK+SaFV+x+G3wQnHcU3ugV8K0yA5wCKMky6cn7suz4HSq
+ AB2C/XhQzREhO/LLzU37bWU2Nf3wpe42HuYl6fBv5i7JmWqA+fHkCvFa
+X-Gm-Gg: AZFdTZf7dylTa/Zo0KuY+NMrqCQf2xhyf/Ja/qUQ1J/vvypbzzsk+viBfLSuwW7qRXN
+ kY5uE8PPuxBmwuzPzQM06zif5nx0wd+yTvuV1MuANFyNHOpItjDQeOa/7jssRZrsecyuvBCfryj
+ pSuPUSrviGSXHhWBh3UggiaM5jFgXtvEC1y4nSd0nsby2W+bhnu155uwnNFsQDDymHhi46T/8HU
+ q1IITsBfyG4pQ3qLEKTGbTdraH8rVThmEY4ktIPPG7RnZYYmF0bfzyxrwW8qVbRWEaUyx+18WUS
+ wx6yqI7djoiWe19xlrtewLJ3Ln8Ti82Dq6X+0D2UH6euTgSCPCkYXF6l8oVt6WjvYo1kUB72MQC
+ O18ORf0WQ/nZoLaWQpuvD/lvtkcfnTneBsg1vIORKRXcWvjz7Lzu1rxCcmDRe/iqNbmjPE8Co2p
+ 5epgat9Jpwl6MvdAmsQHFNa9lIWw+Ii1V7IF+LGB3El+NGJ6OV5jtVPXgrlerRkNeZnlc7LIl6D
+ OK7+zFNXEH2W6RWVkVE57l7t72d8lMZF1ojM3nk+Y5caE0VV2YW+e4r52NSradM/QBrKz0wJVeu
+ VTmLVcyHR6PY1yWssTOw7agUAOpET/8GJrgiEg==
+X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id
+ 5b1f17b1804b1-4bba5f20897mr214480945e9.26.1795890009809; 
+ Sat, 28 Nov 2026 10:20:09 -0800 (PST)
 Received: from [10.56.169.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.19.58
+ 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.20.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 10:20:02 -0800 (PST)
+ Sat, 28 Nov 2026 10:20:09 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Sat, 28 Nov 2026 19:19:39 +0100
-Subject: [PATCH v2 1/7] drm/vkms: add the colorops of a plane that is being
- enabled
+Date: Sat, 28 Nov 2026 19:19:40 +0100
+Subject: [PATCH v2 2/7] drm/vkms: free the colorop whose initialization failed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-colorop-v2-1-6e76c66cf1eb@gmail.com>
+Message-Id: <20261128-colorop-v2-2-6e76c66cf1eb@gmail.com>
 References: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
 In-Reply-To: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -101,48 +100,46 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_atomic_add_affected_planes() walks the plane mask of the old CRTC
-state, so a plane that is being enabled is not in that mask and its
-colorops are left out of the commit. Its first frame then sees the
-pipeline as bypassed, and a YUV plane is composed without the YUV-to-RGB
-conversion.
+The error path of vkms_initialize_color_pipeline() walks ops[0..i-1],
+but ops[i] is already allocated when its drm_plane_colorop_*_init()
+call fails, so it leaks.
 
-Add them explicitly in vkms_crtc_atomic_check().
+Walk ops[0..i] instead, and call drm_colorop_cleanup() only on the
+entries that were linked, since init can fail before that.
 
-Fixes: 589179b18224 ("drm/vkms: Add atomic check and matrix handling for fixed matrix colorop")
+Fixes: c1e578bd08da ("drm/vkms: Add enumerated 1D curve colorop")
 
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/gpu/drm/vkms/vkms_colorop.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index 019d7bc90cdc..7d18178d5320 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -129,6 +129,22 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
- 	if (ret < 0)
- 		return ret;
+diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/vkms_colorop.c
+index 9424b1994239..4e6a82193f2e 100644
+--- a/drivers/gpu/drm/vkms/vkms_colorop.c
++++ b/drivers/gpu/drm/vkms/vkms_colorop.c
+@@ -126,11 +126,17 @@ static int vkms_initialize_color_pipeline(struct drm_plane *plane, struct drm_pr
+ 	return 0;
  
-+	/*
-+	 * drm_atomic_add_affected_planes() only walks the plane mask of the
-+	 * old CRTC state. A plane that is being enabled is not in that mask,
-+	 * so its colorops would be missing from this commit.
-+	 */
-+	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
-+		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
-+
-+		if (!plane_state || !plane_state->color_pipeline)
+ cleanup:
+-	for (j = 0; j < i; j++) {
+-		if (ops[j]) {
++	for (j = 0; j <= i && j < ARRAY_SIZE(ops); j++) {
++		if (!ops[j])
 +			continue;
 +
-+		ret = drm_atomic_add_affected_colorops(crtc_state->state, plane);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
- 		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
- 		WARN_ON(!plane_state);
++		/*
++		 * drm_plane_colorop_init() can fail before the colorop is
++		 * linked and has a device; there is nothing to undo then.
++		 */
++		if (ops[j]->dev)
+ 			drm_colorop_cleanup(ops[j]);
+-			kfree(ops[j]);
+-		}
++		kfree(ops[j]);
+ 	}
+ 
+ 	return ret;
 
 -- 
 2.56.1
