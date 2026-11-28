@@ -2,82 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A50606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 22:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A2C606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 22:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDQ5/p1y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3qCF5VS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C71F510E1B7;
-	Sat, 28 Nov 2026 22:21:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CEF5710E037;
+	Sat, 28 Nov 2026 22:29:20 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A22E10E1B7
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:21:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01C2B10E037
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:29:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8813860D26;
- Sat, 28 Nov 2026 22:21:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id EF4BE6092B;
+ Sat, 28 Nov 2026 22:29:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795904465;
- b=FnPUYcv+/Qe8IXdXfrupZHlxVfnp86fSikpaLySWFq334C869zftHtPnEEH1wLMeIb0d
- jMZez0olJFQzP4U+9SC0eUqk2DeoQ5cR/q/STThUpEMkVzYdJqZ9b7gxPITbukJfJRLs7
- i3ZHfttqx7XWCxCGCyRWQlYYncwgCNUk7BrwUiyY3rwo5wIf/uG9S2emFNCHevH0z1w89
- DkbiPM1VfgcsSSLyee3UTn2SbvMXzn1bT3WxMELtr+cW935seU/2Ai7ipemhlHxWKSBgF
- qPTZ4g3Vch+jslnuTk1+QdoN2p+BbFFJrAtP34+XyK8so64X46S92EW7DQ2aUOL11NA==
+ t=1795904953;
+ b=XYQ1ej023eIR6r0NRI1khvCALCtVBBOX08noBmxfm+q8bYwcfTieYpQl36VBMfAZ4wMw
+ 5MqhecG1bzP33fst0ysjOXTzyYA8TB80QTExu7TYY0QijanyOvCXjBDU69eUWB7VHReDk
+ X49bMC66zwLV8skPXSOkEDSHodkKuQdn7DvY1+3wwby/e64EMDMupeFh/h0gGz570bDAc
+ EY97Ko70llmKbohcZ6BrWMVPzDoq9zzyj8tZ33IbKTat7IAFOsMJfoWE0mnxixBu3jqAM
+ eqWUsXEQX/WDPROHUA3vS/oKvLiN7k6fCu/IOdXnLlkglR1pchO73Vui+tUXCepZSDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795904465;
+ c=relaxed/relaxed; t=1795904953;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=N4qF0WAwbiS8zDFh+kAZ1e7b/GoFEzNOpgTNLBxwxqM=;
- b=webF9N7zYlCDrT+LQ3b+ARKhj/rpDvkUGa+d6d4teIMmmFnBmCmAA+5cAkb3j//DVb87
- uTQryTPzOrgUJk/iS4hc36/ekk2G9X0SUymZFhLpEV86GAz2F0UlV2WfBTbMquAhNMkQA
- bIjwfpRssWFgs5sa2dxKH8JqpsktM/ZmrEL+anafl31LDVeWXC2M1ORxP2IQFwYzU6Hg7
- rknhtJkB6h8ngwENbbEGoM0Ewr3eLpXND86hB/UuIeuDFa7Uw4vGvoIGcteeff3olpBtO
- dh2dEoT4BPmmON1tiv5HXKUFCs7beW5/qHsgsxdjv9X59adOj9DsfBY0qlSrmSOKFcg==
+ bh=gwexMKh0JyjGn/ON30c2hpY+ix/x6UXxWBrf0FaG5M4=;
+ b=Tq+QY5yWwtIVWtzzZO4whfJduw678UMZ3zFfhPAnIidnE3fm7aJBnQbiRuOy1kVu0WmL
+ XgU9xuiLf7AX62dB1MDIVgI4dKEhVN1EnqpGouyvP+5Ob7Ff39zhOds8yyNax0PxE4B5/
+ D1t3x9lO/KV7bYP/qtul3BbRnVAxAKbxenFwb5SXbau8QenaAD5vb7iY/BoXVNxEkQcE9
+ rq0QIZenBPCrr0ZXuF0Ao0URDE3i0h/iWa+qDtXESa4GJZDfIN0kaxEDrn9cx30aaOCrL
+ dpG0rDp3GLZQg4AsCQtE8OyAl1F+4Qej/nJrCg4KkLFHTFid5QjVekY6VEknXE+OXAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C0DCC1F000C1;
- Sat, 28 Nov 2026 22:21:04 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2AA041F00893;
+ Sat, 28 Nov 2026 22:29:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795904465;
- bh=N4qF0WAwbiS8zDFh+kAZ1e7b/GoFEzNOpgTNLBxwxqM=;
+ s=k20260515; t=1795904953;
+ bh=gwexMKh0JyjGn/ON30c2hpY+ix/x6UXxWBrf0FaG5M4=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=BDQ5/p1yIw9w+lftknqNJPUh/NtDFjtOkVWttaSiZpUjDxroTUxIKx7O98wG79x3O
- v/fXoRNheIIsEjisB+HLIh337gM7txFIx3o20HA9g5ds70Uc2kJG8uGL8f61q1IAHV
- /Pw8LIqwOdO5E95hyrKCLmOOMwleuV3jTiRAMfmWVL/H6u4yXXSMOYUtgwOUCW3jlO
- 0TbedJDaQ3c9/M00KA/O4EXsrk+vAYSR+Wyj41BI88wkgackdR7Nab9AJVSSoghnDf
- N6mMcLoB1dFb8zWXpT29cvC8EzgEbipEPZVvLk2N/edaRSMbTxSAmAgy5QI+DjTJL8
- jnMTrvcCYMF0A==
+ b=n3qCF5VSKG7NXs2SGBK+lM1bnU6rNsPbpWqGzBurX1PuMtHiPS2rVReo5qB5ia/aQ
+ dvu7JcoEzQUrQlg4voCsUvqrjSQpvF7h8K9KtisAoMJWKXJkAfjWO2NtN7adVnuSVm
+ 2p3fmeU4vP9XklNNhILuj7WMHWzKXojypAMah8+1micvhSyJzxfifx6SZtNPcN5VTu
+ wMt5/m1GvqJJ97c7AUKc4OnCueBhw1zhpc7+xO3cXEiOeT4bunc21flXKli4g6fB01
+ yhZr5ukztVH646k4zvFNf0l5t6KGK8cPtHtYQXfrH2Ukuwf+AA+Cfdsa//S9M+Im27
+ hTTCOreJzOR5A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3D4984E282;
- Sat, 28 Nov 2026 22:21:04 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 7EFF14E283;
+ Sat, 28 Nov 2026 22:29:12 +0000 (UTC)
 From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:21:04 +0000
-Subject: [PATCH] accel/habanalabs: check for NULL block_device before
- dereferencing
+Date: Sat, 28 Nov 2026 22:29:12 +0000
+Subject: [PATCH] drm/scdc-helper: check state for NULL before taking
+ state->scdc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-hldio-null-bdev-v1-1-ee65516c9f1f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAM9TC2sC/yXMTQqDMBBA4avIrDuQCeJPr1K6SMyoIyGWpJGCe
- HdTXX6L93ZIHIUTPKsdIm+SZA0F9KhgmE2YGMUVg1a6IdId2hpn72TFkL1H63jDtjfKWGrrURG
- U8BN5lN81fb1vp2wXHr7/ExzHCRoypWx2AAAA
-X-Change-ID: 20261128-b4-hldio-null-bdev-79a0ab174f01
-To: Konstantin Sinyuk <ksinyuk@kernel.org>, 
- Koby Elbaz <elbaz.koby@gmail.com>, Oded Gabbay <ogabbay@kernel.org>
+Message-Id: <20261128-b4-drm-scdc-null-check-v1-1-a8324021331f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALdVC2sC/yXMQQ6CMBBA0auQWTtJW4kgVzEu7HSUQaikI4SEc
+ HeKLt/i/xWUk7BCU6yQeBaVT8ywpwKofcQXo4RscMZdrHU1+hJDGlApEMap75FapjfWxlauNHz
+ 21wA5HhM/ZfmNb/e/dfId0/e4wbbtyq9UTHoAAAA=
+X-Change-ID: 20261128-b4-drm-scdc-null-check-8017240e3b9d
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  TAKANO Mitsuhiro <takano32@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904463; l=2315;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904951; l=1856;
  i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
- bh=IiD7+NHKYLFqU+911O4K7zquFYR81ciRO1thDk2evXo=;
- b=+ODoMgSLxR/lEJihjAF8K2pQdJv1NkLcuYJ4aPjxGYrOKobZEbcKX512mDn5fRJsd4j8aMbGr
- 9CGvu/2TiH1ALM1A6+4g/iz2rRPISo/q1Bfpq6Hkj+cpjzX9ZmEdLFD
+ bh=B2toHO+7E2r9oyKS683hWw/fzbWZpfaCl85oBsQIU5U=;
+ b=TfcwBXCkZakhpL6RsHoYNPbszJk9lT6+sRVZ4b27M3d8wRXOdhqzwpkbHRLU5aqdQTvJg8y5/
+ 65zSzBtLYnVDopwKKeqlLuQYt6pHcUIHAneDK3Tyg4pUJVYxdBE2pH0
 X-Developer-Key: i=takano32@gmail.com; a=ed25519;
  pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
 X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
@@ -106,62 +107,52 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-In hl_dio_fd_register(), bd->bd_disk is dereferenced right after reading
-sb->s_bdev, before bd is checked for NULL. If the file descriptor refers
-to a file on a non-block-backed filesystem (such as tmpfs or NFS),
-sb->s_bdev is NULL and dereferencing bd->bd_disk triggers a NULL pointer
-dereference.
+In drm_scdc_read_state(), buf is initialized to state->scdc before state
+is checked for NULL. Evaluating state->scdc when state is NULL is
+undefined behavior and allows the compiler to assume state is non-NULL.
 
-Check bd before dereferencing bd->bd_disk.
+Assign buf after verifying that state and connector are non-NULL.
 
-Fixes: 8cbacc9a2703 ("accel/habanalabs: add NVMe Direct I/O (HLDIO) infrastructure")
+Fixes: 6c5121962ec0 ("drm/scdc-helper: Add scdc_status debugfs entry")
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
-Verification: compile-tested on x86_64 with CONFIG_DRM_ACCEL_HABANALABS=m
-and CONFIG_HL_HLDIO=y (make W=1 drivers/accel/habanalabs/common/hldio.o;
-0 warnings) and checked with scripts/checkpatch.pl --strict. Checked
-against linux-next (next-20261127) and lore.kernel.org for duplicates.
-Not runtime-tested on Habanalabs hardware.
+Verification: compile-tested on x86_64 with CONFIG_DRM_DISPLAY_HELPER=m
+and CONFIG_DRM_DISPLAY_HDMI_HELPER=y (make W=1
+drivers/gpu/drm/display/drm_scdc_helper.o; 0 warnings) and checked with
+scripts/checkpatch.pl --strict. Checked against linux-next (next-20261127)
+and lore.kernel.org for duplicates. Not runtime-tested on HDMI hardware.
 
 The change and the changelog text were produced with an AI coding
 assistant (Gemini) working from the tree; I reviewed the diff and the
 reasoning, and I am responsible for the submission.
 ---
- drivers/accel/habanalabs/common/hldio.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/display/drm_scdc_helper.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/habanalabs/common/hldio.c b/drivers/accel/habanalabs/common/hldio.c
-index c33c817a9..aa3b38be9 100644
---- a/drivers/accel/habanalabs/common/hldio.c
-+++ b/drivers/accel/habanalabs/common/hldio.c
-@@ -94,8 +94,6 @@ static int hl_dio_fd_register(struct hl_ctx *ctx, int fd, struct hl_dio_fd *f)
+diff --git a/drivers/gpu/drm/display/drm_scdc_helper.c b/drivers/gpu/drm/display/drm_scdc_helper.c
+index 74388481f..9a0300092 100644
+--- a/drivers/gpu/drm/display/drm_scdc_helper.c
++++ b/drivers/gpu/drm/display/drm_scdc_helper.c
+@@ -428,13 +428,14 @@ int drm_scdc_read_state(struct drm_connector *connector, struct drm_scdc_state *
+ {
+ 	struct i2c_adapter *ddc;
+ 	struct drm_scdc *scdc;
+-	u8 *buf = state->scdc;
++	u8 *buf;
+ 	int num_lanes;
+ 	int ret;
  
- 	inode = file_inode(f->filp);
- 	sb = inode->i_sb;
--	bd = sb->s_bdev;
--	gd = bd->bd_disk;
+ 	if (!state || !connector)
+ 		return -ENODEV;
  
- 	if (inode->i_blocks << sb->s_blocksize_bits < i_size_read(inode)) {
- 		dev_err(hdev->dev, "sparse files are not currently supported\n");
-@@ -103,11 +101,13 @@ static int hl_dio_fd_register(struct hl_ctx *ctx, int fd, struct hl_dio_fd *f)
- 		goto fput;
- 	}
++	buf = state->scdc;
+ 	scdc = &connector->display_info.hdmi.scdc;
+ 	ddc = connector->ddc;
  
--	if (!bd || !gd) {
-+	bd = sb->s_bdev;
-+	if (!bd || !bd->bd_disk) {
- 		dev_err(hdev->dev, "invalid block device\n");
- 		rc = -ENODEV;
- 		goto fput;
- 	}
-+	gd = bd->bd_disk;
- 	/* Get the underlying device from the block device */
- 	disk_dev = disk_to_dev(gd);
- 	if (!dma_pci_p2pdma_supported(disk_dev)) {
 
 ---
 base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-change-id: 20261128-b4-hldio-null-bdev-79a0ab174f01
+change-id: 20261128-b4-drm-scdc-null-check-8017240e3b9d
 
 Best regards,
 --  
