@@ -2,76 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D69F606A324
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 18:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E036A606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 18:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZtmnFfI1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhqAttKW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8209710EA3E;
-	Sat, 28 Nov 2026 18:20:06 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98E7010E4DF
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 18:19:59 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4a3e706b5dfso5732379f8f.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 10:19:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4412B10EA54;
+	Sat, 28 Nov 2026 18:20:13 +0000 (UTC)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0326A10E4DF
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 18:20:05 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-48e47347279so5536883f8f.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 10:20:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795889998; x=1796494798; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=yMtAp9YhJ+YKKVJQyODy3Jk+vt8QEe9Z2UhqUTHfTDA=;
- b=ZtmnFfI1Ebf1yt+8pM1DZ8y3iLqn8Uz9TzBx4a5Px1UbDIZPoQ6yOh/HaCaKx3ARqB
- PZ5+wvIe7zJPqMHDwSUrWwP/kXahGINid9B032xL4n05dgKtiyAvrk1cR7dC0HTuGe2/
- OkWzMA4lvljYP/OHezog82pJyuW8uhk2DzjxsGQHAg0BPZH2LeK3I584KCH3M/cbU4OQ
- hJudYEjDyyJUqLMGJDMIFt4UO1V8hbbDtw3vD+wmuiYLIwpblf+A4PkhRqVrmiVEaeQG
- 3BtoNhQ5XiLczk3puF/Lx1uw1pw6Lv0oZPs2c03Ei6V0YJ39HRPafw6qMpAEf8qF43V7
- 68lg==
+ d=gmail.com; s=20260707; t=1795890003; x=1796494803; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Sxmf31wuvdFLAP2JCKDxt/MTRVSqatXjBBVxj2QWWU0=;
+ b=hhqAttKW2poM8dJn0qsHANWC/OtUFUA+OuUV8rxoEj05uHqaT95mKAaGEbQI7fSj0/
+ XbPl3PLcpOcOMH1ABVY28nvetwFKtvMjdI14ua3gN53moM7Z8isB0cCwFddTy/hE9R1Q
+ yVlM9QU2m9+KsNKxkX7K/yrXpL808tTc8XOqDlky9jWsBRRJUpThkoObGExGaALGYZl6
+ NYR8AmxlO03WlISRYYcG1mztShJ9xar/R5BsWDSoag2BIVDunm1nWuvMze2v2N+lgTRC
+ 7y2UR53mXXVgCGVSrTo2gueU6+dH7uNoy6wxDhvEarov5dojy5eiySXsvBIb/dSQInFQ
+ 6y9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795889998; x=1796494798;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=yMtAp9YhJ+YKKVJQyODy3Jk+vt8QEe9Z2UhqUTHfTDA=;
- b=aswlHiTL3AaB5elFAPkHCv+5GRHzVjaje/Mv5Pr2nev6EVM+Far25aT5guh0KkAUqD
- h73bw5CXUOPsbTTG2lI38pG9TeI1BZKVQpysv9BXi0DCOh8nsIhdpS5PmBTNKLuSvnfV
- YXaWJ5/2DFjWFZn9N5j66wIxf1xqlbV3zs+KU4WZmwvkMJQdQ6pakoXQGiqNlISj3hsL
- 2aaGZhOijO3NxfjqgcDz+ZWdoPax6/mDpWy7R+FrYsGGNvD+iqYDa3u2fwI/Oadft02U
- iDgf2OtyeIgyEKXJL4VjNBd7/SM47bTpVrYJei+DJu+vbZxJJvwErVAihUcku/+wF+1g
- mwYw==
-X-Gm-Message-State: APuU4Z8cBfOabIKeZOeBqHROLJkgH3GZQJtS/h/XuI/OcfE9uE24LRpl
- wDYrZ67vxc0ZgPEOmtReLg4jvqib6+Qa4FHxwI9C4pb+5CnbdO29Jh5/
-X-Gm-Gg: AZFdTZeLlvCpgKZwoTfKJPLfTjw27XzvSva8eYfZRkppz/EwuqQOxiNK98uTIFGstl7
- bUn052xanP9fsw7F5yaBw6i+Kk/bPd203vwM4ErbYPeRJIhwkSVmqANPiccbNPVRlfRMlsiPHg4
- V8ij86kenAH9t7uR47UretJCgOEU4PYccOHP0CevodFG8fCw0BwnniwH2NSvU1aJfweDmMIboy7
- EqWDu4YCgka57WXOs2DMJmFe60QLjvb5iINitsEiK9oC6Gk7MWPfOCIN25/TJfaiTwVMRBxqIXb
- PLp0rqkuhyP6AgoJXlDuaeiw+Cpog7V33uwqgNNug949a0uNuD6oLH0zhC0C8nZ1Imcl81Vw26M
- sQQd27ErVeaewqPCWXIYmtF/xtQ0rJF0BLoyf/NcUYTScjOuw5i9neig2/yx3UzNgKtOwr4prIn
- povEtIh77RTzj3EvMiopX4O/FgBj6PAh86IrK8TEcxfcANqgNzNWEBlz3xYDjLEXpumwx6MqTZk
- UO4Uf9pBonx0NoZbWhsaYGRn4MsboSXxEd56lSAL+GAjjcwcBauy9PdPGauVKXULlo0f/vtGzIE
- BflVswoL4a7X9g+fB44pIf1FrXC6DsbaQBleJQ==
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id
- 5b1f17b1804b1-4bb888147b7mr568148415e9.14.1795889997759; 
- Sat, 28 Nov 2026 10:19:57 -0800 (PST)
+ d=1e100.net; s=20260707; t=1795890003; x=1796494803;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Sxmf31wuvdFLAP2JCKDxt/MTRVSqatXjBBVxj2QWWU0=;
+ b=dqLIO94hbOK2BHJfa8Wwtme21xKYae9+pLLC6LujmXBHnNXwg605uuykQZb/fjkMUi
+ XqipenpoCjtoI59AvZmRnubrp7J98SM2YAghQioeN1WmGDAiJgCrnv4FNFBmJWSxOOjD
+ WwQM34HhmA0fX6ixebhmW62cDP/da8czASD4MJjeqgkt5Jl7XxxFcHcraBDij0s3XPqk
+ h6JZQUekJlJJcgeyacy2stsu5bBvqeXO5xgU3z0tUHQ3+GQssepFeAGckZa7fRe3qsf0
+ w7mDbCIBgNvyf9jeSWHsb2sppZU6HJLUaWi95pAUqzPh9/8rTaLP8dBGrCJElK3sETs/
+ 1ntQ==
+X-Gm-Message-State: APuU4Z+gsTT2Q6KWjg6Xp3zOENGanPi4B74GU98hme8EdaUY5y1foejW
+ KTjoDmA+QGFjw/SbgYq1ELl0ttWPkR3edmhhxJcjeJqcFZtNlsmb8kuP
+X-Gm-Gg: AZFdTZd37WmkuvYr9Bsy6n2/4xtqnYMRzCXTF6a2i4KB0b54oJtrwdk04oImuE+hezw
+ CpRiC7YW0tFSn8tE0J5W4GfiAnAvYLXx0Wjtow/x5FiW7Fkpw+6IsnpApCLmSloWy3ZiP2pywT8
+ Yxi6K1rOfzHLRTn37+lXzAVJGPPQG+/nPfWkABISx7Hz3MnZ+wIR/RxHWdR021XH0oG/UF9PZQ3
+ 6WXqWdYde7FbI/T/y/w4HOE3WOm7XqRvPg9koYeP3tO2NMgF7qNMrcJbpPUtsmFPQBEBcN4775j
+ vwh5w9C6wyJqrsLZ4guGnX5W8ueHZRWXTrojXyMdIE+ziHLw0mjXt9VOq0gRB9L85OkuLFvBLTI
+ taL0X+DlJZQ7a85mrAViXfrAUkaKqfxFUUzk5tj8Rj+BxuR8ifb5POOf2oQbyMUSSW37VGJPj0u
+ StfPrGjyXfgUI/bYRPAzFllaaAIpbkItd8gFmA6jqYgbZR6ov20jCNftOfbIf6CeyltESb4QhFs
+ eAoKH3IjGeCJLyIgbDOd0Zhfrmso8tXUzlPntr71UddDfctZwuMTqq3s4xE/DHxOKwg/CEUhdv4
+ SG4oTjD12XUUfzGqMLPkgbiaTXX+gqFkFRKAgA==
+X-Received: by 2002:a05:600c:a08b:b0:4bb:6651:9eda with SMTP id
+ 5b1f17b1804b1-4bb88922ca4mr535707765e9.14.1795890003309; 
+ Sat, 28 Nov 2026 10:20:03 -0800 (PST)
 Received: from [10.56.169.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.19.52
+ 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.19.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 10:19:57 -0800 (PST)
+ Sat, 28 Nov 2026 10:20:02 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Subject: [PATCH v2 0/7] drm/vkms: complete the plane color pipeline
-Date: Sat, 28 Nov 2026 19:19:38 +0100
-Message-Id: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
+Date: Sat, 28 Nov 2026 19:19:39 +0100
+Subject: [PATCH v2 1/7] drm/vkms: add the colorops of a plane that is being
+ enabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NwQ6CMBAFf4Xs2Rq2xEo98R+GA7QF1gAlLTYaw
- r/bovE4ybx5G3jjyHi4ZRs4E8iTnSPwUwZqaObeMNKRgedcIGLBlB2tswsTsuhyFA1ehIZoL85
- 09DpK9/rL/tk+jFrTPBkD+dW693EVMHm/Ki//1YAsZ1pfpUTZlZy3VT81NJ6VnaDe9/0D+e98v
- LAAAAA=
-X-Change-ID: 20261113-colorop-693f016a156d
+Message-Id: <20261128-colorop-v2-1-6e76c66cf1eb@gmail.com>
+References: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
+In-Reply-To: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
  Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -94,59 +93,57 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The vkms plane pipeline has a fixed matrix, two 1D curves and two 3x4
-matrices. Userspace cannot supply its own LUT, do a 3D lookup, or apply
-a gain to the channels.
+drm_atomic_add_affected_planes() walks the plane mask of the old CRTC
+state, so a plane that is being enabled is not in that mask and its
+colorops are left out of the commit. Its first frame then sees the
+pipeline as bypassed, and a YUV plane is composed without the YUV-to-RGB
+conversion.
 
-Patches 1 to 3 fix three bugs in the pipeline plumbing. Patches 4 to 6
-add a 1D LUT, a 3D LUT and a multiplier. Patch 7 adds KUnit coverage for
-the 3D LUT and the multiplier; the 1D LUT gets its coverage in patch 4.
+Add them explicitly in vkms_crtc_atomic_check().
 
-The color math has KUnit coverage; there is no IGT test for the color
-pipeline yet, so the uAPI paths are not exercised end-to-end.
+Fixes: 589179b18224 ("drm/vkms: Add atomic check and matrix handling for fixed matrix colorop")
 
-The three new colorops are appended after the existing ones; their order
-is unchanged.
-
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
-Changes in v2:
-- Use 64-bit division helpers in the LUT code for 32-bit builds.
-- Compute the 3D LUT cell once per pixel.
-- Record the colorop states at atomic_check(), before swap_state().
-- Only clean up colorops that were actually linked.
-- Link to v1: https://patch.msgid.link/20261128-colorop-v1-0-dd79919f822b@gmail.com
+ drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-Oarora Etimis (7):
-      drm/vkms: add the colorops of a plane that is being enabled
-      drm/vkms: free the colorop whose initialization failed
-      drm/vkms: use the colorop states of the state being composed
-      drm/vkms: add a programmable 1D LUT colorop
-      drm/vkms: add a 3D LUT colorop
-      drm/vkms: add a multiplier colorop
-      drm/vkms: add KUnit coverage for the 3D LUT and multiplier colorops
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index 019d7bc90cdc..7d18178d5320 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -129,6 +129,22 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	/*
++	 * drm_atomic_add_affected_planes() only walks the plane mask of the
++	 * old CRTC state. A plane that is being enabled is not in that mask,
++	 * so its colorops would be missing from this commit.
++	 */
++	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
++		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
++
++		if (!plane_state || !plane_state->color_pipeline)
++			continue;
++
++		ret = drm_atomic_add_affected_colorops(crtc_state->state, plane);
++		if (ret < 0)
++			return ret;
++	}
++
+ 	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
+ 		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
+ 		WARN_ON(!plane_state);
 
- drivers/gpu/drm/vkms/tests/vkms_color_test.c | 194 ++++++++++++++++
- drivers/gpu/drm/vkms/vkms_colorop.c          |  73 +++++-
- drivers/gpu/drm/vkms/vkms_composer.c         | 327 +++++++++++++++++++++++----
- drivers/gpu/drm/vkms/vkms_composer.h         |   5 +
- drivers/gpu/drm/vkms/vkms_crtc.c             |  60 ++++-
- drivers/gpu/drm/vkms/vkms_drv.h              |  61 +++++
- drivers/gpu/drm/vkms/vkms_plane.c            |   2 +
- 7 files changed, 669 insertions(+), 53 deletions(-)
----
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-change-id: 20261113-colorop-693f016a156d
-
-Best regards,
---  
-Oarora Etimis <oaroraetimis@gmail.com>
+-- 
+2.56.1
 
