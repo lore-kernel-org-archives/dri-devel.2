@@ -2,98 +2,119 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5C5606A321
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 12:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E09E606A333
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 13:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PtINA/X1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nn9XStDj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE5F810E73B;
-	Sat, 28 Nov 2026 12:47:28 +0000 (UTC)
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com
- [209.85.222.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3566F10E6B5
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 12:47:23 +0000 (UTC)
-Received: by mail-qk1-f179.google.com with SMTP id
- af79cd13be357-93f3c616c84so694897785a.1
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 04:47:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795870042; cv=none;
- d=google.com; s=arc-20260327;
- b=l8/sBVFP8JU0u57Li7YBB7QZBhFfSB3tYsD4WC2/ddUExhJ57+gB+QIaLyW0GVgdz4
- CAUUKlQU9xys+DSh4/vqvDH4kVjgk2QxlZsEhlYTXSbzhyKw3YOzDxnuHXBg/70915EL
- 2wG6j7WpCkEM2NsjpWVaS297tjJUwJ0vn3lX6XbaqA1yHEf3/hcAb6cQ/L19HLwUKboI
- AFvIFeGwLDLfiFZ0BCZxUxqU+6H9mXK8YAA6k87FS5GF1abxPgZYX31vTM/usQSq5VI5
- u6vyA/1ZqV2px6KPsyYWxJ9XTWJDqE/Qq4g4qxOijJuEriqwiywUYFYUZQvlc05e0ve3
- I/Mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=rYecEGH2/8QLU6ICTjxFNFwVGEvUl5Te2zyk3KgiCIA=;
- fh=BElsw3vGdGP3XRzKen/u6AoiWr9MOKC6eaGAX5n0uAU=;
- b=HDcMUaG9UezJ2clAr39EyH4dcX5WSS1yu2VBf4UmjVvAIdle8OBNufh8YuPsZ7ObME
- nR/GveZzcSvuadicY8HqDaV6EaRVxTN7VsEI5h6W9BvHyU2g3AFxLxsgTvN+kkijFXsg
- vG/JI3nqGa7bAVk/Fx6A4isSh7FZE3+PUb+s6qaDpiEvsKHOjR9TB2Eb/nsgMrOhnICz
- +SohS4PKHAMUMQgJt4LkB/8gB6vBYDbexrq4DIdXBKn+6YX73WD8ZmbVOieOKOT7sQXi
- KO1Vo1+abdBXBN76Ax0pLHieqOPZnebe/dmI8ScUd+Nd/yO33hW8yZWI4/e+2YDSHDvj
- Uc4w==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795870042;
- x=1796474842; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rYecEGH2/8QLU6ICTjxFNFwVGEvUl5Te2zyk3KgiCIA=;
- b=PtINA/X18jKgZrm5ufG7TRWmKm4qk5rtao+B0rHEquny6FwqhNm9Sk+UYTGvQigiXb
- mXsg8KtpA5261DqlzJQbT+vV+rR1ZYMye4IBISOo5iB2ZSqS4/3dn/Ny3xOaTLJrFq3y
- zANoXkFOucrCUd37PD7CtbtzYgZpRs6D0aoG3b+ayra4v36rrrMS/She1paVtzWPx8Cj
- WkWjb4BPz+UJxCXGUCbLGislz94hyUMZqHg98lKlyyaa/pW40V+CoXeNcJuvyZMU7mtO
- fj5xA00tgjF9uI0ezClUp/avwTAEj7sk/rb/r4wjdE0zWNDKx0UJQDe+0r9dEZYz3Vdd
- pVHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795870042; x=1796474842;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rYecEGH2/8QLU6ICTjxFNFwVGEvUl5Te2zyk3KgiCIA=;
- b=paNdASLF5qOKdcVzZrWAFfw3LIedbotUkgBi9tP56AU6m1ea+s8hzk/eY+ckuFJFjk
- qDK09ppfB06PAUGsCC3GUxm2ZRnVnTo0ezv7bAm/5rtRB8w7TyxKUAIZ0sEiYfgbSCpN
- rYEkcznyav/mnJ8Xj7NZUvHkNpB2ZJMho461ceiuX3Nz61D5qDsAsjM8s7e2i2YxxDUi
- I2GbOrFGAYscTWwf4+p7CWPtr7oQ2p7LJ9143H/gNNsgyt2omOD4Zb/YeaQi01b9MOTC
- jMjGDEwkT34a1xkozNy/JT97Bv9JdpKhubaujstTOOknlQNacxPezFVrdul92m7EKY2G
- hEeA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFtNeXVnc7zOsnFi/umTQBxsu7uh3aKWxbMkDt1Tpsx+WIeVJdQ1w+0U4jJIkXWzcZXy7x3dXaOD7A=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9VPs2QeOjLHzCYiRzOoRqrVeBzOi5TJcSEXkT8VeLZ8CFlN0cb
- HOD2Jb2iCfZp8+jSCdsJ7cjMXQpDRR+qmURyHpIPvVqDOIu9aL6qWtfIPXn/MhXZ4OtuiujHhXj
- bkGm9FUJPChXPaVkZfIUL0L7T/1+AxsJi48aE66l5CvpLTBBjh9ZMOHO3/A==
-X-Gm-Gg: AZFdTZcJ9Y7/ipVU4hrZcrf6X5aRbTtnqMM41aCYrzprYGIXpU37kjL48AaBJo8QLnl
- DYcsv/7GUZ84fHAD4n5TiyZTM7hlRyusE2Ps7MrWfNTgYAiNdXYEW88mEzT79fQqTbEhTm+B06U
- oEn6qUb6Bm2Oo3hdNrzTi0L8/tkkJLRbDe+fV9DB5zqG9cdxU6dCcm5nudOTlynl2K19PeT/VZD
- JHPytj6sZT+gWYQNgkTC/llKvT02V5K3KoouZnqZd6qhkxDz/zWKWhENFIKs71gvn4A3UsWchlw
- 0tA050HUKseGZQpAkiHO0rr6tmLjbXJLjKgR1ZTHCDHWzh6YVxx40nx9DqBDqv+No2PI4dyj7lr
- 1XKMkZJ9DPmXsDUVAIS2OwdWrkWd5dfXM0sKR316Rp2/aop+XF62ErWOVlS4cR1CFmSjZ1rUJJA
- 1wONRLxcjZNLcClPRHJgM=
-X-Received: by 2002:a05:620a:2685:b0:945:c4b9:3de2 with SMTP id
- af79cd13be357-949bab3e44bmr4797027885a.73.1795870042110; Sat, 28 Nov 2026
- 04:47:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A29A510E4A4;
+	Sat, 28 Nov 2026 13:36:52 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011050.outbound.protection.outlook.com [52.101.57.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E801010E0FD
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 13:36:45 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vlHwfaScoLK5H9Tasl3o83oc+mc1pDPAM+W09ORpU5+uNjHqDVXephrzXV26GIDj1s2hMNNcJA5LU57TxcgmwcDrGe/flzi4Eh/8+hM/gNsVyoWvpJEqZAX7A5/GA1vpo62LQQ0xlrwq9roFu1zwWfh7s6ZhdXz51oBOuqIzGcXBBYCU+NxyZ9mAho28Tr5eowLs8N3FhhOdgDZB3Psl7bJBjMFJOwAVYU2WqpAjDHEOF+nKYHoPYEuwJcYBvacJRXITPM0BGwqHLHKc1Ov13dpDZkSpbowwH4CYHKSRFatEstKwQxuSJuSo8LNNwYsf95ONb7bX+KaJWnRf9n/Tcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gF9AFt4GDSBjn386b1eKHluP/RyvTux6SGgUjQi3+VU=;
+ b=yzlMOYBwG/Yi1+Qy9p4Di4FS/f+BKI8lBkK3eugAJ7F9NMCCbUOXvm73IUjoIoRnzm6aiJ/c2NYysJXCSIadJJ9mRqODMlTbPtsjJsMj0s6D2yhedisrHjzwN6hqIAtV6/Xp0dz1Jn9q+HVjGHNaLWlXEQdaBUTj/BRA93ln3MnjbIC8DICcinSO8ZK6EnfXCjOq008mWs3ozFm33996cUPVFA4eqdjkmoeRl3zxxjEUPEJFcx2v/cHrrUnfgh/Mw6fBEu743skUzsP6ayKBK+ie1YJzRy3gz8vqf5ObmnMCUOc0OqJ4VoHqFHorVSfSv+74chOBwrXvTZ+zAIipkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gF9AFt4GDSBjn386b1eKHluP/RyvTux6SGgUjQi3+VU=;
+ b=nn9XStDj4KBQg3KjksXhyfkiIAWeU9fwIp8Fw5u9B7YaYwAFSZEDQaC7lySYdi+YRvRMtku3Zmiv5zJr1C1pFUrTB3IHtqmyeXEZRqV5l9q7ihqru+OrZfu5ny8HtzOz+mXITVBTMn5GC/Q79HKmsk5s0d3leocv9DRfvWM1t233hDCPI5mwEPqjCV5+8puqIH7AWQL49rjtjn1b7yzBYKvYGBuTgKHojlmMirM9+a+X4wRrU/4lyfoagAvS8qUbh7ai8b9UMmpaMztmQr+aODVYCfS3wt6kxx1t6CXALb/ZSbCZxmBzQwf00oFhTyPaJIEIcRfUDIGdhG1ZJRDOLg==
+Received: from DM6PR02CA0206.namprd02.prod.outlook.com (2603:10b6:5:1f4::34)
+ by SN7PR12MB7321.namprd12.prod.outlook.com (2603:10b6:806:298::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 13:36:39 +0000
+Received: from DS4PEPF000001BF.namprd21.prod.outlook.com
+ (2603:10b6:5:1f4:cafe::4d) by DM6PR02CA0206.outlook.office365.com
+ (2603:10b6:5:1f4::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Sat,
+ 28 Nov 2026 13:36:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DS4PEPF000001BF.mail.protection.outlook.com (10.167.23.165) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.0 via Frontend Transport; Sat, 28 Nov 2026 13:36:38 +0000
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 28 Nov
+ 2026 05:36:32 -0800
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 28 Nov
+ 2026 05:36:32 -0800
+Received: from [192.168.122.1] (10.127.8.10) by mail.nvidia.com (10.129.68.9)
+ with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport;
+ Sat, 28 Nov 2026 05:36:28 -0800
+From: Edward Srouji <edwards@nvidia.com>
+Subject: [PATCH rdma-next 0/3] RDMA/mlx5: Support pinned revocable dma-buf
+ import
+Date: Sat, 28 Nov 2026 15:36:24 +0200
+Message-ID: <20261128-mlx5-pinned-revocable-dmabuf-v1-0-a4cde143a58e@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
- <20261120-ethosu-fixes-v5-8-52d459acdb84@kernel.org>
-In-Reply-To: <20261120-ethosu-fixes-v5-8-52d459acdb84@kernel.org>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sat, 28 Nov 2026 13:47:11 +0100
-X-Gm-Features: Aa3M54qpbAQbDlEgPyrcTk_PogN89shWh1HvSZaSgocnlIamF2kUnd8sMgtnawg
-Message-ID: <CAPsqS2RB-Dejz+L6joynr6DmbXE9nyADOAutwWCsT2hiKedWkg@mail.gmail.com>
-Subject: Re: [PATCH v5 08/19] accel: ethosu: Validate all feature map tiles
-To: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Oded Gabbay <ogabbay@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANjYCmsC/x2MwQqDMBAFf0X23IUkxdL0V0oP0by0C7pKYktA/
+ PcGjwMzs1NBFhR6dDtl/KTIog3spaPxE/QNltiYnHE3a92d56n2vIoqIrdgGcMwgeMchm/iq4U
+ 3xvmQPKgt1owk9dw/KTeJFXWj13H8Af6ByGl5AAAA
+X-Change-ID: 20261128-mlx5-pinned-revocable-dmabuf-31e90029af9e
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, "Sumit
+ Semwal" <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>
+CC: <linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, Edward Srouji <edwards@nvidia.com>, "Chiara
+ Meiohas" <cmeiohas@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795872988; l=2286;
+ i=edwards@nvidia.com; s=20251029; h=from:subject:message-id;
+ bh=bqmIs5LVzFSW0Fd0YnCf6uJcHNyAh3qaC5N7ewshRE8=;
+ b=2ygnlv8nhV+9jssWXMx4oAdhDfELzaJj3aMnlBUK5wxkmKiJ+aACVNGYvMcl0L9CZHtufYFoN
+ uTCDBlRdVmwCGrQwa8wz6W6mxEnrSpgqF4ftE7++t+stEIs1vItPcrN
+X-Developer-Key: i=edwards@nvidia.com; a=ed25519;
+ pk=VME+d2WbMZT5AY+AolKh2XIdrnXWUwwzz/XLQ3jXgDM=
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001BF:EE_|SN7PR12MB7321:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6014ab7c-a26a-41c2-f40f-08df4d54a14e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: iFt1OJS/bLOfc/3OeKj4EGgr4QKVgl8BVoOs7Gt5UoisX4SSiuYnlvqqhIkyJ+76ZOqP+tzOloYccMyy9Ofv3BL0XD05yv3/PUPoOt+VhJpLYqWb8fLiu5mPCN9R1eLxdi5u5DctxRBgABuJZuSNhaGJYrqjcWdhdRftKXZkYAyFG27lUE2264e4DeU0YjFcUtvRbQGbT/gAt7qy9Uwm4iVhN3QGVm5vx+nxddKK2VeL0bsggPkXBnyPxfpzBkO7eHAJJuQLr4Jp7qQdXhbFjAU2YdX6hNbSFD0f8KEfoV5uFlv7jAia9zC6FpqtJVgHrgf75ZS3940K/79O8rkQwbqLiMkHrEX6rdiBQOcEqhSjVl20FHhFPtDj62CDybTtmMhF2eh7zqsca/XXLEmJpEVeQs8SgO7R9BCidi23ZHDyk8K1wrHht2KCqJJXNM2lyplzbjplvatxmvkphwjsTEscSAxAZahdWBJeZEgZ1UxspXzxZrFAlwPg/h9YQZrnt6TCcH5r+oPMTPoQioj2hUGjRITrRjuQkhSbx7wtnn1d22tdkQTpweB3+ung9iJUmHG2/ZzEHSR18HmwdEheKZ9ahlzp2Q5OFrmuOit6L6ZvOK+wlTEUZuqZxmJyRjI2Ehajdidyi6SQss08nug6o9t/fDnnTLWF9+Vqb2PMtUUTApuy2kHh6GlfYr9yT66IlD09Ch7rbN9R5MXs8RI6LA==
+X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: VkO5X3FrbX3bALfcAvoRlARRzNqPTLGIFMj/9SkGeLuZ0aws5fmKaPClSP9jvgUs0Dfn2/+88MyBfz1YR9pelh+hWILs1RHacjxzKop6DDUii1wYYoIFNKCNavo1dSL3UT5X7NVjGED3JPpzmWKhH1tjvgNN2+GWmzWFQddxCSY7bSgFHqah2PGFNi+ifM7w0CTa3dVS/Vwd4ILW3ZifdR3MxsH7Z8QgfKMhtsZ9QeafoirHmcseKVnPWvAKDn7P8iCGUt+jZlmSZqfbvncbgB4LXXyzGCi24vHjg5lirFBGPagfxQSc6NdhFgaI5jpKexOx6vuTz8taZHnGQDOhoHvUWdCxlx4X0YK4Sdim28O4h+36lFuKucsP2/UIzOk1AJgLJhmAFrb50j51B7xxERZ0iG3MSY14aiFaDuHlAOAL/lifRvBvEOC1wCddL1E9
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 13:36:38.7531 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6014ab7c-a26a-41c2-f40f-08df4d54a14e
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS4PEPF000001BF.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7321
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,93 +126,62 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rob,
+Today mlx5 imports every dma-buf as movable. The mkey is sized for the
+worst case, one entry per PAGE_SIZE of the dma-buf, and an invalidation
+zaps the mkey and relies on ODP page faults to map it again. This makes
+dma-buf MRs depend on CONFIG_INFINIBAND_ON_DEMAND_PAGING, and wastes
+translation entries for exporters that never move their memory, such as
+when GPU or device memory is registered for peer-to-peer DMA.
 
-On Fri, Nov 20, 2026 at 3:58=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
- wrote:
->
-> The command-stream validator checked only the final feature-map
-> coordinate. For tiled tensors, this can leave an earlier tile base
-> address unchecked even though the operation accesses it.
->
-> Check the final coordinate of every tile touched by an operation. Also
-> treat U65 feature maps as 2x2 tiled: its precision rounding bits are not
-> the U85 storage encoding.
->
-> Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
-> v5:
->  - No changes.
->
-> v4:
->  - NHCWB16 feature maps may be vertically tiled. Account for tile 0's
->    maximum Y coordinate when calculating the feature map bounds.
->
-> v3:
->  - Fix for storage mode 0 intermediate tile calculations
->
-> v2:
->  - no changes
-> ---
->  drivers/accel/ethosu/ethosu_gem.c | 147 ++++++++++++++++++++++++++++++--=
-------
->  1 file changed, 119 insertions(+), 28 deletions(-)
->
-> diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/eth=
-osu_gem.c
-> index 9a66d8439408..11f41382dc5d 100644
-> --- a/drivers/accel/ethosu/ethosu_gem.c
-> +++ b/drivers/accel/ethosu/ethosu_gem.c
-> @@ -444,6 +444,96 @@ static u64 feat_matrix_length(struct ethosu_device *=
-edev,
->         return addr;
->  }
->
-> +static int feat_matrix_check_location(struct ethosu_device *edev,
-> +                                     struct ethosu_validated_cmdstream_i=
-nfo *info,
-> +                                     struct cmd_state *st, struct feat_m=
-atrix *fm,
-> +                                     enum feat_matrix_type type, u32 x, =
-u32 y,
-> +                                     u32 c, bool ofm, u64 *max_len)
-> +{
-> +       u64 len;
-> +
-> +       len =3D feat_matrix_length(edev, info, st, fm, type, x, y, c, ofm=
-);
-> +       if (len =3D=3D U64_MAX)
-> +               return -EINVAL;
-> +
-> +       *max_len =3D max(*max_len, len);
-> +       return 0;
-> +}
-> +
-> +static int feat_matrix_size(struct ethosu_device *edev,
-> +                           struct ethosu_validated_cmdstream_info *info,
-> +                           struct cmd_state *st, struct feat_matrix *fm,
-> +                           enum feat_matrix_type type,
-> +                           u32 x, u32 y, u32 c, bool ofm, u64 *max_len)
-> +{
-> +     u32 storage =3D ethosu_is_u65(edev) ? 0 : fm->precision >> 14;
+Exporters of PCI BAR memory, VFIO and the uverbs dma-buf export, do not
+move the memory, but they must be able to take it away on a reset or a
+memory-disable. The dma-buf core supports this with pinned revocable
+attachments (dma_buf_attach_revocable()), and irdma already imports
+dma-bufs this way, see commit 4707bf5f6c86 ("RDMA/irdma: Add support for
+revocable pinned dmabuf import").
 
-Not something this patch introduces, but an OFM with storage none (3)
-ends in the default case of feat_matrix_length() and is rejected. The
-U85 TRM (3.6.5, write_ofm) allows it: nothing is written and the result
-stays in the accumulator. Vela uses it when it splits an operator over
-several operations. Could it be handled like chained storage?
+This series adds the same support to mlx5:
 
-Future optimizations in Mesa will need this fixed.
+- Patch 1 lets the uverbs dma-buf export accept pinned importers that
+  can handle a revoke.
 
-Thanks,
+- Patch 2 moves the dma-buf MR init out of the ODP-only odp.c into mr.c,
+  with no functional change.
 
-Tomeu
+- Patch 3 makes mlx5 try a pinned revocable import first. When the
+  exporter grants it, the buffer cannot move, so the mkey is sized
+  exactly to its mapping. Otherwise mlx5 falls back to the existing
+  movable import, which is the only case that still requires ODP. On a
+  revoke the mkey is disabled with a UMR, so the device stops accessing
+  the buffer before the exporter takes the memory away.
+
+Signed-off-by: Edward Srouji <edwards@nvidia.com>
+---
+Chiara Meiohas (2):
+      RDMA/uverbs: Permit dma-buf export to work with pinned importers
+      RDMA/mlx5: Move dma-buf MR init out of ODP-only compilation
+
+Yishai Hadas (1):
+      RDMA/mlx5: Try pinned revocable dmabuf import by default
+
+ drivers/infiniband/core/uverbs_std_types_dmabuf.c |  14 +-
+ drivers/infiniband/hw/mlx5/mlx5_ib.h              |   7 +-
+ drivers/infiniband/hw/mlx5/mr.c                   | 187 ++++++++++++++++++++--
+ drivers/infiniband/hw/mlx5/odp.c                  |  58 +------
+ 4 files changed, 185 insertions(+), 81 deletions(-)
+---
+base-commit: 94e81a1f3ffabb388f7d0a9674bb1d3acc067e00
+change-id: 20261128-mlx5-pinned-revocable-dmabuf-31e90029af9e
+
+Best regards,
+-- 
+Edward Srouji <edwards@nvidia.com>
+
