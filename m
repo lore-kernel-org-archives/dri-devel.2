@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BFE8606A325
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4865606A331
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pz+XulBM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3OMZ8fL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA7B510E7EC;
-	Sat, 28 Nov 2026 17:26:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 954F810E7EC
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:26:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EABA10E7FF;
+	Sat, 28 Nov 2026 17:26:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E591710E7FF
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:26:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9A1B761255;
- Sat, 28 Nov 2026 17:26:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C8D8B400C9;
+ Sat, 28 Nov 2026 17:26:43 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795886796;
- b=0ZUgA8LUVdJskY6wYeUhQy/Ny/xTA9GH/SrHRve0pqIzJPmUdyFG2TIDhVBVb+OenKTE
- B8n0IvSSyAfDTyf4Ae3/E+eq8l94SWjyuYsz8/U5xOuwY6y5OarMejOv8XcJTWvbMzbu+
- YE02fMkwND5hD8yT1vWE0jby+wIMo95kOH9rum5YU3ab/kkFz67JBWk8MSp+1Z3VhNq8u
- 9A5enHCczynQ9oT8C94GSqyh0u7sehLbf4hp9cREQWy9p3wzgPfY2Hvo7GYlB86x66s+e
- pqYg9MC2/dd98Ju7o/5ZSFu1n4f4dBHZYBFQOwu+V5YZJ0RCWbaLUt2ybxdQ9P+Fbxg==
+ t=1795886803;
+ b=fsp2GKdPma561rBTIVzVjNU/eIVYxdaGyCeX51dZg23+ComJ9XeiQggZbWl0a1ABiB5G
+ QePiPUebKqbBbm+G250KTja3+2x3/JRMh0vQcDN7yIyyljNcRda6KUFsPxZ2urLfN1KdP
+ 4e9MeuNCPThl9lA0u5xl4v9CGTETKn/ATfbjiD0t5ktLy3qNRaMotROOtaajf+k0Js5dw
+ ToVYsCT8QIZ/eMNBz8YeAZbtnQ9NFRBvFWn7GxlEov3rrreD1JagOLHg5czU82eRLSura
+ zo3TF2ZM+BoPFZ4Ks+9ReqpcikS4QgzC0b2JvHbhOfxdcA5wbekT/uRTM+Grqj2xm4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795886796;
+ c=relaxed/relaxed; t=1795886803;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Bek0tQOss9y058o3OZ6jwGk+0z4tO0g6QTI9DYa0+Vk=;
- b=p8PT51mzbPbARZtvLamQbKm/+scK5A6KEZTAHxp/Nz84xWiuvwwhFdirS8zTGlo83A5F
- 8BXIsNfgkliTfc8acQdiFKTTTpNEWMzN788GfZVVUKG+A8voe1JPwFxP7KcpvzDR6KLOY
- 3qagK8x9cIvVGwPKeoryUojkbpkZHa6ey2+eVQeSpC2GaBFeMrpPDJL25Ow2MmBjs6xPq
- KWikjETOfamhhn12WY+lb1qmH9MkD1BMZ3AcRuI2UP/XBXp6+uwCPa+Cx0oxBlaJiyrCz
- m6svUIS6s8E+kS2ZSligNo2Fhtaw1S+LQus6aHTC6O8zy/sbVOX4/8st7Rkinq6lW0A==
+ bh=Z8rRhNnnx7xvbNdHoowQ2dZg6MGm9QtwIQEbr+lOv9s=;
+ b=2E3QCYKvmxavZw5Tw7AmO8YmoglDi/ODeiioBJzRyvnmQm9LHEzH9IRfdvWTBDOWeWrH
+ ocjOZ/G6elMSJAm30BzBCFk/3nwk+A3Xi51+8t5QcasBZCY1OM57s/0eIS8Txs3eT5StA
+ 2C8Wjzudai8ugVC0oy02dgsQdq04shbGj+DIvNFcoO7etgGLyOQnI+zk059nueYVbJrTO
+ 6G+gDNVQ5zNBudhnKnNo2GRI3L5OJGh2ZpxwWiEDY8NnKiZ60WIyQKD7Qo9fLXD6eFAUd
+ HyVdIZ1bkoM8SYTlSjvjC2AKKzso99Bl6w6Px4UmEY+D3naEYjvP1XVCxrn4/TNIy/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 72DDB1F00897;
+ by smtp.kernel.org (Postfix) with ESMTPS id B441D1F0089A;
  Sat, 28 Nov 2026 17:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795886796;
- bh=Bek0tQOss9y058o3OZ6jwGk+0z4tO0g6QTI9DYa0+Vk=;
+ s=k20260515; t=1795886803;
+ bh=Z8rRhNnnx7xvbNdHoowQ2dZg6MGm9QtwIQEbr+lOv9s=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Pz+XulBM0O4s8oCKRB/BFEMSQGZ7u0iwXAgd0UJLGqHYNVlc5p7JMs0vfiTs2zNOf
- gUpenrrUtIXsgoa+dnCzs/zqBuaHhviG5KXwOu8FFRd4lGFukkwI0IEcoIBjO8s3eA
- n1Yc+3bWk9iE1asBUdxSKqQwo8u5qiZIfhhmcf7NCezZn5rySw15A/kzWP44mTL3NK
- moQS3FevM63HUJ6T6xO7TZBtYgkyqtj5D3QYu/gPcbL9G5iDs221LipVCGouevo2/7
- MnggVTcLpGFOsy952ASSprz9mYijxSevTHk6pedtcj4VULAH0UtYkiZT5jILPF6yhZ
- v/8R573Y2+CVw==
+ b=f3OMZ8fLPUIIdejwBMZwHrr3ResGLVQRCGx6rn03cJ5+8vxydbmTQrWzy9i0CcxiG
+ Ns8XqVE9g0bHI4DkWverddGEKEA+WS/nVst+DZ/IhODV+Jn72UfSXt5a3Wpi1pegYd
+ Xez0JGgLCR9uwB6tKMzV6N54+yDM3pQhW6gMcHFiqwOgi/WQfAAugGXv90YCETOtGd
+ Tc63aS5/BKt9vk8Gi6kl82PhfH7ZmsW44QjG4davLVqC04UnOryOAr+OKNTBUE4uox
+ efkyTtjNtG81Wg+NpyNjELuTBsdoPobl5th/qxIJGBITqRU7rO5Mazk5m82Ez0GDkl
+ qz9h5ikJy5ZTA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id F027F4E13D;
- Sat, 28 Nov 2026 17:26:32 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 3DADD4E16F;
+ Sat, 28 Nov 2026 17:26:33 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:26:32 +0000
-Subject: [PATCH v5 01/17] drm/panfrost: Freeze the reset workqueue during
- system sleep
+Date: Sat, 28 Nov 2026 17:26:34 +0000
+Subject: [PATCH v5 03/17] drm/panfrost: Refuse to sync the CPU caches of a
+ heap BO
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-panfrost-long-jobs-v5-1-e7d62045a676@gmail.com>
+Message-Id: <20261128-panfrost-long-jobs-v5-3-e7d62045a676@gmail.com>
 References: <20261128-panfrost-long-jobs-v5-0-e7d62045a676@gmail.com>
 In-Reply-To: <20261128-panfrost-long-jobs-v5-0-e7d62045a676@gmail.com>
 To: Boris Brezillon <boris.brezillon@collabora.com>, 
@@ -75,11 +75,11 @@ To: Boris Brezillon <boris.brezillon@collabora.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795886791; l=1382;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795886791; l=1145;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=6c2Dpu03JGJeqBmpPCQQMuKsg5qJDVUkSb2yqZ0AwZ8=;
- b=kQe7+XFw6omzipPyuVsmPQncWYyH6RvhTpPEIqgrAPXAEhxUdgPdikl3FmzMUaOFSXtIT1wK/
- biyhbkLmYrDDpEihAkibrJGwwX5LocTkoHoniMoDUNe4+rBE1ZyDuKb
+ bh=RVUC7wk0C94NNPazliV5oYEit+c6cilShSIsrPrq+ds=;
+ b=9ovKzVW5b4IBCwtyLr5G7GAFFqiBIcYb0Q6U41w1TUtZ6ZSY4T+B+2vdDEaj4BffQKb0FSCQz
+ R9+4eaDAhEPCPsQknGf11n7La4zmc/FJUvLHE8+Bx+uJ5x4ai/YQMLA
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -108,36 +108,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-pm_runtime_force_suspend() can power the GPU off under the timeout
-handler or the reset work. Make their workqueue freezable.
+On a coherent GPU, PANFROST_SYNC_BO on a heap BO dereferences the NULL
+entries of its sparse page array. Heap BOs cannot be CPU-mapped:
+return -EINVAL. Not tested on a coherent GPU.
 
-Fixes: f3ba91228e8e ("drm/panfrost: Add initial panfrost driver")
+Fixes: 7be45f548976 ("drm/panfrost: Add a PANFROST_SYNC_BO ioctl")
 Cc: stable@vger.kernel.org
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-210830@kernel.org/
-Closes: https://sashiko.dev/#/patchset/20261113-panfrost-long-jobs-v3-0-80ae78d38f6e@gmail.com?part=13
+Closes: https://lore.kernel.org/all/sashiko-outbox-206561@kernel.org/
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-v4: new (Sashiko on v3 01/14 and 13/14). Tested with s2idle entered in
-a test-only 8 s hold in both: before, the GPU was runtime suspended
-inside panfrost_reset(); after, the freezer waited for the work.
+v4: shorter commit message.
 ---
- drivers/gpu/drm/panfrost/panfrost_job.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/panfrost/panfrost_gem.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
-index 6a604b5da..79b302fef 100644
---- a/drivers/gpu/drm/panfrost/panfrost_job.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_job.c
-@@ -893,7 +893,7 @@ int panfrost_jm_init(struct panfrost_device *pfdev)
- 		return ret;
- 	}
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gem.c b/drivers/gpu/drm/panfrost/panfrost_gem.c
+index 518f24549..8067c5533 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gem.c
++++ b/drivers/gpu/drm/panfrost/panfrost_gem.c
+@@ -569,6 +569,9 @@ panfrost_gem_sync(struct drm_gem_object *obj, u32 type, u32 offset, u32 size)
+ 	if (drm_gem_is_imported(&shmem->base))
+ 		return -EINVAL;
  
--	pfdev->reset.wq = alloc_ordered_workqueue("panfrost-reset", 0);
-+	pfdev->reset.wq = alloc_ordered_workqueue("panfrost-reset", WQ_FREEZABLE);
- 	if (!pfdev->reset.wq)
- 		return -ENOMEM;
- 	args.timeout_wq = pfdev->reset.wq;
++	if (bo->is_heap)
++		return -EINVAL;
++
+ 	switch (type) {
+ 	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH:
+ 	case PANFROST_BO_SYNC_CPU_CACHE_FLUSH_AND_INVALIDATE:
 
 -- 
 2.55.0
