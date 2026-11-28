@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9963606A321
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D57606A321
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4wmFDZ3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX17OIGn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B21F10E937;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37E5110E960;
 	Sat, 28 Nov 2026 17:27:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0799C10E960
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:27:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F0E6410E96C
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:26:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E338F45032;
- Sat, 28 Nov 2026 17:27:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 74A05613B0;
+ Sat, 28 Nov 2026 17:26:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795886824;
- b=g10uk5juW/a1mXaSRNkNeo563LBmv27tcLCvMxfKbOggUS+GSEYdlvZqhopYCIoJkjw+
- rsXD/PNEdzYiiIzHcOP5CXtaGJAPqvkZLMTDQQwmDDbXzDrBT9XTurNc40DkxLyWRzjF5
- 5WhUILMyxtUUY4bSpoMar/giYu5iod1pCPOL/Fp3/40BDIpcV4LxpZrxPFoQX8N9uObVD
- EOtFKH5i60y9oxg7cQenTdAPsV7zCOphup0VUE9Nw/N98Bb/JcPtMatQdSGpUsOeLFsRl
- 7/u8tEpjgUzqvqnvF/NyK92qK2on7Eq2/vVND10SqCy0sF8xUS9FYZL49XQC0syvTuQ==
+ t=1795886818;
+ b=cUzm3paybpQUdsb5syZJSDQGMXuo02Y3PvVMzOkRzKoMb/uDwk6k4Q7zaqb0tkF3nbQe
+ 1lKZJJHXt/IMN0zsBDZRwV9P8VtkuQhQOBze0WAxw8NDNw1O4cs8OavHuUKHsNfZqTXr3
+ pdv6VjOmtwXeKoxWxG4LEwCkjuEElRVsgb2vE72f2eIcRBX1sfmMDCIXZ4+lNOKv39t7b
+ W+exTHlTbNOEUaCdSMWW5TPzQt50pUKFUN891Ik5kkVIKK+O8BOMjtlyOw1x5advmks3T
+ 6DT5/HDe8U9rjFY9INxddf20NU3ApTMqkfpmj2xg22Ep/jV4C2/Leat0ZtGXd5w9ysw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795886824;
+ c=relaxed/relaxed; t=1795886818;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=tGnTiWlCRmiSff2N/n/FoqfL2LYbJESkUupzqrlMD2c=;
- b=JRfULMTQzRAPF1RwzxW5EUBlwoEWrkDQ74lPk+uccsEnqjMJj8DvlghdrZfwP/oGTET1
- YnwcUL1t7L445xIEoBfr9CuHSiVQDdwB/DSVwF6w6sBarO/xPoDC7mv2aIbxQJXGnFRhz
- SJjLBt3trlIi2HRF0dN/MxNeGD0FmeC4xuw2KrPkTDxQigt18P38rAdiVoOaD6iSrPUQx
- UO74x5HY62Rl6oCZbIyQfh/j0V43G6iBXjauQB4nPN+jfiTd0oa7GReujmvFJtdNKKyHw
- R6/h3jWiXz+xXmbtS6V2YM/fZd1QvKFJBYQO8XkotsLEhAGKSxIEtG5rbsSd7iqP1Eg==
+ bh=K1EBAYTDShITHjIGR2ujPscGBbbDr+2wQ9JYIaEtWTY=;
+ b=UFyV0Lm+6QpfSfy2N2If2lLJWEaNW31M+tZNyoN0d/++XgZFAbvJJdIO0pRK2ELEL3Z+
+ O/ChrFPLKKsp8skQnNB87o0H5TGQ+heNFc955kjb8t8QNrVqYsyvuGsabCdHUvJPkcZCU
+ hmhYxsZqxXPCIWEZi75HTdht85aFzPGllVEb4a/VN0mCipo8SuV6brn99053A1dr4VFnq
+ 1ZN1u6pmFV1s7w2FCM2Bx7s15Zd8khFCC6MESwxkKI8anKiGT8Ha2AJXUvCdnz9DxsKP2
+ 32xqTzAqfRXS3oEhBueJaU125c+qtBVUjZQ4rnFVz7eIe2okYFbxAxx8AuJuNV4Jt8A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 56A251F00932;
- Sat, 28 Nov 2026 17:26:54 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id E31381F0089F;
+ Sat, 28 Nov 2026 17:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795886824;
- bh=tGnTiWlCRmiSff2N/n/FoqfL2LYbJESkUupzqrlMD2c=;
+ s=k20260515; t=1795886818;
+ bh=K1EBAYTDShITHjIGR2ujPscGBbbDr+2wQ9JYIaEtWTY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=N4wmFDZ3AdFwMjAXrPlk64xtYFjnqdeqtSmRjxb0OzOpmYIAumnnpvICW5DqKxD8r
- MiENAtahYUZX8VtiQqeQYnqCH5Dq7vJQbpBUErw4vUP6TRZC28QZ9XWGx+fT7F9X5w
- 3WaQrWJVNeReQBeS/+d9fi9/Xx6TrEP3OEDV0bj2WxPHqG89pqMB5NR/ei6VyVikcu
- 7i8GvBCp8s4yZzfvcpfd2RDrgiWLGpY0ERPoozkJhEp0/YlHaTu60fJZ903KETw+bh
- cO7rmn2YY9ue3kEpP//i1Qrs+9v6gtDA0Qac6htyREMDB2A53XhLzHAdhRqEgtJUM9
- fhCNRY5epFh+w==
+ b=AX17OIGnn0I3c30KruKXmPPlL/2m4OB3+A+XGjhYDUkyzGdfG4G5bf+IgAUuO0EJF
+ cPrAu4UO+/BAhJYMYCUf1pZfZIkpHU2yjcWMhHL2jwS4AohUGTdlZWj8jqazlPux+3
+ 48H137CJ2rsOJmAVfqV+U5blJo7tnWVBZf+UKlt33hxuSd/MU5723MfbQesGb6QsKp
+ KQMmdzRGUT24VkFokwXqetYRzna0YtxkPOJSQVpLTZA0QK7JmxaQyCUreGLRLnk4aU
+ lsOaFjSrjYAiy4+fzwDnLzoBr8We1kn2lrSZbX4Tc/V9ahI6oF4tvwF2FXU54un//N
+ kJdVzTHtk/Xcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 249CF4E1A7;
- Sat, 28 Nov 2026 17:26:35 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id B1E3C4E17B;
+ Sat, 28 Nov 2026 17:26:33 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:26:48 +0000
-Subject: [PATCH v5 17/17] drm/panfrost: Name the BOs around an unhandled
- page fault
+Date: Sat, 28 Nov 2026 17:26:37 +0000
+Subject: [PATCH v5 06/17] drm/panfrost: Unwind a failed GPU mapping without
+ dropping its pages
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-panfrost-long-jobs-v5-17-e7d62045a676@gmail.com>
+Message-Id: <20261128-panfrost-long-jobs-v5-6-e7d62045a676@gmail.com>
 References: <20261128-panfrost-long-jobs-v5-0-e7d62045a676@gmail.com>
 In-Reply-To: <20261128-panfrost-long-jobs-v5-0-e7d62045a676@gmail.com>
 To: Boris Brezillon <boris.brezillon@collabora.com>, 
@@ -75,11 +75,11 @@ To: Boris Brezillon <boris.brezillon@collabora.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795886791; l=3787;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795886791; l=2423;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=5eVur+mtkqF3KeuduvBSAt8Mmx9XxQ3xEdEtH3eF7lE=;
- b=KQH4yFG9/G7pUH6NQewUiL4/ukv3sbLAjAYZ4UXZ9qzuxCZzGxPiIA31ylMexXN9Wwuc1Pc5c
- 2Po3Un3kFq2BALkPAISic/I4dBaw9Lexux8d0DLYoMB73op+I3NBBrw
+ bh=B/OG9Mi1gxkvCDAJITmI6/1lXQ/Ts4PcA1q80c3wpeo=;
+ b=uGS/2O8n4GD7GdIWgz7cpX3VADEu/wEUcqoi/DGC2SPMWnZsxkkBxoVBmb5kMEoLK8CcuBR2u
+ Tfqy4x6Mf4UDa18p3Q4gEohJSBnYci2xMNiFANMD2uTdtiJXxgSI8mp
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -108,113 +108,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-An unhandled GPU page fault reports only the VA, which does not tell
-an overrun of a BO from a stale or garbage pointer. Also print the BO
-that contains the address, or else its nearest neighbours: VA range,
-size, distance, heap/noexec and the userspace label. For an OpenCL
-image read on a Mali-G31 it showed the texture unit reading past the
-end of a 96-bit-per-texel texture. Heap growth faults are not
-affected.
+Two error paths leave wrong state when a BO mapping fails part-way:
+- If mmu_map_sg() fails, panfrost_mmu_map() calls
+  drm_gem_shmem_put_pages_locked() without the reservation lock and
+  drops pages that shmem->sgt still maps (an imported BO underflows
+  pages_use_count). Keep the pages.
+- If ops->map_pages() fails, the PTEs that call mapped stay in a VA
+  range drm_mm hands out again. Unmap and flush them too.
 
+Tested with a test-only map_pages() failure: before, the pages were
+freed under the cached sg table and an imported BO kept 512 PTEs;
+after, neither.
+
+Fixes: 4da352cf8fb1 ("drm/panfrost: Handle page mapping failure")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/gpu/drm/panfrost/panfrost_mmu.c | 76 +++++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
+v4: test result added; no code change.
+---
+ drivers/gpu/drm/panfrost/panfrost_mmu.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-index 92a4d2963..0f81fee10 100644
+index e70ae393e..e59a16b68 100644
 --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
 +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-@@ -590,6 +590,81 @@ addr_to_mapping(struct panfrost_device *pfdev, int as, u64 addr)
- 	return mapping;
+@@ -442,8 +442,10 @@ static int mmu_map_sg(struct panfrost_device *pfdev, struct panfrost_mmu *mmu,
+ 
+ 			ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot,
+ 				       GFP_KERNEL, &mapped);
+-			if (ret)
++			if (ret) {
++				total_mapped += mapped;
+ 				goto err_unmap_pages;
++			}
+ 
+ 			/* Don't get stuck if things have gone wrong */
+ 			mapped = max(mapped, pgsize);
+@@ -459,7 +461,10 @@ static int mmu_map_sg(struct panfrost_device *pfdev, struct panfrost_mmu *mmu,
+ 	return 0;
+ 
+ err_unmap_pages:
+-	mmu_unmap_range(mmu, start_iova, total_mapped);
++	if (total_mapped) {
++		mmu_unmap_range(mmu, start_iova, total_mapped);
++		panfrost_mmu_flush_range(pfdev, mmu, start_iova, total_mapped);
++	}
+ 	return ret;
  }
  
-+static void panfrost_mmu_print_fault_bo(struct panfrost_device *pfdev,
-+					struct panfrost_gem_mapping *m,
-+					u64 addr, const char *where)
-+{
-+	struct panfrost_gem_object *bo = m->obj;
-+	u64 start = m->mmnode.start << PAGE_SHIFT;
-+	u64 end = (m->mmnode.start + m->mmnode.size) << PAGE_SHIFT;
-+	u64 dist = addr < start ? start - addr : addr >= end ? addr - end : addr - start;
-+
-+	mutex_lock(&bo->label.lock);
-+	dev_err(pfdev->base.dev,
-+		"fault bo: %s: VA [0x%llx-0x%llx) size 0x%zx, fault at %s0x%llx%s%s, label \"%s\"\n",
-+		where, start, end, bo->base.base.size,
-+		addr < start ? "-" : addr >= end ? "end+" : "start+", dist,
-+		bo->is_heap ? ", heap" : "", bo->noexec ? ", noexec" : "",
-+		bo->label.str ? bo->label.str : "");
-+	mutex_unlock(&bo->label.lock);
-+}
-+
-+static void panfrost_mmu_report_fault_bos(struct panfrost_device *pfdev,
-+					  int as, u64 addr)
-+{
-+	struct panfrost_gem_mapping *below = NULL, *above = NULL;
-+	u64 offset = addr >> PAGE_SHIFT;
-+	struct drm_mm_node *node;
-+	struct panfrost_mmu *mmu;
-+	bool inside = false;
-+
-+	spin_lock(&pfdev->as_lock);
-+	list_for_each_entry(mmu, &pfdev->as_lru_list, list) {
-+		if (as == mmu->as)
-+			goto found_mmu;
-+	}
-+	spin_unlock(&pfdev->as_lock);
-+	dev_err(pfdev->base.dev, "fault bo: no context holds AS%d\n", as);
-+	return;
-+
-+found_mmu:
-+	spin_lock(&mmu->mm_lock);
-+	drm_mm_for_each_node(node, &mmu->mm) {
-+		struct panfrost_gem_mapping *m = drm_mm_node_to_panfrost_mapping(node);
-+
-+		if (!kref_read(&m->refcount))
-+			continue;
-+		if (node->start > offset) {
-+			above = m;
-+			break;
-+		}
-+		below = m;
-+	}
-+	if (below) {
-+		inside = offset < below->mmnode.start + below->mmnode.size;
-+		if (inside)
-+			above = NULL;
-+		if (!kref_get_unless_zero(&below->refcount))
-+			below = NULL;
-+	}
-+	if (above && !kref_get_unless_zero(&above->refcount))
-+		above = NULL;
-+	spin_unlock(&mmu->mm_lock);
-+	spin_unlock(&pfdev->as_lock);
-+
-+	if (!below && !above)
-+		dev_err(pfdev->base.dev, "fault bo: AS%d has no BO\n", as);
-+	if (below) {
-+		panfrost_mmu_print_fault_bo(pfdev, below, addr,
-+					    inside ? "inside" : "below");
-+		panfrost_gem_mapping_put(below);
-+	}
-+	if (above) {
-+		panfrost_mmu_print_fault_bo(pfdev, above, addr, "above");
-+		panfrost_gem_mapping_put(above);
-+	}
-+}
-+
- #define NUM_FAULT_PAGES (SZ_2M / PAGE_SIZE)
+@@ -483,18 +488,15 @@ int panfrost_mmu_map(struct panfrost_gem_mapping *mapping)
+ 	if (IS_ERR(sgt))
+ 		return PTR_ERR(sgt);
  
- /* [start, end) is whole folios: it can reach past the 2 MB chunk. */
-@@ -964,6 +1039,7 @@ static irqreturn_t panfrost_mmu_irq_handler_thread(int irq, void *data)
- 				exception_type, panfrost_exception_name(exception_type),
- 				access_type, access_type_name(pfdev, fault_status),
- 				source_id);
-+			panfrost_mmu_report_fault_bos(pfdev, as, addr);
++	/* shmem->sgt holds the only page reference: keep the pages. */
+ 	ret = mmu_map_sg(pfdev, mapping->mmu, mapping->mmnode.start << PAGE_SHIFT,
+ 			 prot, sgt);
+ 	if (ret)
+-		goto err_put_pages;
++		return ret;
  
- 			spin_lock(&pfdev->as_lock);
- 			/* Ignore MMU interrupts on this AS until it's been
+ 	mapping->active = true;
+ 
+ 	return 0;
+-
+-err_put_pages:
+-	drm_gem_shmem_put_pages_locked(shmem);
+-	return ret;
+ }
+ 
+ void panfrost_mmu_unmap(struct panfrost_gem_mapping *mapping)
 
 -- 
 2.55.0
