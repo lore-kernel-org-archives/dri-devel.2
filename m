@@ -2,89 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A2C606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 22:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D16606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 22:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3qCF5VS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEF5710E037;
-	Sat, 28 Nov 2026 22:29:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 01C2B10E037
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:29:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EF4BE6092B;
- Sat, 28 Nov 2026 22:29:13 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795904953;
- b=XYQ1ej023eIR6r0NRI1khvCALCtVBBOX08noBmxfm+q8bYwcfTieYpQl36VBMfAZ4wMw
- 5MqhecG1bzP33fst0ysjOXTzyYA8TB80QTExu7TYY0QijanyOvCXjBDU69eUWB7VHReDk
- X49bMC66zwLV8skPXSOkEDSHodkKuQdn7DvY1+3wwby/e64EMDMupeFh/h0gGz570bDAc
- EY97Ko70llmKbohcZ6BrWMVPzDoq9zzyj8tZ33IbKTat7IAFOsMJfoWE0mnxixBu3jqAM
- eqWUsXEQX/WDPROHUA3vS/oKvLiN7k6fCu/IOdXnLlkglR1pchO73Vui+tUXCepZSDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795904953;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=gwexMKh0JyjGn/ON30c2hpY+ix/x6UXxWBrf0FaG5M4=;
- b=Tq+QY5yWwtIVWtzzZO4whfJduw678UMZ3zFfhPAnIidnE3fm7aJBnQbiRuOy1kVu0WmL
- XgU9xuiLf7AX62dB1MDIVgI4dKEhVN1EnqpGouyvP+5Ob7Ff39zhOds8yyNax0PxE4B5/
- D1t3x9lO/KV7bYP/qtul3BbRnVAxAKbxenFwb5SXbau8QenaAD5vb7iY/BoXVNxEkQcE9
- rq0QIZenBPCrr0ZXuF0Ao0URDE3i0h/iWa+qDtXESa4GJZDfIN0kaxEDrn9cx30aaOCrL
- dpG0rDp3GLZQg4AsCQtE8OyAl1F+4Qej/nJrCg4KkLFHTFid5QjVekY6VEknXE+OXAQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 2AA041F00893;
- Sat, 28 Nov 2026 22:29:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795904953;
- bh=gwexMKh0JyjGn/ON30c2hpY+ix/x6UXxWBrf0FaG5M4=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=n3qCF5VSKG7NXs2SGBK+lM1bnU6rNsPbpWqGzBurX1PuMtHiPS2rVReo5qB5ia/aQ
- dvu7JcoEzQUrQlg4voCsUvqrjSQpvF7h8K9KtisAoMJWKXJkAfjWO2NtN7adVnuSVm
- 2p3fmeU4vP9XklNNhILuj7WMHWzKXojypAMah8+1micvhSyJzxfifx6SZtNPcN5VTu
- wMt5/m1GvqJJ97c7AUKc4OnCueBhw1zhpc7+xO3cXEiOeT4bunc21flXKli4g6fB01
- yhZr5ukztVH646k4zvFNf0l5t6KGK8cPtHtYQXfrH2Ukuwf+AA+Cfdsa//S9M+Im27
- hTTCOreJzOR5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 7EFF14E283;
- Sat, 28 Nov 2026 22:29:12 +0000 (UTC)
-From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:29:12 +0000
-Subject: [PATCH] drm/scdc-helper: check state for NULL before taking
- state->scdc
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A54510E817;
+	Sat, 28 Nov 2026 22:56:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D8A610E817
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:56:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1795906613; x=1827442613;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=C+n8XXGTIvWKvZBU0KvcDFj+rn6nVp2ZHpsVEJc1KSo=;
+ b=HOlJR4tLWn/e1k9mKQcqz4BTFCwdsN+VmfBO6OOV2Ej2kgP/MKSUlYas
+ r1CZgVkH+yMVSYOrs/4gWR3Rq6kh6gnUy8mjaiC8OTQZeIaiIOdy3dexq
+ VzImSyitAbi5L+Lp91BhnRYxlysJYC1DU8vg/xGAq7qkh/hl+vwR53Ru+
+ 1f0R1yEd4T8+szf3UYTNLRvx/g0TdkA/Lk8HnrNEQsoKBkHGXY6NGu0s2
+ /MI7n5bGCEIVAOZEXHEIKICfsbcJQIXCDIevM5aQb/bsVHKYNYLPtjv18
+ mDrK0fZszjJaFgGQtyjV1vKvjN1JYDLbfAGFh09SGPuZtKEBkRQC89R6r w==;
+X-CSE-ConnectionGUID: rHmtMqUUQ/2SnfjNz0qE1A==
+X-CSE-MsgGUID: 8rckJ/j0QL2F9FkmFMpVIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4698426"
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="4698426"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Nov 2026 14:56:53 -0800
+X-CSE-ConnectionGUID: aqu2RMd6Rca7pMaMqpGPdQ==
+X-CSE-MsgGUID: 8oEik9GbRKO7jhoCYaHcGw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; d="scan'208";a="12505379"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+ by orviesa005.jf.intel.com with ESMTP; 28 Nov 2026 14:56:49 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xXRLZ-00000001Y6b-3icE;
+ Sat, 28 Nov 2026 22:56:45 +0000
+Date: Sun, 29 Nov 2026 06:56:21 +0800
+From: kernel test robot <lkp@intel.com>
+To: Maxime Ripard <mripard@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Jyri Sarha <jyri.sarha@linux.intel.com>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: oe-kbuild-all@lists.linux.dev, Devarsh Thakkar <devarsht@ti.com>,
+ dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the
+ refresh rate from a clock
+Message-ID: <20261129063203.AHV3FC7h-lkp@intel.com>
+References: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-drm-scdc-null-check-v1-1-a8324021331f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALdVC2sC/yXMQQ6CMBBA0auQWTtJW4kgVzEu7HSUQaikI4SEc
- HeKLt/i/xWUk7BCU6yQeBaVT8ywpwKofcQXo4RscMZdrHU1+hJDGlApEMap75FapjfWxlauNHz
- 21wA5HhM/ZfmNb/e/dfId0/e4wbbtyq9UTHoAAAA=
-X-Change-ID: 20261128-b4-drm-scdc-null-check-8017240e3b9d
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- TAKANO Mitsuhiro <takano32@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904951; l=1856;
- i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
- bh=B2toHO+7E2r9oyKS683hWw/fzbWZpfaCl85oBsQIU5U=;
- b=TfcwBXCkZakhpL6RsHoYNPbszJk9lT6+sRVZ4b27M3d8wRXOdhqzwpkbHRLU5aqdQTvJg8y5/
- 65zSzBtLYnVDopwKKeqlLuQYt6pHcUIHAneDK3Tyg4pUJVYxdBE2pH0
-X-Developer-Key: i=takano32@gmail.com; a=ed25519;
- pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
-X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
- auth_id=1682
-X-Original-From: TAKANO Mitsuhiro <takano32@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,67 +74,37 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: takano32@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+Hi Maxime,
 
-In drm_scdc_read_state(), buf is initialized to state->scdc before state
-is checked for NULL. Evaluating state->scdc when state is NULL is
-undefined behavior and allows the compiler to assume state is non-NULL.
+kernel test robot noticed the following build errors:
 
-Assign buf after verifying that state and connector are non-NULL.
+[auto build test ERROR on 5ce32a0c94a827ff44ee60898c28060714dcff75]
 
-Fixes: 6c5121962ec0 ("drm/scdc-helper: Add scdc_status debugfs entry")
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-Verification: compile-tested on x86_64 with CONFIG_DRM_DISPLAY_HELPER=m
-and CONFIG_DRM_DISPLAY_HDMI_HELPER=y (make W=1
-drivers/gpu/drm/display/drm_scdc_helper.o; 0 warnings) and checked with
-scripts/checkpatch.pl --strict. Checked against linux-next (next-20261127)
-and lore.kernel.org for duplicates. Not runtime-tested on HDMI hardware.
+url:    https://github.com/intel-lab-lkp/linux/commits/Maxime-Ripard/drm-bridge-helper-Don-t-unlock-the-connection-mutex-after-a-backoff/20261127-105243
+base:   5ce32a0c94a827ff44ee60898c28060714dcff75
+patch link:    https://lore.kernel.org/r/20261127-drm-state-readout-v10-24-0259582d45a8%40kernel.org
+patch subject: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the refresh rate from a clock
+config: x86_64-randconfig-1002-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/reproduce)
 
-The change and the changelog text were produced with an AI coding
-assistant (Gemini) working from the tree; I reviewed the diff and the
-reasoning, and I am responsible for the submission.
----
- drivers/gpu/drm/display/drm_scdc_helper.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129063203.AHV3FC7h-lkp@intel.com/
 
-diff --git a/drivers/gpu/drm/display/drm_scdc_helper.c b/drivers/gpu/drm/display/drm_scdc_helper.c
-index 74388481f..9a0300092 100644
---- a/drivers/gpu/drm/display/drm_scdc_helper.c
-+++ b/drivers/gpu/drm/display/drm_scdc_helper.c
-@@ -428,13 +428,14 @@ int drm_scdc_read_state(struct drm_connector *connector, struct drm_scdc_state *
- {
- 	struct i2c_adapter *ddc;
- 	struct drm_scdc *scdc;
--	u8 *buf = state->scdc;
-+	u8 *buf;
- 	int num_lanes;
- 	int ret;
- 
- 	if (!state || !connector)
- 		return -ENODEV;
- 
-+	buf = state->scdc;
- 	scdc = &connector->display_info.hdmi.scdc;
- 	ddc = connector->ddc;
- 
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
----
-base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-change-id: 20261128-b4-drm-scdc-null-check-8017240e3b9d
+>> ERROR: modpost: drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.ko: too long symbol 'drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance'
 
-Best regards,
---  
-TAKANO Mitsuhiro <takano32@gmail.com>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
