@@ -2,95 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83248606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 11:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933DF606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 12:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QnTNXeG5
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bK26jynr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F086E10E065;
-	Sat, 28 Nov 2026 11:57:11 +0000 (UTC)
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com
- [209.85.219.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A29B10E0E7
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 11:57:05 +0000 (UTC)
-Received: by mail-qv1-f45.google.com with SMTP id
- 6a1803df08f44-921276742e3so80121846d6.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 03:57:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795867024; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E03E10E06B;
+	Sat, 28 Nov 2026 12:32:28 +0000 (UTC)
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com
+ [209.85.160.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 217BC10E06B
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 12:32:23 +0000 (UTC)
+Received: by mail-qt1-f179.google.com with SMTP id
+ d75a77b69052e-55d2d380f6aso96197261cf.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 04:32:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795869142; cv=none;
  d=google.com; s=arc-20260327;
- b=YjUXCNVJ4mY3iYOE7Rpi773CizklZJlByMXLMfvN6QvRrMOvsfyJ7T1W1Q1JMtG7CR
- wLAtfAO3O12rmz+tm8z94h0j1l7elx/OIl/qxfuuH3PX7EmaRGX26U+2ny0EGeADOa9G
- LI6NUTxAQLJRJUvyvGGhjrtD22HeD4WT+oq9m7ryFeHQqBv6NpImQBlcSJOLoHMchBky
- aTudW69JuQzO+OQQCnS+AgwkEdYyNtdizGjX/qjlqPKUnwi5IYxZNSgqbAdJq9yK+Gg6
- amhBS2QGs06+czorfPilv94Tf9ORrMIgwZ581JBcazI0WQngJNLUKdpKQpVMYqTIfLOq
- T07g==
+ b=XKvJwv+okH/69VkPOy7I4swbDP3W16e1l3zjhBUQ/PN8kregkuRxxURYk+kEB5bxuS
+ sGQM3CxfdvU5+6SdZlfRC5ovc65hS5xL8H5CPH3hszBa51BHoD6yAE7H9mBb/5vIx2LG
+ Z/DQoMhXYjsq8A5fFoNWftjh4ksyYBPdx0pYgQKDF7atVsFaBhN/oYqwRTMmO7pNwD4u
+ vshOzAmiwLp5y4g+snMgaRGm/340iEZSQEZofdz1R+qm83M+KJtYasbHMOQGjlQzt/GO
+ foNm0zBjw6NXExa/AJ5X9iJWj51GY6QoifuFvV9hTKnMKo+4R/tqqaRs8TCQZ1sD1K5M
+ T5sQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
- fh=w+96iirh8v9xzYoozEFbqVF9Qmca5uBDD3Eq1x1zpd4=;
- b=OPB5OWnV3bNkxaFJtgGQgMouHhSg9fzbE7Zz26oXiu1jESjntDyaGWeoIpR8drGNNO
- 5NnClGW3n22h6Py770D2g5geox8ncKre6kEr4ytWGC7To4T/R69pSScw6yl/IJM0aOck
- tQBDSA0HZK93Z3U6IL9IwM/AqjnCQf0j0BN/Rzqeo+cohaef8Y3wtI0U6Lq0GTNbSvZD
- W2eL+5azSzxOW4HspbWGbNTJWSTgyq0/yihxVL+IbSvdjZKNpHqsNGp52QDEwYOFhsYS
- rxgDa75bLTvJfrWaVRG/Kf8fcn2sosBPYcXBL4Brlh+gednFO8pkGybl55R05BTdk5Od
- BFRg==; darn=lists.freedesktop.org
+ bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
+ fh=0t3ctho2ff64Uh/5Kd1yJrdwaX9Gr/G36pesZ+yjIwc=;
+ b=ND5TSGzuY+5LcM7q09qF215GtWE4eIcCRPZ10qAeKyRdQhfNVn51iLjwzH7lcGtPWj
+ 12ndA4/2dyj5MBF60/Z4QbyuFzgptUfeHV4CwhJdbKbTjQlKXnYJI5s5BGbezdgHlNFd
+ sJF2yCeAdGT5Mh30qnY6Ba2lEYhUya3zL2gKs1lnijN901l2N2CtAXan4tWrc1SIkfba
+ 3BcKK799m+a3URp63AXulnoY6ZS5GFUTGrEbXAVEpDqiDGhxZ2pfXk73hvjvlLrbWH+k
+ bSMKZ5w8nQUPBGntWgAfXd8SkMZcCsrd30/cX6J7AjPnF+8E6wflzHjzBNqZxCd3hIFk
+ nnvA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795867024;
- x=1796471824; darn=lists.freedesktop.org; 
+ d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795869142;
+ x=1796473942; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
- b=QnTNXeG5r5eDUhp6KbjwzvEFJ7brw76dPs0yvNZKNVOvpa+oJZMGE96zahPaNlOie9
- lfEwN6EimYyMAvjufjHshVwF/eChJ3TR54ZXG3LmJVi5d4xmuBrSfuFat7CeoqNbyIZB
- MKKhPlRzaKDBpNn2jG/ySl2kp4v9kqcUMAgQ0l7X8wIyBjNCxptKuhNdr/av6cgMv75n
- pknZJZNq577gPfBWGzEb+CanccOY8Mx/eOaLVJAio326d9QG3RrNbBk2m8qHW84GjmyN
- 5a14D6tlKCkqYiVrygJywCUAY8HRleeWnsTkgQ7LnuCXxrQYqowyPYFk89Qk1OL2gJVJ
- yTDg==
+ bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
+ b=bK26jynrUXY6ynJ9sXBEA72Ed4+LZaP3oBubrYe7K4tH8Qr8fvtoU+9xYuaNfH3gln
+ xrUySgcRrMYYwnmyZPFsCTo3+CPI0+LpRuP4h7YICxqRA84FU9O79D/KJZoVhYSbdHKA
+ J2pytfd+r3YAScnjhWdRbck8gkMOqnYxs4veQtlQvZ9hvXb1eLetzpjpxynv52g56+bG
+ uT9evl4KF8NRy6UkzlmygBAYkH7sPhRMVNXctpsdiyKz/560CGxt/vC8Wxrm7m2t8DA4
+ 71Mx7/C7btZ8E1l9y7+rmGUsXSt/Y2W94zY9OPTivojNhD7Q0fpiVwzdHEU88NwFzkim
+ IBng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795867024; x=1796471824;
+ d=1e100.net; s=20260707; t=1795869142; x=1796473942;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=pO+fkVAr0bqXpqb3slH6WVkeYcbxuHUYXnMSGnc23Oo=;
- b=gVAQ2XvtqMr7WbVsu+HBSTXIXDOE5izNGrNIbc5TDmpZn3wmZHnhbqEMk8LkzzoGdj
- zTIwYJU0Q7ykQ0QhTPM95AML7RhRaoKo+WCVY0qSQQZU7aMH4gq8DjoqivXD/2OXn3Bg
- t8I2ONjNOQnBgTY0uCqRtI0fMLYX9nSHk9oOpBvHdXcsUWCR02NaqfxcdLPM9gmIdM8f
- kaRnDbN7J3o9TUrqH+Ee1gs0OOmXAo61XAIddeyLB3qdiFCS8D6z7s6Y0+OxA2DGA1xg
- SkoRwyI21sUBeczXt6WNo2McFrCS4JBn9e28Z6coGTgWw1ZMQVva6qhsrn6dZi+uLFJi
- Ui3Q==
+ bh=HgH3G1IMY5/oQi3SfRPGzW25VEa+KdwR3lTkeuHkhmE=;
+ b=a0xchYzvFvw+3zja06Tyz5W/uz1YXTiYW32MRCuzDVgLf8FznbjUBUEiOtQEjNOzIA
+ suJb3BqD/aseyxlAr3YXbFzPSwbulLPLw1x77Qay8VdQdb8FDBJBf6+5L+vt3EjD79UK
+ mEY2rXnbNsBQ5ICNcDAIjx/Z/QuxLmV5v/6aX9sxMv7W10V69qZm8K83ZWiZvi9TGdXv
+ 1Cwd/pq/XeR6qeB6Qt0muDpCV0wWatGOJh4PTcZbJUrU9BnqDqt80Q5T/uytIP/lgjO/
+ /QsIbEW3OuVX3bEY4RSWj1AOI0nlGyt6/YKucA3pMf9kGJNuayfkqHoJkxNQQPqwEWCz
+ 3VYw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF7dYQLzobytJqjigYvmmTjk1CKitf/spncEqDKH00dvwAFdL6lFJe1lhNC4/czcr5TdYbOAUHKEtI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9Va7rz0BoAZ7OX1gTj3IeBApl88RTXa2yhLBer0ba0qrWI8Fq4
- Jxo3qjx+h+qPQVG21goN01rosXH7cTwK6bRYxS+fMv9XygE5gb7Ok/HIpgzARg1IetQ2iuvkK1i
- ROyucNitmhgrPo/AcsQTDpmP0UWTJ6dEvxUZKKicF6A==
-X-Gm-Gg: AZFdTZcBqkwE4YIbpBA/S2RCdirhGHHFe+hwwCacKHCAOBohQV5jpsOif2+dxwRAYDd
- tgThb37hMuS8N9kzq7eI/Zz7z2y8OSHmN1ukRQTnES3BFFvdWot2gyC0I/ToPpnut+akjA1tDVe
- NBxRh4c7RG8yLNCsVa85kfG4dXep/jxLzK9/+wBkUvP+xxBNrSIiGJbXAcp2RRnjg2Apn2OEdvD
- nfT1MuKbVuursBG1g2wcHadHr1I9p8m3ZqGR+48clPglHhTXQusycsfp55k8Wf35bkNihTZ1213
- OH3QQVqr+/0IHqCixGnqTwVOaYkPatKsf3uyoGOKvfPXBlkGesmCiUVU+d/FMPssD4PyXD3uMBG
- 0dy37xX5jF/iWw4rtOjEIRZ+BGJJB76TKbavcBElb/xhMA6SsUEWDBMTccmedRjjns9YoqVSv72
- MVktaO+QMQc8/PEdZlKGf6f9XtKIbvZra0w5o0RN9W
-X-Received: by 2002:a05:620a:44d4:b0:944:a46:5c1f with SMTP id
- af79cd13be357-949ba9a3cddmr4674349185a.40.1795867024192; Sat, 28 Nov 2026
- 03:57:04 -0800 (PST)
+ AL+hErE/pXNtt38bTPzc5oNsZw7tgY/tCavJQTDKDCUclGadh5hFiLw1VB2a61n4ru6MIgiX56BiJquRqHM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8837qPJ9MKoF5tB2l0qg6nn7YgrKaY5cCjbc9848VZQ20e4csX
+ 8v7THQauXxnjZ5K6UyuLw+Tqc/4luRRQR6JBDTMjYn6w3Dh77TdJ7FMOZcJnOvdLIBxlh+vGGVM
+ wB1PPRY1ZHMgRW2zgAnZTExha3WRfiOuH9E/1qh2vQw==
+X-Gm-Gg: AZFdTZcynrZFM5WYWj4m2GS5toufdpkmhsw6hDa93bxirlSjNP2SDTWpKQAj623ftap
+ j7w+73Wb1p7ABzi16ttb3GCzv4+HxAh0VH1KD98dUTINMDF001ShD9PYefmSJt3VrhaLIv3Wt5B
+ UU1s2Mph1fUf7hvPJn3Lz1IQIfcu/A7Hw/q+tEmK5lK5DsRdF7J08Bwp922DdqU+tSUy4DN38d/
+ 0XlyUXdl+4Z3wtnsmouXzFkVhQAHf5lk2P+TokZlmGqAzkUL6Zz3r2+gIrQg3iibj8q4z6pGAk5
+ S2B2HzUPBjx6cypHU+PlZsbxrdY2ctPlKMHsayWLWyagy9PmI/5G/oH3j+udS6+szw/1/NxDHaa
+ fCDxezzOxXnj2Os85aCNB/vyRCoTEnwToXaiwwuNmD0SUH/UhsxEZ7y97/D1jYMY0jhsvY0d+tO
+ UcSP5nCcFZJRGMqBLvU50nK0fl4sROF5kSbceI1L7z3i4=
+X-Received: by 2002:a05:620a:6491:b0:93e:5dcb:eb9b with SMTP id
+ af79cd13be357-949ba9b3b89mr4296589085a.42.1795869142029; Sat, 28 Nov 2026
+ 04:32:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
-In-Reply-To: <20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org>
+ <20261120-ethosu-fixes-v5-15-52d459acdb84@kernel.org>
+In-Reply-To: <20261120-ethosu-fixes-v5-15-52d459acdb84@kernel.org>
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sat, 28 Nov 2026 12:56:53 +0100
-X-Gm-Features: Aa3M54qNBEqtPjZ7TGseKLEMTlgJZCDptZfVFaaN0whu0pURN15ayQEVcC1qRrs
-Message-ID: <CAPsqS2TFHzgZm5mdpQbS+H2za6fmHGinTR6sgzgOSAVW9evgvQ@mail.gmail.com>
-Subject: Re: [PATCH v5 00/19] accel: ethosu: Cmd stream validation fixes
+Date: Sat, 28 Nov 2026 13:32:10 +0100
+X-Gm-Features: Aa3M54oz6YEBVz4CgXKG8v0WOF26xVlZhTDNrqvmm_YzBRVyfpbh5y5XpFnLiRg
+Message-ID: <CAPsqS2TKu+m+0tzJmA-z_3oLsVMJeGZzy_=-fNLzW3YJrGe_xg@mail.gmail.com>
+Subject: Re: [PATCH v5 15/19] accel: ethosu: Validate resize operations
 To: "Rob Herring (Arm)" <robh@kernel.org>
 Cc: Oded Gabbay <ogabbay@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
  Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
+ linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -113,116 +114,97 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Rob,
 
-On Fri, Nov 20, 2026 at 3:57=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
+On Fri, Nov 20, 2026 at 3:58=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
  wrote:
 >
-> The series was getting a bit long, so I split out the cmd stream
-> validation fixes from the error path, close/unbind, lifetime, etc.
-> fixes. It's a mixture of AI reported issues, different solutions to
-> other posted issues and fixes[1] and my own fixes. It also adds U85 OFM
-> transpose, resize and IFM upscaling support.
+> Resize input coordinates are controlled by the scale, offset, and step
+> registers. Require those values to be explicitly programmed and validate
+> their scale and step relationships before calculating feature-map bounds.
 >
-> The series adds rejecting OFM transpose in cmd stream, but then a later
-> patch adds support for it. I did this so the rejection can be
-> backported, but maybe supporting OFM transpose is small enough that it
-> should just be backported too?
+> KERNEL_WIDTH_M1 and KERNEL_HEIGHT_M1 specify the input dimensions for
+> resize, not a convolution footprint to add to each sampling coordinate.
+> Compute the final sampling position using the signed resize offset,
+> check it against the input dimensions, and include the upper sample
+> only for interpolation modes that use it.
+>
+> Pass zero-based maximum coordinates to feature-map validation, as for
+> other operations. Keep the block-step relationship based on the stored
+> M1 block dimensions, as required by the hardware.
+>
+> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> ---
+> v5:
+>  - Use signed resize offsets and the programmed input dimensions.
+>  - Account for interpolation mode when including an upper sample.
+>  - Avoid adding input dimensions to the sampling footprint or converting
+>    the maximum coordinate to an element count.
+>  - Do not validate an accumulator input for resize as the accumulator is
+>    never used for resize.
+>
+> v3:
+>  - Fix width and height calculations to account for kernel size reported
+>    by sashiko
+>
+> v2:
+>  - new patch
+> ---
+>  drivers/accel/ethosu/ethosu_device.h |   8 ++
+>  drivers/accel/ethosu/ethosu_gem.c    | 161 +++++++++++++++++++++++++++++=
++++++-
+>  2 files changed, 168 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/=
+ethosu_device.h
+> index 368daac25acc..6aa7f035f32c 100644
+> --- a/drivers/accel/ethosu/ethosu_device.h
+> +++ b/drivers/accel/ethosu/ethosu_device.h
+...
+> +
+> +static int calc_sizes_resize(struct drm_device *ddev,
+> +                            struct ethosu_validated_cmdstream_info *info=
+,
+> +                            struct cmd_state *st, u16 mode)
+> +{
+> +       struct ethosu_device *edev =3D to_ethosu_device(ddev);
+> +       u32 ifm_width, ifm_height;
+> +       u64 len;
+> +       int ret;
+> +
+> +       if (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_WIDTH_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_HEIGHT_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_SCALE_N_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_SCALE_N_M1) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_OFFSET) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_OFFSET) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X) ||
+> +           !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y))
+> +               return -EINVAL;
+> +
+> +       ret =3D resize_axis_size(st, 0, st->ofm.width, st->ofm_blk_width,
+> +                              st->ifm.width, mode, &ifm_width);
+> +       if (ret)
+> +               return ret;
+> +       ret =3D resize_axis_size(st, 1, st->ofm.height[2], st->ofm_blk_he=
+ight,
+> +                              st->ifm.height[2], mode, &ifm_height);
+> +       if (ret)
+> +               return ret;
+> +
+> +       ret =3D feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IF=
+M,
+> +                              ifm_width, ifm_height, st->ifm.depth, fals=
+e, &len);
 
-I think we should backport the whole series, TBH. Some of the patches
-you have marked with Fixes: depend on others that don't have it, and
-as far I can see these are all fixes. I have also run the series on
-the two previous stable releases of Mesa and haven't seen any
-regression.
+If I'm not mistaken, st->ifm.depth contains IFM_DEPTH_M1, but the
+pseudocode in the U85 TRM at 3.10.11 shows the hardware using the
+depth in OFM_DEPTH_M1 instead. Can you please check?
 
-I don't know of any other user of the driver, so I think it should be
-fine to backport, specially as these patches close security holes that
-could be abused.
+The same problem seems to happen for depthwise (3.10.3) and for
+pooling other than
+reduce_sum (3.10.10).
 
 Regards,
 
 Tomeu
-
-
-> Rob
->
-> [1] https://lore.kernel.org/all/20260717061145.1478139-1-zhaoguohan@kylin=
-os.cn
->
-> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
-> Changes in v5:
-> - Drop all but cmd stream validation patches
-> - IFM upscaling also supported on U65
-> - Fix U85 shared DMA stride mode and mixed contiguous/strided U65 DMA.
->   Ignore stale bounds for inactive weight and scale streams.
-> - Correct resize bounds for signed offsets and programmed input sizes.
-> - New patch to reject U85 IFM broadcasting on U65
-> - Fixes for handling multiple weight streams and U85 fast weights mode
-> - Handle accumulator size mismatch with IFM2 size and ensure ACC_FORMAT
->   is set.
-> - Drop "accel: ethosu: Account for kernel dilation in IFM size" which
->   wasn't correct.
-> - Link to v4: https://patch.msgid.link/20261029-ethosu-fixes-v4-0-4aa25e2=
-2578e@kernel.org
->
-> Changes in v4:
-> - More patches added for existing issues raised by Sashiko in v3 and
->   local runs
-> - Combined the 2 patches for unknown cmds and unhandled parameters into
->   one patch
-> - Link to v3: https://patch.msgid.link/20260908-ethosu-fixes-v3-0-490fe21=
-5286f@kernel.org
->
-> Changes in v3:
-> - Address Sashiko comments
-> - Another runtime-PM fix for driver remove()
-> - Add a fix for NHCWB16 bounds calculation
-> - Link to v2: https://patch.msgid.link/20260904-ethosu-fixes-v2-0-3767738=
-756a4@kernel.org
->
-> Changes in v2:
-> - Dropped first 5 patches which are already applied
-> - Patches 11-17 and 19 are new patches with more cmd stream validation
-> - Add fix to diable clocks on PM setup failure
-> - Rework the runtime-PM to suspend after initialization and before
->   drm_dev_register(). This simplifies the error clean-up in probe.
-> - Handle quiescing jobs before scheduler teardown
-> - Rework the cmd stream register initialization tracking to use a bitmap
->   of registers instead of relying on initial state values.
-> - Handle U85 DMA 2D/3D modes correctly
-> - Link to v1: https://patch.msgid.link/20260827-ethosu-fixes-v1-0-346f9ea=
-8791c@kernel.org
->
-> ---
-> Rob Herring (Arm) (19):
->       accel: ethosu: Prevent command stream export
->       accel: ethosu: Move DMA mode to src/dst struct
->       accel: ethosu: Track command stream register setup
->       accel: ethosu: Factor buffer bounds checks
->       accel: ethosu: Fix NHCWB16 bounds calculation
->       accel: ethosu: Validate secondary streams
->       accel: ethosu: Reject unsupported commands and params
->       accel: ethosu: Validate all feature map tiles
->       accel: ethosu: Account for feature map element size
->       accel: ethosu: Validate convolution parameter
->       accel: ethosu: Validate accumulator input
->       accel: ethosu: Restrict dynamic IFM2 weights
->       accel: ethosu: Split U65 and U85 DMA length validation
->       accel: ethosu: Validate OFM transpose
->       accel: ethosu: Validate resize operations
->       accel: ethosu: Ensure cmd stream is multiple of 4 bytes
->       accel: ethosu: Require active weight streams setup
->       accel: ethosu: Support IFM upscaling
->       accel: ethosu: Reject IFM broadcast on U65
->
->  drivers/accel/ethosu/ethosu_device.h |   32 ++
->  drivers/accel/ethosu/ethosu_gem.c    | 1009 ++++++++++++++++++++++++++++=
-+++---
->  2 files changed, 961 insertions(+), 80 deletions(-)
-> ---
-> base-commit: b4d01c788bfa50dc65ffb5fbc9db4135004c0e01
-> change-id: 20260827-ethosu-fixes-ee58386e9000
->
-> Best regards,
-> --
-> Rob Herring (Arm) <robh@kernel.org>
->
