@@ -2,73 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4590E606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2023606A31C
+	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 17:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RC7e0Amt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FKxeYCwx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A935D10E7A6;
-	Sat, 28 Nov 2026 17:16:12 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 779C610E4BE
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:16:04 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-48e09aa5264so5294064f8f.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 09:16:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DEA110E7EF;
+	Sat, 28 Nov 2026 17:16:20 +0000 (UTC)
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
+ [209.85.221.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 31F1810E4BE
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:16:12 +0000 (UTC)
+Received: by mail-wr1-f48.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso8119992f8f.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 09:16:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795886163; x=1796490963; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1795886170; x=1796490970; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=JpwD/zNGpA8B8BOz7lns8OOdv6N1YRfQD7xfZgcILa4=;
- b=RC7e0AmtyeoVcT0fkh4oPZoaa7WAM05bO9QV7/7SnWri3tzgHltgxdFlu3h2e0mKeX
- 3Vq7IpuQS8aAsNUxnlfhCBdNTLEABc7ZS41b55stvKf1bMdFWaTeo5glhc4r/YBcd9Gf
- 6OAiNZp8i8Vzvi359yaZjj0X+DqpsGzeZx2uV+RQYuKPXM5v1lSwo9XEU36qTxu43ywu
- X0qs/BpM/11d2SGmtxzyxRZMKZGGkUASdCqJzQQZhzNnJ9uz9wlSKME0tGnI85qkpc/n
- cO7IEi7m0zoolx9fph6v+/NP+KqlHfSJUlYHNnNIGU5aAWyYMb/bsBPBQEUZGVqb17mC
- 1RWg==
+ bh=2ZxV2xEqsnONcYdp4yXmDN2ul3Nqgcm2H/bI+3LUGKI=;
+ b=FKxeYCwxU6RoiguchqjbW2oy8gu3BsAn4Aiq+eFkfGe5upRSTHmg3p7hypZ4V4qnwD
+ /FGNnaCknt2Djy2fq6ADhEvDLxVpF3AVrU+9U33NZLAKl/VInCC/DGzOQcVFsYSO0YW1
+ MU8Qib1De/3ZXaibDIJWBDxycIovOkSvWWhivMP5/+5g5PLaeIS4WD69NBTodTG76cii
+ 7R7Y8OjbcDvE6Mz6hw6QEQkIafG0kGRxldTa2wQ19SSZOiUgjLQ2TxjB7e9eDGFWlKwZ
+ oBX+OBR7Txdu8N3oNz2nr+HV8lJw1uCYmOIn2NOavaGigStG8QQhDQQdL9k2wEEiOoXv
+ jqvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795886163; x=1796490963;
+ d=1e100.net; s=20260707; t=1795886170; x=1796490970;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=JpwD/zNGpA8B8BOz7lns8OOdv6N1YRfQD7xfZgcILa4=;
- b=zQ9lmVVtwoaJuzqmGwoffWi/OxCkgy8H4VEURceKaq4RK7BxxaCUSjus1jwNQTkRIM
- tnLigoB8uLR2+JIOMCrBlYcSUic/m6LuR+2fN8epPwvk33szRsD2Y3biU9mBJkghGKXd
- Ml2EnhP03SKLJAZ4lDKfUIeEKff6pVsM0QWXluPR6mhC8rJHh6ajCF7MmE15qFv//Os3
- 2gGDKJ8L8puxrE7EPVO56hmbY53Ba4Pm2JcdRKX3HiH0WfvjT4me8i9iU90jUjWr5NrL
- YiKulZr+ExtFqVWZhzWMNO8mdAFB6jGWNCw2WSj+PbFyq9d/ZpWldcBet0SX+xHWnxwD
- eZrA==
-X-Gm-Message-State: APuU4Z8va6dALou4qfh5e+o+nPXGaWzsfGe2dcwBZonVs7DP8cGCJFBW
- ptuLjbpNk55GoDMikQUEblxRa/1n9d4kUmR/Etohy3HYKb1TidWOLn1k
-X-Gm-Gg: AZFdTZehGZ1/rZM8g2nXgHqqS9qetsD+tCZzpikD+ASpBksx3d73YiAYOf8PW5F9uWf
- mIpglxvWwsJYRkO0br893sesU2nAcQo3UIncDql6JDCPE3t+N1WU2ETsmf1FyTWeBVEG76Kcys/
- ImAFARBWM7CYYrsawXolIHAZhHhKRkh3ulZyXemzvRetfAroxF/qOnPezQtQNhSxJq5onsojuCS
- k2ZpTMgftYQbAlttg303WP9CdJrlCZ/UJdL4BxzcK7nnwFKYDjvU/lp114WPH1GX82u6EJB0/mg
- zwI6s3TwOBdzzOOVHf+sCfjVhYA2CtEEMpSUWBSEmVZeRVqW8SLRdrttV2jNn90nYbzmvSYazpj
- c3Z9hVPQdAwnLKp0+49farCEHw3ByX1ighBJvrxMJhA+YYOnQXaYvzAZ9Uoos+YhkeTnqr/EaFB
- 3ohe9nRPxCly4gy8vG4FMRvZe/VVroR1mIg2/4egh++IzOhg3wJlv0DF/4TH9ikR2di6w4lavTQ
- oJsVUXGSYiXzdxi6MffPlLS1QxOiXgWa3Fdv4s8/nWPECrpbxYbgOkW/4LARt0gmLW+45z5gVPj
- RshsQEAEoTXlbkZ9rdLfHd0ORAvBY2fhjHVlPQ==
-X-Received: by 2002:a05:600c:c09b:b0:4bb:665f:7e52 with SMTP id
- 5b1f17b1804b1-4bb8880995dmr427638195e9.10.1795886162787; 
- Sat, 28 Nov 2026 09:16:02 -0800 (PST)
+ bh=2ZxV2xEqsnONcYdp4yXmDN2ul3Nqgcm2H/bI+3LUGKI=;
+ b=qOEdfZYUrxbVI97iNcdXU6ktrP3qhCz2REnQ3tq/Azaqz1h3xAFSD0ySsIVfHhEA6t
+ ypFMm2bHzXrQZbynckJ+DxU9iw4zlUX9Dnal42slG2s8GO9rd2dTkAxkCluEWh+QA9Qo
+ GV6s2Ck2/3PgA3H10BQHWHZDlEqSonOrZDuqjixMCA7Wp3gtw0Ub1w6eBx7h0lbdTQQ6
+ E/0bJxJZMBsXiUEo/jqaKkv33cbr1Sko2f0IJ/H/R32QsNf+YjbgoQIc+XFMjH/iUS7V
+ FgT8OFu/fPitj+mvlI3uJFdGp93FtVbXSCiLL5e0lRmJgnUBE3//QIra3GSRg0C+c8PQ
+ LrEg==
+X-Gm-Message-State: APuU4Z/S906ImDDB79EDoIX7jyRXR+eYoXVP/TyVb60cyy16qIVLPGfA
+ 0LBE/P893Rxi9Zym3n8VI8wh66TYLqGyEwgsQtGdufEEcN7XgfTUI2bW
+X-Gm-Gg: AZFdTZcGkWeOSKVU19G0V9sYU0rmck9g0kfGjDeGjzuT19s7OmqG8fQO+06oibnRbcM
+ 5qyUKo0rFsWXA5nrUql5S74twri8sqQDVppGFW8UB+8wJbqB65Si83EcavIX+53wc0iyRkI6C/T
+ l2HC6aeySmoxohmcaq3CDYzST43vrt8jmZECp1OV2mRpKoYcUmW1CSAi9guaZ5OeI4SYkezKhFq
+ 9kXgQvPRcY7F3UgXn86FQTxo2adrirWNGnqVdUpLNQQ9bBGNWMTRJZYuRxDsuj8ln5ax7AjXdac
+ HdCNNdkv01Qi3+e9ZJOnlrxat5F0cMWFnDTTNIwId9Zf3teEd2xVHpdB4XA2ziQv3W5MTVkGghg
+ WNiTYg8hYneEqLFGMUCsxw96uWdI45DV+qY4NTFaSHaKgeCcHQG3aM0hM4h2kOa7EGrGwi2AfVN
+ 9m9FPfW8tbW3r4n6XMs7dyFOfM/PTtkSQfpSuwEICykvKC4PTqabQdcEoabc3HWzV1dPiWeZXME
+ 9TR0qhBcgutAW6LAG2QaHBCy89CrqkvvmuqImCUDrIq6ZPAEK7WFtU/ky0oyHIyMNnLU5u+wmS+
+ EH34M1qMiH5l8YNhE7swvaYiYrfDPU0GaBM1pQ==
+X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id
+ ffacd0b85a97d-4abb514607bmr54403429f8f.57.1795886170353; 
+ Sat, 28 Nov 2026 09:16:10 -0800 (PST)
 Received: from [10.56.169.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6baa3c4dsm45654229f8f.46.2026.11.28.09.15.55
+ ffacd0b85a97d-4ab6baa3c4dsm45654229f8f.46.2026.11.28.09.16.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 09:16:02 -0800 (PST)
+ Sat, 28 Nov 2026 09:16:09 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Sat, 28 Nov 2026 18:15:21 +0100
-Subject: [PATCH 3/7] drm/vkms: use the colorop states of the state being
- composed
+Date: Sat, 28 Nov 2026 18:15:22 +0100
+Subject: [PATCH 4/7] drm/vkms: add a programmable 1D LUT colorop
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-colorop-v1-3-dd79919f822b@gmail.com>
+Message-Id: <20261128-colorop-v1-4-dd79919f822b@gmail.com>
 References: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
 In-Reply-To: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -93,354 +92,315 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The composer runs asynchronously and reads drm_colorop::state, which a
-later commit can replace and free. If that commit writes a value the
-colorop already has, core leaves the plane and its CRTC out, so nothing
-flushes the composer first and the worker is left holding a pointer to
-the freed state.
+The two curve stages apply a curve built into the driver, so userspace
+can pick one but cannot supply a table.
 
-Record the values the composer needs in vkms_plane_state from
-atomic_flush(), together with a reference of the LUT blob, and read only
-that copy.
+Add a 1D LUT colorop with 256 entries and linear interpolation, and look
+the entries up in the composer from the blob it carries. The values are
+U0.32 and are scaled to the 16-bit range the composer works in.
 
-Fixes: c1e578bd08da ("drm/vkms: Add enumerated 1D curve colorop")
+Add KUnit coverage for the interpolation, including a table that
+decreases.
+
+The existing colorops and their order are unchanged.
 
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vkms/vkms_colorop.c  |  4 +-
- drivers/gpu/drm/vkms/vkms_composer.c | 92 +++++++++++++++++++-----------------
- drivers/gpu/drm/vkms/vkms_crtc.c     | 43 ++++++++++++++++-
- drivers/gpu/drm/vkms/vkms_drv.h      | 56 ++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_plane.c    |  2 +
- 5 files changed, 149 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_color_test.c | 89 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_colorop.c          | 19 ++++++
+ drivers/gpu/drm/vkms/vkms_composer.c         | 80 +++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_composer.h         |  2 +
+ drivers/gpu/drm/vkms/vkms_drv.h              |  3 +
+ 5 files changed, 193 insertions(+)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/vkms_colorop.c
-index ed557a1c6a05..01b1ed2a5991 100644
---- a/drivers/gpu/drm/vkms/vkms_colorop.c
-+++ b/drivers/gpu/drm/vkms/vkms_colorop.c
-@@ -24,11 +24,9 @@ static const struct drm_colorop_funcs vkms_colorop_funcs = {
- 	.destroy = drm_colorop_destroy,
- };
- 
--#define MAX_COLOR_PIPELINE_OPS 5
--
- static int vkms_initialize_color_pipeline(struct drm_plane *plane, struct drm_prop_enum_list *list)
- {
--	struct drm_colorop *ops[MAX_COLOR_PIPELINE_OPS];
-+	struct drm_colorop *ops[VKMS_MAX_COLOROPS];
- 	struct drm_device *dev = plane->dev;
- 	int ret;
- 	int i = 0, j = 0;
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 7a6a7875520c..2cd909bc8adc 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -247,39 +247,48 @@ VISIBLE_IF_KUNIT void apply_3x4_matrix(struct pixel_argb_s32 *pixel,
- }
- EXPORT_SYMBOL_IF_KUNIT(apply_3x4_matrix);
- 
--static void apply_colorop(struct pixel_argb_s32 *pixel, struct drm_colorop *colorop)
-+static void apply_1d_curve(struct pixel_argb_s32 *pixel,
-+			   const struct vkms_colorop_state *state)
- {
--	struct drm_colorop_state *colorop_state = colorop->state;
--	struct drm_device *dev = colorop->dev;
--
--	if (colorop->type == DRM_COLOROP_1D_CURVE) {
--		switch (colorop_state->curve_1d_type) {
--		case DRM_COLOROP_1D_CURVE_SRGB_INV_EOTF:
--			pixel->r = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->r, LUT_RED);
--			pixel->g = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->g, LUT_GREEN);
--			pixel->b = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->b, LUT_BLUE);
--			break;
--		case DRM_COLOROP_1D_CURVE_SRGB_EOTF:
--			pixel->r = apply_lut_to_channel_value(&srgb_eotf, pixel->r, LUT_RED);
--			pixel->g = apply_lut_to_channel_value(&srgb_eotf, pixel->g, LUT_GREEN);
--			pixel->b = apply_lut_to_channel_value(&srgb_eotf, pixel->b, LUT_BLUE);
--			break;
--		default:
--			drm_WARN_ONCE(dev, true,
--				      "unknown colorop 1D curve type %d\n",
--				      colorop_state->curve_1d_type);
--			break;
--		}
--	} else if (colorop->type == DRM_COLOROP_CTM_3X4) {
--		if (colorop_state->data)
--			apply_3x4_matrix(pixel,
--					 (struct drm_color_ctm_3x4 *)colorop_state->data->data);
--	} else if (colorop->type == DRM_COLOROP_FIXED_MATRIX) {
--		/*
--		 * Fixed Matrix is a no-op here. YUV-to-RGB conversion
--		 * is handled at format read time via the
--		 * conversion_matrix set in vkms_plane_atomic_update().
--		 */
-+	struct drm_device *dev = state->colorop->dev;
-+
-+	switch (state->curve_1d_type) {
-+	case DRM_COLOROP_1D_CURVE_SRGB_INV_EOTF:
-+		pixel->r = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->r, LUT_RED);
-+		pixel->g = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->g, LUT_GREEN);
-+		pixel->b = apply_lut_to_channel_value(&srgb_inv_eotf, pixel->b, LUT_BLUE);
-+		break;
-+	case DRM_COLOROP_1D_CURVE_SRGB_EOTF:
-+		pixel->r = apply_lut_to_channel_value(&srgb_eotf, pixel->r, LUT_RED);
-+		pixel->g = apply_lut_to_channel_value(&srgb_eotf, pixel->g, LUT_GREEN);
-+		pixel->b = apply_lut_to_channel_value(&srgb_eotf, pixel->b, LUT_BLUE);
-+		break;
-+	default:
-+		drm_WARN_ONCE(dev, true, "unknown colorop 1D curve type %d\n",
-+			      state->curve_1d_type);
-+		break;
-+	}
-+}
-+
-+static void apply_colorop(struct pixel_argb_s32 *pixel,
-+			  const struct vkms_colorop_state *state)
-+{
-+	const struct drm_colorop *colorop = state->colorop;
-+
-+	switch (colorop->type) {
-+	case DRM_COLOROP_1D_CURVE:
-+		apply_1d_curve(pixel, state);
-+		break;
-+	case DRM_COLOROP_CTM_3X4:
-+		if (state->data)
-+			apply_3x4_matrix(pixel, (struct drm_color_ctm_3x4 *)state->data->data);
-+		break;
-+	case DRM_COLOROP_FIXED_MATRIX:
-+		break;
-+	default:
-+		drm_WARN_ONCE(colorop->dev, true, "unknown colorop type %d\n",
-+			      colorop->type);
-+		break;
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+index c3c61037cb71..0d68de6462d9 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+@@ -120,6 +120,91 @@ static void vkms_color_test_linear(struct kunit *test)
  	}
  }
  
-@@ -289,8 +298,6 @@ static void pre_blend_color_transform(const struct vkms_plane_state *plane_state
- 	struct pixel_argb_s32 pixel;
++/*
++ * A two-entry LUT that maps 0 to 0 and 1.0 to 1.0 is the identity, so every
++ * input has to come back unchanged, including the ones between the entries.
++ */
++static const struct drm_color_lut32 test_lut32_identity[] = {
++	{ 0x00000000, 0x00000000, 0x00000000, 0 },
++	{ 0xffffffff, 0xffffffff, 0xffffffff, 0 },
++};
++
++static void vkms_color_test_lut32_identity(struct kunit *test)
++{
++	static const u16 inputs[] = { 0x0000, 0x4000, 0x8000, 0xc000, 0xffff };
++
++	for (size_t i = 0; i < ARRAY_SIZE(inputs); i++)
++		KUNIT_EXPECT_EQ(test, inputs[i],
++				apply_lut32_to_channel_value(test_lut32_identity,
++							     ARRAY_SIZE(test_lut32_identity),
++							     inputs[i], LUT_RED));
++}
++
++/*
++ * Three entries at 0, 0.5 and 1.0. The values tested here fall exactly on
++ * the entries or halfway between two of them, so the expected output is
++ * exact.
++ */
++static const struct drm_color_lut32 test_lut32_three_points[] = {
++	{ 0x00000000, 0x00000000, 0x00000000, 0 },
++	{ 0x80000000, 0x80000000, 0x80000000, 0 },
++	{ 0xffffffff, 0xffffffff, 0xffffffff, 0 },
++};
++
++static void vkms_color_test_lut32_three_points(struct kunit *test)
++{
++	static const struct {
++		u16 input;
++		u16 expected;
++	} cases[] = {
++		{ 0x0000, 0x0000 },
++		{ 0x4000, 0x4000 },
++		{ 0x8000, 0x8000 },
++		{ 0xc000, 0xc000 },
++		{ 0xffff, 0xffff },
++	};
++
++	for (size_t i = 0; i < ARRAY_SIZE(cases); i++)
++		KUNIT_EXPECT_EQ(test, cases[i].expected,
++				apply_lut32_to_channel_value(test_lut32_three_points,
++							     ARRAY_SIZE(test_lut32_three_points),
++							     cases[i].input, LUT_RED));
++}
++
++/* A single-entry LUT returns that entry for every input. */
++static const struct drm_color_lut32 test_lut32_single[] = {
++	{ 0x12345678, 0x12345678, 0x12345678, 0 },
++};
++
++/* A decreasing table must round the same way an increasing one does. */
++static const struct drm_color_lut32 test_lut32_descending[] = {
++	{ 0xffffffff, 0xffffffff, 0xffffffff, 0 },
++	{ 0x00000000, 0x00000000, 0x00000000, 0 },
++};
++
++static void vkms_color_test_lut32_descending(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, 0xffff,
++			apply_lut32_to_channel_value(test_lut32_descending, 2,
++						     0x0000, LUT_RED));
++	KUNIT_EXPECT_EQ(test, 0x7fff,
++			apply_lut32_to_channel_value(test_lut32_descending, 2,
++						     0x8000, LUT_RED));
++	KUNIT_EXPECT_EQ(test, 0x0000,
++			apply_lut32_to_channel_value(test_lut32_descending, 2,
++						     0xffff, LUT_RED));
++}
++
++static void vkms_color_test_lut32_single_entry(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, 0x1234,
++			apply_lut32_to_channel_value(test_lut32_single, 1,
++						     0x0000, LUT_RED));
++	KUNIT_EXPECT_EQ(test, 0x1234,
++			apply_lut32_to_channel_value(test_lut32_single, 1,
++						     0xffff, LUT_RED));
++}
++
+ static void vkms_color_srgb_inv_srgb(struct kunit *test)
+ {
+ 	u16 srgb, final;
+@@ -385,6 +470,10 @@ static struct kunit_case vkms_color_test_cases[] = {
+ 	KUNIT_CASE(vkms_color_test_get_uniform_lut_index),
+ 	KUNIT_CASE(vkms_color_test_lerp),
+ 	KUNIT_CASE(vkms_color_test_linear),
++	KUNIT_CASE(vkms_color_test_lut32_identity),
++	KUNIT_CASE(vkms_color_test_lut32_three_points),
++	KUNIT_CASE(vkms_color_test_lut32_single_entry),
++	KUNIT_CASE(vkms_color_test_lut32_descending),
+ 	KUNIT_CASE(vkms_color_srgb_inv_srgb),
+ 	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
+ 	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
+diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/vkms_colorop.c
+index 01b1ed2a5991..584305b0abfd 100644
+--- a/drivers/gpu/drm/vkms/vkms_colorop.c
++++ b/drivers/gpu/drm/vkms/vkms_colorop.c
+@@ -119,6 +119,25 @@ static int vkms_initialize_color_pipeline(struct drm_plane *plane, struct drm_pr
  
- 	for (size_t x = 0; x < output_buffer->n_pixels; x++) {
--		struct drm_colorop *colorop = plane_state->base.base.color_pipeline;
--
- 		/*
- 		 * Some operations, such as applying a BT709 encoding matrix,
- 		 * followed by a decoding matrix, require that we preserve
-@@ -306,18 +313,15 @@ static void pre_blend_color_transform(const struct vkms_plane_state *plane_state
- 		pixel.g = output_buffer->pixels[x].g;
- 		pixel.b = output_buffer->pixels[x].b;
+ 	drm_colorop_set_next_property(ops[i - 1], ops[i]);
  
--		while (colorop) {
--			struct drm_colorop_state *colorop_state;
--
--			colorop_state = colorop->state;
--
--			if (!colorop_state)
--				return;
-+		for (size_t i = 0; i < ARRAY_SIZE(plane_state->colorop_states); i++) {
-+			const struct vkms_colorop_state *state;
++	i++;
++
++	/* 6th op: 1D LUT */
++	ops[i] = kzalloc_obj(*ops[i]);
++	if (!ops[i]) {
++		drm_err(dev, "KMS: Failed to allocate colorop\n");
++		ret = -ENOMEM;
++		goto cleanup;
++	}
++
++	ret = drm_plane_colorop_curve_1d_lut_init(dev, ops[i], plane, &vkms_colorop_funcs,
++						  VKMS_LUT1D_SIZE,
++						  DRM_COLOROP_LUT1D_INTERPOLATION_LINEAR,
++						  DRM_COLOROP_FLAG_ALLOW_BYPASS);
++	if (ret)
++		goto cleanup;
++
++	drm_colorop_set_next_property(ops[i - 1], ops[i]);
++
+ 	list->name = kasprintf(GFP_KERNEL, "Color Pipeline %d", ops[0]->base.id);
  
--			if (!colorop_state->bypass)
--				apply_colorop(&pixel, colorop);
-+			state = &plane_state->colorop_states[i];
-+			if (!state->colorop)
-+				break;
+ 	return 0;
+diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
+index 2cd909bc8adc..e00d1d0b2f2d 100644
+--- a/drivers/gpu/drm/vkms/vkms_composer.c
++++ b/drivers/gpu/drm/vkms/vkms_composer.c
+@@ -1,10 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0+
  
--			colorop = colorop->next;
-+			if (!state->bypass)
-+				apply_colorop(&pixel, state);
- 		}
++#include <linux/bits.h>
+ #include <linux/crc32.h>
++#include <linux/limits.h>
  
- 		/* clamp values */
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index 7d18178d5320..e7ea487187bc 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -5,6 +5,7 @@
  #include <drm/drm_atomic.h>
  #include <drm/drm_atomic_helper.h>
  #include <drm/drm_blend.h>
-+#include <drm/drm_colorop.h>
- #include <drm/drm_managed.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
-@@ -186,11 +187,43 @@ static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
- 	spin_lock_irq(&vkms_output->lock);
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_colorop.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_fixed.h>
+@@ -198,6 +201,61 @@ VISIBLE_IF_KUNIT u16 apply_lut_to_channel_value(const struct vkms_color_lut *lut
  }
+ EXPORT_SYMBOL_IF_KUNIT(apply_lut_to_channel_value);
  
-+static void vkms_plane_colorops_update(struct vkms_plane_state *plane_state,
-+				       struct drm_atomic_commit *commit)
++static u16 lut32_channel_value(const struct drm_color_lut32 *entry,
++			       enum lut_channel channel)
 +{
-+	struct drm_colorop *colorop;
-+	size_t slot = 0;
-+
-+	/*
-+	 * The plane state is freshly allocated for this commit, so its
-+	 * colorop_states array is zero and holds nothing to release.
-+	 */
-+	for (colorop = plane_state->base.base.color_pipeline;
-+	     colorop && slot < ARRAY_SIZE(plane_state->colorop_states);
-+	     colorop = colorop->next) {
-+		struct drm_colorop_state *colorop_state;
-+		struct vkms_colorop_state *state;
-+
-+		colorop_state = drm_atomic_get_new_colorop_state(commit, colorop);
-+		if (!colorop_state)
-+			break;
-+
-+		state = &plane_state->colorop_states[slot++];
-+		state->colorop = colorop;
-+		state->bypass = colorop_state->bypass;
-+		state->curve_1d_type = colorop_state->curve_1d_type;
-+		state->multiplier = colorop_state->multiplier;
-+
-+		if (colorop_state->data)
-+			state->data = drm_property_blob_get(colorop_state->data);
++	switch (channel) {
++	case LUT_RED:
++		return drm_color_lut32_extract(entry->red, BITS_PER_TYPE(u16));
++	case LUT_GREEN:
++		return drm_color_lut32_extract(entry->green, BITS_PER_TYPE(u16));
++	case LUT_BLUE:
++		return drm_color_lut32_extract(entry->blue, BITS_PER_TYPE(u16));
++	case LUT_RESERVED:
++		break;
 +	}
++
++	return 0;
 +}
 +
- static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
- 				   struct drm_atomic_commit *state)
- 	__releases(&vkms_output->lock)
- {
- 	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
-+	struct vkms_crtc_state *crtc_state = to_vkms_crtc_state(crtc->state);
- 
- 	if (crtc->state->event) {
- 		spin_lock(&crtc->dev->event_lock);
-@@ -205,7 +238,15 @@ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
- 		crtc->state->event = NULL;
- 	}
- 
--	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
-+	/*
-+	 * Capture the color operations of this commit: drm_colorop::state is
-+	 * the current value of the colorop, not the one this frame was built
-+	 * from, and the composer runs asynchronously, so it must not read it.
-+	 */
-+	for (size_t i = 0; i < crtc_state->num_active_planes; i++)
-+		vkms_plane_colorops_update(crtc_state->active_planes[i], state);
++/*
++ * Apply a uniformly spaced 1D LUT to one channel, interpolating linearly
++ * between the two entries around the input value.
++ */
++VISIBLE_IF_KUNIT u16 apply_lut32_to_channel_value(const struct drm_color_lut32 *lut,
++						  u32 lut_size, u16 channel_value,
++						  enum lut_channel channel)
++{
++	u64 position;
++	u32 index, fraction;
++	s64 delta, result;
++	u16 floor_value, ceil_value;
 +
-+	vkms_output->composer_state = crtc_state;
++	if (!lut_size)
++		return channel_value;
++
++	if (lut_size == 1)
++		return lut32_channel_value(&lut[0], channel);
++
++	position = (u64)channel_value * (lut_size - 1);
++	index = position / U16_MAX;
++
++	if (index >= lut_size - 1)
++		return lut32_channel_value(&lut[lut_size - 1], channel);
++
++	fraction = position - (u64)index * U16_MAX;
++
++	floor_value = lut32_channel_value(&lut[index], channel);
++	ceil_value = lut32_channel_value(&lut[index + 1], channel);
++
++	delta = (s64)ceil_value - (s64)floor_value;
++	result = (s64)floor_value +
++		 DIV_ROUND_CLOSEST(delta * fraction, (s64)U16_MAX);
++
++	return (u16)clamp(result, 0LL, (s64)U16_MAX);
++}
++EXPORT_SYMBOL_IF_KUNIT(apply_lut32_to_channel_value);
++
  
- 	spin_unlock_irq(&vkms_output->lock);
+ static void apply_lut(const struct vkms_crtc_state *crtc_state, struct line_buffer *output_buffer)
+ {
+@@ -270,6 +328,25 @@ static void apply_1d_curve(struct pixel_argb_s32 *pixel,
+ 	}
  }
+ 
++static void apply_1d_lut(struct pixel_argb_s32 *pixel,
++			 const struct vkms_colorop_state *state)
++{
++	const struct drm_colorop *colorop = state->colorop;
++	const struct drm_color_lut32 *lut;
++
++	if (!state->data)
++		return;
++
++	lut = state->data->data;
++
++	pixel->r = apply_lut32_to_channel_value(lut, colorop->size,
++						clamp_val(pixel->r, 0, 0xffff), LUT_RED);
++	pixel->g = apply_lut32_to_channel_value(lut, colorop->size,
++						clamp_val(pixel->g, 0, 0xffff), LUT_GREEN);
++	pixel->b = apply_lut32_to_channel_value(lut, colorop->size,
++						clamp_val(pixel->b, 0, 0xffff), LUT_BLUE);
++}
++
+ static void apply_colorop(struct pixel_argb_s32 *pixel,
+ 			  const struct vkms_colorop_state *state)
+ {
+@@ -283,6 +360,9 @@ static void apply_colorop(struct pixel_argb_s32 *pixel,
+ 		if (state->data)
+ 			apply_3x4_matrix(pixel, (struct drm_color_ctm_3x4 *)state->data->data);
+ 		break;
++	case DRM_COLOROP_1D_LUT:
++		apply_1d_lut(pixel, state);
++		break;
+ 	case DRM_COLOROP_FIXED_MATRIX:
+ 		break;
+ 	default:
+diff --git a/drivers/gpu/drm/vkms/vkms_composer.h b/drivers/gpu/drm/vkms/vkms_composer.h
+index fa003af12f85..6da85efc5524 100644
+--- a/drivers/gpu/drm/vkms/vkms_composer.h
++++ b/drivers/gpu/drm/vkms/vkms_composer.h
+@@ -22,6 +22,8 @@ u16 lerp_u16(u16 a, u16 b, s64 t);
+ s64 get_uniform_lut_index(const struct vkms_color_lut *lut, u16 channel_value);
+ u16 apply_lut_to_channel_value(const struct vkms_color_lut *lut, u16 channel_value,
+ 			       enum lut_channel channel);
++u16 apply_lut32_to_channel_value(const struct drm_color_lut32 *lut, u32 lut_size,
++				 u16 channel_value, enum lut_channel channel);
+ void apply_3x4_matrix(struct pixel_argb_s32 *pixel, const struct drm_color_ctm_3x4 *matrix);
+ #endif
+ 
 diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index b7eb7033fb4b..1c5205aa6e0c 100644
+index 1c5205aa6e0c..05fba864cf36 100644
 --- a/drivers/gpu/drm/vkms/vkms_drv.h
 +++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -6,6 +6,7 @@
- #include <linux/hrtimer.h>
+@@ -35,6 +35,9 @@
  
- #include <drm/drm.h>
-+#include <drm/drm_colorop.h>
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_gem_atomic_helper.h>
-@@ -25,6 +26,13 @@
- 
- #define NUM_OVERLAY_PLANES 8
- 
-+/*
-+ * Number of color operations in a plane's color pipeline. Must match the
-+ * number of colorops that vkms_initialize_color_pipeline() creates, with
-+ * room for the ones that follow.
-+ */
-+#define VKMS_MAX_COLOROPS 10
-+
  #define VKMS_GAMMA_LUT_SIZE 256
  
- /**
-@@ -139,6 +147,44 @@ struct conversion_matrix {
- 	int y_offset;
- };
- 
-+/**
-+ * struct vkms_colorop_state - colorop state recorded at commit time
-+ * @colorop: the color operation these states belong to
-+ * @data: LUT blob, with a reference held by this state
-+ * @multiplier: gain of a DRM_COLOROP_MULTIPLIER
-+ * @curve_1d_type: curve of a DRM_COLOROP_1D_CURVE
-+ * @bypass: whether the operation is bypassed
-+ *
-+ * The composer must not read drm_colorop::state: that is the current value
-+ * of the colorop, not the one the frame is built from, and the worker runs
-+ * asynchronously. Writing the value a colorop property already has does not
-+ * count as a change, so core leaves the plane out of that commit and the
-+ * replaced state can be freed while a published frame still refers to it.
-+ * Copy the states the composer needs instead.
-+ */
-+struct vkms_colorop_state {
-+	const struct drm_colorop *colorop;
-+	struct drm_property_blob *data;
-+	u64 multiplier;
-+	enum drm_colorop_curve_1d_type curve_1d_type;
-+	bool bypass;
-+};
-+
-+/**
-+ * vkms_colorop_state_release - drop what a state holds
-+ * @state: the state to clear
-+ *
-+ * The blob reference is the only thing a state owns. Clearing a state
-+ * without dropping it leaks that reference, so every place that discards
-+ * one goes through here.
-+ */
-+static inline void
-+vkms_colorop_state_release(struct vkms_colorop_state *state)
-+{
-+	drm_property_blob_put(state->data);
-+	memset(state, 0, sizeof(*state));
-+}
++/* Entries in the 1D LUT colorop of a plane's color pipeline. */
++#define VKMS_LUT1D_SIZE 256
 +
  /**
-  * struct vkms_plane_state - Driver specific plane state
-  * @base: base plane state
-@@ -146,14 +192,24 @@ struct conversion_matrix {
-  * @pixel_read_line: function to read a pixel line in this plane. The creator of a
-  *		     struct vkms_plane_state must ensure that this pointer is valid
-  * @conversion_matrix: matrix used for yuv formats to convert to rgb
-+ * @colorop_states: the color operations of this plane's pipeline, with the state
-+ *	      the composer needs, recorded when this state was committed
-  */
- struct vkms_plane_state {
- 	struct drm_shadow_plane_state base;
- 	struct vkms_frame_info frame_info;
- 	pixel_read_line_t pixel_read_line;
- 	struct conversion_matrix conversion_matrix;
-+	struct vkms_colorop_state colorop_states[VKMS_MAX_COLOROPS];
- };
- 
-+static inline void
-+vkms_plane_colorops_release(struct vkms_plane_state *plane_state)
-+{
-+	for (size_t i = 0; i < ARRAY_SIZE(plane_state->colorop_states); i++)
-+		vkms_colorop_state_release(&plane_state->colorop_states[i]);
-+}
-+
- struct vkms_plane {
- 	struct drm_plane base;
- };
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index fd3d34dcf0fe..b05475b0f5d4 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -79,6 +79,8 @@ static void vkms_plane_destroy_state(struct drm_plane *plane,
- 			drm_framebuffer_put(vkms_state->frame_info.fb);
- 	}
- 
-+	vkms_plane_colorops_release(vkms_state);
-+
- 	__drm_gem_destroy_shadow_plane_state(&vkms_state->base);
- 	kfree(vkms_state);
- }
+  * struct vkms_frame_info - Structure to store the state of a frame
+  *
 
 -- 
 2.56.1
