@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E287F606A321
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 00:19:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98224606A321
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 00:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD9Ps6tJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdal3bPQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5202610E358;
-	Sun, 29 Nov 2026 00:19:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C5F110E358
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:19:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF23110E46D;
+	Sun, 29 Nov 2026 00:23:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 58A7810E47C
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:23:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 73AB760CDE;
- Sun, 29 Nov 2026 00:19:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 168A71F000C1;
- Sun, 29 Nov 2026 00:19:11 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 177E640983;
+ Sun, 29 Nov 2026 00:23:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F3A1F00896;
+ Sun, 29 Nov 2026 00:23:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795911551;
- bh=w0BvXEXdpkbRh7jO5xU0KhOQvVcnHeGieDLoeEYwkx4=;
+ s=k20260515; t=1795911810;
+ bh=Nk2VGEC2J4HTWrOgJLaedhz+xKZYupTrEMER+5fRqvo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FD9Ps6tJnUj8F/tkUDnvWP5gko8N86NKf8ypSdl7kop5A10dehdqXcfVD/9MxIq0r
- jta/j71JZwwCC1hWXX0fObcs0ECjTesIj8FTXjodQqJKGk3E1b++dC2ArO7tOqy8MM
- gj21GSDDQd/a1O0F0SZ30s2cEKSO9UaewT3ZaeRipkZdTMjKaIAEKOgQR9luPfpCfU
- 67VHgpXR2FpDD5FYrbX611G+dga/6HsrVI4y8oMtY984jDkKcy8Fwa53z2r1Ka+BPi
- 9OZqAsZk5khLwfPxTGRs0KOPrumNYqux4qWWyhly8zatOw62FaqnZ0HpEbToUTq3Bf
- azTjVjmW00qfQ==
-Message-ID: <sashiko-outbox-239188@kernel.org>
+ b=bdal3bPQII383zIr07QtukYtidB6ZA7tXSNyZHrY3U6I6oxo+R1O96rlCUwH/gmeN
+ VQheBKWATkmV87jDgKSC1S4E7tDsWWUx9rCgD1dPlXc3Wz8w1W5XLQ2PyL+Nx/FG6+
+ 9oyyrWLj7Vau9D97lKGf07QqLfvHIQfFJLOLsiN/jIDoMfJ+oVhtz1Ry8ehvQkq5J9
+ JNW6Ovf7noFHJQUhNG6M6yvgVuHDo3mSxiMoOSSVexkEckr7I95ILTC9SM1qC4S+6i
+ 6xO9Dk0pJ9VK6HzWqmkhO1FmGG0E1wcvYh7IoeoRkRNmms18TQstJPMx1PpEucpHly
+ NN+ltjyRg/bWA==
+Message-ID: <sashiko-outbox-239191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when
- BLOCK_DMA_WITHIN_FRAME is set
+Subject: Re: [PATCH] drm/msm/gem: defer shared GPU VM teardown until last
+ VMA user
 To: "Vladimir Bely" <vlwwwwww@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129000502.983904-1-vlwwwwww@gmail.com>
-References: <20261129000502.983904-1-vlwwwwww@gmail.com>
+In-Reply-To: <20261129000944.986285-1-vlwwwwww@gmail.com>
+References: <20261129000944.986285-1-vlwwwwww@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 00:19:10 +0000
+Date: Sun, 29 Nov 2026 00:23:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,74 +60,79 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/msm/dsi: dsi_wait4video_eng_busy() skips video sync on
-  cmd_mdp flag
+- [Medium] drm/msm: TOCTOU race on vma_ref across unlocked wait in
+  msm_gem_vma_put()
 --
 
-commit ecab5b36663485746972b4242e09b891775ae38a
+commit 465909c901566442dba60b64068077eeb1425e62
 Author: Vladimir Bely <vlwwwwww@gmail.com>
 
-drm/msm/dsi: skip dsi_wait4video_eng_busy() when BLOCK_DMA_WITHIN_FRAME is =
-set
+drm/msm/gem: defer shared GPU VM teardown until last VMA user
 
-This commit skips waiting for VIDEO_DONE and the subsequent 2-4 ms sleep
-in dsi_wait4video_eng_busy() on DSI 6G v1.2 and newer controllers.
+This commit skips tearing down VMAs in the shared global GPU VM during
+msm_gem_close() and instead defers the teardown to msm_gem_vma_put() when
+vma_ref reaches zero.
 
-> diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi=
-/dsi_host.c
-> index d92659d80f172..1f13e64a98268 100644
-> --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-> +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-> @@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi=
-_host *msm_host)
->  	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
+> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+> index 6ee0e7d146157..88a46ec3caad1 100644
+> --- a/drivers/gpu/drm/msm/msm_gem.c
+> +++ b/drivers/gpu/drm/msm/msm_gem.c
+
+[ ... ]
+
+> @@ -105,6 +131,23 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+>  	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
 >  		return;
 > =20
 > +	/*
-> +	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
-> +	 * hardware holds the DMA until the blanking period itself. Sleeping
-> +	 * past VIDEO_DONE misses short blankings and costs a whole frame per
-> +	 * command.
+> +	 * Without per-process pagetables, every context maps the object in
+> +	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
+> +	 * and the reference it holds on the object, once the last user is
+> +	 * gone.  Check has_vma() first so GPUs with per-process pagetables
+> +	 * don't wait on fences or lock the global GPU VM.
 > +	 */
-> +	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
-> +				     MSM_DSI_6G_VER_MINOR_V1_2))
-> +		return;
+> +	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
+> +		struct drm_exec exec;
 > +
->  	data =3D dsi_read(msm_host, REG_DSI_STATUS0);
-> =20
->  	/* if video mode engine is not busy, its because
+> +		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
+> +				      MAX_SCHEDULE_TIMEOUT);
+> +		msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
+> +		put_iova_spaces(obj, priv->gpu->vm, true, "vma_put");
+> +		drm_exec_fini(&exec);     /* drop locks */
+> +	}
+> +
+>  	if (!priv->kms)
+>  		return;
 
 [Severity: Medium]
-Does DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME actually defer command DMA to
-the video-mode blanking period?
+Can msm_gem_vma_put() tear down active VMAs in priv->gpu->vm and
+priv->kms->vm if vma_ref is incremented again while dma_resv_wait_timeout()
+is sleeping unlocked?
 
-The comment in msm_dsi_host_xfer_prepare() describes
-BLOCK_DMA_WITHIN_FRAME as gating command DMA until the command-mode MDP
-engine (dsi_cmd_mdp) is idle:
+For example, an existing drm_framebuffer holds a GEM object reference
+without holding vma_ref while unprepared, and a concurrent atomic commit
+can prepare it while msm_gem_vma_put() is waiting on fences:
 
-drivers/gpu/drm/msm/dsi/dsi_host.c:msm_dsi_host_xfer_prepare() {
-	/* TODO: make sure dsi_cmd_mdp is idle.
-	 * Since DSI6G v1.2.0, we can set DSI_TRIG_CTRL.BLOCK_DMA_WITHIN_FRAME
-	 * to ask H/W to wait until cmd mdp is idle. S/W wait is not needed.
-	 * How to handle the old versions? Wait for mdp cmd done?
-	 */
-}
+CPU0                                  CPU1
+msm_gem_close()
+  msm_gem_vma_put()
+    atomic_dec_return(&vma_ref) -> 0
+    dma_resv_wait_timeout(...)
+                                      msm_framebuffer_prepare()
+                                        msm_gem_vma_get()
+                                          atomic_inc(&vma_ref) -> 1
+                                        msm_gem_get_and_pin_iova(...)
+    msm_gem_lock_vm_and_obj(...)
+    put_iova_spaces(..., gpu->vm, ...)
+    drm_exec_fini(&exec)
+    msm_gem_lock_vm_and_obj(...)
+    put_iova_spaces(..., kms->vm, ...)  <-- unmaps active VMA
 
-In video mode, dsi_ctrl_enable() (which replaced dsi_ctrl_config()) sets
-DSI_VID_CFG0_EOF_BLLP_POWER_STOP and DSI_VID_CFG0_BLLP_POWER_STOP on all
-controller versions so the command engine transmits during BLLP, with
-DSI_TRIG_CTRL_DMA_TRIGGER(TRIGGER_SW).  When VIDEO_MODE_ENGINE_BUSY is
-set, waiting for VIDEO_DONE and sleeping 2-4 ms ("to skip BLLP") was
-written to advance past the current BLLP into the next active video frame
-before writing REG_DSI_TRIG_DMA, so the transfer is queued for the start
-of the following BLLP rather than triggered mid-BLLP.
-
-Gating this early return on DSI 6G >=3D v1.2 conflates the command-mode
-MDP idle gate with video-mode BLLP arbitration, removes the wait without
-accounting for triggering TRIGGER_SW mid-BLLP, leaves DSI v2 and
-DSI 6G < v1.2 with the two-frame wait, and references the removed
-dsi_ctrl_config() function in the comment.
+Because vma_ref is not re-checked after locking the VM and object,
+put_iova_spaces() unmaps and closes VMAs that are back in use, causing
+IOMMU faults and causing the later msm_framebuffer_cleanup() ->
+msm_gem_unpin_iova() call to miss the closed VMA and leak pin_count.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129000502.9839=
-04-1-vlwwwwww@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129000944.9862=
+85-1-vlwwwwww@gmail.com?part=3D1
