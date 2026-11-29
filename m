@@ -2,64 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFBC606A330
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 08:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F99C606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 08:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECeXzZdV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzTCS5TG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD6C310E258;
-	Sun, 29 Nov 2026 08:18:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0AB510E221;
+	Sun, 29 Nov 2026 08:23:21 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 15A4310E258;
- Sun, 29 Nov 2026 08:18:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D453F10E221
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 08:23:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2AE35600BF;
- Sun, 29 Nov 2026 08:18:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6D81F00896;
- Sun, 29 Nov 2026 08:18:11 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E6CAF60CEB;
+ Sun, 29 Nov 2026 08:23:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1DF1F00896;
+ Sun, 29 Nov 2026 08:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795940301;
- bh=UrJ5fx8k9WbVLz+Punv1CanowUnRXZB8W5VfmZd9wxc=;
+ s=k20260515; t=1795940593;
+ bh=VAxXv+8Prko5eoV+TQWlSzG1k66pXd2uB92r0HzXaDE=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=ECeXzZdV2nAbb++AMRrHvCU2rKfzu+Lglitesx8Z2ZcJPmGY+m1+NuSAEGqoBdbUY
- zDQzGZgRkO1jSYan10E5kYpWZQBA66Ih/0t5UNVDt8Xx44pOP5ZzAjFp20dbiw4xHR
- A2BZ0GwsY6pRuME3Acz9fG0Qidii/AkiXAqKdFBFD0uLXyAlkdJCaYvBBb1roN333e
- /GfEzl4xFz7kQGc4fBVK4vHtZZFY/FPFGOXQTvSanDlWKDXwap1c9Ir6v5uM/I00Qx
- +fRruupqFE1lpNOl8lg6ZAaLPRXbSFt8lJ5chheTcJ+bTrV5lraiIAhHqSB2p/IzlH
- LBPPP/PU6b6tg==
-Message-ID: <9e53464b-b473-42d2-b3c9-b05254c69bce@kernel.org>
-Date: Sun, 29 Nov 2026 09:18:08 +0100
+ b=ZzTCS5TGvuxAuCQ7fHF07g6vp8kHgJfqd7/uzxbnJUpeXhEolgEcrzrFkGSEhT4/0
+ b3dt8cUuVutpMyMMmEetoB16tqJ1UniqANRIoxt+oKIoFLJGsWDh+snprlbbRvuvy+
+ 2opLR2jc0g+8lhTwGxzMoNXnvbF8gc/fOl7ylxka8+5K6xK84CIcTWnvQFpjGOIbzR
+ RETlpl3y88G736RzhpT6kUpeg+oH21BDIB0vP+DH8DGMgsQqKRlgNhYWM+jCb7HFst
+ BQ7o3qrSet5QMLawaywfTYK5VeEIjj4qcc+TtuREWwX8nZ7zzv9JB+y1NuaOXIxQBm
+ E481lwfD8u8qA==
+Message-ID: <e288a359-8d00-49bd-99ac-eacea104f856@kernel.org>
+Date: Sun, 29 Nov 2026 09:23:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] arm64: dts: qcom: msm8916: Disable disconnected DSI
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Rob Clark
- <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: panel: Add Novatek NT37802
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Krishna Manikandan <quic_mkrishn@quicinc.com>,
- Luca Weiss <luca.weiss@fairphone.com>,
- Del Regno <angelogioacchino.delregno@somainline.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Mahadevan <quic_mahap@quicinc.com>, Richard Acayan
- <mailingradian@gmail.com>, Danila Tikhonov <danila@mainlining.org>,
- Robert Foss <rfoss@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261111-display-msm-of-graph-v2-0-fdf8fd97f49d@oss.qualcomm.com>
- <20261111-display-msm-of-graph-v2-1-fdf8fd97f49d@oss.qualcomm.com>
- <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Jayant Shekhar <jshekhar@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261109-jshekhar-nt37802-v2-0-a8e9efdcabd7@oss.qualcomm.com>
+ <20261109-jshekhar-nt37802-v2-1-a8e9efdcabd7@oss.qualcomm.com>
+ <9b05fd08-7bfc-462b-81b8-a560350f4235@kernel.org>
+ <c19f662d-8d04-47c9-a458-838e46521f2d@oss.qualcomm.com>
+ <6f256993-24e5-457e-bcba-7bad2defc9ee@kernel.org>
+ <1e6971ec-41a1-4195-a46c-d267e1ced071@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,9 +95,9 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+In-Reply-To: <1e6971ec-41a1-4195-a46c-d267e1ced071@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,28 +109,71 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27/11/2026 15:27, Konrad Dybcio wrote:
-> On 11/11/26 6:45 PM, Krzysztof Kozlowski wrote:
->> MDSS DSI and DSI PHY is useless, when nothing is attached (no panel
->> description in DTS), thus should be disabled in DTS.  Linux MSM DRM
->> drivers will also fail the probe.
->>
->> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> ---
+On 27/11/2026 05:58, Jayant Shekhar wrote:
 > 
-> It's not useless in the way that the hardware could still be cleanly
-> shut down (which the driver could be made to do), since even a device
-> without a display may have the bootloader initializing parts of mdss
+> On 13-11-2026 13:19, Krzysztof Kozlowski wrote:
+>> On 12/11/2026 10:37, Jayant Shekhar wrote:
+>>> On 09-11-2026 18:48, Krzysztof Kozlowski wrote:
+>>>> On 09/11/2026 07:27, Jayant Shekhar wrote:
+>>>>> Document the Novatek NT37802 AMOLED DSI command-mode panel.
+>>>>>
+>>>>> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>> ---
+>>>>>    .../bindings/display/panel/novatek,nt37801.yaml    | 49 ++++++++++++++++++++--
+>>>>>    1 file changed, 45 insertions(+), 4 deletions(-)
+>>>>>
+>>>>> diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> index 1b38c1d0af68..be318cc84d52 100644
+>>>>> --- a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> +++ b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> @@ -4,26 +4,30 @@
+>>>>>    $id: http://devicetree.org/schemas/display/panel/novatek,nt37801.yaml#
+>>>>>    $schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>>    
+>>>>> -title: Novatek NT37801 AMOLED DSI Panel
+>>>>> +title: Novatek NT37801 and NT37802 AMOLED DSI Panels
+>>>>>    
+>>>>>    maintainers:
+>>>>>      - Krzysztof Kozlowski <krzk@kernel.org>
+>>>>>    
+>>>>>    description:
+>>>>> -  Naming is inconclusive and different sources claim this is either Novatek
+>>>>> -  NT37801 or NT37810 AMOLED DSI Panel.
+>>>>> +  Naming is inconclusive and different sources claim the NT37801 panel is
+>>>>> +  either Novatek NT37801 or NT37810. The NT37802 panel uses the same common
+>>>>> +  DSI interface and regulator supplies, and additionally requires EXVDD.
+>>>> What is EXVDD supply? The example DTS suggests it is something fake.
+>>>
+>>> Its not fake, it would be something like below:
+>> OK, how is the pin named on NT37802 side?
+>>
+>>>       display_panel_vdd: regulator-display-panel-vdd {
+>>>           compatible = "regulator-fixed";
+>>>           regulator-name = "display-panel-vdd";
+>>>           regulator-min-microvolt = <1100000>;
+>>>           regulator-max-microvolt = <1100000>;
+>>>           startup-delay-us = <233>;
+>>>           gpio = <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
+>>>           enable-active-high;
+>>>           regulator-boot-on;
+>>>           pinctrl-0 = <&sde_disp0_vdd_active>;
+>>>           pinctrl-names = "default";
+>> Looks like something for backlight honestly.
+> 
+> 
+>   This is a panel power connection, not a backlight supply.
+> 
+>   Its purpose is to let the panel use a system-provided DVDD rail.
 
-But drivers don't do it now, do they? I think they fail on missing
-endpoints for panel?
+VDD is already in the binding, so that's why this looks suspicious.
 
 Best regards,
 Krzysztof
