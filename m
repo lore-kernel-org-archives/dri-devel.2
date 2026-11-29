@@ -2,126 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31E6606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 16:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB51606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 16:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TC/cBuaY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASJA80yW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B03310E23E;
-	Sun, 29 Nov 2026 16:24:44 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010063.outbound.protection.outlook.com [52.101.56.63])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B35710E23E
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 16:24:38 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i/YFz5/XnXo3Lyhjk0FHJfrhrFsI/hYkRLDt3ZH/kCMK+l4tDldbtPs/Tfd7Y64etNQv6jmLkyvj0IZfh9Jw+Y2sVTk73kGHn2W+c2JkfHPCmK1DBH55yyA/modlmjOZGBxto07FkPML4sNFxzIwxpoU4v9qeAH5dOtuuYomijuthe19uPu2soRi3FgB6PpR+wv4m4hKX6X3fuSKY3G31EdzPE3KqJ0LO+55Rks2TeqBI58HzgXcRuWBoD2d5ZrBisB4UbjocsSbfRZ3vLobmw7/VkLmmU79C1JSi4Is9j5vmdlH76JEykdmvJyUYHnUEaYdLzLXWXygtxzY4skazw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
- b=BFxzRH9GFdxyIUvUpR6veS2CB/ALkNoQ0v/3RrXEDratQbAAvmGboREozkiaki+5lw2TO5JfNmJWZ6CEFlhRpCOboDXaO+Unh63G979xQnXb+TX88VeQFsPiJv1wUjHLTQVvEIJdiM9hRcoHV0+3BcyKCPuWKGieiUgYp5JWGSsHrURViJmNJVb9b8f3C200KUMd2PrijTlmGFDRO+96yGPAlL0MCdig1qLKJwNvEjy/gaZgnLwShNb0PMc2O2preu/kncQOkUFQg5KFksfKjjVmbB+jW3SCw26OHa836wFS9YsMabIR7NolioiueSZkcUx30JqEjnq2QM9sl+yzUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
- b=TC/cBuaYPDQM66uAMhKxbGBuvnm5jPKeLzC8/sEjY7lTryZK4DsPjsGcNdDbxOx7KLe2qWoDjUrd2DnJLapx3RnkPjCNS48+LrSuozmsIyTmpsXtbJcCO6GW7/4PIInWeHeMogcw9vWlvS+OT5Hn1lIOIyD1CxSrv9qzleL1x0u4cCvpXTTHXf0WBW/Vf93F6admuTuu+/BQ2UWK8P5M73R9fMSqr3xsKnYkz4Jj3t1NecoHseW9L2/7nxAMoU5uSU2eyOFzscNBAg05BbI61j7grANFn25zuI7Jdw/0EfvGBAPrE2u+l5aWWB0BwTjfDzznqzjbF5l08f8GLB9hzg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL3PR12MB6473.namprd12.prod.outlook.com (2603:10b6:208:3b9::16)
- by DS0PR12MB8414.namprd12.prod.outlook.com (2603:10b6:8:fb::7) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Sun, 29 Nov 2026 16:24:34 +0000
-Received: from BL3PR12MB6473.namprd12.prod.outlook.com
- ([fe80::778:72e1:e792:df81]) by BL3PR12MB6473.namprd12.prod.outlook.com
- ([fe80::778:72e1:e792:df81%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 16:24:34 +0000
-Message-ID: <bd632d18-41ca-4dd4-8694-e31e91df53fb@nvidia.com>
-Date: Sun, 29 Nov 2026 18:24:30 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next v2 3/3] RDMA/mlx5: Try pinned revocable dmabuf
- import by default
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org, dri-devel@lists.freedesktop.org,
- media-ci@linuxtv.org
-References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
- <20261129-mlx5-pinned-revocable-dmabuf-v2-3-830a412a3369@nvidia.com>
- <sashiko-outbox-239770@kernel.org>
-Content-Language: en-US
-From: Edward Srouji <edwards@nvidia.com>
-In-Reply-To: <sashiko-outbox-239770@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::12) To BL3PR12MB6473.namprd12.prod.outlook.com
- (2603:10b6:208:3b9::16)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL3PR12MB6473:EE_|DS0PR12MB8414:EE_
-X-MS-Office365-Filtering-Correlation-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|6133799003|56012099006|10067099003|261102130727099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: fmTVbzsqXPKOj6bSdFkN8p4+SkzW6Be5k2gruPA1SyVeeh9olgWkRY7JHmmmPqFxHT/x+8zc5eexXqkhkHw/plTo2PyVx89ndxsCfZfSpM96qYKQchy9D0Br70tgmXXJQq4le3xD6qBFixlSfv9D2COicTNPealqYu2BE4aXinEUX0KSgfN16oYC521am9WULFqMkXt1BRGD4y5t//OZ2KMv9Q3D8BnJHLhtW6tqDnchrisi3WiMrMTkp1NAp6QXl36584vwBODHaBl3dpzRAbprrAAJDMuw2JToZvOahhYJlaA1l6mMjr8aJ5jhvJiQcNJ/4O9TBAVR8A+vvQipYGd366YRZyMpNGzlo9I81U23bBFv4AdXP59ZmFA7VeM0uWs30aQXZE899yPVqqaWGDN8bVxSqrNn2WNU2EBLSU079+48rqd850Y2iXF34h6Nis5+ojNM1823JC8T2yqsPF1xMtkfs6GFviOUOyjZfy/e8AkDowsbChmvRYGDYTi8mrXsu0tVRD0UDkehelaD5xhIR1+GOBQI8dhz/ni4oYQ0/CzAuwGD3qV3Ns6rxTbLYjxNNwToAeNa7rgzx+v6QhI1+AWBtNyfijhhvJZ4dUpJ+nksMC7DKKvNyBPJlkra//qjkZ+N1TI05Rk1Dj7uZ8TlYOP1x2vJzegRM2YUJrg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BL3PR12MB6473.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(6133799003)(56012099006)(10067099003)(261102130727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b3FNWno0NnEyWEpna3JyWXNBY3FrSVdkZmJsRG40MCtrbmh6TGxCQVErQXli?=
- =?utf-8?B?TFhYOG9IUWtlNzdCaHh2Qkt6d3ljbGFYM2ZsdE1Ka2cveXFPekNHY0l4M1V5?=
- =?utf-8?B?ajg3K0daVHl3UGtwNlhzdFNGdG5WNGw3V3RiOG5ucEJEeHM1YlpaY2Jpbm51?=
- =?utf-8?B?Wk1Ra3FhbnlxVHRsSkRjUFEyaVBJeHNKQ1hxN0ZxaWNzamIxdHVpb1VGSFN6?=
- =?utf-8?B?WCtTM1NHeHhvTTN2T2FFNE0vbWNseGlvU1RtMDRyV2JqTFdDQU5oMnpHYlFW?=
- =?utf-8?B?dE5oVUpnUjN1aVQ2QkM4SXd2ME16cWRoUTlUQnZKc0xJcy9HcHlqdVBWVG9C?=
- =?utf-8?B?MCsvTHM4azBURzZjWkpUb216N25tRnpQOHlwbVRwcU9QRGw2ZVJ3N2h3K0hn?=
- =?utf-8?B?M3N0VkhZTXU2K2dKRDl4TnZjSlRwSDNKUTFxYWR0VndRZFN4TVFzYklOaXIv?=
- =?utf-8?B?MUJndG9jWUcxc2l3cktRY2ZmTzJUZnhsN1JmamNDMzZiWUxNV1d1Y3VKM2lB?=
- =?utf-8?B?dlFSZURqdDRRci9QWlY5S20yMU5WNVhwWVVQZmFuQmVzRHlJcmVLWEc0bWhG?=
- =?utf-8?B?UGhDM2FPUUI1SHdzRXo0WUxvRkVXdGF1RUlHM0lWdGhuNi81bmpzaEJpbG1K?=
- =?utf-8?B?Wk04OHI0QXprUnBRN01aWnlZYWtYZGNmeUxmT0tDMFVrRUFQVHRiTVphTDVz?=
- =?utf-8?B?Sm0rVXhUT3dXOCsxejIxM2duREFtcFFXK0RTRjYvemZZVVFubHF4TEpWR0Zn?=
- =?utf-8?B?RzZjVFNDNGRVbXk5VTZtM1hoay9lYWVhVlN6M3d5Zyt4WXA3SnhHNHhXWXNQ?=
- =?utf-8?B?ZDVBTVJVU2RLRTM1c0hmR0VqOVFFa3dBbUo1Y0Q0TFBNekpScHhSYXVxNjN5?=
- =?utf-8?B?ZW9RQUJHSng4V3BlVmtsRlNGRWowZTZXOCtuQTZOYThOc0gwSU9IbnNxZlcx?=
- =?utf-8?B?RWREVnBLRVF0cnNiWnVJVUJ4OU1LM05yUWhwZHRZa29IRE1nRnRtcklnZ1Zr?=
- =?utf-8?B?elZtN0UreXhKYnFPbVFyUkZ0SE1LREpqV0pKd0ViWVhUOEJUWWpoWnVQT3JG?=
- =?utf-8?B?VTgrQy9mYkJnbU1vNzhuUnhXQ09NZVNnY01SZWJCdUFpRFBZb3NRNWlObm0z?=
- =?utf-8?B?L01jK090UURzWEQ4Z0hXSWIxUDhaUmVjaHhwMWRpNDc5S3VMWjdiUmxYOFZK?=
- =?utf-8?B?dHZYS2ZIZG82YWJIZHRCczhqeGhEQUkrc2RSYnJIVTZwSkRTdHlJejczbHNu?=
- =?utf-8?B?eEJRMlprdGZZSzQzOXkxRkpidk00MktKUDVCZXkyZkszb0pVQTllRnkxZW9X?=
- =?utf-8?B?SSsrYlZBWXJBdzBVeFc3bkk0bzRIdmhHbDBDWFNaanhDc1pJZXdoVGJsN2Rq?=
- =?utf-8?B?NzNJRHVzb2swN1lzclpGODFEYXVYWmU1anlFMmtBdEFUNFNVWUdXNlBmRUgy?=
- =?utf-8?B?RXA4RVJ4cHZ0K3M5bDNRT0NvdVJDTEhmSnlPMTVha2xiU3ZkcENBYVA0UmZQ?=
- =?utf-8?B?ZEYrbnVIZDg1Q1hXQ3FTNzlnSWlVMW5maCtVZ2MybU52VXBTb1QyR0JJN0Q2?=
- =?utf-8?B?RHI2YnEzd1ZnS1lBVjVTeW11OVBBVWFFb3F3YlB0SC9tS1p6Uy8xSnJLTy9Y?=
- =?utf-8?B?UXIzbnVCWE1EYjJpZi9IeTRSOG5XcFl2M0hxMzVwdzliQU1qWU1PZmhMWVZv?=
- =?utf-8?B?QUwreFhRc0xwbUd2SFpRRWVmQ1c1bTlNMjlmL25iNDV1Uk0wTDVBWXYveTlx?=
- =?utf-8?B?NkFRS2RYMWhJKzlDRzNJV3JPRlJnVldHSXJSbnUwN3Fuc0srVm5pMm81elNk?=
- =?utf-8?B?aW1nTktsamtwRHF5T09SRDNSRDRUTG9UOGkzUXVUVDBUbGQ2Y01MTytvdEhy?=
- =?utf-8?B?OS9ucTFsZTltcDVvWTRhRmE3TkVkc01rQzF0TUhZN2FMQjU4Ty9Ha3RqNFg0?=
- =?utf-8?B?R0ZDdkdmV01NcUpaeEVoZmZ1Zkl6NDU3SHp6ZTVXM3FCN2RhU2ZMQ0lmTkh6?=
- =?utf-8?B?Z3JFZ1BqVW50OGR4bE9kMzdpQUxrWHBRV3JjSnNpM3h3TTJRT3FLWlN0R1lG?=
- =?utf-8?B?MlkwUlVNd3dPbHQ5cW94OUtRc3RvYkQvK05nRkhuZStDYnN4ejJkNnRxbnJJ?=
- =?utf-8?B?Sk5PeUZ1ZEpEQTFXVmNKbGxqcUxodXh4TUZGVDIzNmQzUWN0Z3YxN3V0RUNm?=
- =?utf-8?B?Vit4VitrbjkyN0ZMVmdsc0VWL3lyMVBNU0lqMENnMEo0RmE5R3VKUW12WWhC?=
- =?utf-8?B?bVptYnBmM3VNcFVWRnJpVThqekgrZW8xKzdpL0J4a1orS0pyVEY2WXZHMS9E?=
- =?utf-8?B?QVR2UnJ6QmdFSFEyaHZ4LzBEaFFPcFI5YStmVkFQY1VKZU5UTExTdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
-X-MS-Exchange-CrossTenant-AuthSource: BL3PR12MB6473.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:24:34.1117 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fow+tjx0c33t6LS+PzXMvnZDLfIQXbmm7nihdxJ7JP2SbUqrXlqpsvizHCzucEu5lqwmFWuBD3ScWQZDtNeKEw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8414
+	by gabe.freedesktop.org (Postfix) with ESMTP id E02A810E066;
+	Sun, 29 Nov 2026 16:59:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F2EC710E066
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 16:59:26 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B6CE8416C0;
+ Sun, 29 Nov 2026 16:59:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CAF1F00896;
+ Sun, 29 Nov 2026 16:59:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795971566;
+ bh=+y8L4Bm0LsgN4Z7cImaghDbaoc59sgRdeEdCMaO8VnQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ASJA80yWkIQ3UstI8vshv8k9cfVio6UE4Ob6vh/ugEHGVaXuqo4CPikH0fin1voez
+ uFRRKHUzPHnnZTMoo5FVMo7HHnwcDs1SO5T9a4ZplKqUmE3ukCEKVL0VZvMw1UlOOq
+ apIyyyI6XBiGxZVBuOV6qHRbt9Cz27r2ZEjk2bW4+AwxcXvME8TmjVnKzW62Kxwnhi
+ sM4RKIHrfvp1UEvEFlYRKg0mTlL3ONiytcWWunfgVj9u+K5gjXAwm1yuIQPA/QjVs4
+ zgJgz3ZjH4Eo01xp71otxzijChQBpvs5NY9dt/7CcEuQTVVuoYQmLUm+Yxv7Z6V04s
+ Qonyz6S8ucX6A==
+Message-ID: <sashiko-outbox-239819@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/nouveau: fix PCI device reference leaks in dispnv04
+To: "Jaeyeong Lee" <lee@jaeyeong.cc>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261129060000.274231-1-lee@jaeyeong.cc>
+References: <20261129060000.274231-1-lee@jaeyeong.cc>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 16:59:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,69 +47,48 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/nouveau: Fixes trailer cites wrong commit for dispnv04
+  pci_dev leak
+--
 
+commit d77cb05c2913f228ea0d6d6679426ec339d32cca
+Author: Jaeyeong Lee <lee@jaeyeong.cc>
 
-On 11/29/2026 5:45 PM, sashiko-bot@kernel.org wrote:
-> External email: Use caution opening links or attachments
-> 
-> 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] RDMA/mlx5: user-triggerable WARN_ON(!page_size) in
->    alloc_cacheable_mr()
-> --
-> 
-> commit 3a4c35010e9f8b10e62196ece5aade6e6065212c
-> Author: Yishai Hadas <yishaih@nvidia.com>
-> 
-> RDMA/mlx5: Try pinned revocable dmabuf import by default
-> 
-> This commit attempts a pinned, revocable dma-buf attachment by default
-> when registering a dma-buf MR so that the mkey can be sized exactly,
-> falling back to a movable ODP import only when the exporter does not
-> grant it.
-> 
->> diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
->> index 3c59cfbbbd19f..0ba82356963dd 100644
->> --- a/drivers/infiniband/hw/mlx5/mr.c
->> +++ b/drivers/infiniband/hw/mlx5/mr.c
->> @@ -443,7 +443,7 @@ static struct mlx5_ib_mr *alloc_cacheable_mr(struct ib_pd *pd,
->>        struct mlx5_ib_mr *mr;
->>        unsigned long page_size;
->>
->> -     if (umem->is_dmabuf)
->> +     if (umem->is_dmabuf && !to_ib_umem_dmabuf(umem)->pinned)
->>                page_size = mlx5_umem_dmabuf_default_pgsz(umem, iova);
->>        else
->>                page_size = mlx5_umem_mkc_find_best_pgsz(pd_to_mdev(pd), umem,
-> 
-> [Severity: Medium]
-> Can userspace trigger WARN_ON(!page_size) right below this when
-> registering a pinned dma-buf MR?
-> 
-> Previously all dma-buf MRs took the mlx5_umem_dmabuf_default_pgsz()
-> branch here and checked mlx5_umem_dmabuf_find_best_pgsz() later in
-> mlx5_ib_dmabuf_mr_update_pas(), which returns -EINVAL without a warning
-> when page_size is 0.  Now pinned dma-buf MRs call
-> mlx5_umem_mkc_find_best_pgsz() -> ib_umem_find_best_pgsz() in
-> alloc_cacheable_mr().  Because UVERBS_METHOD_REG_DMABUF_MR only checks
-> that offset and iova share the same sub-page alignment, a user-supplied
-> iova where iova + umem->length - 1 overflows u64 causes
-> ib_umem_find_best_pgsz() to return 0 and hit WARN_ON(!page_size).
-> 
+> drm/nouveau: fix PCI device reference leaks in dispnv04
+>
+> pci_get_domain_bus_and_slot() returns a referenced PCI device. The
+> nForce arbitration and clock paths pass that device directly to
+> pci_read_config_dword(), losing the pointer and leaking one reference
+> on every invocation.
+>
+> Keep the bridge pointer and drop the temporary reference after each
+> configuration-space read.
+>
+> Fixes: 2fa6d6cdaf283c05 ("drm/nouveau: deprecate pci_get_bus_and_slot()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 
-Already addressed in v1: 
-https://lore.kernel.org/linux-rdma/sashiko-outbox-238738@kernel.org/T/#mf3002ed7cdefdc2b7f21dd9511debb84ff6bc0e7
+[Severity: Low]
+Should the Fixes: tag point to 6ee738610f41 ("drm/nouveau: Add DRM driver
+for NVIDIA GPUs") instead?
 
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com?part=3
+Commit 2fa6d6cdaf28 ("drm/nouveau: deprecate pci_get_bus_and_slot()") only
+replaced pci_get_bus_and_slot() with pci_get_domain_bus_and_slot(), and
+pci_get_bus_and_slot() already returned a referenced struct pci_dev that
+required pci_dev_put().
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129060000.2742=
+31-1-lee@jaeyeong.cc?part=3D1
