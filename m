@@ -2,94 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1284606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 08:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FF8606A323
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 09:09:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JxaScGg8
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=h28a5dTs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E4CF710E4BC;
-	Sun, 29 Nov 2026 08:49:30 +0000 (UTC)
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com
- [209.85.222.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A3CEE10E4BC
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
-Received: by mail-qk1-f177.google.com with SMTP id
- af79cd13be357-9497a167a6aso1214830285a.1
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2356310E222;
+	Sun, 29 Nov 2026 09:09:19 +0000 (UTC)
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com
+ [209.85.222.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F4D410E222
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 09:09:10 +0000 (UTC)
+Received: by mail-qk1-f181.google.com with SMTP id
+ af79cd13be357-93f2f2edb19so795201185a.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 01:09:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795943349; cv=none;
  d=google.com; s=arc-20260327;
- b=GFT/FDZRjhA2zQLL5U6Zl0VoWPGUq5QcrA2feEWK1e5YMp/KfpaMqTBfClLbW+tR21
- gTXcV2sxkJc98d0UWmiPg2p6HUox++6IVXgfWeZrPUJodWgbvoxeauhjo2xiuWvS2CNq
- u88ycEr5oawDpWOkaB3XNTbHvRfzVkiG8KrmsalM7mdqfPct4ksVN2B/YqFgnozuPNXQ
- prh4TvZTFsqX8t/SaZmKPtnv98sSfyW64RqOQwCcs2prb0N22mRaVW6rTUXxydsx1Xz6
- kjRG/ErJMhoi0pxcnMDfNnXzP9Hjs5KzbifjPYQhMVts4r/Hq05sw+zHTG+0CE5xiXEo
- ZQvg==
+ b=Yr6mFgGSfNpLlUJ9UO63DVk4KvoJysDcEwkZQjmD7YUWg8lOgZwaL6B+gbd/2bs0OU
+ QHWLMMYA2XjwEIBD3bsci+fL5ENevS2AEq+fk7fm/rdI2J+hqHaEof87bxnbhA9JAGjD
+ ERZjbCRQQBjIOFz8Pqeoq8mfgH+Ny8letgCsYh9/ZEK63M386FDYPkvKie8vRSSrXB+r
+ eHTwiRO+NOrv8N9QE2Npb2ZU5Qb0grTomnTe8mmJTzo5siIqkW4gBhfCFspmPYHzQv0Z
+ wpZlDHUHUI3Rwz3pCOgELDzqmLI/DoKliHcc76J4jzImB/mzOEzsZP3mziVUuPcRCwyi
+ akWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
- fh=xY7VMhvvzsQkoYoE8IIPDnR1q4rPoEcRKR+ZW3XfwXA=;
- b=Q/VFfQhujl8GScaKwyQxk+TQ8Gg2tB8/c9uXWRrpZg/uv57gz6I6M+NcuEVnpDxy9p
- Yb9auwGscvRam5gLuh7+lYBgnCW0k9chxXGydGEmIsXVQAFhFBvtX9k9BXRqH3eL3OD0
- nsFOrxgoT5/CIeLcmwjc11KX+cs0E+BBFBSzr9HtcYsBGnsuKw/Q62wLCMMrmdKRDOYH
- H4pMoteWcZCw4Np63YaxWJzWelP8+dm64WsqS1NVbaMLY45HXgiutMkM1qN1vOJ9ZkC1
- naG+yPoEQfa2Jb1/sbMsjjlm9CbhpHp3Y1KEiQfM5uRi05OXjhSxJEcZhd1onkLrmiCE
- NihA==; darn=lists.freedesktop.org
+ bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+ fh=pycHNigozpLoM8biZXPG1a19zlvTT43OcTL/oN6kF8s=;
+ b=cKVllDNE2G6cwDtcPv8uXs2dkqEgRfGhKdSwW7UG7C0u4XurUgT2PMHCr+1+1AG6nN
+ a6MovB4lHuIEZ63PZhszFKd3mvBBIyfxSr8rEmsDTz3YKdMNuy18lfVIBvAOdy4OXKfv
+ v5JiU3Qq5cmTOlWqAH4Lkx9jU3utpoH0T+Sk9SgfLUVjic7dSJ0mJ/0S1zTcCvQSHDJM
+ Vz0+VoiCnKGAczZKDSS+yN+bUAxYZ4rHHvQUs/BvjRFo2oofLp1NN0GFE+pQFCUjGVYx
+ ++P88vSkMFx21ufYFZIDyEthx4D0GeUonTnFcO89Ny0/lgKgbPjXWrFc5USlEqNhZ7Gx
+ 55NQ==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162;
- x=1796546962; darn=lists.freedesktop.org; 
+ d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795943349;
+ x=1796548149; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
- b=JxaScGg8/0EjP14rDxPyW8cTumOVrxlm9VBlhASR+rYZ3Ok2bvlSQN+TdafE0cfswz
- f9K3vtHIT2SG9aGugHAZ1dJ8T8QcCqyDvWFhXyd9MNVE1qghvFzULxMHOIQeaQhl4WRP
- Hf379nwSId2QODNHIOPOFyBDX92sZAqUwZc1VeoybymWTeIqNnVY7leWar3215XwxcAe
- 7jax69NvjJO90Vq3Jq1FvaDe1VpqBtIQwJdjQajsGfqps5BC/aD5oB5tYt7VBZQx13Fs
- jsyTab8hA538RKYTHSi18edh8GQ+fNaktoRXfXEaTvOs3MHIemfwTSDUh97XDlWUUOpx
- XkGw==
+ bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+ b=h28a5dTsGdLqZg/8Qgbn1ZXM24iKhuiSJbibYwBrC9qwQPLPUBP8A33VQee1a0MN74
+ o4FUQArCZ2I267/aQO9rJHfvG11MNAHRfGEp/tiy0NgQ9BViumaEtzVWot8rMb2NJVqB
+ tguWjuqDU9dFuA8dxbSFsSq/SnXWOOjQqC02d7NLyZp1kEt/kUrHYmAK+W4myzqA0C1t
+ 4+gPhbFTZLY2sW7F+6tK0/fOrgB8qS5O743J9H5WqrrLsmcHidhkZbxbVNzqlIOBEcHv
+ qQG9WR8j7FtNzbFNA05OZ3HLTfWGTZ27gBQrLoLvhGo6DARRWDf9gRkj9V0AipkTiKfa
+ 8Dvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795942162; x=1796546962;
+ d=1e100.net; s=20260707; t=1795943349; x=1796548149;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
- b=tpqOGmekCx4yJGuEu7dPYw6xBKPQhmFJATktdo4whgNW0gkWMRXBKmcgeEFBXIQHbP
- LUvX+T8Cb6EPf6D8XluEP3O+ZVakyjPPj6lgKjNZEjJ91XYlzc6re+NZDXWNWYEwgiiw
- mgHHrOcpvGBciu7oRSSAkumy7+bLeA5gUf7Mo2ChY0xUW7H/zcv70QsjrG9z+aQRNwx/
- vmJt6EMlR43CrnDOuc7bK5HeeKgLQXnjTN5XNa68p3yKSVoNwb2Qtlajrau0XdoTVzDX
- +9sZSXHczCOc8az1FckktBZlXEHsJJrVEYtAjvvUtqBiuV4EKluWHpOrEqy2PhZoISHo
- 9l4A==
+ bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+ b=itYciwby0o/4mC9t1Q0mAFz5hRpZLPVHicqQW5ovEejiaFRldcWanUcX3ZkmtXuKFH
+ l6Heb3EFsxH7JRK1OKE/eNzl4JrXEosszjKW3tzqY+3KUsKWVajaal5lPNU722KtantW
+ wfTnKPMn6RK+rXyAh/3Dus6fNyMti+IHErYvMkWnTHyrhZgyF2Nbjm34XNHDZEBSAurJ
+ Wn8XC66/ObQbk7rYm4WXoAK+ggIPrjoEiUXTdIUWf8RAf788ozPbfAP+PpO/OK2S1cJA
+ FPz3v+O33KnkgiCRpNSyPkFKgEgeSHkZzE7+oJotFK5GJZ2/56nySCUOfu1qKTb3aapG
+ mRCA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGojwG3Y9GyGd7p4MO4X4HIXI7vAJ5VMXwF0QbaVGsrdcZGkLhsSZ5OrGaJnVmAE1fticM1V4WaQZI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/Wlk/5t0joqEMzY3bnqnw5ReMFEDjVDO7Qtj4XpNehHQxLImHr
- GkYAtABDba7aRfXpCeOnnc4AlHa1Gp/vCF+jg9q1DVJYkRt7WhI/NghoVDzeMRQlIE6LKnz/iXU
- bb3xp2UQ5rVYJKOu1N0bGm3KB67l2t/e/0Is+FZmBaw==
-X-Gm-Gg: AZFdTZelSg9L1hId/XiLqSFg9sPXEO4VDOLWHXfLMOlOI4vL6cqZeWtb9XSWbd7qYAP
- ILNw+IwRhUbGc4Y1AJ1GFKCMnXdv07uDhfRbndxY+yhEt4wCNwXupTZbLNaOjpNLAF6wfiNRJIy
- jZ0WNYl9R4yx3FkKg5pTlWxIv85YCL+UDfC4t8IdcGvt8wvJpgBOyOfZ/5+cJqzXzkrD5JNg2tB
- ys7ckjnoyI1UfToQiLeYus57G1JbEdKs5q5SgUtwVPreHjFKTWPTY3RMvPOcJD1xvj1zO+Nf6oD
- YrMzg3epoJXVAioDw3E0HwYcsTEn+wJ75Y3o1tjrRDJvTpia2ezXMIEkL8j6smtoUMQwOLH5+hm
- RlGUTgSafbjdeIdCeOEK9/OsLGYcXOOSdt5k2nViqe+Tzw0/Tzqpeq1rnrvucGxVgdEBCiakxs/
- buCGUPLz0ICwLrga1TIVs=
-X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
- af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
- 00:49:21 -0800 (PST)
+ AL+hErF4HrHZUA7XockTj99LLDcak25olt3TEKxxJRjHiX8XTzylP71ghTiZ0r8lyuDiD5pr9ZDuctd5DlE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8H+bo48xpJAqEHBUVdPQwfbFFZHYKh5FgsW2yNtj4ba6781yBH
+ UtStT8oiEpKq1AC+AAlKR1osgBYDsKfkGEJB/UeebGeHxk32p31UKX9G377PQVRJBbBo+r7YBj2
+ h/vAGiZC2hYpyh7nEEQCbL4vnHDMJyYxBOdlQLeDUyg==
+X-Gm-Gg: AZFdTZcUFV0QNvQkex1+TAdCGjOi78LIgfpXssaPQpQ2Y3KuJzl3sxR0qDYuMv35a5h
+ IGN6Cb51UGdYHSOP+7LJ5HnECMTkkiqbnAOlaUAsRWBKB95/gcsJm9i8jGMQfU06VE7qhLj4e5c
+ 6p7mDFhNV71V6dOTrcpsVFTdhNMfy7uXrTfnu4xdW23RCbAkSETsZmTwTiCy1+aUg7SIO4eRx4e
+ YzxADJ4LQUtBnaoThyAgEh0fK/vn7VLrTG+iCbQUITCoSoHTyNNxytckno61DdaTu9fqzQOxbmM
+ W7U3KMxq0/6QgYjd6Gh2Ie29bDK6a+Bb/xbmfpa2D7Xb4KA3p1lOfKKytl3AH91u0FB+zhxZgf4
+ RsHc+z4UaRQzX9R+kQRrfcSgvey2shYvauejJaaK7SX+78F9K3xrdxaKxNbDUSPo5sBwqLXcbw4
+ VRAkAtQ9IvloUCYZevVvw=
+X-Received: by 2002:a05:620a:2856:b0:949:873d:3dbf with SMTP id
+ af79cd13be357-949bab58cebmr5607247885a.59.1795943349594; Sun, 29 Nov 2026
+ 01:09:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net>
- <20261026-illegal-gifted-rooster-047a1a@quoll>
-In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
+ <20261023-thames-v3-3-3ab40aa17157@tomeuvizoso.net>
+ <20261026-encouraging-musical-piculet-debfeb@quoll>
+In-Reply-To: <20261026-encouraging-musical-piculet-debfeb@quoll>
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 09:49:10 +0100
-X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
-Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
-Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second
- sub-mailbox
+Date: Sun, 29 Nov 2026 10:08:57 +0100
+X-Gm-Features: Aa3M54p088p2E6A7GgcpyVfXAcHpn3uSf2z8DN35tS-j3XUAwdabl24tI07yYyU
+Message-ID: <CAPsqS2Rapsi407Eop8D+SqujFvc=8H1207r_B5=0G8skdMFs8A@mail.gmail.com>
+Subject: Re: [PATCH v3 03/16] dt-bindings: remoteproc: k3-dsp: Allow
+ referencing the timers' power domains
 To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>,
  "Andrew F. Davis" <afd@ti.com>, 
@@ -138,65 +138,64 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+On Mon, Oct 26, 2026 at 8:51=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
 g> wrote:
 >
-> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
-> > Allow specifying a second sub-mailbox that could be used by the firmwar=
-e
-> > in addition to the first one, which is taken by remoteproc.
-> >
-> > This is required by firmware that doesn't use rpmsg for their
-> > communication with the Linux kernel.
+> On Fri, Oct 23, 2026 at 08:39:28AM +0200, Tomeu Vizoso wrote:
+> > A firmware may drive the core's timers, which need their power domains
+> > held; the remoteproc driver does not hold them, so let the DSP node
+> > reference them for a driver that attaches to the running core to hold.
 > >
 > > Assisted-by: LLM
->
-> Drop
->
 > > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
->
-> DCO mismatch.
->
 > >
 > > ---
 > >
 > > v3:
 > > - Initial version
 > > ---
-> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
-++++----
-> >  1 file changed, 6 insertions(+), 4 deletions(-)
+> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 17 +++++++++=
+++++++++
+> >  1 file changed, 17 insertions(+)
 > >
 > > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
 oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > index 278b88b7f906..d6319c8e96f8 100644
+> > index d6319c8e96f8..80eaef0a19b8 100644
 > > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
 > > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > @@ -51,10 +51,12 @@ properties:
+> > @@ -76,6 +76,23 @@ properties:
+> >  # Optional properties:
+> >  # --------------------
 > >
-> >    mboxes:
-> >      description: |
-> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
-> > -      communication with the remote processor. This property should ma=
-tch
-> > -      with the sub-mailbox node used in the firmware image.
-> > -    maxItems: 1
-> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
-> > +      communication with the remote processor. The first is the one th=
-e
-> > +      remoteproc core uses and should match the sub-mailbox node used =
-in the
-> > +      firmware image. The second is optional.
+> > +  power-domains:
+> > +    description: |
+> > +      Power domains of the SoC timers the running firmware ticks on an=
+d
+> > +      times its work out with. The firmware programs these timers itse=
+lf
+> > +      and makes no power request for them, and the timers' own nodes a=
+re
+> > +      reserved for it, so nothing else requests their power; a client
+> > +      driver of the firmware holds them on while it drives the process=
+or.
+> > +      The processor's own power is managed through ti,sci-dev-id, not =
+here.
+> > +    items:
+> > +      - description: power domain of the first timer
 >
-> Instead list the items with description and minItems: 1. Don't repeat
-> constraints in free form text.
+> first timer
+>
+> > +      - description: power domain of the second timer
+>
+> second timer
+>
+> No need to say that power domain is a power domain.
+>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-All feedback taken in v4, thanks.
+Thanks, but I decided to have the firmware request the timers via
+TI-SCI, so this patch isn't needed and I will be dropping it from v4.
+
+Regards,
 
 Tomeu
-
-> > +    minItems: 1
->
-> Best regards,
-> Krzysztof
->
