@@ -2,49 +2,111 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8557D606A325
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 22:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BD606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 23:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK
+	dkim=pass (2048-bit key, unprotected) header.d=sholland.org header.i=@sholland.org header.a=rsa-sha256 header.s=fm1 header.b=MurAowXO;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tXUVXxaH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AFCF310ED06;
-	Sun, 29 Nov 2026 22:25:24 +0000 (UTC)
-Received: from mx1.mail-out.lima-city.de (mx1.mail-out.lima-city.de
- [91.216.248.203])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E9C110ECD2
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 22:24:58 +0000 (UTC)
-From: Matteo Kloiber <kernel@matt3o12.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
- s=securedbylima-20230709; t=1795991096;
- bh=wkwq0cIggqoL68hPsKnOf84ct1xnnoIyDAWNQrP6pP4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=T5EtLDLKL3zzFZ7fljjOEuJS+st2Tcbjp38wKo7rbKVW5RllvbTUMhBNyls1wvBV/
- vu36vvl2ctiMxFzEyQU1rsE0RAO+PzIAvZzov6H6HxxiHos4dxRLmeXSEiunq1bht4
- pkJgW9eEXjd3DINJDxvxFMnfih3gb3mM3t3rAsxjP5KlBYR8JqBkMe8oGX1/0V9UTK
- 3mJOgr5gCXoKVTKYro8gv7p8bam66tT82EQLRJW4U+9zSOHoPsh9Zb0IVi/wWr4cco
- vl/7k/b4Q1BSItEbbaN6emr5zS3b/aP4O/b2eYG1elz/Vd9+f58P20IDApiARSJEW8
- 494P7oD8OEIuA==
-To: Danilo Krummrich <dakr@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- Abdiel Janulgue <abdiel.janulgue@gmail.com>,
- Robin Murphy <robin.murphy@arm.com>,
- Andreas Hindborg <a.hindborg@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>,
- Miguel Ojeda <ojeda@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Bjorn Helgaas <bhelgaas@google.com>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB97A10E215;
+	Sun, 29 Nov 2026 23:26:42 +0000 (UTC)
+X-Greylist: delayed 382 seconds by postgrey-1.36 at gabe;
+ Sun, 29 Nov 2026 23:26:31 UTC
+Received: from fhigh-a4-smtp.messagingengine.com
+ (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BE08B10E215
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:26:31 +0000 (UTC)
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id 62D40140025D
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 18:20:08 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:20:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sholland.org; h=
+ cc:cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:message-id:mime-version:reply-to
+ :subject:subject:to:to; s=fm1; t=1795994408; x=1796080808; bh=yT
+ jUch3dhrv/SK2maCG2HwV3hy3545Lv0doj2EgRSbM=; b=MurAowXORqf0Rnqz7m
+ 1cz65Lv6WODlfOopSAMOGyTsmxYJ+wh2FMwfzydjniEkysnulTcF53B7RwsKr3e9
+ sA2nbKIBjFghGTZRYob71JwBc3q9mTM4UM4lqsYfVgOquUO4BtG5qepBtD+bwoGj
+ ZltnIKpxBZp9xAR00QxVmqswYt6yLCe/oFF2zb7q7D2r1kNJenNf5h6xKQZwN9JL
+ pEtDND9kbMYVz+zNUfCU6ZPS+ZheV7hjpC/g6Iw3CS2CdfVLQTP4lnoUA5bpKWk6
+ xK76Jprk2zomqx7elJfNXQ4rc66oeefkpQiotawrwmJqfUKWSfmEdlSRAvLYwfOF
+ Xq3w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:message-id:mime-version:reply-to:subject
+ :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm3; t=1795994408; x=1796080808; bh=yTjUch3dhrv/SK2maCG2HwV3hy35
+ 45Lv0doj2EgRSbM=; b=tXUVXxaH4DjMPR1/sv61gPBuerhGOLczm+M8+QiT3EIR
+ WBycbgjKVz1M92f5xdEwk9Ayca9PR+DixNh94bPz5t+T5Ts4SEDLRQ1bJpz63fIc
+ jOOeDrN3alPlIO5bjRSqiROhcWluBBBXKqQZFZ9QO/1ZCy+6Q33im1MS8jgfDy5H
+ DSEFGcEaCdxxFbJkCiNKgbucN2s5GmTD0lVBOqVCoDS0Gz9zL7sXtuxcUYQhWrFF
+ u3IE1YdhdAPDuD825ZL3JcbU0eJEXhWn4ISot/iTojprYPjsFIvUJFUe1TZxgXY1
+ X3ERxrZu8yilTTLqv5LfTpqysz75da8eFXSxOoWubA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=sholland.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795994408; d=sholland.org;
+ mf=PHNhbXVlbEBzaG9sbGFuZC5vcmc+;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm1:rsa-sha256:V96jf7DXBK0fk5mfJ9MGWpKKFowFtX3kLdsXQvLqK/XwWFv
+ uIugKK8pYedaUACng70AWaSONy7gaOtHY94SkoGFIQMwd3SxTZNJJ36iGgH7khwt
+ We6vuJmsokldWPUzSg95//+zgLbqKqTe2x40jnWCYWUcLuyeUszX1c6W97zqvaRu
+ vlV8yXq8Cn+kuzd2ktv+DR3xxfH4wSNUSk8Azwa1z4NOoWHi6ZzxTNfnV4ZoSeuq
+ X2dm558M8RpKYQuvB7fuyYKChukdCvcakLJ8xTnu8sRnjfjF6GzQBRGbedtz9MKj
+ YUBqSC62uhPVB7TaO5SgWuxT89Tp+tFLDbQIerA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=10;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,message-id,mime-version,subject,to;
+Message-Instance: m=1;
+ h=sha256:UgZ2xAyxrqIYFq/a2fPA/kfpr7FYOD5SEpX9E/+1EE0=:JInmVPqVyffYQ+SUfeOsCaKQK1YLOpPJWhW3WuIvELM=;
+X-ME-Sender: <xms:JbMMa8dB7ee_n2PX0gQrl9mxGYDMuCl2bPFyefDATZP7LQXXXgD6DA>
+ <xme:JbMMa1IpdTNxPil-p7IvAV79acx_p5hjRh6dT9I4KyELFfTBgTpImEZKiXBYRtQeG
+ m7ab-LBDCB3sKPPjyXKNahEWaq52ePlGa0yeaqllUlUzxxTKZOuPWg>
+X-ME-Received: <xmr:JbMMaymWiREKT11LsgbWRlg0b8HURArrJZFehcY1ZFc-uxi9QF-XbawoMg0uuqSlpYWxq_xOP4SlpW88fXdEHm1dR6hXV77qQ-VcIyZGzPswqFT->
+X-ME-Proxy-Cause: dmFkZTFmOKdjT/JxU3SGKX8RP9MKnFW5OtQA5rs47JAoIbmIWTJ/2MJwXaghWul7mTelCW
+ 5pA7RPQuj7SbnzzMfq5poCisq0YeLdIj0Wy/sWOBuxMnJitvliiEV1sdjaWnp9gnpQLFLA
+ qTd06ymsbdG2y1AdrxB/BQnoO7rtZsE4T/NuL8w4jgwRvFaq5/Zu8EKDY/cEapO1m6NDjr
+ f8LQChxSgAWn/kkMCIVr5MrQF7WiOWis2DyXE4+o8F+yAZlRGYi2jhsbUUDJ8ygL2UZw8b
+ ydE3iD5mDj41bkbzl+n8Jn7abBnwlSyWDYwFvryhC6oFWGjYHOR6l16UoSDYYfTcthudMu
+ F52v9ldgkl9zBx7i3zox7HJJr3YJMA69yAM5wl+kY5XZ67ueT3lNqtPVCtfgS3Sw3/JUM2
+ BF1tZjkJIddoad9f1xTwLkcbf5tllXsrxHVDLHMwwr8xyUFNVlaldkCkNU3jy7Dkwp+qiz
+ nyUBGVCy3qFnBVBaTBsMbPuGnXhzZgJxuicZE6NOr2d/SIXeJUCQc5ic8vKfbhD0OF6Bmg
+ ffw8vN0gfsdwoJTIDutkAsA0oSCbX7DKm8Xl7nzXkUzxTqsMsmtfn+6u+tQZtyo53wGQdH
+ cJRC/r6uh+DIm8SYByDn1NoWXEAi9OsRfetPYxdxihS2IB058JwtjHr+ZbTg
+X-ME-Proxy: <xmx:JbMMa5H9_zR2IPG9xk3Vm1CP7YC8PLGyG_bZ_a2JaE3wWSzY4OPLdg>
+ <xmx:JbMMazcx2iiTu7AS7CLStKb1GBvrdN-w69xFhSRatKgIgkDr_Z5FBw>
+ <xmx:JbMMa-E1pPrfzQhOdPfDKl2n0ZHTbAYNpO5fNYt4HJmUIxn71b8Vqw>
+ <xmx:JbMMa1FfCz3u1NXVE6YRvKG3KCMY4ZGzv52YLiLzAnNt6HwhZSdNfA>
+ <xmx:KLMMa9TqEOhCvKmv1kBpp1Mb4JVq8eau_arretTpeKb4DZh3vjm-_nmh>
+Feedback-ID: i0ad843c9:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 18:20:04 -0500 (EST)
+From: Samuel Holland <samuel@sholland.org>
+To: stable@vger.kernel.org
+Cc: Andy Yan <andy.yan@rock-chips.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
- dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev,
- linux-kernel@vger.kernel.org, Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 02/10] rust: dma: add Setup, Params and Handle
-Date: Sun, 29 Nov 2026 23:24:21 +0100
-Message-ID: <20261129222429.2380652-3-kernel@matt3o12.de>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
-References: <20261129222429.2380652-1-kernel@matt3o12.de>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, Sandy Huang <hjc@rock-chips.com>,
+ Maxime Ripard <mripard@kernel.org>, Sasha Levin <sashal@kernel.org>,
+ Samuel Holland <samuel@sholland.org>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant
+ call to drm_connector_attach_encoder()"
+Date: Sun, 29 Nov 2026 17:19:39 -0600
+Message-ID: <20261129232003.1013697-1-samuel@sholland.org>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,258 +127,33 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rust drivers can allocate or map DMA memory without first setting the
-DMA parameters. A missing setter leaves the existing value in use,
-which is the bus default or whatever a previously bound driver left
-behind. This happened with Nova's maximum segment size, fixed in
-commit 6bd5eaeb9827 ("gpu: nova-core: declare unlimited DMA max
-segment size").
+This reverts commit 1738286ab46261bcf93dd6e1c13f73a0bb2b6e58. It was
+backported without commit dcad6dd16e87 ("drm/display: bridge-connector:
+attach the encoder to the created connector"), which moves the function
+call to generic code. As a result, in v6.18.65, the connector is never
+attached and HDMI output on RK3588 is broken.
 
-Add a dma::Setup token to the PCI and platform InitTokens passed to
-probe(). Drivers can read device registers before they configure DMA.
-Drivers that do not use DMA can discard the token.
-
-Add dma::Params for the streaming mask, coherent mask and maximum
-segment size. Some(value) sets a parameter; None keeps its current
-value. Do not implement Default, so drivers must specify every field,
-including new fields.
-
-Setup::configure() consumes the token and returns a copyable
-dma::Handle on success. The handle cannot change the DMA parameters.
-
-Nothing requires the handle yet. The DMA APIs still take a device and
-the dma::Device setters still exist, so the ordering is not enforced
-before the end of this series: the following patches convert the
-drivers, make the DMA APIs take a handle and remove the setters.
-
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Link: https://lore.kernel.org/DLHH0K25NLX5.616R4D860TXU@nvidia.com
-Link: https://lore.kernel.org/DLR1JCUWS824.35QJU45D2W9ZE@nvidia.com
-Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
+Fixes: 1738286ab462 ("drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()")
+Signed-off-by: Samuel Holland <samuel@sholland.org>
 ---
- rust/kernel/dma.rs      | 112 ++++++++++++++++++++++++++++++++++++++++
- rust/kernel/pci.rs      |  12 ++++-
- rust/kernel/platform.rs |  12 ++++-
- 3 files changed, 132 insertions(+), 4 deletions(-)
 
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3427bc..9c3cbce77ce9 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -31,6 +31,7 @@
-     uaccess::UserSliceWriter, //
- };
- use core::{
-+    num::NonZeroU32,
-     ops::{
-         Deref,
-         DerefMut, //
-@@ -48,6 +49,117 @@
- /// Note that this may be `u64` even on 32-bit architectures.
- pub type DmaAddress = bindings::dma_addr_t;
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 0953ff807310..f08cdd89b3ed 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -563,7 +563,7 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
  
-+/// DMA parameters passed to [`Setup::configure`].
-+///
-+/// `Some(value)` sets a parameter and `None` keeps its current value. The current value is whatever
-+/// the bus set up or a previously bound driver left behind, so it is not necessarily the bus
-+/// default. There is intentionally no `Default` implementation, so drivers have to decide on every
-+/// parameter, including ones added later.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// # use core::num::NonZeroU32;
-+/// use kernel::dma::{self, Coherent, DmaMask};
-+///
-+/// # fn test(setup: dma::Setup<'_>) -> Result {
-+/// let dma = setup.configure(dma::Params {
-+///     streaming_mask: Some(DmaMask::new::<64>()),
-+///     coherent_mask: Some(DmaMask::new::<64>()),
-+///     max_seg_size: Some(NonZeroU32::MAX),
-+/// })?;
-+///
-+/// let _buf = Coherent::<u64>::zeroed(dma.device(), GFP_KERNEL)?;
-+/// # Ok::<(), Error>(()) }
-+/// ```
-+pub struct Params {
-+    /// Address mask for streaming DMA mappings.
-+    pub streaming_mask: Option<DmaMask>,
-+    /// Address mask for coherent DMA allocations.
-+    pub coherent_mask: Option<DmaMask>,
-+    /// Maximum length in bytes of a DMA segment supported by the device.
-+    ///
-+    /// Use `Some(NonZeroU32::MAX)` if the device has no segment size limit.
-+    pub max_seg_size: Option<NonZeroU32>,
-+}
-+
-+/// Token for configuring a device's DMA parameters.
-+///
-+/// The bus passes it to the driver's `probe()` callback. The driver can access the device, e.g. to
-+/// read its capabilities, before calling [`Setup::configure`], which consumes the token. Drivers
-+/// that don't use DMA can drop it.
-+///
-+/// # Invariants
-+///
-+/// - The bus has initialized the device's DMA parameters.
-+/// - There is only one `Setup` per driver binding, and no [`Handle`] has been created for it yet.
-+/// - No DMA allocation or mapping for this device can run concurrently with
-+///   [`Setup::configure`], and nothing else changes the DMA parameters while the device is bound.
-+pub struct Setup<'bound> {
-+    dev: &'bound device::Device<Bound>,
-+}
-+
-+impl<'bound> Setup<'bound> {
-+    /// Creates the setup token passed to a driver's probe callback.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must ensure the invariants of [`Self`], including uniqueness of the token.
-+    #[inline]
-+    pub(crate) unsafe fn new(dev: &'bound device::Device<Bound>) -> Self {
-+        // INVARIANT: The safety requirements of this function guarantee the invariants of `Setup`.
-+        Self { dev }
-+    }
-+
-+    /// Applies `params` and returns a [`Handle`] for DMA allocations and mappings.
-+    ///
-+    /// If a setter fails, its error is returned and parameters applied before it are not restored.
-+    pub fn configure(self, params: Params) -> Result<Handle<'bound>> {
-+        let dev = self.dev.as_raw();
-+
-+        if let Some(mask) = params.streaming_mask {
-+            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
-+            // and other parameter setters, and consuming the token prevents reconfiguration.
-+            to_result(unsafe { bindings::dma_set_mask(dev, mask.value()) })?;
-+        }
-+        if let Some(mask) = params.coherent_mask {
-+            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
-+            // and other parameter setters, and consuming the token prevents reconfiguration.
-+            to_result(unsafe { bindings::dma_set_coherent_mask(dev, mask.value()) })?;
-+        }
-+        if let Some(size) = params.max_seg_size {
-+            // SAFETY: `dev` is valid and its DMA parameters are initialized. The `Setup`
-+            // invariants exclude concurrent DMA operations and other parameter setters,
-+            // and consuming the token prevents reconfiguration.
-+            unsafe { bindings::dma_set_max_seg_size(dev, size.get()) };
-+        }
-+
-+        // INVARIANT: All requested setters succeeded. The `Setup` invariants prevent further
-+        // changes while the device is bound to the driver.
-+        Ok(Handle { dev: self.dev })
-+    }
-+}
-+
-+/// Handle for DMA allocations and mappings on a configured device.
-+///
-+/// Returned by [`Setup::configure`]. It can be copied freely, but cannot change the DMA parameters.
-+///
-+/// # Invariants
-+///
-+/// The requested DMA parameters have been applied and do not change during `'bound`.
-+#[derive(Clone, Copy)]
-+pub struct Handle<'bound> {
-+    dev: &'bound device::Device<Bound>,
-+}
-+
-+impl<'bound> Handle<'bound> {
-+    /// Returns the device associated with this DMA handle.
-+    #[inline]
-+    pub fn device(self) -> &'bound device::Device<Bound> {
-+        self.dev
-+    }
-+}
-+
- /// Trait to be implemented by DMA capable bus devices.
- ///
- /// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 1d61fcb64b03..10b00b641dea 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -12,6 +12,7 @@
-         RawDeviceId,
-         RawDeviceIdIndex, //
-     },
-+    dma,
-     driver,
-     error::{
-         from_result,
-@@ -147,7 +148,11 @@ extern "C" fn probe_callback(
-         let info = unsafe { id.info_unchecked_opt::<T::IdInfo>() };
+ 	platform_set_drvdata(pdev, hdmi);
  
-         from_result(|| {
--            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
-+            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-+            // setup token issued for this binding, and no driver code has run for the binding
-+            // yet.
-+            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-+            let data = T::probe(pdev, InitTokens { dma }, info);
- 
-             pdev.as_ref().set_drvdata(data)?;
-             Ok(0)
-@@ -454,7 +459,8 @@ macro_rules! pci_device_table {
- /// Initialization tokens passed to a PCI driver's [`Driver::probe`] callback.
- #[non_exhaustive]
- pub struct InitTokens<'bound> {
--    _p: PhantomData<&'bound ()>,
-+    /// Token for configuring DMA, see [`dma::Setup`].
-+    pub dma: dma::Setup<'bound>,
+-	return 0;
++	return drm_connector_attach_encoder(connector, encoder);
  }
  
- /// The PCI driver trait.
-@@ -518,6 +524,8 @@ pub trait Driver {
-     ///
-     /// Called when a new pci device is added or discovered. Implementers should
-     /// attempt to initialize the device here.
-+    ///
-+    /// Drivers that use DMA must configure it through `tokens.dma` first.
-     fn probe<'bound>(
-         dev: &'bound Device<device::Core<'_>>,
-         tokens: InitTokens<'bound>,
-diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
-index a7b33e229a30..bdb2c5c09b21 100644
---- a/rust/kernel/platform.rs
-+++ b/rust/kernel/platform.rs
-@@ -12,6 +12,7 @@
-         self,
-         Bound, //
-     },
-+    dma,
-     driver,
-     error::{
-         from_result,
-@@ -104,7 +105,11 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
-         let info = unsafe { <Self as driver::Adapter>::id_info(pdev.as_ref()) };
- 
-         from_result(|| {
--            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
-+            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-+            // setup token issued for this binding, and no driver code has run for the binding
-+            // yet.
-+            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-+            let data = T::probe(pdev, InitTokens { dma }, info);
- 
-             pdev.as_ref().set_drvdata(data)?;
-             Ok(0)
-@@ -162,7 +167,8 @@ macro_rules! module_platform_driver {
- /// Initialization tokens passed to a platform driver's [`Driver::probe`] callback.
- #[non_exhaustive]
- pub struct InitTokens<'bound> {
--    _p: PhantomData<&'bound ()>,
-+    /// Token for configuring DMA, see [`dma::Setup`].
-+    pub dma: dma::Setup<'bound>,
- }
- 
- /// The platform driver trait.
-@@ -234,6 +240,8 @@ pub trait Driver {
-     ///
-     /// Called when a new platform device is added or discovered.
-     /// Implementers should attempt to initialize the device here.
-+    ///
-+    /// Drivers that use DMA must configure it through `tokens.dma` first.
-     fn probe<'bound>(
-         dev: &'bound Device<device::Core<'_>>,
-         tokens: InitTokens<'bound>,
+ static void dw_hdmi_qp_rockchip_unbind(struct device *dev,
 -- 
-2.51.2
+2.56.0
 
+base-commit: 4700e3adf3b24b39dd4929e9c6d62811ba3ccea8
