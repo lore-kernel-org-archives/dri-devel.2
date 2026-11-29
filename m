@@ -2,42 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98224606A321
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 00:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C40606A324
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 00:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdal3bPQ
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=yCgxsQfU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF23110E46D;
-	Sun, 29 Nov 2026 00:23:36 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58A7810E47C
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:23:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 177E640983;
- Sun, 29 Nov 2026 00:23:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F3A1F00896;
- Sun, 29 Nov 2026 00:23:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795911810;
- bh=Nk2VGEC2J4HTWrOgJLaedhz+xKZYupTrEMER+5fRqvo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bdal3bPQII383zIr07QtukYtidB6ZA7tXSNyZHrY3U6I6oxo+R1O96rlCUwH/gmeN
- VQheBKWATkmV87jDgKSC1S4E7tDsWWUx9rCgD1dPlXc3Wz8w1W5XLQ2PyL+Nx/FG6+
- 9oyyrWLj7Vau9D97lKGf07QqLfvHIQfFJLOLsiN/jIDoMfJ+oVhtz1Ry8ehvQkq5J9
- JNW6Ovf7noFHJQUhNG6M6yvgVuHDo3mSxiMoOSSVexkEckr7I95ILTC9SM1qC4S+6i
- 6xO9Dk0pJ9VK6HzWqmkhO1FmGG0E1wcvYh7IoeoRkRNmms18TQstJPMx1PpEucpHly
- NN+ltjyRg/bWA==
-Message-ID: <sashiko-outbox-239191@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/gem: defer shared GPU VM teardown until last
- VMA user
-To: "Vladimir Bely" <vlwwwwww@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129000944.986285-1-vlwwwwww@gmail.com>
-References: <20261129000944.986285-1-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 00:23:29 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id A21A310E357;
+	Sun, 29 Nov 2026 00:39:19 +0000 (UTC)
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+ by gabe.freedesktop.org (Postfix) with ESMTP id EAD4B10E357;
+ Sun, 29 Nov 2026 00:39:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-ID:In-Reply-To:References:Content-Type:
+ Content-Transfer-Encoding:MIME-Version; bh=YKDAax7cfKOpEiM481DZ2
+ Wn3I6Ngi15BfHkoa5DCQZ4=; b=yCgxsQfU4jq1IE76zVZFvyWceV1IFHgdmrWXr
+ 6lIwx5hJ0Z6fsb4Lx2Y2YQfBIF6a56wyEw9dtTxWHM2feriZOtIWSK88iImWrj1Z
+ 2g1gmYhlnA0mn2qDm6i05Ml5mqRmJfCZtQ0fEG7racouDnxHhH4Yk63GqeRtZOGl
+ 1B6EZQ=
+Received: from [127.0.1.1] (unknown [114.214.184.233])
+ by mailimap2024 (Coremail) with SMTP id 3pYKCgBn2S0vdAtrjy4KAQ--.5130S2;
+ Sun, 29 Nov 2026 08:39:11 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/msm/dpu: reject undersized gamma LUT blobs
+Date: Sun, 29 Nov 2026 08:39:11 +0800
+Message-ID: <179591275120.1950387.17579495841689048012@mail.ustc.edu.cn>
+In-Reply-To: <20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CM-TRANSID: 3pYKCgBn2S0vdAtrjy4KAQ--.5130S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+ VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYg7k0a2IF6w1UM7kC6x804xWl14x267AK
+ xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+ A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
+ 6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
+ 1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY
+ 62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7V
+ C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v
+ 6xkF7I0E8cxan2IY04v7MxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v26r1q6r
+ 43MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xv
+ wVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjx
+ v20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20E
+ Y4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267
+ AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8FfO7UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREGB2sLZCEC1wAGsn
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,91 +67,26 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm: TOCTOU race on vma_ref across unlocked wait in
-  msm_gem_vma_put()
---
+A gentle ping -- this has been quiet for a couple of weeks.
 
-commit 465909c901566442dba60b64068077eeb1425e62
-Author: Vladimir Bely <vlwwwwww@gmail.com>
+The defect is still present on current master (7.4-rc4): _dpu_crtc_get_gc_lut()
+casts state->gamma_lut->data to a drm_color_lut array and reads it without
+checking the blob length, so a blob shorter than expected is read out of
+bounds.  v2 rejects undersized blobs up front.
 
-drm/msm/gem: defer shared GPU VM teardown until last VMA user
+Happy to rebase/resend if the base has moved, or to adjust the check if the
+preferred error path differs.
 
-This commit skips tearing down VMAs in the shared global GPU VM during
-msm_gem_close() and instead defers the teardown to msm_gem_vma_put() when
-vma_ref reaches zero.
+(AI-assisted; I reviewed the patch and exercised it on the hardware.)
 
-> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-> index 6ee0e7d146157..88a46ec3caad1 100644
-> --- a/drivers/gpu/drm/msm/msm_gem.c
-> +++ b/drivers/gpu/drm/msm/msm_gem.c
+Thanks,
+Qianhui
 
-[ ... ]
-
-> @@ -105,6 +131,23 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
->  	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
->  		return;
-> =20
-> +	/*
-> +	 * Without per-process pagetables, every context maps the object in
-> +	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-> +	 * and the reference it holds on the object, once the last user is
-> +	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-> +	 * don't wait on fences or lock the global GPU VM.
-> +	 */
-> +	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-> +		struct drm_exec exec;
-> +
-> +		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
-> +				      MAX_SCHEDULE_TIMEOUT);
-> +		msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-> +		put_iova_spaces(obj, priv->gpu->vm, true, "vma_put");
-> +		drm_exec_fini(&exec);     /* drop locks */
-> +	}
-> +
->  	if (!priv->kms)
->  		return;
-
-[Severity: Medium]
-Can msm_gem_vma_put() tear down active VMAs in priv->gpu->vm and
-priv->kms->vm if vma_ref is incremented again while dma_resv_wait_timeout()
-is sleeping unlocked?
-
-For example, an existing drm_framebuffer holds a GEM object reference
-without holding vma_ref while unprepared, and a concurrent atomic commit
-can prepare it while msm_gem_vma_put() is waiting on fences:
-
-CPU0                                  CPU1
-msm_gem_close()
-  msm_gem_vma_put()
-    atomic_dec_return(&vma_ref) -> 0
-    dma_resv_wait_timeout(...)
-                                      msm_framebuffer_prepare()
-                                        msm_gem_vma_get()
-                                          atomic_inc(&vma_ref) -> 1
-                                        msm_gem_get_and_pin_iova(...)
-    msm_gem_lock_vm_and_obj(...)
-    put_iova_spaces(..., gpu->vm, ...)
-    drm_exec_fini(&exec)
-    msm_gem_lock_vm_and_obj(...)
-    put_iova_spaces(..., kms->vm, ...)  <-- unmaps active VMA
-
-Because vma_ref is not re-checked after locking the VM and object,
-put_iova_spaces() unmaps and closes VMAs that are back in use, causing
-IOMMU faults and causing the later msm_framebuffer_cleanup() ->
-msm_gem_unpin_iova() call to miss the closed VMA and leak pin_count.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129000944.9862=
-85-1-vlwwwwww@gmail.com?part=3D1
