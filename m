@@ -2,68 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D16606A31C
-	for <dri-devel@archiver.kernel.org>; Sat, 28 Nov 2026 22:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E287F606A321
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 00:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HOlJR4tL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD9Ps6tJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A54510E817;
-	Sat, 28 Nov 2026 22:56:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D8A610E817
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:56:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1795906613; x=1827442613;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=C+n8XXGTIvWKvZBU0KvcDFj+rn6nVp2ZHpsVEJc1KSo=;
- b=HOlJR4tLWn/e1k9mKQcqz4BTFCwdsN+VmfBO6OOV2Ej2kgP/MKSUlYas
- r1CZgVkH+yMVSYOrs/4gWR3Rq6kh6gnUy8mjaiC8OTQZeIaiIOdy3dexq
- VzImSyitAbi5L+Lp91BhnRYxlysJYC1DU8vg/xGAq7qkh/hl+vwR53Ru+
- 1f0R1yEd4T8+szf3UYTNLRvx/g0TdkA/Lk8HnrNEQsoKBkHGXY6NGu0s2
- /MI7n5bGCEIVAOZEXHEIKICfsbcJQIXCDIevM5aQb/bsVHKYNYLPtjv18
- mDrK0fZszjJaFgGQtyjV1vKvjN1JYDLbfAGFh09SGPuZtKEBkRQC89R6r w==;
-X-CSE-ConnectionGUID: rHmtMqUUQ/2SnfjNz0qE1A==
-X-CSE-MsgGUID: 8rckJ/j0QL2F9FkmFMpVIg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4698426"
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4698426"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Nov 2026 14:56:53 -0800
-X-CSE-ConnectionGUID: aqu2RMd6Rca7pMaMqpGPdQ==
-X-CSE-MsgGUID: 8oEik9GbRKO7jhoCYaHcGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; d="scan'208";a="12505379"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
- by orviesa005.jf.intel.com with ESMTP; 28 Nov 2026 14:56:49 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xXRLZ-00000001Y6b-3icE;
- Sat, 28 Nov 2026 22:56:45 +0000
-Date: Sun, 29 Nov 2026 06:56:21 +0800
-From: kernel test robot <lkp@intel.com>
-To: Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Jyri Sarha <jyri.sarha@linux.intel.com>,
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: oe-kbuild-all@lists.linux.dev, Devarsh Thakkar <devarsht@ti.com>,
- dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the
- refresh rate from a clock
-Message-ID: <20261129063203.AHV3FC7h-lkp@intel.com>
-References: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-drm-state-readout-v10-24-0259582d45a8@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5202610E358;
+	Sun, 29 Nov 2026 00:19:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C5F110E358
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:19:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 73AB760CDE;
+ Sun, 29 Nov 2026 00:19:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 168A71F000C1;
+ Sun, 29 Nov 2026 00:19:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795911551;
+ bh=w0BvXEXdpkbRh7jO5xU0KhOQvVcnHeGieDLoeEYwkx4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=FD9Ps6tJnUj8F/tkUDnvWP5gko8N86NKf8ypSdl7kop5A10dehdqXcfVD/9MxIq0r
+ jta/j71JZwwCC1hWXX0fObcs0ECjTesIj8FTXjodQqJKGk3E1b++dC2ArO7tOqy8MM
+ gj21GSDDQd/a1O0F0SZ30s2cEKSO9UaewT3ZaeRipkZdTMjKaIAEKOgQR9luPfpCfU
+ 67VHgpXR2FpDD5FYrbX611G+dga/6HsrVI4y8oMtY984jDkKcy8Fwa53z2r1Ka+BPi
+ 9OZqAsZk5khLwfPxTGRs0KOPrumNYqux4qWWyhly8zatOw62FaqnZ0HpEbToUTq3Bf
+ azTjVjmW00qfQ==
+Message-ID: <sashiko-outbox-239188@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when
+ BLOCK_DMA_WITHIN_FRAME is set
+To: "Vladimir Bely" <vlwwwwww@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261129000502.983904-1-vlwwwwww@gmail.com>
+References: <20261129000502.983904-1-vlwwwwww@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 00:19:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,37 +48,86 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Maxime,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/msm/dsi: dsi_wait4video_eng_busy() skips video sync on
+  cmd_mdp flag
+--
 
-kernel test robot noticed the following build errors:
+commit ecab5b36663485746972b4242e09b891775ae38a
+Author: Vladimir Bely <vlwwwwww@gmail.com>
 
-[auto build test ERROR on 5ce32a0c94a827ff44ee60898c28060714dcff75]
+drm/msm/dsi: skip dsi_wait4video_eng_busy() when BLOCK_DMA_WITHIN_FRAME is =
+set
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Maxime-Ripard/drm-bridge-helper-Don-t-unlock-the-connection-mutex-after-a-backoff/20261127-105243
-base:   5ce32a0c94a827ff44ee60898c28060714dcff75
-patch link:    https://lore.kernel.org/r/20261127-drm-state-readout-v10-24-0259582d45a8%40kernel.org
-patch subject: [PATCH v10 24/36] drm/atomic_sro: Provide helpers to find the refresh rate from a clock
-config: x86_64-randconfig-1002-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129063203.AHV3FC7h-lkp@intel.com/reproduce)
+This commit skips waiting for VIDEO_DONE and the subsequent 2-4 ms sleep
+in dsi_wait4video_eng_busy() on DSI 6G v1.2 and newer controllers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129063203.AHV3FC7h-lkp@intel.com/
+> diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi=
+/dsi_host.c
+> index d92659d80f172..1f13e64a98268 100644
+> --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
+> +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+> @@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi=
+_host *msm_host)
+>  	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
+>  		return;
+> =20
+> +	/*
+> +	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
+> +	 * hardware holds the DMA until the blanking period itself. Sleeping
+> +	 * past VIDEO_DONE misses short blankings and costs a whole frame per
+> +	 * command.
+> +	 */
+> +	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
+> +				     MSM_DSI_6G_VER_MINOR_V1_2))
+> +		return;
+> +
+>  	data =3D dsi_read(msm_host, REG_DSI_STATUS0);
+> =20
+>  	/* if video mode engine is not busy, its because
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+[Severity: Medium]
+Does DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME actually defer command DMA to
+the video-mode blanking period?
 
->> ERROR: modpost: drivers/gpu/drm/tests/drm_atomic_state_readout_refresh_test.ko: too long symbol 'drm_atomic_helper_sro_find_refresh_from_clk_with_tolerance'
+The comment in msm_dsi_host_xfer_prepare() describes
+BLOCK_DMA_WITHIN_FRAME as gating command DMA until the command-mode MDP
+engine (dsi_cmd_mdp) is idle:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+drivers/gpu/drm/msm/dsi/dsi_host.c:msm_dsi_host_xfer_prepare() {
+	/* TODO: make sure dsi_cmd_mdp is idle.
+	 * Since DSI6G v1.2.0, we can set DSI_TRIG_CTRL.BLOCK_DMA_WITHIN_FRAME
+	 * to ask H/W to wait until cmd mdp is idle. S/W wait is not needed.
+	 * How to handle the old versions? Wait for mdp cmd done?
+	 */
+}
+
+In video mode, dsi_ctrl_enable() (which replaced dsi_ctrl_config()) sets
+DSI_VID_CFG0_EOF_BLLP_POWER_STOP and DSI_VID_CFG0_BLLP_POWER_STOP on all
+controller versions so the command engine transmits during BLLP, with
+DSI_TRIG_CTRL_DMA_TRIGGER(TRIGGER_SW).  When VIDEO_MODE_ENGINE_BUSY is
+set, waiting for VIDEO_DONE and sleeping 2-4 ms ("to skip BLLP") was
+written to advance past the current BLLP into the next active video frame
+before writing REG_DSI_TRIG_DMA, so the transfer is queued for the start
+of the following BLLP rather than triggered mid-BLLP.
+
+Gating this early return on DSI 6G >=3D v1.2 conflates the command-mode
+MDP idle gate with video-mode BLLP arbitration, removes the wait without
+accounting for triggering TRIGGER_SW mid-BLLP, leaves DSI v2 and
+DSI 6G < v1.2 with the two-frame wait, and references the removed
+dsi_ctrl_config() function in the comment.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129000502.9839=
+04-1-vlwwwwww@gmail.com?part=3D1
