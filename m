@@ -2,73 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD964606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 18:07:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69435606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 18:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nzMFR2X+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tPK4pRnn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3DD8210E2AC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9AA8410E341;
 	Sun, 29 Nov 2026 18:07:30 +0000 (UTC)
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com
- [209.85.167.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE4CB10E38D
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 18:07:13 +0000 (UTC)
-Received: by mail-oi1-f169.google.com with SMTP id
- 5614622812f47-4ed6d69bdfaso5253681b6e.3
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 10:07:13 -0800 (PST)
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com
+ [209.85.167.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 517C910E2AC
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 18:07:16 +0000 (UTC)
+Received: by mail-oi1-f176.google.com with SMTP id
+ 5614622812f47-4a451915d8aso6933802b6e.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 10:07:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795975633; x=1796580433; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1795975635; x=1796580435; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=G1a7uvTH9ID2kReECdoVd6lBkd/Mk16giWQjkZYJzTE=;
- b=nzMFR2X+4RMSlczWkKphd1A0Amjl2ypQU7U/5ZxXXge79qkipwoybMop6x5suovfmG
- 3NcfIkJRnApFWTuWiRtbrSXcjKQPLbT9OPsPiC2p2fIUe8QCcV84zpNQ+eFiRDursAoW
- n3eXrh5qA8YwJB8+fuffkcd4L32EFYpLb+CqsAE/mChfWn8ivtrGfK+a10w8SBt2xsvC
- V2a0wsWoSaO8XRFrE4KfJ/spcRi8kbcsF0jQetx6QxpWp1HvBc8FKdejKbFQDhjb3agA
- Owv5GIBkVkiBT4yMLycy+62Dm0JCaYw33GNH13GXe6LyfBOhdVHU1+9zBW5u7RQ3pBAd
- UM2w==
+ bh=F7IFdMInpbigWJITDDNJxK3fEvX6j+2SOuXgrLyv/aY=;
+ b=tPK4pRnnorzCACcvHguXs2mseypweYUp/6iEMn1iLJMYeKKH3B3V1q3rK38LonjaG0
+ eMH2ardP4yFT0xShC8reXxQ64fSKHW00JRAgLNUfZjhyxqdNqSfFfHUEBnskIyCCTBxP
+ wCGGvafbWQ4wiferZaSqBVBDTX0bq2UfYCCa8WOF3o8TYG8aRExlCeRq4rHmo8dCKUCj
+ ChE15z5zdL6n5NotjoiQG4DkIg4L1X22s5PUrt6eskIC7tjKi5ft1IlQjy7EiJQJswlX
+ TYuZzb8x3erYYe/N98g/GE9rgfPoa2SxTK4vpSISsxzIU9cDLZuM8ubh4OBzDCLLnnk5
+ I0hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795975633; x=1796580433;
+ d=1e100.net; s=20260707; t=1795975635; x=1796580435;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=G1a7uvTH9ID2kReECdoVd6lBkd/Mk16giWQjkZYJzTE=;
- b=iUpycgLqVR/ofTzEGTRvBGKtB8hcuMSI1hV4eq2u2j1Ay49kSiZ9Ft4TGfqxmaDDa9
- 1WqM9K8g4P/JNbRVDq3UTXK5TCzHASD5DB78X0tp2wBkKSmJcOPXhOBXWbaDzLGs5aEI
- 9p9H/1fuA/+rqmxYBXPPgRMBYiPJfWzXHXipHdyQhbeoTdgAYxYbyNtqS0ys3E1T6TMO
- IKHwtAklzO4TAQk5LLIIVw4iVMhhP0vWbGH5Az1fNIN83OKi97BQwnZ090cq+Qv8OIzl
- hc7ShIsPjj/Ba6TbvdezD7xHqGn8eqXpTlpIOA8rOdHp/tyhyTwAcFDJiBcDI4lyyFl2
- llAA==
-X-Gm-Message-State: APuU4Z+ZZUZHUYO8JQesDWvg217+BPhOAwgxq2N7cNcoF/SryRyIHXwI
- EaDM/oyZ6ffgDJYIhhKK4eNc2hmDfkxqGnujzv5B8VOvXtvseqFaF2pUWKFXlii4
-X-Gm-Gg: AZFdTZejKiaIOi4gEX/AaO+5AVJkDMh6rW63vHVVXjsuTCyd5x3PETSf+n65FyXNIyj
- 8Jkn1iiQ8m7t8H8KoD4lrQ4q4rEwiQNTxWjpdqiGmiXaIZL4aLlTlv88CawyePUhlKRY3FyIsig
- JouF916CpH5FRQDii25XUQ+usFmuvp0qmr53WD465LEshwdd40uXn0VyUfuxj+QmXbMrCo8fWCH
- BgirEWwoYX2ku3ZOG7fOn0i8itmt7YK7uR12fTlZlDpo+9plIobV8D7m2gP9Dr6HgSSZfzW9LsJ
- CBVv9fFfQHdrNl6zlosL0AZwPrv0ml1edQDBgawY6LybS/1UksQuZJQsAckaTOhCgojNsysA1/y
- zgI+R5MkJ5mxK35veY4MgEeznHainXpc+GwKh/sMAa3wPKeq2FMiJlS28BkRO/H55t/DU9RrfG9
- WWri0h5sWufcpEUcjLFNTE3FQn0nCL27kvQoJy3uD6WCUikLRYY97y6R3zzB2n5fvyxF7nDOxI7
- iOgQXq2m1czTBCQdeQHVlT3CWRuKVrxmk+Kpt0ExfGTZe/y49QkrzoCUYvfCCytHNUjdzDrJfhU
- kMQXO27L13pXfxMsaJzI5yuRY6Ra4ZkvxdhhUvAhYQHqxfy0GLqQx272mH8491F6IU+6B1iTNG+
- Ms9WD7fOCqQ==
-X-Received: by 2002:a05:6808:10cc:b0:4f8:4a95:9969 with SMTP id
- 5614622812f47-57a0a20ba84mr34305024b6e.15.1795975632748; 
- Sun, 29 Nov 2026 10:07:12 -0800 (PST)
+ bh=F7IFdMInpbigWJITDDNJxK3fEvX6j+2SOuXgrLyv/aY=;
+ b=xxYc1De3X46p1vJPkhVY32kfg8PZCbWLaVyMaJ3Jqsi1MrE/0BkKP/eaOgKW593qMC
+ iXc5ccPsDkrYPDhSDxZ/zxx4KCtxGRwqFRYXRwXiSQgTeUCcHXM0JbQ+X4eSQ1oyC9YC
+ mcyLXJ3KKDHYOhGXaYGYYBNvlivAjRKRXoh0XLwF7cZBxb+BWcN9WurnlneLhCo6wi+X
+ NCXSog8Trb9y5xWAhLiysUC19LCDFSQ/5ECFQAQExZRbbb6LcNza2apSDSQgkZdm6ndB
+ sfSh/8hco2wpvfnJsnqiO5131xiRu1S6reODavSO1JfFVb+bb0NofnsTCDPAWlc3MZcu
+ 4Aog==
+X-Gm-Message-State: APuU4Z9P8kFRalhu92cJGxLwiXJhfvACvX0ZdTV0toIWHXH1rm61a89R
+ nN2ka4KRbt/Y7j1OncHW51PINVgEEBZOJxsFe824SQSPKvi1hx0czFnc
+X-Gm-Gg: AZFdTZcrU9g1ii2TK0DJcabMCNYP+WOtScbZQlUSAcmp7qNERCfYBYa2iabldkUgPXE
+ XNYI8rAWmcw6zPt6EujOR6ayA+vZqsbwVoP+Cl+nLEbCTxYu9JRTU3bFg4vHtv8xiWiSfN8xHiA
+ ZHeXXl/f+OYn+v6HN1eznT25LroXVufqXU9rar6DlklosPUqKbhCGI2F1Y0tTgSKB+UK9ZtIAgn
+ AnVYLqJIgiqzuH56v73KjL8K6Z4Z0Zmh6fQlTggTkcOH6fK+80uCN4WDlK4Fc82rT5lYp/+b8Fr
+ e7S4kuBkC49hwaIrlvjQdVJBr/aeSGN0VLx1gSM3R0IYyhZcDxeD+VetrRAP+F3/7rpz0A9cEDt
+ xyRofcWeHpZVSHwBhHZ7ykbNlvuQY7PUwDJ0/Xqta4rA5XqKQR8LQiwAy/AtaHPxPtbFvHQA8XA
+ Lp30TQA23SHRuI35ptYRazpQPDyvyiJXpIIH1Z8Jjw67ztWSY8+FEfsGRk15xUkcYJ7TW/slDTL
+ 7rMVJLuiQHUpv2Rspk1QQI7fQGa6RHyITzcxAm6ODOk45V/TZNCW/Qkcrdr6rLX/XoBfTMBasKZ
+ mZhrrYzIliK8PyREm+T3dcBFLUKRTBkNvzMBkBHssc7dgq3eCG+lJ13fGG1BfLGi0H4oP+E1dz7
+ Ixh2AnGzJRg==
+X-Received: by 2002:a05:6808:23ca:b0:4b5:5bfd:518f with SMTP id
+ 5614622812f47-57a08917887mr37498024b6e.21.1795975635309; 
+ Sun, 29 Nov 2026 10:07:15 -0800 (PST)
 Received: from localhost.localdomain ([72.12.197.23])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57a34250ef2sm24226176b6e.3.2026.11.29.10.07.11
+ 5614622812f47-57a34250ef2sm24226176b6e.3.2026.11.29.10.07.14
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 29 Nov 2026 10:07:12 -0800 (PST)
+ Sun, 29 Nov 2026 10:07:15 -0800 (PST)
 From: Aditya Tipre <tipreaditya@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, louis.chauvet@bootlin.com,
  sowmiya.s@intel.com, kamil.konieczny@linux.intel.com,
  karthik.b.s@intel.com, swati2.sharma@intel.com, tipreaditya@gmail.com
-Subject: [PATCH i-g-t v4 1/2] tests/kms_writeback: Wait for the valid FB ID
+Subject: [PATCH i-g-t v4 2/2] tests/kms_writeback: Check CRC capture survives
  writeback
-Date: Sun, 29 Nov 2026 13:06:59 -0500
-Message-ID: <20261129180700.89278-2-tipreaditya@gmail.com>
+Date: Sun, 29 Nov 2026 13:07:00 -0500
+Message-ID: <20261129180700.89278-3-tipreaditya@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261129180700.89278-1-tipreaditya@gmail.com>
 References: <20261129180700.89278-1-tipreaditya@gmail.com>
@@ -94,54 +94,137 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The positive WRITEBACK_FB_ID test submits a writeback to the common input
-framebuffer without requesting or waiting for its completion fence. A
-blocking atomic commit does not imply that writeback has finished.
+The existing writeback tests validate captured framebuffer contents, but
+do not keep pipe CRC capture active across writeback completion. This
+misses the VKMS bug where writeback cleanup disables the composer while
+CRC capture still needs it, leaving subsequent CRC reads waiting for
+samples that never arrive.
 
-The following pixel-output test fills the same buffer with its reference
-color. The earlier writeback can still be modifying it, leaving a mixture
-of the old and new contents and causing intermittent checksum failures.
-On ARM64 VKMS, a diagnostic run observed the prior fence still unsignalled
-and a black row in both the input and the captured output after the input
-had been filled red.
+Add a VKMS-only writeback-preserves-crc subtest. Complete the initial
+modeset before starting capture and establish reference CRCs for separate
+red and blue input framebuffers. Keep capture open across four alternating
+writebacks, wait for each output fence, and compare three fresh CRC samples
+with the corresponding reference after each writeback. Do not allow
+modesets once capture starts, since they may disrupt CRC generation.
 
-Request a fence for the successful FB ID writeback and wait for it before
-returning. Only require the returned fence descriptor to be -1 when the
-commit fails, so the shared commit helper also accepts this successful
-fenced operation. Keep all invalid-parameter checks intact.
+Clear the pending out-fence request left by the configuration probe before
+the initial modeset so the subtest also works when run independently.
+Use the final fixture to close capture, disable the output, and remove the
+two new framebuffers so subtest failure or skip also cleans them up.
+
+Check output fence status in the shared wait helper so a signalled error
+fence cannot be treated as a successful writeback.
+
+On ARM64 QEMU with one and two CPUs, the new subtest fails with a CRC read
+timeout on the unmodified kernel and passes with the VKMS composer-user
+lifetime fix, both independently and in the full writeback suite.
 
 Signed-off-by: Aditya Tipre <tipreaditya@gmail.com>
 ---
- tests/kms_writeback.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ tests/kms_writeback.c | 67 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
 diff --git a/tests/kms_writeback.c b/tests/kms_writeback.c
-index 7c30e8e..550d603 100644
+index 550d603..e277752 100644
 --- a/tests/kms_writeback.c
 +++ b/tests/kms_writeback.c
-@@ -228,7 +228,7 @@ static int do_writeback_test(igt_output_t *output, uint32_t fb_id,
+@@ -64,6 +64,10 @@
+  *
+  * SUBTEST: writeback-pixel-formats
+  * Description: Check the writeback format
++ *
++ * SUBTEST: writeback-preserves-crc
++ * Description: CRC capture remains active across completed writebacks
++ * Driver requirement: vkms
+  */
  
- 	ret = igt_display_try_commit_atomic(display, DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
+ IGT_TEST_DESCRIPTION(
+@@ -321,6 +325,7 @@ static void get_and_wait_out_fence(igt_output_t *output)
  
--	if (ptr_valid)
-+	if (ptr_valid && ret)
- 		igt_assert(*out_fence_ptr == -1);
- 
- 	/* WRITEBACK_FB_ID must always read as zero */
-@@ -288,8 +288,12 @@ static void writeback_fb_id(igt_output_t *output, igt_fb_t *valid_fb, igt_fb_t *
- 	igt_assert_eq(ret, 0);
- 
- 	/* Valid output buffer */
--	ret = do_writeback_test(output, valid_fb->fb_id, NULL, false);
-+	ret = do_writeback_test(output, valid_fb->fb_id,
-+				&output->writeback_out_fence_fd, true);
- 	igt_assert_eq(ret, 0);
-+
-+	/* The next subtest may reuse this buffer as input. */
-+	igt_get_and_wait_out_fence(output);
+ 	ret = sync_fence_wait(output->writeback_out_fence_fd, 1000);
+ 	igt_assert_f(ret == 0, "sync_fence_wait failed: %s\n", strerror(-ret));
++	igt_assert_eq(sync_fence_status(output->writeback_out_fence_fd), 1);
+ 	close(output->writeback_out_fence_fd);
+ 	output->writeback_out_fence_fd = -1;
  }
+@@ -541,6 +546,8 @@ int igt_main_args("b:c:f:dl", long_options, help_str, opt_handler, NULL)
+ 	igt_output_t *output;
+ 	igt_plane_t *plane;
+ 	igt_fb_t input_fb, input_fb_10bit;
++	static igt_pipe_crc_t *pipe_crc;
++	static igt_fb_t crc_blue_fb, crc_output_fb;
+ 	drmModeModeInfo mode;
+ 	unsigned int fb_id;
+ 	int ret;
+@@ -713,8 +720,68 @@ int igt_main_args("b:c:f:dl", long_options, help_str, opt_handler, NULL)
+ 		igt_remove_fb(display.drm_fd, &output_fb);
+ 	}
  
- static void fill_fb(igt_fb_t *fb, uint32_t pixel)
++	igt_describe("CRC capture remains active across completed writebacks");
++	igt_subtest("writeback-preserves-crc") {
++		igt_fb_t *colors[] = { &input_fb, &crc_blue_fb };
++		igt_crc_t reference[2], crc;
++		int i, j;
++
++		igt_skip_on(data.dump_check || data.list_modes);
++		igt_require(is_vkms_device(display.drm_fd));
++		igt_require(data.supported_colors & XRGB8888);
++		igt_require_pipe_crc(display.drm_fd);
++
++		igt_create_color_fb(display.drm_fd, mode.hdisplay, mode.vdisplay,
++				    DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR,
++				    0.0, 0.0, 1.0, &crc_blue_fb);
++		igt_create_fb(display.drm_fd, mode.hdisplay, mode.vdisplay,
++			      DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR,
++			      &crc_output_fb);
++		fill_fb(&input_fb, 0x00ff0000);
++		igt_plane_set_fb(plane, &input_fb);
++		igt_output_set_writeback_fb(output, NULL);
++		/* Discard the out-fence request left by the configuration probe. */
++		igt_output_set_prop_value(output, IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
++					  to_user_pointer(NULL));
++		igt_display_commit_atomic(&display, DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
++
++		/* Finish the modeset before starting continuous CRC capture. */
++		pipe_crc = igt_pipe_crc_new(display.drm_fd, output->config.crtc_index,
++					    IGT_PIPE_CRC_SOURCE_AUTO);
++		igt_pipe_crc_start(pipe_crc);
++
++		/*
++		 * Establish both references before writeback can affect capture.
++		 * Do not allow modesets below: they may disrupt continuous CRC
++		 * generation.
++		 */
++		for (i = 0; i < ARRAY_SIZE(colors); i++) {
++			igt_plane_set_fb(plane, colors[i]);
++			igt_display_commit_atomic(&display, 0, NULL);
++			igt_pipe_crc_get_current(display.drm_fd, pipe_crc, &reference[i]);
++		}
++
++		for (i = 0; i < 4; i++) {
++			int color = i % ARRAY_SIZE(colors);
++
++			igt_plane_set_fb(plane, colors[color]);
++			igt_output_set_writeback_fb(output, &crc_output_fb);
++			igt_display_commit_atomic(&display, 0, NULL);
++			get_and_wait_out_fence(output);
++
++			/* Require fresh frames without stopping or restarting capture. */
++			for (j = 0; j < 3; j++) {
++				igt_pipe_crc_get_current(display.drm_fd, pipe_crc, &crc);
++				igt_assert_crc_equal(&reference[color], &crc);
++			}
++		}
++	}
++
+ 	igt_fixture() {
++		igt_pipe_crc_free(pipe_crc);
+ 		cleanup_writeback(&display, output);
++		igt_remove_fb(display.drm_fd, &crc_blue_fb);
++		igt_remove_fb(display.drm_fd, &crc_output_fb);
+ 		igt_remove_fb(display.drm_fd, &input_fb);
+ 
+ 		if (data.supported_colors & XRGB2101010)
 -- 
 2.50.1 (Apple Git-155)
 
