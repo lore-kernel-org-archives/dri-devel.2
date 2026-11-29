@@ -2,66 +2,112 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D83606A323
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 08:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFBC606A330
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 08:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hLEUIYhE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECeXzZdV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 99A0B10E236;
-	Sun, 29 Nov 2026 08:16:36 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16EE110E1B5;
- Sun, 29 Nov 2026 08:16:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1795940190; x=1827476190;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=I7/aWABCnH7qZjsXvUYr/Izp6cPbcZf744nj5u97nAg=;
- b=hLEUIYhEaloHsPw5RXR2nFSersG3GKlYQU4gPCbEj5fUGwCpwQKBy226
- k7mbBxNDjgUUk02Q2pPZ3BEYkMpb1A4bWyMWWcJSgb9NEDG7nH0DI7MpO
- LjaBzJ8VccwOmftcv4qVGxaYCgcE5Sd3YhhZ4PJ3p4QIc+fCsVhKnQSeo
- +QBUG1vC4kAip3N4GbB/fmX0qvJicEvoSELnzJpx5bmVlpIOVqT/LKa0d
- 2gPKKGOL61yXAORHRmbGOcShbvic3vuze+8d5nqW16ZyPNjH8fwQBN5Hz
- W+La+YXaCv+f/aEMVApfaqRfXSlfYZYQl71s4tmTLDc/zDkOy01CaXEzR Q==;
-X-CSE-ConnectionGUID: Ys/MRraTQEibcVbz45yLBg==
-X-CSE-MsgGUID: GCyur2b/SH2HhnQ9MVVoUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4628820"
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4628820"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Nov 2026 00:16:30 -0800
-X-CSE-ConnectionGUID: H6gM88ypSo+fgMDx5O+OuA==
-X-CSE-MsgGUID: ENnaaZlqRe2WzWm/4mT4AQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; d="scan'208";a="14443066"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
- by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 00:16:26 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xXa59-00000001Ye5-0ceo;
- Sun, 29 Nov 2026 08:16:23 +0000
-Date: Sun, 29 Nov 2026 16:16:03 +0800
-From: kernel test robot <lkp@intel.com>
-To: Vladimir Bely <vlwwwwww@gmail.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Abhinav Kumar <abhinav.kumar@linux.dev>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD6C310E258;
+	Sun, 29 Nov 2026 08:18:29 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15A4310E258;
+ Sun, 29 Nov 2026 08:18:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2AE35600BF;
+ Sun, 29 Nov 2026 08:18:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6D81F00896;
+ Sun, 29 Nov 2026 08:18:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795940301;
+ bh=UrJ5fx8k9WbVLz+Punv1CanowUnRXZB8W5VfmZd9wxc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=ECeXzZdV2nAbb++AMRrHvCU2rKfzu+Lglitesx8Z2ZcJPmGY+m1+NuSAEGqoBdbUY
+ zDQzGZgRkO1jSYan10E5kYpWZQBA66Ih/0t5UNVDt8Xx44pOP5ZzAjFp20dbiw4xHR
+ A2BZ0GwsY6pRuME3Acz9fG0Qidii/AkiXAqKdFBFD0uLXyAlkdJCaYvBBb1roN333e
+ /GfEzl4xFz7kQGc4fBVK4vHtZZFY/FPFGOXQTvSanDlWKDXwap1c9Ir6v5uM/I00Qx
+ +fRruupqFE1lpNOl8lg6ZAaLPRXbSFt8lJ5chheTcJ+bTrV5lraiIAhHqSB2p/IzlH
+ LBPPP/PU6b6tg==
+Message-ID: <9e53464b-b473-42d2-b3c9-b05254c69bce@kernel.org>
+Date: Sun, 29 Nov 2026 09:18:08 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] arm64: dts: qcom: msm8916: Disable disconnected DSI
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Rob Clark
+ <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
  Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
  Marijn Suijten <marijn.suijten@somainline.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Vladimir Bely <vlwwwwww@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last
- VMA user
-Message-ID: <20261129161110.lCqUxpjD-lkp@intel.com>
-References: <20261129011759.1025516-1-vlwwwwww@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129011759.1025516-1-vlwwwwww@gmail.com>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Krishna Manikandan <quic_mkrishn@quicinc.com>,
+ Luca Weiss <luca.weiss@fairphone.com>,
+ Del Regno <angelogioacchino.delregno@somainline.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Mahadevan <quic_mahap@quicinc.com>, Richard Acayan
+ <mailingradian@gmail.com>, Danila Tikhonov <danila@mainlining.org>,
+ Robert Foss <rfoss@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+References: <20261111-display-msm-of-graph-v2-0-fdf8fd97f49d@oss.qualcomm.com>
+ <20261111-display-msm-of-graph-v2-1-fdf8fd97f49d@oss.qualcomm.com>
+ <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,108 +119,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vladimir,
+On 27/11/2026 15:27, Konrad Dybcio wrote:
+> On 11/11/26 6:45 PM, Krzysztof Kozlowski wrote:
+>> MDSS DSI and DSI PHY is useless, when nothing is attached (no panel
+>> description in DTS), thus should be disabled in DTS.  Linux MSM DRM
+>> drivers will also fail the probe.
+>>
+>> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> ---
+> 
+> It's not useless in the way that the hardware could still be cleanly
+> shut down (which the driver could be made to do), since even a device
+> without a display may have the bootloader initializing parts of mdss
 
-kernel test robot noticed the following build errors:
+But drivers don't do it now, do they? I think they fail on missing
+endpoints for panel?
 
-[auto build test ERROR on drm-misc/drm-misc-next]
-[also build test ERROR on linus/master v7.4-rc4 next-20261127]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vladimir-Bely/drm-msm-gem-defer-shared-GPU-VM-teardown-until-last-VMA-user/20261129-041758
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261129011759.1025516-1-vlwwwwww%40gmail.com
-patch subject: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last VMA user
-config: arc-randconfig-1001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 13.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129161110.lCqUxpjD-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from include/linux/preempt.h:11,
-                    from include/linux/sched.h:15,
-                    from include/linux/ratelimit.h:6,
-                    from include/linux/dev_printk.h:16,
-                    from include/linux/device.h:15,
-                    from include/linux/dma-mapping.h:5,
-                    from include/linux/dma-map-ops.h:9,
-                    from drivers/gpu/drm/msm/msm_gem.c:7:
-   drivers/gpu/drm/msm/msm_gem.c: In function 'has_vma':
->> include/linux/cleanup.h:298:9: error: unknown type name 'class_gem_lock_t'; did you mean 'class_read_lock_t'?
-     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
-         |         ^~~~~~
-   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
-     416 |         CLASS(_name, __UNIQUE_ID(guard))
-         |         ^~~~~
-   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
-      59 |         guard(gem_lock)(obj);
-         |         ^~~~~
->> drivers/gpu/drm/msm/msm_gem.c:59:9: error: cleanup argument not a function
->> include/linux/cleanup.h:299:17: error: implicit declaration of function 'class_gem_lock_constructor'; did you mean 'class_read_lock_constructor'? [-Werror=implicit-function-declaration]
-     299 |                 class_##_name##_constructor
-         |                 ^~~~~~
-   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
-     416 |         CLASS(_name, __UNIQUE_ID(guard))
-         |         ^~~~~
-   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
-      59 |         guard(gem_lock)(obj);
-         |         ^~~~~
-   include/linux/compiler.h:165:17: warning: unused variable '__UNIQUE_ID_guard_549' [-Wunused-variable]
-     165 |         __PASTE(__UNIQUE_ID_,                                   \
-         |                 ^~~~~~~~~~~~
-   include/linux/cleanup.h:298:27: note: in definition of macro 'CLASS'
-     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
-         |                           ^~~
-   include/linux/compiler_types.h:16:23: note: in expansion of macro '___PASTE'
-      16 | #define __PASTE(a, b) ___PASTE(a, b)
-         |                       ^~~~~~~~
-   include/linux/compiler.h:165:9: note: in expansion of macro '__PASTE'
-     165 |         __PASTE(__UNIQUE_ID_,                                   \
-         |         ^~~~~~~
-   include/linux/cleanup.h:416:22: note: in expansion of macro '__UNIQUE_ID'
-     416 |         CLASS(_name, __UNIQUE_ID(guard))
-         |                      ^~~~~~~~~~~
-   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
-      59 |         guard(gem_lock)(obj);
-         |         ^~~~~
-   cc1: some warnings being treated as errors
-
-
-vim +59 drivers/gpu/drm/msm/msm_gem.c
-
-    51	
-    52	static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
-    53				    bool close, const char *reason);
-    54	
-    55	static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-    56	{
-    57		struct drm_gpuvm_bo *vm_bo;
-    58	
-  > 59		guard(gem_lock)(obj);
-    60	
-    61		drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
-    62			if (vm_bo->vm == vm)
-    63				return true;
-    64		}
-    65	
-    66		return false;
-    67	}
-    68	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+Krzysztof
