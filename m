@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED091606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EDD606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C+mZbFMv
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p3KXxbHZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A12E10F1B3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 282F810F1B4;
 	Mon, 30 Nov 2026 15:17:22 +0000 (UTC)
-Received: from out203-205-221-155.mail.qq.com (out203-205-221-155.mail.qq.com
- [203.205.221.155])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B228A10E4E3
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 13:43:55 +0000 (UTC)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E21D10E23A
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 14:24:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1795959832; bh=GD1Tz9Scopje72YpEL1QUQn7q+fhVpT5yYRflfoVLKQ=;
- h=From:To:Cc:Subject:Date;
- b=C+mZbFMvWeQhE2KwgYPK8kuMvbvElN1TMq0GGC5k1H4VIBxLgExb+4fC5sq/7Tchz
- cSz3g7BccZxinYPddr0IPTiQS+8AUAQaoYBhaahH9MlYg/FmnV6Mh06zN+JJxyv+t5
- yhubaAS66XKUl+WUN4JDbYxSjTaNg7xkMtmZ0xQs=
-Received: from ws006419.mbzu.ae ([5.195.0.150])
- by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
- id AEF1648D; Sun, 29 Nov 2026 21:43:47 +0800
-X-QQ-mid: xmsmtpt1795959827t7uf8q7eq
-Message-ID: <tencent_F4BEB14804925057C0890410EDF7B152AD05@qq.com>
-X-QQ-XMAILINFO: N0fQvfW76Vv16oHbqOrtNMcNbWq6lycLd91CIcaMmWVgtwERqniDrKNYH1hBMR
- Bc+/GDDjmsjlsyTR780Jt6Nk9fm1lUDgnIPDjw8Zjp7nOvCCij+YaJmBKsAWRU+Db07e+fZCqXLf
- IC20bvQSLFDwLcsrrtTDVgKzSmvWXexqyrUqtq2uKC7tnAIkRrvEw66CuugJ2rst6vS+qEmgQDSM
- BDY12nuLNO0XZvflH6KiMj1g6rpctytb34Na5TItg4WhTmjrYbANJGAjrKfa2jV6EmUvAfHHchYV
- KucguHGPrIHimW2C88GRWB9G1OTzunoxpIaTCKmCxw6kS0IRi7xcmffy287ZAUKydRiNAWFnIEFu
- TVKKXmfjkMedxU8X0OQ4T5WhY4BGYTgKmycM+FZn/mm2KLAaQOeJn2xa/xFxQ9aZtjVjKdbLpGFF
- IrGhlsCXPHPQ064Os4rS3NxPcWxmbeu7bzjv7P3fxjKwaLLAbfZu86+oVsHNx2MNwaMNtDe1pSqV
- 6fNyHHi4JYj1YnQwlfmG+gV4HNyJ3PwdpXJGsTOgQWH4e8wY3Z/rOL9S6dXQsm7qHjx4Il8VQzk5
- AJOV5AWCbe9clZJTMHV5DodL/CbSaBOlL9xOf48zm195kCHy1cED2uAhXmGST3Ur7uBNnxLq7+ld
- TV5aHDSnPYcbaXcAMChsMU01gwhgpcGfk/qysjky1mKF+zGC26PBBC9y1fUcP8h0Qqa21Y/fLvsE
- ytnvPE7QlLhhqKliwMVJfdb1crd+QpGi6DGF0x0DDQADa99wimnLZQkr9i/BhfmKhUj97cgrdTmK
- WMjf+Il/CTY0vI4fRuJHQWOT2zT6nVSIvyoA5qEkJhUfHM57g7/rh8GU8o0WLKGvAbduYR0CLSAN
- g0emW8XY770N2qJ/J5Jw5lXmHu05h18M9696cOResp5XTR/nXXZKtFu2xWZ9ULVEvqF036MRW5+Z
- Mpv7xsm+qGRSe7kDbstoan+Yl6aIdfwnkfalpOD396ghzEiLtUEfYVoykRLka0vkyCVjf8y6UgDx
- RkjZFaKs3QSAZhp/RVy+NiSoLky1vcJ89nEMqW6d1vR0BKdBXkVfOxoXb+AJY=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+ t=1795962298; bh=9cUwnjO64mnAD/mXv0/VDg3+KfLpwi28eSY5hwBrz5c=;
+ h=From:Date:Subject:To:Cc:In-Reply-To:References;
+ b=p3KXxbHZKcB3f7lrottHXETkXDFHpZwWRI4ji348+FTqdG2KaSPGH0/7/f8PictHh
+ QqXxbsY/Mg9uWgdmLlF/Br+Ws22HMEf6t3hQsIjDhbrb0Z/1Mja5JljAg6R10PXW5y
+ /H/D2uvPmqjRKugpskp9lyQPB3M8fCjXjsFjQvfo=
+Received: from [127.0.1.1] ([5.195.0.150])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
+X-QQ-mid: xmsmtpt1795962234tmxqmo5zn
+Message-ID: <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznSqTugOIIMC6TW6osxm6tCP90uy9xiO706IUEHUA4gJi199hJT7
+ NPeH7ix6lN967q0x8GC5V044yOu7GsSJLM4ECZi52arR/cCUsXYeX70oNYAM01H+vzlnldztnU4e
+ eEdQTO0roo/wqzuV8QCz30KWQ4YTEigp/wXS5hQQh72t7jGMJPebEUvX4GKQMgzY0247+kds/5ra
+ Wfx2qEDYLOEyzquQ7l6sVFbvD2yAz3YrglT8CzdFT7CMvWvfHM5VAOkkrwHqlzUivpgMXkbDFse+
+ lCFdW6BcJccrolJmNKft5+qLt/NmYZOi/Yv8oJB4J852OdwqYgCZPk1CYhYWlZHPrJvMI19qvgcS
+ S0bnx8rB0rj5SwW7orGvXNtRMULDBE9TO2hnrZCYDcFd0E2jO6XR08W9dPHzWDUAfylQ909sQ8SF
+ I9NOS6MIPrYrllsHlCzP4t5uR8+ocPRaFv96ybRS3YkczKZVvSRobQDyZEddvafxOxyVuv51KoaH
+ xNVruHLNjE2VNaSovnZXg8fARyjF0JrTwtCcdLR/eX9FtKwTX6E8SLvSGTHdse5vtIKowCV7beLu
+ T1/1EKDpZka/QvJlllPPwyE93DG80dwvRv5uk3GQeBnMAPcaZtDo/0Eg9dn9MtnzWPfOKj671OKp
+ ibPlgtsE39AfpP1PFHumIza7+MLYHAr7Y3IhyuVKQx/4JUzp1jSW0zfoJl4fUjnz8e+oAQMu4bJB
+ L2A4c84oY236vA7ydLmFtjR9Y0T4oA8jpFRzcHIigFCYrWZhjgauxm5O4AP0mprBzJ7k+iXEJdiR
+ Waz/dqTAwUVZ8FfJlUK25PQObnbbMm7tJcEmniH75g2tSLzb42aW7nfl4ndqg4Kp56wWJ2q1HZqb
+ lm3TAyWXefyK+PLXGzvCkogWuF/F752BbXoVyX7B12LPQUxFmlmBcrvE09tHL45IMX1/E98jUxrV
+ /0Z+vdaBlrkCUaKhCGHQYQl5y/PadXjGj9A9lKFOOB2mb621zlb1+lKrVpo6dfEVwkseZfSamBlp
+ iGWlJSCXLp8kszRomOPa2ah8m7iye4d7hUkNYmP2B7CLsaDL7+2RGEGQn5fAYMmjBD2le1Fg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
 From: Jiawen Liu <1298662399@qq.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+Date: Sun, 29 Nov 2026 17:05:07 +0400
+Subject: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume
+ failure
+To: Chen-Yu Tsai <wens@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/bridge: dw-mipi-dsi2: fail probe when runtime PM setup
- fails
-Date: Sun, 29 Nov 2026 17:43:46 +0400
-X-OQ-MSGID: <20261129134346.1516325-1-1298662399@qq.com>
-X-Mailer: git-send-email 2.34.1
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-OQ-MSGID: <7f14cd334c1f1a04741c.2.20261129142251759689@1298662399.qq.com>
+In-Reply-To: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
+References: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
 X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,52 +70,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-devm_pm_runtime_enable() can fail after it has already rolled runtime PM
-back to the disabled state. __dw_mipi_dsi2_probe() ignored that error and
-could publish a MIPI DSI host whose mode-setting path then issues
-pm_runtime_get_sync() calls against a runtime-PM-disabled device.
+sun4i_backend_layer_atomic_update() ignores a failed
+sun4i_frontend_init() and still programs the frontend through MMIO. Now
+that the runtime resume callback can report clock and reset failures,
+stop the update before touching the frontend.
 
-Propagate the setup error before registering the host.
-Leave runtime PM cleanup to devres if host registration then fails, so
-runtime PM is not disabled twice.
+pm_runtime_get_sync() returns 1 when the device is already active, so
+only a negative result is an error. On failure it retains the usage
+reference, which the existing deferred-vblank path releases when the
+plane is disabled.
 
-Fixes: 0d6d86253fef ("drm/bridge/synopsys: Add MIPI DSI2 host controller bridge")
+Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/sun4i/sun4i_layer.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-index eb7d5713bd285..6ac2ed9378580 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-@@ -973,14 +973,16 @@ __dw_mipi_dsi2_probe(struct platform_device *pdev,
- 		clk_disable_unprepare(dsi2->pclk);
- 	}
+diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/sun4i_layer.c
+index cdfefbeee7b88..384e210d78503 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_layer.c
++++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+@@ -84,11 +84,17 @@ static void sun4i_backend_layer_atomic_update(struct drm_plane *plane,
+ 	struct sun4i_layer *layer = plane_to_sun4i_layer(plane);
+ 	struct sun4i_backend *backend = layer->backend;
+ 	struct sun4i_frontend *frontend = backend->frontend;
++	int ret;
  
--	devm_pm_runtime_enable(dev);
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return dev_err_ptr_probe(dev, ret,
-+					 "Failed to enable runtime PM\n");
+ 	sun4i_backend_cleanup_layer(backend, layer->id);
  
- 	dsi2->dsi_host.ops = &dw_mipi_dsi2_host_ops;
- 	dsi2->dsi_host.dev = dev;
- 	ret = mipi_dsi_host_register(&dsi2->dsi_host);
- 	if (ret) {
- 		dev_err(dev, "Failed to register MIPI host: %d\n", ret);
--		pm_runtime_disable(dev);
- 		return ERR_PTR(ret);
- 	}
- 
+ 	if (layer_state->uses_frontend) {
+-		sun4i_frontend_init(frontend);
++		ret = sun4i_frontend_init(frontend);
++		if (ret < 0) {
++			dev_err(frontend->dev, "failed to resume frontend: %d\n",
++				ret);
++			return;
++		}
+ 		sun4i_frontend_update_coord(frontend, plane);
+ 		sun4i_frontend_update_buffer(frontend, plane);
+ 		sun4i_frontend_update_formats(frontend, plane,
 -- 
 2.34.1
 
