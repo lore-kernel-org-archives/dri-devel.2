@@ -2,129 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA13606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 02:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D60606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 03:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TonhysEF
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m8jCIbkm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PG68TiHe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 374A010E72A;
-	Sun, 29 Nov 2026 02:56:42 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012027.outbound.protection.outlook.com [52.101.48.27])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B49BA10E40D
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 02:56:13 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OCI1skXo46rKvrGTp9rJuEgxkxa0vh2DSq67nJ4Qqe+NXLtifLtzqzNwMRTwgRRowFAVEj32LOHhIdcHQ/7XS0JtBXgcEDbzJRv909cwTwxaOeuQ5KhODORbp5VPhJYG+5teME7gsdaR3qAw+Hekb27zN8gba5esQrBd5mALkmWWiJCMPW5sIRZdzdHgbUPF+zCr0WTI4i28lKhRV1PmGHVAJN5EuNe6u0SyRs3qgAzoVduM31lSByJIdLL/LiwI5TEtQXtoxmlRloeyjAUgo+M1ePHUofY0W8SUHSHgyMOCDMrFDFl3ZCvntTsYU6XZKPvMKGkWWkN3sE38ccs+jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n4U9WxjLk2WB9fDU0nD3RRBo3TrPN52TmLF1QmGAKVU=;
- b=H/PvJpSOeZzUH7MUxglD9TKJYBDOh+J25gh3RRLISjHzA1LxjBaAV8MyMOhMOtLiHvE2E7OWGbnllgJANTr5opV7vbsKLhWJXmAY8vc4zib37f4tdVYD/SVxmsqNVl0prI7REhLbJsjgugu/wRwKuqNGZYUSTO4NjXH4BCCF3W/HqGicUsSxpXRp6zVY80J+FYrTkAhWoynhMD8HD4E38d7DPKbv0/Rm72FucCyiwcq63NlbS+s0PtCbGrC6eu5sRI7W+A2HllXVsVuUNCldjNfPthBSslPRwBBJK4CVk1YzpRZV65/OkN3ZMZGcoPdoPUiqGqPv8x8sRAsTATC30Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n4U9WxjLk2WB9fDU0nD3RRBo3TrPN52TmLF1QmGAKVU=;
- b=TonhysEFlMlo1MWf5STw9SN+/UkKzZIMd/g5vN1wMzVuUbhYgIOnuvFqDmjBTtcJXKquS34P/AcNV+PSkgI+rRj/HYNiM5xQ2E8kMgrac1eWAZhdLtLOjCA9oZ2GcLSxd5K46xuTUYUdY4lWbCFUz0KUAosrQhfGx/LqSLhz9b8EAv8/9qTvvUX3ci4LQBcUx1mManLuHtNO6lQCuWtc7YdEVEUf6alNzi1ZqbLEJJ5b3IKnjAmI3cwroV7l0VdbAF2t4jPOV1EWgHAXIa2duCJlkG9/gMtJOcC9kqGs6HKAPXPXdHwlOvgwqbASPnb+Y2zFXUQdSh8Z1f1iOttVSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SA1PR12MB7221.namprd12.prod.outlook.com (2603:10b6:806:2bd::7) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Sun, 29 Nov 2026 02:56:08 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 02:56:08 +0000
-From: Eliot Courtney <ecourtney@nvidia.com>
-Date: Sun, 29 Nov 2026 11:55:47 +0900
-Subject: [PATCH v2 3/6] gpu: nova-core: remove some dependencies on
- FalconDmaLoadTarget
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7FDAC10E080;
+	Sun, 29 Nov 2026 03:31:51 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F61710E080
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 03:31:40 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AT0FrrM2371836
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 03:31:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ rrGfFvjq84ooI2sj57jBxVSH0LJ5NesXf9YLoZXvKEE=; b=m8jCIbkm95kcq2BS
+ KV8VmEwTJHLcIur54ZEObq/LLRSTiHdOyG6DmWiJG4E+IO3uBqQ6qJZCcL5Ss0NH
+ h/hTwNV4XOR9WQp4/JZcuV6jFzBIpwKq1RWo3VvaaEfJxVOJ7y4tl1X9jdKFsk7D
+ D2w4+yxePfx+8woRRFOGJ6jvFiIEpyuVYf4m4q7Tfgx/3RpdmybXM9q3RWbso/Fz
+ iIljjlX0D5n954DXE0buiUbxmgFK54YIGXPiixizmo1mIy3+x068fPoXYOkOrFAG
+ KiW0rhJaW5Isc7FaGQNUTIdc5R8ibgZ9Ir3AzknDYZfLp5K06dIjJgekeWpzBs+u
+ vHnteA==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
+ [209.85.128.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q6325yw-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 03:31:39 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id
+ 00721157ae682-8b51464f007so112328307b3.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 19:31:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1795923099; x=1796527899;
+ darn=lists.freedesktop.org; 
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=rrGfFvjq84ooI2sj57jBxVSH0LJ5NesXf9YLoZXvKEE=;
+ b=PG68TiHesBv2NsUsy7kW4lySssahwy8WNCYNTV96j8SxzPukEUi9bkGDtTG72hv3at
+ vQqhXfGzHBD73CBLa6aVSeAdNoCmwQSYz1Bi8wuk1P5MqyrnVl5+blP2pIWpchesN+Gx
+ nZGmatw2nJwV9Vm41DHe6Cqs4MFyTWTClQFVhgQ9OdrKuVL6NBnmIkHBv+U3bSlrKjEl
+ Wa9sgOyBeil4tfFjosS9k0U2TmiVh3sFC4vk/y4OfWaYa+m54VelD5+OaspD5smjZMqd
+ hgH48jGoZsqAFo8w33RZh4FkIpA2zkk5kPYgRqsj50a7ntZ6xPZPecY5/sbIGWeE1O9C
+ 8dvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795923099; x=1796527899;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=rrGfFvjq84ooI2sj57jBxVSH0LJ5NesXf9YLoZXvKEE=;
+ b=M+cG/eOUYnXfoCoFx3qBkF2oDEYRPQbO2W58bUKYkVOj1OWq8f+ukLVpmtv+vjMWeP
+ QiInF4HwI2bF9B8MWYP8MuyKABXb3mDXQzWa0UtzCkvbV+WuwmzXrssKdFP5ZSEWFeBY
+ 3LFfeO4v6xtTPszFxZrmeQRqHWSdTWhSU+Af1ZxmQYx13Lk9Z7Hgv+7MCPFphJN/Bs6o
+ 4GhHqdMM9r3q4IVRra66ngx0G4jzr9D+oRvJA8hrVEMccHraPEJGhWBxdonYgfjZEj2h
+ 1AuyCXPs2GMZlY0nnSTB1I302iEpTKAfFHL/E0GUi88++rsb43herrCz/b7mlETuOJdY
+ /kvA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGVDPO9hGRCdDpB+DESkMqnBuRi6UpE+pHqaG5bQC73rSZOBXII18hbFw9QYVBpS/G2EHfXs/fVfsk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9Xk65TTHozJ6PdINXG0Fx5hPGl3OWrF5eiBeEuW2541oXMvC7A
+ ozoSq0DkqcubvLsykQDpVrPHjQPtSObMV1ZL+JtdFSO5k9k4+zK7LklEIhMkGakqgrhAkivDhiO
+ uwfEdRgz8hvl8KP42dVRK2MOKl2WXNi8OETBHVIJ2MhUhLOwX/ZJJG9J6Rr5RyWt0GtKHds4=
+X-Gm-Gg: AZFdTZdAQ/Fhzqwu2fko26VdMcnAzI5e9RFFo+X7sv031FNGx9+CdMP9RWlF7TDpph/
+ iZyxKhYoMTMUMaALVOhK5PCKhO8kN5Vy2+sLHeaW/Uxx58h0lsLDxs3w2A9zI7izYLWtLj+Se1R
+ /elVPIgwFYu2+xRBfFjcrIBqTv89OaVJfWdgjCuaFdxVvU7KhNwLEz0n+EFcOzjX9JBMD0X+Jd+
+ bFDOfz5EfcTcmyIAc9pJ0e8iubMmy7R5caKbeLX+SduMHgN9Pc7AuxAScud5I+yYcz76f9Fclp2
+ NvF0kULH1biFrgCNwUdy2IikoWHOqR+yhxM4OzghxOHIsd3ij6vusMOuxYJqzxhZQMdCGQGtMOp
+ 3nIuFUmLhMkD1OKWrw6T20zPaMOJIvwMt8Pd0T+bKvOa8eOA8BqBPsu6i3DqIJqdof/ah1MzVty
+ 1FcJGNmcm96w==
+X-Received: by 2002:a05:690e:1698:b0:67c:831:4a2a with SMTP id
+ 956f58d0204a3-67df445362cmr10497389d50.59.1795923098800; 
+ Sat, 28 Nov 2026 19:31:38 -0800 (PST)
+X-Received: by 2002:a05:690e:1698:b0:67c:831:4a2a with SMTP id
+ 956f58d0204a3-67df445362cmr10497381d50.59.1795923098081; 
+ Sat, 28 Nov 2026 19:31:38 -0800 (PST)
+Received: from localhost ([120.244.9.31]) by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-67df33e01e1sm13324388d50.23.2026.11.28.19.31.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 19:31:37 -0800 (PST)
+Date: Sat, 28 Nov 2026 22:31:33 -0500
+Message-ID: <96f49428e3a3f9ea4e58ae8f85bc66ac.guodong.xu@oss.qualcomm.com>
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+To: Cody Kang <codykang.hk@gmail.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Icenowy Zheng <uwu@icenowy.me>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>,
+ Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Cody Kang <codykang@vsit.ai>,
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [PATCH v3 09/17] drm/spacemit: add Saturn DPU hardware backend
+In-Reply-To: <20261121-k3-display-v3-9-ec419e8e96b8@gmail.com>
+References: <20261121-k3-display-v3-0-ec419e8e96b8@gmail.com>
+ <20261121-k3-display-v3-9-ec419e8e96b8@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-boot-rework2-v2-3-622f3560e18a@nvidia.com>
-References: <20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com>
-In-Reply-To: <20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: TY4P286CA0057.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:371::18) To IA1PR12MB6411.namprd12.prod.outlook.com
- (2603:10b6:208:388::18)
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SA1PR12MB7221:EE_
-X-MS-Office365-Filtering-Correlation-Id: 10c6b2ac-d847-444e-ac02-08df4dc450d7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|10070799003|1800799024|22082099003|18002099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022115727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: CbPxlNtFVmrdsybvA3V7R3C5SeKFdL5Ex5RkoYyGJCeIerf0NgKgtIYDONUJvFpwA4wGX/R6jWaLS7+zS7ABlGvloUl+FNeCiqRnTHsg83pYVAIhSDjo3yVo007YU97ADdhDW5gVz8K+vS9SDKt3mR1K114zrBRIRLprBrgRESszDjJESxxZMxcKwDBBczKiUb1sbG7U8vKbu/xQIz10q3Gn3qg3+Tx5DdASvY/5vfiKa7y+VWdGUhtp83+uzMkz8R9jfDQMKpRgsxSz83HYWqgDkRMV7ssTUyYAB9e0G+CHCGeqCe7f+ibduKlf1rnH60fEEDAtoiPqpqjEogbnH318SZYKSF4H/jqx6aviHzcX7D5CstjqKZmImhULRQV3QVWRCOR2G1sd16fS6Fu8bpyIhjHCWIIauWE3y8DZFLbXJ5kKP6IfkPpI7HZYfvv9sC5TT8njaGT2vstEjSmnNdV4v6ucKJPxsXRJlL/jRzEibHqnT0Kj3ueOmBuEIgI9Gk3dpdpbfeHWz//zdzy9HuPm4gcnURjp6N0Z1yW1/T74aV9gIrq9yiRK9C6nK8lkpyGzDCvFjoNeDkBtrZKTmCfXl5Btpi3RXM+sqXHuaptFOYtF2SQZMcsN3rJmnBgdMqPGaPcPWT+pDQEnAJNTrb9aivV4PtpmKkju0Dna4lI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(10070799003)(1800799024)(22082099003)(18002099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022115727099003)(261009223027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RzJkYm9YdzFTUVFXYjJiZGxpT044cUlVcnhsWCtZdUVwTHZMZHpvaTFROXgv?=
- =?utf-8?B?Z09nL0JNY29iV3BuMkFrRWRzZXBTRERld1dLMjB0QVlZNS91djFHNktET3BO?=
- =?utf-8?B?cmRqb3lnU1dnV2IxY0JndWpyTVRLeXR4N3lkNTMrUVErSFhvVFdDZVk5eEk4?=
- =?utf-8?B?cnhCdDFEamg4Ni9QL0Rab2lTUW8ycVJEMFNsdzNaRXNxS3VzVnVYcUVWYzhH?=
- =?utf-8?B?eGt4SW82SGVBT29NNjBWNUY0RlducVBMaVJzTTY4MzcyTTVlYkZLa0xwQUEz?=
- =?utf-8?B?aDgvM3J6NTdrVGcvdVN4Qi84ZCs0RXBndjJuOHlXaXN3ckxlZHA5RThkZzZR?=
- =?utf-8?B?Q0lHQTlOY1crcStzTlF5ZkxDUEE1RmZjZTIzTDhOK0R6MFYvV2twcGtjb0E2?=
- =?utf-8?B?YlM0Vld6a1RWTXl0UU1vMWhWaFREbjNYREZ0U0NrWGdEejR3OHkyazkreDRO?=
- =?utf-8?B?K3Y1K1F3MzQ0aGlXOVZtd0ludGQ4ek5MSno0Y3Q3K1ppR2VSbjRRSWtHQlVK?=
- =?utf-8?B?bHdVZ1c0Ti9HMVZDcFUwYVRHMXFsRGtCTmdCS2h0NWdCTWZqM3pzUXdpQ2du?=
- =?utf-8?B?NndsQTFoV1o5L1NaeDN0emxBbGcxWVhlS0ZPSG8zOUJIaElTVXVkcE03SExr?=
- =?utf-8?B?WWM2U29qMzJQWExmM3pwWDN0U0NkMjdmZGNZWmNiR0MxZFc0NW1Tak9RQi80?=
- =?utf-8?B?Z294NXVaV1FhUVNYYXNDZWEvVUVFY1QzUzZ2bGQzNUNNN2Juek0xQ1BneS9H?=
- =?utf-8?B?UmNkUkFkUXkwNWJzV3ZVN0RhRU10VGNFM3A5TkJNbU5uK2F3WmNHR0t0cWd3?=
- =?utf-8?B?djB0OWIvOENiVnl2RTJQeHRPQm82MWtFVVAxSkVMVDkxUUErV3lNenJERGts?=
- =?utf-8?B?N2pIVDJOYURqRURjelFidVZpdkFFL1pIR1NUenNjSVQzYjA4N3R1M0x1U3Vo?=
- =?utf-8?B?bm5NRmZONGgvMEx6VUt2Um01OW1uSmxNRysvd0p6Q211TEpEYjRIWUZaYUM2?=
- =?utf-8?B?b1JtblZQSzl1emtRTUtpZnhQWWx4clVVUDRUVzlKOTVsaGhpczVMcWR5Yk1a?=
- =?utf-8?B?RkFySVYzRmRod3kyRHVWM3JTVFluaUxpNld0VUUvaG5nMndaWkNhMFJiUDNz?=
- =?utf-8?B?OFpKUWI5Q29VVGl4dkJtdllIY09QUzRFVFhmMmN4KzZNNkF4WW9hamdHSTNF?=
- =?utf-8?B?RjArSElIOU43ejdHYTlBc0o0K2pHMG1YU29VRTBpdk1MNlVhdGV0Sm5Edm1a?=
- =?utf-8?B?T2NWeDBkUW1xMzFBQVZjSGdFUFZXNGNBNENhMVZIa3UwOEdBRThUMGNad2Zk?=
- =?utf-8?B?YTFiMW1XZ2Erd1p5Z1B2dndoTEt6cmtwZ1phOUpYZmR1cVNNek0zYUlsdXdR?=
- =?utf-8?B?eXNNcjQ4b3BaVHhTYms0SVViajhtRmU0SXh2L0RVYjNacHpDS1JqQmM4VjVQ?=
- =?utf-8?B?ckE0SC8zNXhPWHdsZGlZa2pZUDBtcFlpNGEvVWlYMGNaKzlPZ0xVQ0M4QXJZ?=
- =?utf-8?B?b2FEb1ZsMGVGSnFzS2ZEMUxGbno4bHhOQ1J2NmJ2QjNDbUNXOUdZZnFvTU1y?=
- =?utf-8?B?dkcxU2owZzZBY2g0RDFMYUNHc1hyUmsycEhrcFcvZFgva0ZPa1FYeHNEYTVI?=
- =?utf-8?B?bjVzZHFtSkFwTExoYkNFWDh2cnZ3VEJFcHJoQjc0YTc5dzlHSzFTTXlNeUU5?=
- =?utf-8?B?MmRwTzRyZ0lUNUIzOE5KTGR5UzBaREljSmZDeDVXenFpUjJWMnhkSVMvT1VI?=
- =?utf-8?B?cDZqczRmbjI5dVU0ekNrTHRmSjFsYlQzbmYzaTd6WDk0RE5hNEpXSDJHdWR2?=
- =?utf-8?B?dW1NTUFuWENVbTlic3JubW5CRStFamY0TW1rWFkzb2RLS3JPN3BHZnJudUUy?=
- =?utf-8?B?eVRiT2U1OVpuSnZMQm92ajRmNEVpTHZ2NzJGVFhGMXFOYTNicnhGM1ZvMU9W?=
- =?utf-8?B?aGkzMW9SNGh3L2orTUV1dWFIOXN4MEliQmJEeGZqUnNoUVpzbERiVXY5ejJJ?=
- =?utf-8?B?U2N0eld5NHQ1Q3FlVVpMS0t6WERXNjVSZ1dUanBlOGpJZUJ5OXBZY1REN3VD?=
- =?utf-8?B?SGpCU0VpVGh0ZGRsTUJsQmF6SUF3T0RGWkJJK1NVbkNpWDNlZkp1aVFjc2M3?=
- =?utf-8?B?Y204ZjJYY2VwRHNFRnBCcjdzQllqYTQ4SVRkTTZSZnUzN1hpZmc3UUIvZ1Q3?=
- =?utf-8?B?WlRSQzhJUkt1TGJCZW1yVEJrUGE5aFlaNUtjZnBWTURhRDVreU1CRUdHdk9p?=
- =?utf-8?B?VWJtU3d0bWh2WnRnUG1FMFdDUVlKSkZFSTFVczJOeDdJc3JkWUF6RVpxQ3hM?=
- =?utf-8?B?TmtDc0pLcmR5Z1VVLzV2UFFrZWd5ajBVa0VXSGp0cFJkc25qT2ViS0Q3SStx?=
- =?utf-8?Q?RYhoIZZ5b/CPaOUIXs5WYx+YqLZgn7VR/U1QNZMI4JX4r?=
-X-MS-Exchange-AntiSpam-MessageData-1: Hzrmoy+2DcQciA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 10c6b2ac-d847-444e-ac02-08df4dc450d7
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB6411.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 02:56:07.9972 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Q16lqXCpoG2076lT7eLyJMPGhGyzNIAWRmCs3sgskibdrA782p9TjiQFp/7IfORmZ8PYWwg6SyrDZj15orZPAg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7221
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAxMyBTYWx0ZWRfXxAI0zXQaqFCK
+ HjMv8Q6QZKKOLhmMfsLPH+y1/8dZF3BEukQ+qm0G8BfofIcFFq8xwU4j/7lRY3Y6JFdg3LZ0LSQ
+ Itv/36pzeoFyyHTuXXJMhHm9H0HAYAg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAxMyBTYWx0ZWRfX80JgctZJgt/X
+ ykwkRWZy/nq9lGM8VRyh6qA5wzhOjU0R6DPfTOeHHJ2KzF7FjTY492zERCkSQ+JMdpDg0HVaIG+
+ DvUMmL3CNxu4C3KmWp5e4yEjaIsOGdA7Vv0RXVJMyj0NMS36Q1FVHnWqi8km0G/Y2+y4kJFiSzC
+ oBsFEH5eNZ6vraw8/WRixyZwcpZ0Id0zw9am6w30vnKD7ivgGmjlpRMU3vBz/x7SrXPfElp3kOu
+ 4X37RfjWMV38BdjJ1PL3UMgkWF3QGONsdHu1dsbr0DcGLEiyWNT0xLklAk21ksrLwLTDOWnNRuB
+ 20zRzpCBSL28IYx/YYdA4HKzK8asdaaET6i+SZ5VZVWG8DEJz0HUfwkL9xovv8GXaxuPehoqoo4
+ TBgz1yos1vU57UtlaRPTqNGLZZUYRnD5wdnxYr3r453X+uSHX1viJ3yjixTN62pyfliSvc4PcvK
+ n+h4gB4BwvdEMT86UUg==
+X-Proofpoint-ORIG-GUID: 349wDMqJinHmejYlrUIvjJWGhWMko65Z
+X-Authority-Analysis: v=2.4 cv=WtO+otfv c=1 sm=1 tr=0 ts=6b0b9c9b cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=r1R2P697X4eI0gH+iewh9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=Q4ON_txRMTLcrLp_3zoA:9 a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22
+X-Proofpoint-GUID: 349wDMqJinHmejYlrUIvjJWGhWMko65Z
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611290013
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,202 +157,65 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In order to remove `FalconDmaLoadTarget`, remove usages of it in
-`FwsecFirmwareWithBl` and `BootloaderDmemDescV2`. `FalconDmaLoadTarget`
-ends up non-orthogonal with `FalconImage`, `FalconImemSegment`,
-`FalconDmemSegment` which are added in a following change. These three
-new types take over the job of denoting where code/data uploaded to a
-falcon is stored and where it is sent to. This is part of making the
-locations of where the falcon data/code is represented separate from how
-it is sent to the falcon. `FalconDmaLoadTarget` conflates those two
-things.
+Hi Cody,
 
-Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
----
- drivers/gpu/nova-core/firmware/fwsec/bootloader.rs | 49 +++++++---------------
- drivers/gpu/nova-core/firmware/gen_bootloader.rs   | 42 ++++++++++---------
- 2 files changed, 38 insertions(+), 53 deletions(-)
+On Sat, 21 Nov 2026 15:40:48 +0800, Cody Kang via B4 Relay wrote:
+[...]
+> +int spacemit_dpu_enable_clocks(struct spacemit_drm_private *priv)
+> +{
+> +	struct dpu_clk_context *clk_ctx = &priv->clk_ctx;
+> +	int ret;
+> +
+> +	/*
+> +	 * Rate left alone: the mode's pixel clock is the DP PHY's PLL. This
+> +	 * input only has to run for the "lcd" reset to reach the DPU.
+> +	 */
+> +	ret = clk_prepare_enable(clk_ctx->pxclk);
+> +	if (ret)
+> +		goto err;
+> +
+> +	ret = clk_prepare_enable(clk_ctx->mclk);
+> +	if (ret)
+> +		goto err_pxclk;
+> +	spacemit_dpu_clk_set_rate(priv->dev, clk_ctx->mclk, DPU_MCLK_DEFAULT,
+> +				  "mclk");
+> +
+> +	/* The escape clock only has to run for the "esc" reset to propagate. */
+> +	ret = clk_prepare_enable(clk_ctx->escclk);
+> +	if (ret)
+> +		goto err_mclk;
+> +
+> +	ret = clk_prepare_enable(clk_ctx->aclk);
+> +	if (ret)
+> +		goto err_escclk;
+> +	spacemit_dpu_clk_set_rate(priv->dev, clk_ctx->aclk, DPU_AXICLK_DEFAULT,
+> +				  "aclk");
+> +
+> +	ret = clk_prepare_enable(clk_ctx->dscclk);
+> +	if (ret)
+> +		goto err_aclk;
 
-diff --git a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-index 461e5e6f7899..1efcf7a8624d 100644
---- a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-+++ b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-@@ -19,7 +19,6 @@
-     falcon::{
-         gsp::Gsp,
-         Falcon,
--        FalconDmaLoadable,
-         FalconFbifTarget, //
-     },
-     firmware::{
-@@ -28,6 +27,7 @@
-             BootloaderDmemDescV2,
-             GenericBootloader, //
-         },
-+        FalconUCodeDesc, //
-     },
-     gpu::Chipset,
-     num::FromSafeCast, //
-@@ -52,61 +52,44 @@ pub(crate) fn new(
-         dev: &'a Device<device::Bound>,
-         chipset: Chipset,
-     ) -> Result<Self> {
-+        let desc = match &firmware.desc {
-+            FalconUCodeDesc::V2(desc) => desc,
-+            FalconUCodeDesc::V3(_) => return Err(EINVAL),
-+        };
-+
-         let bootloader = GenericBootloader::new(dev, chipset)?;
- 
-         // `BootloaderDmemDescV2` expects the source to be a mirror image of the destination and
-         // uses the same offset parameter for both.
-         //
--        // Thus, the start of the source object needs to be padded with the difference between the
--        // destination and source offsets.
-+        // Thus, the start of the source object needs to be padded with `imem_phys_base`, the IMEM
-+        // offset at which the code is loaded.
-         //
-         // In practice, this is expected to always be zero but is required for code correctness.
--        let (align_padding, firmware_dma) = {
--            let align_padding = {
--                let imem_sec = firmware.imem_sec_load_params();
--
--                imem_sec
--                    .dst_start
--                    .checked_sub(imem_sec.src_start)
--                    .map(usize::from_safe_cast)
--                    .ok_or(EOVERFLOW)?
--            };
-+        let align_padding = usize::from_safe_cast(desc.imem_phys_base);
- 
-+        let firmware_dma = {
-             let mut firmware_obj = KVVec::zeroed(align_padding, GFP_KERNEL)?;
-             firmware_obj.extend_from_slice(firmware.ucode.0.as_slice(), GFP_KERNEL)?;
- 
--            (
--                align_padding,
--                Coherent::from_slice(dev, firmware_obj.as_slice(), GFP_KERNEL)?,
--            )
-+            Coherent::from_slice(dev, firmware_obj.as_slice(), GFP_KERNEL)?
-         };
- 
-         let dmem_desc = {
--            let imem_sec = firmware.imem_sec_load_params();
--            let imem_ns = firmware.imem_ns_load_params().ok_or(EINVAL)?;
--            let dmem = firmware.dmem_load_params();
--
-             // The bootloader does not have a data destination offset field and copies the data at
--            // the start of DMEM, so it can only be used if the destination offset of the firmware
--            // is 0.
--            if dmem.dst_start != 0 {
-+            // the start of DMEM, so it can only be used if `dmem_phys_base` is 0.
-+            if desc.dmem_phys_base != 0 {
-                 return Err(EINVAL);
-             }
- 
--            // Start of data section is the added padding + the DMEM `src_start` field.
-+            // Start of data section is the added padding + the `dmem_offset` field.
-             let data_dma_base = firmware_dma
-                 .dma_address()
-                 .checked_add(u64::from_safe_cast(align_padding))
--                .and_then(|offset| offset.checked_add(dmem.src_start.into()))
-+                .and_then(|offset| offset.checked_add(desc.dmem_offset.into()))
-                 .ok_or(EOVERFLOW)?;
- 
--            BootloaderDmemDescV2::new(
--                &imem_ns,
--                &imem_sec,
--                &dmem,
--                firmware_dma.dma_address(),
--                data_dma_base,
--            )
-+            BootloaderDmemDescV2::new(desc, firmware_dma.dma_address(), data_dma_base)
-         };
- 
-         Ok(Self {
-diff --git a/drivers/gpu/nova-core/firmware/gen_bootloader.rs b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-index cfc1b99c015c..5dea98220e9d 100644
---- a/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-+++ b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-@@ -22,7 +22,6 @@
-         gsp::Gsp,
-         Falcon,
-         FalconBromParams,
--        FalconDmaLoadTarget,
-         FalconFbifMemType,
-         FalconFbifTarget,
-         FalconFirmware,
-@@ -30,9 +29,12 @@
-         FalconPioImemLoadTarget,
-         FalconPioLoadable, //
-     },
--    firmware::tlv::{
--        request_tlv, //
--        Tlv,
-+    firmware::{
-+        tlv::{
-+            request_tlv, //
-+            Tlv,
-+        },
-+        FalconUCodeDescV2, //
-     },
-     gpu::Chipset,
-     num::FromSafeCast, //
-@@ -91,29 +93,29 @@ impl BootloaderDmemDescV2 {
-     /// Creates the descriptor of an image whose code is at `code_dma_base` and whose data is at
-     /// `data_dma_base`.
-     ///
--    /// `imem_ns` and `imem_sec` locate the non-secure and secure code in the image, and `dmem`
--    /// gives the size of its data. The code DMA object must be a mirror image of the target IMEM
--    /// layout, because the bootloader uses the destination offset of each code segment as its
--    /// source offset too.
--    pub(crate) fn new(
--        imem_ns: &FalconDmaLoadTarget,
--        imem_sec: &FalconDmaLoadTarget,
--        dmem: &FalconDmaLoadTarget,
--        code_dma_base: u64,
--        data_dma_base: u64,
--    ) -> Self {
-+    /// The code DMA object must be a mirror image of the target IMEM layout, because the
-+    /// bootloader uses the destination offset of each code segment as its source offset too.
-+    pub(super) fn new(desc: &FalconUCodeDescV2, code_dma_base: u64, data_dma_base: u64) -> Self {
-+        // `imem_sec_base` is the *virtual* start address of the secure IMEM segment, so subtract
-+        // `imem_virt_base` to get its physical offset.
-+        let imem_sec_start = desc.imem_sec_base.saturating_sub(desc.imem_virt_base);
-+
-         Self {
-             reserved: [0; 4],
-             signature: [0; 4],
-             ctx_dma: Self::FALCON_DMAIDX_PHYS_SYS_NCOH,
-             code_dma_base,
--            non_sec_code_off: imem_ns.dst_start,
--            non_sec_code_size: imem_ns.len,
--            sec_code_off: imem_sec.dst_start,
--            sec_code_size: imem_sec.len,
-+            // Non-secure code always starts at offset 0 of the image, so it is loaded at
-+            // `imem_phys_base`.
-+            non_sec_code_off: desc.imem_phys_base,
-+            // `imem_load_size` includes the size of the secure segment, so subtract it to
-+            // get the correct amount of data to copy.
-+            non_sec_code_size: desc.imem_load_size.saturating_sub(desc.imem_sec_size),
-+            sec_code_off: desc.imem_phys_base.saturating_add(imem_sec_start),
-+            sec_code_size: desc.imem_sec_size,
-             code_entry_point: 0,
-             data_dma_base,
--            data_size: dmem.len,
-+            data_size: desc.dmem_load_size,
-             argc: 0,
-             argv: 0,
-         }
+Could these five calls be one call with the clk bulk API?
 
--- 
-2.56.1
+> +
+> +	return 0;
+> +
+> +err_aclk:
+> +	clk_disable_unprepare(clk_ctx->aclk);
+> +err_escclk:
+> +	clk_disable_unprepare(clk_ctx->escclk);
+> +err_mclk:
+> +	clk_disable_unprepare(clk_ctx->mclk);
+> +err_pxclk:
+> +	clk_disable_unprepare(clk_ctx->pxclk);
 
+Then these labels could go as well.
+
+Guodong
