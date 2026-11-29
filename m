@@ -2,85 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D654606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9071B606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iYKN2Cb3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYxa35vL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 76AAC10F1B5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 83C2E10F1B6;
 	Mon, 30 Nov 2026 15:17:22 +0000 (UTC)
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
- [209.85.210.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6916A10E0E6
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:44:44 +0000 (UTC)
-Received: by mail-pf1-f179.google.com with SMTP id
- d2e1a72fcca58-8b32bc605d9so4798486b3a.2
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:44:44 -0800 (PST)
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com
+ [209.85.210.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 79A5910E87C
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 13:14:24 +0000 (UTC)
+Received: by mail-ot1-f48.google.com with SMTP id
+ 46e09a7af769-86210f31496so5160511a34.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 05:14:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795958063; cv=none;
+ d=google.com; s=arc-20260327;
+ b=E2OqufjkbHJv3VKjxqUQJpp+s2OU3JA9038Hu9HIgn7H+cw3vy8UI1XLinm/9IKaOo
+ gj6qWHdrjnyeHEaZZZnkEMCSjDl3pxG1XR2/Csk4ztxOcC22UVsBIA6cIe5ipj5wqafZ
+ xK+Of74j/2MSl4agmS/6G0J6UASSa2N2uQA6lsOST9r9SmkKauXioVaV+r/et6Dgnhkp
+ 1BlKE4JLzioTm6i3riDGBVsRVVoJDYdcZy20Jz9JfMEBAeisensG1JbzQi2eVsltJDj1
+ reeN+LokcZAaMLuUp48hJj+8OmkLTP/0xKw4ypOrFM444r82MPlgWEbjqFAHti8Qr10q
+ Dj6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+ fh=DzScZw+SW3vi9ZgAHXVoqwV6LUkBlAJKWmjnqtILNEM=;
+ b=KpTTtNIXnkulXBVhtASaAwiumnLA2ofa5UoZ6+a9/YWXxJHEp7UA4Y7gEMdA5BYjpo
+ Zi8t1oqh/EOtIy6s08Zbh7wDGi/p0C4Qz7Pqtpz8fDayUsr7TsdLldTROK83GEVRvy5A
+ xuzc4yL+/fVL8K4stZByI6rlBJLpYZ4TgrqR0dqBdW0IbJC+KrCvM52htjCb1WkG7QnE
+ IfyXTP6mB7Ktav0JH6PXs0BzoiO307/a4atBSI8mJ6CcWhXIQCpsP/LoBwC4jn42a2Gt
+ 48X/+7v0qN6YvXGcAHFP8dGtQush8dCW/lncmF6+CaMpyulmGF3JIYKlTvR+RH43P7av
+ sYnQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796024684; x=1796629484; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kza7XQ81RNd/mdFB7l6SFqqM6Qtavdh/UMxmdbdUDkM=;
- b=iYKN2Cb3kyK48MvW69lb6UDqFvPJ6DamzZo6RQNa2N6kSWmBVN4PGKO/To/JoQcPQX
- BQ2xLprzPxNXpfmye8x18U4bJtz8Ztd4MDXkEuL2cWKBSedVQJir7HHNV2/g8OVUMsNs
- j2vEtjjMuhL/PhrAAQxbZJaO84tYW9Jh4nm2NXhgwkKDFB+RMEwLR2lxySBg6WVWsDcL
- 0zjsPIapQo5K3UxxYc94nyPmqb1UKWA/sL/XMkmUtCPYSIb7arYJzdgVYdoSqqgcvfj+
- OypN8Cd/6Mfb9o74UaLB2iIzk4/+XGd+giD2o31gzsSg+JI7AeYPLs2OEbWyRjRhRyCZ
- HmEA==
+ d=gmail.com; s=20260707; t=1795958063; x=1796562863; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+ b=EYxa35vLLqKWrzI6ZuIh59aMcrI27z6ngLInmYnxduYlIRwHN1Y3LhVvPChmOrVPx8
+ laMJC2YyCvwwv8uItNF3/gllINPjSaxiXFcwR9ufGoobVPNdfVJPupmr2qsp6GnoQjfb
+ gBfa1/TnETyQ8vddyQIFJ+2tFoZ8l94pyV7NxkVs0aDvTrswF4CGIA4Hrsa9qBfjQkcz
+ u6PwDX8iSlSjLcwiHglpCf0YtEnQSH6SB4xeExOUTsyTuN3MMNi7pjU8aCBheOeRbB6w
+ aw6jPbV8uit8zvfyFIuUyJ6YWeb8gBzrPvnkSW9VKXl41K8xrE0o/ZGenmclabxlV/fR
+ r19g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796024684; x=1796629484;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=kza7XQ81RNd/mdFB7l6SFqqM6Qtavdh/UMxmdbdUDkM=;
- b=JvQ45PhPp4vd0NyW4cc81rdwcHA77Y/qDDWfi+JegGn+lRY8mBHZse4vxfUE+npEiD
- +NWigRgWBdkz5kH1iIJ+JQStY2ZWPtWSol+aYP1Q+457KXFVRAD3klECbNOpCLqkeZf0
- ytRGz0+fCTUyO2bdjlLMHLcSOoo+i2gMzwyd/tNrPTpuLTEeqYj1D/t9R3QzJTphjWJj
- pqDTn4qhIcgQG384ftwJgZol/kWAiZgFA1M+Vf6Kb/8NbIWKFaxOKrmedIbITXgt/ckR
- Sx1Dh0O339VCzpioshu9SpJGCgWWYTdUT3qc0lbvfOyOVBi8CPOWKp9MT0tbp9myMi0u
- c79A==
-X-Gm-Message-State: APuU4Z/TX3C2PhoTZo7Mt+sJ6GwtHxjlJAXTVC6J9nTQbsHpmI+K+Ks/
- 7+HKIKo8csD91ZhmN334I+3GqV5D5dV21M/tihncQ3YCqBszwvoIlaMIPnqEmR6V
-X-Gm-Gg: AZFdTZezKItjembaiZKAV8qvk0tVXwE3/jfCkA2YQXP46jQgRbWavdg/hbtZ2wG7j0o
- oc5Qh1zA3v0NwnqYSXdxmdLvIjkZCKVDSUpH+JMGq87s04KQaI/Z0PD3nOgMV6y5VWqS8UA1vNN
- MKifJteNT4M/R2VLXeznsDj4hLdhEX/LjIP9eiddtUx8zqwXxItiPqauaLCQqKxG+1NymvPy3FX
- HQt4mJf98VDMMokvHDM5fGZgoVUoZPnQO+yUGvLfoLD3Eqn9IbgKfHy8ZGwYVSHT7QfoCIKIl1k
- aNSD9zKPDD9n2jSGkxhRejDT222r6K4kvYf/6M8N+3p4XkvzIvxlTYnCNCiAOPDhOyughydnzh4
- Jt7FXpxeiBqxWcLSexkaavhg4Tq6B44/oIxwJirndaUPVQaSO6qUH0ateM5lvNDADVRcZ0dXGZ/
- H+VZv2bdaAngl8HNWFrdJyjJZuPyuXw2ZoaSXjHXBUxdnSozenT1JCyi9jnvQIkudwJiCWrEst3
- 0xe3f02wLzbqmLmRBH7d00s6EeHs1825IutS1eZpezFPnUmbKBwLLvPbwqwcFeavxOLh2jtNfyF
- 5LVujxLt2L3Xrs2HtQ/+CxtmBKKITs8kpbZzCNcNlsSJ3D2OgMvh9iPUgNtBDt9tCDLXbVfQWS4
- 8tA==
-X-Received: by 2002:a05:6a00:4d09:b0:8c8:ee55:4e44 with SMTP id
- d2e1a72fcca58-8c8ee555082mr21829266b3a.7.1796024683840; 
- Sun, 29 Nov 2026 23:44:43 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87343f83dsm17267692b3a.39.2026.11.29.23.44.39
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 29 Nov 2026 23:44:43 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Jagan Teki <jagan@amarulasolutions.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH 1/4] drm/bridge: lt9611: put DSI nodes on bridge lookup failure
-Date: Mon, 30 Nov 2026 15:44:29 +0800
-Message-ID: <20261130074432.98185-2-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130074432.98185-1-zhiqizhangg@gmail.com>
-References: <20261130074432.98185-1-zhiqizhangg@gmail.com>
+ d=1e100.net; s=20260707; t=1795958063; x=1796562863;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+ b=LgKxCVZU7nzGg7onpC8RrztfIHO9HK8Vh2k+oAVhYRv98vJRgq17U5ppq2ymGJ7bea
+ MzZne5s1DAVcazGzxU6Y8Ch7WNGG/gUB4M9tpjJMunWBk98YlPkZVbff4huLEEoA2dnV
+ sr1LOBTS8QfeYbrRpthmu3+UJKNdWLIU/5ckrnKRkDgvyAvxzv/FlOcT5Njh6TEPgotj
+ p4csMREFVtnHYVNXomX63W4kdRhpq5y/ZYhSNJhWiObgfFLB11WoU+3SPUuI9WlUjoeT
+ 3qAPAZXzW3FT+7PwcutceCn00ouWynBsfvtG6/1XMYkwwCVJPi3+DK2ptcqjFUZURje3
+ YA9A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFQcbiSru9zvKRixjBCAxBq2zvUl/ZytBQDh721T05jzxcf/54kRjjkuVpSOwx7r1m7EpOQwXOsUhE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/hFvQO+fAXwfneAXhRu9QS7svhszehdybUmJ1oTe0JQHw9mMbe
+ 6VV9Y1GuR7RmQELLhFtVrEs3SSHKcCHK2UVkHWZsmk0UePB3PWm4Y5/cGoqc5Ha6buG2yte5RKp
+ E1wPwWnZmwMARUeirh1S5uUpLFu+60ew=
+X-Gm-Gg: AZFdTZeH6nEMvxizV3KVLH9BzuKXD3ejToratEWUnzwbxn3/fR3Z6bkNp7iqmx84Xv1
+ QLOIiGyH1MZ7RUanA182IzE2Xqj+PzbdRf+ZRP0IwF6WuDaVek7d49p7Hlq4RgKSnmdRIDN4HZ2
+ 5Oa1DRnrQjL8Bme/8Zsyd5Qf9+5Y9bn2vKMTyW727fa3WYRH37q1RsuxlMjI5/nc35ZBIA5zrXm
+ 2oG6F+HCGZhbrxfsPCjRPLNicyJVkXkT2uOBkrB09OZjv32ELqdWInklVBo3LPrBumICrPrJJLn
+ iO4z6Xpe3oHQi07rnBGp3pL6fuK2YFG0hkcHPhIyeEegU/WKtGn+mP5bcBdK0iJq1HDaBU8RaIl
+ w5ziLERq70Q1cwhNNKrsoDs92bZoA0X0RjeJxLn3Z61tT02AaCPjIwmSNQcg=
+X-Received: by 2002:a05:6830:25d0:b0:862:c685:84b9 with SMTP id
+ 46e09a7af769-863157cd1a0mr29652154a34.10.1795958063661; Sun, 29 Nov 2026
+ 05:14:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+ <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+ <2026112955-revivable-unwelcome-6b95@gregkh>
+In-Reply-To: <2026112955-revivable-unwelcome-6b95@gregkh>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Sun, 29 Nov 2026 18:44:10 +0530
+X-Gm-Features: Aa3M54plQ3jr7uWCsKmgn0xy3gvCX0kTUILeCOMrRdqDd1RUXKMM4fm7rNuPYcg
+Message-ID: <CAGLmz9Lq2xY1vgSN4=-pOC98j-1aDCj3PrKB8c27k3ZBrc259A@mail.gmail.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
+ dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
+ linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,51 +106,42 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lt9611_parse_dt() keeps references to the remote DSI nodes for the later
-MIPI DSI attach step. Probe releases those references through
-err_of_put, but that label is only reached after parse_dt() succeeds.
+Hi Greg,
 
-If the next bridge lookup fails, parse_dt() returns directly and leaks
-the DSI node references acquired earlier. Release both optional DSI node
-references before returning the bridge lookup error.
+I've rebased the patch on staging-next and resent it as v5 in a
+separate discussion.
 
-Fixes: 0c3997b0fec7 ("drm/bridge: lt9611: attach to the next bridge")
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
----
-AI assistance disclosure: I found the bug. Codex modified the code.
-I reviewed the change.
+Thanks and Regards,
+Himanshu
 
-Build-tested with ARCH=arm64 allmodconfig object builds.
-I did not test on hardware.
-
- drivers/gpu/drm/bridge/lontium-lt9611.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/bridge/lontium-lt9611.c b/drivers/gpu/drm/bridge/lontium-lt9611.c
-index 619ee6e95c..d5d8151d8e 100644
---- a/drivers/gpu/drm/bridge/lontium-lt9611.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt9611.c
-@@ -1045,8 +1045,11 @@ static int lt9611_parse_dt(struct device *dev,
- 	lt9611->ac_mode = of_property_read_bool(dev->of_node, "lt,ac-mode");
- 
- 	lt9611->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 2, -1);
--	if (IS_ERR(lt9611->bridge.next_bridge))
-+	if (IS_ERR(lt9611->bridge.next_bridge)) {
-+		of_node_put(lt9611->dsi1_node);
-+		of_node_put(lt9611->dsi0_node);
- 		return PTR_ERR(lt9611->bridge.next_bridge);
-+	}
- 
- 	return 0;
- }
--- 
-2.54.0 (Apple Git-157)
-
+On Sun, Nov 29, 2026 at 6:00=E2=80=AFPM Greg KH <gregkh@linuxfoundation.org=
+> wrote:
+>
+> On Sun, Nov 29, 2026 at 12:09:38PM +0530, Himanshu Bakshi wrote:
+> > On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
+> > <himanshu.bakshi478@gmail.com> wrote:
+> > > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> > > Reviewed-by: Dan Carpenter <error27@gmail.com>
+> > > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+> >
+> > Hi Andy and Greg,
+> >
+> > Just a gentle ping on this patch, It received Reviewed-by tags from
+> > Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+> > wanted to check if anything else is needed from my side before it can
+> > applied.
+>
+> Odd, for some reason this isn't in my queue anymore, thanks for
+> checking.  Can you rebase it and resend based on the staging-next
+> branch?
+>
+> thanks,
+>
+> greg k-h
