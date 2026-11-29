@@ -2,83 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9439A606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CF1606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISURdZSt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmpqz67P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8BD4610F18E;
-	Mon, 30 Nov 2026 15:15:26 +0000 (UTC)
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com
- [209.85.210.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9E3910E081
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:44:48 +0000 (UTC)
-Received: by mail-pf1-f178.google.com with SMTP id
- d2e1a72fcca58-8a0880a46e7so5947956b3a.1
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:44:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A279D10F180;
+	Mon, 30 Nov 2026 15:15:30 +0000 (UTC)
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
+ [209.85.221.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0615510E358
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:09:49 +0000 (UTC)
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4a32576da88so5323298f8f.3
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 16:09:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796024688; x=1796629488; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WtbLLbqjnJn6eHx9MV1hEZhRfPr9ozWJOX2F6g3nTPM=;
- b=ISURdZStoFD3/DQpLVZh0SeI6k5N8M84qk4GqLtvsOcqlee2/66u7Obhbk3MjhMD9n
- 6lZAilWwuNODbHKjRgi6xOjVerbTylCcfJHGk8TSnafZtEXISheUnaQxDbVMMrAP8x50
- KUT8OH9xtezrF6NmtztPMz7BtG9U/JE8rZ516gxyMoZRklGBpRTUAYN3m2xG2uD2qRrp
- TQSEDj9UTX77Zp+8zT2q/WAiG3Qi0QtDfXjkJtV9iUOmMSEulra6Bq5KC9TYrenbdsKJ
- F1HOCFqJKxYgmlM9d0bq1Z4PJrTYC/tlNPaa825S44AIkMFghRf/sINHEwFp1jbSmCjO
- 1Uyw==
+ d=gmail.com; s=20260707; t=1795910988; x=1796515788; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
+ b=nmpqz67PJpYZGAOHEBzZBbh91AVYuQEB6SC5nw12RS6tgtJxGnKJ7Yno4hjkIXGBbi
+ K6oh0ggE1gKQ0S6zrNWFNqycWlEOOU/likk/kOprl9LJn2JCs9qPnO4qkrZ8wiZFy2Ge
+ 4BdpUduo5v1UBh7x53FlLveEXTwCIqYdethrXzC7pEUQY6aK/dnF7WNBhN6fQXwcmap2
+ KM9pmDV+dI6Ql0ZraDe5KHHibi/VQ6l4R41nUI9zmXbQLfNHQvlcNz+JM6o6U6WYxc8m
+ DXbURWYe9vrYfl7wlQH3epmJtokn4StpHMHNN6wbYHYHHlIZZRiB+BQOaPi4rP5cn29e
+ 7+Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796024688; x=1796629488;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=WtbLLbqjnJn6eHx9MV1hEZhRfPr9ozWJOX2F6g3nTPM=;
- b=B14fKssMb2dYwwgNuwhh/uxjtJTppoSkLbRTpHdQOwwpX/bV5D5lw/XY5YpiTq1Llt
- VpwR30AeSIvhZmMC2TMk+9FbI/kY4qgJE3J2lgIBomEW/A+bhOzmAX0H0T17qECEx3xN
- UggMlENX9unerTWD8Gl1AKC+Evef4EsxD8bLFlOrkyv4VfI+n3MG14T11KJ6boCoLRf8
- PYFWzlWdaqHNJk6CcQYjUkGUVBtPwj/UnJ99FqwAJEehPoluR1Xva2uvdtlTX6q+Dg2J
- f8s9UQ79G3iC3zE1Afo3Qs7Zvl/Xzo/PKfOR2FaA+ElOfvWs23F96lf2Wfvl59d9ygXJ
- mDXg==
-X-Gm-Message-State: APuU4Z9rlTeIssdwdxucl0f9RxiN20QaMXMK7Wjty1NaVj55UlV0E95o
- uVCWffXXlHk7sLMxkcUfk9z9TfGDDKOphbH9FcOZD0w6qnHviyPkt6HL+tHN4A==
-X-Gm-Gg: AZFdTZe1GK6G/e+s9lwL289IRWWMcQPKtYq5At2kyk+u8GuAJ6VHxc/Txyw7y0X83gV
- nZR1BLJ5R1+k8N4QuAsaOs1MQaO96BLbeOGYa3qC9pTdnLRMXMFEtemTz+jh7FuLht8ApASMLBe
- 0w1Pv5SCXxsCWym8cVE8noZgAZwf0D6pXqxBk2Bb2lR3GDLgOPx0jBb4IsoucvYun8EXpbT0YRQ
- S0HLjOsTSVK6IVJMIvZBun+tIRAbsjxVn3b5SjfA5TlmBm2wxuCrk+1oJIiPy3ySlB2MFHPrc9s
- GI0r3tDpsc/C4PkBkqx+4ug1y/F2it9Aj641dtxJMaGT1lpgDsc9cL3GSkIVVcXjir2UK/AtyPb
- Io/QMComiapbRsTxIP9ouiuze84Kedhj2gfs5R/pddWh/KVFhJrTEQc9A0nkTOVspCtw9WuCxxJ
- YHGk8rQi+qI1gBRcM1VCb/COoGRjgmCVQwjuPpsNsSCPnGcpk0VO8IsIg/dl7rNPhAPvXw7AKZX
- CTM99NJxCuG4+s5ZYKSxqKaIz3jIkJrafPj7fCpjuQOMXSwwb50gkXxkt3URe4WPLcm/0kDX2H/
- VfCuozqmmBuvIjA4KGInYRZOI+aPuXFD+6CeONQslQihm01ObT+v+S3kcf1CtBbS6vjPr5q9U+O
- khOON7nSDVNKWXsBrJmsQnaE=
-X-Received: by 2002:a05:6a00:2eaa:b0:8b5:fbd0:cb49 with SMTP id
- d2e1a72fcca58-8c7dd9d6a22mr23073079b3a.21.1796024688297; 
- Sun, 29 Nov 2026 23:44:48 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87343f83dsm17267692b3a.39.2026.11.29.23.44.44
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 29 Nov 2026 23:44:47 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Jagan Teki <jagan@amarulasolutions.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH 2/4] drm/bridge: lt9611uxc: put DSI nodes on bridge lookup
- failure
-Date: Mon, 30 Nov 2026 15:44:30 +0800
-Message-ID: <20261130074432.98185-3-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130074432.98185-1-zhiqizhangg@gmail.com>
-References: <20261130074432.98185-1-zhiqizhangg@gmail.com>
+ d=1e100.net; s=20260707; t=1795910988; x=1796515788;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
+ b=E7XiugvPJJwE4/GFSsF1OEoj8s/N/icfK6JCA5BeGiq4CTHZlfucYbryB+CBF17lr4
+ FyB9KQz723wH4I7v9iCC/wLzhIGJdrWEN75VpP+MksWP20FXYuWEtnLjDfYD4N5r7jyD
+ tqk6dLr2zK88R7nhaYjcU0A9DRV3Ai/v0vVrxGhTAqaCFneJ/h7Ipe7nMCsxZ4KGVM1f
+ BEhhjJPmtB0nPqOJT/JkvOSUqNJPM7Rwt7VkREKFqbggn1JVhuMVAvY8v3qOm59GhYIU
+ IzP6oMGsOksiHK8TLkaJ32vfhf+0iiv+PUspcsqgPAq3tshLMPCV3yc5sVjabFgOlu9L
+ tKJA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEuovQhrbYZ7cHKUZmI0RV8Gp7plk2oHImsWzru70kXk4N+0FZLlyUlHLn+D2I/EAJ0gwIEGRMKWP4=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9tibKP//UrmBDzJeviQdluxwHXU/0bLkyhaCYaR4YcXfEdpDsE
+ 54wPzTylmckVGMip1IbkJoisYRyo0S5gE4rSk4qZSx04PHM0ucyvvt6/
+X-Gm-Gg: AZFdTZfTbpZkHbAP/13OrpW1/iU+3zS+2uG/uQ1Sn6DfAM2SkActbvliDLBuuqBEzPJ
+ OfIfuHLqgMEJOA9pJnAAFsB5F8ylpozVxR6YOE2+uGJ3QcTWG5Moqd+WFquRhimTHKhwtFbbeQv
+ Ydk8aOAVrIBngjv7wSrMI+jB3BNZKQbJMh9TzMeH3TR91tV8JRrsI1qxLYBXtqIFM0W6Xhxbxie
+ /8bmDEHJSTyH+N99Jnqe8b9Zzv0lbEvp1nuQvRZu4etHnLisCSKOxvedZdcoBFSD6OeSC5WToGB
+ L2VixAYA2X0BeTHXvhf1t1zpa/6WEcPCDOwG9eaQBfH40U3bu6S9AOcT0KgEg+dLUufQ7zx5dZS
+ II/5w+sGS3MAB9HaKDxP/y2v59LawtTytFBjJiR9Bdcrueye5nP8QrvcLomzP0GEn7ttUDvKxmB
+ Sg9zhSXhcONBjNfg+mt/gQwKvitIa/p/rlnbtcE6Mmj8AbWTZBDz9VMsKvN5oJVmpE2gvQi/V0I
+ I3pLSY9H5dI7daJHojZfK2F/TGYa+m9g3tJ0nYwNe9M9nHtJWA5K1mKlnH50Xo6Toq1CqGkZIAL
+ 7hjOYic7zVltFauJR7tTKEcrbl7C3mXSoCrq7xQ49sSjDSZs6hGwoC1O5M1e5+XiIY8e0WpGLjE
+ =
+X-Received: by 2002:a5d:5c05:0:b0:4b7:760c:71ac with SMTP id
+ ffacd0b85a97d-4b7760c729emr33823961f8f.24.1795910988389; 
+ Sat, 28 Nov 2026 16:09:48 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
+ [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4b34e9c3ffesm40677127f8f.19.2026.11.28.16.09.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 16:09:47 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Vladimir Bely <vlwwwwww@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+Date: Sun, 29 Nov 2026 03:09:44 +0300
+Message-ID: <20261129000944.986285-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -94,53 +90,126 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,
+	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lt9611uxc_parse_dt() stores remote DSI node references for the attach
-step, and the probe error path releases them after parse_dt() succeeds.
+After the conversion to drm_gpuvm, msm_gem_close() tears down the
+object's VMAs in ctx->vm whenever a userspace GEM handle is closed.
 
-When the next bridge lookup fails, parse_dt() returns before probe can
-reach err_of_put. That leaks the DSI node references, including the
-common -EPROBE_DEFER path while the next bridge is not ready.
+On GPUs without per-process pagetables (a2xx..a5xx, or when private VM
+creation falls back to the global GPU VM), every context shares
+priv->gpu->vm. When a buffer is shared between processes (e.g. an
+application and a compositor via dma-buf), closing the handle in one
+process unmaps the buffer from the shared GPU VM while the other process
+is still using it, causing continuous GPU IOMMU faults and display
+corruption.
 
-Release the acquired DSI nodes before returning the lookup error from
-parse_dt().
+Skip tearing down ctx->vm in msm_gem_close() when ctx->vm ==
+priv->gpu->vm, and instead tear down the global GPU VM mapping in
+msm_gem_vma_put() once vma_ref drops to zero (the same mechanism already
+used for the shared kms->vm). Otherwise the drm_gpuvm_bo keeps a
+reference on the GEM object and every GPU-mapped buffer leaks.
 
-Fixes: 7c5537cee9a8 ("drm/bridge: lt9611uxc: properly attach to a next bridge")
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Check has_vma() under the object's reservation lock first so GPUs with
+per-process pagetables (where user objects are not mapped in
+priv->gpu->vm) avoid waiting on fences or taking the global GPU VM lock.
+
+Tested on MSM8916 / Adreno 306 (Samsung Galaxy A3, SM-A300F): eliminates
+GPU IOMMU faults without leaking GEM objects.
+
+Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
-AI assistance disclosure: I found the bug. Codex modified the code.
-I reviewed the change.
+ drivers/gpu/drm/msm/msm_gem.c | 45 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
 
-Build-tested with ARCH=arm64 allmodconfig object builds.
-I did not test on hardware.
-
- drivers/gpu/drm/bridge/lontium-lt9611uxc.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-index b3bb7f2ceb..5bf2bcec43 100644
---- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-@@ -490,8 +490,11 @@ static int lt9611uxc_parse_dt(struct device *dev,
- 	lt9611uxc->dsi1_node = of_graph_get_remote_node(dev->of_node, 1, -1);
+diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+index 6ee0e7d14..88a46ec3c 100644
+--- a/drivers/gpu/drm/msm/msm_gem.c
++++ b/drivers/gpu/drm/msm/msm_gem.c
+@@ -56,6 +56,7 @@ static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
+ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ {
+ 	struct msm_context *ctx = file->driver_priv;
++	struct msm_drm_private *priv = obj->dev->dev_private;
+ 	struct drm_exec exec;
  
- 	lt9611uxc->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 2, -1);
--	if (IS_ERR(lt9611uxc->bridge.next_bridge))
-+	if (IS_ERR(lt9611uxc->bridge.next_bridge)) {
-+		of_node_put(lt9611uxc->dsi1_node);
-+		of_node_put(lt9611uxc->dsi0_node);
- 		return PTR_ERR(lt9611uxc->bridge.next_bridge);
-+	}
+ 	update_ctx_mem(file, -obj->size);
+@@ -77,6 +78,17 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ 	if (msm_context_is_vmbind(ctx))
+ 		return;
  
- 	return 0;
++	/*
++	 * GPUs without per-process pagetables (a2xx..a5xx, or when private VM
++	 * creation falls back to the global GPU VM) hand every context
++	 * priv->gpu->vm.  Tearing down VMAs there on handle close unmaps
++	 * buffers that other processes still use (e.g. a dma-buf shared with
++	 * the compositor), which then fault on their stale iova.
++	 * msm_gem_vma_put() above tears them down after the last user.
++	 */
++	if (priv->gpu && ctx->vm == priv->gpu->vm)
++		return;
++
+ 	/*
+ 	 * TODO we might need to kick this to a queue to avoid blocking
+ 	 * in CLOSE ioctl
+@@ -89,8 +101,22 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ 	drm_exec_fini(&exec);     /* drop locks */
  }
+ 
++static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
++{
++	struct drm_gpuvm_bo *vm_bo;
++
++	guard(gem_lock)(obj);
++
++	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
++		if (vm_bo->vm == vm)
++			return true;
++	}
++
++	return false;
++}
++
+ /*
+- * Get/put for kms->vm VMA
++ * Get/put for shared (kms->vm and global gpu->vm) VMAs
+  */
+ 
+ void msm_gem_vma_get(struct drm_gem_object *obj)
+@@ -105,6 +131,23 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+ 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
+ 		return;
+ 
++	/*
++	 * Without per-process pagetables, every context maps the object in
++	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
++	 * and the reference it holds on the object, once the last user is
++	 * gone.  Check has_vma() first so GPUs with per-process pagetables
++	 * don't wait on fences or lock the global GPU VM.
++	 */
++	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
++		struct drm_exec exec;
++
++		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
++				      MAX_SCHEDULE_TIMEOUT);
++		msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
++		put_iova_spaces(obj, priv->gpu->vm, true, "vma_put");
++		drm_exec_fini(&exec);     /* drop locks */
++	}
++
+ 	if (!priv->kms)
+ 		return;
+ 
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
