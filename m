@@ -2,42 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A842C606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 05:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9A4606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 06:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGor6LpK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6D2vGi5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D1DC110E08C;
-	Sun, 29 Nov 2026 05:53:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EF0810E08C
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 05:53:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B788A40A2D;
- Sun, 29 Nov 2026 05:53:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E201F00897;
- Sun, 29 Nov 2026 05:53:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795931630;
- bh=kfcPT4HyTek18gae+ZQsWTeZTOTWA5CCPJRG3cGq5AQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=eGor6LpK932is2+SMwK1XUMV3n5H3OS8n8tU094LQOhpTOgz/KqdAptqc6FO0PpPE
- 4TB3ULxr6e3f5Bg1XkZFgQkbSiZKxM9h88RJkojTHIqUbUL4tmZs2PkvfTDRXZJ78b
- 46oOzqxWvwigtjyf9k9hslm9hINezlePG6drGiTzKcSUP/o3wPIPFX0KVsj5fmqwYW
- DmMFhMW41v/MeJ7U5xrOV6oNxLHwUZsT3YlmBrO5yTrp2FDKo9/oP32vRJiQXNfiaR
- sJxRB9aFBVQeCoEsgZFvh7BX+VESk0HU+ApuytE/RXaaYORwn3VmVpKve1IMF0xqkF
- e7tUqwLyxXMQw==
-Message-ID: <sashiko-outbox-239338@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts
- while unarmed
-To: "Pufan Jin" <cyan2254650260@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129053008.70733-1-cyan2254650260@gmail.com>
-References: <20261129053008.70733-1-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 05:53:50 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E45F10E11F;
+	Sun, 29 Nov 2026 06:01:35 +0000 (UTC)
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com
+ [209.85.216.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 303E310E11F
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 06:01:29 +0000 (UTC)
+Received: by mail-pj1-f44.google.com with SMTP id
+ 98e67ed59e1d1-3ae6b4c669fso7936403a91.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:01:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1795932089; x=1796536889; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=CWGWSuSW7oq7BZqtFZp3HGLRWhds+6mTxVuT2leQ87k=;
+ b=w6D2vGi5lEV8Qs1JwwTtAznNev3kYSHx2jYpYKX9Cd4KjLKBD3s4qLG803QYhdqG/Q
+ PC8Bg786VazMk+biOb7mwJ4KrExL4KbzQNnyXdyuFKHP6kPqYDArx1gF5DOrrMUq7z8l
+ 82RUMuFRw1Bws1kboUttv2U//C1blY1HCQ42B3H9JJuwFjh2vhSKD3xqTREJtDxzCIm4
+ yPykehNWQG96O16eLk2THuBv/l9EP3EMVGvU3k29CA1ghIEnXGTFGDqQ7lBOGEloI/eo
+ witYKf191PsBVesXWwcWQtA2fZgzwRTqDEvv3MJkY2JUmTUTk9FFNbbeSf9Z0rTtiEyi
+ 7OAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795932089; x=1796536889;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=CWGWSuSW7oq7BZqtFZp3HGLRWhds+6mTxVuT2leQ87k=;
+ b=d66zEbjHLSO1VveFtYfXDgKSFhjYeSyk5rrBXjxejSVR9ryD+pEidiazIBJkiCiflA
+ Kw0V/9jt+BNu7BKwwm4ywp8zCGu7ewEzjnRjlIgUyrb0H1C3ck+i3948GnqhSLh3bv5S
+ p0CEqQ798Fq7fI4H3itJGCv40coKgS0mNPU/KpLKUPogiff9VUjhR85sThsaG09Vhket
+ YCe0BtCkijyEEjoLKjoXfvdd15FvX2VI5P5h6kt+bWE4UIAFg0Ye6etMvyYJfePdXn8o
+ HZvtjmHUd41KrHNTtUxv2Ja1Ym5HKjDnmXIitjDt3n9DsSc6v8xXcnIwtlCewtt1gB3S
+ 0kMg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEcynjaCQGGlYFRnJ9AFmTH+tNfeg0+cdGDrUacO8Uqa/RhUk/WO7FDS7MI5Ewa0GqLe+z4g/l4ZfU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9yHYIJL7KwKRhAxK8evqnpalW9C2THyUrqolFDQe04eqHcQH/L
+ cfucXX/DiZgXbqGHBjKRE3KIeY49gR4LYWTpvO6eMHtnWlJDoGQobBBE
+X-Gm-Gg: AZFdTZeXhO9Y15ewKhCS3FpPXIRdBuWoJ9rEOruicRxHMVYahyGRoNbjapYrI08HBQx
+ 4Hhxlg28W1RwHx+xMpobkX3Hg8lLTcB4WKlpeKSc2LvghoUtgLBwrbux7oI0OGrHPjGqU6QXwq5
+ 7neNu3HZtfodYYqNibPP0E+BO+CRd+0xI+UyyS4SKUMuihZIKVkmqebURw0+SJuH+Yubt4ng880
+ yzZxdF/WMimxsecXMKunsjRcjfXDMHwni+lmJ34l4r6FKuymnNRrCKqOEXom/cHVC/DV1/xnBWX
+ GDroFnS/JGFJzQlognqDr02fj3o6GMuvu8MtsbB6E4RxiMtsK8deYFOToPn51TFUt4/BQyziCsW
+ 4zLw0SLPNfH+8v+M9aljcvpg9lkQwehj0EGPUXovlgBUZ+t60VABUz9LKPN2VrdZt+VlyBhaY+S
+ sKE/0ZauHy+TNVqPpqYNb0hKx/kAIaCpo+5q0/aAP70cikdQenSTuXN2AMOQMbYt9VazL5lmide
+ V2iMMIqxpBRcK33Rom6HcSBcmThTJCvVfzXCLMUkknB/03RNg59zV9NvMIhBPlDbV6UDCWL5i8K
+ BJ94Oyy6PeVxj8MxWSYV6nqzQg==
+X-Received: by 2002:a17:90b:554e:b0:3ac:860e:1af9 with SMTP id
+ 98e67ed59e1d1-3b41c981a67mr20137801a91.41.1795932088655; 
+ Sat, 28 Nov 2026 22:01:28 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b405ffa98esm48850181a91.17.2026.11.28.22.01.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 22:01:27 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sun, 29 Nov 2026 15:01:13 +0900
+Subject: [PATCH] drm/imagination: Treat firmware as idle until kicked after
+ boot
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-pvr-fw-idle-after-boot-v1-1-f56572cc8f4c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKi/C2sC/yWMWwqDMBQFtyL3uxdMCordSulHEk+a9KFyo7Yg7
+ r1J/ZzhnNkoQSISXaqNBGtMcRwyqFNFLpjhDo59ZtK1bpTSHU+rsP9k+wIbP0PYjuPMTdsBvtW
+ +1j3l8yTw8fsPX28Hp8U+4OZSKwtrEtiKGVwoqnRleh9hgQtwT17PtO8/PGZh7qQAAAA=
+X-Change-ID: 20261129-pvr-fw-idle-after-boot-679eef72f02d
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Baihui Liang <liangbaihui@linux.spacemit.com>, 
+ imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Gyeyoung Baek <gye976@gmail.com>
+X-Mailer: b4 0.15.1
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,166 +93,141 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/nouveau/intr: nvkm_intr() unarms hardware while suspended
-  or in dtor
-- [High] drm/nouveau/intr: nvkm_intr() returns IRQ_HANDLED on unmaskable
-  IRQ storm
-- [Low] drm/nouveau/intr: missing Fixes trailer for commit 3ebd64aa3c4f
---
+After the firmware boots during probe, the GPU should autosuspend, but
+its power and clocks stay on indefinitely until the first command is
+sent:
 
-commit 62187ac46015642d1e6928c63dbc63c4dfdf4bdd
-Author: Pufan Jin <cyan2254650260@gmail.com>
+  pvr_device_init()
+    pvr_device_gpu_init()
+      pvr_fw_init()              /* firmware boot */
+    pm_runtime_put()
+      pvr_power_device_idle()    /* .runtime_idle, async */
+        pvr_power_is_idle()      /* false */
+        return -EBUSY
 
-> drm/nouveau/intr: do not unmask hardware interrupts while unarmed
->
-> During device initialization in nvkm_device_init(), nvkm_intr_rearm()
-> iterates through all legacy subdevices and calls nvkm_intr_subdev_add(),
-> which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
->
-> nvkm_intr_allow_locked() directly writes to the hardware interrupt
-> enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask the
-> subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
-> interrupts via spin_unlock_irqrestore().
->
-> However, at this point, device->intr.armed is still false because arming
-> is performed only at the end of nvkm_intr_rearm(). On platforms where
-> the GPU interrupt is level-triggered and directly wired to an interrupt
-> controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
-> assertion immediately triggers the top-level interrupt handler
-> nvkm_intr().
->
-> In nvkm_intr(), because device->intr.armed is false, the handler bails
-> out early and returns IRQ_NONE without reading, acknowledging, or
-> masking the interrupt source:
->
->   spin_lock(&device->intr.lock);
->   if (!device->intr.armed)
->       goto done_unlock;
->
-> Because the interrupt line remains continuously asserted, this causes an
-> immediate, tight interrupt storm (100,000 unhandled interrupts), leading
-> the kernel to disable the IRQ line with "nobody cared":
->
->   irq 142: nobody cared (try booting with the "irqpoll" option)
->   CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
->   Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
->   Call trace:
->    ...
->    handle_fasteoi_irq+0xe0/0x180
->    gic_handle_irq+0x3c/0xc0
->    _raw_spin_unlock_irqrestore+0x18/0x40 (P)
->    nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
->    nvkm_intr_rearm+0x138/0x1f8 [nouveau]
->    nvkm_device_init+0x118/0x290 [nouveau]
->   handlers:
->   [<...>] nvkm_intr [nouveau]
->   Disabling IRQ #142
->
-> Fix this issue by:
-> 1. Only writing to the hardware allow/block registers in
->    nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
->    device->intr.armed is true. While unarmed, only the software interest
->    mask (intr->mask) is updated, and nvkm_intr_rearm() will program the
->    accumulated mask under spin_lock_irq() when arming the device.
->
-> 2. If an unexpected interrupt arrives while unarmed, explicitly calling
->    nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
->    interrupt generation immediately.
-> 3. Marking ret =3D IRQ_HANDLED when unhandled interrupts are blocked by t=
-he
->    IRQ storm mitigation logic in nvkm_intr().
->
-> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+Since pvr_power_device_idle() returns -EBUSY, the PM core never
+attempts to suspend.
 
-[Severity: Low]
-Should this bug fix include a Fixes: tag for the commit that introduced
-nvkm_intr_allow_locked() and the unhandled interrupt loop:
+The cause:
 
-  Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and expli=
-cit interfaces")
+- pvr_power_is_idle() requires the firmware to report
+  ROGUE_FWIF_POW_IDLE.
+- The firmware does not report ROGUE_FWIF_POW_IDLE until it has
+  processed a command. On J722S it stays in ROGUE_FWIF_POW_ON.
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/n=
-ouveau/nvkm/core/intr.c
-> index f31aca949e2c7..0397a630a1f8f 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-[ ... ]
-> @@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
-> =20
->  	/* Disable all top-level interrupt sources, and re-arm MSI interrupts. =
-*/
->  	spin_lock(&device->intr.lock);
-> -	if (!device->intr.armed)
-> +	if (!device->intr.armed) {
-> +		nvkm_intr_unarm_locked(device);
->  		goto done_unlock;
-> +	}
+Fix this by treating a firmware that has not been kicked since boot as
+idle regardless of pow_state, as it has no work to do. The downstream
+driver likewise powers off a freshly booted firmware without waiting
+for ROGUE_FWIF_POW_IDLE.
 
-[Severity: High]
-Can calling nvkm_intr_unarm_locked() when !device->intr.armed access BAR0
-MMIO while the GPU is powered off in D3hot or D3cold?
+Track this with a flag:
 
-nvkm_intr_install() registers nvkm_intr() with IRQF_SHARED, and the IRQ
-remains installed across system and runtime suspend after
-nouveau_do_suspend() sets device->intr.armed =3D false and puts the PCI
-device into D3hot or D3cold.  If a sibling device on the shared IRQ line
-fires while the GPU is suspended, nvkm_intr_unarm_locked() invokes
-intr->func->unarm() (such as nv04_mc_intr_unarm()), issuing BAR0 MMIO
-writes and a synchronous MMIO read to a powered-off device.
+- Clear it once the firmware has booted (pvr_wait_for_fw_boot()).
+- Set it when the firmware is kicked (pvr_fw_mts_schedule()).
+- Skip the pow_state check in pvr_power_is_idle() while it is clear.
 
-In addition, nvkm_intr_dtor() removes entries from device->intr.intr
-without holding device->intr.lock before calling free_irq(), so a shared
-IRQ arriving while unarmed during teardown can traverse device->intr.intr
-concurrently with list_del(&intr->head):
+To reproduce, load the driver and check runtime_status after a second
+(J722S, FW 36.53.104.796, 10 iterations):
 
-drivers/gpu/drm/nouveau/nvkm/core/intr.c:nvkm_intr_dtor() {
-	list_for_each_entry_safe(intr, intt, &device->intr.intr, head) {
-		list_del(&intr->head);
-		kfree(intr->mask);
-		kfree(intr->stat);
-	}
+  # modprobe -r powervr; modprobe powervr; sleep 1
+  # cat /sys/bus/platform/drivers/powervr/*/power/runtime_status
 
-	if (device->intr.alloc)
-		free_irq(device->intr.irq, device);
-}
+  without this patch: active    (10/10)
+  with this patch:    suspended (10/10)
 
-> @@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
->  					nvkm_debug(intr->subdev, "intr%d: %08x\n",
->  						   leaf, intr->stat[leaf]);
->  					nvkm_intr_block_locked(intr, leaf, intr->stat[leaf]);
-> +					ret =3D IRQ_HANDLED;
->  				}
->  			}
->  		}
+Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
+Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+---
+Found while testing [1]. With [1] alone, runtime suspend is retried
+forever after probe, so this patch should be applied first.
 
-[Severity: High]
-Will setting ret =3D IRQ_HANDLED here cause a hardirq livelock when
-nvkm_intr_block_locked() cannot mask the interrupt in hardware?
+Tested on J722S with and without [1] (module reload, repeated
+vulkaninfo, remove right after probe). The hard reset path is untested.
 
-On GPUs using nv04_mc_intr (NV04 through GT215), intr->func->block is
-NULL, so nvkm_intr_block_locked() only clears intr->mask[leaf] in software
-before the done label calls nvkm_intr_rearm_locked() and re-enables
-top-level interrupts.  Returning IRQ_HANDLED defeats the kernel's
-note_interrupt() spurious IRQ storm detector, locking up the CPU instead
-of disabling the runaway IRQ line.
+[1] https://lore.kernel.org/dri-devel/20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com/
+---
+ drivers/gpu/drm/imagination/pvr_fw.c    | 6 +++++-
+ drivers/gpu/drm/imagination/pvr_fw.h    | 7 +++++++
+ drivers/gpu/drm/imagination/pvr_power.c | 8 ++++++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
 
-Even on GPUs where intr->func->block is implemented, intr->func->pending()
-populates intr->stat[leaf] with raw unmasked status bits, so if a blocked
-status bit remains asserted in hardware, later shared interrupts will see
-intr->stat[leaf] !=3D 0 and falsely return IRQ_HANDLED.
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
+index c7988278df3..cf7930617a0 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.c
++++ b/drivers/gpu/drm/imagination/pvr_fw.c
+@@ -850,8 +850,10 @@ pvr_wait_for_fw_boot(struct pvr_device *pvr_dev)
+ 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
+ 
+ 	while (ktime_to_ns(ktime_sub(deadline, ktime_get())) > 0) {
+-		if (READ_ONCE(fw_dev->fwif_sysinit->firmware_started))
++		if (READ_ONCE(fw_dev->fwif_sysinit->firmware_started)) {
++			WRITE_ONCE(fw_dev->kicked, false);
+ 			return 0;
++		}
+ 	}
+ 
+ 	return -ETIMEDOUT;
+@@ -1043,6 +1045,8 @@ pvr_fw_mts_schedule(struct pvr_device *pvr_dev, u32 val)
+ 
+ 	/* Ensure the MTS kick goes through before continuing. */
+ 	mb();
++
++	WRITE_ONCE(pvr_dev->fw_dev.kicked, true);
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
+index 626a1fdb6a4..d32950e35b3 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.h
++++ b/drivers/gpu/drm/imagination/pvr_fw.h
+@@ -301,6 +301,13 @@ struct pvr_fw_device {
+ 	 */
+ 	bool initialised;
+ 
++	/**
++	 * @kicked: %true if the firmware has been kicked since it last booted,
++	 *          %false otherwise.
++	 * Must be accessed by READ_ONCE()/WRITE_ONCE().
++	 */
++	bool kicked;
++
+ 	/**
+ 	 * @processor_type: FW processor type for this device. Must be one of
+ 	 *                  %PVR_FW_PROCESSOR_TYPE_*.
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index c7c160913d7..f1268d91cf0 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -160,6 +160,14 @@ pvr_power_is_idle(struct pvr_device *pvr_dev)
+ 	enum rogue_fwif_pow_state pow_state = READ_ONCE(pvr_dev->fw_dev.fwif_sysdata->pow_state);
+ 	bool kccb_idle = pvr_kccb_is_idle(pvr_dev);
+ 
++	/*
++	 * The FW only reports ROGUE_FWIF_POW_IDLE after processing a command, and stays in
++	 * ROGUE_FWIF_POW_ON after boot until then. A FW that hasn't been kicked since boot has no
++	 * work to do, so treat it as idle.
++	 */
++	if (!READ_ONCE(pvr_dev->fw_dev.kicked))
++		return kccb_idle;
++
+ 	return (pow_state == ROGUE_FWIF_POW_IDLE) && kccb_idle;
+ }
+ 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129053008.7073=
-3-1-cyan2254650260@gmail.com?part=3D1
+---
+base-commit: e950f467b8adbfb2f460d9b9454280cdbf597885
+change-id: 20261129-pvr-fw-idle-after-boot-679eef72f02d
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
+
