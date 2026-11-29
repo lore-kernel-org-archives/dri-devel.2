@@ -2,98 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453F060A2601
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 03:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2F0606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 03:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIlBeUpp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmSCtx90
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 93F2F10E04C;
-	Sun, 29 Nov 2026 03:46:58 +0000 (UTC)
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com
- [74.125.224.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66F1010E04C
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 03:46:52 +0000 (UTC)
-Received: by mail-yx1-f53.google.com with SMTP id
- 956f58d0204a3-67c24619b19so8004794d50.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 19:46:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795924011; cv=none;
- d=google.com; s=arc-20260327;
- b=XvSN+s7eVgBqADWToDmWC9biy1AKEr78DdwOP4mB3YPGEt/49R4AbC2745IdS1o1/4
- KxDz2bv/r0FMxKm9M8O1omPE2wPQDsuCM18e8IeCDZzWucd+FQDy2Sy5XFp6gIFVe4K3
- jkIw33L2hFlg54Q2SLh88pxLs2M1NQJkrmd7pio9DDvA0v78F88oC6epTse3GFZ6/lIw
- GReLHsfjAzsy7L74TKf7W8uxLl3sj4/mkQbkVNF+04M3GS1g0YBBe39dKn6JOqwhxuJW
- WI+Uhtno4M1+gsWnXtXRJEPkC1kZlhiyLfs5C+y6/WQfRa+c/Q/C+sOTFnQwF7qGhqC9
- Qehg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=2QFVQkjuCxHWxyGNBfuPA/79QaRjcodXeZXmECUG0cE=;
- fh=uZ9ObRjuj4n1kAVXwmmoIRR0uDxNTllP77t2o+0bLrg=;
- b=cfZhCyN0Wyry/VEO+HAKbeIW3kfBTiyvAdFt9I4ENDyyN6ccuOvGPGzWy3equmZ4w4
- 2GlLDlDFBFZtAU1XOtP4/ziVGlw36A/2A1qW6p103e+irES8YfRNps7Qgp0pW6wDWUPC
- HohB77BRwtYEwiPlBWwUkhfgqnGBSXrsTTbg8RhyBWQgy1HlbEeWKhv+H83Ix8lTpBTK
- JPJTBLtXPx8zRt/aQxq/8exsvq1OS3STyjSqiDNn+ZsMwZrHGL001GxoogUI9SCI2PzJ
- h/CFiXFt6HVMJWU9hlktGlsNMeYAS8WO2olkv9d5AqosmItEYiZn4Bph6UTXAaPByyf1
- o4aw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795924011; x=1796528811; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=2QFVQkjuCxHWxyGNBfuPA/79QaRjcodXeZXmECUG0cE=;
- b=aIlBeUppKeX5Zc5IqiWf4ftyXymD/diIL+j9aYejMeISI1rZsoQYHrzF61C1li2prh
- kz6fsAWK9pI5cDrK7l7wL4fxk2Nnm0tO+E7Y+qeC2PXJKcQvXikdPUct+4+Per6Chod7
- 0TwBJ3oA76TZvHDN99l7r2W48faQ040e4N4mFdQdifvD3REzFq3W2I8QsaerPXCHtCPz
- lFCp1t0jQYodc+9EGhbigAmUOTSnPUt4o7Lb8BIVeyvaXnEVvOqdLZMf/XU5SwXR9Dff
- yQvznm5QecKJ0NTOel2cErF5NPnr7ogqMvTybD/CLwg/mRsPACKtc8Wd3DWRK1enPDYq
- s0ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795924011; x=1796528811;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=2QFVQkjuCxHWxyGNBfuPA/79QaRjcodXeZXmECUG0cE=;
- b=qaXGKR7WGt27JMUtNpRWrVxIvKe1pFIvHd8u/Ua/x2xNTe7qNunoGLU71XMwWGA1LW
- 4ezSJ45Z1xkQU3dxSlkkDSCvNzya2piNLGB4H3h3TTo4P0oDFm+LQIM4WqkYOmFKMkSm
- fqTTOqtW8mHDO5heih2eOJYFlmfxaEY7DfvSAFrpdBzijuzmFfqJyRiqH+Ih1vjcKThS
- 7Tc45/ButulPT1Ie4R5rJ0VjUZLFMJop1ZLc5XVSdBktI1CyEclhtXNrKx+7AF9sOKpz
- dY7aO9RA0tsIeVsMWy9DS/ydWzyAWV5dw0W7JMI0K3UYN4YpFEsOqFQHx1eoLzim/a8U
- 0qVg==
-X-Forwarded-Encrypted: i=1;
- AL+hErG6C5iCNptZhywnNimJjDVepY2x92c8y+IUJCf6XxSozvT1i5lwLCfeog55/XkucxrnozSGjz0Lkm8=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/USCf5HoGydwOT0XwBGgcRYUh4kbkEEfRoIIDuFXJlXLTkUxlw
- rAHemElpjGYch718zXafDFYF/2JYVnzDJRPXJHeW/xfil9u3TJ7xKOzzO5nl86oRJjG7JPYR/YY
- 8TNhtzZ2vQzeKWAd7ga+dC1e8nMZ82+g=
-X-Gm-Gg: AZFdTZemJm+fmD+Xmu8iiz5d77mKcV883rL4XbwNTtSEyVCqUO3dwFPkIVCXTwl5h9R
- 6i3fdO4fN2S5svnL1kMhob85pJ/vcElJxqlIwAhV+InyqzSoMavmhQlc46+td0MuXMLxAsXlcwf
- bLUiS4iFTA+DXpL+zpRhEqQnc2mBgAhtd0EQ8JBnYtx/syuqf4O1hdTnUOefs7rdJ6ptKvKBRjc
- rccMm+5VwHmRiNdN7dKY9jOGt0BSX2pZBCw4fLbs/X1jbXhTJXU3PHkjO935MkYKoQ7weDDL8Xt
- 5xq+3WFSYPPGjZC4CsQuw+vbgKTSCiw1FZj3dkIlYvsk0nVW7GVgEpHHKgXWW4N7rTzYtV+zKE8
- jT+1Nfd/mO21WKce/HiB5N1FPSrY1qMeC6gogyLdfwVr/O7h2NdLFsh9fNYK32P3NEucv
-X-Received: by 2002:a53:bd4f:0:b0:67d:821f:5c50 with SMTP id
- 956f58d0204a3-67df44952bfmr10276695d50.71.1795924011081; Sat, 28 Nov 2026
- 19:46:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C237010E1E3;
+	Sun, 29 Nov 2026 03:53:51 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEA0B10E1C5;
+ Sun, 29 Nov 2026 03:53:44 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id AFA8C60616;
+ Sun, 29 Nov 2026 03:53:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8C71F000C1;
+ Sun, 29 Nov 2026 03:53:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795924423;
+ bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=GmSCtx90E+CT0I4XpfGTMh/hRTUmSbzkW0Fp7DGjeayV+0tyL77tDJba3uBK4cuu8
+ M5nepy+DAeQ1vr6ic3J4YS/vdGF7UKPnze1jrBrJR9w0R51JEgoyYFmIeTFa9AOmkp
+ Y3+h6CGWqRS0OHaimsubeuMiYhttx9cDtzxk5xhfjc9Whzt1Nc2IcRYcbkk1MvwyzB
+ gpoRMTQx3sxZviqgVNQArObKg/BdViSGBVzD6uclAAE9A6HTHvk754sPUg1RbTj050
+ b9brVrDKfGzIW9Bxc54t8RvpXCqto3oxYoXHVUI72DGMcUXfxq4t/YT8uMzahOn83F
+ Qa9EU4VTPZJqw==
+Message-ID: <692ccd19-1bfe-4f14-b2ec-8af6eba99472@kernel.org>
+Date: Sat, 28 Nov 2026 21:53:36 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261124222812.511867-1-eduardoprocopiogomez@gmail.com>
- <114377fd4c275215e40c3991bb935b8c41aa3d36.camel@linux.intel.com>
- <CAKL2PNo7Vp7O4FRWGPV-ZuSqk60B4xh4pXUzcgYEEdqm_sUemg@mail.gmail.com>
- <ff8167523ddaa4b6e2d59be81cb06ff663251c0e.camel@linux.intel.com>
- <CAKL2PNqdc=mLi5r87uywkQDQz2eO7hnn3=g71cgKjrv0tq4OQg@mail.gmail.com>
- <f74f2d71cc1881e5bc6f6a6e7d51cab4ce26d3f6.camel@linux.intel.com>
-In-Reply-To: <f74f2d71cc1881e5bc6f6a6e7d51cab4ce26d3f6.camel@linux.intel.com>
-From: "Eduardo P. Gomez" <eduardoprocopiogomez@gmail.com>
-Date: Sun, 29 Nov 2026 00:46:38 -0300
-X-Gm-Features: Aa3M54p1TQ3H3djO2t6fQjfeyjbOecct732K3zV4719Asemo9Muwxyck_xFZNTs
-Message-ID: <CAKL2PNoLZoxFSm-kkhNYrPHY_OboiM8UcKWvpNLtZDBqW99P-w@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] drm/ttm: fix excessive idle memory retention
-To: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>, 
- dri-devel@lists.freedesktop.org, Matthew Auld <matthew.auld@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>
-Content-Type: multipart/alternative; boundary="000000000000b9664306616224b3"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] drm/connector: Handle scaling mode property
+ allocation failures
+Content-Language: en-US
+To: Alex Kazinsky <a.kazinsky@ideco.ru>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Lu Yao <yaolu@kylinos.cn>, Jani Nikula <jani.nikula@intel.com>,
+ =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Dave Airlie <airlied@redhat.com>, Eric Anholt <eric@anholt.net>,
+ Jesse Barnes <jbarnes@virtuousgeek.org>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ lvc-project@linuxtesting.org, stable@vger.kernel.org
+References: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
+ <20261126081602.2901498-5-a.kazinsky@ideco.ru>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261126081602.2901498-5-a.kazinsky@ideco.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,120 +66,218 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000b9664306616224b3
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 11/26/26 02:15, Alex Kazinsky wrote:
+> drm_mode_create_scaling_mode_property() returns success even when
+> drm_property_create_enum() fails. Drivers then continue initialization
+> and may pass the NULL property to drm_object_attach_property(), causing
+> a NULL pointer dereference.
+> 
+> Return -ENOMEM if the property cannot be created and handle the error
+> in Nouveau, AMDGPU, Radeon and GMA500 before creating connectors.
+> 
+> In GMA500, create the property during modeset initialization and
+> propagate failures to the driver load path. Remove the redundant
+> creation call from the Cedarview output initialization.
+> 
+> Fixes: f453ba046074 ("DRM: add mode setting support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
 
-Hello again, Thomas! I'm still checking the cause of inactive_file
-increase. I tried reading a big file on a VM and doesn't look like it's
-keeping ram busy.
+Although this change may make sense in all the drivers - I think you 
+should split it up across logical drivers in case of regressions caused 
+by it.
 
-In other hand, working for hours in my PC surely did increase my
-"Inactive(file)" reading from  /proc/meminfo.
+> ---
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_display.c |  6 ++++--
+>   drivers/gpu/drm/drm_connector.c             |  5 ++++-
+>   drivers/gpu/drm/gma500/cdv_device.c         |  2 --
+>   drivers/gpu/drm/gma500/framebuffer.c        | 17 +++++++++++------
+>   drivers/gpu/drm/gma500/psb_drv.c            |  4 +++-
+>   drivers/gpu/drm/gma500/psb_drv.h            |  2 +-
+>   drivers/gpu/drm/nouveau/nouveau_display.c   |  5 +++--
+>   drivers/gpu/drm/radeon/radeon_display.c     |  6 ++++--
+>   8 files changed, 30 insertions(+), 17 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> index 677d199ca931..79ce4414a32f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> @@ -1576,7 +1576,7 @@ static int amdgpu_display_setup_abm_prop(struct amdgpu_device *adev)
+>   
+>   int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
+>   {
+> -	int sz;
+> +	int sz, ret;
+>   
+>   	adev->mode_info.coherent_mode_property =
+>   		drm_property_create_range(adev_to_drm(adev), 0, "coherent", 0, 1);
+> @@ -1588,7 +1588,9 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
+>   	if (!adev->mode_info.load_detect_property)
+>   		return -ENOMEM;
+>   
+> -	drm_mode_create_scaling_mode_property(adev_to_drm(adev));
+> +	ret = drm_mode_create_scaling_mode_property(adev_to_drm(adev));
+> +	if (ret)
+> +		return ret;
+>   
+>   	sz = ARRAY_SIZE(amdgpu_underscan_enum_list);
+>   	adev->mode_info.underscan_property =
+> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+> index 5ab121860050..af3dbdcaaca5 100644
+> --- a/drivers/gpu/drm/drm_connector.c
+> +++ b/drivers/gpu/drm/drm_connector.c
+> @@ -2495,7 +2495,8 @@ EXPORT_SYMBOL(drm_mode_create_tv_properties);
+>    * instead to correctly assign &drm_connector_state.scaling_mode
+>    * in the atomic state.
+>    *
+> - * Returns: %0
+> + * Returns:
+> + * Zero on success, negative errno on failure.
+>    */
+>   int drm_mode_create_scaling_mode_property(struct drm_device *dev)
+>   {
+> @@ -2508,6 +2509,8 @@ int drm_mode_create_scaling_mode_property(struct drm_device *dev)
+>   		drm_property_create_enum(dev, 0, "scaling mode",
+>   				drm_scaling_mode_enum_list,
+>   				    ARRAY_SIZE(drm_scaling_mode_enum_list));
+> +	if (!scaling_mode)
+> +		return -ENOMEM;
+>   
+>   	dev->mode_config.scaling_mode_property = scaling_mode;
+>   
+> diff --git a/drivers/gpu/drm/gma500/cdv_device.c b/drivers/gpu/drm/gma500/cdv_device.c
+> index fd6ea8998dbe..2a9e9b323005 100644
+> --- a/drivers/gpu/drm/gma500/cdv_device.c
+> +++ b/drivers/gpu/drm/gma500/cdv_device.c
+> @@ -41,8 +41,6 @@ static int cdv_output_init(struct drm_device *dev)
+>   {
+>   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
+>   
+> -	drm_mode_create_scaling_mode_property(dev);
+> -
+>   	cdv_disable_vga(dev);
+>   
+>   	cdv_intel_crt_init(dev, &dev_priv->mode_dev);
+> diff --git a/drivers/gpu/drm/gma500/framebuffer.c b/drivers/gpu/drm/gma500/framebuffer.c
+> index 37a9f666c0f2..02d892a146fc 100644
+> --- a/drivers/gpu/drm/gma500/framebuffer.c
+> +++ b/drivers/gpu/drm/gma500/framebuffer.c
+> @@ -43,8 +43,6 @@ static void psb_setup_outputs(struct drm_device *dev)
+>   	struct drm_connector_list_iter conn_iter;
+>   	struct drm_connector *connector;
+>   
+> -	drm_mode_create_scaling_mode_property(dev);
+> -
+>   	/* It is ok for this to fail - we just don't get backlight control */
+>   	if (!dev_priv->backlight_property)
+>   		dev_priv->backlight_property = drm_property_create_range(dev, 0,
+> @@ -98,14 +96,19 @@ static void psb_setup_outputs(struct drm_device *dev)
+>   	drm_connector_list_iter_end(&conn_iter);
+>   }
+>   
+> -void psb_modeset_init(struct drm_device *dev)
+> +int psb_modeset_init(struct drm_device *dev)
+>   {
+>   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
+>   	struct psb_intel_mode_device *mode_dev = &dev_priv->mode_dev;
+> -	int i;
+> +	int i, ret;
+> +
+> +	ret = drmm_mode_config_init(dev);
+> +	if (ret)
+> +		return ret;
+>   
+> -	if (drmm_mode_config_init(dev))
+> -		return;
+> +	ret = drm_mode_create_scaling_mode_property(dev);
+> +	if (ret)
+> +		return ret;
+>   
+>   	dev->mode_config.min_width = 0;
+>   	dev->mode_config.min_height = 0;
+> @@ -125,6 +128,8 @@ void psb_modeset_init(struct drm_device *dev)
+>   	        dev_priv->ops->errata(dev);
+>   
+>           dev_priv->modeset = true;
+> +
+> +	return 0;
+>   }
+>   
+>   void psb_modeset_cleanup(struct drm_device *dev)
+> diff --git a/drivers/gpu/drm/gma500/psb_drv.c b/drivers/gpu/drm/gma500/psb_drv.c
+> index d17cb5b4a4bf..6321cbc305bf 100644
+> --- a/drivers/gpu/drm/gma500/psb_drv.c
+> +++ b/drivers/gpu/drm/gma500/psb_drv.c
+> @@ -386,7 +386,9 @@ static int psb_driver_load(struct drm_device *dev, unsigned long flags)
+>   
+>   	dev->max_vblank_count = 0xffffff; /* only 24 bits of frame count */
+>   
+> -	psb_modeset_init(dev);
+> +	ret = psb_modeset_init(dev);
+> +	if (ret)
+> +		goto out_err;
+>   	drm_kms_helper_poll_init(dev);
+>   
+>   	/* Only add backlight support if we have LVDS or MIPI output */
+> diff --git a/drivers/gpu/drm/gma500/psb_drv.h b/drivers/gpu/drm/gma500/psb_drv.h
+> index db197b865b90..416c9db65e5a 100644
+> --- a/drivers/gpu/drm/gma500/psb_drv.h
+> +++ b/drivers/gpu/drm/gma500/psb_drv.h
+> @@ -589,7 +589,7 @@ struct psb_ops {
+>   };
+>   
+>   /* modesetting */
+> -extern void psb_modeset_init(struct drm_device *dev);
+> +int psb_modeset_init(struct drm_device *dev);
+>   extern void psb_modeset_cleanup(struct drm_device *dev);
+>   
+>   /* fbdev */
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+> index 04e9a512eaec..1e24829e0eac 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_display.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+> @@ -656,8 +656,9 @@ nouveau_display_create(struct drm_device *dev)
+>   		return -ENOMEM;
+>   
+>   	drm_mode_config_init(dev);
+> -	drm_mode_create_scaling_mode_property(dev);
+> -	ret = drm_mode_create_dvi_i_properties(dev);
+> +	ret = drm_mode_create_scaling_mode_property(dev);
+> +	if (!ret)
+> +		ret = drm_mode_create_dvi_i_properties(dev);
+>   	if (ret) {
+>   		drm_mode_config_cleanup(dev);
+>   		drm->display = NULL;
+> diff --git a/drivers/gpu/drm/radeon/radeon_display.c b/drivers/gpu/drm/radeon/radeon_display.c
+> index aac6733ddd82..c4397edc5913 100644
+> --- a/drivers/gpu/drm/radeon/radeon_display.c
+> +++ b/drivers/gpu/drm/radeon/radeon_display.c
+> @@ -1410,7 +1410,7 @@ static const struct drm_prop_enum_list radeon_output_csc_enum_list[] =
+>   
+>   static int radeon_modeset_create_props(struct radeon_device *rdev)
+>   {
+> -	int sz;
+> +	int sz, ret;
+>   
+>   	if (rdev->is_atom_bios) {
+>   		rdev->mode_info.coherent_mode_property =
+> @@ -1432,7 +1432,9 @@ static int radeon_modeset_create_props(struct radeon_device *rdev)
+>   	if (!rdev->mode_info.load_detect_property)
+>   		return -ENOMEM;
+>   
+> -	drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
+> +	ret = drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
+> +	if (ret)
+> +		return ret;
+>   
+>   	sz = ARRAY_SIZE(radeon_tv_std_enum_list);
+>   	rdev->mode_info.tv_std_property =
 
-I'm still working on it. You might be right. This might be a generalized
-issue with reclaim, not TTM.
-
-
-
-On Thu, Nov 26, 2026, 7:35 AM Thomas Hellstr=C3=B6m <
-thomas.hellstrom@linux.intel.com> wrote:
-
-> On Wed, 2026-11-25 at 16:36 -0300, Eduardo P. Gomez wrote:
-> > Hi Thomas,
-> >
-> > > Did you actually see any instance of remaining GPUReclaim memory
-> > > when OOM
-> > was hit?
-> >
-> > Yes. Twice actually. During a userspace memory-pressure test on my 32
-> > GiB
-> > desktop running kernel 7.3.5 without my TTM patch, the kernel
-> > reported two
-> > global OOMs and killed kde-ram (the test I mentioned before) both
-> > times:
-> >
-> >     2026-11-23 21:43:51 -0300. gpu_reclaim:10045728kB  global_oom
-> >     2026-11-23 21:44:08 -0300  gpu_reclaim:10045736kB  global_oom
-> >
-> > About 9.58 GiB was still reported as reclaimable GPU memory at the
-> > time of
-> > each OOM.
-> >
-> > The full kernel log for the first event is here:
-> > https://paste.rs/ajafn
->
-> Judging from the log there is also a high number of inactive_file pages
-> available that are not reclaimed.
->
-> This IMO points to something odd happening with reclaim itself rather
-> than something specific to the ttm pool shrinker?
->
-> Thanks,
-> Thomas
->
-
---000000000000b9664306616224b3
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div>Hello again, Thomas! I&#39;m still checking the caus=
-e of inactive_file increase. I tried reading a big file on a VM and doesn&#=
-39;t look like it&#39;s keeping ram busy.<div dir=3D"auto"><br></div><div d=
-ir=3D"auto">In other hand, working for hours in my PC surely did increase m=
-y &quot;Inactive(file)&quot; reading from=C2=A0 /proc/meminfo.</div><div di=
-r=3D"auto"><br></div><div dir=3D"auto">I&#39;m still working on it. You mig=
-ht be right. This might be a generalized issue with reclaim, not TTM.</div>=
-<div dir=3D"auto"><br></div><br><br><div class=3D"gmail_quote gmail_quote_c=
-ontainer"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Nov 26, 2026, 7:35 =
-AM Thomas Hellstr=C3=B6m &lt;<a href=3D"mailto:thomas.hellstrom@linux.intel=
-.com">thomas.hellstrom@linux.intel.com</a>&gt; wrote:<br></div><blockquote =
-class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid=
-;padding-left:1ex">On Wed, 2026-11-25 at 16:36 -0300, Eduardo P. Gomez wrot=
-e:<br>
-&gt; Hi Thomas,<br>
-&gt; <br>
-&gt; &gt; Did you actually see any instance of remaining GPUReclaim memory<=
-br>
-&gt; &gt; when OOM<br>
-&gt; was hit?<br>
-&gt; <br>
-&gt; Yes. Twice actually. During a userspace memory-pressure test on my 32<=
-br>
-&gt; GiB<br>
-&gt; desktop running kernel 7.3.5 without my TTM patch, the kernel<br>
-&gt; reported two<br>
-&gt; global OOMs and killed kde-ram (the test I mentioned before) both<br>
-&gt; times:<br>
-&gt; <br>
-&gt; =C2=A0=C2=A0=C2=A0 2026-11-23 21:43:51 -0300. gpu_reclaim:10045728kB=
-=C2=A0 global_oom<br>
-&gt; =C2=A0=C2=A0=C2=A0 2026-11-23 21:44:08 -0300=C2=A0 gpu_reclaim:1004573=
-6kB=C2=A0 global_oom<br>
-&gt; <br>
-&gt; About 9.58 GiB was still reported as reclaimable GPU memory at the<br>
-&gt; time of<br>
-&gt; each OOM.<br>
-&gt; <br>
-&gt; The full kernel log for the first event is here:<br>
-&gt; <a href=3D"https://paste.rs/ajafn" rel=3D"noreferrer noreferrer" targe=
-t=3D"_blank">https://paste.rs/ajafn</a><br>
-<br>
-Judging from the log there is also a high number of inactive_file pages<br>
-available that are not reclaimed.<br>
-<br>
-This IMO points to something odd happening with reclaim itself rather<br>
-than something specific to the ttm pool shrinker?<br>
-<br>
-Thanks,<br>
-Thomas<br>
-</blockquote></div></div></div>
-
---000000000000b9664306616224b3--
