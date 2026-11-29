@@ -2,56 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A58F606A323
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:38:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB71606A327
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PistznXL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ztje1W3L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E74A110EBDC;
-	Sun, 29 Nov 2026 12:38:16 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1D3310EBDC
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:38:08 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 649041A186E;
- Sun, 29 Nov 2026 12:38:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 208D76075F;
- Sun, 29 Nov 2026 12:38:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id B6C5711EA0D0A; Sun, 29 Nov 2026 13:37:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1795955884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=dg9DVfeOvokKvA0XVSHoQCiL9JCV+WfaY6UAcOCDvbA=;
- b=PistznXLjFahrLqDhD2/gZWqqubLpzooaifcUDl5MsZ+MxzoZvrjYohkbFM7OfENjw7w2X
- 2z0KX45i9uSuRKroaP6PS0Ie3hPjuFnr6VXLHcF2qL/7y3qUCaKlED8R8Egfs3uory85DJ
- rmByNictWAWrTQy9HwRtD+r1Cf4yBL1DcmuBjx8UjCLrtQtNYd3QHUeVq90dPmPgu6ihRq
- DWQKoxg3vaB703B1zWMYtNscLU/qfLF43jUWLewpo0N0npaEHtbqFOMKE9sURyE8arWMI6
- 29qFN/PfEqS/KKX87onwfzW9sJGOI1iv5l2OTxlipLy0Teo9ZSkIp1+ka1VQLQ==
-Date: Sun, 29 Nov 2026 13:37:53 +0100
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-To: Oarora Etimis <oaroraetimis@gmail.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Alex Hung <alex.hung@amd.com>,
- Robert Mader <robert.mader@collabora.com>,
- Harry Wentland <harry.wentland@amd.com>, Simon Ser <contact@emersion.fr>,
- Daniel Stone <daniels@collabora.com>
-CC: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/7] drm/vkms: complete the plane color pipeline
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
-References: <20261128-colorop-v1-0-dd79919f822b@gmail.com>
-Message-ID: <8B16DEA8-32FB-4720-B23B-32C8A360CAE6@bootlin.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E95010E518;
+	Sun, 29 Nov 2026 12:48:16 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0993A10E518
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:48:10 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AF31C41141;
+ Sun, 29 Nov 2026 12:48:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2398A1F00898;
+ Sun, 29 Nov 2026 12:48:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1795956489;
+ bh=wIPcpmEXzhk/6m18sM4IovqviFX8EkAzGxiMEgR1G/M=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Ztje1W3Lffz9rMbMEEN5ZXB3Ycvb/YWU/S3pOEMgedeE3rTnH3ECgwsGXjD5N25al
+ buHgO5sYwILtcXSPoZCSt/Uz2vOBpO3386XSbrXx6hNk8HjhrHH5bOFJMKXoOSDh4Z
+ kKxIiamnS6ieHYHDgUsMhd/dbT3imUwMtx8/gU41G9idMtKy4moO9/FEVwxb1rJwcj
+ T50Kafsmb8qDmp6FG7B3+RdO42KxGdTAWTaaiOdyDjR1bhxmtDfZXlVryTK9IiiADK
+ Md6xZRThGMJmrAJ2I0nUTnsyHR3Rp4BuKqxxp36lDITurWWxQGP5jzzyAKV8eXKEfX
+ Qa7ORWRmkiDGw==
+Message-ID: <sashiko-outbox-239604@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
+To: "Cody Kang" <codykang.hk@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+ olteanv@gmail.com
+In-Reply-To: <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 29 Nov 2026 12:48:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,63 +51,81 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thanks for the patches!
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] riscv: dts: spacemit: k3: syscon_apmu clock-names mismatch with
+  ccu-k3.c
+--
 
-Le 28 novembre 2026 18:15:18 GMT+01:00, Oarora Etimis <oaroraetimis@gmail=
-=2Ecom> a =C3=A9crit :
->The vkms plane pipeline has a fixed matrix, two 1D curves and two 3x4
->matrices=2E Userspace cannot supply its own LUT, do a 3D lookup, or apply
->a gain to the channels=2E
->
->Patches 1 to 3 fix three bugs in the pipeline plumbing=2E Patches 4 to 6
->add a 1D LUT, a 3D LUT and a multiplier=2E Patch 7 adds KUnit coverage fo=
-r
->the 3D LUT and the multiplier; the 1D LUT gets its coverage in patch 4=2E
->
->The color math has KUnit coverage; there is no IGT test for the color
->pipeline yet, so the uAPI paths are not exercised end-to-end=2E
+commit ae676ef5f4ab9bc45c70f9e62a3c06fdadbd5d6b
+Author: Cody Kang <codykang@vsit.ai>
 
-I am a bit suprised, Harry worked on some tests: https://lists=2Efreedeskt=
-op=2Eorg/archives/igt-dev/2024-August/077102=2Ehtml
+riscv: dts: spacemit: k3: add display nodes
 
-I don't have a computer on hand to check if it is merged or not, but you c=
-an dig on lore to find relevant tests=2E
+This commit adds k3-display.dtsi defining the two Saturn DPU nodes, the
+two DP/eDP controller nodes with their PHY children, and an override on
+syscon_apmu to supply the PHY PLL pixel clocks.
 
->The three new colorops are appended after the existing ones; their order
->is unchanged=2E
->
->---
->Oarora Etimis (7):
->      drm/vkms: add the colorops of a plane that is being enabled
->      drm/vkms: free the colorop whose initialization failed
->      drm/vkms: use the colorop states of the state being composed
->      drm/vkms: add a programmable 1D LUT colorop
->      drm/vkms: add a 3D LUT colorop
->      drm/vkms: add a multiplier colorop
->      drm/vkms: add KUnit coverage for the 3D LUT and multiplier colorops
->
-> drivers/gpu/drm/vkms/tests/vkms_color_test=2Ec | 194 +++++++++++++++++
-> drivers/gpu/drm/vkms/vkms_colorop=2Ec          |  61 +++++-
-> drivers/gpu/drm/vkms/vkms_composer=2Ec         | 314 +++++++++++++++++++=
-++++----
-> drivers/gpu/drm/vkms/vkms_composer=2Eh         |   5 +
-> drivers/gpu/drm/vkms/vkms_crtc=2Ec             |  59 ++++-
-> drivers/gpu/drm/vkms/vkms_drv=2Eh              |  61 ++++++
-> drivers/gpu/drm/vkms/vkms_plane=2Ec            |   2 +
-> 7 files changed, 646 insertions(+), 50 deletions(-)
->---
->base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
->change-id: 20261113-colorop-693f016a156d
->
->Best regards,
->-- =20
->Oarora Etimis <oaroraetimis@gmail=2Ecom>
->
+> diff --git a/arch/riscv/boot/dts/spacemit/k3-display.dtsi b/arch/riscv/bo=
+ot/dts/spacemit/k3-display.dtsi
+> new file mode 100644
+> index 0000000000000..c870b0372d381
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
+
+[ ... ]
+
+> +/*
+> + * Feed the PHY PLL pixel clocks back in as the APMU mux parents. This l=
+ives
+> + * here, not in k3.dtsi: the PHYs only exist where this file is included.
+> + */
+> +&syscon_apmu {
+> +	clocks =3D <&osc_32k>, <&vctcxo_1m>, <&vctcxo_3m>, <&vctcxo_24m>,
+> +		 <&edp0_phy>, <&dp1_phy>;
+> +	clock-names =3D "osc", "vctcxo_1m", "vctcxo_3m", "vctcxo_24m",
+> +		      "edp0_pll_pxclk", "edp1_pll_pxclk";
+> +};
+
+[Severity: High]
+Do the clock-names "edp0_pll_pxclk" and "edp1_pll_pxclk" match what the K3
+APMU clock driver looks up for the eDP pixel clock mux parents?
+
+In drivers/clk/spacemit/ccu-k3.c, both edp0_pclk_parents and
+edp1_pclk_parents specify CCU_PARENT_NAME(external_clk), which sets
+.fw_name =3D "external_clk":
+
+drivers/clk/spacemit/ccu-k3.c {
+    ...
+static const struct clk_parent_data edp0_pclk_parents[] =3D {
+	CCU_PARENT_HW(lcd_pxclk),
+	CCU_PARENT_NAME(external_clk),
+};
+CCU_MUX_GATE_DEFINE(edp0_pxclk, edp0_pclk_parents, APMU_LCD_EDP_CTRL, 2, 1,=
+ BIT(1), 0);
+
+static const struct clk_parent_data edp1_pclk_parents[] =3D {
+	CCU_PARENT_HW(dsi4ln2_lcd_pxclk),
+	CCU_PARENT_NAME(external_clk),
+};
+    ...
+}
+
+Because syscon_apmu does not have a clock named "external_clk", the clock
+core cannot resolve the PHY PLL parent for edp0_pxclk or edp1_pxclk, and
+spacemit_dp_probe() -> clk_set_parent(dp->pxclk, dp->pll_clk) will fail
+with -EINVAL when edp0 or dp1 is enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-k3-display=
+-v4-0-ce6cf7988202@gmail.com?part=3D13
