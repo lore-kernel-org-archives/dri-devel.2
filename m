@@ -2,42 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DFA606A323
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 10:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF873606A699
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 11:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oM26tzO+
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ioKyb8bB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD2BB10E4B2;
-	Sun, 29 Nov 2026 10:49:36 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C4D110E22C
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 10:49:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0AF7943D1D;
- Sun, 29 Nov 2026 10:49:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDC71F00896;
- Sun, 29 Nov 2026 10:49:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795949369;
- bh=Y8YKwDW928kEQTljeXAtsWAXfe1PHwxuMzIz+nDqx0Y=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oM26tzO+kUWYE0nw1IAUj8MSwDjzO4R9bvIn3NPfwoC3IDme8LdZrZn/hFMjcSqwN
- +v9653uNboVgnTDzLAk7MIhHWmKWl8H/HVYJPlx+nn6IGAep6jBesHLb8PgbAFQej9
- aSD9mgZm8/QTgt4mEkbX70ZvTcmyc42foQ/c8gNp/Kyx5h+SncQ7iv2kgMOBUh6lkQ
- ILvTZUNs/TgLh5/3sD5YDVmAOKh+x81+LFg1lVj+2ZfDAAty88fm3VJbo13KOQ8C1O
- pyz6RDXFhShoOTD2Ww7p8M9brNLXyx2QStQJzK2bzc9qqFMk2Pcdz0Q8+BjiIDQoVg
- hoh+H7sJR364g==
-Message-ID: <sashiko-outbox-239529@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO
- rate in determine_rate
-To: "Vladimir Bely" <vlwwwwww@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129103004.357862-1-vlwwwwww@gmail.com>
-References: <20261129103004.357862-1-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 10:49:29 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id E835710E224;
+	Sun, 29 Nov 2026 11:37:03 +0000 (UTC)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72B3310E224
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 11:36:58 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-4a2f4ca0dcfso5425955f8f.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 03:36:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952217;
+ x=1796557017; darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
+ b=ioKyb8bB2EPQhIz/s2fVTBgeDI6BRPN45Q6JC08UvRKDy40VNndads4CYk9j+iNjxE
+ N3G/F7RSczr9qjWsSBaq5N3LX9Q/NfXua7tkFLbvP4HyTOnFW1RCRByQgkRca7JN9pml
+ AbUzKzygDJ9eCHKIf8fuJPVB5PYOn37Xj7IyRomU16mUA8MGYeK467mKq9tOhGfUXZkk
+ FolshpO9xfYmBhluaZwaDpGafCyo2yeNGGQhRUJ/jsPcyoa/0UvI0HJ60YdtgH+jIGCn
+ RCIBoHNqP5/VBIwFIS/P9cTv70UGSFMB+eMRLBxJFUaiIMjO50vVgckPJOWb1cDxXUwl
+ l2sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795952217; x=1796557017;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
+ b=n0RvzLOHKQZDQJOs1TQwPUdhCLPWN4+PP2lBGRLv3889/nHCg9gCQUI2iAGMRKdKOc
+ 0rKyY/ysffCxvDiBrLKd2Gs5wcTIaKHM7IUuMaQQv3KrCPTcGyNM5QxBr4C/V6A/wzs1
+ 9BZWutxAaIuu3jQ3/UJMO1X55e7kiEBSyiyGzduPiT30dDE5gY/NwtvDeZiFO9n2ZM9Q
+ bVmNVj2Z2sz6D775/imyVoy28sHVCPGuah72DPQzXTbe42/mtWig769eq+H6iAKWXX6b
+ ocoeMPBwctZmRxiw0KF4R+tvQ3snQ0/6gF2BteAdqgsZ/L++etrBSvagocieGn51Phm3
+ 9Q/g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEccEYCM54mCfULLLDF6b7iLoU72FM3RQWIUjrIifQmfx6OKFAGV8qbzGXUpZvS5vq7VY6RSjToc2g=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9rpHlYHrIpwM1w36d7hRicIYg1YccuNCd3PyZdZmxmxfpxPztq
+ vb36umx9+8UlUH4E+jVO2uzwsefAivLXul8HZHoXxA8xVGT3HSFr+yrx1c05t+/zb+A=
+X-Gm-Gg: AZFdTZcKEVF3RktH3yMJE7VL+/czl6NmemZ5vV6YTjwQiofhGlHWceefLiwVmUoD1VD
+ XwwhU2WMM/EKXSp9C2Se7itsTmpk0G/Mo/6FazIxqs9rgQHOZSA8KMK39XZlDV1pdbXQ0jvGx+p
+ C0C09aE7xDNFzevXeWLDjruE2fMYNwaOTtoH4+awRORwKrUkn0TuGHEyfZpcvRVSoscqntz1sm9
+ Dm2ZrfpmLQseepzwEEfk7GSR0qIRnRM+0DDybRzBGBedIloONgtjXqRsKfrosmuRa8q6jIqBhwQ
+ Sw/rzArcN8EQx+pisLS6JmpdovCitWOenj1fPlF2ujaJmdMPc9JTMaEzRH3oLXbJsRHrd/ergCv
+ 3MjwaMXSVDhp6SjdeCElyAq+1YyrGtshg0ED1tM/vJZp/JlcbNmv5PwHqT5dwSNgUzpegw54UR5
+ +xm40ZUsBOA4SqjqmdujXBOB1WAHU9NQdVkwCr/JJWLS9cLlVd70u2hRel2M13PBYwbKAWiC3J9
+ x6/IETsdYj7byfJnf7AV+5M8EmobkVZabIoKJUgOj2V1dzMInGyJc1Xw5Jrc2Cq2ziS9feUlrx5
+ /T0DWItNUZV3IwCg4zZ6iBS5tpaD15kl1zdSErIloV5xy7tEcOm9whrV67pkNCNp733dc7Atl4x
+ ZcZ0l2atoMiSLGGyzR6ZrYh3GHg1tDnrXACXs175eHf3afOk9/g==
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id
+ 5b1f17b1804b1-4bb8882358dmr599751225e9.31.1795952216666; 
+ Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz.
+ [46.135.55.250]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Subject: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x DSPs
+Date: Sun, 29 Nov 2026 12:35:33 +0100
+Message-Id: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAUODGsC/22NwQ6CMAxAf4Xs7My6ji3z5H8YDxOq7AAzDBeV8
+ O8ODmiCx9f2vY4sUu8pskMxsp6Sjz50GdSuYFXjuhtxX2dmUkgtAJAPjWspckQF0jhZW6hZPr7
+ 3dPXPJXQ6Z258HEL/WroJ5ukmkYALbi1akRcWTXUcQkuP5N8hhn1HA5tDSf7KapVllskqpzVqE
+ qX4L+Mqg5Dfz5hldBclnAMDpdnK0zR9AOcIP8QcAQAA
+X-Change-ID: 20260113-thames-334127a2d91d
+To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+ Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
+ Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, 
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+ linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,134 +113,211 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/msm/dsi: upward VCO rounding in
-  dsi_pll_28nm_calc_vco_rate() breaks RCG/PLL
---
+This series adds a new DRM accel driver that supports the C7x DSPs
+inside some Texas Instruments SoCs such as the J722S (the only SoC
+currently supported). These can be used as accelerators for various
+workloads, including machine learning inference.
 
-commit 04136cd645856db1e70c20fc070ead60e3649cdf
-Author: Vladimir Bely <vlwwwwww@gmail.com>
+This driver attaches to the DSPs through remoteproc and talks to the
+firmware running on them through shared memory and a mailbox. The
+firmware is the accelerator's command processor: the driver pushes Jobs
+onto a per-core Ring in shared memory and rings a mailbox doorbell; the
+firmware runs each Job's Kernel in the DSP's user mode on the client's
+own page table, writes the Job's sequence number when the Job is done
+and rings back.
 
-drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_ra=
-te
+The kernel driver itself allocates buffers, manages contexts and submits
+jobs to the DSP firmware. It also populates the per-client page tables
+with io-pgtable-arm.
 
-This commit updates dsi_pll_28nm_clk_determine_rate() and
-dsi_pll_28nm_clk_set_rate() to compute the 16-bit fractional-N divider and
-resulting VCO rate via a shared dsi_pll_28nm_calc_vco_rate() helper, and
-enables closest-rate rounding on analog_postdiv and byte_mux.
+No carveout holds buffers any more: every buffer is the kernel driver's
+and mapped through the DSP's MMU in the client's own page table, which
+answers Andrew F. Davis's question on v2. The one reserved region the
+driver uses is the first 256 KiB of the IPC pool, where the handshake,
+the Ring, the Context table and the Jobs' transfer tables live. A buffer
+that a DMA transfer names must be physically contiguous, since the DRU
+does not go through the MMU; the client asks for that at creation. Such
+a buffer is coherent memory the CPU maps write-combined, as Ethos-U and
+vc4 do, from the default CMA pool, which a model's largest buffer can
+exceed.
 
-> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm=
-/msm/dsi/phy/dsi_phy_28nm.c
-> index d00e415b9a991..2d4a29b546c18 100644
-> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-> @@ -114,31 +115,101 @@ static void pll_28nm_software_reset(struct dsi_pll=
-_28nm *pll_28nm)
->  /*
->   * Clock Callbacks
->   */
-> +static unsigned long dsi_pll_28nm_calc_vco_rate(struct dsi_pll_28nm *pll=
-_28nm,
-> +						unsigned long rate,
-> +						u32 *div_fb, u32 *frac_n,
-> +						bool *frac_n_mode)
-> +{
-> +	unsigned long min_rate =3D pll_28nm->phy->cfg->min_pll_rate;
-> +	unsigned long max_rate =3D pll_28nm->phy->cfg->max_pll_rate;
-> +	unsigned long actual;
-> +	u32 ref_clk, div, frac;
-> +
-> +	rate =3D clamp_t(unsigned long, rate, min_rate, max_rate);
-> +
-> +	if (rate % VCO_REF_CLK_RATE =3D=3D 0) {
-> +		if (frac_n_mode)
-> +			*frac_n_mode =3D false;
-> +		if (div_fb)
-> +			*div_fb =3D rate / VCO_REF_CLK_RATE;
-> +		if (frac_n)
-> +			*frac_n =3D 0;
-> +		return rate;
-> +	}
-> +
-> +	ref_clk =3D VCO_REF_CLK_RATE * 2;
-> +	div =3D rate / ref_clk;
-> +	frac =3D DIV_ROUND_CLOSEST_ULL((u64)(rate % ref_clk) << 16, ref_clk);
+If there is more than one C7x DSP core, the driver will load balance
+jobs between them with drm-gpu-scheduler.
 
-[ ... ]
+The firmware isolates clients by using its MMU to protect their memory
+and by running their kernels at a lower privilege level.
 
-> @@ -650,7 +704,7 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll=
-_28nm, struct clk_hw **prov
->  			&pll_28nm->clk_hw, CLK_SET_RATE_PARENT,
->  			pll_28nm->phy->pll_base +
->  				REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG,
-> -			0, 4, 0, NULL);
-> +			0, 4, CLK_DIVIDER_ROUND_CLOSEST, NULL);
->  	if (IS_ERR(analog_postdiv))
->  		return PTR_ERR(analog_postdiv);
-> =20
-> @@ -675,7 +729,8 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll=
-_28nm, struct clk_hw **prov
->  				&pll_28nm->clk_hw,
->  				indirect_path_div2,
->  			}), 2, CLK_SET_RATE_PARENT, pll_28nm->phy->pll_base +
-> -				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1, 0, NULL);
-> +				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1,
-> +			CLK_MUX_ROUND_CLOSEST, NULL);
->  	if (IS_ERR(byte_mux))
->  		return PTR_ERR(byte_mux);
+Besides executing user-generated DSP kernels, the firmware can also
+execute DMA transfers at the request of userspace. These don't go via
+the MMU, so are validated by the kernel driver.
 
-[Severity: High]
-Can rounding frac up with DIV_ROUND_CLOSEST_ULL() in
-dsi_pll_28nm_calc_vco_rate(), combined with CLK_DIVIDER_ROUND_CLOSEST and
-CLK_MUX_ROUND_CLOSEST, cause the downstream byte and pixel RCGs to pick the
-wrong dividers when the VCO rate rounds above the requested rate?
+The source code for the firmware running on the DSP is available at:
+https://gitlab.freedesktop.org/tomeu/thames-firmware/ mostly under the MIT
+license. The ABI with the firmware is defined in a shared header with
+versioning. This series was tested with the firmware at its tag
+thames-v4.
 
-Whenever rate % ref_clk lies in the upper half of an SDM step,
-dsi_pll_28nm_calc_vco_rate() returns an actual VCO rate up to 292 Hz above
-the requested rate.  With closest-rate rounding enabled on analog_postdiv
-and byte_mux, dsiNpllbyte can return parent_rate > rate to the downstream
-byte RCG:
+Known limitations of this version:
 
-drivers/clk/qcom/clk-rcg2.c:clk_byte2_determine_rate() {
-	p =3D req->best_parent_hw;
-	req->best_parent_rate =3D parent_rate =3D clk_hw_round_rate(p, rate);
+- Runtime power management is not implemented (system suspend and
+  resume are).
+- The J722S does not resume from s2idle with TI's shipped
+  system-controller firmware, on the EVM or on the BeagleY-AI, with or
+  without this driver loaded. The driver's suspend and resume callbacks
+  ran on the BeagleY-AI as the freeze and thaw of a hibernation attempt,
+  also with Jobs in flight, but never across a real suspend.
+- The submit IOCTL waits on no sync object, which a Vulkan driver will
+  need.
+- The 4D block move is the only DMA transfer type accepted.
+- One firmware image serves both cores; a core found running another
+  firmware stays offline after the handshake's five seconds, until
+  remoteproc stops and starts it.
+- The DRU channel stride is stated for the J722S instead of queried.
+- The J722S is the only SoC this version runs on.
 
-	div =3D DIV_ROUND_UP((2 * parent_rate), rate) - 1;
-	div =3D min_t(u32, div, mask);
+Two additions were needed in the device tree bindings:
 
-	req->rate =3D calc_rate(parent_rate, 0, 0, 0, div);
-}
+- a second mailbox doorbell, since remoteproc's own serves rpmsg and
+  this firmware rings the Ring's; and
+- reg entries for the AUX SRAM and the DMA engine's registers, which
+  the driver maps into every client's page table.
 
-When parent_rate exceeds rate by even 1 Hz, DIV_ROUND_UP(2 * parent_rate,
-rate) - 1 jumps from 1 (1:1 bypass) to 2 (a 1.5x pre-divider), so
-clk_round_rate(msm_host->byte_clk, ...) drops msm_host->byte_clk_rate to
-2/3 of the target panel byte clock (for example, on
-s6d7aa0_lsl080al02_mode where byte_clk_rate is 55986750 Hz, VCO rounds up
-by 140 Hz to 447894140 Hz, dsi0pllbyte returns 55986767 Hz, and the byte
-RCG drops to 37324511 Hz).
+Everything else is done in userspace, as a Gallium driver (also called
+thames) that is part of the Mesa3D project: https://docs.mesa3d.org/teflon.html
 
-In addition, dsiNpll (REG_DSI_28nm_PHY_PLL_POSTDIV3_CFG) is registered in
-pll_28nm_register() without CLK_DIVIDER_ROUND_CLOSEST.  When the VCO is
-rounded up even by 1 Hz above M * pixel_clk_rate, dsiNpll's
-_div_round_up() increments the POSTDIV3 divider from M to M + 1, causing
-clk_pixel_determine_rate() to miss the 100 kHz delta window and fail
-clk_set_rate(msm_host->pixel_clk, ...) with -EINVAL.
+Userspace portion of the driver: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/39298
 
-Truncating frac downward instead of using DIV_ROUND_CLOSEST_ULL() keeps the
-achieved VCO rate at or below the target rate while still matching
-recalc_rate() once clk_round_rate() has quantized byte_clk_rate.
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+---
+Changes in v4:
+- The firmware requests its own timer from the system controller; the
+  timers' power domains are gone from the bindings, the device tree and
+  the driver
+- A core is attached whenever remoteproc starts it; the probe no longer
+  boots cores or defers while remoteproc's auto-boot is pending
+- The platform device is created only with an available C7x node
+- The capability query carries the kernel driver's own limits and the
+  hardware ID
+- Contiguous buffers come from the GEM DMA helper, coherent and
+  write-combined
+- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
+  pages only (Christian König)
+- A buffer unbound while Jobs of its Context may run is kept until they
+  end
+- A transfer's destination is bounded by the counts the DRU walks
+- After a reset the firmware empties the Ring; the kernel no longer
+  moves its head
+- The uAPI comments state each errno
+- The driver depends on 4 KiB host pages
+- List the two sub-mailboxes as items (Krzysztof Kozlowski)
+- Smaller changes are listed in each patch
+- Link to v3: https://patch.msgid.link/20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129103004.3578=
-62-1-vlwwwwww@gmail.com?part=3D1
+Changes in v3:
+- Shared-memory ring and mailbox doorbell replace rpmsg
+- The kernel driver writes the client page tables
+- Buffers are bound at userspace-chosen DSP addresses
+- Kernels run in the DSP's user mode; faults reported per job
+- DRU transfers submitted by userspace, checked and translated by the kernel driver
+- System suspend and resume
+- Versioned firmware ABI; hardware ID reported and checked against the SoC
+- Firmware rewritten bare-metal, MIT
+- Link to v2: https://lore.kernel.org/r/20260114-thames-v2-0-e94a6636e050@tomeuvizoso.net
+
+Changes in v2:
+- Add thames_accel.h UAPI header (Robert Nelson).
+- Link to v1: https://lore.kernel.org/r/20260113-thames-v1-0-99390026937c@tomeuvizoso.net
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Suman Anna <s-anna@ti.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kees Cook <kees@kernel.org>
+To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+To: Sumit Semwal <sumit.semwal@linaro.org>
+To: Christian König <christian.koenig@amd.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Nishanth Menon <nm@ti.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Tero Kristo <kristo@kernel.org>
+To: Philipp Stanner <phasta@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Tomeu Vizoso (14):
+      dt-bindings: remoteproc: k3-dsp: Add the L2 auxiliary and DRU regions
+      dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
+      accel/thames: Add header with IPC definitions
+      accel/thames: Add driver for the C7x DSPs in TI SoCs
+      accel/thames: Create a context per client on device open
+      accel/thames: Add IOCTLs for BO creation and mapping
+      accel/thames: Add support for submitting DMA operations
+      accel/thames: Add IOCTLs for job creation and submission
+      accel/thames: Recover from faults and timeouts
+      accel/thames: Add IOCTL for memory synchronization
+      accel/thames: Install memory mappings populated and dirty
+      Documentation: accel/thames: Add initial docs
+      arm64: dts: ti: k3-j722s: Add the AUX L2 SRAM and DRU regions
+      arm64: dts: ti: k3-j722s: Add second submailbox to the C7x cores
+
+ Documentation/accel/index.rst                      |    1 +
+ Documentation/accel/thames/index.rst               |   54 +
+ .../bindings/remoteproc/ti,k3-dsp-rproc.yaml       |   18 +-
+ MAINTAINERS                                        |    9 +
+ arch/arm64/boot/dts/ti/k3-j722s-main.dtsi          |   16 +-
+ .../boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi      |   16 +-
+ arch/arm64/boot/dts/ti/k3-j722s.dtsi               |    4 +
+ drivers/accel/Kconfig                              |    1 +
+ drivers/accel/Makefile                             |    3 +-
+ drivers/accel/thames/Kconfig                       |   32 +
+ drivers/accel/thames/Makefile                      |   12 +
+ drivers/accel/thames/thames_abi.h                  |  242 ++++
+ drivers/accel/thames/thames_core.c                 |  808 ++++++++++++
+ drivers/accel/thames/thames_core.h                 |  120 ++
+ drivers/accel/thames/thames_device.h               |  112 ++
+ drivers/accel/thames/thames_drv.c                  |  588 +++++++++
+ drivers/accel/thames/thames_drv.h                  |   83 ++
+ drivers/accel/thames/thames_gem.c                  | 1080 ++++++++++++++++
+ drivers/accel/thames/thames_gem.h                  |   74 ++
+ drivers/accel/thames/thames_job.c                  | 1333 ++++++++++++++++++++
+ drivers/accel/thames/thames_job.h                  |   86 ++
+ drivers/accel/thames/thames_trace.h                |   77 ++
+ drivers/accel/thames/thames_transfers.c            |  401 ++++++
+ drivers/accel/thames/thames_transfers.h            |   52 +
+ include/uapi/drm/thames_accel.h                    |  820 ++++++++++++
+ 25 files changed, 6031 insertions(+), 11 deletions(-)
+---
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+change-id: 20260113-thames-334127a2d91d
+
+Best regards,
+--  
+Tomeu Vizoso <tomeu@tomeuvizoso.net>
+
