@@ -2,59 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2F0606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 03:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A842C606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 05:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmSCtx90
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGor6LpK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C237010E1E3;
-	Sun, 29 Nov 2026 03:53:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DEA0B10E1C5;
- Sun, 29 Nov 2026 03:53:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1DC110E08C;
+	Sun, 29 Nov 2026 05:53:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1EF0810E08C
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 05:53:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AFA8C60616;
- Sun, 29 Nov 2026 03:53:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8C71F000C1;
- Sun, 29 Nov 2026 03:53:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B788A40A2D;
+ Sun, 29 Nov 2026 05:53:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E201F00897;
+ Sun, 29 Nov 2026 05:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795924423;
- bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=GmSCtx90E+CT0I4XpfGTMh/hRTUmSbzkW0Fp7DGjeayV+0tyL77tDJba3uBK4cuu8
- M5nepy+DAeQ1vr6ic3J4YS/vdGF7UKPnze1jrBrJR9w0R51JEgoyYFmIeTFa9AOmkp
- Y3+h6CGWqRS0OHaimsubeuMiYhttx9cDtzxk5xhfjc9Whzt1Nc2IcRYcbkk1MvwyzB
- gpoRMTQx3sxZviqgVNQArObKg/BdViSGBVzD6uclAAE9A6HTHvk754sPUg1RbTj050
- b9brVrDKfGzIW9Bxc54t8RvpXCqto3oxYoXHVUI72DGMcUXfxq4t/YT8uMzahOn83F
- Qa9EU4VTPZJqw==
-Message-ID: <692ccd19-1bfe-4f14-b2ec-8af6eba99472@kernel.org>
-Date: Sat, 28 Nov 2026 21:53:36 -0600
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] drm/connector: Handle scaling mode property
- allocation failures
-Content-Language: en-US
-To: Alex Kazinsky <a.kazinsky@ideco.ru>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Lu Yao <yaolu@kylinos.cn>, Jani Nikula <jani.nikula@intel.com>,
- =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
- Dave Airlie <airlied@redhat.com>, Eric Anholt <eric@anholt.net>,
- Jesse Barnes <jbarnes@virtuousgeek.org>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- lvc-project@linuxtesting.org, stable@vger.kernel.org
-References: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
- <20261126081602.2901498-5-a.kazinsky@ideco.ru>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261126081602.2901498-5-a.kazinsky@ideco.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+ s=k20260515; t=1795931630;
+ bh=kfcPT4HyTek18gae+ZQsWTeZTOTWA5CCPJRG3cGq5AQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=eGor6LpK932is2+SMwK1XUMV3n5H3OS8n8tU094LQOhpTOgz/KqdAptqc6FO0PpPE
+ 4TB3ULxr6e3f5Bg1XkZFgQkbSiZKxM9h88RJkojTHIqUbUL4tmZs2PkvfTDRXZJ78b
+ 46oOzqxWvwigtjyf9k9hslm9hINezlePG6drGiTzKcSUP/o3wPIPFX0KVsj5fmqwYW
+ DmMFhMW41v/MeJ7U5xrOV6oNxLHwUZsT3YlmBrO5yTrp2FDKo9/oP32vRJiQXNfiaR
+ sJxRB9aFBVQeCoEsgZFvh7BX+VESk0HU+ApuytE/RXaaYORwn3VmVpKve1IMF0xqkF
+ e7tUqwLyxXMQw==
+Message-ID: <sashiko-outbox-239338@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts
+ while unarmed
+To: "Pufan Jin" <cyan2254650260@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261129053008.70733-1-cyan2254650260@gmail.com>
+References: <20261129053008.70733-1-cyan2254650260@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 05:53:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,219 +48,166 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 11/26/26 02:15, Alex Kazinsky wrote:
-> drm_mode_create_scaling_mode_property() returns success even when
-> drm_property_create_enum() fails. Drivers then continue initialization
-> and may pass the NULL property to drm_object_attach_property(), causing
-> a NULL pointer dereference.
-> 
-> Return -ENOMEM if the property cannot be created and handle the error
-> in Nouveau, AMDGPU, Radeon and GMA500 before creating connectors.
-> 
-> In GMA500, create the property during modeset initialization and
-> propagate failures to the driver load path. Remove the redundant
-> creation call from the Cedarview output initialization.
-> 
-> Fixes: f453ba046074 ("DRM: add mode setting support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/nouveau/intr: nvkm_intr() unarms hardware while suspended
+  or in dtor
+- [High] drm/nouveau/intr: nvkm_intr() returns IRQ_HANDLED on unmaskable
+  IRQ storm
+- [Low] drm/nouveau/intr: missing Fixes trailer for commit 3ebd64aa3c4f
+--
 
-Although this change may make sense in all the drivers - I think you 
-should split it up across logical drivers in case of regressions caused 
-by it.
+commit 62187ac46015642d1e6928c63dbc63c4dfdf4bdd
+Author: Pufan Jin <cyan2254650260@gmail.com>
 
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_display.c |  6 ++++--
->   drivers/gpu/drm/drm_connector.c             |  5 ++++-
->   drivers/gpu/drm/gma500/cdv_device.c         |  2 --
->   drivers/gpu/drm/gma500/framebuffer.c        | 17 +++++++++++------
->   drivers/gpu/drm/gma500/psb_drv.c            |  4 +++-
->   drivers/gpu/drm/gma500/psb_drv.h            |  2 +-
->   drivers/gpu/drm/nouveau/nouveau_display.c   |  5 +++--
->   drivers/gpu/drm/radeon/radeon_display.c     |  6 ++++--
->   8 files changed, 30 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> index 677d199ca931..79ce4414a32f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-> @@ -1576,7 +1576,7 @@ static int amdgpu_display_setup_abm_prop(struct amdgpu_device *adev)
->   
->   int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
->   {
-> -	int sz;
-> +	int sz, ret;
->   
->   	adev->mode_info.coherent_mode_property =
->   		drm_property_create_range(adev_to_drm(adev), 0, "coherent", 0, 1);
-> @@ -1588,7 +1588,9 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
->   	if (!adev->mode_info.load_detect_property)
->   		return -ENOMEM;
->   
-> -	drm_mode_create_scaling_mode_property(adev_to_drm(adev));
-> +	ret = drm_mode_create_scaling_mode_property(adev_to_drm(adev));
-> +	if (ret)
-> +		return ret;
->   
->   	sz = ARRAY_SIZE(amdgpu_underscan_enum_list);
->   	adev->mode_info.underscan_property =
-> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-> index 5ab121860050..af3dbdcaaca5 100644
-> --- a/drivers/gpu/drm/drm_connector.c
-> +++ b/drivers/gpu/drm/drm_connector.c
-> @@ -2495,7 +2495,8 @@ EXPORT_SYMBOL(drm_mode_create_tv_properties);
->    * instead to correctly assign &drm_connector_state.scaling_mode
->    * in the atomic state.
->    *
-> - * Returns: %0
-> + * Returns:
-> + * Zero on success, negative errno on failure.
->    */
->   int drm_mode_create_scaling_mode_property(struct drm_device *dev)
->   {
-> @@ -2508,6 +2509,8 @@ int drm_mode_create_scaling_mode_property(struct drm_device *dev)
->   		drm_property_create_enum(dev, 0, "scaling mode",
->   				drm_scaling_mode_enum_list,
->   				    ARRAY_SIZE(drm_scaling_mode_enum_list));
-> +	if (!scaling_mode)
-> +		return -ENOMEM;
->   
->   	dev->mode_config.scaling_mode_property = scaling_mode;
->   
-> diff --git a/drivers/gpu/drm/gma500/cdv_device.c b/drivers/gpu/drm/gma500/cdv_device.c
-> index fd6ea8998dbe..2a9e9b323005 100644
-> --- a/drivers/gpu/drm/gma500/cdv_device.c
-> +++ b/drivers/gpu/drm/gma500/cdv_device.c
-> @@ -41,8 +41,6 @@ static int cdv_output_init(struct drm_device *dev)
->   {
->   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
->   
-> -	drm_mode_create_scaling_mode_property(dev);
-> -
->   	cdv_disable_vga(dev);
->   
->   	cdv_intel_crt_init(dev, &dev_priv->mode_dev);
-> diff --git a/drivers/gpu/drm/gma500/framebuffer.c b/drivers/gpu/drm/gma500/framebuffer.c
-> index 37a9f666c0f2..02d892a146fc 100644
-> --- a/drivers/gpu/drm/gma500/framebuffer.c
-> +++ b/drivers/gpu/drm/gma500/framebuffer.c
-> @@ -43,8 +43,6 @@ static void psb_setup_outputs(struct drm_device *dev)
->   	struct drm_connector_list_iter conn_iter;
->   	struct drm_connector *connector;
->   
-> -	drm_mode_create_scaling_mode_property(dev);
-> -
->   	/* It is ok for this to fail - we just don't get backlight control */
->   	if (!dev_priv->backlight_property)
->   		dev_priv->backlight_property = drm_property_create_range(dev, 0,
-> @@ -98,14 +96,19 @@ static void psb_setup_outputs(struct drm_device *dev)
->   	drm_connector_list_iter_end(&conn_iter);
->   }
->   
-> -void psb_modeset_init(struct drm_device *dev)
-> +int psb_modeset_init(struct drm_device *dev)
->   {
->   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
->   	struct psb_intel_mode_device *mode_dev = &dev_priv->mode_dev;
-> -	int i;
-> +	int i, ret;
-> +
-> +	ret = drmm_mode_config_init(dev);
-> +	if (ret)
-> +		return ret;
->   
-> -	if (drmm_mode_config_init(dev))
-> -		return;
-> +	ret = drm_mode_create_scaling_mode_property(dev);
-> +	if (ret)
-> +		return ret;
->   
->   	dev->mode_config.min_width = 0;
->   	dev->mode_config.min_height = 0;
-> @@ -125,6 +128,8 @@ void psb_modeset_init(struct drm_device *dev)
->   	        dev_priv->ops->errata(dev);
->   
->           dev_priv->modeset = true;
-> +
-> +	return 0;
->   }
->   
->   void psb_modeset_cleanup(struct drm_device *dev)
-> diff --git a/drivers/gpu/drm/gma500/psb_drv.c b/drivers/gpu/drm/gma500/psb_drv.c
-> index d17cb5b4a4bf..6321cbc305bf 100644
-> --- a/drivers/gpu/drm/gma500/psb_drv.c
-> +++ b/drivers/gpu/drm/gma500/psb_drv.c
-> @@ -386,7 +386,9 @@ static int psb_driver_load(struct drm_device *dev, unsigned long flags)
->   
->   	dev->max_vblank_count = 0xffffff; /* only 24 bits of frame count */
->   
-> -	psb_modeset_init(dev);
-> +	ret = psb_modeset_init(dev);
-> +	if (ret)
-> +		goto out_err;
->   	drm_kms_helper_poll_init(dev);
->   
->   	/* Only add backlight support if we have LVDS or MIPI output */
-> diff --git a/drivers/gpu/drm/gma500/psb_drv.h b/drivers/gpu/drm/gma500/psb_drv.h
-> index db197b865b90..416c9db65e5a 100644
-> --- a/drivers/gpu/drm/gma500/psb_drv.h
-> +++ b/drivers/gpu/drm/gma500/psb_drv.h
-> @@ -589,7 +589,7 @@ struct psb_ops {
->   };
->   
->   /* modesetting */
-> -extern void psb_modeset_init(struct drm_device *dev);
-> +int psb_modeset_init(struct drm_device *dev);
->   extern void psb_modeset_cleanup(struct drm_device *dev);
->   
->   /* fbdev */
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-> index 04e9a512eaec..1e24829e0eac 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_display.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-> @@ -656,8 +656,9 @@ nouveau_display_create(struct drm_device *dev)
->   		return -ENOMEM;
->   
->   	drm_mode_config_init(dev);
-> -	drm_mode_create_scaling_mode_property(dev);
-> -	ret = drm_mode_create_dvi_i_properties(dev);
-> +	ret = drm_mode_create_scaling_mode_property(dev);
-> +	if (!ret)
-> +		ret = drm_mode_create_dvi_i_properties(dev);
->   	if (ret) {
->   		drm_mode_config_cleanup(dev);
->   		drm->display = NULL;
-> diff --git a/drivers/gpu/drm/radeon/radeon_display.c b/drivers/gpu/drm/radeon/radeon_display.c
-> index aac6733ddd82..c4397edc5913 100644
-> --- a/drivers/gpu/drm/radeon/radeon_display.c
-> +++ b/drivers/gpu/drm/radeon/radeon_display.c
-> @@ -1410,7 +1410,7 @@ static const struct drm_prop_enum_list radeon_output_csc_enum_list[] =
->   
->   static int radeon_modeset_create_props(struct radeon_device *rdev)
->   {
-> -	int sz;
-> +	int sz, ret;
->   
->   	if (rdev->is_atom_bios) {
->   		rdev->mode_info.coherent_mode_property =
-> @@ -1432,7 +1432,9 @@ static int radeon_modeset_create_props(struct radeon_device *rdev)
->   	if (!rdev->mode_info.load_detect_property)
->   		return -ENOMEM;
->   
-> -	drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
-> +	ret = drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
-> +	if (ret)
-> +		return ret;
->   
->   	sz = ARRAY_SIZE(radeon_tv_std_enum_list);
->   	rdev->mode_info.tv_std_property =
+> drm/nouveau/intr: do not unmask hardware interrupts while unarmed
+>
+> During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+> iterates through all legacy subdevices and calls nvkm_intr_subdev_add(),
+> which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
+>
+> nvkm_intr_allow_locked() directly writes to the hardware interrupt
+> enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask the
+> subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
+> interrupts via spin_unlock_irqrestore().
+>
+> However, at this point, device->intr.armed is still false because arming
+> is performed only at the end of nvkm_intr_rearm(). On platforms where
+> the GPU interrupt is level-triggered and directly wired to an interrupt
+> controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
+> assertion immediately triggers the top-level interrupt handler
+> nvkm_intr().
+>
+> In nvkm_intr(), because device->intr.armed is false, the handler bails
+> out early and returns IRQ_NONE without reading, acknowledging, or
+> masking the interrupt source:
+>
+>   spin_lock(&device->intr.lock);
+>   if (!device->intr.armed)
+>       goto done_unlock;
+>
+> Because the interrupt line remains continuously asserted, this causes an
+> immediate, tight interrupt storm (100,000 unhandled interrupts), leading
+> the kernel to disable the IRQ line with "nobody cared":
+>
+>   irq 142: nobody cared (try booting with the "irqpoll" option)
+>   CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
+>   Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
+>   Call trace:
+>    ...
+>    handle_fasteoi_irq+0xe0/0x180
+>    gic_handle_irq+0x3c/0xc0
+>    _raw_spin_unlock_irqrestore+0x18/0x40 (P)
+>    nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
+>    nvkm_intr_rearm+0x138/0x1f8 [nouveau]
+>    nvkm_device_init+0x118/0x290 [nouveau]
+>   handlers:
+>   [<...>] nvkm_intr [nouveau]
+>   Disabling IRQ #142
+>
+> Fix this issue by:
+> 1. Only writing to the hardware allow/block registers in
+>    nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+>    device->intr.armed is true. While unarmed, only the software interest
+>    mask (intr->mask) is updated, and nvkm_intr_rearm() will program the
+>    accumulated mask under spin_lock_irq() when arming the device.
+>
+> 2. If an unexpected interrupt arrives while unarmed, explicitly calling
+>    nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
+>    interrupt generation immediately.
+> 3. Marking ret =3D IRQ_HANDLED when unhandled interrupts are blocked by t=
+he
+>    IRQ storm mitigation logic in nvkm_intr().
+>
+> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 
+[Severity: Low]
+Should this bug fix include a Fixes: tag for the commit that introduced
+nvkm_intr_allow_locked() and the unhandled interrupt loop:
+
+  Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and expli=
+cit interfaces")
+
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/n=
+ouveau/nvkm/core/intr.c
+> index f31aca949e2c7..0397a630a1f8f 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+[ ... ]
+> @@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
+> =20
+>  	/* Disable all top-level interrupt sources, and re-arm MSI interrupts. =
+*/
+>  	spin_lock(&device->intr.lock);
+> -	if (!device->intr.armed)
+> +	if (!device->intr.armed) {
+> +		nvkm_intr_unarm_locked(device);
+>  		goto done_unlock;
+> +	}
+
+[Severity: High]
+Can calling nvkm_intr_unarm_locked() when !device->intr.armed access BAR0
+MMIO while the GPU is powered off in D3hot or D3cold?
+
+nvkm_intr_install() registers nvkm_intr() with IRQF_SHARED, and the IRQ
+remains installed across system and runtime suspend after
+nouveau_do_suspend() sets device->intr.armed =3D false and puts the PCI
+device into D3hot or D3cold.  If a sibling device on the shared IRQ line
+fires while the GPU is suspended, nvkm_intr_unarm_locked() invokes
+intr->func->unarm() (such as nv04_mc_intr_unarm()), issuing BAR0 MMIO
+writes and a synchronous MMIO read to a powered-off device.
+
+In addition, nvkm_intr_dtor() removes entries from device->intr.intr
+without holding device->intr.lock before calling free_irq(), so a shared
+IRQ arriving while unarmed during teardown can traverse device->intr.intr
+concurrently with list_del(&intr->head):
+
+drivers/gpu/drm/nouveau/nvkm/core/intr.c:nvkm_intr_dtor() {
+	list_for_each_entry_safe(intr, intt, &device->intr.intr, head) {
+		list_del(&intr->head);
+		kfree(intr->mask);
+		kfree(intr->stat);
+	}
+
+	if (device->intr.alloc)
+		free_irq(device->intr.irq, device);
+}
+
+> @@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
+>  					nvkm_debug(intr->subdev, "intr%d: %08x\n",
+>  						   leaf, intr->stat[leaf]);
+>  					nvkm_intr_block_locked(intr, leaf, intr->stat[leaf]);
+> +					ret =3D IRQ_HANDLED;
+>  				}
+>  			}
+>  		}
+
+[Severity: High]
+Will setting ret =3D IRQ_HANDLED here cause a hardirq livelock when
+nvkm_intr_block_locked() cannot mask the interrupt in hardware?
+
+On GPUs using nv04_mc_intr (NV04 through GT215), intr->func->block is
+NULL, so nvkm_intr_block_locked() only clears intr->mask[leaf] in software
+before the done label calls nvkm_intr_rearm_locked() and re-enables
+top-level interrupts.  Returning IRQ_HANDLED defeats the kernel's
+note_interrupt() spurious IRQ storm detector, locking up the CPU instead
+of disabling the runaway IRQ line.
+
+Even on GPUs where intr->func->block is implemented, intr->func->pending()
+populates intr->stat[leaf] with raw unmasked status bits, so if a blocked
+status bit remains asserted in hardware, later shared interrupts will see
+intr->stat[leaf] !=3D 0 and falsely return IRQ_HANDLED.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129053008.7073=
+3-1-cyan2254650260@gmail.com?part=3D1
