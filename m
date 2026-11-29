@@ -2,83 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2976606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16AD606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=i5jgDU8O
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gaDezoII
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AFD9210F178;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C22F810F179;
 	Mon, 30 Nov 2026 15:13:13 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A13A10E490
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:59:41 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-38692f62b22so14878693eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 21:59:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=archive.org; s=google; t=1796018381; x=1796623181; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wfuq1+MkUjni4WiwB55lFT85mbNDmNSgRDesqnPLnCg=;
- b=i5jgDU8Oun39ZIBj8WX07tQT6apjdXYRsWq9FmkJRwVqAVuFxuVGgyPO9RIOcVrVlu
- GwEHwt97RIpgTcesCAaXC+rNHMEBKNmy5qcgTPqbs3xlCZ3YrbTS5V592PpH+x6i86YT
- TVNGQ5J3dRv7nhGNKEZ+B8MDSa93DDdJ0OmxRC58qlNLx630Gm26u4ltnu8BcYXSUTHW
- HvEyVgtxfuXi/MMlcuZoXEt8dHAbCztmSdrM03SkYGDEnc73T2AdnBzMGLuXyFY/aCNT
- /GscRzaeT6v4mFw9Pw1OR72JHHHBdcgid/HbgdBX7pPrZmUaaDglqJtUp7n33oqBaQJA
- 2Zrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796018381; x=1796623181;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=wfuq1+MkUjni4WiwB55lFT85mbNDmNSgRDesqnPLnCg=;
- b=uS6qb+BaKK4SmvDS9ODBySOnjfQUg89qUMU2oNvW8nH+5riwM5N4GQ/yAo5C4EMDV1
- NVnOL90Qrjt/t0RPAI8Byc9p0IqSbaCiLXvIeCOLO52uKz4l33fLg0u+gkHTa2ovELIY
- dAixooXIUfrgAOPmtcoLV09i4R2+mGkvtSGubfhQsnoIUQSOP4oNrqPh9fiGbQ7FXLNJ
- lJ6zNOVxmEGn+xTfPE37wyWHc0kZtXfMMt7hUkT9bUBWtAMJ4Hq0fSW8WM1KxAof9NIu
- DjVJaQ+QQGVIAw3XidCSLYrqvaArNUZTUIGR5vegAszpfS11Aay9DW+bRuS3Eftlay9B
- cezQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErG+re1IMoAucU5XItCrVNTxnQ2Q1Y8+8aoVt5PCpqD5MqML7ZtH3dafjiu32INxc4L8hoD/uwZYyPM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8mKAirUsmfCpTkltVwl+wuNCTnimcW/tPVF6CTRxNtpIOQAQuy
- yYt8A0oPay5CZlR3rcHM1Z9n1AL8vRrnXq9+yPLpX6q2aIS0R1Yk/in/tvEobXgHfQQ=
-X-Gm-Gg: AZFdTZdvuUDqbuSrkJfPm/VyIMdk4EhxT9bAqngfsTVRsdl5ZEsslcqTU6VVqYtV/VQ
- YWW0H0A+STOpOBx5NWxVhwsS8wXhIsTuJgOMPDbpz4fVIOx+w1G0fQsL6lElC1aKTWc62OS7L9N
- J5DeqSIJPFWt/n+/IigNIhXoBm1+16Q0gZJ/hv2UotsFK2iB2gl/Y8yveILvDuQ0abI1fd9stMT
- n4SA2LDZr4HA8bBcW+V+Hzb+itp4X7kKaOe9n837o1r3fJQPJk9E8kgiEPhACTsRDt3kegkzewU
- sntKwrELPrRqeAet9DhfUccCGTbZS5J6lbd5ye8vSgDT7t8/F2ZJxpoiXNCqLvsLvQOsuBchnyy
- J65PNBCQp0QP8VjbrTcbHtS3j/FyN9whNmHsEN1bzxYBhowXvol6Bt3Yh6tZnNr7U1zs6RvygCP
- cBLZv1Ed9Pk82cQBh75Z7lpgiaaPEVL9hIAjj60uf2fKK7bgO8iJuISogSK0umghscXXy9wvxKZ
- TVtdOBG+4cHCxZ1AtRYiWdY5tAXARbbCAPg3VuG2S/t3luebyK1+UeYyqFZcZHFP6xAf8SM0ZBQ
- fa8s7Z0osuCzWZDu6Sh8/KOoZA==
-X-Received: by 2002:a05:693c:87cc:20b0:358:3426:d601 with SMTP id
- 5a478bee46e88-3856c0d0961mr31903512eec.2.1796018380591; 
- Sun, 29 Nov 2026 21:59:40 -0800 (PST)
-Received: from omarchy ([98.47.114.6]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385c6830815sm87498891eec.20.2026.11.29.21.59.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 21:59:40 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: aditya.garg@linux.dev
-Cc: Lukas Wunner <lukas@wunner.de>, Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Jose Roberto de Souza <jose.souza@intel.com>,
- Ville Syrjala <ville.syrjala@linux.intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Andre Eikmeyer <dev@deq.rocks>, Yossef Osman <yossef.osman@proton.me>,
- Alexander Fischer <alexander.fischer@kait2en.org>
-Subject: Re: [PATCH RESEND] drm/i915/psr: enable PSR on Apple T2 eDP panels
-Date: Sun, 29 Nov 2026 21:59:24 -0800
-Message-ID: <20261130055924.17083-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112165956.61633-1-aditya.garg@linux.dev>
-References: <20261112165956.61633-1-aditya.garg@linux.dev>
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED94810E4E3
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 13:44:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1795959850; bh=9B7znLtIimRQjsZ0g7mAWwKxsuYXX//fPGsQMFeDJzI=;
+ h=From:To:Cc:Subject:Date;
+ b=gaDezoIIahulGHGxh6brXhDJtBbbtlvwimYKPVQ6+70DYGSbbeZzxjhJHtmACdFIk
+ V0wir2NtYFUFuOxHuU9xNDEsLoRbpf7TLoc/cD7epJ02vA/PMyNzwcueRGsoJJAIcQ
+ U+eWdtdeEMnj788vVDTM0IbZbmv20SXGh0+XYTzg=
+Received: from ws006419.mbzu.ae ([5.195.0.150])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id B06B6EF3; Sun, 29 Nov 2026 21:44:06 +0800
+X-QQ-mid: xmsmtpt1795959846tyf8puhdy
+Message-ID: <tencent_A7D12B6489AE96132560FAEF56E5517D5106@qq.com>
+X-QQ-XMAILINFO: MXNG7cDTzUMEcU0tppddvMVjCEMKpE3nPFm4Qd95as0n6/a8pAACQgG9soojsI
+ IIebmCeOvMg/rvAmNZB7IX4XYDJ9gtuY5bpBGSFp4Z1D7hrXKwCPGNZO/e8IjiU4htiQL3wu4Goj
+ vZRzJji9BaACmKrQbPt3aPX2WDl6WlZbZuaAMIPcyT2BOijLLAjI1RzxpVBwa/mwayZALTEwnEyf
+ CWJv9USmIt10aUoB/IRrz5Vt42Enahb/PYrB9v+YplRxvO5naJvz/QpS5gD2xbWAfMygVTt4ouVJ
+ ZQBXvZCpqHWmUWooiHZjXXi5arM01DbDCaG9rmTzR39/GO5AgnbmAPScInDEU+6l8zrqfx9yO3gc
+ dFIJFZ/IgMDD+tl9IIX6UBvoOvLrbiQrCx95bzoK9oiDwRsBNJHhFcfJRBtwYLAAmKQgO1Wa/Ta5
+ 6tnDiEfRmoqpDbJyjjIa0OFaXVzOl6HY5lDW+Y3IMktzipSy63CbAqsW06yFifKKbLMC1nPwZ0tD
+ +m/ZaoSFKqmWa3seBTVQy7lzEb7RTs5DZxt0zR5kc9zQWxmKW/S56zDkCoo+G92ErvDYEeFKt2Zl
+ dzoeQldoR1w+J10Ffwq0u/OzesIrBCFhQOXoJ4eU5LHTViE5IXnBKTEkT/IUwVanLRO6zcU1jVjG
+ txhJ2CMn0lDIrgXSf2SgHBnjymgsWVzAntZD6wxTzag4+hlJgvxit9E/Xaoin0+wSrH/0uezHQq7
+ /iaTm6fty5x5beRikriaa4VZmVGXG/t2EDnpbsYUBkwYbNhuk9nO8sta9JYm8GikS1IpXscZrpi7
+ t6NvJhWroROf1/CQONoZAGDfbK0vmNQHLmfTcVciKlff1jOXaPIqnsi5RcqGVRhgAJ5OQNp9qbGG
+ ko65YtEf2el+SKmBf6V0yflcfd0gsgkPOW1bDW0Um8pym8dXpce4d4vTs0R2Ll0mAS6qpGNmEvqL
+ rvJ17onjSaemw6H9B+eSSLLvJZO+D8wOzpUkWowEKO4dB43SyM0ehJQHzOdqpbErf8xaOJKY4T7T
+ MDMM1ExrUNQPjouhy5QFNXuc/U/vnBsRlNtYXiUKhEN3rSysis/hHscc4wQ2PgYnnZ4OAlNOmtQL
+ yko/FaxSOyKXND+S+VGrNBbXT9Cg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Jiawen Liu <1298662399@qq.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Jonathan Hunter <jonathanh@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/tegra: nvjpg: fix runtime PM setup in probe
+Date: Sun, 29 Nov 2026 17:44:06 +0400
+X-OQ-MSGID: <20261129134406.1541165-1-1298662399@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -94,29 +65,50 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested on a MacBookAir9,1 with 7.2.15 plus the t2linux patches. v4
-doesn't apply to 7.2.15, so I tested v3, which differs from v4 only
-in using drm_dp_dpcd_writeb() instead of drm_dp_dpcd_write_byte().
+devm_pm_runtime_enable() can fail after rolling runtime PM back to its
+disabled state. nvjpg_probe() ignored that failure and could register a
+Host1x client that was unable to resume for a channel submission.
 
-The panel enters PSR1, with no visible problems while typing,
-scrolling or playing video. Idle on battery, screen on at fixed
-brightness, toggling PSR via i915_edp_psr_debug in one boot (60 s
-each):
+Use the non-fallible pm_runtime_enable() after the client is registered,
+and disable runtime PM explicitly in nvjpg_remove() after Host1x and
+Falcon teardown.
 
-  PSR off: package 1.37 W, PC6 32%, battery draw 5.38 W
-  PSR on:  package 1.10 W, PC6 46%, battery draw 5.17 W
+Fixes: 2e1fe44e06e3 ("drm/tegra: Add NVJPG driver")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+---
+ drivers/gpu/drm/tegra/nvjpg.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-On Ville's question about matching on the GPU subsystem IDs instead
-of the T2 bridge: here the iGPU is 8086:8a5c, subsystem 106b:020d.
+diff --git a/drivers/gpu/drm/tegra/nvjpg.c b/drivers/gpu/drm/tegra/nvjpg.c
+index e302a8d1f6e7f..0b6a8467f5183 100644
+--- a/drivers/gpu/drm/tegra/nvjpg.c
++++ b/drivers/gpu/drm/tegra/nvjpg.c
+@@ -292,7 +292,7 @@ static int nvjpg_probe(struct platform_device *pdev)
+ 
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_set_autosuspend_delay(dev, 500);
+-	devm_pm_runtime_enable(dev);
++	pm_runtime_enable(dev);
+ 
+ 	return 0;
+ 
+@@ -308,6 +308,8 @@ static void nvjpg_remove(struct platform_device *pdev)
+ 
+ 	host1x_client_unregister(&nvjpg->client.base);
+ 	falcon_exit(&nvjpg->falcon);
++	pm_runtime_dont_use_autosuspend(&pdev->dev);
++	pm_runtime_disable(&pdev->dev);
+ }
+ 
+ static const struct dev_pm_ops nvjpg_pm_ops = {
+-- 
+2.34.1
 
-Tested-by: Raymond Berger <ray.berger@archive.org>
-
-I used Claude Opus 5.5 to help run these tests and go through the
-logs.
