@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41E160A261F
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4FE606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipiRyfRa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ga6QIZUF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C483B10EACA;
-	Sun, 29 Nov 2026 12:32:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C8D710E1B5
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:32:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6F9A710E85C;
+	Sun, 29 Nov 2026 12:33:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 08C0510EB2D
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:33:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A34B8605E0;
- Sun, 29 Nov 2026 12:32:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5ED61443C5;
+ Sun, 29 Nov 2026 12:32:59 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795955563;
- b=WNyFGgupgzBk4W9a3aCj7WIOZVHJrnCGzxjg2UaHbhmcPo6d4/kZT3IzOGbD3T943wS8
- Iwk72PtpLoqtA7ApIsa3uLv1yNUpW7HlEyZ1Yglc+IB7YkZaKL0aMvgS0SuyhD0yrqiaT
- gRgH7soE4G8my8EkKPUUpfPSBNa648PHp8gXR3I6lzZMSSsNcZLoddW12fEbmhi0fVaH3
- Uoh0QhY1PRK+EMgN1hh7eCRJqnDmudsG0J4JygwbpWvlBiujioOegJrcKFlEsY8cEhJ0f
- kGk9JIDoHx8mvU2noazs2nNh8EroqRm9U44uU1+lq5I+mwM2SL0qCeuZagQvGqGYp0w==
+ t=1795955579;
+ b=Ej1wKvKPmq1e7lgQu194EtCny+y5H2cO4d70EOBOcU8DFB4Vw/orIXPnd4Env1TjFfC6
+ U4EOEqIUTDNSH+3xsLpeXpVQ3luEAntNaj0qhHeFuPj+g/xkBz/LiEPVzzlkGm19ibtcW
+ aLvsYc5GAAOHRKzoTvnceXTvyq6w8PFhretMTwBARrnboReWZHO/4zZbhNkFU8acPnRCT
+ uAGHzMf67t/2XYvsAbxo+VVye/UNd+cBQ111fm+SJhwB38W7PenSeH8m+2m9WxNRcy/Ao
+ czkZtJ3T1Rd5p8C5yDKQAV+HQo/Xq8t4jMqAceJ/aiItYBq0fTcTuLvH64pg/CTZfKA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795955563;
+ c=relaxed/relaxed; t=1795955579;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
  X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To;
- bh=rxPcNrgUaP2svkslKi8nDiUQQse9baF6Bpl+j1hnWts=;
- b=RzW6vdnp6CBhk/3Jf7LHAl3vGOUsBR/2n1d6fA2BtWJyfhXVUKw0J8N6W/vvQrHz82Ty
- ykuebfzjWp9ozfNDA/zZa4lRzVaE3Xj+JZ7eDYNg/ipOUhIr29Z3jJUHpyUq9WTRZv3jp
- IkmORYolj/e37+R956W4LW7q4JimSjCFO+NQxX/w9hylI6eHtochfRcxJvpXXNcC9yXL1
- 0CG7Bn+WzPnh/FzkIFCOtDVquCoP2pPAakVnLi1FvAOiNpPzdS4iOsQLJUWswPIndwCgO
- fS7EUhDUA1vbuAVY1vNsbAfDlf18BTx3xCow0sJOncs+TaCHsyO0dHnXy1N52QbfsjA==
+ bh=DnCiD7XxvSZ73lFeeF55jJTAiG+pFoAeP8wKTw24q7A=;
+ b=pAdm5bxoApEKjIiLPCQXry66HxHdTsY6XVZpP1hcJ1eOEwR7LztmbomDrjxJB5RkAU00
+ dOmM4x/JC8KOTgxEXP1j1GTZgCl7L9EBrgP95UpjW+DEhVnuBMTbsgK+0UNEoILqFMfqP
+ 8eyN21V42lJyzF51gB/wYZRWSazByu5hCHta25/Xknc+ZGYOxrKTadJLCScPkOIyj2VK/
+ 15dajIN+OVfhUtTkBwWQ0q5X1l9Gp8hhFTsu+fhS7l1uAYVUQKGBdXIJZ/SFAOmSM0Wb1
+ lb4UKUtRCqnsQkOlazVG2xvasT3u7xCUqVbSR/vsEYA8ef7W8YD8KH9BVzBQLZgDmeA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 62F881F0089A;
- Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 784E81F02812;
+ Sun, 29 Nov 2026 12:32:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795955563;
- bh=rxPcNrgUaP2svkslKi8nDiUQQse9baF6Bpl+j1hnWts=;
+ s=k20260515; t=1795955579;
+ bh=DnCiD7XxvSZ73lFeeF55jJTAiG+pFoAeP8wKTw24q7A=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ipiRyfRaZLqx+hMX4jxjn/j4bwBR47CHXkNbsDZ0Z2kl+z5Q3T22aJ7MPrvAuAgRP
- nQa1rESmHZEfvwwphgm8BO3glGH9Pii/TzhnFhRMsDG/pMXVDzy+9alj6I8nJvRklC
- 9vAkmaduY7NCtbWSguznWc8SPW5KNYzmbjyzL+iUiwOS1ebbO9kxKiJrMw2Lj0S31q
- NnLaB/CoUIfv0gQx0awkq5H+HCP0MiJNw+sEfr0f+ei19MLQDzyfRvfb1X2AihAgXb
- xqy8Uzbynd94EUFGtbLm+LGipdLvCzsUjKdmx9QLymE2+VMySkteFF8NaG+Ltscl0i
- m4mpFzpHuxuXg==
+ b=Ga6QIZUF3KDStYjx07uUkXevhb3UCvps/AOXRUb+GdZYl0FA6WPieBbAoSsNSGgSz
+ 9G3Gqqasfx8uWG6KyyA3hNG83qtf+3TJPcBGhvUmnhdR1+lCFYaeqriinXyrCw16A0
+ dAPotoo+bJ4Mko0HWZ4zSie1fCx3rDedSnCF9QdFuHFBkb04byD3ZV+sxBGwmagUiE
+ C0/AbE2ePa0WE6oQ1L+WpjBG35q0kLmW3q76Ar34oE0Z6vqzEU1ogIHVyegJSZZqUQ
+ zrtpmcHMpT0VG0RofQo41PpUqXOssn31L16OdI1r+0vs3oqkQCXlS4BWfIvzkvAawy
+ I5tntQUFiR9ug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id DEA8E4E491;
- Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 7E8644E4BD;
+ Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:16 +0800
-Subject: [PATCH v4 04/16] dt-bindings: soc: spacemit: allow eDP/DP PHY PLL
- pixel clocks on K3 APMU
+Date: Sun, 29 Nov 2026 20:32:27 +0800
+Subject: [PATCH v4 15/16] riscv: dts: spacemit: k3-com260-ifx: enable the
+ DisplayPort output
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-4-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-15-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -91,11 +91,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=2019;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=2419;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=XYc2cyfV9FPAfCOeym1AExKf0pEA0s7urmM332I4YOo=;
- b=41tjsYQlfZq4uCFme5yFlRsXriRAYmPMrCb6OPX+PlyukDEQ/DpuGWmjpm3x1cp1Vh5xLE07z
- brR+6ob6I2tCxkXikXpEC46JUB57eR359M5V9GbQIrWaI7S8RR7nwSL
+ bh=BBkO4TEyuJcfxvWDNIav2SzaY3XHZcz4bl4Hxrkl8qU=;
+ b=jUgyCmpd+xiitE8aVJB30JsPPrOcFJFD4JVray8foSBfK9tIZZmIgVIQXuBFl/FbQQoF/kKVI
+ 4THCRk0xr38CcL3zjrPE1NjDQ3o5V/CzqwMGiC71+azqfrEyLTjFGyY
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -122,73 +122,100 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cody Kang <codykang@vsit.ai>
 
-The APMU's eDP pixel-clock muxes select the DP PHY PLLs as parents, so the
-K3 syscon takes two clock inputs the other variants do not have.
+CoM260-IFX carries a single DisplayPort output. Enable the second DPU
+and the DisplayPort controller it feeds.
 
-Gate them behind the K3 compatible instead of widening the shared clock
-list, so a non-K3 syscon cannot silently accept clocks it has no mux for.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- no change
+- sort the DisplayPort overrides into the file; name the pin group
+  child after its group
 v3:
-- add Reviewed-by: Rob Herring (Arm)
+- describe the HPD pad at the 1.8 V it runs at
+- commit message: reworded
 v2:
-- drop the redundant minItems: 4; four is already the minimum
-  (Rob Herring)
+- describe the DP receptacle (dp-connector) and link it to dp1 port@1
+  (Rob Herring, on patch 03)
 ---
- .../bindings/soc/spacemit/spacemit,k1-syscon.yaml   | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts | 27 ++++++++++++++++++++++++++
+ arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi   | 11 +++++++++++
+ 2 files changed, 38 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/spacemit/spacemit,k1-syscon.yaml b/Documentation/devicetree/bindings/soc/spacemit/spacemit,k1-syscon.yaml
-index d3a7c93c3c54f..a6ef456fe14be 100644
---- a/Documentation/devicetree/bindings/soc/spacemit/spacemit,k1-syscon.yaml
-+++ b/Documentation/devicetree/bindings/soc/spacemit/spacemit,k1-syscon.yaml
-@@ -31,14 +31,18 @@ properties:
-     maxItems: 1
+diff --git a/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts b/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts
+index fadcf28389be9..3ece0d6aa2f34 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts
++++ b/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts
+@@ -6,6 +6,7 @@
+ #include <dt-bindings/phy/phy.h>
  
-   clocks:
--    maxItems: 4
-+    minItems: 4
-+    maxItems: 6
+ #include "k3-com260.dtsi"
++#include "k3-display.dtsi"
  
-   clock-names:
-+    minItems: 4
-     items:
-       - const: osc
-       - const: vctcxo_1m
-       - const: vctcxo_3m
-       - const: vctcxo_24m
-+      - const: edp0_pll_pxclk
-+      - const: edp1_pll_pxclk
+ / {
+ 	model = "SpacemiT K3 CoM260 IFX";
+@@ -20,6 +21,18 @@ chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
  
-   "#clock-cells":
-     const: 1
-@@ -95,6 +99,21 @@ allOf:
-         - clocks
-         - clock-names
-         - "#clock-cells"
-+  # Only the K3 APMU exposes the two eDP/DP PHY PLL pixel clocks as extra
-+  # inputs (parents of its eDP pixel-clock muxes); every other variant has
-+  # the four base oscillator inputs only.
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              const: spacemit,k3-syscon-apmu
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 4
-+        clock-names:
-+          maxItems: 4
++	connector {
++		compatible = "dp-connector";
++		label = "DP1";
++		type = "full-size";
++
++		port {
++			dp1_connector_in: endpoint {
++				remote-endpoint = <&dp1_out>;
++			};
++		};
++	};
++
+ 	reg_hub_5v: regulator-usb3-hub-5v {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "USB30_HUB";
+@@ -60,6 +73,20 @@ &combophy {
+ 	status = "okay";
+ };
  
- additionalProperties: false
++&dp1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&dp1_3_cfg>;
++	status = "okay";
++};
++
++&dp1_out {
++	remote-endpoint = <&dp1_connector_in>;
++};
++
++&dpu1_crtc0 {
++	status = "okay";
++};
++
+ &i2c1 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c1_1_cfg>;
+diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+index 7a3b357dd9537..8b37beb63e4de 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+@@ -22,6 +22,17 @@ dp1-1-pins {
+ 		};
+ 	};
  
++	/omit-if-no-ref/
++	dp1_3_cfg: dp1-3-cfg {
++		dp1-3-pins {
++			pinmux = <K3_PADCONF(72, 4)>;	/* dp1 hpd */
++
++			bias-disable;
++			drive-strength = <25>;
++			power-source = <1800>;
++		};
++	};
++
+ 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
+ 		gmac0-rgmii-0-pins {
+ 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
 
 -- 
 2.43.0
