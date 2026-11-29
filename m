@@ -2,80 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDAA606A325
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33140606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDYjgH5V
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=036sUEwX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A3BF610F1AF;
-	Mon, 30 Nov 2026 15:16:39 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B26710E1D6
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:05:08 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4acb44dcd7bso8277536f8f.0
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 16:05:08 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F24D10F19C;
+	Mon, 30 Nov 2026 15:16:44 +0000 (UTC)
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
+ [209.85.221.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B0F510E4B4
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:25:20 +0000 (UTC)
+Received: by mail-wr1-f45.google.com with SMTP id
+ ffacd0b85a97d-49465892f7bso6793396f8f.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 16:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795910706; x=1796515506; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
- b=ZDYjgH5VacVQMVGcsMAyyqmHojrtgiAAkcE7YKo6e3RgxC0HEZu0ppmwaImCAEcxc9
- 9Zr4hnAPcZMvb0vwyietXyryslD2iO5HNl47N7BxqwaBh1WEe28+176YiHMDqxWAa9G3
- vX2Rf7ovm2LHd2jIWGo+LHEPb2vj/rgH4eZIkHXHFn7EC8aybuuMzTKS0muGzWRfReU7
- Rb17bNCg3VklbEryCHnmNMVPHxEXBFYS02vwMGH51f3i6l1o55pI99+05igdhnVKJf+W
- zP8hCpc0wBngWNR6lCrQ3y3edruD4eb3qYR2tIVqm+vrKBGkGFJ2U6g1iTd5vsSSuChE
- 422Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795910706; x=1796515506;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1795911919; x=1796516719; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
- b=TnmkT4RIZW/z2vc3zVvmSGxxaeDUc5I/SqFqE7kJXSZPVxVPBTJwIRNcQf0iTZDrY0
- sdac7ms4KtUVGoSif9s5gIZkfbDooiUmziEt5BPnAVNJYHDO6JplGDUow/3lqjdB9UdN
- V2gbA6Ic++aw7GJKd9r54QQn2LFHfdPfKCF/x8iDTB54zCYx0nItrBtC9P8y7tG10QGT
- qfweK4IuVbHBxbl3wimWun9FLiIeqJUCh/M/pU3a5Mfivr6LmJY2+R7vwdNFGsJoClx7
- wdkz4rHvRYLkrM4GS2KX8+eY8+Mk6Eib/QvthoLYR1F5DlCqwGMrwYUq0PBrNMjooN3R
- uMzw==
+ bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
+ b=036sUEwXZzf+AWfe9jDK9SGMf9oGpC1cnW25HhgCaSkCI/uX/GNA50na30yCrerTfr
+ yQDM/yeBKZnV5Qi4CKaJqFaZ0Q3KV2ZMjEfsm/623JGBxhjnOVYLA4IGqJnMjxypZLo9
+ TYlIJyVol1v55kwIOgv8M0zX8B67uUB8iMxV/GSIpEBMzZhaRS+u0BnxewpjjPqCf+/w
+ QGVZNRge6WvsOf8HmGBIejchXjq3ZjXpXhginaFSLDWyPbego/7KuClQzwGczvZJ3OEh
+ sknTSvZ97HbcKC7SfXQw/yyClON9QH69CCN6WPDqSCkCvIIMzRPXHiY0ybU4uyGDxhY9
+ eLLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795911919; x=1796516719;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
+ b=sHgVCBXPNbWRPEkKLa41rt3XzC3/ACbxYjfxgfsEy7tMrPKtgnyPEEAgbP3dJ8xLkR
+ 6+JJKrdXuL89EomgS76aW+UgRkFADf0l9bG0WiyghqPG9SfFgUfPGsYLjNp0joJEa64e
+ mR6wX+TFj6vYIuRpcjXf/P9+DIX7c1dmXoym/YdkIaqS+0PVG3MrBkyxHsVdlgUx7eC7
+ h3pQSPXtUg4wkJ7vWtaS2B43pUwLbnc3/DA/8VPbvsS2lqua/A4NOp6XFKoXKVVwR9oa
+ 9PntTNiz5PJZi7d5gLKGySuL9MJHeDhJ5DuGc89e45dnL4L9qJni5SUTBltc59U55ID/
+ vhfA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGv4AraU4w63E0NQl4+vzahsQta9mMItP6jMtPeebMJdTdq1jePEPqlwqpFVWFjxwAn+alSSjyagNs=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/X0iVs+AL1UBg54suD5jp5XS2352hVigBOcGXc0aszqrujIwWN
- a9GnYBG9j6PHTydJpHFfo+z+rn5R4QcCAu6JjNBUjeSlSDaQPnMP3iya
-X-Gm-Gg: AZFdTZdSzA3KPBkdX2yyM7ZGbe/bTAd4tXzFBrdEqDPJP//gC8NgSiaTxfTYFsG37Ob
- ngB8Ozpk09Vx+vInAHTZ41gXxgn6rGnDCEagbrqMtQYQbhJo5C+H42e3l0mLKSzXRBkSPWNOCZX
- FwanAcTpFEwuKUys81Hj/bs5hAvoZRiijlkv/Aijkzxxa96r5xrITQovAiA1BrJj0j5FfOryUlb
- AW8d/IKvyAm84RcsYQ2dfEv54md38XEieCkznoz/MFNGCeCdP5IbIw80XlIM2c7nvzyhZem6jWK
- NOBcGmQcAYDxl26jrRmRKCC/cfN4TsvrFAapG40fZMUG0SNc/vKB4JS3biJmD+uXiZTHSXPg3Q+
- TflOe8u8DEDjxb2HGiF39nz8nzOuTYdjbK489NsLtboxY7EB8/UrQ7kxwOpKka0PJJIkn8772up
- p6iPL1o2TAZHora8q8tcnxD8Bajn4MAugP9NB5UYycKqn6BaETDASgEKUgl4LG1f/fPg+4wZ5Ox
- /rGbvhnzyCI3Kr9sqw6seLllawap0Y+twigsXW83cvB2BemZ8itS1++agf8o7R10ugbhvNASVpv
- q02okXR34IKpIsHvW6UjGAfXaPDTh1WiXykSYOYsxioTcVgT7JlKuocbrKi7vTw2JKgDokhQI1Y
+ AL+hErELJxcNjbgWAr7p6LHVQi1jrGPJ2PHQd5YcqwMyfTs89DY05TNX2ViDlLFFdZxmDTX8Kg7aCAdIY68=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+voE2yVya2a4HJeioatgKoegCxnJNDvdd2zWwvU9YNL6dZh9rG
+ tJMp3gMho78UiVERTgz0+SVMSzdSu6Jm67IzSdICBgoaE7onDF9i9RQGOE1rM07tyyymaw==
+X-Gm-Gg: AZFdTZcJROwIkgaQv4Uu2jkk8ZGQvDNAAM2O982u1uSiJFz+jAGJMnXWC91F75vStZc
+ hBJzAwd3Tbp0jn4fBbOoUTZOb9vvx+PKO6JkV31IxfdLGcpaZfkyPyk0ql90F3NjeGCulXzFeQ7
+ heiIYMMaAsMWnDtEGDRc00KsbiDyqxpJI0sTCuw4Zx7QfXhIRs6y5z3pkkzy4uc7ZrylHtly9qH
+ ZwsO52Q2n8cy9RTyxMJaAP25SA98G4gLiUpl7B5Xfb+U7nQiXBE4eo9ZyU22p+BPj6XVF3wmKxf
+ 0w88vmL4rQDVCTNDDOAfLz3gDpC6SLjHshdXzDgS2W+PaHfGuSF3MIJjw0X9BfMLVUsn32Xucia
+ Dv8OADOr/Hiu0mUgGjIctH6EKzEkLEMo6c69hXsGD8cT3JG53rdlm/F4U4Y4TW8Ce5mJjMEs0ZH
+ 4ha/CUa5+R/s1mBW2kbqPzcU3kKvNJL34HyNNKDNN8PvMQKBVJwnq7qTF91iBWDTqNlHTPZC0HV
+ Fbw2BX9rZTVmL2aUpd2sV9FCgxBsxOdk7Eabg8GNxaYlfH3mTCfXzFwFnr18cY8ry4EMFEuHBkM
+ 6vB1403NLGae8hlqyNwgjuYdORdXXyYDZOeOdZzFwEojONF9cD2uZX7Pwbot4ORcjPvDkDJ4/bo
  =
-X-Received: by 2002:a05:600c:8184:b0:4a3:5a7b:6002 with SMTP id
- 5b1f17b1804b1-4bb8881e969mr557106955e9.28.1795910706591; 
- Sat, 28 Nov 2026 16:05:06 -0800 (PST)
+X-Received: by 2002:a05:6000:2b85:b0:498:be72:6371 with SMTP id
+ ffacd0b85a97d-4abb27268f2mr36540119f8f.21.1795911918726; 
+ Sat, 28 Nov 2026 16:25:18 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
  [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbb39dd4e7sm160689085e9.0.2026.11.28.16.05.03
+ ffacd0b85a97d-4b70c05b9desm31325618f8f.54.2026.11.28.16.25.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 16:05:05 -0800 (PST)
+ Sat, 28 Nov 2026 16:25:17 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Michael Srba <Michael.Srba@seznam.cz>, dri-devel@lists.freedesktop.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when
- BLOCK_DMA_WITHIN_FRAME is set
-Date: Sun, 29 Nov 2026 03:05:02 +0300
-Message-ID: <20261129000502.983904-1-vlwwwwww@gmail.com>
+Subject: [PATCH 1/3] drm/panel: s6e88a0-ams452ef01: set prepare_prev_first
+Date: Sun, 29 Nov 2026 03:25:10 +0300
+Message-ID: <20261129002512.993570-2-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129002512.993570-1-vlwwwwww@gmail.com>
+References: <20261129002512.993570-1-vlwwwwww@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -100,50 +101,29 @@ X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since DSI 6G v1.2, dsi_ctrl_config() sets
-DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME so the hardware itself defers
-SW-triggered command DMA until the blanking period.
+The panel sends DCS initialization commands in prepare(), which
+requires the DSI host to be powered on and in LP-11 state beforehand.
 
-Software still runs dsi_wait4video_eng_busy() before every command in
-video mode, which waits for VIDEO_DONE and then sleeps 2-4 ms to skip
-BLLP. On panels with short vertical blanking (e.g. 24 lines / ~0.41 ms
-at 60 Hz on Samsung AMS452EF01), that sleep always misses the blanking
-window and pushes the command to the next frame, costing ~2 frames per
-DCS transfer (~275 ms for a 7-command backlight update).
-
-Return early from dsi_wait4video_eng_busy() on DSI 6G >= v1.2 where
-BLOCK_DMA_WITHIN_FRAME is enabled, matching the existing comment in
-msm_dsi_host_xfer_prepare(). Tested on MSM8916 (Samsung Galaxy A3,
-SM-A300F), reducing a 7-command backlight update from ~275 ms to ~36 ms.
+Set ctx->panel.prepare_prev_first = true, matching the other Samsung
+MIPI-DSI panel drivers (including the sibling s6e88a0-ams427ap24).
 
 Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi_host.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index d92659d80..1f13e64a9 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi_host *msm_host)
- 	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
- 		return;
+diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
+index 2178e03e4..a4063a5af 100644
+--- a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
++++ b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
+@@ -195,6 +195,7 @@ static int s6e88a0_ams452ef01_probe(struct mipi_dsi_device *dsi)
+ 	dsi->lanes = 2;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST;
++	ctx->panel.prepare_prev_first = true;
  
-+	/*
-+	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
-+	 * hardware holds the DMA until the blanking period itself. Sleeping
-+	 * past VIDEO_DONE misses short blankings and costs a whole frame per
-+	 * command.
-+	 */
-+	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
-+				     MSM_DSI_6G_VER_MINOR_V1_2))
-+		return;
-+
- 	data = dsi_read(msm_host, REG_DSI_STATUS0);
- 
- 	/* if video mode engine is not busy, its because
-
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+ 	ret = devm_drm_panel_add(dev, &ctx->panel);
+ 	if (ret)
 -- 
 2.43.0
 
