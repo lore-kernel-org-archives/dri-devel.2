@@ -2,38 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4B2606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AE1606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=WUVgvQJt
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=yvJEnHkg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 438DE10F172;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55B4110F177;
 	Mon, 30 Nov 2026 15:13:13 +0000 (UTC)
-X-Greylist: delayed 347 seconds by postgrey-1.36 at gabe;
- Sun, 29 Nov 2026 22:33:55 UTC
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F2A2010E88D
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 22:33:55 +0000 (UTC)
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
- t=1795991286;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=ZBT0FUzh5wImX+Lx3CSb8pqRX6b22XJInxTx+3jlMX4=;
- b=WUVgvQJt23z3dvSiPNKa5vcFOICSeoA9XozRPI/MfHad7djV3tzLoBnW8nVPkKPap0ix3c
- IUTOSwWBu5l3IqINWFsPZogiwPvEI4JVWLZjKpPbyQwRCdO1ZpmTmIvuEhKAnqBb0DrLQe
- 5DVKlyksPoqndso1fqAmW4omQRA+8S4=
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Shixiong Ou <oushixiong@kylinos.cn>,
- Stian Halseth <stian@itx.no>, stable@vger.kernel.org
-Subject: [PATCH] fbdev: atyfb: Fix the pcim_request_region() check
-Date: Sun, 29 Nov 2026 23:27:47 +0100
-Message-ID: <20261129222747.499487-1-stian@itx.no>
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com
+ [162.62.58.211])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75B6210E23A
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 14:23:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1795962235; bh=zoEV54r8Ku0fYGcMCemC7/5pMRyLYpk5R8ISxU1xZIY=;
+ h=From:Date:Subject:To:Cc;
+ b=yvJEnHkgM3qOvZ8LZoH8nKEC2I9W7MJUV8ZOpbR4ZAUwSE/oK0b10utCLlw2wN+re
+ TUvjI6ViCt4DXwZX2QULqtpVqcfrngjcVegCof5UDgcC2Z0Xcxf/goi155nS+T/fK1
+ BC7keFphh20Ts1cGdbmClKjhTBOFDFWLx/Ru4b6s=
+Received: from [127.0.1.1] ([5.195.0.150])
+ by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+ id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
+X-QQ-mid: xmsmtpt1795962171t9iwvjuud
+Message-ID: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLFn5JMTgyEp3EbTn6T4Q+b4ag9n/7JCEUUEfOaZGcntnIC1NJ8G
+ xSZkllAWPIAHFRTrYIX47H3cncUNPUqZAaicM0D6xqV/0HOz9PE1Tsr7456y2dyjsB1EiLBqU6h5
+ xzhSjhiDRJPw/oWg/RPLDtBVIgRp922u3bRI/Ev4ymBwrBAt5JkL9gWi+ZIDbeqaEQ0hfkbnqsc+
+ dg7a8kYz3I0ZgeFgKAVlLvx4PDGK50lzvzZ59VW87xKtm0A5YfMAfJ4OwDCoIWLFtVZfb6mbMf0+
+ JlqGXdnYJ9kP7bid7OlUfLdcXtjw/nKOkIUbbM+QZ4Zl/8itEXR/kYXeF6jzmeTVMiRyJL3M8lwo
+ QXBhvJmMn3WW1yq7XSi1AzCWf+LEhpAtjSiDujo+1mCcpVT183U8t4Kd2HJjI/8Rw83yr0vvhLAi
+ /3xmzaEKQV+cyGijZ08pfoBjQU7YPHs0rhJ4O1XNvFCyOUKWanNuqJaTBSRC7i+52FuPRKHgAZBU
+ 1jhpCXD4OloYawn+g4BLTknVGc5zhqvm7Ce0fb5FGXiitx3yteoPoCFUAarGFIg9woRF7R+Kf6Cr
+ +pcEvOy72IPqJ5JLlsb6mI2dRLeMdxel3tyIAD03PJMReilr94BLN94EoUH1gI2A8OSfLirUuX5K
+ 9O5cBnnqe68eeYZn8sZR3ct6cURlQI8IO02WmukxkLRQYGgNMj72lNW+ajUU5q1xVLQEXDbVQCzD
+ Xsh6z5yfbf5bkeLyuKnOZ/vHkVl2P4GP7R/agOOHT9jOkzJo/51VFSeCYBd3KvQOenacuR5m4NOn
+ avRNBnesUH3/pMr4OfGC//fDzOlpwYvZo8BDzob1SjsTCj9CokuNmaSDsheztXsgmK06AGzwAo2S
+ aapzlY3e0p5XodXwyPo6ZGZ1WBcnNG15/C6HdT8NGyS3PmuPIg4TiKnVlnLHj/Hi+KQ4MF1BF92e
+ EAQ3LIkz2pShauwIFY9K4Z33vuGSSf9syeG38tgSbH1mxDKPuw7d5puv2toofZX9MYrNIPkoXfT7
+ bMzTh4ln/9ZPfXM3iHDqleNlrHWo35Ls6aZXOnP+oui/5jW+CzrmlFzN6DS+zFXPo3pomYmg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Jiawen Liu <1298662399@qq.com>
+Date: Sun, 29 Nov 2026 16:58:00 +0400
+Subject: [PATCH 1/2] drm/sun4i: frontend: handle runtime resume failures
+To: Chen-Yu Tsai <wens@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-OQ-MSGID: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
 X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -46,54 +68,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pcim_request_region() returns 0 on success and a negative error code
-on failure. atyfb_pci_probe() tests it with "!". That was right for
-request_mem_region(), which it replaced and which returned a pointer.
-Now every probe that gets its region fails:
+sun4i_frontend_runtime_resume() ignores failures from all three clock
+enables. It can then touch the frontend registers and report a successful
+resume without establishing the clocks required by the hardware. A reset
+failure also returns without releasing clocks enabled during that resume.
 
-  atyfb 0000:01:02.0: probe with driver atyfb failed with error -16
+Check each clock enable in order, unwind only the clocks already enabled,
+and use the same unwind path for reset failure.
 
-On a Sun Ultra 5 (onboard Mach64) there is no framebuffer console.
-The screen stops at the early boot messages.
-
-Test the return value for non-zero.
-
-Tested on a Sun Ultra 5 with 7.3.6: atyfb binds the onboard Mach64
-and fbcon takes over the console.
-
-Fixes: 27c97be7f3c6 ("fbdev: atyfb: Convert to managed PCI and ioremap API")
-Closes: https://github.com/sparclinux/issues/issues/133
-Cc: stable@vger.kernel.org # 7.3
-Signed-off-by: Stian Halseth <stian@itx.no>
+Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
-aty128fb has the same inverted check twice, from e36aa3669e0f
-("fbdev: aty128fb: Convert to managed PCI and ioremap API"). I have no
-Rage 128 to test a fix on, so it is not part of this patch.
+ drivers/gpu/drm/sun4i/sun4i_frontend.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
- drivers/video/fbdev/aty/atyfb_base.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/aty/atyfb_base.c b/drivers/video/fbdev/aty/atyfb_base.c
-index b1f3364..d19949c 100644
---- a/drivers/video/fbdev/aty/atyfb_base.c
-+++ b/drivers/video/fbdev/aty/atyfb_base.c
-@@ -3549,7 +3549,7 @@ static int atyfb_pci_probe(struct pci_dev *pdev,
- 	/* Reserve space */
- 	res_start = rp->start;
- 	res_size = resource_size(rp);
--	if (!pcim_request_region(pdev, rp - pdev->resource, "atyfb"))
-+	if (pcim_request_region(pdev, rp - pdev->resource, "atyfb"))
- 		return -EBUSY;
+diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.c b/drivers/gpu/drm/sun4i/sun4i_frontend.c
+index 7dc0a09bb3c54..13cad3a498b36 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_frontend.c
++++ b/drivers/gpu/drm/sun4i/sun4i_frontend.c
+@@ -647,14 +647,22 @@ static int sun4i_frontend_runtime_resume(struct device *dev)
  
- 	/* Allocate framebuffer */
+ 	clk_set_rate(frontend->mod_clk, 300000000);
+ 
+-	clk_prepare_enable(frontend->bus_clk);
+-	clk_prepare_enable(frontend->mod_clk);
+-	clk_prepare_enable(frontend->ram_clk);
++	ret = clk_prepare_enable(frontend->bus_clk);
++	if (ret)
++		return ret;
++
++	ret = clk_prepare_enable(frontend->mod_clk);
++	if (ret)
++		goto err_bus;
++
++	ret = clk_prepare_enable(frontend->ram_clk);
++	if (ret)
++		goto err_mod;
+ 
+ 	ret = reset_control_reset(frontend->reset);
+ 	if (ret) {
+ 		dev_err(dev, "Couldn't reset our device\n");
+-		return ret;
++		goto err_ram;
+ 	}
+ 
+ 	regmap_update_bits(frontend->regs, SUN4I_FRONTEND_EN_REG,
+@@ -664,6 +672,14 @@ static int sun4i_frontend_runtime_resume(struct device *dev)
+ 	sun4i_frontend_scaler_init(frontend);
+ 
+ 	return 0;
++
++err_ram:
++	clk_disable_unprepare(frontend->ram_clk);
++err_mod:
++	clk_disable_unprepare(frontend->mod_clk);
++err_bus:
++	clk_disable_unprepare(frontend->bus_clk);
++	return ret;
+ }
+ 
+ static int sun4i_frontend_runtime_suspend(struct device *dev)
 -- 
-2.43.0
+2.34.1
 
