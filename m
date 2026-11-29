@@ -2,105 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0516F606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 06:27:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S9wwU1HE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D2D606A323
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 07:00:25 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4752B10E1A3;
-	Sun, 29 Nov 2026 06:27:47 +0000 (UTC)
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com
- [209.85.128.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4BCBE10E1A3
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 06:27:41 +0000 (UTC)
-Received: by mail-yw1-f177.google.com with SMTP id
- 00721157ae682-8b0d126f631so80464617b3.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 22:27:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795933660; cv=none;
- d=google.com; s=arc-20260327;
- b=RGy3Ia7Actr6pl1b7JOQGI/DUZuUDXigetgR27JLA6og9nW4/d1q2dtJuUf5yxBMta
- OylHRZm7c5+JDdg1nzS47UagahPNPy9xETV50TQhlLybFcYqNd5/G5QWB7X0i//hP9qK
- C38XAx+l9k5N/d4DqCS/KBaweZ/KG1pcw7RaqX2M+/WF7hRbIPUggs1X8IVRGbTnBaUe
- i1D5C6KKmBuQHO3ZauAWb1OhrM34SHQOGbq8EAjq1VQY8HgPsiGtjgML8TydXnG9xxx4
- o/9yrNMAX+fQ0Tt+OVHsnuwUV+Isu8yXMD03F7CO+7is2yAOGNaDAcTaG0VzV3W7qqx0
- RTPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
- fh=R0CO/y11Zy6837rvYbT+HGujK5nKPPR5C2X6eaM3qhw=;
- b=mRyfoFlRVMSLNP6CPclmWHBJ3FMEJc1Nvu89o/B9lww/UgXZgthrA7bZNDSMpgBAcN
- t+4oIzHhLiUfP7gVO9FBybHmiy0ccgeTYTcKQAPbMfbBve3SZp5ae3dJlMAIJHpagA15
- /PVvR1/5jtxuA7ViViZ01V2s22BpQSqOUygId0AyfyV1eXqBkMjw7iNFG8IM+M+KuoFa
- vGVVZ//FKeIJ+aW7ESXKmBOptcrGrlVoKQBjijJLE+LqsAs33/CIZmQthjb/W3D+CStK
- W6XwPvC/pJRHYH04cpJem88GsRG8GaY8fouw96lT8kWKHAt4ghoPuyOOUjRIFKYUqRQr
- 6Giw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795933660; x=1796538460; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
- b=S9wwU1HEmgWBdV9i7QqmSCvwNO8aPxgoH1pcv4LVs/9Q7CLqa78BpC+T8C4ScbAuhE
- P3Rqxr9bcseaKRM2H6RL1ggypc3J98GYxDzBHlu6SvszE29KAUkHnPCRzyAIkTFIs4Lw
- aMq4cfzyH9n654/dJe6O8fFCHlH+t2ntfqNjAFnpVe5jOsdglxjXIyozs0D+zpaviWdk
- ooosBfL1kEkX8lDHmy4QrR46aos4n42xj41l5cLnJU07zkVKLPj4nmqVTDB0td4mKHJl
- SBChoMjfDRDWSPJemfR4+AgBM9bk5FEV1gENEca6th3KLgFvnp5x5cO9BTYs2hk+p+6s
- 1qJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795933660; x=1796538460;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
- b=PM3DGXyGUUvAz84n5utGMCANMSdZWB0OFE8noAA/gJqZFr+qA07qzeNhPxlkscmp0Y
- eI845+w/Y97u2yqMFfjTjJSDrrylr/npUrr3PG9IllSrrYRxlMjjS6u1aRWlJEH5pWAf
- NNPG+fz0Qmz1vMbGqOoIUAjeIc6/DwNPk2romm7pYrQ2FKY3lst50IrzJg/vyOb/084I
- 3iOPkVBRrg/Al6+15TQBaY5hJBRQHQy6OEqQcnIVRqfrHr0No+0z+9RqjIymCHJWYe4z
- CaMRJDD7f7K35u7L5Y0v+z6oAYHiFjetTAeiPPru7a5EjdLmFPngGus/TeyeMwPsZCrE
- c+fw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHkpcjXCjIo6OcrcTd4zTkbhKgtUf+afl0F341GTFoqsYaQ4M/gHLzF8bAqrBLW03qHxSTo2f3cK4w=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+fSnuYFye/bMCnwT+QkkC3POnbDkMnlT7xIoXWRImAh7A5hO4P
- QtPZOz3G6fwUQ6EIUxXGLAl8nsLypmOCkZTfMYjvYRrQSFTrUGnz6Gdd70bogBdoxhk4W341Uo+
- DYeu++75sAkUkXfpF0o8m1ysoByemd7E=
-X-Gm-Gg: AZFdTZewMR6ygxXLRModAhloPF7xNXg9GFd/LYW2raqmZuAU8KHBizy3/cSjgq6R91T
- siKVX2gOy2O7RHdhSUYtKfbaRTtRUKuTu9YwiMAyZh1tYiu/sVaW0dkphpXuNl+3Qx47G05lgj2
- lNAIAZSfgrS23sJRBDCRKpV/JuAeXBbvV1T+qsB6Dv0r/OHj1XkqCUdQ87KPs5jV0cbyam2OwX3
- zQfvzVMRq0F3YygeFlPQ4aXDnvApCnIP2dkOhx4iFrQACGqYPuJ0CR0upF0e/kD5IyWWtAWDLNM
- ZpgJhkvVdY4l59yTg6mVvIMfbULqGzMjPGyUhPiEp+8Jufp4LWVNJzwaaBZwJT4oztSFn4zuj7/
- TtR4qhzc3BrnQxmY54T1pGdZTphCxsg4WThyvQ0g=
-X-Received: by 2002:a05:690c:4a05:b0:8b4:f721:fd62 with SMTP id
- 00721157ae682-8b5204e1c88mr115387017b3.48.1795933660072; Sat, 28 Nov 2026
- 22:27:40 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
-In-Reply-To: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 29 Nov 2026 15:27:28 +0900
-X-Gm-Features: Aa3M54qeOX5tuclyubOk4Uakof7n-2ChFNHqE7JpAi5PWMMuEi9B0U-s06-96NY
-Message-ID: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-To: Baihui Liang <liangbaihui@linux.spacemit.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Yixun Lan <dlan@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, imagination@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
+	by gabe.freedesktop.org (Postfix) with ESMTP id C78FE10E0DE;
+	Sun, 29 Nov 2026 07:00:24 +0000 (UTC)
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6822710E0DE
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 07:00:22 +0000 (UTC)
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
+ by APP-03 (Coremail) with SMTP id rQCowADX5ZZzzQtrCDkJAg--.28148S2;
+ Sun, 29 Nov 2026 15:00:05 +0800 (CST)
+Message-ID: <d6ce12d1fe788a227f034232c4c69c9d396669ae.camel@iscas.ac.cn>
+Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
+ hcomponent lbcc
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
+ <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
+ Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 15:00:03 +0800
+In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
+References: <20261101143031.880389-1-romain.tisserand@gmail.com>
+ <20261127095556.1794628-1-romain.tisserand@gmail.com>
+ <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
+ <20261128162913.2534854-1-romain.tisserand@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CM-TRANSID: rQCowADX5ZZzzQtrCDkJAg--.28148S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurb_X3
+ W5Z3Wqy348WanrJFs7tF4rZrWfWFWUWF1xZw1rGr18u3s3KFs8XFy8Ja4xZryfArWfCFWS
+ 9rs0qrs2k3sFqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+ 9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
+ 6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+ 8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+ cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4
+ A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+ 0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+ 1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
+ MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+ 4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+ 67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+ x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+ z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
+ UI43ZEXa7IUYsSdPUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,58 +70,50 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Baihui,
+=E5=9C=A8 2026-11-28=E5=85=AD=E7=9A=84 17:29 +0100=EF=BC=8CRomain TISSERAND=
+=E5=86=99=E9=81=93=EF=BC=9A
+> Hi Icenowy,
+>=20
+> > I have to copy the ugly extra lane bandwidth logic from the rockchip
+> > glue to make my panel work.
+>=20
+> Then the callback should help you too: with it, the TH1520 glue can
+> return its own lbcc from its lane rate instead of the core guessing it
+> from the pixel clock. If you try it on the Lichee Console 4A, a
+> Tested-by or a comment on whether the hook fits your glue would be very
+> welcome.
+>=20
+> On the GPD XD panel burst mode is not an option: the ILI9881C on it
+> gives a black screen in burst mode, it has to run non-burst with sync
+> pulses, which is where the lbcc mismatch shows up.
 
-On Fri, Nov 27, 2026 at 12:41=E2=80=AFPM Baihui Liang
-<liangbaihui@linux.spacemit.com> wrote:
->
-> pvr_power_device_idle() rejects runtime suspend while the firmware
-> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
-> idle notification after rejection, so no further pm_runtime_put()
-> arrives on an idle GPU and the device stays powered indefinitely.
->
-> Move the idle check into pvr_power_device_suspend() and return -EBUSY
-> after pm_runtime_mark_last_busy() so the PM core reschedules the
-> autosuspend timer and retries until the firmware is idle.
->
-> Factor the power-off sequence into a helper and call it from the
-> removal path with runtime PM disabled, bypassing the idle check.
-> Power off before destroying the job and free-list ID arrays, since
-> the IRQ handler can still process firmware commands during shutdown
-> and look up free-list IDs.
->
+It's strange...
 
-This looks like the right fix to me. However, testing it on J722S
-exposed a separate, pre-existing issue:
-- The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
-  until it has processed a command.
-- Without this patch the GPU just stays active after probe; with it,
-  runtime suspend is retried indefinitely.
+Let me check ILI9881C datasheet for any possible configuration flags.
 
-I've sent a fix for that separately [1]. I think that one should be
-applied before this patch. With both, it works fine on J722S.
+>=20
+> > BTW is it worth to get a GPD XD for $50-?
+>=20
+> For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
+> DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
 
-Two minor things:
-- The Fixes tag seems to be missing (as sashiko suggested)
-- The reproduction steps from v1 (repeated vulkaninfo on K3) are no
-  longer in the commit message. It would be good to add them back, so
-  it's clear when the issue occurs.
+Ah ESP8089...
 
-With these addressed:
+~A little trauma~
 
-Tested-by: Gyeyoung Baek <gye976@gmail.com> # J722S
-Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
-
-[1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-1-=
-f56572cc8f4c@gmail.com/
-
---=20
 Thanks,
-Gyeyoung
+Icenowy
+
+> touch, accelerometer, LEDs and suspend work on a mainline-based kernel
+> (6.18 + a few patches); headphones and HDMI are still open. Boot is
+> from SD with the vendor RK loader.
+>=20
+> Thanks,
+> Romain
+
