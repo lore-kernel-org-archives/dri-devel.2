@@ -2,57 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A59EB606A325
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 21:35:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0qukK2u
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5112606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 22:22:23 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0523710E184;
-	Sun, 29 Nov 2026 21:34:55 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5805F10E231
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 21:34:49 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3915E61105;
- Sun, 29 Nov 2026 21:34:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718F81F00899;
- Sun, 29 Nov 2026 21:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795988087;
- bh=tQJO836/CRAQexTKqfWw2ybEFeH1DjYH1Fjc0F74iNY=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=e0qukK2uc2ZZE/EBnpkgGOu6kdBxwVIXEUozQ4cEFhMX8Zovq2JPrD/3dCUoujxEY
- BnIcHZ8C8+TemsPxjDP0+kMfw8IcDAz8DfNFsnLRjebadZ62Jd3MqNhxfq4aD4C4VB
- W47UUzNAUw8RWXyIXfumEYhfwnhd76kAnC/yx8FXULjT7UH49AbyF7IyZv89ru0qwd
- MyR24X7Q7NBLRmNfk2lKzVUSsDiO/Mbx6IA2USSUrtBtl6a5i94mgiF8m/+0/PJowr
- Tyv+jAyvE4+NeoHcw2Lv/3XOrun1vbEgb1g+PdDdOQugTgi3NsAFbnj1fo5cIVoK9H
- hI3erETgbpR3w==
-Date: Sun, 29 Nov 2026 16:34:30 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>,
- Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Russell King <linux@armlinux.org.uk>,
- Paul Walmsley <paul@pwsan.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Sandy Huang <hjc@rock-chips.com>,
- Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Ulf Hansson <ulfh@kernel.org>,
- linux-clk@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-omap@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 0/6] clk: Improve consumer field in debugfs clk_summary
-Message-ID: <awyaZluUxJKkStsG@x1g10>
-References: <cover.1795094688.git.geert+renesas@glider.be>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CEB3210E5CE;
+	Sun, 29 Nov 2026 22:22:22 +0000 (UTC)
+X-Greylist: delayed 542 seconds by postgrey-1.36 at gabe;
+ Sun, 29 Nov 2026 22:22:21 UTC
+Received: from relay04.th.seeweb.it (relay04.th.seeweb.it [5.144.164.165])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4585A10E12A;
+ Sun, 29 Nov 2026 22:22:21 +0000 (UTC)
+Received: from ehlo.thunderbird.net (94-211-6-86.cable.dynamic.v4.ziggo.nl
+ [94.211.6.86])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by m-r1.th.seeweb.it (Postfix) with ESMTPSA id 6D6781F89B;
+ Sun, 29 Nov 2026 23:13:17 +0100 (CET)
+Date: Sun, 29 Nov 2026 23:13:18 +0100
+From: Marijn Suijten <marijn.suijten@somainline.org>
+To: alex.andries.aa@gmail.com, =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?=
+ <devnull+alex.andries.aa.gmail.com@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org,
+ =?UTF-8?Q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
+References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
+Message-ID: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1795094688.git.geert+renesas@glider.be>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,49 +52,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Geert,
+On 19 November 2026 01:47:58 CET, "Alexandru Andrie=C8=99 via B4 Relay" <de=
+vnull+alex=2Eandries=2Eaa=2Egmail=2Ecom@kernel=2Eorg> wrote:
+>From: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>
+>dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
+>catalog->dsc_count >=3D 2, even when the panel only uses a single DSC
+>slice (dsc->slice_count =3D=3D 1)=2E
+>
+>A single slice cannot be split across two DSC encoders: merge mode
+>halves the per-encoder input width below slice_width and, on DPU 7=2E0+,
+>computes num_active_slice_per_enc =3D dsc->slice_count / 2 =3D 0 in
+>dpu_hw_dsc_config_1_2(), dividing by zero in
+>_dsc_calc_output_buf_max_addr()=2E
+>
+>Require dsc->slice_count >=3D 2 before selecting 2 DSC encoders on a
+>single interface so single-slice panels use 1 DSC encoder=2E
+>
+>Fixes: b6090ffb30f3 ("drm/msm/dpu: Fall back to a single DSC encoder (1:1=
+:1) on small SoCs")
 
-On Thu, Nov 19, 2026 at 02:40:33PM +0100, Geert Uytterhoeven wrote:
-> 	Hi all,
-> 
-> When a driver uses of_clk_get_from_provider() to obtain clocks, the
-> latter show up as "deviceless" in the consumer column of the clk_summary
-> file in debugfs.
-> 
-> This patch series aims to improve that, by introducing a new variant
-> dev_clk_get_from_provider() that also takes a consumer device.
-> When callers provide it, the consumer's name will be shown in the
-> clk_summary output.
-> 
-> Sample clk_summary change snippet on R-Car H1 Marzen:
->     - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
->     + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata dev_clk_get_from_provider
-> 
-> Overview:
->   - The first patch removes the unused "dev" member from struct clk and
->     the "dev" parameter from clk_hw_create_clk(): it felt wrong to add
->     yet another user of clk_hw_create_clk() passing a useless device
->     pointer,
->   - The second patch introduces the new dev_clk_get_from_provider()
->     function,
->   - Patches 3-6 convert users to the new helper:
->       - The Renesas clock patch was tested on R-Car H1 and H3, and
-> 	should work fine on other Renesas SoCs,
->       - The Rockchip HDMI patch was only compile-tested, but is probably
-> 	fine, too,
->       - The OMAP2+ patch definitely needs testing,
->       - The Renesas pmdomain patch depends on work in progress.
-> 
-> This series has been tested on R-Car H1, H3, and X5H.
+Your AI hallucinated the wrong fixes tag=2E
 
-Jerome and I reviewed the core changes on patches 1 and 2. Feel free
-to add those to the Renesas clk tree if you'd like.
+Before that commit, everything was assumed to be 2 and my patch makes a sp=
+ecific attempt to not change any of the original fauly behaviour except whe=
+n there is truly no more than 1 DSC encoder in the topology (not even when =
+it's already reserved in RM, that's the next step)=2E
 
-Brian
+>Cc: stable@vger=2Ekernel=2Eorg
+>Signed-off-by: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>---
+>Testing:
+>- Tested on a Xiaomi MIX 4 (SM8350, DPU 7=2E0) with a 1080x2400@120Hz
+>  single-DSI single-slice DSC panel; dual-DSI topologies were not
+>  hardware-tested=2E
+>
+>AI disclosure:
+>- Debugged and drafted with assistance from Gemini 4 Carbon
+>  (Antigravity), and reviewed and tested on hardware by the submitter=2E
+>---
+> drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec | 5 +++--
+> 1 file changed, 3 insertions(+), 2 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec b/drivers/gpu/=
+drm/msm/disp/dpu1/dpu_encoder=2Ec
+>index 0a6be69a3e83=2E=2Effccee6b41f1 100644
+>--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
+>+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
+>@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder=
+ *drm_enc,
+> 		/*
+> 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
+> 		 * when Display Stream Compression (DSC) is enabled,
+>-		 * and when enough DSC blocks are available=2E
+>+		 * and when enough DSC blocks and slices are available=2E
+> 		 * This is power-optimal and can drive up to (including) 4k
+> 		 * screens=2E
+> 		 */
+> 		WARN(topology->num_intf > 2,
+> 		     "DSC topology cannot support more than 2 interfaces\n");
+>-		if (topology->num_intf >=3D 2 || dpu_kms->catalog->dsc_count >=3D 2)
+>+		if (topology->num_intf >=3D 2 ||
+>+		    (dpu_kms->catalog->dsc_count >=3D 2 && dsc->slice_count >=3D 2))
+> 			topology->num_dsc =3D 2;
+> 		else
+> 			topology->num_dsc =3D 1;
+>
+>---
+>base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+>change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
+>
+>Best regards,
+>-- =20
+>Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>
+>
+
