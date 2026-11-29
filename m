@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1AD606A6A0
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B435606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m32sdAuf
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwVuI/9/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8CB710E819;
-	Sun, 29 Nov 2026 12:07:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D75410E84A;
+	Sun, 29 Nov 2026 12:30:39 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BD0F10E819
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:06:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36BAA10E84A
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:30:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8515360D86;
- Sun, 29 Nov 2026 12:06:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFC71F00896;
- Sun, 29 Nov 2026 12:06:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795954014;
- bh=ewknYe6uVJqL1QJxu2K6KtEPOld0XqFRBwYlfU6dPsw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=m32sdAufgw16DWpLySj3oVJaPcBy1pddz+KiUIuB8Fkqgz59SWAsx8U5mWhpYOULz
- OK98B0gmoQZ80Ajx8yzIF9N6hypHQrS5Iy4sQ/mQcTqEI8XyB+2Mz8pLCdiaOBwm3b
- iVdghsY5q0loeHnIJQcidt1+r2AuXYZ5zOFmjlCi3zHJhkiLVYDUFS89eAm58fHuW8
- KiYSKNHKJIuZu8caJzRnL4uuOn8oroVd3ICV2yXQN4t9O/WqtGD4wQv57lmeLkBMCn
- RnJQR41mgMMChiSc7YgNY3dyC7HTtl8ntq4Bt0fnkIfPSL7FCIaj5oA51FH4qhBv/O
- QSOtPleahOfcA==
-Message-ID: <sashiko-outbox-239568@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 14/14] arm64: dts: ti: k3-j722s: Add second
- submailbox to the C7x cores
-To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261129-thames-v4-14-003b1e3365bf@tomeuvizoso.net>
-References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-14-003b1e3365bf@tomeuvizoso.net>
+ by tor.source.kernel.org (Postfix) with ESMTP id 4B11C60D86;
+ Sun, 29 Nov 2026 12:30:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50A91F000C1;
+ Sun, 29 Nov 2026 12:30:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+ s=korg; t=1795955431;
+ bh=w8+gKnt+CT2m4/Jba636KiYI/Ptd0Tx1iKM8h/7bogU=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=mwVuI/9/UfuyJx5CfpeOuaBC8cgGEQfHJFHs4cfox/yNsAOdKa2zMP+MrNUAjvLmb
+ LbjbMnF1ojN1oBr/m5vJ1ahC/vUqvmXaDNGgwO47DTNiHnne+Em1BfpA4WigtXmGz2
+ iAQXy7YdXNCalSzL2y8NWI8f3afrOH+8yffZM+nE=
+Date: Sun, 29 Nov 2026 13:30:28 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com,
+ dennylin0707@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+Message-ID: <2026112955-revivable-unwelcome-6b95@gregkh>
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+ <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:06:53 +0000
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,78 +51,32 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] accel/thames: broken dru_kernel_channel_first check in
-  thames_core_read_caps()
---
+On Sun, Nov 29, 2026 at 12:09:38PM +0530, Himanshu Bakshi wrote:
+> On Wed, Nov 11, 2026 at 10:09 PM himanshu bakshi
+> <himanshu.bakshi478@gmail.com> wrote:
+> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> > Reviewed-by: Dan Carpenter <error27@gmail.com>
+> > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+> 
+> Hi Andy and Greg,
+> 
+> Just a gentle ping on this patch, It received Reviewed-by tags from
+> Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+> wanted to check if anything else is needed from my side before it can
+> applied.
 
-commit 7eb0354ce4ccbc601749105abe32aaddd5f51384
-Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Odd, for some reason this isn't in my queue anymore, thanks for
+checking.  Can you rebase it and resend based on the staging-next
+branch?
 
-accel/thames: Create a context per client on device open
+thanks,
 
-This commit allocates a per-client context and LPAE page table on device
-open, mapping the L2 SRAM, DRU kernel channels, user stack, and save area
-for each DSP core.
-
-> diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/th=
-ames_core.c
-> index 8053eeeb39022..d1140a374bd62 100644
-> --- a/drivers/accel/thames/thames_core.c
-> +++ b/drivers/accel/thames/thames_core.c
-[ ... ]
-> @@ -140,8 +141,16 @@ static int thames_core_read_caps(struct thames_core =
-*core, struct thames_handsha
->  		return -EINVAL;
->  	}
-> =20
-> -	if (tdev->has_caps && memcmp(caps, &tdev->caps, sizeof(*caps))) {
-> -		dev_err(core->dev, "Capabilities or window sizes differ from the first=
- core's\n");
-> +	/*
-> +	 * A Context maps every core's DRU channels when the Context is
-> +	 * created, from channel 0 on a core that has not attached yet, so a
-> +	 * core attaching later must report the first channel its Contexts map.
-> +	 */
-> +	if (tdev->has_caps &&
-> +	    (memcmp(caps, &tdev->caps, sizeof(*caps)) ||
-> +	     dru_kernel_channel_first !=3D core->dru_kernel_channel_first)) {
-> +		dev_err(core->dev,
-> +			"Capabilities, window sizes or first DRU channel differ from those th=
-e device was set up with\n");
->  		return -EINVAL;
->  	}
-
-[Severity: High]
-Does comparing dru_kernel_channel_first against
-core->dru_kernel_channel_first reject every secondary core when the
-firmware reports a non-zero dru_kernel_channel_first?
-
-When the first core attaches, it sets tdev->has_caps to true and stores
-its own core->dru_kernel_channel_first.  When a second core attaches for
-the first time, tdev->has_caps is already true, but the second core's
-core->dru_kernel_channel_first has not been initialized yet and is still
-0, so any non-zero dru_kernel_channel_first fails with -EINVAL even when
-both cores report the same value and no contexts exist yet.
-
-In addition, thames_context_map_core_regions() uses
-core->dru_kernel_channel_first per core when mapping THAMES_WINDOW_DRU, so
-any context opened before the second core attaches maps DRU channel 0
-(the firmware's own channels) for that core.  Storing
-dru_kernel_channel_first in struct thames_caps would check and map a
-consistent device-wide value across all cores.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
-0-003b1e3365bf@tomeuvizoso.net?part=3D14
+greg k-h
