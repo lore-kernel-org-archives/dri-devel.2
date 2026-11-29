@@ -2,108 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BD606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 23:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C67606A325
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 23:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sholland.org header.i=@sholland.org header.a=rsa-sha256 header.s=fm1 header.b=MurAowXO;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tXUVXxaH
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9TLx914
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CB97A10E215;
-	Sun, 29 Nov 2026 23:26:42 +0000 (UTC)
-X-Greylist: delayed 382 seconds by postgrey-1.36 at gabe;
- Sun, 29 Nov 2026 23:26:31 UTC
-Received: from fhigh-a4-smtp.messagingengine.com
- (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE08B10E215
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:26:31 +0000 (UTC)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 62D40140025D
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 18:20:08 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:20:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sholland.org; h=
- cc:cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:message-id:mime-version:reply-to
- :subject:subject:to:to; s=fm1; t=1795994408; x=1796080808; bh=yT
- jUch3dhrv/SK2maCG2HwV3hy3545Lv0doj2EgRSbM=; b=MurAowXORqf0Rnqz7m
- 1cz65Lv6WODlfOopSAMOGyTsmxYJ+wh2FMwfzydjniEkysnulTcF53B7RwsKr3e9
- sA2nbKIBjFghGTZRYob71JwBc3q9mTM4UM4lqsYfVgOquUO4BtG5qepBtD+bwoGj
- ZltnIKpxBZp9xAR00QxVmqswYt6yLCe/oFF2zb7q7D2r1kNJenNf5h6xKQZwN9JL
- pEtDND9kbMYVz+zNUfCU6ZPS+ZheV7hjpC/g6Iw3CS2CdfVLQTP4lnoUA5bpKWk6
- xK76Jprk2zomqx7elJfNXQ4rc66oeefkpQiotawrwmJqfUKWSfmEdlSRAvLYwfOF
- Xq3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:message-id:mime-version:reply-to:subject
- :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm3; t=1795994408; x=1796080808; bh=yTjUch3dhrv/SK2maCG2HwV3hy35
- 45Lv0doj2EgRSbM=; b=tXUVXxaH4DjMPR1/sv61gPBuerhGOLczm+M8+QiT3EIR
- WBycbgjKVz1M92f5xdEwk9Ayca9PR+DixNh94bPz5t+T5Ts4SEDLRQ1bJpz63fIc
- jOOeDrN3alPlIO5bjRSqiROhcWluBBBXKqQZFZ9QO/1ZCy+6Q33im1MS8jgfDy5H
- DSEFGcEaCdxxFbJkCiNKgbucN2s5GmTD0lVBOqVCoDS0Gz9zL7sXtuxcUYQhWrFF
- u3IE1YdhdAPDuD825ZL3JcbU0eJEXhWn4ISot/iTojprYPjsFIvUJFUe1TZxgXY1
- X3ERxrZu8yilTTLqv5LfTpqysz75da8eFXSxOoWubA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=sholland.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795994408; d=sholland.org;
- mf=PHNhbXVlbEBzaG9sbGFuZC5vcmc+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm1:rsa-sha256:V96jf7DXBK0fk5mfJ9MGWpKKFowFtX3kLdsXQvLqK/XwWFv
- uIugKK8pYedaUACng70AWaSONy7gaOtHY94SkoGFIQMwd3SxTZNJJ36iGgH7khwt
- We6vuJmsokldWPUzSg95//+zgLbqKqTe2x40jnWCYWUcLuyeUszX1c6W97zqvaRu
- vlV8yXq8Cn+kuzd2ktv+DR3xxfH4wSNUSk8Azwa1z4NOoWHi6ZzxTNfnV4ZoSeuq
- X2dm558M8RpKYQuvB7fuyYKChukdCvcakLJ8xTnu8sRnjfjF6GzQBRGbedtz9MKj
- YUBqSC62uhPVB7TaO5SgWuxT89Tp+tFLDbQIerA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=10;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,message-id,mime-version,subject,to;
-Message-Instance: m=1;
- h=sha256:UgZ2xAyxrqIYFq/a2fPA/kfpr7FYOD5SEpX9E/+1EE0=:JInmVPqVyffYQ+SUfeOsCaKQK1YLOpPJWhW3WuIvELM=;
-X-ME-Sender: <xms:JbMMa8dB7ee_n2PX0gQrl9mxGYDMuCl2bPFyefDATZP7LQXXXgD6DA>
- <xme:JbMMa1IpdTNxPil-p7IvAV79acx_p5hjRh6dT9I4KyELFfTBgTpImEZKiXBYRtQeG
- m7ab-LBDCB3sKPPjyXKNahEWaq52ePlGa0yeaqllUlUzxxTKZOuPWg>
-X-ME-Received: <xmr:JbMMaymWiREKT11LsgbWRlg0b8HURArrJZFehcY1ZFc-uxi9QF-XbawoMg0uuqSlpYWxq_xOP4SlpW88fXdEHm1dR6hXV77qQ-VcIyZGzPswqFT->
-X-ME-Proxy-Cause: dmFkZTFmOKdjT/JxU3SGKX8RP9MKnFW5OtQA5rs47JAoIbmIWTJ/2MJwXaghWul7mTelCW
- 5pA7RPQuj7SbnzzMfq5poCisq0YeLdIj0Wy/sWOBuxMnJitvliiEV1sdjaWnp9gnpQLFLA
- qTd06ymsbdG2y1AdrxB/BQnoO7rtZsE4T/NuL8w4jgwRvFaq5/Zu8EKDY/cEapO1m6NDjr
- f8LQChxSgAWn/kkMCIVr5MrQF7WiOWis2DyXE4+o8F+yAZlRGYi2jhsbUUDJ8ygL2UZw8b
- ydE3iD5mDj41bkbzl+n8Jn7abBnwlSyWDYwFvryhC6oFWGjYHOR6l16UoSDYYfTcthudMu
- F52v9ldgkl9zBx7i3zox7HJJr3YJMA69yAM5wl+kY5XZ67ueT3lNqtPVCtfgS3Sw3/JUM2
- BF1tZjkJIddoad9f1xTwLkcbf5tllXsrxHVDLHMwwr8xyUFNVlaldkCkNU3jy7Dkwp+qiz
- nyUBGVCy3qFnBVBaTBsMbPuGnXhzZgJxuicZE6NOr2d/SIXeJUCQc5ic8vKfbhD0OF6Bmg
- ffw8vN0gfsdwoJTIDutkAsA0oSCbX7DKm8Xl7nzXkUzxTqsMsmtfn+6u+tQZtyo53wGQdH
- cJRC/r6uh+DIm8SYByDn1NoWXEAi9OsRfetPYxdxihS2IB058JwtjHr+ZbTg
-X-ME-Proxy: <xmx:JbMMa5H9_zR2IPG9xk3Vm1CP7YC8PLGyG_bZ_a2JaE3wWSzY4OPLdg>
- <xmx:JbMMazcx2iiTu7AS7CLStKb1GBvrdN-w69xFhSRatKgIgkDr_Z5FBw>
- <xmx:JbMMa-E1pPrfzQhOdPfDKl2n0ZHTbAYNpO5fNYt4HJmUIxn71b8Vqw>
- <xmx:JbMMa1FfCz3u1NXVE6YRvKG3KCMY4ZGzv52YLiLzAnNt6HwhZSdNfA>
- <xmx:KLMMa9TqEOhCvKmv1kBpp1Mb4JVq8eau_arretTpeKb4DZh3vjm-_nmh>
-Feedback-ID: i0ad843c9:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 18:20:04 -0500 (EST)
-From: Samuel Holland <samuel@sholland.org>
-To: stable@vger.kernel.org
-Cc: Andy Yan <andy.yan@rock-chips.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC30310E182;
+	Sun, 29 Nov 2026 23:29:36 +0000 (UTC)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
+ [74.125.82.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EED3510E182
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:29:29 +0000 (UTC)
+Received: by mail-dy1-f173.google.com with SMTP id
+ 5a478bee46e88-386b8f2f671so5671496eec.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 15:29:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1795994969; x=1796599769; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=uWMReJPIf8tIJDz/PE7xfup2xAEw3Era+N6kQ2Rpu6c=;
+ b=X9TLx914YnB05EAtZL6/8cRjd6ZUtxvGl4apYXfzNmR5KCjc77NmEqcB7hHe1HHK9h
+ ncdBk0pmOmeKFUVQzxtE/jch9y47hCSq26zhbdTGn+HPgUrvIMg4+U181kpW/uJgsl3c
+ RmS3UmMB/RBgzTrsXPri08DsOIfQ/RpDvU+RNV1JLwQVUVfQkFaBYsC+H8ujIRymYlN/
+ /DqL9oyfRP5Fl/JuKG4u7vw06PD1akYel/sZ0V5Pp4BLUQ8Y6gduebp0/lDwx0ubGRLe
+ Rd/pK1UHQyX+MIod63r1QS/Sxe/x7t2UiTViHKiNJ/8fp0/l3OzUyBQKlUvm9l+a/fOF
+ S3Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795994969; x=1796599769;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=uWMReJPIf8tIJDz/PE7xfup2xAEw3Era+N6kQ2Rpu6c=;
+ b=oj4KlV0/EMOAgGCk/WVn9kMmeTl0nCtav8ymyButWF39yjRHLXofE6TbcGSmP9rb2h
+ s7h/hD2noslGbf575yU4Ecf+YX+58007n6sqQIS//F9i8OHe0CQJA8SROb6yqrHIEmFD
+ zUyr0aQNcb95/NxWPGIniTvSctbloaZwCdWeo6AvSUwrbaXH6s+79eR57Y40NIF9MfQN
+ 2SavgT945AUDwH3Wq854LcRg9tg6gvEUkbqnzHq37xyKKdju1cWvoGxolgPZPiFIQeIL
+ ZnxE8Hu6OYedOJ+tuwyv2xu26i4DyVhg89qJP/MhgKBryyeta6WxZKcpCTGMIydSGzZP
+ Xw2g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFR3aCgWIY8+cy/BUt5Gz6WmXSnEShMec2Pa54BY0rAckZx1TnpMa5/y1yA5PT0kPncUFjLkT3zDkk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z++16lojGlHky3OnZ+5viWlrYh9FZ2DhRFYqoIMd3s+IfWxwWuh
+ nVC7gs8oD1qwZugj3WF0CN62nfdKjTLiQjWt8sqO2EY4j7EYJ3zVuM4d
+X-Gm-Gg: AZFdTZeYrCFjlJbSOsEnibzmLr/KVWsdgBjBlHb6dXEakDaPZIZYAQHTwGy+k+97Nzs
+ HnQfH1aEjpM1JIG4h2gCAfz0wiVB7HAnlORiskYXwKnMBbpnS5lEqwO2cyYl7cmHJ0mjeCx/7/1
+ eJWNTjS7UgfG6pG92Qkhe05YdYQjRpN5l70F/sr6CAqSqLp2msSIDOr24U65BWGozoyvrTvAr6v
+ iCxPoSOsJ392VP2rIXKEKCfo/eHh6krADuFNiDAbdJI8dtjiOwxkQw1ftqv4kYSouGZmstEcYLy
+ gvJCsnaw42gvmfEZ4RVoW72kMhbjbCh7I0jLKNUENVn3B9fJHOOo9azleByrYXhsfc9F7Qf/gKG
+ Cuf9Z9XyAiYZ2yBsGu2B5LEP+zwEYS6yyXNkKuYDUI20kqLp0tz1DPaGjxvi0oT7B1y0MRJj/Xc
+ DEIxMrZqp32H032Po+RoENxZOKrNh+H3L3O6hUc9Ph5xu3lYZTFIpbtWtn4DJUKAKaqkKeFvR/A
+ kbb+mqJoZ+U3U1Df9JQ/zxfbqj33EHZdITJqHoWnRgcQ8EC9VUS/VDhTjXJShpTGo4KJCX7LUgC
+ ihPmVPB+/ZruTuzEb+xqWHtAHNew5vLlK4zX1A==
+X-Received: by 2002:a05:7300:6da7:b0:36c:3b8a:8090 with SMTP id
+ 5a478bee46e88-3856c9a302amr18470097eec.2.1795994968937; 
+ Sun, 29 Nov 2026 15:29:28 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38567abb870sm78607937eec.25.2026.11.29.15.29.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 15:29:28 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, Sandy Huang <hjc@rock-chips.com>,
- Maxime Ripard <mripard@kernel.org>, Sasha Levin <sashal@kernel.org>,
- Samuel Holland <samuel@sholland.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant
- call to drm_connector_attach_encoder()"
-Date: Sun, 29 Nov 2026 17:19:39 -0600
-Message-ID: <20261129232003.1013697-1-samuel@sholland.org>
-X-Mailer: git-send-email 2.56.0
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/bridge: aux-hpd-bridge: replay last HPD status on
+ hpd_enable
+Date: Mon, 30 Nov 2026 08:29:30 +0900
+Message-ID: <20261129232930.353-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261107021216.952-1-26rote@gmail.com>
+References: <20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com>
+ <20261107021216.952-1-26rote@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -119,41 +98,37 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This reverts commit 1738286ab46261bcf93dd6e1c13f73a0bb2b6e58. It was
-backported without commit dcad6dd16e87 ("drm/display: bridge-connector:
-attach the encoder to the created connector"), which moves the function
-call to generic code. As a result, in v6.18.65, the connector is never
-attached and HDMI output on RK3588 is broken.
+On Sat, Nov 07, 2026 at 11:12:16AM +0900, Joonhoe Kim wrote:
+> On the two Sashiko points: I tested a variant that replays the status
+> from .hpd_enable directly instead of from a work item.
 
-Fixes: 1738286ab462 ("drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()")
-Signed-off-by: Samuel Holland <samuel@sholland.org>
----
+Please disregard that variant. On resume, msm re-enables HPD from its PM
+complete callback, so a direct replay runs the DP driver's HPD handling
+there, before tasks are thawed. After a DP unplug during s2idle that
+pmic_glink_altmode did not report (fix sent in [1]), the replayed
+"connected" status made the DP driver read the DPCD of the missing sink
+over AUX, which held up resume for 33 s on the Lenovo Y700 Gen 5. That
+is longer than its 30 s hardware watchdog, which reset the system in
+one run. Even with [1], the resume right after the unplug still replays
+"connected", because the altmode notification arrives only after tasks
+are thawed; that resume took 3.5 s.
 
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+With your work item the replay runs in a kworker, so it should not hold
+up resume, although I have not tested that. If the system suspends
+again while the work is still retrying AUX, cancel_work_sync() in
+.hpd_disable waits for it from the PM prepare callback. The lock from my
+earlier mail still applies there: holding it in the work function
+around reading the status and notifying closes the stale-status race.
+The work also still needs to be cancelled on unbind.
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-index 0953ff807310..f08cdd89b3ed 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-@@ -563,7 +563,7 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
- 
- 	platform_set_drvdata(pdev, hdmi);
- 
--	return 0;
-+	return drm_connector_attach_encoder(connector, encoder);
- }
- 
- static void dw_hdmi_qp_rockchip_unbind(struct device *dev,
--- 
-2.56.0
+[1] https://lore.kernel.org/all/20261129232915.468-1-26rote@gmail.com/
 
-base-commit: 4700e3adf3b24b39dd4929e9c6d62811ba3ccea8
+Thanks,
+Joonhoe Kim
