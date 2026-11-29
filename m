@@ -2,76 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E83A606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDAA606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GqME29zz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDYjgH5V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 79C2410F1AD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A3BF610F1AF;
 	Mon, 30 Nov 2026 15:16:39 +0000 (UTC)
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
- [74.125.82.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 410C910E23A
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 14:47:38 +0000 (UTC)
-Received: by mail-dy1-f182.google.com with SMTP id
- 5a478bee46e88-3863db981d4so13580777eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 06:47:38 -0800 (PST)
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
+ [209.85.221.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B26710E1D6
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:05:08 +0000 (UTC)
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso8277536f8f.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 16:05:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795963657; x=1796568457; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1795910706; x=1796515506; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5A4KB1mf8CKo9s2bH9Z+qmVIrQ6DAJPSeSFAgK7KHAU=;
- b=GqME29zzl9qAIKoRC8hOYdS9SwqhZtGKErzHcYXflrMVwY9I/M6rm4QRsIchL4Xi4F
- eM6HvIe7DjjpC2giT1zjD9CiC3PL18H0q/AmATmyavL5RVie/ZhL5s4BAOApevMSIvAu
- UIO4MP9US/CPAanJ+8fOJpulH72Hii9XT0tm4ZYfk3EfQigdoXsPiS+M1B/KINp0LJPf
- mZPZ59/nOAkphyyd6O/Z2xweZl99WKS4ZziVXydM9LCTNM1Wtz7TJV7SQGxLOingPZKw
- xKiugw5Z+Qn8NInU2m+oj3p90kjRZK6uWNKymUAb7tbjGwLvoBg+NsdOG+CKbm1hqlMs
- y9Jw==
+ bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+ b=ZDYjgH5VacVQMVGcsMAyyqmHojrtgiAAkcE7YKo6e3RgxC0HEZu0ppmwaImCAEcxc9
+ 9Zr4hnAPcZMvb0vwyietXyryslD2iO5HNl47N7BxqwaBh1WEe28+176YiHMDqxWAa9G3
+ vX2Rf7ovm2LHd2jIWGo+LHEPb2vj/rgH4eZIkHXHFn7EC8aybuuMzTKS0muGzWRfReU7
+ Rb17bNCg3VklbEryCHnmNMVPHxEXBFYS02vwMGH51f3i6l1o55pI99+05igdhnVKJf+W
+ zP8hCpc0wBngWNR6lCrQ3y3edruD4eb3qYR2tIVqm+vrKBGkGFJ2U6g1iTd5vsSSuChE
+ 422Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795963657; x=1796568457;
+ d=1e100.net; s=20260707; t=1795910706; x=1796515506;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5A4KB1mf8CKo9s2bH9Z+qmVIrQ6DAJPSeSFAgK7KHAU=;
- b=cIZxZEBRCzKS2+AmGQ+xX/KVP2Z2ShIcdBiRef2szjiOCJL+7xqBqXxTBzbaB+ANx2
- LSl1vObx9/qM5sVFHlcv/apJ0bBKupz6avmL5Z7eY0gk14CWAy3b5uxHYgqMJeSKu9Oa
- YZjD87SEBU6TyzysLLuzzoGh6AWWXdJKuLqbyiSfJCwjj3iZcpZtC+q/ScAMDID+313D
- qcH/9xh0Pz72ddKQvoi2gcmo8IF5xzshaX2+4qvQbDw13NX0fPEPO0EVCTDVG4Bb7yXB
- NnjWMEhLunMGyadvdNSOFRNupdwCTJPsTtuuRBud8gAxH3JRP+Gao9nBFWy8vVROXpWO
- zgIA==
+ bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+ b=TnmkT4RIZW/z2vc3zVvmSGxxaeDUc5I/SqFqE7kJXSZPVxVPBTJwIRNcQf0iTZDrY0
+ sdac7ms4KtUVGoSif9s5gIZkfbDooiUmziEt5BPnAVNJYHDO6JplGDUow/3lqjdB9UdN
+ V2gbA6Ic++aw7GJKd9r54QQn2LFHfdPfKCF/x8iDTB54zCYx0nItrBtC9P8y7tG10QGT
+ qfweK4IuVbHBxbl3wimWun9FLiIeqJUCh/M/pU3a5Mfivr6LmJY2+R7vwdNFGsJoClx7
+ wdkz4rHvRYLkrM4GS2KX8+eY8+Mk6Eib/QvthoLYR1F5DlCqwGMrwYUq0PBrNMjooN3R
+ uMzw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEn8HrqWyLkkWu3A+QtBYhcViTVuDYNdfITkxj0tjhFgaKTECJND00hAUY4ZybUqKCIYceZ+b0+EmY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+BV+RcDD0Wtni9y51ewGFI4pWuKu4R2Zi+YRV5ikqEkzy4HNsd
- 3ackqNAzV7S6bKAnf9XYVQSoPqU4xdQ6nffxKWXBv9A/g7f7mu4j9eUL
-X-Gm-Gg: AZFdTZeaeVjkm4+3t9zlA+uGjXdRFI+IBaBMt0UiqmXaDYRack8HmW7MLDTGEF/X9YO
- IRmih/CuA4+dYtrHZs+PJ401JfmwpJr4/g5/eyYimA3P86q1EfjH25d6CTprvY2yt9wRA29RwSm
- AtsISziAYsnhk/HdJw05NFF3MHy4Cs97WWU8u7iwF9g8E+mDQ2GMPnGF87mvj1i7WJSfZez+iKh
- urlJIWvZnmlRVGPn20Asm3XsKSL/k1exIH09m/BajpVoaRbKhffGdbHiNw51pHGCIcFjM4VNGqn
- QfMxx3vYuUBgSJSXc2YWrvn/tEq7V0I7aP59P6uJE6GRlgXr+0jTIcDzU8Xd4jmesS9UzLC78Cp
- HiCgOpyfIRbITKFcLtJD03ADr6/cHW4qYfP2y2ljBXla7nekh36oS4pr4cm9RjogNuA8EPqcxUf
- rQLd4XrSO60Sfcrk0OG3FEj+BhmBBEhT3zf3Dq8K4aywfIbydy20SVZlbVJla+pmK2LIX309zgL
- 3jQ+DXJF70BasKZz/uW4OxbgwAKDKKbE8pNjqMB/K2Wm2XlT15qxbrv91CDUbCOuJpYpZxhVjLV
- ST/606EtVzIaNXzGslKfAfSL/sdzxpvOPhnXQ9m00zWs+PmYBfGUBTWWg/xLqiCJPDIhy8k=
-X-Received: by 2002:a05:7301:2222:b0:384:2662:a7fe with SMTP id
- 5a478bee46e88-3856c9a1180mr27368530eec.1.1795963657360; 
- Sun, 29 Nov 2026 06:47:37 -0800 (PST)
-Received: from localhost.localdomain ([210.3.201.132])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-386b9bdafb5sm58430255eec.9.2026.11.29.06.47.35
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 29 Nov 2026 06:47:37 -0800 (PST)
-From: Ruoyu Wang <ruoyuw560@gmail.com>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Clark <robin.clark@oss.qualcomm.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Ruoyu Wang <ruoyuw560@gmail.com>, Ivy Lopez <skunkolee@gmail.com>
-Subject: [PATCH v2] drm/omap: check IRQ wait allocation
-Date: Sun, 29 Nov 2026 22:47:21 +0800
-Message-Id: <20261129144721.16396-1-ruoyuw560@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+ AL+hErGv4AraU4w63E0NQl4+vzahsQta9mMItP6jMtPeebMJdTdq1jePEPqlwqpFVWFjxwAn+alSSjyagNs=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/X0iVs+AL1UBg54suD5jp5XS2352hVigBOcGXc0aszqrujIwWN
+ a9GnYBG9j6PHTydJpHFfo+z+rn5R4QcCAu6JjNBUjeSlSDaQPnMP3iya
+X-Gm-Gg: AZFdTZdSzA3KPBkdX2yyM7ZGbe/bTAd4tXzFBrdEqDPJP//gC8NgSiaTxfTYFsG37Ob
+ ngB8Ozpk09Vx+vInAHTZ41gXxgn6rGnDCEagbrqMtQYQbhJo5C+H42e3l0mLKSzXRBkSPWNOCZX
+ FwanAcTpFEwuKUys81Hj/bs5hAvoZRiijlkv/Aijkzxxa96r5xrITQovAiA1BrJj0j5FfOryUlb
+ AW8d/IKvyAm84RcsYQ2dfEv54md38XEieCkznoz/MFNGCeCdP5IbIw80XlIM2c7nvzyhZem6jWK
+ NOBcGmQcAYDxl26jrRmRKCC/cfN4TsvrFAapG40fZMUG0SNc/vKB4JS3biJmD+uXiZTHSXPg3Q+
+ TflOe8u8DEDjxb2HGiF39nz8nzOuTYdjbK489NsLtboxY7EB8/UrQ7kxwOpKka0PJJIkn8772up
+ p6iPL1o2TAZHora8q8tcnxD8Bajn4MAugP9NB5UYycKqn6BaETDASgEKUgl4LG1f/fPg+4wZ5Ox
+ /rGbvhnzyCI3Kr9sqw6seLllawap0Y+twigsXW83cvB2BemZ8itS1++agf8o7R10ugbhvNASVpv
+ q02okXR34IKpIsHvW6UjGAfXaPDTh1WiXykSYOYsxioTcVgT7JlKuocbrKi7vTw2JKgDokhQI1Y
+ =
+X-Received: by 2002:a05:600c:8184:b0:4a3:5a7b:6002 with SMTP id
+ 5b1f17b1804b1-4bb8881e969mr557106955e9.28.1795910706591; 
+ Sat, 28 Nov 2026 16:05:06 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
+ [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbb39dd4e7sm160689085e9.0.2026.11.28.16.05.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 28 Nov 2026 16:05:05 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Vladimir Bely <vlwwwwww@gmail.com>
+Subject: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when
+ BLOCK_DMA_WITHIN_FRAME is set
+Date: Sun, 29 Nov 2026 03:05:02 +0300
+Message-ID: <20261129000502.983904-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -87,61 +91,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-omap_irq_wait_init() allocates an omap_irq_wait object and initializes
-its waitqueue and list node immediately. If the allocation fails, the
-waitqueue initialization dereferences NULL.
+Since DSI 6G v1.2, dsi_ctrl_config() sets
+DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME so the hardware itself defers
+SW-triggered command DMA until the blanking period.
 
-Return NULL when the wait object cannot be allocated and make
-omap_irq_wait() report -ENOMEM if it is asked to wait on a missing
-object. No wait entry has been installed in that case, so there is
-nothing to remove from the wait list.
+Software still runs dsi_wait4video_eng_busy() before every command in
+video mode, which waits for VIDEO_DONE and then sleeps 2-4 ms to skip
+BLLP. On panels with short vertical blanking (e.g. 24 lines / ~0.41 ms
+at 60 Hz on Samsung AMS452EF01), that sleep always misses the blanking
+window and pushes the command to the next frame, costing ~2 frames per
+DCS transfer (~275 ms for a 7-command backlight update).
 
-Fixes: f5f9454c2145 ("staging: drm/omap: use omapdss low level API")
-Signed-off-by: Ruoyu Wang <ruoyuw560@gmail.com>
-Reviewed-by: Ivy Lopez <skunkolee@gmail.com>
+Return early from dsi_wait4video_eng_busy() on DSI 6G >= v1.2 where
+BLOCK_DMA_WITHIN_FRAME is enabled, matching the existing comment in
+msm_dsi_host_xfer_prepare(). Tested on MSM8916 (Samsung Galaxy A3,
+SM-A300F), reducing a 7-command backlight update from ~275 ms to ~36 ms.
+
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
-Changes in v2:
-- Add Fixes tag, as suggested by Ivy Lopez.
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-v1: https://lore.kernel.org/r/20260606040620.13-1-ruoyuw560@gmail.com/
-
- drivers/gpu/drm/omapdrm/omap_irq.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/gpu/drm/omapdrm/omap_irq.c b/drivers/gpu/drm/omapdrm/omap_irq.c
-index d0f895c..e0fa961 100644
---- a/drivers/gpu/drm/omapdrm/omap_irq.c
-+++ b/drivers/gpu/drm/omapdrm/omap_irq.c
-@@ -46,6 +46,9 @@ struct omap_irq_wait * omap_irq_wait_init(struct drm_device *dev,
- 	struct omap_irq_wait *wait = kzalloc_obj(*wait);
- 	unsigned long flags;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d92659d80..1f13e64a9 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi_host *msm_host)
+ 	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
+ 		return;
  
-+	if (!wait)
-+		return NULL;
++	/*
++	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
++	 * hardware holds the DMA until the blanking period itself. Sleeping
++	 * past VIDEO_DONE misses short blankings and costs a whole frame per
++	 * command.
++	 */
++	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
++				     MSM_DSI_6G_VER_MINOR_V1_2))
++		return;
 +
- 	init_waitqueue_head(&wait->wq);
- 	wait->irqmask = irqmask;
- 	wait->count = count;
-@@ -65,6 +68,9 @@ int omap_irq_wait(struct drm_device *dev, struct omap_irq_wait *wait,
- 	unsigned long flags;
- 	int ret;
+ 	data = dsi_read(msm_host, REG_DSI_STATUS0);
  
-+	if (!wait)
-+		return -ENOMEM;
-+
- 	ret = wait_event_timeout(wait->wq, (wait->count <= 0), timeout);
- 
- 	spin_lock_irqsave(&priv->wait_lock, flags);
+ 	/* if video mode engine is not busy, its because
 
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
-2.39.5 (Apple Git-154)
+2.43.0
 
