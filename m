@@ -2,71 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF997606A687
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04EBA606A336
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLii5zJq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4Jn7bEp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 41F5210E7CC;
-	Sun, 29 Nov 2026 12:32:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4585E10E1B5
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6174210EA53;
+	Sun, 29 Nov 2026 12:32:47 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB0FE10E1B5
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:32:38 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0938F433C5;
- Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id EEA11612B7;
+ Sun, 29 Nov 2026 12:32:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795955552;
- b=QPBRnqllIgdix0sLm0xtcd8P+182ZFsO/j/b3cBz1cWSsKjQLvk7RYbY3295TAfjv3eT
- R8AWvLw9RfTb8bQh40reIhu9iPl05XfRsRKSMjZzf0+DB79RnPG0oiH+ANOj796zVXmgE
- dEPzZLtvV64ka/lRELs/Pnt40I+Uoh6YNftwCf5cbMCsoemq8T0tXOa5UZhxncpmXBQ85
- gpnMag7ZEMYidz4DQXHGFVK0NttF8aUR1yiVf5JXD1K8fhb2G8DcXXhI8C/xW6g6uP/6Q
- yEl2l8E5PRdgmPvDrLTjySNFhZ3c8EicXeWGJLyKql84BlzIa38JI7JMytfJ4e4ukeA==
+ t=1795955557;
+ b=wNv9+dLrncShk2FGg1TH8QDLdbgwEhjVeMIueP9ofNV4zvzp1RUglQ3Ohw0/u7uwrrnj
+ 0tDkgfhxpZr2U1tvSsuXZ6liElc+phbwh4ymM0iTq1ivFd9QW7dlMa3ywxkNSBXuC9ZDH
+ lkt3+KsfAvHgGT9a0b0++D9Kz+qi0eX8H6yZSg4GTqFlgQEdwbldhQPkAL947r1UKyqCY
+ v3Ct4lGIa7ZVwgwUvTn8msifBRaFhs7kOdvoHHh/7qUIXSOA0rpIYFq4iF1yDAJijiOvS
+ 4WitUk9eChT/lLQYvjULrc8sile/DVHfIfk5H7g2m31vVGyS3G227DC9d8qkPIKg0yw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795955552;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ c=relaxed/relaxed; t=1795955557;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To;
- bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
- b=TY9QQEUV0eEoKAY42c97rLx5Oepn96S6MBXuzRd4Y9YhWA8dGhBmB9fjfA4JepbIRIrd
- Q9LJAInf2bgPP8yiM98a8f1GiULdJ6rPtlTCcRdzQ4meiLX21pvPiaBgSi4L3uJTkdDNZ
- kNGo0y4V0aCYUAh+xX4vX9vnugjTF2BIwSedih0dFsPcD+ZOlgXayIO4rd+Di14mIaAfv
- MCFz5LnZQqMBa6zicpH/e/XX5rNuqcNaNKNwzbqfJTZbd0bwSc4nZ88P43bjukC5aFOIo
- uWdSLTMNn10NgDmaYiRwYmHrpyOG9HuWEOIF1aKbzZlhF6P/yztVydu2QoSCegeXbPA==
+ bh=KFHc35WWMxEa8DReKFgRCSanYfGT6C8Y2NQVNrErnvU=;
+ b=G+GenKrn/75omdhZ6aXQYSJmlFpeCjdCrAk9o1LnFzrR0SpGPZC2msZ7EmJ4g2mlGQha
+ wLGadD9goC9u1vcv9FO10qdQjleyRbAyJ2QwsjpHA5FqVTplGGzCQ3AILen90KV4piZH4
+ eTK4vwVNvEP2n1gkKI62mV1krkhuuLDKWqKJEactI17Ci2a10yQueQJRSUssXUCrdo2N4
+ ydV9HvLz73dqD0kHF9e+nyA7AqK5vmB++DFDJfEtfylLTutIJfRIv98xwNq4q1uK6MRNL
+ TzPui/xSzlB4fVlZAFgiSVxcxSHExpwz+d6HGc9FPI+x/N/AcSaJ2RSFKtkHkmkkvTQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id EBA5E1F00896;
+ by smtp.kernel.org (Postfix) with ESMTPS id EB9F51F000C1;
  Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795955552;
- bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=NLii5zJq9Hcfa+RWAA3pVR52sfpO0ELn6Rnm4f8XhM7HNzmZk2/4d0Nw35C7azzE0
- GqvGkc+nvs0xpcPVgke+eEA01gr5fdYnUy4qdgOmqWHB6PqmM3/6JWtcN7Xy8pZcPq
- 0aGWbZY3q2Z27dfjeKkbRKwMJcEy3YK6Qzof12GUugJW//UAiHOwkOcGfIGzq5vph2
- NlNBkqVe2beW/QyDisbMdcuTNqa2Rp63QkUFrk8bn1BQ/yiQNaOOi/QW58MSsrt2Vn
- IqVtC9axiZj3uoOkJpIiFkwBm2Y80BUNN1gBl0a72AXXhJItOUDOw4Crx4mwla35qN
- T/K0SkB+sBSqw==
+ s=k20260515; t=1795955557;
+ bh=KFHc35WWMxEa8DReKFgRCSanYfGT6C8Y2NQVNrErnvU=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=R4Jn7bEpt+EgQiQP6RHZ8SubJJj5wMwo1Ntfvm9xX4bqWDNtJdAaUwSmAoU77kiRb
+ bpJu14k+ZOpn6EGkXqqqkFdQvxLMOBu8+Vf4glNLwuMc786jSpZQpYRdhWSTbIQWHd
+ Q0HEFVefpUSzu215UaUVo7aHM1Ig2GheGkQmaq4WRjM44Xniv5Uf364Z1XaZc+r+GV
+ 5mfR0hzEquE4ginzw/myiiK89/UW341n/ktVkkwNrSKKh114WpasULBZSQO7LkTxeQ
+ KNj3W/mw/l9X3tytyvoh9G/vUbqeGnpfUCNSEoogkjF8cQp+kmPg5z2RveKB2GW+tu
+ r4rUvNlnizcHw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 74F074E484;
+ by lkml.kernel.org (Postfix) with ESMTP id 475904E485;
  Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:13 +0800
-Subject: [PATCH v4 01/16] dt-bindings: display: spacemit: add K3 Saturn DPU
- controller
+Subject: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+Date: Sun, 29 Nov 2026 20:32:12 +0800
+Message-Id: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-1-ce6cf7988202@gmail.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAE0bDGsC/13NTQ6CMBCG4auQrq3pTLE/rryHcVFgKlUUQ5VoD
+ He3qFFx+SXzvHNnkbpAkS2zO+uoDzG0xzTyWcbK2h23xEOVNkOBSmiQfC95FeKpcTdOxnuqlCY
+ rFUvg1JEP12dsvXnteCl2VJ7HwnhRh3huu9vzWw/j3TuM+W+4By64R3Qg3AKN0qvtwYVmXrYHN
+ oZ7/FIj7IRiohJ1pS2Iwmv4p/JDARAmVCZKZQ6WDFlVmF86DMMDWx6A6ywBAAA=
+X-Change-ID: 20260713-k3-display-e8ffed67e936
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -91,11 +93,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=4722;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=11123;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=iDyzP7Xp1bIUBkwTuRQD9LguE28BhxSjb+6D8ApgCKM=;
- b=1M0qSwrc0P6Vd8JhUN+hWrddBjT5hCrevZ7oS/PwkyVmKOamVoFrI1dO1Zu5Tc7oOsFC9kRxK
- 6z3ZaBaOEB3A5XgdO6gmYBwvjAty3dJBOoiKUtULRADWX9jN7Qnqv54
+ bh=dIR73PaOZCi2tG9drL7zgJVUKn49uFfpQsAALEVvZhs=;
+ b=mB5CvnxlKHB6Cf6vdlhoA1y+DRc/oAdzkpWWpNGMflm8KPMwFTzzN3GtBjS/8C56z/n+slWcs
+ L2FhFg7eeH4DO/Q1frqYdDQnJYH9m+FzlqOi7evIUdGenPjAGGAJ4HG
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -113,174 +115,235 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: codykang.hk@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cody Kang <codykang@vsit.ai>
+This series adds display support for the SpacemiT K3 [1], a RISC-V SoC:
+a new DRM driver, a new PHY driver and three new bindings.
 
-Document the Saturn display processing unit found on the SpacemiT K3 SoC.
-The K3 instantiates two of them, one per display path. They share a
-compatible: an instance differs only in which register window, interrupt,
-clock and reset lines it takes.
+The display path is three blocks deep:
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+  Saturn DPU -> Innosilicon DP/eDP controller -> Innosilicon DP PHY
+
+New readers will find an introduction to this hardware in the v2 cover
+letter [2].
+
+v4 keeps the structure of v3. After v3 I went through the whole driver
+again, against the comments that new DRM and PHY drivers usually get
+on the lists, and tested more on the boards. I also went through every
+Sashiko report on v3 and those of a local run on an earlier state of
+v4: the real bugs are fixed, and false positives are left as they are.
+
+The largest change (measured in lines of code) moves the PHY's analog
+set-up from the DP controller driver into the PHY driver. The rest is
+removal (a PLL table, register fields and stores that nothing used, the
+HPD interrupt handlers) and fixes, most of them in the KMS and DP
+controller patches (9 and 11).
+
+A note for those who are reviewing v3: patches 1, 4 and 12 are
+identical in v4, and patches 2, 3, 10 and 13 to 16 differ by a few
+lines, so comments on those still apply. Patches 5 to 9 and 11 changed;
+please look at them in v4. Each patch's changelog lists the changes.
+
+One binding changed since Rob Herring's review. Patch 2 adds a "clocks"
+property to the Innosilicon DP PHY, to accurately reflect hardware.
+Patch 3's example includes this PHY, so it changed accordingly. I kept
+his Reviewed-by; please say if it should go.
+
+The clock patch of v3 (patch 6 there) was applied by Jerome Brunet to
+the clk-spacemit branch of clk/linux.git. It is no longer part of this
+series, and the patches after it have moved up by one. The display
+needs that patch at run time, but nothing in this series needs it to
+build.
+
+v2 ships in the Ubuntu 26.10 RISC-V kernel [3]. Thanks to Sarah Emery
+for two fixes found there.
+
+Thanks to Ze Huang for testing v3 on the K3 Pico-ITX with an external
+DisplayPort monitor, and to James Morris for testing v3 on the K3
+CoM260-IFX with a DisplayPort monitor.
+
+Their Tested-by tags were given on v3. Because v4 changes this much, I
+have not carried them over: no patch of v4 has a Tested-by. A retest of
+v4 would be very welcome.
+
+About the series:
+
+The DPU driver arrives as five staged patches (6 to 10) to keep each one
+a reasonable size. It becomes buildable with patch 10. Bisect safe.
+
+This series supports a single primary plane per CRTC and linear RGB
+scanout (no plane scaling, rotation, YUV or writeback). It does not
+support DSI, DSC or DP audio, and link rates are capped at HBR2.
+
+Based on drm-misc-next.
+
+Testing this series needs a SpacemiT u-boot carrying display support.
+
+Tested on two K3 boards:
+
+  - Pico-ITX: an eDP panel and an external DisplayPort monitor.
+  - CoM260-IFX: DisplayPort only, no eDP.
+
+Note: The eDP panel DTS enablement is not part of this series; a separate
+      series will follow showing how eDP can be verified.
+
+Testing of v4:
+
+The series was tested on both boards on drm-misc-next plus the clock
+patch, as modules and built in: mode switching, kmscube on each head
+and on both, DPMS, page flips, module load and unload, DisplayPort
+hot-plug, and all eleven plane formats on the eDP panel and on a
+DisplayPort monitor.
+
+IGT 2.4 was also run on both boards. Of the kms tests that apply to
+this driver, all pass.
+
+[1] https://www.spacemit.com/community/document/info?lang=en&nodepath=hardware/key_stone/k3
+[2] https://lore.kernel.org/r/20260809-k3-display-v2-0-327d7910bf71@gmail.com
+[3] https://launchpad.net/ubuntu/+source/linux-riscv/7.2.0-5.5.2
+
+Changes in v4:
+- drop the clk patch, applied by Jerome Brunet; rebased onto
+  drm-misc-next
+- create the initial state with drm_mode_config_create_initial_state()
+  (Maxime Ripard)
+- build the DP controller into spacemit-drm; use devm_drm_dev_alloc()
+  and the clk bulk API (Guodong Xu)
+- set the sink to D0 before link training (James Morris)
+- PHY: move the analog set-up here from the DP controller driver, and
+  take the reference clock from the device tree (new "clocks" property
+  in the binding)
+- drop the RGB888 and BGR888 plane formats, which make the DPU
+  underrun, and the HPD interrupt handlers, whose interrupt never fires
+  on the boards
+- other fixes: see each patch's changelog
+- Link to v3: https://patch.msgid.link/20261121-k3-display-v3-0-ec419e8e96b8@gmail.com
+
+Changes in v3:
+- drop the tracepoints, the hardware callback tables and the
+  constant-fill path; the Saturn register code is called directly
+  (Thomas Zimmermann)
+- one command list per channel, allocated once and submitted by its
+  owner; the grouping, sorting and chaining of lists is gone (Thomas
+  Zimmermann)
+- deliver the commit's event through the vblank machinery, armed from
+  the CFG_RDY interrupt (Thomas Zimmermann)
+- power the DPU through runtime PM, and stop the boot loader's pipeline
+  at probe instead of at the first modeset (Thomas Zimmermann)
+- add prepare_fb: the display MMU table is built once per GEM object
+  and the buffer's fences are waited for (Thomas Zimmermann)
+- program the plane from the clipped rectangles, and size its line
+  buffer in atomic_check (Thomas Zimmermann)
+- wrap only the hardware access in drm_dev_enter() (Thomas Zimmermann);
+  release the drm_device when the aggregate unbinds
+- map scanout buffers write-combining; fail AUX transfers fast when HPD
+  is low (Sarah Emery)
+- reject modes above 3840x2160, and bound framebuffers by what the RDMA
+  registers can address (Icenowy Zheng)
+- let the panel supply the modes on eDP (Guodong Xu)
+- leave the DPU's pixel clock at the rate it has; on DP and eDP the PHY
+  PLL is the pixel clock (Guodong Xu)
+- do not advertise a gamma table (Guodong Xu)
+- DT: order the display nodes by unit address; the Pico-ITX message
+  names the Type-C receptacle's DP alternate mode (Icenowy Zheng)
+- clk: the commit message names the binding that documents the two
+  clock inputs (Jerome Brunet)
+- MAINTAINERS: add Guodong Xu as maintainer; list Cody Kang with the
+  vsit.ai address
+- rebased onto v7.4-rc1: atomic_create_state replaces .reset
+- commit messages of patches 5, 7, 8, 9, 11, 12, 14 and 16 reworded
+- picked up Rob Herring's Reviewed-by on patch 4
+- Link to v2: https://patch.msgid.link/20260809-k3-display-v2-0-327d7910bf71@gmail.com
+
+Changes in v2:
+- unbind: keep the online IRQ alive until the teardown commits have
+  drained; module unload no longer rides two watchdog timeouts
+- bridge teardown on devres: reset via
+  devm_reset_control_get_exclusive_deasserted(), pxclk disable as a
+  devm action ordered against the PHY child (Philipp Zabel, Yao Zi)
+- all five DPU reset lines behind one reset_control_bulk_* pair
+  (Philipp Zabel, Guodong Xu)
+- bindings: port@1 is now required; the CoM260 board describes its DP
+  receptacle with a dp-connector node; redundant minItems dropped
+  (Rob Herring)
+- possible_crtcs derived from the input endpoint only
+- EDID reads through the AUX I2C adapter; write-1-to-clear interrupt
+  acks by plain write; assorted dead code dropped
+- picked up Rob Herring's Reviewed-by on patches 1-3
+- Link to v1: https://lore.kernel.org/r/20260725-k3-display-v1-0-6de34d80e86c@gmail.com
+
 Signed-off-by: Cody Kang <codykang@vsit.ai>
-
 ---
-v4:
-- no change
-v3:
-- no change
-v2:
-- add Reviewed-by: Rob Herring (Arm)
+Cody Kang (16):
+      dt-bindings: display: spacemit: add K3 Saturn DPU controller
+      dt-bindings: phy: add SpacemiT K3 Innosilicon DP PHY
+      dt-bindings: display: spacemit: add K3 Innosilicon DP/eDP controller
+      dt-bindings: soc: spacemit: allow eDP/DP PHY PLL pixel clocks on K3 APMU
+      phy: spacemit: add Innosilicon DP TX PHY driver
+      drm/spacemit: add Saturn DPU register model
+      drm/spacemit: add Saturn DPU core types, cmdlist and display MMU
+      drm/spacemit: add Saturn DPU hardware backend
+      drm/spacemit: add Saturn DPU KMS pipeline
+      drm/spacemit: add Saturn DPU DRM device driver
+      drm/spacemit: add Innosilicon DP/eDP controller bridge driver
+      MAINTAINERS: add SpacemiT K3 display driver entry
+      riscv: dts: spacemit: k3: add display nodes
+      riscv: dts: spacemit: k3-pico-itx: enable the DisplayPort output
+      riscv: dts: spacemit: k3-com260-ifx: enable the DisplayPort output
+      riscv: defconfig: spacemit: k3: enable display driver
+
+ .../display/spacemit/spacemit,k3-inno-dp.yaml      |  142 ++
+ .../display/spacemit/spacemit,k3-saturn-dpu.yaml   |  132 ++
+ .../bindings/phy/spacemit,k3-inno-dp-phy.yaml      |   54 +
+ .../bindings/soc/spacemit/spacemit,k1-syscon.yaml  |   21 +-
+ MAINTAINERS                                        |   11 +
+ arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts     |   27 +
+ arch/riscv/boot/dts/spacemit/k3-display.dtsi       |  168 ++
+ arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |   11 +
+ arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi       |   22 +
+ arch/riscv/configs/defconfig                       |    3 +
+ drivers/gpu/drm/Kconfig                            |    1 +
+ drivers/gpu/drm/Makefile                           |    1 +
+ drivers/gpu/drm/spacemit/Kconfig                   |   36 +
+ drivers/gpu/drm/spacemit/Makefile                  |   14 +
+ drivers/gpu/drm/spacemit/dpu/dpu_saturn.c          |  276 +++
+ drivers/gpu/drm/spacemit/dpu/dpu_saturn.h          |   34 +
+ drivers/gpu/drm/spacemit/dpu/dpu_saturn_hee.c      |  677 +++++++
+ drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.c       |   57 +
+ drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.h       |   16 +
+ drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h |   24 +
+ drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h |   42 +
+ .../gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h |   64 +
+ .../drm/spacemit/dpu/saturn_regs/saturn_fields.h   |  286 +++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.c        |  188 ++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.h        |  133 ++
+ drivers/gpu/drm/spacemit/spacemit_crtc.c           |  667 +++++++
+ drivers/gpu/drm/spacemit/spacemit_crtc.h           |  125 ++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.c           |  127 ++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.h           |   79 +
+ drivers/gpu/drm/spacemit/spacemit_dpu_ids.h        |   26 +
+ drivers/gpu/drm/spacemit/spacemit_dpu_reg.h        |   99 +
+ drivers/gpu/drm/spacemit/spacemit_drm.c            |  203 ++
+ drivers/gpu/drm/spacemit/spacemit_drm.h            |   84 +
+ drivers/gpu/drm/spacemit/spacemit_inno_dp.c        | 2046 ++++++++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_inno_dp.h        |  328 ++++
+ drivers/gpu/drm/spacemit/spacemit_planes.c         |  303 +++
+ drivers/phy/spacemit/Kconfig                       |   13 +
+ drivers/phy/spacemit/Makefile                      |    1 +
+ drivers/phy/spacemit/phy-k3-inno-dp.c              | 1115 +++++++++++
+ 39 files changed, 7655 insertions(+), 1 deletion(-)
 ---
- .../display/spacemit/spacemit,k3-saturn-dpu.yaml   | 132 +++++++++++++++++++++
- 1 file changed, 132 insertions(+)
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+change-id: 20260713-k3-display-e8ffed67e936
 
-diff --git a/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
-new file mode 100644
-index 0000000000000..97ea9da4b68e4
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
-@@ -0,0 +1,132 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/spacemit/spacemit,k3-saturn-dpu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SpacemiT K3 Saturn Display Processing Unit
-+
-+maintainers:
-+  - Cody Kang <codykang.hk@gmail.com>
-+
-+description:
-+  The Saturn DPU is the display processing unit of the SpacemiT K3 SoC. It
-+  composes the display planes and drives the timing for one display path. Its
-+  output goes to a DisplayPort or embedded DisplayPort controller. The K3 has
-+  two instances.
-+
-+properties:
-+  compatible:
-+    const: spacemit,k3-saturn-dpu
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: Online (live display) compose path.
-+      - description: Offline (writeback) compose path.
-+
-+  interrupt-names:
-+    items:
-+      - const: online
-+      - const: offline
-+
-+  clocks:
-+    items:
-+      - description: Pixel clock.
-+      - description: Memory clock for the compose pipeline.
-+      - description: AXI bus clock.
-+      - description: DSI escape clock.
-+      - description: DSC clock.
-+
-+  clock-names:
-+    items:
-+      - const: pxclk
-+      - const: mclk
-+      - const: aclk
-+      - const: escclk
-+      - const: dscclk
-+
-+  resets:
-+    items:
-+      - description: Memory clock domain.
-+      - description: LCD domain, shared with the downstream controller.
-+      - description: DSI escape clock domain.
-+      - description: AXI clock domain.
-+      - description: DSC domain.
-+
-+  reset-names:
-+    items:
-+      - const: mclk
-+      - const: lcd
-+      - const: esc
-+      - const: aclk
-+      - const: dsc
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Video output to the DisplayPort or eDP controller.
-+
-+    required:
-+      - port@0
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - ports
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/spacemit,k3-clocks.h>
-+    #include <dt-bindings/reset/spacemit,k3-resets.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        dpu@c0340000 {
-+            compatible = "spacemit,k3-saturn-dpu";
-+            reg = <0x0 0xc0340000 0x0 0x54000>;
-+            interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
-+                         <89 IRQ_TYPE_LEVEL_HIGH>;
-+            interrupt-names = "online", "offline";
-+            clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
-+                     <&syscon_apmu CLK_APMU_LCD_MCLK>,
-+                     <&syscon_apmu CLK_APMU_DPU_ACLK>,
-+                     <&syscon_apmu CLK_APMU_DSI_ESC>,
-+                     <&syscon_apmu CLK_APMU_LCD_DSC>;
-+            clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
-+            resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
-+                     <&syscon_apmu RESET_APMU_LCD>,
-+                     <&syscon_apmu RESET_APMU_DSI_ESC>,
-+                     <&syscon_apmu RESET_APMU_DPU_ACLK>,
-+                     <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
-+            reset-names = "mclk", "lcd", "esc", "aclk", "dsc";
-+
-+            ports {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                port@0 {
-+                    reg = <0>;
-+                    endpoint {
-+                        remote-endpoint = <&edp0_in>;
-+                    };
-+                };
-+            };
-+        };
-+    };
-
--- 
-2.43.0
+Best regards,
+--  
+Cody Kang <codykang.hk@gmail.com>
 
 
