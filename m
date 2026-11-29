@@ -2,81 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33140606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF23C606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=036sUEwX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvNLxE7E
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F24D10F19C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8759910F1AE;
 	Mon, 30 Nov 2026 15:16:44 +0000 (UTC)
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
- [209.85.221.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B0F510E4B4
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:25:20 +0000 (UTC)
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-49465892f7bso6793396f8f.1
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 16:25:20 -0800 (PST)
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
+ [209.85.216.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1EBFB10E1B5
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 08:05:27 +0000 (UTC)
+Received: by mail-pj1-f43.google.com with SMTP id
+ 98e67ed59e1d1-3b421e8d111so6173823a91.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 00:05:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795911919; x=1796516719; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1795939526; x=1796544326; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
- b=036sUEwXZzf+AWfe9jDK9SGMf9oGpC1cnW25HhgCaSkCI/uX/GNA50na30yCrerTfr
- yQDM/yeBKZnV5Qi4CKaJqFaZ0Q3KV2ZMjEfsm/623JGBxhjnOVYLA4IGqJnMjxypZLo9
- TYlIJyVol1v55kwIOgv8M0zX8B67uUB8iMxV/GSIpEBMzZhaRS+u0BnxewpjjPqCf+/w
- QGVZNRge6WvsOf8HmGBIejchXjq3ZjXpXhginaFSLDWyPbego/7KuClQzwGczvZJ3OEh
- sknTSvZ97HbcKC7SfXQw/yyClON9QH69CCN6WPDqSCkCvIIMzRPXHiY0ybU4uyGDxhY9
- eLLA==
+ bh=MAIvp6FMOlhvgGy4bWzq5uPAJ5wGqsn4so4AZFeoHXg=;
+ b=AvNLxE7EWgHXva3V+xA2sfQxj9ncsXPgbqfGrFGNROPO+l1+Csu+CUwH7waR/4zyoE
+ crPG2i7U4Qofyv/r5HCH1GIvNBoQtF4Fey6vDPILWRypwJy5z6RBcoI1Tb+pHG/TV+wS
+ h5f7Ir63mYS4vcyy5Aw+7dzCcTshyAbKdQogZ1egSItNTS51XQuK440tX/pAFQNOntdE
+ 2RaLXn48FWLTBg3i5B7gfmbYzsxGOq6fjQn4AJdNo3Er+FwFcYVi9YDOO0JUSaux0ZDD
+ YmXpLT0I126BGOyYUhTF8iIGSDvK7BqJJ9Y+gXyWJA5N72QzhuXp3PFLhw5BRNMlU6XZ
+ Zugw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795911919; x=1796516719;
+ d=1e100.net; s=20260707; t=1795939526; x=1796544326;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
- b=sHgVCBXPNbWRPEkKLa41rt3XzC3/ACbxYjfxgfsEy7tMrPKtgnyPEEAgbP3dJ8xLkR
- 6+JJKrdXuL89EomgS76aW+UgRkFADf0l9bG0WiyghqPG9SfFgUfPGsYLjNp0joJEa64e
- mR6wX+TFj6vYIuRpcjXf/P9+DIX7c1dmXoym/YdkIaqS+0PVG3MrBkyxHsVdlgUx7eC7
- h3pQSPXtUg4wkJ7vWtaS2B43pUwLbnc3/DA/8VPbvsS2lqua/A4NOp6XFKoXKVVwR9oa
- 9PntTNiz5PJZi7d5gLKGySuL9MJHeDhJ5DuGc89e45dnL4L9qJni5SUTBltc59U55ID/
- vhfA==
+ bh=MAIvp6FMOlhvgGy4bWzq5uPAJ5wGqsn4so4AZFeoHXg=;
+ b=xLr9/ewImt2hPSKA8r/UuCR8A2xzhGrLkk/Lr7WZ3Q/RlpdzZU4Jrvjn1MQuiyS69W
+ 8kwCsAEyqkhvkfpNYyxxE/6CJpDNwi83rhHLniVZZhSIBu9o+qRo4PhmkBVuCAbtD3JK
+ HEwcZVCBFAxA+R7vRJ3qupjR47bxYfuuPEjT3IDk+oei0xd1efQJzmAbYgwdiG7Ye9Tc
+ 1MDLOLi1N0Il09P6Sl+B1+kIqn3P58+kmfCj7utiehMFg7ybhzDaKaKK1OkEsXz/8kZ2
+ yXEnEGfrqOyGdEF8BwGh6uLvAbeiZ9qf0LdAFRZunW8V7I5z7vCalBTjl/8XsPQhwOGa
+ bMMQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErELJxcNjbgWAr7p6LHVQi1jrGPJ2PHQd5YcqwMyfTs89DY05TNX2ViDlLFFdZxmDTX8Kg7aCAdIY68=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+voE2yVya2a4HJeioatgKoegCxnJNDvdd2zWwvU9YNL6dZh9rG
- tJMp3gMho78UiVERTgz0+SVMSzdSu6Jm67IzSdICBgoaE7onDF9i9RQGOE1rM07tyyymaw==
-X-Gm-Gg: AZFdTZcJROwIkgaQv4Uu2jkk8ZGQvDNAAM2O982u1uSiJFz+jAGJMnXWC91F75vStZc
- hBJzAwd3Tbp0jn4fBbOoUTZOb9vvx+PKO6JkV31IxfdLGcpaZfkyPyk0ql90F3NjeGCulXzFeQ7
- heiIYMMaAsMWnDtEGDRc00KsbiDyqxpJI0sTCuw4Zx7QfXhIRs6y5z3pkkzy4uc7ZrylHtly9qH
- ZwsO52Q2n8cy9RTyxMJaAP25SA98G4gLiUpl7B5Xfb+U7nQiXBE4eo9ZyU22p+BPj6XVF3wmKxf
- 0w88vmL4rQDVCTNDDOAfLz3gDpC6SLjHshdXzDgS2W+PaHfGuSF3MIJjw0X9BfMLVUsn32Xucia
- Dv8OADOr/Hiu0mUgGjIctH6EKzEkLEMo6c69hXsGD8cT3JG53rdlm/F4U4Y4TW8Ce5mJjMEs0ZH
- 4ha/CUa5+R/s1mBW2kbqPzcU3kKvNJL34HyNNKDNN8PvMQKBVJwnq7qTF91iBWDTqNlHTPZC0HV
- Fbw2BX9rZTVmL2aUpd2sV9FCgxBsxOdk7Eabg8GNxaYlfH3mTCfXzFwFnr18cY8ry4EMFEuHBkM
- 6vB1403NLGae8hlqyNwgjuYdORdXXyYDZOeOdZzFwEojONF9cD2uZX7Pwbot4ORcjPvDkDJ4/bo
- =
-X-Received: by 2002:a05:6000:2b85:b0:498:be72:6371 with SMTP id
- ffacd0b85a97d-4abb27268f2mr36540119f8f.21.1795911918726; 
- Sat, 28 Nov 2026 16:25:18 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
- [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b70c05b9desm31325618f8f.54.2026.11.28.16.25.15
+ AL+hErHUv9u1M3ekYHXd/BWz06FSVWkmcrHKzDLRogP7iCzHq2aaqQ2V6iuMOfOqU6YRp9MuQgh6frsrpvc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/UbhbaLDzYaU0BBTUxp0s1akIyz+UPF32U2ySNTop/akUneL4z
+ UtnNuA3XOsgw7ZNd+AquWJhQWm4KT9Q6fXj2wWxGjPI5FyVJ3uHHbRsX
+X-Gm-Gg: AZFdTZd78WOF/k15szldTK53XkClgil0hhugwhT6OgB6KmPxl+OhCLIbl0KT/sqBpAf
+ 3vLg8ywMKpxcZ3gLlOstJrihv1mFZPt/0H7DfEbDhLPIn7VVQMGKpQJD9kgnX7bcbiA4ImmMDQY
+ rGmWsiCdmsmxb2Grly4Xxh+5DCU2tazWlBk3E4Tlrj5HoxAP8F+tzsWrY/sFMBmHL/PyiOHXI4x
+ 6aF/qKmRC3q7Ir9Hclne7+b0WcqCUQREYDEhN/FGNwJJDyt38t+WPE4CLI5z3IfD79dnqQ0TS5E
+ BrChLI2NDGCMosurG32FAFjBsO1FEYpY+AxAjNaH4Kl6Z8PasF0YGLliTsKYJ5frrTJd5tHoQrg
+ giio5ay4ATR5EWpAoWT/zK8YEX9al3RtUUrfvrvlbnKgAzRtNFE3IwQtTGanLLV6J7qApa9S7Bt
+ 7CiCjv55Ul+PJsgpzpzHCDUXxPAO1yzh4VGKwnGzXjUBuahyMPiEbNTM/y/NowIl2y4RVBNlHzU
+ gSHUmG1jNWV/lrjRZl1n2XGfhuLwxTji9ndjDaC/li9xN6KKnHNGVdOo2awMkQON7Mpx9b56Umz
+ Kyl5+Gn2a+7kui/T2X2YdTD802bEEotITjpIFH7IuHyGSlLmT5cGvy00HGz68ULGRK287HV9x/g
+ KJOHCmLs=
+X-Received: by 2002:a17:90b:2f8c:b0:3b0:b556:ba9b with SMTP id
+ 98e67ed59e1d1-3b41c9b227fmr27754717a91.23.1795939526358; 
+ Sun, 29 Nov 2026 00:05:26 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-229-10-180.dynamic-ip.hinet.net.
+ [36.229.10.180]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b41ad92c07sm47276017a91.13.2026.11.29.00.05.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 16:25:17 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Michael Srba <Michael.Srba@seznam.cz>, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH 1/3] drm/panel: s6e88a0-ams452ef01: set prepare_prev_first
-Date: Sun, 29 Nov 2026 03:25:10 +0300
-Message-ID: <20261129002512.993570-2-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129002512.993570-1-vlwwwwww@gmail.com>
-References: <20261129002512.993570-1-vlwwwwww@gmail.com>
+ Sun, 29 Nov 2026 00:05:25 -0800 (PST)
+From: Roy <rongh7426@gmail.com>
+To: Aleksei Riapolov <tsbol@icloud.com>
+Cc: mwen@igalia.com, mcanal@igalia.com, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/v3d: Fix double free of the sg_table when a PRIME
+ import fails
+Date: Sun, 29 Nov 2026 16:05:21 +0800
+Message-ID: <20261129080521.784813-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
+In-Reply-To: <20261119144339.43896-1-tsbol@icloud.com>
+References: <20261119144339.43896-1-tsbol@icloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -92,38 +88,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The panel sends DCS initialization commands in prepare(), which
-requires the DSI host to be powered on and in LP-11 state beforehand.
+Hi Aleksei,
 
-Set ctx->panel.prepare_prev_first = true, matching the other Samsung
-MIPI-DSI panel drivers (including the sibling s6e88a0-ams427ap24).
+I hit the same bug from raspberrypi/linux#7504 and sent a duplicate
+fix before I saw yours, sorry for the noise.
 
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c | 1 +
- 1 file changed, 1 insertion(+)
+I tested v2 on a Raspberry Pi 5 with 6.18.39, as an out-of-tree v3d
+module. My reproducer fills the V3D address space and then imports a
+vc4 dumb buffer. Without the patch it oopses in dma_direct_unmap_sg().
+With the patch the import fails with -ENOSPC (20 runs), and bo_stats
+and dma_buf/bufinfo are empty afterwards. Self-import of a v3d BO gives
+the same offset (1000 runs), a vc4 buffer imported into v3d can be
+mmapped and read back, and the igt v3d tests pass (82 pass, 2 skip, as
+without the patch).
 
-diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-index 2178e03e4..a4063a5af 100644
---- a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-+++ b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-@@ -195,6 +195,7 @@ static int s6e88a0_ams452ef01_probe(struct mipi_dsi_device *dsi)
- 	dsi->lanes = 2;
- 	dsi->format = MIPI_DSI_FMT_RGB888;
- 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST;
-+	ctx->panel.prepare_prev_first = true;
- 
- 	ret = devm_drm_panel_add(dev, &ctx->panel);
- 	if (ret)
--- 
-2.43.0
+Tested-by: Roy <rongh7426@gmail.com>
 
+Thanks,
+Roy
