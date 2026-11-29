@@ -2,24 +2,24 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF76606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 15:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A83D606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 15:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UgySVaDh
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=STOoFDdk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E6C5710EC06;
-	Sun, 29 Nov 2026 15:26:00 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011013.outbound.protection.outlook.com [52.101.52.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14ED410E87E
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 15:25:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 15A0810EC09;
+	Sun, 29 Nov 2026 15:26:01 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010063.outbound.protection.outlook.com [52.101.201.63])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E5D010EC06
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 15:25:55 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rUCU0eq/lxqA7obWbAnIaA/dD0fLD54TdwLa9wkh56Aqtd5lxWkjGP3tKSDfhk9X6ichp/pcsuSLk1tqrAk/aKKMlPK9BwqbQE2nKoqPCuHev5aLvOs99spx4tOoC5TkIvBzTAPRlqFFrO/Tv4hAPlFDHrF3U/wwIZnvGfshMcc4KWuxL4kPnD4yTjxphQD9EeKzEbbzIwzMKiICPZLAicBjUHmuORdFwWl8F27ivGVyKCx/5QZX0B5OIbh9Wa3eHRp8Y4tNq3RqzICQYImgnaJw3B+m5OvYdjUZdN1nCNIus5Zjc+2+k8fHbtLeYILQk9XhzvsNaIx6qt1FLpU18g==
+ b=yy9JCuxc6evRQsKikJF0p+b3X8ptH8fNcjX7k+INtrD1t7vn1msiam5eKNdxIjEpeP6LZ23WPGJYK72EEqqam35qg3tUp8sht7wGNezj5oRTPINf0P1k/xHyGYCqIuzf7BZwiYFTPawcvQU3/q11h02BxV389VqdldDqtQ3ueQDfu1HGl8Ap6ZXsT/eQMqJIJ32Ik146PrNRp0QYHx+v80IDCsPTSdmIHh9qO32vVKdfgHFUGd0leyFi7zxQohhJXp+5xBAmBqaVupT4mzWQY9taQh6vS7EbM8Fxx6yBujmmr8Ry1yUeZF4lyu/oRd/yWeIS7YZ1jxI0+h4pBlozlQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8WnGjwJ/2T71p5H4fFtWy+N1wap41gK+UvObz4LpTwg=;
- b=oEPDxsVSyCtOKbe53vpA2OE6YzWvh05gvAViJR5YBe07n/pS3VdDQOM9RAZRvr5S5k489eRsES8zH/vqvobX3MtaiU6GY8u/h7r7COgpG761mBkZWYiw4wbKUpFVr9618ciUiBsi3sPg9KnU3+fjAB8BpNfGUTlVzaG209vpq7oeH8tijjDCc86dp5H3OTZOvQY5PTxt1WHAbXrqccvBrlDObAKkBwJ0n9XrMliE4hzx37HVZGgRbcc7GdlLwoYV//cHq9jSLYSn92eftCGdNp1uWrfTRI/9wmna/dvzTTR5/doo5fwKhlYMZqvzxWoK9WncEmMu2RquebXxzSAc5A==
+ bh=lriVuoxM1nHooAG2gTYWIKhfotiWtKz5EPW9FbPEIIE=;
+ b=JcfNes2VCgHEATm/0fMtB3TGzB3ljlZndocmlzEMDjdivZ8CrlzoVcnW1EYPCyV6pW8EKgzWmDSYFA7G9s42mhi9QHEzMArltmMox6QNAsGh4jPuv5r+4BMXVVlu5kxNCzz5fpbFThMlyGR3ZP/zTXYw0e6ewMzpfqnJk2ebJycojJQe/OopkwGM60uGmFN9HMLSeTr6/9xpdrzc0NUbFLgSinYpRyrPX62K6biNhnLPZtV6MulGC5WgO32rGTVE1IBB0iDbgByV0ffqcjgsMIQLVKjzndx29ZGRUxTnUQETIIfLZxfROjtVzl7hQ14aofa7o0nVLdIR9PZ+X9ouMQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -27,18 +27,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8WnGjwJ/2T71p5H4fFtWy+N1wap41gK+UvObz4LpTwg=;
- b=UgySVaDhRw60VgckmhRbqe9NVy/HBk9zEuLPVQbMcHG82ZuAiMKORzwlnwSVhHK3+8LXLDW0aujHP3t7cDX+RUaa53YfZ37d6VI/RL06WFcyALkxkCvddxczcLRnofd1gLAuDdKOlLtKLDPRKyvtsjrzvMjaazjRH68W6bW4QB1/kfvTn2DuMVe3iI5CCxN3VF+u/qEjbSbLy3yAuUlFXbZr9xBEoYRetkey4/BGqz4q1LAIRsRyvmDoXy9tDex0BjoiliYr8uzRm+/gSQae0vDe7ab3NtbiVTERArPqZA1tDq0f5LnVW+qMdistHiHHLAp/Z5EDONsUI49kWRVf3A==
-Received: from CH0P223CA0016.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::34)
- by DS0PR12MB8527.namprd12.prod.outlook.com (2603:10b6:8:161::6) with
+ bh=lriVuoxM1nHooAG2gTYWIKhfotiWtKz5EPW9FbPEIIE=;
+ b=STOoFDdkkHCAS22xTMw9lOR7ZmokYgnZ+vYiUb2XZmtx1HNv5v8cnb+DpNYnVCWgnnp5ELarcY9zZvMkBOZsO1LMhlB20vexaB7Z7l+Ol+A3XA+nHW4WfmZBcrPNJePl5U470Zo28BN1xKrJ2vBxZH9VUqt/pf4A41HSQLww9FFjeAvKP22+Yn/xVWCm6uD1d1e6voBefScllTNNo1NDqVVae4Dd2RyJZZxLCxGcxBpxh4aTzTna3lkhtund0p2EGVtZ/kJ+qxX5tXERRYrKLC8qht+W3YkAY3ke+2JWoSKkD3PPqxAC62Y/r//C1PoroE+CPMX9vN6aRkDdbi4a7w==
+Received: from CH0P223CA0019.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::7)
+ by CH3PR12MB8354.namprd12.prod.outlook.com (2603:10b6:610:12f::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
- 2026 15:25:42 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 15:25:47 +0000
 Received: from LV8PEPF0000005B.namprd02.prod.outlook.com
- (2603:10b6:610:116:cafe::39) by CH0P223CA0016.outlook.office365.com
- (2603:10b6:610:116::34) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:116:cafe::30) by CH0P223CA0019.outlook.office365.com
+ (2603:10b6:610:116::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 15:25:42 +0000
+ 29 Nov 2026 15:25:47 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
@@ -49,27 +49,27 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.117.160) by
  LV8PEPF0000005B.mail.protection.outlook.com (10.167.245.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 15:25:42 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 15:25:47 +0000
 Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 07:25:29 -0800
+ 2026 07:25:33 -0800
 Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail202.nvidia.com
  (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 07:25:29 -0800
+ 2026 07:25:33 -0800
 Received: from [192.168.122.1] (10.127.8.10) by mail.nvidia.com (10.129.68.7)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport;
- Sun, 29 Nov 2026 07:25:26 -0800
+ Sun, 29 Nov 2026 07:25:29 -0800
 From: Edward Srouji <edwards@nvidia.com>
-Date: Sun, 29 Nov 2026 17:25:08 +0200
-Subject: [PATCH rdma-next v2 1/3] RDMA/uverbs: Permit dma-buf export to
- work with pinned importers
+Date: Sun, 29 Nov 2026 17:25:09 +0200
+Subject: [PATCH rdma-next v2 2/3] RDMA/mlx5: Move dma-buf MR init out of
+ ODP-only compilation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261129-mlx5-pinned-revocable-dmabuf-v2-1-830a412a3369@nvidia.com>
+Message-ID: <20261129-mlx5-pinned-revocable-dmabuf-v2-2-830a412a3369@nvidia.com>
 References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
 In-Reply-To: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, "Sumit
@@ -80,39 +80,39 @@ CC: <linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
  <linaro-mm-sig@lists.linaro.org>, Edward Srouji <edwards@nvidia.com>, "Chiara
  Meiohas" <cmeiohas@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795965921; l=2285;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795965921; l=6774;
  i=edwards@nvidia.com; s=20251029; h=from:subject:message-id;
- bh=/3oGGvz1DG3IInjf/JmW06oy2zIdND2YGgaQOcvEjjs=;
- b=AqhX7r9pA59jXJgo9JBij+V8492t/2kmpk6mkNT6Uo3Y4FK0qq/+zngPNh/oz28pfTibnS+1B
- xrr7WcroiMFBN3QKiKiAPCdZZRyvdChd+dWZUtCaUbV9u8SxALzpiFj
+ bh=a7L2Ouyn0h3P5x8oSJGbgZbrDQWCPxM1zjZCjEe8T/s=;
+ b=jPQdL4EfJocOgGUyxYazCS54anaa5r0+J7lCSUOws3mpsX/UVSbOInsCnM0Zu3jC1Q65gjqMo
+ dZY6M/1vZTMAjiqeTjvFLxkFEBmcwSsM1kljM1gIVWpuZkNmdgxTv2C
 X-Developer-Key: i=edwards@nvidia.com; a=ed25519;
  pk=VME+d2WbMZT5AY+AolKh2XIdrnXWUwwzz/XLQ3jXgDM=
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005B:EE_|DS0PR12MB8527:EE_
-X-MS-Office365-Filtering-Correlation-Id: 79ae1017-d586-40b2-a73d-08df4e2d0801
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005B:EE_|CH3PR12MB8354:EE_
+X-MS-Office365-Filtering-Correlation-Id: 514f80bb-9179-4a0b-5730-08df4e2d0b01
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|36860700016|7416014|23010399003|1800799024|18002099003|22082099003|261021121427099003|10067099003|56012099006|11063799006|261102123227099003|261026140227099003|261102130727099003|261026121527099003|261028144727099003|261009223027099003|261022105027099003|261009223327099003|261021123027099003|261009221227099003|261009221727099003|261009220027099003;
-X-Microsoft-Antispam-Message-Info: 4tDj2ZiGx02SYizCJZ7f6boS5s+Y5OMw+op7VEctEyD/ZNQgffe5EECCgBDHngAXeNT34g6Z/3/AOkn6LM8LlukQ576XK/klaq5qZKPqs7g1TSgtyF8ZtYQIkoOnnboFh3i8jE/sa6nS66jeEpE8IPjPD7cMyNyK+JB9SXqUwHp5F5WdtffRb8F7syPLVDUkjOOStanAQ6AP7KGHdsqDn7d/DfN9nxuX28VxbQm7BJUyf5AQm9Hd14M8ivo7zvLb6aupQgJT5sz77PS3b90apAacKFU5eWnakP6QN/RJgnRgXMJfrHh0kvj4MHPuJNcANb51R+XHsh0b5fGMUsmruqpQGVIa/rbK65u1XofNRU30Pr3cxbKq1gI7ULEIXBHXFxJAWmvc9sOs13NpCughaMXFJBRMjcWlvhP4bW1/mIEHbF0t18b2ZUUXY+/cnytKmxZmawAFjSAXG4EMaRM8ndl84gA+hDDpbf6AesYf6mjmhHYKVFkK2/vg0N/QK5mfUg6KmStBxIsCUh0LATttGuLeERgNktN2xQMAKytoFsqfciyBtgJA5s6S4v7liPwWPtP7wy+Jj5FEqBAHj82LkmyWOOW3GS/5YLl61lzarpWCNzCTX5r156ah55mSxQ4FtJCjcs5xqdhVNUi+EGFN3yM2lMTdO4wKNOSMAwav8erfgzGW/S2BYmSjepJHODr1
+ ARA:13230040|82310400026|23010399003|1800799024|36860700016|7416014|376014|261009223027099003|22082099003|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|56012099006|11063799006|261102123227099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: Fxo4mY4rDHq0c1eyPMnVgdGpfiWBM+iwQuED2jkWJIMfdRfV5622kWEwIJHL/wXi44gZ0mgWumBh1BCXimD1gPf5N0zCyzjUhs+7mbLLIbj/zuYa6D79mdK9/sKygTo5nTkaftzEsxya5JWHJIIeXILJNmJpiZdUBThkfKRXdTohKtpxHzvjlYT3kvI0B1CKKRTJb6rlDYIdvuhLC2qJFkBvhAqqt4YZjkcT4apfzpFtQ+nIdpfvcdre1SEDJk5Pc1GyfxeBuOUyMT/853ujEFA5tIAXSIdkbgr+Go3303b5VsbLlOYO3asSpFc5N/co8mjafz2WPGVyGbmGG1fn3gyuaVsdux7S0n0BT7e9nspHrDTLHTmmUGjC563gaym2W1GE2C5T9VGIJaG2PFAkEm3fUfhjqZ8lgQHp+zVi73QyzQd0iHn+pDOczdcDz+JXEdpkRswTHFiBx1qKRNAQLdG+SHsHOtWO9ofqo/T66x61PyDrt8zSlJXjbbqKxMNBwJuVZLjp6UDdT+sKW4tq2APhdD3mz0Ovs+NsVo+NloSPdwiNgp9NOKrymAcS4J8fvSgtCRlRFE7Q0UuSb6KRPWlAH0obZEd68V7Tlemd759uB3igOsGNFJfRudpUB4UEqZH4WwGln0av85JvTiUD316aQsFFFQ5uhDiYlnRDNSiQEh3jSKeWP2Ug3zhUsLOT3vn4DoOqk30JItX9zqKq4g==
 X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(36860700016)(7416014)(23010399003)(1800799024)(18002099003)(22082099003)(261021121427099003)(10067099003)(56012099006)(11063799006)(261102123227099003)(261026140227099003)(261102130727099003)(261026121527099003)(261028144727099003)(261009223027099003)(261022105027099003)(261009223327099003)(261021123027099003)(261009221227099003)(261009221727099003)(261009220027099003);
+ SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(7416014)(376014)(261009223027099003)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(11063799006)(261102123227099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Ta63DHlxDjYe/q8sCSWdD/ixPL3lBfXil/cOUjAyx83DSZ7jTEOmIbqZAlHxE5enQoX7z1Xb6+OXSbJx+vQl0/+CA6LvTL14xtPyOY5iVA++kgFryoGDfBYqo1eoFEdHZBKlkUAERnbnpLezKvyYG2dp6f2yyjVsbBvmWkB2FWjyyt2lAF8JbgFAIu5i9Szq7nSDDT84FLCGGJTY/t1rPKoQYGwXgXp92jNvkcQ/c0m80R0CsvkaCkEhSHCKEg8OgJmuHoXCqDcW7vQIoui88DXJRw4lfl4CfJDB9W8WDVEb23B5XR1KaaK4Cffxm/r4Z3Zueg6gQ7epaX7UEsOw7P3AISA3BhFlymJdNhqMtL3fPWJlWgLA+utBoY/6B1uYbfbqwQ1tgOuXDyr2ikF1q+z1xgYxrLrbqVKf+D4Tw9HhIKtmNCUXmHZKwLCbmXbq
+X-MS-Exchange-AntiSpam-MessageData-0: p3YB/6tRDTjj313O1JMP+xriYNnIVh8JLlrtDZYCYnZHKfQofiWnT9jKzPlX8qaTz0Sc3gwecNlEU/gURr5/Cs46NmWVpNxJ69CWhMuSYjYZUiBAJgqRKBgpkq38ASzLVHRxfg8upzF4iz6xjjNNbwuKYzSDbHRwbCFNYRoOR70l5ZtfJKo+bkqZbot62V0HIw32CSmZ43Si+fP1Y85aQENS9iRtP5KD7fKddMTFyVFrkDd5c0XltS2CUVlfRsFjWqQrC3K+KdF3a//T/IbDK+McYAz8T5yZ5KgW7zue2NPlAxlJzJzvgSmnz8S78fbcwoNEf7Lt/SiqewPSh+8/zzKQt5cTGfcj4E5hcwYrsibAV7JErJtKq4njjZ/jq2/L1lNSjNKYEIkqowpHPDOj6qE2obgYR+5uj5ARSbYB2BCz052PK2pnbsgF58Z8/tLO
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 15:25:42.3000 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 79ae1017-d586-40b2-a73d-08df4e2d0801
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 15:25:47.3373 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 514f80bb-9179-4a0b-5730-08df4e2d0b01
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
  Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF0000005B.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8527
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8354
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,67 +134,205 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chiara Meiohas <cmeiohas@nvidia.com>
 
-Till now the uverbs dma-buf export path (used to export PCI based
-memory regions, e.g. device memory) has rejected pinned importers,
-unconditionally failing .pin since it had no way to distinguish
-importers that can handle a revoke from those that can't.
+dma-buf MR creation currently lives in odp.c, which is only built
+under CONFIG_INFINIBAND_ON_DEMAND_PAGING, even though it has no actual
+dependency on ODP. Move it into mr.c, which is always built.
 
-Using dma_buf_attach_revocable() it can tell the difference between
-pinned importers that support the flow described in
-dma_buf_invalidate_mappings() and those that don't.
-
-Thus permit compatible pinned importers: drop the hardcoded-failing
-.pin/.unpin and gate admission in .attach on revocability instead.
-
-This follows the same approach taken in commit 6ffe939bf94fb ("vfio:
-Permit VFIO to work with pinned importers").
+This is a preparatory patch for the next commit, with no behavioral
+change of its own.
 
 Signed-off-by: Chiara Meiohas <cmeiohas@nvidia.com>
 Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
 Signed-off-by: Edward Srouji <edwards@nvidia.com>
 ---
- drivers/infiniband/core/uverbs_std_types_dmabuf.c | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ drivers/infiniband/hw/mlx5/mlx5_ib.h |  7 ++---
+ drivers/infiniband/hw/mlx5/mr.c      | 61 ++++++++++++++++++++++++++++++++++++
+ drivers/infiniband/hw/mlx5/odp.c     | 59 ++--------------------------------
+ 3 files changed, 65 insertions(+), 62 deletions(-)
 
-diff --git a/drivers/infiniband/core/uverbs_std_types_dmabuf.c b/drivers/infiniband/core/uverbs_std_types_dmabuf.c
-index 8d8c997a48834cfd6a8c4c6ba867cc996a2406eb..4de527af01d265effdc042e186693b52b0c1ccec 100644
---- a/drivers/infiniband/core/uverbs_std_types_dmabuf.c
-+++ b/drivers/infiniband/core/uverbs_std_types_dmabuf.c
-@@ -18,6 +18,9 @@ static int uverbs_dmabuf_attach(struct dma_buf *dmabuf,
- 	if (!attachment->peer2peer)
- 		return -EOPNOTSUPP;
- 
-+	if (!dma_buf_attach_revocable(attachment))
-+		return -EOPNOTSUPP;
-+
- 	return 0;
+diff --git a/drivers/infiniband/hw/mlx5/mlx5_ib.h b/drivers/infiniband/hw/mlx5/mlx5_ib.h
+index 462166c34d78ae7d3d93f6362e047ebf886e0ac3..2f0c0a108177d213f34d1772784667d15348aae5 100644
+--- a/drivers/infiniband/hw/mlx5/mlx5_ib.h
++++ b/drivers/infiniband/hw/mlx5/mlx5_ib.h
+@@ -1500,7 +1500,6 @@ int mlx5_ib_advise_mr_prefetch(struct ib_pd *pd,
+ 			       enum ib_uverbs_advise_mr_advice advice,
+ 			       u32 flags, struct ib_sge *sg_list, u32 num_sge);
+ int mlx5_ib_init_odp_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd);
+-int mlx5_ib_init_dmabuf_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd);
+ #else /* CONFIG_INFINIBAND_ON_DEMAND_PAGING */
+ static inline int mlx5_ib_odp_init_one(struct mlx5_ib_dev *ibdev) { return 0; }
+ static inline int mlx5r_odp_create_eq(struct mlx5_ib_dev *dev,
+@@ -1532,12 +1531,10 @@ static inline int mlx5_ib_init_odp_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd)
+ {
+ 	return -EOPNOTSUPP;
  }
- 
-@@ -54,15 +57,6 @@ static void uverbs_dmabuf_unmap(struct dma_buf_attachment *attachment,
- 	kref_put(&priv->kref, ib_uverbs_dmabuf_done);
- }
- 
--static int uverbs_dmabuf_pin(struct dma_buf_attachment *attach)
+-static inline int mlx5_ib_init_dmabuf_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd)
 -{
 -	return -EOPNOTSUPP;
 -}
--
--static void uverbs_dmabuf_unpin(struct dma_buf_attachment *attach)
--{
--}
--
- static void uverbs_dmabuf_release(struct dma_buf *dmabuf)
- {
- 	struct ib_uverbs_dmabuf_file *priv = dmabuf->priv;
-@@ -99,8 +93,6 @@ static const struct dma_buf_ops uverbs_dmabuf_ops = {
- 	.attach = uverbs_dmabuf_attach,
- 	.map_dma_buf = uverbs_dmabuf_map,
- 	.unmap_dma_buf = uverbs_dmabuf_unmap,
--	.pin = uverbs_dmabuf_pin,
--	.unpin = uverbs_dmabuf_unpin,
- 	.release = uverbs_dmabuf_release,
+ #endif /* CONFIG_INFINIBAND_ON_DEMAND_PAGING */
+ 
++int mlx5_ib_dmabuf_mr_update_pas(struct mlx5_ib_mr *mr, u32 pdn, u32 flags);
++
+ extern const struct mmu_interval_notifier_ops mlx5_mn_ops;
+ 
+ /* Needed for rep profile */
+diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
+index 50c5f39c080f85f0cbefb886fb346e099ec07309..3c59cfbbbd19f2c2acf51848b94e8301b66811ae 100644
+--- a/drivers/infiniband/hw/mlx5/mr.c
++++ b/drivers/infiniband/hw/mlx5/mr.c
+@@ -916,6 +916,67 @@ static const struct dma_buf_attach_ops mlx5_ib_dmabuf_attach_ops = {
+ 	.invalidate_mappings = mlx5_ib_dmabuf_invalidate_cb,
  };
  
++int mlx5_ib_dmabuf_mr_update_pas(struct mlx5_ib_mr *mr, u32 pdn, u32 flags)
++{
++	struct ib_umem_dmabuf *umem_dmabuf = to_ib_umem_dmabuf(mr->umem);
++	int access_mode = mr->data_direct ? MLX5_MKC_ACCESS_MODE_KSM :
++					    MLX5_MKC_ACCESS_MODE_MTT;
++	unsigned int old_page_shift = mr->page_shift;
++	unsigned int page_shift;
++	unsigned long page_size;
++	int err;
++
++	dma_resv_lock(umem_dmabuf->attach->dmabuf->resv, NULL);
++	err = ib_umem_dmabuf_map_pages(umem_dmabuf);
++	if (err) {
++		dma_resv_unlock(umem_dmabuf->attach->dmabuf->resv);
++		return err;
++	}
++
++	page_size = mlx5_umem_dmabuf_find_best_pgsz(mr_to_mdev(mr), umem_dmabuf,
++						    access_mode);
++	if (!page_size) {
++		ib_umem_dmabuf_unmap_pages(umem_dmabuf);
++		err = -EINVAL;
++	} else {
++		page_shift = order_base_2(page_size);
++		if (page_shift != mr->page_shift && mr->dmabuf_faulted) {
++			err = mlx5r_umr_dmabuf_update_pgsz(mr, flags, pdn,
++							   page_shift);
++		} else {
++			mr->page_shift = page_shift;
++			if (mr->data_direct)
++				err = mlx5r_umr_update_data_direct_ksm_pas(
++					mr, flags);
++			else
++				err = mlx5r_umr_update_mr_pas(mr, flags,
++							      pdn);
++		}
++	}
++	dma_resv_unlock(umem_dmabuf->attach->dmabuf->resv);
++
++	if (err) {
++		mr->page_shift = old_page_shift;
++		return err;
++	}
++
++	mr->dmabuf_faulted = 1;
++	return 0;
++}
++
++static int mlx5_ib_init_dmabuf_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd)
++{
++	struct mlx5_ib_dev *dev = mr_to_dev(mr);
++	u32 pdn;
++
++	if (mr->data_direct)
++		pdn = dev->mdev->data_direct->pdn;
++	else
++		pdn = to_mpd(pd)->pdn;
++
++	return mlx5_ib_dmabuf_mr_update_pas(mr, pdn, MLX5_IB_UPD_XLT_ENABLE);
++}
++
+ static struct ib_mr *
+ reg_user_mr_dmabuf(struct ib_pd *pd, struct device *dma_device,
+ 		   u64 offset, u64 length, u64 virt_addr,
+diff --git a/drivers/infiniband/hw/mlx5/odp.c b/drivers/infiniband/hw/mlx5/odp.c
+index e4978feccbe47e000d6c082f9a4ed2e9e43d663c..dee2cb9e469a23c5d2ae4753e7557ed0dcb063b9 100644
+--- a/drivers/infiniband/hw/mlx5/odp.c
++++ b/drivers/infiniband/hw/mlx5/odp.c
+@@ -844,53 +844,15 @@ static int pagefault_implicit_mr(struct mlx5_ib_mr *imr,
+ static int pagefault_dmabuf_mr(struct mlx5_ib_mr *mr, size_t bcnt,
+ 			       u32 *bytes_mapped, u32 flags, u32 pdn)
+ {
+-	struct ib_umem_dmabuf *umem_dmabuf = to_ib_umem_dmabuf(mr->umem);
+-	int access_mode = mr->data_direct ? MLX5_MKC_ACCESS_MODE_KSM :
+-					    MLX5_MKC_ACCESS_MODE_MTT;
+-	unsigned int old_page_shift = mr->page_shift;
+-	unsigned int page_shift;
+-	unsigned long page_size;
+ 	u32 xlt_flags = 0;
+ 	int err;
+ 
+ 	if (flags & MLX5_PF_FLAGS_ENABLE)
+ 		xlt_flags |= MLX5_IB_UPD_XLT_ENABLE;
+ 
+-	dma_resv_lock(umem_dmabuf->attach->dmabuf->resv, NULL);
+-	err = ib_umem_dmabuf_map_pages(umem_dmabuf);
+-	if (err) {
+-		dma_resv_unlock(umem_dmabuf->attach->dmabuf->resv);
+-		return err;
+-	}
+-
+-	page_size = mlx5_umem_dmabuf_find_best_pgsz(mr_to_mdev(mr), umem_dmabuf,
+-						    access_mode);
+-	if (!page_size) {
+-		ib_umem_dmabuf_unmap_pages(umem_dmabuf);
+-		err = -EINVAL;
+-	} else {
+-		page_shift = order_base_2(page_size);
+-		if (page_shift != mr->page_shift && mr->dmabuf_faulted) {
+-			err = mlx5r_umr_dmabuf_update_pgsz(mr, xlt_flags, pdn,
+-							   page_shift);
+-		} else {
+-			mr->page_shift = page_shift;
+-			if (mr->data_direct)
+-				err = mlx5r_umr_update_data_direct_ksm_pas(
+-					mr, xlt_flags);
+-			else
+-				err = mlx5r_umr_update_mr_pas(mr, xlt_flags,
+-							      pdn);
+-		}
+-	}
+-	dma_resv_unlock(umem_dmabuf->attach->dmabuf->resv);
+-
+-	if (err) {
+-		mr->page_shift = old_page_shift;
++	err = mlx5_ib_dmabuf_mr_update_pas(mr, pdn, xlt_flags);
++	if (err)
+ 		return err;
+-	}
+-
+-	mr->dmabuf_faulted = 1;
+ 
+ 	if (bytes_mapped)
+ 		*bytes_mapped += bcnt;
+@@ -952,23 +914,6 @@ int mlx5_ib_init_odp_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd)
+ 	return ret >= 0 ? 0 : ret;
+ }
+ 
+-int mlx5_ib_init_dmabuf_mr(struct mlx5_ib_mr *mr, struct ib_pd *pd)
+-{
+-	struct mlx5_ib_dev *dev = mr_to_dev(mr);
+-	u32 pdn;
+-	int ret;
+-
+-	if (mr->data_direct)
+-		pdn = dev->mdev->data_direct->pdn;
+-	else
+-		pdn = to_mpd(pd)->pdn;
+-
+-	ret = pagefault_dmabuf_mr(mr, mr->umem->length, NULL,
+-				  MLX5_PF_FLAGS_ENABLE, pdn);
+-
+-	return ret >= 0 ? 0 : ret;
+-}
+-
+ struct pf_frame {
+ 	struct pf_frame *next;
+ 	u32 key;
 
 -- 
 2.49.0
