@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB71606A327
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACB1606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ztje1W3L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWGyXKMX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E95010E518;
-	Sun, 29 Nov 2026 12:48:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A319810E783;
+	Sun, 29 Nov 2026 12:48:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0993A10E518
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:48:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 534DD10E783
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:48:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AF31C41141;
- Sun, 29 Nov 2026 12:48:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2398A1F00898;
- Sun, 29 Nov 2026 12:48:09 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3C9F544439;
+ Sun, 29 Nov 2026 12:48:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89C91F000C1;
+ Sun, 29 Nov 2026 12:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795956489;
- bh=wIPcpmEXzhk/6m18sM4IovqviFX8EkAzGxiMEgR1G/M=;
+ s=k20260515; t=1795956501;
+ bh=KG4k/ysu0AsSV4pgEs1T9LVCZX7o1yfzU4nqWJ81g7k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ztje1W3Lffz9rMbMEEN5ZXB3Ycvb/YWU/S3pOEMgedeE3rTnH3ECgwsGXjD5N25al
- buHgO5sYwILtcXSPoZCSt/Uz2vOBpO3386XSbrXx6hNk8HjhrHH5bOFJMKXoOSDh4Z
- kKxIiamnS6ieHYHDgUsMhd/dbT3imUwMtx8/gU41G9idMtKy4moO9/FEVwxb1rJwcj
- T50Kafsmb8qDmp6FG7B3+RdO42KxGdTAWTaaiOdyDjR1bhxmtDfZXlVryTK9IiiADK
- Md6xZRThGMJmrAJ2I0nUTnsyHR3Rp4BuKqxxp36lDITurWWxQGP5jzzyAKV8eXKEfX
- Qa7ORWRmkiDGw==
-Message-ID: <sashiko-outbox-239604@kernel.org>
+ b=HWGyXKMXn23tQ8SV63u1I4M2ZFfW8k6kW8RwOMvegJrKyJV6z5XxZNVHUhLzxCK0x
+ Rb/FjwmjsJax2DBU4G/FW97lOlxYa7wYrVSIJ/CklW/Crww1qdYnQsZG6rDmPEND5Z
+ fQL31PC2u9Ohvf9q7ppYMX0Csj/l/2obqwhQ/lu6Di9rHZEfeAgRr8YgSHWAsh9A07
+ lgYHo/oR6kyjbbMIAshq1LTDmWzFFZ4KKJ9uNxA1rjfmXMarPtoAcpEiRsCVC46uha
+ P2xe3Ttz1sMyDqAFSJ4SBXymTPGKX83afVTxLESODoCapysZ7SPBVaXSAz5RYcyEae
+ TdzUn5Kv1BfKA==
+Message-ID: <sashiko-outbox-239606@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
+Subject: Re: [PATCH v4 05/16] phy: spacemit: add Innosilicon DP TX PHY driver
 To: "Cody Kang" <codykang.hk@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-In-Reply-To: <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-5-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-5-ce6cf7988202@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:48:08 +0000
+Date: Sun, 29 Nov 2026 12:48:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,69 +63,67 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] riscv: dts: spacemit: k3: syscon_apmu clock-names mismatch with
-  ccu-k3.c
+- [Medium] phy: spacemit: restore DPTX_ANA_BG_EN_RCAL after
+  k3_inno_dp_phy_exit()
 --
 
-commit ae676ef5f4ab9bc45c70f9e62a3c06fdadbd5d6b
+commit db47538992daf82cf49bc60c2552401b3362a0b7
 Author: Cody Kang <codykang@vsit.ai>
 
-riscv: dts: spacemit: k3: add display nodes
+phy: spacemit: add Innosilicon DP TX PHY driver
 
-This commit adds k3-display.dtsi defining the two Saturn DPU nodes, the
-two DP/eDP controller nodes with their PHY children, and an override on
-syscon_apmu to supply the PHY PLL pixel clocks.
+This commit adds a PHY and pixel-clock provider driver for the Innosilicon
+DisplayPort transmit PHY on the SpacemiT K3 SoC.
 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3-display.dtsi b/arch/riscv/bo=
-ot/dts/spacemit/k3-display.dtsi
+> diff --git a/drivers/phy/spacemit/phy-k3-inno-dp.c b/drivers/phy/spacemit=
+/phy-k3-inno-dp.c
 > new file mode 100644
-> index 0000000000000..c870b0372d381
+> index 0000000000000..75ec9e16d2757
 > --- /dev/null
-> +++ b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
-
+> +++ b/drivers/phy/spacemit/phy-k3-inno-dp.c
 [ ... ]
+> +/* Bandgap and lane supplies back on after exit. */
+> +static int k3_inno_dp_phy_init(struct phy *phy)
+> +{
+> +	struct k3_inno_dp_phy *p =3D phy_get_drvdata(phy);
+> +	struct regmap *rm =3D p->regmap;
+> +	int ret;
+> +
+> +	ret =3D regmap_set_bits(rm, DPTX_ANA_TX_CTRL6, DPTX_ANA_BG_EN);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_set_bits(rm, DPTX_ANA_TX_ENABLE,
+> +			      DPTX_ANA_TX_EN_LDO_D3 | DPTX_ANA_TX_EN_LDO_D2 |
+> +			      DPTX_ANA_TX_EN_LDO_D1 | DPTX_ANA_TX_EN_LDO_D0 |
+> +			      DPTX_ANA_TX_EN_DRV_D3 | DPTX_ANA_TX_EN_DRV_D2 |
+> +			      DPTX_ANA_TX_EN_DRV_D1 | DPTX_ANA_TX_EN_DRV_D0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(rm, DPTX_ANA_TX_CTRL3,
+> +			       DPTX_ANA_TX_EN_P2S_D3 | DPTX_ANA_TX_EN_P2S_D2 |
+> +			       DPTX_ANA_TX_EN_P2S_D1 | DPTX_ANA_TX_EN_P2S_D0);
+> +}
+> +
+> +static int k3_inno_dp_phy_exit(struct phy *phy)
+> +{
+> +	struct k3_inno_dp_phy *p =3D phy_get_drvdata(phy);
+> +	struct regmap *rm =3D p->regmap;
+> +
+[ ... ]
+> +	regmap_write_bits(rm, DPTX_ANA_TX_CTRL6, DPTX_ANA_BG_EN,
+> +			  FIELD_PREP(DPTX_ANA_BG_EN, 0));
+> +	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_BG_EN_RCAL,
+> +			  FIELD_PREP(DPTX_ANA_BG_EN_RCAL, 0));
 
-> +/*
-> + * Feed the PHY PLL pixel clocks back in as the APMU mux parents. This l=
-ives
-> + * here, not in k3.dtsi: the PHYs only exist where this file is included.
-> + */
-> +&syscon_apmu {
-> +	clocks =3D <&osc_32k>, <&vctcxo_1m>, <&vctcxo_3m>, <&vctcxo_24m>,
-> +		 <&edp0_phy>, <&dp1_phy>;
-> +	clock-names =3D "osc", "vctcxo_1m", "vctcxo_3m", "vctcxo_24m",
-> +		      "edp0_pll_pxclk", "edp1_pll_pxclk";
-> +};
-
-[Severity: High]
-Do the clock-names "edp0_pll_pxclk" and "edp1_pll_pxclk" match what the K3
-APMU clock driver looks up for the eDP pixel clock mux parents?
-
-In drivers/clk/spacemit/ccu-k3.c, both edp0_pclk_parents and
-edp1_pclk_parents specify CCU_PARENT_NAME(external_clk), which sets
-.fw_name =3D "external_clk":
-
-drivers/clk/spacemit/ccu-k3.c {
-    ...
-static const struct clk_parent_data edp0_pclk_parents[] =3D {
-	CCU_PARENT_HW(lcd_pxclk),
-	CCU_PARENT_NAME(external_clk),
-};
-CCU_MUX_GATE_DEFINE(edp0_pxclk, edp0_pclk_parents, APMU_LCD_EDP_CTRL, 2, 1,=
- BIT(1), 0);
-
-static const struct clk_parent_data edp1_pclk_parents[] =3D {
-	CCU_PARENT_HW(dsi4ln2_lcd_pxclk),
-	CCU_PARENT_NAME(external_clk),
-};
-    ...
-}
-
-Because syscon_apmu does not have a clock named "external_clk", the clock
-core cannot resolve the PHY PLL parent for edp0_pxclk or edp1_pxclk, and
-spacemit_dp_probe() -> clk_set_parent(dp->pxclk, dp->pll_clk) will fail
-with -EINVAL when edp0 or dp1 is enabled.
+[Severity: Medium]
+Should k3_inno_dp_phy_init() (or k3_inno_dp_phy_calibrate()) re-enable
+DPTX_ANA_BG_EN_RCAL in DPTX_ANA_TX_CTRL7?  k3_inno_dp_phy_exit() clears
+it, and neither k3_inno_dp_phy_init() nor k3_inno_dp_phy_calibrate() sets
+it back, leaving the resistor-calibration reference disabled if the PHY is
+re-initialized after phy_exit().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-k3-display=
--v4-0-ce6cf7988202@gmail.com?part=3D13
+-v4-0-ce6cf7988202@gmail.com?part=3D5
