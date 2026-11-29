@@ -2,41 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2505B606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 07:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D160606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 07:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk3G4mm9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN9RoN4+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2515910E11B;
-	Sun, 29 Nov 2026 07:10:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A73EC10E2DD;
+	Sun, 29 Nov 2026 07:26:42 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB28B10E11B
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 07:10:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C885110E2DD;
+ Sun, 29 Nov 2026 07:26:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9D240418F5;
- Sun, 29 Nov 2026 07:10:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDD41F00896;
- Sun, 29 Nov 2026 07:10:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 836BF44475;
+ Sun, 29 Nov 2026 07:26:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1795937196;
+ b=ywz0W1JAmVjUXSV4RhvbybWmhjyanZGFzvbdvP+e9JGd/gxMI2fxsZCQIO/01i4kAEUn
+ XQ+MIE26COzk2GAD59gezeU72ewLMmbTSiEyNFDff0cL0axtnbmNwQ2EY+j1FWnb0qLpE
+ 1+Q0r/XcjNU733HkhEFBMFaWbJPpfMjgf2sx2dG1ObLoLSPH/xSC9VTWUW4vVGh31V8Uu
+ uQxe7qwrVpJXVthMIyklBYKY+m3N50xUD0Bt+b+EZ5EYHFB1B9qo63wEbw8mfaS5dWow8
+ UasIXcuoy7MK0+SOLCvcEZk/sX3GoHLtCR9gaPDY0yxeVanRb0kqiR5ZnKfDk3CAuJw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1795937196;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+ b=b0S6ai54Siw8/iMY10nZJ59lPVd3ZozNeBIJyne9cEyKBwe4u+mU203uST/Nj3HagRzR
+ PI4whnbgmM9xHZ9go2zb86sFToYYI3dWmWJ1Axd6n1aMnmu5mBGzqHRO39Iz4y234yrvu
+ cAH8tdwHnwfm+OF/8KbDNaz7wHqRjyMAtjDdxZsP+NOaynduEObMBorW0IuwSaAdCtjM0
+ nxdkP1vjxai5nimE+BbN7I0HxBOtT2qtiveGYDEXEriuIpJlig+4ne5L9N8VMRd2/QRg6
+ NlRlb/qGSS8dgQqc2SsYCKFGzjU6GdMWcTIWR6V4DNDlRxWAtEf2YPU5iPhn0ZP2Zsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 875DA1F00898;
+ Sun, 29 Nov 2026 07:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795936235;
- bh=0mtVmkDOrTGjUnUB+S1cyO+RCrL8mCujdMrCmBCgWPs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Lk3G4mm9KWtlySOAUak6bo9KjwckwcoYBVoNDQKAG6NeM/CJtiSeFw/+kaIlcFalZ
- ZC9B0ocMse+tweVbXPp2YoYCMmOkraC4RUNKvUMkkannk8WvoodocNdK241pX2EANN
- zLrGEIFA8Kwl1mNwg8d6JO4UYaDGoxr5IZetI9QKacS5ci8PNYuBSlXLDT9HzKXeVG
- v6WDwJ0QYqXsJYHpObkQDB83pySrsk2yTiNh7uzbEYXEjVvDbA4q6cTnqL/PqCerhI
- 3nR2b1/kFyh/GLqq9+KnqAs5eIzRc9EnnXqDxbtqG+iIYu1pw8PXeHOlVw+vOGenPb
- LsFpdZ+ws/+nQ==
-Message-ID: <sashiko-outbox-239357@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] accel/qaic: Synchronize access to dbc->bo_lists
-To: "Bilal Hashim" <AeeSec@126.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129065740.864-1-AeeSec@126.com>
-References: <20261129065740.864-1-AeeSec@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:10:34 +0000
+ s=k20260515; t=1795937196;
+ bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=eN9RoN4+Y02iAY6/qUXhRT2FhFHVR0wX6xrf8im6hCS4OVsKhzPywWrksPgFx1IZ1
+ ezQNGpI5EvTsunBxmInmqsmZh6eb8+IbH8Up3YqNN8gP9/ObpFtRlqXsS+a8Inj2q7
+ e+8eahvk/89bmTk0RzfdUZBhdFxNvz4mk/na+wun27UP2JnIHH/NVGDH9hrFlrt0bT
+ TMtl5+GFrofJjxmfKvGjTCxJXY328pS0Zkkrty1Zz1UNlSJagKfiidzfcplw10kOGe
+ hyUpigS7ManI+ctaTkiUunx2wULw1j6ifVopER+wL6eyuUYLuTri/8itEYLJnaX9Gx
+ wzyEDcRVUcToA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id D9DC54E382;
+ Sun, 29 Nov 2026 07:26:25 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay
+ <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:26:23 +0400
+Subject: [PATCH] drm/msm/hdmi: Do not put runtime PM in detect_reg() when
+ resume fails
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-c04-v1-1-3eeebb302b72@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpmxJcRSy0HYwF0kEk0rsrl
+ l/yv3cDYyBkaLIbAp7EtC4JKs/ATf0yoiCfDFrqUildC9abcNIIY33l+9qownhI9RZwoOt7arv
+ ffNgZ3f7OIcYHIcaWtWsAAAA=
+X-Change-ID: 20261129-s2p-c04-4bd8da94154d
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937184; l=1680;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=qHCRxk+S+Fi/MMDBn8fpVw8gUIN7KlSmmXCpe3b2Od4=;
+ b=kX05ueCKtflYTz7Js+2PeE3r8ADQiuyGjq2bAFzDU/UNVIlZGyjSyXJpA116iZeQxXehYAMnh
+ yuCo2lVRCo9BumtFRkHqS73TOjUexr+TzPYvxS8a8SCO8QF0aXyl/V3
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,110 +100,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] accel/qaic: missing Fixes trailer for dbc->bo_lists concurrency
-  fix
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] accel/qaic: missing dma_resv lock in qaic_prepare_import_bo()
-  and qaic_unprepare_import_bo() [1]
---
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-commit 119c19ad9fdb0134dda384da400bc1108d8356d8
-Author: Bilal Hashim <AeeSec@126.com>
+detect_reg() jumps to the out label when pm_runtime_resume_and_get()
+fails and then calls pm_runtime_put(). The failed call did not take a
+usage count, so this drops a reference owned by someone else, or warns
+about an underflow.
 
-> accel/qaic: Synchronize access to dbc->bo_lists
->
-> Each `struct dma_bridge_chan` maintains a `bo_lists` linked list of all
-> sliced BOs attached to that DBC, which is modified in
-> `qaic_attach_slice_bo_ioctl()` via `list_add_tail()` and in
-> `detach_slice_bo()` (called from `qaic_detach_slice_bo_ioctl()` and
-> `release_dbc()`) via `list_del()`.
->
-> However, `dbc->bo_lists` is not protected by any lock. Both
-> `qaic_attach_slice_bo_ioctl()` and `qaic_detach_slice_bo_ioctl()` only
-> hold the per-BO `bo->lock` mutex and shared SRCU read locks
-> (`usr->qddev_lock`, `qdev->dev_lock`, and `dbc->ch_lock`). Two threads
-> from the same user concurrently attaching or detaching different BOs on
-> the same DBC can race on `dbc->bo_lists`, causing linked-list corruption
-> and potential use-after-free when `release_dbc()` later iterates
-> `dbc->bo_lists`.
->
-> Add a dedicated `spinlock_t bo_lists_lock` to `struct dma_bridge_chan`,
-> initialize it in `create_qdev()`, and hold it around `list_add_tail()`
-> in `qaic_attach_slice_bo_ioctl()` and `list_del()` in
-> `detach_slice_bo()`.
->
-> Found by manual code inspection.
->
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Only read the status register and drop the reference when the resume
+succeeded.
 
-[Severity: Low]
-Should this bug fix include Fixes tags for the commits that introduced the
-unlocked list insertion and removal on dbc->bo_lists?
+Fixes: 81aa83419706 ("drm/msm/hdmi: switch to pm_runtime_resume_and_get()")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/gpu/drm/msm/hdmi/hdmi_hpd.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-  Fixes: ff13be830333 ("accel/qaic: Add datapath")
-  Fixes: 217b812364d3 ("accel/qaic: Add QAIC_DETACH_SLICE_BO IOCTL")
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
+index 2cccd9062584..03e33ece890a 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
+@@ -157,13 +157,10 @@ static enum drm_connector_status detect_reg(struct hdmi *hdmi)
+ 	int ret;
+ 
+ 	ret = pm_runtime_resume_and_get(&hdmi->pdev->dev);
+-	if (ret)
+-		goto out;
+-
+-	hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
+-
+-out:
+-	pm_runtime_put(&hdmi->pdev->dev);
++	if (!ret) {
++		hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
++		pm_runtime_put(&hdmi->pdev->dev);
++	}
+ 
+ 	return (hpd_int_status & HDMI_HPD_INT_STATUS_CABLE_DETECTED) ?
+ 			connector_status_connected : connector_status_disconnected;
 
-> diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_dat=
-a.c
-> index 1f0b31fefc447..f65782f3333e2 100644
-> --- a/drivers/accel/qaic/qaic_data.c
-> +++ b/drivers/accel/qaic/qaic_data.c
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c04-4bd8da94154d
 
-[ ... ]
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-> @@ -1903,10 +1905,16 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *d=
-ev, void *data, struct drm_file
-> =20
->  static void detach_slice_bo(struct qaic_device *qdev, struct qaic_bo *bo)
->  {
-> +	struct dma_bridge_chan *dbc =3D bo->dbc;
-> +
->  	qaic_free_slices_bo(bo);
->  	qaic_unprepare_bo(qdev, bo);
->  	qaic_init_bo(bo, true);
 
-[Severity: High]
-This problem wasn't introduced by this patch, but do qaic_prepare_bo() and
-qaic_unprepare_bo() call dma_buf_map_sgt() and dma_buf_unmap_sgt() on
-imported DMA-BUFs without holding attach->dmabuf->resv [1]?
-
-drivers/accel/qaic/qaic_data.c:qaic_prepare_import_bo() {
-	...
-	sgt =3D dma_buf_map_sgt(obj->import_attach, hdr->dir);
-	...
-}
-
-drivers/accel/qaic/qaic_data.c:qaic_unprepare_import_bo() {
-	dma_buf_unmap_sgt(bo->base.import_attach, bo->sgt, bo->dir);
-	bo->sgt =3D NULL;
-}
-
-Both dma_buf_map_sgt() and dma_buf_unmap_sgt() assert
-dma_resv_assert_held(attach->dmabuf->resv), whereas
-qaic_attach_slice_bo_ioctl() and the detach paths only hold bo->lock and
-SRCU read locks.  This triggers a lockdep warning and leaves buffer
-pinning and exporter map/unmap callbacks unsynchronized across drivers
-sharing the DMA-BUF.
-
-In addition, qaic_prepare_bo() overwrites bo->dir, bo->dbc, and
-bo->nr_slice even when qaic_prepare_import_bo() or
-qaic_prepare_export_bo() fails, leaving stale metadata on bo.
-
-[1] https://sashiko.dev/#/bug/linux-9761c613-05ad-4c51-acc6-da4c08a070fd
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129065740.864-=
-1-AeeSec@126.com?part=3D1
