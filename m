@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6DE606A329
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088CB606A32C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIXz72NU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RofLLTIK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E33C310E859;
-	Sun, 29 Nov 2026 12:49:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 516AB10E859
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:49:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5094F10E69A;
+	Sun, 29 Nov 2026 12:54:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 145CB10E69A
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:54:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 60768605E3;
- Sun, 29 Nov 2026 12:49:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60D61F000C1;
- Sun, 29 Nov 2026 12:49:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B980A41FE8;
+ Sun, 29 Nov 2026 12:54:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF7D1F00897;
+ Sun, 29 Nov 2026 12:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795956553;
- bh=gcBLzCE2NRz4UbhzZEKFGhS1Yi/5yJH+9QF3bzFwT6U=;
+ s=k20260515; t=1795956886;
+ bh=+2oY5YY2ES4hGYg5YoyOh89sbVerr3nr2KvMkDYvaIs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dIXz72NUNJKlIvNhjL+8ea9gIYC7WcbPJ5/Dg+XUHI8h4qaBM92moAIHa3GclPD8d
- UH91npKasmhyjOwD9UMBO3Myftfe9by1h9VLjMjJeIkcW0c+f2k0rxHqMDiVZnngFa
- a044KreZIkssqncyER1RnCRMiaOFDohImENO4EZNO7i9gW19PkfTnrkI8mAglZEJt4
- als/kLYC0720hnqxYUl2wCVIoWccHEdVF0WCknYC2TaWRXol+n7yzlIRrbfv9yIPBJ
- v03bTQRpuxRD8PRdYCy2D4xl+bdu+jmxK4kfl9nkAU8q/Y6kHAIO5jYZMsEo4mPBpM
- peiAlxbFCSbzQ==
-Message-ID: <sashiko-outbox-239607@kernel.org>
+ b=RofLLTIK72bNicqxHE1uapQ8y3S8WraGLJAl56rRIf+CLWRnY8nSzUj2ACTho9Fcm
+ 99PcdHfcS2oJeLEZpkth19Rk+IJV0v3vtnW6q2OMXop3slsv5PrflYsQy+h3kURmag
+ PpTvDlFWWceijQkMsmJ9c8GtYi5HmEQ1SjJrxwbIeqTG0VJlJIY3/pRm6ngWPspOwP
+ KI2xWQMUkNiuiV0Zz75CnNYMeV66R57K9vaGswUKfhOWFAJ7feDIZ9SDDl7FzyiEO1
+ clHjyNsteSLfYT9exBAhrlbFJqnF0peFGrTk0JRHG7dlcp7FaOef0Ik9bdFkffsFgt
+ +je2M2NCS+6og==
+Message-ID: <sashiko-outbox-239612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 08/16] drm/spacemit: add Saturn DPU hardware backend
+Subject: Re: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
 To: "Cody Kang" <codykang.hk@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-In-Reply-To: <20261129-k3-display-v4-8-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-8-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:49:11 +0000
+Date: Sun, 29 Nov 2026 12:54:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,200 +61,263 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/spacemit: unmasked IRQ dispatch and early flip event in
-  spacemit_dpu_online_isr()
-- [Medium] drm/spacemit: stale underrun IRQ and ur_mask_armed race in
-  saturn_hee_cfg_ready()
-- [Medium] drm/spacemit: race on cfg_rdy_timer and INT_CFG_RDY in
-  spacemit_dpu_run()
+- [High] drm/spacemit: incomplete teardown in
+  spacemit_drm_master_unbind()
+- [High] drm/spacemit: UAF of devm-allocated priv when drm_device
+  outlives remove
+- [High] drm/spacemit: vblank init ordering in
+  spacemit_drm_master_bind() and race
+- [High] drm/spacemit: premature event arming in
+  spacemit_crtc_atomic_flush() and ISR
 --
 
-commit 6da7eab6a7dc744a64994fe44a0926021ae9c800
+commit e124be165ca1d42bc693534742294e9b826976ad
 Author: Cody Kang <codykang@vsit.ai>
 
-drm/spacemit: add Saturn DPU hardware backend
+drm/spacemit: add Saturn DPU KMS pipeline
 
-This commit adds register-level programming for the SpacemiT Saturn DPU
-hardware backend, covering clock setup, timing generator and composer
-programming, RDMA line-buffer sizing, and interrupt handling.
+This commit adds the atomic KMS CRTC and primary plane implementation,
+component master bind/unbind, and runtime PM callbacks for the SpacemiT
+Saturn DPU.
 
-> diff --git a/drivers/gpu/drm/spacemit/dpu/dpu_saturn.c b/drivers/gpu/drm/=
-spacemit/dpu/dpu_saturn.c
+> diff --git a/drivers/gpu/drm/spacemit/spacemit_crtc.c b/drivers/gpu/drm/s=
+pacemit/spacemit_crtc.c
 > new file mode 100644
-> index 0000000000000..927082c49bfd1
+> index 0000000000000..62b33f959f467
 > --- /dev/null
-> +++ b/drivers/gpu/drm/spacemit/dpu/dpu_saturn.c
+> +++ b/drivers/gpu/drm/spacemit/spacemit_crtc.c
+
 [ ... ]
-> +void spacemit_cfg_rdy_timer_handler(struct timer_list *t)
-> +{
-> +	struct spacemit_crtc *a_crtc =3D timer_container_of(a_crtc, t,
-> +							  cfg_rdy_timer);
-> +
-> +	drm_err_ratelimited(a_crtc->crtc.dev, "CFG_RDY handshake timeout\n");
-> +	/* A CFG_RDY that still comes belongs to no commit any more. */
-> +	saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, false);
-> +	spacemit_dpu_complete_event(a_crtc);
-> +}
-[ ... ]
-> +/* Returns false when none of the pending status bits was this CRTC's. */
-> +bool spacemit_dpu_online_isr(struct spacemit_crtc *a_crtc)
-> +{
-> +	u32 irq_raw, irq_bit, irq_ur_bit, handled;
-> +	struct spacemit_drm_private *priv =3D spacemit_drm_priv(a_crtc->crtc.de=
-v);
-> +	struct spacemit_hw_device *hwdev =3D priv->hwdev;
-> +
-> +	irq_raw =3D saturn_hee_get_int_sts(hwdev);
-> +	irq_bit =3D saturn_hee_get_irq_bit(INT_UNDERRUN);
-> +	irq_ur_bit =3D irq_raw & irq_bit;
-> +	handled =3D irq_ur_bit;
-> +	if (irq_ur_bit && !a_crtc->ur_reported) {
-> +		saturn_hee_clr_int_sts(a_crtc, irq_ur_bit);
-> +		drm_err_ratelimited(a_crtc->crtc.dev, "underrun\n");
-> +		a_crtc->ur_reported =3D true;
-> +	}
-> +	irq_bit =3D saturn_hee_get_irq_bit(INT_CFG_RDY);
-> +	if (irq_raw & irq_bit) {
-> +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-> +		timer_delete(&a_crtc->cfg_rdy_timer);
-> +		a_crtc->ur_reported =3D false;
-> +		saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, false);
-> +		handled |=3D irq_bit;
-> +
-> +		/* The lists are taken: the next vblank completes the commit. */
-> +		spin_lock(&a_crtc->crtc.dev->event_lock);
-> +		if (a_crtc->event) {
-> +			drm_crtc_arm_vblank_event(&a_crtc->crtc, a_crtc->event);
-> +			a_crtc->event =3D NULL;
-> +		}
-> +		spin_unlock(&a_crtc->crtc.dev->event_lock);
-> +	}
-> +	irq_bit =3D saturn_hee_get_irq_bit(INT_VSYNC);
-> +	if (irq_raw & irq_bit) {
-> +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-> +		drm_crtc_handle_vblank(&a_crtc->crtc);
-> +		handled |=3D irq_bit;
-> +	}
 
-[Severity: High]
-Can spacemit_dpu_online_isr() complete a_crtc->event one frame early and
-dispatch masked interrupts?
-
-saturn_hee_get_int_sts() reads raw DPU_ONLINE_IRQ_STS bits without masking
-against DPU_ONLINE_IRQ_MSK, even though status bits latch while masked.
-Because INT_CFG_RDY is handled before INT_VSYNC in the same ISR pass, when
-both bits are set in irq_raw, the INT_CFG_RDY branch calls
-drm_crtc_arm_vblank_event() for current_vblank + 1 and the INT_VSYNC
-branch immediately calls drm_crtc_handle_vblank(), firing the flip event
-on the same interrupt instead of the next vblank.  This unblocks
-drm_atomic_helper_wait_for_flip_done() early, allowing the next commit to
-overwrite the active command-list slot and unmap the old framebuffer while
-it is still scanning out.
-
-> +	irq_bit =3D saturn_hee_get_irq_bit(INT_REST) | irq_ur_bit;
-> +	if (irq_raw & irq_bit) {
-> +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-> +		handled |=3D irq_raw & irq_bit;
-> +	}
-> +
-> +	return handled;
-> +}
-> +
-> +void spacemit_dpu_run(struct drm_crtc *crtc, struct drm_atomic_commit *s=
-tate)
+> +static void spacemit_crtc_atomic_flush(struct drm_crtc *crtc,
+> +				       struct drm_atomic_commit *state)
 > +{
 > +	struct drm_crtc_state *crtc_state =3D
 > +			drm_atomic_get_new_crtc_state(state, crtc);
 > +	struct spacemit_crtc *a_crtc =3D to_spacemit_crtc(crtc);
-> +	struct spacemit_drm_private *priv =3D spacemit_drm_priv(a_crtc->crtc.de=
-v);
-> +	struct spacemit_hw_device *hwdev =3D priv->hwdev;
+> +	struct spacemit_drm_private *priv =3D spacemit_drm_priv(crtc->dev);
+> +	int idx;
 > +
-> +	saturn_hee_conf_dpuctrl(crtc, state);
+> +	/*
+> +	 * The event releases the next commit, which rewrites the other
+> +	 * command list and points the engine at it. Hold the event until
+> +	 * CFG_RDY says the engine has taken this commit's lists; the
+> +	 * interrupt then arms it for the following vblank.
+> +	 */
+> +	spin_lock_irq(&crtc->dev->event_lock);
+> +	if (crtc_state->event) {
+> +		if (drm_crtc_vblank_get(crtc) =3D=3D 0)
+> +			a_crtc->event =3D crtc_state->event;
+> +		else
+> +			drm_crtc_send_vblank_event(crtc, crtc_state->event);
+> +		crtc_state->event =3D NULL;
+> +	}
+> +	spin_unlock_irq(&crtc->dev->event_lock);
 > +
-> +	/* flush all config register writes before CFG_RDY is raised */
-> +	mb();
-> +
-> +	/* Ack first: one left by a commit that timed out is not this one's. */
-> +	saturn_hee_clr_int_sts(a_crtc, saturn_hee_get_irq_bit(INT_CFG_RDY));
-> +	saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, true);
-> +
-> +	mod_timer(&a_crtc->cfg_rdy_timer,
-> +		  jiffies + msecs_to_jiffies(SATURN_CFG_RDY_TIMEOUT_MS));
-> +	saturn_hee_cfg_ready(a_crtc, hwdev);
-
-[Severity: Medium]
-Can an in-flight spacemit_cfg_rdy_timer_handler() or a late INT_CFG_RDY
-from a timed-out commit race with spacemit_dpu_run()?
-
-CPU0 (<softirq>)                  CPU1
-spacemit_cfg_rdy_timer_handler()
-  drm_err_ratelimited(...)
-                                  <hardirq>
-                                  spacemit_dpu_online_isr()
-                                    timer_delete(&a_crtc->cfg_rdy_timer)
-                                    drm_crtc_arm_vblank_event(...)
-                                    drm_crtc_handle_vblank(...)
-                                  spacemit_crtc_atomic_flush()
-                                    a_crtc->event =3D ...
-                                    spacemit_dpu_run()
-                                      saturn_hee_enable_irq(..., true)
-  saturn_hee_enable_irq(..., false)
-  spacemit_dpu_complete_event(a_crtc)  <-- completes new commit's event
-
-timer_delete() in spacemit_dpu_online_isr() does not wait for a running
-timer callback, so spacemit_cfg_rdy_timer_handler() can mask the next
-commit's INT_CFG_RDY and complete its a_crtc->event before hardware
-consumes its command lists.  In addition, spacemit_dpu_run() unmasks
-INT_CFG_RDY before mod_timer() and saturn_hee_cfg_ready(), so a late
-CFG_RDY from a prior timed-out commit firing in that window deletes the
-timer before it is armed, masks INT_CFG_RDY, and leaves cfg_rdy_timer
-running with INT_CFG_RDY disabled.
-
-> diff --git a/drivers/gpu/drm/spacemit/dpu/dpu_saturn_hee.c b/drivers/gpu/=
-drm/spacemit/dpu/dpu_saturn_hee.c
-> new file mode 100644
-> index 0000000000000..209845f635c93
-> --- /dev/null
-> +++ b/drivers/gpu/drm/spacemit/dpu/dpu_saturn_hee.c
-[ ... ]
-> +void saturn_hee_cfg_ready(struct spacemit_crtc *a_crtc,
-> +			  struct spacemit_hw_device *hwdev)
-> +{
-> +	u32 base =3D DPU_SCENE_CTL_ADDR(COMPOSER1);
-> +
-> +	saturn_hee_enable_irq(a_crtc, INT_UNDERRUN, true);
-> +	a_crtc->ur_mask_armed =3D true;
-> +	dpu_write(hwdev, DPU_CTL_REG, base, both_cfg_rdy, 1);
+> +	/* clocks_on is false here only after a failed power-up. */
+> +	if (priv->clocks_on && drm_dev_enter(crtc->dev, &idx)) {
+> +		spacemit_dpu_run(crtc, state);
+> +		drm_dev_exit(idx);
+> +	} else {
+> +		spacemit_dpu_complete_event(a_crtc);
+> +	}
 > +}
 
-[Severity: Medium]
-Does saturn_hee_cfg_ready() immediately fire on a stale underrun bit and
-race on a_crtc->ur_mask_armed?
+[Severity: High]
+Can spacemit_dpu_online_isr() arm and complete a_crtc->event before the
+DPU has taken and scanned out the new command lists?
 
-After an underrun is logged and INT_UNDERRUN is masked by
-saturn_hee_clr_int_sts(), further underrunning scanlines re-latch
-DPU_INT_FRM_TIMING_UNFLOW in DPU_ONLINE_IRQ_STS.  On the next commit,
-saturn_hee_cfg_ready() unmasks INT_UNDERRUN without clearing
-DPU_ONLINE_IRQ_STS first and before setting a_crtc->ur_mask_armed =3D true
-(as does saturn_hee_irq_enable()):
+spacemit_crtc_atomic_flush() publishes a_crtc->event and drops
+event_lock before spacemit_dpu_run() clears stale INT_CFG_RDY status and
+raises both_cfg_rdy:
 
-saturn_hee_cfg_ready()
-  saturn_hee_enable_irq(a_crtc, INT_UNDERRUN, true)
-  <hardirq>
-    spacemit_dpu_online_isr()
-      saturn_hee_clr_int_sts(..., irq_ur_bit)
-        if (... && a_crtc->ur_mask_armed)  <-- still false; stays unmasked
-  a_crtc->ur_mask_armed =3D true
+drivers/gpu/drm/spacemit/dpu/dpu_saturn.c:spacemit_dpu_run() {
+	...
+	saturn_hee_conf_dpuctrl(crtc, state);
 
-Even if a_crtc->ur_mask_armed =3D true is written before the interrupt is
-taken, a_crtc->ur_reported is still true until INT_CFG_RDY fires, so the
-stale underrun triggers spacemit_dpu_online_isr(), skips logging, and is
-cleared at the end of the ISR via saturn_hee_clr_int_sts(), which masks
-INT_UNDERRUN and disarms ur_mask_armed before the new commit takes effect.
+	/* Ack first: one left by a commit that timed out is not this one's. */
+	saturn_hee_clr_int_sts(a_crtc, saturn_hee_get_irq_bit(INT_CFG_RDY));
+	saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, true);
+	...
+	saturn_hee_cfg_ready(a_crtc, hwdev);
+}
+
+Because spacemit_dpu_online_isr() reads unmasked status from
+DPU_ONLINE_IRQ_STS and handles INT_CFG_RDY before INT_VSYNC, an interrupt
+that fires with a leftover INT_CFG_RDY bit set (or at the frame boundary
+when INT_CFG_RDY and INT_VSYNC are both pending) arms a_crtc->event for
+vblank->count + 1 and immediately delivers it via
+drm_crtc_handle_vblank() in the same ISR call:
+
+drivers/gpu/drm/spacemit/dpu/dpu_saturn.c:spacemit_dpu_online_isr() {
+	...
+	irq_bit =3D saturn_hee_get_irq_bit(INT_CFG_RDY);
+	if (irq_raw & irq_bit) {
+		...
+		if (a_crtc->event) {
+			drm_crtc_arm_vblank_event(&a_crtc->crtc, a_crtc->event);
+			a_crtc->event =3D NULL;
+		}
+		spin_unlock(&a_crtc->crtc.dev->event_lock);
+	}
+	irq_bit =3D saturn_hee_get_irq_bit(INT_VSYNC);
+	if (irq_raw & irq_bit) {
+		saturn_hee_clr_int_sts(a_crtc, irq_bit);
+		drm_crtc_handle_vblank(&a_crtc->crtc);
+		handled |=3D irq_bit;
+	}
+	...
+}
+
+Completing the event early signals flip_done before the hardware finishes
+with the previous buffers, allowing the next commit to overwrite the
+in-use slot in the two-entry command-list ring and clean up the active
+framebuffer.
+
+[ ... ]
+
+> +	ret =3D drm_mode_config_create_initial_state(drm);
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to create the initial state\n");
+> +		goto err_unbind_all;
+> +	}
+> +
+> +	ret =3D drm_vblank_init(drm, drm->mode_config.num_crtc);
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to initialize vblank\n");
+> +		goto err_unbind_all;
+> +	}
+
+[Severity: High]
+Does calling drm_mode_config_create_initial_state() before
+drm_vblank_init() leave vblank enabled on the initially disabled CRTC and
+allow spacemit_crtc_enable_vblank() to race with runtime PM?
+
+drm_mode_config_create_initial_state() only calls drm_crtc_vblank_reset()
+when drm_dev_has_vblank(drm) is already true.  Because drm_vblank_init()
+has not run yet, the disabled CRTC is left with vblank->inmodeset =3D=3D 0
+instead of 1, so DRM_IOCTL_WAIT_VBLANK can invoke
+spacemit_crtc_enable_vblank() before drm_crtc_vblank_on() is called.
+
+Furthermore, spacemit_crtc_enable_vblank() only checks
+READ_ONCE(priv->clocks_on) without synchronization against
+spacemit_dpu_runtime_suspend() (which only waits on
+synchronize_irq(priv->irq_online)):
+
+CPU0                                    CPU1
+spacemit_crtc_enable_vblank()           spacemit_dpu_runtime_suspend()
+  if (!READ_ONCE(priv->clocks_on))
+                                          WRITE_ONCE(priv->clocks_on, false=
+);
+                                          synchronize_irq(priv->irq_online);
+                                          reset_control_bulk_assert(...);
+                                          clk_bulk_disable_unprepare(...);
+  saturn_hee_clr_int_sts(...)  <-- MMIO write to clock-gated DPU stalls bus
+
+During spacemit_crtc_atomic_enable(), spacemit_dpu_runtime_resume() also
+sets priv->clocks_on =3D true before spacemit_dpu_init() and
+drm_crtc_vblank_on(), allowing a concurrent drm_vblank_get() to unmask
+INT_VSYNC before the timing generator is initialized.
+
+[ ... ]
+
+> +static void spacemit_drm_master_unbind(struct device *dev)
+> +{
+> +	struct spacemit_drm_private *priv =3D dev_get_drvdata(dev);
+> +	struct drm_device *drm =3D priv->ddev;
+> +
+> +	/*
+> +	 * A process may keep the card open past this point. Unplug, so that
+> +	 * its ioctls fail and the drm_dev_enter() sections keep off the
+> +	 * registers. The commits that follow still turn the outputs off: the
+> +	 * CRTC drops its runtime PM reference, and the suspend resets the DPU.
+> +	 * The interrupt stays alive until then, for a commit that was already
+> +	 * waiting on it.
+> +	 */
+> +	drm_dev_unplug(drm);
+> +	/* An open file keeps the drm_device, and its poll worker, alive. */
+> +	drm_kms_helper_poll_fini(drm);
+> +	drm_atomic_helper_shutdown(drm);
+> +
+> +	disable_irq(priv->irq_online);
+> +	/*
+> +	 * A shutdown commit that failed has not stopped the watchdog of a
+> +	 * commit still waiting for CFG_RDY, and the CRTC is freed once unbind
+> +	 * returns.
+> +	 */
+> +	timer_shutdown_sync(&priv->a_crtc->cfg_rdy_timer);
+> +
+> +	component_unbind_all(dev, drm);
+> +
+> +	/* .shutdown and a later re-bind must not touch the stale instance. */
+> +	priv->ddev =3D NULL;
+> +	priv->a_crtc =3D NULL;
+> +}
+
+[Severity: High]
+What completes priv->a_crtc->event and stops DPU DMA when
+spacemit_drm_master_unbind() runs?
+
+If a commit is waiting for CFG_RDY when drm_atomic_helper_shutdown()
+fails, disable_irq() and timer_shutdown_sync() stop both paths that call
+spacemit_dpu_complete_event(), leaking priv->a_crtc->event and its vblank
+reference and leaving flip_done unsignaled (along with the CRTC's runtime
+PM reference).
+
+Even when drm_atomic_helper_shutdown() succeeds, calling drm_dev_unplug()
+first makes drm_dev_enter() in spacemit_crtc_atomic_disable() and
+spacemit_plane_atomic_disable() return false, skipping
+spacemit_dpu_uninit() and spacemit_plane_off().  Hardware shutdown then
+relies entirely on spacemit_dpu_runtime_suspend(), so if runtime suspend
+does not run (for example when power/control is set to "on" or shutdown
+failed), the DPU remains clocked and out of reset while component unbind
+releases the drm_device and frees the command-list rings via
+dma_free_coherent().
+
+[ ... ]
+
+> +static int spacemit_dpu_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	const struct spacemit_hw_device *hwdev_template;
+> +	struct spacemit_drm_private *priv;
+> +	int ret;
+> +
+> +	/* A display MMU entry holds a 26-bit page frame number. */
+> +	ret =3D dma_set_mask_and_coherent(dev, DMA_BIT_MASK(38));
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to set DMA mask\n");
+> +
+> +	priv =3D devm_kzalloc_obj(dev, *priv);
+> +	if (!priv)
+> +		return -ENOMEM;
+> +	priv->dev =3D dev;
+> +	dev_set_drvdata(dev, priv);
+> +
+> +	/* The match data is shared const; the MMIO mapping is per-instance. */
+> +	hwdev_template =3D device_get_match_data(dev);
+> +	if (!hwdev_template)
+> +		return -ENODEV;
+> +	priv->hwdev =3D devm_kmemdup(dev, hwdev_template,
+> +				   sizeof(*hwdev_template), GFP_KERNEL);
+
+[Severity: High]
+Can sdrm->priv be dereferenced after it is freed if an open DRM file
+outlives spacemit_dpu_remove()?
+
+priv and priv->hwdev are allocated with devm on the platform device, so
+they are freed as soon as spacemit_dpu_remove() finishes, whereas
+sdrm->base (the drm_device) stays alive until the last open file
+descriptor is closed.  KMS and vblank callbacks on that drm_device still
+dereference sdrm->priv via spacemit_drm_priv() before or without
+drm_dev_enter() =E2=80=94 for example in spacemit_crtc_atomic_flush()
+(priv->clocks_on), spacemit_plane_atomic_check() (priv->hwdev), and
+spacemit_crtc_disable_vblank() from the vblank disable timer =E2=80=94 caus=
+ing a
+use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-k3-display=
--v4-0-ce6cf7988202@gmail.com?part=3D8
+-v4-0-ce6cf7988202@gmail.com?part=3D9
