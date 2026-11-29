@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C70B606A33A
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 11:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA95606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBo1HFt/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYBaRHkV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CDF2C10E0D5;
-	Sun, 29 Nov 2026 11:58:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A77DE10E0D5
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 11:58:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F8F410E7F4;
+	Sun, 29 Nov 2026 12:00:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 93FD810E7F4
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:00:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 63CC040E0D;
- Sun, 29 Nov 2026 11:58:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A7D1F00896;
- Sun, 29 Nov 2026 11:58:06 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 840FF611AF;
+ Sun, 29 Nov 2026 12:00:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B582B1F00897;
+ Sun, 29 Nov 2026 12:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795953487;
- bh=iZouImZSuy5cAajB8ztXjeUPmnZBTrIANGFacZiJ+DI=;
+ s=k20260515; t=1795953611;
+ bh=RT8848ZlwI3wZRINNRrI47VObbVeT/p+ECqayrJQRYQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UBo1HFt/MZLFYxHOYHhHEErvyOgmm0xcCp3k79lYIBOfABtjMaXYUOFjQFqtgmKqE
- 5flHec8aGNua5Ngvdb2H87q4XTcbZlm2hbhAXQTNc/86uPYEkWG82dnwmg9W5wuGYo
- /aQLj4SGfO560sIwezb3I+X8Dlvwj8FiYJXUy5iyBc2NUnr5Lu6ZgJ7jpXSm+MEAU7
- ZSGxAYcXg8pFX8ByRghh1JNbhgYznXrA8dO4RPxajy8J5SGyEydxusylHXiOf/AF9p
- 4hSS1oS0ye2PCScek6ulwpCCGowR+8rGnKbfQuoXwNdKHwG/PbgDRH5b7/mk2332TP
- U74ChJMkiyHZw==
-Message-ID: <sashiko-outbox-239562@kernel.org>
+ b=kYBaRHkVV/zPEnjyMgnnlYEv4y+hVaV7RSR5ju1eSVkG7JpLJokM5/a/LgE4z5zkH
+ WSxi7TwqiEvmpm0yFhIpqhh+JtHTX4o7ekRIZptJ6uVPhZK2vgYS9V2xPmxUve+zTA
+ Mvqj7KC3DaLBLxJdNi9sp2uD6llrjunmW4dffeJT4wV1ngiuCgL2S3hpdW26dIJkpw
+ H8qC/8VavpjKCeEVWR3l5jbLEzkH5AKb4N0vTm0DQMQKJZm7FYsdbYPG9Q2RQ7JyY7
+ W8oDL0dFigmejkz30JiKwIyJHxg0NIFjaLMYzsbFzHSEuPqMqBA9K/1oo81HzigYaH
+ YXV7aomor+d4A==
+Message-ID: <sashiko-outbox-239564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 08/14] accel/thames: Add IOCTLs for job creation and
- submission
+Subject: Re: [PATCH v4 09/14] accel/thames: Recover from faults and timeouts
 To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261129-thames-v4-8-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-9-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-8-003b1e3365bf@tomeuvizoso.net>
+ <20261129-thames-v4-9-003b1e3365bf@tomeuvizoso.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 11:58:06 +0000
+Date: Sun, 29 Nov 2026 12:00:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,388 +59,593 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] accel/thames: jobs scheduled and submitted to offline cores in
-  thames_job_run()
-- [High] accel/thames: use-after-free write to job->handle in
-  thames_ioctl_job_create()
-- [High] accel/thames: use-after-free of tdev in async
-  thames_sched_job_cleanup()
-- [Medium] accel/thames: missing seqno check and fence race in
-  thames_core_idles()
-- [Medium] accel/thames: premature ring validation before attach in
-  thames_job_init()
-- [Medium] accel/thames: per-job sched_lock in thames_job_push()
-  interleaves batches
-- [Low] accel/thames: wrong errno for zero BO handle in
-  thames_ioctl_job_create()
+- [High] accel/thames: stale fault_records read in thames_core_idles()
+  and timeout
+- [High] accel/thames: race between thames_core_subdev_stop() and
+  timeout recovery
+- [High] accel/thames: race between thames_job_run() and
+  thames_core_subdev_stop()
+- [High] accel/thames: false completion_stuck on seqno 0 in
+  thames_job_timedout()
+- [High] accel/thames: race in thames_job_complete() re-arming TDR
+  during suspend/drain
+- [Medium] accel/thames: missing ring check and table rewrites in
+  thames_core_reset()
+- [Medium] accel/thames: lost immediate fault recovery in
+  thames_job_timedout()
+- [Medium] accel/thames: premature release of bad job before reset in
+  thames_job_recover()
+- [Medium] accel/thames: missing completion_stuck check in
+  thames_job_cancel()/complete()
+- [Low] accel/thames: lost error code on resubmission failure in
+  thames_job_recover()
 --
 
-commit 7d6bd35f5090915009121f7b7696eb28f979bf94
+commit 868a9169441152079b6e90fccf0327d93f948e02
 Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-accel/thames: Add IOCTLs for job creation and submission
+accel/thames: Recover from faults and timeouts
 
-This commit adds DRM_IOCTL_THAMES_JOB_CREATE, DRM_IOCTL_THAMES_JOB_SUBMIT,
-and DRM_IOCTL_THAMES_JOB_DESTROY along with per-core DRM GPU scheduler
-instances to validate and run jobs on the DSP cores.
+This commit adds fault record queries, context banning after repeated job
+faults, and timeout and firmware fault recovery via remoteproc reset.
 
 > diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/th=
 ames_core.c
-> index 63eabbfaf4966..73350784979ec 100644
+> index 73350784979ec..512de3d880d01 100644
 > --- a/drivers/accel/thames/thames_core.c
 > +++ b/drivers/accel/thames/thames_core.c
 [ ... ]
-> @@ -357,14 +359,36 @@ static void thames_core_free_doorbell(struct thames=
-_core *core)
->  	core->mbox_chan =3D NULL;
+> @@ -430,6 +433,19 @@ static void thames_core_subdev_stop(struct rproc_sub=
+dev *subdev, bool crashed)
+>  		dev_warn(core->dev, THAMES_CORE_FMT
+>  			 " is stopped through remoteproc; it is offline until remoteproc star=
+ts it again\n",
+>  			 THAMES_CORE_ARG(core));
+> +
+> +	/* Its fence lock may be held by a thread that never returns. */
+> +	if (core->completion_stuck)
+> +		return;
+> +
+> +	if (!crashed &&
+> +	    read_poll_timeout(thames_core_idles, idle, idle, USEC_PER_MSEC,
+> +			      THAMES_IDLE_TIMEOUT_MS * USEC_PER_MSEC, false, core))
+> +		dev_crit(core->dev, THAMES_CORE_FMT " is not known to idle; remoteproc=
+ stops it all the same\n",
+> +			 THAMES_CORE_ARG(core));
+> +
+> +	thames_job_complete(core);
+> +	thames_job_fail_submitted(core);
 >  }
-> =20
-> +/* With every core offline all stay ready, so an entity keeps a run queu=
-e. */
-> +static void thames_core_update_sched_ready(struct thames_device *tdev)
-> +{
-> +	bool any_online =3D false;
-> +	unsigned int i;
-> +
-> +	guard(mutex)(&tdev->sched_lock);
-> +
-> +	for (i =3D 0; i < tdev->num_cores; i++)
-> +		any_online |=3D !thames_core_is_dead(&tdev->cores[i]);
-> +
-> +	for (i =3D 0; i < tdev->num_cores; i++)
-> +		tdev->cores[i].sched.ready =3D !any_online ||
-> +					     !thames_core_is_dead(&tdev->cores[i]);
-> +}
 
 [Severity: High]
-Can jobs still be scheduled and pushed onto the hardware ring of an offline
-core?
+Can thames_core_subdev_stop() race with thames_job_timedout() and
+thames_job_recover() on tdev->reset_wq?
 
-drm_sched_entity_select_rq() only re-runs drm_sched_pick_best() when the
-entity's job_queue is empty and entity->last_scheduled has already
-signaled.  If a core goes offline while an entity has a job in flight or
-queued, or when all cores are offline (!any_online sets sched.ready =3D true
-on every core), new submissions stay on the dead core's scheduler.  Because
-thames_job_run() does not check thames_core_is_dead(core), it writes the
-job into core->ipc->ring, advances ring->tail and core->ring_tail, and
-queues the job on core->submitted, where it hangs until reboot (or is
-discarded without running when the firmware empties the ring on a later
-remoteproc boot, only to have thames_job_complete() signal its fence as
-succeeded once a later job advances fence.seqno).
+Unlike thames_job_suspend() and thames_job_drain(),
+thames_core_subdev_stop() does not stop the scheduler workqueues or
+cancel core->sched.work_tdr.  In thames_job_timedout(), core->job_lock is
+released after looking up oldest and before calling
+thames_job_recover(core, sched_job, oldest, &record):
 
-Also, when one core is offline and another is online, setting sched.ready =
-=3D
-false while leaving the scheduler in tdev->sched_list causes
-drm_sched_pick_best() to emit an un-ratelimited DRM_WARN("scheduler %s is
-not ready, skipping") on every job submission from an idle entity.
+CPU0 (remoteproc stop)            CPU1 (reset_wq)
+thames_core_subdev_stop()         thames_job_timedout()
+                                    lock(&core->job_lock)
+                                    oldest =3D list_first_entry_or_null(...)
+                                    unlock(&core->job_lock)
+  thames_job_fail_submitted()
+    lock(&core->job_lock)
+    list_splice_init(&core->submitted,
+                     &lost)
+    unlock(&core->job_lock)
+    list_for_each_entry(job, &lost,
+                        node)
+                                    thames_job_recover(..., oldest, ...)
+                                      lock(&core->job_lock)
+                                      list_del_init(&bad->node)
+                                        <-- corrupts CPU0's unlocked
+                                            lost list traversal
+                                      unlock(&core->job_lock)
+      thames_job_fail_done_fence()
+                                      dma_fence_set_error(bad->done_fence,
+                                                          -EIO)
+                                        <-- WARN_ON on already-signaled
+                                            fence
+                                      thames_sched_job_put(bad)
+                                        <-- double put / use-after-free
 
-Note that a later patch in this series (commit "accel/thames: Recover from
-faults and timeouts") adds a thames_core_is_dead() check in
-thames_job_run() and fails core->submitted on stop, but
-thames_core_update_sched_ready() still triggers the DRM_WARN in
-drm_sched_pick_best() and still leaves entities with in-flight or queued
-jobs bound to the offline core's run queue.
+Even without a concurrent remoteproc stop, if thames_mbox_rx() ->
+thames_job_complete() completes the job after thames_job_timedout() drops
+core->job_lock, thames_job_timedout() still takes the healthy core
+offline.
 
 [ ... ]
-> @@ -595,6 +630,25 @@ void thames_core_fini(struct thames_core *core)
->  	core->of_node =3D NULL;
+
+> @@ -649,11 +675,50 @@ bool thames_core_idles(struct thames_core *core)
+>  	return READ_ONCE(record->kind) =3D=3D DRM_THAMES_FAULT_FIRMWARE;
 >  }
 > =20
-> +/*
-> + * The system firmware accepts a stop only of a core in IDLE.  The firmw=
-are
-> + * idles once it has taken every entry on the Ring, and after its own fa=
-ult,
-> + * which leaves the head on the faulting entry.
-> + */
-> +bool thames_core_idles(struct thames_core *core)
+> +/* Runs on reset_wq, the ordered queue the timeout handler runs on. */
+> +int thames_core_reset(struct thames_core *core)
 > +{
-> +	u32 head =3D READ_ONCE(core->ipc->ring.head);
-> +	u32 slot =3D head % THAMES_RING_DEPTH;
-> +	struct thames_fault_record *record =3D &core->ipc->fault_records[slot];
+> +	struct thames_caps caps =3D {};
+> +	struct rproc *rproc =3D core->rproc;
+> +	bool idle;
+> +	int err;
 > +
-> +	if (head =3D=3D core->ring_tail)
-> +		return true;
-> +
-> +	/* Read the fault record after the head that says it is there. */
-> +	rmb();
-> +	return READ_ONCE(record->kind) =3D=3D DRM_THAMES_FAULT_FIRMWARE;
-> +}
-> +
->  /*
->   * rproc_shutdown() stops the core only when it drops the last power cou=
-nt.  The
->   * core holds one: the count remoteproc took to boot or attach it, or th=
-e one
-> @@ -606,6 +660,10 @@ int thames_core_suspend(struct thames_core *core)
->  	struct rproc *rproc =3D core->rproc;
->  	int err;
-> =20
-> +	err =3D thames_job_suspend(core);
-> +	if (err)
-> +		return err;
-> +
->  	if (core->suspended)
->  		return 0;
-
-[Severity: Medium]
-Does thames_core_idles() match a stale fault record from an earlier ring
-wrap, or return true before core->ipc->fence.seqno has caught up?
-
-In thames_abi.h, struct thames_fault_record notes that @seqno distinguishes
-a fault record from one an earlier job left in the same ring slot, but
-thames_core_idles() checks record->kind =3D=3D DRM_THAMES_FAULT_FIRMWARE
-without verifying record->seqno against
-core->ipc->ring.entries[slot].host.seqno.  If an earlier job left
-DRM_THAMES_FAULT_FIRMWARE in that slot, thames_core_idles() returns true
-while the current job is still running, and even on a current
-DRM_THAMES_FAULT_FIRMWARE fault the faulting job remains on
-core->submitted, causing thames_job_suspend() to fail suspend with -EBUSY.
-
-In addition, as noted in thames_job_init(), the firmware advances ring.head
-before writing core->ipc->fence.seqno.  If thames_core_idles() observes
-head =3D=3D core->ring_tail before fence.seqno is written, thames_job_suspe=
-nd()
-stops polling, runs thames_job_complete() once, sees core->submitted
-non-empty, and fails suspend with -EBUSY.  Calling thames_job_suspend()
-before checking core->suspended or thames_core_is_dead() also causes
-suspend to poll and fail on an offline core (though commit "accel/thames:
-Recover from faults and timeouts" later in the series adds a dead-core
-check inside thames_job_suspend()).
-
-> diff --git a/drivers/accel/thames/thames_job.c b/drivers/accel/thames/tha=
-mes_job.c
-> new file mode 100644
-> index 0000000000000..ee0a883065f97
-> --- /dev/null
-> +++ b/drivers/accel/thames/thames_job.c
-[ ... ]
-> +int thames_job_init(struct thames_core *core)
-> +{
-[ ... ]
-> +	/*
-> +	 * Both indices run free, so only a tail not at the head is wrong: the
-> +	 * previous instance's entries are still pending.  The Fence may trail
-> +	 * the head by one entry, the firmware moving the head first.
-> +	 */
-> +	head =3D READ_ONCE(core->ipc->ring.head);
-> +	tail =3D READ_ONCE(core->ipc->ring.tail);
-> +	before =3D (head - 1) % THAMES_RING_DEPTH;
-> +
-> +	if (tail !=3D head) {
-> +		dev_err(core->dev, "Ring on " THAMES_CORE_FMT
-> +			" has %u pending entries (tail %u, head %u); not attaching\n",
-> +			THAMES_CORE_ARG(core), tail - head, tail, head);
+> +	err =3D read_poll_timeout(thames_core_idles, idle, idle, USEC_PER_MSEC,
+> +				THAMES_IDLE_TIMEOUT_MS * USEC_PER_MSEC, false, core);
+> +	if (err) {
+> +		dev_crit(core->dev, THAMES_CORE_FMT " is not known to idle; not stoppi=
+ng it\n",
+> +			 THAMES_CORE_ARG(core));
 > +		return -EBUSY;
 > +	}
 > +
-> +	/* Read the Fence and the entry after the head and the tail. */
-> +	rmb();
-> +	fence =3D READ_ONCE(core->ipc->fence.seqno);
-> +	before_seqno =3D core->ipc->ring.entries[before].host.seqno;
-> +	last =3D max(fence, before_seqno);
+> +	dev_warn(core->dev, "Resetting " THAMES_CORE_FMT "\n", THAMES_CORE_ARG(=
+core));
 > +
-> +	core->ring_tail =3D head;
-> +	core->emit_seqno =3D last;
+> +	err =3D thames_core_rproc_shutdown(core);
+> +	if (!err && rproc->state !=3D RPROC_OFFLINE) {
+> +		dev_err(core->dev, THAMES_CORE_FMT " is kept running by another power =
+count; not resetting it\n",
+> +			THAMES_CORE_ARG(core));
+> +		thames_core_rproc_boot(core);
+> +		return -EBUSY;
+> +	}
+> +	if (err)
+> +		return err;
+> +
+> +	err =3D thames_core_rproc_boot(core);
+> +	if (err)
+> +		return err;
+> +
+> +	err =3D thames_core_wait_handshake(core);
+> +	if (err)
+> +		return err;
+> +
+> +	return thames_core_read_handshake(core, &caps);
+> +}
 
 [Severity: Medium]
-Should the ring head/tail check and core->emit_seqno initialization happen
-in thames_core_attach() rather than thames_job_init()?
+Should thames_core_reset() verify that the ring is empty, update
+core->ring_tail, and rewrite the context and transfer tables after
+reading the handshake?
 
-thames_core_init() calls thames_job_init() during probe before
-thames_core_add_subdev() checks whether the remoteproc is running.  Because
-core->ipc is persistent reserved memory and the firmware only empties the
-ring when it boots, probing while a core is RPROC_OFFLINE with stale
-ring.tail !=3D ring.head (after a prior firmware fault or stop, or before t=
-he
-first boot) fails thames_core_init() with -EBUSY and permanently drops the
-core.  Conversely, if an offline core passes thames_job_init() and boots
-later, thames_core_attach() updates core->ring_tail but never refreshes
-core->emit_seqno from the IPC ring and fence.
+Because thames_core_rproc_boot() sets core->rproc_caller =3D current,
+thames_core_subdev_start() returns early without calling
+thames_core_attach().  Unlike thames_core_attach() and
+thames_core_resume(), thames_core_reset() does not check that head =3D=3D
+tail, does not set core->ring_tail =3D head, does not call
+thames_context_rewrite_entries(core) (which bumps mapping_generation so
+the restarted firmware invalidates its TLB) or
+thames_transfers_rewrite(core), and does not reset
+core->unfinished_seqno =3D 0.
+
+> diff --git a/drivers/accel/thames/thames_job.c b/drivers/accel/thames/tha=
+mes_job.c
+> index ee0a883065f97..33c9063782acd 100644
+> --- a/drivers/accel/thames/thames_job.c
+> +++ b/drivers/accel/thames/thames_job.c
+[ ... ]
+> +/*
+> + * The firmware faulted with its Ring empty: it writes the record at its=
+ head's
+> + * slot under that slot's stale seqno and takes no doorbell after.
+> + */
+> +static bool thames_job_read_empty_ring_fault(struct thames_core *core, s=
+truct thames_sched_job *job,
+> +					     struct thames_fault_record *record)
+> +{
+> +	u32 head =3D READ_ONCE(core->ipc->ring.head);
+> +
+> +	if (head % THAMES_RING_DEPTH !=3D job->ring_index)
+> +		return false;
+> +
+> +	/* Read the fault record after the head that says it is there. */
+> +	rmb();
+> +	memcpy(record, &core->ipc->fault_records[job->ring_index], sizeof(*reco=
+rd));
+> +
+> +	return record->kind =3D=3D DRM_THAMES_FAULT_FIRMWARE;
+> +}
+
+[Severity: High]
+Can stale DRM_THAMES_FAULT_FIRMWARE records in core->ipc->fault_records[]
+cause thames_core_idles() and thames_job_read_empty_ring_fault() to
+misclassify later jobs when the ring wraps around?
+
+Nothing clears core->ipc->fault_records[slot].kind after a fault record is
+consumed or before a new job is written to that slot, and neither
+thames_core_idles() nor thames_job_read_empty_ring_fault() checks
+record->seqno:
+
+drivers/accel/thames/thames_core.c:thames_core_idles() {
+	u32 head =3D READ_ONCE(core->ipc->ring.head);
+	u32 slot =3D head % THAMES_RING_DEPTH;
+	struct thames_fault_record *record =3D &core->ipc->fault_records[slot];
+
+	if (head =3D=3D core->ring_tail)
+		return true;
+
+	/* Read the fault record after the head that says it is there. */
+	rmb();
+	return READ_ONCE(record->kind) =3D=3D DRM_THAMES_FAULT_FIRMWARE;
+}
+
+Once a slot holds a DRM_THAMES_FAULT_FIRMWARE record, when the 64-entry
+ring wraps back to that slot, thames_core_idles() returns true while the
+core is actively executing the new job (causing thames_core_subdev_stop()
+to stop waiting early or thames_job_suspend() to fail system suspend with
+-EBUSY).  If a later job at that slot hangs without writing a fault
+record, thames_job_read_fault() rejects the stale seqno and
+thames_job_timedout() falls through to thames_job_read_empty_ring_fault(),
+which matches the old DRM_THAMES_FAULT_FIRMWARE record and calls
+thames_job_recover(core, sched_job, NULL, &record), resetting the core and
+re-running the hung job without blaming it or counting it towards the
+context ban.
+
+Clearing core->ipc->fault_records[index].kind in thames_job_hw_submit()
+and after consuming an empty-ring fault in thames_job_recover() would
+prevent stale matches.
 
 [ ... ]
-> +void thames_job_fini(struct thames_core *core)
-> +{
-> +	struct thames_sched_job *job;
-> +	u64 first =3D U64_MAX, last =3D 0;
-> +	size_t kept;
+
+> @@ -183,6 +314,19 @@ void thames_job_complete(struct thames_core *core)
+>  		trace_thames_job_done(core, job, signalled);
+>  		thames_sched_job_put(job);
+>  	}
 > +
-> +	drm_sched_fini(&core->sched);
-> +
-> +	guard(mutex)(&core->job_lock);
-> +
-> +	kept =3D list_count_nodes(&core->held);
-> +	if (!kept)
-> +		return;
-> +
-> +	list_for_each_entry(job, &core->held, node) {
-> +		first =3D min(first, job->seqno);
-> +		last =3D max(last, job->seqno);
+> +	/*
+> +	 * The firmware's own fault moves neither the Fence nor the head: it
+> +	 * rings the doorbell and parks in IDLE.
+> +	 */
+> +	scoped_guard(mutex, &core->job_lock) {
+> +		job =3D list_first_entry_or_null(&core->submitted, struct thames_sched=
+_job, node);
+> +		if (job && !thames_core_is_dead(core) && thames_job_read_fault(core, j=
+ob, &record))
+> +			firmware_fault =3D record.kind =3D=3D DRM_THAMES_FAULT_FIRMWARE;
 > +	}
 > +
-> +	drm_dev_get(&core->tdev->ddev);
-> +	dev_warn(core->dev, THAMES_CORE_FMT
-> +		 " may still run %zu Jobs (seqno %llu to %llu); keeping them and their=
- buffers until reboot\n",
-> +		 THAMES_CORE_ARG(core), kept, first, last);
-> +}
-[ ... ]
-> +void thames_job_close(struct thames_file_priv *thames_priv)
-> +{
-> +	struct thames_job *job;
-> +	unsigned long handle;
-> +
-> +	drm_sched_entity_destroy(&thames_priv->sched_entity);
-> +
-> +	xa_for_each(&thames_priv->jobs, handle, job)
-> +		thames_job_put(job);
-> +	xa_destroy(&thames_priv->jobs);
-> +}
+> +	if (firmware_fault)
+> +		drm_sched_fault(&core->sched);
+>  }
 
 [Severity: High]
-Can asynchronous entity job teardown use tdev after it has been freed on
-device unbind?
+Can thames_job_complete() re-arm sched->work_tdr via drm_sched_fault()
+after thames_job_suspend() or thames_job_drain() has already cancelled it?
 
-When a job in entity->job_queue is waiting on an unsignaled dependency
-fence (or entity->last_scheduled) and the device is unbound and closed,
-drm_sched_entity_destroy() kills the unscheduled job asynchronously via
-drm_sched_entity_kill_jobs_cb() -> drm_sched_entity_kill_jobs_work() on
-system_wq:
+Both thames_job_suspend() and thames_job_drain() stop the scheduler
+workqueues and call cancel_delayed_work_sync(&sched->work_tdr) before
+waiting for pending jobs on core->submitted.  During that wait,
+thames_job_complete() runs (from thames_mbox_rx(), at the end of
+thames_job_suspend(), or in every poll of thames_job_ring_drained()) and
+calls drm_sched_fault(&core->sched) if the head job faulted with
+DRM_THAMES_FAULT_FIRMWARE:
 
-CPU0                                  CPU1 (system_wq)
-thames_platform_remove()
-  thames_job_close(priv)
-    drm_sched_entity_destroy()
-      ... -> dma_fence_add_callback(
-               ...,
-               drm_sched_entity_kill_jobs_cb)
-  thames_core_fini()
-    thames_job_fini()
-      drm_sched_fini(&core->sched)
-      /* core->held is empty:
-       * no drm_dev_get() */
-thames_postclose()
-  /* last drm_dev_put(&tdev->ddev):
-   * drm_managed_release() and
-   * kfree(tdev) run */
-                                      drm_sched_entity_kill_jobs_work()
-                                        job->sched->ops->free_job(job)
-                                          thames_sched_job_cleanup()
-                                            thames_file_priv_put()
-                                              thames_context_destroy()
-                                            thames_job_put()
-                                              thames_transfers_free()
-                                              <-- use-after-free of tdev
+CPU0 (unbind / thames_core_fini)  CPU1 (reset_wq)
+thames_job_drain()
+  drm_sched_wqueue_stop(sched)
+  cancel_delayed_work_sync(&work_tdr)
+  read_poll_timeout(thames_job_ring_drained, ...)
+    thames_job_complete()
+      drm_sched_fault()
+                                  thames_job_timedout()
+                                    thames_job_recover()
+                                      list_del_init(&bad->node)
+                                      list_splice_init(&core->submitted,
+                                                       &lost)
+    list_empty(&core->submitted)
+      --> true, poll exits
+  cancel_delayed_work_sync(&work_tdr)
+                                      thames_core_reset()
+                                      thames_job_run()
+                                        <-- resubmits pending jobs back
+                                            onto core->submitted
+  drm_sched_wqueue_stop(sched)
+  returns to thames_core_fini()   <-- resubmitted jobs still active on
+                                      the hardware Ring
 
-Because killed entity jobs never entered core->sched.pending_list or
-core->held, drm_sched_fini() does not wait for them and thames_job_fini()
-does not take a drm_dev_get() reference.  When
-drm_sched_entity_kill_jobs_work() runs, it dereferences job->sched inside
-the freed tdev and invokes thames_context_destroy() and
-thames_transfers_free() on destroyed drmm mutexes, IDAs, and
-tdev->transfer_table_pool_map.  Holding a drm_dev_get() reference per
-thames_file_priv (or per thames_job / thames_sched_job) until its release
-would keep tdev alive until all asynchronous cleanup completes.
+In thames_job_suspend(), the newly queued work_tdr is never cancelled at
+all, so thames_job_recover() can run concurrently with
+thames_core_rproc_shutdown() or with thames_job_resume() restarting
+submit_wq while thames_job_recover() walks sched->pending_list unlocked.
 
 [ ... ]
-> +int thames_ioctl_job_create(struct drm_device *dev, void *data, struct d=
-rm_file *file)
-> +{
-> +	struct drm_thames_job_create *args =3D data;
-> +	struct thames_file_priv *file_priv =3D file->driver_priv;
-> +	struct thames_device *tdev =3D to_thames_device(dev);
-> +	struct thames_job *job;
-> +	u32 handle;
-> +	int ret;
-> +
-> +	if (args->flags || args->pad)
-> +		return -EINVAL;
-> +
-> +	if (args->type !=3D DRM_THAMES_JOB_DISPATCH)
-> +		return -EINVAL;
-> +
-> +	if (!args->program || !args->params)
-> +		return -EINVAL;
 
-[Severity: Low]
-Should a zero args->program or args->params handle return -ENOENT instead
-of -EINVAL?
-
-The struct drm_thames_job_create uAPI documentation states that a handle
-naming no buffer fails with -ENOENT, which is what drm_gem_object_lookup()
-below returns when this check is omitted.
-
-[ ... ]
-> +	ret =3D xa_alloc(&file_priv->jobs, &handle, job, xa_limit_32b, GFP_KERN=
-EL);
-> +	if (ret)
-> +		goto err_put;
+> @@ -272,6 +422,12 @@ static struct dma_fence *thames_job_run(struct drm_s=
+ched_job *sched_job)
+>  	if (unlikely(job->base.s_fence->finished.error))
+>  		return NULL;
+> =20
+> +	if (thames_core_is_dead(core))
+> +		return ERR_PTR(-ENODEV);
 > +
-> +	job->handle =3D handle;
-> +	args->handle =3D handle;
+> +	if (thames_context_banned(job->file_priv))
+> +		return ERR_PTR(-ECANCELED);
 > +
-> +	return 0;
+>  	/* The done fence keeps the seqno of the Job's first run. */
+>  	job->seqno =3D ++core->emit_seqno;
+>  	if (!dma_fence_was_initialized(job->done_fence))
 
 [Severity: High]
-Can assigning job->handle after xa_alloc() write to a freed struct
-thames_job?
+Can thames_job_run() push a job onto core->submitted and advance
+ring->tail after thames_core_subdev_stop() has already failed submitted
+jobs?
 
-Once xa_alloc() publishes job in file_priv->jobs and drops the XArray lock,
-a second thread sharing the DRM file can guess the handle and destroy it
-before job->handle is written:
+thames_job_run() checks thames_core_is_dead(core) without holding
+core->job_lock, and thames_core_subdev_stop() does not stop
+core->sched.submit_wq:
 
-CPU0                                  CPU1
-thames_ioctl_job_create()
-  xa_alloc(&file_priv->jobs,
-           &handle, job, ...)
-                                      thames_ioctl_job_destroy()
-                                        job =3D xa_erase(&file_priv->jobs,
-                                                       handle)
-                                        thames_job_put(job)
-                                          kfree(job)
-  job->handle =3D handle;  <-- use-after-free
+CPU0 (submit_wq)                  CPU1 (remoteproc stop)
+thames_job_run()
+  if (thames_core_is_dead(core))
+    --> false
+                                  thames_core_subdev_stop()
+                                    thames_core_test_and_set_offline(core)
+                                    thames_job_complete(core)
+                                    thames_job_fail_submitted(core)
+  thames_job_hw_submit()
+    lock(&core->job_lock)
+    list_add_tail(&sched_job->node,
+                  &core->submitted)
+    WRITE_ONCE(ring->tail, tail + 1)
+      <-- job stranded on stopped core
 
-job->handle is never read anywhere in the driver, so the field and this
-assignment can be removed (or set under the XArray lock before publishing
-the entry).
+The job is left on core->submitted with an unsignaled done_fence on an
+offline core, and when remoteproc starts the core again, either
+thames_core_attach() fails with -EIO (seeing head !=3D tail) or the
+stranded job's 2000 ms timeout fires and takes the newly started core
+offline.
 
 [ ... ]
-> +int thames_ioctl_job_submit(struct drm_device *dev, void *data, struct d=
-rm_file *file)
+
+> +static void thames_job_recover(struct thames_core *core, struct drm_sche=
+d_job *sched_job,
+> +			       struct thames_sched_job *bad,
+> +			       const struct thames_fault_record *record)
 > +{
-[ ... ]
+> +	struct drm_gpu_scheduler *sched =3D &core->sched;
+> +	struct thames_sched_job *job;
+> +	struct drm_sched_job *s_job;
+> +	unsigned int resubmitted =3D 0;
+> +	LIST_HEAD(lost);
+> +	int err;
+> +
+> +	drm_sched_wqueue_stop(sched);
+> +
+> +	/* Failed before drm_sched_stop(), so the stop finds it complete. */
+> +	if (bad) {
+> +		scoped_guard(mutex, &core->job_lock)
+> +			list_del_init(&bad->node);
+> +
+> +		dev_warn(core->dev, "Job seqno %llu of Context %u: the firmware faulte=
+d\n",
+> +			 bad->seqno, bad->file_priv->context_id);
+> +		thames_job_set_fault(bad, record);
+> +		thames_context_count_job(core, bad, true);
+> +		dma_fence_set_error(bad->done_fence, -EIO);
+> +		dma_fence_signal(bad->done_fence);
+> +		thames_sched_job_put(bad);
+> +	} else {
+> +		dev_warn(core->dev, THAMES_CORE_FMT
+> +			 ": the firmware faulted with its Ring empty (IERR 0x%llx, NRP 0x%llx=
+)\n",
+> +			 THAMES_CORE_ARG(core), record->registers[THAMES_FAULT_REG_IERR],
+> +			 record->registers[THAMES_FAULT_REG_NRP]);
+> +	}
+> +
+> +	drm_sched_stop(sched, sched_job);
+> +
+> +	scoped_guard(mutex, &core->job_lock)
+> +		list_splice_init(&core->submitted, &lost);
+> +
 > +	/*
-> +	 * Only the first Job waits: the entity runs the call's Jobs in order.
+> +	 * The Jobs on lost stay allocated until the reset has stopped the core,
+> +	 * which may still be running one of their Kernels.
 > +	 */
-> +	ret =3D thames_acquire_object_fences(bos->bos, bos->read_count, &subs[0=
-]->base, false);
-> +	if (ret)
-> +		goto out_unlock;
+> +	err =3D thames_core_reset(core);
+> +	if (err) {
+> +		thames_core_test_and_set_offline(core);
+> +		dev_crit(core->dev, THAMES_CORE_FMT
+> +			 " could not be reset (%d); it is offline until it is stopped and sta=
+rted again through remoteproc\n",
+> +			 THAMES_CORE_ARG(core), err);
 > +
-> +	ret =3D thames_acquire_object_fences(&bos->bos[bos->read_count], bos->c=
-ount - bos->read_count,
-> +					   &subs[0]->base, true);
-> +	if (ret)
-> +		goto out_unlock;
+> +		list_for_each_entry(job, &lost, node)
+> +			thames_job_fail_done_fence(job, -ENODEV);
 > +
-> +	for (pushed =3D 0; pushed < count; pushed++)
-> +		thames_job_push(subs[pushed]);
+> +		scoped_guard(mutex, &core->job_lock)
+> +			list_splice_tail_init(&lost, &core->held);
+> +
+> +		drm_sched_start(sched, -ENODEV);
+> +		return;
+> +	}
 
 [Severity: Medium]
-Can concurrent multi-job submissions on the same DRM file interleave their
-jobs in file_priv->sched_entity?
+If thames_core_reset() fails without stopping the core, does releasing
+bad before the reset free bad's buffers and page tables while the core is
+still powered on?
 
-thames_job_push() takes and releases tdev->sched_lock around each
-individual job rather than holding it across the entire loop.  If two
-threads submit multi-job batches concurrently on the same file with
-disjoint or empty buffer lists (so drm_gem_lock_reservations() does not
-serialize them), their thames_job_push() calls can interleave on
-file_priv->sched_entity, breaking the batch ordering that
-thames_ioctl_job_submit() relies on when it attaches input dependencies
-only to subs[0] and output fences only from subs[count - 1].
+thames_job_recover() signals bad->done_fence and drops bad's
+core->submitted reference with thames_sched_job_put(bad) before calling
+drm_sched_stop() and thames_core_reset().  If thames_core_reset() fails
+because thames_core_idles() times out, rproc_shutdown() fails, or another
+power count keeps the remoteproc running, only the remaining jobs in lost
+are moved to core->held, while bad is freed immediately when
+drm_sched_job_timedout() finishes.  Conversely, if thames_core_reset()
+fails in thames_core_rproc_boot() or handshake after
+thames_core_rproc_shutdown() has already powered off the core, lost is
+spliced onto core->held instead of being released.
+
+> +
+> +	scoped_guard(mutex, &core->job_lock)
+> +		list_splice_tail_init(&lost, &core->held);
+> +
+> +	thames_job_release_held(core);
+> +
+> +	drm_sched_for_each_pending_job(s_job, sched, NULL) {
+> +		struct dma_fence *fence =3D thames_job_run(s_job);
+> +
+> +		if (IS_ERR_OR_NULL(fence)) {
+> +			thames_job_fail_done_fence(to_thames_sched_job(s_job),
+> +						   fence ? PTR_ERR(fence) : -ECANCELED);
+> +			continue;
+> +		}
+> +
+> +		s_job->s_fence->parent =3D fence;
+> +		resubmitted++;
+> +	}
+> +
+> +	dev_info(core->dev, THAMES_CORE_FMT " restarted, %u Jobs resubmitted\n",
+> +		 THAMES_CORE_ARG(core), resubmitted);
+> +
+> +	drm_sched_start(sched, 0);
+> +}
+
+[Severity: Low]
+Does a resubmission error in thames_job_recover() get overwritten with
+-ECANCELED on s_job->s_fence->finished?
+
+drm_sched_stop() detaches and clears s_job->s_fence->parent.  When
+thames_job_run(s_job) returns an ERR_PTR (such as ERR_PTR(-ENODEV) or
+ERR_PTR(-ENOSPC)), thames_job_fail_done_fence() sets the error on the
+detached done_fence and leaves s_job->s_fence->parent NULL, so
+drm_sched_start(sched, 0) calls drm_sched_job_done(s_job, -ECANCELED) and
+signals the user-visible finished fence with -ECANCELED instead of
+PTR_ERR(fence).
+
+> +
+> +/*
+> + * Only job_lock: the core's fence lock may be held by a completion thre=
+ad that
+> + * died.
+> + */
+> +static bool thames_job_in_completion(struct thames_core *core, struct th=
+ames_sched_job *job)
+> +{
+> +	struct thames_sched_job *pending;
+> +
+> +	if (dma_fence_is_signaled(&job->base.s_fence->finished))
+> +		return false;
+> +
+> +	guard(mutex)(&core->job_lock);
+> +	list_for_each_entry(pending, &core->submitted, node) {
+> +		if (pending =3D=3D job)
+> +			return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+> +static enum drm_gpu_sched_stat thames_job_timedout(struct drm_sched_job =
+*sched_job)
+> +{
+> +	struct thames_sched_job *job =3D to_thames_sched_job(sched_job);
+> +	struct thames_sched_job *pending, *oldest =3D NULL;
+> +	struct thames_core *core =3D container_of(sched_job->sched, struct tham=
+es_core, sched);
+> +	struct thames_fault_record record;
+> +	LIST_HEAD(dead_jobs);
+> +	bool found =3D false;
+> +
+> +	if (core->completion_stuck)
+> +		return DRM_GPU_SCHED_STAT_ENODEV;
+> +
+> +	if (thames_job_in_completion(core, job)) {
+> +		if (core->unfinished_seqno !=3D job->seqno) {
+> +			core->unfinished_seqno =3D job->seqno;
+> +			return DRM_GPU_SCHED_STAT_NO_HANG;
+> +		}
+> +
+> +		core->completion_stuck =3D true;
+> +		thames_core_test_and_set_offline(core);
+> +		dev_crit(core->dev, "Job seqno %llu on " THAMES_CORE_FMT
+> +			 ": its completion never finished; taking the core offline, a reboot =
+is needed to use it again\n",
+> +			 job->seqno, THAMES_CORE_ARG(core));
+> +		return DRM_GPU_SCHED_STAT_ENODEV;
+> +	}
+
+[Severity: High]
+Can thames_job_timedout() falsely trigger core->completion_stuck on the
+first timeout if a job has not been added to core->submitted yet?
+
+In drm_sched_run_job_work(), drm_sched_job_begin() puts sched_job on
+sched->pending_list before calling thames_job_run().  In thames_job_run(),
+job->seqno is 0 until ++core->emit_seqno, and remains 0 if
+thames_job_run() returns early (for instance because the context was just
+banned), while job is not added to core->submitted until
+thames_job_hw_submit().  If work_tdr runs during that window,
+thames_job_in_completion() returns true because s_fence->finished is not
+yet signaled and job is not on core->submitted.  Since
+core->unfinished_seqno is also initialized to 0,
+core->unfinished_seqno !=3D job->seqno (0 !=3D 0) is false on the very first
+pass, permanently setting core->completion_stuck =3D true, taking the core
+offline until reboot, and returning DRM_GPU_SCHED_STAT_ENODEV (which
+also leaks sched_job because drm_sched_job_timedout() neither reinserts
+nor frees it on DRM_GPU_SCHED_STAT_ENODEV).
+
+> +
+> +	thames_job_complete(core);
+> +
+> +	scoped_guard(mutex, &core->job_lock) {
+> +		oldest =3D list_first_entry_or_null(&core->submitted, struct thames_sc=
+hed_job, node);
+> +		list_for_each_entry(pending, &core->submitted, node) {
+> +			if (pending =3D=3D job) {
+> +				found =3D true;
+> +				break;
+> +			}
+> +		}
+> +	}
+> +
+> +	if (!found)
+> +		return DRM_GPU_SCHED_STAT_NO_HANG;
+
+[Severity: Medium]
+Does returning DRM_GPU_SCHED_STAT_NO_HANG here delay firmware fault
+recovery by 2000 ms when an earlier job completes in the same pass?
+
+When job 1 completes and job 2 (now at the head of core->submitted) faults
+with DRM_THAMES_FAULT_FIRMWARE, thames_job_complete() signals
+job1->done_fence (which queues work_free_job on submit_wq, leaving job 1
+at the head of sched->pending_list until work_free_job runs) and calls
+drm_sched_fault(&core->sched) to schedule work_tdr with delay 0.  When
+thames_job_timedout() runs with sched_job =3D &job1->base, job 1 has already
+left core->submitted, so found is false and thames_job_timedout() returns
+DRM_GPU_SCHED_STAT_NO_HANG without checking oldest (job 2) for
+DRM_THAMES_FAULT_FIRMWARE.  drm_sched_job_timedout() then restarts
+work_tdr with the full 2000 ms timeout, and because the firmware sends no
+more doorbells after parking in IDLE, recovery stalls for 2 seconds.
+
+[ ... ]
+
+> @@ -308,6 +682,7 @@ static void thames_job_cancel(struct drm_sched_job *s=
+ched_job)
+> =20
+>  static const struct drm_sched_backend_ops thames_sched_ops =3D {
+>  	.run_job =3D thames_job_run,
+> +	.timedout_job =3D thames_job_timedout,
+>  	.free_job =3D thames_sched_job_free,
+>  	.cancel_job =3D thames_job_cancel,
+>  };
+
+[Severity: Medium]
+Should thames_job_complete() and thames_job_cancel() also bail out when
+core->completion_stuck is set?
+
+thames_core_subdev_stop() and thames_job_timedout() check
+core->completion_stuck to avoid acquiring core->fence_lock when a
+completion thread never returned while holding it.  However,
+thames_job_complete() (called from thames_mbox_rx() and
+thames_job_drain()) and thames_job_cancel() (called during
+thames_core_fini() -> thames_job_fini() -> drm_sched_fini()) do not check
+core->completion_stuck before calling dma_fence_signal(job->done_fence),
+so they will spin forever on core->fence_lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
-0-003b1e3365bf@tomeuvizoso.net?part=3D8
+0-003b1e3365bf@tomeuvizoso.net?part=3D9
