@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D116F606A325
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 22:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8557D606A325
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 22:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=hDqSiDpY
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC34510ED07;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AFCF310ED06;
 	Sun, 29 Nov 2026 22:25:24 +0000 (UTC)
-Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de
- [91.216.248.212])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BAF2A10ECFA
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 22:25:07 +0000 (UTC)
+Received: from mx1.mail-out.lima-city.de (mx1.mail-out.lima-city.de
+ [91.216.248.203])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5E9C110ECD2
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 22:24:58 +0000 (UTC)
 From: Matteo Kloiber <kernel@matt3o12.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
- s=securedbylima-20230709; t=1795991106;
- bh=lNdCZ2CaeEORZ5rouOPWYPw6xYFC0DJVw6BU06VW1RY=;
+ s=securedbylima-20230709; t=1795991096;
+ bh=wkwq0cIggqoL68hPsKnOf84ct1xnnoIyDAWNQrP6pP4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=hDqSiDpYFX0NjcpXY1rNEeEJZAw40120Vje+h6N7rF2WcrFn7lbDRIG8BLTKUsmzx
- P2cpoFqaRcY4uz2MlxHE5/3chr/3jiw3rEw1JL+2DR5eem8R2CxYbabitpBq+XEhWz
- ocd09Sdi9Iy49jjPNDu5xEFVgSStFF9fEjzcqlvTRjf3E8lNMs1JQhfe6s+K2FXxhD
- uzj7AO1JpxyJPOuZ4194S73jarwlZpJPZD+cPNJBnLfMj0S0rai/txPnwIYR3QGolV
- TLs3UlQt+8/qkrNc4ihnfPkdhjOhVRzqFfFyUszY0hr1l02GxnCxjPcmMUz1AohmII
- nb8v42S3IG6kQ==
+ b=T5EtLDLKL3zzFZ7fljjOEuJS+st2Tcbjp38wKo7rbKVW5RllvbTUMhBNyls1wvBV/
+ vu36vvl2ctiMxFzEyQU1rsE0RAO+PzIAvZzov6H6HxxiHos4dxRLmeXSEiunq1bht4
+ pkJgW9eEXjd3DINJDxvxFMnfih3gb3mM3t3rAsxjP5KlBYR8JqBkMe8oGX1/0V9UTK
+ 3mJOgr5gCXoKVTKYro8gv7p8bam66tT82EQLRJW4U+9zSOHoPsh9Zb0IVi/wWr4cco
+ vl/7k/b4Q1BSItEbbaN6emr5zS3b/aP4O/b2eYG1elz/Vd9+f58P20IDApiARSJEW8
+ 494P7oD8OEIuA==
 To: Danilo Krummrich <dakr@kernel.org>,
  Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
  Abdiel Janulgue <abdiel.janulgue@gmail.com>,
@@ -37,10 +37,9 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
  rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
  dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev,
  linux-kernel@vger.kernel.org, Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 10/10] rust: dma: remove the Device trait and its
- setters
-Date: Sun, 29 Nov 2026 23:24:29 +0100
-Message-ID: <20261129222429.2380652-11-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 02/10] rust: dma: add Setup, Params and Handle
+Date: Sun, 29 Nov 2026 23:24:21 +0100
+Message-ID: <20261129222429.2380652-3-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
 References: <20261129222429.2380652-1-kernel@matt3o12.de>
@@ -66,190 +65,258 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All drivers configure DMA through dma::Setup now, and nothing calls the
-unsafe dma::Device setters anymore. Keeping them would allow changing
-the DMA parameters behind an existing dma::Handle.
+Rust drivers can allocate or map DMA memory without first setting the
+DMA parameters. A missing setter leaves the existing value in use,
+which is the bus default or whatever a previously bound driver left
+behind. This happened with Nova's maximum segment size, fixed in
+commit 6bd5eaeb9827 ("gpu: nova-core: declare unlimited DMA max
+segment size").
 
-Remove the trait, its PCI and platform implementations, and the
-dma_set_mask_and_coherent() helper, which only the trait used.
+Add a dma::Setup token to the PCI and platform InitTokens passed to
+probe(). Drivers can read device registers before they configure DMA.
+Drivers that do not use DMA can discard the token.
 
-With the setters gone, a driver can only change the DMA parameters
-through its dma::Setup, and all Rust DMA APIs require the dma::Handle
-that configure() returns. Update the safety comments of the PCI and
-platform probe callbacks accordingly.
+Add dma::Params for the streaming mask, coherent mask and maximum
+segment size. Some(value) sets a parameter; None keeps its current
+value. Do not implement Default, so drivers must specify every field,
+including new fields.
 
+Setup::configure() consumes the token and returns a copyable
+dma::Handle on success. The handle cannot change the DMA parameters.
+
+Nothing requires the handle yet. The DMA APIs still take a device and
+the dma::Device setters still exist, so the ordering is not enforced
+before the end of this series: the following patches convert the
+drivers, make the DMA APIs take a handle and remove the setters.
+
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Link: https://lore.kernel.org/DLHH0K25NLX5.616R4D860TXU@nvidia.com
+Link: https://lore.kernel.org/DLR1JCUWS824.35QJU45D2W9ZE@nvidia.com
 Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
 ---
- rust/helpers/dma.c      |  6 ---
- rust/kernel/dma.rs      | 83 +----------------------------------------
- rust/kernel/pci.rs      |  5 +--
- rust/kernel/platform.rs |  5 +--
- 4 files changed, 5 insertions(+), 94 deletions(-)
+ rust/kernel/dma.rs      | 112 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/pci.rs      |  12 ++++-
+ rust/kernel/platform.rs |  12 ++++-
+ 3 files changed, 132 insertions(+), 4 deletions(-)
 
-diff --git a/rust/helpers/dma.c b/rust/helpers/dma.c
-index ff8f24dae9df..443360237606 100644
---- a/rust/helpers/dma.c
-+++ b/rust/helpers/dma.c
-@@ -17,12 +17,6 @@ __rust_helper void rust_helper_dma_free_attrs(struct device *dev, size_t size,
- 	dma_free_attrs(dev, size, cpu_addr, dma_handle, attrs);
- }
- 
--__rust_helper int rust_helper_dma_set_mask_and_coherent(struct device *dev,
--							u64 mask)
--{
--	return dma_set_mask_and_coherent(dev, mask);
--}
--
- __rust_helper int rust_helper_dma_set_mask(struct device *dev, u64 mask)
- {
- 	return dma_set_mask(dev, mask);
 diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 226d00397f56..6b06f57bbdd2 100644
+index 580e1c3427bc..9c3cbce77ce9 100644
 --- a/rust/kernel/dma.rs
 +++ b/rust/kernel/dma.rs
-@@ -9,8 +9,7 @@
-     debugfs,
-     device::{
-         self,
--        Bound,
--        Core, //
-+        Bound, //
-     },
-     error::to_result,
-     fs::file,
-@@ -178,86 +177,6 @@ pub(crate) fn new_for_test(dev: &'bound device::Device<Bound>) -> Self {
-     }
- }
+@@ -31,6 +31,7 @@
+     uaccess::UserSliceWriter, //
+ };
+ use core::{
++    num::NonZeroU32,
+     ops::{
+         Deref,
+         DerefMut, //
+@@ -48,6 +49,117 @@
+ /// Note that this may be `u64` even on 32-bit architectures.
+ pub type DmaAddress = bindings::dma_addr_t;
  
--/// Trait to be implemented by DMA capable bus devices.
--///
--/// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
--/// where the underlying bus is DMA capable, such as:
--#[cfg_attr(CONFIG_PCI, doc = "* [`pci::Device`](kernel::pci::Device)")]
--/// * [`platform::Device`](::kernel::platform::Device)
--pub trait Device<'a>: AsRef<device::Device<Core<'a>>> {
--    /// Set up the device's DMA streaming addressing capabilities.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_mask(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe { bindings::dma_set_mask(self.as_ref().as_raw(), mask.value()) })
--    }
--
--    /// Set up the device's DMA coherent addressing capabilities.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_coherent_mask(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe { bindings::dma_set_coherent_mask(self.as_ref().as_raw(), mask.value()) })
--    }
--
--    /// Set up the device's DMA addressing capabilities.
--    ///
--    /// This is a combination of [`Device::dma_set_mask`] and [`Device::dma_set_coherent_mask`].
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_mask_and_coherent(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe {
--            bindings::dma_set_mask_and_coherent(self.as_ref().as_raw(), mask.value())
--        })
--    }
--
--    /// Set the maximum size of a single DMA segment the device may request.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_max_seg_size(&self, size: u32) {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this parameter.
--        unsafe { bindings::dma_set_max_seg_size(self.as_ref().as_raw(), size) }
--    }
--}
--
- /// A DMA mask that holds a bitmask with the lowest `n` bits set.
++/// DMA parameters passed to [`Setup::configure`].
++///
++/// `Some(value)` sets a parameter and `None` keeps its current value. The current value is whatever
++/// the bus set up or a previously bound driver left behind, so it is not necessarily the bus
++/// default. There is intentionally no `Default` implementation, so drivers have to decide on every
++/// parameter, including ones added later.
++///
++/// # Examples
++///
++/// ```
++/// # use core::num::NonZeroU32;
++/// use kernel::dma::{self, Coherent, DmaMask};
++///
++/// # fn test(setup: dma::Setup<'_>) -> Result {
++/// let dma = setup.configure(dma::Params {
++///     streaming_mask: Some(DmaMask::new::<64>()),
++///     coherent_mask: Some(DmaMask::new::<64>()),
++///     max_seg_size: Some(NonZeroU32::MAX),
++/// })?;
++///
++/// let _buf = Coherent::<u64>::zeroed(dma.device(), GFP_KERNEL)?;
++/// # Ok::<(), Error>(()) }
++/// ```
++pub struct Params {
++    /// Address mask for streaming DMA mappings.
++    pub streaming_mask: Option<DmaMask>,
++    /// Address mask for coherent DMA allocations.
++    pub coherent_mask: Option<DmaMask>,
++    /// Maximum length in bytes of a DMA segment supported by the device.
++    ///
++    /// Use `Some(NonZeroU32::MAX)` if the device has no segment size limit.
++    pub max_seg_size: Option<NonZeroU32>,
++}
++
++/// Token for configuring a device's DMA parameters.
++///
++/// The bus passes it to the driver's `probe()` callback. The driver can access the device, e.g. to
++/// read its capabilities, before calling [`Setup::configure`], which consumes the token. Drivers
++/// that don't use DMA can drop it.
++///
++/// # Invariants
++///
++/// - The bus has initialized the device's DMA parameters.
++/// - There is only one `Setup` per driver binding, and no [`Handle`] has been created for it yet.
++/// - No DMA allocation or mapping for this device can run concurrently with
++///   [`Setup::configure`], and nothing else changes the DMA parameters while the device is bound.
++pub struct Setup<'bound> {
++    dev: &'bound device::Device<Bound>,
++}
++
++impl<'bound> Setup<'bound> {
++    /// Creates the setup token passed to a driver's probe callback.
++    ///
++    /// # Safety
++    ///
++    /// The caller must ensure the invariants of [`Self`], including uniqueness of the token.
++    #[inline]
++    pub(crate) unsafe fn new(dev: &'bound device::Device<Bound>) -> Self {
++        // INVARIANT: The safety requirements of this function guarantee the invariants of `Setup`.
++        Self { dev }
++    }
++
++    /// Applies `params` and returns a [`Handle`] for DMA allocations and mappings.
++    ///
++    /// If a setter fails, its error is returned and parameters applied before it are not restored.
++    pub fn configure(self, params: Params) -> Result<Handle<'bound>> {
++        let dev = self.dev.as_raw();
++
++        if let Some(mask) = params.streaming_mask {
++            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
++            // and other parameter setters, and consuming the token prevents reconfiguration.
++            to_result(unsafe { bindings::dma_set_mask(dev, mask.value()) })?;
++        }
++        if let Some(mask) = params.coherent_mask {
++            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
++            // and other parameter setters, and consuming the token prevents reconfiguration.
++            to_result(unsafe { bindings::dma_set_coherent_mask(dev, mask.value()) })?;
++        }
++        if let Some(size) = params.max_seg_size {
++            // SAFETY: `dev` is valid and its DMA parameters are initialized. The `Setup`
++            // invariants exclude concurrent DMA operations and other parameter setters,
++            // and consuming the token prevents reconfiguration.
++            unsafe { bindings::dma_set_max_seg_size(dev, size.get()) };
++        }
++
++        // INVARIANT: All requested setters succeeded. The `Setup` invariants prevent further
++        // changes while the device is bound to the driver.
++        Ok(Handle { dev: self.dev })
++    }
++}
++
++/// Handle for DMA allocations and mappings on a configured device.
++///
++/// Returned by [`Setup::configure`]. It can be copied freely, but cannot change the DMA parameters.
++///
++/// # Invariants
++///
++/// The requested DMA parameters have been applied and do not change during `'bound`.
++#[derive(Clone, Copy)]
++pub struct Handle<'bound> {
++    dev: &'bound device::Device<Bound>,
++}
++
++impl<'bound> Handle<'bound> {
++    /// Returns the device associated with this DMA handle.
++    #[inline]
++    pub fn device(self) -> &'bound device::Device<Bound> {
++        self.dev
++    }
++}
++
+ /// Trait to be implemented by DMA capable bus devices.
  ///
- /// Use [`DmaMask::new`] or [`DmaMask::try_new`] to construct a value. Values
+ /// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
 diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 10b00b641dea..a98fbc252cd2 100644
+index 1d61fcb64b03..10b00b641dea 100644
 --- a/rust/kernel/pci.rs
 +++ b/rust/kernel/pci.rs
-@@ -150,7 +150,8 @@ extern "C" fn probe_callback(
+@@ -12,6 +12,7 @@
+         RawDeviceId,
+         RawDeviceIdIndex, //
+     },
++    dma,
+     driver,
+     error::{
+         from_result,
+@@ -147,7 +148,11 @@ extern "C" fn probe_callback(
+         let info = unsafe { id.info_unchecked_opt::<T::IdInfo>() };
+ 
          from_result(|| {
-             // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-             // setup token issued for this binding, and no driver code has run for the binding
--            // yet.
-+            // yet. The driver cannot use the Rust DMA allocation or mapping APIs until it
-+            // consumes the token, and has no other way to change the DMA parameters.
-             let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-             let data = T::probe(pdev, InitTokens { dma }, info);
+-            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
++            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
++            // setup token issued for this binding, and no driver code has run for the binding
++            // yet.
++            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
++            let data = T::probe(pdev, InitTokens { dma }, info);
  
-@@ -839,8 +840,6 @@ unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for Device<Ctx>
- kernel::impl_device_context_deref!(unsafe { Device });
- kernel::impl_device_context_into_aref!(Device);
+             pdev.as_ref().set_drvdata(data)?;
+             Ok(0)
+@@ -454,7 +459,8 @@ macro_rules! pci_device_table {
+ /// Initialization tokens passed to a PCI driver's [`Driver::probe`] callback.
+ #[non_exhaustive]
+ pub struct InitTokens<'bound> {
+-    _p: PhantomData<&'bound ()>,
++    /// Token for configuring DMA, see [`dma::Setup`].
++    pub dma: dma::Setup<'bound>,
+ }
  
--impl<'a> crate::dma::Device<'a> for Device<device::Core<'a>> {}
--
- // SAFETY: Instances of `Device` are always reference-counted.
- unsafe impl crate::sync::aref::AlwaysRefCounted for Device {
-     #[inline]
+ /// The PCI driver trait.
+@@ -518,6 +524,8 @@ pub trait Driver {
+     ///
+     /// Called when a new pci device is added or discovered. Implementers should
+     /// attempt to initialize the device here.
++    ///
++    /// Drivers that use DMA must configure it through `tokens.dma` first.
+     fn probe<'bound>(
+         dev: &'bound Device<device::Core<'_>>,
+         tokens: InitTokens<'bound>,
 diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
-index bdb2c5c09b21..a24114c212bf 100644
+index a7b33e229a30..bdb2c5c09b21 100644
 --- a/rust/kernel/platform.rs
 +++ b/rust/kernel/platform.rs
-@@ -107,7 +107,8 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
+@@ -12,6 +12,7 @@
+         self,
+         Bound, //
+     },
++    dma,
+     driver,
+     error::{
+         from_result,
+@@ -104,7 +105,11 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
+         let info = unsafe { <Self as driver::Adapter>::id_info(pdev.as_ref()) };
+ 
          from_result(|| {
-             // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-             // setup token issued for this binding, and no driver code has run for the binding
--            // yet.
-+            // yet. The driver cannot use the Rust DMA allocation or mapping APIs until it
-+            // consumes the token, and has no other way to change the DMA parameters.
-             let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-             let data = T::probe(pdev, InitTokens { dma }, info);
+-            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
++            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
++            // setup token issued for this binding, and no driver code has run for the binding
++            // yet.
++            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
++            let data = T::probe(pdev, InitTokens { dma }, info);
  
-@@ -547,8 +548,6 @@ pub fn optional_irq_by_name(&self, name: &CStr) -> Result<IrqRequest<'_>> {
- kernel::impl_device_context_deref!(unsafe { Device });
- kernel::impl_device_context_into_aref!(Device);
+             pdev.as_ref().set_drvdata(data)?;
+             Ok(0)
+@@ -162,7 +167,8 @@ macro_rules! module_platform_driver {
+ /// Initialization tokens passed to a platform driver's [`Driver::probe`] callback.
+ #[non_exhaustive]
+ pub struct InitTokens<'bound> {
+-    _p: PhantomData<&'bound ()>,
++    /// Token for configuring DMA, see [`dma::Setup`].
++    pub dma: dma::Setup<'bound>,
+ }
  
--impl<'a> crate::dma::Device<'a> for Device<device::Core<'a>> {}
--
- // SAFETY: Instances of `Device` are always reference-counted.
- unsafe impl crate::sync::aref::AlwaysRefCounted for Device {
-     fn inc_ref(&self) {
+ /// The platform driver trait.
+@@ -234,6 +240,8 @@ pub trait Driver {
+     ///
+     /// Called when a new platform device is added or discovered.
+     /// Implementers should attempt to initialize the device here.
++    ///
++    /// Drivers that use DMA must configure it through `tokens.dma` first.
+     fn probe<'bound>(
+         dev: &'bound Device<device::Core<'_>>,
+         tokens: InitTokens<'bound>,
 -- 
 2.51.2
 
