@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3390606A336
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 11:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B71606A69D
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 11:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwyoN3y3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdKhVnrj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DB4E310E785;
-	Sun, 29 Nov 2026 11:40:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E34010E326;
+	Sun, 29 Nov 2026 11:48:21 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1D9110E785
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 11:40:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0FBA10E326
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 11:48:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7DBA94383F;
- Sun, 29 Nov 2026 11:40:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A33E1F0089C;
- Sun, 29 Nov 2026 11:40:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5B3224362A;
+ Sun, 29 Nov 2026 11:48:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB5E1F00896;
+ Sun, 29 Nov 2026 11:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795952416;
- bh=sqKHxvfOXcfHbbXrXPTmQLPrC9qYSJoL6Ex9AIWuW/U=;
+ s=k20260515; t=1795952894;
+ bh=jhPYe/u/XCF2alszaoZJ2HvhFtS1iHooA+6ZpIJsG50=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=lwyoN3y3e6EoclgNo1c6RUPo6JfCPsPHIre2uLxsvdQ148ytf2RRSLgAR9qY+RRAr
- ra1dJn+NWkMwJsfr6B67hP2WkynEKRYc30O6gWsPAxuR1vcVubIHJj412D9FjCd8hR
- zRDzN8ZKdldGA4syGX+es1AIzBptAD8xI4pNRrKIXR1wmlJcKvNyEOeUPun/X5IpIh
- 9fYrA0YV+kU0MeoLVL2QuHoG7hAJjKdNCNX58gutvJneTu9M2hfeMgn8xbikgr7INo
- 55bk6byyoRUww69/kdEaHjvcn2nyhcJdP9jjW9yuMuRJ/FobK1TcHcCuGle+IaZkpv
- Llckyf/1Ue2ZA==
-Message-ID: <sashiko-outbox-239550@kernel.org>
+ b=ZdKhVnrjkwJfIvGRAppZib6hp1mZC+z3V3BbW+Zr+Nrde/ZDs82Vcbfrr/pxreg2f
+ 1/sxOUVWt8NUF9NAfNERqxykm1iMNvbV/zIe1QID3QTvmeq2Ajgo9TSXnSOogZ0KJY
+ +tIkd148uC9KqRwL+yApI5W4tbeHBSukY/tGTCBX+WYuhZplSwRqsg9Yqgx1oedWRQ
+ v/lIdtIZzO9qv6eAQWn4q8lyXwr5D7fEafE2KfF9B3Bwu73pF/B6hhZsCg6KOz4tJC
+ K9J/2fYEEHyS9M9A2UeICNpSAGq3rI1pRZFovF3dKQ3JVZCpeU5j8RyF0NGGq6Y+Vb
+ qbPMcbZlRpqjw==
+Message-ID: <sashiko-outbox-239557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/msm/dsi: phy_28nm: return exact PLL-achievable
- VCO rate in determine_rate
-To: "Vladimir Bely" <vlwwwwww@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261129112408.533583-1-vlwwwwww@gmail.com>
-References: <20261129112408.533583-1-vlwwwwww@gmail.com>
+Subject: Re: [PATCH v4 07/14] accel/thames: Add support for submitting DMA
+ operations
+To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261129-thames-v4-7-003b1e3365bf@tomeuvizoso.net>
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+ <20261129-thames-v4-7-003b1e3365bf@tomeuvizoso.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 11:40:15 +0000
+Date: Sun, 29 Nov 2026 11:48:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,142 +60,139 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/msm/dsi: byte divider remainder inflation breaks pixel
-  clock rounding
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] accel/thames: out-of-bounds IPC write in
+  thames_transfers_alloc_table()
+- [Medium] accel/thames: missing wmb() after WC IPC writes in
+  thames_transfers_write_table()
 --
 
-commit 29c58c6743bba124f527b7bc99228a489fbd21db
-Author: Vladimir Bely <vlwwwwww@gmail.com>
+commit b506c4c5faf43e8de930635840dc32e5769eb0c2
+Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_ra=
-te
+accel/thames: Add support for submitting DMA operations
 
-This commit quantizes the 28nm DSI PHY PLL VCO rate downward to the
-fractional-N SDM grid in determine_rate() and set_rate(), and replaces the
-byte-clock path dividers with custom clk_ops that propagate integer-division
-remainders upstream.
+This commit adds validation, address translation, and IPC transfer table
+pool management for C7x DRU DMA transfer records.
 
-> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm=
-/msm/dsi/phy/dsi_phy_28nm.c
-> index d00e415b9a991..61258f76a215e 100644
-> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-
+> diff --git a/drivers/accel/thames/thames_transfers.c b/drivers/accel/tham=
+es/thames_transfers.c
+> new file mode 100644
+> index 0000000000000..113f0b73875cc
+> --- /dev/null
+> +++ b/drivers/accel/thames/thames_transfers.c
 [ ... ]
-
-> @@ -615,6 +682,121 @@ static int dsi_28nm_pll_restore_state(struct msm_ds=
-i_phy *phy)
->  	return 0;
->  }
-> =20
-> +static unsigned long dsi_pll_28nm_fixed_div_recalc_rate(struct clk_hw *h=
-w,
-> +							unsigned long parent_rate)
+> +static void thames_transfers_write_table(struct thames_core *core,
+> +					 const struct thames_transfer_table *table)
 > +{
-> +	struct dsi_pll_28nm_fixed_div *fdiv =3D to_pll_28nm_fixed_div(hw);
+> +	static const unsigned int addr_word[2] =3D { TR_ADDR_LO, TR_DADDR_LO };
+> +	const struct thames_transfer *records =3D table->records;
+> +	const u16 *group_counts =3D table->group_counts;
+> +	void *base =3D core->ipc->transfer_table_pool + table->offset;
+> +	struct thames_dru_record *out =3D base;
+> +	u8 *channels =3D base + THAMES_TRANSFER_TABLE_CHANNELS_OFFSET(table->co=
+unt);
+> +	u32 i, s;
 > +
-> +	return parent_rate / fdiv->div;
-> +}
+> +	for (i =3D 0; i < table->count; i++) {
+> +		struct thames_dru_record record =3D records[i].record;
 > +
-> +static int dsi_pll_28nm_fixed_div_determine_rate(struct clk_hw *hw,
-> +						 struct clk_rate_request *req)
-> +{
-> +	struct dsi_pll_28nm_fixed_div *fdiv =3D to_pll_28nm_fixed_div(hw);
-> +	struct clk_hw *parent =3D clk_hw_get_parent(hw);
-> +	unsigned long parent_req;
+> +		for (s =3D 0; s < 2; s++) {
+> +			u32 *lo =3D &record.words[addr_word[s]];
+> +			u64 addr;
 > +
-> +	if (!parent)
-> +		return -EINVAL;
+> +			if (records[i].side[s] =3D=3D THAMES_TRANSFER_SIDE_DDR)
+> +				continue;
 > +
-> +	/* Include remainder so floor(parent / div) stays idempotent */
-> +	if (req->rate > (ULONG_MAX - (fdiv->div - 1)) / fdiv->div)
-> +		parent_req =3D ULONG_MAX;
-> +	else
-> +		parent_req =3D req->rate * fdiv->div + fdiv->div - 1;
-> +
-> +	req->best_parent_rate =3D clk_hw_round_rate(parent, parent_req);
-> +	req->rate =3D req->best_parent_rate / fdiv->div;
-> +
-> +	return 0;
-> +}
-> +
-> +static int dsi_pll_28nm_fixed_div_set_rate(struct clk_hw *hw,
-> +					   unsigned long rate,
-> +					   unsigned long parent_rate)
-> +{
-> +	return 0;
-> +}
-> +
-> +static const struct clk_ops dsi_pll_28nm_fixed_div_ops =3D {
-> +	.recalc_rate =3D dsi_pll_28nm_fixed_div_recalc_rate,
-> +	.determine_rate =3D dsi_pll_28nm_fixed_div_determine_rate,
-> +	.set_rate =3D dsi_pll_28nm_fixed_div_set_rate,
-> +};
-> +
-> +static unsigned long dsi_pll_28nm_postdiv1_recalc_rate(struct clk_hw *hw,
-> +						       unsigned long parent_rate)
-> +{
-> +	struct dsi_pll_28nm_postdiv1 *pdiv =3D to_pll_28nm_postdiv1(hw);
-> +	u32 div =3D (readl(pdiv->reg) & 0xf) + 1;
-> +
-> +	return parent_rate / div;
-> +}
-> +
-> +static int dsi_pll_28nm_postdiv1_determine_rate(struct clk_hw *hw,
-> +						struct clk_rate_request *req)
-> +{
-> +	struct clk_hw *parent =3D clk_hw_get_parent(hw);
-> +	unsigned long best_rate =3D 0, best_parent =3D 0;
-> +	unsigned long rate =3D req->rate ?: 1;
-> +	u32 d;
-> +
-> +	if (!parent)
-> +		return -EINVAL;
-> +
-> +	for (d =3D 1; d <=3D 16; d++) {
-> +		unsigned long parent_req, p_rate, now;
-> +
-> +		if (rate > (ULONG_MAX - (d - 1)) / d)
-> +			parent_req =3D ULONG_MAX;
-> +		else
-> +			parent_req =3D rate * d + d - 1;
-> +
-> +		p_rate =3D clk_hw_round_rate(parent, parent_req);
-> +		now =3D p_rate / d;
-> +		if (now <=3D rate && now > best_rate) {
-> +			best_rate =3D now;
-> +			best_parent =3D p_rate;
+> +			addr =3D ((u64)lo[1] << 32 | lo[0]) +
+> +			       thames_core_window(core, records[i].side[s])->start;
+> +			lo[0] =3D lower_32_bits(addr);
+> +			lo[1] =3D upper_32_bits(addr);
 > +		}
+> +
+> +		memcpy(&out[i], &record, sizeof(record));
+> +		channels[i] =3D records[i].channel;
 > +	}
+> +
+> +	memcpy(base + THAMES_TRANSFER_TABLE_GROUPS_OFFSET(table->count), group_=
+counts,
+> +	       table->group_count * sizeof(u16));
+> +}
+> +
+> +/* Same offsets, so the Ring entries of the Jobs still queued stay valid=
+. */
+> +void thames_transfers_rewrite(struct thames_core *core)
+> +{
+> +	struct thames_device *tdev =3D core->tdev;
+> +	struct thames_transfer_table *table;
+> +
+> +	guard(mutex)(&tdev->transfer_table_pool_lock);
+> +
+> +	list_for_each_entry(table, &tdev->transfer_tables, node)
+> +		thames_transfers_write_table(core, table);
+> +}
+> +
+> +static int thames_transfers_alloc_table(struct thames_device *tdev,
+> +					struct thames_transfer_table *table)
+> +{
+> +	const unsigned long lines =3D tdev->caps.transfer_table_pool_size / THA=
+MES_ABI_LINE_SIZE;
+> +	unsigned long start, nr =3D table->size / THAMES_ABI_LINE_SIZE;
+> +	u32 i;
+> +
+> +	guard(mutex)(&tdev->transfer_table_pool_lock);
+> +
+> +	start =3D bitmap_find_next_zero_area(tdev->transfer_table_pool_map, lin=
+es, 0, nr, 0);
+> +	if (start + nr > lines)
+> +		return -ENOSPC;
+> +
+> +	bitmap_set(tdev->transfer_table_pool_map, start, nr);
+> +	table->offset =3D start * THAMES_ABI_LINE_SIZE;
+> +
+> +	for (i =3D 0; i < tdev->num_cores; i++)
+> +		thames_transfers_write_table(&tdev->cores[i], table);
+> +
+> +	list_add_tail(&table->node, &tdev->transfer_tables);
+> +	return 0;
+> +}
 
-[Severity: High]
-Can adding the division remainder (rate * div + div - 1) across
-dsiNpllbyte, dsiNindirect_path_div2_clk, and dsiNanalog_postdiv_clk push
-the selected VCO rate above the ideal pixel-clock multiple and cause
-clk_set_rate(msm_host->pixel_clk, ...) to fail with -EINVAL?
+[Severity: Medium]
+Does thames_transfers_write_table() need a trailing wmb() after writing to
+core->ipc->transfer_table_pool?
 
-On the first clk_round_rate(msm_host->byte_clk, B_0) call on the indirect
-path, dsiNpllbyte (div =3D 4) and dsiNindirect_path_div2_clk (div =3D 2)
-inflate B_0 to rate =3D 8 * B_0 + 7 at dsiNanalog_postdiv_clk, which then
-requests parent_req =3D 8 * d * B_0 + (8 * d - 1) from the VCO and compares
-now =3D p_rate / d against the inflated rate =3D 8 * B_0 + 7.  Whenever an =
-SDM
-step falls in [8 * d * B_0 + 1, 8 * d * B_0 + 8 * d - 1] (for example, a
-4-lane RGB888 panel at 32018 kHz pixel clock / B_0 =3D 24013500 Hz, where
-d =3D 3 hits an exact SDM step at 576324023 Hz, 23 Hz above 18 * 32018000 H=
-z),
-the VCO locks slightly above M * pixel_clk_rate while floor(p_rate / (8 * d=
-))
-still truncates back to B_0.
+core->ipc is mapped with MEMREMAP_WC, and unlike
+thames_context_bump_generation(), neither thames_transfers_alloc_table()
+nor thames_transfers_rewrite() issues a wmb() before releasing
+transfer_table_pool_lock.  If a job is created on one CPU and submitted to
+the ring by a scheduler worker on another CPU (or if a core comes online
+after thames_transfers_rewrite()), the DSP can observe stale or partially
+written DRU transfer records in the write-combined IPC pool.
 
-Because dsiNpll (POSTDIV3) is registered as a default clk_divider with
-flags =3D 0, _div_round_up() rounds the POSTDIV3 divider up from M to M + 1
-when clk_pixel_determine_rate() queries it, missing pixel_clk_rate by
-several MHz and failing every frac_table_pixel entry with -EINVAL during
-modeset.
+[Severity: Medium]
+Can thames_transfers_alloc_table() write past the end of core->ipc when
+cores have different ipc_size values or a core has not attached?
+
+thames_platform_probe() sizes the bitmap from the largest core->ipc_size
+using max() and keeps offline or failed-attach cores in
+tdev->cores[0 .. tdev->num_cores - 1].  When the first core attaches,
+thames_core_read_caps() checks caps->transfer_table_pool_size only against
+that core's ipc_size:
+
+drivers/accel/thames/thames_core.c:thames_core_read_caps() {
+    ...
+	if (!caps->transfer_table_pool_size ||
+	    !IS_ALIGNED(caps->transfer_table_pool_size, THAMES_ABI_LINE_SIZE) ||
+	    pool_offset + caps->transfer_table_pool_size > core->ipc_size) {
+    ...
+}
+
+Because thames_transfers_alloc_table() writes at table->offset into every
+core in tdev->cores[], any other core whose ipc_size is smaller than
+pool_offset + table->offset + table->size will suffer an out-of-bounds
+write past its memremap()ed core->ipc mapping.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129112408.5335=
-83-1-vlwwwwww@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
+0-003b1e3365bf@tomeuvizoso.net?part=3D7
