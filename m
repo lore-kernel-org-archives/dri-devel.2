@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088CB606A32C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB5A606A32F
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 13:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RofLLTIK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs5j52XL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5094F10E69A;
-	Sun, 29 Nov 2026 12:54:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 145CB10E69A
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:54:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4FCC10E866;
+	Sun, 29 Nov 2026 13:01:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2600688647
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 13:01:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B980A41FE8;
- Sun, 29 Nov 2026 12:54:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF7D1F00897;
- Sun, 29 Nov 2026 12:54:46 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 119AC609F0;
+ Sun, 29 Nov 2026 13:01:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AA21F000C1;
+ Sun, 29 Nov 2026 13:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795956886;
- bh=+2oY5YY2ES4hGYg5YoyOh89sbVerr3nr2KvMkDYvaIs=;
+ s=k20260515; t=1795957305;
+ bh=mhAs9CPj0afdd0/y4a+uGl+kV/FAGnA3Js0FO/2XHrM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=RofLLTIK72bNicqxHE1uapQ8y3S8WraGLJAl56rRIf+CLWRnY8nSzUj2ACTho9Fcm
- 99PcdHfcS2oJeLEZpkth19Rk+IJV0v3vtnW6q2OMXop3slsv5PrflYsQy+h3kURmag
- PpTvDlFWWceijQkMsmJ9c8GtYi5HmEQ1SjJrxwbIeqTG0VJlJIY3/pRm6ngWPspOwP
- KI2xWQMUkNiuiV0Zz75CnNYMeV66R57K9vaGswUKfhOWFAJ7feDIZ9SDDl7FzyiEO1
- clHjyNsteSLfYT9exBAhrlbFJqnF0peFGrTk0JRHG7dlcp7FaOef0Ik9bdFkffsFgt
- +je2M2NCS+6og==
-Message-ID: <sashiko-outbox-239612@kernel.org>
+ b=Fs5j52XL+YK1CiBLG+02ySpTJ8/qn3DR3WfvM186knVku/5/gCiXIpsEO5fjjX3Mw
+ 9V98S85qKWi9lFUeBcbLHO9xy7eW7iukUWjick38XGs/IsiGYgKx2GLdGl0ZaKpia5
+ vV4t/LQBZirFigruKihzmVVdj26seZXS6zbylIEIQ3ofe+QdZH2t17hIgVWmH4oHoZ
+ BXrlTlVk4jIUKpxXOcd/EMODE3xxPWd0r1Uab3UDF97dysS2Xw2ppqEhYVfGuf2TZP
+ 56duiHnmK2zeJdAOMbQGpO4+rx6oNh34JlCqQeJfK836R/kotaNeBf+ki9zH6BNVyZ
+ trOLoDn72JCbg==
+Message-ID: <sashiko-outbox-239616@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
+Subject: Re: [PATCH v4 11/16] drm/spacemit: add Innosilicon DP/eDP
+ controller bridge driver
 To: "Cody Kang" <codykang.hk@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-In-Reply-To: <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-11-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-11-ce6cf7988202@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:54:45 +0000
+Date: Sun, 29 Nov 2026 13:01:44 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,263 +62,543 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] drm/spacemit: incomplete teardown in
-  spacemit_drm_master_unbind()
-- [High] drm/spacemit: UAF of devm-allocated priv when drm_device
-  outlives remove
-- [High] drm/spacemit: vblank init ordering in
-  spacemit_drm_master_bind() and race
-- [High] drm/spacemit: premature event arming in
-  spacemit_crtc_atomic_flush() and ISR
+- [High] drm/spacemit: clk_set_parent() fails in spacemit_dp_probe() due
+  to ccu-k3 mux
+- [High] drm/spacemit: DP_PHY_RESET in spacemit_dp_dev_init() desyncs
+  PREPLL clk rate
+- [Medium] drm/spacemit: sink count and cap retry bugs in
+  spacemit_dp_bridge_detect()
+- [Medium] drm/spacemit: missing 1-lane HBR2 config and eDP sink_rates
+  filter
+- [Medium] drm/spacemit: skipped PLL check and stale DPCD in
+  mode_valid()
+- [Medium] drm/spacemit: phy_exit() in spacemit_dp_shutdown() while DRM
+  device is active
+- [Medium] drm/spacemit: spacemit_dp_remove() runs before devm DP AUX
+  bus depopulation
+- [Medium] drm/spacemit: AUX registered before init and MPLL reset
+  without hw_mutex
+- [Medium] drm/spacemit: unlocked dp->link and dp->dpcd reads in
+  mode_valid() and check
+- [Medium] drm/spacemit: multi-second AUX timeout stalls and ignored D0
+  timeout
+- [Medium] drm/spacemit: redundant init and unguarded eDP HPD check in
+  spacemit_dp_bind()
 --
 
-commit e124be165ca1d42bc693534742294e9b826976ad
+commit 35a58c12d01e7fe94c01dcd449a9206872d617e4
 Author: Cody Kang <codykang@vsit.ai>
 
-drm/spacemit: add Saturn DPU KMS pipeline
+drm/spacemit: add Innosilicon DP/eDP controller bridge driver
 
-This commit adds the atomic KMS CRTC and primary plane implementation,
-component master bind/unbind, and runtime PM callbacks for the SpacemiT
-Saturn DPU.
+This commit adds the DRM bridge driver for the Innosilicon DisplayPort and
+embedded DisplayPort controller downstream of the Saturn DPU on SpacemiT
+SoCs.
 
-> diff --git a/drivers/gpu/drm/spacemit/spacemit_crtc.c b/drivers/gpu/drm/s=
-pacemit/spacemit_crtc.c
+> diff --git a/drivers/gpu/drm/spacemit/spacemit_inno_dp.c b/drivers/gpu/dr=
+m/spacemit/spacemit_inno_dp.c
 > new file mode 100644
-> index 0000000000000..62b33f959f467
+> index 0000000000000..c4d4e2aec5fdd
 > --- /dev/null
-> +++ b/drivers/gpu/drm/spacemit/spacemit_crtc.c
+> +++ b/drivers/gpu/drm/spacemit/spacemit_inno_dp.c
 
 [ ... ]
 
-> +static void spacemit_crtc_atomic_flush(struct drm_crtc *crtc,
-> +				       struct drm_atomic_commit *state)
-> +{
-> +	struct drm_crtc_state *crtc_state =3D
-> +			drm_atomic_get_new_crtc_state(state, crtc);
-> +	struct spacemit_crtc *a_crtc =3D to_spacemit_crtc(crtc);
-> +	struct spacemit_drm_private *priv =3D spacemit_drm_priv(crtc->dev);
-> +	int idx;
+> +static const struct spacemit_dp_link_config {
+> +	enum spacemit_dp_link_rate rate;
+> +	enum spacemit_dp_lane_count lanes;
+> +} spacemit_dp_link_priority_table[] =3D {
+> +	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_1}, /* 1.62 Gbps */
+> +	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_1}, /* 2.70 Gbps */
+> +	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_2}, /* 3.24 Gbps */
+> +
+> +	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_2}, /* 5.40 Gbps */
+> +	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_4}, /* 6.48 Gbps */
+> +
+> +	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_4}, /* 10.8 Gbps */
+> +	{SPACEMIT_DP_LINK_RATE_5_40, SPACEMIT_DP_LANE_2}, /* 10.8 Gbps */
+> +
+> +	{SPACEMIT_DP_LINK_RATE_5_40, SPACEMIT_DP_LANE_4}, /* 21.6 Gbps */
+> +};
+
+[Severity: Medium]
+Should spacemit_dp_link_priority_table[] also include
+{SPACEMIT_DP_LINK_RATE_5_40, SPACEMIT_DP_LANE_1}?
+
+Both the DisplayPort specification and phy-k3-inno-dp support 1-lane HBR2
+(4.32 Gbps usable capacity), and spacemit_dp_bridge_mode_valid() accepts
+1-lane HBR2 modes up to 4.32 Gbps, but spacemit_dp_bridge_atomic_check()
+and spacemit_dp_bridge_atomic_enable() reject any 1-lane mode above 2.16
+Gbps because that entry is missing from the table.
+
+In addition, when dp->link.use_rate_select is true on eDP 1.4, neither
+spacemit_dp_bridge_atomic_check() nor the loop filter in
+spacemit_dp_bridge_atomic_enable() verifies that cfg->rate is listed in
+dp->link.sink_rates[].  If a panel lists 2.70 Gbps in
+DP_SUPPORTED_LINK_RATES without 1.62 Gbps, atomic_check() picks 1.62 Gbps
+and atomic_enable() power-cycles the link, programs the PLLs, powers on
+the PHY, and writes DP_EDP_CONFIGURATION_SET before
+spacemit_dp_link_train() rejects the rate with -EINVAL.
+
+[ ... ]
+
+> +	ret =3D regmap_read_poll_timeout(dp->regs, DP_GENERAL_INTERRUPT, val,
+> +				       val & DP_AUX_REPLY_EVENT_INT_STA,
+> +				       SPACEMIT_DP_AUX_POLL_US,
+> +				       SPACEMIT_DP_AUX_TIMEOUT_US);
+> +	if (ret) {
+> +		spacemit_dp_aux_hw_reset(dp);
+> +		dev_dbg_ratelimited(dp->dev,
+> +				    "AUX transfer timeout, req: 0x%x, cmd: 0x%x, addr: 0x%x, size %z=
+u\n",
+> +				    msg->request, cmd, msg->address, msg->size);
+> +		return ret;
+> +	}
+
+[ ... ]
+
+> +	/* A sink left in D3 need not answer the training writes. */
+> +	if (drm_dp_link_power_up(&dp->aux, dp->link.revision) < 0)
+> +		drm_dbg(dp->drm, "failed to set the sink to D0\n");
 > +
 > +	/*
-> +	 * The event releases the next commit, which rewrites the other
-> +	 * command list and points the engine at it. Hold the event until
-> +	 * CFG_RDY says the engine has taken this commit's lists; the
-> +	 * interrupt then arms it for the following vblank.
+> +	 * A sink may act on the DP_LINK_BW_SET write, so set the lane count
+> +	 * first.
 > +	 */
-> +	spin_lock_irq(&crtc->dev->event_lock);
-> +	if (crtc_state->event) {
-> +		if (drm_crtc_vblank_get(crtc) =3D=3D 0)
-> +			a_crtc->event =3D crtc_state->event;
-> +		else
-> +			drm_crtc_send_vblank_event(crtc, crtc_state->event);
-> +		crtc_state->event =3D NULL;
-> +	}
-> +	spin_unlock_irq(&crtc->dev->event_lock);
+> +	link_config[0] =3D lanes;
+> +	if (dp->link.enhanced_framing)
+> +		link_config[0] |=3D DP_LANE_COUNT_ENHANCED_FRAME_EN;
+> +	regmap_write_bits(dp->regs, DP_CORE_CONTROL, DP_ENHANCE_FRAMING_EN,
+> +			  FIELD_PREP(DP_ENHANCE_FRAMING_EN,
+> +				     dp->link.enhanced_framing));
 > +
-> +	/* clocks_on is false here only after a failed power-up. */
-> +	if (priv->clocks_on && drm_dev_enter(crtc->dev, &idx)) {
-> +		spacemit_dpu_run(crtc, state);
-> +		drm_dev_exit(idx);
+> +	ret =3D drm_dp_dpcd_write_byte(&dp->aux, DP_LANE_COUNT_SET,
+> +				     link_config[0]);
+
+[Severity: Medium]
+Does a single timed-out DPCD access stall for 6.5 seconds, and does
+spacemit_dp_link_train() double that stall by ignoring -ETIMEDOUT from
+drm_dp_link_power_up()?
+
+SPACEMIT_DP_AUX_TIMEOUT_US is 200 ms plus 4-5 ms in
+spacemit_dp_aux_hw_reset(), and drm_dp_dpcd_access() retries all 32 times
+even on -ETIMEDOUT, so each unresponsive DPCD access blocks for 6.54
+seconds while holding aux.hw_mutex and dp->mode_lock.  Because
+spacemit_dp_link_train() only logs a failure from drm_dp_link_power_up()
+and proceeds to drm_dp_dpcd_write_byte(DP_LANE_COUNT_SET), an
+unresponsive sink stalls for 13.1 seconds before returning -ETIMEDOUT to
+spacemit_dp_bridge_atomic_enable().
+
+[ ... ]
+
+> +static enum drm_connector_status
+> +spacemit_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connecto=
+r *connector)
+> +{
+> +	struct spacemit_dp_dev *dp =3D container_of_const(bridge,
+> +							struct spacemit_dp_dev,
+> +							bridge);
+> +	enum drm_connector_status status;
+> +
+> +	guard(mutex)(&dp->mode_lock);
+> +	status =3D spacemit_dp_hw_detect_hpd(dp);
+> +
+> +	/*
+> +	 * The bind-time cap read only covers a sink that was already there.
+> +	 * Without a re-read here, link.max_rate stays 0 and every link config
+> +	 * is filtered out.
+> +	 */
+> +	if (status =3D=3D connector_status_connected &&
+> +	    dp->connector_status !=3D connector_status_connected)
+> +		spacemit_dp_hw_read_sink_caps(dp);
+> +
+> +	/* A branch device holds HPD up with no sink behind it. */
+> +	if (status =3D=3D connector_status_connected &&
+> +	    drm_dp_is_branch(dp->dpcd) && !drm_dp_read_sink_count(&dp->aux))
+> +		status =3D connector_status_disconnected;
+> +
+> +	dp->connector_status =3D status;
+> +
+> +	return status;
+> +}
+
+[Severity: Medium]
+Does !drm_dp_read_sink_count(&dp->aux) treat negative error returns as a
+connected sink?
+
+drm_dp_read_sink_count() returns a negative errno when reading
+DP_SINK_COUNT fails, so !drm_dp_read_sink_count(&dp->aux) evaluates to
+false on error and reports the branch device as connected; checking
+drm_dp_read_sink_count(&dp->aux) <=3D 0 would avoid that.
+
+Also, if spacemit_dp_hw_read_sink_caps() fails (or if
+spacemit_dp_bridge_atomic_enable() clears dp->link.max_rate and
+dp->link.max_num_lanes after sink_lost), dp->dpcd is zeroed while
+dp->connector_status is still latched to connector_status_connected.
+Later detect polls while HPD stays high see dp->connector_status =3D=3D
+connector_status_connected and never retry spacemit_dp_hw_read_sink_caps()
+even though dp->link.max_rate is 0.
+
+[ ... ]
+
+> +static enum drm_mode_status
+> +spacemit_dp_bridge_mode_valid(struct drm_bridge *bridge,
+> +			      const struct drm_display_info *info,
+> +			 const struct drm_display_mode *mode)
+> +{
+> +	struct spacemit_dp_dev *dp =3D container_of_const(bridge,
+> +							struct spacemit_dp_dev,
+> +							bridge);
+> +	unsigned int max_link_rate, max_lanes;
+> +	u64 max_bw, req_bw;
+> +
+> +	/*
+> +	 * Prefer the link limits the driver maintains: they start as the
+> +	 * sink's capabilities clamped to the PHY and are narrowed after a
+> +	 * failed training. drm_dp_max_link_rate() is in 10 kbit/s.
+> +	 */
+> +	if (dp->link.max_rate && dp->link.max_num_lanes) {
+> +		max_link_rate =3D dp->link.max_rate / 10;
+> +		max_lanes =3D dp->link.max_num_lanes;
 > +	} else {
-> +		spacemit_dpu_complete_event(a_crtc);
+> +		max_link_rate =3D min_t(unsigned int,
+> +				      drm_dp_max_link_rate(dp->dpcd),
+> +				      SPACEMIT_DP_SOURCE_MAX_RATE / 10);
+> +		max_lanes =3D drm_dp_max_lane_count(dp->dpcd);
 > +	}
-> +}
-
-[Severity: High]
-Can spacemit_dpu_online_isr() arm and complete a_crtc->event before the
-DPU has taken and scanned out the new command lists?
-
-spacemit_crtc_atomic_flush() publishes a_crtc->event and drops
-event_lock before spacemit_dpu_run() clears stale INT_CFG_RDY status and
-raises both_cfg_rdy:
-
-drivers/gpu/drm/spacemit/dpu/dpu_saturn.c:spacemit_dpu_run() {
-	...
-	saturn_hee_conf_dpuctrl(crtc, state);
-
-	/* Ack first: one left by a commit that timed out is not this one's. */
-	saturn_hee_clr_int_sts(a_crtc, saturn_hee_get_irq_bit(INT_CFG_RDY));
-	saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, true);
-	...
-	saturn_hee_cfg_ready(a_crtc, hwdev);
-}
-
-Because spacemit_dpu_online_isr() reads unmasked status from
-DPU_ONLINE_IRQ_STS and handles INT_CFG_RDY before INT_VSYNC, an interrupt
-that fires with a leftover INT_CFG_RDY bit set (or at the frame boundary
-when INT_CFG_RDY and INT_VSYNC are both pending) arms a_crtc->event for
-vblank->count + 1 and immediately delivers it via
-drm_crtc_handle_vblank() in the same ISR call:
-
-drivers/gpu/drm/spacemit/dpu/dpu_saturn.c:spacemit_dpu_online_isr() {
-	...
-	irq_bit =3D saturn_hee_get_irq_bit(INT_CFG_RDY);
-	if (irq_raw & irq_bit) {
-		...
-		if (a_crtc->event) {
-			drm_crtc_arm_vblank_event(&a_crtc->crtc, a_crtc->event);
-			a_crtc->event =3D NULL;
-		}
-		spin_unlock(&a_crtc->crtc.dev->event_lock);
-	}
-	irq_bit =3D saturn_hee_get_irq_bit(INT_VSYNC);
-	if (irq_raw & irq_bit) {
-		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-		drm_crtc_handle_vblank(&a_crtc->crtc);
-		handled |=3D irq_bit;
-	}
-	...
-}
-
-Completing the event early signals flip_done before the hardware finishes
-with the previous buffers, allowing the next commit to overwrite the
-in-use slot in the two-entry command-list ring and clean up the active
-framebuffer.
-
-[ ... ]
-
-> +	ret =3D drm_mode_config_create_initial_state(drm);
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to create the initial state\n");
-> +		goto err_unbind_all;
+> +	if (!max_link_rate || !max_lanes) {
+> +		/* Sink not enumerated yet: accept and re-check at modeset. */
+> +		return MODE_OK;
 > +	}
-> +
-> +	ret =3D drm_vblank_init(drm, drm->mode_config.num_crtc);
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to initialize vblank\n");
-> +		goto err_unbind_all;
-> +	}
-
-[Severity: High]
-Does calling drm_mode_config_create_initial_state() before
-drm_vblank_init() leave vblank enabled on the initially disabled CRTC and
-allow spacemit_crtc_enable_vblank() to race with runtime PM?
-
-drm_mode_config_create_initial_state() only calls drm_crtc_vblank_reset()
-when drm_dev_has_vblank(drm) is already true.  Because drm_vblank_init()
-has not run yet, the disabled CRTC is left with vblank->inmodeset =3D=3D 0
-instead of 1, so DRM_IOCTL_WAIT_VBLANK can invoke
-spacemit_crtc_enable_vblank() before drm_crtc_vblank_on() is called.
-
-Furthermore, spacemit_crtc_enable_vblank() only checks
-READ_ONCE(priv->clocks_on) without synchronization against
-spacemit_dpu_runtime_suspend() (which only waits on
-synchronize_irq(priv->irq_online)):
-
-CPU0                                    CPU1
-spacemit_crtc_enable_vblank()           spacemit_dpu_runtime_suspend()
-  if (!READ_ONCE(priv->clocks_on))
-                                          WRITE_ONCE(priv->clocks_on, false=
-);
-                                          synchronize_irq(priv->irq_online);
-                                          reset_control_bulk_assert(...);
-                                          clk_bulk_disable_unprepare(...);
-  saturn_hee_clr_int_sts(...)  <-- MMIO write to clock-gated DPU stalls bus
-
-During spacemit_crtc_atomic_enable(), spacemit_dpu_runtime_resume() also
-sets priv->clocks_on =3D true before spacemit_dpu_init() and
-drm_crtc_vblank_on(), allowing a concurrent drm_vblank_get() to unmask
-INT_VSYNC before the timing generator is initialized.
-
-[ ... ]
-
-> +static void spacemit_drm_master_unbind(struct device *dev)
-> +{
-> +	struct spacemit_drm_private *priv =3D dev_get_drvdata(dev);
-> +	struct drm_device *drm =3D priv->ddev;
 > +
 > +	/*
-> +	 * A process may keep the card open past this point. Unplug, so that
-> +	 * its ioctls fail and the drm_dev_enter() sections keep off the
-> +	 * registers. The commits that follow still turn the outputs off: the
-> +	 * CRTC drops its runtime PM reference, and the suspend resets the DPU.
-> +	 * The interrupt stays alive until then, for a commit that was already
-> +	 * waiting on it.
+> +	 * max_link_rate is per lane in 10 kbit/s. The x10 to reach kbit/s and
+> +	 * the 8b/10b coding overhead cancel down to a plain "* 8".
 > +	 */
-> +	drm_dev_unplug(drm);
-> +	/* An open file keeps the drm_device, and its poll worker, alive. */
-> +	drm_kms_helper_poll_fini(drm);
-> +	drm_atomic_helper_shutdown(drm);
+> +	max_bw =3D (u64)max_link_rate * max_lanes * 8;
 > +
-> +	disable_irq(priv->irq_online);
-> +	/*
-> +	 * A shutdown commit that failed has not stopped the watchdog of a
-> +	 * commit still waiting for CFG_RDY, and the CRTC is freed once unbind
-> +	 * returns.
-> +	 */
-> +	timer_shutdown_sync(&priv->a_crtc->cfg_rdy_timer);
+> +	/* Required bandwidth: pixel clock (kHz) * bits per pixel. */
+> +	req_bw =3D (u64)mode->clock * SPACEMIT_DP_BPP;
 > +
-> +	component_unbind_all(dev, drm);
+> +	if (req_bw > max_bw) {
+> +		drm_dbg(bridge->dev,
+> +			"rejecting %dx%d@%d: %llu > %llu kbit/s (%u kbit/s x%u lanes)\n",
+> +			mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
+> +			req_bw, max_bw, max_link_rate * 10, max_lanes);
+> +		return MODE_CLOCK_HIGH;
+> +	}
 > +
-> +	/* .shutdown and a later re-bind must not touch the stale instance. */
-> +	priv->ddev =3D NULL;
-> +	priv->a_crtc =3D NULL;
+> +	/* The pixel clock is made by the PHY PLL, which cannot hit every rate.=
+ */
+> +	if (clk_round_rate(dp->pll_clk, mode->clock * 1000UL) <=3D 0)
+> +		return MODE_NOCLOCK;
+> +
+> +	return MODE_OK;
 > +}
 
-[Severity: High]
-What completes priv->a_crtc->event and stops DPU DMA when
-spacemit_drm_master_unbind() runs?
+[Severity: Medium]
+Does returning MODE_OK when !max_link_rate || !max_lanes bypass the
+clk_round_rate(dp->pll_clk, ...) check, and does the else branch fall back
+to un-narrowed dp->dpcd values?
 
-If a commit is waiting for CFG_RDY when drm_atomic_helper_shutdown()
-fails, disable_irq() and timer_shutdown_sync() stop both paths that call
-spacemit_dpu_complete_event(), leaking priv->a_crtc->event and its vblank
-reference and leaving flip_done unsignaled (along with the CRTC's runtime
-PM reference).
+Before an eDP panel is enabled for the first time, its DPCD limits are 0,
+so spacemit_dp_bridge_mode_valid() returns early before checking whether
+dp->pll_clk can synthesize mode->clock.  If the PHY PLL rejects the rate,
+spacemit_dp_set_plls() later fails in spacemit_dp_bridge_atomic_enable()
+(including in the !dp->phy_powered fallback), leaving the pixel clock off
+and wedging the CRTC commit.
 
-Even when drm_atomic_helper_shutdown() succeeds, calling drm_dev_unplug()
-first makes drm_dev_enter() in spacemit_crtc_atomic_disable() and
-spacemit_plane_atomic_disable() return false, skipping
-spacemit_dpu_uninit() and spacemit_plane_off().  Hardware shutdown then
-relies entirely on spacemit_dpu_runtime_suspend(), so if runtime suspend
-does not run (for example when power/control is set to "on" or shutdown
-failed), the DPU remains clocked and out of reset while component unbind
-releases the drm_device and frees the command-list rings via
-dma_free_coherent().
+Also, when spacemit_dp_bridge_atomic_enable() zeroes dp->link.max_rate and
+dp->link.max_num_lanes after link narrowing is exhausted or the sink is
+lost, dp->dpcd is not cleared, so the else branch here reverts to the
+full un-narrowed capabilities from dp->dpcd.
 
 [ ... ]
 
-> +static int spacemit_dpu_probe(struct platform_device *pdev)
+> +static int spacemit_dp_bridge_atomic_check(struct drm_bridge *bridge,
+> +					   struct drm_bridge_state *bridge_state,
+> +				      struct drm_crtc_state *crtc_state,
+> +				      struct drm_connector_state *conn_state)
 > +{
-> +	struct device *dev =3D &pdev->dev;
-> +	const struct spacemit_hw_device *hwdev_template;
-> +	struct spacemit_drm_private *priv;
+> +	struct spacemit_dp_dev *dp =3D container_of_const(bridge,
+> +							struct spacemit_dp_dev,
+> +							bridge);
+> +	struct spacemit_dp_bridge_state *st =3D
+> +			to_spacemit_dp_bridge_state(bridge_state);
+> +	const struct drm_display_mode *mode =3D &crtc_state->adjusted_mode;
+> +	u32 req_bw;
+> +	int i;
+> +
+> +	req_bw =3D spacemit_dp_calc_required_bw(mode, SPACEMIT_DP_BPP);
+> +
+> +	/* No caps yet: leave idx unset and let ->atomic_enable() retry. */
+> +	if (!dp->link.max_rate || !dp->link.max_num_lanes) {
+> +		st->link_cfg_idx =3D -1;
+> +		return 0;
+> +	}
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(spacemit_dp_link_priority_table); i++) {
+> +		const struct spacemit_dp_link_config *cfg =3D
+> +				&spacemit_dp_link_priority_table[i];
+> +
+> +		if (cfg->rate > dp->link.max_rate ||
+> +		    cfg->lanes > dp->link.max_num_lanes)
+> +			continue;
+> +		if (spacemit_dp_calc_link_capacity(cfg->rate, cfg->lanes) < req_bw)
+> +			continue;
+> +
+> +		st->link_cfg_idx =3D i;
+> +		return 0;
+> +	}
+> +
+> +	drm_dbg(bridge->dev,
+> +		"no DP link cfg fits %dx%d@%d (need %u kbit/s; sink %u kbit/s x %u lan=
+es)\n",
+> +		mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
+> +		req_bw, dp->link.max_rate, dp->link.max_num_lanes);
+> +	return -EINVAL;
+> +}
+
+[Severity: Medium]
+Can spacemit_dp_bridge_atomic_check() and spacemit_dp_bridge_mode_valid()
+race with concurrent updates to dp->link and dp->dpcd because neither
+acquires dp->mode_lock?
+
+output_poll_execute() runs spacemit_dp_bridge_detect() under
+mode_config.mutex (without connection_mutex), and non-blocking commits run
+spacemit_dp_bridge_atomic_enable() on a workqueue without modeset locks:
+
+CPU0                                  CPU1 (kworker)
+spacemit_dp_bridge_atomic_check()     spacemit_dp_bridge_atomic_enable()
+  if (!dp->link.max_rate || ...)
+                                        guard(mutex)(&dp->mode_lock);
+                                        dp->link.max_rate =3D 0;
+                                        dp->link.max_num_lanes =3D 0;
+  for (i =3D 0; ...; i++)
+    if (cfg->rate > dp->link.max_rate)
+      continue;
+  return -EINVAL;  <-- commit fails instead of returning 0 with idx =3D -1
+
+If dp->link.max_rate or dp->link.max_num_lanes is cleared after the
+initial check in spacemit_dp_bridge_atomic_check(), the loop filters out
+every table entry and fails the atomic check with -EINVAL.
+
+[ ... ]
+
+> +static int spacemit_dp_dev_init(struct spacemit_dp_dev *dp)
+> +{
 > +	int ret;
 > +
-> +	/* A display MMU entry holds a 26-bit page frame number. */
-> +	ret =3D dma_set_mask_and_coherent(dev, DMA_BIT_MASK(38));
+> +	/* The PHY parks its lanes and PLLs for the reset below. */
+> +	ret =3D phy_reset(dp->phy);
 > +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to set DMA mask\n");
+> +		return ret;
 > +
-> +	priv =3D devm_kzalloc_obj(dev, *priv);
-> +	if (!priv)
-> +		return -ENOMEM;
-> +	priv->dev =3D dev;
-> +	dev_set_drvdata(dev, priv);
+> +	/* Reset Controller and PHY */
+> +	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_CONTROLLER_RESET,
+> +			  FIELD_PREP(DP_CONTROLLER_RESET, 0x1));
+> +	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_PHY_RESET,
+> +			  FIELD_PREP(DP_PHY_RESET, 0x1));
+
+[ ... ]
+
+> +	ret =3D spacemit_dp_set_plls(dp, SPACEMIT_DP_LINK_RATE_2_70, 148500);
+> +	if (ret)
+> +		return ret;
 > +
-> +	/* The match data is shared const; the MMIO mapping is per-instance. */
-> +	hwdev_template =3D device_get_match_data(dev);
-> +	if (!hwdev_template)
-> +		return -ENODEV;
-> +	priv->hwdev =3D devm_kmemdup(dev, hwdev_template,
-> +				   sizeof(*hwdev_template), GFP_KERNEL);
+> +	ret =3D spacemit_dp_phy_set_lanes(dp, SPACEMIT_DP_LANE_2);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D spacemit_dp_phy_on(dp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return phy_calibrate(dp->phy);
+> +}
 
 [Severity: High]
-Can sdrm->priv be dereferenced after it is freed if an open DRM file
-outlives spacemit_dpu_remove()?
+Does pulsing DP_PHY_RESET in spacemit_dp_dev_init() wipe the PHY PREPLL
+registers while the clock framework still caches 148500000 Hz?
 
-priv and priv->hwdev are allocated with devm on the platform device, so
-they are freed as soon as spacemit_dpu_remove() finishes, whereas
-sdrm->base (the drm_device) stays alive until the last open file
-descriptor is closed.  KMS and vblank callbacks on that drm_device still
-dereference sdrm->priv via spacemit_drm_priv() before or without
-drm_dev_enter() =E2=80=94 for example in spacemit_crtc_atomic_flush()
-(priv->clocks_on), spacemit_plane_atomic_check() (priv->hwdev), and
-spacemit_crtc_disable_vblank() from the vblank disable timer =E2=80=94 caus=
-ing a
-use-after-free.
+On eDP, spacemit_dp_probe() calls spacemit_dp_dev_init(), which calls
+clk_set_rate(dp->pll_clk, 148500000) to program the PREPLL registers and
+cache p->pxclk_rate =3D 148500000 in phy-k3-inno-dp.  When
+spacemit_dp_bind() calls spacemit_dp_dev_init() a second time (or on a
+component rebind), DP_PHY_RESET resets the PREPLL registers to their
+hardware defaults, but clk_set_rate(dp->pll_clk, 148500000) sees the
+rate unchanged and returns 0 without calling k3_inno_dp_pxclk_set_rate().
+spacemit_dp_phy_on() and any subsequent 148.5 MHz modeset then power on
+PREPLL with its post-reset register defaults.
+
+> +static int spacemit_dp_bind(struct device *dev, struct device *master,
+> +			    void *data)
+> +{
+> +	struct spacemit_dp_dev *dp =3D dev_get_drvdata(dev);
+> +	struct drm_device *drm =3D data;
+> +	struct device_node *ep;
+> +	int ret;
+> +
+> +	dp->drm =3D drm;
+> +	dp->aux.drm_dev =3D drm;
+> +	ret =3D drm_dp_aux_register(&dp->aux);
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to register DP AUX\n");
+> +		goto err_drm;
+> +	}
+
+[Severity: Medium]
+Does registering dp->aux before spacemit_dp_dev_init() expose the AUX
+device and I2C adapter while the controller and MPLL are uninitialized or
+being reset without dp->aux.hw_mutex?
+
+drm_dp_aux_register() publishes /dev/drm_dp_aux* and the I2C-over-AUX
+adapter before spacemit_dp_dev_init() runs below.  Neither
+spacemit_dp_dev_init() (which powers down MPLL via phy_reset() and asserts
+DP_CONTROLLER_RESET and DP_AUX_RESET) nor spacemit_dp_set_plls() in
+spacemit_dp_bridge_atomic_enable() (which power-cycles the MPLL supplying
+the 16 MHz AUX clock after spacemit_dp_link_disable() releases
+dp->aux.hw_mutex) holds dp->aux.hw_mutex, racing with concurrent userspace
+AUX or DDC transfers.
+
+[ ... ]
+
+> +	ret =3D spacemit_dp_dev_init(dp);
+> +
+> +	/*
+> +	 * Also after a failed bring-up, which may have left the PHY on. Not
+> +	 * spacemit_dp_hw_disable(): see spacemit_dp_unbind().
+> +	 */
+> +	spacemit_dp_link_disable(dp);
+> +	if (ret)
+> +		goto err_encoder;
+> +
+> +	dp->connector_status =3D spacemit_dp_hw_detect_hpd(dp);
+> +
+> +	if (dp->connector_status =3D=3D connector_status_connected)
+> +		spacemit_dp_hw_read_sink_caps(dp);
+
+[Severity: Medium]
+Should spacemit_dp_bind() skip spacemit_dp_hw_detect_hpd() and the second
+spacemit_dp_dev_init() on eDP?
+
+On eDP, spacemit_dp_probe() has just run spacemit_dp_dev_init() and
+spacemit_dp_link_disable() before populating the AUX bus, so repeating
+them in spacemit_dp_bind() adds another ~150 ms of synchronous reset and
+PHY calibration delay.  spacemit_dp_bind() then checks
+spacemit_dp_hw_detect_hpd() and calls spacemit_dp_hw_read_sink_caps()
+without checking !dp->edp_mode, even though DP_HPD_IN_STATUS is noisy on
+eDP and an unpowered panel with a non-AUX backlight can time out on those
+DPCD reads.
+
+[ ... ]
+
+> +/* Leave the DRM device, or power down a controller that never joined on=
+e. */
+> +static void spacemit_dp_unregister(struct spacemit_dp_dev *dp)
+> +{
+> +	if (dp->component_added)
+> +		component_del(dp->dev, &spacemit_dp_ops);
+> +
+> +	/* The device is going away; its next probe resets the block. */
+> +	spacemit_dp_hw_disable(dp);
+> +}
+
+[Severity: Medium]
+During driver unbind on eDP, does spacemit_dp_remove() ->
+spacemit_dp_unregister() tear down the component and PHY before devres
+depopulates the DP AUX bus?
+
+spacemit_dp_probe() registers AUX bus depopulation via
+devm_of_dp_aux_populate_bus(), which runs during devres_release_all()
+after spacemit_dp_remove() returns:
+
+CPU0                                  CPU1 (deferred probe work)
+spacemit_dp_remove()
+  spacemit_dp_unregister()
+    if (dp->component_added)
+    spacemit_dp_hw_disable()
+      phy_exit(dp->phy)
+                                      dp_aux_ep_probe()
+                                        spacemit_dp_edp_link_panel()
+                                          component_add(dp->dev, ...)
+                                          dp->component_added =3D true;
+devres_release_all()
+  of_dp_aux_depopulate_bus_void()
+  /* dp is freed with component still on component_list */
+
+Even without a racing deferred panel probe, spacemit_dp_hw_disable() exits
+the PHY and stops the MPLL AUX clock while the AUX child panel device is
+still bound.
+
+[ ... ]
+
+> +	/*
+> +	 * The PHY exposes its PLL as the APMU pixel-clock mux's external
+> +	 * parent.
+> +	 */
+> +	dp->pll_clk =3D devm_clk_get(dev, "pll");
+> +	if (IS_ERR(dp->pll_clk))
+> +		return dev_err_probe(dev, PTR_ERR(dp->pll_clk),
+> +				     "failed to get PHY pixel clock\n");
+> +
+> +	ret =3D clk_set_parent(dp->pxclk, dp->pll_clk);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to route the pixel mux to the PHY PLL\n");
+
+[Severity: High]
+Does clk_set_parent(dp->pxclk, dp->pll_clk) always fail with -EINVAL on
+K3?
+
+In drivers/clk/spacemit/ccu-k3.c, both edp0_pclk_parents[] and
+edp1_pclk_parents[] declare their second parent with
+CCU_PARENT_NAME(external_clk) (.fw_name =3D "external_clk"), whereas the
+spacemit,k3-syscon-apmu binding and DT node name those clock inputs
+"edp0_pll_pxclk" and "edp1_pll_pxclk":
+
+drivers/clk/spacemit/ccu-k3.c:
+static const struct clk_parent_data edp0_pclk_parents[] =3D {
+	CCU_PARENT_HW(lcd_pxclk),
+	CCU_PARENT_NAME(external_clk),
+};
+
+When clk_set_parent() resolves edp0_pxclk or edp1_pxclk's external parent
+via clk_core_get(), of_parse_clkspec() looks up "external_clk" in the
+APMU node's clock-names, fails to match dp->pll_clk, and aborts
+spacemit_dp_probe() with -EINVAL.
+
+[ ... ]
+
+> +static void spacemit_dp_shutdown(struct platform_device *pdev)
+> +{
+> +	struct spacemit_dp_dev *dp =3D platform_get_drvdata(pdev);
+> +
+> +	/* Not under mode_lock: the modeset that the work starts takes it. */
+> +	disable_work_sync(&dp->modeset_retry_work);
+> +
+> +	/* The DRM device may still be there and enabling the output. */
+> +	guard(mutex)(&dp->mode_lock);
+> +	spacemit_dp_hw_disable(dp);
+> +}
+
+[Severity: Medium]
+Can calling spacemit_dp_hw_disable() in spacemit_dp_shutdown() run
+phy_exit() before the DPU master device shuts down its KMS pipeline?
+
+Because the DP/eDP platform devices are registered after the DPU devices,
+device_shutdown() runs spacemit_dp_shutdown() before
+spacemit_dpu_shutdown() runs drm_atomic_helper_shutdown().
+spacemit_dp_hw_disable() calls phy_exit(dp->phy), which powers down the
+PHY bandgap, LDOs, and MPLL (stopping the 16 MHz AUX clock) and drops
+phy->init_count to 0.  Any subsequent AUX transfer during panel disable in
+drm_atomic_helper_shutdown() will time out, and any in-flight
+spacemit_dp_bridge_atomic_enable() that acquires dp->mode_lock after
+spacemit_dp_shutdown() will call phy_power_on() with phy->init_count =3D=3D=
+ 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-k3-display=
--v4-0-ce6cf7988202@gmail.com?part=3D9
+-v4-0-ce6cf7988202@gmail.com?part=3D11
