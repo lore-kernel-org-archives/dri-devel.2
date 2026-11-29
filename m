@@ -2,102 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993BA606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC241606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLWW2oR7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o1NvU1gW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0DBCB10F19A;
-	Mon, 30 Nov 2026 15:15:32 +0000 (UTC)
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com
- [209.85.214.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 17AD610E0E6
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:50:10 +0000 (UTC)
-Received: by mail-pl1-f182.google.com with SMTP id
- d9443c01a7336-2f048476ab9so70047345ad.0
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:50:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796025009; cv=none;
- d=google.com; s=arc-20260327;
- b=ezjPR/frdAikKi8kdjM3AJxsZ6y+lEiykCYt6agnf4dXooT6uGFhm5ngrSvbnnNAhd
- IwmjvYF/e+NLexxAfulj3u8FnkQ0/W9lo+jnrVw1Pz6PWG/3S7oykm6AqZiL6QIka9E8
- qD0/0YawKrs4Zw3gZ6ITnUjfEqlFjAtpfAV9h953DTfNdZD4v15/IuRiOZgiPYgg/GnY
- brmzR9krToaswirxkF9+uq9KdpKw4FSMj1xoiOjSlk6J480j7avu6Z7Du3yf+iBjXVMP
- /c6dfSg20Dg6aYPDcti0Jac27+GSOFmC5H2/vGpUMpC9b6HYQela/pWql1H0rLvEo9oj
- t84Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=y6/DEZSEZ6Ii88iT602urvw7SqhHY9TFEqiqn64sfJM=;
- fh=FqGGC161+K9UjcqUYQJrmcrbv1iWPea0Jtd2M8w/R/w=;
- b=qOlmBM3bOJ6mWXB0yr4HfWCDO/6aN4fzQs9E+DNQX3dFURpbZ3NHgKj++BiCXY1Csq
- vklHyGaxFXUSTC5kOGqdZkphpp0Cie+JosKz5spxnA2lhq+S7QRQ8PEmhEJROzJuvlhn
- Lzm33tN44O3fLivJZDg9Wkv6WnFrH1R0bQ/qXmByANZA5EdRTFa4dnxmWORN2psj3bqS
- L85VV1RLOdodLqV4acgsjKs+q1RkrcqScLgynOFy/z6woq1eKKe/+XUjaNhEzHsSyE+c
- /NmGT1aLuI+npx6ExYSCcGdeM48K4AxnpvVcRDKgEQc120LKUe+PbYnrWdZnMjVvGcE2
- 3IQw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id F084710F199;
+	Mon, 30 Nov 2026 15:15:36 +0000 (UTC)
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com
+ [74.125.224.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7CEB410E245
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 16:32:28 +0000 (UTC)
+Received: by mail-yx1-f48.google.com with SMTP id
+ 956f58d0204a3-67db1f6f50eso9875457d50.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 08:32:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796025009; x=1796629809; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=y6/DEZSEZ6Ii88iT602urvw7SqhHY9TFEqiqn64sfJM=;
- b=vLWW2oR7MwRGwVhShT33VUugxVlVfO41qS4u0KEuHxXnQpTiIG5ce9pi4OeVqdeA/t
- i7KmaiJcAlN5/ZREQpjzyjtIpLtnDEX8Sbi4fFv2DFxg8rvQlJuM46eXI/xTBBNg7NgQ
- 6/ZcELTwH5jl4+hVyBNJZX+/o+hnUgAjRvTylXrNutyDQX6y6xFamYNacxSLv4S9eQZw
- 61Q0eDYdmIcznv87yjxE7GpehOVwAlWxxyoRbm4roXqrDN/q6D8m1IkaIrkyvrF11lDD
- ZpXEEosPUlVXe7sYVU3rimaf1v7bqTOCX1ru/m9wHCOxsSjb6AbKmvsFp7HVZpXMclFQ
- mKBg==
+ d=gmail.com; s=20260707; t=1795969947; x=1796574747; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=e3vqGzVoTMFJdXL2/Lpg+sGLjdaUvUH0KYu/fFOHmAc=;
+ b=o1NvU1gW4h4xbvJads1gBR7zys3vsD7xKySPngMXNsxuMc2zjUuCvAe5tFjD7qdKJ8
+ ZzZRn/aVsh9u+SUvdAZwACt4ebfHrLCommCXzVmMaMBdzbLAPzBj0iWrCVgeL3aitTr6
+ keRRjftIxR+QoW3SgPQpTIw0QxZ0IISJV/q7CpwzHe7UXwz6+y2fNwE9qeBKi6gluW4v
+ Vd6ep+WLbraCCLOEQA7Kw7AFqRSbKIymAujbp2AZfs5NFvPKjzFgJ/HI6ZsZG1QJojkY
+ 5/wgq4jStkHDPwGDbXgZDmbgTssMWPjgINHtXX+o8O1IIXDu9Vk+JSxeE/LOif0lTdZ1
+ yGrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796025009; x=1796629809;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=y6/DEZSEZ6Ii88iT602urvw7SqhHY9TFEqiqn64sfJM=;
- b=qAbkPQt4ciHpbyvUm8PBvZxgwj9esGArLkolYubJD2TDIfs3rYWEYkciFNStsyKk/y
- fcsDIkXsJy7iHQ4JrCiHYQr8RpCnkqovn786sCJN/6F1UMB1tgLRN4dV7dyL1Dj2J+Y1
- WGb2Naf2RTZ1QxZ06PW4wuOIhiK4vO9AH7ix6sF46Fx2ZHToguf/2BMTH4VeaOFzOlUA
- Meo4w6qP34ixPBJoAHdA44ZqYL+kL/5n1VFLwHdSyGJkZbnd/+/snukt0SVCI/ZwHh6D
- 6BvxAFBpxrtbvdTzzz/0B7SMwLcwIfIx7w7aShH0lvX2pyqqzhSUJD2mevQkL3LPSS1q
- 6hgg==
+ d=1e100.net; s=20260707; t=1795969947; x=1796574747;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=e3vqGzVoTMFJdXL2/Lpg+sGLjdaUvUH0KYu/fFOHmAc=;
+ b=lM82ReZl4m5Ahb7c9fr04w5xy98tvrItUK6WbsaMWTxsBvHJj6M7BcdUcoWWntPtC0
+ uKUocRHRxXYqvJ+ccBG1CCjPePShHwucgr+tMpPNKZqAgrCa10iQq4ui0cmBJ1a8vBz6
+ uAbe/YRm4giCQb4gDnai7cOp7TWTgEiUrWv3cmD/pEQSn6ymD2bYfk8JSExgqgce98Bs
+ y8XXSpGWN94xls9t0yE54N9e6NQCNRYBROaYGzWaDMwhdiycGq2CvVSJNvrdC7kAapIK
+ 4gs7Nk2akmqoEVbie7nOvC/UQYUM0FXEPqgG+kmaZVyHExUcpR4zrUnhTkePqUMlgLkp
+ uGVQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErF2nYdz1UF8Vll2USXjqfBqDkzfkh142wbjw1b6TKs3AmSI6h79YgUZhkmqdr4D051+xCmMzMF0qB8=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9/piAnQc2XAJ9b96DyqY+uOsKrU7E8tfal/oqSLzu4Bzh5PUGs
- lPw6TZ+iVLP04fzL7CD5Jp0Xl1Y1hD2N1cMOsnyz6tipkcf+jzE8g3zrtdFWyUWo82oNFOud8Fw
- O+qPUFf2neTQsgkBDqzsokRnWF+vFMTPKQmh4JP1MCsJF8a3YpNqlOzYU2vwwM5WvRpDuJ4xoqg
- ==
-X-Gm-Gg: AZFdTZdIM7UC6bTI6HTwRFM4IihzU8/W/rYVKlqb1nNSLx+Syqz+uSG3XuvbUkkuK5O
- qBNNg2YJf15GBrfVn+/3hI/jOrgUnt/6UQh6NgSfChDuWWt95AwrFPtwyeyh09ID3HwyQ8FcD/Y
- E36qYRrWOeKzhBQsEdZoXGvdBp5fJWWow1tXUx1XSzf+oYk+SWK+s2y247Gv/m0QI54EBJXVqCR
- Hlg9DIvR4pHLG/PyPuQNnJuWIbUK9OnVxh+fyTCMv64hFXqsM0N8mTnMGrNhTu7fNgErU1F8ORO
- S66+OhvP6h73hG7dPm8s4x86jgPkc63ncYxRQmKPu1FomJvYDGv25uZn2r1ypCyBc0/+p7Ttoav
- WQZmOgohZfBgcDAv6vmQYlb+wJlCPUDFtuwo9GjopWW+JLcpeBcdtEWemOZSkp8Fa7/l3LnuV9O
- QuktkdpGkAEw259jLmI4Xd49K6+9GJpHSrtWZx9lfzve3ogFpSLWKSAlpXFtR7iw2XyC359PDrz
- re9oDkPrqkc
-X-Received: by 2002:a17:90b:2651:b0:3b4:fa58:73d4 with SMTP id
- 98e67ed59e1d1-3b4fa5874e6mr12168610a91.50.1796025009529; Sun, 29 Nov 2026
- 23:50:09 -0800 (PST)
+ AL+hErHhKTaCRKgYytcUDYfa8v9Hh6AqiZia4XMaTh/Ce+kk+Kh7szg64ku3zIxigj0eJcSXwLpI41QOo5I=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/r9JpSbvsn2qr2uUnOxl7R7bTDekS4ua+foLf4t2KBfHUgbXOF
+ lgKz66ZtECMTTMxgObWo3w0JJuvwe7WV5jKj7yyemVr8bl62YRzTHzSdgfrc5BCycIv6tQ==
+X-Gm-Gg: AZFdTZcQXbQeYiRQeMmSK7RL2rLtLHAUXOmZQ8mcJ3tzn+9QCxIbfC3Xr4Mzj/uihGA
+ kbZ/9n5UGzUdzTMEcvbJEmsMaikqmP43p76/jbK5in2G36wDGH8maxzpK1gXh0Tm25UH3uWAagg
+ J50QRHqR2+vEdgs48WCsdv4X6c6HXV3HH1QnXtaU+APEFaLOXJqXKg0cAixpuUAdp9L7ghYsSHU
+ 8g3G9k1HOY8xfWtm1lLAB1+hdCrJo03RG0M4XtahkXERf0C3SQLj9IzBadLE7buEudXFg1qe5sO
+ 33ilUKs8CfzQ4TbS0Wyt9rw7P/WHeIPcRVD+pyY8oS+0igR6ibdvt7uHQPW2LBADTXxoC9XIa+A
+ tk/VAVHIfGNGurFRRDgaJG+VsbTh+DZzXNNNh4OblJqLGhsqQi1mdIiOnnfYvbN6xgASoAnMhU3
+ 6Fl2M4+rjBC43/d0rq4wGjj5W667RRZQm03A0NO6VD7KF8Ljvna+Yf6HBMdGEDZrVo6l+wpjf3t
+ JVulmVvEICyyxlQSPUcXRqGH+QhnRZYmQUz2QxL7fFxbz4gROhM/iYa0H1NnkAcHFC+EgII/TC6
+ g2/Zr0fcZ6N6zSpiW1x9u+WnLDM5HSHuMVshcfHmYmc34aWCMDxQ51tT9mPKZahg/gqkvoLC82c
+ qTjZB09usSq9o7Xim/rFLQd4+w2+vzYTYGoQKOkXU5yRqYmVi
+X-Received: by 2002:a05:690e:4849:b0:67d:bd5a:cf4a with SMTP id
+ 956f58d0204a3-67df42d0aa2mr8072196d50.5.1795969947108; 
+ Sun, 29 Nov 2026 08:32:27 -0800 (PST)
+Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net.
+ [9.244.177.183]) by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-67df33b8352sm13719654d50.21.2026.11.29.08.32.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 08:32:26 -0800 (PST)
+From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [BUG] drm/nouveau: headless un-POSTed GP104 skips DEVINIT
+ (nvkm_devinit_disable returns 0) and wraps VRAM heap in gp102_ram_new()
+Date: Sun, 29 Nov 2026 11:32:23 -0500
+Message-ID: <20261129163223.328088-1-felipe.infante.de.castro@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179594955210.39675.16344785212874947048@gmail.com>
+References: <179594955210.39675.16344785212874947048@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
- <avRbEGoPh3bqR93f@ninjato>
- <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
-In-Reply-To: <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Mon, 30 Nov 2026 14:49:58 +0700
-X-Gm-Features: Aa3M54qJKRdOHCphAz_nR8PLuYzOe_6z1Pp-MUrjyNx4DdTIY-_OewqNG0IZOLc
-Message-ID: <CAABR9nGjV0J8N2YMtuUA3Mop=iMXqn_062O1tFCyYia1127rSA@mail.gmail.com>
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when LCDC
- is stopped
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, 
- linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: multipart/alternative; boundary="000000000000b367bb066179a866"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -110,40 +89,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000b367bb066179a866
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+A correction to my own report, before anyone spends time on it.
 
-=F0=9F=98=8A
+Point 1 is already changed in mainline. I read Linux 7.3.6, where
+gf100_devinit_preinit() tests the return value of
+nvkm_devinit_disable(). Today's mainline (4f069ab1e) tests
+device->disp there instead, so the guard no longer depends on that
+return value. I have not tested the mainline version on this card.
+7.3.y does not have the change.
 
-phuc bui duc =C4=91=C3=A3 th=E1=BB=83 hi=E1=BB=87n c=E1=BA=A3m x=C3=BAc qua=
- Gmail
-<https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&utm_medi=
-um=3Det&utm_campaign=3Demojireactionemail#app>
+Point 2 stands as far as I can see: gp102_ram_new() in mainline still
+computes (size - rsvd_head - rsvd_tail) with a size that read 0 on
+this card.
 
---000000000000b367bb066179a866
-Content-Type: text/vnd.google.email-reaction+json; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Sorry for the noise on point 1. I can send a patch for point 2, and
+can test a 7.3.y backport of the gf100_devinit_preinit() change on the
+card if that is useful.
 
-{
-  "emoji": "=F0=9F=98=8A",
-  "version": 1
-}
---000000000000b367bb066179a866
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div><p style=3D"font-size:50px;margin-top:0;margin-bottom:0">=F0=9F=98=8A<=
-/p><p style=3D"margin-top:10px;margin-bottom:0">phuc bui duc =C4=91=C3=A3 t=
-h=E1=BB=83 hi=E1=BB=87n c=E1=BA=A3m x=C3=BAc qua <a href=3D"https://www.goo=
-gle.com/gmail/about/?utm_source=3Dgmail-in-product&amp;utm_medium=3Det&amp;=
-utm_campaign=3Demojireactionemail#app">Gmail</a></p></div>
-
---000000000000b367bb066179a866--
+Felipe
