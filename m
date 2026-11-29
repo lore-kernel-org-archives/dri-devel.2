@@ -2,68 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1741606A325
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE18E606A31C
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 12:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV85tSVG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRg10XE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4673F10EBD4;
-	Sun, 29 Nov 2026 12:34:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3195310EB21;
+	Sun, 29 Nov 2026 12:34:24 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A6F3E10E863
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:32:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B1AF410E863
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 12:32:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 82143612AC;
- Sun, 29 Nov 2026 12:32:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0384561402;
+ Sun, 29 Nov 2026 12:32:50 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795955576;
- b=1QjzMyBEd9HrkoEZkJX7pB5EqPRq4DuXQG4EGeiTU7n3OLOCbiPpkeAMIRzV9bOvNPGK
- fqh0rhlTCCX7wyST9sm2mOy+OGO+Heeiftr/oCfFpLwdMaZhlfqX8GOyx6o+SyLIi+RIa
- uP4h3zsFJUtjwU2kS6hHXDmZyYW2iQFrGCxmg5YJfTIG8Nb/ilJEIK1hGNwL+X0yQSNlC
- 4QMYa9o+cTcsf/FFdduktMNAQs92cimKFv5P1X1x5KSXwfpp3rZKiPdT00a4ZNCl5mbIS
- +zUAO9WhOfQ0w4+1hIdnaPGvgDbCfFdGt546kiGriylgMEnWBmdQ6AfICEtfXhia3tQ==
+ t=1795955569;
+ b=MgYTWIaTFi0sAB74+RRuN/SwoyYBpgk/tjnWuolbIZ/xQxtsbg43asj3RuvS9ePQbzXR
+ +seeCXRD3mx0FfqO5h+7qSTaQoXom2aFjE2PGs2CMDj9C2v57bsSS+5VtsduMbIx1vw2G
+ w+AB/9OezI+hwIkj8ddUUr9PcOwxFNgettsstENsTncbsVsGiHMpRmuaM8vK50VuUzb0R
+ rE0TaMgUQsC1FLLUcTXu9t8AGnR/9UzBm7WFlRrvZum3sig+69pOgh/PJjFwg0wlGuyZ4
+ kO0Nrr/7DqllMmk32UGL2m4Y/eBIzTTFPXT3kASnyqEacdMaRT8l4zVayc+bCxogbsw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795955576;
+ c=relaxed/relaxed; t=1795955569;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
  X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To;
- bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
- b=C07yTQScj/gVCjtgZ9B+NnTbWZYYJYT8OQCuYy+qvXn3bJ0JUYoFILSUrtHAtck//O9l
- PXnSLGLqIZWSDsqNrZnqHb3fFDo0aZwXpSylJqgfVK8eOWEaGYzwU+jJzdVciDwboOPUU
- mKaJ31cwKtjPTt+/0Xe+x41v+LE+n45yVrU8jo6eNXZWZtWVdYQuYYxpyrnKx7y1Rcsv5
- l/8Zz0SgMukOf74ma4iMu68O+yEVZ+Jshn8skVNN5VW1kGfSwPH3OjBk10GJNzSa6HIRl
- nnjz+3eFTaSvKMakOD/GchORFlwic7p7Bdm6pLZINI2FfmpSKNA199iuVAA8ZMiBN6w==
+ bh=I9LKfGqNFL2iMWwt6I7Bw0lzLCVTJqixSe38VJtalOg=;
+ b=z774xYdOSfZN9gQc35es/4AteWyCdAtSLh/UE0rDMFvISblH++RHsMe386TH3ChdynnF
+ 70KzfAOvCfqhynxgzzFB3dpR53VmOFsjFqddPLiQ7oEAfdxWYLwOqn1PYS58nO9ILKtJQ
+ A5fZbx+GiBDlqnU7VLVgzoRI6f4XhqcY4DAvNAZWCb8suKKAUDT/GQTpcKe/IfLUSYbvu
+ /CngJ0KHc/j2O7i+d5TOBwxeL6g6xrZ5N22gmeQiF0OkoId7JU5vUVms8X0KdDiBXgrcy
+ /RJe2cqkXVPeZ/7+7/pwtNkEtNdENFI7RtclcP3kP4IUdKSIqSiDJ/w+dHfBG0fkR9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 0F2F31F0089B;
- Sun, 29 Nov 2026 12:32:45 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 3E36E1F000C1;
+ Sun, 29 Nov 2026 12:32:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795955576;
- bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
+ s=k20260515; t=1795955569;
+ bh=I9LKfGqNFL2iMWwt6I7Bw0lzLCVTJqixSe38VJtalOg=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=SV85tSVGbPLGoF1SYE31IPjATaJletu3LMpcaDOHnsue1Pbqhe7C9rQf3iZcH9IEM
- DkNtXXlVNRCjCqTPYHDcO9IUq7FXmFqvDnDdOnQnDkQM89y8ONRKtmyVJZFJxWt3Bm
- eYB4DK7mJVi5h2tyLcNNd+7CxqZ1fr2It7vYqx1XyAL6b5dmNabd9Sw1Us4K4ounfR
- Kl9MLJ8BqcHobCeMtn09zOurPF2+ublP+S1pKkhFeFAgSxe1OhLxJF/umYjzCgEKXa
- CWkuP5WnTOhxy3uO6Dx6Ef9jHYNZC5yLqqqTO1V1JENa56tdR/oBPVAUZW52oB8ICe
- chS4jpuF3NKHQ==
+ b=csRg10XEZgpvYirAXjpkiGbNI9M5VBIG59DKJvh2rR9E+rYkzclMtFYTrFNO+jnDf
+ 8SEIGp5NGysV05x9Fe7t63dgUU7QuYkjIFJZtKNghQab0yRunDXimQgXHxOif/qROG
+ 0cVAYGUUsOI2PJeSPe9BFHO4N2cevZaSeBeUhR+cpnI/6wlogJTaIXpNrEv+JneXp/
+ yR1qCT4aYe3Ax6CFZGa9yhr6zj4mvEiSgrQOiHLuIW88qwewNw+5dw5opl4FZ8tfVi
+ /jHJBLnuFydmKHpvH6W9zd86qn350KFO9qbr90zjgoVKT/ENZ4ib7pC97Zzrs/S+WL
+ FNl8eMeihYAHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3B1554E4B5;
- Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 537DA4E49D;
+ Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:25 +0800
-Subject: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
+Date: Sun, 29 Nov 2026 20:32:19 +0800
+Subject: [PATCH v4 07/16] drm/spacemit: add Saturn DPU core types, cmdlist
+ and display MMU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-7-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -90,11 +91,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=5559;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=33369;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=FflTYpSWTseb34HsctPcICFetx70lFYDmwXnSeexmPE=;
- b=N873v8SdTwvdUFBZCNOmZBiLkwDlSCK8RxeJ5WmixCyAw5KnhA42pMn2Bk/06fwDluYsyK27c
- i5L6QoKTw0LDRRhIqSurGyYCyNXo2MCO8BH28CWiI2IBVjYc6g/B825
+ bh=ll8uiAkTZ9vRgu2tMvN8OQDmIVhSYzNBpos33IPUkvM=;
+ b=4wF/z0rjVpCrWAFXbHoLsCzrUavecZ/yPtRWpb/Ot5oR62e9/S2dKq3wLGqRbwo5xscF0OePP
+ OWl4yO9ti/BAB4vvG18yAD3YVKvNYvwXJz2TzgVBML05ss8RoyZoxBX
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -121,202 +122,1022 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cody Kang <codykang@vsit.ai>
 
-Add the SoC-level display nodes: the two Saturn DPUs, the two DP/eDP
-controllers with their PHY children.
+Register programming of the Saturn DPU is batched: the driver builds
+per-module register lists in memory and the hardware command-list
+engine replays them once the driver raises config-ready (CFG_RDY),
+while scanout buffers are mapped through the DPU's private address
+translation unit (DMMU) rather than scanned out by physical address.
 
-The PHY PLLs feed back into the APMU as pixel-clock mux parents, so
-list them as clock inputs of the APMU node. The PHYs take the 24 MHz
-oscillator as their reference.
+Add the shared driver types, the MMIO field accessors, the
+command-list builder and the DMMU table code. A field is written by
+a 32-bit read-modify-write of its word; the register file does not
+take 8- or 16-bit stores.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- give the PHYs their reference clock
+- write register fields with 32-bit accesses only: narrower stores do
+  not reach the registers
+- make the register accessors inline functions; type the DMMU table
+  entries as little-endian
+- commit message: the registers are not write-only
 v3:
-- order the display nodes by unit address
-- commit message: reword the sentence about the APMU node
+- drop the tracepoints and dpu_trace.h (Thomas Zimmermann)
+- drop the hardware callback table; the Saturn register code is called
+  directly (Thomas Zimmermann)
+- one command list per channel, allocated once; the grouping, sorting
+  and chaining of lists is gone (Thomas Zimmermann)
+- build the display MMU table once per GEM object (Thomas Zimmermann)
+- use drm_WARN_ON_ONCE() in the DMMU table fill (Thomas Zimmermann)
+- keep the clock handles and the power state in the device data
+- commit message: the engine replays the lists on config-ready, not at
+  frame boundaries
 v2:
-- edp0/dp1: add port@1 with a board-completable endpoint, needed once
-  the binding requires port@1 (Rob Herring, on patch 03)
+- hold the DPU reset lines as one reset_control_bulk_data
+  pipe_resets[5] array in spacemit_drm_private and drop the pointers
+  duplicated into struct spacemit_crtc (Philipp Zabel)
+- drop the INT_VSYNC_UPDATE enum member; it never had an irq_list[]
+  mapping and the register model has no such status bit (Sashiko)
+- drop the unreachable multi-planar arms in spacemit_dmmu_map(); every
+  advertised format is single-planar (Sashiko)
+- drop the unused cmdlist parameter from the crtc_cmdlist op (Sashiko)
 ---
- arch/riscv/boot/dts/spacemit/k3-display.dtsi | 168 +++++++++++++++++++++++++++
- 1 file changed, 168 insertions(+)
+ drivers/gpu/drm/spacemit/dpu/dpu_saturn.h          |  34 ++++
+ drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h |  42 +++++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.c        | 188 +++++++++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.h        | 133 +++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_crtc.h           | 125 ++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.c           | 127 ++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.h           |  79 +++++++++
+ drivers/gpu/drm/spacemit/spacemit_dpu_reg.h        |  99 +++++++++++
+ drivers/gpu/drm/spacemit/spacemit_drm.h            |  83 +++++++++
+ 9 files changed, 910 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-display.dtsi b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
+diff --git a/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h b/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h
 new file mode 100644
-index 0000000000000..c870b0372d381
+index 0000000000000..4c62fb97db9ee
 --- /dev/null
-+++ b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
-@@ -0,0 +1,168 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++++ b/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h
+@@ -0,0 +1,34 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * SpacemiT K3 display subsystem (DPU0/eDP0 + DPU1/DP1) shared
-+ * device-tree definitions for inclusion alongside k3.dtsi.
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
 + *
-+ * Copyright (C) 2026 SpacemiT Co., Ltd.
 + */
 +
-+#include <dt-bindings/clock/spacemit,k3-clocks.h>
-+#include <dt-bindings/reset/spacemit,k3-resets.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
++#ifndef _DPU_SATURN_H_
++#define _DPU_SATURN_H_
 +
-+&soc {
-+	dpu0_crtc0: dpu@c0340000 {
-+		compatible = "spacemit,k3-saturn-dpu";
-+		reg = <0x0 0xc0340000 0x0 0x54000>;
-+		interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
-+			     <89 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "online", "offline";
-+		clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
-+			 <&syscon_apmu CLK_APMU_LCD_MCLK>,
-+			 <&syscon_apmu CLK_APMU_DPU_ACLK>,
-+			 <&syscon_apmu CLK_APMU_DSI_ESC>,
-+			 <&syscon_apmu CLK_APMU_LCD_DSC>;
-+		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
-+		resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
-+			 <&syscon_apmu RESET_APMU_LCD>,
-+			 <&syscon_apmu RESET_APMU_DSI_ESC>,
-+			 <&syscon_apmu RESET_APMU_DPU_ACLK>,
-+			 <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
-+		reset-names = "mclk", "lcd", "esc",
-+			      "aclk", "dsc";
-+		status = "disabled";
++#include "../spacemit_crtc.h"
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++struct dpu_format_id {
++	u32 format;		/* DRM fourcc */
++	u8 id;
++};
 +
-+			port@0 {
-+				reg = <0>;
-+				dpu0_out: endpoint {
-+					remote-endpoint = <&edp0_in>;
-+				};
-+			};
-+		};
-+	};
++#define SPACEMIT_DPU_INVALID_FORMAT_ID	0xff
 +
-+	dpu1_crtc0: dpu@c0440000 {
-+		compatible = "spacemit,k3-saturn-dpu";
-+		reg = <0x0 0xc0440000 0x0 0x54000>;
-+		interrupts = <139 IRQ_TYPE_LEVEL_HIGH>,
-+			     <138 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "online", "offline";
-+		clocks = <&syscon_apmu CLK_APMU_DSI4LN2_LCD_PXCLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_MCLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_DPU_ACLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_DSI_ESC>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_DSC>;
-+		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
-+		resets = <&syscon_apmu RESET_APMU_DSI4LN2_LCD_MCLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_SW>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_ESCCLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_DPU_ACLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_DSCCLK>;
-+		reset-names = "mclk", "lcd", "esc",
-+			      "aclk", "dsc";
-+		status = "disabled";
++int spacemit_dpu_enable_clocks(struct spacemit_drm_private *priv);
++void spacemit_dpu_init(struct spacemit_crtc *a_crtc,
++		       const struct drm_display_mode *mode);
++void spacemit_dpu_uninit(struct spacemit_crtc *a_crtc);
++void spacemit_dpu_run(struct drm_crtc *crtc, struct drm_atomic_commit *state);
++bool spacemit_dpu_online_isr(struct spacemit_crtc *a_crtc);
++u8 spacemit_plane_hw_get_format_id(const struct spacemit_hw_device *hwdev,
++				   u32 format);
++u32 saturn_conf_dpuctrl_rdma(struct drm_atomic_commit *state,
++			     const struct drm_crtc_state *crtc_state);
++extern const struct spacemit_hw_device spacemit_k3_saturn_dpu;
++void saturn_enable_irq_mask(struct spacemit_crtc *a_crtc, bool enable,
++			    u32 offset, u32 mask);
++void spacemit_cfg_rdy_timer_handler(struct timer_list *t);
++void spacemit_dpu_complete_event(struct spacemit_crtc *a_crtc);
++#endif
+diff --git a/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h b/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h
+new file mode 100644
+index 0000000000000..66cc84dcf71b0
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h
+@@ -0,0 +1,42 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++#ifndef _SATURN_OPS_HEE_H_
++#define _SATURN_OPS_HEE_H_
 +
-+			port@0 {
-+				reg = <0>;
-+				dpu1_out: endpoint {
-+					remote-endpoint = <&dp1_in>;
-+				};
-+			};
-+		};
-+	};
++#include "../../spacemit_crtc.h"
 +
-+	edp0: edp@cac84000 {
-+		compatible = "spacemit,k3-inno-dp";
-+		reg = <0x0 0xcac84000 0x0 0x4000>;
-+		interrupts = <132 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&syscon_apmu CLK_APMU_EDP0_PXCLK>, <&edp0_phy>;
-+		clock-names = "pxclk", "pll";
-+		resets = <&syscon_apmu RESET_APMU_EDP0>;
-+		phys = <&edp0_phy>;
-+		phy-names = "dp";
-+		status = "disabled";
++void saturn_hee_enable_irq(struct spacemit_crtc *a_crtc,
++			   enum spacemit_dpu_irq irq_id, bool enable);
++void saturn_hee_cfg_ready(struct spacemit_crtc *a_crtc,
++			  struct spacemit_hw_device *hwdev);
++void saturn_hee_sw_start(struct spacemit_hw_device *hwdev);
++void saturn_hee_dpu_init(struct spacemit_crtc *a_crtc,
++			 const struct drm_display_mode *mode);
++void saturn_hee_plane_update_hw_channel(struct drm_plane *plane,
++					struct drm_plane_state *state);
++void saturn_hee_plane_disable_hw_channel(struct drm_plane *plane,
++					 struct drm_crtc *crtc);
++void saturn_hee_irq_enable(struct spacemit_crtc *a_crtc, bool enable);
++void saturn_hee_conf_dpuctrl(struct drm_crtc *crtc,
++			     struct drm_atomic_commit *state);
++u32 saturn_hee_get_cfg_rdy(struct spacemit_hw_device *hwdev);
++u32 saturn_hee_get_int_sts(struct spacemit_hw_device *hwdev);
++u32 saturn_hee_get_irq_bit(enum spacemit_dpu_irq irq_id);
++void saturn_hee_clr_int_sts(struct spacemit_crtc *a_crtc, u32 data);
++void saturn_hee_enable_cmdlist(struct spacemit_hw_device *hwdev, int id,
++			       bool enable);
++void saturn_hee_cfg_cmdlist(struct spacemit_hw_device *hwdev, int id, u32 chy,
++			    u32 addrl, u32 addrh);
++void saturn_hee_rdma_dmmu(struct spacemit_hw_device *hwdev, u8 tbu_id,
++			  struct tbu_instance *tbu, struct drm_framebuffer *fb,
++			  struct cmdlist_regs *cl_rdma,
++			  struct drm_plane *plane);
++bool saturn_hee_cmdlist_fill_data_row(struct cmdlist *cl, u32 strobe,
++				      u32 offset, u32 value[]);
++void saturn_hee_cmdlist_fill_conf_row(struct cmdlist *cl, u32 ch_y);
++void saturn_hee_crtc_cmdlist(struct spacemit_hw_device *hwdev, dma_addr_t pa);
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_cmdlist.c b/drivers/gpu/drm/spacemit/spacemit_cmdlist.c
+new file mode 100644
+index 0000000000000..6410d120e6c05
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_cmdlist.c
+@@ -0,0 +1,188 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
 +
-+		edp0_phy: phy {
-+			compatible = "spacemit,k3-inno-dp-phy";
-+			clocks = <&vctcxo_24m>;
-+			#phy-cells = <0>;
-+			#clock-cells = <0>;
-+			clock-output-names = "edp0_pll_pxclk";
-+		};
++#include <linux/dma-mapping.h>
++#include <linux/string.h>
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++#include <drm/drm_managed.h>
++#include <drm/drm_print.h>
 +
-+			port@0 {
-+				reg = <0>;
-+				edp0_in: endpoint {
-+					remote-endpoint = <&dpu0_out>;
-+				};
-+			};
++#include "dpu/saturn_regs/ops_hee.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++#include "spacemit_drm.h"
 +
-+			port@1 {
-+				reg = <1>;
-+				edp0_out: endpoint {
-+				};
-+			};
-+		};
-+	};
++struct cmdlist *spacemit_plane_to_cl(struct drm_plane *plane)
++{
++	struct spacemit_plane *p = to_spacemit_plane(plane);
 +
-+	dp1: dp@cac88000 {
-+		compatible = "spacemit,k3-inno-dp";
-+		reg = <0x0 0xcac88000 0x0 0x4000>;
-+		interrupts = <140 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&syscon_apmu CLK_APMU_EDP1_PXCLK>, <&dp1_phy>;
-+		clock-names = "pxclk", "pll";
-+		resets = <&syscon_apmu RESET_APMU_EDP1>;
-+		phys = <&dp1_phy>;
-+		phy-names = "dp";
-+		status = "disabled";
++	return &p->cl[p->cl_cur];
++}
 +
-+		dp1_phy: phy {
-+			compatible = "spacemit,k3-inno-dp-phy";
-+			clocks = <&vctcxo_24m>;
-+			#phy-cells = <0>;
-+			#clock-cells = <0>;
-+			clock-output-names = "edp1_pll_pxclk";
-+		};
++struct cmdlist *spacemit_crtc_to_cl(struct drm_crtc *crtc)
++{
++	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++	return &a_crtc->cl[a_crtc->cl_cur];
++}
 +
-+			port@0 {
-+				reg = <0>;
-+				dp1_in: endpoint {
-+					remote-endpoint = <&dpu1_out>;
-+				};
-+			};
++static void spacemit_cmdlist_ring_release(struct drm_device *drm, void *res)
++{
++	struct cmdlist *cl = res;
++	int i;
 +
-+			port@1 {
-+				reg = <1>;
-+				dp1_out: endpoint {
-+				};
-+			};
-+		};
-+	};
++	for (i = 0; i < CMDLIST_RING; i++) {
++		if (cl[i].va)
++			dma_free_coherent(drm->dev, cl[i].size, cl[i].va,
++					  cl[i].pa);
++	}
++}
++
++/* Allocate a channel's lists once, for the life of the DRM device. */
++int spacemit_cmdlist_ring_init(struct drm_device *drm, struct cmdlist cl[CMDLIST_RING],
++			       enum cmdlist_type type, struct drm_plane *plane,
++		      struct drm_crtc *crtc)
++{
++	int i;
++
++	for (i = 0; i < CMDLIST_RING; i++) {
++		cl[i].type = type;
++		cl[i].plane = plane;
++		cl[i].crtc = crtc;
++		cl[i].size = PER_CMDLIST_SIZE;
++		cl[i].va = dma_alloc_coherent(drm->dev, cl[i].size, &cl[i].pa,
++					      GFP_KERNEL);
++		if (!cl[i].va) {
++			spacemit_cmdlist_ring_release(drm, cl);
++			return -ENOMEM;
++		}
++	}
++
++	return drmm_add_action_or_reset(drm, spacemit_cmdlist_ring_release, cl);
++}
++
++/* Switch to the other list and empty it for this commit. */
++void spacemit_cmdlist_ring_next(struct cmdlist cl[CMDLIST_RING], u8 *cur)
++{
++	struct cmdlist *next;
++
++	*cur ^= 1;
++	next = &cl[*cur];
++	next->nod_len = 0;
++	next->mode_mask = 0;
++	memset(next->va, 0, CMDLIST_HEADER_SIZE);
++}
++
++/* Allocated once at init: the commit tail has no way to fail. */
++struct cmdlist_regs *spacemit_cmdlist_regs_alloc(struct drm_device *drm,
++						 u16 nwords)
++{
++	struct cmdlist_regs *regs;
++
++	regs = drmm_kzalloc(drm, sizeof(*regs), GFP_KERNEL);
++	if (!regs)
++		return NULL;
++
++	regs->size = nwords;
++	regs->module = drmm_kcalloc(drm, nwords, sizeof(*regs->module),
++				    GFP_KERNEL);
++	regs->flags = drmm_kcalloc(drm, nwords, sizeof(*regs->flags),
++				   GFP_KERNEL);
++	if (!regs->module || !regs->flags)
++		return NULL;
++
++	return regs;
++}
++
++/* Append the words written to @cl_regs to @cl and empty the image. */
++void spacemit_cmdlist_regs_packing(struct cmdlist *cl, enum cmdlist_mode_type mod,
++				   struct cmdlist_regs *cl_regs)
++{
++	struct drm_device *drm;
++	u32 *reg_base;
++	int i;
++	u32 index;
++
++	drm = cl->type == CMDLIST_PLANE ? cl->plane->dev : cl->crtc->dev;
++
++	reg_base = cl_regs->module;
++
++	cl->mode_mask |= mod;
++
++	for (i = 0; i < cl_regs->size;) {
++		u32 value[CMDLIST_ROW_REGS] = {0x0};
++		u32 offset, strobe = 0;
++
++		if (cl_regs->flags[i]) {
++			offset = cl_regs->base + i * sizeof(u32);
++			for (u8 j = 0; j < CMDLIST_ROW_REGS; j++) {
++				index = i + j;
++				if (likely(index < cl_regs->size)) {
++					if (cl_regs->flags[index]) {
++						value[j] = reg_base[index];
++						strobe |= CMDLIST_REG_STROBE(j);
++					}
++				} else {
++					break;
++				}
++			}
++			if (!saturn_hee_cmdlist_fill_data_row(cl, strobe, offset,
++							      value)) {
++				drm_WARN_ONCE(drm, 1,
++					      "cmdlist buffer full (rows %u)\n",
++					      cl->nod_len);
++				goto out;
++			}
++			/*
++			 * the row covers the whole window; a shorter stride
++			 * would revisit covered words as duplicate rows
++			 */
++			i += CMDLIST_ROW_REGS;
++			cl->nod_len++;
++		} else {
++			i++;
++		}
++	}
++
++	drm_dbg(drm, "row_num = %d\n", cl->nod_len);
++out:
++	memset(cl_regs->flags, 0, cl_regs->size);
++}
++
++/*
++ * Terminate the plane's list and point its read channel at it; the engine
++ * replays it at the next CFG_RDY.
++ */
++void spacemit_cmdlist_submit_plane(struct drm_plane *plane,
++				   struct drm_plane_state *state)
++{
++	struct spacemit_plane *p = to_spacemit_plane(plane);
++	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
++	struct spacemit_hw_device *hwdev = priv->hwdev;
++	struct cmdlist *cl = spacemit_plane_to_cl(plane);
++	u32 addrl, addrh;
++
++	saturn_hee_cmdlist_fill_conf_row(cl, state->dst.y1);
++
++	addrl = (lower_32_bits(cl->pa) & CMDLIST_ADDRL_ALIGN_MASK) >>
++		CMDLIST_ADDRL_ALIGN_BITS;
++	addrh = upper_32_bits(cl->pa);
++
++	saturn_hee_enable_cmdlist(hwdev, p->rdma_id, false);
++	saturn_hee_cfg_cmdlist(hwdev, p->rdma_id, state->dst.y1, addrl, addrh);
++	saturn_hee_enable_cmdlist(hwdev, p->rdma_id, true);
++}
++
++/* Terminate the CRTC's compose list and point the composer channel at it. */
++void spacemit_cmdlist_submit_crtc(struct spacemit_crtc *a_crtc)
++{
++	struct drm_crtc *crtc = &a_crtc->crtc;
++	struct spacemit_drm_private *priv = spacemit_drm_priv(crtc->dev);
++	struct cmdlist *cl = spacemit_crtc_to_cl(crtc);
++
++	saturn_hee_cmdlist_fill_conf_row(cl, 0);
++	saturn_hee_crtc_cmdlist(priv->hwdev, cl->pa);
++}
+diff --git a/drivers/gpu/drm/spacemit/spacemit_cmdlist.h b/drivers/gpu/drm/spacemit/spacemit_cmdlist.h
+new file mode 100644
+index 0000000000000..5b9cbe086fb39
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_cmdlist.h
+@@ -0,0 +1,133 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_CMDLIST_H_
++#define _SPACEMIT_CMDLIST_H_
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/io.h>
++#include <linux/types.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_plane.h>
++
++struct spacemit_crtc;
++
++#define PER_CMDLIST_SIZE             4096
++/* The engine's node header; rows follow it. Layout in dpu_saturn_hee.c. */
++#define CMDLIST_HEADER_SIZE          16
++#define CMDLIST_ROW_REGS	(3)
++
++/**
++ * enum cmdlist_type - what surface owns a cmdlist instance
++ * @CMDLIST_PLANE: Per-plane RDMA register batches.
++ * @CMDLIST_CRTC: Compose-side batches submitted on every flush.
++ */
++enum cmdlist_type {
++	CMDLIST_PLANE = 1,
++	CMDLIST_CRTC,
++};
++
++/**
++ * struct cmdlist - A DMA-backed batch of register writes replayed at CFG_RDY
++ * @nod_len: Number of register-write rows currently filled.
++ * @size: Capacity of the DMA buffer in bytes.
++ * @mode_mask: &enum cmdlist_mode_type bits of the blocks packed into the
++ *	       list; selects the wait events and CFG_RDY bits when it is closed.
++ * @va: Kernel virtual address of the DMA buffer.
++ * @pa: DMA address programmed into the cmdlist base register.
++ * @type: Originating surface; see &enum cmdlist_type.
++ * @plane: Owning plane for a %CMDLIST_PLANE list.
++ * @crtc: Owning CRTC for a %CMDLIST_CRTC list.
++ */
++struct cmdlist {
++	u16 nod_len;
++	u32 size;
++	u32 mode_mask;
++	void *va;
++	dma_addr_t pa;
++	u8 type;
++	struct drm_plane *plane;
++	struct drm_crtc *crtc;
 +};
 +
 +/*
-+ * Feed the PHY PLL pixel clocks back in as the APMU mux parents. This lives
-+ * here, not in k3.dtsi: the PHYs only exist where this file is included.
++ * Two lists per channel, used alternately: the engine may still re-read the
++ * list of the previous commit until the next CFG_RDY has been consumed, and
++ * every commit waits for that before it completes.
 + */
-+&syscon_apmu {
-+	clocks = <&osc_32k>, <&vctcxo_1m>, <&vctcxo_3m>, <&vctcxo_24m>,
-+		 <&edp0_phy>, <&dp1_phy>;
-+	clock-names = "osc", "vctcxo_1m", "vctcxo_3m", "vctcxo_24m",
-+		      "edp0_pll_pxclk", "edp1_pll_pxclk";
++#define CMDLIST_RING	2
++
++enum cmdlist_mode_type {
++	CMDLIST_MOD_RDMA = BIT(0),
++	CMDLIST_MOD_COMP = BIT(3),
++	CMDLIST_MOD_DMMU = BIT(6),
 +};
++
++#define CMDLIST_REG_STROBE(index)	(0xf << ((index) * 4))
++
++#define CMDLIST_ADDRL_ALIGN_BITS               (4) /* From cmdlist_reg_0[] in CMDLIST_REG */
++#define CMDLIST_ADDRL_ALIGN_MASK \
++	((u32)(~(BIT(CMDLIST_ADDRL_ALIGN_BITS) - 1)))
++
++/**
++ * struct cmdlist_regs - Scratch image of one register block
++ * @base: Offset of the block the image currently describes.
++ * @size: Number of words in the block.
++ * @module: The words.
++ * @flags: Nonzero for each word written since the image was last packed.
++ */
++struct cmdlist_regs {
++	u32 base;
++	u16 size;
++	u32 *module;
++	u8 *flags;
++};
++
++/*
++ * First touch seeds the word from a live MMIO read: only register blocks that
++ * read back what was written may be routed through cmdlist.
++ */
++static inline void cmdlist_write_reg(void __iomem *regs, u32 module_base,
++				     unsigned int word, u32 mask, u32 data,
++				     struct cmdlist_regs *cl_regs)
++{
++	u32 *words = cl_regs->module;
++
++	if (cl_regs->flags[word] == 0) {
++		words[word] = readl(regs + module_base + 4 * word);
++		cl_regs->base = module_base;
++		cl_regs->flags[word] = 1;
++	}
++	words[word] &= ~mask;
++	words[word] |= field_prep(mask, data);
++}
++
++/* Raw whole-word variant; no seeding needed. */
++static inline void cmdlist_write_word(u32 module_base, unsigned int word,
++				      u32 data, struct cmdlist_regs *cl_regs)
++{
++	cl_regs->base = module_base;
++	cl_regs->flags[word] = 1;
++	cl_regs->module[word] = data;
++}
++
++struct cmdlist_regs *spacemit_cmdlist_regs_alloc(struct drm_device *drm,
++						 u16 nwords);
++void spacemit_cmdlist_regs_packing(struct cmdlist *cl, enum cmdlist_mode_type mod,
++				   struct cmdlist_regs *cl_regs);
++int spacemit_cmdlist_ring_init(struct drm_device *drm, struct cmdlist cl[CMDLIST_RING],
++			       enum cmdlist_type type, struct drm_plane *plane,
++		      struct drm_crtc *crtc);
++void spacemit_cmdlist_ring_next(struct cmdlist cl[CMDLIST_RING], u8 *cur);
++void spacemit_cmdlist_submit_plane(struct drm_plane *plane,
++				   struct drm_plane_state *state);
++void spacemit_cmdlist_submit_crtc(struct spacemit_crtc *a_crtc);
++struct cmdlist *spacemit_plane_to_cl(struct drm_plane *plane);
++struct cmdlist *spacemit_crtc_to_cl(struct drm_crtc *crtc);
++
++#endif /* _SPACEMIT_CMDLIST_H_ */
+diff --git a/drivers/gpu/drm/spacemit/spacemit_crtc.h b/drivers/gpu/drm/spacemit/spacemit_crtc.h
+new file mode 100644
+index 0000000000000..39860b5f4c2dd
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_crtc.h
+@@ -0,0 +1,125 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_CRTC_H_
++#define _SPACEMIT_CRTC_H_
++
++#include <linux/container_of.h>
++#include <linux/timer.h>
++#include <linux/types.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_plane.h>
++
++#include "spacemit_cmdlist.h"
++#include "spacemit_drm.h"
++
++struct regmap;
++
++/* RDMA stride is a 16-bit byte count; img_width/height are 16-bit fields. */
++#define SPACEMIT_DPU_MAX_FB_WIDTH	(U16_MAX / 4)
++#define SPACEMIT_DPU_MAX_FB_HEIGHT	U16_MAX
++#define SPACEMIT_DPU_MAX_PITCH		U16_MAX
++/* K3 user manual ch.12: each DPU output is at most 3840x2160. */
++#define SPACEMIT_DPU_MAX_HDISPLAY	3840
++#define SPACEMIT_DPU_MAX_VDISPLAY	2160
++
++#define DPU_MCLK_DEFAULT	307200000
++#define DPU_AXICLK_DEFAULT	409000000
++
++enum spacemit_dpu_irq {
++	INT_UNDERRUN,
++	INT_CFG_RDY,
++	INT_VSYNC,
++	INT_REST,
++};
++
++/**
++ * struct spacemit_crtc - Per-instance state for a Saturn DPU CRTC
++ * @crtc: Embedded DRM CRTC; reachable via to_spacemit_crtc().
++ * @cfg_rdy_timer: Watchdog for a CFG_RDY that never arrives.
++ * @event: The commit's event, held until the engine has taken its lists;
++ *	   under &drm_device.event_lock.
++ * @cl_cmp: Scratch image of the composer registers.
++ * @cl_pp: Scratch image of the post-pipe registers.
++ * @cl: The composer channel's command lists, written alternately.
++ * @cl_cur: Index of the list being built for the current commit.
++ * @ur_reported: True once an underrun has been logged since the last CFG_RDY.
++ * @ur_mask_armed: True while saturn_hee_clr_int_sts() may still mask the
++ *		   underrun IRQ.
++ */
++struct spacemit_crtc {
++	struct drm_crtc crtc;
++	struct timer_list cfg_rdy_timer;
++
++	struct drm_pending_vblank_event *event;
++
++	struct cmdlist_regs *cl_cmp;
++	struct cmdlist_regs *cl_pp;
++	struct cmdlist cl[CMDLIST_RING];
++	u8 cl_cur;
++
++	bool ur_reported;
++	bool ur_mask_armed;
++};
++
++static inline struct spacemit_crtc *to_spacemit_crtc(struct drm_crtc *crtc)
++{
++	return container_of_const(crtc, struct spacemit_crtc, crtc);
++}
++
++/**
++ * struct spacemit_plane - Subclassed drm_plane for the Saturn DPU
++ * @plane: Base DRM plane.
++ * @rdma_id: The RDMA read channel this plane scans out through, fixed at init.
++ * @cl: The channel's command lists, written alternately.
++ * @cl_cur: Index of the list being built for the current commit.
++ * @cl_rdma: Scratch image of the read channel's registers.
++ * @cl_tbu: Scratch image of the channel's TBU registers.
++ */
++struct spacemit_plane {
++	struct drm_plane plane;
++	u8 rdma_id;
++	struct cmdlist_regs *cl_rdma;
++	struct cmdlist_regs *cl_tbu;
++	struct cmdlist cl[CMDLIST_RING];
++	u8 cl_cur;
++};
++
++/**
++ * struct spacemit_plane_state - Subclassed drm_plane_state for the Saturn DPU
++ * @state: Embedded drm_plane_state; reachable via to_spacemit_plane_state().
++ * @format: DPU-internal pixel-format token translated from the fourcc.
++ * @fbcmem_size: Line-buffer units (FBCMEM_UNIT bytes) this plane needs.
++ */
++struct spacemit_plane_state {
++	struct drm_plane_state state;
++	u8 format;
++	u32 fbcmem_size;
++};
++
++static inline struct spacemit_plane *to_spacemit_plane(struct drm_plane *plane)
++{
++	return container_of_const(plane, struct spacemit_plane, plane);
++}
++
++#define to_spacemit_plane_state(s) \
++	container_of_const(s, struct spacemit_plane_state, state)
++
++struct drm_plane *spacemit_plane_init(struct drm_device *drm);
++
++/*
++ * Per-revision Saturn DPU description. One static instance per DT compatible,
++ * copied at probe.
++ */
++struct spacemit_hw_device {
++	void __iomem *base;
++	struct regmap *regmap;
++	u8 n_formats;
++	const struct dpu_format_id *formats;
++	const u32 *fbcmem_sizes;
++};
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dmmu.c b/drivers/gpu/drm/spacemit/spacemit_dmmu.c
+new file mode 100644
+index 0000000000000..fffdd54367762
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dmmu.c
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2023-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#include <linux/build_bug.h>
++#include <linux/cleanup.h>
++#include <linux/dma-mapping.h>
++#include <linux/gfp.h>
++#include <linux/types.h>
++
++#include <asm/byteorder.h>
++
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_shmem_helper.h>
++
++#include "dpu/saturn_regs/ops_hee.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++#include "spacemit_dmmu.h"
++#include "spacemit_drm.h"
++
++/* One table entry per CPU page: that must be the page size of the DMMU too. */
++static_assert(PAGE_SHIFT == SPACEMIT_DMMU_PAGE_SHIFT);
++
++static inline void spacemit_dmmu_fill_pgtable(struct drm_device *drm,
++					      struct dpu_mmu_tbl *tbl,
++					      struct sg_table *sgt)
++{
++	struct sg_dma_page_iter dma_iter;
++	u32 max_entries = tbl->size / 4;
++	__le32 *ttbr = tbl->va;
++	u32 i = 0, n = 0;
++	__le32 temp;
++
++	for_each_sgtable_dma_page(sgt, &dma_iter, 0) {
++		dma_addr_t addr = sg_page_iter_dma_address(&dma_iter);
++
++		/*
++		 * The table was sized from this object, so running past it is
++		 * a driver bug.
++		 */
++		if (drm_WARN_ON_ONCE(drm, n + HW_ALIGN_TTB_NUM >= max_entries))
++			break;
++		ttbr[n++] = cpu_to_le32(SPACEMIT_DMMU_PFN_MASK &
++					(addr >> PAGE_SHIFT));
++	}
++
++	if (drm_WARN_ON_ONCE(drm, !n))
++		return;
++
++	/*
++	 * The silicon over-fetches past the last entry; pad it to avoid a DDR
++	 * fault.
++	 */
++	temp = ttbr[n - 1];
++	for (i = 0; i < HW_ALIGN_TTB_NUM; i++)
++		ttbr[n++] = temp;
++}
++
++/*
++ * Build the translation table for @obj once. The table describes the buffer,
++ * not a plane state, so it lives with the object and is reused by every
++ * commit that scans the buffer out.
++ */
++int spacemit_dmmu_prepare(struct drm_gem_object *obj)
++{
++	struct spacemit_gem_object *sgem = to_spacemit_gem(obj);
++	struct drm_gem_shmem_object *shmem = &sgem->base;
++	struct device *dev = obj->dev->dev;
++	struct dpu_mmu_tbl tbl;
++	struct sg_table *sgt;
++
++	guard(mutex)(&sgem->tbl_lock);
++
++	if (sgem->mmu_tbl.va)
++		return 0;
++
++	/* An imported dma-buf has its sg table mapped for this device. */
++	if (drm_gem_is_imported(obj)) {
++		sgt = shmem->sgt;
++		if (!sgt)
++			return -EINVAL;
++	} else {
++		sgt = drm_gem_shmem_get_pages_sgt(shmem);
++		if (IS_ERR(sgt))
++			return PTR_ERR(sgt);
++	}
++
++	tbl.size = ((PAGE_ALIGN(obj->size) >> PAGE_SHIFT) + HW_ALIGN_TTB_NUM) * 4;
++	tbl.va = dma_alloc_coherent(dev, tbl.size, &tbl.pa, GFP_KERNEL);
++	if (!tbl.va)
++		return -ENOMEM;
++
++	spacemit_dmmu_fill_pgtable(obj->dev, &tbl, sgt);
++	sgem->mmu_tbl = tbl;
++
++	return 0;
++}
++
++void spacemit_dmmu_release(struct drm_gem_object *obj)
++{
++	struct spacemit_gem_object *sgem = to_spacemit_gem(obj);
++
++	if (sgem->mmu_tbl.va)
++		dma_free_coherent(obj->dev->dev, sgem->mmu_tbl.size,
++				  sgem->mmu_tbl.va, sgem->mmu_tbl.pa);
++	mutex_destroy(&sgem->tbl_lock);
++}
++
++/* Point the plane's TBU at the framebuffer's table; built in prepare_fb. */
++void spacemit_dmmu_map(struct drm_framebuffer *fb, u8 tbu_id,
++		       struct cmdlist_regs *cl_rdma, struct drm_plane *plane)
++{
++	struct spacemit_drm_private *priv = spacemit_drm_priv(fb->dev);
++	struct spacemit_hw_device *hwdev = priv->hwdev;
++	struct spacemit_gem_object *sgem = to_spacemit_gem(fb->obj[0]);
++	struct tbu_instance tbu = { };
++
++	/* Every advertised format is single-planar */
++	tbu.ttb_pa = sgem->mmu_tbl.pa;
++	tbu.tbu_va = TBU_BASE_VA(tbu_id);
++	tbu.ttb_size = roundup(fb->obj[0]->size, PAGE_SIZE) >> PAGE_SHIFT;
++
++	saturn_hee_rdma_dmmu(hwdev, tbu_id, &tbu, fb, cl_rdma, plane);
++}
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dmmu.h b/drivers/gpu/drm/spacemit/spacemit_dmmu.h
+new file mode 100644
+index 0000000000000..fc915c11a0a88
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dmmu.h
+@@ -0,0 +1,79 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_DMMU_H_
++#define _SPACEMIT_DMMU_H_
++
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
++
++#include <drm/drm_file.h>
++#include <drm/drm_gem_shmem_helper.h>
++
++#include "spacemit_cmdlist.h"
++
++#define DPU_QOS_URGENT	4
++/* The TLB over-fetches past the table's end, further the larger src_x is. */
++#define SPACEMIT_DMMU_MAX_SRC_X	4096
++/* Entries of padding that cover the over-fetch at SPACEMIT_DMMU_MAX_SRC_X. */
++#define HW_ALIGN_TTB_NUM	60
++
++/* The DMMU maps 4 KiB pages. */
++#define SPACEMIT_DMMU_PAGE_SHIFT	12
++/* tbu_size is a 16-bit page count. */
++#define SPACEMIT_DMMU_MAX_PAGES	U16_MAX
++/* A table entry holds a 26-bit page frame number. */
++#define SPACEMIT_DMMU_PFN_MASK	GENMASK(25, 0)
++
++#define BASE_VA         0x10000000ULL
++#define VA_STEP_PER_TBU 0x40000000ULL
++
++#define TBU_BASE_VA(tbu_id) ((u64)BASE_VA + (u64)VA_STEP_PER_TBU * (tbu_id))
++
++struct tbu_instance {
++	u64 ttb_pa;
++	u64 tbu_va;
++	u32 ttb_size;
++};
++
++/**
++ * struct dpu_mmu_tbl - DMMU translation table for one buffer object
++ * @size: Bytes of table, including the over-fetch padding.
++ * @va: CPU address of the table.
++ * @pa: DMA address programmed into the TBU.
++ */
++struct dpu_mmu_tbl {
++	u32 size;
++	void *va;
++	dma_addr_t pa;
++};
++
++/**
++ * struct spacemit_gem_object - shmem object plus its DMMU table
++ * @base: The shmem object.
++ * @mmu_tbl: Built on the first scanout of this buffer, freed with it.
++ * @tbl_lock: Serialises the lazy build between commits.
++ */
++struct spacemit_gem_object {
++	struct drm_gem_shmem_object base;
++	struct dpu_mmu_tbl mmu_tbl;
++	struct mutex tbl_lock;	/* serialises the build of @mmu_tbl */
++};
++
++static inline struct spacemit_gem_object *
++to_spacemit_gem(struct drm_gem_object *obj)
++{
++	return container_of_const(to_drm_gem_shmem_obj(obj),
++				  struct spacemit_gem_object, base);
++}
++
++int spacemit_dmmu_prepare(struct drm_gem_object *obj);
++void spacemit_dmmu_release(struct drm_gem_object *obj);
++void spacemit_dmmu_map(struct drm_framebuffer *fb, u8 tbu_id,
++		       struct cmdlist_regs *cl_rdma, struct drm_plane *plane);
++
++#endif /* _SPACEMIT_DMMU_H_ */
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h b/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h
+new file mode 100644
+index 0000000000000..41a13a6c83001
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h
+@@ -0,0 +1,99 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ * Saturn DPU register accessors.
++ */
++
++#ifndef _SPACEMIT_DPU_REG_H_
++#define _SPACEMIT_DPU_REG_H_
++
++#include <linux/bitfield.h>
++#include <linux/io.h>
++
++#include "dpu/saturn_regs/saturn_fields.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++
++#define dpu_field_word(module_name, field)	(module_name##__##field##_WORD)
++#define dpu_field_mask(module_name, field)	(module_name##__##field##_MASK)
++
++/* MMIO field read: returns the field value shifted down to bit 0. */
++#define dpu_read_reg(hwdev, module_name, module_base, field)		\
++	FIELD_GET(dpu_field_mask(module_name, field),			\
++		  readl((hwdev)->base + (module_base) +			\
++			4 * dpu_field_word(module_name, field)))
++
++/* MMIO raw 32-bit register read/write by word index within the block. */
++static inline u32 dpu_read_word(const struct spacemit_hw_device *hwdev,
++				u32 module_base, unsigned int word)
++{
++	return readl(hwdev->base + module_base + 4 * word);
++}
++
++static inline void dpu_write_reg_word(const struct spacemit_hw_device *hwdev,
++				      u32 module_base, unsigned int word,
++				      u32 data)
++{
++	writel(data, hwdev->base + module_base + 4 * word);
++}
++
++/*
++ * Always a 32-bit access: an 8- or 16-bit store does not reach the register
++ * file.
++ */
++static inline void __dpu_mmio_field_write(void __iomem *addr, u32 mask,
++					  u32 data)
++{
++	if (mask == 0xffffffffU)
++		writel(data, addr);
++	else
++		writel((readl(addr) & ~mask) | field_prep(mask, data), addr);
++}
++
++#define dpu_write_reg(hwdev, module_name, module_base, field, data)	\
++	__dpu_mmio_field_write((hwdev)->base + (module_base) +		\
++			       4 * dpu_field_word(module_name, field),	\
++			       dpu_field_mask(module_name, field), data)
++
++/* Field write into a register array element; the index is a runtime value. */
++#define dpu_write_reg_arr(hwdev, module_name, module_base, arr, i, field, data) \
++	__dpu_mmio_field_write((hwdev)->base + (module_base) +		\
++			       4 * module_name##__##arr##__##field##_WORD(i), \
++			       module_name##__##arr##__##field##_MASK, data)
++
++/*
++ * Unified CPU/cmdlist field write; a NULL cl_regs selects the direct MMIO path.
++ */
++static inline void __dpu_field_write(const struct spacemit_hw_device *hwdev,
++				     u32 module_base, unsigned int word,
++				     u32 mask, u32 data,
++				     struct cmdlist_regs *cl_regs)
++{
++	if (cl_regs)
++		cmdlist_write_reg(hwdev->base, module_base, word, mask, data,
++				  cl_regs);
++	else
++		__dpu_mmio_field_write(hwdev->base + module_base + 4 * word,
++				       mask, data);
++}
++
++#define _dpu_write_reg(hwdev, module_name, module_base, field, data, cl_regs, ...) \
++	__dpu_field_write(hwdev, module_base,				\
++			  dpu_field_word(module_name, field),		\
++			  dpu_field_mask(module_name, field), data, cl_regs)
++
++#define dpu_write(...) _dpu_write_reg(__VA_ARGS__, NULL)
++
++/* Unified CPU/cmdlist raw-word write. */
++static inline void dpu_write_word(const struct spacemit_hw_device *hwdev,
++				  u32 module_base, unsigned int word, u32 data,
++				  struct cmdlist_regs *cl_regs)
++{
++	if (cl_regs)
++		cmdlist_write_word(module_base, word, data, cl_regs);
++	else
++		dpu_write_reg_word(hwdev, module_base, word, data);
++}
++
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_drm.h b/drivers/gpu/drm/spacemit/spacemit_drm.h
+new file mode 100644
+index 0000000000000..baf67a42b4e52
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_drm.h
+@@ -0,0 +1,83 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_DRM_H_
++#define _SPACEMIT_DRM_H_
++
++#include <linux/clk.h>
++#include <linux/container_of.h>
++#include <linux/dma-mapping.h>
++#include <linux/reset.h>
++
++#include <drm/drm_atomic.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
++#include <drm/drm_vblank.h>
++
++#include "spacemit_dmmu.h"
++
++/* The DPU's clock inputs, in enable order. */
++enum dpu_clk_id {
++	DPU_PXCLK,
++	DPU_MCLK,
++	DPU_ESCCLK,
++	DPU_ACLK,
++	DPU_DSCCLK,
++	DPU_NUM_CLKS
++};
++
++/**
++ * struct spacemit_drm_private - Top-level driver state for the SpacemiT DRM
++ * card
++ * @ddev: DRM device; lives from the component master bind to its unbind.
++ * @dev: The DPU platform device; the DPU is the drm subsystem root.
++ * @a_crtc: Per-DPU CRTC state; lives as long as @ddev.
++ * @hwdev: Per-revision Saturn DPU description.
++ * @clks: The DPU's clocks, acquired once at probe.
++ * @clocks_on: True from runtime resume to runtime suspend; MMIO on a gated
++ *	       DPU stalls the bus. A commit sees it false only after a failed
++ *	       power-up. The interrupt handler and the vblank hooks can run
++ *	       without a runtime PM reference and read it with READ_ONCE().
++ * @pipe_resets: The DPU reset lines, in assert order; bulk-deassert
++ *		 releases them in reverse.
++ * @irq_online: Online-compose IRQ; requested disabled, enabled at bind.
++ */
++struct spacemit_drm_private {
++	struct drm_device *ddev;
++	struct device *dev;
++	struct spacemit_crtc *a_crtc;
++	struct spacemit_hw_device *hwdev;
++
++	struct clk_bulk_data clks[DPU_NUM_CLKS];
++	bool clocks_on;
++	struct reset_control_bulk_data pipe_resets[5];
++	int irq_online;
++};
++
++/**
++ * struct spacemit_drm_device - The DRM device of one DPU
++ * @base: DRM device; a new one for each component master bind.
++ * @priv: The DPU's driver state, which outlives the bind.
++ */
++struct spacemit_drm_device {
++	struct drm_device base;
++	struct spacemit_drm_private *priv;
++};
++
++static inline struct spacemit_drm_private *
++spacemit_drm_priv(struct drm_device *drm)
++{
++	return container_of_const(drm, struct spacemit_drm_device, base)->priv;
++}
++
++extern const struct drm_driver spacemit_drm_drv;
++extern const struct component_master_ops spacemit_drm_master_ops;
++
++int spacemit_drm_mode_config_init(struct drm_device *drm);
++int spacemit_drm_of_component_probe(struct device *dev);
++
++#endif /* _SPACEMIT_DRM_H_ */
 
 -- 
 2.43.0
