@@ -2,88 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D160606A31C
-	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 07:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B28606A325
+	for <dri-devel@archiver.kernel.org>; Sun, 29 Nov 2026 07:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN9RoN4+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izT5zK/F
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A73EC10E2DD;
-	Sun, 29 Nov 2026 07:26:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C885110E2DD;
- Sun, 29 Nov 2026 07:26:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E4AC10E337;
+	Sun, 29 Nov 2026 07:27:52 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D165A10E337;
+ Sun, 29 Nov 2026 07:27:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 836BF44475;
- Sun, 29 Nov 2026 07:26:36 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A793F60DF2;
+ Sun, 29 Nov 2026 07:27:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795937196;
- b=ywz0W1JAmVjUXSV4RhvbybWmhjyanZGFzvbdvP+e9JGd/gxMI2fxsZCQIO/01i4kAEUn
- XQ+MIE26COzk2GAD59gezeU72ewLMmbTSiEyNFDff0cL0axtnbmNwQ2EY+j1FWnb0qLpE
- 1+Q0r/XcjNU733HkhEFBMFaWbJPpfMjgf2sx2dG1ObLoLSPH/xSC9VTWUW4vVGh31V8Uu
- uQxe7qwrVpJXVthMIyklBYKY+m3N50xUD0Bt+b+EZ5EYHFB1B9qo63wEbw8mfaS5dWow8
- UasIXcuoy7MK0+SOLCvcEZk/sX3GoHLtCR9gaPDY0yxeVanRb0kqiR5ZnKfDk3CAuJw==
+ t=1795937265;
+ b=gre+0fzEbiYTE9vIuKt0TyUlda0V/Ns501SxRtYBt9aLydT9W4K905vDPctP1ZpA2/aM
+ tJoi8wW+7F+gBNLhdG+iXjSatNPCpuuWZ8W1DjJa+55SxFnArE7Fbad69b3YRb8ianuJi
+ qLx1XVnu1o6FHc7tcpg2mIrNd0aDBHMjn+7Ml0PXPhoJdmGIFXmcFaM5YRhGQtgy1SxHm
+ TA9Ua5xRsLucdaHoxatsn3HdCKYCOcd7gB8aMf1u0xvrSWip/IDWIjbvw+cbrwdwvoHWp
+ LGy7u0ujM74aA9GHa3ktUoCEOQZLIKmGcCdYW5uw22FjT+/I7wl0SEiSL8jqP0s6KRQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795937196;
+ c=relaxed/relaxed; t=1795937265;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
- b=b0S6ai54Siw8/iMY10nZJ59lPVd3ZozNeBIJyne9cEyKBwe4u+mU203uST/Nj3HagRzR
- PI4whnbgmM9xHZ9go2zb86sFToYYI3dWmWJ1Axd6n1aMnmu5mBGzqHRO39Iz4y234yrvu
- cAH8tdwHnwfm+OF/8KbDNaz7wHqRjyMAtjDdxZsP+NOaynduEObMBorW0IuwSaAdCtjM0
- nxdkP1vjxai5nimE+BbN7I0HxBOtT2qtiveGYDEXEriuIpJlig+4ne5L9N8VMRd2/QRg6
- NlRlb/qGSS8dgQqc2SsYCKFGzjU6GdMWcTIWR6V4DNDlRxWAtEf2YPU5iPhn0ZP2Zsw==
+ bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
+ b=2M0CmWskL0LQOum8hldxQm2Z7FCWYm3lA8g6EHk/+L8H1NLhNGf1RaQxNv3TFG/aXJ/d
+ k+w5nkDQ/R+mD8rUfuedFDbSCQUxFaNNkj7iZbTmVEUxrJ/sobn9OuI5/aLVMiJkRPY2h
+ SHXJzGesZrGneEPFJHVGFV+qZ016c3VzUKz2LAIBAMi0h7WR0Bm5aRdxAqvfxLy3iChIL
+ g847AyPGPSRPBcn5aTLZ3MKu3HPRlqhPtlhIMXasrS711JK1yzZvzUt8VqSkyjHtTl07u
+ vwqSknMzgVNsld6ioIZ4ghoGY4Y9Di1ciJcvGi/ErxpJDI16rRmByxJzD63doaBBuDw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 875DA1F00898;
- Sun, 29 Nov 2026 07:26:26 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id C97311F000C1;
+ Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795937196;
- bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+ s=k20260515; t=1795937265;
+ bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=eN9RoN4+Y02iAY6/qUXhRT2FhFHVR0wX6xrf8im6hCS4OVsKhzPywWrksPgFx1IZ1
- ezQNGpI5EvTsunBxmInmqsmZh6eb8+IbH8Up3YqNN8gP9/ObpFtRlqXsS+a8Inj2q7
- e+8eahvk/89bmTk0RzfdUZBhdFxNvz4mk/na+wun27UP2JnIHH/NVGDH9hrFlrt0bT
- TMtl5+GFrofJjxmfKvGjTCxJXY328pS0Zkkrty1Zz1UNlSJagKfiidzfcplw10kOGe
- hyUpigS7ManI+ctaTkiUunx2wULw1j6ifVopER+wL6eyuUYLuTri/8itEYLJnaX9Gx
- wzyEDcRVUcToA==
+ b=izT5zK/FsHqNc99uq73IW0kTWeqZryphnTXnv9sGjsRTqTa6hO96WEzg+6S7wIIKs
+ IH4q0HDqoyaC/oPRZa1kIyqhMIDAj5JVZ8cPNOnuQtAJhpfa0TS0COUD/7FNyPRbr8
+ xoisuntw4pNJAefgtVzHSDygHi14satHEH3nvlObRqNmOmjarI0zjsy2Ar+LmXQGuz
+ UKnDlOBORE4I5kyHiQSYMi+DGiBbQaZu+QqIqZMn3W4YPWDnuUXd2NNec7aC790XWC
+ R0VOBeyQQDWybLBoVsm140BGwElb3JqTfq5vMGOSzJbOpfwlqiEM16CPJBggI56ni0
+ 5B2W3pY4fubqw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D9DC54E382;
- Sun, 29 Nov 2026 07:26:25 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 563194E390;
+ Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay
  <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:26:23 +0400
-Subject: [PATCH] drm/msm/hdmi: Do not put runtime PM in detect_reg() when
- resume fails
+Date: Sun, 29 Nov 2026 11:27:38 +0400
+Subject: [PATCH] drm/nouveau/gsp: Set the registry value length before
+ copying it
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-c04-v1-1-3eeebb302b72@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpmxJcRSy0HYwF0kEk0rsrl
- l/yv3cDYyBkaLIbAp7EtC4JKs/ATf0yoiCfDFrqUildC9abcNIIY33l+9qownhI9RZwoOt7arv
- ffNgZ3f7OIcYHIcaWtWsAAAA=
-X-Change-ID: 20261129-s2p-c04-4bd8da94154d
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, 
+Message-Id: <20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3WKjAt1kQwtdAwtzk+SUFBMLoyRDJaDqgqLUtMwKsEnRsRB+cWl
+ SVmpyCUi7Um0tAAf7PUlrAAAA
+X-Change-ID: 20261129-s2p-c18-0874cdd482b1
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Timur Tabi <ttabi@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-hardening@vger.kernel.org, stable@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937184; l=1680;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937259; l=1822;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=qHCRxk+S+Fi/MMDBn8fpVw8gUIN7KlSmmXCpe3b2Od4=;
- b=kX05ueCKtflYTz7Js+2PeE3r8ADQiuyGjq2bAFzDU/UNVIlZGyjSyXJpA116iZeQxXehYAMnh
- yuCo2lVRCo9BumtFRkHqS73TOjUexr+TzPYvxS8a8SCO8QF0aXyl/V3
+ bh=/k/dzkmKH4NdLUIuNOjoZmUvIQ1syx6naLnCc7IJT0U=;
+ b=HpcGkLV23lGMgJNGkcKXJnW3XPv1bFiJDeFDzE5husXzgyoHRRXdgU01S6IDqbHzmipyDkSRL
+ hfL3lMzmawLBOFqksQ3BddCI95dskbkaYjMW6nBUnVNnxmLe8An7t/y
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -111,50 +111,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-detect_reg() jumps to the out label when pm_runtime_resume_and_get()
-fails and then calls pm_runtime_put(). The failed call did not take a
-usage count, so this drops a reference owned by someone else, or warns
-about an underflow.
+binary[] in struct registry_list_entry is annotated __counted_by(vlen),
+but add_registry() copies the value into it before vlen is set, and the
+entry comes from kmalloc(). With FORTIFY_SOURCE and a compiler that
+supports counted_by, the memcpy() is checked against an uninitialized
+length and can trigger a fortify panic for string entries given with
+NVreg_RegistryDwords.
 
-Only read the status register and drop the reference when the resume
-succeeded.
+Set vlen right after the allocation.
 
-Fixes: 81aa83419706 ("drm/msm/hdmi: switch to pm_runtime_resume_and_get()")
+Fixes: b58a0bc904ff ("nouveau: add command-line GSP-RM registry support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/gpu/drm/msm/hdmi/hdmi_hpd.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
-index 2cccd9062584..03e33ece890a 100644
---- a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
-+++ b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
-@@ -157,13 +157,10 @@ static enum drm_connector_status detect_reg(struct hdmi *hdmi)
- 	int ret;
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+index fe590a045d70..e10e41879639 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+@@ -426,6 +426,8 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
+ 	if (!reg)
+ 		return -ENOMEM;
  
- 	ret = pm_runtime_resume_and_get(&hdmi->pdev->dev);
--	if (ret)
--		goto out;
--
--	hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
--
--out:
--	pm_runtime_put(&hdmi->pdev->dev);
-+	if (!ret) {
-+		hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
-+		pm_runtime_put(&hdmi->pdev->dev);
-+	}
++	reg->vlen = length;
++
+ 	switch (type) {
+ 	case REGISTRY_TABLE_ENTRY_TYPE_DWORD:
+ 		reg->dword = *(const u32 *)(data);
+@@ -443,7 +445,6 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
  
- 	return (hpd_int_status & HDMI_HPD_INT_STATUS_CABLE_DETECTED) ?
- 			connector_status_connected : connector_status_disconnected;
+ 	memcpy(reg->key, key, nlen);
+ 	reg->klen = nlen;
+-	reg->vlen = length;
+ 	reg->type = type;
+ 
+ 	list_add_tail(&reg->head, &gsp->registry_list);
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-c04-4bd8da94154d
+change-id: 20261129-s2p-c18-0874cdd482b1
 
 Best regards,
 --  
