@@ -2,89 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2671B606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53879606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oqC9eJ2R
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/Npw8Km
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B68B10F1A9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 481E710F1AA;
 	Mon, 30 Nov 2026 15:16:39 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB5A010E156
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 01:18:03 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17728so36335735e9.2
- for <dri-devel@lists.freedesktop.org>; Sat, 28 Nov 2026 17:18:03 -0800 (PST)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5892510F173
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 15:13:29 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bb6ba3b244so109019685e9.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:13:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795915082; x=1796519882; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
+ d=gmail.com; s=20260707; t=1796051608; x=1796656408; darn=lists.freedesktop.org;
+ h=content-type:content-transfer-encoding:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=tl4kIay33mipDRaM61u+EywfGNCnygE2i6xUjT3lGA0=;
- b=oqC9eJ2RwLlho2oV73VUHFXLgJ4Bg0ykeI1g8fjXU5+biJNqip1zRAggDE3Dqp8sZ/
- 9E4nUp2QVL25jr6koUz3PUe6fo4cQiSUOl+UYHo1SkltAIq/EXLyZAhWKNNSLpZDN0VH
- cyflpFCS2p1xn1pCVqrWNaT40jaiBO2RpdysIgnmG/IXaQmKZuoQWsebmt9xAiPOkAt0
- EIhjLKftUAVuryolHJzIFPJH9+13tBrI3u/oAcrLdc25jinQgBb/YS5B+AdwVbM7bFwy
- a/NFc5MoxCJpWJd6Qd3JPwSMfj5jubW7uIM1jhxphyU/Oi7y63vIRlF96CXPqiX7oy/p
- 357A==
+ bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
+ b=X/Npw8KmbgEIrajZHmU/3V/hXgomJJuRaIItlNarjClf5yfiaGym1C5NGjlYS5C3Z5
+ okGkMmjMs7d7cvYcJYhG5Txjuw9DkH0RiSp0nVTgz1RVdIo13DHXt7F4qF60AJa36gav
+ gRfjBe++c5QPMaOk3G+CHpyJeepFSulOtNUfdpQ1A8ABys/RXgCxy+u4FLJjcTH/3jz6
+ vIwSBkjmVkATIo16ME0GQ6/+86RNS4nYfbZyhdZTuChwLxNSEkne+EjSIwmMQbtmOEZs
+ b/i3+/dhN2UIafsYA4GquVxSGs93UErBLx2FJEecEJomoSzOuW0k8ifnXPoLrP5lTsaF
+ WGiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795915082; x=1796519882;
- h=content-transfer-encoding:content-type:mime-version:references
+ d=1e100.net; s=20260707; t=1796051608; x=1796656408;
+ h=content-type:content-transfer-encoding:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=tl4kIay33mipDRaM61u+EywfGNCnygE2i6xUjT3lGA0=;
- b=pgPuuBT9GQqBNSN/i/+Ytzt1rc3vPtL2+Vljc+yo5L2iUsDG16cNUKS0b5WnhNh4vs
- rqGKJYMQ6gV4wpWWAjS6nXsWp16zq7iH9NtUHeFRdYC/fdMiv2I4oKKZp84xpr75gXy9
- iH0FULYp0TkX0qVavDflttO8bG6+cEJhRKlBkj9xUbs0d/1BAKRsUKllU+J8tJiWdILH
- HYd+ndNUowBkAcPE8dr02bMO5nDiebydP+KTxy1/owh0O2aKZ5wFhaik6qpSpPPCg3rC
- z+hRHv+wqwl3uJ0VToOPZSKz+RB0B7xIoR8rpfYl9+P465nh0+nAqOSsqfpuv2Rfivm8
- dDDw==
+ bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
+ b=tS+1TSCyW7ga3uoMZLCfQ4RDxxWEcb/muVLxfpFITqlcvN/uSUongfw4WFrVZIk1xk
+ osI3z77ihTYdBGD4GKVJ9Y9lXiHsRxQUWNXun06JKWartPsPpTkgWPVYr8f7nAYfNJm1
+ qIsSiPpbVbFjQA2dkkDVZUr2Jr7mSArScROTmTxKjlxCQAQm9oHxD7lL6Uk7I9/MXubk
+ +IazPtqgqcCXsEUptc8w/v5EIK45cZ8SNKswPRh/uE2qdv7Z42D4ic5ziS1ldzVoqY0P
+ mSxio/1qPVJmR6KyA4L/XmXS38prVHponVo3bOFEBJHVVh78hUZ1fUChxUUhX2ZwMBzM
+ Ms9g==
 X-Forwarded-Encrypted: i=1;
- AL+hErHnO0/YD+ohNm3F5B10mIHgQTsrN7oI79O1q2QezBMxrZDYpfXBSD3TXEXxVF0ZuUrE13/+b36f7L4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z87BbWd9v4oS+D3aqTv/xL1323LzI/bssuqIuBedxHO4EsPhSoN
- BkkQ4HQNzv5hxuW3Ttoz+GJ3lHL9WKfrtYIwfxTRlN5Dr8qBFjELRDxq
-X-Gm-Gg: AZFdTZcb+kpsD7r1cN4UTiBtyESNHKUOpEmrJaILJtkmG438QP0aO/zKumULPLXDFNw
- 1WrOyQoXnGiu58byTtONiDiEcG3OLpIxEcOcMJkWWpXZUSCFqcrdop3yfsB4erbgJ+NJIRlg6wF
- 52gv92oagVCiJ7Wh0MBLVVkpQGE+DGLltHFI+Z1cKVIFbNJTDl7BrW8aoS67qh155xyc4zt/oAJ
- K/RGWedFmWyWEtby8wp+7cY3ep7cCdhasj/5jYAg0LDkoCyGHpvOasvAiJy5g7JVaRcX+n1JM8z
- aVrcrqLA546XFZ10Sh4b3A565lyTQ0h2+It3qXYmwRHISdMd4Paw4d3nPf6irOzqqpLOKUhMod+
- KLlcphzh/cT2W0J3zQ8CMyfRA0FLubW+URDjhvFW7C/mPFLJyBS7f4snVGn6UNV3MJQmcidf6tf
- fQphqFP8ERQ7odLvIZu8QmeRBWXvrR5UZeHYZX4KRqipxqjiVlfbRCPrgbP5BIEJK543ztoJYI0
- BSOJxi7rvcAJhNDyY/saCT0KjNcYMzkqfKC0H/MoV4PqIzzFnJgvH6Jx5V3Nz2oQ6q2EVtQ4kNQ
- 0xzrtuzMTgch83+ZXEgB1vNsU+FX1RYyatiGGFgKSKXCJ4QjaNrnvN4C9NLBy5uewt5Fe7GcE58
- A
-X-Received: by 2002:a05:600c:468c:b0:4bb:6d61:af7c with SMTP id
- 5b1f17b1804b1-4bb88944bf5mr572834705e9.35.1795915081911; 
- Sat, 28 Nov 2026 17:18:01 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
- [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb884ab091sm1125159865e9.11.2026.11.28.17.17.59
+ AL+hErGndPAaqoxURMbDhZSiBOwD3UtrNgB3Qv+SPCNzNOLrInGJRLXYtxhFmD1Eo4511BPMb7iTgES72bk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9L/0EtUVJCDaAI1dURXf59ePpfiRMGcxqqWcywkwfbf4SWbYFq
+ +cShA8mgrJBg0V/+VCV7MY9BnpTkMSw/dlGvqYhvurCJZVhizqhIklQM
+X-Gm-Gg: AZFdTZfn3Fex9N54T0OpFWL9pU0rurvKDqmIbUsJQ1ge7ox98R4484S2CfBPetDg6sP
+ /Q1qUi0tgz4YHYv20yLWMOMfByrhihlggote06if9w3oY39+s0EUXTq71/g1bRgnhl7GqeVTgeB
+ 8tz5Nrl5J3INVN/XO4/EI1bNhQkq3JZjnuHp/f69K2HeUyTb9WUEXaALyabo6Don3oGfug7RLZs
+ SymWgxtMOWndHKUj+uOnugZRFoWjWhBBnBjn+PFZ3CwoJu82sMRLofFNz+nszMKJPoFoJhwop5J
+ jDHWi0gUB5hbfJzSGubM5ul2Lnare5UOI4kK2G66pialOkTJEHL4OlkqUND0YSJHY+xG1GPQ8xs
+ pbOWlzVs7VkvyHuP9OSJR/k5LwLQ+tnHpsfePqUwy6N9a/qLP6XiSK1XsETofNV8pY8wlRdNFJV
+ dSQaLBoSOZPDvowzgcrv1IBAh1jJmFZRTaM5oBe0nx9VPw/Ts8g5Rh4vwmwl6Aa/r101/ySmkwX
+ SloBWNHfhWXbwPZ/MFg/UQah8iyg2vaaBRGEAkNXDOuhpXvt2J7CRCIvfXbX4YQGrwhqjWt5ZJq
+ yf3jc8KpSZLc0ekboiZE9pCt3xM4svN1DI88iCJ/D//gE1geBc4iO9KWn1fmFSfKNR/z+BhNCVa
+ UmXy8yD21UJt6M2aSNvV3STzOk8IPGU4h8ZMG4mgCvBOEdfPOuMFsj/ytlSMsiwXPpFv2ajpLWB
+ 1ruAK8dIfIePSdl4nwqSh76XCRpj+gn7az/18RSRmJtFcj/AgyN0yNH4gfVjHdOcPI6T2uPJSnt
+ rb8egNxNeftdFKlUsfdSZk2mWGAhyRebxkY3upCRxSTqXdgLNk0yA==
+X-Received: by 2002:a05:600c:46d3:b0:4bb:6687:5394 with SMTP id
+ 5b1f17b1804b1-4bb888097b0mr708062025e9.9.1796051607473; 
+ Mon, 30 Nov 2026 07:13:27 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net.
+ [77.38.7.250]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6a67fec7sm62344830f8f.26.2026.11.30.07.13.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 17:18:00 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
+ Mon, 30 Nov 2026 07:13:26 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Maxime Ripard <mripard@kernel.org>, Daniel Golle <daniel@makrotopia.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Vladimir Bely <vlwwwwww@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last VMA
- user
-Date: Sun, 29 Nov 2026 04:17:58 +0300
-Message-ID: <20261129011759.1025516-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129000944.986285-1-vlwwwwww@gmail.com>
-References: <20261129000944.986285-1-vlwwwwww@gmail.com>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>
+Subject: Re: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and DW-HDMI
+ 2.0 support
+Date: Mon, 30 Nov 2026 16:13:25 +0100
+Message-ID: <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
+References: <20261130020758.3593663-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,143 +102,139 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GPUs without per-process pagetables (a2xx-a5xx), every context shares
-priv->gpu->vm.  When a buffer is shared between two processes (for example,
-an app and a compositor via dma-buf), closing the handle in one process
-calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
-down the single shared GPU VMA while the other process is still rendering
-with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
-faults and display corruption.
+Dne ponedeljek, 30. november 2026 ob 03:07:45 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva napisal(a):
+> This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
+> - DE3.5 RCQ DMA commit helper, planes, and mixer support
+> - TCON TOP1 and TCON TV0 support with runtime PM
+> - DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibration
+> - Device tree bindings, SoC pipeline, and board HDMI enablement for
+>   Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
+>=20
+> I am posting this early as an RFC because Daniel Golle expressed
+> interest in collaborating on A733 display support, and we want to do
+> that work in the open. There is no rush for maintainer review while the
+> existing A733 patch queue clears.
 
-Skip the per-handle teardown in msm_gem_close() when ctx->vm is the shared
-priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() once
-vma_ref drops to zero — matching how the shared priv->kms->vm is already
-handled.  Check has_vma() before waiting on fences or locking priv->gpu->vm
-so GPUs with per-process pagetables pay no extra cost.
+Stop. Just stop for a moment. This is getting ridiculous, with all the
+patches you sent in a few days. Some of them v2, with possibly no human
+reviewer saying any word. This is a good way to become ignored.
 
-After waiting unlocked for fences, re-check both vma_ref and fence
-signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces()
-so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
-with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
+sun4i-drm driver for DE2 and onwards needs architecture fix in order to
+clear up technical debt accumulated over the years, when we didn't know
+better.
 
-Fixes: 111fdd2198e6 ("drm/msm: Add drm_gpuvm support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
-Changes in v2:
-- Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
-  under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and priv->kms->vm
-  to close the TOCTOU race with concurrent msm_gem_vma_get() (reported by
-  Sashiko AI review).
-- Re-check dma_resv_test_signaled() under the lock and loop if a new fence
-  was added during an ABA vma_get/submit/vma_put cycle.
+Throwing AI task to add support for newer hardware only adds technical
+debt. It just adds new code while keeping original as-is as much as
+possible. Such approach just makes spaghetti code which is getting worse
+and worse.
 
- drivers/gpu/drm/msm/msm_gem.c | 60 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 59 insertions(+), 1 deletion(-)
+I actually have patches prepared, but of course, wide testing needs a lot
+of time. Every detail have to be checked, on DE2, DE3 and DE33 devices.
+It's comming close to the end. And of course, it will be splitted into 4
+series. Main fix is to program registers at the right time, avoiding all
+glitches which can be triggered in some cases. With that in, you'll see
+that RCQ support becomes just opmitization, not a requirement.
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d14..191089304 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -53,8 +53,23 @@ static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
- static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- 			    bool close, const char *reason);
- 
-+static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-+{
-+	struct drm_gpuvm_bo *vm_bo;
-+
-+	guard(gem_lock)(obj);
-+
-+	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
-+		if (vm_bo->vm == vm)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- {
-+	struct msm_drm_private *priv = obj->dev->dev_private;
- 	struct msm_context *ctx = file->driver_priv;
- 	struct drm_exec exec;
- 
-@@ -69,6 +84,15 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (!ctx->vm)
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, all contexts share priv->gpu->vm,
-+	 * so tearing down the VMA on handle close would break other users of
-+	 * an imported/shared buffer.  Leave it to msm_gem_vma_put() once the
-+	 * last user is gone.
-+	 */
-+	if (priv->gpu && ctx->vm == priv->gpu->vm)
-+		return;
-+
- 	/*
- 	 * VM_BIND does not depend on implicit teardown of VMAs on handle
- 	 * close, but instead on implicit teardown of the VM when the device
-@@ -105,6 +129,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, every context maps the object in
-+	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-+	 * and the reference it holds on the object, once the last user is
-+	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-+	 * don't wait on fences or lock the global GPU VM.
-+	 */
-+	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-+		struct drm_exec exec;
-+
-+		for (;;) {
-+			dma_resv_wait_timeout(obj->resv,
-+					      DMA_RESV_USAGE_BOOKKEEP, false,
-+					      MAX_SCHEDULE_TIMEOUT);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref))
-+				return;
-+
-+			msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
-+				drm_exec_fini(&exec);
-+				return;
-+			}
-+			if (dma_resv_test_signaled(obj->resv,
-+						   DMA_RESV_USAGE_BOOKKEEP)) {
-+				put_iova_spaces(obj, priv->gpu->vm, true,
-+						"vma_put");
-+				drm_exec_fini(&exec);
-+				break;
-+			}
-+			drm_exec_fini(&exec);
-+		}
-+	}
-+
- 	if (!priv->kms)
- 		return;
- 
-@@ -112,7 +169,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	struct drm_exec exec;
- 
- 	msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
--	put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
-+	if (!atomic_read(&to_msm_bo(obj)->vma_ref))
-+		put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
- 	drm_exec_fini(&exec);     /* drop locks */
- #endif
- }
--- 
-2.43.0
+When this series become relevant, e.g. when all prerequisite patches are
+actually merged, my arch fix will be long posted. At that time, you will ha=
+ve to
+do just minor adjustments and new compatibles.
+
+Jernej
+
+>=20
+> Tested on Xunlong OrangePi 4 Pro:
+> - Cold-boot HDMI console (1920x1080)
+> - X11 modesetting driver (/dev/dri/card0)
+> - 60 Hz VSync page-flipping (modetest -v)
+> - Multi-plane hardware overlays, alpha, zpos, and 10-bit RGB (AR30)
+> - Dynamic mode switching (1920x1080, 1280x720, 1024x768)
+>=20
+> Radxa Cubie A7A and Cubie A7Z HDMI enablement is schema- and
+> compile-tested only.
+>=20
+> Prerequisites (not yet merged in linux-next):
+>   [PATCH 0/3] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+>   https://lore.kernel.org/r/20261125124407.4098345-1-alastair@d-silva.org
+>=20
+>   [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
+>   https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org
+>=20
+>   [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain=
+ controller
+>   https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
+>=20
+> Alastair D'Silva (13):
+>   dt-bindings: sram: sunxi: Add A733 system-control compatible
+>   dt-bindings: display: sun4i: Document A733 DE3.5 display pipeline
+>   dt-bindings: display: sun4i: Document A733 TCON TOP, TCON TV, and HDMI
+>   soc: sunxi: sram: Add A733 system-control RESCAL support
+>   drm/sun4i: Add A733 TCON TOP1 and TCON TV0 support
+>   drm/bridge: dw-hdmi: Export dw_hdmi_phy_enable_svsret()
+>   drm/sun4i: Add A733 DW-HDMI 2.0 and TOP PHY support
+>   drm/sun4i: Add A733 DE3.5 RCQ helper
+>   drm/sun4i: Add A733 DE3.5 planes and mixer support
+>   arm64: dts: allwinner: sun60i-a733: Add DE3.5 and HDMI display
+>     pipeline
+>   arm64: dts: allwinner: orangepi-4-pro: Enable HDMI output
+>   arm64: dts: allwinner: cubie-a7a: Enable HDMI output
+>   arm64: dts: allwinner: cubie-a7z: Enable HDMI output
+>=20
+>  .../allwinner,sun4i-a10-display-engine.yaml   |   1 +
+>  .../display/allwinner,sun4i-a10-tcon.yaml     |  19 +
+>  .../allwinner,sun50i-h616-de33-planes.yaml    |  13 +-
+>  .../allwinner,sun8i-a83t-de2-mixer.yaml       |  46 ++-
+>  .../display/allwinner,sun8i-a83t-dw-hdmi.yaml | 142 +++++---
+>  .../allwinner,sun8i-a83t-hdmi-phy.yaml        | 148 +++++---
+>  .../display/allwinner,sun8i-r40-tcon-top.yaml |  44 ++-
+>  .../allwinner,sun4i-a10-system-control.yaml   |   1 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  26 ++
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  26 ++
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  32 ++
+>  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 186 ++++++++++
+>  drivers/gpu/drm/bridge/synopsys/dw-hdmi.c     |   3 +-
+>  drivers/gpu/drm/sun4i/Makefile                |   2 +-
+>  drivers/gpu/drm/sun4i/sun4i_drv.c             |  10 +-
+>  drivers/gpu/drm/sun4i/sun4i_tcon.c            |  74 +++-
+>  drivers/gpu/drm/sun4i/sun4i_tcon.h            |   8 +
+>  drivers/gpu/drm/sun4i/sun50i_planes.c         |  98 ++++--
+>  drivers/gpu/drm/sun4i/sun50i_planes.h         |   5 +
+>  drivers/gpu/drm/sun4i/sun60i_de35_rcq.c       | 220 ++++++++++++
+>  drivers/gpu/drm/sun4i/sun60i_de35_rcq.h       |  44 +++
+>  drivers/gpu/drm/sun4i/sun8i_csc.c             |   3 +-
+>  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c         | 114 +++++-
+>  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h         |   7 +
+>  drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c        | 333 ++++++++++++++++++
+>  drivers/gpu/drm/sun4i/sun8i_mixer.c           | 200 +++++++++--
+>  drivers/gpu/drm/sun4i/sun8i_mixer.h           |  31 +-
+>  drivers/gpu/drm/sun4i/sun8i_tcon_top.c        |  61 +++-
+>  drivers/gpu/drm/sun4i/sun8i_tcon_top.h        |   3 +
+>  drivers/gpu/drm/sun4i/sun8i_ui_layer.c        |  12 +-
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.c        |   6 +
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.h        |   2 +
+>  drivers/gpu/drm/sun4i/sun8i_vi_scaler.c       |   3 +-
+>  drivers/soc/sunxi/sunxi_sram.c                |  18 +-
+>  include/drm/bridge/dw_hdmi.h                  |   2 +
+>  35 files changed, 1736 insertions(+), 207 deletions(-)
+>  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.c
+>  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.h
+>=20
+>=20
+> base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
+> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+> prerequisite-patch-id: 4a4aed175e3d69b1962a9225cd0eb47cdad600fc
+> prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+>=20
+
+
+
 
