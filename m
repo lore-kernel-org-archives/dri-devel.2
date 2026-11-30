@@ -2,50 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA15606A6B1
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFA1606A69E
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=I0TXz/d6
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=C5m+DEuR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7CB7F10EE21;
-	Mon, 30 Nov 2026 09:30:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D154310EE24;
+	Mon, 30 Nov 2026 09:30:49 +0000 (UTC)
 Received: from PH8PR06CU001.outbound.protection.outlook.com
  (mail-westus3azon11012043.outbound.protection.outlook.com [40.107.209.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D7FE610EE06
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:29:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F74E10EE02
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:29:34 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nA69qjoeokXt0nmqJ1ivEdTYLl+uo7NdxVfoJnBZ2mAtwqVgbxKVxhJ5pAOdGyeo4C5xpPF5co3TX40uEz/VXLu0qasawJIEQL3soChuNbl7gQKkyi5T25fP3a5ws1sOhNXdg4eu2QhYD6ybwGcqvoyMsaaFTs4gln4B5EL+wBG/szK6r2ICLZDKNs15OkkFQUuWDremDUyHjPtOx66PKv89sLU8mRHjipKoVzxQqb6gkDE35bVXIpQeP0M2+9G2ekOwzfBTZuked6nqBLZwDp3gIaiLnxJCya0cgHbCX2ur2l4Lq6ooOoV7ID12+vwVKL/omzehmLaJzA1/4zXu4w==
+ b=xvkRA/aExMZ4VhG/me5zISIA1ADKeG/P15KCB3XnYwni25sOsFjtqgVeVZINEMXv94OAhZ8zmi+MLODXjx6UITrNII4H/E+WmjQQ628S3anWdV7jhVBP9qW/45NIJgiZnRo6qOT75tjb7Wa3VlkZdJNDBnc+I+m3xSOr39xaqVAnE5Oj4VVvb+rds8Hlb9WH246efLRh4IwPdEIAQa4MfvQd6N2bmv80eu3R5r4cVboeugMde93nZ53G0z7RKeBm110yNb8hno+asRN10VqJeEc6yR84dH2V1zny/dz4W8GPuCSHvk1n4mheJ+A0Kt0uNnNVYoMFYsFqDEeiYXF4Og==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2PYRVpfpB9WEWjBJ8L7A4Q4aLPrntfY50jbJTMJWgsE=;
- b=wTUn8JiQlxCv42vTjMJxxLL6MecQoHjfU9xqkiLS/m8IjnaFkb16Pq8njCEem9eFsInriFJih8vEtjN6kRQpAadmpsKL8m1tcAGchTG0bzHD4smeh20Kkxl3NjIliJYU3WTIXc6KlM+FSSkqaObNsFDRMltiBWWwE8TEbCV/p0SUv1QKu0UAkUOnDF53bQE13E1kc6wqEeWbwvD84I5ryPoZBNtNFtyVaWlU7nxbBvCFa6w0oDqN6q65LTg/Q5pT8ZDIy9QMej5bn9vTq2pYiZkkAdarymxN4PRNtj0+3NtUWyX8b/QAVpK50400xGTXw1ALWHZ3dsH6M4kCJyRVsw==
+ bh=QMZX3NjE707Wfj0GamdCBXAFwmK6CK7N7i1BqgNdALE=;
+ b=TQolh4r0qbltcy+Z6iEnKbvccQzlSS3Cyi0y1mjZ3OcUKxAvTqjsk8o6LzliuqLS+y8ojp1Oi59FAQgAfn7NaS9U+Mrrq78Ccqp659a2YlXu7F3FkZkYWxmEzWgCJm1jpQcSU0HjG5QCt9p4e0OEW9VVQBkZfabKG75/0CJL8t/u7341IcS/H+vQDIDCMjoVtDKl/HktN9onuWXXw21BKKWyemS8JgW1XAdsZbuF658kQ4XmECjeCDKZf+Vfcf4WxgNpnnhUiTFAzI+3cqDHrz75xb8bCbBKtMdDf6/xbpfJJ2VjPAUCqy10TUZDYkvpZIUg56iuoGUr9sYfks7pog==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2PYRVpfpB9WEWjBJ8L7A4Q4aLPrntfY50jbJTMJWgsE=;
- b=I0TXz/d6sCp4hY9mQGLtpn6Qs1vdQoY8XXPVG8YFRW8o13AUqoCRtpoIKP5sv7qVAQ4UwSBunPgLOaYV4Qdc0dGqnrxQ8bubzco9TXiOdv4HDo0pvGdbdE28nT2tTCAIzBHi++EVlHPiH4VWdGSoXOlQnb9/tHqDG0+aXiRKwBf+E6qNZfKl/x8j7V9ut0GEOqVuwvocxt5yRi2CcGud+ZBWqXsRaUAOO8okE82b/Z6iv0rEE9BBlfcp7Zc1IpLEfawIJpBVSdNyuMLBTUzho3R9rAKAbUEawbdqTGoAc9ROKHV5wzSmUgMVYDirgLyuCQIsBQPmQuVtFIW9K5z1rg==
+ bh=QMZX3NjE707Wfj0GamdCBXAFwmK6CK7N7i1BqgNdALE=;
+ b=C5m+DEuRP5APRwawUd/pHFYrMuHyLrKEVJUccoaE/INI6gyjlaKQjShtkMMyD+ijBVfOjxWLBVeRUp7UlXgAoYuk9D3RLMhYlcTMjQ4UPhlLXMksZFNdeyoZ+YNGc1Fc0iMRLwVTLE2ywlZ69SLL7rDGclj6x2IMeKGpPvQisKGbSO14NUZfV02QJQ6YoBYpw5Z3V9xfdpT2Ny7Bw0Dh8Rs8x3yaBg2qGSne/VAIUTpRxoS80Z36O+OyAbxNfQkgHNYAA6GQ0cwARaipoXa205SR2eXQ4Ju2A8MsksK0IiWj8pBLpucBHFik6IPC5rCcjuWSjVdNJShW58SvvBXSyQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
  PH0PR12MB999113.namprd12.prod.outlook.com (2603:10b6:510:38f::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 09:29:30 +0000
+ 2026 09:29:18 +0000
 Received: from DS0PR12MB6413.namprd12.prod.outlook.com
  ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
  ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:29:30 +0000
+ 09:29:18 +0000
 From: Eliot Courtney <ecourtney@nvidia.com>
-Date: Mon, 30 Nov 2026 18:28:37 +0900
-Subject: [PATCH 13/14] gpu: nova-core: gsp: add the r000 load-and-execute
- bootloader handler
+Date: Mon, 30 Nov 2026 18:28:34 +0900
+Subject: [PATCH 10/14] gpu: nova-core: gsp: fix resume_gsp_rm()'s error
+ messages
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-falcon-v1-13-cb94f87b5674@nvidia.com>
+Message-Id: <20261130-falcon-v1-10-cb94f87b5674@nvidia.com>
 References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
 In-Reply-To: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -57,74 +57,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Eliot Courtney <ecourtney@nvidia.com>
 X-Mailer: b4 0.15.2
-X-ClientProxiedBy: TYCP286CA0125.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:2b6::7) To DS0PR12MB6413.namprd12.prod.outlook.com
+X-ClientProxiedBy: TYCP301CA0007.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:386::18) To DS0PR12MB6413.namprd12.prod.outlook.com
  (2603:10b6:8:ce::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH0PR12MB999113:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80350bf6-6c5f-4894-a942-08df4ec46f40
+X-MS-Office365-Filtering-Correlation-Id: eb4e9884-1b6a-4a1b-3a50-08df4ec46861
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022115727099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|261009221227099003|18002099003|22082099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: cIoSsUIyIz4Wi0XGHJ3EwwImrYlB+EJbb+Nu1TPQuTGNgMrcURvld3Xrk19XqPS1WUNDvNs+EPeYjbdXZ1XE4tPHQzouIxiPKbPZxiB3qJgW46xSB2aqy50JkxN4/StYhp1oMUkho3OHgZZhd1cMCw02fxDQBj+O+pSb5Z/eSMk+Z57CI1pq92daCgv6Grgg+sutsliKtPVpoUmNyZnuH4CPd3K+Fv3Ar+yxVzLWcxeZGOzOnRMKjZZgwZKV6MUss+p7wxzUz3LM6UYbD9kk51fVRAQrKUzJxce8AurpZOUAMKXi/iCEmwV8EtFjTZ4kmLC8uu6t7eHLSDAx+bSwxlSU/VS5IjXVwFLynM9lj7P27C2y+A5R2nkMxUceDo6EcsBeIfazF55FCE5UXqu8bij5AFCFmtwxbmX83AS1x/fz/2MmToHFvsMqaBsgFURb8Atxran4ZKadDZJHO/8eujWfwVC+JlOlDdRac7T/2Ox+ACIbDQ8XF5FGnojyU/ayJRXLybyMeAi0p7ApaujXx/3bscMFXlvlEZKUpBHc4VcO04bDCbWasSm3mUEX36Ofggu7oUnvRE929ntASfRcdNspR9uAdNDod3BOxznBXg1shO8aTZkwoz6VKlaGJ4WCBhASK7OgcJlezNZqX+IunJEGQjaBZFfGpTjTdXLi5UA=
+ ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: skuXgy7UaD6seYaaI7wYOAmb7MM4EdGD3osZdC9SPqNfTcs+GM5z3bfN9NwNNUAuD/KuPqj974QVJaDV94eq7BIcj/xdgb7MNSpIqh4Z8Iq5wUcfL2OEUAqVIeMnFlhqyCf95dNmNqZx2EpuFSpdtT9PoXI5/xLmBIiz1m/yKKRslpHhw2Xa4xkX8yJQ8BtbMKA/XBp08IWq5hOzyBZo1mK9mGfL78+ERRvtscvsi3FY8mroR5HGrMm6/bypQZUpDh3aPEv7DFN73cQsZfCfCgPBqNApnM8iMuJeetP3Y4dsWeeK156D2V7EozGhzfDP2irRCmOd1fmO8z0Hx/oV9Fid8eO2Hur+uHI6QGTMowHdLjYOzvoPPuXQWKREWd2KpHyHfLArir6L1/39oMcLZPZq9oN8Q10LGJieaBykxCV+pZSrTS27LoHyIyhE4my2QY6uoYIa9ZBS6a8jLVFOeQBxeYGcWWyXyAvVll4IupYGd9Wyv/mhASEsFf1ozDvgTW9NbVXS1ocjMXuQtsJTq0HqfDJGTM9eQjooz4styCyWTi78nv4jJ0jPvP/Qg4y1ktQ39IzW+9NccxusUsybMb9j4KF6G/7NT6Go1HgIDZe9gmON+lBZ0CJiu/UcLDXimXLgkbJ0q6OUV5ZXi6Ao9yAm1kd5S4lEuhxTLx3SNho=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(11063799006)(6133799003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZmxiZmN3SFhkVjJaNU9nTEFROWF2SHlxcjdLd1dweUZhNVloSm9xWmF2cVBG?=
- =?utf-8?B?YUZnbHNaZDhHWVFGWUVaVXd1a0tRNTdCclJqVUU1UFZkT1hxUGFXMWE1T0xi?=
- =?utf-8?B?eVFTVzExSk1KOG5OQnBYNEhYQkdxTjVpUkUvbXJ6UFJ4UVg3OFdSbmVHUmgv?=
- =?utf-8?B?ZEhtRlhWMi8zQlcxMysxK3puK24ybFJDRndTS0FORUJqSnhDOS9UZW5zZDMy?=
- =?utf-8?B?T3ZETEV4UlJuMGhncGE2UDhVZHlJUFArZWZwZHpld1JHVTNoY2JnME91VzFD?=
- =?utf-8?B?bi9KaWJTcDlqckpZeVA4RHZCQVBsT0ZiT0RER1d0MmV5d1pkMW40SGU1NTRa?=
- =?utf-8?B?WWZoMTFrRnpmaHFEZXpuTDRMYkRPL1M3SFVXeGVXemp6V1VGQmxUUDhDMFlj?=
- =?utf-8?B?NXdtT1F4VW5wMEgvYVFRWFordERPM2pSZ29jTmtmZGxjb20zZFYvcFRVYW05?=
- =?utf-8?B?Ym93MHBRVDMrQTUrMThTdjVpY212VnZiR05qMXRGNGpQalN2M012MXptaEgx?=
- =?utf-8?B?RHE4akE0K2NTM2x4QWoyREtGbnhUZVVmQVhsUHE4bmUwb0g1NG5iZno2MUN4?=
- =?utf-8?B?UkdCbkt4TGlUSDFFbWxGWkVqbElESjhqaUczdTZvNzNSWGtxSVdXaUNrbEJN?=
- =?utf-8?B?d2xVcDJkQ2NRNzk3d0kwN25DZS8yQmxNdkltVzI0WXpXd3dNc2xQUlFYd0lO?=
- =?utf-8?B?NWJnMit2RkE5azNydisvSncwczlNM0xrUW9pWW51NTZPaThxVjJpMHdjcDFU?=
- =?utf-8?B?YzRFTndDRHlVYnJCZUN2L1dLS2xWS3AveE9vNXVSbDhBdENiUmgwbXhjUlpx?=
- =?utf-8?B?dzk3UDhYTmM3cnQ3OUxvT29oaGRyNjJrVDY3ZGdIN3pLYUoxbjZpTG5tMXZh?=
- =?utf-8?B?UGFWNzh6dVVsaXE3L2JVdTFlWDAyakFJREVyT1dBZHBKTVRBSE4rbjUweGli?=
- =?utf-8?B?TS9FcElJeGdKS2dWMlpTMFFkSzhOUlB1OHJEcDFJeVYrS0dnZHFHejZZRklO?=
- =?utf-8?B?Snc5YnMvN3czZjdVTXJwZHRpVDl3dzcvK2I1MVBEZEpmQWdsSFlKdGJhRHZI?=
- =?utf-8?B?YldqcEpDTlNpL2NGUGNxb29mUS8wMTMwYU5ZNUs4VGp3UmhmOWZadERKbVZy?=
- =?utf-8?B?VzE3R3RlMUgxaGZCMXRLbmwwbW01cTk2L2JJTU92WjYxcVE2NFVXV056WmRo?=
- =?utf-8?B?OWFxZ1hxY20yWGp5anpDT0kvOUdYOFVDb1kxM3hHOG84c01sUEhXdkdFS1Vv?=
- =?utf-8?B?a1N6endQNWxXOFB3QTVTUll1S2lCZzRUVnFwdVNIcjlQdDFZZlZzeTZuQnk1?=
- =?utf-8?B?VFZLVEU1U24xYUptaVd5MFBUYlNCTncwMVA0eWF3SFNvTnpRRm5mRmp6aTRj?=
- =?utf-8?B?bXhVZU5BaWwvOHl0RWZ1YnVVa3ZGL0M4UFNqMjEzUk4xN09aM25VMmU2Vnhm?=
- =?utf-8?B?Q01JTnl0eEFsekxIc2ZBTW4xOEhRUjRSMGhXWU5GYXpyVmcxVHJ2aURVLzRZ?=
- =?utf-8?B?TTVTSE1lS3IxY0hwZ3czMVpkNkp1R3hoN2xTdzUzNmoyQ1VscVpFNUIzZHpj?=
- =?utf-8?B?Nis5MDZqU3JEVnByejcrbVlicExuTG1Gbm5WbnFYZUZaZTdlOU1NWWovQ1Ev?=
- =?utf-8?B?NHlqTXFISFJzS0tnSlBHSG5NbmZ4aTd4eFpWdU5TRi9XNnhEL1JySFNkODgv?=
- =?utf-8?B?ZDlzdWU3NllRbHpONEVNODhCdytDQWxtZlVTeU4vQ0Z2RmU5Z3pnekx4UDNH?=
- =?utf-8?B?aVVubnFKMGwxbjk4cmdQNzhJbTd4SHA1RXhCc3Vxb2NVc2JYWTRVYXpiNXlr?=
- =?utf-8?B?dVVaRjg4SlplWEY4U3ZITlAyQnJaZDl3Nmp6VGVaem9wK0hXWFl2TjRrbW1M?=
- =?utf-8?B?Ym9iT0ovQUpCRklGcThJT3MzWWxCWlJQQ3RkOEtISndldytrVi9hTi8rU1ov?=
- =?utf-8?B?bm9YM2dxRWxGY1B6Qi9aUVdqc0RZeWJwc0p2akY0dC9ZREtuRkJqRDRZZzl3?=
- =?utf-8?B?N2gwQnRXNVBWdkxyT2Eyc3BkZW9IaWFjcmNDQjV0c1N5Q2d5UzZTK09LS2Zk?=
- =?utf-8?B?ZkcwRzdETlp3NXhNVmp0cXhyVzY2NEpJNXp4b0g4MDZlSGFXVVRjY3ZFblRp?=
- =?utf-8?B?VVp3eGMyek1OQVdtWDR5OEpCUjRJUGFEelJkMlpEMkQrdXhuRzd5VnVhaEVj?=
- =?utf-8?B?eVppM05FMlhWSTVmK05kQURZZm1iRTArR3o3ODVobnE2cGR1V1FkQ01iOFM0?=
- =?utf-8?B?R04zaWVyUGx6Tmxwd3I4UWt1dDlmTXBGZkZLRHB4Ni9ubnM3QjY5WDRmaURj?=
- =?utf-8?B?Y2xCQS9OL3pmUTBDV0hXcHBZR09LWE1IekE5QTRrSEFPa3NWcUU5bm1zUmFt?=
- =?utf-8?Q?b7UGaMzMIc5bnRkjqJY+ATmknsfMqeuCe7B2q1HYxQF8k?=
-X-MS-Exchange-AntiSpam-MessageData-1: 5ScX+Hbg0hlCwQ==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eWYxVDlZOUFWS1lkeUlYNlVDditEbUQ2SUtrM1l6VDVCOHBEQko2Tk9iYUdR?=
+ =?utf-8?B?TEt3Tm5wMVJJUFNwOU5YRzNYV2JkaHBYRkZYR3VWZ1dZY3FHNzJLMTNYMDBJ?=
+ =?utf-8?B?UUpzeERpcTRTRC9MOE8yUTNYeGR5bTlXT2Y0a1EvdEJxWjNPdkRSZUgwQU5T?=
+ =?utf-8?B?YTRHOUdtWC96Vk5YQlpjRHlUOUJiUm5IUU1ZWE1TcWVwRDdlemViYUJ3TnJ4?=
+ =?utf-8?B?bTNVSXFlWW4xOFE5NFBoWW95eDByVFV0clhjeVliUkFrK1VxdUQvelpzcGJn?=
+ =?utf-8?B?S0luWklhWmpVRjZGMHdBb2hFNlg5SmVTSlFTcG5PRW9xWGt3aGZTWHNVUzBZ?=
+ =?utf-8?B?VTNtY29TKzdlc3VpNjgvaWgrUXMwTm9WZ0lOMWlldE0rcU5LOFU5ZXBiamt3?=
+ =?utf-8?B?eGlkQ2dFS2syN0hLVHREMUdGVDA5dVRzaWU4M2RpK1dVMFQzZmcxZTEzVC93?=
+ =?utf-8?B?TEU4ZFBXZXhQbXp3TEtBRDA1V1pEYXZCWHJZS05qR2lwU3gwWElWMHpqUElV?=
+ =?utf-8?B?SnEvUnc2OVZTOFRaMGpYcnI5WlNFT2JzRWR5UENJQ1lZcjlUQ3FXSkx4dzNv?=
+ =?utf-8?B?VVNQZHdYVSs5R2dNMzVjNnFwcmtTK2cvdTlBSFo4bEE5a1lESW5DeXEyQ2Jw?=
+ =?utf-8?B?T0xMc0g0Q3NGTVczMDZXWUNEeU9FdHdhc1NlRitSTXZ4QjRsdWpLM1Z0SUQ2?=
+ =?utf-8?B?MW9tUkQxMCt0aUNrOEJKMTNXU1RDbklVbjN0SGhDWERraHdIMGpnTkRwSER1?=
+ =?utf-8?B?YlFWNmw4bmsxMExucEJPOGtiZElnYXRuNkxsZ0IzcHhKVzhkbForb3p4dHJm?=
+ =?utf-8?B?QTRyYWpNWldSNjhlTzF5VnR5d2ppQU92QVh4V09hMGFXWllqL3VqSzZRbWtR?=
+ =?utf-8?B?UmlHcENGZlJUcFhWUC9vSjVHbG16K3RGNXlWKyt6YkhwVWR6V1R2V1k4OGhZ?=
+ =?utf-8?B?VThXeVRsZ2NrMmJTNGpjUDREUldjNEd0TDRFWStEVzFaWEZsaU5DOStGWnZ3?=
+ =?utf-8?B?Rk5XajNYTmdLTXlQaGRpdUZ2WUN1U0M5aWtiSk9PYkliRTVDdHhKY0Vic0Fi?=
+ =?utf-8?B?T1gzVno1NWh0VXdnQkJjVjcxUDJtQ1VPalROa1N3UUlOUWljMmdLdlRzMGdO?=
+ =?utf-8?B?STBXYkRoOXNaa0NEVkpXbUpWVjBTQXd0UTA4VTdsaU5JTGk4bWthMlg0cDRx?=
+ =?utf-8?B?WWxuejNSd3NoWHdCU3BwTTh2cnV0amJDd0dpczNJVytlODV5SzI5YklQeVBj?=
+ =?utf-8?B?a3BqVjBia3hNV2t0Mm1MUldzSS9zMkQvc0l4ZmNzSlFGT1d5NVBGdTJIcFg4?=
+ =?utf-8?B?b0VJY1Jnb3ZkVER4V3lMYjFCQkhYcGVLYzZNQWlZL082ZkRqQ1BNa1B5SzFT?=
+ =?utf-8?B?VW5PVEhMbzFWR01CcXUyaGhibnlFczZubmZkYlVnVU1jcmxiQ3dFMVpDRVVW?=
+ =?utf-8?B?d2ZqYmx1a3RsNE5JK1hCYVV6NEFaSEZDc0V4VDVDRVNudHBKQ3dzQklLNEF0?=
+ =?utf-8?B?SUlGQ1BaV3dMT0ZCcHRFZy92ME1Sa2p6U09QNXFEZmo1UWgzdmVvS0pXY0Vy?=
+ =?utf-8?B?cG5Tb0pjMHR5RlVwcjJDK3JzYlhxZUdYWG84cVJxR2szV2luaHlrN3pvYm5U?=
+ =?utf-8?B?ejVIQmlGRnJTdGZGMXkrM0JVb3plUDNqcVplakg2Ni91Qzd3ZVFPbkdkdU91?=
+ =?utf-8?B?czZjM0IxcFRBbDZOZVhReklKb0lURGtxeW9zVjZDNkQyYnArTGI2c3g5N1g4?=
+ =?utf-8?B?MU9ESStxMUpXVEk0TWNyYjVNWDdTMjIvUnBORWViNXBIcVdzT0h6bEZUcTJa?=
+ =?utf-8?B?dkh0K3NFUk9RM2dVek8zNmVhOENZMDZqc0FaOTc0TVcrbnVFUi9JTU04L2R3?=
+ =?utf-8?B?Wm9qY0JkNUxBYnFrUWRqenFERWJVZWpzN2ZoUGF5NUxydCt6dGY0OENkTDVT?=
+ =?utf-8?B?a0IvWU1DZzZyM1B5Z2xZSEp6R1Q1Sko2NTFBZkZXTWdrOHovQ3JpS2VMSFFo?=
+ =?utf-8?B?ZzliN3lJYlRDZzZLV2RyYXlHcTE2U0lUVURRWnl5YzBDVnRmVzFVb3pJMnlB?=
+ =?utf-8?B?SkdkcGVsSnZIUlBYT3ZSYW9aY0lPcmZ6bUVQZ0Y3bXhWSXJZaEhRVVBmMytT?=
+ =?utf-8?B?b29NUjJyODdWdHZoWWRudURKc25UV2tKbVZna01pWDdKckdEYWV6ejVUNEdm?=
+ =?utf-8?B?a2R2cG1UKzFFSFZRWUwxQTJCMEM3S0tZeTNMVGkvSGhGN3BGQi80eEJPZTVz?=
+ =?utf-8?B?VmdUYjRKNS9lTVMxWkNNWFZQMVdvbXlTdW9ocThWTi9scjYybUtIUnAyRGd1?=
+ =?utf-8?B?S3BLUWwzQmx4MU5GcTJ5eUZtK05rUGNvSTNtT2I2a3NpY3VDeGJvY2MySU9h?=
+ =?utf-8?Q?Nou8OkRmjktDMwNKoXWflTbwgXRDwQ+PzvJFDq2oMoU0b?=
+X-MS-Exchange-AntiSpam-MessageData-1: /Zknzr5yF8+iHQ==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80350bf6-6c5f-4894-a942-08df4ec46f40
+X-MS-Exchange-CrossTenant-Network-Message-Id: eb4e9884-1b6a-4a1b-3a50-08df4ec46861
 X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:29:29.9410 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:29:18.3553 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CXj/+8/5882e2J90r+r4MAoydUc0Zv0Ono+TJHIOn21ATZ0xlZONqMq2ig1zwavbo7U5GyIPRoFL0LcjI62H5w==
+X-MS-Exchange-CrossTenant-UserPrincipalName: EMGkeM91rs8eFzE87948MIdyO56fXSknca2VMKEBuPvp6jL4FfyUHmzuxHiJEuCQ/My6QM/NovLQEBCfVcmq2w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999113
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -147,222 +147,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: John Hubbard <jhubbard@nvidia.com>
 
-On Turing and GA100, the r000 GSP-RM requires an image to run on the
-falcon core during boot, through the generic falcon bootloader. GSP-RM
-is suspended while the image runs.
+resume_gsp_rm()'s error messages have two problems:
 
-The driver runs the image on behalf of GSP-RM, in the following steps:
+* Both messages open with "Sequencer:", which assumes that the function
+  knows which code is calling it, and that this will never change. This
+  kind of tight coupling is almost never desirable in well-structured
+  code.
 
-1. GSP-RM raises a load-and-execute event, which carries a descriptor of
-   the image.
-2. GSP-RM suspends the RISC-V core.
-3. The driver waits until the RISC-V core is suspended.
-4. The driver resets the GSP falcon, which selects the falcon core.
-5. The driver loads the bootloader and the descriptor into the GSP
-   falcon.
-6. The driver starts the bootloader, which loads the image and starts
-   it.
-7. The driver waits for the falcon core to halt.
-8. The driver resumes GSP-RM on the RISC-V core.
+* One message prints the SEC2 mailbox value in decimal. That needlessly
+  complicates looking up the error code, given that Open RM documents
+  those values in hex.
 
-Nova-core has no handler for the bootloader's load-and-execute event.
+Remove the sequencer's name from both messages and name the GSP-RM
+resume instead, and print the SEC2 mailbox value in hexadecimal.
 
-Add the handler, which performs steps 3 through 8.
-
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-[ecourtney: zerocopy derives for `GenericBootloaderParams`, no `unsafe impl`]
-[ecourtney: derive `FromBytes` for `BootloaderDmemDescV2`, no `unsafe impl`]
-[ecourtney: move MAILBOX0 check and resume to `handle_load_exec_event()`]
-[ecourtney: module doc's FBIF sentence moved to the HS binary patch]
-[ecourtney: move some methods to be impls of `GspBootContext`]
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/gpu/nova-core/firmware/gen_bootloader.rs |   2 +-
- drivers/gpu/nova-core/gsp/load_exec.rs           | 140 +++++++++++++++++++++++
- 2 files changed, 141 insertions(+), 1 deletion(-)
+ drivers/gpu/nova-core/gsp/load_exec.rs | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/firmware/gen_bootloader.rs b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-index 7e53f287ca2a..b4631cf9e76c 100644
---- a/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-+++ b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
-@@ -46,7 +46,7 @@
- /// This has to be filled by the GPU driver and copied into DMEM at offset
- /// [`BootloaderDesc.dmem_load_off`].
- #[repr(C, packed)]
--#[derive(Debug, Clone, IntoBytes, Immutable)]
-+#[derive(Debug, Clone, FromBytes, IntoBytes, Immutable)]
- pub(crate) struct BootloaderDmemDescV2 {
-     /// Reserved, should always be first element.
-     reserved: [u32; 4],
 diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-index 6d832cb9ec24..4dbb27dc03a1 100644
+index 68bca8c87a36..ac5eb8b7edd7 100644
 --- a/drivers/gpu/nova-core/gsp/load_exec.rs
 +++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-@@ -29,11 +29,16 @@
-         Falcon,
-         FalconBromParams,
-         FalconDmemSegment,
-+        FalconFbifTarget,
-         FalconFirmware,
-         FalconImage,
-         FalconImemSegment,
-         FalconSegmentSource, //
-     },
-+    firmware::gen_bootloader::{
-+        BootloaderDmemDescV2,
-+        GenericBootloader, //
-+    },
-     gsp::{
-         cmdq::gmc::MessageFromGsp,
-         GspBootContext, //
-@@ -172,6 +177,88 @@ fn handle_hs_binary(&self, params: &HsBinaryParams) -> Result<u32> {
-                 );
-             })
+@@ -55,7 +55,11 @@ pub(super) fn resume_gsp_rm(
+     // Verify SEC2 completed successfully by checking its mailbox for errors.
+     let mbox0 = sec2_falcon.read_mailbox0();
+     if mbox0 != 0 {
+-        dev_err!(dev, "Sequencer: sec2 errors: {:?}\n", mbox0);
++        dev_err!(
++            dev,
++            "SEC2 reported an error while resuming GSP-RM: {:#x}\n",
++            mbox0
++        );
+         return Err(EIO);
      }
-+
-+    /// Runs the image of a `GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER` event on the
-+    /// falcon core of the GSP falcon, through the generic falcon bootloader, and
-+    /// returns `MAILBOX0` once the image has halted.
-+    ///
-+    /// `params` holds the descriptor of the image. The generic falcon bootloader
-+    /// loads and starts the image that the descriptor names, per
-+    /// [`GenericBootloader::run`]. The handler:
-+    ///
-+    /// 1. Checks that the descriptor in `params` has the size of
-+    ///    [`BootloaderDmemDescV2`], and gets the FBIF (Framebuffer Interface)
-+    ///    target that `params` selects.
-+    /// 2. Waits until GSP-RM has suspended the RISC-V core, for up to five
-+    ///    seconds.
-+    /// 3. Resets the GSP falcon, which selects the falcon core.
-+    /// 4. Runs `bootloader` with the descriptor and with
-+    ///    [`FLCN_ERR_BINARY_NOT_STARTED`] in `MAILBOX0`, and waits until the
-+    ///    falcon core halts, for up to two seconds. The image halts the falcon
-+    ///    core when it is done, so the handler learns from the halt that the
-+    ///    image has finished.
-+    ///
-+    /// # Errors
-+    ///
-+    /// - `EINVAL` if `bootloader` is `None`, if the descriptor size in `params`
-+    ///   is not the size of [`BootloaderDmemDescV2`], or if the address space and
-+    ///   the cache attribute in `params` select no FBIF target.
-+    /// - `ETIMEDOUT` if GSP-RM has not suspended the RISC-V core within five
-+    ///   seconds, or if the falcon core has not halted within two seconds of
-+    ///   its start.
-+    ///
-+    /// Errors from the reset of the GSP falcon and the run of the bootloader are
-+    /// propagated as-is.
-+    #[expect(dead_code)]
-+    fn handle_generic_bootloader(
-+        &self,
-+        bootloader: Option<&GenericBootloader>,
-+        params: &GenericBootloaderParams,
-+    ) -> Result<u32> {
-+        /// Expected size of the descriptor, in bytes.
-+        const DMEM_DESC_SIZE: u32 = cv!(size_of::<BootloaderDmemDescV2>());
-+
-+        let dev = self.dev();
-+        let gsp_falcon = self.gsp_falcon;
-+        let Some(bootloader) = bootloader else {
-+            dev_err!(
-+                dev,
-+                "No generic bootloader for the load-and-execute event\n"
-+            );
-+            return Err(EINVAL);
-+        };
-+
-+        if params.dmem_desc_size != DMEM_DESC_SIZE {
-+            dev_err!(
-+                dev,
-+                "Generic bootloader descriptor is {} bytes, expected {}\n",
-+                params.dmem_desc_size,
-+                DMEM_DESC_SIZE
-+            );
-+            return Err(EINVAL);
-+        }
-+
-+        let fbif_target = params.fbif_target()?;
-+
-+        self.reset_gsp_falcon_after_suspend()?;
-+
-+        bootloader
-+            .run(
-+                gsp_falcon,
-+                &params.dmem_desc,
-+                fbif_target,
-+                FLCN_ERR_BINARY_NOT_STARTED,
-+            )
-+            .map(|(mbox0, _)| mbox0)
-+            .inspect_err(|e| {
-+                dev_err!(
-+                    dev,
-+                    "Failed to run the generic bootloader: {:?} (mbox0={:#x})\n",
-+                    e,
-+                    gsp_falcon.read_mailbox0()
-+                );
-+            })
-+    }
- }
  
- /// Payload of a `GMCAPI_CMD_EXEC_HS_BINARY` event, which describes the HS binary to run.
-@@ -291,3 +378,56 @@ fn boot_addr(&self) -> u32 {
-         self.imem.va
+@@ -64,7 +68,7 @@ pub(super) fn resume_gsp_rm(
+ 
+     // Verify the GSP's RISC-V core is active indicating successful GSP boot.
+     if !gsp_falcon.is_riscv_active() {
+-        dev_err!(dev, "Sequencer: RISC-V core is not active\n");
++        dev_err!(dev, "GSP RISC-V core is not active after resuming GSP-RM\n");
+         return Err(EIO);
      }
- }
-+
-+/// Payload of a `GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER` event, which describes the image for the
-+/// generic falcon bootloader to run.
-+#[repr(C)]
-+#[derive(FromBytes, IntoBytes)]
-+struct GenericBootloaderParams {
-+    /// Descriptor of the image, which the bootloader reads from DMEM.
-+    dmem_desc: BootloaderDmemDescV2,
-+    /// Size in bytes of the descriptor, as GSP-RM defines it.
-+    dmem_desc_size: u32,
-+    /// Address space of the image: [`Self::ADDR_SYSMEM`] for system memory, or
-+    /// [`Self::ADDR_FBMEM`] for the framebuffer.
-+    addr_space: u32,
-+    /// CPU cache attribute of an image in system memory: [`Self::NV_MEMORY_CACHED`] or
-+    /// [`Self::NV_MEMORY_UNCACHED`].
-+    cpu_cache_attrib: u32,
-+    _reserved: [u32; 4],
-+}
-+
-+impl GenericBootloaderParams {
-+    const ADDR_SYSMEM: u32 = 1;
-+    const ADDR_FBMEM: u32 = 2;
-+    const NV_MEMORY_CACHED: u32 = 0;
-+    const NV_MEMORY_UNCACHED: u32 = 1;
-+
-+    /// Returns the FBIF target that `addr_space` and `cpu_cache_attrib` select.
-+    ///
-+    /// # Errors
-+    ///
-+    /// - `EINVAL` if the pair selects no FBIF target.
-+    fn fbif_target(&self) -> Result<FalconFbifTarget> {
-+        match (self.addr_space, self.cpu_cache_attrib) {
-+            (Self::ADDR_FBMEM, _) => Ok(FalconFbifTarget::LocalFb),
-+            (Self::ADDR_SYSMEM, Self::NV_MEMORY_CACHED) => Ok(FalconFbifTarget::CoherentSysmem),
-+            (Self::ADDR_SYSMEM, Self::NV_MEMORY_UNCACHED) => {
-+                Ok(FalconFbifTarget::NoncoherentSysmem)
-+            }
-+            _ => Err(EINVAL),
-+        }
-+    }
-+}
-+
-+impl MessageFromGsp for GenericBootloaderParams {
-+    type InitError = Error;
-+
-+    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
-+        let mut params = Self::new_zeroed();
-+
-+        payload.read_exact(params.as_mut_bytes())?;
-+
-+        Ok(params)
-+    }
-+}
+     Ok(())
 
 -- 
 2.56.1
