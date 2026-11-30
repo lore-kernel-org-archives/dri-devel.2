@@ -2,63 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15E4606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B08606A339
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kH/Orhrf
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SXH3IEW5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0964E10E2B7;
-	Mon, 30 Nov 2026 13:20:45 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C65D10E2B7;
- Mon, 30 Nov 2026 13:20:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796044838; x=1827580838;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=LGWT6WbW66SXsyOPbPlIuf0Scf15r0VFlXsNVblAaNk=;
- b=kH/Orhrfb0CzaXNBqNCq4K1yUwF/nhUoexNzaiW/xKkcGWmnMdx1Dzn6
- /urWTh2TEjmSNc2haEMzwbvD5NSQ7dA2Mv8Tdulrn6/HXOE/doCvGtxqE
- jwsxArQa0i65MP1254ai4OYX9LsyrWVFQ3jXCiHmu8gqkN2Jm+zOKwggf
- 7vgLvbfwHEOyEOxkTpxfagu3Gc8Q9tf6LdZJMez+eulg3rpGBlY4iI564
- pK/zDMvLqNTJ1vxJ5SLTaJ4HnOOlVE2T5VCHURCClobBcwwqT8U0XMgFu
- HvnnwnHxIKM7QNQoWW3LGiyG/bLVxjm5iG+x+NALEHZhYOoYZyenO1gID A==;
-X-CSE-ConnectionGUID: s+9wUw94QoaX/VdSK4AgmA==
-X-CSE-MsgGUID: HhoWRxwcSESa1nAcZRvzJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4781115"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4781115"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 05:20:37 -0800
-X-CSE-ConnectionGUID: twTmJ/IQT/i8fB5VtrgheQ==
-X-CSE-MsgGUID: Y5E1pR7NTUC07zHxz47C7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12714271"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO [10.245.244.105])
- ([10.245.244.105])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 05:20:37 -0800
-Message-ID: <2b45c2f7-90dd-4e75-816f-0dd7fdb76cf8@intel.com>
-Date: Mon, 30 Nov 2026 13:20:34 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C31A10E368;
+	Mon, 30 Nov 2026 13:23:17 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id C356010E368
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:23:11 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D4B81575
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:23:08 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id
+ E79583F86F
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:23:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796044991; bh=SeX67eTNTZBunhZ8WHDrpQLHVVJRdtC3VvwGeUtMNd8=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=SXH3IEW5SGoSEtjXrAZan6KxtlZBr7O0wdfFigl2qbxOw44QAO99d4uXZiFWJuWzA
+ tJuIcoUPmU9aQD8kbzbl73CvwC3QveSHhgquJT6gxHvDB9um4DcSU9IVYzuAS+pmFN
+ GuMKKa5kGGQxnIuzcs936gBEO67Cw8rQG8nOYWYk=
+Date: Mon, 30 Nov 2026 13:23:04 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Luo Liu <Luo.Liu@cixtech.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Russell King <linux@armlinux.org.uk>,
+ dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ Wuyi.Shen@cixtech.com
+Subject: Re: [PATCH v4 1/4] drm/komeda: Use the bridge connector
+Message-ID: <aw14uGb2u1oPJKTQ@e142607>
+References: <20261130025520.766762-1-Luo.Liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/1] drm/ttm/tests: s/recrusive/recursive/
-To: =?UTF-8?Q?Micha=C5=82_Grzelak?= <michal.grzelak@linux.intel.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>
-References: <20261126164516.102435-1-michal.grzelak@linux.intel.com>
- <20261126164516.102435-2-michal.grzelak@linux.intel.com>
- <d22a6663-4b0a-49a2-aa54-4008c64f4ce0@intel.com>
- <7mgbopbnw2csjzsjaym4oiq7hxrbloyerb6x3apm4tp4pfaql6@xpttswymsija>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <7mgbopbnw2csjzsjaym4oiq7hxrbloyerb6x3apm4tp4pfaql6@xpttswymsija>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130025520.766762-1-Luo.Liu@cixtech.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,56 +62,108 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/2026 12:53, Michał Grzelak wrote:
-> On Fri, Nov 27, 2026 at 08:14:34AM GMT, Matthew Auld wrote:
->> On 26/11/2026 16:45, Michał Grzelak wrote:
->>> Remove typo from KUnit test case.
->>>
->>> Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
->>
->> Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+On Mon, Nov 30, 2026 at 10:55:17AM +0800, Luo Liu wrote:
+> Bridges following the new DRM bridge model no longer create a connector
+> themselves: the display driver has to attach them with
+> DRM_BRIDGE_ATTACH_NO_CONNECTOR and create one connector for the whole
+> chain with drm_bridge_connector_init().
 > 
-> Thanks Matthew for your review. Could you push this? I don't have commit
-> right for drm-misc-next.
-
-Yes, will push it.
-
+> Convert komeda to that model, so it keeps working with bridges that
+> have moved to the new one. The bridges komeda binds to in mainline
+> support connector-less attach, so boards using them are unaffected.
 > 
-> BR,
-> Michał
+> Select DRM_BRIDGE_CONNECTOR for drm_bridge_connector_init() and
+> DRM_DISPLAY_HELPER, as the bridge connector is only visible when the
+> display helper is enabled.
 > 
->>
->>> ---
->>>    drivers/gpu/drm/ttm/tests/ttm_bo_validate_test.c | 4 ++--
->>>    1 file changed, 2 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/drivers/gpu/drm/ttm/tests/ttm_bo_validate_test.c b/drivers/gpu/drm/ttm/tests/ttm_bo_validate_test.c
->>> index e22a1335f1664..88902e15cb273 100644
->>> --- a/drivers/gpu/drm/ttm/tests/ttm_bo_validate_test.c
->>> +++ b/drivers/gpu/drm/ttm/tests/ttm_bo_validate_test.c
->>> @@ -1117,7 +1117,7 @@ static void ttm_bo_validate_evict_gutting(struct kunit *test)
->>>    	ttm_mock_manager_fini(priv->ttm_dev, mem_type);
->>>    }
->>> -static void ttm_bo_validate_recrusive_evict(struct kunit *test)
->>> +static void ttm_bo_validate_recursive_evict(struct kunit *test)
->>>    {
->>>    	u32 mem_type = TTM_PL_TT, mem_type_evict = TTM_PL_MOCK2;
->>>    	struct ttm_operation_ctx ctx_init = { }, ctx_val  = { };
->>> @@ -1200,7 +1200,7 @@ static struct kunit_case ttm_bo_validate_test_cases[] = {
->>>    	KUNIT_CASE(ttm_bo_validate_deleted_evict),
->>>    	KUNIT_CASE(ttm_bo_validate_busy_domain_evict),
->>>    	KUNIT_CASE(ttm_bo_validate_evict_gutting),
->>> -	KUNIT_CASE(ttm_bo_validate_recrusive_evict),
->>> +	KUNIT_CASE(ttm_bo_validate_recursive_evict),
->>>    	{}
->>>    };
->>
+> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
 
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+
+Best regards,
+Liviu
+
+> ---
+>  drivers/gpu/drm/arm/display/Kconfig            |  2 ++
+>  .../gpu/drm/arm/display/komeda/komeda_crtc.c   | 18 +++++++++++++++---
+>  2 files changed, 17 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/arm/display/Kconfig b/drivers/gpu/drm/arm/display/Kconfig
+> index 415c10a6374b..d88fdd3808be 100644
+> --- a/drivers/gpu/drm/arm/display/Kconfig
+> +++ b/drivers/gpu/drm/arm/display/Kconfig
+> @@ -6,6 +6,8 @@ config DRM_KOMEDA
+>  	select DRM_CLIENT_SELECTION
+>  	select DRM_KMS_HELPER
+>  	select DRM_GEM_DMA_HELPER
+> +	select DRM_DISPLAY_HELPER
+> +	select DRM_BRIDGE_CONNECTOR
+>  	select VIDEOMODE_HELPERS
+>  	help
+>  	  Choose this option if you want to compile the ARM Komeda display
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> index 0fd069fc3386..3d5f06e085fa 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+> @@ -15,6 +15,7 @@
+>  #include <drm/drm_print.h>
+>  #include <drm/drm_vblank.h>
+>  #include <drm/drm_bridge.h>
+> +#include <drm/drm_bridge_connector.h>
+>  #include <drm/drm_panel.h>
+>  
+>  #include "komeda_dev.h"
+> @@ -617,6 +618,7 @@ static int komeda_attach_bridge(struct device *dev,
+>  				struct drm_encoder *encoder)
+>  {
+>  	struct drm_device *drm = encoder->dev;
+> +	struct drm_connector *connector;
+>  	struct drm_bridge *bridge;
+>  	int err;
+>  
+> @@ -626,12 +628,22 @@ static int komeda_attach_bridge(struct device *dev,
+>  		return dev_err_probe(dev, PTR_ERR(bridge), "remote bridge not found for pipe: %s\n",
+>  				     of_node_full_name(pipe->of_node));
+>  
+> -	err = drm_bridge_attach(encoder, bridge, NULL, 0);
+> -	if (err)
+> +	err = drm_bridge_attach(encoder, bridge, NULL,
+> +				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +	if (err) {
+>  		drm_err(drm, "bridge_attach() failed for pipe: %s\n",
+>  			of_node_full_name(pipe->of_node));
+> +		return err;
+> +	}
+>  
+> -	return err;
+> +	connector = drm_bridge_connector_init(drm, encoder);
+> +	if (IS_ERR(connector)) {
+> +		drm_err(drm, "bridge connector init failed for pipe: %s\n",
+> +			of_node_full_name(pipe->of_node));
+> +		return PTR_ERR(connector);
+> +	}
+> +
+> +	return 0;
+>  }
+>  
+>  static const struct drm_encoder_funcs komeda_encoder_funcs = {
+> -- 
+> 2.25.1
+> 
+
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
