@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61919606A320
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12B4606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqRQSBXn
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z66IVSXB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E044D10EEF6;
-	Mon, 30 Nov 2026 11:42:53 +0000 (UTC)
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com
- [209.85.218.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C616310EEEF
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:35 +0000 (UTC)
-Received: by mail-ej1-f50.google.com with SMTP id
- a640c23a62f3a-c50e26763a4so756355066b.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:35 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 169D210EEFB;
+	Mon, 30 Nov 2026 11:43:27 +0000 (UTC)
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
+ [209.85.218.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D984D10EEE7
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:32 +0000 (UTC)
+Received: by mail-ej1-f44.google.com with SMTP id
+ a640c23a62f3a-c51d158acc6so467543566b.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796038954; x=1796643754; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796038951; x=1796643751; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bRo3R6N+XPwcrdhVm4yNd9pMWfTBGudfta/PwUymqE0=;
- b=SqRQSBXnsi2ODBQoPwvSa4UXBOURClTcYEre4zJedf4whyHBzeHEyB6J+tAA0+NIex
- KjpI8poFTAyXMIjJTWv1nv7bWFdHnr5XnGCPZoMLT+yp51fn0HU3zMviSEYw0rtIrV47
- vbnnm4u8gUpYuMC1vOAUnwU4hOsPGkMyu5Vk0pEWC3/k0iy7RSyfXrVr6YezkaHCpBn1
- 0JVIxkE/+2p80LlW79hFxuqyCIwVEcgsIrSBd91InsIRpnVY8S2tyste3ow3r4vEyOte
- 5n4BuLAP902g/0KmRmsQczDa0UjwO+2Z/tE9/THX2Cb+weRRZOLyUkmvEO8b2eklnEna
- YTXg==
+ bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
+ b=z66IVSXBlSILRN2igSoK5N1Vl6upCbTM5tvhIrbm8rzZ36+FIs9Y7FW/3Hcc+8VBw5
+ q6XCqG54jIwTe9mxI00qoEngaUHKJk7x3mwukGB6IYa93e2yIMvKnJAE/NuWZf4yQKkB
+ Q3vzayXT1yxoVF2d8b80DtKASqpj4qFx+zM1zyHYm1axjRGh4zve1Oc7+N9PSNreFpm0
+ sMUvIDFD2bE214Wa0o04TjMnxNgy83rMY27QRSPNhYHzRZ4f2AcFMjQEsa+3rNd0I1dQ
+ UEL071QYqFqi9R7+57TMkK2ZIN5qIZkUNNzan8bMxovoQSlvTFDFJHBdBpUyGq7GzwDp
+ Zw+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796038954; x=1796643754;
+ d=1e100.net; s=20260707; t=1796038951; x=1796643751;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bRo3R6N+XPwcrdhVm4yNd9pMWfTBGudfta/PwUymqE0=;
- b=r0W3TjN9uANkZxih3i02XKpUy2iaLtfHTPikBId/lP6fyeNolUi0FvPwnYrNL4JZPD
- 9VyLVfrg5Jqi7NuYrU5nAWaQwnTTACa9XFzwP99De7SDGl3tsay83o131CPX28ylWYpt
- m/KdNlxoA0WPe4wRxGX0oCd22Ybr+6+SEudEQXAQ/3zgLItDTofRFtQVKROR+V6uPmzu
- jsF+aPryJ0M55J7LXKL1c9fsDr9Nnu2zpfn8KaJBaUj7PFnZRgjLu/RCVxyspxAmMINQ
- YwnPlxvHEZVOTHLSni8piVaVCxdz63/Z65M0BxEqjxV/ILt3upB4EatIBAeuxC4V9xLE
- 0Drg==
-X-Gm-Message-State: APuU4Z/SFxBsqrjnEdvxsHSxwDqBMbbfmMJ4tRGMcno/UGs2gwbQK7EW
- viDoZCq8Jr0/PJyAK2sZOG1w+sk/b7R0h1sUYUcL/cbrvIb/bChdX8pS
-X-Gm-Gg: AZFdTZcdo+m/XE8zNb8MPwMJnnT3J8CLH7RNKeiMrcq1crkbhlqCUYAAd+CKzmRX9GN
- RH7tYQvFKsc/Z+8xb6feORb4zFv7tfuFB51YLchGwqD1dYlnrxu6vDB2y6/10nshOrSqCaWaOCD
- Wioz39xV7pSfA2bC2U2TJmAUvk7zHYokbhnIkul1gWwnCaP6C2xgJxaUFOW2OUO9BH7/C/hTkP+
- PH5RUfqqPSx+VLrk+BYvYKn+uz7N15/jZKyPviaVbTsQ9MfgjOCeXo90z4yvU2zb4d81Ll0LIAD
- G5VG0t0kNWBaTE1Ep738xXeHzMsyTXLAtuKxemHqiFoHj1NutAFG7dDTaTEd5jCRPhVz0YoDMuk
- 8AqwWG4EKEZsCePfwoNQ0Jbc4NrCK4bnntTgRpmueTmY73JhyP4hCQDVvJSpMmFYjswDCb6iZhJ
- 6HaTLjziy/gaNo97D8IkKk/Lw6svv9++39FHT2Dfudryf1DQmi/Wkd1tNosQPLhC2/M8oRQFvX4
- mRUhF7AkZVqGWNUT+vMfOnDWqw/LiIUfjaYn0j7DOEIwXsaSGXU/lKExezY8DExHTDgPZyRUGTH
- SCCWSnBfL6ocOAX5vbqcvOLZwSiFD6z1EDA4tKbqNjwrJskD4o/JpYmFNu9PkwcJOaO9Lqn8H1f
- Zef0Wf7JHNw==
-X-Received: by 2002:a17:906:f5a5:b0:c46:6a50:40c2 with SMTP id
- a640c23a62f3a-c513ac7e167mr3054354266b.39.1796038954101; 
- Mon, 30 Nov 2026 03:42:34 -0800 (PST)
+ bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
+ b=w6X8aOqu8Ksd+rJhq52hKMG4vz66u9xJjqMyehEok3dxKXNUUyIgTGXkwQpSVep+EG
+ NCcsqQZJgnflDBhDFARYIrDTiXlAwEtcZHZ9f9rthC/kSkbf5Bf94cocfNJLqyhPoW76
+ N7AnnEOeiHgkWdwpeJctgWKAiOi3UH5aZ7t99waPtNttSUc8d8Tv/64tlST3j+L519BJ
+ c5v93gM0q54JvMj1f7Vz0VsE6KecudT5Emr84Z2ngkorSzr0sGvLb5WeOcpQFU5pwc3a
+ HX25PMXBgQeWDOteCBXuC/0cK3LwryevPkSaD8XxK0eol4sZUjsrlqXmTxB1MR2TJya4
+ ESVw==
+X-Gm-Message-State: APuU4Z+RJSCPF0qr3YXEtyjeP4C83ZSwYYKx7c0bGrmwgMKdns2qpnfb
+ j60rxtx7DUFtB9Sr/c6J1fwl8trUkU8Za6QqoAEvo290S/E+qQPB4pwZ
+X-Gm-Gg: AZFdTZfZKn41aaQFFn2Nnq/laDo3TI5hcdFUN9hAsNRxMLPT0cCuykyBKsOTbfMzb7K
+ hFS5n/vyD5EGciCaj5oN14dEsMzxphMFPV85Nr3sNJoI+wW3U2UuAc68/0vJt0FkD5tvDELe3aM
+ /T7Up8WrpIqwwiMAqUHDzXJDW/rThRQDJHgjhl2AqoEetHgnXuUmvZBJrDtTFJkokVRrbGFQpN1
+ uFzZgH/M7f/WRX3hZ5IvvUq/Jc06cEq+TQWbgm5hHYkmua8pvvCK5vJCE6BZbNt7K0nYgFS9RKQ
+ yyCmE89C1sDzZNJC7drGUtdc9CXiWs4xGpmzvkqHfzf+sO5dfFYkDZU3kNS/9Uyz+BBlWB91kJc
+ 3IrbOtGdASI9aVJ+p36Wwvq1IJp0oO9mY5Yikbe6XFac7u7bX8oTkYQci3pS7JK//LvDr8jgFfh
+ jzGCmbd6V3kwv0WObFGEZI+UDxDpcmUrBhOcHzyH5B+MwEwm0LzzLlXh1KGrue+rlbYULv1rzbj
+ aj7806jrL6WjuIkI6sqcH8PeG1FQVr76y1rAnVJgmVEeSVPM8glhGiOYSplaxuwCZtfMLn8ekUf
+ ewegWUHu0Mb5zscei1YapBboXNEsVmjZrJIBGLa5LxfG/27F0B7ICrVPWGKiZJ8/8SVigZy7pU2
+ 4S7yOyL0PNg==
+X-Received: by 2002:a17:906:365a:b0:c46:50c6:f737 with SMTP id
+ a640c23a62f3a-c513a88d971mr2121266466b.31.1796038951192; 
+ Mon, 30 Nov 2026 03:42:31 -0800 (PST)
 Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.32
+ a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 03:42:33 -0800 (PST)
+ Mon, 30 Nov 2026 03:42:30 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -74,10 +74,10 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v9 12/13] dt-bindings: display: tegra: Document 8-bit CPU
- parallel interface
-Date: Mon, 30 Nov 2026 13:41:53 +0200
-Message-ID: <20261130114155.72920-13-clamor95@gmail.com>
+Subject: [PATCH v9 10/13] dt-bindings: display: tegra: Document nvidia,
+ contiguous-rgb-pins property
+Date: Mon, 30 Nov 2026 13:41:51 +0200
+Message-ID: <20261130114155.72920-11-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -95,172 +95,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document 8-bit CPU parallel MIPI DBI Type B interface provided by
-Tegra20/30 SoCs display controller.
+Document nvidia,contiguous-rgb-pins, which describes the type of panel
+wiring used for RGB.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
- .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
- 2 files changed, 123 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
-new file mode 100644
-index 0000000000000..6a34202f80765
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
-@@ -0,0 +1,108 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/tegra/nvidia,tegra20-dbi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Nvidia Tegra Display Controller based MIPI DBI Type B interface
-+
-+maintainers:
-+  - Svyatoslav Ryhel <clamor95@gmail.com>
-+
-+description: The display controller in Tegra20/30 SoCs features an
-+  8-bit SPI interface that closely resembles the MIPI DBI Type B
-+  protocol and is referred to as '8-bit CPU'. Each display controller
-+  provides two such interfaces, which can be used to send MIPI DCS
-+  commands to initialize and control the panel while image data is
-+  transmitted via 16/18/24-line RGB.
-+
-+properties:
-+  nvidia,interface:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Number of DBI interface used, 0 - primary, 1 - secondary. If
-+      property is not set, primary will be used.
-+    enum: [ 0, 1 ]
-+
-+  panel:
-+    type: object
-+    description: Node of supported panel driven by the bridge.
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description: Video port for RGB input.
-+
-+        properties:
-+          endpoint:
-+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+            unevaluatedProperties: false
-+
-+            properties:
-+              bus-width:
-+                enum: [ 16, 18, 24 ]
-+
-+      port@1:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Video port for DBI output (panel or connector).
-+
-+    required:
-+      - port@0
-+      - port@1
-+
-+required:
-+  - panel
-+  - ports
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    dbi {
-+        nvidia,interface = <0>;
-+
-+        panel {
-+            compatible = "hit,tx10d07vm0baa";
-+
-+            reset-gpios = <&gpio 175 GPIO_ACTIVE_LOW>;
-+
-+            avci-supply = <&vcc_2v8_lcd>;
-+            iovcc-supply = <&iovcc_1v8_lcd>;
-+
-+            backlight = <&backlight>;
-+
-+            port {
-+                panel_input: endpoint {
-+                    remote-endpoint = <&bridge_output>;
-+                };
-+            };
-+        };
-+
-+        ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            port@0 {
-+                reg = <0>;
-+
-+                bridge_input: endpoint {
-+                    remote-endpoint = <&dpi_output>;
-+                    bus-width = <24>;
-+                };
-+            };
-+
-+            port@1 {
-+                reg = <1>;
-+
-+                bridge_output: endpoint {
-+                    remote-endpoint = <&panel_input>;
-+                };
-+            };
-+        };
-+    };
 diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-index 4d14fae3d606a..bd38e539ecffe 100644
+index 69be95afd5627..4d14fae3d606a 100644
 --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
 +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-@@ -76,6 +76,9 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/phandle-array
-     description: A list of phandles of outputs that this display controller can drive.
+@@ -127,6 +127,18 @@ allOf:
+               $ref: /schemas/types.yaml#/definitions/phandle
+               description: phandle of a display panel
  
-+  dbi:
-+    $ref: /schemas/display/tegra/nvidia,tegra20-dbi.yaml#
++            nvidia,contiguous-rgb-pins:
++              type: boolean
++              description: |
++                Type of panel wiring used on the board.
 +
-   rgb:
-     type: object
- 
-@@ -167,6 +170,18 @@ allOf:
-             - const: wind
-             - const: wint
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - nvidia,tegra114-dc
-+              - nvidia,tegra124-dc
-+              - nvidia,tegra210-dc
-+    then:
-+      properties:
-+        dbi: false
++                Default is MSB, which corresponds to:
++                LD[23:0] = {R[1:0], G[1:0], B[1:0],
++                            R[7:2], G[7:2], B[7:2]}
 +
- additionalProperties: false
- 
- required:
++                If the property is set, corresponds to LSB:
++                LD[23:0] = {R[7:0], G[7:0], B[7:0]}
++
+   - if:
+       properties:
+         compatible:
 -- 
 2.53.0
 
