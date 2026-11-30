@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE71606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05EB606A31C
 	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=naIkll8L
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV1ZMKsK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1AC8210EEE4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C45A310EEEF;
 	Mon, 30 Nov 2026 11:42:53 +0000 (UTC)
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
- [209.85.218.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14E9B10EF0B
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:30 +0000 (UTC)
-Received: by mail-ej1-f52.google.com with SMTP id
- a640c23a62f3a-c516a574bffso697661666b.3
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:29 -0800 (PST)
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com
+ [209.85.218.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F6E010EEE8
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:34 +0000 (UTC)
+Received: by mail-ej1-f45.google.com with SMTP id
+ a640c23a62f3a-c4d427836e9so1346829466b.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796038948; x=1796643748; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796038953; x=1796643753; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=TIm5M3L3gph4iMMxOPB+ZnwTBgidgttpn2zfP7Bc2Dg=;
- b=naIkll8LCyISsC1RMmm2Lx8eccnNguDy2ePaOIwAohBErTFLmyDdGdV2vybVRF1J5D
- ukhyqnlf3XFMyuVOU/fJaZnypQxG9V4uApBRllIIfVC2lUOQ+N7L4tmsRTvh8qMTjM2y
- gLeU6GIp6z+SEzWlqSCnEaOkGbCb3E4apUKEmUfke7TDvFHYMMN8CJUwbStgl0mzJKgZ
- 3R2iynDiLPdQ25xauzUaNz1jvj7/DAw7wlnIhQr2uoOgwJ+JUrdIpD2bEnGf1nRRYXJK
- vjrbiiDKI8Bf//Lfhi0wF3LcOhO1S/+zOsG88rankbkm8oX0/3bF/oOxEqxc80KK1FWm
- 3CxQ==
+ bh=QFIStcsP7f/KiObi46QK0YUyJR9QjJrdXMKBTjSmqao=;
+ b=vV1ZMKsK6puqhwK+ji6fSRDPDR+HPmWd3GlZ/YQmUc+V2NXZNBGKcqBbd8cpvtaWTX
+ ucYJhQVWqQoUJa7UOQJ0lXVIU61NV6gIGNPtLzEp/8gIdJIZ6tvCVcaDypZU366J+bGm
+ pjzLnjyDwN86y7AyZz5UqKT5anNcGbe67OoesCBZAyxblKaUfGYWlUPLGr+DpMRJu/m2
+ OwE8d7TDnQgp5CC+Iy/aqd1R3ymgSkUP2ogby9W9k6jldD6ji41khc+m0/GzjpNrrF4q
+ +7fXDfutONvhuWq+3rDEDXtWcZnkaMznDlui0bMwYcMB3XV2hnFkFXts6DAtQXgQ5b+Q
+ OQbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796038948; x=1796643748;
+ d=1e100.net; s=20260707; t=1796038953; x=1796643753;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TIm5M3L3gph4iMMxOPB+ZnwTBgidgttpn2zfP7Bc2Dg=;
- b=KFyGUVe4W0OMqNCUgodjtoNk9r+S9RTNqhuls7WxhsL885I4UPWewOOa6uANlLW/cx
- o7IU7w+zzhECxD+939vep/6THEZmN/JD09np3+SKsk1aq1adCDtL5MfyAZiR6M2ZCnuN
- A6lz6+XElhS2vfw8z6YSLTUsBWVIg74D2yM8++69r1eg8uoM9jog1oPBzEtYkAGVpWa9
- jn6bkrPwY7nVZJXBcsObsRMW8CcZZADXP7ULPyQ1TI0iBgVfA+v0NJg6TeApaaldU1Dl
- z6/cUMZpjJIW4yL45d34Tp0+iJK14V0zr75elKDlKOh31azvLvVMrGGE9Qnf30YtQ2Uu
- q7Ow==
-X-Gm-Message-State: APuU4Z8AWJpeAK6KtYhUeaw1XOKX7s4qQwmF1sbNFPvcNKhPQNdyaEYR
- kjj+GbC8h5k3y4P31KuczyskyjINkDJaCX7CHbVnQXQknKIWvJm1R1M0
-X-Gm-Gg: AZFdTZcr0VJYLxtaHTNh7ePnhILwqfDLgl/d9KHXdVwSnEbGbjUJkJT/7IdKt5/1k6B
- jG9oJJSmf9RoOKqvt6enq072ty5A7Fumm45pLXv9EoazA9GemuZM+BrjIWKkOxCnTibIcGcJ+L1
- 2pr1fEDPT1aGZTD86oSN8Te4QggiT36bcvmk0ZyDv5lXdXwK3UIwBuKioA8zstRzEcXZZGwqS5/
- bq6xDAwYAfMLZPRSHIom28zLKFg8tIbT+Z9XFvmj8Fe30DPrqLiuHRmVb0wakvUUkbeXdLi03gc
- ZXxYmRfTNaQfkdkgiu+vRjl/1GiujViF1Nxf6gWSunZPoYl/1oJyJECdUcr/ALpOxqjceMOBnYp
- zm6XAfQU50UQm7oMfc8BtoZTG++JiGqblWfeCIsLW+weR3AvT5HCJwxu+sCF2c7hGRAFagO51is
- Y8B/wiSyhjoHfqPvjxzX1wMwWhxHSqYs7429yg7XHU1RzpamGV6cp8Z9qFmaYI+aTZNvVRA3ZFG
- LL9w+bJ2n49kGP0AKwF9dPXdcS5j574PjiNsItof+DLwoAsqMdaAVpElIqvsUAxxRxUDE2NIOUn
- NV8R4+09Pi+8VNH//chpIC8Fipcp8L9jaKrFck/DvEnLFQAqA+tqBVaT6VbbMAX97rdB0R4Gloj
- /DfSwiWrsOg==
-X-Received: by 2002:a17:906:369b:b0:c46:ba33:1f0a with SMTP id
- a640c23a62f3a-c513ab2d54amr2010830066b.31.1796038948353; 
- Mon, 30 Nov 2026 03:42:28 -0800 (PST)
+ bh=QFIStcsP7f/KiObi46QK0YUyJR9QjJrdXMKBTjSmqao=;
+ b=Wqcbd7j95EAMMhX7fxCvgejr8fEy7FKI148c7+rEzhDVoA2Mz6q2OCb/J0uQQdUWyp
+ RhzXouGdLt5qX4DJrZXAV/SElG/CcMgtAtcJyuREli8taf8O61a7kxoO7fusTjN1lgNk
+ n5oeE0kONi7zUCS69mi4ppWWlYMv5mHvPg8eQWneoB6Y8pzxk0NwHnzIULnNHcYH03xB
+ lwHcfdb3r1VswM/lXXlYMuvJZKG2Tj4VUowwV6mB1mR4k2lA+TutjgjohMNIdTQ45ST3
+ +HXqygzRbfD+vbEznuQyV+Rf4Xl4YHdGVM5X6JNO7t1CPuz4Tx15Gh2UG8nC4pVaM4T7
+ DXIg==
+X-Gm-Message-State: APuU4Z/KODDn3mkq+scTXlwjqSLC+BovfvVUtrXFdSSOR+3gEwuQa3hk
+ gK5jJX7+dKGqEBiob4y0Iuwo01lDfChGeaKZ5CdAu+veXhe8vF+0/FaG
+X-Gm-Gg: AZFdTZd3BQqKD1vNhspeESRgI5BTLnbMhJMvm8GHRyjBy2cWbBSQmYSFZ1vra21QAA0
+ IuXZqrs0KjHTeW+Z/SlX6iyF0lcH2gdSGbMt1SRjd6K7KOSmf51Y4H2qJyLR9RRQJNuQC0wBz3m
+ JkoYM6eBeHfatgTFmVlZOsCMVGVlCOcMiWTRhiZWewfq4y5evl+YuEsCZHpV7MfYo+ezMOtxU4e
+ VTsY/cNFTDC82E7t/MWPwNeNkeZOxXwY95sKqFg6LiZyvP53iCc9kEAuUaHZn3NLSOcgFpIRpZs
+ u92TJy4IbhM2oyH3d+E8XlwZeKM8eNZeu9iAnwa6ayYvpuVNVi8m11UI8ca7fcWew3UyMv5BbFS
+ zhTmoR9P9Gw1R/QCka9Uz8jT10q+1fHXi1vmLo07YOXwKpAvXhCJ9wO9amlAeIgJ2AX03QUgx9Q
+ OZIp1QfkbRZOFtuoCby57x0yQlZ1dv9kiAXFuJ9gRiksSITlWgPrRq9gC6KBl9+tCP/2WqO+3z6
+ QDep0Hn1VZkVqFBz+coKOMkm5t5H2RrlaCMs2/mcMFfVboLkuz/QXIwb5e0ZucHaz3AzyG/6cCz
+ PcLHNabjnx/Ng7qOQ5YCqRazDQrsLQ5qB9p7Zao3RBEhftP4ZX5y3TMBtSy+n78cnsD1uGx9E8q
+ OeLuz3slNDA==
+X-Received: by 2002:a17:906:d7a5:b0:c51:249f:7250 with SMTP id
+ a640c23a62f3a-c513ac66e13mr1962402566b.39.1796038952620; 
+ Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.27
+ a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 03:42:27 -0800 (PST)
+ Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -74,9 +74,10 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v9 08/13] drm/tegra: output: Make panel parsing configurable
-Date: Mon, 30 Nov 2026 13:41:49 +0200
-Message-ID: <20261130114155.72920-9-clamor95@gmail.com>
+Subject: [PATCH v9 11/13] drm/tegra: rgb: Parameterize configuration based on
+ bus flags and DT property
+Date: Mon, 30 Nov 2026 13:41:52 +0200
+Message-ID: <20261130114155.72920-12-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -102,163 +103,112 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tegra_output_probe() function performs panel parsing unconditionally,
-even for devices that do not require it or that handle panel parsing on
-their own (like DSI).
+Parameterize configuration based on bus flags passed from the bridge or
+panel. The supported flags now include pixel clock polarity and display
+enable (DE) polarity. In addition, the panel wiring type is adjustable
+via a Device Tree property.
 
-This causes devices with dual DSI panels to fail, because they rely on the
-OF graph to find the secondary DSI controller, whereas
-tegra_output_probe() treats this port as a direct connection to the panel.
-An example of such a device is the Xiaomi Mi Pad. Make panel parsing
-configurable.
-
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/tegra/drm.h    |  2 +-
- drivers/gpu/drm/tegra/dsi.c    |  2 +-
- drivers/gpu/drm/tegra/hdmi.c   |  2 +-
- drivers/gpu/drm/tegra/output.c | 52 ++++++++++++++++++----------------
- drivers/gpu/drm/tegra/rgb.c    |  2 +-
- drivers/gpu/drm/tegra/sor.c    |  2 +-
- 6 files changed, 32 insertions(+), 30 deletions(-)
+ drivers/gpu/drm/tegra/rgb.c | 43 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 39 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/tegra/drm.h b/drivers/gpu/drm/tegra/drm.h
-index bc720ae8d95e1..e53fe68161cb8 100644
---- a/drivers/gpu/drm/tegra/drm.h
-+++ b/drivers/gpu/drm/tegra/drm.h
-@@ -156,7 +156,7 @@ static inline struct tegra_output *connector_to_output(struct drm_connector *c)
- }
+diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+index d48d498068ac8..c311f4e2c44bb 100644
+--- a/drivers/gpu/drm/tegra/rgb.c
++++ b/drivers/gpu/drm/tegra/rgb.c
+@@ -5,6 +5,7 @@
+  */
  
- /* from output.c */
--int tegra_output_probe(struct tegra_output *output);
-+int tegra_output_probe(struct tegra_output *output, bool get_panel);
- void tegra_output_remove(struct tegra_output *output);
- int tegra_output_init(struct drm_device *drm, struct tegra_output *output);
- void tegra_output_exit(struct tegra_output *output);
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index b5806a53e75ac..6d6adc485e51e 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -1617,7 +1617,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		return err;
+ #include <linux/clk.h>
++#include <linux/media-bus-format.h>
+ #include <linux/of.h>
  
--	err = tegra_output_probe(&dsi->output);
-+	err = tegra_output_probe(&dsi->output, false);
- 	if (err < 0)
- 		return err;
- 
-diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
-index 3a94968bd983a..e8c4347f09e69 100644
---- a/drivers/gpu/drm/tegra/hdmi.c
-+++ b/drivers/gpu/drm/tegra/hdmi.c
-@@ -1855,7 +1855,7 @@ static int tegra_hdmi_probe(struct platform_device *pdev)
- 
- 	hdmi->output.dev = &pdev->dev;
- 
--	err = tegra_output_probe(&hdmi->output);
-+	err = tegra_output_probe(&hdmi->output, true);
- 	if (err < 0)
- 		return err;
- 
-diff --git a/drivers/gpu/drm/tegra/output.c b/drivers/gpu/drm/tegra/output.c
-index eebf0ec0eea0a..d7d7f6ce0a8c3 100644
---- a/drivers/gpu/drm/tegra/output.c
-+++ b/drivers/gpu/drm/tegra/output.c
-@@ -93,7 +93,7 @@ static irqreturn_t hpd_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
--int tegra_output_probe(struct tegra_output *output)
-+int tegra_output_probe(struct tegra_output *output, bool get_panel)
- {
- 	struct device_node *ddc, *panel;
- 	const void *edid;
-@@ -103,31 +103,33 @@ int tegra_output_probe(struct tegra_output *output)
- 	if (!output->of_node)
- 		output->of_node = output->dev->of_node;
- 
--	err = drm_of_find_panel_or_bridge(output->of_node, -1, -1,
--					  &output->panel, &output->bridge);
--	if (err && err != -ENODEV)
--		return err;
--
--	panel = of_parse_phandle(output->of_node, "nvidia,panel", 0);
--	if (panel) {
--		/*
--		 * Don't mix nvidia,panel phandle with the graph in a
--		 * device-tree.
--		 */
--		WARN_ON(output->panel || output->bridge);
--
--		if (output->panel) {
--			drm_panel_put(output->panel);
--			output->panel = NULL;
--		}
--
--		output->panel = of_drm_find_panel(panel);
--		of_node_put(panel);
--
--		if (IS_ERR(output->panel)) {
--			err = PTR_ERR(output->panel);
--			output->panel = NULL;
-+	if (get_panel) {
-+		err = drm_of_find_panel_or_bridge(output->of_node, -1, -1,
-+						  &output->panel, &output->bridge);
-+		if (err && err != -ENODEV)
- 			return err;
+ #include <drm/drm_atomic_helper.h>
+@@ -24,6 +25,8 @@ struct tegra_rgb {
+ 	struct clk *pll_d2_out0;
+ 	struct clk *clk_parent;
+ 	struct clk *clk;
 +
-+		panel = of_parse_phandle(output->of_node, "nvidia,panel", 0);
-+		if (panel) {
-+			/*
-+			 * Don't mix nvidia,panel phandle with the graph in a
-+			 * device-tree.
-+			 */
-+			WARN_ON(output->panel || output->bridge);
++	bool has_contiguous_rgb_pins;
+ };
+ 
+ static inline struct tegra_rgb *to_rgb(struct tegra_output *output)
+@@ -106,6 +109,7 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	struct tegra_output *output = encoder_to_output(encoder);
+ 	struct tegra_rgb *rgb = to_rgb(output);
+ 	struct drm_connector_state *conn_state;
++	struct drm_bridge_state *bridge_state;
+ 	struct drm_crtc_state *crtc_state;
+ 	struct drm_connector *connector;
+ 	struct drm_display_mode *mode;
+@@ -117,12 +121,20 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+ 	mode = &crtc_state->adjusted_mode;
+ 
++	/* Get but flags from the bridge state. */
++	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
++	if (bridge_state)
++		bus_flags = bridge_state->input_bus_cfg.flags;
++	else
++		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
++			    DRM_BUS_FLAG_DE_HIGH;
 +
-+			if (output->panel) {
-+				drm_panel_put(output->panel);
-+				output->panel = NULL;
-+			}
+ 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
+ 
+ 	value = DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
+ 
+-	/* configure H- and V-sync signal polarities */
++	/* configure H- and V-sync and pixel clock signal polarities */
+ 	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+@@ -135,11 +147,31 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	else
+ 		value &= ~LVS_OUTPUT_POLARITY_LOW;
+ 
++	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
++		value |= PIN_POS(PIN_LSC0);
++	else
++		value &= ~PIN_POS(PIN_LSC0);
 +
-+			output->panel = of_drm_find_panel(panel);
-+			of_node_put(panel);
+ 	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
+-	/* XXX: parameterize? */
+-	value = DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
+-		DISP_ORDER_RED_BLUE;
++	/* configure DE signal polarities */
++	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
 +
-+			if (IS_ERR(output->panel)) {
-+				err = PTR_ERR(output->panel);
-+				output->panel = NULL;
-+				return err;
-+			}
++	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
++		value |= PIN_POS(PIN_LSPI);
++	else
++		value &= ~PIN_POS(PIN_LSPI);
++
++	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
++
++	/* configure DATA order and alignment */
++	value = DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
++
++	if (rgb->has_contiguous_rgb_pins)
++		value |= DISP_ALIGNMENT_LSB;
++	else
++		value &= ~DISP_ALIGNMENT_LSB;
++
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
+ 
+ 	tegra_dc_commit(rgb->dc);
+@@ -287,6 +319,9 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
  		}
  	}
  
-diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-index 40a02cf5939aa..227a178f761bd 100644
---- a/drivers/gpu/drm/tegra/rgb.c
-+++ b/drivers/gpu/drm/tegra/rgb.c
-@@ -236,7 +236,7 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
- 	rgb->output.of_node = np;
- 	rgb->dc = dc;
++	if (of_property_read_bool(np, "nvidia,contiguous-rgb-pins"))
++		rgb->has_contiguous_rgb_pins = true;
++
+ 	dc->rgb = &rgb->output;
  
--	err = tegra_output_probe(&rgb->output);
-+	err = tegra_output_probe(&rgb->output, true);
- 	if (err < 0)
- 		return err;
- 
-diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/sor.c
-index 061c5dbb738be..ebac9068b670f 100644
---- a/drivers/gpu/drm/tegra/sor.c
-+++ b/drivers/gpu/drm/tegra/sor.c
-@@ -3803,7 +3803,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		goto put_aux;
- 
--	err = tegra_output_probe(&sor->output);
-+	err = tegra_output_probe(&sor->output, true);
- 	if (err < 0) {
- 		dev_err_probe(&pdev->dev, err, "failed to probe output\n");
- 		goto put_aux;
+ 	return 0;
 -- 
 2.53.0
 
