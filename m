@@ -2,20 +2,20 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADF6606A33E
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E89C606A6A3
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d+42Ra2/
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D8DF210EF19;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E765F10EF1A;
 	Mon, 30 Nov 2026 11:52:59 +0000 (UTC)
-Received: from mail-m158220.netease.com (mail-m158220.netease.com
- [47.251.158.220])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2808A10EF0C
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:52:52 +0000 (UTC)
+Received: from mail-m1602365397.xmail.ntesmail.com
+ (mail-m1602365397.xmail.ntesmail.com [160.236.53.97])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4B8310E786
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:52:48 +0000 (UTC)
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 568433e29;
- Mon, 30 Nov 2026 19:52:48 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 568433e1d;
+ Mon, 30 Nov 2026 19:52:44 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
@@ -38,26 +38,26 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
  Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 05/20] drm/bridge: analogix_dp: Take a runtime PM reference
- in bridge detect
-Date: Mon, 30 Nov 2026 19:51:37 +0800
-Message-Id: <20261130115152.1797928-6-damon.ding@rock-chips.com>
+Subject: [PATCH v8 02/20] drm/bridge: analogix_dp: Drop the redundant
+ pm_runtime_mark_last_busy() calls
+Date: Mon, 30 Nov 2026 19:51:34 +0800
+Message-Id: <20261130115152.1797928-3-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cedb703a8kunm7cbe3259a51838
+X-HM-Tid: 0aa22c4cddc703a8kunm7cbe3259a5181e
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGB9JVk5LGBpMSh4ZSUseGlYVFA
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRpCVktKT0saGRhOS0NCTlYVFA
  kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
  pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=d+42Ra2/nNFMdHAri0HixptkHCIEZfGyjWLXQXk1QezSzmjgdTtUqNEkKwmPOV0GtvytPpNCgkFz1YxcG/chM4kSXup6e1C6qvIdix5hX3BKWC0B810PzGMA7AAOP5IZQeYPwE/5F48CYXIFHRimY81jUITevALXDn2xsRLCPl0=;
+ b=Ap2tjk1NJcqFHgJIMtiJ1fDE5B55hhMEYU1yCW3VmHH6GipvQTDH8j184yt6B8G7yztlI/vrD31L67x6UX+t30yQjY2VwZH1QjRR4vTx1GZaQxAnjm1USnhlTZu/V6Nt3eew5yblqOq+gswcdG5fPt9seTMYLxGosXwsdBZpGoE=;
  s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=;
+ bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -78,48 +78,43 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The analogix_dp_bridge_detect() calls analogix_dp_detect_hpd(), which
-reads the controller registers and may write them for the force HPD
-fallback. The connector is polled and can be queried by userspace at
-any time, so this runs while the device is runtime suspended when the
-display is disabled.
+Since commit b3db492e8335 ("PM: runtime: Mark last busy stamp in
+pm_runtime_put_autosuspend()"), pm_runtime_put_autosuspend() updates
+the last busy timestamp itself, so the explicit
+pm_runtime_mark_last_busy() calls right before it are no longer needed.
 
-Take a runtime PM reference around the HPD check, and report the
-connector status as unknown when the device cannot be resumed.
-
-Fixes: 2b77a2918c5d ("drm: bridge: analogix/dp: move hpd detect to connector detect function")
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
 Changes in v7:
-- Add this patch to take a runtime PM reference in
-  analogix_dp_bridge_detect(), as the register accesses behind it may
-  run while the device is runtime suspended.
+- Add this patch to drop the redundant pm_runtime_mark_last_busy()
+  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
+  since commit b3db492e8335.
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 46d4dd9d7cd7..b9f4e5757fc5 100644
+index 8bb4c48aa3b4..50da43d64034 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -908,9 +908,14 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	if (dp->force_connected_mode)
- 		return connector_status_connected;
+@@ -1369,7 +1369,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
  
-+	if (pm_runtime_resume_and_get(dp->dev) < 0)
-+		return connector_status_unknown;
-+
- 	if (!analogix_dp_detect_hpd(dp))
- 		status = connector_status_connected;
+ 	ret = analogix_dp_transfer(dp, msg);
+ out:
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
  
-+	pm_runtime_put_autosuspend(dp->dev);
-+
- 	return status;
- }
+ 	return ret;
+@@ -1389,7 +1388,6 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+ 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
+ 				 wait_us / 100, wait_us);
  
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
 -- 
 2.34.1
 
