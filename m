@@ -2,37 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FAD606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6CA606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=yWL6Q19v
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Dljx8XhF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C1DE10ED5D;
-	Mon, 30 Nov 2026 02:09:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FC3510ED5E;
+	Mon, 30 Nov 2026 02:09:52 +0000 (UTC)
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 836F610ED5E
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:09:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF2F210ED5D
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:09:38 +0000 (UTC)
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
- by www.nmnhosting.com (Postfix) with ESMTP id 9033244BB3;
- Mon, 30 Nov 2026 13:09:24 +1100 (AEDT)
+ by www.nmnhosting.com (Postfix) with ESMTP id 330A845867;
+ Mon, 30 Nov 2026 13:09:31 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a; 
- t=1796004564;
+ t=1796004571;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=tWoZRflpl9lCtpUtyGiviF9nYfuPgBZhpG+TqAT3dMo=;
- b=yWL6Q19vKcvoHsMvfA0+Ocaal1jvpoPUadvWK22Ph5EBtB9KBKozPvRXwhbY/sQnAU8t13
- ATOmijIY0W4DJcU8l/zN5AZwRslttzs8ROvCefp9rVPl6mJsl4ejwvwSsTKfNfiySjaMJL
- eCAlspSMEaGDoU2yFZcuBIDXz1Bc0r71M7xXKSDUSSV+LL+I9ua2Gr7w4bkUwSdEQHAUZ3
- n2qGUxVARpZF1d0hRhnifR+sqgsoHMWEQ7M0qJ1Fu84VYAtF7p3UkNCkRV0herdjRXfliM
- zo+JmdhdnlHA0wibEQDdV9Er4mff26c7KcKl8PjC6JkQcQFpgC5kSIzHZ0IgWw==
-X-GPT-Reason: legitimate; the email is a technical patch submission
- (RFC PATCH) consistent with the personal mailbox of alastair@d-silva.org,
- the sender From domain matches the recipient's organization (d-silva.org),
- and the content is a specific technical instruction regarding
- a "Cubie A7A" hardware configuration with no marketing, phishing,
- or scam indicators.
+ bh=0/mOQyXafZKjb2zImPTBytiZ/1Wl/V1Jud7ooGqE0rQ=;
+ b=Dljx8XhFPCx/R4dWhIpVec+F1ay4xp+Gws7v7/7yRKu7CXuqZ2TJF8PiekyzbgiV0VnRVc
+ wfkOEp05prLt8jTSmQ+6ANdGktk+/y5PojBE+NqR3Al3u+Hd/xo8kPdPFQ96Lvj0+H+/ka
+ 4rctyk6D3psdAtx6atJoI0fy4otAQ6obgAm+I71xdeDd0DikDfu7EiLlbPjJYrw9TQ0uq4
+ iE9ClAz+heQEhpctZdVD4qvFYrwe6xuNviA+Wignn7mlSeEghWyDfxhokP9kYtdTDdl3Mh
+ TI3IvP2dIY1k4iKyCCur25cF83VzajEaaXkTS4noGuaIZ2NWU2Piv86vw8DoTg==
+X-GPT-Reason: legitimate_personal_business; the email content is
+ a technical "RFC PATCH" for a Linux kernel/device tree (arm64:
+ dts), which is highly specific and matches the sender's identity;
+ the sender (alastair@d-silva.org) perfectly aligns with the recipient's
+ domain (alastair@d-silva.org); there are no marketing elements,
+ phishing links, or scare tactics present, and the subject line clearly
+ describes the technical contribution.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
  Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
@@ -50,9 +51,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
  Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 12/13] arm64: dts: allwinner: cubie-a7a: Enable HDMI output
-Date: Mon, 30 Nov 2026 13:07:57 +1100
-Message-ID: <20261130020758.3593663-13-alastair@d-silva.org>
+Subject: [RFC PATCH 13/13] arm64: dts: allwinner: cubie-a7z: Enable HDMI output
+Date: Mon, 30 Nov 2026 13:07:58 +1100
+Message-ID: <20261130020758.3593663-14-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
 References: <20261130020758.3593663-1-alastair@d-silva.org>
@@ -78,25 +79,25 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the DW-HDMI controller on the Radxa Cubie A7A. Add the HDMI Type-A
-connector node and connect reg_cldo2 as the HDMI 1.8V supply.
+Enable the DW-HDMI controller on the Radxa Cubie A7Z. Add the Micro-HDMI
+Type-D connector node and connect reg_cldo2 as the HDMI 1.8V supply.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 26 +++++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 26 +++++++++++++++++++
  1 file changed, 26 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 9017cadf6c6a..eff71aa824be 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -22,6 +22,17 @@ chosen {
- 		stdout-path = "serial0:115200n8";
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..1ba0542ba347 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -25,6 +25,17 @@ osc32k: clock-osc32k {
+ 		clock-frequency = <32768>;
  	};
  
 +	hdmi-connector {
 +		compatible = "hdmi-connector";
-+		type = "a";
++		type = "d";
 +
 +		port {
 +			hdmi_con_in: endpoint {
@@ -108,7 +109,7 @@ index 9017cadf6c6a..eff71aa824be 100644
  	leds {
  		compatible = "gpio-leds";
  
-@@ -103,6 +114,21 @@ &cpu7 {
+@@ -102,6 +113,21 @@ &cpu7 {
  	cpu-supply = <&reg_dcdc3>;
  };
  
@@ -127,9 +128,9 @@ index 9017cadf6c6a..eff71aa824be 100644
 +	};
 +};
 +
- &i2c0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&i2c0_pg_pins>;
+ &hosc {
+ 	clock-frequency = <26000000>;
+ };
 -- 
 2.53.0
 
