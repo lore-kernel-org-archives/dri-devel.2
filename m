@@ -2,83 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589FF606A32D
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BC2606A33B
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wsS1nZ7g
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cWdmII+s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9430489CCE;
-	Mon, 30 Nov 2026 17:07:05 +0000 (UTC)
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2F5F89CCE
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 17:06:59 +0000 (UTC)
-Received: by mail-oo2-f0.google.com with SMTP id
- 006d021491bc7-71af372c22cso2621849eaf.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:06:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796058419; x=1796663219; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:subject:references:cc:to:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9XVs00YtsDL/xvvtyx1d6WholkyrmET09ZkT5eewHQQ=;
- b=wsS1nZ7gTSEermITa9+Jp38Kyn89nBIu+iYNs4qsa/+VQegT48LABKwbkm6RwCf+bu
- 2qw775MZgMP0JnTvJWtGvkFZ14/1y0hDSq5iKGB+VgIOmtXSdgz/Ja7dz9mkVuU3isTJ
- z6SB2/N1zVm25pw/B6jgf37KRfQqWmjyrGppdwo5Kug4LTIuKryrfp09x9Hel0VTWN/7
- cPMxCtcG+EPDE6hWpeEdNNR08W9OXIjIsTMnFpXqqffPDpd/lsPSwceM+UEFLppeVYC0
- nB3+AwtLspPhEG19FRI2Ybeaq/vgocDHD0XBEI8KeOHQUKA9SJE8O6FUeh/0hZAR47Y2
- EdLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796058419; x=1796663219;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:subject:references:cc:to:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9XVs00YtsDL/xvvtyx1d6WholkyrmET09ZkT5eewHQQ=;
- b=VJlROztFUEnPE1RUty4sovprR5Un2YGRIL1zFl8txqqJ5eY+IwoZMH1UfWKaND+S1p
- g1QkL3A6HyIdwNPFEF2RlbD0Ds2WSbPuv3zxkZXDzP5RRaeqFnoD2Kq5xOdQ91wmmWf9
- US30uhjtL53bX5Ee5rWOIGLRDUqGou+iW65POxYeHSPcND2DhrNe8plG+7Jt9rP9yHyr
- BpHXa37yAX8uNu31J3IlZbJGzvCF9renjSvtxzX28OgVkWZpiQruehU21yhq01UtbXr6
- V8+YcDcZfmEAr9Gsgk4fgJ4dtvN+aElQ9Jdo124/ud4eQ85zGLKp+Q7h+nbA42hIynkV
- KvWg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFHnYq2xpNZDGv+LIJ9O3vG+2nPkXoHHScI5B/3P3AnYukQITu7IIV+WzNS+i9vh53vvFQJUGSDyUE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+rGXKv75CXvBx5sTcuMmrqKP9/dcu9eyr6s2T+KhPx41B6u9Dn
- ACm5j5PK8c13lSNGa4P7nCKCFqny2GMq1n1EWEKt6l1jZ9rFLh0p5iZF
-X-Gm-Gg: AZFdTZd+jUDXNde8E0NE6J5vxs5xI9SxKHCr7FBmXV3C8/IXtxsdwA+R2nGAij+7vfs
- 2sh98pJGQRZAW4bYBXm6h2X9Iox/aoIO3FV6zRYDP8j/K1aRvZbePmlRc0QKeVCP90WodjZGB51
- vaszVSY69kb9/KHrKFl4L7IfjLBuYC0CPa6FYxEYey0sxT5Bfznds6WkN4nxlYzuTNhEnpxEWSj
- 7NduB+LG6u8elvWxGf2bgse4VDjXEvIZnP3L9M7xzhx5E9umvlb5ECK9FnSbsuh1ItfD+U9CBXi
- twOKorrjVrB3t0QrD28d3QFubqNUMrjNCWSJaOYdTzjBhC6xhAipGwekdxrgxmajR/BW1L5S95x
- l7vwFLHT7GE3puGiPCCWUHkfl8gfbKYeLN+kh0ljaS2xPgEQ1Xq8mnFuDIPOZfqxMW5vZmVD3Ft
- CWdb7MTtExcweZONU3XlYbGh9J+uHZNxbeBIGsP8rmLpwcBn0U74rmHBFU7KsCSf9YUrUQzul0I
- 48uOJYTqwGoJYU4hRrlnFRzuYxgjRWFrfJ4fqgZneECCd2AVfP84GZDQV+Ywt2XDhBw/81E5yc0
- xP7vu69NaM3kmzxpVRs9kn3DyNf3xdnxnnUVGCejbGfkUuGEve4GDF3sVNSF6m3yJwIgbfP4ctR
- lZXRbpGj/t+rUZr06wUo=
-X-Received: by 2002:a05:6820:3407:10b0:71a:f1f3:559c with SMTP id
- 006d021491bc7-71b395bbc8dmr18091484eaf.82.1796058418649; 
- Mon, 30 Nov 2026 09:06:58 -0800 (PST)
-Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net.
- [64.207.253.118]) by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71b380c6815sm22789430eaf.12.2026.11.30.09.06.56
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 09:06:57 -0800 (PST)
-Message-ID: <961d2251-8fcb-4421-ba5a-214338d19bf8@gmail.com>
-Date: Mon, 30 Nov 2026 11:06:56 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29A7510E057;
+	Mon, 30 Nov 2026 17:17:38 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9316310E057
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 17:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796059050;
+ bh=iFVIfutW7wI5Bqtd0zm+Az/7j8J9bpRRiLe+kl9RXvk=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=cWdmII+savXYCqZA4LJNKIVv9cdmbLiBAmZVc6mH0L9ezxzCKCBqMdx6BIyS/j0rY
+ nmkhGriVJj6UKfxrTR+xEJJzTjQiQpn1Si38PsIn+Hm7VKrUJAbW431NAMMp/exPBV
+ BIsDOPcsmfJ54HpswulgT3aVGpF1S3qH4omGwN4s1wygd6ZB2a1LKs06M+6/3TenPz
+ bnu/NLoSFkfVPg3WaidlGvVc0/Ne7hfmMsjNBAWJdW7NL8UD8Maq93rnZzgijVq3gw
+ F490+jsGy+Vd1DSy7RNMHHpjMZoera2eVezd7toBE34flmQ4Z7EN3bvrO3ht+W+lfV
+ xTK7wIsHLVW/g==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 4754417E04DD;
+ Mon, 30 Nov 2026 18:17:29 +0100 (CET)
+Date: Mon, 30 Nov 2026 18:17:20 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Ketil Johnsen <ketil.johnsen@arm.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, Florent Tomasin <florent.tomasin@arm.com>,
+ Paul Toadere <paul.toadere@arm.com>, Samuel Percival
+ <samuel.percival@arm.com>
+Subject: Re: [PATCH v5 05/13] drm/panthor: Add support for entering and
+ exiting protected mode
+Message-ID: <20261130181720.62e9b252@fedora1.home>
+In-Reply-To: <20261116112601.3483649-6-ketil.johnsen@arm.com>
+References: <20261116112601.3483649-1-ketil.johnsen@arm.com>
+ <20261116112601.3483649-6-ketil.johnsen@arm.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: lewis@retsim.com
-Cc: alessio.belle@imgtec.com, dri-devel@lists.freedesktop.org,
- imagination@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- luigi.santivetti@imgtec.com, ryanbrue.dev@gmail.com
-References: <010101a211d069dd-d7d74cfe-9be6-48c0-a9ac-df04d73fa3ed-000000@us-west-2.amazonses.com>
-Subject: Re: [PATCH 0/2] drm/imagination: fix teardown use-after-free after
- removal
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <010101a211d069dd-d7d74cfe-9be6-48c0-a9ac-df04d73fa3ed-000000@us-west-2.amazonses.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,53 +68,205 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lewis,
+Hi Ketil,
 
-On Wed, 25 Nov 2026 08:26:44 +0000, Lewis Lakerink wrote:
- > Overlap with pending work:
- > Ryan Brue's unmerged system-suspend series ("[PATCH v3 0/4]
- > drm/imagination: fix system suspend, and the callback design underneath
- > it") also moves pvr_watchdog_fini() and drm_dev_unplug() (guarded by
- > !pvr_dev->lost) earlier in pvr_remove() (patches 2/4 and 3/4).
+Just a few drive-by comments to start with. I'll try to do a more
+extensive review of this patch tomorrow.
 
-Thanks for this! I hit the postclose case on the same SoC (MT8173, 
-GX6250) a couple of days ago. After the device was lost and then unbound 
-and rebound while KWin still had the file open, closing it oopsed in 
-pvr_vm_unmap_obj(), via postclose -> pvr_destroy_vm_contexts_for_file() 
--> pvr_vm_context_put() -> pvr_fw_object_destroy() -> 
-pvr_meta_vm_unmap(). That kernel already had my v4 applied, which 
-unplugs first in pvr_remove(), so unplugging earlier is not enough on 
-its own - the drm_dev_enter() guard in postclose is the part that covers it.
+On Mon, 16 Nov 2026 12:25:53 +0100
+Ketil Johnsen <ketil.johnsen@arm.com> wrote:
 
-I've now run your two patches on that board (v7.4-rc4 plus the board 
-patches, lockdep on, and a local debug hook that marks the device lost 
-from the watchdog). With glmark2 and KWin holding the device open, I 
-unbound and rebound the GPU, then closed both:
+> +
+> +static bool protm_block_timeout(struct panthor_vm *vm)
+> +{
+> +	/* Blocking of protected mode needs some explanation.
+> +	 *
+> +	 * GPU behavior we try to handle:
+> +	 * - Issuing MMU/AS commands during protm will have no effect.
+> +	 * - Exit of protm will resume normal work execution automatically.
+> +	 *
+> +	 * We do not want to block VM operations just because we are in protm.
+> +	 * Process N being blocked from mapping memory just because process P
+> +	 * is running in protm is seemingly unfair, so we want to avoid that.
+> +	 *
+> +	 * We also do not want to unschedule normal groups each time we enter
+> +	 * protm. This would just add latency before these groups can resume
+> +	 * execution after protm exit. We want GPU to resume this automatically.
+> +	 *
+> +	 * Combining our desires with the GPU protm limitations is challenging,
+> +	 * but this is how we are doing it:
+> +	 *
+> +	 * - Before every affected MMU/AS operations, we block the scheduler/GPU
+> +	 *   from entering protm.
+> +	 * - If the GPU is not in protm, then we proceed as normal.
+> +	 * - If the GPU is in protm (or about to enter, or have just exited),
+> +	 *   then we proceed with additional logic. This is what we try to
+> +	 *   handle right here in this function.
+> +	 *   - Processes which execute work in protm will preempt protm (itself).
+> +	 *     Preemption is not ideal, but it mainly affects itself.
+> +	 *   - Processes which do not execute work in protm, but have an active
+> +	 *     AS, will insert an empty page table (TRANSTAB) before continuing.
+> +	 *     - Continuing will potentially issue AS commands which will be
+> +	 *       ignored, but that is fine in this case.
+> +	 *     - We use the page fault handler to restore the correct page
+> +	 *       table. We should only see this once GPU have exited protm and
+> +	 *       resumed execution of normal work.
+> +	 *   - Processes with no active AS will need no further consideration,
+> +	 *     since VM ops to these will never touch the GPU HW anyway.
 
-- without your series, the close oopses in pvr_vm_unmap_obj() as above.
-   with a device loss first, it crashes earlier, when pvr_remove() calls
-   drm_dev_unplug() a second time;
-- with your series, neither crashes, in both cases, and the GPU works
-   after the rebind.
+I wonder if this could be documented in a more central place, so we can
+refer to this explanation in other places (like in the fault handler
+where we test against the empty page table, with no further explanation
+on why this is done).
 
-pvr_remove() still warns about objects that are alive at teardown 
-(pvr_drv.c:1529, pvr_fw.c:1023, drm_mm_takedown(), pvr_context.c:549), 
-as before. I don't think your series claims to change that.
+> +	 */
+> +
+> +	enum protm_block_result res;
+> +
+> +	res = panthor_sched_protm_block_timeout(vm->ptdev, vm);
+> +	if (res == PROTM_BLOCK_ERROR)
+> +		return false;
+> +
+> +	if (res == PROTM_BLOCK_DORMANT)
+> +		panthor_mmu_set_empty_pt(vm);
+> +
+> +	return true;
+> +}
+> +
 
-Tested-by: Ryan Brue <ryanbrue.dev@gmail.com>
+[...]
 
-On the overlap: v4 is not posted yet. It and your series conflict in 
-pvr_remove() whichever goes first, as you expected. I'm happy to rebase 
-v4 onto yours if the maintainers would rather take yours first.
+> @@ -1847,6 +1927,79 @@ static void panthor_vm_unlock_region(struct panthor_vm *vm)
+>  	mutex_unlock(&ptdev->mmu->as.slots_lock);
+>  }
+>  
+> +static bool handle_as_fault_locked(struct panthor_device *ptdev, u32 as)
+> +{
+> +	struct panthor_mmu *mmu = ptdev->mmu;
+> +	struct panthor_vm *vm = mmu->as.slots[as].vm;
+> +	struct io_pgtable_cfg *cfg;
+> +	u64 actual_transtab;
+> +	u32 empty_transtab_low;
+> +	u32 cur_transtab_low;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&ptdev->mmu->as.slots_lock);
+> +
+> +	if (!vm)
+> +		return false;
+> +
+> +	cfg = &io_pgtable_ops_to_pgtable(vm->pgtbl_ops)->cfg;
+> +	actual_transtab = cfg->arm_lpae_s1_cfg.ttbr;
+> +	empty_transtab_low = (u32)(actual_transtab + vm->empty_transtab_offset);
+> +	cur_transtab_low = gpu_read(mmu->iomem, AS_TRANSTAB(as));
+> +
+> +	if (cur_transtab_low != empty_transtab_low)
+> +		return false;
 
-Best regards,
-Ryan Brue
+We probably need a comment pointing the reader to the detailed
+explanation of how it works (which you wrote already, it just needs to
+refer to it).
 
+> +
+> +	gpu_write(mmu->iomem, AS_TRANSTAB(as), (u32)actual_transtab);
+> +	ret = as_send_cmd_and_wait(ptdev, as, AS_COMMAND_UPDATE);
+
+Is there something preventing a LOCK/UNLOCK AS sequence from crossing a
+PROTM mode transition? If not, I think we should re-apply any pending
+lock here before updating the AS.
+
+> +
+> +	return ret ? false : true;
+> +}
+> +
+
+[...]
+
+> +enum protm_block_result
+> +panthor_sched_protm_block_timeout(struct panthor_device *ptdev,
+> +				  struct panthor_vm *vm)
+> +{
+> +	struct panthor_scheduler *sched = ptdev->scheduler;
+> +	int ret;
+> +
+> +	if (!sched)
+> +		return PROTM_BLOCK_NORMAL;
+> +
+> +	down_read(&sched->protm.lock);
+> +
+> +	if (!sched->protm.active_group)
+> +		return PROTM_BLOCK_NORMAL; /* All good, we are in normal mode */
+> +
+> +	/* We will only exit protected mode for the passed vm and the MCU VM.
+> +	 * Other VMs have no active CSG work, so MMU updates can proceed,
+> +	 * although with special caution (delayed updates)!
+> +	 */
+> +	if (sched->protm.active_group->vm != vm && !panthor_vm_for_mcu(vm))
+> +		return PROTM_BLOCK_DORMANT; /* Specified VM can proceed, with caution. */
+
+You can drop the comment next to `return PROTM_BLOCK_DORMANT;` since
+it's all explained detailed in the comment before the if (). In
+general, I'm not a huge fan of this "mix code and comment on the same
+line" pattern.
+
+> +
+> +	/* Give GPU a chance to finish ongoing protm work by itself */
+> +	ret = panthor_fw_protm_exit_wait(ptdev, 5);
+> +	if (!ret)
+> +		return PROTM_BLOCK_NORMAL; /* All good, we are back to normal mode */
+> +
+> +	/* We do not want this function to fail, because that can lead to
+> +	 * innocent processes failing. That is why we wait up to 2x the job
+> +	 * timeout for GPU to exit protm here. This shall cover the worst case
+> +	 * where protm work hangs and we must rely on job timeout to recover.
+> +	 */
+> +	ret = panthor_fw_protm_exit(ptdev, JOB_TIMEOUT_MS << 1);
+> +	if (ret)
+> +		up_read(&sched->protm.lock);
+
+We've been discussing a synchronization mechanism relying on dma_fences,
+which will hopefully address some of the concerns I have with this
+rwsem-based approach:
+
+- the fact the timeout exists in two places instead of just one (I'd
+  expect us to re-use the timer we have in panthor_sched.c to force
+  re-evaluation more often than we would normally do when groups operate
+  in normal mode)
+- the fact the timeout itself is quite huge (10s) to cover for the case
+  where the PROTM section takes too long to execute (there should really
+  be a smaller tick period in that case, so we can exit early)
+- the fact a timeout/fault scheduling a RESET might cause some
+  stalls because the PROTM lock might be held in read mode for a huge
+  amount of time (timeout of 10s, again), before the RESET logic can
+  acquire it to re-initialize the PROTM state (currently not an issue
+  because we don't acquire the PROTM lock in the reset path, but still 
+- the fact we might block a VM bind queue in its run_job() function,
+  waiting for a PROTM exit, when ::run_job() is expected to not block
+  for too long
+
+and probably other things I don't remember of. With a fence-based
+serialization approach, not only we can integrate gracefully with the
+drm_sched dependency model for our VM_BIND queue (::prepare_job() can
+return the PROTM fence to wait on before the job is considered for
+execution), but it also solves the potential deadlock in the
+recovery path by allowing us to signal the PROTM fence with an error
+right after we've issued a RESET, which will naturally unblock things
+and properly model the fact a RESET (slow RESET) is effectively a PROTM
+exit.
+
+
+> +
+> +	return ret ? PROTM_BLOCK_ERROR : PROTM_BLOCK_NORMAL;
+> +}
+
+
+Regards,
+
+Boris
