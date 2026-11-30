@@ -2,90 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBB9606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905C5606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T11iNmMA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOWBmFtX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D8ED10F19E;
-	Mon, 30 Nov 2026 15:15:37 +0000 (UTC)
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com
- [209.85.160.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D62D10EE77
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 10:25:03 +0000 (UTC)
-Received: by mail-qt1-f182.google.com with SMTP id
- d75a77b69052e-53644ab1f7bso91133951cf.3
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:25:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796034302; cv=none;
- d=google.com; s=arc-20260327;
- b=M1RL6KCYvNdaKceC1frNTVTMAB4kXO1xwBSxRDM/TpDhNa45Vzw0vUX1h0YnsxPLf6
- yCU2Q/TXXX8LoGvsyHYoJ2eEM+J7EYv42B/CnIWnJ+u00/BB6g1E5UCHKVR5yCSM7scO
- N+TpMyLFfiwrjCs7ftDczE5vmRwhbCdksgOFs/o522lBMKlFIHQZtgNFd13CLiDFEbiw
- g80hCd+Nbe8VQPunZ2gLSyXo+MlJZfzOB0BhMrXM4vtiZdPvijsjZHpN1gSKIwSni16L
- p9gh9t0rgpGMrpTV0jGwf7EW9LyexmzPqdZj9dYnP0ljKr2172l3BvUQHjV6fSK+fikD
- r6tA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
- fh=zGm3iP3ncoDSZYAQjPBWm8+Lzo1o4SakxatJO8ZAXW0=;
- b=gcM+8WqWOeNiFfTxxRzamURAEdv9mUwS4yLVu7psNraKXWZR+9F6307nzOSsTxY1VB
- lsn5iObYVr/MDADqku2orMDJr6+MS+xMmimM0NBpYg1dMfD0JyYIxhrRj3QxdjJ1BAh8
- ekBJlsGY4yCxWVwZGFv/Naj08jlJZqei8ISHHssrXHq5YpOs3urFCYNd0uu+kHvju6cl
- gyo7zFH3PiOXe23SoQDecWfDxjKSWcrg2OpzUErzfwLUqFy1j3aATJe6H6WgHuVRDkB1
- phGIKWbaFV832Oc3J6s/Zou5LXu7aRBVPW28KWAKHEoMbb9jSj7rV0XBpE+3V9o78zJ0
- bjfw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 124F910F1A0;
+	Mon, 30 Nov 2026 15:15:43 +0000 (UTC)
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
+ [209.85.210.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CDFEF10E081
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:44:57 +0000 (UTC)
+Received: by mail-pf1-f171.google.com with SMTP id
+ d2e1a72fcca58-89d6bd67045so4604430b3a.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 23:44:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796034302; x=1796639102; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
- b=T11iNmMAjSiMrUyvFkaokXCHVaOOGkRWrrrVgFTrxy2v3JrLdxta6jSojH+QNHVYQt
- AbhQLhkYMGN5QEZj8cQn+oALbuh0WkV8CkmCR4xs6YReSonLOmOCJwqOuAGQCpzQOmFR
- 0xIXTWnNrvKH3qBFhAFNzZo3FuKVj1i/oTfncnq6nS9ggbzwWj+tWHi1nii3+6AtjIep
- ZhR8oInaEPlj3//lDQoA2yjNWnoGFIhiJDuTh+oLqIL1w0Cpo3u5344kbud6koD5THzu
- VXiay11Z9aqenve2LCebBB6QR2QisG81LgNTFUnHmFk+tGhOLxUpZE5mihJmiEA+phHB
- qTkQ==
+ d=gmail.com; s=20260707; t=1796024697; x=1796629497; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vTUB8bB4bj5dHyt36o0lVgT4iLV5VcVtfMg5bllJFcs=;
+ b=tOWBmFtXbQWqPIN2qWOiHeNBwkih7p7ayqYVIpS53X11D0rHPWh/WLViZTBLleKD2V
+ LO4J/uZfU2tKPbpR/8eNDOKrARpTpu4NlgkMOwjyMTpDmYru4SIpvuZqNMUT3UwXOkMS
+ N+WWuxzSwW1ocl44PUfAIThIG5C2s+B6QROjs5AVB4IFjseIzrYH7J8kujBmROoPh6Tb
+ 026IYzdwNIzjbU6wtz51vS3z3xCT/L+kh1P1JHz8PgeaCprw+YraEMqbzdxOFxNjOJs+
+ 3p8eI6L74xPNsbCIazxT8B0gYuDlRz8xagNJCUWdoLR559UQmW22pgPxYWD4D66FTukB
+ hlCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796034302; x=1796639102;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=WqyY7qNK/7ukLuSv+WH8rCzMTPMlC9zQNDEBkJEQfBI=;
- b=yGM8Nekqk4SX5jSZ9t2VyymxZSWMyFg+umUXvD9WLFqyK+52B02nwBDrklnNEUYxEY
- ijOzhjYp5mRlm1F3zgKgQQiorGpqjbMped8a5tQKlBba97QA/hO41Oi1RVIb6Cn6VFk0
- FF+RQ+SNTOZpuqUrRaBXTAkdO8SOc8QFBCuJpVbWHyOtwTtaW9lEGNtUGpGTeGwX+hkX
- hxCdv5WwQsIAEdB/LW22UWxa8LbZt0Q4/vb4GjCSklpWDW9ySlhjX2bcxU1+LA1DA2SB
- MWEL8GWxDL8/jQiduHWCrg0EG8GQdiZw60C1fwFRSwvyOqJWOzXt8sP2h0IVqlAp89BV
- 5W7Q==
-X-Gm-Message-State: APuU4Z/OIqEfYwTfIXvzL4ERIN2HRWXq1joKqfKrXMcw3PQaw5b4ufGL
- t5SjArMjIPvVI84T9KtFC4LIiVILNM/DvQCR2EsFRuwTCFuSzTX2HNh44ONnhlIx80Z2XBe5WiX
- 1S6Ypa94oV6bjktOIAvTEaJCPwVd8B8k=
-X-Gm-Gg: AZFdTZeTcLBmX6yE2BZ2PkZ5a8wuqpPRfN0xpCuZKDyqMb2wH/u0WzCTRVpteatJ/9n
- wEvBlXGjZYkRfnI/0Grn+kcKdKqPltTLK4KP1EGtY0x3oVMmvrx+ih4kaM/ognB8lCcFHH1S4Y6
- qDaPX/aNYFiN9HCCtZjJs9vS7EGGcpLx3qZe4+OmfB0ykaVXN+8FaW950lvZEWmkKFlGolu8krO
- QdRDOEdg/nWxsA6BvyfofR1/d+f9sXa5rbAYKDcZrSKf4nRpGhnv23SZsoEPnRK64muOm/uU4gD
- r9thBuAN756kEf37vPA9sjZyEqi/BX/rRoIpB3eRIAAsMICZC0sVHXPymsy+BE651emZSqkE/Wo
- ccI9UcnqxAA86eRIkx/jd3YASt2LcvQ5WJ66vtK1Wk8hKa0+tZ9R+/t9OOKvJXs/IgQ5zpSEs7W
- jeELsF8fKhUF4ti5u2s14=
-X-Received: by 2002:ac8:5d0e:0:b0:533:972d:ff91 with SMTP id
- d75a77b69052e-55d76a17705mr611549751cf.26.1796034302036; Mon, 30 Nov 2026
- 02:25:02 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796024697; x=1796629497;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=vTUB8bB4bj5dHyt36o0lVgT4iLV5VcVtfMg5bllJFcs=;
+ b=dTCkyl81A4IMdZVjtj+qx7ZvEBmuIEWR0haGP6Yk45Dkugskb5ZHb7W3vKOyYFkI10
+ JTIqXVlT47JzYaLhrpflh8wdzXc2ejSxr8YyqL/kOZu8c5WtQxnBs+hjUa3PNsvr1zOy
+ XFYJwygEtlSPHTVaJsog/4NrYtWJwsIHrXTaaCm/YmicF+Z8F92W5o8BOAtj3VlSLh2R
+ yVRYvgt91AIu6l2vE8Hzl91wdoZWF3Hz1vltBcW4COyen9VUc+v8jswjDgxZU/RoPW8q
+ ZRhkH0++o+OHjfvB0wHlkoowNZ5+9BRfbeGx8pTGC3uq0NpIAjmbGa7jBOXGMcGtK6L3
+ 6TMQ==
+X-Gm-Message-State: APuU4Z+uqgIdUPOLPu7N+isGZbEiSOtXpB04eCqvF1IY4OMTkMFl1q9R
+ gM1V8LS+2VaHF7XegLQr/auelC+Xoh4mQjG6lFa0DvunxfGpeNJhnZ87QfhRhA==
+X-Gm-Gg: AZFdTZeAYDBWmP7aKMxJWRPuLdXtxgB/zAivO7CoS8iHFckRK2akxp2wDGSgL/d4FqX
+ 5fGhGl9RvaGeO3m8ArdV8n7rsg8tU04RpKitoFTO42/FeFk61M4bbHMklfwfFW4uHRaJnzFMLxI
+ VW7DKJ9aptRsbkGULBqoLZsYz1s9AuQu2Gp0WKpX9xR28wBPlk+iGw7bN5DSHvnoBcjGIhfcwUs
+ 9W14dyvV3Qw8WKTIRtaiRCctNh3Od5YIWRPMMN+RgejWyrxEpvvy+iJ9L6y5tDBIK71ARMT9QNG
+ UoARgufwyrg6zRpHX+C6ohJ8W3En0RazdpOLjH0MXbP0KaEGFy5RGY8f60W0d+esoRqpBGtycrC
+ 3TY6pyD++bataDDrIjG9B2XBEqqUofO1abPjUK/1PIqJUWbVa9SRWVr07o095i3TL5tF32N2EFP
+ Kq6ozFCw/gvP/Oq2wcYdPKSiLLyVDnN+colSX9mTojyrrHpt/h8hmptpxuaw/+pZwqznVQvQEQD
+ xyUfQ9pOriTrlPGLW4J6PSjhX5GDhvHNheQT+djV93uvLfbpmnATKBi1PbfScaPoeRQcUNenSap
+ HWMTkvg1n4y3YZYJl9fVArPeNEXYFkqWB2DsxAK4+nZ7K91OjqTT6iZHp+n1sMuBtHp431dK3ix
+ p/C8=
+X-Received: by 2002:a05:6a00:244d:b0:8b7:a925:6f with SMTP id
+ d2e1a72fcca58-8c7dd30729amr23127631b3a.15.1796024697243; 
+ Sun, 29 Nov 2026 23:44:57 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8c87343f83dsm17267692b3a.39.2026.11.29.23.44.53
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sun, 29 Nov 2026 23:44:56 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Jagan Teki <jagan@amarulasolutions.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH 4/4] drm/bridge: chipone: manage I2C DSI device lifetime
+Date: Mon, 30 Nov 2026 15:44:32 +0800
+Message-ID: <20261130074432.98185-5-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261130074432.98185-1-zhiqizhangg@gmail.com>
+References: <20261130074432.98185-1-zhiqizhangg@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAGEQorPo=UkuF-o5+c7exvXzaj4uudM_f7ek_6GnSumMyYngdA@mail.gmail.com>
- <1f0150e7-4f59-4b51-9641-774b403e8859@gmail.com>
-In-Reply-To: <1f0150e7-4f59-4b51-9641-774b403e8859@gmail.com>
-From: Zhi Long <longzhi@gmail.com>
-Date: Mon, 30 Nov 2026 18:24:51 +0800
-X-Gm-Features: Aa3M54qt5oylasLaZ-DrOEyLGXXL6L8uN0x_W9AnGVNQLkMqD-mFq_tAxeB9xgc
-Message-ID: <CAGEQorOGhEMBjjaBWnwbAHHxuYp2KHr02zD1MixHCWGnxcXMXw@mail.gmail.com>
-Subject: Re: drm/spacemit: K1 DPU and the K3 display series
-To: Cody Kang <codykang.hk@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, spacemit@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 15:13:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,24 +93,72 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cody,
+The I2C probe path creates a synthetic MIPI DSI device so the bridge can
+attach to the upstream DSI host. That device is registered with
+mipi_dsi_device_register_full(), but after a successful attach the I2C
+driver has no remove callback or devres action that unregisters it.
+devm_mipi_dsi_attach() only detaches the device; it does not unregister
+the child device that was created by the driver.
 
-Thank you for the answers.
+Use devm_mipi_dsi_device_register_full() so the DSI device is
+unregistered when the I2C device is unwound. The managed DSI attach is
+registered after the managed DSI device, so devres releases them in the
+right order: detach first, then unregister.
 
-A short update: since my first mail, the panel works on the board with
-my local K1 driver. Touch input does not work yet.
+Fixes: 8dde6f7452a1 ("drm: bridge: icn6211: Add I2C configuration support")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+AI assistance disclosure: I found the bug. Codex modified the code.
+I reviewed the change.
 
-Because other people already work on the K1 display with SpacemiT, I
-will not send my driver upstream. I will keep it as a local patch until
-their series is on the list. If they want test results from a device
-with a small MIPI DSI panel (320x480), I can give them.
+Build-tested with ARCH=arm64 allmodconfig object builds.
+I did not test on hardware.
 
-Thank you,
-Long Zhi
+ drivers/gpu/drm/bridge/chipone-icn6211.c | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/chipone-icn6211.c b/drivers/gpu/drm/bridge/chipone-icn6211.c
+index 14eaae0745..0b3fa2c370 100644
+--- a/drivers/gpu/drm/bridge/chipone-icn6211.c
++++ b/drivers/gpu/drm/bridge/chipone-icn6211.c
+@@ -545,7 +545,6 @@ static int chipone_dsi_host_attach(struct chipone *icn)
+ 	struct device_node *endpoint;
+ 	struct mipi_dsi_device *dsi;
+ 	struct mipi_dsi_host *host;
+-	int ret = 0;
+ 
+ 	const struct mipi_dsi_device_info info = {
+ 		.type = "chipone",
+@@ -565,7 +564,7 @@ static int chipone_dsi_host_attach(struct chipone *icn)
+ 	if (!host)
+ 		return dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n");
+ 
+-	dsi = mipi_dsi_device_register_full(host, &info);
++	dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
+ 	if (IS_ERR(dsi)) {
+ 		return dev_err_probe(dev, PTR_ERR(dsi),
+ 				     "failed to create dsi device\n");
+@@ -573,11 +572,7 @@ static int chipone_dsi_host_attach(struct chipone *icn)
+ 
+ 	icn->dsi = dsi;
+ 
+-	ret = chipone_dsi_attach(icn);
+-	if (ret < 0)
+-		mipi_dsi_device_unregister(dsi);
+-
+-	return ret;
++	return chipone_dsi_attach(icn);
+ }
+ 
+ static int chipone_attach(struct drm_bridge *bridge,
+-- 
+2.54.0 (Apple Git-157)
+
