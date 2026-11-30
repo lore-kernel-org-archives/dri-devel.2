@@ -2,65 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FBB606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32B9606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=jsTNuxt0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gIHWKlHS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QOdr5R34
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E9F8410E209;
-	Mon, 30 Nov 2026 10:53:13 +0000 (UTC)
-Received: from smtpout6.mo537.mail-out.ovh.net
- (smtpout6.mo537.mail-out.ovh.net [51.210.91.25])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 819C510E209
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 10:53:08 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net [79.137.60.226])
- by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLTY3t6qz486t;
- Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net
- (director6.derp.mail-out.ovh.net. [127.0.0.1])
- by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.43.77])
- by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLTY25y8z460d;
- Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.3])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E8F77B8219F; 
- Mon, 30 Nov 2026 10:53:03 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-101G004e166c495-85cd-48ad-82eb-ad791070cfa7,
- 18A2D3C091FD752DDFF5C486FB1FF7B914670B35) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: Arun Pravin <arunpravin.paneerselvam@amd.com>,
- =?UTF-8?B?5a6L5rKb5rO9?= <peisong0528@gmail.com>
-Cc: Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/ttm/tests: Test eviction with the only candidate
- reserved
-Date: Mon, 30 Nov 2026 11:53:02 +0100
-Message-ID: <aZlI7JdZQUCyX3YBBh1xyg@pixelcluster.dev>
-In-Reply-To: <CALbj1i4SvbFbkW9tEnpxg7cVMaq=hJnpDAobiyjdfYhYdLgz7w@mail.gmail.com>
-References: <CALbj1i4SvbFbkW9tEnpxg7cVMaq=hJnpDAobiyjdfYhYdLgz7w@mail.gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 18F0E10EEC5;
+	Mon, 30 Nov 2026 11:13:31 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2416E10EEE9
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:19 +0000 (UTC)
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUAbhoG1509542
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=; b=gIHWKlHSFc4DjnPA
+ /Ya+yvD3E6++B/yrSWZuB273YlTiMGvkq/0RCp8jwEAfLrWQvnjFFOoIRjkUEqkl
+ k51Djk6oQWKZBeE4xdcwrK2VPBZsxWycuauUj7AfInDKSqU4ScaP5Cwlqmv1u1+7
+ cDcNdcN/dWW8cp8aCgz6XSq8oelYoSr/+7rwFyornjAKYsm1+WiQVKw8Zx19+yzy
+ f9fZWtfnbLuyl3z7CqsfdV4TZkjyr47JLcyrpeZcAP8TEmjvTwl2aht+r/M7d0Gn
+ yLjN7eHdlVoRW/zHGCL1B8Y1mF6Rmzf3/yAyjnoCfRyPtxuTB2CC2K5T/lLQSK4r
+ Nud5DQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972dr8mb-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:18 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-530cd3dff25so25065091cf.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:13:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796037197; x=1796641997;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=;
+ b=QOdr5R34sh3v9jpmk/EgzzyuPzpD8niNz40xm/4cpMW2K5MHXCQ8Ly3mtFpWpNanKb
+ pmeb443oORnWaKHk0iTaqrnmxlTE8z23C1vNbcL6kvSidfJXlkFKjLE9Ou2ii3+tdc0M
+ zkTrSoSOfhmp+ZBA96ZL7K3AT7gFmJ20zFNdoLtRYOHGgCSqCTnDAKIelqR63Bzzv1rj
+ 9I0XIxGQilSqrsFdk+3fBcwoYuJN87SzAkG3qQA8H2UaRTD3KcloEXZ/AXDz/inVVLHe
+ 9wkbLUXl+yqt6leozTCEv9ieAT26mjiYVGpGTfoE+RzCEp7EaLBHZX57dZ+5cX7k+wju
+ b6bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796037197; x=1796641997;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=;
+ b=wjmyDyYK1X5Ko/fzT8FUhB2OP1VpuMImhJBB7Xvc7tdIt9DFrjUEH6wIeiHTdhwmaO
+ p3BGbfpVPsLSWesGHAcF4hPjyHT9sJVE8dleQ1JQzmhzL4EoUEJD/FzbxbVIaR1wdJHN
+ LvyBhxWdqQRS78Zk0cDm0Nd3vXJaxH95vTqRZU3P25cPOzpOJJ/ngwyzlMbtY7IcUM7d
+ XMedX0fEpTZgpDQjtn6LPlPBnLnr7guRei2OfIEZjRSE/WVUMt2Q+5YK67dQsTl1RUed
+ oILPIsdFb7KPZOmScFJPVs36DNnYKPAc8NwsH4bregtA33F8uAzgFKWOr8VjMzAcvCns
+ 6qUg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGZES3mZgNjRuAU0+ncQZU99wF+8juNUyU3vhLcXEb5krO5Bd68A98lcKa0HwmQmhD9mAoSuS4kSaY=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/TMFbvugA2yXVLV/nCh3D/uB7x4xsnSzxn9PWMslBxBie3kOiZ
+ YR1jHkOSoeq0VQmoRLHqZK6tpk5BzoZmJfrdha9e08r73VyDSHMBwVGoAJmC35TX9eXrRevVgl4
+ rWjSL0Z0ThElImIbGo57gaKTQzG4t2nHFp8haLHgD16i7TFNDCV4a9XdjSTxqZOi4BSao44M=
+X-Gm-Gg: AZFdTZd2K9NVjLySKYnFG2M7v27IKxOVmHfXL7yVd4zJ/S9bJSMpWKsJKFpizGG+T1A
+ CvkclKKaA+MtsW/EH6zHaVfsfmiJLhdFUamJ/ZqMUMm85/6mqWPyANMvkKe0myQsBoWa0zgAhMw
+ C6/9rN0oH+gVDlQMJfubF4CgU7Zm2RgGPLLMw9vBJSHt4kYBOj7E/0n3hoZUAt+Lm4xht+fUJ1w
+ GoCcbuHPyNiCKvhFjRjpSJtAib8HvhhuzdN2EoayRK1W/nRBSXT5x+p7PXZoKV5sycZYcRGh6EI
+ MxP23ogRTmIr/NHE3ucvxjtelJmeZb0VkObf9OTxQKcbsy1yMaCVWW7x3eSUqjQlw7KVIDALfAQ
+ ovtJnG8nIR7YqHwvbzGlAiifJ9lfZxT3xQWcwHusckkstA9uTjYLm4R//cVGqDYyWp03weoc=
+X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id
+ af79cd13be357-949ba68c353mr5567796585a.0.1796037197578; 
+ Mon, 30 Nov 2026 03:13:17 -0800 (PST)
+X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id
+ af79cd13be357-949ba68c353mr5567791785a.0.1796037196973; 
+ Mon, 30 Nov 2026 03:13:16 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513aec3c60sm1116015866b.50.2026.11.30.03.13.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 03:13:16 -0800 (PST)
+Message-ID: <c3acd30f-8b9c-4145-aa27-6c65f02751f8@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:13:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 6165709367492632858
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGalx1Zy4qGTh6GCDx3rlnh+EaI9jNedT+WuPkzBYfy4dLnaaNqJpGDakCka4s96Y25gB7Ns0vLU5bmHAvjQjG8rBxkaaR5uV3vM/reSSSON9Tvv4j6D0tsy5Kaf4k/dPeSCz61n/OSf1cNRubPil4McXGuYGYnj6qow3LHD7FznEnpL1PT5L860uhBzLH1kqwUpntKspxsN6mK+J78Vk/+iEGNTvSs5q8dxqRwj+E8WddeuN+fZ4siK8kOGZsENDuU8KHJl2EPNmw+K+FCmhAzklVZBMBGKsx7Ud06uAJeFiMka+MiXsZaMsWHSCATrkCreEFFYjXWBsAf5W1kOdHJEnZaYaMaBeK+CUWh5weBQ9MvaBWcXIOf9+pFYIUy7MnEq0ihuaS5Ya9JAAqhgU4uRhLcdSJs3xVweMs4k/LUWavxRJBNmWkfeyoz7OHiKOodu2bFTqBg4bNXxjtGx/tjQnQfJwE9I0HpotO2WpRAWR6LAwjYD3DckqmYd81x4ctfq1k1JPFlxBzgRuiiLQUgbtxDsYnhf7XRuPyvYE7yumDY2CwoyJDKfimKewVWTsuwz6Gz0axaV/aQIWJFW9vUJjgvaYrFiSNQ9b+cStRKWbzSGj/l6wquiFJ1ar1hnUzIoGbDE2JPbujW2GoXZQ1UhEQ22rdmE5jtMmBAmxB1kA
-DKIM-Signature: a=rsa-sha256; bh=katpWzNbiIemNQ1k7t2B2caeXTOm0QsEGAl82b8aVAc=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1796035986; v=1;
- b=jsTNuxt0xvReFG2nc2gtSaDYAkeZNahMUAauxNlWqbAFNXCAH4Nt+ISbHWJpKwI1/s2kh0kR
- lU/nw7eczp8sqdTKLItVpfwqvPMkR287of3EJFWLt57J1r33xspEkQ61L2TXrdyNJagxL+SlrE5
- 7j/K7M19ejXi174luzcl5Wzm09zwSbtpJYgUnuABf6pMu2NZeJEGiCLXJA6Ja2WHFMSei7Gn0JP
- jmzc1B9n7So2Fh5kI5PaAev9YRi2bNuEtJ8D9QI0jEk6BTQNzarTlB7AWIoLSfSUjydewQ/JbHy
- xzw3Tmf9e/K2BtbAXzZdp2XhFQP/QiRsu8mNu33vMk+EA==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/a6xx: fix error unwind in a6xx_gmu_wrapper_init()
+To: Elkin Cruz <elkin@google.com>, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, irogers@google.com
+References: <20261120192446.2874087-1-elkin@google.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120192446.2874087-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: jsWdlxCoL0i18B-daoZkQB4WqzP3Mj8a
+X-Proofpoint-GUID: jsWdlxCoL0i18B-daoZkQB4WqzP3Mj8a
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfXy+zTREmHMvir
+ sjxhxjdstAV09AGflrn+chMNYOr4cJarbzhYBKvktiqqy+gCD+QFeF0GV+8IYPvwfS35zjZjiuG
+ j0CSp53AwiXPPorYbsiSrZRTH434x2qv6mH18d4UKVrsSLNI0BKnAkXXW9Jcs/mihcdmiun6Xad
+ 36I0/DAT1kEmFWDHBxYp3STpTkqzULWV6fdTnJxUhQxVdI02VQP1YZj48JtCL8d/FVFZNxyvAOi
+ QugmGE2GbkV+N22gy5s+eJ36EpdKKl8yRqhTjYD98QVvCKN923w5vt86OkEAbOjhRkogInah+h0
+ yOafF1T7gVtxOKLn6nIfOkUFxvbMU8LZSUiUsbTL3a8tNXwWIf7pNIlkeYSDiOObAEAEizk6W/L
+ d2+Cm/ke7CU/8llWyHQ8dW9X2qUpFpqTOwKReCcrnJtpUIEItvt5PHjKxpKd8Obmon/plpb9ycF
+ DCxyhlpIwtYXvw7Adjg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfX5tVbNBt8t0MK
+ IgOGB5KqEHGSd6rCINAJCfXu+ZQfC7CXmuqzZs9cXoGGhAit/3BxDEcyWt46GPjy34gSQ4oYMte
+ WGyoAvUm2aIh3VZiNAcPTcK+ux4DMVw=
+X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d5a4e cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=WsYem2OSDvz5zNrDN4YA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300044
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,43 +145,35 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, 29 November 2026 16:44 =E5=AE=8B=E6=B2=9B=E6=B3=BD wrote:
-> Cover allocation pressure when the only evictable buffer object's
-> reservation lock is held by another thread. Fill the mock VRAM manager
-> with one unpinned BO and initialize the requesting BO in system memory.
->=20
-> Coordinate the lock holder with completions. With no ww acquisition
-> ticket and the default allocation flags, check that ttm_bo_validate()
-> returns -ENOMEM while both resources, their memory types, manager usage,
-> and bytes_moved remain unchanged. Release and join the holder, then
-> repeat the same validation and check that eviction and allocation
-> succeed. Join the worker before destroying either BO on every exit path.
->=20
-> This covers reservation-lock contention without changing the mock move
-> implementation or production behavior.
->=20
-> AI assistance: OpenAI Codex generated this test and description, traced
-> the existing error and cleanup paths, and orchestrated the build and
-> KUnit validation. The task was to test a sole busy eviction candidate,
-> check the public errno and unchanged resources, and verify success after
-> clearing the busy condition. Human review and DCO certification remain
-> the submitter's responsibility.
+On 11/20/26 8:24 PM, Elkin Cruz wrote:
+> a6xx_gmu_wrapper_init() has three error-unwind bugs when initialization
+> fails before gmu->initialized = true:
+> 1) When a6xx_gmu_get_mmio() returns an ERR_PTR, goto err_mmio passes
+> the error pointer directly to iounmap(gmu->mmio). Jump to err_clk
+> instead.
+> 2) When dev_pm_domain_attach_by_name(gmu->dev, "gx") returns an ERR_PTR
+> (such as -EPROBE_DEFER), goto err_mmio skips detach_cxpd, leaking the
+> attached gmu->cxpd domain and its runtime PM device link. Jump to
+> detach_cxpd instead.
+> 3) err_clk: drops the gmu->dev reference without calling
+> pm_runtime_disable(gmu->dev) to balance pm_runtime_enable(gmu->dev),
+> causing an unbalanced pm_runtime_enable() warning on the surviving
+> GMU platform device across -EPROBE_DEFER retries. Call
+> pm_runtime_disable(gmu->dev) at err_clk: before put_device(gmu->dev).
+> 
+> Fixes: 5a903a44a984 ("drm/msm/a6xx: Introduce GMU wrapper support")
+> Fixes: 15cc59ac954e ("drm/msm/a6xx: Add support for Adreno 612")
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
 
-Meh. I assumed that someone who had the decency to ask whether the todo
-item was free wouldn't just throw the task at an LLM. :/
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-I'd rather keep the todo items for human contributors looking to learn
-about TTM.
-
-Natalie
-
-
-
-
+Konrad
