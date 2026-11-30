@@ -2,138 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32B9606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ACB606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gIHWKlHS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QOdr5R34
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nqf9Aek2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18F0E10EEC5;
-	Mon, 30 Nov 2026 11:13:31 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2416E10EEE9
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:19 +0000 (UTC)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUAbhoG1509542
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=; b=gIHWKlHSFc4DjnPA
- /Ya+yvD3E6++B/yrSWZuB273YlTiMGvkq/0RCp8jwEAfLrWQvnjFFOoIRjkUEqkl
- k51Djk6oQWKZBeE4xdcwrK2VPBZsxWycuauUj7AfInDKSqU4ScaP5Cwlqmv1u1+7
- cDcNdcN/dWW8cp8aCgz6XSq8oelYoSr/+7rwFyornjAKYsm1+WiQVKw8Zx19+yzy
- f9fZWtfnbLuyl3z7CqsfdV4TZkjyr47JLcyrpeZcAP8TEmjvTwl2aht+r/M7d0Gn
- yLjN7eHdlVoRW/zHGCL1B8Y1mF6Rmzf3/yAyjnoCfRyPtxuTB2CC2K5T/lLQSK4r
- Nud5DQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972dr8mb-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:13:18 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-530cd3dff25so25065091cf.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:13:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796037197; x=1796641997;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=;
- b=QOdr5R34sh3v9jpmk/EgzzyuPzpD8niNz40xm/4cpMW2K5MHXCQ8Ly3mtFpWpNanKb
- pmeb443oORnWaKHk0iTaqrnmxlTE8z23C1vNbcL6kvSidfJXlkFKjLE9Ou2ii3+tdc0M
- zkTrSoSOfhmp+ZBA96ZL7K3AT7gFmJ20zFNdoLtRYOHGgCSqCTnDAKIelqR63Bzzv1rj
- 9I0XIxGQilSqrsFdk+3fBcwoYuJN87SzAkG3qQA8H2UaRTD3KcloEXZ/AXDz/inVVLHe
- 9wkbLUXl+yqt6leozTCEv9ieAT26mjiYVGpGTfoE+RzCEp7EaLBHZX57dZ+5cX7k+wju
- b6bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796037197; x=1796641997;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=T0yxTAMnlAt1CWCiiSBCtKrFJ7pLJMNLkbu1KPQxrh4=;
- b=wjmyDyYK1X5Ko/fzT8FUhB2OP1VpuMImhJBB7Xvc7tdIt9DFrjUEH6wIeiHTdhwmaO
- p3BGbfpVPsLSWesGHAcF4hPjyHT9sJVE8dleQ1JQzmhzL4EoUEJD/FzbxbVIaR1wdJHN
- LvyBhxWdqQRS78Zk0cDm0Nd3vXJaxH95vTqRZU3P25cPOzpOJJ/ngwyzlMbtY7IcUM7d
- XMedX0fEpTZgpDQjtn6LPlPBnLnr7guRei2OfIEZjRSE/WVUMt2Q+5YK67dQsTl1RUed
- oILPIsdFb7KPZOmScFJPVs36DNnYKPAc8NwsH4bregtA33F8uAzgFKWOr8VjMzAcvCns
- 6qUg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGZES3mZgNjRuAU0+ncQZU99wF+8juNUyU3vhLcXEb5krO5Bd68A98lcKa0HwmQmhD9mAoSuS4kSaY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/TMFbvugA2yXVLV/nCh3D/uB7x4xsnSzxn9PWMslBxBie3kOiZ
- YR1jHkOSoeq0VQmoRLHqZK6tpk5BzoZmJfrdha9e08r73VyDSHMBwVGoAJmC35TX9eXrRevVgl4
- rWjSL0Z0ThElImIbGo57gaKTQzG4t2nHFp8haLHgD16i7TFNDCV4a9XdjSTxqZOi4BSao44M=
-X-Gm-Gg: AZFdTZd2K9NVjLySKYnFG2M7v27IKxOVmHfXL7yVd4zJ/S9bJSMpWKsJKFpizGG+T1A
- CvkclKKaA+MtsW/EH6zHaVfsfmiJLhdFUamJ/ZqMUMm85/6mqWPyANMvkKe0myQsBoWa0zgAhMw
- C6/9rN0oH+gVDlQMJfubF4CgU7Zm2RgGPLLMw9vBJSHt4kYBOj7E/0n3hoZUAt+Lm4xht+fUJ1w
- GoCcbuHPyNiCKvhFjRjpSJtAib8HvhhuzdN2EoayRK1W/nRBSXT5x+p7PXZoKV5sycZYcRGh6EI
- MxP23ogRTmIr/NHE3ucvxjtelJmeZb0VkObf9OTxQKcbsy1yMaCVWW7x3eSUqjQlw7KVIDALfAQ
- ovtJnG8nIR7YqHwvbzGlAiifJ9lfZxT3xQWcwHusckkstA9uTjYLm4R//cVGqDYyWp03weoc=
-X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id
- af79cd13be357-949ba68c353mr5567796585a.0.1796037197578; 
- Mon, 30 Nov 2026 03:13:17 -0800 (PST)
-X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id
- af79cd13be357-949ba68c353mr5567791785a.0.1796037196973; 
- Mon, 30 Nov 2026 03:13:16 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513aec3c60sm1116015866b.50.2026.11.30.03.13.14
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 03:13:16 -0800 (PST)
-Message-ID: <c3acd30f-8b9c-4145-aa27-6c65f02751f8@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:13:13 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9628710E5E7;
+	Mon, 30 Nov 2026 11:40:52 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 3964010E5E7
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:40:46 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A33C51570;
+ Mon, 30 Nov 2026 03:40:42 -0800 (PST)
+Received: from [10.57.72.109] (unknown [10.57.72.109])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6A5C33F86F;
+ Mon, 30 Nov 2026 03:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796038845; bh=TZB9MDTA7zE8c3DlnYHj0T60oG/29siGTFWRfcD8vUY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=nqf9Aek2iD/jJkYrIoKkF2pK9DUoyGckqZpQE38vSfBajpc7afBz5sQrOe6C25c6P
+ WtusWz/hRpdRTZS6x7bbGrJ8mk5cZLQ6/4fUko+aBAVGFleFlWeMoP1ZKUxnrKpBN/
+ K1LO66XykG9OD8bvDj+uHw8YF/LWQK8oYL0Vj4sU=
+Message-ID: <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+Date: Mon, 30 Nov 2026 11:40:38 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/a6xx: fix error unwind in a6xx_gmu_wrapper_init()
-To: Elkin Cruz <elkin@google.com>, Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, irogers@google.com
-References: <20261120192446.2874087-1-elkin@google.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261120192446.2874087-1-elkin@google.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: jsWdlxCoL0i18B-daoZkQB4WqzP3Mj8a
-X-Proofpoint-GUID: jsWdlxCoL0i18B-daoZkQB4WqzP3Mj8a
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfXy+zTREmHMvir
- sjxhxjdstAV09AGflrn+chMNYOr4cJarbzhYBKvktiqqy+gCD+QFeF0GV+8IYPvwfS35zjZjiuG
- j0CSp53AwiXPPorYbsiSrZRTH434x2qv6mH18d4UKVrsSLNI0BKnAkXXW9Jcs/mihcdmiun6Xad
- 36I0/DAT1kEmFWDHBxYp3STpTkqzULWV6fdTnJxUhQxVdI02VQP1YZj48JtCL8d/FVFZNxyvAOi
- QugmGE2GbkV+N22gy5s+eJ36EpdKKl8yRqhTjYD98QVvCKN923w5vt86OkEAbOjhRkogInah+h0
- yOafF1T7gVtxOKLn6nIfOkUFxvbMU8LZSUiUsbTL3a8tNXwWIf7pNIlkeYSDiOObAEAEizk6W/L
- d2+Cm/ke7CU/8llWyHQ8dW9X2qUpFpqTOwKReCcrnJtpUIEItvt5PHjKxpKd8Obmon/plpb9ycF
- DCxyhlpIwtYXvw7Adjg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfX5tVbNBt8t0MK
- IgOGB5KqEHGSd6rCINAJCfXu+ZQfC7CXmuqzZs9cXoGGhAit/3BxDEcyWt46GPjy34gSQ4oYMte
- WGyoAvUm2aIh3VZiNAcPTcK+ux4DMVw=
-X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d5a4e cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=WsYem2OSDvz5zNrDN4YA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300044
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,35 +59,80 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/20/26 8:24 PM, Elkin Cruz wrote:
-> a6xx_gmu_wrapper_init() has three error-unwind bugs when initialization
-> fails before gmu->initialized = true:
-> 1) When a6xx_gmu_get_mmio() returns an ERR_PTR, goto err_mmio passes
-> the error pointer directly to iounmap(gmu->mmio). Jump to err_clk
-> instead.
-> 2) When dev_pm_domain_attach_by_name(gmu->dev, "gx") returns an ERR_PTR
-> (such as -EPROBE_DEFER), goto err_mmio skips detach_cxpd, leaking the
-> attached gmu->cxpd domain and its runtime PM device link. Jump to
-> detach_cxpd instead.
-> 3) err_clk: drops the gmu->dev reference without calling
-> pm_runtime_disable(gmu->dev) to balance pm_runtime_enable(gmu->dev),
-> causing an unbalanced pm_runtime_enable() warning on the surviving
-> GMU platform device across -EPROBE_DEFER retries. Call
-> pm_runtime_disable(gmu->dev) at err_clk: before put_device(gmu->dev).
+On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
+> Hi,
 > 
-> Fixes: 5a903a44a984 ("drm/msm/a6xx: Introduce GMU wrapper support")
-> Fixes: 15cc59ac954e ("drm/msm/a6xx: Add support for Adreno 612")
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
+> v7.4-rc4 logs this around the VOP bind:
+> 
+>   platform fdd90000.vop: Adding to iommu group 7
+>   ...
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+>   rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
+>   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
+> 
+> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
+> and never stalls. The stall lines and a page fault come once more
+> about 13 s into the boot.
+> 
+> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
+> Robin pointed out that resetting the IOMMU while bootloader framebuffer
+> traffic is still going through is a problem of its own. Lucas Tanure's
+> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
+> 
+> What I traced here: the firmware leaves one window enabled (Esmart2 on
+> VP2) and it keeps reading its framebuffer. Paging is first enabled from
+> the IOMMU's runtime resume, the read faults because that address is not
+> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
+> the window is still running and faults again at once. A 7.2-rc5 tree
+> without that commit logs the same two lines. Jiaxing Hu's patch from
+> 23 Nov [3] does not change them either: both banks report paging
+> enabled, so its check does not trigger.
+> 
+> As an experiment, on a tree with Collabora's rockchip-devel on top, I
+> disabled that window, put VP2 in standby and waited for it before
+> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
+> and the two lines were gone in both. The hack does it from
+> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
+> post it for reference.
+> 
+> Where should this be handled? The driver has no get_resv_regions, so
+> iommu-addresses on a firmware framebuffer node would not help today.
+> The reset that Collabora's tree does in vop2_bind() comes after the
+> first paging enable: with it the page fault line is gone, the two stall
+> lines stay. Or is the firmware expected to turn the display
+> off?
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst 
+includes "Quiesce all DMA capable devices [...]". However if you do want 
+to properly support live splash screen handover then someone needs to 
+hook up all the relevant reserved region handling in the IOMMU driver. 
+The difference since 2023 is that we do now have common DT bindings and 
+core infrastructure to allow for doing that in a standard and fairly 
+straightforward way.
 
-Konrad
+Thanks,
+Robin.
+
+> One board, one firmware (EDK2 v1.1.1 for the ROCK 5B+). The plain
+> v7.4-rc4 log is from a single boot; the Collabora-based tree shows the
+> two stall lines on every boot.
+> 
+> LLM agents (OpenAI Codex and Hermes) wrote the instrumentation and ran
+> the boots on my board, and Claude helped write this mail. I went
+> through the traces quoted here.
+> 
+> Francesco
+> 
+> [1] https://lore.kernel.org/all/20230330131746.1475514-2-jagan@amarulasolutions.com/
+> [2] https://lore.kernel.org/all/20261114133738.52817-1-tanure@linux.com/
+> [3] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+
