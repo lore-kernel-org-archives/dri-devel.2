@@ -2,37 +2,36 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E11F606A686
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C515E606A68A
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:55:36 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C24CC10E211;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB8CA10E81E;
 	Mon, 30 Nov 2026 02:55:34 +0000 (UTC)
-Received: from SEYPR02CU001.outbound.protection.outlook.com
- (mail-koreacentralazon11023100.outbound.protection.outlook.com
- [40.107.44.100])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A01B610E211
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:55:29 +0000 (UTC)
+Received: from TYDPR03CU002.outbound.protection.outlook.com
+ (mail-japaneastazon11023116.outbound.protection.outlook.com [52.101.127.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0A7410E211
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:55:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kxqYowuJviAB15xTnEvitxL/ClKRDvI7F/KJzZCXQ8PWtheddfDKeUM/+bs3qKgG8ZY0vyTEHuECfsxu0AKx4Ghx+SWtmamVjeavQ5L1/do4TH3vp5hGpxJxlW2xTDL9QPjikb2TgSb/r5bW9gnPk/j3fSXYl2mTb+/B47qFTZpCBwVfw+joiusl1xaLE+m1yAzpr/OjHmDTgJM9M/v4YAaxyeMWsLBKYXz2e0DrU5sN1tie288JZ6B2Eo64BbX+B+GaGvxc1LTd/G55mToVhgQriWpVGcKZW2MOuxdZhbhXYbz5bHp2S97BpCcBUs0tgLle8MVHHLRudVaPc74f5g==
+ b=a/Qlh7VgD6uFHutas7ORUVNVcte82tm4TwbWgiROU9bO7KxMb7K3sDjzquJ0+4WANwe/5i0zXe5LgrZU2O6bris5ShclpKby0N+Xk36Ou1rKay8paajNa9xJRK4KoOUEQymo3zMNgHpX8Uv968K4Njh5QLwDjVYueMehcJoxDMr6wflMN8XDfGdsS4cxQFLdA1bIQhS0gVuoH+Zn2Ztv72DiSFdyoqcZK/xDJDW/PFOiB4OZPwKJFmcaYWJT/cVhVlbCRDABaPlRlThkjoqS4yQbcNHQQbKN8jb2os1iYgfEWaOoOTIbw6q8qGcBPYYvvt6DBd2O1jfFGATjDZio0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wmB7VoFdAl0QjR4868ns1GKBruL0mUuepa80Oc+DGn4=;
- b=PS4Oez03LY415piSlPTHv318KyPfznQN/0cJOHgAY6AKtzJ7IIcx1S+10ainOqu+fRLldu5v+/V1zJCwCzYBt1QfH9SaPF2b5nqQXdAc8EpE+A59pG10XTQ+MuqWpv5uzmSNUtNxdSrVXISXhRpl8NDiiKRCoAH35dJHre/5w+pnACpYg9HJ80HeaXz5yPdghsnEt/DHRC+Ag2crWxE+R/ihmJfiHZdbySx8eBc2YmK8BabDbRJrvKXzyJTjJeOTksNQz9hbFnlfZn94vccFvC4uA4n0O6eqYNovlAdqIGK5Vcf/ztNZeFQn2camqNTMuGfkr8nyZgI46eLPKpu8Sg==
+ bh=nLTK6VncmzGr5SZASmqw5/lkxvT4Lsj+DAdF8kNAm/4=;
+ b=wOoK94y9iZQ0r9VFxOxydgZ0ALwpTLIxtpAed9VgR9NvWnsSifD6rAT1iCgnEF6rN9+3K2DlncgZ1MRRXcD6ckjSvsG/97CUHsxhCjyF2ELiWjbVb3NR33RAsSNkcfFRdFlpRJfq50R/Wl8eZKeq3r+3ncTzmlLQdlx4NhdiXJ+PevBfbK4gPNYI+FYhsAV7dvR8e8aMulF9Uta/EsSPbIZ2DfCN/n46n4J3ZNJfi5vYcCsHJNR0YVqMsXcdniEMWW78MwFbM9WoTZ6vbHA3LIuozWt0OhLOv+PmPjdUhCQTlA9yY1ChU2H5sByLhhblepEWDsx2KxN8KCmOA9JtUw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
  dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
  not signed); arc=none (0)
-Received: from SI1PR02CA0019.apcprd02.prod.outlook.com (2603:1096:4:1f4::15)
- by TY0PR06MB5804.apcprd06.prod.outlook.com (2603:1096:400:265::6) with
+Received: from JH0PR03CA0002.apcprd03.prod.outlook.com (2603:1096:990:6::7) by
+ TYZPR06MB787050.apcprd06.prod.outlook.com (2603:1096:400:10b::5) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.8; Mon, 30 Nov
- 2026 02:55:22 +0000
-Received: from SG2PEPF000B66C9.apcprd03.prod.outlook.com
- (2603:1096:4:1f4:cafe::8b) by SI1PR02CA0019.outlook.office365.com
- (2603:1096:4:1f4::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 02:55:22 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
+ 2026 02:55:23 +0000
+Received: from SG2PEPF000B66D0.apcprd03.prod.outlook.com
+ (2603:1096:990:6:cafe::87) by JH0PR03CA0002.outlook.office365.com
+ (2603:1096:990:6::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
+ 30 Nov 2026 02:55:21 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 222.71.101.198)
  smtp.mailfrom=cixtech.com; dkim=none (message not signed)
@@ -41,11 +40,11 @@ Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
  222.71.101.198 as permitted sender) receiver=protection.outlook.com;
  client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
 Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66C9.mail.protection.outlook.com (10.167.240.20) with Microsoft
+ SG2PEPF000B66D0.mail.protection.outlook.com (10.167.240.26) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 02:55:21 +0000
 Received: from localhost.localdomain (unknown [172.16.66.33])
- by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id D27C440920E7;
+ by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id C184C40920E1;
  Mon, 30 Nov 2026 10:55:20 +0800 (CST)
 From: Luo Liu <Luo.Liu@cixtech.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -61,10 +60,9 @@ Cc: Ayan Halder <Ayan.Halder@arm.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
  Wuyi.Shen@cixtech.com
-Subject: [PATCH v4 4/4] drm/bridge: tda998x: fix
- DRM_BRIDGE_ATTACH_NO_CONNECTOR support
-Date: Mon, 30 Nov 2026 10:55:20 +0800
-Message-Id: <20261130025520.766762-4-Luo.Liu@cixtech.com>
+Subject: [PATCH v4 3/4] drm/komeda: Free the IRQ before clearing dev_private
+Date: Mon, 30 Nov 2026 10:55:19 +0800
+Message-Id: <20261130025520.766762-3-Luo.Liu@cixtech.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261130025520.766762-1-Luo.Liu@cixtech.com>
 References: <20261130025520.766762-1-Luo.Liu@cixtech.com>
@@ -73,31 +71,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66C9:EE_|TY0PR06MB5804:EE_
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66D0:EE_|TYZPR06MB787050:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 3b01b32d-fa56-46ad-3a89-08df4e8d6039
+X-MS-Office365-Filtering-Correlation-Id: f1f8cf72-52ca-4a3d-d4d5-08df4e8d5fd9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|42112799006|376014|7416014|36860700016|23010399003|1800799024|6133799003|22082099003|18002099003|10067099003|56012099006|261026121527099003|261026135527099003|261026140227099003|261026130827099003|261028144727099003|261021123027099003|261021121427099003|261022075727099003|261021133027099003|261021135927099003|261021130227099003|261009223027099003|261022105027099003|261022115727099003|261022113327099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: yvmlbQoZiLOKF0lonJeaEgqa93B13u6jqti/nuq2fugcPM86MXCE40texv3AGplda42spkYHngu9oZt0JMeoM/LYbLI1P+s96twsi95NjMy+nfowuOWRlRdirkWyHh+uJNHyLUJZ2hhl8spYjpO1gYYbNDi4oRLG7ZNlRR9q+i3A/8gCr4wop5R5v3VlvWS2daeBzKl5iedSSfSXaia0/tjKmaZ9tDV3Ao632IrmqFkwGlq+efmvfIazGqgePPD2+PxCuuoHN85BwDwClY3EPAh+NkPY+ptEeaoY9CE1ohSW7M2hWmyBRhM8UnvDAVBp7Qojb7XSY0jbd2wINw3DHo1nzTdj9LnCduiJJjgEXzp9htxjFOqnT9/EY4RRHUrtDMNcuuVhR24LjbKMpq+KAVn1d9EG9sKLCU0pzaHim6uB6jVlp/nHdN2SkJWSBRdyW9n+1CZQfibeX44LUiimjIVxa9KJTpPKCp0k2OAnNyAonwXR3TyOl9SpVQgyqNhBPzlomBkBbd/vIpp3GsB+MPU5q8ciF8n7jZLMVUcNcTp8g7DZ5CfHJvT+COrzGW2dEZCJf/f8OWmTI3sTY5DlhRH6eZsgyhGfe34tkN9hwRyie3sPhCIgbdNQBgkAsfbbx4f36zC7gtnIaKMbstdBCC7P50QNrZdDigAPQTAhqBnPW4/uyv90u+CpDYCn1N6lJAHAYq7WZ+kz6ec3cNUPsw==
+ ARA:13230040|376014|7416014|82310400026|42112799006|36860700016|23010399003|1800799024|261009223027099003|261009223327099003|261009221727099003|261009221227099003|261009220027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: IJ7csAgrqfRSn9r9X5TWkkv3gnF2CITnO0Kpsd5kNo8yuOck4rv8CnPTm/fBvD5/xQ5wjaDi6DwG4oxY99Jax89On7NCuggjF/RKYfoohNTd7SLCogIFHcUqKep1SPxR7byDWITxIqTQo342OOBgRmini5kM6VVQlmYPboMq4v39La8XCey0CwIgGkfcc/6mcLxo0FyvqcLI7irNn1/e2KALanU5yGFhF5h75LR6mtJ5XwJBsHk/bNPskxGEgQHwFe3YdDZkclGiRvFTn1hM7DFn1vycP75KAgFr0yv8HpFSPbeoSldNsSq7xsa7qW1yQ59QbI9NfrwkbkIPFrhauKtj5MsQxbTvsfxqJ1TiFdT61b5vVDOUIqrC9g8JJBSxStUJhznznYOpsJdnCHLH9O8ygU0uYxLMr6FPlVOQ7yE7z3+KzgTQmD6DF+OjvF3bpjUcEHv08XhvuSE1a+DyyGie4q6qhnZNVn+tle8b2CO92oP5vXlEd2pPGq5SpZarW0MKFVcdolt0JOtAO/7sliU0COwU6PtVfsRdhH7kPsVSy9Yr/BG/9jTrMFPmA9djljRzRpMphMbRCs5oJ26cra+d+6z9FBHLJtAPLnpRfHq087K1OdXYFkSVR1jMm6Q+4XDI8Hi+I7JW/9oWCMXou/stZxympc1zUQxjE/G8h0tW7rb+x2IUJ5imUhSZTsZh1c7pe19qJyvGwsqGZa/low==
 X-Forefront-Antispam-Report: CIP:222.71.101.198; CTRY:CN; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:smtprelay.cixcomputing.com; PTR:InfoDomainNonexistent;
  CAT:NONE;
- SFS:(13230040)(82310400026)(42112799006)(376014)(7416014)(36860700016)(23010399003)(1800799024)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026135527099003)(261026140227099003)(261026130827099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022075727099003)(261021133027099003)(261021135927099003)(261021130227099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022113327099003)(261102123227099003);
+ SFS:(13230040)(376014)(7416014)(82310400026)(42112799006)(36860700016)(23010399003)(1800799024)(261009223027099003)(261009223327099003)(261009221727099003)(261009221227099003)(261009220027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 8HP+OYqMb8fYd/S+xsqoiX4JhG6dh8urzzExQk2Kdn7ng5bRxbVElAK5T1dAnWESRYJYPnwEsVRv0CvwbpWE+XpMPdMhU9MFwWbyQee9rqrIq2fd51PTYvS4DcAgeNvPDn1G6KZLzSYCAF0Iugbx1kT0IP/AVN2bwcamokY0IRfSUZOQez3FT7IotLTsuKk4JHWNyKOj15DCbuDpnHQwbDsUhimlUgKblSMJYbT82sFzEaWh0Dr+1xXfoywDFKCbxeL/WekSGnrOG7dXfCzRBYGcSimGqeL/26kcwtvopBkTBtq2MTWyrAjeKxj81U5hiLEIbTXnBmKYtj19N8FsjtWAL+QY+HXqYCi310sBKQxPM/7l8cP9uWuIQ4cj7+wk075229BuwAhJFplMpM8CgxuW++GNi5UQ7kKWhGNckFUIomy30YVzxXnB70mngJFf
+X-MS-Exchange-AntiSpam-MessageData-0: 8gyj28mf9g56HofPuWS8p+9vo5iQGhSPtwuPSESHXBHZ3E2RMeJl0NzkKzIm9rkRNsrgbm0GOszqeVA0sFBfIIBfulzSMoeHeQB2cHsSFJIVLgGEzi7NUfNpI9NIgY4/TP/f06zXzqgdH0pEJOQ4KO9bAuR87Nut1+xgfuJP0rsn/usVNQQDYVu7a0QCXkPZCtCwVPEg/8lyrlax5tQsfrjGYXT5pWwxiW0C0nSkqANOhQHJp4M92Ip1CvuRC/pcbqPjoWenNlOMH5xVV4d8wHlbC9AXTL3Fk4QZ7GgsQDFsqd1viW32dVyAKx38kLPziqvcTodwB/sNBjLIhsXzyYbdAmyTOQgPcTXg5n7osgcH2/u12cv6oQsJ0sf+MZ8Bov5bBOXyQaKB9X9l6IaP8Y1NBl6UXORGBJzwqduCfs03+yuAbl/ul+9UKQ6JgPj6
 X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:55:21.9785 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b01b32d-fa56-46ad-3a89-08df4e8d6039
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:55:21.3725 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f1f8cf72-52ca-4a3d-d4d5-08df4e8d5fd9
 X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811; Ip=[222.71.101.198];
  Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66C9.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66D0.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR06MB5804
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB787050
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,303 +114,45 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When attached with DRM_BRIDGE_ATTACH_NO_CONNECTOR, the connector is
-created by drm_bridge_connector_init() and the driver's own connector
-stays uninitialised. The mode set then reads an empty display_info and
-always runs in DVI mode, get_eld returns an empty ELD and hotplug events
-are never sent.
+The interrupt is requested with devm_request_irq(), so it remains
+registered until the device is removed and its devres resources are
+released. komeda_kms_detach(), and the komeda_kms_attach() error path
+taken when drm_dev_register() fails, clear drm->dev_private before that,
+while komeda_kms_irq_handler() still reads mdev from it. The interrupt
+line is shared, so another device can raise it in that window and make
+the handler dereference a NULL pointer.
 
-The connector passed to the detect and EDID read operations cannot be
-cached: the bridge API forbids storing it, it is released with the DRM
-device, and those operations are not always called.
+Free the interrupt explicitly with devm_free_irq() before dropping
+drm->dev_private. free_irq() removes the action and synchronizes with
+any handler in flight, so the handler cannot run afterwards.
 
-Take the display information and ELD from the connector state in the
-bridge atomic check, resolve the connector and adjusted mode from the
-atomic state when enabling the bridge, which is where the infoframe and
-audio setup now runs, report hotplug through drm_bridge_hpd_notify() for
-a connector created outside the driver, and advertise interlaced mode
-support through the bridge.
-
-Since hotplug is now reported through the bridge, unregister the bridge
-after the interrupt and the detect work have been stopped, so a pending
-notification cannot take the HPD lock once drm_bridge_remove() has
-destroyed it.
-
-Fixes: c76a8be4feec ("drm/bridge: tda998x: Add support for DRM_BRIDGE_ATTACH_NO_CONNECTOR")
+Fixes: 2cfb1981dd0d ("drm/komeda: Make Komeda interrupts shareable")
 Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
 ---
- drivers/gpu/drm/bridge/tda998x_drv.c | 146 ++++++++++++++++++---------
- 1 file changed, 97 insertions(+), 49 deletions(-)
+ drivers/gpu/drm/arm/display/komeda/komeda_kms.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/tda998x_drv.c b/drivers/gpu/drm/bridge/tda998x_drv.c
-index 0b966c9844e7..5a59302e09ec 100644
---- a/drivers/gpu/drm/bridge/tda998x_drv.c
-+++ b/drivers/gpu/drm/bridge/tda998x_drv.c
-@@ -57,9 +57,11 @@ struct tda998x_priv {
- 	u8 cec_addr;
- 	u8 current_page;
- 	bool is_on;
-+	bool rgb_quant_range_selectable;
- 	bool supports_infoframes;
- 	bool sink_has_audio;
- 	enum hdmi_quantization_range rgb_quant_range;
-+	u8 eld[MAX_ELD_BYTES];
- 	u8 vip_cntrl_0;
- 	u8 vip_cntrl_1;
- 	u8 vip_cntrl_2;
-@@ -769,6 +771,14 @@ static int tda998x_edid_delay_wait(struct tda998x_priv *priv)
- 	return wait_event_killable(priv->edid_delay_waitq, !priv->edid_delay_active);
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+index 37388d45b31f..4fabe1aba25f 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+@@ -334,6 +334,7 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+ 
+ free_interrupts:
+ 	drm_kms_helper_poll_fini(drm);
++	devm_free_irq(drm->dev, mdev->irq, drm);
+ cleanup_private_objs:
+ 	komeda_kms_cleanup_private_objs(mdev);
+ 	drm->dev_private = NULL;
+@@ -348,6 +349,8 @@ void komeda_kms_detach(struct komeda_kms_dev *kms)
+ 	drm_dev_unregister(drm);
+ 	drm_kms_helper_poll_fini(drm);
+ 	drm_atomic_helper_shutdown(drm);
++	/* The handler dereferences drm->dev_private, which is about to go. */
++	devm_free_irq(drm->dev, mdev->irq, drm);
+ 	komeda_kms_cleanup_private_objs(mdev);
+ 	drm->dev_private = NULL;
  }
- 
-+static enum drm_connector_status tda998x_conn_detect(struct tda998x_priv *priv)
-+{
-+	u8 val = cec_read(priv, REG_CEC_RXSHPDLEV);
-+
-+	return (val & CEC_RXSHPDLEV_HPD) ? connector_status_connected :
-+			connector_status_disconnected;
-+}
-+
- /*
-  * We need to run the KMS hotplug event helper outside of our threaded
-  * interrupt routine as this can call back into our get_modes method,
-@@ -778,10 +788,11 @@ static void tda998x_detect_work(struct work_struct *work)
- {
- 	struct tda998x_priv *priv =
- 		container_of(work, struct tda998x_priv, detect_work);
--	struct drm_device *dev = priv->connector.dev;
- 
--	if (dev)
--		drm_kms_helper_hotplug_event(dev);
-+	if (priv->connector.dev)
-+		drm_kms_helper_hotplug_event(priv->connector.dev);
-+	else
-+		drm_bridge_hpd_notify(&priv->bridge, tda998x_conn_detect(priv));
- }
- 
- /*
-@@ -857,26 +868,27 @@ static void tda998x_write_aif(struct tda998x_priv *priv,
- }
- 
- static void
--tda998x_write_avi(struct tda998x_priv *priv, const struct drm_display_mode *mode)
-+tda998x_write_avi(struct tda998x_priv *priv, struct drm_connector *connector,
-+		  const struct drm_display_mode *mode)
- {
- 	union hdmi_infoframe frame;
- 
--	drm_hdmi_avi_infoframe_from_display_mode(&frame.avi,
--						 &priv->connector, mode);
-+	drm_hdmi_avi_infoframe_from_display_mode(&frame.avi, connector, mode);
- 	frame.avi.quantization_range = HDMI_QUANTIZATION_RANGE_FULL;
--	drm_hdmi_avi_infoframe_quant_range(&frame.avi, &priv->connector, mode,
-+	drm_hdmi_avi_infoframe_quant_range(&frame.avi, connector, mode,
- 					   priv->rgb_quant_range);
- 
- 	tda998x_write_if(priv, DIP_IF_FLAGS_IF2, REG_IF2_HB0, &frame);
- }
- 
- static void tda998x_write_vsi(struct tda998x_priv *priv,
-+			      struct drm_connector *connector,
- 			      const struct drm_display_mode *mode)
- {
- 	union hdmi_infoframe frame;
- 
- 	if (drm_hdmi_vendor_infoframe_from_display_mode(&frame.vendor.hdmi,
--							&priv->connector,
-+							connector,
- 							mode))
- 		reg_clear(priv, REG_DIP_IF_FLAGS, DIP_IF_FLAGS_IF1);
- 	else
-@@ -1154,8 +1166,7 @@ static int tda998x_audio_get_eld(struct device *dev, void *data,
- 	struct tda998x_priv *priv = dev_get_drvdata(dev);
- 
- 	mutex_lock(&priv->audio_mutex);
--	memcpy(buf, priv->connector.eld,
--	       min(sizeof(priv->connector.eld), len));
-+	memcpy(buf, priv->eld, min(sizeof(priv->eld), len));
- 	mutex_unlock(&priv->audio_mutex);
- 
- 	return 0;
-@@ -1193,14 +1204,6 @@ static int tda998x_audio_codec_init(struct tda998x_priv *priv,
- 
- /* DRM connector functions */
- 
--static enum drm_connector_status tda998x_conn_detect(struct tda998x_priv *priv)
--{
--	u8 val = cec_read(priv, REG_CEC_RXSHPDLEV);
--
--	return (val & CEC_RXSHPDLEV_HPD) ? connector_status_connected :
--			connector_status_disconnected;
--}
--
- static enum drm_connector_status
- tda998x_connector_detect(struct drm_connector *connector, bool force)
- {
-@@ -1394,6 +1397,26 @@ static void tda998x_bridge_detach(struct drm_bridge *bridge)
- 		drm_connector_cleanup(&priv->connector);
- }
- 
-+static int tda998x_bridge_atomic_check(struct drm_bridge *bridge,
-+				       struct drm_bridge_state *bridge_state,
-+				       struct drm_crtc_state *crtc_state,
-+				       struct drm_connector_state *conn_state)
-+{
-+	struct tda998x_priv *priv = bridge_to_tda998x_priv(bridge);
-+	struct drm_connector *connector = conn_state->connector;
-+
-+	priv->rgb_quant_range_selectable =
-+		connector->display_info.rgb_quant_range_selectable;
-+
-+	mutex_lock(&connector->eld_mutex);
-+	mutex_lock(&priv->audio_mutex);
-+	memcpy(priv->eld, connector->eld, sizeof(priv->eld));
-+	mutex_unlock(&priv->audio_mutex);
-+	mutex_unlock(&connector->eld_mutex);
-+
-+	return 0;
-+}
-+
- static enum drm_mode_status tda998x_bridge_mode_valid(struct drm_bridge *bridge,
- 				     const struct drm_display_info *info,
- 				     const struct drm_display_mode *mode)
-@@ -1411,9 +1434,59 @@ static enum drm_mode_status tda998x_bridge_mode_valid(struct drm_bridge *bridge,
- }
- 
- static void tda998x_bridge_enable(struct drm_bridge *bridge,
--				  struct drm_atomic_commit *commit)
-+				  struct drm_atomic_commit *state)
- {
- 	struct tda998x_priv *priv = bridge_to_tda998x_priv(bridge);
-+	struct drm_connector *connector;
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	const struct drm_display_mode *adjusted_mode;
-+	u8 reg;
-+
-+	connector = drm_atomic_get_new_connector_for_encoder(state,
-+							     bridge->encoder);
-+	conn_state = drm_atomic_get_new_connector_state(state, connector);
-+
-+	mutex_lock(&priv->audio_mutex);
-+
-+	if (conn_state && conn_state->crtc) {
-+		crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
-+		adjusted_mode = &crtc_state->adjusted_mode;
-+
-+		/*
-+		 * CEA-861B section 6 says that:
-+		 * CEA version 1 (CEA-861) has no support for infoframes.
-+		 * CEA version 2 (CEA-861A) supports version 1 AVI infoframes,
-+		 * and optional basic audio.
-+		 * CEA version 3 (CEA-861B) supports version 1 and 2 AVI infoframes,
-+		 * and optional digital audio, with audio infoframes.
-+		 *
-+		 * Since we only support generation of version 2 AVI infoframes,
-+		 * ignore CEA version 2 and below (iow, behave as if we're a
-+		 * CEA-861 source.)
-+		 */
-+		priv->supports_infoframes = connector->display_info.cea_rev >= 3;
-+
-+		if (priv->supports_infoframes) {
-+			/* We need to turn HDMI HDCP stuff on to get audio through */
-+			reg = TBG_CNTRL_1_TGL_EN;
-+			if (crtc_state->mode.flags & DRM_MODE_FLAG_NHSYNC)
-+				reg |= TBG_CNTRL_1_H_TGL;
-+			if (crtc_state->mode.flags & DRM_MODE_FLAG_NVSYNC)
-+				reg |= TBG_CNTRL_1_V_TGL;
-+			reg_write(priv, REG_TBG_CNTRL_1, reg);
-+			reg_write(priv, REG_ENC_CNTRL, ENC_CNTRL_CTL_CODE(1));
-+			reg_set(priv, REG_TX33, TX33_HDMI);
-+
-+			tda998x_write_avi(priv, connector, adjusted_mode);
-+			tda998x_write_vsi(priv, connector, adjusted_mode);
-+
-+			if (priv->sink_has_audio)
-+				tda998x_configure_audio(priv);
-+		}
-+	}
-+
-+	mutex_unlock(&priv->audio_mutex);
- 
- 	if (!priv->is_on) {
- 		/* enable video ports, audio will be enabled later */
-@@ -1465,7 +1538,7 @@ static void tda998x_bridge_mode_set(struct drm_bridge *bridge,
- 	 * it, otherwise reduce to limited-range.
- 	 */
- 	priv->rgb_quant_range =
--		priv->connector.display_info.rgb_quant_range_selectable ?
-+		priv->rgb_quant_range_selectable ?
- 		HDMI_QUANTIZATION_RANGE_FULL :
- 		drm_default_rgb_quant_range(adjusted_mode);
- 
-@@ -1663,33 +1736,6 @@ static void tda998x_bridge_mode_set(struct drm_bridge *bridge,
- 	/* must be last register set: */
- 	reg_write(priv, REG_TBG_CNTRL_0, 0);
- 
--	/* CEA-861B section 6 says that:
--	 * CEA version 1 (CEA-861) has no support for infoframes.
--	 * CEA version 2 (CEA-861A) supports version 1 AVI infoframes,
--	 * and optional basic audio.
--	 * CEA version 3 (CEA-861B) supports version 1 and 2 AVI infoframes,
--	 * and optional digital audio, with audio infoframes.
--	 *
--	 * Since we only support generation of version 2 AVI infoframes,
--	 * ignore CEA version 2 and below (iow, behave as if we're a
--	 * CEA-861 source.)
--	 */
--	priv->supports_infoframes = priv->connector.display_info.cea_rev >= 3;
--
--	if (priv->supports_infoframes) {
--		/* We need to turn HDMI HDCP stuff on to get audio through */
--		reg &= ~TBG_CNTRL_1_DWIN_DIS;
--		reg_write(priv, REG_TBG_CNTRL_1, reg);
--		reg_write(priv, REG_ENC_CNTRL, ENC_CNTRL_CTL_CODE(1));
--		reg_set(priv, REG_TX33, TX33_HDMI);
--
--		tda998x_write_avi(priv, adjusted_mode);
--		tda998x_write_vsi(priv, adjusted_mode);
--
--		if (priv->sink_has_audio)
--			tda998x_configure_audio(priv);
--	}
--
- 	mutex_unlock(&priv->audio_mutex);
- }
- 
-@@ -1747,6 +1793,7 @@ static void tda998x_bridge_hpd_disable(struct drm_bridge *bridge)
- }
- 
- static const struct drm_bridge_funcs tda998x_bridge_funcs = {
-+	.atomic_check = tda998x_bridge_atomic_check,
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-@@ -2011,6 +2058,7 @@ tda998x_probe(struct i2c_client *client)
- 
- 	priv->bridge.ops |= DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_DETECT;
- 	priv->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
-+	priv->bridge.interlace_allowed = true;
- 	drm_bridge_add(&priv->bridge);
- 
- 	return 0;
-@@ -2035,8 +2083,6 @@ static void tda998x_remove(struct i2c_client *client)
- {
- 	struct tda998x_priv *priv = dev_get_drvdata(&client->dev);
- 
--	drm_bridge_remove(&priv->bridge);
--
- 	if (priv->audio_pdev)
- 		platform_device_unregister(priv->audio_pdev);
- 
-@@ -2053,6 +2099,8 @@ static void tda998x_remove(struct i2c_client *client)
- 
- 	timer_delete_sync(&priv->edid_delay_timer);
- 	cancel_work_sync(&priv->detect_work);
-+
-+	drm_bridge_remove(&priv->bridge);
- }
- 
- #ifdef CONFIG_OF
 -- 
 2.25.1
 
