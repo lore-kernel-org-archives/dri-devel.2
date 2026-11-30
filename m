@@ -2,42 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CD4606A325
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9CA606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtjBlw+e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA5Xy5s/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7F7C110E0DA;
-	Mon, 30 Nov 2026 14:57:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D79110F143;
+	Mon, 30 Nov 2026 14:58:27 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 950FA10E0DA
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 14:57:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6931810F0BF
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 14:58:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1802860141;
- Mon, 30 Nov 2026 14:57:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0579A1F0089B;
- Mon, 30 Nov 2026 14:57:16 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A79C260141;
+ Mon, 30 Nov 2026 14:58:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75731F00896;
+ Mon, 30 Nov 2026 14:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796050637;
- bh=dYZ4bvbNd5Bt4Qfc9UeOY0XGIlC6i/EFTsNDdyDsJU8=;
+ s=k20260515; t=1796050700;
+ bh=nj72uDZtGr48bdIHCB4RuLlrK6fYA8XX9ElDRBzZ3j0=;
  h=Date:From:To:Subject:In-Reply-To:References:Cc;
- b=VtjBlw+e79QJS01/VikURofY8GqGBop9AKWptjjMsZx4LZt2GbvhExcQ6zcuMseq9
- 2tWyzYv0HHC+VVIOhbrCpW7a9nKFxFbTN1UOaLBsdSOzVyOLTqrMFO8V3opA/LRMSB
- QotFF13cr3+V9DTT6kaZQcERPp2V7HpmH6MMWS9e7XizjCvk6obRXPHaR5c2vfEz7P
- L8laah3AID9OW/QWPMQ1moryIlZwlvEwklN7L0irmauFdA+dR2eG/tOPRVQfNK4TgW
- O2nfTMZOHXsuMgkrP5nRsGxjpi2Bml1aE7FIkPNqoCdAWmw2ogTrstav8AcHDgYwWJ
- jY3yaacE37nng==
-Message-ID: <0829550ff12e1bc7fe1c4646bc35d62c@kernel.org>
-Date: Mon, 30 Nov 2026 14:57:14 +0000
+ b=LA5Xy5s/mlQfYzLYLgoNp1qkb7686uh6R89DaDMcxZfRahxNztjVE7kWqobexn6o/
+ 7dX6G2YNDtcflMAuFDpZ+zPY1Pgu4FJNGsL6/P+UmQWTSeooKRjDhHt6rJAgk35oxj
+ Ltrl1ojWjY9RMYFwOsIyjAJrreVDixajblS8Zy6UUz0pITVR0eY1Io4Kz8tMzkzg1u
+ hqFf+Ky6K0khl+uFJS6Jcr13V+B1LWG5axr4/TJftPiIMpZhUQPDp9c/sCDot4GAMK
+ viEP4XJkWylmsfRYImMphB9ARVafDYNYOpPm9pxeFX7JUgSiJLLW1DC3/XeNx+1/VC
+ NNNwV9Et1G8ag==
+Message-ID: <9c7cc2f32a96a91c6a8484f4f8bcfd3c@kernel.org>
+Date: Mon, 30 Nov 2026 14:58:17 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: =?utf-8?b?SmFuIENsYXXDn2Vu?= <jan.claussen10@web.de>
-Subject: Re: [PATCH v6 3/8] drm/connector: hdmi: Create the colorspace property
-In-Reply-To: <20261121160725.6344-4-jan.claussen10@web.de>
-References: <20261121160725.6344-4-jan.claussen10@web.de>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, "David
- Airlie" <airlied@gmail.com>,
+Subject: Re: [PATCH v6 4/8] drm/bridge-connector: Pass supported colorspaces
+ to the HDMI helpers
+In-Reply-To: <20261121160725.6344-5-jan.claussen10@web.de>
+References: <20261121160725.6344-5-jan.claussen10@web.de>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Javier
+ Martinez Canillas" <javierm@redhat.com>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>,
  "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime
- Ripard" <mripard@kernel.org>, "Simona Vetter" <simona@ffwll.ch>, "Thomas
+ Ripard" <mripard@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert
+ Foss" <rfoss@kernel.org>, "Simona Vetter" <simona@ffwll.ch>, "Thomas
  Zimmermann" <tzimmermann@suse.de>
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -59,12 +67,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-On Sat, 21 Nov 2026 17:06:55 +0100, Jan Clau=C3=9Fen wrote:
-> HDMI connectors initialised through drmm_connector_hdmi_init() do not
-> expose the colorspace property, so userspace cannot signal colorimetry
-> such as BT.2020 for HDR output. KWin, for instance, does not offer HDR
-> without it.
+On Sat, 21 Nov 2026 17:06:56 +0100, Jan Clau=C3=9Fen wrote:
+> Add a supported_colorspaces field to struct drm_bridge so HDMI bridges
+> can declare the colorimetries they support, and pass it on to
+> drmm_connector_hdmi_init() so the colorspace property gets created.
 >=20
+> Suggested-by: Javier Martinez Canillas <javierm@redhat.com>
 >=20
 > [ ... ]
 
