@@ -2,95 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E31B606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E67606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7MKmje/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bSrH/HPW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D42710E7A0;
-	Mon, 30 Nov 2026 13:51:51 +0000 (UTC)
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com
- [209.85.210.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F06510E7A0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:51:45 +0000 (UTC)
-Received: by mail-ot1-f52.google.com with SMTP id
- 46e09a7af769-862b76e3c8cso4571265a34.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:51:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796046704; cv=none;
- d=google.com; s=arc-20260327;
- b=fm+R7djtuqO2PDYYKhl5Xq6ILdKq3u9OZ+R5TeckWDLhprY0fsDP4C/AY+Htmm7j4N
- YTOgiHXV6omsNtCMqPuuOpdXpQqaJW/HM7N48YlqLk3ttJkggktIqNytWsUnwq/VOgPy
- KmRNvJCoi+O5cne1Uwdbm3wj3a/0c/v8pauDm2daE+9D3SQ66qLSBjuMtf+oOpdkTahS
- Dk8qxW2gGa9Stk4k8YS+fvBKdNBMB/Rmlq8XTcuFX9vKw0rn4ydFxpFyCE/FZE76o1Z5
- EcKHaf3y0oloNqT7mk2KCJP+0W0iGKvmDX5zCyy05CiD8tFfEco1lKiikDIAPe/DgTU4
- xE0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=h364w4mS1bX6R8LSVHw+SL+F5MYJE0jsb2qDP7V2Oks=;
- fh=ilLqXmjNRPIr55pJvOutiHz7t1Zv8JnNLtrTdWam73g=;
- b=Jy2zvV+QgKkmuyhbSALp7Oii4wSin/XQqIXXsHx/bpRzemn/3605RqKNxO9ZeSBW+L
- fDcFtNXU2kR9ymW21lN6/gzUi77ZtsaEJPGt7ozdJ2+HS/DoMAr99Whd47Nc2o6a3Zgt
- sFNhgxBrjuJ5YGAY63gDzmqlXkRI3mPRmNpdz5YOUVNJkdvPqp0aTldbg6uLGiKL3drj
- YH38xVRe9OEGGdkK/nQU3PjD93/BsBqZgKlVqiWYyM8PofCgBB4/kkfl8Ua3JxfASXi1
- AwXxJZqPfZYY7Qtymk23s4GEykapuJbIBXBHwkp4VY8kSxh5yzUmkrJdRaIiu3eohvjJ
- 55KA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id D7BE410EF7C;
+	Mon, 30 Nov 2026 13:52:25 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFE8D10E8D1;
+ Mon, 30 Nov 2026 13:52:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796046704; x=1796651504; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=h364w4mS1bX6R8LSVHw+SL+F5MYJE0jsb2qDP7V2Oks=;
- b=n7MKmje/QH37vt+B8KE43pp0UIz1W+5I0chXGEOPRV8TccpXOwPhW9xAM+wWgWsRcH
- 6M6xxXF+9IbKbzR8SaB47IdWf68cQJFJo9x7QtUC5zbucS68uA0ohzMZSaDLWywzkMc8
- WphLETQybhV/JC+bExVqSUFH2aiOKbRjcxnoGA9T0Ocvdsx80t+TK8Mp9n0w0oXYq11P
- FJJJ/a0z547uyYuwkkPfTtCJ0UagK+23sQoK4aMoGfAt15VzE1KGpyMG6+BzpfXKKi8+
- QVfdXmbltwHvaX5j7fwVMpIU7EAnMJS57EwNUeBc3ja1r0kS2SFIT7A5mJ0RztAYfaka
- ThSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796046704; x=1796651504;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=h364w4mS1bX6R8LSVHw+SL+F5MYJE0jsb2qDP7V2Oks=;
- b=vVYSjQ2LwhxPWFxuVAYbyTYJKfoxCNSGw+GHz/ui8wV+EbxwSyiDnOsbOZjeh4EoJZ
- kKTTSEBZZM5gIjleg5KuvErzmNGZU0LdVn4YW1TiD7pjkE4WDKVl59BMDQ/J/HFJM2wg
- ivltxymthztKtpCMY4MGvzpDXGC+I7ZvBOT9/78aUipGpsGlyWXBSqFcDG/XUAGaZ15M
- RwZ/9A3bGb/AAfGjcYXtxDwGfQMiblMdCBZfdikNn7kd8WAYTP3GPxuJ1XIfm4/DzrLs
- 4sku0TsyiW8H5dbk2X45tMzqfkhIx82Cjx3CM0zC9bsWA7O9m7zUy2nQrmETk+GNm1fV
- ISrw==
-X-Gm-Message-State: APuU4Z+EA+ZqVdzLYfT/KFcmKOmmptyAQ3Kr4YzjceHHvxVrs028a9HW
- f7DvmAEyZmfpcYkN/Bfkt/ZC040yB4A8UwqCULj6X5zrNw696hl8V71mRiDUcpTbj0OaWxke7yf
- FaScTQ0BfI5uRjnF4bGm+5VcYwuLupfA=
-X-Gm-Gg: AZFdTZfhcgPJXYqV+W8zumIjRl4DNkLcQyfYYb2vGy7tPnCV+/UQj/Yc7okmb5Ai/vi
- TD/VNsqziNdF+vP2T2YtjYoEZ6DWTq1l+WzeC5Ic6KkKHn1iWISBW99dIG2ToQWDJK0VO50e2Qx
- Qxs/7CeOJYEuzCmgYzJuFSrOb9ydb/T9OugkEXijjL6TNbomTeN09Z9rOd1ntfYLHwQFcMRUomf
- KXKJOaHyjQVa6DPzk92CPVfwUtPWh7uO1l93V9qcJc8u2xz5PDl9qth7Q5q3Q5UWkVK728CRPVW
- qC4L4CqWQYOTeTo6A5Lfro+OZZzfw33kK7bzlU5/0YbfF+TlEC7awi0HbstBI0TkX9Zt+Ogvuau
- 3DV5JbXX0iRdmZwRrTWUWJynCYtycb9IY+VJgFK5DPASmK5nlwPkADKBgPokQIcOW+5MH/ZVDEX
- uR18mc7t07k2LZLzusrijZlP7qi5CjyzI=
-X-Received: by 2002:a05:6808:30a2:b0:4e9:eb70:b98 with SMTP id
- 5614622812f47-57a0ab30018mr36183781b6e.32.1796046704164; Mon, 30 Nov 2026
- 05:51:44 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796046740; x=1827582740;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=MjxkRDYPO9XtAVAPTG/WXZjK19sHR5ZoEfnlxS8JxJQ=;
+ b=bSrH/HPWdSoFcyNgQMrVDC4vlCu5IOcqO/+49TQWQVaJemRFuCz36mKg
+ FYV649PY/5bGyD8mrpa5mUT3jKkq2yGFTuuzb3NSFbzohOmf51J7Fzf3x
+ erD5s5QI/ahHUq13NQva6rikEPJ87akdqo98IcyBqtpBnNB524Dyxy8gv
+ FcrKmHQGO5B/jvX8Yar4r5CI1JsfQP+uJaO68rgoCmnO43Id8wSMXDtLq
+ ARX2OD+iIuIHjRnJD4AKUeOC//Qox3yu090e+/djhOLXSMNqIjU/r3wsb
+ XyVzK20r2j8KIM1FsLKlxh3EHCvemFqVZgh+3Mpi/UXPCcnbSP1g3+JV6 w==;
+X-CSE-ConnectionGUID: 05yLgm9tQdq/1KBkYWr8Yw==
+X-CSE-MsgGUID: FrstTbbEQwap8mKzDsczzg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4768714"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4768714"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 05:52:19 -0800
+X-CSE-ConnectionGUID: FSO5HuZUS8KwuqwTJ6UDjw==
+X-CSE-MsgGUID: KKW1qbLhSmmTps0G+Yl2ew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="14943652"
+Received: from nitin-super-server.iind.intel.com ([10.190.238.72])
+ by fmviesa013.fm.intel.com with ESMTP; 30 Nov 2026 05:52:16 -0800
+From: Nitin Gote <nitin.r.gote@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Nitin Gote <nitin.r.gote@intel.com>,
+ Stanislav Kinsburskii <skinsburskii@gmail.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellstrom <thomas.hellstrom@linux.intel.com>, linux-mm@kvack.org,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH] mm/hmm: fix premature -EBUSY in
+ hmm_range_fault_unlocked_timeout()
+Date: Mon, 30 Nov 2026 20:01:49 +0530
+Message-ID: <20261130143148.2164561-2-nitin.r.gote@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261112154520.151617-1-hjf3108@gmail.com>
- <55c2f09b-71b7-4aba-8f87-58f98aaf9e13@suse.de>
-In-Reply-To: <55c2f09b-71b7-4aba-8f87-58f98aaf9e13@suse.de>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Mon, 30 Nov 2026 21:51:07 +0800
-X-Gm-Features: Aa3M54pQnF0aoj4Y3s1oikieCriFYFU8lVPcG6gqPqYdizIwXtzuxBfgT-3xt_I
-Message-ID: <CABOQOSXwV1hnnCBXGhJXYjUx3d=KsxW6Rbfu_tpdUZEfzZS7xg@mail.gmail.com>
-Subject: Re: [PATCH v6] drm/tiny: trigger5: Add MCT Trigger 5 USB display
- driver
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, cyrozap@gmail.com, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- open list <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,111 +67,82 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+hmm_range_fault_unlocked_timeout() starts its retry deadline before
+mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
+before calling hmm_range_fault_locked(). Both calls can sleep for a
+long time if another thread is invalidating or holds mmap_lock for
+write. Today, if that sleep is longer than the timeout, we return
+-EBUSY without even trying the fault, although nothing invalidated
+our range.
 
-On Fri, 27 Nov 2026 at 17:49, Thomas Zimmermann <tzimmermann@suse.de> wrote:
->
-> Hi,
->
-> I think the driver looks much better now. I left a few notes below that
-> you might want to address.
->
->
-> Am 12.11.26 um 16:45 schrieb Jie Feng:
-> > From: Ho Jie Feng <hjf3108@gmail.com>
-> >
-> > Add a DRM driver for MCT Trigger 5 USB display adapters.
-> > This supports USB 3 to HDMI/VGA displays adapters with
-> > trigger5 chipsets from j5create, StarTech and various others.
-> >
-> > The driver implements modesetting and USB framebuffer updates,
-> > connector detection, and EDID retrieval.
-> >
-> > The protocol is based on reverse-engineering work by Forest Crossman
-> > (cyrozap) at: https://github.com/cyrozap/mct-usb-display-adapter-re
-> > and usb packet captures between the Windows driver and the device.
-> >
-> > Only the HDMI path has been tested. VGA selection is inferred from the
-> > absence of USB audio interfaces.
-> >
-> > Tested on JUA355. The list of USB device IDs are taken from the
-> > Windows driver INF.
-> >
-> > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> > ---
-...
-> > +static void trigger5_plane_atomic_update(struct drm_plane *plane,
-> > +                                      struct drm_atomic_commit *atomic_state)
-> > +{
-> > +     struct drm_plane_state *old_state =
-> > +             drm_atomic_get_old_plane_state(atomic_state, plane);
-> > +     struct drm_plane_state *state =
-> > +             drm_atomic_get_new_plane_state(atomic_state, plane);
-> > +     struct drm_shadow_plane_state *shadow_plane_state =
-> > +             to_drm_shadow_plane_state(state);
-> > +     struct trigger5_device *trigger5 = to_trigger5(plane->dev);
-> > +     struct trigger5_transfer *transfer;
-> > +     struct trigger5_bulk_header *header;
-> > +     struct drm_rect current_rect, src_rect, clip;
-> > +     struct iosys_map data_map;
-> > +     size_t payload_len;
-> > +     int width, height, lines_per_urb;
-> > +     int idx, y;
-> > +
-> > +     if (!drm_atomic_helper_damage_merged(old_state, state, &current_rect))
-> > +             return;
->
-> Never use _damage_merged in your display update code. (^1) Userspace
-> supplies damage rectangles for ares that have changed in the current
-> frame. Merging them creates a bounding box around all of them.  IOW you
-> add areas that have not changed.  For example, have a blinking cursor
-> near the lower left corner and move the mouse around the window's
-> menubar, and your driver easily transfers half of the screen or more for
-> nothing.
->
-> Therefore always iterate over the damage rectangles and handle them one
-> by one. Don't be concerned with overlapping damage regions. I did some
-> tests with Gnome and could not find any operlaps. It appears that Gnome
-> already submits an optimized list damage regions.  Overlapping can also
-> be detected algorithmically and filtered out by our damage handlers.
-> But a merged bounding box cannot be optimized.
->
-> ^1: White lie, as we use _damage_merged for ast's cursor. But this code
-> really is different.
-After some testing, it does not just accept 3 rects per vblank, that
-was me misremembering the tests for full screen updates. It can accept
-many small rects per screen update. However, I could not find a way to
-make sure a batch of rects is sent atomically, but it is guaranteed
-that tearing will not occur within a rect update, so I think it should
-keep _damaged_merged in this case?
+The open-coded loops that the helper replaced only checked the
+deadline after hmm_range_fault() had actually returned -EBUSY,
+so lock waits never consumed the retry budget.
 
-...
-> > +     if (mode->hsync_end <= mode->hsync_start ||
-> > +         mode->htotal <= mode->hsync_end)
-> > +             return MODE_H_ILLEGAL;
-> > +
-> > +     if (mode->vsync_end <= mode->vsync_start ||
-> > +         mode->vtotal <= mode->vsync_end)
-> > +             return MODE_V_ILLEGAL;
->
-> You don't nee that basic stuff. See [2]. Just test for hardware specifics.
->
-> [2]
-> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/gpu/drm/drm_modes.c#L1652
-If I understand this correctly, the check here is only for < and not
-<=, so I need to keep the = since hardware doesn't support zero sync
-or zero back porch? I can switch this to a == in v7.
-> > +
-> > +     if (trigger5_mode_buf_len(mode) > TRIGGER5_MAX_FRAME_SIZE)
-> > +
-...
-Best regards,
-Jie Feng
+This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
+one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
+notifier waits for a hung job to time out. Another thread repinning
+its own userptr waits behind it for more than
+HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -EBUSY:
+
+  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
+  xe/xe_ioctl-CRITICAL: error: -16 != 0
+
+Keep the retry timeout, but check it only when hmm_range_fault_locked()
+returns -EBUSY with mmap_lock still held, i.e. on a real invalidation
+collision. This restores the behaviour callers had before the
+conversion, and keeps the deadline reset when a fault drops mmap_lock.
+
+Assisted-by: LLM
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
+Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
+Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Cc: linux-mm@kvack.org
+Cc: dri-devel@lists.freedesktop.org
+Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+---
+ mm/hmm.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 9871d3c3cd07..e520424394af 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -815,15 +815,15 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 			return -EFAULT;
+ 		}
+ 
+-		if (timeout && time_after(jiffies, deadline)) {
+-			mmap_read_unlock(mm);
+-			return -EBUSY;
+-		}
+-
+ 		locked = true;
+ 		ret = hmm_range_fault_locked(range, &locked);
+-		if (locked)
++		if (locked) {
+ 			mmap_read_unlock(mm);
++			/* Only invalidation collisions count against the timeout */
++			if (ret == -EBUSY && timeout &&
++			    time_after(jiffies, deadline))
++				return -EBUSY;
++		}
+ 	} while (ret == -EBUSY);
+ 
+ 	return ret;
+-- 
+2.50.1
+
