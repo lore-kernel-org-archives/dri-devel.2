@@ -2,88 +2,109 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12B4606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C07606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z66IVSXB
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=qrxTbMzz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=lnmgE3QI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 169D210EEFB;
-	Mon, 30 Nov 2026 11:43:27 +0000 (UTC)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
- [209.85.218.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D984D10EEE7
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:32 +0000 (UTC)
-Received: by mail-ej1-f44.google.com with SMTP id
- a640c23a62f3a-c51d158acc6so467543566b.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796038951; x=1796643751; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
- b=z66IVSXBlSILRN2igSoK5N1Vl6upCbTM5tvhIrbm8rzZ36+FIs9Y7FW/3Hcc+8VBw5
- q6XCqG54jIwTe9mxI00qoEngaUHKJk7x3mwukGB6IYa93e2yIMvKnJAE/NuWZf4yQKkB
- Q3vzayXT1yxoVF2d8b80DtKASqpj4qFx+zM1zyHYm1axjRGh4zve1Oc7+N9PSNreFpm0
- sMUvIDFD2bE214Wa0o04TjMnxNgy83rMY27QRSPNhYHzRZ4f2AcFMjQEsa+3rNd0I1dQ
- UEL071QYqFqi9R7+57TMkK2ZIN5qIZkUNNzan8bMxovoQSlvTFDFJHBdBpUyGq7GzwDp
- Zw+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796038951; x=1796643751;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
- b=w6X8aOqu8Ksd+rJhq52hKMG4vz66u9xJjqMyehEok3dxKXNUUyIgTGXkwQpSVep+EG
- NCcsqQZJgnflDBhDFARYIrDTiXlAwEtcZHZ9f9rthC/kSkbf5Bf94cocfNJLqyhPoW76
- N7AnnEOeiHgkWdwpeJctgWKAiOi3UH5aZ7t99waPtNttSUc8d8Tv/64tlST3j+L519BJ
- c5v93gM0q54JvMj1f7Vz0VsE6KecudT5Emr84Z2ngkorSzr0sGvLb5WeOcpQFU5pwc3a
- HX25PMXBgQeWDOteCBXuC/0cK3LwryevPkSaD8XxK0eol4sZUjsrlqXmTxB1MR2TJya4
- ESVw==
-X-Gm-Message-State: APuU4Z+RJSCPF0qr3YXEtyjeP4C83ZSwYYKx7c0bGrmwgMKdns2qpnfb
- j60rxtx7DUFtB9Sr/c6J1fwl8trUkU8Za6QqoAEvo290S/E+qQPB4pwZ
-X-Gm-Gg: AZFdTZfZKn41aaQFFn2Nnq/laDo3TI5hcdFUN9hAsNRxMLPT0cCuykyBKsOTbfMzb7K
- hFS5n/vyD5EGciCaj5oN14dEsMzxphMFPV85Nr3sNJoI+wW3U2UuAc68/0vJt0FkD5tvDELe3aM
- /T7Up8WrpIqwwiMAqUHDzXJDW/rThRQDJHgjhl2AqoEetHgnXuUmvZBJrDtTFJkokVRrbGFQpN1
- uFzZgH/M7f/WRX3hZ5IvvUq/Jc06cEq+TQWbgm5hHYkmua8pvvCK5vJCE6BZbNt7K0nYgFS9RKQ
- yyCmE89C1sDzZNJC7drGUtdc9CXiWs4xGpmzvkqHfzf+sO5dfFYkDZU3kNS/9Uyz+BBlWB91kJc
- 3IrbOtGdASI9aVJ+p36Wwvq1IJp0oO9mY5Yikbe6XFac7u7bX8oTkYQci3pS7JK//LvDr8jgFfh
- jzGCmbd6V3kwv0WObFGEZI+UDxDpcmUrBhOcHzyH5B+MwEwm0LzzLlXh1KGrue+rlbYULv1rzbj
- aj7806jrL6WjuIkI6sqcH8PeG1FQVr76y1rAnVJgmVEeSVPM8glhGiOYSplaxuwCZtfMLn8ekUf
- ewegWUHu0Mb5zscei1YapBboXNEsVmjZrJIBGLa5LxfG/27F0B7ICrVPWGKiZJ8/8SVigZy7pU2
- 4S7yOyL0PNg==
-X-Received: by 2002:a17:906:365a:b0:c46:50c6:f737 with SMTP id
- a640c23a62f3a-c513a88d971mr2121266466b.31.1796038951192; 
- Mon, 30 Nov 2026 03:42:31 -0800 (PST)
-Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 03:42:30 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Mikko Perttunen <mperttunen@nvidia.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v9 10/13] dt-bindings: display: tegra: Document nvidia,
- contiguous-rgb-pins property
-Date: Mon, 30 Nov 2026 13:41:51 +0200
-Message-ID: <20261130114155.72920-11-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 43DFB10EEF8;
+	Mon, 30 Nov 2026 11:43:48 +0000 (UTC)
+Received: from fhigh-a4-smtp.messagingengine.com
+ (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6984E10EEF8
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:43:17 +0000 (UTC)
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id 83C8D1402D6B
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 06:43:16 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+ by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 06:43:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+ :cc:content-type:content-type:date:date:from:from:in-reply-to
+ :in-reply-to:message-id:mime-version:references:reply-to:subject
+ :subject:to:to; s=fm2; t=1796038996; x=1796125396; bh=M2zBNGFzV6
+ efolhQaBOJuOdJsq5jt+kB41pQ/FZ79+4=; b=qrxTbMzzh3qkZiKSvmNUjd+jNe
+ z2JJ0mtwbpv+w9/n9MXEh7N3vmmV8jj8snI5WloGesFgvJbhd5ognFFS67BXGyNd
+ 6SryZXQvS7SNcXC5plKzI6AmQjKESEGKJya5L+v8tywkaQw9+PsV+M2OdznoBoOR
+ PPqFzaMf677qyvpGNHkQUo/eV3IXBGOQ6g7bmAwFl8Zefo/ceBQWe0aMBVmnwSSw
+ tB293cyJbc0dp69vUSwuB/wsip4lMGksNS8JAyEFjlnUXPlPG4jfD+7Yp9NsbbmU
+ 9H9FECjAvAy/gyskc9WhqIRwDhQk8JJ76tvvX1jrdDVMNE32ier1vedNmUWw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:content-type:date:date
+ :feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:subject:subject:to
+ :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+ 1796038996; x=1796125396; bh=M2zBNGFzV6efolhQaBOJuOdJsq5jt+kB41p
+ Q/FZ79+4=; b=lnmgE3QIkkHV4gZQ2N4f6YyWlf17fYd2MgQkMXb8Mbt9/b5K7OR
+ UmWWmZvY4FMuGI6x3vaQ8Jv5rjyWIUPmRG5hJLTpUiTyNr4sc4vd4ckV4Jn7orLc
+ gbL+j/nbzXaItayCm6n8CHyMGPc3HP/G0KabUOxHpYBd3+wRHh3komlSQylGHQBL
+ UVJxAu4aWIaQqq9KB7Sk7/fxZj61WR3+RlpCU4YjgR3NKKKSPfYGpiywELiUeNUH
+ X36S06+MuT/hUjhoEWvF3KFm3TjCYa9E6lWl8Fy+FDQUD3aKlIZsv8ofobwYnQc2
+ q9SAflw3l7IfrUt3+8ZgNUd9qCVtuTF/JZw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796038996; d=jannau.net; mf=PGpAamFubmF1Lm5ldD4=;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm2:rsa-sha256:qAizB7TqbQUAgaWtHlP7FXxuuTBUt6rHo/osCFbH1UtmyUE
+ gVhkBcRveXkiVRz/6vtgckAa07b1i/NDc4DVb7jqqzwvMmS5dtlDE160mv8j5Aec
+ D7W8YlfiSoigcNZk6Zn+396zY1SV1Oxbh/7s3FPniAFckSbQnWuHkj5jBsI/Mav0
+ V4bCz2vkFtaXwlZtBaUbHEJcpJbhnnwQScng3yvmuuSD8KuM7+HwmcHy3RvF+OSf
+ kylTLrciRBy/2lk5hFX2yMN4VTlIas/8coAYrAXHHoi58a7RnNSyoCeo8S+JcjJB
+ GQgGg3k4Y3O8Qq2p2fJVsM+o+qhFpqF7qKxVY1A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=12;
+ hn=cc,content-disposition,content-type,date,feedback-id,from,
+ in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1;
+ h=sha256:cLdFQTU7VFt4TWebOHq8hNo5kAyYBhLmpfpdsdQzAGg=:J6cPdX+5x9Rn/fzohPRd8dofuHAam1Ijf34e93i38+I=;
+X-ME-Sender: <xms:VGENa9rEtrVfHz30Pggtc29Z9fMPqCa_gB4yEpV6qWV1pCmhW9Eu-w>
+ <xme:VGENa792J8Z2aT6M5ezrESrB1UYnGr1GbUoFnCGQ_d1LfB3Ay-y9mITQgLgw08H7A
+ bXDrC4Ewls12WMp_kpq41Ad7FMR76FGzCCj8xOS_-A6ZASOFA77eW1F>
+X-ME-Received: <xmr:VGENa73LhqcDLyXrsYcm-QRwD1kUFJPs4f5G80Cfbl66rgWjPhVtOr3tyCU9yyr-fs8NCGx2QIyUCeOnYmOPckTfhTxYOZUwZNo>
+X-ME-Proxy-Cause: dmFkZTGGD/IAmoYS9AVYiUP4XxDm3FdNDQ2qODwnu5+rUGe78rnzT8DLagS0oHcT16yyet
+ +xq6BxMcTxvSrgqcZplgVjKEbHlzQEClFwC0kmK5lFCajBO930dJm5eh3yH7gn6DD5tL5c
+ ooSBEQBCFrV/vwJigiWFeacZyfE11jqF9ll9OP/VW59QEbjsi4INO/PJHjVsu2xi2+puh2
+ lau0uK35kjunOEBKbh40TxIiGF+hTsU7RUsDit3SONBau/Dr/+j7Oy2jIR0ZKFdgRxrul6
+ BuvcuEJZS1CoagLjx2enlqRoOACUVyFQ/vxLMDe2sKJfGA6BE6HtpC8NM0K/oWCll2I9Qu
+ WELPvhLVBRUrkxPm4sQCGw7rVo9euUtIDICh5ygmimyM+TtmlaZTU//QaivZdAva8L3Tzs
+ bM9rRnozFI2MAhSPNBh/B9CeN6jIfdWmhib0SEJAp8tQa8EzFkOS4UDVqaZ5L3qOUdOYNK
+ lDnYIU8tl1DGBdYvWj5JE2eh0EwFU69sk7YdLdSj+0cZhBMscVzj4dGi7JkKICDZKkm0Kj
+ lkI8JNE5UThg6MWLNhNpwyxJG8NpLQfZWrHlFmU5DuyvdQ3w+nwUCvMWMMeG3+6vgKSx/t
+ BsyFcZJ1MOGzl4Me+0b/SUjm6MzVQfUia0ohJJ/k85hLd8PUMVlxkSltULsA
+X-ME-Proxy: <xmx:VGENa2BM8XAPZtp5RN0WJBQ6L1TtR5h7i_O2GgkarYnyWplr1qWtgA>
+ <xmx:VGENayBhvUws44J1GhC5OAOrTgz7X5l9mGvi5wLTB8XHUo7tKoGJKw>
+ <xmx:VGENa3PzCj4Cit-L-FOSeoCfILuwWWO8iGwQp0sxRBy_3MikbS2JjA>
+ <xmx:VGENa8OsJnaqbRvaZLidBHnNfb2vmxJPzkpB8QTzLrOLPg4_aKlMbw>
+ <xmx:VGENa5g1PTzSUqWRrfvd-Vqg47kt1lf0MtTXaayLDWNiVJveQzh2AjZo>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 06:43:15 -0500 (EST)
+Date: Mon, 30 Nov 2026 12:43:13 +0100
+From: Janne Grunau <j@jannau.net>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
+ handlers
+Message-ID: <20261130114313.GA41778@robin.jannau.net>
+References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
+ <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,46 +116,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document nvidia,contiguous-rgb-pins, which describes the type of panel
-wiring used for RGB.
+On Mon, Nov 30, 2026 at 10:17:44AM +0000, Alice Ryhl wrote:
+> Currently drm ioctl handlers return a Result<u32> where errors are
+> translated to negative numbers and values are converted to a
+> non-negative i32. The values above i32::MAX are considered erroronous
+> and mapped to -ERANGE.
+> 
+> While teaching the Rust for Linux course, we ended up discussing the
+> above after a student found it confusing and asked about this return
+> value. Of course, the students knew that the C side returns a signed
+> integer, so it's not clear what values about i32::MAX would mean.
+> 
+> Based on this discussion, I'm suggesting here that we change the return
+> value to Result<i32>. This means that there are two ways of returning a
+> negative value to userspace (either Err(err) or Ok(-x)), and that
+> userspace cannot distinguish whether the driver did one or the other.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+I'd argue that userspace is not the main problem but allowing more
+sutle variants of `Ok(EINVAL.to_errno())` in the driver may hide bugs.
+I'm not sure what happens if the the ioctl returns a random negative
+number and not a defined error. If that ends up in userspace's errno it
+is probably confusing as well.
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-index 69be95afd5627..4d14fae3d606a 100644
---- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-@@ -127,6 +127,18 @@ allOf:
-               $ref: /schemas/types.yaml#/definitions/phandle
-               description: phandle of a display panel
- 
-+            nvidia,contiguous-rgb-pins:
-+              type: boolean
-+              description: |
-+                Type of panel wiring used on the board.
-+
-+                Default is MSB, which corresponds to:
-+                LD[23:0] = {R[1:0], G[1:0], B[1:0],
-+                            R[7:2], G[7:2], B[7:2]}
-+
-+                If the property is set, corresponds to LSB:
-+                LD[23:0] = {R[7:0], G[7:0], B[7:0]}
-+
-   - if:
-       properties:
-         compatible:
--- 
-2.53.0
+Would be using `Bounded::<u32, 31>` as return value an option? Do we
+even have DRM ioctls that return a different value than `0` on success?
+If not and we don't foresee ever adding them we could simplify the
+return value to a plain Result.
 
+Janne
