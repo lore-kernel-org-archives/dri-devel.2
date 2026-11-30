@@ -2,42 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5E4606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 01:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C177E606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 01:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgWQFjOT
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WU68Buyg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 501AD10ED08;
-	Mon, 30 Nov 2026 01:48:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7CCB610ED08
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 01:48:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 19AEE41E73;
- Mon, 30 Nov 2026 01:48:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3631F00897;
- Mon, 30 Nov 2026 01:48:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796003306;
- bh=AK/730WPAiAdrGV+ziIH7ZzEgEeNmC816ezLJe6pIOk=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lgWQFjOTklLEI+jDtZgllKzcpuHWj0UZtouGQ/SyS/TzzbJfoLWkvVUOMxV+8Jjkq
- Os37pYeRtKTr5Bw/2EvOrX4CABp8dm9GXtgjM3yFuwyaH8KFpO679t13It7trRVgZZ
- RJzI1m/+763V/phewmOxifWUq5WXLQqspwFK3YOl9ne1WwgWBQiTBz6WEchTxksYcg
- KRjCca07YPkrBc9tYPKZoB9Tm6oghSnWx949giGzAdTsPIH4zYibNwi+vgkPGFm/zs
- vppGlqfHwf7m0QATw/QinHPK7wqwR48wHewJ2xQNF9udYOZaE4hrRk++bxhHQ4mnDN
- 0aB0ZE16Qzmqw==
-Message-ID: <sashiko-outbox-240223@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V1 3/4] accel/amdxdna: Handle AIE4 firmware notifications
-To: "David Zhang" <yidong.zhang@amd.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261130014038.712239-4-yidong.zhang@amd.com>
-References: <yidong.zhang@amd.com>
- <20261130014038.712239-1-yidong.zhang@amd.com>
- <20261130014038.712239-4-yidong.zhang@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 01:48:25 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2DBAE10ED3E;
+	Mon, 30 Nov 2026 01:49:11 +0000 (UTC)
+Received: from mail-m12888.netease.com (mail-m12888.netease.com
+ [103.209.128.88])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A1FC610ED3E
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 01:49:03 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 566c69bf2;
+ Mon, 30 Nov 2026 09:49:00 +0800 (GMT+08:00)
+Message-ID: <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+Date: Mon, 30 Nov 2026 09:48:47 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+ <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa22a241fd303a7kunm7261fa97131dd6d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTENJVkIfTh1MGhpIH0gYTVYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=WU68BuygVuuKZf6FkxZrmw57Wr59VfBv+U1ikhHkgX+O0kFrGoNxuQDsZ0bxihryngY28HLkZn51eDReLA71SzXgvNR+eI/NKdUkDxHH0bK832AfUxjds0h1F4d2C6TmP9LI2mjNwXNImnWUoYBp0nugd+8vx0P+c6FJMyFnihg=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,71 +62,65 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] accel/amdxdna: integer overflow in mailbox_get_msg() [1]
---
+Hi,
 
-commit 947637099961f0f7905dd904b64d8a95cfacaf39
-Author: Nishad Saraf <nishad.saraf@amd.com>
+On 11/30/2026 12:40 AM, Francesco Saverio Pavone wrote:
+> Hi Jiaxing,
+> 
+> Thanks, that fills in a lot.
+> 
+>> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
+>> none of these faults across 16 boots in September (7.3.0-rc3-next). I
+>> suspect clk_disable_unused gates the VOP clocks before the module gets
+>> a chance to load, though I haven't verified that yet.
+> 
+> With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
+> stall timeouts, long before the late initcalls that switch off unused
+> clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
+> DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
+> the command line:
+> 
+>  (nothing added)     no rk_iommu errors
+>  clk_ignore_unused   no rk_iommu errors
+>  pd_ignore_unused    two stall timeouts and a page fault at 13 s
 
-accel/amdxdna: Handle AIE4 firmware notifications
+For clk_ignore_unused and pd_ignore_unused, see this series:
 
-This commit adds an optional mailbox handler for message ID 0 firmware
-notifications and uses it on the AIE4 management channel to reset contexts =
-on
-context errors.
+https://lore.kernel.org/linux-clk/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
 
-> diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdx=
-dna/amdxdna_mailbox.c
-> index c4701b2703d7b..cd65ca74077bd 100644
-> --- a/drivers/accel/amdxdna/amdxdna_mailbox.c
-> +++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
-[ ... ]
-> @@ -302,6 +304,15 @@ mailbox_get_resp(struct mailbox_channel *mb_chann, s=
-truct xdna_msg_header *heade
->  	u32 slot;
-> =20
->  	msg_id =3D header->id;
-> +	if (!msg_id && mb_chann->async_cb) {
-> +		ret =3D mb_chann->async_cb(mb_chann->async_handle, header->opcode,
-> +					 data, header->total_size);
+> 
+> In all three the module binds the VOP about 0.5 s after the late
+> initcalls, and the bind itself is clean. So with a module it looks like
+> the power domain being switched off, not the clocks, is what stops the
+> firmware window. One boot each, and all three had
+> drm_client_lib.active= set; a built-in kernel with that option still
+> shows the timeouts at bind.
+> 
+> I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
+> plus the page fault line on plain mainline. On mainline the same pair
+> comes back once about 13 s into the boot, which may be your "on every
+> DRM enable".
+> 
+> Quiescing at ExitBootServices sounds like the practical fix for now,
+> and it is probably worth raising with the firmware project for this
+> board too. The identity mapping would be nicer, since it keeps the
+> picture, but that is the get_resv_regions work in rockchip-iommu, and I
+> would rather hear from Robin or Joerg whether they want it done that
+> way.
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can header.total_size
-overflow msg_size in mailbox_get_msg() [1]?
+This looks more like some kind of hack.
+Why not just use iommu_map() to establish a 1:1 mapping?
 
-drivers/accel/amdxdna/amdxdna_mailbox.c:mailbox_get_msg() {
-	...
-	header.total_size =3D readl(read_addr);
-	...
-	msg_size =3D sizeof(header) + header.total_size;
 
-	if (msg_size > ringbuf_size - head || msg_size > tail - head) {
-		MB_WARN_ONCE(mb_chann, "Invalid message size %d, tail %d, head %d",
-			     msg_size, tail, head);
-		return -EINVAL;
-	}
-	...
-}
+-- 
+Best, 
+Chaoyi
 
-If firmware supplies a large header.total_size (such as U32_MAX - 7), the
-32-bit addition wraps to a small msg_size that passes the ring buffer bounds
-checks, allowing out-of-bounds MMIO reads in mailbox_get_resp().
-
-[1] https://sashiko.dev/#/bug/linux-651c2021-a4b0-4ec5-9ff6-66bd56f73027
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130014038.7122=
-39-1-yidong.zhang@amd.com?part=3D3
