@@ -2,43 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B94606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DE7606A336
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCSvpl6H
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=HXv5YWAx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BFCFE10E46B;
-	Mon, 30 Nov 2026 12:21:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF12F10E46B
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:21:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D909C61F9C;
- Mon, 30 Nov 2026 12:21:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BB691F00926;
- Mon, 30 Nov 2026 12:21:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796041275;
- bh=AbrQukLW3BDxddbYWvG43RksZQ1r3SY7TjHKgp2SkGo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=eCSvpl6Hjkb+KA+B9woCxUqT5MPIymvWjjEECmGeS9JSqLweGE6ujReOWFb558ZIJ
- Qcl1EGfZuxW+yrW1XdEboitSTYrs5xf/+yuYjxbosGqFaj8ZwKLbTwGX2HWaelmUt4
- YFuC1RA6TvK71b4BpevTn35dNXJ52ChnVBEMJ7DrteXM8k6NGvdQi1I8M712gpFkdO
- BJ4yfdYMuRfu4xj5Lj9uXKtvxb4bddW7sVy2YqbxDgQXR0b8zpUaPG7v+DNcfYUWHf
- SiVsFJwY8YrbGHH+jIhlHqwy5nM2ZX9xd8tcIyXk+aBoHJINQi3gwoR6sijvujHZpY
- j8cd9N2qPTxNA==
-Message-ID: <sashiko-outbox-241045@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 19/20] drm/bridge: analogix_dp: Handle HPD
- notification from downstream bridge
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261130115152.1797928-20-damon.ding@rock-chips.com>
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
- <20261130115152.1797928-20-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:21:15 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 369F510E4D4;
+	Mon, 30 Nov 2026 12:28:37 +0000 (UTC)
+Received: from mail-m158239.netease.com (mail-m158239.netease.com
+ [47.251.158.239])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BF4B10E4D4
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:28:30 +0000 (UTC)
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 56851a5d3;
+ Mon, 30 Nov 2026 20:28:25 +0800 (GMT+08:00)
+Message-ID: <ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com>
+Date: Mon, 30 Nov 2026 20:28:25 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drm/bridge: analogix_dp: Propagate errors from
+ runtime resume
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Alexandre Marquet <tb@a-marquet.fr>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ lvc-project@linuxtesting.org
+References: <20261125153958.1349811-1-n.zhandarovich@fintech.ru>
+ <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa22c6d886903a8kunm2f490392a553c9
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUxOVk4aGklCTU1JQx9PQ1YVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+ b=HXv5YWAx45OwiJgOQ5rjw0Forizd5WSY1AQ9cCa/VzhLrlmqrF4Of5LfaNFCtqIbbXgeHHvbeXg9qEiENsatPmZqfbeqfYPMwfszGezEYb2r9an+46YiVPOmCPI3njLHm6eqN5iUo4h3adYTNtNWCuqutRoxQ6ACjlupjMZ71XY=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=a9ZjXZbUul9i9AqH4xJLy3+X/znvn/VZjXb7ScW496c=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,202 +68,102 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/bridge: analogix_dp: stale detect status and redundant AUX
-  probes
-- [Medium] drm/bridge: analogix_dp: ignored wait_us in
-  analogix_dpaux_wait_hpd_asserted()
-- [Medium] drm/bridge: analogix_dp: bypassed HPD check in
-  analogix_dp_detect_hpd()
---
+Hi Nikita,
 
-commit 23ae2fa9f54b40e12639b8192ac7730ca3b660f6
-Author: Damon Ding <damon.ding@rock-chips.com>
-
-drm/bridge: analogix_dp: Handle HPD notification from downstream bridge
-
-This commit adds an HPD notify mode for pipelines where hotplug events come
-from a downstream bridge, muting native HPD interrupts and probing the sink
-over the AUX channel on HPD notifications.
-
-Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
-
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
-/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index e156fe9682582..04e9dc20fe86c 100644
+On 11/25/2026 11:39 PM, Nikita Zhandarovich wrote:
+> Stop controller initialization when platform or PHY power-on fails and
+> return the original error to the resume caller. Unwind the platform
+> power callback only after it has completed successfully, then release
+> the controller clock. Do not call phy_power_off() after a failed
+> phy_power_on(), since no successful PHY power reference was acquired.
+> 
+> Also stop and unwind platform power if setting the PHY mode fails.
+> 
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+> Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
+> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+> ---
+> v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
+> 
+> Depends on patches 1 and 2 of this series, also on Alexandre Marquet's
+> Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
+> Without [1] or [2], propagating errors from old Exynos power_on() step
+> may break AUX access. Neither [1] or [2] is a part of this series on
+> purpose - therefore, these 3 patches must only be applied after
+> improvement [1] or [2] is committed.
+> 
+> This is an updated version of the patch suggested by "Pengpeng Hou"
+> <pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
+> up by Sashiko, specifically, an issue of possible unbalanced clock
+> disables. This patch was prepared using dependency [1].
+> 
+> [1] https://lore.kernel.org/all/20261027-drm-misc-next-manta-auxbus-v1-2-3a45c3cf531d@a-marquet.fr/
+> [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+> [3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
+> 
+>   .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
+>   1 file changed, 19 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> index 9d77c1d54a6d..3326b51aaeb5 100644
 > --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 > +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-
-[ ... ]
-
-> @@ -86,10 +86,29 @@ static void analogix_dp_init_dp(struct analogix_dp_de=
-vice *dp)
->  	analogix_dp_init_aux(dp);
->  }
-> =20
-> +static bool analogix_dp_probe_sink(struct analogix_dp_device *dp)
-> +{
-> +	u8 dpcd_rev =3D 0;
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_resume_and_get(dp->dev);
+> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
+>   		return ret;
+>   	}
+>   
+> -	if (dp->plat_data->power_on)
+> -		dp->plat_data->power_on(dp->plat_data);
+> +	if (dp->plat_data->power_on) {
+> +		ret = dp->plat_data->power_on(dp->plat_data);
+> +		if (ret)
+> +			goto err_disable_clk;
+> +	}
+>   
+> -	phy_set_mode(dp->phy, PHY_MODE_DP);
+> -	phy_power_on(dp->phy);
+> +	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
 > +	if (ret)
-> +		return false;
+> +		goto err_power_off;
 > +
-> +	ret =3D drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &dpcd_rev);
+> +	ret = phy_power_on(dp->phy);
+> +	if (ret)
+> +		goto err_power_off;
+>   
+>   	analogix_dp_init_dp(dp);
+>   
+>   	return 0;
 > +
-> +	pm_runtime_put_autosuspend(dp->dev);
-> +
-> +	return ret =3D=3D 1 && dpcd_rev !=3D 0;
-> +}
-> +
->  static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
->  {
->  	int timeout_loop =3D 0;
-> =20
-> +	if (dp->hpd_notify_mode)
-> +		return 0;
-> +
->  	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
->  		if (analogix_dp_get_plug_in_status(dp) =3D=3D 0)
->  			return 0;
-> @@ -931,6 +950,10 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge,=
- struct drm_connector *conne
->  	struct analogix_dp_device *dp =3D to_dp(bridge);
->  	enum drm_connector_status status =3D connector_status_disconnected;
-> =20
-> +	if (dp->hpd_notify_mode)
-> +		return dp->connection_notified ? connector_status_connected :
-> +						 connector_status_disconnected;
-> +
->  	if (dp->force_connected_mode)
->  		return connector_status_connected;
+> +err_power_off:
+> +	if (dp->plat_data->power_on && dp->plat_data->power_off)
+> +		dp->plat_data->power_off(dp->plat_data);
+> +err_disable_clk:
+> +	clk_disable_unprepare(dp->clock);
+> +	return ret;
+>   }
+>   EXPORT_SYMBOL_GPL(analogix_dp_resume);
+>   
 
-[ ... ]
+I think we would rather not see power_off fail, as that makes the
+error handling more complicated. Now that Marek has removed the
+power_off callback from the Exynos DP driver in [2], I think it is
+time to make power_off return void. I am quite sure the Rockchip
+side can accept that as well.
 
-> @@ -1287,6 +1326,17 @@ static void analogix_dp_bridge_atomic_post_disable=
-(struct drm_bridge *bridge,
->  		DRM_ERROR("Failed to enable psr (%d)\n", ret);
->  }
-> =20
-> +static void analogix_dp_bridge_notify(struct drm_bridge *bridge, struct =
-drm_connector *connector,
-> +				      enum drm_connector_status status)
-> +{
-> +	struct analogix_dp_device *dp =3D to_dp(bridge);
-> +
-> +	if (!dp->hpd_notify_mode)
-> +		return;
-> +
-> +	dp->connection_notified =3D analogix_dp_probe_sink(dp);
-> +}
+Note that your err_power_off path already ignores the return value
+of power_off, which also suggests it is not expected to fail.
 
-[Severity: High]
-Does probing the sink in analogix_dp_bridge_notify() instead of
-analogix_dp_bridge_detect() cause drm_bridge_connector_detect_ctx() to
-return the stale pre-probe status?
+Could you add this as a separate patch in your series too?
 
-drivers/gpu/drm/display/drm_bridge_connector.c:drm_bridge_connector_detect_=
-ctx() {
-	if (detect) {
-		status =3D detect->funcs->detect(detect, connector);
-		...
-		drm_bridge_connector_hpd_notify(connector, status);
-	}
-	...
-	return status;
-}
+Best regards,
+Damon
 
-drm_bridge_connector_detect_ctx() calls .detect() first, notifies the bridge
-chain with that result, and returns the pre-notify status. During initial
-driver bind or system resume, before a downstream HPD event runs,
-analogix_dp_bridge_detect() returns connector_status_disconnected even when
-analogix_dp_bridge_notify() immediately probes the connected sink at the end
-of the same detect call, leaving the display without modes because
-DRM_CONNECTOR_POLL_HPD does not re-poll.
-
-Because drm_bridge_connector_detect_ctx() always invokes
-drm_bridge_connector_hpd_notify(), every detection cycle also triggers
-analogix_dp_probe_sink() again. On a cable unplug or a detect call with no
-sink attached, analogix_dp_bridge_notify() ignores status =3D=3D
-connector_status_disconnected and analogix_dp_detect_hpd() returns 0, so
-drm_dp_dpcd_readb() performs all 32 AUX retries against a disconnected sink,
-stalling for ~650 ms and logging 32 dev_err("AUX CH cmd reply timeout!\n")
-messages per probe.
-
-In addition, drm_bridge_connector_handle_hpd() drops dev->mode_config.mutex
-before calling drm_bridge_connector_hpd_notify(), so a concurrent detect
-call can read the old dp->connection_notified value while
-analogix_dp_probe_sink() is still in flight. Finally, the commit message
-still states that the probe result is refreshed by both the notify and the
-detect paths.
-
-[ ... ]
-
-> @@ -1450,7 +1501,12 @@ static int analogix_dpaux_wait_hpd_asserted(struct=
- drm_dp_aux *aux, unsigned lon
->  	if (dp->force_hpd)
->  		return 0;
-> =20
-> -	pm_runtime_get_sync(dp->dev);
-> +	if (dp->hpd_notify_mode)
-> +		return analogix_dp_probe_sink(dp) ? 0 : -ETIMEDOUT;
-
-[Severity: Medium]
-Does analogix_dpaux_wait_hpd_asserted() ignore wait_us in hpd_notify_mode?
-drm_dp_aux.wait_hpd_asserted is expected to wait up to wait_us microseconds
-for the sink to come up without logging timeout errors, whereas a single
-analogix_dp_probe_sink() call fails immediately with -ETIMEDOUT and logs 32
-AUX timeout errors if the sink is still powering up.
-
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/=
-gpu/drm/bridge/analogix/analogix_dp_reg.c
-> index af5e5a8ec88d6..125f4fecbaa28 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-
-[ ... ]
-
-> @@ -533,16 +533,15 @@ int analogix_dp_get_plug_in_status(struct analogix_=
-dp_device *dp)
->  {
->  	u32 reg;
-> =20
-> -	if (dp->hpd_gpiod) {
-> -		if (gpiod_get_value(dp->hpd_gpiod))
-> -			return 0;
-> -	} else {
-> -		reg =3D readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
-> -		if (reg & HPD_STATUS)
-> -			return 0;
-> -	}
-> +	if (dp->hpd_gpiod)
-> +		return gpiod_get_value(dp->hpd_gpiod) ? 0 : -EINVAL;
-> +
-> +	if (dp->hpd_notify_mode)
-> +		return dp->connection_notified ? 0 : -EINVAL;
-
-[Severity: Medium]
-Is this dp->hpd_notify_mode check reachable when analogix_dp_detect_hpd()
-returns 0 unconditionally at the top of the function? Every caller of
-analogix_dp_get_plug_in_status() (analogix_dp_detect_hpd(),
-analogix_dpaux_wait_hpd_asserted(), and analogix_dp_irq_thread()) is
-bypassed or disabled in hpd_notify_mode, which also causes
-analogix_dp_set_bridge() to get 0 from analogix_dp_detect_hpd() and proceed
-with link training in analogix_dp_commit() even when dp->connection_notified
-is false.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130115152.1797=
-928-1-damon.ding@rock-chips.com?part=3D19
