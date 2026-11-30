@@ -2,52 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ACB606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1475F606A6AD
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nqf9Aek2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7eyY2j6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9628710E5E7;
-	Mon, 30 Nov 2026 11:40:52 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 3964010E5E7
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:40:46 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A33C51570;
- Mon, 30 Nov 2026 03:40:42 -0800 (PST)
-Received: from [10.57.72.109] (unknown [10.57.72.109])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6A5C33F86F;
- Mon, 30 Nov 2026 03:40:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796038845; bh=TZB9MDTA7zE8c3DlnYHj0T60oG/29siGTFWRfcD8vUY=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=nqf9Aek2iD/jJkYrIoKkF2pK9DUoyGckqZpQE38vSfBajpc7afBz5sQrOe6C25c6P
- WtusWz/hRpdRTZS6x7bbGrJ8mk5cZLQ6/4fUko+aBAVGFleFlWeMoP1ZKUxnrKpBN/
- K1LO66XykG9OD8bvDj+uHw8YF/LWQK8oYL0Vj4sU=
-Message-ID: <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
-Date: Mon, 30 Nov 2026 11:40:38 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 71FBD10E886;
+	Mon, 30 Nov 2026 11:42:25 +0000 (UTC)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com
+ [209.85.218.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E82110E369
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:42:18 +0000 (UTC)
+Received: by mail-ej1-f50.google.com with SMTP id
+ a640c23a62f3a-c50ac25cdd4so1279719566b.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:42:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796038937; x=1796643737; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=hs4JbBakgyYDlq4CXvnrleLTPCKiDcmj9n945qMJG/E=;
+ b=c7eyY2j6V/QZ9NC0GJJw7fcL7PWKFr2vYeYdiUTFmmNHhXrEmnGN0S5JTiN6qaqVZf
+ rOfwsF52GNKAVE8fFoG0yEFS7pG+IK6L+NmEczjDUcOm71sphm+MCLFMqEhHlVFN5F5o
+ JtOxa0UKBhgeO71PKxcOInKhUV1a6jqxVG+h3ONepLBDPAObenDYdWHKbp8g6l/6QhJt
+ YSzlX4IsGApKimDZEO2qY87vgwImBTFIEq1w7sPRQTVyvuQzqO9wCBjc8m+cGmAmCvGk
+ eBnyq+izGLU3I6neJtjSkRPQn7WDlVyum0gQrS0bqwwjGc9BJOH4IUksr0awt3gVIhPO
+ MbZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796038937; x=1796643737;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hs4JbBakgyYDlq4CXvnrleLTPCKiDcmj9n945qMJG/E=;
+ b=xZvzPoTT/MrxvScQuou+sO8UccSin/KXQkJmwCx3MtAkK3+HCvoo0zHjc6OeE26Dgq
+ tvLurZIBy/rM7Y2YYiiUmNiQsyrF9jBsbumSf5tOvG8zreEou6hIUWIFxXT0k/6W+xCd
+ na0ZeABJuckVWsLdKTFxLAN81Qu1X74TFE6qcjweRVElPcNJ2uN7AOJXeKBas3Iy+q/J
+ r89vKhp1W7PPD48/fYXEWFVFu/RgSOTcCxNEfH7KAQ3ZwPiEQ/YNKgLbkE+EF8NDhsPp
+ EgcQwQEixd34soRm8rxR7nZqKj4HgdDhInFgZRRLGgl+czb+07sTZzp84SqxrMq5AVNM
+ Klcg==
+X-Gm-Message-State: APuU4Z/iokc7AMYdaWLTs4ZXKkLXQbYi6NWhnVCk4w+Ge3qWQWLf3Yz9
+ tLhotBCR6buPlR67JjW8VA/lU6Qvs/mEqmc1opBw3OYzdcjBuQyU0VdS
+X-Gm-Gg: AZFdTZc1H5C7CDx1tql4xU/DrIDSFABBWEet1uLlmfhpxzgaeGVvoCRT94TG+lUEWDe
+ cFiRPKCiijIOSxs0C/lp9u+iP0WH9n2wBcSqJekNF8OJCeEsVQ8yCDMoBqTLno/60R3hV+8LvxT
+ x8IKTgi4k4Z7iy+llOtPceJyfOBL3eOJOfsW7iVa4E51gvniVosXClnp7rVoDnpA6A0b1sO7pYi
+ cozvdlwvQ3QePl40IqSkBcrkjlknpFNMlPajQc2zc9OhZqb0O6yTnNIgrmRZDIwv1R87KJE0rub
+ Tbp53u9VSmOuCVHaRnrtO4Qt+8FjKfehYAEiPcH/p5AT7ZhdHMqLjspiYlpYw+hbfjFXvwb/cC4
+ pENRsRFOaXLsgegkXZR2yVmFkdjaXdHwsOEwPf7y5bOmgJjnTFeC+ggiTV2Psnex3FKjGd4sJrs
+ FbSOgVACRM8SziDaDPPzbudOYOyvXFehgB1yW07Hsvk7YvANyoW4CJsDQ67NQUQgJRsk7EEE/EY
+ q45/BwhSjr3KW4tsIa8oLR9BX5cWYP176Nc6eC4jNfyO+n3coEunlT6qnTsKBrE130iY9/wZoaM
+ +bJ4qiGnv0aznvdZ/3IkC08Tq5UVv8WUB/wBcKbBQ0sbQHvT4T80JEZR+YDQgfcXaFyHWzgY43W
+ Rfhs34EV/rg==
+X-Received: by 2002:a17:907:a890:b0:c50:9432:b7e3 with SMTP id
+ a640c23a62f3a-c513aace654mr2938695366b.42.1796038936825; 
+ Mon, 30 Nov 2026 03:42:16 -0800 (PST)
+Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 03:42:16 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v9 00/13] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU
+ interface
+Date: Mon, 30 Nov 2026 13:41:41 +0200
+Message-ID: <20261130114155.72920-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
- Jiaxing Hu <gahing@gahingwoo.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,80 +92,186 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
-> Hi,
-> 
-> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
-> v7.4-rc4 logs this around the VOP bind:
-> 
->   platform fdd90000.vop: Adding to iommu group 7
->   ...
->   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
->   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
->   rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
->   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
-> 
-> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
-> and never stalls. The stall lines and a page fault come once more
-> about 13 s into the boot.
-> 
-> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
-> Robin pointed out that resetting the IOMMU while bootloader framebuffer
-> traffic is still going through is a problem of its own. Lucas Tanure's
-> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
-> 
-> What I traced here: the firmware leaves one window enabled (Esmart2 on
-> VP2) and it keeps reading its framebuffer. Paging is first enabled from
-> the IOMMU's runtime resume, the read faults because that address is not
-> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
-> the window is still running and faults again at once. A 7.2-rc5 tree
-> without that commit logs the same two lines. Jiaxing Hu's patch from
-> 23 Nov [3] does not change them either: both banks report paging
-> enabled, so its check does not trigger.
-> 
-> As an experiment, on a tree with Collabora's rockchip-devel on top, I
-> disabled that window, put VP2 in standby and waited for it before
-> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
-> and the two lines were gone in both. The hack does it from
-> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
-> post it for reference.
-> 
-> Where should this be handled? The driver has no get_resv_regions, so
-> iommu-addresses on a firmware framebuffer node would not help today.
-> The reset that Collabora's tree does in vop2_bind() comes after the
-> first paging enable: with it the page fault line is gone, the two stall
-> lines stay. Or is the firmware expected to turn the display
-> off?
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst 
-includes "Quiesce all DMA capable devices [...]". However if you do want 
-to properly support live splash screen handover then someone needs to 
-hook up all the relevant reserved region handling in the IOMMU driver. 
-The difference since 2023 is that we do now have common DT bindings and 
-core infrastructure to allow for doing that in a standard and fairly 
-straightforward way.
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
 
-Thanks,
-Robin.
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
 
-> One board, one firmware (EDK2 v1.1.1 for the ROCK 5B+). The plain
-> v7.4-rc4 log is from a single boot; the Collabora-based tree shows the
-> two stall lines on every boot.
-> 
-> LLM agents (OpenAI Codex and Hermes) wrote the instrumentation and ran
-> the boots on my board, and Claude helped write this mail. I went
-> through the traces quoted here.
-> 
-> Francesco
-> 
-> [1] https://lore.kernel.org/all/20230330131746.1475514-2-jagan@amarulasolutions.com/
-> [2] https://lore.kernel.org/all/20261114133738.52817-1-tanure@linux.com/
-> [3] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+---
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
+
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+---
+
+Svyatoslav Ryhel (13):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  dt-bindings: display: tegra: Document nvidia,contiguous-rgb-pins
+    property
+  drm/tegra: rgb: Parameterize configuration based on bus flags and DT
+    property
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
+
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  27 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 265 +++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++--
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 561 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   4 +
+ drivers/gpu/drm/tegra/dc.h                    | 129 +++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  57 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  68 ++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 +-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1604 insertions(+), 286 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
+
+-- 
+2.53.0
 
