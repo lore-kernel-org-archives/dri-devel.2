@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E4606A31D
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2746A606A332
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=mAsJGN6W
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=NEepFVUV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E415310ED4B;
-	Mon, 30 Nov 2026 02:08:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8565910ED4D;
+	Mon, 30 Nov 2026 02:08:46 +0000 (UTC)
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6D81310ED46
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:08:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A8C910ED46
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:08:38 +0000 (UTC)
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
- by www.nmnhosting.com (Postfix) with ESMTP id 0053642A36;
- Mon, 30 Nov 2026 13:08:23 +1100 (AEDT)
+ by www.nmnhosting.com (Postfix) with ESMTP id 1FDDA411A9;
+ Mon, 30 Nov 2026 13:08:31 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a; 
- t=1796004503;
+ t=1796004511;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=CHEPTAY0OIqErWskiUE1RPW9fuBVxKPs23f/OeEW3Is=;
- b=mAsJGN6WZKS4HMxlYaQYqO6GpSDdsrRkTkW7ERILnfN04m48W6WZptoGuQTyxi49QZijoz
- HTa4F5epcG4N9hXzuTT2SdlhQtlsCrFwSZYUOMfY40ftroxUrvZEiOQ1JkYFeHrh15fLbo
- 3sTn7SbdfIiABK5NlMzAWu2Yu1cSO2Rr5wNNDBjCFN+dq1bVUYfz5pitdWDKTLVQL0ySg3
- /s4aF4/CPo8npFQbFse3a6auSbaiE4LXHwZGFrjPwmWff/hFxbWBTtLI02cosW3HC1cpL2
- rTMuh/kZRkUhhPC2rucpwgx2Obpqamtv/52qb5zqz76V3LFjBwVmaSi7M+ZoFA==
-X-GPT-Reason: legitimate_technical_communication: This email is
- a standard Linux kernel patch submission which perfectly aligns
- with the recipient's known personal/professional identity
- (alastair@d-silva.org). The sender identity (alastair@d-silva.org)
- matches the From domain and the signed-off-by identity, and the
- content is a specific, technical documentation update for a device
- tree binding. There are no phishing indicators, no urgency/scare
- tactics, and the content is entirely consistent with the expected
- professional correspondence for a user at this domain.
+ bh=H1To/lK32nSJQIv7MtDIhzGQIxn3cpBlDKH1xuIG2B4=;
+ b=NEepFVUV9LMRufHvabHAOAffpUzkKrqYgIV8+jdhZOA7cCSCDfGLuj3vPw2G2vhaS1WLlI
+ P4InS5KQhctT4pB0fhjU+hpmpJTmewpx2MtyBk+UVC0rq+sjfG6J2E3vEPtsvRi6ZNDcvt
+ pofxxreyvhZDISiKx4U/R+fMSdvbhC2hAdJKPSWx1ZFJMdePsAneF2JjaTM1T1IZ6ZlCI2
+ 4v3EK+DKdOge4i2ySrDB0OVy1oQvXL2XWbTgGUYePoW1N1+XzZ/+8PbeUUQq+nQYDYyiGv
+ 4qYtEqhFucqHAzL+GVFx/DOLXn3z9WttQFVxiIf23VQ6vyP5Y86XAJXUoTCDcQ==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+ correspondence. The sender (alastair@d-silva.org) perfectly matches
+ the intended recipient mailbox (alastair@d-silva.org), and the
+ content is a technical "RFC PATCH" regarding "soc: sunxi: sram" which
+ is consistent with software engineering or kernel development.
+ There are no phishing red flags, no urgency tactics, no suspicious
+ links, and the From/Return-Path domains align perfectly with the
+ mailbox's known identity.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
  Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
@@ -53,10 +52,10 @@ Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
  Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 03/13] dt-bindings: display: sun4i: Document A733 TCON TOP, TCON TV,
- and HDMI
-Date: Mon, 30 Nov 2026 13:07:48 +1100
-Message-ID: <20261130020758.3593663-4-alastair@d-silva.org>
+Subject: [RFC PATCH 04/13] soc: sunxi: sram: Add A733 system-control RESCAL
+ support
+Date: Mon, 30 Nov 2026 13:07:49 +1100
+Message-ID: <20261130020758.3593663-5-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
 References: <20261130020758.3593663-1-alastair@d-silva.org>
@@ -82,496 +81,82 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Allwinner A733 TCON TOP1, TCON TV0, DW-HDMI 2.0
-controller, and TOP PHY bindings. The TOP PHY uses a syscon reference
-for RESCAL calibration.
+Register a syscon regmap for the Allwinner A733 system control block so
+consumers such as the HDMI TOP PHY can access the RESCAL calibration
+register.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../display/allwinner,sun4i-a10-tcon.yaml     |  19 +++
- .../display/allwinner,sun8i-a83t-dw-hdmi.yaml | 142 ++++++++++++-----
- .../allwinner,sun8i-a83t-hdmi-phy.yaml        | 148 +++++++++++-------
- .../display/allwinner,sun8i-r40-tcon-top.yaml |  44 +++++-
- 4 files changed, 257 insertions(+), 96 deletions(-)
+ drivers/soc/sunxi/sunxi_sram.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
-index 724d93b9193b..d556d8a1cdcc 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
-@@ -35,6 +35,7 @@ properties:
-       - const: allwinner,sun9i-a80-tcon-tv
-       - const: allwinner,sun20i-d1-tcon-lcd
-       - const: allwinner,sun20i-d1-tcon-tv
-+      - const: allwinner,sun60i-a733-tcon-tv
+diff --git a/drivers/soc/sunxi/sunxi_sram.c b/drivers/soc/sunxi/sunxi_sram.c
+index 2ccaeacf8c70..9651ed5c5c6c 100644
+--- a/drivers/soc/sunxi/sunxi_sram.c
++++ b/drivers/soc/sunxi/sunxi_sram.c
+@@ -328,6 +328,7 @@ EXPORT_SYMBOL(sunxi_sram_release);
+ struct sunxi_sramc_variant {
+ 	int num_emac_clocks;
+ 	bool has_ldo_ctrl;
++	bool has_rescal_ctrl;
+ 	bool has_ths_offset;
+ };
  
-       - items:
-           - enum:
-@@ -80,6 +81,9 @@ properties:
-   dmas:
-     maxItems: 1
+@@ -357,9 +358,15 @@ static const struct sunxi_sramc_variant sun55i_a523_sramc_variant = {
+ 	.num_emac_clocks = 2,
+ };
  
-+  power-domains:
-+    maxItems: 1
++static const struct sunxi_sramc_variant sun60i_a733_sramc_variant = {
++	.num_emac_clocks = 2,
++	.has_rescal_ctrl = true,
++};
 +
-   resets:
-     anyOf:
-       - items:
-@@ -254,6 +258,7 @@ allOf:
-               - allwinner,sun8i-r40-tcon-tv
-               - allwinner,sun9i-a80-tcon-tv
-               - allwinner,sun20i-d1-tcon-tv
-+              - allwinner,sun60i-a733-tcon-tv
+ #define SUNXI_SRAM_THS_OFFSET_REG	0x0
+ #define SUNXI_SRAM_EMAC_CLOCK_REG	0x30
+ #define SUNXI_SYS_LDO_CTRL_REG		0x150
++#define SUNXI_SYS_RESCAL_CTRL_REG	0x160
  
-     then:
-       properties:
-@@ -361,6 +366,20 @@ allOf:
-       required:
-         - dmas
+ static bool sunxi_sram_regmap_accessible_reg(struct device *dev,
+ 					     unsigned int reg)
+@@ -373,6 +380,8 @@ static bool sunxi_sram_regmap_accessible_reg(struct device *dev,
+ 		return true;
+ 	if (reg == SUNXI_SYS_LDO_CTRL_REG && variant->has_ldo_ctrl)
+ 		return true;
++	if (reg == SUNXI_SYS_RESCAL_CTRL_REG && variant->has_rescal_ctrl)
++		return true;
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-tcon-tv
-+
-+    then:
-+      required:
-+        - power-domains
-+
-+    else:
-+      properties:
-+        power-domains: false
-+
- examples:
-   - |
-     #include <dt-bindings/dma/sun4i-a10.h>
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-dw-hdmi.yaml b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-dw-hdmi.yaml
-index c43b02ec884f..9b9ef5853675 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-dw-hdmi.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-dw-hdmi.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Allwinner A83t DWC HDMI TX Encoder
+ 	return false;
+ }
+@@ -396,7 +405,7 @@ static const struct regmap_config sunxi_sram_regmap_config = {
+ 	.val_bits       = 32,
+ 	.reg_stride     = 4,
+ 	/* last defined register */
+-	.max_register   = SUNXI_SYS_LDO_CTRL_REG,
++	.max_register   = SUNXI_SYS_RESCAL_CTRL_REG,
+ 	/* other devices have no business accessing other registers */
+ 	.readable_reg	= sunxi_sram_regmap_accessible_reg,
+ 	.writeable_reg	= sunxi_sram_regmap_accessible_reg,
+@@ -424,7 +433,8 @@ static int __init sunxi_sram_probe(struct platform_device *pdev)
+ 	if (IS_ERR(base))
+ 		return PTR_ERR(base);
  
- description: |
--  The HDMI transmitter is a Synopsys DesignWare HDMI 1.4 TX controller
-+  The HDMI transmitter is a Synopsys DesignWare HDMI 1.4/2.0 TX controller
-   IP with Allwinner\'s own PHY IP. It supports audio and video outputs
-   and CEC.
- 
-@@ -27,6 +27,7 @@ properties:
-     oneOf:
-       - const: allwinner,sun8i-a83t-dw-hdmi
-       - const: allwinner,sun50i-h6-dw-hdmi
-+      - const: allwinner,sun60i-a733-dw-hdmi
- 
-       - items:
-           - enum:
-@@ -46,35 +47,22 @@ properties:
- 
-   clocks:
-     minItems: 3
--    items:
--      - description: Bus Clock
--      - description: Register Clock
--      - description: TMDS Clock
--      - description: HDMI CEC Clock
--      - description: HDCP Clock
--      - description: HDCP Bus Clock
-+    maxItems: 6
- 
-   clock-names:
-     minItems: 3
--    items:
--      - const: iahb
--      - const: isfr
--      - const: tmds
--      - const: cec
--      - const: hdcp
--      - const: hdcp-bus
-+    maxItems: 6
- 
-   resets:
-     minItems: 1
--    items:
--      - description: HDMI Controller Reset
--      - description: HDCP Reset
-+    maxItems: 3
- 
-   reset-names:
-     minItems: 1
--    items:
--      - const: ctrl
--      - const: hdcp
-+    maxItems: 3
-+
-+  power-domains:
-+    maxItems: 1
- 
-   phys:
-     maxItems: 1
-@@ -121,26 +109,98 @@ required:
-   - phy-names
-   - ports
- 
--if:
--  properties:
--    compatible:
--      contains:
--        enum:
--          - allwinner,sun50i-h6-dw-hdmi
--
--then:
--  properties:
--    clocks:
--      minItems: 6
--
--    clock-names:
--      minItems: 6
--
--    resets:
--      minItems: 2
--
--    reset-names:
--      minItems: 2
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - allwinner,sun50i-h6-dw-hdmi
-+
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 6
-+
-+        clock-names:
-+          minItems: 6
-+
-+        resets:
-+          minItems: 2
-+
-+        reset-names:
-+          minItems: 2
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-dw-hdmi
-+
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: Bus Clock
-+            - description: Register Clock
-+            - description: TMDS Clock
-+            - description: AHB Clock
-+
-+        clock-names:
-+          items:
-+            - const: iahb
-+            - const: isfr
-+            - const: tmds
-+            - const: ahb
-+
-+        resets:
-+          items:
-+            - description: HDMI Controller Reset
-+            - description: HDMI Sub-module Reset
-+            - description: HDCP Reset
-+
-+        reset-names:
-+          items:
-+            - const: ctrl
-+            - const: sub
-+            - const: hdcp
-+      required:
-+        - power-domains
-+
-+    else:
-+      properties:
-+        power-domains: false
-+        clocks:
-+          minItems: 3
-+          items:
-+            - description: Bus Clock
-+            - description: Register Clock
-+            - description: TMDS Clock
-+            - description: HDMI CEC Clock
-+            - description: HDCP Clock
-+            - description: HDCP Bus Clock
-+
-+        clock-names:
-+          minItems: 3
-+          items:
-+            - const: iahb
-+            - const: isfr
-+            - const: tmds
-+            - const: cec
-+            - const: hdcp
-+            - const: hdcp-bus
-+
-+        resets:
-+          minItems: 1
-+          items:
-+            - description: HDMI Controller Reset
-+            - description: HDCP Reset
-+
-+        reset-names:
-+          minItems: 1
-+          items:
-+            - const: ctrl
-+            - const: hdcp
- 
- additionalProperties: false
- 
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-hdmi-phy.yaml b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-hdmi-phy.yaml
-index 1b47f3d99a78..6d44365badf8 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-hdmi-phy.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-hdmi-phy.yaml
-@@ -21,25 +21,25 @@ properties:
-       - allwinner,sun8i-r40-hdmi-phy
-       - allwinner,sun50i-a64-hdmi-phy
-       - allwinner,sun50i-h6-hdmi-phy
-+      - allwinner,sun60i-a733-hdmi-phy
- 
-   reg:
-     maxItems: 1
- 
-+  allwinner,rescal:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Phandle to the RESCAL syscon node for PHY calibration
-+
-+  power-domains:
-+    maxItems: 1
-+
-   clocks:
--    minItems: 2
--    items:
--      - description: Bus Clock
--      - description: Module Clock
--      - description: Parent of the PHY clock
--      - description: Second possible parent of the PHY clock
-+    minItems: 1
-+    maxItems: 4
- 
-   clock-names:
--    minItems: 2
--    items:
--      - const: bus
--      - const: mod
--      - const: pll-0
--      - const: pll-1
-+    minItems: 1
-+    maxItems: 4
- 
-   resets:
-     maxItems: 1
-@@ -52,48 +52,88 @@ required:
-   - reg
-   - clocks
-   - clock-names
--  - resets
--  - reset-names
--
--if:
--  properties:
--    compatible:
--      contains:
--        enum:
--          - allwinner,sun8i-r40-hdmi-phy
--
--then:
--  properties:
--    clocks:
--      minItems: 4
--
--    clock-names:
--      minItems: 4
--
--else:
--  if:
--    properties:
--      compatible:
--        contains:
--          enum:
--            - allwinner,sun8i-h3-hdmi-phy
--            - allwinner,sun50i-a64-hdmi-phy
--
--  then:
--    properties:
--      clocks:
--        minItems: 3
--
--      clock-names:
--        minItems: 3
--
--  else:
--    properties:
--      clocks:
--        maxItems: 2
--
--      clock-names:
--        maxItems: 2
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-hdmi-phy
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: Reference oscillator clock (24 MHz or 26 MHz)
-+        clock-names:
-+          const: ref
-+        resets: false
-+        reset-names: false
-+      required:
-+        - allwinner,rescal
-+        - power-domains
-+    else:
-+      properties:
-+        allwinner,rescal: false
-+        power-domains: false
-+        clocks:
-+          minItems: 2
-+          items:
-+            - description: Bus Clock
-+            - description: Module Clock
-+            - description: Parent of the PHY clock
-+            - description: Second possible parent of the PHY clock
-+        clock-names:
-+          minItems: 2
-+          items:
-+            - const: bus
-+            - const: mod
-+            - const: pll-0
-+            - const: pll-1
-+      required:
-+        - resets
-+        - reset-names
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun8i-r40-hdmi-phy
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+        clock-names:
-+          minItems: 4
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - allwinner,sun8i-h3-hdmi-phy
-+              - allwinner,sun50i-a64-hdmi-phy
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 3
-+          maxItems: 3
-+        clock-names:
-+          minItems: 3
-+          maxItems: 3
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - allwinner,sun8i-a83t-hdmi-phy
-+              - allwinner,sun50i-h6-hdmi-phy
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
- 
- additionalProperties: false
- 
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun8i-r40-tcon-top.yaml b/Documentation/devicetree/bindings/display/allwinner,sun8i-r40-tcon-top.yaml
-index 7d849c4095a3..8ebb58d21d22 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun8i-r40-tcon-top.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun8i-r40-tcon-top.yaml
-@@ -43,6 +43,7 @@ properties:
-       - allwinner,sun8i-r40-tcon-top
-       - allwinner,sun20i-d1-tcon-top
-       - allwinner,sun50i-h6-tcon-top
-+      - allwinner,sun60i-a733-tcon-top
- 
-   reg:
-     maxItems: 1
-@@ -59,9 +60,13 @@ properties:
-     minItems: 1
-     maxItems: 3
- 
--  resets:
-+  power-domains:
-     maxItems: 1
- 
-+  resets:
-+    minItems: 1
-+    maxItems: 2
-+
-   ports:
-     $ref: /schemas/graph.yaml#/properties/ports
- 
-@@ -201,6 +206,43 @@ allOf:
-           items:
-             - description: TCON TV0 output clock name
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-tcon-top
-+
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: The TCON TOP interface clock
-+            - description: The TCON TOP TV0 clock
-+            - description: The TCON TOP AHB clock
-+
-+        clock-names:
-+          items:
-+            - const: bus
-+            - const: tcon-tv0
-+            - const: ahb
-+
-+        clock-output-names:
-+          items:
-+            - description: TCON TV0 output clock name
-+
-+        resets:
-+          items:
-+            - description: The TCON TOP interface reset
-+            - description: The video output subsystem reset
-+      required:
-+        - power-domains
-+
-+    else:
-+      properties:
-+        power-domains: false
-+        resets:
-+          maxItems: 1
-+
- examples:
-   - |
-     #include <dt-bindings/interrupt-controller/arm-gic.h>
+-	if (variant->num_emac_clocks || variant->has_ldo_ctrl) {
++	if (variant->num_emac_clocks || variant->has_ldo_ctrl ||
++	    variant->has_rescal_ctrl) {
+ 		regmap = devm_regmap_init_mmio(dev, base, &sunxi_sram_regmap_config);
+ 		if (IS_ERR(regmap))
+ 			return PTR_ERR(regmap);
+@@ -486,6 +496,10 @@ static const struct of_device_id sunxi_sram_dt_match[] = {
+ 		.compatible = "allwinner,sun55i-a523-system-control",
+ 		.data = &sun55i_a523_sramc_variant,
+ 	},
++	{
++		.compatible = "allwinner,sun60i-a733-system-control",
++		.data = &sun60i_a733_sramc_variant,
++	},
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(of, sunxi_sram_dt_match);
 -- 
 2.53.0
 
