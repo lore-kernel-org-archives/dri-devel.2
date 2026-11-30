@@ -2,130 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D978606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BBB606A335
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gSRhgxy8
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RX/mZjp2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bu4CPeO2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 84AFD10E5A6;
-	Mon, 30 Nov 2026 08:23:50 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010024.outbound.protection.outlook.com [52.101.56.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 869AC10E5A6
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 08:23:44 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jv/bgvBxSMflic6aH1EVQjSdTbJyfwzvKyZ1GpVIALvrzFT+TV3XUU0Kw4TgukFu8UZgFIEYnXFO4l+7Idcmw0xL8KTZZl55ZJZichTIMSVD7RuU64sbO+eW9QrQfI7+VhWvKk/YFLni5wIxnmn1CVJyUFTYgoq+OzuLU3J741PsDf4P/t6Fn4+zR0iykOjZjV9+MHFT+X/7rDzhqIlFFNPD7ZF93GUvAVIy8fz5f0fSGfslC9SVQtoJDYsrdR4DDc+sO/7hwNjgXUQsM6Rps4tXZfADPIogaYkdDXu5bi32vW1GX5S3cY2iJChT0lxRbsIb4pPY/7UTgVDjXMCqdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=veNViahuffY13pDmfXeVG8IsDbwEHHeJ9RknwF8mQ3g=;
- b=JvogNSgcQHo3dLxau5ltQloiH/OJeEhKzql0jKhI+0Bz/5dgkuL93TUED//MA2NTZPxx+uzj045RBOv2hBfjnIXDVZlj3ZsqwF/iLfGw36jnwhcdGkQGuCQwhXDzp0DQVnB38Tbz1gfFvt4hJMeN/nNlxM0LPO65qfRuwD2pfW+LnN1SzJ/qP/4ilQ740nNdUJ32DqVh6D5CJpNNoWvuLnZlkrd9Zy1DVDdYr5lPAiOQgUmIYgpegXLjC8PTzhjO1iPNTmEErI2RqfyWVS6LKzt3l5Fg4woAhwPyiWVZsxrJTy0HB/rT9dgJ7wufJdTCSkGVDJzFLx0xVd+n+1Q8lA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=veNViahuffY13pDmfXeVG8IsDbwEHHeJ9RknwF8mQ3g=;
- b=gSRhgxy8jRfqlo1XfdmV0f4nShat1HcThCWrbleXZ/sG+lOWcfwZYjkQfnpxKKh5QKyg3RI8qGAiAkrj3ROmzNWAdqQx+atfSd4AZIa2/Z0m+CIExmn3B/3FkbUs6nfA0SLFlMWpf2SSSLk/Evbmm09mTc/6xOSX0OwUiJ8Rauo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
- by CH3PR12MB8727.namprd12.prod.outlook.com (2603:10b6:610:173::19)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 08:23:37 +0000
-Received: from CY8PR12MB7170.namprd12.prod.outlook.com
- ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
- ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:23:37 +0000
-Message-ID: <03235eea-974e-45fa-b2d0-317eb4453b6f@amd.com>
-Date: Mon, 30 Nov 2026 16:23:29 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v10 0/4] drm/virtio: userptr blobs for native-context
- compute
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
- Chia-I Wu <olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
- dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, David Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, =?UTF-8?Q?Alex_Benn=C3=A9e?=
- <alex.bennee@linaro.org>
-References: <20261106082625.812860-1-honghuan@amd.com>
- <baa471a6-502d-41ac-9ef3-cbac35a103e0@amd.com>
- <ef65b7ae-3d02-46ee-ad2f-b260156ef96e@collabora.com>
-Content-Language: en-US
-From: "Huang, Honglei" <honghuan@amd.com>
-In-Reply-To: <ef65b7ae-3d02-46ee-ad2f-b260156ef96e@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TP0P295CA0033.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:4::14) To CY8PR12MB7170.namprd12.prod.outlook.com
- (2603:10b6:930:5a::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E7A410E262;
+	Mon, 30 Nov 2026 08:30:07 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8A7310E262
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 08:29:55 +0000 (UTC)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AU5GOrb2449070
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 08:29:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ ysDah6TnaAqYwWS3z454+PmSf+arV50PPrBOzjkTI3c=; b=RX/mZjp2rNG3e3sT
+ fTANgrWoEcNEByLd8D2PcH6yvCJxLLZCyxtdSMjJ6UmceMZxeBMaxhJ3SUV4KvSe
+ 6IgR7B+Vp9C6BF6G2NNyOlERycv8m5vyOiTuPqnni10auQbUQRW62c9o03WlNl4s
+ P4+xDxSikuMARWcAc90svQXxBzlXKUtP1ELjKiYMxfEt/J5ZWFaEImK4jUWr1K/f
+ 7TRgm9bM3M5rpuZxCwDi7spw4GIecqaAmhcw/SOTUr266uNwy1+5tomABD/z0IcO
+ x1UuoHqsMUfT6ptLMmddTDjkBsJNQ2d9O2Zw/kt3o/Y8FwxFYmQ+fhOztByagtAe
+ oezeGg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpgp6s-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 08:29:54 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-55c4997063aso28113441cf.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 00:29:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796027394; x=1796632194;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ysDah6TnaAqYwWS3z454+PmSf+arV50PPrBOzjkTI3c=;
+ b=bu4CPeO2EpWPT3QH+hyibBeZxkmzVkZH4XgZ0IraDHI2OBis/AlutPStStDQwmDUlx
+ b3ASVoUEb4LphmrxfdhFJsMoX1xHGkL2dZ+20lawbPfzxpApSnFkrzPPcz1xJZOhwqEO
+ lg9dzV+AGk3/ldJb/2jvWA3TWD5p/8uWoGR0TAAT0r6h7wmQfpORPUkEoBOtOiG1nSpg
+ 2Pf8Lk2IhYAfZ0uD8S4Inrev38v2Um/kxTCdYECU/CcQ4MKvDUF2IU/wj/u6Hc/C+cQl
+ 1eQ5SHGo6W6OCLQYRr9UygcI06ogE8xe9sYhcGBoaq1VitvNU2rDffWIjjDjc7fgc1mw
+ RiJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796027394; x=1796632194;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ysDah6TnaAqYwWS3z454+PmSf+arV50PPrBOzjkTI3c=;
+ b=reOCebTevMKNJ6D2Mudo6JSSZ9ohzaJmPyegmFjm4Rs0sPDUefDLlvWmGPqpgjeclJ
+ PTKKe2MqNhzQxXqzSTPBrC173aJ8nI6IhCuXMkTPHVm3GKbf5ZreRoW2Pd8hmG2Enard
+ j8cFVRddilr4LuVXu2F1N4ynp4xlWgWruIFQ30DkUOzNH6r4v+c17GDY5HaNBSeemky0
+ wZrQRQtcyclZVG3gLHgk9hKDFjtkmMEzCHpUoD5YesBHqy+npq4WO5xrogKu13s3iDrN
+ FtSF7yrrrNXlAZdeWs3040SvKbF0KQFKMeD7Qqzvf+6SufIBaz/VvunYclYpv6tRlqBU
+ 4F1w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHT34n6pupJk/tZN22HQuWElbL38S0mBLHone0AG3tu2tlenQCGbepsn7L+hqNskiJ76dJmi6AsbJI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+EeIYg4GSGI2lHt+XF81UVxE0mkj8AcGyqHZsjl6vhAP/DMnHn
+ zv7U4K5ujPZVfwo0aFod5oxL3loB6slQzqr5lgeWWokPe8bvp5il+cMWnHP4f0oQqf0cbNIYT6X
+ aQJi/zcp/p2jlkdg7zgpHGwLd6gk+qF6B1Nn2oUp1d76VpimolnzeVBMdt6AiUYPdsMu2PaM=
+X-Gm-Gg: AZFdTZe848pRH2+hvoCJItaaJpBSiJJVsBjiBGmqd/L3iX9oCmfnE9eTIPbQsN9ip/r
+ q49A2vafSadppiL+8sgqeoWxar4y0DJ2P6dTxsstfkxIRmdRmIPoWg66IUXyZN4AVgBHFNqOlPy
+ YypNsETvf34QztOfgcwFKWBcCpHtVXJzp8fFtCtTL22ZvOQg3nFm3URCG2RHI94YBoCJ7TG2uTA
+ 22ngK/QKTWQSS/BZgEgNAuPr7BLqEYq2sQuu8vLhKpJb0lRFnqVU/dK38HPS6iRIXo3KSlgKRiO
+ +JLlHwCsz/JAFqDb2iPRhdfCgQtYP/7F63RPWzXqCSm86QyCt+v8TDI088GBI3wAbq763Gwcm2o
+ oZ+KcRt1GL+vZYdQRNXApnZ73F503SAvO+azHXOPcVWJ63lTCFe4OsHPtGu+UxiQDv/n6PEc=
+X-Received: by 2002:a05:622a:ea0b:10b0:55d:3798:5ff3 with SMTP id
+ d75a77b69052e-55d76ad4456mr574965201cf.5.1796027393979; 
+ Mon, 30 Nov 2026 00:29:53 -0800 (PST)
+X-Received: by 2002:a05:622a:ea0b:10b0:55d:3798:5ff3 with SMTP id
+ d75a77b69052e-55d76ad4456mr574964961cf.5.1796027393602; 
+ Mon, 30 Nov 2026 00:29:53 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c513afed607sm1122695066b.77.2026.11.30.00.29.50
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 00:29:52 -0800 (PST)
+Message-ID: <7845a147-a666-4c50-a58d-da39c3bd46a0@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 09:29:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|CH3PR12MB8727:EE_
-X-MS-Office365-Filtering-Correlation-Id: 32abf1c4-88cd-4342-bb7d-08df4ebb3b35
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261028144727099003|261026135527099003|261026121527099003|261102123227099003|261026140227099003|261026130827099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261022115727099003|261022113327099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: sXIWhVDC8BquTUpm5hT3Ce9wY00g9OO3H2JjI59ol/d0NQApWdfkHkaPt/AbrMM6grphn1kAZgEnpPV8CsO1q82YRpVp9fIZVoRD9Yh2mbR3/8jtJjPe9I+8pVR2/Y0WzLMojGRyauaxbDbDBnhjedSpAqbsIMVXRvsObvSxJwG0G0MEnQHCHAnUNDOi/o7eAUYSzxC2EsIvgifu6CnQJ+HwL2McI34zB5Bhpo4ul/6ykM7LktU+jqEbutXUmapRSAR5IcV6vRHUvH4YdTFUm56T3pnwYJjn90pZlS0SRCyFn57N+ZK9kK3ub4Ajsml/AUoY1Y7OPNjum8PChMuux0njUrRUXPf4144WH7zEqcwGDVev0tjzEw2PoyHyonY7dL4eYfIUbNssGoFJitgVMeaev2f8yVe1kiWTnDj9jyJkfeWQHTKGJjnWmqwnGIMI/PzotaNZnzsrtW5hQ5N7JuBBwFb7UfnAtwK7QLFZByehnMCEIkjww5JcTyNfl7ExB+zjVcywjBu5xWfF5Nz8R8E9tXCRxEJRRdM2Alcy6dNFjMngMsCyLz1Mcagrte9u5Rs18WVN/hEVoqR7UtnAs5O1UPf+vgNzuM6X3t9JUazWXKzme5TdTeXf94pQzMeeGnc3d3k2gD30lULQd+HXMxy1x6uFBLJx7jk4alN0LD4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026135527099003)(261026121527099003)(261102123227099003)(261026140227099003)(261026130827099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022115727099003)(261022113327099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WnZaSk1RTVZnWEUyVW1Ta1hzMEJGb0w3M1JaZVB0OTVldEtXOUNtSlY4c05z?=
- =?utf-8?B?ZGRZRy9FZ3NvZzNBVzhyTUp5NWZoTFV1RDJuKzlMb3VYTlIxTTFNV2szSFdS?=
- =?utf-8?B?dEVHeFhKY01lRFFXWVZ5UDYxM3VCeWtoZXVHb1h1MDNFUzdzb0MyMkRsR3p5?=
- =?utf-8?B?dWt3SS8yRUx3TFdMQm1ENU4rZVIrQnBvUkV6S1QzZDVFNFYxOVpnYTVYa3Ns?=
- =?utf-8?B?bXdpMTRQMlhXQjhPRVBGNllkWThtWGc1UnJvMGgvaHlzVGRlV3BVa3JxdkFi?=
- =?utf-8?B?YnJXdGhJcUEycFlLWFA5UzNrdzNjeEpqYWZlcmZMb1JhRnpzZ0l3ejd4SmZE?=
- =?utf-8?B?eThwRXQ3YnFLQWtKOS9JQlprQWNNWUg3dTloSytjdnZJd1JrTWM1RzNjakJO?=
- =?utf-8?B?OVJWUThSK3MraWJmOEFocC92VlZlOG1qckpRRi8vWndUWGd5c0F2ZUswRHZm?=
- =?utf-8?B?NzFaYTd3NjRUL2lrdlZycVR6WUh2T0pxcURRV1hFVWFlT2dIUGY0aVB6R1lL?=
- =?utf-8?B?bm4reTZ6YzJWcDg2UzBhbjBwM1RkOFBuRGVqRlhGSVdxY1k0dDBaa3lLZmo1?=
- =?utf-8?B?cmI0YWxxcDBqY2NlYWxBMHlnK1pQWW9oTDFEM2xDY0FyV3o0TGlOaE1ZUVR5?=
- =?utf-8?B?czljd0xGWVB3TnFqTTdHVVZpWmZ6a3N6cnlvejNQUjM3RmJXRERCQzZpNUdW?=
- =?utf-8?B?YjlXRkdBenlzRTEzOWJ3WndYdE95MnZya2pibm4rMk5mbWYwNmpWbG9ESlYy?=
- =?utf-8?B?YnYwTXJTNFlGMmRpc2RtQUt0TDZTWUZMNWV6ZUt2N1ZRcFNzUExPbVZBNVhs?=
- =?utf-8?B?b3RObm1seVF6Q3gvOHc1cWhIRDMvODBVU1Q5SURTdWhPUlREY1hTSWlVMmZk?=
- =?utf-8?B?NG9hQ0IwMmF4NzRGUVA1N3lQRkxsQytWQXpxbktTTnQ5VVlWdnY2WTlpcHZM?=
- =?utf-8?B?QmlSZVRzdFJBSWJaUG0rNEt6M2VTRmFQWlMzUThsbFYxWUZzWVArMTdYUmRG?=
- =?utf-8?B?MWhGZTZuRXZxQmtaU2s3dTB2bUY5VHNBVFk4OWVFbEVuY0dvQWVQY1FuM0Vm?=
- =?utf-8?B?MlhIak53MWJqNE1BNFY4T29kamIvV05MbGhETDZDaERXZnJYcDJnTmQzak5n?=
- =?utf-8?B?MVdrZHVoU1NJa1NtckhhN1dVMW50bEg3Q2pEVFUvemJkV3hjT2N0NnlTRDV5?=
- =?utf-8?B?aXdhaUY5YXZjNnJMVlQ4QW1yYmt5SDRsa2hKNUNvelBwamRaRGhFV2R0Y2lX?=
- =?utf-8?B?UUhmdEIwV1daT3liWnJseHNTSUdqWXk1aGFDT1JrYVFEVmF6ZUxNcUlwKzRS?=
- =?utf-8?B?TENxQjlseUNXMDVkcG11SW4rYklsK3BhVVpiQUxPK0dMZlE3cU5qQ2xvc2Vq?=
- =?utf-8?B?R2ZMZDJraGVxUHpzN2R0MW43TzltQXJ1T2xWVGxNM2tIUW9WM252SWlwT25t?=
- =?utf-8?B?bzF3Q3orWlVVQTRXbCs1ak5Lc05UdjRSNXRJMnJtVUt5aVdQMm54QzUvUUY2?=
- =?utf-8?B?MUNKdCtVOFN1N2hIZzN2SE5zS2RuMExNcHhLNmRjajk4Q1hmRnY5cVRnSVlZ?=
- =?utf-8?B?WkI3ait5eGE0dGJBWjBKK3ZiaVQ0enYyKzF3WUlFN096NDBCMDVEUFQ2VFFr?=
- =?utf-8?B?NmNhbzVIWVF6cGRQdGdFVEdZUGRKWlFKMWpXVkRXSzIzeksrM1dGK3hZU1d1?=
- =?utf-8?B?R3ltZnIzVlZnd3p1S2IxT0d4SXlPMEpPOExxelR2bTVsSkVqYmlRd3AwbGxW?=
- =?utf-8?B?UTY3KyszZy9tUGkyWHNiallIeFFkSVJDMEJQd3F4QUJvUkwrbS8yYnFKQnVl?=
- =?utf-8?B?U1FFZDRXa3EzbUo0ZzFIWW5wRFg1M0grVlhoMFNGcWdSdkt3T2ViU2RhMDdp?=
- =?utf-8?B?dS9KZmVxWnZnNmFxZVprUXYrVVZTMVdzTFUzT3liQmFlU0txeVJiTWgrc0Iz?=
- =?utf-8?B?Z0N4Q0pRTnYzTWdGYzRsTGR1NThCYTlxQUhqS0YwK0VkNFVKZk5LVk96aEY1?=
- =?utf-8?B?VC82SnBNbjAzQVFkQ3g3RjQ2b09aZXZlOGM5NG5mY0thQVdyZGFPMWlqdkF4?=
- =?utf-8?B?OVhGZ00yKzZZenFCQms2ZEFpbEIwcVJvNjZ5ZmdHTkpnK2pxeUFhVHY3amN6?=
- =?utf-8?B?b1BOOTJ6eHNFMDBBeVVoVDUxSU03Q2ZmOXUyYmtLSGlyS2w4Vyt3d0JrOFpK?=
- =?utf-8?B?RnV2RUFYVnJnUGRvNk9sUWRDMXJjYlhzNTN3dGNxOGE5NFM2YXpJa29UQm1F?=
- =?utf-8?B?eWFnVWgvOVlYUTRFbGJyS0ovaFJmYjFlcUxTZDFyUjdlc29YaWtib3FYeEdK?=
- =?utf-8?Q?da75B4VlIrBtDAwGct?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32abf1c4-88cd-4342-bb7d-08df4ebb3b35
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:23:37.2006 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XxuUTKyV7rcWkjGR6PMBzOECFUE44T7jax1i29AmoAhBfWRtIfWfEOiF5Sgajl0l4XMa5Jl0zqthrKOsePKbtA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8727
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7/9] drm/msm/a6xx: map the GMU rscc and PDC regions
+ against the GPU device
+To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>, robin.clark@oss.qualcomm.com,
+ lumag@kernel.org, abhinav.kumar@linux.dev, jesszhan0024@gmail.com,
+ sean@poorly.run, marijn.suijten@somainline.org, airlied@gmail.com,
+ simona@ffwll.ch, quic_kalyant@quicinc.com, quic_vpolimer@quicinc.com,
+ quic_khsieh@quicinc.com, jordan@cosmicpenguin.net,
+ konradybcio@kernel.org, akhilpo@oss.qualcomm.com,
+ antomani103@gmail.com, smasetty@codeaurora.org
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, tingwei.zhang@oss.qualcomm.com,
+ stable@vger.kernel.org
+References: <20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com>
+ <20261130-dpu_unbind_rebind_display-v1-7-c335387de1bb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-dpu_unbind_rebind_display-v1-7-c335387de1bb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: mjQ-HL5-PowYJwXMLdh_TxAUoRBlzEkE
+X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d3402 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=cI1_8yXEIzFkfU_PD-IA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX8qc7Z5/mz3AH
+ kQ+KFT1/si4ZLqcuQUYXjDTxT0YovpcdGnl1c4XHD3RK2xGl+XSamwQuc7bajjdW7Tm6PisRRTj
+ 751PjHT/p7+ZnstRA4QD0bsIKHCyKec=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfXw8vqbsUCXKng
+ O5CD0b9qULo355SMJ3Za78ycd4aKZh7WLFlOfuLFFcheZAwt5xH+s1KqIKtyGjUDd6/+B7//NWh
+ DfPfo1xvpSCaHqgFBj/Iel0tN/n4PdSNXtbmyZuPKm2Z/Z7ptjGEjZjggoBgqp71Juc8AFdBxk0
+ nxp4Rrc1sTQ0UkWBPyLkts8uGKEBfPKMIASh7wl7e3eP2RZiSmcdO9FvWhBWbQYNSPIkAkOe6fd
+ mhv2eWLQ8mb5wkcKwMtRdw3/jG5GJEPLRFdHKq+pL6qSVlB8uAw+ZOe5sjs5zEI91LAI9GQ/78h
+ otQz1K//7dz+KZlwkjjzcesZkr8MJGvDnUzNWpDYemSR/BgpBut8w5Qx1pNmfEAeCO8dCB/tAgB
+ RaiEjmYmLWNlmDJHt5NT3TNtRfyUcwP/Acvf29srCFqI3oYrbN4iSoBXTCVRfONxxVoP90Q/b7n
+ He6qOvZ62/8bDnnnJAQ==
+X-Proofpoint-GUID: mjQ-HL5-PowYJwXMLdh_TxAUoRBlzEkE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
+ bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300033
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,62 +146,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/27/2026 10:32 PM, Dmitry Osipenko wrote:
-> Hi,
+On 11/30/26 7:55 AM, Yuanjie Yang wrote:
+> Commit 188db3d7fe66 ("drm/msm/a6xx: Rebase GMU register offsets") maps
+> the rscc, gmu_pdc and gmu_pdc_seq regions with
+> devm_platform_ioremap_resource_byname() on the GMU device. That device
+> has no driver, so its devres are never released and the regions cannot
+> be requested again on the next bind:
 > 
-> On 11/25/26 09:41, Huang, Honglei wrote:
->>
->>
->> On 11/6/2026 4:26 PM, Honglei Huang wrote:
->>> This series adds virtio-gpu userptr support for ROCm native compute
->>> contexts. The guest kernel pins an existing userspace mapping with
->>> FOLL_LONGTERM and exposes it to the host as ordinary CREATE_BLOB
->>> backing entries, avoiding a second shmem allocation and memcpy.
->>>
->>> A non-zero userptr field selects that path. Probe
->>> VIRTGPU_PARAM_USERPTR before using the field so an older guest kernel
->>> rejects the request instead of silently creating a shmem blob.
->>>
->>> See overall detail in virglrenderer pr [1]
->>
->> Hi all，
->>
->> Any review comments on this series? includes code for the kernel, QEMU,
->> and other components.
->>
->> Open to any review.
-> 
-> I want to see ack on VIRTIO_GPU_FLAG_BLOB_READONLY_ENABLED and userptr 
-> patches from Akihiko before merging since he requested the RO 
-> enforcement feature and reviewed userpatch patch.
-> 
+>   3d6a000.gmu: error -EBUSY: can't request region for resource
+>   [mem 0x03d50000-0x03d5ffff]
+>   msm_dpu ae01000.display-controller: failed to bind 3d00000.gpu (...): -19
 
-Hi Dmitry,
-Yes, totally agreed.
+msm-next currently carries a patch to bind a driver to the GMU
 
-Hi Akihiko,
-Your feedback has helped the readonly contract, DMA coherence 
-requirements and resource lifetime handling across the virtio GPU stack. 
-Really appreciate your contribution.
-I think your continued review will be important for future virtio-gpu
-userptr changes, and I'd welcome your help in guiding its longer term
-development.
-
-Regards,
-Honglei
-
-
-
-
-> BTW, you may drop RFC, this is already v10. RFC usually comes before v1.
-> 
-
+Konrad
