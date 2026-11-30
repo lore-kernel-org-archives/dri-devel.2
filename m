@@ -2,62 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E99D606A33F
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AC3606A33B
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tt1vxL9L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A2CA10E904;
-	Mon, 30 Nov 2026 16:12:24 +0000 (UTC)
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E916E10E904
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 16:12:17 +0000 (UTC)
-Received: from smtp1.mailbox.org (smtp1.mailbox.org
- [IPv6:2001:67c:2050:b231:465::1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id E8E3610E919;
+	Mon, 30 Nov 2026 16:12:51 +0000 (UTC)
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de
+ [185.244.194.184])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 335B210E919;
+ Mon, 30 Nov 2026 16:12:46 +0000 (UTC)
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+ by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jdTYC0PlMz9L3P;
+ Mon, 30 Nov 2026 17:11:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+ s=key2; t=1796055103;
+ bh=9C5T+24zJjZzoi0+Dso1jtGvZbcfFJ56H9AneOS0Uo4=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=Tt1vxL9LhVCfR8tFIlR61X7B2oprRThWk+/7SxtbJJb2ULNjHW/dkd+kUv643kweX
+ 3cdcR0cyxSSWiIx/vkpJ6oeJlSjhuloeY3SMg1QEl8ixzI5cyceDv2g7x7C5xF3yzb
+ KTgNzD+DtGQfh7ZyznOgUozeneyY9U1gQ6m161joWInkCFuJMhG3bwFEGLErkIsfh+
+ 9ip9OlyNMJ11cMAdAl412lBOen6YVIDyK2/EGYRRb9meNrcTOqpUK6ggQCCGtOGjsl
+ hTFVdsaXCkQcWrbQRt6e+kQCx2lUzptgbavHqa4ALpITGjWaHlzkKs276csDjjPqBq
+ vhKiIUnb+7pzA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+ by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jdTYB6pvxz7wGP;
+ Mon, 30 Nov 2026 17:11:42 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Score: -2.901
+X-Spam-Level: 
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdTYq3K6Mz8vHS;
- Mon, 30 Nov 2026 17:12:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1796055135; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
- b=h8LnaNkG9LRaYxZww5v/P1BFvnCve7n02/+ul6Yl7zPROE1MhaeNlDptV8F2uMxJkpmdGU
- T/hFUP3Spr93a31LtC4eA72udfSKNbPbhH0LHYDzLoE8ALuaMVvjohxFjWc4o4hqGYNT75
- LKMksATl6d/zP6B83IZ7AYN3oFc6vCyn7vDbj/IHQ7RmXdqkLv0+ydBs3NkFMRv+M6XaCi
- oESkatGpukZR679Ee6eSCofwIEvsrsbM/WdcUFClkhQ7Gq+rTA5acqJCZb7JvUbmLZEv+P
- 089iMb9HNAN2DEhyJE2GePih/ZKAQFhM9mGSlSysBqb3+RVbQIiu5yUaSXoknw==
-Message-ID: <fa66908a9fd571a6d59a1bc4a782705c9b14f861.camel@mailbox.org>
-Subject: Re: [PATCH 0/2] rust: dma_buf: add dma-fence signalling sections
-From: Philipp Stanner <phasta@mailbox.org>
-To: Daniel Almeida <daniel.almeida@collabora.com>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Danilo
- Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
- Ojeda <ojeda@kernel.org>,  Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir
- Duberstein	 <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:12:12 +0100
-In-Reply-To: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
-References: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+ by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdTY9310Kz8vKB;
+ Mon, 30 Nov 2026 17:11:41 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown
+ [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+ by mxe9fb.netcup.net (Postfix) with ESMTPSA id 386335F9D4;
+ Mon, 30 Nov 2026 17:11:12 +0100 (CET)
+Authentication-Results: mxe9fb;
+ spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f)
+ smtp.mailfrom=regressions@leemhuis.info
+ smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <87236b94-f411-4599-81a8-4fa55da75cb0@leemhuis.info>
+Date: Mon, 30 Nov 2026 17:11:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: 45d77f21210a434612d
-X-MBO-RS-META: 6kqmgp8rt9wkafabesyhaw8weak4yf3s
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] 6.12.118: nouveau skips devinit on GM108 (MX110) and
+ hangs the boot since "drm/nouveau/devinit/gf100-: try to avoid
+ double-running vbios scripts"
+To: =?UTF-8?Q?Niccol=C3=B2_Viale?= <xnklp0x@gmail.com>, lyude@redhat.com,
+ dakr@kernel.org
+Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ Sasha Levin <sashal@kernel.org>, Dave Airlie <airlied@redhat.com>
+References: <CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179605507268.2487927.5186312856932544148@mxe9fb.netcup.net>
+X-NC-CID: 84QisF9+S0td475307zVgOj8Y3umWUUBunlOHoKmy00oeVTTsE4=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,32 +82,22 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-11-27 at 15:30 -0300, Daniel Almeida wrote:
-> dma_fence_begin_signalling() and dma_fence_end_signalling() mark the
-> code that the completion of a dma-fence depends on, so that lockdep can
-> check it against the dma-fence rules. However, up until now, it was not
-> possible to use the signalling tokens from Rust. Thus, add support for
-> it.
->=20
-> Patch 1 adds SignallingSection, a guard that begins a section when it
-> is created and ends it when it is dropped. Patch 2 makes
-> DriverFence::signal() take a &SignallingSection, so that its callers
-> have to be in one.
->=20
-> Patch 5 of the JobQueue series [1] changes the same signature to
-> signal(&self, res). I will rebase on top of it once it lands and add
-> the section to its callers then.
->=20
-> A follow-up series adds a workqueue whose work items run in a
-> signalling section. Tyr will use both.
+On 11/28/26 18:59, Niccolò Viale wrote:>
+> after a Debian 13 (LMDE 7) laptop updated from kernel 6.12.117 to
+> 6.12.118, it no longer boots: black screen, recovery mode included.
+> Booting with modprobe.blacklist=nouveau works, and 6.12.117 works.
+> [...]
+> Suspected commit:
+>   3bc8829ce429 ("drm/nouveau/devinit/gf100-: try to avoid double-running
+> vbios scripts")
+>   upstream commit 2139cb633d48ebbbaec88d2e5a8ebe8e774df4fb
+Thx for the report, there were earlier ones and the culprit meanwhile
+was reverted in the latest 6.12.y release.
 
-Can you ellaborate a bit on what that workqueue will do?
+Ciao, Thorsten
+
+
