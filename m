@@ -2,95 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01142606A32F
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E70B606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L/lymQhO
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gjzGIsPm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37A9610E89C;
-	Mon, 30 Nov 2026 13:26:00 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 48FC410E89C
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:25:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796045153;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
- b=L/lymQhO1iXZ4ylNSn50kyVElyDcfP9H2dmwLZYCMcQoAQVvr9nS7MuAOkUm8yhxejJNgy
- bPNkbpxnWCi2HX1k5VLWjqZsaRcgK5vxMKHdLNPCoEoKFbDHLtBqhncxxKlH0kej6fTJVC
- zk0erKeVOEXD2F2iL54ae+mR/87bk/w=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-612-P7Vk5PoEMKSlIN-dy4xiEQ-1; Mon, 30 Nov 2026 13:25:51 +0000
-X-MC-Unique: P7Vk5PoEMKSlIN-dy4xiEQ-1
-X-Mimecast-MFC-AGG-ID: P7Vk5PoEMKSlIN-dy4xiEQ_1796045150
-Received: by mail-wm1-f71.google.com with SMTP id
- 5b1f17b1804b1-49953abe51fso75558855e9.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:25:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796045150; x=1796649950;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:to:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
- b=sfkl82mUKRWrvx1jO3MB+Ljz+KmwYszBQH1+oDABpx+vMxnIORMiII3slzIF6gZykL
- a2/4Z18ZX4egFnHe8Wkhl4stUHzq+KzEuish2GYkXzIoNKe3WVwY7Sk6qrbkXdXAaTB0
- J9fqRs5QBNZp8AJnkYi+4p7zOGzEhbBy92DR1qCN4w4fupsBtvAusO5wu6/jsL+/W7/w
- ONPDHLvMx+3zABMd7CM47tVOncvxRaEILWjE6kPJiM4wdjI4P/uXQm5oe5KcgCfRY6h7
- X4HZSaZujuCb4ubAr/Kazw2Jn4VDep9m5fxpCCtc1tLsQa10Oa4EsUdAmMbdcwAN7NUE
- jVzA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGXt45hlW/ti11YKosTpj/rKL6ZmKIcg3oM5HuYDuyec+ZoACEsE9sDC7l0J8AowzuMgyMiKazod4s=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z97x82ZkJOxYQU8x056zTijmUDrInJ6YjYTC+LrVUie5+z8553w
- dKXRrM1vid+RqRcfxwgiXPf76JnOLryafzgs+ZzgcnDezWbNfqFK6rf9Mc28LNSVNbNqGxZLXnJ
- 5bStkZ9/9OezjqnKB3pfce8mZDeFV4P5JJudJxieix4Snd674jq6jCm3VR3GfO8RN/lRbkw==
-X-Gm-Gg: AZFdTZfMDYtGhlzFL/Jqw6irM92QpSdkbnxiOeZ9bYrSLQ8rZVpHjVFSdvlr3U4Wiza
- +CHBj7VDpdhHnNBRQMo6n4Qetka/HpEztGM/EQfGlI8A+b76m3Qjg1v2k79qHtfqCetoCObavtD
- NFNlqGMP5jg+BpS2QFo/uOdfMA7rsfR/dSHhijh1RqwYFsv5a9oMk7dJoJM7qPEiFyfd5knHOIf
- zBiUoz5cquFJmgtq2vu6Cy1PrK2jiHWgEN1XAngubmtb4fvXiCeWu0MQuiqpPfa479TlkObpIhR
- W9gwMcwVfSo2FZmxM+fxwvfwDvE4+PETj2FaM8LGFC7E+qNsRrPb9rpT2VDwUmOD0Gl7JDMMklx
- OFvpnCkhDeXg/TONj+vwklPlRgDB3j6P7e1GVRIc4H2Qf986xxh8xmkL6igpjWrmrdLvR7zbfB6
- 1IdlL/EWXr1p6UNqkavw4u
-X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id
- 5b1f17b1804b1-4bb88934652mr654159765e9.27.1796045150240; 
- Mon, 30 Nov 2026 05:25:50 -0800 (PST)
-X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id
- 5b1f17b1804b1-4bb88934652mr654159215e9.27.1796045149780; 
- Mon, 30 Nov 2026 05:25:49 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9?
- ([2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2c8csm65197185f8f.2.2026.11.30.05.25.48
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 05:25:49 -0800 (PST)
-Message-ID: <30d29eb2-310c-42e8-a3aa-302b878b093f@redhat.com>
-Date: Mon, 30 Nov 2026 14:25:47 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1CCB10E8AA;
+	Mon, 30 Nov 2026 13:26:10 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 8ED3110E8AA
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:26:04 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3A87E1575
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:26:01 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id
+ CC7EC3F86F
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:26:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796045164; bh=xDr0SkUqKYWcSxDyoZ71yL63cH6CV+CzW5nQyoG2qrI=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=gjzGIsPm6vPonANep/SID4HCYFYaWquuMLovLw7J6xVfpF9FVOHc8+PiLtUO2PN36
+ AYqTzyfSKNHwi8T2EmiRDihzJ+9JmFWD317/xkpiKmJ85MSeRErUmUkW9imiiQREad
+ 7GvXmi52cHTlpW/WknwciJ4c087QPxKo2THIv1a0=
+Date: Mon, 30 Nov 2026 13:25:57 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Luo Liu <Luo.Liu@cixtech.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Russell King <linux@armlinux.org.uk>,
+ dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ Wuyi.Shen@cixtech.com
+Subject: Re: [PATCH v4 2/4] drm/komeda: Use drmm_mode_config_init()
+Message-ID: <aw15ZbvV3RbShWA4@e142607>
+References: <20261130025520.766762-1-Luo.Liu@cixtech.com>
+ <20261130025520.766762-2-Luo.Liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/log: Add an automatic integer scaling
-To: Thomas Zimmermann <tzimmermann@suse.de>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261124224408.728354-1-jfalempe@redhat.com>
- <0b2ba699-e686-46cf-a392-220946452963@suse.de>
-From: Jocelyn Falempe <jfalempe@redhat.com>
-In-Reply-To: <0b2ba699-e686-46cf-a392-220946452963@suse.de>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 4M3DpxaWzikqfzeakWlibIAklurghVOCNp3wKgnJ3vw_1796045150
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US, fr
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130025520.766762-2-Luo.Liu@cixtech.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,153 +63,210 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/26/26 10:56, Thomas Zimmermann wrote:
+On Mon, Nov 30, 2026 at 10:55:18AM +0800, Luo Liu wrote:
+> drm_bridge_connector_init() creates the connector with
+> drmm_connector_init(), which does not allow a ->destroy hook and registers
+> its own cleanup action instead. Calling drm_mode_config_cleanup()
+> explicitly drops the connector's last reference, so drm_connector_free()
+> ends up calling a NULL ->destroy pointer. That happens on the
+> komeda_kms_attach() error paths, and on unbind as soon as no other
+> component holds a connector reference.
 > 
+> Let DRM release the mode configuration: switch to drmm_mode_config_init()
+> and drop the explicit drm_mode_config_cleanup() calls. The managed cleanup
+> is registered before the connectors are created, so it runs after the
+> connector cleanup actions and finds an empty connector list.
 > 
-> Am 24.11.26 um 23:42 schrieb Jocelyn Falempe:
->> On HiDPI screen, the default font might be too small, so if no
->> scaling is specified, try to upscale reasonably.
->> The auto scaling is computed for each display.
->>
->> Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
+> The mode configuration teardown now happens after komeda_kms_detach() has
+> returned, so komeda can no longer rely on drm_mode_config_cleanup()
+> detaching the encoders' bridges before komeda_kms_cleanup_private_objs()
+> walks mode_config.privobj_list - the bridges are private objects there as
+> well, and finalizing them a second time when the encoders are cleaned up
+> would corrupt the list and free their state twice. Since the komeda
+> private objects belong to the pipeline components, finalize them by
+> walking the pipelines instead of the shared list.
 > 
-> Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-> 
-> I think this change could be merged, but please see my thoughts on 
-> picking the optimal sizes.
+> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
 
-Thanks, I think that's close to what is implemented (scaling is the same 
-for x and y).
-I just pushed it to drm-misc-next. I fixed a checkpatch warning, that 
-scale is static and doesn't need to be explicitly set to 0.
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
 Best regards,
+Liviu
+
+> ---
+>  .../gpu/drm/arm/display/komeda/komeda_kms.c   | 36 +++++++++++--------
+>  .../gpu/drm/arm/display/komeda/komeda_kms.h   |  2 +-
+>  .../arm/display/komeda/komeda_private_obj.c   | 23 +++++++++---
+>  3 files changed, 40 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> index faa8b041373a..37388d45b31f 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> @@ -253,12 +253,15 @@ static const struct drm_mode_config_funcs komeda_mode_config_funcs = {
+>  	.atomic_commit		= drm_atomic_helper_commit,
+>  };
+>  
+> -static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+> -					struct komeda_dev *mdev)
+> +static int komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+> +				       struct komeda_dev *mdev)
+>  {
+>  	struct drm_mode_config *config = &kms->base.mode_config;
+> +	int err;
+>  
+> -	drm_mode_config_init(&kms->base);
+> +	err = drmm_mode_config_init(&kms->base);
+> +	if (err)
+> +		return err;
+>  
+>  	komeda_kms_setup_crtcs(kms, mdev);
+>  
+> @@ -270,6 +273,8 @@ static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+>  
+>  	config->funcs = &komeda_mode_config_funcs;
+>  	config->helper_private = &komeda_mode_config_helpers;
+> +
+> +	return 0;
+>  }
+>  
+>  struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+> @@ -287,27 +292,29 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  
+>  	drm->dev_private = mdev;
+>  
+> -	komeda_kms_mode_config_init(kms, mdev);
+> +	err = komeda_kms_mode_config_init(kms, mdev);
+> +	if (err)
+> +		return ERR_PTR(err);
+>  
+>  	err = komeda_kms_add_private_objs(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_planes(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = drm_vblank_init(drm, kms->n_crtcs);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_crtcs(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_wb_connectors(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	drm_mode_config_reset(drm);
+>  
+> @@ -315,7 +322,7 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  			       komeda_kms_irq_handler, IRQF_SHARED,
+>  			       drm->driver->name, drm);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	drm_kms_helper_poll_init(drm);
+>  
+> @@ -327,9 +334,8 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  
+>  free_interrupts:
+>  	drm_kms_helper_poll_fini(drm);
+> -cleanup_mode_config:
+> -	drm_mode_config_cleanup(drm);
+> -	komeda_kms_cleanup_private_objs(kms);
+> +cleanup_private_objs:
+> +	komeda_kms_cleanup_private_objs(mdev);
+>  	drm->dev_private = NULL;
+>  	return ERR_PTR(err);
+>  }
+> @@ -337,12 +343,12 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  void komeda_kms_detach(struct komeda_kms_dev *kms)
+>  {
+>  	struct drm_device *drm = &kms->base;
+> +	struct komeda_dev *mdev = drm->dev_private;
+>  
+>  	drm_dev_unregister(drm);
+>  	drm_kms_helper_poll_fini(drm);
+>  	drm_atomic_helper_shutdown(drm);
+> -	drm_mode_config_cleanup(drm);
+> -	komeda_kms_cleanup_private_objs(kms);
+> +	komeda_kms_cleanup_private_objs(mdev);
+>  	drm->dev_private = NULL;
+>  }
+>  
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> index 83e61c4080c2..6f1e6c1773f0 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> @@ -181,7 +181,7 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
+>  				struct komeda_dev *mdev);
+>  int komeda_kms_add_wb_connectors(struct komeda_kms_dev *kms,
+>  				 struct komeda_dev *mdev);
+> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms);
+> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev);
+>  
+>  void komeda_crtc_handle_event(struct komeda_crtc   *kcrtc,
+>  			      struct komeda_events *evts);
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> index 77b3f361091f..51be98ab570e 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> @@ -502,11 +502,24 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
+>  	return 0;
+>  }
+>  
+> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms)
+> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev)
+>  {
+> -	struct drm_mode_config *config = &kms->base.mode_config;
+> -	struct drm_private_obj *obj, *next;
+> +	struct komeda_component *c;
+> +	struct komeda_pipeline *pipe;
+> +	unsigned long avail_comps;
+> +	int i, id;
+> +
+> +	for (i = 0; i < mdev->n_pipelines; i++) {
+> +		pipe = mdev->pipelines[i];
+>  
+> -	list_for_each_entry_safe(obj, next, &config->privobj_list, head)
+> -		drm_atomic_private_obj_fini(obj);
+> +		if (pipe->obj.funcs)
+> +			drm_atomic_private_obj_fini(&pipe->obj);
+> +
+> +		avail_comps = pipe->avail_comps;
+> +		for_each_set_bit(id, &avail_comps, 32) {
+> +			c = komeda_pipeline_get_component(pipe, id);
+> +			if (c && c->obj.funcs)
+> +				drm_atomic_private_obj_fini(&c->obj);
+> +		}
+> +	}
+>  }
+> -- 
+> 2.25.1
+> 
 
 -- 
-
-Jocelyn
-
-> 
-> 
->> ---
->>   drivers/gpu/drm/clients/drm_log.c | 36 ++++++++++++++++++++-----------
->>   1 file changed, 24 insertions(+), 12 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/clients/drm_log.c b/drivers/gpu/drm/ 
->> clients/drm_log.c
->> index 4654091fe11a..7a0db2690b55 100644
->> --- a/drivers/gpu/drm/clients/drm_log.c
->> +++ b/drivers/gpu/drm/clients/drm_log.c
->> @@ -25,9 +25,9 @@ MODULE_AUTHOR("Jocelyn Falempe");
->>   MODULE_DESCRIPTION("DRM boot logger");
->>   MODULE_LICENSE("GPL");
->> -static unsigned int scale = 1;
->> +static unsigned int scale = 0;
->>   module_param(scale, uint, 0444);
->> -MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default 
->> is 1");
->> +MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default 
->> is 0 (auto)");
->>   /**
->>    * DOC: overview
->> @@ -42,6 +42,7 @@ struct drm_log_scanout {
->>       const struct font_desc *font;
->>       u32 rows;
->>       u32 columns;
->> +    u32 scale;
->>       u32 scaled_font_h;
->>       u32 scaled_font_w;
->>       u32 line;
->> @@ -72,17 +73,17 @@ static struct drm_log *console_to_drm_log(struct 
->> console *con)
->>   static void drm_log_blit(struct iosys_map *dst, unsigned int dst_pitch,
->>                const u8 *src, unsigned int src_pitch,
->> -             u32 height, u32 width, u32 px_width, u32 color)
->> +             u32 height, u32 width, u32 blit_scale, u32 px_width, u32 
->> color)
->>   {
->>       switch (px_width) {
->>       case 2:
->> -        drm_draw_blit16(dst, dst_pitch, src, src_pitch, height, 
->> width, scale, color);
->> +        drm_draw_blit16(dst, dst_pitch, src, src_pitch, height, 
->> width, blit_scale, color);
->>           break;
->>       case 3:
->> -        drm_draw_blit24(dst, dst_pitch, src, src_pitch, height, 
->> width, scale, color);
->> +        drm_draw_blit24(dst, dst_pitch, src, src_pitch, height, 
->> width, blit_scale, color);
->>           break;
->>       case 4:
->> -        drm_draw_blit32(dst, dst_pitch, src, src_pitch, height, 
->> width, scale, color);
->> +        drm_draw_blit32(dst, dst_pitch, src, src_pitch, height, 
->> width, blit_scale, color);
->>           break;
->>       default:
->>           WARN_ONCE(1, "Can't blit with pixel width %d\n", px_width);
->> @@ -122,7 +123,7 @@ static void drm_log_draw_line(struct 
->> drm_log_scanout *scanout, const char *s,
->>           if (src)
->>               drm_log_blit(&map, fb->pitches[0], src, font_pitch,
->>                        scanout->scaled_font_h, scanout->scaled_font_w,
->> -                     px_width, color);
->> +                     scanout->scale, px_width, color);
->>           iosys_map_incr(&map, scanout->scaled_font_w * px_width);
->>       }
->> @@ -206,6 +207,15 @@ static u32 drm_log_find_usable_format(struct 
->> drm_plane *plane)
->>       return DRM_FORMAT_INVALID;
->>   }
->> +/* Find the biggest integer scaling to get about 120x50 chars on the 
->> screen */
->> +static int auto_scale(unsigned int cols, unsigned int rows)
->> +{
->> +    unsigned int scale_w = DIV_ROUND_CLOSEST(cols, 120);
->> +    unsigned int scale_h = DIV_ROUND_CLOSEST(rows, 50);
->> +
->> +    return max(min(scale_w, scale_h), 1);
->> +}
->> +
->>   static int drm_log_setup_modeset(struct drm_client_dev *client,
->>                    struct drm_mode_set *mode_set,
->>                    struct drm_log_scanout *scanout)
->> @@ -230,8 +240,13 @@ static int drm_log_setup_modeset(struct 
->> drm_client_dev *client,
->>           return -ENOMEM;
->>       }
->>       mode_set->fb = scanout->buffer->fb;
->> -    scanout->scaled_font_h = scanout->font->height * scale;
->> -    scanout->scaled_font_w = scanout->font->width * scale;
->> +    if (scale)
->> +        scanout->scale = scale;
->> +    else
->> +        scanout->scale = auto_scale(width / scanout->font->width,
->> +                                height / scanout->font->height);
->> +    scanout->scaled_font_h = scanout->font->height * scanout->scale;
->> +    scanout->scaled_font_w = scanout->font->width * scanout->scale;
->>       scanout->rows = height / scanout->scaled_font_h;
->>       scanout->columns = width / scanout->scaled_font_w;
->>       if (!scanout->rows || !scanout->columns) {
->> @@ -444,9 +459,6 @@ void drm_log_register(struct drm_device *dev)
->>   {
->>       struct drm_log *new;
->> -    if (!scale)
->> -        scale = 1;
->> -
->>       new = kzalloc_obj(*new);
->>       if (!new)
->>           goto err_warn;
->>
->> base-commit: bcf5c42d6ed136cc407cea896f131d6893c830af
-> 
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
