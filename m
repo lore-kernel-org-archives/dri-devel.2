@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB12606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 07:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04B6606A32E
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 07:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5g+Vu3h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEwP49hz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9734010E87E;
-	Mon, 30 Nov 2026 07:06:41 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5419510EA20
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:06:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E44E10E0F7;
+	Mon, 30 Nov 2026 07:07:49 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A6CC10E0F7
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:07:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0BC4F43E72;
- Mon, 30 Nov 2026 07:06:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8811F00896;
- Mon, 30 Nov 2026 07:06:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9415F6021D;
+ Mon, 30 Nov 2026 07:07:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38341F0089F;
+ Mon, 30 Nov 2026 07:07:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796022394;
- bh=IvYKjW2NiztN7mm+isHz3ONlfTbIomYz2JRgmc1XMK0=;
+ s=k20260515; t=1796022460;
+ bh=SiXbh0RBUHhUYF/E0g2BeBqYkhN5TfJ1EJfdq8UkRQ4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=C5g+Vu3hqsyRPND1lUCFHLGk/9EYT3N2BfvZfuqDT17ZA8rH35hoKFTbIE24MwdNF
- NrfWsYLfm1PYItseghIixfvKMK2ThhOGywnL3q7wa4BVZUFs8Sv0n5ENmN9vz2Wq5z
- BPyi0Ch1daYpxqbqUCt85GhghM6cMF/9AZ/XAogs6ffVP0F56UJxEqeminDO4MYf2O
- PDtv2YLS2/+ZfNfDDZqKp806u8+oqp/y2rwmDGs+MzeGi2kv8dIbDeBA2Fu+EdZYPi
- GC2zTEvId/n9AP3IneIlLwrJ8fpX+L7exjPIzSSMDFz/tgvW3e1aL9WMWcCpKgimsL
- ERgxe9mncm1xQ==
-Message-ID: <sashiko-outbox-240549@kernel.org>
+ b=nEwP49hz5WdtX3HX75T9/U6SCiGmFRu6+yPWaIts6t5Bindz3/A+pZp80n16g5k6X
+ IxNRq2kABhnb4VyFNpk9O0uVU+j1Eu5GOaKh4R+i/+rtP3ns9qCmUdDaWHHkBsK2I3
+ gK7mKNaHC2/VMAWgOuhVmDFUby+mDoB3FaNdbUwWVBaGlrt2cCpimdo3OcBwspNDEN
+ cfzXVSl4XYmupElZYkwot2g5hyXcXtBiAuD3/Xpd5PVWtwKWcio7d23sZuhHktxups
+ BgYonZypR0mnn329HvpiVVv9VUkCeOyjJqc9lWtJsW193gc7tEttmg2ehHPVCCXVY5
+ Jp9Z/OBTTJX/w==
+Message-ID: <sashiko-outbox-240552@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/9] drm/msm/a6xx: free the preemption and pwrup_reglist
- buffers on destroy
+Subject: Re: [PATCH 7/9] drm/msm/a6xx: map the GMU rscc and PDC regions
+ against the GPU device
 To: "Yuanjie Yang" <yuanjie.yang@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261130-dpu_unbind_rebind_display-v1-6-c335387de1bb@oss.qualcomm.com>
+In-Reply-To: <20261130-dpu_unbind_rebind_display-v1-7-c335387de1bb@oss.qualcomm.com>
 References: <20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com>
- <20261130-dpu_unbind_rebind_display-v1-6-c335387de1bb@oss.qualcomm.com>
+ <20261130-dpu_unbind_rebind_display-v1-7-c335387de1bb@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:06:34 +0000
+Date: Mon, 30 Nov 2026 07:07:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,68 +62,60 @@ X-Archived-By: <archiver.kernel.org>
 Thank you for your contribution! Sashiko AI review found no new issues
 in this patch, but noticed 1 related pre-existing issue it does not
 introduce:
-- [Critical] drm/msm: double free on gpu->memptrs_bo in msm_gpu_init()
-  [1]
+- [High] drm/msm/a6xx: ignored a6xx_gmu_pwrlevels_probe() return in
+  a6xx_gmu_init() [1]
 --
 
-commit f46993f14cc108abd1489c5015e179df0efd70e6
+commit 95ee2296d872dd08a9e4fb839630fa6c9e25a217
 Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
 
-drm/msm/a6xx: free the preemption and pwrup_reglist buffers on destroy
+drm/msm/a6xx: map the GMU rscc and PDC regions against the GPU device
 
-This commit releases all preemption buffers in a6xx_preempt_fini() while
-clearing their pointers, and calls a6xx_preempt_fini() alongside freeing
-pwrup_reglist_bo in a6xx_destroy().
+This commit attaches the devres-managed mappings for the GMU rscc, gmu_pdc,
+and gmu_pdc_seq regions to the GPU device rather than the driverless GMU
+device so that they are properly released on component unbind or bind
+failure.
 
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/=
-msm/adreno/a6xx_preempt.c
-> index df8d4f3e8d4c1..821c04bfed00b 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> @@ -354,8 +354,15 @@ void a6xx_preempt_fini(struct msm_gpu *gpu)
->  	struct a6xx_gpu *a6xx_gpu =3D to_a6xx_gpu(adreno_gpu);
->  	int i;
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/=
+adreno/a6xx_gmu.c
+> index a1561ca41a5b3..e1178053953ad 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+[ ... ]
+> @@ -2464,7 +2473,7 @@ int a6xx_gmu_init(struct a6xx_gpu *a6xx_gpu, struct=
+ device_node *node)
 > =20
-> -	for (i =3D 0; i < gpu->nr_rings; i++)
-> +	for (i =3D 0; i < gpu->nr_rings; i++) {
->  		msm_gem_kernel_put(a6xx_gpu->preempt_bo[i], gpu->vm);
-> +		a6xx_gpu->preempt_bo[i] =3D NULL;
-> +		msm_gem_kernel_put(a6xx_gpu->preempt_smmu_bo[i], gpu->vm);
-> +		a6xx_gpu->preempt_smmu_bo[i] =3D NULL;
-> +	}
-> +
-> +	msm_gem_kernel_put(a6xx_gpu->preempt_postamble_bo, gpu->vm);
-> +	a6xx_gpu->preempt_postamble_bo =3D NULL;
->  }
-> =20
->  void a6xx_preempt_init(struct msm_gpu *gpu)
+>  	if (adreno_is_a650_family(adreno_gpu) ||
+>  	    adreno_is_a7xx(adreno_gpu)) {
+> -		gmu->rscc =3D devm_platform_ioremap_resource_byname(pdev, "rscc");
+> +		gmu->rscc =3D a6xx_gmu_ioremap_byname(gmu, "rscc");
+>  		if (IS_ERR(gmu->rscc)) {
+>  			ret =3D -ENODEV;
+>  			goto err_mmio;
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can gpu->memptrs_bo be
-double freed [1] if msm_gpu_init() fails after allocating it?
+[Severity: High]
+This problem wasn't introduced by this patch, but should a6xx_gmu_init()
+check the return value of a6xx_gmu_pwrlevels_probe() [1]?
 
-drivers/gpu/drm/msm/msm_gpu.c:msm_gpu_init() {
+drivers/gpu/drm/msm/adreno/a6xx_gmu.c:a6xx_gmu_init() {
 	...
-fail:
-	for (i =3D 0; i < ARRAY_SIZE(gpu->rb); i++)  {
-		msm_ringbuffer_destroy(gpu->rb[i]);
-		gpu->rb[i] =3D NULL;
-	}
+	/* Get the power levels for the GMU and GPU */
+	a6xx_gmu_pwrlevels_probe(gmu);
 
-	msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm);
-
-	platform_set_drvdata(pdev, NULL);
-	return ret;
+	ret =3D a6xx_gmu_acd_probe(gmu);
+	if (ret)
+		goto detach_gxpd;
+	...
 }
 
-When a step such as msm_ringbuffer_new() fails, msm_gpu_init() releases
-gpu->memptrs_bo without clearing the pointer to NULL.  The caller's error
-path (for example a6xx_gpu_init() -> a6xx_destroy() -> adreno_gpu_cleanup()
--> msm_gpu_cleanup()) then calls msm_gem_kernel_put(gpu->memptrs_bo,
-gpu->vm) a second time on the already-freed GEM object.
+If a6xx_gmu_pwrlevels_probe() fails (for example, returning -EPROBE_DEFER
+when OPP tables are not yet ready), probe continues with unpopulated
+frequency tables (gmu->nr_gmu_freqs and gmu->nr_gpu_freqs remain 0),
+leading to invalid hardware initialization and a kernel panic when voting
+for frequencies.
 
-[1] https://sashiko.dev/#/bug/linux-ee423138-c527-467c-b053-bdbec97b4f9c
+[1] https://sashiko.dev/#/bug/linux-0cc3192b-3c52-4862-8d9b-9647c0282109
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-dpu_unbind=
-_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com?part=3D6
+_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com?part=3D7
