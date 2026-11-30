@@ -2,61 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC8E606A327
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6ED0606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCKhEzpn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/h7DSJi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D608910EF25;
-	Mon, 30 Nov 2026 12:02:00 +0000 (UTC)
-Received: from mail-m1287.netease.com (mail-m1287.netease.com [103.209.128.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7258410EF25
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:01:54 +0000 (UTC)
-Received: from [172.16.12.74] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 56847d904;
- Mon, 30 Nov 2026 20:01:51 +0800 (GMT+08:00)
-Message-ID: <9a7d86ea-6e55-4a06-be4c-12e3a731b880@rock-chips.com>
-Date: Mon, 30 Nov 2026 20:01:51 +0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] drm/rockchip: analogix_dp: Disable pclk if setting
- eDP mode fails
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Alexandre Marquet <tb@a-marquet.fr>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- lvc-project@linuxtesting.org
-References: <20261125153958.1349811-1-n.zhandarovich@fintech.ru>
- <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa22c5534fc03a8kunme7a2d619a5266b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGE0dVhlKSk1NSBpJTkgZGlYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=LCKhEzpnX02Kbdb3KiIuKicbF9mx+VaG0mJf/FCzZUX8yCr6MtvIF1oyQO9Uqb4ZZkojdpwNpdx6ggFDF1zhDQg72R1T/jR4t8YK4VYuMTVXubeLJYzXoB8iYldhvJaQIoOinynnlOiw0HfrXFLNxS54MPoPJY7aeabTCNYcaZo=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=hrxj5gpb1hR+16VdnhZ9iyammZd2xmRM1ufIT3bZkE8=;
- h=date:mime-version:subject:message-id:from;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33DF510E263;
+	Mon, 30 Nov 2026 12:12:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3FF110E263
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:11:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 52CDA61FA0;
+ Mon, 30 Nov 2026 12:11:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A171F000C1;
+ Mon, 30 Nov 2026 12:11:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796040715;
+ bh=3D0Cbgc80LXXLqirmOIUpfUJWHM8CJ5+I+YK3AihZhc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Z/h7DSJiSvST1MKGh0otgJTaHl5sCQTwxqkc7+XSra3qAsqLtSveoDO2AyC3A27rX
+ wABdfLT3CASCP0YOE+fi0MwQhKzVz8QQJvzQyqIQJjm8C+6QfX9d05zOv592k19JB/
+ xWFlRr8L0mpeghmpmdyYil9l45c6dbVTgMNK1YB/JcaUp9BDFinRvjUZ/B8cOUOXxz
+ tUbpfVyKIisXrIxgrhuHrmPAptdG+k6R/vJQVj4KkXKX1BkzkG1oXYrsDXLtq3XNVY
+ vgKWIOOymyd1ZduBDz2pMjOCJt0dZDgWzpe4+k8WhEaYSb+JReGAs0nF8vKPa38+Fp
+ l1DmzuBz5d9lQ==
+Message-ID: <sashiko-outbox-241032@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 13/13] drm/tegra: Add support for 8-bit CPU interface
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130114155.72920-14-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-14-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 12:11:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,62 +49,172 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 11/25/2026 11:39 PM, Nikita Zhandarovich wrote:
-> The eDP-mode register write via rockchip_grf_field_write() call can
-> fail after pclk has been enabled. To prevent this, disable pclk before
-> returning that error so the platform power_on callback, in turn,
-> releases the clock reference it acquired on failure.
-> 
-> Fixes: 729f8eefdcad ("drm/rockchip: analogix_dp: Add support for RK3588")
-> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-> ---
-> v1 -> v2: Use goto label to avoid repeating calls to
-> clk_disable_unprepare() per Damon Ding's <damon.ding@rock-chips.com>
-> suggestion.
-> 
->   drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 11 ++++++++---
->   1 file changed, 8 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> index 3a80600eece1..8b24918cea64 100644
-> --- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> +++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> @@ -140,14 +140,19 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
->   	ret = rockchip_dp_pre_init(dp);
->   	if (ret < 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to dp pre init %d\n", ret);
-> -		clk_disable_unprepare(dp->pclk);
-> -		return ret;
-> +		goto err_disable_pclk;
->   	}
->   
->   	ret = rockchip_grf_field_write(dp->grf, &dp->data->edp_mode, 1);
-> -	if (ret != 0)
-> +	if (ret != 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
-> +		goto err_disable_pclk;
-> +	}
->   
-> +	return 0;
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/tegra: duplicate and out-of-order next_bridge
+  enable/disable calls
+- [Medium] drm/tegra: unconditional PIN_LDC muxing in
+  tegra_dbi_atomic_enable()
+--
+
+commit 38f73e44f1c5bf7df4c07a00d683e9382cb4da10
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
+
+drm/tegra: Add support for 8-bit CPU interface
+
+This commit adds a DRM bridge and MIPI DBI host driver for the Tegra20/30
+display controller's 8-bit CPU interface to transfer MIPI DCS commands
+before switching the pins to RGB scanout.
+
+> diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
+> new file mode 100644
+> index 0000000000000..a33e2c1147122
+> --- /dev/null
+> +++ b/drivers/gpu/drm/tegra/dbi.c
+
+[ ... ]
+
+> +static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
+> +				    struct drm_atomic_commit *state)
+> +{
+> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
+> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
+> +	struct tegra_dc *dc =3D priv->dc;
+> +	u32 value, reg_idx;
+> +	int ret;
+
+[ ... ]
+
+> +	/*
+> +	 * Set the LDC pin to V Pulse 1. The secondary interface may require
+> +	 * LVP0 to be set to function 6 (V Pulse 1), but this is not confirmed.
+> +	 * TODO: parameterize this if needed.
+> +	 */
+> +	reg_idx =3D PIN_SELECT_REGISTER_INDEX(PIN_LDC);
+> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+> +	value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
+> +	value |=3D PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
+> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+
+[Severity: Medium]
+Does this break per-frame D/C signaling when the secondary interface
+(nvidia,interface =3D <1>) is selected?
+
+tegra_dc_dbi_probe() accepts both interface 0 (where dc_pin is PIN_LDC)
+and interface 1 (where dc_pin is PIN_LVP0), but tegra_dbi_atomic_enable()
+unconditionally muxes V_PULSE1 onto PIN_LDC before saving
+tegra_dbi_pin_regs[] into com_pin_backup.  When interface 1 is used,
+PIN_LDC is clobbered while PIN_LVP0 in DC_COM_PIN_OUTPUT_SELECT(4) keeps
+the PIN_OUTPUT_SELECT_OUT setting programmed by tegra_rgb_encoder_enable(),
+leaving PIN_LVP0 in static GPIO output mode once com_pin_backup is
+restored for active scanout.
+
+[ ... ]
+
+> +	/* Unshadow to set up command and data pins */
+> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
 > +
-> +err_disable_pclk:
-> +	clk_disable_unprepare(dp->pclk);
->   	return ret;
->   }
->   
+> +	tegra_dbi_init_interface(priv);
+> +	priv->active =3D true;
+> +
+> +	/*
+> +	 * DBI requires that the next bridge be enabled here in order to
+> +	 * send DCS commands, since the interface pins will subsequently be
+> +	 * reconfigured for video data.
+> +	 *
+> +	 * Using the prepare_prev_first flag in the panel will not work,
+> +	 * because the DBI bridge requires the panel to be enabled beforehand
+> +	 * for proper configuration.
+> +	 */
+> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_ena=
+ble)
+> +		next_bridge->funcs->atomic_enable(next_bridge, state);
+> +
+> +	tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
+> +
+> +	priv->active =3D false;
+> +
+> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
+> +
+> +	for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> +		tegra_dc_writel(dc, priv->com_pin_backup[i],
+> +				tegra_dbi_pin_regs[i]);
+> +
+> +	tegra_dc_commit(dc);
+> +
+> +	value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+> +	value &=3D ~DISP_CTRL_MODE_MASK;
+> +	value |=3D DISP_CTRL_MODE_C_DISPLAY;
+> +	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+> +}
+> +
+> +static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
+> +				     struct drm_atomic_commit *state)
+> +{
+> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
+> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
+> +	struct tegra_dc *dc =3D priv->dc;
+> +	int ret;
+> +
+> +	for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> +		priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
+> +
+> +	ret =3D tegra_dbi_stop_dc(priv);
+> +	if (ret)
+> +		return;
+> +
+> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
+> +
+> +	tegra_dbi_init_interface(priv);
+> +	priv->active =3D true;
+> +
+> +	/*
+> +	 * DBI requires that the next bridge be disabled here in order to
+> +	 * send DCS commands, since the interface pins will subsequently be
+> +	 * reconfigured for video data and tegra_rgb_encoder_disable() will
+> +	 * be called before drm_panel_unprepare() runs in post_disable.
+> +	 */
+> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_dis=
+able)
+> +		next_bridge->funcs->atomic_disable(next_bridge, state);
 
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+[Severity: High]
+As reported by Mikko Perttunen on v5 [1], does manually calling
+next_bridge->funcs->atomic_enable() and atomic_disable() cause duplicate
+and out-of-order execution with drm_atomic_bridge_chain_enable() and
+drm_atomic_bridge_chain_disable()?
 
-Best regards,
-Damon
+Because tegra_dbi_attach() attaches priv->next_bridge to
+encoder->bridge_chain, the DRM bridge helpers already walk both bridges:
 
+1. On enable, drm_atomic_bridge_chain_enable() calls
+   tegra_dbi_atomic_enable() (which manually runs
+   next_bridge->funcs->atomic_enable() while priv->active is true) and
+   then advances to next_bridge and calls its atomic_enable() a second
+   time while priv->active is false, triggering the "Skipping enable of
+   already enabled panel" warning in drm_panel_enable().
+
+2. On disable, drm_atomic_bridge_chain_disable() walks
+   encoder->bridge_chain in reverse order and calls
+   next_bridge->funcs->atomic_disable() before tegra_dbi_atomic_disable()
+   has stopped the DC, configured the pins for DBI output, or set
+   priv->active =3D true.  During that first call, tegra_dbi_dbi_command()
+   rejects every DCS shutdown command with -ENODEV while the panel driver
+   still runs its msleep() delays; tegra_dbi_atomic_disable() then runs
+   next_bridge->funcs->atomic_disable() a second time.
+
+[1] https://lore.kernel.org/r/weWUeY3nRGCfNVcl2RuY5g@nvidia.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
+0-1-clamor95@gmail.com?part=3D13
