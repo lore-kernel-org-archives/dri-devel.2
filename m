@@ -2,131 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8B8606A337
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0D1606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OkrmOTNF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sOmjVsEJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B8F510E335;
-	Mon, 30 Nov 2026 05:14:21 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010033.outbound.protection.outlook.com [52.101.201.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A86FE10E335;
- Mon, 30 Nov 2026 05:14:15 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=INSZdmAxzcHrpxetv4HU8trJnol1CL83tc1U9WacMTnEymQPQytbuUe+QaOIMSHd2FAZlpX37vyDoFvW7Yod1+L4lf7RMJFuv0ck8tLm83Al1xVp8PtnoBOA42iJdxhvtHmUdfOyiCq8WkqOfL8lJX1WYqspNLFsZqM1Dp/m8iyC51sU14RM7y37hdcllS1n6h79AAaQvWZh7o4YbeuPbISuX8dE9PvbYGt1Qwtepz+2aYYkn9qzDWHYj+aq2fFcs4ShicP0djRTqEESXvajD1yLzEptcUuL8U31bFL0gEuaQVJL5PDNWqRPXJgJaBYJgphlNZVBYkFR80dX6l5kVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IUWZRuE9CaagOID8n0reqJlIi2XnCcAMQEsHaeS+vlw=;
- b=V1Px9rSZYCWUqGZK+kMwHZQQcx1fMKKFz29Yql/DcHLXIxUJmW46QsKavLmTtQfbp9ChdAnimVIRpUwSL4AvbEdYFC6tch2F5oZErLtwfnDOONg7bA8e/CfLQT5e75R6LI1iNo/vIXfRjfarf/T+kDUrCE+WcTz8bR3jydJB93FI02fStDnLyYOjUDJcEHNhFHjXcr9Xsft7IJttwyP5WXJIsMAloy0aV/ES0OcbckktS96jf3NkM/TjmmXlh6tnY73OpAGFzXguyBOrmD8U9kLeK11UhOxmvGdf79UNPiLjgPhdLHy0ZUJYxBFPNXbdP/rVHlEF10cr1El9g7f1xw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IUWZRuE9CaagOID8n0reqJlIi2XnCcAMQEsHaeS+vlw=;
- b=OkrmOTNFgga5sLNOgQn/ITRdK4ZLpUt2Bn3F4gG0xFBuyhAQfTOabBX1xUUiocqCCr7MVOfJ7gR25AHq9bo6OxnwLSiz1EyWVmZM3dNhg9PTXPjJDuxXGpv88V6sOUGjmtPj4a2rifnfMWf/xUlxevEENpYlP+0U793tBJWOTY6SWSZ+iFXTbQMkkJeabFJdtBNzi6SMRfgRQt1qY4WODoNcQVDn+vpISUSiFEXoP4YlLohBwEQ1biX9B5XdJ3dTUjUgDFnEGLlFW1d8nk+pcsP1nBv3zSexLs4r63m5Gc9XghMM06NT7eIiBzKC9TAdx69o+8041UrNL8FRTUXLjg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by IA3PR12MB718185.namprd12.prod.outlook.com (2603:10b6:208:61d::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 05:14:12 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Mon, 30 Nov 2026
- 05:14:12 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 14:14:09 +0900
-Message-Id: <DN8AEV47DCKP.IRCHDR7F9YRT@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
- <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 05/11] gpu: nova-core: gsp: logbuffer: add
- LogBuffers::init_arguments()
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
- <20261130-nova-r000-staging-v2-5-afd079026a61@nvidia.com>
- <DN86UYPJLMDO.2OHLL13T5OIH0@nvidia.com>
-In-Reply-To: <DN86UYPJLMDO.2OHLL13T5OIH0@nvidia.com>
-X-ClientProxiedBy: TY6P286CA0032.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7::16) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F44D10E590;
+	Mon, 30 Nov 2026 05:17:42 +0000 (UTC)
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com
+ [74.125.231.138])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6806D10E680
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:17:36 +0000 (UTC)
+Received: by mail-oo2-f10.google.com with SMTP id
+ 006d021491bc7-6f9b24c99b6so3035795eaf.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 21:17:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796015855; x=1796620655; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=XsNQfUvyXdGA8Tr/GRhPJ59dD1M7OaXS5BAshEqLSyM=;
+ b=sOmjVsEJGcAXkk9E5vLZcvKjbEF3lDR0lDlNzkLZ4+j9uhXlTXFPXBWrTUswTKWJlv
+ OaiRaI4zpJM2DutgafpPSiIlFqRiaOjOqzCt8p3AHXwrgjLo/TvO+ANizAbWNChiPqCR
+ J4/5nfYkqfU+eGlWp7nrN8wd+MJNACZJER0PtAWpi60W/2t5L1LTp6eJZRCysGxAnsGE
+ bZhA3MfMcqid+abhlAb8bCrYJkV0LGBmiojo0K1K//CxysnXLKuupAsDB+5Z6fvUYJtA
+ hWr0Wq7uSADysepAQTdEUV8UkXbWplurmLW+qp/QCFppJzRlvgi8lckTQUWdYBT5Tf5G
+ 2LmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796015855; x=1796620655;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=XsNQfUvyXdGA8Tr/GRhPJ59dD1M7OaXS5BAshEqLSyM=;
+ b=JFpRKNOmPnZt+3hj/mfxd9FxQ8SLbr+LjhXzfmh9bgjszaqDOclR2FM7nnPlv2jQ+C
+ Y9LNNnH0nO3q1IydNSIVhmlAvviuU5SOrIQc0wXxXXZCQEumQY6l+pAYwDAi+hBzNhkM
+ AJ88dCOPzElWPiofYmQX5GV9s57O4YK1T37/40DwMhvihw7W2Ivejo9xdaPXHxCUjuN7
+ Bgp74T7Fz1miZ0mUjcYtZwtmHxL3TzSHsCW4SGQBMI0g6D9bhueUqoAg7z6JkPgh6n6w
+ kb/+YUoeam46dFmat4MaVL5JwNcou/AyoJHPSy4zOEuiNSpl0PWiNOvE3ZeG4PKi/7bI
+ UnaA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHChh0LkHQbVChHVTSGEZ8j1LKEGZghv9IzVXvG4V8zhJt3KWLGfRkiSLDvhZlNDGhRpV79ZFsiVic=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z87x6Qtl5nSjB53uVVrhZAGo4x5M8FibVsxnlmsfx0uCqAGlWZE
+ zYj9tpCiFbJUsxHP8nyUOqQQxn4XDT6huWErlOjL3GKbSo6PoiqombP13HmmmoFO6pS9ZA==
+X-Gm-Gg: AZFdTZecU1+sHf+7q2Hcu/MAvdx9Cql63h/hyUm18qxw/iwwy4d4g4uRhJbHERMFJCG
+ QABY8hu9k+Yj+gmvBz2td57c5CbrwqQHLz8uwDxqsDf3yXlcf/+dh15LcGi3cPYa6WZDnXIhx45
+ xLSkkvxE/YQXkz5A/6zJb1fQ9DcvAoQbV3NpcXjz92VghzazDtfiiBlRghTtZrDAAeYv7nOMy7G
+ skR8/USABwPkKL28paNvM1IKV7mtCOEX0OCNrhmmerZ2zYporQVBBpimcKv3KZfGmF2GTkSIJsc
+ AIe0rQj1vHnKUCjhskqR8GS14wzMdff2DBmZQmTNVmwl4jeZfKXGem/K/XcJ42IQEEZu2zQBfiW
+ /Q6MwPx5FPHbI3ZEpB8CM4odgdZdKLJ7ZUClVoz30W03f1/tg2xJ9xxZCQ3mhO7JcA/0m9SmVV1
+ 5AaVXqYzgoRe83pim8AiqWlK/U3SgY0HHuJ1Dpy/CoJn+b2xUO82Vq/+qH0toQowv4q6GNGcxdD
+ IckG4X6UVA5jGfb9bgLzbIfsGV5jHLZ1KWUvkUqrgSU7sP5BsDr02IY2t/gTC4CDOtYph5e0HBv
+ 8lQLTAn8WL2ekFHpd7nOdDN7
+X-Received: by 2002:a05:6820:168d:b0:71b:7deb:6531 with SMTP id
+ 006d021491bc7-71b7deb6b5dmr14803907eaf.22.1796015855415; 
+ Sun, 29 Nov 2026 21:17:35 -0800 (PST)
+Received: from [192.168.18.164] ([2600:8804:5716:d800::d500])
+ by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-4bc5fc97bb2sm27598814fac.9.2026.11.29.21.17.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 21:17:34 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Sun, 29 Nov 2026 23:17:28 -0600
+Subject: [PATCH v3] drm/imagination: Wait for the firmware's interrupts
+ before stopping it
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|IA3PR12MB718185:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9e5ec59e-99c0-472a-304b-08df4ea0c596
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: AS6srPL2N4ee2+IwUaLt42HPvv/Ko1GP5Ysop1Y9vm8G4AAa2Xj1+tJHlx5pBsoRlvcBaTMWEYRJceVHLB8014Wm9lAsAj70+O9mZ/5ssAsIf85KrEmp9z1yMxpL6XgSfYm40E464x6raJ6YIXeBQhQ/Z5Wv5EzhNaVuI6R3M+CF0mSGoTvzEQSgnrYZZSStFbNbG/6w1sMWXyQfufMLpzrGCdMLr8xYMWqt/iJA5jiJN+R/gFVbE+oPHNHPbEyGBWI9emcAI6bjH2Sfurx04EP3YmZ+31mQq6l8z3A630kFUXf/YH6zIOMjmb8BEMssFgaa0lbHWP8jBNQdAV40jLawsBbfoN5RSJUgliIadB/P7xVejG3BPH2wiBaq1hJRd9uqLYbQOoT5axMfMPZOGoA4TNWvkuqakafcNZR6as/t5OfB38pPsePrd8RSOsY2wa5RjcRbTJbKIhZ6tBVj7paikiw/V/r+D1qj+jwnDIyCp0yakUARDckgXOyFH6QN9RwNz0utf3DrtHP5n403W4K2+ukyQKsg6wFGtX4ZnumZDdTgNsGHJzFJwKduToeqGg4DolMljcHlwXwi0D7O/woffV6N4JcC2HhZlpq5h7TPLagFfPn9yycLPwxaMGnKfPVr64ooIhzlFUqCFu1/kiDhS8afw0W9/VPkRct8EUE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N2t3eVU5TmNkb1Z0NmFvc2s2aTloUmN6dk1MT0R1a1JSaFA1SHVlbWdTVmlM?=
- =?utf-8?B?VmhESTlWdEdZUXJTYVljeFFPcDZTQ1drNDV3V3l5R3o5QzMxNTRMOElGcWoz?=
- =?utf-8?B?UFdxbnZ6SnNwaHhhTWxaQXZTM0toSTJqMDV5UnBzc2k4aGxUZGs3SStQVU12?=
- =?utf-8?B?MlU2Zy9XSlNRWlhuT2NMT1VRRmsvWEU3dms2TWttQjM5UzIxazhPNWtRMjFr?=
- =?utf-8?B?ZjZET2VxZlk3TGovWk9kTWRnTHZWbnlHMjlMOFI3TEltNVBMSEZ6Z0VuUG4y?=
- =?utf-8?B?VlFCZXM1aUJXR3A4WHlHWjlOYVZQTWhvT2FheUhDbGRLcGhmMTFFbE9jNmpt?=
- =?utf-8?B?TjR5Tk1qbTNsMUdzdnNZL2IwWEVlVnRUWUZ1MUFYT3BTaXl4NFdERlZEYlJ0?=
- =?utf-8?B?ODFzb2p3OVBGQS9aT0NBZDdMc3ZDckJnc3RDWkdGK2Q5V2RzS2dhb3dVWVk1?=
- =?utf-8?B?MGlPanE3N0RnL2tIYlZUb2FZVnorYWxBSUFKT3pBNktMSURXd0FCNUxPU283?=
- =?utf-8?B?Sk1UTGxvYTdRc3B5MkQ5Q0NudUpJRTVKYkNQYW5xUTFsdjZWNjRqT3NEQlpn?=
- =?utf-8?B?LzE4c3IxT3ZQSlFQcHFUR3FnZjdVS01FMGpuQWI1L0JOZVVTc0dtOHVVZ1RJ?=
- =?utf-8?B?MmlRQVpWTEdKZWVUTWYzWjBhRWRORFVmclFIYUJaaHhtV0V0cHE4WmxIRzRV?=
- =?utf-8?B?bVU0RkZlWWNVbTZFT1pvUTlnOFVOejV4NGhCQ1h2OGRneTEwaWVPMW1HeDJi?=
- =?utf-8?B?eWdjeUFRSFFaKzgzUFpBQUpSdnpZNE9zTHI5YndzNFp5K2RxWEkxK0dPUVh0?=
- =?utf-8?B?Mi9OTWtJUVBvUGJQMnJDc1NzTUFVTlo0WXdFVjdJVkIwQ3VrU3YydUZGS0s4?=
- =?utf-8?B?UzREYmg0bzRBZHRDL3N5aDZ3eTNTVXZjaWxTaHpnbndtRWxXc016M2hnR0tG?=
- =?utf-8?B?QndlU1p1dkFMNVYrSTNNQmhNUzk1RjBFYlNYcitjSjJpN2F0akJjKzh6SHpG?=
- =?utf-8?B?WkJkU0V3VlBacVMwdlFyanc1NXFuZGE0SjN6TFVUcDZGWDZvcWppTVlqb0Rq?=
- =?utf-8?B?bFcyeXg1STFZMGd3VUg4S2l2R29Sd1ZPUzFNM1pkVWg1a1JPRnVFOTBvTW85?=
- =?utf-8?B?dXI3amt6c0dEM3hmc2FRRkZjUHFwbmg2QjJBOEpLSS9LYkhHdXVLdkpJRFpi?=
- =?utf-8?B?UmZ6ZS9wR0pHcFgyQy90VWRvc3lhWDVzWWxQR3VSWHNrdkxNZ0FISENPVXBq?=
- =?utf-8?B?RVAzNnZJbytUWXFabHFMbWtiMWt4UU9pQkhnSXVXblhObTFNSWp6RmgyQ2lD?=
- =?utf-8?B?SVZoSk9WNWNib0FWZEQ5b1dnOEJ0SnR6WlBQdmxZczRUTHVCMENDZFVGMTBa?=
- =?utf-8?B?TTdJQzRKbG0vUVhIYkpRWmZWSVBjUFpVOUkyS2w1K2ErQW5RMjlQaWtuNXdO?=
- =?utf-8?B?UVNSSmt4OXpHZlZnUWl1Y2Fvb1ZtOUs2dHV1L0dtSEM3WnJZUWR6aUV4YXN2?=
- =?utf-8?B?TVI0RitQeFZVT3VjR3JWT2U0MFkxT1NmWE11N1ZXR2lBUXAwOFB5ejg4QTNs?=
- =?utf-8?B?ZjVjbTV4YmpUaU5YSC9iSGRvQVA5ODB6aW9YWTQ1bjZnVTY5YVBldUxRc2JM?=
- =?utf-8?B?RUtxQUN2RytGZHBWNGk5dk96aE5aUDN4WnVxSXVCak9ML2dOK1VISmhJTWMy?=
- =?utf-8?B?ZkRZQzFZYXozcjVIQ1hQUVJjQUZGbTR4NG81NUo0YUJpb0lETlZpS1UwN0xV?=
- =?utf-8?B?Tk9UMC8zMVBJQ3NxUkdDTU9vNmlJbzBINW50OGxTOCs1TkV0RjRwVXcyMmZh?=
- =?utf-8?B?cHdoWEgxQVd0SFdoUit0S1dheU8vVVNaUHBRV1hVZHQvak1ZdEFKNWhMd2RJ?=
- =?utf-8?B?K3B2OC95UDNTcThIOHp5aGsvU3d1V0phanZNVEkrNFlwVDJIWHM2ck9WL3VQ?=
- =?utf-8?B?bGtMYjJvaUhGUVVuQWQzUTZBVmpVRVlLcTV5MmIrOG1Wb2ZMUHVRYi9NYk1X?=
- =?utf-8?B?VEZlazUzeklKWTkxVjMvWmtwbytTcGQwZFNIKzVKRjh3eTlsd3dvRWRPRkgr?=
- =?utf-8?B?c1dEaVVUWWQvWUs2MVZtUVhxOVRmSGVQRER1YjQ2QlhwMGZnTTZVRjJzQjNq?=
- =?utf-8?B?cStLdkFkK3NyS1J5enpUWFJZOTlETlBoSXFGeFBvRks4TmRkUEFPeFlXa0hz?=
- =?utf-8?B?Z2Z0RHJ3QTdwOG5BK3FkTERQdXJaMnl3eE9PeWgvTU1DZ04rbjRaOUhVWEEz?=
- =?utf-8?B?OHEwV2hZcHRCWFhNWjg4NTRlUWlWaDZEY2wya3hKRUh3dXpUSVZqQ25YS1BP?=
- =?utf-8?B?K1FhaDExMExvdUZ4WGoycWNNK0RBcUxVdytSZWEyVkUyMVkwaE03WW5hMkh6?=
- =?utf-8?Q?bT+fQjjDQ9oYvlYdd3FMJ+wibgcQ8AautMOwT+70nitWK?=
-X-MS-Exchange-AntiSpam-MessageData-1: 34ZosyZ5YyTG9Q==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e5ec59e-99c0-472a-304b-08df4ea0c596
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 05:14:12.7626 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /Nw770vWUIfgvnyQcUVnuJPlMXCm4kwyo29Xm8J3hF6rOhT48bJrFjQ+bUd8wJhr3b3nwjUNwksq5rGMyVjyDQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB718185
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-rbrue-suez-upstreaming-pvr-fw-irq-handshake-v3-1-d10d30caf395@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XNPXKDMBBA4atotmYzWoFBpvI9PCmEWWAn4ccro
+ yT2cHePnSYp3b7ifTeIrMIRanMD5SRR5glqk2cGTkOYekZpoTbgrCvJ2gK10ZUxrnzFdYkX5TD
+ K1OOSFLsvFD3jEKY2DuGDsfF2v8u52duigczAotzJ91M7vmcGBomXWX+eeKJH/XWI7EtOIiT0v
+ nKlL1sqWnvoxyCfb6d5hIeT3N939drbIWHlLefUuZ1z/97btt0B/UEHpkIBAAA=
+X-Change-ID: 20261004-rbrue-suez-upstreaming-pvr-fw-irq-handshake-b80953eb904b
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sarah Walker <sarah.walker@imgtec.com>, 
+ Donald Robson <donald.robson@imgtec.com>
+Cc: Brajesh Gupta <brajesh.gupta@imgtec.com>, 
+ imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796015852; l=7051;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=kt2GD8DRTElNHOFduypxlFoID1pFZiuGqCFguAKCsas=;
+ b=QwH8OXRAywEnqBB92lV8AfdbcpTLuHF7duKlz5mlnLfYKZCJHVH11NSswEhvkFh/LhIinjgA7
+ BxqblBQOBU3DuiPc/boQuR2WqsuXW6oS/nQk8+I5ifpPjrZwWWB69SI
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -138,71 +105,176 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Nov 30, 2026 at 11:27 AM JST, Eliot Courtney wrote:
-> On Mon Nov 30, 2026 at 12:11 AM JST, Alexandre Courbot wrote:
->> From: John Hubbard <jhubbard@nvidia.com>
->>
->> `Gsp::new()` names each log buffer in the init argument array itself,
->> which requires the buffers to be visible outside of their module.
->>
->> Move that code into `LogBuffers::init_arguments()`, and add
->> `LogBuffers::COUNT` for the index of the argument that follows.
->>
->> No functional change.
->>
->> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
->> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->> ---
->>  drivers/gpu/nova-core/gsp.rs           | 14 +++----------
->>  drivers/gpu/nova-core/gsp/logbuffer.rs | 37 +++++++++++++++++++++++++++=
-+++----
->>  2 files changed, 36 insertions(+), 15 deletions(-)
->>
->> diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
->> index bf0028e52e3c..eb5b62aa8bc0 100644
->> --- a/drivers/gpu/nova-core/gsp.rs
->> +++ b/drivers/gpu/nova-core/gsp.rs
->> @@ -137,19 +137,11 @@ pub(crate) fn new(
->>                          GFP_KERNEL,
->>                      )?;
->> =20
->> +                    log_buffers.init_arguments(&mut libos)?;
->>                      libos.init_at(
->> -                        0,
->> -                        LibosMemoryRegionInitArgument::new("LOGINIT", &=
-log_buffers.loginit.0),
->> +                        LogBuffers::COUNT,
->> +                        LibosMemoryRegionInitArgument::new("RMARGS", rm=
-args),
->>                      )?;
->> -                    libos.init_at(
->> -                        1,
->> -                        LibosMemoryRegionInitArgument::new("LOGINTR", &=
-log_buffers.logintr.0),
->> -                    )?;
->> -                    libos.init_at(
->> -                        2,
->> -                        LibosMemoryRegionInitArgument::new("LOGRM", &lo=
-g_buffers.logrm.0),
->> -                    )?;
->> -                    libos.init_at(3, LibosMemoryRegionInitArgument::new=
-("RMARGS", rmargs))?;
->> =20
->>                      libos.into()
->>                  },
->
-> Instead of maintaining a separate constant LogBuffers::COUNT which could
-> get out of sync with how many buffers `init_arguments` uses, what about
-> returning the count from `init_arguments`? You could also chuck each
-> init argument into an array and iterate it to avoid hard coding the
-> indices too.
+Once the firmware has acknowledged the POW_OFF request, a runtime suspend
+disables the IRQ and stops the firmware straight away, even if the
+firmware has raised an interrupt the host has not taken yet. On an
+MT8173 (GX6250, META firmware), the SIDEKICK_IDLE.GARTEN poll at the end
+of pvr_fw_stop() can then time out. The suspend fails with -ETIMEDOUT,
+runtime PM latches the error, and every later pvr_power_get() returns
+-EINVAL. The recovery reset that follows can fail the same way and lose
+the device.
 
-Good idea. Ideally we could also have a writer type that keeps track of
-the current index, let me see if that would be difficult to do.
+The firmware counts the interrupts it raises in its OS data. Sample that
+count every time the host clears the firmware interrupt, and before
+disabling the IRQ for a runtime suspend, wait until the host has seen
+every interrupt the firmware counted, as Imagination's DDK does.
+Sampling in pvr_fw_irq_clear() rather than in the IRQ thread also
+covers the clears at probe and in a reset, whose interrupts never reach
+the thread, and picks up the zeroed counts after a hard reset.
+
+Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+---
+Found on an Amazon Fire HD 10 (2017), an MT8173 tablet that's not upstream
+yet. Its GX6250 (4.40.2.51) is not on the driver's list and runs with
+exp_hw_support. With a compositor running, about one desktop start in five
+hit this before the patch. A debug build that logs timed-out register polls
+named the poll, SIDEKICK_IDLE read 0x7a, GARTEN not idle.
+
+Only META firmware on this one GPU was tested. Each failing suspend in the
+instrumented runs was off by exactly one interrupt (for example firmware
+14320, host 14319). Why the META core then can't go idle is inferred from
+the DDK, which waits at this point; a fixed 1s delay in the same place
+also stopped the failures here.
+
+The reset paths were tested with a debug build that triggers a soft
+reset and can drop one count before the reset's clear. With v1's
+sampling, the next runtime suspend then waited the full second and
+warned, twice out of two; with v2 it didn't. A hard reset of this GPU
+times out and loses it, so the hard-reset path is still untested at
+runtime.
+
+It reproduces within a minute with vkcube --present_mode 1 on the
+compositor's display and the GPU's power/autosuspend_delay_ms set to 1.
+---
+This patch was developed with the help of an LLM. I know there's a Mesa
+policy against LLM use for the powervr driver there, so if there's a policy
+for drm/imagination too, let me know.
+---
+Changes in v3:
+- Drop "META" from the comment at the wait, which applies to every
+  firmware processor (Brajesh Gupta).
+- Pick up Brajesh's Reviewed-by.
+- Rebase on drm-misc-next; no conflicts.
+- Link to v2: https://lore.kernel.org/r/20261117-rbrue-suez-upstreaming-pvr-fw-irq-handshake-v2-1-780e31f25220@gmail.com
+
+Changes in v2:
+- Sample the firmware's interrupt counts in pvr_fw_irq_clear() rather
+  than in the IRQ thread, so that the clears at probe and in
+  pvr_power_reset() update the host's copy too (Sashiko). This replaces
+  the zeroing in fw_osdata_init(): after a hard reset, the reset path's
+  clear samples the zeroed counts.
+- Fixes: cc1aeedb98ad, which put pvr_fw_stop() into the runtime suspend
+  path; at 727538a4bbff it only gated the clocks (Sashiko).
+- Rebased on drm-misc-next.
+- Link to v1: https://lore.kernel.org/r/20261110-rbrue-suez-upstreaming-pvr-fw-irq-handshake-v1-1-8872686d14d0@gmail.com
+---
+With continuous rendering and a 1 ms autosuspend delay, a suspend failed
+this way within 22 seconds in 7 of 7 unpatched runs. Three of them were
+instrumented: between them they made 2711 suspends, and the three that
+failed were the only ones with an interrupt still outstanding after
+disable_irq(). With this patch, 8 of 8 runs lasted 60 seconds without a
+failure, and in a further run the wait was needed in 15 of 6925
+suspends, for at most 6.1 ms.
+---
+ drivers/gpu/drm/imagination/pvr_device.h | 15 +++++++++++++++
+ drivers/gpu/drm/imagination/pvr_power.c  | 27 +++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
+index c246122b4caf..9d46c41140b7 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.h
++++ b/drivers/gpu/drm/imagination/pvr_device.h
+@@ -176,6 +176,12 @@ struct pvr_device {
+ 	/** @irq: IRQ number. */
+ 	int irq;
+ 
++	/**
++	 * @fw_irq_count: Firmware interrupt counts, as last sampled after
++	 *                clearing the interrupt.
++	 */
++	u32 fw_irq_count[MAX_THREAD_NUM];
++
+ 	/** @fwccb: Firmware CCB. */
+ 	struct pvr_ccb fwccb;
+ 
+@@ -813,6 +819,15 @@ static __always_inline void
+ pvr_fw_irq_clear(struct pvr_device *pvr_dev)
+ {
+ 	pvr_dev->fw_dev.defs->irq_clear(pvr_dev);
++
++	/* A cleared interrupt counts as taken, whoever cleared it. */
++	if (READ_ONCE(pvr_dev->fw_dev.initialised)) {
++		struct rogue_fwif_osdata *osdata = pvr_dev->fw_dev.fwif_osdata;
++
++		for (u32 i = 0; i < MAX_THREAD_NUM; i++)
++			WRITE_ONCE(pvr_dev->fw_irq_count[i],
++				   READ_ONCE(osdata->interrupt_count[i]));
++	}
+ }
+ 
+ #endif /* PVR_DEVICE_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index eb4b6ecdf4f4..89945bde19e4 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -89,6 +89,26 @@ pvr_power_request_pwr_off(struct pvr_device *pvr_dev)
+ 	return pvr_power_send_command(pvr_dev, &pow_cmd);
+ }
+ 
++static bool
++pvr_power_fw_irqs_taken(struct pvr_device *pvr_dev, u32 thread)
++{
++	return READ_ONCE(pvr_dev->fw_dev.fwif_osdata->interrupt_count[thread]) ==
++	       READ_ONCE(pvr_dev->fw_irq_count[thread]);
++}
++
++static void
++pvr_power_wait_for_fw_irqs(struct pvr_device *pvr_dev)
++{
++	bool taken;
++
++	for (u32 i = 0; i < MAX_THREAD_NUM; i++) {
++		if (read_poll_timeout(pvr_power_fw_irqs_taken, taken, taken, 100,
++				      POWER_SYNC_TIMEOUT_US, false, pvr_dev, i))
++			drm_warn(from_pvr_device(pvr_dev),
++				 "FW thread %u has IRQs the host has not taken\n", i);
++	}
++}
++
+ static int
+ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspend)
+ {
+@@ -107,6 +127,13 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
+ 	}
+ 
+ 	if (rpm_suspend) {
++		/*
++		 * Let the IRQ thread take every interrupt the firmware has raised
++		 * before stopping it, as the vendor driver does. Without this, the
++		 * firmware processor can fail to go idle in pvr_fw_stop().
++		 */
++		pvr_power_wait_for_fw_irqs(pvr_dev);
++
+ 		/* This also waits for late processing of GPU or firmware IRQs in other cores */
+ 		disable_irq(pvr_dev->irq);
+ 	}
+
+---
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+change-id: 20261004-rbrue-suez-upstreaming-pvr-fw-irq-handshake-b80953eb904b
+
+Best regards,
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
+
