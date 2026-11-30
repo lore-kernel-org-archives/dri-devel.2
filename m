@@ -2,60 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E329606A325
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5663606A33F
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6CyQngI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZI2cuiy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 819AB10F093;
-	Mon, 30 Nov 2026 13:59:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D97110F094;
+	Mon, 30 Nov 2026 13:59:25 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 730B610F060;
- Mon, 30 Nov 2026 13:59:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 83F9410F094
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:59:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 44E0A62104;
- Mon, 30 Nov 2026 13:59:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AFE21F000C1;
- Mon, 30 Nov 2026 13:59:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0172162129;
+ Mon, 30 Nov 2026 13:59:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559CE1F0182F;
+ Mon, 30 Nov 2026 13:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796047149;
- bh=/hQzz2wYB9cQCS0O4twnhgb1olfZc2EQZUlN9vaM1fk=;
+ s=k20260515; t=1796047157;
+ bh=OgaOKrCI97TGdp2h0WAoiZ6K14VBjQPB7Xb0TQdCLkw=;
  h=Date:From:Cc:To:In-Reply-To:References:Subject;
- b=O6CyQngINGI+zgNKJnJ05i1/hNxFLaT/fivXjQaAMlpG5Lt9XiKJ8uzlnArSbUbmX
- JOoiKAN5BabOXd9iWou43WosO8trSOt1wtV9K1tMOLfz1BvXRtvaRh+wc/1KxYTasC
- xYWRRM8naH4J3faPp4wa7vD3xbLX1yh/SwnFZhRQ8RqF3gPw51+T1bFJCtNI9WIxoB
- t0NKmpKt3Wkc81qrMGx68thA1t2WkpRrPsSkIuYWPIg3jw1NiRdUL3WngKHouWj6of
- F4+BdNgb+eQqArCnScOaPPgzUfBYVt5oj1fSEL0xhU239etP8aMqQAyWUuzEFPAJkz
- 0p1SomnkNoG/g==
-Date: Mon, 30 Nov 2026 07:59:07 -0600
+ b=LZI2cuiyA9Vng3IGN76KG6YvsZ0rkqH5kpiKaa4VO2EJ24LavqUEWgy+JcZLHNW9W
+ Sj8h4jjJT2wKTJRzWgbgv1zDaCCX6btubuRtrr/r49806vu7bcyJB7lkJLhR6TmXHO
+ U0yBAW3aRV33okk48uZYwtQAvNUS2nm1x8QTs7TkT/ckwo0jSMhV6rFVcNy04zpSIF
+ buZgmcCZfgpbHgWcYEAcvrxPXpLRBoMHo8SdmH0x6hzQvUs177Vp89CZWECdIpkRfN
+ q5FVuNP7fxxdti1vbokKPFWsZJyhaFsLfwtdrY3E1pdwS2B7ZGtgnMrCV3Sx3e5YF9
+ DUXgqU2v41BrA==
+Date: Mon, 30 Nov 2026 07:59:16 -0600
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Sean Paul <sean@poorly.run>, Abel Vesa <abelvesa@kernel.org>, 
- linaro-mm-sig@lists.linaro.org, Sumit Semwal <sumit.semwal@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, linux-kernel@vger.kernel.org, 
- Conor Dooley <conor+dt@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
- devicetree@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-media@vger.kernel.org, Philipp Stanner <phasta@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, freedreno@lists.freedesktop.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Mahadevan P <mahap@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, David Airlie <airlied@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Flemin Jose <flemin.jose@oss.qualcomm.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-In-Reply-To: <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
-References: <20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com>
- <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
-Message-Id: <179604700082.3822983.825697126174928116.robh@kernel.org>
-Subject: Re: [PATCH v3 01/21] dt-bindings: display: msm: Add Qualcomm DCP
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, devicetree@vger.kernel.org, 
+ Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+In-Reply-To: <20261130114155.72920-13-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-13-clamor95@gmail.com>
+Message-Id: <179604700463.3823204.4952532391704756180.robh@kernel.org>
+Subject: Re: [PATCH v9 12/13] dt-bindings: display: tegra: Document 8-bit
+ CPU parallel interface
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,17 +70,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 26 Nov 2026 11:59:09 +0530, Jayant Shekhar wrote:
-> Add a binding for the Qualcomm DCP VirtIO display function.
-> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-> indices, and connections to the external display chain. Firmware-owned
-> display resources and internal paths are discovered at runtime.
+On Mon, 30 Nov 2026 13:41:53 +0200, Svyatoslav Ryhel wrote:
+> Document 8-bit CPU parallel MIPI DBI Type B interface provided by
+> Tegra20/30 SoCs display controller.
 > 
-> Assisted-by: LLM
-> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 > ---
->  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 159 +++++++++++++++++++++
->  1 file changed, 159 insertions(+)
+>  .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
+>  .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
+>  2 files changed, 123 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
 > 
 
 My bot found errors running 'make dt_binding_check' on your patch:
@@ -93,16 +88,11 @@ My bot found errors running 'make dt_binding_check' on your patch:
 yamllint warnings/errors:
 
 dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges: [[0,2214592512,0,67108864]] has less than 4 items
-	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
-Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
-	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
-Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
-	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
+Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.example.dtb: /example-0/dbi/panel: failed to match any schema with compatible: ['hit,tx10d07vm0baa']
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com
+See https://patchwork.kernel.org/project/devicetree/patch/20261130114155.72920-13-clamor95@gmail.com
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
