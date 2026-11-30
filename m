@@ -2,108 +2,128 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE73606A32A
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:39:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC0E606A332
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=etZx+FbH;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mgXzMPEH
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jvkj6iK5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4B0A10E1DD;
-	Mon, 30 Nov 2026 09:38:59 +0000 (UTC)
-Received: from fout-a8-smtp.messagingengine.com
- (fout-a8-smtp.messagingengine.com [103.168.172.151])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13F2F10E1DD
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:38:47 +0000 (UTC)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
- by mailfout.phl.internal (Postfix) with ESMTP id 13185EC0BA2
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 04:38:46 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
- by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:38:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
- :cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm3; t=1796031525;
- x=1796117925; bh=X5QQgo8U8cOi/cxS3HDb/CNasj3mOzO7k2rMXURVvs4=; b=
- etZx+FbHqmvjCY2wcCf8SQNHgciURben/PfZlfwbndJ4kl2ohGaeC/t9Jf8Uq5a5
- a5AfDwTG5BVk8yeFOpetgSeCTkFLCWRQ/ucntcdyiF27Ge1Wp0p7uGpX/RF/2YUR
- JCuM0cG6y5insnqCT5VsZl+yDWEoaPDUw7yfz5F2XONlzEy4gF5KsD4glNDWTHek
- og/GTDAxYc+4TN2vufiBg5P57H5EcePGZv5W5KfDf9wbQcQhfmcC7+FTr8l3GvA1
- wBw3tekxBrQvJtcrU7DdrAR9Xv4toOQ4yjKqqMpf+kd3oAal0M8lumpgF0FRgV4k
- ZQysS3eLYguNBgfOHeNEVg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796031525; x=
- 1796117925; bh=X5QQgo8U8cOi/cxS3HDb/CNasj3mOzO7k2rMXURVvs4=; b=m
- gXzMPEHcSEB/CxlFEiRskGQyr9ghzv9J50EhkHVjYuw/FCTGlj9PpBas/bDRYEtU
- E1dptlcGx47TC3Rl7n3ERebp+7qNwxLUsIOwDgs4FXf/jB0aqSBtFI0K+Zs0V/WV
- Xffx1ulz7McQmqZRHgr2yTHp4pYP8J/rGJjCvi0TkDsFROpoMcP8v2Eo6yvmy2tx
- HytuavIZTD/WZsTxp6In+RwG1+TiPjRyNHBi4KLkNhnu42sonchsdsBhV1pPmsLB
- yzXjmjhhjMZS8zadfe31M84uf2i/jBXM5VgEAvDJL3xIwE7X09UwT5Fkyd9MV+mN
- eae2Q4w7gYsvcZNQKGx0A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796031525; d=arndb.de; mf=PGFybmRAYXJuZGIuZGU+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm3:rsa-sha256:iDjBrF25XKZe8wQ5SEhz0kzPSJqqz5AYaH5sMhsY26A9guJ
- OyC2NLcMkyEy6K572k0vhR/a1IML5w6IO/qeoGAH1QfxRsE4FXHfYluzRNnkZMEY
- SGtPFUAq1VwyTdk5rhw3Q4fpwOPXWIcu19mid+VR9u+7xR6zFTGsk6UXyqiMFipp
- UthI7GOoUljLVlBrBDmaSUGvAVY1Bp8ZGuHbQRDyf7NGNTEb5jaa5QrnilNscMbH
- Fb8EkN36r2mtWNAhnOdJ7nq/Z4eaX15BQW5UucdzowhJ61ak3TP9gVOFetn9uNOB
- bnkmDLQQPJOUhmRzThmozkwUZmkGccMpYUcO9Mw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:8VRqSDxpZhqJuuP8zbI3Ptevud+GS9p5arauy+aeWM8=:KZeZ78usV7ckKeobQx4vWigitdtbhd6+vnKecekUtRY=;
-X-ME-Sender: <xms:IEQNawKxtXbw0v2d1OuNC89oNZJ6e5BXrXqfIyCYdD_bwo1lcgCtbA>
- <xme:IEQNa6_9yo1a99LXQnmNBLBoek62VqUdz21yRMh2aUvOlzNZnD4aEKvUi_Qz8AemF
- 94NuvQdl8ohZFI8wUl5NPk3CaIAscfu_os6dN5bkvQKtD6JorBM8yg>
-X-ME-Proxy-Cause: dmFkZTEEXd4GX/Td+H76RuGOIUvGcKnyV8QqQGper0GUQzsYcTEOlDlvfBsjrP7NC19Ded
- /mch9Csoc5Bhn4Z5Ik8NmGwkCSI3CVEQK6e91fLmW8uWEYsdQ3mYv35iA3EHicG2yIMJID
- Q5K9t+mvtWg8+zaao0iGTHDm4DqTUNhsDk4AfkOJ3XfoXzSuwYnQrR87oegnaC7UdY95P5
- qC1LSvsQuD4FxmcfsqwnHqlQ72iURQkMyddYH6ODHI7/O1U6uDbY8Ut3LnQY0Zv+xzQ6mx
- HtlOWktm5hYIAc1GCgqBYMxjHMNuSPMV+X9D9l+UkvsK5qLXNRB6GjcFYpCO1efOeFADhq
- mD+k8iivxxMpZ0AGsU/zbnkJh6hn+MSRbPlGfrcH5NhR0fAJRBOgln2lcNFxVEg3jjS6zG
- 9MOozxvR13gZIwdlqdEzWFpHHW3+9uzWzhshtdvdEBCpGQD7YDMMJjYujG5FPk8uxx5aFy
- eWt9eycyBgDX2TrVQsvV6AMLxUFqzgY8SON5ooI6ZwFoQktMewbaKjBpx7gTrSy7WyS5By
- 7Gcii2kZdxGcDPxezJawIHK5CrLCEBn+bffcm8lAi1mJT+lF2nRmdNklMtNag3QG3pNUOM
- 4m6/Hm3QpmcwxGdZAD5xUt0Uv2BLnhoqkr4URkD9YtkZnktTSwkyL8oN5Z4w
-X-ME-Proxy: <xmx:IkQNay0HUijRVE2rGAeKyHwbHQhmFAmHmezg5R3m39lQ7ecp42FrmQ>
- <xmx:IkQNa7Hz3VkRFBy5nSfEHHhnWo55_nrfEL08RTd2-_R-z_Fie8gH5g>
- <xmx:IkQNa1sxXmW1gy1lXaYxkd7Szz6pgRrxDs9yp6Hu9FLKfep0w_DamA>
- <xmx:IkQNa2rWyPUWDGFsH7eodL6KO1Tf0x2jXjISMtSc4H1UJE88BRoqrg>
- <xmx:JUQNa1aka8wA2QiK8HrZgY0xd04eWiCIvpccOGNd7kMAaQvn-osJ4_IA>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
- id D221132A0099; Mon, 30 Nov 2026 04:38:40 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF3FA10E200;
+	Mon, 30 Nov 2026 09:47:40 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010035.outbound.protection.outlook.com [52.101.85.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 633AD10E200
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:47:35 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oL1kYLYginOGGAQN98MBZxDHBcJr5oV2oTPKji1xy7Gmd6rS5vx0X30wYfHoflUoVYWddS+4fi02mBlHuh5JqjTO8urvJ1Wx3VZyJXsVstWmASZW9ZdPdwKFrONn5MavzgQF4ZHaDvMfr8KeTaiK9AdgtITji3qq4Mkz2d4Wj9Ii/CXf8oGFvDuePWUKu8fs3Hquemu4H+liFYVKmx/egr961cQWCpHjw0Of8ZiibWYjBhMb9c37zPMvQbAkzq+8JEwGiJvIqSq0DnT9eTTzHlQ4Ed+zCN4YsYqUYGfZ0afqQWDArIBHmUBCwpKafXzo4VdhY8/tD0UygYrdxuyvHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zu5N6R4Yi5cCVgmKPM0Srs7vKAJovUJ3d6FtkUgc98Q=;
+ b=eW0rxdT0wy0OeGi7f36YtPuaFRaxOcaqrJLiqc6SEa8t1C0g//CQczXP30WL8VxhsfNpgvl/W/K+O6dQaPtKN9X7hQMO5n7V+IVTjyKa6KeC3HfGBN41EKMVyy3k+mHz0JA2/Afx8faGDXrYFjfDVTh0+3Ncpq5xrSRmuswi5qwaNs2b1bco30BQNJvz87b9X+16HVix8HO1bSEPjY6WiDe5el0XRkc1tdBSHOT1FMaILzEx0L1CTxUfcz1TZL8zQwH6gPWgbJerGhbM6SsCbH2sy8RjihAyJ4iVGXV3KpNuQnVgBtPEpCHLBQXC2CTrv23Ne5MXnY8pLUJqU9LKsg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zu5N6R4Yi5cCVgmKPM0Srs7vKAJovUJ3d6FtkUgc98Q=;
+ b=jvkj6iK5zfxA3gckYjMmY0VzxVto7C6h0aqeNZ7yoBq8zFK80//b5jmxiD+gU7eSvxhWt1Q3onlTt07JnE18kU4Sx0z3UTpWI9lJLIMqcJ4ESmN7IbiQZEKT1acwZE75XQrJ+gg0e1gRvyBtbtjIvxiQA+ZHiWisiovGOyLNlJ0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
+ by MN0PR12MB6175.namprd12.prod.outlook.com (2603:10b6:208:3c4::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:47:32 +0000
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:47:32 +0000
+Message-ID: <582d3fe6-f55f-4fc4-9874-f7a32f1d81d1@amd.com>
+Date: Mon, 30 Nov 2026 17:47:24 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v10 1/4] drm/virtio: add VIRTIO_GPU_CAPSET_ROCM
+ capability
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
+ Chia-I Wu <olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
+ dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>
+References: <20261106082625.812860-1-honghuan@amd.com>
+ <20261106082625.812860-2-honghuan@amd.com>
+ <f90f752c-d9f8-4280-bed1-1059c075e42d@collabora.com>
+Content-Language: en-US
+From: "Huang, Honglei" <honghuan@amd.com>
+In-Reply-To: <f90f752c-d9f8-4280-bed1-1059c075e42d@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0038.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::15) To CY8PR12MB7170.namprd12.prod.outlook.com
+ (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AthCWVl4bt_o
-Date: Mon, 30 Nov 2026 10:38:20 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Abhinav Parihar" <abhinav.parihar@oss.qualcomm.com>,
- "Srinivas Kandagatla" <srinivas.kandagatla@linaro.org>,
- linux-arm-msm@vger.kernel.org
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- quic_bkumar@quicinc.com, "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>,
- linux-kernel@vger.kernel.org, quic_chennak@quicinc.com,
- dri-devel@lists.freedesktop.org
-Message-Id: <87f09bc1-d064-49c5-8821-a7e01efa01d9@app.fastmail.com>
-In-Reply-To: <2c58c159-3062-4afd-8b28-0c7afc996345@oss.qualcomm.com>
-References: <20261124120604.2640046-1-abhinav.parihar@oss.qualcomm.com>
- <6db57a38-ddf9-4345-996b-82db8a790b7a@app.fastmail.com>
- <2c58c159-3062-4afd-8b28-0c7afc996345@oss.qualcomm.com>
-Subject: Re: [PATCH v3] misc: fastrpc: Add cache maintenance for non-coherent
- platforms
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN0PR12MB6175:EE_
+X-MS-Office365-Filtering-Correlation-Id: d2fcb048-55fc-417b-3a6e-08df4ec6f42c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: mF6D5tswSnRvu+m5V8B7N2Cgcq9Y6ng+T69/Ma5euJGrudvNnT+f2VmeDC7SlwYG3vcZkl+S2ewk2zfKcoH1qUVvlToV0yWCsChEFgqRxiLGXMsvKgTve90GEbdZlxGMOxLnJb1yBY4KJL4nt3tKqhHptx6rTCRTGoowNHXIR3t58Wkr0ZCH89T13aC1oyOUX/F4aoQJ9eLAokQ+JxGSf49AUdQ8otlPcO2Gqc9lAYNMJ+8B8RDeQMqXohu/SyipmJHFQtdhMLWq7VR/O2nyuH6qrBXGqnWN7luJ4+QL3hOCb/ArJcpR81WWLIKBFvnmhTBDIYTgBNGZCULEpXhbfcuHVAFx1gFvgZ2ZCJNapPWCN7mr6su49Czrhmd6M+XkMuTfT+ys2G21GCvhL8KSi4MrOx6ZJefF7xyT+305bDCdLbf1Hxsz4yLA6gbzs/IB2KQgor4TTsJBirq/PyLmws9o8wsHNiXeZQtfgoRfMTRVwY8TX1iV0XzJpP6yIcR5WWiX6m4OTzW+DSaCSq8hlb1wOy9r77mnlvTSx/qPU9XYllXURgn2FhneRzsU4m+JKBb+4AQbCCFX+OHX/INhoEregZrYUmcj7YjgicnqqtpgPYennJAiOBzAMcd5F7XMuVscvRib2KFyeTATRwPQ3iyUAcWheIrIB6xG4/kxHYg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V0o4KzZ2U0JjUUF6U2JoUGZOelJnMS9QS2psbEVjSmo2cWlwdVcwK3U5d3k2?=
+ =?utf-8?B?WEJwVS9lQ1RLSzZJN2lUb1dmRWU2bmxzSWgzSGFUcFJ5c3B2elQ2MWZORWZ1?=
+ =?utf-8?B?SDFQRlFwVmg0cFI2OXJQY3BpdDJkdENRWU4waWhJQ0t6UzVqWXZMQWFHL280?=
+ =?utf-8?B?bVR4bVF6RWdSdGxSUVZlSmtoOEZlWGZZVGxZdWZ2MmJIczFJSVQ0V0ZmMmk2?=
+ =?utf-8?B?aWlPSE8xb0NJNE1aWG15NVk5K3ExQTR5YXZCcVNBWDhtYURzcGFsZGFRREtk?=
+ =?utf-8?B?SWtaRTVrdGdmVlRSTUpRRG9Hdk1BNlJGR3RLRlE4T2llcGwycWJIME9MSFA2?=
+ =?utf-8?B?YmFSV0tQZkRPTGI5UWovRC9USEk3RDNKR3F2a2paVENDM0NzUkMySmFQOHNq?=
+ =?utf-8?B?ZHFZTjVjTGJtdlcybXRwVDZremFOU2V5ZlM1MFU2L3JIeENOQU9ydjZsb21o?=
+ =?utf-8?B?bitpZlFTd2FCaE5vaTd3eHUxSnNMUGhycTduZVc4S3dmbkxoY1Brb2F1Q0dw?=
+ =?utf-8?B?dmhzdzM0SURLTElCZ3QvSEdFeXNJd2VkUWFQRmdLVjkxbGFjb3orNGhTQjk5?=
+ =?utf-8?B?ZHAyRUdhV3Y3bm1EbDVhVklYM3JXVXUySHRIaTlDSjVHbDYwTnREM3RrdXZO?=
+ =?utf-8?B?MUxnajNULytTNzU1UnlMRlM3Z2lPZkRJTlQ5bTFHWEptcmVyb1JNNDJjaHRx?=
+ =?utf-8?B?Rkg0TS9VaVZ5Q0Y4Z3pKRGpYK2c3SkJ4OExTUzhac1lYc3BNNXJxdFhNS1h6?=
+ =?utf-8?B?VkVyOHdYT3Z1Zk84eDR6R0JLQWR2VlNQZ1U4UitMUUFvSU5EWGk3dFdra292?=
+ =?utf-8?B?M1IwWnZaNjNqdzY1Vml1c3YwM3V1OFBtS1FpUGk0Z0oxU2krTC9oKy9IdFh1?=
+ =?utf-8?B?YXI0WWNMakNVbjVmbUk3SjJoR1NMSFpGSjFTMFBWVzhnUHNITjY2UGs3eUw4?=
+ =?utf-8?B?cVpKRUlRallwN0hTaHd0dUcwK1YwM1pDNmdrdllNQlBlVDFDaG9yRzFkVEIy?=
+ =?utf-8?B?SW96ZHRYbWdwTmVlS2FCdDQyd1RoK2NsV3VSWVlzODB4dlFvMmcrb3JvSnIx?=
+ =?utf-8?B?T1Y0Zkg4YzY2MnIzdURSdWNnbkpsb0RJVkI0Wnlaa3FBLzNoaTNSdVkxSFcv?=
+ =?utf-8?B?K1BkS0o5cGFidEhiZEN2ampNTDBpcDk3VWRISzNQYjltZFFXblRHT2dKWEZi?=
+ =?utf-8?B?M0h6OUlVRVpqVjhhbFdlTU5OQlNUdlhnRnZONmR3Q1RhOVYxaTJZaXM1bnpv?=
+ =?utf-8?B?N1U0NFVYTlk2aEhtK3FFdUhhV3hJTy9YcUlLN3B1a1V0NWV1NVBYcGYyQmdG?=
+ =?utf-8?B?cW5ua3JCSzQ2NDJpTDBoMmIweml0NEZrUXlOUHVENStLM0dpK1ZQR1dhd2t2?=
+ =?utf-8?B?ODVxNExoekJXamVoVi9md040ZmYwUFhiV3VOZld1c1dVWmIyRjNhR1FDdUdG?=
+ =?utf-8?B?bkdoSlB0RUIvU2FYQUdwVndCa2RrWjUvMUtHc2Q4T0xFQjVxRTEybEUyMUVG?=
+ =?utf-8?B?Z3dkaFNwekZCLzVGbW00T2V1a0JWV04yM1JNakhsOWVNVUUxUkNsb0JDOWtq?=
+ =?utf-8?B?TCtDL2tLM3BLSDF4SHRBR1cvdk1MMFpJTitCVVAvSjlnYmFid29LbUwwd0pG?=
+ =?utf-8?B?Qy85NmFnU3RwV3NNaXZJdEFNWnlyOFZiOTQ2NnUzY1hoYjRkQlUxSHdzQmNq?=
+ =?utf-8?B?UFRRSkwvSEFLWjY5cWN0cyszWnRadkRnWWMrOHVUY3NnZ0ozdTI4OFF5ckN3?=
+ =?utf-8?B?S0QralFsNk0vaS9KWHVjNXhBOGFNS25WNkwrbEVaaHVtTkw5b3dXa2JjbFJi?=
+ =?utf-8?B?Q2FkWXFGZkxFK2M2UkdjY0hNVDZQVi9BTzllY1MvR0d6UmUzYi9zOTR3OGFj?=
+ =?utf-8?B?NEw5UDhpVFUvKzdONUZoalA5d1k0MzkxVnJKbEJrTHBSd0hDNVQyeFU1VE1S?=
+ =?utf-8?B?UlloNUhkempKamlyTEZZOEFuSVV5MzZMU1hGblRaNlJtV2VWdEVoTGN3Sit3?=
+ =?utf-8?B?aHhjMWlFRS9QODFrM0R5N3BxOWJlRmEwTDJFUFROTUxFUlI3akJIbFI2UGNo?=
+ =?utf-8?B?cU80MkEvd3l3RTJlNkIvNG9OWmtXekR3bUNuMGtPcHRBcGo0VlJreFBwd3Y2?=
+ =?utf-8?B?S2xZN1E0V2J1dm10TWpXMkZvb1k4ZzI4Yy9SS2g3M1JYNVpybmZhQ043WjdJ?=
+ =?utf-8?B?M3RBNUJxNGE2bVU3MWpvb0pYVEppcm1xSXRWdHYwckxuU2RqZHlUZCt5QmQ0?=
+ =?utf-8?B?WDZRdy9BMDNxSDhTQWlUeVYvcE8rZ2ZOa0ZDcThwZ0NDbkpzczFDTDdwRTB4?=
+ =?utf-8?B?NnVYZDVRbWNyMk9reEF5M21XT2RQRUwvMXV0NnV4UHlqcGNFMVpGUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d2fcb048-55fc-417b-3a6e-08df4ec6f42c
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:47:31.9729 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nGSq/ykcZGUhVmaIBU34G3XFN0MA1lF2v0phzlhGPU4Zy6PadoY24RodqfMKcRS6qgSEF0KiwHuY+1W49KyFGQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6175
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,99 +135,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026, at 10:11, Abhinav Parihar wrote:
-> On 11/24/2026 5:59 PM, Arnd Bergmann wrote:
->> On Tue, Nov 24, 2026, at 13:06, Abhinav Parihar wrote:
->>> Some platforms using fastrpc do not support DMA coherency on
->>> The coherency capability is determined using the "dma-coherent"
->>> device tree property and stored per session context.
->> The dma-mapping abstraction is meant to hide this from drivers,
->> why does this driver need to know?
->
-> I added that check because I thought coherency varied across targets and 
-> wanted to avoid unnecessary operations
-> for IO coherent targets.
->
-> The data flow is that userspace allocates the dma-buf (system heap), 
-> FastRPC driver attaches and maps it for the HLOS SMMU,
-> and the resulting IOVA is passed to the DSP, which maps and accesses the 
-> buffer in its own address space. Goal is that inbufs
-> are updated in DDR before DSP reads them and outbufs cache lines are 
-> invalidated before HLOS reads the DSP results.
 
-I don't know what HLOS is, but the dma-mapping interface generally
-does handle this through the ownership model if you use it correctly.
 
-I would generally recommend to have one of the devices that share
-the buffer allocate it instead of using the system heap that makes
-things a bit more complicated here.
-
-Aside from FastRPC, what are the other devices that you expect
-to access the dma-buf? Is FastRPC the only one that may not be
-coherent, or are there others as well?
-
->>> +		if (rpra[raix].buf.len && (ctx->olaps[i].mstart ||
->>> ctx->olaps[i].do_cmo)) {
->>> +			dma_buf_begin_cpu_access(map->buf, DMA_TO_DEVICE);
->>> +			dma_buf_end_cpu_access(map->buf, DMA_TO_DEVICE);
->>> +		}
->>> +	}
->>> +}
->> This does not look like an appropriate interface: the driver
->> should not have to worry about platform specific details
->> of 'flush' or 'invalidate' and only access the data between
->> 'begin' and 'end' here. E.g. if there is an iommu or swiotlb,
->> the buffer may become inaccessible again after 'end'.
+On 11/27/2026 9:19 PM, Dmitry Osipenko wrote:
+> On 11/6/26 11:26, Honglei Huang wrote:
+>> Add a new GPU capability set VIRTIO_GPU_CAPSET_ROCM to support ROCm
+>> compute workloads in virtualized environments.
 >>
->> Can you change this to have separate loops to manage
->> ownership before and after the access?
->
->
-> I was calling dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() 
-> back-to-back to trigger cache maintenance.
->
-> Currently we are treating these calls as flush/invalidate primitives.
+>> ROCm (Radeon Open Compute) is AMD's open-source software platform for
+>> GPU compute and HPC workloads.
+>>
+>> ID 7 is already used by the OpenCL capset (VIRCL), and gfxstream's
+>> rutabaga_gfx has already claimed IDs 7-9 ahead of any spec or kernel
+>> header update, so ROCm uses ID 10 to avoid a further collision. A
+>> matching virtio-gpu specification change is in progress to register this
+>> assignment.
+>>
+>> Also add the matching VIRTGPU_DRM_CAPSET_ROCM alias in virtgpu_drm.h for
+>> consistency with the other capability sets exposed through
+>> DRM_IOCTL_VIRTGPU_GET_CAPS.
+>>
+>> Signed-off-by: Honglei Huang <honghuan@amd.com>
+>> ---
+>>   include/uapi/drm/virtgpu_drm.h  | 1 +
+>>   include/uapi/linux/virtio_gpu.h | 1 +
+>>   2 files changed, 2 insertions(+)
+>>
+>> diff --git a/include/uapi/drm/virtgpu_drm.h b/include/uapi/drm/ 
+>> virtgpu_drm.h
+>> index 95587e12ae..9b886e9772 100644
+>> --- a/include/uapi/drm/virtgpu_drm.h
+>> +++ b/include/uapi/drm/virtgpu_drm.h
+>> @@ -170,6 +170,7 @@ struct drm_virtgpu_3d_wait {
+>>   #define VIRTGPU_DRM_CAPSET_VENUS 4
+>>   #define VIRTGPU_DRM_CAPSET_CROSS_DOMAIN 5
+>>   #define VIRTGPU_DRM_CAPSET_DRM 6
+>> +#define VIRTGPU_DRM_CAPSET_ROCM 10
+>>   struct drm_virtgpu_get_caps {
+>>       __u32 cap_set_id;
+>>       __u32 cap_set_ver;
+>> diff --git a/include/uapi/linux/virtio_gpu.h b/include/uapi/linux/ 
+>> virtio_gpu.h
+>> index 4f530d9005..e22049835e 100644
+>> --- a/include/uapi/linux/virtio_gpu.h
+>> +++ b/include/uapi/linux/virtio_gpu.h
+>> @@ -321,6 +321,7 @@ struct virtio_gpu_cmd_submit {
+>>   #define VIRTIO_GPU_CAPSET_VENUS 4
+>>   #define VIRTIO_GPU_CAPSET_CROSS_DOMAIN 5
+>>   #define VIRTIO_GPU_CAPSET_DRM 6
+>> +#define VIRTIO_GPU_CAPSET_ROCM 10
+>>   /* VIRTIO_GPU_CMD_GET_CAPSET_INFO */
+>>   struct virtio_gpu_get_capset_info {
+> 
+> Could you please give a link to the spec change discussion? Please send 
+> it to virtio-comment ML if haven't been done yet.
 
-Right, my point was that this is not a portable way to do this
-because you rely on implementation details of the interface in order
-to do the exact thing that the interface was designed to do for you.
+Will send the spec change and return to here.
 
-> Since FastRPC passes the mapping to the DSP rather than accessing the 
-> buffer contents in the kernel, could you advise which
-> interface is appropriate for this case?
+Regards,
+Honglei
 
-Documentation/core-api/dma-api.rst explains the concept of
-the ownership model, the idea being that a buffer is at any
-point owned by either the device or the CPU, and you use
-dma_sync_single_for_{cpu,device}() to switch between the
-kernel. dmabuf extends this to allow multiple devices using
-dma_buf_begin_cpu_access() and dma_buf_end_cpu_access(),
-but the concept remains the same.
 
-You can generally choose between having the mapping normally
-be on the device side and enclosing the CPU access in
-a dma_buf_begin_cpu_access()/dma_buf_end_cpu_access() pair,
-or conceptually tying it to the CPU and enclosing the device
-access in the reverse dma_buf_end_cpu_access()/dma_buf_begin_cpu_access()
-pair. Since you seem to be dealing with multiple devices, you
-probably want the latter so the buffer is only ever owned
-by one of the devices.
+> 
 
-If the buffer is also mapped into userspace, you have the
-added complication of preventing userspace access while the
-buffer is owned by a device. You have the choice between
-risking data corruption for misbehaving userspace (which
-can be acceptable for certain types of data but not others),
-removing the user mapping during device access, or using a
-coherent mapping which requires expensive uncached user access
-if the device itself is not cache-coherent but avoids the
-explicit ownership management.
-
-      Arnd
