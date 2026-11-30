@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6ED0606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B94606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/h7DSJi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCSvpl6H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33DF510E263;
-	Mon, 30 Nov 2026 12:12:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BFCFE10E46B;
+	Mon, 30 Nov 2026 12:21:23 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F3FF110E263
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:11:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF12F10E46B
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:21:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 52CDA61FA0;
- Mon, 30 Nov 2026 12:11:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A171F000C1;
- Mon, 30 Nov 2026 12:11:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D909C61F9C;
+ Mon, 30 Nov 2026 12:21:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BB691F00926;
+ Mon, 30 Nov 2026 12:21:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796040715;
- bh=3D0Cbgc80LXXLqirmOIUpfUJWHM8CJ5+I+YK3AihZhc=;
+ s=k20260515; t=1796041275;
+ bh=AbrQukLW3BDxddbYWvG43RksZQ1r3SY7TjHKgp2SkGo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Z/h7DSJiSvST1MKGh0otgJTaHl5sCQTwxqkc7+XSra3qAsqLtSveoDO2AyC3A27rX
- wABdfLT3CASCP0YOE+fi0MwQhKzVz8QQJvzQyqIQJjm8C+6QfX9d05zOv592k19JB/
- xWFlRr8L0mpeghmpmdyYil9l45c6dbVTgMNK1YB/JcaUp9BDFinRvjUZ/B8cOUOXxz
- tUbpfVyKIisXrIxgrhuHrmPAptdG+k6R/vJQVj4KkXKX1BkzkG1oXYrsDXLtq3XNVY
- vgKWIOOymyd1ZduBDz2pMjOCJt0dZDgWzpe4+k8WhEaYSb+JReGAs0nF8vKPa38+Fp
- l1DmzuBz5d9lQ==
-Message-ID: <sashiko-outbox-241032@kernel.org>
+ b=eCSvpl6Hjkb+KA+B9woCxUqT5MPIymvWjjEECmGeS9JSqLweGE6ujReOWFb558ZIJ
+ Qcl1EGfZuxW+yrW1XdEboitSTYrs5xf/+yuYjxbosGqFaj8ZwKLbTwGX2HWaelmUt4
+ YFuC1RA6TvK71b4BpevTn35dNXJ52ChnVBEMJ7DrteXM8k6NGvdQi1I8M712gpFkdO
+ BJ4yfdYMuRfu4xj5Lj9uXKtvxb4bddW7sVy2YqbxDgQXR0b8zpUaPG7v+DNcfYUWHf
+ SiVsFJwY8YrbGHH+jIhlHqwy5nM2ZX9xd8tcIyXk+aBoHJINQi3gwoR6sijvujHZpY
+ j8cd9N2qPTxNA==
+Message-ID: <sashiko-outbox-241045@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 13/13] drm/tegra: Add support for 8-bit CPU interface
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130114155.72920-14-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-14-clamor95@gmail.com>
+Subject: Re: [PATCH v8 19/20] drm/bridge: analogix_dp: Handle HPD
+ notification from downstream bridge
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261130115152.1797928-20-damon.ding@rock-chips.com>
+References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+ <20261130115152.1797928-20-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:11:55 +0000
+Date: Mon, 30 Nov 2026 12:21:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,162 +59,192 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/tegra: duplicate and out-of-order next_bridge
-  enable/disable calls
-- [Medium] drm/tegra: unconditional PIN_LDC muxing in
-  tegra_dbi_atomic_enable()
+- [High] drm/bridge: analogix_dp: stale detect status and redundant AUX
+  probes
+- [Medium] drm/bridge: analogix_dp: ignored wait_us in
+  analogix_dpaux_wait_hpd_asserted()
+- [Medium] drm/bridge: analogix_dp: bypassed HPD check in
+  analogix_dp_detect_hpd()
 --
 
-commit 38f73e44f1c5bf7df4c07a00d683e9382cb4da10
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+commit 23ae2fa9f54b40e12639b8192ac7730ca3b660f6
+Author: Damon Ding <damon.ding@rock-chips.com>
 
-drm/tegra: Add support for 8-bit CPU interface
+drm/bridge: analogix_dp: Handle HPD notification from downstream bridge
 
-This commit adds a DRM bridge and MIPI DBI host driver for the Tegra20/30
-display controller's 8-bit CPU interface to transfer MIPI DCS commands
-before switching the pins to RGB scanout.
+This commit adds an HPD notify mode for pipelines where hotplug events come
+from a downstream bridge, muting native HPD interrupts and probing the sink
+over the AUX channel on HPD notifications.
 
-> diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
-> new file mode 100644
-> index 0000000000000..a33e2c1147122
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tegra/dbi.c
+Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
+
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
+/gpu/drm/bridge/analogix/analogix_dp_core.c
+> index e156fe9682582..04e9dc20fe86c 100644
+> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 
 [ ... ]
 
-> +static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
-> +				    struct drm_atomic_commit *state)
+> @@ -86,10 +86,29 @@ static void analogix_dp_init_dp(struct analogix_dp_de=
+vice *dp)
+>  	analogix_dp_init_aux(dp);
+>  }
+> =20
+> +static bool analogix_dp_probe_sink(struct analogix_dp_device *dp)
 > +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	u32 value, reg_idx;
+> +	u8 dpcd_rev =3D 0;
 > +	int ret;
-
-[ ... ]
-
-> +	/*
-> +	 * Set the LDC pin to V Pulse 1. The secondary interface may require
-> +	 * LVP0 to be set to function 6 (V Pulse 1), but this is not confirmed.
-> +	 * TODO: parameterize this if needed.
-> +	 */
-> +	reg_idx =3D PIN_SELECT_REGISTER_INDEX(PIN_LDC);
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +	value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
-> +	value |=3D PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-
-[Severity: Medium]
-Does this break per-frame D/C signaling when the secondary interface
-(nvidia,interface =3D <1>) is selected?
-
-tegra_dc_dbi_probe() accepts both interface 0 (where dc_pin is PIN_LDC)
-and interface 1 (where dc_pin is PIN_LVP0), but tegra_dbi_atomic_enable()
-unconditionally muxes V_PULSE1 onto PIN_LDC before saving
-tegra_dbi_pin_regs[] into com_pin_backup.  When interface 1 is used,
-PIN_LDC is clobbered while PIN_LVP0 in DC_COM_PIN_OUTPUT_SELECT(4) keeps
-the PIN_OUTPUT_SELECT_OUT setting programmed by tegra_rgb_encoder_enable(),
-leaving PIN_LVP0 in static GPIO output mode once com_pin_backup is
-restored for active scanout.
-
-[ ... ]
-
-> +	/* Unshadow to set up command and data pins */
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
 > +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
+> +	ret =3D pm_runtime_resume_and_get(dp->dev);
+> +	if (ret)
+> +		return false;
 > +
-> +	/*
-> +	 * DBI requires that the next bridge be enabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data.
-> +	 *
-> +	 * Using the prepare_prev_first flag in the panel will not work,
-> +	 * because the DBI bridge requires the panel to be enabled beforehand
-> +	 * for proper configuration.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_ena=
-ble)
-> +		next_bridge->funcs->atomic_enable(next_bridge, state);
+> +	ret =3D drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &dpcd_rev);
 > +
-> +	tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
+> +	pm_runtime_put_autosuspend(dp->dev);
 > +
-> +	priv->active =3D false;
-> +
-> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-> +
-> +	for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		tegra_dc_writel(dc, priv->com_pin_backup[i],
-> +				tegra_dbi_pin_regs[i]);
-> +
-> +	tegra_dc_commit(dc);
-> +
-> +	value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-> +	value &=3D ~DISP_CTRL_MODE_MASK;
-> +	value |=3D DISP_CTRL_MODE_C_DISPLAY;
-> +	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+> +	return ret =3D=3D 1 && dpcd_rev !=3D 0;
 > +}
 > +
-> +static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
-> +				     struct drm_atomic_commit *state)
+>  static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
+>  {
+>  	int timeout_loop =3D 0;
+> =20
+> +	if (dp->hpd_notify_mode)
+> +		return 0;
+> +
+>  	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
+>  		if (analogix_dp_get_plug_in_status(dp) =3D=3D 0)
+>  			return 0;
+> @@ -931,6 +950,10 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge,=
+ struct drm_connector *conne
+>  	struct analogix_dp_device *dp =3D to_dp(bridge);
+>  	enum drm_connector_status status =3D connector_status_disconnected;
+> =20
+> +	if (dp->hpd_notify_mode)
+> +		return dp->connection_notified ? connector_status_connected :
+> +						 connector_status_disconnected;
+> +
+>  	if (dp->force_connected_mode)
+>  		return connector_status_connected;
+
+[ ... ]
+
+> @@ -1287,6 +1326,17 @@ static void analogix_dp_bridge_atomic_post_disable=
+(struct drm_bridge *bridge,
+>  		DRM_ERROR("Failed to enable psr (%d)\n", ret);
+>  }
+> =20
+> +static void analogix_dp_bridge_notify(struct drm_bridge *bridge, struct =
+drm_connector *connector,
+> +				      enum drm_connector_status status)
 > +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	int ret;
+> +	struct analogix_dp_device *dp =3D to_dp(bridge);
 > +
-> +	for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-> +
-> +	ret =3D tegra_dbi_stop_dc(priv);
-> +	if (ret)
+> +	if (!dp->hpd_notify_mode)
 > +		return;
 > +
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
-> +
-> +	/*
-> +	 * DBI requires that the next bridge be disabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data and tegra_rgb_encoder_disable() will
-> +	 * be called before drm_panel_unprepare() runs in post_disable.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_dis=
-able)
-> +		next_bridge->funcs->atomic_disable(next_bridge, state);
+> +	dp->connection_notified =3D analogix_dp_probe_sink(dp);
+> +}
 
 [Severity: High]
-As reported by Mikko Perttunen on v5 [1], does manually calling
-next_bridge->funcs->atomic_enable() and atomic_disable() cause duplicate
-and out-of-order execution with drm_atomic_bridge_chain_enable() and
-drm_atomic_bridge_chain_disable()?
+Does probing the sink in analogix_dp_bridge_notify() instead of
+analogix_dp_bridge_detect() cause drm_bridge_connector_detect_ctx() to
+return the stale pre-probe status?
 
-Because tegra_dbi_attach() attaches priv->next_bridge to
-encoder->bridge_chain, the DRM bridge helpers already walk both bridges:
+drivers/gpu/drm/display/drm_bridge_connector.c:drm_bridge_connector_detect_=
+ctx() {
+	if (detect) {
+		status =3D detect->funcs->detect(detect, connector);
+		...
+		drm_bridge_connector_hpd_notify(connector, status);
+	}
+	...
+	return status;
+}
 
-1. On enable, drm_atomic_bridge_chain_enable() calls
-   tegra_dbi_atomic_enable() (which manually runs
-   next_bridge->funcs->atomic_enable() while priv->active is true) and
-   then advances to next_bridge and calls its atomic_enable() a second
-   time while priv->active is false, triggering the "Skipping enable of
-   already enabled panel" warning in drm_panel_enable().
+drm_bridge_connector_detect_ctx() calls .detect() first, notifies the bridge
+chain with that result, and returns the pre-notify status. During initial
+driver bind or system resume, before a downstream HPD event runs,
+analogix_dp_bridge_detect() returns connector_status_disconnected even when
+analogix_dp_bridge_notify() immediately probes the connected sink at the end
+of the same detect call, leaving the display without modes because
+DRM_CONNECTOR_POLL_HPD does not re-poll.
 
-2. On disable, drm_atomic_bridge_chain_disable() walks
-   encoder->bridge_chain in reverse order and calls
-   next_bridge->funcs->atomic_disable() before tegra_dbi_atomic_disable()
-   has stopped the DC, configured the pins for DBI output, or set
-   priv->active =3D true.  During that first call, tegra_dbi_dbi_command()
-   rejects every DCS shutdown command with -ENODEV while the panel driver
-   still runs its msleep() delays; tegra_dbi_atomic_disable() then runs
-   next_bridge->funcs->atomic_disable() a second time.
+Because drm_bridge_connector_detect_ctx() always invokes
+drm_bridge_connector_hpd_notify(), every detection cycle also triggers
+analogix_dp_probe_sink() again. On a cable unplug or a detect call with no
+sink attached, analogix_dp_bridge_notify() ignores status =3D=3D
+connector_status_disconnected and analogix_dp_detect_hpd() returns 0, so
+drm_dp_dpcd_readb() performs all 32 AUX retries against a disconnected sink,
+stalling for ~650 ms and logging 32 dev_err("AUX CH cmd reply timeout!\n")
+messages per probe.
 
-[1] https://lore.kernel.org/r/weWUeY3nRGCfNVcl2RuY5g@nvidia.com
+In addition, drm_bridge_connector_handle_hpd() drops dev->mode_config.mutex
+before calling drm_bridge_connector_hpd_notify(), so a concurrent detect
+call can read the old dp->connection_notified value while
+analogix_dp_probe_sink() is still in flight. Finally, the commit message
+still states that the probe result is refreshed by both the notify and the
+detect paths.
+
+[ ... ]
+
+> @@ -1450,7 +1501,12 @@ static int analogix_dpaux_wait_hpd_asserted(struct=
+ drm_dp_aux *aux, unsigned lon
+>  	if (dp->force_hpd)
+>  		return 0;
+> =20
+> -	pm_runtime_get_sync(dp->dev);
+> +	if (dp->hpd_notify_mode)
+> +		return analogix_dp_probe_sink(dp) ? 0 : -ETIMEDOUT;
+
+[Severity: Medium]
+Does analogix_dpaux_wait_hpd_asserted() ignore wait_us in hpd_notify_mode?
+drm_dp_aux.wait_hpd_asserted is expected to wait up to wait_us microseconds
+for the sink to come up without logging timeout errors, whereas a single
+analogix_dp_probe_sink() call fails immediately with -ETIMEDOUT and logs 32
+AUX timeout errors if the sink is still powering up.
+
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/=
+gpu/drm/bridge/analogix/analogix_dp_reg.c
+> index af5e5a8ec88d6..125f4fecbaa28 100644
+> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+
+[ ... ]
+
+> @@ -533,16 +533,15 @@ int analogix_dp_get_plug_in_status(struct analogix_=
+dp_device *dp)
+>  {
+>  	u32 reg;
+> =20
+> -	if (dp->hpd_gpiod) {
+> -		if (gpiod_get_value(dp->hpd_gpiod))
+> -			return 0;
+> -	} else {
+> -		reg =3D readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+> -		if (reg & HPD_STATUS)
+> -			return 0;
+> -	}
+> +	if (dp->hpd_gpiod)
+> +		return gpiod_get_value(dp->hpd_gpiod) ? 0 : -EINVAL;
+> +
+> +	if (dp->hpd_notify_mode)
+> +		return dp->connection_notified ? 0 : -EINVAL;
+
+[Severity: Medium]
+Is this dp->hpd_notify_mode check reachable when analogix_dp_detect_hpd()
+returns 0 unconditionally at the top of the function? Every caller of
+analogix_dp_get_plug_in_status() (analogix_dp_detect_hpd(),
+analogix_dpaux_wait_hpd_asserted(), and analogix_dp_irq_thread()) is
+bypassed or disabled in hpd_notify_mode, which also causes
+analogix_dp_set_bridge() to get 0 from analogix_dp_detect_hpd() and proceed
+with link training in analogix_dp_commit() even when dp->connection_notified
+is false.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
-0-1-clamor95@gmail.com?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130115152.1797=
+928-1-damon.ding@rock-chips.com?part=3D19
