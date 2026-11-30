@@ -2,67 +2,116 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC35C606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7AC606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=X9hHEPAu
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mnTHvcGb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2386B10F422;
-	Mon, 30 Nov 2026 20:10:02 +0000 (UTC)
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com
- [165.173.182.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54C7C10F422
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:09:56 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796069391; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=cd2HXL7GqDegYAg/+G/59mQWY8+d4Oz9O9AwqvYWX84fh9F9BvYo+jM9GSkEHC2FqpTOiXIkQ2j1GTsmUjBrUYuq6W1Rb4pBed0RbAgQq4kDTPHe44T8pTEkR3ILwsNYW0BuTnRY8zox+Uyo3qvevpjx9Dc/nLzihAkGihXFD9M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796069391;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=W6UfvLk+AZK2LHzT16RT+U2Ae7lJ+kOOo+cUbWsXstM=; 
- b=X3fEg3StKKp6nmItakBuryuJUAkDW5uWEPQrCIPlMTomBvIyaiXXM1cLU/uHO6tKTiYF0bA7BBWAKQpoeKNMpOvxNS2C2Z+Oyxp5jBFM8/tcfDI9flZbWrVBpgyZojoSqrqq9LwLmQcKvbUUrApIl6CQ5Xezi8Fh2zVzVD9SGF0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
- dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=X9hHEPAu66Y4v07FYEiyzWkdznVF28BjRE3rHfQN2rPAKxVvQQGycKH4SdBPpX4aOkRjQlSGi185iY8St17rujV3wgJsBmUg7aJDaXIgbkLBSxnPFgNl6BD3k4diAqobgy0QcpjMu1bArXKnnYoF3fA7ACFwCdau6CwAOJP01Pg=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=W6UfvLk+AZK2LHzT16RT+U2Ae7lJ+kOOo+cUbWsXstM=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796069390675601.3466517747487;
- Mon, 30 Nov 2026 12:09:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:09:49 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: Alvin Sun <alvin.sun@linux.dev>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
- Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>,
- rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org,
- driver-core@lists.linux.dev, Ke Sun <sunke@kylinos.cn>
-Subject: Re: [PATCH v7 09/10] drm/tyr: support write-combine BO mappings
-Message-ID: <aw3YDYBT9lqkbRNj@um790>
-References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
- <20261122-tyr-ioctls-v7-9-3a2af624b992@linux.dev>
- <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C003D10F43A;
+	Mon, 30 Nov 2026 20:19:20 +0000 (UTC)
+Received: from DUZPR83CU001.outbound.protection.outlook.com
+ (mail-northeuropeazon11012068.outbound.protection.outlook.com [52.101.66.68])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EEAEF10F43A
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:19:13 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n8MB64ZtNKl22+e/2Oq1+RpXE+3uAbgrR/9Egojfv5HWLY7SeivVr6dM7j/uYdFQQpjQFVsjccvl3+fRMu2BjgPE3UlB2RFH8MKJalGzYZ5EjH2joOpSYK1ZLD9/lvMmD7u2S4ncEZRo9w93B8kyytBQSLDqo9UyZbnT1QST4mNFXfJ/j1ZJ5dgutlDqrn8P80lQjW7STuqMX3qWgXYHvj4cMydIHp976A17rCO+OW8N0zcTO2AG1BPqr7P++DAtTPZyWOKEU1YutThlQxlrBWtA/7DLhW2LlX7sWH7XhZmobXzBMylxu3Df3TAtF42Cp5VLF9kuOYdN/Lh8ZNxRSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EZ5mBI28wo4/GFtu8Ulg3PVOiiavIj4C0GMz6C/nKpQ=;
+ b=UQfmr0F0qXKf8DXCowU9o6X4L/pOknHB6yyDVVJMTuLAFT1MoUPP6Ko3a6BxIzIehsAjgwjOolpTD2jxDg/X2Tffmtui3nrgK2ZVMsxxo8DnLYMXqffvDwtFu+v0zQMUcd2LR3BCY6mmycY2PuUfLBR29+VucuEo4MNotBWFlWiSfEJeaSyEnThL9dSJlaPzG+Ynue/O6zqcke/YUtD2GZFRayA3ERt+S1dxyr4Zx+Br0vOPGRW91xxggg0L4DxVBRplc76j8/K2RmcPLZSIdyRhsEfDC8sc/z0n884DHJT1M55WJQgvGL6N72IXkwkZBT5VnQU0unOM2wVott8eFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EZ5mBI28wo4/GFtu8Ulg3PVOiiavIj4C0GMz6C/nKpQ=;
+ b=mnTHvcGb2VYWzpgaFJVU27WTVuolltYEtXPqkmzmUY9+6UTr6KO8c6bUmCANjhij4c2xTU8wCI1RGoPTbapCNfVioOv++rLsEnK/+lWjXKXiKf2icJTOy8PGV1nU48gnKSJNWIrniT+Ki2sn+Yz9NheI9wdxSI6WBV3MkyUtr1XVd5jpyWIeHGL+3oMCNe0dR02JCk181gPeWTohc7fDhuG39zysGf8yplGD7tdwxGfxsX+8c3Lw8j3eGTXTnO3xRKpde24yJL4bHF4mlaccrSQ3bdJUg1AQPJc8G7yPegAh5fP43v99LwGX1Ebyc9ESxwr4oioInWD/YUfTkthmAA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GVXPR04MB9832.eurprd04.prod.outlook.com (2603:10a6:150:119::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 20:19:08 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 20:19:08 +0000
+Date: Mon, 30 Nov 2026 14:18:59 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andreas Kemnade <andreas@kemnade.info>, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, lee@kernel.org
+Subject: Re: [PATCH 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <aw3aMx2A5I7o79m2@SMW015318>
+References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
+ <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
+ <sashiko-outbox-241908@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-241908@kernel.org>
+X-ClientProxiedBy: PH5P222CA0009.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:34b::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVXPR04MB9832:EE_
+X-MS-Office365-Filtering-Correlation-Id: 823ad493-1e5c-4cb4-883c-08df4f1f308e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|56012099006|261028144727099003|261026140227099003|261022105027099003|10067099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: rxjzLJn7bvL7jbXGGzQv0BVc/NBYkzD5vUYb40ERLRSgneig8OUAeC1VLhoLjABpe6JqoolfD0wNDL1v9CpiaX0OqNVYZLdrS6oy+cTxx7Ft4JKGTaHdYLUBbZQ3UIazkAqBvLYmSkSFe8VQgahaVpjw5wnp/VHQifqbo7jIfOiLfc/LSHoT/AnB7pNepLlCP8kS9QCW4I2aw/8WPRAeuc4loJxKBuHP/v2U4NbNheWohKWP1q8szvT92owY9WRUkkEEHGalqOnEkH7JjqGq9O4JU6aTBD1yIHPxnwX9iE/CsuFTmLNH3b5jmAgBPrCrVtSFSQjkBLQ7/DDJmJGKDM1QP60rhrTcQOcbyLCkU8kbWhrLVPzILSpm4QBn0vNmcBwJ64fRxe/7Ng3J2L52reL82fDXMfyKP23ji/rXQjMKdWArJLDvfhaxan7bdfvemZOJC+9oH5Mi/EneVgmplRDhXVKGVU3T3FtxPImbBiTo4aOG3uG477Xm2PPjlNWDqb/RgxiWWQDNhyqT96sEGKM+thhOHvw2zRAWb0+sRm73QqhBSyga+sM3X6s/WhoZeNJUYG6xdQBjU2i+rh0JZEBO997DOMCyymBCv/wPempPpFNMJ0IzwBVhYWOZLAbJ1y+mqItbZzj7XBHluIypnGPe/gee7doSJ0wy8a69Q1A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MI3PR04MB12438.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003)(22082099003)(18002099003)(4143699003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?k9nXcTf8Uaj79lDgPkW6+Sj2lYQsyfEQW201LFK2aDcbzD6X5s6LtX+YNrIg?=
+ =?us-ascii?Q?ZW9eN8QslWu6ziXIchH6LKH5OsFyHkcfhzEYLQWp4bdcvrocoCMPbQOVZDOV?=
+ =?us-ascii?Q?LTrO0+QVltauSKryILB+JMev2gM4C5l96vO0p7Boa5HCw0Y8EnZlwMsFzAPz?=
+ =?us-ascii?Q?spBzs2uQtrBmp2aWlB92CqCOOw3D9dcWNWbCx1gLNzioF0ROcCzls4ifWbH0?=
+ =?us-ascii?Q?q6xQKNj0STXD18V5RvSHG5lHGMHfRv/DsQIuz9Z5xPR5vCRXvzOxAmLrUJPV?=
+ =?us-ascii?Q?4LCcT6jJRSHFOFtHkeQ6D8FylTK0GGtgrOfmx/b0etCxVxErAdjvq1MgiZQA?=
+ =?us-ascii?Q?GrgNeASiSZhtQdUcTtUodgwTo0ATzYjt2HL6Z//lEdLaBYmYz/wWMrT+wC9Z?=
+ =?us-ascii?Q?lTD7vHAtOcdlS66e7PFMgoym3sjtTpIJfCFjYpNef+Ahgyvp5jhNZ+d4rd0k?=
+ =?us-ascii?Q?RX3BueqoFXAwQPhtlZ+eNmK2bI11Z2bX4HLKlqujMFod0rmT9m/VnWK0muXi?=
+ =?us-ascii?Q?XvYyHB84Xw/IYuE1FeRxxXfHJIuzLW1AVm3r+STmC17Obo3cvAlKw5CfjriE?=
+ =?us-ascii?Q?BN5c0md0J0PTydvz3dNWVDpgQeWdCo/Po6ZrnA8mdOSMkP6E3eDbE1ebpw0/?=
+ =?us-ascii?Q?mMy/JBaSP4fjchl1JV3a4vzMLpZ5n9+pSzhHFyKT/R5AbtoBBnHUO15OLGx1?=
+ =?us-ascii?Q?c03Mn6FrE++tmjEFFse/Lj96hdBkRzv2jFV/HHnNqsnaHLsgE7GwozZG59CI?=
+ =?us-ascii?Q?1UVPdW1tp7zJtSQwjylpiLbNonFBq2MyX+mP638rPBTUFILG2D/6qQX5tUZd?=
+ =?us-ascii?Q?sKjM5t0WjDSHh3H/OOSGZzJB0ct1aOShyERGK//jBYvWcme5Me52+lJB7aHR?=
+ =?us-ascii?Q?eycyHSTvN31IAqFcbj8Lu/gbA15hmwBk+P0mu1H8u2M5WxCI0pw9rgtSWZwQ?=
+ =?us-ascii?Q?IIs43UGLGChn8v4Vb8Vmu9lVTDKMStkn/VdYcrzhzCmwpTTdZ+4j7ynQnEE6?=
+ =?us-ascii?Q?rH5qslBFZinfieKuh4sMH0MHhz/YZgVkXo3d6he0xg9SdtpAQ28lQIMRrWS5?=
+ =?us-ascii?Q?8ZfSuUsG8qIXc+r0RnwIXuVNRqtPt49e9wqZk2bjx/kDTNCwra3Fo8zbk+AS?=
+ =?us-ascii?Q?eTCC28f3vI6Czo5gVHANFwuLA0rGkaGtXlzJy1PwTwoPjiAZ5llT+YOtBhzS?=
+ =?us-ascii?Q?z9GhFej5casaZZXRYOywUNnLloLozU+cjcKiUcTzTQaPmBftfdIvdmMc08EM?=
+ =?us-ascii?Q?3jgayOrrsXnF0r043LVSbAEABAh7K9nJ6lU8aLxxlU5jnvy0/H3Pd+IqZHU7?=
+ =?us-ascii?Q?xcYD3ce5nT3OnCzMn1yIKWTzVTeOeNUk5Aq9Sztm3pqtpiICSJNnMyFX+c86?=
+ =?us-ascii?Q?InDOU8H2+g7kECG/PrhmfjXGTdPHP6CR1ujE/rnFKuzHjaog4zdDL0o5XbWV?=
+ =?us-ascii?Q?9I6s0PrfOxl++54FZ806bkSYTqtavJe8sqcaatkz66ieXfX49+prlqVRoIkL?=
+ =?us-ascii?Q?lTIzv9M2fsZeH21uRwLVroJMTmUW7Nl0uHDd/bHFOz7xrUypGLzw2XFunZ6D?=
+ =?us-ascii?Q?t1/mgKGv8trt6DBCGcSv9KZohHKZG902D4ZEy9/daUIQg4CofWU4/NknI1fW?=
+ =?us-ascii?Q?jcZERuPl4AqbBHev49q8m8BF4oqHLHMohm7ykXbQHh6JmTGVW5AYVhUsvtrL?=
+ =?us-ascii?Q?ZGDox1fONL81aufr5U/o3a9c6XbOFSjyxBgtnrnhHPF1TwzjVYGlop7h4s8/?=
+ =?us-ascii?Q?zGLccy5VoM2r95DcIANTL067YUOsZNzUJDEh8l+asQYkNEbwxyVy?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 823ad493-1e5c-4cb4-883c-08df4f1f308e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:19:08.9124 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fw4mfEluZ2FnH7l0O47gdEQW/dM4fPVchm236cQXREHaDGfhmnjM6FcXq26lTCdaag7VutmN+zNTu/rZAie4hcQ/6wdR7fzbLBTjSsV14wwsA8291tVZNLR8LK1w7zue
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB9832
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,64 +123,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 04:59:08PM -0300, Daniel Almeida wrote:
-> Hi Alvin,
-> 
-> This patch does quite a few things at once and I'd rather split this.
-> 
-> The change we _really_ need in your series is the stale cache eviction
-> problem. It is unfortunate that this is a problem in general, and not
-> only in Tyr. For that, using the DMA API as soon as the BO is created is
-> enough. You can do that in patch 6 by calling sg_table() before the CPU
-> is allowed to touch the buffer, like you already do in this one.
+On Mon, Nov 30, 2026 at 07:24:56PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 11 potential
+> issues to consider:
+> - [High] backlight: aw99703: wrong pointer in PTR_ERR() in
+>   aw99703_probe()
+> - [Medium] backlight: aw99703: extra zero typo in ovp_level_vals[] table
+> - [Medium] backlight: aw99703: unchecked aw99703_get_dt_data() in
+>   aw99703_probe()
+> - [Medium] backlight: aw99703: error code overwritten in runtime PM
+>   rollback paths
+> - [Medium] backlight: aw99703: ignored error returns in init, resume,
+>   and brightness
+> - [Medium] backlight: aw99703: I2C access while suspended in
+>   aw99703_set_brightness()
+> - [Medium] backlight: aw99703: PM state desync and unlocked resume in
+>   aw99703_set_brightness()
+> - [Medium] backlight: aw99703: leaked PM and vin regulator enable on
+>   active driver unbind
+> - [Medium] backlight: aw99703: SET_RUNTIME_PM_OPS() without pm_ptr()
+>   breaks !CONFIG_PM
+> - [Low] backlight: aw99703: recursive standby write in
+>   aw99703_set_brightness() on resume
+> - [Low] backlight: aw99703: positional i2c_device_id initializer and
+>   dead struct fields
+> --
 
-I agree you could add this to Patch 6 (the helpers patch) and I think a
-comment would be very helpful. IIUC something like this might work:
+Please these issues
 
-+    // Ensure that the CPU cache is flushed before userspace writes to the buffer.
-+    // This prevents a subsequent CPU cache eviction from overwriting user data with
-+    // stale zero data remaining from the initial allocation.
-+    // This mismatch can occur when userspace is using the write-combine
-+    // caching strategy.
-
-Then if we remove coherency from your series (which I agree with Daniel
-is the cleanest approach) then Patch 6 could also
-take a very pared-down version of should_map_wc(), something like:
-
-+/// Returns whether a BO should be mapped write-combine.
-+/// Write-combine and write-back are mutually exclusive.
-+pub(crate) fn should_map_wc(flags: u32) -> bool {
-+    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP == 0
-+}
-+
-
-Then the only place you would need should_map_wc() would be in
-new_object() since the dummy object and kernel bo can just keep using
-write-combine.
-
-Finally, Patch 6 could also have your getter function for BoData flags
-which we will still need for your bo_mmap_offset() callback.
-
-> 
-> Two other things are done by this patch:
-> 
-> - Honor writeback mappings -> this should be its own patch.
-> - Add a "coherent" flag, and thread it through the driver.
-> 
-> What it does not do is "support write combine mappings". In fact, write
-> combine mappings is the only thing properly supported and tested so far
-> :)
-> 
-> The problem with the second bullet point is that a) everything else
-> needed to support coherent==true is missing and b) I don't have a system
-> where coherent==true to test this. If others do, great, but even still,
-> lets do this as a separate series. So I'd prefer if the coherent flag
-> was dropped, along with patch 8.
-> 
-> — Daniel
+Frank
