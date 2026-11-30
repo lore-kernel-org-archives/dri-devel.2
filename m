@@ -2,95 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFA9606A680
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CB4606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BCYNKyUi
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=inZ4e7zO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E065C10EF7D;
-	Mon, 30 Nov 2026 12:32:55 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD1B310EF8C
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:32:33 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-48e09aa5264so6106508f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 04:32:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796041952; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7A02C10EF38;
+	Mon, 30 Nov 2026 12:34:04 +0000 (UTC)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2EBD910EF2F
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:33:58 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4a214c5c4c0so101122995e9.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 04:33:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796042036; cv=none;
  d=google.com; s=arc-20260327;
- b=O1eTj2KVO31S9k7Fqcr5yIsxcKXGsuVI1Hk6X32uwzK8YzmKzKAt0djjcw51rq8o/y
- TDNZJGFdUCXkoV5BDthzSbaP8Sl41/QrzTIsHv0aHpBZhhoe5rZU+7BdlL39l0PB79C4
- gEMAflDQ3tu2hsxSwhH0DI7lBr59IfVE4tfIee4V/ldmc93ycEFLjPvzMSuqT8nPQP52
- w/niefAUwQpuAOIHbgo+aXVYvNdmhLVa8n1PEabaaQf4nXO0XPeDyELig7nWDOiFO4gD
- mVys376B4N5jpRCbAJ6d4bmgKqu/mjAGXxp7KlUuYV7iikAZ/kJtioW0VOgyN14OTod9
- fuuQ==
+ b=gZ3ivai6YAHiv8m7D0EIa6HXMy9AWAUJcj4Jxe4DD+jkW+E1XwgU5aRV6alORODZuy
+ 07AjN6UxLwy+Otff+vQKdFwJIWtwzSQ/IYnK59G93MYDhSmu/fWZk9Hwk1ecEFhQpPh9
+ jidTYcOjCrYMMBuQ+Afn2nwaPCHTfHTKI0qM6KPeiYLJJTgCn+KsbHRKM1NdUebKVcPp
+ sIfd92PV+7FY54uPnw2llt/mADRVXOJ7L5v/w/Otm1ypd2MZf5HqjfnLm9h0HYw2W9G+
+ /naPTnHH5vz9oPJ5Yi/x9KpimUQhmJ+hmEpUyUTPLDWJHWcXZ3TsYMrjv1jyf+brRmA1
+ 5pCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
- fh=Je0lnupiHNfae90BhuyqWnOHuapzB4UJ8CHv7zh81+0=;
- b=XeWhKkpDZVXg5nuLQEfmGY6p3o/UqBD0w203OMVicNkLgPM+OeyTKdR+IwyN2MYyLf
- wkuoW5x0CGzXOUGmXLLBOUhkhbAgdHfd3Wg+0VNwE0OwFUK9HoCx7D13bDRic4h1PO5k
- J5s0PGHTV59SWD9VMo7gbPDK/usrWlcUK5j4LzaqSc3UgHPQwpGbed0Psoj9mCLpzFQf
- +dtr13MVrdeDQz1g8EmEXteNGIITPdLPeLglElApymIQbKMB2m65pvt3VuahaaAWSl3h
- vqfZTjZ8ijJzYNJWfi2pbkakmdfqrnwIsDCaphe4cA0LOn0n0SKr3ZSzrMBKcj6X6xTK
- 4LDw==; darn=lists.freedesktop.org
+ bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+ fh=RYdrflK0uuR4DFOvM59ZZr7wclVT2WjEtxiBu8lBT/I=;
+ b=kNFMxu+tkRWqKBVsYnhI9ZRfwvz6GeoOWl3PI4CbxKI8VCFZdW5ZNsBh1Xa99UQHW2
+ 1e6yVEJCS6jFSIAdFtZUVd/YuyqLlrQxrwZkygsp5JUFkUrQNl0j65+REG7N2puRHCbA
+ DLRrVTpLoEJXwTJHjfGIB/UvsXB0CFgj1C3Qv+EsjlCX2ZWBEIAfb/hI1l/9TpJZgyTq
+ 6yI8TKQV+FxVtkS8/pEExwnaa1A9Fk1TQEYkSDftTS44hq8phXpjOSOb57SS6DBZt7mE
+ kwGyz8MXERgwJolEkDlDrZvZgRywkK4cerlvZ51KCcFVu2CExFPYFYiS4f929rE+jA9L
+ MdcA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796041952; x=1796646752;
+ d=google.com; s=20260707; t=1796042036; x=1796646836;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
- b=BCYNKyUiMotTtuc49PRZri2lN4qWatHGyUcioETYTBwLMNuoyNkzzz2eTxjpa1XQ7i
- 2gj2smPLdpONdPNLxJ87w8YaVJJWdJ7sEnOfCk1wv5l+Vwqk12kSXLMHUm4OwljNBhLY
- ZtaXm+zfvCJykQdLRIwfWZDa7kHVkuYrdLamASNHIgsFQfK5oFf+UeoKKjZv14U482Ea
- mcI4Da3RmiSzstQjIJjWbZQfu14ARYBk+laiBoMKgranEFMn2XKqoQ/R7y7Z90EaYShH
- EfeUMSeD09sG/rOFd3AG3r2kUXfXLEbEVm5GuCYyyvWIlAfCD1S+Wb91XlnHqKNY+tSf
- vqww==
+ bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+ b=inZ4e7zOjez1fbjYA4t7OqujLD0yEZw4yty3hV/CE6wd3uHOJmMwfa7Ggz0zHxdA5t
+ 17TCn/UA1WkODwBmL3uaGXZcuPXrRAeiyXn6jImq6hKUcX1CxFUSea7s90mU6KdFOiGl
+ 1XM03KoAc96Hhp3FXPiI34P6c8yZHQhBoVriiLorpkM+TiXg5ecdc4FUJl+WcNN1qIjw
+ 7SVXMPsILva8LaEKTXzDaCLeCQoQnhS4KVJlyM94E9e+blQN14xRzAfwOydE7THhOD3D
+ G+MWyezZjkNFJmdMQwPpo/npMhMV1Hbn4eXdjcHW9GaaLMn3EAannqXwgobNZbus/5w5
+ UDzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796041952; x=1796646752;
+ d=1e100.net; s=20260707; t=1796042036; x=1796646836;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
- b=u3DriAa8n+wu8XFzV9WkspYaMYyZHxnmdKTFM5r2TLxHoJpAMpdfs7As19637+jf8v
- 0utqNMDGoqg29tA0oDuV9md33n2Smm0KmdGtMFMoZmZfwblnYcrcsAawPYV11CZGADvH
- Kos0Q94FDKLxJ+93YnAUES9WoK5ZFMmm2ZsJSv9sBmUNiZLKkrn8QX5zm8D7vq9yinSn
- lvgVqf2mlFJFMtmjmO95rMZlj7/6h7LYD3PHmUXUI4PP7XXcqeRrcgMDiFba9g/mQgvg
- M+DwBLdNotxxpOzkBpQt3rf+rswJtd6NIWWG7sfLMpjE2bLPvaxfmlQANn5fiqZVUsIQ
- O16g==
+ bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+ b=gbxxmLpBPUrim0ejdDNSsCSPcs1pssFy1Xh7LbIR0CJLLdN/KJzCi+lis3sVUmRZg/
+ 138UB8CG2XhJ1s0VueSzQpCR93RdsQeOiIsgS8tDRdRl+hKrsqloj2fLPaG4t7VzJApC
+ uC06z+6408nSo0LTAiWnniuerapp8qRAYlAvzgGDyA8OBfMMRLe6pn9NKyzz11JegtUR
+ w1AMYYNzjJRy0OtftHR6Y4+ZTZnVkqJ4qV3T1LigCaQFIyvR5Kf0ETl5rlkg/OMaVLSs
+ 5Eg+HON1FdC19JF/QwujQSdV9cqaxLsI5feIAEaQ7d4GH0OdWdENsqrLANmQvyj8D12g
+ 2hzg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGe6XpNIcA1YjFKfSkY6BOlAG8OwIpxmh+V0cXHboHarE0JTCg3mYXSmFk9WrdODKGWrHPnsxlntsg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/+/sNkX0R4N5mFlt7rBP/n2jFlCIQ4ELXDqTcd6P9FyEgEQnYL
- oXQ+DwOmtPWR/krOWK4JgngpZ/EOROkSBek5MnlR2upuFTA1TqH4ywUjYjuDs2o4+klbw3fZ406
- yLNh5dOd8TmLyacf0i9jd+9iAWmsbQcjP18vY1XOc
-X-Gm-Gg: AZFdTZdcwMvOoQnjqhp040aHbgTNwYFUUH/Yb22xGxiEeTUriBeMB4Z9ZsyVtWyfst6
- rKgucBHN6A+IRXmAgMfVxJW38fBGSfGRz5JJiuhuteYfjQQybAiO6jDjI8RNdIq2powZ1eaRrcg
- 03bY0/j0G4MA4KplwzZN+ULktG7UiflDNnzD9ZPHYy5yW/x//VjJD5ZMBEswo3CBVMnFuLuKN9m
- 9nH+lX1BugGCPOWlyw1nW937xTyJmlpPNgquyQ509oCT/a4Xixfh2UqMKyqwuebKR4RkWTv2yOy
- bovgzxnZ9EpCk/Ed3VuVm3TPYG40YIhSmV1/gWaXdUN6CSojyrgsDZG9KkIEv9VDMydDbxJHbH0
- CSoA++DES2vARK+8AJn8PFxE+Wl1y1DYrgluo4I9FPdt+pUDOUqzAK3expoX3HA1+yAS2D+IaBT
- V2h5i9PaSIvuyehUo6vfwF3QV3FLdms1fLIttLEwHgaRXB
-X-Received: by 2002:a05:6000:4382:b0:4ac:a772:6485 with SMTP id
- ffacd0b85a97d-4aca77265d4mr65228103f8f.31.1796041951490; Mon, 30 Nov 2026
- 04:32:31 -0800 (PST)
+ AL+hErHEfrWkoSPPWryzOVadNSIw5FMLPLe56+WiCm25Ua6XIK3P5/FnDkczqLfXYA6kFDrFo1ooPOCMjfU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z89FZGd2V7XtArIdRCWhVSJGWY8/BYKYL7jKoryDqlILI8AkAOF
+ c/kpg69o2rmLn64/OtvK5AIyB8wbpWdHW+aZIvO0YGTJauTDH8FcZVFz3LSV+yiPFfuy3fQ2z0y
+ 043/PKPywHgDIcExZhBnOUtfj3ag5B09LY5YpEYEa
+X-Gm-Gg: AZFdTZdGk/5oTpAOEh0fANC657WyBqB5FtRppdH8IYqkFmmBlaw95ZeIkOnD8a3IWx1
+ tQ8+gnKbc+UEUOL3Gbm9NA2mqiSbOcdDvcN7X1jfgEr83dzEq72dLCP5gFCv3x3snWa+K+a1YyH
+ VGIHewW8gXLIrG7wswg8yb7irvCy5jS8LvDxsgXCmw9bNtn/R/v5W2lbPPI02fT/9NM9pjTJ+aF
+ xQWdxFw2EcxuNIblXdHCK628CMbUBT+p5cJIp4uL0K2mQYGzC4RK2vqVZrwStDd2UzUH3Y0h3Ki
+ db8YYrwdV7ju34G6VTXl2VjRNNGlhAUyXy4xmj6Aes/ZOXl300X8ZhGg2bNIuwqr/teYMNLmWSV
+ Q0lfIO3uui3QTK3EUNjVO9C69c4kDwEZOLkz9khKeC+AyxztrIOtsIZBReV4VBkbgFv2R67wxoA
+ ExI90CwacMU1hemdZc7G1k2tjh/yLHuTWvlDv63qMzJMQv
+X-Received: by 2002:a05:600c:a15:b0:4b6:267a:dd6e with SMTP id
+ 5b1f17b1804b1-4bb88938a62mr676919975e9.28.1796042036067; Mon, 30 Nov 2026
+ 04:33:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
  <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
- <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
-In-Reply-To: <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+ <20261130114313.GA41778@robin.jannau.net>
+In-Reply-To: <20261130114313.GA41778@robin.jannau.net>
 From: Alice Ryhl <aliceryhl@google.com>
-Date: Mon, 30 Nov 2026 13:32:18 +0100
-X-Gm-Features: Aa3M54pQcB538YHINrvrQm-26deiqY09De5XfAGHy-0_8gmWuxcX67qZ-JoosVk
-Message-ID: <CAH5fLgjSH9nB7G-90HW97K-J0KuwSa6XpP0tVq67czNbYeCQnQ@mail.gmail.com>
+Date: Mon, 30 Nov 2026 13:33:43 +0100
+X-Gm-Features: Aa3M54p0Izt7lOhV8gqaNu8XvTZkmer9kHRxe9COyxEWLhGaKz46bHkeC1qR9tA
+Message-ID: <CAH5fLgjHcJX1iOEYC4_7nnvxe=cMHhas_CpFq7D9RGTrYcqX5A@mail.gmail.com>
 Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
  handlers
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+To: Janne Grunau <j@jannau.net>
 Cc: Danilo Krummrich <dakr@kernel.org>,
  Daniel Almeida <daniel.almeida@collabora.com>, 
  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
@@ -122,32 +122,35 @@ X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:48=E2=80=AFPM Miguel Ojeda
-<miguel.ojeda.sandonis@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 12:43=E2=80=AFPM Janne Grunau <j@jannau.net> wrote:
 >
-> On Mon, Nov 30, 2026 at 11:18=E2=80=AFAM Alice Ryhl <aliceryhl@google.com=
-> wrote:
+> On Mon, Nov 30, 2026 at 10:17:44AM +0000, Alice Ryhl wrote:
+> > Currently drm ioctl handlers return a Result<u32> where errors are
+> > translated to negative numbers and values are converted to a
+> > non-negative i32. The values above i32::MAX are considered erroronous
+> > and mapped to -ERANGE.
 > >
-> > While teaching the Rust for Linux course,
->
-> Without context, people will not know what course it means. Maybe add
-> the company name?
-
-Yeah I worded this "my" elsewhere but forgot to do so here.
-
+> > While teaching the Rust for Linux course, we ended up discussing the
+> > above after a student found it confusing and asked about this return
+> > value. Of course, the students knew that the C side returns a signed
 > > integer, so it's not clear what values about i32::MAX would mean.
->
-> "above"
->
-> > This means that there are two ways of returning a
+> >
+> > Based on this discussion, I'm suggesting here that we change the return
+> > value to Result<i32>. This means that there are two ways of returning a
 > > negative value to userspace (either Err(err) or Ok(-x)), and that
 > > userspace cannot distinguish whether the driver did one or the other.
 >
-> Yeah, I am not thrilled about having two ways that look different but
-> do the same.
+> I'd argue that userspace is not the main problem but allowing more
+> sutle variants of `Ok(EINVAL.to_errno())` in the driver may hide bugs.
+> I'm not sure what happens if the the ioctl returns a random negative
+> number and not a defined error. If that ends up in userspace's errno it
+> is probably confusing as well.
+>
+> Would be using `Bounded::<u32, 31>` as return value an option? Do we
+> even have DRM ioctls that return a different value than `0` on success?
+> If not and we don't foresee ever adding them we could simplify the
+> return value to a plain Result.
 
-Well, I don't think the current behavior that has errornous behavior
-is great either. Perhaps we can just return Result<()>, but I am not
-sure if any DRM drivers actually need non-zero return value.
+I don't think that's a good idea. Too inconvenient for the common case.
 
 Alice
