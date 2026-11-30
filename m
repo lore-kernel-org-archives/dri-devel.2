@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E70B606A320
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4275606A33B
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gjzGIsPm
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z/jigAj9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1CCB10E8AA;
-	Mon, 30 Nov 2026 13:26:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 178CD10E8E2;
+	Mon, 30 Nov 2026 13:27:34 +0000 (UTC)
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 8ED3110E8AA
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:26:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTP id 906C110E8E2
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:27:27 +0000 (UTC)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3A87E1575
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:26:01 -0800 (PST)
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 35528169C
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:27:24 -0800 (PST)
 Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
  by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id
- CC7EC3F86F
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:26:03 -0800 (PST)
+ C99163F86F
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:27:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796045164; bh=xDr0SkUqKYWcSxDyoZ71yL63cH6CV+CzW5nQyoG2qrI=;
+ t=1796045247; bh=z5YBqDFVRVP5okACmEPpMS57LmIv1DRJTfLYmf7QZxQ=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=gjzGIsPm6vPonANep/SID4HCYFYaWquuMLovLw7J6xVfpF9FVOHc8+PiLtUO2PN36
- AYqTzyfSKNHwi8T2EmiRDihzJ+9JmFWD317/xkpiKmJ85MSeRErUmUkW9imiiQREad
- 7GvXmi52cHTlpW/WknwciJ4c087QPxKo2THIv1a0=
-Date: Mon, 30 Nov 2026 13:25:57 +0000
+ b=Z/jigAj9OZZzXmloWqP3zkDIMejLxtgcSR4X5RDRNF7vndM+G6IIlhON65Ts3hW40
+ zvFy1L6KZMmQRhedFwI+hJtIyiJsi8vDYWSPd8yAWhpGfDz9h6nSaxZuJK+SDJ6dCm
+ a2vKtJntm9SEcrcV2rfR0d142r8Gz5auWjOCHntU=
+Date: Mon, 30 Nov 2026 13:27:20 +0000
 From: Liviu Dudau <liviu.dudau@arm.com>
 To: Luo Liu <Luo.Liu@cixtech.com>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -42,16 +42,17 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
  Wuyi.Shen@cixtech.com
-Subject: Re: [PATCH v4 2/4] drm/komeda: Use drmm_mode_config_init()
-Message-ID: <aw15ZbvV3RbShWA4@e142607>
+Subject: Re: [PATCH v4 3/4] drm/komeda: Free the IRQ before clearing
+ dev_private
+Message-ID: <aw15uJebkYGpkzmx@e142607>
 References: <20261130025520.766762-1-Luo.Liu@cixtech.com>
- <20261130025520.766762-2-Luo.Liu@cixtech.com>
+ <20261130025520.766762-3-Luo.Liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130025520.766762-2-Luo.Liu@cixtech.com>
+In-Reply-To: <20261130025520.766762-3-Luo.Liu@cixtech.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,29 +71,20 @@ X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 10:55:18AM +0800, Luo Liu wrote:
-> drm_bridge_connector_init() creates the connector with
-> drmm_connector_init(), which does not allow a ->destroy hook and registers
-> its own cleanup action instead. Calling drm_mode_config_cleanup()
-> explicitly drops the connector's last reference, so drm_connector_free()
-> ends up calling a NULL ->destroy pointer. That happens on the
-> komeda_kms_attach() error paths, and on unbind as soon as no other
-> component holds a connector reference.
+On Mon, Nov 30, 2026 at 10:55:19AM +0800, Luo Liu wrote:
+> The interrupt is requested with devm_request_irq(), so it remains
+> registered until the device is removed and its devres resources are
+> released. komeda_kms_detach(), and the komeda_kms_attach() error path
+> taken when drm_dev_register() fails, clear drm->dev_private before that,
+> while komeda_kms_irq_handler() still reads mdev from it. The interrupt
+> line is shared, so another device can raise it in that window and make
+> the handler dereference a NULL pointer.
 > 
-> Let DRM release the mode configuration: switch to drmm_mode_config_init()
-> and drop the explicit drm_mode_config_cleanup() calls. The managed cleanup
-> is registered before the connectors are created, so it runs after the
-> connector cleanup actions and finds an empty connector list.
+> Free the interrupt explicitly with devm_free_irq() before dropping
+> drm->dev_private. free_irq() removes the action and synchronizes with
+> any handler in flight, so the handler cannot run afterwards.
 > 
-> The mode configuration teardown now happens after komeda_kms_detach() has
-> returned, so komeda can no longer rely on drm_mode_config_cleanup()
-> detaching the encoders' bridges before komeda_kms_cleanup_private_objs()
-> walks mode_config.privobj_list - the bridges are private objects there as
-> well, and finalizing them a second time when the encoders are cleaned up
-> would corrupt the list and free their state twice. Since the komeda
-> private objects belong to the pipeline components, finalize them by
-> walking the pipelines instead of the shared list.
-> 
+> Fixes: 2cfb1981dd0d ("drm/komeda: Make Komeda interrupts shareable")
 > Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
 
 Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
@@ -101,161 +93,29 @@ Best regards,
 Liviu
 
 > ---
->  .../gpu/drm/arm/display/komeda/komeda_kms.c   | 36 +++++++++++--------
->  .../gpu/drm/arm/display/komeda/komeda_kms.h   |  2 +-
->  .../arm/display/komeda/komeda_private_obj.c   | 23 +++++++++---
->  3 files changed, 40 insertions(+), 21 deletions(-)
+>  drivers/gpu/drm/arm/display/komeda/komeda_kms.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
 > diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
-> index faa8b041373a..37388d45b31f 100644
+> index 37388d45b31f..4fabe1aba25f 100644
 > --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
 > +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
-> @@ -253,12 +253,15 @@ static const struct drm_mode_config_funcs komeda_mode_config_funcs = {
->  	.atomic_commit		= drm_atomic_helper_commit,
->  };
->  
-> -static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
-> -					struct komeda_dev *mdev)
-> +static int komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
-> +				       struct komeda_dev *mdev)
->  {
->  	struct drm_mode_config *config = &kms->base.mode_config;
-> +	int err;
->  
-> -	drm_mode_config_init(&kms->base);
-> +	err = drmm_mode_config_init(&kms->base);
-> +	if (err)
-> +		return err;
->  
->  	komeda_kms_setup_crtcs(kms, mdev);
->  
-> @@ -270,6 +273,8 @@ static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
->  
->  	config->funcs = &komeda_mode_config_funcs;
->  	config->helper_private = &komeda_mode_config_helpers;
-> +
-> +	return 0;
->  }
->  
->  struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
-> @@ -287,27 +292,29 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
->  
->  	drm->dev_private = mdev;
->  
-> -	komeda_kms_mode_config_init(kms, mdev);
-> +	err = komeda_kms_mode_config_init(kms, mdev);
-> +	if (err)
-> +		return ERR_PTR(err);
->  
->  	err = komeda_kms_add_private_objs(kms, mdev);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	err = komeda_kms_add_planes(kms, mdev);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	err = drm_vblank_init(drm, kms->n_crtcs);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	err = komeda_kms_add_crtcs(kms, mdev);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	err = komeda_kms_add_wb_connectors(kms, mdev);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	drm_mode_config_reset(drm);
->  
-> @@ -315,7 +322,7 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
->  			       komeda_kms_irq_handler, IRQF_SHARED,
->  			       drm->driver->name, drm);
->  	if (err)
-> -		goto cleanup_mode_config;
-> +		goto cleanup_private_objs;
->  
->  	drm_kms_helper_poll_init(drm);
->  
-> @@ -327,9 +334,8 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+> @@ -334,6 +334,7 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
 >  
 >  free_interrupts:
 >  	drm_kms_helper_poll_fini(drm);
-> -cleanup_mode_config:
-> -	drm_mode_config_cleanup(drm);
-> -	komeda_kms_cleanup_private_objs(kms);
-> +cleanup_private_objs:
-> +	komeda_kms_cleanup_private_objs(mdev);
+> +	devm_free_irq(drm->dev, mdev->irq, drm);
+>  cleanup_private_objs:
+>  	komeda_kms_cleanup_private_objs(mdev);
 >  	drm->dev_private = NULL;
->  	return ERR_PTR(err);
->  }
-> @@ -337,12 +343,12 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
->  void komeda_kms_detach(struct komeda_kms_dev *kms)
->  {
->  	struct drm_device *drm = &kms->base;
-> +	struct komeda_dev *mdev = drm->dev_private;
->  
+> @@ -348,6 +349,8 @@ void komeda_kms_detach(struct komeda_kms_dev *kms)
 >  	drm_dev_unregister(drm);
 >  	drm_kms_helper_poll_fini(drm);
 >  	drm_atomic_helper_shutdown(drm);
-> -	drm_mode_config_cleanup(drm);
-> -	komeda_kms_cleanup_private_objs(kms);
-> +	komeda_kms_cleanup_private_objs(mdev);
+> +	/* The handler dereferences drm->dev_private, which is about to go. */
+> +	devm_free_irq(drm->dev, mdev->irq, drm);
+>  	komeda_kms_cleanup_private_objs(mdev);
 >  	drm->dev_private = NULL;
->  }
->  
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
-> index 83e61c4080c2..6f1e6c1773f0 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
-> @@ -181,7 +181,7 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
->  				struct komeda_dev *mdev);
->  int komeda_kms_add_wb_connectors(struct komeda_kms_dev *kms,
->  				 struct komeda_dev *mdev);
-> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms);
-> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev);
->  
->  void komeda_crtc_handle_event(struct komeda_crtc   *kcrtc,
->  			      struct komeda_events *evts);
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
-> index 77b3f361091f..51be98ab570e 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
-> @@ -502,11 +502,24 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
->  	return 0;
->  }
->  
-> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms)
-> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev)
->  {
-> -	struct drm_mode_config *config = &kms->base.mode_config;
-> -	struct drm_private_obj *obj, *next;
-> +	struct komeda_component *c;
-> +	struct komeda_pipeline *pipe;
-> +	unsigned long avail_comps;
-> +	int i, id;
-> +
-> +	for (i = 0; i < mdev->n_pipelines; i++) {
-> +		pipe = mdev->pipelines[i];
->  
-> -	list_for_each_entry_safe(obj, next, &config->privobj_list, head)
-> -		drm_atomic_private_obj_fini(obj);
-> +		if (pipe->obj.funcs)
-> +			drm_atomic_private_obj_fini(&pipe->obj);
-> +
-> +		avail_comps = pipe->avail_comps;
-> +		for_each_set_bit(id, &avail_comps, 32) {
-> +			c = komeda_pipeline_get_component(pipe, id);
-> +			if (c && c->obj.funcs)
-> +				drm_atomic_private_obj_fini(&c->obj);
-> +		}
-> +	}
 >  }
 > -- 
 > 2.25.1
