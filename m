@@ -2,132 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8211F606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65393606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 02:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=khW4Q6wx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEpmJpI3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E387610E884;
-	Mon, 30 Nov 2026 02:39:39 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011071.outbound.protection.outlook.com [40.107.208.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B48210E884;
- Mon, 30 Nov 2026 02:39:33 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TMhZyteW4KCBbhfRgxYD8jiNYIA9o7KOli7diB+CAZpzH2sU6O0ZMQaQgOlUSKeS/5jNnzVKXboIh6KUdOttFn9igEtMcR7T22+IXeFMF5/hWGo9SB31PUM2Tv034NmM7a/IKx+Sj721gKCxdRWmwbiqECMRoR347VrcbsZibsCz4V2hkbBEpWd7BbAknjFoGkg+Ev3cApzEcfSl80lf/RYI8KR1ZZ9vxau3DY+ywg5Elx+PQ4dAPodS8H+PRRPvqJczYxd4+/D9XNnG8OEwpAB4I/RUqitHZxE8lCS7C4pmEKaaQU+CkWd9AId3eNCq5NleHhcl5Uk9F9dbElmaSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1wrXvXQHPVsPdAqpI/hfjgPux6ar1mDRosglCMW6b38=;
- b=wJmFgLrpHbRGYUThYOPLzbobWQyTUJN/Vmu+xQpqjrBwlTU0yaimADEhMsl919yafRUs7wUa2sANVseItDNpDERZ6N7Bo6deDyWNgsjhlBXgDB9O2Cz++0aTdZoh3VAGEjou4R2VKUk0oZoA8teKzpCv4ty4j0hTSNAw+VOob0ZglsCkOBWnetv8czAFt3BFYY532JilqjONug3HgGIlhUUryNnuibDr60i/2FLKbsSdlEqVLmdfpKdLqY6ogYflE54Kklj6mWOVT1qxwAs41KHTZnJ3TCmgIIVgcXe7/zNG4vEJqUkbaTQ4oM+zeZVb5Mryouqi0Q+vmNaO31hbnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1wrXvXQHPVsPdAqpI/hfjgPux6ar1mDRosglCMW6b38=;
- b=khW4Q6wx+PI67vEm1e7zd+dkJSScEfK7Jn+4UTugicYoUYJmOsdIDJgnYANq4nHPf9cnZiyC0fXxykRP5G/xUdYrnrSBpXtrzBGuajWUww502xTrGBUQzym88lyHIB1ztTWZybhbIPFvNTp7yk0y1St0YyEzfFwbnN547yrf0VcTcXaK+OEo5TQeMylkZ7/9AIuK2noo4zgGyqDqmk07aKNZK6b9AtlwSpsl7QKcIXSb6tFSXxS4Z8a4lErp9V0kcoTTEP/pJ3kjvyN3M/IzBjkrw1AM2RaKuIgcsPRKkDvwOeGx9D8isNF3QjaQzcOuQvDwSWhcLumTsFqBbnYepA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- BL3PR12MB6641.namprd12.prod.outlook.com (2603:10b6:208:38d::8) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Mon, 30 Nov 2026 02:38:17 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:38:17 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDDBE10E1F6;
+	Mon, 30 Nov 2026 02:42:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B65810EA20
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 02:42:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 058A94226F;
+ Mon, 30 Nov 2026 02:42:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BC81F00896;
+ Mon, 30 Nov 2026 02:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796006571;
+ bh=8vkcOSV1QZgsFfgeTapfqg7zVwOYU4NNb75SLrvLNiE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=UEpmJpI3iE3AxBaBCQHIzTyDjOKd9F583US3zvARNhGyf+t/If8BlxjAQ+YR/uOGX
+ eWoyP9SuhML0EleCqEEz5ZCaiYzhfpAvWC4nSTHFBrGv0Ph/X1884lFDuVQHQWRE+e
+ KyVfEPytqxaphAKY3IQi7hgsIlFDdrNOe0j7qWQAv0ZGqqjYoLiyFEVpLZYOzJxcMy
+ 2d6R6XgDCSpzJtalIDXkdmzcLIHXybEyw5UKdv4HGK40jh/+YydoVRbFt7xiD00Lbu
+ M+1lDQVTQ1rYHU18blw1JAQsGvBqnsOSUNI5qgHnofU04MHi7Sceh6V2lrjfaa7UUj
+ sdZCuRWoz4okA==
+Message-ID: <sashiko-outbox-240256@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/5] drm/bridge: trilinear: add the DPTX hardware layer
+To: "Luo Liu" <Luo.Liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130022510.762141-3-Luo.Liu@cixtech.com>
+References: <20261130022510.762141-1-Luo.Liu@cixtech.com>
+ <20261130022510.762141-3-Luo.Liu@cixtech.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 11:38:13 +0900
-Message-Id: <DN873H1K2DD5.2889R7DDOGA59@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 11/11] gpu: nova-core: firmware: tlv: add method to
- load the file referenced by a TLV
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
- <20261130-nova-r000-staging-v2-11-afd079026a61@nvidia.com>
-In-Reply-To: <20261130-nova-r000-staging-v2-11-afd079026a61@nvidia.com>
-X-ClientProxiedBy: TY4P286CA0040.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:2b2::19) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|BL3PR12MB6641:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f7c5a1d-13fd-4de0-75fb-08df4e8afd41
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|376014|1800799024|23010399003|366016|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: U+KennOryMhFYBoQ9RbcVtaJlu2kMYnW7VPNGSrT1PaHGN05d+tEuCAvm1lW6SFv445QrpCzxcyswGUDnoLW/Q3GcyZbKAmaObiKIxUulEL+9pen9mZa/6dzuIgz/VkoRMn2dNpqF8oY5KkLIY4uUtUy0elPz/ErFBxxZvUH+qYvxTNwMvl0wpJNL8pbrWX3ZypjKdIZHwy94SkuYQdIFREo4YuVJPUSPuGkfomcIe26Bc/0no8ABuRD7E03R6n9DIKvkLl3mSkoHpvLPCEkTQ27h8ikXIxpVL6mr3ez8RXNtM4C6eHfxV0Crcif4DxKJ6++yz2h/3D0WEBvKpHR29Eyc4WmFFGEaQvZ7fbnvbjDKDhlL6RW1WnUxukS2GNtd2Xt+3UISO3roADdw9nDjn1ryKgf3XU0odH/lynpiaeybERH85YJQPhZ7WKfzwD/Wz/FF5Yf0hpznfRkchz45GTq8UFNX6PYNql3Wu7W+23ie0dA/m4eA6T2GEQR43/BBkzraNyBjCEzFoTzRZ+rrDbioHx7SXkM6R2DaY6Cb/rp2mYbrJNc6ZKRDlFIrc8ZmV9/mdi77FFKN4QAW34ycFon9bYRa0XlryHu073BRiG9ODj6BdRxw7MYXobiaawkEcQ0tPntg7X9OXCJ+4gMkiUzvxHYQjlcaCwyNWrYP1w=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(376014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261022105027099003)(261022075727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?LzA0R3l5M1RWVWRGKzk2ZzVHdEQzb1g4SEJjeGc1QnRQUkM0TFZvRjd3U2M4?=
- =?utf-8?B?TWhLRWowV1BXb21lR1lrdDFnR29jNTNvNm9ub01GMmhEYUVIdDMrK1ZtUExn?=
- =?utf-8?B?TUNZQ2Q5OG4xcUd6YS9pZTQ1Y25JOTIwL0tJMjdPZ1Mrc3B6Z0phRUJqc0tm?=
- =?utf-8?B?NkFiSktsNGNUSm1HRlF3aitRV0M4UHQ4Wjdjb0VXaURqRjdJcUtWTWNsejhl?=
- =?utf-8?B?bkc0REo1T3hrc0IxYkVNUUZMaDFWd3BvZmtHbWp6L0kveVRaMHpaT1BwOFp0?=
- =?utf-8?B?czZackZCajZBTzliZjF2dEpmV2hvM1NpOHFVMU9ScTVTN3pMYjVHdmxROVlM?=
- =?utf-8?B?bGN0bTVqVURGUGFOdE9kU05rY1NjQllZMDlFTUNVVXZwRDgzV0JPWXhTUFpE?=
- =?utf-8?B?SnlTU29hbDJqcFVqWnlxeXJieUU5d3hBWTlNd2FoNFZwZXlmYWdReGZNYnBk?=
- =?utf-8?B?RzNYQlRUN1NnZlNwekFtMTlHN1JheUh4ZWVsU3JGemM3UWd6NTlDL1VuTmt0?=
- =?utf-8?B?U0pIK0w5KzdVT1phZUFoejRNeHNDVmV5S21OSU1XKzViV3N6alBIdnc4NWQ2?=
- =?utf-8?B?UXlxdFBrYlhpWkhGVUFwbUJaV0NMZjBIRmdDcm0vQjNoNERKQlhsUEVpLzEz?=
- =?utf-8?B?ZDUwOWpQejQxbjRkUlVzbkpNTjRIY1ZGWVo2VVVjSHErbzZ0VmkvdWlaK3J2?=
- =?utf-8?B?eCtLU2Z5azFIRFR4U0NNdjFDeEJyb1JpYlVRcHZJRWp0VzgrNmRwUDNSZ1RS?=
- =?utf-8?B?K2RsSmlXZ25kbkxEWVZBYWErZ0xjRlNsWmIrMS9mSUdxR2pQQUluZmR2WUZU?=
- =?utf-8?B?Yk4xRU1sZWlwZVZOVDdHbWJZUFBNWVZyL0ZGaGJkanZIbzRpOWtLanhDVEZ6?=
- =?utf-8?B?ZFdQT3F4ZzdyWTQrUG9PSWZGUFlhNk52UkpVWnV3N21HUzdSVlVlOVRMeVZC?=
- =?utf-8?B?L3ZTYXVFaVQ5SjVxZVYwSm1RaHI1d3RSVHBaeGIyVkVGY3RXRUNrZnVrTkpr?=
- =?utf-8?B?ckMyQndmT0JCSjlNam5IUnRQRUdCVjE0aEVxTjkzeW1MUUdyVUJueFVYSE9G?=
- =?utf-8?B?VEJjK3pnd2lwTUZPQ2FmTmJYdGJmQ0JmaU0vMjJLUVhNNVZ0c25KcVlEL0tL?=
- =?utf-8?B?cE5WckFMcHdwamFxakpORWhpWkhPM3lKcm9vWlRaWWN0TkFlN1JURE8xM1Iv?=
- =?utf-8?B?bTUyUzdsdHdjNGRJTDZYMmtCcE4wSHhQWHl6MmxxSmNIZ0dmV0Rvckg0am1q?=
- =?utf-8?B?N085MW1SeWVwSnVBdmtRMjd2VVhpMmlvdWllZlpvTVB2bFBaMmFIa0RNbFEw?=
- =?utf-8?B?anM0RXlUWVpCbFl5aWRKY2o5emh6eWs2eFJva1NFeFZwK1ExWFRrL2M3bTZa?=
- =?utf-8?B?c04xbk5GNDBlOEJoekZqb1JVZk9TRkFnQU9wY2xzT05zaHdpZStGb1lSaFJF?=
- =?utf-8?B?R3BKaVdKSDI5cTBEOXlaSnN5Q2xFNlU3RXRWU3ZoYVUzQkhtdU9XOXBia0po?=
- =?utf-8?B?d1F3czQ5bTN4Ny9KcE4raXVLZzNYaWtsd0NjeXkzaHhXNjJXNkh5N1hIdy9H?=
- =?utf-8?B?dHoxaWtrUXRRcUFWa2dWVTY0ZG8xZkFMN21hcXk5L3BXUFlLelFKNkVmaXM2?=
- =?utf-8?B?TitUZlZ6Y0h3Y3Q1S251OXlQdTNHVFhRTTIycUtISnZGSHlLNmFUYjhZaGlI?=
- =?utf-8?B?dHBiTWM5SzdWTTU4aitFVEl5SWRNdC83bUhZWEFpVFU2SytjNXU3SkpkNkkr?=
- =?utf-8?B?b3A5cWwvSUVESzB0WUFXV1gwalNLYStQSmFpbTdpYktUVS9mdkk3N202Ymti?=
- =?utf-8?B?UEJ6Zi9tVE1xeVhXTjJZUkROTHhVNlFXMFBpOTkzcm1hQ2lzK0MyQWsyU21p?=
- =?utf-8?B?WGZyRlFvNHN2UVMvdEpUdFdaUXp5UlJCcFVDcnVvb0pGWElyaDZxRVJsVCtY?=
- =?utf-8?B?VEFrcHdXc3RjaGk4WE9lNmhUMnk2SER3WDdjS2YrT21pcVZTMlhmN3o0WG5a?=
- =?utf-8?B?L0tCeXg3azV4em5MYWRIMzJZaEtzbWsxM1Ewei9FT2FXQUx2Mm5IWDdXRlda?=
- =?utf-8?B?N2N6a2J6K2VBQlErV1lsb3gvV0FGQTFTUlRZYVFIZ0hlU01WRGtyTXFwbEYy?=
- =?utf-8?B?Q0FGc2Jqa2FzMlVNQTBOMldQSGVhQVlpQ2pGTjdZMGJsbmh6bW5uRkZ2OHdW?=
- =?utf-8?B?QUpXSjZpOWJVS3VSN1ZuZXEwbXlGaG40aVZOU3d1Qk9KNXlxN1NPVzFubVF0?=
- =?utf-8?B?ZWppNTYyQTFXMDBFdVl3ZDRMRmxwYjZsQjl4K01QdVU4WVA3anVoUm94eXVh?=
- =?utf-8?B?cFVWczhLWG1yaW1qNm5WRmNTbFA0SGsyOVNLQlB3b25BZktDbnRrQUlxeC9i?=
- =?utf-8?Q?uBkZ+PPSqnxC14J55UzMBU1H8h9hclu3X6+ErEnFT1RuK?=
-X-MS-Exchange-AntiSpam-MessageData-1: bgRPN5/k3/BbDg==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f7c5a1d-13fd-4de0-75fb-08df4e8afd41
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:38:17.3070 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UIzvdv/be0h//e2Z/hVkqWWDcqwLIg03EEr9RK6l/75yM5loQLKYp+2Ele5sfv+Oh38m+QOhQOzp/FLWvsF/EA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6641
+Date: Mon, 30 Nov 2026 02:42:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -138,82 +49,92 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon Nov 30, 2026 at 12:11 AM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> The GSP firmware TLV names a separate file in its FILE tag and gives
-> that file's length in its SIZE tag. The GSP firmware wrapper reads the
-> two tags and loads the file itself, so no other loader can share that
-> code.
->
-> Move it into the TLV parser as `Tlv::load_file()`, which also fails with
-> ENODATA when SIZE is zero.
->
-> The r000 ucodes loader will be the second user of this.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/bridge: trilinear: off-by-one retry check in
+  dptx_hw_link_clock_recovery()
+--
 
-[...]
+commit 79d7005f35e737f691dac4559a73f058da476746
+Author: Luo Liu <Luo.Liu@cixtech.com>
 
->  /// Requests the GPU firmware TLV `name` suitable for `chipset`.
->  pub(crate) fn request_tlv(
->      dev: &device::Device,
->      chipset: gpu::Chipset,
->      name: &str,
->  ) -> Result<firmware::Firmware> {
-> -    let chip_name =3D chipset.name();
-> -
-> -    let filename =3D CString::try_from_fmt(fmt!("nvidia/{chip_name}/gsp/=
-{name}.tlv"))?;
-> +    let filename =3D gsp_firmware_path(chipset, fmt!("{name}.tlv"))?;
-> =20
->      dev_dbg!(dev, "loading firmware image {:?}\n", &filename);
-> =20
-> @@ -198,6 +202,36 @@ fn iter(&self) -> TlvIter<'_, 'a> {
->          self.iter().find(|b| b.tag =3D=3D *tag).ok_or(EINVAL)
->      }
-> =20
-> +    /// Loads the file that the `FILE` tag names from `chipset`'s GSP fi=
-rmware directory.
-> +    ///
-> +    /// The `SIZE` tag gives the file's length, and the returned buffer =
-is that long.
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `EINVAL` if `FILE` or `SIZE` is absent, or `FILE` does not hol=
-d a valid string.
-> +    /// - `ENODATA` if `SIZE` is zero.
-> +    /// - `ENOMEM` if the buffer cannot be allocated.
-> +    ///
-> +    /// Errors from the firmware request are propagated as-is.
-> +    pub(crate) fn load_file(
-> +        &self,
-> +        dev: &device::Device,
-> +        chipset: gpu::Chipset,
-> +    ) -> Result<VVec<u8>> {
-> +        let file =3D self.get_string(b"FILE")?;
-> +        let path =3D gsp_firmware_path(chipset, fmt!("{file}"))?;
+drm/bridge: trilinear: add the DPTX hardware layer
+
+This commit adds the register, AUX, DPCD, link training, and stream setup
+hardware layer for the Trilinear DisplayPort transmitter.
+
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.c b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.c
+> new file mode 100644
+> index 0000000000000..df4ba883edbaa
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.c
+[ ... ]
+> +static int dptx_hw_link_clock_recovery(struct dp_hw *hw, struct phy *phy,
+> +				       u8 lane_cnt)
+> +{
+> +	u8 link_status[DP_LINK_STATUS_SIZE];
+> +	u8 prev[DPTX_MAX_LANES];
+> +	bool train_done =3D false;
+> +	int tries =3D 0;
+> +	int i;
+> +	int ret;
 > +
-> +        let size =3D usize::from_safe_cast(self.get_u32(b"SIZE")?);
-> +        if size =3D=3D 0 {
-> +            return Err(ENODATA);
-> +        }
+> +	ret =3D dptx_hw_link_set_pattern(hw, DP_TRAINING_PATTERN_1);
+> +	if (ret < 0)
+> +		return ret;
 > +
-> +        let mut data =3D VVec::zeroed(size, GFP_KERNEL).map_err(|_| ENOM=
-EM)?;
+> +	memset(prev, 0xff, lane_cnt);
+> +
+> +	for (i =3D 0; i < 512; i++) {
+> +		ret =3D dptx_hw_link_vs_emph(hw, phy, lane_cnt);
+> +		if (ret)
+> +			return ret;
+> +
+> +		drm_dp_link_train_clock_recovery_delay(&hw->aux, hw->dpcd);
+> +		ret =3D drm_dp_dpcd_read_link_status(&hw->aux, link_status);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		train_done =3D drm_dp_clock_recovery_ok(link_status, lane_cnt);
+> +		if (train_done)
+> +			break;
+> +
+> +		if (!memcmp(hw->train_setting, prev, lane_cnt))
+> +			tries++;
+> +		else
+> +			tries =3D 0;
+> +
+> +		if (tries =3D=3D DP_MAX_TRAINING_TRIES)
+> +			break;
+> +
+> +		memcpy(prev, hw->train_setting, lane_cnt);
+> +		dptx_hw_link_adjust_train(hw, lane_cnt, link_status);
+> +	}
 
-nit: `map_err` is redundant here
+[Severity: Medium]
+Should prev be saved and dptx_hw_link_adjust_train() be called before
+comparing hw->train_setting against prev?
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Because memcmp() and the tries check run before dptx_hw_link_adjust_train()
+updates hw->train_setting from link_status, each iteration compares the
+setting just transmitted against the previous iteration's setting (starting
+with 0x00 vs 0xff on the first pass).  As a result, the same drive setting
+is transmitted 6 times instead of DP_MAX_TRAINING_TRIES (5), and when tries
+reaches DP_MAX_TRAINING_TRIES the loop breaks before parsing the newly read
+link_status, discarding any new voltage swing or pre-emphasis adjustment the
+sink requested on that pass and failing clock recovery with -EIO.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130022510.7621=
+41-1-Luo.Liu@cixtech.com?part=3D2
