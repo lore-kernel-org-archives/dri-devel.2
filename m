@@ -2,133 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D258606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FBB606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EICoaZet
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=jsTNuxt0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89C8010E046;
-	Mon, 30 Nov 2026 10:37:05 +0000 (UTC)
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11013065.outbound.protection.outlook.com
- [40.93.201.65])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5CC6210E046;
- Mon, 30 Nov 2026 10:36:59 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kONpK2w9fv5g5Y6aGcpG0TrUFNAHwzJrD1Vx7+PWsNmFHqkszhFjedVnw+elb0kw9mzo6+p9a/ANzg35kRTjqPahYgv41p4lvz3ZSal2/kVCfs4UaYGfvxolLTy8KgDAk8hndv9wz5UWIWmeHBHa3+3do/s8/XeNV7H5tg5YdxCcUEEgqUlov5m3Bp0pRCV1+kVeo6M1qZIUXpjVQzcMmzPo3MwbkB6aSby/7kQVIeAPlPko04gr27c7+FxNI1axje1eE9zmHGhLotseHb+dYcDZCnaG0L3wYhkefzDASgvJgG+0kGviw1gSyNzFNzpotq/PEjkmkEhDxVi1bJGyzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z7OxZIR9YV3gX6KyRXfsQNbpz9UM99cr34/2KhDvHNs=;
- b=vrvSnGTTUvNZppWdBhbf7TsILTmxqTkNv1Zc/eQdfOELW8/ubaQ/95+L3RqztESfB4Yjh2UhItE/T5Ovu332PIQH5vW2uP9s8Z2jSUKAMEODp6qu1kIoP3JnDhYyV2Ilnl2fFmDJftqmITjGkD1clrYRIKJXE7SBsKH36DRCd5WAdMlYRdsKNLrLe3YXa4uoTKx6XMdWrsCzOp4KIqnUCjUIlne3mddHU5NTKFmraLOQ+eDcv/9Nl/76ZRxXrVFKNuOjhO5puS1jCcCPbe1r9Joo1ZLXVFG3PocLETpKJ0ruuBzIs8wbXm8Za/M+si5VyLZfTqDsuUjQYJCXh0xsfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z7OxZIR9YV3gX6KyRXfsQNbpz9UM99cr34/2KhDvHNs=;
- b=EICoaZetjJbAxIjh7iOFQ55vI89hTw+PJ4eGifqLgCS4Rp++ZtOVo9cjP9UDcLFBu3sDxFOiXkm1PocsCDChMyBf4afxDsw2JqZN0bVdfF3etucwkcuG3rlcoEbA6zqYBUN+UFlp4Lk/hzdZhiX3Qls3g5M2QTlJMZHvqLpblKyDgya56gwCERL5uwjK3wMXoFcpqyUinFEx3IrQ+7ZiCcfz/wwJ1XItfAE04THMOnhYMbiZ5D8YTswm+v6js3L39REQe/BuQzvmkPM1hQHblrp13iYb59ZoK01XD8LEHzBu7oAWgKelwWhy+UMvd4P/t0GN82vbysQlpAF2A7yrCw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SJ2PR12MB8064.namprd12.prod.outlook.com (2603:10b6:a03:4cc::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:36:55 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:36:54 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 19:36:50 +0900
-Message-Id: <DN8H9XKO2KLO.2WM4RX4XPW53R@nvidia.com>
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v3 05/11] gpu: nova-core: gsp: logbuffer: add
- LogBuffers::init_arguments()
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
- <20261130-nova-r000-staging-v3-5-55aceca8e958@nvidia.com>
-In-Reply-To: <20261130-nova-r000-staging-v3-5-55aceca8e958@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0253.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:456::11) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E9F8410E209;
+	Mon, 30 Nov 2026 10:53:13 +0000 (UTC)
+Received: from smtpout6.mo537.mail-out.ovh.net
+ (smtpout6.mo537.mail-out.ovh.net [51.210.91.25])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 819C510E209
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 10:53:08 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net [79.137.60.226])
+ by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLTY3t6qz486t;
+ Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net
+ (director6.derp.mail-out.ovh.net. [127.0.0.1])
+ by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.43.77])
+ by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jdLTY25y8z460d;
+ Mon, 30 Nov 2026 10:53:05 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.3])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E8F77B8219F; 
+ Mon, 30 Nov 2026 10:53:03 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-101G004e166c495-85cd-48ad-82eb-ad791070cfa7,
+ 18A2D3C091FD752DDFF5C486FB1FF7B914670B35) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ =?UTF-8?B?5a6L5rKb5rO9?= <peisong0528@gmail.com>
+Cc: Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/ttm/tests: Test eviction with the only candidate
+ reserved
+Date: Mon, 30 Nov 2026 11:53:02 +0100
+Message-ID: <aZlI7JdZQUCyX3YBBh1xyg@pixelcluster.dev>
+In-Reply-To: <CALbj1i4SvbFbkW9tEnpxg7cVMaq=hJnpDAobiyjdfYhYdLgz7w@mail.gmail.com>
+References: <CALbj1i4SvbFbkW9tEnpxg7cVMaq=hJnpDAobiyjdfYhYdLgz7w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SJ2PR12MB8064:EE_
-X-MS-Office365-Filtering-Correlation-Id: 24be2fa0-5899-46bf-7822-08df4ecdda1b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|10070799003|4143699003|22082099003|18002099003|11063799006|10067099003|56012099006|261022075727099003;
-X-Microsoft-Antispam-Message-Info: XGhxQLgiZRtc9BtmSBYa2QbvkMiwCGdAD+gTbTMieFqjxLY6imQK3Tju/KAoLE/HriBmJsP+Zp1K/i0WE4n99pdpYHEOoI8sElxFVp9PkftDsslqQTDjkOmdeCb+Alm2sZjTyTMKyrUKpBTc20BTzPhq7iefq23lvcqyVSHVx4dFF6PuG2PuaU9MM5LrQn6CD4iLsOnRz+AfII8kdyGRDPhcDsNmntXMtDg4kV4QzTZl3X8KtamAU+4TBsh72LhvRUASLhnchLRVhUj2uSeb+0YS+RFTGdjvSLZEYoZNyCLuJ5lE71UmdNQ7JeAgost3E89u2gInx5lC+AzQY4wiLUMnFxW7P5ctO0Zw6KaXZ7VC7u8E7rybr32z4QdvL9zxDePiEBbxhtzKq+QlP6A60gBOdoCYL6N05iljUU9WEY/TIJI/0wq+yxhUqyoqDu8HNGMnIZ1UAjDHXBF/DYbacknWmDjr9cgOtu4oUeY6CBkYQdVSTZt6VKnUdi1oNtI7fkq6erht7Jndja/uiSgh/hsm+G3TbBrFVvZGWDyZjIct6lSCUM2TcXGOb3sDZ8ZqeV6Msj63iIPVswCUMzPqYDYk9ySA7wDLp000v5sNbEvSBTj8ot5QVS0n9bZ3uq2GIdKlozVQHLdJU4qoEtT7FYXpCd0hPVBJB7oEKBQpA2g=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(10070799003)(4143699003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261022075727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NDRMRExYUlRzb3gvcEMzRktoYU9PN1RVNXRiSnVHL1hUL1BJZkE0SjNmQWVh?=
- =?utf-8?B?NjNPYTZIaGUvUDZQNEpJRnhGNGx0YnpERU9DcEs1Zm9McitROWhvbW5hQThi?=
- =?utf-8?B?WXNLMktoWVlYbWJJNFFSU0E5M2VHa1RzcXUzM1d1OXE2VVdod2Q5REx0bWNC?=
- =?utf-8?B?c2Z4ZjhmcCtCMFp6UHNZSDZmWEI1NTZUT2dXVE9ETGducldRZTVYL3BDMmgv?=
- =?utf-8?B?N3M2T1pERGhnTlRHMnMxUlJWbnRKNnRCeUJuUHQ4eUxqbmJFNHRzR043bUd1?=
- =?utf-8?B?UzQ4bE4ySUtLbUNXQXBTL3Z5Ym4zRUJic0NjakxDVFMvNHR3VzRscmlSQmJI?=
- =?utf-8?B?WjJ4ZVlBUXhoRVBrSHRsMk1WTDJaNHRZeWZDdk9FcnV2c1FYRGRURDFaV3ZF?=
- =?utf-8?B?SmhrQk1QbGJ0RWRIQ1M0NE5HYWo3ZHBkWDdGa3dPcXZ2a2hEVXVTNnlvbXht?=
- =?utf-8?B?Q0VJRXQzWFIvaGJmTEZLTk5LYWdIVGwzdWk0UlZJTFA3aVhaaG5qTlp2bzJu?=
- =?utf-8?B?RFo3QU94RHM3a3c1Q3FUUU5rdTZoTlhaMEFCL1ZhSXpPVlZFczhrY3dzclFO?=
- =?utf-8?B?QWFkUExRSEM3WUJtOFhuRGVCYWdPWENNWit0UkFYQjhpRnJvdGMxbUxQcHNU?=
- =?utf-8?B?cEJROVZCb3pLY3ZTc0RIcDJIcXRKLzRySHZhYkN6c25LUDBzTS8wTFVGTHNk?=
- =?utf-8?B?eUZ3SmhDSEE3WThSUmxzUi9abnh1NGZ5Vy9jdm1hL1MwV0FTZU9sMjMrR2J0?=
- =?utf-8?B?RkMyc01LTWNtNzBRMHp5NUVKRXVMVmpVV0dIYkRNYmwrc2tYeXhCNXdEcjRO?=
- =?utf-8?B?QWI0Y0JkUmJ1aHpGQkpscjZpcUsvdWlYb2F0dHErQWRIMVcvSW5EeTJadFB4?=
- =?utf-8?B?QTNEUTdGTnFUWVY5enNwWXR5cGNPNjMybzN4K0ZNZkkzaVBqd2tjN0E3RzUr?=
- =?utf-8?B?MVIrekxOV3ZzQk02N0NHZUZUVlZyNFFUYVJkWGV4aERGWWM0V2htendIN2xX?=
- =?utf-8?B?cDdiWURPbUVtMW9ZRXM2dTNmV2VCNkY4cW5tdkhhZC9ZUzJhUGJjT0w2RVc3?=
- =?utf-8?B?eDhJV0FOUGJjUUszRlNieE13K1BKTklsSEdoNDArSU5Zdk9sQVgzdzQ3Yk1G?=
- =?utf-8?B?MVRkQWlJd1NDejJEem15Qk96aFVNZDEzaGFUMkxZbWkwbVMzNmRpSFcyL3Ny?=
- =?utf-8?B?UkRZck5VT1MxN1h4TU8vTlYrdlhtb0dBenQ5ajlDSmJDRWs5dDROeEN0V1Zx?=
- =?utf-8?B?bHZBeUt3RnJlZEV2Ni9JVlQ0MWpkak5wMHBtK3B0SFdHaHBEWEROWU51bFhQ?=
- =?utf-8?B?QmIxbXl4K2d6NTZLazBsdUhxUXAvZ09panBrdWdsZHlpbTIvOG9QRk1sSVd0?=
- =?utf-8?B?eFJTY0ZIeDIzWkNxNCtid1hKZk9tWGFkbkwvb2lGbW1iUU8rbTh3QW1aT01P?=
- =?utf-8?B?KzhEcjVBVXFhV0lpNW1ldzF2S2RiUFVvRjRpdGV3NUl1eHQ1WGptREJDZ3RH?=
- =?utf-8?B?Y2RWbFJoYWc0Um1XYzRlTHJDUzFFODJMeENYVXBXUVFOKzU5dWhRVENXeEp4?=
- =?utf-8?B?S0hBdGZ4ajArWVRSWkJFUEdVS1k2c1VEU2xZTDhXeHREcWhyWUkwa3dJVDJR?=
- =?utf-8?B?c0I5OXF0bXVsYWJmNk5yRmYrcUtCWlZ5b0FmVkdUZmRGOEpYNGhCYWQ0dHRp?=
- =?utf-8?B?MmYzcS9yZjUveEUwMjRudGcvemNQV3Fwb01BRERiTTloK0NYNURoY0trNUd4?=
- =?utf-8?B?TDc5SzZVVkVkWmFnVElkYmxZaEdBTXAxeWFzbkhVTTQxV3pTaUZvejVaMFFB?=
- =?utf-8?B?bldtdjY3akFuRjBGd2czZHlYNzNvbTRaWHRLdmV3MW5rM2ordTNHRlFrWllp?=
- =?utf-8?B?Yisza3Iwa0ZmSWtIQWFPOC9jRnJyYm5uWS9sUEljRHJWTi9GTyt3Wm0vMjVz?=
- =?utf-8?B?RWRJTUh5Z3UwMHRaZkRZM2l1ajFyWll1ejhaUVVvRzdIcEJ5L2dienQ1Q1dj?=
- =?utf-8?B?ODdTMERDbHdaVTladlZ6ZnMzSmN1cWx1UDNVL0ZSRFZIU3RwVjJ0Y09QbUVO?=
- =?utf-8?B?b0lDUW9DM3ZUa3FvNEdtc3Yra3VOTGRzL1lqZDNvRmw0M1BjZm9TWDZNZ2lY?=
- =?utf-8?B?Q1lwRmU1QUlYQjBnYmRvOXlZbkJMWlNGR2sreWRJNDZqYVhkdUtDbVhpM3lq?=
- =?utf-8?B?WkF6Q1gvR3Q1S3pCN2xWQzN4ejM1ZmtNcWNyRVFwS01qaEZiRTZTNGZMN0Z2?=
- =?utf-8?B?NHMvZ0cyNEhjZmNWMHY4Zy9xTmc5TUZRY1FlT1Y0aUNCbWpDdy9Kb2VESlV5?=
- =?utf-8?B?aHpLRUV2bG5NK2tOQ2x3akNMdWJkUDdRWEFFVTd1dks0R3hDK0pjSGljVnFN?=
- =?utf-8?Q?TbJ4/Iv/we0OEGspTTDAjxawZzANdf+fHilNpPNu18YL9?=
-X-MS-Exchange-AntiSpam-MessageData-1: Up70IYRSaXRVRQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 24be2fa0-5899-46bf-7822-08df4ecdda1b
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:36:54.7518 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VEJ7VYPkS7PVyjQ+/tYqJ8Ghuw6yx6e9CR5N4Z70xR75+/20A+pSgNWmO/xOzuSXup+N4YwmLytrU7IYVPsooQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8064
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 6165709367492632858
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGalx1Zy4qGTh6GCDx3rlnh+EaI9jNedT+WuPkzBYfy4dLnaaNqJpGDakCka4s96Y25gB7Ns0vLU5bmHAvjQjG8rBxkaaR5uV3vM/reSSSON9Tvv4j6D0tsy5Kaf4k/dPeSCz61n/OSf1cNRubPil4McXGuYGYnj6qow3LHD7FznEnpL1PT5L860uhBzLH1kqwUpntKspxsN6mK+J78Vk/+iEGNTvSs5q8dxqRwj+E8WddeuN+fZ4siK8kOGZsENDuU8KHJl2EPNmw+K+FCmhAzklVZBMBGKsx7Ud06uAJeFiMka+MiXsZaMsWHSCATrkCreEFFYjXWBsAf5W1kOdHJEnZaYaMaBeK+CUWh5weBQ9MvaBWcXIOf9+pFYIUy7MnEq0ihuaS5Ya9JAAqhgU4uRhLcdSJs3xVweMs4k/LUWavxRJBNmWkfeyoz7OHiKOodu2bFTqBg4bNXxjtGx/tjQnQfJwE9I0HpotO2WpRAWR6LAwjYD3DckqmYd81x4ctfq1k1JPFlxBzgRuiiLQUgbtxDsYnhf7XRuPyvYE7yumDY2CwoyJDKfimKewVWTsuwz6Gz0axaV/aQIWJFW9vUJjgvaYrFiSNQ9b+cStRKWbzSGj/l6wquiFJ1ar1hnUzIoGbDE2JPbujW2GoXZQ1UhEQ22rdmE5jtMmBAmxB1kA
+DKIM-Signature: a=rsa-sha256; bh=katpWzNbiIemNQ1k7t2B2caeXTOm0QsEGAl82b8aVAc=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1796035986; v=1;
+ b=jsTNuxt0xvReFG2nc2gtSaDYAkeZNahMUAauxNlWqbAFNXCAH4Nt+ISbHWJpKwI1/s2kh0kR
+ lU/nw7eczp8sqdTKLItVpfwqvPMkR287of3EJFWLt57J1r33xspEkQ61L2TXrdyNJagxL+SlrE5
+ 7j/K7M19ejXi174luzcl5Wzm09zwSbtpJYgUnuABf6pMu2NZeJEGiCLXJA6Ja2WHFMSei7Gn0JP
+ jmzc1B9n7So2Fh5kI5PaAev9YRi2bNuEtJ8D9QI0jEk6BTQNzarTlB7AWIoLSfSUjydewQ/JbHy
+ xzw3Tmf9e/K2BtbAXzZdp2XhFQP/QiRsu8mNu33vMk+EA==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,29 +72,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Nov 30, 2026 at 5:42 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> `Gsp::new()` names each log buffer in the init argument array itself,
-> which requires the buffers to be visible outside of their module.
->
-> Move that code into `LogBuffers::init_arguments()`, using a new
-> `LibosInitArgs` writer type to fill the arguments while transparently
-> keeping track of the current position.
->
-> No functional change.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
+On Sunday, 29 November 2026 16:44 =E5=AE=8B=E6=B2=9B=E6=B3=BD wrote:
+> Cover allocation pressure when the only evictable buffer object's
+> reservation lock is held by another thread. Fill the mock VRAM manager
+> with one unpinned BO and initialize the requesting BO in system memory.
+>=20
+> Coordinate the lock holder with completions. With no ww acquisition
+> ticket and the default allocation flags, check that ttm_bo_validate()
+> returns -ENOMEM while both resources, their memory types, manager usage,
+> and bytes_moved remain unchanged. Release and join the holder, then
+> repeat the same validation and check that eviction and allocation
+> succeed. Join the worker before destroying either BO on every exit path.
+>=20
+> This covers reservation-lock contention without changing the mock move
+> implementation or production behavior.
+>=20
+> AI assistance: OpenAI Codex generated this test and description, traced
+> the existing error and cleanup paths, and orchestrated the build and
+> KUnit validation. The task was to test a sole busy eviction candidate,
+> check the public errno and unchanged resources, and verify success after
+> clearing the busy condition. Human review and DCO certification remain
+> the submitter's responsibility.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Meh. I assumed that someone who had the decency to ask whether the todo
+item was free wouldn't just throw the task at an LLM. :/
+
+I'd rather keep the todo items for human contributors looking to learn
+about TTM.
+
+Natalie
+
+
+
 
