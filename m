@@ -2,94 +2,129 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFD7606A33B
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306F6606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbSc3cjP
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=omLJ5e1Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3C3710F210;
-	Mon, 30 Nov 2026 15:45:08 +0000 (UTC)
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com
- [209.85.161.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 743A510E1CC
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 15:45:02 +0000 (UTC)
-Received: by mail-oo1-f49.google.com with SMTP id
- 006d021491bc7-71ad5f20016so6572575eaf.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 07:45:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796053501; cv=none;
- d=google.com; s=arc-20260327;
- b=JfZ00Y29Rbbj0zBjkhtsfcD8ky/Peo8dLOOexFMR8fKdH0SxJphsSPdEhWbxeewlXM
- 1vhcgIOgdWhaeS0M3hZJaU9FLzWpuxIM1hM+15dSq6S0rMJ+hApZoTjS8xeo+mfs2eAA
- MME7Q7YHm2JqIHstieEyBvbDIWSJAslDCNFUnaTALP1rJpZt/ost1Zs/9HN7cWuLeykQ
- /zhdlwEniiEVGwPYPQJ6vEGSRo6tpaKdAzBZ7Zl3TKfaaozv34fvyN8Y26vq9JukQuB7
- 3N0gH1nLQDpsRLjoMsM8othft6v6Rk58OJdVU02E8SZ0Wo4syFJaRMxoFS96HNDsOPlf
- 5XNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=C3xunL7+KU6SxbbJaLulQYZJWscbGxd5uqjRjbeoPto=;
- fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
- b=cAaGZSvvqnE70iK/QPlvRRoxBGkH7NI28qNEeVSaBwawS0Jna5VvD/wfOq3Aguz4cj
- wjXGgMpPtyfDBa67mNcVBgE5HLPqXg5hqZXdIEKcxZG552+3q+XvC3mv0Vshh9EeV+Ox
- m7LgvxvsG+XrfI1E0Kkeyb8GTZsYi5giiDQk49NoFp5UGkv6u3miMcZeo7iN9Tw1/WgI
- uX7uNK+dQieDsJEDwoU8bJvL+yAfaHRVYes82Py2eLk+fc86PDTyvLdro4xnPeXZ9ow0
- 1DLbw3PiG7avrMQ5pDFL++up7mJsGQErOE3eqnNMtCWNMKHcwmJZoxCjzDVw1VOwN3/i
- boVQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796053501; x=1796658301; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=C3xunL7+KU6SxbbJaLulQYZJWscbGxd5uqjRjbeoPto=;
- b=cbSc3cjPYRhR2OlhHXhlBZoQ7pzwOBpbt692twh/DWKv1JhPUrCLmV3q6NZWvIWfdr
- LjmJQtB/3W9HKf7rIk70Nkh0RHZ78ZDvv1DfdzwNd7rQWJEqcGoVmxHhjff0O5aKzXwD
- VucXinDdh9Mrd9kcgtfFmDGBSl0t85UlwClckWsWAjBAGCMsc5FIXi3iGZ7ypDM/P2uV
- n5aMDSSa86erg4RsZr+094YG9dljlmuvwiyOGj82253a1rYZqu3P7Kr1vta3nhecZNpk
- 7zrkARiUKqDCMS0fLAZEr+gZpGsdmy1QH2lSPFCkDMbnLfHBjdIx6EySKI2g/wteuIQa
- gs+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796053501; x=1796658301;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=C3xunL7+KU6SxbbJaLulQYZJWscbGxd5uqjRjbeoPto=;
- b=kWxyhDd2DIxAU0dD05cAbsf97cdVHl6IfXhs+pWxxmQKbGwCspHmNXAaw6lyK0nwmH
- qVw4MHnoKtnwRKoFGGsV+T9JGH1pT/DwqyFhUP7iPXSiN8QX5mBl+OYonvArn7O/uCzR
- UahBFSx9AV6YBRQFNGxYYtA2DYW08jyzX2cDJjTlSgtZANF3NCiVilQikv+9bCkcOtX5
- E2KgjdnbBUquSWJ/DtHqm7RNin0YzlhnhgNr9q+DZ2RfxTzrbn7ZzSngkfaVprutqEiY
- jkb11KdrwnuIQ94PKhbIrW64kDr7yC38fQFJ/ZpJ9AVZZ/HHYmnPsT6H4WfqM07WOlyw
- 16Og==
-X-Gm-Message-State: APuU4Z+xCXIY37pEfocED/DpxmueH0C8xK9qZebgsk0iTAtRjjN84thp
- XcBW34UMr3rbuipw5TGwIK3rALgNZLg/X/zyT83aui5YCY8551RKEpILHadg5YE6ggrU9ppDCgP
- 4pZRGNKuVf58FRjK774YxgrYcL5Fl0s6N1M3xDG4=
-X-Gm-Gg: AZFdTZdyIAYXoYhU+wa3yrsWgo82M5W7FwwVFSCzW1LUuX3RbH8ZmkXQx2T7FK5KVbA
- 078tQ9BkTGenMulIP0pOCR/hitzbMrVCAHAsu6RASN7C39C0F0mw9LhL4OYDtZXpL5GVITsxKmq
- 5SGOEJBoZUrRwCFSjV6GAy8sGlkVCKSSUzRO2CG18GjTKcwrA9cUxAGh8u1RcWVHzPETVqq5LTz
- FQxdHxLvQ0oOx38JONiOnZ0xZ20F+TMgqo73pH4xcy6Wc70vkT4HcCoT1Z0PcWOTpAY1GpqPLBI
- P6ZPS0lKjneDEUuSp25C3ZC/lJODdwh7AKlW0bs14PIRIFqDpSigU6oj0hfQr+nUVglDo+/QQbd
- o/OGvX35ey6rBo8LxkGHlvgC5049jZMq1scjl9RB016p6l+D1ztAcoEypv+iwFZ9NBPBzJ64cha
- YCCNCD3ak7RBPM+mrZSf3AHAU1sHOUuN8=
-X-Received: by 2002:a05:6820:504e:b0:71b:193f:2eb1 with SMTP id
- 006d021491bc7-71b391fd9c7mr23640530eaf.1.1796053501455; Mon, 30 Nov 2026
- 07:45:01 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2A5610F218;
+	Mon, 30 Nov 2026 15:51:19 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010064.outbound.protection.outlook.com [52.101.61.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 83B5910F1F4;
+ Mon, 30 Nov 2026 15:51:13 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UCTOLA53bZRRBUFPXnbSNiljOlf5emQFH07mHEQL4qoLTruvPp3GIKzoB++ZNMyPcOA7czisOQkgc0DcjupofeZlUI25QWL+dekSCHzVg2FQyBBXXDdlubQhD91hzAJxylXZSDyXLvd0/tDOvSQEkaMt0cwTXKOjCvQgQPSzrM8L0by+MteUarBm29EYk9KFLE8p3MH4dhBmBpKxOQbeRS+bpE6/bGRAMMJ32eZAUSQhWzFUX57PcdxzZ9V9jw8viOtziOUWtH/uqezUMXRkk81seJJrNLW4Zt4ZmiS8PazufgLUDCIJjs948pGeuHUSqPK/PkqCaOV38Yr/VkzWmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aO5x9+3whkzMSwDbRBPC1wS1U99f/Ji+m3hQjPCGRC4=;
+ b=mtoCuRx/CAyK7raCypa5Zt21Lm5JgLeJ0nElbk8ahGI275rJrVUfuBRhVs1W9Q9Vxnl0CD4AuyQfbmzWtbk5G89fwy/oeQTOP0TCkkeXeoP3zus1k945YhMxbNv8F3B6QaaTgDp2kxRsZG4GjGKj2FKFIsoe+f+g8TmVEFm78wmitVkTn0bXpb2fgBxqOY0rs/SEmVYUeyFb8ptCfPfeLD6zIj7fjg9xOoTw539C4ZPV31y7fIK/cfoRA2t/FpHvEv3STBz4naSGKhIrPofzIm7Ue51LyHvsiTRDU+Bpfaf4x0a8y4YsyGzgm2c4ng5zUkg35YDnp8Kp+hFtWcICKQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aO5x9+3whkzMSwDbRBPC1wS1U99f/Ji+m3hQjPCGRC4=;
+ b=omLJ5e1QfLwN048IgcqNXTo0sOhctibClhA/SHU1NLSGEbJ56GDEuYxXSrm7sO6q4bapTqpP0HiOpAusrPlC9KUSaAi8LljZk8P4OJDNVo20ou+EvM9Z0jLju/b4iCNJcNo9emKmZwlLoc5YttPV3GhKaEyUJ8NW4We/Nf+wlEk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by BN5PR12MB9537.namprd12.prod.outlook.com (2603:10b6:408:2a9::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Mon, 30 Nov
+ 2026 15:51:07 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:51:06 +0000
+Message-ID: <c91ef770-e8f1-4100-a9a7-ec59864cf749@amd.com>
+Date: Mon, 30 Nov 2026 16:51:02 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 09/10] drm/amdgpu: Add new AMDGPU_GEM_VA2 ioctl
+To: Dave Airlie <airlied@gmail.com>, Natalie Vock <nat@pixelcluster.dev>
+Cc: Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261117-prt-explicit-sync-v2-0-bb3851cb6a0c@pixelcluster.dev>
+ <20261117-prt-explicit-sync-v2-9-bb3851cb6a0c@pixelcluster.dev>
+ <CAPM=9tzeLEgavoAwjp2H0Y55STxRr6P8_LHHM5YWLkr9qJ2Lwg@mail.gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <CAPM=9tzeLEgavoAwjp2H0Y55STxRr6P8_LHHM5YWLkr9qJ2Lwg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0027.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130144114.910972-1-hjf3108@gmail.com>
- <sashiko-outbox-241456@kernel.org>
-In-Reply-To: <sashiko-outbox-241456@kernel.org>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Mon, 30 Nov 2026 23:44:24 +0800
-X-Gm-Features: Aa3M54oWL3BVeKeOfZXMjWhWGolWbDSp_RLxcz5ytZr62qFkhm3Q5QM4SbkwbCw
-Message-ID: <CABOQOSUO=PaNY3-jBap1-6YH8SQhjTh8DzsS4eQ138nmGMFXpQ@mail.gmail.com>
-Subject: Re: [PATCH v7] drm/tiny: trigger5: Add MCT Trigger 5 USB display
- driver
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|BN5PR12MB9537:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8e050742-f84e-4946-a8d0-08df4ef9beda
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|7416014|260925021911599003|56012099006|10067099003|260925022911599003|260925021311599003|11063799006|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261026140227099003|261009223027099003|261009221227099003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info: IgwwC8wP7i+L5skcU30S24v6dS2aP9GkDI8rnxwWbBvQua9BB01C5EAiG/dtGCx6mjbyxZxk1GqOliXlMB1vCL2x0xvl7mRzj961snklm0hGq/J4Cnv5FQjeHZpS1CPBUFs0CC1hCSqYM5fPnD4Z3OfWO8hlz9VZDf+1ywCK7rxkxZiuskkG129cs3NPLLo2gSryY2+wLGPMvmedOVSO6Wd5KhJ3u33m+zIGLTqg3VBUXEmaWl7a1wYSpO+iIdEdJYXhVvMpJxgVw9KymiCS2PZK8qVNB8fWqQ80dMYpDYSqs9GUBod7socGHQ/EqO38LtHpyLn4WaDTaxjMs9wwbdsYSXCF6L3bU455DnoQzDXlCVltVRVyfqO7bmyFZlP8WpH1z2LUwinskwurKkBH/XyGgeLBnTyzM1U9lkZxYUYvKCKZj/Ebe3xLwvyzcxKT90D31c4qorX/t7B8z0JA8AttuXAwwla401hqilLdmOcFXZ7FeuRJJek2fWbtzpo4T6pHRXF9heYx6BVtDwmUdm4GTcWqeNYfnODd0DW/8qxZXhgjhboJBXLN6UucCiSwP8m7XfmIskIX3I+R30BiwicNq+QKqmxtzzH4pL6a49qbwFxPKau7qpNLqTzXIGv/BSARddM6XmbJnqvLgnQoWAoYWsq2jQ4CGjollaZiFHw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(11063799006)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261026140227099003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bGZIR2ZxOHNnZU50bU1xK3M2U3RwSnhnQ2hDUVNrR3NxT3k0VWd0TVJOVzNT?=
+ =?utf-8?B?bENDQU5tUzFZSVJhSEZQS1E2S2xlTE1qRTE5M2l0UlZ0d2RJMy9tOGl4cldY?=
+ =?utf-8?B?UWYwMGQrNTVlZ1JyVjFIOFlvNjFvdG5vN0NVN05JeUhZNi9VYmIzdGtVTndy?=
+ =?utf-8?B?dXNuU3k3R05Gd3VQZmllb3RxV2JxazE1bGhncEd1b2wvck5zL3FYNFEzeisw?=
+ =?utf-8?B?V3ByQlJJeXdrYnVXWUtpQ21pbzRsRGtxQUxoNTVDWWZScXNTS21BVjhKN2dP?=
+ =?utf-8?B?cTBqek16cytRZFpqNkVybEdQRFNvcGd1UUJnR2Zwdjd0NHl3bFlvb1RvWXZI?=
+ =?utf-8?B?T3loWS9XdW1SNldyVlF5Q1FtZlhOVzVvUUlxYzU0aW5zZUo0dFM1NW5hRkVV?=
+ =?utf-8?B?TGRJb2NPd0c0Nm9WNmo5SDZ4MjlXOGozbFF0dE00MmgvM05DWTQ3NFVHbEYw?=
+ =?utf-8?B?TDlBQ0tvczdNMUd1VDJNZ1lkL0dYeDI3Q0poZGlDRUFEWUE1VXcxNDY2YVpk?=
+ =?utf-8?B?RmE5VEZvVWJQM1lrY203VnY5aEJmRWNNS2N4SHp4NkxnWVRXRmxkeWg5ZktS?=
+ =?utf-8?B?d3d5K3JjZlY4Q0g2ZzdwWXpXWDh2VzcxMU9tem43emdIZTRIMDJqZk8rSjNT?=
+ =?utf-8?B?MTA3bmNGNXNLcHUwOEZtNUplYW9HaEdZNVR0UUxuVVZQQlZBTmk4SDA2MG56?=
+ =?utf-8?B?K3lPOXZGcVFOeFZFalNQUlczQm5QbXZVdGVlV3lUT01iMGRLZ0JMRUJJaGZS?=
+ =?utf-8?B?NVAvSThKWU9seEJaTHl2WUx5U2xTL1Q0cUZ5a1JLQlRnVHRjWnNDK3JCUkQ2?=
+ =?utf-8?B?aGdJT2F0Y212M3ZPSjMxK1pUcGpmbU1FTzlaSWgyWjM3clEzWjBqbjcrQ25H?=
+ =?utf-8?B?SDdocEliWW1OSEJYNk9FU25INXFnVFZBeVlhOG1uUXBtaE94MHczYkR1UlM3?=
+ =?utf-8?B?U09jWlZkbUxYc3NsN29KM3d3NVBRY015dGhKRUUyWUY5dCtmano0WUVqMnAx?=
+ =?utf-8?B?STNBVTRQemdUcy9sM3Z5emZOTjMxSk8ybnFtRXd0K3R0Qnk2bmdZUmVSTndv?=
+ =?utf-8?B?ai9pc1NId0c4MHJKWDZZL2Ird2d3TzAwcm1GWjlwRlppSGJtRFQ4VVpLL3I2?=
+ =?utf-8?B?K3ZLaTZNeVQ1ZTRyOThBSE5UNWRJSk5yK3hOOWI1S3lVR0JNdWJJYlk2UTJz?=
+ =?utf-8?B?Nkc2QjByNVJrWFhKYVIvTi85c1VvWEZ0M2JrVFB4OFMxZk1RVkY2Z0pkKzJl?=
+ =?utf-8?B?WXo4dGhIWHZsa2Y1dUl2ZWp2aW94dVhjMzRiRUN6TVRDYW01ZGlvVGhMQW50?=
+ =?utf-8?B?S1p6dFJZNmZ1TmZuOGM4dTlFQ1JEanNNMEEvNkNlNWxrdFNmdW1KWTQyUENN?=
+ =?utf-8?B?Vkloc1psb0ZiRHM1MHNCQzlMVStzYlFSOXVQUDNUZ254WFd1T3NyWWVBWWpm?=
+ =?utf-8?B?WnhzWUpxbWhVdytqcS9FUGxqbkI1WFN6WE1HUTByS3ZRWXlqUkJxRWltNE9Y?=
+ =?utf-8?B?NG1MdENiU3NzUzNUY2MyY3E0WjQwdkl6UmtYQXVaNnlNZjYrQUoyU1pJQk9k?=
+ =?utf-8?B?aGlrWHQ1cGlpVG5DL1RqeGNvaFdmZktqN3RzTWtCVVJkUzZYSEdOa3BxUk1v?=
+ =?utf-8?B?WEVTbnhoRUl4VXNSWUhIK2gydlJoRHZzSlcyWnNqWGY2d21sVGFvUncyZWht?=
+ =?utf-8?B?VEFZaThjam9oZGRwUTZOc3NCSVE3SEZUVnRKcXVoV3Irb24xSmp1ZWt5WDlQ?=
+ =?utf-8?B?Q2JFUU1UeXdHemJERHBnRGZtbTBXYjVkT2FKajZzV0N5RkhoSWIzZUtZUmRI?=
+ =?utf-8?B?all5NDdtYm9nTUcxNkNqUmltQjUxT2hWcm14dmRKSkwzSjFrSys1QjdBWWNV?=
+ =?utf-8?B?VmEyam5iSi9CWHMxaXRzNGhrbDRTV0s5RytORk1ZZ0ZFL1RWTnZqd0w1a3hG?=
+ =?utf-8?B?Q09WUXEvTFl0ZXVWYjU4RUk5alVaVnV1dzVCalR2NXBZVlczb0tKbUVTQjhv?=
+ =?utf-8?B?enh1ZlQvYkxKR3hyRXlVclZ3Slh1UzdJMDZSc25Xb0FOcCswWG9reEp1UTBr?=
+ =?utf-8?B?UFJBcE8zYm9qSEpUSVBZMTFGMGI1WHl2WWdySkU4OURyL3hxZ0lnTVBCbGgv?=
+ =?utf-8?B?ZTMvL1JYSGVSOW1ReC8wQTZRSUs5RFhGajByaE1xSGpGb0RiR3ptS0t5VWE2?=
+ =?utf-8?B?V2ZwTHlEZ2RLeFBlVHBsSm9WclNzUmpPeW8yQmpZV2hicDB4TC9BN1JVbzV2?=
+ =?utf-8?B?b0ZxUFV2Y3JWZGc2MUJRbkZQM1FPWm9BTWJxMTBYcXFHVmpXWjJiSTUwU003?=
+ =?utf-8?Q?w0Mfjws08yxEvDcTuF?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e050742-f84e-4946-a8d0-08df4ef9beda
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:51:06.7699 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +hd7i4GW8NqwDCWpP3f9UVKGP9K3M0Y+Z3WtnKY2uJLTXELa9g+hCCbmS0q16W7o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9537
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,298 +136,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 at 23:05, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] drm/tiny: trigger5: broken USB reset lifecycle in
->   trigger5_reset()
-> - [Medium] drm/tiny: trigger5: bulk stream desync on mid-frame
->   trigger5_submit_urb() error
-> - [Medium] drm/tiny: trigger5: unclipped src_rect in
->   trigger5_plane_atomic_update()
-> - [Medium] drm/tiny: trigger5: unchecked state allocation in
->   trigger5_usb_probe()
-> - [Medium] drm/tiny: trigger5: merged damage clips in
->   trigger5_plane_atomic_update()
-> --
->
-> commit df9c157b7b3d2d1f7206fd2ab41385fa827a0335
-> Author: Ho Jie Feng <hjf3108@gmail.com>
->
-> drm/tiny: trigger5: Add MCT Trigger 5 USB display driver
->
-> This commit adds a DRM driver for MCT Trigger 5 USB 3 to HDMI/VGA display
-> adapters, implementing modesetting, EDID retrieval, connector status
-> polling, and chunked USB bulk framebuffer updates.
->
-> > diff --git a/drivers/gpu/drm/tiny/trigger5.c b/drivers/gpu/drm/tiny/tri=
-gger5.c
-> > new file mode 100644
-> > index 0000000000000..bae616e6daac2
-> > --- /dev/null
-> > +++ b/drivers/gpu/drm/tiny/trigger5.c
->
-> [ ... ]
->
-> > +static void trigger5_reset(struct trigger5_device *trigger5, int err)
-> > +{
-> > +     if (!atomic_xchg(&trigger5->needs_reset, 1))
-> > +             usb_queue_reset_device(trigger5->intf);
-> > +
-> > +     drm_err(&trigger5->drm, "USB transfer failed: %d, resetting adapt=
-er\n",
-> > +             err);
-> > +}
-> > +
-> > +static void trigger5_urb_complete(struct urb *urb)
-> > +{
-> > +     struct trigger5_transfer *transfer =3D urb->context;
-> > +     struct trigger5_device *trigger5 =3D transfer->trigger5;
-> > +
-> > +     switch (urb->status) {
-> > +     case -ENOENT:
-> > +     case -ECONNRESET:
-> > +     case -ESHUTDOWN:
-> > +             break;
-> > +     case 0:
-> > +             if (urb->actual_length =3D=3D urb->transfer_buffer_length=
-)
-> > +                     break;
-> > +             fallthrough;
-> > +     default:
-> > +             trigger5_reset(trigger5, urb->status);
-> > +             break;
-> > +     }
-> > +
-> > +     complete(&transfer->done);
-> > +}
-> > +
-> > +static struct trigger5_transfer *
-> > +trigger5_get_next_urb(struct trigger5_device *trigger5)
-> > +{
-> > +     struct trigger5_transfer *transfer =3D
-> > +             &trigger5->transfers[trigger5->next_transfer];
-> > +
-> > +     if (atomic_read(&trigger5->needs_reset))
-> > +             return ERR_PTR(-EIO);
-> > +
-> > +     if (!wait_for_completion_timeout(&transfer->done,
-> > +                                      msecs_to_jiffies(TRIGGER5_BULK_T=
-IMEOUT_MS))) {
-> > +             trigger5_reset(trigger5, -ETIMEDOUT);
-> > +             return ERR_PTR(-ETIMEDOUT);
-> > +     }
-> > +
-> > +     trigger5->next_transfer =3D
-> > +             (trigger5->next_transfer + 1) % TRIGGER5_NUM_URBS;
-> > +
-> > +     return transfer;
-> > +}
->
-> [Severity: High]
-> Does trigger5_reset() cause usb_reset_device() to unbind the driver and
-> unplug the active DRM device, or leave trigger5->needs_reset permanently
-> set?
->
-> Because trigger5_driver does not define pre_reset and post_reset callback=
-s
-> (reset_resume is only used when resuming a suspended device),
-> usb_reset_device() forces an unbind via trigger5_usb_disconnect() ->
-> drm_dev_unplug() instead of resetting the adapter in place.  Even if the
-> device stays bound (for example, if usb_lock_device_for_reset() fails or
-> after a reset/resume), nothing in the driver ever clears
-> trigger5->needs_reset, so trigger5_get_next_urb() rejects all subsequent
-> display updates with -EIO.
->
-> In addition, trigger5_get_next_urb() only checks trigger5->needs_reset
-> before wait_for_completion_timeout(), so if an in-flight URB fails while =
-a
-> caller is waiting, it still returns the transfer and allows the rest of t=
-he
-> frame to be submitted.  Finally, when trigger5_urb_complete() hits a shor=
-t
-> transfer with urb->status =3D=3D 0, falling through to default passes err=
- =3D 0
-> to trigger5_reset().
->
-> [ ... ]
->
-> > +static void trigger5_plane_atomic_update(struct drm_plane *plane,
-> > +                                      struct drm_atomic_commit *atomic=
-_state)
-> > +{
-> > +     struct drm_plane_state *old_state =3D
-> > +             drm_atomic_get_old_plane_state(atomic_state, plane);
-> > +     struct drm_plane_state *state =3D
-> > +             drm_atomic_get_new_plane_state(atomic_state, plane);
-> > +     struct drm_shadow_plane_state *shadow_plane_state =3D
-> > +             to_drm_shadow_plane_state(state);
-> > +     struct trigger5_device *trigger5 =3D to_trigger5(plane->dev);
-> > +     struct trigger5_transfer *transfer;
-> > +     struct trigger5_bulk_header *header;
-> > +     struct drm_rect current_rect, src_rect, clip;
-> > +     struct iosys_map data_map;
-> > +     size_t payload_len;
-> > +     int width, height, lines_per_urb;
-> > +     int idx, y;
-> > +
-> > +     /* So far, no way to send a batch of rects atomically is found */
-> > +     if (!drm_atomic_helper_damage_merged(old_state, state, &current_r=
-ect))
-> > +             return;
->
-> [Severity: Medium]
-> As reported by Thomas Zimmermann on v6 [1], should
-> trigger5_plane_atomic_update() iterate over individual damage rectangles
-> with drm_atomic_helper_damage_iter_init() and
-> drm_atomic_for_each_plane_damage() instead of calling
-> drm_atomic_helper_damage_merged()?
->
-> Merging disjoint damage clips into a single bounding box forces the drive=
-r
-> to convert and transmit the entire unchanged region between them over USB=
-.
->
-> > +
-> > +     if (!drm_dev_enter(plane->dev, &idx))
-> > +             return;
-> > +
-> > +     src_rect =3D drm_plane_state_src(state);
-> > +
-> > +     /* Match drm_atomic_helper_damage_iter_init() rounding. */
-> > +     src_rect.x1 >>=3D 16;
-> > +     src_rect.y1 >>=3D 16;
-> > +     src_rect.x2 =3D (src_rect.x2 >> 16) + !!(src_rect.x2 & 0xffff);
-> > +     src_rect.y2 =3D (src_rect.y2 >> 16) + !!(src_rect.y2 & 0xffff);
-> > +
-> > +     /* Clip merged damage to the new resolution. */
-> > +     if (!drm_rect_intersect(&current_rect, &src_rect))
-> > +             goto exit;
-> > +
-> > +     width =3D drm_rect_width(&current_rect);
-> > +     height =3D drm_rect_height(&current_rect);
-> > +     payload_len =3D array3_size(width, height, 3);
-> > +     lines_per_urb =3D TRIGGER5_URB_BUF_SIZE / (width * 3);
-> > +
-> > +     if (drm_gem_fb_begin_cpu_access(state->fb, DMA_FROM_DEVICE) < 0)
-> > +             goto exit;
-> > +
-> > +     transfer =3D trigger5_get_next_urb(trigger5);
-> > +     if (IS_ERR(transfer))
-> > +             goto exit_end_cpu_access;
-> > +
-> > +     header =3D transfer->urb->transfer_buffer;
-> > +     header->magic =3D 0xfb;
-> > +     header->length =3D 0x14;
-> > +     /* flags 0: uncompressed 24-bit RGB888. */
-> > +     header->counter =3D
-> > +             cpu_to_le16((trigger5->frame_counter++) & 0xfff);
-> > +     header->horizontal_offset =3D cpu_to_le16(current_rect.x1 - src_r=
-ect.x1);
-> > +     header->vertical_offset =3D cpu_to_le16(current_rect.y1 - src_rec=
-t.y1);
-> > +     header->width =3D cpu_to_le16(width);
-> > +     header->height =3D cpu_to_le16(height);
-> > +     header->payload_length =3D cpu_to_le32((u32)payload_len);
->
-> [Severity: Medium]
-> Should src_rect be derived from the clipped state->src (via
-> drm_rect_fp_to_int(&src_rect, &state->src)) rather than the unclipped
-> drm_plane_state_src(state)?
->
-> When a plane scans out from a framebuffer larger than the active CRTC mod=
-e,
-> drm_atomic_helper_check_plane_state() clips state->src and state->dst to
-> the CRTC dimensions while leaving state->src_{x,y,w,h} unclipped.  Using
-> drm_plane_state_src(state) here (along with outward rounding of fractiona=
-l
-> fixed-point coordinates) fails to clip current_rect to the active mode,
-> producing off-screen horizontal/vertical offsets and sending frame payloa=
-ds
-> larger than the CRTC mode and TRIGGER5_MAX_FRAME_SIZE.
-Looks like due to shuffling some local git stuff around I missed this
-patch, re-sending as v8.
-> > +     header->flags =3D 0x1;
-> > +     header->unknown1 =3D 0;
-> > +     header->unknown2 =3D 0;
-> > +     header->checksum =3D trigger5_bulk_header_checksum(header);
-> > +
-> > +     if (trigger5_submit_urb(transfer, sizeof(*header)))
-> > +             goto exit_end_cpu_access;
-> > +
-> > +     clip =3D current_rect;
-> > +     for (y =3D current_rect.y1; y < current_rect.y2; y +=3D lines_per=
-_urb) {
-> > +             clip.y1 =3D y;
-> > +             clip.y2 =3D min(y + lines_per_urb, current_rect.y2);
-> > +
-> > +             transfer =3D trigger5_get_next_urb(trigger5);
-> > +             if (IS_ERR(transfer))
-> > +                     break;
-> > +
-> > +             iosys_map_set_vaddr(&data_map, transfer->urb->transfer_bu=
-ffer);
-> > +             drm_fb_xrgb8888_to_rgb888(&data_map, NULL,
-> > +                                       &shadow_plane_state->data[0],
-> > +                                       state->fb, &clip,
-> > +                                       &shadow_plane_state->fmtcnv_sta=
-te);
-> > +
-> > +             if (trigger5_submit_urb(transfer,
-> > +                                     width * 3 * drm_rect_height(&clip=
-)))
-> > +                     break;
-> > +     }
->
-> [Severity: Medium]
-> What happens to the bulk stream framing if trigger5_submit_urb() fails on=
- a
-> scanline chunk after the trigger5_bulk_header URB has already been
-> submitted?
->
-> Unlike trigger5_urb_complete() and trigger5_get_next_urb(),
-> trigger5_submit_urb() does not call trigger5_reset() on error.  Breaking
-> out of this loop after submitting fewer than payload_len bytes leaves the
-> device waiting for the remaining bytes of the aborted frame, so the next
-> frame's trigger5_bulk_header and pixels will be misinterpreted as payload
-> data.
->
-> [ ... ]
->
-> > +     ret =3D trigger5_alloc_urbs(trigger5);
-> > +     if (ret)
-> > +             goto err_free_urbs;
-> > +
-> > +     drm_mode_config_reset(dev);
-> > +
-> > +     usb_set_intfdata(interface, trigger5);
->
-> [Severity: Medium]
-> Should trigger5_usb_probe() call drm_mode_config_create_initial_state(dev=
-)
-> and unwind to err_free_urbs on failure instead of calling
-> drm_mode_config_reset(dev)?
->
-> Because the plane, CRTC, and connector use .atomic_create_state callbacks=
-,
-> drm_mode_config_reset() silently discards -ENOMEM if state allocation fai=
-ls
-> and leaves the object's ->state pointer NULL, which can cause NULL pointe=
-r
-> dereferences or permanent atomic commit failures after the DRM device is
-> registered.
-Rolling this fix this into v8 as well.
-> [1] https://lore.kernel.org/r/55c2f09b-71b7-4aba-8f87-58f98aaf9e13@suse.d=
-e
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130144114.91=
-0972-1-hjf3108@gmail.com?part=3D1
+On 11/17/26 23:46, Dave Airlie wrote:
+> On Tue, 17 Nov 2026 at 22:50, Natalie Vock <nat@pixelcluster.dev> wrote:
+>>
+>> This new ioctl is a modernized version of AMDGPU_GEM_VA, with the
+>> main changes being support for many operations batched in one ioctl,
+>> and a better sync model that allows passing multiple syncobjs for
+>> both wait and signal. Timeline syncobj are now properly supported in
+>> both wait and signal cases.
+>>
+>> One breaking change compared to AMDGPU_GEM_VA is that
+>> synchronization is now explicit (where possible), meaning that
+>> previous submissions are not necessarily waited on.
+>>
+>> Using this ioctl allows applications that hammer lots of sparse
+>> operations, particularly some games running under Proton, to see
+>> significant reductions in stuttering.
+>>
+>> Signed-off-by: Natalie Vock <nat@pixelcluster.dev>
+>> ---
+>>  drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c |   3 +-
+>>  drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 348 +++++++++++++++++++++++++++++++-
+>>  drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h |   2 +
+>>  include/uapi/drm/amdgpu_drm.h           |  46 +++++
+>>  4 files changed, 396 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+>> index 72b3710462824..188c8ec234c02 100644
+>> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+>> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+>> @@ -3124,7 +3124,8 @@ const struct drm_ioctl_desc amdgpu_ioctls_kms[] = {
+>>         DRM_IOCTL_DEF_DRV(AMDGPU_USERQ_WAIT, amdgpu_userq_wait_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+>>         DRM_IOCTL_DEF_DRV(AMDGPU_GEM_LIST_HANDLES, amdgpu_gem_list_handles_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+>>         DRM_IOCTL_DEF_DRV(AMDGPU_PROC_OPTIONS, amdgpu_proc_options_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+>> -       DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_ioctl, DRM_AUTH|DRM_RENDER_ALLOW)
+>> +       DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+>> +       DRM_IOCTL_DEF_DRV(AMDGPU_GEM_VA2, amdgpu_gem_va2_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+>>  };
+> 
+> Can we just call it VM_BIND for consistency with xe and nouveau?
+> 
+> Ideally of course we'd use gpuvm for amd, but even without that it
+> would be good to at least have somewhat consistent naming just so
+> grepping find things.
+
+Completely agree.
+
+I'm still hugely in favor to have a driver independent VM_BIND. That would have avoided quite a lot of the mess we have.
+
+I mean there is a huge part of the interface which is vendor specific but at least to me it looks like that should be abstract able.
+
+Christian.
+
+> 
+> Dave.
+
