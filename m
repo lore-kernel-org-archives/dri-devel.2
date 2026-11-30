@@ -2,38 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841DA606A33A
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9467E606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 20:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=R4Jwf1Q1
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=onoONxMv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E777110E087;
-	Mon, 30 Nov 2026 20:36:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0028E10E035;
+	Mon, 30 Nov 2026 20:39:34 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5557310F45D
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:36:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2255010E035
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
  Reply-To:Content-ID:Content-Description;
- bh=BAXKv6XViuBwr63ApfyeFS2CBHiTFGso25jjIZELzfc=; t=1796070961; x=1797280561; 
- b=R4Jwf1Q1a0cRb9MbTpQBY4v5CVVWHxoQSjYMZ7t/uroVMAqmzaEmF+u5qmSjPqBjlDKXyWnTdfq
- bv46XDgHNDtETAFG46PqRLkYVOWPqonIOm8Q4ztjKK0wMYIew/zvZrY4e45htpTw23J4C230bQGtj
- Z1NguCU+9QbGK2bpuLa6ONF+ifS/SyaTO/R58fGAcpKJNsb380VLxKmL+zFF0+HcmDi23RacseU70
- GkLP3QDh0faMJdHoCpYYY6kMXEDkcXXP52S46AKDQfPeFJCfN+e5mRL5NckuF+wSDOWIxaQpXfhSa
- qno2TRl6uf+kkESIXuGAAhAULHpeR4WtSfBw==;
-Date: Mon, 30 Nov 2026 21:35:53 +0100
+ bh=UBSXC6JZKD10fuhX6UWNVEYJiiz1q8NWFRCtwytFioA=; t=1796071169; x=1797280769; 
+ b=onoONxMv/0ycMPJYrGqm/T5PmjHBGECDAmfnCSkzAmp2hc1UTjODds6BR7auYO1nhcgg63v9brX
+ N88zjCZlSvxgXYOC5Gz9BjkQcBfj3nfaHfstF7n1ogXshG3daGpUupx1LwWWIVhrEZypg0Rdkenmf
+ Y16FgY+QauZ/kfrv2cbGr2Sr/VtzyNdNF4VH//GS/IMz7aX8L96AhS3gLRSfSVdAK2MUFzp+rTRDY
+ cclRVA9rMdy8FfSxSos8eTdV3CdtVGyUyJCTfqfhNjx7ixjYW94LXt72v4Tf/Z+cV2SAXpR1kjJ7y
+ tC6NP0GN1VwJpvyPJwJxPuV/q5QKX4ALXesA==;
+Date: Mon, 30 Nov 2026 21:39:19 +0100
 From: Andreas Kemnade <andreas@kemnade.info>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org, lee@kernel.org
-Subject: Re: [PATCH 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261130213553.344cb78c@kemnade.info>
-In-Reply-To: <aw3aMx2A5I7o79m2@SMW015318>
-References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
- <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
- <sashiko-outbox-241908@kernel.org> <aw3aMx2A5I7o79m2@SMW015318>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Cc: "Neil Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
+ <lumag@kernel.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Christoph Niedermaier"
+ <cniedermaier@dh-electronics.com>, "Marek Vasut" <marex@nabladev.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Tomi Valkeinen"
+ <tomi.valkeinen@ideasonboard.com>, "Linus Walleij" <linusw@kernel.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <kernel@dh-electronics.com>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH v2 0/2] drm/bridge: tc358762: fix reset handling
+Message-ID: <20261130213919.0b3bc82b@kemnade.info>
+In-Reply-To: <DN5E9UEG4WF7.3HAHIZ08FF1OA@bootlin.com>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+ <DN5AB16C26GE.3M5Y1X38QATK8@bootlin.com>
+ <20261126193423.2344f609@kemnade.info>
+ <DN5E9UEG4WF7.3HAHIZ08FF1OA@bootlin.com>
 X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -57,40 +71,64 @@ X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 14:18:59 -0600
-Frank Li <Frank.li@oss.nxp.com> wrote:
+On Thu, 26 Nov 2026 20:37:40 +0100
+"Luca Ceresoli" <luca.ceresoli@bootlin.com> wrote:
 
-> On Mon, Nov 30, 2026 at 07:24:56PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 11 potential
-> > issues to consider:
-> > - [High] backlight: aw99703: wrong pointer in PTR_ERR() in
-> >   aw99703_probe()
-> > - [Medium] backlight: aw99703: extra zero typo in ovp_level_vals[] table
-> > - [Medium] backlight: aw99703: unchecked aw99703_get_dt_data() in
-> >   aw99703_probe()
-> > - [Medium] backlight: aw99703: error code overwritten in runtime PM
-> >   rollback paths
-> > - [Medium] backlight: aw99703: ignored error returns in init, resume,
-> >   and brightness
-> > - [Medium] backlight: aw99703: I2C access while suspended in
-> >   aw99703_set_brightness()
-> > - [Medium] backlight: aw99703: PM state desync and unlocked resume in
-> >   aw99703_set_brightness()
-> > - [Medium] backlight: aw99703: leaked PM and vin regulator enable on
-> >   active driver unbind
-> > - [Medium] backlight: aw99703: SET_RUNTIME_PM_OPS() without pm_ptr()
-> >   breaks !CONFIG_PM
-> > - [Low] backlight: aw99703: recursive standby write in
-> >   aw99703_set_brightness() on resume
-> > - [Low] backlight: aw99703: positional i2c_device_id initializer and
-> >   dead struct fields
-> > --  
+> On Thu Nov 26, 2026 at 7:34 PM CET, Andreas Kemnade wrote:
+> > On Thu, 26 Nov 2026 17:31:09 +0100
+> > "Luca Ceresoli" <luca.ceresoli@bootlin.com> wrote:
+> >  
+> >> Hello Andreas,
+> >>
+> >> On Wed Nov 25, 2026 at 12:37 PM CET, Andreas Kemnade wrote:  
+> >> > The bridge driver desserts reset after disable and asserts that
+> >> > upon enbale. That requires users to workaround that by declaring
+> >> > the reset gpio wrongfully active high.
+> >> >
+> >> > Fix polarity in the one device tree actually declaring
+> >> > a reset line. That patch has to go in after the bridge fix.
+> >> >
+> >> > The issue came to sight during experiments with reset lines on the
+> >> > Epson Moverio BT-200. There are two of these chips with a shared reset
+> >> > line, so also prepare for future conversion to use a reset controller.
+> >> >
+> >> > To avoid having GPIO maintainers spammed with a bunch of patches for
+> >> > BT200 support, do that fix separately and now, so it can go in more
+> >> > fast-track way.
+> >> >
+> >> > The devicetree change is only compile tested and is more
+> >> > a cleanup, not an urgent fix.  
+> >>
+> >> Can you test it and report back? I guess it just means applyint patch 2
+> >> without patch 1 and checking whether it works.
+> >>  
+> > No, I cannot test that. What I can confirm is that BT200 reset with a single
+> > chip works with GPIO_ACTIVE_HIGH without Patch 1, with Patch 1 it works with
+> > both GPIO_ACTIVE_LOW (which is the correct descrption of the hardware) and HIGH.  
 > 
-> Please these issues
+> Ah, after re-reading the details I think I got what you mean: your hardware
+> should work with patch 2 + the part of patch 1 changing tc358762.c (even
+> without the gpiolib-of.c changes), right?
 > 
-I think I will just drop that RPM stuff, have just system suspend and
-disable that fade out stuff for now. It can come later maybe with a sysfs
-proper interface.
+yes, for the hardware touched by patch 2 (I was grepping for possible
+debris I might create)
+So for that hardware (probably same situation for all the RPi Touchscreen hat
+overlays with the tc358762) out thare:
+
+Patch 1       Patch 2
+not applied   not applied    works
+not applied   applied	     breaks
+drm part      applied        works
+drm part      not applied    breaks
+fully applied applied        works
+fully applied not applied    works
+
+My hardware devicetree is here:
+https://lore.kernel.org/lkml/20260922-b2-panel-via-bridge-v1-9-45ff36b364cf@kemnade.info/
+
+I will take the brush again after 
+https://lore.kernel.org/lkml/20261124-tc358762-fixes-v6-0-bd38fed6460f@ideasonboard.com/
+is in and rebase.
 
 Regards,
 Andreas
