@@ -2,63 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576AC606C43E
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC64606A329
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=K/jMW97a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1Ykk96W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA26910EF37;
-	Mon, 30 Nov 2026 11:53:25 +0000 (UTC)
-Received: from mail-m16023652178.xmail.ntesmail.com
- (mail-m16023652178.xmail.ntesmail.com [160.236.52.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FBDC10EF21
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:53:06 +0000 (UTC)
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 568433e63;
- Mon, 30 Nov 2026 19:53:03 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Jingoo Han <jingoohan1@gmail.com>,
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Heiko Stuebner <heiko@sntech.de>,
- Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 16/20] drm/bridge: analogix_dp: Move IRQ enable/disable to
- bind/unbind
-Date: Mon, 30 Nov 2026 19:51:48 +0800
-Message-Id: <20261130115152.1797928-17-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4d266803a8kunm7cbe3259a5189e
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0xOVh1IS0lJQx0aHhgdHVYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=K/jMW97aMmhME6AHVT96SfpqyltgzjcfKLhl/0QOAaFiQiaPYTfyS5VgPsvc8X0ElfupVwko43+0EivvmLAvmbvbMIuNyr7+JHjR8jsWVA+0Iy/xyF5t0VXkQh/v1kfwu/d5/u4CvpNY1q3Mti8KH3Dvqd6kp8TBowSG//e6AOE=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=r1sgNTtOTxGFkviz2IS0gxx57sXQFZje7LJwFaRMU1A=;
- h=date:mime-version:subject:message-id:from;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBADC10EF2B;
+	Mon, 30 Nov 2026 11:55:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 804F710EF2B
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:53:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 04FCA61EFD;
+ Mon, 30 Nov 2026 11:53:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6C61F00897;
+ Mon, 30 Nov 2026 11:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796039629;
+ bh=YrLW5cDvWYWe9GvzpmnWfvo1nA9QYMnyB4zqX5S+B6s=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=B1Ykk96WLFjECf7At67eBIqcrlTyog8lA3TgdEWyJdQGu0qengt70RcOjbcTKqXRM
+ mrcQA1BzfeykL1oh2j+Fb7ySxBES/0yIk6OUQyyrpJtlegI0+IXvzU841DNdzWhTsq
+ k4HOw6W+b6mfdx4PZFGrwIID8f9j3JBqM8MoefHyg3b0OM4+EAKc1Q1rHP9E3AYbRx
+ miF8SRYR7WQQ8lOHYojzrE+i6/lYUHslAQRrQWAxfZYoAR0D4Tvq6RH6BKAPg4crJB
+ +3PhP44+EvFHd/FvFdA15hDxBlwA+VY4gnmeKJWEMgDuZ5iZBuIeh7uaZgVIT/+wWK
+ meVWxGmTsM5lg==
+Message-ID: <sashiko-outbox-240985@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/13] drm/tegra: Convert to use atomic versions of
+ drm_encoder_helper_funcs
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130114155.72920-10-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-10-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:53:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,151 +50,144 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Move enable_irq()/disable_irq() from bridge enable/disable handlers
-into analogix_dp_bind()/analogix_dp_unbind(). This keeps the IRQ
-active throughout the device lifecycle rather than only during display
-activity, which is a prerequisite for supporting HPD detection while
-the display pipeline is inactive.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/tegra: NULL dereference from new state lookup in
+  atomic_disable()
+- [Low] drm/tegra: redundant tegra_dsi_get_state() in
+  tegra_dsi_encoder_enable()
+--
 
-Make the interrupt fully threaded and hold a runtime PM reference in
-the threaded handler, so that no register is accessed while the
-controller is runtime suspended.
+commit 74ebbfecbca273aa0938d93154bb9f25f3ba63aa
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-Tested-by: Heiko Stuebner <heiko@sntech.de>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
 
----
+This commit converts the Tegra DSI, HDMI, RGB, and SOR encoder helpers from
+the legacy enable() and disable() callbacks to atomic_enable() and
+atomic_disable().
 
-Changes in v3:
-- Move this patch after mute/unmute related modification and detail the
-  commit msg.
+> diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
+> index 6d6adc485e51e..dd3fc09f57487 100644
+> --- a/drivers/gpu/drm/tegra/dsi.c
+> +++ b/drivers/gpu/drm/tegra/dsi.c
 
-Changes in v4:
-- Add Tested-by tag.
+[ ... ]
 
-Changes in v5:
-- Use a pure threaded IRQ handler and hold a runtime PM reference in
-  it, so that no MMIO happens on the unclocked controller after
-  runtime suspend. (Sashiko)
-- Add prep patches to call analogix_dp_unbind() when
-  drm_bridge_connector_init() fails, so that the IRQ enabled across
-  the bind lifetime gets properly disabled on bind failures. (Sashiko)
+> @@ -855,14 +863,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi *d=
+si)
+>  		dev_err(dsi->dev, "failed to suspend: %d\n", err);
+>  }
+> =20
+> -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
+> +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
+> +				      struct drm_atomic_commit *comm_state)
+>  {
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+>  	struct tegra_dsi *dsi =3D to_dsi(output);
+> +	struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +	struct tegra_dc *dc;
+>  	u32 value;
+>  	int err;
+> =20
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
+der);
+> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
+);
+> +	dc =3D to_tegra_dc(conn_state->crtc);
 
-Changes in v6:
-- Skip the runtime PM reference in the IRQ thread for the GPIO HPD
-  mode, since it only reads the GPIO level. (Sashiko)
-- Add Tested-by tag.
+[Severity: High]
+Does looking up the new connector state in atomic_disable() cause a NULL
+pointer dereference when disabling an output?
 
-Changes in v7:
-- Do not add the redundant pm_runtime_mark_last_busy() call, as
-  pm_runtime_put_autosuspend() updates the last busy stamp since
-  commit b3db492e8335.
+When an output is disabled, update_connector_routing() clears
+new_conn_state->best_encoder to NULL before the commit phase runs
+atomic_disable().  drm_atomic_get_new_connector_for_encoder() then returns
+NULL, and drm_atomic_get_new_connector_state() dereferences connector->inde=
+x.
+Even if the connector were being moved to another CRTC, the new state would
+point to the new CRTC rather than the old CRTC that was driving this encode=
+r.
 
-Changes in v8:
-- Simplify the error check of pm_runtime_resume_and_get().
-- Remove redundant comments in analogix_dp_irq_thread().
----
- .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+The same regression is present in tegra_hdmi_encoder_disable(),
+tegra_sor_hdmi_disable(), and tegra_sor_dp_disable().  These disable
+callbacks should query the old state via
+drm_atomic_get_old_connector_for_encoder() and
+drm_atomic_get_old_connector_state() (or drm_atomic_get_old_crtc_for_encode=
+r()).
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index af855f33cf6f..f85b57bb33cd 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -700,25 +700,17 @@ static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
- 	return ret < 0 ? ret : 0;
- }
- 
--static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
--{
--	struct analogix_dp_device *dp = arg;
--	irqreturn_t ret = IRQ_NONE;
--	u32 irq_type;
--
--	irq_type = analogix_dp_get_irq_type(dp);
--	if (irq_type)
--		ret = IRQ_WAKE_THREAD;
--
--	return ret;
--}
--
- static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- {
- 	struct analogix_dp_device *dp = arg;
- 	u32 irq_type;
- 	bool hpd_detected;
- 
-+	if (!dp->hpd_gpiod) {
-+		if (pm_runtime_resume_and_get(dp->dev))
-+			return IRQ_HANDLED;
-+	}
-+
- 	irq_type = analogix_dp_get_irq_type(dp);
- 	if (!dp->hpd_gpiod && irq_type)
- 		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
-@@ -734,6 +726,9 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- 			drm_helper_hpd_irq_event(dp->drm_dev);
- 	}
- 
-+	if (!dp->hpd_gpiod)
-+		pm_runtime_put_autosuspend(dp->dev);
-+
- 	return IRQ_HANDLED;
- }
- 
-@@ -1053,7 +1048,6 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
- 		goto out_dp_init;
- 	}
- 
--	enable_irq(dp->irq);
- 	return 0;
- 
- out_dp_init:
-@@ -1195,8 +1189,6 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
- 	if (dp->dpms_mode != DRM_MODE_DPMS_ON)
- 		return;
- 
--	disable_irq(dp->irq);
--
- 	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
- 
- 	pm_runtime_put_sync(dp->dev);
-@@ -1522,7 +1514,7 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
- 	}
- 
- 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
--					analogix_dp_hardirq,
-+					NULL,
- 					analogix_dp_irq_thread,
- 					irq_flags, "analogix-dp", dp);
- 	if (ret)
-@@ -1608,6 +1600,8 @@ int analogix_dp_bind(struct analogix_dp_device *dp, struct drm_device *drm_dev)
- 		goto err_unregister_aux;
- 	}
- 
-+	enable_irq(dp->irq);
-+
- 	return 0;
- 
- err_unregister_aux:
-@@ -1619,6 +1613,7 @@ EXPORT_SYMBOL_GPL(analogix_dp_bind);
- 
- void analogix_dp_unbind(struct analogix_dp_device *dp)
- {
-+	disable_irq(dp->irq);
- 	drm_dp_aux_unregister(&dp->aux);
- }
- EXPORT_SYMBOL_GPL(analogix_dp_unbind);
--- 
-2.34.1
+> @@ -919,16 +934,26 @@ static int tegra_dsi_prepare(struct tegra_dsi *dsi)
+>  	return 0;
+>  }
+> =20
+> -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
+> +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
+> +				     struct drm_atomic_commit *comm_state)
+>  {
+> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mode;
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+>  	struct tegra_dsi *dsi =3D to_dsi(output);
+> +	struct drm_connector_state *conn_state;
+> +	struct drm_crtc_state *crtc_state;
+> +	struct drm_connector *connector;
+>  	struct tegra_dsi_state *state;
+> +	struct drm_display_mode *mode;
+> +	struct tegra_dc *dc;
+>  	u32 value;
+>  	int err;
+> =20
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
+der);
+> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
+);
+> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->cr=
+tc);
+> +	dc =3D to_tegra_dc(conn_state->crtc);
+> +	mode =3D &crtc_state->adjusted_mode;
+> +
+>  	err =3D tegra_dsi_prepare(dsi);
+>  	if (err < 0) {
+>  		dev_err(dsi->dev, "failed to prepare: %d\n", err);
+> @@ -944,7 +969,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
+er *encoder)
+>  	if (value & DSI_POWER_CONTROL_ENABLE)
+>  		tegra_dsi_disable(dsi);
+> =20
+> -	state =3D tegra_dsi_get_state(dsi);
+> +	state =3D tegra_dsi_get_state(dsi, comm_state);
+> =20
+>  	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
+> =20
+> @@ -957,7 +982,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
+er *encoder)
+>  	if (output->panel)
+>  		drm_panel_prepare(output->panel);
+> =20
+> -	tegra_dsi_configure(dsi, dc->pipe, mode);
+> +	tegra_dsi_configure(dsi, dc->pipe, mode, comm_state);
 
+[Severity: Low]
+As reported by Mikko Perttunen on v8 [1], since tegra_dsi_encoder_enable()
+already retrieves conn_state via drm_atomic_get_new_connector_state(), can =
+it
+use to_dsi_state(conn_state) directly and pass struct tegra_dsi_state * into
+tegra_dsi_configure() so tegra_dsi_get_state() can be dropped?
+
+[1] https://lore.kernel.org/r/mxfdX1kqQz209wWYqFOofg@nvidia.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
+0-1-clamor95@gmail.com?part=3D9
