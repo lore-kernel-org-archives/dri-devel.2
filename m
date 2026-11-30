@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC64606A329
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658FA606A31C
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1Ykk96W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7W5Rk+n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CBADC10EF2B;
-	Mon, 30 Nov 2026 11:55:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 804F710EF2B
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:53:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 60A9110EF39;
+	Mon, 30 Nov 2026 11:55:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97D4C10EF2B
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:55:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 04FCA61EFD;
- Mon, 30 Nov 2026 11:53:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6C61F00897;
- Mon, 30 Nov 2026 11:53:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5ED7E402A4;
+ Mon, 30 Nov 2026 11:55:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1DD1F00924;
+ Mon, 30 Nov 2026 11:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796039629;
- bh=YrLW5cDvWYWe9GvzpmnWfvo1nA9QYMnyB4zqX5S+B6s=;
+ s=k20260515; t=1796039702;
+ bh=RpneZLPn71uAgSvPNio/5oX7DXfkhgfMwTmskQG7iFE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=B1Ykk96WLFjECf7At67eBIqcrlTyog8lA3TgdEWyJdQGu0qengt70RcOjbcTKqXRM
- mrcQA1BzfeykL1oh2j+Fb7ySxBES/0yIk6OUQyyrpJtlegI0+IXvzU841DNdzWhTsq
- k4HOw6W+b6mfdx4PZFGrwIID8f9j3JBqM8MoefHyg3b0OM4+EAKc1Q1rHP9E3AYbRx
- miF8SRYR7WQQ8lOHYojzrE+i6/lYUHslAQRrQWAxfZYoAR0D4Tvq6RH6BKAPg4crJB
- +3PhP44+EvFHd/FvFdA15hDxBlwA+VY4gnmeKJWEMgDuZ5iZBuIeh7uaZgVIT/+wWK
- meVWxGmTsM5lg==
-Message-ID: <sashiko-outbox-240985@kernel.org>
+ b=Q7W5Rk+nJEzdCVzeMwvq2AESKeziQLjks0vrDbrMbQEMK62llnfucLHishoap+afq
+ k2YK85lua83qvNVvf5Jq+CYZ7vrb5pF95q/HQvapSMjP+g+TmAsPnD1COT5z9pQZEX
+ CIqOl8+weqNjxe/L+K/k1cpWvKKMKA1Yrr2X1fCitVL1j8Tp2ECbvtBMGkR9Yi4lcV
+ IWtmoLML5aBQ3FerhZuWSDdWVRdja/B2m8wA1GX+dK9fmdATymQ0zL+TYL3rAgDtXN
+ ylqcwMyx4YeiCUdAvMfn+jHpfLrCsEMzGf8UHAu4iMsEC4N/ULF8PT4ljSCLyyurlA
+ jwGKvjKTcJneg==
+Message-ID: <sashiko-outbox-240986@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 09/13] drm/tegra: Convert to use atomic versions of
- drm_encoder_helper_funcs
+Subject: Re: [PATCH v9 01/13] drm: Add MIPI DBI bus support for MIPI DBI
+ Type A and B
 To: "Svyatoslav Ryhel" <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130114155.72920-10-clamor95@gmail.com>
+In-Reply-To: <20261130114155.72920-2-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-10-clamor95@gmail.com>
+ <20261130114155.72920-2-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 11:53:48 +0000
+Date: Mon, 30 Nov 2026 11:55:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,134 +60,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/tegra: NULL dereference from new state lookup in
-  atomic_disable()
-- [Low] drm/tegra: redundant tegra_dsi_get_state() in
-  tegra_dsi_encoder_enable()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm: NULL pointer dereference in mipi_dbi_bus_shutdown() on
+  unbound device
 --
 
-commit 74ebbfecbca273aa0938d93154bb9f25f3ba63aa
+commit a575546c0815e7093e5a3e166f417f51579ae7fa
 Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+drm: Add MIPI DBI bus support for MIPI DBI Type A and B
 
-This commit converts the Tegra DSI, HDMI, RGB, and SOR encoder helpers from
-the legacy enable() and disable() callbacks to atomic_enable() and
-atomic_disable().
+This commit adds a Linux driver model bus and helpers for MIPI DBI Type A
+and Type B hosts and peripherals.
 
-> diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-> index 6d6adc485e51e..dd3fc09f57487 100644
-> --- a/drivers/gpu/drm/tegra/dsi.c
-> +++ b/drivers/gpu/drm/tegra/dsi.c
+> diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mip=
+i_dbi_bus.c
+> new file mode 100644
+> index 0000000000000..0c9b93d72021b
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
+> @@ -0,0 +1,265 @@
 
 [ ... ]
 
-> @@ -855,14 +863,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi *d=
-si)
->  		dev_err(dsi->dev, "failed to suspend: %d\n", err);
->  }
-> =20
-> -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
-> +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
-> +				      struct drm_atomic_commit *comm_state)
->  {
->  	struct tegra_output *output =3D encoder_to_output(encoder);
-> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->  	struct tegra_dsi *dsi =3D to_dsi(output);
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *connector;
-> +	struct tegra_dc *dc;
->  	u32 value;
->  	int err;
-> =20
-> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
-der);
-> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
-);
-> +	dc =3D to_tegra_dc(conn_state->crtc);
+> +static void mipi_dbi_bus_shutdown(struct device *dev)
+> +{
+> +	struct mipi_dbi_driver *drv =3D to_mipi_dbi_driver(dev->driver);
+> +	struct mipi_dbi_device *dbidev =3D to_mipi_dbi_device(dev);
+> +
+> +	if (drv->shutdown)
+> +		drv->shutdown(dbidev);
+> +}
+> +
+> +static const struct bus_type mipi_dbi_bus_type =3D {
+> +	.name =3D "mipi-dbi",
+> +	.match =3D of_driver_match_device,
+> +	.uevent =3D of_device_uevent_modalias,
+> +	.probe =3D mipi_dbi_bus_probe,
+> +	.remove =3D mipi_dbi_bus_remove,
+> +	.shutdown =3D mipi_dbi_bus_shutdown,
+> +};
 
 [Severity: High]
-Does looking up the new connector state in atomic_disable() cause a NULL
-pointer dereference when disabling an output?
+Can mipi_dbi_bus_shutdown() cause a NULL pointer dereference when a
+registered mipi_dbi_device has no bound driver?
 
-When an output is disabled, update_connector_routing() clears
-new_conn_state->best_encoder to NULL before the commit phase runs
-atomic_disable().  drm_atomic_get_new_connector_for_encoder() then returns
-NULL, and drm_atomic_get_new_connector_state() dereferences connector->inde=
-x.
-Even if the connector were being moved to another CRTC, the new state would
-point to the new CRTC rather than the old CRTC that was driving this encode=
-r.
+device_shutdown() invokes dev->bus->shutdown(dev) unconditionally without
+checking whether dev->driver is set:
 
-The same regression is present in tegra_hdmi_encoder_disable(),
-tegra_sor_hdmi_disable(), and tegra_sor_dp_disable().  These disable
-callbacks should query the old state via
-drm_atomic_get_old_connector_for_encoder() and
-drm_atomic_get_old_connector_state() (or drm_atomic_get_old_crtc_for_encode=
-r()).
+drivers/base/core.c:device_shutdown() {
+    ...
+		if (dev->bus && dev->bus->shutdown) {
+			if (initcall_debug)
+				dev_info(dev, "shutdown\n");
+			dev->bus->shutdown(dev);
+		} else if (dev->driver && dev->driver->shutdown) {
+    ...
+}
 
-> @@ -919,16 +934,26 @@ static int tegra_dsi_prepare(struct tegra_dsi *dsi)
->  	return 0;
->  }
-> =20
-> -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
-> +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
-> +				     struct drm_atomic_commit *comm_state)
->  {
-> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mode;
->  	struct tegra_output *output =3D encoder_to_output(encoder);
-> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
->  	struct tegra_dsi *dsi =3D to_dsi(output);
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_crtc_state *crtc_state;
-> +	struct drm_connector *connector;
->  	struct tegra_dsi_state *state;
-> +	struct drm_display_mode *mode;
-> +	struct tegra_dc *dc;
->  	u32 value;
->  	int err;
-> =20
-> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
-der);
-> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
-);
-> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->cr=
-tc);
-> +	dc =3D to_tegra_dc(conn_state->crtc);
-> +	mode =3D &crtc_state->adjusted_mode;
-> +
->  	err =3D tegra_dsi_prepare(dsi);
->  	if (err < 0) {
->  		dev_err(dsi->dev, "failed to prepare: %d\n", err);
-> @@ -944,7 +969,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
-er *encoder)
->  	if (value & DSI_POWER_CONTROL_ENABLE)
->  		tegra_dsi_disable(dsi);
-> =20
-> -	state =3D tegra_dsi_get_state(dsi);
-> +	state =3D tegra_dsi_get_state(dsi, comm_state);
-> =20
->  	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
-> =20
-> @@ -957,7 +982,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
-er *encoder)
->  	if (output->panel)
->  		drm_panel_prepare(output->panel);
-> =20
-> -	tegra_dsi_configure(dsi, dc->pipe, mode);
-> +	tegra_dsi_configure(dsi, dc->pipe, mode, comm_state);
-
-[Severity: Low]
-As reported by Mikko Perttunen on v8 [1], since tegra_dsi_encoder_enable()
-already retrieves conn_state via drm_atomic_get_new_connector_state(), can =
-it
-use to_dsi_state(conn_state) directly and pass struct tegra_dsi_state * into
-tegra_dsi_configure() so tegra_dsi_get_state() can be dropped?
-
-[1] https://lore.kernel.org/r/mxfdX1kqQz209wWYqFOofg@nvidia.com
+Because driver is the first member of struct mipi_dbi_driver,
+to_mipi_dbi_driver(NULL) evaluates to NULL and checking drv->shutdown
+dereferences NULL during system shutdown if a peripheral driver was not
+loaded, deferred probing, or was unbound.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
-0-1-clamor95@gmail.com?part=3D9
+0-1-clamor95@gmail.com?part=3D1
