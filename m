@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A274606A31A
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAF0606A31A
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1uNb/Ou
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyfnFWES
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45E9610EE63;
-	Mon, 30 Nov 2026 22:14:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D75A910F4C8;
+	Mon, 30 Nov 2026 22:16:42 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 865C010EE63
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 22:14:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 103C410F4C8
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 22:16:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9176760252;
- Mon, 30 Nov 2026 22:14:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2073D1F00897;
- Mon, 30 Nov 2026 22:14:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 44AB060252;
+ Mon, 30 Nov 2026 22:16:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54791F00896;
+ Mon, 30 Nov 2026 22:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796076862;
- bh=VrMuDs+iLdvPKFqWDNhnj+L8vlFRFZEpM9S5SPAuukY=;
+ s=k20260515; t=1796076996;
+ bh=V+q5ScIRju6tQc+fyEJUhq03Ibr/eglUJbVqBVPO60k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=R1uNb/OuvoEHDBVvADI/BAd0OBI1D2h/g6q0zwiSmQ20fi7AGmYQzekbX/J+ZaHa0
- 8ngxNJgJPnDxnlPRDn1rIoO2lfHcJPEFf7VkVML8X2vJYar1ShZux2TsGp4J9NP+31
- hZzoRXg3e4r0aN9R1nnxycJA+1oqqjiUSiL47W5ghk4jtQ8D89X/hmBFtslZKfUOEP
- Z7eQ9c+3W6l9AhTETPimuS/Iurtcjuv0P5EJBcVCQoAlipDykBWvp5vNoNzPBndOx2
- 7KhgFvSOusWQCewyKMHAo6CuXGQoa/GN6r1gaeY7L7i1a54IMMNs4WxD2O5GX1wPOd
- v7GQV6BfVS81g==
-Message-ID: <sashiko-outbox-242088@kernel.org>
+ b=eyfnFWES0jQF6j8Odv+yDDKHFbCYwRiY02U+AJLKiHFmg+wYXtObpKs45DIAsmrYR
+ HRySW7ZF7Fm7MLsQods0rSRLC+XWUAYAlk/pZas2QG1vAWSMp08cFwbalIDdjhBPgY
+ ysF4IfuFRQZviMIqasufz7y2mih5luZQn/9fC9edUZUTMoNaMTHXJyyf0B3Bm/kC7J
+ fE7VB86dAZLsFt2GKmQ1vhFjYyZjFF+N6j9lPEkNuM1afJI0GTX1fsBijcKkSYrMdg
+ y55O5eVz6p4Tq4cZf1KIEpZgainu4Tws+CnYi8VtCFVFvvjRCXATgZnbMMbUFdQK66
+ STRc7Nn9G7tVQ==
+Message-ID: <sashiko-outbox-242095@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/8] drm/meson: serialize OSD state updates with the IRQ
+Subject: Re: [PATCH 8/8] drm/meson: add a linear RGB overlay on G12A OSD2
 To: "Guillaume La Roque" <glaroque@baylibre.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  neil.armstrong@linaro.org
-In-Reply-To: <20261130-meson-g12a-osd2-v1-7-aa982300c20e@baylibre.com>
+In-Reply-To: <20261130-meson-g12a-osd2-v1-8-aa982300c20e@baylibre.com>
 References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
- <20261130-meson-g12a-osd2-v1-7-aa982300c20e@baylibre.com>
+ <20261130-meson-g12a-osd2-v1-8-aa982300c20e@baylibre.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 22:14:21 +0000
+Date: Mon, 30 Nov 2026 22:16:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,88 +59,179 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/meson: missing event_lock around osd[0] disable in
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/meson: stale osd[0].commit flag when OSD1 is disabled in
+  meson_crtc_irq()
+- [Medium] drm/meson: unlocked viu.osd state clear in
   meson_crtc_atomic_disable()
+- [Medium] drm/meson: OSD2 RGB-to-YUV matrix left enabled on MIPI-DSI
+  outputs
 --
 
-commit e0db1ea984d5b9d13ce988817e791f6169eef00f
+commit 62aaa32388dc51ac638495c67084358f3b970884
 Author: Guillaume La Roque <glaroque@baylibre.com>
 
-drm/meson: serialize OSD state updates with the IRQ
+drm/meson: add a linear RGB overlay on G12A OSD2
 
-This commit uses event_lock to serialize OSD state updates and commit
-flags across atomic flush, plane/CRTC disable, and the CRTC IRQ handler.
+This commit exposes the OSD2 plane as a linear RGB overlay above the
+primary plane on G12A, G12B, and SM1 SoCs.
 
 > diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/m=
 eson_crtc.c
-> index 55edb8e2e1af4..b2181151acd67 100644
+> index b2181151acd67..8ae03ce0308fe 100644
 > --- a/drivers/gpu/drm/meson/meson_crtc.c
 > +++ b/drivers/gpu/drm/meson/meson_crtc.c
-> @@ -170,13 +170,16 @@ static void meson_g12a_crtc_atomic_disable(struct d=
-rm_crtc *crtc,
->  {
->  	struct meson_crtc *meson_crtc =3D to_meson_crtc(crtc);
->  	struct meson_drm *priv =3D meson_crtc->priv;
-> +	unsigned long flags;
-> =20
->  	DRM_DEBUG_DRIVER("\n");
-> =20
->  	drm_crtc_vblank_off(crtc);
-> =20
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
+
+[ ... ]
+
+> @@ -179,6 +223,9 @@ static void meson_g12a_crtc_atomic_disable(struct drm=
+_crtc *crtc,
+>  	spin_lock_irqsave(&priv->drm->event_lock, flags);
 >  	priv->viu.osd[0].enabled =3D false;
 >  	priv->viu.osd[0].commit =3D false;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+> +	priv->viu.osd[1].enabled =3D false;
+> +	priv->viu.osd[1].commit =3D false;
+> +	meson_crtc_flush_osd(priv, 1);
+>  	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
 > =20
 >  	priv->viu.vd1_enabled =3D false;
->  	priv->viu.vd1_commit =3D false;
+> @@ -205,6 +252,8 @@ static void meson_crtc_atomic_disable(struct drm_crtc=
+ *crtc,
+> =20
+>  	priv->viu.osd[0].enabled =3D false;
+>  	priv->viu.osd[0].commit =3D false;
+> +	priv->viu.osd[1].enabled =3D false;
+> +	priv->viu.osd[1].commit =3D false;
 
 [Severity: Medium]
-Should meson_crtc_atomic_disable() also take priv->drm->event_lock when
-clearing priv->viu.osd[0].enabled and priv->viu.osd[0].commit?
+Should meson_crtc_atomic_disable() acquire priv->drm->event_lock around the
+priv->viu.osd state clear and VPP_MISC update, like
+meson_g12a_crtc_atomic_disable() does?
 
-drivers/gpu/drm/meson/meson_crtc.c:meson_crtc_atomic_disable() {
-    ...
-	drm_crtc_vblank_off(crtc);
+drm_crtc_vblank_off() does not wait for an in-flight meson_irq() on another
+CPU, and meson_crtc_disable_vblank() leaves the hardware vsync interrupt
+enabled when meson_crtc->vsync_forced is set (such as on GXM with AFBC).
+Without event_lock, meson_crtc_irq() can race with
+meson_crtc_atomic_disable():
 
-	priv->viu.osd[0].enabled =3D false;
-	priv->viu.osd[0].commit =3D false;
-    ...
-	/* Disable VPP Postblend */
-	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
-			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
-			    priv->io_base + _REG(VPP_MISC));
-    ...
+CPU0                                CPU1
+meson_crtc_atomic_disable()         meson_crtc_irq()
+  drm_crtc_vblank_off(crtc)           spin_lock_irqsave(&event_lock)
+  priv->viu.osd[0].enabled =3D false    if (osd[0].enabled && osd[0].commit)
+  ...                                   meson_crtc_enable_osd1()
+  writel_bits_relaxed(..., VPP_MISC)      writel_bits_relaxed(..., VPP_MISC)
+                                        priv->afbcd.ops->enable(priv)
+                                      spin_unlock_irqrestore(&event_lock)
+
+This can corrupt VPP_MISC or leave OSD1 postblend and AFBC enabled after
+the CRTC is disabled.
+
+> @@ -248,6 +297,7 @@ static void meson_crtc_atomic_flush(struct drm_crtc *=
+crtc,
+> =20
+>  	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>  	priv->viu.osd[0].commit =3D true;
+> +	priv->viu.osd[1].commit =3D true;
+>  	priv->viu.vd1_commit =3D true;
+>  	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>  }
+> @@ -303,7 +353,8 @@ static void meson_g12a_crtc_enable_osd1(struct meson_=
+drm *priv)
+>  	writel_relaxed(priv->viu.osd[0].blend_size,
+>  		       priv->io_base +
+>  		       _REG(VIU_OSD_BLEND_BLEND0_SIZE));
+> -	writel_relaxed(priv->viu.osd[0].blend_size,
+> +	writel_relaxed(priv->viu.osd[1].enabled ? priv->viu.osd[1].blend_size :
+> +		       priv->viu.osd[0].blend_size,
+>  		       priv->io_base +
+>  		       _REG(VIU_OSD_BLEND_BLEND1_SIZE));
+>  	writel_bits_relaxed(3 << 8, 3 << 8,
+> @@ -343,6 +394,12 @@ void meson_crtc_irq(struct meson_drm *priv)
+> =20
+>  	spin_lock_irqsave(&priv->drm->event_lock, flags);
+> =20
+> +	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
+> +	    priv->viu.osd[1].commit) {
+> +		meson_crtc_flush_osd(priv, 1);
+> +		priv->viu.osd[1].commit =3D false;
+> +	}
+> +
+>  	/* Update the OSD registers */
+>  	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
+
+[Severity: Medium]
+Can priv->viu.osd[0].commit stay stuck at true when OSD1 is disabled while
+the CRTC remains active?
+
+meson_crtc_atomic_flush() sets both osd[0].commit and osd[1].commit to true
+on every CRTC flush, including commits where OSD1 is disabled and only OSD2
+or VD1 is active.  Unlike osd[1].commit, meson_crtc_irq() only clears
+osd[0].commit when osd[0].enabled is true.
+
+If a later atomic commit re-enables OSD1 and also updates or disables OSD2,
+meson_plane_atomic_update() sets osd[0].enabled =3D true and drops event_lo=
+ck
+before OSD2's plane callback and meson_crtc_atomic_flush() run:
+
+CPU0                                      <hardirq>
+drm_atomic_helper_commit_planes()
+  meson_plane_atomic_update(OSD1)
+    spin_lock_irqsave(&event_lock)
+    osd[0].enabled =3D true
+    spin_unlock_irqrestore(&event_lock)
+                                          meson_crtc_irq()
+                                            /* osd[0].commit was already tr=
+ue */
+                                            meson_crtc_flush_osd(priv, 0)
+                                            meson_g12a_crtc_enable_osd1()
+                                              /* uses stale osd[1] state */
+  meson_plane_atomic_update(OSD2)
+  meson_crtc_atomic_flush()
+
+This flushes OSD1 before meson_crtc_atomic_flush() and programs
+VIU_OSD_BLEND_BLEND1_SIZE with stale osd[1].enabled and osd[1].blend_size
+for one frame.
+
+> diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/me=
+son_viu.c
+> index eb6a6f44cb2de..c6c0f4cc28b4b 100644
+> --- a/drivers/gpu/drm/meson/meson_viu.c
+> +++ b/drivers/gpu/drm/meson/meson_viu.c
+> @@ -428,6 +428,7 @@ void meson_viu_init(struct meson_drm *priv)
+>  		meson_viu_load_matrix(priv);
+>  	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+>  		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
+> +		meson_viu_set_g12a_osd_matrix(priv, 1, RGB709_to_YUV709l_coeff);
+
+[Severity: Medium]
+Does VPP_WRAP_OSD2_MATRIX_EN_CTRL also need to be disabled when driving a
+MIPI-DSI output?
+
+meson_viu_set_g12a_osd_matrix(priv, 1, ...) enables BIT(0) of
+VPP_WRAP_OSD2_MATRIX_EN_CTRL to convert OSD2 from RGB to YUV.  However, the
+G12A MIPI-DSI encoder configures ENCL for RGB input and only toggles
+VPP_WRAP_OSD1_MATRIX_EN_CTRL:
+
+drivers/gpu/drm/meson/meson_encoder_dsi.c:meson_encoder_dsi_atomic_enable()=
+ {
+	...
+	writel_bits_relaxed(BIT(0), 0, priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_E=
+N_CTRL));
+
+	writel_relaxed(1, priv->io_base + _REG(ENCL_VIDEO_EN));
 }
 
-drm_crtc_vblank_off() does not disable hardware vsync when vsync_forced is
-set (e.g. on GXM with AFBCD active) and does not wait for an in-flight
-meson_crtc_irq() to complete.  Without event_lock,
-meson_crtc_atomic_disable() can run concurrently with meson_crtc_irq() on
-non-G12A SoCs:
+drivers/gpu/drm/meson/meson_encoder_dsi.c:meson_encoder_dsi_atomic_disable(=
+) {
+	...
+	writel_bits_relaxed(BIT(0), BIT(0), priv->io_base + _REG(VPP_WRAP_OSD1_MAT=
+RIX_EN_CTRL));
+}
 
-CPU0                              CPU1
-meson_crtc_irq()                  meson_crtc_atomic_disable()
-  spin_lock_irqsave(&event_lock)
-  if (osd[0].enabled &&
-      osd[0].commit)
-                                    osd[0].enabled =3D false;
-                                    osd[0].commit =3D false;
-                                    writel_bits_relaxed(..., 0,
-                                                        ... + _REG(VPP_MISC=
-))
-    meson_crtc_enable_osd1()
-      writel_bits_relaxed(
-        VPP_OSD1_POSTBLEND, ...,
-        ... + _REG(VPP_MISC))     <-- re-enables OSD1 / races on VPP_MISC
-    afbcd.ops->enable()
-  spin_unlock_irqrestore(&event_lock)
-
-This can corrupt the read-modify-write on VPP_MISC or leave OSD1 and AFBCD
-enabled after CRTC disable.
+On a MIPI-DSI panel, OSD2 will convert its RGB pixels to YUV before
+blending into the RGB pipeline, causing wrong colors on the overlay plane.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-meson-g12a=
--osd2-v1-0-aa982300c20e@baylibre.com?part=3D7
+-osd2-v1-0-aa982300c20e@baylibre.com?part=3D8
