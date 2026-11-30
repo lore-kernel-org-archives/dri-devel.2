@@ -2,108 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CB4606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A52E606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=inZ4e7zO
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ph65d8U7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A02C10EF38;
-	Mon, 30 Nov 2026 12:34:04 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2EBD910EF2F
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:33:58 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4a214c5c4c0so101122995e9.3
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 04:33:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796042036; cv=none;
- d=google.com; s=arc-20260327;
- b=gZ3ivai6YAHiv8m7D0EIa6HXMy9AWAUJcj4Jxe4DD+jkW+E1XwgU5aRV6alORODZuy
- 07AjN6UxLwy+Otff+vQKdFwJIWtwzSQ/IYnK59G93MYDhSmu/fWZk9Hwk1ecEFhQpPh9
- jidTYcOjCrYMMBuQ+Afn2nwaPCHTfHTKI0qM6KPeiYLJJTgCn+KsbHRKM1NdUebKVcPp
- sIfd92PV+7FY54uPnw2llt/mADRVXOJ7L5v/w/Otm1ypd2MZf5HqjfnLm9h0HYw2W9G+
- /naPTnHH5vz9oPJ5Yi/x9KpimUQhmJ+hmEpUyUTPLDWJHWcXZ3TsYMrjv1jyf+brRmA1
- 5pCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
- fh=RYdrflK0uuR4DFOvM59ZZr7wclVT2WjEtxiBu8lBT/I=;
- b=kNFMxu+tkRWqKBVsYnhI9ZRfwvz6GeoOWl3PI4CbxKI8VCFZdW5ZNsBh1Xa99UQHW2
- 1e6yVEJCS6jFSIAdFtZUVd/YuyqLlrQxrwZkygsp5JUFkUrQNl0j65+REG7N2puRHCbA
- DLRrVTpLoEJXwTJHjfGIB/UvsXB0CFgj1C3Qv+EsjlCX2ZWBEIAfb/hI1l/9TpJZgyTq
- 6yI8TKQV+FxVtkS8/pEExwnaa1A9Fk1TQEYkSDftTS44hq8phXpjOSOb57SS6DBZt7mE
- kwGyz8MXERgwJolEkDlDrZvZgRywkK4cerlvZ51KCcFVu2CExFPYFYiS4f929rE+jA9L
- MdcA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796042036; x=1796646836;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
- b=inZ4e7zOjez1fbjYA4t7OqujLD0yEZw4yty3hV/CE6wd3uHOJmMwfa7Ggz0zHxdA5t
- 17TCn/UA1WkODwBmL3uaGXZcuPXrRAeiyXn6jImq6hKUcX1CxFUSea7s90mU6KdFOiGl
- 1XM03KoAc96Hhp3FXPiI34P6c8yZHQhBoVriiLorpkM+TiXg5ecdc4FUJl+WcNN1qIjw
- 7SVXMPsILva8LaEKTXzDaCLeCQoQnhS4KVJlyM94E9e+blQN14xRzAfwOydE7THhOD3D
- G+MWyezZjkNFJmdMQwPpo/npMhMV1Hbn4eXdjcHW9GaaLMn3EAannqXwgobNZbus/5w5
- UDzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796042036; x=1796646836;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
- b=gbxxmLpBPUrim0ejdDNSsCSPcs1pssFy1Xh7LbIR0CJLLdN/KJzCi+lis3sVUmRZg/
- 138UB8CG2XhJ1s0VueSzQpCR93RdsQeOiIsgS8tDRdRl+hKrsqloj2fLPaG4t7VzJApC
- uC06z+6408nSo0LTAiWnniuerapp8qRAYlAvzgGDyA8OBfMMRLe6pn9NKyzz11JegtUR
- w1AMYYNzjJRy0OtftHR6Y4+ZTZnVkqJ4qV3T1LigCaQFIyvR5Kf0ETl5rlkg/OMaVLSs
- 5Eg+HON1FdC19JF/QwujQSdV9cqaxLsI5feIAEaQ7d4GH0OdWdENsqrLANmQvyj8D12g
- 2hzg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHEfrWkoSPPWryzOVadNSIw5FMLPLe56+WiCm25Ua6XIK3P5/FnDkczqLfXYA6kFDrFo1ooPOCMjfU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z89FZGd2V7XtArIdRCWhVSJGWY8/BYKYL7jKoryDqlILI8AkAOF
- c/kpg69o2rmLn64/OtvK5AIyB8wbpWdHW+aZIvO0YGTJauTDH8FcZVFz3LSV+yiPFfuy3fQ2z0y
- 043/PKPywHgDIcExZhBnOUtfj3ag5B09LY5YpEYEa
-X-Gm-Gg: AZFdTZdGk/5oTpAOEh0fANC657WyBqB5FtRppdH8IYqkFmmBlaw95ZeIkOnD8a3IWx1
- tQ8+gnKbc+UEUOL3Gbm9NA2mqiSbOcdDvcN7X1jfgEr83dzEq72dLCP5gFCv3x3snWa+K+a1YyH
- VGIHewW8gXLIrG7wswg8yb7irvCy5jS8LvDxsgXCmw9bNtn/R/v5W2lbPPI02fT/9NM9pjTJ+aF
- xQWdxFw2EcxuNIblXdHCK628CMbUBT+p5cJIp4uL0K2mQYGzC4RK2vqVZrwStDd2UzUH3Y0h3Ki
- db8YYrwdV7ju34G6VTXl2VjRNNGlhAUyXy4xmj6Aes/ZOXl300X8ZhGg2bNIuwqr/teYMNLmWSV
- Q0lfIO3uui3QTK3EUNjVO9C69c4kDwEZOLkz9khKeC+AyxztrIOtsIZBReV4VBkbgFv2R67wxoA
- ExI90CwacMU1hemdZc7G1k2tjh/yLHuTWvlDv63qMzJMQv
-X-Received: by 2002:a05:600c:a15:b0:4b6:267a:dd6e with SMTP id
- 5b1f17b1804b1-4bb88938a62mr676919975e9.28.1796042036067; Mon, 30 Nov 2026
- 04:33:56 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A8CFD10EF8A;
+	Mon, 30 Nov 2026 12:34:23 +0000 (UTC)
+Received: from OS0P286CU011.outbound.protection.outlook.com
+ (mail-japanwestazon11010027.outbound.protection.outlook.com [52.101.228.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F164210EF8A
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 12:34:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hwVH7AridAC0HrSYY3j/fIGO/bKNeej5+Wjsg93k6AwwPOOEtjVE6BsU4F4xmy7rf/zdeANv+GGRhsp/pPBMr4wyht9Y15FFjC3NNecs9Xs+87XvR/K1tmzswWJTwO+KwrmiE8F/LYdYewdMJ4gjJkjvIg5pceVjvqdg+F2fKGvmxpxriU5b/w/n4S0cDpkVijKsISdZP92jSXYYKuXoQIgCQh5VmmvANwFVsngE4NZu5LqVTw4ylsD/KPkiNZlUvDxSx1I9XgDp9lu1Aenx1h8RU3oB/xXkL316mggrjGtIeTVNktQorI9Don7fWnRTX8CcGAJcJ+GNROeFTaKgaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Mi8VKIe4WStZtSub1bnoSpzLjL7EMeYbLBlqAYpYtHg=;
+ b=FVPiIXby5LoaoDkjlE5JNmcLOm/+WBMu5DbclgBX95FKGiTkvM8DDT974j5ZW0dZtaA5kgtRh/xhrHQ484VnlfwIFrt47zzZta+vt3SBq/QEquCbKGYbDKg7jWPhcoNwILqxKC/9lfA+MarcufpBwLySwHdqsNI4gGYMS/MQC34IGz7r65r1/Xm2aavcCsjz7FrT88nlV4GklwEr00/Hcck39I6HN9VrleXHsUUKDR3cZgahGgGP/YWPKI1xYWX+gX0fDIkO/1S7XolwPzfKhYBAxd/dJwJztbizPPWwjnDxv3AjIZ1BWJ3drNrs23ZdavwLlhCxKhj7YRwTEVXacQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Mi8VKIe4WStZtSub1bnoSpzLjL7EMeYbLBlqAYpYtHg=;
+ b=ph65d8U7zsMJA+XPiePjm2z5a58ctYlL/Pw+wN4/On5wdU3aLw3L9pPMj6H8F+b86YJfua6etcgflkb1KROTsun2Tjl9M6yCEu+vphD5naVSJSIXIpQId1SVqSb7br1P2e6Gg0S88IlnwmjKWhB0phbqGuLG78zIZ4+nFRtsGe4=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TY6PR01MB17547.jpnprd01.prod.outlook.com (2603:1096:405:346::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 12:34:12 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 12:34:11 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: "phucduc.bui@gmail.com" <phucduc.bui@gmail.com>, "laurent.pinchart"
+ <laurent.pinchart@ideasonboard.com>, Geert Uytterhoeven
+ <geert+renesas@glider.be>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>
+CC: Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann
+ <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v4] drm: shmobile: Fix white screen after resume when LCDC
+ is stopped
+Thread-Topic: [PATCH v4] drm: shmobile: Fix white screen after resume when
+ LCDC is stopped
+Thread-Index: AQHdDfRzwMbKhIEuxkWYHCaY+WuqnLdHch6w
+Date: Mon, 30 Nov 2026 12:34:11 +0000
+Message-ID: <TYYPR01MB66037C880744AAB6F6EA875A864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20260707093004.987846-1-phucduc.bui@gmail.com>
+In-Reply-To: <20260707093004.987846-1-phucduc.bui@gmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY6PR01MB17547:EE_
+x-ms-office365-filtering-correlation-id: 63b131a3-a563-4669-0444-08df4ede3cca
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|366016|7416014|376014|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|38070700021;
+x-microsoft-antispam-message-info: S+jlqYfb/W3kmsvd+B/FkZi5kWEmBrpcDsjQs+OOFfq2nFYruMXuXe3BmmRNQKLG1aKzH1GA1hcee4AGNgz9KR1JwazT0sGUrLPaiI11Wh/gFsQHkCXEFONhhT/8K8NKOPbktazV+Npwhb1FuAuxTcStav1HiDHvyuKWNvx1PYeSeijA7ZA0SyXlfVudAwAnwE3tOJ0YaUNJuuDTGImql3YRHnfpyVODj6twJp+VoKXjSnDy6h9v316IIvFYxcJZAJP/i1okQYgHP1TmhZAywekG9jDd35Ik5hrivqnvi2mZJcQ+LUgyJqxB2DenzLp/g5PNYIT1ujypAOXc2QeLjht2eTUq2/Y2GR2BU2XczFoC+Oc/RGsj+lMXFMVyBTSIOeR8KQNs3RbBTLZcgmz5Qp1fp1RBvd2xOrOqZsK5afqc+2mNZhLsowDBbgbdB1wlQhHiuOP1YLIk2hF+q1qdDW1f+Lpdbx7a6Yy//woyyJkU/lowdIYZY+djgbUw2R53nd2DPKjc+iO5kXvTFMAjKMq9tGk49jLVSjyR6Z12W+WfGyvLwgC1Ix8YSB0UhKt47SXfha08l4RLmHrHjBKuqN9PTn9Unrii6niiMohidDx3NJvYIkHZeJoJ99Bh/BZ1f0HBFo2LsCS5kNf9R8HiA+z8tU7u9AiR5pMFQKwSlqSzsFEE4GJa+pOe0Id5HD8iKQmJ6fh2SlVnzU1asK48GnJ2mOZIb3yzfbNycS+NAtc=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:TYYPR01MB6603.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?fkq14+C3Xtnngvo/S0pT8L754d2bNzN0k7ClLqSq1+WnglYVoVsz/JeLZweN?=
+ =?us-ascii?Q?oqJ68A2h7eUjLyqDqyafwtBpzVp5pQ+r8EF4fNSMDR6ixbg0E6mEX5hpdfQG?=
+ =?us-ascii?Q?hvxP6j2yjC1YwxV2xrCuP7aeH8SIgNMoQhQMHgmdNnlIcsildEexjhhQCSnU?=
+ =?us-ascii?Q?ve7/kNv/2sTeTqpb5S9wryT8nGokk6kekq78Qyhf6CVqGXDeL4icbJb5wJhL?=
+ =?us-ascii?Q?aMUy+vq5OcJjwnRhQwApCllZ9imsIxoinbtteooM9++igOuLwgYpd0kArLFq?=
+ =?us-ascii?Q?sGdVcMkL88tWQtIOg6RbOROGw/jzue/j5+xggc/L5YrXOLK+gFwHWzJKKVxF?=
+ =?us-ascii?Q?HyD39J4gHCCI8VXh221izJW5eLYXj03y1xtGeAir/p/AzhICo3nrx5n+K0BR?=
+ =?us-ascii?Q?wnTsAjKDhVxAXH/Q5HoI8axKX8BGmFFWJDWKOFAVEcAVzUnd1QpebtaTsMtn?=
+ =?us-ascii?Q?DHDYTSlkGwTI5LGwpnyGCGCzP0pwuCsQp65q3BpdIwVPl8k3nrVSVP3CQFJ5?=
+ =?us-ascii?Q?pdBfdMIQLc6znp8eC1XQ18ybaVGwcZ/EKhNum6C7J++/p2druZvSE2O4QoG4?=
+ =?us-ascii?Q?zEWGAFNX45UEANrwu6FtvJboy3Twfz92x1GedQux9o28kyq0ilASMbGvAFZk?=
+ =?us-ascii?Q?j8ccDOEBvMU/1+VU20P4NsJCBIb67BYLJA3n1FeCLSBn4pH/VNq76HCcTpp1?=
+ =?us-ascii?Q?Iv8DxrscfHjHJ5uLcd+5dWJhcSfCCaPfuPrH3NNYpijeyIyqDvetAQU1e6m5?=
+ =?us-ascii?Q?pKtN4lrrxCFayNn7yjt8RCTDzTRt1KusAeipfr1ZoEuo7uUV0D8cFIC+mYXC?=
+ =?us-ascii?Q?BH+pus/GmwdZyiLYasiCd3NL2jlOU/qG2O+YbQ/VpVWFTftjTmUspCVS3OYY?=
+ =?us-ascii?Q?JbwjSY+FX9ZpfLzXZmtpmpGttZ9kqdh6r++L7FimU97ZmE6lbKMfq2Fx++Ae?=
+ =?us-ascii?Q?fO5vt3lYtQmXxt6XRZY3MyHXkn2CvuCEKgNjDJ3G46ISjKqHX4o4YPRGhXJE?=
+ =?us-ascii?Q?jz68nwnvZ5j4z7L499Ku9CSE5u9HLJ6QqaLhWj/bneWWomTTNRWHsEju5IEw?=
+ =?us-ascii?Q?rqidsPONoA5ceSqMZ8cUayTq1VtYnIagW4RPi9sQl1tP6kXqcYlj9U0SvVwK?=
+ =?us-ascii?Q?X2oN6VgZC9ntHitilckipE6g7QwicAnS+I+Vl7BAkL5U4t46xOAjuKLItGK4?=
+ =?us-ascii?Q?nzVwFMak9NSymleImcP+NAFfiKtlsUDCatGGxDrrdCb4EVGCHhflUuWQ+2WA?=
+ =?us-ascii?Q?gYEmU3YpVigajxjhP+GMUe4vaoji24vBzX9cwgAPnweOti0VH6dhMuLRPEmr?=
+ =?us-ascii?Q?fJgOkhPkc1zc/uJLJQQUarmmuETMxvJ5BLFe7xeCNDw31PqVmD6djVWkcefD?=
+ =?us-ascii?Q?4GW0AsJd/BzFYaUXC2kBTysDkj1Ecf4oYiksWC7Bz255E5f5J2JpwrPN6OBp?=
+ =?us-ascii?Q?6kGHdnZUjKawu4U/OdnKFijWJ7nhvZv3ZfO6NXnOfkjAiG+7pjQI3zs1QjIb?=
+ =?us-ascii?Q?nK97gwwZJYfjJsbVxw0UfCOQkE4JPvgqjtm3WBobemr8dkEfkJVIUdGOmrG/?=
+ =?us-ascii?Q?48fEEjSPaYH+x+yN+nKw1tiv78KVcUm54pEJBNxpC4wpCCuUDnKqR7FAEsyx?=
+ =?us-ascii?Q?SHp16Bt7VH7Qhgyx0d/v7xjwDUmVqtG7/TgReC47ude5IFr6S4mTMdl77yZA?=
+ =?us-ascii?Q?1MlPW3PXJVWWeBoA5Eau+cHmrXQV+sQEZ7S9FjczKiuh9qXaZFuSaAw7Hbmg?=
+ =?us-ascii?Q?cIdPC1bTfA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
- <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
- <20261130114313.GA41778@robin.jannau.net>
-In-Reply-To: <20261130114313.GA41778@robin.jannau.net>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Mon, 30 Nov 2026 13:33:43 +0100
-X-Gm-Features: Aa3M54p0Izt7lOhV8gqaNu8XvTZkmer9kHRxe9COyxEWLhGaKz46bHkeC1qR9tA
-Message-ID: <CAH5fLgjHcJX1iOEYC4_7nnvxe=cMHhas_CpFq7D9RGTrYcqX5A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
- handlers
-To: Janne Grunau <j@jannau.net>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, 
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>,
- =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 63b131a3-a563-4669-0444-08df4ede3cca
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 12:34:11.9223 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: fMtN/t6eG0cimlFOpipnx8WqdNUQ9OPpRBivSPrchpvNBgKuWCGZ31bqgbX6e1vXhmwTiyGAiUIwQ263Nvbj6RidZxUSiUoaTtvjereD6PA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY6PR01MB17547
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,42 +131,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 12:43=E2=80=AFPM Janne Grunau <j@jannau.net> wrote:
->
-> On Mon, Nov 30, 2026 at 10:17:44AM +0000, Alice Ryhl wrote:
-> > Currently drm ioctl handlers return a Result<u32> where errors are
-> > translated to negative numbers and values are converted to a
-> > non-negative i32. The values above i32::MAX are considered erroronous
-> > and mapped to -ERANGE.
-> >
-> > While teaching the Rust for Linux course, we ended up discussing the
-> > above after a student found it confusing and asked about this return
-> > value. Of course, the students knew that the C side returns a signed
-> > integer, so it's not clear what values about i32::MAX would mean.
-> >
-> > Based on this discussion, I'm suggesting here that we change the return
-> > value to Result<i32>. This means that there are two ways of returning a
-> > negative value to userspace (either Err(err) or Ok(-x)), and that
-> > userspace cannot distinguish whether the driver did one or the other.
->
-> I'd argue that userspace is not the main problem but allowing more
-> sutle variants of `Ok(EINVAL.to_errno())` in the driver may hide bugs.
-> I'm not sure what happens if the the ioctl returns a random negative
-> number and not a defined error. If that ends up in userspace's errno it
-> is probably confusing as well.
->
-> Would be using `Bounded::<u32, 31>` as return value an option? Do we
-> even have DRM ioctls that return a different value than `0` on success?
-> If not and we don't foresee ever adding them we could simplify the
-> return value to a plain Result.
+Hi All,
 
-I don't think that's a good idea. Too inconvenient for the common case.
+> -----Original Message-----
+> From: phucduc.bui@gmail.com <phucduc.bui@gmail.com>
+> Sent: 07 July 2026 10:30
+> Subject: [PATCH v4] drm: shmobile: Fix white screen after resume when LCD=
+C is stopped
+>=20
+> From: bui duc phuc <phucduc.bui@gmail.com>
+>=20
+> The LCDC on R8A7740 may show a completely white screen after resuming fro=
+m suspend (s2idle or s2ram).
+>=20
+> After resume, both Set A and Set B registers are reset to 0. As the Frame=
+ End interrupt is not
+> generated while the controller is stopped (DO=3D0), the hardware register=
+ switching mechanism is not
+> triggered.
+> Consequently, Set A remains at 0x00000000 even though a valid Start Addre=
+ss is written to Set B,
+> resulting in a white screen.
+>=20
+> This is a timing-dependent race condition. In some configurations, debug =
+options slow down the resume
+> path enough for a Frame End interrupt to occur, which can mask the issue.
+>=20
+> Fix this by priming both register sets with the Start Address while the c=
+ontroller is stopped,
+> ensuring a valid base address is available immediately after resume.
+>=20
+> Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+> ---
+>=20
+> Note:
+> It was originally posted in March and has already received both Reviewed-=
+by and Tested-by tags. I'm
+> resending it to bring it back to attention in case it was overlooked.
+>=20
+> Changes in v4:
+>  - No functional changes.
+>  - Resend.
 
-Alice
+Applied to next.
+
+Cheers,
+Biju
