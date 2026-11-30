@@ -2,109 +2,108 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AB2606A31C
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C124B606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 11:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rtahXmQv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CyaM1V/9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KULqSezA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA67010EF04;
-	Mon, 30 Nov 2026 11:45:30 +0000 (UTC)
-Received: from fhigh-a4-smtp.messagingengine.com
- (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8BD3410EF04
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:45:19 +0000 (UTC)
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
- by mailfhigh.phl.internal (Postfix) with ESMTP id EF7411402DB7
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 06:45:18 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 06:45:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
- :cc:content-type:content-type:date:date:from:from:in-reply-to
- :in-reply-to:message-id:mime-version:references:reply-to:subject
- :subject:to:to; s=fm2; t=1796039118; x=1796125518; bh=jUh3Ghw1xL
- iLPRXfenby6X7RZpj5t2+oao6WW59TF5E=; b=rtahXmQvyqD3I/ZtETnDMUj6dK
- 8j4Q1/Tacljm7MO1bt7pp+0nSZevvNIJgv6m0BGjFwARAgGr4oIInijzmuQ2Ubf4
- JaNKKTReSDb0Ruf+C6pL46BzxeucuzwqaxZgP1YSpQB9a/YAlJOhkgQyaQfHHQdU
- bWyx+bsGhkmxzV15k8w0mUSquhjL6MrLawAb578h2mmqlgypz0J1Fa2vSAUeSQO0
- 6uZuCU/ly4ubegRwkgMyY0/gbs8fibYnlUa/HwujVPTFsIDAjqIUVu9PqjYasoJP
- Dz339/y7Zw/iUF7ggj0ESyyMlaoiI8HCUtRIn/A1Bo/w2kip0gm5ljRk693A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:content-type:date:date
- :feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:subject:subject:to
- :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
- 1796039118; x=1796125518; bh=jUh3Ghw1xLiLPRXfenby6X7RZpj5t2+oao6
- WW59TF5E=; b=CyaM1V/9h+A9cEVIiyCycg4vRj9b4APjDjbOOk7s0NsQyNNrFBO
- 1orJFlzoNxbNVLozk1bbsDknhDhn9ZD688OHnYGWWhhSYTXQmo7D/ss/ANNKmapN
- lS5GSpZdeNjKovXxAdN2lBKaZ0trlIqS1otHNaTRaeeOUNPpVjbWrP1Uff4AT7GK
- +KgVFll8Cc/vQ88higUcsrmx7qmVbjWhvKjRh+r+RUychBgdG5sNpeC8PEOppvSy
- 3w71N76MkO2/AuC0nzN4OdxstOOmu1jW+yuRDPFOMZ0VlggusxnOoegSF4nb2p8O
- 9xWl2B4a+DBw2J8j5LXjJ0uqBXdO0+3CKzw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796039118; d=jannau.net; mf=PGpAamFubmF1Lm5ldD4=;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm2:rsa-sha256:dvTcr0hUa6EL7uUoxZHemdkv9Drzqy+21ARb1Raq0gnLEtP
- BnsquW+cg2zpd4IfRnR7JU395IZsGSlZttSh25qqk/KR7+/fH7YA0p91Six66Hke
- 4TZl1IBFP4uOQAsTmPPG5ik6HO07bcVOrBHXwcHjx2zPUfMIWwpbJWYTRSauMudS
- L4dANyJA8PqMyyxATmlb+FqSEt1GnZhNj6t8kgtbnl45lovS1CgouSZbg0ABEoS0
- t8yDPeIQMcBMNzAKdMJzvZHEeX2qqzw7VF+DsqY4XuMdqFC+YSP2wIOFwzUjmNFE
- SXKq3qjQGWisYTEgfVrjGwIN9/KB6xiHscmfieQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-disposition,content-type,date,feedback-id,from,
- in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:Q7mGzJjnODqyjYfke6/0Hmk8hWoZUYg4rvhnEN1tfJU=:S9MX6ZmeGpG1mBpAmFJqW//4JfCur4fAseEiYlUySWg=;
-X-ME-Sender: <xms:zmENa8TU3YuldQ6PQSBmbjYAQX11sJeTzhrARyW2Cfzp3k4m2Bk5bQ>
- <xme:zmENa1tukEBg2yCVwUrbJ3Y71qgkUOOwkkQIqSSbYRfHE320RxKoT4n0M2Jp9HP4f
- TfdeIF2WWbGlwuc2LpLp_eKScbqz0TlW8xAx-aSxAZUvjb8do8StQsZ>
-X-ME-Received: <xmr:zmENa_9aaqmVGpRH-9KwuiOyymkjuNsB9yDqNUgPIsScmG4X7v82f1JM87vkv9e5CptEUGa4CLEtzRdn5m7XC6gNA2LWdaSFZzk>
-X-ME-Proxy-Cause: dmFkZTFxajegWK9dUQuNZXU1B3yw4cyelv94ORGvpAo0vdXj6FWPemmjf/MJogr1ff4N3p
- FRkwwQHdeBIpKRq+KHj4spD+tWR5avBDUgU7L79X0H0UL8yulgN18NRRZG8ZszXWyerJzK
- QlLxBuQt0WmxB6kVF/SHy9XJhLU2QVptXfXExMcBp4osv7/CJllpUWIGMJQzxjr09GCubK
- h7KtCPI8u5wLRLL0aZ/NsWNSMptKkoD3oNaWlJ4efm7Hk6M9SCaz2J23uaC7yk80NcHWVx
- +E+utuCUAm0Isn7mISs8RVHrUxec8UJvmmot/Q+OreTo05rkKm6y2266twBVV9OuwB7GpF
- tqchCecBd1Zv30zOQY87e9v3CRGHcdeX/bK5ZaqGcKoYU5UdAKk3q7NrmOthWLCBvkxhx2
- v8BQfLaVXVZ3+7NhCWzsbzGNXw0ben8B9ubOmi5jXKlhYDKRDfRN7r/wKuFiqyur5RPXSp
- TxJsq8DD5WVi6O7sltckw7TGYq2WfhHhqefqK3Dpmzd5cG0BloWRAsy1yX9LzfhZoSYcAW
- e16LdbP0SN6Polk30NI/eOyO9I7BPx67zVwvyTkVc5UJeVDH2bpf58E9K6eiE5WauPKExb
- W1oUWrgv8MOilF3n3jIdhUUDKhpMOpS8oZYJU/+NLummq6nXzoRbufXpCxAA
-X-ME-Proxy: <xmx:zmENa2axw9cRXcGVVT0NtUSwPMGueV93_BTbPXbivsZYPdtOahfMBw>
- <xmx:zmENazrfe7roqGFEFXweS3g-g7qYyMC1htCAetOatT_5dGj_THDBpQ>
- <xmx:zmENa2bD7GN4J7dSdmoSGG8ByTi5jr1mdXiNLvBoQ9HaV3YTmAbtPQ>
- <xmx:zmENa-71AyTRaDOXXVVInbT5xY8QgtT3lGetp3CKxQXgcPVb3NSA0Q>
- <xmx:zmENa7yLqywfAWkrBx5vuMBjz4bahQNKLddiyNAF2Flye5UAA_bdsnqo>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 06:45:17 -0500 (EST)
-Date: Mon, 30 Nov 2026 12:45:16 +0100
-From: Janne Grunau <j@jannau.net>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH 2/2] rust: drm: ioctl: document declare_drm_ioctls!
- arguments and assertions
-Message-ID: <20261130114516.GB41778@robin.jannau.net>
-References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
- <20261130-drm-ioctl-return-i32-v1-2-2134e8274300@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE3AC10E26B;
+	Mon, 30 Nov 2026 11:48:37 +0000 (UTC)
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com
+ [209.85.167.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 09A3C10E26B
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 11:48:32 +0000 (UTC)
+Received: by mail-lf1-f53.google.com with SMTP id
+ 2adb3069b0e04-5be4716d76fso1031205e87.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 03:48:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796039310; cv=none;
+ d=google.com; s=arc-20260327;
+ b=HLsampg09v4ho/10wzrnXMOPdX1vqMmCAAY1uA6i6syhUAdemngI45UzMJO8fvc+TZ
+ y0XzYVNpAIXDB/BlZ1uidcx85qZJYgOvRnpGkdXGnTMt3SiF31PllZNfhPpji+jsSQPD
+ yBvb9sFu6Ra/rAROufqdrcZO1b1HMaP4lHpM1GUIrdYk/29GW+GPl8psvz/oiy5rbBi1
+ nxuGoOpgrw1erCgBvQqgfM48yZLzsueU9jLwOIIslf5ZycU63Yd8DOPqRCJiXCU8Xke7
+ I4p8NqSLx7yz1Ztkw3lpPgh3227b64MeHa0p/Ps3ae8M2Yqvpc73fsdswnPZprA0CkEK
+ DOUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=7podY3xAHvw6edleLaiO6tXrUSa/n6SRCXYgsF4DIWA=;
+ fh=SrxEILMyDI4L5MtpJdY6Aea9soZEC3t33Yh9F3YZXso=;
+ b=D9KzCxTQnmaJdqZB+uIa0Saln1vMedNUlme6QJwhBh0mez+5qQdh0C3LxW/TsRmsE5
+ vV9mqiR+keIKbOZ92frprI7UpCWzhS03W3IaaagxkwnmJWqb2HiLk1URgJILWNeHFkYB
+ s2w7zag1leTCAfxmLiTVRVk5IvvqakGgebq5EsUoJhO71UMkBs0XuiAPFk6iZ+emEIXs
+ GiKmPv4XDP6VDx3E976278g6H+9EjxpdAnrZpryemIUvHtthDwkqHS+KNZugYLL8iP3w
+ 6e1zxpFjImHbMgbkCHAkpJ2BelKl8mpIUdzPt9ifuztw7OQTHOx83Ggvcgi6YbYQTD+a
+ ORIw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796039310; x=1796644110; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7podY3xAHvw6edleLaiO6tXrUSa/n6SRCXYgsF4DIWA=;
+ b=KULqSezADhBOfPpjNmf7bTMM5wfgcXDQjAj2risOzZDku8L1aeKgh3dIK0rcBzxWmB
+ QQP2XLkfWe9OudYJG7byXulkectLQ6cTK25KhNb0tiY9roHRukRCfIqU1bBMeNbr9W2I
+ h0xYY1pYH/3QNfwpHm6ibFcNqKdLaroBOepIYqdxaDXGL0rE3E+6QcM2DEIFqpXnmpNy
+ sFWf442C40s2M4tewyb1oXAWecn7zxLmjl8NGPCfhJAHzU9h4lwpi0qfmuom407byTy1
+ sV5ziQ6Bu7SZ/O6rhDSXSq93XDU6+JjZpwYrWXEuD82XNodCuiG5QMYPghLKgMCpebRS
+ e2gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796039310; x=1796644110;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=7podY3xAHvw6edleLaiO6tXrUSa/n6SRCXYgsF4DIWA=;
+ b=sxjQ25WgoTjAEpys/G0S4I8KiaJEoBCnllJY72Waxk9XRWWcAMPNVJf8oe68EpY+nI
+ q0GsUpWiWpiuhHUx50c4ZVCJh1BMlAEn9r3Tgn3OYlry4UY7N7ucrjun24Oyibp3E1Ds
+ cnEnWVXF+tqnO00ZLJdD9qjz9MaUtyToqIBJZ1XmQL17sx6N8w2wf/zWxtOfRmK/leHl
+ wst+SAEkgEN9jyT46VLxe3UlNzp76A35ihdX2ZXInh5IKVTWY0DnsMP8SkcA0bWaI+56
+ tkmwZuIy2ArLWw6RU8uaFAW1dl8Xnrq1GsISTD1opW5iA/+GldqrssNziwnJxpn6Ic1m
+ y+pg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFhwynKNGThezCsCv2P/rIrn/5dECgooCg/fiOhqmzS9rlNiqpizJSLrN32KDydljU0E3X9TUTZ3B8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+UWPktLz9vyb0zNIyH618mIBoeC6fa7hA59f8F2Jucv943ovuU
+ BJsJlrLyeDC1TkVqwFOHkjAEpne3F9/vO/N5ePeXhwiN0QPPwSwOa6UmdJQAjlct2dx5MdFKeVV
+ xVTSeGn6wNlIYSSMmtwGiGKZNJfo9RSY=
+X-Gm-Gg: AZFdTZeGegRRH6NwVpQZV/9VJRfIeTOAsnATjZtoT9XPrnYCr619oYyHgbXW+TpZbLx
+ 6g3/6daOtnYegAYBCY6wFRz3bfEJ3eTVzWfnkRhjNDX73droRuS3hYvmt39RtZH5l0cbxnWeMUm
+ EJVEWsKYLG3IQMblnOao2jca/iF3BW7KH7Fj+Sivfh2erIcRylioLjp9QBwd70zYCJQhlHLYWgF
+ kEZd4U2ujjmPi/dCmk6gmAhkVASzIY6SIByGvTNYbWjpWyxAfVWfKQsqfL1K4RA+s7GXh/ADZAd
+ 1A0EANFGEfxxbWOIcz/0f/3BhPW5Zh2kTikYuIby/ehX9ooUAc0JDCQryx7WakgT2PY2VxmPkdL
+ QOvBrEKvPAE/815bGQVA1ry8uaberID2qmejdbduNLpAlbOHOGixpUeyYEHDujVHHeJQYSk/uGT
+ kuTXl7Wic80X7mVX2iO+h7M7L9b0yZM1TMttQFY6DR6P8caZ1v04VYO6B/7QwcQxi/7rHzBI+6E
+ xtC3PR+CCOiTRH8TDH4Dhg0M5x455b1g3bza5S2NSnaK0fiSrfgdADrWvLX4zfcQiYz0Zyrvtlc
+ 1QwiHy+Sh8YDDiPvUw==
+X-Received: by 2002:a05:6512:1394:b0:5c0:da9:407b with SMTP id
+ 2adb3069b0e04-5c1bc8722ffmr11832180e87.5.1796039309393; Mon, 30 Nov 2026
+ 03:48:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130-drm-ioctl-return-i32-v1-2-2134e8274300@google.com>
+References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
+ <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+In-Reply-To: <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 30 Nov 2026 12:48:17 +0100
+X-Gm-Features: Aa3M54o_04P1HL7ochbPYVpMsqTmcuFR3q59XmrYMV23jp-Sk3rNt0RznUX1BLk
+Message-ID: <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
+ handlers
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, 
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,101 +115,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 10:17:45AM +0000, Alice Ryhl wrote:
-> The documentation for `declare_drm_ioctls!` is currently quite
-> incomplete, and the assertions do not provide a easily readable error
-> message. Thus update the docs and assertions to better document how to
-> create drm ioctls.
-> 
-> This came up while I was teaching my Rust for Linux course.
-> 
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> ---
->  rust/kernel/drm/ioctl.rs | 52 ++++++++++++++++++++++++++++++++++++++----------
->  1 file changed, 42 insertions(+), 10 deletions(-)
-> 
-> diff --git a/rust/kernel/drm/ioctl.rs b/rust/kernel/drm/ioctl.rs
-> index b2e7244bd5c0..d6a5a560824a 100644
-> --- a/rust/kernel/drm/ioctl.rs
-> +++ b/rust/kernel/drm/ioctl.rs
-> @@ -90,17 +90,43 @@ pub const fn __dev_ctx_cast<T: crate::drm::Driver>(
->  ///
->  /// `(ioctl_number, argument_type, flags, user_callback),`
->  ///
-> -/// `argument_type` is the type name within the `bindings` crate.
-> -/// `user_callback` should have the following prototype:
-> +/// where:
-> +///
-> +/// - `ioctl_number` is the ioctl name without the `DRM_IOCTL_` prefix; the macro prepends
-> +///   `DRM_IOCTL_` and looks up the resulting constant in the uapi header (the header must be
-> +///   included in `rust/uapi/uapi_helper.h`). Entries must be listed in ascending order with no
-> +///   gaps.
-> +/// - `argument_type` is the type name of the ioctl argument struct within `uapi`. Its size must
-> +///   match the size encoded in the ioctl number.
-> +/// - `flags` is a bitmask of DRM ioctl flags such as [`AUTH`](crate::drm::ioctl::AUTH),
-> +///   [`MASTER`](crate::drm::ioctl::MASTER), [`ROOT_ONLY`](crate::drm::ioctl::ROOT_ONLY), or
-> +///   [`RENDER_ALLOW`](crate::drm::ioctl::RENDER_ALLOW).
-> +/// - `user_callback` is the handler function, which should have the following prototype:
->  ///
->  /// ```ignore
-> -/// fn foo(device: &kernel::drm::Device<Self, kernel::drm::Registered>,
-> -///        reg_data: &Self::RegistrationData<'_>,
-> -///        data: &mut uapi::argument_type,
-> -///        file: &kernel::drm::File<Self>,
-> +/// fn foo(
-> +///     device: &kernel::drm::Device<Self, kernel::drm::Registered>,
-> +///     reg_data: &Self::RegistrationData<'_>,
-> +///     data: &mut uapi::argument_type,
-> +///     file: &kernel::drm::File<Self>,
->  /// ) -> Result<i32>
->  /// ```
-> -/// where `Self` is the drm::drv::Driver implementation these ioctls are being declared within.
-> +///
-> +/// where `Self` is the [`drm::Driver`](crate::drm::Driver) implementation these ioctls are being
-> +/// declared within. The callback receives four arguments:
-> +///
-> +/// - `device`: the registered [`drm::Device`](crate::drm::Device) on which the ioctl was invoked.
-> +/// - `reg_data`: the driver's [`RegistrationData`](crate::drm::Driver::RegistrationData) provided
-> +///   when the device was registered.
-> +/// - `data`: a mutable reference to the ioctl argument struct copied from userspace (or
-> +///   zero-initialized when the ioctl has no input). This parameter is always `&mut` regardless of
-> +///   the ioctl direction, even for write-only (`DRM_IOW`) ioctls; modifications are only copied
-> +///   back to userspace when the ioctl command includes `DRM_IOR` or `DRM_IOWR`.
-> +/// - `file`: the [`drm::File`](crate::drm::File) representing the open file descriptor on which
-> +///   the ioctl was called.
-> +///
-> +/// Returning `Ok(val)` returns `val` as the `ioctl(2)` return value (typically `0`), whereas
-> +/// `Err(err)` returns the corresponding negative errno.
->  ///
->  /// # Examples
->  ///
-> @@ -121,9 +147,15 @@ macro_rules! declare_drm_ioctls {
->                  // and that the size of the specified type is correct.
->                  $(
->                      let cmd: u32 = $crate::macros::concat_idents!(DRM_IOCTL_, $cmd);
-> -                    ::core::assert!(i == $crate::ioctl::_IOC_NR(cmd));
-> -                    ::core::assert!(core::mem::size_of::<$crate::uapi::$struct>() ==
-> -                                    $crate::ioctl::_IOC_SIZE(cmd));
-> +                    ::core::assert!(
-> +                        i == $crate::ioctl::_IOC_NR(cmd),
-> +                        "DRM ioctls must be listed in order starting from DRM_COMMAND_BASE with no gaps"
-> +                    );
-> +                    ::core::assert!(
-> +                        ::core::mem::size_of::<$crate::uapi::$struct>() ==
-> +                            $crate::ioctl::_IOC_SIZE(cmd),
-> +                        "DRM ioctl argument type size does not match ioctl command size"
-> +                    );
->                      let i: u32 = i + 1;
->                  )*
->              };
+On Mon, Nov 30, 2026 at 11:18=E2=80=AFAM Alice Ryhl <aliceryhl@google.com> =
+wrote:
+>
+> While teaching the Rust for Linux course,
 
-Reviewed-by: Janne Grunau <j@jannau.net>
+Without context, people will not know what course it means. Maybe add
+the company name?
 
-Janne
+> integer, so it's not clear what values about i32::MAX would mean.
+
+"above"
+
+> This means that there are two ways of returning a
+> negative value to userspace (either Err(err) or Ok(-x)), and that
+> userspace cannot distinguish whether the driver did one or the other.
+
+Yeah, I am not thrilled about having two ways that look different but
+do the same.
+
+Cheers,
+Miguel
