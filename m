@@ -2,100 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1A1606A325
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 05:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C66606A320
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 06:39:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTooJpA9
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=tlUsNheG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3889310E0A3;
-	Mon, 30 Nov 2026 05:47:30 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BA5FD10E0A3
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 05:47:24 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4ad6219f7d8so9101132f8f.0
- for <dri-devel@lists.freedesktop.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=lists.freedesktop.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :message-id:subject:cc:to:from:date:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
- b=vTooJpA99LbDP1MHO4TpfZ0QCQnAsSuh6c4e91IC6DF8yqmg1azfCClVo+aUdF2hxq
- x8QHrcNwKCf/lVX+k78O77JV+571QpWVNf0ZZNcPJC195uO1CaRTt2dnp3IFGKBOqtda
- LUEqWwYEaH9xx3Z+feQUi5IcQZ5ivdfFldMUXtGTs9RE+NLtMFs7I5PEXZXLE3nFJZHl
- qq90a6YoT2KZuwRl9uY/vn5ShWj9EGD5vxtIImXMYhm79ECpG4JNX7lTkCM85h4zj3XZ
- DrH1GMdzMRgBLI5yIF/fCUQH/JsmejuG792MAtvAdXby6jmLJEvmNcWBQP2qaE/PWXny
- 9TTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796017643; x=1796622443;
- h=in-reply-to:content-disposition:content-type:mime-version
- :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
- b=LlZX3wx07qsfs67Foc4VyW9nSQ3qT2w0HEPFqfc2ATh21b3j3VxUidvJDYRAof69cc
- 0BdShT0swnMDQwG9lm2zj9lQnBBihntVkacEk5617bFSP+uveYG+1+fura+FaCHjeNeJ
- 5vOwSjgesYFVA2X8l3UxRBVqzUGn+LCv2D7wRMajYD7uxgcamXIGDkmk1skAe7cNwK8J
- onagvJ0nqt/UgBfp9iz+SjhCivfE1Piw5lPIqwuxCZHEkd/9BP7OxvdaHpoUPuxYXQtp
- t8dbOntqpuB6tGJ7CV+s3ozfKvjNSM19p3vQlZJzI0U0NQtz0VFwr9vWu8++cKIRiLdo
- 2BXQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFONuLd7dboRLue7KRpuXV3Is85J1j81TFRJFKIlJnkmH1YNGhOvLHebo8UhS8OyEzvxK3IF9O5A/A=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8JOAF8f2yI6iuLVRNdHPyyObwuHhT+uvaGVdLiJe7iSOohgMDe
- Fu3LF9JyG+Mp5z7XuZ2jaIO3wz2TmSHWsjMxx6ujYJm7P/vGeAVadyLL
-X-Gm-Gg: AZFdTZeQQH3rDtgatPk7AQnw9uUfX1D21UoLkZBXjZaa8Dlr3vSjFzD26ez58T39E+v
- 4UiMmInlSNncpPDtco/DfJO10myg3j/9Q80Zrd/3lAwtNeJ8UqYHaUXJj20FgvdDXMhHNdczAg5
- Csz5HxBHg4vluDsMO17Ex5kbL3yOTON+mUA0rARBu1hz7mQD0VlXAIuWX83UNnXhsV9ejwjVwQi
- Kmzwk+kSA0upd7z7AQiuE3ZDAsja/ZmDyRQxz7qd/hmxIJWn7k4spf7HiVrvaCadiJyA6ipS5MO
- BLjpYkLLrVsj7OzWRSoz8+tiR+59BvlhaOlUnMH4iluzSwtrU67q66rT2xEUw91e+ie+73osch3
- ik21kgFqYoEtCVxF9GU7ak22A4hPZFkaCu95ZjEoRhe3vouYwi6+kn9Pf2D5hBgxgvaokvwSDmo
- y8Uom+OJm+X8YCMgoC2uy3YIXGxTZQ75nQ1w0rWF+5dOWWCbjD5HaTs8wLiOG4A3bslNDxLVQqX
- tpLkf5Pp8/EhBnCKLo1J/XyL48/JX5ea0jn11OEfvv16lJwBlO3G+wHQEebHNZrdcOKbYj537S5
- Zhv1qD/POC+CQfTzXfeLtAkK2Z1TTP0kBQCMJQqhE/+eA30v/0ZTCr16iI93Q1d5bud5oaX8B4v
- yuq8Y+BIqFGxoAVMzq+5u9JtI7MpilFg7e/bp4Bh2rxsBXb+fhGBqJeXwYrQNaenntzo=
-X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id
- ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876; 
- Sun, 29 Nov 2026 21:47:22 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 21:47:21 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:47:17 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 853F210E17C;
+	Mon, 30 Nov 2026 06:39:52 +0000 (UTC)
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
+ [213.167.242.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD3A410E17C
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 06:39:46 +0000 (UTC)
+Received: from killaraus.ideasonboard.com (unknown
+ [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id 292234DC;
+ Mon, 30 Nov 2026 07:37:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+ s=mail; t=1796020628;
+ bh=I155gyXR1iXamCaFDUPUu6yFBAmsMJ0GAIjl8Vq+58k=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=tlUsNheG6XL//vNcuh/UNJE7oYVDL8xskuHdqQu64vW0uj5SGM9BpfHgOfeRo7zal
+ 2g8326zi+cmCDwTxN8hXckErF/IMBU7O5ay4Slzoav2K0CbVVrBs5A/4fFXD/88rRd
+ Ji+Yt9JcJZ172govDwf4r/lzrO6xG+F9l4zzZWZE=
+Date: Mon, 30 Nov 2026 15:39:40 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Bui Duc Phuc <phucduc.bui@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
- Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
- HPD detection scheme
-Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when
+ LCDC is stopped
+Message-ID: <20261130063940.GC24781@killaraus.ideasonboard.com>
+References: <20260707093004.987846-1-phucduc.bui@gmail.com>
+ <avRbEGoPh3bqR93f@ninjato>
+ <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,88 +57,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Damon,
+On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
+> On Wed, Nov 11, 2026 at 7:09 PM Wolfram Sang wrote:
+> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com wrote:
+> > > From: bui duc phuc <phucduc.bui@gmail.com>
+> > >
+> > > The LCDC on R8A7740 may show a completely white screen after resuming
+> > > from suspend (s2idle or s2ram).
+> > >
+> > > After resume, both Set A and Set B registers are reset to 0. As the
+> > > Frame End interrupt is not generated while the controller is stopped
+> > > (DO=0), the hardware register switching mechanism is not triggered.
+> > > Consequently, Set A remains at 0x00000000 even though a valid Start
+> > > Address is written to Set B, resulting in a white screen.
+> > >
+> > > This is a timing-dependent race condition. In some configurations,
+> > > debug options slow down the resume path enough for a Frame End
+> > > interrupt to occur, which can mask the issue.
+> > >
+> > > Fix this by priming both register sets with the Start Address while the
+> > > controller is stopped, ensuring a valid base address is available
+> > > immediately after resume.
+> > >
+> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+> > > ---
+> > >
+> > > Note:
+> > > It was originally posted in March and has already received both
+> > > Reviewed-by and Tested-by tags. I'm resending it to bring it back
+> > > to attention in case it was overlooked.
+> > >
+> > > Changes in v4:
+> > >  - No functional changes.
+> > >  - Resend.
+> >
+> > Still not upstream? Who is the person to pick this up? This is a
+> > valuable fix we surely want to have.
+> 
+> This issue had been around for over 10 years, and it took me two
+> weeks to track it down and fix it. It's also been about eight months
+> since I sent the v1 patch in March.
+> Hopefully, the relevant maintainer will consider picking it up.
 
-kernel test robot noticed the following build warnings:
+Geert, I've assumed you would push the patch, was that an incorrect
+assumption ?
 
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
-patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
-
-smatch warnings:
-drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
-
-vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
-709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-                                                                                                            ^^^^^^^^^^^^^
-Can this really be NULL?
-
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
-a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
-bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
-Because if so we are screwed.
-
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
+I've just noticed I'm still listed as maintainer for the shmobile-lcdc
+driver. As I haven't worked on it for a long while (and I'm not even
+sure if I have functional hardware to test it), I'd like to retire and
+leave you as sole maintainer. Would that be OK ?
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
 
+Laurent Pinchart
