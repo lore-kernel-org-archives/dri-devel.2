@@ -2,124 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E5A606A320
-	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D392606A325
+	for <dri-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kQ2Vxafb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g37otAEZ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HO2mvhnm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d63Zea/6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 891A510EE13;
-	Mon, 30 Nov 2026 09:55:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8045F10EE23;
+	Mon, 30 Nov 2026 09:56:35 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C376F10EE06
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:54:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D565B10EE25
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:56:24 +0000 (UTC)
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AU9XeDB3935037
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:54:57 GMT
+ 6AU9XfJ33935069
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:56:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- YlkLjUhCnUlg+F5WdlEwW9ekWTfRlYKvK5Eta+RsH58=; b=kQ2Vxafb8smuAYKJ
- Z0PtSWbM9Y8PCrjHdNwSr5wVEzTceb7K+Ih+dmV13hdNmeOlhnBizO4Hxk+psOr0
- 9Pp1FPAFhLjOJSrCrrpTVcvny6RVkuu+g8ccNZJ6Gj19s4eRukSZdbsqSJgovNqq
- UQCjRUDJGj5QRm9Vx6Ke/PqOpr9jjv1u3PAzAW5k3QZM8MgnodzYA4YFq4gajyXy
- 1nc8q16ecRzUliGUK3BrVJOjSoflWOyEsdj7b58LaaRTHcGV9pC/HiTNIeuvyGxD
- jyvWQwxNoCP+rzuRs4CWQ+O/JWXvZxiPeVdO57uRVPn7S9W+Ajqr1b/l3BMZudTt
- F15/3Q==
+ cc:content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=qcppdkim1; bh=OhnCoNigJqzadG7P7Boycsvl
+ XroXr5cZJgxA3vVfEAc=; b=HO2mvhnmwsEJ+PAMP0OdgEfwFOc0+gVsnSZfASPH
+ f+cWaYooW4jgAmZuHRn6EkKI0P0nHTh5nwvg4b49Xq+W7JwXE/6ex7yok4Us+wxC
+ Zufl5Ysshl+X8JmbI5weNfLDzUyi0yrL1j5hsJ9JNBzAyOBGSFvIogY24OPSfv3b
+ 4rMzJoh70X0S/gdfhPr/5cv52QhGu62szCsl7EkXnpEpytaFC1nloapSLZRFidAa
+ +RSVVNT6R30YVMXP1qOgCcFYQyTb6wFF6/V+lhNUIXjCeRUdEVxDoy2AvTxMj8aW
+ 8rwHWM3D/q7XRmuMKdANhO870bLWqicZ5rkBadeTGGsutQ==
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
  [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyj6yy-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyj74j-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:54:57 +0000 (GMT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 09:56:23 +0000 (GMT)
 Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-341eff9e381so15055140eec.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 01:54:57 -0800 (PST)
+ 5a478bee46e88-375bac6bd21so10014962eec.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 01:56:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796032497; x=1796637297;
+ d=oss.qualcomm.com; s=google; t=1796032582; x=1796637382;
  darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=YlkLjUhCnUlg+F5WdlEwW9ekWTfRlYKvK5Eta+RsH58=;
- b=g37otAEZHfYpnR0NJqN3DKzEwkk2CHnc4WYTVbvByCBwpqyL7M08dxZ47Rw1HX+ucn
- 4ZimRsMwCXK4f8p3Os44aJ2LVIfkTpJi+k/9NrMA1jUQAM2M4ugukwaCnQpkUUUWh/SY
- jzick2gzjp0I0oBmleaoydwzffQDZKmJZIWFeFTSjTlSMqXL3S9Owr81UULbAnW/pWho
- UZFRf8iNYCKS5pcNeZBvYrofWRqTHTKRfRr6o6wPrx7wHIPspT06f7QmonQqTI8ljOJa
- qJo2xAvIFYk2NdCzQY4+EOQcaz5lHgUXgDHpXRvrV0ab/Di8JZ+tfbvOGFx2WuXO35NR
- WHRA==
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=OhnCoNigJqzadG7P7BoycsvlXroXr5cZJgxA3vVfEAc=;
+ b=d63Zea/60GfSz8E4eFURQZz/N2/vSIeQsHKzuEN3w0M9/W6wITohCocWEPaOneTRBh
+ rzjCE07T+cj7DuK7zNoDNx4bpmMBiCC7DpRlLLqR6+VnCyGIFVEUJtCY1mQB3+PsEJGb
+ w01zfMZHe9AgSs5mSXK2JqlolsqRIymyxli7cSNkmyNMe/hKKsm2ekM643oa/akOykX3
+ 1sy1AlPkIA8Sx6yfB92SiAhrne4EGlv4FI53825CWEYZV7fd03+7xJsJ8jngqxguF1Pj
+ 5841O4xxRog+QEIGCg7GwYPjw1Q2skxO8rRbaD94XLBUlmDgveRz8rNnre8OjCKXgchy
+ AGOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796032497; x=1796637297;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=YlkLjUhCnUlg+F5WdlEwW9ekWTfRlYKvK5Eta+RsH58=;
- b=lkSxaImVas2segrT/MRkX8BLKP2kREgiAqgWnTuRb2pElMEU4xNeppUXzFt6+fqNyF
- 6MNgh3EQwq+I+CrSidTtNetQXj/W4o1/tNbwGtkAeJU/3Fs9jNHx/jw4BJd7OOApEAQo
- 8xdM/kp1jNR7gFvicHwF6r4Prps+OeKXxJFPGYsVl4jEMGhR+iEdOB/TMOVOIvNFkUDj
- OfuFa3dIf7oL0e8UMGalwm3q9xT98+JjP4W49WSJLtSsz/DBfH8lyZ7fIOkm7iu+clnY
- 0/Xrt8ldyy0DjK4CYDnRA9nHB3EyNjPBMeWFxfAZ+J3QFGCt6heGZvMShJ/aOPh0bWCM
- VUKQ==
-X-Gm-Message-State: APuU4Z8mM3gnKrtUK9GAeEDRzCW/dNqxIDqJ909N0bytQ5pt5XTdIutb
- BYiIzB8Gr5vKD0AsigV4iyrmYwtJoASX43TQpRafrM0AjBKX7/RBBovk/D1f7Xu5X9CrhtJapLW
- vEK6ATzlL96HxX2YrrlCEvG4IbvNqKLjwtjfj80RnOlvAWBRcyyaSlU20bi/Gfdf9rH1KEZWAIV
- fgifc=
-X-Gm-Gg: AZFdTZdsuspOZEFGMxYf1w1um9c+MrFU6b3v5z/IE7Jih8qoijs6Euo6TzOBijupsTl
- Okr01a1SUhnvqw1bDCcO5ok6gSGxLB2yeVrBi+B/Z9kuTIPNsfrrcLn35mRs/DAoMjOivAoi1cZ
- wnL+xRXw6Ggh0HSWfJHqbTxzvbh2B6oCN3vzbEybjUXXnFpiyVXCJqMHQIJ8a/FYDRy/kGt8mc5
- 9AkUyGL7CDFd6WFQvrHfCBf8Zoc0gitPA3d1OFAvtIf4+SAEhCxxsQpei33A93ds0H+ae6o8l9L
- sNVvtsgulKtXIGVvmUEjrTg7ZSEsjlMIJlW9Q1Bbi/+6RYCSm/RUIIbC32JtX1G3ZUFnPXEtoEE
- wiZ2vWallDEqY0qaxM+hhzOF4kkMGUvcGIk2m2+F2xix4HvXihQkyHu8wgqp601fsBQHRVvSzRE
- TDEoQNmh04wUSQo7J4t89LbaBqNWDdyw==
-X-Received: by 2002:a05:7300:601e:b0:376:6aea:ab with SMTP id
- 5a478bee46e88-3856c5b58e2mr33664832eec.3.1796032496701; 
- Mon, 30 Nov 2026 01:54:56 -0800 (PST)
-X-Received: by 2002:a05:7300:601e:b0:376:6aea:ab with SMTP id
- 5a478bee46e88-3856c5b58e2mr33664812eec.3.1796032496238; 
- Mon, 30 Nov 2026 01:54:56 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796032582; x=1796637382;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=OhnCoNigJqzadG7P7BoycsvlXroXr5cZJgxA3vVfEAc=;
+ b=ZauPKjAqnNaGAjljc4suz7qyz7E81NKv626hKZ5QcEsR6rGv6Y5EiDBH/A5T5djMzJ
+ CjTacUgEyJx+ujTDnrq+2BT5Fubkke9Lu9SPQF9OH4Brf8Z8jcbXInxFpZAoxt+iXSa5
+ x+bU+zFgXo6vf3lMd70e2xjW0ECfWM/HghYnHXpvtkeLEiCSNZUK73ZN/jSXFVJrMu5J
+ DggHfBr75C1ASc3aDMVWYmBOnFhTOfl2fvNgrrMA5438wM77m48dmEEZ3r2cO8hjsiW0
+ J7iF5R/BYih6T3QrYEvtWMQN4fX4gX4lRS2tQiSyR9rCqME9Fs1nu08ReahULqH+M4xZ
+ v0CA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFZSMZVcczbjVMRQk2n5hEejEAhdA91O1dpWOQB9v3nHHNC6cGFBc2ZYzqVVdvS4eka2zYwZMQOGyw=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+yVJBz2PJWo4yus4D1gCyhHLcqY3XWTx5CcHLU9CpQXqhrlbZl
+ kN2h8tmN9ujikuMYw0NLsjEIGm4vDGKS0L1KlnwYkBtf6hNC/p0yGfCjQOx5qRjyNbu2gVYBc0y
+ oydZxiad8Z5xMxlNIkJEWbIvnC/mUeJ+DQuevRjRRGoY4PBjlb6GWXP7Bss8buwFFHCmN2LM=
+X-Gm-Gg: AZFdTZcJmgt7BtO7nt3WjIAK/woS9TfB/4AagdMPVNKUKn4WJwS2awrgoi0V6oRbl0E
+ 5TwsmvgAfGqc+FNp2JmJAxyvlyPNYoLCjJeg0z34GdR1b84p1UIxRqpG9mXvplfIQlDA1UJUtdV
+ dQAx7QPkyGn/UTvGl5Lr8fDjk9tGsJ0uh1WImyqmJRT+z3VK9W0n+IQ8NxdhRgJQEs+Iv5VBVur
+ fw+DSlRZZusE86I5+EJFQTaraJUkaPOLBWEM+Ay4ASHPOYVYNPUikBJpFOZ8ENmNlNwt58YTYLh
+ aUgtRs9kIDpIMm4oeUuhqR+dDzXW9iwVVdEVyH29lIn0MJ5ySY3MKD4hhnafJwV42c/vbghqSW7
+ mw2gk+4vnQIlXKJ3i3idVo84COj+W58z/Mj6YbLSCL7GFgFqSYl/EQuvGxJaAm8hQGhp+cwEpMW
+ 8ZdpDne+5Sl9HBSWjtnADU/0mhZqmxtQ==
+X-Received: by 2002:a05:7301:5098:b0:381:5fe2:a079 with SMTP id
+ 5a478bee46e88-3856c6b010amr32533278eec.1.1796032582510; 
+ Mon, 30 Nov 2026 01:56:22 -0800 (PST)
+X-Received: by 2002:a05:7301:5098:b0:381:5fe2:a079 with SMTP id
+ 5a478bee46e88-3856c6b010amr32533252eec.1.1796032582007; 
+ Mon, 30 Nov 2026 01:56:22 -0800 (PST)
 Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com.
  [199.106.103.254]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38566cd40c5sm120069491eec.10.2026.11.30.01.54.54
+ 5a478bee46e88-386b9bdafb5sm65503259eec.9.2026.11.30.01.56.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 01:54:55 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:54:51 +0800
+ Mon, 30 Nov 2026 01:56:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:56:13 +0800
 From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH 2/9] drm/msm/dp: don't depopulate the eDP AUX bus on
- component unbind
-Message-ID: <aw1H6y5sBSYNLKpV@YUANJIEY2.ap.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
+ jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+ airlied@gmail.com, simona@ffwll.ch, quic_kalyant@quicinc.com,
+ quic_vpolimer@quicinc.com, quic_khsieh@quicinc.com,
+ jordan@cosmicpenguin.net, konradybcio@kernel.org,
+ akhilpo@oss.qualcomm.com, antomani103@gmail.com,
+ smasetty@codeaurora.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org
+Subject: Re: [PATCH 7/9] drm/msm/a6xx: map the GMU rscc and PDC regions
+ against the GPU device
+Message-ID: <aw1IPUCawKfwR-NW@YUANJIEY2.ap.qualcomm.com>
 References: <20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com>
- <20261130-dpu_unbind_rebind_display-v1-2-c335387de1bb@oss.qualcomm.com>
- <sashiko-outbox-240554@kernel.org>
+ <20261130-dpu_unbind_rebind_display-v1-7-c335387de1bb@oss.qualcomm.com>
+ <7845a147-a666-4c50-a58d-da39c3bd46a0@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-240554@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX5j9hpx52luHb
- WWA3ZOTBRDFXUqypx7odA2baV1/burzr/iUSXOHgGoWBH7upaMBhZIUt5VHyxasoWwvlQW+/fpK
- 56sH6gzv5r3kFYfVGNsRYYmm6gaOkgmzfsTZDUYQ3HWmYloyFBgKAQYYaq+NJEWoifWktXYaXfD
- pNf7emIJEECyKRDBuRv77CBre9shIJ1gC3dxnbXY/Ij7swoZWVSHFaECThekNRv5q5mV93KZPbK
- wf3O6zKUSrYXTMLvzMHmYqRN71To+S0b6OwqFjU04uWasbt91a9ItGByPYjtRNkywKE7YNJFtT9
- QrVwKs+tgU2hUnCakBn/r+MGMGSMv+lD1qz+kPmS5o9bt2pDGl5Y3nvcOMuWPmUIpwykBxbX6/L
- UH4/hOvdtiM4j2fAAP8hdGF/3hIC5MKc+8uKRdMU9fsYC4jVOMjqvTZC2koKgkVWVaNuHgCuJRn
- FwqaySejJy/JKnacoxw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfXxZx/CX+5vjsl
- 9wf088emnVJ5Uj6fy33yOV+Zhs/Ch3Yv4kPIwkx6z+9t3Z6gMkWf47m1GmldEGfZTakL1e/rq1Z
- tx3GvOjlY/xGLhaz+xFcYiLupEjTC4g=
-X-Proofpoint-ORIG-GUID: Yp5DiyORv1R5LQypo9NezhrSY-azBrMF
-X-Proofpoint-GUID: Yp5DiyORv1R5LQypo9NezhrSY-azBrMF
-X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d47f1 cx=c_pps
+In-Reply-To: <7845a147-a666-4c50-a58d-da39c3bd46a0@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX9yCAnLwszXcQ
+ UDvOigsLn6fsLQv20DE+zFvikR5lkA64VmASiqB1ETQIVR7CG8V+1kQEdAf9tHaTUEKVVz/DV4Z
+ 1sLGwOzhtaWsooMfqRc4m4HgRj0OD+F755iFlPTtNDL6gvwYY9dBCBJaiGb7g8ET3b+u7w9Gi1v
+ mdCu7JJPtPaQHLE2NPlZTuQ5IQPJNhkvJ4a+33YQ7dEXqgnVUzQ+VzM/jvDs7k1hdSPXvIlk+ZL
+ 3qLmSk6YfAwUY2BRGbqcPGTAVKmi/gKnknPBs7KmIsarJEEWTA5+GnD/SjHpUfYKn929RI2Q4bZ
+ hMux0xhdTbA0urcmiJoa7ZOF/L2bgtRtlPGOGMj7jc43adM9WCUnEaPUzMAvqryxeC/Nnbk1JZF
+ i016vTib3nBNDXu2JvsxtHj6fqth/ByRwFCoibTV6QJUZXTC33E5NafaBqAL7lfKXTNHKSsBEzT
+ 24LF0lBpnotNgbRfWaQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX8EiOJ5w/52nR
+ eQxMHn9YYtuGq3zljzwC1TWun9DnFTUYY8YFIgkWhB/ybayrQV9i3ao4AFVa+d7e78usA1VYa9k
+ Is5DW94Lzlp3+SqX5bhm4MA0duSlfSw=
+X-Proofpoint-ORIG-GUID: niQ7dvd10kmN1xw79Nfu7HOxgZl3f3jh
+X-Proofpoint-GUID: niQ7dvd10kmN1xw79Nfu7HOxgZl3f3jh
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d4847 cx=c_pps
  a=Uww141gWH0fZj/3QKPojxA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=8nJEP1OIZ-IA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=TIWTH00guw6TKiPFQyUA:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=PxkB5W3o20Ba91AHUih5:22
- a=GvGzcOZaWPEFPQC_NcjD:22
+ a=D8z9pWqjR5CYu2CifgoA:9 a=CjuIK1q_8ugA:10 a=ZXulRonScM0A:10
+ a=PxkB5W3o20Ba91AHUih5:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
@@ -139,69 +145,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 07:09:11AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/msm/dp: use-after-free of dp->aux after
->   msm_dp_display_remove()
-> --
+On Mon, Nov 30, 2026 at 09:29:49AM +0100, Konrad Dybcio wrote:
+> On 11/30/26 7:55 AM, Yuanjie Yang wrote:
+> > Commit 188db3d7fe66 ("drm/msm/a6xx: Rebase GMU register offsets") maps
+> > the rscc, gmu_pdc and gmu_pdc_seq regions with
+> > devm_platform_ioremap_resource_byname() on the GMU device. That device
+> > has no driver, so its devres are never released and the regions cannot
+> > be requested again on the next bind:
+> > 
+> >   3d6a000.gmu: error -EBUSY: can't request region for resource
+> >   [mem 0x03d50000-0x03d5ffff]
+> >   msm_dpu ae01000.display-controller: failed to bind 3d00000.gpu (...): -19
 > 
-> commit ffc44dc305e10f09be11226df97e5b2a91916044
-> Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-> 
-> drm/msm/dp: don't depopulate the eDP AUX bus on component unbind
-> 
-> This commit stops calling of_dp_aux_depopulate_bus() in
-> msm_dp_display_unbind() so that eDP AUX bus teardown is left to the devm
-> action registered at probe time.
-> 
-> > diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-> > index c0c150e2c5758..895174e047312 100644
-> > --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> > +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> > @@ -239,8 +239,6 @@ static void msm_dp_display_unbind(struct device *dev, struct device *master,
-> >  	struct msm_dp_display_private *dp = dev_get_dp_display_private(dev);
-> >  	struct msm_drm_private *priv = dev_get_drvdata(master);
-> >  
-> > -	of_dp_aux_depopulate_bus(dp->aux);
-> > -
-> >  	msm_dp_aux_unregister(dp->aux);
-> >  	dp->drm_dev = NULL;
-> >  	dp->aux->drm_dev = NULL;
-> 
-> [Severity: High]
-> Does deferring AUX bus depopulation to the devm action cause a
-> use-after-free of dp->aux during msm_dp_display_remove()?
-> 
-> When the platform device is removed, msm_dp_display_remove() runs before
-> devres_release_all():
-> 
-> drivers/gpu/drm/msm/dp/dp_display.c:msm_dp_display_remove() {
-> 	struct msm_dp_display_private *dp = dev_get_dp_display_private(&pdev->dev);
-> 
-> 	component_del(&pdev->dev, &msm_dp_display_comp_ops);
-> 	msm_dp_display_deinit_sub_modules(dp);
-> 	platform_set_drvdata(pdev, NULL);
-> }
-> 
-> msm_dp_display_deinit_sub_modules() calls msm_dp_aux_put(dp->aux), which
-> destroys aux->mutex and calls devm_kfree(aux->dev, aux).  When
-> devres_release_all() then runs the devm_of_dp_aux_populate_bus() cleanup
-> action, of_dp_aux_depopulate_bus_void(dp->aux) dereferences aux->dev from
-> the already-freed dp->aux and tears down the child AUX endpoint device
-> after dp->aux and aux->mutex have been destroyed.
-I mentioned this issue in the cover letter. this can be reproduce by
-rmmod msm. will fix in other patch.
+> msm-next currently carries a patch to bind a driver to the GMU
+
+will drop this patch in next series.
 
 Thanks,
 Yuanjie
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com?part=2
+
+> Konrad
