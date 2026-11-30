@@ -2,94 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19BA606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:59:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEF5606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fmiXz5Cn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v/4tkaWk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 42E2410F421;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 69E6310F49B;
 	Tue,  1 Dec 2026 07:59:47 +0000 (UTC)
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
- [209.85.221.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D34B10E4FA
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 21:58:55 +0000 (UTC)
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-491971ac844so9573412f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:58:55 -0800 (PST)
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com
+ [74.125.82.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49A0310F37A
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 18:29:48 +0000 (UTC)
+Received: by mail-dy1-f177.google.com with SMTP id
+ 5a478bee46e88-386c71feeeaso7920014eec.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 10:29:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796075933; x=1796680733;
- darn=lists.freedesktop.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=lmxoPj+Y+lxXoVV6mOhlZvexRQiIxpJk20NV9f8/mL8=;
- b=fmiXz5CnjPsOfsbWry1NZ0tpBQqWg4EzBWduLubEE01MUxURnJbChByHBVi8M6BVQr
- tAbtp+kezZrHes629iaI9KOITgXuydrzQMsLq30LH4u7cVa4DqnqvmViW67VX2lRFcWJ
- j478uZfZZr4zm8TJyggd92CjVUsw+KJfpE41pnVJAQX/94rt4GPmAIoawsdchPvOGT55
- eRZorE5NWQvUtQn0dZbF73UFAu3q/2KqqzT+tLHm+XsMHA8/PtIc8YsElON/5eoaeNq9
- 7GRd8wmRsmQX0aGk8k0cn2VzKZDdFmxkvqbMRTn/+fiaxgmn6rNs35/pLcvWbYxI+lCn
- Yhng==
+ d=gmail.com; s=20260707; t=1796063387; x=1796668187; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+ b=v/4tkaWkmJeHc0K3iJ3aWWRF/DrBmzGCbf4HQjKusq1YHuHn7P3MccTXv2CPbCpkWi
+ WDDYPhsy4Pn0Ym4hxgQCgouqnfV64UnAuQIMJyV3Hx19EWTE5bTrVDh6tz1mFLFFIWCT
+ JyzQsqmi5TKkXzEXtjQk3m/ns8jODFMVdkF4oG77VYLDRtO/qkgfa6IncE4Fnf+ak2oh
+ AX+NNZB9HilcVX4M62xeSmuAti4tZnJkMx8ZfIQ3yQsBkP0nkgULuFM0Z57VvOodHIcs
+ XLq6lIdgVpGMqciHzHT32AATysPeoVCRwkrv1FSu0J5wN9FcSvColWhenKVSQ/Angg73
+ l6yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075933; x=1796680733;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=lmxoPj+Y+lxXoVV6mOhlZvexRQiIxpJk20NV9f8/mL8=;
- b=mKuWqPosmbOy6Qgr2X0Soyu5Zq3ZjDLqPIcIw8N36r2fCa3W5yAaVzBiFAWf/uhI34
- NVHuFQk9wP37BpwcV1LpajlmQn+NaQa4aArFzdIMqL53+qYcenIGTl5lY3DhffGjtY4g
- aUaYDwG98jXqK6xEu40p6o7Zm2yWi3PGtDU6LcJHiG3IEUxli4BW9zpLgVDnxePKTpVg
- CnAikKlqhBMDXHxlJwlSTjhDSxcAz8mOhWGEbO3Y+UG6D9mOVKVnX3BD2Wd5fq0kXNof
- EGt6bzaTB/rFcrNAuLbqRm6lPF0Xjs6EH0VHOQ2ghr9LO61EDj7rgXg8zenhjMseBkab
- YZ4w==
-X-Gm-Message-State: APuU4Z88ySExebanLDgJslQTZ4Pr0DrQ/RDUT2MN0c/Ni4KDWz2vxQIn
- Nv9c6a5gQ7+stEeqfWoF/RLmY6bqhjD9moyMg7qVuwt3KMRDmYRiJPGFy5UQlKi80sI=
-X-Gm-Gg: AZFdTZfLLjl1kKSiKUCJPaKr/Rks5bDZB/4sCex4iccsxZiI0d+O1nnAToZZMxBsMnb
- sJqVO9MLYbPxAGemXMjHL7g5Bv35D87jbnh/IeaHMm68GuPUNzyuRfZ5hub7QDDDeQRD36vYhj2
- Hqj3KqSfo4NOglOQOXyp4eGC4oHtespR2Pu8EsljC+IfDDkwXPEav7PstwlEs0H1h+RCAKA6ORE
- wkr4Jw+AqecIA4zk3t86jzpCVXBtNa4VnH+IByb9Ym2ZJbf4qgZdAhql1cAuQVUyVXhnuiMYhYC
- 9zb7W4rd7s65SYO34hdss4qbASgvcBiGCw1Iy+D30rrvfGOjKgJc9GfBwkbq6QQqZoa0Z1gbQdE
- tyr1L5UG6fxfHbY4dCan+DNPriMA+HO8StIsmCW8egpKYykMrSMCP4k0ES7n76BPHlhpofTAXl5
- uGT471eu/3SgKNYoHD3x12pcTaoXwkA8dol9qYzIsvDE6cwBQyT305XOHDe5eNQ7R/HKtFA7G4z
- Ns+HF9+34lfD9rJnvYII7RMp+MmHQxay/YuBU3uOn2jadXY6GUzVPVraVV3Z9hqlBEo0Dv847xI
- 8DV8Q0nrH8Zr/FJRP6Q/xkGXPoJ6k4qBQiMLaAjHqomoPh1qSPw=
-X-Received: by 2002:a05:6000:2dc7:b0:4a5:bb9f:9c3c with SMTP id
- ffacd0b85a97d-4abb4c7ac0dmr77794221f8f.53.1796075933539; 
- Mon, 30 Nov 2026 13:58:53 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+ d=1e100.net; s=20260707; t=1796063387; x=1796668187;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+ b=2SzRM/pntD6SnSv1LM4QX1um2xdPQGWI3WsWw/0gzElcClMCmYjE6gtD2dV/YIehzI
+ dk6IUgCt6CjXHngYvNd59MAWpyVn8qDFP/NwwMCv4r45KXEPsSn0kONXFgsExBOj5d/Z
+ MYgHvQijHkRJf26VuuOijUcVfvq+lZwgcaBtG7B4KB5d3i8xF4Ecc7J7bHifCEr5E6iC
+ Micf7/Uv/VrjlcdOX4NLnrLqZcMzID2BaEDYngzZJLCy8BmhBriYy7sft7rR23dwMpfm
+ f3EWC3Pj+LUivf5Lr87i30c+w9e+thsvBvwpacZDBVrInkG+7JIhLJiURNDBrSab8H3j
+ TlDQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFFmQC0nMlAinsm/fNLvM1uPADC7TTsPlgzgV30axnVeFxOlWzjlIvaW6x8GKnRh9mRjs26GfosbMU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8nxiuT77m4P4IwMQ6R7/B0njXZUthWKvgSyO2CP7T7oYB33Wft
+ iKSrQ3npQsEAXMVhnK3zs3sy60s4zz47pbLMf13JK7lglC3tznT2tcPD
+X-Gm-Gg: AZFdTZdwQJ/wmvpsggJ4iXbcEkPsvmsVREHUmiSJRySWJcrZzzYRp1LOP6+FN9Q83qy
+ fZNOhejzW+xHgsukUfYa5nLS1JYUKvzH3zWtVTnfhP/E4RJrRU2872XV8AW3Q6CQ+odjCJqNLBQ
+ +bUU2uh9kkTBFEXZiWU8qFBvbZmieXEinX8qYz9WmsKhsECcJGkyKs88b79kOIsc6HAQlHH8pJ3
+ jI81oMTbCHAUV/sbCfH3Rh+a2huKXSmC9LOAD6EBHbkjr5pZ5sKlLqhBtPUEnspYhMwCq0tRuH5
+ GSSk6zqAmseSZLjCasoK+watZo1NdGM2gfpZmTd0OKpQKPM0oDLYNguogCMB1t8Gn7nld8vRC3V
+ LPP+s9Jhi+oe4n1JYeeW8RNjLPtfLZTk1e0HTTlwc92X0hQkC6ByFYH3X/5IfxuqvcznrMsXNc/
+ wqomJ/z8uNtYcHgXfSRzyUUPECDnxoFvlcvEH865/2LQgFsHiShsKvXrgeGbnYppcETzqbK+et9
+ Ad7Y9zjyhin9PP19aKiqONNbyBQvDNyNoPZp0iQfWoO2iDVDRIhfOytZGGV6qhbMlMsUBqb+wtt
+ MWXnZwa3zHSAP/VZo4qfken1W8ay5oRoIe2zuMWY
+X-Received: by 2002:a05:693c:87da:10b0:386:aaac:7017 with SMTP id
+ 5a478bee46e88-386aaac73a6mr25462222eec.26.1796063387363; 
+ Mon, 30 Nov 2026 10:29:47 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b9add26sm67416090f8f.44.2026.11.30.13.58.52
+ 5a478bee46e88-38566cd46c5sm127684682eec.11.2026.11.30.10.29.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:58:52 -0800 (PST)
-From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Mon, 30 Nov 2026 22:57:54 +0100
-Subject: [PATCH 5/8] drm/meson: handle primary plane zpos allocation
- failure
+ Mon, 30 Nov 2026 10:29:46 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mark Brown <broonie@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
+ Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH] staging: fbtft: fb_ra8875: replace udelay with usleep_range
+Date: Mon, 30 Nov 2026 18:29:13 +0000
+Message-ID: <20261130182913.247536-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-meson-g12a-osd2-v1-5-aa982300c20e@baylibre.com>
-References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-In-Reply-To: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Guillaume La Roque <glaroque@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075927; l=1076;
- i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=s1h49EDIKjIWpDmq/sKsch75lBV3sa18YSG0sLJwLbU=;
- b=VjI1pt8QI3B0kk5IKK8v2m08ORGoXU9vHSZWFw9th+toM29ex+ymD8+e5MdrBTSkWZwwqQxSs
- Nlhq+I/kyYzDK8hzieETcSDrbCCT/hHgNNvBd1MZynQLLOqoA9clFcD
-X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
- pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 01 Dec 2026 07:59:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -102,41 +85,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Return the allocation error and clean up the primary plane if its zpos
-property cannot be created. Otherwise probe succeeds without the property
-that describes the plane's fixed stacking order.
+Replace busy-waiting udelay(100) calls with usleep_range(100, 150) in
+write_reg8_bus8() since SPI transfers execute in sleepable process context.
 
-Fixes: fd311d880c76 ("drm/meson: Add zpos immutable property to planes")
-Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/gpu/drm/meson/meson_plane.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/staging/fbtft/fb_ra8875.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 3c73fd678fb2..1c65aedd3926 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -575,7 +575,11 @@ int meson_plane_create(struct meson_drm *priv)
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
+diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
+index 0ab1de664..edd467c6b 100644
+--- a/drivers/staging/fbtft/fb_ra8875.c
++++ b/drivers/staging/fbtft/fb_ra8875.c
+@@ -210,7 +210,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 	}
+ 	len--;
  
- 	/* For now, OSD Primary plane is always on the front */
--	drm_plane_create_zpos_immutable_property(plane, 1);
-+	ret = drm_plane_create_zpos_immutable_property(plane, 1);
-+	if (ret) {
-+		drm_plane_cleanup(plane);
-+		return ret;
-+	}
+-	udelay(100);
++	usleep_range(100, 150);
  
- 	priv->primary_plane = plane;
+ 	if (len) {
+ 		buf = (u8 *)par->buf;
+@@ -231,7 +231,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
  
-
+ 	/* restore user spi-speed */
+ 	par->fbtftops.write = fbtft_write_spi;
+-	udelay(100);
++	usleep_range(100, 150);
+ }
+ 
+ static int write_vmem16_bus8(struct fbtft_par *par, size_t offset, size_t len)
 -- 
-2.34.1
+2.43.0
 
