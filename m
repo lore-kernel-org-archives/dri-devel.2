@@ -2,50 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC460606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CC8606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MoqedApd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehMkNMZy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F6CF10E74C;
-	Tue,  1 Dec 2026 17:16:56 +0000 (UTC)
-Received: from mta0.migadu.com (out-231.mta0.migadu.com [91.218.175.231])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B014210E9E7
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 17:16:49 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=6Z3avfNNt+bA3WipeNg8Ym8/e8pBi4MRiBvO7Zhsek8=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796145407; v=1; x=1796750207;
- b=MoqedApdYSUwrrsmIfCuMT39pUJ3DFYe+JXPbyC75G2tbGMB5v3gjL3lCq6bOdn+X0SQVDko
- LOGIfUr0zuCTjt7PJE16W03Ba7rU2Y3iGCFnM9RpqMU6PRqAbvERo/4EW//5ecmFgVAmLVCsGlD
- nmg8pPkKHQQWWGYckY3yudf8=
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 880de5b3446ec2b6;
- Tue, 01 Dec 2026 17:16:47 +0000
-X-Mizu-Trace-ID: 880de5b3446ec2b6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 01 Dec 2026 12:16:21 -0500
-Subject: [PATCH v3 2/3] udmabuf: map huge page backed ranges with PMDs
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
-References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-To: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
-Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
- Natalie Vock <nat@pixelcluster.dev>
-X-Mailer: b4 0.13.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A96B810EA06;
+	Tue,  1 Dec 2026 17:16:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DFE210EA06
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 17:16:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 72D6744385;
+ Tue,  1 Dec 2026 17:16:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFFA71F00919;
+ Tue,  1 Dec 2026 17:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796145411;
+ bh=XKoAaVW3YaIO4aRBjFq/1VNeGxh+Pe/DA/G7FAWTZHY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ehMkNMZywUrBgil2lIIq+ChR+6YbwUdSrVsYj9YSoJ0pBGbcMEtIo3wbF1uSJqQG1
+ QsJ8bHID+SGD6maSMNY56Vx5N+E0OLQ8Gi7RIvQ3lXKdafyTJSjm31BZ/k8EI+seIY
+ yzpu3hdLaBl+h5tK5b3fCmsBdMQQwxLnCjLtpRXSYaH2ITp/Hm9nqR4XeagQyU45St
+ /ZoC+eZuD+ky8sWC1qi2/1MEb1bzs2AsaYWrrqqpQOLKcv0O6P/fom2JkzwLlpqqVu
+ ih/CVbv0r+Bv7/xM0zw992OPcDphTMQst/Dd/CEZXcJsBc8dDRqhu3SyGCn/LhWghZ
+ GhMBhxaUzuIEQ==
+Message-ID: <sashiko-outbox-243800@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback
+ for dma-buf iterators
+To: "Nitesh Shetty" <nj.shetty@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, nvdimm@lists.linux.dev,
+ linux-ext4@vger.kernel.org, tytso@mit.edu, media-ci@linuxtv.org
+In-Reply-To: <20261201155938.3028275-10-nj.shetty@samsung.com>
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
+ <20261201155938.3028275-10-nj.shetty@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 17:16:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,166 +51,93 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-QEMU and crosvm hand guest memory to the host renderer and display as
-udmabufs for virtio-gpu blob resources. The guest memory is a memfd that
-is often backed by 2 MiB huge pages, and the host process mmap()s the
-dma-buf to access it with the CPU.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iomap: blocking -EAGAIN on -EBUSY in __iomap_dio_rw() breaks
+  XFS and IOPOLL
+--
 
-udmabuf maps every page with its own PTE: the first fault inserts a PFN
-for each 4 KiB page of the whole VMA. Mapping and touching 4 GiB this way
-takes over 200 ms and a million PTEs, although the memory behind it is
-2048 huge pages.
+commit e6c38297f83152550306506a0aa0d60de11399b1
+Author: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-Add a ->huge_fault() handler that maps a PMD-sized range with one PMD when
-it is backed by an aligned run of contiguous PFNs, and falls back to PTEs
-otherwise. Limit the pre-mapping on a fault to the PMD-sized range of the
-fault, so that it stays within one page table and never covers a range that
-is mapped with a PMD. Buffers backed by 4 KiB pages now take a fault for
-each PMD-sized range rather than one for the whole VMA, about 1.5 us each,
-or under 1 ms per GiB. The THP settings in sysfs don't apply to VM_PFNMAP
-mappings, so only MADV_NOHUGEPAGE and PR_SET_THP_DISABLE stop the PMD
-mappings.
+iomap: don't ask for a buffered fallback for dma-buf iterators
 
-This depends on the series "mm: fix races between huge and non-huge
-faults in PFN mappings", which keeps a PTE fault that races with a PMD
-fault on the same range, after THP was disabled, from hitting a
-VM_BUG_ON or failing with VM_FAULT_OOM.
+This commit updates __iomap_dio_rw() so that dma-buf iterators do not
+return -ENOTBLK to request a buffered I/O fallback, instead mapping page
+invalidation -EBUSY failures to -EAGAIN and zero-progress -ENOTBLK
+callbacks to -EOPNOTSUPP.
 
-Mapping a udmabuf over a memfd filled with data and reading a byte of
-each 4 KiB page through the mapping, base and patched kernels alternating
-over 6 rounds of 5 runs (7 runs for shmem 4K), median of the per-round
-medians and range in parentheses; nothp marks a task with
-PR_SET_THP_DISABLE set:
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index 1cd907204501f..be7f3ef57d8a4 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+[ ... ]
+> @@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *=
+iter,
+>  					 * the caller tries again.
+>  					 */
+>  					ret =3D -EAGAIN;
+> +				} else if (iov_iter_is_dmabuf_map(iter)) {
+> +					/*
+> +					 * a busy folio is transient, let the
+> +					 * caller retry the direct write
+> +					 */
+> +					if (ret =3D=3D -EBUSY)
+> +						ret =3D -EAGAIN;
+>  				} else {
+>  					/* fall back to buffered write */
+>  					ret =3D -ENOTBLK;
 
-  backing         size         before (ms)         after (ms)   change
-  hugetlb         256M    12.7 (12.6-13.9)      0.9 (0.9-0.9)     -93%
-  hugetlb           1G    50.5 (50.5-50.9)      3.7 (3.6-3.7)     -93%
-  hugetlb           4G       201 (201-202)   13.8 (13.5-13.9)     -93%
-  hugetlb           8G       402 (402-403)   26.8 (26.3-27.0)     -93%
-  shmem THP         1G    50.6 (50.6-50.8)      3.7 (3.6-3.7)     -93%
-  shmem THP         4G       201 (199-203)   13.7 (13.3-13.8)     -93%
-  shmem 4K          1G    50.5 (50.0-50.6)   51.4 (51.2-52.1)      +2%
-  shmem 4K nothp    1G    50.5 (50.2-50.7)   51.4 (51.1-51.5)      +2%
-  shmem 4K          4G       202 (201-202)      204 (204-205)      +1%
+[Severity: High]
+Can mapping -EBUSY to -EAGAIN when IOCB_NOWAIT is clear trigger an
+ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned()?
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/dma-buf/udmabuf.c | 73 +++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 68 insertions(+), 5 deletions(-)
+When IOCB_NOWAIT is not set, kiocb_invalidate_pages() blocks on
+writeback and returns -EBUSY from invalidate_inode_pages2_range() if a
+folio in the target range remains pinned or dirty.  For a sector-aligned
+but block-unaligned blocking direct write in XFS, the exclusive retry
+pass clears IOMAP_DIO_OVERWRITE_ONLY and assumes -EAGAIN can only come
+from the initial overwrite-only attempt:
 
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 018937435356e..dd98d5a1b69fc 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -44,12 +44,67 @@ struct udmabuf {
- 	struct miscdevice *device;
- };
- 
-+#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
-+/*
-+ * Return whether the PMD-sized range of @vma at @addr is backed by one aligned
-+ * run of contiguous PFNs, which can then be mapped with a single PMD.
-+ */
-+static bool udmabuf_pmd_mappable(struct vm_area_struct *vma, unsigned long addr,
-+				 unsigned long *pfn)
-+{
-+	struct udmabuf *ubuf = vma->vm_private_data;
-+	const pgoff_t nr = PMD_SIZE >> PAGE_SHIFT;
-+	unsigned long first;
-+	pgoff_t pgoff, i;
-+
-+	if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP))
-+		return false;
-+
-+	if (!IS_ALIGNED(addr, PMD_SIZE) || addr < vma->vm_start ||
-+	    vma->vm_end - addr < PMD_SIZE)
-+		return false;
-+
-+	pgoff = vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
-+	if (pgoff >= ubuf->pagecount || ubuf->pagecount - pgoff < nr)
-+		return false;
-+
-+	first = page_to_pfn(ubuf->pages[pgoff]);
-+	if (!IS_ALIGNED(first, nr))
-+		return false;
-+
-+	for (i = 1; i < nr; i++) {
-+		if (page_to_pfn(ubuf->pages[pgoff + i]) != first + i)
-+			return false;
-+	}
-+
-+	*pfn = first;
-+	return true;
-+}
-+
-+/*
-+ * The THP settings in /sys/kernel/mm/transparent_hugepage/ don't apply to
-+ * VM_PFNMAP mappings, so this is called even when THP is set to "never".
-+ * Only MADV_NOHUGEPAGE or PR_SET_THP_DISABLE keep it from being called.
-+ */
-+static vm_fault_t udmabuf_vm_huge_fault(struct vm_fault *vmf,
-+					unsigned int order)
-+{
-+	unsigned long pfn;
-+
-+	if (order != PMD_ORDER ||
-+	    !udmabuf_pmd_mappable(vmf->vma, vmf->address & PMD_MASK, &pfn))
-+		return VM_FAULT_FALLBACK;
-+
-+	return vmf_insert_pfn_pmd(vmf, pfn, vmf->flags & FAULT_FLAG_WRITE);
-+}
-+#endif
-+
- static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- {
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct udmabuf *ubuf = vma->vm_private_data;
- 	pgoff_t pgoff = vmf->pgoff;
--	unsigned long addr, pfn;
-+	unsigned long addr, end, pfn;
- 	vm_fault_t ret;
- 
- 	if (pgoff >= ubuf->pagecount)
-@@ -61,11 +116,16 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- 	if (ret & VM_FAULT_ERROR)
- 		return ret;
- 
--	/* pre fault */
--	pgoff = vma->vm_pgoff;
--	addr = vma->vm_start;
-+	/*
-+	 * Pre-fault the rest of the PMD-sized range of the fault. Staying
-+	 * within its page table keeps the walk off the ranges that
-+	 * udmabuf_vm_huge_fault() maps with a PMD.
-+	 */
-+	addr = max(vma->vm_start, vmf->address & PMD_MASK);
-+	end = pmd_addr_end(vmf->address, vma->vm_end);
-+	pgoff = vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
- 
--	for (; addr < vma->vm_end; pgoff++, addr += PAGE_SIZE) {
-+	for (; addr < end; pgoff++, addr += PAGE_SIZE) {
- 		if (addr == vmf->address)
- 			continue;
- 
-@@ -89,6 +149,9 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- 
- static const struct vm_operations_struct udmabuf_vm_ops = {
- 	.fault = udmabuf_vm_fault,
-+#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
-+	.huge_fault = udmabuf_vm_huge_fault,
-+#endif
- };
- 
- static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+fs/xfs/xfs_file.c:xfs_file_dio_write_unaligned() {
+    ...
+retry_exclusive:
+		iolock =3D XFS_IOLOCK_EXCL;
+		flags =3D IOMAP_DIO_FORCE_WAIT;
+    ...
+	ret =3D iomap_dio_rw(iocb, from, &xfs_direct_write_iomap_ops,
+			   &xfs_dio_write_ops, flags, NULL, 0);
 
--- 
-2.43.0
+	/*
+	 * Retry unaligned I/O with exclusive blocking semantics if the
+	 *DIO layer rejected it for mapping or locking reasons. If we are
+	 * doing nonblocking user I/O, propagate the error.
+	 */
+	if (ret =3D=3D -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
+		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
+		xfs_iunlock(ip, iolock);
+		goto retry_exclusive;
+	}
+    ...
+}
 
+Returning -EAGAIN on the retry_exclusive pass trips this ASSERT and
+loops back to retry_exclusive indefinitely while the folio stays busy.
+On an io_uring ring configured with IORING_SETUP_IOPOLL, returning
+-EAGAIN to a blocking io-wq worker similarly causes io_write() and
+io_wq_submit_work() to spin retrying io_issue_sqe().  Leaving ret as
+-EBUSY returns the invalidation failure directly to the caller.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201155938.3028=
+275-1-nj.shetty@samsung.com?part=3D9
