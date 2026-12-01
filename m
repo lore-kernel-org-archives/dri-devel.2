@@ -2,83 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C88F606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433A9606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMf+0pSV
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dJHTopUo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EDEB10FFE6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3928B10FFE8;
 	Wed,  2 Dec 2026 09:30:33 +0000 (UTC)
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com
- [209.85.214.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A37010F7C3
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 11:04:58 +0000 (UTC)
-Received: by mail-pl1-f173.google.com with SMTP id
- d9443c01a7336-2f04fab527eso86901645ad.0
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 03:04:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796123098; x=1796727898; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=tNzP2Cbz4pA3Ba7D8KwRcPS2uw0/kyffMbbVrdzRO2c=;
- b=AMf+0pSVACfTtAnW0mkY0bg0iRJbIDC+TkZAq1QpumLIuzW3+34ggYZdAeAaGYrwt6
- UYZhZtP5bLZz+NLO4uWw3NmCISdPOZQEV4Ym9mou2mX9fb0b2IDFbWsN6bQKkt9tTRRm
- TdPjuwPruERDBPE1V0JMn1rNVDaMTvJ/wEGOdOwLbmUTm2Jf6+YNbR2QojUj3B3/KUe0
- 6pU2PblxdsELBk+CWNBHzfLpwvxkVHs5kyA2mGzvs+2TWMJ2ZVVGVNCdQ7kR4e/eFflR
- Bvm2RJPweKtgPvhEul1AFhZOHV/4AEGaDgzuhh4L4L4zntccrRvDfxO7Fkf42GHtA85Q
- UlRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796123098; x=1796727898;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=tNzP2Cbz4pA3Ba7D8KwRcPS2uw0/kyffMbbVrdzRO2c=;
- b=qEnwvnx2w2ZxXh/t+h7+c71tK6u/HIzl3wIyPRj8/eGT6/04a1wI/b7ch24LZhivZc
- WVt2nfJKvwOgeYTyAII3pH/5mUBBsz51V4EAEi80rBziCe9nyUPTuJuLyQdnw5eUe88g
- zPy2uQsyMcZzCdyI5QOuZrhzWLnDzimbqJVLys4g4Gu25R4AiPTq/EHIgJ2Vsr3dKEQD
- pvrq9hihj2xC46EoNZYxgO49fg8DSweXi1FVkGS9BRIi9fDFAOCWZjHelBBuH+6LQVAW
- 68bPSqEUv1+1FqisOozCHIikCndbLKV4oXymQtC6Di1zkmlzXmxqp5/Lwha1r5LekjXs
- 3EXg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGTP83HlY6Foisfasj1uLMwrrsvCRboIscLfs96Udha6SUaRgsYQ2APM1qaiB4F6XAPa2bOmQI2EVA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9l8r/Tq3F/Zgjvn5gDrzDTngFc4PjPOzM8mU3bnuvxUBxAwc2U
- 39jnbEW3/M7YPLSE9TKyGE66yHNxiMhdqKa/4h1FEMtGJeHT0T3Dwcv0
-X-Gm-Gg: AZFdTZcY1YCaHzLy6/Jt2NG0ezpD3sfG/O0bsVzlHx0KaMnUJVLY3+7nStZjmknedhJ
- /T2q8L+gBSHxJ3/jYsnm7+WtWwPl/dLRWQAFJKl9WfxJCDjur6KdtQNGrmzHjWwcxI649vd5KKL
- pfl5T+pW6GwW07UM0GehtuiL47F2GKfZroivDcXMy7y+j1Z8ZRPR9rENP2qZDmwYMaat0Pnmqqc
- Qt74VAEPujm12hSgpt4+MUr8vkHwwN3EpwQNWELNrKUjGy1+gX2M+8MPkt9kNA9bQ8kxxTnySus
- JpPELRC256txf2HdloV9FocTB8laWOZPvUgt53JiLDQMv268XMYBoy2OTXAIvtj8fYB8iIx7IRO
- 6ZgweJTkQloktzGSXA6VNV0KmpNOpTbdDcHMTS+DMKeFNMzbsXwBUQfEvdYZWqLEjath4aIoUYB
- 5q8VvIOyRMd1nY605ukQkNqtD8pg7qQe6Lpsy3IviO7fPDeIZliCk+2PUwtZUUA9HSp3QCzJYs4
- wySW8bSkv1ACo7/jmo5pzaH08YSWi52SE5bptD/YPK8/IE5Kjy/vJtqeeKBcCDrqHaINYtaC/SK
- fXsQAvAdamUA+eMwK8aWO4XfrZpqVi/63uKzw+75GZ8MKs6T34iduJCFS0uxdh84qlCAmTOkew4
- 5Ehr48hlsH+VYMMlTpvhcJgHIdeXl
-X-Received: by 2002:a17:902:e847:b0:2ef:cf8a:622f with SMTP id
- d9443c01a7336-2f03f1cf5d7mr387205125ad.17.1796123097510; 
- Tue, 01 Dec 2026 03:04:57 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net.
- [36.226.254.86]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f0b8a43768sm123705455ad.31.2026.12.01.03.04.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 03:04:57 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Melissa Wen <melissa.srw@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/client: limit cloned connectors per CRTC in
- drm_client_pick_crtcs()
-Date: Tue,  1 Dec 2026 19:04:53 +0800
-Message-ID: <20261201110454.893486-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
-In-Reply-To: <20261201053831.878886-1-rongh7426@gmail.com>
-References: <20261201053831.878886-1-rongh7426@gmail.com>
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 54A5310E2FC
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:54:07 +0000 (UTC)
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+ by mailout1.samsung.com (KnoxPortal) with ESMTP id
+ 20261201165405epoutp01a8d233a898fcf445686289911d365eea~tL34k-pUP1656516565epoutp01S;
+ Tue,  1 Dec 2026 16:54:05 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com
+ 20261201165405epoutp01a8d233a898fcf445686289911d365eea~tL34k-pUP1656516565epoutp01S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796144045;
+ bh=ktPtYfAJpuiyNC4wEaL4wdfUH0OydyO3jY9f4MiARNE=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=dJHTopUojTeKQTZw5ciBxtzQP9bJTrR856ZViNSgQRR8HwuWsm3T8yS01CCzsIE//
+ n9qkYjnfx8bdQX0fUykcw01Gqxjam/Ujw7GS+PrXly0ymf+/0AhNVwf4n3jUy1lkM1
+ vAMlLxX4mr0B34N6faT2soQQiMnOJPnUa7MMWP1E=
+Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+ epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+ 20261201165404epcas5p34aafe17dbcabd6cb7edbdde90cdba1b6~tL335QdZN0251802518epcas5p3F;
+ Tue,  1 Dec 2026 16:54:04 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.88]) by
+ epsnrtp01.localdomain (Postfix) with ESMTP id 4jf6Rb3dx5z6B9m7; Tue,  1 Dec
+ 2026 16:54:03 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+ epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3~tLKJwnmZV0246502465epcas5p1L;
+ Tue,  1 Dec 2026 16:01:42 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+ epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160138epsmtip15f7732c00a3dc9ba4df1128a7ada28d5~tLKFqfrPF0808308083epsmtip1Y;
+ Tue,  1 Dec 2026 16:01:38 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+ <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+ Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
+ <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
+ <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
+ <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+ <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+ Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
+ <nj.shetty@samsung.com>, Anuj Gupta <anuj20.g@samsung.com>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 01/13] block: factor out bdev_init_dma_buf_io_ctx()
+Date: Tue,  1 Dec 2026 21:29:21 +0530
+Message-Id: <20261201155938.3028275-2-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3@epcas5p1.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,16 +89,111 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-As Sashiko noted, the fixed limit of eight cloned connectors and the
-warning came in with d81294afeecd; before that each CRTC's connector
-array was sized by the max_conn_count the driver passed in. So this
-should carry:
+Move the block device setup into bdev_init_dma_buf_io_ctx(), so file
+systems can use it for the device backing a file.
 
-Fixes: d81294afeecd ("drm/fb-helper: Remove drm_fb_helper_crtc")
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+---
+ block/bdev.c           | 24 ++++++++++++++++++++++++
+ block/fops.c           | 10 +---------
+ include/linux/blkdev.h |  3 +++
+ 3 files changed, 28 insertions(+), 9 deletions(-)
+
+diff --git a/block/bdev.c b/block/bdev.c
+index f20f91b3176e..a949b3d0d97e 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -17,6 +17,7 @@
+ #include <linux/blkpg.h>
+ #include <linux/magic.h>
+ #include <linux/buffer_head.h>
++#include <linux/dma-buf-io.h>
+ #include <linux/swap.h>
+ #include <linux/writeback.h>
+ #include <linux/mount.h>
+@@ -60,6 +61,29 @@ struct block_device *file_bdev(struct file *bdev_file)
+ }
+ EXPORT_SYMBOL(file_bdev);
+ 
++/**
++ * bdev_init_dma_buf_io_ctx - set up a dma-buf I/O context for a block device
++ * @bdev:	block device the context is set up for
++ * @ctx:	context to initialise
++ *
++ * Used by block device files, and by file systems for the device holding
++ * a file's data.
++ *
++ * Return: On success zero is returned, negative error code on failure.
++ */
++int bdev_init_dma_buf_io_ctx(struct block_device *bdev,
++			     struct dma_buf_io_ctx *ctx)
++{
++	struct gendisk *disk = bdev->bd_disk;
++
++	if (ctx->dmabuf->size > UINT_MAX)
++		return -EINVAL;
++	if (!disk->fops->init_dma_buf_io_ctx)
++		return -EOPNOTSUPP;
++	return disk->fops->init_dma_buf_io_ctx(bdev, ctx);
++}
++EXPORT_SYMBOL_GPL(bdev_init_dma_buf_io_ctx);
++
+ static void bdev_write_inode(struct block_device *bdev)
+ {
+ 	struct inode *inode = BD_INODE(bdev);
+diff --git a/block/fops.c b/block/fops.c
+index 084379778413..f017bd1e01b2 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -19,7 +19,6 @@
+ #include <linux/iomap.h>
+ #include <linux/module.h>
+ #include <linux/io_uring/cmd.h>
+-#include <linux/dma-buf-io.h>
+ #include "blk.h"
+ 
+ static inline struct inode *bdev_file_inode(struct file *file)
+@@ -1005,16 +1004,9 @@ static int blkdev_mmap_prepare(struct vm_area_desc *desc)
+ static int blkdev_init_dma_buf_io_ctx(struct file *file,
+ 				      struct dma_buf_io_ctx *ctx)
+ {
+-	struct block_device *bdev = file_bdev(file);
+-	struct gendisk *disk = bdev->bd_disk;
+-
+ 	if (!(file->f_flags & O_DIRECT))
+ 		return -EINVAL;
+-	if (ctx->dmabuf->size > UINT_MAX)
+-		return -EINVAL;
+-	if (!disk->fops->init_dma_buf_io_ctx)
+-		return -EOPNOTSUPP;
+-	return disk->fops->init_dma_buf_io_ctx(bdev, ctx);
++	return bdev_init_dma_buf_io_ctx(file_bdev(file), ctx);
+ }
+ 
+ const struct file_operations def_blk_fops = {
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 63c6e43ecdda..8b69a66b67df 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -1674,6 +1674,9 @@ struct block_device_operations {
+ 	int (*alternative_gpt_sector)(struct gendisk *disk, sector_t *sector);
+ };
+ 
++int bdev_init_dma_buf_io_ctx(struct block_device *bdev,
++			     struct dma_buf_io_ctx *ctx);
++
+ #ifdef CONFIG_COMPAT
+ extern int blkdev_compat_ptr_ioctl(struct block_device *, blk_mode_t,
+ 				      unsigned int, unsigned long);
+-- 
+2.47.3
+
