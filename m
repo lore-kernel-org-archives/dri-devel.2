@@ -2,85 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E86D606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1477606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UjkDrK3c
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=iud1djhQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A258A10FFAC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E123D10FFB7;
 	Wed,  2 Dec 2026 09:30:26 +0000 (UTC)
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F3B010F7B5
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:49:18 +0000 (UTC)
-Received: by mail-dy2-f9.google.com with SMTP id
- 5a478bee46e88-3678f64d078so13278330eec.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 02:49:18 -0800 (PST)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2476E10E3A2
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:27 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-48e20ed3b9dso10491271f8f.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796122158; x=1796726958; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=sf1tG74bGYBEsZveviYvmaqSxSbnQyhRyYm4YMGtoH0=;
- b=UjkDrK3cVafI8ECBAC8VhCJiyTrZQNFxWha37zebMNTZBcjG9tCox1rsgKN4D99el6
- 3rX0ZAIYomP3Dwq87JrApm3QsVc9LuSZIIKrfHYEMdB+eqlr5oXSKCay6nTlmO3AP2XW
- S35+OJie/y5nsj1nLUIhB4VD9pxDy+7kAhOEOK1uvAsMey5PLqJS8XYX32gS7XioNSMc
- 5Fxb/I+0SifEn16lMXBgM6kvJeN8YDaGwTWWyuhPf4dv3BQJgJQSyGHafwvArdpZpc6c
- lLt6uIZ2WH91GGBxIHvlqoHWv+YAQ1jUDhjP5xdwgeksqueU8/+gs3HGbX4SZeztNzh5
- Yp0Q==
+ d=arduino.cc; s=google; t=1796130745; x=1796735545; darn=lists.freedesktop.org;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=wFj7iFgLgK8CU3FL3KyUWwJV+ezD4EmS1gZ8IxRYRs0=;
+ b=iud1djhQ2d3j/o8FKI4MDqoVslRm14u6vJ+5bsjk+pmBz7/tocTVFN1wZUHxd+OaGF
+ NKr8laYpBFu9rY9DZIWhnDuXnNKAxIjVGJJ/I48np/MO98dWCq1Mu9zJjhSXM8sUoJKP
+ M2tgsaSxOid0eF6K5nsvK4AfSErMvRxND2dow=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796122158; x=1796726958;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sf1tG74bGYBEsZveviYvmaqSxSbnQyhRyYm4YMGtoH0=;
- b=CW7prpM9dnHnuwsARC4o3rqLeLkTLsxS9S50VyJD4aGuTx9CVM45Wh10FtT4kowEVd
- lYB3IpTiqBVJ2rPBlKL7VwsaUuCQylC6/SFQUgypvRWmM4grVfzddvCQDq+HTXBbU1DK
- KNnNY1/+r2sN6hlpAg0W2BruJ1nYPf9ej7tChr0vtPe0D74gygB2E9XN5ThcP9WKRaIe
- DRVwadEb/nHaHW5P5PFd94WFRb5jH3teWAYycWRciHKDSRJ9FEVPA8Zqlmi36fRXPNhE
- P+9DIYvcIPGmbs5u24lXZE3KhDmq4EsP4Xzrzhbm9seG5fYxIRVjQOd7IU82QpMJotMT
- 2UyA==
+ d=1e100.net; s=20260707; t=1796130745; x=1796735545;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=wFj7iFgLgK8CU3FL3KyUWwJV+ezD4EmS1gZ8IxRYRs0=;
+ b=XypPq7cOODT3OhpiKvwKuGZi0Y18FkSZB/xG+eIGmN8n8pSt5Zagpia+9DgoXhWQLM
+ rKyV5rqpo9Wnnb95d9JCKILANwd8mT0/1F/Ojlgl5d2KwZv+TiahRdEdcZU6nYT6mxnz
+ /za3ENoNNAmIaa0BaUX5c8n6GbNpWB14y2cNYzxsYRZfuZlSFuGOhsSTip/fr0339/XR
+ AxFmM8F4t4i9RfAoKT7Gx2n44jbUEsmi1F6o0S6KsmIjmKh49xC1PvVSfDmwJhRPdiEb
+ dvna5MqW9mMVt7rbBkkm4y2C4/gUvDP8fNOvnAroZWDBEIXh/d4UZKDw4JEhqRnfBwIY
+ 80pA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGEbu34+l6FNH4jroFbPLw05+KIW4R1YEtWOwxkD39Ps8hT/m91/fghdJFoJuja/n0lLqlG/QmpD4o=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+KwTezcjy2W5G+2MXfoch63evgqeOH3BTQ5xnuxPnqAjPnBJ4p
- FvhSBq/pXEIz5r5tuOBUNjGbBMFGC2GJv31C8cyISZmBaOYAf1K+hrE=
-X-Gm-Gg: AZFdTZeTnDerE9lYi8f9ehuw8vFEDKqO2qrLJt5o+CT7i885i0PN2ByUgm4EDHvzwpr
- mDSpY5ZOp+9doNGESdtUbklW+W8v0kcCJjzDbz2/GWCoqytUxnSYDF1evFRZKIRViRMP3lnPvOr
- O6AryCdav3KwfmMNQWZPH16BT4CJIsILR+rAKe7uY5ojC4udTpz7C8/y/Ss1Vku11lE5dpTEK8p
- j3huByPK1WoGDddbXya3K3Nu9i02rY73cty8yI+gOQN/dYWUec5CAFl67dGwgtvikbrsC3Qcu3q
- BB9zYqgc2c9nhLRhujncrutdeHNItpTpZrR67S/DPy6rREcC2KApGqVME0gzpKLEWWyiDYCNeSb
- zXONat2VX1lpGmSJlIMZQsPzUgaMDawT/AhUK03kQ/Z4Qo92sKIgRF3d8cNpLK4cE9dlc1a02+I
- KoeR8IZllaeD1i9UBYUmhZcF28Swr3AhrTQkKQNbG0NQO/KbjxEHHU2ZgHxr5+vyzrQ4Ho+x0Ou
- HEl34v37GOEudJGZeem493mFneKOW8JczNJi+oWRnWxdeaNh/nM0J/pWzFazYkZIGB6EUJpYiIP
- AWkq2aZuLLOZpGLSzAc4
-X-Received: by 2002:a05:7300:f789:b0:386:abe8:32b0 with SMTP id
- 5a478bee46e88-386abe835b7mr30126252eec.8.1796122157364; 
- Tue, 01 Dec 2026 02:49:17 -0800 (PST)
-Received: from localhost ([2a09:bac1:3680:40::243:9e])
+ AL+hErF9/WPUyN/WDUWnWxBJgGEs2a83dfpMJzwF9x2/HFhPtaArnASa3z68W5SoEkuvwjW+dmOUSZctrSw=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/ZzHJw7WZt9kWRa0Blq+ijSbXBBGaM6g5TsmHr9I/7j5NS9HkA
+ dMTz6or+eITUTfHwzPCj+BHKB5dp0Wh+K8Q7p73yneKs66LSVN4RjXyZZFs2+41PcEp9p+nj/tU
+ UXR52kjoOYuZwrlVwm+idiFwloqpx0tSOJgM7W2b25FGRNRohFfGnyRdrBrij0vk=
+X-Gm-Gg: AZFdTZc7Fw2+P1/K7UubRyGTJD8hTcm+kMIaTcG6Gmx9pfpY5cIqY+XKmWYHymGNGJR
+ vVelDvD6mVTvLkFK1rzGMyw/PiYsidUHwG+akIRO6R9pudFtn5+JRKt3guNWVR+b52mqIIs5xG9
+ w5yx20weJ8wmG25AjM/47oIbASCGhP3XGPixMrdo5qZnv7wBERirKHvB4GOpNMTVrVXU78NviZx
+ 6zm5q19URP7AqYaRE/gxxPPyadft1Mj86Mk0J5Zoa6A/Ni41cX18deYUnxrQLX0jkTgIq3OlhSs
+ GCCPj+SjVjY1TUDqIZ6AFtXO+3H8ZzaDZPFprEL/av7VsuqIX6zckyQm3LoAJAV1IkCqMcBvVmb
+ rn/nDP0oqjHmyAqJ3cmhJJwXMjJta02nEuroI8ZCSNrNIqoEPV1nFaiVOGl70DAyjaXg0GG/w/T
+ rnefXAsarUmRvDNQwa3aBikyvRl+9/RBU2dvfgoBOyDTW9vCnMMYSEeUBu0Qb2mnbK67EFD+bBt
+ pwgk1HDEA2G4pEsyjK2svJN+/IpmxmAKqEMRKFc0KsqvB4bOMDwLbrcP5KDU8KGbm0EzqUIqQkC
+ tLJw4kEmbj/Ld8Gwd3Bv2/Irzn26w0Qv0qeuSJ8X34HgxH6jfxEc2JAnKUUcRA==
+X-Received: by 2002:adf:e014:0:10b0:4a6:b87:d799 with SMTP id
+ ffacd0b85a97d-4abb400bb42mr53075997f8f.17.1796130745367; 
+ Tue, 01 Dec 2026 05:12:25 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-386b9bdafb5sm74962060eec.9.2026.12.01.02.49.12
+ ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 02:49:17 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
- Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- quic_bkumar@quicinc.com, quic_chennak@quicinc.com,
- dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH 1/2] misc: fastrpc: query the dsp capabilities during
- probe time
-Date: Tue,  1 Dec 2026 16:18:37 +0530
-Message-ID: <20261201104847.46613-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127-master-v1-1-f998ec22497b@oss.qualcomm.com>
-References: <20261127-master-v1-1-f998ec22497b@oss.qualcomm.com>
+ Tue, 01 Dec 2026 05:12:25 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Alexey Klimov <alexey.klimov@linaro.org>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>,
+ stable@vger.kernel.org,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH 2/6] ASoC: codecs: pm4125: add compander channels to the RX
+ channel table
+Date: Tue,  1 Dec 2026 14:12:05 +0100
+Message-ID: <20261201131212.161224-3-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,122 +90,80 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:26:38PM +0530, Anandu Krishnan E wrote:
-> 	/*
-> 	 * Linked into cctx->users so fastrpc_rpmsg_remove() can abort us
-> 	 * via fastrpc_notify_users() instead of waiting out the timeout.
-> 	 */
+From: Riccardo Mereu <r.mereu@arduino.cc>
 
-I think this abort path currently deadlocks, and that the series makes
-an existing bug much easier to reach rather than introducing one.
+The HPHL_COMP and HPHR_COMP switches pass PM4125_COMP_L and
+PM4125_COMP_R as channel index to pm4125_connect_port(), but
+pm4125_sdw_rx_ch_info[] only has entries for PM4125_HPH_L and
+PM4125_HPH_R. The lookup reads past the end of the table and the port
+number it returns is used, minus one, to index sdw_priv->port_config[].
+That writes outside the array, onto the fields around it, including
+the sruntime pointer just before it.
 
-The work links fl onto cctx->users and then calls
-fastrpc_get_info_from_dsp(), which goes through
-fastrpc_internal_invoke() -> fastrpc_context_alloc(), and that puts a
-ctx on fl->pending. So for as long as the query is outstanding, the
-throwaway fl is on cctx->users with a non-empty fl->pending. That is
-exactly the state fastrpc_notify_users() walks, and on this base it
-does:
+On the Arduino UNO Q this crashes in two ways: when alsactl restores
+the compander switches at boot,
 
-  fastrpc_notify_users():            spin_lock(&user->lock);
-  fastrpc_context_schedule_put_work(): spin_lock(&ctx->fl->lock);
+  Unable to handle kernel write to read-only memory at virtual address ffff0000c7e3a0e0
+  pc : pm4125_connect_port.isra.0+0x2c/0x78 [snd_soc_pm4125]
+  lr : pm4125_set_compander+0x84/0xa0 [snd_soc_pm4125]
 
-with ctx->fl == user, since fastrpc_context_alloc() sets ctx->fl to the
-same fl it links the ctx onto. Same spinlock twice on one CPU, and
-fastrpc_rpmsg_remove() is holding cctx->lock with interrupts masked
-while it does this, so it is a hard lockup rather than a stall.
+and on the next hw_free after a compander switch changed the stream
+pointer:
 
-Vinayak's "misc: fastrpc: make put_work scheduling lock-free" fixes
-that lock, and I think this series needs it underneath rather than
-alongside: both are based on a9c48428cbd8 and neither mentions the
-other. That patch now carries Ekansh's Reviewed-by and a Tested-by
-from Shawn Guo, who hit the same deadlock on Nord and reports it
-firing on every remoteproc stop of a DSP with an active fastrpc user,
-so none of this is theoretical.
+  Unable to handle kernel paging request at virtual address ffffffffffffffe0
+  pc : sdw_slave_port_free+0x48/0x110 [soundwire_bus]
+  lr : sdw_stream_remove_slave+0x3c/0x74 [soundwire_bus]
+  Call trace:
+   sdw_slave_port_free+0x48/0x110 [soundwire_bus] (P)
+   sdw_stream_remove_slave+0x3c/0x74 [soundwire_bus]
+   pm4125_codec_free+0x2c/0x40 [snd_soc_pm4125]
+   snd_soc_dai_hw_free+0x54/0x68 [snd_soc_core]
 
-Worth noting how much this series changes the exposure. Today you need a
-userspace process with an invocation in flight at unbind time. With
-this series the driver itself has an invocation in flight on every
-probe, for up to the full timeout, and the mechanism it deliberately
-relies on to be aborted is the one that hangs. An unbind shortly after
-bind would hit it.
+The driver already defines PM4125_COMP_PORT. Add the two compander
+channels on it to the RX table, as wcd937x does.
 
-There is a third change in this area now, too: Shawn Guo's "misc:
-fastrpc: Keep compute-cb devices across channel removal", posted today,
-reworks fastrpc_cb_devices_create() and fastrpc_cb_devices_destroy()
-and adjusts both fastrpc_rpmsg_probe() and fastrpc_rpmsg_remove() --
-the same two functions this series restructures, with overlapping
-hunks. Together with the put_work fix that makes three changes in
-flight against the same teardown path. It seemed better to say so than
-to let it turn up as a conflict.
+Fixes: 8ad529484937 ("ASoC: codecs: add new pm4125 audio codec driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+---
+ sound/soc/codecs/pm4125-sdw.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Second, a behaviour change I did not see mentioned. Before this patch
-fastrpc_rpmsg_probe() called fastrpc_device_register() itself, from the
-domain switch, so the device nodes existed by the time probe()
-returned. Now probe() queues the work and returns, and the nodes appear
-only after the query finishes. fastrpc_get_info_from_dsp() is a kernel invoke, so
-fastrpc_wait_for_response() uses wait_for_completion_timeout(&ctx->work,
-10 * HZ): on a DSP that never answers, /dev/fastrpc-* shows up ten
-seconds after the device is bound. Anything that binds and then opens
-the node, a udev rule or an init script, now races where it did not
-before. If that is an acceptable trade it would be good to have it in
-the commit message, since it is the kind of thing that gets bisected to
-later.
+diff --git a/sound/soc/codecs/pm4125-sdw.c b/sound/soc/codecs/pm4125-sdw.c
+index c279bf0a88b1..06d51b185e6a 100644
+--- a/sound/soc/codecs/pm4125-sdw.c
++++ b/sound/soc/codecs/pm4125-sdw.c
+@@ -23,6 +23,8 @@
+ static struct wcd_sdw_ch_info pm4125_sdw_rx_ch_info[] = {
+ 	WCD_SDW_CH(PM4125_HPH_L, PM4125_HPH_PORT, BIT(0)),
+ 	WCD_SDW_CH(PM4125_HPH_R, PM4125_HPH_PORT, BIT(1)),
++	WCD_SDW_CH(PM4125_COMP_L, PM4125_COMP_PORT, BIT(0)),
++	WCD_SDW_CH(PM4125_COMP_R, PM4125_COMP_PORT, BIT(1)),
+ };
+ 
+ static struct wcd_sdw_ch_info pm4125_sdw_tx_ch_info[] = {
+-- 
+2.56.1
 
-It also looks avoidable for most domains. fastrpc_register_devices()
-only consults the queried attributes for ADSP_DOMAIN_ID; for MDSP,
-SDSP, CDSP and GDSP the result does not affect which nodes are created,
-yet all of them now wait for it. Queueing the query only for ADSP, and
-leaving the other domains registering inline as they do today, would
-keep the new asynchrony confined to the domain that actually needs it.
 
-Which leads to a question rather than a comment. The capability is
-already queried lazily and cached in cctx->dsp_attributes behind
-cctx->valid_attributes on the FASTRPC_IOCTL_GET_DSP_INFO path, so the
-only reason to ask at probe time is to decide the ADSP node. Does
-compute-capability vary by firmware image at runtime, or only by SoC?
-If it only varies by SoC, soc_data already carries that sort of
-per-platform difference and would settle it without the workqueue, the
-throwaway user and session, the cancel_work_sync() dance, or the new
-cctx->rpdev re-checks in fastrpc_device_open() -- 264 added lines to
-learn one bit. If it really is per-image then that does not work and
-the query is needed, but it seemed worth asking, and it is close to the
-question already raised on 2/2 about dropping the domain_id handling.
+-- 
 
-Two small things:
 
-checkpatch --strict has one complaint on 1/2:
 
-  CHECK: Alignment should match open parenthesis
-  +	data->cap_wq = alloc_ordered_workqueue("fastrpc_cap_wq_%s",
-  +						WQ_HIGHPRI, domain);
 
-And, pre-existing rather than yours, but in a function you are
-restructuring anyway: fastrpc_device_open() publishes fl on cctx->users
-and drops cctx->lock before kref_init(&fl->refcount) runs, so fl is
-briefly reachable from the list with a refcount of zero. Nothing takes
-a reference off that list today, so it is latent, but moving the
-kref_init() above the list_add_tail() would cost nothing.
 
-On the mechanical side, on linux-next next-20261127:
-
-  git apply --check     clean, 1/2 then 2/2 in order
-  make W=1 fastrpc.o    0 warnings
-  sparse 0.6.4 C=1      only the two pre-existing of_device_id
-                        warnings, unchanged
-  checkpatch --strict   1/2: 0 errors, 0 warnings, 1 check (above)
-                        2/2: clean
-
-I have no Qualcomm hardware, so none of this was run; it is all reading
-the code and building it. I may well have the firmware-versus-SoC
-question backwards, in which case most of the above falls away.
-
-Thanks,
-Murali Krishna
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
