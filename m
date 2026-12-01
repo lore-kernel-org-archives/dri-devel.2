@@ -2,87 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FCC606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0653E606A33B
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OoYW59Un
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FLfjMRx7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F59610E9B9;
-	Tue,  1 Dec 2026 13:36:17 +0000 (UTC)
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
- [209.85.128.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7865110E9B9
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:36:11 +0000 (UTC)
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bb6ba3b244so121563225e9.3
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:36:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796132170; x=1796736970;
- darn=lists.freedesktop.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=u8Y7mYPHbxTFRYiQWp+Glf5XjjMco1Fj8HEG2fg3W7E=;
- b=OoYW59Unhh0dQEPEwbfUzuXgItb4GI6zXD+2NtS5PxFky5DUHrlPtb4qh0ualeHO1u
- 0c4HnSqKwLrkG3G6lYlRri074px/byT/B8WhY2d2awY3FBapQfH9O0y2HeNdM+n9m8na
- 7KWkDvY8k9nAB9whbHyVXiq0Yqkf4GDjgFNLK5uiYE3VjKfNtfXkuBJ7ODPOLg2JloJ5
- Mn5Ls2HnNTg7qXMBYiMxMjUTxlNuqnV7OSr7hPd/cD3fztauxExO7stH34r84ZvYE4T1
- XwT+dqOIeAbLxQch0R55cZzLpC1CQC0nfI6bFhaITuoB8mrFVsWN0i523w772xMqOhfD
- QGzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796132170; x=1796736970;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=u8Y7mYPHbxTFRYiQWp+Glf5XjjMco1Fj8HEG2fg3W7E=;
- b=wES8fJQalmm/UHNdgqeRToy91Zqkz5Vg1GsM9mWj39szuxRANOHmz3IUotkbXjKyKD
- BKljCc5SFP5VYm2HsQHs5oesYzE/1tdErUyC+4oaogNQhZguuQV/hetCjz0KtkPoiqiD
- kDCHVLAY+oIJkQYBSjXPqT3s70xtwtxszyPU3E7svkvbj6AynZUoHZX5j2Gt0rNOTfmp
- mSrLIY/q9bcOWZJsfIHGLWZbSFPLlJEqd7Md5Vj1lvF61+xp7mT6AwbFqOfwbhNv/R5n
- E7wJm9FxhC7uhAgOvD3Wr8jLTN1Kygi8RUPwbrl/ZX6Sw20up3UA4tEC68CPRT1RjzMg
- tbaA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFIKskSqRf57cLZGGWluTXk+2Ldu4RTPvYpjAG50WG+6Kd0KFJ+Z/zQ6WK0hmXp6M8uiSU/WznzGDA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z99Z3fruBnfQM9GopWrsMvW1m7qJpdQ0FmqsO31Li96WeGpP4U8
- te/pCqOeBgx32H3tLgCHbMAijRCtm+KjaCFl9cQtIkaMaZaimxlTzIbfWd+TZim9weY=
-X-Gm-Gg: AZFdTZcTSOjnrp5oROvcc/6yusSBi2tRmssLEomvrj3btDQCr9K3tFierPZ47zOvaqa
- ySrM2AbNy0sDzuIENIC9jMnG6bgaSAsgxrMefTIakTMZZcB4R4jtmizyFrK/XwavBMSLTmPp7Rl
- qex12ZEKOYZJHgm0qujke8hbWcVbq3cl23LotlpW2b/qt4va4oQeD2b/I8MCSMz2ST9Ak8Y13LC
- W2lQz/LFCfM1mdOEPDfUYMjD95U6KAzmlZQ8K3KNBJpR8AgRqbdncnfWD0Y+2bqq+uve5tuKvRq
- fqorUEn5ATzXqw/pY3V3LC7d3I1Gf37/EMUbMRGd1rSpiJAffHi76LswFSPMa+okooOQbJcHPM4
- MFcnmTkC6cf0ywKfpcYoyjYWRO0DeXDUcY8CRnkudxHgOJGIv1r/w4HtJSlwzdI6S61MjCSM4hD
- kAhFkreYLCRO5DsZETC0pX4uZF1Un7aHtR8HIVte752gW8WUG+qCgbvrRIAIuSTsraBnWyo3jnB
- Um6TA6KOEi0qDnE9c55g8MFGXVl3yGwf9JPUjfkJxgrQh0wmIt4pAkfBC70WXMmFYxr5KYTRbme
- l5UDtySL2Tfzy4e9wsn/v5ojbBqYAq7gjwiFiQ==
-X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id
- 5b1f17b1804b1-4bb9de0d5ffmr459256195e9.25.1796132169746; 
- Tue, 01 Dec 2026 05:36:09 -0800 (PST)
-Received: from [192.168.1.123] ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb8960068fsm410454715e9.4.2026.12.01.05.36.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:36:09 -0800 (PST)
-From: Daniel Drake <ddrake@baylibre.com>
-Date: Tue, 01 Dec 2026 13:36:00 +0000
-Subject: [PATCH] drm/etnaviv: set FE stall prefetch bits
+	by gabe.freedesktop.org (Postfix) with ESMTP id 60BBB10F8DB;
+	Tue,  1 Dec 2026 13:40:22 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011026.outbound.protection.outlook.com [52.101.57.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BAC8810F8B9;
+ Tue,  1 Dec 2026 13:40:15 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YayBwtABzlc/jmC3pQbqhk744jXjofY2z3vmr7sCv1ehPiEd5AE+ucoHP40QNfPkQtbQjEATJwDETeMbLpJWR+wSRTXn5Lup0z42u7X8AUFXcR9W6bpw9K4xXbz1LRTOTwnTq2/l/1FxCLjQchKpvcdO/VdDrOiSLL75VLddoD+9kEGNc6SDWemFNpD1qEm8oYcRilWKN+b3873I0cTc5MjVCKmXq3U5S8FZ1unQC4BDZmQpxxDnEMwvX7P83HYYIcucdQxBhrXxrS88kUr0fQh0kOnEsuMkJ4JItv6pqxet9WJs4I72nTpOYDjJevQt9yjALdOEnJG9HNd36P1yCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OicKCovc/WevNWfu7NbsbJmwM4O+3m8kr1zLKYNGh9k=;
+ b=ey1lnIpG5ErKdzZO0QDrPZshla3hIyjEKNHx3XkIyLm3K572JiXiyzo+H6SwOjS4cBOi4JjXH4PA/lm6xGYbjvQOv+jygbASCuO8syD99yKt1q9Q5XYvlIlgTPPt9T4JHz9bNOTYdogyNTdQZ+UhqnSTZwRSRe4T6UkUbr45E8aIDj+EIOxRHLDZBJ+FF6gplmdySwIhpo05cH5/599qurz428eT+2xv/2/kvsuHTXtd9rPQII3h5BWWNrdz+kJdCse0flXEJTze2DUxflmGnr1a+D6IqjGthGRFoZW2tBRVa9g06i7SMIWblJxLrbfMFhjrZhHXzb8ehVy4BRnPiA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OicKCovc/WevNWfu7NbsbJmwM4O+3m8kr1zLKYNGh9k=;
+ b=FLfjMRx7YR925AQpb4ICavijA8tg6497q+SOivsb7gHXv9vLYZ++cbERRrJh+SNu6ACJS7rQEZPhPdqQmsdO5b2Lg7pc02RQWsiP5ZCuzpwVsk0X7vXwub+vM513RfTrRHNAEQ4IQKz12EEyVPV1b0LVg9SJ5RSjjG+lwwpIUxk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DM6PR12MB4332.namprd12.prod.outlook.com (2603:10b6:5:21e::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 13:40:10 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 13:40:10 +0000
+Message-ID: <929f202c-9120-46a7-ba83-98cf37a4a190@amd.com>
+Date: Tue, 1 Dec 2026 14:40:06 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] drm/ttm: Narrow the eviction lock scope when adding
+ move fences
+To: Perry Yuan <perry.yuan@amd.com>, Natalie Vock <natalie.vock@gmx.de>,
+ "Paneer Selvam, Arunpravin" <Arunpravin.PaneerSelvam@amd.com>,
+ "Pelloux-Prayer, Pierre-Eric" <Pierre-eric.Pelloux-prayer@amd.com>
+Cc: Alexander.Deucher@amd.com, Yifan1.Zhang@amd.com,
+ amd-gfx@lists.freedesktop.org,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+References: <20261201090028.86494-1-perry.yuan@amd.com>
+ <20261201090028.86494-3-perry.yuan@amd.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201090028.86494-3-perry.yuan@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0070.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ce::12) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-etnaviv-stall-prefetch-v1-1-1e384b2325a8@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+2AE9CWXKW4CHFSByQtSQiCe
- PdS1w/eiarFtMLTiaLdqn0yPMlAiFvIb2Vb4QludLO4UVhbDt061xb2nb9Fk7a48SNNMUmanxo
- FA+EPdtzxa7muH2a7Iw5oAAAA
-X-Change-ID: 20261201-etnaviv-stall-prefetch-7f5cf1f68ec1
-To: Lucas Stach <l.stach@pengutronix.de>, 
- Russell King <linux+etnaviv@armlinux.org.uk>, 
- Christian Gmeiner <christian.gmeiner@gmail.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>
-Cc: etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Daniel Drake <ddrake@baylibre.com>
-X-Mailer: b4 0.14.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DM6PR12MB4332:EE_
+X-MS-Office365-Filtering-Correlation-Id: 903c43b7-10d5-4b8b-241c-08df4fb09e8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|11063799006|261021121427099003|261009221227099003|261022105027099003|261026121527099003|261009223027099003|261026140227099003|261028144727099003|261102123227099003|261102130727099003|261021123027099003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info: 43dDY8L63350p5zs55Pi5jwk2TjeI6Xf7kShBmNe9GtYrlWhtysndS25QhibIIZYhFVCrZSfUb0g8x4X9y9i33MEbf+kSg94UqsNWk+a/LgERNxm8YALVa2KP3D7Vw+gvxMVVBKy1FN42AFkyZ2Ezyegg5wk2mdhHahWyOl9/7EeabDnh/58O5PPOY/TjbfyPUCG2MHFJE7KVKw9mOyRS1FP2fihu7x3NXZeJUL9nejNZ8yHGqxI9vJPA02NqhT291WdZweejBcexJR0/NrmPJg+1qYRuGz6fN2fvtnpfumYDtv6GZ6c4y5oNcr6vEI+LyKbyVSMeeV6E9o73upnGUTIBXev/xyYRNYFYbUjUnLK/kuUY91eZbAVNM0WQUVQ6oVc5wTFkE0bDKe03Sa8J49iILIjbL4kuf+ZIr4Nx5TtMgSUlZdBZd1cWpc8SrxIbdaNqKFWRZSK8ZpzfDIQxjh7wCU++Fbrh0FYw/ZeX+PmVXksLgWL4dyszSUw/ZmLIHCLjLnnflf5YuhK2oMv/c/r9uL2kT/OFwq+mXpkiouCFc2XwJnWZoA+r8osg++rtlh70FfzPwTedbXXQS2y+1kDtRr5W9tg/5O6FQUW7Yb/yn1Si5Fr1MdGAyjFyLlXgYacJSofOBfmBHOnOhFqHOhcDCCjb9Vq6b/MKfPcxfo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261009221227099003)(261022105027099003)(261026121527099003)(261009223027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261102130727099003)(261021123027099003)(22082099003)(18002099003)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?T0NSc0V0c1dYUWV4UG5GOVV4U0N3RkphSzlKWlE5REJRQkRwMlYzeGFkOGxG?=
+ =?utf-8?B?OHpPSFdqSGFjUTBPWENMMFIyQXc5VGVrTVpaMHlwVGxUbkN5Vy80ZzVieG53?=
+ =?utf-8?B?WjVJaFVIM0VHTkhSRnNPOUQwclJnQjRSQzAvaWhjdTRUT040R01ZeVQ5STdH?=
+ =?utf-8?B?Y3FsQmF3alU3eHpkUVNkc0paV3pIamkyOVYxMjN1TTRUWEgvWkFTWXJGUUhT?=
+ =?utf-8?B?T0Q4VlgybVEyQnRiQmQzOVZkSy9yaEtLWll5bituYXpHQXh0UHE3RU8zanhk?=
+ =?utf-8?B?dFZJU0Z0T2pkR1QxWlhyeEU4SjAvWUV6UzR6T2ptVHdqZzg0M3kvOFh5WEQ2?=
+ =?utf-8?B?VmJ5YUxsdS83Z2RRNFAwUnRYS0h5ZVhFaU03YmZIYVIrdXhDS3JIK2tZRVdN?=
+ =?utf-8?B?N0d4UVFPWlFtZ3RNUHNkTDQ5NFU3YXpub2ZOc1ZRcjZXL1BxZm1OdmVuVVhI?=
+ =?utf-8?B?RHNZNEVZUEtYeHBaTUVSRlIwbkpXdHRwVEJmZ0l2ZldDY0U3cWpZMmZFR0sy?=
+ =?utf-8?B?MXZFckFEeXFRUXk4RlBIQVdzRlF6cnNaYUNUU1Axdmlid2Y5eUMrWm92K01y?=
+ =?utf-8?B?ZlhGNjFLaWM4VnQ1NjlEYzN4VXMxeExiL25vZjUwSVBjeXV3cVBlWmx0UDBQ?=
+ =?utf-8?B?SXJhdHZsYlFlK1lWVTdxRG5vUGdENkJkN3UwM2xNaFhldzhOS3dDajgrT28z?=
+ =?utf-8?B?Y1liWWZxZm1xcm4rdmYrdlFsVDNZcVF4eEw2VzNaME1ucE5zS3EyaXN5N1Jp?=
+ =?utf-8?B?MzNyVm54TVkrVHB1YmtpOVhZdG5MZjkya09GV2xJRE1yOFEybThkNUFqa1ZT?=
+ =?utf-8?B?NFdWSGhWclBsQUNsMzFUaEZEeDQvZXRiSE9LMUJ2d1QreHdzN3ZFMnMwZ2ZE?=
+ =?utf-8?B?dHArWGR6aDIyV2tRaG13dHlYc3ZoNjdSNTJ1VjR6dHdmWEVHcmhXa0UybTRy?=
+ =?utf-8?B?SFliMklXQW5xUklFMmgvZk13NXZmQStaNkFVMDhsUXc0Smg2RDhPaXFqK21U?=
+ =?utf-8?B?Wld2VlN0T1N3VndtM3Z6Nm9rV3RrblJVWk9lOTBZb3NXNWpaZEUrV0RBS29F?=
+ =?utf-8?B?Q0o4d1JnWS9iY2NLSERZR0IyM2ltb2U0aGJBZVVxRHVaMG9GTTFqbnhiUGw2?=
+ =?utf-8?B?ajZXY0R3UVMvSitSNVhmK01ya0ZrMzdBMVhEY0xDL0dnQnMwZUR0b3RyaU00?=
+ =?utf-8?B?UlZjdTBBd1pvNDlCM29NeTFyTUdrM2hYNHR0NXJOMVI0d29LanlhaGxZZUlO?=
+ =?utf-8?B?YUFObDhuZTQ1OUZXMVlWVVZBTklZL2d4QXZZNGgwZ3ZLY2wxSFhYVUVBNVdY?=
+ =?utf-8?B?RVpjVXdaU2J6aGFLWjM5ekxZY3ExbmNBZ0RDV1NXbVJsVnZBZ2RteU9KbEwz?=
+ =?utf-8?B?Y004anA1WWRtbi9HK3JTZCtuTnJtb1ZKMHlkTUJKWjJucWlrV29DTVlCM2lZ?=
+ =?utf-8?B?RlZ6MGRWS2R2MXBNOTVJQzNmUEoxRDUxZGEyUjZSSFFkRXpuNHd0by93STFM?=
+ =?utf-8?B?SEc5bWNrVkc3YXdKNk5SL3dpNWJFWWVmcE9oOXUxOERuZVhWWFVieG1YY0t6?=
+ =?utf-8?B?QjVJaGFKaEx4Z1V5ei9xaUhEUlljRTQ5QkVsMVg1N2w3SXRFUmNzNE85Rlc3?=
+ =?utf-8?B?Z0FLZjFQekovYnU2U3VIZ0U5eTZydGtraGdXeTRrdkVrRHUvZ21QamhUZXdX?=
+ =?utf-8?B?MWhMNnA5U1B6eko0K1pUMXlpbTlnYXdMaFFGZVEwd29DN0FyZlFGbXQxWGZO?=
+ =?utf-8?B?eVhYdHZEWXIwNmN4V1NoV0xaOXkwVVZ3dHVlQnhNRzJrcWJURno5b2RaMlZP?=
+ =?utf-8?B?bHZyOXBBNXNFZlcyb0pmbER4STlxdy9mZlp2VHMxWmljcm90bEdheEpxVElk?=
+ =?utf-8?B?TzNLeVFuUmY5RWI5STlERU5zT05hV3JudVlsT3NoVHhCTUFJZzYvQ0ZXOHNN?=
+ =?utf-8?B?eVZieGRNOVBaQUp0V2pFclNHNm5VNDNmUFN3MTJaTUx1M2xQTm9PekhySFRV?=
+ =?utf-8?B?dW9mL0F2Tk13V1RLZlprLzhWT0F2bWhTMHRSQ3VWTmhnSmMrVkI4RjdKWE5y?=
+ =?utf-8?B?dWU2TlE1d0d5OEZQTG9nTjRFOHBLaWR6aWEzdnYrV1dBQktEb2ZaSm55N0hx?=
+ =?utf-8?B?dFlzSDRYWUE5bU9mcUY4ZFRqdlBrUnlkdzJvZWlIbTdJZU8xYmlPZ3EvMnJB?=
+ =?utf-8?B?RmJIRnN6eXRlOTFsREhtQ3hXeVNQTXRmTzlkSm5rNXFXdDUvNkNnWC9RdUZV?=
+ =?utf-8?B?dkJYQ1UwdTVoNWtJN0M4T0czOE5RMXdtRXdSd1hMb01xdnFBRklDdmRaTFlJ?=
+ =?utf-8?Q?H2vqF02d73Wk2F541I?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 903c43b7-10d5-4b8b-241c-08df4fb09e8d
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:40:10.4687 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jPAGx4yf2Qp0Ai7b8k7bzGmauTOI39QxXR59DQWXADcgbRLcPX66CgumjhoWy09k
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4332
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,238 +134,97 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Stress-testing Allwinner T527 VIP9000 NPU with jobs from multiple
-processes, I observed occasional failures where a "MMU fault (slave not
-present)" error would occur and cause a GPU hang and cancelled job.
+Hi Perry,
 
-This happens when pending jobs from multiple processes have been written
-into the hardware command ring, and the hardware is able to iterate
-through them at speed, switching into different MMU contexts.
+first of all TTM patches needs to be send to Natalie, Arun and the dri-devel mailing list.
 
-I observed that the vendor kernel driver (galcore) sets some Stall FE
-Prefetch bits on the semaphore and stall tokens on some devices, and
-setting those bits completely eliminates the failure observed. My theory
-is that the NPU concurrently prefetches some data ready for execution of
-the next job, but in this case it was prefetching them from the MMU
-context currently being executed, rather than from the context of the
-next job. Setting these bits delays that prefetch accordingly.
+I'm also adding Pierre-Eric since we came up with the TTM_NUM_MOVE_FENCES together.
 
-Set the appropriate bits in CMD_SEM() and CMD_STALL() when the hardware
-flags suggest. This matches the vendor behaviour and completely
-eliminates the failures observed in the original test.
+On 12/1/26 10:00, Perry Yuan wrote:
+> The resource manager's eviction_lock protects its eviction_fences array.
+> When attaching those fences to a BO, TTM also holds eviction_lock while
+> dma_resv_add_fence() scans the BO's reservation list for an entry to
+> replace. That list is protected by the reservation lock, not by the
+> manager lock.
+> 
+> Take references to pending fences under eviction_lock and add them to
+> the reservation object after dropping it. This keeps the list scan out
+> of the critical section shared with other allocators using the same
+> manager. Skip completed fences, which are no longer dependencies, and
+> keep returning -EBUSY for a pending fence in the no-wait path.
+> 
+> Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+> ---
+>  drivers/gpu/drm/ttm/ttm_bo.c | 25 +++++++++++++++----------
+>  1 file changed, 15 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
+> index ef56c18ded1b..45adcd2678a3 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo.c
+> @@ -909,33 +909,38 @@ void ttm_bo_unpin(struct ttm_buffer_object *bo)
+>  EXPORT_SYMBOL(ttm_bo_unpin);
+>  
+>  /*
+> - * Add the pipelined eviction fencesto the BO as kernel dependency and reserve new
+> - * fence slots.
+> + * Add pending eviction fences to the BO as kernel dependencies and reserve
+> + * new fence slots.
+>   */
+>  static int ttm_bo_add_pipelined_eviction_fences(struct ttm_buffer_object *bo,
+>  						struct ttm_resource_manager *man,
+>  						bool no_wait_gpu)
+>  {
+> +	struct dma_fence *fences[TTM_NUM_MOVE_FENCES];
+>  	struct dma_fence *fence;
+> -	int i;
+> +	int i, count = 0;
+>  
+>  	spin_lock(&man->eviction_lock);
+>  	for (i = 0; i < TTM_NUM_MOVE_FENCES; i++) {
+>  		fence = man->eviction_fences[i];
+> -		if (!fence)
+> +		if (!fence || dma_fence_is_signaled(fence))
 
-Fixes: 17e4660ae3d7 ("drm/etnaviv: implement per-process address spaces on MMUv2")
-Signed-off-by: Daniel Drake <ddrake@baylibre.com>
----
- drivers/gpu/drm/etnaviv/etnaviv_buffer.c     | 53 +++++++++++++++++-----------
- drivers/gpu/drm/etnaviv/etnaviv_buffer.h     | 12 ++++---
- drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c |  4 +--
- 3 files changed, 43 insertions(+), 26 deletions(-)
+I think that should be dropped, skipping adding signaled fences doesn't make things much faster but can hide bugs.
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_buffer.c b/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-index 99c91a9eecf1..87946dbe62ef 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-@@ -21,10 +21,20 @@
- 
- #include "etnaviv_flop_reset.h"
- 
-+static u32 etnaviv_stall_prefetch(struct etnaviv_gpu *gpu)
-+{
-+	if (gpu->identity.minor_features5 &
-+	    chipMinorFeatures5_FE_ALLOW_STALL_PREFETCH_ENG)
-+		return 0x3;
-+
-+	return 0;
-+}
-+
- static void etnaviv_cmd_select_pipe(struct etnaviv_gpu *gpu,
- 	struct etnaviv_cmdbuf *buffer, u8 pipe)
- {
- 	u32 flush = 0;
-+	u32 stall_prefetch = etnaviv_stall_prefetch(gpu);
- 
- 	lockdep_assert_held(&gpu->lock);
- 
-@@ -40,8 +50,8 @@ static void etnaviv_cmd_select_pipe(struct etnaviv_gpu *gpu,
- 		flush = VIVS_GL_FLUSH_CACHE_DEPTH | VIVS_GL_FLUSH_CACHE_COLOR;
- 
- 	CMD_LOAD_STATE(buffer, VIVS_GL_FLUSH_CACHE, flush);
--	CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--	CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+	CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+	CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 
- 	CMD_LOAD_STATE(buffer, VIVS_GL_PIPE_SELECT,
- 		       VIVS_GL_PIPE_SELECT_PIPE(pipe));
-@@ -118,6 +128,7 @@ u16 etnaviv_buffer_init(struct etnaviv_gpu *gpu)
- u16 etnaviv_buffer_config_mmuv2(struct etnaviv_gpu *gpu, u32 mtlb_addr, u32 safe_addr)
- {
- 	struct etnaviv_cmdbuf *buffer = &gpu->buffer;
-+	u32 stall_prefetch = etnaviv_stall_prefetch(gpu);
- 
- 	lockdep_assert_held(&gpu->lock);
- 
-@@ -129,8 +140,8 @@ u16 etnaviv_buffer_config_mmuv2(struct etnaviv_gpu *gpu, u32 mtlb_addr, u32 safe
- 		CMD_LOAD_STATE(buffer, VIVS_MMUv2_CONFIGURATION,
- 			mtlb_addr | VIVS_MMUv2_CONFIGURATION_MODE_MODE4_K);
- 		CMD_LOAD_STATE(buffer, VIVS_MMUv2_SAFE_ADDRESS, safe_addr);
--		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 	}
- 
- 	if (gpu->identity.features & chipFeatures_PIPE_2D) {
-@@ -139,8 +150,8 @@ u16 etnaviv_buffer_config_mmuv2(struct etnaviv_gpu *gpu, u32 mtlb_addr, u32 safe
- 		CMD_LOAD_STATE(buffer, VIVS_MMUv2_CONFIGURATION,
- 			mtlb_addr | VIVS_MMUv2_CONFIGURATION_MODE_MODE4_K);
- 		CMD_LOAD_STATE(buffer, VIVS_MMUv2_SAFE_ADDRESS, safe_addr);
--		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 	}
- 
- 	CMD_END(buffer);
-@@ -186,6 +197,7 @@ void etnaviv_buffer_end(struct etnaviv_gpu *gpu)
- 	u32 link_target, flush = 0;
- 	bool has_blt = !!(gpu->identity.minor_features5 &
- 			  chipMinorFeatures5_BLT_ENGINE);
-+	u32 stall_prefetch = etnaviv_stall_prefetch(gpu);
- 
- 	lockdep_assert_held(&gpu->lock);
- 
-@@ -206,23 +218,23 @@ void etnaviv_buffer_end(struct etnaviv_gpu *gpu)
- 
- 		link_target = etnaviv_buffer_reserve(gpu, buffer, dwords);
- 
--		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 		if (has_blt) {
- 			CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x1);
--			CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
--			CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
-+			CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
-+			CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
- 			CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x0);
- 		}
- 		CMD_LOAD_STATE(buffer, VIVS_GL_FLUSH_CACHE, flush);
- 		if (gpu->exec_state == ETNA_PIPE_3D)
- 			etnaviv_cmd_flush_ts(buffer, has_blt);
--		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 		if (has_blt) {
- 			CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x1);
--			CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
--			CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
-+			CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
-+			CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
- 			CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x0);
- 		}
- 		CMD_END(buffer);
-@@ -292,6 +304,7 @@ void etnaviv_buffer_queue(struct etnaviv_gpu *gpu, u32 exec_state,
- 	bool need_flush = switch_mmu_context || gpu->flush_seq != new_flush_seq;
- 	bool has_blt = !!(gpu->identity.minor_features5 &
- 			  chipMinorFeatures5_BLT_ENGINE);
-+	u32 stall_prefetch = etnaviv_stall_prefetch(gpu);
- 
- 	lockdep_assert_held(&gpu->lock);
- 
-@@ -371,9 +384,9 @@ void etnaviv_buffer_queue(struct etnaviv_gpu *gpu, u32 exec_state,
- 				CMD_LOAD_STATE(buffer, VIVS_MMUv2_CONFIGURATION,
- 					       flush);
- 				CMD_SEM(buffer, SYNC_RECIPIENT_FE,
--					SYNC_RECIPIENT_PE);
-+					SYNC_RECIPIENT_PE, stall_prefetch);
- 				CMD_STALL(buffer, SYNC_RECIPIENT_FE,
--					SYNC_RECIPIENT_PE);
-+					SYNC_RECIPIENT_PE, stall_prefetch);
- 			}
- 
- 			gpu->flush_seq = new_flush_seq;
-@@ -427,13 +440,13 @@ void etnaviv_buffer_queue(struct etnaviv_gpu *gpu, u32 exec_state,
- 				       VIVS_GL_FLUSH_CACHE_SHADER_L1);
- 		etnaviv_cmd_flush_ts(buffer, has_blt);
- 	}
--	CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--	CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+	CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
-+	CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, stall_prefetch);
- 
- 	if (has_blt) {
- 		CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x1);
--		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
--		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT);
-+		CMD_SEM(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
-+		CMD_STALL(buffer, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_BLT, stall_prefetch);
- 		CMD_LOAD_STATE(buffer, VIVS_BLT_ENABLE, 0x0);
- 	}
- 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_buffer.h b/drivers/gpu/drm/etnaviv/etnaviv_buffer.h
-index 4331ca8aac47..48039805f4c5 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_buffer.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_buffer.h
-@@ -81,19 +81,23 @@ static inline void CMD_LINK(struct etnaviv_cmdbuf *buffer, u16 prefetch,
- 	OUT(buffer, address);
- }
- 
--static inline void CMD_STALL(struct etnaviv_cmdbuf *buffer, u32 from, u32 to)
-+static inline void CMD_STALL(struct etnaviv_cmdbuf *buffer, u32 from, u32 to,
-+			     u32 stall_prefetch)
- {
- 	buffer->user_size = ALIGN(buffer->user_size, 8);
- 
- 	OUT(buffer, VIV_FE_STALL_HEADER_OP_STALL);
--	OUT(buffer, VIV_FE_STALL_TOKEN_FROM(from) | VIV_FE_STALL_TOKEN_TO(to));
-+	OUT(buffer, VIV_FE_STALL_TOKEN_FROM(from) | VIV_FE_STALL_TOKEN_TO(to) |
-+		    VIV_FE_STALL_TOKEN_UNK28(stall_prefetch));
- }
- 
--static inline void CMD_SEM(struct etnaviv_cmdbuf *buffer, u32 from, u32 to)
-+static inline void CMD_SEM(struct etnaviv_cmdbuf *buffer, u32 from, u32 to,
-+			   u32 stall_prefetch)
- {
- 	CMD_LOAD_STATE(buffer, VIVS_GL_SEMAPHORE_TOKEN,
- 		       VIVS_GL_SEMAPHORE_TOKEN_FROM(from) |
--			       VIVS_GL_SEMAPHORE_TOKEN_TO(to));
-+			       VIVS_GL_SEMAPHORE_TOKEN_TO(to) |
-+			       VIVS_GL_SEMAPHORE_TOKEN_UNK28(stall_prefetch));
- }
- 
- #endif /* __ETNAVIV_BUFFER_H__ */
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-index eb4b253ff835..ab9ee66efad2 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
-@@ -32,8 +32,8 @@ static void etnaviv_emit_flop_reset_state_ppu(struct etnaviv_cmdbuf *cmdbuf,
- 					      u32 shader_register_count)
- {
- 	CMD_LOAD_STATE(cmdbuf, VIVS_GL_API_MODE, VIVS_GL_API_MODE_OPENCL);
--	CMD_SEM(cmdbuf, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
--	CMD_STALL(cmdbuf, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE);
-+	CMD_SEM(cmdbuf, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, 0);
-+	CMD_STALL(cmdbuf, SYNC_RECIPIENT_FE, SYNC_RECIPIENT_PE, 0);
- 
- 	CMD_LOAD_STATES_START(cmdbuf, VIVS_SH_HALTI5_UNIFORMS(0), 4);
- 
+Apart from that looks like a valid improvement to me, but did that really show up in some benchmark? That sounds quite unlikely for real world use cases.
 
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-etnaviv-stall-prefetch-7f5cf1f68ec1
+Regards,
+Christian.
 
-Best regards,
--- 
-Daniel Drake <ddrake@baylibre.com>
+>  			continue;
+>  
+>  		if (no_wait_gpu) {
+> -			if (!dma_fence_is_signaled(fence)) {
+> -				spin_unlock(&man->eviction_lock);
+> -				return -EBUSY;
+> -			}
+> -		} else {
+> -			dma_resv_add_fence(bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
+> +			spin_unlock(&man->eviction_lock);
+> +			return -EBUSY;
+>  		}
+> +
+> +		/* The manager may replace this fence once we drop the lock. */
+> +		fences[count++] = dma_fence_get(fence);
+>  	}
+>  	spin_unlock(&man->eviction_lock);
+>  
+> +	for (i = 0; i < count; i++) {
+> +		dma_resv_add_fence(bo->base.resv, fences[i], DMA_RESV_USAGE_KERNEL);
+> +		dma_fence_put(fences[i]);
+> +	}
+> +
+>  	/* TODO: this call should be removed. */
+>  	return dma_resv_reserve_fences(bo->base.resv, 1);
+>  }
 
