@@ -2,50 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AAF606A33C
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045FC606A684
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:07:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=f5ViX5fg
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWX6YvF8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE5B910EF24;
-	Tue,  1 Dec 2026 07:07:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DCDB10F021;
+	Tue,  1 Dec 2026 07:07:22 +0000 (UTC)
 Received: from BL2PR02CU003.outbound.protection.outlook.com
  (mail-eastusazon11011066.outbound.protection.outlook.com [52.101.52.66])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D26A310EF24;
- Tue,  1 Dec 2026 07:07:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D0CB10EF12;
+ Tue,  1 Dec 2026 07:07:16 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t7wfNgBklDsUTJA4NPVxJEf3Qf6jK4rC+2zjJWO8Yv5vhthJ9eVaTOBXbC4Hl4pO5fYzqxguVBUut8HbsJPAlhMLriU6SwxcV0kBn2JozGF+liA00GWLhpuOmCrG9rZpda1iyIls0j12eFuJ15MleHGPI4sKUXBnPUo9//jfHY0gr4FA0ay6RX52wCSoynnuka3VZUUre6A6YnujbD0FswX/b0CZXbyvHD6NG5F07Muo8JQywe/ax0Bxw0dkFkm1xVpTVk6rf+KdwVvAwXQlUiiD1efVWvdSqWX1LULswA54QWNH/fPGC8+GlhwO7UB6glAusoQwniOQ2qht7H4ofQ==
+ b=KFarno866Ct7F7LvZXlH0pfBCoX4rix9Lh49VlEEonbRBG2jRrEGlrRJZa/pgB2Tqq1lft9o/Gy5uOmrVVBzGLxM9+ycnkRxlFpFsVVUakJA2Tzi6bvj1aYARwBLaybKvC+J5QDTXAQGGmXpuNOYx6dXW2qdP+5FWowmyrxT5iqymvdiSfDnqWRBOPlbLld+zzGSdoPZgaSQHCDXyfuR0TMF6rsgC9P7nVczfLIvxPSHq6m/x8HWXvIH09pYgl20CrUc5SKJBmxYKwEeB8GK0JV2eiUG/A/3GV2UquQEJKM2iXuwr/hYTciR96nmI8dbn3omSGOxC2FBNA550W2Q3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FcjZ/tw5dxcMq/Ff0sah7jmCTItcYO2V0F5KKkpeWnA=;
- b=IYPURBbWYL1geaRb3kMSNm2X3MM4ZM0hnq0Jo9jvkcmoswCNAGT9jOLIr4JAGuYyBmRe533inptZS4/hqOAfL1mDHMGKhsuitMJ416OSXFE5ltBPRbclxdUOfyb5mJQbBeJSHRCnQIQhN3CFneYfcIFBJc2hdO1bFby5wSlyGwZ2QUIm9WijBgp7epoPcoepK9qdTmorqW8mQ/dMkXpjhK2h8O3J9mDaCZ6LkVX4GpWXotzo3NCIOi7hUCBpyYA98PPj71XisWM5RFYMjnNIU3lJSTbx12rCNg8uyii2+mDh3A1GQxJFRTxsPJHOntpjYcPX/6hg6la2sPcFoTb5Kg==
+ bh=knTrxU72mlu9eLiSZedTuEocFk1HrNuc+f75Jub0rCU=;
+ b=BmERNp1ltCa0bjE3Y0Td9axCwM/shxpGLrwtcO1haEpf+m60pMCUqx9owhtRPLvjEgbmqeFOna0Ble/iZNPZr012HgUXXFgL7HB3yE88anpUzvcKBpVuHRYzYXEW8+2PUXRMaWLZm+W4euc7NNSSBhfe6P2/2TgKfou7IWAYu7tAL04CXuMeYeZJKtcuLMdRpa7feUfH8xsjewwl5aW9ngqqe0yZE8z5H/QobDmv6If5q9HBbsVAhhmxL0FErQyt3hIbNObFbCSGSC2M/LOHNPLGWIscejUJAexAtbXKCdqkYkTx2cDjbdOEpWylbvM66Ah3d3g7scUWo43jjawj8g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FcjZ/tw5dxcMq/Ff0sah7jmCTItcYO2V0F5KKkpeWnA=;
- b=f5ViX5fgc/TzXHd7TjflYlOkwET/saFZafDxShL5VCiVP+hpSJPTjdEJ5/YZS/lCjr/aLQtt3w5KxGoQQJIK9Z6uv9+kJspmn6A4hvIm1Bl/9hpfd2FWMlxrpTEKAAgVDKleWx9giNtcZtVBZbyWKisHSkOPjyW2xZSqRiiCpmE4zyV4q0DWV0uvxof/sGNbICQum3+2maNhGs1deHsFvIh5oaASfhJ4ZLTJ1Ha4yCGhs9KGEw1XdNwzj9mvNad3zONC15FgSY4t8qNJGB4wqDvV+DyfqNWg6gvtc2h/0VXCevXKGOgnnUVeyFHXAHnxHu0wcB1BtUok7MxfhjvcUg==
+ bh=knTrxU72mlu9eLiSZedTuEocFk1HrNuc+f75Jub0rCU=;
+ b=OWX6YvF8OFdcrp/ISL0MXgTlEuAS8OKL8Wvc+9BrkBytKAJoFqQSdGFTmDC55vraKtOCwJR+MpjaH/LXrdk7UgUuxrefyE+yKYCGiVa2OxH+LGWDEl2q1clJoR8WmGy83gnSRpHwCi/zgHxsAgLHrZe85N/s/iTaSOAc8LRt0zShTfCKRjXGYmxCtA3pG+AA/kcs70mz2SpTCsCe0aYI/EWsHUCEaTGJuqx4PxjSl5STsapcKr9AthjALg5wyMFczGoyVES2NdkSm7xT32fTDS14FffbW6LjEYBsGtC+5Erw1/zhExD7Atj3KCQnrR0OE77r8CMub5D7/wjsLQS9ug==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  (2603:10b6:806:52d::14) by DS4PR12MB9564.namprd12.prod.outlook.com
  (2603:10b6:8:27e::15) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 07:07:03 +0000
+ 2026 07:07:09 +0000
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 07:07:03 +0000
+ 07:07:09 +0000
 From: Alistair Popple <apopple@nvidia.com>
-Date: Tue, 01 Dec 2026 18:06:17 +1100
-Subject: [PATCH RFC 01/16] treewide: Rename dma_buf_(un)map_attachment() to
- dma_buf_(un)map_sgt()
+Date: Tue, 01 Dec 2026 18:06:18 +1100
+Subject: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-1-b672717c7fc9@nvidia.com>
+Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
 References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
 In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
 To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
@@ -71,81 +70,81 @@ Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
  Karl Mehltretter <kmehltretter@gmail.com>, 
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
- Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>
+ Alistair Popple <apopple@nvidia.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=41884;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=10194;
  i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
- bh=gi0qsD2GU2mX8YK5TAYfUPKS76q71wNK3+kmhoESWDM=;
- b=31jgSTXXr533Z4j7DTHk4ArpkRkeKMxXYqRgOJLON74kkENlGEkPBDQmHvmyn8/4JtCj3BiWg
- dycRRtxgZyHAIGmFYFtgEM6JwGBOH5IJQzImAbm3lFwFUF+rIXRqddM
+ bh=CNwYbEvRGdVxQy7pnBfqZcx8iggYVBbf6BsCDujsruQ=;
+ b=8loBy5Z01t/iuQfM+SIopjO5SOzpRVwxQvk0HkSp04WcrBZ7nTWa1qM5PgBl7YjYVlYH9d9Zz
+ AF5Y2NVv4aWBb7AT7/h+IsTtHWIEnfti1aeTu2wWRSe+YGWkddaBwlh
 X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
  pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
-X-ClientProxiedBy: SY5P300CA0038.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:1fd::11) To DS4PR12MB634945.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY5P282CA0158.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:24a::26) To DS4PR12MB634945.namprd12.prod.outlook.com
  (2603:10b6:8:514::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS4PR12MB9564:EE_
-X-MS-Office365-Filtering-Correlation-Id: e1e322ff-f4f2-43b5-bb11-08df4f79b340
+X-MS-Office365-Filtering-Correlation-Id: 802b4ec1-9583-465d-619d-08df4f79b72c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|1800799024|366016|23010399003|5023799004|11063799006|6133799003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|261009221227099003|18002099003|22082099003|921020|260925021911599003|260925022911599003|260925021311599003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261102130727099003|261026121527099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: 2BaVoNPZxqe+p9haF53XnEQkXcsJkW3QT76y7RufKlO0iRlYJFkh4E6W+Iba5xpIrEjaLcG03+vBifqr7WY7lMWk36Hy/6t8/FZHTResswIXx34DteXS4mENv/LeUkG8oroefU4viyTYxtfJ3U2S7PYFQYGcCpQlqSA7S0Lw5QBF6xpjeVL5cSKFCWUWpI1zOoQ45XAwQugxik3tez7zXildd6uTm+CSrh5AsBqsBDZ+ib54DjWd+8BIws5Y9tabPtFDXuVAq2lC0eH+U3jHzlV8BkzbE99yoxcgfISUdMW/tDS1XxLRRtibyc9OHi5NQwg4Ymi+Hw9kx4netKB5ZaK55uvz95MTtg3JOlR0NGL4AA7PHdq2yHNH7YNMPs/tYxcAatkkHfy+1jTzsl08Enh4A4GGorWuqpCWbIICDtpF9uaCkllfIuzi1mWoOU3u/O3VYq4oTfjaytcGR/9JXsFLNERkBuGms6V1oyguEZKnrur20FjT/VO5IXofoSOFhLnwxmsLggDAYQ6DYpvYnoDahtylGf/AuxoelAdkRXlYw/QV2iPI+Vfq5d9fMn0TkqIZ0LRED94rwus8gCG8m421D1s3MnH1bBu0ytxbXewAjWlsdW2BUlz+PcgmEc58FdrMmadxparh0YV2wHsTzJv0pIk8KPOOC6JbgLLubF4dHKMVlLWa6aGJo3UrxQNB/7WIsF/SjWg2MeiOG/ZNsQ==
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|5023799004|11063799006|6133799003|261009223027099003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261102130727099003|261026121527099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: QLcPqz99IbZHgGQ3dneqgamhqJRulKnkpjprNqw/mJc7riM1QeEUmy1Je5kY5J/UtcSfriA1nFzhEV/UnEiHdqTRP3GDduWnhTSNGrt8Bsye+JQsNE8CLAn6kb3qsSfow+mhzs5465iWDYLHYE+cM4zl+oKmiU3+jSW/nO8iUeE/kmrqQ5NH5BvEvmX7z0cf5Sc3LKYmLuSoiRCMBvZEC8d/92Na+DsH27MP+/eChWG6g/RU4QSCQErZgeGce6TT8Sh+Wm7011aIrfE3za0qTVkldxekoTQqflSWWIuB2U3a8WwZSx98ZJ6FzsmttN4/kUY1jE/jm72TE25tm12f3OVSY1nodgLxka6SeHXl+d7P/dQ8BO8ikBzT8hQb6CwgETiIXiXfMDCLcHgvt2g5aP1pej6CUh9/xHh7EsaLyQbYuGNS5UnIoIfgcpM0dBoKvMTqoAQTtPbFFOUt9OTpHnvFwkhcrNuXRoIuXbSat5Zvdm+FHQLleznQjL/Vicydk1c0kx+I1+8VqoP8xTq9nx9nE8XexoxSk4Sie0NZ7prA6bDSczM9oW6UOBOY2NEkl9LqfDRnCnb8z88CZkbi2qbmjTf025fzYABe3AcykmKbRH6kPsN24KTltNaqfGCrEyScAkrb0dL5GLkqk1rYKX5XpfXNT7dnobSGpQWKvwfWoP8Hnc5B4XR9z/wb52PQxVd2KQX5Gx9vI2j+vQbJYg==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(6133799003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(921020)(260925021911599003)(260925022911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102130727099003)(261026121527099003)(261021123027099003)(261021121427099003);
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261102130727099003)(261026121527099003)(261021123027099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NkhReitFRWRpNVMyWUFoY2k4NllGNXppTldNY3NyVm9aenoxOTRnNkIxTmJi?=
- =?utf-8?B?dEJxSWtITjdKK2ZtRWRNZWxkNFN3aWV6UDIzNm1WNUV5QmhYRFFNZnVxcWtp?=
- =?utf-8?B?OWNkeDZOVTltQU9EZkhUSENhcEdKaitVVW5mU0JZUk9qU2xwYTlEWXdnVllr?=
- =?utf-8?B?Z1YxcnBvZGZsT1F6UE5kQU1TL1QzRnhDcldka1FSMldIV1B6Z0U1WWtSV0pm?=
- =?utf-8?B?MlpzMVpRTE1Yc2gzc2tnSkRDaGhiVHNpMWhGSFNuV091ZFRNdDVOUkVMRndL?=
- =?utf-8?B?WHoxRno1L25lOTJRem5xZElGWWY5T01mL1o0b1NDRGpKNGM5T0s0aDduTlRt?=
- =?utf-8?B?N0szRHhpc045U0F4RGhISkVTUEZOU2g4UmVYYW5lTk1sTjFPQ3FZRnBEbUho?=
- =?utf-8?B?QTk5ZFNsaXowanJ4cDU0VllxbnhiWWp4WjB5S3hhazREajJGb0gxZlpYc1hk?=
- =?utf-8?B?TXpYdW5sZDlGTnFZODB2UXIvTTNBamc4TjFjcnBhejlVdExpcHRPWWowbzN4?=
- =?utf-8?B?UG14LzN0ZnlLb0lKZTYrVDJxZXFNbi9iVjRJaW9rSXhENkxsSzVIVDVLeXIv?=
- =?utf-8?B?QmE3ZUx3UjRGb0MwdGZvK2pQZnB6dFdGZFI5dXRZRzZqTThyVkdVeHRnRTJi?=
- =?utf-8?B?d2pkTzByZUVyMzA2cFpUR09MN3dkVnN6TGF4bmo0Skk5L0JVTkRoMnhrSFRC?=
- =?utf-8?B?eUFQS3pBdDhFemYrdzNXRDV4eW5DeFBVN2I2YTYyM1JUWlFtb3F4RGUzNnha?=
- =?utf-8?B?NVd6MGlKc0dWdVV2dEdmUXNIR21wcHE4dkhtbUd4MXVrMTYrNHlxSkRuVmhn?=
- =?utf-8?B?V1BmUkdoa1hRdTRWVlF5MkxTZnQ4OFlIaTVHUUNWOVVyeGV6aThFTWFOQXdx?=
- =?utf-8?B?Q3hralorMHl4K0paVURkUkdZdk1UZ003TzFnck15UU1rcHoyNmtoalBQdWMz?=
- =?utf-8?B?RHk5NTZaVVIvanp0MUJTVCtkbUpESFM5aDE5OGFmZ21ZV0hiclFIR2JpWW5V?=
- =?utf-8?B?K3lCTTNxbmVRMG1ZcHBsZmtXNUtTVjEvZVZ6YVc1TzdmVnd6cWlMUmQ3S3RT?=
- =?utf-8?B?Vi9DTzFjcWJLZXMrTzFubDBLb1VndHhVMmdiM0QxNjhPaXFSVWdNYkhncjB2?=
- =?utf-8?B?L1BMVGltSXc0WEMzNmNENTE5Y0xzb09XMlpKV3dRYnZPOW91UnNXUEsweitE?=
- =?utf-8?B?Mk5tNnFqWjFKaStvTEs4MzQ2TEdnbXFTZ2pRVXByVTN4bXU5NzB3eHFndkVR?=
- =?utf-8?B?TlRubDdldnUwNGZsQXhRVE1xeGcyRHU1cW8yclRhc3RGenNxMWRBTUNJNmds?=
- =?utf-8?B?cVZkY3JnZ1JYRTFoR3JMUk52MnVWYTMzOWMwQ3dUeWVia3h5S2diUGFzTHVu?=
- =?utf-8?B?dW42SXNHN01SRTN0TjJZcGptK3Q1cXo2V0c4cTVOeDdKYUZ4QmNoZWpVR24w?=
- =?utf-8?B?cENwampNbUFuTWUyWmVpUVJnWlhqTHhwN2lpbENQNDdKck1QSU9aUklZN3NL?=
- =?utf-8?B?VHVuVjVpaWFSTlQ4M3NNbUtuVlAyWW45OFlPMWpLWlFWejVIbmZMb3ZrSi9v?=
- =?utf-8?B?OFJRY09DMXhWeW5SdVNlUFpQZmphRTd4VzF6N3FFUmE3MHJQNTMzTUpRQkZE?=
- =?utf-8?B?S3U3NEZYVWVDL2d2SytTcHF1SXZBVzJGaGV3cWhCSEl3dnBKUmdIcXBpZEdU?=
- =?utf-8?B?VDNlc3JkOHh6eFFoanBydXZCbWJKQ0gzRXNXbHdDNGR2UTl5Sk82bmZNenJO?=
- =?utf-8?B?VGMzWEtzY013LzYxUTBRQUZZcGlqY0lzaUlBVGtGY1RSTEFFRVc4QkppY2Fj?=
- =?utf-8?B?aWw1NUNzaXp3SDZVSmZkTlFRUHZMSmdkVzA0MjRNSU5MZEg1aGhKNkxnUHRO?=
- =?utf-8?B?aXhreXNvTXNmQ1F3aVp3QkFJdnBRSnBpUjU5TDAzT0tzSlhab0w2amJ6c3N5?=
- =?utf-8?B?T0NhQ0d0MFRudVpMVlM3ZGdZdS9hT0EvcElWZk4waW01NWVwR1hFekc3S2pC?=
- =?utf-8?B?VnZTUk53aURxVUcrMEZweVBidDRHSFFKcGhPNGJvWUREcWZDdkN6WUQxandF?=
- =?utf-8?B?dGFxeXR3ODE1MjFVbzJvL1dzaGNoT0MwaGdwT2h2THZZN1hmM21aWG1VaGpD?=
- =?utf-8?B?aENNRlQxTUdwVGN0L1VFdWFmclBnczhSYXE5R0JuTnBXODBQM3pnWEhIb0ov?=
- =?utf-8?B?UmpYME1jeU5XcHE5dFlBUlcrTGZPeVY3VmRZeUlXR1F3TUtMdDZUSDEzM3Vo?=
- =?utf-8?B?WHNDNk5TMlZFMDNYQkZ6cHpGbjhJalp0L2UwazNnNXhWS05pZWN2YzRyN21s?=
- =?utf-8?B?Wlc4ajFSR29tdloxZ1NKZ3FzYWZ0eUsvRUNGT05SOTZTZHJnektVdz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cVl4TXNPV2tnbXlVZTNNbDRkVE1yellpaytCaDV3OVVQcUdydk1wWW5yakhO?=
+ =?utf-8?B?RitMTkpZVFZ0Tzg0RnNETmFyc3B0Z09FQjZ5MlBjY1ZIOTFEems5Vzlvak84?=
+ =?utf-8?B?NS84ZmJVaEVHbkxGTWllcURhbVB0TXBSRzVFV0J5WkNPZHUzWWZHbWtWTURH?=
+ =?utf-8?B?ZmlYL0dWUDdibmlWa2FTNGlnZno4b3pnWGpFQ1lSU3VZNzVFVmcrN2luR0Zp?=
+ =?utf-8?B?eDN4ajR3NzVuYjdwdWhUNFQvQ08xOXE5YVNBeWkyMm1nVnIxSTdIOFFYYjlV?=
+ =?utf-8?B?UTA2dWhqMjlNR3UycExPTHZ5ZmdoL0VEZ3NKemJoWFZNZWFTM2xhUU9KR3F2?=
+ =?utf-8?B?TjlhU2NCa29lZytidEhoMzJlV2FERnRJY3lYdjZxME5QM0xEZUdlUHczOWpB?=
+ =?utf-8?B?Q1N6OG1FdGc0VVhNbkJMT2wvS2p2N3pCS1dXY1VWVDZ2ejZJSXZHZit0YzNO?=
+ =?utf-8?B?dDY2Q1p3VVlRSWMwQ3NkRnlFVVd2aHRMOTVzWGx0dDE1ZUVOdElWV0k5azJ0?=
+ =?utf-8?B?c3M4dzRTbCt3dHI4R3NNUEQ1THRScnJUdHVKcDFKZVdiOS8zSFMwNG41RTk2?=
+ =?utf-8?B?cFAvVHVZVm82Uy82cDVmQ3R1QnRGZ2VTK0R4aFRyMis4d1VKZDQzMFM2NXRI?=
+ =?utf-8?B?WGRhNVdGMWkydDk1d1JCaGxTUG0wak5BbzEveFFVek9wMlV2UnNsc3BPb3gv?=
+ =?utf-8?B?ZlpDWEh4QW9EWmxESmtxWjkvcmJkU1R0am1reFJNZWtaTlZzOGlXa25BSDVv?=
+ =?utf-8?B?TmR6RDgrdTNzazdnZU9sNUZUUmxEK2FHZHkxTExBcysrcHcxVEZZZlBvSzg1?=
+ =?utf-8?B?RzU2T0lFUTFwVFl0MzR5WUd6Zjl4ZGVtbVFyWmZxbnVZOSs3WHkvdG5LbUQr?=
+ =?utf-8?B?SmU2Zy83T09mWGx6MTNGQkNTQWZpRytKTzhrT2RJWWl6c2hMaEFKVkNaMlhR?=
+ =?utf-8?B?WldlUTk4emdiZHJhZGlkZ1o2dXk5bmVjU1BRaVlFaU02djNtSTF4UGc5OHhQ?=
+ =?utf-8?B?ZEs5QTN3WFBiUUEwQ3ZqVmlWQUNoY2NJdEZvUFN0dEdIMEhjQTZDUWFWcE5s?=
+ =?utf-8?B?Rm83OWRWYlZ1QnpvQ0VsK3hFZWhiTXV3UmdPMC8xcjJDS2tRRWVEa0hNZzVn?=
+ =?utf-8?B?U3g1dXlYY09NQnVhUnk2Z1NLSXdnTzNvNlJFVFcxellCQUNyemFHNkdnNTYr?=
+ =?utf-8?B?aXpTN2ZTUU91RGtGdHlCV2Q1aGpwMlFPZzAycGNXaEdsMlpwcnhlTjVDc2Zn?=
+ =?utf-8?B?VlA1Y1pUZ0pLaW90bkl6K2Mrb3V3OCs5OG91SWpyRmRBajNqYnlhNEdGdWY0?=
+ =?utf-8?B?eGxwb05mRzlueVhXRm1IQ245bStnSTdXZE5odHh5Z1dzdjdwUVZ6QzZWY2Jx?=
+ =?utf-8?B?eEY0a3lzYkJpQWRSUzU0UEQ1VUkvN3ZoZlFSSzNHYlM5akpJVGxXbUxNbXBv?=
+ =?utf-8?B?ekRGSSszTlNsMXBHUmlRQlYrVHlkc0JHT0E3bE9vVEtGZnJEaHh2NkJnNE4r?=
+ =?utf-8?B?U2FnclpmUmNtaUovUkh2ZHBjYmRwMkFiWW9Deit1eDJneGNoSWlicTI3Tm9M?=
+ =?utf-8?B?ejZiWU1MRnA5a0tUNm1wa1FBZFh5SEpvcUdGbnpDWWtXblg4YlVBTk1wdjYy?=
+ =?utf-8?B?N013ZGpmT3k4RVRqNlE5Q1lLVS9DVDFzUFAzQ0c0czltZ2ZPeUNTZTNHR2VQ?=
+ =?utf-8?B?OGVZVVh1dVZHZllJVEoxWEVZc3V2MDN5a2pFdjNLTW1iN1pNS2JzTzJsS2s3?=
+ =?utf-8?B?RUV0QVVGYjZQVGNrZXZ2WTlRMVgyOUJKQThXZFBUQk1BbkNmQlpzWlBIN0N4?=
+ =?utf-8?B?WVdwNUFrd1VzVDF4c21JUW5TRnJPZW5UV2VSMmlQeUJRTUVtTFJjNXhLKzBx?=
+ =?utf-8?B?aENTMXF6Q1doZVU1eUZLZUpGdksvSm02NXVTQ1BvV01IN1ZjdVg1UURzQ05U?=
+ =?utf-8?B?LzJBS2hPTitKZm9IbDhlaUM5dGVHR1NqcnBoVTI3Y1lLQjg3T0JOamtUWmNW?=
+ =?utf-8?B?R3VjU010Sk1rU0JVaDJWT05zd1FSM0xzckViRThKT0lJK3BHaVdUQ2crMUtZ?=
+ =?utf-8?B?YWpkUW42R3ZJOWdFb01ONm03ZGpEMXcwNHJKTkhEenNpU0N3ZG90M1RmL2tL?=
+ =?utf-8?B?Q0xCUFgzSnBJNHp5a0d1QUV2R0dwQkJpNnE3YVkvTVpQVjBQUUxaTEpFckRS?=
+ =?utf-8?B?cGhPcGFobkpIM3g4WUFvUVA5V1dTMzhSby9QR2ZPdUd6YWlETWdMR09Damh0?=
+ =?utf-8?B?bDZLQTBpRjlBNDRuMUlkZFRtaDJHNmszTWs1eERKQml5d3ExbEJVbmpJR0xo?=
+ =?utf-8?B?TjA0L2pWakJ5MDlNUnpCVWxtWm5pQ2xuRTBQR2V1clgyWGwyYXVEUT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e1e322ff-f4f2-43b5-bb11-08df4f79b340
+X-MS-Exchange-CrossTenant-Network-Message-Id: 802b4ec1-9583-465d-619d-08df4f79b72c
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB634945.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:07:03.5490 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:07:09.7117 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qTtUHP5kKh3bK2LlNf7G4eycIMPDyIbNjodIXc6Vsosru+uxqsm8Hry2bHVFIhvLHSCVa9Kt8q0ajGxnT9OlQA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: a5KHRI6GBur0nsTgOrwW0vYVkn5MDdM4xjPV3o0N5sryilGAtl5fpNQ875KjhoIRCIMe5ej1ANYle3KDOCNqRw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9564
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -166,1013 +165,296 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jason Gunthorpe <jgg@nvidia.com>
+Currently the sg_table is used by dma-buf exporters to describe the
+range of physical addresses to map to the DMA API. This is then passed
+directly back to importers.
 
-These map and unmap functions only work with SGT importers. Rename them,
-and their _unlocked variants, so the scatterlist based interface is
-clearly named as such before further mapping types are added.
+This is problematic for a number of reasons. It exposes exporter side
+information to importers and doesn't have the capability to describe
+memory that isn't backed by struct page which is what MMIO such as PCI
+BAR needs.
 
-Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+Add the dma-shared-buf as a library to handle this. A new type to
+replace the exporter's sg_table, struct dma_shared_buf, is added
+to describe a range of physical regions for mapping by the library.
+dma_shared_buf_map() can then be used to map this for a particular
+device.
+
+The mapping function handles either direct P2P mappings using the PCI
+peer-to-peer core if a p2pdma provider is listed, or system memory
+otherwise. This allows dma-buf exporters to use common logic to
+create mappings instead of open-coding it which is hard to get right,
+especially for P2P cases with complex routing and IOMMU requirements.
+
+This is kept in a file of its own as none of it depends on a DMA-buf and
+it could be a library elsewhere.
+
 Signed-off-by: Alistair Popple <apopple@nvidia.com>
----
- drivers/accel/amdxdna/amdxdna_gem.c                |  6 +--
- drivers/accel/ivpu/ivpu_gem.c                      |  6 +--
- drivers/accel/qaic/qaic_data.c                     |  6 +--
- drivers/dma-buf/dma-buf.c                          | 58 +++++++++++-----------
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c            |  4 +-
- drivers/gpu/drm/armada/armada_gem.c                | 16 +++---
- drivers/gpu/drm/drm_prime.c                        |  6 +--
- drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c         |  8 +--
- drivers/gpu/drm/i915/gem/i915_gem_object.c         |  2 +-
- .../gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c   |  4 +-
- drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c          |  4 +-
- drivers/gpu/drm/tegra/gem.c                        | 14 +++---
- drivers/gpu/drm/virtio/virtgpu_prime.c             |  8 +--
- drivers/gpu/drm/xe/xe_bo.c                         | 16 +++---
- drivers/iio/industrialio-buffer.c                  |  6 +--
- drivers/infiniband/core/umem_dmabuf.c              |  8 +--
- drivers/media/common/videobuf2/videobuf2-core.c    |  2 +-
- .../media/common/videobuf2/videobuf2-dma-contig.c  |  8 +--
- drivers/media/common/videobuf2/videobuf2-dma-sg.c  |  4 +-
- .../media/platform/nvidia/tegra-vde/dmabuf-cache.c |  6 +--
- drivers/misc/fastrpc.c                             |  6 +--
- drivers/nvme/host/pci-dmabuf.c                     |  6 +--
- drivers/usb/gadget/function/f_fs.c                 |  4 +-
- drivers/xen/gntdev-dmabuf.c                        |  8 +--
- include/linux/dma-buf.h                            | 27 +++++-----
- io_uring/zcrx.c                                    |  6 +--
- net/core/devmem.c                                  |  8 +--
- 27 files changed, 129 insertions(+), 128 deletions(-)
 
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index f14484bc31ec..adee6e806eed 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -701,7 +701,7 @@ static struct dma_buf *amdxdna_gem_prime_export(struct drm_gem_object *gobj, int
- 
- static void amdxdna_imported_obj_free(struct amdxdna_gem_obj *abo)
- {
--	dma_buf_unmap_attachment_unlocked(abo->attach, abo->base.sgt, DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt_unlocked(abo->attach, abo->base.sgt, DMA_BIDIRECTIONAL);
- 	dma_buf_detach(abo->dma_buf, abo->attach);
- 	dma_buf_put(abo->dma_buf);
- 	drm_gem_object_release(to_gobj(abo));
-@@ -1075,7 +1075,7 @@ amdxdna_gem_prime_import(struct drm_device *dev, struct dma_buf *dma_buf)
- 		goto put_buf;
- 	}
- 
--	sgt = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		goto fail_detach;
-@@ -1096,7 +1096,7 @@ amdxdna_gem_prime_import(struct drm_device *dev, struct dma_buf *dma_buf)
- 	return gobj;
- 
- fail_unmap:
--	dma_buf_unmap_attachment_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
- fail_detach:
- 	dma_buf_detach(dma_buf, attach);
- put_buf:
-diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
-index c521a53f89bb..276f2a04aeda 100644
---- a/drivers/accel/ivpu/ivpu_gem.c
-+++ b/drivers/accel/ivpu/ivpu_gem.c
-@@ -54,7 +54,7 @@ static struct sg_table *ivpu_bo_map_attachment(struct ivpu_device *vdev, struct
- 
- 	sgt = bo->base.sgt;
- 	if (!sgt) {
--		sgt = dma_buf_map_attachment(bo->base.base.import_attach, DMA_BIDIRECTIONAL);
-+		sgt = dma_buf_map_sgt(bo->base.base.import_attach, DMA_BIDIRECTIONAL);
- 		if (IS_ERR(sgt))
- 			ivpu_err(vdev, "Failed to map BO in IOMMU: %ld\n", PTR_ERR(sgt));
- 		else
-@@ -158,8 +158,8 @@ static void ivpu_bo_unbind_locked(struct ivpu_bo *bo)
- 
- 	if (bo->base.sgt) {
- 		if (drm_gem_is_imported(&bo->base.base)) {
--			dma_buf_unmap_attachment(bo->base.base.import_attach,
--						 bo->base.sgt, DMA_BIDIRECTIONAL);
-+			dma_buf_unmap_sgt(bo->base.base.import_attach,
-+					  bo->base.sgt, DMA_BIDIRECTIONAL);
- 		} else {
- 			dma_unmap_sgtable(vdev->drm.dev, bo->base.sgt, DMA_BIDIRECTIONAL, 0);
- 			sg_free_table(bo->base.sgt);
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index be3ceb8c51a0..1f0b31fefc44 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -869,7 +869,7 @@ struct drm_gem_object *qaic_gem_prime_import(struct drm_device *dev, struct dma_
- 
- 	drm_gem_private_object_init(dev, obj, attach->dmabuf->size);
- 	/*
--	 * skipping dma_buf_map_attachment() as we do not know the direction
-+	 * skipping dma_buf_map_sgt() as we do not know the direction
- 	 * just yet. Once the direction is known in the subsequent IOCTL to
- 	 * attach slicing, we can do it then.
- 	 */
-@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
- 	struct sg_table *sgt;
- 	int ret;
- 
--	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
-+	sgt = dma_buf_map_sgt(obj->import_attach, hdr->dir);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		return ret;
-@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
- 
- static void qaic_unprepare_import_bo(struct qaic_bo *bo)
- {
--	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
-+	dma_buf_unmap_sgt(bo->base.import_attach, bo->sgt, bo->dir);
- 	bo->sgt = NULL;
- }
- 
-diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-index 0dac2c4fb968..0b8da0c0bc5f 100644
---- a/drivers/dma-buf/dma-buf.c
-+++ b/drivers/dma-buf/dma-buf.c
-@@ -677,7 +677,7 @@ static struct file *dma_buf_getfile(size_t size, int flags)
-  *
-  * 3. Once the buffer is attached to all devices userspace can initiate DMA
-  *    access to the shared buffer. In the kernel this is done by calling
-- *    dma_buf_map_attachment() and dma_buf_unmap_attachment().
-+ *    dma_buf_map_sgt() and dma_buf_unmap_sgt().
-  *
-  * 4. Once a driver is done with a shared buffer it needs to call
-  *    dma_buf_detach() (after cleaning up any mappings) and then release the
-@@ -959,8 +959,8 @@ dma_buf_pin_on_map(struct dma_buf_attachment *attach)
-  *
-  *     - dma_buf_pin()
-  *     - dma_buf_unpin()
-- *     - dma_buf_map_attachment()
-- *     - dma_buf_unmap_attachment()
-+ *     - dma_buf_map_sgt()
-+ *     - dma_buf_unmap_sgt()
-  *     - dma_buf_vmap()
-  *     - dma_buf_vunmap()
-  *
-@@ -977,8 +977,8 @@ dma_buf_pin_on_map(struct dma_buf_attachment *attach)
-  *     - dma_buf_mmap()
-  *     - dma_buf_begin_cpu_access()
-  *     - dma_buf_end_cpu_access()
-- *     - dma_buf_map_attachment_unlocked()
-- *     - dma_buf_unmap_attachment_unlocked()
-+ *     - dma_buf_map_sgt_unlocked()
-+ *     - dma_buf_unmap_sgt_unlocked()
-  *     - dma_buf_vmap_unlocked()
-  *     - dma_buf_vunmap_unlocked()
-  *
-@@ -1169,7 +1169,7 @@ void dma_buf_unpin(struct dma_buf_attachment *attach)
- EXPORT_SYMBOL_NS_GPL(dma_buf_unpin, "DMA_BUF");
- 
- /**
-- * dma_buf_map_attachment - Returns the scatterlist table of the attachment;
-+ * dma_buf_map_sgt - Returns the scatterlist table of the attachment;
-  * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
-  * dma_buf_ops.
-  * @attach:	[in]	attachment whose scatterlist is to be returned
-@@ -1181,7 +1181,7 @@ EXPORT_SYMBOL_NS_GPL(dma_buf_unpin, "DMA_BUF");
-  * On success, the DMA addresses and lengths in the returned scatterlist are
-  * PAGE_SIZE aligned.
-  *
-- * A mapping must be unmapped by using dma_buf_unmap_attachment(). Note that
-+ * A mapping must be unmapped by using dma_buf_unmap_sgt(). Note that
-  * the underlying backing storage is pinned for as long as a mapping exists,
-  * therefore users/importers should not hold onto a mapping for undue amounts of
-  * time.
-@@ -1189,8 +1189,8 @@ EXPORT_SYMBOL_NS_GPL(dma_buf_unpin, "DMA_BUF");
-  * Important: Dynamic importers must wait for the exclusive fence of the struct
-  * dma_resv attached to the DMA-BUF first.
-  */
--struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
--					enum dma_data_direction direction)
-+struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
-+				 enum dma_data_direction direction)
- {
- 	struct sg_table *sg_table;
- 	signed long ret;
-@@ -1261,20 +1261,20 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
- 
- 	return sg_table;
- }
--EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment, "DMA_BUF");
-+EXPORT_SYMBOL_NS_GPL(dma_buf_map_sgt, "DMA_BUF");
- 
- /**
-- * dma_buf_map_attachment_unlocked - Returns the scatterlist table of the attachment;
-+ * dma_buf_map_sgt_unlocked - Returns the scatterlist table of the attachment;
-  * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
-  * dma_buf_ops.
-  * @attach:	[in]	attachment whose scatterlist is to be returned
-  * @direction:	[in]	direction of DMA transfer
-  *
-- * Unlocked variant of dma_buf_map_attachment().
-+ * Unlocked variant of dma_buf_map_sgt().
-  */
- struct sg_table *
--dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
--				enum dma_data_direction direction)
-+dma_buf_map_sgt_unlocked(struct dma_buf_attachment *attach,
-+			 enum dma_data_direction direction)
- {
- 	struct sg_table *sg_table;
- 
-@@ -1284,26 +1284,26 @@ dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
- 		return ERR_PTR(-EINVAL);
- 
- 	dma_resv_lock(attach->dmabuf->resv, NULL);
--	sg_table = dma_buf_map_attachment(attach, direction);
-+	sg_table = dma_buf_map_sgt(attach, direction);
- 	dma_resv_unlock(attach->dmabuf->resv);
- 
- 	return sg_table;
- }
--EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment_unlocked, "DMA_BUF");
-+EXPORT_SYMBOL_NS_GPL(dma_buf_map_sgt_unlocked, "DMA_BUF");
- 
- /**
-- * dma_buf_unmap_attachment - unmaps and decreases usecount of the buffer;might
-+ * dma_buf_unmap_sgt - unmaps and decreases usecount of the buffer;might
-  * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
-  * dma_buf_ops.
-  * @attach:	[in]	attachment to unmap buffer from
-  * @sg_table:	[in]	scatterlist info of the buffer to unmap
-  * @direction:  [in]    direction of DMA transfer
-  *
-- * This unmaps a DMA mapping for @attached obtained by dma_buf_map_attachment().
-+ * This unmaps a DMA mapping for @attached obtained by dma_buf_map_sgt().
-  */
--void dma_buf_unmap_attachment(struct dma_buf_attachment *attach,
--				struct sg_table *sg_table,
--				enum dma_data_direction direction)
-+void dma_buf_unmap_sgt(struct dma_buf_attachment *attach,
-+		       struct sg_table *sg_table,
-+		       enum dma_data_direction direction)
- {
- 	might_sleep();
- 
-@@ -1318,21 +1318,21 @@ void dma_buf_unmap_attachment(struct dma_buf_attachment *attach,
- 	if (dma_buf_pin_on_map(attach))
- 		attach->dmabuf->ops->unpin(attach);
- }
--EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment, "DMA_BUF");
-+EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_sgt, "DMA_BUF");
- 
- /**
-- * dma_buf_unmap_attachment_unlocked - unmaps and decreases usecount of the buffer;might
-+ * dma_buf_unmap_sgt_unlocked - unmaps and decreases usecount of the buffer;might
-  * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
-  * dma_buf_ops.
-  * @attach:	[in]	attachment to unmap buffer from
-  * @sg_table:	[in]	scatterlist info of the buffer to unmap
-  * @direction:	[in]	direction of DMA transfer
-  *
-- * Unlocked variant of dma_buf_unmap_attachment().
-+ * Unlocked variant of dma_buf_unmap_sgt().
-  */
--void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *attach,
--				       struct sg_table *sg_table,
--				       enum dma_data_direction direction)
-+void dma_buf_unmap_sgt_unlocked(struct dma_buf_attachment *attach,
-+				struct sg_table *sg_table,
-+				enum dma_data_direction direction)
- {
- 	might_sleep();
- 
-@@ -1340,10 +1340,10 @@ void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *attach,
- 		return;
- 
- 	dma_resv_lock(attach->dmabuf->resv, NULL);
--	dma_buf_unmap_attachment(attach, sg_table, direction);
-+	dma_buf_unmap_sgt(attach, sg_table, direction);
- 	dma_resv_unlock(attach->dmabuf->resv);
- }
--EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment_unlocked, "DMA_BUF");
-+EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_sgt_unlocked, "DMA_BUF");
- 
- /**
-  * dma_buf_attach_revocable - check if a DMA-buf importer implements
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 326abc9b7f69..f1582970bdb1 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -962,7 +962,7 @@ static int amdgpu_ttm_backend_bind(struct ttm_device *bdev,
- 			struct sg_table *sgt;
- 
- 			attach = gtt->gobj->import_attach;
--			sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
-+			sgt = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
- 			if (IS_ERR(sgt))
- 				return PTR_ERR(sgt);
- 
-@@ -1083,7 +1083,7 @@ static void amdgpu_ttm_backend_unbind(struct ttm_device *bdev,
- 		struct dma_buf_attachment *attach;
- 
- 		attach = gtt->gobj->import_attach;
--		dma_buf_unmap_attachment(attach, ttm->sg, DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt(attach, ttm->sg, DMA_BIDIRECTIONAL);
- 		ttm->sg = NULL;
- 	}
- 
-diff --git a/drivers/gpu/drm/armada/armada_gem.c b/drivers/gpu/drm/armada/armada_gem.c
-index da7335cbe82d..044acdef6351 100644
---- a/drivers/gpu/drm/armada/armada_gem.c
-+++ b/drivers/gpu/drm/armada/armada_gem.c
-@@ -67,8 +67,8 @@ void armada_gem_free_object(struct drm_gem_object *obj)
- 	if (dobj->obj.import_attach) {
- 		/* We only ever display imported data */
- 		if (dobj->sgt)
--			dma_buf_unmap_attachment_unlocked(dobj->obj.import_attach,
--							  dobj->sgt, DMA_TO_DEVICE);
-+			dma_buf_unmap_sgt_unlocked(dobj->obj.import_attach,
-+						   dobj->sgt, DMA_TO_DEVICE);
- 		drm_prime_gem_destroy(&dobj->obj, NULL);
- 	}
- 
-@@ -529,7 +529,7 @@ armada_gem_prime_import(struct drm_device *dev, struct dma_buf *buf)
- 	get_dma_buf(buf);
- 
- 	/*
--	 * Don't call dma_buf_map_attachment() here - it maps the
-+	 * Don't call dma_buf_map_sgt() here - it maps the
- 	 * scatterlist immediately for DMA, and this is not always
- 	 * an appropriate thing to do.
- 	 */
-@@ -540,20 +540,20 @@ int armada_gem_map_import(struct armada_gem_object *dobj)
- {
- 	int ret;
- 
--	dobj->sgt = dma_buf_map_attachment_unlocked(dobj->obj.import_attach,
--						    DMA_TO_DEVICE);
-+	dobj->sgt = dma_buf_map_sgt_unlocked(dobj->obj.import_attach,
-+					     DMA_TO_DEVICE);
- 	if (IS_ERR(dobj->sgt)) {
- 		ret = PTR_ERR(dobj->sgt);
- 		dobj->sgt = NULL;
--		DRM_ERROR("dma_buf_map_attachment() error: %d\n", ret);
-+		DRM_ERROR("dma_buf_map_sgt() error: %d\n", ret);
- 		return ret;
- 	}
- 	if (dobj->sgt->nents > 1) {
--		DRM_ERROR("dma_buf_map_attachment() returned an (unsupported) scattered list\n");
-+		DRM_ERROR("dma_buf_map_sgt() returned an (unsupported) scattered list\n");
- 		return -EINVAL;
- 	}
- 	if (sg_dma_len(dobj->sgt->sgl) < dobj->obj.size) {
--		DRM_ERROR("dma_buf_map_attachment() returned a small buffer\n");
-+		DRM_ERROR("dma_buf_map_sgt() returned a small buffer\n");
- 		return -EINVAL;
- 	}
- 	dobj->dev_addr = sg_dma_address(dobj->sgt->sgl);
-diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-index fe3436d1235d..e27bda3423ed 100644
---- a/drivers/gpu/drm/drm_prime.c
-+++ b/drivers/gpu/drm/drm_prime.c
-@@ -993,7 +993,7 @@ struct drm_gem_object *drm_gem_prime_import_dev(struct drm_device *dev,
- 
- 	get_dma_buf(dma_buf);
- 
--	sgt = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		goto fail_detach;
-@@ -1011,7 +1011,7 @@ struct drm_gem_object *drm_gem_prime_import_dev(struct drm_device *dev,
- 	return obj;
- 
- fail_unmap:
--	dma_buf_unmap_attachment_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
- fail_detach:
- 	dma_buf_detach(dma_buf, attach);
- 	dma_buf_put(dma_buf);
-@@ -1109,7 +1109,7 @@ void drm_prime_gem_destroy(struct drm_gem_object *obj, struct sg_table *sg)
- 
- 	attach = obj->import_attach;
- 	if (sg)
--		dma_buf_unmap_attachment_unlocked(attach, sg, DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt_unlocked(attach, sg, DMA_BIDIRECTIONAL);
- 	dma_buf = attach->dmabuf;
- 	dma_buf_detach(attach->dmabuf, attach);
- 	/* remove the reference */
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c b/drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c
-index b43d34c7d641..4ab54d2e616f 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c
-@@ -240,8 +240,8 @@ static int i915_gem_object_get_pages_dmabuf(struct drm_i915_gem_object *obj)
- 
- 	assert_object_held(obj);
- 
--	sgt = dma_buf_map_attachment(obj->base.import_attach,
--				     DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt(obj->base.import_attach,
-+			      DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt))
- 		return PTR_ERR(sgt);
- 
-@@ -268,8 +268,8 @@ static int i915_gem_object_get_pages_dmabuf(struct drm_i915_gem_object *obj)
- static void i915_gem_object_put_pages_dmabuf(struct drm_i915_gem_object *obj,
- 					     struct sg_table *sgt)
- {
--	dma_buf_unmap_attachment(obj->base.import_attach, sgt,
--				 DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt(obj->base.import_attach, sgt,
-+			  DMA_BIDIRECTIONAL);
- }
- 
- static const struct drm_i915_gem_object_ops i915_gem_object_dmabuf_ops = {
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_object.c b/drivers/gpu/drm/i915/gem/i915_gem_object.c
-index 9e01f8b2079a..1e0aafc3643b 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_object.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_object.c
-@@ -367,7 +367,7 @@ void __i915_gem_object_pages_fini(struct drm_i915_gem_object *obj)
- 	atomic_set(&obj->mm.pages_pin_count, 0);
- 
- 	/*
--	 * dma_buf_unmap_attachment() requires reservation to be
-+	 * dma_buf_unmap_sgt() requires reservation to be
- 	 * locked. The imported GEM shouldn't share reservation lock
- 	 * and ttm_bo_cleanup_memtype_use() shouldn't be invoked for
- 	 * dma-buf, so it's safe to take the lock.
-diff --git a/drivers/gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c b/drivers/gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c
-index 2fda549dd82d..af9ced05f7a8 100644
---- a/drivers/gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c
-+++ b/drivers/gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c
-@@ -293,7 +293,7 @@ static int igt_dmabuf_import_same_driver(struct drm_i915_private *i915,
- 		goto out_import;
- 	}
- 
--	st = dma_buf_map_attachment_unlocked(import_attach, DMA_BIDIRECTIONAL);
-+	st = dma_buf_map_sgt_unlocked(import_attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(st)) {
- 		err = PTR_ERR(st);
- 		goto out_detach;
-@@ -306,7 +306,7 @@ static int igt_dmabuf_import_same_driver(struct drm_i915_private *i915,
- 		timeout = -ETIME;
- 	}
- 	err = timeout > 0 ? 0 : timeout;
--	dma_buf_unmap_attachment_unlocked(import_attach, st, DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt_unlocked(import_attach, st, DMA_BIDIRECTIONAL);
- out_detach:
- 	dma_buf_detach(dmabuf, import_attach);
- out_import:
-diff --git a/drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c b/drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c
-index 30cf1cdc1aa3..afae0a56da8c 100644
---- a/drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c
-+++ b/drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c
-@@ -120,7 +120,7 @@ struct drm_gem_object *omap_gem_prime_import(struct drm_device *dev,
- 
- 	get_dma_buf(dma_buf);
- 
--	sgt = dma_buf_map_attachment_unlocked(attach, DMA_TO_DEVICE);
-+	sgt = dma_buf_map_sgt_unlocked(attach, DMA_TO_DEVICE);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		goto fail_detach;
-@@ -137,7 +137,7 @@ struct drm_gem_object *omap_gem_prime_import(struct drm_device *dev,
- 	return obj;
- 
- fail_unmap:
--	dma_buf_unmap_attachment_unlocked(attach, sgt, DMA_TO_DEVICE);
-+	dma_buf_unmap_sgt_unlocked(attach, sgt, DMA_TO_DEVICE);
- fail_detach:
- 	dma_buf_detach(dma_buf, attach);
- 	dma_buf_put(dma_buf);
-diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
-index f76af733ea79..e6aa6dae4ec8 100644
---- a/drivers/gpu/drm/tegra/gem.c
-+++ b/drivers/gpu/drm/tegra/gem.c
-@@ -86,7 +86,7 @@ static struct host1x_bo_mapping *tegra_bo_pin(struct device *dev, struct host1x_
- 			goto free;
- 		}
- 
--		map->sgt = dma_buf_map_attachment_unlocked(map->attach, direction);
-+		map->sgt = dma_buf_map_sgt_unlocked(map->attach, direction);
- 		if (IS_ERR(map->sgt)) {
- 			dma_buf_detach(buf, map->attach);
- 			err = PTR_ERR(map->sgt);
-@@ -162,8 +162,8 @@ static struct host1x_bo_mapping *tegra_bo_pin(struct device *dev, struct host1x_
- static void tegra_bo_unpin(struct host1x_bo_mapping *map)
- {
- 	if (map->attach) {
--		dma_buf_unmap_attachment_unlocked(map->attach, map->sgt,
--						  map->direction);
-+		dma_buf_unmap_sgt_unlocked(map->attach, map->sgt,
-+					   map->direction);
- 		dma_buf_detach(map->attach->dmabuf, map->attach);
- 	} else {
- 		dma_unmap_sgtable(map->dev, map->sgt, map->direction, 0);
-@@ -479,7 +479,7 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
- 			goto free;
- 		}
- 
--		bo->sgt = dma_buf_map_attachment_unlocked(attach, DMA_TO_DEVICE);
-+		bo->sgt = dma_buf_map_sgt_unlocked(attach, DMA_TO_DEVICE);
- 		if (IS_ERR(bo->sgt)) {
- 			err = PTR_ERR(bo->sgt);
- 			goto detach;
-@@ -499,7 +499,7 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
- 
- detach:
- 	if (!IS_ERR_OR_NULL(bo->sgt))
--		dma_buf_unmap_attachment_unlocked(attach, bo->sgt, DMA_TO_DEVICE);
-+		dma_buf_unmap_sgt_unlocked(attach, bo->sgt, DMA_TO_DEVICE);
- 
- 	dma_buf_detach(buf, attach);
- 	dma_buf_put(buf);
-@@ -520,8 +520,8 @@ void tegra_bo_free_object(struct drm_gem_object *gem)
- 		tegra_bo_iommu_unmap(tegra, bo);
- 
- 		if (drm_gem_is_imported(gem)) {
--			dma_buf_unmap_attachment_unlocked(gem->import_attach, bo->sgt,
--							  DMA_TO_DEVICE);
-+			dma_buf_unmap_sgt_unlocked(gem->import_attach, bo->sgt,
-+						   DMA_TO_DEVICE);
- 			dma_buf_detach(gem->import_attach->dmabuf, gem->import_attach);
- 		}
- 	}
-diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
-index ebf471044d06..a47783b47dcc 100644
---- a/drivers/gpu/drm/virtio/virtgpu_prime.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
-@@ -161,13 +161,13 @@ int virtgpu_dma_buf_import_sgt(struct virtio_gpu_mem_entry **ents,
- 	if (ret <= 0)
- 		return ret < 0 ? ret : -ETIMEDOUT;
- 
--	sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt))
- 		return PTR_ERR(sgt);
- 
- 	*ents = kvmalloc_objs(struct virtio_gpu_mem_entry, sgt->nents);
- 	if (!(*ents)) {
--		dma_buf_unmap_attachment(attach, sgt, DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt(attach, sgt, DMA_BIDIRECTIONAL);
- 		return -ENOMEM;
- 	}
- 
-@@ -192,8 +192,8 @@ static void virtgpu_dma_buf_unmap(struct virtio_gpu_object *bo)
- 		virtio_gpu_detach_object_fenced(bo);
- 
- 		if (bo->sgt)
--			dma_buf_unmap_attachment(attach, bo->sgt,
--						 DMA_BIDIRECTIONAL);
-+			dma_buf_unmap_sgt(attach, bo->sgt,
-+					  DMA_BIDIRECTIONAL);
- 
- 		bo->sgt = NULL;
- 	}
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 12e523c61c1f..14b71d951659 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -869,7 +869,7 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
- 	    ttm_bo->sg) {
- 		dma_resv_wait_timeout(ttm_bo->base.resv, DMA_RESV_USAGE_BOOKKEEP,
- 				      false, MAX_SCHEDULE_TIMEOUT);
--		dma_buf_unmap_attachment(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
- 		ttm_bo->sg = NULL;
- 	}
- 
-@@ -877,11 +877,11 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_object *ttm_bo,
- 		goto out;
- 
- 	if (ttm_bo->sg) {
--		dma_buf_unmap_attachment(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt(attach, ttm_bo->sg, DMA_BIDIRECTIONAL);
- 		ttm_bo->sg = NULL;
- 	}
- 
--	sg = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
-+	sg = dma_buf_map_sgt(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sg))
- 		return PTR_ERR(sg);
- 
-@@ -1750,9 +1750,9 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
- 		if (ttm_bo->type == ttm_bo_type_sg && ttm_bo->sg) {
--			dma_buf_unmap_attachment(ttm_bo->base.import_attach,
--						 ttm_bo->sg,
--						 DMA_BIDIRECTIONAL);
-+			dma_buf_unmap_sgt(ttm_bo->base.import_attach,
-+					  ttm_bo->sg,
-+					  DMA_BIDIRECTIONAL);
- 			ttm_bo->sg = NULL;
- 			xe_tt->sg = NULL;
- 		} else if (xe_tt->sg) {
-@@ -1867,8 +1867,8 @@ static void xe_ttm_bo_delete_mem_notify(struct ttm_buffer_object *ttm_bo)
- 		struct xe_ttm_tt *xe_tt = container_of(ttm_bo->ttm,
- 						       struct xe_ttm_tt, ttm);
- 
--		dma_buf_unmap_attachment(ttm_bo->base.import_attach, ttm_bo->sg,
--					 DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt(ttm_bo->base.import_attach, ttm_bo->sg,
-+				  DMA_BIDIRECTIONAL);
- 		ttm_bo->sg = NULL;
- 		xe_tt->sg = NULL;
- 	}
-diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
-index 4294101810fd..4a1063e4891f 100644
---- a/drivers/iio/industrialio-buffer.c
-+++ b/drivers/iio/industrialio-buffer.c
-@@ -1593,7 +1593,7 @@ static void iio_buffer_dmabuf_release(struct kref *ref)
- 	struct iio_buffer *buffer = priv->buffer;
- 	struct dma_buf *dmabuf = attach->dmabuf;
- 
--	dma_buf_unmap_attachment_unlocked(attach, priv->sgt, priv->dir);
-+	dma_buf_unmap_sgt_unlocked(attach, priv->sgt, priv->dir);
- 
- 	buffer->access->detach_dmabuf(buffer, priv->block);
- 
-@@ -1733,7 +1733,7 @@ static int iio_buffer_attach_dmabuf(struct iio_dev_buffer_pair *ib,
- 	priv->dir = buffer->direction == IIO_BUFFER_DIRECTION_IN
- 		? DMA_FROM_DEVICE : DMA_TO_DEVICE;
- 
--	priv->sgt = dma_buf_map_attachment(attach, priv->dir);
-+	priv->sgt = dma_buf_map_sgt(attach, priv->dir);
- 	if (IS_ERR(priv->sgt)) {
- 		err = PTR_ERR(priv->sgt);
- 		dev_err(&indio_dev->dev, "Unable to map attachment: %d\n", err);
-@@ -1781,7 +1781,7 @@ static int iio_buffer_attach_dmabuf(struct iio_dev_buffer_pair *ib,
- 	return 0;
- 
- err_dmabuf_unmap_attachment:
--	dma_buf_unmap_attachment(attach, priv->sgt, priv->dir);
-+	dma_buf_unmap_sgt(attach, priv->sgt, priv->dir);
- err_resv_unlock:
- 	dma_resv_unlock(dmabuf->resv);
- err_dmabuf_detach:
-diff --git a/drivers/infiniband/core/umem_dmabuf.c b/drivers/infiniband/core/umem_dmabuf.c
-index 39b5564a4c35..f233fdac9a17 100644
---- a/drivers/infiniband/core/umem_dmabuf.c
-+++ b/drivers/infiniband/core/umem_dmabuf.c
-@@ -29,8 +29,8 @@ int ib_umem_dmabuf_map_pages(struct ib_umem_dmabuf *umem_dmabuf)
- 	if (umem_dmabuf->sgt)
- 		goto wait_fence;
- 
--	sgt = dma_buf_map_attachment(umem_dmabuf->attach,
--				     DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt(umem_dmabuf->attach,
-+			      DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt))
- 		return PTR_ERR(sgt);
- 
-@@ -106,8 +106,8 @@ void ib_umem_dmabuf_unmap_pages(struct ib_umem_dmabuf *umem_dmabuf)
- 		umem_dmabuf->last_sg_trim = 0;
- 	}
- 
--	dma_buf_unmap_attachment(umem_dmabuf->attach, umem_dmabuf->sgt,
--				 DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt(umem_dmabuf->attach, umem_dmabuf->sgt,
-+			  DMA_BIDIRECTIONAL);
- 
- 	umem_dmabuf->sgt = NULL;
- }
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index b0a6084f1757..61a614074222 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1464,7 +1464,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
- 			vb->planes[plane].mem_priv = mem_priv;
- 
- 			/*
--			 * This pins the buffer(s) with dma_buf_map_attachment()). It's done
-+			 * This pins the buffer(s) with dma_buf_map_sgt()). It's done
- 			 * here instead just before the DMA, while queueing the buffer(s) so
- 			 * userspace knows sooner rather than later if the dma-buf map fails.
- 			 */
-diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-index 9ce6284cd5f2..284482335c1a 100644
---- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-+++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-@@ -705,7 +705,7 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
- 	}
- 
- 	/* get the associated scatterlist for this buffer */
--	sgt = dma_buf_map_attachment_unlocked(buf->db_attach, buf->dma_dir);
-+	sgt = dma_buf_map_sgt_unlocked(buf->db_attach, buf->dma_dir);
- 	if (IS_ERR(sgt)) {
- 		pr_err("Error getting dmabuf scatterlist\n");
- 		return -EINVAL;
-@@ -716,8 +716,8 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
- 	if (contig_size < buf->size) {
- 		pr_err("contiguous chunk is too small %lu/%lu\n",
- 		       contig_size, buf->size);
--		dma_buf_unmap_attachment_unlocked(buf->db_attach, sgt,
--						  buf->dma_dir);
-+		dma_buf_unmap_sgt_unlocked(buf->db_attach, sgt,
-+					   buf->dma_dir);
- 		return -EFAULT;
- 	}
- 
-@@ -748,7 +748,7 @@ static void vb2_dc_unmap_dmabuf(void *mem_priv)
- 		dma_buf_vunmap_unlocked(buf->db_attach->dmabuf, &map);
- 		buf->vaddr = NULL;
- 	}
--	dma_buf_unmap_attachment_unlocked(buf->db_attach, sgt, buf->dma_dir);
-+	dma_buf_unmap_sgt_unlocked(buf->db_attach, sgt, buf->dma_dir);
- 
- 	buf->dma_addr = 0;
- 	buf->dma_sgt = NULL;
-diff --git a/drivers/media/common/videobuf2/videobuf2-dma-sg.c b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-index b1d0695cda26..54b07e3840ac 100644
---- a/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-+++ b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-@@ -565,7 +565,7 @@ static int vb2_dma_sg_map_dmabuf(void *mem_priv)
- 	}
- 
- 	/* get the associated scatterlist for this buffer */
--	sgt = dma_buf_map_attachment_unlocked(buf->db_attach, buf->dma_dir);
-+	sgt = dma_buf_map_sgt_unlocked(buf->db_attach, buf->dma_dir);
- 	if (IS_ERR(sgt)) {
- 		pr_err("Error getting dmabuf scatterlist\n");
- 		return -EINVAL;
-@@ -597,7 +597,7 @@ static void vb2_dma_sg_unmap_dmabuf(void *mem_priv)
- 		dma_buf_vunmap_unlocked(buf->db_attach->dmabuf, &map);
- 		buf->vaddr = NULL;
- 	}
--	dma_buf_unmap_attachment_unlocked(buf->db_attach, sgt, buf->dma_dir);
-+	dma_buf_unmap_sgt_unlocked(buf->db_attach, sgt, buf->dma_dir);
- 
- 	buf->dma_sgt = NULL;
- }
-diff --git a/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c b/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
-index 7752064be783..d9bac7cd855a 100644
---- a/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
-@@ -38,7 +38,7 @@ static void tegra_vde_release_entry(struct tegra_vde_cache_entry *entry)
- 	if (entry->vde->domain)
- 		tegra_vde_iommu_unmap(entry->vde, entry->iova);
- 
--	dma_buf_unmap_attachment_unlocked(entry->a, entry->sgt, entry->dma_dir);
-+	dma_buf_unmap_sgt_unlocked(entry->a, entry->sgt, entry->dma_dir);
- 	dma_buf_detach(dmabuf, entry->a);
- 	dma_buf_put(dmabuf);
- 
-@@ -102,7 +102,7 @@ int tegra_vde_dmabuf_cache_map(struct tegra_vde *vde,
- 		goto err_unlock;
- 	}
- 
--	sgt = dma_buf_map_attachment_unlocked(attachment, dma_dir);
-+	sgt = dma_buf_map_sgt_unlocked(attachment, dma_dir);
- 	if (IS_ERR(sgt)) {
- 		dev_err(dev, "Failed to get dmabufs sg_table\n");
- 		err = PTR_ERR(sgt);
-@@ -152,7 +152,7 @@ int tegra_vde_dmabuf_cache_map(struct tegra_vde *vde,
- err_free:
- 	kfree(entry);
- err_unmap:
--	dma_buf_unmap_attachment_unlocked(attachment, sgt, dma_dir);
-+	dma_buf_unmap_sgt_unlocked(attachment, sgt, dma_dir);
- err_detach:
- 	dma_buf_detach(dmabuf, attachment);
- err_unlock:
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index cdc2627bdaf2..1a3abc33734c 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -401,8 +401,8 @@ static void fastrpc_free_map(struct kref *ref)
- 				return;
- 			}
- 		}
--		dma_buf_unmap_attachment_unlocked(map->attach, map->table,
--						  DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt_unlocked(map->attach, map->table,
-+					   DMA_BIDIRECTIONAL);
- 		dma_buf_detach(map->buf, map->attach);
- 		dma_buf_put(map->buf);
- 	}
-@@ -911,7 +911,7 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 		goto attach_err;
- 	}
- 
--	table = dma_buf_map_attachment_unlocked(map->attach, DMA_BIDIRECTIONAL);
-+	table = dma_buf_map_sgt_unlocked(map->attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(table)) {
- 		err = PTR_ERR(table);
- 		goto map_err;
-diff --git a/drivers/nvme/host/pci-dmabuf.c b/drivers/nvme/host/pci-dmabuf.c
-index 161e4ffa6919..fe741dc0d54a 100644
---- a/drivers/nvme/host/pci-dmabuf.c
-+++ b/drivers/nvme/host/pci-dmabuf.c
-@@ -41,7 +41,7 @@ static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
- 		return ERR_PTR(-ENOMEM);
- 	map->nr_entries = nr_entries;
- 
--	sgt = dma_buf_map_attachment(attach, ctx->dir);
-+	sgt = dma_buf_map_sgt(attach, ctx->dir);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		sgt = NULL;
-@@ -71,7 +71,7 @@ static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
- 	return &map->base;
- err:
- 	if (sgt)
--		dma_buf_unmap_attachment(attach, sgt, ctx->dir);
-+		dma_buf_unmap_sgt(attach, sgt, ctx->dir);
- 	kvfree(map);
- 	return ERR_PTR(ret);
- }
-@@ -84,7 +84,7 @@ static void nvme_dma_buf_io_unmap(struct dma_buf_io_ctx *ctx,
- 
- 	dma_resv_assert_held(ctx->dmabuf->resv);
- 
--	dma_buf_unmap_attachment(nvme_ctx->attach, map->sgt, ctx->dir);
-+	dma_buf_unmap_sgt(nvme_ctx->attach, map->sgt, ctx->dir);
- 	kvfree(map);
- }
- 
-diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index c4fba4d11570..fb9eaebdec74 100644
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -1377,7 +1377,7 @@ static void ffs_dmabuf_release(struct kref *ref)
- 	struct dma_buf *dmabuf = attach->dmabuf;
- 
- 	pr_vdebug("FFS DMABUF release\n");
--	dma_buf_unmap_attachment_unlocked(attach, priv->sgt, priv->dir);
-+	dma_buf_unmap_sgt_unlocked(attach, priv->sgt, priv->dir);
- 
- 	dma_buf_detach(attach->dmabuf, attach);
- 	dma_buf_put(dmabuf);
-@@ -1577,7 +1577,7 @@ static int ffs_dmabuf_attach(struct file *file, int fd)
- 	if (err)
- 		goto err_free_priv;
- 
--	sg_table = dma_buf_map_attachment(attach, dir);
-+	sg_table = dma_buf_map_sgt(attach, dir);
- 	dma_resv_unlock(dmabuf->resv);
- 
- 	if (IS_ERR(sg_table)) {
-diff --git a/drivers/xen/gntdev-dmabuf.c b/drivers/xen/gntdev-dmabuf.c
-index 80fc91dc88e8..037059eacc14 100644
---- a/drivers/xen/gntdev-dmabuf.c
-+++ b/drivers/xen/gntdev-dmabuf.c
-@@ -587,7 +587,7 @@ dmabuf_imp_to_refs(struct gntdev_dmabuf_priv *priv, struct device *dev,
- 
- 	gntdev_dmabuf->u.imp.attach = attach;
- 
--	sgt = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
-+	sgt = dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret = ERR_CAST(sgt);
- 		goto fail_detach;
-@@ -650,7 +650,7 @@ dmabuf_imp_to_refs(struct gntdev_dmabuf_priv *priv, struct device *dev,
- fail_end_access:
- 	dmabuf_imp_end_foreign_access(gntdev_dmabuf->u.imp.refs, count);
- fail_unmap:
--	dma_buf_unmap_attachment_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
-+	dma_buf_unmap_sgt_unlocked(attach, sgt, DMA_BIDIRECTIONAL);
- fail_detach:
- 	dma_buf_detach(dma_buf, attach);
- fail_free_obj:
-@@ -700,8 +700,8 @@ static int dmabuf_imp_release(struct gntdev_dmabuf_priv *priv, u32 fd)
- 	attach = gntdev_dmabuf->u.imp.attach;
- 
- 	if (gntdev_dmabuf->u.imp.sgt)
--		dma_buf_unmap_attachment_unlocked(attach, gntdev_dmabuf->u.imp.sgt,
--						  DMA_BIDIRECTIONAL);
-+		dma_buf_unmap_sgt_unlocked(attach, gntdev_dmabuf->u.imp.sgt,
-+					   DMA_BIDIRECTIONAL);
- 	dma_buf = attach->dmabuf;
- 	dma_buf_detach(attach->dmabuf, attach);
- 	dma_buf_put(dma_buf);
-diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
-index d15b2b31d3c9..b138b77212c9 100644
---- a/include/linux/dma-buf.h
-+++ b/include/linux/dma-buf.h
-@@ -116,7 +116,7 @@ struct dma_buf_ops {
- 	/**
- 	 * @map_dma_buf:
- 	 *
--	 * This is called by dma_buf_map_attachment() and is used to map a
-+	 * This is called by dma_buf_map_sgt() and is used to map a
- 	 * shared &dma_buf into device address space, and it is mandatory. It
- 	 * can only be called if @attach has been called successfully.
- 	 *
-@@ -173,7 +173,7 @@ struct dma_buf_ops {
- 	/**
- 	 * @unmap_dma_buf:
- 	 *
--	 * This is called by dma_buf_unmap_attachment() and should unmap and
-+	 * This is called by dma_buf_unmap_sgt() and should unmap and
- 	 * release the &sg_table allocated in @map_dma_buf, and it is mandatory.
- 	 * For static dma_buf handling this might also unpin the backing
- 	 * storage if this is the last mapping of the DMA buffer.
-@@ -470,7 +470,7 @@ struct dma_buf_attach_ops {
-  * @peer2peer: true if the importer can handle peer resources without pages.
-  * @priv: exporter specific attachment data.
-  * @importer_ops: importer operations for this attachment, if provided
-- * dma_buf_map/unmap_attachment() must be called with the dma_resv lock held.
-+ * dma_buf_map/unmap_sgt() must be called with the dma_resv lock held.
-  * @importer_priv: importer specific attachment data.
-  *
-  * This structure holds the attachment information between the dma_buf buffer
-@@ -479,8 +479,8 @@ struct dma_buf_attach_ops {
-  *
-  * An attachment is created by calling dma_buf_attach(), and released again by
-  * calling dma_buf_detach(). The DMA mapping itself needed to initiate a
-- * transfer is created by dma_buf_map_attachment() and freed again by calling
-- * dma_buf_unmap_attachment().
-+ * transfer is created by dma_buf_map_sgt() and freed again by calling
-+ * dma_buf_unmap_sgt().
-  */
- struct dma_buf_attachment {
- 	struct dma_buf *dmabuf;
-@@ -571,10 +571,11 @@ void dma_buf_fd_install(struct dma_buf *dmabuf, int fd);
- struct dma_buf *dma_buf_get(int fd);
- void dma_buf_put(struct dma_buf *dmabuf);
- 
--struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *,
--					enum dma_data_direction);
--void dma_buf_unmap_attachment(struct dma_buf_attachment *, struct sg_table *,
--				enum dma_data_direction);
-+struct sg_table *dma_buf_map_sgt(struct dma_buf_attachment *attach,
-+				 enum dma_data_direction direction);
-+void dma_buf_unmap_sgt(struct dma_buf_attachment *attach,
-+		       struct sg_table *sg_table,
-+		       enum dma_data_direction direction);
- void dma_buf_invalidate_mappings(struct dma_buf *dma_buf);
- bool dma_buf_attach_revocable(struct dma_buf_attachment *attach);
- int dma_buf_begin_cpu_access(struct dma_buf *dma_buf,
-@@ -582,11 +583,11 @@ int dma_buf_begin_cpu_access(struct dma_buf *dma_buf,
- int dma_buf_end_cpu_access(struct dma_buf *dma_buf,
- 			   enum dma_data_direction dir);
- struct sg_table *
--dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
-+dma_buf_map_sgt_unlocked(struct dma_buf_attachment *attach,
-+			 enum dma_data_direction direction);
-+void dma_buf_unmap_sgt_unlocked(struct dma_buf_attachment *attach,
-+				struct sg_table *sg_table,
- 				enum dma_data_direction direction);
--void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *attach,
--				       struct sg_table *sg_table,
--				       enum dma_data_direction direction);
- 
- int dma_buf_mmap(struct dma_buf *, struct vm_area_struct *,
- 		 unsigned long);
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 21e042b3ccb9..389f34513237 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -132,8 +132,8 @@ static void io_unmap_dmabuf(struct io_zcrx_mem *mem)
- 	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
- 		return;
- 	if (mem->sgt)
--		dma_buf_unmap_attachment_unlocked(mem->attach, mem->sgt,
--						  DMA_FROM_DEVICE);
-+		dma_buf_unmap_sgt_unlocked(mem->attach, mem->sgt,
-+					   DMA_FROM_DEVICE);
- 	if (mem->attach)
- 		dma_buf_detach(mem->dmabuf, mem->attach);
- 	mem->sgt = NULL;
-@@ -182,7 +182,7 @@ static int io_import_dmabuf(struct io_zcrx_ifq *ifq,
- 		goto err;
- 	}
- 
--	mem->sgt = dma_buf_map_attachment_unlocked(mem->attach, DMA_FROM_DEVICE);
-+	mem->sgt = dma_buf_map_sgt_unlocked(mem->attach, DMA_FROM_DEVICE);
- 	if (IS_ERR(mem->sgt)) {
- 		ret = PTR_ERR(mem->sgt);
- 		mem->sgt = NULL;
-diff --git a/net/core/devmem.c b/net/core/devmem.c
-index b2bd4373a2ea..a638aa3e806b 100644
---- a/net/core/devmem.c
-+++ b/net/core/devmem.c
-@@ -75,8 +75,8 @@ void __net_devmem_dmabuf_binding_free(struct work_struct *wq)
- 
- 	kvfree(binding->area.niovs);
- 	dma_resv_lock(binding->dmabuf->resv, NULL);
--	dma_buf_unmap_attachment(binding->attachment, binding->sgt,
--				 binding->direction);
-+	dma_buf_unmap_sgt(binding->attachment, binding->sgt,
-+			  binding->direction);
- 	dma_buf_unpin(binding->attachment);
- 	dma_resv_unlock(binding->dmabuf->resv);
- 	dma_buf_detach(binding->dmabuf, binding->attachment);
-@@ -250,7 +250,7 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
- 		goto err_unlock;
- 	}
- 
--	binding->sgt = dma_buf_map_attachment(binding->attachment, direction);
-+	binding->sgt = dma_buf_map_sgt(binding->attachment, direction);
- 	if (IS_ERR(binding->sgt)) {
- 		err = PTR_ERR(binding->sgt);
- 		NL_SET_ERR_MSG(extack, "Failed to map dmabuf attachment");
-@@ -356,7 +356,7 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
- 	kvfree(binding->tx_vec);
- err_unmap:
- 	dma_resv_lock(dmabuf->resv, NULL);
--	dma_buf_unmap_attachment(binding->attachment, binding->sgt, direction);
-+	dma_buf_unmap_sgt(binding->attachment, binding->sgt, direction);
- err_unpin:
- 	dma_buf_unpin(binding->attachment);
- err_unlock:
+---
+
+This is supposed to be used as a library for dma-buf exporters/importers
+so could be moved. I don't love the name so happy for suggestions or
+alternatives.
+---
+ MAINTAINERS                      |   1 +
+ drivers/dma-buf/Makefile         |   3 +-
+ drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
+ include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
+ 4 files changed, 218 insertions(+), 1 deletion(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..679986e43aca 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7879,6 +7879,7 @@ F:	include/linux/*fence.h
+ F:	include/linux/dma-buf.h
+ F:	include/linux/dma-buf/
+ F:	include/linux/dma-resv.h
++F:	include/linux/dma-shared-buf.h
+ F:	rust/helpers/dma-resv.c
+ F:	rust/helpers/dma_fence.c
+ F:	rust/kernel/dma_buf/
+diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
+index 523731b0f83e..ea24bd1bd75c 100644
+--- a/drivers/dma-buf/Makefile
++++ b/drivers/dma-buf/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
+-	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
++	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
++	 dma-shared-buf.o
+ obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+ obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
+ obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
+diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+new file mode 100644
+index 000000000000..75ab08828ee8
+--- /dev/null
++++ b/drivers/dma-buf/dma-shared-buf.c
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
++ * be mapped for whichever device needs to access it.
++ */
++#include <linux/dma-shared-buf.h>
++#include <linux/overflow.h>
++#include <linux/pci-p2pdma.h>
++#include <linux/slab.h>
++
++/**
++ * dma_shared_buf_map - Map a dma_shared_buf for a device
++ * @dev: The device to map for
++ * @shared_buf: The memory to map
++ * @dir: Direction of the DMA transfer
++ *
++ * A dma_shared_buf with a p2pdma provider goes where the P2P core directs it.
++ * Bus addresses need no mapping at all, otherwise it is mapped through the host
++ * bridge like system memory with DMA_ATTR_MMIO. Either way the ranges are
++ * linked into a single IOVA when @dev has one and mapped one by one otherwise,
++ * so the result holds one DMA range or one per range of @shared_buf.
++ *
++ * Nothing of @shared_buf is referenced once this returns.
++ *
++ * Returns: the DMA addresses, to be released with dma_shared_buf_unmap(),
++ * or a negative error value wrapped into a pointer.
++ */
++struct dma_addr_list *
++dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
++		   enum dma_data_direction dir)
++{
++	struct dma_addr_list *addrs;
++	size_t mapped = 0;
++	size_t i;
++	int ret;
++
++	if (WARN_ON(!shared_buf->nr_ranges || shared_buf->nr_ranges > UINT_MAX))
++		return ERR_PTR(-EINVAL);
++
++	addrs = kvzalloc(struct_size(addrs, ranges, shared_buf->nr_ranges),
++			 GFP_KERNEL);
++	if (!addrs)
++		return ERR_PTR(-ENOMEM);
++	addrs->size = shared_buf->size;
++	addrs->nr_ranges = shared_buf->nr_ranges;
++	addrs->attrs = shared_buf->attrs;
++
++	if (shared_buf->provider) {
++		addrs->attrs |= DMA_ATTR_MMIO;
++		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
++		case PCI_P2PDMA_MAP_BUS_ADDR:
++			for (i = 0; i < shared_buf->nr_ranges; i++) {
++				const struct phys_vec *vec =
++					&shared_buf->ranges[i];
++
++				addrs->ranges[i].addr =
++					pci_p2pdma_bus_addr_map(shared_buf->provider,
++								vec->paddr);
++				addrs->ranges[i].len = vec->len;
++			}
++			addrs->bus_addr = true;
++			return addrs;
++		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
++			break;
++		default:
++			ret = -EINVAL;
++			goto err_free;
++		}
++	}
++
++	if (dma_iova_try_alloc(dev, &addrs->state, 0, shared_buf->size)) {
++		for (i = 0; i < shared_buf->nr_ranges; i++) {
++			ret = dma_iova_link(dev, &addrs->state,
++					    shared_buf->ranges[i].paddr, mapped,
++					    shared_buf->ranges[i].len, dir,
++					    addrs->attrs);
++			if (ret)
++				goto err_iova;
++			mapped += shared_buf->ranges[i].len;
++		}
++		WARN_ON_ONCE(mapped != shared_buf->size);
++		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
++		if (ret)
++			goto err_iova;
++		addrs->ranges[0].addr = addrs->state.addr;
++		addrs->ranges[0].len = mapped;
++		addrs->nr_ranges = 1;
++		return addrs;
++	}
++
++	for (i = 0; i < shared_buf->nr_ranges; i++) {
++		dma_addr_t addr = dma_map_phys(dev, shared_buf->ranges[i].paddr,
++					       shared_buf->ranges[i].len, dir,
++					       addrs->attrs);
++
++		ret = dma_mapping_error(dev, addr);
++		if (ret)
++			goto err_unmap;
++		addrs->ranges[i].addr = addr;
++		addrs->ranges[i].len = shared_buf->ranges[i].len;
++	}
++	return addrs;
++
++err_unmap:
++	while (i--)
++		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
++			       dir, addrs->attrs);
++	goto err_free;
++err_iova:
++	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
++err_free:
++	kvfree(addrs);
++	return ERR_PTR(ret);
++}
++
++/**
++ * dma_shared_buf_unmap - Unmap and free the result of dma_shared_buf_map()
++ * @dev: The device the dma_shared_buf was mapped for
++ * @addrs: The DMA addresses it was mapped to
++ * @dir: The direction it was mapped with
++ */
++void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
++			  enum dma_data_direction dir)
++{
++	unsigned int i;
++
++	if (addrs->bus_addr) {
++		; /* Bus addresses: nothing was mapped */
++	} else if (dma_use_iova(&addrs->state)) {
++		dma_iova_destroy(dev, &addrs->state, addrs->size, dir,
++				 addrs->attrs);
++	} else {
++		for (i = 0; i < addrs->nr_ranges; i++)
++			dma_unmap_phys(dev, addrs->ranges[i].addr,
++				       addrs->ranges[i].len, dir, addrs->attrs);
++	}
++	kvfree(addrs);
++}
+diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+new file mode 100644
+index 000000000000..53f506e0cc85
+--- /dev/null
++++ b/include/linux/dma-shared-buf.h
+@@ -0,0 +1,77 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
++ * be mapped for whichever device needs to access it.
++ */
++#ifndef _LINUX_DMA_SHARED_BUF_H
++#define _LINUX_DMA_SHARED_BUF_H
++
++#include <linux/dma-mapping.h>
++#include <linux/types.h>
++
++struct p2pdma_provider;
++
++/**
++ * struct dma_shared_buf - Memory to be DMA mapped, as described by its owner
++ * @provider: The P2P provider of all of @ranges when they are MMIO, NULL for
++ *            system memory
++ * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
++ *         owner looks after CPU cache synchronisation itself. DMA_ATTR_MMIO
++ *         is added when there is a @provider.
++ * @size: Sum of the range lengths
++ * @nr_ranges: Number of entries in @ranges
++ * @ranges: The ranges, in order
++ */
++struct dma_shared_buf {
++	struct p2pdma_provider *provider;
++	unsigned long attrs;
++	size_t size;
++	size_t nr_ranges;
++	struct phys_vec ranges[] __counted_by(nr_ranges);
++};
++
++/**
++ * struct dma_addr_range - A run of addresses in a device's DMA address space
++ * @addr: Start of the run
++ * @len: Length of the run in bytes
++ */
++struct dma_addr_range {
++	dma_addr_t addr;
++	size_t len;
++};
++
++/**
++ * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
++ *                        space
++ * @size: Sum of the range lengths
++ * @nr_ranges: Number of entries in @ranges
++ * @priv: For the owner of the list, which is whoever called
++ *        dma_shared_buf_map() or built the list itself
++ * @state: IOVA state when the list was linked into a single IOVA
++ * @attrs: The DMA attributes the list was mapped with
++ * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
++ * @ranges: The DMA addresses covering the memory in order. For a mapped
++ *          dma_shared_buf that is one entry per range of it, or a single
++ *          entry when it was linked into one IOVA.
++ *
++ * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
++ * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
++ * the list to reads @size, @nr_ranges and @ranges and nothing else.
++ */
++struct dma_addr_list {
++	size_t size;
++	unsigned int nr_ranges;
++	void *priv;
++	struct dma_iova_state state;
++	unsigned long attrs;
++	bool bus_addr;
++	struct dma_addr_range ranges[] __counted_by(nr_ranges);
++};
++
++struct dma_addr_list *
++dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
++		   enum dma_data_direction dir);
++void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
++			  enum dma_data_direction dir);
++
++#endif /* _LINUX_DMA_SHARED_BUF_H */
 
 -- 
 2.54.0
