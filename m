@@ -2,105 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E2F606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A77E606A325
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6yGHngH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em3tc0HZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0238710F730;
-	Tue,  1 Dec 2026 10:07:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBB8B10F736;
+	Tue,  1 Dec 2026 10:09:09 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9866410F71D
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:07:22 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 94CE210F735
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:09:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7DD1840287;
- Tue,  1 Dec 2026 10:07:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4FE1940717;
+ Tue,  1 Dec 2026 10:09:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796119642;
- b=u9vUOQoJSv2F7Ehb/WqcfD0u1Ht3U7tsEXtVX/3tm1Z0Tv/i80u5IGX+t+Tudb8dqgs1
- Jj2VD2pAzQeL4ziIas3ChoA9uMlXKSH6ND/JyBYegJfrrsdTLBYjM1honJG2qEozYKoH8
- CiIH2PEVWeqFN8sXxx9EgwXazKdbMR10vMEq+eL3MX/EWifcoTrYMNSBrcwEXMC8WNWmf
- y04b5GJp3P8U+ClC4UAgE5218+sLdD+6Dl2THHN3QZy3SikPDBslIwYxO63PqSPock+7T
- cccwYABgu8IaN3g7QWkkCSjeGBQoRH2X7nHotTXUsd8KhhnvXW3+CBGZzSRD4or+/pg==
+ t=1796119742;
+ b=jo4s3twNQg24KUyseGFvDDKPIZ9qtPmQ68xZGBmSqs8ivySHK9J9Zi37UN2EexpQwcc6
+ bh2eAhActDbE8NxGEFYGlkIAWtGBw/clIRX6LwFzGNLBMj/YGY4JIqJCjc//rO0Fk8PY6
+ xva+3y0jocS9/hq6yGyQBSg/fJVEv3oDL/DY/LcC/scd+NuDxtebybMg3OvfgWtau6R8m
+ VDDvnq6Qk5qg0rdoBKSrnnD05ha1yZxvfecEDgHyNnZd55M+yMDO3vDgLNGW9c1lBL/L6
+ /jbJ1NjRZITjATtti77I3YH4qaUw7F1qOZn3014Jpb3fp/ePUiqNtc9B2msLMnT5qlQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796119642;
+ c=relaxed/relaxed; t=1796119742;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=EC30ahkDws7CorvVUh/h9PgOSsD2FI2I006fM8qkn7Y=;
- b=PkeDnS3UQMHbWvux37Ymn/1cIl+Q8IppEFYh/v6xPQfNObhWhrS0G4rvY4dQs2k064fS
- XM+PEWqJLIfYasyHCGPpJnFfwaLqCcLzuS9p484hqgGXgpbP9DEG1kIxu5MoX+89OC89n
- tBViyoG+h8PDVqOwzTN8Jgx0aWnLr3LVpAmaFve19V6ayQchuWBTHNUjBDi3vwsHPFL3l
- 39U2ywryB/itDD/5J6ZbLlS9CUMgTlDkdkVwOnxcd7vBhqSvf4Z99TRUjUuqbRLk6Ekh8
- dJhScvcO8IYEEKbuZcRgemNhlQpkw5SSrqT13JQgJN2L0D/cqo3N73lW1umXsWbf8ZQ==
+ bh=ACRjoOpBGyYvYeYZ39Q7FnbQqYwNBBYw8rGyaGb16MA=;
+ b=O/g69JAB5KLGm+Bxtbnv51m85Uy+Ts8I1uEnFSCwf8XBQR7CAjLbV8YYJurfQJKcvDIq
+ b8ptxaPBF2bIJ1tBK4U85mjUsVXnKqShRuMnYPiptuvAlkrD5FOvml7ZuRBBbV0VCbKOD
+ UKoTWRfluFl1Rc8YMLuJPrJ0rcs2nmD+kqZn634ExOSKusOVzksJaoCxSbImjX6iGzzPv
+ /ZnA79n3oMOkHOL4LV7fzKl7HeL5MY9AVaBffeDLFxdaZY/gpE3i+UTb6b0uegsMxPA+m
+ GlQmHbHTOASSd4uTvnvn/D9EdtL6URLGj7mgPGRxmy3nHy6WjzpliLKmWP/r2GPZ0lg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id EC75A1F00923;
- Tue,  1 Dec 2026 10:07:11 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id C986F1F000C1;
+ Tue,  1 Dec 2026 10:08:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796119642;
- bh=EC30ahkDws7CorvVUh/h9PgOSsD2FI2I006fM8qkn7Y=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=M6yGHngHgTziA6v6H03nDUvsVtyM5FBjaaSw7YeyyBvzxPUpEUgm/v6Rs3gcjCIMP
- cU1WMxwOoIlMqOEMrkZRnS2x4WjbsdC7HZ/ZRPIKlDFCQdrJ3WwIT7149g3jPIGfc9
- D7OdexwoeYjU55u6xOgt+O/yxV9ZOFEwk+CUIMrvDGOHB327SqWfix04GNQTApReIs
- OTVOkOOq4V14pvesEqD9m+FrFHS6HWhJ1/hxEFD7mMbdybeO1iULuI/hq2HUZ2UnYl
- Rvv/1kNsoexzhdiqzKHNgBSmdz1jELO7snR2yRl3jlVQ272JT5hc5HR9CLYvNWJ8OJ
- 7ZiT24zDv1N4Q==
+ s=k20260515; t=1796119742;
+ bh=ACRjoOpBGyYvYeYZ39Q7FnbQqYwNBBYw8rGyaGb16MA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=Em3tc0HZ+aeHvekMEy82faBWgVGyDSaKQdnriA0PstmDByfUvikGXqxbrr11HGqcz
+ hdlxvdZbq3kcBP4cmg/bgEjhvp+2Grf/Cl3UlHio/InHMTcqZx9ywqM2R4yueSErta
+ 262XZ/bErqp9Z6x2dND7H4r6RgTTa1ZbxCMlrAx/WNU6LSAU9txvjdZ6a74nMLd78a
+ MP8viGQo8Z23KdP1wrD95V2lA8svD7PGkK09Y84LqUURZ7p4htSLCIop6uG/Afqj8a
+ 8K/Szzrrsm3Hc/iybUmBvj2zey2f5oKTdO3KGUVaofDnCIWoFT4IgDSlpz/FSM/cJH
+ fC4RnBHpx6t2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id DBA214ECEA;
- Tue,  1 Dec 2026 10:07:01 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 01 Dec 2026 11:07:04 +0100
-Subject: [PATCH v5 7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google
- Pixel 3 XL) panel
+ by lkml.kernel.org (Postfix) with ESMTP id 5A08D4ECDE;
+ Tue,  1 Dec 2026 10:08:51 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 10:08:51 +0000
+Subject: [PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
+ timings preferred
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-crosshatch-panel-v5-7-fe5a8c0a7fb2@ixit.cz>
-References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
-In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
-To: Dzmitry Sankouski <dsankouski@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+Message-Id: <20261201-displayid-t7-y420-v1-1-da4e2c15ec3f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDQAxA4atI1gYy41/pVcSFzsQaKVYmtiji3
+ R3t8lu8t4NyEFZ4JjsE/onKZ4owaQJuaKcXo/hosGRLYzJCLzq/2008LhVuuSWk4uGICjJ9RxC
+ 7OXAv6/2sm7/1243slmsEx3ECaBqXqXUAAAA=
+X-Change-ID: 20261130-displayid-t7-y420-058c00501fb0
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10422; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=UZ9BcVad0SX4hhOPN3zRDOHC2aKB6paihYOCDTC45dI=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDpxDVY5W693EY2Ol/u5vGKQUiWuJdGmdreNxU
- vsNTZj0tz2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaw6cQwAKCRBgAj/E00kg
- cmHMEACNKbGCQ2lJQOZgZSlK96KOXe9vFxUC2U1aasS+mMoiEMN2QjT/G4tcvx4NR68kVyexOID
- raLz9dVuZxhXrDgdehEyhJMPhfZ2bATf9AhWUXMuMeZsN8jj4Nqmt9agt7DJZXPyYyLjpEg06ty
- 75AJ3h35wq2HtDi22Jfp9aqLjyi3SiN+Ia6Y6BTl+D1LQKINSKJK8dAaUUIfR3zvHgZBR3ooSBl
- 9MBkiSrrYF5lWJS67IvmKhMlDZcWpIsiJ6GjJ4XuBoC3RjO05B+wJkttqUwZ2ZSu4qDRcHA+B9L
- tkeln/3VpKct8/f57dYWE+sZkMwV/ETHglf71XORcTpZUqngNaECh7/jK/g8y5Czp66lz6nC3Jd
- bfsCgZqVq6WPFeRlOGp6Uqiy6FSrzvk5399FMieEeEaQc9gacRwBzPX5bvaw9cFCkXgcJsohv1K
- oXSsSc+szg7RODJgFLT/Nj9PpwaauZemr2yKsvfRurTyQUD9xPCRt0wLNHOd0i+LnvQ9tHMuBvo
- b783DXKxoaw+hOx7yVzGWN2KDk+ScbZUXSDRmicsYSvM5X286FmZSkN/TGTjnjc4F6YW17YHcnR
- L1jDK347pg/53bUd8TMOc3ah4L/aDIut4Wo4Jwi2ffThPDkO3ysnws1AbN0ZTG8PunUgdqti1qT
- 0gnsxB2ovawT+Qw==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@intel.com>, Yaroslav Bolyukin <iam@lach.pw>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119731; l=2538;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=2KV0f144A8fcF1kPI9sJGsk1CGV+r8YtW1PLRrgqOgM=;
+ b=zik5TBCQ2B6RcqwdIY6U+l+tSw3FndrWER8dfBNpe0ntkGFGDXXkNmohpciTd/nTJo476W+ko
+ 0xj9FPUUwnUCzAYtwsxvQGkkwrl+u0zny+aPJVeeYsWQtRTMS6paTYq
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -112,338 +96,77 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: david@ixit.cz
+Reply-To: aiyengar1990@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Heidelberg <david@ixit.cz>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The Google Pixel 3 XL (crosshatch) uses a Samsung AMB630QY01 6.3"
-1440x2960 flexible AMOLED panel, driven by the same S6E3HA8 DDIC as
-the Galaxy S9 panel this driver already supports.
+In a DisplayID Type VII timing data block of revision 2 or later, bit 7
+of the timing options means YCbCr 4:2:0 support, not preferred timing.
+Only treat it as preferred in Type I and older Type VII blocks.
 
-The init/teardown sequences and timings are taken from the downstream
-dsi-panel-s6e3ha8-dsc-wqhd-cmd.dtsi (Google bluecross kernel). The
-downstream DSI host neither appends EOT packets nor keeps the clock
-lane in HS, so mirror that with the corresponding mode flags, and set
-the RAM window explicitly since the kernel DSI host never sends the
-column/page addresses the downstream one does.
-
-Unlike the S9 panel, brightness is controlled with standard DCS
-commands (10-bit), so register a backlight device for it. Brightness
-readback is intentionally not implemented: DCS reads wedge the DSI
-host command engine and take the display pipeline down with it.
-
-Cosmetics: update Copyright header and add myself.
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Reviewed-by: Petr Vorel <petr.vorel@gmail.com>
-Signed-off-by: David Heidelberg <david@ixit.cz>
+Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c | 173 +++++++++++++++++++++++++-
- 1 file changed, 168 insertions(+), 5 deletions(-)
+edid-decode reads bit 7 the same way. Local KUnit case: a Type VII
+revision 2 timing with bit 7 set was preferred before and is not after;
+Type I and Type VII revisions 0 and 1 are unchanged. No such display tested.
 
-diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c b/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-index 2591b8c1a7753..e02f1d9f0dcd0 100644
---- a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-+++ b/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-@@ -1,36 +1,42 @@
- // SPDX-License-Identifier: GPL-2.0-only
--//
--// Generated with linux-mdss-dsi-panel-driver-generator from vendor device tree:
--//	Copyright (c) 2013, The Linux Foundation. All rights reserved.
--// Copyright (c) 2024 Dzmitry Sankouski <dsankouski@gmail.com>
--
-+/*
-+ * Generated with linux-mdss-dsi-panel-driver-generator from vendor device tree:
-+ *	Copyright (c) 2013, The Linux Foundation. All rights reserved.
-+ * Copyright (c) 2024 Dzmitry Sankouski <dsankouski@gmail.com>
-+ * Copyright David Heidelberg
-+ */
-+
-+#include <linux/backlight.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
- 
-+#include <video/mipi_display.h>
-+
- #include <drm/display/drm_dsc.h>
- #include <drm/display/drm_dsc_helper.h>
- #include <drm/drm_mipi_dsi.h>
- #include <drm/drm_probe_helper.h>
- #include <drm/drm_panel.h>
- 
- #include "panel-samsung-dsi.h"
- 
- struct s6e3ha8_desc {
- 	const struct drm_panel_funcs *funcs;
- 	const struct drm_display_mode *mode;
- 	unsigned long mode_flags;
- 	const struct regulator_bulk_data *supplies;
- 	unsigned int num_supplies;
- 	bool broken_reset_polarity;
-+	bool has_backlight;
- };
- 
- struct s6e3ha8 {
- 	struct drm_panel panel;
- 	struct mipi_dsi_device *dsi;
- 	const struct s6e3ha8_desc *desc;
- 	struct drm_dsc_config dsc;
- 	struct gpio_desc *reset_gpio;
-@@ -38,16 +44,23 @@ struct s6e3ha8 {
- };
- 
- static const struct regulator_bulk_data s6e3ha8_vddr_supplies[] = {
- 	{ .supply = "vdd3" },
- 	{ .supply = "vci" },
- 	{ .supply = "vddr" },
- };
- 
-+static const struct regulator_bulk_data s6e3ha8_boost_supplies[] = {
-+	{ .supply = "vdd3" },
-+	{ .supply = "vci" },
-+	{ .supply = "vddpos" },
-+	{ .supply = "vddneg" },
-+};
-+
- static inline struct s6e3ha8 *to_s6e3ha8(struct drm_panel *panel)
- {
- 	return container_of(panel, struct s6e3ha8, panel);
- }
- 
- #define s6e3ha8_afc_off(ctx) \
- 	mipi_dsi_dcs_write_seq_multi(ctx, 0xe2, 0x00, 0x00)
- 
-@@ -72,16 +85,26 @@ static void s6e3ha8_amb577px01_wqhd_reset(struct s6e3ha8 *priv)
- 	gpiod_set_value_cansleep(priv->reset_gpio, 0);
- 	usleep_range(5000, 6000);
- 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
- 	usleep_range(5000, 6000);
- 	gpiod_set_value_cansleep(priv->reset_gpio, 0);
- 	usleep_range(5000, 6000);
- }
- 
-+static void s6e3ha8_amb630qy01_reset(struct s6e3ha8 *priv)
-+{
-+	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+	usleep_range(1000, 2000);
-+	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-+	usleep_range(5000, 6000);
-+}
-+
- static int s6e3ha8_amb577px01_wqhd_on(struct s6e3ha8 *priv)
- {
- 	struct mipi_dsi_device *dsi = priv->dsi;
- 	struct mipi_dsi_multi_context ctx = { .dsi = dsi };
- 
- 	dsi->mode_flags |= MIPI_DSI_MODE_LPM;
- 
- 	samsung_dsi_test_key_on_lvl1(&ctx);
-@@ -266,16 +289,146 @@ static const struct s6e3ha8_desc s6e3ha8_amb577px01_wqhd_desc = {
- 	.mode = &s6e3ha8_amb577px01_wqhd_mode,
- 	.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS |
- 		MIPI_DSI_MODE_VIDEO_NO_HFP | MIPI_DSI_MODE_VIDEO_NO_HBP |
- 		MIPI_DSI_MODE_VIDEO_NO_HSA | MIPI_DSI_MODE_NO_EOT_PACKET,
- 	.supplies = s6e3ha8_vddr_supplies,
- 	.num_supplies = ARRAY_SIZE(s6e3ha8_vddr_supplies),
- };
- 
-+static int s6e3ha8_amb630qy01_prepare(struct drm_panel *panel)
-+{
-+	struct s6e3ha8 *priv = to_s6e3ha8(panel);
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+	struct drm_dsc_picture_parameter_set pps;
-+	int ret;
-+
-+	ret = regulator_bulk_enable(priv->desc->num_supplies, priv->supplies);
-+	if (ret < 0)
-+		return ret;
-+
-+	s6e3ha8_amb630qy01_reset(priv);
-+
-+	mipi_dsi_compression_mode_multi(&ctx, true);
-+
-+	mipi_dsi_dcs_exit_sleep_mode_multi(&ctx);
-+	mipi_dsi_msleep(&ctx, 120);
-+
-+	mipi_dsi_dcs_write_seq_multi(&ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0x20);
-+	mipi_dsi_dcs_set_tear_on_multi(&ctx, MIPI_DSI_DCS_TEAR_MODE_VBLANK);
-+
-+	/*
-+	 * Unlike the downstream DSI host, the kernel one never sends the
-+	 * column/page addresses, so set the RAM window explicitly.
-+	 */
-+	mipi_dsi_dcs_set_column_address_multi(&ctx, 0, 1440 - 1);
-+	mipi_dsi_dcs_set_page_address_multi(&ctx, 0, 2960 - 1);
-+
-+	samsung_dsi_test_key_on_lvl2(&ctx);
-+	mipi_dsi_dcs_write_seq_multi(&ctx, 0xb9,
-+				     0x01, 0xb0, 0x81, 0x09, 0x00, 0x00, 0x00,
-+				     0x11, 0x03); /* TSP HSYNC Setting */
-+	samsung_dsi_test_key_off_lvl2(&ctx);
-+
-+	drm_dsc_pps_payload_pack(&pps, &priv->dsc);
-+	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
-+
-+	if (ctx.accum_err) {
-+		gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+		regulator_bulk_disable(priv->desc->num_supplies, priv->supplies);
-+	}
-+
-+	return ctx.accum_err;
-+}
-+
-+static int s6e3ha8_amb630qy01_enable(struct drm_panel *panel)
-+{
-+	struct s6e3ha8 *priv = to_s6e3ha8(panel);
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	mipi_dsi_dcs_set_display_on_multi(&ctx);
-+
-+	return ctx.accum_err;
-+}
-+
-+static int s6e3ha8_amb630qy01_disable(struct drm_panel *panel)
-+{
-+	struct s6e3ha8 *priv = to_s6e3ha8(panel);
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&ctx);
-+	mipi_dsi_msleep(&ctx, 10);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
-+	mipi_dsi_msleep(&ctx, 120);
-+
-+	return ctx.accum_err;
-+}
-+
-+static const struct drm_display_mode s6e3ha8_amb630qy01_mode = {
-+	.clock = (1440 + 116 + 44 + 116) * (2960 + 124 + 120 + 80) * 60 / 1000,
-+	.hdisplay = 1440,
-+	.hsync_start = 1440 + 116,
-+	.hsync_end = 1440 + 116 + 44,
-+	.htotal = 1440 + 116 + 44 + 116,
-+	.vdisplay = 2960,
-+	.vsync_start = 2960 + 124,
-+	.vsync_end = 2960 + 124 + 120,
-+	.vtotal = 2960 + 124 + 120 + 80,
-+	.width_mm = 70,
-+	.height_mm = 144,
-+};
-+
-+static const struct drm_panel_funcs s6e3ha8_amb630qy01_panel_funcs = {
-+	.prepare = s6e3ha8_amb630qy01_prepare,
-+	.unprepare = s6e3ha8_unprepare,
-+	.get_modes = s6e3ha8_get_modes,
-+	.enable = s6e3ha8_amb630qy01_enable,
-+	.disable = s6e3ha8_amb630qy01_disable,
-+};
-+
-+static const struct s6e3ha8_desc s6e3ha8_amb630qy01_desc = {
-+	.funcs = &s6e3ha8_amb630qy01_panel_funcs,
-+	.mode = &s6e3ha8_amb630qy01_mode,
-+	.mode_flags = MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS |
-+		      MIPI_DSI_MODE_NO_EOT_PACKET,
-+	.supplies = s6e3ha8_boost_supplies,
-+	.num_supplies = ARRAY_SIZE(s6e3ha8_boost_supplies),
-+	.has_backlight = true,
-+};
-+
-+static int s6e3ha8_bl_update_status(struct backlight_device *bl)
-+{
-+	struct mipi_dsi_device *dsi = bl_get_data(bl);
-+	u16 brightness = backlight_get_brightness(bl);
-+
-+	return mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
-+}
-+
-+/*
-+ * No .get_brightness: DCS reads wedge the DSI host command engine and
-+ * take the whole display pipeline down with it.
-+ */
-+static const struct backlight_ops s6e3ha8_bl_ops = {
-+	.update_status = s6e3ha8_bl_update_status,
-+};
-+
-+static struct backlight_device *
-+s6e3ha8_create_backlight(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	const struct backlight_properties props = {
-+		.type = BACKLIGHT_RAW,
-+		.brightness = 512,
-+		.max_brightness = 1023,
-+	};
-+
-+	return devm_backlight_device_register(dev, dev_name(dev), dev, dsi,
-+					      &s6e3ha8_bl_ops, &props);
-+}
-+
- static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
- {
- 	struct device *dev = &dsi->dev;
- 	const struct s6e3ha8_desc *desc;
- 	struct s6e3ha8 *priv;
- 	int ret;
- 
- 	desc = device_get_match_data(dev);
-@@ -308,16 +461,23 @@ static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
- 	mipi_dsi_set_drvdata(dsi, priv);
- 
- 	dsi->lanes = 4;
- 	dsi->format = MIPI_DSI_FMT_RGB888;
- 	dsi->mode_flags = priv->desc->mode_flags;
- 
- 	priv->panel.prepare_prev_first = true;
- 
-+	if (priv->desc->has_backlight) {
-+		priv->panel.backlight = s6e3ha8_create_backlight(dsi);
-+		if (IS_ERR(priv->panel.backlight))
-+			return dev_err_probe(dev, PTR_ERR(priv->panel.backlight),
-+					     "Failed to create backlight\n");
-+	}
-+
- 	ret = devm_drm_panel_add(dev, &priv->panel);
- 	if (ret)
- 		return ret;
- 
- 	/* This panel only supports DSC; unconditionally enable it */
- 	dsi->dsc = &priv->dsc;
- 
- 	priv->dsc.dsc_version_major = 1;
-@@ -343,16 +503,19 @@ static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
- static const struct of_device_id s6e3ha8_of_match[] = {
- 	{
- 		/* deprecated */
- 		.compatible = "samsung,s6e3ha8",
- 		.data = &s6e3ha8_amb577px01_wqhd_desc_legacy,
- 	}, {
- 		.compatible = "samsung,s6e3ha8-amb577px01",
- 		.data = &s6e3ha8_amb577px01_wqhd_desc,
-+	}, {
-+		.compatible = "samsung,s6e3ha8-amb630qy01",
-+		.data = &s6e3ha8_amb630qy01_desc,
- 	},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, s6e3ha8_of_match);
- 
- static struct mipi_dsi_driver s6e3ha8_driver = {
- 	.probe = s6e3ha8_probe,
- 	.driver = {
+If "drm/edid: Add the modes of CTA Type VII video timing data blocks"
+lands first, I will send a v2 that passes the revision there too.
 
--- 
-2.55.0
+Developed with Claude (Anthropic), which wrote the code and commit message; I reviewed it.
+---
+ drivers/gpu/drm/drm_edid.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..e171d6fd8377 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
+ 
+ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
+ 							    const struct displayid_detailed_timings_1 *timings,
+-							    bool type_7)
++							    bool type_7, u8 block_rev)
+ {
+ 	struct drm_display_mode *mode;
+ 	unsigned int pixel_clock = (timings->pixel_clock[0] |
+@@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
+ 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
+ 	mode->type = DRM_MODE_TYPE_DRIVER;
+ 
+-	if (timings->flags & 0x80)
++	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
++	if ((timings->flags & 0x80) && !(type_7 && block_rev >= 2))
+ 		mode->type |= DRM_MODE_TYPE_PREFERRED;
+ 	drm_mode_set_name(mode);
+ 
+@@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+ 	for (i = 0; i < num_timings; i++) {
+ 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
+ 
+-		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
++		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
++						      block->rev & 0x7);
+ 		if (!newmode)
+ 			continue;
+ 
+
+---
+base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
+change-id: 20261130-displayid-t7-y420-058c00501fb0
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
