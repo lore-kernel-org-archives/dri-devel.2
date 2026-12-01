@@ -2,43 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37515606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A518606A325
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/05rLWF
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A59E810F159;
-	Tue,  1 Dec 2026 10:47:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DDCC310F159
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:47:37 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0024561949;
- Tue,  1 Dec 2026 10:47:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D2A1F00893;
- Tue,  1 Dec 2026 10:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796122056;
- bh=W9EAxA4KeStdVnWfCjzLq8mZrSVShrZJb0NfBzPzBL4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=J/05rLWFk7+hiKKBMIv0hk477yCeFPTqyo/tMyN9q2ULj088a8l2gL+IdYlutTmOw
- FUHEdUaNEp4/7/EgR7eOxEusbxWwJvibDsxoj78NgYeqSykzIFo9X/TnFS3EQoPhUf
- FznA4kwYQTxN3rWMgPfNeLJ4xPR3hq9KkI93ELZmpPl5qPcddzRwI7osxhy6G/kSzg
- N0sw3fzixQjqAPo9oxJazt5N9fQY2bdNuSBuT5qrcwYldgs6B7frVYe0neo4l0sbwA
- LvhYoGdcIujvQ6yhDxASTJU4nkUD9lZV6/+p8W7a4g606prh5E2AEhX9msRbIebQ7v
- MGfjz3i7d2D3w==
-Message-ID: <sashiko-outbox-243095@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] drm/panel: novatek-nt36536: reject enable when
- prepare failed
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261201103915.3503057-5-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261201103915.3503057-5-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 10:47:36 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 20C3A10F7AA;
+	Tue,  1 Dec 2026 10:57:35 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F6B210E95D;
+ Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=; t=1796122648; x=2111482648; 
+ b=ejUkxk+un0KlwPA6Zd+08hJWeseiXb1fUerj7tVR+OmMyBLIrwuK7zYlBuT9EdYI1Qbt8+By171
+ AgOwd+fGnar6JxXjyut+XuddeK5Z6rvJQ2kuq9huVkBJKwrUHMlWB1PvxDGnH2BXgJBXd67KX7xSU
+ Ag/O4ks7M5RO9jA7b6s5Vnm9+muYxqZoFibXnK/q7hWsTRQgMkgjvehZg02FOXAHr/24Go3ujKZS6
+ 6PWD8h3JhzBECcO8DZhjRM6pVfvLoIBQPt3vKjdPvQ2hb3khhjoMnEGsbADH8vJxlLDibxgan62OR
+ kafMESfmdLcS+zi1YZt00q5ZM481bQfHkR6A==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ id 1xYLXu-00000000bjQ-3LWg; Tue, 01 Dec 2026 11:57:14 +0100
+Message-ID: <b1fbbeee-4521-4ccf-8f2b-d399cf1f6bdb@igalia.com>
+Date: Tue, 1 Dec 2026 10:57:13 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
+To: Philipp Stanner <phasta@kernel.org>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Shahyan Soltani <shahyan.soltani@amd.com>,
+ Ruslan Vagner <rusya92266@gmail.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Gustavo Padovan <gustavo.padovan@collabora.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org
+References: <20261201091712.716354-2-phasta@kernel.org>
+ <20261201091712.716354-3-phasta@kernel.org>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,86 +66,85 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/panel: novatek_enable() reaches into drm_panel core
-  panel->prepared state
---
 
-commit a50376adf296c5b8a35b17ec581a70a2368b7e12
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+On 01/12/2026 09:17, Philipp Stanner wrote:
+> fence timestamps can be written and read without any memory ordering
+> since, presumably, forever. This can cause real bugs for parties whose
+> algorithms depend on valid timestamp values.
+> 
+> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+> to be read as true before the union containing the timestamp actually
+> gets the timestamp set. Thus, a reader could interpret the list-head in
+> the union as a timestamp value by accident.
+> 
+> So currently, both direct users of dma_fence_timestamp() and parties
+> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+> which is especially likely to produce bugs on weakly ordered
+> architectures.
+> 
+> Fix the problem for now by adding appropriate memory barriers to ensure
+> ordering.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> ---
+>   drivers/dma-buf/dma-fence.c | 9 +++++++++
+>   include/linux/dma-fence.h   | 6 +++++-
+>   2 files changed, 14 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
+> index bd58688b81a7..ccb8258690f7 100644
+> --- a/drivers/dma-buf/dma-fence.c
+> +++ b/drivers/dma-buf/dma-fence.c
+> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
+>   	list_replace(&fence->cb_list, &cb_list);
+>   
+>   	fence->timestamp = timestamp;
+> +	/*
+> +	 * TODO:
+> +	 * This is a (temporary?) fix to prevent misordering until we can
+> +	 * completely remove the TIMESTAMP bit.
+> +	 *
+> +	 * The counterpart of this barrier is the test_bit_acquire() in
+> +	 * dma_fence_timestamp().
+> +	 */
+> +	smp_mb__before_atomic();
+>   	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
+>   
+>   	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
+> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+> index 64330bf52561..fcfdf302f1d9 100644
+> --- a/include/linux/dma-fence.h
+> +++ b/include/linux/dma-fence.h
+> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
+>   	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+>   		return ktime_get();
+>   
+> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+> +	/*
+> +	 * The test_bit_acquire() calls order against the
+> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
+> +	 */
+> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+>   		cpu_relax();
+>   
+>   	return fence->timestamp;
 
-drm/panel: novatek-nt36536: reject enable when prepare failed
+LGTM.
 
-This commit adds a novatek_enable() callback that checks panel->prepared and
-returns -EIO so the panel is not marked enabled when novatek_prepare() fail=
-s.
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/=
-drm/panel/panel-novatek-nt36536.c
-> index 88a003f5a9441..698e7b85a8a76 100644
-> --- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> @@ -123,6 +123,12 @@ static int novatek_prepare(struct drm_panel *panel)
->  	return ret;
->  }
-> =20
-> +static int novatek_enable(struct drm_panel *panel)
-> +{
-> +	/* The bridge enable chain can continue after a failed prepare callback=
-. */
-> +	return panel->prepared ? 0 : -EIO;
-> +}
-> +
->  static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
->  {
->  	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
-> @@ -186,6 +192,7 @@ static int novatek_get_modes(struct drm_panel *panel,
-> =20
->  static const struct drm_panel_funcs novatek_panel_funcs =3D {
->  	.prepare =3D novatek_prepare,
-> +	.enable =3D novatek_enable,
->  	.unprepare =3D novatek_unprepare,
->  	.get_modes =3D novatek_get_modes,
->  };
+Regards,
 
-[Severity: Low]
-Should this panel->prepared check live in drm_panel_enable() instead of
-adding a dummy novatek_enable() callback that reaches into core drm_panel
-state?
+Tvrtko
 
-Commit d2aacaf07395 ("drm/panel: Check for already prepared/enabled in
-drm_panel") moved panel->prepared and panel->enabled tracking into
-drivers/gpu/drm/drm_panel.c so individual panel drivers would not inspect
-those fields directly.  Also, the commit message states that checking
-panel->prepared in drm_panel_enable() would skip panels that never implement
-prepare(), but drm_panel_prepare() sets panel->prepared =3D true even when
-panel->funcs->prepare is NULL:
-
-drivers/gpu/drm/drm_panel.c:drm_panel_prepare() {
-	...
-	if (panel->funcs && panel->funcs->prepare) {
-		ret =3D panel->funcs->prepare(panel);
-		if (ret < 0)
-			goto exit;
-	}
-	panel->prepared =3D true;
-	...
-}
-
-Handling !panel->prepared in drm_panel_enable() would avoid driver-specific
-workarounds and keep behavior consistent across all panel drivers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201103915.3503=
-057-1-xiaqinghuan@mail.ustc.edu.cn?part=3D4
