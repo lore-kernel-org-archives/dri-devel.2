@@ -2,84 +2,153 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B74606A332
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D1B606A696
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:07:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ua2LF4pF
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lWBqy65d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 772FB10E1C8;
-	Tue,  1 Dec 2026 07:06:22 +0000 (UTC)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
- [74.125.82.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E846A10E1C8
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:06:15 +0000 (UTC)
-Received: by mail-dy1-f170.google.com with SMTP id
- 5a478bee46e88-385c497bf94so15636572eec.1
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 23:06:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796108775; x=1796713575; darn=lists.freedesktop.org;
- h=references:in-reply-to:message-id:date:subject:cc:to:from
- :content-transfer-encoding:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=XzQ0Z1yegShDpTN1iMa0GXN8c1oa/qO6dnNNa0UiiCM=;
- b=ua2LF4pFmHgKDNcVFdHM3tvUdjVUC6a3nnEACGWnhphINSYHnguVR35tO3cq3S1OYl
- 0pA0Jt6KXRswufGsWdfgRUAt/8FB5fgXHjuwHzY1O2bkPUxtLXLaLzFdik81W1YpOEa2
- 2NPPusgZMY1q1Ec580s+ev6sDqch2QNfMDaFa0Ayh7ewXHeH4lh2bThi+dyvE/TuNxj1
- w6yS3iiDdE2ELAj8BEUexINPYwNjyPgKmlbEAlIajCvZuf6DkKGesu3OsPkBpzsLOnk7
- qKVxo6+f92Jyv/9TeJe2xLUueKa6S4wqUnZ3liUzG+OBXacA0WJAqBZtQfdthySqE+s8
- W/Kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796108775; x=1796713575;
- h=references:in-reply-to:message-id:date:subject:cc:to:from
- :content-transfer-encoding:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XzQ0Z1yegShDpTN1iMa0GXN8c1oa/qO6dnNNa0UiiCM=;
- b=J1rJoZbPCS/5677SQOr+1wQZG702+g8Ql2zW4Tot0BjXr6Io92/4NRruG33Yg18P4T
- fez3tqyG4dbtKcT0M+w59jOFvF7n+UoiheuBo0maxIEUkhmDuKBHwunimVunNk7BlOOQ
- /tzz3k5u9ekjGWhk+Lg0oPtKhJfJXJW2pBIGVGEm1PAQm7Hz/w4wA2amthwNJJ42RGQh
- lnHlwbzpBcCcMe1+6kH/PewdZRCEhs0m6ZygfVqHuKy91JxkK1MwbFBZdIcRLeM0Bg2J
- SxI/ihmHcRRBPHAVzrmrkQBOFliF2rJmm2vYoOa9QiWal5rncJ6/zFo17/uNYo0euGDy
- Zhig==
-X-Forwarded-Encrypted: i=1;
- AL+hErGlqLareBaO8ZDbufM40k8A1mOVuSJhPrHE43Ul6kYWeCK9IUNxGaqzgd1dgdeUtT6sYMCd5lvBoVY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+hVLzH7iGXPwchp8ORgmCp5LBhSh4fJOBpX4O9NAjziOHgSeO/
- E3oFrBjpvORi2bwT13fgs7AVdsbmhdIAODAjgZD/A79xGCWhnV4Lvr/3
-X-Gm-Gg: AZFdTZeyiunTktqrEhdHQ55caDgzzJ2SOwo6lzd6KAFS8irwpJ3GzasjVHyvQhgZl8X
- UqAuvZ2WtcA9yupZXRU8sDGjwH50XKhRfeOaAbAcqMvV8YlTgaPQliTLxveQ0mk+bXGsf2FlhvE
- regnZhN2l/VNRDPWJNOK2Fygd1XhnN9EMCy0Cr3vJJ/BP1A8vQv7YiKepmSCFtPSZs5p6QonMFb
- 49HM3HpPNkfJLM0DHzDqAMihgRJkUroYDmgO23AmzCwSbo6sCBuwNOv5lWG5OuHL1NbBQUqp+1u
- B/9V0bXBkaIoYCJFdB4By03iRYZLGDfPno4U/o+Zxxymsff3o0iYgmje/z/H5SHMbOfganncGqY
- lZuDm8OxltqN4dNpsggwFJ0DYccaX/glkVVK2WPkJk4Zpmt3QrP4dOgsGXoNMGIXFDUaZRlIvgr
- BtSYTAG9ihesyj6ComcbivdKTrJ1vYYnSDNqch0xWhtLFBscdhc7XmbsjRil2Dtm37faD1HpJWz
- fzccBC11VOB2nJw8LpTu+aeVy0JHtcCg//c1PW2HFxivb8XE+FbvrPRzTaLXIi+fHEGn4At+0nZ
- wvwcqzcs+qyTyxNMEIDK1/5x6VGxXWc+9hf0aj+9W7fdOZ16CqWRcUGY22TFa4J3vIUF/U0irUR
- GHxrLPq4poGaZwfK1syhrzmg=
-X-Received: by 2002:a05:693c:87cc:20b0:358:3426:d601 with SMTP id
- 5a478bee46e88-3856c0d0961mr35220032eec.2.1796108774789; 
- Mon, 30 Nov 2026 23:06:14 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38566fdce48sm113188490eec.14.2026.11.30.23.06.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 23:06:14 -0800 (PST)
-Content-Type: text/plain; charset="us-ascii"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0060C10EE0F;
+	Tue,  1 Dec 2026 07:07:08 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010055.outbound.protection.outlook.com [52.101.201.55])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39EE310F034;
+ Tue,  1 Dec 2026 07:07:03 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=psPujPyiMdK367l8nsTf2CBMEKZS1ObAjmyC3+KTmeJ8k78JrcrKxnCM7LHUctdP9VL1G8a56EqB0+uHl/NyOkIZIHz14RCdS7aIiCM0Ph7NVUU/dbeNSdsDElL7CI9QXJqTJGUINluxxO4q0I6gtsxbia4bYlz0hLhvtXlZdor1VlIoa3peNfXQKnoSEwHqwyIX7ceia1/IHHCRfYJwQxwQvBy98OmE+bJdwQQn9eEbhe+8iBaIMrQDaC500pA7rxznx95iCeH2J3ticpfToiYTaQBC5PDbCRBZFTsQ8lJNYUKKqAnTUuNjvmk9n6tlFkHs/639jkQIdRCqUDLunQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vT7tgetKw4Nrcjvi4rge7+22u1U5ikhlXNnnScb00s4=;
+ b=gToQkUeQkWMK/FWVHyqNZzpmsTw7DLMUJ2do9UENC+uc/9D+uul2Nn4t9fkxLzPAAtqX5Ciurajg/PWUoPHynXqyNirFzWJScHCK1OItbBek/7ZJZ6S5yM3odRZyt2grk7zPI35G+ItIHbxnzqo+72yjoHZ2Q3TsnErWY3uiLmIAeQ9RSbw+Squ9PjSwmaWH2fIt4XKKmjcTXrZRnCyVnmTmssKIhwg/XxWE/WaAUyA9x2X0lpoCO7a4AKZMD/7gOLjw+67g6a1EGJqKPAsXMPRzpzF+vFpigQD+XXjlIZZ0oxrtNQ0ohlUzpy1e0I3qMtr1zfmHvKhSWOSmK/VnHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vT7tgetKw4Nrcjvi4rge7+22u1U5ikhlXNnnScb00s4=;
+ b=lWBqy65dfR17FssTRx6E2ZvFgPXeuyoxWP9CRZPHsxS6ExZ2J+zvM+Nkn+TPOrwBLstjwJH6hq7MXqRb7Ju1GEgUTWBkaCzvX9DXRqw+W443LWg1IOgwTnPFYC376gTp1AMP87A1LSX/d5IgdvhP/FWFKZIWFUes7KtlaIBWMxho1osK8wQOVw6m2wlMzvhi1koS0mf9cofpqvoUSF61lZhmP9LCa0AC8n0JeQixthYweGP97dAIivO3sLYnU0m9vym/F57kIkfSSjANEubc2uis8rQqE4+AD/AeYQppJHQYNZV5NJgcqTadf4r3oaJ9rNd140WuJBSV3C3qoEBk7A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by DS4PR12MB9564.namprd12.prod.outlook.com
+ (2603:10b6:8:27e::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 07:06:56 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 07:06:56 +0000
+From: Alistair Popple <apopple@nvidia.com>
+Subject: [PATCH RFC 00/16] dma-buf: Introduce dma_shared_buf and
+ dma_addr_list to replace sg_table
+Date: Tue, 01 Dec 2026 18:06:16 +1100
+Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOlxDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwND3ZTcxKTStPjijMSi1JR4ELPMML4iNb4o2VTX3MDMMhVEmCeaKAF
+ NKChKTcusAJserRTk5qwUCxEsLk3KSk0uAZmrVFsLAAvFJyqEAAAA
+X-Change-ID: 20261201-dmabuf_shared_buf_v1_xe_rc5-7069e70697a4
+To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev, 
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
+ Dongwon Kim <dongwon.kim@intel.com>, 
+ Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
+ Karl Mehltretter <kmehltretter@gmail.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
+ Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=8011;
+ i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
+ bh=Twbem3TCwaKWIkE647LJt9DY635YonkoMw97dYeBC2Y=;
+ b=YB0zzYgDz5SCz13gbTpay+q+PuG+50CpnXuzJZYrjeNkP5UBQvXXNa79Gsu6SuZ4aMexeM8R+
+ tv6sD6VuiL2AK+MMFCpqBVvmn2ni6iR2HIHLzmAA6Wapt1a7/2CZP8w
+X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
+ pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
+X-ClientProxiedBy: SY6PR01CA0148.ausprd01.prod.outlook.com
+ (2603:10c6:10:1ba::12) To DS4PR12MB634945.namprd12.prod.outlook.com
+ (2603:10b6:8:514::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- Jacek Lawrynowicz <jacek.lawrynowicz@linux.intel.com>
-Subject: Re: [PATCH v2] accel/qaic: drain the control workqueue before the
- device is freed
-Date: Tue, 01 Dec 2026 15:06:09 +0800
-Message-ID: <179610876957.3115730.6216059274582677194@gmail.com>
-In-Reply-To: <7c07a388-c58e-4d8e-8291-31b462d84d00@oss.qualcomm.com>
-References: <20261118072448.1259909-1-shunsheng1218@gmail.com>
- <20261119022919.1493567-1-shunsheng1218@gmail.com>
- <7c07a388-c58e-4d8e-8291-31b462d84d00@oss.qualcomm.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS4PR12MB9564:EE_
+X-MS-Office365-Filtering-Correlation-Id: a1f7818c-432d-42a9-5964-08df4f79aee4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|6133799003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|261009221227099003|18002099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261102130727099003|261021135927099003|261026121527099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: glCZSqeFf61hqUFkGqWcxYMALELJyBJeOeUz4vplmmmr7qY6SEUd/NsRKfk2vr06jOcOTmlUA1ahdEREaGm+z4BZAR9Pjq6ytetVfAj8Kctl4lDYr5GoArUgJBaUNfgIhrc3A033NJBO4CxVkkWIFjtRJrgc1Jgodk7SgbUqb/RLfGq77XLpFDPE5AxkNrQtzG1gxyXqHDp/XEwabVkBbn1IKubFJXVu1+b95MVAytkcGZ5OW2YEqP1Q8nFM1TAahkzkM9NIhtGxpXmLlXxPTeOktLIo3ARu3C+tXCC0omb/9NMS7OnSh4/N63J7/QNB4wRWTNhFSQ9NakXKn0ZRzCfsQApK74va0GY4UYJUtUXlVmdn2pSgrVB1zaGTcAA5yCq/ux29MPixAxqgU4Z5Yu9FBCLFQsvXHYalpZg5g2n66AMVd+NPpd7iaOUTWFeqeyVHWwSIPBBeanEbd6kdlFiLkun7TjpI5Tl8i5x8UXrNMjSWdY0Xw/4yY1GfiwnHLTu8TgcuiO5esd75lrDv+tuDoIBuhKxIhcUmmM7mNUtO+pHoisOK7ghLBq9YqY9/74naH8cP9Iqq30aNqvPB/uvU8baT1wsjri2AQmx3sK4BBihbzjQNx1+BMDsLJx6DdOCQALeoWL22fko9ej7SDsx7/d0ka2bsDYGV4YrpY0wIgtoSOebXxrDZFIpVb7YFOIKu/VX5R3zLEz2QOYfwXQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(261009221227099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102130727099003)(261021135927099003)(261026121527099003)(261021123027099003)(261021121427099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b1VnNmVzelFaWDY5d3g2ZkZ6VVVzdU9PeXVBMjIyUkJETmp1TkJCbWZQMTN2?=
+ =?utf-8?B?ZTFQVm90YTQ2M0t2V2VhMTBOeWVkNk1DcE1xMkVFNjRMOWpFaXA0dXhqWEN1?=
+ =?utf-8?B?a3R1UXRPZEpodGpMTTNETEFGcGxqKzRZWUp1bGNUUXl6bHIwdVUrcUZiQThT?=
+ =?utf-8?B?NnBJMjJmZEFLN0hDT291NG1DdU9YUU9GRUR2elNHOGx5Y1dob0JPSFpCNlJL?=
+ =?utf-8?B?czl2akY3QVYrdmZqN0RLOG5zWDk1cVp1aUtIbE8vazlUSTE1ZUhlVDV5NG5E?=
+ =?utf-8?B?bVZ5VmRBcnBPbnhLTjh5ZU41TkxjSUNHUlBiQkRWMjN3L2NwNHJBY0R3Si9J?=
+ =?utf-8?B?eHJNWHNmZjZ2Um5zSElDVzNDZWFadThPTzJFbVFXcVo3TVkrNE5hTlh3UlF3?=
+ =?utf-8?B?aVQ1d1lNWmZlc3MvcW1WUFVwOUJkTXExQng2dk5wSjg5TTkxV0JIczRqckVh?=
+ =?utf-8?B?MHpBVW9KQzIreGZvQ2dDOFUwSzYyYzNTVkZjc09TQ3M4UlNUVmloS2hhM3ZT?=
+ =?utf-8?B?R2ZSNmJmOUZTRUxlVE9IQnZPU3YvcElubXkrRTdDQVhWY0JGYXdvdUs2b0hN?=
+ =?utf-8?B?NEorYWtzN0xxL20vSUs1K3FSdlhLbmtMc0dyNmNJbXgwYmpTR3pzZjVYSlpx?=
+ =?utf-8?B?MmdTeUVpTXBLNUdMdTZVbWhGMmpIeFhQcVpxN1hpY2NjcUxRdFQ1RHE2WFFo?=
+ =?utf-8?B?alZ4SDZMTndjYVNRSHMyRzJrQUZuQ0Vabnk0M2dEOTFoc1I4cEx3SzhjSDA2?=
+ =?utf-8?B?MERLNUxjRTZOYityL21TNkw5Zksxb0t1RVl3cGxhbUw0cElWVGFzQm9XZms3?=
+ =?utf-8?B?bzFuZ1dLZ0tFcHl0UkVKMWY1OFVVSHh6U2ZnREt1OHJaNUNEYWhwZVFyQlEx?=
+ =?utf-8?B?ZnRlMFJuYUhYOHNadVhvZCtYbjF5Uzc4NUM2ZWczdUJMd2pIUVBpVVhtY0I1?=
+ =?utf-8?B?ZWtsYmQ0SldGWEdkT3F5MUMyQ055V2o4dEdId0RTS01vV2lmWmc4U0h4THBq?=
+ =?utf-8?B?Q04zcTRRMWVFbi9mWnQ0cHQ3N203SE1xSWhaTzJwd2tIQ0oyenk0YjBxcGRJ?=
+ =?utf-8?B?L0diMzJuNk9FcmFRVVp5cTJud3A1U1BnVHY1SnBDZEhIUUZQQUxmdmQ1c3FR?=
+ =?utf-8?B?TzdNRjdDK1V4NTE4YytPMmczSCtIcG95V3d4eXM5NGVQMlVuZlBZODFLRXFT?=
+ =?utf-8?B?cGZ6SFRTYVhUMDJoZEtDdjFVckRYbEh6RXo5em9mZVlEYWo2cmdBZW9RamV1?=
+ =?utf-8?B?UFZkb0grVzhkSERkYVAzUE0xUlVyN2NSM2d3TDFJeVpmNGE5ekQwYXQvYlFw?=
+ =?utf-8?B?R0NEM0pHLzFJc0l0anZwdEFUeW9lTkc1WStyWTAzd2wyeGUwKy9jQXhmaS9M?=
+ =?utf-8?B?bHFrZGZDVUIrN0hPcXd2d3k1bG5SUklSNnBoL1BKRzFpUndDK3pSNXFPSWhK?=
+ =?utf-8?B?ZEV2aE8xYnZRSkw1aTJpSWRDR3hpNi9mT241aEJzRlRxenoxR1p1Z01LNC9U?=
+ =?utf-8?B?MUFIajNDRnJhVmNINHd6QmtEU0sxYk45VlZGVmN5Q1FUemlWcmd2SXRZdHVr?=
+ =?utf-8?B?OGIweE9iRXZNKzR1V25XbWErVWRRdk8rV1ExV2FIQlVXWUJFbVR0L0xrNnBX?=
+ =?utf-8?B?ZEM3dnlreW9XYjRnV05iMEE0RWpKMlRnOFpicUFhbVBlTFIwMlpFTEYvVVFz?=
+ =?utf-8?B?WDRMakdFejBCeURNdzJhbEc0SHdlMktuWmNXUGhVQjIyVTdIUzBLb2xrYjF4?=
+ =?utf-8?B?ZFZSYlVuN25GcXJYeGQxWm9sN1lnN1JPSTNReGFlbWdsNG01Zmo0cnRta1Jq?=
+ =?utf-8?B?SlM3RERteHVad21QZ3ZmYlM4QmorM1diWE5sTHl1L3FsMStQWEpTNURzazAy?=
+ =?utf-8?B?MkwrdHlLQ1k0STE0Q3d4eXlLUWN6S3VEc2x2d2FhNGJYRnlGMDQxQVp3Y2RQ?=
+ =?utf-8?B?ZDZKc0JHWG11RHd5UGljTlRaUlI0cDR2S24vUDVkYXptSnN6RXYrQ1d4TkxD?=
+ =?utf-8?B?TFpmaGErOE5VY0lEOHlmaThYQUdkN0xxdmhwQkc3MWwxUVQzSEo2aWE4bEFi?=
+ =?utf-8?B?SUpsRDRjS0JlNytPTGJCSzd2SGY1SjRJUnR0VHI2VzJjUmVjdlZUd0xKNVNM?=
+ =?utf-8?B?MEY1RTZkZjA1YnRjVmkvOXRSaVZId3V1TStyRXhCeHpXZGRJckdHWGFqZXcr?=
+ =?utf-8?B?VjRYQ2JGTHlVZ28zdUZWa3g4L21WNkVybDVIa0tKQjhiVWRES3dUUzFuenN4?=
+ =?utf-8?B?NTJaM3FjYi9WNnB1UUF5YUZDdDRHQjBzMWhrZ2Y0alFINmJPYkZjN3NzNzN2?=
+ =?utf-8?B?VXg0M29xWFhzemhVZ000dWpwN2hOc2JRcG1rc0V1Y1k5NXhtMG55dz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a1f7818c-432d-42a9-5964-08df4f79aee4
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB634945.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:06:55.9448 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xJyQooLmbCuNawKxxHtdbXqW6Yqn0rYI2lI/CTGI6SXt2dDx5eNvO37Qb4QN1Kux2t3FUR/HMNHLgJfwRJjY/A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9564
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,36 +160,163 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jeff,
+This series is an RFC to assist with figuring out a path forward for
+removing the sg_table usage from dma-buf whilst also removing the
+private interconnect hack in iommufd. This also allows iommufd to map
+other dma-bufs. As this is a prototype of the design I have not fully
+tested it nor polished all the details as I'd rather get general
+agreement on the direction before spending too much time doing that.
 
-Thanks for the review.  I agree the MHI channel remove callback is a
-much better place to drain the control response work than the PCI
-remove path.
+It is a simplification of the dma mapping types series [1] following the
+rough plan from [2] which was not immediately NACK'ed. Instead of trying
+to solve both the data-type and buffer placement problem in a single
+series it focusses on the data-types and the usage model for those.
+Buffer placement can be dealt with at a later time.
 
-Looking over the rest of the driver, I also missed two related
-workqueues in my original analysis: qts_wq and ssr_wq.  Their MHI
-remove callbacks currently unprepare the channels without draining
-those workqueues, while the workers can still touch qdev and
-channel-related state, so those paths need to be checked as well.
+The Intel Xe driver is converted to the new interfaces as an example of
+how an importer and exporter can be converted to not use sg_table. Other
+exporters are converted as well.
 
-Rather than reworking workqueue ownership across the driver, I'd keep
-the existing DRM-managed allocation and synchronize the work at each
-channel's teardown.  Before sending a revision, though, there is one
-ordering detail I need to sort out: qaic_dev_reset_clean_local_state()
-can run ahead of MHI channel removal and releases SSR-related state, so
-I want to make sure an SSR worker cannot race with that cleanup.
+The basic flow of the patches is:
 
-I'll go through the producer shutdown and teardown ordering for all
-three queues and keep any follow-up narrowly scoped.  I've only
-compile-tested the patch so far and don't have QAIC hardware, so I
-don't want to claim hardware validation.
+1) Introduce a dma_shared_buf data-type to represent a buffer that an
+   exporter wants to share via dma-buf. This contains:
 
-Thanks again for pointing this out,
-Yaohan
+   a) A list of physical locations (PCIe MMIO or system RAM) to export.
+   b) An optional P2PDMA provider only if PCIe MMIO.
+
+2) Introduce a new dma_addr_list data-type that contains a list of the
+   DMA ranges importers need to program hardware. For simplicity this
+   contains fields the importer shouldn't see, but that could be fixed
+   if we want to proceed with this design.
+
+3) Add helpers to convert a dma_addr_list into a sg_table which allows
+   unconverted importers to continue to function with converted
+   exporters.
+
+4) Add two new dma_buf_ops - map_dma_shared_buf() and
+   unmap_dma_shared_buf() - which allows exporters to return the new
+   data-type instead of a table.
+
+5) Add functions dma_buf_map_dma_list() and dma_buf_unmap_dma_list()
+   that converted/new importers supporting dma_addr_list use to create
+   a mapping. This handles converting the results of unconverted
+   sg_table exporters to the new format.
+
+6) Convert some exporters (vfio/pci, RDMA/uverbs and Xe) to use the
+   dma_shared_buf instead of sg_tables.
+
+7) Let iommufd map dma_shared_buf through the dma-shared-buf core.
+
+8) Convert an importer (Intel Xe) to map via the dma-shared-buf core as
+   an example.
+
+Once all the exporter and importer conversions are done this would
+permit the removal of sg_table from dma-buf entirely.
+
+Overall I think this ends up being quite nice, and I _think_ other than
+where mapping happens it addresses most of the feedback at least as I
+understand it. So I would be interested in any code level comments on
+what specifics should change to make it better.
+
+In particular it deals with isolating importer and exporter data-types
+from each other. Christian quite reasonably didn't want importers
+obtaining physical addresses, and Jason didn't want importer specific
+context being available from exporters. This creates a single layer,
+called dma-shared-buf inspired by Dave, which is the only layer handling
+both importer and exporter data thus isolating them from each other and
+minimising the risk of abuse. It also deals with converting to/from
+sg_table so that importers and exporters can be converted incrementally.
+
+[1] - https://lore.kernel.org/dri-devel/20261120-dma_mapping_type_v4-v3-0-c0183a409bdf@nvidia.com/
+[2] - https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/
+
+Signed-off-by: Alistair Popple <apopple@nvidia.com>
+---
+Alistair Popple (15):
+      dma-shared-buf: Add struct dma_shared_buf
+      dma-shared-buf: Add dma_shared_buf_iommu_map()
+      dma-shared-buf: Add dma_addr_list_to_sgt()
+      dma-shared-buf: Add dma_shared_buf_from_pages()
+      dma-buf: Allow exporters to hand out a dma_shared_buf
+      dma-buf: Add dma_buf_iommu_map() for IOMMU domain importers
+      dma-buf: Factor out the pin and fence wait around the exporter's map
+      dma-buf: Add dma_buf_map_dma_list() for DMA address only importers
+      vfio/pci: Export a dma_shared_buf instead of mapping the buffer
+      RDMA/uverbs: Export a dma_shared_buf instead of mapping the buffer
+      dma-buf: Remove dma_buf_phys_vec_to_sgt() and dma_buf_free_sgt()
+      iommufd: Map DMA-bufs through dma_buf_iommu_map()
+      vfio/pci: Remove vfio_pci_dma_buf_iommufd_map()
+      drm/xe/dma-buf: Export a dma_shared_buf instead of mapping the buffer
+      drm/xe: Import DMA-bufs as a DMA address list
+
+Jason Gunthorpe (1):
+      treewide: Rename dma_buf_(un)map_attachment() to dma_buf_(un)map_sgt()
+
+ MAINTAINERS                                        |   1 +
+ drivers/accel/amdxdna/amdxdna_gem.c                |   6 +-
+ drivers/accel/ivpu/ivpu_gem.c                      |   6 +-
+ drivers/accel/qaic/qaic_data.c                     |   6 +-
+ drivers/dma-buf/Makefile                           |   3 +-
+ drivers/dma-buf/dma-buf-mapping.c                  | 316 +++++---------
+ drivers/dma-buf/dma-buf.c                          | 452 ++++++++++++++++++---
+ drivers/dma-buf/dma-shared-buf.c                   | 348 ++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c            |   4 +-
+ drivers/gpu/drm/armada/armada_gem.c                |  16 +-
+ drivers/gpu/drm/drm_prime.c                        |   6 +-
+ drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c         |   8 +-
+ drivers/gpu/drm/i915/gem/i915_gem_object.c         |   2 +-
+ .../gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c   |   4 +-
+ drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c          |   4 +-
+ drivers/gpu/drm/tegra/gem.c                        |  14 +-
+ drivers/gpu/drm/virtio/virtgpu_prime.c             |   8 +-
+ drivers/gpu/drm/xe/xe_bo.c                         |  52 +--
+ drivers/gpu/drm/xe/xe_bo_types.h                   |   6 +
+ drivers/gpu/drm/xe/xe_dma_buf.c                    |  55 +--
+ drivers/gpu/drm/xe/xe_ggtt.c                       |   2 +-
+ drivers/gpu/drm/xe/xe_pt.c                         |   4 +-
+ drivers/gpu/drm/xe/xe_res_cursor.h                 |  78 ++++
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c               | 117 ++----
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h               |  13 +-
+ drivers/gpu/drm/xe/xe_vram.c                       |  21 +
+ drivers/gpu/drm/xe/xe_vram.h                       |   2 +
+ drivers/iio/industrialio-buffer.c                  |   6 +-
+ drivers/infiniband/core/umem_dmabuf.c              |   8 +-
+ drivers/infiniband/core/uverbs_std_types_dmabuf.c  |  37 +-
+ drivers/iommu/iommufd/io_pagetable.c               |   1 +
+ drivers/iommu/iommufd/io_pagetable.h               |  27 +-
+ drivers/iommu/iommufd/iommufd_private.h            |   8 -
+ drivers/iommu/iommufd/pages.c                      | 219 +++++-----
+ drivers/iommu/iommufd/selftest.c                   |  66 +--
+ drivers/media/common/videobuf2/videobuf2-core.c    |   2 +-
+ .../media/common/videobuf2/videobuf2-dma-contig.c  |   8 +-
+ drivers/media/common/videobuf2/videobuf2-dma-sg.c  |   4 +-
+ .../media/platform/nvidia/tegra-vde/dmabuf-cache.c |   6 +-
+ drivers/misc/fastrpc.c                             |   6 +-
+ drivers/nvme/host/pci-dmabuf.c                     |   6 +-
+ drivers/usb/gadget/function/f_fs.c                 |   4 +-
+ drivers/vfio/pci/vfio_pci_dmabuf.c                 |  73 +---
+ drivers/xen/gntdev-dmabuf.c                        |   8 +-
+ include/linux/dma-buf-mapping.h                    |  21 +-
+ include/linux/dma-buf.h                            |  69 +++-
+ include/linux/dma-shared-buf.h                     |  88 ++++
+ include/linux/vfio_pci_core.h                      |   3 -
+ io_uring/zcrx.c                                    |   6 +-
+ net/core/devmem.c                                  |   8 +-
+ 50 files changed, 1462 insertions(+), 776 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-dmabuf_shared_buf_v1_xe_rc5-7069e70697a4
+
+Best regards,
+--  
+Alistair Popple <apopple@nvidia.com>
+
