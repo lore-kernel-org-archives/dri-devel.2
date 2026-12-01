@@ -2,83 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F15606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3B7606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Bsv+vNu3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2820410FFC9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EAD910FFCC;
 	Wed,  2 Dec 2026 09:30:27 +0000 (UTC)
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2721010E2FC
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:55:26 +0000 (UTC)
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
- by mailout4.samsung.com (KnoxPortal) with ESMTP id
- 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k;
- Tue,  1 Dec 2026 16:55:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com
- 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796144124;
- bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=r3wEAJbG4skXiRKCTrCfSeCuvjY1WfK6d/x3+vEiN2Ap+oV9rr6BaeoiSiGVHfY2O
- u9CYW5l0CT0TuEaeIYlwg+hjtWhDbKmdPlah6iZkQWza3cRwcksa9g+1KyrLeNOxnA
- qa2UmadUnGPgLSRvLeXYfrJduoortU1ez2vvq66U=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
- epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
- 20261201165523epcas5p1af0c24ed76e1c5683fbde21487160bf2~tL5B0fifU2536225362epcas5p1T;
- Tue,  1 Dec 2026 16:55:23 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
- epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6T715PVz2SSKY; Tue,  1 Dec
- 2026 16:55:23 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
- epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a~tLL8ShxYy0377203772epcas5p32;
- Tue,  1 Dec 2026 16:03:45 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
- epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160340epsmtip124f7cc41561b707a4ab9b1f788c7e590~tLL37B0q50877208772epsmtip1f;
- Tue,  1 Dec 2026 16:03:40 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
- <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
- Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
- <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
- <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
- <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
- <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
- Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
- <zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
- <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
- nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 13/13] ext4: support dma-buf registered buffers for
- direct I/O
-Date: Tue,  1 Dec 2026 21:29:33 +0530
-Message-Id: <20261201155938.3028275-14-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
+ [209.85.221.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5F1910E0FF
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:35 +0000 (UTC)
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-491971ac844so10225900f8f.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=arduino.cc; s=google; t=1796130754; x=1796735554; darn=lists.freedesktop.org;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=sWT+ZHlasuYhztbgdYPM1hUpk6365dvz+Uj+N27wPlY=;
+ b=Bsv+vNu303113XuX4ViVeVqE2SIJVYCQLnDJT3Qmxblsmj6s8YPXdI8165850ID8Hn
+ +mFAw4RELJI5LBRh31Xz9aRP9K9FADRMtxvJu3jClwlWy5q9Jx+eJNlbBN9asUgg5o9y
+ hRofg4V0upM/nXDwkz8iVxCAfBP/ovY3Nwu4U=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796130754; x=1796735554;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=sWT+ZHlasuYhztbgdYPM1hUpk6365dvz+Uj+N27wPlY=;
+ b=viL1QozeAU5Ok79l9+yPSR2IWkEzHKqMNC1Cmc4aYaLCw4XWtI6D8k8d90YcXbUURj
+ cbiqXfGhmKOpMBLtmAbxSgmhWwowvlrQ7ADqpl7T6/2oUVKoZLoR+i/LDjmQukaxmReq
+ CJ4bCTilOZYwaO73tZalLxpjDsk8hgvIrweI0ELST3KA8CDnL6pgMY0ZY6cYQKId/VCN
+ yvuSNEzzoxwdTCDcWpdrdJLiadnC/yj4nuYQ8Hw+r1q47rD9rxao51X3YLGDRtpmws9x
+ XYVrQg/iCMYG3AnWr1IIGkVtUQczNZVk+tsLKja07lyzApEQFWhlL+YF/SDcihSANDov
+ HTNQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErENRvm1Jc+f0LHWO/B4MtVLUcaP/98Kgjjvv+n9QpYlg4rfWlHstNwLnPv3XVfWuuR1RjOEUxgtFgU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+xPf+abO2nz+ym2f/w9VwKzj1SFsEZU4P9cyB3Y4k6F0+qKqS5
+ DB7Zz3FDbIsaG2egba9gPOuhdojmEyRvaSgxKseGbLgFLzn0ZK7I08dpGrrR6Q3ljCMSRbjzl2r
+ xrkFgiZfZJ1QS8LyWswofLGU9Xl71saHqKtMN73auU/lCI+eH2ZoqiT8uReOLx2I=
+X-Gm-Gg: AZFdTZc1MFwtbccf7QvB8t2dnLFJWFpjpEJk33RVKqgHb267mJh+XlyHBSZMgQrqxsN
+ 1/1q3t0NG7FWCMwkKUF6q3Mf/IzqGo529AUFCtJi004I72thyS6iXUegFJrOWLZUSc0NdJzxeGa
+ d5PUwvdL7A0n6Rm5opIyr0OZ1v4xK/gcV3MeB/mPjtSnOvCKXrwG6G21zuamiTRS4TZ/tYwfu4T
+ Nuo+JDeY9ykrN5LkK6ylQAIeMLYPhYGYveQllpkakT5gcxXci3gsLQ0N2QG21WHzEsA38uGIKjP
+ Ne9G9xhF/WDgsplOdD/c4Qswa7YsIXygR2kW1Bt0FjNATHkYRWIgXrLbc93WVJvUf7OFAAKRCoP
+ XpIQI+1QAZSg+ymHYHYRLzIiHRFhMn33sFn4bD6eUNPgeyjSoNHPeG9k/ROsQ603aBq/FThJPeC
+ 4mTSqkfbqU6C2XwySGDQemAx1mt8QTye9H352QJflsPU6A0u0RLT8MiJHKzfpad/p4AeDdMfUGi
+ C88+Vpb2si2a/WioeCfr5n3vzKiL0NjCSEhHcRae5UvomUWRHxT7L88NVc3sGBUb9aeR3URHe8K
+ DO1YOQkoBcrQpnucQMVdh2gopyPv9DPKqpWNN2Im590Mye8G/ysK4rW45Yagnw==
+X-Received: by 2002:a5d:64cc:0:b0:4b6:28a0:2b2c with SMTP id
+ ffacd0b85a97d-4b628a02b39mr48960651f8f.21.1796130753945; 
+ Tue, 01 Dec 2026 05:12:33 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 05:12:33 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Riccardo Mereu <r.mereu@arduino.cc>
+Subject: [PATCH 5/6] drm/bridge: anx7625: accept 32-bit I2S sample width
+Date: Tue,  1 Dec 2026 14:12:08 +0100
+Message-ID: <20261201131212.161224-6-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a@epcas5p3.samsung.com>
+Content-Type: text/plain; charset="US-ASCII"
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,170 +94,56 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-Implement init_dma_buf_io_ctx and dma_buf_io_tag for ext4, using s_bdev.
-Inodes that can't do direct I/O without the page cache get no tag,
-namely DAX, encryption, verity, inline data and data=journal.
+Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
+32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
+from each slot. Right now hw_params turns down a 32-bit width with
+-EINVAL, so these hosts get no audio at all.
 
-Refuse dma-buf iterators in the buffered and DAX paths.
-A short direct write is returned as is instead of falling back to
-buffered I/O.
+Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
+widest word length the chip has.
 
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 ---
- fs/ext4/ext4.h | 10 ++++++++++
- fs/ext4/file.c | 45 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 52 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/bridge/analogix/anx7625.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..5e622175df97 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -4402,6 +4402,16 @@ static inline bool ext4_inode_can_atomic_write(struct inode *inode)
- 		ext4_dio_alignment(inode) != 0;
- }
- 
-+/*
-+ * Encrypted inodes can do direct I/O, but it may go through the blk-crypto
-+ * fallback, which copies the data through the CPU.
-+ */
-+static inline bool ext4_inode_can_dmabuf_io(struct inode *inode)
-+{
-+	return !IS_DAX(inode) && !IS_ENCRYPTED(inode) &&
-+	       ext4_dio_alignment(inode) != 0;
-+}
-+
- extern int ext4_block_write_begin(handle_t *handle, struct folio *folio,
- 				  loff_t pos, unsigned len,
- 				  get_block_t *get_block);
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index cfb22d0d5728..c35ce9eecd39 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -30,6 +30,7 @@
- #include <linux/uio.h>
- #include <linux/mman.h>
- #include <linux/backing-dev.h>
-+#include <linux/blkdev.h>
- #include "ext4.h"
- #include "ext4_jbd2.h"
- #include "xattr.h"
-@@ -66,6 +67,14 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
- 	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
- }
- 
-+static ssize_t ext4_buffered_read_iter(struct kiocb *iocb, struct iov_iter *to)
-+{
-+	if (iov_iter_is_dmabuf_map(to))
-+		return -EOPNOTSUPP;
-+
-+	return generic_file_read_iter(iocb, to);
-+}
-+
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	ssize_t ret;
-@@ -88,7 +97,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		 * taken.
- 		 */
- 		iocb->ki_flags &= ~IOCB_DIRECT;
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 
- 	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-@@ -119,7 +128,7 @@ static ssize_t ext4_dax_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (!IS_DAX(inode)) {
- 		inode_unlock_shared(inode);
- 		/* Fallback to buffered IO in case we cannot support DAX */
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 	ret = dax_iomap_rw(iocb, to, ext4_iomap_next);
- 	inode_unlock_shared(inode);
-@@ -146,7 +155,7 @@ static ssize_t ext4_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (iocb->ki_flags & IOCB_DIRECT)
- 		return ext4_dio_read_iter(iocb, to);
- 
--	return generic_file_read_iter(iocb, to);
-+	return ext4_buffered_read_iter(iocb, to);
- }
- 
- static ssize_t ext4_file_splice_read(struct file *in, loff_t *ppos,
-@@ -362,6 +371,9 @@ static ssize_t ext4_buffered_write_iter(struct kiocb *iocb,
- 	if (iocb->ki_flags & IOCB_ATOMIC)
- 		return -EOPNOTSUPP;
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	inode_lock(inode);
- 
- 	/*
-@@ -696,6 +708,13 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		ssize_t err;
- 		loff_t endbyte;
- 
-+		/*
-+		 * A dma-buf iterator can't go through the page cache, so return
-+		 * the short write instead of falling back to buffered I/O.
-+		 */
-+		if (iov_iter_is_dmabuf_map(from))
-+			return ret;
-+
- 		/*
- 		 * Buffered I/O provides no torn-write protection, so never
- 		 * finish an atomic write through the page cache. iomap must
-@@ -740,6 +759,9 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	bool extend = false;
- 	struct inode *inode = file_inode(iocb->ki_filp);
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock(inode))
- 			return -EAGAIN;
-@@ -1059,10 +1081,27 @@ loff_t ext4_llseek(struct file *file, loff_t offset, int whence)
- 	return vfs_setpos(file, offset, maxbytes);
- }
- 
-+static u64 ext4_file_dma_buf_io_tag(struct file *file)
-+{
-+	struct inode *inode = file_inode(file);
-+
-+	if (!ext4_inode_can_dmabuf_io(inode))
-+		return 0;
-+	return bdev_dma_buf_io_tag(inode->i_sb->s_bdev);
-+}
-+
-+static int ext4_file_init_dma_buf_io_ctx(struct file *file,
-+					 struct dma_buf_io_ctx *ctx)
-+{
-+	return bdev_init_dma_buf_io_ctx(file_inode(file)->i_sb->s_bdev, ctx);
-+}
-+
- const struct file_operations ext4_file_operations = {
- 	.llseek		= ext4_llseek,
- 	.read_iter	= ext4_file_read_iter,
- 	.write_iter	= ext4_file_write_iter,
-+	.init_dma_buf_io_ctx = ext4_file_init_dma_buf_io_ctx,
-+	.dma_buf_io_tag	= ext4_file_dma_buf_io_tag,
- 	.iopoll		= iocb_bio_iopoll,
- 	.unlocked_ioctl = ext4_ioctl,
- #ifdef CONFIG_COMPAT
+diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.c b/drivers/gpu/drm/bridge/analogix/anx7625.c
+index c3af88e14f8b..cc76000c0888 100644
+--- a/drivers/gpu/drm/bridge/analogix/anx7625.c
++++ b/drivers/gpu/drm/bridge/analogix/anx7625.c
+@@ -2044,6 +2044,7 @@ static int anx7625_audio_hw_params(struct device *dev, void *data,
+ 		wl = AUDIO_W_LEN_20_20MAX;
+ 		break;
+ 	case 24:
++	case 32:
+ 		wl = AUDIO_W_LEN_24_24MAX;
+ 		break;
+ 	default:
 -- 
-2.47.3
+2.56.1
 
+
+-- 
+
+
+
+
+
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
