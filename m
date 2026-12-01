@@ -2,62 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48860606A336
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B76D3606A32A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Kp/Kg+qd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V38U1DDT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A220E10F6A5;
-	Tue,  1 Dec 2026 09:15:47 +0000 (UTC)
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
- by gabe.freedesktop.org (Postfix) with ESMTP id 7DEFD10F6A5
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 09:15:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-ID:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=t7CUmfenxWfwjDNckvWEqnhs6UrgfIqrLf
- 18UU2i2WQ=; b=Kp/Kg+qd3AzAEyC2l42rchrJ9U9OsRrIQjciew8CSKocfaIE4K
- vy6k/xJBfbhuV0mKEDgZNavCMxJCV7cSveIygeI52uTNZQCPsPzEKHaCEKOibcfr
- c1S1upAqxyjubNjXnx6+y4WSVXBHVFtnVWscV8EMfjRXYekTAb2dfGQjA=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
- by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyQOkA5rXmIWAQ--.949S6;
- Tue, 01 Dec 2026 17:15:11 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] drm/panel: novatek-nt36536: reject enable when prepare
- failed
-Date: Tue,  1 Dec 2026 17:14:54 +0800
-Message-ID: <20261201091454.153619-5-xiaqinghuan@mail.ustc.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29DAD10F6B2;
+	Tue,  1 Dec 2026 09:16:21 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A7B9D10F6B2;
+ Tue,  1 Dec 2026 09:16:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 53658403B9;
+ Tue,  1 Dec 2026 09:16:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D62F1F0089B;
+ Tue,  1 Dec 2026 09:16:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796116575;
+ bh=v2g0olCrijlkTynG8hdmyTFoGOY+Dv/LDpKTc0Matoo=;
+ h=From:To:Cc:Subject:Date;
+ b=V38U1DDTg2KirKN033ve8IzuSM9q7w1h3GQaatoDkMBxqLq3tPNNpVIxCVd9rj/Qr
+ eLs72gaUvWTXTSyA5kbWiAPRNybPkydRuUkj57TpWWDTCc5gwFeiCMpsK1ZY7WibPD
+ ejydpoLZlE9QEYJx0WmyiYhXfLbZbfSWvxvDT8oAjJW8DXznjHR1+zS1yE/4wgPzBi
+ FIz15TKPCFt6iFGyC9AJ1DROtIeieTi5yeFIcJC62qTRTayFQ1N/dllsr1ojBcAXr4
+ s2OUdwqpfQ3kG6WZHxpEtT8VEz+kQ2PMErxpCitf0RxMIV7hQkxqYEbRwh1WH+tIcr
+ C8njezEb53BWA==
+From: Arnd Bergmann <arnd@kernel.org>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Hawking Zhang <Hawking.Zhang@amd.com>, Likun Gao <Likun.Gao@amd.com>,
+ Frank Min <Frank.Min@amd.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ llvm@lists.linux.dev
+Subject: [PATCH] drm/amdgpu: avoid uninitialized pointer use
+Date: Tue,  1 Dec 2026 10:15:31 +0100
+Message-ID: <20261201091609.898205-1-arnd@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: 3pYKCgDXPyQOkA5rXmIWAQ--.949S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7urW7Xr4UAry8uF18KryDKFg_yoW8GF48pF
- 47Jry2yrWkJF1YyFZrAaykXFy3Aan2qFWxKFykCas8AFnFyF4UAa48J3sFkFWrKrWxA3W3
- tFsrtFy8Way5ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
- jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
- 8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
- 87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm
- 72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42
- xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1l
- x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
- v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
- x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
- Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
- 43ZEXa7IU8ov3UUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAps2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,47 +56,56 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_panel_prepare() cannot report a failure to its caller, so the enable
-part of the bridge chain still runs with panel->prepared unset. Provide an
-enable() callback that returns -EIO in that case, so the panel is not
-marked as enabled and the backlight stays off.
+From: Arnd Bergmann <arnd@arndb.de>
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+clang warns about passing an uninitialized pointer into another
+function, even when that function does not access the pointer:
+
+drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is uninitialized when used here [-Werror,-Wuninitialized]
+  264 |                         program_imu_rlc_ram(adev, data, (const u32)size);
+      |                                                   ^~~~
+
+Presumably there are plans to add an actual register array later that would
+make this similar to other versions of the imu code.  In the meantime,
+remove the unused/uninitialized pointer and just pass a hardcoded NULL/0
+argument to program_imu_rlc_ram.
+
+Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-index 88a003f5a9441..698e7b85a8a76 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-@@ -123,6 +123,12 @@ static int novatek_prepare(struct drm_panel *panel)
- 	return ret;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+index aea418be444a..660bd587c7d7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+@@ -252,8 +252,7 @@ static void program_imu_rlc_ram(struct amdgpu_device *adev,
  
-+static int novatek_enable(struct drm_panel *panel)
-+{
-+	/* The bridge enable chain can continue after a failed prepare callback. */
-+	return panel->prepared ? 0 : -EIO;
-+}
-+
- static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
+ static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
  {
- 	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
-@@ -186,6 +192,7 @@ static int novatek_get_modes(struct drm_panel *panel,
+-	u32 reg_data, size = 0;
+-	const u32 *data;
++	u32 reg_data;
+ 	int r = -EINVAL;
  
- static const struct drm_panel_funcs novatek_panel_funcs = {
- 	.prepare = novatek_prepare,
-+	.enable = novatek_enable,
- 	.unprepare = novatek_unprepare,
- 	.get_modes = novatek_get_modes,
- };
+ 	WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
+@@ -261,7 +260,7 @@ static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
+ 	switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
+ 	case IP_VERSION(13, 0, 1):
+ 		if (!r)
+-			program_imu_rlc_ram(adev, data, (const u32)size);
++			program_imu_rlc_ram(adev, NULL, 0);
+ 		break;
+ 	default:
+ 		BUG();
+-- 
+2.53.0
 
