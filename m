@@ -2,79 +2,136 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B936A606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 01:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E75606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 01:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wOuRXsAz
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AKfbHFfg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KkWfMs6I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2AA1610E37E;
-	Tue,  1 Dec 2026 01:46:46 +0000 (UTC)
-Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.77.159])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3624310E37E;
- Tue,  1 Dec 2026 01:46:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
- s=mxsw2412; t=1796089582;
- bh=7dMHK2a/9Uax4+pXKqMT4y3DWlUvrQQ5EGLRJsH/l9w=;
- h=Mime-Version:Date:Message-Id:Subject:From:To;
- b=wOuRXsAzfTBM7BF1Cq4gFk38ZmkJzBKZ0de/zHlxAPbCY8kfNZFBIcUI/ZgSjYF3V
- LM3t7K2uPbzrRpdmdiwDgLIhjQMHRfVolJ3OFOVsq/4ctFO0FgQazplWp6/G6KPLEN
- VTKGOgv+AGbirip7ZqhWsUm4Kw/JDQAEE/KAfSP0=
-X-QQ-mid: zesmtpgz6t1796089575td4350060
-X-QQ-Originating-IP: tcFItvUw2yUTVu+nT6VqpXG1cUcZj0l+1Ef7S14zIhs=
-Received: from localhost ( [120.237.158.181]) by bizesmtp.qq.com (ESMTP) with 
- id ; Tue, 01 Dec 2026 09:46:12 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9981684194162239085
-EX-QQ-RecipientCnt: 19
+	by gabe.freedesktop.org (Postfix) with ESMTP id 122B210E389;
+	Tue,  1 Dec 2026 01:46:52 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E53710E389
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 01:46:40 +0000 (UTC)
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B10Wq5S164625
+ for <dri-devel@lists.freedesktop.org>; Tue, 1 Dec 2026 01:46:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=qcppdkim1; bh=sm+VT9IxZr1SPKsdk6vx7pOA
+ dT6D+hhqEyX33cyfAVA=; b=AKfbHFfgiqSBWJgaxA5X1f3exBTxRTkHB/A/VTvR
+ NsK4Sha1uK0zVCwRAphFvwgNMZXGt707xDZGQitzFz+1T+4hHH8YOdtnY0c2lmJg
+ 18mze2f0EB8mKB3g8XLspXrBPkuC+3w2VxuPcAtXRmASDkHreuZSkrIY3ShOIebh
+ Y1+AM66/GAhecKku5Jm1fjK9kFXhW1GznOSE78JwPHZ9eskOSW/kdvy7hpEQmhdi
+ xyCyJoiyu/OKM7itgcoBQPkEw2U7zWXymjCZl8+vGyYVZIosuED+CCs9Wi7egyCU
+ cU/wqRql66VdFaB+hFXAb3yTA9bIfBSTWLwk/yKXwxGfjw==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0un49-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 01:46:39 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-386c3309469so8565615eec.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 17:46:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796089598; x=1796694398;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=sm+VT9IxZr1SPKsdk6vx7pOAdT6D+hhqEyX33cyfAVA=;
+ b=KkWfMs6INT8Z+zUFAWU+NoMs+s8BaD4bVucyN8Vb6a5Rl4DMl936VyLhDKsmnSYD3R
+ /rQV+5DoZHrB5mpDKMANIt+O2YGEsf+s1GC3wdT/UAaAjP83BU4vA7oyczOmGZIGBH8L
+ SqT6zVhvmIlHdRskzois4Qs79GNwad6htMA7zyxyNvdaK7CHamaAi4sUBSQB9+psmr5a
+ 00pVoBkB9BhTW3hEzUQep78jJEb2IPIn6howQHlRUlYgsRWpreoK9uZrWESSrnMyIFfU
+ HXYlbygazD9F0c0KtvQ3sjDSxWNOkCadeduC3VxY/dkwL1xPCDsHC/Q0UWa4kwOA2S+R
+ nH8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796089598; x=1796694398;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=sm+VT9IxZr1SPKsdk6vx7pOAdT6D+hhqEyX33cyfAVA=;
+ b=S0nljl3Rr4NasPuBtswL7Hz21Y5UVh5kmtYLKIA7biUFQvB1YvtxKTNeRnfMdziGqt
+ QeWSbJ0vscxBwmzDBiE1sB6RqS0tdjhNjVASTTGXiMkBgp9zwdBFg8K62MHQaSiAACgm
+ zY/kblKHO+0I/z3gAmNsnW+Q6ESy5W6/ceYnuP1HAyNQcptoKKCYStcrl2r9BMUDN3f0
+ HOdOQycwiljJ0+m0TCyiTJtpcJ7bMZV9x2u/1Z5aaKEBm9uF9OrKxHSLVErn/amGykwp
+ 7sEE9doUlwEuq9CJySHENSQsXfU6nusCz4287HVMJ5Aa1eFXo5g/4zUZuIVcEPMBkKsQ
+ xVeQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGvu38W0j2ikO4FUHm4cHyFxMuxRIEFdJQm3Jx56rSA+uAni8/ftE4Xt47971vPq40k0bRV41vi+1A=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+spwX6MgU8jdgUBwSJvnrwVpijl4UbQ/ORzNZlDEDt8aJDXD/J
+ bQFTjdyNdhRMKsMKQHZ59tGkiScvN1DfxQFvGDJIIA0AxB1Zp0mQ8w42/mUS/7sUlUUWLK8NwE6
+ 6gtYbbK+vH3RdQ98xsSsJZ+fhYPkBLM5l7hUb2K/pRtM1DLYz3PJdn24rCJiPHM/Zb3L+E0s=
+X-Gm-Gg: AZFdTZcSzkmVuO9A+vIdcE5PpD2AuZitehFCk7/HchmpWzgRtFDcl3RbsUhUZmCfq80
+ UZ5T4MbojeqyeEP7cVC3AqJn0Tqbv1VQm+RrxlDt1Y87JJdfG7fYL65ReUD2PIt95hvHkxZ3xth
+ OK5aDsbHqHyCCc5Rlj0hRxGixjKBxKYj6b5CGOVhNKt6WqxTx9kUE4Qxprbn9d+BJdgUbBrNC+O
+ uBeic6JN6UeFrI2pzN4jlG22uqUfkH62prHfKIkbtUiJKT5XPAJp2PcaPNLzGoNmyR29/RRwGin
+ BIXZ1VTu6d/2gYLQefIwN6YstbLEmxHCX6k2eL8nbtye6RNr9WPauBfZ8XyIiYE0KduM5NXu56G
+ yvz5Z4ANIuXhIb+9rFD5fmRPJTWbNbsKFFOh4OS26oLMUItCJxDq4R2AM7yuMb5xUojFz/X0ufg
+ ua6ioGkHytCzZNVA==
+X-Received: by 2002:a05:7301:2e30:b0:376:19bd:2af9 with SMTP id
+ 5a478bee46e88-3856c2c4a0dmr38160007eec.5.1796089598318; 
+ Mon, 30 Nov 2026 17:46:38 -0800 (PST)
+X-Received: by 2002:a05:7301:2e30:b0:376:19bd:2af9 with SMTP id
+ 5a478bee46e88-3856c2c4a0dmr38159966eec.5.1796089597786; 
+ Mon, 30 Nov 2026 17:46:37 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385666e96bdsm96525176eec.7.2026.11.30.17.46.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 17:46:37 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:46:31 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+ Bharath Kumar <bkumar@qti.qualcomm.com>,
+ Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: make put_work scheduling lock-free
+Message-ID: <aw4m92rfWsHbwKDR@QCOM-aGQu4IUr3Y>
+References: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 09:46:12 +0800
-Message-Id: <DN90M6YJMUWY.3K38LQ5LDBIPZ@linux.spacemit.com>
-Cc: "alessio.belle" <alessio.belle@imgtec.com>, "luigi.santivetti"
- <luigi.santivetti@imgtec.com>, "maarten.lankhorst"
- <maarten.lankhorst@linux.intel.com>, "mripard" <mripard@kernel.org>,
- "tzimmermann" <tzimmermann@suse.de>, "airlied" <airlied@gmail.com>,
- "simona" <simona@ffwll.ch>, "dlan" <dlan@kernel.org>, "pjw"
- <pjw@kernel.org>, "palmer" <palmer@dabbelt.com>, "aou"
- <aou@eecs.berkeley.edu>, "alex" <alex@ghiti.fr>, "imagination"
- <imagination@lists.freedesktop.org>, "dri-devel"
- <dri-devel@lists.freedesktop.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "linux-riscv"
- <linux-riscv@lists.infradead.org>, "spacemit" <spacemit@lists.linux.dev>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
-To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "gye976"
- <gye976@gmail.com>
-X-Mailer: aerc 0.17.0
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
- <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
- <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-In-Reply-To: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NvH2zBBgt3uTbHQBI0ANtSRwupee/uwac/ksp539uVSQMlQx6pxLatKi
- tP0ViUvthglO2HXmyB2DG5CHoL9E2ysBfs3tGR7UceVtrzHYlGmEpq14Xk9HGa7andIijh2
- WwEXNh57I14JPTJtZTKHlnN14yh+nsEjFJaxqJURsEeAIz62IovLMEWFzAAtwiKomUUBcGH
- OhkxNhIKJZ/jVAy85lT1diwLWiDqfttMiFEavlOnICzX4XSe6y0Wo7xKb6dJm/SmIO3TfWO
- iVWeVNyBpYmDgMWMEOl1yIA8rn8czZ6deY7vAP92o8fggj74TISTDWtsvMfwXCrs1B+v/pP
- Cx/qJQYqQGnsL+62Ck0j8vnDUfQ5FdJI02oS8TRYpr+Z3mNyepmlH7uLKuSXDhL+7jD1wvB
- lhSGW9vxMynlHqf9Y2LCj8aP5j+xX8KiN2xDf+U7kiMnLZBzqApUBdqDYlMn6kDHNmJJL8Q
- vONr0VkI2HtA3JFQEgGyl3wvqLhN3FcmbKh8eRbQv3eJv2hked/wCaMeASncbpejXE6QVmO
- wfAhvssAkEVp1cqyV0ifmNXdMAAtsbk8BC/UwqYeoy7U11IeT6teOTKzXu4sYWic52GpxPf
- O6M9/pOwPyefLNSaZ4pCFXu/h6V3LMR+FvnmL6WvIVoasCCv4w86iNOWi1SVHu4/L+2qyNO
- SUjRRqF34yc7yK3wKCyE5USFbN0PGLjUT+C0zmEn6THqCEVTqCFssL2JxFl+xKzKv1eRg5P
- EFISCBL3NiYzXwMN8N7VbYOFkJDVNoyTdiBWH+kTskvkIRjNVzomOpsdrJ3mkneMRGneUVi
- 4zW4GeRrqgdxY8a+5ko4559dFrQkSliMHBQ8+C5Nr0b2XmCQ8SGMvPs2c9IPTJktMtZ4e7O
- mVlAdhN7CB5ouiBouWyrvrX1XfI5JU74Zr4k7n+wmlrmX47Pyh5iQIqosDt74ceiBfr4RGz
- 713ZcmwYaVbVV7BCDMj83PdZr2u+CPDmRKjnVqhbIboi1jkz7opT1vb4CoVld0URecWau8/
- E32khiYWbI8PCAlVSLsZv8uegisHVKLukzOZZbetauIPHTuRQprIti4rVLXYuPWNT2fW/mf
- SCrnoV3Gsqb
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
+X-Proofpoint-GUID: ejGaS9BebajDfertelSCB6Fio0Ylc-fx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNiBTYWx0ZWRfX6UE80FhjYKrY
+ wAXwXQpGDEXhcknIeNXwOv42MXWVoQLecm5rM9xH8l0YtXjFyg7UgTX/GUuxhBpGTOqzpJhJbZ9
+ Ly+Zl2FNPKJD2wQEOZHVMm/ba7wyReA=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0e26ff cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nuBZ55paaMCq4FNzAmAA:9 a=CjuIK1q_8ugA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNiBTYWx0ZWRfXwbiS3sR+ELnp
+ AvWKoLmO22FR7z5smdGR/Dy99EkjgXNKZ4VXB2nuJ9bNq5EDyW/Tan3mmilajpg+g/ejOXbIDr6
+ PyobuqhpAoS/Na/DnpFzRXE/1zn3e0Y3yWfjmJeIXp+2Gqq3ZOijruDHKds7JBz3IoKtcFBqXnY
+ nQSW0QirrZpBlI+0dogcmSr1a2lhbDdL1sJ8/fcFE+kE0QIKkfeoIBcppWa2KTU1XAwoAXZl1y8
+ EBSd6J1jnoUQV5Luy2Mcl6D+3cKVtetP6BbdWfQNnti5blRrw6DiUd+LVruh2iIokbWZwlOfh/P
+ I9SZcMjy8xwKEqZ5JpGyfoVylqNrvffWZJAoGaMDopjpRWw7etmlw5A1Rwe9LJXGz6YMflI/ZzP
+ 5R8Xgq/EXybIlhhlUBeOWEJEFvXmv5WZb1DqJevBTaeXgWxKRlsZAuI9kax1aQrLI76wmdVw7ZZ
+ 1js0rumH692/V2VLcqQ==
+X-Proofpoint-ORIG-GUID: ejGaS9BebajDfertelSCB6Fio0Ylc-fx
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010006
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,83 +146,46 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Gyeyong and Troy,
+On Fri, Nov 27, 2026 at 03:34:09PM +0530, Vinayak Katoch wrote:
+> fastrpc_context_schedule_put_work() guards the once-only schedule_work()
+> with fl->lock. That helper is called from fastrpc_rpmsg_callback(), which
+> runs in hard-IRQ context on the glink rx interrupt, while every other
+> user of fl->lock takes it with a plain spin_lock() in process context
+> with interrupts enabled.
+> 
+> If the glink interrupt fires on a CPU that is already holding fl->lock,
+> for example fastrpc_context_put_wq() -> fastrpc_context_free() or
+> fastrpc_free_map() running in a kworker on that CPU, the handler spins
+> on the lock the interrupted code holds. The holder can never run again,
+> so the CPU hangs with interrupts masked, an RCU stall is reported for
+> it, and the system is eventually reset by the watchdog. It is easy to
+> hit because schedule_work() queues onto the local CPU's worker pool, so
+> the worker that takes fl->lock tends to run on the very CPU that
+> receives the glink interrupt.
+> 
+> The same helper is also called by fastrpc_notify_users() while it holds
+> user->lock, and ctx->fl == user, so a context left on fl->pending or
+> fl->interrupted when the channel is removed deadlocks on the same lock
+> there too.
+> 
+> The flag is only used to make sure put_work is queued once, so no lock
+> is needed. Turn it into an atomic_t and claim it with atomic_xchg().
+> Whichever caller sees the old value 0 queues the work; any later or
+> racing caller sees 1 and does nothing. This makes the helper safe from
+> hard-IRQ context and with fl->lock already held.
+> 
+> Fixes: 3f645f6884b5 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
 
-On Sun Nov 29, 2026 at 9:40 PM CST, Troy Mitchell wrote:
-> Hi Gyeyoung and Baihui,
->
-> On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
-> > Hi Baihui,
-> >
-> > On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
-> > <liangbaihui@linux.spacemit.com> wrote:
-> >>
-> >> pvr_power_device_idle() rejects runtime suspend while the firmware
-> >> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
-> >> idle notification after rejection, so no further pm_runtime_put()
-> >> arrives on an idle GPU and the device stays powered indefinitely.
-> >>
-> >> Move the idle check into pvr_power_device_suspend() and return -EBUSY
-> >> after pm_runtime_mark_last_busy() so the PM core reschedules the
-> >> autosuspend timer and retries until the firmware is idle.
-> >>
-> >> Factor the power-off sequence into a helper and call it from the
-> >> removal path with runtime PM disabled, bypassing the idle check.
-> >> Power off before destroying the job and free-list ID arrays, since
-> >> the IRQ handler can still process firmware commands during shutdown
-> >> and look up free-list IDs.
-> >>
-> >
-> > This looks like the right fix to me. However, testing it on J722S
-> > exposed a separate, pre-existing issue:
-> > - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
-> >   until it has processed a command.
-> > - Without this patch the GPU just stays active after probe; with it,
-> >   runtime suspend is retried indefinitely.
-> >
-> > I've sent a fix for that separately [1]. I think that one should be
-> > applied before this patch. With both, it works fine on J722S.
->
-> Thanks for testing on J722S. I don't think this patch depends on [1],
-> though. The post-boot idle report is a separate, pre-existing issue.
-> So I'd leave the order to the maintainers, and Baihui doesn't need
-> to mention the dependency.
+It fixes the regression [1] on Nord I reported yesterday.
 
-Agreed with Troy and thanks for testing on J722S and catching that
-separate issue. I'll keep this patch standalone and leave the merge
-order to the maintainers.
+Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-> >
-> > Two minor things:
-> > - The Fixes tag seems to be missing (as sashiko suggested)
->
-> Agreed.
->
-> > - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
-> >   longer in the commit message. It would be good to add them back, so
-> >   it's clear when the issue occurs.
->
-> Yes, below the --- line.
->
-> With these addressed:
->
-> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
->
-> > [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v=
-1-1-f56572cc8f4c@gmail.com/
+Shawn
 
-Thanks both for the testing and review!
-
-I'll add the Fixes tag and put the K3 reproduction steps back below
-the '---' line in v4.
-
-Since the maintainer also requested some code changes on this patch,
-I'll drop the Tested-by and Reviewed-by tags for v4 and CC you both
-once it's ready.
-
-Best regards,
-Baihui
+[1] https://lore.kernel.org/all/awz0TMG1-NdBWqyZ@QCOM-aGQu4IUr3Y/
