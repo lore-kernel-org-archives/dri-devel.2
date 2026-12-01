@@ -2,59 +2,106 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCB5606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A013606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EoXDoIGI
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 40D0C10F879;
-	Tue,  1 Dec 2026 12:26:07 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABE3510E99F;
- Tue,  1 Dec 2026 12:26:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796127960; x=1827663960;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=jrLBx4DpMx4OCB/c62Td3LnmL7wZWDKpIJ7nyCwJOnI=;
- b=EoXDoIGIhmb2KMib/RN4z3RNq9O+yi+fA866rTFB4RNXKv9UsbkVUb8y
- dtcYmT/QJ2xUUXR8tj3rBB83GmtKE+WY/g0YpxfVaPP4TmLHHaRnPSchH
- VriH3AdxIuq2L3OXJRJu5PcO7pdllWwvceFQif5ZccEWkc+F0PKoWlT52
- 7EvvkrUFvVaGeABruFn8+EEX78p1zmPEBnCfA64FVS+blaWe1J7OZj1CN
- 7U5720EAGSaTATlSPkBYzEhL/f0Nu4ES2qz8qmXJJAryZ4MqVR2XwmmgX
- VrD5T+/ABzkP8bKrXqjtHL8gg8KvztYDYV1XbGqJSXGjv1fOQ0HvIRMbP Q==;
-X-CSE-ConnectionGUID: uHmhLjy1SLaXhDHPT0Rbzg==
-X-CSE-MsgGUID: 3/IBBuxEQ1usBBGfDrW13w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4911208"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4911208"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 04:26:00 -0800
-X-CSE-ConnectionGUID: dDLkGrmRRVGDUBHH9ksmuQ==
-X-CSE-MsgGUID: /j9Q4t9CRZKRedhsD87adg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="14856213"
-Received: from nitin-super-server.iind.intel.com ([10.190.238.72])
- by fmviesa012.fm.intel.com with ESMTP; 01 Dec 2026 04:25:57 -0800
-From: Nitin Gote <nitin.r.gote@intel.com>
-To: skinsburskii@gmail.com,
-	intel-xe@lists.freedesktop.org
-Cc: Nitin Gote <nitin.r.gote@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas Hellstrom <thomas.hellstrom@linux.intel.com>, linux-mm@kvack.org,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH] mm/hmm: fix premature -EBUSY in
- hmm_range_fault_unlocked_timeout()
-Date: Tue,  1 Dec 2026 18:36:28 +0530
-Message-ID: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1009310E22D;
+	Tue,  1 Dec 2026 12:36:46 +0000 (UTC)
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BEB710E22D
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown
+ [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
+ Tue, 01 Dec 2026 13:36:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+ t=1796128597;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+ b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
+ uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
+ wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
+Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
+Date: Tue, 1 Dec 2026 13:36:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
+ reflect the DDIC and panel used
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Marco Mattiolo <marco.mattiolo@hotmail.it>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
+ <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
+ <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,94 +113,32 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hmm_range_fault_unlocked_timeout() starts its retry deadline before
-mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
-before calling hmm_range_fault_locked(). Both calls can sleep for a
-long time if another thread is invalidating or holds mmap_lock for
-write. Today, if that sleep is longer than the timeout, we return
--EBUSY without even trying the fault, although nothing invalidated
-our range.
+On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
+[...]
+>>   properties:
+>>     compatible:
+>> -    const: samsung,s6e3ha8
+>> +    oneOf:
+>> +      - const: samsung,s6e3ha8-amb577px01
+> 
+> Just make it an enum already, to avoid changing the same lines twice.
 
-This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
-one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
-notifier waits for a hung job to time out. Another thread repinning
-its own userptr waits behind it for more than
-HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -EBUSY:
+Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
+early :)
 
-  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
-  xe/xe_ioctl-CRITICAL: error: -16 != 0
+David
 
-Time spent waiting in mmu_interval_read_begin() and
-mmap_read_lock_killable() still counts toward the deadline, but only
-check for expiry after hmm_range_fault_locked() returns -EBUSY with
-mmap_lock still held, i.e. after an actual invalidation collision.
-A long wait therefore no longer fails on its own; the fault is always
-attempted at least once. The deadline is still reset when a fault
-drops mmap_lock.
-
-For drm_gpusvm_get_pages() this restores the behaviour of the
-open-coded loop the helper replaced, which only checked the deadline
-after hmm_range_fault() returned -EBUSY.
-
-v2: (Stanislav)
-- Clarify that notifier/mmap_lock wait time still counts toward the
-  deadline and that expiry is only checked after an invalidation
-  collision
-- Scope the "restores previous behaviour" statement to
-  drm_gpusvm_get_pages(); the old drm_gpusvm_range_evict() loop could
-  time out before faulting (Stanislav)
-
-Assisted-by: LLM
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
-Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
-Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
-Cc: linux-mm@kvack.org
-Cc: dri-devel@lists.freedesktop.org
-Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
----
- mm/hmm.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/mm/hmm.c b/mm/hmm.c
-index 9871d3c3cd07..dbaedd5e4c1b 100644
---- a/mm/hmm.c
-+++ b/mm/hmm.c
-@@ -815,15 +815,15 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
- 			return -EFAULT;
- 		}
- 
--		if (timeout && time_after(jiffies, deadline)) {
--			mmap_read_unlock(mm);
--			return -EBUSY;
--		}
--
- 		locked = true;
- 		ret = hmm_range_fault_locked(range, &locked);
--		if (locked)
-+		if (locked) {
- 			mmap_read_unlock(mm);
-+			/* Only act on an expired deadline after an invalidation collision */
-+			if (ret == -EBUSY && timeout &&
-+			    time_after(jiffies, deadline))
-+				return -EBUSY;
-+		}
- 	} while (ret == -EBUSY);
- 
- 	return ret;
--- 
-2.50.1
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
 
