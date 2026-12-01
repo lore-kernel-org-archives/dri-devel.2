@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B67606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E1606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+aekrxI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE3A0YFY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B784710F748;
-	Tue,  1 Dec 2026 10:16:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C148D10F73C;
+	Tue,  1 Dec 2026 10:16:58 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F2A2410F73C
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:16:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C058410F73C
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:16:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BF0D1434ED;
- Tue,  1 Dec 2026 10:16:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114D81F00897;
- Tue,  1 Dec 2026 10:16:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A7460443D1;
+ Tue,  1 Dec 2026 10:16:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6F81F000C1;
+ Tue,  1 Dec 2026 10:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796120175;
- bh=60YIqCdIQFTm+l9RE6eu6PcLR7StXgqJOFLs1jGxfS4=;
+ s=k20260515; t=1796120212;
+ bh=jF7ySQ6+ID+jLGiClKMfwluZwdWTnpJgzwByPu3H73E=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=W+aekrxIpxXKjMa9x1C+ctJzxfgpvxEFJtzgvCOKFgNKEMiTdqvDDDVdumaZjWlAd
- ruuZAo+8K1kU5YiJ4e/4+eMPJS0VNysfq2oQjDL7Xs0hjtvNxTI50iEgRaTP5PVwuu
- uzSu8VIK48mXpCgZIvL/XNhk010HpGLdD+ol0Px9L6akvBigbYBxGeCir9yY4FJxrg
- 8IuVARPQYJJvZ8Wp4OPWbffJaRUarb16kvfiy1UTQaa0k/Hy5171HrAqFhTV8aKy6b
- 9EnBrxy0Rd/D2lPqWgElpWi5KRtFTQ9UZoQU+JiCwGNhTPwNaSoisdYcCb/Ad/EaXP
- qEU1N8MGqtPqg==
-Message-ID: <sashiko-outbox-243060@kernel.org>
+ b=CE3A0YFYGPDTziIBY2lFMdjrglecn/FlK5/eiuGCalnRTYVK7vs62+NnjPXcZVC2s
+ /tEgzfxecgTGibEt/7zih9x1Q8JR+1ZZpywpdo/VILvtDheFKZrSbGGomFu+Tp4R4U
+ 14W9NaxDM2LXWwdn10y5dzhfcdFdfzteX2O7e3jKVptuU+AH6f6tAIAPqBOsGT7ipX
+ hBiyA2P7pfFaqYfo7fT7caaj9HoZ+MM6COEXuOAjg/jG23z0A4NfnB9azd/PfKbFnJ
+ QYajitp1mdvbC+dtEhA80+pDgi4uwI8XuZfkejcmgiyOyAEwOFo3NbB23r9IAStYHm
+ Hf5wLXaYUk5Ew==
+Message-ID: <sashiko-outbox-243062@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 8/9] arm64: dts: qcom: sdm845-samsung-starqltechn:
- Update panel compatible
+Subject: Re: [PATCH v5 5/9] drm/panel: s6e3ha8: Correct the polarity logic
+ within
 To: "David Heidelberg" <david@ixit.cz>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-crosshatch-panel-v5-8-fe5a8c0a7fb2@ixit.cz>
+In-Reply-To: <20261201-crosshatch-panel-v5-5-fe5a8c0a7fb2@ixit.cz>
 References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
- <20261201-crosshatch-panel-v5-8-fe5a8c0a7fb2@ixit.cz>
+ <20261201-crosshatch-panel-v5-5-fe5a8c0a7fb2@ixit.cz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 10:16:14 +0000
+Date: Tue, 01 Dec 2026 10:16:51 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,52 +62,53 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] arm64: dts: qcom: incompatible panel@0 compatible and
-  reset-gpios change
+- [Medium] drm/panel: s6e3ha8: wrong initial reset level in
+  s6e3ha8_probe()
 --
 
-commit cf4df853f9a0e361e87ee792bf0e3df7e07dd93b
+commit 638501e49b28649968fb13a048f427c682aad406
 Author: David Heidelberg <david@ixit.cz>
 
-arm64: dts: qcom: sdm845-samsung-starqltechn: Update panel compatible
+drm/panel: s6e3ha8: Correct the polarity logic within
 
-This commit replaces the panel@0 compatible string with
-"samsung,s6e3ha8-amb577px01" and changes reset-gpios to GPIO_ACTIVE_LOW on
-sdm845-samsung-starqltechn.
+This commit inverts the reset GPIO sequence in
+s6e3ha8_amb577px01_wqhd_reset() and adds gpiod_toggle_active_low() for the
+deprecated "samsung,s6e3ha8" compatible to preserve compatibility with
+existing device trees that specify GPIO_ACTIVE_HIGH.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-samsung-starqltechn.dts b/ar=
-ch/arm64/boot/dts/qcom/sdm845-samsung-starqltechn.dts
-> index bd59f1dcd96dc..c156ed3733b4e 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-samsung-starqltechn.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-samsung-starqltechn.dts
-> @@ -267,13 +267,13 @@ &mdss_dsi0 {
->  	status =3D "okay";
+> diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c b/drivers/gpu/=
+drm/panel/panel-samsung-s6e3ha8.c
+> index f5b3992d948bc..99290913de69a 100644
+> --- a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
+> +++ b/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
+
+[ ... ]
+
+> @@ -288,6 +300,9 @@ static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
+>  		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
+>  				     "Failed to get reset-gpios\n");
 > =20
->  	panel@0 {
-> -		compatible =3D "samsung,s6e3ha8";
-> +		compatible =3D "samsung,s6e3ha8-amb577px01";
->  		reg =3D <0>;
->  		vci-supply =3D <&s2dos05_ldo4>;
->  		vddr-supply =3D <&s2dos05_buck>;
->  		vdd3-supply =3D <&s2dos05_ldo1>;
->  		te-gpios =3D <&tlmm 10 GPIO_ACTIVE_HIGH>;
-> -		reset-gpios =3D <&tlmm 6 GPIO_ACTIVE_HIGH>;
-> +		reset-gpios =3D <&tlmm 6 GPIO_ACTIVE_LOW>;
+> +	if (priv->desc->broken_reset_polarity)
+> +		gpiod_toggle_active_low(priv->reset_gpio);
+> +
 
-[Severity: High]
-As reported by Krzysztof Kozlowski on v2 [1], doesn't replacing the
-"samsung,s6e3ha8" compatible string without a fallback and inverting
-reset-gpios break DTB ABI compatibility?
+[Severity: Medium]
+Does calling gpiod_toggle_active_low() after devm_gpiod_get(...,
+GPIOD_OUT_HIGH) leave priv->reset_gpio at the wrong initial physical level
+on legacy device trees?
 
-Any existing kernel or separate subsystem tree (such as the qcom SoC tree
-before the drm-misc driver changes are merged) only matches
-"samsung,s6e3ha8" and expects GPIO_ACTIVE_HIGH as established in
-70005c18c9f7 ("arm64: dts: qcom: sdm845-starqltechn: add graphics
-support"), so the panel-samsung-s6e3ha8 driver and mdss_dsi0 display
-pipeline will fail to bind when booted with this DTB.
+devm_gpiod_get() configures the output using the untoggled GPIO_ACTIVE_HIGH
+polarity from the device tree, driving the physical line high (reset
+deasserted).  gpiod_toggle_active_low() then only flips
+GPIOD_FLAG_ACTIVE_LOW in desc->flags without updating the hardware output,
+so reset stays deasserted after probe and through the 120 ms power-on delay
+in s6e3ha8_amb577px01_wqhd_prepare() until s6e3ha8_amb577px01_wqhd_reset()
+runs.
 
-[1] https://lore.kernel.org/r/20260929-spirited-umber-hedgehog-300ebd@quoll
+Driving the GPIO to 1 after gpiod_toggle_active_low() (or passing
+GPIOD_OUT_LOW to devm_gpiod_get() when broken_reset_polarity is set) would
+keep the panel in reset initially.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-crosshatch=
--panel-v5-0-fe5a8c0a7fb2@ixit.cz?part=3D8
+-panel-v5-0-fe5a8c0a7fb2@ixit.cz?part=3D5
