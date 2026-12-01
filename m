@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3ECE606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469FA606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPFUwb/0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jik8IOtg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5237410F784;
-	Tue,  1 Dec 2026 10:31:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9FF7110E2A4;
+	Tue,  1 Dec 2026 10:32:23 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 051A310F784
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:31:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2989710E2A4
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:32:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C94AB44741;
- Tue,  1 Dec 2026 10:31:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB991F00935;
- Tue,  1 Dec 2026 10:31:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0FBD244202;
+ Tue,  1 Dec 2026 10:32:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FAA1F00893;
+ Tue,  1 Dec 2026 10:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796121096;
- bh=OcvSMej0laeGBPR556Sjry0P4BbB4U/liiFaKBXbPx8=;
+ s=k20260515; t=1796121136;
+ bh=Hs63th6Fi/0CHvS+nxagY2ru+A5aPGGuIZbCdVCX/2w=;
  h=Date:From:To:Subject:In-Reply-To:References:Cc;
- b=mPFUwb/0+xkfkB9i0pjy+hv7DvpUd1Kas5CVp9KLh+zwmVZiRosKQfbeOQrIWeUG+
- pXVjyJaR1X7xFnECge3fNxcY70gxvGaR9VgZqhJk9UmXv3K2jty7aoE2Z+Wz3Uotym
- W8RTZ3Xm5uN/EpZ5qBlwo1+N60Ws12J/90KH6l2BXIU409Xua/40aP+rTa9bRLVrMC
- QWOr3B/sYuLzGH25M/DkmxsOIk1z+dypsP2ANLaO0WNtSw3yiLmz/eH6SVikjhI7rM
- YiHTHRnmfVX8FXqyEz4cvWNoGzReujTwg+c/IxBGsz5XOwxrXm71ca05aivapTBg92
- DgNumJPdPSWEw==
-Message-ID: <41b142a15402d3a4a46039ea99db27e0@kernel.org>
-Date: Tue, 01 Dec 2026 10:31:34 +0000
+ b=jik8IOtgTAqqOHy9PiWfndR8zNh7wAHOVIAk+PxVQz75h1gBnGHHw9W9ZKMTJ/ubv
+ SSJpNHkUUI1LhLASaS3X5czkx0hDJ0EKrpnF9HRHqSu1yqUj5cOKefmAdpKzFrBmVq
+ U5tBuSUeGGqM/WmwNDkgQQg3q+tHH/nLiPelhG1Co+Ul0YAD5l2lVDlNHFCyWqHlHf
+ uSpHqqXWeexVQ7ocZhLdSlpv9NdB1fnOAQDNjzi7bnW5APJsQSQ4uJMXVEZ4ggMKGf
+ Ud+0ZFLZ3+3g3OaDKYjU380epQuzVP2g+rdt/hWr0+HyCaZY2soV4TeGugrPfECQvL
+ 4JjSU+vZeQbeA==
+Message-ID: <7aba37598d4850a088d008768f78ae46@kernel.org>
+Date: Tue, 01 Dec 2026 10:32:14 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 13/32] drm/bridge: initialize chain_node list head on
- detach and attach errors
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-13-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-13-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
+ enable/disable
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
@@ -77,14 +77,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-On Wed, 25 Nov 2026 18:50:26 +0100, Luca Ceresoli wrote:
-> When a bridge is detached it is removed from the encoder bridge_chain lis=
-t,
-> but the bridge::chain_node list head is not cleared. This is going to be
-> problematic with the upcoming hotplug bridge support because if a bridge =
-is
-> detached from the encoder chain but not yet removed, when later detaching
-> it the encoder code may think it is still attached, thus trying to detach
+On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
+> With the upcoming DRM bridge hotplug support, drm_connectors will be added
+> and removed at any time after initial card probing.
+>=20
+> This means the existing calls to drm_kms_helper_poll_init() at probe time
+> will not enable HPD on connectors added later on (and potentially not sta=
+rt
 >=20
 > [ ... ]
 
