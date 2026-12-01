@@ -2,83 +2,111 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85394606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFA2606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NZ4yO5km
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.im header.i=@fastmail.im header.a=rsa-sha256 header.s=fm3 header.b=xLqV3nau;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Yv1kq/7i
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D321210FFFE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 54ACA10FFFC;
 	Wed,  2 Dec 2026 09:31:03 +0000 (UTC)
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7597910E2FC
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:55:02 +0000 (UTC)
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
- by mailout1.samsung.com (KnoxPortal) with ESMTP id
- 20261201165500epoutp01dd1aec88e2ad36a2febc8ab1a5071002~tL4sae5ak1656516565epoutp01e;
- Tue,  1 Dec 2026 16:55:00 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com
- 20261201165500epoutp01dd1aec88e2ad36a2febc8ab1a5071002~tL4sae5ak1656516565epoutp01e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796144100;
- bh=XvTF/C8f7kD81skB9dDeCkfmbJdME/CwPRlEC6vbgbU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=NZ4yO5kmqDohD0uos/1OEcrNI2hQioZ3f9hkkHj/hLfTAHEgQZl5YZnB0hzgmFKKo
- ARwVk8+HS8OkY/ElPLMpiAfmi4N/7hDR9wI641pTjNNUZJassCsJjy3KqaKkQmWbJN
- IWf8Ac47FAyO9E3qlmyiLVZGhQi+E8/23GtA4XbY=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
- epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
- 20261201165500epcas5p19b68fd98ae1c834398381b273c27778a~tL4sJcIDB0679406794epcas5p1s;
- Tue,  1 Dec 2026 16:55:00 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.93]) by
- epsnrtp03.localdomain (Postfix) with ESMTP id 4jf6Sg4MTrz3hhT3; Tue,  1 Dec
- 2026 16:54:59 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
- epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160304epcas5p2520289c43ce1b624d18948f74f14a601~tLLVyVHh_0735107351epcas5p2l;
- Tue,  1 Dec 2026 16:03:04 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
- epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160259epsmtip13ab3dbc0cdc03e988e7c2acb5d034ac0~tLLRea_sw0764207642epsmtip1j;
- Tue,  1 Dec 2026 16:02:59 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
- <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
- Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
- Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
- <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
- <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
- <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
- Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
- <zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
- <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
- nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback for
- dma-buf iterators
-Date: Tue,  1 Dec 2026 21:29:29 +0530
-Message-Id: <20261201155938.3028275-10-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+X-Greylist: delayed 539 seconds by postgrey-1.36 at gabe;
+ Tue, 01 Dec 2026 23:46:13 UTC
+Received: from fout-b8-smtp.messagingengine.com
+ (fout-b8-smtp.messagingengine.com [202.12.124.151])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 728E910E20C
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 23:46:13 +0000 (UTC)
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+ by mailfout.stl.internal (Postfix) with ESMTP id B7CF41D00598
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 18:37:13 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+ by ams-compute-01.internal (MEProxy); Tue, 01 Dec 2026 18:37:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.im; h=
+ cc:cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to; s=fm3; t=1796168229;
+ x=1796254629; bh=lXXOarBVrpPbe/fO55Kbk9o2ulATJKJ7kYoSN5KqPyo=; b=
+ xLqV3nau7aHv2bE92MK5aOB96CUcW0zSLyvhdjKJMH1NUr/r9zJu9bfsyBI9tAPc
+ C0lr4eiuNpv2a4RtKAsTXwtzpGLYO5cWYzVU9b06JEnH0F6vHoT7xMTJEykPM+bn
+ XlNQFmzKG34v9pvJwXcNhApTHEWEzlDrIcqoEFEJNLji91cOTcdsKVMHDEfU3sDE
+ TzUgamkMLB6D3vK6XBP8ESPNOAPsjADG6bYS38F6qnBF+nodjxXGXCPgdIM4sRt8
+ x5P0T5adXPTS2vlTyfKmab8urIVH569K04kb1hzgneJeL9SsI1YMGYTr7WIzCDNN
+ WlNf1UTAX3o8h3uE8iFb5w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796168229; x=
+ 1796254629; bh=lXXOarBVrpPbe/fO55Kbk9o2ulATJKJ7kYoSN5KqPyo=; b=Y
+ v1kq/7izp1ErVoShzIhfkbY+OeMVirlvqnoe0amPBul55Gjf4tG2YuVa9PMIxf2E
+ uSho8QazuKfaTuorHs59+SrjyWc4EgslZSN9w6S4Pyf5YTYrhbpGP7qEH3VJYMfB
+ nZ80L5RF5r+ipwVIAyp3pxQTRFIySxCcDzbcpN6LZ7icA/khedqCBfA7h38aNe+J
+ EPFPpFk81wcb1ZXQXdFN9pbxyqacxU8/DggVGiMy1PuoNOOIevshR1gpBkX8cXNP
+ egCi7w3cMMwtRvRRhz1oP6fUqYcEf4/BhG2TPkZnBMYfAdZtdvfgIb2uyQsGdC87
+ Knwc9mxX+AgNCLoOSxRHw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=fastmail.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796168229; d=fastmail.im;
+ mf=PGFsaWNlLmtlcm5lbEBmYXN0bWFpbC5pbT4=;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm3:rsa-sha256:XGGLa0A3b2huzoZqLpBmRtzK+P4kmAVbPpGHxydCU80yvVS
+ 7UcfS4ss8rpGUoc/jf9hp6FYAbAEMVt/xdNhSspneEHarxbk8kiutXrLFJTH4pDx
+ k2zTCPUhIS78UeKuW0sJQ+mX/92ErpSn/e7ub5w381CUOiwImce6uSf9YXA+zRNl
+ eWCCjDwWSKBRhhbeTXo3r8kq/bQdaE/mMInxoFBQPdjwORVldDa9nrObjf0iwBBL
+ eeX+1UjLO2bdCJWsJu5YHWXJjlNdCO3w9UMWg3qZzoFKWnsZkebEgstSdWYokaNV
+ pAdim7TeamzbElHtSVRCvDHHdqwMBMbOp8Jh/Ng==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=12;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1;
+ h=sha256:cDU1sbTOm08buOaaLwQc9yljf2HZpGi2bLbNtSpA6Wg=:FSVWtS3koQ92d8z+r9/SZZz5GgVwxDWbSzfV1v3ks3c=;
+X-ME-Sender: <xms:IFoPa3da6KLe-51Kpzi9yJ0cBJWozXV6PHA8cXqomJ8HA9oj7JSuxw>
+ <xme:IFoPa4BCeJH8hKJoNF8QTDz0NM-cqCMYg1V2QOxVDh8NVNxyadJAxLKIgJN6TCn6N
+ PAZu_l5P5JOvzj31E8Vi3R9-KG-UhOHxEL1hD7XYa52F6PFZltK92xZ>
+X-ME-Proxy-Cause: dmFkZTFdaShpPr0x9wCMnTmtHPdz4EVs9h7PXm4b1fjsaB9gxDkG1TGNYOgeqjXZYMnAgl
+ Sunw/P1924EEGZOKDZI5Pggk5pN26aSMCY1YqRPvOSXHExpwngb4frLp8OE3cgqI9yH1Lv
+ RAB3H7sr2XQoXVawaSQswfBZGz/7MRpVwgwOzCQYnXuRgX64UXVsFaciohvQ+30L07UzhL
+ FOLOch5V8eGTfjZYBxvQJKdAONQ3UHgPp/1npvO+iCtW4P2A/OJHUFLrTJDzgGsiS0OPJm
+ 2bAG+YaBza4+93BZs3HE1+vVlxlKqcbSPsdyQkZZpA46ZKSSXieRHT974U0qCNZfyHGlQJ
+ mOBIqzSxnh+YBmlpNKq1Ux1GfQIMAMGSucKNPxz7BZKahJTVZHdBfKleWK6XmMwdOrXbnb
+ 0+3/F9Edfuse0smF91KrXgrPpjAGdGxsaV2v1BBnMRuZP92kjUcizoVKuyblc1LhS5wUR4
+ dc1wIw4UvahMy7w3tNdvFjFeyQLq261yB6qCLMKroM89PnJBTZMn2/tiSHUWrxQadiKV7Q
+ YkBmixS1xjP+vAwWiff1yn7CoZcC2oAGnhOeBk9Cr/Qtc7yLtGcrjR8f6tCR4LLFU7AebA
+ 0DHaVhZP/LUPBb8lNEjqZLUU1eL+kZdLJKRcJfwxFcPq04Vr/irSwSkycoRg
+X-ME-Proxy: <xmx:IloPa2M6VGPKXQLfiFUKw-5nuDgnlWezJfpvwibvWewWUP-gPgiahQ>
+ <xmx:IloPa7dtAwpLMQeehzcQlQdqJBg04Wvad_foo0nFdqDznJh7Nrll-Q>
+ <xmx:IloPa7Qrpsdg0e-pN1LluMJgRBN0gcl4oD1zb8QTTXeULm487J-7IA>
+ <xmx:IloPa5efnrwaVLZRrjJfUjon7Z8WYAR7L0Tju3lcoqORQWiq4jg3Yg>
+ <xmx:JVoPa6e5bRVxbT56oMM7kBVdNeTdjAONnJwWXQbNIa2TTA9CDe5dw0-k>
+Feedback-ID: i559e4809:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+ id EE03C2F8005A; Tue,  1 Dec 2026 18:37:03 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160304epcas5p2520289c43ce1b624d18948f74f14a601
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160304epcas5p2520289c43ce1b624d18948f74f14a601
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
+Date: Wed, 02 Dec 2026 01:35:29 +0200
+From: "Alice Mikityanska" <alice.kernel@fastmail.im>
+To: "Lyude Paul" <lyude.paul@maintainer.cc>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: nouveau@lists.freedesktop.org, "Eugen Hristev" <ehristev@kernel.org>,
+ =?UTF-8?Q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>,
+ "Jakub Kicinski" <kuba@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
+ "Chuck Lever" <cel@kernel.org>, "Michael Grzeschik" <mgr@kernel.org>,
+ "Alexander Sverdlin" <alex@sverdlin.org>
+Message-Id: <c22e193e-6a93-4e17-a67d-c20c8ea2d5da@app.fastmail.com>
+In-Reply-To: <20261201215148.535215-2-lyude.paul@maintainer.cc>
+References: <20261201215148.535215-1-lyude.paul@maintainer.cc>
+ <20261201215148.535215-2-lyude.paul@maintainer.cc>
+Subject: Re: [PATCH 2/2] .mailmap: Add aliases for my many identities over the
+ ages
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,100 +119,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+On Tue, Dec 1, 2026, at 23:51, Lyude Paul wrote:
+> Somehow in over a decade of working on the kernel, I never noticed there
+> was such thing as a .mailmap file! Since this got pointed out to me after
+> updating my name in the MAINTAINERS file, let's update .mailmap with all of
+> the aliases/deadnames I've used over the ages.
+>
+> Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
+> ---
+>  .mailmap | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/.mailmap b/.mailmap
+> index 32fd712cc8997..8a100814f598f 100644
+> --- a/.mailmap
+> +++ b/.mailmap
+> @@ -591,6 +591,12 @@ Lucas De Marchi <demarchi@kernel.org> 
+> <lucas.demarchi@intel.com>
+>  Lukasz Luba <lukasz.luba@arm.com> <l.luba@partner.samsung.com>
+>  Luo Jie <jie.luo@oss.qualcomm.com> <luoj@codeaurora.org>
+>  Luo Jie <jie.luo@oss.qualcomm.com> <quic_luoj@quicinc.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> Lyude <cpaul@redhat.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> <lyude@redhat.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> Lyude <lyude@redhat.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> Lyude Paul <thatslyude@gmail.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul 
+> <cpaul@redhat.com>
+> +Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul 
+> <thatslyude@gmail.com>
 
--ENOTBLK tells the file system to retry the write as buffered I/O.
-A dma-buf iterator has no pages, so it can't, and the write would end
-as a zero-byte success.
+It's a useful feature indeed! I don't think you need to list all your
+old names here, though: it should work correctly if you just list the
+old emails. This way you'll also be able to drop duplicate emails, and
+it will be 3 lines.
 
-Return a real error instead. A busy folio becomes -EAGAIN.
-Other invalidation errors are returned as is.
--ENOTBLK from the file system's iomap_iter_next_fn callback becomes
--EOPNOTSUPP if nothing was transferred, while a partial transfer still
-returns its progress.
+P.S. That's some really cool domain name you got.
 
-Only files with a dma-buf I/O tag reach these branches.
-XFS and ext4 add the tag in the last two patches.
-
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
----
- Documentation/filesystems/iomap/operations.rst |  3 +++
- fs/iomap/direct-io.c                           | 16 ++++++++++++++--
- 2 files changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
-index a5784dee0850..1760021183e1 100644
---- a/Documentation/filesystems/iomap/operations.rst
-+++ b/Documentation/filesystems/iomap/operations.rst
-@@ -519,6 +519,9 @@ Return Values
-    cache before issuing the I/O to storage.
-    The ``begin`` or ``end`` functions may also return
-    this value.
-+   A dma-buf iterator cannot fall back to buffered I/O, so it gets
-+   ``-EAGAIN`` when the failure is retryable and ``-EOPNOTSUPP`` when no
-+   data could be transferred.
- 
-  * ``-EIOCBQUEUED``: The asynchronous direct I/O request has been
-    queued and will be completed separately.
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 1cd907204501..be7f3ef57d8a 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -718,7 +718,9 @@ static int iomap_dio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
-  * completing partial requests asynchronously.
-  *
-  * Returns -ENOTBLK In case of a page invalidation invalidation failure for
-- * writes.  The callers needs to fall back to buffered I/O in this case.
-+ * writes.  The callers needs to fall back to buffered I/O in this case.  A
-+ * dma-buf iterator cannot use that fallback, so it gets -EAGAIN when the
-+ * failure is retryable and -EOPNOTSUPP when nothing was transferred.
-  */
- struct iomap_dio *
- __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
-@@ -818,7 +820,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 		/*
- 		 * Try to invalidate cache pages for the range we are writing.
- 		 * If this invalidation fails, let the caller fall back to
--		 * buffered I/O.
-+		 * buffered I/O unless the iterator cannot be handled there.
- 		 */
- 		ret = kiocb_invalidate_pages(iocb, iomi.len);
- 		if (ret) {
-@@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 					 * the caller tries again.
- 					 */
- 					ret = -EAGAIN;
-+				} else if (iov_iter_is_dmabuf_map(iter)) {
-+					/*
-+					 * a busy folio is transient, let the
-+					 * caller retry the direct write
-+					 */
-+					if (ret == -EBUSY)
-+						ret = -EAGAIN;
- 				} else {
- 					/* fall back to buffered write */
- 					ret = -ENOTBLK;
-@@ -879,6 +888,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	if (ret == -ENOTBLK) {
- 		wait_for_completion = true;
- 		ret = 0;
-+		/* a partial transfer is still reported as a short I/O */
-+		if (!dio->size && iov_iter_is_dmabuf_map(iter))
-+			ret = -EOPNOTSUPP;
- 	}
- 	if (ret < 0)
- 		iomap_dio_set_error(dio, ret);
--- 
-2.47.3
-
+>  Maciej W. Rozycki <macro@mips.com> <macro@imgtec.com>
+>  Maciej W. Rozycki <macro@orcam.me.uk> <macro@linux-mips.org>
+>  Maharaja Kennadyrajan <quic_mkenna@quicinc.com> <mkenna@codeaurora.org>
+> -- 
+> 2.56.1
