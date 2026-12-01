@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BAB606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCD606A32C
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=coQAqSXe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H8RVhOWv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B662E10FA63;
-	Tue,  1 Dec 2026 15:59:32 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 242FB10E9C7;
- Tue,  1 Dec 2026 15:59:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C000410FA5A;
+	Tue,  1 Dec 2026 15:59:52 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EB58D10FA5A;
+ Tue,  1 Dec 2026 15:59:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140766; x=1827676766;
+ t=1796140785; x=1827676785;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=DlwQ7s96WKtX1sWjFCeBm7NTSdXsqAV8mE5kZSrC9+E=;
- b=coQAqSXe8vVjXIJMSMavtEhrhzqCABNW0LcVpIXHfpbGunrQ3e7fbW3V
- J9LKbHJTMIqeL3exz27ZiwcY4HillsWar/0lAbqF445Ia/U+i54fZq3/A
- afI3o4H0Kzouq7kSIouBK3fZsQhelaSiF+JfNCeZN9iUpl3QPemLD7AkA
- zofXwK1ocfICBn+VTjAKbsiaN2flfGW1SiFCZMakwhKx9kPVrPO0+pScj
- O4ffPqpQS/2+kabMjYza2U0zRaVCDXTt846jvmh4cKUGUp0rzWyF5GOLc
- /uZHmcJFHk4DDPfm7z0h8nyTpk7ItY1O1nGa1Y8D4YS3Q2OIpzsBfIC7A Q==;
-X-CSE-ConnectionGUID: Iy5LsunZSZGPBUF7AdxAag==
-X-CSE-MsgGUID: SFdgUWgJSTCa+9b3g9b51Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028062"
+ bh=laMkgkaD5ccHfqqHsbZVa1yx6zJjVDMUSW9uJbHO1hQ=;
+ b=H8RVhOWvRDq7KPEllIKXCj60x0nX1Ri6PAgApHZMVJDmrdFLr4eVOq5j
+ VIp0h8b4LsxIJvKPpttu1BTIYLW/9vPWN0PAFkyI2+CQPjAEapP71dK/7
+ lckpaemYBYhkbeWcRvZ0PHu7oYTGMeoVIqPpyg21k0n0kcp6ufybfP44Q
+ neKCsmrCf7c4JVLmU5FwUDmWqgOHLM1A9yqX1TrZ1Qv+8LzflcCggCLe9
+ v52x2tIMtE4UFrsVGs2WNcp4qS7QAiXxOcfzeLPxg3ndNKJMAi4gRnt9z
+ L2uICICyTGAfssRD4uFxRRQhHvGwQZL9CoQNh/WSZt+JzwQgfD2G8LTOd w==;
+X-CSE-ConnectionGUID: uTwW0wgdQFqzR+Q2bu+0Ew==
+X-CSE-MsgGUID: qR5Ac6vdQd2TQ4KgtoBFOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5031498"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5028062"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:26 -0800
-X-CSE-ConnectionGUID: FiQnjoKjTzOb9SAW51eDlw==
-X-CSE-MsgGUID: Axm5uAD8QNGIDmnQtKSM9g==
+   d="scan'208";a="5031498"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:38 -0800
+X-CSE-ConnectionGUID: 12uo3kl4SZyfyoUvJBSZwQ==
+X-CSE-MsgGUID: paQOD3tlT3KF7PS29gWUAg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13250986"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13506713"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:18 -0800
+ 01 Dec 2026 07:59:31 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -58,13 +58,12 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 02/15] PCI: Set new BAR Size only after releasing the BARs for
- BAR resize
-Date: Tue,  1 Dec 2026 17:58:26 +0200
-Message-ID: <20261201155844.2278-3-ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 03/15] PCI: Abort BAR resize only if saving the resized BAR
+ fails
+Date: Tue,  1 Dec 2026 17:58:27 +0200
+Message-ID: <20261201155844.2278-4-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
@@ -91,54 +90,39 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_do_resource_release_and_resize() sets the new BAR Size before it
-saves and releases the BARs that share the bridge window with the BAR
-being resized. The BAR Size decides which bits of the Base Address
-Register are read-only, so the address in the resized BAR may lose its
-low bits right away.
+pci_do_resource_release_and_resize() saves and releases the BARs of the
+device that share the bridge window with the BAR being resized, and
+rolls back if saving any of them fails. Only the resized BAR has to be
+saved and released for the resize to be possible. Another BAR that
+cannot be saved remains assigned, which may prevent the bridge window
+from being adjusted, but resize may succeed in some cases despite it.
 
-Saving the BARs needs memory allocations, which can fail. If that
-happens before the resized BAR has been saved, the BAR resize rollback
-restores the old BAR Size but cannot restore the address of the resized
-BAR, which leaves the BAR and its resource out of sync.
+Roll back only if saving the resized BAR fails. Leave the other BARs
+that cannot be saved in place and continue.
 
-Nothing requires setting the new BAR Size that early. Set it only after
-all the BARs have been saved and released, right before the resource is
-resized.
-
-Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
 ---
- drivers/pci/setup-bus.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/pci/setup-bus.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index b69041fbbd39..608ca7afbfb8 100644
+index 608ca7afbfb8..ea0039fb6ad0 100644
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -2394,10 +2394,6 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 	if (old < 0)
- 		return old;
+@@ -2407,8 +2407,11 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 			continue;
  
--	ret = pci_rebar_set_size(pdev, resno, size);
--	if (ret)
--		return ret;
--
- 	down_read(&pci_bus_sem);
- 
- 	pci_dev_for_each_resource(pdev, r, i) {
-@@ -2416,6 +2412,10 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 		ret = pci_dev_res_add_to_list(&saved, pdev, r, 0, 0);
+-		if (ret)
+-			goto restore;
++		if (ret) {
++			if (i == resno)
++				goto restore;
++			continue;
++		}
  		pci_release_resource(pdev, i);
  	}
  
-+	ret = pci_rebar_set_size(pdev, resno, size);
-+	if (ret)
-+		goto restore;
-+
- 	pci_resize_resource_set_size(pdev, resno, size);
- 
- 	if (bridge) {
 -- 
 2.47.3
 
