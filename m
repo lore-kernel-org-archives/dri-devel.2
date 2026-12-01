@@ -2,54 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48083606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C54606A692
 	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 23:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UWEKaWgy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dti6p6KG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4237D10FDFF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E0E2010FDF4;
 	Tue,  1 Dec 2026 23:49:51 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB4FC10FE03;
- Tue,  1 Dec 2026 23:49:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 847AE10EB26;
+ Tue,  1 Dec 2026 23:49:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796168979; x=1827704979;
+ t=1796168983; x=1827704983;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=tasTTJhuqdys+EyDwXorFFmAgKj4P5ivWJhjRo+BiZo=;
- b=UWEKaWgyYgagZQsdKtAlVbjK8zaUNMWMu1rioCvwiOMBHPrgiASrK3+9
- oa19G3E35ImQKVfp9qpMXIu64Mkr6DHkxaA9trMjJ6ARZ20C3nKSOsJkH
- 8hQWI7YXvhT9QK2e7tS+Ij43c/45blqvfsnESP7gSReQei1W4Kg2CGxYr
- 7NG7uNzUQ10H+vlXFJntz7Ya+tNwlsOyGXSUwwOZDA6rErRHPTOlvEZ4r
- rEv3ibNIsT3s7EZPM86iyi725cjKyVOm78HQior2ZfrFmLWaGJNNYGMhL
- FoHDAendDRLQeJKwVkAIDt9azowire/7/i7ttbhjQh1hdjzigEKDCpTTL w==;
-X-CSE-ConnectionGUID: 9fm1yfudS3mXWk3EO4YTFg==
-X-CSE-MsgGUID: C03XM3YpRIyw2WgSjh1H6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977434"
+ bh=np4BrbjaLtzUtHkkFYxysybeAKTQjnp64X28mkjw/R8=;
+ b=Dti6p6KGzzA4W5rzuxAEky+bZ7bfz7/XUyY/wb9rjukXhB10vN4yS4e5
+ ywv6dxk4YoU2cL5kaljMZuq4pIKUgz+rlJFGsV1GyaCQDoSzRssILGX7S
+ VKSfwADAnj0iFZZq1dRLSQX/lK54Jh6GSKs2MPER1RAOeib2OYkZAbtue
+ BKm/K6GhI0AnEvz/cA4TLqHKLWgtjGWYYTdoj5HYgdKB0nM/jQRtEMUyt
+ gssm8CdaJTYYb1OgSo4FPblIpSvUD3I/SG3ENsNWKvx/CnBiPd20xVf8+
+ eQRUSikqMLClI0+7BpfQjudLZAmYB6MoSOf3fbX5MVL3iHl50aLtOx8pf w==;
+X-CSE-ConnectionGUID: snnz1kYVRuCTaZS7O0N2nA==
+X-CSE-MsgGUID: qm9rwjBsTbuWbNuwtXr2OA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977449"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4977434"
+   d="scan'208";a="4977449"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 15:49:25 -0800
-X-CSE-ConnectionGUID: W6inm2z+R2WB2omSav8zPQ==
-X-CSE-MsgGUID: Rvos8zyuTduW0oIUg/AiGw==
+ 01 Dec 2026 15:49:26 -0800
+X-CSE-ConnectionGUID: pyTMWkCDTtiekHZGFTnT6A==
+X-CSE-MsgGUID: p+Itv+SWTxmGa0A2vEKLOw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919939"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919945"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  01 Dec 2026 15:49:25 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Tejas Upadhyay <tejas.upadhyay@intel.com>,
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>
-Subject: [PATCH v4 13/33] drm/xe: Flush L2 asynchronously in
- xe_bo_trigger_rebind()
-Date: Tue,  1 Dec 2026 15:48:55 -0800
-Message-Id: <20261201234915.3305331-14-matthew.brost@intel.com>
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v4 15/33] drm/xe: Add xe_migrate_copy_defrag() for on-GPU
+ defrag copies
+Date: Tue,  1 Dec 2026 15:48:57 -0800
+Message-Id: <20261201234915.3305331-16-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201234915.3305331-1-matthew.brost@intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
@@ -76,233 +81,312 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On L2-flush-optimized HW with a dma-resv (non-fault) VM, evicting a BO
-only needs to flush the L2 cache before the migration copy runs; the
-mappings themselves are torn down and rebuilt lazily via
-drm_gpuvm_bo_evict() and a subsequent rebind. Today this flush is done
-by waiting for the BO to go idle and then issuing a synchronous TLB
-invalidation per mapping VMA from inside xe_bo_trigger_rebind(). Both
-the idle wait and the synchronous invalidation stall the calling thread
-while holding the BO dma-resv lock, serializing the move behind all
-in-flight GPU work on the BO.
+Add xe_migrate_copy_defrag(), a copy helper for the upcoming page
+defragmentation path where a single BO has its backing reallocated at a
+more beneficial page order and its contents must be relocated from the
+old pages to the new ones entirely on the GPU.
 
-Replace this with an asynchronous flush. Add xe_vm_flush_vm_bo_tlb_async()
-which, for each VMA mapping the BO on each present tile, queues a TLB
-invalidation job on the tile migrate (kernel) exec queue. The jobs depend
-on the BO's in-flight GPU work, captured once as a singleton over
-DMA_RESV_USAGE_BOOKKEEP, so the flush only fires once the GPU is done with
-the current mapping. Each job's completion fence is installed into the
-BO's dma-resv as a DMA_RESV_USAGE_KERNEL fence, so the migration copy -
-which waits on the resv - waits on the flush without stalling this thread.
+The contents are relocated in up to two passes:
 
-No PTEs are zapped and vma->tile_invalidated is left untouched: the
-mapping stays valid until the lazy rebind, and the only work performed
-here is the L2 flush. On any failure the caller falls back to the
-existing blocking wait-idle plus xe_vm_invalidate_vma() path.
+ - Data pass (always): copy the data pages verbatim. The pages are
+   mapped without the compression PAT, so the (possibly compressed)
+   bytes are copied as-is rather than being decompressed and
+   recompressed, and no CCS aux copy is appended.
 
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
+ - CCS pass (need_ccs): copy the CCS aux (compression) state. Both the
+   old and new data pages are mapped with the compression PAT so the
+   copy engine accesses the aux state indirectly, issuing one
+   indirect -> indirect XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
+
+The two passes are issued separately because they require opposite
+compression PAT settings on the data page mappings (cleared for the
+verbatim data copy, set for the indirect CCS access), which a single
+mapping cannot satisfy. Both passes run in order on the same migrate
+queue and are captured by the returned fence.
+
+The source pages are passed explicitly via an sg_table argument (the
+old, still populated backing) since they no longer match the BO's
+current backing. The boolean arguments to __xe_migrate_copy() are replaced
+by a single enum xe_migrate_copy_mode, since the copy variants are
+mutually exclusive.
+
+v4:
+ - s/struct xe_migrate_copy_flags/enum xe_migrate_copy_mode (Niranjana)
+
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Assisted-by: GitHub_Copilot:claude-opus-4.8
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Assisted-by: LLM
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c |  13 ++++
- drivers/gpu/drm/xe/xe_vm.c | 125 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_vm.h |   5 ++
- 3 files changed, 143 insertions(+)
+ drivers/gpu/drm/xe/xe_migrate.c | 133 ++++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_migrate.h |   8 ++
+ 2 files changed, 127 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index ff5610ba4b74..920b7b609458 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -857,6 +857,19 @@ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
- 			 */
- 			if (!xe_device_is_l2_flush_optimized(xe))
- 				continue;
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index 23575f9dc651..0f469942ae6e 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -1292,16 +1292,50 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
+ 
+ 	return true;
+ }
++/**
++ * enum xe_migrate_copy_mode - Mode for __xe_migrate_copy()
++ * @XE_MIGRATE_COPY_NORMAL: Regular copy of data (and CCS aux state if needed).
++ * @XE_MIGRATE_COPY_CCS_ONLY: Only copy the CCS aux state, aliasing the
++ * destination data mapping to the source (used when the data pages are shared
++ * between src/dst).
++ * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
++ * always uses the compression PAT index for the data copy.
++ * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
++ * between two distinct page sets (old @src_sg pages -> new pages) without
++ * touching the CCS aux state. The data pages are mapped without the
++ * compression PAT so the (possibly compressed) bytes are copied verbatim
++ * rather than being decompressed and recompressed, and no CCS aux copy is
++ * appended; the aux state is migrated separately by the
++ * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
++ * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
++ * state between two distinct page sets (old @src_sg pages -> new pages). The
++ * data blit is skipped (the data was copied by the
++ * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
++ * pages are mapped with the compression PAT so the aux state is copied
++ * indirect -> indirect. The two defrag passes need opposite compression PAT
++ * settings, which is why they cannot be combined.
++ */
++enum xe_migrate_copy_mode {
++	XE_MIGRATE_COPY_NORMAL,
++	XE_MIGRATE_COPY_CCS_ONLY,
++	XE_MIGRATE_COPY_VRAM_RESOLVE,
++	XE_MIGRATE_COPY_DEFRAG_DATA,
++	XE_MIGRATE_COPY_DEFRAG_CCS,
++};
+ 
+ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 					   struct xe_bo *src_bo,
+ 					   struct xe_bo *dst_bo,
+ 					   struct ttm_resource *src,
+ 					   struct ttm_resource *dst,
+-					   bool copy_only_ccs,
+-					   bool is_vram_resolve,
++					   struct sg_table *src_sg,
++					   enum xe_migrate_copy_mode mode,
+ 					   bool intr)
+ {
++	bool copy_only_ccs = mode == XE_MIGRATE_COPY_CCS_ONLY;
++	bool is_vram_resolve = mode == XE_MIGRATE_COPY_VRAM_RESOLVE;
++	bool defrag_copy = mode == XE_MIGRATE_COPY_DEFRAG_DATA;
++	bool defrag_ccs = mode == XE_MIGRATE_COPY_DEFRAG_CCS;
+ 	struct xe_gt *gt = m->tile->primary_gt;
+ 	struct xe_device *xe = gt_to_xe(gt);
+ 	struct dma_fence *fence = NULL;
+@@ -1317,10 +1351,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 	bool src_is_vram = is_devmem(src_bo, src);
+ 	bool dst_is_vram = is_devmem(dst_bo, dst);
+ 	bool type_device = src_bo->ttm.type == ttm_bo_type_device;
+-	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe);
++	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe) &&
++		!defrag_copy;
+ 	bool copy_ccs = xe_device_has_flat_ccs(xe) &&
+-		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo);
+-	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram);
++		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo) &&
++		!defrag_copy;
++	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
++		!defrag_ccs && !defrag_copy;
+ 
+ 	/*
+ 	 * For decompression operation, always use the compression PAT index.
+@@ -1331,6 +1368,12 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 			    xe_device_has_flat_ccs(xe) &&
+ 			    GRAPHICS_VER(xe) >= 20 && src_is_vram && !dst_is_vram);
+ 
++	/*
++	 * The defrag CCS pass migrates the aux state from the old pages
++	 * (@src_sg) to the new pages with both sides accessed indirectly, so
++	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
++	 */
 +
-+			/*
-+			 * Attempt to flush L2 async, fallback to sync flush on
-+			 * failure. Skip the async attempt under no_wait_gpu
-+			 * (e.g. the shrinker's reclaim pass): job creation
-+			 * allocates with GFP_KERNEL, which must not run while
-+			 * holding the dma-resv lock under fs_reclaim. The sync
-+			 * fallback below honors no_wait_gpu (returns -EBUSY if
-+			 * the BO is not idle).
-+			 */
-+			if (!ctx->no_wait_gpu &&
-+			    !xe_vm_flush_vm_bo_tlb_async(vm, bo, vm_bo))
-+				continue;
+ 	/* Copying CCS between two different BOs is not supported yet. */
+ 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
+ 		return ERR_PTR(-EINVAL);
+@@ -1339,7 +1382,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
+-		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
+ 	else
+ 		xe_res_first(src, 0, size, &src_it);
+ 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
+@@ -1348,7 +1391,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		xe_res_first(dst, 0, size, &dst_it);
+ 
+ 	if (copy_system_ccs)
+-		xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
++				xe_bo_ccs_pages_start(src_bo),
+ 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
+ 				&ccs_it);
+ 
+@@ -1399,7 +1443,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
  		}
  
- 		if (!idle) {
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c774804ca556..842d99a6ae1a 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -44,6 +44,7 @@
- #include "xe_sync.h"
- #include "xe_tile.h"
- #include "xe_tlb_inval.h"
-+#include "xe_tlb_inval_job.h"
- #include "xe_trace_bo.h"
- #include "xe_userptr.h"
- #include "xe_vm_madvise.h"
-@@ -4668,6 +4669,130 @@ int xe_vm_invalidate_vma(struct xe_vma *vma)
- 	return ret;
- }
+ 		/* Add copy commands size here */
+-		batch_size += ((copy_only_ccs) ? 0 : emit_copy_cmd_len(xe)) +
++		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
++			       emit_copy_cmd_len(xe)) +
+ 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
  
-+/*
-+ * xe_vma_tlb_flush_client - Queue an async TLB flush for one VMA on one client
-+ *
-+ * Create and push a TLB invalidation job on the tile migrate (kernel) exec
-+ * queue covering @vma's range, depending on @dep (the BO's in-flight GPU work)
-+ * so the flush only fires once the GPU is done with the current mapping. The
-+ * job's completion fence is installed into @resv as a KERNEL fence so the
-+ * subsequent migration waits on the flush. No PTEs are zapped; this only
-+ * flushes L2 via the TLB invalidation.
-+ */
-+static int xe_vma_tlb_flush_client(struct xe_vm *vm, struct xe_vma *vma,
-+				   struct xe_tile *tile, struct xe_gt *gt,
-+				   struct dma_resv *resv, struct dma_fence *dep,
-+				   int type)
-+{
-+	struct xe_exec_queue *q = xe_migrate_exec_queue(tile->migrate);
-+	struct xe_tlb_inval_job *job;
-+	struct dma_fence *fence;
-+	int err;
-+
-+	job = xe_tlb_inval_job_create(q, &gt->tlb_inval,
-+				      q->tlb_inval[type].dep_scheduler, vm,
-+				      xe_vma_start(vma), xe_vma_end(vma), type);
-+	if (IS_ERR(job))
-+		return PTR_ERR(job);
-+
-+	err = xe_tlb_inval_job_alloc_dep(job);
-+	if (err)
-+		goto out_put;
-+
-+	err = dma_resv_reserve_fences(resv, 1);
-+	if (err)
-+		goto out_put;
-+
-+	/* Cannot fail; takes its own ref on @dep and returns a referenced fence. */
-+	fence = xe_tlb_inval_job_push(job, dep);
-+	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
-+	dma_fence_put(fence);
-+
-+out_put:
-+	/* Drop the creation reference (destroys the job if it was not pushed). */
-+	xe_tlb_inval_job_put(job);
-+	return err;
+ 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
+@@ -1411,13 +1456,15 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		if (src_is_vram && xe_migrate_allow_identity(src_L0, &src_it))
+ 			xe_res_next(&src_it, src_L0);
+ 		else
+-			emit_pte(m, bb, src_L0_pt, src_is_vram, copy_system_ccs || use_comp_pat,
++			emit_pte(m, bb, src_L0_pt, src_is_vram,
++				 copy_system_ccs || use_comp_pat || defrag_ccs,
+ 				 &src_it, src_L0, src);
+ 
+ 		if (dst_is_vram && xe_migrate_allow_identity(src_L0, &dst_it))
+ 			xe_res_next(&dst_it, src_L0);
+ 		else if (!copy_only_ccs)
+-			emit_pte(m, bb, dst_L0_pt, dst_is_vram, copy_system_ccs,
++			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
++				 copy_system_ccs || defrag_ccs,
+ 				 &dst_it, src_L0, dst);
+ 
+ 		if (copy_system_ccs)
+@@ -1426,7 +1473,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
+ 		update_idx = bb->len;
+ 
+-		if (!copy_only_ccs)
++		if (!copy_only_ccs && !defrag_ccs)
+ 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
+ 
+ 		if (needs_ccs_emit)
+@@ -1513,7 +1560,64 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr)
+ {
+-	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, copy_only_ccs, false, intr);
++	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
++				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
++				 XE_MIGRATE_COPY_NORMAL, intr);
 +}
 +
 +/**
-+ * xe_vm_flush_vm_bo_tlb_async - Asynchronously flush TLBs for a vm_bo's mappings
-+ * @vm: The VM @vm_bo belongs to
-+ * @bo: The buffer object being moved
-+ * @vm_bo: The gpuvm_bo linking @bo into @vm
++ * xe_migrate_copy_defrag() - Migrate a BO's backing to a reallocated page set.
++ * @m: The migration context.
++ * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
++ * @src: The source TTM resource (the old backing).
++ * @dst: The dst TTM resource (the freshly reallocated backing).
++ * @src_sg: Scatter-gather table of the source (old) backing pages.
++ * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
 + *
-+ * On L2-flush-optimized HW a BO move only needs to flush L2 (via a TLB
-+ * invalidation) for the BO's live mappings; the mappings themselves are torn
-+ * down and rebuilt lazily via the eviction/rebind path, so no PTEs need to be
-+ * zapped here. Rather than blocking the caller on a synchronous invalidation,
-+ * issue a TLB invalidation job per VMA per TLB-invalidation client (per present
-+ * tile, primary and media GT). Each job waits on the BO's in-flight GPU work
-+ * (all dma-resv usages) and its completion fence is installed into the BO's
-+ * dma-resv KERNEL slots, so the following migration waits on the flush without
-+ * stalling this thread.
++ * Used by the defrag path where a single BO has its backing reallocated at a
++ * more beneficial page order. The contents are relocated from the old pages
++ * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
++ * in up to two passes:
 + *
-+ * The caller must hold the BO's dma-resv lock and @vm must not be in fault
-+ * mode.
++ *  - Data pass (always): copy the data pages verbatim. The pages are mapped
++ *    without the compression PAT, so the (possibly compressed) bytes are copied
++ *    as-is rather than being decompressed and recompressed, and no CCS aux copy
++ *    is appended.
 + *
-+ * Return: 0 on success, negative error code on failure. On failure the caller
-+ * should fall back to the blocking xe_vm_invalidate_vma() path; any jobs
-+ * already queued install harmless extra flush fences.
++ *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
++ *    and new data pages are mapped with the compression PAT so the copy engine
++ *    accesses the aux state indirectly, issuing one indirect -> indirect
++ *    XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
++ *
++ * The two passes are issued separately because they require opposite
++ * compression PAT settings on the data page mappings (cleared for the verbatim
++ * data copy, set for the indirect CCS access), which a single mapping cannot
++ * satisfy. Both passes run in order on the same migrate queue.
++ *
++ * Return: Pointer to a dma_fence representing the last copy batch, or an error
++ * pointer on failure.
 + */
-+int xe_vm_flush_vm_bo_tlb_async(struct xe_vm *vm, struct xe_bo *bo,
-+				struct drm_gpuvm_bo *vm_bo)
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs)
 +{
-+	struct xe_device *xe = vm->xe;
-+	struct dma_resv *resv = bo->ttm.base.resv;
-+	struct dma_fence *dep = NULL;
-+	struct drm_gpuva *gpuva;
-+	int err;
++	struct dma_fence *fence2, *fence =
++		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
 +
-+	dma_resv_assert_held(resv);
-+	xe_assert(xe, !xe_vm_in_fault_mode(vm));
++	if (IS_ERR(fence) || !need_ccs)
++		return fence;
 +
-+	/*
-+	 * Single fence capturing all in-flight GPU work on the BO; the TLB
-+	 * invalidation jobs depend on it so the flush fires only once the GPU
-+	 * is done with the current mapping.
-+	 */
-+	err = dma_resv_get_singleton(resv, DMA_RESV_USAGE_BOOKKEEP, &dep);
-+	if (err)
-+		return err;
-+	if (!dep)
-+		dep = dma_fence_get_stub();
++	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
++	if (IS_ERR(fence2))
++		dma_fence_wait(fence, false);
++	dma_fence_put(fence);
 +
-+	drm_gpuvm_bo_for_each_va(gpuva, vm_bo) {
-+		struct xe_vma *vma = gpuva_to_vma(gpuva);
-+		struct xe_tile *tile;
-+		u8 id;
-+
-+		if (xe_vma_is_null(vma) || xe_vma_is_cpu_addr_mirror(vma))
-+			continue;
-+
-+		for_each_tile(tile, xe, id) {
-+			if (!(vma->tile_present & BIT(id)))
-+				continue;
-+
-+			err = xe_vma_tlb_flush_client(vm, vma, tile,
-+						      tile->primary_gt, resv, dep,
-+						      XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT);
-+			if (err)
-+				goto out;
-+
-+			if (tile->media_gt) {
-+				err = xe_vma_tlb_flush_client(vm, vma, tile,
-+							      tile->media_gt, resv, dep,
-+							      XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT);
-+				if (err)
-+					goto out;
-+			}
-+		}
-+	}
-+
-+out:
-+	dma_fence_put(dep);
-+	return err;
-+}
-+
- int xe_vm_validate_protected(struct xe_vm *vm)
++	return fence2;
+ }
+ 
+ /**
+@@ -1522,7 +1626,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+  * @bo: The buffer object to resolve
+  * @res: The reservation object
+  *
+- * Wrapper around __xe_migrate_copy() with is_vram_resolve set to true
++ * Wrapper around __xe_migrate_copy() with XE_MIGRATE_COPY_VRAM_RESOLVE
+  * to trigger decompression if needed.
+  *
+  * Return: A dma_fence that signals on completion, or an ERR_PTR on failure.
+@@ -1531,7 +1635,8 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res)
  {
- 	struct drm_gpuva *gpuva;
-diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
-index ed590bad892c..5adf1d884bb0 100644
---- a/drivers/gpu/drm/xe/xe_vm.h
-+++ b/drivers/gpu/drm/xe/xe_vm.h
-@@ -29,6 +29,8 @@ struct ttm_buffer_object;
+-	return __xe_migrate_copy(m, bo, bo, res, res, false, true, true);
++	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
++				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
+ }
  
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
+index 0bf94f5b388d..70451392e0a7 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.h
++++ b/drivers/gpu/drm/xe/xe_migrate.h
+@@ -11,6 +11,7 @@
  struct dma_fence;
+ struct drm_pagemap_addr;
+ struct iosys_map;
++struct sg_table;
+ struct ttm_resource;
  
-+struct xe_bo;
-+struct drm_gpuvm_bo;
- struct xe_exec_queue;
- struct xe_file;
- struct xe_pagefault;
-@@ -257,6 +259,9 @@ int xe_vm_invalidate_vma(struct xe_vma *vma);
+ struct xe_bo;
+@@ -59,6 +60,13 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr);
  
- int xe_vm_invalidate_vma_submit(struct xe_vma *vma, struct xe_tlb_inval_batch *batch);
- 
-+int xe_vm_flush_vm_bo_tlb_async(struct xe_vm *vm, struct xe_bo *bo,
-+				struct drm_gpuvm_bo *vm_bo);
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs);
 +
- int xe_vm_validate_protected(struct xe_vm *vm);
- 
- static inline void xe_vm_queue_rebind_worker(struct xe_vm *vm)
+ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res);
 -- 
 2.34.1
 
