@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCD606A32C
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2BF606A322
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H8RVhOWv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ARdGILC9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C000410FA5A;
-	Tue,  1 Dec 2026 15:59:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB58D10FA5A;
- Tue,  1 Dec 2026 15:59:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 934AF10FA67;
+	Tue,  1 Dec 2026 15:59:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 45A1110FA60;
+ Tue,  1 Dec 2026 15:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140785; x=1827676785;
+ t=1796140793; x=1827676793;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=laMkgkaD5ccHfqqHsbZVa1yx6zJjVDMUSW9uJbHO1hQ=;
- b=H8RVhOWvRDq7KPEllIKXCj60x0nX1Ri6PAgApHZMVJDmrdFLr4eVOq5j
- VIp0h8b4LsxIJvKPpttu1BTIYLW/9vPWN0PAFkyI2+CQPjAEapP71dK/7
- lckpaemYBYhkbeWcRvZ0PHu7oYTGMeoVIqPpyg21k0n0kcp6ufybfP44Q
- neKCsmrCf7c4JVLmU5FwUDmWqgOHLM1A9yqX1TrZ1Qv+8LzflcCggCLe9
- v52x2tIMtE4UFrsVGs2WNcp4qS7QAiXxOcfzeLPxg3ndNKJMAi4gRnt9z
- L2uICICyTGAfssRD4uFxRRQhHvGwQZL9CoQNh/WSZt+JzwQgfD2G8LTOd w==;
-X-CSE-ConnectionGUID: uTwW0wgdQFqzR+Q2bu+0Ew==
-X-CSE-MsgGUID: qR5Ac6vdQd2TQ4KgtoBFOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5031498"
+ bh=ZK9XXKm2jWtwsqeykVhXWNV60Q9nXxPqD5QOAthiPug=;
+ b=ARdGILC9G9OoFEZSYsFYAZHF53LfTBXnyw3HYGy42BD23+2GKoPuANgr
+ wE+R0auRdYEraXBnbfv0x6VJ50qpugfhQiOg5GOlM7LL2dfBSNhk5cswN
+ 5hVS8n9kF11igGC8kPnv4dkKLYPR8b88Zh39IQyF6B/SQrLaBCtuF4d5r
+ g81fMz6sCFlo4xZW1Ki984+cxYT/yAJhiJW2geK/pB0oIctpxOi4q+g7A
+ CXsWcgb8zFfuNAkxZQLlkLg7HMGav9XA1sjvM+mwFQLKrm0U6QVfhIi1T
+ daZhduuzZuJY/LaZdRa+MSL7cpqPk/zIdZWncBlQKp9gQuMehiTYXl4F2 w==;
+X-CSE-ConnectionGUID: gvGevefUSG2BGLRYdwz+TQ==
+X-CSE-MsgGUID: f2zns9kVQBSeIemOx+epDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028135"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5031498"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:38 -0800
-X-CSE-ConnectionGUID: 12uo3kl4SZyfyoUvJBSZwQ==
-X-CSE-MsgGUID: paQOD3tlT3KF7PS29gWUAg==
+   d="scan'208";a="5028135"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:53 -0800
+X-CSE-ConnectionGUID: WeT5fJYqT1y+aghjnXMnWQ==
+X-CSE-MsgGUID: JNFMl/zpSwSow8z1F7QJ1w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13506713"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13251036"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:31 -0800
+ 01 Dec 2026 07:59:44 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -58,12 +58,14 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 03/15] PCI: Abort BAR resize only if saving the resized BAR
- fails
-Date: Tue,  1 Dec 2026 17:58:27 +0200
-Message-ID: <20261201155844.2278-4-ilpo.jarvinen@linux.intel.com>
+ Honghui Zhang <honghui.zhang@mediatek.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ stable@vger.kernel.org
+Subject: [PATCH 04/15] PCI: Consistently use Header Type to detect bridge
+ headers
+Date: Tue,  1 Dec 2026 17:58:28 +0200
+Message-ID: <20261201155844.2278-5-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
@@ -90,39 +92,83 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_do_resource_release_and_resize() saves and releases the BARs of the
-device that share the bridge window with the BAR being resized, and
-rolls back if saving any of them fails. Only the resized BAR has to be
-saved and released for the resize to be possible. Another BAR that
-cannot be saved remains assigned, which may prevent the bridge window
-from being adjusted, but resize may succeed in some cases despite it.
+The Header Type decides the layout of the config space. A Type 0 header
+is used by endpoints and a Type 1 header by bridges, which have the
+bridge window registers. Earlier, Type 2 was also used for CardBus
+bridges. The Class Code only describes the function of the device.
 
-Roll back only if saving the resized BAR fails. Leave the other BARs
-that cannot be saved in place and continue.
+Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
+code") converted bridge window sizing and assignment to use the Header
+Type, but __pci_bridge_assign_resources(), pci_claim_bridge_resource()
+and pci_bus_release_bridge_resources() still use the Class Code to
+detect bridges. Using an inconsistent classifier creates corner cases
+in programming, claiming, and releasing the bridge windows of Type 1
+bridges whose Class Code is not PCI_CLASS_BRIDGE_PCI.
 
+Consistently use the Header Type to detect bridges also in those
+functions. If filtering out Type 1 devices with an unexpected Class Code
+is desirable, it should be done in pci_setup_device() which already
+does similar filtering for the other Header Types.
+
+Fixes: b2fb5cc57469 ("PCI: Rely on config space header type, not class code")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
 ---
- drivers/pci/setup-bus.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+
+This patch supercedes the change in the cardbus series:
+
+  https://lore.kernel.org/linux-pci/20261109210714.3862-3-ilpo.jarvinen@linux.intel.com/
+
+ drivers/pci/setup-bus.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 608ca7afbfb8..ea0039fb6ad0 100644
+index ea0039fb6ad0..c1033191571c 100644
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -2407,8 +2407,11 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+@@ -948,7 +948,7 @@ int pci_claim_bridge_resource(struct pci_dev *bridge, int i)
+ 	if (pci_claim_resource(bridge, i) == 0)
+ 		return 0;	/* Claimed the window */
+ 
+-	if ((bridge->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bridge->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return 0;
+ 
+ 	if (i > PCI_BRIDGE_PREF_MEM_WINDOW)
+@@ -1636,12 +1636,12 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
+ 
+ 	__pci_bus_assign_resources(b, add_list, fail_head);
+ 
+-	switch (bridge->class >> 8) {
+-	case PCI_CLASS_BRIDGE_PCI:
++	switch (bridge->hdr_type) {
++	case PCI_HEADER_TYPE_BRIDGE:
+ 		pci_setup_bridge(b);
+ 		break;
+ 
+-	case PCI_CLASS_BRIDGE_CARDBUS:
++	case PCI_HEADER_TYPE_CARDBUS:
+ 		pci_setup_cardbus_bridge(b);
+ 		break;
+ 
+@@ -1701,7 +1701,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 
+ 		is_leaf_bridge = false;
+ 
+-		if ((dev->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE)
  			continue;
  
- 		ret = pci_dev_res_add_to_list(&saved, pdev, r, 0, 0);
--		if (ret)
--			goto restore;
-+		if (ret) {
-+			if (i == resno)
-+				goto restore;
-+			continue;
-+		}
- 		pci_release_resource(pdev, i);
- 	}
+ 		if (rel_type != whole_subtree)
+@@ -1718,7 +1718,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 	if (pci_is_root_bus(bus))
+ 		return;
  
+-	if ((bus->self->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return;
+ 
+ 	if ((rel_type == whole_subtree) || is_leaf_bridge)
 -- 
 2.47.3
 
