@@ -2,136 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E75606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 01:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9654E606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 01:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AKfbHFfg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KkWfMs6I
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=L/cgjIP2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 122B210E389;
-	Tue,  1 Dec 2026 01:46:52 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E53710E389
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 01:46:40 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B10Wq5S164625
- for <dri-devel@lists.freedesktop.org>; Tue, 1 Dec 2026 01:46:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=sm+VT9IxZr1SPKsdk6vx7pOA
- dT6D+hhqEyX33cyfAVA=; b=AKfbHFfgiqSBWJgaxA5X1f3exBTxRTkHB/A/VTvR
- NsK4Sha1uK0zVCwRAphFvwgNMZXGt707xDZGQitzFz+1T+4hHH8YOdtnY0c2lmJg
- 18mze2f0EB8mKB3g8XLspXrBPkuC+3w2VxuPcAtXRmASDkHreuZSkrIY3ShOIebh
- Y1+AM66/GAhecKku5Jm1fjK9kFXhW1GznOSE78JwPHZ9eskOSW/kdvy7hpEQmhdi
- xyCyJoiyu/OKM7itgcoBQPkEw2U7zWXymjCZl8+vGyYVZIosuED+CCs9Wi7egyCU
- cU/wqRql66VdFaB+hFXAb3yTA9bIfBSTWLwk/yKXwxGfjw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0un49-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 01:46:39 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-386c3309469so8565615eec.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 17:46:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796089598; x=1796694398;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=sm+VT9IxZr1SPKsdk6vx7pOAdT6D+hhqEyX33cyfAVA=;
- b=KkWfMs6INT8Z+zUFAWU+NoMs+s8BaD4bVucyN8Vb6a5Rl4DMl936VyLhDKsmnSYD3R
- /rQV+5DoZHrB5mpDKMANIt+O2YGEsf+s1GC3wdT/UAaAjP83BU4vA7oyczOmGZIGBH8L
- SqT6zVhvmIlHdRskzois4Qs79GNwad6htMA7zyxyNvdaK7CHamaAi4sUBSQB9+psmr5a
- 00pVoBkB9BhTW3hEzUQep78jJEb2IPIn6howQHlRUlYgsRWpreoK9uZrWESSrnMyIFfU
- HXYlbygazD9F0c0KtvQ3sjDSxWNOkCadeduC3VxY/dkwL1xPCDsHC/Q0UWa4kwOA2S+R
- nH8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796089598; x=1796694398;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=sm+VT9IxZr1SPKsdk6vx7pOAdT6D+hhqEyX33cyfAVA=;
- b=S0nljl3Rr4NasPuBtswL7Hz21Y5UVh5kmtYLKIA7biUFQvB1YvtxKTNeRnfMdziGqt
- QeWSbJ0vscxBwmzDBiE1sB6RqS0tdjhNjVASTTGXiMkBgp9zwdBFg8K62MHQaSiAACgm
- zY/kblKHO+0I/z3gAmNsnW+Q6ESy5W6/ceYnuP1HAyNQcptoKKCYStcrl2r9BMUDN3f0
- HOdOQycwiljJ0+m0TCyiTJtpcJ7bMZV9x2u/1Z5aaKEBm9uF9OrKxHSLVErn/amGykwp
- 7sEE9doUlwEuq9CJySHENSQsXfU6nusCz4287HVMJ5Aa1eFXo5g/4zUZuIVcEPMBkKsQ
- xVeQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGvu38W0j2ikO4FUHm4cHyFxMuxRIEFdJQm3Jx56rSA+uAni8/ftE4Xt47971vPq40k0bRV41vi+1A=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+spwX6MgU8jdgUBwSJvnrwVpijl4UbQ/ORzNZlDEDt8aJDXD/J
- bQFTjdyNdhRMKsMKQHZ59tGkiScvN1DfxQFvGDJIIA0AxB1Zp0mQ8w42/mUS/7sUlUUWLK8NwE6
- 6gtYbbK+vH3RdQ98xsSsJZ+fhYPkBLM5l7hUb2K/pRtM1DLYz3PJdn24rCJiPHM/Zb3L+E0s=
-X-Gm-Gg: AZFdTZcSzkmVuO9A+vIdcE5PpD2AuZitehFCk7/HchmpWzgRtFDcl3RbsUhUZmCfq80
- UZ5T4MbojeqyeEP7cVC3AqJn0Tqbv1VQm+RrxlDt1Y87JJdfG7fYL65ReUD2PIt95hvHkxZ3xth
- OK5aDsbHqHyCCc5Rlj0hRxGixjKBxKYj6b5CGOVhNKt6WqxTx9kUE4Qxprbn9d+BJdgUbBrNC+O
- uBeic6JN6UeFrI2pzN4jlG22uqUfkH62prHfKIkbtUiJKT5XPAJp2PcaPNLzGoNmyR29/RRwGin
- BIXZ1VTu6d/2gYLQefIwN6YstbLEmxHCX6k2eL8nbtye6RNr9WPauBfZ8XyIiYE0KduM5NXu56G
- yvz5Z4ANIuXhIb+9rFD5fmRPJTWbNbsKFFOh4OS26oLMUItCJxDq4R2AM7yuMb5xUojFz/X0ufg
- ua6ioGkHytCzZNVA==
-X-Received: by 2002:a05:7301:2e30:b0:376:19bd:2af9 with SMTP id
- 5a478bee46e88-3856c2c4a0dmr38160007eec.5.1796089598318; 
- Mon, 30 Nov 2026 17:46:38 -0800 (PST)
-X-Received: by 2002:a05:7301:2e30:b0:376:19bd:2af9 with SMTP id
- 5a478bee46e88-3856c2c4a0dmr38159966eec.5.1796089597786; 
- Mon, 30 Nov 2026 17:46:37 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385666e96bdsm96525176eec.7.2026.11.30.17.46.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 17:46:37 -0800 (PST)
-Date: Tue, 1 Dec 2026 09:46:31 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
- Bharath Kumar <bkumar@qti.qualcomm.com>,
- Chenna Kesava Raju <chennak@qti.qualcomm.com>,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] misc: fastrpc: make put_work scheduling lock-free
-Message-ID: <aw4m92rfWsHbwKDR@QCOM-aGQu4IUr3Y>
-References: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0468F10E3A3;
+	Tue,  1 Dec 2026 01:48:20 +0000 (UTC)
+Received: from mail-m6097.netease.com (mail-m6097.netease.com [210.79.60.97])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 154B910E3A3
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 01:48:12 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 56972792c;
+ Tue, 1 Dec 2026 09:48:09 +0800 (GMT+08:00)
+Message-ID: <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
+Date: Tue, 1 Dec 2026 09:47:54 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
-X-Proofpoint-GUID: ejGaS9BebajDfertelSCB6Fio0Ylc-fx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNiBTYWx0ZWRfX6UE80FhjYKrY
- wAXwXQpGDEXhcknIeNXwOv42MXWVoQLecm5rM9xH8l0YtXjFyg7UgTX/GUuxhBpGTOqzpJhJbZ9
- Ly+Zl2FNPKJD2wQEOZHVMm/ba7wyReA=
-X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0e26ff cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nuBZ55paaMCq4FNzAmAA:9 a=CjuIK1q_8ugA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNiBTYWx0ZWRfXwbiS3sR+ELnp
- AvWKoLmO22FR7z5smdGR/Dy99EkjgXNKZ4VXB2nuJ9bNq5EDyW/Tan3mmilajpg+g/ejOXbIDr6
- PyobuqhpAoS/Na/DnpFzRXE/1zn3e0Y3yWfjmJeIXp+2Gqq3ZOijruDHKds7JBz3IoKtcFBqXnY
- nQSW0QirrZpBlI+0dogcmSr1a2lhbDdL1sJ8/fcFE+kE0QIKkfeoIBcppWa2KTU1XAwoAXZl1y8
- EBSd6J1jnoUQV5Luy2Mcl6D+3cKVtetP6BbdWfQNnti5blRrw6DiUd+LVruh2iIokbWZwlOfh/P
- I9SZcMjy8xwKEqZ5JpGyfoVylqNrvffWZJAoGaMDopjpRWw7etmlw5A1Rwe9LJXGz6YMflI/ZzP
- 5R8Xgq/EXybIlhhlUBeOWEJEFvXmv5WZb1DqJevBTaeXgWxKRlsZAuI9kax1aQrLI76wmdVw7ZZ
- 1js0rumH692/V2VLcqQ==
-X-Proofpoint-ORIG-GUID: ejGaS9BebajDfertelSCB6Fio0Ylc-fx
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010006
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Robin Murphy <robin.murphy@arm.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+ Andy Yan <andyshrk@163.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22f49b41f03a7kunm35395d6b1463d36
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR5KVktCSkMeTU9OShpIH1YVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=L/cgjIP2Ge53y+0eZG0/kHBMR6hXRM03r1l/JRDVmfKylUuLeEucJWWY6YNV47/7XK02UaY4qxmLwE2RhxvPCjN9OZuwuwyv88/A5qEbLaq39g06TetGM4qrgzkceD2qyXZkazm3/GpjW2JI7fYazyl9Vv3LZEMVqCCfDPjDRzc=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=Ja8nFbDex7cTNieKA7vZh6L/1V0zfUUv5QDQvF8ccv4=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -143,49 +62,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:34:09PM +0530, Vinayak Katoch wrote:
-> fastrpc_context_schedule_put_work() guards the once-only schedule_work()
-> with fl->lock. That helper is called from fastrpc_rpmsg_callback(), which
-> runs in hard-IRQ context on the glink rx interrupt, while every other
-> user of fl->lock takes it with a plain spin_lock() in process context
-> with interrupts enabled.
-> 
-> If the glink interrupt fires on a CPU that is already holding fl->lock,
-> for example fastrpc_context_put_wq() -> fastrpc_context_free() or
-> fastrpc_free_map() running in a kworker on that CPU, the handler spins
-> on the lock the interrupted code holds. The holder can never run again,
-> so the CPU hangs with interrupts masked, an RCU stall is reported for
-> it, and the system is eventually reset by the watchdog. It is easy to
-> hit because schedule_work() queues onto the local CPU's worker pool, so
-> the worker that takes fl->lock tends to run on the very CPU that
-> receives the glink interrupt.
-> 
-> The same helper is also called by fastrpc_notify_users() while it holds
-> user->lock, and ctx->fl == user, so a context left on fl->pending or
-> fl->interrupted when the channel is removed deadlocks on the same lock
-> there too.
-> 
-> The flag is only used to make sure put_work is queued once, so no lock
-> is needed. Turn it into an atomic_t and claim it with atomic_xchg().
-> Whichever caller sees the old value 0 queues the work; any later or
-> racing caller sees 1 and does nothing. This makes the helper safe from
-> hard-IRQ context and with fl->lock already held.
-> 
-> Fixes: 3f645f6884b5 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Hi Robin,
 
-It fixes the regression [1] on Nord I reported yesterday.
+On 11/30/2026 7:40 PM, Robin Murphy wrote:
+> On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
+>> Hi,
+>>
+>> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
+>> v7.4-rc4 logs this around the VOP bind:
+>>
+>>   platform fdd90000.vop: Adding to iommu group 7
+>>   ...
+>>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+>>   rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
+>>   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
+>>
+>> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
+>> and never stalls. The stall lines and a page fault come once more
+>> about 13 s into the boot.
+>>
+>> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
+>> Robin pointed out that resetting the IOMMU while bootloader framebuffer
+>> traffic is still going through is a problem of its own. Lucas Tanure's
+>> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
+>>
+>> What I traced here: the firmware leaves one window enabled (Esmart2 on
+>> VP2) and it keeps reading its framebuffer. Paging is first enabled from
+>> the IOMMU's runtime resume, the read faults because that address is not
+>> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
+>> the window is still running and faults again at once. A 7.2-rc5 tree
+>> without that commit logs the same two lines. Jiaxing Hu's patch from
+>> 23 Nov [3] does not change them either: both banks report paging
+>> enabled, so its check does not trigger.
+>>
+>> As an experiment, on a tree with Collabora's rockchip-devel on top, I
+>> disabled that window, put VP2 in standby and waited for it before
+>> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
+>> and the two lines were gone in both. The hack does it from
+>> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
+>> post it for reference.
+>>
+>> Where should this be handled? The driver has no get_resv_regions, so
+>> iommu-addresses on a firmware framebuffer node would not help today.
+>> The reset that Collabora's tree does in vop2_bind() comes after the
+>> first paging enable: with it the page fault line is gone, the two stall
+>> lines stay. Or is the firmware expected to turn the display
+>> off?
+> 
+> Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst includes "Quiesce all DMA capable devices [...]". However if you do want to properly support live splash screen handover then someone needs to hook up all the relevant reserved region handling in the IOMMU driver. The difference since 2023 is that we do now have common DT bindings and core infrastructure to allow for doing that in a standard and fairly straightforward way.
 
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+I think you mean this series? Thank you, that's very helpful.
 
-Shawn
+https://lore.kernel.org/all/20230120174251.4004100-3-thierry.reding@gmail.com/
 
-[1] https://lore.kernel.org/all/awz0TMG1-NdBWqyZ@QCOM-aGQu4IUr3Y/
+
+> 
+> Thanks,
+> Robin.
+> 
+>> One board, one firmware (EDK2 v1.1.1 for the ROCK 5B+). The plain
+>> v7.4-rc4 log is from a single boot; the Collabora-based tree shows the
+>> two stall lines on every boot.
+>>
+>> LLM agents (OpenAI Codex and Hermes) wrote the instrumentation and ran
+>> the boots on my board, and Claude helped write this mail. I went
+>> through the traces quoted here.
+>>
+>> Francesco
+>>
+>> [1] https://lore.kernel.org/all/20230330131746.1475514-2-jagan@amarulasolutions.com/
+>> [2] https://lore.kernel.org/all/20261114133738.52817-1-tanure@linux.com/
+>> [3] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+> 
+
+-- 
+Best, 
+Chaoyi
+
