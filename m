@@ -2,63 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0F7606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1043B606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lR7z9VT/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DEC7uNPN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B4BC10E0B7;
-	Tue,  1 Dec 2026 05:02:47 +0000 (UTC)
-X-Greylist: delayed 53054 seconds by postgrey-1.36 at gabe;
- Tue, 01 Dec 2026 05:02:40 UTC
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com
- [162.62.58.216])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B455410E0B7;
- Tue,  1 Dec 2026 05:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796101355; bh=DXk9S0rgp/5eP90s85e6ooxEIujOnx/fjgY9Mw0ZBl0=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=lR7z9VT/MFqVaeq449beoKjH+U8QMQv1AsBTf7kZxa2CdiR3kFtv+yVQb4ND8g3OP
- A7bJUw7jRMPz0lGxPu3ah4F0kpn/UmL0B8viE2P+Qzlkf7TW77zMeNcYF+6ZwULPd8
- sqRbrczyXYsitDj3XHS1tXyQhPyy3iHUAEoVG6XE=
-Received: from AllGood.lan ([125.70.184.188])
- by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
- id 9F3E05D; Tue, 01 Dec 2026 13:02:31 +0800
-X-QQ-mid: xmsmtpt1796101351tb897lmjj
-Message-ID: <tencent_446CA55358A7423ABD16D050C24164FA6B0A@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GeK/BhCCbXovsWSQDavuffuIBHpd7dWjhD7OxUtRedsa8MKtaIH
- dXnaBjuijV7Ad6JwNnJAbNYyBg5nx/hXOgmkjsBtpP2hqhMoMkihXcIrloSxy/MXNTr3GBh2q1jy
- tMAA/zirnOuIvi+gNeB+VauAhfXnjbKT6k2/g1z/+/zYjFiz4pmhBwp88UA9Nr/7rgnyblaydLzD
- ItYZONMPDf3K8wwgzpoS5TazrtY8EqegQc0gjI3aVYyYdIFET7IH0To6QkH/slPYunyLNkxbtmwP
- AJJ98FMcEUXgAOEaLCI+KzCh+/QTTvRkdMc0G4Xp3vDFX8tiz/N5rfRMTuJ2gkngFJfsio0BJe6F
- Tn9BVrRh96mEUOIXTEZlGeiXbo6tSv36DPW/mbmOiZ3N/fXA1CWQH0HYng2smoUqrO/4JXWI4g3J
- Kpl6kXrwQzW+5WUkkMMGE2Rjc3IcGiIyKNalZSm4H5BiW+G5hK4gwMFHJl+Q7E8ksmb1rg6uqOez
- LonjUjraxyRgH7OGn7XiQsp1U41OiEUJKzJTZwEd00YgeEHbYQmg3Amc8EjeyBoKQ9Mq8t9FsGnU
- 1xGR1XY9GztWY9zGbB9bfMcMbNZwjdD1pEmeg6KBB4GXTwaAn+JNIux8n5ylLvVRxPLUOhBWCRbY
- Gffj8Rj3BY5V9lSGfZISXgQBynQdF61tzqlOYdkeu48Y1OssQRCnU/BtDgC69Z1YsQ2Epx4xqmm+
- 0c/BpUriROUa0YVnsycMAooMlHNRPAfnOeOHYgG9j+AfUweHmaWTTeZ7DskzY3HGSrp642/Q2aGf
- n/O9rlV9EIa8MYxbsnAzAU58rE33h3a48DQD4RA3rV44tvXB8rU+6JgATlY24TPBGkhHU3wkC1jq
- 6k/gM2P9Fzkj6KC+UXI1fn/N69Bwf0CGLgHjzSsPsitCQEba9srHnzav8KSVVI9vPrQ6rM3Wve+4
- +Ap5PHTznLzDVQ4XNJf2+MDUP0CdLXShRjVWBI69fbN+0JTsTXEZ3nwi/C86PYDzW6qPXPZiS66s
- qrq3K2hmbFgGBnVNhX6iQvQeiKMGzuwNroVhqHHJpXzigWYykvNF7+V+rwa58sKczBY/Faq1iTkS
- sJ0gFrtcWdwJCCJN40WSK5iBfy3lNZM4rraDPc
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH v2] drm/amdgpu: Fix stack buffer overflow in UALink vPod
- integrity check
-Date: Tue,  1 Dec 2026 13:02:28 +0800
-X-OQ-MSGID: <20261201050228.62001-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_7705C8E3D7789A20388DCC730DA5F4616B07@qq.com>
-References: <tencent_7705C8E3D7789A20388DCC730DA5F4616B07@qq.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7435810E558;
+	Tue,  1 Dec 2026 05:09:44 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F78D10E0A5
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 05:09:38 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bb72b44a97so97676675e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 21:09:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796101777; x=1796706577; darn=lists.freedesktop.org;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=viEgZcXaRsC7SDKlfzxPQjCqHj30r4od4ysMtLEa6yA=;
+ b=DEC7uNPNQEKwOLPmIEpE2sa0duk8V7Zzs8PwH0dqZolA9jBtC+Zyb/y2VLIYa9/GWs
+ QzkEWof+gpbuXrYuulNxbCDAFqSEVk359FsxlJW/mcbR0MHf4NvM8lmVf9qnox5Vbxj7
+ ji261cI1iBTSBRxf/uQGZjJtuJlRA1XJ6SrdCofOkZ7Ca5wMMtPKX69NuDxwewYPRNPt
+ J38zOrRr3ObDe3Q/fpfMUAtuD4nZezFDxrspUfMu0bPKI2q/9Ze4HCB4q3UBKJBkJgqv
+ eopE7TjYUVJMuuM846V14ZLZtCxgV6E3fPzHkYxM3BywzJjJBmJIhPWlrU/KJbOXQH4N
+ fKnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796101777; x=1796706577;
+ h=content-type:content-transfer-encoding:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=viEgZcXaRsC7SDKlfzxPQjCqHj30r4od4ysMtLEa6yA=;
+ b=ZDSodWh5gZ4HP1+GGsDay+PrbbtOoxoTvmpIqWtN2LNzmtb3DvvOx/h4ykVVxMwyjE
+ 5/HQcF+OQ3683zmiQndU1oDQwUFvnrgwwYAR0EJ+ZXKUt9qYYSHo87Ql/GSFVZ31WxMm
+ /LwErplPF7iahb1vtoWaeavI+XBYoHsHLp5xNHiWTT5ozF1xpkg32PKwdYwnwaVjfxCd
+ cSQ5FavGTP1OfrtXojbAvT7yJFwCH/bxpToIOpXdldSfV1yRA1cFDIK7Tnf3eSAEkEQe
+ QJ17BLTJgS6wchTBfuLdy1l1IyZ59+7r7Q0vddOnyq6QZ5Mxp6FPd4vcYPjsPwG3zglp
+ j94A==
+X-Gm-Message-State: APuU4Z8TBfmk0oxUaSSWo5dBqkLbCAD1Figgdkoocs2fALLQnKX9p1kQ
+ s3p4cUg7om0bQ1xq+HpaRZ1ge/pN1l6UUloQSi91u8jCkZ1tDlo0meyC
+X-Gm-Gg: AZFdTZdCRI7/A1EHYxC4+DRi2o4ADKERHB9tSCwJPqLDff9Br+bPYT0rOEiYeNxJq4L
+ pQOlgjXicPUxySoabXuWhvGlfdauTViml6EYBFjX3dNdEsaq6K5phguFic5nhMv2RhKi5jq+6+1
+ WP98vR9sQV4TmCOKyYn1yZPXfg7f3jffUsBdHg4DzBix4koFxOCKx19LqUNljpCPjaIX5Bb5G5t
+ tjFASfSZxfl0TnaUDz6JfX7NjtGyJFWFeLK41AvjeQx7kvIxWVSxRBhdSNUw+eeTjkEFAWssgZq
+ 1qTyE2Q+vTznvdzkNhJN1RX5vkIgiLGoiEnEogDcXW/uNqIb2kbw6B7xy0+2pcptnsmKCo2WowK
+ 6jxN99nQb9AP65YJUX1JSUsQ0d1KY+H3flU1anpFJ9GoxOtC8Az2aC4bdQru29Pv3BtnzxiDnJe
+ qwz/75Edbisu5eLUqCtXPuFusxaFRZBwkTXbw8W68Cfe6C9sY52J68wvRiYkkjIrk7QDAyS5V/j
+ zF8w3cTAEbtKMFrZ/3KYwfcvyt4AP15dpALHG33TAe3hV6IkBK0dv5GGFqp85qgfm7JAY5LZsBG
+ jnXVmH+uCWjq47VXRg35BV+dAFUMzLsPmlY7tv3ts2DM9ApQEr1JSnAffogZm/xLRPkVuQ+2FL2
+ 7iD/Z77/hp14mauLd6aC5RodSmhSok/LmnSirX8b4v7u2Gy/+Y//YrlRZ7RX/deKsrAQnaBK15b
+ RThML5/JUQhADciqfR+vf4yO/kXHRexU7nVuR1BrHXjbnA7FjD79nG8cmLRhf7yELFh9jOPbbW7
+ SJQsRKFmLreqC/9u52SHHsvHkxRTOENsLeNYlTxFjeqi/9qK934inHulYJEgaSr
+X-Received: by 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id
+ 5b1f17b1804b1-4bb8881b52dmr654243365e9.23.1796101776843; 
+ Mon, 30 Nov 2026 21:09:36 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net.
+ [77.38.7.250]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb884b8429sm1547481935e9.14.2026.11.30.21.09.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 21:09:36 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Samuel Holland <samuel@sholland.org>,
+ Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH] drm/sun4i: Don't include <linux/mod_devicetable.h>
+Date: Tue, 01 Dec 2026 06:09:35 +0100
+Message-ID: <WMLtCK3qTbqqTj2rfLl4QQ@gmail.com>
+In-Reply-To: <ca82e40c0da8aeb4ca8cbd5f9fe0fb8a8724c4c4.1796073822.git.u.kleine-koenig@baylibre.com>
+References: <ca82e40c0da8aeb4ca8cbd5f9fe0fb8a8724c4c4.1796073822.git.u.kleine-koenig@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,69 +92,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__check_local_vpod_integrity() collects the accelerator IDs of all local
-GPUs that belong to the vPod into a fixed-size local_accels[] array.  The
-loop is bounded by mgpu_info.num_gpu (up to MAX_GPU_INSTANCE, i.e. 64)
-and only filters peers by vPod membership, so every matching peer is
-appended unconditionally:
+Dne ponedeljek, 30. november 2026 ob 22:24:29 Srednjeevropski standardni =
+=C4=8Das je Uwe Kleine-K=C3=B6nig napisal(a):
+> <linux/mod_devicetable.h> provides many *_device_id structs, the sun4i
+> drm driver only uses struct of_device_id. (See
+>=20
+> 	git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxil=
+iary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_i=
+d|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_=
+device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_=
+device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_=
+id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device=
+_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf=
+_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_de=
+vice_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_d=
+evice_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_servi=
+ce_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vch=
+iq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_=
+id|zorro_device_id|cpu_feature)\>" drivers/gpu/drm/sun4i/
+>=20
+> .)
+>=20
+> So only include <linux/device-id/of.h> which is enough to provide
+> struct of_device_id and doesn't introduce all the other structs and thus
+> reduces the build dependencies.
+>=20
+> With the goal to remove <linux/mod_devicetable.h> this brings us one
+> step further.
+>=20
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
 
-		local_accels[n_local_accels++] = accel_id;
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-There is no check that n_local_accels stays below
-AMDGPU_UALINK_LOCAL_ACCELS_MAX, so a pod with more local GPUs than the
-array can hold writes past the end of a stack array.  The oversized
-count is then propagated to peer_info->n_local_accels, and the
-downstream loops in amdgpu_ualink_is_local_accel() and
-activate_local_vpod() walk past the end of the peer's local_accels[]
-array as well.
+Best regards,
+Jernej
 
-Reject a pod that reports more local peers than the array can hold, and
-only copy the entries that were filled in.
+> ---
+>  drivers/gpu/drm/sun4i/sun4i_frontend.h | 2 +-
+>  drivers/gpu/drm/sun4i/sun4i_tcon.h     | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.h b/drivers/gpu/drm/sun=
+4i/sun4i_frontend.h
+> index 61c24088772c..760590f67862 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_frontend.h
+> +++ b/drivers/gpu/drm/sun4i/sun4i_frontend.h
+> @@ -8,7 +8,7 @@
+>  #define _SUN4I_FRONTEND_H_
+> =20
+>  #include <linux/list.h>
+> -#include <linux/mod_devicetable.h>
+> +#include <linux/device-id/of.h>
+> =20
+>  #define SUN4I_FRONTEND_EN_REG			0x000
+>  #define SUN4I_FRONTEND_EN_EN				BIT(0)
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_tcon.h b/drivers/gpu/drm/sun4i/s=
+un4i_tcon.h
+> index fa23aa23fe4a..ee2c9927a941 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_tcon.h
+> +++ b/drivers/gpu/drm/sun4i/sun4i_tcon.h
+> @@ -14,7 +14,7 @@
+> =20
+>  #include <linux/kernel.h>
+>  #include <linux/list.h>
+> -#include <linux/mod_devicetable.h>
+> +#include <linux/device-id/of.h>
+>  #include <linux/reset.h>
+> =20
+>  #define SUN4I_TCON_GCTL_REG			0x0
+>=20
+> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+>=20
 
-Changes since v1:
-- Keep AMDGPU_UALINK_LOCAL_ACCELS_MAX at 8 as the current limit is
-  sufficient (Lijo Lazar).
 
-Fixes: 0e8eb0dcea51 ("drm/amdgpu: Assign accel state based on ASP config")
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-index d025b4183b..b4fac5ecab 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-@@ -1243,6 +1243,12 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 				 accel_id);
- 			return -EINVAL;
- 		}
-+		if (n_local_accels >= AMDGPU_UALINK_LOCAL_ACCELS_MAX) {
-+			dev_warn(adev->dev,
-+				 "UALINK: integrity fail: too many local vpod peers: %u (max %u)\n",
-+				 n_local_accels + 1, AMDGPU_UALINK_LOCAL_ACCELS_MAX);
-+			return -EINVAL;
-+		}
- 		local_accels[n_local_accels++] = accel_id;
- 	}
- 
-@@ -1257,7 +1263,7 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 
- 		peer_info->n_local_accels = n_local_accels;
- 		memcpy(peer_info->local_accels, local_accels,
--		       sizeof(local_accels));
-+		       n_local_accels * sizeof(*local_accels));
- 	}
- 
- 	return 0;
--- 
-2.56.1
 
