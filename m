@@ -2,46 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7AB606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 20:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B2606A322
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 21:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INT4HplM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZcWOJ3t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3446210FD06;
-	Tue,  1 Dec 2026 20:33:03 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98A6A10FA41
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 20:32:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 56F6140366;
- Tue,  1 Dec 2026 20:32:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65301F00893;
- Tue,  1 Dec 2026 20:32:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796157176;
- bh=KDgoBuop+SxDfrwbKbjCT0T6nt2tP+8dn+Y42TOF8Sw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=INT4HplM9N2NjqoxMtFoa/uYejgAQgR7FiRhG1qAWBHsiH/4btZNzAtHTYCUnFNkk
- bL+yqLUE2etut6ukyrDbr1uXIq+x4nTIxVc2USp7DD+smElXcmiuqXN5ZuxtR7oiIr
- AKb7Aykm9I5wUIPnyY1v/k1qv5rNxSL+f9PO5luw5BoR4p2nqAWzVdehlCThmpYs67
- 9azb7mpw2tce4TiF9WP/ROOs90fJ6Kx2ghyeu6n7wiXzXxQ//4NeBT/neW70fMc0fE
- AzwTWRXUUbg7+OeP00uNB5t+L0vJravUzo//NEic4XykgRKptAY457MLY7H+RjFnA5
- LOMKh3m8WSD8A==
-Message-ID: <sashiko-outbox-244207@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 12/13] arm64: dts: amlogic: Add HDMI TX PHY node for
- GXBB
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org,
- linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org,
- vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:32:55 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 03B8310E35C;
+	Tue,  1 Dec 2026 21:04:00 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3456F10FD1D;
+ Tue,  1 Dec 2026 21:03:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796159034; x=1827695034;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=+TbB6+2wFh1DP4EKHrFopYeANmGRktOpa5FU2hva2Qo=;
+ b=MZcWOJ3tMSC1n6x/oizMVqaB9vvVlvDtwIrC4hu7ZwFI6/Uf2QDo/KHK
+ pXlN1tMeUWnbUPfDeUnFvBLzdz6GEeXfAn4c8c3qPWk9MaFJkuEs8oeWV
+ HjxTfocqMZssX3KEfR64gpyoj36exnPQW2yfnebqZMzt91GrwAs3iKGFK
+ 9W/Vzi7hyNi0Au7kyyKgaSE1UibSBdTnI4bWI0u+WsnU1Jbvwtj5DaIyR
+ 5J9ipnfhP1KKPuwDhhx8g5rmZNwEx4yaYZlZSMtPWL5Nz+FcTi4gFsHjg
+ own/fgPanfEVXZnKM6pt28PLrQ5a8IhvrczXV499UIlXB2J2JzcKCLSvQ w==;
+X-CSE-ConnectionGUID: fFiwSEcRRGWu40bcT+Xl2A==
+X-CSE-MsgGUID: YYrr892DQcOGjNSb8lqGgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5025037"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5025037"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 13:03:53 -0800
+X-CSE-ConnectionGUID: Sqv4U3VuRQazOvgQlW5J6Q==
+X-CSE-MsgGUID: 4E4aAjoBRfWk1h8HMV2Inw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13342978"
+Received: from carterle-desk.ger.corp.intel.com (HELO kekkonen.fi.intel.com)
+ ([10.245.245.97])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 13:03:48 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+ by kekkonen.fi.intel.com (Postfix) with SMTP id 91701122C79;
+ Tue, 01 Dec 2026 23:03:45 +0200 (EET)
+Date: Tue, 1 Dec 2026 23:03:45 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: "Nirujogi, Pratap" <pnirujog@amd.com>
+Cc: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Alex Deucher <alexander.deucher@amd.com>, Hans de Goede <hansg@kernel.org>,
+ Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
+ Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
+ Caspar Adriani <caspar.adriani@proton.me>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
+ (OMNI13B1) board configuration
+Message-ID: <aw82MeD7PGx1vsbi@kekkonen.localdomain>
+References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
+ <20261103155313.114347-3-saif.elden.hatim@gmail.com>
+ <avMH5glolytc9L86@kekkonen.localdomain>
+ <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,64 +83,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: amlogic: commit message does not match actual DT
-  changes for GXBB
---
+Hi Pratap,
 
-commit fcf18238b263f550f0b3a77c5b8cea3949082c54
-Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
+On Fri, Nov 20, 2026 at 03:54:26PM -0500, Nirujogi, Pratap wrote:
+> Hi Sakari,
+> 
+> On 11/10/2026 7:02 AM, Sakari Ailus wrote:
+> > Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+> > 
+> > 
+> > Hi Seifelden,
+> > 
+> > Thanks for the set.
+> > 
+> > On Tue, Nov 03, 2026 at 06:53:12PM +0300, Seifelden Abdelmonem wrote:
+> > > +#define AMDISP_OV13B10_HID           "OMNI13B1"
+> > 
+> > Any idea who allocates these HIDs? Omnivision ACPI ID prefix is "OVTI" and
+> > "OMNI" is indeed unallocated. I presume these HIDs have been "allocated" by
+> > AMD? This is not the first time something like this happens but it would be
+> > good to avoid it from happening in the future.
+> > 
+> Apologies for the delayed response.
+> 
+> Thank you for bringing this up. You are correct that "OMNI" is not
+> registered with the UEFI Forum. The OMNI5C10 and OMNI13B1 IDs were created
+> by AMD. Since these IDs are already present on shipped platforms, they need
+> to continue to be recognized by the kernel to maintain compatibility with
+> those platforms.
 
-> arm64: dts: amlogic: Add HDMI TX PHY node for GXBB
->
-> Describe the HDMI TX PHY as a child of the HHI system controller, with
-> the amlogic,meson-gxbb-hdmi-tx-phy compatible and reference
-> it from the HDMI TX node through "phys".
->
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Agreed, hopefully "OMNI" will remain unallocated.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boo=
-t/dts/amlogic/meson-gxbb.dtsi
-> index 5c2fe9dc4f807..1e724958f4c57 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-> @@ -316,6 +316,7 @@ &hdmi_tx {
->  		 <&clkc CLKID_GCLK_VENCI_INT0>;
->  	clock-names =3D "isfr", "iahb", "venci";
->  	power-domains =3D <&pwrc PWRC_GXBB_VPU_ID>;
-> +	phys =3D <&sysctrl>;
-> =20
->  	assigned-clocks =3D <&clkc CLKID_HDMI_SEL>,
->  			  <&clkc CLKID_HDMI>;
-> @@ -324,6 +325,8 @@ &hdmi_tx {
->  };
-> =20
->  &sysctrl {
-> +	compatible =3D "amlogic,meson-gxbb-hhi-sysctrl", "simple-mfd", "syscon";
-> +
->  	clkc: clock-controller {
->  		compatible =3D "amlogic,gxbb-clkc";
->  		#clock-cells =3D <1>;
+> 
+> Going forward, we will use IDs registered with the UEFI Forum
+> (https://uefi.org/ACPI_ID_List?acpi_search) i.e. "OVTI" for OmniVision.
 
-[Severity: Medium]
-Does the commit title and message match the actual changes in the patch?
+Do bear in mind "OVTI" namespace is managed by Omnivision. Only Omnivision
+can allocate ACPI IDs in it. If you need to allocate one, then use "AMDI".
 
-The patch sets the compatible of &sysctrl to
-"amlogic,meson-gxbb-hhi-sysctrl" and points &hdmi_tx's phys property
-directly at &sysctrl, rather than adding a child PHY node with the
-"amlogic,meson-gxbb-hdmi-tx-phy" compatible.
+-- 
+Regards,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-meson-drm-=
-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr?part=3D12
+Sakari Ailus
