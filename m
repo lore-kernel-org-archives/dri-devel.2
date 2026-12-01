@@ -2,56 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E047F606A33E
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A7A606A6AC
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HjT9NAL8
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DrZOFEGk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 59A9F10F120;
-	Tue,  1 Dec 2026 07:16:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66A6B10EFE1;
+	Tue,  1 Dec 2026 07:16:47 +0000 (UTC)
 Received: from SN4PR2101CU001.outbound.protection.outlook.com
  (mail-southcentralusazon11012054.outbound.protection.outlook.com
  [40.93.195.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B5C610F07A
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:16:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8EACE10F07A
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:16:40 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pLgcO4e43OueFvKEN1sGDWz4UpCSroiASK0jIZyrlK72tgWrjG7UlOtCqk/x4WjCK/ByxLia9FWpsPNtEHFcZTsyI3gDp+tr+SDXo4WEipFvPnlKCoNlCHNS6w52kIaHbe4mwZZP0gU3QrkV1QDT+WSiKdIChEHpD4NcmHcog24PtyTaUsFWjc6GE53lro49hcnq9NI/1ssNIRkgL0XRW8ZTI8GRtEPrnYZUmMywmv88C5ZAQu+YC3jSAYKACd3y7LdKLv9IbQaQR1A60e9mVVoj7I7AOu/GNl9NMy3iToNWcjd/RLkU+LHjkhHm15ANnyQEnWslVgNbwvCp2MSZ5Q==
+ b=SztikUCE8PQy4uQLQpJl73OHJKlDd6iiKQkb+R+Js41BxsyHvM4DvnEnew1aLn6gVwkusxCd0nMH5W3iG+jfR+ew4Px2RtOIUyYmNZIF/BqbXXkkOBor7nSRAk1NRC7PV0o8oWEfzxDax8zuPMVxBDpzQ5J/CB6acniPQyswPsML6h6VJK4Ty7mhNT096tdXzkCdQk7UwS3YSdNTh4SYqNbC+gZIGoLp48YJyFWouTpQw+0Rjbt0H2AxHq26lmZg8ALN1kngOB3aHVL9HgG3jp3N6CaXb31pDI5qWGswdhvBXU1FUPH82s7z73RqsK5bvZtvETHX4VgFfLAUPwhkbg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4X3qqQpQxw7M8wqbamQ1DUodi2Q7oAY4okNf+z8cWYM=;
- b=NnLvNAMbR/4+AX2xVouXcnhG5ukUyDXuGM1u0JSMNWRRgsKJJWHobWfRtSs5gWUilp54s56Srx6qh6qcw/Dl366BWF0nP3fPmtJF7fWvepvhlc+EomIMW6fhu9zFmTM1gJ1qXQad9/SdvkwCMTlxRklxwj77g1WscuXGEBMCcQauMUeDN/hDrSARbNoHBBondIWYVyWe+IVqTXboJJJ50ugmMz+F9igj+5z+ivQEh+aHAKgaIF51cBYqHsfW/bSd5Tt1LKDFUev5zTGzCgTCf6DKBPaiSs1Fxp2+K7iKNG2zIdGiDZ23lr9+rOYwxqAEbnLbAg8QfcIi0tiBgxau+Q==
+ bh=AjVV/fRGjCZNnQs7PPLkSqo9rh6t4AUPcX/LFMIWncg=;
+ b=KU4HHQUlEopcZizK/L2lkoT6UMIlbrxYi5vQOhpAAlEBYlebvO1f6YwkKfWdkg2BSQnS+C5Ggxc4PMWuhgQwTCuyTB334kstJ7BgTkj6RlwWr3Veth2RTRLfjMM6HuMZlQvg6zr++oqhufLAbTzwVAE9AcQZw6n4WHztdNK74xBL9+Q/Y7QCXYJm4/3oPV9cNukzucyundI+1RHhxMKVqqaEIScWihlnbHlSxC+wLTMZiIVi5ATH6osYuDXbpl7KaTDxvBjMuPRderMu73Q7vq0dTXrqZL8M4ec2KfkIHu6YsC/79ccfk3Eo7FsGfC/nRkkKK32efziltar75kx2hQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4X3qqQpQxw7M8wqbamQ1DUodi2Q7oAY4okNf+z8cWYM=;
- b=HjT9NAL8VHBmnDOb1CFlbWR8Qh3lLh9EPHsO+Tk/QPO8sG00roxROa/1rIJXYQ+hB2iK6ihXB1R9mmpyISsr/5t0WnKJZDe9UYH0y2b1s29jMc3hXFDJ+NlGFWQfw3DLX+MqHW9x+RW9HNXpSZVZ6KBl1x3LqH4F7RDQrYuac0VnSi5Fu3OIQX7i3o8fdsAe+KWdQSIeJ3qSeMTP4M9hnmqXs0imfn7S/2v/cERbz3Uu4MSQj512B8WheTnGflt7Xy64WcxpSkbb1x8yk5J6aqsxsfR6eK1LBeOvVF+uJo43w+drUD0GAPxHcEnOvmIfRWDMptsMbrR72+dSFyVG8w==
+ bh=AjVV/fRGjCZNnQs7PPLkSqo9rh6t4AUPcX/LFMIWncg=;
+ b=DrZOFEGkKaiwlNuG9zuEevFm2t1Y2IsTUkCfdnRRhG86YGEni+BEUYP+yBcpUJh9E5SvMF8MkkLqHpTzHLG+FfISspm5kB5lfzuNsr/N2tnsRrhfvJ9E+mt27CG4P7LzWYaCb6c9sQixZEFiUA98hS7RKcNWjUbqqfJfzMjN48BQL09Mguqbshevp+WLRfn36mXtFAAVUoYwRaApFZnM6HIFFpmzp+kmcHbcNhTvZzKFcTPmxnrKbVYmORdjdSg6D+Iwk3/A78HR0uDZtgP1qxxLeoUfEwZyLSgy2G9BuZ9iK3CM+azKoNvw6IV4KwSI2B18YhaiCwj9MISPENi15Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by CH2PR12MB4293.namprd12.prod.outlook.com (2603:10b6:610:7e::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 07:16:23 +0000
+ 2026 07:16:30 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
- 07:16:23 +0000
+ 07:16:29 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Subject: [PATCH v3 0/3] gpu: nova-core: gsp: fix the PCI location sent to
- GSP-RM
-Date: Tue, 01 Dec 2026 16:16:18 +0900
-Message-Id: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
+Date: Tue, 01 Dec 2026 16:16:20 +0900
+Subject: [PATCH v3 2/3] rust: pci: return a bitfield type for dev_id
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw7CIBQFf6VhLYZHbdWV/2FcFLi010RooBJN0
- 38X6kZNXE5yZs5MIgSESI7VTAIkjOhdBrmpiB461wNFk5kIJhrORUudTx3t40iNMrS20ohGwWH
- PgGRlDGDxsebOlzfHu7qCnkqjLAaMkw/P9S/xsvuTTpwyyqza2VYLDY08uYQGu632N1LaSXzYk
- v3YItuNrFtpai2Uhi97WZYXo7R5dfkAAAA=
-X-Change-ID: 20261127-nova-gsp-dbd-4f3d26be980e
+Message-Id: <20261201-nova-gsp-dbd-v3-2-3ec5deeaed2e@nvidia.com>
+References: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
+In-Reply-To: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
 To: Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
  Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
  =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -71,74 +67,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  linux-pci@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCP286CA0127.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:2b6::9) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4PR01CA0004.jpnprd01.prod.outlook.com
+ (2603:1096:405:26e::16) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CH2PR12MB4293:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9c66e1a3-e59e-423d-0c29-08df4f7b0157
+X-MS-Office365-Filtering-Correlation-Id: 09dcba57-d945-44e6-161e-08df4f7b0535
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|7416014|10070799003|23010399003|366016|6133799003|18002099003|3023799007|921020|11063799006|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tXO+iFe6gqlPrwzTRAz5spaR+Bf71g8iyZ+f6XTuQoL/EIflhz2lpQYnaK4u28F/wZfDq2/JfLUpgQoZUaBfq3+WCHveI83gNwya9IapVZllQdIPmuiqh7we87iHtA8ow4ZDpF462eHVjCZ9SSverwqt/SERRGXVvMbQbJHxIySzGyO6xJtdR0oFLvcmhakKR2BhmNorcik0uPKSwIrKHB0FlP8Tjx+q/0ncGeaoj4khZp3/DGDKPtPxmfBddixWjg8c/dh5fjt5YXn7vq5/svx/INqxWiN8pfn4AizUpv43GVwA8c7z7Pzm4QQKesL6lu2d3emTPjagOIH5z5gARTRcWsSSM72OjjeBpaPZZ2wEkiclMSbWSoPrjIYyu6KwHB5vi4D7/vRkStbCaLAFc5mx3FlfaOUHpRCSzmbe4d9jYoZ1vDY/nZRZ9DFG2O/8dwk+YCOiy6ZcAcRZJRnG7tj3+2AJlIpfOgMYcRCraQwanuGKQmAVEIhA/wXRU1l9tiHL48xqrxifC1ZY5hGvkJqFvXvmpPixd6ENUZuMwTr9sz5s1J2mc27z+ep2fOb3sWCKxjfy6zJ1ljv1VDdXC4BGYemQfLClg+6l9SBcVHqO3WcCcQZhHnjuW+CSu4IXLhaprrUvK7nPN7q+iiRHnBuM/ZEUCAFXSnHnFYDc2hYiOLtzfGEnL1WX9fl5aTF7rG3wfnvDO/G5f74RcniiNQ==
+ ARA:13230040|1800799024|376014|7416014|10070799003|23010399003|366016|6133799003|22082099003|18002099003|3023799007|921020|260925021311599003|260925021911599003|11063799006|56012099006|260925022911599003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: lvCxWKIauMyMePc9kpCwc5Fabf6/ydy7UH7TeGvan4g0CzdS7w1vTKdgvxOZyW17Y7kcNsEycfsbTzVDXVJgs04sKzcg7sIHPgQyhCPrULRNwhyH+FN2yM9VI5uJps7D0jgvacmo5cPd/SVtmguPG1BRyd+ScPYQFg8klO7bTt1pgrx7GRVxrhMPZMivJkgrjKNYyZH9iEy6fxLrqbXRG7yoIGn4QRPeYOT6kNupjlWJ5AErwOsvAo2U2HMys1gP+f6kpsiVF/xi0qJWk85kZ3NrgXzq4e3yFGtf5qEmz7liIE+CqPW2XaZDsaPn75YOMgEnehNoIgyBEgz12RUpbmjUNLs9WgTeRoINJGWsh/VECjiiCGM0RWvLpKYWPl0qy8nERIWjacjJUJAqGkArYWVzworGZvRKjPnI8AR7b7VieUh+z/lov5FL/bJ5Pf61FU+kXruJ+yDn3qxzrYO8S2UBJO80VhGGif7qESsX8P5U0U+cneTTj+hR2uMpMoxSdPxtGF9m89DA71arSzsb56duGQ2jJOCsWWEV6dGz+uGS8aUh0BbmE7RxkrO2C6Fqlkfoeu8HJ9oZIpG/20GzPD6Q5stWyILSdHi6OobMuLhZunRrLrE+VIKZFW9Tb3vaNrQPg9a6jtRaMOZxBgwONrrIksmCjsOzyV4ZCgRManOv4H2qpwY8hIcOCdgXghteFtpngCENNZPS0tzHQyuGfg==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(7416014)(10070799003)(23010399003)(366016)(6133799003)(18002099003)(3023799007)(921020)(11063799006)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(1800799024)(376014)(7416014)(10070799003)(23010399003)(366016)(6133799003)(22082099003)(18002099003)(3023799007)(921020)(260925021311599003)(260925021911599003)(11063799006)(56012099006)(260925022911599003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V2VwR3paZDFHQWFNL1lHVGF5TGxuMEI4akZHM0p6ZGh0bElqb25kTFBLQURW?=
- =?utf-8?B?WGIwS3Z1T2dTdkpxYng1VFN6WHhrbjdaanpmMzlkZ0pzaHBNcUI0ZXBxT1k5?=
- =?utf-8?B?UUx3eEdSR1VsaTFESUlib1pDdjZPWUQ4M3pwbmRWc0VDeHhteUV1ZEEweFJF?=
- =?utf-8?B?NGpuVk8vRmxXZVc1TGYyUWVibWQ5TzFKSUZOTk03YkFqVDZPRlVBNmRQdlRk?=
- =?utf-8?B?SklrTUl1bXowaUE5ZCtYQmg0UDEyRWtacmJHNnlCMmhxWjZ6QU5pUndwcFAy?=
- =?utf-8?B?Mndvb0wyNE9FVnkxUmV4QUo0d2x5SE5sMGIrS21KbjBxMTNydXF3d0crUXNL?=
- =?utf-8?B?Z09KT1ltdFcvSUQyV29FTHVDblhVaDVFK1VDc2VWRmoyMUdmNVUzOXd6bitD?=
- =?utf-8?B?RG1HclRIL1RhcklWUFlXWHgyWGMvdWlINGtrR09zSFNUUFNGNzl6TTNzaTZI?=
- =?utf-8?B?OGxHc2RFRTBnb05xbURMY09YNlNPRE10TGp1c09ZVFl2aEUvOHF4WkdiSUVL?=
- =?utf-8?B?cGVOL1VQNGg5bTZpbEhhaVdwa0VPOTlTK2ZJVThraFdteTRoZXBiTHdSeTN6?=
- =?utf-8?B?YSsrWmRBQnArNnpJdE5xbkZXR2x3TmxvRkVKOXl0b3YxYS9jWktBNStDTmNt?=
- =?utf-8?B?QVhzMSs3ZFpSQWJHT00yQzFuUWpvSDRGMjNLdTlhR3pMSU9GdTM4YzE3VHdv?=
- =?utf-8?B?VVdEWXBubmpPczl3b1RYa3RZRGtzSTBrUVYyZUhjUm92MHp2aXdBTjEzZmdG?=
- =?utf-8?B?Zi9FM2JuT1BLamFVVE54cG5xSitoZE45T0pYWFk1RHhMNGNKQ0NxWlRiSHhW?=
- =?utf-8?B?UjIyUTc2cjdzRDFIbDB1bWgraStnYUNsMnNRZ1ZyUnIxUjcrd2pydGNqcnQ1?=
- =?utf-8?B?VEtqNDJXTjVxUGNaTlRsdWxCSXVOWk9FUERWV3NLR0JUVGpvS0ptc2JaQU90?=
- =?utf-8?B?aXhhQ2g0Y3l3V1hBNnBtYS9wZTB6bUpPMVNHQUlNZmVobWIrQjMybmhUL2ox?=
- =?utf-8?B?SUVWVUF6amVxMXdwTTdMS3BSaFd2RGxOQzFQYWI1anB0elBFcXBOVmM1V0hF?=
- =?utf-8?B?VXhubE5nSEVwWU1NVkdkck1VV3ArZk5pdDVyZkpET2lNbTNHVmQyeTVVRkQr?=
- =?utf-8?B?bjU3b3dJTUQzeW8xTEtjMnBjRVA5YXZLSGtvUjNkMkU3bmZQSTRXQUo2czVZ?=
- =?utf-8?B?OEo1dlIvR3RYbWpLOVMrbk8rcWFVdFlSTlJFSVR6WnN5eVl1MCt2dXI3RVF1?=
- =?utf-8?B?elZRcm5ueXl1YXBhRDRxT2FJSm1FcEpuYkFPVmQ1a21UQ1NrVXpMNnNSUmFz?=
- =?utf-8?B?L1dvU0FnOUFpRHpDck5hUVU1Nm55Q3dsNGNmZkttbzlNZ2ZzMGxCZXJRR1FN?=
- =?utf-8?B?U1REdUZVamFJN1FBQkp2aFR5QjRnSS9QRERwWFgyTDhSYjN1L1ZRL003Tk9v?=
- =?utf-8?B?K0xhTk82dHdMTkdKTGJOeE51TTZZbGRKdFZFZThvZ0lyZjQyM2ZkeDVyb0tj?=
- =?utf-8?B?RkRWQ0xENkdXUllDUjN5VEFHK1dpcHdvSGhTczZtUWRWc2J0UG95QTZCSWoz?=
- =?utf-8?B?cXNuREJVeWdtODZicUQvaHN1WGRTMlBqWkNCTzhpems1bFJ4WmNDeHg0UlhY?=
- =?utf-8?B?ZTg2L1E5T3JWM3o2MUtNRWpKRUNrY1FzL0NGc0pOcDA2b3BKRU1hNVdSbngy?=
- =?utf-8?B?S0lvS21ObWVpRFZWMDRSeWRDVklOTlV5eE1ScXpEMUdFRTM0VnY2cjd0dUh2?=
- =?utf-8?B?SGlBK242aStaaVNSb2sxcjVuSG9BVmR1L2hlZlhmMWtXZHhOR0VTdmJZcFpz?=
- =?utf-8?B?MFV2enVQbmc3MkxUeUxXd0NUcWw0R3UyT2o4V05ENktseFVCTnhrSk1nOEt0?=
- =?utf-8?B?Vy9mNWwxMzQyWFpCSEdaYlU5M2NBMXh1bUg0ekdHdnRPYnIwbW1uUU1lc2pC?=
- =?utf-8?B?ZFArL3dJZHBod3Zld05mTGNmbFR2akMrUGc2Y1pERG1idStLMjd1N0VIV2pu?=
- =?utf-8?B?S1duUHpSRGh0czhxU3dPVEFibHdRYmVOWEpNby9Fd1pyUzdyYTdRejRpMlhy?=
- =?utf-8?B?bFJ6blJJK09RVm9yMWRDRS9sWFltZGhFTjIvZUtiTCtEdk16NkhaQU01TnAw?=
- =?utf-8?B?RHdWRWgrMWNvOTRrTmdrRFNSUXlDcW5xZ2V6NHJIdmJQOTl5V0I2K3NlSVlP?=
- =?utf-8?B?SW45ZUVvZzJuOUdDb1ZVTU1oNCszb212elAvZkdBcmpqcVZ5OVFLWFZkNEZ5?=
- =?utf-8?B?QXkrVER6SjlKZHB3RkpyVHBWdnBYR0EwU3k2bEpFVnU1Z3ZqcUpFcXA1ZUdo?=
- =?utf-8?B?Z0dqdjdWazIrQkNKMjJodTRDOTM0b1RLRUlER25GTHFBR1NCN1hDWExLSklm?=
- =?utf-8?Q?2AlcaTkTigkwFXCMLVNCifjrXltAbMpURO6mSResxpipR?=
-X-MS-Exchange-AntiSpam-MessageData-1: jN9sqAwLd5fk0w==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y2wrR3MyWTVBSllmYW5OZ3NaSEhwVFZYRXNMdEVrWmhJUVRoZ2hXSTRqMkUx?=
+ =?utf-8?B?elp5citKNjNHTnVqYkRIOEtMWjB1TldGMGR4K09jSktrdVlSbWwrcU5MOVJG?=
+ =?utf-8?B?T1dHOTAxOVBRRGJQZWh1c0g3Z3pPMGdNQkNsd1ZjelhDYi9MREpBaFlSUXp0?=
+ =?utf-8?B?a2g2bGNyeXpCaWp3ZmlwUFdXZHlWOTEwdVZNam8vNTlnNHRlM1hXMm5rdFFI?=
+ =?utf-8?B?Ui9qeGtaTytmTTd6YVdJZHZ2bUxPMGpBNlBxSjVPa0htNzlqSFQwSlJQT2sz?=
+ =?utf-8?B?K0xobysyU2U4M1BaemxlTnM1Y3BZazZrT0pqVitwUXhqU3Fwa2JKajh0eGRt?=
+ =?utf-8?B?ZFd1RytQMW9BQjJBRXQvNFhEdzBlZGhzSVEzdVdNM1A2OVptU1Z6UFhQMjZJ?=
+ =?utf-8?B?My9PbG9SSVRhS0tNWG9Qa1RZTWNzT2gvOHRQcW1HNUk5czlaSlo3NHJTTUti?=
+ =?utf-8?B?T0lkREFqbXZsSEcyK2FnQUlPeEErSEY5US9Oek80Z1BLQUZqMmVZUm5Bc2ZX?=
+ =?utf-8?B?YVBmbGVYZ25zWkVKT29aZ3ZrdkNZMzZGdENIZjNTaXM3bFZYS2F0Mmc3cDMx?=
+ =?utf-8?B?dzRIOW91Q1dTRDJyNE1GWlBRc0RxRG9LbkdhdjFZYzFBQ3lzNkFoNG1tbzBq?=
+ =?utf-8?B?dXRYOGMzRmVaYTVSMzhJcVBiTW5rSEw4OWp2MkRiTUxNa2t2TkJMWitiOWQ0?=
+ =?utf-8?B?bFZ3dk54a0wzY3VsSndlbGdjWVUvb1N2M3JKcVBVbS9KL3YyTGtBcGZ4SjNq?=
+ =?utf-8?B?Q1ZIMW9NaC8xSFpTUHIxcXVtd1d2ZEs2WVlUMUtsVXczNXZMMU1sNm5DbXow?=
+ =?utf-8?B?YXpyeDk2eERTQW1mL2ZPTnJmczlNamE0UzlNMndJUEt2Y0NFWW9HNnU0RzhQ?=
+ =?utf-8?B?ZTZ0SmtaaURrVENDVWFCOUhBb0s1TmozMWt4WnkwRkcyMmZ3dE5TL09XeVBY?=
+ =?utf-8?B?SVA3VnNRRk5UT2xFb2VjL0pjajNodjdGaVlhVGs1R01mczFsWG5uUEkrVEl0?=
+ =?utf-8?B?WTd6Wm5wbURMdm9QODN2U3pyYXZJcTVmTGtWUElaTGQrU3duaDNzRVcwTHFa?=
+ =?utf-8?B?U1RZaXIzQlJpYmNVNEdiNUN0S09TV1dCS2QyTXRhOFhlZTlUZ2dyVnBlcHlz?=
+ =?utf-8?B?SEpEZjUzeUR5TjcyQy9md2M0UTB0enFZdEtZZ2tlMlVTdzdDRWtsREpGNS9T?=
+ =?utf-8?B?R09KYWNoRTExTnpyd0VPMkF1WDQ0TUJSdFlaWlVQSUZJTHB1d0RpZHRHM1lz?=
+ =?utf-8?B?bzNVUU5LQnpuNVV2RFg3K0dsT1ZnUWU5Z241TVVxUmsvYkc1UEx6NTZYMTE5?=
+ =?utf-8?B?NFBIWUM5T0Nzbk5ENVE4RXRZbmJYY2dPbkM1cXBESGF6eVBjU1dIV1hmckxC?=
+ =?utf-8?B?REFMTzF0c2hoN2oyR0Jzb0l5ZW42ak1BQTJRb0ZnSFZSblAxdEkxeXV4K1JO?=
+ =?utf-8?B?eVpjYmlJYWFBd0Raa3RYZEFDSUpMUElyWFRIUGxqaDhpc21FV0xNMHVYd0E4?=
+ =?utf-8?B?bG5nTHFaeHdleDRxMnllZXhWams5bjNkNXppUkJ2QzUxaExVTHozWk9ORlJj?=
+ =?utf-8?B?dGozRXFVRkdxdWsrY2d0NXV5V3Y3TlVUOTZORnpydVhrV3hYeitZOVRrOEhx?=
+ =?utf-8?B?U3ZoRG1JUXZqNkswRG9mZ29HUHhpblhLOEQweWpUN01ibFBXUkVPQkxHZXdn?=
+ =?utf-8?B?T1pXaXBYTHVmUFJSTUh3bEtma1ltdTNOc3FPZ2RTeXkrV1B0Q1BGbjluaDF2?=
+ =?utf-8?B?b0FrWnVjM1BUcWx4MTNnbGJoSjR2amo0UVBROWlVQWtqSHBzZFBXOXpZc3RN?=
+ =?utf-8?B?dTlxd3FZZk1HZ0VJVWVSMG8yOXU0NDZ0ZVYwNGoxeW5oRWd3UDZlam1iOWRF?=
+ =?utf-8?B?UG1MRDZsQUt5V003NFA2OWZpYmw4MVJaZXZodTkybmZKUUN4cGlQUGJQamZO?=
+ =?utf-8?B?TnlLYXBXdEE0Q3BhL2ZNN2wzT3hSZkhzUzBtaEpWdEZhbGVPZzZRdElWaGZI?=
+ =?utf-8?B?TlhZVExVMTQxaW1lVEQ2czZES3RZdWtQMTVLN3hnUURnQVZsNmwrVENwMFhn?=
+ =?utf-8?B?TWh0anRCV0didVlZc09McTU3ZkhtYkVoVlR3MGNlbDZ4S0xySnhzc0gyTGQ4?=
+ =?utf-8?B?bG15N1pEOGVmOFNrM0F5UDZiQzdIVHJ0N0dEeXdZLzhxZUxMVWU1ZHE5c0to?=
+ =?utf-8?B?YWkya2ZIcVdFazIrbkcvM09zL01tanZUcjBLZjhVR25VdkF0TElKQU9MV2Nr?=
+ =?utf-8?B?czQ3b1B0amNla3ZkQ0dsUVd3L2h0TnJYZW56eVJ0QnhubUZtSWJING5pZDJ3?=
+ =?utf-8?B?b2YvZkxsUngxdStZNWdwYjViTUZqSHFKRDVya2JSTGJDTE5DVXQ2VklQUDdi?=
+ =?utf-8?Q?J6ek1skPPtv78yRDD6kqRRm6tnkKOdlSBBk3GGoBUu13Q?=
+X-MS-Exchange-AntiSpam-MessageData-1: K3nKewBTlc0AFw==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9c66e1a3-e59e-423d-0c29-08df4f7b0157
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09dcba57-d945-44e6-161e-08df4f7b0535
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:16:23.3727 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:16:29.8427 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2pSnE9rtfbRfUhXIwvhZ5aGbRg1hFXJxTlv+nOk9S19h2pev1+j2coFUO5Q0eLQ9od+tHCfPWYcq2jeix5s5xA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: IzHLjK5zfRimHgcOvSpCuihVM4aErXDT4wjEc2Ia4dkc9hC9/zeZEI3vHPdeV9c4AZjn4Hs1Hr89OjRP/s5RBA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4293
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -159,52 +155,118 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nova-core sends the PCI device ID of the GPU (bus, device, function)
-where GSP-RM expects the layout built by OpenRM's
-gpuEncodeDomainBusDevice() (domain, bus, device). Both only match for a
-GPU at device 0, function 0 of domain 0. Patch 3 fixes this.
+The return type of `dev_id` has a well-defined bit layout encoding
+the bus, device and function IDs of the PCI device. Add a `Bdf` bitfield
+defining that layout and make `dev_id` return it so users can benefit
+from it and are not tempted to define their own BDF type.
 
-Doing so requires extracting the bus and device numbers from the value
-returned by `pci::Device::dev_id`. Rather than doing this in the driver
-(and in every other driver that needs that information), patch 2 adds a
-`Bdf` bitfield to the PCI abstractions and makes `dev_id` return it.
-
-Patch 1 documents the constants that `bitfield!` generates for each
-field, which otherwise trigger the `missing_docs` lint on public
-bitfields like `Bdf`.
-
-This series is based on drm-rust-next.
+Also update the current two users of `dev_id`.
 
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Acked-by: Danilo Krummrich <dakr@kernel.org>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
 ---
-Changes in v3:
-- Remove comment redundant with bitfield declaration (Gary).
-- Link to v2: https://patch.msgid.link/20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com
-
-Changes in v2:
-- Move PCI_DEVID mention to its own doccomment line and reword it (Danilo).
-- Add `#[doc(alias = "PCI_DEVID")]` (Gary).
-- Remove `devfn` aggregate field (Gary).
-- Link to v1: https://patch.msgid.link/20261127-nova-gsp-dbd-v1-0-0fb5f7c2ce63@nvidia.com
-
----
-Alexandre Courbot (2):
-      rust: bitfield: add missing doccomments for associated constants
-      rust: pci: return a bitfield type for dev_id
-
-John Hubbard (1):
-      gpu: nova-core: gsp: send the PCI domain, bus and device to GSP-RM
-
- drivers/gpu/nova-core/gsp/fw/commands.rs | 30 +++++++++++++++++++++++++++-
- rust/kernel/bitfield.rs                  |  3 +++
+ drivers/gpu/nova-core/gsp/fw/commands.rs |  2 +-
  rust/kernel/pci.rs                       | 34 ++++++++++++++++++++++++++++++--
  samples/rust/rust_driver_sriov/pf.rs     |  2 +-
- 4 files changed, 65 insertions(+), 4 deletions(-)
----
-base-commit: 3adb5e862907afa3d6793e06b882937cce33e6d0
-change-id: 20261127-nova-gsp-dbd-4f3d26be980e
+ 3 files changed, 34 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-Alexandre Courbot <acourbot@nvidia.com>
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index d6926709a368..dd658c5fa429 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -89,7 +89,7 @@ pub(crate) fn init<'a>(
+             gpuPhysAddr: dev.resource_start(0)?,
+             gpuPhysFbAddr: dev.resource_start(1)?,
+             gpuPhysInstAddr: dev.resource_start(3)?,
+-            nvDomainBusDeviceFunc: u64::from(dev.dev_id()),
++            nvDomainBusDeviceFunc: u64::from(dev.dev_id().into_raw()),
+ 
+             // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
+             // TASK_SIZE is per-task. That's probably a design issue in GSP-RM though.
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 04a6d240afb2..078da469d98a 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -6,6 +6,7 @@
+ 
+ use crate::{
+     bindings,
++    bitfield,
+     container_of,
+     device,
+     device_id::{
+@@ -17,6 +18,7 @@
+         from_result,
+         to_result, //
+     },
++    fmt,
+     io::resource,
+     prelude::*,
+     str::CStr,
+@@ -279,6 +281,34 @@ macro_rules! module_pci_driver {
+ };
+ }
+ 
++bitfield! {
++    /// Bus-Device-Function ID of a PCI device.
++    ///
++    /// Uses the same layout as the C `PCI_DEVID` macro.
++    #[doc(alias = "PCI_DEVID")]
++    pub struct Bdf(u16) {
++        /// Bus number.
++        15:8 bus;
++        /// Device number.
++        7:3 device;
++        /// Function number.
++        2:0 function;
++    }
++}
++
++/// Formats the ID as `bus:device.function`, like the corresponding part of C's `pci_name()`.
++impl fmt::Display for Bdf {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(
++            f,
++            "{:02x}:{:02x}.{}",
++            self.bus(),
++            self.device(),
++            self.function()
++        )
++    }
++}
++
+ /// Abstraction for the PCI device ID structure ([`struct pci_device_id`]).
+ ///
+ /// [`struct pci_device_id`]: https://docs.kernel.org/PCI/pci.html#c.pci_device_id
+@@ -700,10 +730,10 @@ pub fn revision_id(&self) -> u8 {
+ 
+     /// Returns the PCI bus device/function.
+     #[inline]
+-    pub fn dev_id(&self) -> u16 {
++    pub fn dev_id(&self) -> Bdf {
+         // SAFETY: By its type invariant `self.as_raw` is always a valid pointer to a
+         // `struct pci_dev`.
+-        unsafe { bindings::pci_dev_id(self.as_raw()) }
++        Bdf::from_raw(unsafe { bindings::pci_dev_id(self.as_raw()) })
+     }
+ 
+     /// Returns the PCI subsystem vendor ID.
+diff --git a/samples/rust/rust_driver_sriov/pf.rs b/samples/rust/rust_driver_sriov/pf.rs
+index 8f9958683528..c367c891abf4 100644
+--- a/samples/rust/rust_driver_sriov/pf.rs
++++ b/samples/rust/rust_driver_sriov/pf.rs
+@@ -34,7 +34,7 @@ pub(crate) fn submit(vf: &pci::Device<Bound>) -> Result<u64> {
+ 
+         dev_info!(
+             pf.pdev,
+-            "Handle PF request {} from VF devfn {:#x}.\n",
++            "Handle PF request {} from VF {}.\n",
+             request,
+             vf.dev_id()
+         );
+
+-- 
+2.56.1
 
