@@ -2,61 +2,111 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EBF760A262C
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB6360A3837
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FsJKA6Pr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bckzSZeR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6922E10EA26;
-	Tue,  1 Dec 2026 19:44:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DBD110EA1B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6CCE210EA4B;
+	Tue,  1 Dec 2026 19:44:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B91F10EA26;
+ Tue,  1 Dec 2026 19:44:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0681344763;
+ Tue,  1 Dec 2026 19:44:45 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796154284;
+ b=jqo4rZ8m/ogSFz+dBXJHX0SYx9/j7aZ6XEM0I0uU9anGI4c3OX8X8MxJmyKB3trhUFan
+ mQgGKRKkodG40Jw5wU2wLE1FkuANYkVb4Okc1SLEP4vme6K9DnDLVOJvKq7LFiQ/mtn4C
+ pk91o+/cEZiCRhhhRmUWo3NupIwTrmT8hSBadWGz+PXVfJ/2bCNptV2CPLfgeQ4Tl41pp
+ 2R8Wa5wACmSifhhmI2pw7TFJVJqcJAWaoxJu36GFj86pocBTcTEXesOMuTc2CLyLNXrkj
+ l7mTA3ho4Gfw8mJkRF59pr7jZpz0685CSnuayCbb038J2EGzDzd+HkQJEqtH3dU+RZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796154284;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=tiTRNn7H1EPm+ZEH/Wh+4fPBKtmbOXjSz3DwI7DKQB8=;
+ b=H1AqsPI432R788p485CzhJKm/G/YWMgaSjcQ+38vKu9qnl49I0b1WmDfyITWJZOVdIZ3
+ 35RV5c62qphpRXq2J/Zp8Nbvkdh6OuLeuQQx5prn0oJWVOc1d0KYbgbyCyZlF+rH0FkHy
+ Z3TPfSZdAQT6FaywIG+uSzfOivYsOZZzktw0DTd17dN6rcp6EvAHf8VjWycUvn78N3jYl
+ hO4aH1F17x1MqdyeLMzLQQalxBUmZqn2nh3WRrjLuV+sAvysVVGhnHkbwsELR2fFNjKs5
+ 0YfXmvl9b8iup7JGsIhVsB7sukpYVXrsp1zwzs+7YtK/zoXieuW31C6Njms86CRaNLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id A2C281F00898;
  Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796154283; x=1827690283;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version:content-transfer-encoding;
- bh=TbcVrsgcfIClL2W0nXIjvP9cus4rYgvpsryyyaZ8S1w=;
- b=FsJKA6Prh1XxntC/DvShGzWYKRX2tdztXFYWqP2i1MS3047eGimWWWda
- JcPKBoayjTgM/cKSEVJD0x59Th9wShHInAm9nrlcNuWmXnYZk5QwzmxU1
- upuUsslkv/uZbeD+GR83oCVSgK/hbCtO5TiT78ZtuL0pa5F96po9V/Oey
- bC7NpxOEKCbCUHNA5hMmHI0ka0qZpTjDDwQKlDcUJkn8FD9VjoxSpH/Hc
- s282ySc58zEZG9TocaTWkH8DyMhnE6mtbeIX0DcmOxQOucIjhq15DcSZ3
- y7aziVHcNYiRcC+hcqRu3VX5uJsun6pf3mIIhQxejmXuJ/pnrXvRYR8V/ g==;
-X-CSE-ConnectionGUID: RJ0JAW+QTvucU3EIhK7eCQ==
-X-CSE-MsgGUID: pL+ghG1EQxeLIAhcDzcaUw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4895582"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4895582"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:44:43 -0800
-X-CSE-ConnectionGUID: vHWGeWxvSgmLTdSxoJ/LyQ==
-X-CSE-MsgGUID: +Dp+oQ2DReaT4NzJvGsyoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13103039"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.223])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:44:40 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 4/5] drm/i915/bios: Skip VBT PnP ID match if there is
- no EDID product ID
-In-Reply-To: <20261201181426.15395-5-ville.syrjala@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
- <20261201181426.15395-5-ville.syrjala@linux.intel.com>
-Date: Tue, 01 Dec 2026 21:44:38 +0200
-Message-ID: <869c125703c16a22621ef4b8c6f4a69bed8535ae@intel.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796154284;
+ bh=tiTRNn7H1EPm+ZEH/Wh+4fPBKtmbOXjSz3DwI7DKQB8=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=bckzSZeRlhVm5IwtopWFk2gg+JCflhtaP9QuZ2nEjTS9z/z6cpwJaco52ja+Spb/h
+ wZlsPItPuNt+m/OzPolI1NKz85UkDTxzgNIxIA8dHruTBVmoet2AUCodrdRez2cqC9
+ LmRhQRDFzdtu8qJPkZvGninKdzQfkipaeSbRPp9LCmjPykwqyd7cIvd7DKCROrEwtk
+ 8Eo6Y/WP9Jd7piuo1vYhNpFxrKvJbiLmU4r6uUdvMuRSm8mUikQRPHP/gKCiJi/zDJ
+ iRgqaP9kF8D5yAS2NrslyD/3DdU6cBqPYU/z+9oasVmQhA8S/RNtldVCKlqJ3vfKr9
+ GsAnBFtk9VRLA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 2D0C34F037;
+ Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay
+ <devnull+muzafferkadir.mainlining.org@kernel.org>
+Date: Tue, 01 Dec 2026 22:43:44 +0300
+Subject: [PATCH v9 2/8] dt-bindings: sram: qcom,imem: Document MSM8952
+ compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-msm8952-initial-support-v9-2-06eea7c97f69@mainlining.org>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Krishna Manikandan <quic_mkrishn@quicinc.com>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org, 
+ Muzaffer Kadir <muzafferkadir@mainlining.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=823;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=39+Gp9Wq/qJwvR2dbrfdueZKHfkC3tilUc4B/XR/HF8=;
+ b=Qe64XLyaovASTL2EU7rLph8wPi+qKbdejlbfS+Pme1YE1OJTb1utRC3CGv8oD0vW1tcF6hFFF
+ VUoDCoG3mvYD/xIRC6q+JWHYlHM+vuHad0aJ7Hduy0u9dxdjzGSxcVa
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,49 +117,39 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: muzafferkadir@mainlining.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
-> From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
->
-> Don't search through the VBT panel PnP IDs is the EDID
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-*if
+Document the IMEM block found on the MSM8952.
 
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+---
+ Documentation/devicetree/bindings/sram/qcom,imem.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-> is bogus. Avoids accidentally matching a fully zeroed VBT PnP
-> ID (not that we've ever seen that).
->
-> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
-> ---
->  drivers/gpu/drm/i915/display/intel_bios.c | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_bios.c b/drivers/gpu/drm/=
-i915/display/intel_bios.c
-> index 70da8613c8bf..9b8cc3821892 100644
-> --- a/drivers/gpu/drm/i915/display/intel_bios.c
-> +++ b/drivers/gpu/drm/i915/display/intel_bios.c
-> @@ -740,11 +740,9 @@ static int pnpid_edid_get_panel_type(struct intel_di=
-splay *display,
->  {
->  	struct drm_edid_product_id product_id;
->=20=20
-> -	if (!drm_edid)
-> +	if (drm_edid_get_product_id(drm_edid, &product_id))
->  		return -1;
->=20=20
-> -	drm_edid_get_product_id(drm_edid, &product_id);
-> -
->  	return pnpid_get_panel_type(display, &product_id, "EDID");
->  }
+diff --git a/Documentation/devicetree/bindings/sram/qcom,imem.yaml b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+index 2f120376a8f4..5d7b226cc587 100644
+--- a/Documentation/devicetree/bindings/sram/qcom,imem.yaml
++++ b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+@@ -19,6 +19,7 @@ properties:
+       - enum:
+           - qcom,apq8064-imem
+           - qcom,msm8226-imem
++          - qcom,msm8952-imem
+           - qcom,msm8974-imem
+           - qcom,msm8976-imem
+           - qcom,qcs404-imem
 
---=20
-Jani Nikula, Intel
+-- 
+2.56.1
+
+
