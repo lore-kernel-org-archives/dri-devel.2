@@ -2,56 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAC5606A685
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC25606A69F
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ChhZKDnd
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sm6rG93l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 431CD10F603;
-	Tue,  1 Dec 2026 08:16:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E0D9310F610;
+	Tue,  1 Dec 2026 08:16:09 +0000 (UTC)
 Received: from CH5PR02CU005.outbound.protection.outlook.com
  (mail-northcentralusazon11012000.outbound.protection.outlook.com
  [40.107.200.0])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51C8410F5D9
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:15:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8813610F5D9
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:16:03 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KM1zqKSl7756V8AHq3pX+mR9zbaWOYntJVhW6x8+hdj1J/n2woV52z+3jI5T3OYBH/PlLw0c4rozrwSJijR+L/eN7F1CzyN7L0EMk8XUhJw0mUp9unuDJSbRosYa0U4nsTpJ6k0j/MCB6/vVrrYWNiLMVWHErljWvkVE2AKIhTnDS6jyzlAtTPCNQq9Tl52SqsItmSn83jGilOvXHRh4DnvVq26qlFCKTIM0AUtuor2lr28WO1c91bsT7oLCU1GEKwy4S62KDHEezCFqBj5wyRy/USQjzfo6vNSUMybUpNtVMxMvzSByLqP/q5xkLveadPOa5xTmOmI+YUTvzg/JUQ==
+ b=gCC1r+Um25ZDJbbQw9zV8SEIfyFHWP42hC2/WRxVSXU5jQsED2jLQYvwB+yNRZeo5X9W17t2V+/NXC33YgEyPExvuV1BF+DtVoiCvBE9BrNe1+tu5IDJd9caLIGa9W8m1VNS/1N4zWIFHzO9dowou5FhcIgwrt1BsqP7XmCZkkC6C1E9CYgQS8mM2IpEk7W6JA3+tSadB8iZ6h6S7LQ4t2ElLtigZjTt8//OaGDS/EuUlhOG8f4oi8K8HSxkhgaIvLCPAQzj+FE5POCgdX3BSKA9XWb50XnRZIcb+3b6G69YIxPMxjpaABfLXJUHq9ebBljRLdrOoy4dS7Qc/OzmLQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WmLGkFxU69RaAAMoIftB6f0eHi3TLBJLffEK5qVono0=;
- b=NAVYn5/urQzphBvhm/Idkze6DSHEZ/H7PfpRRbbW8//PXLAAkAE/9CGdqEVANxI5aIKe5siQ0iRJHE81WsC4Nhx14rRrTrcA48B8Z0z+U0+lzzN8oanD1cqKkgQ8xAl5GeRMTm8VI4kRuLtvLtRDtfehe4TIw2j39+DMMZ+Y7axLx00wk4RyfQW4bTfnRRx4NE+6Cfxii0jIyqXBmh3wt2G3pkv2e1f7ckQqRisnUVDnvTPXZr3WpZ74xXdk4I6BV8pxyX+8bJ1dsmOzM4wQxmJERX42IrJZlYt6muIM4coBIPJ5PVKTvUZqtD2w+KsZHGVd1T0E4bry64AyCpbuag==
+ bh=lEkE8TTkF2Ugcd7TtEtrRuFJi82HA6YZmN1gKOhK+tQ=;
+ b=m/5IIlOkZBsliA0w1ceboDtzt35rw7PIhulNjS6xL1QvkikjY5in+vpj133eDpG1YPczrIxXCMFXagQtKC9RXWlm94Ye11p4z/1MZiCCQOGvv22O5XJVBFAuaNuraaMbnuwcXSfhrIE1p63G+5IMSaHN/NKckbVYQE0j179wrk5djfCtTCowtSAny9evFj2ice6VTmnrgMaHt/Sygrp+l8Qt47mF3LH3PMT3Uc8sgwn1VuBZYO9LLAdLf5AxgWxgIh4AwKVGOQX1UTMgwQ+jlOUSrv6+G9zXTEorle53jRZ4A7QeCpdIedVG1UIWt2/izjdTbArY+mk8EcSk4VeuGQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WmLGkFxU69RaAAMoIftB6f0eHi3TLBJLffEK5qVono0=;
- b=ChhZKDnd+gkE+n78baCSDzYWrvaqzeOvY4VUeO3vcwL7r6UbMsHY2uF6El3JsemKZBiLUekK1GvlWKu+LK4hvT0DaimIyb1q0lph4lV71ULAt4Mcc/DZBgbQ/A5yTRSY2JtKFz/6Oka7DZI/SQSCJVifU8yDevrquUu6Czukne6Jq19/f+SmYq3OGu2QCB995Osf9d5VIXEVm16oR4eACqChMaXxer0QQ8XoNmc2U2KlMvSxvjkp/0ZsYIiR+8FrsaeBThv27xK8I4lvNU10IUI/4PKx/bCpIYDc3jjD7gn+DjjHkVQceMmH13pg4fHjlrkAk+MlagoLaQfoLzPjYg==
+ bh=lEkE8TTkF2Ugcd7TtEtrRuFJi82HA6YZmN1gKOhK+tQ=;
+ b=sm6rG93l7kjHzF+AVAHG+7Mhq5yqFUzqqS1fmxAA+IvSRlY1D9xWj0MKkbHGeIFcPB5i1I3ehAOn4MEuZiT78fSfq+itqYQVWeiJT0PZ1WAs4ETM/uscVIKTNzYN4T+iJJFz11k6SUbY+a3xkTbxPg5BAbCGVAbJ8gwplpf6bM84QxJd2w6Kgs7xBt+H8lV7AUvtSeF33vwvX/jFJVE9TLo2+nNQZXXsXhug9W1OKAev/BK3XhGxKU9AMZ1I/21MkgCK/9C8m8hKHOh9q6rivuRPCKA+Qt1Bdw+YSOckx1V2t4Vuu4h4pJv9u4hJoba5S6PUTkEYs96lEvs9jjNc0g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by CY3PR12MB9606.namprd12.prod.outlook.com (2603:10b6:930:102::10)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 08:15:51 +0000
+ 2026 08:15:55 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
- 08:15:51 +0000
+ 08:15:55 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Subject: [PATCH v4 0/6] gpu: nova-core: gsp: preparatory patches for the
- r000 firmware
-Date: Tue, 01 Dec 2026 17:15:46 +0900
-Message-Id: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
+Date: Tue, 01 Dec 2026 17:15:47 +0900
+Subject: [PATCH v4 1/6] gpu: nova-core: gsp: add the r000 queue element header
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNwQrCMBAE0F+RnI1s0qY1nvwP8bCm27qCqSQ1K
- NJ/N9WLouhxYObNTUQKTFGsZjcRKHHk3udQzmfC7dF3JLnJWWjQlVK6lr5PKAMAyDhgx76TFoy
- rW2MslbXIu1Ogli8Pc7N95njeHcgNEzQ19hyHPlwfp0lNvV9+UhJkSdhWVDiwpV77xA3jwvVHM
- R0k/UIU8I3QmcC2gdrmElbqgyj+EkUmjEFHDpdkzfKNGMfxDgnBC19LAQAA
-X-Change-ID: 20261127-nova-r000-staging-905c7f559e47
+Message-Id: <20261201-nova-r000-staging-v4-1-de45770a47a1@nvidia.com>
+References: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
+In-Reply-To: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 Cc: John Hubbard <jhubbard@nvidia.com>, 
@@ -60,74 +56,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCPR01CA0166.jpnprd01.prod.outlook.com
- (2603:1096:400:2b2::6) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY6PR01CA0017.jpnprd01.prod.outlook.com
+ (2603:1096:405:3bb::10) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CY3PR12MB9606:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f33776c-f036-4bc7-1065-08df4f83501f
+X-MS-Office365-Filtering-Correlation-Id: 1ce10a6d-cc0e-449b-2365-08df4f83526c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|10070799003|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: rQvYW/cDwn1Tf+1wBiS4LGX7H4vZP3WYfIWHpNH2TVTAzRkt/gn6vcLns9s6P1N9QLhdhulLIfzet6thsncNdmuJuvAfZlQhSWtcPX0Z5CBACUWy7pX9UxLyCPYhA8QnVEbK3icU4sP29k+8FiTXb0oWUHe0RPiKa6pIa6qNkK84CjKWKYRIsmhzm5PojxAkWzODsLQgBUR3E8dBHIs8qkCwgitkQcETm22h87IG/ti8sC3UpeGHJiqMQRc1xUGLY4uzHn7lha20yGx8YxEYbNRFVMXuafP4RrZt9h5m+Iq4E+2s9WkO8TJd3CaLybK1UtW7BhViYo9s3vipFAkspLvf0JmUJ57Puab1xdK7227oQ6Xt6Q8zqpttOgwfzZthCAEEgWOoINhAWtbe0fY+mQiTbcmPgV2CimTW4fgmnWdy8Y4fnBWOt5hN05XB59TS3V7RrUhF5o2Q9boQRBzFuP866gv86jVo+K50vG/oklO8bBTHMzq4r/a684EQCLJmu1WuE/tThZL5dIYPtAGf/H2Yjdtj2f4l13lfW5wKkuxIT4V1BTfgTxVgItssK3lcpdUJRM7FkhPZdmPtR1SweWYAvNCMR2jrQSzcINC8VMU91aF3LzqbY24/fkBca1IKQRJ9wiGB6lnH4B4HePjEEThFs0JuYzxdSKXOvlPPrAA=
+ ARA:13230040|376014|10070799003|1800799024|366016|23010399003|11063799006|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: bloMtHtMBuVdSfaWxthAlYNe82ht0SMzn8F7SPMpE8ki058ys10/Gl7UEcrLhP0BJVMJzjmL43eEfZMt8N95enaEvv0hYw3R2LPTJmCQ0+JJ1A9ZV97QDW43AOxeTYriBy3hYi8pkhx4vX2ZPAByQPkLJRV+iXVMfjrS35VZw5e1esGo/T3UUd/RiW5ojKN3klmjzEpwu3ixa+5wxBWhEVz22LjR5u4rG5aHUgW5rTV+Ed6/KdLM8SujnzAW6Q4HbRneimcxrEfR8D49KVVaFCFWpRIHQoRj69Kl1KhJo6ilSPUAMcZacXDzKbvLyuSy90IPmbvZ6NxonYekV07NHtXlpn67TtLKU6MN0fDA2kL0jfcAF7bz1aOx9+98+F3MOoi6hAQfInUi2hSW0Rb+q0Ubd3RznjKwp2xMtBovr8BeCZFv/zNApGnlhqeB2E6bn/mWI542m40/VFJOAiWQLOpnNWJDCF8lsfoyM/NjWkLB/i+Il0Jq+CWWJSPXXoSjflKRkx/VGvubiE6SEu1uNGiruWX7UUg2WEhQvvmJzM4WjInXw6JOh0dYgJSz0BCzMpjtGCFANCeCTMos02Cuxo2MdZt4eymmoNnbHUOaR0JgumEPnWaPoObfojLCIb0MFh3ih0pcxHyTbOkGnF8ah0gyREkBit9tvwGnLaRK2YQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MW4PR12MB6873.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003);
+ SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VkxqVzA4S25ESXpVTXFxUXh2YnZkSFlGcUNFdGJsVjRRdTZGMFVCSEMyNkFZ?=
- =?utf-8?B?Z2FVUmJDcjBETm5ScGs1ajJVMHdndGdLQzZkS0pvM0gxeHpxajNOZGRQUFQ5?=
- =?utf-8?B?NWRYUXczbG1veVJ2eVFuOHk5QU9xVHZZTUJTY1EyYldXMW93cGxVSXdGOFJz?=
- =?utf-8?B?WE1HVFljQ0ovZlFiT0JLOWZuVTQ3UHQzZGNmajRkYnNydjc0NEpuUGx2UnJK?=
- =?utf-8?B?MUNWK0xnUVdBSmlCencxWVpGaUpaWFBTbmJ2bjhnblhBMHI2a29LeU1KSEpU?=
- =?utf-8?B?NmYxbU5xbGpaOFY2ZGtLZXRNc2ZCdzYvYVVXVzUxZGZXT1pWTUNYaEJ5RWN1?=
- =?utf-8?B?M2FJa1A0c0hVVVdUZUFQbEs4WTU3SEZtTVVhb3ZHM20vSzg3ZHAzd0FsaU9S?=
- =?utf-8?B?c1FUQkZlNDhBenVSdkNyK1E2NXp0YWZTemJBclR4cWRiZ1ozOFBDamwvbEJy?=
- =?utf-8?B?QkZtbldtTlhyY1krMDNHUm85NjlOT1Q0QTdjN0lWVGNoSDNhM3VYSG1BZGNz?=
- =?utf-8?B?OVpaQ0ZxaHFKSnJHa2lGK2xWS1NtZlV0SE4vWE9YQ25JTzVuMjhKRjRNUjdG?=
- =?utf-8?B?amZlZVh4aDJZYzVnT0dDV3BabWlqSE5PRjRKejZxTkpqd2R1T3Fac051WEZT?=
- =?utf-8?B?ZzR6ZXJQVkJUTHlwQ1Y0a1JmSWU5b1BIOFNRZjN3VWJFWmRJYnNJUEdicVlM?=
- =?utf-8?B?Y0tSNVhsdVBkVmpoTGFZZmJMZ0FvZkJwUzEwWGltUitpWmt1WXRnOEovR2ZD?=
- =?utf-8?B?K3B4YTl2Znc1QVpTOVJvRWlIZG5xNEoxY3M1UVFkekcrd2tBdFdNMEw1UzFM?=
- =?utf-8?B?aFBnVW1xNWJNQTZ1TmMvR01Xbkk5N1lDRkduNWtBQ1ZaTDcrWlZYQm40LzhW?=
- =?utf-8?B?bzVoMnMwamo2T2VaME9PcG1RWGt4UFZ4VWJGY0MyNDNISHJvYXF3ZWowTk1T?=
- =?utf-8?B?dG1GZHJhSEhhM3E2UUlUVWE1M29mYlk3Mjd4NFYvUlRoaFhPY25ac0NxY3B4?=
- =?utf-8?B?M1hTT2pyNngwbUdaSlh4SW8wbEZSNGVmS3FCTTJGNlc1UVkzczhQb2diOGYv?=
- =?utf-8?B?OGMrTFEzTWFzOHFRRGQwQUk0bmJIa2g5Zm1ELzFmanR3bGJCWmNSTGI0WDBw?=
- =?utf-8?B?VHoxYjFpUWI2NXYxM0J5NzlpRThBZXVXamZnSkh6MXRwcTVxWWhESnE4Z2F3?=
- =?utf-8?B?cEVoZ3dObjNwR3psdW9xTlFScVEwZW0xWTh2UWtDWUdrd2dWTHFzWWdQbzFI?=
- =?utf-8?B?Q0xwODYwNFZERnY4ajF1blZmS3FuMW9TdloyWXJhWXRwZTUzNU9LVkpMeVhY?=
- =?utf-8?B?YndPZjFIRk04MnZ0b0NqM1BsTStpTXpoOG5jWHJiVHFsVjdDZXlHd1B6cDRm?=
- =?utf-8?B?TTdjaXpWdkFaVGh3dzFVT3BxazZ1SlhBOXp1VFJHU2owbnhLK3drV1dDZ28r?=
- =?utf-8?B?cDZoTEpiaWRFYjNCaVlDcVpZTEFhUjcwQlFWS3AyM2JPYi9KbVZzeEtWL2lK?=
- =?utf-8?B?SnozK0tmQ2lBeVFKbkppN0VOZkF2eEdqK3FkTHdqbmx5YTU5QkJ1WjA1WWgx?=
- =?utf-8?B?c3JaaGZYYWpGTStVd0Z6OTNFTkcwZC8raW80aUYvWGpDdjQ3RldxYWYrQnlW?=
- =?utf-8?B?aFg3ckZncE9PVTREWkJ4czZNSnBiTmN1VzJZbjJaRnRBaUwyaDV0N3NCc3Vv?=
- =?utf-8?B?NUxUTkRpL3lvTURLclFPdkwrendzUWdNK1ZiM3kyVlUycXZLcVJnMTh4ODFD?=
- =?utf-8?B?aW9pYy9VZ3pBbTFGb1FhVnlwdDdmWm9GQ2tvbVBweW82SjZvRGNITGZLYXE1?=
- =?utf-8?B?S2pKUFREcHp5dEFpWkFhL21MMWRhL0FSY1EzOHlFREVTOG9jUFU4cXVRbS8v?=
- =?utf-8?B?VW82MHZBK0dYenN4Y01BTDdZQmxqWG1PODczT1FSbm5RZnZrVHc0U2tpY3do?=
- =?utf-8?B?Uk43SlBQOGdBeU13ZXFCam5kejVVSnA2cHFEekg5cERNWnhiS1FKMVJ3cnhN?=
- =?utf-8?B?THV2ZDBFMm84U25iZWxmd1k1T0Z3c2h2QW9USDdTQk12eVhITS96WEF5QmRz?=
- =?utf-8?B?Z0w4WHJNK3g3L2ZYMFA0bkpacVpMaG1jaUViaVhLbXN0VTRBeUd1ZTVlSW16?=
- =?utf-8?B?UHZtdStWUVVBVVBSaVZrUCtOMk51dnduNmg1MW1sTDJiNkowdGIrbU53TVdl?=
- =?utf-8?B?aDJkZ1ViZTZIUGNYak9sVUJLbGVwLzR4MEcyUWthZS9lNmpSRC9qRDF3d2lM?=
- =?utf-8?B?NnhMay9NYW9ZWkM3eVZvR21GaEdieG9SQXBuNDhIMmFsQ3E4UGZoSjFqb0or?=
- =?utf-8?B?SysxcHNQVkJyTVVTejRack81V2NjSGNVdXozSUcya2c3MGVEN2c2NWwxT0tC?=
- =?utf-8?Q?NwC6HPcwjZ+Z6C4LqL9rh3fblqfZh2jCYPNvGKui/hiXn?=
-X-MS-Exchange-AntiSpam-MessageData-1: a2EkVU76G/7XKw==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?emkzM1NkUVVlTXN5TzIwTk5naFpwWm9ITWQ4L3ZOT3Y3OEt3TUc2emU0ekVL?=
+ =?utf-8?B?MzBVa2VndW0vVzF4ZXdtc0pheW9xWmZuWUsyTUFDaUZkeFByNWdRN1NJUU9I?=
+ =?utf-8?B?bm0vaXBoZDNETlc2c3doOWxUSHp5eVhCT0tDUzdJREJXZkVyVGFraWZiN3pp?=
+ =?utf-8?B?WnJiUzlhd1NHRTBEQ3RtMVJTRnFXSGhhTXFkcU1qWnpESVZCVDVacDFVRTVJ?=
+ =?utf-8?B?dHEvV21TdU9hKzhjS2c0RjRsNUs2SDVYbk9QdzY4ejBGOGk3ZVlZQ2hoWHZJ?=
+ =?utf-8?B?ZVRveWduTWNXK1hnenBBRWdyVGQvd0V4T2xITFo5eGhKVDJTd2lEd0wvTkd1?=
+ =?utf-8?B?TmphRDFKeXJKdXNhTXVUMG9KdDJFQWFNU09XR1p6NEJtaE5XZEVac0JndzFY?=
+ =?utf-8?B?dzdhakdmREhVU1VOZEhkV1ZheDZ2ZWdlR051YVlQYWl5MlZoMUpKTm5yV2JP?=
+ =?utf-8?B?WVNFSmMrenNnbUJsRjV4TVRYUkxDV2oyZGQrdm9RTDFrYnEyK2d1d3dock85?=
+ =?utf-8?B?UkN5enJJZFE4RkQwYnJ4OGJxRVEyZnNmdHU5Yml3T012M0x6THMyOVRLbmxT?=
+ =?utf-8?B?MndTakNTYnV0WFZtWkJ0Y1pLb1JBU3M4elEzeVUzOHFtUmd0ZU9LdUQzSkJi?=
+ =?utf-8?B?eGlJUFZ0WVh6ME54b0RFbmdsdUxVUEp0L1dIQ1FzaXdORmRPN2ZCL1BYZXJ2?=
+ =?utf-8?B?d3Q0QnNOOFc1bzJqdlBxK3g2eHYrd0dQZXV4aFJpSnBnL2VRZzBlZmtHMXh6?=
+ =?utf-8?B?bVN4UU9nQTZobGRRWCtZVFV1cURXc0NGcDhkL0pwOURGUFNOTVJKOFozR3Iz?=
+ =?utf-8?B?djJ6RFZzazZpUVd0WTlyUUYrWU5LVmcyTFZRVFBidnNIWENyWEl1UXg3UVRQ?=
+ =?utf-8?B?aWlrY2tNWDdZMHlqUjVkZUltUzJJTjFwREdxNTljMTQ3blBIZkpTMUpQRnhh?=
+ =?utf-8?B?Yit1SWVNajk0eTRCaWdDaUU1ZCtvTGFjaTlZcVpJYnhodDV1T0hhL05Ca1Nj?=
+ =?utf-8?B?THJTMGNTd3pTTTFSaC9pTXdqc29NYkxPUFZtbFIvaUVib0hnNDNLSlI2a3hq?=
+ =?utf-8?B?OGN3K1I1SC9CanoxaUhCN1RBcWJiNzZ0ZWYvNWh4SmVwV1RPWVJXUm5xNFE2?=
+ =?utf-8?B?NHVqWmlqQW1CbWNxTnVSOUxoVWNPMzM5ejhhSEFGSE9DYWk5MjJuSkNiYU5K?=
+ =?utf-8?B?UC9nTXkweitLbUhhemZxbWZCZVpUTTFzVDhyK24wYWswS1B2UzRVcisrSzNG?=
+ =?utf-8?B?T3EvNjdjWVoyelowOTZHYlpQdXg3S0hDMlZhOTNLeHdhRkdjUklScXBnbkZQ?=
+ =?utf-8?B?TXFDVm5vdmJVdWtISk05M1BjV0xVTUwrZVEvcDhUeWc0aVVkQm9jNmNzSi9h?=
+ =?utf-8?B?L3dsWlNNVTRxRFdQbmhqTUM4UnM5ZnFJTWZ2S0VMc0g4dTZoaUpuMGs4K2Y0?=
+ =?utf-8?B?ZHh5VHJmVjRsVUxaU3FHZU8zeGZCeWI1QU8yMG9lL3hORXgvbXBqdnNqU0l1?=
+ =?utf-8?B?czNieU9QaEV6a2k5SWJEOFlpam1sM0I4WVVhZStiaDA5MUQ3eG80WFJKeTc4?=
+ =?utf-8?B?WmZkTzhJbGFxMWlQRUlWS1AxUzQ2cS9ZK21nakNwQ3dtSitQalJ5LzZoa3F2?=
+ =?utf-8?B?WUxuQmp6YlM5RXdqYVhtL2lCUU5qMW5GR2pmQmdwRVdqNm9BUlAxRFNJdGVm?=
+ =?utf-8?B?YXBZT2F6dVpvQjd5YlVUcWRmQXkvYnpudDVaZGVBSnBUd0xHaERzWlkwandj?=
+ =?utf-8?B?WVg3ejdVLzNaMDd6eDgrcHVVdlhPS3UrcGlVODNmYXFtelpsdG0xVkRoam4y?=
+ =?utf-8?B?NUdSa0lxNFVMcjJHekIyQkJFZ3BiRnpiSDM4Y1dFV1YwN2RrMTJTbUVxVG1L?=
+ =?utf-8?B?SDYwNmpXWEtLdHo2MjNneG9aVk1Cc3QyV1c3RHpldmFxN3lBK0dQNGtNYW9X?=
+ =?utf-8?B?bkMzQnlBRmRBYk9ESjQvTkpzTGpESXB3UFZyTXpud3dsVEhIQ3R4NVRPdzB6?=
+ =?utf-8?B?dng0YTR1NWxQZkM5cUVFUU5tTThaQ3JIVi81dDQwQzhFbUVkVE5OUEJaRnJh?=
+ =?utf-8?B?UnU0Y3BrZ3Ivb281T3YwdmswVWFIcXc1cmhCcmt3OTUxTktpSVVzQmNpcXBF?=
+ =?utf-8?B?SDJBN2pheTQvUVF5ZmkwK0xWNFFCSmZ1cHJCeTJqZXdiaWUxSGVkK0ordHVT?=
+ =?utf-8?B?d0pweHhTRWtoSmJFaUE4TjJqWWhZRWo1M2h1eTU4MGNkT3o4U3ZhMk1IV0Rp?=
+ =?utf-8?B?cW1BSCtCNENvUGJZU29EbDBVRkRTN0YzMjJXdHBZdXNLRFg3OGNwa2dTUWJP?=
+ =?utf-8?B?NFQ4VUIxVjVVVmE1NEkrNzg0R3NiUk5CQXhYMDYrMWFJTDl4SHZ4ZFlXNWQw?=
+ =?utf-8?Q?BBYImz4045kuNlXR7Xw3V4Fbg+gq+qqGmFOB01CD0r/ea?=
+X-MS-Exchange-AntiSpam-MessageData-1: oCgL1lgyFf2Wrg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f33776c-f036-4bc7-1065-08df4f83501f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ce10a6d-cc0e-449b-2365-08df4f83526c
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:15:51.5897 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:15:55.3278 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FF+dkKBVX4fuEPp5Hm5yv+XHdt9TmJwwphF0qfiDBAkmdvcgkNHgT/o2Qsv9EXH1XYwtJbU0VC5GPNOcMHxEmg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZvVgz2R+XtYWX7vlIUDcSTo/GGFT/7uf76enS3XRn/o+ie1DB4jtvkZYyRkXlOPuOaIpbzWy8Rxw2X2KFK/X5w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9606
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -148,78 +144,435 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These patches come from John's series switching nova-core to the r000
-GSP firmware [1]. They do not depend on the switch itself, and both the
-rest of the r000 work and the vGPU series build on them, so I would
-like to get them in soon.
+From: John Hubbard <jhubbard@nvidia.com>
 
-Patch 1 adds the r000 queue element header. It has no user yet and was
-previously posted on its own [2].
+The upcoming r000 firmware uses a new queue element header that includes
+MCTP and NVDM headers describing the type of message (RPC or GMC) that
+follows.
 
-Patch 2 moves the loading of the file referenced by a TLV into the TLV
-parser, so the r000 ucodes loader can use it.
+Add that header as the `QueueElementHeader` type, along with the two
+NVDM types that the GSP queues use and the MCTP version and NVDM vendor
+checks that validating it requires.
 
-Patches 3 to 5 prepare the log buffers code for the extra buffers of
-r000, without functional change. Patch 6 adds the LIBOS3 log buffers and
-the state monitor buffer. These buffers are valid for r570, which still
-boots with them.
+The type is written out field by field rather than wrapped around the
+generated binding, as `GSP_MSG_QUEUE_ELEMENT` keeps a 16-byte encryption
+tag, only used with confidential computing, in a union with its last two
+fields, making the binding 16 bytes larger than what the GSP expects on
+the queues. Static assertions check every field offset and the size of
+the type against the binding.
 
-Based on drm-rust-next.
+The header has no user yet: it replaces `GspMsgElement` at the transport
+level in a later patch that switches to the r000 firmware, and is built
+as dead code until then.
 
-[1] https://lore.kernel.org/20260918010719.1176945-1-jhubbard@nvidia.com
-[2] https://lore.kernel.org/20261117-msgelement-v1-1-b918ffae5e7b@nvidia.com
-
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
-Changes in v4:
-- Rebase on drm-rust-next, dropping the 6 applied patches.
-- Move the TLV loading patch before the log buffer patches.
-- Add patch 6 (LIBOS3 log buffers and state monitor buffer).
-- Link to v3: https://patch.msgid.link/20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com
-
-Changes in v3:
-- Move MCTP_MAGIC to an associated const. (Eliot)
-- Drop unneeded `#[allow(dead_code)]`. (Eliot)
-- Use `assert` instead of `static_assert` in const block. (Eliot)
-- Use `from_safe_cast` instead of `u32_as_usize`.
-- Avoid unneeded saturating add. (Eliot)
-- Remove unneeded `u32::from`. (Eliot)
-- Convert `core::result::Result` to just `Result` when moving code. (Eliot)
-- Use writer to write the init arguments. (Eliot)
-- Deconstruct `self` in `is_empty`. (Eliot)
-- Remove unneeded `map_err` in the TLV code. (Eliot)
-- Link to v2: https://patch.msgid.link/20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com
-
-Changes in v2:
-- Use an anonymous const for the queue element header checks. (Gary)
-- Import offset_of for the queue element header checks. (Gary)
-- Derive the zerocopy traits on the queue element header. (Gary)
-- Add patches 5 to 11 (log buffers, msgq TX header, TLV loading).
-- Use the defined constants in more places on patch 4.
-- Link to v1: https://patch.msgid.link/20261127-nova-r000-staging-v1-0-4eaf6e3c0942@nvidia.com
-
----
-John Hubbard (6):
-      gpu: nova-core: gsp: add the r000 queue element header
-      gpu: nova-core: firmware: tlv: add method to load the file referenced by a TLV
-      gpu: nova-core: gsp: logbuffer: add LogBuffers::init_arguments()
-      gpu: nova-core: gsp: logbuffer: make LogBuffer generic over its size
-      gpu: nova-core: gsp: logbuffer: add RetainedLogBuffers::is_empty()
-      gpu: nova-core: gsp: logbuffer: add LIBOS3 log buffers and state monitor buffer
-
- drivers/gpu/nova-core/firmware/gsp.rs            |  15 +-
- drivers/gpu/nova-core/firmware/tlv.rs            |  40 ++++-
- drivers/gpu/nova-core/gsp.rs                     |  60 +++++---
  drivers/gpu/nova-core/gsp/fw.rs                  | 177 ++++++++++++++++++++++-
  drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs |  97 +++++++++++++
- drivers/gpu/nova-core/gsp/logbuffer.rs           | 127 ++++++++++++++--
  drivers/gpu/nova-core/mctp.rs                    |  27 +++-
- 7 files changed, 489 insertions(+), 54 deletions(-)
----
-base-commit: 3adb5e862907afa3d6793e06b882937cce33e6d0
-change-id: 20261127-nova-r000-staging-905c7f559e47
+ 3 files changed, 298 insertions(+), 3 deletions(-)
 
-Best regards,
---  
-Alexandre Courbot <acourbot@nvidia.com>
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index e3b8f77b1869..86cf62edec2b 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -33,6 +33,11 @@
+     },
+ };
+ 
++use zerocopy_derive::{
++    Immutable,
++    KnownLayout, //
++};
++
+ use crate::{
+     bounded_enum,
+     fb::{
+@@ -51,6 +56,11 @@
+         },
+         GSP_PAGE_SIZE,
+     },
++    mctp::{
++        MctpHeader,
++        NvdmHeader,
++        NvdmType, //
++    },
+     num::{
+         self,
+         FromSafeCast, //
+@@ -830,7 +840,7 @@ pub(crate) fn msg_length(&self) -> usize {
+         size_of::<Self>() + self.rpc_header().rpc_length()
+     }
+ 
+-    /// Returns the number of elements (i.e. memory pages) used by this message.
++    /// Returns the number of slots (i.e. memory pages) used by this message.
+     pub(crate) fn element_count(&self) -> u32 {
+         self.inner.elemCount
+     }
+@@ -896,6 +906,171 @@ pub(crate) fn function(&self) -> Result<MsgFunction, u32> {
+     }
+ }
+ 
++/// Header opening every element of the r000 GSP queues.
++///
++/// A queue element is laid out as follows:
++///
++/// ```text
++///     +------------------------------------+
++///     | Queue element header               |  QueueElementHeader: MCTP magic, element length,
++///     |                                    |  MCTP header, NVDM header, message length.
++///     +------------------------------------+
++///     | Message header                     |  RPC header or GMC API header. The NVDM type
++///     |                                    |  selects between the two.
++///     +------------------------------------+
++///     | Payload                            |  Message-specific data.
++///     +------------------------------------+
++/// ```
++///
++/// This is the `noEncryption` layout of the `GSP_MSG_QUEUE_ELEMENT` binding. That binding keeps
++/// a 16-byte encryption tag, used only with confidential computing, in a union with the two
++/// trailing fields of the queue element header, so wrapping the binding would make every element
++/// 16 bytes larger than what the GSP expects. The fields are therefore declared again here, with
++/// their offsets checked against the binding.
++#[repr(C)]
++#[derive(FromBytes, IntoBytes, Immutable, KnownLayout)]
++pub(crate) struct QueueElementHeader {
++    /// Always [`Self::MCTP_MAGIC`].
++    mctp_magic: u32,
++    /// Length in bytes of the whole element, this header included.
++    ///
++    /// Under confidential computing the GSP pads elements out to whole queue slots, so this can
++    /// be larger than `nvdm_payload_size` plus the size of this header, but never smaller.
++    mctp_payload_size: u32,
++    /// MCTP transport header of the element.
++    mctp_header: MctpHeader,
++    /// NVDM header of the message.
++    nvdm_header: NvdmHeader,
++    /// Length in bytes of the message following this header: the message header and its
++    /// payload.
++    nvdm_payload_size: u32,
++    reserved: u32,
++}
++
++// Static validation of `QueueElementHeader` against its bindings type.
++const _: () = {
++    use core::mem::offset_of;
++
++    // Offsets of `QueueElementHeader`'s fields
++
++    assert!(
++        offset_of!(QueueElementHeader, mctp_magic)
++            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpMagic)
++    );
++    assert!(
++        offset_of!(QueueElementHeader, mctp_payload_size)
++            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpPayloadSize)
++    );
++    assert!(
++        offset_of!(QueueElementHeader, mctp_header)
++            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, mctpHeader)
++    );
++    assert!(
++        offset_of!(QueueElementHeader, nvdm_header)
++            == offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, nvdmHeader)
++    );
++
++    /// The `noEncryption` member of the union of `GSP_MSG_QUEUE_ELEMENT`, which holds the two
++    /// trailing fields of [`QueueElementHeader`].
++    type QueueElementNoEncryption = r000_00::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_2;
++
++    // Offsets of fields under [`QueueElementNoEncryption`] within `GSP_MSG_QUEUE_ELEMENT`.
++
++    const QUEUE_ELEMENT_NO_ENCRYPTION_OFFSET: usize =
++        offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT, __bindgen_anon_1)
++            + offset_of!(r000_00::GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1, noEncryption);
++
++    assert!(
++        offset_of!(QueueElementHeader, nvdm_payload_size)
++            == QUEUE_ELEMENT_NO_ENCRYPTION_OFFSET
++                + offset_of!(QueueElementNoEncryption, nvdmPayloadSize)
++    );
++    assert!(
++        offset_of!(QueueElementHeader, reserved)
++            == QUEUE_ELEMENT_NO_ENCRYPTION_OFFSET + offset_of!(QueueElementNoEncryption, reserved)
++    );
++
++    // Ensure the size of `QueueElementHeader` matches the `noEncryption` layout.
++
++    assert!(
++        size_of::<QueueElementHeader>()
++            == QUEUE_ELEMENT_NO_ENCRYPTION_OFFSET + size_of::<QueueElementNoEncryption>()
++    );
++};
++
++#[expect(dead_code)]
++impl QueueElementHeader {
++    /// First word of every r000 queue element: `"MCTP"` in ASCII.
++    const MCTP_MAGIC: u32 = 0x4D43_5450;
++
++    /// Creates the queue element header of an element carrying a message of NVDM type `nvdm_type`
++    /// and `message_len` bytes, message header included.
++    ///
++    /// # Errors
++    ///
++    /// - `EOVERFLOW` if a length does not fit its 32-bit field.
++    pub(crate) fn init(nvdm_type: NvdmType, message_len: usize) -> impl Init<Self, Error> {
++        try_init!(QueueElementHeader {
++            mctp_magic: Self::MCTP_MAGIC,
++            mctp_payload_size: size_of::<Self>()
++                .checked_add(message_len)
++                .ok_or(EOVERFLOW)?
++                .try_into()
++                .map_err(|_| EOVERFLOW)?,
++            mctp_header: MctpHeader::single_packet(),
++            nvdm_header: NvdmHeader::new(nvdm_type),
++            nvdm_payload_size: message_len.try_into().map_err(|_| EOVERFLOW)?,
++            reserved: 0,
++        })
++    }
++
++    /// Returns the length of the whole element, this header included.
++    pub(crate) fn element_len(&self) -> usize {
++        usize::from_safe_cast(self.mctp_payload_size)
++    }
++
++    /// Returns the length of the message following this header, message header included.
++    pub(crate) fn message_len(&self) -> usize {
++        usize::from_safe_cast(self.nvdm_payload_size)
++    }
++
++    /// Returns the number of slots (i.e. memory pages) used by this element.
++    pub(crate) fn element_count(&self) -> u32 {
++        self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
++    }
++
++    /// Returns the NVDM type of the message following this header, or `EINVAL` if it is not a
++    /// known one.
++    pub(crate) fn nvdm_type(&self) -> Result<NvdmType> {
++        self.nvdm_header.nvdm_type()
++    }
++
++    /// Validates the framing of the element.
++    ///
++    /// # Errors
++    ///
++    /// - `EIO` if the magic, the MCTP version or the NVDM vendor is wrong, or if the element
++    ///   length is smaller than this header and the message together, or larger than the
++    ///   maximum element size.
++    pub(crate) fn validate(&self) -> Result {
++        if self.mctp_magic != Self::MCTP_MAGIC
++            || !self.mctp_header.has_expected_version()
++            || !self.nvdm_header.has_nvidia_vendor()
++        {
++            return Err(EIO);
++        }
++
++        let element_len = self.element_len();
++        if element_len < size_of::<Self>() + self.message_len()
++            || element_len > GSP_MSG_QUEUE_ELEMENT_SIZE_MAX
++        {
++            return Err(EIO);
++        }
++
++        Ok(())
++    }
++}
++
+ bounded_enum! {
+     /// Commands of the GMC API.
+     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
+index 552299c98169..959e397c26aa 100644
+--- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
++++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
+@@ -30,6 +30,49 @@ fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+         fmt.write_str("__IncompleteArrayField")
+     }
+ }
++#[repr(C)]
++pub struct __BindgenUnionField<T>(::core::marker::PhantomData<T>);
++impl<T> __BindgenUnionField<T> {
++    #[inline]
++    pub const fn new() -> Self {
++        __BindgenUnionField(::core::marker::PhantomData)
++    }
++    #[inline]
++    pub unsafe fn as_ref(&self) -> &T {
++        ::core::mem::transmute(self)
++    }
++    #[inline]
++    pub unsafe fn as_mut(&mut self) -> &mut T {
++        ::core::mem::transmute(self)
++    }
++}
++impl<T> ::core::default::Default for __BindgenUnionField<T> {
++    #[inline]
++    fn default() -> Self {
++        Self::new()
++    }
++}
++impl<T> ::core::clone::Clone for __BindgenUnionField<T> {
++    #[inline]
++    fn clone(&self) -> Self {
++        *self
++    }
++}
++impl<T> ::core::marker::Copy for __BindgenUnionField<T> {}
++impl<T> ::core::fmt::Debug for __BindgenUnionField<T> {
++    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
++        fmt.write_str("__BindgenUnionField")
++    }
++}
++impl<T> ::core::hash::Hash for __BindgenUnionField<T> {
++    fn hash<H: ::core::hash::Hasher>(&self, _state: &mut H) {}
++}
++impl<T> ::core::cmp::PartialEq for __BindgenUnionField<T> {
++    fn eq(&self, _other: &__BindgenUnionField<T>) -> bool {
++        true
++    }
++}
++impl<T> ::core::cmp::Eq for __BindgenUnionField<T> {}
+ pub type __u8 = ffi::c_uchar;
+ pub type __u16 = ffi::c_ushort;
+ pub type __u32 = ffi::c_uint;
+@@ -39,6 +82,60 @@ fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+ pub type u32_ = __u32;
+ pub type u64_ = __u64;
+ #[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct GSP_MSG_QUEUE_ENCRYPTION_TAG {
++    pub authTagBuffer: [u8_; 16usize],
++}
++#[repr(C)]
++#[derive(MaybeZeroable)]
++pub struct GSP_MSG_QUEUE_ELEMENT {
++    pub mctpMagic: u32_,
++    pub mctpPayloadSize: u32_,
++    pub mctpHeader: u32_,
++    pub nvdmHeader: u32_,
++    pub __bindgen_anon_1: GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1,
++}
++#[repr(C)]
++#[derive(MaybeZeroable)]
++pub struct GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1 {
++    pub withEncryption: __BindgenUnionField<GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_1>,
++    pub noEncryption: __BindgenUnionField<GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_2>,
++    pub bindgen_union_field: [u32; 6usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, MaybeZeroable)]
++pub struct GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_1 {
++    pub encryptionTag: GSP_MSG_QUEUE_ENCRYPTION_TAG,
++    pub nvdmPayloadSize: u32_,
++    pub reserved: u32_,
++    pub payload: __IncompleteArrayField<u8_>,
++}
++#[repr(C)]
++#[derive(Debug, Default, MaybeZeroable)]
++pub struct GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1__bindgen_ty_2 {
++    pub nvdmPayloadSize: u32_,
++    pub reserved: u32_,
++    pub payload: __IncompleteArrayField<u8_>,
++}
++impl Default for GSP_MSG_QUEUE_ELEMENT__bindgen_ty_1 {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++impl Default for GSP_MSG_QUEUE_ELEMENT {
++    fn default() -> Self {
++        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
++        unsafe {
++            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
++            s.assume_init()
++        }
++    }
++}
++#[repr(C)]
+ #[derive(MaybeZeroable)]
+ pub struct GMCAPI_HEADER {
+     pub command: u32_,
+diff --git a/drivers/gpu/nova-core/mctp.rs b/drivers/gpu/nova-core/mctp.rs
+index f62e79f56b05..e1331337f9af 100644
+--- a/drivers/gpu/nova-core/mctp.rs
++++ b/drivers/gpu/nova-core/mctp.rs
+@@ -13,6 +13,11 @@
+     prelude::*, //
+ };
+ 
++use zerocopy_derive::{
++    Immutable,
++    KnownLayout, //
++};
++
+ use crate::{
+     bounded_enum,
+     num, //
+@@ -28,11 +33,16 @@ pub(crate) enum NvdmType with TryFrom<Bounded<u32, 8>> {
+         Cot = 0x14,
+         /// FSP command response.
+         FspResponse = 0x15,
++        /// RPC message to or from GSP-RM.
++        RmRpc = 0x25,
++        /// GMC (GPU Management Controller) API message to or from GSP-RM.
++        GmcApi = 0x26,
+     }
+ }
+ 
+ bitfield! {
+     /// MCTP transport header for NVIDIA firmware messages.
++    #[derive(FromBytes, IntoBytes, Immutable, KnownLayout)]
+     pub(crate) struct MctpHeader(u32) {
+         /// Start-of-message bit.
+         31:31 som;
+@@ -67,6 +77,11 @@ pub(crate) fn single_packet() -> Self {
+     pub(crate) fn is_single_packet(self) -> bool {
+         self.som().into_bool() && self.eom().into_bool()
+     }
++
++    /// Returns `true` if this MCTP header carries the version that this driver uses.
++    pub(crate) fn has_expected_version(self) -> bool {
++        self.version() == Self::VERSION
++    }
+ }
+ 
+ /// MCTP message type for PCI vendor-defined messages.
+@@ -74,6 +89,7 @@ pub(crate) fn is_single_packet(self) -> bool {
+ 
+ bitfield! {
+     /// NVIDIA Vendor-Defined Message header over MCTP.
++    #[derive(FromBytes, IntoBytes, Immutable, KnownLayout)]
+     pub(crate) struct NvdmHeader(u32) {
+         /// NVDM message type.
+         31:24 nvdm_type ?=> NvdmType;
+@@ -93,10 +109,17 @@ pub(crate) fn new(nvdm_type: NvdmType) -> Self {
+             .with_nvdm_type(nvdm_type)
+     }
+ 
+-    /// Validates this header against the expected NVIDIA NVDM format and type.
+-    pub(crate) fn validate(self, expected_type: NvdmType) -> bool {
++    /// Returns `true` if this NVDM header belongs to a PCI vendor-defined message from NVIDIA.
++    ///
++    /// The GPU firmware only ever sends such messages, so a mismatch is a sign of corruption.
++    pub(crate) fn has_nvidia_vendor(self) -> bool {
+         u8::from(self.msg_type()) == MSG_TYPE_VENDOR_PCI
+             && u16::from(self.vendor_id()) == Vendor::NVIDIA.as_raw()
++    }
++
++    /// Validates this header against the expected NVIDIA NVDM format and type.
++    pub(crate) fn validate(self, expected_type: NvdmType) -> bool {
++        self.has_nvidia_vendor()
+             && matches!(self.nvdm_type(), Ok(nvdm_type) if nvdm_type == expected_type)
+     }
+ }
+
+-- 
+2.56.1
 
