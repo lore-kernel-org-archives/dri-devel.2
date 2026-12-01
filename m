@@ -2,89 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE286606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC9F606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=TcyOB0Yh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMKpce/y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A035710FFDB;
-	Wed,  2 Dec 2026 09:30:28 +0000 (UTC)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
- [209.85.218.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5510610E0FF
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:22 +0000 (UTC)
-Received: by mail-ej1-f44.google.com with SMTP id
- a640c23a62f3a-c4d427836e9so1546666966b.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 95A7210FFD7;
+	Wed,  2 Dec 2026 09:30:31 +0000 (UTC)
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com
+ [209.85.208.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67E3D10F9DB
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:11:41 +0000 (UTC)
+Received: by mail-lj1-f176.google.com with SMTP id
+ 38308e7fff4ca-3ae85add4ceso87613251fa.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 07:11:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796137899; cv=none;
+ d=google.com; s=arc-20260327;
+ b=mJ/SHB6kKgpvtPe+CR7NZKCKKK9XA+On77PBN74F5YXF2+Emho3XRnMj+0yL/JMM/k
+ ch7kDZLWMpuY60xjz4NgyFKlQ86Pn2N5eGSgojhpNIbHyENR1tb8iejdFTbRaffa2EdW
+ UO6/6fFYj5B0P/zJYuvCjVq17IOIICI0NNJ0jHm+IOZ4SGxri8pItyu7uesPyuQeIP/4
+ FPpulPQLkebakIAybTsyHf7Uk9Y7upDFTKPqWQlauAktHj7MWMNmgxtVEe/7/aX7zliw
+ Ozx381qtvPd/scaD1ZqKCv8abIkhwoZETBDr5uM6UE4V2uE1zyihfsdvMFKZBGXX5d9p
+ oy5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=c6tXJz2UfFNZk0wJs2P4qaU2gB1oBD2dKGtpp/UPb6I=;
+ fh=BMfAMEEnkgybaoi5zUisN2TpmdEWg7DQByOLRp719pA=;
+ b=sTcTNz+fbapqo8KvNxD3rsP/nxu2B8I2Flful8JXKXwpF15efmcSdAbTHEjKMv/amr
+ VEaLJ6SZ3eebOwCl4XxmkjqGk7MiCFXLueY41iRNZsA6e8KXLLKcZOF8YAjXPgy2KzW2
+ NKdUIBs+uUi/wISjkDccXhpadqR+dkGD8Xv7MzbClCOxNI9bt/BC8kyQ8olvvk0nzg4n
+ qOZTHS2dnTOVEvgNejrRQknUVOKvIVobSqmJRXeRXYUMUunL2Lj+sedyNytBp9lStcAH
+ Cpxk+gpBdBezmWweYJrsak47amkm6deJ7BYvgC7J6JWgu6XA/v2mRn6ryokW56OTgIHr
+ mjvQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=arduino.cc; s=google; t=1796130740; x=1796735540; darn=lists.freedesktop.org;
- h=content-type:mime-version:message-id:date:subject:cc:to:from:from
+ d=gmail.com; s=20260707; t=1796137899; x=1796742699; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=JrscRX5CJQ5JYOwhJ4KsIaAKWJ1fJVZUGfB/9CLpevA=;
- b=TcyOB0YhJbS50+gtNQHK6BkHTSkqNL08M904DXW4S1S2u3mVa5psbwl1409FyhXz+N
- qQcVXny6sf3pNXIe7xJxw1UYnETKlIUSso/a6PzyqMlIkRtRMPX6oKSuIg1B5VAvSQo1
- 5QcnkWlpWzNgBVr6xuVudbEPpysSbEWLs5pMM=
+ bh=c6tXJz2UfFNZk0wJs2P4qaU2gB1oBD2dKGtpp/UPb6I=;
+ b=LMKpce/ya9C8iPOVOIHdqK6rr4e0UU+mhHKmTbuxANg9HL47lhoQGzYj0CWsJYkFwN
+ aSEOcOdy7O1gKnPY8V/zsMbs71VFkwAerGsuQjHb3naUpET00qiJZBxKuTlDdcHoy+6t
+ ACYInS27O4++9ACTXHsa7rxo0bZ1SoJxeVkdWfVOINGptfH7wHQMjOVISh88rjYcu04O
+ C4bvOaB4oO9JwIGN26veJFsaepVGwYliqhuZ+m0ay/O5YNLBIGbI1NArjvycedXmL23S
+ 1W/cYvY9GTOA4/Eo81ox786vexL6X9+1N71HTaHXshMdBcGRWegiWJNXvQa5J40wg9Dr
+ t5AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796130740; x=1796735540;
- h=content-type:mime-version:message-id:date:subject:cc:to:from
+ d=1e100.net; s=20260707; t=1796137899; x=1796742699;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=JrscRX5CJQ5JYOwhJ4KsIaAKWJ1fJVZUGfB/9CLpevA=;
- b=DBTl8CnAQZFi/r0BUkFdOBg7hQAUu61szXrx1CplP6z8+PyHNoziG7kyX7NjtDQ1Oo
- BD+d01vAEGPZdC6YpzK97piVUGwK4G0975cwJugjLAOAoq13tCZF50yc6t6OGnLhDtZP
- wipJqvCkl2Lkw9JCk0v6tS5V4G7dgRmff0jpiXKcm/xm9gSToIa6+UcLiNTgvlBIkiA+
- EPSYropMuiLtDXWdKeSxpUki9SJEWkM8ZC5aftHdhM82lsokzYN2t0Or+nuiBUIZmDsZ
- uosWEFVlKguQqzDVJ+Vojf8pljzteYTVIye5xx25Dg87GrO65Ub5n+Pq6WO1H2O4PWna
- cSrA==
+ bh=c6tXJz2UfFNZk0wJs2P4qaU2gB1oBD2dKGtpp/UPb6I=;
+ b=0Ymh3j+x/UHwOI8JXXRiHuNJoQV8jvprCKGqyVFiB94z60u3stJmgQNMH7z9QBU2Zj
+ kB+8tBl2QZ5kz8RbD8UOaD6qDKXAkxzSJ4XjCCq1Htr+evMgLtFFU+G21kr+ZEKTF7Rp
+ QaagM0digIgtzRTkpD3ihfrCIcoFFHdol93qKqIl9D/zdqE45VM4rlpCIXyc5eCEV7We
+ CJ1yCyoahaULFLliHCaTeoa47HQr712oYP3jK5dx73nAI26j7KibURlEWbEgcwcThMJX
+ mOmIep1YtZXPwpuuBNcjypTlhc9SVt2KZQ7tzIN/sDM5mIhrNvNmylz/eY2UqzXjlm84
+ qUXQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHOclUruPFG9KjI6bn6N+zYbc0tebQTPsIfbF13+F/xYzOY/BtF07maviG/3tY+OlkRhUMUHBhq1LQ=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8j3MVu9O3jpZtY1kl5pyaRsZr5zqVtjBpXI6hCLMCOscjwfjvV
- XvswiLcgXB1j9Sw96TsBvy4JGJIQmOFCT7RPfRgjNckB/ZAnIN/np0KTzknPg7Hw5bd7dTzBmKM
- Vq07YRKaDH0+ZY+1wZJHDAPlLJUz+zpPcFcEa0eSp07Y/TXMEIu1urtNfRRqdw0E=
-X-Gm-Gg: AZFdTZeBRcZxY8WrnxIzbhThWVVWP4wT/da6SR6wyyBhFjo3Prxl4vdmIPzLaL6eMpf
- ZAWZRuACX4mZEPsOhgJmRQ466DS4rZW1/XkwMrN+taufHSkc4KUw3ZpQSdru7aoJvLWJhBHB0F5
- gZldGjWrycf0c50Wd2oB8ou7xD1iTPJBwFU3oKPsp/Paj4RSc7UA95tRNsRY62nNru7SIqaB+nX
- b3wLS88fic/Hy9LeZBtTYBQ9PqgJShoU7oxVdX0ocd/hPkza3Sc5Mlu+QQ6INE7lQO0ZPWJJNgT
- U6NDd8E3MhINENH+cYpPLTca9cfIS8E8vQzEFPkxwjWKL6bbCjxwgfIFIY4bgUAQYKJXhABPQ9d
- /7lVjaaZR8cAJPmlcolC7fee4VCg7rk95gcSG6FbmZDeM47zUVrq19jn4Npxn15LXW5GhIHF2Mo
- y97wm4z6KKe7FyRUm7cCRxFvS0V82GAQVMPPRTa0TNL0fdpq0zBNeRKf9a7CLOHxdNtPgqVH3s8
- /imVkOqHPtBK/rkBhqkUnylPB+5FvRPQ5c5Bkyn/xQNJklAfOWX76rwClKFqhb1htIU7J/N1sjk
- WKVEqDsRePtMXBZ2RkDO6uN1FAbZ8DhfqSKuNUALoFGSm23PF40uBTOZGsLywA==
-X-Received: by 2002:a17:906:785:b0:c43:ae92:9ad with SMTP id
- a640c23a62f3a-c513a999796mr2378745566b.17.1796130740370; 
- Tue, 01 Dec 2026 05:12:20 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:12:19 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- Xin Ji <xji@analogixsemi.com>, Alexey Klimov <alexey.klimov@linaro.org>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu.kernel@arduino.cc>
-Subject: [PATCH 0/6] arm64: qcom: Arduino UNO Q: DisplayPort audio playback
-Date: Tue,  1 Dec 2026 14:12:03 +0100
-Message-ID: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
+ AL+hErE6FZ0M/fJestuZRwSyXQAYUxGwSsq6yGcNFEiwLwsqYHZUQFbn5esGYqjr94myn+vRDNkdYCmfEtE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9XFtEBwm+QHn7zmmvK9tye+WDEoRGQnIFO4kNuV8wDinToZ02O
+ JUOCIHUj5srHU63jhCBWRgGrA2c8AVFUrUQOOT+RlpU/FeMFakFP5WfttgChkQBA8YQX+OaQWL8
+ 2ukYKImW/hZvx59y/cLhGiN/6tU+tizc=
+X-Gm-Gg: AZFdTZft3oDpx1Hbq4cjjOw0+h96zJc3V2KMetrj5Iyl6AAO54edZe7DKZI+TQglvZK
+ oZgJm27xuyHMuWDHnO6wSfm4/S5vnzuDNs4QjSCp19q9vXQ7SZDTG1CFEoJufSOYXIfkc3PhXoz
+ RF0ImgR84JuD32MJ/B9cvMiCw9MwrwGZtRU9iNxi9KIhaAW/v1e6NcEW+7hLXdPwW2wZp5BOEmW
+ 4KXx/+oH57H4NBrr+HvPjoEoicnJSJqyfjjkyFAMekGSzKiN2HVSI2t4l0bu7b+wRFndlf+IisX
+ 3Eu/HDJ4IUjGB7UoFE6bpIMdddjUVKGIIvEEyYVKiOCLwtVajYRzg1kvvy+3ZrNnmZ65zZLV3lY
+ geBXAcP+GsFZbdAyKLf63rqBFFTaVI8eGPTIJSe8+LFTmff/Z41DX06bF+QEydOaA+BhcN98PpR
+ 57oFi8Pgi6pPcr/i5xT/8eKBgZNupiiR2HYm8VHQLMFn7fmvJS4HQLAC22lOkxAPlKVSGcpBnPb
+ QnLj1tjHySrBQId9/uac2lbk6q3kM/orhSB
+X-Received: by 2002:a05:6512:3f03:b0:5c0:3996:4cef with SMTP id
+ 2adb3069b0e04-5c1bc80748cmr11193987e87.19.1796137898854; Tue, 01 Dec 2026
+ 07:11:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
+From: Beri Levi <berilevi@gmail.com>
+Date: Tue, 1 Dec 2026 15:11:27 +0000
+X-Gm-Features: Aa3M54oDKcoqiZjMUdhfluAqR25ENowV1AJXnA521dyezRZPGsfPKDu4bkJdZhE
+Message-ID: <CAMCLCh2C8yueZiXTQPFyH=rZ3n4=DEa02-HMAAP1ZZP1fAs4=g@mail.gmail.com>
+Subject: Re: [PATCH v2] misc: fastrpc: fix fastrpc_user leak on abnormal
+ process exit
+To: rene@renesp.com.br
+Cc: srini@kernel.org, ekansh.gupta@oss.qualcomm.com, anandu.e@oss.qualcomm.com,
+ gregkh@linuxfoundation.org, arnd@arndb.de, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Content-Type: multipart/alternative; boundary="0000000000006dccf6066193f13c"
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,107 +101,78 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
-through an ANX7625 bridge. The bridge takes audio on an I2S input wired
-to the LPASS Secondary MI2S interface. This series adds DP audio
-playback on top of the sound card support for the board that is already
-in linux-next.
+--0000000000006dccf6066193f13c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The ANX7625 has its I2S channel length fixed to 32 bits, while the MI2S
-backends of the sm8250 machine driver always run with 16-bit slots and
-a fixed 1.536 MHz bit clock. The board therefore needs a way to ask for
-32-bit slots, and the rest of the path has to accept them.
+Hi Ren=C3=AA,
 
-Patches 1-2 are fixes for bugs found while bringing the board up. They
-do not depend on the rest of the series and can be picked on their own:
+We independently hit and debugged this exact circular kref leak (introduced
+by e85eb5feca8e) on a Snapdragon X Plus (x1p42100 / Purwa, Lenovo
+IdeaCentre Mini 01Q8X10) running 7.3.0-38-qcom-x1e while stressing the
+Hexagon v73 CDSP with multi-session llama.cpp NPU workloads.
 
- - 1: register frontend DAI links before backend ones. The board DT
-      lists its backend links first, and without this patch the card
-      does not register here ("Failed to add route ...", card -19).
- - 2: out of bounds write in pm4125 when a compander switch is set.
+Before applying the fix:
+- Whenever a process aborted (SIGABRT/SIGKILL) while holding large
+  FASTRPC_IOCTL_MEM_MAP DMA-buf mappings and an interrupted invoke
+  (-ERESTARTSYS) left on fl->pending, fastrpc_user_free() never ran.
+- ~10 GiB of system RAM remained permanently pinned after process exit,
+  and the recycled compute-cb SMMU context bank stayed permanently
+  exhausted (all subsequent FASTRPC_IOCTL_MEM_MAP calls failed with
+  -ENOMEM until reboot).
 
-Patch 3 lets a board run an MI2S backend with 32-bit slots: the sm8250
-machine driver takes the slot width from dai-tdm-slot-width in the cpu
-node of the dai-link and derives the bit clock from the stream
-parameters. Without the property nothing changes for existing boards.
-The MI2S playback DAIs already accept S24_LE and S32_LE since
-commit e03e85ff7500 ("ASoC: qcom: q6dsp: add S24_LE and S32_LE to MI2S
-playback DAIs").
+After draining fl->pending in fastrpc_device_release() (and moving
+fastrpc_session_free(fl->cctx, fl->sctx) into fastrpc_user_free() so the
+SMMU context bank is not recycled until fl->maps are actually unmapped):
+- Repeated intentional aborts leaked 0.0 GiB of RAM and left compute-cb
+  SMMU IOVA completely clean; subsequent HTP0 runs succeeded immediately.
 
-Patches 4-5 are for the ANX7625: the binding allows #sound-dai-cells
-and the driver accepts a 32-bit sample width.
+One review note to double-check on v2:
+- If an in-flight DSP response is still pending when
+fastrpc_device_release()
+  returns (holding the last kref on fl until the rpmsg callback/workqueue
+  finishes), keeping fastrpc_session_free(cctx, fl->sctx) in
+  fastrpc_device_release() can recycle the compute-cb SMMU context bank
+  before fastrpc_user_free() unmaps fl->maps. Moving fastrpc_session_free()
+  into fastrpc_user_free() (after fl->maps are put) closes that window too.
 
-Patch 6 describes the DP audio path in the board DT. An overlay that
-takes the DSI output away from the ANX7625 (a DSI panel) must also
-disable &dp_audio_link, otherwise the sound card waits for the missing
-codec and does not register at all.
+Thanks for fixing this!
 
-There are no build dependencies between the ASoC, drm/bridge and DT
-parts. Patch 6 needs patch 4 to pass dtbs_check, and patches 3 and 5
-for the link to work at runtime.
+--0000000000006dccf6066193f13c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Tested on the Arduino UNO Q on next-20261127, which includes the 24-bit
-fix for q6asm, commit f29b683543cc ("ASoC: qcom: q6asm: fix 24-bit PCM
-level via media format V4/V5"):
+<div dir=3D"ltr">Hi Ren=C3=AA,<br><br>We independently hit and debugged thi=
+s exact circular kref leak (introduced<br>by e85eb5feca8e) on a Snapdragon =
+X Plus (x1p42100 / Purwa, Lenovo<br>IdeaCentre Mini 01Q8X10) running 7.3.0-=
+38-qcom-x1e while stressing the<br>Hexagon v73 CDSP with multi-session llam=
+a.cpp NPU workloads.<br><br>Before applying the fix:<br>- Whenever a proces=
+s aborted (SIGABRT/SIGKILL) while holding large<br>=C2=A0 FASTRPC_IOCTL_MEM=
+_MAP DMA-buf mappings and an interrupted invoke<br>=C2=A0 (-ERESTARTSYS) le=
+ft on fl-&gt;pending, fastrpc_user_free() never ran.<br>- ~10 GiB of system=
+ RAM remained permanently pinned after process exit,<br>=C2=A0 and the recy=
+cled compute-cb SMMU context bank stayed permanently<br>=C2=A0 exhausted (a=
+ll subsequent FASTRPC_IOCTL_MEM_MAP calls failed with<br>=C2=A0 -ENOMEM unt=
+il reboot).<br><br>After draining fl-&gt;pending in fastrpc_device_release(=
+) (and moving<br>fastrpc_session_free(fl-&gt;cctx, fl-&gt;sctx) into fastrp=
+c_user_free() so the<br>SMMU context bank is not recycled until fl-&gt;maps=
+ are actually unmapped):<br>- Repeated intentional aborts leaked 0.0 GiB of=
+ RAM and left compute-cb<br>=C2=A0 SMMU IOVA completely clean; subsequent H=
+TP0 runs succeeded immediately.<br><br>One review note to double-check on v=
+2:<br>- If an in-flight DSP response is still pending when fastrpc_device_r=
+elease()<br>=C2=A0 returns (holding the last kref on fl until the rpmsg cal=
+lback/workqueue<br>=C2=A0 finishes), keeping fastrpc_session_free(cctx, fl-=
+&gt;sctx) in<br>=C2=A0 fastrpc_device_release() can recycle the compute-cb =
+SMMU context bank<br>=C2=A0 before fastrpc_user_free() unmaps fl-&gt;maps. =
+Moving fastrpc_session_free()<br>=C2=A0 into fastrpc_user_free() (after fl-=
+&gt;maps are put) closes that window too.<br><br>Thanks for fixing this!<br=
+></div>
 
- - The I2S bus captured with a logic analyser: S16_LE, S24_3LE and
-   S32_LE reach the bridge bit-exact, MSB aligned in the 32-bit slots,
-   with a 3.072 MHz bit clock. S32_LE keeps all 32 bits.
- - S16_LE, S24_3LE and S32_LE at the same level on a DP monitor, left
-   and right correct, also through PipeWire, which now picks S32_LE.
- - 20 stop/prepare cycles of an open stream, 44.1 kHz resampled by the
-   DSP, and DP and headphones playing at the same time.
- - Headphone playback and headset microphone capture still work, at
-   16 and 24 bits.
- - With the DP link disabled by an overlay, the card registers without
-   it and the analog paths still work.
-
-Only this board was tested. Other users of the sm8250 machine driver
-keep S16_LE and a 1.536 MHz bit clock, but the clock is now set in
-hw_params instead of startup.
-
-Riccardo Mereu (4):
-  ASoC: codecs: pm4125: add compander channels to the RX channel table
-  ASoC: qcom: sm8250: support 32-bit MI2S slots
-  dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
-  arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
-
-Srinivas Kandagatla (2):
-  ASoC: qcom: common: setup fe dais before be dais
-  drm/bridge: anx7625: accept 32-bit I2S sample width
-
- .../display/bridge/analogix,anx7625.yaml      |   4 +
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/qrb2210-arduino-imola.dts   |  43 +++++
- drivers/gpu/drm/bridge/analogix/anx7625.c     |   1 +
- sound/soc/codecs/pm4125-sdw.c                 |   2 +
- sound/soc/qcom/common.c                       | 182 +++++++++++-------
- sound/soc/qcom/sm8250.c                       | 114 ++++++-----
- 7 files changed, 216 insertions(+), 131 deletions(-)
-
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.56.1
-
-
--- 
-
-
-
-
-
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
+--0000000000006dccf6066193f13c--
