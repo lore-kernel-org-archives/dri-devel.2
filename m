@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA28A606A6AD
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 23:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8C1606CB58
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 23:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpEEQq/z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L5DF2Bql
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC33E10FE03;
-	Tue,  1 Dec 2026 23:49:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E92E10EB26;
+	Tue,  1 Dec 2026 23:49:59 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A90B510FE02;
- Tue,  1 Dec 2026 23:49:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE29910FE02;
+ Tue,  1 Dec 2026 23:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796168988; x=1827704988;
+ t=1796168993; x=1827704993;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=+bcPxn5nBYDzDnm5u1yPTxCbOoJME3ALNGPsW+2ZQfU=;
- b=jpEEQq/zzYhE13gwupkurZByeis8Y+f3wHCERgKpmUKTUDWSsaH7j5di
- 82kRW9QeODyN7R2kgV8WlJ99q4MIXkdw4Xmx1W8PI7M0JVnyS5HfyHuqF
- BS2IOCmb7Ln55zEg53astPPixF8OMgaS/E2t7nO+gTxfjO4XOsTH0F3mk
- qXIVx/PHuo4HEB478NGarfoQKKsNoIPmVuPMvHRuqRQfMUyVpbH06UjUr
- SsGAzLEDIFX8DSNmm25OyJ9yyHSwUMpD46fCjYS05/3Wyb8akPquPf8RV
- i/zyh7/jEtcgFup6tmPJ9dfQkPqwmbVnnJb19Vea4U5EBdahrWQhTKup3 Q==;
-X-CSE-ConnectionGUID: jkmKsnxySeyyBcVs7Ex0/g==
-X-CSE-MsgGUID: QMl65OpiSfuxMAJtVdSxBA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977486"
+ bh=wCBHoAxb+QN+2AteX/JFZr3ujDcCZdDIgREkas5ScOs=;
+ b=L5DF2BqlZy0Z2llszyODu7rVVzlDoJNtxvq3V9L39uPXdGwZVwHHV7Cv
+ 0I23yjmQ8ktbaY//vWHHIgNasxVN+lihZx0SCjPH/tfZePtDw5kSmqSZy
+ cmrYM7Y4nlte5zo+A3TmJHteuYLzz7QgeJ8KLFy4PbV9sjvKo4VoLuMk7
+ wj75Y28NRov4RNiOzGIwuoyOI/G8I0ZCwPuLlLfUMhVAR+xFkK9VqzZpa
+ ce/R4ymp1DoFY1duM5UD0jNEMn/E4aihVmmntLFMdz9puwxPEq5KtajQc
+ SW3E2uuZ2l5gKMmtcmJYLAdzqlgXRJHBWYVX/p6zkmEtHWjvQw2A/KLEm A==;
+X-CSE-ConnectionGUID: Sf338Rq/T7CqjvobjRmXFQ==
+X-CSE-MsgGUID: ReFbhhmSRvaDRr4VqoOhTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977522"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4977486"
+   d="scan'208";a="4977522"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 15:49:28 -0800
-X-CSE-ConnectionGUID: TjIrZEj1Td2n5Rjr7P+PzQ==
-X-CSE-MsgGUID: /eGFoVFsSbubG2l8JdF6Tw==
+ 01 Dec 2026 15:49:30 -0800
+X-CSE-ConnectionGUID: wTjw8/PwSfS4rx/UMhuPtg==
+X-CSE-MsgGUID: 9wqWvvgtTvGubaN2zaVUYw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919962"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919980"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 15:49:27 -0800
+ 01 Dec 2026 15:49:30 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -51,9 +51,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v4 19/33] drm/xe: Add defrag GT stats
-Date: Tue,  1 Dec 2026 15:49:01 -0800
-Message-Id: <20261201234915.3305331-20-matthew.brost@intel.com>
+Subject: [PATCH v4 23/33] drm/xe: Preallocate system BO backing outside the
+ dma-resv lock
+Date: Tue,  1 Dec 2026 15:49:05 -0800
+Message-Id: <20261201234915.3305331-24-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201234915.3305331-1-matthew.brost@intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
@@ -80,16 +81,47 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add observability for the page defragmentation worker.
+xe_gem_create_ioctl() populates a buffer object's backing store inside
+xe_validation_guard(), i.e. under the dma-resv lock.  For a system-memory
+buffer that means the whole page allocation - potentially stalling in
+reclaim or compaction - happens in the critical section, holding the
+reservation and blocking anything that contends on it.
 
-Introduce four primary-GT statistics counters: defrag_added_count
-(BOs queued onto the defrag list after being backed at a sub-optimal
-page order), defrag_success_count (BOs fully re-backed at the beneficial
-order), defrag_partial_success_count (BOs only partially re-backed at the
-beneficial order) defrag_failed_count (attempts that failed and left the
-BO on its original backing) and defrag_mb_moved. The
-ineligible/already-removed fast path is intentionally not counted as
-either success or failure.
+Use the TTM full-preallocation mechanism to move that work out of the
+lock.  For a system-only, non-deferred user BO, allocate the entire tt
+backing up front, before entering the validation guard, and hand the bag
+down to the populate so it merely installs the pages:
+
+  - Thread an optional struct ttm_pool_prealloc through xe_bo_create_user()
+    -> __xe_bo_create_locked() -> xe_bo_init_locked(), which stashes it in
+    ttm_operation_ctx::prealloc.  All other callers pass NULL.
+
+  - In xe_gem_create_ioctl(), for XE_BO_FLAG_SYSTEM BOs that are not VRAM,
+    stolen or deferred-backing, call ttm_pool_prealloc_fill_full() before
+    the guard and ttm_pool_prealloc_fini() after it.  The bag size covers
+    both the data pages and the appended CCS backup pages, matching the tt
+    layout in xe_ttm_tt_create(), and the caching mirrors the same path.
+
+The fill is best-effort: on a short fill (or if it is skipped) the pool
+allocates the remainder in-line as before, so this is purely an
+optimisation with no behavioural change to the created BO.  fini() only
+releases the unconsumed tail, so it is safe on every success, error and
+OOM-retry path (consumed pages are owned by the tt).
+
+The fill requests reclaim backoff for higher-order chunks
+(@beneficial_reclaim_backoff) when defragmentation is supported: Xe runs
+a background defragmenter that upgrades suboptimal pages to beneficial
+order in place, so there is no need to stall this user context
+reclaiming/compacting for contiguity.  When defrag is disabled (VF CCS)
+there is no later upgrade, so reclaim backoff is left off and
+beneficial-order pages are taken up front.
+
+To size the preallocation before the xe_bo exists, factor the CCS-pages
+decision in xe_bo_needs_ccs_pages() into a parameterised helper,
+__xe_bo_needs_ccs_pages(), and query it directly from the ioctl.
+
+v4:
+ - Use helper function in xe_gem_create_ioctl (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -107,106 +139,487 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Assisted-by: LLM
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
- drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
- drivers/gpu/drm/xe/xe_gt_stats_types.h | 17 +++++++++++++++++
- 3 files changed, 39 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/tests/xe_bo.c      |   8 +-
+ drivers/gpu/drm/xe/tests/xe_dma_buf.c |   4 +-
+ drivers/gpu/drm/xe/tests/xe_migrate.c |   9 +-
+ drivers/gpu/drm/xe/xe_bo.c            | 149 +++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_bo.h            |   6 +-
+ drivers/gpu/drm/xe/xe_dma_buf.c       |   3 +-
+ 6 files changed, 142 insertions(+), 37 deletions(-)
 
+diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
+index 22a2e8f8143a..2368c803af98 100644
+--- a/drivers/gpu/drm/xe/tests/xe_bo.c
++++ b/drivers/gpu/drm/xe/tests/xe_bo.c
+@@ -366,7 +366,7 @@ static void ccs_test_run_tile(struct xe_device *xe, struct xe_tile *tile,
+ 		kunit_info(test, "Testing system memory\n");
+ 
+ 	bo = xe_bo_create_user(xe, NULL, SZ_1M, DRM_XE_GEM_CPU_CACHING_WC,
+-			       bo_flags, exec);
++			       bo_flags, NULL, exec);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "Failed to create bo.\n");
+ 		return;
+@@ -445,7 +445,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
+ 		xe_vm_lock(vm, false);
+ 		bo = xe_bo_create_user(xe, vm, 0x10000,
+ 				       DRM_XE_GEM_CPU_CACHING_WC,
+-				       bo_flags, exec);
++				       bo_flags, NULL, exec);
+ 		xe_vm_unlock(vm);
+ 		if (IS_ERR(bo)) {
+ 			KUNIT_FAIL(test, "bo create err=%pe\n", bo);
+@@ -454,7 +454,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
+ 
+ 		external = xe_bo_create_user(xe, NULL, 0x10000,
+ 					     DRM_XE_GEM_CPU_CACHING_WC,
+-					     bo_flags, NULL);
++					     bo_flags, NULL, NULL);
+ 		if (IS_ERR(external)) {
+ 			KUNIT_FAIL(test, "external bo create err=%pe\n", external);
+ 			goto cleanup_bo;
+@@ -719,7 +719,7 @@ static int shrink_test_run_device(struct xe_device *xe)
+ 		/* We can create bos using WC caching here. But it is slower. */
+ 		bo = xe_bo_create_user(xe, NULL, XE_BO_SHRINK_SIZE,
+ 				       DRM_XE_GEM_CPU_CACHING_WB,
+-				       XE_BO_FLAG_SYSTEM, NULL);
++				       XE_BO_FLAG_SYSTEM, NULL, NULL);
+ 		if (IS_ERR(bo)) {
+ 			if (bo != ERR_PTR(-ENOMEM) && bo != ERR_PTR(-ENOSPC) &&
+ 			    bo != ERR_PTR(-EINTR) && bo != ERR_PTR(-ERESTARTSYS))
+diff --git a/drivers/gpu/drm/xe/tests/xe_dma_buf.c b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+index 792376e965f1..dae03a4f6af1 100644
+--- a/drivers/gpu/drm/xe/tests/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+@@ -127,7 +127,7 @@ static void xe_test_dmabuf_import_same_driver(struct xe_device *xe)
+ 
+ 	kunit_info(test, "running %s\n", __func__);
+ 	bo = xe_bo_create_user(xe, NULL, size, DRM_XE_GEM_CPU_CACHING_WC,
+-			       params->mem_mask, NULL);
++			       params->mem_mask, NULL, NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(bo));
+@@ -215,7 +215,7 @@ static void xe_test_dmabuf_move_notify_no_resource(struct xe_device *xe)
+ 
+ 	kunit_info(test, "running %s\n", __func__);
+ 	bo = xe_bo_create_user(xe, NULL, PAGE_SIZE, DRM_XE_GEM_CPU_CACHING_WC,
+-			       params->mem_mask, NULL);
++			       params->mem_mask, NULL, NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(bo));
+diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
+index 7feb704b0984..eba991e28af0 100644
+--- a/drivers/gpu/drm/xe/tests/xe_migrate.c
++++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
+@@ -649,7 +649,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 				   DRM_XE_GEM_CPU_CACHING_WC,
+ 				   XE_BO_FLAG_SYSTEM |
+ 				   XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				   XE_BO_FLAG_PINNED, NULL);
++				   XE_BO_FLAG_PINNED, NULL, NULL);
+ 
+ 	if (IS_ERR(sys_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+@@ -675,7 +675,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 	ccs_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+ 				   DRM_XE_GEM_CPU_CACHING_WC,
+ 				   bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				   XE_BO_FLAG_PINNED, NULL);
++				   XE_BO_FLAG_PINNED, NULL, NULL);
+ 
+ 	if (IS_ERR(ccs_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+@@ -700,7 +700,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 	vram_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+ 				    DRM_XE_GEM_CPU_CACHING_WC,
+ 				    bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				    XE_BO_FLAG_PINNED, NULL);
++				    XE_BO_FLAG_PINNED, NULL, NULL);
+ 	if (IS_ERR(vram_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(vram_bo));
+@@ -979,7 +979,8 @@ static void access_memory_test_run_tile(struct xe_device *xe,
+ 
+ 	bo = xe_bo_create_user(xe, NULL, ACCESS_MEM_BO_SIZE,
+ 			       DRM_XE_GEM_CPU_CACHING_WC,
+-			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
++			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL,
++			       NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "Failed to create bo: %pe\n", bo);
+ 		goto free_buf;
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 37d13c7a715c..417a94432458 100644
+index 0697d395d2ba..ed34ab5aeb1e 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -28,6 +28,7 @@
- #include "xe_dma_buf.h"
- #include "xe_drm_client.h"
- #include "xe_ggtt.h"
-+#include "xe_gt_stats.h"
- #include "xe_map.h"
- #include "xe_migrate.h"
- #include "xe_mmio_gem.h"
-@@ -1365,6 +1366,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 			if (kick)
- 				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
- 			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+			xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+					 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
- 		}
+@@ -2259,7 +2259,7 @@ int xe_bo_notifier_prepare_pinned(struct xe_bo *bo)
+ 		backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL, xe_bo_size(bo),
+ 					   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+ 					   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-					   XE_BO_FLAG_PINNED, NULL, &exec);
++					   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+ 		if (IS_ERR(backup)) {
+ 			drm_exec_retry_on_contention(&exec);
+ 			ret = PTR_ERR(backup);
+@@ -2401,7 +2401,7 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
+ 						   xe_bo_size(bo),
+ 						   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+ 						   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-						   XE_BO_FLAG_PINNED, NULL, &exec);
++						   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+ 			if (IS_ERR(backup)) {
+ 				drm_exec_retry_on_contention(&exec);
+ 				ret = PTR_ERR(backup);
+@@ -3202,6 +3202,8 @@ void xe_bo_free(struct xe_bo *bo)
+  * @flags: XE_BO_FLAG_ flags.
+  * @dma_buf: The dma-buf to reference for the BO lifetime (imported BOs),
+  * or NULL.
++ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
++ * bo (see ttm_operation_ctx::prealloc), or NULL.
+  * @exec: The drm_exec transaction to use for exhaustive eviction.
+  *
+  * Initialize or create an xe buffer object. On failure, any allocated buffer
+@@ -3214,12 +3216,14 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 				struct ttm_lru_bulk_move *bulk, size_t size,
+ 				u16 cpu_caching, enum ttm_bo_type type,
+ 				u32 flags, struct dma_buf *dma_buf,
++				struct ttm_pool_prealloc *prealloc,
+ 				struct drm_exec *exec)
+ {
+ 	struct ttm_operation_ctx ctx = {
+ 		.interruptible = true,
+ 		.no_wait_gpu = false,
+ 		.gfp_retry_mayfail = true,
++		.prealloc = prealloc,
+ 	};
+ 	struct ttm_placement *placement;
+ 	uint32_t alignment;
+@@ -3415,7 +3419,8 @@ __xe_bo_create_locked(struct xe_device *xe,
+ 		      struct xe_tile *tile, struct xe_vm *vm,
+ 		      size_t size, u64 start, u64 end,
+ 		      u16 cpu_caching, enum ttm_bo_type type, u32 flags,
+-		      u64 alignment, struct drm_exec *exec)
++		      u64 alignment, struct ttm_pool_prealloc *prealloc,
++		      struct drm_exec *exec)
+ {
+ 	struct xe_bo *bo = NULL;
+ 	int err;
+@@ -3440,7 +3445,7 @@ __xe_bo_create_locked(struct xe_device *xe,
+ 			       vm && !xe_vm_in_fault_mode(vm) &&
+ 			       flags & XE_BO_FLAG_USER ?
+ 			       &vm->lru_bulk_move : NULL, size,
+-			       cpu_caching, type, flags, NULL, exec);
++			       cpu_caching, type, flags, NULL, prealloc, exec);
+ 	if (IS_ERR(bo))
+ 		return bo;
+ 
+@@ -3515,7 +3520,7 @@ struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+ 				  struct drm_exec *exec)
+ {
+ 	return __xe_bo_create_locked(xe, tile, vm, size, 0, ~0ULL, 0, type,
+-				     flags, 0, exec);
++				     flags, 0, NULL, exec);
+ }
+ 
+ static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *tile,
+@@ -3531,7 +3536,7 @@ static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *til
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = intr},
+ 			    ret) {
+ 		bo = __xe_bo_create_locked(xe, tile, NULL, size, 0, ~0ULL,
+-					   cpu_caching, type, flags, alignment, &exec);
++					   cpu_caching, type, flags, alignment, NULL, &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			ret = PTR_ERR(bo);
+@@ -3690,6 +3695,9 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+  * @size: The storage size to use for the bo.
+  * @cpu_caching: The caching mode to be used for system backing store.
+  * @flags: XE_BO_FLAG_ flags.
++ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
++ * bo (see ttm_operation_ctx::prealloc), or NULL. Only consumed on the locked
++ * (@vm or @exec) path.
+  * @exec: The drm_exec transaction to use for exhaustive eviction, or NULL
+  * if such a transaction should be initiated by the call.
+  *
+@@ -3700,7 +3708,8 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+ struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+ 				struct xe_vm *vm, size_t size,
+ 				u16 cpu_caching,
+-				u32 flags, struct drm_exec *exec)
++				u32 flags, struct ttm_pool_prealloc *prealloc,
++				struct drm_exec *exec)
+ {
+ 	struct xe_bo *bo;
+ 	int err = 0;
+@@ -3717,7 +3726,7 @@ struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+ 		xe_assert(xe, exec);
+ 		bo = __xe_bo_create_locked(xe, NULL, vm, size, 0, ~0ULL,
+ 					   cpu_caching, ttm_bo_type_device,
+-					   flags, 0, exec);
++					   flags, 0, prealloc, exec);
+ 		if (!IS_ERR(bo))
+ 			xe_bo_unlock_vm_held(bo);
+ 	} else {
+@@ -3756,7 +3765,7 @@ struct xe_bo *xe_bo_create_pin_range_novm(struct xe_device *xe, struct xe_tile *
+ 
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {}, err) {
+ 		bo = __xe_bo_create_locked(xe, tile, NULL, size, start, end,
+-					   0, type, flags, 0, &exec);
++					   0, type, flags, 0, NULL, &exec);
+ 		if (IS_ERR(bo)) {
+ 			drm_exec_retry_on_contention(&exec);
+ 			err = PTR_ERR(bo);
+@@ -3795,7 +3804,7 @@ static struct xe_bo *xe_bo_create_pin_map_at_aligned(struct xe_device *xe,
+ 
+ 	bo = __xe_bo_create_locked(xe, tile, vm, size, start, end, 0, type,
+ 				   flags | XE_BO_FLAG_NEEDS_CPU_ACCESS | XE_BO_FLAG_PINNED,
+-				   alignment, exec);
++				   alignment, NULL, exec);
+ 	if (IS_ERR(bo))
+ 		return bo;
+ 
+@@ -4398,6 +4407,78 @@ static int gem_create_user_extensions(struct xe_device *xe, struct xe_bo *bo,
+ 	return 0;
+ }
+ 
++static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
++				    enum ttm_bo_type type, u32 flags,
++				    u16 cpu_caching);
++
++/*
++ * For system-only BOs, preallocate the whole backing outside the dma-resv lock
++ * so the populate under the validation guard does not stall in
++ * reclaim/compaction. The caching mirrors the system-BO path in
++ * xe_ttm_tt_create(); the pool falls back to in-line allocation for any
++ * shortfall, so a failed fill is harmless.
++ *
++ * Return: true if @prealloc was filled (possibly partially) and must be
++ * released with ttm_pool_prealloc_fini(), false if preallocation was skipped.
++ */
++static bool xe_gem_create_prealloc(struct xe_device *xe,
++				   const struct drm_xe_gem_create *args,
++				   u32 bo_flags,
++				   struct ttm_pool_prealloc *prealloc)
++{
++	struct ttm_resource_manager *tt_man =
++		ttm_manager_type(&xe->ttm, XE_PL_TT);
++	enum ttm_caching caching = ttm_cached;
++	unsigned long num_pages = args->size >> PAGE_SHIFT;
++	u64 used, shift_size, avail;
++
++	if (!(bo_flags & XE_BO_FLAG_SYSTEM) ||
++	    (bo_flags & (XE_BO_FLAG_DEFER_BACKING | XE_BO_FLAG_VRAM_MASK |
++			 XE_BO_FLAG_STOLEN)))
++		return false;
++
++	if (!tt_man)
++		return false;
++
++	if (!IS_DGFX(xe) && args->cpu_caching == DRM_XE_GEM_CPU_CACHING_WC)
++		caching = ttm_write_combined;
++
++	/*
++	 * Cover the CCS backup pages appended to the tt (see
++	 * xe_ttm_tt_create()) so the whole tt is preallocated.
++	 */
++	if (__xe_bo_needs_ccs_pages(xe, ttm_bo_type_device, bo_flags,
++				    args->cpu_caching))
++		num_pages += DIV_ROUND_UP(xe_device_ccs_bytes(xe, args->size),
++					  PAGE_SIZE);
++
++	/*
++	 * Only prealloc when the backing fits the currently-available TT space
++	 * (manager size minus current usage). This skips the up-front
++	 * reclaim/compaction both for over-large, user-controlled sizes and
++	 * when TT is already near full; the populate under the validation
++	 * guard handles those cases.
++	 */
++	used = ttm_resource_manager_usage(tt_man);
++	shift_size = tt_man->size << PAGE_SHIFT;
++	avail = shift_size > used ? shift_size - used : 0;
++	if ((u64)num_pages << PAGE_SHIFT > avail)
++		return false;
++
++	/*
++	 * Back off aggressive reclaim/compaction for higher-order chunks here:
++	 * Xe runs a background defragmenter that upgrades suboptimal pages to
++	 * beneficial order in place later, so there is no need to stall this
++	 * user context reclaiming for contiguity. When defrag is disabled there
++	 * is no such later upgrade, so do not back off reclaim here: take
++	 * beneficial-order pages up front.
++	 */
++	ttm_pool_prealloc_fill_full(&xe->ttm.pool, caching, prealloc,
++				    num_pages, xe_bo_defrag_supported(xe));
++
++	return true;
++}
++
+ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			struct drm_file *file)
+ {
+@@ -4408,6 +4489,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	struct drm_exec exec;
+ 	struct xe_vm *vm = NULL;
+ 	struct xe_bo *bo;
++	struct ttm_pool_prealloc prealloc = {};
++	bool have_prealloc;
+ 	unsigned int bo_flags;
+ 	u32 handle;
+ 	int err;
+@@ -4490,6 +4573,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			return -ENOENT;
  	}
  
-@@ -1482,8 +1485,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
- 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
- 
--	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
-+	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
- 		*needs_more = true;
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+				 1);
-+	} else {
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
-+				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
-+	}
++	have_prealloc = xe_gem_create_prealloc(xe, args, bo_flags, &prealloc);
 +
-+	if (!ret)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
-+				 *consumed >> 20);
+ 	err = 0;
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = true},
+ 			    err) {
+@@ -4500,7 +4585,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 				break;
+ 		}
+ 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+-				       bo_flags, &exec);
++				       bo_flags, have_prealloc ? &prealloc : NULL,
++				       &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			err = PTR_ERR(bo);
+@@ -4508,6 +4594,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			break;
+ 		}
+ 	}
++	if (have_prealloc)
++		ttm_pool_prealloc_fini(&xe->ttm.pool, &prealloc);
+ 	if (err)
+ 		goto out_vm;
  
- unlock:
- 	xe_bo_unlock(bo);
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
-index 2a40924660ee..5ab0a9fa09dc 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats.c
-+++ b/drivers/gpu/drm/xe/xe_gt_stats.c
-@@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
- 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
- 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
- 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
-+	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
-+	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
-+	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
-+	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
-+	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
- };
+@@ -4825,21 +4913,19 @@ int xe_bo_evict(struct xe_bo *bo, struct drm_exec *exec)
+ 	return 0;
+ }
  
- /**
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-index 24abeb9f2137..40f83a77ce31 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-@@ -137,6 +137,18 @@
-  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
-  *   aborted.
-  *
-+ * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
-+ *   page defragmentation list after being backed at a sub-optimal page order.
-+ * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
-+ *   re-backed a buffer object at the beneficial page order.
-+ * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
-+ *   partially re-backed a buffer object at the beneficial page order.
-+ * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
-+ *   re-back a buffer object at the beneficial page order.
-+ * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
-+ *   re-backing buffer objects at the beneficial page order. Chunks borrowed
-+ *   from the old backing for free are not counted.
+-/**
+- * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
+- * placed in system memory.
+- * @bo: The xe_bo
+- *
+- * Return: true if extra pages need to be allocated, false otherwise.
++/*
++ * Whether a bo with the given attributes needs to back up CCS pages when placed
++ * in system memory. Split out so callers can query before the xe_bo exists (see
++ * xe_gem_create_ioctl() preallocation).
+  */
+-bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
++static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
++				    enum ttm_bo_type type, u32 flags,
++				    u16 cpu_caching)
+ {
+-	struct xe_device *xe = xe_bo_device(bo);
+-
+ 	if (GRAPHICS_VER(xe) >= 20 && IS_DGFX(xe))
+ 		return false;
+ 
+-	if (!xe_device_has_flat_ccs(xe) || bo->ttm.type != ttm_bo_type_device)
++	if (!xe_device_has_flat_ccs(xe) || type != ttm_bo_type_device)
+ 		return false;
+ 
+ 	/* On discrete GPUs, if the GPU can access this buffer from
+@@ -4847,24 +4933,37 @@ bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
+ 	 * can't be used since there's no CCS storage associated with
+ 	 * non-VRAM addresses.
+ 	 */
+-	if (IS_DGFX(xe) && (bo->flags & XE_BO_FLAG_SYSTEM))
++	if (IS_DGFX(xe) && (flags & XE_BO_FLAG_SYSTEM))
+ 		return false;
+ 
+ 	/* Check if userspace explicitly requested no compression */
+-	if (bo->flags & XE_BO_FLAG_NO_COMPRESSION)
++	if (flags & XE_BO_FLAG_NO_COMPRESSION)
+ 		return false;
+ 
+ 	/*
+ 	 * For WB (Write-Back) CPU caching mode, check if the device
+ 	 * supports WB compression with coherency.
+ 	 */
+-	if (bo->cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
++	if (cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
+ 	    xe->pat.idx[XE_CACHE_WB_COMPRESSION] == XE_PAT_INVALID_IDX)
+ 		return false;
+ 
+ 	return true;
+ }
+ 
++/**
++ * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
++ * placed in system memory.
++ * @bo: The xe_bo
 + *
-  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
-  *
-  * See Documentation/gpu/xe/xe_gt_stats.rst.
-@@ -203,6 +215,11 @@ enum xe_gt_stats_id {
- 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
- 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
- 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
- 	/* must be the last entry */
- 	__XE_GT_STATS_NUM_IDS,
- };
++ * Return: true if extra pages need to be allocated, false otherwise.
++ */
++bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
++{
++	return __xe_bo_needs_ccs_pages(xe_bo_device(bo), bo->ttm.type,
++				       bo->flags, bo->cpu_caching);
++}
++
+ /**
+  * __xe_bo_release_dummy() - Dummy kref release function
+  * @kref: The embedded struct kref.
+@@ -4971,7 +5070,7 @@ int xe_bo_dumb_create(struct drm_file *file_priv,
+ 			       DRM_XE_GEM_CPU_CACHING_WC,
+ 			       XE_BO_FLAG_VRAM_IF_DGFX(xe_device_get_root_tile(xe)) |
+ 			       XE_BO_FLAG_FORCE_WC |
+-			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
++			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL, NULL);
+ 	if (IS_ERR(bo))
+ 		return PTR_ERR(bo);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 2bb291fd06c5..edd6d82549c3 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -115,6 +115,7 @@ enum xe_madv_purgeable_state {
+ struct drm_printer;
+ struct sg_table;
+ struct ttm_tt;
++struct ttm_pool_prealloc;
+ 
+ struct xe_bo *xe_bo_alloc(void);
+ void xe_bo_free(struct xe_bo *bo);
+@@ -124,13 +125,16 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 				struct ttm_lru_bulk_move *bulk, size_t size,
+ 				u16 cpu_caching, enum ttm_bo_type type,
+ 				u32 flags, struct dma_buf *dma_buf,
++				struct ttm_pool_prealloc *prealloc,
+ 				struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+ 				  struct xe_vm *vm, size_t size,
+ 				  enum ttm_bo_type type, u32 flags,
+ 				  struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_user(struct xe_device *xe, struct xe_vm *vm, size_t size,
+-				u16 cpu_caching, u32 flags, struct drm_exec *exec);
++				u16 cpu_caching, u32 flags,
++				struct ttm_pool_prealloc *prealloc,
++				struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_pin_map(struct xe_device *xe, struct xe_tile *tile,
+ 				   struct xe_vm *vm, size_t size,
+ 				   enum ttm_bo_type type, u32 flags,
+diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+index 90c9b90de552..f860221c7e53 100644
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -345,7 +345,8 @@ xe_dma_buf_create_obj(struct drm_device *dev, struct dma_buf *dma_buf)
+ 
+ 		bo = xe_bo_init_locked(xe, NULL, NULL, resv, NULL, dma_buf->size,
+ 				       0, /* Will require 1way or 2way for vm_bind */
+-				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf, &exec);
++				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf,
++				       NULL, &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			ret = PTR_ERR(bo);
 -- 
 2.34.1
 
