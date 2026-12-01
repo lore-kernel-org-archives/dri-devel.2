@@ -2,124 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6086D606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 04:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82598606A32A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 04:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rAO0uevI
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kZhbg9YW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 96A0910E167;
-	Tue,  1 Dec 2026 04:06:00 +0000 (UTC)
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com
- [209.85.160.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B95B710E188
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 04:05:54 +0000 (UTC)
-Received: by mail-qt1-f176.google.com with SMTP id
- d75a77b69052e-55d30c054dfso109437671cf.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:05:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796097954; cv=none;
- d=google.com; s=arc-20260327;
- b=RR/icVzyGHc8iz06KqDeLjzQl0aRrr9uAN0GRvBRDNNsO0k4YoVPaA5vrBS+1Z9k6b
- aYNrRgnh3S6khFa3O1HnpV+B8cLS3QYyu23B6LdaTx4Gv/71DYw/bAUp+IR5zieCAKe+
- qJAdcVc6BeyPfdUkSn3H1BgfDz7NhlgnnEUL15MtisFUrZWXc1ogJiY25pPKHueHb7tU
- MnaD4dFZ7hrsWfWr1w50RFF9Rs1wu1nEf1X+RWS9OKmKoQP2gZxvEwZOHCtlvJfm4xLm
- sABsrKPj0IxvABXFbJYaCCpoJFRD4GSSmrlKCmfdLXniSRpE08dqJ750nTwxMILZ2vqa
- 3IHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
- fh=7OyzNSRr9xmgV1Pwkcz3HMdr6Ddi7Odz11cyMfYUHLU=;
- b=J/qCtzdkw0J0rc4fN5Xm+qxGrmd2KsFw2O6L6qR7KbKDwka/AdOpWkMR+6mX3iEAe5
- pxXuQr3pHo76IBUMiGIb/s0nGKGEkRtAC09x54bGw/WCiAydAzVJGl2VGV1MI9vm5ZuI
- 37BASi7kaZIGvm2JvErFCRAzAIQ5CfKe4J9pro8f2bnBQGEmQxz75b5j7LNMUsFmCgk9
- M++EgdzUnMCeeki7qE50yDReV4UYRbFb/IUnvq2QH8UxP1erQU+lmRZeWTJjP+O1JFmz
- dpooFd8Cy7EQuBQ0Z8BHkwB7wVbTsME3mDVTMN/QNsDHYOeff0TMZQNIy1ol4fwyKXzr
- T16Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id D8E7D10E012;
+	Tue,  1 Dec 2026 04:06:29 +0000 (UTC)
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
+ [209.85.214.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4780410E188
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 04:06:24 +0000 (UTC)
+Received: by mail-pl1-f174.google.com with SMTP id
+ d9443c01a7336-2f05b465cd1so21908025ad.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 20:06:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796097954; x=1796702754; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
- b=rAO0uevIA31aIltH01e8BGzBrIBcpzUMl1OBBeNPK8vLmO4ugN1Ki+L2IwV53iD0n3
- 2P3N3drXlINVYukV+7R6K3Fvd9MY+pLewH5ftSpWRF4B/pnVp9wxggHm4k/8A02/Skr6
- TNqdtq3bauK4R1rV7jUDJU5UF3nn3JQCBZbdZ0QvG4wT/Z1R2lU9UfYRdwkLaoaFY7tq
- eFVU0zE29smv+sJDKkP91aZzI1KBQoN4MRiP9YyKrbDj69U+PpQlCeidxmJXY5Mul86Y
- zZJzRgmo3HmBkNhLijD9cth4z2kKzpJgLykxzu2kqXtLr/OgW6pgEHZsLAx1vwfDHVan
- /wrw==
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1796097984; x=1796702784; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=t1Q+trVXjkDAoFert0TsYSYpUNsWsbWfHoKxlFqUn10=;
+ b=kZhbg9YW0BCnxMwJdG/hbqXkRGrq3o13HI0meYhiEet7jpTSC3HCXiBeiJUN/eXwBc
+ 15zS/aBtTtN7tAGT8yX3rNcnPWOD4kWNFo2/NaDCtmN5e+iZ1EmI8i0liVDiGNQucW4a
+ yIj+iBMmiYHbVLpCR4MnSXKRUf2hOs38zrqboK8CR/yjm+NWmgSzG6+nKNRYwQEcPH6I
+ YfmHGnMHwgnFzzYt43hD1INvSjbHEfTKeKZvCg7eMF/SCpwQ3cBqxpkW/Szh7PuqK7ws
+ EZZa1SgmaF2/NpArEeNF+REknHIgRS6ap1QyqYhSWp4uGe5kCh77AWapemyAu8mBngwf
+ sLJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796097954; x=1796702754;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
- b=FhAJ35PTQkE+b6k1Pz/NCP6t7iRVkQ+JZfhF5F+xpmT+4KpiBtWIKRC4o2VVQkbcgW
- TKc+MIOqZ/1/X3XYPNQKlnbdjauF95eJ5PDYt8hVSKXT2ZZl1z/u9uyDVgX0pS7XNkoz
- Hd5idxrzerEEIwulJTSf9kWAy0QQYLDeJLQ/5aAxc8ni/iTE+fuS7NqwWT1pzbFXdwqe
- +UPWp8WyhlTw854ZwhVeO4keY7K28Ei/ZATqFEgmzt6KsYQjPvw8LNKt354c2m3bheo7
- VsJ3IifKh8EjMY7ASQruynXnTxtBm44Rng4OxpdshsCcis7cj2nxgD9fY7ktinBy3rgw
- /Quw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFmE9Tsqw+WAQz/S1V8vPHstH6tNgUNtJOtU/uDtyUiHFcoVSw3GzdaqLftEAfpj3z8EnZcTNli6dQ=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9w6gL7YHb6gPbYr1BLOuQjGR5N5RhsDILmqA3llxY67GrPPWtY
- FYaHASGgukmH4W1QvlUTw1acb9Z7/JphBv9+BHomhWfhPeHmYU0Fy4QDiwPVXYu9rJ4HZ+9p0k9
- OZuKjDnP+WAtTYsCuEmcSELFmLcRpgKg=
-X-Gm-Gg: AZFdTZcJPW8m+anwhZfhBubK4fvaLKT3n7JlfA1fQiZeXYDIhpMToK16dROofQHw0Ql
- app7pznpLwAt/EwLxlKuGCUekNpsrmnxhZH+tdNO4jp6panUMBg9QiD7HFjk5cKcBez5u87aia2
- 1Ib2KA+OPbks+8ZQcwoAkKGhHtmlZZ7SpxR4cyF1FxdJRw7z4iqMavjkuY9o1tbMhgJH6dA9PqK
- 4xH5KUfn/jl1Mh9RMr8YYSb4PzIKbHT3rqAelqnE+2Bhrr39+8JIiaXfE02TdBbX50/AxIU/xbn
- lTf4jzMaF2xtJHgW0vDe5/1ofHGUMSCij/gDTL4zsbYkrsCrL9Yngbl2AW9ucVrKCdRKdvHsVvh
- 24BTKHPKjbCULwwYz3WLofZcDRN5pWPkA8qbbRmAEyN3kjzgiN5FGdVSGGkWafe6BExftuA+MrV
- ZzZ09996TbFMo9l5N9SbSQrhQQpjn96zDFyTpuZs6lgL0=
-X-Received: by 2002:ac8:5d09:0:b0:536:8f5a:64a with SMTP id
- d75a77b69052e-55d76a75b90mr682137301cf.63.1796097953659; Mon, 30 Nov 2026
- 20:05:53 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796097984; x=1796702784;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=t1Q+trVXjkDAoFert0TsYSYpUNsWsbWfHoKxlFqUn10=;
+ b=Zqkm8K5kO8TjnqhBGipxsJmIJ0kT9IE6GACCTWL5dTD1tvgrpDnh+//UiAffbOCnNL
+ 5HSwMxXFA6VaNOvIT7i0WjsHWHR2Rmk+DBe79kqhF2W4pAjFYegM3l6wR7efuHFnw0D7
+ ScjpbwR2Z8HaWp4RfsAFtb07FyZTp6UeSIhB0a8HsCdI9mqHJ36gnpKWEKDAvm3sJ0wA
+ R4iOalIA1goa4VDlGynuEICjNLz3hG47tFXow3OacMZj8xgKrDFEkQseBYm3/WS/LRg3
+ bThqSVWOcD9GHQeY1HSC/QYRXEI+C+43AVaK/W/bBzADGkP7PlMest+Te/iqE6GqDT4Z
+ Uyuw==
+X-Gm-Message-State: APuU4Z/4Cv6dvGoR3v4/PjBV+t1kSsY5mU1mRaZcpU/xJf5su0XpB0pb
+ k9U2vm08zin90MMuaYA2lR5tvg7uYSgeT2KPauzXYY4dihHHX4fM8+wchOnJBLxzdvQ=
+X-Gm-Gg: AZFdTZfdz64Mv/F+03jUvSJMjuTohwXI2SJnSiv8H0Z7iwPMYW0ut7/mNREywD2DfE4
+ fg2x+8msJFMo7RciIefEZb08unYA13ShI4eeLqOaH+5BQmiiFtZZ6innEXRq3+u8oY10hQe0jLz
+ 33owmCfHfqUdR/Ha8pZeVgu+ZUjB4TER+zXUGbisqB32V7Y8/huJ0Hm6jvtJQmqfrXlFWfOaxZG
+ 1c92W6/ofS86iXoPe3cFS7rr7Eqqjgza4RDlkJAg/8ujO33Osd8YPwKFdAtdjH+TrfQKJm3mHtx
+ iiq+hySig9yXeQ338/7+ym3GYM5LBh7pX6lg4KIQO9UeKWwhxKINr0w5V6nrVBXrdYE4MHzafvm
+ lq4bfA9dHxlkk54rZ4stYsvm48YuChzbAMa6PKgzofQeWtjx2GC7tkkTzZ/2bCgr5a5U0i27S4K
+ rGuLMbQs6BN6Zoz7E+SfwR04x/sD23eEsYE/2beT3J9PJHD+X8HPHJf5EYROOlk38DZpjRGAW3Y
+ B+RNwx55XynqRPfittnqxACJA2gUX/0cwDx7fUVcsgDr/FMT+yttcLFqzIJyxedMpS5RXJI86pZ
+ oJ4osprHehFp1mqtOAOS6AgUjqxfIPVgg7MIw74txE+1kXnvvreRBnX2Z0hEhDVJ+w0Yo0kDjL2
+ 43hLi6yvNeHudDO+ZZiwtqs6sOg==
+X-Received: by 2002:a17:903:4586:b0:2df:9655:fe24 with SMTP id
+ d9443c01a7336-2f03f14540emr329123875ad.30.1796097983657; 
+ Mon, 30 Nov 2026 20:06:23 -0800 (PST)
+Received: from zhk-cbg100025892.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f03f0dc0f8sm174246255ad.27.2026.11.30.20.06.20
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 20:06:23 -0800 (PST)
+From: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+To: dianders@chromium.org,
+	neil.armstrong@linaro.org,
+	sam@ravnborg.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ daniel@ffwll.ch, airlied@gmail.com,
+ Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+Subject: [V2] drm/panel-edp: Add edp panels used by mt8189 Chromebooks
+Date: Tue,  1 Dec 2026 12:06:14 +0800
+Message-Id: <20261201040614.570131-1-zhouhaikun5@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120-dma_mapping_type_v4-v3-3-c0183a409bdf@nvidia.com>
- <ad46d60a-189d-4dd5-9ad8-ecfd3c90f9d9@amd.com>
- <20261123165716.GM179082@ziepe.ca>
- <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
- <awT8prWsj11TBdmP@nvdebian.thelocal>
- <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
- <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
-In-Reply-To: <aw1S9_aGYflXPzjU@nvdebian.thelocal>
-From: Dave Airlie <airlied@gmail.com>
-Date: Tue, 1 Dec 2026 14:05:40 +1000
-X-Gm-Features: Aa3M54o-bpGWoABen3axD2pNW-sj4XReU30jcIVFfDxKi4ZFUmwsn4f55BVrQiM
-Message-ID: <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Alistair Popple <apopple@nvidia.com>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, 
- chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,61 +85,170 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> The problem is I can't figure out how to build that low level API.
->
-> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
-> the KVM/confidential compute use-cases (I'm less familiar with those). It can
-> only handle creating a DMA mapping for system memory for a specific importing
-> device.
->
-> So I assume you are talking about some new API. Following Dave's lead lets call
-> that shared_buf_map(). That would need to take some importing device context
-> so that it could dispatch to the correct mapping code and a list of physical
-> locations the exporter needs mapped.
->
-> At a high level something like:
->
-> struct dma_addr_list *shared_buf_map(import_context, location_list);
->
-> Where the import_context is some importer specific struct opaque to the exporter
-> and the location list is a list of either PCIe MMIO or system RAM physical
-> addresses.
->
-> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
-> open-coding their own mapping code, as I think we all agree we don't want that
-> open-coded.
->
-> Placement selection can be dealt with as a separate topic, so setting that
-> aside means passing in the same location list regardless of importing device.
-> shared_buf_map() then has to dispatch to the correct mapping generation code -
-> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
-> importing device/driver specific API.
->
-> I could see how that could be made to work, but it seems more complex than
-> a dma_buf exporter op that returns a list of physical locations and a helper
-> library that importers call to do the mapping into whatever importer specific
-> context is needed. Instead you would have to add importer specific callbacks
-> that the shared_buf_map code could call along with plumbing the importer context
-> through.
+Add a few generic edp panels used by mt8189 chromebooks, For
+BOE-NV122WU0-M40 the enable timing required 50ms and disable timing
+required 100ms. For CMN-N122JCA-ENLC1 the enable timing required 80ms
+and pre_unprepare timing 100ms. For CSW-MNC207QS3-2 the enable timing
+required 50ms. For HKC-MB122DS01-1 the enable timing required 80ms.
+For TMA-TM122VDXP01 the enable timing required 80ms and pre_unprepare
+timing 100ms.
 
-This is where I got to thinking it might end up, not that we have an
-export function that actually exports anything, but merely advertises
-this provider has an object with this fd and it can export it in these
-ways.
+BOE NV122WU0-M40:
+edid-decode (hex):
+00 ff ff ff ff ff ff 00 09 e5 02 39 00 00 00 00
+29 24 01 04 a5 1a 10 78 03 04 83 9b 5e 57 94 25
+1e 4f 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 9c 3e 80 c8 70 b0 3c 40 30 20
+36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4c
+4c 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 42
+4f 45 20 43 51 0a 20 20 20 20 20 20 00 00 00 fc
+00 4e 56 31 32 32 57 55 30 2d 4d 34 30 0a 01 a7
 
-Then on import we'd have to go into the exporter and setup the object
-that gets shared between that specific importer/exporter combination
-and not always have a singular export, but one per import, that I
-suppose could be refcounted per export if lots of importers wanted the
-same thing.
+70 20 79 02 00 20 00 0c 9a 0e 00 02 39 00 00 00
+00 29 1a 00 21 01 1d 44 0a 6a 06 80 07 b0 04 80
+ae 79 5d 85 e5 91 5a e2 1b 02 35 54 00 80 00 80
+00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
+22 00 14 0f 72 02 85 7f 07 c7 00 2f 00 1f 00 af
+04 3b 00 02 00 05 00 81 00 15 74 1a 00 00 03 01
+28 3c 00 00 00 00 00 00 3c 00 00 00 00 ad 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c 90
 
-Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+CMN N122JCA-ENLC1:
+edid-decode (hex):
+00 ff ff ff ff ff ff 00 0d ae 4d 12 00 00 00 00
+1a 24 01 04 a5 1a 10 78 03 0a f5 9e 5c 52 8b 24
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 42 3c 80 a0 70 b0 24 40 30 20
+a6 00 06 a4 10 00 00 18 00 00 00 fd 00 28 3c 4b
+4b 10 01 0a 20 20 20 20 20 20 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+00 4e 31 32 32 4a 43 41 2d 45 4e 4c 43 31 01 a9
 
-Dave.
+70 20 79 02 00 20 00 0c 44 93 8d 4d 12 00 00 00
+00 1a 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 80
+df e9 5b 26 85 8b 4d b2 1e 02 35 54 00 80 00 80
+00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
+22 00 14 94 5a 02 05 7f 07 9f 00 2f 00 1f 00 af
+04 23 00 09 00 05 00 81 00 15 74 1a 00 00 03 01
+28 3c 00 00 00 00 00 00 3c 00 00 00 00 8d 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 78 90
+
+CSW MNC207QS3-2:
+edid-decode (hex):
+00 ff ff ff ff ff ff 00 0e 77 06 12 00 00 00 00
+10 24 01 04 a5 1a 10 78 03 8a d5 9c 5e 59 90 25
+1b 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 ae 3f 80 18 71 b0 23 40 30 20
+36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4b
+4b 11 01 0a 20 20 20 20 20 20 00 00 00 fe 00 43
+53 4f 54 20 54 39 0a 20 20 20 20 20 00 00 00 fc
+00 4d 4e 43 32 30 37 51 53 33 2d 32 0a 20 01 17
+
+70 20 79 02 00 20 00 0c 40 8b f6 06 12 00 00 00
+00 10 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 80
+c7 f9 5d 9a 65 90 5a 22 1b 02 45 54 00 80 00 80
+00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
+22 00 14 cc 7c 02 05 7f 07 17 01 2f 80 1f 00 af
+04 22 00 02 00 05 00 81 00 15 74 1a 00 00 03 01
+28 3c 00 00 00 00 00 00 3c 00 00 00 00 80 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 51 90
+
+HKC MB122DS01-1:
+edid-decode (hex):
+00 ff ff ff ff ff ff 00 21 63 01 36 00 00 00 00
+00 24 01 04 a5 1b 11 78 03 20 85 9f 5c 59 93 26
+22 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 42 3c 80 a0 70 b0 24 40 30 20
+46 00 0d ae 10 00 00 18 00 00 00 fd 00 28 3c 4a
+4a 0f 01 0a 20 20 20 20 20 20 00 00 00 fe 00 48
+4b 43 20 4d 59 0a 20 20 20 20 20 20 00 00 00 fc
+00 4d 42 31 32 32 44 53 30 31 2d 31 0a 20 01 df
+
+70 20 79 02 00 20 00 0c a1 37 f0 01 36 00 00 00
+00 00 1a 00 21 00 1d 82 0a cc 06 80 07 b0 04 00
+f0 79 5c 91 f5 92 66 12 22 02 45 54 00 80 00 80
+00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
+22 00 14 8b 5a 02 e5 7f 07 9f 00 2f 00 1f 00 af
+04 23 00 03 00 05 00 81 00 15 74 1a 00 00 03 01
+28 3c 00 00 00 00 00 00 3c 00 00 00 00 ad 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 34 90
+
+TMA TM122VDXP01:
+edid-decode (hex):
+00 ff ff ff ff ff ff 00 51 a1 61 21 00 00 00 00
+1b 24 01 04 a5 1a 10 78 03 cd 4a 99 5b 55 94 27
+1f 50 55 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 6d 3d 80 a0 70 b0 3c 40 30 20
+36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4c
+4c 10 01 0a 20 20 20 20 20 20 00 00 00 10 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+00 54 4d 31 32 32 56 44 58 50 30 31 0a 20 01 70
+
+70 20 79 02 00 20 00 0c dc 36 43 61 21 00 00 00
+00 00 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 00
+9e e9 5a 5c 45 94 73 02 1f 06 85 55 00 80 00 80
+00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
+22 00 14 41 66 02 85 7f 07 9f 00 2f 00 1f 00 af
+04 3b 00 02 00 05 00 2b 00 06 27 00 28 3b 00 00
+81 00 15 74 1a 00 00 03 01 28 3c 00 00 00 00 00
+00 3c 00 00 00 00 8d 00 00 00 00 00 00 00 70 90
+
+Signed-off-by: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+---
+ drivers/gpu/drm/panel/panel-edp.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 95c56226cedd5..432c5754e4740 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2181,6 +2181,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ae, &delay_200_500_e50, "NV140WU2-M70"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3902, &delay_200_500_e50_d100, "NV122WU0-M40"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3910, &delay_200_500_e50, "NV116WH2-M32"),
+ 
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
+@@ -2207,6 +2208,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x117a, &delay_200_500_e80_d50, "N116BCL-EAK"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1247, &delay_200_500_e80_d50, "N120ACA-EA1"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x124c, &delay_200_500_e80_d50, "N122JCA-ENK"),
++	EDP_PANEL_ENTRY('C', 'M', 'N', 0x124d, &delay_200_500_e80_pu100, "N122JCA-ENLC1"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x142b, &delay_200_500_e80_d50, "N140HCA-EAC"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x142e, &delay_200_500_e80_d50, "N140BGA-EA4"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1441, &delay_200_500_e80_d50, "N140JCA-ELK"),
+@@ -2231,6 +2233,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x110a, &delay_200_500_e50, "PNB601LS1-2"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x110d, &delay_200_500_e50, "MNB601LS1-8"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1110, &delay_200_500_e50, "PNB601LS1-3"),
++	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1206, &delay_200_500_e50, "MNC207QS3-2"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x143f, &delay_200_500_e50, "MNE007QS3-6"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x1448, &delay_200_500_e50, "MNE007QS3-7"),
+ 	EDP_PANEL_ENTRY('C', 'S', 'W', 0x144b, &delay_200_500_e80, "MNE001BS1-4"),
+@@ -2251,6 +2254,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('H', 'K', 'C', 0x2d51, &delay_200_500_e200, "Unknown"),
+ 	EDP_PANEL_ENTRY('H', 'K', 'C', 0x2d5b, &delay_200_500_e200, "MB116AN01"),
+ 	EDP_PANEL_ENTRY('H', 'K', 'C', 0x2d5c, &delay_200_500_e200, "MB116AN01-2"),
++	EDP_PANEL_ENTRY('H', 'K', 'C', 0x3601, &delay_200_500_e80, "MB122DS01-1"),
+ 
+ 	EDP_PANEL_ENTRY('I', 'V', 'O', 0x048e, &delay_200_500_e200_d10, "M116NWR6 R5"),
+ 	EDP_PANEL_ENTRY('I', 'V', 'O', 0x057d, &delay_200_500_e200, "R140NWF5 RH"),
+@@ -2295,6 +2299,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2094, &delay_200_500_e50_d100, "TL140VDMS03-01"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2137, &delay_200_500_e50, "TM140VDXP15"),
+ 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2139, &delay_200_500_e80_pu100, "TM156VDXP25"),
++	EDP_PANEL_ENTRY('T', 'M', 'A', 0x2161, &delay_200_500_e80_pu100, "TM122VDXP01"),
+ 
+ 	{ /* sentinal */ }
+ };
+-- 
+2.34.1
+
