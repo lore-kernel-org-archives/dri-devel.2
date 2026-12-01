@@ -2,46 +2,114 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45495606A33A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B415606A32D
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=rKvC+gIt
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ve4PiC1x
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A61C610E17D;
-	Tue,  1 Dec 2026 08:20:19 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D69410E17D
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=MIME-Version:Content-Transfer-Encoding:Content-Type:Date:Cc:To:
- From:Subject:Message-ID:From:Reply-To;
- bh=txElUkJU3IPPR4UmoPC1HGprcTa0GrV5MkD2IuMepg0=; t=1796113213; x=2111473213; 
- b=rKvC+gItE4kWXbDkmBT6uynSszJVNlLvLbQOUTXmOgJyWNESoAjOyIWZL8hR1pOO7oMU47hggr/
- YK3Ahk6s2VsyXVZsUNbfPYWmz4grL+9h+Wde3VrTrZtCY/cWpTqzBFylKbXamoCeG9F4NvCpKxSWG
- vHzxXucl5/i0cpIy1toW/dj8vsvZRdOXvyZZ3x9p4EpcIfNZwmDNtzmpQSv0S+bskla04GzlOAaBH
- O8gxtsCDRATpbBBpnJC1ihWHzj9fQcwzHp9+1IqYxWvlmHZeKF3bPQhHva04t3w8golLIj6Jx1X9w
- xlFYfMJhC+oGuGAYNg7D9aIvW2r4Ovwct1fw==;
-Received: from [137.101.48.64] (helo=[192.168.0.17])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- id 1xYJ5v-00000000XTY-1sJ1; Tue, 01 Dec 2026 09:20:11 +0100
-Message-ID: <db7b4d4b46f59eb1a95c10d72f344fcd936eb112.camel@igalia.com>
-Subject: Re: [PATCH] drm/vc4: Use delayed_work for the BO cache timeout
-From: Iago Toral <itoral@igalia.com>
-To: =?ISO-8859-1?Q?Ma=EDra?= Canal <mcanal@igalia.com>, Dave Stevenson
- <dave.stevenson@raspberrypi.com>, Raspberry Pi Kernel Maintenance
- <kernel-list@raspberrypi.com>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com
-Date: Tue, 01 Dec 2026 09:20:00 +0100
-In-Reply-To: <20261130183424.185283-1-mcanal@igalia.com>
-References: <20261130183424.185283-1-mcanal@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	by gabe.freedesktop.org (Postfix) with ESMTP id E342F10F618;
+	Tue,  1 Dec 2026 08:21:50 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 078BE10F618
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:21:44 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so6778304f8f.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 00:21:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796113302; x=1796718102; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=qmX1nuDJpKtOEZe6dT2v1Dg6R+iv30OE8hu+LbGsOBk=;
+ b=ve4PiC1xEAEvtN8sYgub1hH5y0/Uqag09kKiE6vs0vO2cTyvP/UvPhHMVPSx1NcTTZ
+ zTtZTc/sII9hJ2EwEAKJ/Q/J1EkQbW5ayvXKy+Q0HwpkgE5heFDDuu1B2Gi2GrxRM7cT
+ Uo4uk9w8IaSudCFXHk9OYCOn78dmqArG27hDzhg9UKKmxb4DNfnvJTlYGECUUfOqDqX8
+ bm5K9FwMRfzcKAjw32/NFY2SSVT3GE7iswCGS5WwgiyX5Em+sXjZ7XxU+Eq2RVnPa9Cl
+ nnPZ5aYysXPj6GSQTvSKMroJ+9eDQCCZMD90t8DcjDxqUIb6PBTaxIJ9kHQlxnZpTRTh
+ 00yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796113302; x=1796718102;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=qmX1nuDJpKtOEZe6dT2v1Dg6R+iv30OE8hu+LbGsOBk=;
+ b=OCASGB9azXFzcc5RfddeE+r1bQd/vjtLeZrH6dn+lcFnwnaxovU2zosdHJ5841nJqA
+ plb/WOVi9saS8h2LE3rBb2r+hdwJLbOdMtm0P0Us7MBayWF4xqERHRdlAgEE+f0EOqgt
+ tsraf6btJvv+xksiplcEA4hnK5PnRrp8riIAYbw4yR0i7V855Ho7XWE1JHpGomGhwI6U
+ if1z9y0DmBj7jTlNB0RHicFORQNJjVEw9rvXs8iX/bSDXWT0dBG4ey2W63PugJa4Ou9F
+ rsuK3ktPcbSWpLoIDUFh/mQ2zURigLB+ZLon210i9AJdOO60tTRTiETPp7FrD7BCFmDQ
+ mOIw==
+X-Gm-Message-State: APuU4Z9ZELCNJxVtVjkH72FGYKql8kVvG1uJ2FOAKUciCzhhC7lCLyhu
+ jbz7fp6v8WsRy9VbbL87BtuBsunVLxxReUGoafEgys6enhoz80bfFMWExWjbsuJ6W0Q=
+X-Gm-Gg: AZFdTZcAr2ra4EVAKcyKTJbFUsx4SfVqHMz7EaU449RFtBYxFA71wlSUs42h3nFs4/T
+ 2QMaP5yQRTqaHS2kfuSDDfbfihTLTzn2m6QwTakWPM5cI/DmYbyyqM7zjSiuO1v9PPXn4zFOuzv
+ R0OOHJ33Gp6VB88nPl5tQXCASesSDNm9RxaybjHJ+bCUiR9LdNy5pzcAy2Xb0ZwIhq5oCUv0TF8
+ yBEoCIzXtvM8aR5AyYJhbTCF5IPRYvxi7vQ+oGUdSQwQyFM17NGxZg22Z+mGR26vsMBDS3goed2
+ LtutEyMrQ1vnpkLKg/3Z80hQHn8neObOKy89SeQ9R9iVWCKUcXA20Yp62QmtiV9o/UQXqVbffd0
+ hQ+wAAsIU4+Y/cLY7Nkaq2LcWXvkezKV44Jo/WWHGijVI4FDxUR0P/5QWcr1poibKRl1EmWBv3B
+ 7jBMS6/f3oo5KMiQD7u2Q2xUqzOAKhvLwDF2lARuvpdL46lAgF/NJzv7JrmXlqy3mQHtLTVAu5Z
+ dGkoPTETAW5CZQqqYnO0PHSCVkIQJVEm5W+q7D6tyOdO645X54bFnvHNJcYzHYSHj38ZXA4SZ9M
+ rSDk/+IomkxI6w+YiHnqNJVUfNuSwkCsY9HO9ruC4x5Sxsxjj1DCe29DGYMbgFbDm6qYiETh4DT
+ xKDh3d4c=
+X-Received: by 2002:a05:6000:454f:b0:4a7:518f:bebc with SMTP id
+ ffacd0b85a97d-4abb225e981mr48821935f8f.25.1796113301823; 
+ Tue, 01 Dec 2026 00:21:41 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8?
+ ([2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6b2050f1sm67490582f8f.38.2026.12.01.00.21.41
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 00:21:41 -0800 (PST)
+Message-ID: <7d819864-6493-4fa2-8455-47998ef78bda@linaro.org>
+Date: Tue, 1 Dec 2026 09:21:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 1/8] drm/meson: honor framebuffer offsets for the primary
+ plane
+To: Guillaume La Roque <glaroque@baylibre.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
+References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
+ <20261130-meson-g12a-osd2-v1-1-aa982300c20e@baylibre.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261130-meson-g12a-osd2-v1-1-aa982300c20e@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,124 +120,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks!
+On 11/30/26 22:57, Guillaume La Roque wrote:
+> The canvas and AFBC decoder use the GEM object address directly. Include
+> the framebuffer plane offset so scanout starts at the requested buffer
+                                                                   offset ?
 
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-
-El lun, 30-11-2026 a las 15:25 -0300, Ma=C3=ADra Canal escribi=C3=B3:
-> The BO cache pairs a timer with a work item whose only job is to
-> schedule
-> the work on expiry. The common kernel structure `delayed_work`
-> provides
-> this directly, so use it and drop the timer callback.
->=20
-> No functional change.
->=20
-> Signed-off-by: Ma=C3=ADra Canal <mcanal@igalia.com>
+> within the object.
+> 
+> Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
+> Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 > ---
-> =C2=A0drivers/gpu/drm/vc4/vc4_bo.c=C2=A0 | 24 +++++++-----------------
-> =C2=A0drivers/gpu/drm/vc4/vc4_drv.h |=C2=A0 3 +--
-> =C2=A02 files changed, 8 insertions(+), 19 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/vc4/vc4_bo.c
-> b/drivers/gpu/drm/vc4/vc4_bo.c
-> index da4b11b7ce9f..360518b46381 100644
-> --- a/drivers/gpu/drm/vc4/vc4_bo.c
-> +++ b/drivers/gpu/drm/vc4/vc4_bo.c
-> @@ -526,9 +526,9 @@ static void vc4_bo_cache_free_old(struct
-> drm_device *dev)
-> =C2=A0		struct vc4_bo *bo =3D list_last_entry(&vc4-
-> >bo_cache.time_list,
-> =C2=A0						=C2=A0=C2=A0=C2=A0 struct vc4_bo,
-> unref_head);
-> =C2=A0		if (time_before(expire_time, bo->free_time)) {
-> -			mod_timer(&vc4->bo_cache.time_timer,
-> -				=C2=A0 round_jiffies_up(jiffies +
-> -						=C2=A0=C2=A0
-> msecs_to_jiffies(1000)));
-> +			mod_delayed_work(system_percpu_wq,
-> +					 &vc4->bo_cache.time_work,
-> +				=09
-> round_jiffies_up_relative(HZ));
-> =C2=A0			return;
-> =C2=A0		}
-> =C2=A0
-> @@ -608,8 +608,8 @@ static void vc4_free_object(struct drm_gem_object
-> *gem_bo)
-> =C2=A0
-> =C2=A0static void vc4_bo_cache_time_work(struct work_struct *work)
-> =C2=A0{
-> -	struct vc4_dev *vc4 =3D
-> -		container_of(work, struct vc4_dev,
-> bo_cache.time_work);
-> +	struct vc4_dev *vc4 =3D container_of(to_delayed_work(work),
-> +					=C2=A0=C2=A0 struct vc4_dev,
-> bo_cache.time_work);
-> =C2=A0	struct drm_device *dev =3D &vc4->base;
-> =C2=A0
-> =C2=A0	mutex_lock(&vc4->bo_lock);
-> @@ -677,13 +677,6 @@ void vc4_bo_dec_usecnt(struct vc4_bo *bo)
-> =C2=A0	mutex_unlock(&bo->madv_lock);
-> =C2=A0}
-> =C2=A0
-> -static void vc4_bo_cache_time_timer(struct timer_list *t)
-> -{
-> -	struct vc4_dev *vc4 =3D timer_container_of(vc4, t,
-> bo_cache.time_timer);
-> -
-> -	schedule_work(&vc4->bo_cache.time_work);
-> -}
-> -
-> =C2=A0static struct dma_buf *vc4_prime_export(struct drm_gem_object *obj,
-> int flags)
-> =C2=A0{
-> =C2=A0	struct vc4_bo *bo =3D to_vc4_bo(obj);
-> @@ -1037,9 +1030,7 @@ int vc4_bo_cache_init(struct drm_device *dev)
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	INIT_LIST_HEAD(&vc4->bo_cache.time_list);
-> -
-> -	INIT_WORK(&vc4->bo_cache.time_work, vc4_bo_cache_time_work);
-> -	timer_setup(&vc4->bo_cache.time_timer,
-> vc4_bo_cache_time_timer, 0);
-> +	INIT_DELAYED_WORK(&vc4->bo_cache.time_work,
-> vc4_bo_cache_time_work);
-> =C2=A0
-> =C2=A0	return drmm_add_action_or_reset(dev, vc4_bo_cache_destroy,
-> NULL);
-> =C2=A0}
-> @@ -1049,8 +1040,7 @@ static void vc4_bo_cache_destroy(struct
-> drm_device *dev, void *unused)
-> =C2=A0	struct vc4_dev *vc4 =3D to_vc4_dev(dev);
-> =C2=A0	int i;
-> =C2=A0
-> -	timer_shutdown_sync(&vc4->bo_cache.time_timer);
-> -	cancel_work_sync(&vc4->bo_cache.time_work);
-> +	disable_delayed_work_sync(&vc4->bo_cache.time_work);
-> =C2=A0
-> =C2=A0	vc4_bo_cache_purge(dev);
-> =C2=A0	kvfree(vc4->bo_cache.size_list);
-> diff --git a/drivers/gpu/drm/vc4/vc4_drv.h
-> b/drivers/gpu/drm/vc4/vc4_drv.h
-> index d428c10a7ae4..f122f2987853 100644
-> --- a/drivers/gpu/drm/vc4/vc4_drv.h
-> +++ b/drivers/gpu/drm/vc4/vc4_drv.h
-> @@ -120,8 +120,7 @@ struct vc4_dev {
-> =C2=A0		 * buffers.
-> =C2=A0		 */
-> =C2=A0		struct list_head time_list;
-> -		struct work_struct time_work;
-> -		struct timer_list time_timer;
-> +		struct delayed_work time_work;
-> =C2=A0	} bo_cache;
-> =C2=A0
-> =C2=A0	u32 num_labels;
+>   drivers/gpu/drm/meson/meson_plane.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+> index 76eb8b80ad8a..639234d2f9d4 100644
+> --- a/drivers/gpu/drm/meson/meson_plane.c
+> +++ b/drivers/gpu/drm/meson/meson_plane.c
+> @@ -368,7 +368,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	/* Update Canvas with buffer address */
+>   	gem = drm_fb_dma_get_gem_obj(fb, 0);
+>   
+> -	priv->viu.osd1_addr = gem->dma_addr;
+> +	priv->viu.osd1_addr = gem->dma_addr + fb->offsets[0];
+>   	priv->viu.osd1_stride = fb->pitches[0];
+>   	priv->viu.osd1_height = fb->height;
+>   	priv->viu.osd1_width = fb->width;
+> 
 
