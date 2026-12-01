@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8811F606A688
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86241606A683
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljkqSKbJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3F7DYqb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0210710E10C;
-	Tue,  1 Dec 2026 07:19:43 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB5DD10E164;
- Tue,  1 Dec 2026 07:19:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E94E110E16A;
+	Tue,  1 Dec 2026 07:26:56 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A383A10E16A;
+ Tue,  1 Dec 2026 07:26:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 986BE44238;
- Tue,  1 Dec 2026 07:19:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D04D1F000C1;
- Tue,  1 Dec 2026 07:19:36 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A844560E0F;
+ Tue,  1 Dec 2026 07:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65661F00898;
+ Tue,  1 Dec 2026 07:26:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796109576;
- bh=l2Sk1QSRw5HO/Gg5v1RiYWZvnvsPmiwiGfvnM7jYtrY=;
+ s=k20260515; t=1796110009;
+ bh=UcVBCsXIjhKPuuJT+hmzicpZVk5SrTZ+RJU0kjYyu+k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ljkqSKbJdm6zOp6vFrX4o+MIzTa3UTVgS7/LRDI3SCBWEJHdv565cLY2Q9ee1p1gD
- 20CfzrkZud37qI+dmYHjVaokW0NA5PhdzKpKpAGXTXl6hnCQ5AtevAUeB2Egwrctqi
- IpfyVwKAGhNOwgxvCQPwr5my+FTJl/89PR2WJ2rwdhAB0Vk9AwHJxH0neYKIK0LkIs
- EBgLV+l57l62x5Jb5URPyZlZaUXJs0mx7LrTMz0+MBf+Jrtr6Jwu4PgSQqw4y6xCAB
- bmCtCzHujCnnQulXRXfx8p40oG4XPFjdhu1fKliwsu0cdnnO+M7VDFBFPJQcCVv6Yg
- hEGw0ct5XVJHA==
-Message-ID: <sashiko-outbox-242755@kernel.org>
+ b=c3F7DYqb+oE2AQOJHg1RwWInGqt8Sswenbdq53XggubiyOsWEEOsISuvg4v+qOG+Y
+ cQeTkO4liVLr89vHBD9sxjcRkv7X64Rur2VZb0yMokQzU4lWmj3DA35DRJhCsoeazK
+ 3yBxIQutICqn0z96QVYYwLT/QhUWMo9SH12W34p4Anxz/CJBXGUad3EYT6wU419Gkq
+ 7PUbjr+jTysFNu8lHSVIweYCtdEZgL+4MZ2AepKRrovjx9fc2VQLH6ePZvBO8ArDdx
+ 5at1LLDwuER88dQhKcAJRjM3WVlq2vlHNqeNVLXxh3fTmY7oimiMJTLZIKimumoLLq
+ hwzYLp6hYtcEQ==
+Message-ID: <sashiko-outbox-242768@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 04/16] dma-shared-buf: Add dma_addr_list_to_sgt()
+Subject: Re: [PATCH RFC 15/16] drm/xe/dma-buf: Export a dma_shared_buf
+ instead of mapping the buffer
 To: "Alistair Popple" <apopple@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  linux-rdma@vger.kernel.org, kvm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-4-b672717c7fc9@nvidia.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-15-b672717c7fc9@nvidia.com>
 References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-4-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-15-b672717c7fc9@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 07:19:35 +0000
+Date: Tue, 01 Dec 2026 07:26:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,118 +62,103 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] dma-shared-buf: integer overflow in dma_addr_list_to_sgt()
-  nents calculation
+- [High] drm/xe/dma-buf: xe_dma_buf_attach() clears peer2peer for
+  iommufd attachments
 --
 
-commit d053fd21323b983e9a0997bdd63898a8c3072b3f
+commit afc228f35dfc8ad8b39e640599fbccbde0209c02
 Author: Alistair Popple <apopple@nvidia.com>
 
-dma-shared-buf: Add dma_addr_list_to_sgt()
+drm/xe/dma-buf: Export a dma_shared_buf instead of mapping the buffer
 
-This commit adds dma_addr_list_to_sgt() and dma_addr_list_free_sgt() to bui=
-ld
-and free a DMA-only sg_table over a struct dma_addr_list.
+This commit replaces xe_dma_buf_map() and xe_dma_buf_unmap() with
+map_dma_shared_buf() and unmap_dma_shared_buf() callbacks, initializing
+a p2pdma provider for the VRAM BAR so VRAM and system memory buffers are
+exported as dma_shared_buf ranges.
 
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
-d-buf.c
-> index d5d179b771f22..c346d4c05de8e 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-
-[ ... ]
-
-> @@ -207,3 +209,87 @@ int dma_shared_buf_iommu_map(const struct dma_shared=
-_buf *shared_buf,
->  		iommu_unmap(domain, start_iova, iova - start_iova);
->  	return ret;
+> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_=
+buf.c
+> index 97299ca8f8316..8727ca456f2fb 100644
+> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
+> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+> @@ -111,14 +111,14 @@ static void xe_dma_buf_unpin(struct dma_buf_attachm=
+ent *attach)
+>  	xe_bo_unpin_external(bo);
 >  }
-> +
-> +#define MAX_SG_ENT_SZ ALIGN_DOWN(UINT_MAX, PAGE_SIZE)
-> +
-> +static struct scatterlist *fill_sg_entry(struct scatterlist *sgl, size_t=
- length,
-> +					 dma_addr_t addr)
-> +{
-> +	size_t len;
-> +
-> +	while (length) {
-> +		len =3D min(length, MAX_SG_ENT_SZ);
-> +		length -=3D len;
-> +		/*
-> +		 * The scatterlist has no CPU list, only the DMA list. Always
-> +		 * set the page related values to NULL to ensure nothing
-> +		 * handed the table can use them. The phys_addr based DMA API
-> +		 * does not require the CPU list for mapping or unmapping.
-> +		 */
-> +		sg_set_page(sgl, NULL, 0, 0);
-> +		sg_dma_address(sgl) =3D addr;
-> +		sg_dma_len(sgl) =3D len;
-> +		addr +=3D len;
-> +		/* Unconditionally advance. On last segment, this becomes NULL */
-> +		sgl =3D sg_next(sgl);
-> +	}
-> +
-> +	return sgl;
-> +}
-> +
-> +/**
-> + * dma_addr_list_to_sgt - Build an sg_table over the DMA addresses of a =
-mapped
-> + *                        dma_shared_buf
-> + * @sgt: The table to build
-> + * @addrs: The DMA addresses dma_shared_buf_map() returned
-> + *
-> + * For a caller which has to present the mapping as an sg_table. The tab=
-le
-> + * carries the DMA side only. The CPU side is left empty so that nothing=
- handed
-> + * the table can reach a struct page. The table does not own the mapping:
-> + * @addrs must stay mapped while the table is in use and is still releas=
-ed with
-> + * dma_shared_buf_unmap().
-> + *
-> + * Returns: 0 on success, in which case the table is freed with
-> + * dma_addr_list_free_sgt(), or a negative error value.
-> + */
-> +int dma_addr_list_to_sgt(struct sg_table *sgt,
-> +			 const struct dma_addr_list *addrs)
-> +{
-> +	struct scatterlist *sgl;
-> +	unsigned int nents =3D 0;
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < addrs->nr_ranges; i++) {
-> +		unsigned int added =3D DIV_ROUND_UP(addrs->ranges[i].len,
-> +						  MAX_SG_ENT_SZ);
-> +
-> +		if (check_add_overflow(nents, added, &nents))
-> +			return -E2BIG;
-> +	}
+> =20
+> -static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+> -				       enum dma_data_direction dir)
+> +static struct dma_shared_buf *
+> +xe_dma_buf_map_dma_shared_buf(struct dma_buf_attachment *attach)
+>  {
+>  	struct dma_buf *dma_buf =3D attach->dmabuf;
+>  	struct drm_gem_object *obj =3D dma_buf->priv;
+>  	struct xe_bo *bo =3D gem_to_xe_bo(obj);
+>  	struct drm_exec *exec =3D XE_VALIDATION_UNSUPPORTED;
+> -	struct sg_table *sgt;
+> +	struct dma_shared_buf *shared_buf;
+>  	int r =3D 0;
+> =20
+>  	if (xe_bo_is_purged(bo))
+> @@ -138,49 +138,24 @@ static struct sg_table *xe_dma_buf_map(struct dma_b=
+uf_attachment *attach,
+> =20
+>  	switch (bo->ttm.resource->mem_type) {
+>  	case XE_PL_TT:
+> -		sgt =3D drm_prime_pages_to_sg(obj->dev,
+> -					    bo->ttm.ttm->pages,
+> -					    obj->size >> PAGE_SHIFT);
+> -		if (IS_ERR(sgt))
+> -			return sgt;
+> -
+> -		if (dma_map_sgtable(attach->dev, sgt, dir,
+> -				    DMA_ATTR_SKIP_CPU_SYNC))
+> -			goto error_free;
+> -		break;
+> -
+> +		shared_buf =3D dma_shared_buf_from_pages(bo->ttm.ttm->pages,
+> +						       obj->size >> PAGE_SHIFT);
+> +		if (!IS_ERR(shared_buf))
+> +			shared_buf->attrs =3D DMA_ATTR_SKIP_CPU_SYNC;
+> +		return shared_buf;
+>  	case XE_PL_VRAM0:
+>  	case XE_PL_VRAM1:
+> -		r =3D xe_ttm_vram_mgr_alloc_sgt(xe_bo_device(bo),
+> -					      bo->ttm.resource, 0,
+> -					      bo->ttm.base.size, attach->dev,
+> -					      dir, &sgt);
+> -		if (r)
+> -			return ERR_PTR(r);
+> -		break;
+> +		return xe_ttm_vram_mgr_alloc_shared_buf(xe_bo_device(bo),
+> +							bo->ttm.resource);
 
 [Severity: High]
-Can DIV_ROUND_UP(addrs->ranges[i].len, MAX_SG_ENT_SZ) overflow when computi=
-ng
-added?
+Can iommufd ever reach the XE_PL_VRAM0 / XE_PL_VRAM1 path here to map
+VRAM buffers?
 
-MAX_SG_ENT_SZ is UINT_MAX - PAGE_SIZE + 1.  On 32-bit builds, both size_t a=
-nd
-unsigned long are 32-bit, so the numerator addrs->ranges[i].len +
-MAX_SG_ENT_SZ - 1 wraps modulo 2^32 for any range with len > PAGE_SIZE and
-evaluates to added =3D=3D 0.  If addrs mixes a single-page range (added =3D=
-=3D 1) and
-a multi-page range (added =3D=3D 0), sg_alloc_table() allocates too few ent=
-ries
-and fill_sg_entry() advances sgl to NULL via sg_next(sgl), causing a NULL
-pointer dereference in sg_set_page().
+When iopt_map_dmabuf() attaches to the dma-buf, it passes
+iommufd_global_device() (a virtual miscdevice, not a PCI device) as
+attach->dev.  In xe_dma_buf_attach(), pci_p2pdma_distance() returns -1
+because find_parent_pci_dev(attach->dev) is NULL:
 
-On 64-bit builds, assigning the quotient to unsigned int added also truncat=
-es
-the upper 32 bits before check_add_overflow().  Using DIV_ROUND_UP_ULL() in=
-to
-a u64 before check_add_overflow(nents, added, &nents) avoids both issues.
+drivers/gpu/drm/xe/xe_dma_buf.c:xe_dma_buf_attach() {
+	...
+	if (attach->peer2peer &&
+	    pci_p2pdma_distance(to_pci_dev(obj->dev->dev), attach->dev, verbose_p2=
+p_dist) < 0)
+		attach->peer2peer =3D false;
+
+	if (!attach->peer2peer && !xe_bo_can_migrate(gem_to_xe_bo(obj), XE_PL_TT))
+		return -EOPNOTSUPP;
+	...
+}
+
+Clearing attach->peer2peer causes VRAM-only buffer objects to fail
+iommufd import with -EOPNOTSUPP, while buffers that allow XE_PL_TT are
+migrated out of VRAM into system memory and pinned there by
+xe_dma_buf_pin().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-dmabuf_sha=
-red_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com?part=3D4
+red_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com?part=3D15
