@@ -2,60 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBBE606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A412C606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QJ5s19bo
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=eqTEc1Ww
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4549410F9CD;
-	Tue,  1 Dec 2026 15:09:01 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE28B10F9CD
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:08:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796137735; x=1827673735;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=VpLVO2u2enRrL1KbNDiYcRV89jvh4n5IoVYZ4rzd0fQ=;
- b=QJ5s19boGhzH5822qEjiv4wcdjknAebRS7tLW9cwuityzHcftAV514Ne
- 0LJVYhDGRc/Kl3AXaoZsdV/HA53YsbCMatIoNteYVcuMlQhT3CSutkUKG
- 2o7zvYWh634xiAEJKhHpQ6Q7AQju3q5G6SOCKpjVlTE3TP2mqHO/Xd6XX
- +s9kjOVRRAvcjBxnw872pxSPU/GF3wD2nlE3ksVr5813TPQwWCaswAdnr
- EqoK5iaT26+bqisIWteunNdpWhBhoCDKJcnRp7iIG3Mzn0+hBNUAz6wIt
- XaZoTIS3lEu1Dfol8PVP0+e2npIbmMBONqqCJSD+AEVKA4PxtXoSX1Lbv Q==;
-X-CSE-ConnectionGUID: tpiaYg3aTAefjDVPeOIYYA==
-X-CSE-MsgGUID: Z7EvATZBQ26ye/j/4B7F8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928273"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4928273"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:08:55 -0800
-X-CSE-ConnectionGUID: pSCkkCrMSjW4WT9pvDrQrA==
-X-CSE-MsgGUID: +ixHNG5/T7G189NpFj0dTA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13078353"
-Received: from try2-8594.igk.intel.com ([10.91.220.58])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:08:54 -0800
-From: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
-To: dri-devel@lists.freedesktop.org
-Cc: oded.gabbay@gmail.com, jeff.hugo@oss.qualcomm.com,
- karol.wachowski@linux.intel.com, lizhi.hou@amd.com,
- andrzej.kacprowski@linux.intel.com, dawid.osuchowski@linux.intel.com,
- Jozef Wludzik <jozef.wludzik@linux.intel.com>
-Subject: [PATCH 3/3] accel/ivpu: Shorten bo_list_lock hold time in BO free
-Date: Tue,  1 Dec 2026 16:01:50 +0100
-Message-ID: <20261201150150.653061-4-dawid.osuchowski@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201150150.653061-1-dawid.osuchowski@linux.intel.com>
-References: <20261201150150.653061-1-dawid.osuchowski@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0950910F9DF;
+	Tue,  1 Dec 2026 15:09:26 +0000 (UTC)
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com
+ [165.173.180.112])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8656E10F9CE
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:09:19 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796137748; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=Tun2eOVDZyWslaTFkmBoxNvJuZFkO5ZwfnIGCC0eN2Wl9I4OM1O1HV9s33VvLjDD6l6Ir3Kmy6mOUm+S5/lLhtYYPixcFY5sin2rfZrqtktpYdnnwHfxoRgApv6+ZY0Kml+vuriFzuVp49Ypn1PawfFdO/qn4rMT5H/PweeZJag=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796137748;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=YR2OHX8rYiJE4Ig6Sxdt/3AYsKaqxnaSS/Qq+nZwOCY=; 
+ b=HDMt5KL6YOG5TKSZs++DFrLGhdW7JG2/H6wGdw7YdcS6gLuqk+ipLBsrexrAZKjN/SaI4gQtkOLmaS/C0EgsDs6JJTIggfdihd0hx7q1shYRa4uHpCDaH5mz1n4nkzR8oBOHIdHoVsvAhb39U7RrvlClpyIVCAV67NdrQfaWjbc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+ dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=eqTEc1WwGemFXom9xWtc2lO8KxWfGQb4jhG9MxVTwPITkCJof2CS1sCd1Awi/6oFgWe/+B8riKhWZeBnmffVMpnA3KOu8lagiahbn2xlxgIZrlq4A6oWW6w7PP2dBtO9APElQSRMkCdpb+Y5ECor44wU2eZq3/zzx0QlZo2cfcw=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=YR2OHX8rYiJE4Ig6Sxdt/3AYsKaqxnaSS/Qq+nZwOCY=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179613774457429.073271723665243; 
+ Tue, 1 Dec 2026 07:09:04 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Daniel Stone <daniels@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ John Harrison <John.Harrison@igalia.com>,
+ Jan =?UTF-8?B?Q2xhdcOfZW4=?= <jan.claussen10@web.de>
+Cc: Jan =?UTF-8?B?Q2xhdcOfZW4=?= <jan.claussen10@web.de>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 2/8] drm/display: hdmi-state-helper: Force modeset on
+ colorspace change
+Date: Tue, 01 Dec 2026 16:08:59 +0100
+Message-ID: <8eSqdY4QQSOsnKpNfulqiA@collabora.com>
+In-Reply-To: <20261121160725.6344-3-jan.claussen10@web.de>
+References: <20261121160725.6344-1-jan.claussen10@web.de>
+ <20261121160725.6344-3-jan.claussen10@web.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173,
- 80-298 Gdansk - KRS 101882 - NIP 957-07-52-31
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,53 +65,54 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jozef Wludzik <jozef.wludzik@linux.intel.com>
+On Saturday, 21 November 2026 17:06:54 Central European Standard Time Jan C=
+lau=C3=9Fen wrote:
+> The colorimetry signalled to the sink is part of the AVI infoframe,
+> which is only updated on a modeset. A change of the colorspace
+> property therefore never reaches the sink.
+>=20
+> Treat a colorspace change like a change of the Broadcast RGB, output
+> bpc or output format, and force a modeset.
+>=20
+> Signed-off-by: Jan Clau=C3=9Fen <jan.claussen10@web.de>
+> ---
+>  drivers/gpu/drm/display/drm_hdmi_state_helper.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
+u/drm/display/drm_hdmi_state_helper.c
+> index 7cdb7ca3dc12..9368e53c5945 100644
+> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> @@ -925,7 +925,8 @@ int drm_atomic_helper_connector_hdmi_check(struct drm=
+_connector *connector,
+> =20
+>  	if (old_conn_state->hdmi.broadcast_rgb !=3D new_conn_state->hdmi.broadc=
+ast_rgb ||
+>  	    old_conn_state->hdmi.output_bpc !=3D new_conn_state->hdmi.output_bp=
+c ||
+> -	    old_conn_state->hdmi.output_format !=3D new_conn_state->hdmi.output=
+_format) {
+> +	    old_conn_state->hdmi.output_format !=3D new_conn_state->hdmi.output=
+_format ||
+> +	    old_conn_state->colorspace !=3D new_conn_state->colorspace) {
+>  		struct drm_crtc *crtc =3D new_conn_state->crtc;
+>  		struct drm_crtc_state *crtc_state;
+> =20
+>=20
 
-ivpu_gem_bo_free() held bo_list_lock across the whole BO unbind,
-including MMU unmapping, TLB invalidation and DMA unmapping.
+=46orcing a modeset is quite a big hammer. Are we sure that a change in AVI=
+ infoframes
+necessarily need a modeset? Can we update the AVI infoframes outside of con=
+nector's
+atomic_enable instead?
 
-Unbind the BO under its reservation lock first, and take bo_list_lock
-only around list_del() at the end. Context teardown can still find the
-BO on the list until it is unbound, and the reservation lock serializes
-the two unbind paths, so the context outlives any unbind in progress in
-the free path.
 
-Signed-off-by: Jozef Wludzik <jozef.wludzik@linux.intel.com>
-Signed-off-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
----
- drivers/accel/ivpu/ivpu_gem.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
-index 276f2a04aeda..d4250d8d576a 100644
---- a/drivers/accel/ivpu/ivpu_gem.c
-+++ b/drivers/accel/ivpu/ivpu_gem.c
-@@ -311,9 +311,6 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
- 
- 	drm_WARN_ON(&vdev->drm, list_empty(&bo->bo_list_node));
- 
--	mutex_lock(&vdev->bo_list_lock);
--	list_del(&bo->bo_list_node);
--
- 	drm_WARN_ON(&vdev->drm, !drm_gem_is_imported(&bo->base.base) &&
- 		    !dma_resv_test_signaled(obj->resv, DMA_RESV_USAGE_READ));
- 	drm_WARN_ON(&vdev->drm, ivpu_bo_size(bo) == 0);
-@@ -323,6 +320,8 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
- 	ivpu_bo_unbind_locked(bo);
- 	ivpu_bo_unlock(bo);
- 
-+	mutex_lock(&vdev->bo_list_lock);
-+	list_del(&bo->bo_list_node);
- 	mutex_unlock(&vdev->bo_list_lock);
- 
- 	drm_WARN_ON(&vdev->drm, bo->mmu_mapped);
--- 
-2.43.0
 
