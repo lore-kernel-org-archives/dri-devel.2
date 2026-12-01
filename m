@@ -2,160 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401E3606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 18:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040EE606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C1Cn3cju
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=OXhUb72R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F71210EA0A;
-	Tue,  1 Dec 2026 18:53:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE95010EA0A;
- Tue,  1 Dec 2026 18:53:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796151223; x=1827687223;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=eZWydc5qAydToexHiUCxhPJFCFUJJRIBPYUZ6/5RYnk=;
- b=C1Cn3cjuxFXNTIEOfvT3O4uFvPRi4V6tfGH2B4d5YAnaknWC6b56Nh7X
- v9deL1au5DmAf+YwpF3Y12p2Is731A2YGQpVJVY2o5NwKsXQme7pZwWfA
- MPcFf4sBejuLqf6odJRJ5wo3eDSckpFAbxueK46QXntO+EI9KqpSgIptU
- hxSOajMzDuH7Z5ItIdul39W7ULQxzKEImLQOgc4Omm0fY0Fge2n542ixZ
- uNTjjC4t7wv7Ru7A30rxE3R2TXR+pPaFdr6qnbfn2Zn4T0INyiyf12KDJ
- lFJI+KZos1CDKXnCxDT/wgttAKO6BQlpi4zwGVejboKR3KDM3CAL3OqLI Q==;
-X-CSE-ConnectionGUID: KpDgJPNTQiOewzOibXpM9g==
-X-CSE-MsgGUID: QDMa/etkRHydM1uBsF7kJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4956014"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4956014"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 10:53:38 -0800
-X-CSE-ConnectionGUID: 4noZGCj2Q8KGO29Q6x/azQ==
-X-CSE-MsgGUID: cPKkYBG6S0adT886RMrMXA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4760086"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 10:53:37 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 10:53:36 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 10:53:36 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.48) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 10:53:36 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SKkttH7PeGCjm0SEuRghzbAJ1i6ySg1OH0u3OIwxu+DwParVmDe9rMdfpTL6qJyrpD4r5l41ZAQjGcjOCUsi0YNcAjUKUgiHoQ6tXqLYkC0vd2WDCAQkAQRRWsP6qAGHHRsMThXifEe6r4j+stKTwOCLbE7nLh62h/ZzoEWwAOoVOKNICZcoB7mQJWEKVOeQG0F4K/bTc4pIL4xq2kpQQLy1FOch+0Vv+gteYhZFLtZjBxZWsm7SQ3yBJF3KmNiihX9gjLtNZ+VCEix3LnfJtGNpuQGcB6Sn98+2HvEjU2xqskwD7q5BMaEbHVSRreqyy+oike+bJhP4Cyztye8bKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=x8ledzUIJkbvEtfC5LwkFCqFoHoL3IF5XxWI20Y3ENI=;
- b=Qnzb15h21oNo489VkLOlY9eDkVyZTGzgSB0nE0h1ZfvxQyA7UGiZ7RyuPcefJu48PyujFYVjxTapGrhqukPqu+FEzbLllmLHpcTul1vZo1Ap/edgIzRdqvTA0yxcMvA8iTgF049DA0xOYRv/snvmlvYYWsAudL1piQefGVWnDgUD/X6qow33i7iAaDrV9uVk7tBPRWVyIq3fcH/SQb7VDlCQV7qkZWkEPvyWhi9ggUtoseV2bgDMk40Pnw/XhOFimqXpAHPPRhuvdHuTebVeXkLUje8CNFajVT7Yuqr759oA1SaxD+SupIYQQ8B33OsXCRYT1T1tKnRl9Hsiip82UQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by SJ1PR11MB6298.namprd11.prod.outlook.com (2603:10b6:a03:457::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 18:53:33 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 18:53:33 +0000
-Date: Tue, 1 Dec 2026 10:53:30 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
- Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v3 24/33] drm/xe: Add defrag profiling tracepoints
-Message-ID: <aw8XqrpyW9dOG7NA@gsse-cloud1.jf.intel.com>
-References: <20260711025619.2540575-1-matthew.brost@intel.com>
- <20260711025619.2540575-25-matthew.brost@intel.com>
- <avFNSl7oIffZTPi8@nvishwa1-desk>
- <awX2tkRFjgK8gUJC@gsse-cloud1.jf.intel.com>
- <aw3nEmdFm0rXeT-f@nvishwa1-desk>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw3nEmdFm0rXeT-f@nvishwa1-desk>
-X-ClientProxiedBy: SJ0PR03CA0119.namprd03.prod.outlook.com
- (2603:10b6:a03:333::34) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D3C910EA2C;
+	Tue,  1 Dec 2026 19:11:56 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 18A6510EA23
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 19:11:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=qv6L5ov/6h5BRqq6Laps3ITc/INiowwP1md3alQCY9g=; t=1796152310; x=2111512310; 
+ b=OXhUb72RqW92TP1GYGc3610ITtcef6m12igguKIzEPW7ivK6hxDsK9r6eoYzo6WHTYv/hUYndec
+ DWxbAU5cK3tU8Cc5FpZYcCJ5j0+5x+Ag9XzgCYaa10vN1/RM5jKyf8WoYA5Duhm8lTwmdkZ1pFu/y
+ d09lfu1KJh6IM098kz5MAhIb0GwlcZ4vwuSGuwNqYlnkUecs8iJoOiz6+HWyONRUV37DrtZeIWcv7
+ UjBc8N9Nzr/nZGgbfoabB5k5zvTcIyEPgO/LLG+kRMj7FxaBzYCcNxPAadFdav5/zHsnn2jHToqdb
+ VRu3GeTc8/kVdl758IrN0EjWInCM4DAUatcw==;
+Received: from [179.105.94.163] (helo=[192.168.0.6])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <mcanal@igalia.com>) id 1xYTGT-00000000o53-1pPn;
+ Tue, 01 Dec 2026 20:11:45 +0100
+Message-ID: <7c3bfac8-2ebd-4189-a44b-2c092d870a03@igalia.com>
+Date: Tue, 1 Dec 2026 16:11:40 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ1PR11MB6298:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1aa2ccdb-b485-4ff5-e4cc-08df4fdc65ba
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|18002099003|6133799003|22082099003|56012099006|10067099003|11063799006|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261026140227099003|261022075727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 9EUf47CbGeNBEl5qkkB7txWRkDJzYNuy5kVJaPtMeeEQh4xPAy/eG+O1ZhH1t+hoqwtjvuirUVw+tk5S/6Sj9uKeHZNSxu6ZNxdaLQTFwGChpSMPffpSI6ifRsCy6U1hX2iTTDWoh+cLpmezJS6R8IDK4Mu8ESExbS36clXulIJJd62XsPLHXoxVIlk55sYFoVAc0f0FLSLiy5qmH5g6W03A8s+mIdPUZJe+hvhqd+OpXyrfUnmeWgfp19VA3EH9BDv6XFKyx5lnycaYJras9OzkU4WThGRy3tPy4wA8BjpjfsVUuxMXom7iILY3IUHEjllnVIwsTtBX6g3QaQ4vyB751xa8diUYlFvFzZLwAhI1qEXCDueN38C92SNcRiy5JmNZZ8hZ1IpjLAE09T5AWRgJYo5x9kBOT0i4laRgsR3gWxyPU/IP1hs9OSgc/ZDvghnASv0kgrC76OIT3qkwz7EL0zwYafWU4PvnUWJ9Nr+qbPTzacH7NNfzZUn8R/E1mqFodgfX2/3S1kVvSstNmlAnIkxS2qTRKkQXkyz+2GyIxxs0QDfY6L3OkqnLz7b06aaMic10nx2MMJgYc3NDqxBFfrtlpimuy0a3zy3H1gWpxLRiegkZtBIUTu7S4Nc0RfMHtuzgzblxWeJVHHF5oleVYYaIgQf/j2QTvNMnJE4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(18002099003)(6133799003)(22082099003)(56012099006)(10067099003)(11063799006)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261026140227099003)(261022075727099003)(261009223027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?Dm7S4D+12DLIympEcbb97TaNE48npwCcJZVTPlP1ob8UPViAgPhMozNbxf?=
- =?iso-8859-1?Q?QF1w2XX32e5CBqBv6UqZwMT4AWHfVuEQwVQf83Kmc8jlvFkENM5iwetWQC?=
- =?iso-8859-1?Q?hj0FzYupPZHDeUk8Af0zf2QAOEYbDZF9Y177tRrQr+lvT/CAcHqBhN1E8r?=
- =?iso-8859-1?Q?wXbvxYjHdiYPzsiaUFEOInjpPjbwpvnNL1RxSy5WJMfsBXpXhkjPIgOy/k?=
- =?iso-8859-1?Q?8qU4BiE2FnZgNWeIKC4cXqrtM5+dmeDrdQ13MunSJjgT5WYWBIaaqG8xVx?=
- =?iso-8859-1?Q?Ibn802iT8upySdTqyWO95zFB2KHZIuXARf0s+Taqty5h7mV6r35m6bkaBq?=
- =?iso-8859-1?Q?wbxjqFsaYavm6nPu0dRoufR3tRo5kV3rtZuc9yQf9/KHBGlOK1ju+UzIJN?=
- =?iso-8859-1?Q?LO4IeC02hSK2uroLJqMUn/pmM4H3JSf/LvzRryfHXgMquOIy0zVHWI90Ez?=
- =?iso-8859-1?Q?d4mYH/gz35NqMubxgfjdY+dg2HpZXRbjL9hXDfHHkP+ieqI+uWynbb3mwg?=
- =?iso-8859-1?Q?1ny1t03h408ZKwtUXZSnUU9PJWoKYPA+oM3GCUH1xLf2hX+V4rzfSLhX4P?=
- =?iso-8859-1?Q?nnxAs1gliufBfVUs03SM7M6nSbM8v3/vgrxriOjnqpJ194RPd+RP6rGL0b?=
- =?iso-8859-1?Q?PqDZcoKKDpg+kIzmmqhyfMBIj2afM1owsnack0xSa+s+huEkJJo3ynvguC?=
- =?iso-8859-1?Q?Ja42hrEN+6nwTJ0TC+gPTkLztQh6M05pfJcOJOdLs+RsTB0GDqfBLfwiHc?=
- =?iso-8859-1?Q?2Q8Ix1cqtLAUco6S84iojU6xAuJ2jOImgR5blbYqhmo5vq5Lc+6T/xkTms?=
- =?iso-8859-1?Q?aHITfdy82gjSHjNhRtDvibDzC5fd8YfmlIKy6pn/n+neWFspqNrM3CuG+W?=
- =?iso-8859-1?Q?aSjzxJl7CD04gokpJeFJTgJw1ALKNE0IXsJ5RTiw5tffaHnBPVNOZLnKpa?=
- =?iso-8859-1?Q?90dsZ9LIDLgmOW8OD8CNmu5CShUuz5jmfheNoxlZ0Ye9hRAo7bxrsGxvbn?=
- =?iso-8859-1?Q?sCOhhGWy36MiOOJi3qLgjbV0pE8Vot/gdRMNVyDdsaKVq17tePZV7aweml?=
- =?iso-8859-1?Q?ljEr/K2b2+Js4WP4UQS0xflWvq6REdL18AqRs681Z4ujPoSHLWH3rod6oP?=
- =?iso-8859-1?Q?u6OiguHBx1H/Dp91ybW9pGYIkGpngEO9AzeyQLhkMRztW49tVVCnHVnlil?=
- =?iso-8859-1?Q?9EH+m1ZUu0iNn5KVg/GQA/wnTTPOQOkC/V7HjAwiKuFFfhFF5VlDVjXx4a?=
- =?iso-8859-1?Q?4hbUaUPPNmPHzmL88SEFy0b7pFS0va8FhmDGtBAAqWOnKjrbl3dEd4H3/6?=
- =?iso-8859-1?Q?HOXpzMn4vto+v1URqini3TOh3DY8a4vqLSTCMiLKBMZBqzxKXLsSwInfHJ?=
- =?iso-8859-1?Q?RZllTMhzp3fq5LjZybK+EwLJiz6yC+ryJMCLv1jAoyOStQftY8yCeY9/Wu?=
- =?iso-8859-1?Q?pyRDVN2RAy/cLrJQO6AW5X/5T6IKCFT3RWkujo2qrkVPQYnUlPHzGdmzel?=
- =?iso-8859-1?Q?2gK5ZKENqCqjv4T1TySP99CGrszdi3HxUb0BeB3iLiD+pR8GRJvu7mS+GI?=
- =?iso-8859-1?Q?WRvPh3S6YAfzmaqkyqOGITZSy/hQTLsl5LxoeSPs2e3JhFGIXcwoZ/7bdH?=
- =?iso-8859-1?Q?mxT7QS3nsIbrfvXAgbYrTWbt5qeksBNtUoBdJtxcT04wAcfCq+ot3DPKQm?=
- =?iso-8859-1?Q?zg6J94rs5XlaLIJUNqHwh/eqtgzYonEbFl7bJgdl/mMPAqcs2vGmNm1wmg?=
- =?iso-8859-1?Q?YNG7JQnhwlsYSYobR2tUs3PTwLEcfksF+D3SF/enPmDCZ4C4H2v5sX2bna?=
- =?iso-8859-1?Q?5wo1e7SFwi61xsBVEezd9evZ30fzCsQ=3D?=
-X-Exchange-RoutingPolicyChecked: knLBngELIk6i4i0CUX+BPtnwzpfXUyJzqXKsDcdorT14pEDS/GW24W4MlQDfi8kriHzYrveNmyoUsU95JTuR8RaTxFJkxvrjeeYH2vxghvOeFC5uFD49ECQ/KSxPU1dATtKIDUBlGhOOkkzzqnj76trXUZtVzGhfGHVZhYNPUsjUYeRbhOSlcbvlo29NbFlZenjfkgRfCZNTykZwMOl1GEFlrJIpTQ4YJbv4gRuGcwQwFieRQvFVvTFjReTfDggpWl/uYYKbAOwUOcK82PRGGIT1rAQ8Y/nrShwvxQ+jWzdNCubWDWJzt3uZWg7OsSJ+SS+Yuo2LviL3Gp0vXB+J+g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1aa2ccdb-b485-4ff5-e4cc-08df4fdc65ba
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:53:32.9672 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: doTdvx777AFWyRDIxjcGvKi3adymNTJtIric/2n7aq+jjL1F4QmrBWhSGFke12wiphwwGY0stEn2JCOAnLxUSg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6298
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vc4: hdmi: Reject modes that don't fit the BCM2711
+ timing registers
+To: Lin Tzu Yang <rongh7426@gmail.com>, Maxime Ripard <mripard@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261130061704.830142-1-rongh7426@gmail.com>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <20261130061704.830142-1-rongh7426@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,232 +82,195 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 01:13:54PM -0800, Niranjana Vishwanathapura wrote:
-> On Tue, Nov 24, 2026 at 12:42:30PM -0800, Matthew Brost wrote:
-> > On Sun, Nov 08, 2026 at 08:34:18PM -0800, Niranjana Vishwanathapura wrote:
-> > > On Fri, Jul 10, 2026 at 07:56:10PM -0700, Matthew Brost wrote:
-> > > > Add two tracepoints to profile the page defragmentation worker:
-> > > >
-> > > > - xe_bo_defrag_worker: emitted on worker entry and exit with the
-> > > >   current defrag list count and the bytes processed in the run.
-> > > > - xe_bo_defrag_one: emitted per BO with the run budget, the prealloc
-> > > >   fill ratio (got/want) and the lock-held, lock-wait and prealloc
-> > > >   durations, plus the bytes consumed and the result.
-> > > >
-> > > > These break down the cost of a defrag attempt into its locked vs
-> > > > unlocked phases, making it possible to confirm that the expensive
-> > > > beneficial-order allocation and cpu cache mode change happen outside
-> > > > the BO dma-resv lock and that the residual lock-held time is copy-bound
-> > > > (with the tail dominated by lock-wait behind active rendering).
-> > > >
-> > > > Cc: Carlos Santa <carlos.santa@intel.com>
-> > > > Cc: Ryan Neph <ryanneph@google.com>
-> > > > Cc: Christian Koenig <christian.koenig@amd.com>
-> > > > Cc: Huang Rui <ray.huang@amd.com>
-> > > > Cc: Matthew Auld <matthew.auld@intel.com>
-> > > > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > > > Cc: Maxime Ripard <mripard@kernel.org>
-> > > > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > > > Cc: David Airlie <airlied@gmail.com>
-> > > > Cc: Simona Vetter <simona@ffwll.ch>
-> > > > Cc: dri-devel@lists.freedesktop.org
-> > > > Cc: linux-kernel@vger.kernel.org
-> > > > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > > > Assisted-by: GitHub_Copilot:claude-opus-4.8
-> > > > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > > >
-> > > > ---
-> > > >
-> > > > v3:
-> > > > - Move the ns-to-us division into TP_fast_assign() to avoid a 64-bit
-> > > >   divide in TP_printk() (Sashiko)
-> > > > ---
-> > > > drivers/gpu/drm/xe/xe_bo.c       | 18 +++++++++-
-> > > > drivers/gpu/drm/xe/xe_trace_bo.h | 59 ++++++++++++++++++++++++++++++++
-> > > > 2 files changed, 76 insertions(+), 1 deletion(-)
-> > > >
-> > > > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > > > index 8b89d34f37d4..25e5b72f870c 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > > > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > > > @@ -1263,7 +1263,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > > > 	struct ttm_placement placement;
-> > > > 	struct ttm_place place;
-> > > > 	enum ttm_caching tt_caching;
-> > > > -	unsigned int order, want = 0;
-> > > > +	unsigned int order, want = 0, got = 0;
-> > > > +	u64 lock_ns = 0, prealloc_ns = 0, lockwait_ns = 0;
-> > > > +	ktime_t t0;
-> > > > 	int ret = 0;
-> > > >
-> > > > 	*consumed = 0;
-> > > > @@ -1294,6 +1296,7 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > > >
-> > > > 	/* Phase 2: preallocate outside the lock; */
-> > > > 	if (want) {
-> > > > +		t0 = ktime_get();
-> > > > 		ret = ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
-> > > > 		if (ret || !pp.count) {
-> > > > 			ret = ret ?: -ENOMEM;
-> > > > @@ -1301,12 +1304,16 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > > > 					 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
-> > > > 			goto out_err;
-> > > > 		}
-> > > > +		prealloc_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
-> > > > 	}
-> > > >
-> > > > 	/*
-> > > > 	 * Phase 3: re-take the lock, re-check, and validate using the prealloc.
-> > > > 	 */
-> > > > +	t0 = ktime_get();
-> > > > 	xe_bo_lock(bo, false);
-> > > > +	lockwait_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
-> > > > +	t0 = ktime_get();
-> > > 
-> > > Here only phase 3 locking is profiled. What about phase 1 locking?
-> > > 
-> > 
-> > Phase 1 consists of a series of very small, time bounded checks
-> > performed under lock for stability, which should be extremely fast.
-> > 
-> > Phase 3 is interesting part as we perform dma mapping, formulate a copy
-> > job, and internally update the TTM bookkeeping. If this part takes too
-> > long (several ms) we could risk missing page flips as compositor could
-> > be waiting on the same lock. Fortunately iirc for most BOs the lock is
-> > held for less than 100us. So this is part we really need ftrace points
-> > for profiling.
-> > 
-> 
-> Ok, but, given phase 1 involves locking, we might spend significant time
-> waiting for the lock. Not sure how useful this phase 1 locking time profiling
-> will be though.
-> 
+Hi,
 
-Maybe it makes sense for phase 1 to also contribute to lockwait_ns too -
-any spikes in lockwait_ns generally means something has gone wrong and
-need a bit of investigation.
-
-Matt 
-
-> Niranjana
+On 30/11/26 03:17, Lin Tzu Yang wrote:
+> vc5_hdmi_set_timings() packs the mode timings into register fields that
+> are much narrower than the values a mode can carry (for example 11 bits
+> for the horizontal back porch and 9 bits for the vertical back porch),
+> but nothing checks that a mode fits before it gets there. Such a mode
+> passes the atomic check, VC4_SET_FIELD() warns once for every field
+> that overflows, and the truncated timings are written to the hardware.
 > 
-> > Matt
-> > 
-> > > Niranjana
-> > > 
-> > > >
-> > > > 	if (!xe_bo_needs_defrag(bo)) {
-> > > > 		xe_bo_defrag_remove(bo);
-> > > > @@ -1362,9 +1369,13 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > > >
-> > > > unlock:
-> > > > 	xe_bo_unlock(bo);
-> > > > +	lock_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
-> > > > +	got = pp.used;
-> > > > out_err:
-> > > > 	ttm_pool_prealloc_fini(pool, &pp);
-> > > > out:
-> > > > +	trace_xe_bo_defrag_one(bo, budget, want, got, lock_ns, prealloc_ns,
-> > > > +			       lockwait_ns, *consumed, ret);
-> > > > 	return ret;
-> > > > }
-> > > >
-> > > > @@ -1396,6 +1407,9 @@ static void xe_bo_defrag_worker(struct work_struct *w)
-> > > > 		return;
-> > > > 	}
-> > > >
-> > > > +	trace_xe_bo_defrag_worker(xe, 0, atomic_read(&xe->mem.defrag.count),
-> > > > +				  true);
-> > > > +
-> > > > 	/*
-> > > > 	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
-> > > > 	 * backing per run rather than draining the whole list in one go. Only
-> > > > @@ -1503,6 +1517,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
-> > > >
-> > > > 	xe_pm_runtime_put(xe);
-> > > > 	drm_dev_exit(idx);
-> > > > +	trace_xe_bo_defrag_worker(xe, defrag_bytes,
-> > > > +				  atomic_read(&xe->mem.defrag.count), false);
-> > > > }
-> > > >
-> > > > static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> > > > diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
-> > > > index 86323cf3be2c..b159d37d39a1 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_trace_bo.h
-> > > > +++ b/drivers/gpu/drm/xe/xe_trace_bo.h
-> > > > @@ -85,6 +85,65 @@ TRACE_EVENT(xe_bo_move,
-> > > > 		      __get_str(new_placement_name), __get_str(device_id))
-> > > > );
-> > > >
-> > > > +TRACE_EVENT(xe_bo_defrag_worker,
-> > > > +	    TP_PROTO(struct xe_device *xe, u64 defrag_bytes, int count,
-> > > > +		     bool enter),
-> > > > +	    TP_ARGS(xe, defrag_bytes, count, enter),
-> > > > +	    TP_STRUCT__entry(
-> > > > +		     __string(dev, dev_name(xe->drm.dev))
-> > > > +		     __field(u64, defrag_bytes)
-> > > > +		     __field(int, count)
-> > > > +		     __field(bool, enter)
-> > > > +		     ),
-> > > > +	    TP_fast_assign(
-> > > > +		   __assign_str(dev);
-> > > > +		   __entry->defrag_bytes = defrag_bytes;
-> > > > +		   __entry->count = count;
-> > > > +		   __entry->enter = enter;
-> > > > +		   ),
-> > > > +	    TP_printk("dev=%s %s defrag_bytes=%llu count=%d",
-> > > > +		      __get_str(dev), __entry->enter ? "enter" : "exit",
-> > > > +		      __entry->defrag_bytes, __entry->count)
-> > > > +);
-> > > > +
-> > > > +TRACE_EVENT(xe_bo_defrag_one,
-> > > > +	    TP_PROTO(struct xe_bo *bo, u64 budget, unsigned int prealloc_want,
-> > > > +		     unsigned int prealloc_got, u64 lock_ns, u64 prealloc_ns,
-> > > > +		     u64 lockwait_ns, u64 consumed, int ret),
-> > > > +	    TP_ARGS(bo, budget, prealloc_want, prealloc_got, lock_ns,
-> > > > +		    prealloc_ns, lockwait_ns, consumed, ret),
-> > > > +	    TP_STRUCT__entry(
-> > > > +		     __string(dev, __dev_name_bo(bo))
-> > > > +		     __field(size_t, size)
-> > > > +		     __field(u64, budget)
-> > > > +		     __field(unsigned int, prealloc_want)
-> > > > +		     __field(unsigned int, prealloc_got)
-> > > > +		     __field(u64, lock_us)
-> > > > +		     __field(u64, prealloc_us)
-> > > > +		     __field(u64, lockwait_us)
-> > > > +		     __field(u64, consumed)
-> > > > +		     __field(int, ret)
-> > > > +		     ),
-> > > > +	    TP_fast_assign(
-> > > > +		   __assign_str(dev);
-> > > > +		   __entry->size = xe_bo_size(bo);
-> > > > +		   __entry->budget = budget;
-> > > > +		   __entry->prealloc_want = prealloc_want;
-> > > > +		   __entry->prealloc_got = prealloc_got;
-> > > > +		   __entry->lock_us = div_u64(lock_ns, 1000);
-> > > > +		   __entry->prealloc_us = div_u64(prealloc_ns, 1000);
-> > > > +		   __entry->lockwait_us = div_u64(lockwait_ns, 1000);
-> > > > +		   __entry->consumed = consumed;
-> > > > +		   __entry->ret = ret;
-> > > > +		   ),
-> > > > +	    TP_printk("dev=%s size=%zu budget=%llu prealloc=%u/%u lock_us=%llu lockwait_us=%llu prealloc_us=%llu consumed=%llu ret=%d",
-> > > > +		      __get_str(dev), __entry->size, __entry->budget,
-> > > > +		      __entry->prealloc_got, __entry->prealloc_want,
-> > > > +		      __entry->lock_us, __entry->lockwait_us,
-> > > > +		      __entry->prealloc_us, __entry->consumed,
-> > > > +		      __entry->ret)
-> > > > +);
-> > > > +
-> > > > DECLARE_EVENT_CLASS(xe_vma,
-> > > > 		    TP_PROTO(struct xe_vma *vma),
-> > > > 		    TP_ARGS(vma),
-> > > > --
-> > > > 2.34.1
-> > > >
+> The igt test kms_invalid_mode, subtest overflow-vrefresh, hits this on a
+> Raspberry Pi 5: it sets a mode with htotal = vtotal = 32768, the commit
+> succeeds and four warnings are printed:
+> 
+>    WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1282 vc5_hdmi_set_timings+0x970/0xed8 [vc4]
+>    WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1284 vc5_hdmi_set_timings+0x980/0xed8 [vc4]
+>    WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1288 vc5_hdmi_set_timings+0x994/0xed8 [vc4]
+>    WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1311 vc5_hdmi_set_timings+0xbb4/0xed8 [vc4]
+> 
+> Add a timings_valid() variant hook, implemented for the BCM2711 and
+> BCM2712 controllers, that computes the same values as
+> vc5_hdmi_set_timings() and checks each one against its field, and call
+> it from the encoder's mode_valid(). Modes that don't fit are now
+> rejected at atomic check time, and dropped from the probed mode list.
+> The atomic check calls it again after its DBLCLK fixup, since that can
+> lengthen the horizontal back porch.
+> 
+> The check compares against FIELD_MAX() rather than using FIELD_FIT():
+> VC4_MASK() makes the masks u32, and FIELD_FIT() then shifts the value
+> as a u32 and drops its upper bits, so for example a 256-line vertical
+> sync would pass for the 5-bit VSP field.
+
+These are implementation details that don't belong to a commit message.
+
+> 
+> The BCM2835 controller (vc4_hdmi_set_timings()) has the same kind of
+> narrow fields but is left alone here, as I have no hardware to test it.
+
+Same.
+
+Please, as a general note, make your commit messages more human-
+readable.
+
+> 
+> Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
+> change applied to its vc4 driver):
+> - kms_invalid_mode: 12 pass / 1 fail, 4 warnings -> 13 pass / 0 fail,
+>    no warnings
+> - all 12 modes from the monitor's EDID (including 1920x1080i and
+>    720x480) are still listed, and none is reported as rejected
+> 
+> The failure was found with igt-gpu-tools. The fix and this changelog
+> were written with the help of an AI coding assistant (Claude); the
+> testing above was done on real hardware.
+> 
+> Fixes: 8323989140f3 ("drm/vc4: hdmi: Support the BCM2711 HDMI controllers")
+> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+> ---
+> Changes in v2:
+> - Compare against FIELD_MAX() instead of FIELD_FIT(), which misses
+>    overflows with the u32 VC4_MASK() masks.
+> - Also check the even field's vertical back porch.
+> - Check the adjusted mode again in atomic_check() after the DBLCLK
+>    fixup.
+> - Use my full name.
+> All three were pointed out by the Sashiko review bot. v2 is build
+> tested (W=1). I checked the new logic against v1 in a userspace copy
+> of the function: the same 8 common modes (1080p/i, 480i/576i DBLCLK,
+> 720p, 4K30, ...) are accepted, and the three cases Sashiko described
+> are now rejected. The hardware test above was done on v1.
+> 
+> v1: https://lore.kernel.org/all/20261126025311.640543-1-rongh7426@gmail.com/
+> 
+>   drivers/gpu/drm/vc4/vc4_hdmi.c | 76 ++++++++++++++++++++++++++++++++++
+>   drivers/gpu/drm/vc4/vc4_hdmi.h |  6 +++
+>   2 files changed, 82 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
+> index f3ec65d..9e4d6c5 100644
+> --- a/drivers/gpu/drm/vc4/vc4_hdmi.c
+> +++ b/drivers/gpu/drm/vc4/vc4_hdmi.c
+> @@ -1254,6 +1254,61 @@ static void vc5_hdmi_set_timings(struct vc4_hdmi *vc4_hdmi,
+>   	drm_dev_exit(idx);
+>   }
+>   
+> +/*
+> + * FIELD_FIT() can't be used here: VC4_MASK() makes the masks u32, so
+> + * FIELD_FIT() shifts the value as a u32 and loses its upper bits (a
+> + * vertical sync of 256 lines would pass for the 5-bit VSP field).
+> + * Compare against the field's maximum instead. Taking the value as s64
+> + * also rejects differences that went negative.
+> + */
+
+Please, delete this comment.
+
+> +static bool vc5_hdmi_fits(u32 max, s64 val)
+> +{
+> +	return val >= 0 && val <= max;
+> +}
+> +
+> +#define VC5_HDMI_FITS(field, val) vc5_hdmi_fits(FIELD_MAX(field##_MASK), val)
+
+Maybe just implement the function vc5_hdmi_fits() in the macro itself.
+
+> +
+> +/*
+> + * Check that every value vc5_hdmi_set_timings() writes fits in its
+> + * register field. Such a mode would otherwise be programmed with
+> + * truncated timings, and VC4_SET_FIELD() would warn about it on every
+> + * modeset.
+> + */
+
+The comment in struct vc4_hdmi_variant already explains the reasoning
+behind this function. No need for an extra comment.
+
+> +static enum drm_mode_status
+> +vc5_hdmi_timings_valid(const struct drm_display_mode *mode)
+> +{
+> +	bool interlaced = mode->flags & DRM_MODE_FLAG_INTERLACE;
+> +	u32 pixel_rep = (mode->flags & DRM_MODE_FLAG_DBLCLK) ? 2 : 1;
+> +	struct drm_display_mode m;
+> +
+> +	drm_mode_init(&m, mode);
+> +	drm_mode_set_crtcinfo(&m, CRTC_INTERLACE_HALVE_V);
+> +
+> +	if (!VC5_HDMI_FITS(VC5_HDMI_HORZA_HAP, m.hdisplay * pixel_rep) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_HORZA_HFP,
+> +			   (m.hsync_start - m.hdisplay) * pixel_rep) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HBP,
+> +			   (m.htotal - m.hsync_end) * pixel_rep) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HSP,
+> +			   (m.hsync_end - m.hsync_start) * pixel_rep) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_VERTB_VSPO, m.htotal >> (2 - pixel_rep)))
+> +		return MODE_H_ILLEGAL;
+> +
+> +	/* The even field's back porch is one line shorter than the odd one's. */
+> +	if (!VC5_HDMI_FITS(VC5_HDMI_VERTA_VSP,
+> +			   m.crtc_vsync_end - m.crtc_vsync_start) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VFP,
+> +			   m.crtc_vsync_start - m.crtc_vdisplay) ||
+> +	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VAL, m.crtc_vdisplay) ||
+> +	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
+> +			   m.crtc_vtotal - m.crtc_vsync_end) ||
+> +	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
+> +			   m.crtc_vtotal - m.crtc_vsync_end + interlaced))
+> +		return MODE_V_ILLEGAL;
+> +
+> +	return MODE_OK;
+> +}
+> +
+>   static void vc4_hdmi_recenter_fifo(struct vc4_hdmi *vc4_hdmi)
+>   {
+>   	struct drm_device *drm = vc4_hdmi->connector.dev;
+> @@ -1633,6 +1688,15 @@ static int vc4_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
+>   			return -EINVAL;
+>   	}
+>   
+> +	/*
+> +	 * mode_valid() checked the mode before the fixup above, which can
+> +	 * lengthen the horizontal back porch, so check what will actually
+> +	 * be programmed.
+> +	 */
+> +	if (vc4_hdmi->variant->timings_valid &&
+> +	    vc4_hdmi->variant->timings_valid(mode) != MODE_OK)
+> +		return -EINVAL;
+> +
+
+I believe this really doesn't fit here, as the validation should happen
+in mode_valid.
+
+Considering that the DBLCLK fixup depends only on the mode, mode_valid()
+can apply it too.
+
+You could move the fixup into a helper. Then, in mode_valid(), when
+unsupported_odd_h_timings is set, apply it to a copy of the mode, then
+run the odd-timing check and timings_valid() on the copy, DBLCLK modes
+included. In atomic_check(), apply the helper to adjusted_mode and drop
+both checks.
+
+This would leave all validation in mode_valid().
+
+Best regards,
+- MaÃ­ra
+
