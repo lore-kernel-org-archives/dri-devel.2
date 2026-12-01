@@ -2,59 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F93606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF6606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=Yfgl87cg;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=ND57cAA3
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=htLZ/ffE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 23C1410FFDF;
-	Wed,  2 Dec 2026 09:30:32 +0000 (UTC)
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F4AA10E9F4
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 21:59:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23;
- t=1796162388; bh=dZZzi8iAsxAGGd4w9I/tGm1nbqYcEPwg4wEAUWONY0I=;
- b=Yfgl87cgOAVAa22Gztt+cB24PzbOSEFInWe+5hlrATmfwNB2VIHQBhSXvC/ezXj9w4zUyMT2q
- UYZiVI4igGep5EaeV+XtcquGA6FAYvkPpr8YFpvLic9c337kwALrzxo7YW2ib9THQ6SGQhZz7EE
- 5IvQ4LBa+kNKcSdSYSoHbpY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796162388; bh=dZZzi8iAsxAGGd4w9I/tGm1nbqYcEPwg4wEAUWONY0I=;
- b=ND57cAA3RNhquSBM3fvgYv7mT2jvkmY8anstAYDsc/42C9miMIgH+WhhYjjC+Lcjc2lQdTHme
- 3jWZ+D8P55/hoIxSgV4TLR2ZcMJ6AmuS5iiPR6B0hzbQNJHfgQPNDTFVxu2Zvp8WTF96uxqEFjL
- tnhQsFxRsNcjGc7T1TF+07k=
-CFBL-Feedback-ID: 6b0f4180cd02cb9900ce9f53:cf61055c73d05bdc07f5f4987177b3a1
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0f4180cd02cb9900ce9f53
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 121.127.44.73
-X-Forward-Email-Version: 2.19.42
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Cc: nouveau@lists.freedesktop.org, "Eugen Hristev" <ehristev@kernel.org>,
- "Jakub Kicinski" <kuba@kernel.org>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alice Mikityanska" <alice.kernel@fastmail.im>,
- "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
- "Lyude Paul" <lyude.paul@maintainer.cc>, "Chuck Lever" <cel@kernel.org>,
- "Michael Grzeschik" <mgr@kernel.org>,
- "Alexander Sverdlin" <alex@sverdlin.org>
-Subject: [PATCH 1/2] .mailmap: Fix alphabetic sorting of Lance Yang
-Date: Tue,  1 Dec 2026 16:51:39 -0500
-Message-ID: <20261201215148.535215-1-lyude.paul@maintainer.cc>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2D11E10FFEC;
+	Wed,  2 Dec 2026 09:30:37 +0000 (UTC)
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5167910E9EA
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:53:54 +0000 (UTC)
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+ by mailout4.samsung.com (KnoxPortal) with ESMTP id
+ 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K;
+ Tue,  1 Dec 2026 16:53:51 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com
+ 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796144031;
+ bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
+ h=From:To:Cc:Subject:Date:References:From;
+ b=htLZ/ffElFMDXHfiDUo8m3TCuyxx1H1bAtAW0Ksy68nL2Slc3ejVSX+xnRdX8yOR4
+ eJTF6ti5Fvz4a1wNSEbmLIJZVeOwYBdo2K19cxJVcJ/vyc2HNTxjWkmwJmONR5IzIB
+ x+jOwHycBsrYFgZ0lsjoPqaKF6CCZt88LSgEs464=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+ epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+ 20261201165350epcas5p3d6da7dfba381a1b889e1198c2e11cfb6~tL3q9SIQQ2010620106epcas5p3f;
+ Tue,  1 Dec 2026 16:53:50 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
+ epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6RK66pKz6B9m5; Tue,  1 Dec
+ 2026 16:53:49 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+ epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1~tLJyIklpg0902409024epcas5p2E;
+ Tue,  1 Dec 2026 16:01:17 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+ epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160112epsmtip17358ed1035e877bc7b340b9a380cb16a~tLJuKPjkx0935309353epsmtip17;
+ Tue,  1 Dec 2026 16:01:12 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+ <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+ Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+ Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+ <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+ <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+ <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+ Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
+ <nj.shetty@samsung.com>, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
+ linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Tue,  1 Dec 2026 21:29:20 +0530
+Message-Id: <20261201155938.3028275-1-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,48 +87,81 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I went to go update .mailmap to add some aliases for my new email address,
-and made the discovery that this name in particular doesn't actually seem
-to be alphabetically sorted. Since I'm modifying this file anyway, let's
-fix it while I'm here.
+This series extends io_uring dma-buf registered buffers from block
+devices to direct I/O on XFS and ext4 files.
+It combines the XFS [1] and ext4 [3] series and builds on Pavel's work
+to share a registration across files [2].
 
-Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
----
- .mailmap | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A new dma_buf_io_tag() file operation returns a tag for the device a
+file does I/O to, or 0 if it can't do dma-buf I/O.
+One registration serves all files with the same tag.
+Block devices use the disk sequence number.
+ext4 and XFS use the tag of the device holding the file's data, namely
+s_bdev for ext4, and the data or realtime device for XFS.
 
-diff --git a/.mailmap b/.mailmap
-index 7fb33babc9312..32fd712cc8997 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -544,6 +544,8 @@ Kuniyuki Iwashima <kuniyu@google.com> <kuniyu@amazon.com>
- Kuniyuki Iwashima <kuniyu@google.com> <kuniyu@amazon.co.jp>
- Kuniyuki Iwashima <kuniyu@google.com> <kuni1840@gmail.com>
- Kuogee Hsieh <quic_khsieh@quicinc.com> <khsieh@codeaurora.org>
-+Lance Yang <lance.yang@linux.dev> <ioworker0@gmail.com>
-+Lance Yang <lance.yang@linux.dev> <mingzhe.yang@ly.com>
- Lee Jones <lee@kernel.org> <joneslee@google.com>
- Lee Jones <lee@kernel.org> <lee.jones@canonical.com>
- Lee Jones <lee@kernel.org> <lee.jones@linaro.org>
-@@ -589,8 +591,6 @@ Lucas De Marchi <demarchi@kernel.org> <lucas.demarchi@intel.com>
- Lukasz Luba <lukasz.luba@arm.com> <l.luba@partner.samsung.com>
- Luo Jie <jie.luo@oss.qualcomm.com> <luoj@codeaurora.org>
- Luo Jie <jie.luo@oss.qualcomm.com> <quic_luoj@quicinc.com>
--Lance Yang <lance.yang@linux.dev> <ioworker0@gmail.com>
--Lance Yang <lance.yang@linux.dev> <mingzhe.yang@ly.com>
- Maciej W. Rozycki <macro@mips.com> <macro@imgtec.com>
- Maciej W. Rozycki <macro@orcam.me.uk> <macro@linux-mips.org>
- Maharaja Kennadyrajan <quic_mkenna@quicinc.com> <mkenna@codeaurora.org>
+Paths that copy data through the CPU refuse dma-buf iterators, namely
+buffered fallbacks, DAX, holes inside the file, inline data, bounce
+buffers, the blk-crypto fallback and integrity metadata.
 
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+Changes since [1], [2] and [3]:
+- Merge the XFS and ext4 series.
+- Replace the struct file field of [2] and FMODE_CAN_DMABUF_IO of [3]
+  with a dma_buf_io_tag() file operation.
+- Refuse I/O to another device with the tag, instead of one context
+  per device.
+- Use the disk sequence number as the block device tag instead of the
+  gendisk pointer.
+- Step over holes past EOF in iomap (Yun Wang).
+
+[1] https://lore.kernel.org/linux-xfs/20261016091919.971295-1-anuj1072538@gmail.com/
+[2] https://lore.kernel.org/all/7165ab453cc680276b88f47f9ae89bc4967543cd.1793751001.git.asml.silence@gmail.com/
+[3] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux.dev/
+
+Mengmeng Zhao (4):
+  iomap: don't ask for a buffered fallback for dma-buf iterators
+  blk-crypto: refuse dma-buf bios in the fallback path
+  dax: refuse dma-buf iterators in dax_iomap_rw()
+  ext4: support dma-buf registered buffers for direct I/O
+
+Nitesh Shetty (6):
+  block: factor out bdev_init_dma_buf_io_ctx()
+  dma-buf-io: add tags to share a context between files
+  block: set dma-buf-io tag for block files
+  dma-buf-io: require O_DIRECT and a tag in dma_buf_io_ctx_create()
+  iomap: add dma-buf direct I/O guards
+  xfs: support dma-buf registered buffers for direct I/O
+
+Pavel Begunkov (3):
+  io_uring: add data to dma-buf conversion helpers
+  io_uring/dma-buf: switch to tag file filtering
+  io_uring/dma-buf: get rid of struct io_buf_dma
+
+ .../filesystems/iomap/operations.rst          |  3 ++
+ block/bdev.c                                  | 28 +++++++++++
+ block/blk-crypto.c                            |  8 +++
+ block/fops.c                                  | 16 +++---
+ drivers/dma-buf/dma-buf-io.c                  | 16 ++++--
+ fs/dax.c                                      |  4 ++
+ fs/ext4/ext4.h                                | 10 ++++
+ fs/ext4/file.c                                | 45 +++++++++++++++--
+ fs/iomap/direct-io.c                          | 49 +++++++++++++++++--
+ fs/xfs/xfs_file.c                             | 40 +++++++++++++++
+ include/linux/blkdev.h                        | 18 +++++++
+ include/linux/dma-buf-io.h                    | 19 +++++++
+ include/linux/fs.h                            |  1 +
+ io_uring/dma-buf.c                            | 19 ++-----
+ io_uring/dma-buf.h                            | 24 +++++----
+ 15 files changed, 257 insertions(+), 43 deletions(-)
+
+
+base-commit: 71da94f340e4edf35a3995f38d47bc754aeb6819
 -- 
-2.56.1
+2.47.3
 
