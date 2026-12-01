@@ -2,58 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77932606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC4F606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VNgA38UT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D885010F759;
-	Tue,  1 Dec 2026 10:23:11 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB68110F755
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:23:05 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 062B54E41766;
- Tue,  1 Dec 2026 10:23:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id BD284603CB;
- Tue,  1 Dec 2026 10:23:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id D963211EA1315; Tue, 01 Dec 2026 11:22:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796120567; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=TlMu5Pc3nYhSxE8h2lqa1+GNOBe9Izn4S505SG/Tg/Q=;
- b=VNgA38UTLrZCQQrIAb5lk9VGk/L1A+vvLI5rVtBptm65FZdjdyyen8221i1T+zCj8x8tNh
- av8LI3Rkulkm4p2yNg+a6tZii2FiPMt2A6QfFSUlX3NuIYzI5+j5kbrbidaSg+pwNSEZQm
- yYTlbiSpYBnBlcvqeit+mo93SWucOk78j5w3MNM7THWSjUBLoi5HuuDba9ZmgAUUdHM1E5
- PgOOVdfowFLDh+Y/PbZFOcOtua27bQSXKR/4XOb7GRgI/RvNkke9kaugPW3sSALSVPuKZv
- GAHeVHLB++EXiXgnXaanJTu22DubSKKTEVKbWt0maEJNLwWAfmzuVtsSj2NkBg==
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v7 0/4] drm/komeda: use the bridge connector
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Luo Liu <Luo.Liu@cixtech.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Liviu Dudau <liviu.dudau@arm.com>, Russell King <linux@armlinux.org.uk>, 
- dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Kory Maincent <kory.maincent@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
- cix-kernel-upstream@cixtech.com, Wuyi.Shen@cixtech.com
-In-Reply-To: <20261201092432.387696-1-Luo.Liu@cixtech.com>
-References: <20261201092432.387696-1-Luo.Liu@cixtech.com>
-Date: Tue, 01 Dec 2026 11:22:34 +0100
-Message-Id: <179612055483.656687.10087000345101395982.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+	by gabe.freedesktop.org (Postfix) with ESMTP id 07E0210F753;
+	Tue,  1 Dec 2026 10:24:08 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 246FA10F75E
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:24:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 50387609FE;
+ Tue,  1 Dec 2026 10:24:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3C61F00893;
+ Tue,  1 Dec 2026 10:24:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796120641;
+ bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
+ h=Date:From:To:Subject:In-Reply-To:References:Cc;
+ b=l9U8jja0ymKxpDuisIhzwUATE/P78HbqjjLMivOyl+wBYg93M206aR1PH8nyRskVN
+ a+91tq7KK3nrIV3X173Di+Ekl+CD9igHuZYcnXdtsKT6s94Rg1ytsDTlj5iLWqThqX
+ rs1+IdL7JYZ2nsLEHdRy483NfDmjeyERX1LjcbfvYsAmOZs1VJNpSxk5Fq6cZfmEIU
+ EI8wmi0rPj12Ng3y1ANpF60s/FLJ8ZG9fePTIPVYrtVtAWkPF9ToLCUqvsxQjhevIR
+ tKUouMncdrZVUbUh2Agna6rV5zwV8LgEPb1cNEFQNAKymjN+VjkFrKSQNmJGna6j96
+ 5Rj5Lcd32SzGw==
+Message-ID: <5b6e8e55b61644fef9a9fe972b06415e@kernel.org>
+Date: Tue, 01 Dec 2026 10:23:58 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
+ resources on unplug
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>,
+ "Douglas Anderson" <dianders@chromium.org>, "Fabio
+ Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>,
+ "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
+ Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
+ Teki" <jagan@amarulasolutions.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>,
+ "Jonas Karlman" <jonas@kwiboo.se>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>,
+ "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
+ Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>,
+ "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
+ Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
+ Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,27 +69,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, 01 Dec 2026 17:24:28 +0800, Luo Liu <Luo.Liu@cixtech.com> wrote:
-> drm/komeda: use the bridge connector
-> 
-> Bridges following the new DRM bridge model no longer create a connector
-> themselves: the display driver has to attach them with
-> DRM_BRIDGE_ATTACH_NO_CONNECTOR and create one connector for the whole
-> chain with drm_bridge_connector_init().
-> 
-> [...]
+On Wed, 25 Nov 2026 18:50:27 +0100, Luca Ceresoli wrote:
+> To support hot-unplug of this bridge we need to protect access to device
+> resources in case device removal happens concurrently to other code.
+>=20
+> Some care is needed for the case when drm_bridge_unplug() happens before
+> ti_sn_bridge_atomic_post_disable(), so the latter cannot release supplier
+>=20
+> [ ... ]
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Acked-by: Maxime Ripard <mripard@kernel.org>
 
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Thanks!
+Maxime
