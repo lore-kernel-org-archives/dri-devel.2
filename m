@@ -2,81 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433A9606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32747606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dJHTopUo
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=nm4j1cN5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3928B10FFE8;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 667E710FFE9;
 	Wed,  2 Dec 2026 09:30:33 +0000 (UTC)
 Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54A5310E2FC
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:54:07 +0000 (UTC)
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DF7510E517
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:55:07 +0000 (UTC)
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
  by mailout1.samsung.com (KnoxPortal) with ESMTP id
- 20261201165405epoutp01a8d233a898fcf445686289911d365eea~tL34k-pUP1656516565epoutp01S;
- Tue,  1 Dec 2026 16:54:05 +0000 (GMT)
+ 20261201165505epoutp018c8bb611c743528cd8dc831cdbd07614~tL4w2CVgi1657516575epoutp01k;
+ Tue,  1 Dec 2026 16:55:05 +0000 (GMT)
 DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com
- 20261201165405epoutp01a8d233a898fcf445686289911d365eea~tL34k-pUP1656516565epoutp01S
+ 20261201165505epoutp018c8bb611c743528cd8dc831cdbd07614~tL4w2CVgi1657516575epoutp01k
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796144045;
- bh=ktPtYfAJpuiyNC4wEaL4wdfUH0OydyO3jY9f4MiARNE=;
+ s=mail20170921; t=1796144105;
+ bh=AFM0OGMuKzzujsVV5M6pzW/zsxSBUMTUb9/Vc39LRb8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=dJHTopUojTeKQTZw5ciBxtzQP9bJTrR856ZViNSgQRR8HwuWsm3T8yS01CCzsIE//
- n9qkYjnfx8bdQX0fUykcw01Gqxjam/Ujw7GS+PrXly0ymf+/0AhNVwf4n3jUy1lkM1
- vAMlLxX4mr0B34N6faT2soQQiMnOJPnUa7MMWP1E=
+ b=nm4j1cN5eKduWtK4cenWNyDs1bkWOS2R6ukZaGFbo3tkg3ZsPPgJepWZ8EvwUXita
+ pQOBHJ4bovJ0GPuBSmgutX23Hdnt9jbjNmb4/e6WdvB6SiJt6APo8KyZTJKNqmW0Yi
+ qtbTjmSlToe9659ridpbMEIg5YcYFWGdID7JClHk=
 Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
  epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
- 20261201165404epcas5p34aafe17dbcabd6cb7edbdde90cdba1b6~tL335QdZN0251802518epcas5p3F;
- Tue,  1 Dec 2026 16:54:04 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.88]) by
- epsnrtp01.localdomain (Postfix) with ESMTP id 4jf6Rb3dx5z6B9m7; Tue,  1 Dec
- 2026 16:54:03 +0000 (GMT)
+ 20261201165505epcas5p39748d791b447957a53bcf8c9f5a5bb34~tL4wfZyQV1151611516epcas5p39;
+ Tue,  1 Dec 2026 16:55:05 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.94]) by
+ epsnrtp01.localdomain (Postfix) with ESMTP id 4jf6Sm3pXmz6B9m7; Tue,  1 Dec
+ 2026 16:55:04 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
- epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3~tLKJwnmZV0246502465epcas5p1L;
- Tue,  1 Dec 2026 16:01:42 +0000 (GMT)
+ epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca~tLLfT6f7m0789607896epcas5p4c;
+ Tue,  1 Dec 2026 16:03:14 +0000 (GMT)
 Received: from green245.samsungds.net (unknown [107.99.41.245]) by
  epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160138epsmtip15f7732c00a3dc9ba4df1128a7ada28d5~tLKFqfrPF0808308083epsmtip1Y;
- Tue,  1 Dec 2026 16:01:38 +0000 (GMT)
+ 20261201160309epsmtip1b258e27939803745fba563f90b8a866d~tLLbBkJNQ0876108761epsmtip1A;
+ Tue,  1 Dec 2026 16:03:09 +0000 (GMT)
 From: Nitesh Shetty <nj.shetty@samsung.com>
 To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
  <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
  <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
  Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
- <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
- <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+ Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+ <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
  <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
  <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
  Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
  Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
- <nj.shetty@samsung.com>, Anuj Gupta <anuj20.g@samsung.com>,
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
+ <zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
+ <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
  linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-block@vger.kernel.org, linux-media@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
  nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 01/13] block: factor out bdev_init_dma_buf_io_ctx()
-Date: Tue,  1 Dec 2026 21:29:21 +0530
-Message-Id: <20261201155938.3028275-2-nj.shetty@samsung.com>
+Subject: [RFC PATCH v3 10/13] blk-crypto: refuse dma-buf bios in the
+ fallback path
+Date: Tue,  1 Dec 2026 21:29:30 +0530
+Message-Id: <20261201155938.3028275-11-nj.shetty@samsung.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3
+X-CMS-MailID: 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3
+X-CMS-RootMailID: 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca
 References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160142epcas5p10150066a5b109f8f642abf92be8cf1e3@epcas5p1.samsung.com>
+ <CGME20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca@epcas5p4.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,103 +99,43 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the block device setup into bdev_init_dma_buf_io_ctx(), so file
-systems can use it for the device backing a file.
+From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
+Without native inline encryption, blk-crypto encrypts through the
+bio's data pages.
+A dma-buf bio has none, so fail it before the fallback runs.
+Devices with native support are not affected.
+The check can't wait for blk_mq_submit_bio(), as submitters reach the
+fallback before the bio is queued.
+No in-tree user submits such a bio today.
+
+Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
 Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
 Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- block/bdev.c           | 24 ++++++++++++++++++++++++
- block/fops.c           | 10 +---------
- include/linux/blkdev.h |  3 +++
- 3 files changed, 28 insertions(+), 9 deletions(-)
+ block/blk-crypto.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index f20f91b3176e..a949b3d0d97e 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -17,6 +17,7 @@
- #include <linux/blkpg.h>
- #include <linux/magic.h>
- #include <linux/buffer_head.h>
-+#include <linux/dma-buf-io.h>
- #include <linux/swap.h>
- #include <linux/writeback.h>
- #include <linux/mount.h>
-@@ -60,6 +61,29 @@ struct block_device *file_bdev(struct file *bdev_file)
- }
- EXPORT_SYMBOL(file_bdev);
+diff --git a/block/blk-crypto.c b/block/blk-crypto.c
+index bc3a9f59574b..01b8d26040dc 100644
+--- a/block/blk-crypto.c
++++ b/block/blk-crypto.c
+@@ -271,6 +271,14 @@ bool __blk_crypto_submit_bio(struct bio *bio)
+ 			bio_endio_status(bio, BLK_STS_NOTSUPP);
+ 			return false;
+ 		}
++		/*
++		 * The fallback encrypts from the data pages, which a dma-buf
++		 * bio does not have.
++		 */
++		if (op_is_dmabuf(bio->bi_opf)) {
++			bio_endio_status(bio, BLK_STS_NOTSUPP);
++			return false;
++		}
+ 		return blk_crypto_fallback_bio_prep(bio);
+ 	}
  
-+/**
-+ * bdev_init_dma_buf_io_ctx - set up a dma-buf I/O context for a block device
-+ * @bdev:	block device the context is set up for
-+ * @ctx:	context to initialise
-+ *
-+ * Used by block device files, and by file systems for the device holding
-+ * a file's data.
-+ *
-+ * Return: On success zero is returned, negative error code on failure.
-+ */
-+int bdev_init_dma_buf_io_ctx(struct block_device *bdev,
-+			     struct dma_buf_io_ctx *ctx)
-+{
-+	struct gendisk *disk = bdev->bd_disk;
-+
-+	if (ctx->dmabuf->size > UINT_MAX)
-+		return -EINVAL;
-+	if (!disk->fops->init_dma_buf_io_ctx)
-+		return -EOPNOTSUPP;
-+	return disk->fops->init_dma_buf_io_ctx(bdev, ctx);
-+}
-+EXPORT_SYMBOL_GPL(bdev_init_dma_buf_io_ctx);
-+
- static void bdev_write_inode(struct block_device *bdev)
- {
- 	struct inode *inode = BD_INODE(bdev);
-diff --git a/block/fops.c b/block/fops.c
-index 084379778413..f017bd1e01b2 100644
---- a/block/fops.c
-+++ b/block/fops.c
-@@ -19,7 +19,6 @@
- #include <linux/iomap.h>
- #include <linux/module.h>
- #include <linux/io_uring/cmd.h>
--#include <linux/dma-buf-io.h>
- #include "blk.h"
- 
- static inline struct inode *bdev_file_inode(struct file *file)
-@@ -1005,16 +1004,9 @@ static int blkdev_mmap_prepare(struct vm_area_desc *desc)
- static int blkdev_init_dma_buf_io_ctx(struct file *file,
- 				      struct dma_buf_io_ctx *ctx)
- {
--	struct block_device *bdev = file_bdev(file);
--	struct gendisk *disk = bdev->bd_disk;
--
- 	if (!(file->f_flags & O_DIRECT))
- 		return -EINVAL;
--	if (ctx->dmabuf->size > UINT_MAX)
--		return -EINVAL;
--	if (!disk->fops->init_dma_buf_io_ctx)
--		return -EOPNOTSUPP;
--	return disk->fops->init_dma_buf_io_ctx(bdev, ctx);
-+	return bdev_init_dma_buf_io_ctx(file_bdev(file), ctx);
- }
- 
- const struct file_operations def_blk_fops = {
-diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 63c6e43ecdda..8b69a66b67df 100644
---- a/include/linux/blkdev.h
-+++ b/include/linux/blkdev.h
-@@ -1674,6 +1674,9 @@ struct block_device_operations {
- 	int (*alternative_gpt_sector)(struct gendisk *disk, sector_t *sector);
- };
- 
-+int bdev_init_dma_buf_io_ctx(struct block_device *bdev,
-+			     struct dma_buf_io_ctx *ctx);
-+
- #ifdef CONFIG_COMPAT
- extern int blkdev_compat_ptr_ioctl(struct block_device *, blk_mode_t,
- 				      unsigned int, unsigned long);
 -- 
 2.47.3
 
