@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9CE606A325
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227EE606A338
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3hH08He
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRXL6Yin
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A48C110F782;
-	Tue,  1 Dec 2026 10:31:02 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2962010F782
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:30:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7F96D10F786;
+	Tue,  1 Dec 2026 10:31:28 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1951710F786
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:31:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0CCCA4307B;
- Tue,  1 Dec 2026 10:30:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394EC1F00926;
- Tue,  1 Dec 2026 10:30:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5789E62450;
+ Tue,  1 Dec 2026 10:31:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374C61F0089F;
+ Tue,  1 Dec 2026 10:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796121055;
- bh=nwmrYboxbQJAPkSsIj665EAWyxbbyws+f6b70aZoEt8=;
+ s=k20260515; t=1796121080;
+ bh=NYB0CLOvYjO5CT+auoR2tCwiZ4gi1xjqfwhNYCEmsKE=;
  h=Date:From:To:Subject:In-Reply-To:References:Cc;
- b=K3hH08He/3tNivgURg2zJUfRKCc+0RGt03J8yhvr9qxQhHuMBgzp4YVyeinNAR3il
- bAkCv2Cf3j7cOKIoP54+YF/5VXbkkL/eZH1H18ifjXLD5o62TegS8BMcuGe5QN7vOt
- SkmE0+8671LuJqCtl2CLYB3O/E8J2ut7/eEiwg3e1349ijMQ6PS0inemFVEK1Sns46
- xUmpQo1gMeJL9qU6l32g61rqD2Q8hrPqrILbJC8Zl8tSMAvlxlQ3Vmd7lieQsgB8jV
- eJIlgVb0GJXpRNXzieoHzJljRBXtuGleXWnBhEmdo/eFKbqXYjX+F+sLUx/wTtqyxv
- gUYgnkKT7G0gg==
-Message-ID: <eb7042de2ef20f14fb60e2986281e7ae@kernel.org>
-Date: Tue, 01 Dec 2026 10:30:53 +0000
+ b=YRXL6YinDYaCN87O7qNYein8dLT5v2Pq/DjO0vjWyNQfgQK0GGY0ZfQd2Cxt2giqj
+ ydFbqZ/cl+oLoGkoBGJc91VZRkgs2ecWO9aUX4QG8Plm1BZXYnXU3kmjV4LOVm3W15
+ //dqiyICr7q9oeiWPqR+IgABaZALLUjqKnI/GJSXxJe8PdN22PI/aXnM8WgGZisF2e
+ 2OJGB8rGYFG7jb+V5LmyX3YkB6zWDVhWN6tzIakXYs2pHMnwtdRmv1+8oyWybxVTRX
+ f09d8vxItZfyW5UuMaOfenvSAlb9HiT+mmX022uolpEwUvF5e0AKYg3ztDVjlQlToW
+ LbFzU/um3tzHg==
+Message-ID: <02dc42a03e97244ed932869f25f6c686@kernel.org>
+Date: Tue, 01 Dec 2026 10:31:18 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 11/32] drm/bridge: constify
- of_drm_find_and_get_bridge() device_node parameter
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-11-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-11-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 12/32] drm/bridge: initialize chain_node list head on
+ allocation
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-12-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-12-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
@@ -77,10 +77,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-On Wed, 25 Nov 2026 18:50:24 +0100, Luca Ceresoli wrote:
-> The @np argument does not need to be modified. Similarly to what
-> of_drm_get_bridge_by_endpoint() already does, make it const. This allows
-> passing a const pointer.
+On Wed, 25 Nov 2026 18:50:25 +0100, Luca Ceresoli wrote:
+> In preparation to add a check to detect whether a bridge is not yet
+> attached, ensure the chain_node list_head is always empty [as in
+> list_empty()] since it is allocated, until it is attached.
 > 
 > Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 > 
