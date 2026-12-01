@@ -2,157 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6130B606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE75B606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1kN9P5i
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZW+pRv8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C724210FC66;
-	Tue,  1 Dec 2026 19:30:34 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4056D10FC63;
- Tue,  1 Dec 2026 19:30:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2437510E9DE;
+	Tue,  1 Dec 2026 19:42:37 +0000 (UTC)
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com
+ [209.85.217.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75CCD10E9F8
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 19:42:31 +0000 (UTC)
+Received: by mail-vs1-f42.google.com with SMTP id
+ ada2fe7eead31-7d2dc1ac787so3906246137.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 11:42:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796153400; x=1827689400;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=bk350zJo2JoGZiHrGq21mNal9AX6RWth5nDhsC+Cl1M=;
- b=O1kN9P5ieIOQ/osVPx7wO9rz/TqmwMpmvmeHes6gdU+kP5jsbD+W1ggJ
- hjosp3LBfJXwjNQhtLwELc6HP6Qz6dreYQvDp9Twei9dUQO7abh2eoCAY
- PgVRIPyNaotE2DrFyqR28OteyPoFLM2A1ezX2n4W/WjfrNPKXbRmpSTdH
- aBIE/ysfiBW0iNOBluXtwfSlg0uNEZwMq0Vcdm20xEkSCa0FKd9MEY7jf
- zw4ToUI9fZkyww27s5jAcCNHyTFVcBRWFBcFcRFFCrwKnHfh+Ky+bLBnK
- 7mTWEL+WAFgLxYRPoL6flojslr1WQeCwD6bXg6AuDA4hs/TO5IXpXapOU Q==;
-X-CSE-ConnectionGUID: vDyvz/pyS0+3DL9OweE2DA==
-X-CSE-MsgGUID: v6c8iZo2TzqFcLdT4U60gA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5066578"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5066578"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:29:59 -0800
-X-CSE-ConnectionGUID: m+zvo638Q2SsfeYoHY9ARw==
-X-CSE-MsgGUID: Me5aQhKnT7mL3kEo76loqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13614358"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:29:59 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 11:29:59 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 11:29:59 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.53) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 11:29:58 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CTRqYBH+LZTAJT+RK7z8rbQNyjnY1O9BsR7+PsTwQHcqV0nZ8GymYln4lLe7JA7fO/On9zN1SvV91wDa2tBzXj84MsT6Pp1/gA+3/lg5fzDfLMtS4a2bCE4k1j6SE7wTMmINQRQqwLmfKO8Eyr+IBS2dEO5sL2wgpFbZbqctnWb7rPxi0wSJFTV0yX+qInSApBOEMhDFm8bIpLQ5C9mQ4YH1cZ3TXcIFi66EUmK1Mn+UvcD5t7hlFdwYu86HyjoYFJykhs8x8JmtP8g2U/KFq4lBVBtfp1jHXwsEWQW9ZISaspzUfZvCgw0Q606UV9L/l/ESQHi2dgPeU3VV9t/Yig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=b+snFRi/2JvxRDO/qFcANArPMyBXeK/dDeGQi66Zaj4=;
- b=tSxlj9cqpmxr4oyp+X0FR14irR6Ew5RgZLPeMTByUFFrmiPLeHWeFaWBFPf7bT1yB8sEAJ+DJQnTQVnGzzgTO7KWZrmTyk+2qz6diSPydH5ZLpW5tIuuaEFaB+UbAVd6M8WB4iZq849hCZSNdWFQvftCJQwVstM1JooBxbMQm+HcGZTG62U5Ql6YWmjVC3r2B9fHC8yzSHKNuOCvJgk/pLC1TzNjfUed1tEr3VFmakEzqQzNA4KD68T6RkwCcEmNrdnO1UIKvlTax4Y96HgW0MZ1HCWrsEbYPZhyYSXYsnGsaQvHltvx4ishrk7xNLIGYYtF/SpNYqKeo6c5GxHFiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA1PR11MB8176.namprd11.prod.outlook.com (2603:10b6:208:452::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 19:29:49 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 19:29:49 +0000
-Date: Tue, 1 Dec 2026 11:29:46 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
- Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v3 27/33] drm/xe: Add IOVA-based xe_res_cursor variant
-Message-ID: <aw8gKoeLBaxJj2+1@gsse-cloud1.jf.intel.com>
-References: <20260711025619.2540575-1-matthew.brost@intel.com>
- <20260711025619.2540575-28-matthew.brost@intel.com>
- <avaqidD422qjvpLV@nvishwa1-desk>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <avaqidD422qjvpLV@nvishwa1-desk>
-X-ClientProxiedBy: BY1P220CA0020.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:5c3::7) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ d=gmail.com; s=20260707; t=1796154150; x=1796758950; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Qf6i0cZqfwrP13Rm/xTkMwnOAiCqhXtxKnE9Ph3h52M=;
+ b=NZW+pRv82aA2ZBnYltqbMf0qb5UIjRjVHbajGUzd7bFzbQhYXeux1krGdwk5orwmcs
+ Td9qgeHYaKg5mIKvtbWWKAE559T1KxrPHeaZ1cG0notZnl5gP5hXvUpGkRsjHuH9Q2Q9
+ JJdl56mjkzYyM9USAMJOpaDbBYv0HaNwSEL4FyjIrCYqPCOjvzWVmlX66jrU5VZiXZwQ
+ p7lJ3jklqwzZPVyCvwEF8Sna0epaN6V3JFOhBcs063pKvI3Tta2Wr5RKWmUaI0Qv2Bbb
+ Y+bW1CRIlu8wf31p+4wg6kC0GoIeR4wysWFmhwF5vJBNzj878iv/t5NMcbzIFlEAuElo
+ xakg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796154150; x=1796758950;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Qf6i0cZqfwrP13Rm/xTkMwnOAiCqhXtxKnE9Ph3h52M=;
+ b=RddwrHQDD4cyTxoe172bwku39MYCr1W97Leqgu7WdubqD7ftd7P6i9UgIUGJZt4j6p
+ /f2yXJuAvxg62LEExnulwOUdWfxSuYEBqYOOsqaKDmmXmQr7zbqcvZNsZF2tS2PisIke
+ Qpq1TCekVbpDefOPrJyJy2/FVDC9/hFAShvm0xnde+NZaornjqaqfjTcttmKdT1AdHDl
+ KvloyfzAMoaoE0nKfiK0bcy2aAKx22A6HGbJWIY5b/9xEpkp2yJ+3KXIsL9Y+1cUbVIR
+ XwfF4NINRF1fDNvcAVvGUYBo2RCs+pSzB8+8AAnw9X37TDP9TOoFMU1HiCFYiJJJv5ow
+ o4lg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEU5iNYzoA4gUCO57F4MrezsiG6ajHqaeglTbyofQzZkn7LFE5EDJ+Mu7Ff5qrNZiRgthocLlLONqk=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/JH/Gs6MqY/hfh/GXMePj7LaRmfC1PAAcYmqfZrbuN6z8Z4wYa
+ aoKJV99NsiymNBPvJiyvgfQnUZi+ySEoOhpBbHFvTIDFjMiFS8LbtLMd
+X-Gm-Gg: AZFdTZfRzobhVp435J/e/2Bvdm8rE4LdTxT/vMD2H7ZmDP/uHz/iAe044og3aoru/Zj
+ TFM3RzCB/9QZSW0e6Ssm6d9O0onJZnyWEUjOjnM/NhGFGSQqo1Rek1OXPnw6GaFRNRYng8UiK+1
+ lvrmEzKOq9JEMP2Oef7OqNVzhMlKYbvOVjo0xyWJtNxZQY739FYP0mX7CRnWJrPom3Sq3/hU3Xa
+ nP3Nm+VAJL+g1zvabH5KBfY3JSUO2HGqTVEzWnMLuFe4w1GQYhrBIvsqRD0hNp9uzatsULC0AV0
+ pyluRWNI9E6hFSsx53Fn18Z8+P2dnujAFLkBtL9cgLE+WLcy9CEh+OdQydbaemTzEAuJc+S+tiR
+ dnxWnZES8m9a35s3y6kC5maofk+6lEfHQWSw7DsEczydla/00qL6WBIbRQJ7s9ZwVTcQBEkEGF5
+ pNMxgJdS89wSyBYN8EXp+/R3Rbh58u6ypun8i5PpjUUhnW8jMWeM16KTxJTW/IEFv/R21d30VwV
+ 9dHoymKcYnpWI+L897K+m7yPEmEkakd2iGiKTJt9S8Kfa2yNPW8V6fby6KP3uBxlcLNS85BM9AG
+ JxbJS/ghNDav0DTbXSoK7JmKRrchRMofRLRiOEMzm6+8zLZXyQGLDbnof4c=
+X-Received: by 2002:a05:6102:4b06:b0:7d2:8dd0:301 with SMTP id
+ ada2fe7eead31-7d7395cf0e3mr25746857137.29.1796154149975; 
+ Tue, 01 Dec 2026 11:42:29 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+ by smtp.gmail.com with ESMTPSA id
+ ada2fe7eead31-7d6e81cee49sm40432237137.8.2026.12.01.11.42.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 11:42:29 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH] drm/nouveau/dispnv50: use exponential backoff when polling
+ display notifiers
+Date: Tue,  1 Dec 2026 16:42:23 -0300
+Message-ID: <20261201194223.3802-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB8176:EE_
-X-MS-Office365-Filtering-Correlation-Id: ca48ecc8-9a61-4947-15b0-08df4fe176f2
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261021135927099003|261021121427099003|261102123227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: kumtnpJjoF8YPTt16lpdjT225xuXeaaLYNjbN/hB0yaI25/sPZmUbUAGKjbK5jvpVWX8i58cB2+Zjma+qwd26hkk5Q2ut67ehrjoBcKIBb/tv5BtI/uBg/DZuVzuZEGlTHyby+IuG4p0tCqbXOXv0jgBMUVsa6Ukgl/Yx4VlIA2QzKil1jK5+6mrJDM1zrpTZHDh1kMS2wKyBNtpHxB/VDVD1ciwfTcr4faD1mdETKmm7VuIU5bxlV5umL60YUA8i8ALrdU8mkS13aMiXSsMa4D0+bKur+54V2FvOlttILdArxR6jmSKWCo1gq20RMo3HQVfky9OowOlk8DKKZgj2rUMHkwrmELBbnRYVhVIqjG+GgcKTuhOeNLNsoX28Gxa1/+UzVAtrFlHmrsQqPB6F0UTrXGZsZwy47nxjTyGqP1oNN58P28/xozRmcwSszCcSpLZYSiKe7dLrQzjuIz782Ahn8psdY9N93xauTkuqWgwXPHcdSZgSKy9UP/sY3PqwpLwFJe1E5xfj9ZXdBvtqQ5KGXgJc3eKHGdelCvqoNB0vvOY+3pAoygyCL5iq6nb26UEpH7aGVLESw9nQ2H8+WGNZoOSmVgExi+tr2MPs7xD8lSl+J052VIC7MbeQFEGZEvDea5DbvNN0QEYZSipjR8s8s0WCPx0rjeIHHofFcM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021135927099003)(261021121427099003)(261102123227099003)(261021123027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?nH1M8Ye56ry55DiIogPrfp9E3SyeOQJBXdNN9xz7PGtctz1AWNCfu5BT3f?=
- =?iso-8859-1?Q?u18HwH5KFh/LQCOEW5mjrT848a7h73gAl1KUMZYYowUrFnTDJM7s5+/YJ/?=
- =?iso-8859-1?Q?5Br3zwmV5eaToKaSRzP0aTlcVcXrVoSFHxQhuv+3Fac3qyC5mQJ7I62+NT?=
- =?iso-8859-1?Q?gp0iYZrmITT3SaHcuqY/dc2cakrbLlwx/Ozel83ze8EGIDzX7jqlWVS3GM?=
- =?iso-8859-1?Q?v6kvNKbNRUXMRda/2mgYIBd2vdeFO6w6lXavtsEW1yq93z8ws9F+Yr9m6K?=
- =?iso-8859-1?Q?Jgne+hEfua4bxuPjYTHT9BiENaOQso87xIT/GtT99H7wW/amYL3dxYrll1?=
- =?iso-8859-1?Q?ZXYQaaYP0l4WeE2xbTJdMssXV2ePNgwFw+TyAgNxTvmBcjgi6pPX1rGxc5?=
- =?iso-8859-1?Q?OVVBdOUAcNb2/O4pe/zcA+kaIYB+YDYVCd1EehESNfEd1Ivo1tGZc7doak?=
- =?iso-8859-1?Q?QK8hv7SceH2YRrtw0qyXlvFIoov0MonJ9Mme3SZxqcyTQeA4Z3ymcxrWrh?=
- =?iso-8859-1?Q?KjSVX8JE47Kna60IUfqFkvL/1Z/C7Qi9H8MTlMjekLV+ig5dCUEnXTkGAw?=
- =?iso-8859-1?Q?DtY+txhwFsDyIfkbCeKZb6gMceBWIXMeFsjRB1a1Fi6XeOOaXfHazXcOSQ?=
- =?iso-8859-1?Q?lY+XypItuOI1CN9lz5cqv5CnsPmR5odixvm313bFALveTXqrTmDnJxbLVH?=
- =?iso-8859-1?Q?2gIK4MBWRqK8Ny4e/d0+s4Tdi+JHxwwP85TTvLOlvU5sb7cIKj1HhjCBQo?=
- =?iso-8859-1?Q?2XFBTpbpvh6m6dFkgCm0Vj9evgZ9/IU6I/BIsHKLJc8oyLzQX1epYiEcGp?=
- =?iso-8859-1?Q?uTK/cPWteb68RLbeWvy4n6TL7DftNl6ShXwXaFSkoDAm3olcrxIVZKVyOE?=
- =?iso-8859-1?Q?1qEr0kMkjH9Jx+r7fM3TjdcUysTIgCIk2014v/2Lv9g0wCjvq3qQgAL3tp?=
- =?iso-8859-1?Q?TgTqKOZq8spKEOwzhMJ44nG2kbCnHQ4dekwDEGC/X92htsNGnIGcJ5fGfF?=
- =?iso-8859-1?Q?9qUIlpm/2weyqjVZmk1FElmpWgTNx7l+NycMbKXrRYP8c8ErRUuLKQdq55?=
- =?iso-8859-1?Q?9F9kUNBgwsLyVv942lEx2LDCQhT6AkvQlSlXv+et1DaAqSvecDSPtVEqMS?=
- =?iso-8859-1?Q?rKVKmv8RDoFr3xJFg1aicwkt4F93k89fIflZ4wims04VFU0iASAr4Lshy4?=
- =?iso-8859-1?Q?8U8yurbOcTB3ZYc0AEI3wCV6Gg88eTVsrvTSfbnkAvzcuWl66K0Fq7JSNu?=
- =?iso-8859-1?Q?ne98XVMAkdwC5BRPb537w99uugazYvXE5cgdnaztqaG3fTGWmF5XBLXQcV?=
- =?iso-8859-1?Q?11iwBYtmRgLQfrRta8U0Z/IO4bWnhSmSFbvSDgDB9qsqJKr+MA3YitxgNn?=
- =?iso-8859-1?Q?78B2O5/K1zggI3QNTZH5ouZJkmwDM7HJmjkRMdxSwKtnNvzbe6QsMfcC/X?=
- =?iso-8859-1?Q?AXpwVfcij8D4P/qcsxKI2Coudq2fZ6ZnDDYY2DXsafZsf7QRLaxN7+/oVT?=
- =?iso-8859-1?Q?lHWoEo4GlY+qzD3vvpX+U27GWRCdf0Jk1Tymu7XQdl285dtopNgbWO3K91?=
- =?iso-8859-1?Q?gk5hhRb1sbCpb7D7E160YE5zKVVUs98fGxcMpigcQWz9Tqayf4+BIpicpo?=
- =?iso-8859-1?Q?G59a5T73nMZF8t7sVWBqiU91qBc5V+/zblMN6BJCv35oIbq1EL7iwQI1JC?=
- =?iso-8859-1?Q?6O1/BigIUQRPSqjwRKZXa8fic7MRPY9tuCPiZ28SDFjW2mDY/Py1pmrlxg?=
- =?iso-8859-1?Q?fcQma7ZoWdCh0W6fbSGR3X5P+VGg4kLYmuNHQpUUSf5WFsoyiAdBZbtAfe?=
- =?iso-8859-1?Q?JdHrfqwJEF7neWUv3OLe0n42S7F+BmI=3D?=
-X-Exchange-RoutingPolicyChecked: huOx/QW585ZcboL2kIXzRHu8QjobDaHfS9UU/OINldrseq/pNyLk6jnjSm7Qgs5R7ggBeYoA6dmFPzAVIsOHlL0vW2DOxcPz6UJFnhXvILgVzRaLAfZvHgSyzh9zVa8wM6mmuk/d98Q5t6/TssL+6gkYwVcPB+qR4/6m2AZoI+BpivxkjbzFKlg0QbBM8eM4kw4prM3S2LdJuicT3Ajr8fehD+d+ihQhyRHVYxwW8O/ZBgz7ur/pl3KkH8qSe3NuLQ7lNWXJXdb9bzB0S6A0H84xy+3aMSOb1dXYsR/wxiIq8gY7Is6JxVc+Sps0OjQAt1bmS5Mdwze/0ClxRi8rSg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca48ecc8-9a61-4947-15b0-08df4fe176f2
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:29:49.3318 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dCkQNxle+GiKU+qb0bDxZ+IzodLYi4S4RQ3us9bHo5aCY+J/A1BwGCMsFc81JaYOv/ic6Ax3pyWtYlYFbSb5xQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8176
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -164,199 +84,196 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 12, 2026 at 10:14:23PM -0800, Niranjana Vishwanathapura wrote:
-> On Fri, Jul 10, 2026 at 07:56:13PM -0700, Matthew Brost wrote:
-> > Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
-> > the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
-> > is described by a struct dma_iova_state and is a single contiguous IOVA
-> > range, so the cursor walks it as one segment.
-> > 
-> > Add an is_iova flag to struct xe_res_cursor to distinguish this case.
-> > When set, xe_res_dma() returns the IOVA backing the current position
-> > (state->addr + cursor offset), xe_res_next() advances within the single
-> > contiguous segment, and xe_res_is_vram() returns false since IOVA
-> > mappings never point to same-device VRAM.
-> > 
-> > The flag is explicitly cleared in the existing xe_res_first(),
-> > xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
-> > values cannot leak into the new path.
-> > 
-> > Cc: Carlos Santa <carlos.santa@intel.com>
-> > Cc: Ryan Neph <ryanneph@google.com>
-> > Cc: Christian Koenig <christian.koenig@amd.com>
-> > Cc: Huang Rui <ray.huang@amd.com>
-> > Cc: Matthew Auld <matthew.auld@intel.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > Assisted-by: GitHub_Copilot:claude-opus-4.8
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > ---
-> > drivers/gpu/drm/xe/xe_res_cursor.h | 56 +++++++++++++++++++++++++++++-
-> > 1 file changed, 55 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
-> > index 0522caafd89d..f0f1d699e16e 100644
-> > --- a/drivers/gpu/drm/xe/xe_res_cursor.h
-> > +++ b/drivers/gpu/drm/xe/xe_res_cursor.h
-> > @@ -24,6 +24,7 @@
-> > #ifndef _XE_RES_CURSOR_H_
-> > #define _XE_RES_CURSOR_H_
-> > 
-> > +#include <linux/dma-mapping.h>
-> > #include <linux/scatterlist.h>
-> > 
-> > #include <drm/drm_pagemap.h>
-> > @@ -67,6 +68,12 @@ struct xe_res_cursor {
-> > 	u64 dma_start;
-> > 	/** @dma_seg_size: Size of the current DMA segment. */
-> > 	u64 dma_seg_size;
-> > +	/**
-> > +	 * @is_iova: Whether the cursor walks a single contiguous IOVA
-> > +	 * mapping described by a struct dma_iova_state. When true, the
-> > +	 * DMA address is @dma_start + @start and never points to VRAM.
-> > +	 */
-> > +	bool is_iova;
-> > };
-> > 
-> > static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
-> > @@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
-> > {
-> > 	cur->sgl = NULL;
-> > 	cur->dma_addr = NULL;
-> > +	cur->is_iova = false;
-> > 	if (!res)
-> > 		goto fallback;
-> > 
-> > @@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
-> > 	cur->dma_addr = NULL;
-> > 	cur->sgl = sg->sgl;
-> > 	cur->mem_type = XE_PL_TT;
-> > +	cur->is_iova = false;
-> > 	__xe_res_sg_next(cur);
-> > }
-> > 
-> > @@ -255,6 +264,41 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
-> > 	__xe_res_dma_next(cur);
-> > 	cur->sgl = NULL;
-> > 	cur->mem_type = XE_PL_TT;
-> > +	cur->is_iova = false;
-> > +}
-> 
-> Assisted-by: LLM
-> 
-> NIT..Instead of defining and clearing is_iova flag, would it be better
-> to define enum defitions for different cursor types?
-> 
+The dispnv50 notifier wait helpers (base507c_ntfy_wait_begun(),
+core507d_ntfy_wait_done(), corec37d_ntfy_wait_done(),
+ovly827e_ntfy_wait_begun(), and the core507d/core907d caps_init waits)
+poll in a nvif_msec(..., 2000ULL, ...) loop using a fixed
+usleep_range(1, 2).
 
-In general would should cleanup all of the cursor code, but let's do
-that in a follow up - also we have another cursor type being added for
-some dma-buf changes.
+Because display flip/update notifiers can take milliseconds (up to a full
+vblank interval), waking every 1-2 us causes excessive hrtimer churn,
+context switches, and repeated nvif_device_time() -> nvkm_udevice_mthd()
+-> nv04_timer_read() PCIe MMIO reads on pre-Volta GPUs.
 
-It would be nice to have single *first* call which correctly sets up the
-cursor, a well defined way to fish out the address, and single next
-call.
+Introduce nv50_disp_ntfy_wait() in disp.h using exponential backoff
+starting at 10 us and doubling up to 500 us. The fast path (notifier
+already signaled on the first check) remains unchanged with zero sleeps.
 
-When we do this refactor we can look at adding a enum.
+Measured on an AMD Ryzen 5 5500 + NVIDIA GeForce GT 730 (GF108) running
+v7.4.0-rc1 with clocksource=tsc during 10s of 'vblank_mode=0 glmark2'
+(perf record -F 999 -a -g; perf stat -e cycles,context-switches,timer:hrtimer_start):
 
-> > +
-> > +/**
-> > + * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
-> > + *
-> > + * @state: struct dma_iova_state describing a single contiguous IOVA mapping
-> > + * @start: Start of the range
-> > + * @size: Size of the range
-> > + * @cur: cursor object to initialize
-> > + *
-> > + * Start walking over the range of an allocation that was DMA mapped using the
-> > + * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
-> > + * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
-> > + * calls to xe_res_next() advance within that range and xe_res_dma() returns
-> > + * the IOVA backing the current position. xe_res_is_vram() always returns false
-> > + * for such a cursor.
-> > + */
-> > +static inline void xe_res_first_iova(struct dma_iova_state *state,
-> > +				     u64 start, u64 size,
-> > +				     struct xe_res_cursor *cur)
-> > +{
-> > +	XE_WARN_ON(!state);
-> > +	XE_WARN_ON(start + size > dma_iova_size(state));
-> > +
-> > +	cur->node = NULL;
-> > +	cur->start = start;
-> > +	cur->remaining = size;
-> > +	cur->size = size;
-> > +	cur->dma_addr = NULL;
-> > +	cur->sgl = NULL;
-> > +	cur->dma_start = state->addr;
-> > +	cur->dma_seg_size = dma_iova_size(state);
-> 
-> NIT...looks like cur->dma_seg_size is never used, but should be fine.
->
+  Metric                         Before          After
+  nv50_disp_atomic_commit_tail   35.02%          1.50%
+  base507c_ntfy_wait_begun       31.62%          0.66%
+  nvkm_udevice_mthd               2.46%          0.04%
+  Total CPU cycles (10s)         27,233,642,404  13,252,205,119 (-51.3%)
+  context-switches (10s)         895,686         138,650        (-84.5%)
+  timer:hrtimer_start (10s)      504,206         129,581        (-74.3%)
 
-Yes, let me drop that.
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+ drivers/gpu/drm/nouveau/dispnv50/base507c.c |  7 ++-----
+ drivers/gpu/drm/nouveau/dispnv50/core507d.c | 16 +++++-----------
+ drivers/gpu/drm/nouveau/dispnv50/core907d.c |  9 +++------
+ drivers/gpu/drm/nouveau/dispnv50/corec37d.c |  7 ++-----
+ drivers/gpu/drm/nouveau/dispnv50/disp.h     | 19 +++++++++++++++++++
+ drivers/gpu/drm/nouveau/dispnv50/ovly827e.c |  7 ++-----
+ 6 files changed, 33 insertions(+), 32 deletions(-)
 
-> > +	cur->mem_type = XE_PL_TT;
-> > +	cur->is_iova = true;
-> > }
-> > 
-> > /**
-> > @@ -283,6 +327,13 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
-> > 		return;
-> > 	}
-> > 
-> > +	if (cur->is_iova) {
-> > +		/* Single contiguous IOVA segment. */
-> > +		cur->start += size;
-> > +		cur->size = cur->remaining;
-> > +		return;
-> > +	}
-> 
-> This code never gets executed. Probably remove it and add an assert
-> if we reach here with cur->is_iova set (or add a comment)?
-> 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/base507c.c b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+index 41b648ab3c5e57..2f7ac655db898d 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/base507c.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
+@@ -147,11 +147,8 @@ int
+ base507c_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
+ 			 struct nvif_device *device)
+ {
+-	s64 time = nvif_msec(device, 2000ULL,
+-		if (NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1, _0, STATUS, ==, BEGUN))
+-			break;
+-		usleep_range(1, 2);
+-	);
++	s64 time = nv50_disp_ntfy_wait(device,
++		NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1, _0, STATUS, ==, BEGUN));
+ 	return time < 0 ? time : 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/core507d.c b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+index 46c94548052259..afd6fb87eeb5cb 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/core507d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
+@@ -62,11 +62,8 @@ int
+ core507d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
+ 			struct nvif_device *device)
+ {
+-	s64 time = nvif_msec(device, 2000ULL,
+-		if (NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1, COMPLETION_0, DONE, ==, TRUE))
+-			break;
+-		usleep_range(1, 2);
+-	);
++	s64 time = nv50_disp_ntfy_wait(device,
++		NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1, COMPLETION_0, DONE, ==, TRUE));
+ 	return time < 0 ? time : 0;
+ }
+ 
+@@ -115,12 +112,9 @@ core507d_caps_init(struct nouveau_drm *drm, struct nv50_disp *disp)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	time = nvif_msec(core->chan.base.device, 2000ULL,
+-			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+-				       NV_DISP_CORE_NOTIFIER_1, CAPABILITIES_1, DONE, ==, TRUE))
+-				 break;
+-			 usleep_range(1, 2);
+-			 );
++	time = nv50_disp_ntfy_wait(core->chan.base.device,
++		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
++			  NV_DISP_CORE_NOTIFIER_1, CAPABILITIES_1, DONE, ==, TRUE));
+ 	if (time < 0)
+ 		NV_ERROR(drm, "core caps notifier timeout\n");
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/core907d.c b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+index 8564d4dffaff0a..ca5f9692ef9df6 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/core907d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
+@@ -44,12 +44,9 @@ core907d_caps_init(struct nouveau_drm *drm, struct nv50_disp *disp)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	time = nvif_msec(core->chan.base.device, 2000ULL,
+-			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
+-				       NV907D_CORE_NOTIFIER_3, CAPABILITIES_4, DONE, ==, TRUE))
+-				 break;
+-			 usleep_range(1, 2);
+-			 );
++	time = nv50_disp_ntfy_wait(core->chan.base.device,
++		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
++			  NV907D_CORE_NOTIFIER_3, CAPABILITIES_4, DONE, ==, TRUE));
+ 	if (time < 0)
+ 		NV_ERROR(drm, "core caps notifier timeout\n");
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+index 83eec2f091f02e..ccf3e441ee8dca 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
+@@ -82,11 +82,8 @@ int
+ corec37d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
+ 			struct nvif_device *device)
+ {
+-	s64 time = nvif_msec(device, 2000ULL,
+-		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0, STATUS, ==, FINISHED))
+-			break;
+-		usleep_range(1, 2);
+-	);
++	s64 time = nv50_disp_ntfy_wait(device,
++		NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0, STATUS, ==, FINISHED));
+ 	return time < 0 ? time : 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.h b/drivers/gpu/drm/nouveau/dispnv50/disp.h
+index 5d998f0319dcc2..b98e183d4e12a8 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.h
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.h
+@@ -1,8 +1,11 @@
+ #ifndef __NV50_KMS_H__
+ #define __NV50_KMS_H__
++#include <linux/delay.h>
++#include <linux/minmax.h>
+ #include <linux/workqueue.h>
+ #include <nvif/mem.h>
+ #include <nvif/push.h>
++#include <nvif/timer.h>
+ 
+ #include "nouveau_display.h"
+ 
+@@ -105,4 +108,20 @@ extern const u64 disp50xx_modifiers[];
+ extern const u64 disp90xx_modifiers[];
+ extern const u64 wndwc57e_modifiers[];
+ extern const u64 wndwca7e_modifiers[];
++
++/*
++ * Display notifiers (flip/update completion) can take up to a full frame
++ * (~16 ms) to signal. Back off the sleep interval exponentially instead of
++ * polling every 1-2 us, avoiding excessive hrtimer churn and PTIMER MMIO
++ * reads on pre-Volta GPUs.
++ */
++#define nv50_disp_ntfy_wait(device, cond) ({					\
++	unsigned long _delay_us = 10;						\
++	nvif_msec((device), 2000ULL,						\
++		if (cond)							\
++			break;							\
++		usleep_range(_delay_us, _delay_us * 2);				\
++		_delay_us = min(_delay_us * 2, 500UL);				\
++	);									\
++})
+ #endif
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+index a5ae22ed663d7d..06d6a74b0e3cbb 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
+@@ -69,11 +69,8 @@ int
+ ovly827e_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
+ 			 struct nvif_device *device)
+ {
+-	s64 time = nvif_msec(device, 2000ULL,
+-		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1, _3, STATUS, ==, BEGUN))
+-			break;
+-		usleep_range(1, 2);
+-	);
++	s64 time = nv50_disp_ntfy_wait(device,
++		NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1, _3, STATUS, ==, BEGUN));
+ 	return time < 0 ? time : 0;
+ }
+ 
+-- 
+2.56.1
 
-Yes, let's delete and assert here.
-
-Matt
-
-> Niranjana
-> 
-> > +
-> > 	if (cur->dma_addr) {
-> > 		cur->start += size;
-> > 		__xe_res_dma_next(cur);
-> > @@ -334,7 +385,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
-> >  */
-> > static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
-> > {
-> > -	if (cur->dma_addr)
-> > +	if (cur->is_iova || cur->dma_addr)
-> > 		return cur->dma_start + cur->start;
-> > 	else if (cur->sgl)
-> > 		return sg_dma_address(cur->sgl) + cur->start;
-> > @@ -351,6 +402,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
-> >  */
-> > static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
-> > {
-> > +	if (cur->is_iova)
-> > +		return false;
-> > +
-> > 	if (cur->dma_addr)
-> > 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
-> > 
-> > -- 
-> > 2.34.1
-> > 
