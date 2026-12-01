@@ -2,58 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A412C606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327D5606A331
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=eqTEc1Ww
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IiCF0Zm9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0950910F9DF;
-	Tue,  1 Dec 2026 15:09:26 +0000 (UTC)
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com
- [165.173.180.112])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8656E10F9CE
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:09:19 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796137748; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=Tun2eOVDZyWslaTFkmBoxNvJuZFkO5ZwfnIGCC0eN2Wl9I4OM1O1HV9s33VvLjDD6l6Ir3Kmy6mOUm+S5/lLhtYYPixcFY5sin2rfZrqtktpYdnnwHfxoRgApv6+ZY0Kml+vuriFzuVp49Ypn1PawfFdO/qn4rMT5H/PweeZJag=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796137748;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=YR2OHX8rYiJE4Ig6Sxdt/3AYsKaqxnaSS/Qq+nZwOCY=; 
- b=HDMt5KL6YOG5TKSZs++DFrLGhdW7JG2/H6wGdw7YdcS6gLuqk+ipLBsrexrAZKjN/SaI4gQtkOLmaS/C0EgsDs6JJTIggfdihd0hx7q1shYRa4uHpCDaH5mz1n4nkzR8oBOHIdHoVsvAhb39U7RrvlClpyIVCAV67NdrQfaWjbc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
- dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=eqTEc1WwGemFXom9xWtc2lO8KxWfGQb4jhG9MxVTwPITkCJof2CS1sCd1Awi/6oFgWe/+B8riKhWZeBnmffVMpnA3KOu8lagiahbn2xlxgIZrlq4A6oWW6w7PP2dBtO9APElQSRMkCdpb+Y5ECor44wU2eZq3/zzx0QlZo2cfcw=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=YR2OHX8rYiJE4Ig6Sxdt/3AYsKaqxnaSS/Qq+nZwOCY=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179613774457429.073271723665243; 
- Tue, 1 Dec 2026 07:09:04 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Daniel Stone <daniels@collabora.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- John Harrison <John.Harrison@igalia.com>,
- Jan =?UTF-8?B?Q2xhdcOfZW4=?= <jan.claussen10@web.de>
-Cc: Jan =?UTF-8?B?Q2xhdcOfZW4=?= <jan.claussen10@web.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/8] drm/display: hdmi-state-helper: Force modeset on
- colorspace change
-Date: Tue, 01 Dec 2026 16:08:59 +0100
-Message-ID: <8eSqdY4QQSOsnKpNfulqiA@collabora.com>
-In-Reply-To: <20261121160725.6344-3-jan.claussen10@web.de>
-References: <20261121160725.6344-1-jan.claussen10@web.de>
- <20261121160725.6344-3-jan.claussen10@web.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8773610F9C7;
+	Tue,  1 Dec 2026 15:09:45 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A9A9A10F9C7
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:09:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796137778;
+ bh=DRQvBUlA6y+H2/HdJDC5HgrGQ/hfVAJzM+89rJ79U/s=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=IiCF0Zm9TOV+DKNZ4L+2zrs6J+fj04ASr9eoiTk+JXkax5wkBG5TOYo8eVtzsb1Jj
+ 845ox8abMY3pwWzuLkmcqY9COo5lJAPydpI6LdWpkTvEhSIq9KJgaoNbL7JWUpnlrp
+ 4qoirmkX0oq8f/ub56iLnMyiVIoh8zs1FWc3iQUN1J72hRO7yImEToNbBynwrpIdB3
+ XS8XTqTwCH90rv9464RuYobzs5NtGjsxLKm/j/MXMLQ9ov4j6ClfNct6TmfTcpVS4Q
+ 2uWskKZYyA+Qs3BsAUp9Kvvu0Lz2i68JnbpvicAFaBQSDm/hXGBsZ+xOQuleXHsyqj
+ nE8yoYjeT2pAA==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 604CF17E004B;
+ Tue, 01 Dec 2026 16:09:37 +0100 (CET)
+Date: Tue, 1 Dec 2026 16:09:30 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261201160930.10feff50@fedora1.home>
+In-Reply-To: <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+ <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,54 +65,84 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Saturday, 21 November 2026 17:06:54 Central European Standard Time Jan C=
-lau=C3=9Fen wrote:
-> The colorimetry signalled to the sink is part of the AVI infoframe,
-> which is only updated on a modeset. A change of the colorspace
-> property therefore never reaches the sink.
->=20
-> Treat a colorspace change like a change of the Broadcast RGB, output
-> bpc or output format, and force a modeset.
->=20
-> Signed-off-by: Jan Clau=C3=9Fen <jan.claussen10@web.de>
-> ---
->  drivers/gpu/drm/display/drm_hdmi_state_helper.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gp=
-u/drm/display/drm_hdmi_state_helper.c
-> index 7cdb7ca3dc12..9368e53c5945 100644
-> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> @@ -925,7 +925,8 @@ int drm_atomic_helper_connector_hdmi_check(struct drm=
-_connector *connector,
-> =20
->  	if (old_conn_state->hdmi.broadcast_rgb !=3D new_conn_state->hdmi.broadc=
-ast_rgb ||
->  	    old_conn_state->hdmi.output_bpc !=3D new_conn_state->hdmi.output_bp=
-c ||
-> -	    old_conn_state->hdmi.output_format !=3D new_conn_state->hdmi.output=
-_format) {
-> +	    old_conn_state->hdmi.output_format !=3D new_conn_state->hdmi.output=
-_format ||
-> +	    old_conn_state->colorspace !=3D new_conn_state->colorspace) {
->  		struct drm_crtc *crtc =3D new_conn_state->crtc;
->  		struct drm_crtc_state *crtc_state;
-> =20
->=20
+On Tue, 1 Dec 2026 15:40:03 +0100
+Christian K=C3=B6nig <christian.koenig@amd.com> wrote:
 
-=46orcing a modeset is quite a big hammer. Are we sure that a change in AVI=
- infoframes
-necessarily need a modeset? Can we update the AVI infoframes outside of con=
-nector's
-atomic_enable instead?
+> On 12/1/26 14:58, Boris Brezillon wrote:
+> > If a job is passed a dependency that's coming from the same queue the
+> > job is targeting, we can get rid of the dependency because of the
+> > implicit serialization provided by the queue. This will allow us to take
+> > benefit of the pipelining provided by the ring buffer (no extra
+> > MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> >=20
+> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> > Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> > ---
+> > Some recent effort to improve job pipelining [1] showed that the
+> > MCU <-> CPU round-trip that lets us signal job fences adds a
+> > non-negligible overhead, and this problem seems to be easier and
+> > more systematically fixed if it's addressed at the KMD side, so
+> > here's a patch doing exactly that.
+> >=20
+> > [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> > ---
+> >  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++=
+++++++++
+> >  1 file changed, 41 insertions(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/pa=
+nthor/panthor_drv.c
+> > index dc8d0191aef4..cfffb9e2dec8 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> > @@ -7,6 +7,8 @@
+> >  #include <asm/arch_timer.h>
+> >  #endif
+> > =20
+> > +#include <linux/dma-fence-array.h>
+> > +#include <linux/dma-fence-chain.h>
+> >  #include <linux/list.h>
+> >  #include <linux/module.h>
+> >  #include <linux/of_platform.h>
+> > @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_subm=
+it_ctx *ctx)
+> >  	}
+> >  }
+> > =20
+> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_f=
+ence *fence)
+> > +{
+> > +	if (!fence)
+> > +		return true;
+> > +
+> > +	/* This fence comes from our queue, and the serialization happening at
+> > +	 * the queue level makes it so we can skip the CPU wait.
+> > +	 */
+> > +	if (fence->context =3D=3D job->entity->fence_context ||
+> > +	    fence->context =3D=3D job->entity->fence_context + 1)
+> > +		return true;
+> > +
+> > +	if (dma_fence_is_chain(fence)) {
+> > +		dma_fence_chain_for_each(fence, fence) {
+> > +			if (!can_skip_dep(job, dma_fence_chain_contained(fence))) =20
+>=20
+> Recursion is usually not allowed inside the Linux kernel even when like i=
+n this case it is limited.
+>=20
+> But you can use the dma_fence_unwrap_for_each() helper for this which sho=
+uld make the code much easier to write and understand.
 
+Oh yeah, I was definitely looking for something like that, just didn't
+look in the right place. I'll send a v2 making use of this helper.
 
+Thanks,
 
+Boris
