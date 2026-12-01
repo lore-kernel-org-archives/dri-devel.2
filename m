@@ -2,154 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2149B606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A9A606A329
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M+KJeXfx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7EC3B10E0C4;
-	Tue,  1 Dec 2026 08:49:08 +0000 (UTC)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A98810E0C4
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:48:57 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 9B61322383;
- Tue,  1 Dec 2026 08:48:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1796114935; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
- b=kTl+SXPeXcwX5PJh8ua9spKSOY4MiXcGA/Mb5+sImtzfb5JLnmCnYlA5riH2S5R3UJZJ7e
- w+syLHgTkU4JON9pM8TjXNtWGe3rx/8LFFeHhISFvuFCmpU7WHXC60KZSCm1LcCnFH5x+Y
- 9kFfU6xLPLbxxC5BbqOrHs8NGewJTok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1796114935;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
- b=6YMWRC8HNWKfhqOgs1W+Vg1BwqCptQQY0TjNxaoEuNmjo57zoD9rf14CJrH9PX5Arcv2LJ
- owj7tyzzTZpwrCAA==
-Authentication-Results: smtp-out1.suse.de;
- dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kTl+SXPe;
- dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=6YMWRC8H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1796114935; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
- b=kTl+SXPeXcwX5PJh8ua9spKSOY4MiXcGA/Mb5+sImtzfb5JLnmCnYlA5riH2S5R3UJZJ7e
- w+syLHgTkU4JON9pM8TjXNtWGe3rx/8LFFeHhISFvuFCmpU7WHXC60KZSCm1LcCnFH5x+Y
- 9kFfU6xLPLbxxC5BbqOrHs8NGewJTok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1796114935;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
- b=6YMWRC8HNWKfhqOgs1W+Vg1BwqCptQQY0TjNxaoEuNmjo57zoD9rf14CJrH9PX5Arcv2LJ
- owj7tyzzTZpwrCAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CBEE5134E9;
- Tue,  1 Dec 2026 08:48:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id f1FDHvaJDmsWZwAAD6G6ig
- (envelope-from <tzimmermann@suse.de>); Tue, 01 Dec 2026 08:48:54 +0000
-Message-ID: <7d14c4fb-cf18-4e67-aa37-ac0522f5d731@suse.de>
-Date: Tue, 1 Dec 2026 09:48:54 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A3CB10F661;
+	Tue,  1 Dec 2026 08:49:14 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011005.outbound.protection.outlook.com [52.101.57.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 55E2610F67E;
+ Tue,  1 Dec 2026 08:49:07 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fQwEm82NCdW3Z5ewVbKT0Bbl3pbzO1Y71qIyAvEyuO16ZPMvlcFvfq9tguP8L0Fuv87Tsys/uETuTqrAGFf1Ipb8oPm+mLuEB6gLXVUNPBFv5jB+qljguPF2DRq+UfACZWaM3+YLflxTm3kx56m7GVbKH+G/YTQ74nMLSF3nqYxCrcUAPpPNhDdGQB1L+fN8NGzlxt5J6Dj5JvluM5uHehB8AkVKeRaVVjnoXQZZ1MRdW1sbdds/SweOGw6gteMZFXdVGOqdqwNyVbSNV3Cq1Y5187HZflmS+PFPrp4MobEmMzPyqTThcQqbj8TIxy+w8wkGOjpSilPv5lWUXECC3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=N/Pu+cTsOA2sPDJGubdKg913jLnKfMqQyfBgnklJt/s=;
+ b=ETzI2xWQv+rFYGORcVf3kBZ29W3efwUlKyEoyBVeucv7Rr3sgEU20Q0AO9LWpsOObK3fq2IhB6ahfxRyJviPZS9iUUQbJ7swfhTFpd6x8lWYX9vyoSX+PDJfFekMGvHcsrG8nsbrtOuvqihny0RuZkge5raMSShAj3NhjAEbviDV4NeGAIaM7azF70yAGMEJGtyAZEoax1Sq3nuWeWhBsjT5hu3xRfJOL/CsypAegyYUQkptrRa6LDajjbwIRmOAJb7QB2BxISx7VdC4FxbL5LUnQAtKxUg1USw+uvMDlDsflFkVOJ7DuGgrxARtDq6yPC7Tfbuy0TciKJ/nmnCI4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=N/Pu+cTsOA2sPDJGubdKg913jLnKfMqQyfBgnklJt/s=;
+ b=M+KJeXfxho4SPpz5yNLkNLiun13FIvQ3A5HP5HXkqKcn+KYdjgfZA9tPUdN2hWtuL3c0skfyhNTProbybHyE+BoCdpR1G0nq/f4jP65qe7legsVYvWjGJ7Fh1KCXvbrfFdt39Tfz/pDVYfq2pN5GmTzK1r+FUjWZH1XCnwmITFJdNPvnTChkXS+IkbGbFR77L9eMWwNjtaCod2MFk7pjgsgzNZ+98ZvV1RhAvEbFi6VjilUaTA11x1mL+zVweROE6Uj7j/60bbHbjYN1MV1yCuSXd+3zxN0lWb6GZ6GbDwle6/mkkD4s6hQDi6ySEsRp+3W4gYD+LJtWIAR7jULxXg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ BL3PR12MB6594.namprd12.prod.outlook.com (2603:10b6:208:38d::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 08:48:56 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 08:48:56 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 17:48:52 +0900
+Message-Id: <DN99LSZ9ZKF8.2HEL7D1UU7LVQ@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v4 6/6] gpu: nova-core: gsp: logbuffer: add LIBOS3 log
+ buffers and state monitor buffer
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
+ <20261201-nova-r000-staging-v4-6-de45770a47a1@nvidia.com>
+In-Reply-To: <20261201-nova-r000-staging-v4-6-de45770a47a1@nvidia.com>
+X-ClientProxiedBy: TYZPR01CA0003.apcprd01.prod.exchangelabs.com
+ (2603:1096:400:361::8) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 1/9] drm/lease: Add a helper to tell whether a lease
- was revoked
-To: Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>,
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>,
- Harry Wentland <harry.wentland@amd.com>,
- Jocelyn Falempe <jfalempe@redhat.com>, =?UTF-8?Q?Jonas_=C3=85dahl?=
- <jadahl@redhat.com>, =?UTF-8?Q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>,
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>,
- Victoria Brekenfeld <victoria@system76.com>, Xaver Hugl
- <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org>
- <20261120-drm-reset-state-flag-v12-1-42d63d7417fc@kernel.org>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261120-drm-reset-state-flag-v12-1-42d63d7417fc@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.00 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; SUSPICIOUS_RECIPS(1.50)[];
- NEURAL_HAM_LONG(-1.00)[-1.000];
- R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MX_GOOD(-0.01)[]; XM_UA_NO_VERSION(0.01)[];
- TO_MATCH_ENVRCPT_ALL(0.00)[];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
- RCPT_COUNT_TWELVE(0.00)[19];
- FREEMAIL_TO(0.00)[kernel.org,linux.intel.com,gmail.com,ffwll.ch,bootlin.com]; 
- MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[];
- FREEMAIL_ENVRCPT(0.00)[gmail.com]; DKIM_TRACE(0.00)[suse.de:+];
- TO_DN_SOME(0.00)[]; RCVD_COUNT_TWO(0.00)[2];
- DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- RCVD_TLS_ALL(0.00)[]; MID_RHS_MATCH_FROM(0.00)[];
- RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
- DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
- RCVD_VIA_SMTP_AUTH(0.00)[]; TAGGED_RCPT(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email, suse.de:dkim,
- imap1.dmz-prg2.suse.org:rdns, imap1.dmz-prg2.suse.org:helo, suse.com:url]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Score: -12.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 9B61322383
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|BL3PR12MB6594:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1848459d-57ca-4d87-6199-08df4f87eef1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|10070799003|376014|1800799024|366016|23010399003|11063799006|5023799004|4143699003|22082099003|18002099003|10067099003|261026140227099003|56012099006|261102123227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: 6P3bUTnwSLqIsIyBgHLj/oDNFwJk8srPkylR2aUhM4EF0cn2nGRMPbFIfRGdAymztNw9A+mhC1ZA6ACyM9/VPMbpDmgnyifbDKLPKjEBRyqZgVvjfKyMlAz6T0OI8bFxvzgTi6nBFHx6dG4JaMH7oLY627i/1jRAUL5dWqdnmWod/oSWkaE16pPe4mIhySjA0MnOOIQW8taSOQJsaUB2XKjAqRXM8YxR/8iZLNInfeC/Ak35pJGXZjlg9rp8ZExYUtYm2GCNU+xRVeJyz4z5bplJBz5by+qWTuYtOX+TctOeydhsmWJnZkTYdgvCvYY3bBMzKnkgL+qBu3yir9J0Z8+TIvF5oE4sS+c+rxcghlspoC+AKqujsmUcD0I0Urx6D3YoBmTO03FyygeodutzMkpTVkSksT2eJTOP/iRtk569P7Qcjx+lwvyk3qbw7aKCEAlssppAkpq8I6IQBtVAO2fbe7WFtskD6Oi19+aM+J2Lmv+vc3nmzBkZsxfRKm7gFRZYNLv+ERr0x1J4DMMzd+p3ybQ/ZX8cKo8I9t240++7r3v3DrWZlROHZ8suyMTJGhYqCgk3EXmobr0Z04rx2npl6aD7ErAMUhNniYclop67HIOAkZUV8fDbPFymYuRY/kNhgfHfPYIc7MIN3qmqbteVRpwDWP6ecR08ggdyrYU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(376014)(1800799024)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(22082099003)(18002099003)(10067099003)(261026140227099003)(56012099006)(261102123227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261022075727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUt3d0k2YUMxQVRWaklLTzMxYUdxTVFrMUp2c25SUGY5VzBodUprOTFjalRq?=
+ =?utf-8?B?U2EwNFk5Yzg2dlBpRlcwbTdEVkIxczgwUVBvUUdlOXZCQVF2d2lZV3V2bDlU?=
+ =?utf-8?B?TVczZFhmQWt3bmNnQXlldnJUamNheE9EZ1dkNVRYN2lNNFFiNHFXSHFlZkpw?=
+ =?utf-8?B?U2NpeDVmaEh6VnU4Wnk0L3pDQnlWaFVsalFlZis2U2NQYWpWQU9iWFVVaita?=
+ =?utf-8?B?NmdzVlpOQjEvU1VuRHh3Z2svdkxlaVA2bVVuR3RnVDZqdUEySGRxYkdHSmN3?=
+ =?utf-8?B?bUlMT2hxNTQvQnBzemU1SXBZeWRVZVBndzZadFdCdjNHZCtFei9lSU1NVmpN?=
+ =?utf-8?B?aFo4SU1xWjRIVnFmeDAvVnJ5YnpLNk1lbzNEc2ptb3kwUjZ4bDcwVENndmtr?=
+ =?utf-8?B?alM1M0ovazZDY1QwL3ZzTThoeTFLOHRjTEU1MzRkNkoxNGJGWVRSTnJ0WjZI?=
+ =?utf-8?B?YmZXZEJIVHNieE9iNFdleURROFlJOUNLU3ViS2ZxYkkzTEFMUERxSXVNMUpw?=
+ =?utf-8?B?dWEySXdzOFlkZEtPeGRQSmMwdW5LSWpSeVVaY01EcXIwNDI4YVhJNmpUUUhP?=
+ =?utf-8?B?cTBhWXJuZ2h5QWp4cEc5N3VSZUtEN3phQ0dPVjllb2VtWEgrck5aeE8vREwz?=
+ =?utf-8?B?SGZaMGlrZGVySTNPUnBTTXJyOGxJeXZMQTczTlFseVRsRjhxSE1YVDRnMWR1?=
+ =?utf-8?B?WHg0MWttVTQ3OTYxY29PK0ZuSGdhaWc2STU1c2g1bnZEZHowNzk0OFFzMXBn?=
+ =?utf-8?B?V21HOWhJYTBKMU9sUWlWT2krRXJabG1uQ25YRUJDYkIxSURHSjBPS3plNVBM?=
+ =?utf-8?B?MEV5Q21oNXJGNkhyY0hiMEluSHVYSi9vdGZ3Z01JTXlKelBIV3JCa1VWZ1RH?=
+ =?utf-8?B?Q0pxbHBnS3RNcVJnTVhZN29jeTV0MTRYNFJzQ0NQTERtLzZoUVFXbnllVUlC?=
+ =?utf-8?B?aUIybWRZbXlXUVAvTWI3VGtPSGhsZXlkVXVRaStIdDBUTXdzTkR3NmVBaHpG?=
+ =?utf-8?B?bWJib0s0Q0JGbkZGejZZSkZpRE52bk5zNnZjOHMxa0xNakdBUy9takw3c1J6?=
+ =?utf-8?B?T3dWRGZ5RlVCNGZpQVVGUGlzVUpXbHNXZmlzeFoxcThYOVVaTlhXajM0M0VK?=
+ =?utf-8?B?L0dzUDdhdGdLbTRQcGI4NWVqYzYwRElKV3V5NnNYZUFRMnptS00rd1F6Mlc2?=
+ =?utf-8?B?V1pzZnVITmcrUCtVS1BtWXRUdXp1WXlJZDBhM25EV2RwNE4xcnBnU2FHVGFO?=
+ =?utf-8?B?UWFHY1M5VEsvRkRFTWJiSXBwUWhyMkhjOFpoUzNWbVo3Yk9ncTNFODBJbkM1?=
+ =?utf-8?B?UEJVY0UxMmtCVnBtVW9IKzl2clJjSy82N0lXS0NTN1A3amF1Yk5xOEkvM25F?=
+ =?utf-8?B?bWlraEN2dWFyMjZRK2g1dS8yN2w2VTFOenJwTDh0Z0wxOEQzWWZlYWRJN1RU?=
+ =?utf-8?B?ZE5MN2RITWFlMW9VS1lrTjBnT2g3a2c1MlZHNGJhUWY0ZENvcXRhV3FmYXo3?=
+ =?utf-8?B?WnBNb2kzVUc3dzM5NkR5V3NVaHZTVVVNcGRhOHgxRjEyZDlBZXBHSFgrN2ps?=
+ =?utf-8?B?RThmMUlEVHJ4SUtCZ2VXL2wvUXFMUHA4dnFoNm5zTC9SQXJDK29DMEdwRmYy?=
+ =?utf-8?B?V2l4cDdaNk8ybUVVVkxQZXJaMWJRcEtobktrRDNpTnNJLzBtTGk0SWtZdFBo?=
+ =?utf-8?B?My9ONmlBUGlKNmZpd1dESHhUejBVRnNqRTFoWjhSSytQaHBOWDMvcmlQakM1?=
+ =?utf-8?B?Z0R5SitrQUFETTl5WnAyQkRWNExYSjluQWZlZ2dWUlRzTkowRTBxcm5GV0NP?=
+ =?utf-8?B?bU1DQjN5YmlsbTZzZVlFNHR6WHZ0NXdVQVcreUVuRzR0Y01WeGtWY3oycnVp?=
+ =?utf-8?B?Qng2ZXZDVUlDWUl3Umd6b2Y4d1V4Y0NCU2g1UURtVy9WcFJ3UU9HUG1zSlho?=
+ =?utf-8?B?aVdzWkRjY0xPeTV6MkdyRENiMjZLR2xWcVF0N0pQODEvbHFGLzRBM3crMXJn?=
+ =?utf-8?B?WGZtRk8zUXFGaFVKME1INHhjVVNobU9HQ0RrRmVVelU4RWpXc2pTSFRKM0Nl?=
+ =?utf-8?B?TG9HZ3Zxa2JRM052T1RRQTZka1JNVHNiQ2Y0MWI3RW1Nb2FHcDRCblN6TnM4?=
+ =?utf-8?B?SHFUdjZLYWRMS2wyWldxVWhwNENPSnpyRzJMKzBnOFBUT25BeTRMUkprZjBM?=
+ =?utf-8?B?N2ViYzFiTUxvbFJpL1VzdllkTU1RRVp5Qmd1M3BwaHJ1MU0yWjQ4THloUDl6?=
+ =?utf-8?B?aFBuVXdJVTdqd1ZKSllqOTRCNHdPSjV6SFFvdkpSc3ZTaTZIejkycXo4TEIy?=
+ =?utf-8?B?WkMraTZKR0hBN1YweDllRlE0UWtQb1Q5RlhxZ0YzNG9xelJ5SGJHKzlXckpr?=
+ =?utf-8?Q?4WTlrxII+r4mxurvK3YZb7dbTxTetX40fLh2eIGa6jGn2?=
+X-MS-Exchange-AntiSpam-MessageData-1: n3dpnbTGZZj8Ag==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1848459d-57ca-4d87-6199-08df4f87eef1
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:48:55.9208 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Bb6RJ5bYhIPF+3BCI2fg6yhbwfb60040mhrCHWaLSxUfTpqcyohf83Q/7RYLBAXPQHhEFK3HINAzYVrAceVm9A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6594
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -161,150 +139,39 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi
-
-Am 20.11.26 um 14:10 schrieb Maxime Ripard:
-> drm_lease_held() only answers whether a given object is part of a lease,
-> and the answer can change from one call to the next. Code that needs to
-> look at several objects in a row has no way to tell whether the lease it
-> has been checking against is still around by the time it is done.
+On Tue Dec 1, 2026 at 5:15 PM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
 >
-> Add a helper reporting whether a lease has been revoked, so that such
-> code can bail out instead of acting on a lease that went away.
+> GSP-RM runs on LibOS, and each LibOS task logs into a buffer that the
+> driver provides and names in the init argument array. On GA102 and
+> later, the r000 firmware runs LIBOS3, version 3 of LibOS, which has six
+> logging tasks. LIBOS3 also expects one more page, the state monitor
+> buffer, in which GSP-RM reports its own state. On Turing and GA100 the
+> r000 firmware runs LIBOS2, which maps only the init and RM log buffers
+> and skips the names that it does not have.
 >
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
-
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-
-There's a style comment below.
-
+> Nova-core allocates log buffers for three of the six tasks, and no state
+> monitor buffer.
+>
+> Allocate the three missing log buffers and the state monitor buffer, and
+> name every log buffer in the init argument array. Give each new log a
+> debugfs file next to the existing ones, and retain it after unbind under
+> the same module parameter as the existing ones.
+>
+> This is part of the r000 support. As it comes before the switch, the
+> r570 firmware is passed the three new log buffers too, and nothing uses
+> the state monitor buffer until the switch.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 > ---
->   drivers/gpu/drm/drm_lease.c | 30 ++++++++++++++++++++++++++++++
->   include/drm/drm_auth.h      | 11 +++++++++++
->   include/drm/drm_lease.h     |  2 ++
->   3 files changed, 43 insertions(+)
->
-> diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
-> index 5d2cf724cbd7..f2370a9a18fc 100644
-> --- a/drivers/gpu/drm/drm_lease.c
-> +++ b/drivers/gpu/drm/drm_lease.c
-> @@ -145,10 +145,38 @@ bool drm_lease_held(struct drm_file *file_priv, int id)
->   out:
->   	drm_master_put(&master);
->   	return ret;
->   }
->   
-> +/*
-> + * Checks whether the file is a lessee whose lease has been revoked. A
-> + * lease is always revoked as a whole, but empty leases can also be
-> + * created on purpose, so the revocation is tracked explicitly in
-> + * drm_master rather than inferred from an empty lease.
-> + */
-> +bool drm_lease_revoked(struct drm_file *file_priv)
-> +{
-> +	struct drm_master *master;
-> +	bool ret = false;
-> +
-> +	if (!file_priv)
-> +		return false;
-> +
-> +	master = drm_file_get_master(file_priv);
-> +	if (!master)
-> +		return false;
-> +
-> +	if (master->lessor) {
-> +		mutex_lock(&master->dev->mode_config.idr_mutex);
-> +		ret = master->lease_revoked;
-> +		mutex_unlock(&master->dev->mode_config.idr_mutex);
 
-Style-wise, I'd use a scoped guard here.
-
-Best regard
-Thomas
-
-> +	}
-> +
-> +	drm_master_put(&master);
-> +	return ret;
-> +}
-> +
->   /*
->    * Given a bitmask of crtcs to check, reconstructs a crtc mask based on the
->    * crtcs which are visible through the specified file.
->    */
->   uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs_in)
-> @@ -315,10 +343,12 @@ static void _drm_lease_revoke(struct drm_master *top)
->   
->   		/* Evacuate the lease */
->   		idr_for_each_entry(&master->leases, entry, object)
->   			idr_remove(&master->leases, object);
->   
-> +		master->lease_revoked = true;
-> +
->   		/* Depth-first list walk */
->   
->   		/* Down */
->   		if (!list_empty(&master->lessees)) {
->   			master = list_first_entry(&master->lessees, struct drm_master, lessee_list);
-> diff --git a/include/drm/drm_auth.h b/include/drm/drm_auth.h
-> index 50131383ed81..b1962f197b05 100644
-> --- a/include/drm/drm_auth.h
-> +++ b/include/drm/drm_auth.h
-> @@ -118,10 +118,21 @@ struct drm_master {
->   	 * Objects are leased all together in drm_lease_create(), and are
->   	 * removed all together when the lease is revoked.
->   	 */
->   	struct idr leases;
->   
-> +	/**
-> +	 * @lease_revoked:
-> +	 *
-> +	 * Whether the lease of this drm_master has been revoked. Since empty
-> +	 * leases can be created on purpose, an empty &leases doesn't imply a
-> +	 * revocation, so it has to be tracked explicitly. Never cleared once
-> +	 * set: a revoked master cannot be leased anything again. Protected by
-> +	 * &drm_device.mode_config's &drm_mode_config.idr_mutex.
-> +	 */
-> +	bool lease_revoked;
-> +
->   	/**
->   	 * @lessee_idr:
->   	 *
->   	 * All lessees under this owner (only used where @lessor is NULL).
->   	 * Protected by &drm_device.mode_config's &drm_mode_config.idr_mutex.
-> diff --git a/include/drm/drm_lease.h b/include/drm/drm_lease.h
-> index 53545b4ca9ef..03f7ea36c37c 100644
-> --- a/include/drm/drm_lease.h
-> +++ b/include/drm/drm_lease.h
-> @@ -18,10 +18,12 @@ void drm_lease_destroy(struct drm_master *lessee);
->   
->   bool drm_lease_held(struct drm_file *file_priv, int id);
->   
->   bool _drm_lease_held(struct drm_file *file_priv, int id);
->   
-> +bool drm_lease_revoked(struct drm_file *file_priv);
-> +
->   void drm_lease_revoke(struct drm_master *master);
->   
->   uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs);
->   
->   int drm_mode_create_lease_ioctl(struct drm_device *dev,
->
-
--- 
---
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
-
-
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
