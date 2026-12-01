@@ -2,85 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAFA606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2182E606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9wM3LRM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0392A10E9D7;
-	Tue,  1 Dec 2026 16:38:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A42610FAC8;
+	Tue,  1 Dec 2026 16:42:08 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44D6710E9D7
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:38:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4AF2010E3CA
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:42:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id ACEBD621E4;
- Tue,  1 Dec 2026 16:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C6F1F00893;
- Tue,  1 Dec 2026 16:37:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9244D605D7;
+ Tue,  1 Dec 2026 16:42:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259CA1F000C1;
+ Tue,  1 Dec 2026 16:42:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796143080;
- bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
- h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=XgjI8Dj2xKAKOzeeJynacq1xSC+S8/ntb/h7SdJsk5NHAZ3ynMMbS2wzvc24VZ5o1
- +Zil1PNmOZB9c3VkLOMQVgBCJfC0iqHN2PNCmhsjqeiJhbdaTy68ytUy8p7SrNaoam
- vZRsgR54ZBxcR4KKXpsEC09dwpsLtE8nDoJmakYJzuKqXbzGKbKODS6qPPkegisg4W
- 9dOsdB0sHjPuWiqngsc19l98KWN+bJgIduGjBIR1V+TZ7RkVndAEB3paaHh75DKYll
- YuUjZnAnYuU69+eDl9GFhn0bie8qKe6xVW+DAsz+vSIF1Q+drB7FcetUD6duPgbZiO
- bhqPb+fBJaoow==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
- Russell King <linux@armlinux.org.uk>,
- Benjamin Gaignard <benjamin.gaignard@collabora.com>,
- Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>,
- Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- Christophe Leroy <chleroy@kernel.org>,
- Ritesh Harjani <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- "K . Y . Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Vitaly Kuznetsov <vkuznets@redhat.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org,
- kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory transitions
-In-Reply-To: <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-3-aneesh.kumar@kernel.org>
- <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
-Date: Tue, 01 Dec 2026 22:07:38 +0530
-Message-ID: <yq5apkvl3qjx.fsf@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+ s=k20260515; t=1796143321;
+ bh=+QYhsVeWWkNKmey0GLeyySJrhSLdf22ltdgxMfPI1/s=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=I9wM3LRM+q/m5ZxqIWSxLY+fAw/jgm+vL6D019rzLt4YPxKHFYboAlRwbOb6v3Mvy
+ AEnRSaywU7yzW1TLjip3hlNbvJtP3XVFTp4hDOC8vHeQUkMRjQByugY38AFzU974fs
+ SS+ehcELwO+jBYsnSSASsWTssKcfj0SxUPR1MCx5CMyql77NUge4Czj7SPNn++fzeY
+ Z8vsut1yG8R0jaE/N0k0fZQSBcEqrFA9vgugCxdD3p9/juUpIPx06ISnWBH/ejpzbH
+ 49jbh5C1bBeSobsKR1eDlRqlqc+zXxRlikSpx/ux/NmR2LmR9DoX7vamyQWeeDzZyg
+ IC7V3KyUa8f/Q==
+Message-ID: <sashiko-outbox-243728@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/panthor: Explode container fences to optimize
+ pipelining
+To: "Boris Brezillon" <boris.brezillon@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
+In-Reply-To: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+References: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 16:42:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,6 +48,7 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -98,50 +56,68 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Dave Hansen <dave.hansen@intel.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] drm/panthor: UAF and fence leak in
+  panthor_submit_ctx_add_sync_deps_to_job()
+--
 
-> On 11/16/26 01:11, Aneesh Kumar K.V (Arm) wrote:
->>  	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
->> -		r = set_memory_decrypted((unsigned long) hvclock_mem,
->> +		r = set_memory_decrypted((unsigned long)hvclock_mem,
->>  					 1UL << order);
->
-> NAK on this specific patch.
->
-> Good idea, but this needs to be broken out to do fewer things at once.
->
+commit 3773f564b72f530f132073bcf4cc78bc75601759
+Author: Boris Brezillon <boris.brezillon@collabora.com>
 
-Are you suggesting that this be split into per-architecture patches?
+drm/panthor: Explode container fences to optimize pipelining
 
-> The vga changes, for instance, are not explained anywhere.
+This commit unwraps fence containers with dma_fence_unwrap_for_each()
+when adding sync dependencies to a job so that same-queue dependencies can
+be eliminated by the DRM scheduler.
 
-modified    arch/x86/include/asm/vga.h
-@@ -14,7 +14,7 @@
-  *	On the PC, we can just recalculate addresses and then
-  *	access the videoram directly without any black magic.
-  *	To support memory encryption however, we need to access
-- *	the videoram as decrypted memory.
-+ *	the videoram as decrypted memory without clearing its contents.
-  */
- 
- #define VGA_MAP_MEM(x, s)					\
-@@ -22,7 +22,7 @@
- 	unsigned long start = (unsigned long)phys_to_virt(x);	\
- 								\
- 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
--		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
-+		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
- 								\
- 	start;							\
- })
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/pant=
+hor/panthor_drv.c
+> index dc8d0191aef42..a527ce86a113b 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+[ ... ]
+> @@ -637,9 +639,16 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panth=
+or_submit_ctx *ctx,
+>  				return ret;
+>  		}
+> =20
+> -		ret =3D drm_sched_job_add_dependency(job, fence);
+> -		if (ret)
+> -			return ret;
+> +		/* Explode containers so that drm_sched_entity_add_dependency_cb() can
+> +		 * eliminate fences that are coming from the same queue.
+> +		 */
+> +		dma_fence_unwrap_for_each(inner_fence, &iter, fence) {
+> +			ret =3D drm_sched_job_add_dependency(job, inner_fence);
+> +			if (ret) {
+> +				dma_fence_put(iter.chain);
+> +				return ret;
+> +			}
+> +		}
+>  	}
+> =20
+>  	return 0;
 
+[Severity: Critical]
+Does passing inner_fence directly to drm_sched_job_add_dependency()
+underflow inner_fence's refcount while leaking fence?
 
-The VGA change is an API substitution intended to preserve the existing
-behavior: set_memory_decrypted_nozero() avoids the newly added memset().
-I have not audited the VGA-specific memory encryption handling in detail.
+dma_fence_unwrap_for_each() takes its own iterator reference on fence in
+iter.chain and yields each inner_fence without taking a new reference on
+it, whereas drm_sched_job_add_dependency() always consumes one reference
+on the fence passed to it.  When fence is a container such as a
+dma_fence_chain from a timeline syncobj, drm_sched_job_add_dependency()
+drops the container's reference on inner_fence, causing a use-after-free,
+while the caller's reference on fence acquired before the loop is never
+released.
 
-I had intended the updated comment to explain this, but I can also split
-the patch and add that explanation.
+Passing dma_fence_get(inner_fence) to drm_sched_job_add_dependency() and
+calling dma_fence_put(fence) after the loop (and on the error path) would
+fix both issues.
 
--aneesh
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-panhtor-de=
+p-skip-v2-1-1b38efda8a0d@collabora.com?part=3D1
