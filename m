@@ -2,55 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCAC606A327
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E4D606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OCprPKZN
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpH9KQ6M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 93C6B10E05F;
-	Tue,  1 Dec 2026 07:48:27 +0000 (UTC)
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com
- [111.22.67.137])
- by gabe.freedesktop.org (Postfix) with ESMTP id 472AA10E05F
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:48:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cmss.chinamobile.com; s=default; l=0;
- h=from:subject:message-id:to:cc:mime-version;
- bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
- b=OCprPKZNnJ+h2uZiHAW1LU58+oWfzkDRnh40OqbQ8KKe6efESEc8LyQ19G0eyXal7mFf0jIpw3UfV
- YppPjNqj3A6AJKoMKO+mMd0Szl/2hxkMt8vN790kRe5DMp7Gb4ofIymqGNIkYdSwmf80JNd7efhD87
- 9HhCptTNtSBPOEKE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
- by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0e7bc06c2-24257;
- Tue, 01 Dec 2026 15:48:17 +0800 (CST)
-X-RM-TRANSID: 2ee46b0e7bc06c2-24257
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
- by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b0e7bbf405-15c83;
- Tue, 01 Dec 2026 15:48:17 +0800 (CST)
-X-RM-TRANSID: 2ee66b0e7bbf405-15c83
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-To: andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch
-Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
- Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
- jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] drm/bridge: analogix_dp: Drop dead error check for
- analogix_dp_init_analog_func()
-Date: Tue,  1 Dec 2026 15:48:15 +0800
-Message-ID: <20261201075000.1673-1-laixiangwu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261111094845.1673-1-laixiangwu@cmss.chinamobile.com>
-References: <20261111094845.1673-1-laixiangwu@cmss.chinamobile.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2418F10F540;
+	Tue,  1 Dec 2026 07:56:49 +0000 (UTC)
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2AC7D10E147
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:56:42 +0000 (UTC)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdtWV47nhzMll8;
+ Tue, 01 Dec 2026 08:56:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1796111798; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=i02u8zGss2RMjnLcfSQ9YPfgzgiU5uoosearv6/+LHo=;
+ b=LpH9KQ6M/VIbF4MEDjHfvbjzv7ctnFPbJs72lkU/2B0i3Oldg0Uhj/bcepHlkglNZ9mcMz
+ rmMpXEqiZIj/HVAEJsuts9WhHhg49j+47eBJNO+sgmSdlJ0HnuVtLn7INTqUYeez4wuqBA
+ mWYZYqSEctgzAzYYrrKyrgTotVRejDHVaLl60gC2826MSa2hG/YtpJ0bWzmZQXxnmhJ55/
+ eOeMt3hn81giVVQ6T89qxp+nBOAfmmq/FqLwY/l2f7uJB2FoAGQQO3x7UUjHOkMv+Y4nrT
+ nnndx+HBOkaLfO6/+17vBYacDWVljE69qwoTOqWMIWlGsKlXcbqiihiiXVCjkQ==
+Message-ID: <132b66f04e0ed601e45f721f777834b15bf05ed3.camel@mailbox.org>
+Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
+ interleavings
+From: Philipp Stanner <phasta@mailbox.org>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Boris Brezillon	
+ <boris.brezillon@collabora.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich	 <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
+ Christian =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Luben Tuikov	
+ <luben.tuikov@amd.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, stable@vger.kernel.org
+Date: Tue, 01 Dec 2026 08:56:35 +0100
+In-Reply-To: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
+References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 2dbf9e6f2a76512b4b7
+X-MBO-RS-META: 44eytk98q386un18d91m57ug8fuxsenx
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,30 +66,48 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
-
-A gentle ping on this patch, sent three weeks ago on Nov 11:
-
-  drm/bridge: analogix_dp: Drop dead error check for analogix_dp_init_analog_func()
-  https://lore.kernel.org/all/20261111094845.1673-1-laixiangwu@cmss.chinamobile.com/
-
-Since commit 917c8d192ba6ad ("drm/bridge: analogix_dp: don't wait for
-PLL lock too early") removed the PLL lock polling loop,
-analogix_dp_init_analog_func() only performs register writes and always
-returns 0, which makes the error check on its return value in
-analogix_dp_set_bridge() dead code.  The patch drops that check.
-
-Is there anything blocking this patch, or does it just need more time?
-
-Thanks,
-Xiangwu Lai
+On Sat, 2026-11-28 at 09:27 +0100, Nicolas Frattaroli wrote:
+> drm_sched_wqueue_stop() will WRITE_ONCE 1 to the sched's pause_submit
+> member. This member is checked (with READ_ONCE) in every
+> drm_sched_run_job_queue() and drm_sched_run_free_queue() invocation,
+> which is how the two work items drm_sched_wqueue_stop() cancels would
+> usually get re-armed.
+>=20
+> However, this is of little consequence on SMP systems, where the effect
+> of WRITE_ONCE is not guaranteed to be ordered with READ_ONCE calls on
+> other CPUs. As a consequence, during drm_sched_fini(), a work item may
+> become re-armed after its call to drm_sched_wqueue_stop(), and run into
+> a sched->sched_rq that is now NULL, dereferencing a NULL pointer.
 
 
+I just realize that we have recently solved basically the same issue
+for drm::JobQueue.
+
+https://lore.kernel.org/rust-for-linux/20261124122951.878199-11-phasta@kern=
+el.org/
+
+
+We need to park and unpark the queue. We do that for scheduling-
+reasons, but the addressed issue is basically the same since we also
+use it to halt the run_worker in our JobQueue deconstructor.
+
+The mechanism is based on an atomic bool + srcu to wait for everyone to
+have seen the flag. Only then do we tear down. The flag is checked in
+the worker, so no matter who might kick the worker when for what
+reason, it will never access freed resources.
+
+Maybe you can draw inspiration from that and see whether a mechanism
+like that could address the observed problem in drm_sched?
+
+
+Thx
+P.
