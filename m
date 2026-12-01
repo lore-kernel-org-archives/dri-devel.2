@@ -2,50 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D698C606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4CC606A335
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ5+oNvu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4739510EA45;
-	Tue,  1 Dec 2026 19:23:08 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 249E110EA45
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 19:23:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C4F9610EA9D;
+	Tue,  1 Dec 2026 19:24:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E160E10EA68;
+ Tue,  1 Dec 2026 19:24:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E3281444C3;
- Tue,  1 Dec 2026 19:23:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69BE1F0089A;
- Tue,  1 Dec 2026 19:23:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ECB78600E2;
+ Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303281F008A0;
+ Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796152981;
- bh=Y9NE/9yfuKWdlalo+FBcBawk2j4lZFn6lYs1LpY7QtU=;
- h=From:To:Cc:In-Reply-To:References:Subject:Date;
- b=OQ5+oNvuAGab1sOUFe9EcWgt5IrBJaouOIg+Ie2FuQ20TuZ1BPvlNfJV7lZ/hqc1X
- n5BDn5blaaHnJbKHrdj9QxFhKFXiyRHIIqGeIltIGmSQ3jSF10EM7uhfbh5jGi6DOL
- Pz2ZCg+X8A+mk1bGaGN3+yOB+0zxvkQkaZzQ2aV84GhP5Z3cv24nNp/DkrFvhnkuWO
- 4tjpv249cQKzT3WjO3ONiuYuEYGsz+R0UTzijdoacT71kaTGhc338tueqJ1DnmgCvH
- PmLRiSPBuC7sI+8eaps85Ib52peU8OPXI6Eib0nJm2/W3qeoyFRyz//V7dfnGm1E68
- HV+BO1uVrqE+g==
-From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Edward Srouji <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, Chiara Meiohas <cmeiohas@nvidia.com>, 
- Yishai Hadas <yishaih@nvidia.com>
-In-Reply-To: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
-References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
-Subject: Re: [PATCH rdma-next v2 0/3] RDMA/mlx5: Support pinned revocable
- dma-buf import
-Message-Id: <179615297780.446826.7403965973568984703.b4-ty@b4>
-Date: Tue, 01 Dec 2026 21:22:57 +0200
+ s=k20260515; t=1796153073;
+ bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=SXwjhVWLd+qaPe2XDYoRT9/tPN2lo055JL2GjoDmGhhbXOuCxKQFzoI9a7w4/o/S3
+ 28SZa8hIXpllZ8a/C3etIfK6qPsKNJNU7O3y+Qa3r7D8Jw5xtu6NqSdj38iP//XS7Q
+ zBACZ8OWMmUs5IATOzQM5BKHWyS6FszuteuOn1VxxVzAboOKMo1AOt7V2A82E6+aOv
+ 7CzAmqc4e2drKsR1lbXKdyS7ap49ImwF5hTXWPtupxFneX02H+F0NBa66Za7a9qlI5
+ XJO93U2C2LZ0dRksgEywZMGYJBtR252qD1URO5jHsOgnB+vrt0y6eiZMaVmPYFPgtF
+ 92rvndn+FoMJA==
+Date: Tue, 1 Dec 2026 13:24:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+Cc: David Airlie <airlied@gmail.com>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ linux-arm-msm@vger.kernel.org, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
+ Simona Vetter <simona@ffwll.ch>, freedreno@lists.freedesktop.org,
+ Sean Paul <sean@poorly.run>, Bjorn Andersson <andersson@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] dt-bindings: display/msm: gpu: Document the CX SMMU
+ aperture region
+Message-ID: <179615306949.2983111.9123834762934555522.robh@kernel.org>
+References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
+ <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,34 +66,28 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 29 Nov 2026 17:25:07 +0200, Edward Srouji wrote:
-> Today mlx5 imports every dma-buf as movable. The mkey is sized for the
-> worst case, one entry per PAGE_SIZE of the dma-buf, and an invalidation
-> zaps the mkey and relies on ODP page faults to map it again. This makes
-> dma-buf MRs depend on CONFIG_INFINIBAND_ON_DEMAND_PAGING, and wastes
-> translation entries for exporters that never move their memory, such as
-> when GPU or device memory is registered for peer-to-peer DMA.
+On Wed, 18 Nov 2026 18:38:27 +0530, Puranam V G Tejaswi wrote:
+> The CX SMMU aperture is a register block in the GPU. It holds the
+> location of the GPU SMMU context banks that the CP uses for pagetable
+> switching.
 > 
-> [...]
+> On some GPUs the block lies outside the existing GPU register regions.
+> Add it as an optional aperture region, so the driver can program it on
+> platforms where the secure world does not.
+> 
+> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/display/msm/gpu.yaml | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
 
-Applied, thanks!
-
-[1/3] RDMA/uverbs: Permit dma-buf export to work with pinned importers
-      https://git.kernel.org/rdma/rdma/c/fd94c97b8495c7
-[2/3] RDMA/mlx5: Move dma-buf MR init out of ODP-only compilation
-      https://git.kernel.org/rdma/rdma/c/a460c35a999e00
-[3/3] RDMA/mlx5: Try pinned revocable dmabuf import by default
-      https://git.kernel.org/rdma/rdma/c/bd3cf336bedb1f
-
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
