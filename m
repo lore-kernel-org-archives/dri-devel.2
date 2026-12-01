@@ -2,106 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A013606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C16606A32C
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjxwwBLY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1009310E22D;
-	Tue,  1 Dec 2026 12:36:46 +0000 (UTC)
-Received: from ixit.cz (ixit.cz [84.42.129.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BEB710E22D
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
-Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown
- [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
- Tue, 01 Dec 2026 13:36:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
- t=1796128597;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
- b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
- uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
- wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
-Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
-Date: Tue, 1 Dec 2026 13:36:36 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9922A10E27B;
+	Tue,  1 Dec 2026 12:45:59 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D374910E982
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 12:45:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A4E7B42D87;
+ Tue,  1 Dec 2026 12:45:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C311F00931;
+ Tue,  1 Dec 2026 12:45:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796129152;
+ bh=rkiBvn9ypFuUFKOQgASU9ci+tR4BzyTLSRunUmn9Fwk=;
+ h=From:To:Cc:In-Reply-To:References:Subject:Date;
+ b=OjxwwBLY6ot2oKEOR9VH8DaUN+pCzj/0ykPRQUD5cr7c36m9mLjWLi9pfhdhMbv9S
+ DYGag0Ic8hvQ6LdpHiJdVqnesmJX2bPTXdZHQsz6vrySC48ACumnRE/N2tqa30O9wk
+ u+/w++QIKqdV0dj+KEQd2cCuhFTQiwpl9vhI/PjArcsCNfXn0D2nEkfj4AmBYB6PU0
+ dg5YV0NjJJWRa32H6KT/Kbk5L1jFVuKU8euRRmspH9/ghPqahSA+7kU/RqBherW6cr
+ TW+GeI0Cho+lyKWHOmOKdcaq1i0OipTPtOSEPfjYKSuI6xRRsthwgcFJVJwlX+CyiO
+ uoRCN8NhwJGmA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Daniel Jeong <gshark.jeong@gmail.com>, Daniel Thompson <danielt@kernel.org>, 
+ David Heidelberg <david@ixit.cz>, dri-devel@lists.freedesktop.org, 
+ Helge Deller <deller@gmx.de>, Jingoo Han <jingoohan1@gmail.com>, 
+ Jin Park <jinyoungp@nvidia.com>, Kiran Gunda <quic_kgunda@quicinc.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ LDD MLP <ldd-mlp@list.ti.com>, linux-arm-msm@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, Samuel Ortiz <sameo@linux.intel.com>, 
+ Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>
+In-Reply-To: <20261104183935.1214630-1-lee@kernel.org>
+References: <20261104183935.1214630-1-lee@kernel.org>
+Subject: Re: [PATCH 0/6] backlight: Fix Critical and High issues reported
+ by Sashiko
+Message-Id: <179612914737.39566.10206665198013677362.b4-ty@b4>
+Date: Tue, 01 Dec 2026 12:45:47 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
- reflect the DDIC and panel used
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Marco Mattiolo <marco.mattiolo@hotmail.it>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
- <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
- <20261201-annoying-mega-gorilla-cddeec@quoll>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,32 +61,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
-[...]
->>   properties:
->>     compatible:
->> -    const: samsung,s6e3ha8
->> +    oneOf:
->> +      - const: samsung,s6e3ha8-amb577px01
+On Wed, 04 Nov 2026 18:39:01 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> Just make it an enum already, to avoid changing the same lines twice.
-
-Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
-early :)
-
-David
-
+> This series resolves the open Critical and High severity bug reports
+> identified by the Sashiko AI analysis tool (https://sashiko.dev) across
+> the Backlight subsystem:
 > 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>   1. lm3630a_bl: Prevent a NULL pointer dereference in lm3630a_pwm_ctrl()
+>      when PWM mode is enabled by requesting the PWM device before
+>      registering the backlight device.
+>   2. aat2870_bl: Prevent a NULL pointer dereference on platform_get_drvdata()
+>      during devm_backlight_device_register() by populating driver data and
+>      scaling the initial brightness beforehand.
+>   3. qcom-wled: Cancel wled->ovp_work on probe failure via
+>      devm_delayed_work_autocancel() so a scheduled OVP work item cannot
+>      fire after devm_kzalloc() frees struct wled.
+>   4. qcom-wled: Manage wled->lock via devm_mutex_init() and remove
+>      wled_remove() so devres unwinds the backlight device, threaded IRQs,
+>      delayed work, and mutex in strict reverse registration order without
+>      calling disable_irq() on unconfigured negative or zero IRQ numbers.
+>   5. qcom-wled: Guard against calling a NULL
+>      wled->wled_auto_detection_required() callback on WLED3 hardware when
+>      an OVP fault interrupt fires.
+>   6. qcom-wled: Avoid an AB-BA deadlock between wled->lock and the
+>      threaded OVP IRQ handler by using disable_irq_nosync() in
+>      wled_module_enable() and verifying under wled->lock that the module
+>      remains enabled before running wled_auto_string_detection().
 > 
-> Best regards,
-> Krzysztof
+> [...]
+
+Applied, thanks!
+
+[1/6] backlight: lm3630a: Request PWM device before registering backlight
+      https://git.kernel.org/lee/backlight/c/f31b0837556b
+[2/6] backlight: aat2870: Initialise driver data before registering backlight
+      https://git.kernel.org/lee/backlight/c/92253b8e7ef7
+[3/6] backlight: qcom-wled: Cancel delayed work on probe failure
+      https://git.kernel.org/lee/backlight/c/a8a270c1d0a9
+[4/6] backlight: qcom-wled: Manage teardown via devres and remove wled_remove()
+      https://git.kernel.org/lee/backlight/c/61452c274da0
+[5/6] backlight: qcom-wled: Check for auto-detection callback in wled_ovp_irq_handler()
+      https://git.kernel.org/lee/backlight/c/d59e610662b0
+[6/6] backlight: qcom-wled: Avoid AB-BA deadlock in wled_module_enable()
+      https://git.kernel.org/lee/backlight/c/01d9ef166490
+
+--
+Lee Jones [李琼斯]
 
