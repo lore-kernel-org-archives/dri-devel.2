@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7A2606A331
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958D3606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YZGGsvzR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FfgOOlVi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC44010F995;
-	Tue,  1 Dec 2026 14:43:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 823E610E9C5;
- Tue,  1 Dec 2026 14:42:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 05AA710F9A3;
+	Tue,  1 Dec 2026 14:43:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6715010F992;
+ Tue,  1 Dec 2026 14:42:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796136169; x=1827672169;
+ t=1796136178; x=1827672178;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=M5ScBMaYvebH2ExVss3N0TqbnYw07IBB2OK0HTinv1s=;
- b=YZGGsvzRKvWV4aTgLWd8xuLnOXjqKP3PFzJZUm65pzfeyiqfkRXKJWPg
- 6Osr07xij2eMr1C5ujI0kz9YXQZNfapzJIRx7poG6A5pWIw9oNohCgKK3
- Mw12Zy7mfHW/AN37GFh+23ZGz7BJ2R3q0749w4qBcSAOeYG1bIY0SBE51
- iOJAiLKgqd5VH9pgizajM6XBie5En1XtqZQFILGP0WHaN1MxNovaKMjl/
- e64482tnVMidYv7Q/XJtnxwIDB2REwt6nL1vfGbLovdxmpi60Cxl0twR5
- aJPzWs19mxOWPVy6I8Y2kN6llOCMfwaff1MlXtma1teRDOMupJJwDLY/5 A==;
-X-CSE-ConnectionGUID: Or9TDGSDR5CPosqlKjHKbQ==
-X-CSE-MsgGUID: D8tvRJofS6qqqNwk829RtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5085823"
+ bh=6ogcfUaWB2Ne2S923gF5y/Sywiyg4ZZboFnMg/2eKdw=;
+ b=FfgOOlVi7J10NPoAQcJJOoVcCbBQgpnoSrdqi4yTKHEeM2v9IPqieRu6
+ rxXoSdcIg7dyOREJ2aRp0rh8ozGZ/AbKnjPzds6q+yhgrN5puEKbSqll1
+ qduLwtWe9ohNHS9WwAq1zwxfTNnmvz2v4sIgCIyjaKneE8PmBKIrSwgxa
+ j7SKKunvx/I+2FRUAeH0wsbRUhZRoEQEJo5tSt4uv0WTbk770eWpZi7Jo
+ uJwVbb/tT4yrLbZfNtqYVgFNoqGfmqV8/V1lOlri72iXzKUhjAK0CCMj7
+ 8PwTd+uUka1Clf2m+xVqUzsR/BKgnZ+5TVJp+O0GDpiV7W3ZT41rnHax3 g==;
+X-CSE-ConnectionGUID: RNU4CewVRKanjAj+FpOYGA==
+X-CSE-MsgGUID: RdixnWt5RZy43aXfn6Z7dA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4956318"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5085823"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 06:42:49 -0800
-X-CSE-ConnectionGUID: w3ayDQbtTTWID3AcNoyHUQ==
-X-CSE-MsgGUID: 2/w56ZhIRXGEWRn486fzXg==
+   d="scan'208";a="4956318"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 06:42:57 -0800
+X-CSE-ConnectionGUID: rEN3O1e5Qn6iUM0GCQ+vyQ==
+X-CSE-MsgGUID: adatZI1HS/6PlfXcV1yiDA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13387786"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13583175"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.244.223])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 06:42:47 -0800
+ 01 Dec 2026 06:42:55 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: dri-devel@lists.freedesktop.org
 Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  jani.nikula@intel.com
-Subject: [PATCH 3/6] drm/displayid: add displayid_is_block() for checking data
- block ids
-Date: Tue,  1 Dec 2026 16:42:28 +0200
-Message-ID: <7f0d20ddeccbef16558ee15d7f857f13113eae85.1796136101.git.jani.nikula@intel.com>
+Subject: [PATCH 5/6] drm/edid: use displayid_is_block() and
+ displayid_is_cta_block()
+Date: Tue,  1 Dec 2026 16:42:30 +0200
+Message-ID: <2a6f7a494a37cbdc3f438c71435224ff5e978df8.1796136101.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796136101.git.jani.nikula@intel.com>
 References: <cover.1796136101.git.jani.nikula@intel.com>
@@ -75,82 +75,109 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The data block ids are DisplayID structure version specific. Add a
-structure version aware helper for checking block ids.
+Use the DisplayID structure version aware data block checks. The checks
+becomes stricter by checking the version in a few places.
 
-There's a small catch here as DATA_BLOCK_CTA ==
-DATA_BLOCK_2_CTA_DISPLAY_ID, so it'll match for both structure versions.
+drm_update_mso():
+- DATA_BLOCK_2_VENDOR_SPECIFIC
+
+add_displayid_detailed_modes():
+- DATA_BLOCK_TYPE_1_DETAILED_TIMING
+- DATA_BLOCK_2_TYPE_7_DETAILED_TIMING
+- DATA_BLOCK_2_TYPE_9_FORMULA_TIMING
+- DATA_BLOCK_2_TYPE_10_FORMULA_TIMING
+
+Hopefully, the DisplayID in the wild don't actually have this messed
+up. Fingers crossed.
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/drm_displayid.c          | 43 ++++++++++++++++++++++++
- drivers/gpu/drm/drm_displayid_internal.h |  4 +++
- 2 files changed, 47 insertions(+)
+ drivers/gpu/drm/drm_edid.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_displayid.c b/drivers/gpu/drm/drm_displayid.c
-index 58d0bb6d2676..95ce292d971d 100644
---- a/drivers/gpu/drm/drm_displayid.c
-+++ b/drivers/gpu/drm/drm_displayid.c
-@@ -202,3 +202,46 @@ u8 displayid_primary_use(const struct displayid_iter *iter)
- {
- 	return iter->primary_use;
- }
-+
-+static bool displayid_data_block_id_is_v1(enum displayid_data_block_id data_block_id)
-+{
-+	switch (data_block_id) {
-+	case DATA_BLOCK_PRODUCT_ID ... DATA_BLOCK_TILED_DISPLAY:
-+	case DATA_BLOCK_VENDOR_SPECIFIC:
-+	case DATA_BLOCK_CTA:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool displayid_data_block_id_is_v2(enum displayid_data_block_id data_block_id)
-+{
-+	switch (data_block_id) {
-+	case DATA_BLOCK_2_PRODUCT_ID ... DATA_BLOCK_2_TYPE_10_FORMULA_TIMING:
-+	case DATA_BLOCK_2_VENDOR_SPECIFIC:
-+	case DATA_BLOCK_2_CTA_DISPLAY_ID:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+/*
-+ * Return true if the block is data_block_id, taking DisplayID structure version
-+ * from iter into account.
-+ *
-+ * This needs to be aware that DATA_BLOCK_CTA == DATA_BLOCK_2_CTA_DISPLAY_ID.
-+ */
-+bool displayid_is_block(const struct displayid_block *block,
-+			const struct displayid_iter *iter,
-+			enum displayid_data_block_id data_block_id)
-+{
-+	if (block->tag != data_block_id)
-+		return false;
-+
-+	if (displayid_version(iter) < DISPLAY_ID_STRUCTURE_VER_20)
-+		return displayid_data_block_id_is_v1(data_block_id);
-+	else
-+		return displayid_data_block_id_is_v2(data_block_id);
-+}
-diff --git a/drivers/gpu/drm/drm_displayid_internal.h b/drivers/gpu/drm/drm_displayid_internal.h
-index 94e2a8a4cfe5..b73eb6641fa8 100644
---- a/drivers/gpu/drm/drm_displayid_internal.h
-+++ b/drivers/gpu/drm/drm_displayid_internal.h
-@@ -215,4 +215,8 @@ void displayid_iter_end(struct displayid_iter *iter);
- u8 displayid_version(const struct displayid_iter *iter);
- u8 displayid_primary_use(const struct displayid_iter *iter);
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..f366997ee914 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -4278,7 +4278,7 @@ static bool drm_edid_has_cta_extension(const struct drm_edid *drm_edid)
+ 	/* CEA blocks can also be found embedded in a DisplayID block */
+ 	displayid_iter_edid_begin(drm_edid, &iter);
+ 	displayid_iter_for_each(block, &iter) {
+-		if (block->tag == DATA_BLOCK_CTA) {
++		if (displayid_is_cta_block(block, &iter)) {
+ 			found = true;
+ 			break;
+ 		}
+@@ -5164,7 +5164,7 @@ static const void *__cea_db_iter_displayid_next(struct cea_db_iter *iter)
+ 	const struct displayid_block *block;
  
-+bool displayid_is_block(const struct displayid_block *block,
-+			const struct displayid_iter *iter,
-+			enum displayid_data_block_id data_block_id);
-+
- #endif
+ 	displayid_iter_for_each(block, &iter->displayid_iter) {
+-		if (block->tag != DATA_BLOCK_CTA)
++		if (!displayid_is_cta_block(block, &iter->displayid_iter))
+ 			continue;
+ 
+ 		/*
+@@ -6810,7 +6810,7 @@ static void drm_update_mso(struct drm_connector *connector,
+ 
+ 	displayid_iter_edid_begin(drm_edid, &iter);
+ 	displayid_iter_for_each(block, &iter) {
+-		if (block->tag == DATA_BLOCK_2_VENDOR_SPECIFIC)
++		if (displayid_is_block(block, &iter, DATA_BLOCK_2_VENDOR_SPECIFIC))
+ 			drm_parse_vesa_mso_data(connector, block);
+ 	}
+ 	displayid_iter_end(&iter);
+@@ -6930,8 +6930,7 @@ static void update_displayid_info(struct drm_connector *connector,
+ 			base_section_header_processed = true;
+ 		}
+ 
+-		if (displayid_version(&iter) == DISPLAY_ID_STRUCTURE_VER_20 &&
+-		    block->tag == DATA_BLOCK_2_DISPLAY_PARAMETERS)
++		if (displayid_is_block(block, &iter, DATA_BLOCK_2_DISPLAY_PARAMETERS))
+ 			drm_displayid_parse_display_params(connector, block);
+ 	}
+ 	displayid_iter_end(&iter);
+@@ -7194,11 +7193,11 @@ static int add_displayid_detailed_modes(struct drm_connector *connector,
+ 
+ 	displayid_iter_edid_begin(drm_edid, &iter);
+ 	displayid_iter_for_each(block, &iter) {
+-		if (block->tag == DATA_BLOCK_TYPE_1_DETAILED_TIMING ||
+-		    block->tag == DATA_BLOCK_2_TYPE_7_DETAILED_TIMING)
++		if (displayid_is_block(block, &iter, DATA_BLOCK_TYPE_1_DETAILED_TIMING) ||
++		    displayid_is_block(block, &iter, DATA_BLOCK_2_TYPE_7_DETAILED_TIMING))
+ 			num_modes += add_displayid_detailed_1_modes(connector, block);
+-		else if (block->tag == DATA_BLOCK_2_TYPE_9_FORMULA_TIMING ||
+-			 block->tag == DATA_BLOCK_2_TYPE_10_FORMULA_TIMING)
++		else if (displayid_is_block(block, &iter, DATA_BLOCK_2_TYPE_9_FORMULA_TIMING) ||
++			 displayid_is_block(block, &iter, DATA_BLOCK_2_TYPE_10_FORMULA_TIMING))
+ 			num_modes += add_displayid_formula_modes(connector, block);
+ 	}
+ 	displayid_iter_end(&iter);
+@@ -7823,15 +7822,6 @@ static void drm_parse_tiled_block(struct drm_connector *connector,
+ 	}
+ }
+ 
+-static bool displayid_is_tiled_block(const struct displayid_iter *iter,
+-				     const struct displayid_block *block)
+-{
+-	return (displayid_version(iter) < DISPLAY_ID_STRUCTURE_VER_20 &&
+-		block->tag == DATA_BLOCK_TILED_DISPLAY) ||
+-		(displayid_version(iter) == DISPLAY_ID_STRUCTURE_VER_20 &&
+-		 block->tag == DATA_BLOCK_2_TILED_DISPLAY_TOPOLOGY);
+-}
+-
+ static void _drm_update_tile_info(struct drm_connector *connector,
+ 				  const struct drm_edid *drm_edid)
+ {
+@@ -7842,7 +7832,8 @@ static void _drm_update_tile_info(struct drm_connector *connector,
+ 
+ 	displayid_iter_edid_begin(drm_edid, &iter);
+ 	displayid_iter_for_each(block, &iter) {
+-		if (displayid_is_tiled_block(&iter, block))
++		if (displayid_is_block(block, &iter, DATA_BLOCK_TILED_DISPLAY) ||
++		    displayid_is_block(block, &iter, DATA_BLOCK_2_TILED_DISPLAY_TOPOLOGY))
+ 			drm_parse_tiled_block(connector, block);
+ 	}
+ 	displayid_iter_end(&iter);
 -- 
 2.47.3
 
