@@ -2,61 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248C5606A330
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4543606A32D
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzmxtJNz
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jlH5uhcS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7631210EC81;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2BB6810EB96;
 	Tue,  1 Dec 2026 05:48:19 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE97110ECF7
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E32E510ED56
  for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 05:48:12 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B12LBGS2784849; Tue, 1 Dec 2026 05:47:52 GMT
+ 6B12Ko4M305518; Tue, 1 Dec 2026 05:47:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=h/ff0EqLOshS3wW9uIig4q
- MoB/eWa9kWyk71GZndwdI=; b=EzmxtJNzkb/gaKyEBIddiAGzyWWpy6NCyobz2R
- s7c4dUtjo7MOayrnycOM2CLhts3QbXPAr9+8UxDT4sBU0dKaj3vrW2CbDbmg+psN
- jktK5wgcf2Cjg8eV4yG3k0fHVxY0M+SfcYBqBy6vzmDKoLGu6hwiDMo/ixaKEYss
- WZIyDmdB5/311d1sZ7+L5Yn6y1SE7UsnEL7W2+OwVsmXMcJyZdO17iRQkPn2zLhT
- hpTN0LNVD/gySvaWtdKDrkZNXEcBhYIdCU0TRzs76QLX6X6PGqiRH7k3klNkbFQD
- I1pmNvXZjSbs14aw2M1sMyHhavzq1Q+/isyv0ULI0KUKDdpA==
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ ghAf7Zc4poF5RyOPk57sXKjqqJu2xmV2uXhGNVRXzmE=; b=jlH5uhcSyb6dH8ei
+ ze7aicGn/GveWIs/yWJrAv1pD65JNu15ZpBiYLOyMlCQ2Om0dJM7vknlPRc8UBVr
+ aaxUEN7o5NvyL/oygxFTUNBqyO8FpX2C9vqifc8z69gFIYC4ufF1+qeXnMe4Pdia
+ GznD+Rt+M4KLjkkjVyFfinnRAZkLXBwKGxrIu4E4VOMvv8NDaFtlTPfnOMlPQQhg
+ WyIJoqz9Yj/VAY8/juMQa4RPyD1KYVpZ/xjRjHgIfAf8SkuBH7MlfIp0jbDhjZD5
+ tmHWMRr8nQZcb8DxyaTexcOYLIUWRH/2naHnyZTPg4x2qHVou1oDjwgCemvmxGg3
+ sDzOug==
 Received: from apblrppmta01.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx22sd-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbhm5s-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 01 Dec 2026 05:47:51 +0000 (GMT)
+ Tue, 01 Dec 2026 05:47:50 +0000 (GMT)
 Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
  by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B15lmuG3763687; Tue, 1 Dec 2026 05:47:48 GMT
+ 6B15lmgU3763685; Tue, 1 Dec 2026 05:47:48 GMT
 Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mdsor-hyd.qualcomm.com
  [10.147.243.209])
- by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B15ll0d3763665
+ by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B15llTa3763663
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
  Tue, 01 Dec 2026 05:47:48 +0000 (GMT)
 Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4770534)
- id ECF27A74; Tue,  1 Dec 2026 11:17:46 +0530 (+0530)
+ id F06B46AF; Tue,  1 Dec 2026 11:17:46 +0530 (+0530)
 From: mohit.dsor@oss.qualcomm.com
-Subject: [PATCH v20 0/2] Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI
- driver
-Date: Tue, 01 Dec 2026 11:17:43 +0530
-Message-Id: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 11:17:45 +0530
+Subject: [PATCH v20 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
+ to HDMI driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAH9fDmsC/3XS22oDIRAG4Fcpe90NzozHXvU9Si901WZLkm13k
- 6Ul5N2raSEaKoigjJ+D/uduCfMYlu7p4dzNYR2XcTqkBbLHh27Y2sNb6EefNjpkKJliut8djQQ
- Y+lX1MSrp0IOLInbpwMcc4vh11V5ef9fLyb2H4ZiFXLEdl+M0f1+vW1Wu+4NBlnAarFdCkAWuS
- MTheVqWzefJ7oZpv9+kqcv+qgsBq9ZWnQTnLYJ00UZSDcHcBM14JZgkEEeySmohPTUEYCVRNwE
- sGSEYZoGk12hbBhQG1m0AZMNxq8zghFGttwC8GYZRbWAyDAfu0ZHz0rcMKg1TG5QMGwYkzjUpF
- C2DFwbc9cGTIYg7TpYpKbFliNIQtSGSoXU0wZBWwbqWcYsXsPt/yfmCoFNu0WEE0zJ0YSDURk4
- YN0o7w7WREVrGLWIAePceOWMQXUCnnED4z7hcLj/tP7tYpgMAAA==
-X-Change-ID: 20260708-lt9611c-v7-ff76b2d1bf5f
+Message-Id: <20261201-lt9611c-v7-v20-2-fbe0e5581b4f@oss.qualcomm.com>
+References: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
+In-Reply-To: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
@@ -71,49 +66,45 @@ To: Andrzej Hajda <andrzej.hajda@intel.com>,
 Cc: Mohit Dsor <mohit.dsor@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>,
- Sunyun Yang <syyang@lontium.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Sunyun Yang <syyang@lontium.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104066; l=15883;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104066; l=47554;
  i=mohit.dsor@oss.qualcomm.com; s=20260808; h=from:subject:message-id;
- bh=1cNi4qrylL9U4BTPgcM/Q5N5EKIohsdeZ8f05ZkKOm0=;
- b=2it9OSMkhGub1hYo9TArWaefNT0zdKktff5h2GF+6kxgm7yYETsM3DRYrcqTzKDYcBU7rWRl3
- eTiVE6bmgsqA1K508s46Cvb5P/za/YUZ8NjK10xwB2xqzG1KjOnXgms
+ bh=B0Eu2cOGgyluHbfPOaOWAKu9nYRtDWtQRE4V0EfRjfw=;
+ b=7AHBWGG107gnPy87Xd9WyeEt5j6wEwKq+tuNRO8Z4kZ6OOaylwkPtsn/OvYVtq04+jYTW6TJp
+ v4OmNNaK098BYQLuCIftmfEhYB8rWYOT1Aiq1JSCbYEY6RwDi12YluJ
 X-Developer-Key: i=mohit.dsor@oss.qualcomm.com; a=ed25519;
  pk=outHVBN53JhozDw1xkj3G1qrqqE5scMBP7M4WL3aHQQ=
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e5f87 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0e5f87 cx=c_pps
  a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Kz8-B0t5AAAA:8 a=QyXUC8HyAAAA:8 a=KKAkSRfTAAAA:8
- a=P1BnusSwAAAA:8 a=pGLkceISAAAA:8 a=P-IC7800AAAA:8 a=e5mUnYsNAAAA:8
- a=fuWjs5wF9pu3p7oxe7YA:9 a=vlkc7KdstYDA2SMw:21 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=RuZk68QooNbwfxovefhk:22 a=cvBusfyB2V15izCimMoJ:22
- a=D0XLA9XvdZm18NrgonBM:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
-X-Proofpoint-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfXx9uOqBG6WKBa
- Xx/8AHsbU6NCIOqTxy6AoKwrWwnyOHRTxbyaKrznIez7L86FIFt6A4qEJ+iZtEtYuN2Ms/FK+wF
- 5vmMQvlrIMC6Jf3x9QPdERq2MTJ6Wl4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX+WPFGAviNMsp
- qslZXwOtuolyMdLnGKU9qbxpmreSThrmQc07toFMYGKf0BmY4B70OJKjTR57s+lNWYiYsusjTPL
- Nz54sRvogYrvT1pf4QfgRDCuu7nc0qgUkvVjy3LRDtajII/E/81zZ5zCKvt9s+X3Vu/eZbw6buR
- knYzoE6YnPFujZET5DEziPv6Kl0D6ksxKPbdeEAv1o99FmnajMhsB3yn73bsla8ztwqkJDnag44
- IMUMukn/Im601ENWjDjQEfp+caTq+ju7CsgO66k6RgFB0jSIVpgtv9PWCH7IqLxycjWIVUOEO7q
- JrYdNaEeXFg6SkVD3chwnfBDZ2EarreQH1nGp29VtzMJCLYgWxyBw7k/wUlOUbiQgVpsL/69wbF
- tgald3YTy66y0jCPIO3LvBrMUH48/AaujrxuYQWa/jWJZJeugGcZyEUxxf2Pu4ZMap/NnPqy4p7
- YQYvSTqhoGu3qnHr4uw==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=Kz8-B0t5AAAA:8
+ a=EUspDBNiAAAA:8 a=YRJyGdEsSCx6-HMSEYAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=RuZk68QooNbwfxovefhk:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX4rlA9ERfvy5r
+ hZz21S+Y2lzT/bZUM4Lj0WXv7BiyxXcd+OPWJkv/xi4rW6MfE4/Fh3PV2yTtZvM3plIIUxBAix/
+ 8sANYklDTA6jxOKNLthBQEddRFBZi0U=
+X-Proofpoint-GUID: CvB1U59ZEkkkfxjk1s-OXEeeYZeRTuD_
+X-Proofpoint-ORIG-GUID: CvB1U59ZEkkkfxjk1s-OXEeeYZeRTuD_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfXxm3ugFvjK9eG
+ 5LzBGfiN6c9nRAGxzZDnZgEuJF+hfbWd+SihxVoRHiqaM0VQVEFD51aJQQmXHPioBa5IjWL2dO4
+ Agz+MOOz5f6uf1ShXMocQ1kjoukrH43zdUrLTMwqiuvQpJqM79klc2wMsKsiJ67xCojqWBMdlwp
+ Bnhx/4E/rmDczQaCIEOdQXzbqpK3QCE2ajtGrYvmaWsJ54rADPZGiioxUTxJpcPW1WGZCo51AE/
+ rLFHllyrc0lwM2cStlI4RPrdBQ9TvXBujj6shUnDi+VvHvIRJai/TIUtgr2Tp8QZcyMCRKRcATM
+ j73/Z44m3cwiCr4DGFl9A6oaAl+fDxUhsSpO/ndZVxkUVohMpMTr3eFYiNoM5H37dpBvQF2o3UO
+ oEPuRvr89m+pK93EsYjtvX+KehGucCoTPC8yhln5zgyW0PVHdlBAg7/imluSBq2hpRzO/u5HApl
+ zdBlGZyqxOWzhvVoW/Q==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612010022
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -126,303 +117,1531 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series introduces:
-  - A device tree binding YAML file describing the hardware
-  - A new DRM bridge driver implementing the basic functionality
+From: Sunyun Yang <syyang@lontium.com>
 
-  LT9611C(EX/UXD) is an I2C-controlled chip that Receiver signal/dual port
-  mipi dsi and output hdmi, differences in hardware features:
-  - LT9611C: supports 1-port mipi dsi to hdmi 1.4
-  - LT9611EX: supports 2-port mipi dsi to hdmi 1.4
-  - LT9611UXD: supports 2-port mipi dsi to hdmi 1.4/2.0
+LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
+port MIPI DSI and outputs HDMI. Differences in hardware features:
+- LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
+- LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
+- LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
 
-Changes in v20:
-- Add empty firmware file check in lt9611c_firmware_upgrade() (Sashiko)
-- Replace dev_err_probe() with dev_err() in firmware upgrade runtime path
-  (lt9611c_firmware_upgrade, lt9611c_upgrade_result) (Sashiko)
-- Keep mcu_lock held during error recovery in lt9611c_bridge_suspend() (Sashiko)
-- Add block >= 64 check in lt9611c_get_edid_block() to prevent u8 overflow (Sashiko)
-- Add static qualifier to lt9611c_bridge_pm_ops (Sashiko)
-- Call drm_bridge_hpd_notify() after resume to report HPD changes missed
-  during suspend (Sashiko)
-- Remove unused write-only hdmi_connected field from struct lt9611c (Sashiko)
-- Link to v19: https://lore.kernel.org/all/20261123-lt9611c-v7-v19-0-1fbe2b7b5211@oss.qualcomm.com/
+The driver supports:
+- EDID read and mode filtering via custom MCU command protocol
+- HPD detection and interrupt handling
+- HDMI audio output via I2S
+- Firmware upgrade via sysfs
+- Dual DSI bonded mode for LT9611EX and LT9611UXD variants
 
-Changes in v19:
-- Remove unused includes: media-bus-format.h, drm_probe_helper.h,
-  drm_hdmi_audio_helper.h
-- Add LT9611C_MIN_TMDS_RATE define to replace 25000000 magic number
-- Move lt9611c_regulator_init() and lt9611c_attach_dsi() to just before
-  probe to make clear they are probe-only helpers using devm
-- Fold lt9611c_dual_port_enable() into lt9611c_video_setup(): eliminate
-  the race window between the two separate mutex acquisitions
-- Extract lt9611c_detect_hpd() helper with msleep_ms parameter; simplify
-  lt9611c_hpd_work() and lt9611c_bridge_detect() to call it
-- Rename lt9611c_read_version() to lt9611c_read_fw_version() for clarity
-- Use __free(device_node) in lt9611c_parse_dt() and probe; remove
-  err_put_nodes and err_put_dsi1 goto labels
-- Fix fw_version < 0 error path: propagate actual errno instead of
-  -EOPNOTSUPP; use dev_err_probe()
-- Extract lt9611c_check_firmware(): move fw version read and upgrade retry
-  into its own function, eliminating the goto-based loop in probe
-- Log errno in "failed to read new fw version" warning
-- Link to v18: https://lore.kernel.org/all/20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com/
-
-Changes in v18:
-- Fix commit message: add hardware feature list and driver capabilities
-  description that was missing.
-- Rename lt9611c_wren/lt9611c_wrdi to lt9611c_wr_enable/lt9611c_wr_disable
-  for clarity.
-- Replace heap allocation for CRC with incremental computation over
-  fw->data followed by padding bytes, avoiding a full FW_SIZE buffer.
-- Use total_size instead of FW_SIZE - 1 in lt9611c_write_crc call.
-- Make total_size const.
-- Improve HPD delay comment: explain 200 ms is empirically required for
-  MCU debounce after interrupt.
-- Use ARRAY_SIZE() instead of hardcoded 2 in devm_regulator_bulk_get.
-- Move guard(mutex) in lt9611c_video_setup to just before the MCU command
-  instead of before timing struct setup.
-- Add NULL check in firmware_store and firmware_show to guard against
-  access before i2c_set_clientdata() is called in probe.
-- Add inline comments for MCU register addresses 0xe085.
-- Fix double blank line in lt9611c_read_write_flow.
-- Link to v17: https://lore.kernel.org/lkml/20261008-lt9611c-v7-v17-0-1e8f5f2b2f19@oss.qualcomm.com/
-
-Changes in v17:
-- Add dual DSI port enable: introduce lt9611c_dual_port_enable() which
-  sends the MCU command to enable dual DSI input mode on LT9611UXD/EX
-  chips. Called from lt9611c_bridge_atomic_enable() after video_setup
-  when two DSI hosts are connected. Add bool dual_dsi to struct lt9611c,
-  set at parse_dt when secondary DSI port is found.
-- Link to v16: https://lore.kernel.org/lkml/20260916-lt9611c-v7-v16-0-c65042fcd245@oss.qualcomm.com/
-
-Changes in v16:
-- Fix interrupt clear sequence: write BIT(0) to assert clear then 0x00
-  to deassert, instead of writing irq_status & ~BIT(0) which could
-  inadvertently toggle other pending interrupt bits
-- Fix suspend error recovery path: add msleep(400) before re-enabling
-  IRQ after reset GPIO deassert, matching the delay in lt9611c_reset()
-  to allow MCU to initialize before interrupts are enabled
-- Link to v15: https://lore.kernel.org/all/20260915-lt9611c-v7-v15-0-88f9e9387eab@oss.qualcomm.com/
-
-Changes in v15:
-- Fix firmware flash corruption: poll for flash WIP (write-in-progress)
-  bit to clear after each lt9611c_sram_to_flash() call in both
-  lt9611c_write_data() and lt9611c_write_crc(), preventing SRAM from
-  being overwritten while the SPI flash controller is still programming
-- Fix missing infoframe flush during modeset: call
-  drm_atomic_helper_connector_hdmi_update_infoframes() at the end of
-  lt9611c_bridge_atomic_enable() to ensure AVI and other infoframes are
-  transmitted after video setup
-- Fix data race on fw_version: annotate concurrent read in
-  firmware_show() with READ_ONCE and write in firmware_store() with
-  WRITE_ONCE
-- Link to v14: https://lore.kernel.org/dri-devel/20260913-lt9611c-v7-v14-0-534b43a07662@oss.qualcomm.com/
-
-Changes in v14:
-- Fix device node leak: redirect GPIO and regulator init failure paths
-  to err_put_nodes label instead of returning directly, ensuring
-  dsi0_node and dsi1_node are always released via of_node_put()
-- Link to v13: https://lore.kernel.org/dri-devel/20260909-lt9611c-v7-v13-0-aec234483725@oss.qualcomm.com/
-
-Changes in v13:
-- Fix double-free of dsi0_node/dsi1_node: remove __free(device_node) which
-  is prohibited when mixed with goto; use explicit of_node_put in all exit
-  paths
-- Fix const and named initializers for i2c_device_id table
-- Link to v12: https://lore.kernel.org/lkml/20260903-lt9611c-v7-v12-0-9414d2b3bd6d@oss.qualcomm.com/
-
-Changes in v12:
-- Fix audio deadlock in lt9611c_hdmi_audio_prepare: release mcu_lock before
-  calling drm_atomic_helper_connector_hdmi_update_audio_infoframe which
-  re-enters the driver via lt9611c_hdmi_write_audio_infoframe
-- Move lock acquisition from lt9611c_write_infoframe/lt9611c_clear_infoframe
-  helpers to individual bridge callbacks; add lockdep_assert_held in helpers
-- Remove unused includes: platform_device.h, drm_drv.h, drm_print.h, drm_of.h,
-  unaligned.h
-- Remove DRM_PANEL_BRIDGE from Kconfig (unused)
-- Fix copyright: (c) -> (C) for Qualcomm line
-- Remove dsi0_node, dsi1_node, dsi0, dsi1 from struct lt9611c; make them
-  local to probe using __free(device_node) and local dsi pointer
-- Replace chip_type/max_tmds_rate fields with single cdata pointer in struct
-- Fix sysfs NULL dereference race: move i2c_set_clientdata to top of probe
-- Fix concurrent crc8_populate_msb: move to module_init
-- Fix i2c_device_id: remove vendor prefix (was a workaround for NULL driver_data)
-- Replace timing_data byte array with named struct using __be16 fields
-- Rename page to npages in lt9611c_write_data
-- Move loop-local variables inside loop in lt9611c_write_data
-- Add DRM_BRIDGE_ATTACH_NO_CONNECTOR check in bridge_attach
-- Use sizeof(timing_data) instead of ARRAY_SIZE
-- Move regulator_bulk_enable inside lt9611c_regulator_init
-- Various nits: comment spacing, blank lines, variable initialization
-- Link to v11: https://lore.kernel.org/dri-devel/20260824-lt9611c-v7-v11-0-eb4a79cb597c@oss.qualcomm.com/
-
-Changes in v11:
-- Fix firmware path: use "Lontium/lt9611c_fw.bin" to match linux-firmware layout
-- Link to v10: https://lore.kernel.org/dri-devel/20260808-lt9611c-v7-v10-0-ee90a136d82a@oss.qualcomm.com/
-
-Changes in v10:
-- Fix lt9611c_block_erase: check return value of read_poll_timeout to avoid writing to un-erased flash
-- Fix NULL dereference: check i2c_get_match_data() return value before dereferencing
-- Fix irq handler: return IRQ_NONE when BIT(0) is not set
-- Fix devm_drm_bridge_add: check and propagate error return
-- Fix use-after-free in remove: call disable_irq() before cancel_work_sync()
-- Fix bridge/regulator ordering in remove: use drm_bridge_add/drm_bridge_remove explicitly so bridge is unregistered before regulators are disabled
-- Promote firmware upgrade success log from dev_dbg to dev_info
-- Link to v9: https://lore.kernel.org/lkml/20260804-lt9611c-v7-v9-0-3423a76856d3@oss.qualcomm.com/
-
-Changes in v9:
-- Use regmap_bulk_write for 4-byte header write in read_write_flow
-- Replace while(1) loop with read_poll_timeout in lt9611c_block_erase; read_flash_reg_status now returns unsigned int
-- Fix unchecked regmap_read in lt9611c_upgrade_result; return -EIO on CRC mismatch
-- Add struct lt9611c_chip_data with chip_type and max_tmds_rate; fix i2c_device_id table driver_data to use chip data pointers
-- Use put_unaligned_be16() to replace manual high/low byte splits in lt9611c_video_setup
-- Extract lt9611c_write_infoframe() and lt9611c_clear_infoframe() helpers; consolidate 6 infoframe functions into 2 helpers
-- Remove lt9611c_hdmi_audio_startup and its bridge_funcs entry
-- Remove hpd_enable callback from bridge_funcs
-- Fix scoped_guard(mutex) deadlock in audio_prepare: release lock before calling drm_atomic_helper_connector_hdmi_update_audio_infoframe()
-- Fix probe order: lt9611c_reset() before enable_irq()
-- Fix remove(): remove disable_irq() (IRQ is devm_request_threaded_irq-managed)
-- Fix bridge_suspend() unwind: on regulator_bulk_disable failure, de-assert reset and re-enable IRQ
-- Move devm_drm_bridge_add to after both DSI attaches; remove cancel_work_sync from err_remove_bridge label
-- Move request_firmware outside mcu_lock in lt9611c_firmware_upgrade; lock only wraps hardware access
-- Re-read lt9611c->fw_version after successful firmware_store upgrade
-- Rename ocm_lock to mcu_lock throughout
-- Use goto err_put_dsi1 to eliminate duplicate DSI cleanup in probe error path
-- Fix mcu_lock comment to correctly describe what it protects
-- dt-binding: add if:then: block to disallow port@1 when compatible is lontium,lt9611c
-- Rename sysfs ABI doc to sysfs-driver-lontium; rename sysfs attribute from lt9611c_firmware to firmware
-- Kconfig: add I2C to depends on to satisfy REGMAP_I2C dependency
-- Link to v8: https://lore.kernel.org/lkml/20260728-lt9611c-v7-v8-0-bda216bfaf37@oss.qualcomm.com/
-
-  Changes in v8:
-  - Refactor lt9611c_read_write_flow() to take a struct lt9611c_cmd parameter with an embedded struct lt9611c_cmd_hdr (func,
-  type, seq, sep) and optional data payload, eliminating raw byte arrays at call sites
-  - Add LT9611C_CMD_HDR_SIZE, LT9611C_EDID_BUF_SIZE constants to replace magic numbers
-  - Use container_of_const() in bridge_to_lt9611c_const()
-  - Remove obvious /*read only*/ comment
-  - Use unsigned long cast instead of uintptr_t for chip type initialization
-  - Replace memset + memcpy with memcpy + memset for CRC buffer preparation
-  - Add ABI documentation for lt9611c_firmware sysfs attribute
-  - Fix Kconfig help text to proper prose within line limits
-  - Add disable_irq() before cancel_work_sync() in lt9611c_remove()
-  - Add cancel_work_sync() in lt9611c_bridge_suspend()
-  - Inline lt9611c_gpio_init() into probe
-  - Use of_drm_get_bridge_by_endpoint() instead of drm_of_find_panel_or_bridge() + drm_bridge_get()
-  - Return error if LT9611C (single DSI only) is configured with dual DSI in device tree
-  - Move HPD status read_write_flow call from IRQ handler to lt9611c_hpd_work workqueue
-  - Removed second lt9611_reset call from probe as not needed
-  - Add struct lt9611c_rsp symmetric to struct lt9611c_cmd — both embed struct lt9611c_cmd_hdr
-  - Link to v7: https://lore.kernel.org/lkml/20260716-lt9611c-v7-v7-0-7553a14735fc@oss.qualcomm.com/
-
-  Changes in v7:
-  - Use i2c_get_match_data() for chip type initialization
-  - Implement hdmi_write_hdmi_infoframe/hdmi_clear_hdmi_infoframe
-  - Use drm_atomic_commit in bridge callbacks
-  - Removing redundant lt9611c_reset() call and cleanup in probe error
-    path
-  - Populate bridge.vendor and bridge.product
-  - implement hpd_enable callback
-  - fix DT parsing and bridge refcount
-  - Removed pre_enable and post_disable callbacks, it was affecting hpd
-    as regulator was disabled
-  - Changed reset gpio enablement and lt9611c_reset api.
-  - Link to v6: https://lore.kernel.org/all/20260508134009.4582-1-syyang@lontium.com/
-
-  Changes in v6:
-  - dt-binding:
-   1. sorted the compatible list alphabetically.                     [Dmitry]
-  - Link to v5: https://lore.kernel.org/lkml/20260507024214.97708-1-syyang@lontium.com/
-
-  Changes in v5:
-  - drm/bridge:
-   1. use #define FW_FILE "Lontium/lt9611c_fw.bin" to match linux-firmware    [Dmitry]
-   2. add atomic state management
-  - Link to v4: https://lore.kernel.org/lkml/20260506095100.78998-1-syyang@lontium.com/
-
-  Changes in v4:
-  - dt-binding:
-   1. fix commit message                                                    [Krzysztof]
-  - drm/bridge:
-   1. use lt9611c_fw.bin                                                     [Dmitry]
-   3. use enum lt9611_chip_type
-   4. remove *fw from the lt9611c struct
-   5. use read_poll_timeout and -ETIMEDOUT
-   6. replace mutex_lock with guard(mutex) in some places
-   7. switch to ARRAY_SIZE instead of specifying lengths directly
-   8. use dev_err_probe
-   9. add clear functions for AVI and audio infoframes
-   10. add DRM_BRIDGE_OP_HDMI and remove .hpd_notify
-   11. replace "GPL v2" with "GPL"
-  - Link to v3: https://lore.kernel.org/lkml/20260420061644.1251070-1-syyang@lontium.com/
-
-  Changes in v3:
-  - dt-binding:
-   1. lt9611c(ex/uxd) content merged into lontium,lt9611.yaml
-  - drm/bridge:
-   1. Drop the licence text, only use SPDX header
-   2. Sort the headers
-   3. Use library functions for crc8
-   4. Use paged writes as implemented for LT9611C(EX/UXD)
-   5. Use HDMI audio helpers
-   6. Replace devm_kzalloc with devm_drm_bridge_alloc
-   7. Remove extra kthread
-  - Link to v1: https://lore.kernel.org/lkml/20250903123825.1721443-1-syyang@lontium.com/
-
-  Changes in v2:
-   1. Forget modify code, operation error, Please disregard this submit.
-
-  Changes in v1:
-  - dt-binding:
-   1. Submit the first version of the code.
-  - drm/bridge:
-   1. Submit the first version of the code.
-
+Signed-off-by: Sunyun Yang <syyang@lontium.com>
+Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
 Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
 ---
-To: Andrzej Hajda <andrzej.hajda@intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Robert Foss <rfoss@kernel.org>
-To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
-To: Jonas Karlman <jonas@kwiboo.se>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
+ Documentation/ABI/testing/sysfs-lontium-firmware |   10 +
+ drivers/gpu/drm/bridge/Kconfig                   |   17 +
+ drivers/gpu/drm/bridge/Makefile                  |    1 +
+ drivers/gpu/drm/bridge/lontium-lt9611c.c         | 1429 ++++++++++++++++++++++
+ 4 files changed, 1457 insertions(+)
 
----
-Sunyun Yang (2):
-      dt-bindings: bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
-      drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
+diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
+new file mode 100644
+index 000000000000..1f8b19232c2f
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-lontium-firmware
+@@ -0,0 +1,10 @@
++What:		/sys/bus/i2c/drivers/<driver>/.../firmware
++Date:		July 2026
++KernelVersion:	7.5
++Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
++Description:
++		Read: Returns the current firmware version loaded on the
++		Lontium bridge chip in hex format (e.g. "0x0105").
++
++		Write: Triggers a firmware upgrade of the chip using the
++		firmware file loaded via the firmware loader.
+diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
+index c7da6b02d7b6..0a66831fb482 100644
+--- a/drivers/gpu/drm/bridge/Kconfig
++++ b/drivers/gpu/drm/bridge/Kconfig
+@@ -177,6 +177,23 @@ config DRM_LONTIUM_LT9611
+ 	  HDMI signals
+ 	  Please say Y if you have such hardware.
+ 
++config DRM_LONTIUM_LT9611C
++	tristate "Lontium LT9611C DSI/HDMI bridge"
++	select SND_SOC_HDMI_CODEC if SND_SOC
++	depends on OF && I2C
++	select CRC8
++	select FW_LOADER
++	select DRM_KMS_HELPER
++	select DRM_MIPI_DSI
++	select DRM_DISPLAY_HELPER
++	select DRM_DISPLAY_HDMI_STATE_HELPER
++	select REGMAP_I2C
++	help
++	  Driver for the Lontium LT9611C(EX/UXD) DSI to HDMI bridge chip.
++	  It converts single or dual MIPI DSI and I2S signals to HDMI
++	  output. Supports HDMI 1.4 (LT9611C/EX) and HDMI 2.0 (LT9611UXD).
++	  Say Y if you have hardware using this chip.
++
+ config DRM_LONTIUM_LT9611UXC
+ 	tristate "Lontium LT9611UXC DSI/HDMI bridge"
+ 	select SND_SOC_HDMI_CODEC if SND_SOC
+diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
+index 15cc821d85b7..f322f3f89f6b 100644
+--- a/drivers/gpu/drm/bridge/Makefile
++++ b/drivers/gpu/drm/bridge/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_DRM_ITE_IT6505) += ite-it6505.o
+ obj-$(CONFIG_DRM_LONTIUM_LT8912B) += lontium-lt8912b.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9211) += lontium-lt9211.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611) += lontium-lt9611.o
++obj-$(CONFIG_DRM_LONTIUM_LT9611C) += lontium-lt9611c.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611UXC) += lontium-lt9611uxc.o
+ obj-$(CONFIG_DRM_LONTIUM_LT8713SX) += lontium-lt8713sx.o
+ obj-$(CONFIG_DRM_LVDS_CODEC) += lvds-codec.o
+diff --git a/drivers/gpu/drm/bridge/lontium-lt9611c.c b/drivers/gpu/drm/bridge/lontium-lt9611c.c
+new file mode 100644
+index 000000000000..443981bec923
+--- /dev/null
++++ b/drivers/gpu/drm/bridge/lontium-lt9611c.c
+@@ -0,0 +1,1429 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2026 Lontium Semiconductor, Inc.
++ * Copyright (C) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/crc8.h>
++#include <linux/firmware.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of_graph.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_bridge.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_edid.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/display/drm_hdmi_state_helper.h>
++#include <sound/hdmi-codec.h>
++
++#define FW_SIZE (64 * 1024)
++#define LT_PAGE_SIZE 256
++#define FW_FILE  "Lontium/lt9611c_fw.bin"
++#define LT9611C_CRC_POLYNOMIAL 0x31
++#define LT9611C_PAGE_CONTROL 0xff
++#define LT9611C_INFOFRAME_MAX_SIZE 32
++#define LT9611C_CMD_HDR_SIZE 4
++#define LT9611C_CMD_Y0_SIZE  1  /* Y0 echo byte in ACK response */
++#define LT9611C_EDID_BUF_SIZE 32
++#define LT9611C_MIN_TMDS_RATE	25000000ULL
++
++/* Regmap address space */
++#define LT9611C_REG_MAX		0xfe9c
++
++/* MCU command protocol registers and values */
++#define LT9611C_MCU_TRIG		0xe0de
++#define LT9611C_MCU_TRIG_REQUEST	0x01	/* signal command request to MCU */
++#define LT9611C_MCU_TRIG_EXECUTE	0x02	/* signal command execute to MCU */
++#define LT9611C_MCU_STATUS		0xe0ae
++#define LT9611C_MCU_STATUS_READY	0x01	/* MCU ready for command */
++#define LT9611C_MCU_STATUS_DONE		0x02	/* MCU command complete */
++#define LT9611C_MCU_CMD_BUF		0xe0b0	/* command header + params buffer start */
++#define LT9611C_MCU_CMD_BUF_END		0xe0dd	/* command buffer end */
++#define LT9611C_MCU_RSP_BUF		0xe085	/* response header + data buffer start */
++#define LT9611C_MCU_HALT		0xe0ee
++#define LT9611C_MCU_HALT_ENABLE		BIT(0)	/* halt MCU for direct register access */
++#define LT9611C_MCU_HALT_DISABLE	0	/* resume MCU */
++#define LT9611C_MCU_FW_VER		0xe080	/* 2-byte firmware version */
++
++/* SPI flash controller registers and values */
++#define LT9611C_FLASH_FIFO_CTRL		0xe103
++#define LT9611C_FLASH_FIFO_RST		0x3f	/* FIFO reset assert */
++#define LT9611C_FLASH_FIFO_RUN		0xff	/* FIFO reset deassert */
++#define LT9611C_FLASH_SRAM_SEL		0xe051
++#define LT9611C_FLASH_SRAM_SEL_CRC	0x00	/* select CRC region */
++#define LT9611C_FLASH_SRAM_SEL_DATA	0xff	/* select firmware data region */
++#define LT9611C_FLASH_CMD		0xe055
++#define LT9611C_FLASH_CMD_ERASE_SET	0x25	/* chip erase setup */
++#define LT9611C_FLASH_CMD_ERASE_GO	0x01	/* chip erase execute */
++#define LT9611C_FLASH_CMD_DATA_WR	0x80	/* write data to SRAM */
++#define LT9611C_FLASH_CMD_CRC_WR	0xc0	/* write CRC to SRAM */
++#define LT9611C_FLASH_MODE		0xe056
++#define LT9611C_FLASH_MODE_RD_STS	0x05	/* SPI read-status-register opcode */
++#define LT9611C_FLASH_CS		0xe058
++#define LT9611C_FLASH_CS_IDLE		0x00	/* chip-select deasserted */
++#define LT9611C_FLASH_CS_ACTIVE		0x21	/* chip-select asserted */
++#define LT9611C_FLASH_DATA		0xe059	/* SRAM data write register */
++#define LT9611C_FLASH_DATA_CFG		0x50	/* initial SRAM configuration byte */
++#define LT9611C_FLASH_OP		0xe05a
++#define LT9611C_FLASH_OP_WR_EN		0x04	/* write-enable pulse */
++#define LT9611C_FLASH_OP_CFG_PUSH	0x10	/* push config byte from DATA to SPI */
++#define LT9611C_FLASH_OP_ERASE		0x01	/* trigger sector erase */
++#define LT9611C_FLASH_OP_PROGRAM	0x30	/* program SRAM contents to flash */
++#define LT9611C_FLASH_OP_WR_DIS		0x08	/* write-disable pulse */
++#define LT9611C_FLASH_OP_NOP		0x00	/* clear / no-op */
++#define LT9611C_FLASH_ADDR_H		0xe05b	/* flash address bits 23:16 */
++#define LT9611C_FLASH_ADDR_M		0xe05c	/* flash address bits 15:8 */
++#define LT9611C_FLASH_ADDR_L		0xe05d	/* flash address bits 7:0 */
++#define LT9611C_FLASH_CTRL		0xe05e
++#define LT9611C_FLASH_CTRL_DATA_WR	0xc1	/* SRAM data write mode */
++#define LT9611C_FLASH_CTRL_RD_STS	0x40	/* read-status mode */
++#define LT9611C_FLASH_CTRL_WR		0xc0	/* write mode */
++#define LT9611C_FLASH_STATUS		0xe05f	/* flash WIP status */
++#define LT9611C_FLASH_CRC		0xe021	/* flash CRC result */
++
++/* Interrupt registers and values */
++#define LT9611C_IRQ_STATUS		0xe084
++#define LT9611C_IRQ_CLR			0xe0df
++#define LT9611C_IRQ_HPD			BIT(0)	/* HPD interrupt bit */
++
++/* Chip identification */
++#define LT9611C_CHIP_ID			0xe100	/* 2-byte chip ID */
++
++struct lt9611c_cmd_hdr {
++	u8 func;
++	u8 type;
++	u8 seq;
++	u8 sep;
++};
++
++/* lt9611c_cmd_hdr.func values */
++#define LT9611C_FUNC_WRITE	0x57 /* 'W' */
++#define LT9611C_FUNC_READ	0x52 /* 'R' */
++#define LT9611C_FUNC_ACK	0x41 /* 'A' */
++
++/* lt9611c_cmd_hdr.type values */
++#define LT9611C_TYPE_MIPI	0x4d /* 'M' */
++#define LT9611C_TYPE_LVDS	0x4c /* 'L' */
++#define LT9611C_TYPE_HDMI	0x48 /* 'H' */
++#define LT9611C_TYPE_AUDIO	0x41 /* 'A' */
++#define LT9611C_TYPE_CUSTOM	0x43 /* 'C' */
++
++/* lt9611c_cmd_hdr.sep is always ':' */
++#define LT9611C_CMD_SEP		0x3a /* ':' */
++
++struct lt9611c_cmd {
++	struct lt9611c_cmd_hdr hdr;
++	const u8 *data;
++	size_t data_len;
++};
++
++struct lt9611c_rsp {
++	struct lt9611c_cmd_hdr hdr;
++	u8 *data;
++	unsigned int data_len;
++};
++
++enum lt9611_chip_type {
++	CHIP_LT9611C = 0,
++	CHIP_LT9611EX,
++	CHIP_LT9611UXD,
++};
++
++struct lt9611c_chip_data {
++	enum lt9611_chip_type chip_type;
++	unsigned long long max_tmds_rate;
++};
++
++static const struct lt9611c_chip_data lt9611c_chip_data[] = {
++	[CHIP_LT9611C]   = { CHIP_LT9611C,   340000000 },
++	[CHIP_LT9611EX]  = { CHIP_LT9611EX,  340000000 },
++	[CHIP_LT9611UXD] = { CHIP_LT9611UXD, 600000000 },
++};
++
++struct lt9611c {
++	struct device *dev;
++	struct i2c_client *client;
++	struct drm_bridge bridge;
++	struct regmap *regmap;
++	struct mutex mcu_lock;
++	struct work_struct work;
++	struct gpio_desc *reset_gpio;
++	struct regulator_bulk_data supplies[2];
++	int fw_version;
++	const struct lt9611c_chip_data *cdata;
++	bool dual_dsi;
++};
++
++DECLARE_CRC8_TABLE(lt9611c_crc8_table);
++
++static const struct regmap_range_cfg lt9611c_ranges[] = {
++	{
++		.name = "register_range",
++		.range_min =  0,
++		.range_max = LT9611C_REG_MAX,
++		.selector_reg = LT9611C_PAGE_CONTROL,
++		.selector_mask = 0xff,
++		.selector_shift = 0,
++		.window_start = 0,
++		.window_len = 0x100,
++	},
++};
++
++static const struct regmap_config lt9611c_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = LT9611C_REG_MAX,
++	.ranges = lt9611c_ranges,
++	.num_ranges = ARRAY_SIZE(lt9611c_ranges),
++};
++
++static int lt9611c_read_write_flow(struct lt9611c *lt9611c,
++				   const struct lt9611c_cmd *cmd,
++				   struct lt9611c_rsp *rsp)
++{
++	int ret;
++	unsigned int i;
++	unsigned int temp;
++	unsigned int max_params = LT9611C_MCU_CMD_BUF_END - LT9611C_MCU_CMD_BUF + 1;
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_REQUEST);
++
++	ret = regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, temp,
++				       temp == LT9611C_MCU_STATUS_READY, 1000, 200 * 1000);
++	if (ret)
++		return -ETIMEDOUT;
++
++	ret = regmap_bulk_write(lt9611c->regmap, LT9611C_MCU_CMD_BUF, &cmd->hdr,
++				LT9611C_CMD_HDR_SIZE);
++	if (ret)
++		return ret;
++
++	for (i = 0; cmd->data && i < cmd->data_len &&
++	     (LT9611C_CMD_HDR_SIZE + i) < max_params; i++)
++		regmap_write(lt9611c->regmap,
++			     LT9611C_MCU_CMD_BUF + LT9611C_CMD_HDR_SIZE + i, cmd->data[i]);
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_EXECUTE);
++
++	ret = regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, temp,
++				       temp == LT9611C_MCU_STATUS_DONE, 1000, 200 * 1000);
++	if (ret)
++		return -ETIMEDOUT;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_MCU_RSP_BUF,
++			       &rsp->hdr, LT9611C_CMD_HDR_SIZE);
++	if (ret)
++		return ret;
++
++	if (rsp->data && rsp->data_len)
++		ret = regmap_bulk_read(lt9611c->regmap,
++				       LT9611C_MCU_RSP_BUF + LT9611C_CMD_HDR_SIZE,
++				       rsp->data, rsp->data_len);
++
++	return ret;
++}
++
++static void lt9611c_lock(struct lt9611c *lt9611c)
++{
++	mutex_lock(&lt9611c->mcu_lock);
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++}
++
++static void lt9611c_unlock(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_DISABLE);
++	mutex_unlock(&lt9611c->mcu_lock);
++}
++
++static void lt9611c_config_parameters(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write_paras[] = {
++		REG_SEQ0(LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE),
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RST), /* fifo rst */
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RUN),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_IDLE),
++		REG_SEQ0(LT9611C_FLASH_DATA, LT9611C_FLASH_DATA_CFG),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_CFG_PUSH),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write_paras, ARRAY_SIZE(seq_write_paras));
++}
++
++static void lt9611c_wr_enable(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_EN);
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP);
++}
++
++static void lt9611c_wr_disable(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_DIS);
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP);
++}
++
++static void lt9611c_erase_op(struct lt9611c *lt9611c, u32 addr)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_EN),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++		REG_SEQ0(LT9611C_FLASH_ADDR_H, (addr >> 16) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_M, (addr >> 8) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_L, addr & 0xff),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_ERASE),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static unsigned int read_flash_reg_status(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RST),
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RUN),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_RD_STS),
++		REG_SEQ0(LT9611C_FLASH_MODE, LT9611C_FLASH_MODE_RD_STS),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_SET),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_GO),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++	unsigned int status;
++	int ret;
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++	ret = regmap_read(lt9611c->regmap, LT9611C_FLASH_STATUS, &status);
++	if (ret)
++		return 0xff;
++
++	return status;
++}
++
++static void lt9611c_crc_to_sram(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_SRAM_SEL, LT9611C_FLASH_SRAM_SEL_CRC),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_CRC_WR),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static void lt9611c_data_to_sram(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_SRAM_SEL, LT9611C_FLASH_SRAM_SEL_DATA),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static void lt9611c_sram_to_flash(struct lt9611c *lt9611c, size_t addr)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_ADDR_H, (addr >> 16) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_M, (addr >> 8) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_L, addr & 0xff),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_PROGRAM),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static int lt9611c_block_erase(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int block_num;
++	unsigned int flash_status = 0;
++	u32 flash_addr = 0;
++	int ret;
++
++	for (block_num = 0; block_num < 2; block_num++) {
++		flash_addr = block_num * 0x008000;
++		lt9611c_erase_op(lt9611c, flash_addr);
++		msleep(100);
++		ret = read_poll_timeout(read_flash_reg_status, flash_status,
++					!(flash_status & 0x01),
++					50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++					false, lt9611c);
++		if (ret) {
++			dev_err(dev, "flash erase timeout for block %u\n", block_num);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int lt9611c_write_data(struct lt9611c *lt9611c, const struct firmware *fw, size_t addr)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int npages;
++	unsigned int flash_status;
++	int ret;
++	size_t size = fw->size;
++	const u8 *data = fw->data;
++
++	npages = DIV_ROUND_UP(size, LT_PAGE_SIZE);
++	if (npages * LT_PAGE_SIZE > FW_SIZE) {
++		dev_err(dev, "firmware size out of range\n");
++		return -EINVAL;
++	}
++
++	dev_dbg(dev, "%u pages, total size %zu byte\n", npages, size);
++
++	for (unsigned int num = 0; num < npages; num++) {
++		lt9611c_data_to_sram(lt9611c);
++
++		for (unsigned int i = 0; i < LT_PAGE_SIZE; i++) {
++			size_t index = num * LT_PAGE_SIZE + i;
++			u8 value = (index < size) ? data[index] : 0xff;
++
++			ret = regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, value);
++			if (ret < 0) {
++				dev_err(dev, "write error at page %u, index %u\n", num, i);
++				return ret;
++			}
++		}
++
++		lt9611c_wr_enable(lt9611c);
++		lt9611c_sram_to_flash(lt9611c, addr);
++
++		ret = read_poll_timeout(read_flash_reg_status, flash_status,
++					!(flash_status & 0x01),
++					50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++					false, lt9611c);
++		if (ret) {
++			dev_err(dev, "flash write timeout at page %u\n", num);
++			return ret;
++		}
++
++		addr += LT_PAGE_SIZE;
++	}
++
++	lt9611c_wr_disable(lt9611c);
++
++	return 0;
++}
++
++static int lt9611c_write_crc(struct lt9611c *lt9611c, u8 fw_crc, size_t addr)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int flash_status;
++	int ret;
++
++	lt9611c_crc_to_sram(lt9611c);
++	ret = regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, fw_crc);
++	if (ret < 0) {
++		dev_err(dev, "failed to write crc\n");
++		return ret;
++	}
++
++	lt9611c_wr_enable(lt9611c);
++	lt9611c_sram_to_flash(lt9611c, addr);
++
++	ret = read_poll_timeout(read_flash_reg_status, flash_status,
++				!(flash_status & 0x01),
++				50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++				false, lt9611c);
++	if (ret) {
++		dev_err(dev, "flash crc write timeout\n");
++		return ret;
++	}
++
++	lt9611c_wr_disable(lt9611c);
++
++	dev_dbg(dev, "crc 0x%02x written to flash at addr 0x%zx\n", fw_crc, addr);
++
++	return 0;
++}
++
++static void lt9611c_reset(struct lt9611c *lt9611c)
++{
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
++	usleep_range(10000, 12000);
++
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
++	msleep(400);
++}
++
++static int lt9611c_upgrade_result(struct lt9611c *lt9611c, u8 fw_crc)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int crc_result;
++	int ret;
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	ret = regmap_read(lt9611c->regmap, LT9611C_FLASH_CRC, &crc_result);
++	if (ret) {
++		dev_err(dev, "failed to read firmware crc\n");
++		return ret;
++	}
++
++	if (crc_result != fw_crc) {
++		dev_err(dev, "lt9611c fw upgrade failed, expected crc=0x%02x, read crc=0x%02x\n",
++			fw_crc, crc_result);
++		return -EIO;
++	}
++
++	dev_info(dev, "lt9611c firmware upgrade success, crc=0x%02x\n", crc_result);
++	return 0;
++}
++
++static int lt9611c_firmware_upgrade(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	const struct firmware *fw;
++	const size_t total_size = FW_SIZE - 1;
++	u8 fw_crc;
++	int ret;
++
++	ret = request_firmware(&fw, FW_FILE, dev);
++	if (ret) {
++		dev_err(dev, "failed to load '%s'\n", FW_FILE);
++		return ret;
++	}
++
++	if (fw->size == 0) {
++		dev_err(dev, "firmware file is empty\n");
++		ret = -EINVAL;
++		goto out_release_fw;
++	}
++
++	if (fw->size > total_size) {
++		dev_err(dev, "firmware too large (%zu > %zu)\n", fw->size, total_size);
++		ret = -EINVAL;
++		goto out_release_fw;
++	}
++	dev_dbg(dev, "firmware size: %zu bytes\n", fw->size);
++
++	fw_crc = crc8(lt9611c_crc8_table, fw->data, fw->size, 0);
++	for (unsigned int i = 0; i < total_size - fw->size; i++)
++		fw_crc = lt9611c_crc8_table[(fw_crc ^ 0xff) & 0xff];
++
++	dev_info(dev, "starting firmware upgrade, size: %zu bytes, crc: 0x%02x\n",
++		 fw->size, fw_crc);
++
++	/* hardware access requires mcu_lock */
++	lt9611c_lock(lt9611c);
++
++	lt9611c_config_parameters(lt9611c);
++	ret = lt9611c_block_erase(lt9611c);
++	if (ret < 0)
++		goto out_unlock;
++
++	ret = lt9611c_write_data(lt9611c, fw, 0);
++	if (ret < 0) {
++		dev_err(dev, "failed to write firmware data\n");
++		goto out_unlock;
++	}
++
++	ret = lt9611c_write_crc(lt9611c, fw_crc, total_size);
++	if (ret < 0) {
++		dev_err(dev, "failed to write firmware crc\n");
++		goto out_unlock;
++	}
++
++	lt9611c_reset(lt9611c);
++	ret = lt9611c_upgrade_result(lt9611c, fw_crc);
++
++out_unlock:
++	lt9611c_unlock(lt9611c);
++out_release_fw:
++	release_firmware(fw);
++	return ret;
++}
++
++static struct lt9611c *bridge_to_lt9611c(struct drm_bridge *bridge)
++{
++	return container_of(bridge, struct lt9611c, bridge);
++}
++
++static const struct lt9611c *bridge_to_lt9611c_const(const struct drm_bridge *bridge)
++{
++	return container_of_const(bridge, struct lt9611c, bridge);
++}
++
++static irqreturn_t lt9611c_irq_thread_handler(int irq, void *dev_id)
++{
++	struct lt9611c *lt9611c = dev_id;
++	struct device *dev = lt9611c->dev;
++	int ret;
++	unsigned int irq_status;
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = regmap_read(lt9611c->regmap, LT9611C_IRQ_STATUS, &irq_status);
++	if (ret) {
++		dev_err(dev, "failed to read irq status: %d\n", ret);
++		return IRQ_HANDLED;
++	}
++
++	if (!(irq_status & LT9611C_IRQ_HPD))
++		return IRQ_NONE;
++
++	/* Clear interrupt: hardware requires two writes with delay */
++	regmap_write(lt9611c->regmap, LT9611C_IRQ_CLR, LT9611C_IRQ_HPD);
++	usleep_range(10000, 12000);
++	regmap_write(lt9611c->regmap, LT9611C_IRQ_CLR, 0);
++
++	schedule_work(&lt9611c->work);
++
++	return IRQ_HANDLED;
++}
++
++/*
++ * Read HPD status from the MCU. msleep_ms > 0 adds a debounce delay before
++ * reading, needed after an interrupt when the MCU hasn't latched the new state
++ * yet. Pass 0 for a direct read (e.g. from bridge detect).
++ */
++static enum drm_connector_status lt9611c_detect_hpd(struct lt9611c *lt9611c,
++						    unsigned int msleep_ms)
++{
++	static const u8 hpd_data[] = { 0x00 };
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_READ, LT9611C_TYPE_HDMI, 0x31, LT9611C_CMD_SEP },
++		.data = hpd_data,
++		.data_len = 1,
++	};
++	u8 hpd_status;
++	struct lt9611c_rsp rsp = { .data = &hpd_status, .data_len = 1 };
++	bool connected = false;
++	int ret;
++
++	if (msleep_ms)
++		msleep(msleep_ms);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	if (ret)
++		dev_err(lt9611c->dev, "failed to read HPD status (err=%d)\n", ret);
++	else
++		connected = (hpd_status == 0x02);
++
++	return connected ? connector_status_connected : connector_status_disconnected;
++}
++
++static void lt9611c_hpd_work(struct work_struct *work)
++{
++	struct lt9611c *lt9611c = container_of(work, struct lt9611c, work);
++	enum drm_connector_status status;
++
++	/*
++	 * Wait for the MCU to debounce and latch the HPD state after the
++	 * interrupt fires. The MCU needs time to update its internal HPD
++	 * register; reading immediately after the interrupt returns stale
++	 * state. 200 ms is empirically sufficient.
++	 */
++	status = lt9611c_detect_hpd(lt9611c, 200);
++
++	drm_bridge_hpd_notify(&lt9611c->bridge, status);
++}
++
++static int lt9611c_bridge_attach(struct drm_bridge *bridge,
++				 struct drm_encoder *encoder,
++				 enum drm_bridge_attach_flags flags)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
++		return -EINVAL;
++
++	return drm_bridge_attach(encoder, lt9611c->bridge.next_bridge, bridge, flags);
++}
++
++static enum drm_mode_status
++lt9611c_hdmi_tmds_char_rate_valid(const struct drm_bridge *bridge,
++				  const struct drm_display_mode *mode,
++				  unsigned long long tmds_rate)
++{
++	const struct lt9611c *lt9611c = bridge_to_lt9611c_const(bridge);
++
++	if (tmds_rate > lt9611c->cdata->max_tmds_rate)
++		return MODE_CLOCK_HIGH;
++
++	if (tmds_rate < LT9611C_MIN_TMDS_RATE)
++		return MODE_CLOCK_LOW;
++
++	return MODE_OK;
++}
++
++static int lt9611c_video_setup(struct lt9611c *lt9611c,
++			       const struct drm_display_mode *mode)
++{
++	static const u8 dual_port_data[] = { 0x02, 0x70 };
++	struct device *dev = lt9611c->dev;
++	u8 ack = 0;
++	int ret;
++	struct {
++		__be16 htotal;
++		__be16 hactive;
++		__be16 hfront_porch;
++		__be16 hsync_len;
++		__be16 hback_porch;
++		__be16 vtotal;
++		__be16 vactive;
++		__be16 vfront_porch;
++		__be16 vsync_len;
++		__be16 vback_porch;
++		u8 framerate;
++		u8 vic;
++	} timing_data;
++	struct lt9611c_rsp rsp = {};
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_MIPI, 0x33, LT9611C_CMD_SEP },
++		.data = (u8 *)&timing_data,
++		.data_len = sizeof(timing_data),
++	};
++	struct lt9611c_rsp dual_rsp = { .data = &ack, .data_len = 1 };
++	struct lt9611c_cmd dual_cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_MIPI, 0x31, LT9611C_CMD_SEP },
++		.data = dual_port_data,
++		.data_len = ARRAY_SIZE(dual_port_data),
++	};
++
++	timing_data.htotal      = cpu_to_be16(mode->htotal);
++	timing_data.hactive     = cpu_to_be16(mode->hdisplay);
++	timing_data.hfront_porch = cpu_to_be16(mode->hsync_start - mode->hdisplay);
++	timing_data.hsync_len   = cpu_to_be16(mode->hsync_end - mode->hsync_start);
++	timing_data.hback_porch = cpu_to_be16(mode->htotal - mode->hsync_end);
++	timing_data.vtotal      = cpu_to_be16(mode->vtotal);
++	timing_data.vactive     = cpu_to_be16(mode->vdisplay);
++	timing_data.vfront_porch = cpu_to_be16(mode->vsync_start - mode->vdisplay);
++	timing_data.vsync_len   = cpu_to_be16(mode->vsync_end - mode->vsync_start);
++	timing_data.vback_porch = cpu_to_be16(mode->vtotal - mode->vsync_end);
++	timing_data.framerate   = drm_mode_vrefresh(mode);
++	timing_data.vic         = drm_match_cea_mode(mode);
++
++	dev_dbg(dev, "hactive=%d, vactive=%d\n", mode->hdisplay, mode->vdisplay);
++	dev_dbg(dev, "framerate=%d\n", timing_data.framerate);
++	dev_dbg(dev, "vic = 0x%02x\n", timing_data.vic);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	if (ret) {
++		dev_err(dev, "video set failed\n");
++		return ret;
++	}
++
++	if (!lt9611c->dual_dsi)
++		return 0;
++
++	ret = lt9611c_read_write_flow(lt9611c, &dual_cmd, &dual_rsp);
++	if (ret || !ack) {
++		dev_err(dev, "failed to enable dual DSI port (err=%d)\n", ret);
++		return ret ? ret : -EIO;
++	}
++
++	return 0;
++}
++
++static void lt9611c_bridge_atomic_enable(struct drm_bridge *bridge,
++					 struct drm_atomic_commit *state)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++	struct drm_connector *connector;
++	struct drm_connector_state *conn_state;
++	struct drm_crtc_state *crtc_state;
++	struct drm_display_mode *mode;
++	int ret;
++
++	connector = drm_atomic_get_new_connector_for_encoder(state, bridge->encoder);
++	if (WARN_ON(!connector))
++		return;
++
++	conn_state = drm_atomic_get_new_connector_state(state, connector);
++	if (WARN_ON(!conn_state))
++		return;
++
++	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
++	if (WARN_ON(!crtc_state))
++		return;
++
++	mode = &crtc_state->adjusted_mode;
++
++	ret = lt9611c_video_setup(lt9611c, mode);
++	if (ret)
++		return;
++
++	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
++}
++
++static enum drm_connector_status
++lt9611c_bridge_detect(struct drm_bridge *bridge, struct drm_connector *connector)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	return lt9611c_detect_hpd(lt9611c, 0);
++}
++
++static int lt9611c_get_edid_block(void *data, u8 *buf,
++				  unsigned int block, size_t len)
++{
++	struct lt9611c *lt9611c = data;
++	struct device *dev = lt9611c->dev;
++	u8 edid_raw[LT9611C_CMD_Y0_SIZE + LT9611C_EDID_BUF_SIZE];
++	u8 y0;
++	int ret, i, offset = 0;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_READ, LT9611C_TYPE_HDMI, 0x33, LT9611C_CMD_SEP },
++	};
++	struct lt9611c_rsp rsp = {
++		.data = edid_raw,
++		.data_len = LT9611C_CMD_Y0_SIZE + LT9611C_EDID_BUF_SIZE,
++	};
++
++	if (len != 128)
++		return -EINVAL;
++
++	/* block * 4 + i must fit in u8 (max block = 63) */
++	if (block >= 64)
++		return -EINVAL;
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	for (i = 0; i < 4; i++) {
++		y0 = block * 4 + i;
++		cmd.data = &y0;
++		cmd.data_len = 1;
++		ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++		if (ret) {
++			dev_err(dev, "Failed to read EDID block %u packet %d\n",
++				block, i);
++			return ret;
++		}
++		memcpy(buf + offset, &edid_raw[LT9611C_CMD_Y0_SIZE], LT9611C_EDID_BUF_SIZE);
++		offset += LT9611C_EDID_BUF_SIZE;
++	}
++
++	return 0;
++}
++
++static const struct drm_edid *lt9611c_bridge_edid_read(struct drm_bridge *bridge,
++						       struct drm_connector *connector)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	return drm_edid_read_custom(connector, lt9611c_get_edid_block, lt9611c);
++}
++
++static int lt9611c_write_infoframe(struct lt9611c *lt9611c, u8 type,
++				   const u8 *buffer, size_t len)
++{
++	u8 extra[1 + LT9611C_INFOFRAME_MAX_SIZE];
++	struct lt9611c_rsp rsp = {};
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x35, LT9611C_CMD_SEP },
++	};
++
++	if (WARN_ON(len > LT9611C_INFOFRAME_MAX_SIZE))
++		return -EINVAL;
++
++	extra[0] = type;
++	memcpy(&extra[1], buffer, len);
++	cmd.data = extra;
++	cmd.data_len = 1 + len;
++
++	lockdep_assert_held(&lt9611c->mcu_lock);
++
++	return lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++}
++
++static int lt9611c_clear_infoframe(struct lt9611c *lt9611c, u8 type)
++{
++	u8 clear_data = type;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x42, LT9611C_CMD_SEP },
++		.data = &clear_data,
++		.data_len = 1,
++	};
++	struct lt9611c_rsp rsp = {};
++
++	lockdep_assert_held(&lt9611c->mcu_lock);
++
++	return lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++}
++
++static int lt9611c_hdmi_write_avi_infoframe(struct drm_bridge *bridge,
++					    const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x01, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_avi_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x01);
++}
++
++static int lt9611c_hdmi_write_hdmi_infoframe(struct drm_bridge *bridge,
++					     const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x04, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_hdmi_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x04);
++}
++
++static int lt9611c_hdmi_write_audio_infoframe(struct drm_bridge *bridge,
++					      const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x02, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_audio_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x02);
++}
++
++static int lt9611c_hdmi_audio_prepare(struct drm_bridge *bridge,
++				      struct drm_connector *connector,
++				      struct hdmi_codec_daifmt *fmt,
++				      struct hdmi_codec_params *hparms)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++	u8 audio_extra[2];
++	struct lt9611c_rsp rsp = {};
++	int ret;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x36, LT9611C_CMD_SEP },
++				   .data = audio_extra,
++				   .data_len = ARRAY_SIZE(audio_extra) };
++
++	if (hparms->sample_width == 32)
++		return -EINVAL;
++
++	switch (fmt->fmt) {
++	case HDMI_I2S:
++		audio_extra[0] = 0x01;
++		break;
++	case HDMI_SPDIF:
++		audio_extra[0] = 0x02;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	audio_extra[1] = hparms->channels;
++
++	mutex_lock(&lt9611c->mcu_lock);
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	mutex_unlock(&lt9611c->mcu_lock);
++	if (ret < 0) {
++		dev_err(lt9611c->dev, "set audio info failed!\n");
++		return ret;
++	}
++
++	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector,
++									&hparms->cea);
++}
++
++static void lt9611c_hdmi_audio_shutdown(struct drm_bridge *bridge,
++					struct drm_connector *connector)
++{
++	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
++}
++
++static const struct drm_bridge_funcs lt9611c_bridge_funcs = {
++	.attach = lt9611c_bridge_attach,
++	.detect = lt9611c_bridge_detect,
++	.edid_read = lt9611c_bridge_edid_read,
++	.atomic_enable = lt9611c_bridge_atomic_enable,
++	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
++	.atomic_create_state = drm_atomic_helper_bridge_create_state,
++
++	.hdmi_tmds_char_rate_valid = lt9611c_hdmi_tmds_char_rate_valid,
++	.hdmi_write_avi_infoframe = lt9611c_hdmi_write_avi_infoframe,
++	.hdmi_clear_avi_infoframe = lt9611c_hdmi_clear_avi_infoframe,
++	.hdmi_write_hdmi_infoframe = lt9611c_hdmi_write_hdmi_infoframe,
++	.hdmi_clear_hdmi_infoframe = lt9611c_hdmi_clear_hdmi_infoframe,
++	.hdmi_write_audio_infoframe = lt9611c_hdmi_write_audio_infoframe,
++	.hdmi_clear_audio_infoframe = lt9611c_hdmi_clear_audio_infoframe,
++
++	.hdmi_audio_prepare = lt9611c_hdmi_audio_prepare,
++	.hdmi_audio_shutdown = lt9611c_hdmi_audio_shutdown,
++};
++
++static int lt9611c_parse_dt(struct device *dev,
++			    struct lt9611c *lt9611c,
++			    struct device_node **dsi0_node,
++			    struct device_node **dsi1_node)
++{
++	struct device_node *dsi0 __free(device_node) =
++		of_graph_get_remote_node(dev->of_node, 0, -1);
++	if (!dsi0)
++		return dev_err_probe(dev, -ENODEV, "failed to get remote node for primary dsi\n");
++
++	struct device_node *dsi1 __free(device_node) =
++		of_graph_get_remote_node(dev->of_node, 1, -1);
++
++	if (dsi1 && lt9611c->cdata->chip_type == CHIP_LT9611C)
++		return dev_err_probe(dev, -EINVAL, "LT9611C does not support dual DSI\n");
++
++	if (dsi1)
++		lt9611c->dual_dsi = true;
++
++	lt9611c->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 2, -1);
++	if (IS_ERR(lt9611c->bridge.next_bridge))
++		return PTR_ERR(lt9611c->bridge.next_bridge);
++
++	*dsi0_node = no_free_ptr(dsi0);
++	*dsi1_node = no_free_ptr(dsi1);
++	return 0;
++}
++
++static int lt9611c_read_fw_version(struct lt9611c *lt9611c)
++{
++	u8 buf[2];
++	int ret;
++
++	ret = regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	if (ret)
++		return ret;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_MCU_FW_VER, buf, ARRAY_SIZE(buf));
++	if (ret)
++		return ret;
++
++	return (buf[0] << 8) | buf[1];
++}
++
++static int lt9611c_read_chipid(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	u8 chipid[2];
++	int ret;
++
++	ret = regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	if (ret)
++		return ret;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_CHIP_ID, chipid, 2);
++	if (ret)
++		return ret;
++
++	if (chipid[0] != 0x23 || chipid[1] != 0x06) {
++		dev_err(dev, "ChipID: 0x%02x 0x%02x\n", chipid[0], chipid[1]);
++		return -ENODEV;
++	}
++
++	return 0;
++}
++
++static ssize_t firmware_store(struct device *dev, struct device_attribute *attr,
++				      const char *buf, size_t len)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++	int ret;
++
++	if (!lt9611c)
++		return -ENODEV;
++
++	dev_warn(dev, "starting firmware upgrade — display will be disrupted\n");
++
++	ret = lt9611c_firmware_upgrade(lt9611c);
++	if (ret < 0) {
++		dev_err(dev, "upgrade failure\n");
++		return ret;
++	}
++
++	lt9611c_lock(lt9611c);
++	ret = lt9611c_read_fw_version(lt9611c);
++	if (ret >= 0)
++		WRITE_ONCE(lt9611c->fw_version, ret);
++	lt9611c_unlock(lt9611c);
++
++	if (ret < 0)
++		dev_warn(dev, "upgrade succeeded but failed to read new fw version (err=%d)\n",
++			 ret);
++	else
++		dev_info(dev, "firmware upgrade succeeded, version: 0x%04x\n", ret);
++
++	return len;
++}
++
++static ssize_t firmware_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++
++	if (!lt9611c)
++		return -ENODEV;
++
++	return sysfs_emit(buf, "0x%04x\n", READ_ONCE(lt9611c->fw_version));
++}
++
++static DEVICE_ATTR_RW(firmware);
++
++static struct attribute *lt9611c_attrs[] = {
++	&dev_attr_firmware.attr,
++	NULL,
++};
++
++static const struct attribute_group lt9611c_attr_group = {
++	.attrs = lt9611c_attrs,
++};
++
++static const struct attribute_group *lt9611c_attr_groups[] = {
++	&lt9611c_attr_group,
++	NULL,
++};
++
++static int lt9611c_regulator_init(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	int ret;
++
++	lt9611c->supplies[0].supply = "vcc";
++	lt9611c->supplies[1].supply = "vdd";
++
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret)
++		return ret;
++
++	return regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++}
++
++static struct mipi_dsi_device *lt9611c_attach_dsi(struct lt9611c *lt9611c,
++						  struct device_node *dsi_node)
++{
++	const struct mipi_dsi_device_info info = { "lt9611c", 0, NULL };
++	struct mipi_dsi_device *dsi;
++	struct mipi_dsi_host *host;
++	struct device *dev = lt9611c->dev;
++	int ret;
++
++	host = of_find_mipi_dsi_host_by_node(dsi_node);
++	if (!host)
++		return ERR_PTR(dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n"));
++
++	dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
++	if (IS_ERR(dsi))
++		return ERR_PTR(dev_err_probe(dev, PTR_ERR(dsi), "failed to create dsi device\n"));
++
++	dsi->lanes = 4;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
++			 MIPI_DSI_MODE_VIDEO_HSE;
++
++	ret = devm_mipi_dsi_attach(dev, dsi);
++	if (ret < 0)
++		return ERR_PTR(dev_err_probe(dev, ret, "failed to attach dsi to host\n"));
++
++	return dsi;
++}
++
++/*
++ * Read the firmware version, upgrading from the firmware file if the MCU
++ * reports version 0. Only one upgrade attempt is made. Returns the version
++ * on success, or a negative error code.
++ */
++static int lt9611c_check_firmware(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	int fw_version;
++	int ret;
++
++	lt9611c_lock(lt9611c);
++	fw_version = lt9611c_read_fw_version(lt9611c);
++	lt9611c_unlock(lt9611c);
++
++	if (fw_version < 0)
++		return dev_err_probe(dev, fw_version, "failed to read fw version\n");
++
++	if (fw_version == 0) {
++		ret = lt9611c_firmware_upgrade(lt9611c);
++		if (ret < 0)
++			return ret;
++
++		lt9611c_lock(lt9611c);
++		fw_version = lt9611c_read_fw_version(lt9611c);
++		lt9611c_unlock(lt9611c);
++
++		if (fw_version < 0)
++			return dev_err_probe(dev, fw_version,
++					     "failed to read fw version after upgrade\n");
++
++		if (fw_version == 0) {
++			dev_err(dev, "firmware upgrade failed, version still 0\n");
++			return -EOPNOTSUPP;
++		}
++	}
++
++	dev_dbg(dev, "firmware version: 0x%04x\n", fw_version);
++	return fw_version;
++}
++
++static int lt9611c_probe(struct i2c_client *client)
++{
++	struct lt9611c *lt9611c;
++	struct device *dev = &client->dev;
++	struct device_node *dsi0_node __free(device_node) = NULL;
++	struct device_node *dsi1_node __free(device_node) = NULL;
++	struct mipi_dsi_device *dsi;
++	int ret;
++
++	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
++		return dev_err_probe(dev, -ENODEV, "device doesn't support I2C\n");
++
++	lt9611c = devm_drm_bridge_alloc(dev, struct lt9611c, bridge, &lt9611c_bridge_funcs);
++	if (IS_ERR(lt9611c))
++		return dev_err_probe(dev, PTR_ERR(lt9611c), "drm bridge alloc failed.\n");
++
++	lt9611c->dev = dev;
++	lt9611c->client = client;
++	i2c_set_clientdata(client, lt9611c);
++
++	const struct lt9611c_chip_data *cdata = i2c_get_match_data(client);
++
++	if (!cdata)
++		return dev_err_probe(dev, -EINVAL, "no match data for device\n");
++
++	lt9611c->cdata = cdata;
++
++	ret = devm_mutex_init(dev, &lt9611c->mcu_lock);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to init mutex\n");
++
++	lt9611c->regmap = devm_regmap_init_i2c(client, &lt9611c_regmap_config);
++	if (IS_ERR(lt9611c->regmap))
++		return dev_err_probe(dev, PTR_ERR(lt9611c->regmap), "regmap i2c init failed\n");
++
++	ret = lt9611c_parse_dt(dev, lt9611c, &dsi0_node, &dsi1_node);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to parse device tree\n");
++
++	lt9611c->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(lt9611c->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(lt9611c->reset_gpio),
++				     "failed to get reset gpio\n");
++
++	ret = lt9611c_regulator_init(lt9611c);
++	if (ret < 0)
++		return ret;
++
++	lt9611c_reset(lt9611c);
++
++	lt9611c_lock(lt9611c);
++	ret = lt9611c_read_chipid(lt9611c);
++	lt9611c_unlock(lt9611c);
++	if (ret < 0) {
++		dev_err(dev, "failed to read chip id\n");
++		goto err_disable_regulators;
++	}
++
++	ret = lt9611c_check_firmware(lt9611c);
++	if (ret < 0)
++		goto err_disable_regulators;
++	lt9611c->fw_version = ret;
++
++	INIT_WORK(&lt9611c->work, lt9611c_hpd_work);
++
++	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
++					lt9611c_irq_thread_handler,
++					IRQF_TRIGGER_FALLING |
++					IRQF_ONESHOT |
++					IRQF_NO_AUTOEN,
++					"lt9611c", lt9611c);
++	if (ret) {
++		dev_err(dev, "failed to request irq\n");
++		goto err_disable_regulators;
++	}
++
++	lt9611c->bridge.of_node = client->dev.of_node;
++	lt9611c->bridge.ops = DRM_BRIDGE_OP_DETECT |
++			DRM_BRIDGE_OP_EDID |
++			DRM_BRIDGE_OP_HPD |
++			DRM_BRIDGE_OP_HDMI |
++			DRM_BRIDGE_OP_HDMI_AUDIO;
++	lt9611c->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
++
++	lt9611c->bridge.supported_hdmi_ver = (lt9611c->cdata->chip_type == CHIP_LT9611UXD) ?
++					     HDMI_VERSION_2_0 : HDMI_VERSION_1_4;
++
++	lt9611c->bridge.vendor = "Lontium";
++	lt9611c->bridge.product = "LT9611C";
++
++	lt9611c->bridge.hdmi_audio_dev = dev;
++	lt9611c->bridge.hdmi_audio_max_i2s_playback_channels = 8;
++	lt9611c->bridge.hdmi_audio_dai_port = 2;
++
++	drm_bridge_add(&lt9611c->bridge);
++
++	/* Attach primary DSI */
++	dsi = lt9611c_attach_dsi(lt9611c, dsi0_node);
++	if (IS_ERR(dsi)) {
++		ret = PTR_ERR(dsi);
++		goto err_remove_bridge;
++	}
++
++	/* Attach secondary DSI, if specified */
++	if (dsi1_node) {
++		dsi = lt9611c_attach_dsi(lt9611c, dsi1_node);
++		if (IS_ERR(dsi)) {
++			ret = PTR_ERR(dsi);
++			goto err_remove_bridge;
++		}
++	}
++
++	enable_irq(client->irq);
++
++	return 0;
++
++err_remove_bridge:
++	drm_bridge_remove(&lt9611c->bridge);
++	cancel_work_sync(&lt9611c->work);
++
++err_disable_regulators:
++	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++
++	return ret;
++}
++
++static void lt9611c_remove(struct i2c_client *client)
++{
++	struct lt9611c *lt9611c = i2c_get_clientdata(client);
++
++	disable_irq(client->irq);
++	cancel_work_sync(&lt9611c->work);
++	drm_bridge_remove(&lt9611c->bridge);
++	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++}
++
++static int lt9611c_bridge_suspend(struct device *dev)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++	int ret;
++
++	disable_irq(lt9611c->client->irq);
++	cancel_work_sync(&lt9611c->work);
++
++	mutex_lock(&lt9611c->mcu_lock);
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
++	ret = regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret) {
++		dev_err(lt9611c->dev, "regulator bulk disable failed\n");
++		gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
++		msleep(400);
++		mutex_unlock(&lt9611c->mcu_lock);
++		enable_irq(lt9611c->client->irq);
++		return ret;
++	}
++	mutex_unlock(&lt9611c->mcu_lock);
++
++	return 0;
++}
++
++static int lt9611c_bridge_resume(struct device *dev)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++	int ret;
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret) {
++		dev_err(lt9611c->dev, "regulator bulk enable failed\n");
++		return ret;
++	}
++
++	mutex_lock(&lt9611c->mcu_lock);
++	lt9611c_reset(lt9611c);
++	mutex_unlock(&lt9611c->mcu_lock);
++
++	enable_irq(lt9611c->client->irq);
++
++	/*
++	 * Re-read HPD after reset so cable changes during suspend are not
++	 * missed. lt9611c_detect_hpd() acquires mcu_lock internally.
++	 */
++	drm_bridge_hpd_notify(&lt9611c->bridge,
++			      lt9611c_detect_hpd(lt9611c, 0));
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(lt9611c_bridge_pm_ops,
++			 lt9611c_bridge_suspend, lt9611c_bridge_resume);
++
++static const struct i2c_device_id lt9611c_id[] = {
++	{ .name = "lt9611c",   .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611C]   },
++	{ .name = "lt9611ex",  .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611EX]  },
++	{ .name = "lt9611uxd", .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611UXD] },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(i2c, lt9611c_id);
++
++static const struct of_device_id lt9611c_match_table[] = {
++	{ .compatible = "lontium,lt9611c",   .data = &lt9611c_chip_data[CHIP_LT9611C]   },
++	{ .compatible = "lontium,lt9611ex",  .data = &lt9611c_chip_data[CHIP_LT9611EX]  },
++	{ .compatible = "lontium,lt9611uxd", .data = &lt9611c_chip_data[CHIP_LT9611UXD] },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, lt9611c_match_table);
++
++static struct i2c_driver lt9611c_driver = {
++	.driver = {
++		.name = "lt9611c",
++		.of_match_table = lt9611c_match_table,
++		.pm = pm_sleep_ptr(&lt9611c_bridge_pm_ops),
++		.dev_groups = lt9611c_attr_groups,
++	},
++	.probe = lt9611c_probe,
++	.remove = lt9611c_remove,
++	.id_table = lt9611c_id,
++};
++
++static int __init lt9611c_init(void)
++{
++	crc8_populate_msb(lt9611c_crc8_table, LT9611C_CRC_POLYNOMIAL);
++	return i2c_add_driver(&lt9611c_driver);
++}
++module_init(lt9611c_init);
++
++static void __exit lt9611c_exit(void)
++{
++	i2c_del_driver(&lt9611c_driver);
++}
++module_exit(lt9611c_exit);
++
++MODULE_AUTHOR("SunYun Yang <syyang@lontium.com>");
++MODULE_DESCRIPTION("Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver");
++MODULE_LICENSE("GPL");
++MODULE_FIRMWARE(FW_FILE);
 
- Documentation/ABI/testing/sysfs-lontium-firmware   |   10 +
- .../bindings/display/bridge/lontium,lt9611.yaml    |   18 +-
- drivers/gpu/drm/bridge/Kconfig                     |   17 +
- drivers/gpu/drm/bridge/Makefile                    |    1 +
- drivers/gpu/drm/bridge/lontium-lt9611c.c           | 1429 ++++++++++++++++++++
- 5 files changed, 1473 insertions(+), 2 deletions(-)
----
-base-commit: ebdae09876325cb00da572d82ded6c7253c409fa
-change-id: 20260708-lt9611c-v7-ff76b2d1bf5f
-
-Best regards,
---  
-Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+-- 
+2.34.1
 
