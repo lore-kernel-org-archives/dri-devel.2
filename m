@@ -2,44 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86241606A683
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E20606A33A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3F7DYqb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E94E110E16A;
-	Tue,  1 Dec 2026 07:26:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A383A10E16A;
- Tue,  1 Dec 2026 07:26:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A186410F0B1;
+	Tue,  1 Dec 2026 07:28:16 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E7EC510F046
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A844560E0F;
- Tue,  1 Dec 2026 07:26:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65661F00898;
- Tue,  1 Dec 2026 07:26:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B7BBE40E1E;
+ Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796110089;
+ b=Reti6tHnW0XIbkyr2L2/FMut6hLB7zpFv4oIY/SJFUJk1KQ9mlkpDZgETh7gOAjdMmgj
+ NwWjMXzEXzw4UI0HkR1fqiULeERgCWCO3lTCZfR2Qw2xK39XRk1VznCPjySrKCDjQH11R
+ aOVQCLKwf8/kSVLCOUljOTowT/kwfSExOrw3Ij4kpJnNEa96tJfw/qe/GVhNqGiLYNy4L
+ S5K27I1mnCcV5Rzj7rZehWYrxxnDXf3EkGQaX2m3ay3yjxNlKU3m1dolY/PsrI/pozadT
+ iUL+12HeIs6XbqCg9ODvZcXHKmdZ80/c+QEN2sPBq2rN18UabuMuKeZWEwI/9XJCeXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796110089;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
+ b=KkWfDaOSktXArOv7TBfqRusMeCu1H1TKJLjTDM76qvqZaYiN29YKcHi+I4E14lY0dMHA
+ abrfGBLieCDvuv/exzC0KzH0yXe4Jmq1RdhtmihtiYbtMsWrjFSsONvMF/0lYFSVnLZZ1
+ A4jn/IDY3S0mk96mgaabULftyiNa3y7f4bJPlvt5TDGh1JIqy2ljumUh22uOkzLiK4pkH
+ z6hAym0il14NEso7F+DNfLu+wola8fHN7/izEv8y91/Gcmq7cNufLB+UPG2EyUCDKpto/
+ NYdwWh9hoysp+elc4gbNiDslWIGGVY3G6CdS0b/gIDjFvG7OnP+sRbhJ7sgkmJf1ioA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id C11BC1F00897;
+ Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796110009;
- bh=UcVBCsXIjhKPuuJT+hmzicpZVk5SrTZ+RJU0kjYyu+k=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=c3F7DYqb+oE2AQOJHg1RwWInGqt8Sswenbdq53XggubiyOsWEEOsISuvg4v+qOG+Y
- cQeTkO4liVLr89vHBD9sxjcRkv7X64Rur2VZb0yMokQzU4lWmj3DA35DRJhCsoeazK
- 3yBxIQutICqn0z96QVYYwLT/QhUWMo9SH12W34p4Anxz/CJBXGUad3EYT6wU419Gkq
- 7PUbjr+jTysFNu8lHSVIweYCtdEZgL+4MZ2AepKRrovjx9fc2VQLH6ePZvBO8ArDdx
- 5at1LLDwuER88dQhKcAJRjM3WVlq2vlHNqeNVLXxh3fTmY7oimiMJTLZIKimumoLLq
- hwzYLp6hYtcEQ==
-Message-ID: <sashiko-outbox-242768@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 15/16] drm/xe/dma-buf: Export a dma_shared_buf
- instead of mapping the buffer
-To: "Alistair Popple" <apopple@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, kvm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-15-b672717c7fc9@nvidia.com>
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-15-b672717c7fc9@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 07:26:48 +0000
+ s=k20260515; t=1796110089;
+ bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=BnMF3WrhlTz7oS6OI5gX1wgCtU1SjP4oeHxk41w1/FjcLd8jA3i8qspMqUh93ZVPc
+ R7Xad5CX4pIKdTJrmiRfkSvx0Ln6+YaXKEV87cqE24XhC5sBDkPVjLZa5qr9sS6UZP
+ TujTrGjBYafeJAVqVrF2POsJXArSRV7PZBME5B7u73+U+DvIswjQlDladQa/a/09pr
+ dapd4UHKlSXpELd5NWyvZav412+rVhfRayK7Fm1fKnltX22xCjfpRc1CY0/pKn82qu
+ 7aWKI5LKqI9fyESipLfwRBCbTAlEX//Ss2Nu+394IS53M+SjF74F00QLCeK53NoA8a
+ b3VE19J2DDmiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 3BF544EC3D;
+ Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH 0/2] accel/rocket: Fix file close and reset with a job on
+ the NPU
+Date: Tue, 01 Dec 2026 07:28:07 +0000
+Message-Id: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBSE4VfRubZldyV5FblgDQ6F9iAl725x+
+ TX9c5HAM4SK6CKPg4WXOUDHEbmhnnsoboPJJCbT2ibKL27Cpjo+IQo6tbmrjW0ACsnq8Q2hKKv
+ fsjcj3PZ+0H0/8SgZT3AAAAA=
+X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110087; l=1043;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=kuGe1XJNYkf5gDcpzyypltnw9shopA6+bAoSOmJTovU=;
+ b=8MT+ybocA8p9MZuiT+MCJAldZEnjjWTAEDDhjKfSwxyXz5L1Vk9+RCaQoCkoXSo2ccByxpM94
+ IpCrRBh+TSDDMvwkeiwUsjcGLBHdfi9T2NZVvKLkQQNLaDX9oqF24Sx
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,115 +99,42 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: aiyengar1990@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/xe/dma-buf: xe_dma_buf_attach() clears peer2peer for
-  iommufd attachments
---
+Patch 2 is the same change as Midgy Balon's RK3568 RFC; see the patch.
 
-commit afc228f35dfc8ad8b39e640599fbccbde0209c02
-Author: Alistair Popple <apopple@nvidia.com>
+Tested on an Orange Pi 5 (RK3588), 7.3 with both patches, KASAN: 70
+SIGKILLs during inference, no job timeout (before: 12 in 10 kills); 10
+faulting jobs, no IOMMU stall timeout or warning (before: 75 and 10),
+also with the next-20261127 rockchip-iommu.c.
 
-drm/xe/dma-buf: Export a dma_shared_buf instead of mapping the buffer
+Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+tested it.
 
-This commit replaces xe_dma_buf_map() and xe_dma_buf_unmap() with
-map_dma_shared_buf() and unmap_dma_shared_buf() callbacks, initializing
-a p2pdma provider for the VRAM BAR so VRAM and system memory buffers are
-exported as dma_shared_buf ranges.
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Arun Iyengar (2):
+      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
+      accel/rocket: Reset the core before detaching its IOMMU
 
-> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_=
-buf.c
-> index 97299ca8f8316..8727ca456f2fb 100644
-> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-> @@ -111,14 +111,14 @@ static void xe_dma_buf_unpin(struct dma_buf_attachm=
-ent *attach)
->  	xe_bo_unpin_external(bo);
->  }
-> =20
-> -static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
-> -				       enum dma_data_direction dir)
-> +static struct dma_shared_buf *
-> +xe_dma_buf_map_dma_shared_buf(struct dma_buf_attachment *attach)
->  {
->  	struct dma_buf *dma_buf =3D attach->dmabuf;
->  	struct drm_gem_object *obj =3D dma_buf->priv;
->  	struct xe_bo *bo =3D gem_to_xe_bo(obj);
->  	struct drm_exec *exec =3D XE_VALIDATION_UNSUPPORTED;
-> -	struct sg_table *sgt;
-> +	struct dma_shared_buf *shared_buf;
->  	int r =3D 0;
-> =20
->  	if (xe_bo_is_purged(bo))
-> @@ -138,49 +138,24 @@ static struct sg_table *xe_dma_buf_map(struct dma_b=
-uf_attachment *attach,
-> =20
->  	switch (bo->ttm.resource->mem_type) {
->  	case XE_PL_TT:
-> -		sgt =3D drm_prime_pages_to_sg(obj->dev,
-> -					    bo->ttm.ttm->pages,
-> -					    obj->size >> PAGE_SHIFT);
-> -		if (IS_ERR(sgt))
-> -			return sgt;
-> -
-> -		if (dma_map_sgtable(attach->dev, sgt, dir,
-> -				    DMA_ATTR_SKIP_CPU_SYNC))
-> -			goto error_free;
-> -		break;
-> -
-> +		shared_buf =3D dma_shared_buf_from_pages(bo->ttm.ttm->pages,
-> +						       obj->size >> PAGE_SHIFT);
-> +		if (!IS_ERR(shared_buf))
-> +			shared_buf->attrs =3D DMA_ATTR_SKIP_CPU_SYNC;
-> +		return shared_buf;
->  	case XE_PL_VRAM0:
->  	case XE_PL_VRAM1:
-> -		r =3D xe_ttm_vram_mgr_alloc_sgt(xe_bo_device(bo),
-> -					      bo->ttm.resource, 0,
-> -					      bo->ttm.base.size, attach->dev,
-> -					      dir, &sgt);
-> -		if (r)
-> -			return ERR_PTR(r);
-> -		break;
-> +		return xe_ttm_vram_mgr_alloc_shared_buf(xe_bo_device(bo),
-> +							bo->ttm.resource);
+ drivers/accel/rocket/rocket_drv.c | 28 ++++++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h |  2 ++
+ drivers/accel/rocket/rocket_job.c | 24 ++++++++++++++++++------
+ 3 files changed, 46 insertions(+), 8 deletions(-)
+---
+base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
+change-id: 20261130-rocket-fixes-e1438ca23bee
 
-[Severity: High]
-Can iommufd ever reach the XE_PL_VRAM0 / XE_PL_VRAM1 path here to map
-VRAM buffers?
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
-When iopt_map_dmabuf() attaches to the dma-buf, it passes
-iommufd_global_device() (a virtual miscdevice, not a PCI device) as
-attach->dev.  In xe_dma_buf_attach(), pci_p2pdma_distance() returns -1
-because find_parent_pci_dev(attach->dev) is NULL:
 
-drivers/gpu/drm/xe/xe_dma_buf.c:xe_dma_buf_attach() {
-	...
-	if (attach->peer2peer &&
-	    pci_p2pdma_distance(to_pci_dev(obj->dev->dev), attach->dev, verbose_p2=
-p_dist) < 0)
-		attach->peer2peer =3D false;
-
-	if (!attach->peer2peer && !xe_bo_can_migrate(gem_to_xe_bo(obj), XE_PL_TT))
-		return -EOPNOTSUPP;
-	...
-}
-
-Clearing attach->peer2peer causes VRAM-only buffer objects to fail
-iommufd import with -EOPNOTSUPP, while buffers that allow XE_PL_TT are
-migrated out of VRAM into system memory and pinned there by
-xe_dma_buf_pin().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-dmabuf_sha=
-red_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com?part=3D15
