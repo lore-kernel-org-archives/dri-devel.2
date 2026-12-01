@@ -2,137 +2,137 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDF7606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42E5606A333
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pJh8+xUL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I/k5YOax
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YKzV8i4t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7FE4910F917;
-	Tue,  1 Dec 2026 14:10:21 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDF1F10F917
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:10:10 +0000 (UTC)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B1D3dsW3377685
- for <dri-devel@lists.freedesktop.org>; Tue, 1 Dec 2026 14:10:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=5eqwc/S1GT9gobTfFHBCYA
- e42WcEyjf6U+7BLvDyIwY=; b=pJh8+xULSGfHUAdelx/4qR1D+RgvKv6qJXPjO+
- sLdWIVXrH9G/53mwvOJz09zFYnbiar1rXNbtnvQF6MGxiqoTQbo8bD9tZp033A7B
- 0MHVi5SSNNWKUNP/meA311RLcGplBv0mcBF737XK+CsJqTxvz+y/PFZw2w/DcEmm
- K6LgoW/bndemOqh4T2GPxs1okzCSbO5LUZaVOx6+NjCBXaxH3Tc1MjcvGvnMduvN
- hJ4713tAQliuBlQm+4odoDXKMK5y761p71fhj5/DgqQVOm+oK9OsxY7LfmcE/cVT
- 1P28eBAI9mMOqEWcJh7mAa60sqH35Bsrfhnhei1YKFgduk7A==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1hg40-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 14:10:09 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f05c68629cso85585655ad.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 06:10:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796134208; x=1796739008;
- darn=lists.freedesktop.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=5eqwc/S1GT9gobTfFHBCYAe42WcEyjf6U+7BLvDyIwY=;
- b=I/k5YOaxxELtOzkd3r4obbuRRK9uDV2KMyCl8+cqTv1Yt05uXIlEHMFWi7huBlMWe/
- mJ6/58u5Dfye3pI3fNEBoTW8XwqBvFvOI0U9ml9D3ytECVHekQlnSiAqSo6p8Mkxm62h
- yugw+5Xa70Pv+fV5A/HirkwmF/9yc4yySKdWDh/hoUScu2ZbwrJE0UHlDf65XDggvw3K
- 1GCOg2XpYEJHBtvcwOUYF9OuA+ZpTsm3WVXlmytRQulUI1HmHUg8NXPCC4NPbi//Oyw3
- HvJQaBBGprDU3LINMbVi3rv0ER6GJBpNNaVMSsfuzAntVDStMEePKBnC4FeBfJS3ZwBF
- kpfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796134208; x=1796739008;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=5eqwc/S1GT9gobTfFHBCYAe42WcEyjf6U+7BLvDyIwY=;
- b=qpTVFvkAG/qb0WHosTv9rk4ID0oBlpWBh4T0zSF/KTjkhuo5WhkS1SCZWYizryvjFL
- RgR9uxtwEZykVr8WiLNyOfaat7ATMkbZl3lsbfFiQbrYmLa/KB5Le15FjePoyyRonsdO
- wO3iF4jIdKpDxkhHHKFNg7dJgeHhTHZX5b9L58yJ7euBWWh/eOpbPE7oFGybaM8ywVus
- PO95WMqL6q3veaYy5yJedCUnqGV0gqYP/9ghcgMkNVTuWNhAFrhpHggFppP/ymH21HHG
- v9yU9l+spr6hfVJBORNocRVbGwSVsJs7b3sV53bjapqDmX+i1aI3e9FtZcKcpde5V6YG
- jUvQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEHzAeS7t34axWC/S4vVWsIW0Hlm/OF6phfqaMBFfOsdjiw8OX0t3WwPutEtdiJ7ynM/uDcBzCjFZE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9NbQYy6w865u26Z+DralHxhDyK3sg/tY5N/FuXWQWP5t5+PPRV
- NFVvtqS0Bj2VsoJuARUeHtiUn4hzWVTiqhZUjUCq/DrbrxIeTu3JOf7wF8t87Oi2g/28W1hvM7B
- eaHUOldTEwPn86/+BJehWfV41cIxPHlTTXMGFBB7aHaPae1udit1QEXHOw5PkjFE2Kj6eWqA=
-X-Gm-Gg: AZFdTZcLcq0zZ1X/T+Xe6AxU1Ehi267pC8GxLYA7D1L6jd5v725w6apKPKxf9cd4hEz
- Eg5HTJ46fPBKbMVArSvPqzs/tMvx/vjex67jrT89Xa7PV0+v03VmIMSYFPVTVzTwrgv0o2KHWiO
- bxJ2TIp7Klk7LUeVb0EnHGoqBdnSdt3zCOW0pNNwXrgbls7x0OCQvXCEoAsh221WTtjl9B5qUuW
- pEKR/v6Gw2/x3iNU/DaVcPlXazKqkOQMoClJdY7EXbVEocfWPjEknoufRQepUxltxDKWqwMTqit
- tQsswjhQXD2+Am/XDOOMVG65RAt+gYt722z4F76Q2BskIJD9F7glnia4tBlWbpS1inTGRVv+9PE
- L7qVVD1AATulS9CY4oUiY+PUHkJKftPVUSBApc8jT3gGl1fVyaPgCq6w5NC0=
-X-Received: by 2002:a17:902:ce82:b0:2ef:ed4d:d694 with SMTP id
- d9443c01a7336-2f03ef3d33amr397917235ad.4.1796134207805; 
- Tue, 01 Dec 2026 06:10:07 -0800 (PST)
-X-Received: by 2002:a17:902:ce82:b0:2ef:ed4d:d694 with SMTP id
- d9443c01a7336-2f03ef3d33amr397916645ad.4.1796134207275; 
- Tue, 01 Dec 2026 06:10:07 -0800 (PST)
-Received: from [10.213.99.236] ([202.46.23.25])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f0c1430b9bsm127922835ad.0.2026.12.01.06.10.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 06:10:06 -0800 (PST)
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 19:40:02 +0530
-Subject: [PATCH v4] misc: fastrpc: map ADSP remote heap into remoteproc
- IOMMU domain
+	by gabe.freedesktop.org (Postfix) with ESMTP id 554AC10F92E;
+	Tue,  1 Dec 2026 14:10:53 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010068.outbound.protection.outlook.com [52.101.46.68])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 844F610F926;
+ Tue,  1 Dec 2026 14:10:46 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kzjmFdXMjWZ2ftHuVFFqn9R6mdtCjEWvPF8DeInEyGt51cj5XhprK0sW8n611SzQ4zbyTIK92t+LK7RMZkYTVscw7cxdvCMDHy6Rkw9+CmoNtDJJWpVGY9Jo5yVLWUL7J0dpolSoFnPhXd/M4xFQX7dKpBG8/ZxN3hrRlLlXrQ+du/X581LQeuG02wThf93PCXtZC8fDuWL/N5QBHMvfVNtZ8Pl70rguHJUrrGnRv88ZDhj8SVsdpvrnHWr47WSqzkcZtNv4IBc7n4g40+xG83Uwd/Evz3BlmN+yFLq1SoDLEDutd+gaI7HX7SVuieXgpGFlBzpax2o+gfyzjK4ufw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4KwJB0FOkY22aFK0gcGVEVqj2PE1GuujLHxGIdJXesQ=;
+ b=iVVuSFjryZN+zU2DpRQ3n1BEEl062scaCjLSW82lV34T/6eAzNsBMvz99Llpv+y9h/MAmi8KQ/7xHCxaAHJf2hHWgHJpRrRtDFiqWoebBO77szdjEkfdnlVuKglUxuUPVE+6NpE+m7DhdR2/mR5YtDXCycoDGyEMHpQYhVrpwu5GiGkh/wBvSxpLF9PCgvhebHSLjaEKTAm2BmPj+qXAoBW6a3vmjvCirIFN0jkpQWX9rUJyBNl+mXk0VIKUAWqF3EoE8T60hRz6MCZfFuQ5ucE0eSHNkkdxwLRYode4/U2M/+qg5Ek/iJR/dzleqrb0EU+ee8u24oT1FViiSPxGfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4KwJB0FOkY22aFK0gcGVEVqj2PE1GuujLHxGIdJXesQ=;
+ b=YKzV8i4t0UuzfXollUokMcLGUVb+ZYzx9ZPFkmKI/scbQ6IgDwfsSwfZL/M2MBrD7b2UJnD+v1Zegykuwyoj1fCbpB1lG6OtDM9uzyCphqiahPJDYLe+3J077ax+C88PN+WLgS+CE7R/ehrkpzM449StumdRsITLyNfuIMdp9Zk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CYYPR12MB8870.namprd12.prod.outlook.com (2603:10b6:930:bb::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 14:10:34 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 14:10:34 +0000
+Message-ID: <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+Date: Tue, 1 Dec 2026 15:10:26 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
+To: Philipp Stanner <phasta@kernel.org>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Shahyan Soltani <shahyan.soltani@amd.com>,
+ Ruslan Vagner <rusya92266@gmail.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Gustavo Padovan <gustavo.padovan@collabora.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org
+References: <20261201091712.716354-2-phasta@kernel.org>
+ <20261201091712.716354-5-phasta@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201091712.716354-5-phasta@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0244.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f5::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-fastrpc-kvm-iommu-v4-b4-v4-1-b83c79d2c541@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIADnVDmsC/22NQQ6CMBBFr2Jm7ZDSVlBX3sO4KMMgVUuxBWJCu
- LtFF25MJpO85P//ZogcLEc4bmYIPNlofZdAbzdAremujLZODFLIIpcix8bEIfSE98mh9c6NOGm
- sNCplZG0OBZW5htTuAzf29Vk+X74cx+rGNKxza6IJ3uHQBjY/g5DlP4NaL7kV1TsSSlC5P/kYs
- +doHpQiWXqwLG+DT/sSzgAAAA==
-X-Change-ID: 20261201-fastrpc-kvm-iommu-v4-b4-33a2da96c714
-To: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, quic_bkumar@quicinc.com,
- quic_chennak@quicinc.com, amahesh@qti.qualcomm.com,
- Tyler Baker <tyler.baker@oss.qualcomm.com>,
- Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-ORIG-GUID: XUc05VBzXkyaOuecNoLmav5igToWMnX0
-X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0ed541 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=LsPkHLYD-RLW9ZWWSBUA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NiBTYWx0ZWRfXzdqvUjqr1Yxp
- HJhWSCq9p29VU97Sl2vbMbQK02eHwC0EVxXIzIm5yaKATKVZMN1+/PBkTqGO8p5Q3GIOkvHQQ0e
- z+pukjAH/2O+6rdlr2fxEwde2BQRQoc=
-X-Proofpoint-GUID: XUc05VBzXkyaOuecNoLmav5igToWMnX0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NiBTYWx0ZWRfX0QLaNdyPa29d
- Y3UPITXb3lRZQAYFPMOXOeJys5n3Qfq+ZpoEwPKLaxB/aRhotfjM6Q560izZkX9cZ/GKrn+H7fQ
- dDG9QScaRrJQCIeYhvQwLl4NLJRhd8vYPlZmQfrbHTpwm6o3UyzkK/GEpO+zUgg15p4BJoSiiCg
- RyPt2GPEYt3tqP+zirpmAlBx/bVzs0+aRtH1AF9bTcLFk0LRJP4jb3Z5uoQ/THabJ9+Gc9AEyJM
- G1wMVcnhZ5B/D9EBlOj36phdlSEeqdudXMr8znSisO1645NAqdb2/NydYpbDT06Gz9zmYjFsVGQ
- UFdS5mb2LPnx3sb4H3dArJXP2PG2fKwkRV/JCUL5rEXZeb6hFta1wGB1083xvK44wfhL0/kxJi2
- 53mW6Bjh1KPWCpVnSRN1qH9/wbpF0vFAG2TcLrOxhN8z26KuS8/LsGHVIpR2puPLhII5iiEL/18
- Xd5ls+PxtNHdMr45pYw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010056
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CYYPR12MB8870:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe65d5e3-b891-40c7-cedc-08df4fb4dd8e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|22082099003|18002099003|261009223027099003|921020|56012099006|260925021311599003|260925022911599003|10067099003|260925021911599003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: QFljgy1KqZ/HujNTU3Y9AQxxWoCcl8DSfPcPAFUGzAuO3WNtMjDrVknWqaKhiLcNKkOEb/6e1wsWDFBvKDWf9Rs7cx2e7oZmY8FNfatR2N8bxxL4WpfeswZLSO7KJ0fMw300dxvdzjdHRGKJz6drMKs3ng5Ha0ZBEnLzuY+ZqajntMHC5/C0Ds9fajia0KoQ0APMJ+uzUeacp55fEJDU6uqSHxLObaH8D5Apvv5VHHQtQHgUJPIXyPDy5If0gKO1THAkE2cy3ztAkqTiVaMEO9LSnvUN2VAFywQSNWmRWhEzuiWr09ES3UUstCZ3Iim/YWUShjpD4n4s9YxLoxsQdd5C23n1VlB0lLv5tkhtUIsfl3TtMYQ/MY12xeG2v8qUxYlaDr1lrsWB1ZMyGfah80S56VVMLLiXBanDZmaKNaO/DzLj2FSDLB2SiqwCMTUXVLj8zokPxdyvKxfJ8RPPG2e/g5Gel8WieRB6peaG/dNyUihcqj832PtBNIItyf4qB8R1mNeGKpBobgNGo70Vvc2eGHfGwkG3UYvvZki/HrqKZTbJjOsRUyRC5k4TVhRcLsSQTRs2pQI5FlJ+h7XkA6xq07jr40HYuuKpjDpXVSsqXg5WGFywGgYpJ1knHUP2qyeoVMWjrbZWcUuUGxTqRv+Q8tKo5phU1q3l9flzJPx/QaIn2Q1fuNSv/jbJIhwASuVp38WlrCU5P1XXKkONQQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(22082099003)(18002099003)(261009223027099003)(921020)(56012099006)(260925021311599003)(260925022911599003)(10067099003)(260925021911599003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TVAxVUpWa295WGplVzRoc0h0a0VQQ01qK3dPbHpiQ3R0RC94c3ZIRmduN0l5?=
+ =?utf-8?B?bitBREIyZ0xyM0JnTTRFSkRSZUowSU9JMmM1RXJuMTZrNDZOS1FsTEtOMVhT?=
+ =?utf-8?B?WVdDNU14YS85cit5bUZJTUFqdm1sUVVnR3BndnNoa0xBbnU2UEZLVFRJc1Vo?=
+ =?utf-8?B?QnE0T1lqc3NsWmltNXVjM092ODZtNm92Q0RBbGRiL0JQQ1FvUEpncWI0UjNG?=
+ =?utf-8?B?TzRVb2VvckV5bTh6cjVyWWFMRXlsdTBQZHppS25WSkhJY0FiSXZybDBBSEdQ?=
+ =?utf-8?B?Vlk1WFFaZ1VQcDhoeWs5ek5LYTdSbC9wMU5hdUlROCtRM0dwTmVSeVZBZElU?=
+ =?utf-8?B?SG9UaHhwWFVQYkRwRklDQ1JUQmY1dW5wbVRzMVNwdTY2L2RhMzVCaEhXcjRX?=
+ =?utf-8?B?Q3BRa0dIWGlBRVRiMHd2Y3FyZTJmMlpTNTE3WHNVaGF3dmxUTy92ZnBZKzYy?=
+ =?utf-8?B?YjEwZWdXd241RkRqM1dvOUsyTE5RSlM3cVF0TWdPeWMyZ0dLSTgrMWNPL01K?=
+ =?utf-8?B?dUQ3WDVoV1ZDbG5LVWJnTGFiQlh3OTZZSnZaMllhdGJyOUxxbXZ6cTJIVHZu?=
+ =?utf-8?B?T3oxaDNqTjJ5MzZDaVk5eFgrd0hlckRtUmJuZE5wd284amJjbC9RR3ZSdW5h?=
+ =?utf-8?B?dGVvWXR4RXBvbjRBbGNPRHhXY2loR04rc2R6ekpVRlZkcDdmWFJRNjl4dXRP?=
+ =?utf-8?B?RWRidURnMVI1VkpHUmZsbXRCZFQ2ZGl3aHZrU2RRMXd0VldYZ3NjQWpFM2w1?=
+ =?utf-8?B?Sng4TGptYThzN1NJRjJmSEFSTzE4Q3lROERWOTFYdDlIOWFYVkQycWw0NUFX?=
+ =?utf-8?B?VTBJMVo3Z0JCckQwcmpteno4cGZySDBqSk1VSlc5MEQ1Sm9OQzhWdmV3VEZK?=
+ =?utf-8?B?UThlMUVyMjQrYytBQmk0SWlHU2p1QnQzOFF1dWFaSmNsUWNsMHdYa0ZTdmI0?=
+ =?utf-8?B?SE1DakhUZnpsNktGQmtyTFNJN1FySXFUV0ZEZjdwK1pwZjV2Y0cvSlFTUGhN?=
+ =?utf-8?B?VnZKMmVReVNtTFdMSWVzdE14TGI1UzlXdDNmNzhQUWdjYnBqK3lmeDNmelhr?=
+ =?utf-8?B?UW9RcHFsYVZFTCtxcGNvVlNPSEZsVjNXWDVxYUxLRnNmR0lDeDdkL3RQSWJ0?=
+ =?utf-8?B?akZEY1Y1bnRZc1NWUW1HV1ZWd29qSkZOTHdXbTZ1dm9GaVNkQXpzWE02Rjc5?=
+ =?utf-8?B?NWpvckJCZVJHakpvN3lUZXZJNVVzMStrd3l3NzQyb28vYTFkd0kxNzlZbG90?=
+ =?utf-8?B?Nm12SXE3VGIwMms2MmRSdTZGbWNFQ1BBTW5YMVBnUHhSVW9LYXIwODI4emJW?=
+ =?utf-8?B?ajgwbkpuV1U5YmMzNlZNQXRKMVM3YkNFY3lCM25YbGh0VVN5cTRkekQ4ZDZ0?=
+ =?utf-8?B?aFJBdVlES0JMaWNlUmFCRTJwL2E5N2JDSDBRSkpieUt4N21rN3lnUWo1M2Ji?=
+ =?utf-8?B?NXp4RUpuSWNqd1FyQVA1N1BmUk9ZNjlZd20xeGZsN0tvYkRtT084Y3dMekM4?=
+ =?utf-8?B?UjVPdGNmdkxsK2tKd3dhMFZuNG5OTVM2bEpJS3VmRVFlVGxUMHhXSnFjYjdt?=
+ =?utf-8?B?UFhkOHB1MDJvWVBvckIxeEhkOHhDekNYb0xUNElFM3BZVTEvb1VtSUgzS3Zw?=
+ =?utf-8?B?aTg4Y0RxdkJ1M0Q4VWFvQWlMSnN1MEdVUHR5R0theCtVaGxvaS9RMDRlSWVT?=
+ =?utf-8?B?QzVBN2wyQU1BTTlEWU9TWjFPbDFnUjVwWmp3WnVKeS9kNUd5bXNQVVJESEk3?=
+ =?utf-8?B?dGVsZll4OW5DcS93b1haRExHL2hsWlpNeFpibnlxZWtuMEJSRVM0NlVodWMv?=
+ =?utf-8?B?NjhlYVpqdFVnZ285cjlSMjNQRS8za0lhL0I0WFBuNW04ZVk1SXU2Skc1Umdk?=
+ =?utf-8?B?aDJOS2hsa0w3YU5CeXk3b3BndE8zNWpma3hRV0pjMG1YVElTQlEzTjBxU3Yy?=
+ =?utf-8?B?Wi9HMFdrYlFwYmsyOFlFVFJsRDlKOWNwRVRqcXl1djl1RGxWTDk3RlJiSVlU?=
+ =?utf-8?B?ZDZ3NEdQUXpaVTJ4N29RUUtMbDRYbWhDZTBEN25TWUZyamV1T1YrVGxhbk8w?=
+ =?utf-8?B?amRRK2V1Z0JVYWVWVlplbDROSzRJTUM0YjhYYndIQ2hNL2VSMkxrSlpjNFhX?=
+ =?utf-8?B?SDRSaHk5dVk5NElMeit1dkpOc1dacm1SWHpKNk5oTkE4WHNYcHM1N2hKaS9T?=
+ =?utf-8?B?bmk4VG11bWtOUGhpS3F2N1lsRFBUMHhYSThBRit5TW42YitxM0VYYmZNSjRP?=
+ =?utf-8?B?UjVaUUY5ejNNNWRkZEVlcjdTRDU3WFl2U0RYazFkTDd3NlJjeFAwaDhRblpz?=
+ =?utf-8?Q?bAZzhO6QOjSDkf+itr?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe65d5e3-b891-40c7-cedc-08df4fb4dd8e
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:10:34.5527 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: boE/HLJd2QeROhGLV3wvkc2oflxCDA3L8M3bGiE9C/YoWVOilmx+QfaRqybig6b4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8870
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -144,261 +144,55 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Qualcomm platforms without Gunyah/QHEE, the kernel runs at EL2
-without a separate hypervisor to manage inter-VM memory access
-control.  In this configuration the remoteproc is assigned its own
-IOMMU domain, and any memory carveout the DSP must access requires
-an explicit mapping into that domain before the DSP can reach it.
+On 12/1/26 10:17, Philipp Stanner wrote:
+> dma_fence timestamps could so far be written and read without any memory
+> ordering, a bug that presumably got overlooked because x86 is strongly
+> ordered.
+> 
+> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+> to be read as true before the union containing the timestamp actually
+> gets the timestamp set. Thus, amdgpu could interpret the list-head
+> pointer in the union as a timestamp value by accident.
+> 
+> Fix amdgpu's manual timestamp evaluation with test_bit_acquire().
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: af0b54167009 ("drm/amdgpu: Convert to common fdinfo format v5")
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> index 2f0349233695..415f23aa08a0 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> @@ -177,11 +177,11 @@ static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
+>  
+>  	/* When the fence is not even scheduled it can't have spend time */
+>  	s_fence = to_drm_sched_fence(fence);
+> -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
+> +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
 
-The existing code calls qcom_scm_assign_mem() to transfer ownership
-of the ADSP remote heap carveout from HLOS to the DSP VM.  This SCM
-call is only meaningful when a separate hypervisor (e.g. Gunyah) is
-present to enforce inter-VM memory access control.  On platforms
-without such a hypervisor, the carveout must instead be mapped into
-the remoteproc's IOMMU domain via an identity mapping (IOVA == PA)
-using iommu_map().  Without this mapping the DSP triggers an SMMU
-translation fault when accessing the remote heap during audio PD
-static process creation.
+That one looks unnecessary to me because we don't really care about the timestamp value.
 
-Detect whether the remoteproc has an IOMMU by checking for the
-"iommus" property on the remoteproc DT node and store the result in
-a new use_iommu_map flag in fastrpc_channel_ctx.  When the flag is
-set, map the carveout into the remoteproc's IOMMU domain instead of
-calling qcom_scm_assign_mem().  Introduce fastrpc_remote_heap_map()
-and fastrpc_remote_heap_unmap() helpers to encapsulate the IOMMU
-domain lookup and map/unmap operations, and a shared
-fastrpc_remote_heap_release() helper that tears the mapping (or SCM
-assignment) back down, used both from fastrpc_rpmsg_remove() and
-from fastrpc_rpmsg_probe()'s error path.
+Christian.
 
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
----
-Changes in v4:
-- Rebased.
-- Link to v3: https://lore.kernel.org/r/20261027-fastrpc-kvm-iommu-v3-v3-1-f3cd5c030c78@oss.qualcomm.com
-- Link to v2: https://lore.kernel.org/r/20261001-fastrpc-kvm-iommu-v2-v2-1-6c32ad6f662f@oss.qualcomm.com
-- Link to v1: https://lore.kernel.org/r/20260618-audio_fix_clean_v3-v1-1-ec1ee66fe455@oss.qualcomm.com
----
- drivers/misc/fastrpc.c | 149 ++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 130 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 56284a7e42ca..2a5f21d0a3a6 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -8,6 +8,7 @@
- #include <linux/dma-mapping.h>
- #include <linux/dma-resv.h>
- #include <linux/idr.h>
-+#include <linux/iommu.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
- #include <linux/module.h>
-@@ -324,6 +325,8 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	/* set when remoteproc has an IOMMU; use iommu_map instead of hyp_assign */
-+	bool use_iommu_map;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -2629,9 +2632,120 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
- 
-+static struct device_node *fastrpc_get_rproc_node(struct device_node *node)
-+{
-+	struct device_node *parent, *rproc_node;
-+
-+	parent = of_get_parent(node);
-+	if (!parent)
-+		return NULL;
-+
-+	rproc_node = of_get_parent(parent);
-+	of_node_put(parent);
-+
-+	return rproc_node;
-+}
-+
-+static int fastrpc_remote_heap_map(struct device *rdev,
-+				   struct device_node *rproc_node,
-+				   phys_addr_t addr, u64 size)
-+{
-+	struct platform_device *rproc_pdev;
-+	struct iommu_domain *domain;
-+	int ret;
-+
-+	rproc_pdev = of_find_device_by_node(rproc_node);
-+	if (!rproc_pdev) {
-+		dev_err(rdev, "failed to find remoteproc platform device\n");
-+		return -ENODEV;
-+	}
-+
-+	domain = iommu_get_domain_for_dev(&rproc_pdev->dev);
-+	if (!domain) {
-+		put_device(&rproc_pdev->dev);
-+		dev_err(rdev, "no IOMMU domain for remoteproc\n");
-+		return -ENODEV;
-+	}
-+
-+	ret = iommu_map(domain, addr, addr, size, IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
-+	if (ret)
-+		dev_err(rdev, "failed to map remote heap phys=0x%llx size=0x%llx err=%d\n",
-+			(u64)addr, size, ret);
-+
-+	put_device(&rproc_pdev->dev);
-+	return ret;
-+}
-+
-+static void fastrpc_remote_heap_unmap(struct rpmsg_device *rpdev,
-+				      phys_addr_t addr, u64 size)
-+{
-+	struct device_node *rproc_node;
-+	struct platform_device *rproc_pdev;
-+	struct iommu_domain *domain;
-+	size_t unmapped;
-+
-+	rproc_node = fastrpc_get_rproc_node(rpdev->dev.of_node);
-+	if (!rproc_node) {
-+		dev_warn(&rpdev->dev, "failed to find remoteproc node for heap unmap\n");
-+		return;
-+	}
-+
-+	rproc_pdev = of_find_device_by_node(rproc_node);
-+	of_node_put(rproc_node);
-+	if (!rproc_pdev) {
-+		dev_warn(&rpdev->dev, "failed to find remoteproc platform device for heap unmap\n");
-+		return;
-+	}
-+
-+	domain = iommu_get_domain_for_dev(&rproc_pdev->dev);
-+	if (!domain) {
-+		dev_warn(&rpdev->dev, "no IOMMU domain for remoteproc during heap unmap\n");
-+		put_device(&rproc_pdev->dev);
-+		return;
-+	}
-+
-+	unmapped = iommu_unmap(domain, addr, size);
-+	if (unmapped != size)
-+		dev_warn(&rpdev->dev, "partial/failed heap unmap: requested=0x%llx unmapped=0x%zx\n",
-+			 size, unmapped);
-+
-+	put_device(&rproc_pdev->dev);
-+}
-+
-+static void fastrpc_remote_heap_release(struct fastrpc_channel_ctx *cctx,
-+					 struct rpmsg_device *rpdev)
-+{
-+	if (!cctx->remote_heap_size)
-+		return;
-+
-+	if (cctx->use_iommu_map) {
-+		fastrpc_remote_heap_unmap(rpdev, cctx->remote_heap_addr,
-+					  cctx->remote_heap_size);
-+	} else if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		int err, i;
-+		struct qcom_scm_vmperm dst_perms;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
-+					  cctx->remote_heap_size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err)
-+			dev_err(&rpdev->dev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
-+	}
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 				     struct device *rdev, u32 domain_id)
- {
-+	struct device_node *rproc_node;
- 	struct resource res;
- 	u64 src_perms;
- 	int err;
-@@ -2658,6 +2772,19 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 	if (domain_id == ADSP_DOMAIN_ID) {
- 		cctx->remote_heap_addr = res.start;
- 		cctx->remote_heap_size = resource_size(&res);
-+
-+		rproc_node = fastrpc_get_rproc_node(rdev->of_node);
-+		if (rproc_node)
-+			cctx->use_iommu_map = of_property_present(rproc_node, "iommus");
-+
-+		if (cctx->use_iommu_map) {
-+			err = fastrpc_remote_heap_map(rdev, rproc_node, res.start,
-+						      resource_size(&res));
-+			of_node_put(rproc_node);
-+			return err;
-+		}
-+
-+		of_node_put(rproc_node);
- 	}
- 
- 	if (!cctx->vmcount)
-@@ -2813,10 +2940,12 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_remote_heap_release(data, rpdev);
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_remote_heap_release(data, rpdev);
- 	kfree(data);
- 	return err;
- }
-@@ -2840,25 +2969,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_remote_heap_release(cctx, rpdev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
-
----
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
-change-id: 20261201-fastrpc-kvm-iommu-v4-b4-33a2da96c714
-
-Best regards,
---  
-Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+>  		return ns_to_ktime(0);
+>  
+>  	/* When it is still running account how much already spend */
+> -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+> +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+>  		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+>  
+>  	return ktime_sub(s_fence->finished.timestamp,
 
