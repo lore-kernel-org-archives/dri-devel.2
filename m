@@ -2,80 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0BD606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0D0606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dysG61C6
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VyhCUo3R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A586A10FFD2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E77FA10FFD5;
 	Wed,  2 Dec 2026 09:30:27 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 074D210E3A2
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:38 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso914258f8f.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=arduino.cc; s=google; t=1796130756; x=1796735556; darn=lists.freedesktop.org;
- h=content-type:mime-version:references:in-reply-to:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=886zc6Hyw36LqYZmwNICWoXDOL2SJ+Hf6uUcI+fzHf0=;
- b=dysG61C6h+NkmV9tRzxMjFJglnJqkhOkzWEJT6I8PaqPeB+s5qpIWW1ebBZwkF0F0r
- 5kEZWPlgxWYPWhHVZXJP/OPkfAphnXJ3viD+oDiErbEo7ZDdR/msQRbidYoqd10mgNUe
- mrF0dX78liADYC8OO0WV6iUsJd86+13smrJ7c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796130756; x=1796735556;
- h=content-type:mime-version:references:in-reply-to:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=886zc6Hyw36LqYZmwNICWoXDOL2SJ+Hf6uUcI+fzHf0=;
- b=ivi9nYljR8XnzfHnKVmALwJNuV9MRC4OtXtl2KynsHb9CR5iW+cjBMVUAKr2+I/3AW
- QHKT7Ypqwa2lP1B5vD84aVbwbndURx00B/cjmFZGhwlh5PAwuSLAPCMl5yUA7zbT0DYv
- jkjV7/nMI6K4V8jWk2nsd/XXOxMYxmBzV+OiR9uFeWzMJgg+xXc8mfP00AYsuPuCMpOt
- tcFm3+x0p2i4YRn2kHklqoqzQDvE/hVIAWxc8rwMROWrgHv9QYDxf66UTdTUgw6wzRzG
- RjEH3B8NPYMx0uiX77inTWYYI4y0PW/MwkrIN5z1ubWaOxD23Wlcmebctwa/0cJ6r9Ph
- Ciiw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFgL3Pxe0vpS0ZED2InOQpyLlvdG/xEcDyA9v0mpJj74l4nsyFUSb4cE6SlcnIk7G237eqZQl2n/iM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z99fSYh9XjdpTxP/zC7TfKOZ3dXPAxln0xZR9UlziO3chPXkJ+k
- aw+Q961XwRAviIeZyNBXe89KcBnrgCUDBYEwRgY4BIpZfp8SYCjXyAXhsc43jl0D81LUwTzEf7e
- PsgFUsK5lrti86mDP3wJJkwzYvY9Ird6KcW+nVoX2zruYE0Ab6MNvMjWerw2lC+M=
-X-Gm-Gg: AZFdTZdBTN/8/ThALtTLfEBw1XKQ8oETZ4OddT9i3JCwVJ0GDCTDCJyUY/zHx6HpFup
- R/8LT0O1YeyvPCm0B9YiA+tYxD2Rbgf5a/duCj75iX+/iE8QgsICmjnf5/RQuYt/uiZzqJApOyH
- 1pe8/D22t5o/jb5GmZ6HnLW76MaGT0Pk3k2O3c2H2ow8DRYjDaDHToZT8by9/fZ9uS3bBVfSvLO
- Zoseo3tSdLRBVYLYTHgBsHOgAyaaQzw7mJXAczxam1kEuRVcugPNqmlcKArSsiM0VoohVvF/Oiz
- N7RsdoQo5YeGwzGlCyWEd7EzZVB3wXOTILiHhWHv2dxQvszD9BizmVMW2SawON6UMVQhmvo4Edp
- x+sPiXcrDvlgrCVFcaBi3NPO5lEhqD3Vh1ZOVFt0jnO3YTxbkDE5fi7hIWNGYXFJoRR3Rp9+av7
- zSDYJZQswYCZSqO8Bs+JznTbr44vL/9tijJ1eRA1V3rZbGBU/Obnv8Z9YG3A+IY/da9fw3oUokO
- GfKb48ALU89TlEYYN+2SWy1GNPDG03co8fYXBSYK7Yy7R/jdnOkNtm7GWOqoi5n0JAG47Rdfzry
- Zb0Ti0SRxxyn0+CtyKjaRSnqVB00tp+BFq6hqsQb/RVFJf3SYAIvMM2oJ3ZxVw==
-X-Received: by 2002:adf:e010:0:20b0:492:b221:ac38 with SMTP id
- ffacd0b85a97d-4abb2ce4bb5mr54483631f8f.26.1796130756317; 
- Tue, 01 Dec 2026 05:12:36 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:12:36 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>
-Subject: [PATCH 6/6] arm64: dts: qcom: qrb2210-arduino-imola: add DP audio
- playback
-Date: Tue,  1 Dec 2026 14:12:09 +0100
-Message-ID: <20261201131212.161224-7-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 45CED10FA92
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:54:53 +0000 (UTC)
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+ by mailout2.samsung.com (KnoxPortal) with ESMTP id
+ 20261201165451epoutp02c908cf3f2b6ca8e463594c06d693d2b4~tL4j0sJAC1579615796epoutp02g;
+ Tue,  1 Dec 2026 16:54:51 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com
+ 20261201165451epoutp02c908cf3f2b6ca8e463594c06d693d2b4~tL4j0sJAC1579615796epoutp02g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796144091;
+ bh=K7Pdg5wcWiQ3O08oeW/9M8te335aPlX8RXICvj8n5DI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=VyhCUo3RowoH8i8pfCb021lS8GTXhKrSVlIblE7bnvL53TcRRuTwPGg9HGIzbVF+7
+ qyFZq3H0271/3EXIetIesLV25nnqd/qbOmIbYzMl6aEbVdcMthd5sUHNOEIOB6rX6d
+ ryNbcqsRUUwp2s0FzJw6kEOUDovDpw2k78SpEz2w=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+ epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+ 20261201165451epcas5p13e2f052fd0ff55b62832a1c87b11a23b~tL4jYrDmn0945309453epcas5p1X;
+ Tue,  1 Dec 2026 16:54:51 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.87]) by
+ epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6SV3S6xz2SSKY; Tue,  1 Dec
+ 2026 16:54:50 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+ epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879~tLLCaOz3n0510005100epcas5p2X;
+ Tue,  1 Dec 2026 16:02:43 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+ epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160239epsmtip13324710b1a3ffc68fa57aa351629693c~tLK_UVzi00808208082epsmtip1m;
+ Tue,  1 Dec 2026 16:02:38 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+ <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+ Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+ Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+ <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+ <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+ <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+ Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Anuj Gupta
+ <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 07/13] io_uring/dma-buf: get rid of struct io_buf_dma
+Date: Tue,  1 Dec 2026 21:29:27 +0530
+Message-Id: <20261201155938.3028275-8-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879@epcas5p2.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -88,148 +89,138 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+From: Pavel Begunkov <asml.silence@gmail.com>
 
-The UNO Q drives DisplayPort over its USB-C port through an ANX7625
-bridge. The bridge takes audio on an I2S input wired to the LPASS
-Secondary MI2S interface, data on SD0.
+After the previous patch, struct io_buf_dma only holds the
+dma_buf_io_ctx, so use the context directly.
 
-Describe that path: make the ANX7625 a DAI provider, give Secondary
-MI2S its data line, select the LPI I2S2 pins, and add a DP playback
-link to the sound card.
-
-The ANX7625 takes standard I2S with its channel length fixed to 32
-bits, so the link sets a 32-bit cpu slot width. The link name matches
-the one used on RB1, and a MultiMedia4 frontend is added because the
-qcm2290 UCM configuration plays HDMI/DP audio on it.
-
-The DSI lanes also go to a panel connector. A panel there takes DSI0
-away from the ANX7625, which then does not register its DAI, and the
-whole sound card fails to probe. Label the DP link and build the DTB
-with symbols, so that a panel overlay can disable the link.
-
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+Fixes: 62e4bf5b25d44 ("io_uring/rsrc: add dmabuf backed registered buffers")
+Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile             |  1 +
- .../boot/dts/qcom/qrb2210-arduino-imola.dts   | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
+ io_uring/dma-buf.c | 16 ++++------------
+ io_uring/dma-buf.h | 16 ++++++----------
+ 2 files changed, 10 insertions(+), 22 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..21248c7525c9 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -277,6 +277,7 @@ qcs9100-ride-r3-el2-dtbs := qcs9100-ride-r3.dtb lemans-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-r3-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qdu1000-idp.dtb
-+DTC_FLAGS_qrb2210-arduino-imola := -@
- dtb-$(CONFIG_ARCH_QCOM)	+= qrb2210-arduino-imola.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qrb2210-rb1.dtb
+diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
+index fe735a8773b7..a1fc34c0c044 100644
+--- a/io_uring/dma-buf.c
++++ b/io_uring/dma-buf.c
+@@ -2,17 +2,14 @@
  
-diff --git a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-index e99d2a56dc28..0754f3271496 100644
---- a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-+++ b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-@@ -112,6 +112,8 @@ multi-led {
+ static inline void io_release_dmabuf(void *priv)
+ {
+-	struct io_buf_dma *bd = io_priv_to_dmabuf(priv);
+-
+-	dma_buf_io_ctx_release(bd->ctx);
+-	kfree(bd);
++	dma_buf_io_ctx_release(io_priv_to_dmabuf(priv));
+ }
  
- 	sound {
- 		compatible = "qcom,qrb2210-sndcard";
-+		pinctrl-0 = <&lpi_i2s2_active>;
-+		pinctrl-names = "default";
- 		model = "Arduino-Imola-HPH-LOUT";
- 		audio-routing =	"IN1_HPHL", "HPHL_OUT",
- 				"IN2_HPHR", "HPHR_OUT",
-@@ -133,6 +135,23 @@ platform {
- 			};
- 		};
+ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 			struct io_uring_regbuf_desc *desc,
+ 			struct io_mapped_ubuf *imu)
+ {
+-	struct io_buf_dma *bd = NULL;
++	struct dma_buf_io_ctx *dmabuf_ctx;
+ 	struct file *target_file = NULL;
+ 	struct dma_buf *dmabuf = NULL;
+ 	int ret;
+@@ -27,10 +24,6 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 	if (desc->uaddr || desc->size)
+ 		return -EINVAL;
  
-+		dp_audio_link: hdmi-i2s-dai-link {
-+			link-name = "HDMI/I2S Playback";
-+
-+			codec {
-+				sound-dai = <&anx7625 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6afedai SECONDARY_MI2S_RX>;
-+				dai-tdm-slot-width = <32>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6routing>;
-+			};
-+		};
-+
- 		hph-capture-dai-link {
- 			link-name = "Headphones Capture";
+-	bd = kzalloc_obj(*bd);
+-	if (!bd)
+-		return -ENOMEM;
+-
+ 	target_file = fget(desc->target_fd);
+ 	if (!target_file) {
+ 		ret = -EBADF;
+@@ -47,20 +40,19 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 		goto err;
  
-@@ -204,6 +223,14 @@ cpu {
- 				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>;
- 			};
- 		};
-+
-+		mm4-dai-link {
-+			link-name = "MultiMedia4";
-+
-+			cpu {
-+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+			};
-+		};
- 	};
+ 	ret = dma_buf_io_ctx_create(target_file, dmabuf, DMA_BIDIRECTIONAL,
+-				    &bd->ctx);
++				    &dmabuf_ctx);
+ 	if (ret)
+ 		goto err;
  
- 	vreg_anx_30: regulator-anx-30 {
-@@ -256,6 +283,7 @@ anx7625: encoder@58 {
- 		vdd10-supply = <&pm4125_l11>;
- 		vdd18-supply = <&pm4125_l15>;
- 		vdd33-supply = <&vreg_anx_30>;
-+		#sound-dai-cells = <1>;
- 		analogix,audio-enable;
- 		analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
- 		analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
-@@ -337,6 +365,21 @@ &pm4125_vbus {
- 	status = "okay";
- };
+ 	imu->len = dmabuf->size;
+ 	imu->release = io_release_dmabuf;
+-	imu->priv = bd;
++	imu->priv = dmabuf_ctx;
+ 	imu->flags = IO_REGBUF_F_DMABUF;
+ 	imu->dir = IO_BUF_DEST | IO_BUF_SOURCE;
+ 	dma_buf_put(dmabuf);
+ 	fput(target_file);
+ 	return 0;
+ err:
+-	kfree(bd);
+ 	if (target_file)
+ 		fput(target_file);
+ 	if (dmabuf)
+diff --git a/io_uring/dma-buf.h b/io_uring/dma-buf.h
+index eb4ce2348be2..952e254034bf 100644
+--- a/io_uring/dma-buf.h
++++ b/io_uring/dma-buf.h
+@@ -7,16 +7,12 @@
  
-+/* Secondary MI2S uses SD0 for audio on the ANX7625 DP bridge */
-+&q6afedai {
-+	dai@18 {
-+		reg = <SECONDARY_MI2S_RX>;
-+		qcom,sd-lines = <0>;
-+	};
-+};
-+
-+/* The qcm2290 UCM plays DP audio on MultiMedia4 */
-+&q6asmdai {
-+	dai@3 {
-+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+	};
-+};
-+
- &qupv3_id_0 {
- 	status = "okay";
- };
+ #include "rsrc.h"
+ 
+-struct io_buf_dma {
+-	struct dma_buf_io_ctx		*ctx;
+-};
+-
+-static inline struct io_buf_dma *io_priv_to_dmabuf(void *data)
++static inline struct dma_buf_io_ctx *io_priv_to_dmabuf(void *data)
+ {
+ 	return data;
+ }
+ 
+-static inline struct io_buf_dma *io_buf_to_dmabuf(struct io_mapped_ubuf *imu)
++static inline struct dma_buf_io_ctx *io_buf_to_dmabuf(struct io_mapped_ubuf *imu)
+ {
+ 	return io_priv_to_dmabuf(imu->priv);
+ }
+@@ -40,16 +36,16 @@ static inline int io_attach_dmabuf_map(struct io_kiocb *req,
+ 					unsigned issue_flags)
+ {
+ 	bool nowait = issue_flags & IO_URING_F_NONBLOCK;
++	struct io_mapped_ubuf *imu;
+ 	struct dma_buf_io_map *map;
+-	struct io_buf_dma *bd;
+ 
+ 	if (!(req->flags & REQ_F_DMABUF))
+ 		return 0;
+ 	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
+ 		return -EOPNOTSUPP;
+ 
+-	bd = io_buf_to_dmabuf(req->buf_node->buf);
+-	map = dma_buf_io_get_map(bd->ctx, nowait);
++	imu = req->buf_node->buf;
++	map = dma_buf_io_get_map(io_buf_to_dmabuf(imu), nowait);
+ 	if (unlikely(IS_ERR(map)))
+ 		return PTR_ERR(map);
+ 	req->dmabuf_map = map;
+@@ -64,7 +60,7 @@ static inline int io_import_dmabuf_map(struct io_kiocb *req,
+ {
+ 	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
+ 		return -EOPNOTSUPP;
+-	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu)->ctx,
++	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu),
+ 						 req->file)))
+ 		return -EBADF;
+ 	io_req_set_flags(req, REQ_F_DMABUF);
 -- 
-2.56.1
+2.47.3
 
-
--- 
-
-
-
-
-
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
