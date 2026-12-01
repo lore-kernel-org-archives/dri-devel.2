@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02EC2606A325
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817FA606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:01:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ly4pVzu5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLEs8G6I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6853810FA83;
-	Tue,  1 Dec 2026 16:01:31 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DFFE610FA83;
- Tue,  1 Dec 2026 16:01:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5D8010FA86;
+	Tue,  1 Dec 2026 16:01:43 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BB5910FA84;
+ Tue,  1 Dec 2026 16:01:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140886; x=1827676886;
+ t=1796140897; x=1827676897;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=yIs+Duth0mEEI9zKKkqxWhkQbqxwL+a1UGKsCWufv28=;
- b=ly4pVzu5346a0cNPjRsB8aYbxY8DWP8dJ5xyKG5DJB8OWG6PsRkD4cUb
- gj7W4Tu/yGTBnpid3zRWqGoofvZynn+gFnZC1GLMFPyhiaiuV8xiZyhJ6
- AbEVTkZEC/06/vHdVdRLYe91kESfJw1/X022SOxQXMNvTQr3PfVzjGD04
- ThMTC3y3iIx9hFQn/4ncDH0EnSdpVeXJmc/ReolBLJVqfGdAZS2s+FaUj
- WkHU7xRq8Bw4t97nxYhm4ZSwQ25AmBNlPribglguqmtoKo+GPX695KZ0T
- aV04S4jnA+qLIKprsUo3UxY9JVoqmEM90g3hd5y2u4nowgBwJRvG6dANO w==;
-X-CSE-ConnectionGUID: ehwXPW58RqSqvoLoN3bsqg==
-X-CSE-MsgGUID: wBQHC/iYSTaix/OVD9dVbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4991358"
+ bh=CD+54LYdQIiPHom2AFOtwNG1Q8XACTZiFzAHTye93C4=;
+ b=OLEs8G6I6HXTZjAptZHfVAGrHtcSB9nPypGM/BeY1SqOQ7IYNzs+3k7w
+ DwcqKVY5k8lgN6GVGepJXQ/R13ldlAiEj7TG6upOECUpq5ySOGAYylCie
+ pV4JXqnOkDlYh1cz76W5o+FmrIfLjFD0t1QQJEvYG5zPzT72T2FDGim77
+ /mv3eDs+YoA7IJkrty10T1mKIffsZoYofj1fDUU3fw68CbSDh7IFMX6ZO
+ 4IEcXZCeNTQ8m0zxNfs/I3Pjl1ZoaFaiZ3BNz3TLkUPyMLZDlvHlDTlp5
+ ICpkd1xmoPlSuZ1YbeQn+mG47JNmNzu8h84lnt5LmZeti6bZdaX2U9lop w==;
+X-CSE-ConnectionGUID: f/ROHuszSwmcw/Dxxr24pA==
+X-CSE-MsgGUID: jWI04GN7RAaFZ+z/qSj4DA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5098443"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4991358"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:01:25 -0800
-X-CSE-ConnectionGUID: QkdplbxfRdeZ1+YLhaBhzg==
-X-CSE-MsgGUID: zwWRnWszSAy6UOnvEhOCrw==
+   d="scan'208";a="5098443"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 08:01:37 -0800
+X-CSE-ConnectionGUID: +fwEPXE1RaSL0RXwCNp4Fg==
+X-CSE-MsgGUID: YrmP3NAHSkG4qn3aGVNh0w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4730811"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13399642"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:01:17 -0800
+ 01 Dec 2026 08:01:30 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -61,10 +60,9 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 11/15] resource: Make resource_lock and resource tree
- traversal available
-Date: Tue,  1 Dec 2026 17:58:35 +0200
-Message-ID: <20261201155844.2278-12-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 12/15] resource: Add release_resource_locked()
+Date: Tue,  1 Dec 2026 17:58:36 +0200
+Message-ID: <20261201155844.2278-13-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
@@ -91,107 +89,57 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Code that needs to look at the resource tree to decide whether it can
-release a resource together with the resources underneath it has to
-traverse the tree, and both the check and the release must be done
-under resource_lock so that no resource gets added in between.
+release_resource() takes resource_lock, so it cannot be used to release
+resources while traversing the resource tree under the lock.
 
-Make resource_lock and resource_tree_next() available through ioport.h
-and move resource_tree_for_each() there. As resource_tree_next() is now
-public, assert that resource_lock is held.
+Add release_resource_locked() for callers that already hold
+resource_lock for writing.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- include/linux/ioport.h | 21 +++++++++++++++++++++
- kernel/resource.c      | 21 +++++++--------------
- 2 files changed, 28 insertions(+), 14 deletions(-)
+ include/linux/ioport.h |  1 +
+ kernel/resource.c      | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+)
 
 diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index f38800fb957d..830d621907b7 100644
+index 830d621907b7..60d15191bcc3 100644
 --- a/include/linux/ioport.h
 +++ b/include/linux/ioport.h
-@@ -14,6 +14,7 @@
- #include <linux/bits.h>
- #include <linux/compiler.h>
- #include <linux/minmax.h>
-+#include <linux/spinlock_types.h>
- #include <linux/types.h>
- /*
-  * Resources are tree-like, allowing
-@@ -241,6 +242,26 @@ extern struct resource ioport_resource;
- extern struct resource iomem_resource;
- extern struct resource soft_reserve_resource;
- 
-+/* Protects all resource trees */
-+extern rwlock_t resource_lock;
-+
-+struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+				    struct resource *subtree_root);
-+
-+/*
-+ * Traverse the resource subtree under @_root in pre-order, excluding
-+ * @_root itself. With @_skip_children, only the children of @_root are
-+ * traversed.
-+ *
-+ * Context: Caller must hold resource_lock.
-+ *
-+ * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-+ * And it is referenced to avoid unused variable warning.
-+ */
-+#define resource_tree_for_each(_root, _p, _skip_children)			\
-+	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
-+	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
-+
+@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
  extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
  extern int request_resource(struct resource *root, struct resource *new);
  extern int release_resource(struct resource *new);
++int release_resource_locked(struct resource *old);
+ int release_leaf_resource(struct resource *old);
+ void release_child_resources(struct resource *new);
+ extern void reserve_region_with_split(struct resource *root,
 diff --git a/kernel/resource.c b/kernel/resource.c
-index 8d6928c638ff..fbcbdae99887 100644
+index fbcbdae99887..35bd2fb91619 100644
 --- a/kernel/resource.c
 +++ b/kernel/resource.c
-@@ -58,17 +58,21 @@ struct resource soft_reserve_resource = {
- 	.flags	= IORESOURCE_MEM,
- };
+@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
  
--static DEFINE_RWLOCK(resource_lock);
-+DEFINE_RWLOCK(resource_lock);
+ EXPORT_SYMBOL(release_resource);
  
- /*
-  * Return the next node of @p in pre-order tree traversal.  If
-  * @skip_children is true, skip the descendant nodes of @p in
-  * traversal.  If @p is a descendant of @subtree_root, only traverse
-  * the subtree under @subtree_root.
++/**
++ * release_resource_locked - release a previously reserved resource
++ * @old: resource pointer
 + *
-+ * Context: Caller must hold resource_lock.
-  */
--static struct resource *resource_tree_next(struct resource *p, bool skip_children,
--					   struct resource *subtree_root)
-+struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+				    struct resource *subtree_root)
- {
-+	lockdep_assert_held(&resource_lock);
++ * Like release_resource() but the caller must hold resource_lock for
++ * writing.
++ *
++ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
++ */
++int release_resource_locked(struct resource *old)
++{
++	lockdep_assert_held_write(&resource_lock);
 +
- 	if (!skip_children && p->child)
- 		return p->child;
- 	while (!p->sibling && p->parent) {
-@@ -79,17 +83,6 @@ static struct resource *resource_tree_next(struct resource *p, bool skip_childre
- 	return p->sibling;
- }
- 
--/*
-- * Traverse the resource subtree under @_root in pre-order, excluding
-- * @_root itself.
-- *
-- * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-- * And it is referenced to avoid unused variable warning.
-- */
--#define resource_tree_for_each(_root, _p, _skip_children)			\
--	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
--	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
--
- #ifdef CONFIG_PROC_FS
- 
- enum { MAX_IORES_LEVEL = 8 };
++	return __release_resource(old, true);
++}
++
+ /**
+  * release_leaf_resource - release a resource that has no children
+  * @old: resource pointer
 -- 
 2.47.3
 
