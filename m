@@ -2,61 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75B4606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAE7606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HssnYDo3
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jkkyFI7q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 22B7C10E4F3;
-	Wed,  2 Dec 2026 09:29:04 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A9D1F10E4F3
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:28:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796203736;
- bh=ODs7SocdgmpgzstRi32B3NBkL8Ac2CuJ+WuYVMQIpLk=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=HssnYDo30+PZyJa/9b195KORRUPTKTVV4ESjIx33WPHEBfrTTP5r/gm1pndyyo1zb
- X8NSq37UBliLGqi4F7d+0taw7NpDh0PgQzs/xiRoy0YsfKOGzTm6JoDmesr7gAXXvV
- W+MGEtanHSD4EEST7MC9h82hx5MOHepwTPHnEH4mb+A7ke+jVg+3lgO1pzgieJ0VKj
- VFz7obh1tSsgE+h/9e4GEAjHiAR5LuNiJ0cLUwh4WsRPFrsOet90stX6ZBFYdDMve6
- fYFT/3Tvgnng4McpqWPIxT8CMFoQgLGPHYvGqVgytTD3vI7ReMalRFuUZa/hT3BhFA
- cAYF87R9o79Qw==
-Received: from fedora1.home (unknown [100.64.0.11])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 439F017E0883;
- Wed, 02 Dec 2026 10:28:55 +0100 (CET)
-Date: Wed, 2 Dec 2026 10:28:49 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2108310E549;
+	Wed,  2 Dec 2026 09:30:26 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5583110E2D3
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4a35a60499eso91082865e9.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=arduino.cc; s=google; t=1796130752; x=1796735552; darn=lists.freedesktop.org;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+ b=jkkyFI7qCZpBpB+YhfE6LpKV+PEtZUwN2KdTd/U6k7GDOm56WJOi113EBMqOp7xKb9
+ PCbGAeVxQlZV7gKbDmKv/GukORgf4cyH8+KZXNOKlVpopzUUqBNPneILrkAv5QRcwZYO
+ ivvN6Qi3XAUEmN+cCPlIyJv02LWC0oP4AGYhY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796130752; x=1796735552;
+ h=content-type:mime-version:references:in-reply-to:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+ b=ftn8StN4/RbwnzU/2algR4mUnN80ND1o8rQ72kylvSoow+kr+9Aqe21jfJxypq5Gsu
+ x2l9BXl7/5rCwcUMGd9tx9X6HS0OPqYYwhWEgVy0dNLliVkmQ75/+pTkavnE6ApIbHne
+ 2P+zUbn1CdWn8zSbeH4ffpX1S3ZJ4ltwvjg8AL4BEfhhbBr3ozUFGoAAcVcd2knjuGOZ
+ 4MpIkJK03FR05hTu52QxmtYGsWe0VOCTd2Eg+HMHvuZIkR1N82eW+ByzpZuVa//8g7Pb
+ hmBfpBG4okShgzOrGtNphHWT+fKAHbVFKy6/+rirpgBmxmNEnMRxxefuvT75eE96op2w
+ lLfg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEjCXvShutYrL315YfPYJJsDq/stbP40EdkEh0ikcmo01JuI1UojyRV8mTbBjBeBP5rLmR10dNeaF4=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8S8xhxLj8/y1uTaPNfIw7TKJ8mGuPd21oLL4HZfFj7tcjV9Q3o
+ Tj5tYzjWp41uSWRo9XkbhIQEYubbAjgPtdft0Pzd3Zqpas48bUPjegjaUqK+HxpeIw5gCXD1vgc
+ TCnZsw7tgLxj3v3vrleO36+45iNtBsg02UmlREv0xmsU9vUWCFIze0l5xATwP9l7OApyXPBbkhR
+ F9HeM=
+X-Gm-Gg: AZFdTZdKugVTmYDkNrDSFVsOhi0vFOziKhTbIn6Jzp4FOHCqZgsEAVuK61zqnplXOra
+ u1QXAq45UpYV7I0P9lJcmJRpr0VquDOTYPLrY5Zv7avAM+XURFYOqgbwsGPAHlIrfL+oMbZX51B
+ N6wvHI4rKJAbkK9TGPFEt8nwtnLLdTMXI2ADw4y4f16kHHPhSsPdVD3lGNP3PWTOK4LyJTbR6pZ
+ UfGhctRGqjSxvI6kCngpXcc57hoOk279PPm0QfLNaJuh/+EPCEKShYeG6PXelf4Fz9n7X3kXhUB
+ olq3NYkl9+nsQlPG3g5AhT/bJb/Z2sbrZNUz2QhN+hYZQ8ozILpcaMAwIKz+ZkP5V4qxS1gkJzM
+ /9MVqao34/rncI9hg5u+7tVL9HSgy13cmY9Qe1I215KybjLMA1oHYXhA8BILzwC2sYA8dQIMqs3
+ avlvk7bZyYmDshoc/m881obYOjphhg+zt9FJqIkkmFRr8Bnrh7gOmk4Mrgw+q63PV+bjBxKfvda
+ jtiXboG9bbWJyZi4+V26w2qpfJiQl5xIb3yVWrWI/DF5UihVvh183+Pz8NOavPdnkLg/B/ysm+M
+ cgh4DHYlaKTgPZenYg+NzWec0+pnmXtHvrl8DnOF2rfz2rAMPYY6aID8D51pZg==
+X-Received: by 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id
+ 5b1f17b1804b1-4bb887c3afamr783584545e9.3.1796130751671; 
+ Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
- <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at
- insertion time
-Message-ID: <20261202102849.5887c313@fedora1.home>
-In-Reply-To: <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
- <20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
- <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Xin Ji <xji@analogixsemi.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>
+Subject: [PATCH 4/6] dt-bindings: display: bridge: analogix,
+ anx7625: add #sound-dai-cells
+Date: Tue,  1 Dec 2026 14:12:07 +0100
+Message-ID: <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="US-ASCII"
+X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,118 +96,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 09:11:02 +0000
-Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+From: Riccardo Mereu <r.mereu@arduino.cc>
 
-> On 02/12/2026 09:00, Boris Brezillon wrote:
-> > All dependencies get added through drm_sched_job_add_dependency() or
-> > variants that call drm_sched_job_add_dependency() internally. At this
-> > point, the job is already attached an entity, and we can do the
-> > same-entity check there, so we don't insert the fence in the XArray in
-> > the first place.
-> > 
-> > Note that we keep the elimination logic in
-> > drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> > by ::prepare_job() could also potentially be coming from the same
-> > entity.
-> > 
-> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> > ---
-> >   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
-> >   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
-> >   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
-> >   3 files changed, 26 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-> > index 03e68b4102d5..39419b3ac552 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> > @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
-> >   	struct dma_fence *fence = entity->dependency;
-> >   	struct drm_sched_fence *s_fence;
-> >   
-> > -	if (fence->context == entity->fence_context ||
-> > -	    fence->context == entity->fence_context + 1) {
-> > -		/*
-> > -		 * Fence is a scheduled/finished fence from a job
-> > -		 * which belongs to the same entity, we can ignore
-> > -		 * fences from ourself
-> > -		 */
-> > +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
-> >   		dma_fence_put(entity->dependency);
-> >   		return false;
-> >   	}
-> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> > index 85a49e219837..5f123a5e39ff 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_main.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
-> >   	if (!fence)
-> >   		return 0;
-> >   
-> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> > +		dma_fence_put(fence);
-> > +		return 0;  
-> 
-> I thought we could be braver and unwrap, snipping at the root much more 
-> than just the plain fences. As written it is not super exciting, but I 
-> am also not saying the two have to come together. It can be considered 
-> as a follow up.
+The ANX7625 driver registers an hdmi-codec device when
+analogix,audio-enable is set, so boards wire the bridge into a sound
+card as a DAI provider. The binding does not allow #sound-dai-cells,
+and with additionalProperties: false any DT doing this fails
+dtbs_check.
 
-Yeah, I've considered putting that in a dma_fence_unwrap_for_each()
-loop, but then I realized some drivers might actually want to limit the
-number of deps by keeping containers in place if they know there's no
-HW pipelining to benefit from. Didn't you say you considered replacing
-the xarray thing by a fence_array gathering all deps in just one mega
-fence object? I assumed the use case was exactly that: only have one cb
-registration at the drm_sched level. I can change that if you think all
-drivers want this container extraction. Alternatively, we could make it
-a drm_sched_entity option.
+Allow #sound-dai-cells with a value of 1. The cell selects the
+hdmi-codec DAI; 0 is the I2S input, the only one the driver exposes
+today. This matches other hdmi-codec bridges such as lontium,lt9611.
 
-> 
-> > +	}
-> > +
-> >   	/* Deduplicate if we already depend on a fence from the same context.
-> >   	 * This lets the size of the array of deps scale with the number of
-> >   	 * engines involved, rather than the number of BOs.
-> > diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-> > index 3b0978fa8cf0..b2e9f6df68e6 100644
-> > --- a/include/drm/gpu_scheduler.h
-> > +++ b/include/drm/gpu_scheduler.h
-> > @@ -734,6 +734,26 @@ void drm_sched_entity_modify_sched(struct drm_sched_entity *entity,
-> >   				   struct drm_gpu_scheduler **sched_list,
-> >   				   unsigned int num_sched_list);
-> >   
-> > +/**
-> > + * drm_sched_entity_can_skip_dependency() - Check if a dependency can be skipped.
-> > + * @entity: entity the dependency will be waited on
-> > + * @fence: fence representing the dependency
-> > + *
-> > + * Returns true if the dependency can be skipped, false if it can't.
-> > + */
-> > +static inline bool
-> > +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
-> > +				     struct dma_fence *fence)
-> > +{
-> > +	/*
-> > +	 * Fence is a scheduled/finished fence from a job
-> > +	 * which belongs to the same entity, we can ignore
-> > +	 * fences from ourself
-> > +	 */
-> > +	return fence->context == entity->fence_context ||
-> > +	       fence->context == entity->fence_context + 1;
-> > +}  
-> 
-> I'd put this into sched_internal.h unless we know someone really wants 
-> to use it and has a good enough reason.
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+---
+ .../devicetree/bindings/display/bridge/analogix,anx7625.yaml  | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Nope, no particular external user in mind for this helper, I just
-forgot we had sched_internal.h for those.
+diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+index 6ad466952c02..e9eff7b43806 100644
+--- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
++++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+@@ -21,6 +21,9 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#sound-dai-cells":
++    const: 1
++
+   interrupts:
+     description: used for interrupt pin B8.
+     maxItems: 1
+@@ -226,6 +229,7 @@ examples:
+             vdd10-supply = <&pp1000_mipibrdg>;
+             vdd18-supply = <&pp1800_mipibrdg>;
+             vdd33-supply = <&pp3300_mipibrdg>;
++            #sound-dai-cells = <1>;
+             analogix,audio-enable;
+             analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+             analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+-- 
+2.56.1
+
+
+-- 
+
+
+
+
+
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
