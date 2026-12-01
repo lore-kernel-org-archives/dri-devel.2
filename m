@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EEF606A322
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55106606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JsHh/d26
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=go7GQHgc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5270B10F528;
-	Tue,  1 Dec 2026 14:00:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C2FBA10F914;
+	Tue,  1 Dec 2026 14:00:55 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8704E10F528
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:00:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DB1C10F937
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:00:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796133599;
+ s=mimecast20190719; t=1796133648;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
- b=JsHh/d26fQS7uaf4B6eQ+0zn6IF6iQrUigHrkZ89ndKPun1F0B5g82P8qUlKg63n/sHr8j
- oNgs1JYGjdVPLkGDW209nT3gKN7VVJzcQt/w88IpqQBKa44yeezSZwbf5rWNAUjGVfwA8l
- 1xtYqDHLOJ0rNyn7ARuSU0ukuGcy7Ys=
+ bh=nOenDx/8kku2bbWi5soFlLFbjz9NDN8XW04EZYszX9I=;
+ b=go7GQHgcSu6nXKxu09RZJVw8RqAzDADPAFlIvbtRq/qRZBpA4XmYCGs0WUfvh7Nw1n2n7O
+ sAmPmB/uvjGvIJ5YXx82y7YKODTtPTgiTcE5zJUvLqAILStWqiHf5WiPpHEsP2uVQoL0uD
+ oEgI/5nLqkFS4w+IoHLMFWErZNEv7aA=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-98-_oTE-qGJMyiyGvM1dnskJw-1; Tue, 1 Dec 2026 13:59:57 +0000
-X-MC-Unique: _oTE-qGJMyiyGvM1dnskJw-1
-X-Mimecast-MFC-AGG-ID: _oTE-qGJMyiyGvM1dnskJw_1796133597
-Received: by mail-wm1-f71.google.com with SMTP id
- 5b1f17b1804b1-4ad3d35e899so96435185e9.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:59:57 -0800 (PST)
+ us-mta-98-W_bK5DQ-O4SSA8iSq2XpCA-1; Tue, 1 Dec 2026 14:00:43 +0000
+X-MC-Unique: W_bK5DQ-O4SSA8iSq2XpCA-1
+X-Mimecast-MFC-AGG-ID: W_bK5DQ-O4SSA8iSq2XpCA_1796133642
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4a359c7f47bso98404335e9.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 06:00:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796133596; x=1796738396;
+ d=1e100.net; s=20260707; t=1796133642; x=1796738442;
  h=content-type:mime-version:message-id:date:references:in-reply-to
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
- b=HcReTvYiqWBOtuzWdSqmW3fzbI6K+CAuT/fr5sLAG2o7y+Borkdk6+dFUyUyQrHItP
- LpsTNbadCs7bS3ax94uc8fk4ledLn4//TAhZk61Xbuu6swF25vb6Q0qzQNZAfEDmLU7N
- 69Ehm+M7HlodncW8N+l0WLRajuWw4PZEc8Xx9AiftUsMc5Mam0jZcnXUVC+t0xkWCv+T
- ObWHsYPcmsYIt84m5y79Xb+voyQF0RYRz+FuoHAHpZfNFt/eH3cfeKl0fX/nGr4pr+bT
- XFoWTHKmrW0BEAo5wVcjKtDvO1VAw/lxSmz1JiVfvMjUx6ZydOhPyvOa439qGMzyj35L
- +kSA==
+ bh=nOenDx/8kku2bbWi5soFlLFbjz9NDN8XW04EZYszX9I=;
+ b=YLcqINTkVjm8ajcI7dew6ruX6qwITTUtaLoX7nyDR9sIsElqv4KUYf5XoUEkzms3OB
+ nb/AhHxhlWNwmMvvSsLI1X1j0hDaV+nYq1l42vnyRPznq+Nnupkc9nCxgHQPR5g6M5Gx
+ ADC4Xj4oe0DjrfViDSCUUjxZo6MkYZ4RzkIiqr5qjcpv/Q6l7ius598nsTAL6TcpPFeh
+ ZskOZ07dftkN6fQVJH6oJi/1+Ld3t7x7/uG0eumhhNONDPMZHgli9mwHfIE3WdPs0xTq
+ C1MQxs0CM9WuPn5jWbfwen0LoxtuwB7psCVoMsE2/VxNJMjzPkXgbSiiPnUoGN6gq1a/
+ pYRg==
 X-Forwarded-Encrypted: i=1;
- AL+hErErgAaw2u1JBnc3oH0U7hXrs4yUS2m7W2kNKFXgn6joqdDQtRGMP02vq/hj9TXrdC7bhoILN+pudTg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/Z0wv8gvopP2Y6DJsXUS+9MOr+RBKUybvVYhzqrfmufmRZkqt1
- mOSd05K9XkaAvFWA0K97NsAI1bU2rD0PaKL2coa2Ok5coJkOW7ZaIUzpvmfvgylJxbFOf08M8Ip
- 25WgmTR0DG/yheEIM/vRYN6rllFdjUzqoQW/IlFX8JmWDBWLWBfJ2pZxAQFUBF7vOPAmY5Q==
-X-Gm-Gg: AZFdTZe1n9LjMkOEn/02wCtHBBkLij46443XV9vX8ys4F7J/xOJd08eKt6g2gjDGYQL
- 1e/xQxQrmaThxCWHZmuGHEUn0kH9G5riobRpySJ0GsPEg0RSZUEXM1RzFViG7p1wPSWz16oAdNv
- C1shx+OPHRkoXcJ/HJ8l4bI0Kkkff/Dsw1NDJ6ix/5sOfEbsobUeJZeDis+OnYzMUpMxKYLyZ5O
- VueHqbfjmNDZ4H5GDnHCkjFXfyvRn1PhjhMdJKbL7C1kibCTdPPuEZE821KUU+7zYlLI2F1TzqS
- fHiqJkziNDpxIHfIQO4+MEy1GGPE0uJc+5vqCNzyPnEowYAv1CUFVoTnRUHJv5gH0Skx9ybrUV5
- wtQQUNZZtDHLnV2jF/5HLEwF7bATk3BrNPjsHCcoFcol1Mw6RgmVrMvjbQzQPXIPLAj7jU9vaY7
- UMTIIbl26U18DSk3HJl8mRa2rTQt4LjgxTsfsVbIo=
-X-Received: by 2002:a05:600c:64c8:b0:4bb:68e5:b952 with SMTP id
- 5b1f17b1804b1-4bb88819be1mr686745325e9.16.1796133596345; 
- Tue, 01 Dec 2026 05:59:56 -0800 (PST)
-X-Received: by 2002:a05:600c:64c8:b0:4bb:68e5:b952 with SMTP id
- 5b1f17b1804b1-4bb88819be1mr686744195e9.16.1796133595531; 
- Tue, 01 Dec 2026 05:59:55 -0800 (PST)
+ AL+hErG2h5syHhmXD6uinqyPhPUaNNUBIRKw9oLU5xQqPv4z2vlYykBLalywPNS54ScdKwAtVt5DFfYn+kI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+D+27mBIkaplH2pM3PGUJGdfOOU6Uu5OF3QJRHg5hKZAztyJoa
+ UU3ITyctJpPJrcMNhmYcObcEJnRmbjOFk2tt+NCEN4Vk5q85Tem6yT6eUPfJiyElxZYkvXDLUub
+ hLxc/GIsoTDhiSZNYfQ5SfAbVkZwZZ9pdbg9EsWeFBF8rTBf42X2qFkLlLF86kIJ2JjoxJQ==
+X-Gm-Gg: AZFdTZcokLm0CBMqcMBJX2XEICT3zu+DluZktkLLiXXWRCNPseUwZfFZA3JXGVluZwL
+ 9iJXtGRWG31eCmcnktKXvPt7oVm67Q+16fxM6RFpr771adKOO3hhTHXTgYRQc7K2oTI39cIo4y2
+ 388pm9mqTQidnJFLGXnVQbNVJKFEhAWDDmlcuegWACkpqLsIcMHr2aNvNDejTa9nTVJqpXae8KI
+ Ifnz56SYsKpTGp6lddQyf9yo9r5Np5wxtdPRe4NXZHvbEdJ4jKFBnUJtlOp9HgXuXtAEVtmyZ5h
+ ZCpKkogw8eFxoRBB9aLulJu3pWuRN3n1Cqejh68bqJiWK0V2gBCuLsORgoDwy3mg8r3VV0b/14O
+ UXpsgZxGnzG1ujfdQDg7hDob/EZl84JR9KbGnE9VW3OWivJtXTnSz+RYiEMMoSAAFEgaqtX/lQE
+ JjkftrkJIwkPS1k2UowE95r+oEHYxK/RtZjKayVgU=
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id
+ 5b1f17b1804b1-4bb88822642mr847435105e9.31.1796133641732; 
+ Tue, 01 Dec 2026 06:00:41 -0800 (PST)
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id
+ 5b1f17b1804b1-4bb88822642mr847432745e9.31.1796133640437; 
+ Tue, 01 Dec 2026 06:00:40 -0800 (PST)
 Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbb97e5356sm355998195e9.4.2026.12.01.05.59.54
+ 5b1f17b1804b1-4bb884b39b6sm946486665e9.12.2026.12.01.06.00.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:59:55 -0800 (PST)
+ Tue, 01 Dec 2026 06:00:39 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
  <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
@@ -76,16 +76,17 @@ To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Icenowy
  Zheng <uwu@icenowy.me>
 Cc: David Airlie <airlied@gmail.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Subject: Re: [PATCH v3 3/5] drm/verisilicon: nuke planes' atomic_enable hooks
-In-Reply-To: <20261118153448.375639-4-zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v3 4/5] drm/verisilicon: check old state CRTC in plane
+ atomic_disable
+In-Reply-To: <20261118153448.375639-5-zhengxingda@iscas.ac.cn>
 References: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
- <20261118153448.375639-4-zhengxingda@iscas.ac.cn>
-Date: Tue, 01 Dec 2026 14:59:54 +0100
-Message-ID: <xlv1wlptp0dh.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <20261118153448.375639-5-zhengxingda@iscas.ac.cn>
+Date: Tue, 01 Dec 2026 15:00:39 +0100
+Message-ID: <xlv1tskxp0c8.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: jSDcGi73X4XmiB_gczvt84gYKp-mkcXYlFy9fZukWpc_1796133597
+X-Mimecast-MFC-PROC-ID: vgtddH0SmzmgQbga_9-NmGTG7ABl3J0h8yAffMpZotE_1796133642
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -108,12 +109,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Icenowy Zheng <zhengxingda@iscas.ac.cn> writes:
 
-> The atomic_update hooks of both planes are just bailing out early when
-> the planes are invisible, so it's reasonable to just remove these hooks
-> and update the enabled state in atomic_update.
+> As atomic_update hooks of both planes would utilize atomic_disable
+> functions to disable the plane when it's set to invisible (even when
+> technically enabled), the atomic_disable functions need to check whether
+> the plane is really enabled before.
 >
-> This fixes the problem that invisible but enabled planes won't be
-> shown when made visible, as pointed by Sashiko.
+> Add such a check to prevent NULL dereference.
 >
 > Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
 > Fixes: 8c4ae2189125 ("drm: verisilicon: add support for cursor planes")
