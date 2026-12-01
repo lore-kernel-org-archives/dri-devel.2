@@ -2,54 +2,131 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074ED606A32A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 02:17:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJCqnRrZ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4976606A32C
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 02:29:37 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6671510E366;
-	Tue,  1 Dec 2026 02:17:49 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A3C210E366
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 02:17:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796091461;
- bh=y1T26ym0V3Mtpr9VqMD5sKjR+c5ZObcZEZxDIDDNMME=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=eJCqnRrZ+RXD7gI8mmMahFQ3/Yb2wrmc8nbP+jzpLOVi5AhuONrJpB30YgTwnQw/h
- con0iCwOK+Zkcges5+8QjDK8tby5Pzyj96XFwDx/thUjuwWB40ZXkSFjbandVWeasY
- T7PcWb3i5gsDh5cv+veVkAUZ/OaY5n+7OD/G42TD98xafAZfJOcg/qa5GzUj1YUuI4
- seQt3gzf4aXE+UyDnEoJ5KsnhWRBoB728SvJKXzGjl0AcNjJMPF9xtQ6EeMr/z9oHz
- xV30vNsQ7tiVvFyIXcKE6UclIcqfswQMvXYho4gcoz/LCkrFk/+40ghMh+wUa6GDXZ
- cqL3gDxAM3lMQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested) (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 265DC17E03D4;
- Tue, 01 Dec 2026 03:17:41 +0100 (CET)
-Message-ID: <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
-Date: Tue, 1 Dec 2026 04:17:40 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 094AD10E4B9;
+	Tue,  1 Dec 2026 02:29:37 +0000 (UTC)
+Received: from TYDPR03CU002.outbound.protection.outlook.com
+ (mail-japaneastazon11023080.outbound.protection.outlook.com [52.101.127.80])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B17310E4B9
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 02:29:35 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IKJM7u8sEpjjlYD+i+0a3mBucZ+LOL58uaUtFaokwFUcvpnTJJ88PtyQfqhYeIe5PIUcCqTxIdDUyNB5SwdTN0rlOHjjnEwCk3M51vBF4VusCipTAuW9Yf88uqjoIzUwhaXaf3tSlFscwtZOgqNgghl5RYgvuLDW5YR+wz4UJQ04aA+UOMjMQkUVpzUhzhMpwyN8eHgKrGE+aOStI+J/lvLhBtud5vzOPlw9WL+jYY3s0xC0AILmuoktfJCAO67rFe+J6KWALsa6TW+tfSnDCpZGrUUc04SBLGEnp/2bdlWDkGAkNeUYhknRe/zaI0c9Ghl3gscHu0bFukiceQiZLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LpnetUEaCUlzrWU4oT+i8Fgd0mYku8jjaO1+Jmdtq+E=;
+ b=PLLNoKCQCeZc5bTiEDErV12CQGD0BbDqQ6o2VkwF93wwQ06KJRYDqjXA7+aoodxIuOO6l8CIeZMhAqVUu7Uo65KIE+pS2/Tj3ImvGtLPFtP9t3Rt1tNCo07Md1u8ZXE/34WS+FgC9upNiD31pSLgdSvPcxdlGb2JYVEY0p4exwZ1dntM/2m3KJCRXZdUOdKk6oNIkYT9ijUPT1MxXw57LVv85Ha2no4zgrOIXlR+EF6g5M38PiqIRsAdf+5excg+Eq9huIIAe7YCcjJ9f66oQsBTt3lurJgUh93SpGOFbr7oN/Avih+8xzHhIpr5QTA7iKjZBnQ7ypNlZRzTvPc2Ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=cixtech.com; dmarc=pass action=none header.from=cixtech.com;
+ dkim=pass header.d=cixtech.com; arc=none
+Received: from JH0SPRMB0074.apcprd06.prod.outlook.com (2603:1096:990:63::5) by
+ TYUPR06MB5909.apcprd06.prod.outlook.com with HTTP via P2P;
+ Tue, 1 Dec 2026 02:29:29 +0000
+Received: from JH0SPRMB0074.apcprd06.prod.outlook.com
+ ([fe80::d5a:16db:d97c:df7a]) by JH0SPRMB0074.apcprd06.prod.outlook.com
+ ([fe80::d5a:16db:d97c:df7a%5]) with mapi id 15.21.0688.001; Tue, 1 Dec 2026
+ 02:29:29 +0000
+From: Luo Liu <Luo.Liu@cixtech.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Liviu Dudau
+ <liviu.dudau@arm.com>, Russell King <linux@armlinux.org.uk>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, Ayan
+ Halder <Ayan.Halder@arm.com>, Andrzej Hajda <andrzej.hajda@intel.com>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Kory Maincent
+ <kory.maincent@bootlin.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, cix-kernel-upstream
+ <cix-kernel-upstream@cixtech.com>, =?utf-8?B?V3V5aSBTaGVuICjmsojmrabkuYkp?=
+ <wuyi.shen@cixtech.com>
+Subject: =?utf-8?B?5Zue5aSNOiBbUEFUQ0ggdjUgMi8yXSBkcm0va29tZWRhOiBVc2UgZHJtbV9t?=
+ =?utf-8?B?b2RlX2NvbmZpZ19pbml0KCk=?=
+Thread-Topic: [PATCH v5 2/2] drm/komeda: Use drmm_mode_config_init()
+Thread-Index: AQHdgMFApFDQzELwqEmu03a/W13evrdG32gAgACVWiA=
+Date: Tue, 1 Dec 2026 02:29:29 +0000
+Message-ID: <JH0SPRMB00745BCBB78C562D01D95B67F54D2@JH0SPRMB0074.apcprd06.prod.outlook.com>
+References: <20261130115213.843515-1-Luo.Liu@cixtech.com>
+ <20261130115213.843515-3-Luo.Liu@cixtech.com>
+ <179605981489.15431.6597478078060426403.b4-review@b4>
+In-Reply-To: <179605981489.15431.6597478078060426403.b4-review@b4>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=cixtech.com;
+x-ms-traffictypediagnostic: JH0SPRMB0074:EE_|TYUPR06MB5909:EE_
+x-ms-publictraffictype: Email
+client-request-id: e3534739-25ee-44e5-ab79-32e055e47121
+request-id: 082d57c6-2b38-414f-664a-08df4f52ed32
+x-ms-office365-filtering-correlation-id: 082d57c6-2b38-414f-664a-08df4f52ed32
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|42112799006|7416014|376014|38070700021|56012099006|10067099003|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261026140227099003|261022075727099003|261022105027099003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|261009221227099003|18002099003|22082099003|4143699003|6133799003;
+x-microsoft-antispam-message-info: B+kU2Sh6l4T9yTTjiEgPSBh2RSRgKJqKSrcojaI1fMLNvX2GnsE/XZ194gjR5wVsek2N+zZ6ZYlji41Y9K5bBwsTEtQ/124t7lIyT3vN0a4ah2BWh/B96qnsGdrtWKxLe+EWIFl/Q/ye0RgIfphjLGTYbPICpPKeriCZGd/K+Rqhs8efwgDWwHmPgg64LYP7JKL35TIuehMF78AXMWRDU7fHItEkjxvNraXBQFxQqvYmyjBZnjRlz/yhT05hjDKDhMiiKNUp3Iyx5ZcZkX50mw8H8lb7PFIowyg23C3ATBKf0PkMplzU4bg0+r7DsCVXtXChyCFyPQY4dCzPiukBNvlAlTBY2zqzB8pNmBt/6Tf8gn/nEewd7YiU55dqms8e01UsGzriII0qgSdLLJwMr/gQpzfo8PUEzOv5kDyihoAnMTLWeKo7hesukRjLpY0yU7Sr1evGOrk8RZYNHF0nYCQumft07IFRV83aqk9Sdc6VPqYNDdxMH947KraLSKHAWFOaUMM3GmPEXN2IpqVcwqet9E7fSBbXXmoJ7JXATzqp0M7P7ecRCUSVbBGsVv4EYuzbRlppIb1Bw+YQY3svv1rIQFcyqM0ekDoU6v3XfLSZc6dlMBYUvpBVMQ64K6B98f7ZUIy2eBk5KL84Mcq6cA5MSsZ/1z0MT9kW8xOPr1Q=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:zh-cn; SCL:1;
+ SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(42112799006)(7416014)(376014)(38070700021)(56012099006)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261026140227099003)(261022075727099003)(261022105027099003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(4143699003)(6133799003);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?OGlubVNENE0yZWF6M3F6clBlcjdZMVQ3NDZBa0U1QkVjMzJyN2hKcXlqSVRP?=
+ =?utf-8?B?RzhnV1ZOOHBEUUFXNlZNSVZuTHpjbWxWMWdiQjZMNjRrZUs0TFVHMWVCcGhh?=
+ =?utf-8?B?Wk9vVk1pU2ZKWlp0RUF4cGxjaFgvT3FKbGhlR0lTbmlSMmI0RW1mbVYxS25B?=
+ =?utf-8?B?M2QwWndtRkZpUjBubUFQVkJUVUFseTllczFqOEg0aDFlMG50TlJNeUd4cURF?=
+ =?utf-8?B?RTBTbHRkVVFDYWZmUk02R1g2Z0NOWkdSY0duUzBWR3pXWjd6TjUrWDdLSEE2?=
+ =?utf-8?B?eldLcUJzVm9TZHIzQXFaV25YSzgrZy9wLzBQUGN2K2dzSVduZUNwUTNQTy91?=
+ =?utf-8?B?OHNOREM1VkY5UDNSVzBVbE0wZjRxOEJBSDRNUmNOemZQSUFzRDYrWUVNZDBE?=
+ =?utf-8?B?d0VwZ2NEV3l2ZVczbXkrWENySktOVENzY3JVQTJkeUwwT1c5NzJWY3RRUStP?=
+ =?utf-8?B?Q0E1cVMrWjNNZnB3alV0eG9qVnp4VmlUVXFaTE9wYy9UMHlrcFV0SkpxOGl2?=
+ =?utf-8?B?S09pQVN1TllnNEJLMnZuNmFMMXl5Ukp4REdzQkd3eElVZDF2c3VXbHhNRTVJ?=
+ =?utf-8?B?TjY4THlVZmJxNWZ1bFV4RW5ob1FxRzR5TW9FSlJGYmw2eGhxMVRaNFh2YlJS?=
+ =?utf-8?B?bHBDUjVJWTRTSWQwQWxKY2x4TDNDa0p2OUVOcDFVRVZSY1lrb1o1NjB3Umxj?=
+ =?utf-8?B?ZmxBUWJMUTJjNXErelhqbWROb3B0MEZZRzh6MmJOUVdZa2FLckx4VXFWSm13?=
+ =?utf-8?B?Um1FeVFaTnhzNTQ1NlVMM0d3MHFsdHBuUEJmdTBRbGdaTjRuT2xXSkcycTFm?=
+ =?utf-8?B?aXRoUlZQSjdzSEcvWnV5ZS9XcmVuTG5OMXFJT3V0b253VlpQOUFtUVg1T0xa?=
+ =?utf-8?B?aXJVellDbUdNSEpQMjNNbVpyYUJjUm9rSk5nM3BYUTEwVTZTV2VwTkZvTThn?=
+ =?utf-8?B?NThyMXFvdkRnS1JoRjBLT2ZiMDNId1pRWUpKa1d4Z1JYQnZsNEF2aDJkbXhG?=
+ =?utf-8?B?OEtWb0cyM3RnbzlNTXNFRCtaTVpBT0dMQWZpUndWc1R4ZFJVbTFDMVpTSVZH?=
+ =?utf-8?B?aTc4UGJtb0k2emtXS09nS1NUVXhQcUtLRmszMDU3anRjUGRzMzVHTmZpcm1G?=
+ =?utf-8?B?V01VM09nbDJlaWRJcUZKT3B0VHRPZWpudCtTTkZDUVF5RStLN2Z1SHhlMUlz?=
+ =?utf-8?B?VEhFWVplWG5tOXJCOTJOWGxGajNSdUpwU2xIR2Q5aFFpNlhNdWVHZzQ1OHVv?=
+ =?utf-8?B?RGFFUlQvejVGRnNsb1ZTUUN1OHVCMzQ1QVFqbGlNQ0Q1a3ovTTZqN2dDeHR3?=
+ =?utf-8?B?L1g2YjlzTWpHTFd0eU92Q0tSRm8zSVplQTJDRjRIYkR3VFVpUE03VytVSmpJ?=
+ =?utf-8?B?djhybHJkL2prSldvRmozMXNNK2FzbXRpNEhtQi9pcE1XRktkYU1VVWFWdFhJ?=
+ =?utf-8?B?Y3RQOVN2TEV4eFhqODBnZW9BOW1wUEdqQWtMN2pnVXpsWVBiMTlucVFkb0wz?=
+ =?utf-8?B?bGFIZzUyMlN4MEFyczVnaU9BazRhRGhNS1YwKzBOYmhuRU0yL0hDSjFVRUht?=
+ =?utf-8?B?eDMwbTlSTGVaSkRXWGhoZlMxZ2I2VFpkcnJFVUpxZklMaWgzTUtIVHp5Um1Q?=
+ =?utf-8?B?OFMzbDFWT1A4eEtJV3JvLzBXdDl6bjl6YUJGRmNLYUJaZmNQODNOLy95eE9J?=
+ =?utf-8?B?RmVDT05ud091aGl1OHZUT2xhTDFabHZtR1hzNzNwK1pPMHNIbm4xdEd4NHhU?=
+ =?utf-8?B?dU9sMGFUeU4wRjd6a2NTNGd1WmQ4cGRwV3UxRERhUE1Cb21xZTdsZlRUMlVW?=
+ =?utf-8?B?NDR4dkVNejJXR1lhVXRpYnFDUlpaL0t6WlZDRTV6YVFFZlBmNlQ2QmtVOXdl?=
+ =?utf-8?B?QndlVU14UHdka1UyRTlERGlVeThhTXpMYmlRSUJ1cUMwNElIbU0vTWlFNWRM?=
+ =?utf-8?B?dW8rWnZCYTNBVFovaDlsZGVic3dhVFNNYUF5UUthS2lueWdVenpoT0dUQTBX?=
+ =?utf-8?B?VzlqNEhLcG95R0hyN1JNUnlEMlU4SkFvb3Z5bWJabEpjYjVncmxMQnlZY20v?=
+ =?utf-8?B?MEk4Z1FLRGtyN3pVNmMvdVBGTy9kektHZ1kyWnI2K0tzSVJKM2FjMmc5WWlP?=
+ =?utf-8?B?WXo4QWM4cHV1SHdOYTBoZEs1VmF0amswSVY3MHU5amwyWnF1WGxseXZtQUV0?=
+ =?utf-8?B?aFg5b3ZPSzVBem8rNmRJY1FoTGIzK3JleWNuVTlaalR1bmlNZXdvcnZ6SW4w?=
+ =?utf-8?B?UnJsV3B3OTBRTEtzUEUwR2R6TWQrNUZkemptUVk4ZFgwajdzSFgxUHA3R3lO?=
+ =?utf-8?Q?RCuvuUJrr6JxeIakaA?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
- with PHY enable/disable
-To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
- andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
- rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
- jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261112101155.47777-1-rmxpzlb@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261112101155.47777-1-rmxpzlb@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: JH0SPRMB0074.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 082d57c6-2b38-414f-664a-08df4f52ed32
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:29:29.5199 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Q5iTahM7CVxaFqVoTSLOIexyDRM+qcvNcgXmmovn9YK17iK2dX/l+pTeKduxsOGPe8U6Y9euWcIpcrcZtkXQZQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYUPR06MB5909
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,263 +138,83 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
-
-On 11/12/26 12:11 PM, Frank Zhang wrote:
-> The following panic was observed during system reboot, it can also be
-> triggered by the following sequences:
-> 
-> - Disable the HDMI drm display, open and close the HDMI PCM device.
-> - Enable the HDMI drm display and start audio stream on the HDMI PCM
->   device, then switch the HDMI drm display to disable, stop and close
->   audio stream.
-
-[...]
-
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -76,6 +76,8 @@ struct dw_hdmi_qp {
->  	struct {
->  		const struct dw_hdmi_qp_phy_ops *ops;
->  		void *data;
-> +		struct mutex lock;
-> +		bool enabled;
->  	} phy;
-
-I agree the audio callbacks need to be serialized against the atomic
-enable/disable paths, but I don't think we need a new mutex, nor a new flag.
-struct dw_hdmi_qp already provides hdmi->mutex (currently guards curr_conn), and
-could be extended to also guard tmds_char_rate.
-
-The thing is that tmds_char_rate should act as an indicator for the PHY being up
-in HDMI mode, which is the only case where audio matters (in DVI mode the DRM
-audio helpers bail out early anyway).
-
-Hence, I'd suggest something like this (untested):
-
-- in dw_hdmi_qp_bridge_atomic_enable()
-
-    hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-    [...]
-    drm_connector_get(connector);
-
-    scoped_guard(mutex, &hdmi->mutex) {
-        hdmi->curr_conn = connector;
-        hdmi->tmds_char_rate = op_mode ? 0 : conn_state->hdmi.tmds_char_rate;
-    }
-    [...]
-    drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
-
-- in dw_hdmi_qp_bridge_atomic_disable()
-
-    scoped_guard(mutex, &hdmi->mutex) {
-            if (hdmi->curr_conn) {
-                    drm_connector_put(hdmi->curr_conn);
-                    hdmi->curr_conn = NULL;
-            }
-            hdmi->tmds_char_rate = 0;
-    }
-    [...]
-    hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-
-- in audio/infoframe callbacks simply check tmds_char_rate with hdmi->mutex held
-  around the register accesses. 
-
->  	unsigned long ref_clk_rate;
-> @@ -262,6 +264,10 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-
-This is a functional change, as opening the PCM device now fails while the
-display is disabled.  Commit 247695b19afc ("drm/bridge: dw-hdmi-qp: Return
--EOPNOTSUPP in HDMI audio functions") should already handle this, so please 
-rebase.
-
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_mod(hdmi, 0, AVP_DATAPATH_PACKET_AUDIO_SWDISABLE, GLOBAL_SWDISABLE);
->  
-> @@ -275,13 +281,23 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  	bool ref2stream = false;
-> +	int ret = 0;
-> +
-> +	mutex_lock(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled) {
-> +		ret = -EOPNOTSUPP;
-> +		goto err_res;
-> +	}
->  
-> -	if (!hdmi->tmds_char_rate)
-> -		return -ENODEV;
-> +	if (!hdmi->tmds_char_rate) {
-> +		ret = -ENODEV;
-> +		goto err_res;
-> +	}
->  
->  	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
->  		dev_err(hdmi->dev, "unsupported clock settings\n");
-> -		return -EINVAL;
-> +		ret = -EINVAL;
-> +		goto err_res;
->  	}
->  
->  	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
-> @@ -290,9 +306,13 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
->  	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
->  	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
-> -	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
-> -	return 0;
-> +	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +
-> +err_res:
-> +	mutex_unlock(&hdmi->phy.lock);
-> +	return ret;
->  }
->  
->  static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
-> @@ -321,6 +341,10 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
->  
->  	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return;
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_audio_disable_regs(hdmi);
->  }
-> @@ -551,6 +575,7 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	if (WARN_ON(!conn_state))
->  		return;
->  
-> +	mutex_lock(&hdmi->phy.lock);
-
-This is not quite right as it keeps the lock held across
-drm_connector_hdmi_enable_scrambling() - which involves SCDC I2C transfers - and
-PHY init.  Similarly, atomic_disable() holds it across
-drm_connector_hdmi_disable_scrambling(), which may call
-cancel_delayed_work_sync().  Only the state update needs to happen under the
-lock.
-
->  	if (connector->display_info.is_hdmi) {
->  		op_mode = 0;
->  		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-> @@ -572,10 +597,25 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	scoped_guard(mutex, &hdmi->mutex)
->  		hdmi->curr_conn = connector;
->  
-> -	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	ret = hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	if (unlikely(ret)) {
-
-This is unrelated to the audio issue, and also incomplete, as scrambling and the
-SCDC monitoring work are left enabled on the failure path.
-
-> +		dev_err(hdmi->dev, "failed to initialize PHY: %d\n", ret);
-> +		scoped_guard(mutex, &hdmi->mutex) {
-> +			drm_connector_put(hdmi->curr_conn);
-> +			hdmi->curr_conn = NULL;
-> +		}
-> +
-> +		hdmi->phy.enabled = false;
-> +		hdmi->tmds_char_rate = 0;
-> +
-> +		mutex_unlock(&hdmi->phy.lock);
-> +		return;
-> +	}
-> +	hdmi->phy.enabled = true;
->  
->  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
->  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
->  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->  }
-> @@ -593,12 +633,14 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
->  		}
->  	}
->  
-> +	guard(mutex)(&hdmi->phy.lock);
->  	hdmi->tmds_char_rate = 0;
->  
->  	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
->  	drm_connector_hdmi_disable_scrambling(connector);
->  
->  	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-> +	hdmi->phy.enabled = false;
->  }
->  
->  static enum drm_connector_status
-> @@ -689,10 +731,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> -static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
->  {
-> -	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> -
->  	dw_hdmi_qp_mod(hdmi, 0,
->  		       PKTSCHED_ACR_TX_EN |
->  		       PKTSCHED_AUDS_TX_EN |
-> @@ -702,6 +742,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> +static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +{
-> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> +
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return 0;
-> +
-> +	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
-> +}
-> +
->  static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
->  				 size_t start, size_t len, unsigned int reg)
->  {
-> @@ -796,7 +847,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = bridge->driver_private;
->  
-> -	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-> +
-> +	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
->  
->  	/*
->  	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
-> @@ -1129,6 +1184,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
->  
->  	hdmi->phy.ops = plat_data->phy_ops;
->  	hdmi->phy.data = plat_data->phy_data;
-> +	hdmi->phy.enabled = false;
-
-The explicit false assignment is redundant, as the struct is zero-allocated.
-
-> +	mutex_init(&hdmi->phy.lock);
-
-Please use devm_mutex_init() and check its return value, if we really need a new
-mutex here.
-
-Cristian
+SGVsbG8gTHVjYSwNCg0KICAgICAgICBUaGFuayB5b3UgdmVyeSBtdWNoIGZvciB5b3VyIHJldmll
+dyBhbmQgc3VnZ2VzdGlvbnMuDQoNCj4gLS0tLS3pgq7ku7bljp/ku7YtLS0tLQ0KPiDlj5Hku7bk
+uro6IEx1Y2EgQ2VyZXNvbGkgPGx1Y2EuY2VyZXNvbGlAYm9vdGxpbi5jb20+DQo+IOWPkemAgeaX
+tumXtDogMjAyNuW5tDEy5pyIMeaXpSAxOjMwDQo+IOaUtuS7tuS6ujogTHVvIExpdSA8THVvLkxp
+dUBjaXh0ZWNoLmNvbT4NCj4g5oqE6YCBOiBNYWFydGVuIExhbmtob3JzdCA8bWFhcnRlbi5sYW5r
+aG9yc3RAbGludXguaW50ZWwuY29tPjsgTWF4aW1lDQo+IFJpcGFyZCA8bXJpcGFyZEBrZXJuZWwu
+b3JnPjsgVGhvbWFzIFppbW1lcm1hbm4NCj4gPHR6aW1tZXJtYW5uQHN1c2UuZGU+OyBMaXZpdSBE
+dWRhdSA8bGl2aXUuZHVkYXVAYXJtLmNvbT47IFJ1c3NlbGwgS2luZw0KPiA8bGludXhAYXJtbGlu
+dXgub3JnLnVrPjsgZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgQXlhbiBIYWxkZXIN
+Cj4gPEF5YW4uSGFsZGVyQGFybS5jb20+OyBBbmRyemVqIEhhamRhIDxhbmRyemVqLmhhamRhQGlu
+dGVsLmNvbT47IE5laWwNCj4gQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPjsg
+Um9iZXJ0IEZvc3MgPHJmb3NzQGtlcm5lbC5vcmc+Ow0KPiBMYXVyZW50IFBpbmNoYXJ0IDxsYXVy
+ZW50LnBpbmNoYXJ0QGlkZWFzb25ib2FyZC5jb20+OyBKb25hcyBLYXJsbWFuDQo+IDxqb25hc0Br
+d2lib28uc2U+OyBKZXJuZWogU2tyYWJlYyA8amVybmVqLnNrcmFiZWNAZ21haWwuY29tPjsgS29y
+eQ0KPiBNYWluY2VudCA8a29yeS5tYWluY2VudEBib290bGluLmNvbT47IEx1Y2EgQ2VyZXNvbGkN
+Cj4gPGx1Y2EuY2VyZXNvbGlAYm9vdGxpbi5jb20+OyBEYXZpZCBBaXJsaWUgPGFpcmxpZWRAZ21h
+aWwuY29tPjsgU2ltb25hIFZldHRlcg0KPiA8c2ltb25hQGZmd2xsLmNoPjsgbGludXgta2VybmVs
+QHZnZXIua2VybmVsLm9yZzsgY2l4LWtlcm5lbC11cHN0cmVhbQ0KPiA8Y2l4LWtlcm5lbC11cHN0
+cmVhbUBjaXh0ZWNoLmNvbT47IFd1eWkgU2hlbiAo5rKI5q2m5LmJKQ0KPiA8V3V5aS5TaGVuQGNp
+eHRlY2guY29tPg0KPiDkuLvpopg6IFJlOiBbUEFUQ0ggdjUgMi8yXSBkcm0va29tZWRhOiBVc2Ug
+ZHJtbV9tb2RlX2NvbmZpZ19pbml0KCkNCj4NCj4gW1NvbWUgcGVvcGxlIHdobyByZWNlaXZlZCB0
+aGlzIG1lc3NhZ2UgZG9uJ3Qgb2Z0ZW4gZ2V0IGVtYWlsIGZyb20NCj4gbHVjYS5jZXJlc29saUBi
+b290bGluLmNvbS4gTGVhcm4gd2h5IHRoaXMgaXMgaW1wb3J0YW50IGF0DQo+IGh0dHBzOi8vYWth
+Lm1zL0xlYXJuQWJvdXRTZW5kZXJJZGVudGlmaWNhdGlvbiBdDQo+DQo+IEVYVEVSTkFMIEVNQUlM
+DQo+DQo+ID4gZHJtX2JyaWRnZV9jb25uZWN0b3JfaW5pdCgpIGNyZWF0ZXMgdGhlIGNvbm5lY3Rv
+ciB3aXRoDQo+ID4gZHJtbV9jb25uZWN0b3JfaW5pdCgpLCB3aGljaCBkb2VzIG5vdCBhbGxvdyBh
+IC0+ZGVzdHJveSBob29rIGFuZA0KPiA+IHJlZ2lzdGVycyBpdHMgb3duIGNsZWFudXAgYWN0aW9u
+IGluc3RlYWQuIENhbGxpbmcNCj4gPiBkcm1fbW9kZV9jb25maWdfY2xlYW51cCgpIGV4cGxpY2l0
+bHkgZHJvcHMgdGhlIGNvbm5lY3RvcidzIGxhc3QNCj4gPiByZWZlcmVuY2UsIHNvIGRybV9jb25u
+ZWN0b3JfZnJlZSgpIGVuZHMgdXAgY2FsbGluZyBhIE5VTEwgLT5kZXN0cm95DQo+ID4gcG9pbnRl
+ci4gVGhhdCBoYXBwZW5zIG9uIHRoZQ0KPiA+IGtvbWVkYV9rbXNfYXR0YWNoKCkgZXJyb3IgcGF0
+aHMsIGFuZCBvbiB1bmJpbmQgYXMgc29vbiBhcyBubyBvdGhlcg0KPiA+IGNvbXBvbmVudCBob2xk
+cyBhIGNvbm5lY3RvciByZWZlcmVuY2UuDQo+ID4NCj4gPiBMZXQgRFJNIHJlbGVhc2UgdGhlIG1v
+ZGUgY29uZmlndXJhdGlvbjogc3dpdGNoIHRvDQo+ID4gZHJtbV9tb2RlX2NvbmZpZ19pbml0KCkg
+YW5kIGRyb3AgdGhlIGV4cGxpY2l0DQo+ID4gZHJtX21vZGVfY29uZmlnX2NsZWFudXAoKSBjYWxs
+cy4gVGhlIG1hbmFnZWQgY2xlYW51cCBpcyByZWdpc3RlcmVkDQo+ID4gYmVmb3JlIHRoZSBjb25u
+ZWN0b3JzIGFyZSBjcmVhdGVkLCBzbyBpdCBydW5zIGFmdGVyIHRoZSBjb25uZWN0b3IgY2xlYW51
+cA0KPiBhY3Rpb25zIGFuZCBmaW5kcyBhbiBlbXB0eSBjb25uZWN0b3IgbGlzdC4NCj4gPg0KPiA+
+IFRoZSBtb2RlIGNvbmZpZ3VyYXRpb24gdGVhcmRvd24gbm93IGhhcHBlbnMgYWZ0ZXIga29tZWRh
+X2ttc19kZXRhY2goKQ0KPiA+IGhhcyByZXR1cm5lZCwgc28ga29tZWRhIGNhbiBubyBsb25nZXIg
+cmVseSBvbg0KPiA+IGRybV9tb2RlX2NvbmZpZ19jbGVhbnVwKCkgZGV0YWNoaW5nIHRoZSBlbmNv
+ZGVycycgYnJpZGdlcyBiZWZvcmUNCj4gPiBrb21lZGFfa21zX2NsZWFudXBfcHJpdmF0ZV9vYmpz
+KCkgd2Fsa3MgbW9kZV9jb25maWcucHJpdm9ial9saXN0IC0gdGhlDQo+ID4gYnJpZGdlcyBhcmUg
+cHJpdmF0ZSBvYmplY3RzIHRoZXJlIGFzIHdlbGwsIGFuZCBmaW5hbGl6aW5nIHRoZW0gYQ0KPiA+
+IHNlY29uZCB0aW1lIHdoZW4gdGhlIGVuY29kZXJzIGFyZSBjbGVhbmVkIHVwIHdvdWxkIGNvcnJ1
+cHQgdGhlIGxpc3QNCj4gPiBhbmQgZnJlZSB0aGVpciBzdGF0ZSB0d2ljZS4gU2luY2UgdGhlIGtv
+bWVkYSBwcml2YXRlIG9iamVjdHMgYmVsb25nIHRvDQo+ID4gdGhlIHBpcGVsaW5lIGNvbXBvbmVu
+dHMsIGZpbmFsaXplIHRoZW0gYnkgd2Fsa2luZyB0aGUgcGlwZWxpbmVzIGluc3RlYWQgb2YgdGhl
+DQo+IHNoYXJlZCBsaXN0Lg0KPiA+DQo+ID4gU2lnbmVkLW9mZi1ieTogTHVvIExpdSA8THVvLkxp
+dUBjaXh0ZWNoLmNvbT4NCj4NCj4gQmFzZWQgb24geW91ciBkZXNjcmlwdGlvbiwgaXQgbG9va3Mg
+bGlrZSBwYXRjaCAxIGJyZWFrcyBzb21ldGhpbmcgYW5kIHRoaXMgcGF0Y2gNCj4gZml4ZXMgaXQu
+IFNob3VsZG4ndCB0aGUgdHdvIHBhdGNoZXMgYmUgc3dhcHBlZCwgd2l0aCB0aGlzIG9uZSBmaXJz
+dCBhcyBhDQo+IHByZXBhcmF0aW9uIHN0ZXAgYmVmb3JlIHN3aXRjaGluZyB0byB0aGUgYnJpZGdl
+IGNvbm5lY3Rvcj8NCj4NCj4gQWxzbywgdGhpcyBwYXRjaCBkb2VzIG5vdCBhcHBseSBkdWUgdG8g
+YSB0cml2aWFsIGNvbmZsaWN0LiBQbGVhc2UgZW5zdXJlIHlvdSByZWJhc2UNCj4gb24gdG9wIG9m
+IGRybS1taXNjL2RybS1taXNjLW5leHQgYmVmb3JlIHNlbmRpbmcgZmVhdHVyZSBwYXRjaGVzLg0K
+Pg0KPiBPdGhlcndpc2UgbG9va3MgT0suDQoNClNvcnJ5IGZvciB0aGUgY29uZmxpY3QsIEkgd2ls
+bCByZWJhc2Ugb24gZHJtLW1pc2MvZHJtLW1pc2MtbmV4dCwgYW5kIEkgd2lsbCBhbHNvIHN3YXAg
+dGhlIGZpcnN0IHR3byBwYXRjaGVzIGFzDQp5b3Ugc3VnZ2VzdGVkLiBQYXRjaCAyIHdpbGwgYmUg
+cmV3b3JkZWQgYXMgYSBwcmVwYXJhdGlvbiBmb3IgdGhlIGNvbm5lY3RvciBzd2l0Y2gsIHNvIGl0
+IG5vIGxvbmdlciByZWFkcyBhcyBhDQpmaXggZm9yIGEgcHJvYmxlbSBpdCBpbnRyb2R1Y2VzLg0K
+DQpCZXN0IHJlZ2FyZHMsDQpMdW8NCg0KPiBMdWNhDQo+DQo+IC0tDQo+IEx1Y2EgQ2VyZXNvbGks
+IEJvb3RsaW4NCj4gRW1iZWRkZWQgTGludXggYW5kIEtlcm5lbCBlbmdpbmVlcmluZw0KPiBodHRw
+czovL2Jvb3RsaW4uY29tDQoNCg0KDQrmnKzpgq7ku7blj4rlhbbpmYTku7bljIXlkKtDSVjlhazl
+j7jnmoTkv53lr4bkv6Hmga/vvIzlj5fms5Xlvovkv53miqTvvIzku4XkvpvmnKzpgq7ku7bmjIfl
+rprnmoTmlLbku7bkurrmn6XpmIXjgILkuKXnpoHku7vkvZXmnKrnu4/mjojmnYPnmoTkvb/nlKjj
+gIHkvKDmkq3jgIHliIblj5HmiJblpI3liLbmnKzpgq7ku7blj4rlhbbku7vkvZXlhoXlrrnjgILm
+raTpmZDliLbpgILnlKjkuo7mjIflrprmlLbku7bkurrku6XlpJbnmoTmiYDmnInkurrlkZjvvIzl
+jIXmi6zmnKrnu4/mmI7noa7mjojmnYPlpITnkIbmraTnsbvkv6Hmga/nmoRDSVjlhazlj7jlkZjl
+t6XmiJbku6PnkIbkurrjgILoi6Xmgqjor6/mlLbmnKzpgq7ku7bvvIzor7fnq4vljbPpgJrnn6Xl
+j5Hku7bkurrvvIzlubbmsLjkuYXliKDpmaTpgq7ku7blj4rmiYDmnInpmYTku7bjgILkupLogZTn
+vZHkvKDovpPml6Dms5Xkv53or4Hlj4rml7bmgKfjgIHlronlhajmgKfjgIHlrozmlbTmgKflkozm
+l6Dnl4Xmr5LmgKfvvIxDSVjlhazlj7jlr7nku7vkvZXkvKDovpPplJnor6/miJbpgZfmvI/mpoLk
+uI3mib/mi4XotKPku7vjgIINCg==
