@@ -2,103 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E72606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B17606A325
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:40:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztDetDN9
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=psqg/nsU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9A7D10E9D8;
-	Tue,  1 Dec 2026 14:40:16 +0000 (UTC)
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com
- [209.85.161.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 120F810F955
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:40:11 +0000 (UTC)
-Received: by mail-oo1-f51.google.com with SMTP id
- 006d021491bc7-71ae8568d90so734176eaf.2
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 06:40:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796136010; cv=none;
- d=google.com; s=arc-20260327;
- b=qr6F3pq/Jbv+kFJtIrImUj9YNz5m1+gxjYq8OyFL6Xs0k/ZRUcXBydc6ovLPMLJOve
- MEh8QW+1Ggjhjzf1KcIzeTuJs0eu1Tozk24mgMZ1fdbXBBkt0nICPJhG2jOlVtqkImhJ
- Dn5n28NEtn1d/cAgWNVPkLcvJuGdqkDQYz1UEH35f3RPGpbt4Ja0QLWo5ggtnKO29gJQ
- lYvNKNToIFRQB4LnQzfAlNCH0YyJJ5+a3JOLs0GYSMHDWD2tLl+aAkYxQHeWaObCOKIF
- ctIVpzHTQMiomKLaHEV4NqJZtbkFRmaJd2nlv+7CKwd5bVflvI64Ucq55wqRRNRgUTKf
- cyDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
- fh=+tkDP7klbh/K4tLIU/0m9qStRcJLOKpb8ZXTf+0BKDY=;
- b=AFDQodQwlDX7amM9jkLlVkI/Shki/SS1FlXhbS4Q9ltYqGK6hDzCqbIwKghVlQk1CG
- dMoV4/26ary5g0Rvm3qO2rb7L9F0GLrNZ+8TEhz2K2wW19c1RtN54n8SZn5sr8R6kMoR
- odIN03D6coNPfU7BNkfyipodzoolz+of80dD/3vyH/Cni8avzXkxy2j1PCIBda9dT44d
- bwBp+M5i+B8mAPwrSGBi08IlJDJ0REdMlaZEr5MGE/5s3kC8BA7GOa6z7LEfrrVTfR9G
- qCyzqz1+UNBSLU56UD6u5PA8W7N8PAHLfgQq+X4iFzlkcrmYm2tmkkQ8kEvhZtU9sJL1
- pRtg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796136010; x=1796740810; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
- b=ztDetDN9rHVv1oSu7SQ6uzGD9j2heWLRccZiF5jYj5qzH/rWA86+hqaCIyTIh3uOgg
- bAaV7eFmDPQnVz8C87L5LORHxvN1Z8hrK9BTlj2ij+6/qv7WpGrfeG0gV3O9O3ojDDHE
- n1S5Mhxfol5AVg3Vy2Ug9RBV02SttIwkeS6DomtvGPUhKkCiwGVHYmZvKvRyUCUYvtBJ
- uje/OMDCw+bF8XqkDa54/0jiTR32zY5HRAljrr+VZSvCGmlrAo/X7Xk4atbmMQSwRCBt
- kej37Gz9wZaCqkQwFJBOTbj96yOsjL2hxVly//mVzfMUndgUP8iHgrQUVEO2/0kTHoDE
- 2KBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796136010; x=1796740810;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
- b=gSkzqkBO7tvP53jcJfBH9iBa7cohlV4BIV3outJk3dQ5v/zxWZCCL8k1wtREvlxCcf
- tYE54Vn8MesmTWW5ers63SjleDLyeOwhn/gPN3LSB44qmjgg9lAJqEzjWjmhVcIe6dV5
- I3Y3kq5mWVBZq9WOmIAM7PEPnx77ScPlaKKl5wo38afSCZ/6l1IhYuO5JaDYe5MsWNpc
- ZzdGCwnOJYH8sc1DQKVEgO5XeFbqIlGuSHT99oVWG3Xa4zfMUFkbGt1EnzH2ZcCvTCQi
- PrtsK/TDxRVtx3Y0Gii02wkkphVx21zSiuLcT04YDvz8Qq2Q2wjejXvbdr94m0S6KjGU
- +rGA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHUdwkZBeDoty7EEuOxAw24nlM8GnBmxCkyAr+Z95aKGGAu7Hdmd+4FY+tkmRWUMGv3ML9zxGf8uac=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z820haCWPdsJkTUDtYi9KRzLY+6lUIhbdiNAXE+8RkbV8rE+XBq
- KbNz7+GDj7SFAZq6NcKh7ivFiU3Qd63tILVZ1+51AGj+brQcftTuT2J5rQby7XNARq5aJBwEYsJ
- 0Y+knHCnc+PVoBrGpIbiyQZ+9Et09kcM=
-X-Gm-Gg: AZFdTZf+X/6rX3cMgygNfZeEZ5y+falNx0108uc+mKkiE7+Sg1fIxGMKNgVQcGGEEvH
- k98e2rHuKyhNO3OFPQL6AkjBsO+sqIJjqIwg4AWQM8ipmFksAhqhOvgWvtEi1A+5oVlUDSTl5Dv
- 9Qtnj61NcD96LMkssG1+h0hNWfofYJnO4qSfbDGBlfWYl4ykCrIGdoykrFoKKemlTQ4PhcNwKY0
- etHP5lzBv8//LG+/DkqCC2rwWr7/IzImSV6UDasIHnn9PjLVfP7ewxmfLE6gAkZHCdQTtz/wOI5
- K+6FcUYg+Oit34nzjLEFNhd5eeeQ1TTxX9fZFdbGg0Xc/s/oby0+AzCzO7VIYoQ7Esgeyq8kzML
- WH7pb2hFvLAahDn/TF/2ahmrZzwJ0rLzatGDBOqlD8NAPmtNvVK+4j/npOo8I47iO9Djq7nqTty
- 54Tnk/gygQ/9PH2a4QB1nQWT5AfF9YsxvvbfPomvSIDMGa6VW3SICqcry5IbY27noYOpO4t+TWT
- XzfpqFg
-X-Received: by 2002:a05:6820:7089:10b0:71a:e6d2:1e80 with SMTP id
- 006d021491bc7-71b394307dcmr37198617eaf.2.1796136010021; Tue, 01 Dec 2026
- 06:40:10 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0693910F976;
+	Tue,  1 Dec 2026 14:40:33 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012007.outbound.protection.outlook.com
+ [40.107.200.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92FAB10F978
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:40:26 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ipgJy9+UcuIByLiv7F4YkSnV3g4jcVOhnN/9yWIt+p2V4zlXRO8PwKyT7jI+YUHXyX5X/L+UmTw27NbZDnR/qZ8VWwpcyaRgnwXfuwBjW2S4IGR1XUZsyE9njlP7rnTaNtHDb6L1YtSxijEyz6u2N5ltD59x3dwe6iIRjZDQMTaeIxsxxR5eU0ycquXUj5PBTFT/sk/pUroWoapnXMIicTf7RPTPnGGmNMhzJnSIswRZSUpVFHFAuskpzJuv8MeJduAElGTDZVhFTK63uh3mL3GnOMsf+0iRhFB9BXIZHXxDlHVNodzYyUV/xA6wEE095P5Rqo8q1Io6uL3An5oX3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
+ b=NPPyekoD8htuKWq8Y4eurCRHSNOdzZ5IsPRwLYPjXe8iMKtpdtRykWFT8fZ7fwlnpMzromX+Ug26Z3/YIHckCiPCZLQadm1oZK9D2AY8obPa86nVplL7JBgC9i5OYjIacFtEQWLik/1jdeZbSVXu4Shx3o+nNfEVJtFZz7I6K2bGzrwGOz4AvMBp+vPmxCARXBLuGUcpR5aDsB1l+nQHQy9SYf1ERM/sSfiPb3ePArQ4ooXXrmzY+3VzvaMGqaHkvVxZjyzr8xN71Br+woxDJRFkMaNKgiDc6E1kWVAg/vwl+KN4NwePjgj7WbQGSe8htwOyb4d4CqXerlzQFNAd5g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
+ b=psqg/nsUc1K1PuXEjy7bjv/EkRU4H4PoKQ56eIwRhPDgxxWdofEKUFL20gKwHTLdG3KD3zsjZoxsApgKiMkWHyYv7xpFcu5Y+J1CXOQbp+k0W+cKAvsR/oMrjX9nMsqLPzkuvPZcoAjMrKX6B58g9ioBvlF72LXqakP6ex6kNw0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB8413.namprd12.prod.outlook.com (2603:10b6:8:f9::7) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Tue, 1 Dec 2026 14:40:12 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 14:40:11 +0000
+Message-ID: <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+Date: Tue, 1 Dec 2026 15:40:03 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BL1P221CA0018.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:208:2c5::30) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201091609.898205-1-arnd@kernel.org>
-In-Reply-To: <20261201091609.898205-1-arnd@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Tue, 1 Dec 2026 09:39:57 -0500
-X-Gm-Features: Aa3M54r252m8ydF2JSGqhS9WMzDxRfjPTaFoZcWITdMl2Y-vuN8e4xnT1uQ2kFE
-Message-ID: <CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: avoid uninitialized pointer use
-To: Arnd Bergmann <arnd@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Nathan Chancellor <nathan@kernel.org>, Hawking Zhang <Hawking.Zhang@amd.com>,
- Likun Gao <Likun.Gao@amd.com>, 
- Frank Min <Frank.Min@amd.com>, Arnd Bergmann <arnd@arndb.de>, 
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
- Justin Stitt <justinstitt@google.com>, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB8413:EE_
+X-MS-Office365-Filtering-Correlation-Id: ac33fad9-4616-4512-56ea-08df4fb90090
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|23010399003|376014|7416014|56012099006|10067099003|261028144727099003|261026121527099003|261022113327099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: Zx7B04n+UAwaaEwKPu6G8uyVEf0bT4ob9BEN013y1UzNBOZ/bmBix+d1e2XrM/804NCQ/YfP609M8e6CVa2YTFW+nSSnDRLZx95QQb6jYUR/QTT20iDHRN/Ojzlx434h4ObrZunLeleNpa32Sk7mgXGxh2rGdgcz+eiGYtxqX66b9wXNaN3Mpc0F4cx60w/3OA0QzJYlFZLA0SoTx6jkEkqKulaeuzi8mhs+Ps7kpHBKz/umSRJTr8HTnshxVtQ1tj+wf92ljm7GgwAnDzrGrhyC2E+eJu7/lz8hQ2NRA8nyTit8DBaBYjFeuIne/qKkqRW1tbngfikT96GNIHRMJo+WynH4k7hDAgEk3VyFhja8Xu8yCVWxHiJnwDN+ifyUKezvh97FrpfxLQ2ZQqBr2FvkCZNdoc//CTVIo9G938oBgfE6haI6Wq6OJD/yvUpYeFBMiu2OsD6iHdf2Jz/JMaJWuf87qWIRjSoRi3YkmvO6pedXprS8PV4hLctlLqG+GZsOHucmXbhOUOukN/ecYi7L4a9zhaVN1y+vDSfhtfKrJod3jSXppG0hAT5AqRYT08+4kl5pIXyGADVyTHIKwn/ngOZXzKapoyQtTuP1OkU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(56012099006)(10067099003)(261028144727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cUIvazR5SzR6MFJ0aFBpYTNQQmloWDdCMVhsYzhFV1FHYU9lbDRoQXJiRERz?=
+ =?utf-8?B?MFpMZ1ROQTRBcXJtQlhHY3F2ZlQvMnJtcE05QlpOdHkvbUUwUG1jaDU1a2sw?=
+ =?utf-8?B?RnFER2tGOHdEZEhOckdKWktzV1dRcjAzQUd5WnVZWWp2My80dGw0b2lKMkMv?=
+ =?utf-8?B?SmNlakdjSU1aYmd4RWFOZ1dxcnU3WEg1clQ2OE1xQjl1eGpSTk80dTNUYkNR?=
+ =?utf-8?B?MDZtZXB4S0lMWTlvUC9BbWpJNTFMdHJKbWh4NFljWnMzUk8zWU5jR2RpVFlX?=
+ =?utf-8?B?SzROYmxlbnp5MjE1U2FYeWdlOW9XNmtkTmR4a24yUklPZFpQZjlvMWdndUEv?=
+ =?utf-8?B?RG1iTXpKSUVvU1M0U1JQMnpVRC82R256Yi9YdWoyYVZ6aGFMSS9mSWVnQUpP?=
+ =?utf-8?B?YkoyeWlsM3RmUzVXYy9rSUQ2VE83MmxVSFA2Mjh1b1VTUllmdUlhMVRpa2lP?=
+ =?utf-8?B?dEZDWjd2VFlsaDUxckxQeUhldjhldTZJSTBaK0JBUEdXZ3FrSEx5dTlMcFh3?=
+ =?utf-8?B?amlqaXlhWVVvZDRvdFkxMEpPWWRLMU9VZk9RVHdMS0tpNEdCemhzUEJobDYx?=
+ =?utf-8?B?dTBUaHp6NmM5UWc0cDh2RE5IcURVbTB6V0ZVdllxNkxHSVlKeG8wM3BIck9S?=
+ =?utf-8?B?bUJ3Y3VKd3hyK3JFL2xpTzN2bG5wVGI0NW9EQWxQSEVoUlUzOUdQamppWUpH?=
+ =?utf-8?B?YUhOYUovbklrUjlzbnR4RnFKTHhOY0V1OUVjUzhoU3NrdS80bENSVExyMzBQ?=
+ =?utf-8?B?bkZzeWVDVnRKbGUyS0tRYS9uaEF1NWlVRHJ6OEkxaDZEd2pLb1BiUUdrWEJX?=
+ =?utf-8?B?ZGd4ZGxkV3hRQVR4Y0xISy9qUlBnRFhleTF1Nlp4VzBWckpCRWlBT2lPT2pJ?=
+ =?utf-8?B?RWVYR1BiWVpMdC9sYmo1OTJ5TCtkK0ZJSVEwdVpsOEt6TVIyd1J3TzdGd1p0?=
+ =?utf-8?B?eWtkQWdnbGxMVlBValJPZ0JzcS80YXV2Ynhjdm5ZQWxXZXg0VHd3QUtTMUJt?=
+ =?utf-8?B?UmNQRGdYaEVXeWpOeWh5L1M0YVM0NWhHck1nOTVDWDlTOWNTNU1kL1lXOTgx?=
+ =?utf-8?B?cW9DUVhza05lY211TFlZVkZWYU5za2UrTWdSaGhSQUNoSVBTNGZsVmRYeXBp?=
+ =?utf-8?B?NWs3L3hIck5jb0NFcmcrQ010UmZzckdEM3BaM3QzUVJGTnRJeVlWYnFKcE04?=
+ =?utf-8?B?N1VVZ0VnQ092N3c0Tm1DSnl2eTNWVmVPWkFhQy9FUDhHYyt6d1o0MnJDNlZk?=
+ =?utf-8?B?QmVheDJ3SUxPVklmUDNnQjlndTczRWg4TnNGamFWeHJYZGF5R2U0MklFWFdX?=
+ =?utf-8?B?WHkyUU80Vm5ZU3g5c2hDbzIweHF1WkZ5Nnd4RUtZbHVjM1JTa2g1cHhGUzVp?=
+ =?utf-8?B?MHJyT1cxWm5zSkNnTXQ3UWVQMk1ycVRPanRINDl4bk9zdlRFUVVLQzl5Tkxy?=
+ =?utf-8?B?VE5WSVpHaDNGWmpXajZNNjhnNnJldUkrc2tlcWh4Zk9rSnBkSHJKblJscVZK?=
+ =?utf-8?B?M0IzMldSd1RDaXk0WnBTczVhK1V0M0oxc3l3ZktKbkgwVDFsZU42QWhicDVM?=
+ =?utf-8?B?NGRIb0RVNUE5TkdhRTdiZEdXNHhaVmkyN2p3NThMeGdidnNqUVZPT0JTUGI4?=
+ =?utf-8?B?aDhUVmNjbXZGMjNSRU51aEtnUHRMNWpGWENaTGJSbEpKVHhERnQxajdHZkJs?=
+ =?utf-8?B?dC9NdHpuNU1KcGY5WE1jRW1hUi9GZjhmbk80b2RpY3dvcE1IVzlVLzRqSndQ?=
+ =?utf-8?B?UUhzQThQVmJkYVBhZUtCSjFJUjZGcUVQeCtYZnBaWGpkaGVkcENLSUpGTXQ0?=
+ =?utf-8?B?OFFXTUdDSThMS0orNkh5Uk5DcFJBWTBvTWQzQkhXWElya3QzNHR2YTYvZnc5?=
+ =?utf-8?B?cng0MjlkY0RneDhPV2RteVNVL3J3ZnkwYTFlc0dmcmZzdFNvVEZ1WjhkdUJW?=
+ =?utf-8?B?c0RuVjNiNkNmRmIzTVVyS3F2UlNFci9RSk1JaUVMMmVlR29PSk5jRmFWYW00?=
+ =?utf-8?B?Y2V1NU1XNHE4UDR6czNYOUxRUnIxd1NOTzBJSFlwRG9QbE85bnR6MVltN2JZ?=
+ =?utf-8?B?bHRJUGoyM3NaaE9uRk40d042ZGtVWitnYzAwaWRhaHJHbEt6VEpmR0l2SWhi?=
+ =?utf-8?B?Sjh1ZmpMZmJCcHdVZ1BHS2Y0U0tYVmZ2VTVwQlVlcjFtZ2kwb0VTTjBrOWJ1?=
+ =?utf-8?B?eE0yRU9Ob1RMcGVHZ0IyNmdvK2dEMEVndkZNOTNXUnhGZHpmWGg3d3RqZ3JQ?=
+ =?utf-8?B?MzZpcWFNTCt1YVl0WXQveC9QOHlQZzN2UmVFVzE2enhKVGxDMGR6VDZSZjZr?=
+ =?utf-8?Q?A8Mka+HCUxd3cVKIWg?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac33fad9-4616-4512-56ea-08df4fb90090
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:40:10.8880 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7cHo4aGKkm8oOT6/Hga3B1Dmxt+WUOVTA4ZB/pIQ06Cx7hWBcbMy+JfQIeA+eWbl
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8413
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,73 +139,115 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 4:26=E2=80=AFAM Arnd Bergmann <arnd@kernel.org> wrot=
-e:
->
-> From: Arnd Bergmann <arnd@arndb.de>
->
-> clang warns about passing an uninitialized pointer into another
-> function, even when that function does not access the pointer:
->
-> drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is =
-uninitialized when used here [-Werror,-Wuninitialized]
->   264 |                         program_imu_rlc_ram(adev, data, (const u3=
-2)size);
->       |                                                   ^~~~
->
-> Presumably there are plans to add an actual register array later that wou=
-ld
-> make this similar to other versions of the imu code.  In the meantime,
-> remove the unused/uninitialized pointer and just pass a hardcoded NULL/0
-> argument to program_imu_rlc_ram.
->
-> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-
-Already fixed and squashed into the original patch.
-
-Thanks,
-
-Alex
-
+On 12/1/26 14:58, Boris Brezillon wrote:
+> If a job is passed a dependency that's coming from the same queue the
+> job is targeting, we can get rid of the dependency because of the
+> implicit serialization provided by the queue. This will allow us to take
+> benefit of the pipelining provided by the ring buffer (no extra
+> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Cc: Xianzhong Li <xianzhong.li@nxp.com>
 > ---
->  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 5 ++---
->  1 file changed, 2 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
-/amdgpu/imu_v13_0.c
-> index aea418be444a..660bd587c7d7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> @@ -252,8 +252,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
-*adev,
->
->  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
->  {
-> -       u32 reg_data, size =3D 0;
-> -       const u32 *data;
-> +       u32 reg_data;
->         int r =3D -EINVAL;
->
->         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
-> @@ -261,7 +260,7 @@ static void imu_v13_0_program_rlc_ram(struct amdgpu_d=
-evice *adev)
->         switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
->         case IP_VERSION(13, 0, 1):
->                 if (!r)
-> -                       program_imu_rlc_ram(adev, data, (const u32)size);
-> +                       program_imu_rlc_ram(adev, NULL, 0);
->                 break;
->         default:
->                 BUG();
-> --
-> 2.53.0
->
+> Some recent effort to improve job pipelining [1] showed that the
+> MCU <-> CPU round-trip that lets us signal job fences adds a
+> non-negligible overhead, and this problem seems to be easier and
+> more systematically fixed if it's addressed at the KMD side, so
+> here's a patch doing exactly that.
+> 
+> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+>  1 file changed, 41 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index dc8d0191aef4..cfffb9e2dec8 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -7,6 +7,8 @@
+>  #include <asm/arch_timer.h>
+>  #endif
+>  
+> +#include <linux/dma-fence-array.h>
+> +#include <linux/dma-fence-chain.h>
+>  #include <linux/list.h>
+>  #include <linux/module.h>
+>  #include <linux/of_platform.h>
+> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+>  	}
+>  }
+>  
+> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+> +{
+> +	if (!fence)
+> +		return true;
+> +
+> +	/* This fence comes from our queue, and the serialization happening at
+> +	 * the queue level makes it so we can skip the CPU wait.
+> +	 */
+> +	if (fence->context == job->entity->fence_context ||
+> +	    fence->context == job->entity->fence_context + 1)
+> +		return true;
+> +
+> +	if (dma_fence_is_chain(fence)) {
+> +		dma_fence_chain_for_each(fence, fence) {
+> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+
+Recursion is usually not allowed inside the Linux kernel even when like in this case it is limited.
+
+But you can use the dma_fence_unwrap_for_each() helper for this which should make the code much easier to write and understand.
+
+But let me send you the cleanup patch for the dma_fence_unwrap_for_each() helper as well.
+
+Regards,
+Christian.
+
+> +				return false;
+> +		}
+> +
+> +		return true;
+> +	} else if (dma_fence_is_array(fence)) {
+> +		struct dma_fence *sub_fence;
+> +		u32 index;
+> +
+> +		dma_fence_array_for_each(sub_fence, index, fence) {
+> +			if (!can_skip_dep(job, sub_fence))
+> +				return false;
+> +		}
+> +
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  /**
+>   * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+>   * job dependencies.
+> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+>  				return ret;
+>  		}
+>  
+> +		if (can_skip_dep(job, fence)) {
+> +			dma_fence_put(fence);
+> +			continue;
+> +		}
+> +
+>  		ret = drm_sched_job_add_dependency(job, fence);
+>  		if (ret)
+>  			return ret;
+> 
+> ---
+> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+> change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+> 
+> Best regards,
+
