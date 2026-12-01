@@ -2,55 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFAB606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BC3606A329
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 14:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg+sTOuo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7B6210E9E1;
-	Tue,  1 Dec 2026 14:36:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0ED7110E9E1;
- Tue,  1 Dec 2026 14:36:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F3D510E4E5;
+	Tue,  1 Dec 2026 14:38:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6533910E010
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 14:38:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 51F2462590;
- Tue,  1 Dec 2026 14:36:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE351F00898;
- Tue,  1 Dec 2026 14:36:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 268C2418BC;
+ Tue,  1 Dec 2026 14:38:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6731E1F00926;
+ Tue,  1 Dec 2026 14:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796135767;
- bh=1NRopG7rYqQ/+rWJrvcPQMtLQn5DawTjJaib+c4/moc=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=eg+sTOuocvBl9N0wFPNNfBwS2WfDDe+ql+0jPijGe9Qdi7exgS0CARokuCYbIXvYu
- 6urt6QogEtiTEmZZwShm6tdiGrGehpLKC4zvr+ZDbP7ZTpVpA0SkAOTmgoyp8pr93X
- EdfbnFU6TMPgwYDEHi4nrsN7GxHwSCMIBzq+ao7jA5DftwbIvsPy/QoBXY49aYMHSr
- nOhpIUKW1k6R5U4mUVahYN+hoBF5En84gXaf3rt5M1STKonQ6NSN5t7YUUTHI68XOf
- agM4LyXiHU1GiPnRxJOKxXeHkCABeNoDsXzUT4GIZrSaz7Zk31kLnna1o3NkO6kseK
- 8lf1NdDXyF2UA==
+ s=k20260515; t=1796135924;
+ bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=JNEJ0xFl3uW+jiXvVSXhv7NQJWuWZiW2rckcU7WhW3ImICaVN+IvHS6TCJzSHq8yO
+ h5ILqmUERdUYP7vhhN2itxROWYxsO1+QD4gq2QLaoy2gcFisQRqOuBN8uvjO+8yxBo
+ GH59rBzqrAPi4KqkHmazajbIJ0sQLxCMQ7D3oODrQ31lHqzFqzsiJGa+bcuc7Xzhb9
+ g1+nLqQlGqV38itBIemPyO0DJzMto2He0CUwOahripq087Cg6KhiFd9nZr3kkH2dtZ
+ P+HU8PnVCzQQRuVfldThacoTp8xFY6ZNtyAxfZKLfMtv9nj45TiNKXneDctfP/+lE0
+ rOpXpvKxlln8A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Christian K?nig <christian.koenig@amd.com>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thomas Gleixner <tglx@kernel.org>, Will Deacon <will@kernel.org>,
+ Russell King <linux@armlinux.org.uk>,
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+ Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>,
+ Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ Christophe Leroy <chleroy@kernel.org>,
+ Ritesh Harjani <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ "K . Y . Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Vitaly Kuznetsov <vkuznets@redhat.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <20261201132156.GC1856591@ziepe.ca>
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-5-aneesh.kumar@kernel.org>
+ <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
+ <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
+ <yq5ao6b83o6y.fsf@kernel.org> <20261201132156.GC1856591@ziepe.ca>
+Date: Tue, 01 Dec 2026 20:08:21 +0530
+Message-ID: <yq5a5wxd5an6.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 15:36:01 +0100
-Message-Id: <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
-Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
-Cc: "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, "Alex Deucher"
- <alexander.deucher@amd.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Matthew Brost" <matthew.brost@intel.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Tvrtko
- Ursulin" <tvrtko.ursulin@igalia.com>, "Pierre-Eric Pelloux-Prayer"
- <pierre-eric.pelloux-prayer@amd.com>, "Shahyan Soltani"
- <shahyan.soltani@amd.com>, "Ruslan Vagner" <rusya92266@gmail.com>, "Mario
- Limonciello (AMD)" <superm1@kernel.org>, "Gustavo Padovan"
- <gustavo.padovan@collabora.com>, "Chris Wilson" <chris@chris-wilson.co.uk>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <amd-gfx@lists.freedesktop.org>
-To: "Philipp Stanner" <phasta@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
-In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,29 +101,76 @@ X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue Dec 1, 2026 at 10:17 AM CET, Philipp Stanner wrote:
->   - Avoid "hotfix" rhetoric. (Danilo)
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-This wasn't about terminology. I'm questioning why this is needed as a late
-cycle fix.
+> On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
+>> Catalin Marinas <catalin.marinas@arm.com> writes:
+>> 
+>> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
+>> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
+>> >> 
+>> >> > Taking Jason's feedback into account, we could have the allocator
+>> >> > request compound pages and recover the actual allocation order with
+>> >> > compound_order(). That would avoid passing an order to free:
+>> >> > 
+>> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
+>> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
+>> >> > void free_cc_shared(void *addr);
+>> >> 
+>> >> It probably shouldn't be order here, that is hard to use. Just size_t
+>> >> len
+>> >> 
+>> >> And round up internally
+>> >
+>> > Minor point in favour of keeping the '_pages' naming and order is that
+>> > it makes it more obvious what alignment is returned for code that needs
+>> > it like the ITS. Otherwise we can just document it, I don't have a
+>> > strong opinion either way (only that it's simpler than what was proposed
+>> > earlier).
+>> >
+>> 
+>> Thanks. I'll keep the byte-based interface for now and document the
+>> returned alignment:
+>> 
+>> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
+>> void *alloc_cc_shared(gfp_t gfp, size_t len);
+>> void free_cc_shared(void *addr);
+>> 
+>> This leaves room for a kmalloc-style shared buffer cache in the future,
+>> where allocations could come from already-shared backing memory. Callers
+>> would request a byte count without needing to know the underlying
+>> allocation order.
+>> 
+>> For now, the implementation will round up the size internally, allocate
+>> compound pages, and share the entire allocation. Will add this to the
+>> kernel doc?
+>> 
+>>  * Allocate a physically contiguous block of at least @len bytes, rounded
+>>  * up to the sharing granule and then to a power-of-two number of pages.
+>>  * The physical base address is aligned to the full allocation size.
+>>  * The entire allocation is shared and zeroed.
+>
+> It is "power-of-two sharing granule" right?
+>
+> And when doing the ITS conversions you'll need to min() to the
+> required alignments that Mark explained.
+>
 
-You pointed out that this gap already exists for a very long time and we do=
-n't
-have any reports for this causing issues in practice.
+Yes, the allocation size is a power-of-two multiple of the sharing
+granule, since the sharing granule is itself a power-of-two multiple of
+PAGE_SIZE. However, is that the clearest way to document it? The code
+does:
 
-Additionally, you mention below that you work on a proper solution that you=
- will
-post soon.
+	cc_shared_round_size(len, &size);
+	order = get_order(size);
+	page = alloc_pages(gfp, order);
 
-So, why do we need this as a quick late cycle fix? Why can't we just go wit=
-h
-your proper fix? What does the proper fix look like?
+Would it be clearer to describe the returned alignment in terms of
+PAGE_SIZE and the resulting order?
 
-Now, of course the regression potential of this series is surveyable, but g=
-iven
-that you say it is temporary and you send a proper fix soon, it seems
-unnecessary.
+The ITS code already sizes its requests assuming that the allocator
+returns memory aligned to the allocation size. Since the new allocator
+preserves that guarantee, I thought those requests would continue to
+meet the ITS alignment requirements.
 
-> I propose stuffing these hotfixes into the stable kernel / misc-fixes
-> while we move on on misc-next with a more proper solution. I'll post a
-> series for that soonish, too.
+-aneesh
