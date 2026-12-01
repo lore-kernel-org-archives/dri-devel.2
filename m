@@ -2,61 +2,114 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6AB606A325
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DF7606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sN3dzcpt
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uUBvwIAF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A4B2310F624;
-	Tue,  1 Dec 2026 08:22:07 +0000 (UTC)
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com
- [162.62.58.216])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B9CC310F624;
- Tue,  1 Dec 2026 08:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796113316; bh=r6lUe1q5I0JTDaB9QrVKDH9yQnByg7t5F9cy1yzBMFg=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=sN3dzcptQu0YqIUo6SL6Ef/PswSUGGH1qTtXFq0/kIVDhwQQihuxAnX77MqaoQo6d
- E9o6QcZE41M6jRHvUejejIgAa7+zQ/oYA1HQwqHLIwj605YhZvn7c8xjDKJz49m5fs
- XmScPDKhVXEnyb6DFgS4Uo6mZKVSXAUz/M92LbDo=
-Received: from AllGood.lan ([125.70.184.188])
- by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
- id 576926FF; Tue, 01 Dec 2026 16:21:54 +0800
-X-QQ-mid: xmsmtpt1796113314t890i5aff
-Message-ID: <tencent_B6D678900EAF7134FB708499EF1A13E93608@qq.com>
-X-QQ-XMAILINFO: MMeHm15UVZtgwiBzBjprkR9Y27VrTfGmkHAEXMnuyZ+k78b3LOe+I/PMuJ0cci
- Km3mvwG8b74IRMMmDWXRUlUJkKr1LagIm5W5LopdoHDNWt8Y4+zUFvOFDjownWbB29m8cfGcAd2T
- rFbbG5VLCxsl+oQXFFEX7ZftEClIzD2mwy2GcJFM5pFvsWnlQClCli/YewrICv68ECXlXSho9y1+
- zSp12ynLxfHK9lhzvQ2huf794X5yVzprLZcKt2C+y+71UP1LD4gf/F0eeK6HmjA2IgjAnkSZPLGX
- fA4zVlYrW50l1lrWzsUs9/7NY6M/ZIO1ML0T8l4Cz0Q+ayhDDrmh8fPdinnJjoxlS//3LhwXwHBF
- 0BTHAZWoeft1vfn7vG/cVsTs5qwwkpRUFaicctEbDcmktlsVeiBFbadiC75eEmTWVx/pZnJE8LQY
- rOY042VzvzvhaeZ6L/gUXeOygLdsvOgr/qOihWF9W3mmwpSM68mYr4ffGA2H431j7ErV7hbyZM7h
- +WCaUw9GBJwan/iw5++VlMFp9N8DqjFLtmo361faBlOXJ+bix+1DCwl4IPsn/OsUCn8c+ns8/UV8
- 2IUrNKv23ja+c29qPTgcp20cc8DXoHelFxiaocclQMYTG5tDNJea+3a1ISeogoqqZ8QOmeU8RsTp
- Kbo6qfnStwjrSca7MrCTMwcUqmwvokaMniczbLTj1SebiBVOwoGPcWsQ9vHAkTowViDC3darmZho
- OD+PDM+PgPl8/aht5PT9pSqKKXBNYPawcHZeosLAWVV1ghl8hYnG8SLtEFG4hyX5rgEjtA3MFAA2
- QKgzJREyzExBp5ZOvlaTzqLbokVbeFLgd7gPI7eipJTdYgQjKXOW3/zoq11xEYtw4WMkjSIOrDS5
- z3P1fAcKKEnXDLBVQom6hoBY45KNCHPW5Qsanpc+8+p9W5dPfb3rpcWuDRQ3CAjFKkn0uUGxpr1i
- 5mQRVyos7keVaEYnRASqStPUfHMOGDWwAudhcBhJlRpXiGc6elhj5CD9COh+I2/sVphPOxpY6dwA
- ex9/mp1EW2JimyjOcFydlgf5pNW5Na1aV49whbaru7w6nNQ5XATAqaps5nAwZm0AK4clBnfD5yNh
- QAusm3WFPfUCUuOnMJtUB30wI5IFPLcoSlINVSX6mu9TcT1l0XXlPp1iOJNFtfyhqYFzH+
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Lin Huiyi <xinghui79@qq.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH v5] drm/amdgpu: Fix stack buffer overflow in UALink vPod
- integrity check
-Date: Tue,  1 Dec 2026 16:21:51 +0800
-X-OQ-MSGID: <20261201082151.276011-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_7718C8C3D75F9A68389BCC4B8DDC74216B07@qq.com>
-References: <tencent_7718C8C3D75F9A68389BCC4B8DDC74216B07@qq.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE70A10F62F;
+	Tue,  1 Dec 2026 08:26:46 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DF5910F62F
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 08:26:40 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4a5177d78c7so117827025e9.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 00:26:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796113599; x=1796718399; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ysRKuMElvL7/Gn0HRVCGBigKJq12Q3LCyXs8QCOicnM=;
+ b=uUBvwIAFO9pRPk0qpNMocCyY5cn2p1N7wa1RA07U9Vx87Es9FeOUQTWb5GEf7yOEpp
+ SiYten+9aUKqHVIazYu06pYkkqtdui3cOLKTuAzAeQasVkkZhKTUFj01pZgOBcFTgegJ
+ oggUgZ6amr0K5dK5JV8cxOZQrhQbfGpBolDRy/ZPs/ajrUi7vZvXUQMDeM6j7Nox6eqp
+ m1QI5qUKT/K5wdxLMWlkqa9xlF9P5suJjUKG2KwVOxu7eTvX74h+l2HQe+ljsLjpxaqa
+ kkFfQDok8mlR6WpXOXMm3iqRIXtriPttz7RezXsOS6j84d3psS9csopmfqy/gFNCJCLm
+ oSfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796113599; x=1796718399;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ysRKuMElvL7/Gn0HRVCGBigKJq12Q3LCyXs8QCOicnM=;
+ b=pV3jSwr5UcVOWQ4ZhuN4L/RB3fw6cNm8TUyJAuR4ofRhJeh3kDQOTrpK+ZJoMwiU61
+ MaYgOm+i/+piY7TE3abJo8zKx2fLgy/M05N8k+dKHgnUs0A6IoLWpdvP7nKVZxrOuljj
+ iySA/5JFPVLP4QNCnO0M85PEiFQ2/3wH/ZnNFzdQT5lIVnoSGaUEJXYk04IitiFX1yFF
+ IAXy0CMi0mJvkX/BomJfMggpwdqTWw4bBEtm/FwuTK9JDwLvyXoNdrUilciAHlLGwkkJ
+ atSYK1UZ/Knvh52TkAs7qTn9FwT+rGPeSLIHpThDaSaGE3dKtMPzUmL/vME8RFUpZATu
+ ZpNg==
+X-Gm-Message-State: APuU4Z+ZMgASyKSSZVnoBj4hv5dDaqt759QT66xGkgRB/gkKRVzs39lo
+ q1Us2CpUx3fUiMFxMCD3YP3IvrSotS+5cu1Um66HyrVhhbIKrvFM1L0fLUNpylxfERI=
+X-Gm-Gg: AZFdTZfz1TKH3HiIWS4TYXVQ3PcUzZvy3dKbqVMxFYYXHjr71NnKono1rGAw01qN9Hb
+ Mdb5ir+WBTCWGFBmqjcqgNChx/wpmtDfbmJxEzriDx15ppvmZBPZbLs0I71h5IaSahc8UGl1ak8
+ vk8M/L3fLDlC7eVNAbXtPIuPT1UOukN/hnuXvDqerPQneZ2ygcUCG0pfWILXWUQhJegI4OCJFnC
+ t3JQ0nNUXJhtKAhY5meLyrd5vEPeNCafyPTOQf5Q208vNcVBD6kyMd0BIreCbxXiteMOqZMsAIY
+ xFpZlTTMhaUzLGnxOJZRfoZN59fdm/CqgyJFzpreD5+E9NRt2Wp7Wxv2BAf75VfZZc5fn3342W8
+ y7YPAFEehNlbn4e2cOwj0ULpKEXyg/ZipoyPBuo9lo7eA+mfSwszUSHVlEwKceTyX4KzM53LTRW
+ mJWlavQIP7DlQ3q31DqyYYYVzUPO1/7IeNqC0LMmen/pGQx7mwZ/3PVmkvETBBfRZeGYc8pl5FP
+ ZrOSUNAAmknrEt5cxnVd5NhcxMsDukkKj3EDEKXc1vPuvfBsTeXhB1ZmaIBt1FYsrcSZhdouHS1
+ 9QioHG1VW4LBfA2d48adVtVp2anhq1HZyyoz3coXEmv7fFsrbZbqCJeROIdEjFry6g/lUltUxW9
+ eyUpyNdY=
+X-Received: by 2002:a05:600d:8449:b0:4bb:8e95:8ce1 with SMTP id
+ 5b1f17b1804b1-4bb8e958ce4mr533759945e9.23.1796113598711; 
+ Tue, 01 Dec 2026 00:26:38 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8?
+ ([2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb9066f6e6sm510798905e9.3.2026.12.01.00.26.38
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 00:26:38 -0800 (PST)
+Message-ID: <39ecfb60-c790-4bbc-a45e-65035e8e8a0d@linaro.org>
+Date: Tue, 1 Dec 2026 09:26:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 5/8] drm/meson: handle primary plane zpos allocation
+ failure
+To: Guillaume La Roque <glaroque@baylibre.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
+References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
+ <20261130-meson-g12a-osd2-v1-5-aa982300c20e@baylibre.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261130-meson-g12a-osd2-v1-5-aa982300c20e@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,84 +120,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__check_local_vpod_integrity() collects the accelerator IDs of all local
-GPUs that belong to the vPod into a fixed-size local_accels[] array.  The
-loop is bounded by mgpu_info.num_gpu (up to MAX_GPU_INSTANCE, i.e. 64)
-and only filters peers by vPod membership, so every matching peer is
-appended unconditionally:
+On 11/30/26 22:57, Guillaume La Roque wrote:
+> Return the allocation error and clean up the primary plane if its zpos
+> property cannot be created. Otherwise probe succeeds without the property
+> that describes the plane's fixed stacking order.
+> 
+> Fixes: fd311d880c76 ("drm/meson: Add zpos immutable property to planes")
+> Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+> ---
+>   drivers/gpu/drm/meson/meson_plane.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+> index 3c73fd678fb2..1c65aedd3926 100644
+> --- a/drivers/gpu/drm/meson/meson_plane.c
+> +++ b/drivers/gpu/drm/meson/meson_plane.c
+> @@ -575,7 +575,11 @@ int meson_plane_create(struct meson_drm *priv)
+>   	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
+>   
+>   	/* For now, OSD Primary plane is always on the front */
+> -	drm_plane_create_zpos_immutable_property(plane, 1);
+> +	ret = drm_plane_create_zpos_immutable_property(plane, 1);
+> +	if (ret) {
+> +		drm_plane_cleanup(plane);
+> +		return ret;
+> +	}
+>   
+>   	priv->primary_plane = plane;
+>   
+> 
 
-		local_accels[n_local_accels++] = accel_id;
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-There is no check that n_local_accels stays below
-AMDGPU_UALINK_LOCAL_ACCELS_MAX, so a pod with more local GPUs than the
-array can hold writes past the end of a stack array.  The oversized
-count is then propagated to peer_info->n_local_accels, and the
-downstream loops in amdgpu_ualink_is_local_accel() and
-activate_local_vpod() walk past the end of the peer's local_accels[]
-array as well.
-
-Reject a pod with more local GPUs than the array can hold, and only copy
-the entries that were filled in.
-
-Changes since v4:
-- Move the bounds check out of the loop and base it on the GPU count, as
-  suggested by Lijo Lazar.  amdgpu_unregister_gpu_instance() removes the
-  device from mgpu_info and decrements num_gpu in the same place, so
-  n_local_accels cannot grow beyond num_gpu and the overflow window
-  described in v4 does not exist.  Thanks to Lijo for clarifying how the
-  platform configuration limits the number of registered GPUs.
-
-Changes since v1:
-- Keep AMDGPU_UALINK_LOCAL_ACCELS_MAX at 8 as the current limit is
-  sufficient (Lijo Lazar).
-
-Fixes: 0e8eb0dcea51 ("drm/amdgpu: Assign accel state based on ASP config")
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-index d025b4183b..12d0a62f8e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-@@ -1164,6 +1164,18 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 	__set_bit(info->ppod.accel_id, local_accel_ids);
- 	local_accels[n_local_accels++] = info->ppod.accel_id;
- 
-+	/*
-+	 * local_accels[] holds the local GPU itself plus one entry per peer.
-+	 * The platform never exposes more than AMDGPU_UALINK_LOCAL_ACCELS_MAX
-+	 * local GPUs, so reject a configuration that cannot fit.
-+	 */
-+	if (unlikely(mgpu_info.num_gpu > AMDGPU_UALINK_LOCAL_ACCELS_MAX)) {
-+		dev_warn(adev->dev,
-+			 "UALINK: integrity fail: too many local GPUs: %u (max %u)\n",
-+			 mgpu_info.num_gpu, AMDGPU_UALINK_LOCAL_ACCELS_MAX);
-+		return -EINVAL;
-+	}
-+
- 	for (i = 0; i < mgpu_info.num_gpu; i++) {
- 		peer_adev = mgpu_info.gpu_ins[i].adev;
- 		if (peer_adev == adev || !peer_adev->ualink.info)
-@@ -1257,7 +1269,7 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 
- 		peer_info->n_local_accels = n_local_accels;
- 		memcpy(peer_info->local_accels, local_accels,
--		       sizeof(local_accels));
-+		       n_local_accels * sizeof(*local_accels));
- 	}
- 
- 	return 0;
--- 
-2.56.1
-
+Thanks,
+Neil
