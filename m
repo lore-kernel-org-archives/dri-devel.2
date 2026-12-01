@@ -2,83 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32747606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F93606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=nm4j1cN5
+	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=Yfgl87cg;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=ND57cAA3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 667E710FFE9;
-	Wed,  2 Dec 2026 09:30:33 +0000 (UTC)
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DF7510E517
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:55:07 +0000 (UTC)
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
- by mailout1.samsung.com (KnoxPortal) with ESMTP id
- 20261201165505epoutp018c8bb611c743528cd8dc831cdbd07614~tL4w2CVgi1657516575epoutp01k;
- Tue,  1 Dec 2026 16:55:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com
- 20261201165505epoutp018c8bb611c743528cd8dc831cdbd07614~tL4w2CVgi1657516575epoutp01k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796144105;
- bh=AFM0OGMuKzzujsVV5M6pzW/zsxSBUMTUb9/Vc39LRb8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=nm4j1cN5eKduWtK4cenWNyDs1bkWOS2R6ukZaGFbo3tkg3ZsPPgJepWZ8EvwUXita
- pQOBHJ4bovJ0GPuBSmgutX23Hdnt9jbjNmb4/e6WdvB6SiJt6APo8KyZTJKNqmW0Yi
- qtbTjmSlToe9659ridpbMEIg5YcYFWGdID7JClHk=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
- epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
- 20261201165505epcas5p39748d791b447957a53bcf8c9f5a5bb34~tL4wfZyQV1151611516epcas5p39;
- Tue,  1 Dec 2026 16:55:05 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.94]) by
- epsnrtp01.localdomain (Postfix) with ESMTP id 4jf6Sm3pXmz6B9m7; Tue,  1 Dec
- 2026 16:55:04 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
- epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca~tLLfT6f7m0789607896epcas5p4c;
- Tue,  1 Dec 2026 16:03:14 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
- epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160309epsmtip1b258e27939803745fba563f90b8a866d~tLLbBkJNQ0876108761epsmtip1A;
- Tue,  1 Dec 2026 16:03:09 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
- <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
- Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
- Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
- <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
- <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
- <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
- Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
- <zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
- <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
- nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 10/13] blk-crypto: refuse dma-buf bios in the
- fallback path
-Date: Tue,  1 Dec 2026 21:29:30 +0530
-Message-Id: <20261201155938.3028275-11-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23C1410FFDF;
+	Wed,  2 Dec 2026 09:30:32 +0000 (UTC)
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F4AA10E9F4
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 21:59:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
+ To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23;
+ t=1796162388; bh=dZZzi8iAsxAGGd4w9I/tGm1nbqYcEPwg4wEAUWONY0I=;
+ b=Yfgl87cgOAVAa22Gztt+cB24PzbOSEFInWe+5hlrATmfwNB2VIHQBhSXvC/ezXj9w4zUyMT2q
+ UYZiVI4igGep5EaeV+XtcquGA6FAYvkPpr8YFpvLic9c337kwALrzxo7YW2ib9THQ6SGQhZz7EE
+ 5IvQ4LBa+kNKcSdSYSoHbpY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
+ To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
+ t=1796162388; bh=dZZzi8iAsxAGGd4w9I/tGm1nbqYcEPwg4wEAUWONY0I=;
+ b=ND57cAA3RNhquSBM3fvgYv7mT2jvkmY8anstAYDsc/42C9miMIgH+WhhYjjC+Lcjc2lQdTHme
+ 3jWZ+D8P55/hoIxSgV4TLR2ZcMJ6AmuS5iiPR6B0hzbQNJHfgQPNDTFVxu2Zvp8WTF96uxqEFjL
+ tnhQsFxRsNcjGc7T1TF+07k=
+CFBL-Feedback-ID: 6b0f4180cd02cb9900ce9f53:cf61055c73d05bdc07f5f4987177b3a1
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0f4180cd02cb9900ce9f53
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.73
+X-Forward-Email-Version: 2.19.42
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Cc: nouveau@lists.freedesktop.org, "Eugen Hristev" <ehristev@kernel.org>,
+ "Jakub Kicinski" <kuba@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alice Mikityanska" <alice.kernel@fastmail.im>,
+ "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
+ "Lyude Paul" <lyude.paul@maintainer.cc>, "Chuck Lever" <cel@kernel.org>,
+ "Michael Grzeschik" <mgr@kernel.org>,
+ "Alexander Sverdlin" <alex@sverdlin.org>
+Subject: [PATCH 1/2] .mailmap: Fix alphabetic sorting of Lance Yang
+Date: Tue,  1 Dec 2026 16:51:39 -0500
+Message-ID: <20261201215148.535215-1-lyude.paul@maintainer.cc>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160314epcas5p4054c6414c8de7ab704dd338fe40205ca@epcas5p4.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,51 +67,48 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+I went to go update .mailmap to add some aliases for my new email address,
+and made the discovery that this name in particular doesn't actually seem
+to be alphabetically sorted. Since I'm modifying this file anyway, let's
+fix it while I'm here.
 
-Without native inline encryption, blk-crypto encrypts through the
-bio's data pages.
-A dma-buf bio has none, so fail it before the fallback runs.
-Devices with native support are not affected.
-The check can't wait for blk_mq_submit_bio(), as submitters reach the
-fallback before the bio is queued.
-No in-tree user submits such a bio today.
-
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
 ---
- block/blk-crypto.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .mailmap | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/block/blk-crypto.c b/block/blk-crypto.c
-index bc3a9f59574b..01b8d26040dc 100644
---- a/block/blk-crypto.c
-+++ b/block/blk-crypto.c
-@@ -271,6 +271,14 @@ bool __blk_crypto_submit_bio(struct bio *bio)
- 			bio_endio_status(bio, BLK_STS_NOTSUPP);
- 			return false;
- 		}
-+		/*
-+		 * The fallback encrypts from the data pages, which a dma-buf
-+		 * bio does not have.
-+		 */
-+		if (op_is_dmabuf(bio->bi_opf)) {
-+			bio_endio_status(bio, BLK_STS_NOTSUPP);
-+			return false;
-+		}
- 		return blk_crypto_fallback_bio_prep(bio);
- 	}
- 
+diff --git a/.mailmap b/.mailmap
+index 7fb33babc9312..32fd712cc8997 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -544,6 +544,8 @@ Kuniyuki Iwashima <kuniyu@google.com> <kuniyu@amazon.com>
+ Kuniyuki Iwashima <kuniyu@google.com> <kuniyu@amazon.co.jp>
+ Kuniyuki Iwashima <kuniyu@google.com> <kuni1840@gmail.com>
+ Kuogee Hsieh <quic_khsieh@quicinc.com> <khsieh@codeaurora.org>
++Lance Yang <lance.yang@linux.dev> <ioworker0@gmail.com>
++Lance Yang <lance.yang@linux.dev> <mingzhe.yang@ly.com>
+ Lee Jones <lee@kernel.org> <joneslee@google.com>
+ Lee Jones <lee@kernel.org> <lee.jones@canonical.com>
+ Lee Jones <lee@kernel.org> <lee.jones@linaro.org>
+@@ -589,8 +591,6 @@ Lucas De Marchi <demarchi@kernel.org> <lucas.demarchi@intel.com>
+ Lukasz Luba <lukasz.luba@arm.com> <l.luba@partner.samsung.com>
+ Luo Jie <jie.luo@oss.qualcomm.com> <luoj@codeaurora.org>
+ Luo Jie <jie.luo@oss.qualcomm.com> <quic_luoj@quicinc.com>
+-Lance Yang <lance.yang@linux.dev> <ioworker0@gmail.com>
+-Lance Yang <lance.yang@linux.dev> <mingzhe.yang@ly.com>
+ Maciej W. Rozycki <macro@mips.com> <macro@imgtec.com>
+ Maciej W. Rozycki <macro@orcam.me.uk> <macro@linux-mips.org>
+ Maharaja Kennadyrajan <quic_mkenna@quicinc.com> <mkenna@codeaurora.org>
+
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
 -- 
-2.47.3
+2.56.1
 
