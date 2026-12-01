@@ -2,95 +2,153 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AE4606A325
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE46606A32A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OybqM1Ig
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rhlOFyS2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6FD8510F5E5;
-	Tue,  1 Dec 2026 08:00:54 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 05D0D10E11D
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 21:58:56 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4a7b8abe209so8552739f8f.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:58:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796075934; x=1796680734;
- darn=lists.freedesktop.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FtNtE5Kf7PXWIuxI6Y8+c5V7ZFWDFFZ43HBpkljhwKU=;
- b=OybqM1IgqBBoZ+3zEpazUZietJcfe1pLvgXU2bkgDfNQYaj44WSXvK5FbpfG7Wl6dJ
- Kw5pyRYEW9DA1H+/rzyoQ5hS8Ya8USSJmzH314VdvqtUxf4lwO1ToArB2dDp+CyYtnPw
- ghNKNYtR8hFektQhyrtU+mQ0j/uTEAt2wlr5PHfvxMkVwq0ItG7NwV7isV2sPW+3fQyl
- mXDO74f5noV9lK42ghZMjiOSK4fMc5vpcxYygoSRk+s/uI38YagaN6z6lu7w7W+kCZQj
- qPY7SWW8vvXMthQSsZYtH5LgRS+UtH79zvquiciUumitBlSJEcuZbubJNTtcw6vfNvAM
- 6oIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075934; x=1796680734;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=FtNtE5Kf7PXWIuxI6Y8+c5V7ZFWDFFZ43HBpkljhwKU=;
- b=tYjbZ4YgiZciBEnRH0L+JfbRsmzc6T+zPwRw/zpXDVr0Ty4+Oj3SQAxCLsT+4aN+Rm
- 1V2Ytziq3rwqD7A9lwcWj1yPEQjT2D+itjQen7TlT8Dz23PQifwX3CuZKOnRGkALenTs
- HyTyTXOasyR+nv0qsM0iDnxl70krBZbZUlwgusmnc5UOqzETyJHkUV4x4x/cI/6Z6vY0
- Jo2HQ6VBtTW7KaD0Ls+yuf8RNVynPN7ywlDd0FWr/BvSZNhCf4wpTbABZpoTEMvqLkoP
- TCZwaTJkMJJQQXXeBjQrc/tBwhZTgj6SEVQGYGihMhP2G1uDaG5ic9cla2GQSnRXD1Ky
- IeIg==
-X-Gm-Message-State: APuU4Z+gYaO7GSG8p41qkmqFcBowzX/e0vCgtRzT6djp0hkc744DZSKF
- tttEeR3L25Ze/E5sGLPrn5cJnEb99qxUsOE2DJRCZUSOHQOcZgG4tX10rVk/UDYF02/YgibTXxu
- kFvkf
-X-Gm-Gg: AZFdTZcpcg9asSy02shhILW7bUOVD7rGyo2UqJfDAJAlKsYlcBHXgjhWZoghUOiBcVV
- U7dGcFYtSoTI+mwk2sIqWoHMU0Fng+xy1Bxs979ZSLPsdOeKIRjgXv8eiBOyDlA3kUqAHWipWuI
- GvG9rBTzzx5ZNd8viddV8mOO/xv6mDT3p60Ni0vvIidDR8zyqSWsJq02soP4/G6lmVMjYztpHD3
- WQIbJB78rdTQUs6FlsJ/5UlDeja24YutW0NIUSVzM4sFuAAroFsn3GJxCwblw7v8FnebrmrrHxV
- YrpyZvKnlO7py/5VzYNW+m4jWkZWqLDxFjJdbKoWGbDHK8CyUskLc5edGpHDS+DdZwDZ47sv84k
- OMZobHqpbS7BetvY9ziq9smFaSBc7Lx0y8V0lNVToDCElsZIq+TfoCAezNc7ypQBI7E96PvpyBV
- A2QH2alfUBEU/Vifc3/p6yvoalHt6V/nMwdecYLcFmNKalIn/Z+aSVd68Almy3Mtf1vGLTAJIPQ
- wDiatRUaTmZspQCfzDelpdaw6bJGC5bJ1mMAWdCo0Te6C0jPX9GHabRifB+6GoR2iqwcWja8R3s
- 5IKfez0yvDob5YKKsRvhLDGv5hQqC8+fdCBkitgjIOk39l8WFIg=
-X-Received: by 2002:adf:e00f:0:20b0:48e:932:aefa with SMTP id
- ffacd0b85a97d-4abb27268e7mr48623982f8f.26.1796075934361; 
- Mon, 30 Nov 2026 13:58:54 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b9add26sm67416090f8f.44.2026.11.30.13.58.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:58:54 -0800 (PST)
-From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Mon, 30 Nov 2026 22:57:55 +0100
-Subject: [PATCH 6/8] drm/meson: select RGB plane registers by OSD index
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AEE510E0B6;
+	Tue,  1 Dec 2026 08:11:20 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010044.outbound.protection.outlook.com
+ [40.93.198.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0546510E0B6;
+ Tue,  1 Dec 2026 08:11:15 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tRIOCuA7P0fj0nul8M2NufX6c/vCBevbv5lFWr+y9iPQgQM0lV7UaqO1eyUcpU+Q8BoIgLAUbOxc+w+JmiotTq0QEfMwcQwpIeNzF23MIYCnZCYTf2P3B+4qwC4BlUMNf+8ZkBn65SB+5//Ys4K61bQpr+VMYg0k1STwzlOG3KIjvII/dy/ri1awG025rROjjS/sWzc65aWNHDll/31iFMzLiCkTP6JSenovZJBh6m816DuMTRBwKZqgRgURafGFM42IBm8OzGd4yIC6mlXyQDCLayYqj4kPjMB5RVpnGuw35OCP8D29ZpidBcRF/d/NLwIdjYDcG/oiQHr5H2gZbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1z8qM3kt/sjjXLy5UyyvSSmgEIFR2K6OEcf2RqbDyRg=;
+ b=Y4BepZ5Ex7ctvaxMKfb8QLYyS8fJCUQiLAk0vXKimL8TawvEnhuJv/qdZGI53T749rtLq9c2GKknfB0VFA97CvVks0zxN3OtKQ/ReJVvdtd2PGFm5Soz0LBbwPZjuBGlYBBR/xnb9txE8jyl9QYFoSVLgtDnV9EcDN361DgIRwG5NALlEwUJPtEsqfwnGqRipTLyxY3Zq7EMK60+Omwwo+iwiqjLOFvBEDcwXLe0WTFe67x8AfmeD9W1rrhlDMO1YE9iDVlmmO+ARDuS26r/j8tVAeP324FqQRN5/0Cdvj7wc2DPv2LoUQKTsgwfubzbBaFxDviYwuEvD9ctg+PyiA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1z8qM3kt/sjjXLy5UyyvSSmgEIFR2K6OEcf2RqbDyRg=;
+ b=rhlOFyS2SrxZ+d7+466JmDFthAfwr8Beih4wJC0Zp8KpiX0n+IwHwC9ePSeFBWTu+HvnsWlMz9nSK0LAfKWHSqQBqOlCSyIRkv8JYkGE+KroHB5ke0StpQ/5FfUgvw7GyuUesoUz2A7BY+xZh46hq97uLdYEez9o/a2tCEB+BCw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by MN0PR12MB5929.namprd12.prod.outlook.com (2603:10b6:208:37c::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 08:11:10 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 08:11:10 +0000
+Message-ID: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+Date: Tue, 1 Dec 2026 09:11:01 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+ Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
+ jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+References: <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
+ <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0043.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:92::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-meson-g12a-osd2-v1-6-aa982300c20e@baylibre.com>
-References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-In-Reply-To: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Guillaume La Roque <glaroque@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075927; l=8104;
- i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=xTbBMu1SHM0qw2kZJXwrA+IdaqodCmDBIQc0FrTxLtk=;
- b=sV2Kr8SvTlVU62Eq5V2LJpW2mPIl/qz3OHZiqhJxpbs2nZHxHG+wCtxTspXPuYf3TE+x1e2a3
- f66mcQhB9f4A6//hN0cSHRsWJZrIVpNg6LmyfgEFGfuMZ+PnjeZfYuM
-X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
- pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
-X-Mailman-Approved-At: Tue, 01 Dec 2026 07:59:46 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MN0PR12MB5929:EE_
+X-MS-Office365-Filtering-Correlation-Id: bffe57a8-1a0c-48ad-eea4-08df4f82a88e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|11063799006|4143699003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: vTvKa572cHTLQtQoWxuZ4S73CsSIetJoIIjTaXw1cL8lsXnxF10ZlLywqDcVGWXSF2OzFEhoT4aoARXHbMgim1F1Hdm+o7oRIp2idn9HgBCmeSgxUBZLVw/gEvbEjlC1IEGqyQ4juWYO1ovDA4GYodgV4QEkiD/55bIuuJey5YhmvEm1gJfbnVOzq6H5+I255k/iwYrQtRn+6pfll9wAs4VtB1TP4ynXXAarS1T3JVV7xpig0nEjy4UrOTfvyu60i2qLDoGu+kgumeXfyTKJ/yKuvnNDIuT0MekFK4vg4wLcoK0OJ46PoKD0UhlzGrv0X10qYakpt7DJFSi425KPVma3h/xPK92JR87qEpTQ3TzyrBgsa5OzwKkdqDCEPnXGU/Wc2hVBQ9kVZhRKAlETtpFvUxg62cQkwG3O6co890DSLOmIHRO8IJBvZxPdw8zV6Yup2c/wk9y9AjB8bcTRv81YuLd2umtQMFkGkSdmR1k5cqTre7kIMpipBDLDOzu6wqaHlZ9E8x9/q6L6rQNGkOl8h2ROzbLEtYDG7cAUmONpXKJ6uhr4p+gzLF8sLWs8XkNgcrOQDKeDbAeXbWGmQiLNuvDtj1CSvTlQCEblhUJNiT6kWI4ltQjI0joMZ8qe
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(18002099003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dHhRNWlYcURlb1l3Z3pyemx6WFBIdGRGWVc4NXFIM3diTy8rd2ZvcWxGOW9p?=
+ =?utf-8?B?NVlxd1EwU1NjckFIT3hSRmhIOUhYcnI5Qi9EYlYzbDlzMUZXTjI4cEV4MmJj?=
+ =?utf-8?B?aDNpdkdmR3dYYmF6TEh2T1U1b2d4UXRmMy9GRFJGUHNDNUV6R3Z6aTd3VGtK?=
+ =?utf-8?B?TmxaYzZ6L01vWENrczBXYlZ1UkFvNFA3bHlpVTRUaTBJN0FlZDFuSEQ1WXBt?=
+ =?utf-8?B?T0ZwR1lackcyOVo0TVZKajE4b1lSVFRPZk4xMTEyTTE2aVE3S0VGbHN3dENL?=
+ =?utf-8?B?cVpJWElXcldabi9KOHZBM2YyaEpLWTVWRUZjQWFINlVzOFpZeWxWdHdzUS85?=
+ =?utf-8?B?VlV5c0pXMXQyUk45U2k1ZzlZV0YvdXFNVyt1Q1V0YmhzTFRjMHkyNjBPV25X?=
+ =?utf-8?B?d2F0eCtJOUNmd2FIRm02WDVYZzhJUUxJYThvTWRHbUFTLys0Q3VEbndnbVky?=
+ =?utf-8?B?TXVJTVd1TElWQVBZaVRxRVJuRUtneFFGd2tocnBzNExoNk53VDNvL1hzRUFI?=
+ =?utf-8?B?d3hFM1FOcWRvd1hNbEpJQWo5czU0WldnZTdtdmlNMVlrdUFsV2RseGVuNGt6?=
+ =?utf-8?B?bzF1N3Mvd01UNFNsTGFNejNHcWFTUVQ4VU9meWprbHpnb3ZGNXQvb0g2alV0?=
+ =?utf-8?B?Mk91SW56TE5IMHIybm96cUJIZkE0aTJjeStuSTVpVWkvRHoyenFvNWk5bm9r?=
+ =?utf-8?B?TExuNStRelAvdE1DOUcwc0YxbWNobjNCalhkTitxS1hGdnpkL2UxRG1WdjVu?=
+ =?utf-8?B?Rnc0NW5PMnYwN2hIeEkwL2lYamQ3aWl2bUgyYlZBcGFqZmUzb1JEN3RGeS9m?=
+ =?utf-8?B?bXdRd1FISHFIN0VqbVRpVXNOZVR2bjYreEFUSHRUanlUV0x2UjdCeGJ3MDRU?=
+ =?utf-8?B?YXJaYlBUM3NMZCs3RnhQaG1hTjdobEpZd0RrS2VFckZFMTJCRHNwMVJtK3Nu?=
+ =?utf-8?B?Zkt6S004QkkvRzlRV3FEVWpVTnZUSmV4ZEZBWEdrRlBoRUxBY3BIM0hhMmsz?=
+ =?utf-8?B?b0Z6K2R1QzFqQXNBNnNCTzVUNTE3WnZ5MWw1UnNKb3VQU1RMS0ZMWXZEK3pL?=
+ =?utf-8?B?WEhYL3NGWmh0eTlwa3NqbU0wb0llckxVU3M4aUFwY05LcVBTL3MvRURWV2VO?=
+ =?utf-8?B?MlFkYXNqYU1Xd2ZqZUtkTk5pZithdlBpaElsK1J2SjBwNTgvMTQzbVBPQTZm?=
+ =?utf-8?B?M2ZOMDRVVksrRWp2bk83Mys5UWl0Y29pUGRabGdIRHRqb3BNYVVUeG9mbVlp?=
+ =?utf-8?B?ZFpORDltSkhJL3g0NEtsc1BIcW4wT2U4RGh0UmNrSVl3SEdDNjJieTQzcjhU?=
+ =?utf-8?B?bDhENG1mMGwwUFpUQjlBQmovZXZEWmZIaVNqeTkyMXFITUxSYkhJekJlbU9G?=
+ =?utf-8?B?bnpMVGk1TG51QUw5MlpmVzBMMXJ6TEY3VzlGK0dScHhORzdJclcxTS81eVBL?=
+ =?utf-8?B?S1NlY1dSTWtpWTdvL0Q0TWoyci9hc0luRWZYM1pOdm5maW1mWm1zOU9MZ3lL?=
+ =?utf-8?B?T0daT0ZyVUhwdjJFZEVCWDk0VU1tM1UvTTllVlpFU1MxK0wvSkN0QStleWxH?=
+ =?utf-8?B?ZER0VkwxKzdIcDdWeGhhZmsxQWozd052eTZtZ1lkcXpZUGIwZVphbFpnc0dy?=
+ =?utf-8?B?ck9JVTdSR204ZWw5S3M3YjNzQTRFVkFWaE8zazl0TW1uNmgvSnlzUnhXWjVQ?=
+ =?utf-8?B?QllXQ2pjM3ZPOGcxK09xWTVEeUNVdGx4M1lQQmNoWS8vZitrczVMcDFKaU5N?=
+ =?utf-8?B?d1FMSHZvTWtlcVNGVHpZeW16OWIvQk8zZHRITEx3cmJSTzR1ODRla2R3OXBz?=
+ =?utf-8?B?T3h6d0pqQWFpOXpPVkNxcjVzNFJWVDdNSkZseVpCeC9KWkNubTdNMTRDclJo?=
+ =?utf-8?B?dVR5OWFPVW4wekhmckJGRXpLcGtBMkQ0b2tXa0JKc1c0VHNNMDZaaHVqb3l4?=
+ =?utf-8?B?M0ZrYTV3MGxTN1QzQStPNXdCZy9ncWYwNFFTZFZMbnFPejh2U1JTQlBnUHNq?=
+ =?utf-8?B?VEZSTmVKOWk5VDdOTmp3c0RIN2dTMGRMR3VFU09veXJaVFV5Q082SXRzZ2NI?=
+ =?utf-8?B?TFVvdFpyMGZYMFNxWWs1bFZZYk1MQnlDRjR6Vmh3ZTB1ZVhGMTdWNzFVYzNq?=
+ =?utf-8?B?QklHNS9kWFBBcHg4NFl6QUNjWlZ4VFVqdWFiU1dLbGxIcXVCaytHTnM0L1FV?=
+ =?utf-8?B?VGx2T3NTY3hGRHU4WXJiNDNwRXpDbWlzdWJyQXkrMWJEUU96VmdtMkdsdkU0?=
+ =?utf-8?B?WHhMUVdlYWxJRWhhVGZRbFdLbjRXN0RUR0Z2Y0JpYi94V09DRi9OQmkzNWg1?=
+ =?utf-8?Q?Z7ilkPtlZSvZhEFyRq?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bffe57a8-1a0c-48ad-eea4-08df4f82a88e
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:11:10.5566 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KB9i2LGfp+UYJLJZR8B6pLCwPfNbxijykreZRGmBA6zh6949V7O9pwiNw1i2UxSO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5929
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,225 +160,108 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pass the OSD index through plane creation and use it to select the scanout
-cache, canvas and control registers. Move the common register writes to
-meson_crtc_flush_osd() so OSD2 can reuse them.
+Hi guys,
 
-Keep OSD1 as the only registered RGB plane and preserve its AFBC test and
-hardware programming order.
+On 12/1/26 08:13, Alistair Popple wrote:
+> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+>>> The problem is I can't figure out how to build that low level API.
 
-Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
----
- drivers/gpu/drm/meson/meson_crtc.c  | 35 +++++++++++++++++++++--------------
- drivers/gpu/drm/meson/meson_drv.c   |  2 +-
- drivers/gpu/drm/meson/meson_plane.c | 37 +++++++++++++++++++++++--------------
- drivers/gpu/drm/meson/meson_plane.h |  2 +-
- 4 files changed, 46 insertions(+), 30 deletions(-)
+Seconded.
 
-diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-index 27a10508c56e..55edb8e2e1af 100644
---- a/drivers/gpu/drm/meson/meson_crtc.c
-+++ b/drivers/gpu/drm/meson/meson_crtc.c
-@@ -145,6 +145,26 @@ static void meson_crtc_atomic_enable(struct drm_crtc *crtc,
- 	drm_crtc_vblank_on(crtc);
- }
- 
-+static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
-+{
-+	struct meson_osd_state *osd = &priv->viu.osd[index];
-+	u32 ctrl_stat = index ? VIU_OSD2_CTRL_STAT : VIU_OSD1_CTRL_STAT;
-+	u32 ctrl_stat2 = index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2;
-+	u32 blk0_cfg = index ? VIU_OSD2_BLK0_CFG_W0 : VIU_OSD1_BLK0_CFG_W0;
-+	u32 blk0_cfg4 = index ? VIU_OSD2_BLK0_CFG_W4 : VIU_OSD1_BLK0_CFG_W4;
-+	unsigned int i;
-+
-+	writel_relaxed(osd->ctrl_stat,
-+		       priv->io_base + _REG(ctrl_stat));
-+	writel_relaxed(osd->ctrl_stat2,
-+		       priv->io_base + _REG(ctrl_stat2));
-+	for (i = 0; i < 4; i++)
-+		writel_relaxed(osd->blk0_cfg[i],
-+			       priv->io_base + _REG(blk0_cfg + i));
-+
-+	writel_relaxed(osd->blk0_cfg[4], priv->io_base + _REG(blk0_cfg4));
-+}
-+
- static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
- 					   struct drm_atomic_commit *state)
- {
-@@ -317,20 +337,7 @@ void meson_crtc_irq(struct meson_drm *priv)
- 
- 	/* Update the OSD registers */
- 	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
--		writel_relaxed(priv->viu.osd[0].ctrl_stat,
--			       priv->io_base + _REG(VIU_OSD1_CTRL_STAT));
--		writel_relaxed(priv->viu.osd[0].ctrl_stat2,
--			       priv->io_base + _REG(VIU_OSD1_CTRL_STAT2));
--		writel_relaxed(priv->viu.osd[0].blk0_cfg[0],
--			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W0));
--		writel_relaxed(priv->viu.osd[0].blk0_cfg[1],
--			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W1));
--		writel_relaxed(priv->viu.osd[0].blk0_cfg[2],
--			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W2));
--		writel_relaxed(priv->viu.osd[0].blk0_cfg[3],
--			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W3));
--		writel_relaxed(priv->viu.osd[0].blk0_cfg[4],
--			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W4));
-+		meson_crtc_flush_osd(priv, 0);
- 
- 		if (priv->viu.osd1_afbcd) {
- 			if (meson_crtc->enable_osd1_afbc)
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 94d100d8963c..1a3215bf239c 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -328,7 +328,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 			goto exit_afbcd;
- 	}
- 
--	ret = meson_plane_create(priv);
-+	ret = meson_plane_create(priv, 0);
- 	if (ret)
- 		goto exit_afbcd;
- 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 1c65aedd3926..dca295841728 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -66,6 +66,7 @@
- struct meson_plane {
- 	struct drm_plane base;
- 	struct meson_drm *priv;
-+	unsigned int index;
- 	bool enabled;
- };
- #define to_meson_plane(x) container_of(x, struct meson_plane, base)
-@@ -251,11 +252,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 									   plane);
- 	struct drm_rect dest = drm_plane_state_dest(new_state);
- 	struct meson_drm *priv = meson_plane->priv;
--	struct meson_osd_state *osd = &priv->viu.osd[0];
- 	struct drm_framebuffer *fb = new_state->fb;
- 	struct drm_gem_dma_object *gem;
- 	unsigned long flags;
--	u8 canvas_id_osd1;
-+	unsigned int index = meson_plane->index;
-+	struct meson_osd_state *osd = &priv->viu.osd[index];
-+	bool afbcd;
- 
- 	/*
- 	 * Update Coordinates
-@@ -269,9 +271,10 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
- 	     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
- 	    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
--		priv->viu.osd1_afbcd = true;
-+		afbcd = true;
- 	else
--		priv->viu.osd1_afbcd = false;
-+		afbcd = false;
-+	priv->viu.osd1_afbcd = afbcd;
- 
- 	/* Enable OSD and BLK0, set max global alpha */
- 	osd->ctrl_stat = OSD_ENABLE |
-@@ -279,14 +282,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 				   OSD_BLK0_ENABLE;
- 
- 	osd->ctrl_stat2 = readl(priv->io_base +
--					  _REG(VIU_OSD1_CTRL_STAT2));
--
--	canvas_id_osd1 = priv->canvas_id_osd[0];
-+					  _REG(index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2));
- 
- 	/* Set up BLK0 to point to the right canvas */
--	osd->blk0_cfg[0] = canvas_id_osd1 << OSD_CANVAS_SEL;
-+	osd->blk0_cfg[0] = priv->canvas_id_osd[index] << OSD_CANVAS_SEL;
- 
--	if (priv->viu.osd1_afbcd) {
-+	if (afbcd) {
- 		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
- 			/* This is the internal decoding memory address */
- 			priv->viu.osd1_blk1_cfg4 = MESON_G12A_AFBCD_OUT_ADDR;
-@@ -310,7 +311,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
- 		osd->blk0_cfg[0] |= OSD_OUTPUT_COLOR_RGB;
- 
--	if (priv->viu.osd1_afbcd &&
-+	if (afbcd &&
- 	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
- 		osd->blk0_cfg[0] |= OSD_MALI_SRC_EN |
- 			priv->afbcd.ops->fmt_to_blk_mode(fb->modifier,
-@@ -385,7 +386,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	osd->height = fb->height;
- 	osd->width = fb->width;
- 
--	if (priv->viu.osd1_afbcd) {
-+	if (afbcd) {
- 		priv->afbcd.modifier = fb->modifier;
- 		priv->afbcd.format = fb->format->format;
- 
-@@ -429,7 +430,7 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
- 				    priv->io_base + _REG(VPP_MISC));
- 
- 	meson_plane->enabled = false;
--	priv->viu.osd[0].enabled = false;
-+	priv->viu.osd[meson_plane->index].enabled = false;
- }
- 
- static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
-@@ -542,7 +543,14 @@ static const uint64_t format_modifiers_default[] = {
- 	DRM_FORMAT_MOD_INVALID,
- };
- 
--int meson_plane_create(struct meson_drm *priv)
-+/**
-+ * meson_plane_create - Register an RGB plane
-+ * @priv: Meson DRM device
-+ * @index: Zero-based OSD index
-+ *
-+ * Return: 0 on success or a negative error code.
-+ */
-+int meson_plane_create(struct meson_drm *priv, unsigned int index)
- {
- 	struct meson_plane *meson_plane;
- 	struct drm_plane *plane;
-@@ -554,6 +562,7 @@ int meson_plane_create(struct meson_drm *priv)
- 		return -ENOMEM;
- 
- 	meson_plane->priv = priv;
-+	meson_plane->index = index;
- 	plane = &meson_plane->base;
- 
- 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
-@@ -575,7 +584,7 @@ int meson_plane_create(struct meson_drm *priv)
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
- 
- 	/* For now, OSD Primary plane is always on the front */
--	ret = drm_plane_create_zpos_immutable_property(plane, 1);
-+	ret = drm_plane_create_zpos_immutable_property(plane, index + 1);
- 	if (ret) {
- 		drm_plane_cleanup(plane);
- 		return ret;
-diff --git a/drivers/gpu/drm/meson/meson_plane.h b/drivers/gpu/drm/meson/meson_plane.h
-index 1460e182cd22..6e891d54bb63 100644
---- a/drivers/gpu/drm/meson/meson_plane.h
-+++ b/drivers/gpu/drm/meson/meson_plane.h
-@@ -13,6 +13,6 @@
- 
- #include "meson_drv.h"
- 
--int meson_plane_create(struct meson_drm *priv);
-+int meson_plane_create(struct meson_drm *priv, unsigned int index);
- 
- #endif /* __MESON_PLANE_H */
+I can give you quite a bunch of requirements based on what the high level DMA-buf API and uAPI has on functionality and based on what I have seen on use cases in the wild.
 
--- 
-2.34.1
+But I can't say either what the low level API needs to look like and one of the major reasons I want DMA-buf separated from that low level API is that it seems like this needs a different field of expertise and responsibilities.
+
+>>>
+>>> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+>>> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+>>> only handle creating a DMA mapping for system memory for a specific importing
+>>> device.
+>>>
+>>> So I assume you are talking about some new API. Following Dave's lead lets call
+>>> that shared_buf_map(). That would need to take some importing device context
+>>> so that it could dispatch to the correct mapping code and a list of physical
+>>> locations the exporter needs mapped.
+>>>
+>>> At a high level something like:
+>>>
+>>> struct dma_addr_list *shared_buf_map(import_context, location_list);
+>>>
+>>> Where the import_context is some importer specific struct opaque to the exporter
+>>> and the location list is a list of either PCIe MMIO or system RAM physical
+>>> addresses.
+>>>
+>>> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+>>> open-coding their own mapping code, as I think we all agree we don't want that
+>>> open-coded.
+>>>
+>>> Placement selection can be dealt with as a separate topic, so setting that
+>>> aside means passing in the same location list regardless of importing device.
+>>> shared_buf_map() then has to dispatch to the correct mapping generation code -
+>>> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+>>> importing device/driver specific API.
+
+That sounds totally sane to me, yes.
+
+>>>
+>>> I could see how that could be made to work, but it seems more complex than
+>>> a dma_buf exporter op that returns a list of physical locations and a helper
+>>> library that importers call to do the mapping into whatever importer specific
+>>> context is needed. Instead you would have to add importer specific callbacks
+>>> that the shared_buf_map code could call along with plumbing the importer context
+>>> through.
+
+I've thought about that as well for a while but came to the conclusion that we most likely want some more differentiation here.
+
+On the one hand we have the vendor agnostic things like PCI P2P, IOMMU, IOVAs, bus addresses, CPU physical addresses etc... which a vendor agnostic API should be dealing with.
+
+On the other hand we have vendor specific things like XGMI, GDS/GWS/OA, I2C, I2S, doorbells, <just name the strange thing people stuffed into a DMA-buf> which only specific drivers understand.
+
+The problem is now that those things at least partially overlap, for example a doorbell which is ringed by a PCI P2P write.
+
+>>
+>> This is where I got to thinking it might end up, not that we have an
+>> export function that actually exports anything, but merely advertises
+>> this provider has an object with this fd and it can export it in these
+>> ways.
+>>
+>> Then on import we'd have to go into the exporter and setup the object
+>> that gets shared between that specific importer/exporter combination
+>> and not always have a singular export, but one per import, that I
+>> suppose could be refcounted per export if lots of importers wanted the
+>> same thing.
+
+Yes that is a requirement of ROCm as well and we have hacked around such things massively with the KFD and all the rat tail of consequences seen by it.
+
+> That sounds reasonably complex. Do you have a vague plan, ideally in the form
+> of data-structures/API definitions, that would help explain what it would look
+> like?
+> 
+> For now I have sent a simplified RFC series -
+> https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+> bits and implements the rough plan I outlined in
+> https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+> sure it addresses everything, but I'd be interested in getting feedback on what
+> it gets right and what specifically needs fixing/changing, and how, to satisfy
+> the design constraints.
+> 
+> Thanks.
+> 
+>  - Alistair
+> 
+>> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+
+I would say that DMA-buf is the high level API which allows importers and exporters to exchange the data structures of the low level API.
+
+Christian.
+
+>>
+>> Dave.
 
