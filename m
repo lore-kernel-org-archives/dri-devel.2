@@ -2,94 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946B4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18DF606A320
 	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DkuANNLk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=BG3Uy+kJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 025F710F5ED;
-	Tue,  1 Dec 2026 08:00:24 +0000 (UTC)
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
- [209.85.128.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EFF410E340
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 21:58:58 +0000 (UTC)
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4a35a60499eso85137465e9.0
- for <dri-devel@lists.freedesktop.org>; Mon, 30 Nov 2026 13:58:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796075936; x=1796680736;
- darn=lists.freedesktop.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=U68XojKfZ0BZFaMAFN41a1/gTNyNGv/X9DBifqtxnm8=;
- b=DkuANNLkFCkSTWLb3myUpdr/2koqypxcQ+0BVGSqkKmeBXxfoNJnMfnBP3gX5yyD9k
- l5rDASBWnAfEzYaCtJjCHKSUpNQfXTa4F5I3xmqe0xS9FG6csOUla3IEXH+A5lUBY5dZ
- UKizpx+WtQo+eC6DwhfOILiwnhDlZqUX/jQWwzv+LSAtCSye7Ts8tDWlP8VggWoSz2qQ
- po0u3rJ+fhV6gOgrmRh0JlvjmX6xcuaRR43NH89BD9JUpmW3YBGBbSvQVh8poWEd5QKh
- dhx0ghpbuSm8JAMCB23wHBtpfQ/kaLBsD5yYxZAPPcjfz3iWe6EAfNCt9E/HJWgjinPn
- /HsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075936; x=1796680736;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=U68XojKfZ0BZFaMAFN41a1/gTNyNGv/X9DBifqtxnm8=;
- b=Pg2Mz+5abi5YLczTqm2YWmBlcAvWfCrkDfHFhm7FHAQGBvnQpduq0CoxNFpoKoCzom
- HaMcWoLacXcC161u/HHl1SGNnil4yYrvrYjdT7+9/qT0DTpA6Wq431fT1oZy10Da53wm
- aNiDQ+KcSO52wj0L+K3kKoswCphSWbdVvY/ZEYYtBl0r4DCVwxIHAbjwAcKVsOVJi/HE
- nSJ9bnhKlpJMJiESMOK4Py6k/duWiknGuMAA1oLUcLn0O3akv0DIWJx/GApykWEoqmkc
- dMxWteW+vODET4J5AjD5B9gFa7kKvmZhnC5OxMdkwLM9nNffBhP5XU8qJn1Rd4FPqiqw
- K/Hw==
-X-Gm-Message-State: APuU4Z81IDoG8Je/c6ZYDUX/Zn3nDgZhRFwUyKRgmciy+hTKxPEE6xHJ
- 90rbKja5Ra1EIJskisLh/jQMbAI4iux3eLBwpn164nYJjDFshKWqKCPMBlk2LZci6CRTLDnPUIR
- ag7fv
-X-Gm-Gg: AZFdTZcY196p5erYZW30I72ppPS8wjCg/d0Ri8VGbna4Of9p9jNkYrMud/hwauDgMUb
- JNT6D0D3c0EBAOkkfrlm4rT6wPvjxCAJyJPsdXJzThJG/uMlXr9dtj3bZw32PLhKhbi3nclJNEi
- DwhiPYR+vwMdc3i0DZqFi/IMjbiqs6NOQdeG49VMO8tQ13anCYpmsKo0w1suB2OHINJDgfIlLah
- Fjk2nxGGMIKWBmxnoJGAMX1AHWhtP/0V0AZmHicskIFI3FkFr4kElD2qwpNeZ3Xe5bwSFscPwea
- W8QNb+B1MGAUNOCcnXO8rcP11hKBALlEurNb/fJXt+DI1O96COZIj+JlO8sQYr4ancVjrKrxTVN
- qbfBhv2WYDABuf5jpRh9TUrkeTEp9GpO+5lqdJtyhp2/2iKfroLayWd9CcL/IvahoTLpX9/Bilb
- QBo1a667b+yixCflDlDBf5/EGejbbxPcEP2jzcEqtsCwhiebG2oCywbuAdKHUnjn/Nf3FoiJshh
- FgIP5HKeOwVh4js51JsqjK8BFfN4g73p8vVBC+X+qax0bZTx86f+cIQGEvzyyX2dNUT482ql9C0
- xcopMV+Fl58yn3CBoPOkgW4lxLJuCXQ1OOd4kLFFBxdYlWCSXq8=
-X-Received: by 2002:a05:600c:4584:b0:4bb:6c71:b269 with SMTP id
- 5b1f17b1804b1-4bb8881fbd2mr701686085e9.28.1796075936377; 
- Mon, 30 Nov 2026 13:58:56 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b9add26sm67416090f8f.44.2026.11.30.13.58.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:58:55 -0800 (PST)
-From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Mon, 30 Nov 2026 22:57:57 +0100
-Subject: [PATCH 8/8] drm/meson: add a linear RGB overlay on G12A OSD2
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE58F10F5FA;
+	Tue,  1 Dec 2026 08:00:23 +0000 (UTC)
+Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.67.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 479ED10E37E
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 01:44:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+ s=mxsw2412; t=1796089467;
+ bh=j6+r3dKJ2AingpJNnqCz523JrIBMMnY1iqPZbcA4uXA=;
+ h=Mime-Version:Date:Message-Id:Subject:From:To;
+ b=BG3Uy+kJhad++tqtA+hOFrM27ubMvP/McXXqcI0vNmLJVfAWjurlbW7Jo4fBaPbvE
+ HZ7rioTC3k0iXrxXL7RzAiiFH9AJoDMKXSEmmJ8DKNfHteuAJ/4slkxRe2tZvi9i6B
+ tKRKyB1m525oFl/5r1y+cAMyXoWMzdbn4tE+UK48=
+X-QQ-mid: zesmtpgz6t1796088993teacdc09b
+X-QQ-Originating-IP: Xxi52+TXN2dt4Tb+dSgkirR5u0P5LQAha/3i0wNwZ/o=
+Received: from localhost ( [8.218.183.135]) by bizesmtp.qq.com (ESMTP) with 
+ id ; Tue, 01 Dec 2026 09:36:25 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5205509732982425431
+EX-QQ-RecipientCnt: 41
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-meson-g12a-osd2-v1-8-aa982300c20e@baylibre.com>
-References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-In-Reply-To: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Guillaume La Roque <glaroque@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075927; l=20093;
- i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=SCfOrdtKjYjOEsK3aPRHq7jHnaVBZA9OqbJO/JKEbUo=;
- b=aALdZ4IE+mvzKmbgKV/BXKSvXv0TanqI0fqlDOecq0PSSFLvMfD64vLbWQggOAZyfcGp8g9/2
- QoAd4TdP674DPa182y7/a96kG1V6fHe1fgpAkN/2YLQzHa/3LvHrCfq
-X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
- pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 09:36:25 +0800
+Message-Id: <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
+Cc: "Cody Kang" <codykang@vsit.ai>, "James Morris" <jmorris@namei.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
+ <devicetree@vger.kernel.org>, <spacemit@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-phy@lists.infradead.org>,
+ <linux-clk@vger.kernel.org>,
+ <spacemit+bounces-6597-encrow.thorne=linux.spacemit.com@lists.linux.dev>
+Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+From: "Encrow Thorne" <encrow.thorne@linux.spacemit.com>
+To: <codykang.hk@gmail.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>, "Vinod Koul" <vkoul@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Manivannan Sadhasivam"
+ <mani@kernel.org>, "Haylen Chu" <heylenay@4d2.org>, "Michael Turquette"
+ <mturquette@baylibre.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
+ Masney" <bmasney+clk@redhat.com>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ "Yao Zi" <me@ziyao.cc>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+ <u.kleine-koenig@baylibre.com>, "Guodong Xu" <docular.xu@gmail.com>,
+ "Icenowy Zheng" <uwu@icenowy.me>, "Jerome Brunet"
+ <jbrunet+clk@baylibre.com>, "Sarah Emery" <sarah.emery@canonical.com>, "Ze
+ Huang" <ze.huang@oss.qualcomm.com>, "Dmitry Baryshkov" <lumag@kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: NUTz4BkILuKLeJBBk3U4T1jIMoGpAoQZnbZM7uUWxTL3FqttiwMk3kox
+ KJ36d/7qF+N9orkMi3vLrAtOnFRiyjdc9FKi3LFbNf9FE6PqqXh/Z0dWgeTMKONXUeb9pEZ
+ eLsZhnWREzA+i/G/dgqOws+wBmOjVXvQpwxcKii8B0WC/eTrSz7U5K7f2lLC2zf1DUeJPx2
+ 9DwnBEKxjh8rBoj2OU+KCbqClZS9PMnti491+31M7pKmigFWV7TaysrwWgmYsRMeca5vejz
+ bXNqKUshamzdbEhIDmVa7M3gseMeOxrS+2UoUDUnGo03e1G05TYQa2jhDmvSYCOKysNwKmL
+ JWkZhy3OuShHjNiF97cbn8e9jCwsW+EikehuenDosWdJtrW8iC3JCVd13jJVigdcOxU5w1/
+ X5vZ4XcibjPTXMKauf8Tug0jTqWpROCmWY16Ba3dLJFxLdmrDvcMCEQ53r73getIns7jjhJ
+ OjORxLOzmhGwGaC1bec+jl61Bhud1V5vpsjIceZz9aLwqpqsOhIHRzsEAG55MevaG6UiZTm
+ kPeo3QYtfb1qaGiy7RQ2edLua/ZnL65e9xXuar+368RlZmhmWsc+TKmq/i5kutcyW6KkLKm
+ h06fKEcIMqlZOgOhwYj6u7/wdXsc6tcIxAS0XampNJGUpDuy4BWQEs6BzOrsv6db/W2ijNz
+ XPpriN+jZnNkJpjVQtyUWKyqSnn42DV9bOq3I+Ic0IhmNMK2ANiI1hwRkOEcUuiyX8AzEAt
+ ZBXLGJhPIj2vH7/6AUEqTqPsRZ+wmK/bcm4ZxYAwVmUdF/BiA+3x7rXXLWqRvpfI0dwX8bZ
+ TXrhdtGTkMZrkBLW2DVIQ7Ym/KnHeaCMbDAbofhieDA2vGYL7dBhrR5DJDixT+vI23FVkhv
+ lfbvQQZwtkql//71lTF/W9QcAJMLOPISNcWI+CdwvtFOwgzTI9WQHGsLU7W/ukAUNOWyU4y
+ riSy1421rh9ycenkXgFfQUY5xgkunJSudpNQTezBTIU1wJ/0oaBP9huQYiApNrzwPW6ACDR
+ 0QMwQxNWtUVXhH0NLtjk3jOX/AoX2lun4S0Ohfwg==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 X-Mailman-Approved-At: Tue, 01 Dec 2026 07:59:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -102,544 +94,284 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-50.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_IN_WELCOMELIST_TO
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VD1 overlay cannot scan out the RGB buffers used by the UI. Expose
-OSD2 above the primary plane on G12A, G12B and SM1 to allow hardware
-composition of another RGB layer.
+On Sun Nov 29, 2026 at 8:32 PM CST, Cody Kang via B4 Relay wrote:
+Hi Cody,
+> This series adds display support for the SpacemiT K3 [1], a RISC-V SoC:
+> a new DRM driver, a new PHY driver and three new bindings.
+>
+> The display path is three blocks deep:
+>
+>   Saturn DPU -> Innosilicon DP/eDP controller -> Innosilicon DP PHY
+>
+> New readers will find an introduction to this hardware in the v2 cover
+> letter [2].
+>
+> v4 keeps the structure of v3. After v3 I went through the whole driver
+> again, against the comments that new DRM and PHY drivers usually get
+> on the lists, and tested more on the boards. I also went through every
+> Sashiko report on v3 and those of a local run on an earlier state of
+> v4: the real bugs are fixed, and false positives are left as they are.
+>
+> The largest change (measured in lines of code) moves the PHY's analog
+> set-up from the DP controller driver into the PHY driver. The rest is
+> removal (a PLL table, register fields and stores that nothing used, the
+> HPD interrupt handlers) and fixes, most of them in the KMS and DP
+> controller patches (9 and 11).
+>
+> A note for those who are reviewing v3: patches 1, 4 and 12 are
+> identical in v4, and patches 2, 3, 10 and 13 to 16 differ by a few
+> lines, so comments on those still apply. Patches 5 to 9 and 11 changed;
+> please look at them in v4. Each patch's changelog lists the changes.
+>
+> One binding changed since Rob Herring's review. Patch 2 adds a "clocks"
+> property to the Innosilicon DP PHY, to accurately reflect hardware.
+> Patch 3's example includes this PHY, so it changed accordingly. I kept
+> his Reviewed-by; please say if it should go.
+>
+> The clock patch of v3 (patch 6 there) was applied by Jerome Brunet to
+> the clk-spacemit branch of clk/linux.git. It is no longer part of this
+> series, and the patches after it have moved up by one. The display
+> needs that patch at run time, but nothing in this series needs it to
+> build.
+>
+> v2 ships in the Ubuntu 26.10 RISC-V kernel [3]. Thanks to Sarah Emery
+> for two fixes found there.
+>
+> Thanks to Ze Huang for testing v3 on the K3 Pico-ITX with an external
+> DisplayPort monitor, and to James Morris for testing v3 on the K3
+> CoM260-IFX with a DisplayPort monitor.
+>
+> Their Tested-by tags were given on v3. Because v4 changes this much, I
+> have not carried them over: no patch of v4 has a Tested-by. A retest of
+> v4 would be very welcome.
+>
+> About the series:
+>
+> The DPU driver arrives as five staged patches (6 to 10) to keep each one
+> a reasonable size. It becomes buildable with patch 10. Bisect safe.
+>
+> This series supports a single primary plane per CRTC and linear RGB
+> scanout (no plane scaling, rotation, YUV or writeback). It does not
+> support DSI, DSC or DP audio, and link rates are capped at HBR2.
+>
+> Based on drm-misc-next.
+>
+> Testing this series needs a SpacemiT u-boot carrying display support.
+>
+> Tested on two K3 boards:
+>
+>   - Pico-ITX: an eDP panel and an external DisplayPort monitor.
+>   - CoM260-IFX: DisplayPort only, no eDP.
+>
+> Note: The eDP panel DTS enablement is not part of this series; a separate
+>       series will follow showing how eDP can be verified.
+>
+> Testing of v4:
+>
+> The series was tested on both boards on drm-misc-next plus the clock
+> patch, as modules and built in: mode switching, kmscube on each head
+> and on both, DPMS, page flips, module load and unload, DisplayPort
+> hot-plug, and all eleven plane formats on the eDP panel and on a
+> DisplayPort monitor.
+>
+> IGT 2.4 was also run on both boards. Of the kms tests that apply to
+> this driver, all pass.
+>
+> [1] https://www.spacemit.com/community/document/info?lang=3Den&nodepath=
+=3Dhardware/key_stone/k3
+> [2] https://lore.kernel.org/r/20260809-k3-display-v2-0-327d7910bf71@gmail=
+.com
+> [3] https://launchpad.net/ubuntu/+source/linux-riscv/7.2.0-5.5.2
+>
 
-The RGB-to-YUV CSC expects straight RGB. Enable the alpha divider for
-premultiplied buffers and use straight alpha at postblend. Limit this
-plane to linear buffers without scaling or interlace.
+Thanks for v4. I tested the series based on v7.4-rc1 on a K3 CoM260 IFX
+with external DisplayPort monitors.
 
-Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
----
- drivers/gpu/drm/meson/meson_crtc.c      |  59 +++++++++++-
- drivers/gpu/drm/meson/meson_drv.c       |  17 +++-
- drivers/gpu/drm/meson/meson_drv.h       |   2 +
- drivers/gpu/drm/meson/meson_plane.c     | 155 +++++++++++++++++++++++---------
- drivers/gpu/drm/meson/meson_registers.h |   5 ++
- drivers/gpu/drm/meson/meson_viu.c       |  16 ++++
- 6 files changed, 212 insertions(+), 42 deletions(-)
+Normal modesetting and page flipping with modetest work at both
+1920x1080@60Hz and 3840x2160@60Hz.
 
-diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-index b2181151acd6..8ae03ce0308f 100644
---- a/drivers/gpu/drm/meson/meson_crtc.c
-+++ b/drivers/gpu/drm/meson/meson_crtc.c
-@@ -154,6 +154,18 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
- 	u32 blk0_cfg4 = index ? VIU_OSD2_BLK0_CFG_W4 : VIU_OSD1_BLK0_CFG_W4;
- 	unsigned int i;
- 
-+	if (!osd->enabled) {
-+		writel_bits_relaxed(OSD_ENABLE | OSD_BLK0_ENABLE, 0,
-+				    priv->io_base + _REG(ctrl_stat));
-+		if (index) {
-+			writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK, 0,
-+					    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
-+			writel_bits_relaxed(VIU_OSD_BLEND_DIN_EN(8), 0,
-+					    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
-+		}
-+		return;
-+	}
-+
- 	writel_relaxed(osd->ctrl_stat,
- 		       priv->io_base + _REG(ctrl_stat));
- 	writel_relaxed(osd->ctrl_stat2,
-@@ -163,6 +175,38 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
- 			       priv->io_base + _REG(blk0_cfg + i));
- 
- 	writel_relaxed(osd->blk0_cfg[4], priv->io_base + _REG(blk0_cfg4));
-+
-+	if (!index)
-+		return;
-+
-+	meson_canvas_config(priv->canvas, priv->canvas_id_osd[index],
-+			    osd->addr, osd->stride, osd->height,
-+			    MESON_CANVAS_WRAP_NONE,
-+			    MESON_CANVAS_BLKMODE_LINEAR, 0);
-+
-+	writel_bits_relaxed(OSD_MALI_ALPHA_DIV_EN,
-+			    osd->alpha_div ? OSD_MALI_ALPHA_DIV_EN : 0,
-+			    priv->io_base + _REG(VIU_OSD2_MALI_UNPACK_CTRL));
-+	writel_relaxed(osd->blk0_cfg[3],
-+		       priv->io_base + _REG(VIU_OSD_BLEND_DIN3_SCOPE_H));
-+	writel_relaxed(osd->blk0_cfg[4],
-+		       priv->io_base + _REG(VIU_OSD_BLEND_DIN3_SCOPE_V));
-+	writel_relaxed(osd->blend_size,
-+		       priv->io_base + _REG(VIU_OSD_BLEND_BLEND1_SIZE));
-+	writel_relaxed((osd->blk0_cfg[3] << 16) | (osd->blk0_cfg[3] >> 16),
-+		       priv->io_base + _REG(VPP_OSD2_BLD_H_SCOPE));
-+	writel_relaxed((osd->blk0_cfg[4] << 16) | (osd->blk0_cfg[4] >> 16),
-+		       priv->io_base + _REG(VPP_OSD2_BLD_V_SCOPE));
-+	writel_bits_relaxed(VIU_OSD_BLEND_REORDER(3, 0xf) |
-+			    VIU_OSD_BLEND_DIN_EN(8),
-+			    VIU_OSD_BLEND_REORDER(3, 2) |
-+			    VIU_OSD_BLEND_DIN_EN(8),
-+			    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
-+	/* DIN3 bypasses the OSD blender, so VPP receives straight alpha. */
-+	writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK |
-+			    OSD_BLEND_POSTBLD_PREMULT_EN,
-+			    OSD_BLEND_POSTBLD_SRC_OSD2,
-+			    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
- }
- 
- static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
-@@ -179,6 +223,9 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
- 	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	priv->viu.osd[0].enabled = false;
- 	priv->viu.osd[0].commit = false;
-+	priv->viu.osd[1].enabled = false;
-+	priv->viu.osd[1].commit = false;
-+	meson_crtc_flush_osd(priv, 1);
- 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
- 
- 	priv->viu.vd1_enabled = false;
-@@ -205,6 +252,8 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
- 
- 	priv->viu.osd[0].enabled = false;
- 	priv->viu.osd[0].commit = false;
-+	priv->viu.osd[1].enabled = false;
-+	priv->viu.osd[1].commit = false;
- 
- 	priv->viu.vd1_enabled = false;
- 	priv->viu.vd1_commit = false;
-@@ -248,6 +297,7 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
- 
- 	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	priv->viu.osd[0].commit = true;
-+	priv->viu.osd[1].commit = true;
- 	priv->viu.vd1_commit = true;
- 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
- }
-@@ -303,7 +353,8 @@ static void meson_g12a_crtc_enable_osd1(struct meson_drm *priv)
- 	writel_relaxed(priv->viu.osd[0].blend_size,
- 		       priv->io_base +
- 		       _REG(VIU_OSD_BLEND_BLEND0_SIZE));
--	writel_relaxed(priv->viu.osd[0].blend_size,
-+	writel_relaxed(priv->viu.osd[1].enabled ? priv->viu.osd[1].blend_size :
-+		       priv->viu.osd[0].blend_size,
- 		       priv->io_base +
- 		       _REG(VIU_OSD_BLEND_BLEND1_SIZE));
- 	writel_bits_relaxed(3 << 8, 3 << 8,
-@@ -343,6 +394,12 @@ void meson_crtc_irq(struct meson_drm *priv)
- 
- 	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 
-+	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
-+	    priv->viu.osd[1].commit) {
-+		meson_crtc_flush_osd(priv, 1);
-+		priv->viu.osd[1].commit = false;
-+	}
-+
- 	/* Update the OSD registers */
- 	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
- 		meson_crtc_flush_osd(priv, 0);
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 1a3215bf239c..ab4d8420bbaf 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -250,9 +250,14 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_osd[0]);
- 	if (ret)
- 		goto free_drm;
-+	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
-+		ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_osd[1]);
-+		if (ret)
-+			goto free_canvas_osd1;
-+	}
- 	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_vd1_0);
- 	if (ret)
--		goto free_canvas_osd1;
-+		goto free_canvas_osd2;
- 	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_vd1_1);
- 	if (ret)
- 		goto free_canvas_vd1_0;
-@@ -335,6 +340,11 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 	ret = meson_overlay_create(priv);
- 	if (ret)
- 		goto exit_afbcd;
-+	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
-+		ret = meson_plane_create(priv, 1);
-+		if (ret)
-+			goto exit_afbcd;
-+	}
- 
- 	ret = meson_crtc_create(priv);
- 	if (ret)
-@@ -369,6 +379,9 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 	meson_canvas_free(priv->canvas, priv->canvas_id_vd1_1);
- free_canvas_vd1_0:
- 	meson_canvas_free(priv->canvas, priv->canvas_id_vd1_0);
-+free_canvas_osd2:
-+	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
-+		meson_canvas_free(priv->canvas, priv->canvas_id_osd[1]);
- free_canvas_osd1:
- 	meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
- free_drm:
-@@ -396,6 +409,8 @@ static void meson_drv_unbind(struct device *dev)
- 
- 	if (priv->canvas) {
- 		meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
-+		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
-+			meson_canvas_free(priv->canvas, priv->canvas_id_osd[1]);
- 		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_0);
- 		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_1);
- 		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_2);
-diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
-index 77a5c5e792e9..edfb36ae1583 100644
---- a/drivers/gpu/drm/meson/meson_drv.h
-+++ b/drivers/gpu/drm/meson/meson_drv.h
-@@ -44,6 +44,7 @@ struct meson_drm_soc_limits {
-  * struct meson_osd_state - RGB plane registers applied at vblank
-  * @enabled: Whether the plane is visible
-  * @commit: Whether the register cache is ready to be applied
-+ * @alpha_div: Convert premultiplied RGB to straight RGB before the CSC
-  * @ctrl_stat: OSD control and global alpha
-  * @ctrl_stat2: Pixel alpha replacement control
-  * @blk0_cfg: Format and source/destination rectangles
-@@ -56,6 +57,7 @@ struct meson_drm_soc_limits {
- struct meson_osd_state {
- 	bool enabled;
- 	bool commit;
-+	bool alpha_div;
- 	u32 ctrl_stat;
- 	u32 ctrl_stat2;
- 	u32 blk0_cfg[5];
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 1af65299497f..752fdc791c8c 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -10,6 +10,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/sizes.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-@@ -78,7 +79,11 @@ static int meson_plane_atomic_check(struct drm_plane *plane,
- {
- 	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state,
- 										 plane);
-+	struct meson_plane *meson_plane = to_meson_plane(plane);
-+	struct drm_framebuffer *fb = new_plane_state->fb;
-+	struct drm_gem_dma_object *gem;
- 	struct drm_crtc_state *crtc_state;
-+	int ret;
- 
- 	if (!new_plane_state->crtc)
- 		return 0;
-@@ -88,16 +93,33 @@ static int meson_plane_atomic_check(struct drm_plane *plane,
- 	if (IS_ERR(crtc_state))
- 		return PTR_ERR(crtc_state);
- 
--	/*
--	 * Only allow :
--	 * - Upscaling up to 5x, vertical and horizontal
--	 * - Final coordinates must match crtc size
--	 */
--	return drm_atomic_helper_check_plane_state(new_plane_state,
--						   crtc_state,
--						   FRAC_16_16(1, 5),
--						   DRM_PLANE_NO_SCALING,
--						   false, true);
-+	if (meson_plane->index &&
-+	    crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE)
-+		return -EINVAL;
-+
-+	/* OSD1 can upscale up to 5x; OSD2 is positioned without scaling. */
-+	ret = drm_atomic_helper_check_plane_state(new_plane_state, crtc_state,
-+						  meson_plane->index ?
-+						  DRM_PLANE_NO_SCALING : FRAC_16_16(1, 5),
-+						  DRM_PLANE_NO_SCALING,
-+						  meson_plane->index != 0, true);
-+	if (ret || !meson_plane->index || !new_plane_state->visible)
-+		return ret;
-+
-+	if ((new_plane_state->src.x1 | new_plane_state->src.y1 |
-+	     new_plane_state->src.x2 | new_plane_state->src.y2) & 0xffff)
-+		return -EINVAL;
-+
-+	/* The canvas stride is a 12-bit field in units of eight bytes. */
-+	if (fb->pitches[0] >= SZ_32K)
-+		return -EINVAL;
-+
-+	gem = drm_fb_dma_get_gem_obj(fb, 0);
-+	if (!IS_ALIGNED(gem->dma_addr + fb->offsets[0], 8) ||
-+	    !IS_ALIGNED(fb->pitches[0], 8))
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
- #define MESON_MOD_AFBC_VALID_BITS (AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 |	\
-@@ -257,7 +279,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	unsigned long flags;
- 	unsigned int index = meson_plane->index;
- 	struct meson_osd_state *osd = &priv->viu.osd[index];
--	bool afbcd;
-+	bool afbcd = false;
- 
- 	/*
- 	 * Update Coordinates
-@@ -267,19 +289,27 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	 */
- 	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 
--	/* Check if AFBC decoder is required for this buffer */
--	if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
--	     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
--	    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
--		afbcd = true;
--	else
--		afbcd = false;
--	priv->viu.osd1_afbcd = afbcd;
-+	if (index && !new_state->visible) {
-+		osd->enabled = false;
-+		spin_unlock_irqrestore(&priv->drm->event_lock, flags);
-+		return;
-+	}
- 
--	/* Enable OSD and BLK0, set max global alpha */
--	osd->ctrl_stat = OSD_ENABLE |
--				   (0x100 << OSD_GLOBAL_ALPHA_SHIFT) |
--				   OSD_BLK0_ENABLE;
-+	if (index) {
-+		dest = new_state->dst;
-+	} else {
-+		/* Only OSD1 has an AFBC decoder in this pipeline. */
-+		if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
-+		     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
-+		    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
-+			afbcd = true;
-+		priv->viu.osd1_afbcd = afbcd;
-+	}
-+
-+	/* Enable OSD and BLK0. */
-+	osd->ctrl_stat = OSD_ENABLE | OSD_BLK0_ENABLE |
-+		((index ? DIV_ROUND_CLOSEST(new_state->alpha * 256, 0xffff) :
-+		  0x100) << OSD_GLOBAL_ALPHA_SHIFT);
- 
- 	osd->ctrl_stat2 = readl(priv->io_base +
- 					  _REG(index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2));
-@@ -352,7 +382,17 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 		break;
- 	}
- 
--	meson_plane_setup_scaler(priv, new_state, &dest);
-+	if (index) {
-+		if (new_state->pixel_blend_mode == DRM_MODE_BLEND_PIXEL_NONE)
-+			osd->ctrl_stat2 |= OSD_REPLACE_EN;
-+
-+		/* The RGB-to-YUV CSC requires straight RGB components. */
-+		osd->alpha_div = fb->format->has_alpha &&
-+			new_state->pixel_blend_mode == DRM_MODE_BLEND_PREMULTI;
-+	}
-+
-+	if (!index)
-+		meson_plane_setup_scaler(priv, new_state, &dest);
- 
- 	/*
- 	 * The format of these registers is (x2 << 16 | x1),
-@@ -372,8 +412,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 		int dst_w = new_state->crtc_w;
- 		int dst_h = new_state->crtc_h;
- 
--		if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
-+		if (index) {
-+			dst_w = drm_rect_width(&dest);
-+			dst_h = drm_rect_height(&dest);
-+		} else if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
- 			dst_h /= 2;
-+		}
- 
- 		osd->blend_size = dst_h << 16 | dst_w;
- 	}
-@@ -396,7 +440,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 				meson_g12a_afbcd_line_stride(priv);
- 	}
- 
--	if (!meson_plane->enabled) {
-+	if (!index && !meson_plane->enabled) {
- 		/* Reset OSD1 before enabling it on GXL+ SoCs */
- 		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
- 		    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
-@@ -422,6 +466,9 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
- 	priv->viu.osd[meson_plane->index].enabled = false;
- 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
- 
-+	if (meson_plane->index)
-+		return;
-+
- 	if (priv->afbcd.ops) {
- 		priv->afbcd.ops->reset(priv);
- 		priv->afbcd.ops->disable(priv);
-@@ -455,6 +502,9 @@ static bool meson_plane_format_mod_supported(struct drm_plane *plane,
- 	if (modifier == DRM_FORMAT_MOD_LINEAR)
- 		return true;
- 
-+	if (meson_plane->index)
-+		return false;
-+
- 	if (!meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) &&
- 	    !meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
- 		return false;
-@@ -497,6 +547,13 @@ static const uint32_t supported_drm_formats[] = {
- 	DRM_FORMAT_RGB565,
- };
- 
-+static const u32 supported_drm_formats_osd2[] = {
-+	DRM_FORMAT_ARGB8888,
-+	DRM_FORMAT_ABGR8888,
-+	DRM_FORMAT_XRGB8888,
-+	DRM_FORMAT_XBGR8888,
-+};
-+
- static const uint64_t format_modifiers_afbc_gxm[] = {
- 	DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 |
- 				AFBC_FORMAT_MOD_SPARSE |
-@@ -549,7 +606,7 @@ static const uint64_t format_modifiers_default[] = {
- /**
-  * meson_plane_create - Register an RGB plane
-  * @priv: Meson DRM device
-- * @index: Zero-based OSD index
-+ * @index: OSD index, 0 for the primary plane or 1 for the G12A overlay
-  *
-  * Return: 0 on success or a negative error code.
-  */
-@@ -568,17 +625,21 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
- 	meson_plane->index = index;
- 	plane = &meson_plane->base;
- 
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
--		format_modifiers = format_modifiers_afbc_gxm;
--	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
--		format_modifiers = format_modifiers_afbc_g12a;
-+	if (!index) {
-+		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
-+			format_modifiers = format_modifiers_afbc_gxm;
-+		else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
-+			format_modifiers = format_modifiers_afbc_g12a;
-+	}
- 
- 	ret = drm_universal_plane_init(priv->drm, plane, 0xFF,
- 					&meson_plane_funcs,
--					supported_drm_formats,
--					ARRAY_SIZE(supported_drm_formats),
-+					index ? supported_drm_formats_osd2 : supported_drm_formats,
-+					index ? ARRAY_SIZE(supported_drm_formats_osd2) :
-+						ARRAY_SIZE(supported_drm_formats),
- 					format_modifiers,
--					DRM_PLANE_TYPE_PRIMARY, "meson_primary_plane");
-+					index ? DRM_PLANE_TYPE_OVERLAY : DRM_PLANE_TYPE_PRIMARY,
-+					index ? "meson_osd2_plane" : "meson_primary_plane");
- 	if (ret) {
- 		devm_kfree(priv->drm->dev, meson_plane);
- 		return ret;
-@@ -586,14 +647,28 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
- 
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
- 
--	/* For now, OSD Primary plane is always on the front */
- 	ret = drm_plane_create_zpos_immutable_property(plane, index + 1);
--	if (ret) {
--		drm_plane_cleanup(plane);
--		return ret;
-+	if (ret)
-+		goto cleanup;
-+
-+	if (index) {
-+		ret = drm_plane_create_alpha_property(plane);
-+		if (ret)
-+			goto cleanup;
-+
-+		ret = drm_plane_create_blend_mode_property(plane,
-+							   BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-+							   BIT(DRM_MODE_BLEND_PREMULTI) |
-+							   BIT(DRM_MODE_BLEND_COVERAGE));
-+		if (ret)
-+			goto cleanup;
-+	} else {
-+		priv->primary_plane = plane;
- 	}
- 
--	priv->primary_plane = plane;
--
- 	return 0;
-+
-+cleanup:
-+	drm_plane_cleanup(plane);
-+	return ret;
- }
-diff --git a/drivers/gpu/drm/meson/meson_registers.h b/drivers/gpu/drm/meson/meson_registers.h
-index 3d73d00a1f4c..4b882d628192 100644
---- a/drivers/gpu/drm/meson/meson_registers.h
-+++ b/drivers/gpu/drm/meson/meson_registers.h
-@@ -238,6 +238,9 @@
- #define VIU_OSD2_TEST_RDDATA 0x1a4c
- #define VIU_OSD2_PROT_CTRL 0x1a4e
- #define VIU_OSD2_MALI_UNPACK_CTRL 0x1abd
-+#define		OSD_MALI_ALPHA_DIV_EN		BIT(28)
-+#define		OSD_MALI_ALPHA_DIV_CLK_GATE	GENMASK(27, 26)
-+#define		OSD_MALI_ALPHA_MAPPING		GENMASK(25, 24)
- #define VIU_OSD2_DIMM_CTRL 0x1acf
- 
- #define VIU_OSD3_CTRL_STAT 0x3d80
-@@ -1896,6 +1899,8 @@
- #define		VD_BLEND_POSTBLD_PREMULT_EN     BIT(16)
- #define OSD1_BLEND_SRC_CTRL 0x1dfd
- #define OSD2_BLEND_SRC_CTRL 0x1dfe
-+#define		OSD_BLEND_POSTBLD_PREMULT_EN    BIT(16)
-+#define		OSD_BLEND_POSTBLD_SRC_MASK      GENMASK(11, 8)
- #define		OSD_BLEND_POSTBLD_SRC_VD1       (1 << 8)
- #define		OSD_BLEND_POSTBLD_SRC_VD2       (2 << 8)
- #define		OSD_BLEND_POSTBLD_SRC_OSD1      (3 << 8)
-diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
-index eb6a6f44cb2d..c6c0f4cc28b4 100644
---- a/drivers/gpu/drm/meson/meson_viu.c
-+++ b/drivers/gpu/drm/meson/meson_viu.c
-@@ -428,6 +428,7 @@ void meson_viu_init(struct meson_drm *priv)
- 		meson_viu_load_matrix(priv);
- 	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
- 		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
-+		meson_viu_set_g12a_osd_matrix(priv, 1, RGB709_to_YUV709l_coeff);
- 		/* fix green/pink color distortion from vendor u-boot */
- 		writel_bits_relaxed(OSD1_HDR2_CTRL_REG_ONLY_MAT |
- 				OSD1_HDR2_CTRL_VDIN0_HDR2_TOP_EN, 0,
-@@ -495,6 +496,19 @@ void meson_viu_init(struct meson_drm *priv)
- 				    priv->io_base + _REG(DOLBY_PATH_CTRL));
- 
- 		meson_viu_g12a_disable_osd1_afbc(priv);
-+
-+		/* OSD2 uses the canvas path without its scaler or AFBC decoder. */
-+		writel_relaxed(0, priv->io_base + _REG(OSD2_SC_CTRL0));
-+		writel_relaxed(0, priv->io_base + _REG(OSD2_VSC_CTRL0));
-+		writel_relaxed(0, priv->io_base + _REG(OSD2_HSC_CTRL0));
-+		writel_relaxed(0, priv->io_base + _REG(VIU_OSD2_DIMM_CTRL));
-+		writel_bits_relaxed(OSD_PATH_OSD_AXI_SEL_OSD2_AFBCD, 0,
-+				    priv->io_base + _REG(OSD_PATH_MISC_CTRL));
-+		writel_bits_relaxed(VIU_OSD1_MALI_UNPACK_EN |
-+				    OSD_MALI_ALPHA_DIV_EN |
-+				    OSD_MALI_ALPHA_DIV_CLK_GATE |
-+				    OSD_MALI_ALPHA_MAPPING, 0,
-+				    priv->io_base + _REG(VIU_OSD2_MALI_UNPACK_CTRL));
- 	}
- 
- 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
-@@ -502,5 +516,7 @@ void meson_viu_init(struct meson_drm *priv)
- 
- 	priv->viu.osd[0].enabled = false;
- 	priv->viu.osd[0].commit = false;
-+	priv->viu.osd[1].enabled = false;
-+	priv->viu.osd[1].commit = false;
- 	priv->viu.osd1_interlace = false;
- }
+However, I found a recovery issue with the ViewSonic VX2762-4K-MHDU.
+After disabling the output and allowing the monitor to enter standby,
+the first modetest invocation fails to restore the picture. Terminating
+it and running the same command again succeeds.
 
--- 
-2.34.1
+This tests display-output disable/enable, not system suspend/resume.
+The board remains running throughout.
+
+Reproducer on my setup:
+
+  echo 4 > /sys/class/graphics/fb0/blank
+  sleep 25
+  modetest -M spacemit -D /dev/dri/card0 -s 41@39:1920x1080-60 -v
+
+The first attempt reports:
+
+  no usable link config; leaving video disabled (5400000 kbit/s x4 lanes)
+  failed to find mode "1920x1080-60.00Hz" for connector 41
+
+I traced this to a transient HPD drop during the initial bring-up. HPD
+initially passes the check, then goes low for about 1.4 seconds. The
+subsequent D0 request and training accesses fail with -ENXIO, and the
+driver abandons the attempt before HPD recovers.
+
+A local change that retries link training on -ENXIO within a two-second
+window allows this monitor to recover on the first invocation.
+
+Could you take a look at handling this transient HPD loss in the
+standby recovery path?
+
+Tested-by: Encrow Thorne <encrow.thorne@linux.spacemit.com>
+
+> Changes in v4:
+> - drop the clk patch, applied by Jerome Brunet; rebased onto
+>   drm-misc-next
+> - create the initial state with drm_mode_config_create_initial_state()
+>   (Maxime Ripard)
+> - build the DP controller into spacemit-drm; use devm_drm_dev_alloc()
+>   and the clk bulk API (Guodong Xu)
+> - set the sink to D0 before link training (James Morris)
+> - PHY: move the analog set-up here from the DP controller driver, and
+>   take the reference clock from the device tree (new "clocks" property
+>   in the binding)
+> - drop the RGB888 and BGR888 plane formats, which make the DPU
+>   underrun, and the HPD interrupt handlers, whose interrupt never fires
+>   on the boards
+> - other fixes: see each patch's changelog
+> - Link to v3: https://patch.msgid.link/20261121-k3-display-v3-0-ec419e8e9=
+6b8@gmail.com
+>
+> Changes in v3:
+> - drop the tracepoints, the hardware callback tables and the
+>   constant-fill path; the Saturn register code is called directly
+>   (Thomas Zimmermann)
+> - one command list per channel, allocated once and submitted by its
+>   owner; the grouping, sorting and chaining of lists is gone (Thomas
+>   Zimmermann)
+> - deliver the commit's event through the vblank machinery, armed from
+>   the CFG_RDY interrupt (Thomas Zimmermann)
+> - power the DPU through runtime PM, and stop the boot loader's pipeline
+>   at probe instead of at the first modeset (Thomas Zimmermann)
+> - add prepare_fb: the display MMU table is built once per GEM object
+>   and the buffer's fences are waited for (Thomas Zimmermann)
+> - program the plane from the clipped rectangles, and size its line
+>   buffer in atomic_check (Thomas Zimmermann)
+> - wrap only the hardware access in drm_dev_enter() (Thomas Zimmermann);
+>   release the drm_device when the aggregate unbinds
+> - map scanout buffers write-combining; fail AUX transfers fast when HPD
+>   is low (Sarah Emery)
+> - reject modes above 3840x2160, and bound framebuffers by what the RDMA
+>   registers can address (Icenowy Zheng)
+> - let the panel supply the modes on eDP (Guodong Xu)
+> - leave the DPU's pixel clock at the rate it has; on DP and eDP the PHY
+>   PLL is the pixel clock (Guodong Xu)
+> - do not advertise a gamma table (Guodong Xu)
+> - DT: order the display nodes by unit address; the Pico-ITX message
+>   names the Type-C receptacle's DP alternate mode (Icenowy Zheng)
+> - clk: the commit message names the binding that documents the two
+>   clock inputs (Jerome Brunet)
+> - MAINTAINERS: add Guodong Xu as maintainer; list Cody Kang with the
+>   vsit.ai address
+> - rebased onto v7.4-rc1: atomic_create_state replaces .reset
+> - commit messages of patches 5, 7, 8, 9, 11, 12, 14 and 16 reworded
+> - picked up Rob Herring's Reviewed-by on patch 4
+> - Link to v2: https://patch.msgid.link/20260809-k3-display-v2-0-327d7910b=
+f71@gmail.com
+>
+> Changes in v2:
+> - unbind: keep the online IRQ alive until the teardown commits have
+>   drained; module unload no longer rides two watchdog timeouts
+> - bridge teardown on devres: reset via
+>   devm_reset_control_get_exclusive_deasserted(), pxclk disable as a
+>   devm action ordered against the PHY child (Philipp Zabel, Yao Zi)
+> - all five DPU reset lines behind one reset_control_bulk_* pair
+>   (Philipp Zabel, Guodong Xu)
+> - bindings: port@1 is now required; the CoM260 board describes its DP
+>   receptacle with a dp-connector node; redundant minItems dropped
+>   (Rob Herring)
+> - possible_crtcs derived from the input endpoint only
+> - EDID reads through the AUX I2C adapter; write-1-to-clear interrupt
+>   acks by plain write; assorted dead code dropped
+> - picked up Rob Herring's Reviewed-by on patches 1-3
+> - Link to v1: https://lore.kernel.org/r/20260725-k3-display-v1-0-6de34d80=
+e86c@gmail.com
+>
+> Signed-off-by: Cody Kang <codykang@vsit.ai>
+> ---
+> Cody Kang (16):
+>       dt-bindings: display: spacemit: add K3 Saturn DPU controller
+>       dt-bindings: phy: add SpacemiT K3 Innosilicon DP PHY
+>       dt-bindings: display: spacemit: add K3 Innosilicon DP/eDP controlle=
+r
+>       dt-bindings: soc: spacemit: allow eDP/DP PHY PLL pixel clocks on K3=
+ APMU
+>       phy: spacemit: add Innosilicon DP TX PHY driver
+>       drm/spacemit: add Saturn DPU register model
+>       drm/spacemit: add Saturn DPU core types, cmdlist and display MMU
+>       drm/spacemit: add Saturn DPU hardware backend
+>       drm/spacemit: add Saturn DPU KMS pipeline
+>       drm/spacemit: add Saturn DPU DRM device driver
+>       drm/spacemit: add Innosilicon DP/eDP controller bridge driver
+>       MAINTAINERS: add SpacemiT K3 display driver entry
+>       riscv: dts: spacemit: k3: add display nodes
+>       riscv: dts: spacemit: k3-pico-itx: enable the DisplayPort output
+>       riscv: dts: spacemit: k3-com260-ifx: enable the DisplayPort output
+>       riscv: defconfig: spacemit: k3: enable display driver
+>
+>  .../display/spacemit/spacemit,k3-inno-dp.yaml      |  142 ++
+>  .../display/spacemit/spacemit,k3-saturn-dpu.yaml   |  132 ++
+>  .../bindings/phy/spacemit,k3-inno-dp-phy.yaml      |   54 +
+>  .../bindings/soc/spacemit/spacemit,k1-syscon.yaml  |   21 +-
+>  MAINTAINERS                                        |   11 +
+>  arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts     |   27 +
+>  arch/riscv/boot/dts/spacemit/k3-display.dtsi       |  168 ++
+>  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |   11 +
+>  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi       |   22 +
+>  arch/riscv/configs/defconfig                       |    3 +
+>  drivers/gpu/drm/Kconfig                            |    1 +
+>  drivers/gpu/drm/Makefile                           |    1 +
+>  drivers/gpu/drm/spacemit/Kconfig                   |   36 +
+>  drivers/gpu/drm/spacemit/Makefile                  |   14 +
+>  drivers/gpu/drm/spacemit/dpu/dpu_saturn.c          |  276 +++
+>  drivers/gpu/drm/spacemit/dpu/dpu_saturn.h          |   34 +
+>  drivers/gpu/drm/spacemit/dpu/dpu_saturn_hee.c      |  677 +++++++
+>  drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.c       |   57 +
+>  drivers/gpu/drm/spacemit/dpu/saturn_fbcmem.h       |   16 +
+>  drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h |   24 +
+>  drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h |   42 +
+>  .../gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h |   64 +
+>  .../drm/spacemit/dpu/saturn_regs/saturn_fields.h   |  286 +++
+>  drivers/gpu/drm/spacemit/spacemit_cmdlist.c        |  188 ++
+>  drivers/gpu/drm/spacemit/spacemit_cmdlist.h        |  133 ++
+>  drivers/gpu/drm/spacemit/spacemit_crtc.c           |  667 +++++++
+>  drivers/gpu/drm/spacemit/spacemit_crtc.h           |  125 ++
+>  drivers/gpu/drm/spacemit/spacemit_dmmu.c           |  127 ++
+>  drivers/gpu/drm/spacemit/spacemit_dmmu.h           |   79 +
+>  drivers/gpu/drm/spacemit/spacemit_dpu_ids.h        |   26 +
+>  drivers/gpu/drm/spacemit/spacemit_dpu_reg.h        |   99 +
+>  drivers/gpu/drm/spacemit/spacemit_drm.c            |  203 ++
+>  drivers/gpu/drm/spacemit/spacemit_drm.h            |   84 +
+>  drivers/gpu/drm/spacemit/spacemit_inno_dp.c        | 2046 ++++++++++++++=
+++++++
+>  drivers/gpu/drm/spacemit/spacemit_inno_dp.h        |  328 ++++
+>  drivers/gpu/drm/spacemit/spacemit_planes.c         |  303 +++
+>  drivers/phy/spacemit/Kconfig                       |   13 +
+>  drivers/phy/spacemit/Makefile                      |    1 +
+>  drivers/phy/spacemit/phy-k3-inno-dp.c              | 1115 +++++++++++
+>  39 files changed, 7655 insertions(+), 1 deletion(-)
+> ---
+> base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+> change-id: 20260713-k3-display-e8ffed67e936
+>
+> Best regards,
+> -- =20
+> Cody Kang <codykang.hk@gmail.com>
+
 
