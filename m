@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28492606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBBE606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZqQ4RIAi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QJ5s19bo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71D1010F9D1;
-	Tue,  1 Dec 2026 15:08:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4549410F9CD;
+	Tue,  1 Dec 2026 15:09:01 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 473D310F9CE
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:08:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE28B10F9CD
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 15:08:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796137733; x=1827673733;
+ t=1796137735; x=1827673735;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=/SUQqJeWQXgNuaFeX41V9JDqUv0ewXfxVluTPNQp1Rs=;
- b=ZqQ4RIAinB1gal/apDcuXo5ZcoQabfkos6YTQQWlj5cwxb0SV4WK525m
- DC29F4Wz1G820aNKzzimaGzTKYhrJFnYH7Qdx/2xuVsv1mUZuh/EtnJ5N
- MEPMYvaj5UjHDliTP91w+Pedc6QEoxc3DkLhM9kEUfzxXrXnxQXiHR/sp
- X+1mxN1Ry+yfz+XWFik0I5ucv9NqxPz1Y6Booobkb76OF8KWm397KdyBK
- eFNVUdxAFNGIjHjfTc2FhbS3G8ZRiWrwnFx81FMKR+SeZ6j4dVbIUF7/3
- 1cIV4ctItCfgr0kiZ983E8jne0JOt52ge6q9biYO5GLNdcpaSNVuZLkY2 A==;
-X-CSE-ConnectionGUID: iSnAReYmTeCMpufd17JYLA==
-X-CSE-MsgGUID: hrfbAta+TQmCcbGrFyk1Cw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928262"
+ bh=VpLVO2u2enRrL1KbNDiYcRV89jvh4n5IoVYZ4rzd0fQ=;
+ b=QJ5s19boGhzH5822qEjiv4wcdjknAebRS7tLW9cwuityzHcftAV514Ne
+ 0LJVYhDGRc/Kl3AXaoZsdV/HA53YsbCMatIoNteYVcuMlQhT3CSutkUKG
+ 2o7zvYWh634xiAEJKhHpQ6Q7AQju3q5G6SOCKpjVlTE3TP2mqHO/Xd6XX
+ +s9kjOVRRAvcjBxnw872pxSPU/GF3wD2nlE3ksVr5813TPQwWCaswAdnr
+ EqoK5iaT26+bqisIWteunNdpWhBhoCDKJcnRp7iIG3Mzn0+hBNUAz6wIt
+ XaZoTIS3lEu1Dfol8PVP0+e2npIbmMBONqqCJSD+AEVKA4PxtXoSX1Lbv Q==;
+X-CSE-ConnectionGUID: tpiaYg3aTAefjDVPeOIYYA==
+X-CSE-MsgGUID: Z7EvATZBQ26ye/j/4B7F8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928273"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4928262"
+   d="scan'208";a="4928273"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:08:53 -0800
-X-CSE-ConnectionGUID: kZbl9ocXR/Oc/D6Xe3VAxA==
-X-CSE-MsgGUID: x7d0vDEcQVqIYccF+0Nmjg==
+ 01 Dec 2026 07:08:55 -0800
+X-CSE-ConnectionGUID: pSCkkCrMSjW4WT9pvDrQrA==
+X-CSE-MsgGUID: +ixHNG5/T7G189NpFj0dTA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13078325"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13078353"
 Received: from try2-8594.igk.intel.com ([10.91.220.58])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:08:49 -0800
+ 01 Dec 2026 07:08:54 -0800
 From: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
 To: dri-devel@lists.freedesktop.org
 Cc: oded.gabbay@gmail.com, jeff.hugo@oss.qualcomm.com,
  karol.wachowski@linux.intel.com, lizhi.hou@amd.com,
  andrzej.kacprowski@linux.intel.com, dawid.osuchowski@linux.intel.com,
  Jozef Wludzik <jozef.wludzik@linux.intel.com>
-Subject: [PATCH 2/3] accel/ivpu: Separate VA allocator locking from page-table
- locking
-Date: Tue,  1 Dec 2026 16:01:49 +0100
-Message-ID: <20261201150150.653061-3-dawid.osuchowski@linux.intel.com>
+Subject: [PATCH 3/3] accel/ivpu: Shorten bo_list_lock hold time in BO free
+Date: Tue,  1 Dec 2026 16:01:50 +0100
+Message-ID: <20261201150150.653061-4-dawid.osuchowski@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201150150.653061-1-dawid.osuchowski@linux.intel.com>
 References: <20261201150150.653061-1-dawid.osuchowski@linux.intel.com>
@@ -77,90 +76,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jozef Wludzik <jozef.wludzik@linux.intel.com>
 
-The context mutex is held across reclaimable page-table allocations.
-Taking the same mutex to remove a VA node during BO destruction can
-deadlock when destruction runs in direct reclaim.
+ivpu_gem_bo_free() held bo_list_lock across the whole BO unbind,
+including MMU unmapping, TLB invalidation and DMA unmapping.
 
-Protect drm_mm insertion and removal with a dedicated spinlock instead.
-These operations use preallocated nodes and do not sleep. Keep both
-alignment attempts under the same lock and retain the context mutex for
-page-table mapping, allocation and context descriptor updates.
+Unbind the BO under its reservation lock first, and take bo_list_lock
+only around list_del() at the end. Context teardown can still find the
+BO on the list until it is unbound, and the reservation lock serializes
+the two unbind paths, so the context outlives any unbind in progress in
+the free path.
 
 Signed-off-by: Jozef Wludzik <jozef.wludzik@linux.intel.com>
 Signed-off-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
 ---
- drivers/accel/ivpu/ivpu_mmu_context.c | 15 ++++++---------
- drivers/accel/ivpu/ivpu_mmu_context.h |  5 ++++-
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ drivers/accel/ivpu/ivpu_gem.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/accel/ivpu/ivpu_mmu_context.c b/drivers/accel/ivpu/ivpu_mmu_context.c
-index 6429cddf968f..13e5dc455ad6 100644
---- a/drivers/accel/ivpu/ivpu_mmu_context.c
-+++ b/drivers/accel/ivpu/ivpu_mmu_context.c
-@@ -552,27 +552,23 @@ ivpu_mmu_context_insert_node(struct ivpu_mmu_context *ctx, const struct ivpu_add
+diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
+index 276f2a04aeda..d4250d8d576a 100644
+--- a/drivers/accel/ivpu/ivpu_gem.c
++++ b/drivers/accel/ivpu/ivpu_gem.c
+@@ -311,9 +311,6 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
  
- 	WARN_ON(!range);
+ 	drm_WARN_ON(&vdev->drm, list_empty(&bo->bo_list_node));
  
--	mutex_lock(&ctx->lock);
-+	guard(spinlock)(&ctx->mm_lock);
- 	if (!ivpu_disable_mmu_cont_pages && size >= IVPU_MMU_CONT_PAGES_SIZE) {
- 		ret = drm_mm_insert_node_in_range(&ctx->mm, node, size, IVPU_MMU_CONT_PAGES_SIZE, 0,
- 						  range->start, range->end, DRM_MM_INSERT_BEST);
- 		if (!ret)
--			goto unlock;
-+			return 0;
- 	}
+-	mutex_lock(&vdev->bo_list_lock);
+-	list_del(&bo->bo_list_node);
+-
+ 	drm_WARN_ON(&vdev->drm, !drm_gem_is_imported(&bo->base.base) &&
+ 		    !dma_resv_test_signaled(obj->resv, DMA_RESV_USAGE_READ));
+ 	drm_WARN_ON(&vdev->drm, ivpu_bo_size(bo) == 0);
+@@ -323,6 +320,8 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
+ 	ivpu_bo_unbind_locked(bo);
+ 	ivpu_bo_unlock(bo);
  
--	ret = drm_mm_insert_node_in_range(&ctx->mm, node, size, IVPU_MMU_PAGE_SIZE, 0,
--					  range->start, range->end, DRM_MM_INSERT_BEST);
--unlock:
--	mutex_unlock(&ctx->lock);
--	return ret;
-+	return drm_mm_insert_node_in_range(&ctx->mm, node, size, IVPU_MMU_PAGE_SIZE, 0,
-+					   range->start, range->end, DRM_MM_INSERT_BEST);
- }
++	mutex_lock(&vdev->bo_list_lock);
++	list_del(&bo->bo_list_node);
+ 	mutex_unlock(&vdev->bo_list_lock);
  
- void
- ivpu_mmu_context_remove_node(struct ivpu_mmu_context *ctx, struct drm_mm_node *node)
- {
--	mutex_lock(&ctx->lock);
-+	guard(spinlock)(&ctx->mm_lock);
- 	drm_mm_remove_node(node);
--	mutex_unlock(&ctx->lock);
- }
- 
- void ivpu_mmu_context_init(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx, u32 context_id)
-@@ -580,6 +576,7 @@ void ivpu_mmu_context_init(struct ivpu_device *vdev, struct ivpu_mmu_context *ct
- 	u64 start, end;
- 
- 	mutex_init(&ctx->lock);
-+	spin_lock_init(&ctx->mm_lock);
- 
- 	if (!context_id) {
- 		start = vdev->hw->ranges.runtime.start;
-diff --git a/drivers/accel/ivpu/ivpu_mmu_context.h b/drivers/accel/ivpu/ivpu_mmu_context.h
-index cc02e7bab04e..9040d216ff2e 100644
---- a/drivers/accel/ivpu/ivpu_mmu_context.h
-+++ b/drivers/accel/ivpu/ivpu_mmu_context.h
-@@ -6,6 +6,8 @@
- #ifndef __IVPU_MMU_CONTEXT_H__
- #define __IVPU_MMU_CONTEXT_H__
- 
-+#include <linux/spinlock.h>
-+
- #include <drm/drm_mm.h>
- 
- struct ivpu_device;
-@@ -23,7 +25,8 @@ struct ivpu_mmu_pgtable {
- };
- 
- struct ivpu_mmu_context {
--	struct mutex lock; /* Protects: mm, pgtable, is_cd_valid */
-+	struct mutex lock; /* Protects: pgtable allocation and mapping, is_cd_valid */
-+	spinlock_t mm_lock; /* Protects: mm */
- 	struct drm_mm mm;
- 	struct ivpu_mmu_pgtable pgtable;
- 	bool is_cd_valid;
+ 	drm_WARN_ON(&vdev->drm, bo->mmu_mapped);
 -- 
 2.43.0
 
