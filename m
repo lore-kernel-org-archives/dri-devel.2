@@ -2,56 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7A1606A32A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248C5606A330
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 05:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BTRdNnBK
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzmxtJNz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 25F4C10ED4F;
-	Tue,  1 Dec 2026 05:48:16 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 115E010EB96
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 05:48:09 +0000 (UTC)
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7631210EC81;
+	Tue,  1 Dec 2026 05:48:19 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BE97110ECF7
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 05:48:12 +0000 (UTC)
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B12L9wW1043714; Tue, 1 Dec 2026 05:47:51 GMT
+ 6B12LBGS2784849; Tue, 1 Dec 2026 05:47:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- UUSdb7GhbdJGsEth6SJ34W7vHVCnsU2vlRUxl4txdnY=; b=BTRdNnBKg480Ryrb
- 7OC8xZKkus+xyoUw3ExqYJQ5PcaemnwwIq6+owYWjEldoFVg3id3enOQnDIWp5+S
- r6/uNl6Lyy2W5eaPBBlS5hiz0ncUvF3LCU9mAFuqEV6iN8mxZoWK7lbqwnye8JUu
- Zmqw5RyzUHKpEQM9YaDT1fWDamwIQ018H6wDhRHf8bcfX8zHMAhvJ2TbopTktzwy
- YH3ENk7a0ED3TNNlKerJXTN9OqjOwwCZ+EqJK1JsX8SAVE8uaUXZ7dyNSup5b9ht
- SPE7vkfdR9XMAWkNM5M3S8dl34hkgSMi06sx43b5wBWBlGGNqSOjIywoxo6JBDpa
- NCWwmA==
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=h/ff0EqLOshS3wW9uIig4q
+ MoB/eWa9kWyk71GZndwdI=; b=EzmxtJNzkb/gaKyEBIddiAGzyWWpy6NCyobz2R
+ s7c4dUtjo7MOayrnycOM2CLhts3QbXPAr9+8UxDT4sBU0dKaj3vrW2CbDbmg+psN
+ jktK5wgcf2Cjg8eV4yG3k0fHVxY0M+SfcYBqBy6vzmDKoLGu6hwiDMo/ixaKEYss
+ WZIyDmdB5/311d1sZ7+L5Yn6y1SE7UsnEL7W2+OwVsmXMcJyZdO17iRQkPn2zLhT
+ hpTN0LNVD/gySvaWtdKDrkZNXEcBhYIdCU0TRzs76QLX6X6PGqiRH7k3klNkbFQD
+ I1pmNvXZjSbs14aw2M1sMyHhavzq1Q+/isyv0ULI0KUKDdpA==
 Received: from apblrppmta01.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke31164-1
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx22sd-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 01 Dec 2026 05:47:50 +0000 (GMT)
+ Tue, 01 Dec 2026 05:47:51 +0000 (GMT)
 Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
  by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B15lm643763686; Tue, 1 Dec 2026 05:47:48 GMT
+ 6B15lmuG3763687; Tue, 1 Dec 2026 05:47:48 GMT
 Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mdsor-hyd.qualcomm.com
  [10.147.243.209])
- by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B15llM13763664
+ by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B15ll0d3763665
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
  Tue, 01 Dec 2026 05:47:48 +0000 (GMT)
 Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4770534)
- id EF4D1636; Tue,  1 Dec 2026 11:17:46 +0530 (+0530)
+ id ECF27A74; Tue,  1 Dec 2026 11:17:46 +0530 (+0530)
 From: mohit.dsor@oss.qualcomm.com
-Date: Tue, 01 Dec 2026 11:17:44 +0530
-Subject: [PATCH v20 1/2] dt-bindings: bridge: Add Lontium LT9611C(EX/UXD)
- MIPI DSI to HDMI driver
+Subject: [PATCH v20 0/2] Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI
+ driver
+Date: Tue, 01 Dec 2026 11:17:43 +0530
+Message-Id: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-lt9611c-v7-v20-1-fbe0e5581b4f@oss.qualcomm.com>
-References: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
-In-Reply-To: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAH9fDmsC/3XS22oDIRAG4Fcpe90NzozHXvU9Si901WZLkm13k
+ 6Ul5N2raSEaKoigjJ+D/uduCfMYlu7p4dzNYR2XcTqkBbLHh27Y2sNb6EefNjpkKJliut8djQQ
+ Y+lX1MSrp0IOLInbpwMcc4vh11V5ef9fLyb2H4ZiFXLEdl+M0f1+vW1Wu+4NBlnAarFdCkAWuS
+ MTheVqWzefJ7oZpv9+kqcv+qgsBq9ZWnQTnLYJ00UZSDcHcBM14JZgkEEeySmohPTUEYCVRNwE
+ sGSEYZoGk12hbBhQG1m0AZMNxq8zghFGttwC8GYZRbWAyDAfu0ZHz0rcMKg1TG5QMGwYkzjUpF
+ C2DFwbc9cGTIYg7TpYpKbFliNIQtSGSoXU0wZBWwbqWcYsXsPt/yfmCoFNu0WEE0zJ0YSDURk4
+ YN0o7w7WREVrGLWIAePceOWMQXUCnnED4z7hcLj/tP7tYpgMAAA==
+X-Change-ID: 20260708-lt9611c-v7-ff76b2d1bf5f
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
@@ -69,43 +74,47 @@ Cc: Mohit Dsor <mohit.dsor@oss.qualcomm.com>, dri-devel@lists.freedesktop.org,
  Sunyun Yang <syyang@lontium.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104066; l=2049;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104066; l=15883;
  i=mohit.dsor@oss.qualcomm.com; s=20260808; h=from:subject:message-id;
- bh=ut+CndQz/jrWa/IvwRM0rWOCvN47R5Wgsw+GSTdue28=;
- b=X0p+JTcdOmklAOuM8AFjWBNqyxwtzQBTllfBvaCoCwlrpKSHOaNecu8fI+wr6tkN4PJGzm3Wd
- htPR9pOXbd5BZLkMz7TalY6UXvC1btf996MVbV7QvZIp5+Y6bhQQJ1e
+ bh=1cNi4qrylL9U4BTPgcM/Q5N5EKIohsdeZ8f05ZkKOm0=;
+ b=2it9OSMkhGub1hYo9TArWaefNT0zdKktff5h2GF+6kxgm7yYETsM3DRYrcqTzKDYcBU7rWRl3
+ eTiVE6bmgsqA1K508s46Cvb5P/za/YUZ8NjK10xwB2xqzG1KjOnXgms
 X-Developer-Key: i=mohit.dsor@oss.qualcomm.com; a=ed25519;
  pk=outHVBN53JhozDw1xkj3G1qrqqE5scMBP7M4WL3aHQQ=
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-ORIG-GUID: IHsktaTlEbNdJh6O3L1GdYa73OJ1MZX_
-X-Proofpoint-GUID: IHsktaTlEbNdJh6O3L1GdYa73OJ1MZX_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX/OiVYYr9F/70
- 8+V1vXVFAaxrngb3Zh6Z3dcyql8LizuTGk5ClyffI7dbqT8ze6wNA8HLI9+surPcEYvjKFC59lL
- nbhAK1ikyE4seWm52gKrHXXQipPQ9GZv81AFoHxsQCiG6gBLs9fh1u9VBgFEkD7vlkFvnSrzmvQ
- X6uZ+YYYLZYBYdoKQ8z1jF30uV2AmSeodVfraaxRvkJ62ibHO0c6QNKf3uDe1MByBBSlq5AjhyH
- Mdloy4TeftigvOhuNRe+IIw4FdqG5MpxNJe7IRDvQHRQu9PyRkS3Jn5HEDO/jnEyPGryxxA1sBP
- nT8HIB9tvPb5nigbeUecty0mLmpJrMR5PT0Bve8rdoHg1vjhVQndByMVCZcUniEGh8rjZfwRAwC
- e+/+qar0LYSbAmjlS5QJ8e1Z72I/eM82VhJ2LwKD5yFmz4Ik5LNSVZGDePwIHFol/Mt+8aRvAr0
- 0MhYwBf60/tFftanzFw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX+fG+tFJrktm/
- /ejRLiYZFrckpM+y9sSijl9U6amYXXBLVYAj1wFVIc3Dp1ziz6+FVqQ83EkpUNB+BWBt+ugv4bD
- zEV9+Du0mon8Y4uwRhkEcYJtCmTs72w=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0e5f87 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e5f87 cx=c_pps
  a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=gEfo2CItAAAA:8
- a=Kz8-B0t5AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=SdC2vBNBQt3qShdCGKMA:9
- a=QEXdDO2ut3YA:10 a=sptkURWiP4Gy88Gu7hUp:22 a=RuZk68QooNbwfxovefhk:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Kz8-B0t5AAAA:8 a=QyXUC8HyAAAA:8 a=KKAkSRfTAAAA:8
+ a=P1BnusSwAAAA:8 a=pGLkceISAAAA:8 a=P-IC7800AAAA:8 a=e5mUnYsNAAAA:8
+ a=fuWjs5wF9pu3p7oxe7YA:9 a=vlkc7KdstYDA2SMw:21 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=RuZk68QooNbwfxovefhk:22 a=cvBusfyB2V15izCimMoJ:22
+ a=D0XLA9XvdZm18NrgonBM:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
+X-Proofpoint-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfXx9uOqBG6WKBa
+ Xx/8AHsbU6NCIOqTxy6AoKwrWwnyOHRTxbyaKrznIez7L86FIFt6A4qEJ+iZtEtYuN2Ms/FK+wF
+ 5vmMQvlrIMC6Jf3x9QPdERq2MTJ6Wl4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX+WPFGAviNMsp
+ qslZXwOtuolyMdLnGKU9qbxpmreSThrmQc07toFMYGKf0BmY4B70OJKjTR57s+lNWYiYsusjTPL
+ Nz54sRvogYrvT1pf4QfgRDCuu7nc0qgUkvVjy3LRDtajII/E/81zZ5zCKvt9s+X3Vu/eZbw6buR
+ knYzoE6YnPFujZET5DEziPv6Kl0D6ksxKPbdeEAv1o99FmnajMhsB3yn73bsla8ztwqkJDnag44
+ IMUMukn/Im601ENWjDjQEfp+caTq+ju7CsgO66k6RgFB0jSIVpgtv9PWCH7IqLxycjWIVUOEO7q
+ JrYdNaEeXFg6SkVD3chwnfBDZ2EarreQH1nGp29VtzMJCLYgWxyBw7k/wUlOUbiQgVpsL/69wbF
+ tgald3YTy66y0jCPIO3LvBrMUH48/AaujrxuYQWa/jWJZJeugGcZyEUxxf2Pu4ZMap/NnPqy4p7
+ YQYvSTqhoGu3qnHr4uw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
- bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010022
+ adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010022
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -124,69 +133,296 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sunyun Yang <syyang@lontium.com>
+This series introduces:
+  - A device tree binding YAML file describing the hardware
+  - A new DRM bridge driver implementing the basic functionality
 
-LT9611C(EX/UXD) is an I2C-controlled chip that Receiver signal/dual port
-mipi dsi and output hdmi, differences in hardware features:
-- LT9611C: supports 1-port mipi dsi to hdmi 1.4
-- LT9611EX: supports 2-port mipi dsi to hdmi 1.4
-- LT9611UXD: supports 2-port mipi dsi to hdmi 1.4/2.0
+  LT9611C(EX/UXD) is an I2C-controlled chip that Receiver signal/dual port
+  mipi dsi and output hdmi, differences in hardware features:
+  - LT9611C: supports 1-port mipi dsi to hdmi 1.4
+  - LT9611EX: supports 2-port mipi dsi to hdmi 1.4
+  - LT9611UXD: supports 2-port mipi dsi to hdmi 1.4/2.0
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Sunyun Yang <syyang@lontium.com>
+Changes in v20:
+- Add empty firmware file check in lt9611c_firmware_upgrade() (Sashiko)
+- Replace dev_err_probe() with dev_err() in firmware upgrade runtime path
+  (lt9611c_firmware_upgrade, lt9611c_upgrade_result) (Sashiko)
+- Keep mcu_lock held during error recovery in lt9611c_bridge_suspend() (Sashiko)
+- Add block >= 64 check in lt9611c_get_edid_block() to prevent u8 overflow (Sashiko)
+- Add static qualifier to lt9611c_bridge_pm_ops (Sashiko)
+- Call drm_bridge_hpd_notify() after resume to report HPD changes missed
+  during suspend (Sashiko)
+- Remove unused write-only hdmi_connected field from struct lt9611c (Sashiko)
+- Link to v19: https://lore.kernel.org/all/20261123-lt9611c-v7-v19-0-1fbe2b7b5211@oss.qualcomm.com/
+
+Changes in v19:
+- Remove unused includes: media-bus-format.h, drm_probe_helper.h,
+  drm_hdmi_audio_helper.h
+- Add LT9611C_MIN_TMDS_RATE define to replace 25000000 magic number
+- Move lt9611c_regulator_init() and lt9611c_attach_dsi() to just before
+  probe to make clear they are probe-only helpers using devm
+- Fold lt9611c_dual_port_enable() into lt9611c_video_setup(): eliminate
+  the race window between the two separate mutex acquisitions
+- Extract lt9611c_detect_hpd() helper with msleep_ms parameter; simplify
+  lt9611c_hpd_work() and lt9611c_bridge_detect() to call it
+- Rename lt9611c_read_version() to lt9611c_read_fw_version() for clarity
+- Use __free(device_node) in lt9611c_parse_dt() and probe; remove
+  err_put_nodes and err_put_dsi1 goto labels
+- Fix fw_version < 0 error path: propagate actual errno instead of
+  -EOPNOTSUPP; use dev_err_probe()
+- Extract lt9611c_check_firmware(): move fw version read and upgrade retry
+  into its own function, eliminating the goto-based loop in probe
+- Log errno in "failed to read new fw version" warning
+- Link to v18: https://lore.kernel.org/all/20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com/
+
+Changes in v18:
+- Fix commit message: add hardware feature list and driver capabilities
+  description that was missing.
+- Rename lt9611c_wren/lt9611c_wrdi to lt9611c_wr_enable/lt9611c_wr_disable
+  for clarity.
+- Replace heap allocation for CRC with incremental computation over
+  fw->data followed by padding bytes, avoiding a full FW_SIZE buffer.
+- Use total_size instead of FW_SIZE - 1 in lt9611c_write_crc call.
+- Make total_size const.
+- Improve HPD delay comment: explain 200 ms is empirically required for
+  MCU debounce after interrupt.
+- Use ARRAY_SIZE() instead of hardcoded 2 in devm_regulator_bulk_get.
+- Move guard(mutex) in lt9611c_video_setup to just before the MCU command
+  instead of before timing struct setup.
+- Add NULL check in firmware_store and firmware_show to guard against
+  access before i2c_set_clientdata() is called in probe.
+- Add inline comments for MCU register addresses 0xe085.
+- Fix double blank line in lt9611c_read_write_flow.
+- Link to v17: https://lore.kernel.org/lkml/20261008-lt9611c-v7-v17-0-1e8f5f2b2f19@oss.qualcomm.com/
+
+Changes in v17:
+- Add dual DSI port enable: introduce lt9611c_dual_port_enable() which
+  sends the MCU command to enable dual DSI input mode on LT9611UXD/EX
+  chips. Called from lt9611c_bridge_atomic_enable() after video_setup
+  when two DSI hosts are connected. Add bool dual_dsi to struct lt9611c,
+  set at parse_dt when secondary DSI port is found.
+- Link to v16: https://lore.kernel.org/lkml/20260916-lt9611c-v7-v16-0-c65042fcd245@oss.qualcomm.com/
+
+Changes in v16:
+- Fix interrupt clear sequence: write BIT(0) to assert clear then 0x00
+  to deassert, instead of writing irq_status & ~BIT(0) which could
+  inadvertently toggle other pending interrupt bits
+- Fix suspend error recovery path: add msleep(400) before re-enabling
+  IRQ after reset GPIO deassert, matching the delay in lt9611c_reset()
+  to allow MCU to initialize before interrupts are enabled
+- Link to v15: https://lore.kernel.org/all/20260915-lt9611c-v7-v15-0-88f9e9387eab@oss.qualcomm.com/
+
+Changes in v15:
+- Fix firmware flash corruption: poll for flash WIP (write-in-progress)
+  bit to clear after each lt9611c_sram_to_flash() call in both
+  lt9611c_write_data() and lt9611c_write_crc(), preventing SRAM from
+  being overwritten while the SPI flash controller is still programming
+- Fix missing infoframe flush during modeset: call
+  drm_atomic_helper_connector_hdmi_update_infoframes() at the end of
+  lt9611c_bridge_atomic_enable() to ensure AVI and other infoframes are
+  transmitted after video setup
+- Fix data race on fw_version: annotate concurrent read in
+  firmware_show() with READ_ONCE and write in firmware_store() with
+  WRITE_ONCE
+- Link to v14: https://lore.kernel.org/dri-devel/20260913-lt9611c-v7-v14-0-534b43a07662@oss.qualcomm.com/
+
+Changes in v14:
+- Fix device node leak: redirect GPIO and regulator init failure paths
+  to err_put_nodes label instead of returning directly, ensuring
+  dsi0_node and dsi1_node are always released via of_node_put()
+- Link to v13: https://lore.kernel.org/dri-devel/20260909-lt9611c-v7-v13-0-aec234483725@oss.qualcomm.com/
+
+Changes in v13:
+- Fix double-free of dsi0_node/dsi1_node: remove __free(device_node) which
+  is prohibited when mixed with goto; use explicit of_node_put in all exit
+  paths
+- Fix const and named initializers for i2c_device_id table
+- Link to v12: https://lore.kernel.org/lkml/20260903-lt9611c-v7-v12-0-9414d2b3bd6d@oss.qualcomm.com/
+
+Changes in v12:
+- Fix audio deadlock in lt9611c_hdmi_audio_prepare: release mcu_lock before
+  calling drm_atomic_helper_connector_hdmi_update_audio_infoframe which
+  re-enters the driver via lt9611c_hdmi_write_audio_infoframe
+- Move lock acquisition from lt9611c_write_infoframe/lt9611c_clear_infoframe
+  helpers to individual bridge callbacks; add lockdep_assert_held in helpers
+- Remove unused includes: platform_device.h, drm_drv.h, drm_print.h, drm_of.h,
+  unaligned.h
+- Remove DRM_PANEL_BRIDGE from Kconfig (unused)
+- Fix copyright: (c) -> (C) for Qualcomm line
+- Remove dsi0_node, dsi1_node, dsi0, dsi1 from struct lt9611c; make them
+  local to probe using __free(device_node) and local dsi pointer
+- Replace chip_type/max_tmds_rate fields with single cdata pointer in struct
+- Fix sysfs NULL dereference race: move i2c_set_clientdata to top of probe
+- Fix concurrent crc8_populate_msb: move to module_init
+- Fix i2c_device_id: remove vendor prefix (was a workaround for NULL driver_data)
+- Replace timing_data byte array with named struct using __be16 fields
+- Rename page to npages in lt9611c_write_data
+- Move loop-local variables inside loop in lt9611c_write_data
+- Add DRM_BRIDGE_ATTACH_NO_CONNECTOR check in bridge_attach
+- Use sizeof(timing_data) instead of ARRAY_SIZE
+- Move regulator_bulk_enable inside lt9611c_regulator_init
+- Various nits: comment spacing, blank lines, variable initialization
+- Link to v11: https://lore.kernel.org/dri-devel/20260824-lt9611c-v7-v11-0-eb4a79cb597c@oss.qualcomm.com/
+
+Changes in v11:
+- Fix firmware path: use "Lontium/lt9611c_fw.bin" to match linux-firmware layout
+- Link to v10: https://lore.kernel.org/dri-devel/20260808-lt9611c-v7-v10-0-ee90a136d82a@oss.qualcomm.com/
+
+Changes in v10:
+- Fix lt9611c_block_erase: check return value of read_poll_timeout to avoid writing to un-erased flash
+- Fix NULL dereference: check i2c_get_match_data() return value before dereferencing
+- Fix irq handler: return IRQ_NONE when BIT(0) is not set
+- Fix devm_drm_bridge_add: check and propagate error return
+- Fix use-after-free in remove: call disable_irq() before cancel_work_sync()
+- Fix bridge/regulator ordering in remove: use drm_bridge_add/drm_bridge_remove explicitly so bridge is unregistered before regulators are disabled
+- Promote firmware upgrade success log from dev_dbg to dev_info
+- Link to v9: https://lore.kernel.org/lkml/20260804-lt9611c-v7-v9-0-3423a76856d3@oss.qualcomm.com/
+
+Changes in v9:
+- Use regmap_bulk_write for 4-byte header write in read_write_flow
+- Replace while(1) loop with read_poll_timeout in lt9611c_block_erase; read_flash_reg_status now returns unsigned int
+- Fix unchecked regmap_read in lt9611c_upgrade_result; return -EIO on CRC mismatch
+- Add struct lt9611c_chip_data with chip_type and max_tmds_rate; fix i2c_device_id table driver_data to use chip data pointers
+- Use put_unaligned_be16() to replace manual high/low byte splits in lt9611c_video_setup
+- Extract lt9611c_write_infoframe() and lt9611c_clear_infoframe() helpers; consolidate 6 infoframe functions into 2 helpers
+- Remove lt9611c_hdmi_audio_startup and its bridge_funcs entry
+- Remove hpd_enable callback from bridge_funcs
+- Fix scoped_guard(mutex) deadlock in audio_prepare: release lock before calling drm_atomic_helper_connector_hdmi_update_audio_infoframe()
+- Fix probe order: lt9611c_reset() before enable_irq()
+- Fix remove(): remove disable_irq() (IRQ is devm_request_threaded_irq-managed)
+- Fix bridge_suspend() unwind: on regulator_bulk_disable failure, de-assert reset and re-enable IRQ
+- Move devm_drm_bridge_add to after both DSI attaches; remove cancel_work_sync from err_remove_bridge label
+- Move request_firmware outside mcu_lock in lt9611c_firmware_upgrade; lock only wraps hardware access
+- Re-read lt9611c->fw_version after successful firmware_store upgrade
+- Rename ocm_lock to mcu_lock throughout
+- Use goto err_put_dsi1 to eliminate duplicate DSI cleanup in probe error path
+- Fix mcu_lock comment to correctly describe what it protects
+- dt-binding: add if:then: block to disallow port@1 when compatible is lontium,lt9611c
+- Rename sysfs ABI doc to sysfs-driver-lontium; rename sysfs attribute from lt9611c_firmware to firmware
+- Kconfig: add I2C to depends on to satisfy REGMAP_I2C dependency
+- Link to v8: https://lore.kernel.org/lkml/20260728-lt9611c-v7-v8-0-bda216bfaf37@oss.qualcomm.com/
+
+  Changes in v8:
+  - Refactor lt9611c_read_write_flow() to take a struct lt9611c_cmd parameter with an embedded struct lt9611c_cmd_hdr (func,
+  type, seq, sep) and optional data payload, eliminating raw byte arrays at call sites
+  - Add LT9611C_CMD_HDR_SIZE, LT9611C_EDID_BUF_SIZE constants to replace magic numbers
+  - Use container_of_const() in bridge_to_lt9611c_const()
+  - Remove obvious /*read only*/ comment
+  - Use unsigned long cast instead of uintptr_t for chip type initialization
+  - Replace memset + memcpy with memcpy + memset for CRC buffer preparation
+  - Add ABI documentation for lt9611c_firmware sysfs attribute
+  - Fix Kconfig help text to proper prose within line limits
+  - Add disable_irq() before cancel_work_sync() in lt9611c_remove()
+  - Add cancel_work_sync() in lt9611c_bridge_suspend()
+  - Inline lt9611c_gpio_init() into probe
+  - Use of_drm_get_bridge_by_endpoint() instead of drm_of_find_panel_or_bridge() + drm_bridge_get()
+  - Return error if LT9611C (single DSI only) is configured with dual DSI in device tree
+  - Move HPD status read_write_flow call from IRQ handler to lt9611c_hpd_work workqueue
+  - Removed second lt9611_reset call from probe as not needed
+  - Add struct lt9611c_rsp symmetric to struct lt9611c_cmd — both embed struct lt9611c_cmd_hdr
+  - Link to v7: https://lore.kernel.org/lkml/20260716-lt9611c-v7-v7-0-7553a14735fc@oss.qualcomm.com/
+
+  Changes in v7:
+  - Use i2c_get_match_data() for chip type initialization
+  - Implement hdmi_write_hdmi_infoframe/hdmi_clear_hdmi_infoframe
+  - Use drm_atomic_commit in bridge callbacks
+  - Removing redundant lt9611c_reset() call and cleanup in probe error
+    path
+  - Populate bridge.vendor and bridge.product
+  - implement hpd_enable callback
+  - fix DT parsing and bridge refcount
+  - Removed pre_enable and post_disable callbacks, it was affecting hpd
+    as regulator was disabled
+  - Changed reset gpio enablement and lt9611c_reset api.
+  - Link to v6: https://lore.kernel.org/all/20260508134009.4582-1-syyang@lontium.com/
+
+  Changes in v6:
+  - dt-binding:
+   1. sorted the compatible list alphabetically.                     [Dmitry]
+  - Link to v5: https://lore.kernel.org/lkml/20260507024214.97708-1-syyang@lontium.com/
+
+  Changes in v5:
+  - drm/bridge:
+   1. use #define FW_FILE "Lontium/lt9611c_fw.bin" to match linux-firmware    [Dmitry]
+   2. add atomic state management
+  - Link to v4: https://lore.kernel.org/lkml/20260506095100.78998-1-syyang@lontium.com/
+
+  Changes in v4:
+  - dt-binding:
+   1. fix commit message                                                    [Krzysztof]
+  - drm/bridge:
+   1. use lt9611c_fw.bin                                                     [Dmitry]
+   3. use enum lt9611_chip_type
+   4. remove *fw from the lt9611c struct
+   5. use read_poll_timeout and -ETIMEDOUT
+   6. replace mutex_lock with guard(mutex) in some places
+   7. switch to ARRAY_SIZE instead of specifying lengths directly
+   8. use dev_err_probe
+   9. add clear functions for AVI and audio infoframes
+   10. add DRM_BRIDGE_OP_HDMI and remove .hpd_notify
+   11. replace "GPL v2" with "GPL"
+  - Link to v3: https://lore.kernel.org/lkml/20260420061644.1251070-1-syyang@lontium.com/
+
+  Changes in v3:
+  - dt-binding:
+   1. lt9611c(ex/uxd) content merged into lontium,lt9611.yaml
+  - drm/bridge:
+   1. Drop the licence text, only use SPDX header
+   2. Sort the headers
+   3. Use library functions for crc8
+   4. Use paged writes as implemented for LT9611C(EX/UXD)
+   5. Use HDMI audio helpers
+   6. Replace devm_kzalloc with devm_drm_bridge_alloc
+   7. Remove extra kthread
+  - Link to v1: https://lore.kernel.org/lkml/20250903123825.1721443-1-syyang@lontium.com/
+
+  Changes in v2:
+   1. Forget modify code, operation error, Please disregard this submit.
+
+  Changes in v1:
+  - dt-binding:
+   1. Submit the first version of the code.
+  - drm/bridge:
+   1. Submit the first version of the code.
+
 Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
 ---
- .../bindings/display/bridge/lontium,lt9611.yaml        | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+To: Andrzej Hajda <andrzej.hajda@intel.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Robert Foss <rfoss@kernel.org>
+To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+To: Jonas Karlman <jonas@kwiboo.se>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml b/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-index 429a06057ae8..194aeaac601f 100644
---- a/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-+++ b/Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-@@ -4,19 +4,23 @@
- $id: http://devicetree.org/schemas/display/bridge/lontium,lt9611.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Lontium LT9611(UXC) 2 Port MIPI to HDMI Bridge
-+title: Lontium LT9611(UXC/C/EX/UXD) 2 Port MIPI DSI to HDMI Bridge
- 
- maintainers:
-   - Vinod Koul <vkoul@kernel.org>
- 
- description: |
--  The LT9611 and LT9611UXC are bridge devices which convert DSI to HDMI
-+  The LT9611, LT9611UXC, LT9611C, LT9611EX, and LT9611UXD
-+  are bridge devices which convert DSI to HDMI
- 
- properties:
-   compatible:
-     enum:
-       - lontium,lt9611
-+      - lontium,lt9611c
-+      - lontium,lt9611ex
-       - lontium,lt9611uxc
-+      - lontium,lt9611uxd
- 
-   reg:
-     maxItems: 1
-@@ -78,6 +82,16 @@ required:
- 
- allOf:
-   - $ref: /schemas/sound/dai-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: lontium,lt9611c
-+    then:
-+      properties:
-+        ports:
-+          properties:
-+            port@1: false
- 
- unevaluatedProperties: false
- 
+---
+Sunyun Yang (2):
+      dt-bindings: bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
+      drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
 
--- 
-2.34.1
+ Documentation/ABI/testing/sysfs-lontium-firmware   |   10 +
+ .../bindings/display/bridge/lontium,lt9611.yaml    |   18 +-
+ drivers/gpu/drm/bridge/Kconfig                     |   17 +
+ drivers/gpu/drm/bridge/Makefile                    |    1 +
+ drivers/gpu/drm/bridge/lontium-lt9611c.c           | 1429 ++++++++++++++++++++
+ 5 files changed, 1473 insertions(+), 2 deletions(-)
+---
+base-commit: ebdae09876325cb00da572d82ded6c7253c409fa
+change-id: 20260708-lt9611c-v7-ff76b2d1bf5f
+
+Best regards,
+--  
+Mohit Dsor <mohit.dsor@oss.qualcomm.com>
 
