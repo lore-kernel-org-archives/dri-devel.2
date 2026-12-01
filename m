@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3EB4606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7604606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiuzUY4A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejjZM1jS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D34010E97E;
-	Tue,  1 Dec 2026 16:35:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C2A5710FA9C
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:35:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 14DEB10FA9C;
+	Tue,  1 Dec 2026 16:35:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E35410FAA7
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:35:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 90E54439DE;
+ by tor.source.kernel.org (Postfix) with ESMTP id BDF6360D28;
  Tue,  1 Dec 2026 16:35:19 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796142919;
- b=vtEQKIjHLAey9Jm0jFwdXZ0UqemBBwi55eHDM3gQwJVaWBuuEKi7974ps/DoYCBVlbwI
- UXoJTu/Z3IMM1EWCaqq/DD4Dr6GZHjwG3zHLbdRla9Qd+hULaFP1lDvK53gFyGuW8sOii
- vmoIaIj1tBUsaZOekuGsTVmI9cbUsL0RwhwWFc9VfJLWJEJP6zbTbfeVttWqHgsCbeSrx
- 9VINz/o+dfu5kyDPU4da2cS0jUq2qarxZ0yjvfRY0iOePRNcKuzYTr23jGivbBtwmhk4q
- kTkFXHAtiqd8wvAl1wrDiLMDfLNywvkJTaOz1NiWCuDUSdrLFp38qGbCmsSJlR7aN0A==
+ t=1796142918;
+ b=3MO8wMbPJ5xOzivf0wN8r1MLqqqKhzPIL5PMUIIx2H8e7DybwQoP8+EzHHrPOfOHDQG/
+ zQyCW6p0u7ZW+vBKqHHExb/6kdbzt+2SFmRbIh0wQ9BUG3kdxNUub77J/uNFAymfK9hFi
+ j8rME7DikHwwo0FCqcnuRO0Hf8H1nR5sOc0UTYAn6fkvjTO1qQ9GTf7uVfJ48LV01l8Ed
+ /BHgJwqszHiQ9HHFSgCmDlN4H7AI3p6iW9HXvB2+6KELnmOwH3GpuRVuHrUQBD6yU71Ed
+ 2W6tJI3CDzX1ae8Uhp4TpM0CiL21UBCAH4YDoT+ky+6S9Jw8bcJVvo5x7l5AWeSgNPw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796142919;
+ c=relaxed/relaxed; t=1796142918;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=0f75XVXDjeS5Ft7QiJou71xnajVQrPog4Dl1qKeF7E0=;
- b=vKvxwC/jUDGW7BDVyWv5ooofdBUd9k6KadS8dqvqTa3JysKnl6RvABiRXOWrGjR4OqHp
- ffiJfjfwkrALg+kOR6KoaYSyHQ/+VXUFeW62SgHdmGXLAXzBAR0Wilsr4qZuoDFMR3+60
- G2BhatGonoOJuP9Y93+IZMsXfTK4aUozeFQhcxjiX/CfRwO8XvMvO5If1ezGSCgIEfvbr
- VERp02ibVViL7W6Vlcbkhsgocn444WDZgGK07H5IYnpnOkOoZEwWq+b5nwHP+QVoFVRcY
- V9b3ZyYlFWLMH5RMKhWIZeMb3TSmQwlhH/dROV6MK6YqZcuosrD+SDjoSNwWpN/MYIA==
+ bh=nA+U05NdBea/ZqxHlRW/lhGE/nvkCsjaD/FSQHADuW0=;
+ b=br8SFdXR/AeA1XLqF873JtDVpCUpwq34uL+EsD1enVCqBxU0J0WlKhrc544IGRSGR17t
+ NlK/bXCRvif9WObRGtYu6LatNKy/fZXGylByAjQqe/Yjqey2jYI+rw4CJMfEHlV5foHRD
+ iTG6YNe8+BNLYDIuRu44qmPmKU7nSYoK74pR9dqtg/luJ5n+CatkYmn5z+3P4DGXcvBq/
+ FGE3u4n/viOKSD1zU15I7duoiV4KxdRnHHnk61glB3ZD+Tj+Q+cdjCa3u+4pycuuTar4U
+ jimfGHDMZJHVeGlRJ0LEofRi8/OUTnOaDIGRXYlkC0Dgdi2KrCsXUOyixAdOZmhsEkw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 68BDB1F00899;
+ by smtp.kernel.org (Postfix) with ESMTPS id 8B8C01F00893;
  Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796142919;
- bh=0f75XVXDjeS5Ft7QiJou71xnajVQrPog4Dl1qKeF7E0=;
+ s=k20260515; t=1796142918;
+ bh=nA+U05NdBea/ZqxHlRW/lhGE/nvkCsjaD/FSQHADuW0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=DiuzUY4AVWfu05F+Tzycdhz/t7Kq0jsYvzEqV6wHv/ADQiDa8aSPyDqleSdc1uUBw
- hI9HnNonaswfKJ4E/tlCMhiAbkLKsuY9Ek12/0sJkNE6x62wodj9dVf2IEu+VomFh3
- CrrSuBUkH/bf+Tbiy0b6POjyFEoCOIMaSOk6jnb1Fx1hjaBvX5X8B9vdLCcIkPCpmc
- ORQ0YRCDTNZQU6T/s2Wp72Ax/RQMPgYkWu3YiiySe5g3KDBo640meonSF3C2s/RcOD
- MnxUpl7MZy0+HF4CXLcuDz3PamqyBMrnGRFnxVacIzg5WZ0CBBDgm6Y/SXaLtifcci
- 72HkmUcYDbjPQ==
+ b=ejjZM1jSERQmaxfD+MPLcUqgUkRnyKPc8sQeaBoTchuzqGyoLuLtjqmUwqpgc9eQ/
+ iqspGXSFIseq2HuxwvQ4WC0rft7skR4EEkjf4ZzFwjvnazuj+4m2YyzGcrnwWUm72l
+ BqTrtpolAqZNFGbA3xgKAIn2f8BLtxdf8Ab4aRRwypZfynGGEh4K1SPXO8tgC88RZX
+ K5Eep7vc5qRQl4A+VB0Xvu3bOrsdasw+feEwfsefTRyX5OS1G5r1LOcj1Tk2S5Vfz2
+ zlqMKzWvHYDVb+A8ZvhVjRRW+Wa5grzoq9H+lGe2A30B4Jisja6C25stfdEIjouCLV
+ 2YIOGn4l/GZsg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E39B14EEBF;
- Tue,  1 Dec 2026 16:35:05 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 122084EEC3;
+ Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
 From: Joachim Eastwood via B4 Relay
  <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:34:43 +0100
-Subject: [PATCH v2 3/4] arm64: dts: rockchip: use i2c-gpio for hdmi ddc on
+Date: Tue, 01 Dec 2026 17:34:44 +0100
+Subject: [PATCH v2 4/4] arm64: dts: rockchip: enable hdmi sound on
  rk3588-h96-max-v58
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-3-a00c3e230898@gmail.com>
+Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-4-a00c3e230898@gmail.com>
 References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
 In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -86,11 +86,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Joachim Eastwood <joachim.eastwood@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=2059;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=838;
  i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=h2CeWYfcmCc7QRBoMSkTjlzbKfcr/fEc1bzrYkJQtPU=;
- b=gf6PHpB/sN8XvVJb11aa4CR2MYyC/hJH2q4G3CZz7y13+xm3bcGf5yjLXWnw26cqiVMcs//1v
- mX21/4JSfwDD7d696I6Jrr9E3iTmJOKat+cNeDPedg14jhR59qNo7yX
+ bh=b7QyQgXly/hBCdB+vkjAB5TalYjtRfOimKLF95BAxgA=;
+ b=VAWt1rEzjEb/dzRjhJUPh3nfpqAGusI5E/O5c/u2OfEhJAlgbmS/pOjy8Sa/dbNOVyJ3JgnSu
+ AU7FkVItD42CPIVg6+i5eD4DUnIXUYVo1TAFe60onvdhWoBgBA24sg5
 X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
  pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
 X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
@@ -118,69 +118,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Joachim Eastwood <joachim.eastwood@gmail.com>
 
-On-chip DDC controller is unreliable on this board so override DDC on
-the HDMI connector with i2c-gpio. The root cause of breakage is not
-known but on-chip DDC controller refuses to read the EDID.
+Enable hdmi0_sound and i2s5_8ch to get sound over HDMI.
 
 Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
 ---
- .../arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-index 3811f9a73bb6c..da6282c105255 100644
+index da6282c105255..5dd3f71932ec1 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-@@ -37,6 +37,7 @@ chosen {
- 
- 	hdmi0-con {
- 		compatible = "hdmi-connector";
-+		ddc-i2c-bus = <&i2c_gpio_ddc>;
- 		type = "a";
- 
- 		port {
-@@ -46,6 +47,16 @@ hdmi0_con_in: endpoint {
- 		};
+@@ -239,6 +239,10 @@ hdmi0_out_con: endpoint {
  	};
+ };
  
-+	/* on-chip DDC controller is unreliable on this board */
-+	i2c_gpio_ddc: i2c-ddc {
-+		compatible = "i2c-gpio";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&i2c_ddc_scl &i2c_ddc_sda>;
-+		scl-gpios = <&gpio4 RK_PB7 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+		sda-gpios = <&gpio4 RK_PC0 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+		i2c-gpio,delay-us = <5>;
-+	};
++&hdmi0_sound {
++	status = "okay";
++};
 +
- 	ir-receiver {
- 		compatible = "gpio-ir-receiver";
- 		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_LOW>;
-@@ -211,8 +222,7 @@ &gpu {
- 
- &hdmi0 {
- 	frl-enable-gpios = <&gpio4 RK_PB1 GPIO_ACTIVE_LOW>;
--	pinctrl-0 = <&hdmim0_tx0_cec &hdmim0_tx0_hpd
--		     &hdmim0_tx0_scl &hdmim0_tx0_sda &hdmi0_tx_on_h>;
-+	pinctrl-0 = <&hdmim0_tx0_cec &hdmim0_tx0_hpd &hdmi0_tx_on_h>;
- 	pinctrl-names = "default";
+ &hdptxphy0 {
  	status = "okay";
  };
-@@ -347,6 +357,14 @@ hdmi {
- 		hdmi0_tx_on_h: hdmi0-tx-on-h {
- 			rockchip,pins = <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
- 		};
-+
-+		i2c_ddc_scl: i2c-ddc-scl {
-+			rockchip,pins = <4 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		i2c_ddc_sda: i2c-ddc-sda {
-+			rockchip,pins = <4 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
+@@ -299,6 +303,10 @@ hym8563: rtc@51 {
  	};
+ };
  
- 	hym8563 {
++&i2s5_8ch {
++	status = "okay";
++};
++
+ &gmac1 {
+ 	clock_in_out = "output";
+ 	phy-handle = <&rgmii_phy1>;
 
 -- 
 2.56.1
