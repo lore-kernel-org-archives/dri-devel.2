@@ -2,82 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DE2606A32E
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A876C606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=BYP3+KDv
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=aypKG7Qg;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=EMBLVRMg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B56F110FFD9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C451810FFE3;
 	Wed,  2 Dec 2026 09:30:48 +0000 (UTC)
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAF6A10E2FC
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:54:49 +0000 (UTC)
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
- by mailout2.samsung.com (KnoxPortal) with ESMTP id
- 20261201165447epoutp02fee8dfe23d38ddfcf1139b74964ebafc~tL4gBP5JG1544415444epoutp02d;
- Tue,  1 Dec 2026 16:54:47 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com
- 20261201165447epoutp02fee8dfe23d38ddfcf1139b74964ebafc~tL4gBP5JG1544415444epoutp02d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796144087;
- bh=cdWAM1kafEbVpYBSrRr1pNV0DlBt89KNOwT0QnJtlxU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=BYP3+KDvnIDcwU8AyNUtrHZwNd7tp6fbOJCvrvW6M7cSgZ1dWN0/QkvNDWFFuynpz
- l9Ba1pYRP8ocS4tgcnZrHt6VCYly6owI18h+ar6tBjIrPQxua9lzrixefCN7HVB8ri
- 5sSu+uW7XMe8M1StxmRwNZQfacPkk5jGa9TnOs4E=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
- epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
- 20261201165446epcas5p2be8d7a11fa68d31090a096257fea8824~tL4fXOVON0579505795epcas5p2d;
- Tue,  1 Dec 2026 16:54:46 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.92]) by
- epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6SP6K0Kz6B9m5; Tue,  1 Dec
- 2026 16:54:45 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
- epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160233epcas5p2f58676a3cb79b8219253942b5c2bf0ef~tLK44nUsw0510105101epcas5p2G;
- Tue,  1 Dec 2026 16:02:33 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
- epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
- 20261201160228epsmtip1e9cf5a114064d36436478f045c9f92e8~tLK0zY34Y1078510785epsmtip1d;
- Tue,  1 Dec 2026 16:02:28 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
- <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
- Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
- Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
- <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
- <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
- <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
- Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
- <nj.shetty@samsung.com>, Anuj Gupta <anuj20.g@samsung.com>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
- nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 06/13] dma-buf-io: require O_DIRECT and a tag in
- dma_buf_io_ctx_create()
-Date: Tue,  1 Dec 2026 21:29:26 +0530
-Message-Id: <20261201155938.3028275-7-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+X-Greylist: delayed 338 seconds by postgrey-1.36 at gabe;
+ Tue, 01 Dec 2026 21:58:39 UTC
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0730610E9F4
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 21:58:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=fe-54a0ea1b23; t=1796162318;
+ bh=l0nyL4eTxUEHX1nhXbFQ6muOgvCcZAFr2KK3iKjtDU0=;
+ b=aypKG7Qg2wX87ifDkF3sE5QmWpLYmXdjdaGpKgrBdpkytuxy7gCPmsKSCk5Epovt3T81RxhGT
+ wpxnh16MNTaLhzVk45dbUgBO1DYV+PVIFMvvstfaC3XJaD1xruGBJPXYgFLTdJchfuKGBn3ihgW
+ g71s8NattAjHUMXB5entOxc=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=default; t=1796162318;
+ bh=l0nyL4eTxUEHX1nhXbFQ6muOgvCcZAFr2KK3iKjtDU0=;
+ b=EMBLVRMgVLAf27qYvtmfYZAJSnVN/Et9yoEKj+r9ah3EdI5xP4qy9bp2nK5nP8F3cXKIJpWtH
+ lQRgADif0263NkfIgsEt1qiPKKF+fUbuB3uGrGs18aVvDIZQFgTjejLuHDOOk4G74LgPPG2Osfs
+ rYP6Fl8NpQW9IjtPOiCJpEQ=
+CFBL-Feedback-ID: 6b0f4184cd02cb9900ce9f92:8666a0e1fe3efc14276f31be547aa16e
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0f4184cd02cb9900ce9f92
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.66
+X-Forward-Email-Version: 2.19.42
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Cc: nouveau@lists.freedesktop.org, "Eugen Hristev" <ehristev@kernel.org>,
+ =?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+ "Jakub Kicinski" <kuba@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alice Mikityanska" <alice.kernel@fastmail.im>,
+ "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
+ "Lyude Paul" <lyude.paul@maintainer.cc>, "Chuck Lever" <cel@kernel.org>,
+ "Michael Grzeschik" <mgr@kernel.org>,
+ "Alexander Sverdlin" <alex@sverdlin.org>
+Subject: [PATCH 2/2] .mailmap: Add aliases for my many identities over the ages
+Date: Tue,  1 Dec 2026 16:51:40 -0500
+Message-ID: <20261201215148.535215-2-lyude.paul@maintainer.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201215148.535215-1-lyude.paul@maintainer.cc>
+References: <20261201215148.535215-1-lyude.paul@maintainer.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160233epcas5p2f58676a3cb79b8219253942b5c2bf0ef
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160233epcas5p2f58676a3cb79b8219253942b5c2bf0ef
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160233epcas5p2f58676a3cb79b8219253942b5c2bf0ef@epcas5p2.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,80 +74,41 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the O_DIRECT check from blkdev_init_dma_buf_io_ctx() into
-dma_buf_io_ctx_create(), so it covers every file type.
-Also refuse files without a tag, as the context could not be used
-with them.
+Somehow in over a decade of working on the kernel, I never noticed there
+was such thing as a .mailmap file! Since this got pointed out to me after
+updating my name in the MAINTAINERS file, let's update .mailmap with all of
+the aliases/deadnames I've used over the ages.
 
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
 ---
- block/fops.c                 |  2 --
- drivers/dma-buf/dma-buf-io.c | 16 +++++++++++++---
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ .mailmap | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/block/fops.c b/block/fops.c
-index f723220194a4..5c38db558f2d 100644
---- a/block/fops.c
-+++ b/block/fops.c
-@@ -1004,8 +1004,6 @@ static int blkdev_mmap_prepare(struct vm_area_desc *desc)
- static int blkdev_init_dma_buf_io_ctx(struct file *file,
- 				      struct dma_buf_io_ctx *ctx)
- {
--	if (!(file->f_flags & O_DIRECT))
--		return -EINVAL;
- 	return bdev_init_dma_buf_io_ctx(file_bdev(file), ctx);
- }
- 
-diff --git a/drivers/dma-buf/dma-buf-io.c b/drivers/dma-buf/dma-buf-io.c
-index 8440151de860..020a998e305f 100644
---- a/drivers/dma-buf/dma-buf-io.c
-+++ b/drivers/dma-buf/dma-buf-io.c
-@@ -152,9 +152,9 @@ static void dma_buf_io_ctx_shutdown(struct dma_buf_io_ctx *ctx)
-  * @out_ctx:	[out]	resulting ctx
-  *
-  * Create a new I/O context from the given DMA buffer for the given file.
-- * It only works with files implementing ->init_dma_buf_io_ctx and fails
-- * with -EOPNOTSUPP otherwise. Once created, the user can create a map
-- * and use it to issue I/O, such as read/write requests, to @file.
-+ * The file must be opened with O_DIRECT and have a non-zero dma-buf I/O
-+ * tag. Once created, the user can create a map and use it to issue I/O to
-+ * any file with the same tag.
-  */
- int dma_buf_io_ctx_create(struct file *file,
- 			   struct dma_buf *dmabuf,
-@@ -166,6 +166,10 @@ int dma_buf_io_ctx_create(struct file *file,
- 
- 	if (!file->f_op->init_dma_buf_io_ctx)
- 		return -EOPNOTSUPP;
-+	if (!(file->f_flags & O_DIRECT))
-+		return -EINVAL;
-+	if (!dma_buf_io_file_tag(file))
-+		return -EOPNOTSUPP;
- 
- 	ctx = kzalloc_obj(*ctx);
- 	if (!ctx)
-@@ -186,6 +190,12 @@ int dma_buf_io_ctx_create(struct file *file,
- 			 !ctx->dev_ops->unmap ||
- 			 !ctx->dev_ops->release))
- 		return -EINVAL;
-+	if (WARN_ON_ONCE(!ctx->importer_tag)) {
-+		ctx->dev_ops->release(ctx);
-+		dma_buf_put(dmabuf);
-+		kfree(ctx);
-+		return -EINVAL;
-+	}
- 
- 	*out_ctx = ctx;
- 	return 0;
+diff --git a/.mailmap b/.mailmap
+index 32fd712cc8997..8a100814f598f 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -591,6 +591,12 @@ Lucas De Marchi <demarchi@kernel.org> <lucas.demarchi@intel.com>
+ Lukasz Luba <lukasz.luba@arm.com> <l.luba@partner.samsung.com>
+ Luo Jie <jie.luo@oss.qualcomm.com> <luoj@codeaurora.org>
+ Luo Jie <jie.luo@oss.qualcomm.com> <quic_luoj@quicinc.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude <cpaul@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> <lyude@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude <lyude@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude Paul <thatslyude@gmail.com>
++Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul <cpaul@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul <thatslyude@gmail.com>
+ Maciej W. Rozycki <macro@mips.com> <macro@imgtec.com>
+ Maciej W. Rozycki <macro@orcam.me.uk> <macro@linux-mips.org>
+ Maharaja Kennadyrajan <quic_mkenna@quicinc.com> <mkenna@codeaurora.org>
 -- 
-2.47.3
+2.56.1
 
