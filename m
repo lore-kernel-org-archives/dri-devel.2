@@ -2,42 +2,137 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E323B606A33E
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76133606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAswca
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bSiiIBQb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FTWI4Eds
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5424E10E434;
-	Tue,  1 Dec 2026 09:54:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D336E10E434
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 09:54:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E872661172;
- Tue,  1 Dec 2026 09:54:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4521F000C1;
- Tue,  1 Dec 2026 09:54:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796118871;
- bh=9dSVH44V9CrqbKNA2Bn7G+mqdo5gbbnyg/blXOfCaxk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mGxAswcaDfwE3UfVx61ZmanBb+kdQCzC9/T63jShJqKTd7We+45NDUJg5ehqU984C
- jaCUouw2hM1ZDTwRnu2KMPl/TBTLAbgQOWs2FVmhvaIxHkqrI6X5Zn9KnH/LacIXCo
- ka9pnfuzpXTZB1Ab6V3GfY8okpGnl+alIqrFchHO6rnE4HkkXbtkilyfc8qM1MKUYV
- 0OeLBZzh4er4VMLYwG5r6PZfUjBcekBmzlrJzX1ACUJwU+Fxc0JR5ITy1VEswdVqTK
- 4lKUJ/lsvZekWPD7gPG7n5oDjJQF2rqtFqbk4FO20bKEaUfX9wRqvVVOx0wcrVQfqn
- tCcbthlYGL7gQ==
-Message-ID: <sashiko-outbox-243005@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 1/2] drm/tilcdc: Implement state readout support
-To: =?utf-8?b?TcOgeGltIFBlZHJhemEgUGFkaWxsYQ==?= <maximpedraza@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261201092651.240295-2-maximpedraza@gmail.com>
-References: <20261201092651.240295-1-maximpedraza@gmail.com>
- <20261201092651.240295-2-maximpedraza@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:54:31 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id DEFDF10E0EE;
+	Tue,  1 Dec 2026 10:02:17 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB6D310E0EE
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:02:06 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B16nUYW1232527
+ for <dri-devel@lists.freedesktop.org>; Tue, 1 Dec 2026 10:02:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=; b=bSiiIBQbEOxmDQ0b
+ mmuJ3UmnFSIt8bcNJJijFi2+s3p1WRnZyp44gVnSXFsfei5RWO1fG/GepctOh4RI
+ fuhs72k2jtsXAXnKIaGd9Bbp3x8wO/4lbCtHLzVSnWJxNh5xZFnUNcnryJ+EV7iR
+ UylQWArVcaRMUG9i4tPyn39pRXINJPzFTpeyE7wNumaFqOfwsPj2+GkC44caQCYP
+ Dz5ycqSpwXWPFBr+tFf6dQdcOFF1RCts4ru1jiXpIW+AAC8YStDyrxqfn2JGLEcQ
+ XOHNmNPdf2wFCJ/kCCMnZEGOYBl0ckGZK7SeIVn5DKmslBLAZ1hj788NYuvARToZ
+ D3erBg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgtey-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 10:02:06 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id
+ d9443c01a7336-2f053f95aadso103691795ad.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 02:02:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796119324; x=1796724124;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=;
+ b=FTWI4EdsJxyT2f6ROvKStXrbZ3+tz+rtC/7KDNsOnGiiz5oKP89LwxLVBo9/OC/fHd
+ skDLLUyP1gtPtH9dzeEf411jBncWBd8Jcc36oH2hj/gAC51R9U+6vUZBeDZIHePNLH2R
+ C+Iku0Vtymqw5SLltlSojzcxsJpvEzumXrF900HySTLaCmfE1q5a1xppNtp5qDDxfzSm
+ evMegZPdLd2FBpTQ8+ahSMFEdrvZCooQQ/l92nTV6ET8ftVYAkFtWHmnAZOlOnpX3ntE
+ +r/l/reCRC1Vk2NUZ64Imoy1RRDyUoIMKPhuVKAajeK6nasPgMOj91TqMyMTwXvRvt8j
+ 9TMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796119324; x=1796724124;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=;
+ b=hEtbuWDQx6P4i1BpvVIBUgy5gQapTHb/WGRIIwLqYWdOvINxVnD+xBy2RqS0wFcM5F
+ xUnF21KRDg2z07F7ONzkr+9dtwQd3PCnO6RGybMuwnP22CpBMpEt84uTF3IChpNt1sOr
+ bYhjE8s4uE/wNwxQBkIZl0owBmevXuofAWPF5LvSDUhTYwVoufSFffbTJcKWRWjQEigP
+ uZQOcsdv6Vtcj3TtCPkofXwjFo14Y0ndSrHKb2mjF6pRXEg+lVT1zGwWLQCYDU9Zgv5f
+ gMRDWqHH+415/sQkBWvMtSKuD6ueNMkpZtzlvqpLEXdaPOTsrkM7U1pTm+cxaL77RBhk
+ 2blA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGbvqyABHbXiQ/YY5reCXHASBGtRQPugOP7LNSxt1J6k2UX999tFZZqqMBj3i+/zgu5w5j5vEdStOU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9dviyyJxlw7fjlX6FW+qe+BmLFqeuaCB0cnOEFvUYKFG5pMBn8
+ Gbyux9HC2JLDNixGfA5V2eY6LO1GIaoADqCQwBrHTAkmTyfl6NAgga0mLj0d1jm1nWTgNK2MgCE
+ PKhq8qXXh/6o3ADR55kU7gunp8uLKgdMNiUYGsveiB515AzOlwGDiRw1ucdwwExgai3lkASMopE
+ X99CA=
+X-Gm-Gg: AZFdTZcBDk5nJkeSnBl045KmKhOay+N2Ihpys0AnuEHP/KlA1owzJr2Vw3xQ5DA9rJI
+ QH1gy0MUZfxQ/8upOUsWQ3Kmy52JBKIG70BsIosMRMwXXBKZ2naUe/ZC76QizTQca27ykh0OleK
+ ywR/Ba7wuHyp1iCDmVXa5ceNf7yu1jKK53DNfNsSi+k0YBbBgyCQiNyrvpjwduFii+L7CUUXLhX
+ ujOoXnleFrtmMMarMNYaF1fZJmg8ZMRZokoZ+E2oPwQz3Tn39d+qmMfFZiBfYbaMZPcHmcUZVYo
+ 8gXNylSpSoK6LPZSA3yEILPeIN2sJuwIAo4M3G4qBtwVs74aTcpm5jIzUSDuaOiDNumuRtMyHwC
+ xQlhaDijYA6t3HmtErlLa2ZUf7UoWwlt6poZih8wvgvqvshDEtZBCeqlK3r4eeisg4K5PUpUqpi
+ IO
+X-Received: by 2002:a17:903:1a06:b0:2e9:8202:5083 with SMTP id
+ d9443c01a7336-2f03f181800mr331424625ad.55.1796119324571; 
+ Tue, 01 Dec 2026 02:02:04 -0800 (PST)
+X-Received: by 2002:a17:903:1a06:b0:2e9:8202:5083 with SMTP id
+ d9443c01a7336-2f03f181800mr331424325ad.55.1796119324099; 
+ Tue, 01 Dec 2026 02:02:04 -0800 (PST)
+Received: from [10.219.56.59] ([202.46.23.19])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f051a566f7sm169953575ad.41.2026.12.01.02.02.00
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 02:02:03 -0800 (PST)
+Message-ID: <0fc5f49a-963e-4083-bd55-1544feb4334f@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:31:58 +0530
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: misc: qcom,fastrpc: Add adsp1 and adsp2
+ labels
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201090219.414376-1-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+In-Reply-To: <20261201090219.414376-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: jIbm_c39scFEWDMPjdGqx5omTHkug4O0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXzV1IApLz6tuJ
+ gVFyJpJyJB9XNuRZ0Bskpdhm68YTN1ya22eOGzT7DaeMz3ey/j6+H9+Blcdanh8kgIiS7H5bFE6
+ TN4yREABRwRrJT3/VQx4DVqC3B0F7PPHYzeY8Nl5gwaPDZmHI45SJ6ehbXXYTeIj/bPG3u+x/sI
+ iwZp6XA2U9djq7TlLp4rs7YmpP8bn/sIe0ui0/j8QcIMSdHF1mz1tqvXSaCQUJe0hyoJa4R+Deg
+ McjLHQ0ngQw7ueVNgQ2dmJRSnGL1LfOi60+kOW6fzn/W+AspHZtsXIuVQEWvaQ9ppmzqqNXBz1A
+ 46XBzBk5WDuItBq98mfgbGWPHlkFUxtrqJsu+hKhRrlAh+2qW3fr3IBqNjVtdIzad3C9P7dwnP7
+ sWykfc6Y7Vwt9Jr+jqmhaI+yo/ywA7wBbyI8S0qGIq57J/b57g+YdQ1yCbh3vZZGqjosQSgqcCc
+ MDv7rfIrNpWvXJfzK8g==
+X-Proofpoint-ORIG-GUID: jIbm_c39scFEWDMPjdGqx5omTHkug4O0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX8CLkdVxqIPrm
+ YHlEgQBVvO0ycSXWKgN6ztOoRHawYr0zeeWF6dId7r8vhIWrYFZl7uJsjCWsg2k4SILwCaIvDDv
+ gM/VFINQ+v0ZoGCAkYA0wX3X364tmIU=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9b1e cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=jadRUFQIl0nd7cZS4csA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010039
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,198 +143,21 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/tilcdc: build failure due to missing DRM atomic state
-  readout infrastructure
-- [High] drm/tilcdc: missing tilcdc_crtc_shutdown() before teardown in
-  tilcdc_pdev_remove()
-- [High] drm/tilcdc: tilcdc_encoder_get_current_crtc() returns CRTC when
-  raster is off
-- [Medium] drm/tilcdc: unlocked last_vblank write and early IRQ enable
-  in install_state()
---
+On 01-12-2026 14:32, Shawn Guo wrote:
+> Nord has three ADSP instances. Add labels for adsp1 and adsp2.
+> 
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-commit 6a2dac26c5f1471aa8cf7784667f51df160cd3ba
-Author: M=C3=A0xim Pedraza Padilla <maximpedraza@gmail.com>
-
-drm/tilcdc: Implement state readout support
-
-This commit adds atomic state readout callbacks to reconstruct the initial
-CRTC, encoder, and primary plane KMS state from the LCDC raster registers w=
-hen
-the bootloader leaves the display controller running.
-
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c b/drivers/gpu/drm/tilcd=
-c/tilcdc_crtc.c
-> index f619b7a6e70d9..1647b8af7dbbb 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
-[ ... ]
-> +static void tilcdc_crtc_install_state(struct drm_crtc *crtc,
-> +				      struct drm_crtc_state *crtc_state)
-> +{
-[ ... ]
-> +	drm_mode_copy(&crtc->mode, &crtc_state->mode);
-> +	drm_mode_copy(&crtc->hwmode, &crtc_state->adjusted_mode);
-> +	crtc->enabled =3D true;
-> +	tilcdc_crtc->hvtotal_us =3D tilcdc_mode_hvtotal(&crtc->hwmode);
-> +	tilcdc_crtc->lcd_fck_rate =3D clk_get_rate(priv->clk);
-> +	tilcdc_crtc->last_vblank =3D ktime_get();
-> +
-> +	tilcdc_crtc_enable_irqs(dev);
-> +
-> +	drm_calc_timestamping_constants(crtc, &crtc->hwmode);
-> +	drm_crtc_vblank_on(crtc);
-> +
-> +	tilcdc_crtc->enabled =3D true;
-> +	mutex_unlock(&tilcdc_crtc->enable_lock);
-> +}
-
-[Severity: Medium]
-Can tilcdc_crtc_irq() race with tilcdc_crtc_install_state() here?
-
-Because tilcdc_irq_install() has already registered the interrupt handler a=
-nd
-the hardware raster is already running, enabling LCDC interrupts before
-drm_calc_timestamping_constants(), drm_crtc_vblank_on(), and
-tilcdc_crtc->enabled =3D true allows an immediate interrupt to run against
-partially initialized vblank state.  Also, unlike tilcdc_crtc_enable(),
-tilcdc_crtc->last_vblank is written without holding tilcdc_crtc->irq_lock
-(which can tear the 64-bit ktime_t on 32-bit ARM if an end-of-frame interru=
-pt
-was left enabled by the bootloader).
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_drv.c b/drivers/gpu/drm/tilcdc=
-/tilcdc_drv.c
-> index 1d6c9a423a410..3d8e12878f94d 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_drv.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_drv.c
-> @@ -12,6 +12,8 @@
-> =20
->  #include <drm/clients/drm_client_setup.h>
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
->  #include <drm/drm_debugfs.h>
->  #include <drm/drm_drv.h>
->  #include <drm/drm_fbdev_dma.h>
-> @@ -75,6 +77,13 @@ static const struct drm_mode_config_funcs mode_config_=
-funcs =3D {
->  	.fb_create =3D drm_gem_fb_create,
->  	.atomic_check =3D tilcdc_atomic_check,
->  	.atomic_commit =3D drm_atomic_helper_commit,
-> +	.atomic_sro_readout_state =3D drm_atomic_helper_sro_readout_state,
-> +	.hw_reset =3D drm_mode_config_helper_hw_reset,
-> +};
-> +
-> +static const struct drm_mode_config_helper_funcs mode_config_helper_func=
-s =3D {
-> +	.atomic_sro_build_state =3D drm_atomic_helper_sro_build_state,
-> +	.atomic_sro_install_state =3D drm_atomic_helper_sro_install_state,
->  };
-
-[Severity: High]
-Are the prerequisite DRM atomic state readout patches missing from this tre=
-e?
-
-drm/drm_atomic_state_readout.h and drm/drm_atomic_state_readout_helper.h do
-not exist in include/drm/, and the .atomic_sro_* and .hw_reset vtable field=
-s,
-struct drm_atomic_sro_state, and drm_atomic_helper_sro_*() helpers referenc=
-ed
-across tilcdc_drv.c, tilcdc_crtc.c, tilcdc_encoder.c, and tilcdc_plane.c are
-undeclared, breaking the build when CONFIG_DRM_TILCDC is enabled.  In
-addition, tilcdc_pdev_probe() still calls drm_mode_config_reset(ddev), which
-unconditionally calls tilcdc_crtc_hw_reset() and turns the raster off inste=
-ad
-of performing state readout.
-
-[ ... ]
-
-> @@ -436,6 +446,8 @@ static int tilcdc_pdev_probe(struct platform_device *=
-pdev)
-> =20
->  stop_poll:
->  	drm_kms_helper_poll_fini(ddev);
-> +	/* A CRTC adopted from the bootloader holds a runtime PM reference */
-> +	tilcdc_crtc_shutdown(priv->crtc);
->  	tilcdc_irq_uninstall(ddev);
->  unregister_cpufreq_notif:
->  #ifdef CONFIG_CPU_FREQ
-
-[Severity: High]
-Does tilcdc_pdev_remove() also need to shut down the CRTC before uninstalli=
-ng
-the IRQ and disabling runtime PM?
-
-drivers/gpu/drm/tilcdc/tilcdc_drv.c:tilcdc_pdev_remove() {
-	drm_dev_unregister(ddev);
-	drm_kms_helper_poll_fini(ddev);
-	tilcdc_irq_uninstall(ddev);
-...
-	pm_runtime_disable(&pdev->dev);
-	clk_put(priv->clk);
-	destroy_workqueue(priv->wq);
-}
-
-tilcdc_crtc_destroy() is registered via drmm_add_action_or_reset(), so it o=
-nly
-runs when devres releases devm_drm_dev_alloc() after tilcdc_pdev_remove()
-returns.  When the driver is unbound while an adopted (or active) CRTC is
-enabled, tilcdc_crtc_destroy() -> tilcdc_crtc_shutdown() will access LCDC
-registers after runtime PM is disabled and priv->clk is put, wait 500 ms fo=
-r a
-frame-done IRQ that was already uninstalled, call pm_runtime_put_sync() aft=
-er
-pm_runtime_disable(), and call flush_workqueue(priv->wq) after
-destroy_workqueue(priv->wq).
-
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_encoder.c b/drivers/gpu/drm/ti=
-lcdc/tilcdc_encoder.c
-> index ac4b5beb2dd58..b3fe18f69f174 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_encoder.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_encoder.c
-[ ... ]
-> +static struct drm_crtc *
-> +tilcdc_encoder_get_current_crtc(struct drm_encoder *encoder)
-> +{
-> +	struct drm_crtc *crtc;
-> +
-> +	drm_for_each_crtc(crtc, encoder->dev)
-> +		if (encoder->possible_crtcs =3D=3D drm_crtc_mask(crtc))
-> +			return crtc;
-> +
-> +	return NULL;
-> +}
-
-[Severity: High]
-Does tilcdc_encoder_get_current_crtc() return the CRTC even when the LCDC
-raster is disabled?
-
-When LCDC_RASTER_ENABLE is not set in LCDC_RASTER_CTRL_REG,
-tilcdc_crtc_readout_state() and tilcdc_plane_atomic_readout_state() leave t=
-he
-CRTC and primary plane disabled, but tilcdc_encoder_get_current_crtc() still
-returns the CRTC, linking the encoder and connector to a disabled CRTC
-(crtc_state->enable =3D=3D false with a non-zero connector_mask).  Also, in
-tilcdc_plane_atomic_readout_state(), checking !crtc_state->active instead of
-re-reading LCDC_RASTER_CTRL_REG would avoid reading crtc_state->adjusted_mo=
-de
-if CRTC readout left the CRTC inactive.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201092651.2402=
-95-1-maximpedraza@gmail.com?part=3D1
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
