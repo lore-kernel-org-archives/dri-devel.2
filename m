@@ -2,101 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7604606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89C3606A320
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejjZM1jS
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HG8EXPsp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 14DEB10FA9C;
-	Tue,  1 Dec 2026 16:35:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E35410FAA7
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:35:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BDF6360D28;
- Tue,  1 Dec 2026 16:35:19 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796142918;
- b=3MO8wMbPJ5xOzivf0wN8r1MLqqqKhzPIL5PMUIIx2H8e7DybwQoP8+EzHHrPOfOHDQG/
- zQyCW6p0u7ZW+vBKqHHExb/6kdbzt+2SFmRbIh0wQ9BUG3kdxNUub77J/uNFAymfK9hFi
- j8rME7DikHwwo0FCqcnuRO0Hf8H1nR5sOc0UTYAn6fkvjTO1qQ9GTf7uVfJ48LV01l8Ed
- /BHgJwqszHiQ9HHFSgCmDlN4H7AI3p6iW9HXvB2+6KELnmOwH3GpuRVuHrUQBD6yU71Ed
- 2W6tJI3CDzX1ae8Uhp4TpM0CiL21UBCAH4YDoT+ky+6S9Jw8bcJVvo5x7l5AWeSgNPw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796142918;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=nA+U05NdBea/ZqxHlRW/lhGE/nvkCsjaD/FSQHADuW0=;
- b=br8SFdXR/AeA1XLqF873JtDVpCUpwq34uL+EsD1enVCqBxU0J0WlKhrc544IGRSGR17t
- NlK/bXCRvif9WObRGtYu6LatNKy/fZXGylByAjQqe/Yjqey2jYI+rw4CJMfEHlV5foHRD
- iTG6YNe8+BNLYDIuRu44qmPmKU7nSYoK74pR9dqtg/luJ5n+CatkYmn5z+3P4DGXcvBq/
- FGE3u4n/viOKSD1zU15I7duoiV4KxdRnHHnk61glB3ZD+Tj+Q+cdjCa3u+4pycuuTar4U
- jimfGHDMZJHVeGlRJ0LEofRi8/OUTnOaDIGRXYlkC0Dgdi2KrCsXUOyixAdOZmhsEkw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EFF010FAA6;
+	Tue,  1 Dec 2026 16:35:40 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0D1C10FAA6
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:35:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796142932;
+ bh=ZNeHQhrU0RnSlsc7wY7adin4CXrnXazmA0onEfvT9FI=;
+ h=From:Date:Subject:To:Cc:From;
+ b=HG8EXPspTdO18P6DK6250CyoQER/0xamVzipQDu4ZMOKhPdyyZLPE4KT16JhBsYCw
+ VzXryv3gyqLfh9mYtKJAM9nyyFi6T26NmzL/39pAJsYEafPRRAVI6cWHnjmYVjJiCu
+ VxQF1BPEuaoLFf11Wq0wTsb9+70ooUllNA0U7GIGEWCHkszD4EtOPWojvKK8pX6ea6
+ tJB6dR64qC8pa7JMeKqGvGojkFaywKQC2PPn0l7dN/lv+Q34B+/rUNrSeDnSGZDu5P
+ K5uwdKOffWo0CWchbCAvWuHOKDBboH7mBCxO+4lf4GfkymcqFA17Illc1Ty0+n7BNc
+ h6BAGZjCYzx8Q==
+Received: from fedora1.home (unknown [100.64.0.11])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 8B8C01F00893;
- Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796142918;
- bh=nA+U05NdBea/ZqxHlRW/lhGE/nvkCsjaD/FSQHADuW0=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ejjZM1jSERQmaxfD+MPLcUqgUkRnyKPc8sQeaBoTchuzqGyoLuLtjqmUwqpgc9eQ/
- iqspGXSFIseq2HuxwvQ4WC0rft7skR4EEkjf4ZzFwjvnazuj+4m2YyzGcrnwWUm72l
- BqTrtpolAqZNFGbA3xgKAIn2f8BLtxdf8Ab4aRRwypZfynGGEh4K1SPXO8tgC88RZX
- K5Eep7vc5qRQl4A+VB0Xvu3bOrsdasw+feEwfsefTRyX5OS1G5r1LOcj1Tk2S5Vfz2
- zlqMKzWvHYDVb+A8ZvhVjRRW+Wa5grzoq9H+lGe2A30B4Jisja6C25stfdEIjouCLV
- 2YIOGn4l/GZsg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 122084EEC3;
- Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
-From: Joachim Eastwood via B4 Relay
- <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:34:44 +0100
-Subject: [PATCH v2 4/4] arm64: dts: rockchip: enable hdmi sound on
- rk3588-h96-max-v58
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 85DB817E0E04;
+ Tue, 01 Dec 2026 17:35:31 +0100 (CET)
+From: Boris Brezillon <boris.brezillon@collabora.com>
+Date: Tue, 01 Dec 2026 17:35:28 +0100
+Subject: [PATCH v2] drm/panthor: Explode container fences to optimize
+ pipelining
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-4-a00c3e230898@gmail.com>
-References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
-In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NQQ7CIBBA0auQWXdMAdPGrryH6QJhkIm1EGiIp
+ uHuxh7A7V+8v0OhzFRgEjtkqlw4rjAJ1QmwwawPQnYwCVC9GqTqJSazhi1mdJSwPDnhxQ5Gk/K
+ jtSN0AlImz++DvM2dgMBli/lzHKr81T9YlSjxrJXXUjsyvb/auCzmHrM52fiCubX2BZJpWrK0A
+ AAA
+X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Joachim Eastwood <joachim.eastwood@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=838;
- i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=b7QyQgXly/hBCdB+vkjAB5TalYjtRfOimKLF95BAxgA=;
- b=VAWt1rEzjEb/dzRjhJUPh3nfpqAGusI5E/O5c/u2OfEhJAlgbmS/pOjy8Sa/dbNOVyJ3JgnSu
- AU7FkVItD42CPIVg6+i5eD4DUnIXUYVo1TAFe60onvdhWoBgBA24sg5
-X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
- pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
-X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
- with auth_id=846
-X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-Content-Transfer-Encoding: 7bit
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Xianzhong Li <xianzhong.li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142931; l=2846;
+ i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
+ bh=ZNeHQhrU0RnSlsc7wY7adin4CXrnXazmA0onEfvT9FI=;
+ b=lYAVdV0m3+gGlzZtr5esspNvhFiH1MGAcRv/WE/c+OUDOpl8qBiv8p17PWcv9Slzj8DJAhYVK
+ v2xBl/DsvtuAavSYp0NeJmPt+/Mpbb5U1N0MWeTYCObiYv1MlUKrZ20
+X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
+ pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,52 +75,93 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: joachim.eastwood@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+If a job is passed a dependency that's coming from the same queue the
+job is targeting, we can get rid of the dependency because of the
+implicit serialization provided by the queue. This will allow us
+benefit from the pipelining provided by the ring buffer (no extra
+MCU <-> CPU round-trip to have the job pushed to the ring buffer).
 
-Enable hdmi0_sound and i2s5_8ch to get sound over HDMI.
+drm_sched_entity_add_dependency_cb() already has this optimization in
+place, all we need to do is explode the chain/array containers with a
+dma_fence_unwrap_for_each() when we add job dependencies.
 
-Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Xianzhong Li <xianzhong.li@nxp.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Some recent effort to improve job pipelining [1] showed that the
+MCU <-> CPU round-trip that lets us signal job fences adds a
+non-negligible overhead, and this problem seems to be easier and
+more systematically fixed if it's addressed at the KMD side, so
+here's a patch doing exactly that.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-index da6282c105255..5dd3f71932ec1 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-@@ -239,6 +239,10 @@ hdmi0_out_con: endpoint {
- 	};
- };
- 
-+&hdmi0_sound {
-+	status = "okay";
-+};
-+
- &hdptxphy0 {
- 	status = "okay";
- };
-@@ -299,6 +303,10 @@ hym8563: rtc@51 {
- 	};
- };
- 
-+&i2s5_8ch {
-+	status = "okay";
-+};
-+
- &gmac1 {
- 	clock_in_out = "output";
- 	phy-handle = <&rgmii_phy1>;
+[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+---
+Changes in v2:
+- Explode container fences with dma_fence_unwrap_for_each() instead of
+  and rely on drm_sched_entity_add_dependency_cb() elimination instead
+  of open-coding it
+---
+ drivers/gpu/drm/panthor/panthor_drv.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index dc8d0191aef4..a527ce86a113 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -7,6 +7,7 @@
+ #include <asm/arch_timer.h>
+ #endif
+ 
++#include <linux/dma-fence-unwrap.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
+@@ -612,8 +613,9 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 	int ret = 0;
+ 
+ 	for (u32 i = 0; i < sync_op_count; i++) {
++		struct dma_fence *fence, *inner_fence;
+ 		struct panthor_sync_signal *sig_sync;
+-		struct dma_fence *fence;
++		struct dma_fence_unwrap iter;
+ 
+ 		if (!sync_op_is_wait(&sync_ops[i]))
+ 			continue;
+@@ -637,9 +639,16 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 				return ret;
+ 		}
+ 
+-		ret = drm_sched_job_add_dependency(job, fence);
+-		if (ret)
+-			return ret;
++		/* Explode containers so that drm_sched_entity_add_dependency_cb() can
++		 * eliminate fences that are coming from the same queue.
++		 */
++		dma_fence_unwrap_for_each(inner_fence, &iter, fence) {
++			ret = drm_sched_job_add_dependency(job, inner_fence);
++			if (ret) {
++				dma_fence_put(iter.chain);
++				return ret;
++			}
++		}
+ 	}
+ 
+ 	return 0;
+
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+
+Best regards,
 -- 
-2.56.1
-
+Boris Brezillon <boris.brezillon@collabora.com>
 
