@@ -2,82 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1477606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2767A606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=iud1djhQ
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JkQ2SZKX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E123D10FFB7;
-	Wed,  2 Dec 2026 09:30:26 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2476E10E3A2
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:12:27 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-48e20ed3b9dso10491271f8f.2
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:12:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=arduino.cc; s=google; t=1796130745; x=1796735545; darn=lists.freedesktop.org;
- h=content-type:mime-version:references:in-reply-to:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=wFj7iFgLgK8CU3FL3KyUWwJV+ezD4EmS1gZ8IxRYRs0=;
- b=iud1djhQ2d3j/o8FKI4MDqoVslRm14u6vJ+5bsjk+pmBz7/tocTVFN1wZUHxd+OaGF
- NKr8laYpBFu9rY9DZIWhnDuXnNKAxIjVGJJ/I48np/MO98dWCq1Mu9zJjhSXM8sUoJKP
- M2tgsaSxOid0eF6K5nsvK4AfSErMvRxND2dow=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796130745; x=1796735545;
- h=content-type:mime-version:references:in-reply-to:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=wFj7iFgLgK8CU3FL3KyUWwJV+ezD4EmS1gZ8IxRYRs0=;
- b=XypPq7cOODT3OhpiKvwKuGZi0Y18FkSZB/xG+eIGmN8n8pSt5Zagpia+9DgoXhWQLM
- rKyV5rqpo9Wnnb95d9JCKILANwd8mT0/1F/Ojlgl5d2KwZv+TiahRdEdcZU6nYT6mxnz
- /za3ENoNNAmIaa0BaUX5c8n6GbNpWB14y2cNYzxsYRZfuZlSFuGOhsSTip/fr0339/XR
- AxFmM8F4t4i9RfAoKT7Gx2n44jbUEsmi1F6o0S6KsmIjmKh49xC1PvVSfDmwJhRPdiEb
- dvna5MqW9mMVt7rbBkkm4y2C4/gUvDP8fNOvnAroZWDBEIXh/d4UZKDw4JEhqRnfBwIY
- 80pA==
-X-Forwarded-Encrypted: i=1;
- AL+hErF9/WPUyN/WDUWnWxBJgGEs2a83dfpMJzwF9x2/HFhPtaArnASa3z68W5SoEkuvwjW+dmOUSZctrSw=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/ZzHJw7WZt9kWRa0Blq+ijSbXBBGaM6g5TsmHr9I/7j5NS9HkA
- dMTz6or+eITUTfHwzPCj+BHKB5dp0Wh+K8Q7p73yneKs66LSVN4RjXyZZFs2+41PcEp9p+nj/tU
- UXR52kjoOYuZwrlVwm+idiFwloqpx0tSOJgM7W2b25FGRNRohFfGnyRdrBrij0vk=
-X-Gm-Gg: AZFdTZc7Fw2+P1/K7UubRyGTJD8hTcm+kMIaTcG6Gmx9pfpY5cIqY+XKmWYHymGNGJR
- vVelDvD6mVTvLkFK1rzGMyw/PiYsidUHwG+akIRO6R9pudFtn5+JRKt3guNWVR+b52mqIIs5xG9
- w5yx20weJ8wmG25AjM/47oIbASCGhP3XGPixMrdo5qZnv7wBERirKHvB4GOpNMTVrVXU78NviZx
- 6zm5q19URP7AqYaRE/gxxPPyadft1Mj86Mk0J5Zoa6A/Ni41cX18deYUnxrQLX0jkTgIq3OlhSs
- GCCPj+SjVjY1TUDqIZ6AFtXO+3H8ZzaDZPFprEL/av7VsuqIX6zckyQm3LoAJAV1IkCqMcBvVmb
- rn/nDP0oqjHmyAqJ3cmhJJwXMjJta02nEuroI8ZCSNrNIqoEPV1nFaiVOGl70DAyjaXg0GG/w/T
- rnefXAsarUmRvDNQwa3aBikyvRl+9/RBU2dvfgoBOyDTW9vCnMMYSEeUBu0Qb2mnbK67EFD+bBt
- pwgk1HDEA2G4pEsyjK2svJN+/IpmxmAKqEMRKFc0KsqvB4bOMDwLbrcP5KDU8KGbm0EzqUIqQkC
- tLJw4kEmbj/Ld8Gwd3Bv2/Irzn26w0Qv0qeuSJ8X34HgxH6jfxEc2JAnKUUcRA==
-X-Received: by 2002:adf:e014:0:10b0:4a6:b87:d799 with SMTP id
- ffacd0b85a97d-4abb400bb42mr53075997f8f.17.1796130745367; 
- Tue, 01 Dec 2026 05:12:25 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:12:25 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- Alexey Klimov <alexey.klimov@linaro.org>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>,
- stable@vger.kernel.org,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH 2/6] ASoC: codecs: pm4125: add compander channels to the RX
- channel table
-Date: Tue,  1 Dec 2026 14:12:05 +0100
-Message-ID: <20261201131212.161224-3-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02F9610FFC6;
+	Wed,  2 Dec 2026 09:30:27 +0000 (UTC)
+Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EFA5210FADA
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:55:11 +0000 (UTC)
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+ by mailout3.samsung.com (KnoxPortal) with ESMTP id
+ 20261201165510epoutp031cf37bc965c95253739fa50eb418c74a~tL41Dblag2506325063epoutp03M;
+ Tue,  1 Dec 2026 16:55:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com
+ 20261201165510epoutp031cf37bc965c95253739fa50eb418c74a~tL41Dblag2506325063epoutp03M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796144110;
+ bh=5wMpv/GytcUW6BQASF8z64x+qhYIGoPdLeK5GH5smdk=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=JkQ2SZKXPhG2wA8aAzrwjjPuUN4beNChmVi5sqMv4X28HhqZqx25e60X33kE6e4Hm
+ fyRaWXNzohpMpj8SYV1CVJKhjqVqOatXKe6VA3vzbgdU42aITQR+RhV/tjgbxd658Q
+ YrWT27bvIK1k4P1mpQKqQZdNQbkPIOUWsbQ7g2dc=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+ epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+ 20261201165509epcas5p2581fa293f3e0fd0e14f032ca3e93bbcd~tL40pmAy22576325763epcas5p2B;
+ Tue,  1 Dec 2026 16:55:09 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
+ epsnrtp03.localdomain (Postfix) with ESMTP id 4jf6Ss087Vz3hhT3; Tue,  1 Dec
+ 2026 16:55:09 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+ epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d~tLLo_EWOj1015210152epcas5p4f;
+ Tue,  1 Dec 2026 16:03:24 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+ epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261201160320epsmtip10fd39e657d01da9c201021f4dac4d42a~tLLkqwO2N0876108761epsmtip1P;
+ Tue,  1 Dec 2026 16:03:20 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+ <djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+ Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+ Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+ <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+ <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+ <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+ Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
+ <zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
+ <anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 11/13] dax: refuse dma-buf iterators in dax_iomap_rw()
+Date: Tue,  1 Dec 2026 21:29:31 +0530
+Message-Id: <20261201155938.3028275-12-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160324epcas5p4b0d74d1f10500817ffd865ccd5d8044d@epcas5p4.samsung.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,80 +90,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-The HPHL_COMP and HPHR_COMP switches pass PM4125_COMP_L and
-PM4125_COMP_R as channel index to pm4125_connect_port(), but
-pm4125_sdw_rx_ch_info[] only has entries for PM4125_HPH_L and
-PM4125_HPH_R. The lookup reads past the end of the table and the port
-number it returns is used, minus one, to index sdw_priv->port_config[].
-That writes outside the array, onto the fields around it, including
-the sruntime pointer just before it.
+DAX copies data through the CPU, so it can't use a dma-buf iterator.
+XFS and ext4 give DAX inodes no tag, so this is a safety net for other
+callers.
 
-On the Arduino UNO Q this crashes in two ways: when alsactl restores
-the compander switches at boot,
-
-  Unable to handle kernel write to read-only memory at virtual address ffff0000c7e3a0e0
-  pc : pm4125_connect_port.isra.0+0x2c/0x78 [snd_soc_pm4125]
-  lr : pm4125_set_compander+0x84/0xa0 [snd_soc_pm4125]
-
-and on the next hw_free after a compander switch changed the stream
-pointer:
-
-  Unable to handle kernel paging request at virtual address ffffffffffffffe0
-  pc : sdw_slave_port_free+0x48/0x110 [soundwire_bus]
-  lr : sdw_stream_remove_slave+0x3c/0x74 [soundwire_bus]
-  Call trace:
-   sdw_slave_port_free+0x48/0x110 [soundwire_bus] (P)
-   sdw_stream_remove_slave+0x3c/0x74 [soundwire_bus]
-   pm4125_codec_free+0x2c/0x40 [snd_soc_pm4125]
-   snd_soc_dai_hw_free+0x54/0x68 [snd_soc_core]
-
-The driver already defines PM4125_COMP_PORT. Add the two compander
-channels on it to the RX table, as wcd937x does.
-
-Fixes: 8ad529484937 ("ASoC: codecs: add new pm4125 audio codec driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- sound/soc/codecs/pm4125-sdw.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/dax.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/soc/codecs/pm4125-sdw.c b/sound/soc/codecs/pm4125-sdw.c
-index c279bf0a88b1..06d51b185e6a 100644
---- a/sound/soc/codecs/pm4125-sdw.c
-+++ b/sound/soc/codecs/pm4125-sdw.c
-@@ -23,6 +23,8 @@
- static struct wcd_sdw_ch_info pm4125_sdw_rx_ch_info[] = {
- 	WCD_SDW_CH(PM4125_HPH_L, PM4125_HPH_PORT, BIT(0)),
- 	WCD_SDW_CH(PM4125_HPH_R, PM4125_HPH_PORT, BIT(1)),
-+	WCD_SDW_CH(PM4125_COMP_L, PM4125_COMP_PORT, BIT(0)),
-+	WCD_SDW_CH(PM4125_COMP_R, PM4125_COMP_PORT, BIT(1)),
- };
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..feea8eae52c1 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1753,6 +1753,10 @@ dax_iomap_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	if (!iomi.len)
+ 		return 0;
  
- static struct wcd_sdw_ch_info pm4125_sdw_tx_ch_info[] = {
++	/* a dma-buf iterator has no CPU-visible pages to copy through */
++	if (iov_iter_is_dmabuf_map(iter))
++		return -EOPNOTSUPP;
++
+ 	if (iov_iter_rw(iter) == WRITE) {
+ 		lockdep_assert_held_write(&iomi.inode->i_rwsem);
+ 		iomi.flags |= IOMAP_WRITE;
 -- 
-2.56.1
+2.47.3
 
-
--- 
-
-
-
-
-
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
