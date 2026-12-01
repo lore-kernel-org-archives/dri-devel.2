@@ -2,80 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCC4606A329
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC93606A329
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 16:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtscTzKg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KWzkvx8O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 103ED10FA92;
-	Tue,  1 Dec 2026 16:56:11 +0000 (UTC)
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
- [209.85.128.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E941110FA92
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:56:03 +0000 (UTC)
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4a9a8d6cea8so153152815e9.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 08:56:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B5E310E9EE;
+	Tue,  1 Dec 2026 16:59:40 +0000 (UTC)
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
+ [209.85.221.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A171B10FAFC
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 16:59:34 +0000 (UTC)
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-49412eb1474so8105815f8f.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 08:59:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796144162; x=1796748962; darn=lists.freedesktop.org;
- h=content-transfer-encoding:reply-to:content-type:mime-version
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cjiSN+uBFkCsgRLyH7ppP5iGGRRWDqqhLkzjR52jXfk=;
- b=dtscTzKggMN8vZApcYLTU+g5ZrADD57kJgZCWDEpjos5XNmO5CT6wSFHu1rTIbNy5v
- BwUp/Rnfwy5hWgklZgmooAHIRaoxX3uCUbJhglaCIk72al6t7jeb+SkowKhDsR7n5j4j
- ONSCcM70/gg+C4YSysDXOJBpkLvU2TmpO2gbfdJO2eFaYbVzV4Cx5bi77D81mO+iJ1Q8
- eUthaF/pSntSQJXgu7EWlWNjfNSiS2uArzsS1ZxcEnWSHCM2ls46PcM/C588dQrLzdm2
- V3YlKOVa4U2JPcOAQiPU+gZrjWMx7LjERAaVumTV964xGU35Af6jEVB3iVzX+BNkcgS+
- KrAA==
+ d=gmail.com; s=20260707; t=1796144373; x=1796749173; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=t5gJl3i0yE4i1g+Ew6xzh7hXE3fWU8xPhxmhz2gDKW4=;
+ b=KWzkvx8Od1GJu7Eo51Q8/AKThBGiqQFW4VhvbHKimxaaHrsEKOoYZ5bkFVm9sVLo82
+ bd7m5sHC9yvzzkz2KEjg5D8980IDTvGgBk6CC5WBdvavC0nsCIf+TWuf8J5SOSnnauAl
+ 0UvHLlKRAifmVk0uhFDVTxJGC07t9aMNPEYsdsPIF7qmcZ4RkzZW/XJnFdLQPaCT1SZd
+ 8zkGvL8UMHafmRhgbUG+xsYGVrIWyQkXG0700N9JIWT8r3VPCcL6GFNZqArG+/eCkqfS
+ 5fjzxLC1KKbUCiOmPq7Fyszr+OrHT/WtsuVgFTl3z6NSeY7Sq3wrc3ae1VigrdjUYmGy
+ cweA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796144162; x=1796748962;
- h=content-transfer-encoding:reply-to:content-type:mime-version
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cjiSN+uBFkCsgRLyH7ppP5iGGRRWDqqhLkzjR52jXfk=;
- b=FmvcqCZnl4eW5W9fL+x42uGMLKn9Z3xAf8TXjgzO7nqD2JF5EAIiQb31UZU7vqp4GO
- AVBX4fM9IYLPQe7FGSsk2hsZMp8YmWx+CB2/bjxOn0GSAyR/yf6LMJ55KuMULU225jhl
- Y+pliB3pKmc3CKlf4WokK90vkfGnSOa22Oqe8tNqEdI0WL0NLayZFLHxlNaFzX20wHh4
- QkRgyPcqujwgzP6jd+p5B8e4XSxTx0gPRL5kpyJ3nT/ya2E/ibGPApPYva2fFcDAxcLI
- bEN54uXqeGssQ+zbBRrHR7XpbM9Z7k54a6Ta9EOmKubM13GAjRI+PtmujzJ3iwFxYu61
- SC1Q==
-X-Gm-Message-State: APuU4Z+LhZU0OKqmJ7if9PsUJf8mdYoUwQYXEsFlRc6r8llQpL2KGuIB
- hWDIypWk0JmOS8e4CgbQK6Km27cBi8lTpN6T1MXfPP2HZQIyUzetzlXp
-X-Gm-Gg: AZFdTZfz3ITD1eUZDkyJkyv+t87c9jnZT8uj4A4ZSqEEmwlcy9Gald+R3pBiqPaEjdG
- gRf7YdpAGaVNao8sbjMRHd5dJQ6HylVcZE+BvJurHnSt3aKQ0/8o1ueF/4UkkWphCIZulP6/YFn
- Nuib1Y7vZk5cHmTjGF30424yVjjV06wT7q8Y4W4pdVDEGWYxwmqW03fj2PG7ZNAXDc7AoOWDQjk
- fK54+Phy5jCSyXaNjd9McZnicXPqTYbvtsQjKmcHuYLtsFSHfXj04QqB4VeGBRBoCytimg5XeE8
- mZOtTCT7ENYjsflVqR01K964QhyOQJRsto9HBEdQNIhx1f0qBHiYLK/c7YdX8tISfXR+/Qk5PDS
- Jjh+4MEf2zSxghXBsnfZ7uLdiyWiKgxmSOEjaFXsu8+Cs3I0LvtTPh9hLR6U/xhffUsDtspBpz6
- 4MRs4ZrLFYs0xxboHt7H9tb5nD/iMuTYr7MdYI4LylgIT3vDU+o/mTiMTD97XX3sejNzYJvZ3Zt
- QrIxRWoVaTOkuaF2HJs1M1en8prUq3XbJwQksIRsEtvkO0Kb55hhD3n5v+TIrnCxhACbk+78niq
- CeVbu/9AfKFVObB8gVjQ4kH03TjzKWy+yFsnTC08iWQVPdH3fbxX8+yZJY7tisY=
-X-Received: by 2002:a05:600c:4e0b:b0:49e:65f2:db64 with SMTP id
- 5b1f17b1804b1-4bb887fb66cmr809792195e9.5.1796144161813; 
- Tue, 01 Dec 2026 08:56:01 -0800 (PST)
-Received: from able.fritz.box ([2a00:e180:1569:5700:1d1c:92af:1a9a:bf62])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb884b8429sm1616222505e9.14.2026.12.01.08.56.00
+ d=1e100.net; s=20260707; t=1796144373; x=1796749173;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=t5gJl3i0yE4i1g+Ew6xzh7hXE3fWU8xPhxmhz2gDKW4=;
+ b=un+KXu2hSnJNRnkbHtfdZiRAawKfsTdIzShUO9Jy//pKaxULCPRMgX/bgeWRY2PrJZ
+ jA+BVx8uerew34lDUKvxQRgoV88KwBxJz0Jjpu+egKDdPDtuvzmgc6rpPtjG2cqqTJfU
+ pasJc0U5EXKdzQZCF62vFIVnU01Z91PK7gpGVHV9wWg7z5ISN6nrBEIXBJnCgpuM84HC
+ io/AUtzw9OJrFKPTLtZ/Asod2+uWzGF6KtNfgq7mIyk5Gjqima/GcYNSqU8F7/uF80sm
+ HHysPHZ8sB+KW+u0B8tD1R36JjPlhBpB73k/u4w4P+BaxY4q06eZebeK8b830JAmLgqK
+ gJoQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHFnligEqScd3i8zBEaDceoxj754dTIbeKqbALP6N43TNpO8bd0HC2UhdzTtd18BlOsGP3DE3yIZRM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+JHgnpSJKth9gjSdxLvr1+vVXg4rkim0NnM6S2n0z1Cd9zNIsV
+ F5RIOZ05CAhi6Pd2WjWdkaWTTqyDQhaS5UcEAAhn9lvc6oKx//wYEtMD
+X-Gm-Gg: AZFdTZdSQa2RNS/KhT2wgWXYeYgrFscV2M4iAof8R8r0JJtzzARk0jDIL6zRJ7LmzJP
+ So2SMd/JCOoj5wC+2k/we+t/9KgvQMZxquJxPj3y2f9gSpZZMFOdyl7hVZKRQc/1b4C6mPDQJTy
+ /X5ogioq+OiyYZagvzPz+dzKANthdRHPmBWuqxH6Aw+TldnsLDyQo23Elk7aNwaO4nCTGNqQPCV
+ 8+nfRct9C5h7WkwF0bO76MfVz2TlYkGhWKuCPCLQ30sbikh8Y1vOaOUrpMjDHH1c6kIuLSsU+3/
+ 7hyz8GTsGtb7VKs+Z0YL4m1X8N3wFROnLowt9gmpPEAVBj+i3S4pCuSvPTIiGjo9Y/giUzfICMa
+ PBBbZCvUU3CQYteiCkNqujpK2z+ChnER0k0OWzaWsc2n/M+88LGIsQRMLX1381DCjGpgnDY3rdY
+ HiZAzY+An74U945p82yhyFoggo/leto3+EdTDOrS0/mqifmIbHEJC/VL8x4R2u4P0WFyGQVplK4
+ O39QwxeBYptDnFqpLPalEZ3Lf5E7Dauo1puVrFXBeSsvShfs8TjPDgfRwZdkwIxcbnwLnNxf5o2
+ efH5Rlk1w7wb5ML1DKN0WCqIhV/f6bs=
+X-Received: by 2002:a05:600c:3b8a:b0:4ba:761:c0c5 with SMTP id
+ 5b1f17b1804b1-4bb8880f0e0mr748682165e9.5.1796144372653; 
+ Tue, 01 Dec 2026 08:59:32 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb88442693sm943650525e9.1.2026.12.01.08.59.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 08:56:01 -0800 (PST)
-From: "=?UTF-8?q?Christian=20K=C3=B6nig?=" <ckoenig.leichtzumerken@gmail.com>
-X-Google-Original-From: =?UTF-8?q?Christian=20K=C3=B6nig?=
- <christian.koenig@amd.com>
-To: boris.brezillon@collabora.com, tursulin@ursulin.net, phasta@mailbox.org,
- dakr@kernel.org, erhan.bilgili@gmail.com, sumit.semwal@linaro.org,
- alessio.belle@imgtec.com, luigi.santivetti@imgtec.com,
- thierry.reding@kernel.org, mperttunen@nvidia.com, kraxel@redhat.com,
- gurchetansingh@chromium.org
-Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
-Subject: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
-Date: Tue,  1 Dec 2026 17:55:59 +0100
-Message-ID: <20261201165600.9415-1-christian.koenig@amd.com>
-X-Mailer: git-send-email 2.43.0
+ Tue, 01 Dec 2026 08:59:32 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ jose.exposito89@gmail.com, Jonathan Corbet <corbet@lwn.net>,
+ Harry Wentland <harry.wentland@amd.com>,
+ Lucas De Marchi <demarchi@kernel.org>,
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Nick Desaulniers <ndesaulniers@google.com>,
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
+ victoria@system76.com, thomas.petazzoni@bootlin.com,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH v7 21/43] drm/vkms: Introduce config for plane color
+ encoding
+Date: Tue,  1 Dec 2026 17:59:19 +0100
+Message-ID: <aw75c0nICM7WEiik@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126-vkms-all-config-v7-21-21194cda2468@bootlin.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
+ <20261126-vkms-all-config-v7-21-21194cda2468@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -87,7 +106,6 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: christian.koenig@amd.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
@@ -97,570 +115,304 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The macro dma_fence_unwrap_for_each() is used to deep dive into fences in
-chain and array containers.
+On Thu, Nov 26, 2026 at 12:29:04PM +0100, Louis Chauvet wrote:
+> VKMS driver supports all the color encoding on planes, but for testing it
+> can be useful to only advertise few of them. This new configuration
+> interface will allow configuring the color encoding per planes.
+> 
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+> ---
+>  drivers/gpu/drm/vkms/tests/vkms_config_test.c | 51 +++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.c            | 48 ++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.h            | 64 +++++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_plane.c             | 15 +++----
+>  4 files changed, 170 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> index dcb29ed8ac4a..0254268da6a2 100644
+> --- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> +++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> @@ -192,6 +192,14 @@ static void vkms_config_test_default_config(struct kunit *test)
+>  		KUNIT_EXPECT_EQ(test,
+>  				vkms_config_plane_get_default_rotation(plane_cfg),
+>  				DRM_MODE_ROTATE_0);
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +				BIT(DRM_COLOR_YCBCR_BT601) |
+> +				BIT(DRM_COLOR_YCBCR_BT709) |
+> +				BIT(DRM_COLOR_YCBCR_BT2020));
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_default_color_encoding(plane_cfg),
+> +				DRM_COLOR_YCBCR_BT601);
+>  	}
+>  
+>  	/* Encoders */
+> @@ -533,6 +541,48 @@ static void vkms_config_test_valid_plane_rotations(struct kunit *test)
+>  	vkms_config_destroy(config);
+>  }
+>  
+> +static void vkms_config_test_valid_plane_color_encoding(struct kunit *test)
+> +{
+> +	struct vkms_config *config;
+> +	struct vkms_config_plane *plane_cfg;
+> +
+> +	config = vkms_config_default_create(false, false, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +
+> +	plane_cfg = get_first_plane(config);
+> +
+> +	/* Valid, all color encoding supported */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg,
+> +							BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT709) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, default color encoding is not supported */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg,
+> +							BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT709);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	/* Valid, no supported or color encoding */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, 0);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	/* Valid, if no supported color encoding, default is ignored */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	vkms_config_destroy(config);
+> +}
+> +
+>  static void vkms_config_test_valid_plane_possible_crtcs(struct kunit *test)
+>  {
+>  	struct vkms_config *config;
+> @@ -1056,6 +1106,7 @@ static struct kunit_case vkms_config_test_cases[] = {
+>  	KUNIT_CASE(vkms_config_test_invalid_plane_number),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_type),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_rotations),
+> +	KUNIT_CASE(vkms_config_test_valid_plane_color_encoding),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_possible_crtcs),
+>  	KUNIT_CASE(vkms_config_test_invalid_crtc_number),
+>  	KUNIT_CASE(vkms_config_test_invalid_encoder_number),
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+> index d4f15f1c53b0..90cc28f3d386 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.c
+> +++ b/drivers/gpu/drm/vkms/vkms_config.c
+> @@ -208,6 +208,25 @@ bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_rotation);
+>  
+> +VISIBLE_IF_KUNIT
+> +bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
+> +					    const struct vkms_config_plane *plane_cfg)
+> +{
+> +	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+> +
+> +	if (vkms_config_plane_get_supported_color_encodings(plane_cfg)) {
+> +		if ((BIT(vkms_config_plane_get_default_color_encoding(plane_cfg)) &
+> +		     vkms_config_plane_get_supported_color_encodings(plane_cfg)) !=
+> +		    BIT(vkms_config_plane_get_default_color_encoding(plane_cfg))) {
+> +			drm_info(dev, "Configured default color encoding is not supported by the plane\n");
+> +			return false;
+> +		}
+> +	}
+> +
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_color_encoding);
+> +
+>  static bool valid_planes_for_crtc(const struct vkms_config *config,
+>  				  struct vkms_config_crtc *crtc_cfg)
+>  {
+> @@ -370,6 +389,9 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+>  	vkms_config_for_each_plane(config, plane_cfg) {
+>  		if (!vkms_config_valid_plane_rotation(config, plane_cfg))
+>  			return false;
+> +
+> +		if (!vkms_config_valid_plane_color_encoding(config, plane_cfg))
+> +			return false;
+>  	}
+>  
+>  	if (!valid_plane_number(config))
+> @@ -402,6 +424,22 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(vkms_config_is_valid);
+  
+> +static __nocfi void show_bitfield(struct seq_file *m, uint32_t value, const char *callback(unsigned int))
+> +{
+> +	u32 offset = 0;
+> +	bool first = true;
+> +
+> +	while (value >= BIT(offset) && offset < 32) {
+> +		if (value & BIT(offset)) {
 
-To guarantee correct functionality it does this by keeping a reference to
-chain elements in the iterator structure. But so far there was no well
-defined cleanup procedure for the iterator when breaking out of the loop
-early.
+Offset reaches 32 when bit 31 is set. BIT(32) is 1UL << 32, which UBSAN
+reports as shift-out-of-bounds on 32-bit.
 
-Some code implemented dropping the reference manually, but Erhan now found
-another issue in an error path in amdgpu.
+> +			if (!first)
+> +				seq_puts(m, ",");
+> +			seq_printf(m, "%s", callback(offset));
+> +			first = false;
+> +		}
+> +		offset += 1;
+> +	}
+> +}
+> +
 
-Fix this for good, provide a proper cleanup function which is
-automatically used with a guard and remove the workarounds spread around
-in the calling code.
 
-Signed-off-by: Christian König <christian.koenig@amd.com>
-Reported-by: Erhan Bilgili <erhan.bilgili@gmail.com>
----
- drivers/dma-buf/dma-buf.c                     |  5 +-
- drivers/dma-buf/dma-fence-unwrap.c            | 58 ++++++++++++-------
- drivers/dma-buf/st-dma-fence-unwrap.c         | 27 +++------
- drivers/dma-buf/sync_file.c                   |  5 +-
- .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |  6 +-
- drivers/gpu/drm/imagination/pvr_sync.c        | 14 ++---
- drivers/gpu/drm/tegra/submit.c                |  6 +-
- drivers/gpu/drm/virtio/virtgpu_submit.c       |  7 +--
- include/linux/dma-fence-unwrap.h              | 35 ++++++-----
- 9 files changed, 79 insertions(+), 84 deletions(-)
-
-diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-index 5c6957f8839a8..098d22d1a628d 100644
---- a/drivers/dma-buf/dma-buf.c
-+++ b/drivers/dma-buf/dma-buf.c
-@@ -494,7 +494,6 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
- 	struct dma_buf_import_sync_file arg;
- 	struct dma_fence *fence, *f;
- 	enum dma_resv_usage usage;
--	struct dma_fence_unwrap iter;
- 	unsigned int num_fences;
- 	int ret = 0;
- 
-@@ -515,7 +514,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
- 						   DMA_RESV_USAGE_READ;
- 
- 	num_fences = 0;
--	dma_fence_unwrap_for_each(f, &iter, fence)
-+	dma_fence_unwrap_for_each(f, fence)
- 		++num_fences;
- 
- 	if (num_fences > 0) {
-@@ -523,7 +522,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
- 
- 		ret = dma_resv_reserve_fences(dmabuf->resv, num_fences);
- 		if (!ret) {
--			dma_fence_unwrap_for_each(f, &iter, fence)
-+			dma_fence_unwrap_for_each(f, fence)
- 				dma_resv_add_fence(dmabuf->resv, f, usage);
- 		}
- 
-diff --git a/drivers/dma-buf/dma-fence-unwrap.c b/drivers/dma-buf/dma-fence-unwrap.c
-index 120fe0c2a75af..18a65e89d59eb 100644
---- a/drivers/dma-buf/dma-fence-unwrap.c
-+++ b/drivers/dma-buf/dma-fence-unwrap.c
-@@ -15,51 +15,66 @@
- #include <linux/sort.h>
- 
- /* Internal helper to start new array iteration, don't use directly */
--static struct dma_fence *
--__dma_fence_unwrap_array(struct dma_fence_unwrap *cursor)
-+static void __dma_fence_unwrap_array(struct dma_fence_unwrap *cursor,
-+				     struct dma_fence **fence)
- {
- 	cursor->array = dma_fence_chain_contained(cursor->chain);
- 	cursor->index = 0;
--	return dma_fence_array_first(cursor->array);
-+	*fence = dma_fence_array_first(cursor->array);
- }
- 
- /**
-  * dma_fence_unwrap_first - return the first fence from fence containers
-  * @head: the entrypoint into the containers
-- * @cursor: current position inside the containers
-+ * @fence: pointer to the resulting fence
-  *
-  * Unwraps potential dma_fence_chain/dma_fence_array containers and return the
-- * first fence.
-+ * initialized cursor structure.
-  */
--struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
--					 struct dma_fence_unwrap *cursor)
-+struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-+					       struct dma_fence **fence)
- {
--	cursor->chain = dma_fence_get(head);
--	return __dma_fence_unwrap_array(cursor);
-+	struct dma_fence_unwrap tmp;
-+
-+	tmp.chain = dma_fence_get(head);
-+	__dma_fence_unwrap_array(&tmp, fence);
-+	return tmp;
- }
- EXPORT_SYMBOL_GPL(dma_fence_unwrap_first);
- 
- /**
-  * dma_fence_unwrap_next - return the next fence from a fence containers
-  * @cursor: current position inside the containers
-+ * @fence: pointer to the resulting fence
-  *
-- * Continue unwrapping the dma_fence_chain/dma_fence_array containers and return
-- * the next fence from them.
-+ * Continue unwrapping the dma_fence_chain/dma_fence_array containers and update
-+ * the pointer to the resulting fence.
-  */
--struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
-+void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-+			   struct dma_fence **fence)
- {
--	struct dma_fence *tmp;
--
- 	++cursor->index;
--	tmp = dma_fence_array_next(cursor->array, cursor->index);
--	if (tmp)
--		return tmp;
-+	*fence = dma_fence_array_next(cursor->array, cursor->index);
-+	if (*fence)
-+		return;
- 
- 	cursor->chain = dma_fence_chain_walk(cursor->chain);
--	return __dma_fence_unwrap_array(cursor);
-+	__dma_fence_unwrap_array(cursor, fence);
- }
- EXPORT_SYMBOL_GPL(dma_fence_unwrap_next);
- 
-+/**
-+ * dma_fence_unwrap_cleanup - cleanup the cursor should we exit early
-+ * @cursor: current position inside the containers
-+ *
-+ * Drop the fence reference inside the cursor should we exit the unwrap loop
-+ * early.
-+ */
-+void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor)
-+{
-+	dma_fence_put(cursor->chain);
-+}
-+EXPORT_SYMBOL_GPL(dma_fence_unwrap_cleanup);
- 
- static int fence_cmp(const void *_a, const void *_b)
- {
-@@ -119,8 +134,7 @@ EXPORT_SYMBOL_GPL(dma_fence_dedup_array);
- 
- /* Implementation for the dma_fence_merge() marco, don't use directly */
- struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
--					   struct dma_fence **fences,
--					   struct dma_fence_unwrap *iter)
-+					   struct dma_fence **fences)
- {
- 	struct dma_fence *tmp, *unsignaled = NULL, **array;
- 	struct dma_fence_array *result;
-@@ -130,7 +144,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
- 	count = 0;
- 	timestamp = ns_to_ktime(0);
- 	for (i = 0; i < num_fences; ++i) {
--		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-+		dma_fence_unwrap_for_each(tmp, fences[i]) {
- 			if (!dma_fence_is_signaled(tmp)) {
- 				dma_fence_put(unsignaled);
- 				unsignaled = dma_fence_get(tmp);
-@@ -164,7 +178,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
- 
- 	count = 0;
- 	for (i = 0; i < num_fences; ++i) {
--		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-+		dma_fence_unwrap_for_each(tmp, fences[i]) {
- 			if (!dma_fence_is_signaled(tmp)) {
- 				array[count++] = dma_fence_get(tmp);
- 			} else {
-diff --git a/drivers/dma-buf/st-dma-fence-unwrap.c b/drivers/dma-buf/st-dma-fence-unwrap.c
-index c5353b36f0e4a..e754133afbdf7 100644
---- a/drivers/dma-buf/st-dma-fence-unwrap.c
-+++ b/drivers/dma-buf/st-dma-fence-unwrap.c
-@@ -117,7 +117,6 @@ static void test_sanitycheck(struct kunit *test)
- static void test_unwrap_array(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *array;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -136,7 +135,7 @@ static void test_unwrap_array(struct kunit *test)
- 	array = mock_array(2, f1, f2);
- 	KUNIT_ASSERT_NOT_NULL(test, array);
- 
--	dma_fence_unwrap_for_each(fence, &iter, array) {
-+	dma_fence_unwrap_for_each(fence, array) {
- 		if (fence == f1) {
- 			f1 = NULL;
- 		} else if (fence == f2) {
-@@ -155,7 +154,6 @@ static void test_unwrap_array(struct kunit *test)
- static void test_unwrap_chain(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *chain;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -174,7 +172,7 @@ static void test_unwrap_chain(struct kunit *test)
- 	chain = mock_chain(f1, f2);
- 	KUNIT_ASSERT_NOT_NULL(test, chain);
- 
--	dma_fence_unwrap_for_each(fence, &iter, chain) {
-+	dma_fence_unwrap_for_each(fence, chain) {
- 		if (fence == f1) {
- 			f1 = NULL;
- 		} else if (fence == f2) {
-@@ -193,7 +191,6 @@ static void test_unwrap_chain(struct kunit *test)
- static void test_unwrap_chain_array(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *array, *chain;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -215,7 +212,7 @@ static void test_unwrap_chain_array(struct kunit *test)
- 	chain = mock_chain(NULL, array);
- 	KUNIT_ASSERT_NOT_NULL(test, chain);
- 
--	dma_fence_unwrap_for_each(fence, &iter, chain) {
-+	dma_fence_unwrap_for_each(fence, chain) {
- 		if (fence == f1) {
- 			f1 = NULL;
- 		} else if (fence == f2) {
-@@ -234,7 +231,6 @@ static void test_unwrap_chain_array(struct kunit *test)
- static void test_unwrap_merge(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *f3;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -255,7 +251,7 @@ static void test_unwrap_merge(struct kunit *test)
- 		goto error_put_f2;
- 	}
- 
--	dma_fence_unwrap_for_each(fence, &iter, f3) {
-+	dma_fence_unwrap_for_each(fence, f3) {
- 		if (fence == f1) {
- 			dma_fence_put(f1);
- 			f1 = NULL;
-@@ -280,7 +276,6 @@ static void test_unwrap_merge(struct kunit *test)
- static void test_unwrap_merge_duplicate(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -293,7 +288,7 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
- 		goto error_put_f1;
- 	}
- 
--	dma_fence_unwrap_for_each(fence, &iter, f2) {
-+	dma_fence_unwrap_for_each(fence, f2) {
- 		if (fence == f1) {
- 			dma_fence_put(f1);
- 			f1 = NULL;
-@@ -313,7 +308,6 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
- static void test_unwrap_merge_seqno(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *f3, *f4;
--	struct dma_fence_unwrap iter;
- 	u64 ctx[2];
- 
- 	ctx[0] = dma_fence_context_alloc(1);
-@@ -346,7 +340,7 @@ static void test_unwrap_merge_seqno(struct kunit *test)
- 		goto error_put_f3;
- 	}
- 
--	dma_fence_unwrap_for_each(fence, &iter, f4) {
-+	dma_fence_unwrap_for_each(fence, f4) {
- 		if (fence == f3 && f2) {
- 			dma_fence_put(f3);
- 			f3 = NULL;
-@@ -382,7 +376,6 @@ static void test_dedup_empty(struct kunit *test)
- static void test_unwrap_merge_order(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *a1, *a2, *c1, *c2;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -419,7 +412,7 @@ static void test_unwrap_merge_order(struct kunit *test)
- 	 */
- 	a2 = dma_fence_unwrap_merge(a1, c2);
- 
--	dma_fence_unwrap_for_each(fence, &iter, a2) {
-+	dma_fence_unwrap_for_each(fence, a2) {
- 		if (fence == f1) {
- 			f1 = NULL;
- 			if (!f2)
-@@ -446,7 +439,6 @@ static void test_unwrap_merge_order(struct kunit *test)
- static void test_unwrap_merge_complex(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5;
--	struct dma_fence_unwrap iter;
- 
- 	f1 = mock_fence();
- 	KUNIT_ASSERT_NOT_NULL(test, f1);
-@@ -481,7 +473,7 @@ static void test_unwrap_merge_complex(struct kunit *test)
- 		goto error_put_f4;
- 	}
- 
--	dma_fence_unwrap_for_each(fence, &iter, f5) {
-+	dma_fence_unwrap_for_each(fence, f5) {
- 		if (fence == f1) {
- 			dma_fence_put(f1);
- 			f1 = NULL;
-@@ -510,7 +502,6 @@ static void test_unwrap_merge_complex(struct kunit *test)
- static void test_unwrap_merge_complex_seqno(struct kunit *test)
- {
- 	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5, *f6, *f7;
--	struct dma_fence_unwrap iter;
- 	u64 ctx[2];
- 
- 	ctx[0] = dma_fence_context_alloc(1);
-@@ -563,7 +554,7 @@ static void test_unwrap_merge_complex_seqno(struct kunit *test)
- 		goto error_put_f6;
- 	}
- 
--	dma_fence_unwrap_for_each(fence, &iter, f7) {
-+	dma_fence_unwrap_for_each(fence, f7) {
- 		if (fence == f1 && f4) {
- 			dma_fence_put(f1);
- 			f1 = NULL;
-diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-index 2166bbdf7e4a4..51e4edb1f44e4 100644
---- a/drivers/dma-buf/sync_file.c
-+++ b/drivers/dma-buf/sync_file.c
-@@ -296,7 +296,6 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 				       unsigned long arg)
- {
- 	struct sync_fence_info *fence_info = NULL;
--	struct dma_fence_unwrap iter;
- 	struct sync_file_info info;
- 	unsigned int num_fences;
- 	struct dma_fence *fence;
-@@ -310,7 +309,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 		return -EINVAL;
- 
- 	num_fences = 0;
--	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
-+	dma_fence_unwrap_for_each(fence, sync_file->fence)
- 		++num_fences;
- 
- 	/*
-@@ -335,7 +334,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 		return -ENOMEM;
- 
- 	num_fences = 0;
--	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence) {
-+	dma_fence_unwrap_for_each(fence, sync_file->fence) {
- 		int status;
- 
- 		status = sync_fill_fence_info(fence, &fence_info[num_fences++]);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-index b7cebe392108f..e125d0580dae7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-@@ -643,7 +643,6 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
- 			       struct drm_gem_object **gobj_read)
- {
- 	int num_read_bo_handles, num_write_bo_handles;
--	struct dma_fence_unwrap iter;
- 	struct dma_fence *fence, *f;
- 	unsigned int num_fences = 0;
- 	struct drm_exec exec;
-@@ -663,7 +662,7 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
- 		if (r)
- 			return r;
- 
--		dma_fence_unwrap_for_each(f, &iter, fence)
-+		dma_fence_unwrap_for_each(f, fence)
- 			num_fences++;
- 
- 		dma_fence_put(fence);
-@@ -758,7 +757,6 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
- 	int num_read_bo_handles, num_write_bo_handles;
- 	struct amdgpu_usermode_queue *waitq;
- 	struct dma_fence **fences, *fence, *f;
--	struct dma_fence_unwrap iter;
- 	int num_points, num_syncobj;
- 	unsigned int num_fences = 0;
- 	struct drm_exec exec;
-@@ -784,7 +782,7 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
- 		if (r)
- 			goto free_fences;
- 
--		dma_fence_unwrap_for_each(f, &iter, fence) {
-+		dma_fence_unwrap_for_each(f, fence) {
- 			r = amdgpu_userq_wait_add_fence(wait_info, fences,
- 							&num_fences, f);
- 			if (r) {
-diff --git a/drivers/gpu/drm/imagination/pvr_sync.c b/drivers/gpu/drm/imagination/pvr_sync.c
-index 936f840a52218..ef631008c8095 100644
---- a/drivers/gpu/drm/imagination/pvr_sync.c
-+++ b/drivers/gpu/drm/imagination/pvr_sync.c
-@@ -205,12 +205,11 @@ pvr_sync_signal_array_push_fences(struct xarray *array)
- static int
- pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
- {
--	struct dma_fence_unwrap iter;
- 	u32 native_fence_count = 0;
- 	struct dma_fence *uf;
- 	int err = 0;
- 
--	dma_fence_unwrap_for_each(uf, &iter, f) {
-+	dma_fence_unwrap_for_each(uf, f) {
- 		if (pvr_queue_fence_is_native(uf))
- 			native_fence_count++;
- 	}
-@@ -219,14 +218,7 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
- 	if (!native_fence_count)
- 		return drm_sched_job_add_dependency(job, f);
- 
--	dma_fence_unwrap_for_each(uf, &iter, f) {
--		/* There's no dma_fence_unwrap_stop() helper cleaning up the refs
--		 * owned by dma_fence_unwrap(), so let's just iterate over all
--		 * entries without doing anything when something failed.
--		 */
--		if (err)
--			continue;
--
-+	dma_fence_unwrap_for_each(uf, f) {
- 		if (pvr_queue_fence_is_native(uf)) {
- 			struct drm_sched_fence *s_fence = to_drm_sched_fence(uf);
- 
-@@ -238,6 +230,8 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
- 		} else {
- 			err = drm_sched_job_add_dependency(job, dma_fence_get(uf));
- 		}
-+		if (err)
-+			break;
- 	}
- 
- 	dma_fence_put(f);
-diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
-index 5db37856db123..3d4db12a8c13f 100644
---- a/drivers/gpu/drm/tegra/submit.c
-+++ b/drivers/gpu/drm/tegra/submit.c
-@@ -353,14 +353,13 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
- static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
- 				  struct dma_fence *fence, u32 *num_waits)
- {
--	struct dma_fence_unwrap iter;
- 	struct host1x *fence_host1x;
- 	struct dma_fence *f;
- 	int err = 0;
- 
- 	*num_waits = 0;
- 
--	dma_fence_unwrap_for_each(f, &iter, fence) {
-+	dma_fence_unwrap_for_each(f, fence) {
- 		long wait_err;
- 
- 		if (err)
-@@ -394,10 +393,9 @@ static int submit_handle_in_fence(struct tegra_drm_context *context, struct host
- 
- static void submit_job_add_prefence(struct host1x_job *job, struct dma_fence *fence, u32 class)
- {
--	struct dma_fence_unwrap iter;
- 	struct dma_fence *f;
- 
--	dma_fence_unwrap_for_each(f, &iter, fence) {
-+	dma_fence_unwrap_for_each(f, fence) {
- 		u32 id, threshold;
- 
- 		if (dma_fence_is_signaled(f))
-diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-index 6580ece658704..9771eff9b08ec 100644
---- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-@@ -59,16 +59,13 @@ static int virtio_gpu_do_fence_wait(struct virtio_gpu_submit *submit,
- static int virtio_gpu_dma_fence_wait(struct virtio_gpu_submit *submit,
- 				     struct dma_fence *fence)
- {
--	struct dma_fence_unwrap itr;
- 	struct dma_fence *f;
- 	int err;
- 
--	dma_fence_unwrap_for_each(f, &itr, fence) {
-+	dma_fence_unwrap_for_each(f, fence) {
- 		err = virtio_gpu_do_fence_wait(submit, f);
--		if (err) {
--			dma_fence_put(itr.chain);
-+		if (err)
- 			return err;
--		}
- 	}
- 
- 	return 0;
-diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
-index 7bfacdf79de21..1829e2a655b95 100644
---- a/include/linux/dma-fence-unwrap.h
-+++ b/include/linux/dma-fence-unwrap.h
-@@ -32,27 +32,33 @@ struct dma_fence_unwrap {
- 	unsigned int index;
- };
- 
--struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
--					 struct dma_fence_unwrap *cursor);
--struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
-+struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-+					       struct dma_fence **fence);
-+void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-+			   struct dma_fence **fence);
-+void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
-+
-+/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
-+#define __dma_fence_unwrap_for_each(fence, cursor, head)	\
-+	for (struct dma_fence_unwrap cursor			\
-+	     __cleanup(dma_fence_unwrap_cleanup)		\
-+	     = dma_fence_unwrap_first(head, &(fence)); fence;	\
-+	     dma_fence_unwrap_next(&cursor, &(fence)))
- 
- /**
-  * dma_fence_unwrap_for_each - iterate over all fences in containers
-  * @fence: current fence
-- * @cursor: current position inside the containers
-  * @head: starting point for the iterator
-  *
-  * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
-  * potential fences in them. If @head is just a normal fence only that one is
-  * returned.
-  */
--#define dma_fence_unwrap_for_each(fence, cursor, head)			\
--	for (fence = dma_fence_unwrap_first(head, cursor); fence;	\
--	     fence = dma_fence_unwrap_next(cursor))
-+#define dma_fence_unwrap_for_each(fence, head) \
-+	__dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
- 
- struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
--					   struct dma_fence **fences,
--					   struct dma_fence_unwrap *cursors);
-+					   struct dma_fence **fences);
- 
- size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
- 
-@@ -68,12 +74,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
-  * Returns NULL on memory allocation failure, a dma_fence object representing
-  * all the given fences otherwise.
-  */
--#define dma_fence_unwrap_merge(...)					\
--	({								\
--		struct dma_fence *__f[] = { __VA_ARGS__ };		\
--		struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];		\
--									\
--		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
-+#define dma_fence_unwrap_merge(...)				\
-+	({							\
-+		struct dma_fence *__f[] = { __VA_ARGS__ };	\
-+								\
-+		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);	\
- 	})
- 
- #endif
--- 
-2.43.0
-
+>  static int vkms_config_show(struct seq_file *m, void *data)
+>  {
+>  	struct drm_debugfs_entry *entry = m->private;
+> @@ -436,6 +474,12 @@ static int vkms_config_show(struct seq_file *m, void *data)
+>  				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_supported_rotations(plane_cfg)));
+>  			seq_printf(m, "\tdefault rotation=" DRM_ROTATION_FMT "\n",
+>  				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_default_rotation(plane_cfg)));
+> +			seq_puts(m, "\tsupported color encoding=");
+> +			show_bitfield(m, vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +				      drm_get_color_encoding_name);
+> +			seq_puts(m, "\n");
+> +			seq_printf(m, "\tdefault color encoding=%s\n",
+> +				   drm_get_color_encoding_name(vkms_config_plane_get_default_color_encoding(plane_cfg)));
+>  		}
+>  
+>  		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
+> @@ -489,6 +533,10 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
+>  	vkms_config_plane_set_supported_rotations(plane_cfg,
+>  						  DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK);
+>  	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_0);
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT709) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+>  
+>  	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+>  
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+> index 8587a4a28b19..11457213a551 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.h
+> +++ b/drivers/gpu/drm/vkms/vkms_config.h
+> @@ -60,6 +60,8 @@ struct vkms_config {
+>   *         It can be used to store a temporary reference to a VKMS plane during
+>   *         device creation. This pointer is not managed by the configuration and
+>   *         must be managed by other means.
+> + * @default_color_encoding: Default color encoding that should be used by this plane
+> + * @supported_color_encodings: Color encodings that this plane will support
+>   */
+>  struct vkms_config_plane {
+>  	struct list_head link;
+> @@ -70,6 +72,8 @@ struct vkms_config_plane {
+>  	enum drm_plane_type type;
+>  	unsigned int default_rotation;
+>  	unsigned int supported_rotations;
+> +	enum drm_color_encoding default_color_encoding;
+> +	unsigned int supported_color_encodings;
+>  	struct xarray possible_crtcs;
+>  	bool default_pipeline;
+>  
+> @@ -429,6 +433,66 @@ bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+>  				      const struct vkms_config_plane *plane_cfg);
+>  #endif
+>  
+> +/**
+> + * vkms_config_plane_get_default_color_encoding() - Get the default color encoding for a plane
+> + * @plane_cfg: Plane to get the default color encoding from
+> + *
+> + * Returns:
+> + * The default color encoding for the plane
+> + */
+> +static inline enum drm_color_encoding
+> +vkms_config_plane_get_default_color_encoding(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->default_color_encoding;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_default_color_encoding() - Set the default color encoding for a plane
+> + * @plane_cfg: Plane to set the default color encoding to
+> + * @default_color_encoding: New default color encoding for the plane
+> + */
+> +static inline void
+> +vkms_config_plane_set_default_color_encoding(struct vkms_config_plane *plane_cfg,
+> +					     enum drm_color_encoding default_color_encoding)
+> +{
+> +	plane_cfg->default_color_encoding = default_color_encoding;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_get_supported_color_encodings() - Get the supported color encodings for a plane
+> + * @plane_cfg: Plane to get the supported color encodings from
+> + *
+> + * Returns:
+> + * The supported color encodings for the plane. Each set bit correspond to a value of enum
+> + * drm_color_encoding: BIT(DRM_COLOR_YCBCR_BT601) | BIT(DRM_COLOR_YCBCR_BT709) means that
+> + * DRM_COLOR_YCBCR_BT601 and DRM_COLOR_YCBCR_BT709 are supported.
+> + */
+> +static inline unsigned int
+> +vkms_config_plane_get_supported_color_encodings(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->supported_color_encodings;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_supported_color_encodings() - Set the supported color encodings for a plane
+> + * @plane_cfg: Plane to set the supported color encodings to
+> + * @supported_color_encodings: New supported color encodings for the plane. Each set bit corresponds
+> + *                            to a value of enum drm_color_encoding:
+> + *                            BIT(DRM_COLOR_YCBCR_BT601) | BIT(DRM_COLOR_YCBCR_BT709) means that
+> + *                            DRM_COLOR_YCBCR_BT601 and DRM_COLOR_YCBCR_BT709 are supported.
+> + */
+> +static inline void
+> +vkms_config_plane_set_supported_color_encodings(struct vkms_config_plane *plane_cfg,
+> +						unsigned int supported_color_encodings)
+> +{
+> +	plane_cfg->supported_color_encodings = supported_color_encodings;
+> +}
+> +
+> +#if IS_ENABLED(CONFIG_KUNIT)
+> +bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
+> +					    const struct vkms_config_plane *plane_cfg);
+> +#endif
+> +
+>  /**
+>   * vkms_config_plane_set_name() - Set the plane name
+>   * @plane_cfg: Plane to set the name to
+> diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
+> index 9545bbd1744f..92018e5b7a56 100644
+> --- a/drivers/gpu/drm/vkms/vkms_plane.c
+> +++ b/drivers/gpu/drm/vkms/vkms_plane.c
+> @@ -281,14 +281,13 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
+>  					   vkms_config_plane_get_default_rotation(plane_cfg),
+>  					   vkms_config_plane_get_supported_rotations(plane_cfg));
+>  
+> -	drm_plane_create_color_properties(&plane->base,
+> -					  BIT(DRM_COLOR_YCBCR_BT601) |
+> -					  BIT(DRM_COLOR_YCBCR_BT709) |
+> -					  BIT(DRM_COLOR_YCBCR_BT2020),
+> -					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
+> -					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
+> -					  DRM_COLOR_YCBCR_BT601,
+> -					  DRM_COLOR_YCBCR_FULL_RANGE);
+> +	if (vkms_config_plane_get_supported_color_encodings(plane_cfg) != 0)
+> +		drm_plane_create_color_properties(&plane->base,
+> +						  vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +						  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
+> +						  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
+> +						  vkms_config_plane_get_default_color_encoding(plane_cfg),
+> +						  DRM_COLOR_YCBCR_FULL_RANGE);
+>  
+>  	if (vkms_config_plane_get_default_pipeline(plane_cfg))
+>  		vkms_initialize_colorops(&plane->base);
+> 
+> -- 
+> 2.56.0
+> 
