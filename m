@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7501D606A31A
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AF8606A31A
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 13:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZVtTHPQk
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OJbBUflj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E289010E324;
-	Tue,  1 Dec 2026 13:55:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D74810E3D8;
+	Tue,  1 Dec 2026 13:56:27 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A77AB10E9BB
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:55:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D5BA10E9AF
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 13:56:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796133346;
+ s=mimecast20190719; t=1796133380;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=HuUVWA9+Ax0dbEUq18bHbd0q9cc1KIFTBaL2mR804BQ=;
- b=ZVtTHPQk/wI/W/bFRtpwJ5NiX1LPXKVQzAoIVtiA33yzg7PJ3QHZwgSyNjpV0OvgFHIBpR
- dbsJKjhWR+emlse86IhMI/8HkId4qC79immh5DbIr97/zv7qBCGmkKxV2Bp299kh83A2qq
- qB2bNyGCTS70EnOJOcGYGeycLj2rq14=
+ bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+ b=OJbBUfljjougK8TuUjtr4+sxZbxkYuaPE6FtZcIgXVAH19w3Q4TMEchz0fbp0lwnC/F2vG
+ t+K6WQ4vDYnmmudiKjPYF+DizfvztiKmAeM3tmlA1h0Sq0xguCc08WoV0AMxAVmT5eoaX6
+ kDLslJbgqucFOrHMbASRcRnnyYgb+mw=
 X-MC-Rep: binary re single
 Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
  [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-572-RX-O59-zPW6K6EJERxLr8g-1; Tue, 1 Dec 2026 13:55:44 +0000
-X-MC-Unique: RX-O59-zPW6K6EJERxLr8g-1
-X-Mimecast-MFC-AGG-ID: RX-O59-zPW6K6EJERxLr8g_1796133343
+ us-mta-592-99pKnWUQPc-P9_6eDP96Jg-1; Tue, 1 Dec 2026 13:56:18 +0000
+X-MC-Unique: 99pKnWUQPc-P9_6eDP96Jg-1
+X-Mimecast-MFC-AGG-ID: 99pKnWUQPc-P9_6eDP96Jg_1796133378
 Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-48e4d1e29f3so9922315f8f.3
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:55:44 -0800 (PST)
+ ffacd0b85a97d-48e4d1e29f3so9923088f8f.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 05:56:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796133343; x=1796738143;
+ d=1e100.net; s=20260707; t=1796133377; x=1796738177;
  h=content-type:mime-version:message-id:date:references:in-reply-to
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=HuUVWA9+Ax0dbEUq18bHbd0q9cc1KIFTBaL2mR804BQ=;
- b=BiSlzZVoBvTm+VRn2pjOpzdjyoLqCmEdmUHgEq5VnzbvEYuorCWslgO0KpyY8aK6E8
- oLnhSkrJGtfLNuL7ld/CxmmUZbF6DFd6IU3dzV2hqXUKUhCVZ3I7hxlZ3/TreMvCwuVx
- vwifsdoL9tGB/G6mNCan9AMrfM0KqdxZUta+LOkis/WhupKOzOfJL7G3Oawna8s62JAc
- o2vJmeRGDliriCJzjtk/5gxaFOZ9z+Q1uoqC34mk/JtTmRGagKYxKYKbMHLk/e6itgIc
- 0F0FS4DZKNUKocF4AsbxUEfjXfASXzAznEmOw5CxGbQhQS0by3WPQu3mRuYrSsmqyEVK
- VlvA==
+ bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+ b=T3SpZ7jLmrmurUDeTalnt/TAGAWiuPiTYg9ls1uuG6kS0PjSEJDiQMZgsCNDRWxRZ+
+ N8+4rQ9UBrZo7JxEcJoIrgy4HUQLNioDU9UERUuNX6LWGov/XKnKTqihdFAUYVxJmCmm
+ KaOEO3xs60ep6lI3tO0cLMWvnXLlaLOwdEYdWiTvVBiAUHZ1xbFJsobP1jKW6kY2AhPM
+ zaPEfxdecCmRicKP/Qti9N/m9uR28KIyyhRSoZj2bdx8yqbMAyakD3DIwRbP56IBHSTy
+ 3Tmdl+26N3wDCFAXZ/3IvV8GIfQjA4izL8XnmP818yzV+VTAtDia+finY4neVMKj/ZCa
+ iSQw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEsLvLgBkYDhNfaEpzvsu4eFyZOHD1qPeCyVEEw1j0ph2ghHIybTm82776gT9wfC4KPbNgGQk3wGTg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+vNJHOR6XDMfYzPVH7swvdrdHdLq33aJLoVnlqEssU6IUH/e7/
- 7Coq1KE420fTITBAByKTeBFS42ag3IowfTW7z6FwyzBmA5KqUckSpeeDMaiE0Ozo3vs6dvjGFS/
- Gmxcj12FcRDiMRmgQHGrzh/hYNv6XdDxAoT/PRX9bXiD4ZSNFoPPP1+kQgtZMCfASdz57TA==
-X-Gm-Gg: AZFdTZcFjywGchzB1LyZsF3ExtTDRlOu7wYpfKuq7jSya42ZJo3m44J8v0ZlMRkWEwX
- pOPszTLAzOXSVi4HHm4oaaFiQ+JzZVXz8YCDiYNfDP1/WDBvHqH87o8SIvfEUm2vhvdcDLl8Q0Z
- co1hZsJMsoo+dAuv91KG0lS2Nl7xFy97M3ArxAPdOo9NU5uYd4keqNLsdabAzOBC92nrSv5fOnM
- bpbI+TaxqBXM5A6iJs7RD6e45R75Dq/mr5ATEoneVKySnTgKrDMOROUvfsHZu7enijaUuyh7pK7
- ZS2uibXF8h8rFkB0Niy8eijK9m09ZA+CQ3vdTSLLv3wZmSB1LnSdJTH9OsEdV7GVecNbkVnvsW1
- 40m8LgJRuAJQNkCUNI4jC9U3RLzGVtMe0Jje5SZqTYUaQuDggB7vUsjML1CVxGLQaZhPnHRy7N7
- 5NyaHxvEB7IGR+9yegSyRO6q1VeJsYOChmXBDHT/g=
-X-Received: by 2002:a05:6000:2c05:b0:4a9:df02:6040 with SMTP id
- ffacd0b85a97d-4abaac57bf5mr68286654f8f.3.1796133342828; 
- Tue, 01 Dec 2026 05:55:42 -0800 (PST)
-X-Received: by 2002:a05:6000:2c05:b0:4a9:df02:6040 with SMTP id
- ffacd0b85a97d-4abaac57bf5mr68286578f8f.3.1796133342184; 
- Tue, 01 Dec 2026 05:55:42 -0800 (PST)
+ AL+hErGyhazoJnGJARC/TGWybxwbHnOOR4JryclE/YsnpyBTzVxipC69V5rczchSYG7Pil+QTGZbKkE4HQE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+i6D3zn6yQL/5XvpYJToqubAYCGiqoW54e4GwwXMaLRJBSO/lN
+ QEC9lYU9tS5DP/2OTuTt9m9LWF87NZhRX1RGjeogXhh86n0DpeN/YSG8qU1Wz0H5+NWOb86dmTg
+ UzB5Z6YkjqfzTHUNfu6nh6Qr2fiEN3+3ZQPaEFNijiVNG1zKotqDK/rJFiqFEP9X61IW/SQ==
+X-Gm-Gg: AZFdTZeItHFV2nSWWVwmNG4VxQ5pw+zWDLUc9AH3mNXamL8u2AjtJQW4FwmNcY4BZBQ
+ tRKiP7rsYnKuvM1urv1B0sAA0zkNFjnXppJ5xia9Nk0ouHVDAdYKg6sRRYs1FRlOCWPyp1sR+pQ
+ AiFQXnARz5EjvaMkDcbYNKCeuJuiWM27M1uHtE0hYHHeQ9nI7z/gVBSGKt/07WvaBd+NP3RjPJi
+ W1y+f9Iz0mnao0vquG9UkO+dMd5ixcSBIqMIlsEm2Q1Bt69AzlTduOPa2mrC5cfIhPR04BGAfT+
+ mHwtyktSYjB7R/3shbi+xAxNgFFUsUXyZQOvKvVPnKs3DEpRk2KZmnvTyOshY4WXCZ7xb2aRRV4
+ ZUew8rFzA9Pr0qhI/U14oP4wpgs++3X3MErWkp/FnfKR69SNhWU+RaRzHuSHm/lxh0snXDRfBq+
+ LB2I4JHffSE4PLFuxg7Osz7e9l4ct4lKKL+hVsi8k=
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id
+ ffacd0b85a97d-4abb47b0f64mr86267323f8f.37.1796133377413; 
+ Tue, 01 Dec 2026 05:56:17 -0800 (PST)
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id
+ ffacd0b85a97d-4abb47b0f64mr86267229f8f.37.1796133376747; 
+ Tue, 01 Dec 2026 05:56:16 -0800 (PST)
 Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2d1bsm73317503f8f.8.2026.12.01.05.55.41
+ ffacd0b85a97d-4ab6b110c50sm70153353f8f.37.2026.12.01.05.56.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 05:55:41 -0800 (PST)
+ Tue, 01 Dec 2026 05:56:16 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
  <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
@@ -76,17 +76,17 @@ To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Icenowy
  Zheng <uwu@icenowy.me>
 Cc: David Airlie <airlied@gmail.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Subject: Re: [PATCH v3 1/5] drm/verisilicon: disable the output before
- enabling it
-In-Reply-To: <20261118153448.375639-2-zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v3 2/5] drm/verisilicon: fix DC8200 primary plane
+ disable clearing FB_EN
+In-Reply-To: <20261118153448.375639-3-zhengxingda@iscas.ac.cn>
 References: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
- <20261118153448.375639-2-zhengxingda@iscas.ac.cn>
-Date: Tue, 01 Dec 2026 14:55:40 +0100
-Message-ID: <xlv133shqf4z.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <20261118153448.375639-3-zhengxingda@iscas.ac.cn>
+Date: Tue, 01 Dec 2026 14:56:15 +0100
+Message-ID: <xlv1zeupp0jk.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ICklHevMhyg6Lt6u0Ak7zV_THNocJQvFIcMZFrFROzU_1796133343
+X-Mimecast-MFC-PROC-ID: Nf68FspprlSziVyUhG3g1VxxvdFj-FvDgbjLHP7xrcY_1796133378
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -109,42 +109,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Icenowy Zheng <zhengxingda@iscas.ac.cn> writes:
 
-Hello,
-
-> When either of the RUNNING bits are set, change to some timing
-> parameters won't take effect.
+> From: Joey Lu <a0987203069@gmail.com>
 >
-> This will lead to failure of the first modeset done by the kernel, if
-> the bootloader sets a different mode and keeps the display running
-> before it.
->
-> Flip these RUNNING bits off before setting it on to fix this problem.
+> vs_primary_plane_atomic_disable() calls regmap_set_bits() on
+> VSDC_FB_CONFIG_EX_FB_EN instead of regmap_clear_bits(), so disabling
+> the primary plane on DC8200-family hardware actually leaves the
+> framebuffer enable bit instead of clearing it.
 >
 > Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+> Signed-off-by: Joey Lu <a0987203069@gmail.com>
+> [Icenowy: rebased and reworked the commit message]
 > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 > ---
->  drivers/gpu/drm/verisilicon/vs_bridge.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+>  drivers/gpu/drm/verisilicon/vs_primary_plane.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/verisilicon/vs_bridge.c b/drivers/gpu/drm/verisilicon/vs_bridge.c
-> index 3a5091c0ac2c0..c9b1422be16d9 100644
-> --- a/drivers/gpu/drm/verisilicon/vs_bridge.c
-> +++ b/drivers/gpu/drm/verisilicon/vs_bridge.c
-> @@ -162,6 +162,14 @@ static void vs_bridge_enable_common(struct vs_crtc *crtc,
->  			VSDC_DISP_PANEL_CONFIG_DE_EN |
->  			VSDC_DISP_PANEL_CONFIG_DAT_EN |
->  			VSDC_DISP_PANEL_CONFIG_CLK_EN);
-> +
-> +	/* Disable it first to prevent stale hardware state */
-> +	regmap_clear_bits(dc->regs, VSDC_DISP_PANEL_START,
-> +			  VSDC_DISP_PANEL_START_MULTI_DISP_SYNC |
-> +			  VSDC_DISP_PANEL_START_RUNNING(output));
-> +	regmap_clear_bits(dc->regs, VSDC_DISP_PANEL_CONFIG(output),
-> +			  VSDC_DISP_PANEL_CONFIG_RUNNING);
-> +
-
-I'm not familiar with this hardware but the patch seems to be doing what
-is mentioned in the commit message.
+> diff --git a/drivers/gpu/drm/verisilicon/vs_primary_plane.c b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> index 95f4a06039e76..c12fe54096c33 100644
+> --- a/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> +++ b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> @@ -89,8 +89,8 @@ static void vs_primary_plane_atomic_disable(struct drm_plane *plane,
+>  	unsigned int output = vcrtc->id;
+>  	struct vs_dc *dc = vcrtc->dc;
+>  
+> -	regmap_set_bits(dc->regs, VSDC_FB_CONFIG_EX(output),
+> -			VSDC_FB_CONFIG_EX_FB_EN);
+> +	regmap_clear_bits(dc->regs, VSDC_FB_CONFIG_EX(output),
+> +			  VSDC_FB_CONFIG_EX_FB_EN);
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
