@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA74606A320
-	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9CE606A325
+	for <dri-devel@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0EDtDP3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3hH08He
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF3F510F77D;
-	Tue,  1 Dec 2026 10:30:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A48C110F782;
+	Tue,  1 Dec 2026 10:31:02 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D377510F77D
- for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:30:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2962010F782
+ for <dri-devel@lists.freedesktop.org>; Tue,  1 Dec 2026 10:30:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9B2EA44591;
- Tue,  1 Dec 2026 10:30:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0BC1F00893;
- Tue,  1 Dec 2026 10:30:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0CCCA4307B;
+ Tue,  1 Dec 2026 10:30:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394EC1F00926;
+ Tue,  1 Dec 2026 10:30:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796121041;
- bh=H5UyT9sGoK/Eh6JLRnbKpqkY58YoVV2EsD7OP0mJF4I=;
+ s=k20260515; t=1796121055;
+ bh=nwmrYboxbQJAPkSsIj665EAWyxbbyws+f6b70aZoEt8=;
  h=Date:From:To:Subject:In-Reply-To:References:Cc;
- b=Q0EDtDP3gxD4XTy9bmHcaEFyplYiiT7CF/PoKJNL2EF02HOhW1BMblsHXnVqEmwZI
- pMAlUXl5C1Nr1NjRv5eer6w0ViZxx/np0K8hKlsFA3mtyly4o994Yztmu1Rh5yBSPK
- jkCjc1YJuedWb3kGG18ipD+sBGm9MnSJWjWybwyyCSmvp0Z8SrHkZwSysisBcvDMua
- Be7572AMkiiY81GqBSQ1+KYEVp6nvtiHu2qrWD+VnGa9dF3fEsVtue0V7EiNJPKEwU
- SsxBfEaYJWBTNQ7Vh3NLPi9KChVD40s9TRZY66cFLT711flldT9OPj0R8SwTopEUJf
- ud8ZKANOM1Q5A==
-Message-ID: <436ee5cc06367a432aec060163516d1e@kernel.org>
-Date: Tue, 01 Dec 2026 10:30:38 +0000
+ b=K3hH08He/3tNivgURg2zJUfRKCc+0RGt03J8yhvr9qxQhHuMBgzp4YVyeinNAR3il
+ bAkCv2Cf3j7cOKIoP54+YF/5VXbkkL/eZH1H18ifjXLD5o62TegS8BMcuGe5QN7vOt
+ SkmE0+8671LuJqCtl2CLYB3O/E8J2ut7/eEiwg3e1349ijMQ6PS0inemFVEK1Sns46
+ xUmpQo1gMeJL9qU6l32g61rqD2Q8hrPqrILbJC8Zl8tSMAvlxlQ3Vmd7lieQsgB8jV
+ eJIlgVb0GJXpRNXzieoHzJljRBXtuGleXWnBhEmdo/eFKbqXYjX+F+sLUx/wTtqyxv
+ gUYgnkKT7G0gg==
+Message-ID: <eb7042de2ef20f14fb60e2986281e7ae@kernel.org>
+Date: Tue, 01 Dec 2026 10:30:53 +0000
 From: "Maxime Ripard" <mripard@kernel.org>
 To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 08/32] drm/display: bridge-connector: hoist error
- management to common code
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-8-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-8-822722850492@bootlin.com>
+Subject: Re: [PATCH v4 11/32] drm/bridge: constify
+ of_drm_find_and_get_bridge() device_node parameter
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-11-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-11-822722850492@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
  Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
@@ -77,11 +77,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-On Wed, 25 Nov 2026 18:50:21 +0100, Luca Ceresoli wrote:
-> In prepataion to add more error management code common to the HDMI and
-> non-HDMI branches, move error management to be common to both cases.
+On Wed, 25 Nov 2026 18:50:24 +0100, Luca Ceresoli wrote:
+> The @np argument does not need to be modified. Similarly to what
+> of_drm_get_bridge_by_endpoint() already does, make it const. This allows
+> passing a const pointer.
 > 
 > Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> 
+> [ ... ]
 
 Acked-by: Maxime Ripard <mripard@kernel.org>
 
