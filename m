@@ -2,77 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED039606A6A3
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF3606A690
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pP1vxr20
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtzJ3bR1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18B0B11259F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD8711125AA;
 	Wed,  2 Dec 2026 22:36:31 +0000 (UTC)
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com
- [209.85.128.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBFBF11259F
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:36:24 +0000 (UTC)
-Received: by mail-yw1-f178.google.com with SMTP id
- 00721157ae682-8b0d126f631so120837097b3.2
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:36:24 -0800 (PST)
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com
+ [74.125.224.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B14C6112596
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:36:22 +0000 (UTC)
+Received: by mail-yx1-f42.google.com with SMTP id
+ 956f58d0204a3-67be4f2f4d4so16071373d50.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:36:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796250984; x=1796855784; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796250982; x=1796855782; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sVP1IKqlWfIz4jFW6KHNXLOyB7ipBtB4m9dEW33nUNs=;
- b=pP1vxr20ZZbQlWXYkAZhP7SY1b6xEMhZIBmL3gZWeG+ffG7g5gF2uvVpC6SDi3GTiN
- 8qnU9zNdQ4CntF5oNZTx5jvG3emn9iwpsU80BvP1oTKEJkJQ5tqU28POQ6a6pEpwugqz
- so2ik6B4614SEqnnj1fakBo2XOFyHFHJAQ1s0bBs8zmzGHuuNULQTvWG5DidcAl7iBVh
- d35Gf99i5XOF3SBnI3za9wZnNbOnQBOaSciACdbl8i6RuOKNp7xTDwv5LrVmUOB9PI7U
- OlIFnG94aT1U/dQbS8qCrp8k0xUyml997LnC/lM9c63IsWxHxHJnRG35UmMEGzNhy+Pi
- 2KYw==
+ bh=yY/+ZfodAWExZ/sWCVGNtWV8segqNk86fDk+Hgaxs/E=;
+ b=NtzJ3bR1wr0epL6cSuWCWAdewocLZ1ppHTRqZO6AmPviqbQGOa+9fD0ukWLUBw0lPG
+ wsaf6r2qHyiVpE1+9pQDCerP7zocRWv96jwhlgJdQNcXc0oeApQnDTTfwfXqGKLSh3Mz
+ wrLIe3pmlaYcPFzrr9BTgBjNW43E7fG8TJhhoGwUrI3stHN4UrDOKjSnJj+dU9cB90VD
+ Y7AKreOH36vAiB/ojlZA9FAuio1pmVDgrPyT4qr7DdQ+y79AECUMuoxURIbT0hjjudwv
+ 6UBCqXitm2JPntg/LvcpTh3e6RKOtRr38bkoTsUf4OOB30LNHyv0wWMOegLci6TPD0YG
+ HR1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250984; x=1796855784;
+ d=1e100.net; s=20260707; t=1796250982; x=1796855782;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=sVP1IKqlWfIz4jFW6KHNXLOyB7ipBtB4m9dEW33nUNs=;
- b=F/u+wPGm4auBca7cs+IRW0pRHY9oJjui67q6G2FBJA1YnrNltCXjJHIHzXK9tJQ0HI
- zXw+6GR9w7djDTDVBt8T6tQHuKrCRTIuMoeOdcGfnrmc3uH3dLY+Eal4szIUj5GlGDIt
- HrTk5WMPuWSuingkbzSrbp963wRAfdTHK9taMNmTYivww+BfHGJo1geky46p9mDgKzjn
- BwF1XWjuN3t4R9aAO+bx7DNhv40zqjwyJL7KKRcWT4uZfPHi6VZWAedMThF0G87pArBK
- OAr/N58dtk7gNT21pxfj73hY3TT/KIJtuairsyyYo2JQv3wnd3fYxzmMcJLc4o6mmZVL
- 51Hw==
+ bh=yY/+ZfodAWExZ/sWCVGNtWV8segqNk86fDk+Hgaxs/E=;
+ b=d7FfRI8ivUlZrUSgWkAA18RQF6xxpYzEI9oZlrYsEv/12S+l6y65rT/eHwGTB67xfO
+ ViGTW5vRxabw+BsV2n7UYrwEQibZeDOFAcL7+sGejTJqW3L+zq5giZVAk+TcpoyPfNhz
+ 899e2Lm5ZzmXXamrn0fdR4BlA0f0hV44/hOMZWg0mdR5O2yz5Xtlv5JwgmRwyDnddl2u
+ 3rHsO9ikjKPQvVxmvZ5TQbxQnhC4s96EIsK2lIOOjeG9yPup3LTWRGk1cZaCRvpufvFy
+ ZflgqmVRwy3wgjDUicCFBUZHOJu2LZPV/uvg3gqU8+Cew5k4uVIWqJmXEFjN9jNYt4P2
+ XT6Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErHiEcYk2krgeRfn/xTuRZNYvtTwMIkmMJD06f80G26I180yFDIoVQL5t8de3Mqi09IleDub3H3vKO0=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9jhltL9fxM63p6J7s7p/VvAMduRbZaqzTSGicNlPTj3tiMit4z
- F1vS0cmwgY9sEvpaXMxevojpGeLBQnOtqVlImvVY/f0oc0KJDRJYYW9sjFhENZ/Nfbs=
-X-Gm-Gg: AZFdTZeRL41SEqApQprDU1uDMQfS3JRxRmGCyHuADiYpUQdcpuv3Rh1PV9YUiLXx1QQ
- 0hSCqz7a9/6aXmOkmQHUEwmdMuUrg1Xe5PS4Mu7KQZWCWSgO0kj9ODt52mxloy3ayyKvgNNVyqp
- PiNtnYuA6qLOsmvzNrLxw74oJyPtUjK2x9jmjZPwj4gfzpljAgkckV+Ph5wh69n3RZz+wahOkns
- fS0s2pim3ZbzEJV9piB+3tWzFJHaYqWf+7/r8sRjtzB1obO3EXw/mgMZEA+s594a29ij3Ymizyu
- Y+W5jGlMxyouQVW0S5zMNnsmPvzJtRxmVYX0Z/S2fHpT+Sjd7zjawLhjmKUwH1hbeBawRNbzHL0
- nIjV9lPDlzLODidBLVO18aEjj6qeJT+I6iDs0P0cl4GlO9eJkastbusYaFkXVQ3KUF8mFzlkhrF
- OziL0dVseTOPSxaWS0OVSMdwqXyvxddjsL0D0MrTd1ajpZL+OZUhCX10t4UftlfWAEp0EyUYZu1
- nIXyk3gN2RxKqpuSsR74B0mcaayCU56MuVfBUMKZlJOC3CNzJamshnqfK9gBBujzPARVR0YlFZR
- +Fx77ZzZJohybgA3pffRge5ZF9EQmHwklLFJALtMveVFDcfzwCXDMZBRq/5ehHsp2onPlFuixH7
- FBNLU95Roi3vSgbQqDzHTlGNneweqm06CGiSQ7q8S+SPh6/ugyNBFby6y2iUO+bQEAIxURBTSeh
- 1JWYgsxn2RKDvg3xqifg==
-X-Received: by 2002:a05:690c:31e:b0:8b4:cd7c:fac9 with SMTP id
- 00721157ae682-8b5204f112fmr181020477b3.54.1796250983867; 
- Wed, 02 Dec 2026 14:36:23 -0800 (PST)
+ AL+hErHuMf3vGc+ScvtU61pL0Ur6w3iiN6x/tsb1pVUPzr1HlUm6rVINN8M/5PPQo4Gh0WMvndi0SDmK07w=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z903pBpuOEaD1jwfwk44I00BQIxCf+NbxvCk04camcfNP2lw4Jg
+ gVkGWLJjLhTOU4e77GeeN2JZJoes1iAVljdEVKsOCpEZm5ZkZIFmRp6c
+X-Gm-Gg: AZFdTZet5gmsMRvZ96XhVp1LUEwBwtJat0Bjv5FzLt0tKY2SDqiraCHg8rZOwkN+6oc
+ 8fG+jt2D3fVnl65QV6JXjr3vkaKhBzTKPxfqDkoRpGcMxK38vL7BllhbupUYwX67twGkf4boQGq
+ BIt/2ATw/PbeBom5B2kKaaeYPRDoeZzSDhsKyDTpxVWO+wzziR6TLCJGeJNvm6C2qEcEKCFmvrj
+ rqlQx7eIJSK91vzpajV2U4JEynKOCaABeu2fB0edx/2LeT9WOEK+CAcfsK1IczTkPKI7wpOLe9p
+ Mx28eNg7yqGtzQxGmadfvxHn4x8SRtMcqzm1nbyApUA/MVqqfm3TPCNfcjWP0vKyRRf7VaUWeoz
+ HaiAhMmYfsQ9EyVki96CvPj1akh4bNlOOOGVs/RX7VMchhiaMxfUp7qxh1tnqOPCuZuTmyRfymg
+ jqD7Y8Kl4V/Vmx0h9LRg4iG+jjzzHbP/WpJ+L0geqLwVAgdnxMIcubob8Z3wE2KJ4H2RNihAVil
+ y50cqAEJLqaBrnT2XLEhZookUQdG3k0MX2LZTqHL42x2Rs2kXiBTNrXcPr9OYDd/Tlz9Pyq/wx5
+ ywR5Ln1/893N7fqc9nt6egMxgoGfQzvSoxbEHHqkTp6Wf95cXUFJsBQzjzr/MNuJ/Cs4DJB0CRB
+ c2I3op3uoD0qtuqlDiIfXw33RGVeflxN5dseUwHVlvRw8tmE7sUXIEOKVIK9IAp3UUa7eIL7UWg
+ glC/e6uLfL0g1ZqdISzA==
+X-Received: by 2002:a05:690e:1907:b0:67e:8104:6765 with SMTP id
+ 956f58d0204a3-67e8104693fmr6545111d50.89.1796250981449; 
+ Wed, 02 Dec 2026 14:36:21 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net.
  [107.220.129.194]) by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b52030d5c3sm165000847b3.32.2026.12.02.14.36.22
+ 956f58d0204a3-67df337bfd7sm19366494d50.15.2026.12.02.14.36.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 14:36:22 -0800 (PST)
+ Wed, 02 Dec 2026 14:36:19 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:36:12 -0500
-Subject: [PATCH 06/14] drm/amdgpu/gfx10-12: dump CP_STAT and the IB2 state
- of each gfx queue
+Date: Wed, 02 Dec 2026 17:36:11 -0500
+Subject: [PATCH 05/14] drm/amdgpu: copy the VM fault info when the hang is
+ detected
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-v1-6-3dfa0e033b97@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-v1-5-3dfa0e033b97@gmail.com>
 References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -82,17 +82,16 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Sunil Khatri <sunil.khatri@amd.com>, Trigger Huang <Trigger.Huang@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4736; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=MZuVifbboKvZG2smceu/eaw6CyZzsv8ICxQbpBhknuI=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kY09eQaGly4cWHpZyFJ0U5Zl2/Od7LlVhzYUrKqw
- vmCp/Xjjo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
- 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLnmyjOG/1nzXF2fbf
- l60tBtydYFbm+2Z/jWcb2P/7Gp/M4GG76b0X8ZGd6svOv8rMWyUaE97iFbvnmj9lnj1Y3577P9U
- ideebV5Ow8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4412; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=M+M9AhLPTcGAO4OhQtSjcIky3xf6wWvAFjmT9jX0jLU=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kY86dnWnC68x5ChdRJj/QbeX79ypG24VdfPmRTP8
+ 0vLxuFXx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
+ CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
+ 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFzjw8/wP2/xo4Sq5v
+ tPdGandGRN/MFdd4nl9f2tDyd0cdgLH2Rn8mb4yXj2JJ8Pw4t6t73Luyz3c0vsjV14k59ZYetql
+ 8NTNrcUMQIA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -114,98 +113,102 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add CP_STAT to the GC IP dump, for which CP blocks are busy when the
-hang is detected.
+The devcoredump prints adev->vm_manager.fault_info from the coredump
+worker, which runs concurrently with recovery. A fault taken after the
+hang was detected, for example by the next job after a queue reset,
+replaces the cached fault, so the dump can report a fault that has
+nothing to do with the hang.
 
-How far the CP has fetched into an IB is already in the dump, as
-CP_IB1_CMD_BUFSZ minus CP_IB1_BUFSZ (and the same for IB2), but the per
-gfx queue lists on gfx11 and gfx12 only have the IB1 state. Add the IB2
-base and sizes there too, so the fetch point can be found for IB2 as
-well. GC 12.1 has no gfx queues, so it only gets CP_STAT.
+Copy it in amdgpu_coredump_dump_ip_state() instead, under the PASID
+lock that amdgpu_vm_update_fault_cache() holds while updating it, so
+the copy is not torn either, and have amdgpu_coredump() take the copy
+into the dump. Every amdgpu_coredump() call is preceded by
+amdgpu_coredump_dump_ip_state(), and for a full reset that runs before
+the IP blocks are suspended, rather than after the reset and resume
+where the coredump is taken.
 
-CP_IB1_OFFSET and CP_IB2_OFFSET are not added: on gfx1151 they read 0
-even when the CP is part way through the IB, so they are not the fetch
-point.
-
-Suggested-by: Gregoire Pean <gpean@netflix.com>
+Fixes: 583681d4a417 ("drm/amdgpu: add vm fault information to devcoredump")
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c | 1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 5 +++++
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c | 5 +++++
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 1 +
- 4 files changed, 12 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 13 +++++++++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  3 +++
+ 3 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-index b28dd5eaf1bb..61accb360589 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-@@ -320,6 +320,7 @@ static const struct amdgpu_hwip_reg_entry gc_reg_list_10_1[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCP_IB2_BASE_LO),
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCP_IB2_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCP_IB2_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, mmCP_STAT),
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCPF_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCPC_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, mmCPG_UTCL1_STATUS),
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 570f0f3a2ea5..76b80f243dd2 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -192,6 +192,7 @@ static const struct amdgpu_hwip_reg_entry gc_reg_list_11_0[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_LO),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_STAT),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPF_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPC_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPG_UTCL1_STATUS),
-@@ -313,6 +314,10 @@ static const struct amdgpu_hwip_reg_entry gc_gfx_queue_reg_list_11[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_CMD_BUFSZ),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_LO),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_HI),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_CMD_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BUFSZ),
- 	/* cp header registers */
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_PFP_HEADER_DUMP),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_PFP_HEADER_DUMP),
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-index 09a27c3f6921..b31b1778b918 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-@@ -113,6 +113,7 @@ static const struct amdgpu_hwip_reg_entry gc_reg_list_12_0[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_LO),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_STAT),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPF_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPC_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPG_UTCL1_STATUS),
-@@ -231,6 +232,10 @@ static const struct amdgpu_hwip_reg_entry gc_gfx_queue_reg_list_12[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_CMD_BUFSZ),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB1_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_LO),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_HI),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_CMD_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BUFSZ),
- 	/* cp header registers */
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_PFP_HEADER_DUMP),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_PFP_HEADER_DUMP),
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index c5d9d0dea4da..284258e56de4 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -104,6 +104,7 @@ static const struct amdgpu_hwip_reg_entry gc_reg_list_12_1[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_LO),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BASE_HI),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCP_IB2_BUFSZ),
-+	SOC15_REG_ENTRY_STR(GC, 0, regCP_STAT),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPF_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPC_UTCL1_STATUS),
- 	SOC15_REG_ENTRY_STR(GC, 0, regCPG_UTCL1_STATUS),
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 7eff62f4cdda..c8ca96ce5bdc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -932,6 +932,8 @@ struct amdgpu_device {
+ 	struct work_struct		coredump_work;
+ 	/* the IP state was dumped for the next coredump */
+ 	bool				coredump_ip_state_valid;
++	/* the last VM fault when the IP state was dumped */
++	struct amdgpu_vm_fault_info	coredump_fault_info;
+ #endif
+ 
+ 	struct mutex			benchmark_mutex;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 0e235096977b..4d1b89527545 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -446,7 +446,7 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
+ 	}
+ 
+ 	/* Add page fault information */
+-	fault_info = &coredump->adev->vm_manager.fault_info;
++	fault_info = &coredump->fault_info;
+ 	drm_printf(&p, "\n[%s] Page fault observed\n",
+ 		   fault_info->vmhub ? "mmhub" : "gfxhub");
+ 	drm_printf(&p, "Faulty page starting at address: 0x%016llx\n", fault_info->addr);
+@@ -579,7 +579,9 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+  * @adev: amdgpu device pointer
+  *
+  * Run each IP block's dump_ip_state() so that the following amdgpu_coredump()
+- * can include the register state at the time of the hang.
++ * can include the register state at the time of the hang. Also copy the last
++ * VM fault, which a fault taken during recovery could replace before
++ * amdgpu_coredump() runs after a full reset.
+  *
+  * The coredump worker reads the saved registers while it formats a dump, so
+  * skip this while the worker is busy. Callers run on the reset domain's
+@@ -587,8 +589,14 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+  */
+ void amdgpu_coredump_dump_ip_state(struct amdgpu_device *adev)
+ {
++	unsigned long flags;
+ 	int i;
+ 
++	/* amdgpu_vm_update_fault_cache() updates it under the PASID lock. */
++	amdgpu_pasid_lock(&flags);
++	adev->coredump_fault_info = adev->vm_manager.fault_info;
++	amdgpu_pasid_unlock(flags);
++
+ 	adev->coredump_ip_state_valid = false;
+ 
+ 	if (work_busy(&adev->coredump_work))
+@@ -634,6 +642,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 	coredump->skip_vram_check = skip_vram_check;
+ 	coredump->reset_vram_lost = vram_lost;
+ 	coredump->ip_state_valid = ip_state_valid;
++	coredump->fault_info = adev->coredump_fault_info;
+ 
+ 	if (job && job->pasid) {
+ 		struct amdgpu_task_info *ti;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+index 54b323b007db..6836f312b3f8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+@@ -54,6 +54,9 @@ struct amdgpu_coredump_info {
+ 	/* the IP blocks' dump_ip_state() was run for this hang */
+ 	bool				ip_state_valid;
+ 
++	/* the last VM fault when the hang was detected */
++	struct amdgpu_vm_fault_info	fault_info;
++
+ 	struct amdgpu_coredump_ring	*rings;
+ 	u32				num_rings;
+ 
 
 -- 
 2.56.1
