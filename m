@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC303606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A36606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:06:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S/DQf4lT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djoHTUOX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28E2C1125EE;
-	Wed,  2 Dec 2026 23:02:21 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 552D21125E7;
- Wed,  2 Dec 2026 23:02:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C9E21125FB;
+	Wed,  2 Dec 2026 23:06:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F1CF61125F4;
+ Wed,  2 Dec 2026 23:06:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796252535; x=1827788535;
+ t=1796252788; x=1827788788;
  h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=V8M6IdOxN8Gj8oTjxnH6QzxkQpesxV9qhFlxYM4rsjE=;
- b=S/DQf4lTNQKc+sMoEOpdaQJBUqZ778SzpRdThoM+kK9NRJTLvX/WxmH8
- p0814HvmKssuUcRiyppkRRt/fI8LDGs5YixY0mTw+bXNe3O2q1CXTr5Ag
- cjqarCui3ZnNsMTQz+UNecyydstpZqfDtjpyL/e75dkq6IiuKh0SmAEQD
- zOUvni9KR+mmzCqg+1SZ5PBKe58rtd6kgdcc022ULcgkU0BdGsCrheSY6
- cIOldZ7tpbkfYJt6YdbYhIgnfdyQMpTCBabaW4FbvyqQEQrqSRZK/7icB
- lMleIFULJLHxRhfuR6NSoFshDIFoOSQyCiOFvJkH+nkoGEmWjCrKaXapj A==;
-X-CSE-ConnectionGUID: G+FoDOpNTTeGwntuaE5uyw==
-X-CSE-MsgGUID: x7UPHLUGTd2NQURZNWVuew==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5076027"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=opoPJij9xyPFuNGpmW/La5BEI69TqNfApdPnDv1uhP4=;
+ b=djoHTUOX+ru/c4fnbcsmClhaC8go25oqCjMbhmzyTfGV/mwPAuZMmvsd
+ bKtOfHGc9mFzGdStacyBYNeEBikMuejMmkFyU+8ozNjDl9zHY5gdrXC1c
+ WEPcoky7NuG/n5Z6xWycgB/XrHaQYMQry7hVZJ7Rhb4nRVu2UTSbKOxb/
+ jv79s4JmOcZ3GUK0b0BWkU2CJV+DuEPFIIyR1kEhfdECGuIkm68Xu9tya
+ 1nGv7DEFy3n25ThpwegMZfSOdNtAG7JLFuiA4gm0cqI+qMBxo3DE3KBKc
+ r16aZIDZkC2cW9LVkouHdvDX/UCLXdfX6D4nqDeCMGQerWO1D45EhzHBA w==;
+X-CSE-ConnectionGUID: aBKnTGrUSBOePuFxhZrCaw==
+X-CSE-MsgGUID: 9SY1Wu4YThOJwyNrDwFWhg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5055103"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5076027"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:01:44 -0800
-X-CSE-ConnectionGUID: bRotW4rjRVK4V0eb2mNnAA==
-X-CSE-MsgGUID: jYfbffajRD+TJbHDcEXEBA==
+   d="scan'208";a="5055103"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 15:06:28 -0800
+X-CSE-ConnectionGUID: FhB9Y1hBTEyQhOWWYdFzWQ==
+X-CSE-MsgGUID: 8TGJdSWlTb+1Y/ujXv0oFA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13440317"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13851245"
 Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:01:44 -0800
+ by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 15:06:27 -0800
 Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
  fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 15:01:42 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ 15.2.2562.57; Wed, 2 Dec 2026 15:06:27 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
  FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 15:01:42 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.36)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 15:06:27 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.65) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 15:01:39 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 15:06:27 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vfQTfHBpM/kaR7/bs9kEvUKlJe4H+bGY4O4xTqqq6L+PDPr1I5wcznrdsrz2oeR/3lank/zrQ1cJRNrHLNRVD1QCntvs2zE1jOqiullShVBS0rattt6q/jW2mE9u+xT08Tq8XGKBvf+j3MQGYQ7Nomh0HTn2p8eJfuFIamdtzCpRx3e0nLnDyHJ4QPNsWo2ccTklOMsQg5HZa6x1Lx54hlmbUmR0okWq4sGcPq5D+WkxzynZAp10ORkGt6nxtZ4GjbkK6jvn4Bc3f2BxXZAIvINoQ6yr8BjOy7IZhKjnBVdXnFHncceL3Cpvqzz/7P3Q1+30LiqL3dDJVH8/2dvGpQ==
+ b=VEh3yKI4ahhuQk4ijDSF98PfxYpngd7xcOVP4xwYVQZLYbtWyM/f0u7cxwUkARSehjzcA4LyC+lbneleFKjK1wDU8Dlxt2l67o/7/TP34TkAYUUUlEHWlJZ4CZhiTWBZiLNKlzo18/c4Z3sm+OuxRC88W0KAzvSl8PWmFo95NwCP0QAF1AIDM5teX1I/GJjN3h8TpPkH12kkVQESe3/lG9pdFo8DeuFTmpp2U26oGNzPj7Alquxvgm44qdCdtMGB61y7fncmVm0/Sjhf3NeicDqfhfC+rTnqrf8ggvXfNOz79JW0LpYpyQ3Kr5uZmwv+0+9lbn/MypUZ52NJqh9TBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V8M6IdOxN8Gj8oTjxnH6QzxkQpesxV9qhFlxYM4rsjE=;
- b=NYLhoJg0oG8X359N4ixlgNvhSO7NkQuRZxTKaDpVJnt03ALaaVc+DpitLHhsEho1rguJP6b9K3J6i9XVKnSPmPAWkAtug5mbk5AWtOelvKLAc6Yk1P70k2kTJZEBytpT9AaXqGBFQt2+3PpQ9hwXBLEbZhGDs9Dj2xhevy1OsAF07beuyWvHMee/MZmT0nxH0c15H2erB9VUKWHr2wOe6HhOTzl36mu2IkS6OLHrLTGESmkQUMhKdELyWeYG43fKBPm7GjMQqHsYxLwFcCQ7lrjv3Qcwef+xkR7PlsSiHZErjDOnwdfVqhIa3tx2eLRAaFOHrn/JhNu14RYA7w5eZQ==
+ bh=47i09+oINAsz7jwyuhUQ0RcximyHk7HNPOBy+wZvB5I=;
+ b=Yr9JHYoBpj3TTmkSfqSQAX1J/Wr3b+mx8O+e+yj1jicRFCvBOUBxrC+znZyjapb/SYweGWb8LaSHoI8G8S2NsfUajBOZAwLnyUK0Hn+RvUZIRlqazB6P0m5JqQTCvyIULZkOJ0SLfY9Ln30jPija9DSKOM8iTVYjGEa3EZ6tq6bqzi+btzQxAyCKnYO8Zv+zLa9sfw8lWjkl82k/2V0W3pEMdRBSvHKHyscqiuTE61KJDK2hnl/cDnWP4QMIydmdjW3A+J5kysWw556pHARsdqxX3YgDUx+mMxQ+IxaJ9d3Ynop2c850lD9Fndhcy0S1JIqpLAlrEsSQRps0Bn/YwQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,83 +67,83 @@ Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
  by MW3PR11MB4665.namprd11.prod.outlook.com (2603:10b6:303:5d::12)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 23:01:37 +0000
+ 2026 23:06:24 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 23:01:36 +0000
-Date: Wed, 2 Dec 2026 15:01:34 -0800
+ 23:06:24 +0000
+Date: Wed, 2 Dec 2026 15:06:22 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Matthew Auld <matthew.auld@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>
-Subject: Re: [PATCH v4 31/33] drm/xe: Grow the USM batch pool to 2M and map
- it via a single PDE
-Message-ID: <axCjTkqjTEWg5K4e@gsse-cloud1.jf.intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 33/33] drm/xe: Make BO defrag tunables configurable
+ via sysfs
+Message-ID: <axCkbrHXmTox/l36@gsse-cloud1.jf.intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-32-matthew.brost@intel.com>
- <75828f26-bde4-47a9-aef3-712902214ddc@intel.com>
-Content-Type: text/plain; charset=us-ascii
+ <20261201234915.3305331-34-matthew.brost@intel.com>
+ <sashiko-outbox-244489@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <75828f26-bde4-47a9-aef3-712902214ddc@intel.com>
-X-ClientProxiedBy: MW4PR03CA0159.namprd03.prod.outlook.com
- (2603:10b6:303:8d::14) To CO1PR11MB4787.namprd11.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-244489@kernel.org>
+X-ClientProxiedBy: MW4P223CA0002.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:303:80::7) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MW3PR11MB4665:EE_
-X-MS-Office365-Filtering-Correlation-Id: a4dec8af-c5e7-4f60-adbb-08df50c8375e
+X-MS-Office365-Filtering-Correlation-Id: cac11332-5dee-48f3-9c9d-08df50c8e2ed
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: m2CkPfg9P8HLtuqm/mfPwS739i91sCoQFt9e/bYRIpjygwn2X30o0CnaKxtR//GQaDZDQqaIdXF9e08PFeoHVS/IksZsfJ1n78ZrDCNr+canODUqqq6egcjK3D7q2FYjjHNecM9TT4nMQEqFgUN2IjlIpZKSLzlDf57hPBMOfEUxAlKtYPFzjbzovVce4FxUDXhQwwMcCalxYBhlog3c4jUjs0TrVvi85UKOqJ7CdWLW+TeYjVX1vIQ0LANFTAhejganOX3/jg8nTUvVekEweBT0oSSwCPkO24956j3FqeVcuYXqFSbB6BASHI05zeR5eijk0d8w/+O/thxcACk75bptMIGWNd+4WFQE0+M2paPUnxXcIxAvvKKaLgfkCGB16rkMlLlrUeuhqr3lNnIgDh1TXSUENOn1iNn71gpucMydGsHgh4CBosZbEb5DeYAJtVje7JRDqxjt1zzEuwTlUwKTzBfvkq5wa2k8TrF6Q1ZyQ9Rc6hBa2HQKqSJTqVVpXXvW+1LZvv1UrjqyyZQvdAzXlyC4K7YnZ8fiRVr6VIvHteGLR6Yx/49fRm6EGWWMPWRlksVZZDlr06p5HYie3K2Gd+8luMKhrWazBCdT7AtcNyHHNRwxCuPxKuGpkfwgI3GaxLXg91yTewuQlz8Lw461aMSzA+i9g3mMpOj5r0I=
+ ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: JtR0PgdIumdAq9HTHh6pj1JMtIXg7cq01s8OvCO2QB7XD617OT+K8XG6xR/AWh+lyGX1c4NdCMzEoCGJQKiHB/8ousSDC1JQMMv9/KWJNLaBMnhAaawwpIRUN4c7OjKzPUNDeDRudWQAV9eOKqRfunI26Wjgu+EzvSjheAt3bECXpJJQIfRGo5KuJnh+1nzSz2ApatmxxV0BPP9+/pj33dBOBgIaCIoztd266c6YxKVCvYAzfCAnwO4HHPajIXPLW08Z+PofrmWzrDPVMQOLi+MKQd80mo7dxFb6TZSWcGwHJV76dPbnxMcDzXzQt8FD9pFa1OPXk8UcIG7kIYnYaj9c0iF2j7XIKY1ogRsrXoFGuxEO/WALucH6I3yyTZ6rZ5mbibZsZ7Wz7l0AsH6OT2Dsj8jHNqD0LFEcnv7UFkyDKHeoNJG0naY7tk408PhnFLUnTtM+ePydkk0CekKKauUWQPNfKHY4IFRrY7vXIoGAqNXFoDOQq7MOGZgfscu4aDveG2gEb88Ai4Kh4Vh4XCJ4Xh6b+xI7CJVoawYhsOPcCyCSg6VJDRtGBBv/mBP6TuQcg+gGEdlYHF6bFFGpn88lEAC3VW56X63tandBp0U=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KcU+YWAvxkjPL2oofFa+9DuxCBtY5MHrw2OzVn7QcerV240HS3IvxM08dDah?=
- =?us-ascii?Q?ZXaLMmL5V/NmQGdTaazFPBf4G93JoAuUQCJd/P9mYkqq3U0rm6TnezFJTdl7?=
- =?us-ascii?Q?VrJtHnC/7Q/NghBl5fEuU8HvjJ5AVAuEsVA/ywnnMqw4zC3QTynC9ChEqA27?=
- =?us-ascii?Q?c/8QYwr+0kh41tMOJyN6HCX+oDbdYVbZk/HA8vbKZjchQANevKaGZ5gP7IbV?=
- =?us-ascii?Q?y29uxzMThWZQQSNrWfKB/uvaoHNi6SQkrn4jSRCso8U7bsjoYgEXzJBWAFzf?=
- =?us-ascii?Q?HPrIKnSw9qGXvBr08978IcjWKBI5o2R5ZbpKru1wU9B4toF/0hHazQGgT763?=
- =?us-ascii?Q?TbanOJBfDKDHXSqzMzPtGgkS8rUg2II+jgSmfUCyvyi1ZimPVsVrRGQs0M8l?=
- =?us-ascii?Q?ottz744sfy/8d/QthM245eGHY1qQmf8WBA1oEAGG/HrZA58bLLjpVJENokjp?=
- =?us-ascii?Q?xiGR9VpHRP3+W2CLxqtObK2VafX/6s3A/VB7YgcuGuQwk4qp/8vvNIfYEL8t?=
- =?us-ascii?Q?RN88MOEduoi/q0scmlk3ikjovPOYW7EGL0iWKYPMWxL7P1DfQ7gLhkZ+qqIo?=
- =?us-ascii?Q?IGW5+a7v/GaPRaqAKC1xPJeXu3tcwvdBzVThJCTHOpZ90tqjacVGAym952bM?=
- =?us-ascii?Q?VJ0zT/Ho79iLS/R+FqbOgKlk0FbElli+ghSYTNfKJHC/q0sktv9IhCLdc6y4?=
- =?us-ascii?Q?ruh/xf8yRIaif9Gu7k8wQYqPwuk5yuPDwF0nxs3mfwwmB0GS/oWi/EVRbm0g?=
- =?us-ascii?Q?dE7sco/oM4i1U7NtL2zbXJnoSMlxEynFYrhX+V4xv5corkoeyYWleZ34JXgO?=
- =?us-ascii?Q?y9pCidhW6n2jB8oP5ry4VaWPhOmt+R8cBBZjp+6FAvuw16u28jonfnxGyXa9?=
- =?us-ascii?Q?c6mNPoy0LAm3TH74oaoG8h1l2OZmKqo77WrTKK9KCX5O3le2ZgJPmoAOrQ4c?=
- =?us-ascii?Q?54I4wxT0B12DdA9XkRvYs1zCPU63u2qPJqdbbxd9y5GbpDNtllPBDP5e2f/1?=
- =?us-ascii?Q?9m3f6xtT3mWWr/QsP//QKWllbQDwWagTiK9AAZM42TSqj89RziXmX6tfX+F+?=
- =?us-ascii?Q?DudQY19/K5zoco2ZO734fxogf1HY+xXkH5rFq0cRUPzR6G+Cbw9Lwga53M4L?=
- =?us-ascii?Q?8FxNZewWEXUWGCAR+SjA0QetPwIlLJf+TdDS2ko/aVR7cteGgoGa7xoGL7Sf?=
- =?us-ascii?Q?Yjwpn+Y/L144loSI7HXjfAYdRMTqdn/8t/wvgcIjX2kwpt+sEUXq3sGh0SbK?=
- =?us-ascii?Q?OBKPwfNkFgAbvOSOBU3xVVfSIbOrQGTralu9Z36IakOc0BfCoFjhYzBFArDJ?=
- =?us-ascii?Q?+/2AXjtW4dNUfiQpYE4NaonLaYK+PpzxEeT/dT8c4qXeZX8XzfWNlAgQiB8a?=
- =?us-ascii?Q?zHLg+HB9FecBb/w0ZJa7MILVRneA6wmZFZHWMA3pOs4UTYH0L2/TBqG095Zl?=
- =?us-ascii?Q?lveS/Ol3LQRKgCeOxZdoABtUQ1J+PotpR0z6ApFxJUfNa10kiAbh3/g1fC+U?=
- =?us-ascii?Q?HrPWY6p5HzV4uc/JnTdl0ELSSO32QtpyHeTMOJE7MGLgGBHqWDRvkm7auecw?=
- =?us-ascii?Q?mXkHllR49rPfa6BMRFUVmheAmQcHLE87LaxDuYSkV8c24JtQPM+/W1sFIHnV?=
- =?us-ascii?Q?YlbxQ4m8zwtNYAGpJehvtzuGWPxutZMeedBWXT5fzu7IZqw6a6yKEQwQduAW?=
- =?us-ascii?Q?R5TurgFKr5kX7Cng1D1hvXX4MioSP5Cd+8LaJZQ7YvRuDBZ8w/8z6WPvReOU?=
- =?us-ascii?Q?ChG7p+Vp8Hm0qW2QbpnvtiAxQbxbJrY=3D?=
-X-Exchange-RoutingPolicyChecked: Ax+EuqV3tkDFTVFS3I9/i+PsOZRo1qu/ZM79cnODk404ZckkPEisHBmuTRPPMGkUbb9DqR0GNI42n703qIy5I015PkBrnargVo+xS3XwHUGig+AXp+A+MoKv2RiJECJxfIu71LC07JbAYIRHIGIC1Gn0fmLTq1WMlDmRlbhg7OI44f9prdWNwSXyyJVHBKqN8kuGq6R1gmLyCxsu5+YIlmtPUMYTVCdLlKZqlef9kxejl2LOZ+ewyHaKW8ZiQ/702FcX27tiL9DA977lDMDG+Cnj55wfTxGYkm64KkkoPqDXQaThtzpTDMbP1kxjGXVSUgiKYJm/VvV3R7fSTfS21Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a4dec8af-c5e7-4f60-adbb-08df50c8375e
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?Jv0RoWqLfkGq1HTkzY4Ocyj09Ly68+gpq63hHeL+3LGrN8OgR5e0gHlHrO?=
+ =?iso-8859-1?Q?/fWazKwTUsdW6R7mSxEfbMq4FGH6wp3uZvZKybR7O5T76uRVsL6iUduBXw?=
+ =?iso-8859-1?Q?LqZe7KOPEyZrPU02IiK3c66qq7P2MKVnFYMgHyefhfjMHwHZZkab+zFiDq?=
+ =?iso-8859-1?Q?vWrgiCRkx94aL2xw9ls9kCa/HuuDNSy9u+tDYwpbPKPtjebL1NUIeVeF+J?=
+ =?iso-8859-1?Q?aCX86uFagNJlff0eBEaQNlShMAM8Kgl/E4QL3F3vz0IawEsDMWS6CnRXzK?=
+ =?iso-8859-1?Q?PyfQWjD75f4WKOHCqv4DvLALStHk2XUFC7Og8AWq+TKErsPQVKLOThtnuH?=
+ =?iso-8859-1?Q?ec6EOAofMVq90AP8oYD5KUECM9EKazRX563UF1/IyPd1lpFXrU8tMhq/G4?=
+ =?iso-8859-1?Q?eMbZzTIY3W83COlz/b0hBGgoF7LR76QeU1SrnHl+is3sYwM3lm0bZkTsUA?=
+ =?iso-8859-1?Q?NOa5zaptOV5uM9eR9ZgA2jmsb+UpTha2SdZqihMToLt/yS1Z+SiCLcRPC2?=
+ =?iso-8859-1?Q?BLhbTmmoLFziodOwiQGelhY5IHmdICmgFQcENWFLW9ffCMMgawR4RgASyT?=
+ =?iso-8859-1?Q?iar0erku/q+T6bpWtBXGMbjrUagftKzKiLDqChs1HgaJNvSd08ePq7/lEA?=
+ =?iso-8859-1?Q?jwEcxuFmUkbnBjkpt1kaVFdaShMQz7Ppt4DS/edoIzNj46rQTstRjDL4+5?=
+ =?iso-8859-1?Q?vYVbwD9m7o6ILw1eBX591FVZX1CS1IVO6Mnq31eyFgAGDLyeHWOkeebMX+?=
+ =?iso-8859-1?Q?/wzW9Fbw7gaBUJohgO9KE68r0A62xhmRk8cE8KEHB2Y7F3tjBmZ12hKngZ?=
+ =?iso-8859-1?Q?JzVhUIbe1kGQFjUrR20PeB0T0XLkRXaiLNqCe+lX61A6l+zYrtw/DMrAZx?=
+ =?iso-8859-1?Q?ha7vwzWpxla9gYpIUOaJcOyJZEryYhH76biBjim+m/QJbI5zdYTn9gwYCG?=
+ =?iso-8859-1?Q?okaY8iqUE25KrkbuhcoNmQb6+YYpTFzL4EHekRtD71z25pZdH2cA6f8RPj?=
+ =?iso-8859-1?Q?UWqtXLuR6JlJ4PFbEa831KNNzH4N1vR3ltXaMVenud/V28YWZFydN8ESSS?=
+ =?iso-8859-1?Q?0iL0DdOcGnVlJBFxiJheruewz2rFHi8M6uGAZVR73x1ZmNsS5vMVhiVHPc?=
+ =?iso-8859-1?Q?Jh1r6ItkHZBZ4hdeux/yLxsPAYm3cz6wXlnsN5ZY7DBmS53zinl++SOOuA?=
+ =?iso-8859-1?Q?uz5JpQJ4EqjA5rgbBztVhTaSkyU/Cp2TrPAUZ9+FqWuQX7cYD4mU/3Jadr?=
+ =?iso-8859-1?Q?sneL33Mvbt9qQriBlkP0LbM/h/9N54GDlbQqyG0CQDKX4o1R8YcPHr19QM?=
+ =?iso-8859-1?Q?u8F7Oahq5s1mcWu6/YUsnqWduKs5wj4RJJyESka5Y5iqjx4OpCCZG5vZpo?=
+ =?iso-8859-1?Q?ard+JsyA6BsaF7WFRUmLVthBjw8us1AcSiSkcVRi3Nwml8mY+cucaBpiAY?=
+ =?iso-8859-1?Q?xTQo7v5NoZtixIEFQg7wfPUnezX4zzY6SGuzpmE5IEeuJyKcoemyuciuta?=
+ =?iso-8859-1?Q?bq+V54FY1AO/enoky3D+c1YDM/tTrjtHIsFYv10/IfigdctPRpn7VQ1i1L?=
+ =?iso-8859-1?Q?vIJIY8idQXvxgWlHG9BTdrY5Sa79ynQzoj5bCovn2M4KBIjYu0OnZp5nms?=
+ =?iso-8859-1?Q?kffPrcGXrRemToM7iIIlUjZWwTUOpRWfU8nKnnsV87Z2O5h2xuozhMYuGI?=
+ =?iso-8859-1?Q?6uL2w85d4ILM6ZMIsnC2CJkQFmcunMYbqulsAgabcNvE31WBYD8OuX4Yb5?=
+ =?iso-8859-1?Q?N0+6ATOwosVbvsk2pmGOwMmyVTvEj099f4G8KnsDK/VFxPdzMJ31HRaySH?=
+ =?iso-8859-1?Q?z3nAlUAhs+yQidObNjrrx7EfSRSY37w=3D?=
+X-Exchange-RoutingPolicyChecked: WHiRj1QNcmpUBFejP0Xi23D4jtx5w5A16DGFbAvt5Flcgsgygd3AvI0tRetIEuWz22bBa1FfZZ/RImUfLTQ99EW6kilTcbKMeGkMjNGvHh8V4zLYh1s4hVqA/D3mnc+AjxNMhxh1L6hK5lNHUnBvyGtdAT2eAzXNYScOmX/W9ap6ZSA7kzOcNtP9/S29D0Wc3+yHhzLTJ2AO38p5Boww9bqMLg7O2it0bxZadnb14aojcygC6njM91MgiTYFXp1OcjKzyWwpI3K/XKQ6XferI1YUSRg69G3WQzV0uLcHb6zhumTYWlChgVN2AVViClw9S8xw8+0uazeEh2KETcw5rw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: cac11332-5dee-48f3-9c9d-08df50c8e2ed
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 23:01:36.3546 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 23:06:24.2169 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uRwmXWsqwuyAnrzj9lC/PhZhM6mMSfji1zARwFGl1VEPS2OT0Xpyp8N2ZB6wRDo6qf1AxJnWpzjeA8Xn5mtHXg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: fKk9Ne2FMm5LEqTocSOhRHm/YG7bHacHedQfafD9NF0swny3kmVRV/A0p0oQWcUhau+ySoV1f/ebhlGuVqvDnw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR11MB4665
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -157,127 +157,126 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 10:22:40AM +0000, Matthew Auld wrote:
-> On 01/12/2026 23:49, Matthew Brost wrote:
-> > The defrag copy path submits its migration batches from the USM batch
-> > pool. When the pool is small, xe_bb_new() backs up in the suballocator
-> > waiting for prior migrate batches to retire, and that stall happens while
-> > the BO reservation lock is held during the move. Traces of a 32MB defrag
-> > move showed the entire ~37ms lock hold sitting inside xe_migrate_copy_*()
-> > at xe_bb_new(), i.e. pool backpressure rather than actual copy time.
-> 
-> Was this still hit on top of the change that recently removed the 1K padding
-> for each bb?
-> 
+On Wed, Dec 02, 2026 at 12:20:08AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/xe: xe_device_sysfs_init() checks defrag support before
+>   VF CCS init
+> - [Low] drm/xe: unlocked read of interval_ms in xe_bo_defrag_schedule()
 
-It would take a while to check. I figured this out running various 3D
-benchmarks on a fragmented system and seeing random spikes in how long
-dma-resv was held - e.g., something that could cause a page flip to be
-missed.
-
-It may very well be gone - but I don't see a downside growing the pool
-size do you?
-
-Also downstream kernels will likely need to one as 1k padding removal
-isn't likely going to be those kernels anytime soon.
+Both valid enough - but like many other Sashiko comments on the later
+patches should be fixed in other patches based other suggestions, so no
+code changes will be required on this patch.
 
 Matt
 
-> > 
-> > Grow the USM batch pool from 512K (integrated) / 1M (DGFX) to a uniform
-> > 2M to give the migrate engine enough in-flight batch space to avoid this
-> > backpressure.
-> > 
-> > On integrated (non-DGFX) the pool is mapped into the migrate VM through
-> > the shared level-0 pagetable alongside the 1M kernel batch pool. A full
-> > 2M needs 512 PTEs and no longer fits in that shared table's 2M window.
-> > Instead, map the USM pool through a dedicated level-0 pagetable (reusing
-> > an otherwise unused pt_bo page, as the vram identity map pages are only
-> > consumed on DGFX) and point a single reserved 2M PDE at it, mirroring the
-> > large_page_copy reservation. DGFX is unaffected as it reaches the pool
-> > through the vram identity map.
-> > 
-> > Cc: Natalie Vock <nat@pixelcluster.dev>
-> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> > Assisted-by: LLM
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > ---
-> >   drivers/gpu/drm/xe/xe_gt.c      |  4 +---
-> >   drivers/gpu/drm/xe/xe_migrate.c | 34 ++++++++++++++++++++++++++-------
-> >   2 files changed, 28 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-> > index 7eacbe950ccd..7fb89bb5df75 100644
-> > --- a/drivers/gpu/drm/xe/xe_gt.c
-> > +++ b/drivers/gpu/drm/xe/xe_gt.c
-> > @@ -660,10 +660,8 @@ static int gt_init_with_all_forcewake(struct xe_gt *gt)
-> >   		 * USM has its only SA pool to non-block behind user operations
-> >   		 */
-> >   		if (gt_to_xe(gt)->info.has_usm) {
-> > -			struct xe_device *xe = gt_to_xe(gt);
-> > -
-> >   			gt->usm.bb_pool = xe_sa_bo_manager_init(gt_to_tile(gt),
-> > -								IS_DGFX(xe) ? SZ_1M : SZ_512K, 16);
-> > +								SZ_2M, 16);
-> >   			if (IS_ERR(gt->usm.bb_pool))
-> >   				return PTR_ERR(gt->usm.bb_pool);
-> >   		}
-> > diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-> > index 8cb4a8c182ec..e349fbc63189 100644
-> > --- a/drivers/gpu/drm/xe/xe_migrate.c
-> > +++ b/drivers/gpu/drm/xe/xe_migrate.c
-> > @@ -505,22 +505,42 @@ static void xe_migrate_prepare_vm(struct xe_tile *tile, struct xe_migrate *m,
-> >   			level++;
-> >   		}
-> >   		if (xe->info.has_usm) {
-> > +			u64 usm_pt_ofs;
-> > +			u32 usm_pde_slot, usm_pte;
-> > +
-> >   			xe_tile_assert(tile, xe_bo_size(batch) == SZ_1M);
-> >   			batch = tile->primary_gt->usm.bb_pool->bo;
-> > -			m->usm_batch_base_ofs = m->batch_base_ofs + SZ_1M;
-> > -			xe_tile_assert(tile, xe_bo_size(batch) == SZ_512K);
-> > +			xe_tile_assert(tile, xe_bo_size(batch) == SZ_2M);
-> > -			for (i = 0; i < xe_bo_size(batch);
-> > +			/*
-> > +			 * The usm batch pool is a full 2M and no longer fits in
-> > +			 * the shared level-0 pagetable alongside the kernel
-> > +			 * batch pool. Map it through a dedicated level-0
-> > +			 * pagetable (reusing an otherwise unused pt_bo page, as
-> > +			 * the vram identity map pages are only consumed on
-> > +			 * DGFX) and point a single reserved 2M PDE at it,
-> > +			 * mirroring the large_page_copy reservation below.
-> > +			 */
-> > +			usm_pt_ofs = xe_bo_size(bo) - 2 * XE_PAGE_SIZE;
-> > +			for (i = 0, usm_pte = 0; i < xe_bo_size(batch);
-> >   			     i += vm->flags & XE_VM_FLAG_64K ? XE_64K_PAGE_SIZE :
-> > -			     XE_PAGE_SIZE) {
-> > +			     XE_PAGE_SIZE, usm_pte++) {
-> >   				entry = vm->pt_ops->pte_encode_bo(batch, i,
-> >   								  pat_index, 0);
-> > -				xe_map_wr(xe, &bo->vmap, map_ofs + level * 8, u64,
-> > -					  entry);
-> > -				level++;
-> > +				xe_map_wr(xe, &bo->vmap,
-> > +					  usm_pt_ofs + usm_pte * 8, u64, entry);
-> >   			}
-> > +
-> > +			usm_pde_slot = NUM_PT_SLOTS - 1;
-> > +			xe_tile_assert(tile,
-> > +				       usm_pde_slot > map_ofs / XE_PAGE_SIZE);
-> > +			entry = vm->pt_ops->pde_encode_bo(bo, usm_pt_ofs);
-> > +			xe_map_wr(xe, &bo->vmap, map_ofs + XE_PAGE_SIZE +
-> > +				  usm_pde_slot * 8, u64, entry);
-> > +			m->usm_batch_base_ofs = (u64)usm_pde_slot <<
-> > +				xe_pt_shift(1);
-> >   		}
-> >   	} else {
-> >   		u64 batch_addr = xe_bo_addr(batch, 0, XE_PAGE_SIZE);
+> --
 > 
+> commit 3ba32e8d8538d69064e633102b60c492b213486e
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Make BO defrag tunables configurable via sysfs
+> 
+> This commit exposes the BO defragmentation per-run size limit, default
+> worker interval, and maximum worker interval as device sysfs attributes and
+> reports the runtime values in the bo_defrag debugfs entry.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index 9c218b03210ae..165453328931e 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> 
+> [ ... ]
+> 
+> > @@ -2308,23 +2316,105 @@ void xe_bo_defrag_resume(struct xe_device *xe)
+> 
+> [ ... ]
+> 
+> > +int xe_bo_defrag_set_interval_max_ms(struct xe_device *xe,
+> > +				     unsigned int interval_max_ms)
+> > +{
+> > +	if (interval_max_ms < XE_BO_DEFRAG_INTERVAL_MAX_MS_MIN ||
+> > +	    interval_max_ms > XE_BO_DEFRAG_INTERVAL_MAX_MS_MAX)
+> > +		return -EINVAL;
+> > +
+> > +	guard(spinlock)(&xe->mem.defrag.lock);
+> > +
+> > +	if (interval_max_ms < xe->mem.defrag.interval_default_ms)
+> > +		return -EINVAL;
+> > +
+> > +	WRITE_ONCE(xe->mem.defrag.interval_max_ms, interval_max_ms);
+> > +	xe->mem.defrag.interval_ms = min(xe->mem.defrag.interval_ms,
+> > +					 interval_max_ms);
+> > +
+> > +	return 0;
+> > +}
+> 
+> [Severity: Low]
+> Can clamping xe->mem.defrag.interval_ms here race with
+> xe_bo_defrag_schedule()?
+> 
+> Although @mem.defrag.interval_ms is documented as protected by
+> @mem.defrag.lock, all callers of xe_bo_defrag_schedule() drop
+> xe->mem.defrag.lock before calling it, and xe_bo_defrag_schedule() reads
+> xe->mem.defrag.interval_ms without holding the lock or using READ_ONCE():
+> 
+> drivers/gpu/drm/xe/xe_bo.c:xe_bo_defrag_schedule() {
+> 	xe_assert(xe, XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M);
+> 	schedule_delayed_work(&xe->mem.defrag.worker,
+> 			      msecs_to_jiffies(xe->mem.defrag.interval_ms));
+> }
+> 
+> A concurrent write to defrag_interval_max_ms (or a concurrent update in
+> xe_bo_defrag_add()) causes a data race and can leave
+> xe_bo_defrag_schedule() using a stale interval.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_device_sysfs.c b/drivers/gpu/drm/xe/xe_device_sysfs.c
+> > index 9b734aeefd332..c94592576408f 100644
+> > --- a/drivers/gpu/drm/xe/xe_device_sysfs.c
+> > +++ b/drivers/gpu/drm/xe/xe_device_sysfs.c
+> 
+> [ ... ]
+> 
+> > @@ -441,6 +557,12 @@ int xe_device_sysfs_init(struct xe_device *xe)
+> >  	if (ret)
+> >  		return ret;
+> >  
+> > +	if (xe_bo_defrag_supported(xe)) {
+> > +		ret = devm_device_add_group(dev, &defrag_attr_group);
+> > +		if (ret)
+> > +			return ret;
+> > +	}
+> 
+> [Severity: Medium]
+> Does checking xe_bo_defrag_supported(xe) here expose defrag_attr_group on
+> SR-IOV VFs where defragmentation is disabled due to CCS save/restore?
+> 
+> xe_bo_defrag_supported() checks !IS_VF_CCS_READY(xe), which reads
+> xe->sriov.vf.ccs.initialized.  However, in xe_device_probe(),
+> xe_device_sysfs_init() runs before xe_sriov_init_late():
+> 
+> drivers/gpu/drm/xe/xe_device.c:xe_device_probe() {
+> 	...
+> 	err = xe_device_sysfs_init(xe);
+> 	if (err)
+> 		goto err_unregister_display;
+> 	...
+> 	err = xe_sriov_init_late(xe);
+> }
+> 
+> Because xe->sriov.vf.ccs.initialized is only set inside
+> xe_sriov_init_late() -> xe_sriov_vf_init_late() -> vf_migration_init_late()
+> -> xe_sriov_vf_ccs_init(), IS_VF_CCS_READY(xe) is always false when
+> xe_device_sysfs_init() runs.  As a result, the defrag sysfs attributes are
+> always registered on VF devices with CCS save/restore enabled even though
+> xe_bo_defrag_supported() becomes false once probe finishes.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=33
