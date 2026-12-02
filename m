@@ -2,157 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 191F0606A331
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114F3606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y9PI1RJu
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=k/BXMkLI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6170110FC36;
-	Wed,  2 Dec 2026 06:54:23 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A66BC10FC36;
- Wed,  2 Dec 2026 06:54:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796194456; x=1827730456;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=aK5UGzuhSOrwmCs62iWOmrrR3XHb+krcO6Zfkzm+Ufk=;
- b=Y9PI1RJu3MFzVoGvH2rf5tl97nQNqZqoyhWpIsxuwMDNi7bW17aJZHKQ
- nuwix54OJvNGX+8DPgn95o3kSyaITYUM0KNV5Y0jXPsK+AGwNdMJQRrPd
- xNRnMVvd/vz+7zfUckX/NFKNH9iGNOT4AXJJkC8i/6fRTAILYt/Hp03mY
- omDqqDWy4MSVEfPlfdYd5IZR2LxcXqGkLYDJG+J7Zc/FleQthVkRmMQ/h
- nr6AKYQXE8xhqxBHc+4G4Ku8gI1traJGz3dWSTHWFG3SYgAP1GqpQkP/8
- n5HZgiglJRxltqbXJ3Hsnrx+Lj7zOC0p12kGMsUvmI/+zg6rE64Y5Q49X g==;
-X-CSE-ConnectionGUID: 9sewtW09R8mlUEs6cWwZew==
-X-CSE-MsgGUID: QSQ4QHsZRH6qq+FstUHuIg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4956442"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4956442"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 22:54:16 -0800
-X-CSE-ConnectionGUID: /qxaTTC6QNC/kSAe4p2IkA==
-X-CSE-MsgGUID: YgqqCN3WQWS1W9SsaLkJNQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13550353"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 22:54:16 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:54:15 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:54:15 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.21)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:54:15 -0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7309410FC3A;
+	Wed,  2 Dec 2026 06:56:17 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013044.outbound.protection.outlook.com
+ [40.93.201.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 08D2410FC3A
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 06:56:12 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qigJkOUZ2KALeDf6cQQcQduHF8JrDHjOfoNF8CIUskmWNSggPTyElu2HIO2RM/VAFQsJf9bJVJjAM0KAqsvnd2n6FvtpmLAzQLY4Le5QmIC4kIPz3Hthb7fbgY7/t5J4wyBFSx6YnimKvth1H9U/jT9PCRNl97gSUqfqOV+iuOMSQRiHqjE8QTBT8pI/kzEG9e5aKi05XAz86KDH33FyqI+w4b22qqmoTlvfxGf7uvL6cK4lPXCg8bl72wGldZyy5OOmCD1dFrI/WE9iSrE+VVjcXAr4LZC/hqP9FAYH5j6R5YFwtqnm6h6BDlkY3pLNmG7Vl71rmlQUOLfNoDxJWA==
+ b=OotVAQVVx8ANOX09BBFXg0kW+R6U3TusXL/e9jsNG26FBrCGZTHpAJ0mMSJwJSgWaikgG1auOjreT43RrNJb5Gx75G2xnASujZ5yBDExS4SBF60ADaizB2KgwaIde4AMMVbvrOvFTe7RgYvfWvc/P+WoiMrlmueMY46oKzk4uO+imS999WocgEztH0/Oi1CeJkerUubhnuxlsu0v/opn0m0M/D/SiuN+gTdW2fcvIq5PHpCufLRiBUkRGNQ6exdhOH3xq8ac9nxge7/DBfaD80CWdQ5wvwQwzQ9h4KuVEscwZu+LQWZDe7R75xYyxBJBtmGwvroHUZx0bjTQAsstoA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z3PHRrARpe9dbu+nmh6qh/6nnNMVi6pwTOoKqma0Gqs=;
- b=TJXazCyekiJ1EsrCTHYCjGXXApZYH2RzmAH26bZ69Wvs39lb9g8pMeu26KUjjv8enccbSJ/zlwsLnDTyUcfcNlVK5PBg77ILB5e0uI4Af46MPDJOc/ivef52/f3ouHrPenW1U9PPqPTorVqDQ0XWwpGmDz5BdT2pTCbPFTHPi4pFgbAGyS+h9FiJ01C2oNCGco6rtxUTZmHckIOFF9jYUvvqYgiG5NpAf2JK+xkq12j623pnm7ECZCfBg7tJpMItn/8Krl9vnYn/+m6UiV0qPMjZAG4Oc8n8SPsQT3oKxCqJJPmdJoqI05kUa8ne4mLtnJBM3Z7YCKCNs3CDFugzUA==
+ bh=vwpQXEqjNBlTjNZo3tClL3MKL5tQjJyCn7EzX/V/hfs=;
+ b=gYtOvVkLZvsJQbTh3tFxXJhitvvr30t/w5DzZ9rB1pM546Jfn1KF99PcIXTImdaXfb8coOIri9SZGcbRPaeEtgGDQN34Q1F5SBPWGMfjtPyHflVr+uEwaGMRpeBi8QZyukbvFXESy5H70rCGui7hhVSK83BQvOXPxgaH5tgee7clzr5kzUUMuPeM61T/CE/zLVepcFRzfBBErQ/+GXgu17/JnGjyDVyIrpFCDpHws02mgReUYaMhd4+7N+pzoyW45BvVxVi50JVSlcvToQdYPTK5xiiSAUX9skVDuC8Qmrx0pvW1BE7GXulEUDx1fAB4IEp1n2ytRriWMoPI/0UUDQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vwpQXEqjNBlTjNZo3tClL3MKL5tQjJyCn7EzX/V/hfs=;
+ b=k/BXMkLId/N2IzGBU2fCgSdaHz1CmbsZyLvxgp65rrp1rHA7PVFxJqcfRrWxs5ZpEO/ATHex0Uj8zOvy5paOkQys1r7PVNmtZczwgaBk32M6U2qEN5qmrpKN3/DWtrckzkwutU7L8e6Uk556k9OZIRKlf6GH2QOmYl9cmR3ZRpKA8gZFi1EguTNVJ1uw1fteZi0zYQVwaz9H5CiGdV1neIWsn2HfcG/4jUSmkxdLsYRvLz21fChcNiGctmlGCZR6q9vkdnImbh0PvCDYHMtdAJMqt/HewJORTVPU6kZHQuCY4Am5QpjKfvTizLLDHGElOUEwyQPq1Hf6IaHub3SVzw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
- by SA1PR11MB9873.namprd11.prod.outlook.com (2603:10b6:806:4d9::22)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22)
+ by SAVPR12MB999144.namprd12.prod.outlook.com (2603:10b6:806:4e6::18)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 06:54:12 +0000
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 06:54:10 +0000
-Date: Tue, 1 Dec 2026 22:54:07 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 19/33] drm/xe: Add defrag GT stats
-Message-ID: <aw_Aj2OGRD0VVpmm@nvishwa1-desk>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-20-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201234915.3305331-20-matthew.brost@intel.com>
-X-ClientProxiedBy: SJ0PR13CA0017.namprd13.prod.outlook.com
- (2603:10b6:a03:2c0::22) To MW3PR11MB4684.namprd11.prod.outlook.com
- (2603:10b6:303:5d::14)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Wed, 2 Dec
+ 2026 06:56:08 +0000
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11]) by SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 06:56:07 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 15:56:03 +0900
+Message-Id: <DNA1TZ0WZKWN.1F08MI3NYYCZA@nvidia.com>
+To: "Gary Guo" <gary@kernel.org>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, "Gary Guo" <gary@garyguo.net>
+Subject: Re: [PATCH] gpu: nova-core: migrate to `kernel::num::casts`
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261130-dev-nova-num-v1-1-6f8e19907b9d@garyguo.net>
+In-Reply-To: <20261130-dev-nova-num-v1-1-6f8e19907b9d@garyguo.net>
+X-ClientProxiedBy: TYCP286CA0326.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3b7::10) To SN7PR12MB6862.namprd12.prod.outlook.com
+ (2603:10b6:806:265::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|SA1PR11MB9873:EE_
-X-MS-Office365-Filtering-Correlation-Id: 86ed21b3-4fb4-493a-fbf2-08df50411141
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6862:EE_|SAVPR12MB999144:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53040a37-d9a8-4d72-0ce7-08df504156fb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: xyz02a3rWxGklEYRnnFl+32nIrEdb4Lpxp5poIqrngKLbNvt1P++PAL6Yujok++kDVE1fmQ2e++4YbtD4tNdNirW8aOmK0EqJnTt1oT47tSVJDqX8LmnIpn39MYzOeg6dzhlKv1UyUpNt01OLmlzYAulv7qLQqo/PQXGHHznIH+6kBvPWDGoTnUpezbXbjranc9NQ5s3Qn4p2wgj7PRjKXlVTL8ANUwl3qGj9txSgMiQ4IenxiO3B0Sikrdzj3hFiY3KqxYLbSjjtpa8hxiOv4eJ7lOEKWqq0Bq6YHbzo893SaeNATI5UTSwJPiuesSSrfqcTzWpzkNCEV0PnBJgprPZM7CVllKUhAbKq39vrGL0KS6lXto5Jm4ka1OvYq8M77IXXsl/c3A0nBSFfvZeAXo+qqWxmtb77fyIJlKIScuvgnR4sOxaFdskj7p14VQEQJzlqjpqzwM8/PFWhlbCqQcWSellKfTReQ9afIxW0ZqBmBBD0PhvUAWNwJy0N9cVZhjCuj6fEyGvmnYYYguujVS/U3sXkZXZjBAI6WiuOjjXembUx2ddPdLCwI5XpIBDJTO7HSUCDn97U56jgSQJ8G5+T2XreMmwAV+gVlzza1DUeVo93qaKD6ZFgOs3qR8mXQ0PIoieJFUZJ29+pcJlxqsCQ/7SEmQ4qMx2U0V/m8Q=
+ ARA:13230040|23010399003|10070799003|366016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|3023799007|56012099006|261022105027099003|261028144727099003|10067099003|261022075727099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: uvURK4ff8VgIX7ZCf8mlot+PVfG/VgLDlkpPmBpnBTjGMXNh0lXh2fnZOTDbQXsHNfcSB0E7HvlJ2MjB2zR2jDCGXEXHjKGBgJMLiJKdk1l0+nEf/zvza/KhjVNPbBU5GfT0COrSSAFsuSFTD7z2/OP5yHthGHf3uEMzfEfoqOBTxGFv1muawtn0wDEC4aEi6NqoxZ5DQoaxu19Q1/3h6UwCNrOWs2gA5D6tH7er8vSdUV7gjElF/P+vrcXFUV5i+ox9ePbTw445Bclt6sPN0jJ3pUIiqeAYaqL6MzUgwry+MpzWqlHYLQcseakOEWc7ld1khU7YkW10Vb9SEq7IotL7goPRK2+Ww/WW0dokmBE5igA2ICiTWLYF/qBo349ugwup9TPk114Yw1guAghMv484QBXFHxXR4gyFAmhAKeIYVCxngiKZA6H8YEtHnbPcgQ5Zkb+2WovKVnvGWXeQZBZSq+QmHp7hlJY06J7f6TcpIVvOiyg/vPCJeiOKp70Yw/EGoAZDkGx2VxPCIWn8l/3AcQZ/rIibnKWZbzYKlKfz33xK9pIYMv16vlh0K3ovlZqyS02Yip4S3bwCf9G6bUury0pl25rCsXoGx2oX4eRN0/XLhCPttwSHX7zOGezQPntbPWesZi+CCaILSOK4fpRraFdUdBpBuygJNF10yMg=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003);
+ IPV:NLI; SFV:NSPM; H:SN7PR12MB6862.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261022105027099003)(261028144727099003)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?/RftiWA/9f2Cp1gtJT0gwXDDUk1ErYFlBSl71+g+/TMzdvdoOVhHJbsp03?=
- =?iso-8859-1?Q?0M5vl5A6eTlN1CkmA7yQGhDI2yGIT/kB+zLub9gIHGdAyRSHYj8qlnxvYn?=
- =?iso-8859-1?Q?VC+nuwnl6wWjaysParIgzVCOz8nc4xVCajAk522UphVme/VX36NtSx44sd?=
- =?iso-8859-1?Q?Xl/8PlJuAXwLT6a6gRNLs1QdohCBLTezax6LTs2Kqvx9YblQx9MBq7p60/?=
- =?iso-8859-1?Q?HlnnOt+S3b7NBpiDRUDnASaT9OUKKP8BeuVJ5ABiq34XN+YZwKkDjTqBms?=
- =?iso-8859-1?Q?/ivNc8hZ7fUK3jGbv5P+01VxmymdpkEoALIDSS63ZPObrxxDfwImS6AXQv?=
- =?iso-8859-1?Q?CLr53FLABmlRawMCikBmrm+/ZPigxaLWKgJDpESxhldL/V6glzzvNYEfj3?=
- =?iso-8859-1?Q?ZpTfhscs1VlrqJuxrzynEIN01KBN+aIVyy6Xf2NtphETWBUyUAmre6iQCI?=
- =?iso-8859-1?Q?9yF7hQIRgkjn0pf2PZU5vgE0FnJ1jeFdR9P4hCG6I7HGDiSes2RaPEzX7Z?=
- =?iso-8859-1?Q?R0wltOoSSIFqx5HWD9wTzrbL56rgfijaJcxlXS0Jo6f+cvO3kOyVzJToYX?=
- =?iso-8859-1?Q?u4yBFtZsflP78HRmk5O20sNPh2zHENpwVmcjreI/jD5KZrq/XcQga64pZd?=
- =?iso-8859-1?Q?9XMV9/IHjauBb6arSpHAJ4WBi2y9ryhdAYsKzIF5z2ujH9J28rAXA5VbSR?=
- =?iso-8859-1?Q?z6o9kVic3ci1UcrDHpqu084O8k/fzeSmMkQ6KzhTVbKL4C/89fBU1+IQw+?=
- =?iso-8859-1?Q?PIwdV1bwhdIrvEm7Q0ZbqjIhoM4aUKBovw62eCP9p49dfx8cTGQC4c4hTU?=
- =?iso-8859-1?Q?uXA6dt9whAjhskuP5zWQ1IBnvrtTQ/9KfgIDD1mlbEg9xRjde7P1qSnRY/?=
- =?iso-8859-1?Q?LTxf8s4UoT+Wikc8Z0yjxDtHpDRq412D+lcHWqppYE471AwMeOxISe3JtB?=
- =?iso-8859-1?Q?hJglqzhNi0SJd0+WKpqS6EnBKvVydvv9FFheGBexIZr7u24TiYUJJjceqx?=
- =?iso-8859-1?Q?EiY+4WdSZHylvpUoEHJ/2pjmw5JnbEcBIg8eZHiJf5aBHACC5CvDdCxvkZ?=
- =?iso-8859-1?Q?FM8sg+4znPoRVp8SX7gvOKFhBG2Xr6u5XldeXLqC21/zaVTC4OqSD3nJOK?=
- =?iso-8859-1?Q?/XbxKobixS/mtUobQO6dbHgJSzKzALE9CREDv7nlLQ7lojTl+TQu/XTPy/?=
- =?iso-8859-1?Q?+2/5WJ/ls5YdHvBMJKl2NmcHCqiRru6GlktRkLiAbuhLraBRbQs28yL77L?=
- =?iso-8859-1?Q?75qCpwjTyupPdWz9EiSE1+paN5DJddWDCFOwYW1FSs1UDLFY0YaeUHe2tr?=
- =?iso-8859-1?Q?Q8s7yck9A25Ac7i2YG5947z0L7PjunT1Zvjrp+MGheEQ+zyMJNEXxIb008?=
- =?iso-8859-1?Q?NTvTxZNM0bowF6/Zavdo5Ly0YANPRK9l/jF/xdxOBcFaTII/2GWaArO7kO?=
- =?iso-8859-1?Q?2Nzk8Onvoy5Cu12Uui3E03+5xlVigELw15Hv5k2p9HD/e4N4dgGHXqTMNE?=
- =?iso-8859-1?Q?85l9E8m/hPgGwkElmACOnFm4VBgcJHOUH/tr/9/0ZG8kUdI1Q9KYTeW5wc?=
- =?iso-8859-1?Q?lYPVKxXHHWWktNeSS+WKEtHQA4BbE0jb8MR2ZyVo9xD9BPkIStiKL1jzLb?=
- =?iso-8859-1?Q?rwuVzO9tojWl+l6H0amUlvQir74YoZ0i0p+MYnb2aQFSTnQ6FO8zqLs518?=
- =?iso-8859-1?Q?DVhlPuz/K/fdVdP403f7H/YIF975GLKNRjvticyc9Crj0/PPcwlHvpN8gh?=
- =?iso-8859-1?Q?glwhG2eHwMsRSlLJ1JJtJoUau6W9TTHakvb+/K53+mBqUFhEsjooWVeMH/?=
- =?iso-8859-1?Q?wpkjN1gZ8SvP5zcxEY6T5kW/2opm4eCOCH+eggPjGhcu5jCCrA3V?=
-X-Exchange-RoutingPolicyChecked: B/amTK7FZRebv1SUkBlDD4Z6PeVGzUEBK8t75cSD24YRhsyvVaTiKd7tcsaoLT3LoJGJ+LK/c/ZpTsJWtUO/PIm96eQXivZSTnoVmT19Lr6VIPdZYQth09OnvMsCn3tZEOzpTN8KK2uq8v42jAXXFNPgDnG6x/KdpRLjowrS4D0+wXo+r4kwVfXzoKu139n84LgMKvs0vhbP0jWjO+lYwytNVtPnk0wVBAgL2MDjwsWYNeOkrnHtuVhKn9eKtJI1A6s/5kJBPXzoblJIQ1Mgom5SmcDOagBDv4CqdAfmhYYeiOIl6spSce+eIr1zg7s6ZIifrMci00Yo8WJ/ykm+nw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86ed21b3-4fb4-493a-fbf2-08df50411141
-X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eU5sUjlvTGZyazlleDA0ZVB6c2lKUGFiT2tzeW9CL05jNHgxSWg2TDZSalBu?=
+ =?utf-8?B?aXNDeE5tN3pHb2RIeSsyMEFJbHZFTmh1NERPV1MrbXJuRXhKblN1bEh3OTB5?=
+ =?utf-8?B?RElTeWVsMFdOc3lnMnc2OW9kMGU0ZUJLTEEybGJENjVlQUNFVW52NTV6Qk4v?=
+ =?utf-8?B?T3BrMVZVQ05MUC93QWlTdzlxWG05VkxDSTU1eTRaNVZqNHJoblJxS0x3YjdZ?=
+ =?utf-8?B?Q0VUbFB3VWNUeHhJMkxqM0FkNmdvdUNaWi84bHNZV3lnbzBaMHNGaTByU0ZH?=
+ =?utf-8?B?NHRiZUhZOWNFbkRrWjRsOUllU3dPYUpTaU9sM2Z2SDFSWDRzVFFIMElxRHly?=
+ =?utf-8?B?RjUyYWJ0RlFic3Q3Tk5sVHJKMmxYSjY1U001Vy8wL2p1WU1DN1VsbTlxOGNx?=
+ =?utf-8?B?Q0V2SnRzNjlzSElTTDgvNTJRSVFtejhVZHp5STlzSG9ubFVsVkdrMG5BZG44?=
+ =?utf-8?B?UDM5Lzg5QjV2ci90T21wQ1NzRHlOaE12TzFMdjNoYkI3MkRlTlVJSmMzdGFh?=
+ =?utf-8?B?czJpdk9YS2ZOU0FzcEZqM0Y2SEY2VFJFZHUzSHJHYlVDQktpUW5VRUhJMW1S?=
+ =?utf-8?B?TjIwL3c0ZUY1RWdzOEFDU1h3Nm1hbjkyY0xvVzhnOXlVcERZV0hOSDBDY1FS?=
+ =?utf-8?B?U1dEVDAxcXpUOEFLK1g4MGJXT2gySXlrWlg3OVlpdlJSaUU5RHBQUDV2Szc1?=
+ =?utf-8?B?S2Y0MFNIZUc3Vk9LbTIzdkpXS0w5MTh2Y01YN2RWaFRlZXJHcmxub0xZS0tC?=
+ =?utf-8?B?TXZmYll1THEzVk9nZm9nUTl0RzJtOXN5OVpPNkZZMXAzU2IvYitod2xNVFpq?=
+ =?utf-8?B?Yk9TZy9lUndmNkhhZW1iSk01MEhQOG9YM1V2ZXBVdEF3M2k2bW04c1RkZWkw?=
+ =?utf-8?B?ZWtFZVdUYmN5NEd2dGc2OVhRbzFyWWtxYi9ZVGg0dmpGZ2pvc2JMUFRXK0tC?=
+ =?utf-8?B?eDRad3hLS2U4WExGenV2YlFkY25ZK3RGdzlIZXVDTHFVYVBRT3VCaUFGUFpl?=
+ =?utf-8?B?MCtrWnliOFJmQVZxMDRCSHZNRE9pY3oxQis0cTZyUWVoZVBIbk1BNGhQQ091?=
+ =?utf-8?B?YmUxYmMrUGk2V29qcUJ4dnZzWHRPT3NsNDFlajRwSmtqcW9zMTNZTEtUcXM2?=
+ =?utf-8?B?d2RKeHdIa2VOeERQQ1MwQ0RScVQxMUk0L0h2WVZ0OWxTb0J4SmxjeDN6dmhU?=
+ =?utf-8?B?VUxSVmNzSDU4dWczZUo5VTg4anJrS1pIZ2ZoUzRTT09KN0FYbGZJV2o4bnV0?=
+ =?utf-8?B?ekF4R1YwTkpBbWp0eW15LzB2RWkzeVhTRXhLQlpVM3VQNWNLdU1DdnowU2RP?=
+ =?utf-8?B?UExvNE1Fd0RuY1UrZWVUaVRrdVVwY2NEdCt2Sk5UVXZsRUpVZmVheTlXdzV3?=
+ =?utf-8?B?aUtnc0xLQmRMUUFoaFZ1Rit6UGhJV21wQlZ1RnYrRTVDU2hrSTlRMCs3Z3Rq?=
+ =?utf-8?B?T2RUdFNidEdRdkltSHdONlI0QjZXSzljNjQ0aTVZTEpSN0I3NThKUUlncDVi?=
+ =?utf-8?B?RkZCVmRNQ283U2pPbDFha2FXWFVjMGJhbXpOWHBHZnVWeW4xQUlwL1owdnVH?=
+ =?utf-8?B?VkZqN0dDYWkreXBvZWRFeUdaanJZS1daczNhQWJGTG9jenhyZEVMSkZCOHU0?=
+ =?utf-8?B?aWdHVmZ5TWl3SEhRZTZpbHphK01oVk5XTHJqUytUVEVmeVFsclJuMWxlWVBB?=
+ =?utf-8?B?MlhhTWgrS2I3bTlXTkVPalBMbXQvbThrdTFPTWxUdDEwUFRPQVhSd3VCenpt?=
+ =?utf-8?B?OXRxMVNzcjA5QlZGRFRsSHduL2RwQ1FjS1dMNzZFbjhhQkpya1dUeU9nbnhl?=
+ =?utf-8?B?aE5wQmNaUldQZlFkS0RWSUVzMnM0cEh0NHR1Y3Fqc2ZpbmNIUDR3MHNtNjI0?=
+ =?utf-8?B?TDFzYkRsVUdVelRKK253TG1qYXdTelVLWHVVd0hlMUgwVE1uS01va0VoTWw1?=
+ =?utf-8?B?UWNmUFhUTE9YdVdmbkVwdmE2bUZIZEtDRHI2bUJhWWpwVWtITjl6S0tJcTF4?=
+ =?utf-8?B?OVNPOXB1cXNaeG05WElsaWlBNFF0MEJ5aXpTZTB5U1p6dG11bE54cGFwVGNp?=
+ =?utf-8?B?citmaFVIUmJMNzdFMnVWNmtkR1BXVkQxQ0YxQWtwa05uc0cxL3F5aW9mOGxU?=
+ =?utf-8?B?NjluNEp3dkdzMzR0b3llYUtzMUxzbzNmVXlrc3lIeHBoSVczVVVzVjAxZ3Fk?=
+ =?utf-8?B?cU03eVdjNlJ2U28yK21WUDkyV1B6MWRpdzcvc0VieEtNbEFnRi96WFpudzVk?=
+ =?utf-8?B?RXJxNVRrQ0w2ajRmVk9ubVRPT1JmUDlCeGFkN3ZCeE1CQmF3eldudjM0R3Vh?=
+ =?utf-8?B?eWxvcWtqbkJTeFBuWFBOTStIR0Z5RXhDMHhSamgwZVRsMXRaMnlla0V0TFBr?=
+ =?utf-8?Q?ZUXgyATZ2Cj+HTa4Havgh0YIMd6oGLjTRXz5qY8c6xObW?=
+X-MS-Exchange-AntiSpam-MessageData-1: eZDlR0FeM14Icg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53040a37-d9a8-4d72-0ce7-08df504156fb
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6862.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:54:10.3698 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:56:07.5522 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NUeTp5XYkEyngFI6gpgtt4easlbp0dC5YyG4hGAHrCu6qenW7dJhg9tZaGiA42r8PVp8wYXBMeq6A+EztNIkiu5nKgqt3K6ogiDMPLpl6OZAYYqxWb0sE7yYdRokYRSK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB9873
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: qT0U1e6SKelyBhE2KCx2kyiOzUMav8wyU2NLRDy8SMUDS4o9PM1tLmqFlOERof3/fvDUmtyA6vtEdNUnP5ayJw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999144
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -171,142 +140,58 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:49:01PM -0800, Matthew Brost wrote:
->Add observability for the page defragmentation worker.
+On Mon Nov 30, 2026 at 10:07 PM JST, Gary Guo wrote:
+> From: Gary Guo <gary@garyguo.net>
 >
->Introduce four primary-GT statistics counters: defrag_added_count
->(BOs queued onto the defrag list after being backed at a sub-optimal
->page order), defrag_success_count (BOs fully re-backed at the beneficial
->order), defrag_partial_success_count (BOs only partially re-backed at the
->beneficial order) defrag_failed_count (attempts that failed and left the
->BO on its original backing) and defrag_mb_moved. The
->ineligible/already-removed fast path is intentionally not counted as
->either success or failure.
+> Migrate users of the Nova's internal `num` module over to the
+> `kernel::num::casts` instead. `FromSafeCast` and `IntoSafeCast` are
+> migrated to the same-named traits or their `Arch` variant; `uX_as_uY`
+> methods are migrated to `FromSafeCast`/`IntoSafeCast` outside const
+> contexts and migrated to `cv!` macro inside const context.
 >
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Assisted-by: LLM
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
->---
-> drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
-> drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
-> drivers/gpu/drm/xe/xe_gt_stats_types.h | 17 +++++++++++++++++
-> 3 files changed, 39 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
->index 37d13c7a715c..417a94432458 100644
->--- a/drivers/gpu/drm/xe/xe_bo.c
->+++ b/drivers/gpu/drm/xe/xe_bo.c
->@@ -28,6 +28,7 @@
-> #include "xe_dma_buf.h"
-> #include "xe_drm_client.h"
-> #include "xe_ggtt.h"
->+#include "xe_gt_stats.h"
-> #include "xe_map.h"
-> #include "xe_migrate.h"
-> #include "xe_mmio_gem.h"
->@@ -1365,6 +1366,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
-> 			if (kick)
-> 				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-> 			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
->+			xe_gt_stats_incr(xe_root_mmio_gt(xe),
->+					 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
-> 		}
-> 	}
->
->@@ -1482,8 +1485,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
-> 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
->
->-	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
->+	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
-> 		*needs_more = true;
->+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
->+				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
->+				 1);
->+	} else {
->+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
->+				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
->+				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
->+	}
->+
->+	if (!ret)
->+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
->+				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
->+				 *consumed >> 20);
->
-> unlock:
-> 	xe_bo_unlock(bo);
->diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
->index 2a40924660ee..5ab0a9fa09dc 100644
->--- a/drivers/gpu/drm/xe/xe_gt_stats.c
->+++ b/drivers/gpu/drm/xe/xe_gt_stats.c
->@@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
-> 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
-> 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
-> 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
->+	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
->+	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
->+	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
->+	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
->+	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
-> };
->
-> /**
->diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
->index 24abeb9f2137..40f83a77ce31 100644
->--- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
->+++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
->@@ -137,6 +137,18 @@
->  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
->  *   aborted.
->  *
->+ * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
->+ *   page defragmentation list after being backed at a sub-optimal page order.
->+ * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
->+ *   re-backed a buffer object at the beneficial page order.
->+ * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
->+ *   partially re-backed a buffer object at the beneficial page order.
->+ * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
->+ *   re-back a buffer object at the beneficial page order.
->+ * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
->+ *   re-backing buffer objects at the beneficial page order. Chunks borrowed
->+ *   from the old backing for free are not counted.
->+ *
->  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
->  *
->  * See Documentation/gpu/xe/xe_gt_stats.rst.
->@@ -203,6 +215,11 @@ enum xe_gt_stats_id {
-> 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
-> 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
-> 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
->+	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
->+	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
->+	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
->+	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
->+	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
+> Signed-off-by: Gary Guo <gary@garyguo.net>
+> ---
+>  drivers/gpu/nova-core/falcon.rs                    |   2 +-
+>  drivers/gpu/nova-core/falcon/fsp.rs                |   4 +-
+>  drivers/gpu/nova-core/fb.rs                        |   2 +-
+>  drivers/gpu/nova-core/firmware.rs                  |   2 +-
+>  drivers/gpu/nova-core/firmware/booter.rs           |   2 +-
+>  drivers/gpu/nova-core/firmware/fwsec.rs            |   2 +-
+>  drivers/gpu/nova-core/firmware/fwsec/bootloader.rs |   2 +-
+>  drivers/gpu/nova-core/firmware/gen_bootloader.rs   |   2 +-
+>  drivers/gpu/nova-core/firmware/gsp.rs              |   2 +-
+>  drivers/gpu/nova-core/firmware/radix3.rs           |   6 +-
+>  drivers/gpu/nova-core/firmware/tlv.rs              |   8 +-
+>  drivers/gpu/nova-core/gsp.rs                       |   4 +-
+>  drivers/gpu/nova-core/gsp/cmdq.rs                  |   3 +-
+>  drivers/gpu/nova-core/gsp/fw.rs                    |  14 +-
+>  drivers/gpu/nova-core/gsp/fw/commands.rs           |   2 +-
+>  drivers/gpu/nova-core/gsp/nvkv/decode.rs           |  18 ++-
+>  drivers/gpu/nova-core/gsp/sequencer.rs             |   2 +-
+>  drivers/gpu/nova-core/irq/interrupt_tree.rs        |  20 +--
+>  drivers/gpu/nova-core/mctp.rs                      |   7 +-
+>  drivers/gpu/nova-core/mm/bar_user.rs               |  20 ++-
+>  drivers/gpu/nova-core/mm/pagetable/map.rs          |  18 +--
+>  drivers/gpu/nova-core/mm/pagetable/walk.rs         |  24 ++--
+>  drivers/gpu/nova-core/mm/pramin.rs                 |   7 +-
+>  drivers/gpu/nova-core/mm/vmm.rs                    |  17 +--
+>  drivers/gpu/nova-core/num.rs                       | 158 ---------------=
+------
+>  drivers/gpu/nova-core/vbios.rs                     |   2 +-
+>  26 files changed, 94 insertions(+), 256 deletions(-)
 
-NIT..I thought you were planning to update documentation that all stats
-will be applied to root GT. And also add new 'removed_without_defrag'
-and 'total suboptimal bytes' stats.
+There have been a couple of efforts to do that already (most recent
+being [1] IIRC), but landing it has been tricky and pending on the
+availability of `cv!`.
 
-In anycase,
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+And with all the code landing in Nova at the moment this is going to be
+difficult to apply, actually this already results in lots of conflicts
+on today's drm-rust-next.
 
-> 	/* must be the last entry */
-> 	__XE_GT_STATS_NUM_IDS,
-> };
->-- 
->2.34.1
->
+If we want to get this in soon, I think a good point to land this would
+be after the r000 switch and before we start landing the vGPU patches. I
+can point you to the tree once I have a better idea of what it will look
+like, or I can revive my own patch if you prefer.
+
+[1] https://lore.kernel.org/all/20260828-nova_num-v1-0-e21f17ba4127@nvidia.=
+com/
