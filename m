@@ -2,98 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BC5606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EDB606A331
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nmzPfoJ6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjxyH2jm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 59F6310E20F;
-	Wed,  2 Dec 2026 16:32:07 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 868C510E20F
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:32:00 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bb5b33e2ffso41965e9.1
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 08:32:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229119; cv=none;
- d=google.com; s=arc-20260327;
- b=NwT/NwDEq7wSUZDiQZByJoDScdn4rQV9OzmlnkoT8XireSeBsRMF3Ut61LvC8pRah6
- Hl7eZA4ohkxUqiGhzX1x7tigxvJhqVoJ96z1emn24ZfMGHvG9L7JWEHG6wRukUd/TE0v
- hUr9IfJK/qIQW1bbvHI47kEVTick4Qtfmz7IkOmVHGdop2RCmgFIFYLgn/ZwEO9rYL0Z
- rJ57MVPlrm775+OVqBX8yVmYoxZfwD7UjYIT0AbdE8gp/FDzMfGFLRSCasmlK2HXweyz
- +AhoUiBKaP7muC48m/AStgVK4fzXllim0g234C9CRyf3jybDqlI5ngt9LT80WAvQZixp
- JoUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=r6QLgklH1jg1hV73PN3m4BlF/Fr9rsK7U14CAWiseUw=;
- fh=Ry/3cIMJlRQRGUM4kvMRIh2g0Hf7r/FCP390/Jj4WJo=;
- b=J7t7iHNrAWi9cHrA7s+oR/4y4FmhzdU07F/S/Nk3K8VCf7U73q6bsI8/aXyeTANlaz
- ypI6XMKLrDItwGc9RhT/47MKHg9oJWd8nKDGTPPkbFPvnO45m5H+bctArlz9uK+cXekb
- VkjNBlGGJb9QEcciRUeZQyniokxMLgthL4LPDwH7D62WFoHVlcO4J2mNz/BjK2vNUDt5
- WDky9fhfi61ctR1jnEznJdMO6g4z1IXhOD/zVM1K/K72XJLh+mqUHajF/CM26pfUQtJs
- 8IMVmqDO0K/iLKrjwN1c0vxWi3EY2FWMWTAUGzA6HMAlE9l/brof1dcGQoVl5JdkKXJs
- Lz6A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796229119; x=1796833919;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=r6QLgklH1jg1hV73PN3m4BlF/Fr9rsK7U14CAWiseUw=;
- b=nmzPfoJ6bjjCqEfmc/0BvwjQW/TPYHvttpyIg5CAAunWV3dKtcwlv4mldl4rw3yUAO
- dY6y2Zd9HWvloEo+dg+/WJo8gdmglkioa6YnPk9A5H9BGdqR1oSFSviNrzHJCkm6XFIv
- Zt5aZhq0CGaYnst5nl+d2oLpcpqWdvWoiX8UlwMGoK/PFEKCGvXlzvWn2KxOR+mBL+HK
- c5FvD1pgUMikMSzUZXbcZ3MqyaqT3q0+EYJPUkPDpTG3i6GZZdp/d0jQfVLETeyTut16
- lVZpfjn3zpKn29qIsm4zUrREgu8KjKDnwD/PhtU2Of9KuM2oTxGFqia4PPVOvzY6PUtF
- mrXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796229119; x=1796833919;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=r6QLgklH1jg1hV73PN3m4BlF/Fr9rsK7U14CAWiseUw=;
- b=L8LmABrMm1EZtxjVj1xr4R8nHCV1zMm18o74/RZnTE0W2O0+XOpHWaE2q2KF2ssoqM
- /zPPZo4Jp07PsLZB5CRCiB6vsrzPmxvBEOO5HaTRNm8O6/pTQ/tjOh7xNA/6sr5fkJh1
- nd5fWOJ1TdYGTjLG3l4+RGGD0nXEV4p3FgDyY2eGG6koBbDG6efZIt4AqllvC97n1EBr
- Qqgmsb2HMfCa6WVSnxGYZQVJgDilHVLZOFJW+vI5P/6XwIv4SGDTMcQDgfy/W+c1p3/H
- YK4HThv4l+RGqyV0ebdaLtZnGYlycbUsG97sXy282tr88lIp3PT4bLbLjwy7P4RSWft7
- Kp+A==
-X-Forwarded-Encrypted: i=1;
- AL+hErHwQJg8zOxZ7pjmxybegijgkg5bFhkqSBLaJjdviFqtI+Deke+QRQjdWjgpsohtlkiePpj9aMdjSTE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/jakWl6dUaq7k7i65IEOhKLM1lxpbqM/4sojYWAcT+nAwlvjeE
- V3lUy8jVN2VLLiKKmNqGE4U7z5juSLA2f67eZ1iuhi4TTrb+9MqWMevutaQwE93kaz8+l9L6u9j
- f8431o6BSqg1q8fizoEK3H6N9te88ooEurjUzkGY7
-X-Gm-Gg: AZFdTZcGH5OaRs6J6VbV0TTcErku1q+dDT+zIIpUaqrCoENQKkYG5Nl2db5bCjs3SHF
- gHS8uRHMFCBU+IwnoNqW4GDwfcaWVUMRwxKJ/guw8WSkiI1Ordpfhzp0vXodR6bP9Apov+ZU+6J
- D5zX7W6YYCHqxFJcxtNQsvtE9bB+XqYDkRx+mqsdGTKV5tHL11vvtK0/dRlZ4AZkwm9g3PvgdRr
- ejZWsF8XKPzLRi4Td4NUqZK25PQ7e1nx7X46Zj/xp4/gRcaZDJETj4Xszi1nIiyNUHFafxgdNJR
- 5QnU/m7wGqfwTmDRjblh+5gE4xul0RUPRmNyg9x0rhWVQwqlfW7DjaWYi/TScNOZICdNiQ+/bwN
- qbSgh3BO4RK6Bt1JTGkpgJajSH2gXhGY+9A==
-X-Received: by 2002:a05:600d:864d:20b0:4a1:e7fc:fed3 with SMTP id
- 5b1f17b1804b1-4bbd7a9d021mr761265e9.13.1796229118455; Wed, 02 Dec 2026
- 08:31:58 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261127-tyr-fw-parser-v1-0-8aab2a711f9b@collabora.com>
- <3A70BA02-A671-44DB-B5D3-0D67C88A7785@collabora.com>
-In-Reply-To: <3A70BA02-A671-44DB-B5D3-0D67C88A7785@collabora.com>
-From: Sami Tolvanen <samitolvanen@google.com>
-Date: Wed, 2 Dec 2026 08:31:20 -0800
-X-Gm-Features: Aa3M54p5JQ6_4w-xuBA7FgBmIhINuRHRTDbmeA9FVlMal3gQV6OJUkDV9uau_mM
-Message-ID: <CABCJKucuV=eqW5ueqpGRNsUaoBnrfx01rWp-+BOP5Ua9uLtUJA@mail.gmail.com>
-Subject: Re: [PATCH RESEND 0/3] drm/tyr: KUnit tests and fixes for the
- firmware parser
-To: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: dakr@kernel.org, simona@ffwll.ch, airlied@gmail.com, aliceryhl@google.com, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 59E2110E4E7;
+	Wed,  2 Dec 2026 16:34:43 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 517C210E4E7
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:34:36 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 617C361265;
+ Wed,  2 Dec 2026 16:34:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CCB1F00893;
+ Wed,  2 Dec 2026 16:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796229275;
+ bh=iuiShBTOPgU0YIj90+GJuFA9a9tbtfH7tvED/48CD/4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=QjxyH2jmXqZcCEWenfpv46X+1GoB8EIUOmXAQvFlokaOCCTUDJ6SKlnlyB4EpMHJi
+ wr7uv53CnLQIlKTbBmn0jj+IPtzd2Q3vbE8nEtvTX3mq4go1kiBKpgpUHnAeh+NH1K
+ GVF52rd89LkclHUjGNB5w5kKtY5EPNEyMa2hO8SJRpdGWqJLUYo9/sgeNH/e1Jyz29
+ QpZRYv/5vYKNFJBXK79eKg2tsUOeCTa2ZuyZdecKlO5CmOOjn7lKW/JfMOxtT9AjnX
+ NbxoNxIKXeJS6TFDDSwnL+K8EImzrWqL1ov3xzkK5xVeee+s2rnbwz5L8DupHiX+XL
+ 40m2KBZHSI4gg==
+Message-ID: <sashiko-outbox-246228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 01/16] dt-bindings: display: bridge: Add
+ starfive,jh7110-inno-hdmi-controller
+To: "Michal Wilczynski" <m.wilczynski@samsung.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+ <CGME20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789@eucas1p2.samsung.com>
+ <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 16:34:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,22 +51,81 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, Nov 27, 2026 at 11:40=E2=80=AFAM Daniel Almeida
-<daniel.almeida@collabora.com> wrote:
->
-> Sami,
->
-> Can I add your co-developed-by + sob for patches 2-3?
-> They are basically your fixes + tests
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: display: bridge: interrupts listed before clocks in
+  schema
+--
 
-Sure, feel free to add the tags.
+commit b7f1f6731233256ed32c2274d6c6df764aeb2b97
+Author: Michal Wilczynski <m.wilczynski@samsung.com>
 
-Sami
+dt-bindings: display: bridge: Add starfive,jh7110-inno-hdmi-controller
+
+This commit adds the Device Tree binding schema for the StarFive JH7110
+Innosilicon HDMI controller DRM bridge.
+
+> diff --git a/Documentation/devicetree/bindings/display/bridge/starfive,jh=
+7110-inno-hdmi-controller.yaml b/Documentation/devicetree/bindings/display/=
+bridge/starfive,jh7110-inno-hdmi-controller.yaml
+> new file mode 100644
+> index 0000000000000..2e933aa4c183b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-in=
+no-hdmi-controller.yaml
+> @@ -0,0 +1,120 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: starfive,jh7110-inno-hdmi-controller
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: The HDMI controller main clock
+> +      - description: Audio master clock
+> +      - description: Audio bit clock, from the I2S transmitter
+> +      - description: The pixel clock, generated by the PHY
+> +
+> +  clock-names:
+> +    items:
+> +      - const: pclk
+> +      - const: mclk
+> +      - const: bclk
+> +      - const: pixel
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +  - phys
+> +  - starfive,vout-syscon
+> +  - ports
+
+[Severity: Low]
+In both properties and required, interrupts is listed before clocks and
+clock-names (while the example node below lists clocks and clock-names
+before interrupts).  Could interrupts be placed after clock-names to match
+the canonical DT schema property ordering?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-jh7110-cle=
+an-send-v9-0-6e546abf0ee8@samsung.com?part=3D1
