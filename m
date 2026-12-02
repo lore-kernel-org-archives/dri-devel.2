@@ -2,62 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB4F606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AD8606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B3D2nef9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 12D6710FF27;
-	Wed,  2 Dec 2026 21:35:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9C7C10E63C
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 21:35:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D878E6012A;
- Wed,  2 Dec 2026 21:35:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937031F000C1;
- Wed,  2 Dec 2026 21:35:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796247345;
- bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=ghGWh67Eopp7Exehz8UEog6Uia06/YMc/gFHJV0ahq0tdAK0YoK1HndWYwQj8ftx8
- V3Z4XF2dt90h7P0mOuwMdNrrE1jcU0t2R/cqmwOV5FRgqhKnRjrRm61rWZ8kMFHYK7
- skXcAH48naoSwwhiWiNr+KWhPOsKW8/73bVnQ4NGyBfYNNHBKMaOFvV+6D5C8QCACH
- tr2MdYRXo5KR4H9wBl/zvmOCAHyQShAXEjjBs63RzcLvOIUVK4nlpJiXcNqL4GfyyW
- hE8bwyj69c4xO7Rn0lp+U8HhKNrnSAkYZHCUk/o3JSBqN7lH/aiwpVFj+prT0L1XET
- bpeIZR+9ogYTA==
+	by gabe.freedesktop.org (Postfix) with ESMTP id D37D610E641;
+	Wed,  2 Dec 2026 21:52:29 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AE8B310EAEA;
+ Wed,  2 Dec 2026 21:52:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796248344; x=1827784344;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=y14ejv7FILSDiVBLAvrPYD+e+NnNreRMk5rGLk7I/0k=;
+ b=B3D2nef9pqRJFeZr2Pq407W2YP9wP6hVVyXHcq5Nd3p7mdCxz+SoSyhI
+ 6zoNRE8SS8kY6Ru6bTLCwvg5Dj0AIxd1W3yNOvqrk1J5t2+jThAF0dN4z
+ GkmAP65cgRR4+ttwT4qSlaaa0P+iS/1Q8jvCCBbibLoyJNQ7EK35mcqj9
+ 3CF0ccj4zE23YW+d6kEE5iFf+XNYDR7V8//AX2QBInS/Hx5oX9rkDxcHs
+ sYcpnkokKTLb11JRTo1ppiFhciF8R4dTDudrZcQRhC8R3wMUgETY+DcZw
+ bD//uh8M+GoiHn/5oemJfwb1NitMWOQnJ202x9+imhXk8QCxlxii1tve9 g==;
+X-CSE-ConnectionGUID: olT2spnlReqZySyj3714Rg==
+X-CSE-MsgGUID: mqqyhXLBQUKxqT1Wy9HtEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5035475"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5035475"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:52:22 -0800
+X-CSE-ConnectionGUID: JoLN8knTQKStkzhCLLuWIQ==
+X-CSE-MsgGUID: MFW9Q0miQciy15sFY+6/qA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13659443"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:52:23 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 13:52:22 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:52:22 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.63) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 13:52:22 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DgYuJO1RY/mYd4JFZnfE96BjHsw7HVAIrPhzJ8jQZo9JYeYzBjusdbJt33l/FOSzCxKXdRjivwwpi75BIp68zYMryUU3CfvEgy1+qufRJ+0m7ozmMt9ERv53H/rlGMi8nLmigxD8BcLvUiiug20uMLB5EhmZrU/nqkgrOYRfCxFHocQkmdnBImne/v+CPLCGYsNgghHNWCfjYy0v7JfNvxbGA8oZ4eSX8vdcJEMNK2FXiFUZTw5zjObQ4cbHN4anGacJGXu9L0pC7gpIvSv7I2X9j5xwPlGZPXAwjqzue9vp1clR1WhMfmd91G5kJNwGx86JaT9LCCIp8/CYKD0ByQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oKZ0w39QbcnJCvlMA72iPMlPg2gI8OgCsgjrvncIyqY=;
+ b=yIVNIv2oXqNibgEp4EQlyR3gzAVCKfK4PgX9ftCK1qj5tOdqcMyFr/DMI6iGfMEp2N9/SSIw5yZ7dY+WgA55qXFhXT8QzlhanjbwoLRqCDsHUGrNGNyQEqZbosm79iP4rMUGB2c1BmgqXFy5IOyRb82S4D0et1YcyGWn0XakHEIjCFbYRlr5Cx3/PlUZIR/iHcDZtfveKzlRFpvyMpB3LyDq7WBwohVxFjR/0dswC/fT/i5zzXfJxmj0y675qgv0oPz8ZeG78gYfiNduXeMxNBkAdq0ZxpLrZe1vRYB3ur55Os3d6AhZZdlMbwOwad2zcCT6vLTjsUUJZG73gGcMug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by DS6PR11MB622039.namprd11.prod.outlook.com (2603:10b6:8:52b::12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 21:52:18 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 21:52:18 +0000
+Date: Wed, 2 Dec 2026 13:52:16 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 21/33] drm/xe: Defrag using out-of-lock page
+ preallocation
+Message-ID: <axCTEAuDA8HXG+Lv@gsse-cloud1.jf.intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-22-matthew.brost@intel.com>
+ <sashiko-outbox-244497@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-244497@kernel.org>
+X-ClientProxiedBy: MW4PR04CA0337.namprd04.prod.outlook.com
+ (2603:10b6:303:8a::12) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 22:35:35 +0100
-Message-Id: <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
-Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-4-xinmengs@nvidia.com>
- <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
-In-Reply-To: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DS6PR11MB622039:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1ee85161-d05b-43fb-3a24-08df50be890f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|261009221727099003|261009220027099003|261009221227099003|261009223327099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|10067099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: LSXs6PSQ9dmmOi4wFuzaDQpWgYKaySPLdQQpHrJlcZQmFJcz7qcInHJ54jeArMC977DfPiDxL/TC4AiO7d+NnsebnrMinbF5KfuC21uMLT2mpqNG/lyewDmdsK+RsHTfaS+9Cy42OqW+V2sotX6geIjw8e7iaFSdFbACWLBFgoOyshxHse/gmQeZsuVWLZtmWG1tzFl/4cwW34eOEyMudsuS+1M6RDV8lw15xeOnHsy4WnXap+3z2Em+0JsKPECwEP2DFfyAzHv3WIt8vGBbHV+8JofnI54gCyOaWltMr+rwqpnEC2GEo3YWBPtpdsS6JaLc2YSL3X2soVQliMn2U2/73+9otozyXYj4vmtIbH7siA92Cp5IQE7qZMZYeilEfCuGW7tpQq4TV4Q4hTTj4whWHhqfAO6Zfe3OOiudlLZbtSYJSzooWMacZoGddOmTIwjeNSRTm+35onMwFw1V3pO3ZM8JWPZN4iQ8LRC1yLhuF5qqEPIbr+cNmUZyGwadnjJOlDhAW6fnOljdskHgfd7JMCeuCVkXUW0nyWhK6jNYLy1EvFirLP7XVhyxdUEpbykWnGN5Pg0ypPP4/JLsrxze5vG9wTKC6O3aAiJ6dnM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(261009221727099003)(261009220027099003)(261009221227099003)(261009223327099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(10067099003)(261022105027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?s6AEnxxSTI3h9/ozncrf9b0/lZaqZVvAJh8Gh5D6NeerO83EyX+mG7O4sg?=
+ =?iso-8859-1?Q?6+QM9d7Vm5F9daqAvYJtjygnyImqv1qWI31Drr7BqEtrxWDFLCSwUl/Nfa?=
+ =?iso-8859-1?Q?GPpfUtbAaWexqrOJdCmLT8hd2ngj6vNRvFy6La9FkOIJftqkppOt8LSkiW?=
+ =?iso-8859-1?Q?Fcf5KY9hdwVTl2kdLA8Iz0ojNBY3U8Sr/1H4x5NFZHJZUYg5Exon8epiEI?=
+ =?iso-8859-1?Q?DWWVMs/X2/ljnHBN0Pgo9h3BD1t428kk9tgkvs3CBxETUgRRD+QAu16ZQi?=
+ =?iso-8859-1?Q?7TjEr1TMO66ub/7Hpil16hurvlYRrSat29R03fPbKBn2lvNZkIDbZwVFOa?=
+ =?iso-8859-1?Q?+8qqIbbq5lMnzg8VzWbSTiRS206h6MorzXR0zEo799+vdn7rcEmRZB76We?=
+ =?iso-8859-1?Q?ZdC9HC3XjCYTrSK5sFbVmucom728LwWtOHs9m/Q7C8XN7KjlOdHZ8W+00z?=
+ =?iso-8859-1?Q?LHL0pCtTGquHrYsl/tJJ7NKM61bGHe0uAj0aUfOJbj7tbAxSeZvvpMYhJ4?=
+ =?iso-8859-1?Q?L8FUwbKd27XaSavUdxyt1T9gC6ty3H9CN5e6Hb29GnwQr/YSuWIESR021M?=
+ =?iso-8859-1?Q?U9xCaZ0ffL6LdPS5EwkLFKsePpt39W1JGd40sKPWdaQov8saxRwwtuA2Gc?=
+ =?iso-8859-1?Q?OC/9sqEa/oftbYEqhrmEWj1Wp/6Tz55iKEpHRFOnEqgNiMF+qlkJ5aoAva?=
+ =?iso-8859-1?Q?a1N25rwHJ1Sjgg3pUHiWecVOQc1pqLsPME5fPa6Of5bJV0uhKkFreiVMGv?=
+ =?iso-8859-1?Q?kmQ6uzjlt4frNLWrS2vR9B4TJgMiIzXc68/HO+jZ73O3fVpIg2Z0djAkQv?=
+ =?iso-8859-1?Q?qOdvPpaNHXdsNPjXpoLSvex50LbLkKjfGJwVSQb6A3V4MM3ZUsNIXPxNMM?=
+ =?iso-8859-1?Q?G98WII1OpLF3c7Py1hiukBBqvpVzAAVV/MmtrYIP1Yh/BJcHSzS9rmLlwl?=
+ =?iso-8859-1?Q?qGHWNPUK3Pkw9sDUM7mqZiJ1m5yLsbTvqJHqZK83VMb0zuFzlodmd1NZBd?=
+ =?iso-8859-1?Q?QugOFHlPQDo02DTM7aGBOMXnokTrbYI7iSHLPKEXHICfPy22O366pPtppr?=
+ =?iso-8859-1?Q?ykcOv6LhVtReEjjXtALfQMhcvPikhHGLSG15JmlSBz4b0ziJG+SM1yaxnb?=
+ =?iso-8859-1?Q?8ao2xuapX0nvhkwqKmk8uE8uDQzihXti9wGEXMBZa1dY2os1MkpR3JQLAh?=
+ =?iso-8859-1?Q?1r3VQupgzHkJ2fASSHursNsNoKMpNnmI1IfDkiUMQmUt9GJCSwzKBuSVrs?=
+ =?iso-8859-1?Q?5rPToS0yAxngnq414DWohfc3a3D0BMYHsVqYeJYtpDvzYHyYeUnjvF5Boo?=
+ =?iso-8859-1?Q?AEJnXBYDhV3uIb7ANhyipDZ2dytSsKFxnSvoyFFZJ6rvPipmRpEE1H05Oj?=
+ =?iso-8859-1?Q?jb2wqZBsy1YNvsL+Oaxc6Hh3xjCKX/1+nBi4Hq3lTXIZC3ZS1mQRdclEBs?=
+ =?iso-8859-1?Q?AtLhXY7nDKQEP0BIXNGuXMiy6wC7sj76CVTIbK35pEjwjd4r2IBIxoycEx?=
+ =?iso-8859-1?Q?B4RatkT43BSno4AhGNN2o6CXWeDkYQLB7687mMUUHAjZ5DL6uA3/DrSQC1?=
+ =?iso-8859-1?Q?Y3jkZm5a6OiWNV8Ogpnz+8LbdnsP6OIp9xpnxOZCHv7HQDjSmoM6aEctAo?=
+ =?iso-8859-1?Q?RQmoE/ymyPWMBylwXsC2rpSpJb0DeDuIeevlO4KT8jdkYi782OhB1rvSVK?=
+ =?iso-8859-1?Q?ExeooDIdybrqjLjdl6bnC1No7KEj7se3H41rzSn3b+/7gJmORM7n2FxlCH?=
+ =?iso-8859-1?Q?zVlVZwE6kd+c5HJJBULhCJZo2+zY9moJPcN1G3akX7C2dTW6FIU08Ph/Hj?=
+ =?iso-8859-1?Q?makPF68/aOT789k+lHgWvPmCAaUYdaw=3D?=
+X-Exchange-RoutingPolicyChecked: G/f/Fwxu8Tjo/3IT66RzT20wvzKKM/glcGiolo00QUGUP5LOOSuwMk8fbQEuf3jWGVvUbHNv6nm6/dHe1quKHkqE8sPVaeEzc9J8lDQ7FeuOT1afxHTUjAoMZKybAzoS4VldhOlhNu19hCoq5TI5Z5c33mCa+buSQnKVlNe+LRe+Qum0bdv8dKuOQ1jy46DBjlu1PGekc3DKPmSrbgInEBP4YhvkQ7FxeWd91lcuudVvTa7bTvBrYnant+A+7u/7ed7PVhDdeaL5G0aNE+r7MZwrJ95k1QCbzpdP6Z9QXv8gbtDt9Uhg4W6reez8cwt6++0mO/x0yCJDdlktZijNag==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ee85161-d05b-43fb-3a24-08df50be890f
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:52:18.4633 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RsvuYto3NNnGT4Ns6H2RroU9ItY9w2S5b2AELkKjb2N6ox7n6fWUwfoaLJxpC/oE4hE0uEsVy2PzefmLW68uYQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB622039
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,333 +159,165 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 2, 2026 at 5:19 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->> +    /// Handle a VFIO ioctl.
->> +    ///
->> +    /// The default `vfio_pci_core_ioctl()` is available via
->> +    /// [`Device::core_ioctl()`] for delegation.
->> +    ///
->> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
->> +    #[optional]
->> +    fn ioctl<'reg>(
->> +        _dev: &Device<Self, Ioctl>,
->> +        _reg_data: &Self::RegistrationData<'reg>,
->> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
->
-> If the API is from-scratch Rust design I'd actually make this two traits,=
- with
-> these ioctls implemented on `OpenData` as a trait, and the `open_device` =
-and
-> other non-open-data methods only on `RegistrationData`.
+On Wed, Dec 02, 2026 at 12:24:29AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] drm/xe: uninitialized prealloc bag used when want is 0 in
+>   xe_bo_defrag_one()
+> - [Medium] drm/xe: TTM WC/UC page pool bypass in xe_bo_defrag_one()
+>   preallocation
+> - [Low] drm/xe: xe_bo_defrag_one() over-preallocates 2MB chunk on
+>   unaligned or CCS tail
 
-I think we'd still need an Operations trait carrying the type families,
-otherwise we'd probably have to fall back to ForLt if I understand correctl=
-y.
+These are valid but one way around fixed by changes suggest by Sashiko
+on earlier patches.
 
-Either way, I feel like that'd be an additional complication with not much
-benefit.
+Matt
 
-> That said, this isn't too bad either so I guess it's okay.
-
-Yeah, I think it's pretty straightforward as is.
-
->> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
->> +///
->> +/// Callback contexts expose only their matching core helper and cannot=
- be
->> +/// refcounted or shared across threads.
->> +///
->> +/// # Invariants
->> +///
->> +/// In addition to the invariants of `DeviceBase`:
->> +///
->> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_c=
-ore_init_dev()`.
->> +/// - The callback data follows the VFIO registration and first-open/la=
-st-close lifetimes.
->> +///   Open data is destroyed before PCI core close, and registration da=
-ta is
->> +///   released after PCI core unregistration has drained callbacks.
->> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_co=
-re_device, T, Ctx>;
->> +
->> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vd=
-ev) =3D=3D 0);
->> +
->> +impl<T: Operations> Device<T> {
->> +    /// Allocate a VFIO PCI device for subsequent registration.
->> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Sel=
-f>> {
->> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).siz=
-e();
->> +
->> +        // SAFETY: The bound PCI device and static ops are valid. The a=
-llocation
->> +        // includes the full Rust wrapper with kmalloc-compatible size =
-and alignment.
->> +        let raw =3D from_err_ptr(unsafe {
->> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), =
-&Self::OPS)
->> +        })?;
->
-> This doesn't make sure alignment is correct.
-
-It looks correct to me, what do you think is incorrect?
-
-(I think the justification could deal with the fact that _vfio_alloc_device=
-()
-uses kvzalloc(), but the code should be correct.)
-
->> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
->> +
->> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device =
-in this new allocation,
->> +        // which nothing else can access yet. `vfio_pci_core_device` be=
-gins with its
->> +        // `vfio_device`, as asserted above.
->> +        // INVARIANT: The layout and the initialized `raw` are as just =
-described.
->> +        unsafe { Self::init(this.as_ptr()) };
->> +
->> +        // SAFETY: No registration or callbacks can observe this alloca=
-tion yet.
->> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS }=
-;
->> +
->> +        // SAFETY: `this` owns the initial VFIO device reference.
->> +        Ok(unsafe { ARef::from_raw(this) })
->> +    }
->> +}
->>
->> [snip]
->>
->> +
->> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
->> +///
->> +/// The open callback and the implemented I/O callbacks dispatch to `T`=
-; unimplemented I/O
->> +/// callbacks are not installed. Other installed callbacks use VFIO cor=
-e functions or wrappers.
->> +macro_rules! build_ops {
->> +    ($T:ty) =3D> {
->> +        bindings::vfio_device_ops {
->> +            #[allow(clippy::disallowed_methods)]
->> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
->> +            init: Some(bindings::vfio_pci_core_init_dev),
->> +            release: Some(bindings::vfio_pci_core_release_dev),
->> +            open_device: Some(open_device_cb::<$T>),
->> +            close_device: Some(close_device_cb::<$T>),
->> +            ioctl: if <$T>::HAS_IOCTL {
->> +                Some(ioctl_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->
-> None here (and below) means returning EINVAL instead of forwarding to cor=
-e
-> callbacks. Is this what's whated? Most existing vfio pci variant drivers =
-forward
-> un-implemented callbacks.
-
-I suggested this in the last version, as it is consistent with the C API. I=
-f a
-driver wants to forward a callback to the core callback it does that explic=
-itly.
-
-> Perhaps it's worth changing the C side to switch the meaning, but regardl=
-ess we
-> should consider what's actually the desired behaviour when people use Rus=
-t
-> abstraction's trait "provided methods".
-
-I think returning EINVAL for these missing callbacks is intentional, i.e. t=
-he
-core returning EINVAL is valid behavior.
-
->
->> +            read: if <$T>::HAS_READ {
->> +                Some(read_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            write: if <$T>::HAS_WRITE {
->> +                Some(write_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            mmap: if <$T>::HAS_MMAP {
->> +                Some(mmap_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            request: Some(bindings::vfio_pci_core_request),
->> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
->> +                Some(get_region_info_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            match_: Some(bindings::vfio_pci_core_match),
->> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_=
-uuid),
->> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature)=
-,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            bind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind=
-),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            unbind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            detach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_attach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_detach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_detach_ioas: None,
->> +            dma_unmap: None,
->> +        }
->> +    };
->> +}
->> +
->> +/// The registration of a VFIO PCI variant device.
->> +///
->> +/// Owns both the VFIO device reference and the registration data, tyin=
-g
->> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
-istered
->> +/// on construction and unregistered when the `Registration` is dropped=
-.
->> +pub struct Registration<'a, T: Operations> {
->> +    dev: ARef<Device<T>>,
->> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->> +}
->> +
->> +impl<T: Operations> Device<T> {
->> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
->> +
->> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci=
-_device_ops {
->> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
->> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
->> +            Some(get_dmabuf_phys_cb::<T>)
->> +        } else {
->> +            None
->> +        },
->> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
->> +        get_dmabuf_phys: None,
->> +    };
->> +}
->> +
->> +impl<'a, T: Operations> Registration<'a, T> {
->> +    /// Register a previously allocated VFIO PCI device with its callba=
-ck data.
->> +    ///
->> +    /// `dev` must have been allocated for `pdev`, and can be registere=
-d only once. `D` is the
->> +    /// PCI driver bound to `pdev`.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The returned `Registration` must be stored in the bus device pr=
-ivate data of `D`, the
->> +    /// driver bound to `pdev`, and must not be leaked: it has to be dr=
-opped while that driver
->> +    /// is being unbound from `pdev`, or when its probe fails.
->> +    pub unsafe fn new<D: pci::Driver>(
->> +        pdev: &'a pci::Device<device::Core<'_>>,
->> +        dev: &Device<T>,
->> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->> +    ) -> Result<Self> {
->> +        const_assert!(
->> +            D::DRIVER_MANAGED_DMA.is_some(),
->> +            "VFIO drivers must manage DMA ownership"
->> +        );
->> +        const_assert!(
->> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
->> +            "VFIO PCI variant drivers do not support SR-IOV configurati=
-on"
->> +        );
->
-> D has no association with `pci::Device` at all so it can be completely ar=
-bitrary
-> and the checks here don't really serve any soundness purpose.
-
-The unsafe contract currently requires D to be the bound driver, but we can
-avoid relying on that by checking the actual driver. I suggest adding the
-following methods to pci::Device<Bound> instead.
-
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 03b210a21cef..444a791ee534 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -795,6 +795,34 @@ pub fn pci_class(&self) -> Class {
-     }
- }
-=20
-+impl Device<device::Bound> {
-+    /// Returns whether the bound driver manages DMA ownership.
-+    #[inline]
-+    pub fn driver_has_managed_dma(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable=
- while registered.
-+        unsafe { (*driver).driver_managed_dma }
-+    }
-+
-+    /// Returns whether the bound driver provides an SR-IOV configuration =
-callback.
-+    #[inline]
-+    pub fn driver_has_sriov_configure(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `sriov_configure` is immutable wh=
-ile registered.
-+        unsafe { (*driver).sriov_configure }.is_some()
-+    }
-+}
-+
- impl<'a> Device<device::Core<'a>> {
-     /// Returns the total number of VFs, or [`None`] if SR-IOV is not avai=
-lable.
-     #[inline]
-
-We could also have a new type pci::BoundDriver with Opaque<bindings::pci_dr=
-iver>
-having the corresponding methods, but that seems overkill for now.
+> --
+> 
+> commit 02f1b3d24f540fb63f990c585582303a91d27ddc
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Defrag using out-of-lock page preallocation
+> 
+> This commit converts xe_bo_defrag_one() to preallocate beneficial-order
+> pages and apply CPU cache mode changes outside the BO dma-resv lock before
+> validating the buffer object.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index 9725c79af5f1f..3ea90cfb27e41 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -1468,16 +1468,56 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> >  		.defrag_bytes_remaining = budget,
+> >  	};
+> >  	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+> > +	struct ttm_pool *pool = &ttm_bo->bdev->pool;
+> > +	struct ttm_pool_prealloc pp = {};
+> >  	struct ttm_placement placement;
+> >  	struct ttm_place place;
+> > +	enum ttm_caching tt_caching;
+> > +	unsigned int order, want = 0;
+> >  	int ret = 0;
+> >  
+> >  	*consumed = 0;
+> >  	*needs_more = false;
+> >  
+> > +	/*
+> > +	 * Phase 1: under the BO lock, re-check eligibility and estimate how
+> > +	 * many beneficial-order chunks the move will (re)allocate, bounded by
+> > +	 * the run's byte budget. Then drop the lock so the high-order, possibly
+> > +	 * reclaim/compaction stalling allocations happen unlocked.
+> > +	 */
+> > +	xe_bo_lock(bo, false);
+> > +	if (!xe_bo_needs_defrag(bo)) {
+> > +		xe_bo_defrag_remove(bo);
+> > +		xe_bo_unlock(bo);
+> > +		goto out;
+> > +	}
+> > +	tt_caching = bo->ttm.ttm->caching;
+> > +	order = ttm_pool_prealloc_order(pool);
+> > +	if (order && ttm_bo->ttm) {
+> > +		u32 suboptimal = ttm_tt_suboptimal_pages(ttm_bo->ttm);
+> > +		u64 cap = min_t(u64, budget, xe_bo_size(bo)) >> PAGE_SHIFT;
+> > +
+> > +		/* Prealloc only the beneficial-order chunks the move replaces. */
+> > +		want = DIV_ROUND_UP_ULL(min_t(u64, suboptimal, cap), 1UL << order);
+> 
+> [Severity: Low]
+> Does DIV_ROUND_UP_ULL() over-preallocate an extra beneficial-order chunk
+> when the BO has an unaligned trailing tail or FlatCCS extra_pages?
+> 
+> __ttm_pool_alloc() counts every chunk with it.order < it.beneficial_order
+> in nr_suboptimal_pages, including any trailing pages where the remaining
+> size is smaller than 1 << order.  During a defrag move,
+> ttm_pool_iter_reuse_old() always harvests that sub-beneficial tail from
+> defrag_old_tt rather than consuming a preallocated beneficial-order chunk:
+> 
+> drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_iter_reuse_old() {
+>     ...
+> 	if (harvest_order < it->beneficial_order &&
+> 	    it->order >= it->beneficial_order)
+> 		return TTM_POOL_ITER_FILL;
+>     ...
+> }
+> 
+> Rounding suboptimal up by 1 << order allocates and cache-converts an extra
+> 2MB chunk that __ttm_pool_alloc() cannot consume and that
+> ttm_pool_prealloc_fini() immediately restores to write-back and frees.
+> 
+> > +	}
+> > +	xe_bo_unlock(bo);
+> > +
+> > +	/* Phase 2: preallocate outside the lock; */
+> > +	if (want) {
+> > +		ret = ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
+> > +		if (ret || !pp.count) {
+> > +			ret = ret ?: -ENOMEM;
+> > +			xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +					 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
+> > +			goto out_err;
+> > +		}
+> > +	}
+> 
+> [Severity: Medium]
+> Does preallocating via ttm_pool_prealloc_fill() bypass the TTM
+> write-combined and uncached page pools?
+> 
+> Previously, ttm_bo_validate() ran with ctx.prealloc == NULL, so
+> ttm_pool_iter_acquire_page() drew pre-cached beneficial-order pages from
+> ttm_pool_select_type() / ttm_pool_type_take() before falling back to
+> ttm_pool_alloc_page().  Unlike ttm_pool_prealloc_fill_full() (which calls
+> ttm_pool_take_page()), ttm_pool_prealloc_fill() calls
+> ttm_pool_alloc_page() directly and then runs
+> ttm_pool_prealloc_apply_caching(), while ttm_pool_prealloc_fini() frees
+> unconsumed pages back to the buddy allocator via ttm_pool_free_page().
+> 
+> For write-combined or uncached BOs on x86, defragmentation now ignores
+> idle beneficial-order pages already sitting in the TTM pool, forcing fresh
+> order-9 buddy allocations and synchronous cross-CPU PAT/TLB shootdowns via
+> set_pages_array_wc() or failing with -ENOMEM when buddy allocation fails.
+> 
+> > +
+> > +	/*
+> > +	 * Phase 3: re-take the lock, re-check, and validate using the prealloc.
+> > +	 */
+> >  	xe_bo_lock(bo, false);
+> >  
+> > -	/* Re-check eligibility under the BO lock. */
+> >  	if (!xe_bo_needs_defrag(bo)) {
+> >  		xe_bo_defrag_remove(bo);
+> >  		goto unlock;
+> > @@ -1487,6 +1527,7 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> >  	place.flags |= TTM_PL_FLAG_TEMPORARY;
+> >  	placement.num_placement = 1;
+> >  	placement.placement = &place;
+> > +	ctx.prealloc = &pp;
+> 
+> [Severity: Medium]
+> If want is 0, ttm_pool_prealloc_fill() is skipped and pp remains
+> zero-initialized with pp.caching == ttm_uncached.  Won't passing
+> ctx.prealloc = &pp to ttm_bo_validate() then trigger WARN_ON(ctx->prealloc
+> && ctx->prealloc->caching != tt->caching) in ttm_pool_alloc() and fail
+> with -EINVAL?
+> 
+> A populated TT can have TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED set while
+> ttm_tt_suboptimal_pages() is 0 after a swap-in retry in
+> ttm_pool_restore_and_alloc(), because ttm_pool_restore_commit() snapshots
+> restore->snapshot_alloc before __ttm_pool_alloc() increments
+> alloc->nr_suboptimal_pages and retry does not clear
+> TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  When this happens on a
+> ttm_cached or ttm_write_combined BO, ttm_bo_validate() fails with -EINVAL
+> and leaves the BO at the head of xe->mem.defrag.list, blocking
+> defragmentation of all BOs behind it and repeating the warning on every
+> worker run.  Setting ctx.prealloc = want ? &pp : NULL (or initializing
+> pp.caching = tt_caching) avoids this.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=21
