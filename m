@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AB2606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5579B606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZBGKMun
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQySQofe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67EF111206D;
-	Wed,  2 Dec 2026 09:59:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B421111206E;
+	Wed,  2 Dec 2026 09:59:18 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 976AA11206E
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:58:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5830011206E
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:59:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CF64D621C8;
- Wed,  2 Dec 2026 09:58:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480321F00896;
- Wed,  2 Dec 2026 09:58:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 6C37D60230;
+ Wed,  2 Dec 2026 09:59:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E791F00932;
+ Wed,  2 Dec 2026 09:58:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796205536;
- bh=DVvKnACCPIbXoftzLqwTdEpAa0pbz37DTaaBpcYI1JY=;
+ s=k20260515; t=1796205551;
+ bh=dnpQ8zSMU3H0VfVYgfPb6tYONdYU3BxYdzvURjuOHG4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=YZBGKMunYVR0xwWf8bFeMGg6BZlEIgymTuS8RbpYO8064fe0FQUv3iKR54mGkAMjk
- 7r7koCj1klfSjk7EVI6Z19aQ6fw/Y7xJjiX9eiqcq+nc9CvRIiOyzPsTDK/AZJdbqT
- IGjEDb1LTR+R9l0c8/rfmBreMd6yYlFqb+Z9p6Hu1dmUchMpoTFlUzK1P5C/yXVAz7
- LfgWOx1quj2+u0VvQ4gaq9/n/WOAupb20kuoX+7u1MfTyNx1jIjRsVxKvj1B+h3dr5
- t6MfjwgaI60kwbxZTJxFTOkDdJ+MWETgu/MZUWwJ2/W4E1yA9bfUp0qg53DqD78+m+
- P9aZBc15yoFsA==
+ b=GQySQofeb3L+K/KFU9i3cQDwVm3RQS5/xnoQaVsn3rTh085MlBZGokUxBs9nIqDtK
+ Q/LxVtIJ92dkevXxu7szqIosDvx1IR53BodL/hhEDr5oj7ujhiotB6O+4KFhCBKAV5
+ 9H5IG25VwoZN/T8SBE0EHY3ZykkHp5zLvHSR0bpzpdaGfDd191o61iLkQOieonYgs5
+ 5aFq9AW6b2przJ2jvJA/BOHWXDawoqNyFM5iBWjIkcaZ0/pJjbGJL/yknHKWTcODHx
+ V+JymO/Z/Ztl84ruQAxV5RUIPJZzM2IxTv9PwqWB21KVhAgbYqtO1IgepudgBag+oE
+ fn2A1wEoT2EgQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v11 17/23] dma-direct: Align CoCo shared DMA allocations to
- the shared granule size
-Date: Wed,  2 Dec 2026 15:24:40 +0530
-Message-ID: <20261202095446.2029567-18-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 18/23] swiotlb: Align shared IO TLB pools to the shared
+ granule size
+Date: Wed,  2 Dec 2026 15:24:41 +0530
+Message-ID: <20261202095446.2029567-19-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -86,199 +86,147 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the common CoCo shared-memory helpers for allocations backed
-directly by CMA or the page allocator. Round the backing allocation to a
-whole shared granule and pass the resolved shared-allocation attribute
-through the DMA contiguous allocator so it can enforce the mandatory
-alignment.
+Align and size the early memblock pool to the common CoCo shared
+granule. Use the same rounded extent when the pool is transitioned and
+when it is released. Leave the slot count unchanged: any rounded tail
+belongs to the pool allocation but is not advertised as allocatable
+SWIOTLB space.
 
-Repeat granule rounding before freeing direct allocations so the
-transition back to private memory and dma_free_contiguous() cover
-exactly the range acquired by the allocation path.
+Round late and dynamic shared pool allocations to the sharing granule
+and prevent allocation retries from reducing them below that granule.
+Apply the same rounding when releasing their backing pages.
 
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/direct.c | 55 +++++++++++++++++++++++++++++++++++----------
- 1 file changed, 43 insertions(+), 12 deletions(-)
+ kernel/dma/swiotlb.c | 35 ++++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 77ada1f92ca6..c877df9873f2 100644
---- a/kernel/dma/direct.c
-+++ b/kernel/dma/direct.c
-@@ -11,10 +11,10 @@
- #include <linux/scatterlist.h>
- #include <linux/pfn.h>
- #include <linux/vmalloc.h>
--#include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/pci-p2pdma.h>
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 786954bc5e6a..2421efb4436a 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -22,6 +22,7 @@
+ 
+ #include <linux/cache.h>
  #include <linux/cc_platform.h>
 +#include <linux/cc_shared.h>
+ #include <linux/ctype.h>
+ #include <linux/debugfs.h>
+ #include <linux/dma-direct.h>
+@@ -368,7 +369,8 @@ void __init swiotlb_update_mem_attributes(void)
  
- #include "direct.h"
- 
-@@ -85,7 +85,7 @@ static int dma_set_decrypted(struct device *dev, void *vaddr, size_t size)
- {
- 	int ret;
- 
--	ret = set_memory_decrypted((unsigned long)vaddr, PFN_UP(size));
-+	ret = cc_make_shared(vaddr, size);
- 	if (ret)
- 		pr_warn_ratelimited("leaking DMA memory that can't be decrypted\n");
- 	return ret;
-@@ -95,7 +95,7 @@ static int dma_set_encrypted(struct device *dev, void *vaddr, size_t size)
- {
- 	int ret;
- 
--	ret = set_memory_encrypted((unsigned long)vaddr, PFN_UP(size));
-+	ret = cc_make_private(vaddr, size);
- 	if (ret)
- 		pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
- 	return ret;
-@@ -115,7 +115,7 @@ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
- }
- 
- static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
--		gfp_t gfp, bool allow_highmem)
-+		gfp_t gfp, bool allow_highmem, unsigned long attrs)
- {
- 	int node = dev_to_node(dev);
- 	struct page *page;
-@@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
- 	WARN_ON_ONCE(!PAGE_ALIGNED(size));
- 
- 	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
--	page = dma_alloc_contiguous(dev, size, gfp, 0);
-+	page = dma_alloc_contiguous(dev, size, gfp, attrs);
- 	if (page) {
- 		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
- 		    (allow_highmem || !PageHighMem(page)))
-@@ -202,7 +202,7 @@ static void *dma_direct_alloc_no_mapping(struct device *dev, size_t size,
- {
- 	struct page *page;
- 
--	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true);
-+	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, true, 0);
- 	if (!page)
- 		return NULL;
- 
-@@ -223,6 +223,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 	bool remap = false, set_uncached = false;
- 	bool mark_mem_decrypt = false;
- 	bool allow_highmem = true;
-+	size_t shared_size;
- 	struct page *page;
- 	void *cpu_addr;
- 
-@@ -302,8 +303,16 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		return NULL;
- 	}
- 
-+	if (mark_mem_decrypt) {
-+		if (cc_shared_round_size(size, &shared_size))
-+			return NULL;
+ 	if (!mem->nslabs || mem->late_alloc)
+ 		return;
+-	bytes = PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT);
 +
-+		size = shared_size;
-+	}
-+
- 	/* we always manually zero the memory once we are done */
--	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO, allow_highmem);
-+	page = __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
-+					allow_highmem, attrs);
- 	if (!page)
- 		return NULL;
++	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
-@@ -322,7 +331,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		void *lm_addr;
- 
- 		lm_addr = page_address(page);
--		if (set_memory_decrypted((unsigned long)lm_addr, PFN_UP(size)))
-+		if (dma_set_decrypted(dev, lm_addr, size))
- 			goto out_leak_pages;
- 	}
- 
-@@ -381,6 +390,7 @@ void dma_direct_free(struct device *dev, size_t size,
- 	phys_addr_t phys;
- 	bool mark_mem_encrypted = false;
- 	struct io_tlb_pool *swiotlb_pool;
-+	size_t shared_size;
- 	unsigned int page_order = get_order(size);
+ 	if (io_tlb_default_mem.cc_shared) {
+ 		int ret;
+@@ -435,8 +437,8 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 		unsigned int flags,
+ 		int (*remap)(void *tlb, unsigned long nslabs))
+ {
+-	size_t bytes = PAGE_ALIGN(nslabs << IO_TLB_SHIFT);
+ 	void *tlb;
++	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
  	/*
-@@ -424,6 +434,13 @@ void dma_direct_free(struct device *dev, size_t size,
- 		/* Swiotlb doesn't need a page attribute update on free */
- 		mark_mem_encrypted = false;
+ 	 * By default allocate the bounce buffer memory from low memory, but
+@@ -444,9 +446,9 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 	 * memory encryption.
+ 	 */
+ 	if (flags & SWIOTLB_ANY)
+-		tlb = memblock_alloc(bytes, PAGE_SIZE);
++		tlb = memblock_alloc(bytes, cc_shared_granule_size());
+ 	else
+-		tlb = memblock_alloc_low(bytes, PAGE_SIZE);
++		tlb = memblock_alloc_low(bytes, cc_shared_granule_size());
  
-+	if (mark_mem_encrypted) {
-+		if (WARN_ON_ONCE(cc_shared_round_size(size, &shared_size)))
-+			return;
-+
-+		size = shared_size;
-+	}
-+
- 	if (is_vmalloc_addr(cpu_addr)) {
- 		vunmap(cpu_addr);
- 	} else {
-@@ -435,10 +452,8 @@ void dma_direct_free(struct device *dev, size_t size,
- 		void *lm_addr;
- 
- 		lm_addr = phys_to_virt(phys);
--		if (set_memory_encrypted((unsigned long)lm_addr, PFN_UP(size))) {
--			pr_warn_ratelimited("leaking DMA memory that can't be re-encrypted\n");
-+		if (dma_set_encrypted(dev, lm_addr, size))
- 			return;
--		}
+ 	if (!tlb) {
+ 		pr_warn("%s: Failed to allocate %zu bytes tlb structure\n",
+@@ -455,7 +457,7 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
  	}
  
- 	if (swiotlb_pool)
-@@ -451,6 +466,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 		dma_addr_t *dma_handle, enum dma_data_direction dir, gfp_t gfp)
+ 	if (remap && remap(tlb, nslabs) < 0) {
+-		memblock_free(tlb, PAGE_ALIGN(bytes));
++		memblock_free(tlb, bytes);
+ 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+ 		return NULL;
+ 	}
+@@ -577,7 +579,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		swiotlb_adjust_nareas(num_possible_cpus());
+ 
+ retry:
+-	order = get_order(nslabs << IO_TLB_SHIFT);
++	order = get_order(ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size()));
+ 	nslabs = SLABS_PER_PAGE << order;
+ 
+ 	while ((SLABS_PER_PAGE << order) > IO_TLB_MIN_SLABS) {
+@@ -586,6 +588,9 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		if (vstart)
+ 			break;
+ 		order--;
++		if (order < get_order(cc_shared_granule_size()))
++			break;
++
+ 		nslabs = SLABS_PER_PAGE << order;
+ 		retried = true;
+ 	}
+@@ -599,8 +604,13 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		free_pages((unsigned long)vstart, order);
+ 
+ 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+-		if (nslabs < IO_TLB_MIN_SLABS)
++		if (nslabs <= IO_TLB_MIN_SLABS)
+ 			return rc;
++
++		/* Avoid infinite loop */
++		if (WARN_ON(nslabs < (cc_shared_granule_size() >> IO_TLB_SHIFT)))
++			return rc;
++
+ 		retried = true;
+ 		goto retry;
+ 	}
+@@ -677,7 +687,7 @@ void __init swiotlb_exit(void)
+ 	io_tlb_default_mem.nslabs = 0;
+ #endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+-	tbl_size = PAGE_ALIGN(mem->end - mem->start);
++	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
+ 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+@@ -721,12 +731,16 @@ void __init swiotlb_exit(void)
+ static struct page *alloc_dma_pages(gfp_t gfp, size_t bytes,
+ 		u64 phys_limit, unsigned long attrs)
  {
- 	unsigned long attrs = 0;
-+	size_t shared_size;
+-	unsigned int order = get_order(bytes);
+ 	bool cc_shared = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
++	unsigned int order;
  	struct page *page;
- 	void *cpu_addr;
- 	bool mark_mem_decrypt;
-@@ -474,7 +490,14 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 		goto setup_page;
- 	}
+ 	phys_addr_t paddr;
+ 	void *vaddr;
  
--	page = __dma_direct_alloc_pages(dev, size, gfp, false);
-+	if (mark_mem_decrypt) {
-+		if (cc_shared_round_size(size, &shared_size))
-+			return NULL;
++	if (cc_shared)
++		bytes = ALIGN(bytes, cc_shared_granule_size());
 +
-+		size = shared_size;
-+	}
-+
-+	page = __dma_direct_alloc_pages(dev, size, gfp, false, attrs);
++	order = get_order(bytes);
+ 	page = alloc_pages(gfp, order);
  	if (!page)
  		return NULL;
- 
-@@ -501,6 +524,7 @@ void dma_direct_free_pages(struct device *dev, size_t size,
- 	phys_addr_t phys;
- 	void *vaddr = page_address(page);
- 	struct io_tlb_pool *swiotlb_pool;
-+	size_t shared_size;
- 	/*
- 	 * if the device had requested for an unencrypted buffer,
- 	 * convert it to encrypted on free
-@@ -517,6 +541,13 @@ void dma_direct_free_pages(struct device *dev, size_t size,
- 	if (swiotlb_pool)
- 		mark_mem_encrypted = false;
- 
-+	if (mark_mem_encrypted) {
-+		if (WARN_ON_ONCE(cc_shared_round_size(size, &shared_size)))
-+			return;
-+
-+		size = shared_size;
-+	}
-+
- 	if (mark_mem_encrypted && dma_set_encrypted(dev, vaddr, size))
+@@ -817,6 +831,9 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 	    dma_free_from_pool(NULL, vaddr, bytes))
  		return;
  
++	if (cc_shared)
++		bytes = ALIGN(bytes, cc_shared_granule_size());
++
+ 	/* Intentional leak if pages cannot be encrypted again. */
+ 	if (!cc_shared ||
+ 	    !set_memory_encrypted((unsigned long)vaddr, PFN_UP(bytes)))
 -- 
 2.43.0
 
