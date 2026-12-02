@@ -2,139 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2877606A323
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BF9606A6B5
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=rtaHsncJ
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fFHahtd5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 05E4B10E403;
-	Wed,  2 Dec 2026 16:19:59 +0000 (UTC)
-Received: from LO0P265CU003.outbound.protection.outlook.com
- (mail-uksouthazon11022136.outbound.protection.outlook.com [52.101.96.136])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54E8D10E259
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:19:52 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZNgK9Za4vxfxPAvGAx5MqBzG4HkXGmLZk7oQLd5kO/I/khO8fCSdh4H+Dp69qQAABmalywcCR9OnomkoYgJ0WVvHvzrjFoPbctEYxGITwOHQvKn6tgBL0GKwXYOcUgTzxdNlLoqhTJDpvUyYU8Gs/4+YbYjyPZA/ynKDhaFXNEEgkaOcY2QJhbrm1I1H2uHnv6HXv97Np1SosB88C7PQKdj1bZ5GApLwc21jEJpv/3BsMXOlYvjr0UVRr8m0zdxd2NKWkSYWXf7+2/B6sAM3F/U1vVoaAOOCIFhJCl7Z6TRiNWbwxfvX1wat8WkOckqiU+oIxWycU9LrP/7YQQpTvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nHD81jToijdm7C9Mmdc2IfpcyMlCeou40ImlFHajj84=;
- b=YCA6Ap2X1myh5LWHIkmyN6EodNg+7SFwhSP1Zhme1fLythT99YraZs9V2Zg+JvVtpBjSui2K2L7hTj6+o0WAil9EKtJcjL6x8HHQjg8j51ujJdugjUDQ7hFCdVx0k7uKvSG1Ce92FV77QmIdLHfOW5YEYc1EAf1shUB5w3ep95x5sen5OWM6KJ2ss+h2FQbWbWhyfdxKFMjChgwvWd/DHumtTczsruQZzQ5b+oaDck4KwrqNb83nymdIIW3k9aq6zauSL5zqcZQJIUxJrNQmnDd3WEuZA4g36vlQ6g48nsw7IrEzHXslC3Um+LWu13pIassts0ft/JcNLhY5Ro836Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nHD81jToijdm7C9Mmdc2IfpcyMlCeou40ImlFHajj84=;
- b=rtaHsncJOIbsuxvqg086bOtw025a7nnbG3q0epF0JYZWEtmWOfjeJabYQQ3z7PnSSczTJHtmIH0B/JEnAl/u8fLibwSP7UeIW5vqefo0hgNtwzi11wSTK4ySQ9wuHYAX8cwHam2qLC+YMRHzgr9RAfIU6OuZyvylbr1ulsKCtXU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWYP265MB9334.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:29b::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:19:48 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 16:19:48 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 16:19:47 +0000
-Message-Id: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
-From: "Gary Guo" <gary@garyguo.net>
-To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-4-xinmengs@nvidia.com>
-In-Reply-To: <20261127224928.1511382-4-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO4P265CA0274.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:37a::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B5F6310E5BB;
+	Wed,  2 Dec 2026 16:28:19 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AE34E1122A1
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:28:12 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261202162810euoutp0164923752619439bb2a00effb8ada5eae~tfKjRE8i50985009850euoutp01D;
+ Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261202162810euoutp0164923752619439bb2a00effb8ada5eae~tfKjRE8i50985009850euoutp01D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796228890;
+ bh=hrK/p8z3yX8P1svwyooPoLQIfxCPXNOqDOgFkjL4wSk=;
+ h=From:Subject:Date:To:Cc:References:From;
+ b=fFHahtd5+NFj46icU8n/kMVNBuoUuOE0F3Pqgv0qq4BSdApY4LHLyj/+IfxISCOO4
+ sqOuiwesyZnjd3W+FkZILL5cJl8TSPCfa9JQNzwsK8AEAwQxu2xlF1tPAwOFM/4E9e
+ Z7FXKNaINHZu/TpaeP+016L8qUeZOCFeM5haR4I0=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59~tfKi02PNr2380423804eucas1p2I;
+ Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+ [106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261202162808eusmtip27487fe65c63d05be7e4668820dc09101~tfKg8AnhW1198611986eusmtip2p;
+ Wed,  2 Dec 2026 16:28:08 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Subject: [PATCH v9 00/16] drm: starfive: jh7110: Enable display subsystem
+Date: Wed, 02 Dec 2026 17:27:58 +0100
+Message-Id: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWYP265MB9334:EE_
-X-MS-Office365-Filtering-Correlation-Id: a0c8cb07-a215-4eb3-e215-08df509015e7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|7416014|376014|10070799003|4143699003|5023799004|18002099003|6133799003|261009223027099003|3023799007|22082099003|260925021911599003|56012099006|10067099003|260925022911599003|260925021311599003|261102130727099003|261021123027099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: p529jj35DY/x8Tddg0/18Zams0ZubjH39XKRIPl5bfrPxCxtnsZ5Quq+DbNTQ9Xj7G6mSW8y3xYlPhTI8TY9+nx+vusIfV0YFdHcxudCljXcrFfAsGa3Nt5O+32TvVJmZ1rVIjGyOSe9+QJCWIJFQPobem3Q0gxdpWNv95oKnZJ+F545tMhKa8xn5bKq/3CTLfL927u9++TNcYpp08f6QPrr8/UYBOo3RocQgEc4bcRt8FlalDUpC/CkvQNcUoZDuacyup0Nc1rao8UpuNgSHA6qq6ZuKPz+9hH/hytJLrxZugqJShkP+d37iuKM45+HFLNRbP/dNj7tEuApyVoTOqm6tIocc76sg10xlwLseM1WoMnjJQyd/XkZC032f3+Xxa/XtveU2HwLnOtI5rvIOsr5As/b5i/5Y+WgEnrsPoCviHjueLwYX0QdBZsQwPyXW1Rjp1j3EBGpHjH7HujXAjAdH1LXEooBjfpeoNOK9Io+Ygr0vIbsUwA1zLeKKHLVTypNi8XJWM/HliHtSuNDR7tuWB2EG1youct79dokXjLtPuaWPQG94xHPPVs21v8NXLjHREATibIjb5dvRUKT7Qjte9sQ6v7RHSh1HHEHMvxJhcSuooxrOaqn/xMCVpBS5CmkGzIuR2gkkTR3yjCeAMJQ5bSEuD24jmSLiR02IQ0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(10070799003)(4143699003)(5023799004)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(261102130727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026140227099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZllzTXpMZmxtM2tJT01BUFhrUDJxelhtcjBqVjZZak9jdnJzU282YkpPOS9I?=
- =?utf-8?B?VzZ1enp5MzJtR3VpM004VFY2S2VScXRJQTl5dkt5b2o2bjFZNkx1eHFSMi9L?=
- =?utf-8?B?UG5RZTJIOTd1ZHd5bmI3ZmNZQlY4R2lRZVBSNHlVbUx5N0Z1cDErbkhpY0Ix?=
- =?utf-8?B?aFFZVCtBNjdsSXRrSThiamc4dDRJNDB1b2hXU1VVUHF0TnNKVWVVQllqOW9q?=
- =?utf-8?B?aVVMUmtpY0U1MWtsYXd5N3k5eUd1OTMrODJiWkx5NFJ1akR1VEJRcXZhNFdL?=
- =?utf-8?B?UDh3U0RLRGlLNjVwb2w1dUU4OGF2NFBpaFYyOXk3S1hSOWZhOGFWRFlNTlpj?=
- =?utf-8?B?ZU1QZWtYdlhkWXVWVU5xZkJYY0JESUtBUUVaL1JCTHROZUFzS0d5cmM5amdN?=
- =?utf-8?B?c0txMkNwbW1DRkE1S2crQlV4ajhGYTg3Rjd4T1VZeERCeU1pTVhHdkljVHBV?=
- =?utf-8?B?RCtUOEZ6TE1lVXpzb1pORWgxV3o1c2tZR2JDb0c0bUFXdEJxYTBNNlVvYldj?=
- =?utf-8?B?Y1FCbWVHdzhqUVZBT0x5em04U2xZNG1Qdmp2QXpyZ1V2RTF1L3hrTkdJRkRE?=
- =?utf-8?B?MHEwNzN2RFc0aU5uaTdpS0FXVjRkSk5ERmxjRDlaaHdkRWE2MDlrQXR2dDZi?=
- =?utf-8?B?MHcxZHVSc3FxUE9QQmlwcmhZcWhGdGVEZVl5TlozRG1XZXlldTNkOGtycDJI?=
- =?utf-8?B?TElFQ1VKM0FiVEY0cDNrSEs5VXhKSW52bW95TWVKSHBPMTJvaWVybUxVSnFp?=
- =?utf-8?B?TUFmR3ZnTkcvQzNqNmFIQlVyZytPMGVaNnQvdE9MQUM3SEMyT29uRlR1dGVB?=
- =?utf-8?B?Q1FMS1U2UVpTZmFubDFUQkd3SnNPNlRMRWlSejdhbU9BWlNEY29VV3RkOFVR?=
- =?utf-8?B?SEJBdUN5bFdJWW9zR1ZTSnJhTWF4OWhlaXhYdUJrWE42MTdFbWNPVnVacVBz?=
- =?utf-8?B?TkIrVnpOb1JNclVBV3gyb0Y2RlZDL0o0cVJBQ01wMC9OZXFGaXY4VHM4YVZW?=
- =?utf-8?B?UkhYeHJQbjVRZEZqaU81cjMwRURwdWxZTFBqVDFvMit6eVVYTWErOTFPM3ND?=
- =?utf-8?B?L1duOFFMSE4wUGVXWW9CVkpKQUdnWEdoZm1jaUplWVYyVVlxdHVPSzNUUm9R?=
- =?utf-8?B?bHg4Q3NKVVJlWnpNWVZoQnVETG9uZWx4NEJtWXVFdmlnRUltQzVtVWV3VVlt?=
- =?utf-8?B?QXVDSHBmTFNySnB6eUIrQ0xNMWdlNEZBMVRhOVdIL0tLVFV0QS9FYjJDZE1u?=
- =?utf-8?B?RmFnaTRaUmZuT1MzSmN1MXdpVVlaYnI5VCt6R0ZpQnFHUXBuY3FQTzRXaisr?=
- =?utf-8?B?UkhMZDZRVnFBb0wyVTdBcnZlM082UXBOY3FuSzJFTFVGMDJGU2pkZkRMM05p?=
- =?utf-8?B?dEEvWXFjcGQ5L0dMNXA3SGYwbTR2QnZLTjVpMU03K0JadEdJc0N5WFFkMzY1?=
- =?utf-8?B?bUFZcENLOUEyaWY0MCt0a2FkZVJCbllpOE4wYXAwMUNHVVFnOTdqYmxHUGhs?=
- =?utf-8?B?VE05UlFqRXJCaCsybmlSZTh3MlpZV25tVkdBTjVwellqb3pSVVBvaTB0OVB0?=
- =?utf-8?B?aWNUU3JhUjZKQ2ZXekxYRVdzUWc0cFdyRjdxS2M4Y253TGMxc3BlQ21XbFpw?=
- =?utf-8?B?My9DS3BsQkpFRXkrMzFQVlVYeDlwb2d1NDJ6MUczNDFuRURpczJrY3hIRS9y?=
- =?utf-8?B?cHdLbi9xMGdDL2JleDFvQlhXaEpXU0ZscVplOFhIeFA3ajZHWk9rYXdackRF?=
- =?utf-8?B?eThicXRWaDZZUHIwcEtpY2M4VGtnOEd1Q3VmY05SOEh1WUhpanJPWWZocjFD?=
- =?utf-8?B?ZU94U2ZLc3JPT2NMYThIam9pQ1VHcHRCQ2lTS0tKaUI3aFlFcndFNlNMWmU3?=
- =?utf-8?B?eHZjL0pXUkNHdlF2OUpsOFM5YmY0Wm41SXdPTTJDTDlhTmdJYnF2K0ltUThG?=
- =?utf-8?B?SWUwZzlVVm5ta3NmdGl4TGdZOWVOWXZmZmdmQlR6UXpnNXhSVzl5TXk3L2hW?=
- =?utf-8?B?aWE5TFBpVSsxZ2pDZFdtR1BqK1RkV0xBbzNVWTZNODFJeUZKajNob0FxYk54?=
- =?utf-8?B?VWIyekFGWUplVFN3cEZ2TTJpT1p5bk8vZWN0ME1TUkliY0xMWmMreUJvZm5U?=
- =?utf-8?B?NmJkelY1MzJvRWE1QWgzbmdqbm52TDhoVlNKTzBycWxzcEk0Zm9GQmlkaVBJ?=
- =?utf-8?B?dmxRY0J3SENueDl3WTY2SDR5cHZlRUtremlNMnFEUDRCKzZBbGNzQnl2dEFY?=
- =?utf-8?B?Q2JxeFpDQzJHMElKbjlCalZkanY2OGZvNzQ1OXRWVHorMDMvQ2Z1OUkzMnM0?=
- =?utf-8?B?b3pGZElTalQ2RTVhQnhqNlZ6ZmZFeFllTHEyZGg5Ym1CeHpUSVVadz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: a0c8cb07-a215-4eb3-e215-08df509015e7
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:19:48.4471 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9b6LZksX0QLpFK+41NWEdYe7U65Eumazot9q7t8DltgPILaScpKtS7oJEL9qgtknoZoT36kd1EesX2sPErPA8w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWYP265MB9334
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAA9HEGsC/4XSS27cMAwG4KsYWkeFRL0or3qPogs9qFhBxk7si
+ dHBIHevJikSNzaQJSXwI0j8V7bQXGlhfXdlM611qdPYCn/XsTSE8Z54za1mIMBIoSR/GJyUgqd
+ HCiNfaMzcZQANUqIAy1rf00yl/nkzf/1u9VCX8zRf3kascHu9aVYg4IG2AhdcKWlRJIw+y59LO
+ C0v4/2PNJ3YzVvVp+GFPjJUM4JIPppYtHf0n3HXfdurURcfyIGTZj9fb+ZLc2ToZhRBumRbICX
+ cG2ZjgD8yTDMQos5IKtnk9ob9MKQ4NmwznPHGa9IqpLI33KchhT0yXDMsFkfBe6ly3Bu4MeDwp
+ tiMTB6sMjmj+bLL63toZnp+afk7vyeHxbAQb/+neu47Y0uKQSvMxWSbRImRYpvibhc2peiYwSc
+ QbJvbvvt3m4+c1XGc+JBPlT8NF46KTCrBakWqb1sc9Epwm6acE58KH6dM3LqQfEAsZGK/yrbF6
+ 1/sugL3TQMAAA==
+X-Change-ID: 20251031-jh7110-clean-send-7d2242118026
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+ <rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+ <p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+ <hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+ Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+ Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+ <kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+ Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+ William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+ <xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+ Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+ Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+ <maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+ Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+ <u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+ <cristian.ciocaltea@collabora.com>,  Conor Dooley
+ <conor.dooley@microchip.com>,  Krzysztof Kozlowski
+ <krzysztof.kozlowski@oss.qualcomm.com>,  Byron Stanoszek
+ <gandalf@winds.org>, Owen O'Hehir <oo.hehir@gmail.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21375;
+ i=m.wilczynski@samsung.com; h=from:subject:message-id;
+ bh=pUwfr/oU8n0hA0Gyzq4BQbjC0iwqpoTL5jZ1wPLEQKA=;
+ b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIt9Z1x81/yyqNSupTqvsi72M0217/uypevVIZ39N
+ n8XLf61saOUhUGMg0FWTJHl7MZoI8l/DE/Ljz/+BTOHlQlkCAMXpwBMZMtlRobD4b4LV3zSSVhQ
+ Feun/dhkgszvh9dVD4tzs/js19ewSlRl+F91RdRk5v2lzzf5qm//ZdkeFSu8euUvpbzW23aWicG
+ qjYwA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+ fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+References: <CGME20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59@eucas1p2.samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,844 +108,402 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
-> From: Danilo Krummrich <dakr@kernel.org>
->
-> Add Rust abstractions for PCI drivers that extend vfio-pci-core with
-> device-specific operations.
->
-> Provide Operations, Device and Registration with separate registration
-> and first-open/last-close data. Allow open data to borrow registration
-> data, undo PCI enablement if open fails, and drop open data before
-> closing the core device.
->
-> Let a driver register its VFIO device with Registration::new(), for
-> example from its PCI probe callback, and unregister it by dropping the
-> Registration. Let drivers forward PCI reset and error callbacks through
-> the Registration. Let vfio-pci-core select its VGA arbitration
-> callbacks. Because runtime PM support follows in a separate patch
-> series, keep the device active while it is registered.
->
-> Restrict core I/O helpers to their corresponding callback contexts. Add
-> region mapping helpers, and wire up VFIO core support for device
-> features, matching, IOMMUFD and PASID. Allow drivers to export physical
-> BARs as DMA buffers with per-region length limits.
->
-> Add pci::ErsResult::from_raw() for the result of the VFIO PCI core's
-> error handler.
->
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
-> ---
->  rust/bindings/bindings_helper.h |   2 +
->  rust/kernel/pci.rs              |  12 +
->  rust/kernel/vfio.rs             |  24 +-
->  rust/kernel/vfio/pci.rs         | 812 ++++++++++++++++++++++++++++++++
->  4 files changed, 842 insertions(+), 8 deletions(-)
->  create mode 100644 rust/kernel/vfio/pci.rs
->
-> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
-per.h
-> index a5781bc1ea85f..b052f1e874e25 100644
-> --- a/rust/bindings/bindings_helper.h
-> +++ b/rust/bindings/bindings_helper.h
-> @@ -94,6 +94,7 @@
->  #include <linux/tracepoint.h>
->  #include <linux/usb.h>
->  #include <linux/vfio.h>
-> +#include <linux/vfio_pci_core.h>
->  #include <linux/wait.h>
->  #include <linux/workqueue.h>
->  #include <linux/xarray.h>
-> @@ -117,6 +118,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN =3D=
- ARCH_SLAB_MINALIGN;
->  const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN =3D ARCH_KMALLOC_MI=
-NALIGN;
->  const size_t RUST_CONST_HELPER_PAGE_SIZE =3D PAGE_SIZE;
->  const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET =3D VFIO_DEVICE_R=
-ESET;
-> +const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_PCI_HOT_RESET =3D VFIO_=
-DEVICE_PCI_HOT_RESET;
->  const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE =3D GENLMSG_DEFAULT_=
-SIZE;
->  const gfp_t RUST_CONST_HELPER_GFP_ATOMIC =3D GFP_ATOMIC;
->  const gfp_t RUST_CONST_HELPER_GFP_KERNEL =3D GFP_KERNEL;
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 3fa6831fe34d8..d6f5b0a9dfc7f 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -428,6 +428,18 @@ pub enum ErsResult {
->  }
-> =20
->  impl ErsResult {
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
-> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
-<Self> {
-> +        match result {
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
-:None),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
-e(Self::CanRecover),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
-(Self::NeedReset),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
-(Self::Disconnect),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
-Self::Recovered),
-> +            _ =3D> None,
-> +        }
-> +    }
-> +
->      fn as_raw(self) -> bindings::pci_ers_result_t {
->          match self {
->              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
-,
-> diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
-> index f49ff5931df56..ff8b17819ca58 100644
-> --- a/rust/kernel/vfio.rs
-> +++ b/rust/kernel/vfio.rs
-> @@ -3,7 +3,12 @@
->  //! Virtual Function I/O (VFIO) devices and callback data.
->  //!
->  //! `DeviceBase` combines a C VFIO device structure with the data its ca=
-llbacks use.
-> -//! [`Device`] is an alias of it for `struct vfio_device`.
-> +//! [`Device`] and the bus-specific devices are aliases of it, such as
-> +#![cfg_attr(
-> +    CONFIG_VFIO_PCI_CORE =3D "y",
-> +    doc =3D "[`vfio::pci::Device`](kernel::vfio::pci::Device)."
-> +)]
-> +#![cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), doc =3D "`vfio::pci::Devi=
-ce`.")]
->  //!
->  //! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
-> =20
-> @@ -28,6 +33,9 @@
->      ptr::NonNull, //
->  };
-> =20
-> +#[cfg(CONFIG_VFIO_PCI_CORE =3D "y")]
-> +pub mod pci;
-> +
->  /// Reset the VFIO device.
->  pub const DEVICE_RESET: u32 =3D bindings::VFIO_DEVICE_RESET;
-> =20
-> @@ -91,7 +99,7 @@ impl IoContext for GetRegionInfo {}
-> =20
->  /// The data the driver of a [`Device`] shares with its callbacks.
->  ///
-> -/// Bus-specific operations traits extend this trait.
-> +/// Bus-specific operations traits, such as `vfio::pci::Operations`, ext=
-end this trait.
->  pub trait Operations: Sized + Send + Sync + 'static {
->      /// Data owned by the registration and passed to VFIO callbacks.
->      ///
-> @@ -127,7 +135,7 @@ struct CallbackData<T: Operations> {
->  /// `raw` is the first field, so the `vfio_device` at the beginning of `=
-Raw` is also at the
->  /// beginning of `Self`, as `vfio_alloc_device()` requires.
->  ///
-> -/// Use the alias [`Device`].
-> +/// Use the aliases [`Device`] and `vfio::pci::Device`.
->  ///
->  /// # Invariants
->  ///
-> @@ -148,7 +156,7 @@ pub struct DeviceBase<Raw, T: Operations, Ctx: Device=
-Context =3D Normal> {
->  /// A VFIO device, wrapping `struct vfio_device`.
->  pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_device,=
- T, Ctx>;
-> =20
-> -#[expect(dead_code)]
-> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
+This series enables the display subsystem on the StarFive JH7110.
 
-There're so many of these attr.
+Merging: everything except the DT patch goes through drm-misc:
 
-How about only enabling vfio abstraction if it's not going to be dead_code,=
- or
-do a global `#![cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_cod=
-e)]`?
+  drm-misc                     1-14, 16
+    drivers/gpu/drm/bridge/, include/drm/bridge/, the display bindings,
+    and, as Conor asked, the StarFive SoC drivers and bindings (patches
+    2-4, 12 and 13, which carry his Acked-by), since the display
+    bindings and drivers belong together.
 
->  impl<Raw, T: Operations, Ctx: DeviceContext> DeviceBase<Raw, T, Ctx> {
->      /// Initializes the Rust fields of a newly allocated device.
->      ///
-> @@ -193,7 +201,7 @@ fn as_raw_vfio(&self) -> *mut bindings::vfio_device {
->      }
->  }
-> =20
-> -#[expect(dead_code)]
-> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
->  impl<Raw, T: Operations> DeviceBase<Raw, T> {
->      /// Publishes the registration data passed to callbacks.
->      ///
-> @@ -240,7 +248,7 @@ unsafe fn close(&self) {
->      }
->  }
-> =20
-> -#[expect(dead_code)]
-> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
->  impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
->      /// Creates the open data from the registration data.
->      ///
-> @@ -284,7 +292,7 @@ unsafe fn open<'a, 'reg: 'a, I>(
->      }
->  }
-> =20
-> -#[expect(dead_code)]
-> +#[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
->  impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
->      /// Returns the registration data and the open data, for an I/O call=
-back.
->      ///
-> @@ -345,7 +353,7 @@ unsafe impl<Raw, T: Operations> Sync for DeviceBase<R=
-aw, T> {}
-> =20
->  /// Capability buffer supplied by VFIO for a region-info callback.
->  pub struct InfoCap<'a> {
-> -    #[expect(dead_code)]
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
->      raw: &'a mut bindings::vfio_info_cap,
->  }
-> =20
-> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-> new file mode 100644
-> index 0000000000000..6805915414b55
-> --- /dev/null
-> +++ b/rust/kernel/vfio/pci.rs
-> @@ -0,0 +1,812 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +//! VFIO PCI variant driver abstractions.
-> +//!
-> +//! Provides Rust abstractions for writing VFIO PCI variant drivers (als=
-o known
-> +//! as "VFIO PCI core" drivers). A [`Registration`] struct registers the=
- VFIO
-> +//! device and owns its registration data, tying resource lifetimes to t=
-he PCI
-> +//! driver's binding scope.
-> +//!
-> +//! C header: [`include/linux/vfio_pci_core.h`](srctree/include/linux/vf=
-io_pci_core.h)
-> +
-> +use super::{
-> +    DeviceBase,
-> +    InfoCap,
-> +    UserBuf, //
-> +};
-> +pub use super::{
-> +    DeviceContext,
-> +    GetRegionInfo,
-> +    IoContext,
-> +    Ioctl,
-> +    Mmap,
-> +    Normal,
-> +    Open,
-> +    Read,
-> +    Write, //
-> +};
-> +
-> +use crate::{
-> +    alloc::allocator::Kmalloc,
-> +    bindings,
-> +    device,
-> +    error::{
-> +        from_err_ptr,
-> +        from_result,
-> +        to_result, //
-> +    },
-> +    mm::virt::VmaNew,
-> +    pci,
-> +    prelude::*,
-> +    sync::aref::ARef,
-> +    types::NotThreadSafe,
-> +    uaccess::UserPtr, //
-> +};
-> +use core::{
-> +    alloc::Layout,
-> +    ptr::NonNull, //
-> +};
-> +
-> +/// Reset the PCI slot or bus containing a VFIO device.
-> +pub const DEVICE_PCI_HOT_RESET: u32 =3D bindings::VFIO_DEVICE_PCI_HOT_RE=
-SET;
-> +
-> +/// Index of the PCI configuration-space region.
-> +pub const CONFIG_REGION_INDEX: u32 =3D bindings::VFIO_PCI_CONFIG_REGION_=
-INDEX;
+  Conor's tree                 15
+    The DT patch is included for review and testing only. As Conor
+    asked, I will resend it to him on its own once the rest is applied.
 
-Can these be new types?
+The dc8200 compatible from v7 is already in drm-misc-next, so this
+series is based on drm-misc-next.
 
-> +
-> +/// The trait for VFIO PCI variant driver implementations.
-> +///
-> +/// Unimplemented I/O callbacks leave their corresponding VFIO hooks uns=
-et. To get the
-> +/// behavior of the PCI core, implement the callback and call the corres=
-ponding core helper of
-> +/// [`Device`].
-> +///
-> +/// # Lifetime of the callback data
-> +///
-> +/// [`Registration`] owns the [`RegistrationData`](super::Operations::Re=
-gistrationData), which
-> +/// borrows from the PCI binding scope, and each callback borrows it. Ca=
-llbacks are generic over
-> +/// the lifetime of the registration data, so they cannot store callback=
--local references in it.
-> +#[vtable]
-> +pub trait Operations: super::Operations {
-> +    /// The name of the VFIO driver.
-> +    const NAME: &'static CStr;
-> +
-> +    /// Called when the first file descriptor is opened for this device.
-> +    ///
-> +    /// `vfio_pci_core_enable()` has already succeeded; if this returns =
-an
-> +    /// error, `vfio_pci_core_disable()` is called automatically. The re=
-turned
-> +    /// open data is dropped before PCI core close on the last close.
-> +    ///
-> +    /// Exported DMA buffers do not keep the open data alive; PCI core c=
-lose
-> +    /// revokes them after the open data is dropped.
-> +    fn open_device<'a, 'reg: 'a>(
-> +        dev: &'a Device<Self, Open>,
+This series depends on the PHY series for linux-phy, "phy: Add the
+StarFive JH7110 Innosilicon HDMI PHY" [1], now at v8: the
+jh7110-hdmi-subsystem binding (patch 2) and the vout-subsystem example
+(patch 4) reference the PHY binding, so they need it to pass
+dt_binding_check, and the DT needs the PHY driver at runtime. There is
+no build dependency.
 
-As mentioned in patch 1, the lifetime here allows `dev` escaping into
-`Self::OpenData` (there's still `Send`/`Sync` bound preventing it, but the
-lifetime still isn't correct).
+It is also based on "drm/bridge: inno-hdmi: Fix sync polarity, hotplug
+and DDC adapter" [2], which carries the two inno-hdmi fixes that were
+patches 1 and 2 up to v8, plus a third one. Patch 6 does not apply
+without them, so they need to go into drm-misc-next first.
 
-> +        reg_data: &'a Self::RegistrationData<'reg>,
-> +    ) -> impl PinInit<Self::OpenData<'a, 'reg>, Error> + 'a;
-> +
-> +    /// Handle a VFIO ioctl.
-> +    ///
-> +    /// The default `vfio_pci_core_ioctl()` is available via
-> +    /// [`Device::core_ioctl()`] for delegation.
-> +    ///
-> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
-> +    #[optional]
-> +    fn ioctl<'reg>(
-> +        _dev: &Device<Self, Ioctl>,
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+[1] https://lore.kernel.org/all/20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com/
+[2] https://lore.kernel.org/all/20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com/
 
-If the API is from-scratch Rust design I'd actually make this two traits, w=
-ith
-these ioctls implemented on `OpenData` as a trait, and the `open_device` an=
-d
-other non-open-data methods only on `RegistrationData`.
+There are no out-of-tree dependencies: the dc8200 driver, the th1520
+reset controller and the inno-hdmi bridge that the RFC listed as
+prerequisites are all upstream now.
 
-That said, this isn't too bad either so I guess it's okay.
+The clk patch that was 14/20 in v4 went in through the clk tree and is
+in v7.4-rc1 (af384d6e0573). The DT patch needs it at runtime for the
+pixel MUXes to follow the PHY.
 
-> +        _cmd: u32,
-> +        _arg: usize,
-> +    ) -> Result<isize>;
-> +
-> +    /// Read from the device.
-> +    ///
-> +    /// `buf` is a user-space buffer provided by the VFIO core. Use
-> +    /// [`Device::core_read()`] to delegate the default read, and
-> +    /// [`UserBuf::write_overlapping()`] to override specific bytes afte=
-rwards.
-> +    ///
-> +    /// [`Device::core_read()`]: Device#method.core_read
-> +    #[optional]
-> +    fn read<'reg>(
-> +        _dev: &Device<Self, Read>,
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
-> +        _buf: &mut UserBuf,
-> +        _ppos: &mut Position<'_>,
-> +    ) -> Result<isize>;
-> +
-> +    /// Write to the device, delegating to [`Device::core_write()`] if a=
-ppropriate.
-> +    ///
-> +    /// [`Device::core_write()`]: Device#method.core_write
-> +    #[optional]
-> +    fn write<'reg>(
-> +        _dev: &Device<Self, Write>,
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
-> +        _buf: &mut UserBuf,
-> +        _ppos: &mut Position<'_>,
-> +    ) -> Result<isize>;
-> +
-> +    /// Map a device region, delegating to [`Device::core_mmap()`] if ap=
-propriate.
-> +    ///
-> +    /// [`Device::core_mmap()`]: Device#method.core_mmap
-> +    #[optional]
-> +    fn mmap<'reg>(
-> +        _dev: &Device<Self, Mmap>,
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
-> +        _mapping: &mut Mapping<'_>,
-> +    ) -> Result;
-> +
-> +    /// Prepare for PCI reset, including resets initiated during enable =
-or close.
-> +    fn reset_prepare(_reg_data: &Self::RegistrationData<'_>) {}
-> +
-> +    /// Finish PCI reset.
-> +    fn reset_done(_reg_data: &Self::RegistrationData<'_>) -> Result {
-> +        Ok(())
-> +    }
-> +
-> +    /// Fill in region info capabilities.
-> +    ///
-> +    /// The default `vfio_pci_ioctl_get_region_info()` is available via
-> +    /// [`Device::core_get_region_info()`] for delegation.
-> +    ///
-> +    /// [`Device::core_get_region_info()`]: Device#method.core_get_regio=
-n_info
-> +    #[optional]
-> +    fn get_region_info<'reg>(
-> +        _dev: &Device<Self, GetRegionInfo>,
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
-> +        _info: &mut bindings::vfio_region_info,
+The dom_vout block holds the display controller (dc8200), the clock
+generator (voutcrg) and the HDMI IP, all inside PD_VOUT. The HDMI IP is
+a single register block containing both the controller and the PHY,
+which are described as separate children because they have separate
+resources:
 
-Don't expose raw bindings directly into abstracted API?
+  - the PHY takes only the 24 MHz reference clock, and provides the
+    pixel clock that voutcrg routes on to the dc8200 pixel MUXes, and
+    the phy the controller uses
+  - the controller takes pclk/mclk/bclk from voutcrg
 
-> +        _caps: &mut InfoCap<'_>,
+It is the same Innosilicon PHY that the RK3328 describes as its own
+hdmiphy node; here it shares a register window with the controller.
 
-This is double indirection as `InfoCap` isn't a transparent wrapper (also d=
-ouble
-lifetime).
+The parent maps the register block and owns the regmap its two children
+share. Everything in the region sits behind one NoC port whose clock and
+reset gate access to it, inside PD_VOUT, so the vout subsystem node from
+the RFC is back and owns those for as long as any child exists.
 
-> +    ) -> Result;
-> +
-> +    /// Returns a limit on the length of a region that may be exported a=
-s a DMA buffer.
-> +    ///
-> +    /// `None` selects the length of the PCI resource, which also caps a=
- returned limit. A
-> +    /// device without this callback does not support DMA buffer export.
-> +    #[optional]
-> +    fn dmabuf_len<'reg>(
-> +        _reg_data: &Self::RegistrationData<'reg>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
-> +        _region_index: u32,
-> +    ) -> Result<Option<u64>>;
-> +}
-> +
-> +/// A VFIO PCI file position, encoding a region index and an offset with=
-in that region.
-> +pub struct Position<'a> {
-> +    raw: &'a mut i64,
-> +}
-> +
-> +impl Position<'_> {
-> +    /// Commit a temporary position only after the operation succeeds.
-> +    ///
-> +    /// This preserves the original position if a read succeeds but a su=
-bsequent
-> +    /// user copy fails.
-> +    pub fn with_temporary<R>(
-> +        &mut self,
-> +        operation: impl FnOnce(&mut Position<'_>) -> Result<R>,
-> +    ) -> Result<R> {
-> +        let mut next =3D *self.raw;
-> +        let result =3D operation(&mut Position { raw: &mut next })?;
-> +        *self.raw =3D next;
-> +        Ok(result)
-> +    }
-> +
-> +    /// Returns the PCI region index.
-> +    pub fn region_index(&self) -> u32 {
-> +        ((*self.raw as u64) >> bindings::VFIO_PCI_OFFSET_SHIFT) as u32
-> +    }
-> +
-> +    /// Returns the byte offset within the current region.
-> +    pub fn region_offset(&self) -> u64 {
-> +        (*self.raw as u64) & ((1u64 << bindings::VFIO_PCI_OFFSET_SHIFT) =
-- 1)
-> +    }
-> +}
-> +
-> +/// Mapping metadata supplied by VFIO while the current thread holds the=
- mmap lock.
-> +///
-> +/// The underlying VMA can only be passed back to the core mmap operatio=
-n.
-> +pub struct Mapping<'a> {
-> +    vma: &'a VmaNew,
-> +    _not_thread_safe: NotThreadSafe,
-> +}
-> +
-> +impl Mapping<'_> {
-> +    fn page_offset(&self) -> u64 {
-> +        self.vma.pgoff() as u64
-> +    }
-> +
-> +    /// Returns the PCI region index encoded in the mapping offset.
-> +    pub fn region_index(&self) -> u32 {
-> +        (self.page_offset() >> (bindings::VFIO_PCI_OFFSET_SHIFT as usize=
- - crate::page::PAGE_SHIFT))
-> +            as u32
-> +    }
-> +
-> +    /// Returns the byte offset within the PCI region.
-> +    fn region_offset(&self) -> u64 {
-> +        let mask =3D ((1u64 << bindings::VFIO_PCI_OFFSET_SHIFT) - 1) >> =
-crate::page::PAGE_SHIFT;
-> +        (self.page_offset() & mask) << crate::page::PAGE_SHIFT
-> +    }
-> +
-> +    /// Returns the exclusive end of the requested mapping within the PC=
-I region.
-> +    pub fn region_end(&self) -> Result<u64> {
-> +        self.region_offset()
-> +            .checked_add(self.vma.size() as u64)
-> +            .ok_or(EOVERFLOW)
-> +    }
-> +}
-> +
-> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
-> +///
-> +/// Callback contexts expose only their matching core helper and cannot =
-be
-> +/// refcounted or shared across threads.
-> +///
-> +/// # Invariants
-> +///
-> +/// In addition to the invariants of `DeviceBase`:
-> +///
-> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_co=
-re_init_dev()`.
-> +/// - The callback data follows the VFIO registration and first-open/las=
-t-close lifetimes.
-> +///   Open data is destroyed before PCI core close, and registration dat=
-a is
-> +///   released after PCI core unregistration has drained callbacks.
-> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_cor=
-e_device, T, Ctx>;
-> +
-> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vde=
-v) =3D=3D 0);
-> +
-> +impl<T: Operations> Device<T> {
-> +    /// Allocate a VFIO PCI device for subsequent registration.
-> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Self=
->> {
-> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).size=
-();
-> +
-> +        // SAFETY: The bound PCI device and static ops are valid. The al=
-location
-> +        // includes the full Rust wrapper with kmalloc-compatible size a=
-nd alignment.
-> +        let raw =3D from_err_ptr(unsafe {
-> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), &=
-Self::OPS)
-> +        })?;
+Patch 8 adds a .mode_valid platform op to inno-hdmi.
+inno_hdmi_bridge_mode_valid() checks the pixel clock against
+hdmi->refclk, but that clock only exists where a "ref" clock is
+described. The JH7110 gets its pixel clock from the PHY, so refclk is
+NULL and the check was skipped: unsupported modes were advertised, the
+modeset then "succeeded" because the atomic enable path cannot fail, and
+the display stayed blank.
 
-This doesn't make sure alignment is correct.
+Patch 9 makes the inno-hdmi PHY configuration table optional. The
+JH7110 drives its PHY through a separate driver, so the table only ever
+existed to get past a probe time check, and the pre-emphasis and
+drive-strength writes it fed belong to the integrated PHY the JH7110
+does not have.
 
-> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
-> +
-> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device i=
-n this new allocation,
-> +        // which nothing else can access yet. `vfio_pci_core_device` beg=
-ins with its
-> +        // `vfio_device`, as asserted above.
-> +        // INVARIANT: The layout and the initialized `raw` are as just d=
-escribed.
-> +        unsafe { Self::init(this.as_ptr()) };
-> +
-> +        // SAFETY: No registration or callbacks can observe this allocat=
-ion yet.
-> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS };
-> +
-> +        // SAFETY: `this` owns the initial VFIO device reference.
-> +        Ok(unsafe { ARef::from_raw(this) })
-> +    }
-> +}
->
-> [snip]
->
-> +
-> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
-> +///
-> +/// The open callback and the implemented I/O callbacks dispatch to `T`;=
- unimplemented I/O
-> +/// callbacks are not installed. Other installed callbacks use VFIO core=
- functions or wrappers.
-> +macro_rules! build_ops {
-> +    ($T:ty) =3D> {
-> +        bindings::vfio_device_ops {
-> +            #[allow(clippy::disallowed_methods)]
-> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
-> +            init: Some(bindings::vfio_pci_core_init_dev),
-> +            release: Some(bindings::vfio_pci_core_release_dev),
-> +            open_device: Some(open_device_cb::<$T>),
-> +            close_device: Some(close_device_cb::<$T>),
-> +            ioctl: if <$T>::HAS_IOCTL {
-> +                Some(ioctl_cb::<$T>)
-> +            } else {
-> +                None
-> +            },
+Patch 11 makes the HDMI version inno-hdmi advertises selectable. Since
+v7.4-rc1 it advertises HDMI 1.2 for every integration, which caps the
+TMDS character rate at 165 MHz. That fits Rockchip, but on the JH7110,
+which supports HDMI 1.4b, it hid all eight 3840x2160 and 4096x2160
+modes. Rockchip keeps HDMI 1.2.
 
-None here (and below) means returning EINVAL instead of forwarding to core
-callbacks. Is this what's whated? Most existing vfio pci variant drivers fo=
-rward
-un-implemented callbacks.
+Patches 5-11 change the inno-hdmi bridge, which the Rockchip
+RK3036 and RK3128 use as well. Patch 6 moves its register access to a
+regmap, Rockchip included. I have no Rockchip hardware, so on Rockchip
+they are build tested only (arm and riscv). A Tested-by would help.
 
-Perhaps it's worth changing the C side to switch the meaning, but regardles=
-s we
-should consider what's actually the desired behaviour when people use Rust
-abstraction's trait "provided methods".
+Testing
+=======
 
-> +            read: if <$T>::HAS_READ {
-> +                Some(read_cb::<$T>)
-> +            } else {
-> +                None
-> +            },
-> +            write: if <$T>::HAS_WRITE {
-> +                Some(write_cb::<$T>)
-> +            } else {
-> +                None
-> +            },
-> +            mmap: if <$T>::HAS_MMAP {
-> +                Some(mmap_cb::<$T>)
-> +            } else {
-> +                None
-> +            },
-> +            request: Some(bindings::vfio_pci_core_request),
-> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
-> +                Some(get_region_info_cb::<$T>)
-> +            } else {
-> +                None
-> +            },
-> +            match_: Some(bindings::vfio_pci_core_match),
-> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_u=
-uid),
-> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature),
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            bind_iommufd: None,
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind)=
-,
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            unbind_iommufd: None,
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_ioa=
-s),
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            attach_ioas: None,
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_ioa=
-s),
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            detach_ioas: None,
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pasi=
-d_attach_ioas),
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            pasid_attach_ioas: None,
-> +            #[cfg(CONFIG_IOMMUFD)]
-> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pasi=
-d_detach_ioas),
-> +            #[cfg(not(CONFIG_IOMMUFD))]
-> +            pasid_detach_ioas: None,
-> +            dma_unmap: None,
-> +        }
-> +    };
-> +}
-> +
-> +/// The registration of a VFIO PCI variant device.
-> +///
-> +/// Owns both the VFIO device reference and the registration data, tying
-> +/// resource lifetimes to the PCI binding scope `'a`. The device is regi=
-stered
-> +/// on construction and unregistered when the `Registration` is dropped.
-> +pub struct Registration<'a, T: Operations> {
-> +    dev: ARef<Device<T>>,
-> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
-> +}
-> +
-> +impl<T: Operations> Device<T> {
-> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
-> +
-> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci_=
-device_ops {
-> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
-> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
-> +            Some(get_dmabuf_phys_cb::<T>)
-> +        } else {
-> +            None
-> +        },
-> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
-> +        get_dmabuf_phys: None,
-> +    };
-> +}
-> +
-> +impl<'a, T: Operations> Registration<'a, T> {
-> +    /// Register a previously allocated VFIO PCI device with its callbac=
-k data.
-> +    ///
-> +    /// `dev` must have been allocated for `pdev`, and can be registered=
- only once. `D` is the
-> +    /// PCI driver bound to `pdev`.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The returned `Registration` must be stored in the bus device pri=
-vate data of `D`, the
-> +    /// driver bound to `pdev`, and must not be leaked: it has to be dro=
-pped while that driver
-> +    /// is being unbound from `pdev`, or when its probe fails.
-> +    pub unsafe fn new<D: pci::Driver>(
-> +        pdev: &'a pci::Device<device::Core<'_>>,
-> +        dev: &Device<T>,
-> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
-> +    ) -> Result<Self> {
-> +        const_assert!(
-> +            D::DRIVER_MANAGED_DMA.is_some(),
-> +            "VFIO drivers must manage DMA ownership"
-> +        );
-> +        const_assert!(
-> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
-> +            "VFIO PCI variant drivers do not support SR-IOV configuratio=
-n"
-> +        );
+Tested on a VisionFive 2 v1.3B using modetest, with the PHY series
+applied.
 
-D has no association with `pci::Device` at all so it can be completely arbi=
-trary
-and the checks here don't really serve any soundness purpose.
+All 42 modes the sink advertises work, with nothing in dmesg. Pixel
+clocks run from 25.175 MHz (640x480@59.94) up to 297 MHz
+(4096x2160@30), including 3840x2160 and the full 1920x1080 and 1280x720
+rate families.
 
-Best,
-Gary
+The four modes the RFC reported as broken work now too: 2560x1440@59.95,
+2048x1080@60.00, 2048x1080@24.00 and 720x400@70.08.
 
-> +
-> +        // SAFETY: `dev` holds a live VFIO allocation; only compare its =
-parent pointer.
-> +        if unsafe { (*dev.as_raw_vfio()).dev } !=3D pdev.as_ref().as_raw=
-() {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_i=
-nit(reg_data, GFP_KERNEL)?;
-> +        let ptr =3D NonNull::from(Pin::get_ref(reg_data.as_ref()));
-> +
-> +        // SAFETY: `dev` belongs to `pdev`, whose device lock serializes=
- publication. The
-> +        // returned `Registration` keeps the pinned data alive until it =
-has unregistered `dev`;
-> +        // if registration fails below, `dev` remains unregistered and n=
-ever accesses the data.
-> +        unsafe { dev.publish_registration_data(ptr) }?;
-> +
-> +        // Registering `dev` allows runtime suspend of `pdev`. The VFIO =
-PCI core expects the PCI
-> +        // driver's runtime PM callbacks to call into it, which these ab=
-stractions do not provide
-> +        // yet, so keep `pdev` runtime active while `dev` is registered.
-> +        // TODO: Replace this with the runtime PM handling of the PCI bu=
-s once it is available.
-> +        //
-> +        // SAFETY: `pdev` is a valid device. This is `pm_runtime_get_syn=
-c()`, which takes a usage
-> +        // reference even if it fails.
-> +        #[cfg(CONFIG_PM)]
-> +        let ret =3D unsafe {
-> +            bindings::__pm_runtime_resume(pdev.as_ref().as_raw(), bindin=
-gs::RPM_GET_PUT as c_int)
-> +        };
-> +        #[cfg(not(CONFIG_PM))]
-> +        let ret =3D 0;
-> +
-> +        to_result(ret)
-> +            .and_then(|()| {
-> +                // SAFETY: `dev` is initialized, has published its regis=
-tration data and has not
-> +                // been registered before. The caller holds the PCI devi=
-ce lock of its parent.
-> +                to_result(unsafe { bindings::vfio_pci_core_register_devi=
-ce(dev.as_raw()) })
-> +            })
-> +            .inspect_err(|_| {
-> +                // SAFETY: `pdev` is a valid device, and the usage refer=
-ence taken above is
-> +                // dropped here. This is `pm_runtime_put()`.
-> +                #[cfg(CONFIG_PM)]
-> +                unsafe {
-> +                    bindings::__pm_runtime_idle(
-> +                        pdev.as_ref().as_raw(),
-> +                        (bindings::RPM_GET_PUT | bindings::RPM_ASYNC) as=
- c_int,
-> +                    )
-> +                };
-> +            })?;
-> +
-> +        Ok(Self {
-> +            dev: dev.into(),
-> +            reg_data,
-> +        })
-> +    }
-> +
-> +    /// Prepare the variant driver's state for a PCI reset.
-> +    pub fn reset_prepare(&self) {
-> +        T::reset_prepare(&self.reg_data);
-> +    }
-> +
-> +    /// Complete the variant driver's state update after a PCI reset.
-> +    pub fn reset_done(&self) -> Result {
-> +        T::reset_done(&self.reg_data)
-> +    }
-> +
-> +    /// Signal the VFIO error interrupt and return the PCI recovery resu=
-lt.
-> +    pub fn error_detected(&self) -> pci::ErsResult {
-> +        // SAFETY: This owner keeps the initialized VFIO core device ali=
-ve.
-> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detected=
-(self.dev.as_raw()) };
-> +        // The VFIO PCI core only returns results `pci::ErsResult` repre=
-sents.
-> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None)
-> +    }
-> +}
-> +
-> +impl<T: Operations> Drop for Registration<'_, T> {
-> +    fn drop(&mut self) {
-> +        // SAFETY: `new()` registered the device. By its safety requirem=
-ents, this runs with the
-> +        // PCI device lock held, either from the PCI remove callback or =
-while probe fails.
-> +        // Unregistration drains the VFIO callbacks, the only users of t=
-he registration data
-> +        // besides this owner, before the data is released.
-> +        unsafe { bindings::vfio_pci_core_unregister_device(self.dev.as_r=
-aw()) };
-> +
-> +        // SAFETY: `new()` took the usage reference dropped here on the =
-parent device of `dev`.
-> +        // By the safety requirements of `new()`, that device is still b=
-ound, so the pointer is
-> +        // valid. This is `pm_runtime_put()`.
-> +        #[cfg(CONFIG_PM)]
-> +        unsafe {
-> +            bindings::__pm_runtime_idle(
-> +                (*self.dev.as_raw_vfio()).dev,
-> +                (bindings::RPM_GET_PUT | bindings::RPM_ASYNC) as c_int,
-> +            )
-> +        };
-> +    }
-> +}
+Before patch 8, four of the advertised modes failed: 1680x1050@59.95
+(146.250 MHz), 1400x1050@59.98 (121.750), 1152x864@59.97 (81.768) and
+1280x768@60.35 (80.140). Those pixel clocks are not in the PHY pre-PLL
+table, so clk_set_rate() returned -EINVAL and the screen stayed black
+while userspace saw a successful modeset. They are rejected in
+.mode_valid now; the other refresh rates of those resolutions still work.
 
+The mux the HDMI controller programs in dom_vout_syscon has a DP and a
+DPI branch, and the DT wires the DPI one, so the DP branch was checked
+separately by moving the input endpoint to the DC8200's DP output on a
+throwaway branch. SYSCFG_4 reads 0x4c0b0000 instead of 0x0c0b0000, the
+output is identical to the DPI path and all 42 modes set. Sweeping
+VOUT_HDMI_DP_YUV_MODE over its four values with a mode held shows only
+RGB giving a correct picture, as documented.
+
+Every commit builds for riscv, and the Rockchip inno-hdmi glue also for
+arm.
+
+Notes
+=====
+
+The JH7110 has no central MAINTAINERS entry and maintainership is
+fragmented, so patch 16 adds one for the display subsystem and I am
+happy to help maintain it. The PHY series adds its own entry for the
+JH7110 HDMI PHY.
+
+checkpatch warns "does MAINTAINERS need updating?" on the patches adding
+files, because that entry comes in patch 16.
+
+Thanks to Icenowy Zheng for the dc8200 driver and for explaining how the
+SoC and the display pipeline fit together.
+
+Thanks also to Dominique Belhachemi, who got rid of the vout-subsystem
+wrapper and helped with the testing, to Maud Spierings for testing on a
+Framework 13 panel, to Byron Stanoszek and Owen O'Hehir for testing, and
+to Graham Markall for testing the JH7110 display patches independently
+and writing up the results:
+https://big-grey.co.uk/2026/01/26/testing-starfive-jh7110-display-controller-patches/
+
+Link to v1: https://lore.kernel.org/all/20251108-jh7110-clean-send-v1-0-06bf43bb76b1@samsung.com/
+
+---
+Changes in v9:
+- The two inno-hdmi fixes (v8 patches 1 and 2) moved to a separate
+  series [2], which this one is based on, so all patches shift down by
+  two
+- Patch 14: make tx_rst a local and use
+  devm_reset_control_get_exclusive_deasserted(), called after the
+  clocks are enabled (Philipp)
+- Patch 1: refer to the hdmi-subsystem binding by file name in the
+  example comment, as the file only exists from patch 2 (DT bot)
+- Patches 2 and 4: note the PHY series dependency below the fold
+- Link to v8: https://lore.kernel.org/r/20261124-jh7110-clean-send-v8-0-de92635dd857@samsung.com
+
+Changes in v8:
+- Rebased onto drm-misc-next, which already has the dc8200 compatible
+  (v7 patch 6, applied by Icenowy), so that patch is dropped
+- Everything except the DT patch now goes through drm-misc, and the DT
+  patch is for review and testing only, to be resent separately (Conor)
+- Patch 2 reports hotplug through drm_bridge_hpd_notify() instead of
+  checking bridge.dev, which also covers the bridge being detached while
+  the interrupt is live, and requests the interrupt after the bridge is
+  added; Heiko's Reviewed-by dropped because the approach changed
+- DT: dc8200 and the HDMI controller are disabled in jh7110.dtsi and
+  enabled in jh7110-common.dtsi; dropped the no-op &voutcrg override
+- Patch 11 commit message says which writes it skips
+- Depends on PHY series v8
+- Collected Conor's Acked-by and Owen O'Hehir's Tested-by
+- Link to v7: https://lore.kernel.org/r/20261106-jh7110-clean-send-v7-0-68f7ea9913db@samsung.com
+
+Changes in v7:
+- Moved the hdmi-subsystem and vout-subsystem bindings from
+  bindings/soc/starfive/ to bindings/display/starfive/ (Conor)
+- inno-hdmi: access the registers only through a regmap, the parent's
+  or an MMIO one over the controller's own resource, instead of keeping
+  two register paths (Heiko). Patch 9 is renamed to "Use a regmap for
+  register access" and drops its Reviewed-by and Tested-by tags, since
+  the Rockchip path changed
+- Trimmed the comment in the NULL drm_device fix (Heiko)
+- Collected Heiko's Reviewed-by on patches 1 and 2
+- Rebased onto v7.4-rc1, which has the clk patch and now creates
+  drivers/soc/starfive/ itself, so patches 15 and 16 add their Kconfig
+  entries to its existing menu
+- New patch 14 makes the advertised HDMI version selectable, and the
+  JH7110 advertises HDMI 1.4. The HDMI 1.2 that v7.4-rc1 advertises for
+  every inno-hdmi user hid the 3840x2160 and 4096x2160 modes
+- Link to v6: https://lore.kernel.org/r/20261029-jh7110-clean-send-v6-0-759594e43acf@samsung.com
+
+Changes in v6:
+- Split the PHY patches into their own series (Vinod)
+- New patch 2: the hotplug NULL drm_device guard is split out of "Split
+  probe out of bind" into its own patch (Heiko)
+- inno_hdmi_bind() takes a platform_device, like dw_hdmi_bind() (Heiko)
+- Describe the HDMI PHY node by its resources rather than by the probe
+  cycle, in the commit messages and the Kconfig help (Krzysztof)
+- Rebased onto v7.3, collected tags
+- Link to v5: https://lore.kernel.org/r/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com
+
+Changes in v5:
+- Rebased onto v7.3-rc5.
+- Dropped the clk patch, applied as af384d6e0573.
+- New patch 13 makes the HDMI_SYS_CTRL register clock source selectable
+  per platform, and the JH7110 selects the TMDS clock. The driver drove
+  the register interface from the system clock for everyone, and a
+  Framework 13 panel flickers continuously that way (Maud Spierings).
+  Rockchip keeps the system clock, so this is a no-op there. This was
+  listed as a known limitation in v4.
+- New patch 1 fixes v_HSYNC_POLARITY and v_VSYNC_POLARITY, which have
+  been swapped in inno-hdmi since the driver was merged. The hardware
+  puts HSYNC in bit 2 and VSYNC in bit 3, and the driver had them the
+  other way round. Almost all CEA modes drive both syncs with the same
+  polarity, so the two writes are indistinguishable and the bug only
+  shows on a mode whose polarities differ - a band of black rows at the
+  top of the screen, vsync_end - vsync_start + 1 rows tall. Reported
+  independently by Dominique Belhachemi, Maud Spierings and Byron
+  Stanoszek, and confirmed against the RK3128 TRM by Icenowy Zheng, so
+  this is a Rockchip fix too.
+- Added a 201 MHz entry to the JH7110 pre-PLL table for a 2560x1440
+  mode Byron Stanoszek runs on a Dell U2711. It is derived the same way
+  as the neighbouring entries (fbdiv 134, /16, VCO 3.216 GHz) but I have
+  no sink that asks for it, so it is untested on my hardware.
+- Moved the hdmi-subsystem binding from bindings/mfd/ to
+  bindings/soc/starfive/, next to the vout-subsystem binding and matching
+  its driver in drivers/soc/starfive/. The mfd/ path was left over from
+  when the driver was called hdmi-mfd; nothing in the series is an MFD
+  device, and it meant one isolated binding patch would have had to go
+  through the MFD tree on its own.
+- The commit message for "Split probe out of bind" claimed a matching
+  inno_hdmi_remove(); no such function exists, so the claim is gone.
+- Dropped Joshua Peisach's Reviewed-by from the PHY driver patch as well,
+  since that patch changed in v5.
+- Dropped Joshua Peisach's Reviewed-by from the binding patches; he said
+  he is not reviewing DT (Krzysztof Kozlowski). It is kept on the driver
+  patches he did look at.
+- Removed a probe-time clk_set_rate() from the PHY driver. It programmed
+  a default rate, and .set_rate writes PHY registers that live in the
+  window gated by the controller's system clock - a clock the PHY cannot
+  hold without creating a probe cycle with voutcrg.
+- Link to v4: https://lore.kernel.org/r/20260915-jh7110-clean-send-v4-0-f0e4fd6f2cc8@samsung.com
+
+Changes in v4:
+- New patch 11 makes the inno-hdmi PHY configuration table optional, so
+  the JH7110 controller can drop the dummy two entry table it carried
+  only to satisfy the probe time check, along with the integrated PHY
+  register writes that table fed (Icenowy Zheng). That table was also
+  acting as an upper bound: inno_hdmi_find_phy_config() runs before the
+  platform .mode_valid and returns early, so its 297 MHz sentinel
+  rejected every mode above that even though the PHY pre-PLL table has a
+  594 MHz entry. Nothing here advertises such a mode, so it was latent.
+- Fixed a v3 regression: CLK_SET_RATE_NO_REPARENT stops clk_set_rate()
+  from reparenting the dc8200 pixel MUXes, so they kept whatever the
+  bootloader had selected and the display stayed black on boards where
+  that was not the HDMI PHY. They get assigned-clock-parents now (Maud
+  Spierings, Dominique Belhachemi).
+- vout-subsystem binding: describe the children by compatible instead of
+  $ref, as qcom,sm8750-mdss does, and show the whole subsystem with all
+  four children in the example (Krzysztof Kozlowski).
+- Dropped the vout-syscon example from starfive,jh7110-syscon.yaml, it
+  is part of the vout subsystem example now (Krzysztof Kozlowski).
+- Renamed the xin24m node to xin24m-clock (Krzysztof Kozlowski).
+- Fixed the HDMI HPD pinmux: it drove the pin high (GPOUT_HIGH with the
+  output enabled) while also reading it as the hotplug input, so HPD
+  could only ever read asserted. It is an input now.
+- jh7110-inno-hdmi: dropped a regmap lookup whose result was never used;
+  inno_hdmi_probe() fetches the parent regmap itself. The commit message
+  claimed otherwise and is corrected.
+- phy: rockchip: dropped two now unused RK3328 spread spectrum macros
+  the v3 cleanup missed. The register write itself moved to the shared
+  helper and is unchanged, so Chaoyi's Reviewed-by is carried over.
+- inno-hdmi: the hotplug handler dereferenced bridge.dev unconditionally.
+  Splitting probe out of bind moved the interrupt request to probe, so
+  an HPD event before the DRM master attaches the bridge would oops.
+  Guarded.
+- Dropped the <linux/mod_devicetable.h> includes (Uwe Kleine-König).
+- jh7110-inno-hdmi: __free(device_node) for the graph lookups, and
+  dropped the redundant negative check on clk_round_rate() (Chaoyi Chen).
+- phy: rockchip: dropped the recalc_rate debug print that the shared
+  helper already emits (Chaoyi Chen).
+- Rebased onto v7.3-rc3.
+- Link to v3: https://lore.kernel.org/r/20260904-jh7110-clean-send-v3-0-484f9ae72715@samsung.com
+
+Changes in v3:
+- Brought back the vout subsystem node and driver, now owning the NoC
+  bus clock, its reset and PD_VOUT for the whole region, with dc8200,
+  the HDMI block, the syscon and voutcrg as its children (Icenowy Zheng).
+- Fixed a hard hang when the bridge is built as a module: the PHY's
+  .is_prepared read a register in the window gated by the controller's
+  system clock, so clk_disable_unused() wedged the CPU before the
+  controller had bound. The op is gone; the framework uses the software
+  prepare count instead. (Marek Szyprowski)
+- The HDMI controller now programs the display mux in dom_vout_syscon
+  from the port graph rather than inheriting whatever the bootloader
+  left, with a phandle to the syscon (Icenowy Zheng).
+- The register access clock is named "pclk" to match the existing
+  inno-hdmi binding, so the generic driver no longer picks up the pixel
+  clock. Previously it held the pre-PLL powered from probe and sized the
+  DDC divider from the wrong rate.
+- Dropped the clk suffixes and the single-entry -names properties from
+  the bindings (Conor Dooley). mclk and bclk keep their names: per TRM
+  5.3 they are the HDMI audio clocks, not module and bus clocks, so the
+  descriptions say that instead.
+- Replaced patternProperties with plain properties in the hdmi-subsystem
+  binding (Conor Dooley).
+- dc8200 gets an SoC specific compatible, and inherits dma-noncoherent
+  from the subsystem bus node, so it validates against verisilicon,dc.
+- Added the pre-PLL entry for the Framework 13 panel and fixed two
+  devicetree whitespace nits (Maud Spierings).
+- select REGMAP_MMIO, CLK_SET_RATE_NO_REPARENT on the dc8200 pixel MUXes
+  so clk_set_rate() cannot reroute them, and inno-hdmi register reads
+  return 0 instead of stack garbage when regmap_read() fails.
+- phy: rockchip: dropped the local pre-PLL lookup wrapper and the 28 now
+  unused RK3328 pre-PLL macros, and restored the VCO debug output, this
+  time in the shared helper so both drivers get it (Jonas Karlman).
+- Rebased onto v7.3-rc1.
+- Link to v2: https://lore.kernel.org/r/20260828-jh7110-clean-send-v2-0-331680c8b9d1@samsung.com
+
+Changes since the RFC:
+- Dropped the vout-subsystem wrapper driver and its binding, along with
+  the patch relaxing the voutcrg binding; genpd handles PD_VOUT per
+  node.
+- Renamed the compatible to starfive,jh7110-hdmi-subsystem, dropping
+  "mfd" as a Linux term (Conor Dooley).
+- Absolute $refs in the bindings, unused example labels dropped, and the
+  examples deduplicated between parent and children (Conor Dooley).
+- Added the .mode_valid platform operation (patch 7).
+- Split the inno-hdmi rework into a mechanical probe/bind split (patch
+  4)
+  and the regmap-from-parent change (patch 5). struct inno_hdmi is no
+  longer exported; no platform glue dereferences it.
+- Replaced the duplicated PHY driver with a shared Innosilicon library
+  and moved Rockchip onto it (patches 11-13).
+- Fixed pre-PLL lock detection, which masked the status read with the
+  register address instead of the lock bit.
+- Fixed a pixel clock refcount underflow: enable returns early on
+  failure while disable tore down unconditionally.
+- voutcrg patch reduced to adding CLK_SET_RATE_PARENT to the two dc8200
+  pixel MUXes.
+- Rebased onto v7.2.
+
+---
+Michal Wilczynski (16):
+      dt-bindings: display: bridge: Add starfive,jh7110-inno-hdmi-controller
+      dt-bindings: display: starfive: Add starfive,jh7110-hdmi-subsystem
+      dt-bindings: soc: starfive: Add starfive,jh7110-vout-syscon
+      dt-bindings: display: starfive: Add starfive,jh7110-vout-subsystem
+      drm/bridge: inno-hdmi: Split probe out of bind
+      drm/bridge: inno-hdmi: Use a regmap for register access
+      drm/bridge: inno-hdmi: Add .disable platform operation
+      drm/bridge: inno-hdmi: Add .mode_valid platform operation
+      drm/bridge: inno-hdmi: Make the PHY configuration table optional
+      drm/bridge: inno-hdmi: Make the register clock source selectable
+      drm/bridge: inno-hdmi: Make the supported HDMI version selectable
+      soc: starfive: Add jh7110-hdmi-subsystem driver
+      soc: starfive: Add jh7110-vout-subsystem driver
+      drm/bridge: starfive: Add JH7110 HDMI controller driver
+      riscv: dts: starfive: jh7110: Update DT for display subsystem
+      MAINTAINERS: Add StarFive JH7110 display subsystem entry
+
+ .../starfive,jh7110-inno-hdmi-controller.yaml      | 120 +++++++++
+ .../starfive/starfive,jh7110-hdmi-subsystem.yaml   |  95 +++++++
+ .../starfive/starfive,jh7110-vout-subsystem.yaml   | 218 ++++++++++++++++
+ .../soc/starfive/starfive,jh7110-syscon.yaml       |   1 +
+ MAINTAINERS                                        |  11 +
+ arch/riscv/boot/dts/starfive/jh7110-common.dtsi    | 117 ++++++++-
+ arch/riscv/boot/dts/starfive/jh7110.dtsi           | 107 ++++++--
+ drivers/gpu/drm/bridge/Kconfig                     |  12 +
+ drivers/gpu/drm/bridge/Makefile                    |   1 +
+ drivers/gpu/drm/bridge/inno-hdmi.c                 | 117 +++++++--
+ drivers/gpu/drm/bridge/jh7110-inno-hdmi.c          | 285 +++++++++++++++++++++
+ drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c      |   2 +-
+ drivers/soc/starfive/Kconfig                       |  34 +++
+ drivers/soc/starfive/Makefile                      |   2 +
+ drivers/soc/starfive/jh7110-hdmi-subsystem.c       |  72 ++++++
+ drivers/soc/starfive/jh7110-vout-subsystem.c       |  82 ++++++
+ include/drm/bridge/inno_hdmi.h                     |  17 +-
+ 17 files changed, 1245 insertions(+), 48 deletions(-)
+---
+base-commit: 56fcba438df5d6c0fbbeb1107fd6f5ff4bd29c20
+change-id: 20251031-jh7110-clean-send-7d2242118026
+prerequisite-change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3:v8
+prerequisite-patch-id: e78b1dab85d70fa7ec3e551560dfc90891546de9
+prerequisite-patch-id: e3b5adebb535b30ccc1690a000cfab7b1d9d7467
+prerequisite-patch-id: 4a3488cc151ae0e9ef053ea67e8e520520c7df15
+prerequisite-patch-id: a141b181a25039b8ab0f3dd0c8002b62a3c096d2
+prerequisite-patch-id: 997da9a6177a5a3fa159178268371a97a5fc1048
+prerequisite-change-id: 20261127-inno-hdmi-ddc-of-node-67ac9a88fe5b:v1
+prerequisite-patch-id: 7e0bb794370256da4eb714a5ac5f0c57e17c14f6
+prerequisite-patch-id: a7dcf56d841b560a935194898f3d0446b435448a
+prerequisite-patch-id: 5fed207ed069ca6b45cc81810d01fb26f4e5b00f
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
 
