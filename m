@@ -2,127 +2,104 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8998606A6A5
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 19:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC7D606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 19:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gD58mZd6
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XYDGKhGg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 14E44112455;
-	Wed,  2 Dec 2026 19:21:02 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010047.outbound.protection.outlook.com [52.101.85.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C731210EA99;
- Wed,  2 Dec 2026 19:20:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30B6E10EA49;
+	Wed,  2 Dec 2026 19:28:18 +0000 (UTC)
+Received: from CH1PR05CU001.outbound.protection.outlook.com
+ (mail-northcentralusazon11010071.outbound.protection.outlook.com
+ [52.101.193.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA31B10EA49
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 19:28:11 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KyTNWaNa3o38i9MAgbG6EILvj9xGHcUjh6hUhmhkqrU4NAeaf3cSRChDQx5amhqnEO3hNRF/3XHksdpAIMoGlR9jjwY9PeNW0Aq4ynGdNO8go7UdXuCiGHCFnlYEEBEO6uItWQBjoehRjJTnHGCa/y+Ii0uwFXMlDJIR9hDwjedqvIh9pgUova5Eurg8anuU+5iG3onpv+4rvRKv3ydSF4QmGP45u4pVN2VpYu3bbgpowVUb9ZXIxBDf0uRKIFTn9m4PmUOmntYxh+0qu8LUCEDJGkjdIF06uogFjGxjmh4y1JEuLJXPnLTn3NznoY/2/BPtCd0TLxj6piI4gXqJ8Q==
+ b=xVPGvOkLTtT971/vufycUA0/eC6yruui9Ly095ScuWHLukGK8Ku84vcm6K2kEGapN+qxhuGDTbmZe8HXn84KCQZNSd9n6rz6JFpgbilNJzW07qpqaTCBgAipTp2miDgVIbJk12ObOXkbNcUgdfgzjMLM76AuGFl/D8e2075jPOJsBtZD+ys5HQeUSzqqUpyBruQIRYl15CmN+HmdqjS1dbGgMxKQCvuscjU/OfcEes2fE58awaP50HEYGg3eEXqWtYQXTz81Ml1rhwlfmS5vwbOREGIuJbm4OCKpsEvoupYcvjf752ftZp3IwUKG8kqViuV4npZLdomZIyp5hzUkVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
- b=QpL2vfQpvQn+f5Xy/4xyMb7D6FDBrgIGP4Lz1iYJXiZW7cAJ1oMW9iLejHF7Xsvl9e6swU+qQhk6bcej5I8bGbe/muRZ/id8MfAqv8FvLszsAmK5Qpm5FTgb+Wq6AIVUVdzIHxYttVkBpRnW5ofkf+DLbb/900SMXfXjwoQj6Qjz8+/oEzei0X7zjHhCHC7YFNkkRL42UI1+pFHbrdPu/2OKcYt3TfIGVOXBlgExW4ohtCHgDu/u3TSci7iaPSQI/mITtVOnvxNpruYnVUPUtwjDH/+UNnNZw3pxJ77Bjdj7ftK37nEqzl2m+Ur267WppkqzYNrFbTO3kQMIm+rb2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=9sUeQR02bA6f9GN8W2i+8lH4StA1wz0z8dBAH9MDp9s=;
+ b=S57RDsXIjsqBWm1xJouZ68JMNA5jtXBCL5qLXXZlTuPlethSlCM31QVo/8/sl67TNkXc/zC4FadmPRkt0faQCbDGltud4qWeHEUEhfLddcAGA1ZLk+E6B5TnYMwxsBNYQFf4F3cqpil2AT4+QPmMzFGGdQFw9LML+ionJCqajOD5hD5C72UO7RxFyBPBtjhIafInxqAQ6S5ZW7TXGtc8MPWZaOaTmYuvdglEDSDcWfyZVwvd4z6Ys5K8eGyoqWevule04Aqn9q7XFa+PNTVywWVE1wEv62LBSxZoRRya4mTP33kdqVtZod6TcZlvWDtbu1oviqIRq6Wrs6YV7w+JJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
- b=gD58mZd6GFgSiW7HzBcW9uWaVq7tj0pAG/b9r3NTnq3y/F2eXiv6RZr6q3ffEexhV8vLjugT0vRnFcpIgMcFypFC218DoZhj8YIXJeetVt4bXyLc+KJM17aXKk7qB48wRBARxrIT8r2p0kHC+rW3I4fi+gFVpI4l7AsKInbMDuo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by DS7PR12MB9042.namprd12.prod.outlook.com (2603:10b6:8:ed::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 19:20:49 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 19:20:49 +0000
-Message-ID: <4311f8c2-0802-4fdb-a3b0-de9925c90b16@amd.com>
-Date: Wed, 2 Dec 2026 14:20:47 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdkfd: unlink destroyed event waiters from the wait
- queue
-To: Yaohan Li <shunsheng1218@gmail.com>, alexander.deucher@amd.com,
- christian.koenig@amd.com
-Cc: airlied@gmail.com, simona@ffwll.ch, oded.gabbay@gmail.com,
- kent.russell@amd.com, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261117145406.1092636-1-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: Felix Kuehling <felix.kuehling@amd.com>
-Organization: AMD Inc.
-In-Reply-To: <20261117145406.1092636-1-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT4PR01CA0309.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10e::27) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
+ bh=9sUeQR02bA6f9GN8W2i+8lH4StA1wz0z8dBAH9MDp9s=;
+ b=XYDGKhGg4rODE2UrMi7pDCi0akHnmsN6dT1jtg89Wce2FL1xdHeZ00VfuVNiV0XTbV+PwGEiH0MeB0VfKZm4wrqTSOTGsYLpe7r0w/mNAGu5nLmFEsYod8xkYYdWQvKaEGI1h5dHPkqdMnRA4esfmjPma80JH7+Dc5MVEY5A4iY=
+Received: from PH8PR05CA0024.namprd05.prod.outlook.com (2603:10b6:510:2cc::12)
+ by MW4PR12MB5625.namprd12.prod.outlook.com (2603:10b6:303:168::6)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 19:28:04 +0000
+Received: from CY6PEPF0000004C.namprd03.prod.outlook.com
+ (2603:10b6:510:2cc:cafe::63) by PH8PR05CA0024.outlook.office365.com
+ (2603:10b6:510:2cc::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.4 via Frontend Transport; Wed, 2
+ Dec 2026 19:28:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY6PEPF0000004C.mail.protection.outlook.com (10.167.247.137) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 19:28:00 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 13:27:59 -0600
+Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 2 Dec 2026 13:27:58 -0600
+Message-ID: <dfbe17a4-c046-07d8-9dbb-68fa7a7519f4@amd.com>
+Date: Wed, 2 Dec 2026 11:27:58 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH V2 0/5] accel/amdxdna: Add AIE4 async events and TDR
+Content-Language: en-US
+To: David Zhang <yidong.zhang@amd.com>, <quic_jhugo@quicinc.com>,
+ <karol.wachowski@linux.intel.com>, <max.zhen@amd.com>, <ogabbay@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: <sonal.santan@amd.com>, <mario.limonciello@amd.com>
+References: <yidong.zhang@amd.com>
+ <20261130225904.1103363-1-yidong.zhang@amd.com>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261130225904.1103363-1-yidong.zhang@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|DS7PR12MB9042:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004C:EE_|MW4PR12MB5625:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2f4f3383-a561-469c-92e0-08df50aa6061
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|5023799004|56012099006|10067099003|261026140227099003|11063799006|261021121427099003|261009223327099003|261026121527099003|261009221727099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261022075727099003|261009220027099003|261028144727099003|261022105027099003|6133799003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: 2xCGleTrenQOu36p9LTvWXvQhxrYO4SZxlVnDSoo/XGDpAI7VBxHdk10Uqg1lv4z+5XSP33Fhr6lLHC3o3qsasfXkxHAm164YMb7J2Cn/RYcX95+RetWTEZR9AqgONeE81BLCFP85JXYCgf7hYQ+pYU75Ck3bUna301W0FsfMSX63UFUQtB7Z4oVF2vaHvhraUMH7nDk6uYXsxh0Sp/YXz095a1NtvLhNrc0b3IF4a1NrGaPo4iAdiIlGOay7gaT/vwRP/nH2Zic+6s8h/rEQ1h9tDz+VLdJilDGiedZG78axryEAptvRBGYSZUwkBfdUuKTrKu9wIYwVwQX0nKJtRUbycg9YFd+XhRW6mT5fMxYYVD3bF+lsV/anLcTonZD1k5C8Ah66Pfq9I5GCwIh82NQTastlOePKdKV0zzeAfoiwcLufMzt5Vb+WkyIXJ1Vu14fmRVxbdfzat8FuroCH2r5DHaimUUKUA9NXb+P2D+UF7Dicvly7iWPejJogUIVcxLpEFJ/R+D3z5mLl93Kt3YVPjY9m6Nstjepwpwz3T3CLzxaR2Yf04YELo1j4yg7ZSMWY5BGNwdHuDtqWVAaNZ67obGrViKYrWG4CJuoyc3pwlGEIF07NYQ7Gy3J++azRq18Eng1s0oStemsD5cMV9YLXQaRBUMEx95K1hm1/00=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(5023799004)(56012099006)(10067099003)(261026140227099003)(11063799006)(261021121427099003)(261009223327099003)(261026121527099003)(261009221727099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022075727099003)(261009220027099003)(261028144727099003)(261022105027099003)(6133799003)(18002099003)(22082099003);
+ ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|56012099006|10067099003|261026140227099003|261021121427099003|261028144727099003|261022105027099003|261021123027099003|261102123227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: seqPSZ5q7ntL92hsiwtagnwEHkLTyGLcpZ9L28vAC6y9vZSSsxRxEIXUq9962qIvSmdajWYiXdcYqHfyeAR3Tl1pAUTX85t16ElbhQGPu94dcJeMOrf2Le8GxsTGwvsUkFepGp73sS25k66xwdhjCgCHTPNvYHVqbXuHx+93QNB+titHY/CWxJw5qCY+q48KXvp7VJkLDsEJJLafmzBBjXFQEh6yQjl2EFAx9P0DzQL3et3mA/GLYyyr8hmsIY7/RFFqjQNC1RgKf1xbIBYYWlDymu8JKQbCLnQJsbKP71k1ndZpsHK0PyVYcmWcIOX14uWovsXHvpqP4oy60r2x39c4NRT4Dv3WW9Z1rfyqHuKfRoZLQ9zxNtyI+4QK2xgiyyku6eoWSWbSPPlIeeT/l7nTI/C1xTmF3pwsl1hmA1skS68KCrStz8mj0z9reRx6WhGfYMkXnYi5fwCk3OcziTWKhoa4E0Y96tqMJr9q+BaCYb6Nc7pAq1ZB/hYoxq0msJC9fMH448vSbdXcEgVxH0zjun1vXhayURzzjTuUdzBbhPznSOluFymVLAQRMBfUDeKYNn9CAies28zpi1HZwdnAd13QjjA90MNCKkdWDnT+JVFxJpraYvFP9NJ0G5t2apqPcHM6U78XNiTBr69wn743xbGC/A2NW2kY738l8+0U8wzgAl8Z0Jf+xZGICEa4cwAkqHvr/KHEcmdVKAHcRA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(56012099006)(10067099003)(261026140227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261021123027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bjE3ck53MUVQdnpQaTFKdllkYXhJNHRmcmZvVzAzODlWYU5rZGFEbkFRZVJp?=
- =?utf-8?B?RGNRNE5ENnlBVVI3K0traG9hcFpIMEQwYXBwVHV4MzhsQ0dzdTNUd1FwRWVE?=
- =?utf-8?B?bE5HcmxKSlJsVWdBdkVvMXRlT2YvTU44MHRmMjFBVnluVWNiTlZSS2ZnS3c3?=
- =?utf-8?B?dDI5eGVwdlAxQklGM1dSOUk3ZFgwZ1VxaHNFc3hJMWN3bzFlWXZqbk5TaDZw?=
- =?utf-8?B?SldMVm9UYmFaQytXNndzNGJVbTE3M0lkdDF4bVV0S2V3QnJvcXNwUDl2UXNr?=
- =?utf-8?B?Q1lxT1F1TDMyR1NPSjdxbzBUcWxxV1dEbGNkZnovLzNJaUE2cTZ4UXUyUjNL?=
- =?utf-8?B?R3lVVS9yZksrS2hzMklPbjVtRlE2MHdtVElXRlhUNTNmV2loY0JvL2c1bWp5?=
- =?utf-8?B?VGJ3K010U08yUWk1Y1BtT1ZxVEhES0R2WXBqQWhZOWlseHFzOGRheDIwSDI0?=
- =?utf-8?B?M3hwRWY3cmxNeE9oS1NmcUJLUjNiSGZIb2V3ZGYwR0UrOWFrT1RySzNpNU9T?=
- =?utf-8?B?RGJicjZ1d3djalB4a2xwU3ZvVkdYM1ZUS2NNMHRwNzluVmdpc1JXZForK2xx?=
- =?utf-8?B?NGVkeXVPYkszMndVU09kY1BKN2VPWTJDdG9aQS9CVXFFTDFhTTdLUnRiSEJ0?=
- =?utf-8?B?WDJkQXppUktkZVZtc3doTzFpb3FjNExKVTNUT3gvMVJDL1JGQ0lsVkhCemtj?=
- =?utf-8?B?Vy9wRHFSUSs5N2ZES0dRTDFxTk5BVndqZVJXRDBHckFHU2ppSTJiU2c1aE9K?=
- =?utf-8?B?WXpIaFpVc1BOM0VYeGdOcm9SQ050d0h1ZlJ4MjhONEw0Q3V0MnVjNmVqQyth?=
- =?utf-8?B?eTNnOVBzd0Vlcit6TEdrdGJLN0tYUFQ3ZmVqNk5pWGhwdWtKcnRxSS9vUDhm?=
- =?utf-8?B?OHgzR29aeVh3dktQejg3ZG5meEpmZWpPbWhFRHFPU2h0R2U4SkNlWmtDejc5?=
- =?utf-8?B?T2w1R0lRdjMrS0l2dXYwdHhWTHI2TGZnN1BmckRIUis5aUFHUVFLdVlPTWg4?=
- =?utf-8?B?WVRqanF5eFNiMlhrVVdVK3V3bWtWbkFFT24ySlBJek1qeGcrTGRvcUhNMWpp?=
- =?utf-8?B?TDNVVWVSaWtHcGNqRit5azVMaFFDQWxzVFhIVmV4R2tCVVJSNTNnSG5CU2Mx?=
- =?utf-8?B?eUFTQStqdy92cTZzalV5Z1VBWmlGN2VrWUhmSWhCYld6Z2hYMVFkc25BSXNM?=
- =?utf-8?B?MGZvMXJHeGlJMDZiejNOQ0RQVU9NWmVEYTd6YTdPbjkxZjFoWW94b0dDVUdU?=
- =?utf-8?B?S1hJZlk2UkVyeFgwSTBxMjZFaEUvSExLQ1Vjb0J0cjFTMm5DanVaTTZwUnpX?=
- =?utf-8?B?Skw2MUhrVTYxVlIrV0p3cXd0S29JWWJSYzR5OUJ6NTJnZ2dsb2ZvMGxkTFYw?=
- =?utf-8?B?Q28yMnlKOE5Qc1JBQTRuS3F4U0t4YjA2VWZDaHUyaXdIK1J3VndVS3l2SWs1?=
- =?utf-8?B?Q2tTd1h0VTlDVXJCOCtlWS9mWUw1YTdvZlkzelpnMEZNbERET2hHT1lwQ3Zt?=
- =?utf-8?B?ZE1paXBuZWpCa2pDUVBxRTRvbXM5U2ZsY3ZLOFp6RDhSMlJ0ZEpVbTFaUFlE?=
- =?utf-8?B?SGl1M2draHp3QVcxWVhUR0hHSzVqNWJxM0Z2YW56a1BiZXpYaDMyeENINnJW?=
- =?utf-8?B?WXoxZmJIWGgrT1lpMG1aZ0o4QjZlVW85RFgrSzhmdXpDQUpDeXhDalBFd1dB?=
- =?utf-8?B?aHhLNkNTMkF1a2RCWExGajFwY0FQRTF1UnBSRFRKMThpM0R3UlJDVC9hUjBo?=
- =?utf-8?B?Z1VpTXdpM0RZd0FGTzVHUS9ZNDRPWDVsTWVsbGNKWUxSVSs2bW9WenBJRE5v?=
- =?utf-8?B?Tjh4bzBnRE5VWEN5UjI1ZU45TE5SQk1uYlNESjhBdDFjeXdxbHdlZlhBNHBT?=
- =?utf-8?B?c3RoWnJqRnJ2VHZUeE9iRXFLN1Zab2dhbXJIM3Y5NkRoRnZaQ3lrVUhQdmM3?=
- =?utf-8?B?VEpLUTlUWnJDd2JxZ3VXWG5PQXh2YVAzTmtsQjRNaGlOMjNCSnJnWWxjQ0tF?=
- =?utf-8?B?cE9lOEFZT0tJTkZ0ZkN0TWpIV3JqaCtJMWhDV0lZR2E4SHI4YVZ5ZDBRbE5M?=
- =?utf-8?B?TmgxTUNuRjRrakRWZjFSZzVHRGZycVNOM1NjVDdGQWZZR0s5UzVwRHVwQlRU?=
- =?utf-8?B?NVluaHhPMTE1QXI2S1E4Zlo5TEtBaE12eXFCajQxdUJnSFpFdG8xaGF4aUM5?=
- =?utf-8?B?RG5BZE9PQ1NrcTdlcHdKS0xDQzQwcUROajB3WUJGS2pQU01tRHlWOFZrbkRI?=
- =?utf-8?B?dDJ1UFZsTHAxSFgyNnB4bTJqci8zZ05sS0hNNWE4TTVTbEZ3SDRzTVJ5UEhK?=
- =?utf-8?B?Y2l6ejExY21VcnNYNWFxMVF5Y0F1aFBIZ0kyOU9YcTBLVDlJb1R5Zz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: 1jRJ7XDlthl5QGvmEFTlSr4T9PeuEbLAZTUpKHfsckGnHJGbhmhqJcV+v4o+i9qkXFZ9sQsOIpMTjZ9S6yP1CwTG5tkQlQpuGX3DNsXUm1xNrTsRAMb8JP7BwfGO7OOyKk2PsHAONh7VZOUbXL8Bh1lBRH+EvtWahAjPfY5/gMkLjlwqwpiFkPhRKLJZ67/MU5IoJBEqx1Wddlt2MD9yHCkmuxoiDrCICeSCkZqDKszJ7pAH2O2izhts7ymiNNQcMIMUJPThEE/IH3hl5MOqxH6mnRycRkem3LQOgAjgWJ9oWA6Qzp2Qk6RM8H+WIylXDyr86adgr0MzETC/BSrxPk/13EQ3X0spiAcpgfjReB5wh5ZFvhJABP37ARACQ3En320ggKnSLflJ4zPMNyR7BSEmFXLxn+yHn5yHkCBbBIO9B4e/8G2MurN468szdrLH
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:20:49.6437 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:28:00.0697 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2f4f3383-a561-469c-92e0-08df50aa6061
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: whmmMi0FglJaBmJoW3B/5hWzCxs1p1TQMrBfrXFhXV51kpGzkQtJx/2pB1XtMMDAbZMK3K3x1fgLG6sUpQPi2g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9042
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY6PEPF0000004C.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5625
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,127 +111,57 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-17 09:54, Yaohan Li wrote:
-> [You don't often get email from shunsheng1218@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> destroy_event() clears waiter->event and calls wake_up_all() before the
-> event is removed from the IDR.  The waiters use init_wait(), so a
-> successful wake-up already unlinks the wait_queue_entry through
-> autoremove_wake_function().  A waiter that is already runnable, though,
-> is not woken again and stays linked to ev->wq after destroy_event()
-> returns.
->
-> free_waiters() only calls remove_wait_queue() while waiter->event is
-> still set.  destroy_event() has already cleared that field, so a waiter
-> that is still linked there is freed without being unlinked.
->
-> ev itself is released with kfree_rcu(), so a reader that reaches it
-> through RCU -- kfd_set_event() or the GPU signal interrupt path -- can
-> take ev->lock afterwards and walk ev->wq in set_event(), writing
-> waiter->activated into memory that has already been kfreed.  The
-> waitqueue_active() test at the top of set_event() reads the same list.
->
-> destroy_event() used to unlink the waiters here.  That unlink was lost
-> when the code was converted to wait_queue_entry_t by 74e4071665da,
-> which moved the removal into free_waiters() and left the destroyed
-> path without one.
->
-> Unlink whatever is left on the wait queue after wake_up_all(), while
-> still holding ev->lock, so the wake-up is delivered first and the
-> remainder can no longer outlive its storage.
+Applied 1,2,4,5 to drm-misc-next
 
-Hi Yaohan,
-
-Thank you for the patch. The problem and explanation is pretty 
-complicated and left me a bit worried that there may be a bigger problem 
-hiding underneath. As I understand it, there is an issue where an event 
-can be looked up from the IDR (partly due to RCU) after the event was 
-torn down. At that time the wait queue is in an inconsistent state where 
-there may be entries in the list that have already been freed.
-
-Your description implies an assumption that the wake_up_all call was 
-meant to clear that list. I'm not convinced that this was ever the 
-intention.
-
-That said, I think your patch fixed the very specific problem. But I'd 
-be more comfortable with a more general solution that would completely 
-avoid touching the internals of the struct kfd_event after it has been 
-torn down and is only being kept alive due to the RCU grace period. I 
-believe a more general solution would be to mark the struct kfd_event as 
-"invalid" in destroy_event and check that state in all RCU reader code 
-paths inside the event's spinlock before touching the internals of the 
-struct.
-
-These code paths already check ev->type through 
-event_can_be_cpu_signaled and event_can_be_gpu_signaled. It would be 
-easy to introduce a new ev->type KFD_EVENT_TYPE_INVALID that wouldn't be 
-exposed through the uAPI. Use that to mark the event as invalid in 
-destroy_event. That would prevent any of the event signaling functions 
-from touching an event that's about to be freed and would also prevent 
-the traversal of the wait queue in that case.
-
-Regards,
-   Felix
-
-
+On 11/30/26 14:58, David Zhang wrote:
+> This series adds AIE4 async event handling and timeout detection and
+> recovery (TDR) for AIE4 hardware contexts.
 >
-> Fixes: 74e4071665da ("drm/amdkfd: Use wait_queue_t to implement event waiting")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-> ---
-> Prepared against v7.4-rc1-1969-g666539eecdf4.
+> - Register AIE4 async event buffers with firmware.
+> - Check mailbox message overflow.
+> - Reset an AIE4 context on a context error reported by firmware, and
+>    keep the last one for the last async error query.
+> - Handle AIE4 firmware notifications, which report the context errors
+>    that have no async event buffer, including all errors on a VF.
+> - Recover hung AIE4 contexts, detected the way AIE2 detects TDR;
+>    raise the job timeout to 10s.
 >
-> AI assistance: the analysis, the change and its review notes were
-> prepared with Claude (Anthropic) as a coding assistant.  The author
-> reviewed the reasoning and takes responsibility for the content.
+> Changes in V2:
+> - Add patch 3 to check mailbox message overflow.
+> - Rebase on drm-misc-next.
 >
-> History: fe528c13acc7 unlinked the waiters here.  That unlink was lost
-> when the code moved to wait_queue_entry_t (74e4071665da).
+> This series applies on top of drm-misc-next.
 >
-> Testing: compile tested only (x86_64, gcc 11.4).  No AMD GPU was
-> available, so the race was not run.
-> ---
->   drivers/gpu/drm/amd/amdkfd/kfd_events.c | 14 +++++++++++++-
->   1 file changed, 13 insertions(+), 1 deletion(-)
+> David Zhang (4):
+>    accel/amdxdna: Add AIE4 async event buffers
+>    accel/amdxdna: Add AIE4 context recovery
+>    accel/amdxdna: Check mailbox message overflow
+>    accel/amdxdna: Recover hung AIE4 contexts
 >
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> index 6e32a892d56f..adc27f25af4d 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> @@ -219,13 +219,25 @@ int kfd_event_init_process(struct kfd_process *p)
+> Nishad Saraf (1):
+>    accel/amdxdna: Handle AIE4 firmware notifications
 >
->   static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
->   {
-> -       struct kfd_event_waiter *waiter;
-> +       struct kfd_event_waiter *waiter, *tmp;
+>   drivers/accel/amdxdna/Makefile          |   1 +
+>   drivers/accel/amdxdna/aie4_ctx.c        | 310 ++++++++++---
+>   drivers/accel/amdxdna/aie4_error.c      | 560 ++++++++++++++++++++++++
+>   drivers/accel/amdxdna/aie4_message.c    |  59 ++-
+>   drivers/accel/amdxdna/aie4_msg_priv.h   | 111 +++++
+>   drivers/accel/amdxdna/aie4_pci.c        | 162 ++++---
+>   drivers/accel/amdxdna/aie4_pci.h        |  69 ++-
+>   drivers/accel/amdxdna/amdxdna_ctx.h     |   1 +
+>   drivers/accel/amdxdna/amdxdna_error.h   |  10 +
+>   drivers/accel/amdxdna/amdxdna_mailbox.c |  22 +-
+>   drivers/accel/amdxdna/amdxdna_mailbox.h |  17 +
+>   11 files changed, 1183 insertions(+), 139 deletions(-)
+>   create mode 100644 drivers/accel/amdxdna/aie4_error.c
 >
->          /* Wake up pending waiters. They will return failure */
->          spin_lock(&ev->lock);
->          list_for_each_entry(waiter, &ev->wq.head, wait.entry)
->                  WRITE_ONCE(waiter->event, NULL);
->          wake_up_all(&ev->wq);
-> +
-> +       /*
-> +        * A wake-up that actually wakes a task detaches its entry through
-> +        * autoremove_wake_function(), but a waiter that was already runnable
-> +        * stays on the list.  free_waiters() only unlinks a waiter while
-> +        * waiter->event is still set, so once that field has been cleared
-> +        * above nothing else will detach the remainder.  Leaving them linked
-> +        * would let a concurrent set_event(), which reaches ev through RCU,
-> +        * walk a list pointing at already freed waiters.
-> +        */
-> +       list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-> +               remove_wait_queue(&ev->wq, &waiter->wait);
->          spin_unlock(&ev->lock);
 >
->          if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
-> --
-> 2.34.1
+> base-commit: 89e6c97edc99949b51aad91072caf61b07bfde66
