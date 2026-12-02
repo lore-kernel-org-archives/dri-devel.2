@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928BD606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9634D606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+b1vMXr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSm8ZB2C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED67C112665;
-	Wed,  2 Dec 2026 23:53:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB3AE112638;
- Wed,  2 Dec 2026 23:52:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F10E611264A;
+	Wed,  2 Dec 2026 23:54:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3FFCC11264A;
+ Wed,  2 Dec 2026 23:53:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AFB3460DA8;
- Wed,  2 Dec 2026 23:52:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501071F00899;
- Wed,  2 Dec 2026 23:52:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id F0DB142B7C;
+ Wed,  2 Dec 2026 23:53:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86791F000C1;
+ Wed,  2 Dec 2026 23:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255567;
- bh=ptlkyEi6VsLXeQWn/3hYuk7u/d5be3dLHleqg63n11A=;
+ s=k20260515; t=1796255638;
+ bh=BiP+vxWgXqC2EVX/um9zj6Jnhp3ERy2ieBZGevSyTLo=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=T+b1vMXrGiYplmuFYOwTUAIralNKQ9yqUWZnGU/lH06FCRX6Ql9D+mP5X0FmP5FxN
- iEuzffpVmNW3rJP3fh56kTgK6NoCoBfo5dG68dy2etboVPZpo7WlMLZRlCLeE/yU1f
- 6nDosczfncKZ1hCp/e48Q+BPXtEQmS1tRUHJZxlX/BTZXA+2wVu9bYHl32Z/aj89gR
- UQjF7YLlOWZfjFIeHMcTwe5c/mg6UGXuvwGk1wyq8UgBb2rTbr74OGw5gaHVPbs2dN
- cYjI+JQYhhzMmbMkKYBgsHT5SmgXHHQSCPbiogg/l4vhXjQgSYKUeNP5cpoWJWzyAD
- SNiflbe+4ujeQ==
-Message-ID: <sashiko-outbox-246765@kernel.org>
+ b=XSm8ZB2CbPRo9I2PuoeERcJ3XAE4+YQmsJGpaD34QmZA0yYglJ4KtcnzUzy8b3DKO
+ TAc7Qyd7AemNoEeF0v5gAWlcc72pz6NE7KYicXmHHvPLyYGq2Od1NcIv7qoO2ogeUQ
+ B/H0CPugdfVH1PiExPi4ztBhPfgZWf9DwqwD+ExUggX2ZsihIMmGl7nOrZfPOk8Sxa
+ KpA21qRi9OEaSsLC7gVrdhOnQzMgpwJ2rAw5cAIsV7haLr4j+9yzQjFN/M9cKjvm+K
+ NYdx15QGuNrVslmCS+0ntlt7J1yZR4bhr9HdjP3YHZcbZIbeaRSUeZdUnu2+eGHuGi
+ kbXk4pzWE7QeA==
+Message-ID: <sashiko-outbox-246781@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 26/36] drm/xe: Don't DMA map tt pages after device
- unplug
+Subject: Re: [PATCH v5 14/36] drm/xe: Track BOs backed at a sub-optimal page
+ order
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-27-matthew.brost@intel.com>
+In-Reply-To: <20261202233323.3743190-15-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-27-matthew.brost@intel.com>
+ <20261202233323.3743190-15-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:52:46 +0000
+Date: Wed, 02 Dec 2026 23:53:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,61 +61,68 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drm/xe: broken VRAM dma-buf eviction on unplug in
-  xe_tt_map_sg()
+- [Medium] drm/xe: no-op xe_bo_defrag_update() on CPU fault in
+  xe_bo_fault_migrate()
 --
 
-commit 6ee99dc07c1b583a7ad70334282ca88f6e39b4b1
+commit 22495e3a9f5a9f486e4a553586605bb281ab160e
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Don't DMA map tt pages after device unplug
+drm/xe: Track BOs backed at a sub-optimal page order
 
-This commit rejects DMA-mapping ttm_tt pages in xe_tt_map_sg() with
--ENODEV once the DRM device has been marked unplugged.
+This commit adds per-device tracking for buffer objects whose backing TT
+pages were allocated below the pool's beneficial order so they can be
+candidates for future defragmentation.
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 41092e2810b42..8ff92b2c91761 100644
+> index ff5610ba4b740..98c0b32e95439 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -499,6 +499,16 @@ static int xe_tt_map_sg(struct xe_device *xe, struct=
- ttm_tt *tt)
->  	if (xe_tt->sg)
->  		return 0;
+[ ... ]
+> +static bool xe_bo_needs_defrag(struct xe_bo *bo)
+> +{
+> +	struct ttm_buffer_object *ttm_bo =3D &bo->ttm;
+> +	struct ttm_tt *tt =3D ttm_bo->ttm;
+> +
+> +	xe_bo_assert_held(bo);
+> +
+> +	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
+> +		ttm_bo->type =3D=3D ttm_bo_type_device && tt &&
+> +		!xe_bo_madv_is_dontneed(bo) &&
+> +		ttm_tt_is_populated(tt) &&
+> +		ttm_tt_is_beneficial_order_failed(tt) &&
+> +		ttm_bo->resource && ttm_bo->resource->mem_type =3D=3D XE_PL_TT &&
+> +		!xe_bo_is_pinned(bo);
+> +}
+[ ... ]
+> @@ -2245,9 +2379,14 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, s=
+truct ttm_operation_ctx *ctx,
+>  	int err =3D 0;
 > =20
-> +	/*
-> +	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
-> +	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
-> +	 * create new ones, e.g. when an exported dma-buf moved out to system
-> +	 * is migrated back to TT by begin_cpu_access(): such a mapping would
-> +	 * outlive the device's IOMMU group and crash on unmap.
-> +	 */
-> +	if (drm_dev_is_unplugged(&xe->drm))
-> +		return -ENODEV;
+>  	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
+> +		bool populated =3D tbo->ttm && ttm_tt_is_populated(tbo->ttm);
+> +
+>  		err =3D xe_bo_wait_usage_kernel(bo, ctx);
+> -		if (!err)
+> +		if (!err) {
+>  			err =3D ttm_bo_populate(&bo->ttm, ctx);
+> +			if (!err && !populated)
+> +				xe_bo_defrag_update(bo);
+> +		}
+>  	} else if (should_migrate_to_smem(bo)) {
 
-[Severity: High]
-Does this break evicting exported dma-buf BOs from VRAM during device
-removal?
+[Severity: Medium]
+Can xe_bo_defrag_update(bo) ever add a BO to xe->mem.defrag.list from
+xe_bo_fault_migrate()?
 
-In xe_device_remove(), drm_dev_unplug() runs before
-xe_bo_pci_dev_remove_all():
-
-drivers/gpu/drm/xe/xe_device.c:xe_device_remove() {
-    ...
-	drm_dev_unplug(&xe->drm);
-
-	xe_bo_pci_dev_remove_all(xe);
-    ...
-}
-
-When xe_bo_pci_dev_remove_all() evicts an exported dma-buf BO from
-XE_PL_VRAM0 or XE_PL_VRAM1, xe_evict_flags() selects tt_placement so the
-BO moves to XE_PL_TT before XE_PL_SYSTEM.  That VRAM-to-TT move allocates
-a new ttm_tt and calls xe_bo_move() -> xe_tt_map_sg(), which now fails
-with -ENODEV because drm_dev_is_unplugged() is already true.  As a result,
-ttm_resource_manager_evict_all() aborts with a warning, the exported
-dma-buf BO is left in VRAM, and xe_ttm_vram_mgr_fini() returns early
-without running gpu_buddy_fini() or ttm_resource_manager_cleanup().
+Any BO resident in XE_PL_TT is already populated before xe_bo_move() runs,
+and all shrink, swapout and deferred-backing paths leave unpopulated BOs
+in XE_PL_SYSTEM.  When !populated is true here, tbo->resource->mem_type is
+always XE_PL_SYSTEM, and ttm_bo_populate() populates tbo->ttm in place
+without changing the resource's mem_type.  Because xe_bo_needs_defrag()
+requires ttm_bo->resource->mem_type =3D=3D XE_PL_TT, BOs populated on a CPU
+page fault at a sub-optimal order will never be added to the defrag list.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D26
+190-1-matthew.brost@intel.com?part=3D14
