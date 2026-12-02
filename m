@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC14C606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:53:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928BD606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8kA0x08
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+b1vMXr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A735112638;
-	Wed,  2 Dec 2026 23:53:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED67C112665;
+	Wed,  2 Dec 2026 23:53:41 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B44B4112638;
- Wed,  2 Dec 2026 23:52:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB3AE112638;
+ Wed,  2 Dec 2026 23:52:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 39D8061754;
- Wed,  2 Dec 2026 23:52:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5AE1F00923;
- Wed,  2 Dec 2026 23:52:57 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AFB3460DA8;
+ Wed,  2 Dec 2026 23:52:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501071F00899;
+ Wed,  2 Dec 2026 23:52:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255577;
- bh=GSZWgmZ2ozZQxCXr01f7tlmhHnveLMYLXgF0dIJHqt8=;
+ s=k20260515; t=1796255567;
+ bh=ptlkyEi6VsLXeQWn/3hYuk7u/d5be3dLHleqg63n11A=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=a8kA0x0857qHbkrzYE6dhDILYhLUE5K7pGPGuPi3oErV8wC71MaOorJXbuwqDpNxa
- YZDXGYuJ1cIoDhEbmKIHiBxREfQLmoQVEkonzp7CunrwXbSBk9gUmR1VNeSpJqfktu
- kjj3FRcH8Z9S0NMvXCOuOMVxZFMlvWQQ8yG1tdIOVSppRG3s0/yPTYcQUCSWS9ja+j
- 2oasPeikWguZTwfgowcduadcbbPlsLn9XMzUCxA+JxO+8jiHNEp3YVlOTF17K2URr3
- TRNuv9LWT2/lcHHgU1Z1MF69sVxm1n1cRPnIOHOrW+qwXlZYrZ3Z9gyZI3WCrlIf5x
- 4GpbQ1M/dLNXw==
-Message-ID: <sashiko-outbox-246766@kernel.org>
+ b=T+b1vMXrGiYplmuFYOwTUAIralNKQ9yqUWZnGU/lH06FCRX6Ql9D+mP5X0FmP5FxN
+ iEuzffpVmNW3rJP3fh56kTgK6NoCoBfo5dG68dy2etboVPZpo7WlMLZRlCLeE/yU1f
+ 6nDosczfncKZ1hCp/e48Q+BPXtEQmS1tRUHJZxlX/BTZXA+2wVu9bYHl32Z/aj89gR
+ UQjF7YLlOWZfjFIeHMcTwe5c/mg6UGXuvwGk1wyq8UgBb2rTbr74OGw5gaHVPbs2dN
+ cYjI+JQYhhzMmbMkKYBgsHT5SmgXHHQSCPbiogg/l4vhXjQgSYKUeNP5cpoWJWzyAD
+ SNiflbe+4ujeQ==
+Message-ID: <sashiko-outbox-246765@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 17/36] drm/xe: Skip self-copies for borrowed pages on
- defrag moves
+Subject: Re: [PATCH v5 26/36] drm/xe: Don't DMA map tt pages after device
+ unplug
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-18-matthew.brost@intel.com>
+In-Reply-To: <20261202233323.3743190-27-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-18-matthew.brost@intel.com>
+ <20261202233323.3743190-27-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:52:57 +0000
+Date: Wed, 02 Dec 2026 23:52:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,110 +53,69 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: WARN_ON and -EINVAL in __xe_migrate_copy() on
-  extra_pages-only defrag
-- [Low] drm/xe: commit message claims stub fence on no-op copy in
-  __xe_migrate_copy()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/xe: broken VRAM dma-buf eviction on unplug in
+  xe_tt_map_sg()
 --
 
-commit ce7de21d385e57fce79126c867241da7e3be2512
+commit 6ee99dc07c1b583a7ad70334282ca88f6e39b4b1
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Skip self-copies for borrowed pages on defrag moves
+drm/xe: Don't DMA map tt pages after device unplug
 
-This commit skips GPU data blits on the defragmentation data pass for
-pages that the new ttm_tt borrowed directly from the old ttm_tt.
+This commit rejects DMA-mapping ttm_tt pages in xe_tt_map_sg() with
+-ENODEV once the DRM device has been marked unplugged.
 
-> When an entire L0 chunk turns out to be borrowed, skip it outright: no
-> batch buffer is allocated and no GPU commands are issued, the cursors are
-> just advanced past the chunk. If every chunk of the move is borrowed the
-> copy is a complete no-op, so hand back a signaled stub fence.
-
-[Severity: Low]
-This isn't a bug, but the commit message still says a signaled stub fence
-is returned when every chunk is borrowed, whereas v5 changed
-__xe_migrate_copy() to warn on !fence and return ERR_PTR(-EINVAL).
-
-> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migr=
-ate.c
-> index 71192fbd722d6..5b40405aaba90 100644
-> --- a/drivers/gpu/drm/xe/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/xe_migrate.c
-
-[ ... ]
-
-> @@ -1442,9 +1513,30 @@ static struct dma_fence *__xe_migrate_copy(struct =
-xe_migrate *m,
->  			xe_assert(xe, IS_ALIGNED(ccs_it.start, PAGE_SIZE));
->  		}
-> =20
-> -		/* Add copy commands size here */
-> +		/*
-> +		 * Add copy commands size here. On the defrag data pass the blit
-> +		 * is split into one command per run of non-borrowed pages, so
-> +		 * size for the number of runs actually needed.
-> +		 */
-> +		if (skip_borrowed)
-> +			ndata_blits =3D emit_copy_chunks(gt, NULL, 0, 0, src_L0,
-> +						       src_tt, dst_tt, start_page);
-> +
-> +		/*
-> +		 * If every page in this chunk was borrowed there is nothing to
-> +		 * copy: don't build a batch or issue any GPU commands, just
-> +		 * advance the cursors past the chunk. The non-vram tt cursors
-> +		 * would otherwise be advanced by emit_pte().
-> +		 */
-> +		if (skip_borrowed && !ndata_blits) {
-> +			xe_res_next(&src_it, src_L0);
-> +			xe_res_next(&dst_it, src_L0);
-> +			size -=3D src_L0;
-> +			continue;
-> +		}
-
-[ ... ]
-
-> @@ -1529,6 +1624,15 @@ static struct dma_fence *__xe_migrate_copy(struct =
-xe_migrate *m,
->  		return ERR_PTR(err);
->  	}
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 41092e2810b42..8ff92b2c91761 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -499,6 +499,16 @@ static int xe_tt_map_sg(struct xe_device *xe, struct=
+ ttm_tt *tt)
+>  	if (xe_tt->sg)
+>  		return 0;
 > =20
 > +	/*
-> +	 * A defrag move always (re)allocates at least one chunk (TTM fails a
-> +	 * zero-progress defrag move), so at least one page differs and a job
-> +	 * carrying the resv dependencies is always emitted. A signaled stub
-> +	 * here would let the old tt be torn down under in-flight GPU work.
+> +	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
+> +	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
+> +	 * create new ones, e.g. when an exported dma-buf moved out to system
+> +	 * is migrated back to TT by begin_cpu_access(): such a mapping would
+> +	 * outlive the device's IOMMU group and crash on unmap.
 > +	 */
-> +	if (XE_WARN_ON(!fence))
-> +		return ERR_PTR(-EINVAL);
-> +
->  	return fence;
->  }
+> +	if (drm_dev_is_unplugged(&xe->drm))
+> +		return -ENODEV;
 
-[Severity: Medium]
-Can __xe_migrate_copy() hit XE_WARN_ON(!fence) and fail the move with
--EINVAL when a defrag pass only reallocates pages in the trailing CCS
-extra_pages region?
+[Severity: High]
+Does this break evicting exported dma-buf BOs from VRAM during device
+removal?
 
-When xe_bo_needs_ccs_pages(bo) is true, xe_ttm_tt_create() appends
-extra_pages beyond xe_bo_size(bo) >> PAGE_SHIFT to tt->num_pages, and the
-TTM pool allocator defragments across the full [0, tt->num_pages) array.
-If all data chunks in [0, xe_bo_size(bo)) are already at beneficial order
-(either initially or after earlier budget-limited defrag passes) and only
-a beneficial-order chunk in the trailing extra_pages region is upgraded,
-TTM's defrag allocation succeeds while borrowing every data page.
-Because __xe_migrate_copy() only iterates over size =3D xe_bo_size(src_bo),
-emit_copy_chunks() returns 0 for every pass and the loop finishes with
-fence =3D=3D NULL, triggering the warning and leaving the BO on the defrag
-list to fail again on subsequent passes.
+In xe_device_remove(), drm_dev_unplug() runs before
+xe_bo_pci_dev_remove_all():
+
+drivers/gpu/drm/xe/xe_device.c:xe_device_remove() {
+    ...
+	drm_dev_unplug(&xe->drm);
+
+	xe_bo_pci_dev_remove_all(xe);
+    ...
+}
+
+When xe_bo_pci_dev_remove_all() evicts an exported dma-buf BO from
+XE_PL_VRAM0 or XE_PL_VRAM1, xe_evict_flags() selects tt_placement so the
+BO moves to XE_PL_TT before XE_PL_SYSTEM.  That VRAM-to-TT move allocates
+a new ttm_tt and calls xe_bo_move() -> xe_tt_map_sg(), which now fails
+with -ENODEV because drm_dev_is_unplugged() is already true.  As a result,
+ttm_resource_manager_evict_all() aborts with a warning, the exported
+dma-buf BO is left in VRAM, and xe_ttm_vram_mgr_fini() returns early
+without running gpu_buddy_fini() or ttm_resource_manager_cleanup().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D17
+190-1-matthew.brost@intel.com?part=3D26
