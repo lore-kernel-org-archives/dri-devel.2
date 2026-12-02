@@ -2,74 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F276606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F06606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DB7gHDkR
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTdvGiN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C76061125A7;
-	Wed,  2 Dec 2026 21:22:57 +0000 (UTC)
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
- [209.85.221.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92AEE1125A9
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 21:22:51 +0000 (UTC)
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso1969525f8f.1
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 13:22:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0257C1125C4;
+	Wed,  2 Dec 2026 21:24:17 +0000 (UTC)
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
+ [209.85.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C1711125C3
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 21:24:11 +0000 (UTC)
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bb666304fdso2235855e9.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 13:24:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796246570; x=1796851370; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0yqrcKSdzlCs8nXuVf7us6bMe4eOMwiTbWugotvHCAo=;
- b=DB7gHDkRq776YXVfJUqKzIUPfY/bG0SqJY0KDrrokDZ5OuwlUINgFE9DKMM7CboMM6
- RN6v0VnQ5geopG3wR/jHfvSoDspn685fnspGUiVJ2B2TS99Wag3tBZ/K1867tIlKlnw+
- 0kaajmonZazY0AEV1FiF37JxgR71FwxE3BVeLoCMS/d8w8gTktBY+v1A5dvt2KkAyOX+
- fZoij34YsrOUVK28+XtfRqnNeJKhsCbHMQwNNfpbPMNiAXOxwG2zITOzXh8UpJIjEOBe
- RYJHnI/GzMsmmWh3BTQe+oKaiiOhmb1oHLLWCZVH1VR4Y7W2eqGvH4ZF+7FHIjNmGgJK
- Sn4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796246570; x=1796851370;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796246650; x=1796851450; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0yqrcKSdzlCs8nXuVf7us6bMe4eOMwiTbWugotvHCAo=;
- b=DX/GaoSpu2IoDvphzsZtklSRo2qAh8TEkBcuwIfCLuxWCGpTsaCmn73LnWuFrY2j8O
- IUBxdNfxRnpvBsoH9f6UY8s8b4PCRfLOuysBbYTVYzjWwe9oR8ORYI3395zIaFlBiuOp
- jaF1o3P0HkbD5lPU52yDBgx4Zy7Vj4WHIX6rDX3j4XgOKSJp13snp4vKz3mbDn6/jxxP
- UHSiyaQjDsFP7w6Gc7L8K0CJSF2teG16h+DTNp0yxclkwIum+fzMYsH1syavHlP2tCLA
- 8VDVXTmslroCWLNvs8Pz4wbLwXB5X7OhIBKd9I5+eZW0j7QIJSpvYSbJx7UK647IbFX0
- fObw==
+ bh=eSYEnKV0ji/ITmGmZMb0RrUcfT9rx8urHsaodKt+C0k=;
+ b=avTdvGiNCCpKvUhl8D/R118IGwunDt8oAGXb9MmMUanBdiuF2Hco4aHUbBdSLVeubM
+ RvTHnF+PUq7F9+D4hxx5Je4gALI/ZDQzP4+a8SixGbM+KzgThkW+b99OgQTCMmHR1vEB
+ xHplrtAqh3TyLy9Lg8m3o6tSeZjrnwGI5AzN8H/NKaNh1v/fO4Qlki7nNVAkqcK4ZS0x
+ sMbiXvK+kRrjWvdvvQTJJxlxvvWM57Ui6avzV+fcLNtWry1XErmbnVeHit5DEXJElPox
+ 0Ze4Loy/90xi+kUSrSCmbcMO2pIyueXjOZ9yZGmdQpQxxJv+4V8m+tbEHinPToFGW5+M
+ Rc9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796246650; x=1796851450;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=eSYEnKV0ji/ITmGmZMb0RrUcfT9rx8urHsaodKt+C0k=;
+ b=G08S0lsFdZbLNEAS62z5h/hd8qu4H1CUB0U052gbLeiHA6wpOr3lbPMmeCzUqDA8W9
+ TONRPOs1/LgVhu+oiV2sXOSgc+CP/iwzujvYSEnGHbTYbZQ8kguLWdPiSXqELhuQOI9t
+ i8Axq/gASQ0n0GzXwZbtAE98alWTnebzBhrMHj3330ZlZaM1swHAwGIHHQpUhPPFBT4L
+ zq3Ohf2aHP+7j8D5/QscMz1KZtSrI+ejJZf3GNzwZXMgHnDz3cTubzY/d8IhPvT+ic79
+ Z/uAkO9BTzv/upkSddEwAsU//mo6J5LPy5TMFqk+xqYV22Xcdgp6g4OtsPii+lbeihU/
+ RF6Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFhNTDtHTdGmrq4nX9RkIZrsvGrjiuy+sMsw1GUp9IoM1b5v+Ui9C4aSWZ5/DxKN5XXrY0B0Ead1ck=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Uw4I5MFpb9xvueKzjqHaABIL8SbYAy+XK82CZqkkG1ctegkm4
- sk4Rb823fZhyrqOWxDH92Qiq1CvhwmXq0E12GaEZViQNa9tTRY91+KOz
-X-Gm-Gg: AZFdTZckHmgx0zmyoMP9zsslmGY63kbziXPQy8ZpmV3jw9I0tEkqgbErVIPYDnc00kt
- gNjcdJqg7Q1Md3boVe53bwsi+RkHqt80tr1U1TEvEdRgY+O4lA3zFDFYrJycji1lu3BWfbZxZwI
- fgPtM18xxqiuMwDmFK6egYjyV3p8AozGCsQZOQTCZxucqLRlKe7LiQzUHpEQY6vxOwEg29zx9Xr
- H7Ll05jxSwqVBryD4aPnCqd3SDbCKE2ecdPry1MY1XckFATmfeK/Mc8QvMK2T7NcqLrvPZ4Ue5W
- ZWMP1BcSVWV/j/uObM2OKb1z8ypdzvnI3++3KsRjVZqla4RklSu5DjlKx6D3moCwbCbaDCGHNoZ
- eJ5xYGj3dEt+/43iAJmB4LA+o4LwTx8933KRPhKUkeijS3DrGz9Dbtb4BWrW/ryLfQpJDCz4cBp
- dDtcOPMN7ILkNa6nUuF10j/HPkl7g3gEYOfg7hGqtNlLCBEfAe0RRVWcso0UTfWKEyXmIw2M4kB
- QLwazI9zbV/nbmWvxIDp8ryJ8s1t299MUovC/SROdSeOpCIVR21uX5amNAh79TagdI83TdHKyK4
- tgM1nA0sVZhizXpvuiOn+gRr5nFfw5BRVhYOQ7tpsAGAxJD7Hn4KwNO2SKqbgWTus8+sO/WLMle
- kskkY33GZsfvJxfJNFvnqzoseuQluKG1axGkyEeQ=
-X-Received: by 2002:a05:6000:29d8:b0:4ce:4963:cbe3 with SMTP id
- ffacd0b85a97d-4ce4963ce23mr1877108f8f.17.1796246569839; 
- Wed, 02 Dec 2026 13:22:49 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
+ AL+hErFq/YPOAwbLvt0evNvmkmLkv4ljTJESrJskNwpHCy2LMuRBiZuFaHKdVdjvtvtX40HBjssvGygr6Pc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8hpJnwL6XlvyhSGafVfyBm4jCWI/TtKKuP8XvEa6VHkHyVaMeN
+ h9VdkRfiNBa6PHcZuHjGiJFVxfKW2BMhucNFD8OVsUtxR35/SlaISVC+
+X-Gm-Gg: AZFdTZcpXTtvt7odFI0eXKAuaKU1LZlYkMr148F2tCPHUVjHNREbmgpCaZnrlbdYxDK
+ hskl3jN+8f6EciyQhJypmNRrOyBbJAcZVP0uXQOTUxLAVhsXIxuHUj31eqvZBUClyxj7Wg9piEW
+ KrdGwWtGirvF+X1O4b/R9qtonTwPAXj4erpGA/gJC1ZZT0lndDYGF2EdAQf+nlFN8TCSKl+O0xZ
+ xo5KgilfEFtxddRn1vUtuiHq/zfUC+Tn9/oWkcr00MuXFMSKbNxGyr4blx3N/RTauLdqomJwuiY
+ FYRwXC8LP8ZYE/VUb9FwfGe3M1M1S5OZ22l8LzUTB+p48Le1kZRuELtQueDtIq+w99bynJ8/RmF
+ 8yxfs0BGS80HhV8/l2JeuqDkDK0u9zkSOEjblW3wpaA7ogqZmvK4igicP41pCy8kzlAPPQ9m36f
+ X5GSfgloykfetFFbU0sgIP42CaHiarwHRbwQkIYu8lT49J+PQTVw5oF2uJZnuqkz4ICi1tEDEdu
+ wGQCdhoEvuJctvvT8npZ0ol8Iuxd5XF6O5bMspJ9KRZVrEHO70EmlKgfESNamlPSYF8a/9v6L+C
+ /Co4ZxuMSYQALAOTnGtmzD5QPMazeFV55gE8U+0HBqextRhiPT8Bf0xvgSCtyGZkTfyUlYzcoDU
+ ko3Lp5/piKqqyw2CUPRBtjJQNSZnHmU9jUw/eo3J0VYDZnOFfnwUJaiilY86UdTvkPoTie0Gn0g
+ obuX2BlLLrWWe9MA==
+X-Received: by 2002:a05:600c:46d4:b0:4a0:20b4:ba93 with SMTP id
+ 5b1f17b1804b1-4bbe19926c2mr554795e9.16.1796246649761; 
+ Wed, 02 Dec 2026 13:24:09 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net
+ (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6b10b1ebsm78545313f8f.33.2026.12.02.13.22.48
+ 5b1f17b1804b1-4bbe00792dasm17200045e9.5.2026.12.02.13.24.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 13:22:49 -0800 (PST)
-From: Julian Braha <julianbraha@gmail.com>
-To: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com,
- simona@ffwll.ch
-Cc: linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] drm/amdgpu: cleanup dead dimgrey_cavefish_reg_init.c
-Date: Wed,  2 Dec 2026 21:22:47 +0000
-Message-ID: <20261202212247.2174902-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.0
+ Wed, 02 Dec 2026 13:24:09 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Icenowy Zheng <uwu@icenowy.me>
+Cc: Igor Reznichenko <igor@reznichenko.net>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: ilitek,
+ ili9488: make the port optional
+Date: Wed,  2 Dec 2026 22:23:55 +0100
+Message-ID: <20261202212408.3031755-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
+References: <20261109160706.2272332-1-romain.tisserand@gmail.com>
+ <20261109160706.2272332-2-romain.tisserand@gmail.com>
+ <20261110-comical-adder-from-saturn-8c8fbb@quoll>
+ <68b5a51d767248a71c050110d5faf6c50c964d50.camel@icenowy.me>
+ <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -84,89 +103,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 0d055f09e121 ("drm/amdgpu: drop navi reg init functions") removed
-several other navi register init files, but seems to have accidentally
-missed this file:
-    drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+On 11/11/2026 11:28, Krzysztof Kozlowski wrote:
+> Yes, the same for Qualcomm. So I actually wonder who needs the change here.
 
-It is not referenced in any Makefiles and not included by any other
-C source files, making it dead code. Let's remove it.
+Sorry for the late answer. The Allwinner sun6i-a31-mipi-dsi host needs
+it, and the PocketGo S30 of patch 3 uses that host (A33). Its binding
+has only the input port, no output port for a panel endpoint, and the
+driver finds the panel from the DSI child node with
+of_drm_find_panel(device->dev.of_node), as Icenowy described. Panels on
+this host are described that way upstream today, e.g. the PinePhone
+one in sun50i-a64-pinephone.dtsi, without a port.
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- .../amd/amdgpu/dimgrey_cavefish_reg_init.c    | 54 -------------------
- 1 file changed, 54 deletions(-)
- delete mode 100644 drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+The S30 board devicetree is not posted yet; it will follow with the
+panel as a child of the DSI host in the same way. With the port
+required, it could not pass dtbs_check, as there is nothing on this
+host for the port to point at.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c b/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
-deleted file mode 100644
-index e9f177e9e3cf..000000000000
---- a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
-+++ /dev/null
-@@ -1,54 +0,0 @@
--/*
-- * Copyright 2020 Advanced Micro Devices, Inc.
-- *
-- * Permission is hereby granted, free of charge, to any person obtaining a
-- * copy of this software and associated documentation files (the "Software"),
-- * to deal in the Software without restriction, including without limitation
-- * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-- * and/or sell copies of the Software, and to permit persons to whom the
-- * Software is furnished to do so, subject to the following conditions:
-- *
-- * The above copyright notice and this permission notice shall be included in
-- * all copies or substantial portions of the Software.
-- *
-- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-- * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-- * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- * OTHER DEALINGS IN THE SOFTWARE.
-- *
-- */
--#include "amdgpu.h"
--#include "nv.h"
--
--#include "soc15_common.h"
--#include "soc15_hw_ip.h"
--#include "dimgrey_cavefish_ip_offset.h"
--
--int dimgrey_cavefish_reg_base_init(struct amdgpu_device *adev)
--{
--	/* HW has more IP blocks,  only initialize the block needed by driver */
--	uint32_t i;
--	for (i = 0 ; i < MAX_INSTANCE ; ++i) {
--		adev->reg_offset[GC_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
--		adev->reg_offset[HDP_HWIP][i] = (uint32_t *)(&(HDP_BASE.instance[i]));
--		adev->reg_offset[MMHUB_HWIP][i] = (uint32_t *)(&(MMHUB_BASE.instance[i]));
--		adev->reg_offset[ATHUB_HWIP][i] = (uint32_t *)(&(ATHUB_BASE.instance[i]));
--		adev->reg_offset[NBIO_HWIP][i] = (uint32_t *)(&(NBIO_BASE.instance[i]));
--		adev->reg_offset[MP0_HWIP][i] = (uint32_t *)(&(MP0_BASE.instance[i]));
--		adev->reg_offset[MP1_HWIP][i] = (uint32_t *)(&(MP1_BASE.instance[i]));
--		adev->reg_offset[VCN_HWIP][i] = (uint32_t *)(&(VCN0_BASE.instance[i]));
--		adev->reg_offset[DF_HWIP][i] = (uint32_t *)(&(DF_BASE.instance[i]));
--		adev->reg_offset[DCE_HWIP][i] = (uint32_t *)(&(DCN_BASE.instance[i]));
--		adev->reg_offset[OSSSYS_HWIP][i] = (uint32_t *)(&(OSSSYS_BASE.instance[i]));
--		adev->reg_offset[SDMA0_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
--		adev->reg_offset[SDMA1_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
--		adev->reg_offset[SDMA2_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
--		adev->reg_offset[SDMA3_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
--		adev->reg_offset[SMUIO_HWIP][i] = (uint32_t *)(&(SMUIO_BASE.instance[i]));
--		adev->reg_offset[THM_HWIP][i] = (uint32_t *)(&(THM_BASE.instance[i]));
--	}
--	return 0;
--}
--- 
-2.56.0
+The Rockchip and Qualcomm hosts keep linking their panel through the
+graph; panel-common still allows the port for them.
 
+Thanks,
+Romain
