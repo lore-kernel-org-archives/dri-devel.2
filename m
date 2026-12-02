@@ -2,33 +2,34 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D1606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DAD606A332
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=u9P6q0GU
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=xshqW4oH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F110610E9C9;
-	Wed,  2 Dec 2026 22:58:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CDA5010EADC;
+	Wed,  2 Dec 2026 22:58:56 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 003931125DE
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:58:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BD511125E4
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:58:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
  Reply-To:Content-ID:Content-Description;
- bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796252328; x=1797461928; 
- b=u9P6q0GU3OcL5y6FZ+v5A+eW7pxiyyWS5l4tVj8o8EsEMuOD9ijJiX+gcIu77Fxamc58pBDsVBI
- 2zbti94xwyGkb3wtodTQZ+xaIWymLZVT/ZQKq+zvuAnsvBAOYZ5VVb5t/6sfJIuRfc46AHH2QlXrO
- 2XngKcfExWzAv1jk9yB/5tjHMhqtcIURw88ztXSNsWFYg6iZSoRLRrPwZhBI9/OUq736kSGe8ilbV
- q/9c8nfzzq7PRBNPd58hgDWH50aktnbiDusY9qHJa4yFLf1LZmIlbTWjDn98MJASQ0ycJyYusjOfQ
- J3gdCZ352eOqYTm6tl60sontBZPO1M1lc8JA==;
+ bh=I8ERtj1cQVd2PtqvH3ubBXgUjeuHb8imH1o8gM3Koag=; t=1796252330; x=1797461930; 
+ b=xshqW4oHBOS91m2jKPk371M/MzwYsyilLkuRp3MPUnFQmuneHPwmyhPxNci7J6fxV9ene/rzWkE
+ Ssq3ECuZk24VPmsEYOahZjoKiDiJ/xF2gwBth00Dr2i05mlwq/jYqcWbP3qxEVnprCkrohTQmVwqA
+ dA4vvbJwvmlBzXLaK0HVnkBMOJdMIe8NfD/tchwjZhVcmmKAbhTcenpugFC/xScl5wFeMfhbT9KCC
+ LWMlTrDINlHAPeBhTv0lWPjRDbr4LZwG/wptaTt86rJqK7/fRwMtoBIdmrllcvyzR4fBJ1TWOap/B
+ /GD+3+LhKyhCUcSjFVt+XuPPTnWQ6tMGoNZg==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 02 Dec 2026 23:57:38 +0100
-Subject: [PATCH v2 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+Date: Wed, 02 Dec 2026 23:57:36 +0100
+Subject: [PATCH v2 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-bl-aw99703-upstr-v2-3-cc41570c0404@kemnade.info>
+Message-Id: <20261202-bl-aw99703-upstr-v2-1-cc41570c0404@kemnade.info>
 References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
 In-Reply-To: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
@@ -45,21 +46,21 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2951; i=andreas@kemnade.info; 
  h=from:subject:message-id;
- bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=; 
- b=owEBbAKT/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKKGZqxY3k5At79J7hGaHAqrY7SKVQ7Id68Tv
- jU9shG+uEeJAjIEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCihgAKCRCEYUX6QCjc
- 8TusD/dvyQwgAme5CblzAhICVvOXDcjLXD9TspY4fk/90FuJB3W8H3wDD3hinGQP/ThhRGA8h5O
- 6dZEwessvKcvmr+IIfgmjAmfbFeprHkCyj2bjWRei/JvwcDFg0TF34mikafsFJ7kvdxsDFmjdnp
- PrD2smAwi47W7BMOOoYycQKb99dWIKxtQ19XVEZLHFiOYcbHOrh7xyJJBgeeaWAXQ51YDpTjpgY
- /osFkrb7RoojjWuaJM++AJu19lv+Sgn4NNfb51vMQIk/WSB8kCKqSAHdcBXPonNN5a4qelT4Qyr
- FcLM43XHj2QYdRgPxImirDDIkmBuxJp1dxwJSWBeY/pXkylNWi2ILd6B1dYvPMwykTmKwPEjmmz
- 88eFyh1tB/H9U7iZUJN6lFfLcYU99NMiE6tLTqlgFDC79U3R+BOngIyuZ0+dD5WGDgWc5aLI/S3
- f5Bnm/Z8k2oH8VTc+RkxkfggyXjCusFnijebG07Alqnqp4tYtvVGM+MK/AEEwtxugaNW/GgGrbF
- v80n46QRyVkEE6mD+KdRQBaonxqgdhMobDSD1SIh2z237vdjp8hJUY88HFM7N8kUg4+wdPpFTtq
- 5WnPTBty7wciznVKXjTP/F0rK8XSoUKgSXYlSQ5PjTcYe8Dmzzv2pTRwSPLIfPNdeIAhL9ZE9C4
- k0bc+atJyknGk
+ bh=trYHONCjn2yg5l03mvGRbYlA2VMHYdAnk4cLev8bQ7c=; 
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKJ/AHI/tiZh06fYeKvuSdKXWDYwoNRuj9hPm
+ fqowsXrwy+JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCifwAKCRCEYUX6QCjc
+ 8VCvD/0bzK42tZSSS4Y1G7D1eKNLE+GejAz1zN139RY4zUTUdjR6qBvYahulTMXp8okSEkRdAUF
+ SeC2bGDv6z+ab+geVzK2rzB5CgQ+bfgrdrIhWnMfG+DFIh3hVCDzcXC8eOFmTYFFk8aWo9e8VUs
+ 8v3r621l5q/gwEDyv9mHVqZwmmcxyo0nPDqtsPfrJgHcniFRmJX8k+x3f60CyzTtf103M7OaRXA
+ xEsxrgHAt3vOYCrx6gChFj/PYwb7Q/jnt8+pKDr5EWcLP3TFm0h6o6r8qurf0Ao2puHG6WBqm+D
+ XBF8IWwyqRcOen3PczW+kwlJ3DumZP52UhtrOpwwf8Sp25CIaCzt8p1TJxQa6pOHd8Htw0a3itN
+ 5WoX4rzUxwRo5GoWkH+J83Zo8CCFOlPHBEt1pP7IG3nLxqEy2Ctoe7i036GOWWF/kMEWiCG7ECa
+ SNS0zv4YxWafjNBP4ee4hz/8qTO2vhVF5l/QFglViPOlZ8mS9pYvOIZLnTaPFhF+XXHPYyDEZwg
+ L6ORN383YFQu5ksBxbEVRYbUEt+uDRBOGosU0Z3V1sEZqQmj9IZ+LE4asuh9spq85VSYfMsXFXS
+ TJzm/bt75atcX6QHU1L7GPKF4k6xEWvBZ2lawh3JiGhXUDo/dZoKAH4ZzkzwJYKwTAPItt/o5ug
+ pzKkQlpma8jvutQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -80,73 +81,117 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+Add Awinic AW99703 backlight binding documentation.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ .../bindings/leds/backlight/awinic,aw99703.yaml    | 98 ++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
- 
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
+diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+new file mode 100644
+index 0000000000000..07a0149c6fbc4
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+@@ -0,0 +1,98 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
++title: Awinic AW99703 3-channel WLED Backlight Driver
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
++maintainers:
++  - Andreas Kemnade <andreas@kemnade.info>
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
++allOf:
++  - $ref: common.yaml#
++
++properties:
++  compatible:
++    const: awinic,aw99703
++
++  reg:
++    maxItems: 1
++
++  label:
++    maxItems: 1
++
++  enable-gpios:
++    description: GPIO to use to enable/disable the backlight (HWEN pin).
++    maxItems: 1
++
++  vin-supply: true
++
++  awinic,ovp-microvolt:
++    description: Overvoltage protection
++    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
++    default: 38000000
++
++  awinic,ocp-microamp:
++    description: Overcurrent protection
++    enum: [ 900000, 1800000, 2700000, 3400000 ]
++    default: 2700000
++
++  awinic,inductor-nanohenry:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Inductor used in nH
++    enum: [ 4700, 10000 ]
++    default: 4700
++
++  awinic,iled-max-microamp:
++    description: Maximum LED current setting in uA.
++    minimum: 4800
++    maximum: 29600
++    multipleOf: 800
++    default: 20000
++
++  awinic,channel-mask:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Mask of channels to use
++    minimum: 0
++    maximum: 7
++    default: 7
++
++  awinic,map-type:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Map type 0 = exponential, 1 = linear
++    enum: [ 0, 1 ]
++    default: 0
++
++required:
++  - compatible
++  - reg
++  - vin-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        backlight@36 {
++            compatible = "awinic,aw99703";
++            reg = <0x36>;
++            enable-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vin>;
++            default-brightness = <100>;
++            label = "backlight_cold";
++            awinic,map-type = <1>;
++            awinic,ocp-microamp = <1800000>;
++            awinic,ovp-microvolt = <31000000>;
++
++            awinic,iled-max-microamp = <20000>;
++            awinic,channel-mask = <5>;
++        };
++    };
++
++...
 
 -- 
 2.47.3
