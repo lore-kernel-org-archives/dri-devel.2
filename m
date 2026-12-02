@@ -2,96 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2428F606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E4E6606A334
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pAPjFPnK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QEqIVscC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77D8411258D;
-	Wed,  2 Dec 2026 22:35:05 +0000 (UTC)
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com
- [74.125.224.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9099B10E0D6
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:34:12 +0000 (UTC)
-Received: by mail-yx1-f42.google.com with SMTP id
- 956f58d0204a3-679a2b5fe87so12374033d50.3
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:34:12 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8DFDB11259A;
+	Wed,  2 Dec 2026 22:36:20 +0000 (UTC)
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com
+ [209.85.128.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0CDDA11258B
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:36:14 +0000 (UTC)
+Received: by mail-yw1-f170.google.com with SMTP id
+ 00721157ae682-8b4e04eda5aso102782687b3.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:36:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796250851; x=1796855651; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=I4ktDwIDSYD6pAux2YHAkXjB1D61izLIvZsIsWreOAM=;
- b=pAPjFPnK2HUDDusVir8KUcYDMFYGHFiBKMboxzW5c2QLWAF3mWhFGzSu/Th6oXXWHC
- qn7Dh+Q5zrnbA7umauH6du+kueO8sEPP+dTXhP6JkqQ4aH1qq1tBp+fxfD+vw69SjaKR
- wdVAEvmBnokBivPLEO8gmCEH0T/Vdf6deANjRnw63i231xg6gNH8MZUe9vZzjRZNbxz3
- 8F8z/xAonYC0YnyfLms4B9L0l/r4R+muo6t93y7thPLaV4+OPVL3FzXU1PlRFpjinw02
- i1xifNyrNv0xigyYDO4TtSfYU5gcwmgqGobRjMqRgJV7qvO3+3NQu3yJmprYUgwtdFBE
- d6cA==
+ d=gmail.com; s=20260707; t=1796250973; x=1796855773; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=GMCRS+PwMdmnDD42g5hVrVzifVOJMvPguTv6VbfiXK4=;
+ b=QEqIVscCl/37psaMeG3vbgRFsSWIscdSUoZHznPj6FDnuQ285nheyw0SOuy5EyzLLt
+ eR1Zxlo9esDtvcZFh/uopA044ZRK5s8OT0I52lguI85WBNUVL9LGgi9TYHsGiFOJ7xIq
+ zjRICg8jj+oHg12ec8V9z1UOP2Npkl/rRmIcdWVzgELbQ1P9wFk+0/htNAwsJtNPyMib
+ yQZNzvY3V1u8Yjb4xAjsynYWVLhnG+04yZkTZuRFFdbKdyXh3K61FaSzsNrEI1ZlfeX5
+ Db3oZWt3u4RBIN9YEOUbKWz9RaU9RIdscOz/l5tM0QouBBdWejkFhex2vOZG1qq81eHV
+ vhaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250851; x=1796855651;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=I4ktDwIDSYD6pAux2YHAkXjB1D61izLIvZsIsWreOAM=;
- b=Chno6oLMp81y/V6Bktcl1oGPkvQUCUShmS1qdWFpiuuBwWyvpXO4j7LhDeMG6DFIaL
- iDFSge+LqP8u8Y6aDAeLr0qy3scGZ5c/P48sSMxNS6UTsI2GB3M5WpEntYjp7PgppOKv
- YMROdVk+rceHP77j1+m4z4nD6NwavCQJQJ7VIZ98WYaljRNG2fjL9XMKAnZRdKcTsoxx
- wtiIT7Ha3gG4T3O8D/bp/h1G8XwzjG9Grz/kN2Mm752Rs3Ykp1CMkds00Uv5NkK8pP5Q
- tzswuznd1O+x51WtA5fCzFD+jpF/UOrxCdmEFjuTDB/a9Hd0e2L9u10fvJusEYivFWH6
- XtMA==
+ d=1e100.net; s=20260707; t=1796250973; x=1796855773;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=GMCRS+PwMdmnDD42g5hVrVzifVOJMvPguTv6VbfiXK4=;
+ b=mFnj6HEO+IFExJPI7RJZW2Hh6U7iy5SovVa7YSthKtAKTtlzbjJCryhoicjGN5TDty
+ /AENl5rWlfYPDtZ4juFZRJdFZ5HbLYdj8Ei9WdE0ovhhF+lpEsfaXIDmZWxZq+uPBixi
+ RRGqzD1M5Q/0u5hbydIg0dFChIcWlrWtrKJ89dYUTcZB/2ezvUaoXAeEn7V/ayWnlomL
+ dj9uYhPwceF0AHtkd8oiMdO1+ekth/oApKIsB2eVIPl4kqdjfSfqvM4vHZeusZz0TsBO
+ KAgEbWcNfcTK4PpTCiH3QOH/+ET+TLUVMc1rOP+yo9XTho3VAd5zlwtzHWzasgD1M78f
+ y/KQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEAkIJ26pZMFqPpirpMaLnwSajC2QVHwzrTsniXM90JqrwEPtlM5GZ4YI4qVJCVKIPsZnCaB7DTkBQ=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9ZBxDKXloATxTl2cuY16PESDzd0PSWKSdCH3Za0SPYaV/o5kEm
- c+AgAmteM0xJZ0Tz2tE2s5l6B4/7aFIpMLwer1Hc0YyeB3+ssa7EAPog
-X-Gm-Gg: AZFdTZffjre3qlkKSR6cPEU8HYBDp66Tj9TA81IiBRauqry00JsQo1nPDqfDAkSsdQg
- EkpoQYIUDX9uzZyOOOZ5AA1Wq4eRUkGHCBxd9uJlROPIapkkMLYw9mkkc4rtQI777JMpLbRbmOc
- OMx9u99EHp3zXFSNH/Mx9pN498Ilakr4fsXzfXaRnlvMkNSdrlXurYtxLQKGNVHFPW3ABs0oCkK
- bonnaAzlPssb2HJlVoz82OkUVMdHShrlJniJMzuWXLEIYRz8Rx7R4cfO0skCuGhvUBvR/Np7c+4
- UpzTHdrTIJO9K6uurvXXCRv4AC6fBfJY1+0WlXdndEKpXWQahWQiJspgLCO5llz41PbB0Gasz0v
- wt+IAiNCEZeTkxhM8ik7QwM7SmUyr0+A0jilFF/bYQlJOjWkAwoJ5QSNEmkukYTj9AItsjFlPwy
- LG5qYrJ0+/t6qL2k5DpgU0SR0Puy9Ro+UnF3p8ewYe4e/dcbRZ3kC27qDOj09dZ9DYumJA/yjKn
- mnMovaybIYKf34dhMRMuSQtZ/xK85F3Oiwt5xheh+Q+rkKyrmpGwsTehywbmSx4NeaV8BXmEX5N
- kjuHdGUz4dsQnWLznfNOcMZ/L6fWawY4pDiylPMqmGcbmzPOzzATlx8PJs1Gs9j2sufz/TpQM5J
- RbIMC4jdWnBsI8ChGppmuXpbqiieZ7yqhxkza97dpJO0n8Bal5I+XzTZv5hBavUVrmBXt7GygtJ
- CTwPaVO2HIgGv0vfsydw==
-X-Received: by 2002:a05:690e:80c:10b0:67d:b7ed:26f8 with SMTP id
- 956f58d0204a3-67df44255f2mr10393437d50.36.1796250851327; 
- Wed, 02 Dec 2026 14:34:11 -0800 (PST)
+ AL+hErFjYkmiSStmuvh5TBLlIFiMLka170zUNYFxANjjdHN5SPHJn/GxaqcaeY7wK0CwB/c4AcWTAdTaGTc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/CRmixRQmTeAwpv03e0aK0M/a94q0rD3SlUJc1M/+Z3zdhwNzN
+ 5VBn8XphWxFtitkcN9toXfse+ZSTXuNagXRIHOrGXDBITpfG38SfAPnJ0GMYD41t
+X-Gm-Gg: AZFdTZcEAfKBpR77eNOiZUUV/yh1sjMsCvUhY9P1pDVfzNGVKXKJ26QMF9n6o86gSMo
+ VIuMG/Ujy0+OWwO3GuqwG+Vra4TYTt2x+L283DZwHzKzmoqQZJR2YYDH3jErww1ILQIZ/3bFMsG
+ NgnsqPQqTdaFGU9ixhj6P3vqS1KqeIrH3CYSlfXAjlTEGqGidZHIp3Y7NNb4siz5ViqfYxAIk5P
+ PRtmADckzmeaajfDrGPxKoOI9NN4MLYzdSa9+yRfoEscv5txXibCWLvTOGsZ4UiOaRFebcqQQ9R
+ 6RAI+0KtlYH872D3IifnVQNT5YwIQdspv2KkOqdSUZX7VLWMcjWRSIeVVD2yoKs/u6dJBgkTg12
+ HlppNp4gwDcinUWZZ2GjfMfyifWLuoHq68cj/IqwHkgycx5LHbzGAC/uOvBT1Hs4RGcERYnxAcd
+ 8qnO9vYCmbfThd1ewAbfu8jjyD1DiWjbvLYpA++Agczq1dHaDo7Nej/jD81PTGrdu5b7saFn3QA
+ mXTA7BfapeivuPtnQ8DJC6YqNUy/nISk+7ddv/a0EY68SPXVwSgrNSLjJMICS5/xfGCvVqhR0Ou
+ Pw1wRoKt9E35PhJSqcbsjRg2WFd3Lp59tRt2Jz8nj4dqYjKqldcIFpbpraJ/1SIr4MZRIELpnK9
+ kudIVgafzTuv5ZGfFuKlRfKi9HNyaXbc6nBEzXsR0b41HW+vhECKWpzIQFd2G1dQ6l77407puCt
+ RcCU3ukRvyhv3KAru+E3bUHtECRxl8tgZeO35cX94=
+X-Received: by 2002:a05:690c:b1b:b0:8b4:ccfc:e38a with SMTP id
+ 00721157ae682-8b5204981a4mr231291047b3.25.1796250972815; 
+ Wed, 02 Dec 2026 14:36:12 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net.
  [107.220.129.194]) by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-67df3354415sm19115477d50.11.2026.12.02.14.34.10
+ 00721157ae682-8b52036d72csm162138977b3.45.2026.12.02.14.36.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 14:34:10 -0800 (PST)
+ Wed, 02 Dec 2026 14:36:11 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Subject: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
-Date: Wed, 02 Dec 2026 17:34:09 -0500
-Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+Date: Wed, 02 Dec 2026 17:36:07 -0500
+Subject: [PATCH 01/14] drm/amdgpu: dump the IP state of each device in an
+ XGMI hive
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWMQQqDMBAAvyJ77tIkipR+pfQQs6vmkBg2VQTx7
- 24LPQ7DzAGVJXKFZ3OA8BZrXLKCvTUQZp8nxkjK4IzrrbUP9ImmsiLxFhZhWlPBMe5c0bSjaTt
- HwXgHmhfhn9D69VYefGUcxOcwf4f6uZOk/y/z/oHzvABPSCdxkAAAAA==
-X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+Message-Id: <20261202-amdgpu-devcoredump-v1-1-3dfa0e033b97@gmail.com>
+References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
+In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sunil Khatri <sunil.khatri@amd.com>, Trigger Huang <Trigger.Huang@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1359; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=XEPa0nYY2ZrqwW2qaIwWwHh577uIl/QXfNc7e8CvaNU=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jy8eOaj7q4jyfP7jjnXq5eqcq8/nRux/IXyjJYdi
- rXTf11a2vGRhUGMi2GmmCJL3HpFllltO5b6nJb+BTOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
- GQIZOkbxEDk9Bo3M4uLS1CLdtIIih7z8ksSSzPy8Yr38gtS8gvQCvbTMtJKMjPyi4lSgEXp5qSW
- mro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpbmDFycAjDXLJzFyHB9KWfVZ+
- WTfzXePjCXe3eiRNhoq6d+6OxbesuSjj0wuurC8Ff4ja+/abI192TeEr3091tv9uumv/TLZV1cJ
- vRk2Y2jVmwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2404; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=o/1/+LtguD7qFMetssR/oZ1j8MrI1T1Eh+yWp8Z/GyY=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kY8bfwVYvV5u/u7pVavvM6ITjqxtfrm+1w7aZ87L
+ 5pePpw5peMjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
+ MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCumRrK8D9a8RPfp1
+ kvnd4ue7rgWoF1sIe707R9Bfu7tmr4rWSeEHaakeGRruPm2TG2LmbTrsepCzE/c2qVPjFPsPKCp
+ mdTqb9jHCcA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -113,37 +113,58 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Three small fixes found while working on the amdgpu devcoredump.
+amdgpu_device_pre_asic_reset() runs for every device in the reset list,
+but dumps the IP state of reset_context->reset_req_dev rather than the
+device it was called for. This was carried over from when the dump was
+done once in amdgpu_do_asic_reset() for the first device in the list.
 
-Patch 1 fixes reading the IB contents into the devcoredump: a NULL
-dereference for PRT mappings and purged BOs, a wrong offset for
-mappings that don't start at the beginning of their BO, no bounds
-check of the IB against its mapping, and clobbering abo->kmap.
+For an XGMI hive, the requesting device is first in the list, so the
+dump for every later device dumps the requesting device again after its
+IP blocks have been suspended, replacing its registers with the state
+after suspend. The other devices are never dumped, yet
+amdgpu_device_reinit_after_reset() emits a coredump for each of them.
 
-Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
-as the other VCN versions already do.
+Dump the device being prepared.
 
-Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
-KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
-queue to recovery.
-
+Fixes: 13d8850a3387 ("drm/amdgpu: trigger ip dump before suspend of IP's")
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
-Matt Turner (3):
-      drm/amdgpu: fix IB content read in the devcoredump
-      drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
-      drm/amdgpu: don't unmap legacy queues through MES during reset
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
- drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
- 4 files changed, 56 insertions(+), 21 deletions(-)
----
-base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
-change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index d0ed92761ef9..85a22af69ba4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -5133,7 +5133,6 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
+ {
+ 	struct amdgpu_job *job = NULL;
+ 	struct dma_fence *fence = NULL;
+-	struct amdgpu_device *tmp_adev = reset_context->reset_req_dev;
+ 	bool need_full_reset =
+ 		test_bit(AMDGPU_NEED_FULL_RESET, &reset_context->flags);
+ 	int i, r;
+@@ -5199,13 +5198,13 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
+ 		need_full_reset = true;
+ 
+ 		if (!test_bit(AMDGPU_SKIP_COREDUMP, &reset_context->flags)) {
+-			dev_info(tmp_adev->dev, "Dumping IP State\n");
++			dev_info(adev->dev, "Dumping IP State\n");
+ 			/* Trigger ip dump before we reset the asic */
+-			for (i = 0; i < tmp_adev->num_ip_blocks; i++)
+-				if (tmp_adev->ip_blocks[i].version->funcs->dump_ip_state)
+-					tmp_adev->ip_blocks[i].version->funcs
+-						->dump_ip_state((void *)&tmp_adev->ip_blocks[i]);
+-			dev_info(tmp_adev->dev, "Dumping IP State Completed\n");
++			for (i = 0; i < adev->num_ip_blocks; i++)
++				if (adev->ip_blocks[i].version->funcs->dump_ip_state)
++					adev->ip_blocks[i].version->funcs
++						->dump_ip_state((void *)&adev->ip_blocks[i]);
++			dev_info(adev->dev, "Dumping IP State Completed\n");
+ 		}
+ 
+ 		if (need_full_reset)
 
-Best regards,
---  
-Matt Turner <mattst88@gmail.com>
+-- 
+2.56.1
 
