@@ -2,74 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF329606A32E
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A87606A681
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HgpLo4/y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzM0z1xL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 285DE10FE46;
-	Wed,  2 Dec 2026 00:23:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C94C910E3D0;
- Wed,  2 Dec 2026 00:23:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796170986; x=1827706986;
- h=from:date:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=WEUO+Ktf0St+4Pbt/qDLEUmz04W44hGZ8/NGGjs7VV4=;
- b=HgpLo4/yhyO67ab2tSDqvKB6HmAj2UYsQvgFoe7MDA1aqX65cDQZxLNZ
- f60fKiqdYCJPc608ooZb2vfwveFKVxrBSvJoF+AQ6a7D59BY/r3aT07LO
- 2Ud1mlNDeIp58v+jCW+kt3KwM9yH6NDsYgURSo6EjhSbkQzZMxFYILpzj
- eGbJn+4uk0I/MQKGqZhZhih4OULGxDeyAX5xHagnC5xhxHJgRad9tR9te
- NEC7f9OZC3j/gEr1YB20zqfD+1JnZCpTVS7opBV65RQcWZ+oM3YwrF8Cv
- 140GmCuSlm33uZUxKDcbmo+OwT5OWxn6s+VlrYVHE4KyCZADt0gyyNLBS w==;
-X-CSE-ConnectionGUID: FOOs/bBtR/Su4tHucwyd8A==
-X-CSE-MsgGUID: bSplsy7oRfWfK5r67A1/rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4988658"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4988658"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 16:23:05 -0800
-X-CSE-ConnectionGUID: LzlhNfbxTquYWdEylNN9LA==
-X-CSE-MsgGUID: 1W1GRjKUSsefNHgFrtG1+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13744493"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
- ([10.245.245.21])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 16:22:57 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 02:22:54 +0200 (EET)
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- Anthony Pighin <anthony.pighin@nokia.com>
-cc: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
- Rob Herring <robh@kernel.org>, 
- =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?ISO-8859-15?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
- =?ISO-8859-2?Q?Micha=B3_Winiarski?= <michal.winiarski@intel.com>, 
- =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 15/15] PCI: Release only PCI resources when releasing a
- resource tree
-In-Reply-To: <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
-Message-ID: <eff11e97-affb-4b46-367d-032dab48f166@linux.intel.com>
-References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
- <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-740981936-1796170974=:26849"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 954CA10E4B3;
+	Wed,  2 Dec 2026 00:23:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9EF9D10E4B3;
+ Wed,  2 Dec 2026 00:23:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id BB22461154;
+ Wed,  2 Dec 2026 00:23:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1A41F008A0;
+ Wed,  2 Dec 2026 00:23:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796170986;
+ bh=fODLkiEddhcY/HikHKiwRdovp/KHqr/aVWf+uSuhkZo=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=XzM0z1xLl/GInSUUXR9LFWbVcUJt1EhWGVvB+0qBWJh7HNKuzuoVX2sBXqZ8UKefK
+ G+QDO7eca9/pOoP5r95kR/Fg6KZbRHpQX/xoiICY6jPWKhHOdBtJM6JT6aF73JLDG3
+ gfWdkXz+9Wq17HtcVxN5KRyiogZC56JVObXo6jeSI+/fe3KM+nn/nSwilKCHti4Q7n
+ mVXJMzyEu+WF8mV7pNS1h10Hg/Aysb+GQ987RpXpLYvovho/lWlQQ/j2CPVDIK6Cep
+ xFLBWvpfRY789XSkuGxoByuCjzNFRq9JfdO65WK2nIMp4njJ8NaV+1tWpCbBTrUads
+ 0tjEbB3m+prwA==
+Message-ID: <sashiko-outbox-244494@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 18/33] drm/xe: Add a page defragmentation worker
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261201234915.3305331-19-matthew.brost@intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-19-matthew.brost@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 00:23:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -80,241 +48,296 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323328-740981936-1796170974=:26849
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Tue, 1 Dec 2026, Ilpo J=C3=A4rvinen wrote:
-
-> pci_bridge_release_resources() and the BAR resize rollback release
-> everything underneath a bridge window using release_child_resources().
-> Releasing children does not differentiate between PCI resources and
-> other resources, such as regions requested by a driver, so resources
-> that are in use can be ripped out. Unlike with pci_release_resource(),
-> IORESOURCE_UNSET is not set for the released resources, and the resource
-> core logs them only as "release child resource %pR", which gives no hint
-> of the PCI device they belong to.
->=20
-> Add pci_release_resource_tree() that releases a PCI resource and,
-> recursively, the resources of the devices on the subordinate bus that
-> reside underneath it. The resources of the devices behind a transparent
-> bridge may also reside directly in the window above the bridge. Walk the
-> PCI hierarchy to find those resources and compare their number with the
-> number of children in the resource tree. If anything else resides
-> underneath, such as a region requested by a driver or the BARs of
-> enabled VFs, fail without releasing anything. Hold resource_lock across
-> the check and the release so that no resource can be requested in
-> between.
->=20
-> Update each released resource with pci_resource_post_release(), which
-> also logs the release with the PCI device and the resource name.
->=20
-> Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-> the BAR resize rollback. All saved resources were released once before
-> the BAR resize, so releasing them in the rollback is not expected to
-> fail. Warn and skip restoring a resource if it does.
->=20
-> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
-
-While doing some follow-up work, I realized we've actually seen device=20
-resources getting ripped off the resource tree not that far back. So here=
-=20
-are a few extra tags related to that realization:
-
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_rel=
-ease_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pig=
-hin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/xe: missing suspend and FLR synchronization in
+  xe_bo_defrag_worker()
+- [High] drm/xe: TTM_PL_FLAG_TEMPORARY left on resource in
+  xe_bo_defrag_one()
+- [High] drm/xe: defrag worker stalls on active device in
+  xe_bo_defrag_worker()
+- [Medium] drm/xe: BO lost from defrag list on move failure in
+  xe_bo_move()
+- [Medium] drm/xe: defrag worker not re-armed on xe_pm_runtime_suspend()
+  failure
+- [Low] drm/xe: unlocked interval_ms read and stale timer in
+  xe_bo_defrag_schedule()
 --
- i.
 
-> ---
->  drivers/pci/pci.h       |  1 +
->  drivers/pci/setup-bus.c | 12 ++---
->  drivers/pci/setup-res.c | 97 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 104 insertions(+), 6 deletions(-)
->=20
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index 9d0cbe6c8991..09457fc8e11d 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *b=
-us,
->  =09=09=09=09    const struct resource *res);
->  void pci_reassigndev_resource_alignment(struct pci_dev *dev);
->  void pci_disable_bridge_window(struct pci_dev *dev);
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno);
->  struct pci_bus *pci_bus_get(struct pci_bus *bus);
->  void pci_bus_put(struct pci_bus *bus);
-> =20
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index e5bbde75337d..18c8db2a6f28 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pc=
-i_bus *bus,
-> =20
->  =09idx =3D pci_resource_num(dev, b_win);
-> =20
-> -=09/* If there are children, release them all */
-> -=09release_child_resources(b_win);
-> -
-> -=09ret =3D pci_release_resource(dev, idx);
-> +=09ret =3D pci_release_resource_tree(dev, idx);
->  =09if (ret)
->  =09=09return;
-> =20
-> @@ -2471,8 +2468,7 @@ int pci_do_resource_release_and_resize(struct pci_d=
-ev *pdev, int resno, int size
->  =09=09if (!resource_assigned(res))
->  =09=09=09continue;
-> =20
-> -=09=09release_child_resources(res);
-> -=09=09pci_release_resource(dev, i);
-> +=09=09pci_release_resource_tree(dev, i);
->  =09}
-> =20
->  =09/* Restore parents before their children */
-> @@ -2482,6 +2478,10 @@ int pci_do_resource_release_and_resize(struct pci_=
-dev *pdev, int resno, int size
-> =20
->  =09=09i =3D pci_resource_num(dev, res);
-> =20
-> +=09=09/* All saved resources were released once before the resize */
-> +=09=09if (WARN_ON_ONCE(resource_assigned(res)))
-> +=09=09=09continue;
-> +
->  =09=09pci_dev_res_restore(dev_res);
-> =20
->  =09=09if (pci_claim_resource(dev, i))
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index a56e0cc3db58..8440c780bc92 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -498,6 +498,103 @@ int pci_release_resource(struct pci_dev *dev, int r=
-esno)
->  }
->  EXPORT_SYMBOL(pci_release_resource);
-> =20
-> +/*
-> + * Check whether @res of @dev can be released together with everything
-> + * underneath it. Directly underneath @res, only resources of the device=
-s
-> + * on the subordinate bus of @dev, or behind transparent bridges on it, =
-are
-> + * allowed, and the same applies to each of them in turn. Anything else,
-> + * such as a region requested by a driver or the BARs of enabled VFs, pi=
-ns
-> + * @res in place.
-> + */
-> +static bool pci_can_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09  struct resource *res)
-> +{
-> +=09unsigned int children =3D 0, pci_children =3D 0;
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09resource_tree_for_each(res, r, true)
-> +=09=09children++;
-> +
-> +=09if (!children)
-> +=09=09return true;
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r) {
-> +=09=09=09pci_children++;
-> +=09=09=09if (!pci_can_release_resource_tree(child, r))
-> +=09=09=09=09return false;
-> +=09=09}
-> +=09}
-> +
-> +=09if (children !=3D pci_children) {
-> +=09=09int resno =3D pci_resource_num(dev, res);
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_info(dev, "%s %pR: can't release; contains resources in use\n"=
-,
-> +=09=09=09 res_name, res);
-> +=09=09return false;
-> +=09}
-> +
-> +=09return true;
-> +}
-> +
-> +static void __pci_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09struct resource *res)
-> +{
-> +=09int resno =3D pci_resource_num(dev, res);
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r)
-> +=09=09=09__pci_release_resource_tree(child, r);
-> +=09}
-> +
-> +=09if (release_resource_locked(res)) {
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-> +=09=09return;
-> +=09}
-> +
-> +=09pci_resource_post_release(dev, resno);
-> +}
-> +
-> +/**
-> + * pci_release_resource_tree - Release a PCI resource and its PCI descen=
-dants
-> + * @dev: PCI device
-> + * @resno: Resource number
-> + *
-> + * Release @resno of @dev and, recursively, the resources of the devices
-> + * on the subordinate bus underneath it, including those behind transpar=
-ent
-> + * bridges. If anything else resides underneath, nothing is released.
-> + *
-> + * Return: 0 on success, or -EBUSY if @resno could not be released.
-> + */
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno)
-> +{
-> +=09struct resource *res =3D pci_resource_n(dev, resno);
-> +
-> +=09guard(write_lock)(&resource_lock);
-> +
-> +=09if (!resource_assigned(res))
-> +=09=09return 0;
-> +
-> +=09if (!pci_can_release_resource_tree(dev, res))
-> +=09=09return -EBUSY;
-> +
-> +=09__pci_release_resource_tree(dev, res);
-> +
-> +=09return 0;
-> +}
-> +
->  int pci_enable_resources(struct pci_dev *dev, int mask)
->  {
->  =09u16 cmd, old_cmd;
->=20
+commit 1c62d5735db470f5d28289297de300836bbb6ef4
+Author: Matthew Brost <matthew.brost@intel.com>
 
---8323328-740981936-1796170974=:26849--
+drm/xe: Add a page defragmentation worker
+
+This commit adds a per-device delayed worker that walks the list of buffer
+objects backed by sub-optimal TT page orders and forces a TTM move to
+reallocate their backing pages at the device's beneficial order, bounded
+by a per-run byte budget.
+
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 689804916d6ba..37d13c7a715c7 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+
+[ ... ]
+
+> @@ -1201,17 +1238,85 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm=
+_bo, struct ttm_operation_ctx *
+> +static void xe_bo_defrag_schedule(struct xe_device *xe)
+> +{
+> +	schedule_delayed_work(&xe->mem.defrag.worker,
+> +			      msecs_to_jiffies(xe->mem.defrag.interval_ms));
+> +}
+
+[Severity: Low]
+Should xe_bo_defrag_schedule() read xe->mem.defrag.interval_ms under
+xe->mem.defrag.lock (or pass the interval in) and use mod_delayed_work()
+instead of schedule_delayed_work()?
+
+All writes to interval_ms hold xe->mem.defrag.lock, whereas
+xe_bo_defrag_schedule() reads it after dropping the lock.  In addition, if
+a failed pass backs off interval_ms (up to 15 seconds) and schedules the
+delayed work, and all BOs are then removed before a new BO is added via
+xe_bo_defrag_add() (or xe_bo_defrag_resume() runs), interval_ms is reset
+to 25 ms under the lock, but schedule_delayed_work() is a no-op while the
+backed-off timer is still pending.
+
+[ ... ]
+
+> @@ -1301,6 +1415,211 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+> +static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> +			    u64 budget, u64 *consumed, bool *needs_more)
+> +{
+> +	struct ttm_operation_ctx ctx =3D {
+> +		.gfp_retry_mayfail =3D true,
+> +		.defrag =3D true,
+> +		.defrag_bytes_remaining =3D budget,
+> +	};
+> +	struct ttm_buffer_object *ttm_bo =3D &bo->ttm;
+> +	struct ttm_placement placement;
+> +	struct ttm_place place;
+> +	int ret =3D 0;
+> +
+> +	*consumed =3D 0;
+> +	*needs_more =3D false;
+> +
+> +	xe_bo_lock(bo, false);
+> +
+> +	/* Re-check eligibility under the BO lock. */
+> +	if (!xe_bo_needs_defrag(bo)) {
+> +		xe_bo_defrag_remove(bo);
+> +		goto unlock;
+> +	}
+> +
+> +	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
+> +	place.flags |=3D TTM_PL_FLAG_TEMPORARY;
+> +	placement.num_placement =3D 1;
+> +	placement.placement =3D &place;
+> +
+> +	/*
+> +	 * On success the move reallocates the backing at beneficial order and
+> +	 * drops the BO from the defrag list. On failure the BO keeps its
+> +	 * original backing and stays on the list for a later retry.
+> +	 */
+> +	ret =3D ttm_bo_validate(ttm_bo, &placement, &ctx);
+
+[Severity: High]
+Does passing TTM_PL_FLAG_TEMPORARY in place.flags leave
+TTM_PL_FLAG_TEMPORARY permanently set on ttm_bo->resource->placement after
+ttm_bo_validate() succeeds?
+
+When xe_ttm_sys_mgr_new() allocates the replacement XE_PL_TT resource,
+ttm_resource_init() copies place->flags into res->placement.  Because the
+defrag move calls xe_bo_move_notify() -> xe_bo_trigger_rebind(), the BO is
+re-validated on the next submission or in preempt_rebind_work_func().
+ttm_resource_compatible() unconditionally returns false whenever
+res->placement & TTM_PL_FLAG_TEMPORARY is set, forcing ttm_bo_validate()
+to reject the freshly defragmented resource, tear down CPU mappings a
+second time, and temporarily double-charge the BO's size against
+xe->mem.sys_mgr while the old resource is still allocated (which can fail
+with -ENOSPC/-ENOMEM when usage exceeds man->size and kill an LR VM in
+preempt_rebind_work_func()).
+
+[Severity: Medium]
+Can a BO be lost from xe->mem.defrag.list if ttm_bo_populate() succeeds
+at the beneficial order during a defrag move, but xe_bo_move() subsequently
+fails?
+
+In ttm_bo_handle_move_mem(), TTM stashes the old sub-optimal ttm_tt in
+bo->defrag_old_tt, populates the new bo->ttm (with
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED clear), and calls xe_bo_move().  If
+xe_bo_move() fails (for example in xe_tt_map_sg(), xe_bo_move_notify(), or
+xe_migrate_copy_defrag()), its error exit runs xe_bo_defrag_update(bo)
+while bo->ttm.ttm still points to the new ttm_tt:
+
+drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_handle_move_mem() {
+	...
+	ret =3D bdev->funcs->move(bo, evict, ctx, mem, hop);
+	if (ret) {
+		if (ret =3D=3D -EMULTIHOP)
+			return ret;
+		goto out_err;
+	}
+	...
+out_err:
+	if (bo->defrag_old_tt) {
+		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
+		ttm_bo_tt_destroy(bo);
+		bo->ttm =3D bo->defrag_old_tt;
+		bo->defrag_old_tt =3D NULL;
+	}
+}
+
+Because xe_bo_defrag_update(bo) sees the temporary new ttm_tt before
+out_err restores bo->ttm =3D bo->defrag_old_tt, it removes the BO from
+xe->mem.defrag.list, and xe_bo_defrag_one() does not re-run
+xe_bo_defrag_update(bo) after ttm_bo_validate() returns the error.
+
+> +
+> +	/*
+> +	 * The pool allocator decremented defrag_bytes_remaining as it
+> +	 * (re)allocated pages, so the unused budget tells us how much was spen=
+t.
+> +	 * Only meaningful when the move succeeded. A successful move may spend
+> +	 * nothing - e.g. when the object was already fully upgraded and every
+> +	 * chunk is harvested (borrowed) from the old backing for free - so a
+> +	 * zero spend is legitimate and must be charged as zero, not the whole
+> +	 * budget.
+> +	 */
+> +	if (!ret) {
+> +		s64 spent =3D (s64)budget - ctx.defrag_bytes_remaining;
+> +
+> +		*consumed =3D spent > 0 ? spent : 0;
+> +	}
+> +
+> +	xe_dbg(xe, "Defrag attempt on BO size=3D%zu: ret=3D%pe consumed=3D%llu\=
+n",
+> +	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
+> +
+> +	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
+> +		*needs_more =3D true;
+> +
+> +unlock:
+> +	xe_bo_unlock(bo);
+> +	return ret;
+> +}
+> +
+> +static void xe_bo_defrag_worker(struct work_struct *w)
+> +{
+> +	struct delayed_work *dwork =3D to_delayed_work(w);
+> +	struct xe_device *xe =3D
+> +		container_of(dwork, struct xe_device, mem.defrag.worker);
+> +	u64 defrag_bytes =3D 0;
+> +	bool requeue =3D false;
+> +	int idx;
+> +
+> +	if (!drm_dev_enter(&xe->drm, &idx))
+> +		return;
+> +
+> +	if (!xe_pm_runtime_get_if_in_use(xe)) {
+> +		/*
+> +		 * The device is (runtime) suspending/suspended. Do not spin a
+> +		 * wakeup timer here: the worker is re-armed from the PM resume
+> +		 * path (xe_bo_defrag_resume()) once the device is active again,
+> +		 * so tracked BOs are picked up without polling while suspended.
+> +		 */
+> +		drm_dev_exit(idx);
+> +		return;
+> +	}
+
+[Severity: High]
+Can xe_bo_defrag_worker() run concurrently with or after
+xe_device_suspend() during system suspend, hibernation, or PCI FLR?
+
+xe_bo_defrag_schedule() queues xe->mem.defrag.worker on system_percpu_wq
+(not WQ_FREEZABLE), and neither xe_pm_notifier_callback(),
+xe_pm_suspend(), nor xe_device_suspend() cancels or disables the worker,
+nor does xe_bo_defrag_worker() check try_wait_for_completion(&xe->pm_block).
+During system suspend/hibernation, device_prepare() and
+xe_pm_notifier_callback(PM_SUSPEND_PREPARE) hold runtime PM usage
+references while runtime_status remains RPM_ACTIVE until
+device_suspend_late(), and evicting user VRAM BOs to XE_PL_TT in
+xe_bo_evict_all_user() / xe_bo_evict_all() can call xe_bo_defrag_add() and
+arm the 25 ms timer:
+
+CPU0 (system suspend / FLR)       CPU1 (system_percpu_wq)
+xe_pm_notifier_callback()
+  xe_pm_runtime_get(xe)
+  xe_bo_evict_all_user(xe)
+    ...
+      xe_bo_defrag_add()
+        xe_bo_defrag_schedule()
+xe_pm_suspend()
+  xe_device_suspend()
+    xe_bo_evict_all(xe)
+    xe_gt_suspend(gt)
+    xe_irq_suspend(xe)
+                                  xe_bo_defrag_worker()
+                                    xe_pm_runtime_get_if_in_use(xe) -> true
+                                    xe_bo_defrag_one()
+                                      ...
+                                        xe_migrate_copy_defrag()
+                                          <-- submits GPU job while GT
+                                              is suspended / kernel BOs
+                                              are evicted
+
+In addition, xe_pci_reset_done() calls xe_device_resume(xe, true) directly
+rather than xe_pm_resume(), so xe_bo_defrag_resume(xe) is not called after
+an FLR.
+
+[Severity: High]
+Does using xe_pm_runtime_get_if_in_use(xe) here stall background
+defragmentation while the device is active in its autosuspend window?
+
+Normal DRM ioctls hold a runtime PM usage reference only for the duration
+of the syscall, leaving dev->power.runtime_status =3D=3D RPM_ACTIVE with
+dev->power.usage_count =3D=3D 0 during the 1000 ms autosuspend delay.  When
+xe_bo_defrag_worker() fires 25 ms after an ioctl adds a BO,
+xe_pm_runtime_get_if_in_use(xe) returns false whenever usage_count is 0
+(unlike xe_pm_runtime_get_if_active(xe)), and the worker exits without
+rescheduling.  Because the device is already RPM_ACTIVE, subsequent GPU
+activity before autosuspend does not trigger xe_pm_runtime_resume() ->
+xe_bo_defrag_resume(), and because xe->mem.defrag.list is already
+non-empty, subsequent calls to xe_bo_defrag_add() see
+list_empty(&xe->mem.defrag.list) =3D=3D false and never re-kick the worker.
+
+> diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+> index f73f68bd449b8..f76ab97ca49e2 100644
+> --- a/drivers/gpu/drm/xe/xe_pm.c
+> +++ b/drivers/gpu/drm/xe/xe_pm.c
+
+[ ... ]
+
+> @@ -689,6 +691,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
+>  	if (xe->d3cold.allowed)
+>  		xe_late_bind_pm_resume(&xe->late_bind);
+> =20
+> +	xe_bo_defrag_resume(xe);
+> +
+>  out:
+>  	xe_rpm_lockmap_release(xe);
+>  	xe_pm_write_callback_task(xe, NULL);
+
+[Severity: Medium]
+If xe_bo_defrag_worker() fires while runtime_status is RPM_SUSPENDING and
+exits early, what re-arms it if xe_pm_runtime_suspend() subsequently fails?
+
+When xe_pm_runtime_suspend() fails and unwinds through out_resume or out,
+rpm_suspend() reverts dev->power.runtime_status back to RPM_ACTIVE without
+calling xe_pm_runtime_resume(), leaving a non-empty xe->mem.defrag.list
+without a scheduled worker until the next full runtime suspend/resume
+cycle.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201234915.3305=
+331-1-matthew.brost@intel.com?part=3D18
