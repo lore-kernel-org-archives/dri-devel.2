@@ -2,81 +2,142 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DFA606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FF4606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBi1w8lw
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QMzkL7e0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A30210FFF2;
-	Wed,  2 Dec 2026 09:30:39 +0000 (UTC)
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com
- [209.85.222.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D358B10E1F1
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:50:37 +0000 (UTC)
-Received: by mail-ua1-f53.google.com with SMTP id
- a1e0cc1a2514c-9906870a9baso6025130241.0
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 18:50:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796179837; x=1796784637; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Ix1LnQwilHZl5HnqwyP4+wFKjMmpFZok8osVB7f05hY=;
- b=lBi1w8lw3Pu9ad4vmg/yVRZtWDaYYSFPbFKIy/3sxBtsXIdQtOPfIablH4BkkeBA4B
- JXD2QTqJAQ9t3bNxy889QdOe547Taz0PwL5pwWy0e09Pt/sFEWYaqFrMbqFSo/kGOBDf
- bbqWpC1H4r18M3EDzOaCvLs3ZhBOJdcHJyd4l54R/KPABklulKpYSSyHYheNsspSTuqv
- +msS6Y8eo7CxhHJ79rjVFktuQgOU8jkJfkWAZBnc9hyO0uu546dbOuU0vgtBAddW9LkB
- EXsFGR5i74oiqNlKjNszaWl3o1eRHONBc+yJW9eSkY1JoVw1ac9KzweYlcVhePMuz1GC
- eJKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796179837; x=1796784637;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Ix1LnQwilHZl5HnqwyP4+wFKjMmpFZok8osVB7f05hY=;
- b=EiikDnhSJ4f2muP7oOSQbL8okEFpBWm2I6keqVeIQ4i1PSmCDf6LP21hDyfSWw5/P4
- qo3JtqbtU0TElDIzSx2yjQMUuIDQodkNHXhJkT8zEhW4IA2veKMnL1Z6NHrS1Z4v07UG
- 9QKVsdKRd0rnmNLu/lJq0H8UhvmJLGhnAJPM5yXqX6YD738mLRZlvuKqJDEIoar+FBCL
- 9j11cQRU5+4e8rgO5SMZOT+w5nZ/g6EZ9RDapkRnQ9U75qrqbZDpx5ytjNnlyZUf1KGa
- 1kp57/w8O8MYB/0mkFU2k66F5wR0LdQLYM9svIF3uC6Tz95NNx3ecs9VBFZC4Ey3O4u7
- MJvw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEgboXcrG6IY+SjUMWB6ufn8PEcqR9NSOnRa0XDdEd/46BfolruVwaEqI73uKJKODd5Eg0EgQxNi0I=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9uB8RG9vrZk3ezj6vokqMU24Bff+Hr4bIsSyo7IJW5wNHfxUN3
- 3qOs1G0Y5UsNxgveS8VaVZ8iYFZGue3c8XpVKvXtNMHEa5Mm7O+z3n/P
-X-Gm-Gg: AZFdTZduLvqpt1DZB7FIKLg3ppUX+cD6C+hsQ2U/z9Kx3yuRT+Ww74YSqxrv6ZJ/OHv
- VkDt7BXyDhz3Bisq62oc0WDFgs9zBDro+Ka9pHb+MAye/yIyECbCZvb5KfTg2ULvMkrmjBCtISY
- rYt8kIAta5HX7+cdeQ4gkce1fvfRHNLn57cE/8J1XFvJ7J5T5E3wJPfMdl9dlnVyy0U1AZ2rAKn
- jT0GFAUJDYv31/h7LfBYy0awBn1y7vdzcu7IXaMK1hvzDz9pll2pBFBKOeISs5VUc2jr25we3N3
- 0lkEbj2Bfqp+EFuo6+gGpyjFZo5zyFfJ6660InHXvTefvhOP9iad67QYX8f2BSOPmhJP200CA0b
- Dv4yLXDRFHHMqIE/XAT5urZCfn2FV+tUrXsqbejldldCOAQ+oq5IBvPhJuktEZnajX8aWESk2FT
- sQ3ZmsZYwAXf7xTxYI1CU8FdiM+WdLTPi0wkgsyfGUmgr5Fu+aPjq9qmKOxlX4dKwgvpLenn5zr
- uoNgdqEo0ps+mPh5+kM9yQY+N7FFTOR5BlfIJUXvZUq5UdfjoYzKJSsWc0JJ/Vo5ECOm2U2I4Jh
- RZlICiXXU/2ytvEEW4mbiNvP4X6wW7I7G+Fgdt7HTDzZgB4yc4TQ/N60x5Bf+RtBZF3ZTGo1+oT
- iN0jmq+QVId0beKvHSk9USh0=
-X-Received: by 2002:a67:e713:0:b0:7d2:7827:c03 with SMTP id
- ada2fe7eead31-7d7395ee47amr25533385137.25.1796179836346; 
- Tue, 01 Dec 2026 18:50:36 -0800 (PST)
-Received: from fedora.tail32f8bf.ts.net (201-189-218-205.fo.baf.movistar.cl.
- [201.189.218.205]) by smtp.gmail.com with ESMTPSA id
- ada2fe7eead31-7d6e81cee49sm41444266137.8.2026.12.01.18.50.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 18:50:35 -0800 (PST)
-From: =?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Miguel Ojeda <ojeda@kernel.org>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- =?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
-Subject: [RFC PATCH v2] gpu: nova-core: gsp: retain debugfs logs on teardown
- and capture logpmu
-Date: Tue,  1 Dec 2026 21:50:27 -0500
-Message-ID: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id B45E110FFF4;
+	Wed,  2 Dec 2026 09:30:42 +0000 (UTC)
+Received: from GVXPR05CU001.outbound.protection.outlook.com
+ (mail-swedencentralazon11013013.outbound.protection.outlook.com
+ [52.101.83.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 18D6010E414
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 03:41:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JO9d7CMuZicpKGIXUlX8zPODq2UoeQraNjpJJwOeJVPfSQENc33/4KRlmWX6JCc+Ili2uNa6JcD24neByDmdPVz/k4LvvMtrdfPy+6vxjhNzHqkCfFq71IThSQdYEP/YsHRWvN7Ix59DKjP2lJlPGd7N8YiLEuw9ORq6TxbQFmbb+ARfkpAYcdxPqiZZTamo2OjfKz/smed7456RDqWHQw4B0jp7L/unnXn/5pI5Y4kMHx/CuxaD/GTyGJGJ96YVVILz7YlyglyyPYmBdEWqaGwNZgJYe36vWX913pXBUKeWWRMgZmwnMmYHAgoVuEWz2FuL0QeOvO7ZWJZOxi/QNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eK5JVb47rSGFcrIsrHFIwQwGa1uCyEFsRcoNaODyEsA=;
+ b=c5JUA4NqUkfgufGVXbv7P8MwGAxr1aFWtfOy81L/PBFME/LqwbcwXQYLtMrKFBaP8GW8ZIsBkUmelsY6kVmgmlR5pLORvPHqO648cIExKkln/r4MDC6S2H/ZVXr7wLkunklRAp2Kd5r8ndQjOMngpLmWTQ5DozmRGDfrYm8lzP9HFSPq5JKVSfaioPu2RrmzmnXCX0f9t+St06x5bVa9N6oGpy9UbSNREM5C9LO9m2Kvt7lFTYEQRZ4HOCPYZcC11d44oWjAjGOT4diSUlT2h+81UaaxhEhneSXPX1GPBMOdHYRrj3qhZD+sEeaYRG5TgQa4ZGJ91UtDraFLCaT4FQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eK5JVb47rSGFcrIsrHFIwQwGa1uCyEFsRcoNaODyEsA=;
+ b=QMzkL7e0GR7BxnpeBr9SswZgSDDbFOKnWjgS/JuucXJkAc2uo/1ebyWFVZdv5RCMJtOGb/aKsAZzubWMsYjP5JFdZBXehLYSrAO0gJagofthN6vrLIkApf/dZfCLU6ELpJTmzsgDz/+zbqttJbRN4744voz5680yVGqF9zDdCIG+sqA8EcznfJpZFQnraAdDHEpyeGirbXDicNXg8y2/n52oDFcFUnY1JeLRxF4wOtM9kUMrMQ9DRvi764OtbHBgFA1f3A7IpWTY7m1SkvfR3nPkB7hEnMy3pLvr/oxwqrQUVc4SIXmrQA+QmxKsABJsld29LBdlsvf48XzvKI9mAg==
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ (2603:10a6:102:560::10) by BESPR04MB12610.eurprd04.prod.outlook.com
+ (2603:10a6:b10:ff::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 03:41:18 +0000
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062]) by PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 03:41:17 +0000
+From: Xianzhong Li <xianzhong.li@nxp.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas Zapolskas
+ <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+ <sumit.semwal@linaro.org>, =?utf-8?B?Q2hyaXN0aWFuIEvDtm5pZw==?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: RE: [PATCH v2] drm/panthor: Explode container fences to optimize
+ pipelining
+Thread-Topic: [PATCH v2] drm/panthor: Explode container fences to optimize
+ pipelining
+Thread-Index: AQHdgbH+NFyjP9hN6UKqrxkj28K5sLdJGVzw
+Date: Wed, 2 Dec 2026 03:41:17 +0000
+Message-ID: <PA1PR04MB12199E5EAFD9467022C94F4FA924C2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+References: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+In-Reply-To: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-02T03:36:54.0000000Z;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential; MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PA1PR04MB12199:EE_|BESPR04MB12610:EE_
+x-ms-office365-filtering-correlation-id: 1dd142f0-5e0e-4b2e-a2bb-08df50261f7d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|1800799024|23010399003|19092799006|7416014|376014|38070700021|10067099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261028144727099003|261102123227099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|6133799003|4133799003;
+x-microsoft-antispam-message-info: a912ssmSmjITKDsPYCFccVEMRgES8fcc0/j71jd54EDrCqmFCI5b0pT38RyMVGGn9mmOmXMImaKE26/4p36X3oM9v6PcuaHGvXMWxh/M5YIOQTGIEta1wv00JjVul8zNdihqiz/JZpugsRIk9QZE4Me5VKzhb8MIYq7Su0tfIAZZdoRUsIqaARDKQHFMVUuJTfijHm0TOrRATVy53ktte9lOM2czG8qBvpWijN9yohGQK8Fh98FYhaNsz01t7G5r2psPALKgqKLpB4c9M5FWmSngRzpg23KYcussJxZNleNAmmrjjjDGlG8UqpOkNRFGRodc/UQ+3meLbEdxfzUJWXe+LtNUafcWbf6t8MZD7VwlCyeob2kTQAug4knmuonns+8G2tqEGi3N3m3v1jWR4JGvcL59p0ovSKqJhAjtFyL4efN7z0zFF3HIO0ul/K5rRgyQi61WVtCkq3YwrGDpxWoCqZHb1jH4MltpmxVSOmyG6HpPtbZKTJ2cI/I5cWQApg+pdnOugAFwxGN6z6f0udVU3EOCH4ATMIJeWYjSO1kkBuT2qtOL28BCJWau1V5P9oFj0vPjqj190BoVbUBwad4q1T8dF1IutKY14jMT8naDY+7drioEOXQ1JW7LhcvOCkIpD3qFtb2mpUx6XrtVN8X1S/sGv1u9PTlRfgUjkgQ=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PA1PR04MB12199.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(7416014)(376014)(38070700021)(10067099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261028144727099003)(261102123227099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(6133799003)(4133799003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?blpGMDI0dDVRNGRlV2lMaVhCZG41MTdaMkZRbGdqRGhPb0hVZzEwU2ZJUHBL?=
+ =?utf-8?B?T2MyZXBJeWtOYWpvR1hUWGdCMDU4aW5aOW9peVdSQVR4MlFiY3BiYTE4ZE4r?=
+ =?utf-8?B?d1FZTVNKNHplRmJYdnlMKzhwTjR6alIvNTJvREdqUThFTVNYT2ZRQmlYbEIy?=
+ =?utf-8?B?a3A1dE1NWHhHZUs2M0hlVk5RZzRSbXZuc1RCYVlON05MNWpNT0RhSjlrZjd1?=
+ =?utf-8?B?Ri9idWdXSDYveXdFWjdSc2NET2dJT3RYcTdPWG45VzJZQVZrK1R6UmlTVnF3?=
+ =?utf-8?B?N3VYUlBjTlBVRUtHQW1CRndaUUJtWGl5aVB2d1dsemJoOTROc0I4ODNyalMx?=
+ =?utf-8?B?YXd6d3BrWS85ZFB5N3hPa2pVenhOam1vczYvZzhFZGRZWVpqbWxiK3Z6aUZs?=
+ =?utf-8?B?ditlZDdJNksraFBZK1hCWW1kYmR2cTVFaEwrNDJNK09idHNRSXpteDNuSGV3?=
+ =?utf-8?B?eTJnWlFqRXoyTUNodWt2NUh1N0YrSGNiNVcyTEh1U3BnRHd4MmJzTkw0eHVx?=
+ =?utf-8?B?cFVjWjRyMWd1ZTA4Um1QRzhGWHJMUE1LUmZCQjR3WVVzNkE3a05EY2tmYW9h?=
+ =?utf-8?B?NCtqUEVPbXJieGw3SmVaQkN3anZqYmhZYnJvVjYzZTc0cTFtbFY5REVlK09t?=
+ =?utf-8?B?TnhzZFkwajRGVEJ4SWdxQnRxR2hlbWM2Y3QzRWU4TEdwS294RnEwdjQxbDcv?=
+ =?utf-8?B?cHZacVI1RzFvcWtLU0lhRmFVMTNvZTR6M3BTTi9XdGdMVG9nZUY1UTQ5OVVD?=
+ =?utf-8?B?dm1reEFZOW15Qnd1aUsvYWVlR05ERXBtZ2NubFNzSDlGNEEzekFMcnZLZE5M?=
+ =?utf-8?B?eUtRZG4rMEhvamVCcVJ3UUVjNTMxb1d5NU9nOFRKRkZhLzl5eFdOKy9GRmtG?=
+ =?utf-8?B?aTFGOE9SOUl3b2xLOXg5OXVITnRLQjBQNzl2cHZ4cUwrSmNjelQ5K0lwWENi?=
+ =?utf-8?B?SzNOeGZ6NzJPU0Z0QzFpdEg5SGpCSmMreURYVzI1cE5icktPWjhMc2t2ank1?=
+ =?utf-8?B?UEo3SGdRRkNLM2dnY3J1Z0toK05VVzNLQzZ1Ymc0SFdxUkJOZW1pcWJKQTlY?=
+ =?utf-8?B?cHFVYTYwbGttbkRscGZWOThHWitubDJ6dVhRNitFOEdDcFI3MUxRUmZZdzdt?=
+ =?utf-8?B?WWhHclpEeXYva3J2dDVyMmw2VkZDRCsrNEFKd0I2WjQ0TjZvQU8zZjRmMDVS?=
+ =?utf-8?B?dWxTRS9KcU9oUmVmUUliTU5aNE9BM0RIaUFJaXBmN3EwZDdQY0JIdUZ2TElS?=
+ =?utf-8?B?Q0RhcHoyWE03aEJ2V1hkaXFlbmdGell5RFRJa1NDUkE2OEhpQjhVc1BtMGg0?=
+ =?utf-8?B?OGZSb25hZDRXWm5uRUE3VHd5TDhVQ01GU3hTUlFwT2EzaHY4cS81SHZrUERO?=
+ =?utf-8?B?T3ExakdLVlFWMG5zb0Y1SzBUZlVHWTRQRjZrZ0o0c04zZVM0M2ovaW9KSDVH?=
+ =?utf-8?B?U2JZSG9MTTJwTHRoQlA1cDVJdVF3N3F6VXI5aFEwR2pUY1BFNHNXdzAzZloy?=
+ =?utf-8?B?eTZ6SlNvM0FhMmdIeDd4MzdOK1MrUXNSTUVLVFJWWEVKWWRFQzRmTXQxUVkz?=
+ =?utf-8?B?UCthSmxsVmJJV1hGMGRBaFAxRG5zUlpjUWt5WFJjU0RyRVQ4ZU8zWXZWai80?=
+ =?utf-8?B?dHhtbkNnT0pZS0p5WTZJUG8xTzB2Si9NeEcxUFJRT2VReTJrR1pVM1JBWlBE?=
+ =?utf-8?B?ZVVrOHJXbEJQSmtjOUdzV1U4WkRUM0VyaEJsUVc4NjFCOWtFT3hmYTFPcDZV?=
+ =?utf-8?B?eWZORnVDUFd2UHZKaUw5N3RUL2tldE5HMG83UGhrZHg4VDR1blBWS05wc1NW?=
+ =?utf-8?B?bXBLcGpRZGRiMDFReWE1K2xUZitoODczazhCZXFsamliN1loSTdNRVZNek0r?=
+ =?utf-8?B?ZTVHc1ZEM2VzNXozcnRxTkZtK3JnRFRpc1RPQXZ0QnN1YU9rZ1lsM1R2dWNj?=
+ =?utf-8?B?aWtkZi9HY0V4U3VUWFBJWGRmL3dydWRpT1QrODZYNkJvVllVNUlUZjhwb29l?=
+ =?utf-8?B?b2szWmFRU0VocVBNOUk1NXlyVk40ckxSaXdRTXVlMzkvUjR3cTJMRGg3eXFm?=
+ =?utf-8?B?LytiOVdRN09DK0s4UXlzdGxBaXNmOElManF5QTd3RXNVck5rbjRMZ1hwNStj?=
+ =?utf-8?B?Q3A0NFFIOUhjNUJ5MDlrSUZLQVVSTXRkeHZFSE44cGV5dHNqUzFPLzczdFVE?=
+ =?utf-8?B?THphZ1llY3R3VG9WZGYzZnZONWpIVXI4cVNUZ0VUMXBwN0lpOW9qNTJDY2d5?=
+ =?utf-8?B?ZXVVcXZKMDBpRDBERXgwdFZuampoVVJqUnlXeDFJVXFYdEYveTh6blpSMGdx?=
+ =?utf-8?Q?M15BbXT6hsHFXtQLeP?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PA1PR04MB12199.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1dd142f0-5e0e-4b2e-a2bb-08df50261f7d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 03:41:17.6932 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: QlXoN6hxllwEHgjvUb6NavALxjv0tblVQQKjo5lDVI8I9M/exFPn8YU+jFbaCgObgEBrvgsbe9sfhaAykRTVow==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR04MB12610
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,1022 +151,348 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently nova-core exposes the GSP-RM logging buffers (`loginit`,
-`logintr`, and `logrm`) via a `debugfs::Scope` tied to `Gsp`. When
-`Gsp::boot()` fails during `probe()` or when the device is unbound, the
-scope is dropped immediately and its `debugfs` entries are removed,
-making post-mortem inspection of firmware boot failures impossible. In
-addition, `UCODE_LIBOS_PRINT` events from the PMU are silently discarded
-by the command queue, so no `logpmu` buffer is captured or exposed.
-
-Move the GSP logging infrastructure into a dedicated `gsp::logs` module
-and address both gaps:
-
-- Capture `MsgFunction::UcodeLibOsPrint` events in `handle_event()`
-  before advancing the queue read pointer, validating the
-  `rpc_ucode_libos_print_v1e_08` header (PMU engine class `0xf3d722` and
-  payload size `<= GSP_PAGE_SIZE`) and storing the latest dump in a
-  mutex-protected `PmuLogBuffer` exposed as `logpmu` in `debugfs`.
-- Add a boolean `keep_gsp_logging` module parameter (default `false`) and
-  a module-scoped `RETAINED_LOGS` global mutex. Relying on `debugfs::Scope`
-  dropping its `debugfs` directory entry before its inner `LogBuffers`,
-  `LogBuffers::drop` validates each DMA buffer's put pointer
-  (`1 <= pp < LOG_BUFFER_SIZE / size_of::<u64>()`) and snapshots any
-  non-empty buffers (including `logpmu`) into regular kernel memory
-  (`KVVec<u8>`) before re-publishing them under
-  `/sys/kernel/debug/nova-core` until module unload or a subsequent
-  `probe()` of the same device.
-- Add KUnit unit tests (`nova_core_gsp_logs`) covering put-pointer
-  validation, ring-wraparound PMU event capture, zero-padding on shorter
-  subsequent dumps, and rejection of malformed events without clobbering
-  existing data.
-
-Testing:
-- Compiled `drivers/gpu/nova-core.o` and `drivers/gpu/nova-drm.o` with
-  `LLVM=1 W=1 CLIPPY=1` (`CONFIG_RUST=y`, `CONFIG_NOVA_CORE=m`,
-  `CONFIG_DRM_NOVA=m`) under both (`CONFIG_DEBUG_FS=y`, `CONFIG_KUNIT=y`,
-  `CONFIG_NOVA_CORE_SELFTESTS=y`) and (`CONFIG_DEBUG_FS=n`,
-  `CONFIG_KUNIT=n`, `CONFIG_NOVA_CORE_SELFTESTS=n`) with zero warnings.
-- Verified formatting with `rustfmt --check` and patch style with
-  `scripts/checkpatch.pl`.
-- Tested on NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada, rev a.1)
-  with r570.144 TLV firmware on 7.4.0-rc5: verified non-empty `loginit`,
-  `logintr`, `logrm`, and `logpmu` capture, bit-for-bit identical SHA-256
-  checksums across PCI `unbind` with `keep_gsp_logging=1`, clean re-bind
-  without `EEXIST`, and clean module unload.
-
-This change was drafted with the assistance of an AI coding assistant.
-
-Signed-off-by: Agustín Pereira <agustin.pereira.ro@gmail.com>
----
-Changes in v2:
-- Use FromBytes::from_bytes_copy() in PmuLogBuffer::capture_event() to avoid
-  alignment failures on the stack buffer (reported by Sashiko AI review).
-- Replace RETAINED_LOGS.lock().clear() with *RETAINED_LOGS.lock() = KVec::new()
-  in DebugfsRootGuard::drop() so the KVec backing buffer is freed on module
-  unload (reported by Sashiko AI review).
-- Tested on real hardware: NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada,
-  rev a.1, r570.144 TLV firmware) on 7.4.0-rc5; verified non-empty loginit,
-  logintr, logrm, and logpmu capture, bit-for-bit identical SHA-256 across
-  PCI unbind, clean re-bind without EEXIST, and clean module unload.
-
- drivers/gpu/nova-core/gsp.rs                  | 121 ++---
- drivers/gpu/nova-core/gsp/cmdq.rs             |  46 +-
- drivers/gpu/nova-core/gsp/fw.rs               |  36 ++
- .../gpu/nova-core/gsp/fw/r570_144/bindings.rs |   7 +
- drivers/gpu/nova-core/gsp/logs.rs             | 450 ++++++++++++++++++
- drivers/gpu/nova-core/nova_core.rs            |  56 ++-
- drivers/gpu/nova-core/sbuffer.rs              |   1 -
- 7 files changed, 627 insertions(+), 90 deletions(-)
- create mode 100644 drivers/gpu/nova-core/gsp/logs.rs
-
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index dda58095f40b..69c332bba739 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -12,18 +12,16 @@
-         CoherentView,
-         DmaAddress, //
-     },
--    io::{
--        io_project,
--        io_write,
--        Io, //
--    },
-+    io::io_write,
-     pci,
--    prelude::*, //
-+    prelude::*,
-+    sync::Arc, //
- };
- 
- pub(crate) mod cmdq;
- pub(crate) mod commands;
- mod fw;
-+pub(crate) mod logs;
- mod regs;
- mod sequencer;
- 
-@@ -46,7 +44,12 @@
-     gpu::Chipset,
-     gsp::{
-         cmdq::Cmdq,
--        fw::GspArgumentsPadded, //
-+        fw::GspArgumentsPadded,
-+        logs::{
-+            LogBuffer,
-+            LogBuffers,
-+            PmuLogBuffer, //
-+        }, //
-     },
-     num,
-     vgpu::VgpuManager, //
-@@ -77,10 +80,6 @@ pub(crate) fn dev(&self) -> &'gpu device::Device<device::Bound> {
-     }
- }
- 
--/// Number of GSP pages to use in a RM log buffer.
--const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
--const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
--
- /// Array of page table entries, as understood by the GSP bootloader.
- #[repr(C)]
- #[derive(FromBytes, IntoBytes)]
-@@ -101,66 +100,26 @@ fn init(view: CoherentView<'_, Self>, start: DmaAddress) -> Result<()> {
-     }
- }
- 
--/// The logging buffers are byte queues that contain encoded printf-like
--/// messages from GSP-RM.  They need to be decoded by a special application
--/// that can parse the buffers.
--///
--/// The 'loginit' buffer contains logs from early GSP-RM init and
--/// exception dumps.  The 'logrm' buffer contains the subsequent logs. Both are
--/// written to directly by GSP-RM and can be any multiple of GSP_PAGE_SIZE.
--///
--/// The physical address map for the log buffer is stored in the buffer
--/// itself, starting with offset 1. Offset 0 contains the "put" pointer (pp).
--/// Initially, pp is equal to 0. If the buffer has valid logging data in it,
--/// then pp points to index into the buffer where the next logging entry will
--/// be written. Therefore, the logging data is valid if:
--///   1 <= pp < sizeof(buffer)/sizeof(u64)
--struct LogBuffer<'a>(Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
--
--impl<'a> LogBuffer<'a> {
--    /// Creates a new `LogBuffer` mapped on `dev`.
--    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
--        let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
--
--        let start_addr = obj.0.dma_address();
--
--        let pte_view = io_project!(
--            obj.0,
--            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
--        )
--        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
--        PteArray::init(pte_view, start_addr)?;
--
--        Ok(obj)
--    }
--}
--
--struct LogBuffers<'a> {
--    /// Init log buffer.
--    loginit: LogBuffer<'a>,
--    /// Interrupts log buffer.
--    logintr: LogBuffer<'a>,
--    /// RM log buffer.
--    logrm: LogBuffer<'a>,
--}
--
- /// GSP runtime data.
- #[pin_data]
- pub(crate) struct Gsp<'gsp> {
-     /// Libos arguments.
-     pub(crate) libos: Coherent<'gsp, [LibosMemoryRegionInitArgument]>,
--    /// Log buffers, optionally exposed via debugfs.
--    #[pin]
--    logs: debugfs::Scope<LogBuffers<'gsp>>,
-     /// Command queue.
-+    ///
-+    /// Declared before `logs` so the command queue drops its handle to the PMU
-+    /// log buffer before `logs` snapshots and tears down its `debugfs` entries.
-     #[pin]
-     pub(crate) cmdq: Cmdq<'gsp>,
-+    /// Log buffers, optionally exposed via `debugfs` and retained on teardown.
-+    #[pin]
-+    logs: debugfs::Scope<LogBuffers<'gsp>>,
-     /// RM arguments.
-     rmargs: Coherent<'gsp, GspArgumentsPadded>,
- }
- 
- impl<'gsp> Gsp<'gsp> {
--    // Creates an in-place initializer for a `Gsp` manager for `pdev`.
-+    /// Creates an in-place initializer for a [`Gsp`] manager for `pdev`.
-     pub(crate) fn new(
-         pdev: &'gsp pci::Device<device::Bound>,
-         bar: Bar0<'gsp>,
-@@ -171,12 +130,17 @@ pub(crate) fn new(
-             let loginit = LogBuffer::new(dev)?;
-             let logintr = LogBuffer::new(dev)?;
-             let logrm = LogBuffer::new(dev)?;
-+            let logpmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
-+
-+            // Remove any retained post-mortem log directory for this device
-+            // before publishing the live `debugfs` entries.
-+            crate::clear_retained_logs_for(dev.name());
- 
-             // Initialise the logging structures. The OpenRM equivalents are in:
-             // _kgspInitLibosLoggingStructures (allocates memory for buffers)
-             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
-             Ok(try_pin_init!(Self {
--                cmdq <- Cmdq::new(dev, bar),
-+                cmdq <- Cmdq::new(dev, bar, logpmu.clone()),
-                 rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-                 libos: {
-                     let mut libos = CoherentBox::zeroed_slice(
-@@ -185,34 +149,31 @@ pub(crate) fn new(
-                         GFP_KERNEL,
-                     )?;
- 
--                    libos.init_at(0, LibosMemoryRegionInitArgument::new("LOGINIT", &loginit.0))?;
--                    libos.init_at(1, LibosMemoryRegionInitArgument::new("LOGINTR", &logintr.0))?;
--                    libos.init_at(2, LibosMemoryRegionInitArgument::new("LOGRM", &logrm.0))?;
-+                    libos.init_at(
-+                        0,
-+                        LibosMemoryRegionInitArgument::new("LOGINIT", loginit.dma_coherent()),
-+                    )?;
-+                    libos.init_at(
-+                        1,
-+                        LibosMemoryRegionInitArgument::new("LOGINTR", logintr.dma_coherent()),
-+                    )?;
-+                    libos.init_at(
-+                        2,
-+                        LibosMemoryRegionInitArgument::new("LOGRM", logrm.dma_coherent()),
-+                    )?;
-                     libos.init_at(3, LibosMemoryRegionInitArgument::new("RMARGS", rmargs))?;
- 
-                     libos.into()
-                 },
-                 logs <- {
--                    let log_buffers = LogBuffers {
--                        loginit,
--                        logintr,
--                        logrm,
--                    };
--
--                    #[allow(static_mut_refs)]
--                    // SAFETY: `DEBUGFS_ROOT` is created before driver registration and cleared
--                    // after driver unregistration, so no probe() can race with its modification.
--                    //
--                    // PANIC: `DEBUGFS_ROOT` cannot be `None` here.  It is set before driver
--                    // registration and cleared after driver unregistration, so it is always
--                    // `Some` for the entire lifetime that probe() can be called.
--                    let log_parent: &debugfs::Dir = unsafe { crate::DEBUGFS_ROOT.as_ref() }
--                        .expect("DEBUGFS_ROOT not initialized");
-+                    let log_buffers = LogBuffers::new(dev, loginit, logintr, logrm, logpmu);
-+                    let log_parent = crate::debugfs_root();
- 
-                     log_parent.scope(log_buffers, dev.name(), |logs, dir| {
--                        dir.read_binary_file(c"loginit", &logs.loginit.0);
--                        dir.read_binary_file(c"logintr", &logs.logintr.0);
--                        dir.read_binary_file(c"logrm", &logs.logrm.0);
-+                        dir.read_binary_file(c"loginit", logs.loginit.dma_coherent());
-+                        dir.read_binary_file(c"logintr", logs.logintr.dma_coherent());
-+                        dir.read_binary_file(c"logrm", logs.logrm.dma_coherent());
-+                        dir.read_binary_file(c"logpmu", &logs.logpmu);
-                     })
-                 },
-             }))
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index 1b2f346a237f..f29625ee6910 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -26,6 +26,7 @@
-             Read,
-             Write, //
-         },
-+        Arc,
-         Mutex, //
-     },
-     time::{
-@@ -56,6 +57,7 @@
-             MsgqTxHeader,
-             GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
-         },
-+        logs::PmuLogBuffer,
-         PteArray,
-         GSP_PAGE_SHIFT,
-         GSP_PAGE_SIZE, //
-@@ -529,6 +531,7 @@ impl<'cmdq> Cmdq<'cmdq> {
-     pub(crate) fn new(
-         dev: &'cmdq device::Device<device::Bound>,
-         bar: Bar0<'cmdq>,
-+        pmu_log: Arc<PmuLogBuffer>,
-     ) -> impl PinInit<Self, Error> + 'cmdq {
-         pin_init_scope(move || {
-             let gsp_mem = DmaGspMem::new(dev)?;
-@@ -540,6 +543,7 @@ pub(crate) fn new(
-                     bar,
-                     gsp_mem,
-                     seq: 0,
-+                    pmu_log,
-                 }),
-             }))
-         })
-@@ -655,6 +659,8 @@ struct CmdqInner<'a> {
-     seq: u32,
-     /// Memory area shared with the GSP for communicating commands and messages.
-     gsp_mem: DmaGspMem<'a>,
-+    /// Buffer capturing PMU `UCODE_LIBOS_PRINT` events.
-+    pmu_log: Arc<PmuLogBuffer>,
- }
- 
- impl CmdqInner<'_> {
-@@ -882,7 +888,7 @@ fn receive_msg<M: MessageFromGsp>(&mut self, timeout: Delta) -> Result<M>
-                     }
-                 })
-         } else {
--            self.log_event(function, seq);
-+            self.handle_event(function, seq, message.contents);
- 
-             Err(ENOMSG)
-         };
-@@ -926,12 +932,13 @@ fn await_msg<M: MessageFromGsp>(&mut self) -> Result<M>
-         }
-     }
- 
--    /// Logs an event, meaning a message that no caller was waiting for.
-+    /// Handles an event, meaning a message that no caller was waiting for.
-     ///
--    /// An OS error or robust-channel record is logged at error level and an unknown function code
--    /// at warning level. Every other event is recorded only by the receive trace in
--    /// [`Self::wait_for_msg`].
--    fn log_event(&self, function: Result<MsgFunction, u32>, seq: u32) {
-+    /// An OS error or robust-channel record is logged at error level, a PMU
-+    /// `UCODE_LIBOS_PRINT` dump is captured into `logpmu`, and an unknown
-+    /// function code is logged at warning level. Every other event is recorded
-+    /// only by the receive trace in [`Self::wait_for_msg`].
-+    fn handle_event(&self, function: Result<MsgFunction, u32>, seq: u32, contents: (&[u8], &[u8])) {
-         match function {
-             Ok(MsgFunction::OsErrorLog) => {
-                 dev_err!(&self.dev, "GSP reported an OS error (seq {})\n", seq);
-@@ -943,6 +950,31 @@ fn log_event(&self, function: Result<MsgFunction, u32>, seq: u32) {
-                     seq
-                 );
-             }
-+            Ok(MsgFunction::UcodeLibOsPrint) => match self.pmu_log.capture_event(contents) {
-+                Ok(size) => {
-+                    dev_dbg!(
-+                        &self.dev,
-+                        "captured PMU libos print buffer ({} bytes, seq {})\n",
-+                        size,
-+                        seq
-+                    );
-+                }
-+                Err(ENOMSG) => {
-+                    dev_dbg!(
-+                        &self.dev,
-+                        "ignoring non-PMU libos print event (seq {})\n",
-+                        seq
-+                    );
-+                }
-+                Err(e) => {
-+                    dev_warn!(
-+                        &self.dev,
-+                        "failed to capture PMU libos print event (seq {}): {:?}\n",
-+                        seq,
-+                        e
-+                    );
-+                }
-+            },
-             // Nothing to do for the remaining known function codes.
-             Ok(_) => {}
-             Err(raw) => {
-@@ -975,8 +1007,8 @@ fn drain(&mut self) -> Result {
-             let function = msg.header.function();
-             let seq = msg.header.sequence();
- 
-+            self.handle_event(function, seq, msg.contents);
-             self.gsp_mem.advance_cpu_read_ptr(pages);
--            self.log_event(function, seq);
-         }
- 
-         Ok(())
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index 918a7ae809eb..8ef96868ace0 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -636,6 +636,42 @@ unsafe impl FromBytes for RunCpuSequencer {}
- // SAFETY: Padding is explicit and will not contain uninitialized data.
- unsafe impl AsBytes for RunCpuSequencer {}
- 
-+/// Class ID identifying the PMU engine in [`UcodeLibOsPrintHeader`].
-+const NV_GSP_MSG_EVENT_UCODE_LIBOS_CLASS_PMU: u32 = 0xf3d722;
-+
-+/// Header of a `UCODE_LIBOS_PRINT` GSP event payload.
-+///
-+/// The header is followed immediately by [`Self::buf_size`] bytes of raw LIBOS
-+/// print buffer data.
-+#[repr(transparent)]
-+pub(crate) struct UcodeLibOsPrintHeader(bindings::rpc_ucode_libos_print_v1e_08);
-+
-+static_assert!(size_of::<UcodeLibOsPrintHeader>() == 8);
-+
-+impl UcodeLibOsPrintHeader {
-+    /// Returns the engine class ID encoded in bits `[31:8]` of `ucode_eng_desc`.
-+    pub(crate) const fn engine_class(&self) -> u32 {
-+        self.0.ucode_eng_desc >> 8
-+    }
-+
-+    /// Returns `true` if this print event originated from the PMU engine.
-+    pub(crate) const fn is_pmu(&self) -> bool {
-+        self.engine_class() == NV_GSP_MSG_EVENT_UCODE_LIBOS_CLASS_PMU
-+    }
-+
-+    /// Returns the length in bytes of the print buffer following this header.
-+    pub(crate) const fn buf_size(&self) -> usize {
-+        num::u32_as_usize(self.0.libos_print_buf_size)
-+    }
-+}
-+
-+// SAFETY: This struct only contains integer fields and a zero-sized incomplete array marker,
-+// so all bit patterns are valid.
-+unsafe impl FromBytes for UcodeLibOsPrintHeader {}
-+
-+// SAFETY: All fields are packed without padding and do not contain uninitialized bytes.
-+unsafe impl AsBytes for UcodeLibOsPrintHeader {}
-+
- /// Struct containing the arguments required to pass a memory buffer to the GSP
- /// for use during initialisation.
- ///
-diff --git a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
-index afe3e007f088..9a9631e9cb3d 100644
---- a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
-@@ -982,6 +982,13 @@ pub struct rpc_run_cpu_sequencer_v17_00 {
-     pub regSaveArea: [u32_; 8usize],
-     pub commandBuffer: __IncompleteArrayField<u32_>,
- }
-+#[repr(C)]
-+#[derive(Debug, Default, MaybeZeroable)]
-+pub struct rpc_ucode_libos_print_v1e_08 {
-+    pub ucode_eng_desc: u32_,
-+    pub libos_print_buf_size: u32_,
-+    pub libos_print_buf: __IncompleteArrayField<u8_>,
-+}
- pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE: GSP_SEQ_BUF_OPCODE = 0;
- pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY: GSP_SEQ_BUF_OPCODE = 1;
- pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL: GSP_SEQ_BUF_OPCODE = 2;
-diff --git a/drivers/gpu/nova-core/gsp/logs.rs b/drivers/gpu/nova-core/gsp/logs.rs
-new file mode 100644
-index 000000000000..400508df2119
---- /dev/null
-+++ b/drivers/gpu/nova-core/gsp/logs.rs
-@@ -0,0 +1,450 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+//! GSP-RM LIBOS logging buffers and `debugfs` retention.
-+//!
-+//! GSP-RM emits encoded printf-like diagnostics into three DMA ring buffers
-+//! (`loginit`, `logintr`, `logrm`) and sends PMU LIBOS print dumps over the
-+//! message queue (`logpmu`). All four buffers are exposed through `debugfs`.
-+//!
-+//! When the `keep_gsp_logging` module parameter is enabled, any non-empty
-+//! buffers are snapshotted into regular kernel memory when the [`Gsp`]
-+//! instance is dropped (for example after a `probe()` failure or device
-+//! unbind) and kept mounted in `debugfs` until the module unloads or the same
-+//! device probes again.
-+
-+use kernel::{
-+    debugfs::{
-+        self,
-+        BinaryWriter, //
-+    },
-+    device,
-+    dma::Coherent,
-+    fs::file,
-+    io::{
-+        io_project,
-+        Io, //
-+    },
-+    new_mutex,
-+    prelude::*,
-+    str::CString,
-+    sync::{
-+        Arc,
-+        Mutex, //
-+    },
-+    transmute::FromBytes,
-+    uaccess::UserSliceWriter, //
-+};
-+
-+use crate::{
-+    gsp::{
-+        fw::UcodeLibOsPrintHeader,
-+        PteArray,
-+        GSP_PAGE_SIZE, //
-+    },
-+    sbuffer::SBufferIter, //
-+};
-+
-+/// Number of GSP pages to use in a RM log buffer.
-+const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
-+
-+/// Size in bytes of each DMA-backed GSP-RM log buffer.
-+const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
-+
-+/// Returns `true` if `put_ptr` indicates valid logged data in a buffer of `buffer_size` bytes.
-+///
-+/// Offset 0 of a LIBOS log buffer stores the `u64` put pointer (`pp`). Initially `pp == 0`.
-+/// Once GSP-RM writes entries, `pp` points to the next `u64` slot in the buffer, so valid
-+/// logging data satisfies `1 <= pp < buffer_size / size_of::<u64>()`.
-+pub(crate) const fn log_put_pointer_is_valid(put_ptr: u64, buffer_size: usize) -> bool {
-+    let max_entries = (buffer_size / size_of::<u64>()) as u64;
-+    put_ptr >= 1 && put_ptr < max_entries
-+}
-+
-+/// DMA-backed GSP-RM logging buffer.
-+///
-+/// The logging buffers are byte queues that contain encoded printf-like
-+/// messages from GSP-RM. They need to be decoded by a special application
-+/// that can parse the buffers.
-+///
-+/// The `loginit` buffer contains logs from early GSP-RM init and
-+/// exception dumps. The `logrm` buffer contains the subsequent logs. Both are
-+/// written to directly by GSP-RM and can be any multiple of [`GSP_PAGE_SIZE`].
-+///
-+/// The physical address map for the log buffer is stored in the buffer
-+/// itself, starting with offset 1. Offset 0 contains the "put" pointer (`pp`).
-+/// Initially, `pp` is equal to 0. If the buffer has valid logging data in it,
-+/// then `pp` points to the index into the buffer where the next logging entry
-+/// will be written. Therefore, the logging data is valid if:
-+/// `1 <= pp < sizeof(buffer) / sizeof(u64)`.
-+pub(super) struct LogBuffer<'a>(Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
-+
-+impl<'a> LogBuffer<'a> {
-+    /// Creates a new [`LogBuffer`] mapped on `dev`.
-+    pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
-+        let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
-+
-+        let start_addr = obj.0.dma_address();
-+
-+        let pte_view = io_project!(
-+            obj.0,
-+            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
-+        )
-+        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
-+        PteArray::init(pte_view, start_addr)?;
-+
-+        Ok(obj)
-+    }
-+
-+    /// Returns the underlying coherent DMA allocation for LIBOS init arguments.
-+    pub(super) fn dma_coherent(&self) -> &Coherent<'a, [u8; LOG_BUFFER_SIZE]> {
-+        &self.0
-+    }
-+
-+    /// Reads the put pointer stored at offset 0 of the buffer.
-+    fn put_pointer(&self) -> u64 {
-+        let mut bytes = [0u8; size_of::<u64>()];
-+        io_project!(self.0, [build: ..size_of::<u64>()]).copy_to_slice(&mut bytes);
-+        u64::from_le_bytes(bytes)
-+    }
-+
-+    /// Copies the buffer into regular kernel memory if it contains valid logged data.
-+    fn snapshot(&self) -> Result<Option<KVVec<u8>>> {
-+        if !log_put_pointer_is_valid(self.put_pointer(), LOG_BUFFER_SIZE) {
-+            return Ok(None);
-+        }
-+
-+        let mut copy = KVVec::zeroed(LOG_BUFFER_SIZE, GFP_KERNEL)?;
-+        io_project!(self.0, [build: ..]).copy_to_slice(copy.as_mut_slice());
-+        Ok(Some(copy))
-+    }
-+}
-+
-+/// Inner state of [`PmuLogBuffer`], protected by a [`Mutex`].
-+struct PmuLogBufferInner {
-+    data: KVVec<u8>,
-+    has_data: bool,
-+}
-+
-+/// Kernel-memory buffer storing the latest PMU `UCODE_LIBOS_PRINT` dump.
-+///
-+/// Unlike `loginit`, `logintr`, and `logrm`, the PMU print buffer is delivered
-+/// via an asynchronous `UCODE_LIBOS_PRINT` GSP RPC event rather than DMA and
-+/// is always at most [`GSP_PAGE_SIZE`] bytes.
-+#[pin_data]
-+pub(crate) struct PmuLogBuffer {
-+    #[pin]
-+    inner: Mutex<PmuLogBufferInner>,
-+}
-+
-+impl PmuLogBuffer {
-+    /// Creates an in-place initializer for a zeroed [`PmuLogBuffer`].
-+    pub(crate) fn new() -> impl PinInit<Self, Error> {
-+        pin_init::pin_init_scope(|| {
-+            let data = KVVec::zeroed(GSP_PAGE_SIZE, GFP_KERNEL)?;
-+            Ok(try_pin_init!(Self {
-+                inner <- new_mutex!(PmuLogBufferInner {
-+                    data,
-+                    has_data: false,
-+                }),
-+            }))
-+        })
-+    }
-+
-+    /// Parses a `UCODE_LIBOS_PRINT` event payload and stores it if it comes from the PMU.
-+    ///
-+    /// # Errors
-+    ///
-+    /// - `EINVAL` if the header or payload is truncated.
-+    /// - `ENOMSG` if the event belongs to an engine class other than PMU.
-+    /// - `E2BIG` if the advertised buffer exceeds [`GSP_PAGE_SIZE`].
-+    pub(crate) fn capture_event(&self, contents: (&[u8], &[u8])) -> Result<usize> {
-+        let total_len = contents.0.len().saturating_add(contents.1.len());
-+        let header_len = size_of::<UcodeLibOsPrintHeader>();
-+        if total_len < header_len {
-+            return Err(EINVAL);
-+        }
-+
-+        let mut sbuf = SBufferIter::new_reader([contents.0, contents.1]);
-+        let mut hdr_bytes = [0u8; size_of::<UcodeLibOsPrintHeader>()];
-+        sbuf.read_exact(&mut hdr_bytes)?;
-+
-+        let hdr = UcodeLibOsPrintHeader::from_bytes_copy(&hdr_bytes).ok_or(EIO)?;
-+        if !hdr.is_pmu() {
-+            return Err(ENOMSG);
-+        }
-+
-+        let buf_size = hdr.buf_size();
-+        if buf_size > GSP_PAGE_SIZE {
-+            return Err(E2BIG);
-+        }
-+
-+        if buf_size > total_len - header_len {
-+            return Err(EINVAL);
-+        }
-+
-+        let mut guard = self.inner.lock();
-+        if buf_size > 0 {
-+            sbuf.read_exact(&mut guard.data[..buf_size])?;
-+            guard.data[buf_size..].fill(0);
-+            guard.has_data = true;
-+        } else {
-+            guard.data.fill(0);
-+            guard.has_data = false;
-+        }
-+
-+        Ok(buf_size)
-+    }
-+
-+    /// Copies the PMU log buffer if a non-empty dump has been captured.
-+    fn snapshot(&self) -> Result<Option<KVVec<u8>>> {
-+        let guard = self.inner.lock();
-+        if !guard.has_data {
-+            return Ok(None);
-+        }
-+
-+        let mut copy = KVVec::with_capacity(guard.data.len(), GFP_KERNEL)?;
-+        copy.extend_from_slice(guard.data.as_slice(), GFP_KERNEL)?;
-+        Ok(Some(copy))
-+    }
-+}
-+
-+impl BinaryWriter for PmuLogBuffer {
-+    fn write_to_slice(
-+        &self,
-+        writer: &mut UserSliceWriter,
-+        offset: &mut file::Offset,
-+    ) -> Result<usize> {
-+        let guard = self.inner.lock();
-+        guard.data.write_to_slice(writer, offset)
-+    }
-+}
-+
-+/// Snapshot of non-empty GSP-RM log buffers retained in `debugfs` after device teardown.
-+pub(crate) struct RetainedLogs {
-+    loginit: Option<KVVec<u8>>,
-+    logintr: Option<KVVec<u8>>,
-+    logrm: Option<KVVec<u8>>,
-+    logpmu: Option<KVVec<u8>>,
-+}
-+
-+impl RetainedLogs {
-+    /// Returns `true` if none of the buffers contain logged data.
-+    fn is_empty(&self) -> bool {
-+        self.loginit.is_none()
-+            && self.logintr.is_none()
-+            && self.logrm.is_none()
-+            && self.logpmu.is_none()
-+    }
-+
-+    /// Populates `dir` with read-only binary files for each retained buffer.
-+    fn populate_debugfs<'data>(&'data self, dir: &debugfs::ScopedDir<'data, '_>) {
-+        if let Some(buf) = &self.loginit {
-+            dir.read_binary_file(c"loginit", buf);
-+        }
-+        if let Some(buf) = &self.logintr {
-+            dir.read_binary_file(c"logintr", buf);
-+        }
-+        if let Some(buf) = &self.logrm {
-+            dir.read_binary_file(c"logrm", buf);
-+        }
-+        if let Some(buf) = &self.logpmu {
-+            dir.read_binary_file(c"logpmu", buf);
-+        }
-+    }
-+}
-+
-+/// Retained `debugfs` directory entry owned at module scope for a single PCI device.
-+pub(crate) struct RetainedLogEntry {
-+    dev_name: CString,
-+    _scope: Pin<KBox<debugfs::Scope<RetainedLogs>>>,
-+}
-+
-+impl RetainedLogEntry {
-+    /// Creates a retained `debugfs` scope under `parent` named `dev_name`.
-+    pub(crate) fn new(parent: &debugfs::Dir, dev_name: &CStr, logs: RetainedLogs) -> Result<Self> {
-+        let owned_name = CString::try_from(dev_name)?;
-+        let scope = KBox::pin_init(
-+            parent.scope(logs, &owned_name, |retained, dir| {
-+                retained.populate_debugfs(dir);
-+            }),
-+            GFP_KERNEL,
-+        )?;
-+
-+        Ok(Self {
-+            dev_name: owned_name,
-+            _scope: scope,
-+        })
-+    }
-+
-+    /// Returns the device name identifying this retained `debugfs` directory.
-+    pub(crate) fn dev_name(&self) -> &CStr {
-+        &self.dev_name
-+    }
-+}
-+
-+/// Live GSP-RM log buffers exposed via `debugfs` while the device is bound.
-+///
-+/// Because [`debugfs::Scope`] drops its `debugfs` directory entry before dropping
-+/// its inner data, [`Drop::drop`] on `LogBuffers` runs only after the live
-+/// `debugfs` directory has been removed and no readers remain. When
-+/// `keep_gsp_logging` is set, `drop` safely snapshots the buffers into regular
-+/// kernel memory and re-exposes them under the module-level `debugfs` root.
-+pub(super) struct LogBuffers<'a> {
-+    dev: &'a device::Device<device::Bound>,
-+    /// Init log buffer.
-+    pub(super) loginit: LogBuffer<'a>,
-+    /// Interrupts log buffer.
-+    pub(super) logintr: LogBuffer<'a>,
-+    /// RM log buffer.
-+    pub(super) logrm: LogBuffer<'a>,
-+    /// PMU log buffer populated from `UCODE_LIBOS_PRINT` events.
-+    pub(super) logpmu: Arc<PmuLogBuffer>,
-+}
-+
-+impl<'a> LogBuffers<'a> {
-+    /// Creates a new [`LogBuffers`] collection for `dev`.
-+    pub(super) fn new(
-+        dev: &'a device::Device<device::Bound>,
-+        loginit: LogBuffer<'a>,
-+        logintr: LogBuffer<'a>,
-+        logrm: LogBuffer<'a>,
-+        logpmu: Arc<PmuLogBuffer>,
-+    ) -> Self {
-+        Self {
-+            dev,
-+            loginit,
-+            logintr,
-+            logrm,
-+            logpmu,
-+        }
-+    }
-+
-+    /// Snapshots all non-empty log buffers into regular kernel memory.
-+    fn snapshot(&self) -> Result<RetainedLogs> {
-+        Ok(RetainedLogs {
-+            loginit: self.loginit.snapshot()?,
-+            logintr: self.logintr.snapshot()?,
-+            logrm: self.logrm.snapshot()?,
-+            logpmu: self.logpmu.snapshot()?,
-+        })
-+    }
-+}
-+
-+impl Drop for LogBuffers<'_> {
-+    fn drop(&mut self) {
-+        if !cfg!(CONFIG_DEBUG_FS) || !crate::keep_gsp_logging() {
-+            return;
-+        }
-+
-+        let retained = match self.snapshot() {
-+            Ok(retained) => retained,
-+            Err(e) => {
-+                dev_warn!(
-+                    self.dev,
-+                    "Failed to snapshot GSP logging buffers: {:?}\n",
-+                    e
-+                );
-+                return;
-+            }
-+        };
-+
-+        if retained.is_empty() {
-+            dev_dbg!(
-+                self.dev,
-+                "GSP logging buffers are empty; nothing to retain\n"
-+            );
-+            return;
-+        }
-+
-+        match crate::store_retained_logs(self.dev.name(), retained) {
-+            Ok(()) => dev_info!(self.dev, "Retained GSP logging buffers in debugfs\n"),
-+            Err(e) => dev_warn!(
-+                self.dev,
-+                "Failed to retain GSP logging buffers in debugfs: {:?}\n",
-+                e
-+            ),
-+        }
-+    }
-+}
-+
-+#[kunit_tests(nova_core_gsp_logs)]
-+mod tests {
-+    use super::*;
-+
-+    const PMU_ENG_DESC: u32 = 0xf3d722 << 8;
-+
-+    fn make_event(eng_desc: u32, advertised_size: u32, payload: &[u8]) -> Result<KVec<u8>> {
-+        let mut msg = KVec::with_capacity(8 + payload.len(), GFP_KERNEL)?;
-+        msg.extend_from_slice(&eng_desc.to_le_bytes(), GFP_KERNEL)?;
-+        msg.extend_from_slice(&advertised_size.to_le_bytes(), GFP_KERNEL)?;
-+        msg.extend_from_slice(payload, GFP_KERNEL)?;
-+        Ok(msg)
-+    }
-+
-+    #[test]
-+    fn put_pointer_bounds() {
-+        let max_entries = (LOG_BUFFER_SIZE / size_of::<u64>()) as u64;
-+        assert!(!log_put_pointer_is_valid(0, LOG_BUFFER_SIZE));
-+        assert!(log_put_pointer_is_valid(1, LOG_BUFFER_SIZE));
-+        assert!(log_put_pointer_is_valid(max_entries - 1, LOG_BUFFER_SIZE));
-+        assert!(!log_put_pointer_is_valid(max_entries, LOG_BUFFER_SIZE));
-+        assert!(!log_put_pointer_is_valid(u64::MAX, LOG_BUFFER_SIZE));
-+    }
-+
-+    #[test]
-+    fn pmu_log_capture_and_overwrite() -> Result {
-+        let pmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
-+        assert!(pmu.snapshot()?.is_none());
-+
-+        // Split header and payload across two ring slices to simulate wraparound.
-+        let payload = b"PMU LIBOS TEST LOG";
-+        let raw = make_event(PMU_ENG_DESC, payload.len() as u32, payload)?;
-+        let (part1, part2) = raw.as_slice().split_at(5);
-+        assert_eq!(pmu.capture_event((part1, part2))?, payload.len());
-+
-+        let snap = pmu.snapshot()?.ok_or(EIO)?;
-+        assert_eq!(snap.len(), GSP_PAGE_SIZE);
-+        assert_eq!(&snap[..payload.len()], payload);
-+        assert!(snap[payload.len()..].iter().all(|&b| b == 0));
-+
-+        // A shorter subsequent event must zero-pad the remainder.
-+        let shorter = b"OK";
-+        let raw2 = make_event(PMU_ENG_DESC, shorter.len() as u32, shorter)?;
-+        assert_eq!(pmu.capture_event((raw2.as_slice(), &[]))?, shorter.len());
-+
-+        let snap2 = pmu.snapshot()?.ok_or(EIO)?;
-+        assert_eq!(&snap2[..shorter.len()], shorter);
-+        assert!(snap2[shorter.len()..].iter().all(|&b| b == 0));
-+
-+        Ok(())
-+    }
-+
-+    #[test]
-+    fn pmu_log_rejects_invalid_events_without_clobbering() -> Result {
-+        let pmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
-+        let valid = b"KEEP";
-+        let raw = make_event(PMU_ENG_DESC, valid.len() as u32, valid)?;
-+        pmu.capture_event((raw.as_slice(), &[]))?;
-+
-+        // Truncated header.
-+        assert_eq!(pmu.capture_event((&[0u8; 4], &[])), Err(EINVAL));
-+
-+        // Unknown engine class.
-+        let bad_class = make_event(0x123456 << 8, 4, b"ABCD")?;
-+        assert_eq!(pmu.capture_event((bad_class.as_slice(), &[])), Err(ENOMSG));
-+
-+        // Oversized buffer (> GSP_PAGE_SIZE).
-+        let too_big = make_event(PMU_ENG_DESC, (GSP_PAGE_SIZE + 1) as u32, &[])?;
-+        assert_eq!(pmu.capture_event((too_big.as_slice(), &[])), Err(E2BIG));
-+
-+        // Truncated payload (advertised 16 bytes, only 4 present).
-+        let truncated = make_event(PMU_ENG_DESC, 16, b"ABCD")?;
-+        assert_eq!(pmu.capture_event((truncated.as_slice(), &[])), Err(EINVAL));
-+
-+        // Existing valid contents must remain intact after rejected events.
-+        let snap = pmu.snapshot()?.ok_or(EIO)?;
-+        assert_eq!(&snap[..valid.len()], valid);
-+
-+        Ok(())
-+    }
-+}
-diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
-index a8f6dc22057b..f182ebb6b928 100644
---- a/drivers/gpu/nova-core/nova_core.rs
-+++ b/drivers/gpu/nova-core/nova_core.rs
-@@ -35,11 +35,53 @@
- // TODO: Move this into per-module data once that exists.
- static mut DEBUGFS_ROOT: Option<debugfs::Dir> = None;
- 
--/// Guard that clears `DEBUGFS_ROOT` when dropped.
-+kernel::sync::global_lock! {
-+    // SAFETY: Initialized once in `NovaCoreModule::init` before driver registration
-+    // and cleared in `DebugfsRootGuard::drop` after driver unregistration.
-+    unsafe(uninit) static RETAINED_LOGS: Mutex<KVec<gsp::logs::RetainedLogEntry>> = KVec::new();
-+}
-+
-+/// Returns whether GSP-RM `debugfs` log buffers should be retained after teardown.
-+pub(crate) fn keep_gsp_logging() -> bool {
-+    module_parameters::keep_gsp_logging.value()
-+}
-+
-+/// Returns the module-wide `debugfs` root directory (`nova-core`).
-+pub(crate) fn debugfs_root() -> &'static debugfs::Dir {
-+    #[allow(static_mut_refs)]
-+    // SAFETY: `DEBUGFS_ROOT` is initialized before driver registration and cleared
-+    // only after driver unregistration, so no device code can race with its mutation.
-+    //
-+    // PANIC: `DEBUGFS_ROOT` is always `Some` while the PCI driver is registered.
-+    unsafe { DEBUGFS_ROOT.as_ref() }.expect("DEBUGFS_ROOT not initialized")
-+}
-+
-+/// Removes any retained `debugfs` log directory previously stored for `dev_name`.
-+pub(crate) fn clear_retained_logs_for(dev_name: &CStr) {
-+    let mut retained = RETAINED_LOGS.lock();
-+    retained.retain(|entry| entry.dev_name() != dev_name);
-+}
-+
-+/// Publishes a retained snapshot of GSP log buffers in `debugfs` until module unload.
-+pub(crate) fn store_retained_logs(dev_name: &CStr, logs: gsp::logs::RetainedLogs) -> Result {
-+    let mut retained = RETAINED_LOGS.lock();
-+    retained.retain(|entry| entry.dev_name() != dev_name);
-+
-+    let entry = gsp::logs::RetainedLogEntry::new(debugfs_root(), dev_name, logs)?;
-+    retained.push(entry, GFP_KERNEL)?;
-+
-+    Ok(())
-+}
-+
-+/// Guard that clears retained logs and `DEBUGFS_ROOT` when dropped.
- struct DebugfsRootGuard;
- 
- impl Drop for DebugfsRootGuard {
-     fn drop(&mut self) {
-+        // Drop retained `debugfs` scopes and free the `KVec` backing allocation
-+        // before removing `DEBUGFS_ROOT`.
-+        *RETAINED_LOGS.lock() = KVec::new();
-+
-         // SAFETY: This guard is dropped after `_driver` (due to field order),
-         // so the driver is unregistered and no probe() can be running.
-         unsafe { DEBUGFS_ROOT = None };
-@@ -49,7 +91,7 @@ fn drop(&mut self) {
- #[pin_data]
- struct NovaCoreModule {
-     // Fields are dropped in declaration order, so `_driver` is dropped first,
--    // then `_debugfs_guard` clears `DEBUGFS_ROOT`.
-+    // then `_debugfs_guard` clears retained logs and `DEBUGFS_ROOT`.
-     #[pin]
-     _driver: Registration<pci::Adapter<driver::NovaCoreDriver>>,
-     _debugfs_guard: DebugfsRootGuard,
-@@ -59,6 +101,10 @@ impl InPlaceModule for NovaCoreModule {
-     fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
-         let dir = debugfs::Dir::new(c"nova-core");
- 
-+        // SAFETY: We are the only driver code running during init, so `RETAINED_LOGS`
-+        // is initialized exactly once before any driver callback can access it.
-+        unsafe { RETAINED_LOGS.init() };
-+
-         // SAFETY: We are the only driver code running during init, so there
-         // cannot be any concurrent access to `DEBUGFS_ROOT`.
-         unsafe { DEBUGFS_ROOT = Some(dir) };
-@@ -77,6 +123,12 @@ fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
-     description: "Nova Core GPU driver",
-     license: "GPL v2",
-     firmware: [],
-+    params: {
-+        keep_gsp_logging: bool {
-+            default: false,
-+            description: "Retain GSP-RM debugfs log buffers after probe failure or unbind",
-+        },
-+    },
- }
- 
- kernel::module_firmware!(firmware::ModInfoBuilder);
-diff --git a/drivers/gpu/nova-core/sbuffer.rs b/drivers/gpu/nova-core/sbuffer.rs
-index 3a41d224c77a..b8c01104c255 100644
---- a/drivers/gpu/nova-core/sbuffer.rs
-+++ b/drivers/gpu/nova-core/sbuffer.rs
-@@ -146,7 +146,6 @@ fn get_slice(&mut self, len: usize) -> Option<&'a [u8]> {
- 
-     /// Ideally we would implement `Read`, but it is not available in `core`.
-     /// So mimic `std::io::Read::read_exact`.
--    #[expect(unused)]
-     pub(crate) fn read_exact(&mut self, mut dst: &mut [u8]) -> Result {
-         while !dst.is_empty() {
-             match self.get_slice(dst.len()) {
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
--- 
-2.56.1
-
+SGkgQm9yaXMsDQoNClRoZSB2MiBwYXRjaCBpcyBjYXVzaW5nIGtlcm5lbCBwYW5pYyB3aGVuIHJ1
+biBnbG1hcmsyIG9uIE5YUCBpLk1YOTUgYm9hcmQsIGNhbiB5b3UgcGxlYXNlIGZpeCB0aGUga2Vy
+bmVsIGVycm9yPw0KDQpyb290QGlteDk1MmV2azp+IyBnbG1hcmsyLWVzMi13YXlsYW5kDQo9PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQogICAg
+Z2xtYXJrMiAyMDIzLjAxDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09DQogICAgT3BlbkdMIEluZm9ybWF0aW9uDQogICAgR0xfVkVORE9SOiAg
+ICAgIE1lc2ENCiAgICBHTF9SRU5ERVJFUjogICAgTWFsaS1HMzEwdjIgTUMxIChQYW5mcm9zdCkN
+CiAgICBHTF9WRVJTSU9OOiAgICAgT3BlbkdMIEVTIDMuMSBNZXNhIDI2LjIuNSAoZ2l0LWNlM2Nm
+YTA0ZmQpDQogICAgU3VyZmFjZSBDb25maWc6IGJ1Zj0zMiByPTggZz04IGI9OCBhPTggZGVwdGg9
+MzIgc3RlbmNpbD0wIHNhbXBsZXM9MA0KICAgIFN1cmZhY2UgU2l6ZTogICA4MDB4NjAwIHdpbmRv
+d2VkDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09DQpbYnVpbGRdIHVzZS12Ym89ZmFsc2U6WyAgIDY3LjEyNzI3M10gSW50ZXJuYWwgZXJyb3I6
+IE9vcHM6IDAwMDAwMDAwOTYwMDAwNGYgWyMxXSAgU01QDQpbICAgNjcuMTI3NDM3XSAtLS0tLS0t
+LS0tLS1bIGN1dCBoZXJlIF0tLS0tLS0tLS0tLS0NClsgICA2Ny4xMzI5MjBdIE1vZHVsZXMgbGlu
+a2VkIGluOiBvdmVybGF5IHBvbHl2YWxfY2Ugc25kX3NvY19mc2xfYXNvY19jYXJkIHNuZF9zb2Nf
+aW14X2F1ZG11eCBzbmRfc29jX2lteF9jYXJkIHdhdmU1IG14Y19qcGVnX2VuY2RlYyBjb2RhIHdh
+dmU1X2N0cmwgdjRsMl9qcGVnIHNuZF9zb2NfZnNsX3NhaSBzbmRfc29jX2ZzbF9taWNmaWwgZmxl
+eGNhbiBpbXhfcGNtX2RtYSBzbmRfc29jX2ZzbF91dGlscyBzbmRfc29jX2ZzbF9hc3JjIGNhbl9k
+ZXYgc25kX3NvY193bTg5NjIgc25kX3NvY19kbWljDQpbICAgNjcuMTM3NTY0XSByZWZjb3VudF90
+OiBhZGRpdGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZS4NClsgICA2Ny4xMzc1NjVdICBwd21fZmFu
+DQpbICAgNjcuMTM3NTk2XSBXQVJOSU5HOiBDUFU6IDEgUElEOiA3NTMgYXQgL3Vzci9zcmMva2Vy
+bmVsL2xpYi9yZWZjb3VudC5jOjI1IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHgxMjAvMHgxNDQN
+ClsgICA2Ny4xNjIzNTldICBwYW50aG9yDQpbICAgNjcuMTY3NDgyXSBNb2R1bGVzIGxpbmtlZCBp
+bjoNClsgICA2Ny4xNjk2NThdICBtb2FsKE8pDQpbICAgNjcuMTc5NDU5XSAgb3ZlcmxheQ0KWyAg
+IDY3LjE4MTYzNF0gIGdwdV9zY2hlZA0KWyAgIDY3LjE4NDY3Nl0gIHBvbHl2YWxfY2UNClsgICA2
+Ny4xODY4NTFdICBkcm1fZ3B1dm0NClsgICA2Ny4xODkwMjddICBzbmRfc29jX2ZzbF9hc29jX2Nh
+cmQNClsgICA2Ny4xOTEzNzZdICBtbGFuKE8pDQpbICAgNjcuMTkzODExXSAgc25kX3NvY19pbXhf
+YXVkbXV4DQpbICAgNjcuMTk2MTU5XSAgZHJtX2V4ZWMNClsgICA2Ny4xOTk1NDhdICBzbmRfc29j
+X2lteF9jYXJkDQpbICAgNjcuMjAxNzIzXSAgZnVzZQ0KWyAgIDY3LjIwNDg1Ml0gIHdhdmU1DQpb
+ICAgNjcuMjA3MTE0XQ0KWyAgIDY3LjIxMDA2OV0gIG14Y19qcGVnX2VuY2RlYw0KWyAgIDY3LjIx
+MTk4OF0gQ1BVOiAzIFVJRDogMCBQSUQ6IDQ5IENvbW06IGt3b3JrZXIvdTE2OjEgVGFpbnRlZDog
+RyAgICAgICAgVyAgTyAgICAgICAgNi4xOC41NC0yLjIuMC1nOWVmMDViOWM5NmJhICMxIFBSRUVN
+UFQNClsgICA2Ny4yMTM5ODddICBjb2RhDQpbICAgNjcuMjE1NDcwXSBUYWludGVkOiBbV109V0FS
+TiwgW09dPU9PVF9NT0RVTEUNClsgICA2Ny4yMTgzMzddICB3YXZlNV9jdHJsDQpbICAgNjcuMjI5
+NDM5XSBIYXJkd2FyZSBuYW1lOiBOWFAgaS5NWDk1MiBFVksgYm9hcmQgKERUKQ0KWyAgIDY3LjIz
+MTM1NV0gIHY0bDJfanBlZw0KWyAgIDY3LjIzNTY5OF0gV29ya3F1ZXVlOiBwYW50aG9yLXZtLWJp
+bmQgZHJtX3NjaGVkX3J1bl9qb2Jfd29yayBbZ3B1X3NjaGVkXQ0KWyAgIDY3LjIzODEzMl0gIHNu
+ZF9zb2NfZnNsX3NhaQ0KWyAgIDY3LjI0MzE2OF0NClsgICA2Ny4yNDU1MTZdICBzbmRfc29jX2Zz
+bF9taWNmaWwNClsgICA2Ny4yNTIyODVdIHBzdGF0ZTogNjA0MDAwYzkgKG5aQ3YgZGFJRiArUEFO
+IC1VQU8gLVRDTyAtRElUIC1TU0JTIEJUWVBFPS0tKQ0KWyAgIDY3LjI1NTE1M10gIGZsZXhjYW4N
+ClsgICA2Ny4yNTY2MzVdIHBjIDogZG1hX2ZlbmNlX3NpZ25hbF90aW1lc3RhbXBfbG9ja2VkKzB4
+NjAvMHgxM2MNClsgICA2Ny4yNTk3NjZdICBpbXhfcGNtX2RtYQ0KWyAgIDY3LjI2NjcwNl0gbHIg
+OiBkbWFfZmVuY2Vfc2lnbmFsKzB4MzgvMHg4MA0KWyAgIDY3LjI2ODg4MV0gIHNuZF9zb2NfZnNs
+X3V0aWxzDQpbICAgNjcuMjc0NjEwXSBzcCA6IGZmZmY4MDAwODBiY2JjODANClsgICA2Ny4yNzcx
+MzJdICBzbmRfc29jX2ZzbF9hc3JjDQpbICAgNjcuMjgxMzAxXSB4Mjk6IGZmZmY4MDAwODBiY2Jj
+YTANClsgICA2Ny4yODQzNDNdICBjYW5fZGV2DQpbICAgNjcuMjg3NjQ1XSAgeDI4OiAwMDAwMDAw
+MDAwMDAwMDAwDQpbICAgNjcuMjkwNjAwXSAgc25kX3NvY193bTg5NjINClsgICA2Ny4yOTM5MDJd
+ICB4Mjc6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2Ny4yOTYwNzddICBzbmRfc29jX2RtaWMNClsg
+ICA2Ny4yOTk0NjZdDQpbICAgNjcuMzAyMjQ4XSAgcHdtX2Zhbg0KWyAgIDY3LjMwNTYzNl0geDI2
+OiBmZmZmMDAwMDgwMDFjMDI4DQpbICAgNjcuMzA4MjQ1XSAgcGFudGhvcg0KWyAgIDY3LjMwOTcy
+N10gIHgyNTogZmZmZjAwMDA4NzFhNWEyMA0KWyAgIDY3LjMxMTkwM10gIG1vYWwoTykNClsgICA2
+Ny4zMTUyMDVdICB4MjQ6IGZmZmYwMDAwODcxYTU5NzgNClsgICA2Ny4zMTczODBdICBncHVfc2No
+ZWQNClsgICA2Ny4zMjA3NjhdDQpbICAgNjcuMzIyOTQ0XSAgZHJtX2dwdXZtDQpbICAgNjcuMzI2
+MzMyXSB4MjM6IGZmZmYwMDAwYTdiOGNjYzANClsgICA2Ny4zMjg2ODFdICBtbGFuKE8pDQpbICAg
+NjcuMzMwMTYzXSAgeDIyOiBmZmZmMDAwMDgwMDFjMDAwDQpbICAgNjcuMzMyNTEyXSAgZHJtX2V4
+ZWMNClsgICA2Ny4zMzU4MTRdICB4MjE6IGZmZmY4MDAwODBiY2JjODgNClsgICA2Ny4zMzc5ODld
+ICBmdXNlDQpbICAgNjcuMzQxMzc4XQ0KWyAgIDY3LjM0MzY0MF0NClsgICA2Ny4zNDcwMjhdIHgy
+MDogZmZmZjAwMDBhN2I4Y2QwMA0KWyAgIDY3LjM0ODk0Nl0gQ1BVOiAxIFVJRDogMCBQSUQ6IDc1
+MyBDb21tOiBnbG1hcmsyLWVzMi13YXkgVGFpbnRlZDogRyAgICAgICAgVyAgTyAgICAgICAgNi4x
+OC41NC0yLjIuMC1nOWVmMDViOWM5NmJhICMxIFBSRUVNUFQNClsgICA2Ny4zNTA0MjZdICB4MTk6
+IGZmZmYwMDAwYTdiOGNkMDANClsgICA2Ny4zNTE5MDldIFRhaW50ZWQ6IFtXXT1XQVJOLCBbT109
+T09UX01PRFVMRQ0KWyAgIDY3LjM1NTIxMF0gIHgxODogZmZmZjAwMDNmZTA3MDk0MA0KWyAgIDY3
+LjM2NjU3Ml0gSGFyZHdhcmUgbmFtZTogTlhQIGkuTVg5NTIgRVZLIGJvYXJkIChEVCkNClsgICA2
+Ny4zNjk5NjBdDQpbICAgNjcuMzc0MzAzXSBwc3RhdGU6IDYwNDAwMDA5IChuWkN2IGRhaWYgK1BB
+TiAtVUFPIC1UQ08gLURJVCAtU1NCUyBCVFlQRT0tLSkNClsgICA2Ny4zNzc2OTFdIHgxNzogMDE1
+ZTAwMDAwMDAwMDAwMQ0KWyAgIDY3LjM4MjcyN10gcGMgOiByZWZjb3VudF93YXJuX3NhdHVyYXRl
+KzB4MTIwLzB4MTQ0DQpbICAgNjcuMzg0MjA5XSAgeDE2OiAwMTVjODAwMDAwMDE3MDAwDQpbICAg
+NjcuMzkxMTUwXSBsciA6IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHgxMjAvMHgxNDQNClsgICA2
+Ny4zOTQ0NTJdICB4MTU6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2Ny4zOTkzMTRdIHNwIDogZmZm
+ZjgwMDA4YTgwMzlmMA0KWyAgIDY3LjQwMjcwM10NClsgICA2Ny40MDc1NjVdIHgyOTogZmZmZjgw
+MDA4YTgwMzlmMA0KWyAgIDY3LjQxMDk1NF0geDE0OiBmZmZmMDAwMDgwNDg4MDkwDQpbICAgNjcu
+NDE0MjU2XSAgeDI4OiBmZmZmMDAwMDg3ZDQzNTQwDQpbICAgNjcuNDE1NzM4XSAgeDEzOiAwMDAw
+MDAwMDAwMDAwMDAwDQpbICAgNjcuNDE5MDQwXSAgeDI3OiAwMDAwMDAwMDAwMDAwMDAwDQpbICAg
+NjcuNDIyMzQyXSAgeDEyOiAwMDAwMDAwMDAwMDAwMDAxDQpbICAgNjcuNDI1NzMwXQ0KWyAgIDY3
+LjQyOTExOV0NClsgICA2Ny40MzI1MDhdIHgyNjogMDAwMDAwMDAwMDAwMDAwMA0KWyAgIDY3LjQz
+NTg5Nl0geDExOiAwMDAwMDAwMDAwMDAwMGMwDQpbICAgNjcuNDM3Mzc4XSAgeDI1OiAwMDAwMDAw
+MDAwMDAwMDAwDQpbICAgNjcuNDM4ODYxXSAgeDEwOiAwMDAwMDAwMDAwMDAwYjAwDQpbICAgNjcu
+NDQyMTYyXSAgeDI0OiAwMDAwMDAwMDAwMDAwMDAxDQpbICAgNjcuNDQ1NDY0XSAgeDkgOiBmZmZm
+MDAwMGE2YzI1NzgwDQpbICAgNjcuNDQ4ODUzXQ0KWyAgIDY3LjQ1MjI0Ml0NClsgICA2Ny40NTU2
+MzBdIHgyMzogZmZmZjAwMDA4N2E1ZGQwMA0KWyAgIDY3LjQ1OTAxOV0geDggOiBmZmZmMDAwMGE2
+YzI1N2M4DQpbICAgNjcuNDYwNTAxXSAgeDIyOiBmZmZmMDAwMGE3ZjExOTAwDQpbICAgNjcuNDYx
+OTgzXSAgeDcgOiBmZmZmMDAwM2ZlMDY3YjY4DQpbICAgNjcuNDY1Mjg1XSAgeDIxOiBmZmZmODAw
+MDhhODAzYTYwDQpbICAgNjcuNDY4NTg3XSAgeDYgOiAwMDAwMDAwMDAwMDIwMDAwDQpbICAgNjcu
+NDcxOTc2XQ0KWyAgIDY3LjQ3NTM2NF0NClsgICA2Ny40Nzg3NTNdIHgyMDogZmZmZjAwMDA4Nzdk
+OWUwMA0KWyAgIDY3LjQ4MjE0Ml0geDUgOiBmZmZmMDAwMDg3ZDI1ZjQ5DQpbICAgNjcuNDgzNjI0
+XSAgeDE5OiBmZmZmMDAwMDg3N2Q5ZWU4DQpbICAgNjcuNDg1MTA2XSAgeDQgOiBmZmZmMDAwMDg2
+MjE3ZGY4DQpbICAgNjcuNDg4NDA4XSAgeDE4OiAwMDAwMDAwMDAwMDAwMDM4DQpbICAgNjcuNDkx
+NzEwXSAgeDMgOiAwMDAwMDAwMDAwMDExZjg2DQpbICAgNjcuNDk1MDk4XQ0KWyAgIDY3LjQ5ODQ4
+N10NClsgICA2Ny41MDE4NzZdIHgxNzogMDAwMDAwMDAwMDAwMDAwMA0KWyAgIDY3LjUwNTI2NF0g
+eDIgOiBmZmZmMDAwMGE3YjhjZDMwDQpbICAgNjcuNTA2NzQ3XSAgeDE2OiAwMDAwMDAwMDAwMDAw
+MDAwDQpbICAgNjcuNTA4MjI5XSAgeDEgOiAwMDAwMDAwZjk5OTU2NDUxDQpbICAgNjcuNTExNTMw
+XSAgeDE1OiBmZmZmYjFkMjEyYWM3MDE4DQpbICAgNjcuNTE0ODMyXSAgeDAgOiBmZmZmYjFkMjBm
+NmVmNmUwDQpbICAgNjcuNTE4MjIxXQ0KWyAgIDY3LjUyMTYxMF0NClsgICA2Ny41MjQ5OThdIHgx
+NDogZmZmZmZmZmZmZmZjZDBjZg0KWyAgIDY3LjUyODM4OF0gQ2FsbCB0cmFjZToNClsgICA2Ny41
+Mjk4NjldICB4MTM6IDBhMmU2NTY1NzI2NjJkNzINClsgICA2Ny41MzEzNTJdICBkbWFfZmVuY2Vf
+c2lnbmFsX3RpbWVzdGFtcF9sb2NrZWQrMHg2MC8weDEzYyAoUCkNClsgICA2Ny41MzQ2NTNdICB4
+MTI6IDY1NzQ2NjYxMmQ2NTczNzUNClsgICA2Ny41MzcwODldICBkbWFfZmVuY2Vfc2lnbmFsKzB4
+MzgvMHg4MA0KWyAgIDY3LjU0MDQ3N10NClsgICA2Ny41NDYyMDZdICBkcm1fc2NoZWRfZmVuY2Vf
+ZmluaXNoZWQrMHgxOC8weDYwIFtncHVfc2NoZWRdDQpbICAgNjcuNTQ5NTk1XSB4MTE6IDAwMDAw
+MDAwMDAwMDAwNTgNClsgICA2Ny41NTM0MTddICBkcm1fc2NoZWRfam9iX2RvbmUuaXNyYS4wKzB4
+MTgwLzB4MWEwIFtncHVfc2NoZWRdDQpbICAgNjcuNTU0ODk5XSAgeDEwOiAwMDAwMDAwMDAwMDAw
+MDE4DQpbICAgNjcuNTYwNDU0XSAgZHJtX3NjaGVkX3J1bl9qb2Jfd29yaysweDM4OC8weDNhMCBb
+Z3B1X3NjaGVkXQ0KWyAgIDY3LjU2Mzc1Nl0gIHg5IDogZmZmZmIxZDIxMmFjNzA5OA0KWyAgIDY3
+LjU2OTU3MV0gIHByb2Nlc3Nfb25lX3dvcmsrMHgxNTAvMHgyOTgNClsgICA2Ny41NzI5NjBdDQpb
+ICAgNjcuNTc4NTE1XSAgd29ya2VyX3RocmVhZCsweDE4MC8weDJmNA0KWyAgIDY3LjU4MTkwNF0g
+eDggOiAwMDAwMDAwMDAwMDU3ZmE4DQpbICAgNjcuNTg1ODk5XSAga3RocmVhZCsweDEyYy8weDIw
+NA0KWyAgIDY3LjU4NzM4MV0gIHg3IDogMDAwMDAwMDAwMDAwMDJlMA0KWyAgIDY3LjU5MTExNl0g
+IHJldF9mcm9tX2ZvcmsrMHgxMC8weDIwDQpbICAgNjcuNTk0NDE4XSAgeDYgOiAwMDAwMDAwMDAw
+MDAwMDAxDQpbICAgNjcuNTk3NjM3XSBDb2RlOiBmOTAwMDdlMCBmOTAwMDQxNSBmOTQwMGU4MCBm
+OTAwMGJlMCAoZjkwMDAwMTUpDQpbICAgNjcuNjAxMDIyXQ0KWyAgIDY3LjYwNDU4Nl0gLS0tWyBl
+bmQgdHJhY2UgMDAwMDAwMDAwMDAwMDAwMCBdLS0tDQpbICAgNjcuNjA3OTczXSB4NSA6IGZmZmYw
+MDAzZmUwMzQ0MDgNClsgICA2Ny42MTQwNDldIG5vdGU6IGt3b3JrZXIvdTE2OjFbNDldIGV4aXRl
+ZCB3aXRoIGlycXMgZGlzYWJsZWQNClsgICA2Ny42MTU1MzFdICB4NCA6IGZmZmY0ZTMxZWI2N2Uw
+MDANClsgICA2Ny42MjAxODldIG5vdGU6IGt3b3JrZXIvdTE2OjFbNDldIGV4aXRlZCB3aXRoIHBy
+ZWVtcHRfY291bnQgMQ0KWyAgIDY3LjYyMzQzNV0gIHgzIDogZmZmZjAwMDA4N2Q0MzU0MA0KWyAg
+IDY3LjYyMzQ0MF0geDIgOiAwMDAwMDAwMDAwMDAwMDAwIHgxIDogMDAwMDAwMDAwMDAwMDAwMCB4
+MCA6IGZmZmYwMDAwODdkNDM1NDANClsgICA2Ny42MjM0NDhdIENhbGwgdHJhY2U6DQpbICAgNjcu
+NjUxNDA0XSAgcmVmY291bnRfd2Fybl9zYXR1cmF0ZSsweDEyMC8weDE0NCAoUCkNClsgICA2Ny42
+NTYyNzRdICBkbWFfcmVzdl9hZGRfZmVuY2UrMHgyMjgvMHgyNTQNClsgICA2Ny42NjA0NTBdICBk
+bWFfYnVmX2lvY3RsKzB4NjA4LzB4NzIwDQpbICAgNjcuNjY0MTk0XSAgX19hcm02NF9zeXNfaW9j
+dGwrMHhhNC8weGY0DQpbICAgNjcuNjY4MTEyXSAgaW52b2tlX3N5c2NhbGwuY29uc3Rwcm9wLjAr
+MHg0MC8weGUwDQpbICAgNjcuNjcyODA5XSAgZWwwX3N2Y19jb21tb24uY29uc3Rwcm9wLjArMHgz
+OC8weGUwDQpbICAgNjcuNjc3NTA2XSAgZG9fZWwwX3N2YysweDFjLzB4MjgNClsgICA2Ny42ODA4
+MTddICBlbDBfc3ZjKzB4MzgvMHgxMjANClsgICA2Ny42ODM5NTRdICBlbDB0XzY0X3N5bmNfaGFu
+ZGxlcisweGEwLzB4ZTQNClsgICA2Ny42ODgxMjNdICBlbDB0XzY0X3N5bmMrMHgxOTgvMHgxOWMN
+ClsgICA2Ny42OTE3ODFdIC0tLVsgZW5kIHRyYWNlIDAwMDAwMDAwMDAwMDAwMDAgXS0tLQ0KDQpN
+ZXNzYWdlIGZyb20gc3lzbG9nZEBpbXg5NTJldmsgYXQgV2VkIERlYyAgMiAwMzozNTo1MCAyMDI2
+IC4uLg0Ka2VybmVsOiBJbnRlWyAgIDY3LjcwNTk4M10gVW5hYmxlIHRvIGhhbmRsZSBrZXJuZWwg
+ZXhlY3V0ZSBmcm9tIG5vbi1leGVjdXRhYmxlIG1lbW9yeSBhdCB2aXJ0dWFsIGFkZHJlc3MgZmZm
+ZjgwMDA4MGJjYmM4OA0Kcm5hbCBlcnJvcjogT29wczpbICAgNjcuNzEwOTg4XSAtLS0tLS0tLS0t
+LS1bIGN1dCBoZXJlIF0tLS0tLS0tLS0tLS0NClsgICA2Ny43MTU4NjRdIE1lbSBhYm9ydCBpbmZv
+Og0KIDAwMDAwMDAwOTYwMDAwNGZbICAgNjcuNzE1ODY3XSAgIEVTUiA9IDB4MDAwMDAwMDA4NjAw
+MDAwZg0KWyAgIDY3LjcxNTg3MF0gICBFQyA9IDB4MjE6IElBQlQgKGN1cnJlbnQgRUwpLCBJTCA9
+IDMyIGJpdHMNClsgICA2Ny43MTU4NzNdICAgU0VUID0gMCwgRm5WID0gMA0KWyAgIDY3LjcxNTg3
+Nl0gICBFQSA9IDAsIFMxUFRXID0gMA0KWyAgIDY3LjcxNTg3OF0gICBGU0MgPSAweDBmOiBsZXZl
+bCAzIHBlcm1pc3Npb24gZmF1bHQNClsgICA2Ny43MTU4ODFdIHN3YXBwZXIgcGd0YWJsZTogNGsg
+cGFnZXMsIDQ4LWJpdCBWQXMsIHBnZHA9MDAwMDAwMDA5MjI4ZTAwMA0KWyAgIDY3LjcxNTg4NV0g
+W2ZmZmY4MDAwODBiY2JjODhdIHBnZD0xMDAwMDAwMTAwMDJiNDAzLCBwNGQ9MTAwMDAwMDEwMDAy
+YjQwMywgcHVkPTEwMDAwMDAxMDAwMmM0MDMsIHBtZD0xMDAwMDAwMTAwM2Y5NDAzLCBwdGU9MDAw
+MDAwMDAwMDAwMDAwMA0KWyAgIDY3LjcxNTkwMF0gSW50ZXJuYWwgZXJyb3I6IE9vcHM6IDAwMDAw
+MDAwODYwMDAwMGYgWyMyXSAgU01QDQpbICAgNjcuNzE1OTA0XSBNb2R1bGVzIGxpbmtlZCBpbjog
+b3ZlcmxheQ0KWyAgIDY3LjcyMjA1M10gcmVmY291bnRfdDogc2F0dXJhdGVkOyBsZWFraW5nIG1l
+bW9yeS4NClsgICA2Ny43MjQ3NDBdICBwb2x5dmFsX2NlIHNuZF9zb2NfZnNsX2Fzb2NfY2FyZCBz
+bmRfc29jX2lteF9hdWRtdXggc25kX3NvY19pbXhfY2FyZCB3YXZlNSBteGNfanBlZ19lbmNkZWMg
+Y29kYQ0KWyAgIDY3LjczMDAxNl0gV0FSTklORzogQ1BVOiAwIFBJRDogNzM5IGF0IC91c3Ivc3Jj
+L2tlcm5lbC9saWIvcmVmY291bnQuYzoxOSByZWZjb3VudF93YXJuX3NhdHVyYXRlKzB4YzgvMHgx
+NDQNClsgICA2Ny43MzUyNDRdICB3YXZlNV9jdHJsIHY0bDJfanBlZw0KWyAgIDY3LjczODI4Nl0g
+TW9kdWxlcyBsaW5rZWQgaW46DQpbICAgNjcuNzQxNDE0XSAgc25kX3NvY19mc2xfc2FpDQpbICAg
+NjcuNzQ2MTg5XSAgb3ZlcmxheQ0KWyAgIDY3Ljc1Mjg3MV0gIHNuZF9zb2NfZnNsX21pY2ZpbA0K
+WyAgIDY3Ljc2NTM2MF0gIHBvbHl2YWxfY2UNClsgICA2Ny43NzEwMDJdICBmbGV4Y2FuDQpbICAg
+NjcuNzc0NzM4XSAgc25kX3NvY19mc2xfYXNvY19jYXJkDQpbICAgNjcuNzc5NTEzXSAgaW14X3Bj
+bV9kbWENClsgICA2Ny43ODkzMTVdICBzbmRfc29jX2lteF9hdWRtdXgNClsgICA2Ny43OTkwMzBd
+ICBzbmRfc29jX2ZzbF91dGlscw0KWyAgIDY3LjgwMjMzMl0gIHNuZF9zb2NfaW14X2NhcmQNClsg
+ICA2Ny44MDUzNzRdICBzbmRfc29jX2ZzbF9hc3JjDQpbICAgNjcuODA4MjQzXSAgd2F2ZTUNClsg
+ICA2Ny44MTA0MThdICBjYW5fZGV2DQpbICAgNjcuODEzNTQ3XSAgbXhjX2pwZWdfZW5jZGVjDQpb
+ICAgNjcuODE1OTgyXSAgc25kX3NvY193bTg5NjINClsgICA2Ny44MTgxNThdICBjb2RhDQpbICAg
+NjcuODIxNTQ2XSAgc25kX3NvY19kbWljDQpbICAgNjcuODI0MDY4XSAgd2F2ZTVfY3RybA0KWyAg
+IDY3LjgyNzE5N10gIHB3bV9mYW4NClsgICA2Ny44MzAyMzldICB2NGwyX2pwZWcNClsgICA2Ny44
+MzMxOTRdICBwYW50aG9yDQpbICAgNjcuODM2MTQ5XSAgc25kX3NvY19mc2xfc2FpDQpbICAgNjcu
+ODM4MTUzXSAgbW9hbChPKQ0KWyAgIDY3Ljg0MDMyN10gIHNuZF9zb2NfZnNsX21pY2ZpbA0KWyAg
+IDY3Ljg0MzE5NV0gIGdwdV9zY2hlZA0KWyAgIDY3Ljg0NTk3N10gIGZsZXhjYW4NClsgICA2Ny44
+NDc4OTNdICBkcm1fZ3B1dm0NClsgICA2Ny44NTA1MDFdICBpbXhfcGNtX2RtYQ0KWyAgIDY3Ljg1
+MjkzN10gIG1sYW4oTykNClsgICA2Ny44NTUxMTJdICBzbmRfc29jX2ZzbF91dGlscw0KWyAgIDY3
+Ljg1NzQ2MV0gIGRybV9leGVjDQpbICAgNjcuODU5NjM2XSAgc25kX3NvY19mc2xfYXNyYw0KWyAg
+IDY3Ljg2MjUwNV0gIGZ1c2UNClsgICA2Ny44NjQ2ODBdICBjYW5fZGV2DQpbICAgNjcuODY3ODA5
+XQ0KWyAgIDY3Ljg3MDE1N10gIHNuZF9zb2Nfd204OTYyDQpbICAgNjcuODcyMzM3XSBDUFU6IDEg
+VUlEOiAwIFBJRDogMCBDb21tOiBzd2FwcGVyLzEgVGFpbnRlZDogRyAgICAgIEQgVyAgTyAgICAg
+ICAgNi4xOC41NC0yLjIuMC1nOWVmMDViOWM5NmJhICMxIFBSRUVNUFQNClsgICA2Ny44NzQ2ODFd
+ICBzbmRfc29jX2RtaWMNClsgICA2Ny44NzcyMDZdIFRhaW50ZWQ6IFtEXT1ESUUsIFtXXT1XQVJO
+LCBbT109T09UX01PRFVMRQ0KWyAgIDY3Ljg3OTM3OV0gIHB3bV9mYW4NClsgICA2Ny44ODI0MjFd
+IEhhcmR3YXJlIG5hbWU6IE5YUCBpLk1YOTUyIEVWSyBib2FyZCAoRFQpDQpbICAgNjcuODg0Njgz
+XSAgcGFudGhvcg0KWyAgIDY3Ljg4NzYzOV0gcHN0YXRlOiAyMDQwMDAwOSAobnpDdiBkYWlmICtQ
+QU4gLVVBTyAtVENPIC1ESVQgLVNTQlMgQlRZUEU9LS0pDQpbICAgNjcuODg5NTU0XSAgbW9hbChP
+KQ0KWyAgIDY3Ljg5MTcyOV0gcGMgOiAweGZmZmY4MDAwODBiY2JjODgNClsgICA2Ny44OTMyMTFd
+ICBncHVfc2NoZWQNClsgICA2Ny44OTU5OTNdIGxyIDogcmN1X2NvcmUrMHgyNjAvMHg2NjgNClsg
+ICA2Ny45MDY2NjFdICBkcm1fZ3B1dm0NClsgICA2Ny45MDkyNzJdIHNwIDogZmZmZjgwMDA4MDAw
+YmVhMA0KWyAgIDY3LjkxNDM5Ml0gIG1sYW4oTykNClsgICA2Ny45MTY1NjddIHgyOTogZmZmZjgw
+MDA4MDAwYmVlMA0KWyAgIDY3LjkyMTYwM10gIGRybV9leGVjDQpbICAgNjcuOTIzNzc4XSAgeDI4
+OiBmZmZmODAwMDgwYmNiYzg4DQpbICAgNjcuOTMwNzIwXSAgZnVzZQ0KWyAgIDY3LjkzMjg5NV0g
+IHgyNzogMDAwMDAwMDAwMDAwMDAwMA0KWyAgIDY3LjkzNjM3MF0NClsgICA2Ny45Mzg3MTldDQpb
+ICAgNjcuOTQyMzcwXSBDUFU6IDAgVUlEOiAwIFBJRDogNzM5IENvbW06IHdlc3RvbiBUYWludGVk
+OiBHICAgICAgRCBXICBPICAgICAgICA2LjE4LjU0LTIuMi4wLWc5ZWYwNWI5Yzk2YmEgIzEgUFJF
+RU1QVA0KWyAgIDY3Ljk0NDcxN10geDI2OiAwMDAwMDAwMDAwMDAwMDAwDQpbICAgNjcuOTQ4MDIw
+XSBUYWludGVkOiBbRF09RElFLCBbV109V0FSTiwgW09dPU9PVF9NT0RVTEUNClsgICA2Ny45NTAx
+OTRdICB4MjU6IGZmZmZiMWQyMTJiMzdjYzANClsgICA2Ny45NTM0OTZdIEhhcmR3YXJlIG5hbWU6
+IE5YUCBpLk1YOTUyIEVWSyBib2FyZCAoRFQpDQpbICAgNjcuOTU1NzU4XSAgeDI0OiAwMDAwMDAw
+MDAwMDAwMDBhDQpbICAgNjcuOTU5MTQ3XSBwc3RhdGU6IDYwNDAwMDA5IChuWkN2IGRhaWYgK1BB
+TiAtVUFPIC1UQ08gLURJVCAtU1NCUyBCVFlQRT0tLSkNClsgICA2Ny45NjEwNjJdDQpbICAgNjcu
+OTY0NDUxXSBwYyA6IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhjOC8weDE0NA0KWyAgIDY3Ljk2
+NTkzMl0geDIzOiBmZmZmMDAwM2ZlMDNmNzgwDQpbICAgNjcuOTY3NDE0XSBsciA6IHJlZmNvdW50
+X3dhcm5fc2F0dXJhdGUrMHhjOC8weDE0NA0KWyAgIDY3Ljk3Nzk5Nl0gIHgyMjogMDAwMDAwMDAw
+MDAwMDAwMQ0KWyAgIDY3Ljk4MTI5OV0gc3AgOiBmZmZmODAwMDg5ZGFiOTEwDQpbICAgNjcuOTg2
+NDIwXSAgeDIxOiBmZmZmODAwMDgwMDBiZWMwDQpbICAgNjcuOTg5ODA5XSB4Mjk6IGZmZmY4MDAw
+ODlkYWI5MTANClsgICA2Ny45OTQ4NDVdDQpbICAgNjcuOTk4MjMzXSAgeDI4OiBmZmZmMDAwMDg3
+MGVlYTgwDQpbICAgNjguMDA1MTc1XSB4MjA6IGZmZmYwMDAzZmUwM2Y3MDANClsgICA2OC4wMDY2
+NTddICB4Mjc6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4wMTE0MzNdICB4MTk6IDAwMDAwMDAw
+MDAwMDAwMDINClsgICA2OC4wMTQ3MzRdDQpbICAgNjguMDE5NTEwXSAgeDE4OiBmZmZmMDAwM2Zl
+MDNlOTQwDQpbICAgNjguMDIyODk4XSB4MjY6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4wMjYy
+MDBdDQpbICAgNjguMDI5NTg5XSAgeDI1OiBmZmZmMDAwMDg3YTVkZDAxDQpbICAgNjguMDMyODkx
+XSB4MTc6IGZmZmY0ZTMxZWI2N2UwMDANClsgICA2OC4wMzQzNzNdICB4MjQ6IGZmZmYwMDAwODdh
+NWRkMDANClsgICA2OC4wMzc3NjJdICB4MTY6IGZmZmY4MDAwODAwMDgwMDANClsgICA2OC4wNDEw
+NjRdDQpbICAgNjguMDQ0NDUzXSAgeDE1OiAwM2M5OTdhZjBjYzQ5Mzk4DQpbICAgNjguMDQ3ODQx
+XSB4MjM6IDAwMDAwMDAwMDAwMDAwMDENClsgICA2OC4wNDkzMjNdDQpbICAgNjguMDUyNzEyXSAg
+eDIyOiAwMDAwMDAwMGZmZmZmZmZmDQpbICAgNjguMDU2MDE0XSB4MTQ6IDAwMDAwMDAwMDAwMDAw
+M2ENClsgICA2OC4wNTc0OTZdICB4MjE6IGZmZmY4MDAwODlkYWI5OTANClsgICA2OC4wNjA4ODVd
+ICB4MTM6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4wNjQxODZdDQpbICAgNjguMDY3NTc1XSAg
+eDEyOiAwMDAwMDAwMDAwMDAwMDAzDQpbICAgNjguMDcwOTY0XSB4MjA6IDAwMDAwMDAwMDAwMDAw
+MDENClsgICA2OC4wNzI0NDZdDQpbICAgNjguMDc1ODM0XSAgeDE5OiBmZmZmODAwMDg5ZGFiOTc4
+DQpbICAgNjguMDc5MTM2XSB4MTE6IGZmZmZiMWQyMTIwNTRmNzANClsgICA2OC4wODA2MTldICB4
+MTg6IDAwMDAwMDAwMDAwMDAwMGENClsgICA2OC4wODQwMDhdICB4MTA6IDAwMDAwMDAwZWZlNGI5
+OWENClsgICA2OC4wODczMDldDQpbICAgNjguMDkwNjk4XSAgeDkgOiAwMDAwMDAwMDAwMDAwMDAw
+DQpbICAgNjguMDk0MDg2XSB4MTc6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4wOTU1NjhdDQpb
+ICAgNjguMDk4OTU3XSAgeDE2OiAwMDAwMDAwMDAwMDAwMDAwDQpbICAgNjguMTAyMjU5XSB4OCA6
+IGZmZmY4MDAwODAwMGJlNDANClsgICA2OC4xMDM3NDFdICB4MTU6IDAwMDAwMDAwMDAwMDAwMDAN
+ClsgICA2OC4xMDcxMzBdICB4NyA6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4xMTA0MzJdDQpb
+ICAgNjguMTEzODIwXSAgeDYgOiBmZmZmZmRmZmMyOWVlMzAwDQpbICAgNjguMTE3MjA5XSB4MTQ6
+IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4xMTg2OTFdDQpbICAgNjguMTIyMDgwXSAgeDEzOiA2
+NjMwMzAzMDMwMzAzNjM4DQpbICAgNjguMTI1MzgyXSB4NSA6IGZmZmZiMWQyMGY2ZWY3MjgNClsg
+ICA2OC4xMjY4NjRdICB4MTI6IDMwMzAzMDMwMzAzMDMwMzANClsgICA2OC4xMzAyNTNdICB4NCA6
+IGZmZmZmZGZmYzI5ZWUzMjANClsgICA2OC4xMzM1NTVdDQpbICAgNjguMTM2OTQzXSAgeDMgOiAw
+MDAwMDAwMDAwMTUwMDA2DQpbICAgNjguMTQwMzMyXSB4MTE6IGZmZmY4MDAwODlkYWI0ZmYNClsg
+ICA2OC4xNDE4MTRdDQpbICAgNjguMTQ1MjAzXSAgeDEwOiAwMDAwMDAwMDAwMDAwMDVkDQpbICAg
+NjguMTQ4NTA0XSB4MiA6IGZmZmYwMDAwYTdiOGMxZDANClsgICA2OC4xNDk5ODddICB4OSA6IDAw
+MDAwMDAwMDAwMDAwMDANClsgICA2OC4xNTMzNzVdICB4MSA6IGZmZmYwMDAwYTdiOGNhMTANClsg
+ICA2OC4xNTY2NzddDQpbICAgNjguMTYwMDY2XSAgeDAgOiBmZmZmMDAwMGE3YjhjYTEwDQpbICAg
+NjguMTYzNDU0XSB4OCA6IDAwMDAwMDAwMDAwMDAwMDENClsgICA2OC4xNjQ5MzZdDQpbICAgNjgu
+MTY4MzI1XSAgeDcgOiAyMDVkMzczNjM4MzUzMTM3DQpbICAgNjguMTcxNjI4XSBDYWxsIHRyYWNl
+Og0KWyAgIDY4LjE3MzEwOV0gIHg2IDogMDAwMDAwMDAwMDAwMDAwMA0KWyAgIDY4LjE3NjQ5OV0g
+IDB4ZmZmZjgwMDA4MGJjYmM4OCAoUCkNClsgICA2OC4xNzk4MDBdDQpbICAgNjguMTgzMTg5XSAg
+cmN1X2NvcmVfc2krMHgxMC8weDFjDQpbICAgNjguMTg2NTc3XSB4NSA6IGZmZmYwMDAzZmUwMWI0
+MDgNClsgICA2OC4xODgwNTldICBoYW5kbGVfc29mdGlycXMrMHhmYy8weDI0MA0KWyAgIDY4LjE5
+MTQ0OF0gIHg0IDogMDAwMDAwMDAwMDAwMDAwMQ0KWyAgIDY4LjE5NDc1MF0gIF9fZG9fc29mdGly
+cSsweDE0LzB4MjANClsgICA2OC4xOTYyMzJdICB4MyA6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2
+OC4xOTk2MjBdICBfX19fZG9fc29mdGlycSsweDEwLzB4MjANClsgICA2OC4yMDIwNTZdDQpbICAg
+NjguMjA1NDQ1XSAgY2FsbF9vbl9pcnFfc3RhY2srMHgzMC8weDQ4DQpbICAgNjguMjA4OTIwXSB4
+MiA6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2OC4yMTA0MDJdICBkb19zb2Z0aXJxX293bl9zdGFj
+aysweDFjLzB4NDANClsgICA2OC4yMTM3OTBdICB4MSA6IDAwMDAwMDAwMDAwMDAwMDANClsgICA2
+OC4yMTcwOTNdICBfX2lycV9leGl0X3JjdSsweGQ0LzB4MTBjDQpbICAgNjguMjIwOTE0XSAgeDAg
+OiBmZmZmMDAwMDg3MGVlYTgwDQpbICAgNjguMjI0MzAzXSAgaXJxX2V4aXRfcmN1KzB4MTAvMHgx
+Yw0KWyAgIDY4LjIyNzc3OF0NClsgICA2OC4yMzExNjddICBlbDFfaW50ZXJydXB0KzB4M2MvMHg2
+MA0KWyAgIDY4LjIzNDgxNl0gQ2FsbCB0cmFjZToNClsgICA2OC4yMzYyOThdICBlbDFoXzY0X2ly
+cV9oYW5kbGVyKzB4MTgvMHgyNA0KWyAgIDY4LjI0MDIwN10gIHJlZmNvdW50X3dhcm5fc2F0dXJh
+dGUrMHhjOC8weDE0NCAoUCkNClsgICA2OC4yNDM1MDldICBlbDFoXzY0X2lycSsweDZjLzB4NzAN
+ClsgICA2OC4yNDc2NzddICBkbWFfcmVzdl9pdGVyX3dhbGtfdW5sb2NrZWQucGFydC4wKzB4MWQ0
+LzB4MWYwDQpbICAgNjguMjUxMDY2XSAgY3B1aWRsZV9lbnRlcl9zdGF0ZSsweGFjLzB4MzIwIChQ
+KQ0KWyAgIDY4LjI1NDgwMV0gIGRtYV9yZXN2X2dldF9mZW5jZXMrMHg3NC8weDMyOA0KWyAgIDY4
+LjI1ODE5MF0gIGNwdWlkbGVfZW50ZXIrMHgzNC8weDUwDQpbICAgNjguMjYxNjY1XSAgZG1hX3Jl
+c3ZfZ2V0X3NpbmdsZXRvbisweDNjLzB4MTk4DQpbICAgNjguMjYzMTQ3XSAgZG9faWRsZSsweDE1
+MC8weDJjMA0KWyAgIDY4LjI2NjcwOV0gIGRtYV9idWZfaW9jdGwrMHgxM2MvMHg3MjANClsgICA2
+OC4yNjkxNDVdICBjcHVfc3RhcnR1cF9lbnRyeSsweDM4LzB4NDANClsgICA2OC4yNzMyMjddICBf
+X2FybTY0X3N5c19pb2N0bCsweGE0LzB4ZjQNClsgICA2OC4yNzgwMDJdICBzZWNvbmRhcnlfc3Rh
+cnRfa2VybmVsKzB4MTI0LzB4MTQ0DQpbICAgNjguMjgxMzkxXSAgaW52b2tlX3N5c2NhbGwuY29u
+c3Rwcm9wLjArMHg0MC8weGUwDQpbICAgNjguMjg2OTQ2XSAgX19zZWNvbmRhcnlfc3dpdGNoZWQr
+MHhjMC8weGM0DQpbICAgNjguMjkxNDYxXSAgZWwwX3N2Y19jb21tb24uY29uc3Rwcm9wLjArMHgz
+OC8weGUwDQpbICAgNjguMjk1NjM0XSBDb2RlOiAwMDAwMDAwMiAwMDAwMDAwMCA4MGJjYmNjMCBm
+ZmZmODAwMCAoYTdiOGNhMTApDQpbICAgNjguMjk5MTkyXSAgZG9fZWwwX3N2YysweDFjLzB4MjgN
+ClsgICA2OC4zMDM2MjNdIC0tLVsgZW5kIHRyYWNlIDAwMDAwMDAwMDAwMDAwMDAgXS0tLQ0KWyAg
+IDY4LjMwMzYyOV0gS2VybmVsIHBhbmljIC0gbm90IHN5bmNpbmc6IE9vcHM6IEZhdGFsIGV4Y2Vw
+dGlvbiBpbiBpbnRlcnJ1cHQNClsgICA2OC4zMDM2MzNdIFNNUDogc3RvcHBpbmcgc2Vjb25kYXJ5
+IENQVXMNClsgICA2OC4zMDY5MTFdIEtlcm5lbCBPZmZzZXQ6IDB4MzFkMTkwYTAwMDAwIGZyb20g
+MHhmZmZmODAwMDgwMDAwMDAwDQpbICAgNjguMzA2OTE1XSBQSFlTX09GRlNFVDogMHg4MDAwMDAw
+MA0KWyAgIDY4LjMwNjkxN10gQ1BVIGZlYXR1cmVzOiAweDEwMDAwMCwwMDAyODAwMCw0ODA0NjI4
+MSwwNDAwNzIxYg0KWyAgIDY4LjMwNjkyMV0gTWVtb3J5IExpbWl0OiBub25lDQpbICAgNjguMzc5
+NjE5XSAtLS1bIGVuZCBLZXJuZWwgcGFuaWMgLSBub3Qgc3luY2luZzogT29wczogRmF0YWwgZXhj
+ZXB0aW9uIGluIGludGVycnVwdCBdLS0tDQoNCkJlc3QgUmVnYXJkcywNClhpYW56aG9uZw0KDQpO
+WFAgQ29uZmlkZW50aWFsDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KRnJvbTogQm9yaXMg
+QnJlemlsbG9uIDxib3Jpcy5icmV6aWxsb25AY29sbGFib3JhLmNvbT4NClNlbnQ6IFdlZG5lc2Rh
+eSwgRGVjZW1iZXIgMiwgMjAyNiAxMjozNSBBTQ0KVG86IFN0ZXZlbiBQcmljZSA8c3RldmVuLnBy
+aWNlQGFybS5jb20+OyBMaXZpdSBEdWRhdSA8bGl2aXUuZHVkYXVAYXJtLmNvbT47IEFrYXNoIEdv
+ZWwgPGFrYXNoLmdvZWxAYXJtLmNvbT47IEthcnVuaWthIENob28gPGthcnVuaWthLmNob29AYXJt
+LmNvbT47IEx1a2FzIFphcG9sc2thcyA8bHVrYXMuemFwb2xza2FzQGFybS5jb20+OyBDaHJpcyBE
+aWFtYW5kIDxjaHJpcy5kaWFtYW5kQGFybS5jb20+DQpDYzogTWFhcnRlbiBMYW5raG9yc3QgPG1h
+YXJ0ZW4ubGFua2hvcnN0QGxpbnV4LmludGVsLmNvbT47IE1heGltZSBSaXBhcmQgPG1yaXBhcmRA
+a2VybmVsLm9yZz47IFRob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPjsgRGF2
+aWQgQWlybGllIDxhaXJsaWVkQGdtYWlsLmNvbT47IFNpbW9uYSBWZXR0ZXIgPHNpbW9uYUBmZnds
+bC5jaD47IFN1bWl0IFNlbXdhbCA8c3VtaXQuc2Vtd2FsQGxpbmFyby5vcmc+OyBDaHJpc3RpYW4g
+S8O2bmlnIDxjaHJpc3RpYW4ua29lbmlnQGFtZC5jb20+OyBQaGlsaXBwIFN0YW5uZXIgPHBoYXN0
+YUBrZXJuZWwub3JnPjsgZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgbGludXgta2Vy
+bmVsQHZnZXIua2VybmVsLm9yZzsgbGludXgtbWVkaWFAdmdlci5rZXJuZWwub3JnOyBsaW5hcm8t
+bW0tc2lnQGxpc3RzLmxpbmFyby5vcmc7IEJvcmlzIEJyZXppbGxvbiA8Ym9yaXMuYnJlemlsbG9u
+QGNvbGxhYm9yYS5jb20+OyBYaWFuemhvbmcgTGkgPHhpYW56aG9uZy5saUBueHAuY29tPg0KU3Vi
+amVjdDogW1BBVENIIHYyXSBkcm0vcGFudGhvcjogRXhwbG9kZSBjb250YWluZXIgZmVuY2VzIHRv
+IG9wdGltaXplIHBpcGVsaW5pbmcNCg0KSWYgYSBqb2IgaXMgcGFzc2VkIGEgZGVwZW5kZW5jeSB0
+aGF0J3MgY29taW5nIGZyb20gdGhlIHNhbWUgcXVldWUgdGhlIGpvYiBpcyB0YXJnZXRpbmcsIHdl
+IGNhbiBnZXQgcmlkIG9mIHRoZSBkZXBlbmRlbmN5IGJlY2F1c2Ugb2YgdGhlIGltcGxpY2l0IHNl
+cmlhbGl6YXRpb24gcHJvdmlkZWQgYnkgdGhlIHF1ZXVlLiBUaGlzIHdpbGwgYWxsb3cgdXMgYmVu
+ZWZpdCBmcm9tIHRoZSBwaXBlbGluaW5nIHByb3ZpZGVkIGJ5IHRoZSByaW5nIGJ1ZmZlciAobm8g
+ZXh0cmEgTUNVIDwtPiBDUFUgcm91bmQtdHJpcCB0byBoYXZlIHRoZSBqb2IgcHVzaGVkIHRvIHRo
+ZSByaW5nIGJ1ZmZlcikuDQoNCmRybV9zY2hlZF9lbnRpdHlfYWRkX2RlcGVuZGVuY3lfY2IoKSBh
+bHJlYWR5IGhhcyB0aGlzIG9wdGltaXphdGlvbiBpbiBwbGFjZSwgYWxsIHdlIG5lZWQgdG8gZG8g
+aXMgZXhwbG9kZSB0aGUgY2hhaW4vYXJyYXkgY29udGFpbmVycyB3aXRoIGENCmRtYV9mZW5jZV91
+bndyYXBfZm9yX2VhY2goKSB3aGVuIHdlIGFkZCBqb2IgZGVwZW5kZW5jaWVzLg0KDQpTaWduZWQt
+b2ZmLWJ5OiBCb3JpcyBCcmV6aWxsb24gPGJvcmlzLmJyZXppbGxvbkBjb2xsYWJvcmEuY29tPg0K
+Q2M6IFhpYW56aG9uZyBMaSA8eGlhbnpob25nLmxpQG54cC5jb20+DQotLS0NClNvbWUgcmVjZW50
+IGVmZm9ydCB0byBpbXByb3ZlIGpvYiBwaXBlbGluaW5nIFsxXSBzaG93ZWQgdGhhdCB0aGUgTUNV
+IDwtPiBDUFUgcm91bmQtdHJpcCB0aGF0IGxldHMgdXMgc2lnbmFsIGpvYiBmZW5jZXMgYWRkcyBh
+IG5vbi1uZWdsaWdpYmxlIG92ZXJoZWFkLCBhbmQgdGhpcyBwcm9ibGVtIHNlZW1zIHRvIGJlIGVh
+c2llciBhbmQgbW9yZSBzeXN0ZW1hdGljYWxseSBmaXhlZCBpZiBpdCdzIGFkZHJlc3NlZCBhdCB0
+aGUgS01EIHNpZGUsIHNvIGhlcmUncyBhIHBhdGNoIGRvaW5nIGV4YWN0bHkgdGhhdC4NCg0KWzFd
+aHR0cHM6Ly9naXRsYWIuZnJlZWRlc2t0b3Aub3JnL21lc2EvbWVzYS8tL21lcmdlX3JlcXVlc3Rz
+LzQ2MTcyDQotLS0NCkNoYW5nZXMgaW4gdjI6DQotIEV4cGxvZGUgY29udGFpbmVyIGZlbmNlcyB3
+aXRoIGRtYV9mZW5jZV91bndyYXBfZm9yX2VhY2goKSBpbnN0ZWFkIG9mDQogIGFuZCByZWx5IG9u
+IGRybV9zY2hlZF9lbnRpdHlfYWRkX2RlcGVuZGVuY3lfY2IoKSBlbGltaW5hdGlvbiBpbnN0ZWFk
+DQogIG9mIG9wZW4tY29kaW5nIGl0DQotLS0NCiBkcml2ZXJzL2dwdS9kcm0vcGFudGhvci9wYW50
+aG9yX2Rydi5jIHwgMTcgKysrKysrKysrKysrKy0tLS0NCiAxIGZpbGUgY2hhbmdlZCwgMTMgaW5z
+ZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkNCg0KZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2Ry
+bS9wYW50aG9yL3BhbnRob3JfZHJ2LmMgYi9kcml2ZXJzL2dwdS9kcm0vcGFudGhvci9wYW50aG9y
+X2Rydi5jDQppbmRleCBkYzhkMDE5MWFlZjQuLmE1MjdjZTg2YTExMyAxMDA2NDQNCi0tLSBhL2Ry
+aXZlcnMvZ3B1L2RybS9wYW50aG9yL3BhbnRob3JfZHJ2LmMNCisrKyBiL2RyaXZlcnMvZ3B1L2Ry
+bS9wYW50aG9yL3BhbnRob3JfZHJ2LmMNCkBAIC03LDYgKzcsNyBAQA0KICNpbmNsdWRlIDxhc20v
+YXJjaF90aW1lci5oPg0KICNlbmRpZg0KDQorI2luY2x1ZGUgPGxpbnV4L2RtYS1mZW5jZS11bndy
+YXAuaD4NCiAjaW5jbHVkZSA8bGludXgvbGlzdC5oPg0KICNpbmNsdWRlIDxsaW51eC9tb2R1bGUu
+aD4NCiAjaW5jbHVkZSA8bGludXgvb2ZfcGxhdGZvcm0uaD4NCkBAIC02MTIsOCArNjEzLDkgQEAg
+cGFudGhvcl9zdWJtaXRfY3R4X2FkZF9zeW5jX2RlcHNfdG9fam9iKHN0cnVjdCBwYW50aG9yX3N1
+Ym1pdF9jdHggKmN0eCwNCiAgICAgICAgaW50IHJldCA9IDA7DQoNCiAgICAgICAgZm9yICh1MzIg
+aSA9IDA7IGkgPCBzeW5jX29wX2NvdW50OyBpKyspIHsNCisgICAgICAgICAgICAgICBzdHJ1Y3Qg
+ZG1hX2ZlbmNlICpmZW5jZSwgKmlubmVyX2ZlbmNlOw0KICAgICAgICAgICAgICAgIHN0cnVjdCBw
+YW50aG9yX3N5bmNfc2lnbmFsICpzaWdfc3luYzsNCi0gICAgICAgICAgICAgICBzdHJ1Y3QgZG1h
+X2ZlbmNlICpmZW5jZTsNCisgICAgICAgICAgICAgICBzdHJ1Y3QgZG1hX2ZlbmNlX3Vud3JhcCBp
+dGVyOw0KDQogICAgICAgICAgICAgICAgaWYgKCFzeW5jX29wX2lzX3dhaXQoJnN5bmNfb3BzW2ld
+KSkNCiAgICAgICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlOw0KQEAgLTYzNyw5ICs2MzksMTYg
+QEAgcGFudGhvcl9zdWJtaXRfY3R4X2FkZF9zeW5jX2RlcHNfdG9fam9iKHN0cnVjdCBwYW50aG9y
+X3N1Ym1pdF9jdHggKmN0eCwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJu
+IHJldDsNCiAgICAgICAgICAgICAgICB9DQoNCi0gICAgICAgICAgICAgICByZXQgPSBkcm1fc2No
+ZWRfam9iX2FkZF9kZXBlbmRlbmN5KGpvYiwgZmVuY2UpOw0KLSAgICAgICAgICAgICAgIGlmIChy
+ZXQpDQotICAgICAgICAgICAgICAgICAgICAgICByZXR1cm4gcmV0Ow0KKyAgICAgICAgICAgICAg
+IC8qIEV4cGxvZGUgY29udGFpbmVycyBzbyB0aGF0IGRybV9zY2hlZF9lbnRpdHlfYWRkX2RlcGVu
+ZGVuY3lfY2IoKSBjYW4NCisgICAgICAgICAgICAgICAgKiBlbGltaW5hdGUgZmVuY2VzIHRoYXQg
+YXJlIGNvbWluZyBmcm9tIHRoZSBzYW1lIHF1ZXVlLg0KKyAgICAgICAgICAgICAgICAqLw0KKyAg
+ICAgICAgICAgICAgIGRtYV9mZW5jZV91bndyYXBfZm9yX2VhY2goaW5uZXJfZmVuY2UsICZpdGVy
+LCBmZW5jZSkgew0KKyAgICAgICAgICAgICAgICAgICAgICAgcmV0ID0gZHJtX3NjaGVkX2pvYl9h
+ZGRfZGVwZW5kZW5jeShqb2IsIGlubmVyX2ZlbmNlKTsNCisgICAgICAgICAgICAgICAgICAgICAg
+IGlmIChyZXQpIHsNCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZG1hX2ZlbmNlX3B1
+dChpdGVyLmNoYWluKTsNCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIHJl
+dDsNCisgICAgICAgICAgICAgICAgICAgICAgIH0NCisgICAgICAgICAgICAgICB9DQogICAgICAg
+IH0NCg0KICAgICAgICByZXR1cm4gMDsNCg0KLS0tDQpiYXNlLWNvbW1pdDogMjhmMjg2YjBkZmE5
+NjEwZDRlZTI0NDc0MTVlOTY0ZThiYzYwMzA1Ng0KY2hhbmdlLWlkOiAyMDI2MTIwMS1wYW5odG9y
+LWRlcC1za2lwLTljNmEzZTJmN2NjNw0KDQpCZXN0IHJlZ2FyZHMsDQotLQ0KQm9yaXMgQnJlemls
+bG9uIDxib3Jpcy5icmV6aWxsb25AY29sbGFib3JhLmNvbT4NCg0K
