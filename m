@@ -2,59 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA602606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5238606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cB1EMXMT
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UHubGKi8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19CF010E6A9;
-	Wed,  2 Dec 2026 22:22:32 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C063C10E6A9
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:22:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796250143;
- bh=FWzIy7Cm/yIoqfX8OFaMuKNHl9X5wLMiXD1jLpWbn3o=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=cB1EMXMTk7C0xT205IveJ6DwaRXk9tJMkaw8amGMs1IE3yOahXVIJ3gqCO6fvrSHw
- n789ZHanvp0J9NnNBUAuwF+Ru5H1KClw0Rc32/TJu83+bUcx37D00iYKFcNGQ9BCrB
- 53Vxcz07pqpubeDB6QBhQyG2X1MxYA7IEAwbGM6rEapeeXzwBT3CXrgl3RhONaWJgN
- SQ56Fq7hnmE/daZciStutm+XprbpwuHmErjuLa73iqzExjGd2LgwPYYzRIcA9m/2Bh
- yP3Loz9j+11VDGHoXoScwVsqjAOwryLeKXRPzi+FtpMCtDndFn7tseGEnSIMxGHG2v
- yGjYE0GvNOm6w==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested) (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 3153D17E03F1;
- Wed, 02 Dec 2026 23:22:23 +0100 (CET)
-Message-ID: <0dd82ce5-5b0a-45a9-aff5-cee64b31429d@collabora.com>
-Date: Thu, 3 Dec 2026 00:22:22 +0200
+	by gabe.freedesktop.org (Postfix) with ESMTP id 50BE3112566;
+	Wed,  2 Dec 2026 22:22:55 +0000 (UTC)
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA3D1112566
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:22:49 +0000 (UTC)
+Received: by mail-wr1-f69.google.com with SMTP id
+ ffacd0b85a97d-4915ba023d4so8943375f8f.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796250168; x=1796854968;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+ b=UHubGKi89Axcn06jS77v/k/XgL/v9wUO50jjBo/kPjuWSrDRBoW8jNRcWYU2VtBcAV
+ j5eOvqQoKV26J2z4UNkTnn1vJvnkvkyhKrfrueTzpciG4AXoYmVDaO1tIT87mnMMn62q
+ Rv9trZZsYA9q1Um4V9KaBHoyqdXxtvsPT6P6ZJBBEjKPGx8Ib6bjJqJATmhwekm2qObp
+ PwHdpOqGz4ptl8n/q5Sow6a6y3eWNUYDRTVDehY4XLnh7juNKVAcaPIbBaZJW1APE4Xk
+ 7bC7OSgbVsa8pEw1L+CSX2sz5Abfg9dHxTQJqedrhM+yc64MOfxfiECKmr7FbBhLnseN
+ R8Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796250168; x=1796854968;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=myldf61y7RJwSxRFVaDN/H6DBgJO9zlYrAoK4GEQdQc=;
+ b=ioeWV9TdTd1R8HTU4hujvTDnmCfko4y9JBurXIh+Ju0ISAUMYqEpSTrv0g5ubPTPrU
+ cBnQZ+kqm1tgv4fKqA5jfK3TZ3jlsC28bTOtyfZ+00QmaGm1Jaw1Dih9MNmA8N4k3IVD
+ XHi5ATrcCuQL/NbAltZdmMgI70loL9ryb4YWDn2KWl3zJtbuA4bnKL1hFsseK39smSBk
+ 9kLB8cSRW+CFesqkotqn9dCA8z38ncicOEYIVHuwq10+vYVizYV1oCEVfoT+dGVKy60f
+ +jk6BLijTcI91ERIrk1cY/sLTAh4PNbAoHDM0YdeLkEu3u6FvXUq8kC8/9GWD8ZRbKtD
+ LHSw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHwrBiuO4xd6+rJOPdK52iYGXzto6jzDxo6FH+Y3Jtomjf+5+R11wMQxNKhE3fwmCyzVCfpOE5h1jc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9MR8yZlUxNCT0j+/g6ylMVK8kfLtEGhWjMrRNkpEZRqk4aE2QU
+ KhZoqJVYQ3uOn6mFs3Dd0Mebx02zrPKqSDprw4cpoUxgP4Y9a/jMligCuHy6Ayvwt+ZgksoqsYK
+ cmE8P876qZPvrSNdn9g==
+X-Received: from wrmt15.prod.google.com ([2002:adf:e44f:0:b0:4a3:da3d:b9a6])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:1841:b0:48e:6f76:de9d with SMTP id
+ ffacd0b85a97d-4abb4c7ac1dmr95714269f8f.46.1796250167516; 
+ Wed, 02 Dec 2026 14:22:47 -0800 (PST)
+Date: Wed,  2 Dec 2026 22:22:46 +0000
+In-Reply-To: <20261127224928.1511382-3-xinmengs@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Tim Surber <me@timsurber.de>, Heiko Stuebner <heiko@sntech.de>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang
- <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Andy Yan <andy.yan@rock-chips.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Daniel Stone <daniel@fooishbar.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- kernel@collabora.com, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261202200037.309413-1-me@timsurber.de>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261202200037.309413-1-me@timsurber.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-3-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202222246.1094722-1-aliceryhl@google.com>
+Subject: Re: [PATCH v4 2/5] rust: mm: add VmaRef::size() and VmaRef::pgoff()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Simon Song <xinmengs@nvidia.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, dakr@kernel.org, acourbot@nvidia.com, 
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, 
+ linux-pci@vger.kernel.org, alex@shazbot.org, jgg@nvidia.com, 
+ yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, 
+ airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, 
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, 
+ lossin@kernel.org, a.hindborg@kernel.org, tmgross@umich.edu, 
+ jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, 
+ kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, 
+ kwankhede@nvidia.com, targupta@nvidia.com, linux-kernel@vger.kernel.org, 
+ zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, 
+ daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, 
+ jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, 
+ dri-devel@lists.freedesktop.org, peter@colberg.org, 
+ "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
+ Lorenzo Stoakes <ljs@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,43 +90,25 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 10:00 PM, Tim Surber wrote:
-> Asserting the AXI reset in vop2_disable(), while the IOMMU is still
-> attached, can hang RK3588 hard when buffers are mapped into or unmapped
-> from the VOP's IOMMU domain at the same time, e.g. when a KMS client
-> exits and fbcon takes the display back.
-> 
-> Assert the reset after the IOMMU is detached instead. Mapping and
-> unmapping buffers then no longer goes through the VOP's IOMMU, so it
-> cannot race with the reset.
-> 
-> Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+On Fri, Nov 27, 2026 at 02:49:14PM -0800, Simon Song wrote:
+> The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
+> lengths for mapping bounds checks. Keeping these queries on VmaRef
+> confines unsafe field access to the MM abstraction and avoids repeated
+> length calculations in callers.
+>
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
 
-We should also add:
+Looks good to me!
 
-Suggested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Acked-by: Alice Ryhl <aliceryhl@google.com>
 
-> Signed-off-by: Tim Surber <me@timsurber.de>
-> ---
-> Changes in v2:
-> - Keep the reset in vop2_disable(), after the IOMMU is detached, instead
->   of moving it to vop2_enable() (Chaoyi Chen)
-> - Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
-> 
-
-[...]
-
-As previously discussed, I confirm that this solves the problem, and I also
-didn't notice any regressions during manual testing.  In the meantime, I
-verified again on my ROCK 5B board with over 1K cycles of the reproducer script.
-
-Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Alice
