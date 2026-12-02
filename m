@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A098606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:52:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF43606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYSCZWPk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hgYxUHJR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 924201124DA;
-	Wed,  2 Dec 2026 20:52:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 966231124DA;
- Wed,  2 Dec 2026 20:52:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4F3B10EA19;
+	Wed,  2 Dec 2026 21:01:19 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CDD5010EA19;
+ Wed,  2 Dec 2026 21:01:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796244744; x=1827780744;
+ t=1796245273; x=1827781273;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=eM4+Qz5Fp7GO9WpstK1OFqPnIHWcxuaRhBCAX/s5C+8=;
- b=PYSCZWPk/Jm3IU8BqzBMgcygUw/TA1VfDTI/roJjhV+hEezB2AHsga7U
- ugUl8KiiW6hK/Ifv8dWYO8WK/1KWZH/y20N+d2NuQC5jyRfT1zc+K8246
- mnrF6Jqt4DtNDnjo3fwJSjFebZB6yYZ0Dpi+SVE62FKPlGz9NK/xNgJVZ
- sn33CYzO37dFzi3HDxk0/HenDP5GKgzcFLewyuz+F8MQJsAUJSnmbHdcS
- 92calTcBrFoZraQbBczKFc/qywOj76dAYqwUnZIRbpND/uu1wVWwqdsVD
- 7bnXWk041BQdN1wK9Hzb+h1ol9Q7N+hKbT1SINCp51Orr8N6KAB7W0OGs Q==;
-X-CSE-ConnectionGUID: rMH94eDsRzO61WrEKWmYtg==
-X-CSE-MsgGUID: 4A5aDDPtT9eJaq4/04vXhw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5042357"
+ bh=6fJVuG6bdeRU9bQH462YMJwZ95Y870wPyudKSJOv5Sg=;
+ b=hgYxUHJRFmTU6BBUNKxg83CwsSzkH9P4Kp9VfvyriWxhcH37mOyawhwh
+ AZ8U0lyMgzFcXGVQG+1VOMYKzpxloSA1xfv9ivJ8ald4V2YYitpOUmv6T
+ DTNp/+xgPXsSYaDi5HxM0m6mNd1KKD6TEbmldCHuRb4sMNaYWinhPfPoc
+ vRO9iTZwWM2XY9z2kjBku13zJBxuDxb1KvvT4dXG6X7g8Z81rBF+qICPQ
+ 7kg//XaMT8x8aZs06HuCz0ysndGjYoJhLLYlMCCHHhB711geA1/ZgjwCH
+ g/Xha+JkOiYr6steTYzQXBpD/X2wYtYL8B1dL52g//rKJgT6zo4VhC5FG Q==;
+X-CSE-ConnectionGUID: hTlYu/hrQxiQ08K2eqiMag==
+X-CSE-MsgGUID: Lfjt5TsVQ4KsnbpTNLBBgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5028944"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5042357"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:52:24 -0800
-X-CSE-ConnectionGUID: ykd6SsjqTXKp9zvmGIsO2A==
-X-CSE-MsgGUID: YLr2tbeuQBmMby4Iw4GHXA==
+   d="scan'208";a="5028944"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:01:12 -0800
+X-CSE-ConnectionGUID: 7/A8K3mEQb2stQruHtz05Q==
+X-CSE-MsgGUID: 23p1GlrMT8SsR9R0tkhqLw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13860772"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:52:24 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13851419"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:01:12 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:52:23 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 13:01:11 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:52:23 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.48) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:01:11 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.41) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:52:23 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 13:01:11 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WVG6uDWOTgdugf6Tsss4VEMrgzE5kqAJOrt1BHZbtRYqHDcRu4sw36s35oh1UOFaFNYfukiOo68CsxyFMtUqdMLGqiA/Z1rYw2cJ1r4dvsGSLeMXtBhwrzm5LSZy54FRaXsCc2ji8wSGFL8ZsW+3Fh4bkL3Y+Pl1GXSW7DRgb39FWM1mbPIqgICUTjVGdAs+/X+uroYZMU8K2AHp4IX/sEW1VjpaXkZtdfFLSDNyWfP15NEyMiUS8YBqFZlay3kj/DG7Hr44Oz6CyNKWgDQ4nnqTDrfxVA8Ab1iJHapJW2aRmYw1moTh77nWvJb7KIlhuNeH+SdLxkti9prLmxXMHA==
+ b=ZlRlw3jdyrU3LJIhbq+lFMSJA5N0lemqcl7ddIxPsi6hgrCdhZQmdELTXXuz7T2SKNRt5PHp/7ybjgBNliOjJh2jSMFNg+VQXBKDpm/9pH40KlbaQC6EPP6Va4NH1vzaEGd0pIeignYNfl1BgTkK0oIqy/4Eb5b2EbMcHuip007dkz6ZCxkNZ9qUpfHTCrq0e78XSVl9X2yHryFciPMM8xQ7RZ1w3NrfA1sZRCOPaL0Aizt3803P/VJOW7yvg+61JbNqvI1j3vcZ++Hi1EFcL3JBo2seI5a9A2ks2Rd3kKUSroGX7FUHRiWjFk2zTHFGLDmVFvMrz+206V9YNFGcZA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t4F+dPs8X5T9zwTKnEp10pglLGEHq47cI43ZmrpMHYI=;
- b=G3XOS+8XplMUApDjMYlyMxIMPBcT6lsGGMPAp3dfD3xG+S1YiFW4WkLzw9zcYlr/0cIRXGHrpbs4pkPP4Ev3f0QXWP0zN5lOJfG5B066RlafguPrdDEE2bNMq5e9IRPrDMKqM8klLICM+1POlyuftL73MhtiYUAq0X58HSvfxBSyj6gk0CUXW0JMX/lWoyrRseBBQviYU5jaGU3iPI19XK8+PVAQCAgIpMJ53zrNRkaMMnribrrAsvo13k0rqRCVMd7vR3gjaVZeFSjkrFAxxdpgK+0CS8ICteCbA+yyWhszbUrPEG2YQQDF6bUPuRoVq4Ii7DmCgxQCZCHvTLGlIQ==
+ bh=MxlG0nZFSRopyiIOQrguhmvs4ibm3N3b36Q82gT0nVw=;
+ b=sr23yO6OFf3tDkapDEbrE9tjolTc5CsESufKuuJ29YWyTNyuUiF1qFGQ2H/Lasb1DmPlIumeu1+yHYbox2uxEM2sPBtq1/94P4xd57hznYAfD89EWAa9And46/HUHKjsJZ++cdMTxJsoOv4oWLjQEri0/X9jL7NGgW7N6h+8vrZljLO46jcNQnLBV6U9gCsRityLUlEGCmpPL3YtoCKRHRCIiNn4j44B1muFYRfXdPAyfukeW0coOyWkktO1kvJg0g+EdxADcuXSEYRvyieD2kehXxiKGvLVOlOaiCjO4DP7aQh1n3TU9YG5uEbWYQnbEYlq6f1JcufZipJEpvKQeg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,92 +67,82 @@ Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
  by PH7PR11MB7720.namprd11.prod.outlook.com (2603:10b6:510:2b3::17)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 20:52:14 +0000
+ 2026 21:01:05 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:52:14 +0000
-Date: Wed, 2 Dec 2026 12:52:12 -0800
+ 21:01:05 +0000
+Date: Wed, 2 Dec 2026 13:01:03 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 15/33] drm/xe: Add xe_migrate_copy_defrag() for on-GPU
- defrag copies
-Message-ID: <axCE/OEQvVBBXPjR@gsse-cloud1.jf.intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 16/33] drm/xe: Handle defrag moves in xe_bo_move()
+Message-ID: <axCHDztWmf6M33lP@gsse-cloud1.jf.intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-16-matthew.brost@intel.com>
- <aw-98YIu0bglYkR4@nvishwa1-desk>
+ <20261201234915.3305331-17-matthew.brost@intel.com>
+ <sashiko-outbox-244482@kernel.org>
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw-98YIu0bglYkR4@nvishwa1-desk>
-X-ClientProxiedBy: MW4PR04CA0253.namprd04.prod.outlook.com
- (2603:10b6:303:88::18) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <sashiko-outbox-244482@kernel.org>
+X-ClientProxiedBy: MW4PR02CA0010.namprd02.prod.outlook.com
+ (2603:10b6:303:16d::8) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB7720:EE_
-X-MS-Office365-Filtering-Correlation-Id: c17e0d60-6183-472d-3c07-08df50b62493
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Office365-Filtering-Correlation-Id: c74f2d1a-d555-4a14-80cf-08df50b76122
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|7416014|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: UXuOv1rCcRlzkbJ1q4mGmQxOXqfK3cQxEiNRnN58oK5TrI3lNwMjQKFDBRfypuMmyS3fXSg1+U0AUEw5jlkYYT3V5wiDbEQcOYP/Odsdqb0EYxvDMaWvGMG4f4imoCL4Bn7ecFJSBwDkOMnZ2vZwjlaKKjLLBL4+u3rO9amnmTSNjzrF1mLqY4NjOAaTfI9fA43OWjfZWQewslII1uOv18eFqtICIaZ1YBV0DAZ0zBCLM9dfCPAQXedB56VE/arcktCr1ksLpDylRzNzCgDn3QxqM00CKeitH3M62jeNcbuIhAXO/fie0/o+legQzKJcJMXflSeOsepmoW3RDuagajnZAXEa/nAB1rAzx4JlRA9CjPucDQsnCRbPSCKVEg222+fK7YKNjhgVpfgsX+a3421szQn5Jii47bx8r5h6z/YD2wPIGhQ//9sU7V/JMRSFvlI4vZpYMeR9/YWiQByasmknOmW/88Nwf663IaqdKku2dzEgY2vd0Iv7I4/TOBwNZH8rNvKGkACm0J+wn30nAKWjuNmodz13rwNDYPx8SUF2kBmzgjSI7O0K2pvky7fg2ZmK+578dmTq1KYPMRDOiZhdYMyhM6HczPeHTVbNa3faQZkYX+dXTf4Rffh0xxBMsargYCTFD1533ePgA02Z9C92LogL8q6KDTidtA0LQh0=
+ ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: lb8xjp0uhs5ZXk3jXY/qvaGyVXqvNHyjiYT1EdX30ZVCamKmXV4W1NpzcPQ/Q+0oB3aLhWG3x9xN60n/WahFssJk8aXpBWPugYT07hSL8pVkfzlXIrqz4fakQTc74Xr7AFItRl9inpi6v6v48cLLvpHl5RqTangdnCapPjAmydOftQgkD1JxMo3ejTPXmjkUDzdM2/sU/OexBCiSUaIIo+wXqzf61voNMT7UfngTeIM2tky1qPYJfb9GUrsP9JjcqHSaCq5B/0zM/zc1miPIZ2CePc06F78vbU1aTJr41mEDW9mvG8M24sX7WTNwliFNgVFtoNcQ0StI1Nwnpy1Pc365vHaHF2e8/XFFBDqSRBx7OUX68/T96zqRUmeQf1fOt+XSwlTTFVHfSHAQX0MSQptymu7fowOuJO7kmgK8ayOo3icHkt3bfpqac0O7BEUSNxQIbDyDx6Y5LlGAWOhJhZy8/hXPX9xqgHjW/fNne1YLgtxoKH3HSZB5dLTCvlkLsB2tzN2qYIJBG5XKzBgnIz+D6MyXHuH42j5vrmvyrUeCsbwjsx3uzNjrMxfPpjWHZdwaQ6NtoGF9Vb/AaQXatHHM0iVByHgoNLbrPJaxSMs=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);
+ SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?pW3VUunQRQWk9fP/MGGhhFCPAWvEO2zBQgUUUO6WNSOfyjFk3I20O52pV1?=
- =?iso-8859-1?Q?FjT81ZQa7x4FTSsmHajMUfioz/tC/GHnWa5S/8505v6gGcMrYilK70a1hH?=
- =?iso-8859-1?Q?Hl2svK5h5gctuIfidsIjcTgjYtLGg9ywLi8gNVW9BFEb3OaYTp31O5geff?=
- =?iso-8859-1?Q?nL6tNFK6I2U+d6blVZzpIpypYIfuwkA1K1Q0nDiJUWDyao5Rcu0trFImW9?=
- =?iso-8859-1?Q?m8w3t4veXlB4TOp1bXi0AKoGloam9c6jYJrQYvEsEa2Nmx+BcgQ9/UECmu?=
- =?iso-8859-1?Q?5PTo/JosabVyndXkCgwAO60niouLFXqM6owEiaYufUhpyCyiVKZ8vw3JfD?=
- =?iso-8859-1?Q?4N16vaiz6+ihUJnPI6X+oHGAQvlMIkTcpkC+D30IZjoxfjZsRBiKAvYQQg?=
- =?iso-8859-1?Q?F/9IkjzQr+9UfyAlpq3NEwT1k2RSqKTQb+VSlbwODNLXV7iRWMUcT+TUEK?=
- =?iso-8859-1?Q?+t5PwBR47W2rpdldfajR5uJV2+zN+UWG1xVTctCMk2io/M0XpIG5JrRKFi?=
- =?iso-8859-1?Q?A+fH5wU9tNuroxva9LhZ1I0InV0VEBBxzM/WQWF+bHTqDf87Q5fJGY4uSm?=
- =?iso-8859-1?Q?jf1FfFJjXudwqJm+vsmn0geoaRN+tht3VEZ+T4SfgavPjXTuOjYjT0EemH?=
- =?iso-8859-1?Q?/hxeFTcvPDK4JEd1nDlE9I6Q8g5SGsqs+19HC7iKH8t2kWhP7rkg1wzOlk?=
- =?iso-8859-1?Q?hADDpxC+Mk8VbMp/2d9RT+XwJZ7Pmqxt2XCSs0NaCgBah2rTx39B3sfY6g?=
- =?iso-8859-1?Q?twIVZe+SEpIoZYvN7Lc4ZpWi/GbyHI3RmqS9sarSC69DfSGEx3JrV+YKgY?=
- =?iso-8859-1?Q?NgdIal/LcZOWTVgGNkGznAb+amoolsw+UEURurodXovlhO+tcZ41EMfvWQ?=
- =?iso-8859-1?Q?ckDIsv5APKB4RogVX6ROEFBHhSj/Xm2SVB59o0cfGe50g36OuITKcElnJr?=
- =?iso-8859-1?Q?Qc5AgxWaqh6MG5LH4ksr8Iq4+d2E48laF6EHAp47+w1hrIOslLkeElnpNK?=
- =?iso-8859-1?Q?ZUF+IbNYXQc8R8DuP37wUn/uMOjNGCH6j7jZv2Ggf4xkSq/I7Qk4r/cyyp?=
- =?iso-8859-1?Q?LMUWo7KzjExSI0ZndM7YN8GAGh3o1h9fq/dEpjpaZRqIlm+aVDezw9wXHK?=
- =?iso-8859-1?Q?ZmJcAZ/r1/p3zLbAi6/QtgZ9IXJNXn8kiuWofrM+boP3JbRf+bRp4I8nsO?=
- =?iso-8859-1?Q?rqWeOWdOQoA/HzRebumVsRGQwKDLxlyfMN3WIg4ybG7kYwjUIJ92FWBtjl?=
- =?iso-8859-1?Q?+cok9e/oqU8dHBHbPDLC5I/yJZ1xtOmL5qbODNN4RQyO9o17YtjUvPqcF1?=
- =?iso-8859-1?Q?scWDNqCjgzCNjUZXXhfqozQQ5IaU43t2lqszbgUB4ab7Bzkywms2FE+avh?=
- =?iso-8859-1?Q?ngC/7A6PJXS/P63utX1gNEp42kVXf8XCCtYyBIjt56MTXJ6jEgjL8RU0md?=
- =?iso-8859-1?Q?fqqf/Vs6AKNU9eJwBdQyhS2tvSPrEwLWsz4ARtA9p126xseruFgR4ymucv?=
- =?iso-8859-1?Q?G+1zkfuuYarCsgeaearObG0a8rM8U02TGYOsYKp4Z+NR19cAvwJqgcovTM?=
- =?iso-8859-1?Q?6TCjtQKEQPKYfmY70rTzUIl4G7KX161bRIOc2wOTb/lS9YczXIl52kAjqT?=
- =?iso-8859-1?Q?3n9keN8rVbqUxzxAAlUKVvUoQ+oQPfSdCH5qb6xbiAAbZgjdIz3ahpVIQg?=
- =?iso-8859-1?Q?X5TdZVzPGJCG60KO/UnKYDtqdwqRmz87JLs545GYLF0iagil5QkuHfdsHA?=
- =?iso-8859-1?Q?wO7wGbA9vvz2qci+AlMu2vaEBMRMoPN8r6dKMadI7GnRzEeKvu0JfglsCj?=
- =?iso-8859-1?Q?oNQUU96n/Q=3D=3D?=
-X-Exchange-RoutingPolicyChecked: UmSsPPxV7NanBb84XkSvSxofYuj2YnIp+lyobEVaqfjn9o+jy5a3LXGU6uf49wVWf5rEWlayBtx45QtYTjPCKM6ssu6MEklAnw/7H1Vecv+TVC4/NtPex2EcDM3vIFbwAj/S9GfgyvWzy7JL6XcFj+9wXzeHjtFmFmcrJCcw0tq07RK+U1eSAyQDXhuyQVPiX5riVTRVnvThRfSnhdnFtpv3EwYjmxbgL29Ll9NI7gq6DPx43fdBAfiISuWBOTRALaBiNtp7H1ULvJ7ZMSXovjHGdcS5oGcMt05qxNdq3m4mrdsO/TpyesPCcCgytzoJFLLQMJEAVPsAzjrKWf++LQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c17e0d60-6183-472d-3c07-08df50b62493
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?0yoWjrFyVgU8E6JOwW4fOtJPikkfvso5lm+FH9qREVJN/gogSrzL8jxpYW?=
+ =?iso-8859-1?Q?N58bUBUwFIrjOcd+tRp5eurjKSlYN9oyjpne1B7TXhiTR9fp7ijH/kbtP6?=
+ =?iso-8859-1?Q?TkWHJymgI/IlYgVGmi+Lk9u/aCkZm58f9eS1jgPse6QxyODBl+secqnP5A?=
+ =?iso-8859-1?Q?jEphY81ABqXnbo1BJcVa0GY0eAvSZEW0mPZ51BPevOY20iXbNpPjrdFsSz?=
+ =?iso-8859-1?Q?TtqEVYeTBWoiX3HOxgypPualH1Z/+qWjISjjYAYzqABVaJsrw/pAzN/0so?=
+ =?iso-8859-1?Q?peF5ItWP9dgwD29ckj0F+cO+GFOOo5hk54w8qpWm5hT8HqKzo2Sucv86Gd?=
+ =?iso-8859-1?Q?5m+jxFwE/iL4C6I7+ETZJdspEeA7qhV3dz4qEwLCUSdgy41ROzYv9MPKpf?=
+ =?iso-8859-1?Q?8EUCyYq8YkSLe3tC0RnjS+jsh7vA3eM+uW6xBL47q4YvIqeOJ4x73buZVU?=
+ =?iso-8859-1?Q?kA9FmCJzlcWntUxtxksPwejEzaNOtYse6urJjc0w1oogTX1xteSi3R20P+?=
+ =?iso-8859-1?Q?uCErS8QdUllv9QvL2Bm+thpTTfWLWiqQb6laXekAQTKpcIgbw0Jy2ygmfF?=
+ =?iso-8859-1?Q?c/KwVpDd8Mmda8LsIsLfCUPy+nIcVDIWVwLu+ZeMjtHDKGBaNGlw+3I3nq?=
+ =?iso-8859-1?Q?mWRJne99UXhAppz9dQwOdB2+iVRr41p8QJdY9DV5/3m/bVsl9puftN88Hx?=
+ =?iso-8859-1?Q?+LB3i0SLbO8j+2HqClQmhmW+7HlJ6lbJ440/IMi3Q7e75Wj7cttzSWvOoU?=
+ =?iso-8859-1?Q?gFuvZIypfBvqAofv9av43+MA5H1n0U1G9oKoktWOoVN1eV26DdvFfKKA0u?=
+ =?iso-8859-1?Q?SCx/wZJH5iFRgHefHHbB43dy6oDoXkiylyFMzjtknAVqrzbDynBUqh0BeC?=
+ =?iso-8859-1?Q?Idlqf2jrvW+8I+TKCqSwmYsf5qrmLIN4qB43CFOdUYlwdeDW80Zl4eap/0?=
+ =?iso-8859-1?Q?rzXfIpz7a7LLjJaGswjUyMzFgMErJUdpJEWqDkjGtiK0Mkhfhb2/cv1rSc?=
+ =?iso-8859-1?Q?Wj/sWfThKrMRdrvpOgzdMYWXdVCUcpi9ETwC/ox8dDeadBhfBuX7VFGsHz?=
+ =?iso-8859-1?Q?00z0W69n22zoB7ANghriZwFD2tMOCSRNkWazzn2g1tjJENMQUJ0hYOjNX3?=
+ =?iso-8859-1?Q?rm570eW+Jh35bIK7FljoXKb3KbyUYh4SYl1NejONnzke3gZ/w9HGNCFCNr?=
+ =?iso-8859-1?Q?Ky4njHbnUwQwbVA6qOTtlBy5Gb0hGgAUlvjU3xT0mkHJERlLh6S19ferTr?=
+ =?iso-8859-1?Q?YlJAYDhpKvC1SzUlCMxoX8yToQ3XZI5Ucl2O+65WlAKpQme4eaf+DXrfLD?=
+ =?iso-8859-1?Q?+novrbtMVIv/2kcRCElT8YqncRL4JsJl42nU/CKbDDHjyx8nvvUDaONYsQ?=
+ =?iso-8859-1?Q?OOucO9iORGeVw0mOizLScgYbVb+Idh2r1th6XvQ8GZxpAVNALF7FGc5kIw?=
+ =?iso-8859-1?Q?EehQflUKXzgdQaEThEAKVcc4PWSPXTo7TeI3a8DKhTTsZr4HqSrFYkaJQn?=
+ =?iso-8859-1?Q?DZnxecw4MxHfh5u6pWn/v4Rzol4Rx2JLSom+DNaJ1kqjc9H7t+GlD+AX5y?=
+ =?iso-8859-1?Q?7UqPlav5bwMuXc5QBgiUIQpStuWgb39Wq2ZSnG0MfuBZO9/24CfqWbAF8f?=
+ =?iso-8859-1?Q?of512IvaMd/mWK/lKRGnGVpMT7NhQrmboy//M9E4gDCq0N8/YtyxwHvCI4?=
+ =?iso-8859-1?Q?YedR2bHGNZRJ1JbYfa3k6KNsQhRsrDllGlA7myEB/yltQKVgTCCJoMXgm/?=
+ =?iso-8859-1?Q?efEOwOrIxpEP6+6EETyZrx9ozeUl80qeXhCcbkFRvmk0ON5e3c6g83eE5h?=
+ =?iso-8859-1?Q?zp3IVbqBMA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: TjVFdW7BFog+EOmJ1keaHZ60o1cZmRXg9aV6CQVmaAYR/Qo4VKBlSw88sDK6tn5h3BWstb9Dg1DrNmFrQW7tek+gqkWQyG9BRKQnN7MR0rjieKZOVQDKe0q7lPaw7bAtgNM4+S4xmDV8uDkhld8UT7obmNC+WwHI1J/10r3YHrclcIwWZHtpcVpJcrlneB3gt/+Jzpnu5KIK+u+5s678rxrTv9NswVaLu3nueyMmkHgE5CMbuGGChXzBmbW822RGwAct+12p2m2jsx/HUu2qRnYFlnkknUny0a1PfPAisH1Z+yenbA/oFQoRm1JlIHO+9HRVFo9R1psGHJfIEpKx+g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c74f2d1a-d555-4a14-80cf-08df50b76122
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:52:13.9377 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:01:04.9883 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jXbgrIvcuVjPIk1bJfegJRs8rkzrY1Ma/L11D4a2gPNLWSR98R0FAlTvmNebgxbjeRPmesCb09Q2EqnBT5EPjg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: vyIgE4ytkTzlP/2SIks7L1eLrBYEkfapGMCVb9nSoyIOTo5+shE+bRI1cZcceXV1lRL6iPlUsZqlhE/wRZuQxg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7720
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -166,336 +156,152 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:42:57PM -0800, Niranjana Vishwanathapura wrote:
-> On Tue, Dec 01, 2026 at 03:48:57PM -0800, Matthew Brost wrote:
-> > Add xe_migrate_copy_defrag(), a copy helper for the upcoming page
-> > defragmentation path where a single BO has its backing reallocated at a
-> > more beneficial page order and its contents must be relocated from the
-> > old pages to the new ones entirely on the GPU.
-> > 
-> > The contents are relocated in up to two passes:
-> > 
-> > - Data pass (always): copy the data pages verbatim. The pages are
-> >   mapped without the compression PAT, so the (possibly compressed)
-> >   bytes are copied as-is rather than being decompressed and
-> >   recompressed, and no CCS aux copy is appended.
-> > 
-> > - CCS pass (need_ccs): copy the CCS aux (compression) state. Both the
-> >   old and new data pages are mapped with the compression PAT so the
-> >   copy engine accesses the aux state indirectly, issuing one
-> >   indirect -> indirect XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
-> > 
-> > The two passes are issued separately because they require opposite
-> > compression PAT settings on the data page mappings (cleared for the
-> > verbatim data copy, set for the indirect CCS access), which a single
-> > mapping cannot satisfy. Both passes run in order on the same migrate
-> > queue and are captured by the returned fence.
-> > 
-> > The source pages are passed explicitly via an sg_table argument (the
-> > old, still populated backing) since they no longer match the BO's
-> > current backing. The boolean arguments to __xe_migrate_copy() are replaced
-> > by a single enum xe_migrate_copy_mode, since the copy variants are
-> > mutually exclusive.
-> > 
-> > v4:
-> > - s/struct xe_migrate_copy_flags/enum xe_migrate_copy_mode (Niranjana)
-> > 
-> > Cc: Carlos Santa <carlos.santa@intel.com>
-> > Cc: Ryan Neph <ryanneph@google.com>
-> > Cc: Natalie Vock <nat@pixelcluster.dev>
-> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> > Cc: Matthew Auld <matthew.auld@intel.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > Assisted-by: LLM
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > ---
-> > drivers/gpu/drm/xe/xe_migrate.c | 133 ++++++++++++++++++++++++++++----
-> > drivers/gpu/drm/xe/xe_migrate.h |   8 ++
-> > 2 files changed, 127 insertions(+), 14 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-> > index 23575f9dc651..0f469942ae6e 100644
-> > --- a/drivers/gpu/drm/xe/xe_migrate.c
-> > +++ b/drivers/gpu/drm/xe/xe_migrate.c
-> > @@ -1292,16 +1292,50 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
-> > 
-> > 	return true;
-> > }
-> > +/**
-> > + * enum xe_migrate_copy_mode - Mode for __xe_migrate_copy()
-> > + * @XE_MIGRATE_COPY_NORMAL: Regular copy of data (and CCS aux state if needed).
-> > + * @XE_MIGRATE_COPY_CCS_ONLY: Only copy the CCS aux state, aliasing the
-> > + * destination data mapping to the source (used when the data pages are shared
-> > + * between src/dst).
-> > + * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
-> > + * always uses the compression PAT index for the data copy.
-> > + * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
-> > + * between two distinct page sets (old @src_sg pages -> new pages) without
-> > + * touching the CCS aux state. The data pages are mapped without the
-> > + * compression PAT so the (possibly compressed) bytes are copied verbatim
-> > + * rather than being decompressed and recompressed, and no CCS aux copy is
-> > + * appended; the aux state is migrated separately by the
-> > + * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
-> > + * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
-> > + * state between two distinct page sets (old @src_sg pages -> new pages). The
-> > + * data blit is skipped (the data was copied by the
-> > + * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
-> > + * pages are mapped with the compression PAT so the aux state is copied
-> > + * indirect -> indirect. The two defrag passes need opposite compression PAT
-> > + * settings, which is why they cannot be combined.
-> > + */
-> > +enum xe_migrate_copy_mode {
-> > +	XE_MIGRATE_COPY_NORMAL,
-> > +	XE_MIGRATE_COPY_CCS_ONLY,
-> > +	XE_MIGRATE_COPY_VRAM_RESOLVE,
-> > +	XE_MIGRATE_COPY_DEFRAG_DATA,
-> > +	XE_MIGRATE_COPY_DEFRAG_CCS,
-> > +};
-> > 
-> > static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 					   struct xe_bo *src_bo,
-> > 					   struct xe_bo *dst_bo,
-> > 					   struct ttm_resource *src,
-> > 					   struct ttm_resource *dst,
-> > -					   bool copy_only_ccs,
-> > -					   bool is_vram_resolve,
-> > +					   struct sg_table *src_sg,
-> > +					   enum xe_migrate_copy_mode mode,
-> > 					   bool intr)
-> > {
-> > +	bool copy_only_ccs = mode == XE_MIGRATE_COPY_CCS_ONLY;
-> > +	bool is_vram_resolve = mode == XE_MIGRATE_COPY_VRAM_RESOLVE;
-> > +	bool defrag_copy = mode == XE_MIGRATE_COPY_DEFRAG_DATA;
-> > +	bool defrag_ccs = mode == XE_MIGRATE_COPY_DEFRAG_CCS;
-> > 	struct xe_gt *gt = m->tile->primary_gt;
-> > 	struct xe_device *xe = gt_to_xe(gt);
-> > 	struct dma_fence *fence = NULL;
-> > @@ -1317,10 +1351,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 	bool src_is_vram = is_devmem(src_bo, src);
-> > 	bool dst_is_vram = is_devmem(dst_bo, dst);
-> > 	bool type_device = src_bo->ttm.type == ttm_bo_type_device;
-> > -	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe);
-> > +	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe) &&
-> > +		!defrag_copy;
-> > 	bool copy_ccs = xe_device_has_flat_ccs(xe) &&
-> > -		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo);
-> > -	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram);
-> > +		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo) &&
-> > +		!defrag_copy;
-> > +	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
-> > +		!defrag_ccs && !defrag_copy;
-> > 
-> > 	/*
-> > 	 * For decompression operation, always use the compression PAT index.
-> > @@ -1331,6 +1368,12 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 			    xe_device_has_flat_ccs(xe) &&
-> > 			    GRAPHICS_VER(xe) >= 20 && src_is_vram && !dst_is_vram);
-> > 
-> > +	/*
-> > +	 * The defrag CCS pass migrates the aux state from the old pages
-> > +	 * (@src_sg) to the new pages with both sides accessed indirectly, so
-> > +	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
-> > +	 */
-> > +
-> > 	/* Copying CCS between two different BOs is not supported yet. */
-> > 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
-> > 		return ERR_PTR(-EINVAL);
-> > @@ -1339,7 +1382,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 		return ERR_PTR(-EINVAL);
-> > 
-> > 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
-> > -		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-> > +		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
-> > 	else
-> > 		xe_res_first(src, 0, size, &src_it);
-> > 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
-> > @@ -1348,7 +1391,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 		xe_res_first(dst, 0, size, &dst_it);
-> > 
-> > 	if (copy_system_ccs)
-> > -		xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
-> > +		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
-> > +				xe_bo_ccs_pages_start(src_bo),
-> > 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
-> > 				&ccs_it);
-> > 
-> > @@ -1399,7 +1443,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 		}
-> > 
-> > 		/* Add copy commands size here */
-> > -		batch_size += ((copy_only_ccs) ? 0 : emit_copy_cmd_len(xe)) +
-> > +		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
-> > +			       emit_copy_cmd_len(xe)) +
-> > 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
-> > 
-> > 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
-> > @@ -1411,13 +1456,15 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 		if (src_is_vram && xe_migrate_allow_identity(src_L0, &src_it))
-> > 			xe_res_next(&src_it, src_L0);
-> > 		else
-> > -			emit_pte(m, bb, src_L0_pt, src_is_vram, copy_system_ccs || use_comp_pat,
-> > +			emit_pte(m, bb, src_L0_pt, src_is_vram,
-> > +				 copy_system_ccs || use_comp_pat || defrag_ccs,
-> > 				 &src_it, src_L0, src);
-> > 
-> > 		if (dst_is_vram && xe_migrate_allow_identity(src_L0, &dst_it))
-> > 			xe_res_next(&dst_it, src_L0);
-> > 		else if (!copy_only_ccs)
-> > -			emit_pte(m, bb, dst_L0_pt, dst_is_vram, copy_system_ccs,
-> > +			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
-> > +				 copy_system_ccs || defrag_ccs,
-> > 				 &dst_it, src_L0, dst);
-> > 
-> > 		if (copy_system_ccs)
-> > @@ -1426,7 +1473,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> > 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
-> > 		update_idx = bb->len;
-> > 
-> > -		if (!copy_only_ccs)
-> > +		if (!copy_only_ccs && !defrag_ccs)
-> > 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
-> > 
-> > 		if (needs_ccs_emit)
-> > @@ -1513,7 +1560,64 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
-> > 				  bool copy_only_ccs,
-> > 				  bool intr)
-> > {
-> > -	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, copy_only_ccs, false, intr);
-> > +	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
-> > +				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
-> > +				 XE_MIGRATE_COPY_NORMAL, intr);
-> > +}
-> > +
-> > +/**
-> > + * xe_migrate_copy_defrag() - Migrate a BO's backing to a reallocated page set.
-> > + * @m: The migration context.
-> > + * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
-> > + * @src: The source TTM resource (the old backing).
-> > + * @dst: The dst TTM resource (the freshly reallocated backing).
-> > + * @src_sg: Scatter-gather table of the source (old) backing pages.
-> > + * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
-> > + *
-> > + * Used by the defrag path where a single BO has its backing reallocated at a
-> > + * more beneficial page order. The contents are relocated from the old pages
-> > + * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
-> > + * in up to two passes:
-> > + *
-> > + *  - Data pass (always): copy the data pages verbatim. The pages are mapped
-> > + *    without the compression PAT, so the (possibly compressed) bytes are copied
-> > + *    as-is rather than being decompressed and recompressed, and no CCS aux copy
-> > + *    is appended.
-> > + *
-> > + *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
-> > + *    and new data pages are mapped with the compression PAT so the copy engine
-> > + *    accesses the aux state indirectly, issuing one indirect -> indirect
-> > + *    XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
-> > + *
-> > + * The two passes are issued separately because they require opposite
-> > + * compression PAT settings on the data page mappings (cleared for the verbatim
-> > + * data copy, set for the indirect CCS access), which a single mapping cannot
-> > + * satisfy. Both passes run in order on the same migrate queue.
-> > + *
-> > + * Return: Pointer to a dma_fence representing the last copy batch, or an error
-> > + * pointer on failure.
-> > + */
-> > +struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
-> > +					 struct xe_bo *bo,
-> > +					 struct ttm_resource *src,
-> > +					 struct ttm_resource *dst,
-> > +					 struct sg_table *src_sg,
-> > +					 bool need_ccs)
-> > +{
-> > +	struct dma_fence *fence2, *fence =
-> > +		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-> > +				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
-> 
-> NIT...Passing false to 'intr' here and below is fine, given defrag worker
-> context can't be interrupted. May be add a line of documentation just in
-> case tomorrow if someone tries to defragment from a interruptible context?
+On Wed, Dec 02, 2026 at 12:19:05AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/xe: unreserved dma_resv fence slot in xe_bo_move() after
+>   move_notify
 
-I don't think we'd ever defrag from an interruptable context as entire
-point is not to run reclaim at higher orders in a user context (i.e.,
-the one which are interruptable). Let me add comment around this.
+Fixed by dropping 'Flush L2 asynchronously in xe_bo_trigger_rebind()'
+which is my plan.
+
+> - [Medium] drm/xe: premature defrag list removal in xe_bo_move() on
+>   defrag failure
+
+Flagged in earlier patch too (14), fixing there.
 
 Matt
 
+> --
 > 
-> In anycase,
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+> commit cbbba44cdb964f67db155806c03129d18d8b4375
+> Author: Matthew Brost <matthew.brost@intel.com>
 > 
+> drm/xe: Handle defrag moves in xe_bo_move()
+> 
+> This commit teaches xe_bo_move() to handle defragmentation moves by
+> copying the old ttm_tt contents stored in defrag_old_tt to the newly
+> allocated backing via xe_migrate_copy_defrag().
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index 0351079eae64e..7448e43eedf58 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -1300,6 +1300,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> >  	bool move_lacks_source;
+> >  	bool tt_has_data;
+> >  	bool needs_clear;
+> > +	bool has_defrag_old_tt = !!ttm_bo->defrag_old_tt;
+> >  	bool handle_system_ccs = (!IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo) &&
+> >  				  ttm && ttm_tt_is_populated(ttm)) ? true : false;
+> >  	int ret = 0;
+> > @@ -1340,6 +1341,13 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> >  	move_lacks_source = !old_mem || (handle_system_ccs ? (!bo->ccs_cleared) :
+> >  					 (!mem_type_is_vram(old_mem_type) && !tt_has_data));
+> >  
+> > +	/*
+> > +	 * A defrag move always copies the existing contents from the stashed
+> > +	 * old tt into the freshly (re)allocated backing.
+> > +	 */
+> > +	if (has_defrag_old_tt)
+> > +		move_lacks_source = false;
 > > +
-> > +	if (IS_ERR(fence) || !need_ccs)
-> > +		return fence;
+> >  	needs_clear = (ttm && ttm->page_flags & TTM_TT_FLAG_ZERO_ALLOC) ||
+> >  		(!ttm && ttm_bo->type == ttm_bo_type_device);
+> >  
+> > @@ -1383,9 +1391,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> >  	/*
+> >  	 * Failed multi-hop where the old_mem is still marked as
+> >  	 * TTM_PL_FLAG_TEMPORARY, should just be a dummy move.
+> > +	 *
+> > +	 * For a defrag move the old and new tt differ, so fallthrough to the
+> > +	 * copy path instead of treating it as a no-op.
+> >  	 */
+> >  	if (old_mem_type == XE_PL_TT &&
+> > -	    new_mem->mem_type == XE_PL_TT) {
+> > +	    new_mem->mem_type == XE_PL_TT && !has_defrag_old_tt) {
+> >  		ttm_bo_move_null(ttm_bo, new_mem);
+> >  		goto out;
+> >  	}
+> 
+> [Severity: Medium]
+> Can a failed defrag move drop bo from xe->mem.defrag.list while leaving it
+> on its fragmented backing?
+> 
+> If xe_tt_map_sg(), xe_bo_move_notify(), or xe_migrate_copy_defrag() fails,
+> control jumps to the out label where xe_bo_defrag_update(bo) runs
+> unconditionally before ttm_bo_handle_move_mem() rolls ttm_bo->ttm back to
+> ttm_bo->defrag_old_tt:
+> 
+> drivers/gpu/drm/xe/xe_bo.c:xe_bo_move() {
+> 	...
+> out:
+> 	...
+> 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
+> 		bo->lru_stamp = jiffies;
+> 
+> 	xe_bo_defrag_update(bo);
+> 
+> 	return ret;
+> }
+> 
+> At that point ttm_bo->ttm still points to the newly allocated beneficial-
+> order ttm_tt, so xe_bo_needs_defrag() sees
+> !ttm_tt_is_beneficial_order_failed(tt) and calls xe_bo_defrag_remove(bo).
+> ttm_bo_handle_move_mem() then destroys the new ttm_tt and restores
+> bo->ttm = bo->defrag_old_tt, leaving the fragmented BO resident in
+> XE_PL_TT but untracked for future defragmentation.
+> 
+> > @@ -1472,6 +1483,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> >  
+> >  		fence = xe_migrate_clear(migrate, bo, new_mem, flags,
+> >  					 ctx->interruptible);
+> > +	} else if (has_defrag_old_tt) {
+> > +		struct xe_ttm_tt *old_xe_tt =
+> > +			container_of(ttm_bo->defrag_old_tt, struct xe_ttm_tt, ttm);
 > > +
-> > +	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
-> > +				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
-> > +	if (IS_ERR(fence2))
-> > +		dma_fence_wait(fence, false);
-> > +	dma_fence_put(fence);
-> > +
-> > +	return fence2;
-> > }
-> > 
-> > /**
-> > @@ -1522,7 +1626,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
-> >  * @bo: The buffer object to resolve
-> >  * @res: The reservation object
-> >  *
-> > - * Wrapper around __xe_migrate_copy() with is_vram_resolve set to true
-> > + * Wrapper around __xe_migrate_copy() with XE_MIGRATE_COPY_VRAM_RESOLVE
-> >  * to trigger decompression if needed.
-> >  *
-> >  * Return: A dma_fence that signals on completion, or an ERR_PTR on failure.
-> > @@ -1531,7 +1635,8 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
-> > 				     struct xe_bo *bo,
-> > 				     struct ttm_resource *res)
-> > {
-> > -	return __xe_migrate_copy(m, bo, bo, res, res, false, true, true);
-> > +	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
-> > +				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
-> > }
-> > 
-> > /**
-> > diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
-> > index 0bf94f5b388d..70451392e0a7 100644
-> > --- a/drivers/gpu/drm/xe/xe_migrate.h
-> > +++ b/drivers/gpu/drm/xe/xe_migrate.h
-> > @@ -11,6 +11,7 @@
-> > struct dma_fence;
-> > struct drm_pagemap_addr;
-> > struct iosys_map;
-> > +struct sg_table;
-> > struct ttm_resource;
-> > 
-> > struct xe_bo;
-> > @@ -59,6 +60,13 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
-> > 				  bool copy_only_ccs,
-> > 				  bool intr);
-> > 
-> > +struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
-> > +					 struct xe_bo *bo,
-> > +					 struct ttm_resource *src,
-> > +					 struct ttm_resource *dst,
-> > +					 struct sg_table *src_sg,
-> > +					 bool need_ccs);
-> > +
-> > struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
-> > 				     struct xe_bo *bo,
-> > 				     struct ttm_resource *res);
-> > -- 
-> > 2.34.1
-> > 
+> > +		fence = xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
+> > +					       old_xe_tt->sg, handle_system_ccs);
+> >  	} else {
+> >  		fence = xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
+> >  					handle_system_ccs, ctx->interruptible);
+> 
+> [Severity: High]
+> Can ttm_bo_move_accel_cleanup() hit BUG_ON(fobj->num_fences >=
+> fobj->max_fences) in dma_resv_add_fence() after a defrag move's
+> xe_bo_move_notify()?
+> 
+> ttm_bo_handle_move_mem() reserves one fence slot in bo->base.resv before
+> calling xe_bo_move().  For a defrag move, xe_bo_move() runs
+> xe_bo_move_notify() -> xe_bo_trigger_rebind() ->
+> xe_vm_flush_vm_bo_tlb_async() -> xe_vma_tlb_flush_client():
+> 
+> drivers/gpu/drm/xe/xe_vm.c:xe_vma_tlb_flush_client() {
+> 	...
+> 	err = dma_resv_reserve_fences(resv, 1);
+> 	if (err)
+> 		goto out_put;
+> 
+> 	/* Cannot fail; takes its own ref on @dep and returns a referenced fence. */
+> 	fence = xe_tlb_inval_job_push(job, dep);
+> 	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
+> 	...
+> }
+> 
+> Because dma_resv_reserve_fences(resv, 1) does not reallocate when at least
+> one free slot already exists, adding the TLB invalidation fence can
+> consume the final slot that ttm_bo_handle_move_mem() reserved, leaving
+> fobj->num_fences == fobj->max_fences.  With no fence wait or
+> dma_resv_reserve_fences() between xe_bo_move_notify() and
+> ttm_bo_move_accel_cleanup(), adding the migration fence from a different
+> fence context then triggers BUG_ON(fobj->num_fences >= fobj->max_fences).
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=16
