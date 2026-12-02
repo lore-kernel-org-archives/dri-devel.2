@@ -2,43 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA559606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E82606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5pGwRca
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKhpEf1t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45B1111269B;
-	Wed,  2 Dec 2026 23:58:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BC53511269E;
+	Wed,  2 Dec 2026 23:58:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F1F211269B;
- Wed,  2 Dec 2026 23:57:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3ED6911269E
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id ED4D8437C9;
- Wed,  2 Dec 2026 23:57:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A281F000C1;
- Wed,  2 Dec 2026 23:57:53 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1E16F406DB
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018C71F00896
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255873;
- bh=j+nfSry/HmPTXsP1D+Z/xKeQbyGTmMaFBiTFgIlrufw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=U5pGwRcaoX45x6DyjeXrMatNSdSlYyDdzWYZlnFau7x7Hzd0E7qeMQZGd0Q3DhFyk
- Rpv0AsdfDqEpeu4xT3nwKJAad759lCfSU8PRyNQPpys0mfzy8sXAr0JD/fmAekg82r
- sVy6RobmMZzahHSpSpXRV6vvciq3LQYn2qQEhOFpTTmeR0YZo0085uUbEhPshYNA+k
- V4NeG1Qo7DhnYD/piK9QqamA7F7fPxXrlQB8ifdeeMVGCP9GVAd45rmN2RGApRZxiK
- fIqCgyWmeYaIxpDOqVXbyu4AHAeHUId1zOOdnRhkxe5X3c21/i/jjNS8j15pj7CtrZ
- fQ90u6C+e0Zeg==
-Message-ID: <sashiko-outbox-246788@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/36] drm/ttm: Preallocate beneficial-order defrag
- pages outside the lock
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-11-matthew.brost@intel.com>
-References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-11-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
+ s=k20260515; t=1796255900;
+ bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc;
+ b=lKhpEf1tV2BvQcIA7GARFFmlWqTM8lacb+YHFNQlJ1KTv19/z3P4Exl9PeXaybs2P
+ yaHJI5AfxAqkU6o+SL1wA7Y+Q7tPRSY8Ne7fDhK8zwAsAfN4GK8HYXnTWCJWhFRJq7
+ o3AQwwfnR+pLwNHAdFfnG2b/5gLODHiYM29r3fn4bQUp+mtrIVlcPUKv1AKuPKGBQ5
+ UJxSsDmPQK1/S4r7sjv6qOueQg1S1lIGsJIBU7ylprN4EyFH2INocN6ESnp+Y//K/c
+ od6GyN9Hfu8hzJFy4Oh0oxIpxH8230bO35lCXyMveqwoBVG34uOQjQoIaoo4GwMSUE
+ QjaSgb43y2tdA==
+Received: by mail-dl1-f42.google.com with SMTP id
+ a92af1059eb24-15ea896ddc8so22177835c88.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:58:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErEJRRrL3ErHI6+7QH50SbxBt5OrSILCQy366X2YkZ3Ukuk9eD+XXPeioLNwkRTCzyr/7AaCknchZcM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8abKmNnP2Gwagv6TpTf/kzKfxXTNCOwroeCTm1uYg4HPq3lBDZ
+ HXWbsp7mO4kiBXJ3RhbUYWldpEqTVZxnfI7goCOrOtU9VSxyFHwTDeIWoumlQxppxwYHnfAFB0S
+ wUHEwei9+Zks+xk8SUHLANwLILwYioQ==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id
+ a92af1059eb24-1b556898c1bmr42042608c88.15.1796255899401; Wed, 02 Dec 2026
+ 15:58:19 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261119171053.1537233-1-irogers@google.com>
+In-Reply-To: <20261119171053.1537233-1-irogers@google.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Wed, 2 Dec 2026 23:57:51 +0000
+X-Gmail-Original-Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+X-Gm-Features: Aa3M54oGpVJjq_FhI_909e4W8rQYCQ1Gbv1B6Tt-YytXq7STHZvNbW_JQOXzZt4
+Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: Initialize ret in
+ mtk_drm_of_ddp_path_build()
+To: Ian Rogers <irogers@google.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ dri-devel@lists.freedesktop.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
+ Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:57:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,99 +71,40 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/ttm: stale beneficial-order failure flag on resumed restore
-  in ttm_pool_restore_and_alloc()
---
+Ian Rogers <irogers@google.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=E6=97=
+=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:10=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> of_graph_is_present() returns true when a port or ports node exists in
+> Device Tree even if it has zero enabled endpoint children. In that
+> case, for_each_endpoint_of_node() in mtk_drm_of_ddp_path_build()
+> executes zero iterations and 'if (ret)' evaluates an uninitialized
+> stack variable, aborting probe with stack garbage.
+>
+> Initialize ret to 0.
+>
+> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
+> build. Verified by building drivers/gpu/drm/mediatek/mtk_drm_drv.o
+> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
+> runtime-tested on MediaTek SoC hardware.
 
-commit 5e2ee65385b61ac88536ccf836b08b653cbf5979
-Author: Matthew Brost <matthew.brost@intel.com>
+Applied to mediatek-drm-fixes [1], thanks.
 
-drm/ttm: Preallocate beneficial-order defrag pages outside the lock
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
 
-This commit adds out-of-lock preallocation of beneficial-order pages for
-TTM defragmentation moves and records the number of sub-optimal pages on
-each ttm_tt at populate time.
+Regards,
+Chun-Kuang.
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 79538d776dde3..fa76f880d5632 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-[ ... ]
-> @@ -1384,7 +1628,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *poo=
-l, struct ttm_tt *tt,
->  		gfp_t gfp =3D GFP_KERNEL | __GFP_NOWARN;
-> =20
->  		tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> -		ttm_pool_alloc_state_init(tt, &alloc);
-> +		ttm_pool_alloc_state_init(pool, tt, &alloc);
->  		if (ctx->gfp_retry_mayfail)
->  			gfp |=3D __GFP_RETRY_MAYFAIL;
-> =20
-> @@ -1414,11 +1658,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *p=
-ool, struct ttm_tt *tt,
->  			kfree(tt->restore);
->  			tt->restore =3D NULL;
-> =20
-> +			tt->nr_suboptimal_pages =3D alloc.nr_suboptimal_pages;
->  			return 0;
->  		}
->  	}
-> =20
-> -	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-> +	ret =3D __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-> +	if (!ret)
-> +		tt->nr_suboptimal_pages =3D alloc.nr_suboptimal_pages;
-> +
-> +	return ret;
->  }
-
-[Severity: Low]
-Can a resumed restore finish with TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED set
-on tt->page_flags while tt->nr_suboptimal_pages is 0?
-
-During a restore, ttm_pool_iter_lower_order() sets
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED directly on tt->page_flags before the
-lower-order fallback chunk is allocated, restored, and committed to
-restore->snapshot_alloc.  If ttm_pool_restore_commit() is then interrupted
-at restore->restored_pages =3D=3D 0, it frees the uncommitted fallback page
-without advancing restore->snapshot_alloc:
-
-drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_restore_commit() {
-    ...
-	if (ret) {
-		if (!restore->restored_pages) {
-			dma_addr_t *dma_addr =3D alloc->dma_addr ? &restore->first_dma : NULL;
-
-			ttm_pool_unmap_and_free(restore->pool, restore->alloced_page,
-						dma_addr, restore->page_caching);
-			restore->restored_pages =3D nr;
-		}
-		return ret;
-	}
-    ...
-}
-
-When ttm_pool_restore_and_alloc() is called again to resume, it reloads
-restore->snapshot_alloc without clearing
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  If the resumed pass then succeeds at
-the beneficial order, the restore completes with
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED still set and tt->nr_suboptimal_pages
-=3D=3D 0, causing drivers to repeatedly queue an already optimal BO for
-defragmentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D10
+>
+> Fixes: 4c932840db1d ("drm/mediatek: Implement OF graphs support for displ=
+ay paths")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
