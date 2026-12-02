@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8F3606A699
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA9B606A681
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W3TpebaC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lj27PKvI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 323EC10FF06;
-	Wed,  2 Dec 2026 08:34:13 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010006.outbound.protection.outlook.com [52.101.201.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2845310FF06
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 08:34:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3254210FF09;
+	Wed,  2 Dec 2026 08:34:20 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013034.outbound.protection.outlook.com
+ [40.93.196.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0622E10FF09
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 08:34:14 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hXbZxXr+DXOnG/d5PbUHmLX/3IVLaU+8IoX7Kjv3ZSsBZicWTYTTOxN53u9j4oOJcOzGtKYOZVfvj7ZZgOLXgXTC+jFUCz+p33HhmQjT9YYqf60gSJzwppkXqNmbsFA+DMaNUyv8n40hGO2VWTJ+H7X7ZxFsZPDlT/iShiK5m847OlPZB+/np6u+BXHY/YfzhQJqlqAlyU8KC4S2zMfDxdSOnFDDCaCiGmIqZXufJo81w4xl4CnbKRQT80AeGwGz7+l6Wo3cnlj0jhcodPa4ystvsRWvXTivXxkWzM+6BqmPWVfkFNCKvLdlppDBwepkPyJ/cbJnidTSKseyGONA6w==
+ b=ZnG0zjX6iSN1BqJyXPIn1bmfVt39YBdnDmoh1r+HdQyUBn7DRx/+MmR9JzD4qNeLaQwiRLeXXrhaFt7v3SJg6BVvD4xY8UrcZlab4oEk3B6dfk8TnbJrVHqJi93kP/RZootp54lEQsDY2BdqWvj720KagJGX+J8Xave91gf42tZLNob2vtuZx3vMZo7QDqygIesNn4FC84M60CC4fRjvNa7Cc3JgjD/ihhdKGczDrKc8eYpzqnHPhiBnu/a1o75qRdwpFwfTv9tGPdMeiyk1jvzJMvVjb/USfZJdFbw/7t6uJiIe0lWAgrF/+Mi4+8hovOE5z9YOdalLxKDFj63kww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VEqC0bQJ/hMUbHOpbi4PeIH6sfmFxO+Kv1BghKBRAEw=;
- b=hLRS0e7XFJK5/8zt5+ALbCC+SciADLhS7O4Tj8Mmg4S8t3WrfD5/EmRj5oueOEiAlIhDIJiLPCIdsMSliBlpCGpQ+rYpPCaPjr+khu8hIB5Rqkzcu0lqxRc2pbSR1FegG5+rNjiJcUnuh9E3/QXB5VJwlSQX00FN6adoUQZ0/HX0E8eYgORVbPFKn1mWNPwF1YN/corJYS9Rym0lPiamkhrFqESZWL5LM6LiPa9ZKy2TuQTBnuWRvcueZvwKrQmxX8A4VJi9yfSEKjUcxPF/PxheOuNFRi/o5vc6S/oNju7APzvVwr89iGymqSJuRsYkgeFWweb1YbYlqKEegsxS4w==
+ bh=zJp7hwAfgGzyZA00247QBN8ubXWnijfBorzXu4VTmdQ=;
+ b=PLf5IS9/9pXh+M1+n4DAR2RJ/X+fVrHa9+8B6uBAVjqG0Fhv8TJ0SyGnkOORnXoswg0DqlTthlv2hVj1EdUbO4WNsmjozvPrM3aU24f6dlJUsLyeC5qvnqH8Qdx4hdhQLFTihunFfDPaO5MJaCTriPiDQ3lNuTQPm4qx1SmvTclbVjrNsTP9Bh0cY+RPDeNzAwDqlsqJw1AlLT/ragoxrAZ1Xgz7YyD9TqwZamz7qOwUNSF7CzBRmO2hKnTTWHLRLLldkySjBQTCm3PrAAK/g0pmn5iLjKBMFJmILjZuS0pD9IvUZ/Ox4WcMNxVT82woNuIj6obgwRx4uTc353zf6g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VEqC0bQJ/hMUbHOpbi4PeIH6sfmFxO+Kv1BghKBRAEw=;
- b=W3TpebaCUdPt8wdkEDcYPtWrogmpDI9u+UfU2F/uFBOfEAZtr/42Z3ezSfj7wWhiE4yJ+E0yeobuL9JN16mdiBsHMKN180/kQmPZ2Wu68aVy3jwv+dr/OdZoOixK+tb8BxmDbipqZehv1uGHixJJLnshi3qE79KpnthNqT0OnZ01XWi5EamSX8qSjRuF9ryajoUgjtXsDc7enl3b9KbtOVJrjfz1XyEpCuQO8jP/mjh9jvtPFBLWJcBUkRZLlzVGvLpQu9vj3Tk3dBqCJrAIgA8xFu6t/B2+wB1lCsDd2y/E41miYb0UzJWq36E8jqpq14yha/WAKc67nOTe0alaTw==
-Received: from BN9PR03CA0879.namprd03.prod.outlook.com (2603:10b6:408:13c::14)
- by SA3PR12MB7901.namprd12.prod.outlook.com (2603:10b6:806:306::12)
+ bh=zJp7hwAfgGzyZA00247QBN8ubXWnijfBorzXu4VTmdQ=;
+ b=lj27PKvIqQTjzWxO7PTiIaSOnZg5JksP35IO7/oDLe0TjSjFIeWRVjDA0TXf1QlMtPRc64MsTKyNDuT5QcMJ37OkB8t0j9Rmgblsxe7PhEqJeL1orzeK+LQxqFWShk8OpayV9ds3PxsZ1gYDmDgKIg9mjrpzpkRzbOJzXBJjSyKz9cMC/yNTBYe/R0f9Bctk3cuI21+8Mm6XIVVIzcp8gK7f5+WPGYpv6Xo4C/uhn3ERwUvutQdNEQPaA1Eqf0CBWLPUwfLDjdfbGZaldbdWiyAQOLGZuEHD4AJk8YvOeFGczOA5UWNrMQncqIPyLhBT2qEtW0KBED3IX1f6vGmV2w==
+Received: from BN3PR12CA0028.namprd12.prod.outlook.com (2603:10b6:408:2af::20)
+ by MW4PR12MB6851.namprd12.prod.outlook.com (2603:10b6:303:20b::6)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 08:33:45 +0000
-Received: from BN2PEPF0000A98D.namprd04.prod.outlook.com
- (2603:10b6:408:13c:cafe::52) by BN9PR03CA0879.outlook.office365.com
- (2603:10b6:408:13c::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 08:33:43 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 08:33:58 +0000
+Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
+ (2603:10b6:408:2af:cafe::15) by BN3PR12CA0028.outlook.office365.com
+ (2603:10b6:408:2af::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 08:33:57 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160)
+ is 216.228.117.161)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN2PEPF0000A98D.mail.protection.outlook.com (10.167.248.132) with Microsoft
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:33:43 +0000
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:33:57 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:33:26 -0800
+ 2026 00:33:40 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:33:12 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 00:33:26 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -77,9 +78,10 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine table
-Date: Wed, 2 Dec 2026 13:58:29 +0530
-Message-ID: <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Subject: [PATCH v6 06/34] gpu: nova-core: vgpu: initialize runtime parameters
+ after GSP boot
+Date: Wed, 2 Dec 2026 13:58:30 +0530
+Message-ID: <7360a25f34dc2a3d1d435924aa554e52d8eae515.1796191007.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
 References: <cover.1796191007.git.alkumar@nvidia.com>
@@ -91,29 +93,29 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A98D:EE_|SA3PR12MB7901:EE_
-X-MS-Office365-Filtering-Correlation-Id: 15b2767b-d20f-4731-4686-08df504ef9e1
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|MW4PR12MB6851:EE_
+X-MS-Office365-Filtering-Correlation-Id: f69931bf-b2c3-435c-2013-08df504f0205
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|7416014|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261021135927099003|261021121427099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|22082099003|6133799003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: xxpcDBQUTFmLg3k/i+izfmkMfOjPwB43ViIk94XCmwgGNYLznpolCkXspAc0BDf9ANEwi+dtE6au/n7xA6s2ON9UQYh8DUXmspi6jSx4OS84tOb1L7uSTN5tD0S/cAa2PU53YUUabB5RW08SzPr8aGvPxpYBncIbOd+Ya9UdsA4RcwjuYU7L0da4knqML+WV/fMYaadfceuL733/kAfp5amG3EUZa+zghcOiHioaK1K5nk+YnMAxTI2rw8iubTBtVP8nLWDZ43zdp9lFP/wuclnRVTUiajFSkCLG9Y/bq95x6RqGdzgmupDbHKFZbr46P31fZ/SgCeRs6XA7DC4MSJdTNOU5iw+iHFJ1iI4UF4jNgwwtGSEUb36RE/y9CC+hd5Ognp66V69679Vt7HM/PFeseILLjwbq973ZwHvfxpS4hrYzCdoxg1sH0MhYqPA8atoKC40r2obLMvmNIRC7Ye54EFOSSbKN3BHLIxTC2mYYLSPspBxD0AVnmfBbHkulLeExRHJQwXZBnpBYiRfExuG8u+3QmSgzxAkozMDGjRvmYl5UqjS0BOhLXg6oTFJPnsU/PAugt0FmuCo4OJA5C/0QGMANjKZOj2U3ijTA3DV2CIPW6FDnwmDrx2aFUzGU2bxnYq5s+RHctNoKdnfiEXxy6G68n0yzZfJbKmhca5Hw6jCanQaJRjTPUzOX9tQ2iIXm4ZhfYhZGNsajvpJCgw==
-X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(7416014)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261021135927099003)(261021121427099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(6133799003)(18002099003)(11063799006)(3023799007);
+ ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: eZ5gBzgrPNeRPY9HQKVbt0v/6yE03rn7BA/REiCGLXf5mpRggem6TYZqh6aYsNerGJLT71SbL10ZXrJfLEHq8iLemK4j592+rIV3dyQjCTwwTUYAbRD7Gi+JbROFKCBKfIT12rd9tousvM8FGoF2DbZxrxp13Bgf3NMQh3Cc0LZI0QOnm+Lt5suwqgCjQIsepMLrhNX2SeGa88ZCbOMr4tKqHHuS4gQbJEgRNtG7qJET1BjZBoST6PUMW9V8M9SpKLIVpQcZqX9G+kz8sQUdlNOYZQiiDdw1jZ/6y0l5yHewa/8nzPog89iStz+e+pKVZlKtJiZme4D83dTdJw6LRXx+Efxoudq/slWnCzJQ7toFdTLeOKJ22TwtTyORB3oWrB7F4K1bxoo7TKuBip6z47aTl9piS/EglvT6nFytQckYbQpGXCGyYNh0rqJ0RF8OLmFKAL7a1M4N2yENmALoGmo+eKxBJJH2YRyWL0KpwOqjCMmLnbm/Vn+oR2vQssBJuFgEhLRXZnRxCTH6IbJOwEMLEB8KGLYUcdNtvYMO0WEk/IVPm0QawcMRiHHy20Y3kJLML6iG9jHBsdX5G7+LFeVInVs3SOC5mgkke+kk3Ny9yruHOcg6c2oA0whgTosGONxonWxKzRor/gims/+ds+F4vtBkVaOsZBI4qzJM+K1Jd5AqbrY/39QLkpj8+/RsttSvEFd0chF8q7bFqV7sSw==
+X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 4HtaQ7dEAc+QLnn2iTRVlYW1k4wGyakHhvLP/mn/YYDoEb9vMqCS9wDQrk5Evp49HFcT287iRvvBlwn/uUuGMdFuBGUEO7pOojGrzTij4mn1uvSFv9L4vqDW3dtIUq0lsYETYtNwCxiAvo61Ce+9dv9qSufRFmceJ0FsRRoJvfgD2hnBd5XBBcb3J3u8lyg3mU42chCI4bKhiYaPvs5wbVC6DXh7Rjmmwr0tk65+HclHeJWS6fZeOXKnvcAo4udJTNnO6Hb4gIszoJhEtWaUb9jzI3X3UZGS+prSVBTQNSjyK+CpqjhmzIDov0vqdnyqTu9nVn2Osq+2+v4Hpc8v1zw3m6FKaoG1OSkC3MY9rmR+l+DV/1gUBGV1CP4yU5Q5Qfip9SPar5L2GuKLT7WC28KnTNjP7C8GFQq+HWDTv5j6sM9HYy4UlRRwF6olcq+Z
+X-MS-Exchange-AntiSpam-MessageData-0: TnDkiJfBT+i70dLv/qo3cF9oJdqV+UiCzw9OsXv8DsqYH7zmFlO4yQsES6T7xuPqm5/Q37VDvEfIpqrcCtpT2+GvclrDPCSxxD2KElpkC1MCjziWUxCKjuRP5kR9V/lqh+Sd8lEyjm87+NLwQdsilrYe5zalk+XK1jFtyZ72i6pxUaTtobIb6BPmfh5jd4FRRG3thcD7Crm3M5TMwGTFxTLiZl+UehRMwjd7oaJNrHMfVKpSRulmUqZvOHR2aUWOmrCH9yncZeQ2ntyS9W6AYortsrloNgmgy1gerL36+E58+kZdddQ7Doyg+CNd2y1p4RYsPaZdghOLu3Ctxw+LRm8Cs63RFPqMwbvI5IT1gW8DU6mf8fdcJhYrxQFt1dOpGsGedvDfy9U30WqK5IXvlx7cUN9x7khGxFZfaHxC+4K2oU2onUhP3z/RcdABJAh5
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:33:43.8497 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15b2767b-d20f-4731-4686-08df504ef9e1
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:33:57.5036 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f69931bf-b2c3-435c-2013-08df504f0205
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A98D.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF0000005A.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7901
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6851
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,197 +135,184 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GSP_INIT reports the FIFO engine topology used to build the channel map
-for vGPU instances.
+From: Zhi Wang <zhiw@nvidia.com>
 
-Decode the count, GMC IDs and flags into GspStaticInfo and expose
-host-driven engines in firmware FIFO order, retaining repeated IDs.
-Reject counts and indexed entries beyond the driver's 64-entry table
-capacity rather than silently accepting a prefix. An omitted count
-remains zero.
+The vGPU manager needs the VMMU segment size and FIFO engine topology
+returned by a successful GSP boot to divide instance resources.
+
+Construct VgpuManager only for a vGPU-enabled boot. Retain the GPU-owned
+channel pool, the ordered host-driven engine
+list and the VMMU segment size. Expose the existing decoded VMMU value
+from GspStaticInfo at its first consumer, preserving zero when firmware
+omits the key.
+
+Keep the runtime values in the manager for its instance module, and drop
+the manager before the pool and memory resources it borrows.
 
 Cc: Alexandre Courbot <acourbot@nvidia.com>
-Co-developed-by: Zhi Wang <zhiw@nvidia.com>
 Signed-off-by: Zhi Wang <zhiw@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/commands.rs     | 10 +++
- drivers/gpu/nova-core/gsp/commands/gmc.rs |  4 +-
- drivers/gpu/nova-core/gsp/fw/commands.rs  | 77 +++++++++++++++++++++++
- 3 files changed, 90 insertions(+), 1 deletion(-)
+ drivers/gpu/nova-core/gpu.rs              | 22 ++++++++++++--
+ drivers/gpu/nova-core/gsp/commands.rs     |  5 ++--
+ drivers/gpu/nova-core/gsp/commands/gmc.rs |  1 +
+ drivers/gpu/nova-core/gsp/fw/commands.rs  |  2 +-
+ drivers/gpu/nova-core/vgpu.rs             | 36 ++++++++++++++++++++++-
+ 5 files changed, 60 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index 829ef9cea00b..5ad7e90dad5e 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -57,11 +57,14 @@
+         Timer,
+         TimerState, //
+     },
+-    vgpu::VgpuState,
++    vgpu::{
++        VgpuManager,
++        VgpuState, //
++    },
+ };
+ 
+ #[cfg_attr(not(CONFIG_KUNIT = "y"), expect(dead_code))]
+-mod channel;
++pub(crate) mod channel;
+ mod hal;
+ mod regs;
+ 
+@@ -387,6 +390,7 @@ unsafe fn new(
+ #[pin_data]
+ pub(crate) struct Gpu<'gpu> {
+     pub(crate) spec: Spec,
++    vgpu: Option<VgpuManager<'chid_pool>>,
+     /// GSP event interrupt registration, and the enable of its subtree.
+     ///
+     /// Must be kept declared *before* `gsp_resources`, so that the handler is unregistered, and
+@@ -595,6 +599,20 @@ pub(crate) fn new<'a>(
+                     bar1,
+                 )
+             },
++
++            vgpu: {
++                let info = &gsp_resources.boot_result.static_info;
++                match gsp_resources.vgpu_state {
++                    VgpuState::Disabled => None,
++                    VgpuState::Enabled { .. } => Some(VgpuManager::new(
++                        chid_pool.get_ref(),
++                        &info.fifo_engine_list(),
++                        info.vmmu_segment_size,
++                        TOTAL_CHANNELS,
++                    )),
++                }
++            },
++
+         })
+     }
+ 
 diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
-index 985cfc2a958e..8a2fcae05989 100644
+index 8a2fcae05989..46fdc79e91bb 100644
 --- a/drivers/gpu/nova-core/gsp/commands.rs
 +++ b/drivers/gpu/nova-core/gsp/commands.rs
-@@ -11,6 +11,8 @@
+@@ -11,7 +11,7 @@
  
  use kernel::prelude::*;
  
-+use super::fw::commands::FifoEngineList;
-+
+-use super::fw::commands::FifoEngineList;
++pub(crate) use super::fw::commands::FifoEngineList;
+ 
  /// The static GPU configuration, which GSP-RM reports in reply to [`GspInit`](gmc::GspInit).
  pub struct GspStaticInfo {
-     gpu_name: [u8; Self::MAX_GPU_NAME_LEN],
-@@ -23,6 +25,8 @@ pub struct GspStaticInfo {
+@@ -25,6 +25,8 @@ pub struct GspStaticInfo {
      pub(crate) usable_fb_regions: KVec<Range<u64>>,
      /// Exclusive end of the FB physical address space.
      pub(crate) total_fb_end: u64,
-+    /// Host-driven engines in firmware FIFO order.
-+    fifo_engine_list: FifoEngineList,
++    /// VMMU segment size in bytes, or zero if GSP-RM omitted it.
++    pub(crate) vmmu_segment_size: u64,
+     /// Host-driven engines in firmware FIFO order.
+     fifo_engine_list: FifoEngineList,
  }
- 
- /// Error type for [`GspStaticInfo::gpu_name`].
-@@ -63,6 +67,12 @@ pub fn gpu_short_name(&self) -> Result<&str, GpuNameError> {
-             .map_err(GpuNameError::InvalidUtf8)
+@@ -68,7 +70,6 @@ pub fn gpu_short_name(&self) -> Result<&str, GpuNameError> {
      }
  
-+    /// Returns the host-driven engines in their firmware FIFO order.
-+    #[expect(dead_code)]
-+    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
-+        self.fifo_engine_list
-+    }
-+
-     /// Returns the total usable VRAM size in bytes, i.e. the summed lengths of all usable FB
-     /// regions.
-     pub fn vram_size(&self) -> u64 {
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    #[expect(dead_code)]
+     pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+         self.fifo_engine_list
+     }
 diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-index 27bd67fbe93e..4f813a780d1b 100644
+index 4f813a780d1b..14e04db90594 100644
 --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
 +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-@@ -144,7 +144,8 @@ impl MessageFromGsp for GspStaticInfo {
-     /// # Errors
-     ///
-     /// - `EINVAL` if the payload is not a whole number of NVKV words, if the stream is malformed
--    ///   or omits a required key, or if GSP-RM reported no framebuffer region.
-+    ///   or omits a required key, if GSP-RM reported no framebuffer region, or if the FIFO engine
-+    ///   count or indexed entries exceed the supported table capacity.
-     /// - `ENOMEM` if the words or the decoded regions cannot be allocated.
-     fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Self> {
-         let bytes = payload.flush_into_kvec(GFP_KERNEL)?;
-@@ -183,6 +184,7 @@ fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Se
-             bar1_pde_base: reply.bar1_pde_base(),
+@@ -185,6 +185,7 @@ fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Se
              usable_fb_regions,
              total_fb_end: reply.total_fb_end().ok_or(EINVAL)?,
-+            fifo_engine_list: reply.fifo_engine_list(),
+             fifo_engine_list: reply.fifo_engine_list(),
++            vmmu_segment_size: reply.vmmu_segment_size,
          })
      }
  }
 diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
-index 06dccfbaa4a5..0396160dc8d9 100644
+index 0396160dc8d9..55ea78ab6cc3 100644
 --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
 +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-@@ -22,8 +22,10 @@
-             nvkv_decode,
-             nvkv_encode,
-             Accumulated,
-+            DecoderValue,
-             Encodable,
-             Encoder,
-+            Indexed,
-             Key,
-             Required,
-             TruncatingArray, //
-@@ -322,6 +324,52 @@ pub(crate) fn new(ctx: &GspBootContext<'_, '_>) -> Result<Self> {
- 
- // Decode:
- 
-+const MAX_FIFO_ENGINES: usize = 256;
-+
-+/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
-+const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
-+
-+/// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
-+///
-+/// # Invariants
-+///
-+/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
-+#[derive(Copy, Clone)]
-+pub(crate) struct FifoEngineList {
-+    gmc_ids: [u32; MAX_FIFO_ENGINES],
-+    count: usize,
-+}
-+
-+impl FifoEngineList {
-+    #[expect(dead_code)]
-+    pub(crate) fn gmc_ids(&self) -> &[u32] {
-+        // PANIC: The type invariant bounds `count` by the array capacity.
-+        &self.gmc_ids[..self.count]
-+    }
-+}
-+
-+/// A FIFO engine count that fits the supported tables.
-+///
-+/// # Invariants
-+///
-+/// The count is at most [`MAX_FIFO_ENGINES`].
-+#[derive(Default)]
-+struct FifoEngineCount(usize);
-+
-+impl TryFrom<DecoderValue<'_>> for FifoEngineCount {
-+    type Error = Error;
-+
-+    fn try_from(value: DecoderValue<'_>) -> Result<Self> {
-+        let count = crate::num::u32_as_usize(u32::try_from(value)?);
-+        if count > MAX_FIFO_ENGINES {
-+            Err(EINVAL)
-+        } else {
-+            // INVARIANT: The count was checked against the table capacity above.
-+            Ok(Self(count))
-+        }
-+    }
-+}
-+
- // Should decode with UnknownKeyPolicy::Ignore.
- nvkv_decode! {
-     /// Schema for the `GSP_INIT` response.
-@@ -332,6 +380,9 @@ pub(crate) struct GspInitResponseSchema => GspInitResponse {
-         fb_regions: Accumulated<FbRegionSchema>,
-         bar1_pde_base: Required<Key<u64, 0x1020>>,
-         vmmu_segment_size: Key<u64, 0x1050>,
-+        fifo_engine_count: Key<FifoEngineCount, 0x0500>,
-+        fifo_engine_gmc_ids: Indexed<u32, MAX_FIFO_ENGINES, 0x0501>,
-+        fifo_engine_flags: Indexed<u32, MAX_FIFO_ENGINES, 0x0502>,
-     }
- }
- 
-@@ -343,6 +394,9 @@ pub(crate) struct GspInitResponse {
+@@ -393,7 +393,7 @@ pub(crate) struct GspInitResponse {
+     gpu_gid: ArrayVec<u8, { GspStaticInfo::GID_LEN }>,
      fb_regions: KVVec<FbRegion>,
      bar1_pde_base: u64,
-     vmmu_segment_size: u64,
-+    fifo_engine_count: FifoEngineCount,
-+    fifo_engine_gmc_ids: [u32; MAX_FIFO_ENGINES],
-+    fifo_engine_flags: [u32; MAX_FIFO_ENGINES],
- }
+-    vmmu_segment_size: u64,
++    pub(crate) vmmu_segment_size: u64,
+     fifo_engine_count: FifoEngineCount,
+     fifo_engine_gmc_ids: [u32; MAX_FIFO_ENGINES],
+     fifo_engine_flags: [u32; MAX_FIFO_ENGINES],
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index c59e7d2f933c..eb76eb9913c4 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -14,7 +14,11 @@
+         Fsp,
+         VgpuMode, //
+     },
+-    gpu::Chipset, //
++    gpu::{
++        channel::ChannelIdPool,
++        Chipset, //
++    },
++    gsp::commands::FifoEngineList, //
+ };
  
- impl GspInitResponse {
-@@ -396,6 +450,29 @@ pub(crate) fn total_fb_end(&self) -> Option<u64> {
-             .checked_add(1)
+ mod hal;
+@@ -81,3 +85,33 @@ fn query_state(
+         }
      }
- 
-+    /// Returns the host-driven engines in their firmware FIFO order.
-+    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
-+        // INVARIANT: The list starts empty and appends at most one ID per supported input slot.
-+        let mut fifo_engine_list = FifoEngineList {
-+            gmc_ids: [0; MAX_FIFO_ENGINES],
-+            count: 0,
-+        };
-+        for (&gmc_id, &flags) in self
-+            .fifo_engine_gmc_ids
-+            .iter()
-+            .zip(&self.fifo_engine_flags)
-+            .take(self.fifo_engine_count.0)
-+        {
-+            if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
-+                // PANIC: At most one slot is filled per input, and the input has at most
-+                // MAX_FIFO_ENGINES entries, so the next retained ID always fits.
-+                fifo_engine_list.gmc_ids[fifo_engine_list.count] = gmc_id;
-+                fifo_engine_list.count += 1;
-+            }
-+        }
-+        fifo_engine_list
-+    }
+ }
 +
-     /// Returns the BAR1 page directory entry base address.
-     pub(crate) fn bar1_pde_base(&self) -> u64 {
-         self.bar1_pde_base
++/// Runtime resources for an enabled vGPU boot.
++pub(crate) struct VgpuManager<'gpu> {
++    #[expect(dead_code)]
++    chid_pool: &'gpu ChannelIdPool,
++    /// VMMU segment size in bytes, or zero if GSP-RM omitted it.
++    #[expect(dead_code)]
++    vmmu_segment_size: u64,
++    #[expect(dead_code)]
++    total_channels: u32,
++    #[expect(dead_code)]
++    fifo_engine_list: FifoEngineList,
++}
++
++impl<'gpu> VgpuManager<'gpu> {
++    /// Retains runtime parameters from a completed vGPU-enabled GSP boot.
++    pub(crate) fn new(
++        chid_pool: &'gpu ChannelIdPool,
++        fifo_engine_list: &FifoEngineList,
++        vmmu_segment_size: u64,
++        total_channels: u32,
++    ) -> Self {
++        Self {
++            chid_pool,
++            vmmu_segment_size,
++            total_channels,
++            fifo_engine_list: *fifo_engine_list,
++        }
++    }
++}
