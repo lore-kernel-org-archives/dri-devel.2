@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F5606A339
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD1D606A32F
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qfu79lpa
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v/+pJSje
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC2B91122A8;
-	Wed,  2 Dec 2026 15:09:52 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B8561122A8
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:09:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DEA5911228B;
+	Wed,  2 Dec 2026 15:10:02 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A9A191122B7
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:09:56 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id C8C86C01336;
- Wed,  2 Dec 2026 15:09:56 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 7CC711A180F;
+ Wed,  2 Dec 2026 15:09:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id C3E2D6075F;
- Wed,  2 Dec 2026 15:09:45 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 49C0B6075F;
+ Wed,  2 Dec 2026 15:09:55 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 42DA811EA1BEC; Wed, 02 Dec 2026 16:09:37 +0100 (CET)
+ with ESMTPSA id 3FBF711EA1BF3; Wed, 02 Dec 2026 16:09:43 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796224182; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796224189; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=spXOf1kJDtgClXNoQlNEaof3tBmAEN5ZsIgLIeOrAGI=;
- b=Qfu79lpaU/rmzhXYhzSX7Fhffrmf8HElKVV/t9r/k2nbprKjPeQFIYiu7yZKdIDNVoM/V5
- sN5f8/mRdMrk5XsFQ4wIC+Mk+x838ihJhanWfjOmvu/5XUvQw5CKNFAB7hzA7c31KClko0
- Z2/WVGKQTmA6mOpqrFOSSRwQhygg/cI0B0lC/9Mflf0tPFnbjpxqN6frjRDcWOCLPIQBQH
- ueTnSvframhcD1pjcsaYcMztoi9bxyaxueQJw4DPcybajJHZoDZlTNraG5anUu7UUQ6F9h
- RqrJekJ+Qyh8RfKAVAwg3XqlUUvOLfNJAoPLZM5Fyv5RGpCQbz0w2HOzDBm0UQ==
+ bh=Rn4BomQj/ReS3fq0p3z30mWwVHGm3Qjez62AooL1lLc=;
+ b=v/+pJSjeXISj4O9CPCXx7vMUtBEacO/D8WsISuzXSVxuRxWngPRi28a25GxxVprq5UMceR
+ /VI71YAbjOy0PIlnsEveH0HJWvU/y1KQX2q6g7EmaRXCU4oiZJ8myEUnsfRa1JAeg4hzpX
+ U37LGkd5yOVPlaUkNbF7n3uXuoThpVshMPibwGva0L9PBjF8tF2af3qk31dYVCtai4r9ML
+ ab93uRLfpY4ct0lKql9QKIgVe6ZyWNx8eVHvTn8PQX2dZO23fpz8tHMeOltLLbKmNW6oKQ
+ Px/OjcXrTmk50e1Co+Cc58hLRZdqBTkB+F/S7TYXrCSFRTGRyKfaAkjfek/Dwg==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:50 +0100
-Subject: [PATCH v2 05/22] phy: cadence-torrent: make cdns,num-lanes
- optional again
+Date: Wed, 02 Dec 2026 16:08:51 +0100
+Subject: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register
+ address
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-5-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-6-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -66,7 +66,7 @@ Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- stable@vger.kernel.org
+ Dmitry Guzman <Dmitry.Guzman@mobileye.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -88,45 +88,35 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make the cdns,num-lanes property optional again by defaulting to 4 lanes
-when it is absent from the PHY node, restoring the behavior before it
-was made mandatory in a previous commit.
+From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
 
-Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
+The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
+According to the datasheet, the correct address is 0x01E6.
+
+Fix the register address value by replacing `0x01E5` with `0x01E6`.
+
+Fixes: 6bcf3cb30037 ("phy: cadence-torrent: Add support for PHY multilink configuration")
 Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
+[Benjamin: Commit message reformulated]
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 1e178aa2ffd7..42d60102c0f8 100644
+index 42d60102c0f8..9b3ae73c4d78 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -27,6 +27,7 @@
- #define REF_CLK_100MHZ		100000000
- #define REF_CLK_156_25MHZ	156250000
- 
-+#define DEFAULT_NUM_LANES	4
- #define MAX_NUM_LANES		4
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
- 
-@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_child;
- 		}
- 
--		if (of_property_read_u32(child, "cdns,num-lanes",
--					 &cdns_phy->phys[node].num_lanes)) {
--			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
--				child->full_name);
--			ret = -EINVAL;
--			goto put_child;
--		}
-+		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
-+		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
- 
- 		total_num_lanes += cdns_phy->phys[node].num_lanes;
- 
+@@ -217,7 +217,7 @@
+ #define RX_DIAG_DFE_AMP_TUNE_2		0x01E2U
+ #define RX_DIAG_DFE_AMP_TUNE_3		0x01E3U
+ #define RX_DIAG_REE_DAC_CTRL		0x01E4U
+-#define RX_DIAG_NQST_CTRL		0x01E5U
++#define RX_DIAG_NQST_CTRL		0x01E6U
+ #define RX_DIAG_SIGDET_TUNE		0x01E8U
+ #define RX_DIAG_PI_RATE			0x01F4U
+ #define RX_DIAG_PI_CAP			0x01F5U
 
 -- 
 2.56.1
