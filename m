@@ -2,43 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD24E606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD5B606A68B
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 12:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltSpPlIy
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ju2VRXKI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26E4710E92B;
-	Wed,  2 Dec 2026 11:54:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E947C10E92B
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9DAA641946;
- Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8361F000C1;
- Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796212455;
- bh=Am3Lv1Z5jqFM/Jkg8fvJyBL05k6aNCZRFIpghVwIMeE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ltSpPlIy+QF3oxKwt7JaxDje8Upg0rcqDOeejAW5FGHUhpTFjG3t2Hnc7UPuy5c1F
- L2PkHrni45nCDRpHAawuxkel1GqZrl3BrEq96U98p5kxBUKPEbEgvx3hKJhUxGDblS
- 8PmHnNapK5WDrPOoynL474xkkcJwDEeta60qhBmYtE8FkScfUNPdIO7+njzzgMKti0
- vHYq0dby6qPM6kTu2BA4N0aAMajE2sqbmem1nMc+wjQyz7pE32N46zrBh/h+IocYgu
- s15EEELfhrO97xu1lTmyjzjuU2Ny1J1H5ziUTyTb0386QHdiSnr4tnCAckudsahp/N
- 1643eJLNVgRUQ==
-Message-ID: <sashiko-outbox-245642@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/9] rust: DmaFence: Replace is_signaled() with status()
-To: "Philipp Stanner" <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org, ojeda@kernel.org,
- gary@garyguo.net
-In-Reply-To: <20261202113914.1660411-8-phasta@kernel.org>
-References: <20261202113914.1660411-2-phasta@kernel.org>
- <20261202113914.1660411-8-phasta@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:54:14 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D47E10E161;
+	Wed,  2 Dec 2026 12:02:12 +0000 (UTC)
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com
+ [209.85.215.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2996810E161
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 12:02:06 +0000 (UTC)
+Received: by mail-pg1-f182.google.com with SMTP id
+ 41be03b00d2f7-cdac6d19ddaso5449615a12.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 04:02:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1796212926; x=1796817726; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=BHqR9BEIVwwHccRp2eVTohk7UqTmMflgaYwny2fotbQ=;
+ b=Ju2VRXKIQeqmny7A2Bc+hN20hS3xMTcngUNqgvFa3xaa5yPT0BhJStWOUgo+82/73V
+ +i5uway6mLavELCW56gVQ71eE94MeCW+n+NTjUZJI2Zf5eC3ushn8llDbuMW+PFqhC89
+ XehUIhpvUMX1qLPDRO+eUKOo7xVnOoMaFxkUXi/rPEpGx3HWLp2NP7mx9HFIUAOr8PxL
+ L27A+PEhcN+QC7KK4nkf2oAu/euL0lcaMBIPyrNixpcmJoM2KJvWGCRsUQZcL8+hM2Fc
+ YTYGU7f2N0gN5ez3IAmF9pl0i0gMql/BfUbB+wuKRLlkLdBtvTZKkhjA+Zrmr8qBuKVS
+ x0Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796212926; x=1796817726;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=BHqR9BEIVwwHccRp2eVTohk7UqTmMflgaYwny2fotbQ=;
+ b=iswzqJisQ5M/6jmTsXpK7h6YHw6PqZlpjQ4as5G8e+uvSbCXzCBhmL/tx7VUo1qGPr
+ vHcx70Y+xaN8Pr5Hg3igUJydwl7FQ5jRJxWJ8FOdAWZaK+6Xc3O1lTfGt+FyeoV+0PRV
+ 778KggiPDP73LHW8uOzFclQ8B/6XYL6kPGi54nfGcioq8lK1OGeB/7cex1PZQBlXeEUu
+ I71QLfqL0c7HQlXCMKgyZ0xcgdXilUsQs1+7FseXqbNclnHMKgmH/t4sljimXwDDaNht
+ Y2Qm3mFlW0PpEsCScqyPxbz0vv6HCbHnyK3SVEcb9DzSTAYfGgJNa3d6ehQX16ZyRIW1
+ YYTQ==
+X-Gm-Message-State: APuU4Z9QzNhOk+Qfhp4RVlPPiWOVCboPxVBYSWqQsiEGyOl8VvMqDOVk
+ R9c7Ayu6kePBA0zJCEmvYwLb0TZch6rbWhx4oWZvyr1bddfEE+oLqClVQVDvZn0ZHA4k3Nev5gh
+ 9UUUwDcM=
+X-Gm-Gg: AZFdTZdUpEMpKVvZ8KOKmQUUnbsu/5ozZofQIGr4r9c52E39nMizpI06Kfmu/hFHjDD
+ hQXnhEaj6nRBEnolEIUb4TdGYFIzOQ/aKXYFGg4vlnXEgqwF06pT+LsFhoM++ace+n8emxd/W33
+ Llsl/WGEoyygVqMkvvTuuR1H9mxRafBIkmThcWEw1vR6YwfDLfqRcwYNiyoMHARcUcqtcpC4DpY
+ VzHrjZe2gFH7F5Z5J7LDoAM+ySrZlFvKbG305Es1M6B74Pm9rk3n0609Yu7wtvAvu3lFwUjZmGO
+ DF4dFMYgnouQbDQexexKM2Sxp3aKlcwjSZBTMGw35xCqwa1pIOOO6wdF3kphRqOBgLQ7Pn/+vqr
+ 8aVcYUzMzCrAV7Kj3HBmsI0Onaq/T/JG326gWCN6cQ+GJuadrJU+K8bZA7Q6CUieIu6ZJY8ItSc
+ 0b4A0Ph8g+YYJeAriaH54aRorVWVWM9cmzveNHlQZ/87em45XNWzsqPbnc/y0W70eo0YsADwNmH
+ ClPLyPBL5SRC71Pf3DWXiaaEMxePLvF8CoDHHOXgwmSHpWPiNR2CL3jLOVOIWvLmt+tsTNM5Vqg
+ CPJNYFXjSoykearscn+uZrFktzbBe8QN5825W2V3/vsCnlgnRE5xWt7iTT60ogI=
+X-Received: by 2002:a17:90a:d2cf:b0:3b0:92b2:2e74 with SMTP id
+ 98e67ed59e1d1-3b41c994355mr35866747a91.62.1796212925361; 
+ Wed, 02 Dec 2026 04:02:05 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5b59f520bsm3328981a91.15.2026.12.02.04.02.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 04:02:04 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: dri-devel@lists.freedesktop.org
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, linux-kernel@vger.kernel.org,
+ Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Subject: [PATCH] drm/edid: prefer highest refresh mode within native
+ resolution on eDP
+Date: Wed,  2 Dec 2026 20:01:53 +0800
+Message-Id: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,217 +83,113 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] rust: dma_fence: payload leak in DriverFence::drop() dropping
-  NonNull wrapper
-- [Medium] rust: dma_fence: unordered error read and dropped lock in
-  Fence::status()
-- [Low] rust: dma_fence: unused must_use Poll<()> from status? in
-  DriverFence doctest
-- [Low] rust: dma_fence: missing #[inline] on Fence::status() and
-  Fence::__status()
---
+From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
 
-commit f56e1b83c890ce88ce5d8586f8dbd63eb0c3c0e7
-Author: Philipp Stanner <phasta@kernel.org>
+Some eDP panels advertise the same native resolution at multiple refresh
+rates, but mark the lowest refresh rate (typically 60Hz) as the preferred
+mode in their EDID. The panel is capable of multi-refresh-rate operation
+and is meant to be driven at its highest refresh rate by default, so the
+kernel hands userspace a preferred mode below the panel capability. The
+compositor then picks a non-preferred mode, or keeps the panel at its
+lowest refresh rate until userspace makes an explicit choice.
 
-rust: DmaFence: Replace is_signaled() with status()
+Re-point DRM_MODE_TYPE_PREFERRED to the mode with the highest vertical
+refresh rate among the modes sharing the resolution of the original
+preferred mode, for eDP connectors. This keeps the native resolution
+selected by the EDID untouched, and only resolves which refresh rate
+within that resolution is reported as preferred. The mode ordering and
+the panel fixed-mode anchor userspace sees then match the panel's
+capability.
 
-This commit replaces Fence::is_signaled() with Fence::status() returning
-Poll<Result> so callers also check whether a signaled fence completed with
-an error, and updates the DriverFence documentation example accordingly.
+This mirrors what vendors ship as an EDID override for such panels, but
+handles it generically in the kernel so panels cannot regress on a
+factory EDID update.
 
-> diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_f=
-ence.rs
-> index f3889994e69d3..931d3a084e452 100644
-> --- a/rust/kernel/dma_buf/dma_fence.rs
-> +++ b/rust/kernel/dma_buf/dma_fence.rs
-[ ... ]
-> @@ -503,39 +504,34 @@ unsafe impl Send for Fence {}
->  unsafe impl Sync for Fence {}
-> =20
->  impl Fence {
-> -    /// Check whether the fence was signaled at the moment of the functi=
-on call.
-> +    /// Query a fence's error code and turn it into a [`Result`].
->      ///
-> -    /// Note that this can return `true` for a [`Fence`] whose [`DriverF=
-ence`]
-> -    /// has not yet been dropped. The reason is that the fence ops callb=
-acks can
-> -    /// cause the fence to get signaled by the C backend.
-> -    #[inline]
-> -    pub fn is_signaled(&self) -> bool {
-> -        // We should not use `dma_fence_is_signaled_locked()` here, beca=
-use
-> -        // according to the C backend's recommendations, that function is
-> -        // problematic and we should avoid calling that function with a =
-lock
-> -        // held.
-> -
-> -        // SAFETY: Inner `fence` is valid because `self` is valid.
-> -        let ret =3D unsafe { bindings::dma_fence_is_signaled(self.as_raw=
-()) };
-> -
-> -        // To be as robust as possible for the future we guarantee that =
-an API
-> -        // caller can 100% rely on the signaling being completed (i.e., =
-all
-> -        // fence callbacks ran), so we have to take the lock.
-> -        //
-> -        // The reason is that the C dma_fence backend currently does not
-> -        // carefully synchronize the `dma_fence_is_signaled()` function =
-with the
-> -        // proper spinlock. This can lead to the function returning `tru=
-e` while
-> -        // fence callbacks are still being executed. This can be mitigat=
-ed by
-> -        // guarding the entire function with the spinlock.
-> -        //
-> -        // The fundamental reason is that the C backend currently does g=
-uard
-> -        // setting of the fence's signaled-bit with the fence's spinlock=
-, but
-> -        // reading is done locklessly.
-> -        //
-> -        // See commit c8a5d5ea3ba6a.
-> -        let _ =3D self.lock();
-> +    /// # Safety
-> +    ///
-> +    /// The caller must only call this on fences that are already signal=
-ed. It
-> +    /// must be ensured that this is ordered properly against checking o=
-f the
-> +    /// signaled status (fence->signaled bit).
-> +    unsafe fn __status(&self) -> Result {
-> +        // SAFETY: Safe by the function's safety requirements.
-> +        let res =3D unsafe { (*self.as_raw()).error };
-> +
-> +        to_result(res)
-> +    }
-> =20
-> -        ret
-> +    /// Query a fence's status at the moment of the function call.
-> +    ///
-> +    /// If it is signaled, return the fence's result, i.e., determine if=
- it was
-> +    /// signaled with an error.
-> +    pub fn status(&self) -> Poll<Result> {
-> +        // SAFETY: `self` is valid.
-> +        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
-> +            // SAFETY: The fence is signaled. The C backend ensures orde=
-ring.
-> +            let status =3D unsafe { self.__status() };
-> +
-> +            return Poll::Ready(status);
-> +        }
-> +
-> +        Poll::Pending
->      }
+Tested on eDP panels that report a 60Hz preferred timing while also
+supporting 120Hz at the same native resolution: userspace now reports
+the 120Hz mode as preferred.
 
-[Severity: Medium]
-Does dma_fence_is_signaled() actually provide the memory ordering that
-__status() requires before reading (*self.as_raw()).error?
+Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+---
+ drivers/gpu/drm/drm_edid.c | 50 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
-On the fast path, dma_fence_is_signaled() calls
-dma_fence_test_signaled_flag(), which is a plain test_bit() with no
-acquire barrier or lock:
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..e8a6bdc00e32 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -3076,6 +3076,53 @@ static void edid_fixup_preferred(struct drm_connector *connector)
+ 	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
+ }
+ 
++/*
++ * Walk the mode list for connector and re-point the preferred status to the
++ * mode with the highest vertical refresh rate among the modes that share the
++ * resolution of the current preferred mode.
++ */
++static void edid_fixup_preferred_max_vrefresh(struct drm_connector *connector)
++{
++	struct drm_display_mode *cur_mode, *preferred_mode;
++	int hdisplay, vdisplay;
++
++	if (list_empty(&connector->probed_modes))
++		return;
++
++	preferred_mode = list_first_entry(&connector->probed_modes,
++					  struct drm_display_mode, head);
++	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
++		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
++			preferred_mode = cur_mode;
++			break;
++		}
++	}
++
++	hdisplay = preferred_mode->hdisplay;
++	vdisplay = preferred_mode->vdisplay;
++
++	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
++		if (cur_mode->hdisplay != hdisplay || cur_mode->vdisplay != vdisplay)
++			continue;
++
++		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
++	}
++
++	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
++		if (cur_mode->hdisplay != hdisplay || cur_mode->vdisplay != vdisplay)
++			continue;
++
++		if (drm_mode_vrefresh(cur_mode) > drm_mode_vrefresh(preferred_mode))
++			preferred_mode = cur_mode;
++	}
++
++	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
++
++	drm_dbg_kms(connector->dev, "[CONNECTOR:%d:%s] preferred mode: "
++		    DRM_MODE_FMT "\n", connector->base.id, connector->name,
++		    DRM_MODE_ARG(preferred_mode));
++}
++
+ static bool
+ mode_is_rb(const struct drm_display_mode *mode)
+ {
+@@ -7242,6 +7289,9 @@ static int _drm_edid_connector_add_modes(struct drm_connector *connector,
+ 	    drm_edid_has_internal_quirk(connector, EDID_QUIRK_PREFER_LARGE_75))
+ 		edid_fixup_preferred(connector);
+ 
++	if (connector->connector_type == DRM_MODE_CONNECTOR_eDP)
++		edid_fixup_preferred_max_vrefresh(connector);
++
+ 	return num_modes;
+ }
+ 
+-- 
+2.34.1
 
-include/linux/dma-fence.h:dma_fence_test_signaled_flag() {
-	return test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags);
-}
-
-Because a branch on test_bit() only creates a control dependency, which
-does not order load-to-load, a weakly-ordered CPU can reorder the
-non-atomic read of fence->error in __status() ahead of the read of
-fence->flags:
-
-CPU0                              CPU1
-DriverFence::signal(Err(...))     Fence::status()
-  dma_fence_lock_irqsave()          (speculatively loads fence->error =3D=
-=3D 0)
-  dma_fence_set_error()
-    fence->error =3D err;
-  dma_fence_signal_locked()
-    test_and_set_bit(SIGNALED_BIT)
-                                    dma_fence_is_signaled() -> true
-                                    __status() -> Ok(())  <-- stale error /=
- data race
-
-C's dma_fence_get_status() takes dma_fence_lock_irqsave() around
-dma_fence_get_status_locked().  Removing let _ =3D self.lock() here also
-drops the guarantee documented in the old is_signaled() comment that all
-registered fence callbacks have finished running before the fence is
-observed as signaled.
-
-[Severity: Low]
-This isn't a bug, but Fence::is_signaled() was marked #[inline]; should
-Fence::status() and Fence::__status() also carry #[inline] as small
-kernel-crate abstraction wrappers?
-
-[ ... ]
-
-> @@ -714,9 +710,18 @@ struct DriverFenceData<'a, T: Send + Sync + FenceCon=
-textOps> {
->  /// let cb_reg =3D KBox::pin_init(cb_reg, GFP_KERNEL)?;
->  ///
->  /// // TODO signalling guards
-> -/// assert_eq!(waiting_fence.is_signaled(), false);
-> +///
-> +/// let status =3D waiting_fence.status();
-> +/// if status.is_ready() {
-> +///      return Err(ENOMSG);
-> +/// }
->  /// fence.signal(Ok(()));
-> -/// assert_eq!(waiting_fence.is_signaled(), true);
-> +/// let status =3D waiting_fence.status();
-> +/// if status.is_pending() {
-> +///     return Err(ENOENT);
-> +/// }
-> +///
-> +/// status?;
->  ///
->  /// Ok::<(), Error>(())
->  /// ```
-
-[Severity: Low]
-Does "status?;" fail to compile when CONFIG_RUST_KERNEL_DOCTESTS=3Dy,
-CONFIG_DMA_SHARED_BUFFER=3Dy, and CONFIG_WERROR=3Dy are enabled?
-
-Applying ? to Poll<Result> yields a Poll<()>, which is annotated with
-#[must_use] and triggers an unused_must_use warning when discarded.
-
-[Severity: High]
-Also, while this doctest constructs FenceData with a CString payload,
-commit "rust: DmaFence: Replace call_rcu() with RcuState" earlier in this
-series changed DriverFence::drop() to pass the outer NonNull field to
-drop_in_place():
-
-rust/kernel/dma_buf/dma_fence.rs:DriverFence::drop() {
-    ...
-        unsafe { drop_in_place(&raw mut self.data) };
-
-        unsafe { bindings::dma_fence_put(self.as_raw()) };
-}
-
-Because self.data is a NonNull<DriverFenceData<'a, T>>, drop_in_place()
-is a no-op and T::FenceDataType's destructor never runs, leaking the user
-payload on every DriverFence drop.  Should this drop
-&raw mut (*self.data.as_ptr()).data (after caching self.as_raw() so
-as_raw() does not create a shared reference to DriverFenceData after its
-data field is dropped)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202113914.1660=
-411-2-phasta@kernel.org?part=3D6
