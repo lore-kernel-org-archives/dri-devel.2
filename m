@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E41606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA559606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkX4qTQ/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5pGwRca
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A66F3112698;
-	Wed,  2 Dec 2026 23:56:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 45B1111269B;
+	Wed,  2 Dec 2026 23:58:00 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCA8A112698;
- Wed,  2 Dec 2026 23:56:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F1F211269B;
+ Wed,  2 Dec 2026 23:57:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B5FED41135;
- Wed,  2 Dec 2026 23:56:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654501F0089C;
- Wed,  2 Dec 2026 23:56:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id ED4D8437C9;
+ Wed,  2 Dec 2026 23:57:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A281F000C1;
+ Wed,  2 Dec 2026 23:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255770;
- bh=riAgDb/WoveBdycthWtiaqMp7D5Fh3RxXbJcZEht84w=;
+ s=k20260515; t=1796255873;
+ bh=j+nfSry/HmPTXsP1D+Z/xKeQbyGTmMaFBiTFgIlrufw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=EkX4qTQ//yvoXUxt35HIxewpyU9+E+0AtqFhlp2dXfINX1Bf/P0Fsee/wScskY7Pd
- ssVtdOLw4OhL0F6CFRxoMj/BjJcT6SeghVx4Cgo1ItkUyuYI3B+8I2W0mtaIXky6jh
- 9qQ3mePEVDhECbmqi9e95+auODNDnM4hppihLJeqCItnftwq9+N8Y56OHPElTpazSv
- ellgscyYbE0NNzKDj2o5d71E1jy5wwmZ55nUxoW6x/CMGZhLro+4QG6uAPgaxcEiXW
- z4IZClyLssom7GydjysTkMOqv9Bz82ip0gUznSV9lupZwf9jgPfDuO/7IRBz4jYB+Q
- BlQEdaCQxoV/w==
-Message-ID: <sashiko-outbox-246786@kernel.org>
+ b=U5pGwRcaoX45x6DyjeXrMatNSdSlYyDdzWYZlnFau7x7Hzd0E7qeMQZGd0Q3DhFyk
+ Rpv0AsdfDqEpeu4xT3nwKJAad759lCfSU8PRyNQPpys0mfzy8sXAr0JD/fmAekg82r
+ sVy6RobmMZzahHSpSpXRV6vvciq3LQYn2qQEhOFpTTmeR0YZo0085uUbEhPshYNA+k
+ V4NeG1Qo7DhnYD/piK9QqamA7F7fPxXrlQB8ifdeeMVGCP9GVAd45rmN2RGApRZxiK
+ fIqCgyWmeYaIxpDOqVXbyu4AHAeHUId1zOOdnRhkxe5X3c21/i/jjNS8j15pj7CtrZ
+ fQ90u6C+e0Zeg==
+Message-ID: <sashiko-outbox-246788@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 21/36] drm/xe: Defrag using out-of-lock page
- preallocation
+Subject: Re: [PATCH v5 10/36] drm/ttm: Preallocate beneficial-order defrag
+ pages outside the lock
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-22-matthew.brost@intel.com>
+In-Reply-To: <20261202233323.3743190-11-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-22-matthew.brost@intel.com>
+ <20261202233323.3743190-11-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:56:10 +0000
+Date: Wed, 02 Dec 2026 23:57:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,133 +53,95 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: FlatCCS extra_pages size mismatch in
-  xe_bo_defrag_one()
-- [Medium] drm/xe: TTM WC/UC page pool bypass in xe_bo_defrag_one()
-  preallocation
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/ttm: stale beneficial-order failure flag on resumed restore
+  in ttm_pool_restore_and_alloc()
 --
 
-commit 27539e0916948f7e33871d52a57501de9005f821
+commit 5e2ee65385b61ac88536ccf836b08b653cbf5979
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Defrag using out-of-lock page preallocation
+drm/ttm: Preallocate beneficial-order defrag pages outside the lock
 
-This commit converts xe_bo_defrag_one() to preallocate beneficial-order
-pages via ttm_pool_prealloc_fill() outside the BO dma-resv lock before
-validating the BO with the preallocated page bag.
+This commit adds out-of-lock preallocation of beneficial-order pages for
+TTM defragmentation moves and records the number of sub-optimal pages on
+each ttm_tt at populate time.
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index af9bdb7f05ef4..f3ce4e7ed98d1 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -1510,16 +1510,65 @@ static int xe_bo_defrag_one(struct xe_device *xe,=
- struct xe_bo *bo,
->  		.defrag_bytes_remaining =3D budget,
->  	};
->  	struct ttm_buffer_object *ttm_bo =3D &bo->ttm;
-> +	struct ttm_pool *pool =3D &ttm_bo->bdev->pool;
-> +	struct ttm_pool_prealloc pp =3D {};
->  	struct ttm_placement placement;
->  	struct ttm_place place;
-> +	enum ttm_caching tt_caching;
-> +	unsigned int order, want =3D 0;
->  	int ret =3D 0;
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 79538d776dde3..fa76f880d5632 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+[ ... ]
+> @@ -1384,7 +1628,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *poo=
+l, struct ttm_tt *tt,
+>  		gfp_t gfp =3D GFP_KERNEL | __GFP_NOWARN;
 > =20
->  	*consumed =3D 0;
->  	*needs_more =3D false;
+>  		tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+> -		ttm_pool_alloc_state_init(tt, &alloc);
+> +		ttm_pool_alloc_state_init(pool, tt, &alloc);
+>  		if (ctx->gfp_retry_mayfail)
+>  			gfp |=3D __GFP_RETRY_MAYFAIL;
 > =20
-> +	/*
-> +	 * Phase 1: under the BO lock, re-check eligibility and estimate how
-> +	 * many beneficial-order chunks the move will (re)allocate, bounded by
-> +	 * the run's byte budget. Then drop the lock so the high-order, possibly
-> +	 * reclaim/compaction stalling allocations happen unlocked.
-> +	 */
-> +	xe_bo_lock(bo, false);
-> +	if (!xe_bo_needs_defrag(bo)) {
-> +		xe_bo_defrag_remove(bo);
-> +		xe_bo_unlock(bo);
-> +		goto out;
-> +	}
-> +	tt_caching =3D bo->ttm.ttm->caching;
-> +	order =3D ttm_pool_prealloc_order(pool);
-> +	if (order && ttm_bo->ttm) {
-> +		u32 suboptimal =3D ttm_tt_suboptimal_pages(ttm_bo->ttm);
-> +		u64 cap =3D min_t(u64, budget, xe_bo_size(bo)) >> PAGE_SHIFT;
+> @@ -1414,11 +1658,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *p=
+ool, struct ttm_tt *tt,
+>  			kfree(tt->restore);
+>  			tt->restore =3D NULL;
+> =20
+> +			tt->nr_suboptimal_pages =3D alloc.nr_suboptimal_pages;
+>  			return 0;
+>  		}
+>  	}
+> =20
+> -	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
+> +	ret =3D __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
+> +	if (!ret)
+> +		tt->nr_suboptimal_pages =3D alloc.nr_suboptimal_pages;
 > +
-> +		/* Prealloc only the beneficial-order chunks the move replaces. */
-> +		want =3D DIV_ROUND_UP_ULL(min_t(u64, suboptimal, cap), 1UL << order);
-> +	}
+> +	return ret;
+>  }
 
-[Severity: Medium]
-Can capping want by xe_bo_size(bo) while reading suboptimal from
-ttm_tt_suboptimal_pages() trigger XE_WARN_ON(!fence) in
-__xe_migrate_copy() on integrated GPUs with FlatCCS?
+[Severity: Low]
+Can a resumed restore finish with TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED set
+on tt->page_flags while tt->nr_suboptimal_pages is 0?
 
-For compressible system-memory BOs, xe_ttm_tt_create() appends FlatCCS
-extra_pages beyond xe_bo_size(bo), and ttm_pool accounts sub-optimal
-chunks across the full tt->num_pages range.  On a 1 GiB compressible BO
-(512 order-9 data chunks plus one order-9 extra_pages chunk), cap limits
-want to 512 even with a 1 GiB budget, so the first pass upgrades the 512
-data chunks and harvests the extra_pages chunk as sub-optimal.
+During a restore, ttm_pool_iter_lower_order() sets
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED directly on tt->page_flags before the
+lower-order fallback chunk is allocated, restored, and committed to
+restore->snapshot_alloc.  If ttm_pool_restore_commit() is then interrupted
+at restore->restored_pages =3D=3D 0, it frees the uncommitted fallback page
+without advancing restore->snapshot_alloc:
 
-On the next pass (or whenever all data chunks are already at order 9 and
-only the trailing extra_pages chunk is sub-optimal), want is 1.
-ttm_bo_validate() borrows all data pages and reallocates only the
-extra_pages chunk, but __xe_migrate_copy() only iterates over
-xe_bo_size(src_bo), finds no non-borrowed pages to copy, hits
-XE_WARN_ON(!fence), and fails with -EINVAL while leaving the BO on the
-defrag list to repeat on later runs.
+drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_restore_commit() {
+    ...
+	if (ret) {
+		if (!restore->restored_pages) {
+			dma_addr_t *dma_addr =3D alloc->dma_addr ? &restore->first_dma : NULL;
 
-> +
-> +	/*
-> +	 * Nothing the move could upgrade: TTM would fail a defrag move that
-> +	 * allocates no chunk, so drop the BO rather than retry it forever. It
-> +	 * is re-added if a later populate backs it sub-optimally again.
-> +	 */
-> +	if (!want) {
-> +		xe_bo_defrag_remove(bo);
-> +		xe_bo_unlock(bo);
-> +		goto out;
-> +	}
-> +	xe_bo_unlock(bo);
-> +
-> +	/* Phase 2: preallocate outside the lock; */
-> +	ret =3D ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
-> +	if (ret || !pp.count) {
-> +		ret =3D ret ?: -ENOMEM;
-> +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-> +				 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
-> +		goto out_err;
-> +	}
+			ttm_pool_unmap_and_free(restore->pool, restore->alloced_page,
+						dma_addr, restore->page_caching);
+			restore->restored_pages =3D nr;
+		}
+		return ret;
+	}
+    ...
+}
 
-[Severity: Medium]
-Does switching to ttm_pool_prealloc_fill() and ttm_pool_prealloc_fini()
-bypass the TTM WC/UC page pools during defragmentation?
-
-Before this change, in-line allocation via ttm_pool_iter_acquire_page()
-checked ttm_pool_select_type() and ttm_pool_type_take() first to reuse
-already cache-converted order-9 pages from the TTM pool.  Unlike
-ttm_pool_prealloc_fill_full(), ttm_pool_prealloc_fill() never consults
-the TTM pool: it unconditionally calls ttm_pool_alloc_page() for fresh
-write-back pages from the buddy allocator and converts their PAT caching
-via ttm_pool_prealloc_apply_caching().  Similarly,
-ttm_pool_prealloc_fini() frees unconsumed chunks via
-ttm_pool_free_page() (converting each chunk back to write-back) instead
-of returning WC/UC chunks to the TTM pool.
-
-For WC and UC system-memory BOs on x86, this forces order-9 buddy
-allocations, direct reclaim/compaction, and cross-CPU PAT/TLB shootdown
-IPIs (or -ENOMEM defrag failures) even when pre-converted order-9 pages
-are sitting idle in the TTM pool.
+When ttm_pool_restore_and_alloc() is called again to resume, it reloads
+restore->snapshot_alloc without clearing
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  If the resumed pass then succeeds at
+the beneficial order, the restore completes with
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED still set and tt->nr_suboptimal_pages
+=3D=3D 0, causing drivers to repeatedly queue an already optimal BO for
+defragmentation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D21
+190-1-matthew.brost@intel.com?part=3D10
