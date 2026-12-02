@@ -2,54 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B990606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CE3606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Z2wuJsNn
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XRYdV1jH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE41F1120A8;
-	Wed,  2 Dec 2026 10:31:36 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39C571120A2;
- Wed,  2 Dec 2026 10:31:25 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796207481; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=aK17X7nYYedxyI61SPyZ6Q/M6P4ST526P4oaSaaHeMS36GCkoG7Gyy3nFeVsyWtrrCdkJ4NCnKbJDDUpypAo+l2kHIzwlhkoFiDpS8Y1VPB3vOs17Qk/0eAAcekO1chbCTCnCaYQJhrHBUo3aGWi5V6KPLH6PQ9gCyuOCAsYGQI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796207481;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=ni3c84wkbECNfPFkQkPIkJr8R60lHHSJcOqLSN57bj4=; 
- b=jOdx+Moefs8xK9VmDd/a6+lIVHa1ySC23hpppd2sZ3Q7kH8zGqKbfd3oJuC91JAcpRUyyZwdQ3XWTMAITCRMNGD9e6YuaU0nsoJFgrvyi/vWQuhVi6ga3gFd1RdDFK7WcmqXFbvlaiMcG82VdPtLr0RuJyGNWJlSSzfcCCQvi+k=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=robert.mader@collabora.com;
- dmarc=pass header.from=<robert.mader@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=Z2wuJsNnD102ITQUSPDkoENYqowzTnPcC9bMg1dF8RwFRlvji6fXNv7SoDSF4jbl+JIpMtpk6Tso+p7q8/yEmf30jlClQfXLl4Ci0XjtVrV5WzB6PNieKGY8JnlkchQQG66HKpxPkxCYeuuiKLBpjX5mIggRVEdsJGbbKZi5A8s=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=ni3c84wkbECNfPFkQkPIkJr8R60lHHSJcOqLSN57bj4=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796207479107306.34605039247424; 
- Wed, 2 Dec 2026 02:31:19 -0800 (PST)
-Message-ID: <11d45e01-7aaa-4bd1-ae36-f3fd54947179@collabora.com>
-Date: Wed, 2 Dec 2026 11:29:57 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8887E1120B0;
+	Wed,  2 Dec 2026 10:39:13 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0AE810E80E
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:39:07 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-48dee593f18so12283294f8f.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:39:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1796207946; x=1796812746;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=rKph0XKl+t9ze7ghSBfw7wG9WizEyddx/TTc9h5GTLo=;
+ b=XRYdV1jHxbsMcxS7ZAq55UeKi+hEHh7qJnfz8ojN8k0v8dvcHmAvLsx6bFD945yoQO
+ IMewY5HfbN9sXlgZ3lePR4FG7SwkXKVS8YAmiu4qXLhiLQYLdb6Udr7eSDzCZOwC2I5a
+ oLnkLqqP744iAVXqnMiF7wQid9nCyt5u7yKhM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796207946; x=1796812746;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=rKph0XKl+t9ze7ghSBfw7wG9WizEyddx/TTc9h5GTLo=;
+ b=CatLIaJnhUlXgblre3Zcju+J/4C8JbG/nS7+ta+AibTqqNRe8P27iXUE4/ZkM76X/7
+ xNVNepbf4IgGQ5o41XHJofpyQBiJlNjPefBIRh5ptYJeEOR+AJDCCUtpVfsrxy+Np8r2
+ b5VKWhpTvZwuktou6xU0SyUoVrxzHhMjegU7/Nu0nio4necO5a+8xTdqdsz7ofPJsRI7
+ jGGcTIoEX09y6NfMkL5WpOI9Rk9h8AqaN4B2sV6XuY7DVgJH7/6FsCCK1cYJLvgOX0T6
+ B61RiGAg+1wVD5X2YVyNeTkC0ptbMBbSIfzhnkunuzxIEpDZDstrXnng4fLohrpxl9LG
+ oxlw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEFwhzQaodYZytiU5bqls/mZYDoQnpRKBtw8q5U0S1/jqad1Cxvpo+OH5s7YyVv5qsCfJSvUi5gSgU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8kEcTGPMbmnF7cgoBCPclsEdPo1XFW3ykFRIyfDBkriy9xScmc
+ nQGuqaJtkjT8GSRjvTjsxhl5Ywv4S845DsCzYG6haWJNBcI2xIPCZLEiOOY3AB54FvI=
+X-Gm-Gg: AZFdTZfm/ZEhxtyo73l9MJipGeFtG8mtej1GJahi4hPy39xKLRPZHqZkRcRoKsB7tLk
+ 8m8tcDHYqjB7TmJhq0nLDCyLDjojSdWKj1Gj2LMsCHlV+WXnfQKKoiL+A45WuuLjAbzhc7hc9Ty
+ naV6i9m2lEIKf78IDe0S6ONTyXeQf8N+pqmsLmuMAmnim/dl3ZjTMkGG2DKmcp0N4KzxjiJYcyy
+ b7NX14iV9sjLR9yBTo7ArkJt1bzMsuV0SKuKVFAMUS8foRe1HEHH9aWFqHCSSSpN9u+PTtoxLeH
+ ShN+NKuhy9YMAmfW1x7EDQRQsLwL0h6T1/mnWGKOKl4VpqBfzENhYKUllL4031K7cLndDGX7rBm
+ xuMCOAwK4XejJdulhVkLZe0r21S+PmMpZchHpZbd6Yho3sd5g8gG591AEvR3c+aqV+oT/WKBTbN
+ MB9ZnxmuS9N0p3t0WA5QaYdTK1lh2T+wxs/p6cfDHa5Mvj8+0GejoaGTlqFPRMoIV+igRSp2Kbz
+ WtV9wsYtd+44ZhNJVN3/U2OxX9Dlv9Jj7hKJPmwjKQdc3ddLm32f7Fz0jGouKHDIUTxVXfzMilm
+ 3nC1n9g8PD2Zo7aN7a3gNVpTVdUpNeOJHmcl6GouJ1aG/rvPCZGFV7ycGR3tevSxoRq5ozf/D7W
+ mEknnVZ/q9V7GB5c29ic/
+X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id
+ ffacd0b85a97d-4abb3678d71mr72459466f8f.33.1796207945973; 
+ Wed, 02 Dec 2026 02:39:05 -0800 (PST)
+Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab69bf61e8sm79130701f8f.11.2026.12.02.02.39.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 02:39:05 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com,
+ michael@amarulasolutions.com, linux-amarula@amarulasolutions.com,
+ Leonhard Hesse <leonhard.hesse@bshg.com>,
+ =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>,
+ Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+ Inki Dae <inki.dae@samsung.com>, Jagan Teki <jagan@amarulasolutions.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Marek Vasut <marex@denx.de>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Robert Foss <rfoss@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 0/6] drm: State readout for the i.MX8MN display pipeline
+Date: Wed,  2 Dec 2026 11:38:48 +0100
+Message-ID: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] drm/colorop: Define Gamma 2.4 and 2.6 and its
- Inverse
-To: Harry Wentland <harry.wentland@amd.com>, Dave Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <20261119195158.2546927-1-harry.wentland@amd.com>
- <20261119195158.2546927-2-harry.wentland@amd.com>
- <79058ca4-0778-44db-9635-f05e2196e86f@amd.com>
-Content-Language: en-US, de-DE
-From: Robert Mader <robert.mader@collabora.com>
-In-Reply-To: <79058ca4-0778-44db-9635-f05e2196e86f@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,114 +101,76 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Harry,
+This series implements the hardware state readout [1] for the display
+pipeline of the i.MX8MN (LCDIF, Samsung DSIM, Synaptics R63353 panel),
+so that the splash screen shown by the bootloader stays on, without a
+modeset, until a client draws.
 
-On 30.11.26 22:16, Harry Wentland wrote:
-> Dave, Simona, any objections to merging this via amd-staging-drm-next?
+The first patch adds the hook a panel needs to acquire its resources
+when it is found enabled, without being reset and initialized again.
+It is a proposal for the panel takeover left open by the last patch
+of [1].
 
-one minor concern: I hope to still submit the VKMS implementation for 
-gamma 2.4. So I'd need the commit here if possible.
+The series is based on [1] and on the panel fixes [2]. It needs [3]
+to keep the power domains of the display on, and a bootloader that
+sets up the pipeline as Linux does [4].
 
-Regards,
+Tested on i.MX8MN (BSH SMM S2 PRO).
 
-Robert
+[1] https://lore.kernel.org/r/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org
+[2] https://lore.kernel.org/r/20261202100443.565075-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261122205136.138173-1-dario.binacchi@amarulasolutions.com
+[4] https://lore.kernel.org/r/20261202102716.572884-1-dario.binacchi@amarulasolutions.com
 
->
-> If not, could I get an ACK?
->
-> Thanks,
-> Harry
->
->
-> On 11/19/26 14:51, Harry Wentland wrote:
->> Add new 1D curve colorop types for the Gamma 2.4 and Gamma 2.6 power
->> functions and their inverses.
->>
->> Signed-off-by: Harry Wentland <harry.wentland@amd.com>
->> ---
->>   drivers/gpu/drm/drm_colorop.c |  4 ++++
->>   include/drm/drm_colorop.h     | 39 +++++++++++++++++++++++++++++++++++
->>   2 files changed, 43 insertions(+)
->>
->> diff --git a/drivers/gpu/drm/drm_colorop.c b/drivers/gpu/drm/drm_colorop.c
->> index 682fcc651525..d62153fd9c71 100644
->> --- a/drivers/gpu/drm/drm_colorop.c
->> +++ b/drivers/gpu/drm/drm_colorop.c
->> @@ -79,6 +79,10 @@ static const char * const colorop_curve_1d_type_names[] = {
->>   	[DRM_COLOROP_1D_CURVE_BT2020_OETF] = "BT.2020 OETF",
->>   	[DRM_COLOROP_1D_CURVE_GAMMA22] = "Gamma 2.2",
->>   	[DRM_COLOROP_1D_CURVE_GAMMA22_INV] = "Gamma 2.2 Inverse",
->> +	[DRM_COLOROP_1D_CURVE_GAMMA24] = "Gamma 2.4",
->> +	[DRM_COLOROP_1D_CURVE_GAMMA24_INV] = "Gamma 2.4 Inverse",
->> +	[DRM_COLOROP_1D_CURVE_GAMMA26] = "Gamma 2.6",
->> +	[DRM_COLOROP_1D_CURVE_GAMMA26_INV] = "Gamma 2.6 Inverse",
->>   };
->>   
->>   static const struct drm_prop_enum_list drm_colorop_lut1d_interpolation_list[] = {
->> diff --git a/include/drm/drm_colorop.h b/include/drm/drm_colorop.h
->> index 224fae40ed2b..5c4c763da83e 100644
->> --- a/include/drm/drm_colorop.h
->> +++ b/include/drm/drm_colorop.h
->> @@ -126,6 +126,45 @@ enum drm_colorop_curve_1d_type {
->>   	 * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA22
->>   	 */
->>   	DRM_COLOROP_1D_CURVE_GAMMA22_INV,
->> +
->> +	/**
->> +	 * @DRM_COLOROP_1D_CURVE_GAMMA24:
->> +	 *
->> +	 * enum string "Gamma 2.4"
->> +	 *
->> +	 * A gamma 2.4 power function. This applies a power curve with
->> +	 * gamma value of 2.4 to the input values.
->> +	 */
->> +	DRM_COLOROP_1D_CURVE_GAMMA24,
->> +
->> +	/**
->> +	 * @DRM_COLOROP_1D_CURVE_GAMMA24_INV:
->> +	 *
->> +	 * enum string "Gamma 2.4 Inverse"
->> +	 *
->> +	 * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA24
->> +	 */
->> +	DRM_COLOROP_1D_CURVE_GAMMA24_INV,
->> +
->> +	/**
->> +	 * @DRM_COLOROP_1D_CURVE_GAMMA26:
->> +	 *
->> +	 * enum string "Gamma 2.6"
->> +	 *
->> +	 * A gamma 2.6 power function. This applies a power curve with
->> +	 * gamma value of 2.6 to the input values.
->> +	 */
->> +	DRM_COLOROP_1D_CURVE_GAMMA26,
->> +
->> +	/**
->> +	 * @DRM_COLOROP_1D_CURVE_GAMMA26_INV:
->> +	 *
->> +	 * enum string "Gamma 2.6 Inverse"
->> +	 *
->> +	 * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA26
->> +	 */
->> +	DRM_COLOROP_1D_CURVE_GAMMA26_INV,
->> +
->>   	/**
->>   	 * @DRM_COLOROP_1D_CURVE_COUNT:
->>   	 *
+Changes in v2:
+- Rename the hook to sro_enable_resources
+- Call the hook from the panel bridge install state added by the
+  state readout series
+- Set the atomic_sro_install_state hook of the mode config helpers
+- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
+  clock
+- Use drm_atomic_helper_sro_create_gem_dma_object() for the
+  framebuffer read out
+- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
+- Rename the hook to sro_enable_resources
+- Rebase on v10 of the state readout series
+- Drop "drm/bridge: Add atomic_sro_install_state hook", part of the
+  state readout series
+- Drop "drm/mxsfb: Switch to drm_mode_config_create_initial_state()",
+  merged in drm-misc-next
+
+Dario Binacchi (6):
+  drm/panel: Add sro_enable_resources hook
+  drm/mxsfb: Use the bridge connector
+  drm/mxsfb: Stop the controller in hw_reset
+  drm/mxsfb: Implement hw state readout
+  drm/bridge: samsung-dsim: Implement hw state readout
+  drm/panel: synaptics-r63353: Support hw state readout
+
+ drivers/gpu/drm/bridge/samsung-dsim.c         | 130 +++++-
+ drivers/gpu/drm/drm_panel.c                   |   8 +
+ drivers/gpu/drm/mxsfb/Kconfig                 |   2 +
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c             |  26 +-
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c             | 369 +++++++++++++++++-
+ drivers/gpu/drm/mxsfb/mxsfb_regs.h            |   3 +
+ .../gpu/drm/panel/panel-synaptics-r63353.c    |  33 +-
+ include/drm/drm_panel.h                       |  10 +
+ 8 files changed, 552 insertions(+), 29 deletions(-)
+
+---
+base-commit: d323a163981f3e3b1b8c40bd2aa0c416d0d9c7d8
+branch: drm-sro-rfc-v2-send
 
 -- 
-Robert Mader
-Consultant Software Developer
-
-Collabora Ltd.
-Platinum Building, St John's Innovation Park, Cambridge CB4 0DS, UK
-Registered in England & Wales, no. 5513718
+2.43.0
 
