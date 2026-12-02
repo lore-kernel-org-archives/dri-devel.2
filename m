@@ -2,64 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9812606A339
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D95E606A323
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GCrwWLbk
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=QX+SIBal
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 290AA1120BD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4F001120A4;
 	Wed,  2 Dec 2026 10:39:20 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 381F910E8DB
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:39:13 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4a358881793so6854562f8f.0
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:39:13 -0800 (PST)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B957D1120B3
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:39:10 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58cfeso2506875f8f.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:39:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796207952; x=1796812752;
+ d=amarulasolutions.com; s=google; t=1796207949; x=1796812749;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=n3k3gXe2MjZ7lBJioUW+TT8D90YEriCy/cag/z1oe9s=;
- b=GCrwWLbk6wqx5KhD6VpYs/Uu2wWw9tBaBo/60fPNCOP9KGfKbKCxDGe+MZdtCNHv/R
- FXzQ5fN+by2+DPVpOx6/pEHH5xpY1hzEGZoBtkUvgf6mnJm9EIr//j7adpHGyNnuT+mt
- lO8x8g2LFfrH1/KQ82Z2k6bnGjECZRlOvievM=
+ bh=yuTpockUI/iHTdyYQPyv8PCpeDlBjFrRbQyb0eM4hu0=;
+ b=QX+SIBalulvsMMEVjbY1GBdz7rLKy3Xs8QrF0riGGoq/K4q/gKaLgjkAgxy5M0fDUG
+ qZ+0wqAhXHL7U9lOWunLFKB3oSYxmF0K51PNNcs0Rt5zYGdz8nJbCEHeUp0m5hwHtquu
+ +2kWnQVbCSmEz8s7OkHvuoaNPcxm2PxmBmaaU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796207952; x=1796812752;
+ d=1e100.net; s=20260707; t=1796207949; x=1796812749;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=n3k3gXe2MjZ7lBJioUW+TT8D90YEriCy/cag/z1oe9s=;
- b=RGEWg/HBvlqxT2Kzw6SQ3WUOefYy+L1bnn/Hlmr2CeVO851Lj4C7El8cvDOP0ifeWE
- EO9ljg3ZV+Tp0SHUw0Vqh1V8pv65M27aZ/YquEazyXp+p9hqRLjhLoC7S1nGwjVZxJjr
- 8O5BEdCY6zCFUxQEHYMRSz5qHUTzWT81yKsAdEUFNt1uZqXv54iOCH8ilAr5DNIvLDB3
- ZJGJkmlSRziHR7IhzkmDhUC33fP+a2NyTthM8mXjpuz4gebZMcWDHg3OIh3gnH2Waxbz
- jMc5U+UNIPczHqnBKgaJAnXx/CvodmJD/4WYg1kkoNvqEVz9XWXzCyvw0VoUpptBe7iS
- aWMw==
+ bh=yuTpockUI/iHTdyYQPyv8PCpeDlBjFrRbQyb0eM4hu0=;
+ b=kz3h2yA1j2EGAvZ5A5tdXvwtpaFYVnOyAiE5nsZfYlcGCvn4BDTbjPMkHpvIXW9nRj
+ nc4dtOD19+iLEmJSeFMvVSULENGKt9P3n3PDGq7byMTEfWfghPGlfTy3hihbtvv9J6QY
+ uADJd6gh5olFbTElOAIjmaIh9uruwEa+Ex7c2JKL4bFH5K0j602t6azWkMAWqsL5m5ht
+ 33Kkfi+cz3ann6S4KQXLYEIN+7ka4laNTFzpP+tsM2SsTSq86qlfWMN9bKo1dSEGn6sZ
+ xlLS/Y4sH9mF6yO2ZeBWJ2AFe3RH4e3MCRZjhOoLdkEsRsmWHhO7mXOjKGXckuD9buJE
+ au9A==
 X-Forwarded-Encrypted: i=1;
- AL+hErENynl3VQ5/+Gy3cDmaWOjuwZMN5yuXN/hq2AuYdiCIOYh8Gt7Lh7v59HJpt6dLUfQcEEU8/DXa1X0=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/1RuzP4dS/qgb1RhtOm0x2IaCaVRw0RbKALTZcX6Q4lSQTaPlB
- 6Sp4N4N9izfE/ettJ5W52pvJR0c/9F+rnTFWA60lhi2/1psyb1dOJ9Ef6ZxVrWYl1Rw=
-X-Gm-Gg: AZFdTZe3I1ElKvjuejgNIqyvlX6Ik6OK1fe1KWVGtpgydU2+IW0Co85BSfTGToTo9dQ
- OH+y9RuCZbGzgv3rfZhgk0oIKgcIN8ibxdPIYjY5XnWAWQvPGihRlW20vLBaj3OId/GSKsb5s0a
- u7ljlLbpFUFn1jTDEgRgSP0375z6C+myV1zRqN0JYx4hB8MZ5tp9sBgpzvx1hQf076TAedPf7t3
- /66D1Y/LTC551DoLq27LrHUeGXHau9PkkKTqG6HiTRRWCqTzZbnatomo7j6s5AsxQmZQjkHN+TY
- p5sNXDIemKoeTcN0kf+DellP5dnKQ6/9kkZJ61G2c4ITFpnzp6SKkbR2QFv4m1vs8/LT2tbZ2o+
- ySaTbMrm95zfWFTpaHBaF6P0tSNKxY9bK/gTsIr4bu+dTka0vGoyU5II9ZVr7k0xdWLsn3yjrxD
- QpzRvGI3F0zKWX5tLhTRLhwJn52QvgQV/QxSqmP6ddmgvECqwez9QeSYFGb3JjMS0K7Yr0vdFXw
- uY946YS0kFlajibXqvy8Z31i67Kpo8LXdHslPYQIqo4Wb35F0kggr2e3xNywh5K9AIeCsKBRmC9
- 3F+DT8e/siZqPWBr8KOxToUb283CpWZshCTv0dKdV6pdLO5pcdKZxB9+Tt4p+ti98BYTmtYzutd
- AFmhf9c1Et4Wn9Zhs5OjY
-X-Received: by 2002:a05:6000:18ab:b0:488:7787:469d with SMTP id
- ffacd0b85a97d-4abb47b24dcmr76182671f8f.25.1796207951573; 
- Wed, 02 Dec 2026 02:39:11 -0800 (PST)
+ AL+hErGxnKNN8oJH3sebD6I4uwKaPTNYTN1d8d7/wmCNR8V7r2RcGxz6170kvIULqTu0nnmtsMw2sU2rotg=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+d4kbZDWQ8OpDPEtmL4Dz40s8MUzx0OnWdTHVmguspuk57IQ1V
+ fGHWbj9FIbhvn0Cp57TMAdMDDWver4TfRnei33hUeXYmsq1Dgi2jcYIDJ7PyGtYCi1g=
+X-Gm-Gg: AZFdTZcgjbrvI/WMg6MgzACGQsJ9lFbY6nyIrOneWPigDnxJIfb20rXDY+7mAUb/GJs
+ KnZzxTPsSppTRVK6KIkEmCvFCoqEWFjMdpC5YLAnDRam6oO8Masvx0GmoddPaD7hUD8QF0l7hkI
+ +NqiW3gyy9p28R/tpJdOOfLWHRV3BHZakC04755SeTofWUUwiCNumQ3Um9/nJisfHnj9TUd4rA0
+ 0glKl8oiO/pblXLHc9JIdQKR6bk96X68ZTHi35GnS8XQYTB2O1LypoyazN5lHb2gHQcXToL4iMR
+ gIBRqZvAbzM2tu9zU2ppB7w6o9VYHeflzygsXjDE7rHDd5osjvDN+gpC36i8yk24DnzKO4vq3eJ
+ PwtxEDC7OxNYXRcF0QikxdfdEH1F/1HodXxJpcrHYfwC6rmMz5I9mDHjnwmSlNHCBRM3Yh+wP0B
+ x3/EhNy9097256zcYDDRCtTp94xYdVJcDYgbjxdsoDYS9T61kXiFnThlvxRZmI7vOTDfHbi+J8x
+ p38GeHSuD92oiPrNUMF+zPVN4LE8e6GXe4oNnFx7dxPVBsf8s8m//2tcgyVAxCFjp+3jiVjVq15
+ hU+x4l2ZfD/UEpIAybEtkOWKWmgpmqv6nLIezxkB9aDCM9Zt3nsM2446yB0Gi2d8abo07ABPbEd
+ 4Ih8CFBw8XOGg6YKBk9Ma
+X-Received: by 2002:a05:6000:26ca:b0:4a6:4687:2ce9 with SMTP id
+ ffacd0b85a97d-4abad5ac73dmr77139276f8f.4.1796207949129; 
+ Wed, 02 Dec 2026 02:39:09 -0800 (PST)
 Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf61e8sm79130701f8f.11.2026.12.02.02.39.09
+ ffacd0b85a97d-4ab69bf61e8sm79130701f8f.11.2026.12.02.02.39.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:39:10 -0800 (PST)
+ Wed, 02 Dec 2026 02:39:08 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>
 Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com,
@@ -76,9 +76,9 @@ Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com,
  Stefan Agner <stefan@agner.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
  dri-devel@lists.freedesktop.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 3/6] drm/mxsfb: Stop the controller in hw_reset
-Date: Wed,  2 Dec 2026 11:38:51 +0100
-Message-ID: <20261202103901.577431-4-dario.binacchi@amarulasolutions.com>
+Subject: [RFC PATCH v2 2/6] drm/mxsfb: Use the bridge connector
+Date: Wed,  2 Dec 2026 11:38:50 +0100
+Message-ID: <20261202103901.577431-3-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
 References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
@@ -104,111 +104,84 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the hardware state can't be read out, a controller left running
-by the bootloader is reprogrammed while running on the first enable.
-Stop it in the hw_reset hook.
+The state readout of a connector is implemented by the bridge
+connector helper. Use it, as the LCDIF driver already does, in place
+of the connector each bridge creates on its own.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+
 ---
+The bridges used with this driver have not been checked one by one
+for DRM_BRIDGE_ATTACH_NO_CONNECTOR support.
 
 (no changes since v1)
 
- drivers/gpu/drm/mxsfb/mxsfb_drv.c |  2 ++
- drivers/gpu/drm/mxsfb/mxsfb_kms.c | 33 ++++++++++++++++++++++++++++++-
- 2 files changed, 34 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mxsfb/Kconfig     |  2 ++
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c | 20 ++++++++++----------
+ 2 files changed, 12 insertions(+), 10 deletions(-)
 
+diff --git a/drivers/gpu/drm/mxsfb/Kconfig b/drivers/gpu/drm/mxsfb/Kconfig
+index 31db7a824a93..78e983b71ec0 100644
+--- a/drivers/gpu/drm/mxsfb/Kconfig
++++ b/drivers/gpu/drm/mxsfb/Kconfig
+@@ -15,6 +15,8 @@ config DRM_MXSFB
+ 	select DRM_GEM_DMA_HELPER
+ 	select DRM_PANEL
+ 	select DRM_PANEL_BRIDGE
++	select DRM_DISPLAY_HELPER
++	select DRM_BRIDGE_CONNECTOR
+ 	help
+ 	  Choose this option if you have an LCDIF or eLCDIF LCD controller.
+ 	  Those devices are found in various i.MX SoC (including i.MX23,
 diff --git a/drivers/gpu/drm/mxsfb/mxsfb_drv.c b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-index 43d5590b1829..f0d4739f860f 100644
+index 30eefcc5cfdd..43d5590b1829 100644
 --- a/drivers/gpu/drm/mxsfb/mxsfb_drv.c
 +++ b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-@@ -31,6 +31,7 @@
- #include <drm/drm_gem_dma_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_mode_config.h>
-+#include <drm/drm_modeset_helper.h>
- #include <drm/drm_module.h>
- #include <drm/drm_of.h>
- #include <drm/drm_panel.h>
-@@ -110,6 +111,7 @@ static const struct drm_mode_config_funcs mxsfb_mode_config_funcs = {
- 	.fb_create		= mxsfb_fb_create,
- 	.atomic_check		= drm_atomic_helper_check,
- 	.atomic_commit		= drm_atomic_helper_commit,
-+	.hw_reset		= drm_mode_config_helper_hw_reset,
- };
- 
- static const struct drm_mode_config_helper_funcs mxsfb_mode_config_helpers = {
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_kms.c b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-index bbc2a2df9f16..96cd80c6e76c 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-@@ -35,6 +35,18 @@
- /* 1 second delay should be plenty of time for block reset */
- #define RESET_TIMEOUT		1000000
- 
-+static void mxsfb_hw_get(struct mxsfb_drm_private *mxsfb)
-+{
-+	pm_runtime_get_sync(mxsfb->drm->dev);
-+	mxsfb_enable_axi_clk(mxsfb);
-+}
-+
-+static void mxsfb_hw_put(struct mxsfb_drm_private *mxsfb)
-+{
-+	mxsfb_disable_axi_clk(mxsfb);
-+	pm_runtime_put_sync(mxsfb->drm->dev);
-+}
-+
- /* -----------------------------------------------------------------------------
-  * CRTC
-  */
-@@ -205,7 +217,7 @@ static void mxsfb_enable_controller(struct mxsfb_drm_private *mxsfb)
- 	writel(CTRL_RUN, mxsfb->base + LCDC_CTRL + REG_SET);
- }
- 
--static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
-+static void mxsfb_stop_controller(struct mxsfb_drm_private *mxsfb)
+@@ -23,6 +23,7 @@
+ #include <drm/clients/drm_client_setup.h>
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge.h>
++#include <drm/drm_bridge_connector.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_fbdev_dma.h>
+@@ -118,7 +119,7 @@ static const struct drm_mode_config_helper_funcs mxsfb_mode_config_helpers = {
+ static int mxsfb_attach_bridge(struct mxsfb_drm_private *mxsfb)
  {
- 	u32 reg;
+ 	struct drm_device *drm = mxsfb->drm;
+-	struct drm_connector_list_iter iter;
++	struct drm_connector *connector;
+ 	struct drm_panel *panel;
+ 	struct drm_bridge *bridge;
+ 	int ret;
+@@ -138,19 +139,18 @@ static int mxsfb_attach_bridge(struct mxsfb_drm_private *mxsfb)
+ 	if (!bridge)
+ 		return -ENODEV;
  
-@@ -221,6 +233,11 @@ static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
- 	reg = readl(mxsfb->base + LCDC_VDCTRL4);
- 	reg &= ~VDCTRL4_SYNC_SIGNALS_ON;
- 	writel(reg, mxsfb->base + LCDC_VDCTRL4);
-+}
-+
-+static void mxsfb_disable_controller(struct mxsfb_drm_private *mxsfb)
-+{
-+	mxsfb_stop_controller(mxsfb);
+-	ret = drm_bridge_attach(&mxsfb->encoder, bridge, NULL, 0);
++	ret = drm_bridge_attach(&mxsfb->encoder, bridge, NULL,
++				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 	if (ret)
+ 		return dev_err_probe(drm->dev, ret, "Failed to attach bridge\n");
  
- 	clk_disable_unprepare(mxsfb->clk);
- 	if (mxsfb->clk_disp_axi)
-@@ -433,6 +450,19 @@ static void mxsfb_crtc_atomic_disable(struct drm_crtc *crtc,
- 	pm_runtime_put_sync(drm->dev);
+-	mxsfb->bridge = bridge;
++	connector = drm_bridge_connector_init(drm, &mxsfb->encoder);
++	if (IS_ERR(connector))
++		return dev_err_probe(drm->dev, PTR_ERR(connector),
++				     "Failed to init bridge connector\n");
+ 
+-	/*
+-	 * Get hold of the connector. This is a bit of a hack, until the bridge
+-	 * API gives us bus flags and formats.
+-	 */
+-	drm_connector_list_iter_begin(drm, &iter);
+-	mxsfb->connector = drm_connector_list_iter_next(&iter);
+-	drm_connector_list_iter_end(&iter);
++	mxsfb->bridge = bridge;
++	mxsfb->connector = connector;
+ 
+ 	return 0;
  }
- 
-+static void mxsfb_crtc_hw_reset(struct drm_crtc *crtc)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	/* The bootloader may have left the controller running */
-+	if (readl(mxsfb->base + LCDC_CTRL) & CTRL_RUN)
-+		mxsfb_stop_controller(mxsfb);
-+
-+	mxsfb_hw_put(mxsfb);
-+}
-+
- static int mxsfb_crtc_enable_vblank(struct drm_crtc *crtc)
- {
- 	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-@@ -493,6 +523,7 @@ static const struct drm_crtc_helper_funcs mxsfb_crtc_helper_funcs = {
- 	.atomic_flush = mxsfb_crtc_atomic_flush,
- 	.atomic_enable = mxsfb_crtc_atomic_enable,
- 	.atomic_disable = mxsfb_crtc_atomic_disable,
-+	.hw_reset = mxsfb_crtc_hw_reset,
- };
- 
- static const struct drm_crtc_funcs mxsfb_crtc_funcs = {
 -- 
 2.43.0
 
