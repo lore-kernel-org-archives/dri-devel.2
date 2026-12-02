@@ -2,65 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E82606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF1E606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKhpEf1t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLFmOrLR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC53511269E;
-	Wed,  2 Dec 2026 23:58:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3ED6911269E
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 97F461126A2;
+	Wed,  2 Dec 2026 23:59:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1CFF01126A1;
+ Wed,  2 Dec 2026 23:58:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1E16F406DB
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018C71F00896
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 483C06228E;
+ Wed,  2 Dec 2026 23:58:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE56C1F00896;
+ Wed,  2 Dec 2026 23:58:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255900;
- bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc;
- b=lKhpEf1tV2BvQcIA7GARFFmlWqTM8lacb+YHFNQlJ1KTv19/z3P4Exl9PeXaybs2P
- yaHJI5AfxAqkU6o+SL1wA7Y+Q7tPRSY8Ne7fDhK8zwAsAfN4GK8HYXnTWCJWhFRJq7
- o3AQwwfnR+pLwNHAdFfnG2b/5gLODHiYM29r3fn4bQUp+mtrIVlcPUKv1AKuPKGBQ5
- UJxSsDmPQK1/S4r7sjv6qOueQg1S1lIGsJIBU7ylprN4EyFH2INocN6ESnp+Y//K/c
- od6GyN9Hfu8hzJFy4Oh0oxIpxH8230bO35lCXyMveqwoBVG34uOQjQoIaoo4GwMSUE
- QjaSgb43y2tdA==
-Received: by mail-dl1-f42.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so22177835c88.0
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:58:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1;
- AL+hErEJRRrL3ErHI6+7QH50SbxBt5OrSILCQy366X2YkZ3Ukuk9eD+XXPeioLNwkRTCzyr/7AaCknchZcM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8abKmNnP2Gwagv6TpTf/kzKfxXTNCOwroeCTm1uYg4HPq3lBDZ
- HXWbsp7mO4kiBXJ3RhbUYWldpEqTVZxnfI7goCOrOtU9VSxyFHwTDeIWoumlQxppxwYHnfAFB0S
- wUHEwei9+Zks+xk8SUHLANwLILwYioQ==
-X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id
- a92af1059eb24-1b556898c1bmr42042608c88.15.1796255899401; Wed, 02 Dec 2026
- 15:58:19 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261119171053.1537233-1-irogers@google.com>
-In-Reply-To: <20261119171053.1537233-1-irogers@google.com>
-From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Date: Wed, 2 Dec 2026 23:57:51 +0000
-X-Gmail-Original-Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
-X-Gm-Features: Aa3M54oGpVJjq_FhI_909e4W8rQYCQ1Gbv1B6Tt-YytXq7STHZvNbW_JQOXzZt4
-Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
-Subject: Re: [PATCH] drm/mediatek: Initialize ret in
- mtk_drm_of_ddp_path_build()
-To: Ian Rogers <irogers@google.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- dri-devel@lists.freedesktop.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
- Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+ s=k20260515; t=1796255935;
+ bh=gabieYkzGzvDooSFyxQMEw8K9UkO/ufM4wwmyVHIpWI=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=iLFmOrLR8imM+aI9idPAoPwTxmzC+zQW7PraQ/WTzhGcZuk689mcp2s05xu+tlDYf
+ J3+IFpFs7o4SVuIC/h+XJ+umyYs/sE17T/Ex5DGg9FD1UZ3lSbY7npCU3HW53zOK6k
+ bHSPWN+nXetrLDbj3g3JTchM58HoKUz6/EgWSwZJPWYEbf8SL5eoQYD1iFJSHOlgUX
+ zAuatpi1+P7hQiQGtk2GJ5FMtjJwMNoMgHj1GR1MOjJSaSGo4KUewpuVQIOYe2YdWn
+ +VTfF2hDakWyQFT+F+tkjwnHCNBArWh3BWVeEyl2A7Xv/suBTwiD3MLUfqF3xnJMUe
+ D3jdqnjSALfRg==
+Message-ID: <sashiko-outbox-246789@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 27/36] drm/xe/display: Flush cleanup work on unregister
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261202233323.3743190-28-matthew.brost@intel.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-28-matthew.brost@intel.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 23:58:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,40 +48,115 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Ian Rogers <irogers@google.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=E6=97=
-=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:10=E5=AF=AB=E9=81=93=EF=BC=9A
->
-> of_graph_is_present() returns true when a port or ports node exists in
-> Device Tree even if it has zero enabled endpoint children. In that
-> case, for_each_endpoint_of_node() in mtk_drm_of_ddp_path_build()
-> executes zero iterations and 'if (ret)' evaluates an uninitialized
-> stack variable, aborting probe with stack garbage.
->
-> Initialize ret to 0.
->
-> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
-> build. Verified by building drivers/gpu/drm/mediatek/mtk_drm_drv.o
-> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
-> runtime-tested on MediaTek SoC hardware.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe/display: incomplete cleanup flush in
+  xe_display_unregister()
+--
 
-Applied to mediatek-drm-fixes [1], thanks.
+commit 6c15425fef0fac1bcda715813c673a4c85d77163
+Author: Matthew Brost <matthew.brost@intel.com>
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
-log/?h=3Dmediatek-drm-fixes
+drm/xe/display: Flush cleanup work on unregister
 
-Regards,
-Chun-Kuang.
+This commit flushes display atomic cleanup work in xe_display_unregister()
+so that scanout framebuffers are unpinned before xe_bo_pci_dev_remove_all()
+evicts all buffer objects on device removal.
 
->
-> Fixes: 4c932840db1d ("drm/mediatek: Implement OF graphs support for displ=
-ay paths")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
+> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
+/display/xe_display.c
+> index b1a6008bf15c6..68d29d78dc8b2 100644
+> --- a/drivers/gpu/drm/xe/display/xe_display.c
+> +++ b/drivers/gpu/drm/xe/display/xe_display.c
+> @@ -155,6 +155,14 @@ void xe_display_unregister(struct xe_device *xe)
+> =20
+>  	intel_display_driver_runtime_pm_disable(display);
+>  	intel_display_driver_unregister(display);
+> +
+> +	/*
+> +	 * The shutdown commit unpins the framebuffers from the asynchronous
+> +	 * cleanup work. Flush it so they are unpinned, and thus visible to
+> +	 * the eviction in xe_bo_pci_dev_remove_all(), before the device
+> +	 * is removed.
+> +	 */
+> +	intel_display_flush_cleanup_work(display);
+>  }
+
+[Severity: Medium]
+Can intel_display_flush_cleanup_work() return while an earlier commit on
+the same CRTC is still unpinning its old scanout framebuffer?
+
+intel_display_flush_cleanup_work() only waits on the first (newest) entry
+of crtc->base.commit_list:
+
+drivers/gpu/drm/i915/display/intel_display.c:intel_display_flush_cleanup_wo=
+rk() {
+    ...
+		spin_lock(&crtc->base.commit_lock);
+		commit =3D list_first_entry_or_null(&crtc->base.commit_list,
+						  struct drm_crtc_commit, commit_entry);
+		if (commit)
+			drm_crtc_commit_get(commit);
+		spin_unlock(&crtc->base.commit_lock);
+
+		if (commit) {
+			wait_for_completion(&commit->cleanup_done);
+			drm_crtc_commit_put(commit);
+		}
+    ...
+}
+
+When drm_atomic_helper_shutdown() submits the shutdown commit (commit 2),
+stall_checks() only waits for cleanup_done of the second previous commit
+(i =3D=3D 1), and drm_atomic_helper_wait_for_dependencies() only waits for
+hw_done and flip_done of the immediately preceding commit (commit 1, e.g.
+from drm_client_dev_unregister() tearing down fbdev or a prior flip).
+drm_atomic_helper_swap_state() prepends commit 2 to the head of
+crtc->commit_list ahead of commit 1.
+
+Because display->wq.cleanup is allocated with WQ_HIGHPRI | WQ_PERCPU and
+max_active =3D 0 (unordered), commit 1 and commit 2 can run
+intel_atomic_cleanup_work() concurrently:
+
+kworker (commit 1)                CPU0 (unregister / commit 2)
+------------------                ----------------------------
+intel_atomic_cleanup_work()
+  intel_atomic_cleanup_planes()
+    __xe_unpin_fb_vma()
+      ...
+                                  drm_atomic_helper_shutdown()
+                                    ...
+                                    queue_work(wq.cleanup,
+                                               &commit2->cleanup_work)
+                                  [commit 2 cleanup_work runs and
+                                   signals commit2->cleanup_done]
+                                  intel_display_flush_cleanup_work()
+                                    wait_for_completion(
+                                      &commit2->cleanup_done)
+                                  xe_bo_pci_dev_remove_all()
+                                    <-- commit 1's old fb BO is still
+                                        pinned and missed by eviction
+
+If commit 2 finishes cleanup_done first while commit 1 is still in
+intel_atomic_cleanup_work(), intel_display_flush_cleanup_work() returns
+before commit 1 unpins its old scanout BO.  That BO stays pinned past
+xe_bo_pci_dev_remove_all() and hits the NULL IOMMU group dereference on
+final release after PCI device removal.
+
+Flushing display->wq.cleanup (or waiting for cleanup_done across all
+commits on crtc->base.commit_list) would ensure all in-flight plane
+cleanups have finished.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
+190-1-matthew.brost@intel.com?part=3D27
