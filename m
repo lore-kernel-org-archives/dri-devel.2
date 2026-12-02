@@ -2,157 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DDE606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4E9606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 20:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aMTuzfs/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=amWkYMzY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DA6011124C8;
-	Wed,  2 Dec 2026 20:24:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 424501124C8;
- Wed,  2 Dec 2026 20:24:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF6C410E676;
+	Wed,  2 Dec 2026 20:44:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC08B10E62D;
+ Wed,  2 Dec 2026 20:44:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796243079; x=1827779079;
+ t=1796244259; x=1827780259;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=DPFwybQnTwgGqi/i4rHHcUQESwHCw7D5+++J1q5gqJo=;
- b=aMTuzfs/WPI4eYwcI058OU/ZellwyPmT2vNjK7pdL+284LyAta5Ws/X4
- LlBhGIJLzk1Kq2hM+fKGD59ql+63DRkmx9+fCYf5P8ajmVZksijPW59Ao
- iTVLF+uSm/Wrix+1Scs49mw8R3cGirbYM2fUobPhOwsBSuB1zvLParoY8
- kkh/Qq1DgTRPCDWmiRQZ4ebtDoTHikpbdcsK0CXBA+UFzCtjdRdO0TcMO
- 8pqUkGcFB748iOmRO+pSetRYV84gnjnAqzif92yQT8HNMl4ivM+a/6e3B
- TNIw17/mB9Fq+IBMbAJh2dDc2EDyNCq5alQBiPmIPvITI80OPYnGcmA/L w==;
-X-CSE-ConnectionGUID: aY3AniEcRh+d53WRKL6eMw==
-X-CSE-MsgGUID: AoAjwYwDS3inxwucB3CzIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5089412"
+ bh=b9d9F7Gn3L/j4nZK5quGhCtSjIlAf8osF5lWiJyF2z8=;
+ b=amWkYMzYOQQSUrwC6Isjp8LC8PvH5jJ40n0xS9ZSLRCCVcRXHNWFBUjv
+ to0HpZAQJ7Qsre/sbCeVqa+eRDLlSJvQ5AvqtwE42hlxX8AcSCQOvj6+z
+ s/NBlUJ1NSBgEqk+PJECGoR8fxIp6tiba4qKV1Gm+39GOZnX7qBFdo96c
+ LFEtxVT+5rOOhGIG8WbkfvzyRkaYerOXRalW/wLTx+4KKxIMw6xDfv0UN
+ Gq/NbeuZmGxWIrLbk+a6rhUgWfIqClU/xeoyjQz1NVYYMtlBTOGmzWgAP
+ QkA7r6ATCQc/iXEJyYOLPSgY6lfBA2C7jJyoyH5j8kD90kU//x7FMSqM5 g==;
+X-CSE-ConnectionGUID: 54pxZ6qSRy6KzR/cRcYZbQ==
+X-CSE-MsgGUID: /PQ0zL/JTkaBOIcfu6vPsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5079847"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5089412"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:24:38 -0800
-X-CSE-ConnectionGUID: jNCVUp3NSeCQ8rO6jd5CqQ==
-X-CSE-MsgGUID: i2IlfhdZRjiWKQyjSUYWqA==
+   d="scan'208";a="5079847"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 12:44:18 -0800
+X-CSE-ConnectionGUID: O/XJkXXKSQyG3gBkRe+wig==
+X-CSE-MsgGUID: yQzMbUQEQ42O/4Hqg+HMhg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13441630"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:24:37 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13642489"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 12:44:18 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:24:36 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 12:44:17 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:24:36 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.50)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:44:17 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.54) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:24:36 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 12:44:17 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gEvFfB280wMEqlGn+BsvlU2TQaTFFV4wO0ulKXlbeFC4EL4TuOn1Q18k1lyPJzeVXwvY3P7e/ELjsxLJ7e1shEWru8zezw1kTjimpW4dpdWZ+YyIboTPCeG212pkcrWJuLve19YsP/wZnt/lc3Alnvk8WLGFNhXRv/uLvBMvc+JEBs1trvB6cd8qU9HvbzIf17PAZ4F4M7xkOs4X45x7O3rjeXUZ6NZsvNZW8J9sPdVDHb71W8ODvX2Nm4bMx6L8Irvs5ym0bl/lI4qJiSQEGmB3qLEETUBS/WU+5gdjYLkGOMaNGGon0sQNSHmsa6PUe05KJed7lILr8nASZmNEBQ==
+ b=HSapRw7M47Q4+JGhM0hgNO/RUcGSxrz2zco/8YzrK0v9/kvMzYaL7KXy2lPfjltKu9ZL5+ndXVvzSFv4Vgwqy+mkDBaXGph1QnJ/zUbyeCC+rF6lTj+Oty3u98SQdsIkFWtCPU3zasw2aq9AVfLGwWBSOZg8+dUreoipG+HmRo5fxhsIiCTbu7YM2m+vxT7gRfP4T71+JvU2oYTIZisZe6QgpHquVkLet3wO+OJjMc8wQHdjxoIiPuX3MbRb7c+JXHgpb5U6G4kYRrpKSXjmGHALYYI3hTh6gWuMdaiTFRNzyd2ZB2T8UHylMVkVd7Qstoo5JVE57VEOaWCLm0b4Gg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YOTL7pgPVN+OVNZYND6iCaCQDKgyfybDLE5to7bQmgo=;
- b=ZXoUY4YW3OPZBWflnh2RdwxToyoP+4MVJ0ORntcOE0P8rV/H8OILn9IyrOEsY3tIsRuHQVdsH2E59Hh5h9yjw9Z/NaEzE2uXYU/kQ0qkNr9A8jn5iFVSLU/0J3fDs/C07wtORe69TMOfVXf81r2NO5jd9+YifYDG9SIZTG8JkGLSecSKVbcnGoeT4vgWvWSj8Zv6SvadLJLnTyZ7NB1JP5i5nLMd2wY9NV1Eq4k/5xt1+RrPmnBZC6AWoahumqNaSgGuMZwItjKx8Ls4bIaWNOXsv/u4PHHmeQFmklck08TUfEhlyF6Y8oYyCt0pQKlk6t69hHQB++MubFzI+qfDyg==
+ bh=M/DZ/efi1ZMc4FpFpwjzyTa1P6AkEuL0luBHjstUPc8=;
+ b=tdHwHzSl4mpnbimKxvmC3nnKaaApBgAuQW3Ddg4s1AvjUL0iM6eiBR8LDAJV5xLYfg/azihTpvprteFnk7tI7CcVj9d4vS/RcB6LyGbRKATV+9CQcSJ47GWk74olOOxkeA7yQPO86RSgNN1Yu0cNpVCFYkDrj9SSknwB+gETY1X1ffUXRNoFMkxQzq54OOdzpMVF3XWGNx2xbzOPT1/0/i4dUHIldXCFw5nY8vGRnicHuW6Prmv7RpnjeokH4LcjZfahh9YuXh87PYFVDGtVBOQM43/uEXW8nYf03OGxsthzdKQvllnVg5Dqr/giOXSpGMlDt5jc2FqtYSdCpS12Dg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
- by SA1PR11MB5828.namprd11.prod.outlook.com (2603:10b6:806:237::12)
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by PH0PR11MB4853.namprd11.prod.outlook.com (2603:10b6:510:40::20)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 20:24:17 +0000
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:24:17 +0000
-Date: Wed, 2 Dec 2026 12:24:13 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 28/33] drm/xe: Add packed copy-step IOVA mapping for
- defrag
-Message-ID: <axB-bb-Thv0O1HI2@nvishwa1-desk>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 20:44:15 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:44:14 +0000
+Date: Wed, 2 Dec 2026 12:44:12 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 14/33] drm/xe: Track BOs backed at a sub-optimal page
+ order
+Message-ID: <axCDHAQCXDALNVes@gsse-cloud1.jf.intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-29-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
+ <20261201234915.3305331-15-matthew.brost@intel.com>
+ <sashiko-outbox-244478@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201234915.3305331-29-matthew.brost@intel.com>
-X-ClientProxiedBy: PH8PR21CA0018.namprd21.prod.outlook.com
- (2603:10b6:510:2ce::8) To MW3PR11MB4684.namprd11.prod.outlook.com
- (2603:10b6:303:5d::14)
+In-Reply-To: <sashiko-outbox-244478@kernel.org>
+X-ClientProxiedBy: MW4PR04CA0265.namprd04.prod.outlook.com
+ (2603:10b6:303:88::30) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|SA1PR11MB5828:EE_
-X-MS-Office365-Filtering-Correlation-Id: 03e8f698-8e87-48ed-7155-08df50b23d03
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB4853:EE_
+X-MS-Office365-Filtering-Correlation-Id: 65756013-46f4-4da3-ab7a-08df50b50701
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|366016|1800799024|23010399003|4143699003|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|5023799004|261022075727099003|261028144727099003|261102123227099003|11063799006|261022105027099003|261021121427099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: Qrzilv8rWzFLs7UavFj2cQYjLaSkmSbeD5kOe4Bq2djywkMKGofm+I3NhMlvjACPsienD4bHJI1yQTDyHtN+fJjy7qcZn3AMrF/4JQXHtWd64QYRr4AZER+JRF/vi791h6fsF90NiRv0IIzYuYqNdIv7gll/xE74uaE7OpXbOYxfBqrfDPKv13qpcWM3I+LPfsx0bgFYTAynJzIbUkXUsldScOpv6gMSDhcAjee+X/J63Ie/j6wzg9BPpan4GEs/dp+9GC9r+qn/y93c/ofSOuF6Yaoow78VNa9aHKBpStCxGJ71HOrE1k4yVmCKz3SPYtxlcMaM13tp0p5K9V26lGFY3sx8+rhEJcBgs1ZKzEqw2OYcnt4IIC276W3Smv9Aq4S8QwpsSE27NmxgFAhqZRnKs0qeUv9P/FHdbF6t6c4Cdh/VY/BRaHaPxULk+WRg/cGda9hzQ/bkiw0Pf8uS2ShFBaIOAR2SISaeSBtZkW7zTnqIvU4feWIYkFukdbWAM60Rpq/nWM+oYQVB+nD9zz0EXRPTZO3w8UN0WNeTK4WneLC9NtIlmS6q9R1hbIMqHY1iYiF3mvJw39FurcVQHpcKFBf0LajZ4oeSStQw7Ue+fomPjHWkD79FJgoFORDiSbkaFUhchKUMLvoGjMRQNZrXr3toOdxnOpNkNcoEfnI=
+ ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: PfByR+su9PgFCfK5qBl/+ezIBlaheRWek1BT7yBQZWH4Gva0WnD6fk4lCNPtDaN6uJ2/yoybgPWdQ/dqKnqE4tZKUH/lV/sRxSr1WcraepSNSp10LuRAat8N+I+oVQltjMMNAEenM7ESTXdGXU4Xk66RmfXyW3wIMGq9t3RTD0hICcG14CBiIuuXx+A6Qb1uUiTzKNljwaQwZOIIvSC/IVlbJbsv5+pMu00/nU6lEnEX42pW7tlVrIMObTMeeWsgz7KAKbLvQJaT5DLuG4Dka9+xSBVyGfOQFCYKyR1l8VFggGn/TsfCN6IrxdIW88SycToXSNooYLczgu6g1vW99+1Q6MbZRkmZchWqy6of6+6CmZnvjJdeqW8fxb2dyBWN/qq76Q6XzgyDqzHf0mj05S0pL2l889jcpOPB9I+ZrtmjTPQ6zQewr31Tad3Gr6b2ElkpPd2nmuQJYz+E5zNhzMe51+cShhgNvHQNPR3KDjpq5e6FEtGr0TTnX6eMAkE7jTPi7dqcgixVznnAjxb2zxrNLsdt9xFDWKAhOyh5GXwIJR2w9DShpyJy4jkT4hhbv4CCsQ6mvpsOQnz7KAI10Fehwmk2fGwWsKHy+nk0uQw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(5023799004)(261022075727099003)(261028144727099003)(261102123227099003)(11063799006)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003);
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(4143699003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?KpxciupBr2eybG/guP8qfJTD53xsviMjLV/LbA7exLLDry5H6xLOGUf2/X?=
- =?iso-8859-1?Q?RHTO8RbpHgrDHjr9IW8TSFLx5JJFBIM01eqM6XQ8yszo1/1If2Rc1Piz4R?=
- =?iso-8859-1?Q?c+SxHgBjUylU8jNKbnLY/NSiixqtU8+9oQA6CQn5Ll1AJbs8ffTlrJSHjm?=
- =?iso-8859-1?Q?AD/JLTH8o3D08G/P5vJHlovpq457PXUzjKisqLPlH6w2uMmS8d9JjUk4zr?=
- =?iso-8859-1?Q?GuFlJxOEq/t7zptCuH6YOM62L/QgNp4kKm+toChlJVad1qzuHZ/FPYZWud?=
- =?iso-8859-1?Q?Cd7OHeEAvpjS6uTwlSjlF4bfMh+wxY4k6gdR9epdz9QXgvUwGWgsaLfkUe?=
- =?iso-8859-1?Q?RmV1TP+gwWSsAugqmNi7K9cfA/YqkqtWF9A+xBNW881MCfL/yhUGMAEmR8?=
- =?iso-8859-1?Q?Hq68nCc8v2JlWensaY/JsXfowKh823CNHOOfNMLx2tgzZBsm0G713CRgZf?=
- =?iso-8859-1?Q?r6cfIoP7YT0NTu/70DTJlv3ni3cxikD+t86jAgltxTmnK7tF3zp507mrX+?=
- =?iso-8859-1?Q?qak8zW/z3r7XZyr2eRytVej6iYd/uxnkqbISosw3SeeNM5NdRCoU8ujXrL?=
- =?iso-8859-1?Q?/QlhCA+Hx+g1Q4mZqfRztR10tzz8XnIZ/kXzFvdKmFWLQutVERR6ABozU0?=
- =?iso-8859-1?Q?vdYt6jhR4YMJmeqh2eAYK9daCxjsVuprZF1GIB8NQDfkquhchOAXe3uutQ?=
- =?iso-8859-1?Q?XyRs43911JWTSx2cGKidje05T0tZZcErGvS2J0CXc1I1MjPnI+TbQms3+k?=
- =?iso-8859-1?Q?vrLDae1vCzcgTbj7wLwH0ritzR5YraQfj2A26IwNj5zsfQjHsKS10fKIsZ?=
- =?iso-8859-1?Q?Nk6fjBY/H/K7TL/qT+P7JIMtHu1HNVELefBRL5r0wkRcdCZ73MZrUrG+IL?=
- =?iso-8859-1?Q?UsZna8kBcFSUjFAJydS6//LMfYikZ2IpKg3edtYQK7ABf+qoXwl/FmH16l?=
- =?iso-8859-1?Q?0qFyHH7o3G60sLCKq7ftnw4uivPsAt7I95yZ6Oo7lgC9e8FCCoMwIVKeha?=
- =?iso-8859-1?Q?8uvU4CoAEk7CbMeLyKDGmAugask5bu4dgt5ph3GCsE5CMNch/u0XjLiFzY?=
- =?iso-8859-1?Q?8KfkjSQpOiaxG0ZwvGP2GzATsl5SHHv1Fc7xjJKvg0W2WlvipyHEct49xd?=
- =?iso-8859-1?Q?dHFs/UPVMLUHjhkzH/7J7PcPMFXXm2U4btiPSfjM1l7hXqwqWdJXnzDmgL?=
- =?iso-8859-1?Q?tJc3NxaiMUzn2r/Wp3ytUSg0lFvXGArLqcgapJbVPHM9Du2idG2fDTlvGf?=
- =?iso-8859-1?Q?e/pz+hzU1G6A6BoQWYfr+z5eiVvL+9Ckwuphvc6iZIiK7UlaKJAZ2WsE1t?=
- =?iso-8859-1?Q?SIF7zb+dR0Y+iVRF9BVYl8sECUIU/zBMHCWwV5kTdCF2/X4V2bI3EwFNVj?=
- =?iso-8859-1?Q?o/oaDE7A5bergR0Gm95SeVvZJ0VQfX0y8Zb/Dy3oDU6hrboJyfoCfvfFYQ?=
- =?iso-8859-1?Q?n5l7Z3THbRjBdhj1BUlvzVoK93kIqxTL8ESw6NL+30RjQXs17XNhGDtBAv?=
- =?iso-8859-1?Q?1LjGgHR9P12O5Q9dhVZByOnKu1tOpyU/qYAhuzaORX50Ass/vSeF//QxXN?=
- =?iso-8859-1?Q?ruq68UXLoMLefmC3DtlsActc0zDcKxYit8ecQYGc/L+pqmcdt634769SeT?=
- =?iso-8859-1?Q?JMUnGA3Lbb0/baYsFXtxZayW99eNFZsQJP24WXKffvyqdXp8qlUdmmREsv?=
- =?iso-8859-1?Q?mpPbeYsDgE3rHHyIjSLYUHeTNU+2Faf/Kj+7FVDIrnKnRzsFygPtwbRpzJ?=
- =?iso-8859-1?Q?kmPhEEQDUYzATTNXkekGQxewaMpOlPOZEhnss3zfHMr2Xed//BRKJbq5zb?=
- =?iso-8859-1?Q?8ujOLDL2VAroAAA29yURfPTilcqg716W7XxcZei7KRFnD0/4gD3Y?=
-X-Exchange-RoutingPolicyChecked: EMxGHboUBxZ/7Thx7T5VjiWlZlsx7fikqW6L9gsVe2p66HN2qfI1V/ulVVGXWLKLGbr4Qk8UQVyGXwOURh4htEAu7xWyhiKd80Lv/SZutVrYpwMHnxgrOdgg/j4Lginx2ipSCkm1JS7mCZlaaZgT4GBfSb4hUtfPQay0LiTFyq+zN8EXjjz7N1sbIvb0uqI5ZIPhwkkuvk5MGpQVHWPUW4+cdChzoVxjrSwd9BjWUSN9CH79K+2RMq5fPn0r7cwbT+nDCVq3hAm1/PsYKeuJFqdI4wuwh3bGk9hDbQUALyhHkEpY+vMCQQspyIsnpgDg2VwOcM18/XDJ+dl2XQILQg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03e8f698-8e87-48ed-7155-08df50b23d03
-X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?DOamaPLvp0hvTXOwAETyxhd8CXTUEPfBdmzfcMlozoz7/z7DUFPLsqrQpV?=
+ =?iso-8859-1?Q?dfUKcqsfhqIbY/t0rTlVOnkGOAKGftfsWZHjdtbdm1O+Rtm+KPUo7y2JOa?=
+ =?iso-8859-1?Q?DloLpdfvvO/kGl6b+0lyU13s/k1lgkR/JuuRFUH28c+0PLzeZuF63mULd5?=
+ =?iso-8859-1?Q?t+IVy63lizVJ9NtG6MlGlF0ETOWzUWDPlxUB7Y45JVMBneiwRO4VqFAyy/?=
+ =?iso-8859-1?Q?uZsygBsOAZ75pZPa2KgLIHmnpAdmyePw52nrS2d0UksaqzupSoEYda2qW9?=
+ =?iso-8859-1?Q?3zCZ9NaLpJ+Op5AtJPcX1weHxdFlId60QQIVkawzkaOZ7Wn0Ww66PZqnEl?=
+ =?iso-8859-1?Q?5dEojjC5en6k077NtSe07A9iQolYUQl2Ya2nQrrSDz4qTUAdldW9LCMX+f?=
+ =?iso-8859-1?Q?SSHI4MVWgYX2UvUVy+VZJ2tMBAohmphORCFhIZQAlEFcla1nwGH+55Myiy?=
+ =?iso-8859-1?Q?0ja5ijR5Xdy8Y2xNnL08Gl0YOQwlZtX5hYHnC3Hw84YshxFdu2pkAeaioW?=
+ =?iso-8859-1?Q?QozPTuKShtFbPpMpZFgvFh09H/PK8P4c5Oyz10DUA7qiZa0n+LycomyC3s?=
+ =?iso-8859-1?Q?q4KHpEfoFvNi+dv2fWGPXfm3GITEYPYzXmZ7N9AJFCt83xedYqz3OFrQ+p?=
+ =?iso-8859-1?Q?3wnnwx341P4lE4hwJLRKM8DvNm5Kq/7gWpKRPzUcvYGZBsu0L60wb1kzyz?=
+ =?iso-8859-1?Q?HgFXtPXCZ13aqYIP9mxZqBCDkL4kVYLisfGo2dDNj4eZqDgxrffnId4MEh?=
+ =?iso-8859-1?Q?SqD3gyqLADtdVTJpqIiGG54OE9pvUyP91IrrMG6LM0o93kQh3xvfWczv14?=
+ =?iso-8859-1?Q?Bl7d96i+mxtPpQIt4L3Fq2QZC2Yw8K/cKgTDpfQHFdqT0eg4/zyfwxk5RO?=
+ =?iso-8859-1?Q?UIcVC1luiNhneupk7fvgHYW2+Z2l9UbSsui4EK2HhHrOlJG9L2Odq3D7/8?=
+ =?iso-8859-1?Q?LEOlq3rh8aLsLW5nsdNbU0yc9dV4J7OJouFEPWdXHotGc+GIP/8zX/lC6g?=
+ =?iso-8859-1?Q?5M8PtJcN88tz8vCjz9GEcxUk6ydn6G6z3IdMzSmJL3k8p5tXI+6Pr7vkGt?=
+ =?iso-8859-1?Q?33Q3IkcXGxOxcP5zEa7N2GOQG5Qc9Q3ceeHXpwqZXDqfyNu8WVrxwm4M23?=
+ =?iso-8859-1?Q?myqs6wdgRrCI+w04FOLCTVbe//7bzZzNdec3uX/JzpeG2rMO8vuVR50OjF?=
+ =?iso-8859-1?Q?2xM0sPGOmrjWB3/8Fq+BqjnLnlDOkr5t8FyHlUi0Rb9U3cEirWFQp/jXV+?=
+ =?iso-8859-1?Q?9gfThQoacANk+QM6JWCtFr+0eX+E/ZFU8IIJhTxfdliFsvPFQyHzxwcA4I?=
+ =?iso-8859-1?Q?EnJAjWkMH+osdG96t362smvR4ZXsb40aXQSO2iACOrXsVJyKTiKBsnyMPM?=
+ =?iso-8859-1?Q?ReIcjdYPUf7m0mEReNwlIQJIIsaKcslSPVIokBgCyc1/JiLthLc2QfSq5K?=
+ =?iso-8859-1?Q?+ffZ0FKtNELobhaj+HVdBOd6QyOkILyV3mlPsBcV7rWrz4ZqaHmKyZmTKp?=
+ =?iso-8859-1?Q?ss9KVVyWsHzXa7FqnK2ArY0wfE7sI/HOZAC+9E2qEPKj2cQJ65cMY9bqWw?=
+ =?iso-8859-1?Q?kU+GL4bsLq3K44s0s9bhmqgxDTd6Fdh1AZVh+SE6mMz56UU0JE9RoTl7Io?=
+ =?iso-8859-1?Q?qaBxBUk/zqRylF9LLDmlXbqAF0QYcxYYxNLT0pkQxMDyTdQIksFAgczheF?=
+ =?iso-8859-1?Q?D8yPi+oQrK0ANrSGe+dZseNrGzXe/bpILtkbjXZfGctan4e6qBqeyYhcUA?=
+ =?iso-8859-1?Q?OCelnKLdNuV46+p7DCoYVWojrL1naCo4fVP12IZnQtbiUB6LbBwBmcgld4?=
+ =?iso-8859-1?Q?/cR4cBKFiA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: AdV2sfqrpTihe2CO00jDL/1kpNHxFEFII1kZ3i+pYDlwOGQ1VtEd3jgo7G72Sg6cPBEZ+yvTvC4Lwnx73On2OkiotoT8PQTBI/urSHK4Y3cbAAc3+r4YcCW8zIJrv0q+DORDsCkwIv8cq5LMMcv8QgwfztQ7++SYKIkpXC0kjK3AKCeCl1bMQQ0KtI5Z5rY4gHsoiWyZtpCgUzMZegrwAsTZpbMVR6fEPPs5AreUrkuGZtR0CxYlOeYCHFODzjEEOCoatHrG1pAuTKpMfvw4gRusD9EfaYh13XfKuUXJtrkO/oW4iL9cqLcr7Fb3goqtKHkGRyetwCX0b/1eK8d+3A==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 65756013-46f4-4da3-ab7a-08df50b50701
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:24:16.9705 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:44:14.8393 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: f7zTFCLOylOEOTHeHhKDyJx1xD091S5OHyp/Omw8Q+3Zz3cgOLwEfCcw8EVqZ3tarV34gJGiagytxkDqNBgEG4dym6UB5t0nfgooBA5Ypden5kjEhqFAZSdJ3w3JJp1z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB5828
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5F+IDwWbfNiWDK+XH55Y7pMHtDwjuMmz64WZ3CQAmaTUNIpaVtBI1/arkeoLVLDEajBL2+hENfT4ryj3HT4ZHQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4853
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -165,446 +157,201 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:49:10PM -0800, Matthew Brost wrote:
->Add machinery to map only changed pages during defrag when the
->destination TT is IOVA-mapped. Only the non-borrowed (freshly
->allocated) pages need copying; borrowed pages are aliases from
->the old TT.
->
->Add xe_tt_iova_copy_init() to diff new vs old TT folios and
->record changed-page runs. Add xe_tt_map_iova_copy() to link
->those changed pages packed contiguously at the front of the
->new TT's IOVA reservation, synced and ready for GPU blits.
->
->No users yet; wired up in later patches.
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Assisted-by: LLM
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+On Wed, Dec 02, 2026 at 12:17:07AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] drm/xe: display fb pin/unpin in xe_bo_pin_account() bypasses
+>   defrag tracking
+> - [Medium] drm/xe: unconditional xe_bo_defrag_update() in xe_bo_move()
+>   drops failed BO
+> - [Medium] drm/xe: xe_bo_fault_migrate() contends on defrag lock and
+>   misses SYSTEM BOs
+> - [Low] drm/xe: redundant xe_bo_defrag_remove() in xe_ttm_bo_purge() and
+>   stale docs
 
-NIT..missing vesion histrory update (resulted from patch 26 dma_iova call shuffling).
-Changes LGTM.
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+These are all valid aside from SYSTEM comment. Will fix.
 
->---
-> drivers/gpu/drm/xe/xe_bo.c | 371 +++++++++++++++++++++++++++++++++++++
-> 1 file changed, 371 insertions(+)
->
->diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
->index 993c26b6e809..1a02fe407d78 100644
->--- a/drivers/gpu/drm/xe/xe_bo.c
->+++ b/drivers/gpu/drm/xe/xe_bo.c
->@@ -559,6 +559,31 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
-> 		}
+Matt 
+
+> --
+> 
+> commit cb4a8fed0f656c3f34b03b2d3b239e7886b9b49f
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Track BOs backed at a sub-optimal page order
+> 
+> This commit adds per-device tracking for buffer objects whose backing TT
+> pages were allocated below the pool's beneficial order, maintaining them on
+> a device defrag list across moves, faults, pin/unpin, and purge transitions.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index 920b7b6094582..0351079eae64e 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> [ ... ]
+> > @@ -1171,9 +1175,116 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
+> >  	/* Commit the state transition only once invalidation was queued */
+> >  	xe_bo_set_purgeable_state(bo, XE_MADV_PURGEABLE_PURGED);
+> >  
+> > +	/*
+> > +	 * The backing store is gone, so the BO no longer needs defrag. Drop it
+> > +	 * from the defrag list here so the count stays accurate even for purge
+> > +	 * paths that don't pass through xe_bo_move() (e.g. swap_notify).
+> > +	 */
+> > +	xe_bo_defrag_remove(bo);
+> > +
+> >  	return 0;
+> >  }
+> >  
+> > +/**
+> > + * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
+> > + * @xe: The xe device
+> > + *
+> > + * Initialize the list, lock and count used to track BOs whose backing TT
+> > + * pages were allocated at a sub-optimal order.
+> > + */
+> > +void xe_bo_defrag_init_early(struct xe_device *xe)
+> > +{
+> > +	spin_lock_init(&xe->mem.defrag.lock);
+> > +	INIT_LIST_HEAD(&xe->mem.defrag.list);
+> > +}
+> 
+> [Severity: Low]
+> This isn't a bug, but xe_bo_set_purgeable_state() right above already calls
+> xe_bo_defrag_update(bo), which removes the purged BO from the defrag list,
+> making the explicit xe_bo_defrag_remove(bo) here redundant.  Also, the
+> comment here, the kernel-doc on xe_bo_defrag_init_early(), and the commit
+> message still mention a defrag count that was dropped in v4.
+> 
+> [ ... ]
+> 
+> > @@ -1426,6 +1537,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> >  	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
+> >  		bo->lru_stamp = jiffies;
+> >  
+> > +	xe_bo_defrag_update(bo);
+> > +
+> >  	return ret;
+> >  }
+> 
+> [Severity: Medium]
+> Can an error in xe_bo_move() during a defrag move drop a still-fragmented
+> BO from xe->mem.defrag.list?
+> 
+> During a defrag move, ttm_bo_handle_move_mem() stashes the sub-optimal TT
+> in bo->defrag_old_tt and sets bo->ttm to the newly allocated TT before
+> calling xe_bo_move(), only rolling bo->ttm back to bo->defrag_old_tt after
+> xe_bo_move() returns an error:
+> 
+> drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_handle_move_mem() {
+>     ...
+> out_err:
+> 	if (bo->defrag_old_tt) {
+> 		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
+> 		ttm_bo_tt_destroy(bo);
+> 		bo->ttm = bo->defrag_old_tt;
+> 		bo->defrag_old_tt = NULL;
 > 	}
+>     ...
 > }
->+
->+/*
->+ * xe_tt_account_iova_pages - account a tt's pages from a full folio walk
->+ * @xe: the xe device
->+ * @xe_tt: the xe_ttm_tt to account (its @iova_dma_pages must start zeroed)
->+ *
->+ * Walk @xe_tt's pages one folio at a time (the same head-page order walk used
->+ * by xe_tt_map_iova()) and account each into xe->mem.dma_mapped_pages[] and
->+ * @xe_tt->iova_dma_pages[]. Used to (re)derive accounting that exactly matches
->+ * the pages a tt is actually mapped with.
->+ */
->+__maybe_unused
->+static void xe_tt_account_iova_pages(struct xe_device *xe,
->+				     struct xe_ttm_tt *xe_tt)
->+{
->+	struct ttm_tt *tt = &xe_tt->ttm;
->+	unsigned long i = 0;
->+
->+	while (i < tt->num_pages) {
->+		unsigned int order = ttm_pool_page_order_nodma(tt->pages[i]);
->+
->+		xe_tt_account_iova_add(xe, xe_tt, order);
->+		i += 1UL << order;
->+	}
->+}
-> #else
-> static void xe_tt_account_iova_add(struct xe_device *xe,
-> 				   struct xe_ttm_tt *xe_tt, unsigned int order)
->@@ -569,6 +594,12 @@ static void xe_tt_unaccount_iova(struct xe_device *xe,
-> 				 struct xe_ttm_tt *xe_tt)
-> {
+> 
+> Because xe_bo_defrag_update(bo) runs even when ret != 0, it inspects the
+> new bo->ttm (which lacks TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED) and removes
+> the BO from xe->mem.defrag.list before TTM restores the sub-optimal
+> defrag_old_tt.
+> 
+> [ ... ]
+> 
+> > @@ -2259,8 +2383,11 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
+> >  
+> >  	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
+> >  		err = xe_bo_wait_usage_kernel(bo, ctx);
+> > -		if (!err)
+> > +		if (!err) {
+> >  			err = ttm_bo_populate(&bo->ttm, ctx);
+> > +			if (!err)
+> > +				xe_bo_defrag_update(bo);
+> > +		}
+> >  	} else if (should_migrate_to_smem(bo)) {
+> 
+> [Severity: Medium]
+> Does calling xe_bo_defrag_update(bo) here contend on xe->mem.defrag.lock on
+> every CPU fault for XE_PL_TT BOs while still missing BOs populated in
+> XE_PL_SYSTEM?
+> 
+> For a sub-optimal BO already in XE_PL_TT, ttm_bo_populate() is a no-op and
+> the BO is already on xe->mem.defrag.list, yet every CPU page fault calls
+> xe_bo_defrag_add(bo), which unconditionally takes the device-wide
+> xe->mem.defrag.lock spinlock before checking list_empty(&bo->defrag_link).
+> Conversely, when ttm_bo_populate() actually populates an unpopulated BO on
+> a CPU fault (such as a XE_BO_FLAG_DEFER_BACKING or swapped-out BO),
+> tbo->resource->mem_type is XE_PL_SYSTEM, so xe_bo_needs_defrag(bo) returns
+> false and does not track it.
+> 
+> [ ... ]
+> 
+> > @@ -3464,6 +3592,8 @@ int xe_bo_pin_external(struct xe_bo *bo, bool in_place, struct drm_exec *exec)
+> >  
+> >  	xe_bo_pin_account(bo);
+> >  
+> > +	xe_bo_defrag_remove(bo);
+> > +
+> >  	/*
+> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
+> >  	 * we do not need this.
+> > @@ -3520,6 +3650,8 @@ int xe_bo_pin(struct xe_bo *bo, struct drm_exec *exec)
+> >  
+> >  	xe_bo_pin_account(bo);
+> >  
+> > +	xe_bo_defrag_remove(bo);
+> > +
+> >  	/*
+> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
+> >  	 * we do not need this.
+> > @@ -3548,6 +3680,7 @@ void xe_bo_unpin_external(struct xe_bo *bo)
+> >  	xe_assert(xe, xe_bo_is_user(bo));
+> >  
+> >  	xe_bo_unpin_account(bo);
+> > +	xe_bo_defrag_update(bo);
+> >  
+> >  	/*
+> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
+> > @@ -3578,6 +3711,7 @@ void xe_bo_unpin(struct xe_bo *bo)
+> >  		}
+> >  	}
+> >  	xe_bo_unpin_account(bo);
+> > +	xe_bo_defrag_update(bo);
+> >  }
+> 
+> [Severity: Medium]
+> Should xe_bo_defrag_remove() and xe_bo_defrag_update() live inside
+> xe_bo_pin_account() and xe_bo_unpin_account() rather than their callers?
+> 
+> Display framebuffer pinning in __xe_pin_fb_vma() and __xe_unpin_fb_vma()
+> pins and unpins user ttm_bo_type_device scanout BOs by calling
+> xe_bo_pin_account() and xe_bo_unpin_account() directly:
+> 
+> drivers/gpu/drm/xe/display/xe_fb_pin.c:__xe_pin_fb_vma() {
+>     ...
+> 			ret = xe_bo_validate(bo, NULL, true, &exec);
+> 		drm_exec_retry_on_contention(&exec);
+> 		xe_validation_retry_on_oom(&ctx, &ret);
+> 		if (!ret)
+> 			xe_bo_pin_account(bo);
+>     ...
 > }
->+
->+__maybe_unused
->+static void xe_tt_account_iova_pages(struct xe_device *xe,
->+				     struct xe_ttm_tt *xe_tt)
->+{
->+}
-> #endif
->
-> static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
->@@ -810,6 +841,346 @@ bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
-> 	return drm_prime_get_contiguous_size(xe_tt->sg) >= len;
-> }
->
->+/**
->+ * struct xe_tt_iova_run - A contiguous run of changed pages in a defrag move
->+ * @start: First page offset (natural ttm_tt index) of the run.
->+ * @count: Number of pages in the run.
->+ *
->+ * Runs are folio aligned: defrag borrows whole beneficial-order chunks, so a
->+ * folio is either entirely borrowed (unchanged) or entirely freshly allocated
->+ * (changed), never split across the boundary.
->+ */
->+struct xe_tt_iova_run {
->+	pgoff_t start;
->+	pgoff_t count;
->+};
->+
->+/**
->+ * struct xe_tt_iova_link - A snapshot folio link descriptor for defrag relink
->+ * @phys: Physical address of the folio's head page.
->+ * @offset: Natural byte offset into the reservation to link the folio at.
->+ * @len: Byte length of the folio (PAGE_SIZE << order).
->+ *
->+ * Captured at copy-init time while the destination tt's page array is valid and
->+ * stable under the BO lock. The post-copy finalize job runs asynchronously,
->+ * after TTM may have mutated (or torn down) the destination tt page array, so
->+ * it relinks purely from these snapshots and never dereferences that array.
->+ */
->+struct xe_tt_iova_link {
->+	phys_addr_t phys;
->+	size_t offset;
->+	size_t len;
->+};
->+
->+/**
->+ * struct xe_tt_iova_copy - Changed-page subset of an IOVA defrag move
->+ * @runs: Array of changed-page runs, in ascending natural tt offset.
->+ * @nr_runs: Number of entries in @runs.
->+ * @links: Per-folio link snapshots covering the changed runs, in ascending
->+ *         natural offset. Drives the asynchronous finalize relink so it never
->+ *         touches the destination tt's (possibly mutated) page array.
->+ * @nr_links: Number of entries in @links.
->+ * @nr_changed: Total number of changed pages (sum of the run counts). This is
->+ *              also the size, in pages, of the packed copy-step IOVA mapping
->+ *              produced by xe_tt_map_iova_copy().
->+ */
->+struct xe_tt_iova_copy {
->+	struct xe_tt_iova_run *runs;
->+	unsigned int nr_runs;
->+	struct xe_tt_iova_link *links;
->+	unsigned int nr_links;
->+	pgoff_t nr_changed;
->+};
->+
->+/*
->+ * xe_tt_iova_walk_changed - Walk a defrag move's changed-page runs.
->+ *
->+ * Iterate @new_tt one folio at a time (folio order read from TTM via
->+ * ttm_pool_page_order_nodma()) and compare each folio's head page against
->+ * @old_tt at the same natural offset. Pages the new backing borrowed from the
->+ * old tt alias the same struct page and are unchanged; freshly allocated pages
->+ * differ. Coalesce contiguous changed folios into runs and, for each run,
->+ * invoke @fn. Returns the total number of changed pages.
->+ */
->+__maybe_unused
->+static pgoff_t xe_tt_iova_walk_changed(struct ttm_tt *new_tt,
->+				       struct ttm_tt *old_tt,
->+				       void (*fn)(pgoff_t start, pgoff_t count,
->+						  void *arg),
->+				       void *arg)
->+{
->+	pgoff_t i = 0, n = new_tt->num_pages;
->+	pgoff_t run_start = 0, nr_changed = 0;
->+	bool in_run = false;
->+
->+	while (i < n) {
->+		unsigned int order = ttm_pool_page_order_nodma(new_tt->pages[i]);
->+		pgoff_t nr = 1UL << order;
->+		bool changed = new_tt->pages[i] != old_tt->pages[i];
->+
->+		if (changed) {
->+			if (!in_run) {
->+				run_start = i;
->+				in_run = true;
->+			}
->+			nr_changed += nr;
->+		} else if (in_run) {
->+			if (fn)
->+				fn(run_start, i - run_start, arg);
->+			in_run = false;
->+		}
->+
->+		i += nr;
->+	}
->+
->+	if (in_run && fn)
->+		fn(run_start, n - run_start, arg);
->+
->+	return nr_changed;
->+}
->+
->+struct xe_tt_iova_run_collect {
->+	struct ttm_tt *new_tt;
->+	struct xe_tt_iova_run *runs;
->+	unsigned int nr_runs;
->+	unsigned int runs_cap;
->+	struct xe_tt_iova_link *links;
->+	unsigned int nr_links;
->+	unsigned int links_cap;
->+	int err;
->+};
->+
->+/* Geometrically grow @arr (element size @elem) to hold at least @need slots. */
->+__maybe_unused
->+static int xe_tt_iova_grow(void **arr, unsigned int *cap, unsigned int need,
->+			   size_t elem)
->+{
->+	unsigned int new_cap;
->+	void *p;
->+
->+	if (need <= *cap)
->+		return 0;
->+
->+	new_cap = *cap ? *cap * 2 : 64;
->+	if (new_cap < need)
->+		new_cap = need;
->+
->+	p = krealloc_array(*arr, new_cap, elem, GFP_KERNEL);
->+	if (!p)
->+		return -ENOMEM;
->+
->+	*arr = p;
->+	*cap = new_cap;
->+	return 0;
->+}
->+
->+__maybe_unused
->+static void xe_tt_iova_store_run(pgoff_t start, pgoff_t count, void *arg)
->+{
->+	struct xe_tt_iova_run_collect *c = arg;
->+	pgoff_t i = start, end = start + count;
->+
->+	if (c->err)
->+		return;
->+
->+	if (xe_tt_iova_grow((void **)&c->runs, &c->runs_cap, c->nr_runs + 1,
->+			    sizeof(*c->runs))) {
->+		c->err = -ENOMEM;
->+		return;
->+	}
->+	c->runs[c->nr_runs].start = start;
->+	c->runs[c->nr_runs].count = count;
->+	c->nr_runs++;
->+
->+	while (i < end) {
->+		struct page *page = c->new_tt->pages[i];
->+		unsigned int order = ttm_pool_page_order_nodma(page);
->+
->+		if (xe_tt_iova_grow((void **)&c->links, &c->links_cap,
->+				    c->nr_links + 1, sizeof(*c->links))) {
->+			c->err = -ENOMEM;
->+			return;
->+		}
->+		c->links[c->nr_links].phys = page_to_phys(page);
->+		c->links[c->nr_links].offset = (size_t)i << PAGE_SHIFT;
->+		c->links[c->nr_links].len = PAGE_SIZE << order;
->+		c->nr_links++;
->+
->+		i += 1UL << order;
->+	}
->+}
->+
->+/**
->+ * xe_tt_iova_copy_init() - Compute the changed-page subset of a defrag move
->+ * @new_tt: The freshly (re)allocated destination tt.
->+ * @old_tt: The stashed source tt (bo->defrag_old_tt).
->+ * @copy: Output description of the changed pages.
->+ *
->+ * Diff @new_tt against @old_tt and record the runs of changed (non-borrowed)
->+ * pages into @copy, along with a per-folio snapshot of their physical
->+ * addresses, natural offsets and lengths. The result drives both the packed
->+ * copy-step IOVA mapping (xe_tt_map_iova_copy()) and the post-copy finalize
->+ * that relinks the new backing into the IOVA reservation. The finalize runs
->+ * asynchronously, after TTM may have mutated @new_tt->pages, so it consumes the
->+ * snapshot rather than re-reading the page array. @new_tt and @old_tt must
->+ * describe the same BO (equal num_pages) and both be populated.
->+ *
->+ * The caller owns @copy and must release it with xe_tt_iova_copy_fini().
->+ *
->+ * Return: 0 on success, -ENOMEM on allocation failure.
->+ */
->+__maybe_unused
->+static int xe_tt_iova_copy_init(struct ttm_tt *new_tt, struct ttm_tt *old_tt,
->+				struct xe_tt_iova_copy *copy)
->+{
->+	struct xe_tt_iova_run_collect c = { .new_tt = new_tt };
->+
->+	memset(copy, 0, sizeof(*copy));
->+
->+	/*
->+	 * Single pass: collect the changed runs and per-folio link snapshots
->+	 * directly, growing the arrays on demand. Changed runs are few (the
->+	 * borrowed majority is skipped), so the geometric reallocs are rare and
->+	 * this avoids a second full O(num_pages) walk just to size the arrays.
->+	 */
->+	copy->nr_changed = xe_tt_iova_walk_changed(new_tt, old_tt,
->+						   xe_tt_iova_store_run, &c);
->+	if (c.err) {
->+		kfree(c.runs);
->+		kfree(c.links);
->+		return c.err;
->+	}
->+	if (!c.nr_runs)
->+		return 0;
->+
->+	copy->runs = c.runs;
->+	copy->nr_runs = c.nr_runs;
->+	copy->links = c.links;
->+	copy->nr_links = c.nr_links;
->+
->+	return 0;
->+}
->+
->+/**
->+ * xe_tt_iova_copy_fini() - Release a struct xe_tt_iova_copy
->+ * @copy: The copy description to release.
->+ */
->+__maybe_unused
->+static void xe_tt_iova_copy_fini(struct xe_tt_iova_copy *copy)
->+{
->+	kfree(copy->runs);
->+	kfree(copy->links);
->+	copy->runs = NULL;
->+	copy->links = NULL;
->+	copy->nr_runs = 0;
->+	copy->nr_links = 0;
->+	copy->nr_changed = 0;
->+}
->+
->+/**
->+ * xe_tt_map_iova_copy() - DMA map the changed-page subset for a defrag copy
->+ * @xe: The xe device.
->+ * @new_tt: The destination tt (must be IOVA eligible and not yet reserved).
->+ * @copy: The changed-page description from xe_tt_iova_copy_init().
->+ *
->+ * Reserve an IOVA range for @new_tt and link only its changed pages into it,
->+ * packed contiguously at the front of the range ([0, @copy->nr_changed)
->+ * pages). This provides a compact, contiguous destination for the GPU defrag
->+ * copy without mapping the (majority) borrowed pages, and lets the whole
->+ * temporary mapping later be torn down with a single dma_iova_destroy().
->+ *
->+ * The reservation's remaining tail is left unlinked. This does not establish
->+ * the tt's final mapping (@iova_linked stays false); the post-copy finalize is
->+ * responsible for that.
->+ *
->+ * Return: 0 on success, negative error code on failure (any partial linkage is
->+ * unwound).
->+ */
->+__maybe_unused
->+static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_tt,
->+			       const struct xe_tt_iova_copy *copy)
->+{
->+	struct xe_ttm_tt *xe_tt = container_of(new_tt, struct xe_ttm_tt, ttm);
->+	struct device *dev = xe->drm.dev;
->+	size_t mapped = 0;
->+	unsigned int r;
->+	int ret;
->+
->+	xe_assert(xe, xe_tt->iova_eligible);
->+	xe_assert(xe, !xe_tt->use_iova);
->+	xe_assert(xe, !xe_tt->iova_linked);
->+
->+	if (!xe_tt_iova_reserve(xe, new_tt))
->+		return -ENOMEM;
->+
->+	for (r = 0; r < copy->nr_runs; r++) {
->+		pgoff_t i = copy->runs[r].start;
->+		pgoff_t end = i + copy->runs[r].count;
->+
->+		while (i < end) {
->+			struct page *page = new_tt->pages[i];
->+			unsigned int order = ttm_pool_page_order_nodma(page);
->+			size_t len = PAGE_SIZE << order;
->+
->+			ret = dma_iova_link(dev, &xe_tt->iova,
->+					    page_to_phys(page), mapped, len,
->+					    DMA_BIDIRECTIONAL,
->+					    DMA_ATTR_SKIP_CPU_SYNC);
->+			if (ret)
->+				goto err_unlink;
->+
->+			mapped += len;
->+			i += 1UL << order;
->+		}
->+	}
->+
->+	ret = dma_iova_sync(dev, &xe_tt->iova, 0, mapped);
->+	if (ret)
->+		goto err_unlink;
->+
->+	return 0;
->+
->+err_unlink:
->+	if (mapped)
->+		dma_iova_unlink(dev, &xe_tt->iova, 0, mapped,
->+				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
->+	dma_iova_free(dev, &xe_tt->iova);
->+	xe_tt->use_iova = false;
->+	return ret;
->+}
->+
->+/*
->+ * xe_tt_iova_transfer - Transfer a full IOVA reservation old_tt -> new_tt.
->+ *
->+ * Move the (fully linked) IOVA reservation from the old tt to the new tt,
->+ * leaving the old tt without a reservation so its destroy path does not double
->+ * free. The new tt keeps its existing reservation snapshotted in the finalize
->+ * job for teardown. Called at the defrag finalize job's point of no failure.
->+ *
->+ * Also rebalance the per-order DMA-page accounting: drop the old tt's
->+ * accounting and account the pages the new tt actually ends up mapped with.
->+ * The finalize relink leaves the new tt's mapping equal to new_tt->pages
->+ * (borrowed pages alias the old tt; changed runs use the new pages, which may
->+ * have a different order distribution), so deriving the accounting from a full
->+ * folio walk of the new tt keeps xe->mem.dma_mapped_pages[] exact while the new
->+ * mapping lives, rather than carrying the old tt's stale distribution.
->+ */
->+__maybe_unused
->+static void xe_tt_iova_transfer(struct xe_device *xe,
->+				struct xe_ttm_tt *new_tt,
->+				struct xe_ttm_tt *old_tt)
->+{
->+	new_tt->iova = old_tt->iova;
->+	new_tt->use_iova = true;
->+	new_tt->iova_linked = true;
->+
->+	xe_tt_unaccount_iova(xe, old_tt);
->+	xe_tt_account_iova_pages(xe, new_tt);
->+
->+	old_tt->iova_linked = false;
->+	old_tt->use_iova = false;
->+}
->+
-> /*
->  * Account ttm pages against the device shrinker's shrinkable and
->  * purgeable counts.
->-- 
->2.34.1
->
+> 
+> On integrated GPUs where scanout BOs reside in XE_PL_TT, validating and
+> pinning a sub-optimal framebuffer BO leaves it on xe->mem.defrag.list while
+> pinned, and unpinning it via __xe_unpin_fb_vma() never calls
+> xe_bo_defrag_update() to re-add it once the last pin is dropped.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=14
