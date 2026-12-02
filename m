@@ -2,49 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59055606A325
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 03:15:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=GlOG6mYk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F38606A33E
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 03:26:25 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA98310E1A6;
-	Wed,  2 Dec 2026 03:14:56 +0000 (UTC)
-Received: from mail-m16023653165.xmail.ntesmail.com
- (mail-m16023653165.xmail.ntesmail.com [160.236.53.165])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 36F7A10E257
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 03:14:49 +0000 (UTC)
-Received: from [172.16.12.74] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 56c2ce0a6;
- Wed, 2 Dec 2026 11:14:46 +0800 (GMT+08:00)
-Message-ID: <65a8a4e2-060e-47df-91a0-215ca9b82815@rock-chips.com>
-Date: Wed, 2 Dec 2026 11:14:46 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42DC010E2D7;
+	Wed,  2 Dec 2026 03:26:25 +0000 (UTC)
+Received: from TYPPR03CU001.outbound.protection.outlook.com
+ (mail-japaneastazon11022094.outbound.protection.outlook.com [52.101.126.94])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D80410E12F
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 03:26:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vXgjsHkbyoQxIQJmfVWO3Fn4HzazoSx2JNX34yRpyE0w5R8KRujk3Vwj9ZADaeTTg5cInHMaFPT7B/SFoze9P/IVf03DokVR1Kz4zVmNPDuC4JrXxD+QOJud1c6aTSfW2Fm6MFL/64Gbv0yhTPgDMRA83VWU/NDfugOi4GBPu9ThuURo51ak83n0zjy0UcQPwKwz6VVsowAYUtBYideem1nm4blHViLx0c7xLuAcbo1Q8iqzjOt1W8LsC87PZRkNZTl1U8XEYnAawFDqPxMvwpK9Oia0/vlSRw1W1T0Sh9uNBxPk5xQ1Io3UhrC6qUygcU4zKqa3LQwWU0gqPtyL5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cf8byvwiw+0Kw4olI6K8yaZMhJhYNWXOr1vQO6HRrZw=;
+ b=ACjlYc4u1Lan8LIyjNjfe8w6r4ALzGPMnCqHFDl/C9QA8jDib3hGq7cmXGI/gDbW5xU3iQXDeCllNai4nzHDYaC+TMrnA7Ih/Y8tTD54z/LzQxikplgbNpgZUzVFEHXdM/fZmcbYS6aLQPDwIH4p+MJfC990qemG5tbZhuDIbkI8tT2XoOm2NtURVHwb2pbO82yx5PZA+ONdhQdYTuAipLBj++nB6rswwR5W7kZCIK2rMoJMrWW0PZ+SFDI0NqmYbpsTKhyOJrZ/pt3VI2IEQfn70M2zXTVr1foXkDOdfxu4SVhVrlZ1StyYATOo4fcwd6YkPv9fEVMqGOpEfJq4mA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from SG2P153CA0039.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::8) by
+ SEYPR06MB5350.apcprd06.prod.outlook.com (2603:1096:101:6a::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.4; Wed, 2 Dec 2026 03:26:17 +0000
+Received: from SG1PEPF000082E8.apcprd02.prod.outlook.com
+ (2603:1096:4:c6:cafe::4d) by SG2P153CA0039.outlook.office365.com
+ (2603:1096:4:c6::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 03:26:17 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198)
+ smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG1PEPF000082E8.mail.protection.outlook.com (10.167.240.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 03:26:17 +0000
+Received: from cix (unknown [172.16.64.42])
+ by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 276D7427EFDB;
+ Wed,  2 Dec 2026 11:26:16 +0800 (CST)
+Date: Wed, 2 Dec 2026 11:26:15 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com, steven.price@arm.com,
+ liviu.dudau@arm.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, gary.yang@cixtech.com, fugang.duan@cixtech.com,
+ daniel.almeida@collabora.com, aliceryhl@google.com,
+ p.zabel@pengutronix.de, daniel@fooishbar.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ robin.wang@cixtech.com
+Subject: Re: [PATCH v3 0/7] Add initial GPU support for CIX Sky1
+Message-ID: <aw-P12DU0yDI_M5X@cix>
+References: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 01/20] drm/bridge: Select VIDEOMODE_HELPERS for
- DRM_OF_DISPLAY_MODE_BRIDGE
-From: Damon Ding <damon.ding@rock-chips.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
- <20261130115152.1797928-2-damon.ding@rock-chips.com>
- <sashiko-outbox-241003@kernel.org>
- <eb64c425-0708-4d12-89f0-b59a1978deca@rock-chips.com>
-Content-Language: en-US
-In-Reply-To: <eb64c425-0708-4d12-89f0-b59a1978deca@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa234bf5d3d03a8kunm47f4f117b55281
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkpNVh1MT09OGh1IGkNCGVYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSU
- 9PT0hVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=GlOG6mYkhpc2z7MmIcG19YWG/jORaZA+dJpf9wArgITlAXqHi9yjxxhgaSlYsf23UZcjSLRSWjFlyEuXh3gDmvmUe1PjfdW3eTYoy/CvmwzsS3U3EYI0hJmwTOFhw1JSLoDZyrdDpvnyJH1Oixc9UpZg126udg4M3KvyyTRgzRY=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=zhPksHL8dUZ1MQaluq+vrWtQ/viEZdJBbyt/AU6Xsj8=;
- h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG1PEPF000082E8:EE_|SEYPR06MB5350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|23010399003|7416014|376014|1800799024|36860700016|22082099003|18002099003|921020|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info: giCwD8C8HGYTL/eRgigx1v2wLypOuRwU8xeSUYWX+bZjNnSMqy/ozsIbDm5Azp+OwG0tvStO6R3NWLtiVmZjsupyY52zqXlfphyKTunkEJvmwUZVNhR2po3diDvAT1nZMOleRBRB1zem4pPFQEjOnTjbrDLF2COcVTl0jNSmWQsDTX6CzXagQhtA9GLjcsh/6l0+LZQv1i3QrQegmgz5zeSaiclxHEYvhQXAfr/n14f8X+8OjMtGWkP6zoRcFEiYzG+Yab7HpqLpSEDFpa7WYhLHp/8nXVKkSGj8FFedeGePCWuM6gSZw0dPjpKipNjNn7NNTUTLL5hmerlnmdKCDGSAp8t+XiOuJcce+Kbt5cmjje+ARBOsQav1fCzDjcYotRvygEzAl2jcXGkM9pwTu5HRmy62GN5zp15Mz+cnwNr4kukJV7q3uEjmuLu3QGD+smEVC7bewC661ottVxf3c8Yav9SkmQqj6b6MUN8RWAZf7pgow2gVI4x0j24Ip2mIveV279lU3awBI4h/nhG0B4vRunyl89oaDHd6xzM6b4jxj4SK+8v40grcgEbBqCDSlwLunNeEfkCrESLeQORRj9lSL04y08JJZs6CeaoBGz3ZXW4olArQuN/9774ndKVwGpQ2X9qPl9fNnqCzDruuWPStPK/EOAudBlXhVAfbS9eEy9GCjE9lnerY06XXJv54jq4or8/CFaYz2amGRDNHlA==
+X-Forefront-Antispam-Report: CIP:222.71.101.198; CTRY:CN; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:smtprelay.cixcomputing.com; PTR:InfoDomainNonexistent;
+ CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(1800799024)(36860700016)(22082099003)(18002099003)(921020)(56012099006)(10067099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: b00h/7lk0VhVhEolW4Sy5rRI7NmPba2xGaMfgGWrEO41N3qB+O/W5QmEkAUrKBsiBBc2EdWydY9dsTKTlnLonyYr3GbWtDcXTXFE0ExA6e7wsbBPBScV7WOlvoH1usI9vpqq2Gxjhk3EKmgYZ43/49vjPzW+uDJBhP4PyQJ+8NAHTG1DdPB7NYswQ6/mVsDfElEcKa6nn1ltUtkhmtcJ4Etl2MCHSODshEWrVpFsk2ugIzTzF3THWXSltFUFWJc4wSv/NGEToVAIxTTAMCroOj4A3P0PBJ+MIpTZlFpyee5iAb1t3KblnCFHUnp3Etx0RU03lxXUKNfHzJICS1ffUsT4CLJzHBnq/XZOii1bsxHedsUN0KsIvnxt9PTTzHzFivQPUFwpZALgseoutm3QmgKUB5xld5C0LLdSLvrycI9RrTcbbeDwPFIg2r5nZawH
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:26:17.0249 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811; Ip=[222.71.101.198];
+ Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource: SG1PEPF000082E8.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5350
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,61 +101,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/2026 11:01 AM, Damon Ding wrote:
-> On 11/30/2026 7:59 PM, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Low] drm/bridge: missing Fixes trailer for DRM_OF_DISPLAY_MODE_BRIDGE
->>    Kconfig fix
->> -- 
->>
->> commit 20f3aa93e75cba6636f19349ca39a796365e22bc
->> Author: Damon Ding <damon.ding@rock-chips.com>
->>
->>> drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
->>>
->>> The of-display-mode-bridge driver calls of_get_drm_display_mode(),
->>> which is provided when VIDEOMODE_HELPERS is selected.  So far the
->>> dependency has been satisfied by the users selecting
->>> VIDEOMODE_HELPERS themselves (e.g. the Exynos and i.MX DRM drivers),
->>> which breaks as soon as a user does not, resulting in undefined
->>> references to of_get_drm_display_mode() at link time.
->>>
->>> Select VIDEOMODE_HELPERS from DRM_OF_DISPLAY_MODE_BRIDGE, so that the
->>> dependency is always satisfied.
->>>
->>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> [Severity: Low]
->> Since DRM_OF_DISPLAY_MODE_BRIDGE was introduced without selecting
->> VIDEOMODE_HELPERS in ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver
->> out of imx directory for multi-platform use"), should this commit include
->> a Fixes: tag:
->>
->>    Fixes: ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver out of 
->> imx directory for multi-platform use")
->>
-> 
-> Hmm, I don't think the Fixes tag is needed: ba2db93cf3d5 is part of this
-> series.
-> 
+Hi Liviu, Boris, Steven
 
-A typo: it should be 20f3aa93e75c instead of ba2db93cf3d5. ;-)
+Gentle ping on the driver patches in this v3 series.
 
-I mean this patch is a prerequisite of this series, so the issue only
-exists within the series itself.
+Also, I noticed Karunika's Mali v15 series [1] adds a generic
+devfreq_disabled flag in panthor_soc_data (patch 7/9) and caches parsed
+GPU_ID fields in ptdev->gpu_id (patch 4/9). Should I drop patch 2/7 in
+v4 and rebase Sky1 on top of Karunika's devfreq_disabled and GPU_ID
+changes once that series lands?
 
-> Best regards,
-> Damon
-> 
-> 
-> 
+[1] https://lore.kernel.org/all/20261124161952.1053586-1-karunika.choo@arm.com/
 
+
+Best regards,
+Cunyuan
