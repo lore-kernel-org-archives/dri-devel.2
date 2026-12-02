@@ -2,101 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66FA606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B85606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e58BbHph
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XNybjP3X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2389E10E5FE;
-	Wed,  2 Dec 2026 17:43:34 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013025.outbound.protection.outlook.com
- [40.107.201.25])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC8B310E5FD
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 17:43:27 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MWXQ7wCyE3zyy49kOEIcVYdXDOx6w4Zu/96XzV1gAuxwv3iw39TfWOKa4VrrhpGO949n4WCcMorblHT4pigT2itV6wC1Wt41XHT1dL+vZW7cr7JwA9mtx808MsnbuFJTYK4VrtqgB8PIORxMjD4X0TDd/JBsV5zHWcIy0zBQcw5S2AjX0C+PGZKhgD43IyGp5HkT8foWeeK7G63QCWS3IrqEs5qMtm93Kd+TmdIdcz5hpBpdr0SMg01g8X6bnH/yePrJJAsnurYkDb++MAOG8xqFwCu0XxfbAxf9+OHA9LjchFH3Bynf3v8EmO1e7OuUOCvM1L6xX94PoealTt3Mzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nwLPmzFVTRva2aJ4kLVT91EVoSUNFn48mneW9tEuqgY=;
- b=xc7jIOhzcLlyF3oMCBgO5YeKXG0NTso+ewjnHWHtmJdDbqfGXidRC/WqQogV3LundvRO4wsRvKJcxMIhtBDPH82tUf58XTq7J+8Sl8vPLTrP11uGNwsREqRTyos1S2qKb2u9v/hcDiCJxhU36EFagxsDzMrhuPcvTg+Bf0i0Hbfq9TffEsuyzfEZxRiGaGO8J0GQuyFGQGJo6ZiHLN3hoJDv5i62xKAlMyRmK7Kd0PSH1ktn6hfCZJCxnBlKAs1sD/ikYPmcdwtadoRtYlQe0rHI9ApCvJT+nd4etQhQD9m+CI4BjrZ51yI8ae+j2lEKE+yKLDK8es/qq2BGbsQxww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nwLPmzFVTRva2aJ4kLVT91EVoSUNFn48mneW9tEuqgY=;
- b=e58BbHphPK50ueGnG7d8sQF/TXflV4ghdS4LGTs0gFv/i0de2QDmTT5G1zTRxHwhGuhdCZbONzRmEWBVW0/+giNibb2Wr+qogG0oVKq2M0thfh7yyFVERyQjQ/8bDYheJgQtiy7jFm3XP10nLRHYRaysD1wDkuzQ6LcaRGCESZY=
-Received: from BN9PR03CA0784.namprd03.prod.outlook.com (2603:10b6:408:13f::9)
- by CY5PR12MB6153.namprd12.prod.outlook.com (2603:10b6:930:27::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 17:43:13 +0000
-Received: from BN3PEPF00022BBA.namprd04.prod.outlook.com
- (2603:10b6:408:13f:cafe::11) by BN9PR03CA0784.outlook.office365.com
- (2603:10b6:408:13f::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 17:43:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN3PEPF00022BBA.mail.protection.outlook.com (10.167.248.116) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 17:43:11 +0000
-Received: from BLRJANAIR.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 11:43:07 -0600
-From: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
-To: <dri-devel@lists.freedesktop.org>, <zack.rusin@broadcom.com>
-CC: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>,
- <linux-kernel@vger.kernel.org>, <bcm-kernel-feedback-list@broadcom.com>,
- <maaz.mombasawala@broadcom.com>, <mripard@kernel.org>,
- <maarten.lankhorst@linux.intel.com>, <tzimmermann@suse.de>,
- <airlied@gmail.com>, <simona@ffwll.ch>
-Subject: [RFC PATCH v3] drm/vmwgfx: Don't expose dumb buffer handles before
- they are set up
-Date: Wed, 2 Dec 2026 23:12:11 +0530
-Message-ID: <e441c7778805b7516cbe4bfba9d968d332a7c458.1796227268.git.jayapalashwin.nair@amd.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DB4E10E5D9;
+	Wed,  2 Dec 2026 17:49:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C93910E0A1;
+ Wed,  2 Dec 2026 17:49:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796233742; x=1827769742;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=7uCndPyozRbR+Oz9Gv1GAI57s8hwtm8RDaoU6dp0wuo=;
+ b=XNybjP3X2Jb8kGc71rYfML0sE3zcI0BE428jLm+jyw1+Aet0FGlOWtsq
+ qey6N+mEW7o9mPpvpYPVETsz2+Bl2TF5EuXZbmFV5V/2NkNxc7NQfU4Di
+ Y/ZIOFhuT6iD/YY2QBrwi49zWRIX8yDF4Tel4CCIh8SzJNfJ6Hhv4vAYP
+ icVNNeRpuvQ9qyV7YP/ta0Dzp955Lo8tFxWtf/nhEaOh+T0eJYtfA/q1t
+ AQFcBdhn2QmmLRCiqumPHMryAjzptXSohQCy79g1UGRuSaekcaK2r33KW
+ ULC4V/eRTsN4p5wu/isevicD/XmvAiddtgOXCWtPx/6ZQ+Xkqi53Kv3Oh w==;
+X-CSE-ConnectionGUID: 1GPd2rIrSie//XN+pFMF7A==
+X-CSE-MsgGUID: W08XEIWnTV6xPTjdh1Qe2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5082744"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5082744"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 09:49:01 -0800
+X-CSE-ConnectionGUID: yf4owR3xQta7iR0PQKuesg==
+X-CSE-MsgGUID: Nttkn8m8SgOLUo+ry8LQaw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13529703"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.240])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 09:48:59 -0800
+Date: Wed, 2 Dec 2026 19:48:54 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Hanson Wang <hanson.wang@ugreen.com>
+Cc: intel-gfx@lists.freedesktop.org, jani.nikula@linux.intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2 RESEND] drm/i915/display: Refresh global state after
+ non-atomic sanitization
+Message-ID: <axBaBuybsl-pgyVW@intel.com>
+References: <20261126020213.3412946-1-hanson.wang@ugreen.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBA:EE_|CY5PR12MB6153:EE_
-X-MS-Office365-Filtering-Correlation-Id: b928eb12-7720-4198-4d8f-08df509bbc07
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|13003099007|18002099003|260925022911599003|260925021911599003|260925021311599003|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: Mzkg7dJMgFEQlqUKf9gN6VElFUsGApFxHaRCjYmCz6jLN0cKtjhFog7sEuIXVdZwacoP6qaqN81IMn+9fGmQhgkd/5DGLGc1K//IMhSbwHENLpsnshSTqtctrYVZ2HsTvEYOlbwjjUaj3pE9GFID8hl+laH/8iowQNpaiV9Bb9piPbtfxcNH+ES+EFDLbAk6VuULGoHfe3ckyKjneQbrzNOBXjwh0h68UHnUUZoiWosAvUzuxWYOwfct6lai53Gh794pjY+4qLeuyAjtt1ewVm8SWF5ILJNHt+vbzMeMw+tKqL82v4S8Cw84yuUbAaHXyct279c8a8SlpsXriZYMxKRUhnR/KGPYLW11JSJ0AVlEPAILWnxjM7aUwP2floc65TxZJBlrgTzpabHlzuVRmC8rK16iB79WwaAWTrpb3qQqzqHR5BtSGU5yqUb/zSpt/y59UCCGk/qHo6R6Geu1JXpcu6W43N/xsFCbTf+qxFWBJEHPwszTRtROeIqZ6Y/okftx6ZryQTdJBIZ7FNTKsErho77YdYBw+DZqCjWqAoSUEKjr+76sLCO/G+mztMzQL+89T5NTsrqheEUq7ciZhRKKGoQRv0AS7vzMk3opLGGDqPkmP7aeDWw1TbfZ0W9vFjl0OK7gh8StL0IlMhzO1w==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(13003099007)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: NzPzhAlgwAcIPglYZHPfGSxXaEtUeC82Bd9WQXWHVk09uOpk4DjgM5aSds1lg6fi/hUppW1/RFqtuW0p8cl3i3EDVYrsvVWGrRzmKbE14RJf8DPWNMqux9inUhEBkij3j+8qv8jHBmTYb8pEZgouBX7b4s1hxuh5MErChkThfSYvCEGYods/5sOyWDyzyUVhBBJaNBcv54QaOaKuMHDlfY+cZVFBcMdUwNjl0TG4otOFOB0I46QQz2yS3y04lclxkTehBMDzaTcUdpjgxxJmuwhyS711+ZGVUgbhUdrQa5sob6muSbldqbyzwnkOZ7dcIUDohSmnOa4s86woig1v6dMg3bnBDsFV0j/Z4GmMA4rAe5g7GxymBDfdDwwW5i7QrbF7zYU1igRjlkqIj1mMV3vkOPt8K6ChkShizoKp6uSyZEZIsx0XDz6i3Ch3cxAg
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:43:11.4189 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b928eb12-7720-4198-4d8f-08df509bbc07
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBA.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6153
+In-Reply-To: <20261126020213.3412946-1-hanson.wang@ugreen.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -108,200 +71,178 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmw_dumb_create() publishes the GEM and TTM handles before setting
-vbo->is_dumb and vbo->dumb_surface, which races with concurrent ioctls
-such as GEM_CLOSE and SURFACE_UNREF.
+On Thu, Nov 26, 2026 at 10:02:13AM +0800, Hanson Wang wrote:
+> Hardware state readout accounts firmware planes in the global bandwidth
+> state before sanitization. skl_dbuf_sanitize() may subsequently disable
+> those planes through intel_plane_disable_noatomic(), which clears the
+> CRTC-local plane data but leaves the global bandwidth entries unchanged.
+> A later atomic check can see identical, already cleared old and new
+> CRTC-local inputs and skip the global update. The stale data rate and
+> plane count then remain part of the QGV bandwidth check.
+> 
+> The issue was reproduced on an N5105 system running mainline.
+> After DBUF sanitization had cleared pipe B's local plane state,
+> the global bandwidth state still accounted for 196000 kB/s and
+> one plane.
+> 
+> Add intel_display_update_hw_state() to group the existing bandwidth,
+> DBUF bandwidth and CDCLK state updates. Keep the initial update after
+> hardware readout, and repeat it after intel_wm_sanitize(), once the
+> non-atomic CRTC and plane sanitization is complete. Update DBUF bandwidth
+> before CDCLK, which derives a minimum clock requirement from that state.
+> 
+> Also refresh the global state after intel_initial_plane_config(): failure
+> to reconstruct a BIOS framebuffer can disable a primary plane after the
+> main sanitization sequence has finished.
+> 
+> Reuse the existing accounting helpers so logically enabled but inactive
+> CRTCs retain their memory bandwidth reservations.
+> 
+> Fixes: 15512021eb39 ("drm/i915: Workaround broken BIOS DBUF configuration on TGL/RKL")
+> Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> Link: https://lore.kernel.org/intel-gfx/20261118033312.902366-1-hanson.wang@ugreen.com
+> Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
 
-Add a res_out parameter to vmw_gb_surface_define_internal() so it
-returns the surface reference without creating any handles, and
-install the GEM handle in vmw_dumb_create() after the fields are set.
-The TTM handle is unused for dumb buffers, so drop it.
+Thanks. Pushed to drm-intel-next.
 
-Fixes: f42c09e614f1 ("drm/vmwgfx: Fix dumb buffer leak")
-Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
----
-v3:
-- Address the Sashiko review on v2:
-  https://lore.kernel.org/dri-devel/sashiko-outbox-223878@kernel.org/
-- Don't create the TTM surface handle for dumb buffers, and install
-  the GEM handle only after vbo->is_dumb and vbo->dumb_surface are set.
-- Squashed the v2 refcount fix into this, subject changed accordingly.
+> ---
+> Resend v2 as a new thread at Ville's request so Patchwork can
+> pick it up correctly and CI can run. No changes from v2.
+> 
+> Changes in v2:
+> - Add intel_display_update_hw_state() as suggested by Ville, reusing
+>   the existing BW, DBUF bandwidth and CDCLK update helpers.
+> - Refresh global accounting after the complete modeset sanitization
+>   sequence, including intel_wm_sanitize(), instead of adding per-CRTC
+>   update helpers to intel_plane_disable_noatomic().
+> - Also cover non-atomic plane disable on BIOS framebuffer takeover
+>   failure in intel_initial_plane_config().
+> - Preserve the initial readout update and the existing intermediate
+>   CRTC-disable bookkeeping used during sanitization.
+> - Add a Fixes tag for the DBUF sanitization path.
+> 
+> Testing:
+> - W=1 compilation of both changed C files for i915 and Xe display.
+> - Strict checkpatch passed.
+> - Boot-tested v2 on an affected N5105 system with HDMI connected,
+>   based on 666539eecdf4 (7.4.0-rc3+). The original DBUF sanitization
+>   path was reproduced, and pipe B's global accounting changed from
+>   196000 kB/s and one plane to 0 kB/s and zero planes after
+>   intel_wm_sanitize().
+> - Post-boot inspection confirmed that pipe B contributed no bandwidth
+>   or planes to the global BW and DBUF bandwidth states. Subsequent
+>   QGV checks no longer included the stale contribution.
+> - This was a v1-to-v2 boot test, not an unpatched-versus-patched
+>   comparison.
+> - The original high-bandwidth workload, HDMI hotplug, suspend/resume,
+>   cold boot, enabled-but-inactive transitions and BIOS framebuffer
+>   reconstruction failure were not tested with v2.
+> 
+>  .../drm/i915/display/intel_initial_plane.c    |  4 ++++
+>  .../drm/i915/display/intel_modeset_setup.c    | 24 ++++++++++++++++---
+>  .../drm/i915/display/intel_modeset_setup.h    |  1 +
+>  3 files changed, 26 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_initial_plane.c b/drivers/gpu/drm/i915/display/intel_initial_plane.c
+> index 7427f41e4d7e..022798baf7e0 100644
+> --- a/drivers/gpu/drm/i915/display/intel_initial_plane.c
+> +++ b/drivers/gpu/drm/i915/display/intel_initial_plane.c
+> @@ -15,6 +15,7 @@
+>  #include "intel_fb.h"
+>  #include "intel_frontbuffer.h"
+>  #include "intel_initial_plane.h"
+> +#include "intel_modeset_setup.h"
+>  #include "intel_parent.h"
+>  #include "intel_plane.h"
+>  
+> @@ -237,4 +238,7 @@ void intel_initial_plane_config(struct intel_display *display)
+>  
+>  		plane_config_fini(display, plane_config);
+>  	}
+> +
+> +	/* Failure to reconstruct the BIOS framebuffer may disable a plane. */
+> +	intel_display_update_hw_state(display);
+>  }
+> diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.c b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
+> index 6aed88173770..bb8f3acd3595 100644
+> --- a/drivers/gpu/drm/i915/display/intel_modeset_setup.c
+> +++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
+> @@ -14,6 +14,7 @@
+>  #include "i9xx_wm.h"
+>  #include "intel_atomic.h"
+>  #include "intel_bw.h"
+> +#include "intel_cdclk.h"
+>  #include "intel_cmtg.h"
+>  #include "intel_color.h"
+>  #include "intel_crtc.h"
+> @@ -37,6 +38,22 @@
+>  #include "intel_wm.h"
+>  #include "skl_watermark.h"
+>  
+> +/**
+> + * intel_display_update_hw_state - synchronize global display accounting
+> + * @display: display instance
+> + *
+> + * Update the global state from the current CRTC and plane state during
+> + * hardware state setup, with atomic commits excluded. Call this again
+> + * after non-atomic sanitization has changed the local state.
+> + */
+> +void intel_display_update_hw_state(struct intel_display *display)
+> +{
+> +	intel_bw_update_hw_state(display);
+> +	/* CDCLK requirements depend on the DBUF bandwidth state. */
+> +	intel_dbuf_bw_update_hw_state(display);
+> +	intel_cdclk_update_hw_state(display);
+> +}
+> +
+>  static void intel_crtc_disable_noatomic_begin(struct intel_crtc *crtc,
+>  					      struct drm_modeset_acquire_ctx *ctx)
+>  {
+> @@ -877,9 +894,7 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
+>  	if (DISPLAY_VER(display) >= 9)
+>  		intel_wm_get_hw_state(display);
+>  
+> -	intel_bw_update_hw_state(display);
+> -	intel_dbuf_bw_update_hw_state(display);
+> -	intel_cdclk_update_hw_state(display);
+> +	intel_display_update_hw_state(display);
+>  
+>  	intel_pmdemand_init_pmdemand_params(display, pmdemand_state);
+>  }
+> @@ -995,6 +1010,9 @@ void intel_modeset_setup_hw_state(struct intel_display *display,
+>  		intel_wm_get_hw_state(display);
+>  	intel_wm_sanitize(display);
+>  
+> +	/* Sanitization may have disabled planes without an atomic commit. */
+> +	intel_display_update_hw_state(display);
+> +
+>  	for_each_intel_crtc(display, crtc) {
+>  		struct intel_crtc_state *crtc_state =
+>  			to_intel_crtc_state(crtc->base.state);
+> diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.h b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
+> index f5e6f3ae9572..28a9165f7fca 100644
+> --- a/drivers/gpu/drm/i915/display/intel_modeset_setup.h
+> +++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
+> @@ -9,6 +9,7 @@
+>  struct drm_modeset_acquire_ctx;
+>  struct intel_display;
+>  
+> +void intel_display_update_hw_state(struct intel_display *display);
+>  void intel_modeset_setup_hw_state(struct intel_display *display,
+>  				  struct drm_modeset_acquire_ctx *ctx);
+>  
+> 
+> base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+> -- 
+> 2.34.1
 
-v2: https://lore.kernel.org/dri-devel/20261119190705.11305-1-jayapalashwin.nair@amd.com
-v1: https://lore.kernel.org/dri-devel/48e6780670395107cc9853bf63fa7ac1d034cdd7.1793249917.git.jayapalashwin.nair@amd.com
-
- drivers/gpu/drm/vmwgfx/vmwgfx_surface.c | 81 ++++++++++++-------------
- 1 file changed, 39 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-index bd0563741e89..53263f14ab0a 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -80,7 +80,8 @@ static int
- vmw_gb_surface_define_internal(struct drm_device *dev,
- 			       const  struct drm_vmw_gb_surface_create_ext_req *req,
- 			       struct drm_vmw_gb_surface_create_rep *rep,
--			       struct drm_file *file_priv);
-+			       struct drm_file *file_priv,
-+			       struct vmw_resource **res_out);
- static int
- vmw_gb_surface_reference_internal(struct drm_device *dev,
- 				  struct drm_vmw_surface_arg *req,
-@@ -666,13 +667,6 @@ static void vmw_user_surface_base_release(struct ttm_base_object **p_base)
- 	struct vmw_resource *res = &user_srf->srf.res;
- 
- 	*p_base = NULL;
--
--	/*
--	 * Dumb buffers own the resource and they'll unref the
--	 * resource themselves
--	 */
--	WARN_ON(res && res->guest_memory_bo && res->guest_memory_bo->is_dumb);
--
- 	vmw_resource_unreference(&res);
- }
- 
-@@ -1422,7 +1416,7 @@ int vmw_gb_surface_define_ioctl(struct drm_device *dev, void *data,
- 	req_ext.buffer_byte_stride = 0;
- 	req_ext.must_be_zero = 0;
- 
--	return vmw_gb_surface_define_internal(dev, &req_ext, rep, file_priv);
-+	return vmw_gb_surface_define_internal(dev, &req_ext, rep, file_priv, NULL);
- }
- 
- /**
-@@ -1470,7 +1464,7 @@ int vmw_gb_surface_define_ext_ioctl(struct drm_device *dev, void *data,
- 	struct drm_vmw_gb_surface_create_ext_req *req = &arg->req;
- 	struct drm_vmw_gb_surface_create_rep *rep = &arg->rep;
- 
--	return vmw_gb_surface_define_internal(dev, req, rep, file_priv);
-+	return vmw_gb_surface_define_internal(dev, req, rep, file_priv, NULL);
- }
- 
- /**
-@@ -1500,12 +1494,16 @@ int vmw_gb_surface_reference_ext_ioctl(struct drm_device *dev, void *data,
-  * @req: Request argument from user-space.
-  * @rep: Response argument to user-space.
-  * @file_priv: Pointer to a drm file private structure.
-+ * @res_out: Pointer to a struct vmw_resource pointer, it's to
-+ *           save the resource created for dumb buffer, otherwise
-+ *           stick to rep if res_out is NULL.
-  */
- static int
- vmw_gb_surface_define_internal(struct drm_device *dev,
- 			       const  struct drm_vmw_gb_surface_create_ext_req *req,
- 			       struct drm_vmw_gb_surface_create_rep *rep,
--			       struct drm_file *file_priv)
-+			       struct drm_file *file_priv,
-+			       struct vmw_resource **res_out)
- {
- 	struct ttm_object_file *tfile = vmw_fpriv(file_priv)->tfile;
- 	struct vmw_private *dev_priv = vmw_priv(dev);
-@@ -1620,10 +1618,23 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
- 	} else if (req->base.drm_surface_flags &
- 		   (drm_vmw_surface_flag_create_buffer |
- 		    drm_vmw_surface_flag_coherent)) {
--		ret = vmw_gem_object_create_with_handle(dev_priv, file_priv,
--							res->guest_memory_size,
--							&backup_handle,
--							&res->guest_memory_bo);
-+		if (!res_out) {
-+			ret = vmw_gem_object_create_with_handle(dev_priv, file_priv,
-+								res->guest_memory_size,
-+								&backup_handle,
-+								&res->guest_memory_bo);
-+		} else {
-+			/* Caller will set up the GEM handle */
-+			struct vmw_bo_params params = {
-+				.domain = dev_priv->has_mob ? VMW_BO_DOMAIN_SYS :
-+							      VMW_BO_DOMAIN_VRAM,
-+				.busy_domain = VMW_BO_DOMAIN_SYS,
-+				.bo_type = ttm_bo_type_device,
-+				.size = res->guest_memory_size,
-+				.pin = false
-+			};
-+			ret = vmw_bo_create(dev_priv, &params, &res->guest_memory_bo);
-+		}
- 	}
- 
- 	if (unlikely(ret != 0)) {
-@@ -1659,6 +1670,11 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
- 		}
- 	}
- 
-+	if (res_out) {
-+		*res_out = res;
-+		goto out_unlock;
-+	}
-+
- 	tmp = vmw_resource_reference(res);
- 	ret = ttm_prime_object_init(tfile, res->guest_memory_size, &user_srf->prime,
- 				    VMW_RES_SURFACE,
-@@ -2249,7 +2265,6 @@ int vmw_dumb_create(struct drm_file *file_priv,
- 		    struct drm_mode_create_dumb *args)
- {
- 	struct vmw_private *dev_priv = vmw_priv(dev);
--	struct ttm_object_file *tfile = vmw_fpriv(file_priv)->tfile;
- 	struct vmw_bo *vbo = NULL;
- 	struct vmw_resource *res = NULL;
- 	union drm_vmw_gb_surface_create_ext_arg arg = { 0 };
-@@ -2311,40 +2326,22 @@ int vmw_dumb_create(struct drm_file *file_priv,
- 	req->base.multisample_count = 0;
- 	req->base.buffer_handle = SVGA3D_INVALID_ID;
- 	req->base.autogen_filter = SVGA3D_TEX_FILTER_NONE;
--	ret = vmw_gb_surface_define_ext_ioctl(dev, &arg, file_priv);
-+	ret = vmw_gb_surface_define_internal(dev, req, &arg.rep, file_priv, &res);
- 	if (ret) {
- 		drm_warn(dev, "Unable to create a dumb buffer\n");
- 		return ret;
- 	}
- 
--	args->handle = arg.rep.buffer_handle;
--	args->size = arg.rep.buffer_size;
--	args->pitch = vmw_surface_calculate_pitch(desc, &drm_size);
--
--	ret = vmw_user_resource_lookup_handle(dev_priv, tfile, arg.rep.handle,
--					      user_surface_converter,
--					      &res);
--	if (ret) {
--		drm_err(dev, "Created resource handle doesn't exist!\n");
--		goto err;
--	}
--
- 	vbo = res->guest_memory_bo;
- 	vbo->is_dumb = true;
--	vbo->dumb_surface = vmw_res_to_srf(res);
-+	vbo->dumb_surface = vmw_surface_reference(vmw_res_to_srf(res));
-+	ret = drm_gem_handle_create(file_priv, &vbo->tbo.base, &args->handle);
-+	if (!ret) {
-+		args->size = vbo->tbo.base.size;
-+		args->pitch = vmw_surface_calculate_pitch(desc, &drm_size);
-+	}
- 	drm_gem_object_put(&vbo->tbo.base);
--	/*
--	 * Unset the user surface dtor since this in not actually exposed
--	 * to userspace. The suface is owned via the dumb_buffer's GEM handle
--	 */
--	struct vmw_user_surface *usurf = container_of(vbo->dumb_surface,
--						struct vmw_user_surface, srf);
--	usurf->prime.base.refcount_release = NULL;
--err:
--	if (res)
--		vmw_resource_unreference(&res);
--
--	ttm_ref_object_base_unref(tfile, arg.rep.handle);
-+	vmw_resource_unreference(&res);
- 
- 	return ret;
- }
 -- 
-2.53.0
-
+Ville Syrjälä
+Intel
