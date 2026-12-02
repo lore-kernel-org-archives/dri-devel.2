@@ -2,93 +2,153 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BB0606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D098606A33B
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=SjJBR7D+
+	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=kZjD5Oh2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA8FA112D2F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E79CD112D32;
 	Fri,  4 Dec 2026 07:59:58 +0000 (UTC)
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
- [209.85.221.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4FB71112B3A
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:22:07 +0000 (UTC)
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so163876f8f.1
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:22:07 -0800 (PST)
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
+ [209.85.222.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E6FA11121EE
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:44:21 +0000 (UTC)
+Received: by mail-qk1-f180.google.com with SMTP id
+ af79cd13be357-9496473b511so1541270885a.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 05:44:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796219061; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Ut7WT9E7zfwjGSJ4hHYw0ggJtZzqhkuiDQqfXf/IlIockny+SGtisVXfv+d4T3fpmr
+ jgCBwGGNaG1+rtKTbkCqzWCqYNuiw8/MlV5xQfFgHTJuTkHii31XUn7dB/Nxu23jKa5Q
+ qcz4oNAmT84DG869XKTTV88FNVdw6LrsBHRlrSD3Hmtd0UmbEL9du2lgUy8fQeN9qUzc
+ +cIZ/YpZ7OxdxlasR0alPekQBflHNBRM/rLUiNWJ+scMbYuBSR+rvnvuDPoMnPGCLwih
+ kL1GhAWCt8bO3CKZwu0RFKTrluxMgV5l9Z0TsMlnemRr5D7TfNlBd365INtdlXUpuhzh
+ IsYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
+ fh=g3Wwq1T/DFHg0iz9oI/Hq90juGNa+qsay6uqSrryWT4=;
+ b=b0iWmLg1ME7tGyDISOP9HlD3rODPuTuVlAW5ibK8As+70XGh8yTh1Y8laFj31EXfVK
+ qVLLrjzqaUp5WP5YbuYrQUprr4sQ1lZd8YX9h2zOdStZy39apHLJ35WmMypdcdNLxAPC
+ nXzYUDv3dtSc2b382CoQUtj4oSMj2JKwrncog4i63dgr68ohBypmufonnoc8ge0cYn4j
+ w06zP2A36EvgL02mDs3nwcC3G8Fymx2R7bPFoXFJPrXHACe8aBfK7q1Nu3jAr4hB6byQ
+ J0tc8KVCbYJEWYSy0PMybpEkEOCIVUAal4OfZhQcEIn2bK3wkwfjUWZxJ+3Ep/yb9i97
+ uDAw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796325726; x=1796930526;
- darn=lists.freedesktop.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=RYdUQyagCaVomh7/23VYb3PebK7VC/yRey4kLH2W61k=;
- b=SjJBR7D+HOxoIyA+z8euPM/5AOSSSMbsIGZGMjVZopyS9vfa2TH+kGqGtwCasTnR+5
- H5eSKaq2jR/ZWnH+v8dj1wICfJAn400Dtc7TQ4rYyVpi05tiWIqP9cJASQaVPE/QiyOQ
- SdePiwUXu8LIeLSHp27Tl1Bzbn0Jtg53njoekeYRFEgSEM/V295VwCcSfQ56ed8FgT7X
- HtqtNNEdE1l7+xbhx/G/jt/tjddQiFVjhhCmPb2QmNdf9rHtCvE32L2pvL14323oyzgr
- uP2BdcgL8jospinOADU400/PwCQ0WU0prlRJqCKquZANIkfIHvP5C9Kr7KDzaRp3odsn
- mR9A==
+ d=docker.com; s=google; t=1796219060; x=1796823860; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
+ b=kZjD5Oh2mLz0q3LcUtksMedkZlOu28+ij8AulkUd7Zr8nz4gpz3knYzED31NPcHmiC
+ hfY12bpdh99RPSJJtVMbiaT2DJj8oxH/xOcJU5ebZYMWVN1/JZa1ULrhUsecz+xrO4zq
+ TwZasYyjpLKOIRHmWw0MEOMsf6oNmO9ZBGGTro0u044BJuRkePuTdWlTm9CCDqg9STD8
+ snP/RNaCltTGLrTnCFriFdB6gH7nIjiR49gNdSy7JXQbhVxlUU06C87YAWYDvl5J+9cC
+ 0uidfA6yJ0ygLYgHF0LQrdbDl/clT6SkZtc29L6KUYQ+Nc6lnOXA3/iaREIVdAb9mjHO
+ 1Ccg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796325726; x=1796930526;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1796219061; x=1796823861;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=RYdUQyagCaVomh7/23VYb3PebK7VC/yRey4kLH2W61k=;
- b=f8LpuUlyQKYAF8jjbFkIw6sYNuR5tXyVmKUQ/h+SH9Ke8zg0RxWfZpfGatDv3yBMK8
- wzaIvgNt2w/LKx6Somqs9AIFGBcfvH6n4SePmtbk4SgkEiyqfq85CkH6wKFFdVaqbPXI
- YapT9Zm5vk4pMySC5M76ySSkOyFqCLPjzaInLqFy1vZ+HGNdOl+paDI3xElJLZ1e4gMY
- NKFAdXr6rFblq2WLQhIJ7n4PVnM12R3HsgC+jXAGpKzmf9YLl9kYnwwRmNk1/742iyid
- CAPYxDVUAgE/PV8afl5KLQoEcNyUNH60ap6pLCOJDWD+h80wRqVQMCpjvBOHzE3whFVk
- 2myA==
-X-Gm-Message-State: APuU4Z+ZsZDYyUiI4Jvc1+91/axDE/zwQvVkGCgzc1hquuErCimy85wU
- nE6iADazjz6K4w4g0qU9NIqDjwN3wWk5wSHJmuhwcb7IcTfkWeoknZrFnOfPbJvCSKU=
-X-Gm-Gg: AZFdTZeblioxjbGebmu81gxjFgIzBJ0kauVgDPgzY0imJBIzeNv2gVxbUc7G4fF690W
- bzKaFth8ctXdbH7k3e8R3EvFYQzz/BXZeMf/BEyxurS7/Z+ricPnNexI6/AuL5FxXtnG4733vuO
- AiE6msbBKQgqTv0tl+/lt+nEgDp4mZHuUyBQdraArCK3XPSOefUVqqoUX61roB7E8xodZnt/tHc
- XhRNcCLVek4/hjsZt5bid4KZAQmFe03lGR/YmfUkDbbIDuucpIMfQqEHskGl5++bRE+Fs+yOTMj
- 9WM2C26kxhLc5b4loeYbpGzyGbXT3HxxiNYdzNja+JdUecn/r0lzOBuCy2Gptyh5oYzH7n3XUZ6
- t1rWUv3yrGW+td+1EZbvlYGjwMkYeu8AN+LVx9vuvHVOfCxlf4l3AvNNWihVLNc8mK+PFJem7p2
- bBActZUeaEqb2+VwaLh3mniBwCIND8/5JWfjpw6IIbqzdTfeRHEDqUytlC36AwN5gFUqHmwRd9W
- omwNCozTNiwxI/2IMdq/kjnGAFPgjIMh52rjiXyrKWD5GsvsTuGvQNS+E9kAQJ7M4goxzF7ePSP
- obW0VESjGa9GOoPjUEF5rHfSKwpqaI+RSj6bVZ3Dhtb2dUA1pWzj1wWXJy4WWsJEgtXEk0RJ
-X-Received: by 2002:a05:6000:298d:10b0:492:9630:6a7f with SMTP id
- ffacd0b85a97d-4abb5db7829mr62602458f8f.55.1796325725722; 
- Thu, 03 Dec 2026 11:22:05 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8a92sm878935f8f.19.2026.12.03.11.22.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 11:22:05 -0800 (PST)
-From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Thu, 03 Dec 2026 20:21:51 +0100
-Subject: [PATCH v2 5/9] drm/meson: handle primary plane zpos allocation failure
+ bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
+ b=15iF359vx8fZWbKV4d2Xo1o3YJ927jCpf4jzN+MA8KgBayslB2Im76tAG+FfbK89Vi
+ FJJGUQ3wrrOguzUHprBJrOh1liqOgTVtgdfLDR4jrBVoscuinBMBK9DvJ74g3nM5hS4n
+ kF8fQDpUMVff1uDu0ZQwJ/OPnv5m0UZwxGHLWy5Fm0SwkvO5feaqTZse0hJUidWiXTxP
+ doDCP4QyDsrPk16xgKSwEKTbd45eH2MWtlCcZ+X3vgFkuIxKSw/fHk9UJw3fE2Z9z/OX
+ LoHs3N5nhDEw2aSLZuwIEMBfIJvLA0Db6wu7ExmSLWxYjd6Fc1YQD+EhuIfliKZ0eqRf
+ 2ITw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEhZhd04LbHutwQx+r57PBeYeblGdeLH9tkT0V4tJbo2JOboeuoH7ctFopa14XjYSNlt5bhcpZoiUY=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9JkTJ4ZgGFTWBQBRj+wmVD0aph6EzzMbDGI0uM/2wc5oO/q/dW
+ 9hUMSFUXWB5BLu76/OYEMs+63qIzPhV3k1zIY1DfFaRGl8ROKeJE+eEFXt6TJQngAZQrNxd8Wbp
+ PR9niUSL4Dy/xSEQ9SSd5urym51DAlaOvTYBc3Artrg==
+X-Gm-Gg: AZFdTZfX22bwtSUidH69ftK0kLfL0AWUREslnfZ6PG2u28jjBptpiKuAW1hwZQFdmBY
+ +NrfFlFyLtVyB2g21O3RRWie90HFLZ3Q4emQzmWJODLebqWGUkZVmUlSBeSG2CiTTk1hVkdVird
+ b61QBjzWA3PTHu8PjIgPxaMCflBHUz90uG9MRp0b7/jt3Q8SDQcliiyRls6F+yJFtp46MPErs2t
+ plX6ztLFTCVdBHCkn192DWvmFq+InqjhOlkp1ZXGyeiiIB3H1D2LujpNwvW3HvX/pi6xjOdyf32
+ 0Le2AQ0CflDdPYtD0AQTYcQNosLRZ6r9ieFL1BP5FTD+zM2HkAlmukHWe5e0bTLIqvOgVsrO0nC
+ 9vTeMpZ6lfty/KhtAeeQbVJhV6fF/rw1FrLbctbd9iqczRXokl3b/dCR5S69jfSZwbt4ZjA==
+X-Received: by 2002:a05:620a:1a09:b0:93f:22af:ccdc with SMTP id
+ af79cd13be357-949b340223bmr7157805485a.4.1796219060398; Wed, 02 Dec 2026
+ 05:44:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-meson-g12a-osd2-v2-5-8a4a57d32e20@baylibre.com>
-References: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
-In-Reply-To: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Guillaume La Roque <glaroque@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796325720; l=1133;
- i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=/2K6twqJrQawG0dnS82mA4OrQMLQclptCYuLlFHOews=;
- b=G5JpSz3+IiIg++uuLYkcXyEr+MqrB8H/z/RAqycHVcyMnrzUsdLE/qWb4aobgrcZt0H/DiURJ
- 0nWPgdy6mpABTO5lONrF+m4prWWSE1zYNKwIXW+PtRGwSIsly8gWHnm
-X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
- pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
+From: Eric Curtin <eric.curtin@docker.com>
+Date: Wed, 2 Dec 2026 13:44:09 +0000
+X-Gm-Features: Aa3M54oSStCtf0fr_ZCIJRFm-L9c-4-7fpSwYr_5KTl-ubkqjftmQXy5q7qEtfU
+Message-ID: <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org, 
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, 
+ Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+ Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+ Richard Cochran <richardcochran@gmail.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Gary Yang <gary.yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>, 
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>, 
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
+ David Sterba <dsterba@suse.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, 
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, x86@kernel.org, 
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+ llvm@lists.linux.dev, linux-media@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Fri, 04 Dec 2026 07:59:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -101,42 +161,76 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Return the allocation error and clean up the primary plane if its zpos
-property cannot be created. Otherwise probe succeeds without the property
-that describes the plane's fixed stacking order.
+On Wed, Dec 2, 2026 at 9:36=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.or=
+g> wrote:
+>
+> Obviously NAK to this, and everything you're doing. Stop.
+>
+> On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
+> > From: Eric Curtin <eric.curtin@docker.com>
+> > The patches here convert RDMA drivers. They apply on top of the core se=
+ries
+> > [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independen=
+t
+>
+> The 'core series' is you taking somebody's previously submitted work, fee=
+ding it
+> into an LLM and putting your name on it.
 
-Fixes: fd311d880c76 ("drm/meson: Add zpos immutable property to planes")
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
----
- drivers/gpu/drm/meson/meson_plane.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Could we avoid telling fibs please? The previous work is attributed
+for, one of the
+places is literally one line under where you left this comment? The
+previous work, is
+also 2 years old. At some point it should be ok for someone to pick up
+and continue
+working on a feature. We can safely assume I think, the intent for the
+original work
+was to iterate on it and get it into a mergeable state.
 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 3c73fd678fb2..1c65aedd3926 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -575,7 +575,11 @@ int meson_plane_create(struct meson_drm *priv)
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
- 
- 	/* For now, OSD Primary plane is always on the front */
--	drm_plane_create_zpos_immutable_property(plane, 1);
-+	ret = drm_plane_create_zpos_immutable_property(plane, 1);
-+	if (ret) {
-+		drm_plane_cleanup(plane);
-+		return ret;
-+	}
- 
- 	priv->primary_plane = plane;
- 
+I'm hoping to first iterate on the original patchset from yesterday,
+pausing this one.
 
--- 
-2.34.1
-
+>
+> > of each other. Patches authored by Ryan Roberts come from his v1 [2],
+> > updated for v7.4-rc5. The full tree is at:
+> >   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+> >
+> > Testing: allmodconfig with the option enabled builds cleanly on arm64
+> > with all of these applied, and the defconfig kernel boots to userspace
+> > with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+> > this series is not otherwise exercised on hardware.
+> >
+> > Tool use: these conversions were prepared with an LLM coding assistant
+> > (opencode with Claude Sonnet), driven by build errors and followed by a=
+n
+>
+> Sonnet... *shakes head*.
+>
+> > automated review pass. I have not hand-audited every patch, so please
+> > review with that in mind and tell me where you would prefer a different
+> > approach for your subsystem.
+>
+> "Please donate your actual human time to stuff I got an LLM to do and do =
+not
+> understand."
+>
+> >
+> >  .clang-format                                 |    807 +
+>
+> <... 12 MiB of text ...>
+>
+> Sigh.
+>
+> Please stop with this, you clearly haven't a clue what you're doing and w=
+e're
+> not interested in your faulty AI slop, thanks.
+>
+> --
+> Cheers, Lorenzo
