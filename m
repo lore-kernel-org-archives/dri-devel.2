@@ -2,52 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87782606A6B0
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F5B606B29B
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JHP5eYCS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nby/AlC9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EEFFA11261D;
-	Wed,  2 Dec 2026 23:33:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E59FB10EB0A;
+	Wed,  2 Dec 2026 23:33:36 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 03C6C10EB0A;
- Wed,  2 Dec 2026 23:33:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 213E810EAEE;
+ Wed,  2 Dec 2026 23:33:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254409; x=1827790409;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=i51OkoqNdC8Hoq1L04U55T/W6fdH8NP5PWSqzsaFNMk=;
- b=JHP5eYCSQMV76TRprsFKYOigUtlUUzGtT1ODhmUy/kcmNXUY6HUQwW/C
- XpVRL/7jXjicfp0CJDrQVVOVODI4mQpwYFKzMUYN+tLl3i6x5QRUOkbyY
- orxRIkv/CV/97VlNiwCDnDxUxIrXWhgq+RJjOPVE/0ebp8X/7uwL8PcwB
- JdPBzlNQd4KCQxLguqU0RIQW2r5Z0qkRqqsfdGgeRk9NvQHKTnuTzpzPU
- NqvDXXJal5eEoBZe9xns2uKROHTQpCrcjSFfXlu8JO9+joKDwQQrK82l3
- UqUbQDY6QYIth0hgP1uGAQqgLLXQY7QXjkXUDWPpjonN+bbcpq6yTz05o A==;
-X-CSE-ConnectionGUID: 8ebEQPuMR7+NA/7DYgEZWg==
-X-CSE-MsgGUID: 4vFNJ27XSZS3SxSyFuqoLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203069"
+ t=1796254411; x=1827790411;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=Q101RlCTcRB4Hh7ssZtGkl2UFOnW4tZFBdbHLvuscWM=;
+ b=Nby/AlC95vjmJd+eppuWNOWeKYye8FCaG7xRtnqkABhsx66HDmSe3OP7
+ XiIaSm2Ng+rUs0dKGTopeLqdJgI5V+7x7jDcfaD6A1afyEiIESabt61U3
+ aGRU4SFVGCcidQhHzoPNJP+0eei92HmblMzeiAGbCw+Ok2dfPEODPhs3c
+ VNuUzPnfZKwPF9YHfLXiLMcVywk6g9S1iOooxRQFkjsgDMk+sk1wsTg8L
+ 1PtFPn8obj/1Ysqe2NNya2Vf3PNgus0YujiubThfy2X7iooJ/og0D8o3f
+ uHJM10VqDpN92+dJgeQDsq/MfhxE/MkkLnmCzrhjmi+J/8+7W+Pn4jyyC g==;
+X-CSE-ConnectionGUID: P4rgCYXJSLOGIBJGcBsf8A==
+X-CSE-MsgGUID: QdpUYQOORD663ak59aPCuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203080"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203069"
+   d="scan'208";a="5203080"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:28 -0800
-X-CSE-ConnectionGUID: 79N0o/FnRL+AUs8O3wKC4w==
-X-CSE-MsgGUID: E1NGseyaRHi/nX29XNw0yw==
+ 02 Dec 2026 15:33:29 -0800
+X-CSE-ConnectionGUID: UuDbu2ohT1CQoQILZcdDoQ==
+X-CSE-MsgGUID: mp/eZ+sOTEOXhs2Y5F5K+g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484021"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484024"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:28 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Subject: [PATCH v5 00/36] drm/ttm,
- drm/xe: Avoid foreground high-order reclaim and defragment
- sub-optimally backed BOs
-Date: Wed,  2 Dec 2026 15:32:47 -0800
-Message-Id: <20261202233323.3743190-1-matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v5 01/36] drm/ttm/pool: Allow backing off reclaim at the
+ beneficial order
+Date: Wed,  2 Dec 2026 15:32:48 -0800
+Message-Id: <20261202233323.3743190-2-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,146 +74,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The overarching goal of this series is to never enter reclaim for
-higher-order allocations in the foreground - i.e., on any user-facing
-path (gem_create, BO moves / validation, exec, faults) where a stall
-could ultimately delay a page flip. Foreground allocations try the
-beneficial order opportunistically and fall back to lower orders rather
-than entering direct reclaim / compaction. The aggressive reclaim needed
-to obtain high-order pages is pushed into the background (defrag), and
-that work is likewise done outside the dma-resv lock, since holding the
-reservation while reclaiming could just as easily stall a page flip.
-Keeping the dma-resv hold time as short as possible remains desirable
-and falls out of the same design.
+Allocating at the pool's beneficial order normally uses
+__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
+beneficial-order allocations have recently been failing, this retry just
+burns CPU cycles in reclaim/compaction before falling back to a smaller
+order anyway.
 
-Two related mechanisms fall out of that goal:
+Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
+plumb it through to ttm_pool_alloc_page(). When set, the beneficial
+order is treated like the orders we already consider not worth stalling
+for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
+entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
+is skipped. Together this makes the allocator back off quickly to a
+smaller order instead of stalling.
 
- - Out-of-lock backing. Page allocation and DMA mapping are the dominant
-   cost of gem_create and of BO moves, and doing them under the dma-resv
-   lock serializes otherwise-independent clients. This series preallocates
-   the backing pages (and, where applicable, builds the DMA/IOVA mapping)
-   outside the lock, then transfers the result into the BO under a brief
-   lock hold. Foreground preallocation backs off reclaim at the beneficial
-   order, so the user gets a fast IOCTL return even under memory pressure.
+This is a no-op until a caller opts in.
 
- - Page defragmentation. A BO allocated without high-order reclaim may
-   end up with scattered, sub-optimally-ordered backing, costing TLB
-   efficiency for its entire lifetime. TTM grows the plumbing to track
-   order-failure and to re-back a populated BO in place at the beneficial
-   order, and Xe wires up a background delayed worker that is allowed to
-   reclaim aggressively for high-order pages - outside the dma-resv lock -
-   and then promotes such BOs on the GPU under a brief lock hold, off the
-   hot path and without stalling the submitting thread or the display.
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+---
+ drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
+ include/drm/ttm/ttm_bo.h       |  7 +++++++
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-Testing
-=======
-
- - 3D benchmarks on Ubuntu and on Android, with memory intentionally
-   fragmented by a separate program at launch (plus beneficial-order
-   error injection). BOs are initially backed at a sub-optimal order and
-   scores start lower; the background defrag worker then promotes the
-   backing to the beneficial order and scores climb back in line with the
-   unfragmented baseline.
- - IGT:
-   https://patchwork.freedesktop.org/patch/739052/?series=170046&rev=2
-
-Matt
-
-v3:
- - Fix valid raised raised by Sashiko on v2
-v4:
- - Rebase + address v3 feedback
-v5:
- - Address Sashiko feedback, includes 3 standaline fixes flagged
-
-Matthew Brost (34):
-  drm/ttm/pool: Allow backing off reclaim at the beneficial order
-  drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
-  drm/ttm: Record sub-optimal page order allocations in ttm_tt
-  drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
-  drm/ttm: Support defragmentation moves
-  drm/ttm: Add fault injection for beneficial-order allocation failures
-  drm/ttm/pool: Keep chunks self-aligned when resuming an interrupted
-    restore
-  drm/ttm: Harvest beneficial-order pages on defragmentation moves
-  drm/ttm: Bound page (re)allocation per defragmentation move
-  drm/ttm: Preallocate beneficial-order defrag pages outside the lock
-  drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
-  drm/xe: Track BOs backed at a sub-optimal page order
-  drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
-  drm/xe: Handle defrag moves in xe_bo_move()
-  drm/xe: Skip self-copies for borrowed pages on defrag moves
-  drm/xe: Add a page defragmentation worker
-  drm/xe: Add defrag GT stats
-  drm/xe: Add Kconfig.profile options for BO defrag configuration
-  drm/xe: Defrag using out-of-lock page preallocation
-  drm/xe: Add defrag profiling tracepoints
-  drm/xe: Preallocate system BO backing outside the dma-resv lock
-  drm/xe: Add tracepoint for xe_gem_create_ioctl
-  drm/xe: Add IOVA-based xe_res_cursor variant
-  drm/xe: Don't DMA map tt pages after device unplug
-  drm/xe/display: Flush cleanup work on unregister
-  drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-  drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
-  drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
-  drm/xe: Add packed copy-step IOVA mapping for defrag
-  drm/xe: Blit src-natural to dst-packed for defrag-IOVA copies
-  drm/xe: Finalize defrag-IOVA moves with post-copy job
-  drm/xe: Grow the USM batch pool to 2M and map it via a single PDE
-  drm/xe: Add bo_defrag debugfs entry
-  drm/xe: Make BO defrag tunables configurable via sysfs
-
-Thomas Hellström (2):
-  drm/gpusvm: Add a DMA-mapping accounting callback
-  drm/xe: Add debugfs stats for DMA-mapped pages per order
-
- drivers/gpu/drm/drm_gpusvm.c            |   41 +-
- drivers/gpu/drm/ttm/ttm_bo.c            |  108 +-
- drivers/gpu/drm/ttm/ttm_bo_util.c       |   23 +-
- drivers/gpu/drm/ttm/ttm_pool.c          | 1020 +++++++-
- drivers/gpu/drm/ttm/ttm_tt.c            |   67 +
- drivers/gpu/drm/xe/Kconfig.profile      |   36 +
- drivers/gpu/drm/xe/display/xe_display.c |    8 +
- drivers/gpu/drm/xe/tests/xe_bo.c        |   12 +-
- drivers/gpu/drm/xe/tests/xe_dma_buf.c   |    4 +-
- drivers/gpu/drm/xe/tests/xe_migrate.c   |   15 +-
- drivers/gpu/drm/xe/xe_bo.c              | 3077 +++++++++++++++++++----
- drivers/gpu/drm/xe/xe_bo.h              |   35 +-
- drivers/gpu/drm/xe/xe_bo_types.h        |    6 +
- drivers/gpu/drm/xe/xe_debugfs.c         |   35 +
- drivers/gpu/drm/xe/xe_device.c          |   46 +-
- drivers/gpu/drm/xe/xe_device_sysfs.c    |  122 +
- drivers/gpu/drm/xe/xe_device_types.h    |   78 +
- drivers/gpu/drm/xe/xe_dma_buf.c         |    3 +-
- drivers/gpu/drm/xe/xe_ggtt.c            |    2 +-
- drivers/gpu/drm/xe/xe_gt.c              |    4 +-
- drivers/gpu/drm/xe/xe_gt_stats.c        |    5 +
- drivers/gpu/drm/xe/xe_gt_stats_types.h  |   21 +
- drivers/gpu/drm/xe/xe_migrate.c         |  491 +++-
- drivers/gpu/drm/xe/xe_migrate.h         |   17 +
- drivers/gpu/drm/xe/xe_pm.c              |   12 +
- drivers/gpu/drm/xe/xe_pt.c              |    2 +-
- drivers/gpu/drm/xe/xe_res_cursor.h      |   52 +-
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.c    |   17 +-
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.h    |   23 +
- drivers/gpu/drm/xe/xe_svm.c             |    8 +-
- drivers/gpu/drm/xe/xe_svm.h             |    4 +-
- drivers/gpu/drm/xe/xe_trace_bo.h        |   87 +
- drivers/gpu/drm/xe/xe_userptr.c         |   63 +
- drivers/gpu/drm/xe/xe_userptr.h         |    7 +
- include/drm/drm_gpusvm.h                |   19 +
- include/drm/ttm/ttm_bo.h                |   66 +
- include/drm/ttm/ttm_pool.h              |   46 +
- include/drm/ttm/ttm_tt.h                |   44 +-
- 38 files changed, 5044 insertions(+), 682 deletions(-)
-
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 6894536e85ce..16fd125d7375 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+ 
+ /* Allocate pages of size 1 << order with the given gfp_flags */
+ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+-					unsigned int order)
++					unsigned int order,
++					bool beneficial_reclaim_backoff)
+ {
+ 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+ 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
+@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+ 	 * Do not add latency to the allocation path for allocations orders
+ 	 * device tolds us do not bring them additional performance gains.
+ 	 */
+-	if (order && beneficial_order && order != beneficial_order)
++	if (order && beneficial_order &&
++	    (beneficial_reclaim_backoff || order != beneficial_order))
+ 		gfp_flags &= ~__GFP_RECLAIM;
+ 
+-	if (beneficial_order && order == beneficial_order) {
++	if (!beneficial_reclaim_backoff &&
++	    beneficial_order && order == beneficial_order) {
+ 		gfp_flags &= ~__GFP_NORETRY;
+ 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+ 	}
+@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		if (!p) {
+ 			page_caching = ttm_cached;
+ 			allow_pools = false;
+-			p = ttm_pool_alloc_page(pool, gfp_flags, order);
++			p = ttm_pool_alloc_page(pool, gfp_flags, order,
++						ctx->beneficial_reclaim_backoff);
+ 		}
+ 		/* If that fails, lower the order if possible and retry. */
+ 		if (!p) {
+diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+index 53d130a02111..cd3d3980dbce 100644
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
+ 	 * when multiple BOs share the same reservation object @resv.
+ 	 */
+ 	bool allow_res_evict;
++	/**
++	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
++	 * pool's beneficial order. Useful when beneficial-order allocation has
++	 * recently been failing, to avoid burning CPU cycles in
++	 * reclaim/compaction before falling back to a smaller order anyway.
++	 */
++	bool beneficial_reclaim_backoff;
+ 	/**
+ 	 * @resv: Reservation object to be used together with
+ 	 * @allow_res_evict.
 -- 
 2.34.1
 
