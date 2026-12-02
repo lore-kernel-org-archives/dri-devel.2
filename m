@@ -2,42 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5CC606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98ACF606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1dlqIct
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=cwabSXqC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53DA910E24D;
-	Wed,  2 Dec 2026 06:21:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B99710E24D
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 06:21:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 569AD61C7B;
- Wed,  2 Dec 2026 06:21:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8411F008A0;
- Wed,  2 Dec 2026 06:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796192505;
- bh=WmwYhwHr46p2aJ3BVQs/58f1rAcTztBOM/6kMxxZzBE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=c1dlqIctk9JQZ33MuwT3kQ3jaACeZOMEccuYTCR7uglnpeukLPPxhhoRK8Lar7UCD
- nytFgHQTNnxzGOqFEMQkhm1sbFmwoIZ6Md6hmgiCcM/bI+wNRVe28G6F9dq08nD99G
- 0UYUV6kBurlz3nFWyEvpXGhoibgz9/GmKGqAChVjBARFGCI2Qm9n4ipbhTbze1JG9a
- yTotTg3F8u4yPLdDtKFjeKNc1tq1Ys4M/Z69par4KtLqVWQ97Hb3ZEmxQSwcu+ejr5
- WkQyPp5T2gDOBQ/r/uwm4x6TrQ0fPYrCZnNhVF9CRnrIcbQFkgHHDcPPZ8yrI0GaTT
- YsQXwvO+XJBiw==
-Message-ID: <sashiko-outbox-244956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/imagination: Add padding field check for GPU info
- query
-To: "Brajesh Gupta" <brajesh.gupta@imgtec.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com>
-References: <20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 06:21:44 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1404E10E35F;
+	Wed,  2 Dec 2026 06:35:31 +0000 (UTC)
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
+ [91.207.212.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C90F310E35F;
+ Wed,  2 Dec 2026 06:35:24 +0000 (UTC)
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+ by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6B25fvCh3318226; Wed, 2 Dec 2026 06:35:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=dk201812; bh=c
+ e5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=cwabSXqC5kiV4X0Fd
+ /dGhGNw1O15Gv9jRyYv5+bxuxczxjtHdyovA1//zBHTTF0TWHj1e4lEjvOp2eJW7
+ 2MuRCQraLpMA9N+aerovW9uASFOSJkwChqRXOO0en6AxjbATczON6fzF73ZH+oFf
+ UUSXzMEaqqx7ApsWUDRyiWnYUznbALOcSlFlT8vS7km4Wb+Mgwej20YVWSUILWPy
+ wmWBBVJXDxkkZUOiljZshSGZl+k4XFhYRDjyqV8Hf8cPVjLTWOjrqAZRBN95TwIo
+ F4EqtQ1JD4dqTAvxJWiJlRdcRU4OvRiyJrxBd+XAGXk/FQ2hu55Ix/PDlFp02A92
+ Gbt+w==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp7p-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Wed, 02 Dec 2026 06:35:13 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 06:35:11 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Wed, 2 Dec 2026 08:34:42 +0200
+Subject: [PATCH v2 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261202-b4-commonize-fw-segment-loading-v2-1-45fd5153c040@imgtec.com>
+References: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
+In-Reply-To: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <linux-hardening@vger.kernel.org>, Alexandru Dadu
+ <alexandru.dadu@imgtec.com>, Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193308; l=1492;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=8iH000nnA3gLzcQQjDaJ6UCxN6ehPOwjRAQyE4EjKEM=;
+ b=dRnrI+looCWDOeHL60xu+LT12a5pPMKpGaRZSewehyXZrwiKSE3Z64BPl7UsHhgpD5RAXC72P
+ YD3K3Wq3GitDNfBHHKAHQdN20W7gFgdywrq33cewm4m2Xy52MvbB/1k
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-ORIG-GUID: AGGPO3bkPec0rUg4EvAH84i38A0_YCsr
+X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbc21 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: AGGPO3bkPec0rUg4EvAH84i38A0_YCsr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXw/Ijw5O7h9dA
+ D7X2Cxzr6vfJKgdywrUjxLriWTkuzrPXrKHY6Ew9C0PQlkJqOUDAxUZ6VjoNpxlcQtekLKFEtMV
+ kz9g0Oz8TFxUzjbmihTcUxJ9y9RZhp3BKmatDbD1FhzB4vbTo8CvgUrwNUzM/OlWml3LI3dE/Hn
+ DOxJLHPQw7kvUPOT6wtEbLtb5uALR0ow5CKz9D7Ou2+F5sbKndEioyP6vV1Q8CyuRtpaj8ZYhWn
+ 3pwbcbO+Orq+9lvEoW9iyfKWHCfrlhv1JvyMBeLR6GyrpgUpZceOPWdanqa0qaj+zzRo6CBPRn4
+ W8BKb7ecIO/A022YGdOqi4IjAaxSqSH10EQm4vybNpS+D41LdM0gtOOTw+5rfQ+Qc7YL4BpmYhU
+ 28hiDPMGFAOJyuhDNQ0CNl/RO2HQOrSeREXrvSwdhvjC7umYyJGoigsEFFcJ6H41pQavOnvn5HH
+ 0K668f3lIomBPR24Q2A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX5wGhe7Zgspr4
+ JamCPme1zMpmnPjlyGmzCkjc9zbtScgKyNioDcVadtRvz56vT+6F/SXFLaWJT7c853WslfHq5Gk
+ thLj7yUva0rpS48YbLAfrGmeMIwNPJY=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,68 +94,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/imagination: PVR_UOBJ_MIN_SIZE() omits _padding_c for
-  gpu_info query
---
+From: Matt Coster <matt.coster@imgtec.com>
 
-commit cd677bd5a1613ad8844eebb1535c2ad50d57f5e9
-Author: Brajesh Gupta <brajesh.gupta@imgtec.com>
+This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
 
-drm/imagination: Add padding field check for GPU info query
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-This commit updates pvr_dev_query_gpu_info_get() to copy the userspace
-struct drm_pvr_dev_query_gpu_info and reject non-zero _padding_c values.
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 38a91dcb66cb..74a0e4d255c3 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -357,14 +357,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
+ 	*boot_conf_ptr = boot_conf;
+ }
+ 
+-static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
+-{
+-	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
+-	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
+-
+-	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
+-}
+-
+ static void
+ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ {
+@@ -384,7 +376,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ 		 */
+ 		if (layout_entries[i].type == FW_DATA) {
+ 			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
+-			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
++			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
+ 
+ 			seg_out_addr += layout_entries[i].alloc_offset;
+ 			seg_out_addr |= seg_out_addr_top;
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imag=
-ination/pvr_drv.c
-> index 2d522a8e46ad6..566d5d3738622 100644
-> --- a/drivers/gpu/drm/imagination/pvr_drv.c
-> +++ b/drivers/gpu/drm/imagination/pvr_drv.c
-> @@ -365,6 +365,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_de=
-v,
->  		return 0;
->  	}
-> =20
-> +	err =3D PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
-> +	if (err < 0)
-> +		return err;
-> +	if (gpu_info._padding_c)
-> +		return -EINVAL;
+-- 
+2.43.0
 
-[Severity: Medium]
-Can userspace bypass the gpu_info._padding_c check by passing args->size
-=3D=3D 12?
-
-In drivers/gpu/drm/imagination/pvr_drv.h, PVR_UOBJ_MIN_SIZE() still
-declares struct drm_pvr_dev_query_gpu_info with num_phantoms as its last
-required field rather than _padding_c:
-
-drivers/gpu/drm/imagination/pvr_drv.h:
-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_siz=
-e_regs) \
-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
-
-Because min_stride is 12 bytes instead of 16, PVR_UOBJ_GET() accepts
-args->size values in the range 12..15, copies only those bytes from
-userspace, and leaves the uncopied bytes of gpu_info._padding_c zeroed in
-kernel memory.  Updating PVR_UOBJ_DECL() for struct
-drm_pvr_dev_query_gpu_info to use _padding_c, matching the quirks and
-enhancements queries, would enforce the full 16-byte minimum size.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-dev_query_=
-ioctl_fix-v1-1-853cc03874b7@imgtec.com?part=3D1
