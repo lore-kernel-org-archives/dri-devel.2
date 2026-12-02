@@ -2,42 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EB2606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 05:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871EF606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKPEPWoy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dsFxy65W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7FA8010E1B1;
-	Wed,  2 Dec 2026 05:59:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 175BB10E1B1
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 05:59:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B4B2940A2B;
- Wed,  2 Dec 2026 05:59:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C8B1F00893;
- Wed,  2 Dec 2026 05:59:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796191185;
- bh=g/x9onwEe5Igox87nh0o6IQ4QJpJnSjGCypI3or3hRc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jKPEPWoyfarl+t7EXKJGhUtf+Wyb6Bw6iU78DWzaZ4AzshEt7lMqAlt1ScutBaA52
- Zv7qSJnfXkPqHc+KIkx65josPkecVk4GZhflnI4jUzbiEITV/Zt1kpdMbIloqtRtzv
- sZj51ho21nv2lc35yQUcac66XF+pK9d7nadfbjHVXj5mF5458HG9jMDzbiXwUPgzcY
- SVGTfny3W/wwAkYAikke5S5cYL9j3IZBhkWkV6GANC3tmBZs96LxjJaqo5c2NxC7Lf
- m8Y1/bSq5EknJzFLZiHsiVn4Tzy3jpqHGp0fQQGXiof5uPlRZ8UHhQg/URS1xyex8C
- pitpIt1XnA8lw==
-Message-ID: <sashiko-outbox-244934@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] drm/bridge: cdns-mhdp8546: Add suspend resume
- support to the bridge driver
-To: "Abhash Kumar Jha" <a-kumar2@ti.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202054207.4042368-1-a-kumar2@ti.com>
-References: <20261202054207.4042368-1-a-kumar2@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 05:59:45 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE17410E269;
+	Wed,  2 Dec 2026 06:02:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D2A210E269;
+ Wed,  2 Dec 2026 06:02:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796191349; x=1827727349;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=kPK9HJdxCivpUeBfnzkgeXx5BLamf/tokoHqSLPuCkg=;
+ b=dsFxy65WXaJlf5CXAGgEmNnM1Ws4w5nVwLUfwQkVna1rEiJJ7m69Tq5X
+ 29+bJyvn9cllq7jL/w4hzLyrtsiwPe/mZwjW0XKJrIE8yD0D9eNE5KzO2
+ YynPsOrUPT2lQJGYjto4XHdtb5Y0t/OhX4DHY734S7wFOv60c4KDRHawT
+ AwB1Otg0iBUPYN7EEjRMFzFh2CWSTAg/599BKVG3nB9BsCM1hAQAsdiOT
+ PUnL6vQR/uG5iDXYzHmcyq5NQ7W1Q4ckXztywUlcbN5ljwZicAPa4U7FG
+ WOAOUPwsKjoMIh4zDRdJrqFqjKe4loolpf8Qzjoqn+yp+XQKlKctn7yjn A==;
+X-CSE-ConnectionGUID: ANjeSoV0TFqAWKIcFGIIGw==
+X-CSE-MsgGUID: YCS0qqApR8SbD7sqEhXDYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5005924"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5005924"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:02:28 -0800
+X-CSE-ConnectionGUID: ZxCGaLtZT+qM9T0lOqAnsQ==
+X-CSE-MsgGUID: 2OpI0rWcTleaKmJF8Tz1sw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13728781"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:02:28 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 22:02:26 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:02:26 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.28)
+ by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 22:02:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qZdrvB4ku17KdZXm+fyJiulIil5iTmpGe4vofXYxrkQIHq7pOydoGk8DyeSk04AZazwfQ60gVoqlHG277XIVV6pFBRQdbpyes/5tjzIgmw2dSlGnby+6GezvMC1UmpvFqYRl9l5adZpCBjiDWKENm3yj0ShMKTiQU++yNYlTt57KPmwU3w7Y0wPTDzlscfyx6LGbN/NUt6cozjxYxq+2u5kOX6h54KdQRJcmxp0SB+jQtwWJiXbu3pMlDEPFkBxK47DWheRSfNeiWKyP5/gk0CiQ3os45cIFFQGSBXKYNRQTxuXY5g3Ji16HarloZTu9lSdTgsZfkTffyGx/yqDwbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7LCyHuUUPdP+/Jgb3pgfRnHLRjDQJOFGf14lIFeOgO4=;
+ b=QERzcX+O+wqCvRwkgjDmdvjw82+51AI6Qgva71VFCCrv/o9q1q3y4ezQOxIgQ/QGbsRN/PNmBVmTeSiTvNW5FoQd1tyv1PSB9Vj2xufiqgp9klz9Wjsmn4a4lYMS8dFT3cP/5UIrj6gU/CAZ9OK+og9ZqvZX1Ae0iP0Fg0NCLEPBu568a1WxwOYbIJjVOkynprYeolbimEZewrislPrA1pSLVsBpUdJcWjKAA9qyC/th+wiWi5Kw1FTJQYelQzeJRRSUbUZEa8u7albkFx0RUQoVHSN+8FXP2BR3Y5ubXQsMQrTPD5BkACbicit2Xvb/4g2PEu1ya8Cs/bzDbJ0EmQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com (2603:10b6:208:24e::23)
+ by DS0PR11MB7926.namprd11.prod.outlook.com (2603:10b6:8:f9::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 06:02:22 +0000
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9]) by MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:02:22 +0000
+Date: Tue, 1 Dec 2026 22:02:18 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 01/33] drm/ttm/pool: Allow backing off reclaim at the
+ beneficial order
+Message-ID: <aw-0ao3cJT3nZCF3@nvishwa1-desk>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-2-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201234915.3305331-2-matthew.brost@intel.com>
+X-ClientProxiedBy: SJ0PR03CA0173.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::28) To MN2PR11MB4677.namprd11.prod.outlook.com
+ (2603:10b6:208:24e::23)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN2PR11MB4677:EE_|DS0PR11MB7926:EE_
+X-MS-Office365-Filtering-Correlation-Id: d3091ad1-8453-4d57-2ed1-08df5039d4d5
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|10067099003|11063799006|56012099006|261021121427099003|261009221727099003|261009223027099003|261021123027099003|261009221227099003|261009220027099003|261102123227099003|261009223327099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|4143699003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: ahIgTy1BZ7OrxNrdWeGYGlhjpwmzn+gO52tV31QlUA92pvxnwwsuWjrLdR7CJDAeLMTGX6FwNyIWZDlNENVdj2Rc6HfwgGpZmWLxroWCssIqh42RBkQgQz4o0nMvF238ZU6It2yfVS15O7ds/2v27WwKwGYsQtomoaTWMVYYNPrHiGuqWL6QHgq87CMMMd44GjWqwth7Q6RGOOVQi5a/qfHeEiIlVpveaNs8Jv/XCdLZ9f6kvbr4TOJp5qzL5M6LPnlolbjVOMoDud8RhKwNUMoBV7eW8nQuCFbpemke1LfpiHV8oRpQDmP9vs6QhHS4WyVhobv4qNWhwjYp/LZAXy8PekMLsmN01kzVuuIN1jW6FZGvdoChTaLBsJSgYaekpbsvrfdUBIGhI4pnX4EZ18T7aU8xOA39d37QPBE1pyhSXl3bECsx+3k6FpSlDAq3Yq1GSnFnT/3qxrjJJmngylLyaG55wTt8XmLAYX6+Ucsx6IIwjeD3YF7DKJ5Fyn7pigaLs+bF4lT162O2blLXhZnsKii5fCkVKU6eP9md1TLI+N4HLpFMhIZwULVYgvP2L1R3xzW8LFb3gJ8OgZ+5clZ6j43/D8UMPxh0U8qGt0s0X8lPVB+SfOj2I5NNnA8vC0K8jD59SJXstsDfMSeBGErx6mlBx7wAsz2yIRLI36Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MN2PR11MB4677.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009221727099003)(261009223027099003)(261021123027099003)(261009221227099003)(261009220027099003)(261102123227099003)(261009223327099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(22082099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?7i9e4MQ9Qthdj0daT62iKfGWqLDvGb19vx6IEgGIPi7JUWHpHFFB/fGknD?=
+ =?iso-8859-1?Q?FgC+rL8WYJpRrcM0BDbdHIsmDdKwMiksyQf/Q9dZNyQm3ceTlCjnwHNOb3?=
+ =?iso-8859-1?Q?AiGONYJQwChmQk77sRiMuQtfvT8CCOzZeubvg9/DK9WV9xZqyksmemfvsV?=
+ =?iso-8859-1?Q?+90G/b072mfk6cc/qEnClek7vOMGt7/isbT+ZDFLqkziDY7mLKZZO0K377?=
+ =?iso-8859-1?Q?DeWMwlbGaMBcYXnMNdfpYObxBf/EB3ZatwDDUsnwkABGOg3DjlPb22HwkF?=
+ =?iso-8859-1?Q?bbqN3ZJ9bRNKQgxUjtwMxBmadL/7sr5Wa1VixyALcwBYuSHVbq6qpHLzB0?=
+ =?iso-8859-1?Q?BY1rYfX18GsO+JGsi9tv1nHBTs1V7Mg8qhhGAamaIESIY3TzVWDhh/J4GN?=
+ =?iso-8859-1?Q?KaM9+2Uow+GoNM1lBsbR002RIVPzGQKsAnodzuY0ekdAagpFcvYyz/Ksyg?=
+ =?iso-8859-1?Q?lgImsZUlYTSVDB0YkMRSOpNkPvnljAwAWaIGSyeldclBhi1fvz4LtcVCKA?=
+ =?iso-8859-1?Q?ZVY1CBGoJkMhjwt7q3vpbHRHvN4V6dy9Lv9PYTM2HUqLK8oCAQXscIsqAE?=
+ =?iso-8859-1?Q?NGOUfhkpvFvO9v5A/ubNyFyAk6hbtHxqHyRGfp2C1VkrDZ3cTITfNbiWsJ?=
+ =?iso-8859-1?Q?s6ypabFdoKHAqnsBLVfnVBrsBrVMOjDZdsGs8jQHp1hd1BZUp410IgQpQm?=
+ =?iso-8859-1?Q?/3M28wPxI/QxDktj94phw7qUWxeSA+mAct2ydthgfskm2M50Lvl5I6HI4y?=
+ =?iso-8859-1?Q?mCYPRXVXPA5W5hQm6Vwy1TN0Wl0OGeFzunW9u1wMLDnZU0TxFRzCKNQlJ7?=
+ =?iso-8859-1?Q?HaJEBwhlvObAf751Oh422PIgfH4cv62ccivSSh4fnqhGOjl1Z0zKT4jqcx?=
+ =?iso-8859-1?Q?BjA+AIXURZCVTENYSshr+NG5jjwA8+0Y+O2P1UAKqALFuwdpEkzYEP/fTY?=
+ =?iso-8859-1?Q?4Cior52fWEXnyDQ9WoZqAIuh51ALxzFfBcCJ1dUTjLY9oNlJP6yg8s7dZu?=
+ =?iso-8859-1?Q?SRDLqz9/O8V3TspCrvqH+Qpb7zlyAcbymgl7W33kWJy5vvkn6lRhdtP1FP?=
+ =?iso-8859-1?Q?a+y/XecLv84PFVkwNuDWV0PO4tOG2g6wscW64lWXOwdS2olH8LynA7H1QO?=
+ =?iso-8859-1?Q?Y09cAyQJu94XmhYrewWSoe5tZjAwy9DKn8hikGl2945HCEnQr/uzGnkyj/?=
+ =?iso-8859-1?Q?rTMJJvxbZdme/7Sho6oRpRsX8tAz2S55HAzHYJh8TDHlL/lQtOt1/4WdGm?=
+ =?iso-8859-1?Q?OLO/548KPnLisYUQGGA96XRT6axFHemSyPnW/LTX/j1hN5tUO3yiMoI2NF?=
+ =?iso-8859-1?Q?P0KUCLLPlf/Nq44rhLz4QSi+iLV/iYWZb9kL032aNpoHB6HrTB1LZ24E1L?=
+ =?iso-8859-1?Q?c6Srl0EN2uRzFJZmcwq4y2gWaMrhWOXYiwMvfLwXI9NqkJK5Imj1QhRVmR?=
+ =?iso-8859-1?Q?D/AEOZEYbeAmpCaijGP3AiI8sPjsXN19if7LEiMcpzyBtYUeWWU4cTOxvQ?=
+ =?iso-8859-1?Q?/FFhz7kOvkgmPWLdKujSavQAHIvegkZbF2VPWG1ITsfxAsVvm7iWB27vF6?=
+ =?iso-8859-1?Q?hKWFdb5aVjWBGWRJ+gkrSCx8/Ib2k1YQsLvRz3eqOT3w0wFUXd0W6k79BL?=
+ =?iso-8859-1?Q?FppaXA7+KEbYZyXDlrIsxWihyJBXtagLigGqdNmEoXV1iALOUIJs5YbGsq?=
+ =?iso-8859-1?Q?sexIgr0je77k54wi5IUl3moWlT8+QqerLahZnw7gOQO+eOki9MdFcNtMcd?=
+ =?iso-8859-1?Q?q+dKaoFdh+jxR0gXgg2hqrIC0VH1lKDYTvbqd9wbkKqPUccTsGps3r8xCR?=
+ =?iso-8859-1?Q?lIemqQucrhFIAZOxRxizRSXBt+zNRbocD0Axoa3e51XskmqW7mQu?=
+X-Exchange-RoutingPolicyChecked: KM+kuvAqfWDhZZk/hUNWHhoEWfu8jf3V4Co1CmW4MTeM2Agp6VejwSYh3vAM3S5kAg0CyECLQdt+Ix+R3vQPn8QGoKzFznSETaSZxpGRyPujskRfjvAY3ZH+dm33JEylwJKElr+d003FGpeS+omYb0N7c0LasG4Is+Pgq8pVxrY83mqFWASDQW5Ukcc8HbjEt6UdCTyz4ExxxkS5O0hIbr4/T9/CkqHFSJtVJQlVJnW8p1e20Rjy7J5OQC3RpZAlEtM8bPW9budOrsrWVJR5gKiNYPZS6Vf9BYBFbl44Tdy373sggOlMabdJsi7+XyrSnsXiw892JkjwrIw17X2Xrw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d3091ad1-8453-4d57-2ed1-08df5039d4d5
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4677.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:02:22.6400 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jkeAGiYgu9JiIZZeoeEpziO7JkJBot0M+blWUGL6nOCKMD8/OtUoh9xtFPILeYW1tvH8NLWdytKBjTpg63Cf0q0wwSCbp/criqRgXpd4fr0fBiDCmPmebX87iF1E4yuD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7926
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,274 +164,111 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/bridge: cdns-mhdp8546: unbalanced phy_power_off() and
-  phy_power_on()
-- [High] drm/bridge: cdns-mhdp8546: stale link_up state across suspend
-  and resume
-- [High] drm/bridge: cdns-mhdp8546: uncanceled async fw load on resume
-  timeout
-- [Medium] drm/bridge: cdns-mhdp8546: HPD work in cdns_mhdp_resume()
-  drops HPD events
-- [Medium] drm/bridge: cdns-mhdp8546: double clk and phy teardown after
-  failed resume
-- [Low] drm/bridge: cdns-mhdp8546: unlocked HPD disable in
-  cdns_mhdp_suspend()
---
+On Tue, Dec 01, 2026 at 03:48:43PM -0800, Matthew Brost wrote:
+>Allocating at the pool's beneficial order normally uses
+>__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
+>beneficial-order allocations have recently been failing, this retry just
+>burns CPU cycles in reclaim/compaction before falling back to a smaller
+>order anyway.
+>
+>Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
+>plumb it through to ttm_pool_alloc_page(). When set, the beneficial
+>order is treated like the orders we already consider not worth stalling
+>for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
+>entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
+>is skipped. Together this makes the allocator back off quickly to a
+>smaller order instead of stalling.
+>
+>This is a no-op until a caller opts in.
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Assisted-by: LLM
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-commit dc5fd446a2b779e0075a3701545188c489993730
-Author: Abhash Kumar Jha <a-kumar2@ti.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-drm/bridge: cdns-mhdp8546: Add suspend resume support to the bridge driver
-
-This commit adds system suspend and resume callbacks to the cdns-mhdp8546
-bridge driver, managing the PHY, clock, HPD interrupts, and firmware state
-across power transitions.
-
-> diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/driver=
-s/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-> index f47717bd10798..7ee0434627f01 100644
-> --- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-> +++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-
-[ ... ]
-
-> @@ -2258,6 +2257,143 @@ static void cdns_mhdp_hpd_work(struct work_struct=
- *work)
->  	drm_bridge_hpd_notify(&mhdp->bridge, cdns_mhdp_detect(mhdp));
->  }
-> =20
-> +static int cdns_mhdp_resume(struct device *dev)
-> +{
-> +	struct cdns_mhdp_device *mhdp =3D dev_get_drvdata(dev);
-> +	unsigned int keep_alive, keep_alive_inc;
-> +	unsigned long rate;
-> +	int ret;
-> +
-> +	ret =3D clk_prepare_enable(mhdp->clk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	rate =3D clk_get_rate(mhdp->clk);
-> +	writel(rate % 1000000, mhdp->regs + CDNS_SW_CLK_L);
-> +	writel(rate / 1000000, mhdp->regs + CDNS_SW_CLK_H);
-> +	writel(~0, mhdp->regs + CDNS_APB_INT_MASK);
-> +
-> +	ret =3D phy_init(mhdp->phy);
-> +	if (ret) {
-> +		dev_err(mhdp->dev, "Failed to initialize PHY: %d\n", ret);
-> +		goto disable_clk;
-> +	}
-> +	ret =3D phy_power_on(mhdp->phy);
-> +	if (ret < 0) {
-> +		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
-> +		goto phy_exit;
-> +	}
-
-[Severity: High]
-Are phy_power_off() in cdns_mhdp_suspend() and phy_power_on() here
-balanced with probe and remove?
-
-cdns_mhdp_probe() only calls phy_init(mhdp->phy) and never calls
-phy_power_on(mhdp->phy), leaving mhdp->phy->power_count at 0.  On the
-first suspend, phy_power_off(mhdp->phy) sees power_count !=3D 1, skips
-phy->ops->power_off(), underflows power_count to -1, and performs an
-unbalanced runtime PM put on the PHY device.  On resume,
-phy_power_on(mhdp->phy) sees power_count =3D=3D -1 instead of 0, so it skips
-phy->ops->power_on() and only increments power_count back to 0.
-
-> +
-> +	/*
-> +	 * The KEEP_ALIVE register is incremented at every scheduler loop of the
-> +	 * firmware. If it changes between reads, the firmware is still running
-> +	 * (e.g. the suspend was aborted) and only needs to be activated. If it
-> +	 * does not change, the bridge lost power and the firmware must be load=
-ed
-> +	 * again.
-> +	 */
-> +	keep_alive =3D readl(mhdp->regs + CDNS_KEEP_ALIVE) & CDNS_KEEP_ALIVE_MA=
-SK;
-> +	ret =3D readl_poll_timeout(mhdp->regs + CDNS_KEEP_ALIVE, keep_alive_inc,
-> +				 (keep_alive_inc & CDNS_KEEP_ALIVE_MASK) !=3D keep_alive,
-> +				 2000, 2 * CDNS_KEEP_ALIVE_TIMEOUT);
-> +	if (ret) {
-> +		ret =3D cdns_mhdp_load_firmware(mhdp);
-> +		if (ret)
-> +			goto phy_off;
-> +
-> +		ret =3D wait_event_timeout(mhdp->fw_load_wq,
-> +					 mhdp->hw_state =3D=3D MHDP_HW_READY,
-> +					 msecs_to_jiffies(1000));
-> +		if (ret =3D=3D 0) {
-> +			dev_err(mhdp->dev, "%s: Timeout waiting for fw loading\n",
-> +				__func__);
-> +			ret =3D -ETIMEDOUT;
-> +			goto phy_off;
-> +		}
-
-[Severity: High]
-If wait_event_timeout() times out here, can cdns_mhdp_fw_cb() still run
-after the error path disables mhdp->clk?
-
-cdns_mhdp_load_firmware() queues cdns_mhdp_fw_cb() asynchronously via
-request_firmware_nowait(), and jumping to phy_off does not cancel or
-wait for that work before calling clk_disable_unprepare(mhdp->clk):
-
-CPU0                              CPU1 (kworker)
-cdns_mhdp_resume()
-  cdns_mhdp_load_firmware()
-    request_firmware_nowait(...)
-  wait_event_timeout(..., 1000ms)
-    /* times out */
-  goto phy_off;
-  ...
-  clk_disable_unprepare(mhdp->clk)
-                                  cdns_mhdp_fw_cb()
-                                    cdns_mhdp_fw_activate()
-                                      writel(..., CDNS_APB_CTRL)
-                                      memcpy_toio(..., CDNS_MHDP_IMEM, ...)
-                                        <-- MMIO access with clk disabled
-
-In addition, if cdns_mhdp_fw_cb() fails (for example when !fw or
-cdns_mhdp_fw_activate() returns an error), it returns without waking
-mhdp->fw_load_wq, forcing cdns_mhdp_resume() to stall for the full 1000 ms
-timeout.
-
-[ ... ]
-
-> +	/*
-> +	 * A hpd interrupt while suspended is lost. Schedule the HPD work
-> +	 * to re-read the sink state and notify DRM of any change.
-> +	 */
-> +	spin_lock(&mhdp->start_lock);
-> +	if (mhdp->bridge_attached)
-> +		schedule_work(&mhdp->hpd_work);
-> +	spin_unlock(&mhdp->start_lock);
-
-[Severity: Medium]
-Can scheduling mhdp->hpd_work in .resume_early drop hotplug events that
-occurred while the system was suspended?
-
-During system suspend, the display driver's .suspend hook runs
-drm_mode_config_helper_suspend() -> drm_kms_helper_poll_disable(), which
-calls drm_bridge_hpd_disable() and clears mhdp->bridge.hpd_cb to NULL.
-Because cdns_mhdp_pm_ops uses LATE_SYSTEM_SLEEP_PM_OPS(),
-cdns_mhdp_resume() runs in .resume_early, before the display driver's
-.resume hook calls drm_kms_helper_poll_enable() to restore
-mhdp->bridge.hpd_cb.
-
-If mhdp->hpd_work runs before drm_kms_helper_poll_enable(),
-cdns_mhdp_update_link_status() consumes the firmware HPD events and updates
-mhdp->plugged, and drm_bridge_hpd_notify() sees bridge->hpd_cb =3D=3D NULL =
-and
-drops the notification.  When drm_bridge_hpd_enable() later runs at the end
-of drm_mode_config_helper_resume(), cdns_mhdp_bridge_hpd_enable() only
-unmasks CDNS_APB_INT_MASK_SW_EVENT_INT without re-notifying DRM.
-
-> +
-> +	return 0;
-> +
-> +phy_off:
-> +	phy_power_off(mhdp->phy);
-> +phy_exit:
-> +	phy_exit(mhdp->phy);
-> +disable_clk:
-> +	clk_disable_unprepare(mhdp->clk);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-If cdns_mhdp_resume() fails, does unwinding mhdp->phy and mhdp->clk cause
-a double disable when the driver is later unbound?
-
-mhdp->clk is acquired with devm_clk_get_enabled() in cdns_mhdp_probe(), and
-cdns_mhdp_remove() unconditionally calls phy_exit(mhdp->phy).  If
-cdns_mhdp_resume() fails and leaves mhdp->phy exited and mhdp->clk disabled,
-later bridge detach or driver removal accesses CDNS_APB_INT_MASK in
-cdns_mhdp_detach() with the clock disabled, calls phy_exit(mhdp->phy) a
-second time in cdns_mhdp_remove(), and calls clk_disable_unprepare(mhdp->cl=
-k)
-a second time during devres release.
-
-> +
-> +static int cdns_mhdp_suspend(struct device *dev)
-> +{
-> +	struct cdns_mhdp_device *mhdp =3D dev_get_drvdata(dev);
-> +	unsigned long timeout =3D msecs_to_jiffies(100);
-> +	int ret;
-> +
-> +	ret =3D wait_event_timeout(mhdp->fw_load_wq,
-> +				 mhdp->hw_state =3D=3D MHDP_HW_READY,
-> +				 timeout);
-> +	if (ret =3D=3D 0) {
-> +		dev_err(mhdp->dev, "%s: Timeout waiting for fw loading\n", __func__);
-> +		return -ETIMEDOUT;
-> +	}
-> +
-> +	/*
-> +	 * Mask HPD interrupt so that hpd_work cannot be queued again
-> +	 * once it is cancelled and the clock is gone.
-> +	 */
-> +	cdns_mhdp_bridge_hpd_disable(&mhdp->bridge);
-
-[Severity: Low]
-Should cdns_mhdp_bridge_hpd_disable() be called under mhdp->start_lock?
-
-In cdns_mhdp_fw_activate(), mhdp->hw_state =3D MHDP_HW_READY is set before
-cdns_mhdp_bridge_hpd_enable() unmasks CDNS_APB_INT_MASK_SW_EVENT_INT under
-mhdp->start_lock:
-
-CPU0                              CPU1
-cdns_mhdp_fw_activate()           cdns_mhdp_suspend()
-  spin_lock(&mhdp->start_lock)
-  mhdp->hw_state =3D MHDP_HW_READY
-                                    wait_event_timeout(...,
-                                      mhdp->hw_state =3D=3D MHDP_HW_READY, =
-...)
-                                    cdns_mhdp_bridge_hpd_disable()
-                                      /* masks SW_EVENT_INT */
-  cdns_mhdp_bridge_hpd_enable()
-    /* unmasks SW_EVENT_INT */      <-- HPD IRQ left enabled in suspend
-  spin_unlock(&mhdp->start_lock)
-
-[ ... ]
-
-> +	phy_power_off(mhdp->phy);
-> +	phy_exit(mhdp->phy);
-> +	clk_disable_unprepare(mhdp->clk);
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does suspending while a sink is connected but the bridge is not actively
-streaming leave mhdp->link_up stale across suspend and resume?
-
-When a DisplayPort sink is plugged in, cdns_mhdp_update_link_status()
-calls cdns_mhdp_link_up(), which configures the PHY, trains the link, and
-sets mhdp->link_up =3D true even when no CRTC is active
-(mhdp->bridge_enabled =3D=3D false).  If the system suspends while
-mhdp->bridge_enabled is false (for example when the screen is blanked),
-cdns_mhdp_atomic_disable() is not called, so cdns_mhdp_suspend() powers
-down the PHY and clock while mhdp->link_up remains true.
-
-After resume, both cdns_mhdp_update_link_status() and
-cdns_mhdp_atomic_enable() check !mhdp->link_up and skip
-cdns_mhdp_link_up(), leaving the PHY unconfigured and the DisplayPort link
-untrained when video output is enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202054207.4042=
-368-1-a-kumar2@ti.com?part=3D1
+>---
+> drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
+> include/drm/ttm/ttm_bo.h       |  7 +++++++
+> 2 files changed, 15 insertions(+), 4 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+>index 6894536e85ce..16fd125d7375 100644
+>--- a/drivers/gpu/drm/ttm/ttm_pool.c
+>+++ b/drivers/gpu/drm/ttm/ttm_pool.c
+>@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+>
+> /* Allocate pages of size 1 << order with the given gfp_flags */
+> static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+>-					unsigned int order)
+>+					unsigned int order,
+>+					bool beneficial_reclaim_backoff)
+> {
+> 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+> 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
+>@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+> 	 * Do not add latency to the allocation path for allocations orders
+> 	 * device tolds us do not bring them additional performance gains.
+> 	 */
+>-	if (order && beneficial_order && order != beneficial_order)
+>+	if (order && beneficial_order &&
+>+	    (beneficial_reclaim_backoff || order != beneficial_order))
+> 		gfp_flags &= ~__GFP_RECLAIM;
+>
+>-	if (beneficial_order && order == beneficial_order) {
+>+	if (!beneficial_reclaim_backoff &&
+>+	    beneficial_order && order == beneficial_order) {
+> 		gfp_flags &= ~__GFP_NORETRY;
+> 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+> 	}
+>@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+> 		if (!p) {
+> 			page_caching = ttm_cached;
+> 			allow_pools = false;
+>-			p = ttm_pool_alloc_page(pool, gfp_flags, order);
+>+			p = ttm_pool_alloc_page(pool, gfp_flags, order,
+>+						ctx->beneficial_reclaim_backoff);
+> 		}
+> 		/* If that fails, lower the order if possible and retry. */
+> 		if (!p) {
+>diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+>index 53d130a02111..cd3d3980dbce 100644
+>--- a/include/drm/ttm/ttm_bo.h
+>+++ b/include/drm/ttm/ttm_bo.h
+>@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
+> 	 * when multiple BOs share the same reservation object @resv.
+> 	 */
+> 	bool allow_res_evict;
+>+	/**
+>+	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
+>+	 * pool's beneficial order. Useful when beneficial-order allocation has
+>+	 * recently been failing, to avoid burning CPU cycles in
+>+	 * reclaim/compaction before falling back to a smaller order anyway.
+>+	 */
+>+	bool beneficial_reclaim_backoff;
+> 	/**
+> 	 * @resv: Reservation object to be used together with
+> 	 * @allow_res_evict.
+>-- 
+>2.34.1
+>
