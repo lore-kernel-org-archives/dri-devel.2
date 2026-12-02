@@ -2,104 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBFF606A32A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9F0606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yx4TVEHL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A77E112019;
-	Wed,  2 Dec 2026 09:36:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7FB3310E504;
+	Wed,  2 Dec 2026 09:42:02 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81459112013
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE3E010E49A;
+ Wed,  2 Dec 2026 09:41:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 46D7B402FD;
- Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
- Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 85081419D7;
+ Wed,  2 Dec 2026 09:41:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F00897;
+ Wed,  2 Dec 2026 09:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796204196;
- bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
- 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
- RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
- pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
- kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
- 6d/rJhburgGMw==
-Date: Wed, 2 Dec 2026 09:36:19 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
- Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Muchun Song <muchun.song@linux.dev>, 
- Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- Richard Cochran <richardcochran@gmail.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>,
- =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
- Russell King <linux@armlinux.org.uk>, 
- Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
- Fugang Duan <fugang.duan@cixtech.com>, 
- CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
- Kiryl Shutsemau <kas@kernel.org>, 
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
- David Sterba <dsterba@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
- Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
- netdev@vger.kernel.org, 
- intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
- linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
- sophgo@lists.linux.dev, 
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
- bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-csky@vger.kernel.org, 
- llvm@lists.linux.dev, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <aw_jWZ_swp33wzh7@gremlin>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ s=k20260515; t=1796204515;
+ bh=1IB00x0WLPwopDQN+n58rHl7mhyq1VwCEosZiYI5Scw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Yx4TVEHLSOJ5EIttH9S7GY/iQIRyyZiuaTtchm/k5qHIFUyQpjfScZeFgFT2QQGyL
+ WFfMWfhLLuYWpy+PdQjZcYwvQXbEQ6Dp3tRyu/UuB/174bxBVr8IvMyD+1KQB3za4k
+ iuTTrTScWzLZjMVaoTyjqfjYLtGVvT/2S4RMS/hGVOR7IRH0wIk10u47SCAt7uoBTl
+ dTlNni4+zRstBQaSzR+EnP+mXYRhJtHRdqR1WNfK4QhqXbfcNA1DoqEADj2EZKLlJO
+ TioxCDfyUTsVLCuNbBTcgCp3DovrJ4RmLaDjvfKTd8yuyWUJpknm9D3ZY2P2+SJZ5M
+ oNMZ7RbQwK1dg==
+Message-ID: <sashiko-outbox-245334@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdgpu/vpe: don't let the idle work gate VPE during
+ suspend
+To: "Yu-Hsiang Tseng" <asas1asas200@gmail.com>, amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261201090146.24296-1-asas1asas200@gmail.com>
+References: <20261201090146.24296-1-asas1asas200@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:41:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,54 +48,73 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Obviously NAK to this, and everything you're doing. Stop.
-
-On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
-> From: Eric Curtin <eric.curtin@docker.com>
-> The patches here convert RDMA drivers. They apply on top of the core series
-> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
-
-The 'core series' is you taking somebody's previously submitted work, feeding it
-into an LLM and putting your name on it.
-
-> of each other. Patches authored by Ryan Roberts come from his v1 [2],
-> updated for v7.4-rc5. The full tree is at:
->   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
->
-> Testing: allmodconfig with the option enabled builds cleanly on arm64
-> with all of these applied, and the defconfig kernel boots to userspace
-> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
-> this series is not otherwise exercised on hardware.
->
-> Tool use: these conversions were prepared with an LLM coding assistant
-> (opencode with Claude Sonnet), driven by build errors and followed by an
-
-Sonnet... *shakes head*.
-
-> automated review pass. I have not hand-audited every patch, so please
-> review with that in mind and tell me where you would prefer a different
-> approach for your subsystem.
-
-"Please donate your actual human time to stuff I got an LLM to do and do not
-understand."
-
->
->  .clang-format                                 |    807 +
-
-<... 12 MiB of text ...>
-
-Sigh.
-
-Please stop with this, you clearly haven't a clue what you're doing and we're
-not interested in your faulty AI slop, thanks.
-
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] drm/amdgpu: missing reset-domain lock in media IP idle workers
+  [1]
 --
-Cheers, Lorenzo
+
+commit a09c7e7c3fa4da197942c25c5f4fe4c66e24d21f
+Author: Yu-Hsiang Tseng <asas1asas200@gmail.com>
+
+drm/amdgpu/vpe: don't let the idle work gate VPE during suspend
+
+This commit cancels pending VPE idle work when ungating VPE and reschedules
+the idle work if a suspend is in progress so that VPE stays powered up until
+vpe_hw_fini() stops the ring.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_vpe.c
+> index f6adbc1906fde..235ceb62d5d69 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+> @@ -362,6 +362,10 @@ static void vpe_idle_work_handler(struct work_struct=
+ *work)
+>  	if (fences)
+>  		goto reschedule;
+> =20
+> +	/* Suspend needs VPE to stay ungated until vpe_hw_fini() */
+> +	if (adev->in_suspend)
+> +		goto reschedule;
+> +
+>  	if (vpe_need_dpm0_at_power_down(adev) && vpe_get_dpm_level(adev) !=3D 0)
+>  		goto reschedule;
+
+[Severity: High]
+This problem wasn't introduced by this patch, but can vpe_idle_work_handler=
+()
+and other media IP idle workers (such as vcn_v2_5_idle_work_handler()) race
+with an active GPU reset [1]?
+
+Unlike newer IP block idle handlers that serialize against GPU resets with
+down_read_trylock(&adev->reset_domain->sem), this handler calls
+amdgpu_device_ip_set_powergating_state() without taking the reset domain
+read lock:
+
+CPU0                              CPU1
+amdgpu_device_gpu_recover()
+  down_write(&adev->reset_domain->sem)
+                                  vpe_idle_work_handler()
+                                    amdgpu_device_ip_set_powergating_state()
+                                      <-- unsynchronized powergating access
+  up_write(&adev->reset_domain->sem)
+
+Altering powergating state while a GPU reset is mid-flight can corrupt
+hardware register state and cause system lockups or crashes.
+
+[1] https://sashiko.dev/#/bug/linux-fa3dff9c-bfd3-4822-8c68-70af026e226f
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201090146.2429=
+6-1-asas1asas200@gmail.com?part=3D1
