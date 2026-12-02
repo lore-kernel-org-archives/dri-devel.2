@@ -2,43 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A37B606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BE7606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4w8TcHe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NlsLiI5x
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9A5121125BD;
-	Wed,  2 Dec 2026 22:48:17 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8EF2010E6BA;
- Wed,  2 Dec 2026 22:48:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 55E7445511;
- Wed,  2 Dec 2026 22:48:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C66A1F00893;
- Wed,  2 Dec 2026 22:48:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796251689;
- bh=Vlds3Mt++2uS8gl4AqV76SKy5C4+qxM5dUVaD2xmZD8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=V4w8TcHefsGKUCVEeP36/oUJ+PigBBfKBH7BPRtgKZm56DmJhO50sBr+S82Prjmfw
- H7dlv/ZCePMqULyWvLEWjnQH6WiaJeGx/lIImI3PSvFXbOTA8edJmPqWezIMReICa4
- c/3ISM2o8QDZxuvuQcvVBni7fy+ICRpiG8EmBeKtE+fk/eyagIodyrNkt1B4+4C3Ro
- RdfjWOFRONJgkjwGEaDFHgED3D5BacrgSKZzQHx4Oqt/IrZNo/ZH56QW9kHCkJ8bVW
- NM6NGuvyp+/to4FH8JvzU6ckmOPseAFAz0xXITypPFSlB8c9MbE04bofml1w9fcL84
- iLjxLK4MPwYIg==
-Message-ID: <sashiko-outbox-246695@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] drm/amdgpu: don't unmap legacy queues through MES
- during reset
-To: "Matt Turner" <mattst88@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-3-59f622a29769@gmail.com>
-References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
- <20261202-amdgpu-devcoredump-fixes-v1-3-59f622a29769@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 22:48:09 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id BCAED10E644;
+	Wed,  2 Dec 2026 22:53:45 +0000 (UTC)
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9784610E644
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:53:39 +0000 (UTC)
+Received: by mail-pj2-f0.google.com with SMTP id
+ 98e67ed59e1d1-3b5aabaaf5cso509518a91.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:53:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796252019; x=1796856819; darn=lists.freedesktop.org;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
+ b=NlsLiI5xwu+3zGZqqoaS2Qf5bxRm6vOhNBBES+CBUmGlFkL/ZMYo4MTdjoic0m3G1J
+ oISuHx9SdLfzS3URZcOv2EwQajq5saAoNlrOL8HlrJYJ61lBD1eaqQuLodAUzAvf6tGk
+ WcLi3QDX39m0a2G8omLwq4Sr3ibH0GAK55b6ofiNsNnXf1Nv3dmNvvuRmTh2TAU7PsMV
+ X97dIQe0dt9HdmatuwK8oW2i7bvXuAJqwnLM5QIQZHK8/xe/dEZWlNX1MbKGLqxfKCBw
+ O9A6Bb2Me4UrV0Nrz1CXbWi96H8eZVBvLGbMDCuSsShgKIGBG+vlphHRw8vbEs4A/zvt
+ mWOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796252019; x=1796856819;
+ h=mime-version:content-transfer-encoding:content-type:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
+ b=xXll1Z7cdIJWe0KEX0GUSActpEuuh11SOTySe916cXr1lP2qQgrEkAMsFbLEXGzMI4
+ k6uCdVZqogV4BxVtprr1idhk8xUynkvOlorUCn4M7xSwjCCjOTEe8U2fuJ+sRXBv+BmT
+ aGrlH3k0VCuQbXMRr/mgrdxNMvOHwW5HNZZkhpNq0xMsQktuApoL/sn94ajdhfbSFPst
+ rJMu/o6J4nOkkur97lsfni46FyNZC5NfySEJhQ/CSb5XqaNp3uZzBbVig3aYTkLNEjxG
+ 27Tf4Q7kPYQ/L9zvFU3zpWLguw/K9sB9hEHphpUb9i/coRLDgZ/t6mtNuuOvF53Gb3P5
+ fXYA==
+X-Gm-Message-State: APuU4Z+IiGarhhyt4zYlcTTFs5C3n07/ntLTDFVZUzkBkEfTyxt+miBD
+ DOcI8m1BVdLoJaV3uKYZvD0h4RekRpW4L6fEb/2qrKhYUwdAIXHtmrxX
+X-Gm-Gg: AZFdTZeKVWhAjBQMEuJRBN8J/6pojbQQB1QXULvY+57q0Gn5LJ04/Z/HdaO3Aa6wDYP
+ PE2FBwdIA/G7pINjHLyb4LzNJYzeJ35beY1Sz/2UQJPXqlMv7rc21HsjI3Lqh3mQyLTTSV+SjMo
+ 5jpDGvrjo5LKNrU0rSybLL6xnrmTyzYkKrzvmBGeIg0GZZ+6wR8IxGdqeBPZDZWcfrFgUbFtQI4
+ JR9xZAOjRyCLS9GYsQR/Hbyipr93B2sdh36PYHs9RqTVpTMLiR2gTnot2la7r1SoZo6TlD5yI8s
+ swqMgEleKoelcfMPMQsrXXR44pF4mj+DBTh442JnqpiAOmsk0Nr+oKxvExdeghwQoR5dD86BytF
+ pKWSO3k/UzH0YSWjH1x6qNtYcVvEJo0JlJKmifbD+eQdY9crjZ6MOxEQpKiRtzSZmgCIRfDLO3H
+ EP/gnip/DLhE/bHnmvcT3vCPKoLBwm+ZVOqiYK9rWRwQEUrN4KbNYGmNpDH7lLtkk88O6vXCuha
+ n2hvmpX0a8uByo6c7rLiFvApawNnYYlGlo5XJlYJDyIArp3dNKotXN+tbFrWEtqI5AZMuQ89Bwm
+ gsaReJrQ+cMXD+l/20yKkDhIB+K99kH5Vog=
+X-Received: by 2002:a17:90a:c106:b0:3b5:728d:2d22 with SMTP id
+ 98e67ed59e1d1-3b5728d2f1amr12451554a91.31.1796252019076; 
+ Wed, 02 Dec 2026 14:53:39 -0800 (PST)
+Received: from localhost ([2403:2c80:6::1032])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5c7996864sm1163158a91.14.2026.12.02.14.53.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 14:53:38 -0800 (PST)
+Date: Thu, 03 Dec 2026 06:53:35 +0800
+From: Cody Kang <codykang.hk@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+ olteanv@gmail.com
+Subject: Re: [PATCH v4 08/16] drm/spacemit: add Saturn DPU hardware backend
+Message-ID: <71cab97c-36c9-436d-9de3-7d4c39b611e5@gmail.com>
+In-Reply-To: <sashiko-outbox-239607@kernel.org>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-8-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239607@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,83 +86,51 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdgpu: amdgpu_gfx_disable_kgq() skips post-reset unmap
-  on GFX11
---
+On Sun, 29 Nov 2026 12:49:11 +0000, sashiko-bot@kernel.org wrote:
+[...]
+> > +	irq_bit = saturn_hee_get_irq_bit(INT_CFG_RDY);
+> > +	if (irq_raw & irq_bit) {
+> > +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
+> > +		timer_delete(&a_crtc->cfg_rdy_timer);
+> > +		a_crtc->ur_reported = false;
+> > +		saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, false);
+> > +		handled |= irq_bit;
+> > +
+> > +		/* The lists are taken: the next vblank completes the commit. */
 
-commit 0c68dfc74c61f610dfe69cfef805b4a5d17edd1f
-Author: Matt Turner <mattst88@gmail.com>
+Will fix this comment in v5. CFG_RDY and VSYNC normally come in the
+same interrupt, so the event is sent in this pass, not at the next
+vblank.
 
-drm/amdgpu: don't unmap legacy queues through MES during reset
+[...]
+> [Severity: High]
+> Can spacemit_dpu_online_isr() complete a_crtc->event one frame early and
+> dispatch masked interrupts?
 
-This commit skips the MES legacy queue unmap in amdgpu_gfx_disable_kcq()
-and amdgpu_gfx_disable_kgq() when a GPU reset is in progress.
+Not a bug: the status register shows only unmasked sources, and the
+frame that starts at that vsync already shows the new buffer (both
+checked on the board).
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_gfx.c
-> index c5a2dcff5058a..0e9456b57577b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-[ ... ]
-> @@ -636,6 +640,10 @@ int amdgpu_gfx_disable_kgq(struct amdgpu_device *ade=
-v, int xcc_id)
->  	int j;
-> =20
->  	if (adev->enable_mes) {
-> +		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-> +		if (amdgpu_in_reset(adev))
-> +			return 0;
-> +
->  		if (amdgpu_gfx_is_master_xcc(adev, xcc_id)) {
->  			for (i =3D 0; i < adev->gfx.num_gfx_rings; i++) {
->  				j =3D i + xcc_id * adev->gfx.num_gfx_rings;
+[...]
+> [Severity: Medium]
+> Can an in-flight spacemit_cfg_rdy_timer_handler() or a late INT_CFG_RDY
+> from a timed-out commit race with spacemit_dpu_run()?
 
-[Severity: Medium]
-Does returning early when amdgpu_in_reset(adev) is true prevent
-gfx_v11_0_cp_resume() from unmapping the temporary gfx_ring[0] during
-post-reset resume when adev->gfx.disable_kq is set?
+Will fix in v5.
 
-During GPU recovery, amdgpu_device_gpu_recover() holds the reset domain
-lock (keeping in_gpu_reset set to 1) across amdgpu_device_asic_reset(),
-including post-reset IP reinitialization in
-amdgpu_device_reinit_after_reset() -> ... -> gfx_v11_0_cp_resume().  When
-adev->gfx.disable_kq is true, gfx_v11_0_cp_resume() temporarily maps
-gfx_ring[0] via amdgpu_gfx_enable_kgq() to initialize clear state and
-then immediately calls amdgpu_gfx_disable_kgq(adev, 0) to unmap it:
+[...]
+> [Severity: Medium]
+> Does saturn_hee_cfg_ready() immediately fire on a stale underrun bit and
+> race on a_crtc->ur_mask_armed?
 
-drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c:gfx_v11_0_cp_resume() {
-    ...
-	if (adev->gfx.disable_kq) {
-		for (i =3D 0; i < adev->gfx.num_gfx_rings; i++) {
-			ring =3D &adev->gfx.gfx_ring[i];
-			/* we don't want to set ring->ready */
-			r =3D amdgpu_ring_test_ring(ring);
-			if (r)
-				return r;
-		}
-		amdgpu_gfx_disable_kgq(adev, 0);
-	}
-    ...
-}
+Will fix in v5.
 
-Because amdgpu_in_reset(adev) is still true at that point,
-amdgpu_gfx_disable_kgq() now returns early without calling
-amdgpu_mes_unmap_legacy_queue().  That leaves gfx_ring[0] mapped on an HQD
-that amdgpu_mes_init() did not reserve for kernel queues and instead
-exposed in adev->mes.gfx_hqd_mask for MES user queues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-amdgpu-dev=
-coredump-fixes-v1-0-59f622a29769@gmail.com?part=3D3
+Cody
