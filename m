@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11873606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD24E606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6u/nvog
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltSpPlIy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 715BF10E347;
-	Wed,  2 Dec 2026 11:49:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E81710E347
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:49:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 26E4710E92B;
+	Wed,  2 Dec 2026 11:54:22 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E947C10E92B
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3B27F60E0A;
- Wed,  2 Dec 2026 11:49:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83431F000C1;
- Wed,  2 Dec 2026 11:49:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9DAA641946;
+ Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8361F000C1;
+ Wed,  2 Dec 2026 11:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796212152;
- bh=vQKJ3mdr7IDimPrimmoTajXX/8er0QlmBsBvrm+YHeQ=;
+ s=k20260515; t=1796212455;
+ bh=Am3Lv1Z5jqFM/Jkg8fvJyBL05k6aNCZRFIpghVwIMeE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=K6u/nvog1oi6NiwaN/Atp7PKeKA3U9lcjQFSxUsRsz/LkwhwACD7eLP55vbKFkXLI
- mbZNtxNYYR+ZYDMgFEng7p4KlTBK597IQTiMCR4MDeAVSCe1IV5FJCkoSu381He1MS
- PkbRq4ywlebNc7O4rZkxIDKH5DqlISMpHXcYLxuxcPBbyYOUdaq0a765PYf84xpKB5
- jSbGnqnWyfczxCeRxafu57k2RC4ckKoJJ7zL9rhMRI5dbXoH0lFc/Qkt29au6Y1m1m
- +JTLcvq76mdzWu8Q44IQy7o7+8D8V0ggerMCwxFjCGU4byNKujCDrSccUz5qdwJ/7I
- CmX3s7I/Xfn1A==
-Message-ID: <sashiko-outbox-245637@kernel.org>
+ b=ltSpPlIy+QF3oxKwt7JaxDje8Upg0rcqDOeejAW5FGHUhpTFjG3t2Hnc7UPuy5c1F
+ L2PkHrni45nCDRpHAawuxkel1GqZrl3BrEq96U98p5kxBUKPEbEgvx3hKJhUxGDblS
+ 8PmHnNapK5WDrPOoynL474xkkcJwDEeta60qhBmYtE8FkScfUNPdIO7+njzzgMKti0
+ vHYq0dby6qPM6kTu2BA4N0aAMajE2sqbmem1nMc+wjQyz7pE32N46zrBh/h+IocYgu
+ s15EEELfhrO97xu1lTmyjzjuU2Ny1J1H5ziUTyTb0386QHdiSnr4tnCAckudsahp/N
+ 1643eJLNVgRUQ==
+Message-ID: <sashiko-outbox-245642@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/9] rust: DmaFence: Replace call_rcu() with RcuState
+Subject: Re: [PATCH v3 6/9] rust: DmaFence: Replace is_signaled() with status()
 To: "Philipp Stanner" <phasta@kernel.org>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org, ojeda@kernel.org,
  gary@garyguo.net
-In-Reply-To: <20261202113914.1660411-7-phasta@kernel.org>
+In-Reply-To: <20261202113914.1660411-8-phasta@kernel.org>
 References: <20261202113914.1660411-2-phasta@kernel.org>
- <20261202113914.1660411-7-phasta@kernel.org>
+ <20261202113914.1660411-8-phasta@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:49:12 +0000
+Date: Wed, 02 Dec 2026 11:54:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,156 +59,207 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] rust: dma_fence: T::FenceDataType leak in DriverFence::drop()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rust: dma_fence: payload leak in DriverFence::drop() dropping
+  NonNull wrapper
+- [Medium] rust: dma_fence: unordered error read and dropped lock in
+  Fence::status()
+- [Low] rust: dma_fence: unused must_use Poll<()> from status? in
+  DriverFence doctest
+- [Low] rust: dma_fence: missing #[inline] on Fence::status() and
+  Fence::__status()
 --
 
-commit 531a4c5c61c9c35b5cea6f9028e63b8c4f574fa8
+commit f56e1b83c890ce88ce5d8586f8dbd63eb0c3c0e7
 Author: Philipp Stanner <phasta@kernel.org>
 
-rust: DmaFence: Replace call_rcu() with RcuState
+rust: DmaFence: Replace is_signaled() with status()
 
-This commit replaces the deferred call_rcu() callback in DriverFence::drop()
-with RcuState::cond_synchronize() and synchronize_rcu() so that driver fence
-data is dropped synchronously in process context.
+This commit replaces Fence::is_signaled() with Fence::status() returning
+Poll<Result> so callers also check whether a signaled fence completed with
+an error, and updates the DriverFence documentation example accordingly.
 
 > diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_f=
 ence.rs
-> index faeed63ffeab8..f3889994e69d3 100644
+> index f3889994e69d3..931d3a084e452 100644
 > --- a/rust/kernel/dma_buf/dma_fence.rs
 > +++ b/rust/kernel/dma_buf/dma_fence.rs
+[ ... ]
+> @@ -503,39 +504,34 @@ unsafe impl Send for Fence {}
+>  unsafe impl Sync for Fence {}
+> =20
+>  impl Fence {
+> -    /// Check whether the fence was signaled at the moment of the functi=
+on call.
+> +    /// Query a fence's error code and turn it into a [`Result`].
+>      ///
+> -    /// Note that this can return `true` for a [`Fence`] whose [`DriverF=
+ence`]
+> -    /// has not yet been dropped. The reason is that the fence ops callb=
+acks can
+> -    /// cause the fence to get signaled by the C backend.
+> -    #[inline]
+> -    pub fn is_signaled(&self) -> bool {
+> -        // We should not use `dma_fence_is_signaled_locked()` here, beca=
+use
+> -        // according to the C backend's recommendations, that function is
+> -        // problematic and we should avoid calling that function with a =
+lock
+> -        // held.
+> -
+> -        // SAFETY: Inner `fence` is valid because `self` is valid.
+> -        let ret =3D unsafe { bindings::dma_fence_is_signaled(self.as_raw=
+()) };
+> -
+> -        // To be as robust as possible for the future we guarantee that =
+an API
+> -        // caller can 100% rely on the signaling being completed (i.e., =
+all
+> -        // fence callbacks ran), so we have to take the lock.
+> -        //
+> -        // The reason is that the C dma_fence backend currently does not
+> -        // carefully synchronize the `dma_fence_is_signaled()` function =
+with the
+> -        // proper spinlock. This can lead to the function returning `tru=
+e` while
+> -        // fence callbacks are still being executed. This can be mitigat=
+ed by
+> -        // guarding the entire function with the spinlock.
+> -        //
+> -        // The fundamental reason is that the C backend currently does g=
+uard
+> -        // setting of the fence's signaled-bit with the fence's spinlock=
+, but
+> -        // reading is done locklessly.
+> -        //
+> -        // See commit c8a5d5ea3ba6a.
+> -        let _ =3D self.lock();
+> +    /// # Safety
+> +    ///
+> +    /// The caller must only call this on fences that are already signal=
+ed. It
+> +    /// must be ensured that this is ordered properly against checking o=
+f the
+> +    /// signaled status (fence->signaled bit).
+> +    unsafe fn __status(&self) -> Result {
+> +        // SAFETY: Safe by the function's safety requirements.
+> +        let res =3D unsafe { (*self.as_raw()).error };
+> +
+> +        to_result(res)
+> +    }
+> =20
+> -        ret
+> +    /// Query a fence's status at the moment of the function call.
+> +    ///
+> +    /// If it is signaled, return the fence's result, i.e., determine if=
+ it was
+> +    /// signaled with an error.
+> +    pub fn status(&self) -> Poll<Result> {
+> +        // SAFETY: `self` is valid.
+> +        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
+> +            // SAFETY: The fence is signaled. The C backend ensures orde=
+ring.
+> +            let status =3D unsafe { self.__status() };
+> +
+> +            return Poll::Ready(status);
+> +        }
+> +
+> +        Poll::Pending
+>      }
+
+[Severity: Medium]
+Does dma_fence_is_signaled() actually provide the memory ordering that
+__status() requires before reading (*self.as_raw()).error?
+
+On the fast path, dma_fence_is_signaled() calls
+dma_fence_test_signaled_flag(), which is a plain test_bit() with no
+acquire barrier or lock:
+
+include/linux/dma-fence.h:dma_fence_test_signaled_flag() {
+	return test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags);
+}
+
+Because a branch on test_bit() only creates a control dependency, which
+does not order load-to-load, a weakly-ordered CPU can reorder the
+non-atomic read of fence->error in __status() ahead of the read of
+fence->flags:
+
+CPU0                              CPU1
+DriverFence::signal(Err(...))     Fence::status()
+  dma_fence_lock_irqsave()          (speculatively loads fence->error =3D=
+=3D 0)
+  dma_fence_set_error()
+    fence->error =3D err;
+  dma_fence_signal_locked()
+    test_and_set_bit(SIGNALED_BIT)
+                                    dma_fence_is_signaled() -> true
+                                    __status() -> Ok(())  <-- stale error /=
+ data race
+
+C's dma_fence_get_status() takes dma_fence_lock_irqsave() around
+dma_fence_get_status_locked().  Removing let _ =3D self.lock() here also
+drops the guarantee documented in the old is_signaled() comment that all
+registered fence callbacks have finished running before the fence is
+observed as signaled.
+
+[Severity: Low]
+This isn't a bug, but Fence::is_signaled() was marked #[inline]; should
+Fence::status() and Fence::__status() also carry #[inline] as small
+kernel-crate abstraction wrappers?
 
 [ ... ]
 
-> @@ -980,59 +986,29 @@ fn drop(&mut self) {
->              return;
->          }
-> =20
-> -        // SAFETY: Valid because `self` is valid.
-> -        let rcu_head_ptr =3D unsafe { &raw mut (*self.data.as_ptr()).rcu=
-_head };
-> +        // SAFETY: `self` is valid.
-> +        let data =3D unsafe { self.data.as_ref() };
-> +        // SAFETY: Access is exclusive because we are dropping.
-> +        let rcu_cookie =3D unsafe { &mut *data.synchronize_rcu_cookie.ge=
-t() };
-> =20
-> -        // SAFETY: `call_rcu()` is always safe to be called. `rcu_head_p=
-tr` was
-> -        // created validly above. The module must perform a `synchronize=
-_rcu()`
-> -        // or `rcu_barrier()` call to guard against module unload.
-> -        unsafe { bindings::call_rcu(rcu_head_ptr, Some(drop_driver_fence=
-_data::<T>)) };
-> -    }
-> -}
-> +        // Make sure none of the fence backend_ops can access fence-data=
- anymore.
-> +        //
-> +        // TODO:
-> +        // This would not be necessary if the C dma_fence backend were u=
-sing a
-> +        // spinlock to properly synchronize its signaled state. Fix it i=
-n C and
-> +        // then remove synchronize_rcu().
-> +        if let Some(cookie) =3D rcu_cookie {
-> +            cookie.cond_synchronize();
-> +        } else {
-> +            synchronize_rcu();
-> +        }
-> =20
-> -// TODO:
-> -// The entire call_rcu() mechanism in the drop above and the code below =
-would be
-> -// unnecessary if C's dma_fence_signal() could be reworked in a way that=
- after it
-> -// ran, the caller knows that no fence_ops callbacks can be running anym=
-ore.
-> -// In other words, if the dma_fence backend would use its spinlock for f=
-ull
-> -// synchronization.
-> -//
-> -// Then we could move the drop_in_place() and dma_fence_put() upwards in=
-to the
-> -// drop() implementation and call it a day.
-> +        // SAFETY: Valid because `self` is valid. RCU above ensures that=
- all
-> +        // accessors are gone.
-> +        unsafe { drop_in_place(&raw mut self.data) };
-> =20
-> -/// Finally really drop this `DriverFence<T>`
-> -///
-> -/// # Safety
-> -///
-> -/// `head` references the `rcu_head` field of an `DriverFenceData<T>`. A=
-ll
-> -/// accessors to that `DriverFenceData<T>` must be gone by now. This mus=
-t be
-> -/// ensured by signalling the associated `DriverFence<T>` and then waiti=
-ng
-> -/// for a grace period until calling this function here.
-> -unsafe extern "C" fn drop_driver_fence_data<T: Send + Sync + FenceContex=
-tOps>(
-> -    head: *mut bindings::callback_head,
-> -) {
-> -    // SAFETY: Caller provides a pointer to the `rcu_head` field of a `D=
-riverFenceData<C>`.
-> -    let fence_data =3D unsafe { container_of!(head, DriverFenceData<'_, =
-T>, rcu_head) };
-> -
-> -    // SAFETY: `fence_data` was created validly above. All the fence's d=
-ata will
-> -    // only drop below, but the raw pointer to the raw C `dma_fence` rem=
-ains
-> -    // valid because the reference count is only decremented at the end =
-of the
-> -    // function.
-> -    let fence =3D unsafe { (*fence_data).inner.inner.get() };
-> -
-> -    // SAFETY: `fence_data` was created validly above. The user has alre=
-ady
-> -    // dropped the only conventional accessor to the user data, the `Dri=
-verFence`,
-> -    // one grace period ago. All accessors are gone now.
-> -    unsafe { drop_in_place(&raw mut (*fence_data).data) };
-> -
-> -    // The inner `Fence` explicitly does not get dropped because there m=
-ay be
-> -    // many more users / consumers, each holding their own reference.
-> -
-> -    // SAFETY: Once a `DriverFence` is initialized, the inner `fence` is=
- valid
-> -    // and initialized. It is valid until the refcount drops to 0, which=
- can
-> -    // earliest happen once we drop the `DriverFence`'s reference here.
-> -    unsafe { bindings::dma_fence_put(fence) };
-> -
-> -    // The actual memory the data associated with a `DriverFence` lives =
-in
-> -    // gets freed by the C dma_fence backend once the fence's refcount r=
-eaches 0.
-> +        // SAFETY: Valid because `self` is valid. This is the initial re=
-ference
-> +        // from when this `DriverFence` was created.
-> +        unsafe { bindings::dma_fence_put(self.as_raw()) };
-> +    }
->  }
+> @@ -714,9 +710,18 @@ struct DriverFenceData<'a, T: Send + Sync + FenceCon=
+textOps> {
+>  /// let cb_reg =3D KBox::pin_init(cb_reg, GFP_KERNEL)?;
+>  ///
+>  /// // TODO signalling guards
+> -/// assert_eq!(waiting_fence.is_signaled(), false);
+> +///
+> +/// let status =3D waiting_fence.status();
+> +/// if status.is_ready() {
+> +///      return Err(ENOMSG);
+> +/// }
+>  /// fence.signal(Ok(()));
+> -/// assert_eq!(waiting_fence.is_signaled(), true);
+> +/// let status =3D waiting_fence.status();
+> +/// if status.is_pending() {
+> +///     return Err(ENOENT);
+> +/// }
+> +///
+> +/// status?;
+>  ///
+>  /// Ok::<(), Error>(())
+>  /// ```
+
+[Severity: Low]
+Does "status?;" fail to compile when CONFIG_RUST_KERNEL_DOCTESTS=3Dy,
+CONFIG_DMA_SHARED_BUFFER=3Dy, and CONFIG_WERROR=3Dy are enabled?
+
+Applying ? to Poll<Result> yields a Poll<()>, which is annotated with
+#[must_use] and triggers an unused_must_use warning when discarded.
 
 [Severity: High]
-Does drop_in_place(&raw mut self.data) leak the inner T::FenceDataType
-payload?
+Also, while this doctest constructs FenceData with a CString payload,
+commit "rust: DmaFence: Replace call_rcu() with RcuState" earlier in this
+series changed DriverFence::drop() to pass the outer NonNull field to
+drop_in_place():
 
-self.data on DriverFence is a NonNull<DriverFenceData<'a, T>>, which has no
-Drop implementation, so drop_in_place(&raw mut self.data) is a no-op and
-(*self.data.as_ptr()).data is never dropped before dma_fence_put() frees the
-allocation.
+rust/kernel/dma_buf/dma_fence.rs:DriverFence::drop() {
+    ...
+        unsafe { drop_in_place(&raw mut self.data) };
 
-Also, once drop_in_place(&raw mut (*self.data.as_ptr()).data) is used,
-self.as_raw() should be cached before dropping the payload so it does not
-create a shared reference &DriverFenceData<'a, T> after the data field has
-been dropped in place.
+        unsafe { bindings::dma_fence_put(self.as_raw()) };
+}
+
+Because self.data is a NonNull<DriverFenceData<'a, T>>, drop_in_place()
+is a no-op and T::FenceDataType's destructor never runs, leaking the user
+payload on every DriverFence drop.  Should this drop
+&raw mut (*self.data.as_ptr()).data (after caching self.as_raw() so
+as_raw() does not create a shared reference to DriverFenceData after its
+data field is dropped)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202113914.1660=
-411-2-phasta@kernel.org?part=3D5
+411-2-phasta@kernel.org?part=3D6
