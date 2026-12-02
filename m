@@ -2,106 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AC3606A325
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 14:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E128F606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 14:24:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L749KHoS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1fHDlvf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E5FC910E077;
-	Wed,  2 Dec 2026 14:20:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 473BD10EA1C;
+	Wed,  2 Dec 2026 14:24:53 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C446D10E077
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 14:20:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43E3910EA1C
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5662244118;
- Wed,  2 Dec 2026 14:20:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA821F0089F;
- Wed,  2 Dec 2026 14:20:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1F9AF42A0D;
+ Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393661F00896;
+ Wed,  2 Dec 2026 14:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796221242;
- bh=K8gWjOHAJgKmos0r3nUQYaw7/zsEMthr5GdvdDiGaEg=;
+ s=k20260515; t=1796221487;
+ bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=L749KHoSNefoHp3zNzAIRUxUkKQIHDYMfWz+BQREqNkyUuAIvLM+VAJX0zzpXAaOF
- pK8YoP+jHBmwcQeaXPAeI0sFSHefEYjgToS8BrHHPMJEoSwpX38CgPCBmsTaEJ4J0k
- qfW7XOrI7jV4mB5hlLnGNJ/K+P9A7txFD+HD6hX+34hSRi4FDRpgKXKSp+aTcOUHwA
- j6GT6T/7o5plAZ/6Vp0htBLKbHPsygrsn9wNwvdZw2/roMM6+oEABk+eRALlo/seFH
- sK0jCYDR3onXcAUEFl84g9FKCDhTki3KR0M2q0XpPQSWpIO/2CZTh770ppngji2wmM
- s4JuVcyM9TUnw==
-Date: Wed, 2 Dec 2026 14:20:20 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <eric.curtin@docker.com>
-Cc: Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org, 
- Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Muchun Song <muchun.song@linux.dev>, 
- Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- Richard Cochran <richardcochran@gmail.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>,
- =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
- Russell King <linux@armlinux.org.uk>, 
- Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
- Fugang Duan <fugang.duan@cixtech.com>, 
- CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
- Kiryl Shutsemau <kas@kernel.org>, 
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
- David Sterba <dsterba@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
- Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
- netdev@vger.kernel.org, 
- intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
- linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
- sophgo@lists.linux.dev, 
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
- bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-csky@vger.kernel.org, 
- llvm@lists.linux.dev, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <axAo7QTXweUmrJry@gremlin>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+ b=l1fHDlvf0nVwuDjmwdo0WevNIFUb1y3RHWjPaDeU9o3L0S1UwKgwmIsgzEOIWOrAC
+ QNNAj3twfweML8qrfcptohR3zKNDE6IXr07wZS1YWUwd3kOr45j+dTzU7m3RHoDwGT
+ n6i3GrTaUUdteyy+32new20J3O/cjBgWl8NbK0+7wACxUqThWCMpb9qkPMBEOY+OpN
+ FoAe55QBv0+Dpt3zgtf4W4PO7EbCyUTlw4jpeNrnxE5Phahqfe321EYlMn0XUXm8Zl
+ tn3oUoZ6hUoGF1EhGQUVskaR5BSip/G0sHYKAtPnJxdBDMZFgCbBnb3niTaxxdqnjh
+ s8/7Nr9zVNZig==
+Date: Wed, 2 Dec 2026 15:24:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>,
+ devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ linux-pm@vger.kernel.org
+Subject: Re: [PATCH v6 01/13] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Fix compatible matching in conditionals
+Message-ID: <20261202-miraculous-exotic-whippet-23c18e@quoll>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,14 +66,47 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+On Tue, Dec 01, 2026 at 09:12:49PM +0100, Ronald Claveau wrote:
+> The conditional schemas select on "compatible" with a bare enum. On a
+> list such as:
+> 
+>   compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
+> 
+> an enum applied to the whole array only matches single-entry lists, so
+> the if: blocks never match as intended and the per-variant constraints
+> are not applied reliably.
+> 
+> Wrap the enums in "contains" so that the conditions match on any entry
+> of the compatible list.
+> 
+> Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
+> it was forbidden (phy: false), but some DT legitimately describe an
+> "amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
+> which resulted in dtbs_check warnings such as:
+> 
+>   system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
+>   not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
+>   '#phy-cells': 0, ...}
+> 
+> Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
+> the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
+> 
+> Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
+> Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
+>  1 file changed, 19 insertions(+), 13 deletions(-)
 
---
-Cheers, Lorenzo
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
