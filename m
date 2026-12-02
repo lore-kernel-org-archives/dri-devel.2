@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3CD606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23DE606A6A5
 	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 02:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GKZUdUHY
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aanfm8HG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2749B10FEB6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D84F10FEB5;
 	Wed,  2 Dec 2026 02:20:46 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 00DB310FE1D
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D561F10EB66
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796178031;
- bh=/NB3VZ1pAVLiHqMvh/6iGKAiEKYBYPYXeRXnlYzeWL0=;
+ s=mail; t=1796178037;
+ bh=q8YxitCLXIoiDyHwWcus3cdVy65RpFGHngoEFCcMx6o=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=GKZUdUHYP5caF+RJhlUJ6lwF4lyXqnVHgK1/STHueNdmlEXntJHJ/HsprM4p6OEBZ
- 0ZWraKBnPcFza+rFpywJN8OZYCBDN72AEBbSu7mXlYL5IOFjVPdMLZOiDy66+5SVws
- vFhcK9HEFokklcc7INIvcJdRtLnPvoJjaGBoj+7EgvuANOsMa9ojS7h/nQUZGF2AQ5
- oQlgP9EfpYtTu+nS9tjGkSWEXkOwHpsxxLsrR1ouxNVSJ92xVAdvWaKa3rSizoG3IN
- DD8ZWjIRyrGFTDEzDZp4o2ELjLsJribHIEZxUGs36iLEuzeUVFsfCv9Lhyh5Qqfrz1
- vDMz8jzfqW5LQ==
+ b=aanfm8HGQZwxf1L6zbsBRABS2OzFt+mKNJSMq3zKoUUKXE7v6UHnQuTbYla+9Db9L
+ dAT2vwEjJNXeIxvUxSj7GG3jaMCMJyulEwclExKcgeYdiOdoc+b7FXk/J5UDOpR1Ye
+ 1XRZmbx9tNM3hgcdDok7hTQx8v9WGM7OMLCpEHwNyRD5/p2O5dJB6lBnG6vF8dlSvf
+ qJmQ9Qfbc3MtfNmJqj3zXoq8uXMYJMhbAaPtuDZ65EPnR6NuLvTIs5evPxOIMMObVj
+ EFhTQYmmPrCllEXmm65wN874RPwC8qtPlrw7ND992cu2hGDCzgMPsBQZGWQwFP6uAE
+ MJLbt+6YCCsFw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 389C717E39DA;
- Wed, 02 Dec 2026 03:20:31 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 72C1617E0967;
+ Wed, 02 Dec 2026 03:20:37 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:20:11 +0200
-Subject: [PATCH v2 17/25] drm/tests: connector: Add HDMI source-side
- scrambler coverage
+Date: Wed, 02 Dec 2026 04:20:19 +0200
+Subject: [PATCH v2 25/25] drm/tests: probe-helper: Add .force_ctx()
+ callback coverage
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-17-ba7d32550ea4@collabora.com>
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-25-ba7d32550ea4@collabora.com>
 References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -68,166 +68,359 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add KUnit tests for the HDMI source-side scrambling validation done by
-the new drmm_connector_hdmi_init() helper.
+The .force_ctx() connector helper callback takes precedence over the
+.force() connector callback when probing a forced connector.
 
-Connector initialization derives scrambler support from the
-driver-provided supported_hdmi_ver capability.  Therefore, connectors
-that advertise HDMI 2.0 or later must provide both .scrambler_enable()
-and .scrambler_disable() callbacks.  Registration is rejected if either
-callback is missing.  Conversely, connectors advertising an earlier
-version are never reported as scrambling capable, even when providing
-those callbacks.
+Add tests to make sure that:
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+- .force_ctx() is called instead of .force(), with the forced status
+  already set and the connection_mutex held through the acquire context
+- errors other than -EDEADLK don't prevent the connector from being
+  probed
+- .force() is still called when .force_ctx() is not provided
+- -EDEADLK makes the probe back off and retry, while restoring the
+  connector status beforehand, so that the status change gets detected
+
+For the latter, a genuine deadlock is needed, since
+drm_modeset_backoff() expects a contended lock.  Create one with an
+older acquire context in a kthread, which wounds the probe context by
+requesting the connection_mutex while holding a lock that the probe
+context tries to take from .force_ctx().
+
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_connector_test.c | 125 +++++++++++++++++++++++++++++
- 1 file changed, 125 insertions(+)
+ drivers/gpu/drm/tests/drm_probe_helper_test.c | 296 ++++++++++++++++++++++++++
+ 1 file changed, 296 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
-index 698706fca5db..1520e4f8a9ab 100644
---- a/drivers/gpu/drm/tests/drm_connector_test.c
-+++ b/drivers/gpu/drm/tests/drm_connector_test.c
-@@ -1429,6 +1429,126 @@ static void drm_test_connector_hdmi_init_max_tmds_rate_no_version(struct kunit *
- 	KUNIT_EXPECT_LT(test, ret, 0);
- }
+diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+index ebc0392585e7..5d7dc4725518 100644
+--- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
+@@ -3,6 +3,9 @@
+  * Kunit test for drm_probe_helper functions
+  */
  
-+/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
-+ * succeeds when the .scrambler_{enable,disable} callbacks are provided.
-+ */
-+static void drm_test_connector_hdmi_init_scrambler_valid(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
++#include <linux/completion.h>
++#include <linux/kthread.h>
 +
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &dummy_hdmi_funcs_scrambler,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
-+}
+ #include <drm/drm_atomic_state_helper.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_device.h>
+@@ -11,14 +14,24 @@
+ #include <drm/drm_mode.h>
+ #include <drm/drm_modes.h>
+ #include <drm/drm_modeset_helper_vtables.h>
++#include <drm/drm_modeset_lock.h>
+ #include <drm/drm_probe_helper.h>
+ 
+ #include <kunit/test.h>
+ 
++struct drm_probe_helper_contender;
 +
-+/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.0
-+ * support succeeds, and the connector is not reported as scrambling capable.
-+ */
-+static void drm_test_connector_hdmi_init_scrambler_unsupported(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
+ struct drm_probe_helper_test_priv {
+ 	struct drm_device *drm;
+ 	struct device *dev;
+ 	struct drm_connector connector;
 +
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &dummy_hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.0
-+ * support, but providing the .scrambler_{enable,disable} callbacks anyway,
-+ * succeeds and the connector is still not reported as scrambling capable.
-+ */
-+static void drm_test_connector_hdmi_init_scrambler_cb_ignored(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
-+	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_4;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
-+}
-+
-+enum drm_connector_hdmi_scrambler_cb {
-+	SCRAMBLER_CALLBACK_ENABLE,
-+	SCRAMBLER_CALLBACK_DISABLE,
-+	SCRAMBLER_CALLBACK_ALL,
-+};
-+
-+struct drm_connector_hdmi_init_scrambler_missing_cb_case {
-+	const char *desc;
-+	enum drm_connector_hdmi_scrambler_cb cb;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
-+ * fails when any single .scrambler_* callback is missing.
-+ */
-+static void drm_test_connector_hdmi_init_scrambler_missing_cb(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_scrambler_missing_cb_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
-+
-+	switch (params->cb) {
-+	case SCRAMBLER_CALLBACK_ENABLE:
-+		priv->hdmi_funcs.scrambler_enable = NULL;
-+		break;
-+	case SCRAMBLER_CALLBACK_DISABLE:
-+		priv->hdmi_funcs.scrambler_disable = NULL;
-+		break;
-+	case SCRAMBLER_CALLBACK_ALL:
-+		priv->hdmi_funcs.scrambler_enable = NULL;
-+		priv->hdmi_funcs.scrambler_disable = NULL;
-+		break;
-+	}
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+static const struct drm_connector_hdmi_init_scrambler_missing_cb_case
-+drm_connector_hdmi_init_scrambler_missing_cb_tests[] = {
-+	{ "scrambler_enable",	SCRAMBLER_CALLBACK_ENABLE },
-+	{ "scrambler_disable",	SCRAMBLER_CALLBACK_DISABLE },
-+	{ "scrambler_*",	SCRAMBLER_CALLBACK_ALL },
-+};
-+
-+static void
-+drm_connector_hdmi_init_scrambler_missing_cb_desc(const struct drm_connector_hdmi_init_scrambler_missing_cb_case *t,
-+						  char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_scrambler_missing_cb,
-+		  drm_connector_hdmi_init_scrambler_missing_cb_tests,
-+		  drm_connector_hdmi_init_scrambler_missing_cb_desc);
-+
- static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
-@@ -1461,6 +1581,11 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_at_limit),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_off_limit),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_no_version),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_valid),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_unsupported),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_cb_ignored),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_scrambler_missing_cb,
-+			 drm_connector_hdmi_init_scrambler_missing_cb_gen_params),
- 	{ }
++	unsigned int force_count;
++	unsigned int force_ctx_count;
++	int force_ctx_ret;
++	bool force_ctx_locked;
++	enum drm_connector_status force_ctx_status;
++	struct drm_probe_helper_contender *contender;
  };
  
+ static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
+@@ -212,6 +225,289 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+ 
+ kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
+ 
++/*
++ * Runs an acquire context older than the probe one, which first takes @lock,
++ * then waits to be told to also request the connection_mutex held by the
++ * probe context.  Being older, it wounds the probe context, which will get
++ * -EDEADLK as soon as it tries to take @lock.
++ */
++struct drm_probe_helper_contender {
++	struct drm_device *drm;
++	struct drm_modeset_lock lock;
++	struct completion locked;
++	struct completion go;
++	struct completion done;
++	int ret;
++};
++
++static int drm_probe_helper_contender_fn(void *data)
++{
++	struct drm_probe_helper_contender *contender = data;
++	struct drm_modeset_acquire_ctx ctx;
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++	contender->ret = drm_modeset_lock(&contender->lock, &ctx);
++	complete(&contender->locked);
++
++	if (!contender->ret) {
++		if (wait_for_completion_timeout(&contender->go, 5 * HZ))
++			contender->ret =
++				drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
++						 &ctx);
++		else
++			contender->ret = -ETIMEDOUT;
++	}
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++
++	complete(&contender->done);
++
++	return 0;
++}
++
++static struct drm_probe_helper_test_priv *
++connector_to_probe_priv(struct drm_connector *connector)
++{
++	return container_of(connector, struct drm_probe_helper_test_priv, connector);
++}
++
++static void drm_probe_helper_test_force(struct drm_connector *connector)
++{
++	connector_to_probe_priv(connector)->force_count++;
++}
++
++static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
++					   struct drm_modeset_acquire_ctx *ctx)
++{
++	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
++	struct drm_probe_helper_contender *contender = priv->contender;
++	int ret;
++
++	priv->force_ctx_count++;
++	priv->force_ctx_status = connector->status;
++	priv->force_ctx_locked =
++		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
++
++	if (contender && priv->force_ctx_count == 1) {
++		complete(&contender->go);
++
++		ret = drm_modeset_lock(&contender->lock, ctx);
++		if (ret)
++			return ret;
++	}
++
++	return priv->force_ctx_ret;
++}
++
++static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
++{
++	return 0;
++}
++
++static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
++	.force_ctx	= drm_probe_helper_test_force_ctx,
++};
++
++static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
++	.get_modes	= drm_probe_helper_test_get_modes,
++};
++
++static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
++	.force			= drm_probe_helper_test_force,
++	.atomic_create_state	= drm_atomic_helper_connector_create_state,
++	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
++	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
++};
++
++static int drm_probe_helper_force_test_init(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv;
++	int ret;
++
++	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++	test->priv = priv;
++
++	priv->dev = drm_kunit_helper_alloc_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
++
++	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
++							sizeof(*priv->drm), 0,
++							DRIVER_MODESET | DRIVER_ATOMIC);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
++
++	ret = drmm_connector_init(priv->drm, &priv->connector,
++				  &drm_probe_helper_force_connector_funcs,
++				  DRM_MODE_CONNECTOR_HDMIA,
++				  NULL);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_ctx_helper_funcs);
++
++	priv->connector.force = DRM_FORCE_ON;
++
++	return 0;
++}
++
++static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
++{
++	int count;
++
++	mutex_lock(&priv->drm->mode_config.mutex);
++
++	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
++
++	mutex_unlock(&priv->drm->mode_config.mutex);
++
++	return count;
++}
++
++/*
++ * Test that probing a forced connector calls .force_ctx(), in favour of
++ * .force(), with the forced status already set and the connection_mutex held
++ * through the acquire context.
++ */
++static void drm_test_probe_helper_force_ctx(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++/*
++ * Test that probing a connector forced off calls .force_ctx() with the
++ * disconnected status set.
++ */
++static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->connector.force = DRM_FORCE_OFF;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_EQ(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
++}
++
++/*
++ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
++ * forced connector from being probed.
++ */
++static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	priv->force_ctx_ret = -EIO;
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++/*
++ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
++ * retry, while restoring the connector status beforehand, so that the status
++ * change still gets detected.
++ */
++static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	struct drm_probe_helper_contender *contender;
++	struct task_struct *task;
++	int count = 0;
++	bool done;
++
++	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
++	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
++
++	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, contender);
++
++	contender->drm = priv->drm;
++	drm_modeset_lock_init(&contender->lock);
++	init_completion(&contender->locked);
++	init_completion(&contender->go);
++	init_completion(&contender->done);
++
++	task = kthread_run(drm_probe_helper_contender_fn, contender,
++			   "drm-probe-contender");
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
++
++	/* Make sure the contender context is the older one */
++	wait_for_completion(&contender->locked);
++	if (!contender->ret) {
++		priv->contender = contender;
++		count = drm_probe_helper_test_probe(priv);
++	}
++
++	/* The contender must be gone before releasing its resources */
++	done = wait_for_completion_timeout(&contender->done, 10 * HZ);
++	KUNIT_ASSERT_TRUE(test, done);
++	KUNIT_ASSERT_EQ(test, contender->ret, 0);
++
++	KUNIT_EXPECT_GT(test, count, 0);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
++}
++
++/*
++ * Test that probing a forced connector still calls .force() when no
++ * .force_ctx() is provided.
++ */
++static void drm_test_probe_helper_force(struct kunit *test)
++{
++	struct drm_probe_helper_test_priv *priv = test->priv;
++	int count;
++
++	drm_connector_helper_add(&priv->connector,
++				 &drm_probe_helper_force_helper_funcs);
++
++	count = drm_probe_helper_test_probe(priv);
++	KUNIT_EXPECT_GT(test, count, 0);
++
++	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
++	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
++}
++
++static struct kunit_case drm_test_probe_helper_force_tests[] = {
++	KUNIT_CASE(drm_test_probe_helper_force_ctx),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
++	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
++	KUNIT_CASE(drm_test_probe_helper_force),
++	{ }
++};
++
++static struct kunit_suite drm_test_probe_helper_force_suite = {
++	.name = "drm_probe_helper_force",
++	.init = drm_probe_helper_force_test_init,
++	.test_cases = drm_test_probe_helper_force_tests,
++};
++
++kunit_test_suite(drm_test_probe_helper_force_suite);
++
+ MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
+ MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
+ MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
