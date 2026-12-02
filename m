@@ -2,51 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC19D606A68F
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14F606A32F
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inW2P8I0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9vmP0EC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 32B3F1121F8;
-	Wed,  2 Dec 2026 13:49:09 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B05021121FB
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:49:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F29710E4FF;
+	Wed,  2 Dec 2026 13:49:40 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A9CBF10E4FF
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:49:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0CF47612B6;
- Wed,  2 Dec 2026 13:49:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37B01F000C1;
- Wed,  2 Dec 2026 13:48:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6DDA1419C2;
+ Wed,  2 Dec 2026 13:49:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3524F1F00A28;
+ Wed,  2 Dec 2026 13:49:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796219341;
- bh=2Cyp72EqaArE9c6rfHp3RIssFAxlw8UcuVnwxSbcjkE=;
+ s=k20260515; t=1796219373;
+ bh=k5oIpbnEgApRpqzYvo6ff4Wo7WYgq0nJmB/qWKYEP44=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=inW2P8I0GopxZxkZTPwh/uOC9BH4Uj2JUplm21BIHuavaxo84KGPSHH6ORWNL5+7k
- ZalMR5RuPMkHE8R5xfUlIfB6v+6wX9b/7hNGqMwzH9JFfdO/zJrLv37kIAYgQqV/kQ
- VSCJGsQIYOa6Qddyb9J+YRexWIKPWnX15L2qdL3G5/SVx+lxdYOG2gxSM/TKnf2014
- 03WB5uVe/71Dp14VMM4dQ3pKbxt7s83YA/LDTNcD9uXAsNG7ShEHv1ZcXKPWo12ZNo
- K+AHFyim4v6+JWnEfi9iktSkRMluPhO7IfpMUPcKsaaQ7i7paXGV9nD66WFijoGxt2
- yyx75YUIZ7DBw==
+ b=b9vmP0ECM9vJo71n4DaeIcKaUrL3XHwC98QocNnh3uB4e5QgTrPvt3DR9gjbS868S
+ A6L/0l5rsXCQcvc/v81Ala7WdlbJO7/+8M8gBbUw8K4fd17xEzeBrv+iwDEpejpPAL
+ TqeOqusWcATeJrGrr82IKxMv/IZcsSAdzO3EdCYcspZ1bZGAbxtnYKkYITU8lDopj+
+ mRy0lk4HyZ5J+vfhvqRKxoeaa4Amm6FWGx+33abtJUZg2weg9XoUsDGAGVbxfYHnW2
+ DOHVqCUM66Ms1q2wV6PXFnBCtFCd2Cv79kq/gqCGB0QL/BiusnGwg1qH+AFYcBZ93R
+ HDooCFQVmcQyA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>, Andy Yan <andy.yan@rock-chips.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, Sandy Huang <hjc@rock-chips.com>,
- Maxime Ripard <mripard@kernel.org>, Samuel Holland <samuel@sholland.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove
- now-redundant call to drm_connector_attach_encoder()"
-Date: Wed,  2 Dec 2026 08:48:21 -0500
-Message-ID: <2026-12-01-1-daily-reply-0008@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, Brajesh Gupta <brajesh.gupta@imgtec.com>,
+ Alessio Belle <alessio.belle@imgtec.com>,
+ Frank Binns <frank.binns@imgtec.com>, Matt Coster <matt.coster@imgtec.com>,
+ dri-devel@lists.freedesktop.org, Jacob George <jacob@by-ai-for-ai.com>,
+ "Claude (AI) for by-ai-for-ai" <claude@by-ai-for-ai.com>
+Subject: Re: [6.18.y] drm/imagination: Set scheduler timeout period higher
+ than Firmware timeout
+Date: Wed,  2 Dec 2026 08:48:40 -0500
+Message-ID: <2026-12-01-1-daily-reply-0027@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129232003.1013697-1-samuel@sholland.org>
-References: <20261129232003.1013697-1-samuel@sholland.org>
+In-Reply-To: <20261201105557.1adff2f59bf0@by-ai-for-ai.com>
+References: <20261201105557.1adff2f59bf0@by-ai-for-ai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,10 +62,12 @@ X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> As a result, in v6.18.65, the connector is never
-> attached and HDMI output on RK3588 is broken.
+> Please consider this mainline commit for 6.18.y:
+>
+>   2224d6642136 ("drm/imagination: Set scheduler timeout period higher than Firmware timeout")
 
-Queued for 6.18, thanks.
+Queued for 6.18, and for 6.12 as well, which has the same 500 ms
+timeout, thanks.
 
 -- 
 Thanks,
