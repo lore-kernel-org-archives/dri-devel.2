@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1059606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5E9606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9+pPlZm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OE/z7IUA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 34E0A10E183;
-	Wed,  2 Dec 2026 11:40:21 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0208D10E183
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:40:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD16F112140;
+	Wed,  2 Dec 2026 11:40:28 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1B9D6112141
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:40:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 786BC61B76;
+ by sea.source.kernel.org (Postfix) with ESMTP id 0105240370;
+ Wed,  2 Dec 2026 11:40:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319731F0089B;
  Wed,  2 Dec 2026 11:40:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47FA91F00893;
- Wed,  2 Dec 2026 11:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796211614;
- bh=CTC0NGl+gn6K/Ev7/WRzoi5Z9SyGzqqJK0cSV/zyFzo=;
+ s=k20260515; t=1796211622;
+ bh=kFO2o9d1HuvRpw65wW5KNZGSLKA1liz6URUAihp77/E=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=g9+pPlZm8o6IjND7/t4s6EUQQy+bs+a4QClP3i/2GkEf+pMX5hmVAE/ZIjaqbvU2E
- 5cvclyddcq8LpQGn+IpraOjrqpgXkLbGDvnwPTjopli3D+nGWjLBH63pAe4A6Zt+Wa
- du1104Nu80pJK7RHGjz0pju02gp2gj2s1gvjk89JNhnxClYA4R7yGt5BscXqCDEHXz
- N68/q+OxzXzAbURc1oB5kWVOqsBf9fYgkEQkmxI+v8BTDEhHp6/KRI4NygDYA15Qi5
- FnDrImxKgY+crzYneLOGKJdYNkPpp5OUv5S6o/h1K9Ma2qfExpCtgiEdfZodCq+uYu
- w42qLmUvH3gHg==
+ b=OE/z7IUA3dnKlpTjNB8LN4qPlqbS+KZ/tE/KMNXntzZayfZsc5uTr6TyNgLFc0bLY
+ QUxNwUmgblTyNPWUIYFB81gBJo/IsoDHi4AS9MYhLppexYqMiBsiwEYqYDkSJOXc6Q
+ p1i5i9AgWypEcShPDRYxCJB+DXzOnXaibp3WCN/4Z1P99qB4RN8ustTI8+BV196DwN
+ CsZWKxUtVuUq4lrmsEopKhQP0D3ylo4DELYKoANYVuOQGY5Bia1ZIY8bXpJaV7+tKu
+ xGpsPux20X3ytSEnvzc88aNtZhwEnxvRftrYKTBGdbggeeJ298gv2OWkl0gm2UoXXz
+ s5Pqu/qXf8fQQ==
 From: Philipp Stanner <phasta@kernel.org>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Gary Guo <gary@garyguo.net>,
@@ -56,9 +56,9 @@ To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
  Yuvan Shen <yuvi.shen@outlook.com>
 Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org,
  dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-Subject: [PATCH v3 2/9] rust: DmaFence: Implement Deref for FenceContext
-Date: Wed,  2 Dec 2026 12:39:08 +0100
-Message-ID: <20261202113914.1660411-4-phasta@kernel.org>
+Subject: [PATCH v3 3/9] rust: DmaFence: Add ID accessor for FenceContext
+Date: Wed,  2 Dec 2026 12:39:09 +0100
+Message-ID: <20261202113914.1660411-5-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261202113914.1660411-2-phasta@kernel.org>
 References: <20261202113914.1660411-2-phasta@kernel.org>
@@ -83,35 +83,34 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A FenceContext carries data, which the user should be able to access.
+A FenceContext has a fence context number, which can serve as an ID
+field. This number can be useful for owners of multiple contexts to
+identify them, store them in an XArray etc.
 
-Implement Deref for FenceContext.
+Add an accessor for fctx.nr.
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
 ---
- rust/kernel/dma_buf/dma_fence.rs | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ rust/kernel/dma_buf/dma_fence.rs | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index a1d851656562..5300448882e7 100644
+index 5300448882e7..897308f60dd3 100644
 --- a/rust/kernel/dma_buf/dma_fence.rs
 +++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -86,6 +86,15 @@ pub struct FenceContext<T: FenceContextOps + Send + Sync> {
-     data: T,
- }
+@@ -135,6 +135,12 @@ pub fn new<E>(
+         })
+     }
  
-+impl<T: Send + Sync + FenceContextOps> Deref for FenceContext<T> {
-+    type Target = T;
-+
++    /// Obtain the FenceContext's ID number.
 +    #[inline]
-+    fn deref(&self) -> &Self::Target {
-+        &self.data
++    pub fn id(&self) -> u64 {
++        self.nr
 +    }
-+}
 +
- impl<'a, T: Send + Sync + FenceContextOps> FenceContext<T> {
-     // This can later be extended as a vtable in case other parties need support
-     // for the more "exotic" callbacks.
+     fn next_seqno(&self) -> u64 {
+         self.seqno.fetch_add(1, Relaxed)
+     }
 -- 
 2.56.0
 
