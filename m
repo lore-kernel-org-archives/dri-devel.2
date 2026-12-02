@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF63606A334
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888F3606A332
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=jdBp4+P2
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=DPik0iK8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE2A910E8DD;
-	Wed,  2 Dec 2026 10:04:55 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A81710E452
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:04:49 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a00so103022915e9.3
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:04:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5CC9411207D;
+	Wed,  2 Dec 2026 10:04:57 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9314310E8DD
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:04:50 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4a3517554f7so115139685e9.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:04:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796205888; x=1796810688;
+ d=amarulasolutions.com; s=google; t=1796205889; x=1796810689;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=zfyAvsdT2GAU0sNcOvonuR0zg2PG65f7SO7vSXhJ7JA=;
- b=jdBp4+P2ta8ApGHxB5y+Yde7oYph6lXLO8ornylSmFHyGCl22b1j4Xf1hj1XiUEE1X
- JWUKn2iHolM6ufU3bY0MPSqKi0gEASjqDIJlBE5kwDQUVN8VhxWc905iFQb9WoEdr4tz
- 4uLsodwhmNmRVbTcxW2sBDWLfsaUzRZLqaMt0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796205888; x=1796810688;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=zfyAvsdT2GAU0sNcOvonuR0zg2PG65f7SO7vSXhJ7JA=;
- b=Xo2RETGaF9O6kHWglGgDTddmzMahJyN67M/aL0CZv9B2okmHs5NzKN0G6yVu/CKDt5
- gxUsQcet5SZmnPEwkNVh6kTxeFiui33+xSQOHjrzH3ahXYAHO0NTuPZSN8X+bhut+lRb
- saq6eC1WbRUa4mPEwb6CK2rHgRYsM6XZPQGdhcQndYmqF57XQPMl4P0c2Rr9rmq5nx69
- H+c0AglDGinaRbjY7A4wtpZddYNP+SZd5JsD+O+1u0JyXagNaZ/psvgBa0gDifh3HjcE
- oqn/OW3sfztXp2xzf+FdS8S9BqZQVZmFD4xPCuS2L5/q7liUf0+sjYmBsPkr6Ho/3/Cr
- L4SQ==
+ bh=zE/i7h3sWSwZ/xQvKIfhwY/1XgG1n/DcUayBMXAm0CM=;
+ b=DPik0iK89LdbwkxaEsvZ9maZpG6+v7UeBgSr5arIF7wNSjdgm4Pc/Qu+eMNYEHDaow
+ QacY/+udCeaXBI7dKXPPTmC78y7EKMPMQOdgTuuG0AgHIKPu5xritWcsMMi/hiPMKRYs
+ 4jRvcsa4O0u33OP1bk/rBjfIZTxFWmNrja3+k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796205889; x=1796810689;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=zE/i7h3sWSwZ/xQvKIfhwY/1XgG1n/DcUayBMXAm0CM=;
+ b=MQzoFwIs8ocawcDHp2vgdgk5rR5hd2wDbLjqZHHKUO8BKT7GQZo+IbGb8EYVG2TQOa
+ yuhIT/1SHITr5tmKCa6ZVfGyKmihDgEn9VkddeIepswy/zZynfU3ZG24D2/bUQ6hMeyb
+ yvEaNiQb9eGtsAW5c9V1on0WK70OUiN5j/lB44mcp0pYXKX7oJHpwl64wGJUNZNqGdAq
+ thoLsp0wmqFbm3sS2F0amCJagdBgW967Kqt3X0ZfFHxXhC0KklaAHtXUgdCIw0IQ8Y6/
+ 4mp66WNtA/3OovHcTcHK4LscUwhVz0PFnjcM178mGMoQvxmPDJoDkQkptuxvn+pOgebS
+ woQw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHA88510dJLyIoVdttP6MQI+h1I9IoeXgHGk7/K0Rp/T4kOHgbFtei5XvMG5IJVyROXjiqicdVioyM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+Sr18rq4UMPV660L4A4H/uGywevmGwQs2BuHM/BSYlHByOiq2o
- BX3EPxxedhmtKj9PjDQ14FotcxZl41yTYoa67ui4KbWpOM1brUV06GqdWF010PTNHTA=
-X-Gm-Gg: AZFdTZfo3JT1dF5Nos10D3njoXm3cE9WKScY6Hw/Oz2NJfeyf9oqg9wK/E0QdH8i/Q4
- qLNQeho7u8/hBww0yGlphLGKTF98RMIN0xjGL9Dm9Jk4lmY3mwyRrfSzHadJJFYSGbsVHWjWK6I
- kff21ovqpZ2YYa9GXyCRCVnC6mpmeEAA8C4I6qV5m56QSSMDNvQL5Ma8pWK4PkupZPyaPrzdHgt
- URIAPrscEux8vqocOeMl/nhin9CW0SW83Rk2qWvlP7B6lZQl4/5ghsM+4H4qhlu6VxWz5xd47ub
- 1YASWVHX8gH+8gnCSpp54fk9nADxpdzSMkDinnzPLUgkd5nf1sYDwLeQueB7+3tk3QTBwBjlDA8
- NiRBJM5o8dNxkxZhyL3eheFX7wJBJrzZnsDnAEHQm4TU51mHAfdTPQRgGfh9IZhdIwqO98I64B8
- sgCgUmxFysuU2OPKkZJPTDkekIQOEzdtkuftOvOPk5gGNKZdE48XBwOE7ebPyTU2GhTXZbh4SCf
- E3EKoFOhaV5WZCbk/Wt8/MOronYL3UrkwNnIisL8lPuSizT+boHXK9F8d6euM04CI37BB8gIAro
- 3D1854IMH/s+pAXZuEqiwKQGhwHVsS5JRmjgv2WsqbaAILFsYtjFQ8y8POi564RG5cwaR93zacq
- 5fqGk2BP8eqqs+7wQ19XP
-X-Received: by 2002:a05:600c:4f48:b0:4a6:44b:2593 with SMTP id
- 5b1f17b1804b1-4bb8893ab9cmr846828575e9.29.1796205887478; 
- Wed, 02 Dec 2026 02:04:47 -0800 (PST)
+ AL+hErF5k89OKoh4rlo96jiD6T2WtXgX7donuZFzMpIdN6tU0fWG084V1RRLpNE9Sn/XWHuHRewvrE9OWnE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/lJKRgZILS4iwyZJaRw7PwHx0XLZCVTXTX108qNJf7KSui+Qbm
+ FgbDRe6yao19wthM9Pry3Netf4dBDcvyuKlO5gI1hq0BpYdsSdDqTWJm+gc08RAjGE0=
+X-Gm-Gg: AZFdTZeC19q7TtZBnaYwACkTYzkVUUiOoSBf6Q/bWjvIOnwk42BC+cmI8wBBfJw1a3V
+ Yide5zls6OIDc0OdC/mt/JrF5W0gqw9KIAH2s5Z3aazTflWsB9vzxeVA5Rsjgeg0WIQPDqCC6pr
+ xsA5LhbxbmKtTQrwiWEHSa/73pS8NeNk5wOUqnAh0hRneI6lvDh9o57BgPbUthLfvWw+Q3mFt1Z
+ hjiICy4x/GmBaY4/ofs9m2JUioBXcqUFEPo41ohZz2lIXFlQxlhiehltReAtzRJj+K5bdgcCJ59
+ rB+5snAXoJEcqX+QI22txGz0qE7gp33LJ0XC00AHozGls9Ot1DhUiCMeP4cja1HF9kNMnyarjAX
+ jQltsL4qQmofYbxb8Jqh2FQW6+IknaYj5eAHJJBDN6G9qgPwRT93zWJFKtcRtx0dzczWPIUC+DZ
+ nG6nudI30V+w5uWC+SdzGngySCQQsvzmrI/ybp8HLOmpfYtvz5dYqoAaqs0gW9RPeX3toqay9k+
+ Z9iAGgqhlJq6wfWccEDq/TBzjQ72GceQ7G9kNw6SCsO3pmwAMY+6EE48LZZMmgcORDq2SWjrgxt
+ TEBh6dvMCdxO45+J0WSDdwJFbMq6byUw2AjQ0tmJtNKmQnSiE79q4OFZEn7MM6QvqjJ3HYF6SD1
+ +R+ZmlVr6wbcu3q5hxsOU
+X-Received: by 2002:a05:600c:4e02:b0:4bb:8636:dd7d with SMTP id
+ 5b1f17b1804b1-4bb88817f77mr769540135e9.24.1796205888925; 
+ Wed, 02 Dec 2026 02:04:48 -0800 (PST)
 Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb884911e3sm1337258585e9.6.2026.12.02.02.04.45
+ 5b1f17b1804b1-4bb884911e3sm1337258585e9.6.2026.12.02.02.04.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:04:46 -0800 (PST)
+ Wed, 02 Dec 2026 02:04:48 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: Jessica Zhang <jesszhan0024@gmail.com>,
@@ -71,10 +72,13 @@ Cc: Jessica Zhang <jesszhan0024@gmail.com>,
  Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
  Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] drm/panel: synaptics-r63353: Sharp LS068B3SX02 fixes
-Date: Wed,  2 Dec 2026 11:04:20 +0100
-Message-ID: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH 1/3] drm/panel: synaptics-r63353: Fix the last line of the
+ display
+Date: Wed,  2 Dec 2026 11:04:21 +0100
+Message-ID: <20261202100443.565075-2-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
+References: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -89,33 +93,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series aligns the timings and the power off sequence of the
-Sharp LS068B3SX02 panel with the ones used on the BSH products.
+From: Michael Trimarchi <michael@amarulasolutions.com>
 
-Tested on i.MX8MN (BSH SMM S2 PRO).
+The last line of the Sharp LS068B3SX02 is never shown with the right
+color. Add a line of vertical back porch to fix it.
 
-
-Leonhard Hesse (1):
-  drm/panel: synaptics-r63353: Set the refresh rate to 60 Hz
-
-Michael Trimarchi (2):
-  drm/panel: synaptics-r63353: Fix the last line of the display
-  drm/panel: synaptics-r63353: Fix the power off sequence
-
- drivers/gpu/drm/panel/panel-synaptics-r63353.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
+Fixes: 2e87bad7cd33 ("drm/panel: Add Synaptics R63353 panel driver")
+Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-branch: r63353-timings
 
+ drivers/gpu/drm/panel/panel-synaptics-r63353.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/panel/panel-synaptics-r63353.c b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
+index 73447d7b15d3..685ffb2df37c 100644
+--- a/drivers/gpu/drm/panel/panel-synaptics-r63353.c
++++ b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
+@@ -190,7 +190,7 @@ static const struct drm_display_mode sharp_ls068b3sx02_timing = {
+ 	.vdisplay = 1280,
+ 	.vsync_start = 1280 + 2,
+ 	.vsync_end = 1280 + 2 + 4,
+-	.vtotal = 1280 + 2 + 4 + 0,
++	.vtotal = 1280 + 2 + 4 + 1,
+ };
+ 
+ static int r63353_panel_get_modes(struct drm_panel *panel,
 -- 
 2.43.0
 
