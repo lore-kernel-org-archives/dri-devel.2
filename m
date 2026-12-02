@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EED7606A334
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A8D606A684
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDIAwJgT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4yfaJp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 035D0112075;
-	Wed,  2 Dec 2026 10:00:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C2D6112079;
+	Wed,  2 Dec 2026 10:00:15 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 795E611207A
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:59:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 71BDB112076
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5FB0F45092;
- Wed,  2 Dec 2026 09:59:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA481F00926;
- Wed,  2 Dec 2026 09:59:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3E8FE4193B;
+ Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8321F00919;
+ Wed,  2 Dec 2026 09:59:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796205594;
- bh=k8HH9ZNjz6kStFgt8PML2HQeRAOX/M+rRAvyrDv9+Cg=;
+ s=k20260515; t=1796205609;
+ bh=KJnprwTNgLM8frs9YbRO9rJVZNNd9J7olyHjpIm6eP4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=JDIAwJgTlz89a/wB/Lz+qneKRvLpK5nzvqZCTyrzYBEx2KaUoHXj9ho/8r1G/gGqa
- CCboNRN7PXXbZT21nzehmBLXdsLu34AnoEjt6edKeBdvB/SeXkdkKGikZ3SVw8Gnbm
- kddfiCyMytBA+2tLK/i/XUujvopnqt18P+zPns4r/GGs9xk5mXJgSQXjLIDd8gZrA0
- izV00qbtgpVUNsyyOFsyG/UXnab9fB7UZFELEUwYz0fI1yR1eQMmUBk4GLPT2VU2UU
- nDV0zJ3OtDnYl1ZOeE3moSJj4HIhEHWn7kFd1H3DV4pZiDb4GNsuHhSIkAv7xa13qm
- UpZDpQYUWYzrg==
+ b=ih4yfaJp5q8zCaUst7PU+pdh281gxolT7Q5/dHQgLWQXXIuLRGf/14roHuWtLRyzy
+ UfYfiiw33jrj/Z7X142vWsK8bCfDQModdmkEEgah+W7qabRSDllIaLsJOwOUd1LeQ4
+ TliMDWtETtT15uuccmDTLpKwWwkwHqK2ccjxrYe5/FgS5AyvdlG6fF8Zcky8zOI/hW
+ 6X/01A6WOK9s0CUnmYKKtCTJgexjz8nZmLs8JvSPhvN2/gywLkuIWCeYMOu3IAWDIN
+ toYtY/ndhPCCbr2tNJlOU1Qcmdz+nuCcdyd47AD/EIXX/6eyZ+vQGVuLre2RVEHOUn
+ nyqdlqGuGpZbA==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v11 21/23] dma-buf: system_heap: Limit scatterlist entries to
- the buffer size
-Date: Wed,  2 Dec 2026 15:24:44 +0530
-Message-ID: <20261202095446.2029567-22-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 22/23] dma-buf: system_heap: Allocate shared buffers using
+ CoCo shared memory allocator
+Date: Wed,  2 Dec 2026 15:24:45 +0530
+Message-ID: <20261202095446.2029567-23-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -87,58 +87,241 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The system heap currently allocates each backing page no larger than the
-remaining dma-buf length. It can therefore use the complete
-compound-page size for every scatterlist entry while keeping the total
-length equal to the buffer size.
+The system_cc_shared heap currently allocates its backing pages using
+the normal system-heap order policy and changes each resulting compound
+page to shared state. This does not accommodate architectures whose
+sharing granule is larger than PAGE_SIZE: smaller allocations do not
+meet the size and alignment requirements for an independent transition.
 
-Shared backing allocations may need to be rounded up to an architecture
-shared granule size. A backing allocation can then be larger than the
-remaining buffer length. Describing the complete allocation in the
-scatterlist would incorrectly expose the rounded tail to scatterlist
-consumers as part of the dma-buf.
+Use the common CoCo shared-memory allocator for backing allocation of
+the shared heap. Preserve the existing preferred-order search and its
+GFP policy: each candidate order is passed to the common allocator as a
+byte request, and that allocator rounds it up when the architecture
+shared granule is larger.
 
-Track the remaining buffer length while constructing the scatterlist and
-limit each entry to the smaller of the compound-page size and the
-remaining length. The complete backing allocation remains owned by the
-heap and is still released normally.
-
-This does not change behavior with the current allocation policy, but
-prepares the heap for shared-granule-sized backing allocations.
+Calculate a rounded internal backing length but retain the original
+length in dma_buf::size. The preceding scatterlist-length change ensures
+that the rounded tail is not included in DMA mappings or other
+operations. This permits a 4 KiB request on a 64 KiB shared-granule
+system without exposing the extra 60 KiB to an importer.
 
 Cc: Sumit Semwal <sumit.semwal@linaro.org>
 Cc: "T.J. Mercier" <tjmercier@google.com>
 Cc: "Christian König" <christian.koenig@amd.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/dma-buf/heaps/system_heap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/dma-buf/heaps/system_heap.c | 118 ++++++++++++----------------
+ 1 file changed, 51 insertions(+), 67 deletions(-)
 
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-index c8959eadc71d..b5b8cdf65f23 100644
+index b5b8cdf65f23..db88b36cd1fd 100644
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -406,6 +406,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -11,14 +11,13 @@
+  */
+ 
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
+ #include <linux/dma-buf.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-heap.h>
+ #include <linux/err.h>
+ #include <linux/highmem.h>
+-#include <linux/mem_encrypt.h>
+ #include <linux/mm.h>
+-#include <linux/set_memory.h>
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
+@@ -65,34 +64,6 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
+ static const unsigned int orders[] = {8, 4, 0};
+ #define NUM_ORDERS ARRAY_SIZE(orders)
+ 
+-static int system_heap_set_page_decrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+-static int system_heap_set_page_encrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_encrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to re-encrypt page at %p, leaking memory\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+ static int dup_sg_table(struct sg_table *from, struct sg_table *to)
+ {
+ 	struct scatterlist *sg, *new_sg;
+@@ -337,6 +308,14 @@ static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+ 	iosys_map_clear(map);
+ }
+ 
++static void system_heap_free_page(struct page *page, bool cc_shared)
++{
++	if (cc_shared)
++		free_cc_shared(page_address(page));
++	else
++		__free_pages(page, compound_order(page));
++}
++
+ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ {
+ 	struct system_heap_buffer *buffer = dmabuf->priv;
+@@ -345,19 +324,8 @@ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ 	int i;
+ 
+ 	table = &buffer->sg_table;
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *page = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(page))
+-			continue;
+-
+-		__free_pages(page, compound_order(page));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared_buffer(buffer));
+ 	sg_free_table(table);
+ 	kfree(buffer);
+ }
+@@ -375,8 +343,23 @@ static const struct dma_buf_ops system_heap_buf_ops = {
+ 	.release = system_heap_dma_buf_release,
+ };
+ 
++static struct page *system_heap_alloc_order(unsigned int order,
++	     gfp_t flags, bool cc_shared)
++{
++	void *addr;
++
++	if (!cc_shared)
++		return alloc_pages(flags, order);
++
++	addr = alloc_cc_shared(flags, PAGE_SIZE << order);
++	if (!addr)
++		return NULL;
++
++	return virt_to_page(addr);
++}
++
+ static struct page *alloc_largest_available(unsigned long size,
+-					    unsigned int max_order)
++		unsigned int max_order, bool cc_shared)
+ {
+ 	struct page *page;
+ 	int i;
+@@ -390,7 +373,14 @@ static struct page *alloc_largest_available(unsigned long size,
+ 		flags = order_flags[i];
+ 		if (mem_accounting)
+ 			flags |= __GFP_ACCOUNT;
+-		page = alloc_pages(flags, orders[i]);
++
++		/*
++		 * Sharing-granule rounding in system_heap_alloc_order() may
++		 * produce the same allocation order as an earlier attempt.
++		 * Still try again: the final fallback allows reclaim and
++		 * does not set __GFP_NORETRY.
++		 */
++		page = system_heap_alloc_order(orders[i], flags, cc_shared);
+ 		if (!page)
+ 			continue;
+ 		return page;
+@@ -405,6 +395,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ {
  	struct system_heap_buffer *buffer;
  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
++	size_t shared_size;
  	unsigned long size_remaining = len;
-+	unsigned long sg_remaining = len;
+ 	unsigned long sg_remaining = len;
  	unsigned int max_order = orders[0];
- 	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
- 	bool cc_shared = priv->cc_shared;
-@@ -454,7 +455,11 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -417,6 +408,16 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	struct page *page, *tmp_page;
+ 	int i, ret = -ENOMEM;
  
- 	sg = table->sgl;
- 	list_for_each_entry_safe(page, tmp_page, &pages, lru) {
--		sg_set_page(sg, page, page_size(page), 0);
-+		unsigned long sg_len;
++	if (cc_shared) {
++		int err;
 +
-+		sg_len = min_t(unsigned long, page_size(page), sg_remaining);
-+		sg_set_page(sg, page, sg_len, 0);
-+		sg_remaining -= sg_len;
- 		sg = sg_next(sg);
++		err = cc_shared_round_size(len, &shared_size);
++		if (err)
++			return ERR_PTR(err);
++
++		size_remaining = shared_size;
++	}
++
+ 	buffer = kzalloc_obj(*buffer);
+ 	if (!buffer)
+ 		return ERR_PTR(-ENOMEM);
+@@ -439,7 +440,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			goto free_buffer;
+ 		}
+ 
+-		page = alloc_largest_available(size_remaining, max_order);
++		page = alloc_largest_available(size_remaining, max_order,
++					       cc_shared);
+ 		if (!page)
+ 			goto free_buffer;
+ 
+@@ -464,14 +466,6 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  		list_del(&page->lru);
  	}
+ 
+-	if (cc_shared_buffer(buffer)) {
+-		for_each_sgtable_sg(table, sg, i) {
+-			ret = system_heap_set_page_decrypted(sg_page(sg));
+-			if (ret)
+-				goto free_pages;
+-		}
+-	}
+-
+ 	/* create the dmabuf */
+ 	exp_info.exp_name = dma_heap_get_name(heap);
+ 	exp_info.ops = &system_heap_buf_ops;
+@@ -486,22 +480,12 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	return dmabuf;
+ 
+ free_pages:
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *p = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(p))
+-			continue;
+-		__free_pages(p, compound_order(p));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared);
+ 	sg_free_table(table);
+ free_buffer:
+ 	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+-		__free_pages(page, compound_order(page));
++		system_heap_free_page(page, cc_shared);
+ 	kfree(buffer);
+ 
+ 	return ERR_PTR(ret);
 -- 
 2.43.0
 
