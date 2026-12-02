@@ -2,90 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90BC606A681
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67974606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 19:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfx3xlrp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 422A910E613;
-	Wed,  2 Dec 2026 18:53:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C37B410E9E3
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 18:53:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C8A4C10E43A;
+	Wed,  2 Dec 2026 19:20:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 588E710E43A
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 19:20:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C4971609CC;
- Wed,  2 Dec 2026 18:53:29 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796237609;
- b=Naq1rj9SF5+LiVSKjIe6eaCgj48+ogpUzsW+f1ZvROUv+p2m1Xs4D8F2mR/o3hni6ajO
- m63QyoenE9B3HxkpZXPiMqauwh5MK2dc4sx/09izVn5Vgax7fjf5uTPDzV0FlhRgx8XfV
- Xm3xZNWnY9bcnnh/fwdpHhlj3febs/szmIxuc+xIVNBo9tQz+OMrouJ6UBj87G/HAYb9Y
- eXqmmFuxYIF8QiLGJziBxM/YG/OeJ0Ng3CcSfmsCcpKH/iWb9agparKrAqGWsmB6Ebp3J
- peO7/da1rsps3Fqk4jCGSQppNMfLvZJUE+yCa7C4LXuxR80XbKTS1Fi942lbbmx2JFw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796237609;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=sWM0NZqQU4OL23ygHHWbtJc8RcIOhPfRSC28mIGXWho=;
- b=qOCF3+UodgjNJfE62azK8cLl7DEgo8YQhNgRM+81TZKLzt6OsDXYZ+Udf9RUMKyJXLpO
- 3X/Elhp+gljxrQkNHzbXS/VnD6+jsmr8CiIlNK6iCt/S/5BTC/FXYo1vFKXXvN88ZzE8x
- fr2jx7AWHLlCcUiC3+xFHLIl2/TDB2pIj3hZYg2iDZMu93jiNa5+815ZuNPBwOQP8A1NS
- WLzT1mGgcLQoG7IX8g4A26GLDI7mgBCzWwUqw3EaqrI3I+0dWaKSF6YAjL7pDTINCJMft
- 2P4G2crIUX2h1Es8K0bMes4+iM78M3UhHOhN4cwKpBtaJrufSIKGfGh15xv5kimd4RA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 253E01F00896;
- Wed,  2 Dec 2026 18:53:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E5DB5456F9;
+ Wed,  2 Dec 2026 19:20:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81261F00893;
+ Wed,  2 Dec 2026 19:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796237609;
- bh=sWM0NZqQU4OL23ygHHWbtJc8RcIOhPfRSC28mIGXWho=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=mfx3xlrpqevmPeGwAOWVE2gjpxdEN0OKrdH8SPbCpaop4IX2omOL2tLHIg0RtfZ/Y
- qFq6yr07BZWH6AcBn/VtJMactS6zU1yOg+FWbX84UM70WGaHEUfPkp/XJCg1vHzxO9
- +kC0wpvVZmW+aW9V2jO5/gf+3pKGE5SGRhd9DEEWPDmTEMZn7oqMh0VqNKyFIh6YyU
- R/GagcL09oDIp33V6GFr480wOVzyHxg+ei1oYkOILzglesl432ne/VcjJ64b2OD7Vf
- JxuyucyJ5JhVxN90lKvAIv98uv1BNtrHjGFL3ZyQvji1hbBmJzpexFjMLk+0bnHTHZ
- 6VYd1Smwe5PIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 780EE4F5F0;
- Wed,  2 Dec 2026 18:53:20 +0000 (UTC)
-From: akaFelixAB via B4 Relay <devnull+akafelixab.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 18:53:10 +0000
-Subject: [PATCH] drm/panel: raydium-rm67191: Use mipi_dsi_generic_write_multi()
+ s=k20260515; t=1796239236;
+ bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=cIhEPkFGgLgGzhkGpKDRtvpbIAImoFQ0c96F2+j635tutbuFujFcDahH4xX5jD90t
+ IFjFYXhmX+jS0XVJOwnLgQWYx28zBUjcsjxQV66l2RleY/YznDkdPlXeSkWSHpC4ct
+ KhE97xdlkdqjhDR8IXhAaHaAnae3MMF9ovhWK12kYRxfS8zYR4UB9W5zRzyn5QUVEw
+ +OP15nRi73hRraVkiHKiAA/UJbJdK2JMVoo//loN/aw9rK5RUr+F9qNaQ9yQvF/qoH
+ knbk/825sxBvphDxwRVA9BtjLmsYzxPSETA4qyoFdmb9qQnKBl6WIbSw4vavblrqH/
+ VNuRfNf4WGq0A==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-rm67191-generic-write-multi-v1-1-d944a97375ed@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABVpEGsC/x2MQQqDMBAAvxL23AUjNDX9ivSgcY0LJpWNbQXJ3
- 116GZjDzAmFhKnA05wg9OXC76xibwbCMuRIyJM6tE3rrAIluYf1FiNlLQP+hHfC9Fl3xnAfyY2
- +89Mwgx42oZmP/71/1XoBt3VuMm0AAAA=
-X-Change-ID: 20261202-rm67191-generic-write-multi-c5be6b989daf
-To: Robert Chiras <robert.chiras@nxp.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, akaFelixAB <akafelixab@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796237600; l=1634;
- i=akafelixab@gmail.com; h=from:subject:message-id;
- bh=lFgomdqQWx+BMwEK9PtIPBE2GGNe/Z7sRJaizVNMOCQ=;
- b=nthh6Tog3Eaip0dFV7fxbB7P4m5OZO+1NGYfbyTsoVrwge5I0G/mf2/Me4qLfwsTqUJkyS0Wy
- AkK3t6+AjQsBc7srRnH3Q7KJiAHMPOqjqp7QyoMMURDUdryHAL4YF3j
-X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
- pk=6MoLrBqDKJkot4/sEt5Pr+LeVaA+/rrfU9vhtrwkj1A=
-X-Endpoint-Received: by B4 Relay for akafelixab@gmail.com/default with
- auth_id=1725
-X-Original-From: akaFelixAB <akafelixab@gmail.com>
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 20:20:26 +0100
+Message-Id: <DNAHNWO9L664.W4Y7XWZAVPOS@kernel.org>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,64 +68,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: akafelixab@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: akaFelixAB <akafelixab@gmail.com>
+On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
+>> +/// The context in which a VFIO device reference is valid.
+>> +///
+>> +/// Callback views can only be borrowed from the corresponding VFIO tra=
+mpoline.
+>> +/// They cannot be refcounted or shared across threads.
+>> +pub trait DeviceContext: private::Sealed {}
+>> +
+>> +/// A callback context in which VFIO keeps the device open.
+>> +///
+>> +/// Registration data and open data are available throughout such a cal=
+lback.
+>> +pub trait IoContext: DeviceContext {}
+>> +
+>> +/// An ordinary device reference, without callback-specific operations.
+>> +pub struct Normal;
+>> +
+>> +/// The device is undergoing its exclusive first-open callback.
+>> +pub struct Open;
+>> +
+>> +/// The device is borrowed for a VFIO ioctl callback on the current thr=
+ead.
+>> +pub struct Ioctl;
+>> +
+>> +/// The device is borrowed for a VFIO read callback on the current thre=
+ad.
+>> +pub struct Read;
+>> +
+>> +/// The device is borrowed for a VFIO write callback on the current thr=
+ead.
+>> +pub struct Write;
+>> +
+>> +/// The device is borrowed for a VFIO mmap callback on the current thre=
+ad.
+>> +pub struct Mmap;
+>> +
+>> +/// The device is borrowed for a VFIO region-info callback on the curre=
+nt thread.
+>> +pub struct GetRegionInfo;
+>
+> That's a lot of type states. It looks like all of these are only used to =
+ensure
+> only corresponding vfio_pci_core callbacks can be delegated to. Are these=
+ really
+> needed for soundness? I can understand that the `Open` one might be neede=
+d, but
+> the rest might be mergeable?
 
-Replace the deprecated mipi_dsi_generic_write() in the manufacturer
-command list. Stop on the first failed write and return its error
-as before.
+I think Read / Write and Ioctl / GetRegionInfo are technically mergeable wi=
+thout
+introducing soundness holes.
 
-Signed-off-by: akaFelixAB <akafelixab@gmail.com>
----
-Build-tested on x86_64 (panel-raydium-rm67191.o only).
-No hardware testing performed.
----
- drivers/gpu/drm/panel/panel-raydium-rm67191.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/panel/panel-raydium-rm67191.c b/drivers/gpu/drm/panel/panel-raydium-rm67191.c
-index 8564cb3984bbcb1a97b95d47d400bd05ef35537a..453308cc2cfc1fdc57853cf44d7ddad213c2d8d7 100644
---- a/drivers/gpu/drm/panel/panel-raydium-rm67191.c
-+++ b/drivers/gpu/drm/panel/panel-raydium-rm67191.c
-@@ -232,18 +232,18 @@ static int rad_panel_push_cmd_list(struct mipi_dsi_device *dsi)
- {
- 	size_t i;
- 	size_t count = ARRAY_SIZE(manufacturer_cmd_set);
--	int ret = 0;
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = dsi };
- 
- 	for (i = 0; i < count; i++) {
- 		const struct cmd_set_entry *entry = &manufacturer_cmd_set[i];
- 		u8 buffer[2] = { entry->cmd, entry->param };
- 
--		ret = mipi_dsi_generic_write(dsi, &buffer, sizeof(buffer));
--		if (ret < 0)
--			return ret;
-+		mipi_dsi_generic_write_multi(&dsi_ctx, &buffer, sizeof(buffer));
-+		if (dsi_ctx.accum_err)
-+			break;
- 	}
- 
--	return ret;
-+	return dsi_ctx.accum_err;
- };
- 
- static int color_format_from_dsi_format(enum mipi_dsi_pixel_format format)
-
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261202-rm67191-generic-write-multi-c5be6b989daf
-
-Best regards,
--- 
-akaFelixAB <akafelixab@gmail.com>
-
-
+However, core_write() makes no sense as delegation from read() and vice ver=
+sa.
+It also makes no sense to call core_ioctl() from get_region_info(), so I'd =
+keep
+them separate.
