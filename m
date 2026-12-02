@@ -2,82 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D96606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9C1606A325
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=PTZ7GFcQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GtSGpEn4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7D9B10E22E;
-	Wed,  2 Dec 2026 09:01:56 +0000 (UTC)
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com
- [209.85.208.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 780CB10FF8E
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:01:50 +0000 (UTC)
-Received: by mail-ed1-f53.google.com with SMTP id
- 4fb4d7f45d1cf-6bab377105dso12407731a12.1
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 01:01:50 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E24A410E480;
+	Wed,  2 Dec 2026 09:02:57 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 29B6810E480;
+ Wed,  2 Dec 2026 09:02:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ursulin.net; s=google; t=1796202109; x=1796806909; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Oox3sCsK2cxU52+4ytaIYkucWgxAZlHG2J4Sx1Dxhvw=;
- b=PTZ7GFcQu903nPARLxrcK+fWYxSbjstaaj7Oqk/6EcYpxpH8TSpTPJ8pY3Hiajbe/p
- GkG9GF9kEsgvTFFGn+h/Pdxa0A0lokij/iUyVebk/TdI3VKBw+FTFLRIEFfpCyV0Y0bh
- pGjGUBL+lbfATJoCJWPVW2fVoe21p6vqoyHoE0SNgR+S8Jvwl22VdV9Vy1EdSXayF49W
- z3kzOqeLQL7J9Hu24Frbo7lIh1zXcX6lVifKzK2CH8OUx9Y/WdAEZ5AjTF2d40lIwfqH
- LO71RUtmybt6rzjsaTzrIw2hl7zlJWWyHYNgPW7lBjfFYpiPH8+Px9yBLqaUd3xTtXZi
- e6GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796202109; x=1796806909;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Oox3sCsK2cxU52+4ytaIYkucWgxAZlHG2J4Sx1Dxhvw=;
- b=ZMsjMiuJpBwOPTUPYneQ5dUEjGrO4qAoxijHXlVE24b0hMS9RKUsMKCw1qJE9ANJ7/
- rXA1s0icU48ewmY7IhNAFTj84wgyYtDgjqdHhZ7R2DBZ3Wa5vhiLnTA42ayi4PEYINaa
- vScSgbFTws3167Xyo0m5bVUUU7FM5+ZhHmPrvHGIOxjV1fL5+epv6/zuNpj2t8jr9bZc
- K0VJfKYGGJJtrZgE19J7e+0TvCfVW25lCqT/9fUjGHIwTFNM86vI1461blY6KOwNMVLQ
- DhnzFVHzfM9+hdVSDay2SE8R5lB3NEIRqXl7bFgXtEKYpI5BgqkL9o/ajxJSa6qRLIwT
- tPoQ==
-X-Gm-Message-State: APuU4Z8NwEffTGTR6VbYlmBlSDlJWEO2Phn3YM1EdNfcMiEn3Y71YI/L
- ZYhnrHPAz5E5b112iTEwu1L4+NckMNcB91MosB3KvG5QzzuwI1D3J37XDquoBmiYGpg=
-X-Gm-Gg: AZFdTZfw6yAUvrB1X3fhqHDFz9GnbjAvlveuMjKPWDKvlGJL30ELfYnHqvknRWJWTmQ
- je/PRfIPOxe8MrHG0QLY0VOSlNbQeiEmAWBMHabLt2HLf9Eke1IYZjrZ6XTshnxRZ3423XhU9tC
- LIQwcF0eUCMjQPHQ7C4ShLHQmXzmKrim6JX+8MurVZqyrotCR6X1veJs8d7DuDBjY631QeZOC+b
- L97wfQyvigizLXE1W3slZwsUkit/5N91vRlItCpGQQ9i6LqkTm6y4c9gHqKnka30VcWNp6BXwdi
- n8dmCpRMiOqz18Y1hicilLa78h/yb9XPdzRd/Ewj4FiWd+AtmnMDQWCQStDAr5LPmsmkbnoeRIM
- ixnQFCk9BXw1coeJWqMHkl+FyzfgzI4B5lijydqq8kYJoRTaCjs63m3+FieHPJhibAptgTlZnmM
- H1RWar8RqmEq/xf7v6Zi/+XnOb/ZIMFg2JCm7rO2yQTezik2O9U7y1OIhDdzhC3nCKLI2/gFb0/
- ZeVxArNtzdUosqULPdlg1hewAx0ad8ymhs8cl4L9O/uQQwFvvXCR0t9Qu0HlqRjQglEVZP2cS2g
- RPRwd5Pa41lzPUV+NOmAQLIn2YeDTV4EBpTUhKWaGRVC
-X-Received: by 2002:a05:6402:1941:b0:6ba:7be9:ad85 with SMTP id
- 4fb4d7f45d1cf-6ba7be9aff6mr25020266a12.29.1796202104828; 
- Wed, 02 Dec 2026 01:01:44 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6bbf778adacsm2990323a12.19.2026.12.02.01.01.43
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 01:01:44 -0800 (PST)
-Message-ID: <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
-Date: Wed, 2 Dec 2026 09:01:43 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796202173; x=1827738173;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=V8xXBareuBXC78E7vvb1oTHJRoxV3mb7T+6aJgjbO54=;
+ b=GtSGpEn4EO0nKecSpd0cdJEQcIQufuqJZ7AA/3rbRKPuf07zCUNK6dNH
+ H0DNyAXfbaRf23D52skXpKrJDOCJi87Ztm1msHhU1VoOzXvUuVp+yBmWR
+ MOzDJ66fwOfahcM2KQjga2oXvS8hHAaD8iwRvGJi89tS4QHx6F56UxK1s
+ miwtpWJQWx0946EVPntgFVKcor3zl0I5enK35xj6lKGmDCPitDyzffmU5
+ apYpOzRjckEUa87jbMmI2ZVRdHsWPCFxqEjKz8a/Ya2xNHbHiaNhYXrCU
+ dJ3ffz1IxAzIOnVWn5Lr2S4ypOY7YLImzVkVfks9itzUdFqx19nvfhVB6 Q==;
+X-CSE-ConnectionGUID: fLHzoHyPSAyKizNrvmwVRA==
+X-CSE-MsgGUID: BWB9cv37QzK2Y/JP8YUMaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5082795"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5082795"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 01:02:51 -0800
+X-CSE-ConnectionGUID: ARa3vd0sRp+adK+kTbvJjQ==
+X-CSE-MsgGUID: ijo6J2+TTIOSgjnwUfC1YQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13283558"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 01:02:50 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 01:02:50 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 01:02:50 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.43)
+ by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 01:02:49 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lntMfVwoVA6oV3wr0VokwSDffiV+P7hZ7QjDziV4RQGlHVtQ9aWT5/Fo56rurbkO3JFlG3DXX2XtrJI9Y8iD8Xkt37KPkp5WNbqos8vTzPUm22Uk4zQAnlDlbtPzmg1GsvnAQ+9n+gmlsMRxwHVJp3TmTOC6HKRCRSSOPraGZLIdV7ZQqiaFGzSLjDHZOgvn8vMP1rFxzE6IgmZrZemloeGgWz5Z+8mUH5TZRU28LEGcp70wTLOchnFeIW/O1RdxfFD64ji2nIjCgdlsGASs/EQxBQEKdUMZg1FkgFYFop36BDfnap7klMo65+jr5rVkmYmkrjpyPXto17M+razXIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V8xXBareuBXC78E7vvb1oTHJRoxV3mb7T+6aJgjbO54=;
+ b=GHHyKGIXepqiN5JmMujxT8G4nlMlJzdvlerl32W+N0fRRNhm2FGh+k5GthbhIUA1xO0uzOXvGkxcHrUjjCGB9KZyxDViYvtsdzTKQ92N3SwEQ6mF+/cJXYqReBGuUXvCwoIQIRiOVKJ2drPdRHhv/Cvdhd7faB6EmuQbK5pf2Q6X2scDak8fkeX+NHow6mBVHiWqtpjEOAtex7iFa+RFfVqlVsg9CySoXTBMpXNI8G/46E536I0QEBJl2X8O8yAWfOLMSN0z4GGDOFFxHkMBwW/5Gk0Rj0N6qCqBnZFShZdAeF9IJYiZxWUPhbVtrBI+8n1PT5pKUzitFV9iuf1HAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB7958.namprd11.prod.outlook.com (2603:10b6:8:f9::19) by
+ IA3PR11MB9086.namprd11.prod.outlook.com (2603:10b6:208:57b::5) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Wed, 2 Dec 2026 09:02:41 +0000
+Received: from DS0PR11MB7958.namprd11.prod.outlook.com
+ ([fe80::8cb2:cffc:b684:9a99]) by DS0PR11MB7958.namprd11.prod.outlook.com
+ ([fe80::8cb2:cffc:b684:9a99%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 09:02:41 +0000
+Message-ID: <0b12198d-ab02-42b1-8c19-c12457c19131@intel.com>
+Date: Wed, 2 Dec 2026 14:32:31 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
-To: christian.koenig@amd.com, boris.brezillon@collabora.com,
- phasta@mailbox.org, dakr@kernel.org, erhan.bilgili@gmail.com,
- sumit.semwal@linaro.org, alessio.belle@imgtec.com,
- luigi.santivetti@imgtec.com, thierry.reding@kernel.org,
- mperttunen@nvidia.com, kraxel@redhat.com, gurchetansingh@chromium.org
-Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
-References: <20261201165600.9415-1-christian.koenig@amd.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261201165600.9415-1-christian.koenig@amd.com>
+Subject: Re: [PATCH v7 2/3] drm/ras: Add retired-pages node type
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, <dri-devel@lists.freedesktop.org>, 
+ Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+CC: <intel-xe@lists.freedesktop.org>, Jakub Kicinski <kuba@kernel.org>, "Raag
+ Jadav" <raag.jadav@intel.com>, Zack McKevitt
+ <zachary.mckevitt@oss.qualcomm.com>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+References: <cover.1796060999.git.rodrigo.vivi@intel.com>
+ <dfa9baca79a59238e261ffa8657a01e55a38073e.1796060999.git.rodrigo.vivi@intel.com>
+Content-Language: en-US
+From: "Tauro, Riana" <riana.tauro@intel.com>
+In-Reply-To: <dfa9baca79a59238e261ffa8657a01e55a38073e.1796060999.git.rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA0PR01CA0046.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:81::16) To DS0PR11MB7958.namprd11.prod.outlook.com
+ (2603:10b6:8:f9::19)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7958:EE_|IA3PR11MB9086:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8e8b0710-36cc-4e26-a4bc-08df50530547
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|23010399003|366016|10067099003|56012099006|261022075727099003|261021123027099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261102130727099003|11063799006|261009223027099003|261009220027099003|261009223327099003|261009221727099003|261009221227099003|22082099003|18002099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: q9Cx4iIJKV/DDAJpq1a/FjC4C7cgLT/nc3ZTKbgGNol5f777nBTElBYIb1BUKE8OaYECaQhLZWqeOvHmru8OcBkpUlUQ0TADzrOR0FYT3XXVSHNv9DBP224sv0OjgN2ftYBXrg0K74sGduFxHlY2yYu5l2CCSRLQiNcBJdzC2dEOBNRkq25yJ95GJWirbYytuSNlquBRglHcpw9zn4rYEXyQoLVNuaGWF3PlC/vq8vyJzHgCdE+A4ieK2xguf75riKgtMRAiqYFB8UbHJSFZJdr/dA1Ze48nSy1WYV6i1gLV/dcXJTu2jzdWVC9/Ob9qHMtzDb3IRarphG5TpTlUJcyG2LAGbPH4lWTg84BeAf2VQWedTd6hwuIKbAN8YNVQvX/9LB3/DpOhae/yURS9wSdJ7MhqOVGdV+EQhINx6EN3/g4fkm9VPVJI/F4RytV+bjrM0rPwqd0RzzzEyTzwBUf5ygltS+qzqmFTn/weH7SFgcbsR6e+NlcTbHsWrYOlT5K1dnr6XijK8JFl0CrH3bvCIXRfYP6iXilw2H6zXoYO4xIoBL1YxLTiIPAdlMQoOtVpTLKrfZOpC/L3IYRcMWqzpPNBwpC1gEfa6qi3LY+wu171DkZVbHB3pJE5nIlTleDxZYrTszdsjdoQCv+GtVkZUwmNIfe9MabX7sRdQ/8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB7958.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261102130727099003)(11063799006)(261009223027099003)(261009220027099003)(261009223327099003)(261009221727099003)(261009221227099003)(22082099003)(18002099003)(4143699003)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cDhqZWsxK00zWXdIRkhHak5IZ05nQVBOZnZvM2d2dmRycHF5UUQ2QlJKdlYw?=
+ =?utf-8?B?MXYzRUlQM0VhditvcUo2ZTVvNWU4MGlCcDBWblhmRkxaOHhidUMwY0paaEM2?=
+ =?utf-8?B?a3NNN3gxSktpYVNJWENFM0ZNdmQ0VHczaTJjNzV2eEN3UmE5YUcxb2FPVk1m?=
+ =?utf-8?B?R0gwWTFobDRWVUViRFBsK3JmbXVoVFRmc093M3FsbC9Xb1VtTEpTcWRuS3VF?=
+ =?utf-8?B?NngvM0oremFUcndERTFYeGpEMmJVbXJQQkdzZkRRcERXbXh6Ri9ISy8xQ1RO?=
+ =?utf-8?B?QjNscjJtVXcvb2gva2dOaTR4c2l6VzhwbGVkVjM1VjF3NFI2dHJzbmRmck9n?=
+ =?utf-8?B?V1hrcXhkMkxCc0N5dzgzdG5DaytBM05CSHBaV25FYi9HQnE2MksvVTZwVVRp?=
+ =?utf-8?B?MlZKMDJSaHRqRzJXYlJFdXBpcnJJZEZTaHorQWd5cVdUb21jNDVxeG5ZRVpm?=
+ =?utf-8?B?Nkg3NHhnTm00bzFFVHV0djZVRHorWEhONnZGdFZ0UG05RVM0eTZIdzFKYU5O?=
+ =?utf-8?B?OXFqTUhWeGRRdjhyUW1FVFIwbWtXYysrTmFhaVQwYlVTRGJjZjJOZVlMVm5r?=
+ =?utf-8?B?eHhPS1hlWGRVUlNMcXdWT0Y2Z1RYQklVNnFyQzlJNXF5cWxOWHF6Uk1rUTFI?=
+ =?utf-8?B?RC9aWURGS3VCeS91YnFVM1kxQzJHUDhNcHp4QndTa0ZaV09rcEEvcjAxU1Fa?=
+ =?utf-8?B?OFlySVFReFdXRkwvZTNkUTF1YUR1YXJPU2w0R1dHeXkvTU5PcWh5bFlGQnFt?=
+ =?utf-8?B?VEhBN1I5b2hhVVVWZ1hIUXFhbnI2SkptQTF2ekVwbDBlWEhlVTRGdHI0U1Vm?=
+ =?utf-8?B?QWh2SERxdFZhOEZtcDlaUStheEdrTVFiVDRVb2laVGZTTDlHaDU3cnhPTG5h?=
+ =?utf-8?B?N3pwakNIYlFSWUg5QS9TQ3RKMkd1alNJeVg5SlpXMVc3aHVzRkF0M1dhdFRh?=
+ =?utf-8?B?Vmx2K3pMSlgzV0ZmNlJjRjhzczB3bU9zZ0ZVd0xRUTAzZTVmR21yTzZYR0Vj?=
+ =?utf-8?B?SUJUYzdqMmZZUnh2V1VxN004dVVKYUc4Tmpnb215ZHN5Mk1uUlpIVDNzWUJh?=
+ =?utf-8?B?STIrcGovMGJSN2kwclJuQXd6VlRVU2pHeUZEWWRDTHZuSTVIWldkeFFWUkJ1?=
+ =?utf-8?B?dDI3N1IwbnBoTG9VcFN4WmtsYzVLNnNBQmF6L0pJY2ZWRk00cEFLQlhVSFlm?=
+ =?utf-8?B?eWxmdVl4aXZqK1VCRUpQUjNUYzMyd1pxa1dFZzU2YkxIL0N4bFRRUk5yTnFn?=
+ =?utf-8?B?SHNCd1BFdGc0ajBIMm5MQ2RLNDUwbGcxOGRaYmdsenkwTWEyakhSbTc5OXhI?=
+ =?utf-8?B?Nm1pZzNtdFVqKzN1SzFpYXBLajU0UUU1MzdqZ2E2c1J2Z3p4VGV6a0NuNUxy?=
+ =?utf-8?B?WkhaWnJmMFlybksvTFJZRFVOUnR2N1U2YkE3U1V6cXdNSERqaUZjZ0dRc0xF?=
+ =?utf-8?B?UjVnR0o3eTREZEhoMzY3Smg4ZWZ6Y3U2c0N3RGRydXBrYTRLVk5oVUZadTU1?=
+ =?utf-8?B?VWx3WHg4cFYxZHJpSDZEdm0wdFR1N2Q1ZjNrT3lYY0VkTmFHVG16V1hOREZw?=
+ =?utf-8?B?ekZIU3AvYkpPMzNqakJycTZjNndHdzFoTWZoMXpVNEJGYjNpZkFVL0h4UWty?=
+ =?utf-8?B?S0o4SzRlUnkrLys1b2lNaFMyaXdDYW9IQ1czbklLWTM5NnVIVVFkL1ptT0Jx?=
+ =?utf-8?B?UkFoTXNxNGYwRXFFeHI1VVJwS2h0czh5S0YwWTRBcUhOTXhUWDR4VENnZkpJ?=
+ =?utf-8?B?Q0hkMy9XWG9JT3pOaVEwSGUrVzdyVXR4NXgwN2RFaHdTVWtjQ1ZWaXdtN2JB?=
+ =?utf-8?B?OFdQemNBMjdndzdWYW1JNXV3RmRnUkVNT1Nsc2xtWVBjdEFZS1BMZEduNkVm?=
+ =?utf-8?B?ZHBzUWpxSENqbld6YWtCUzdxbVZ1OEhYMnpUL3BBbW5lMXY4M1BaYVRoM25t?=
+ =?utf-8?B?V3RxbGZESVI5YXRYL21HdG81SlkrTVkva3VOcXRCamVaWEF6R2IyMU9lVDRs?=
+ =?utf-8?B?UmxteGI0OHhOK1J4b0dRK3RQdnc1bHVVczVLdW5xZkhMRFpmV2hrbUdYc0Qz?=
+ =?utf-8?B?UklubzkyU1lMZTdsb0Z5U3BWSUtuVHhHVVhORHk4TzBET2YrVmtaK3U5amph?=
+ =?utf-8?B?eTJONS9sWDIvSTd1WE1CN1ZWbzJwK0lLdHBLZHhUOGczWEorMU9CeHZPTDhp?=
+ =?utf-8?B?VXFiM3IrYnZYNDYraW9oTzdWbVFkTEpNaE5ESjZrMGJDeWdNQlNxSk01RkJW?=
+ =?utf-8?B?dUVUVHlqTUlDbUpiSmFiNG9qTm5zcmptYjA3d3RJY0VSNDVHSlpQM08xOHRj?=
+ =?utf-8?B?WkRPOW52QkhGR1AxaXUwRWtzYmdmYUNNMjlKODg2VW5iOE5IRTBXZz09?=
+X-Exchange-RoutingPolicyChecked: bn2BHGggXgqP0skl/mn+xT01f5vdeiUYlusyYZumMGLyj1D+4jvQdHKYVY0R24ps3/VTiU2JLWN834lf9gUNj0JaSNqXsSB/wZFuQjtq3P5NQ6etABd/6+7586qf+2murih++Bc4sbImMj5IX/Eqzczp/ZOTjXnq8oUGRskhQ2taJs84qJo9Bgv5bj7wqgzImQsqXXqIZiY+qcNAfInGzWjk+oz3+ywuMIqb6GsH2YOiB2/lldPMjjoxgyO/qxH0gMWKUihbHlW2iIOZkcBsrgOgsHEv/gP7pR5FqWRB4tzdRNQhPUJ0sOXXPylLKoPkjnJSmVfETVsOkI9oR6gEuQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e8b0710-36cc-4e26-a4bc-08df50530547
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7958.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:02:41.4564 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xWm/BLhvttYhzjcVhqGlzJ9QDBDxLs2RDGl4kebeEc13Zf6Ls3ki7tneTkbYUFvo2r13sVv45qC6WMUan7bUpw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9086
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,600 +167,762 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+On 30-11-2026 23:23, Rodrigo Vivi wrote:
+> From: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+>
+> Add a retired-pages node type to drm-ras so drivers can report the
+> memory pages they have taken out of service, with two operations:
+>
+>   - get-retired-pages: dump one entry per page with its address, size
+>     and status (retired, pending or failed). The list is read once, when
+>     the dump starts.
+>   - get-retired-pages-info: return the maximum number of pages that can
+>     be retired.
+>
+> v3 (Rodrigo+LLM):
+>   - Split the drm-ras core from the xe user.
+>   - Flatten the page attributes and name the node type retired-pages
+>     instead of retired-resources, avoiding the over-wrapping
+>     anti-pattern pointed out by Jakub: the type-specific nest and the
+>     resource-type enum are gone.
+>   - Use uint for address, size and max-pages, no pad (Jakub).
+>   - Start the status enum at 1.
+>   - Move max-pages to its own do operation instead of a leading dump
+>     entry.
+>   - Set NLM_F_DUMP_INTR from a driver generation counter.
+>   - Report unknown node IDs with NL_SET_BAD_ATTR.
+>   - Removed deprecated Assisted-by tag.
+>
+> v4 (Rodrigo+LLM):
+>   - Check the dump consistency once a page message is filled (Sashiko),
+>     and on the final NLMSG_DONE (local Sashiko), so NLM_F_DUMP_INTR is
+>     not lost.
+>   - Make the error-counter operations reject other node types (Sashiko).
+>   - Hold a node reference in the new handlers (local Sashiko).
+>   - Rebase on the telemetry node type, moving the type check of its
+>     handlers into drm_ras_node_get().
+>
+> v5 (Rodrigo+LLM):
+>   - Split the node and callback checks in the clear-error-counter doit,
+>     and write the new handlers like the error-counter ones, with
+>     put_node labels and an inline dump loop, for consistency (Riana).
+>   - Drop node-id from the dump entries (Riana).
+>
+> v6 (Rodrigo+LLM):
+>   - Take a snapshot of the retired pages when the dump starts, instead of
+>     asking the driver for each page, so large lists are dumped in linear
+>     time. The snapshot is consistent, so NLM_F_DUMP_INTR and the
+>     generation counter are gone (Riana).
+>   - Move the type check of drm_ras_node_get() to its own patch (Riana).
+>   - Let drm-ras own the snapshot array, which drivers fill with
+>     drm_ras_retired_pages_add(), and do not sort it (Riana).
+>   - Pass the info to the driver in a struct, so it can grow, and drop
+>     node-id from the get-retired-pages-info reply (Riana).
+>   - Document each retired-page-status value, which also documents them
+>     in the uAPI header, and reword the max-pages and info docs (Riana).
+>   - Name the dump hooks pre/post like the other drm-ras ones, and use
+>     struct nlattr for the message headers (Riana).
+>
+> v7 (Rodrigo+LLM):
+>   - Move the clear-error-counter split to the node type patch (Riana).
 
-On 01/12/2026 16:55, Christian König wrote:
-> The macro dma_fence_unwrap_for_each() is used to deep dive into fences in
-> chain and array containers.
-> 
-> To guarantee correct functionality it does this by keeping a reference to
-> chain elements in the iterator structure. But so far there was no well
-> defined cleanup procedure for the iterator when breaking out of the loop
-> early.
-> 
-> Some code implemented dropping the reference manually, but Erhan now found
-> another issue in an error path in amdgpu.
-> 
-> Fix this for good, provide a proper cleanup function which is
-> automatically used with a guard and remove the workarounds spread around
-> in the calling code.
-> 
-> Signed-off-by: Christian König <christian.koenig@amd.com>
-> Reported-by: Erhan Bilgili <erhan.bilgili@gmail.com>
+There is documentation missing in drm-ras.rst. If there is a new rev can we
+add that too.
+
+>
+> Cc: Jakub Kicinski <kuba@kernel.org>
+> Cc: Riana Tauro <riana.tauro@intel.com>
+> Cc: Raag Jadav <raag.jadav@intel.com>
+> Cc: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
+> Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+> Signed-off-by: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+> Reviewed-by: Riana Tauro <riana.tauro@intel.com>
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 > ---
->   drivers/dma-buf/dma-buf.c                     |  5 +-
->   drivers/dma-buf/dma-fence-unwrap.c            | 58 ++++++++++++-------
->   drivers/dma-buf/st-dma-fence-unwrap.c         | 27 +++------
->   drivers/dma-buf/sync_file.c                   |  5 +-
->   .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |  6 +-
->   drivers/gpu/drm/imagination/pvr_sync.c        | 14 ++---
->   drivers/gpu/drm/tegra/submit.c                |  6 +-
->   drivers/gpu/drm/virtio/virtgpu_submit.c       |  7 +--
->   include/linux/dma-fence-unwrap.h              | 35 ++++++-----
->   9 files changed, 79 insertions(+), 84 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-> index 5c6957f8839a8..098d22d1a628d 100644
-> --- a/drivers/dma-buf/dma-buf.c
-> +++ b/drivers/dma-buf/dma-buf.c
-> @@ -494,7 +494,6 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   	struct dma_buf_import_sync_file arg;
->   	struct dma_fence *fence, *f;
->   	enum dma_resv_usage usage;
-> -	struct dma_fence_unwrap iter;
->   	unsigned int num_fences;
->   	int ret = 0;
+>   Documentation/netlink/specs/drm_ras.yaml |  78 +++++++-
+>   drivers/gpu/drm/drm_ras.c                | 240 ++++++++++++++++++++++-
+>   drivers/gpu/drm/drm_ras_nl.c             |  26 +++
+>   drivers/gpu/drm/drm_ras_nl.h             |   6 +
+>   include/drm/drm_ras.h                    |  68 +++++++
+>   include/uapi/drm/drm_ras.h               |  34 +++-
+>   6 files changed, 446 insertions(+), 6 deletions(-)
+>
+> diff --git a/Documentation/netlink/specs/drm_ras.yaml b/Documentation/netlink/specs/drm_ras.yaml
+> index 0f1ceb705d3d..7cab42685568 100644
+> --- a/Documentation/netlink/specs/drm_ras.yaml
+> +++ b/Documentation/netlink/specs/drm_ras.yaml
+> @@ -16,16 +16,33 @@ definitions:
+>       type: enum
+>       name: node-type
+>       value-start: 1
+> -    entries: [error-counter, telemetry]
+> +    entries: [error-counter, telemetry, retired-pages]
+>       doc: >-
+>            Type of the node. The error-counter nodes expose reliability counters
+> -         for a hardware/software component, and telemetry nodes expose an
+> -         interface for reading and writing telemetry values to a device.
+> +         for a hardware/software component, telemetry nodes expose an
+> +         interface for reading and writing telemetry values to a device, and
+> +         retired-pages nodes list the memory pages that have been taken out
+> +         of service.
+>     -
+>       type: flags
+>       name: telemetry-field-mode
+>       entries: [read, write]
+>       doc: Bitmask of access modes supported by a telemetry field.
+> +  -
+> +    type: enum
+> +    name: retired-page-status
+> +    value-start: 1
+> +    doc: Status of a retired page.
+> +    entries:
+> +      -
+> +        name: retired
+> +        doc: The page is reserved and out of service.
+> +      -
+> +        name: pending
+> +        doc: The retirement is queued, but the reservation is not complete yet.
+> +      -
+> +        name: failed
+> +        doc: The reservation failed, and the page may still be in use.
 >   
-> @@ -515,7 +514,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   						   DMA_RESV_USAGE_READ;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(f, &iter, fence)
-> +	dma_fence_unwrap_for_each(f, fence)
->   		++num_fences;
->   
->   	if (num_fences > 0) {
-> @@ -523,7 +522,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   
->   		ret = dma_resv_reserve_fences(dmabuf->resv, num_fences);
->   		if (!ret) {
-> -			dma_fence_unwrap_for_each(f, &iter, fence)
-> +			dma_fence_unwrap_for_each(f, fence)
->   				dma_resv_add_fence(dmabuf->resv, f, usage);
->   		}
->   
-> diff --git a/drivers/dma-buf/dma-fence-unwrap.c b/drivers/dma-buf/dma-fence-unwrap.c
-> index 120fe0c2a75af..18a65e89d59eb 100644
-> --- a/drivers/dma-buf/dma-fence-unwrap.c
-> +++ b/drivers/dma-buf/dma-fence-unwrap.c
-> @@ -15,51 +15,66 @@
->   #include <linux/sort.h>
->   
->   /* Internal helper to start new array iteration, don't use directly */
-> -static struct dma_fence *
-> -__dma_fence_unwrap_array(struct dma_fence_unwrap *cursor)
-> +static void __dma_fence_unwrap_array(struct dma_fence_unwrap *cursor,
-> +				     struct dma_fence **fence)
->   {
->   	cursor->array = dma_fence_chain_contained(cursor->chain);
->   	cursor->index = 0;
-> -	return dma_fence_array_first(cursor->array);
-> +	*fence = dma_fence_array_first(cursor->array);
->   }
->   
->   /**
->    * dma_fence_unwrap_first - return the first fence from fence containers
->    * @head: the entrypoint into the containers
-> - * @cursor: current position inside the containers
-> + * @fence: pointer to the resulting fence
->    *
->    * Unwraps potential dma_fence_chain/dma_fence_array containers and return the
-> - * first fence.
-> + * initialized cursor structure.
->    */
-> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
-> -					 struct dma_fence_unwrap *cursor)
-> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-> +					       struct dma_fence **fence)
->   {
-> -	cursor->chain = dma_fence_get(head);
-> -	return __dma_fence_unwrap_array(cursor);
-> +	struct dma_fence_unwrap tmp;
-> +
-> +	tmp.chain = dma_fence_get(head);
-> +	__dma_fence_unwrap_array(&tmp, fence);
-> +	return tmp;
->   }
->   EXPORT_SYMBOL_GPL(dma_fence_unwrap_first);
->   
->   /**
->    * dma_fence_unwrap_next - return the next fence from a fence containers
->    * @cursor: current position inside the containers
-> + * @fence: pointer to the resulting fence
->    *
-> - * Continue unwrapping the dma_fence_chain/dma_fence_array containers and return
-> - * the next fence from them.
-> + * Continue unwrapping the dma_fence_chain/dma_fence_array containers and update
-> + * the pointer to the resulting fence.
->    */
-> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
-> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-> +			   struct dma_fence **fence)
->   {
-> -	struct dma_fence *tmp;
-> -
->   	++cursor->index;
-> -	tmp = dma_fence_array_next(cursor->array, cursor->index);
-> -	if (tmp)
-> -		return tmp;
-> +	*fence = dma_fence_array_next(cursor->array, cursor->index);
-> +	if (*fence)
-> +		return;
->   
->   	cursor->chain = dma_fence_chain_walk(cursor->chain);
-> -	return __dma_fence_unwrap_array(cursor);
-> +	__dma_fence_unwrap_array(cursor, fence);
+>   attribute-sets:
+>     -
+> @@ -140,6 +157,30 @@ attribute-sets:
+>           doc: >-
+>                Bitmask of access modes (read/write) supported by the
+>                telemetry field.
+> +  -
+> +    name: retired-page-attrs
+> +    attributes:
+> +      -
+> +        name: node-id
+> +        type: u32
+> +        doc: Node ID targeted by this retired pages operation.
+> +      -
+> +        name: address
+> +        type: uint
+> +        doc: Device address of the retired page.
 
-Did something require changing the prototype to return via argument 
-pointer? I can't spot it straight away and if really did not, isn't it 
-nicer to keep returning as return value?
+Sorry.. I missed this in previous revision.
+I was testing this today and saw addresses as decimal.
 
->   }
->   EXPORT_SYMBOL_GPL(dma_fence_unwrap_next);
+Addresses are conventionally shown in hex in the kernel, matching dmesg 
+conventions.
+Can we change the type to u64 and add display-hint: hex accordingly?
+
+ynl tool doesn't consider the display-hint for uint.
+
+          name: address
+-        type: uint
++        type: u64
+          doc: Device address of the retired page.
++        display-hint: hex
+
+
+$ sudo ynl --family drm_ras --dump get-retired-pages --json '{"node-id":2}'
+[{'address': '0x512000', 'size': 4096, 'status': 'retired'},
+  {'address': '0x510000', 'size': 4096, 'status': 'retired'},,
+  {'address': '0x511000', 'size': 4096, 'status': 'retired'},
+  {'address': '0x513000', 'size': 4096, 'status': 'retired'}]
+
+Thanks
+Riana
+
+> +      -
+> +        name: size
+> +        type: uint
+> +        doc: Size of the retired page in bytes.
+> +      -
+> +        name: status
+> +        type: u32
+> +        doc: Retirement status of the page.
+> +        enum: retired-page-status
+> +      -
+> +        name: max-pages
+> +        type: uint
+> +        doc: Maximum number of pages that can be retired.
 >   
-> +/**
-> + * dma_fence_unwrap_cleanup - cleanup the cursor should we exit early
-> + * @cursor: current position inside the containers
+>   operations:
+>     list:
+> @@ -287,6 +328,37 @@ operations:
+>               - field
+>               - field-name
+>               - mode
+> +    -
+> +      name: get-retired-pages
+> +      doc: >-
+> +           Retrieve the pages retired on a retired-pages node, one entry per
+> +           page. The list is read once, when the dump starts.
+> +      attribute-set: retired-page-attrs
+> +      flags: [admin-perm]
+> +      dump:
+> +        pre: drm-ras-nl-pre-retired-pages
+> +        post: drm-ras-nl-post-retired-pages
+> +        request:
+> +          attributes:
+> +            - node-id
+> +        reply:
+> +          attributes:
+> +            - address
+> +            - size
+> +            - status
+> +    -
+> +      name: get-retired-pages-info
+> +      doc: >-
+> +           Retrieve the retired pages info of a retired-pages node.
+> +      attribute-set: retired-page-attrs
+> +      flags: [admin-perm]
+> +      do:
+> +        request:
+> +          attributes:
+> +            - node-id
+> +        reply:
+> +          attributes:
+> +            - max-pages
+>   
+>   mcast-groups:
+>     list:
+> diff --git a/drivers/gpu/drm/drm_ras.c b/drivers/gpu/drm/drm_ras.c
+> index c9707d69611d..618b6a44c95b 100644
+> --- a/drivers/gpu/drm/drm_ras.c
+> +++ b/drivers/gpu/drm/drm_ras.c
+> @@ -69,6 +69,14 @@
+>    *     Each field contains the uAPI defined enum string, its numerical value,
+>    *     and its mode bitmask, which encodes read/write capabilities.
+>    *
+> + * 11. GET_RETIRED_PAGES: Dump the retired pages of a given node.
+> + *     Userspace must provide Node ID.
+> + *     Returns one entry per page with its address, size and status.
 > + *
-> + * Drop the fence reference inside the cursor should we exit the unwrap loop
-> + * early.
-> + */
-> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor)
-> +{
-> +	dma_fence_put(cursor->chain);
-> +}
-> +EXPORT_SYMBOL_GPL(dma_fence_unwrap_cleanup);
+> + * 12. GET_RETIRED_PAGES_INFO: Get the retired pages info of a given node.
+> + *     Userspace must provide Node ID.
+> + *     Returns the maximum number of pages that can be retired.
+> + *
+>    * Node registration:
+>    *
+>    * - drm_ras_node_register(): Registers a new node and assigns
+> @@ -121,6 +129,13 @@
+>    *     + The driver can optionally provide a pre_doit callback, telemetry_pre(),
+>    *       to enforce permissions checks on telemetry operations.
+>    *
+> + * - RETIRED_PAGES:
+> + *     + The driver must implement the query_retired_pages() callback, adding
+> + *       each retired page of the node to the snapshot of the dump with
+> + *       drm_ras_retired_pages_add().
+> + *     + The driver can implement query_retired_pages_info() to report the
+> + *       maximum number of pages that can be retired.
+> + *
+>    * Netlink handlers:
+>    *
+>    * - drm_ras_nl_list_nodes_dumpit(): Implements the LIST_NODES
+> @@ -147,10 +162,26 @@
+>    * - drm_ras_nl_telemetry_list_fields_dumpit(): Implements the TELEMETRY_LIST_FIELDS
+>    *   dumpit operation, enumerating all telemetry fields and their supported
+>    *   access modes for a telemetry node.
+> + * - drm_ras_nl_pre_retired_pages(): GET_RETIRED_PAGES dump start operation,
+> + *   taking a snapshot of the retired pages of a specific node.
+> + * - drm_ras_nl_get_retired_pages_dumpit(): Implements the GET_RETIRED_PAGES dumpit
+> + *   operation, listing the retired pages of the snapshot.
+> + * - drm_ras_nl_post_retired_pages(): GET_RETIRED_PAGES dump done operation,
+> + *   freeing the snapshot.
+> + * - drm_ras_nl_get_retired_pages_info_doit(): Implements the GET_RETIRED_PAGES_INFO
+> + *   doit operation, fetching the retired pages info of a specific node.
+>    */
 >   
->   static int fence_cmp(const void *_a, const void *_b)
->   {
-> @@ -119,8 +134,7 @@ EXPORT_SYMBOL_GPL(dma_fence_dedup_array);
+>   static DEFINE_XARRAY_ALLOC(drm_ras_xa);
 >   
->   /* Implementation for the dma_fence_merge() marco, don't use directly */
->   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
-> -					   struct dma_fence **fences,
-> -					   struct dma_fence_unwrap *iter)
-> +					   struct dma_fence **fences)
->   {
->   	struct dma_fence *tmp, *unsignaled = NULL, **array;
->   	struct dma_fence_array *result;
-> @@ -130,7 +144,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
->   	count = 0;
->   	timestamp = ns_to_ktime(0);
->   	for (i = 0; i < num_fences; ++i) {
-> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
->   			if (!dma_fence_is_signaled(tmp)) {
->   				dma_fence_put(unsignaled);
->   				unsignaled = dma_fence_get(tmp);
-> @@ -164,7 +178,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
->   
->   	count = 0;
->   	for (i = 0; i < num_fences; ++i) {
-> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
->   			if (!dma_fence_is_signaled(tmp)) {
->   				array[count++] = dma_fence_get(tmp);
->   			} else {
-> diff --git a/drivers/dma-buf/st-dma-fence-unwrap.c b/drivers/dma-buf/st-dma-fence-unwrap.c
-> index c5353b36f0e4a..e754133afbdf7 100644
-> --- a/drivers/dma-buf/st-dma-fence-unwrap.c
-> +++ b/drivers/dma-buf/st-dma-fence-unwrap.c
-> @@ -117,7 +117,6 @@ static void test_sanitycheck(struct kunit *test)
->   static void test_unwrap_array(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *array;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -136,7 +135,7 @@ static void test_unwrap_array(struct kunit *test)
->   	array = mock_array(2, f1, f2);
->   	KUNIT_ASSERT_NOT_NULL(test, array);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, array) {
-> +	dma_fence_unwrap_for_each(fence, array) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -155,7 +154,6 @@ static void test_unwrap_array(struct kunit *test)
->   static void test_unwrap_chain(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *chain;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -174,7 +172,7 @@ static void test_unwrap_chain(struct kunit *test)
->   	chain = mock_chain(f1, f2);
->   	KUNIT_ASSERT_NOT_NULL(test, chain);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
-> +	dma_fence_unwrap_for_each(fence, chain) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -193,7 +191,6 @@ static void test_unwrap_chain(struct kunit *test)
->   static void test_unwrap_chain_array(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *array, *chain;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -215,7 +212,7 @@ static void test_unwrap_chain_array(struct kunit *test)
->   	chain = mock_chain(NULL, array);
->   	KUNIT_ASSERT_NOT_NULL(test, chain);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
-> +	dma_fence_unwrap_for_each(fence, chain) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -234,7 +231,6 @@ static void test_unwrap_chain_array(struct kunit *test)
->   static void test_unwrap_merge(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -255,7 +251,7 @@ static void test_unwrap_merge(struct kunit *test)
->   		goto error_put_f2;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f3) {
-> +	dma_fence_unwrap_for_each(fence, f3) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -280,7 +276,6 @@ static void test_unwrap_merge(struct kunit *test)
->   static void test_unwrap_merge_duplicate(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -293,7 +288,7 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
->   		goto error_put_f1;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f2) {
-> +	dma_fence_unwrap_for_each(fence, f2) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -313,7 +308,6 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
->   static void test_unwrap_merge_seqno(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4;
-> -	struct dma_fence_unwrap iter;
->   	u64 ctx[2];
->   
->   	ctx[0] = dma_fence_context_alloc(1);
-> @@ -346,7 +340,7 @@ static void test_unwrap_merge_seqno(struct kunit *test)
->   		goto error_put_f3;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f4) {
-> +	dma_fence_unwrap_for_each(fence, f4) {
->   		if (fence == f3 && f2) {
->   			dma_fence_put(f3);
->   			f3 = NULL;
-> @@ -382,7 +376,6 @@ static void test_dedup_empty(struct kunit *test)
->   static void test_unwrap_merge_order(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *a1, *a2, *c1, *c2;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -419,7 +412,7 @@ static void test_unwrap_merge_order(struct kunit *test)
->   	 */
->   	a2 = dma_fence_unwrap_merge(a1, c2);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, a2) {
-> +	dma_fence_unwrap_for_each(fence, a2) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   			if (!f2)
-> @@ -446,7 +439,6 @@ static void test_unwrap_merge_order(struct kunit *test)
->   static void test_unwrap_merge_complex(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -481,7 +473,7 @@ static void test_unwrap_merge_complex(struct kunit *test)
->   		goto error_put_f4;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f5) {
-> +	dma_fence_unwrap_for_each(fence, f5) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -510,7 +502,6 @@ static void test_unwrap_merge_complex(struct kunit *test)
->   static void test_unwrap_merge_complex_seqno(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5, *f6, *f7;
-> -	struct dma_fence_unwrap iter;
->   	u64 ctx[2];
->   
->   	ctx[0] = dma_fence_context_alloc(1);
-> @@ -563,7 +554,7 @@ static void test_unwrap_merge_complex_seqno(struct kunit *test)
->   		goto error_put_f6;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f7) {
-> +	dma_fence_unwrap_for_each(fence, f7) {
->   		if (fence == f1 && f4) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-> index 2166bbdf7e4a4..51e4edb1f44e4 100644
-> --- a/drivers/dma-buf/sync_file.c
-> +++ b/drivers/dma-buf/sync_file.c
-> @@ -296,7 +296,6 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   				       unsigned long arg)
->   {
->   	struct sync_fence_info *fence_info = NULL;
-> -	struct dma_fence_unwrap iter;
->   	struct sync_file_info info;
->   	unsigned int num_fences;
->   	struct dma_fence *fence;
-> @@ -310,7 +309,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   		return -EINVAL;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
-> +	dma_fence_unwrap_for_each(fence, sync_file->fence)
->   		++num_fences;
->   
->   	/*
-> @@ -335,7 +334,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   		return -ENOMEM;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence) {
-> +	dma_fence_unwrap_for_each(fence, sync_file->fence) {
->   		int status;
->   
->   		status = sync_fill_fence_info(fence, &fence_info[num_fences++]);
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> index b7cebe392108f..e125d0580dae7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> @@ -643,7 +643,6 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
->   			       struct drm_gem_object **gobj_read)
->   {
->   	int num_read_bo_handles, num_write_bo_handles;
-> -	struct dma_fence_unwrap iter;
->   	struct dma_fence *fence, *f;
->   	unsigned int num_fences = 0;
->   	struct drm_exec exec;
-> @@ -663,7 +662,7 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
->   		if (r)
->   			return r;
->   
-> -		dma_fence_unwrap_for_each(f, &iter, fence)
-> +		dma_fence_unwrap_for_each(f, fence)
->   			num_fences++;
->   
->   		dma_fence_put(fence);
-> @@ -758,7 +757,6 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
->   	int num_read_bo_handles, num_write_bo_handles;
->   	struct amdgpu_usermode_queue *waitq;
->   	struct dma_fence **fences, *fence, *f;
-> -	struct dma_fence_unwrap iter;
->   	int num_points, num_syncobj;
->   	unsigned int num_fences = 0;
->   	struct drm_exec exec;
-> @@ -784,7 +782,7 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
->   		if (r)
->   			goto free_fences;
->   
-> -		dma_fence_unwrap_for_each(f, &iter, fence) {
-> +		dma_fence_unwrap_for_each(f, fence) {
->   			r = amdgpu_userq_wait_add_fence(wait_info, fences,
->   							&num_fences, f);
->   			if (r) {
-> diff --git a/drivers/gpu/drm/imagination/pvr_sync.c b/drivers/gpu/drm/imagination/pvr_sync.c
-> index 936f840a52218..ef631008c8095 100644
-> --- a/drivers/gpu/drm/imagination/pvr_sync.c
-> +++ b/drivers/gpu/drm/imagination/pvr_sync.c
-> @@ -205,12 +205,11 @@ pvr_sync_signal_array_push_fences(struct xarray *array)
->   static int
->   pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   {
-> -	struct dma_fence_unwrap iter;
->   	u32 native_fence_count = 0;
->   	struct dma_fence *uf;
->   	int err = 0;
->   
-> -	dma_fence_unwrap_for_each(uf, &iter, f) {
-> +	dma_fence_unwrap_for_each(uf, f) {
->   		if (pvr_queue_fence_is_native(uf))
->   			native_fence_count++;
->   	}
-> @@ -219,14 +218,7 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   	if (!native_fence_count)
->   		return drm_sched_job_add_dependency(job, f);
->   
-> -	dma_fence_unwrap_for_each(uf, &iter, f) {
-> -		/* There's no dma_fence_unwrap_stop() helper cleaning up the refs
-> -		 * owned by dma_fence_unwrap(), so let's just iterate over all
-> -		 * entries without doing anything when something failed.
-> -		 */
-> -		if (err)
-> -			continue;
-> -
-> +	dma_fence_unwrap_for_each(uf, f) {
->   		if (pvr_queue_fence_is_native(uf)) {
->   			struct drm_sched_fence *s_fence = to_drm_sched_fence(uf);
->   
-> @@ -238,6 +230,8 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   		} else {
->   			err = drm_sched_job_add_dependency(job, dma_fence_get(uf));
->   		}
-> +		if (err)
-> +			break;
->   	}
->   
->   	dma_fence_put(f);
-> diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
-> index 5db37856db123..3d4db12a8c13f 100644
-> --- a/drivers/gpu/drm/tegra/submit.c
-> +++ b/drivers/gpu/drm/tegra/submit.c
-> @@ -353,14 +353,13 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
->   static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
->   				  struct dma_fence *fence, u32 *num_waits)
->   {
-> -	struct dma_fence_unwrap iter;
->   	struct host1x *fence_host1x;
->   	struct dma_fence *f;
->   	int err = 0;
->   
->   	*num_waits = 0;
->   
-> -	dma_fence_unwrap_for_each(f, &iter, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		long wait_err;
->   
->   		if (err)
-
-This one is if (err) continue which could be the same "keep iterating to 
-avoid reference leaks" workaround as in pvr_sync_add_dep_to_job.
-
-> @@ -394,10 +393,9 @@ static int submit_handle_in_fence(struct tegra_drm_context *context, struct host
->   
->   static void submit_job_add_prefence(struct host1x_job *job, struct dma_fence *fence, u32 class)
->   {
-> -	struct dma_fence_unwrap iter;
->   	struct dma_fence *f;
->   
-> -	dma_fence_unwrap_for_each(f, &iter, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		u32 id, threshold;
->   
->   		if (dma_fence_is_signaled(f))
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-> index 6580ece658704..9771eff9b08ec 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-> @@ -59,16 +59,13 @@ static int virtio_gpu_do_fence_wait(struct virtio_gpu_submit *submit,
->   static int virtio_gpu_dma_fence_wait(struct virtio_gpu_submit *submit,
->   				     struct dma_fence *fence)
->   {
-> -	struct dma_fence_unwrap itr;
->   	struct dma_fence *f;
->   	int err;
->   
-> -	dma_fence_unwrap_for_each(f, &itr, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		err = virtio_gpu_do_fence_wait(submit, f);
-> -		if (err) {
-> -			dma_fence_put(itr.chain);
-> +		if (err)
->   			return err;
-> -		}
->   	}
->   
->   	return 0;
-> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
-> index 7bfacdf79de21..1829e2a655b95 100644
-> --- a/include/linux/dma-fence-unwrap.h
-> +++ b/include/linux/dma-fence-unwrap.h
-> @@ -32,27 +32,33 @@ struct dma_fence_unwrap {
->   	unsigned int index;
+> +/* State of a GET_RETIRED_PAGES dump */
+> +struct drm_ras_retired_pages_ctx {
+> +	/* Snapshot of the retired pages, taken when the dump starts */
+> +	struct drm_ras_retired_pages snapshot;
+> +	/* Index of the next page of @snapshot to dump */
+> +	u32 next;
+> +};
+> +
+>   /*
+>    * Per-command netlink context. Overlaid on the callback storage (cb->ctx) for
+>    * dumps and on genl_info (info->ctx) for doits. @node pins the node targeted by
+> @@ -162,6 +193,8 @@ struct drm_ras_ctx {
+>   	unsigned long restart;
+>   	/* Node targeted by a telemetry get/set doit */
+>   	struct drm_ras_node *node;
+> +	/* State of a retired pages dump */
+> +	struct drm_ras_retired_pages_ctx retired;
 >   };
 >   
-> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
-> -					 struct dma_fence_unwrap *cursor);
-> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
-> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-> +					       struct dma_fence **fence);
-> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-> +			   struct dma_fence **fence);
-> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
+>   static_assert(sizeof(struct drm_ras_ctx) <= NETLINK_CTX_SIZE);
+> @@ -789,6 +822,208 @@ int drm_ras_nl_set_error_threshold_doit(struct sk_buff *skb, struct genl_info *i
+>   	return ret;
+>   }
+>   
+> +static struct drm_ras_node *get_retired_pages_node(const struct genl_info *info)
+> +{
+> +	struct nlattr *attr = info->attrs[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID];
+> +	struct drm_ras_node *node;
 > +
-> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
-> +#define __dma_fence_unwrap_for_each(fence, cursor, head)	\
-> +	for (struct dma_fence_unwrap cursor			\
-> +	     __cleanup(dma_fence_unwrap_cleanup)		\
-> +	     = dma_fence_unwrap_first(head, &(fence)); fence;	\
-> +	     dma_fence_unwrap_next(&cursor, &(fence)))
->   
+> +	node = drm_ras_node_get(nla_get_u32(attr), DRM_RAS_NODE_TYPE_RETIRED_PAGES);
+> +	if (!node)
+> +		NL_SET_BAD_ATTR(info->extack, attr);
+> +
+> +	return node;
+> +}
+> +
+> +static int msg_put_retired_page(struct sk_buff *msg,
+> +				const struct drm_ras_retired_page *page)
+> +{
+> +	int ret;
+> +
+> +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS, page->address);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE, page->size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return nla_put_u32(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS, page->status);
+> +}
+> +
+> +/**
+> + * drm_ras_retired_pages_add() - Add a page to a retired pages snapshot
+> + * @list: Snapshot passed to the query_retired_pages() callback
+> + * @page: Retired page to add
+> + *
+> + * Return: 0 on success, or -ENOMEM if @list cannot grow.
+> + */
+> +int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> +			      const struct drm_ras_retired_page *page)
+> +{
+> +	struct drm_ras_retired_page *pages;
+> +	u32 capacity;
+> +
+> +	if (list->count == list->capacity) {
+> +		capacity = max(16U, 2 * list->capacity);
+> +		pages = kvrealloc(list->pages, array_size(capacity, sizeof(*pages)), GFP_KERNEL);
+> +		if (!pages)
+> +			return -ENOMEM;
+> +
+> +		list->pages = pages;
+> +		list->capacity = capacity;
+> +	}
+> +
+> +	list->pages[list->count++] = *page;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL(drm_ras_retired_pages_add);
+> +
+> +/**
+> + * drm_ras_nl_pre_retired_pages() - Take a snapshot of the retired pages
+> + * @cb: Callback context for multi-part dumps
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int drm_ras_nl_pre_retired_pages(struct netlink_callback *cb)
+> +{
+> +	const struct genl_info *info = genl_info_dump(cb);
+> +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> +	struct drm_ras_node *node;
+> +	int ret;
+> +
+> +	if (!info->attrs || GENL_REQ_ATTR_CHECK(info, DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID))
+> +		return -EINVAL;
+> +
+> +	node = get_retired_pages_node(info);
+> +	if (!node)
+> +		return -ENOENT;
+> +
+> +	ret = node->query_retired_pages(node, &ctx->retired.snapshot);
+> +	drm_ras_node_put(node);
+> +	if (ret)
+> +		kvfree(ctx->retired.snapshot.pages);
+> +
+> +	return ret;
+> +}
+> +
+> +/**
+> + * drm_ras_nl_get_retired_pages_dumpit() - Dump the retired pages of a node
+> + * @skb: Netlink message buffer
+> + * @cb: Callback context for multi-part dumps
+> + *
+> + * Appends one message per retired page of the snapshot. The dump resumes from
+> + * the next page after a buffer overflow.
+> + *
+> + * Return: 0 if all pages fit in @skb, -EMSGSIZE if the buffer filled up
+> + *         (requires multi-part continuation), or a negative error code on
+> + *         failure.
+> + */
+> +int drm_ras_nl_get_retired_pages_dumpit(struct sk_buff *skb,
+> +					struct netlink_callback *cb)
+> +{
+> +	const struct genl_info *info = genl_info_dump(cb);
+> +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> +	struct nlattr *hdr;
+> +	int ret = 0;
+> +
+> +	for (; ctx->retired.next < ctx->retired.snapshot.count; ctx->retired.next++) {
+> +		hdr = genlmsg_iput(skb, info);
+> +		if (!hdr) {
+> +			ret = -EMSGSIZE;
+> +			break;
+> +		}
+> +
+> +		ret = msg_put_retired_page(skb, &ctx->retired.snapshot.pages[ctx->retired.next]);
+> +		if (ret) {
+> +			genlmsg_cancel(skb, hdr);
+> +			break;
+> +		}
+> +
+> +		genlmsg_end(skb, hdr);
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +/**
+> + * drm_ras_nl_post_retired_pages() - Free the retired pages snapshot
+> + * @cb: Callback context for multi-part dumps
+> + *
+> + * Return: 0.
+> + */
+> +int drm_ras_nl_post_retired_pages(struct netlink_callback *cb)
+> +{
+> +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> +
+> +	kvfree(ctx->retired.snapshot.pages);
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * drm_ras_nl_get_retired_pages_info_doit() - Query the retired pages info of a node
+> + * @skb: Netlink message buffer
+> + * @info: Generic Netlink info containing attributes of the request
+> + *
+> + * Return: 0 on success, or negative errno on failure.
+> + */
+> +int drm_ras_nl_get_retired_pages_info_doit(struct sk_buff *skb,
+> +					   struct genl_info *info)
+> +{
+> +	struct drm_ras_retired_pages_info pages_info = {};
+> +	struct drm_ras_node *node;
+> +	struct sk_buff *msg;
+> +	struct nlattr *hdr;
+> +	int ret;
+> +
+> +	if (!info->attrs || GENL_REQ_ATTR_CHECK(info, DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID))
+> +		return -EINVAL;
+> +
+> +	node = get_retired_pages_node(info);
+> +	if (!node)
+> +		return -ENOENT;
+> +
+> +	if (!node->query_retired_pages_info) {
+> +		ret = -EOPNOTSUPP;
+> +		goto put_node;
+> +	}
+> +
+> +	ret = node->query_retired_pages_info(node, &pages_info);
+> +	if (ret)
+> +		goto put_node;
+> +
+> +	msg = genlmsg_new(NLMSG_GOODSIZE, GFP_KERNEL);
+> +	if (!msg) {
+> +		ret = -ENOMEM;
+> +		goto put_node;
+> +	}
+> +
+> +	hdr = genlmsg_iput(msg, info);
+> +	if (!hdr) {
+> +		ret = -EMSGSIZE;
+> +		goto free_msg;
+> +	}
+> +
+> +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES, pages_info.max_pages);
+> +	if (ret)
+> +		goto cancel_msg;
+> +
+> +	genlmsg_end(msg, hdr);
+> +
+> +	drm_ras_node_put(node);
+> +
+> +	return genlmsg_reply(msg, info);
+> +
+> +cancel_msg:
+> +	genlmsg_cancel(msg, hdr);
+> +free_msg:
+> +	nlmsg_free(msg);
+> +put_node:
+> +	drm_ras_node_put(node);
+> +	return ret;
+> +}
+> +
 >   /**
->    * dma_fence_unwrap_for_each - iterate over all fences in containers
->    * @fence: current fence
-> - * @cursor: current position inside the containers
->    * @head: starting point for the iterator
->    *
->    * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
->    * potential fences in them. If @head is just a normal fence only that one is
->    * returned.
+>    * drm_ras_nl_pre_telemetry - Look up the telemetry node and enforce permissions
+>    * @ops: Generic netlink operations
+> @@ -1106,7 +1341,6 @@ int drm_ras_node_register(struct drm_ras_node *node)
+>   	if (!node->device_name || !node->node_name)
+>   		return -EINVAL;
+>   
+> -	/* Currently, only Error Counter and Telemetry endpoints are supported */
+>   	switch (node->type) {
+>   	case DRM_RAS_NODE_TYPE_ERROR_COUNTER:
+>   		/* Mandatory entries for Error Counter Node */
+> @@ -1118,6 +1352,10 @@ int drm_ras_node_register(struct drm_ras_node *node)
+>   		if (!node->telemetry_get || !node->telemetry_fields)
+>   			return -EINVAL;
+>   		break;
+> +	case DRM_RAS_NODE_TYPE_RETIRED_PAGES:
+> +		if (!node->query_retired_pages)
+> +			return -EINVAL;
+> +		break;
+>   	default:
+>   		return -EINVAL;
+>   	}
+> diff --git a/drivers/gpu/drm/drm_ras_nl.c b/drivers/gpu/drm/drm_ras_nl.c
+> index 589c6445eff7..3fadd8742760 100644
+> --- a/drivers/gpu/drm/drm_ras_nl.c
+> +++ b/drivers/gpu/drm/drm_ras_nl.c
+> @@ -59,6 +59,16 @@ static const struct nla_policy drm_ras_telemetry_list_fields_nl_policy[DRM_RAS_A
+>   	[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID] = { .type = NLA_U32, },
+>   };
+>   
+> +/* DRM_RAS_CMD_GET_RETIRED_PAGES - dump */
+> +static const struct nla_policy drm_ras_get_retired_pages_nl_policy[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID + 1] = {
+> +	[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID] = { .type = NLA_U32, },
+> +};
+> +
+> +/* DRM_RAS_CMD_GET_RETIRED_PAGES_INFO - do */
+> +static const struct nla_policy drm_ras_get_retired_pages_info_nl_policy[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID + 1] = {
+> +	[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID] = { .type = NLA_U32, },
+> +};
+> +
+>   /* Ops table for drm_ras */
+>   static const struct genl_split_ops drm_ras_nl_ops[] = {
+>   	{
+> @@ -126,6 +136,22 @@ static const struct genl_split_ops drm_ras_nl_ops[] = {
+>   		.maxattr	= DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID,
+>   		.flags		= GENL_CMD_CAP_DUMP,
+>   	},
+> +	{
+> +		.cmd		= DRM_RAS_CMD_GET_RETIRED_PAGES,
+> +		.start		= drm_ras_nl_pre_retired_pages,
+> +		.dumpit		= drm_ras_nl_get_retired_pages_dumpit,
+> +		.done		= drm_ras_nl_post_retired_pages,
+> +		.policy		= drm_ras_get_retired_pages_nl_policy,
+> +		.maxattr	= DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID,
+> +		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DUMP,
+> +	},
+> +	{
+> +		.cmd		= DRM_RAS_CMD_GET_RETIRED_PAGES_INFO,
+> +		.doit		= drm_ras_nl_get_retired_pages_info_doit,
+> +		.policy		= drm_ras_get_retired_pages_info_nl_policy,
+> +		.maxattr	= DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID,
+> +		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+> +	},
+>   };
+>   
+>   static const struct genl_multicast_group drm_ras_nl_mcgrps[] = {
+> diff --git a/drivers/gpu/drm/drm_ras_nl.h b/drivers/gpu/drm/drm_ras_nl.h
+> index 7a1cba70fd50..9d6c43279eb1 100644
+> --- a/drivers/gpu/drm/drm_ras_nl.h
+> +++ b/drivers/gpu/drm/drm_ras_nl.h
+> @@ -17,6 +17,8 @@ int drm_ras_nl_pre_telemetry(const struct genl_split_ops *ops,
+>   void
+>   drm_ras_nl_post_telemetry(const struct genl_split_ops *ops,
+>   			  struct sk_buff *skb, struct genl_info *info);
+> +int drm_ras_nl_pre_retired_pages(struct netlink_callback *cb);
+> +int drm_ras_nl_post_retired_pages(struct netlink_callback *cb);
+>   
+>   int drm_ras_nl_list_nodes_dumpit(struct sk_buff *skb,
+>   				 struct netlink_callback *cb);
+> @@ -34,6 +36,10 @@ int drm_ras_nl_telemetry_get_doit(struct sk_buff *skb, struct genl_info *info);
+>   int drm_ras_nl_telemetry_set_doit(struct sk_buff *skb, struct genl_info *info);
+>   int drm_ras_nl_telemetry_list_fields_dumpit(struct sk_buff *skb,
+>   					    struct netlink_callback *cb);
+> +int drm_ras_nl_get_retired_pages_dumpit(struct sk_buff *skb,
+> +					struct netlink_callback *cb);
+> +int drm_ras_nl_get_retired_pages_info_doit(struct sk_buff *skb,
+> +					   struct genl_info *info);
+>   
+>   enum {
+>   	DRM_RAS_NLGRP_ERROR_REPORT,
+> diff --git a/include/drm/drm_ras.h b/include/drm/drm_ras.h
+> index 76bdcc6f96a5..26bc9006f0d7 100644
+> --- a/include/drm/drm_ras.h
+> +++ b/include/drm/drm_ras.h
+> @@ -28,6 +28,41 @@ struct drm_ras_telemetry_field {
+>   	u32 mode;
+>   };
+>   
+> +/**
+> + * struct drm_ras_retired_page - A retired page reported by a driver
+> + */
+> +struct drm_ras_retired_page {
+> +	/** @address: Device address of the page. */
+> +	u64 address;
+> +	/** @size: Size of the page in bytes. */
+> +	u64 size;
+> +	/** @status: Retirement status (enum drm_ras_retired_page_status). */
+> +	enum drm_ras_retired_page_status status;
+> +};
+> +
+> +/**
+> + * struct drm_ras_retired_pages - A snapshot of the retired pages of a node
+> + *
+> + * Owned by drm-ras. Drivers only add pages to it with
+> + * drm_ras_retired_pages_add().
+> + */
+> +struct drm_ras_retired_pages {
+> +	/** @pages: Array of the retired pages. */
+> +	struct drm_ras_retired_page *pages;
+> +	/** @count: Number of pages in @pages. */
+> +	u32 count;
+> +	/** @capacity: Number of pages @pages can hold. */
+> +	u32 capacity;
+> +};
+> +
+> +/**
+> + * struct drm_ras_retired_pages_info - Retired pages info of a node
+> + */
+> +struct drm_ras_retired_pages_info {
+> +	/** @max_pages: Maximum number of pages that can be retired. */
+> +	u64 max_pages;
+> +};
+> +
+>   /**
+>    * struct drm_ras_node - A DRM RAS Node
 >    */
-
-So far kerneldoc had no mention of the problem with the reference. 
-Assuming some people have learnt about it by now, and may skip that the 
-problem is now gone, it should be worth documenting that the cleanup is 
-automatic.
-
-> -#define dma_fence_unwrap_for_each(fence, cursor, head)			\
-> -	for (fence = dma_fence_unwrap_first(head, cursor); fence;	\
-> -	     fence = dma_fence_unwrap_next(cursor))
-> +#define dma_fence_unwrap_for_each(fence, head) \
-> +	__dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
+> @@ -184,6 +219,34 @@ struct drm_ras_node {
+>   	int (*telemetry_set)(struct drm_ras_node *ep, u64 *field, s64 *value,
+>   			     s64 *status);
 >   
->   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
-> -					   struct dma_fence **fences,
-> -					   struct dma_fence_unwrap *cursors);
-> +					   struct dma_fence **fences);
+> +	/* Retired-Pages Related Callbacks */
+> +
+> +	/**
+> +	 * @query_retired_pages:
+> +	 *
+> +	 * This callback is used by drm-ras to take a snapshot of the retired
+> +	 * pages of a node. It must add each retired page of the node to @list
+> +	 * with drm_ras_retired_pages_add().
+> +	 *
+> +	 * The @query_retired_pages is a mandatory callback for
+> +	 * retired_pages_node.
+> +	 *
+> +	 * Returns: 0 on success, negative error code on failure.
+> +	 */
+> +	int (*query_retired_pages)(struct drm_ras_node *node,
+> +				   struct drm_ras_retired_pages *list);
+> +
+> +	/**
+> +	 * @query_retired_pages_info:
+> +	 *
+> +	 * This callback is used by drm-ras to query the retired pages info of a
+> +	 * node.
+> +	 *
+> +	 * Returns: 0 on success, negative error code on failure.
+> +	 */
+> +	int (*query_retired_pages_info)(struct drm_ras_node *node,
+> +					struct drm_ras_retired_pages_info *info);
+> +
+>   	/** @priv: Driver private data */
+>   	void *priv;
 >   
->   size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
->   
-> @@ -68,12 +74,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
->    * Returns NULL on memory allocation failure, a dma_fence object representing
->    * all the given fences otherwise.
->    */
-> -#define dma_fence_unwrap_merge(...)					\
-> -	({								\
-> -		struct dma_fence *__f[] = { __VA_ARGS__ };		\
-> -		struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];		\
-> -									\
-> -		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
-> +#define dma_fence_unwrap_merge(...)				\
-> +	({							\
-> +		struct dma_fence *__f[] = { __VA_ARGS__ };	\
-> +								\
-> +		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);	\
->   	})
+> @@ -209,12 +272,17 @@ int drm_ras_node_register(struct drm_ras_node *node);
+>   void drm_ras_node_unregister(struct drm_ras_node *node);
+>   int drm_ras_nl_error_event(struct drm_ras_node *node, u32 error_id, const char *error_name,
+>   			   u32 value);
+> +int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> +			      const struct drm_ras_retired_page *page);
+>   #else
+>   static inline int drm_ras_node_register(struct drm_ras_node *node) { return 0; }
+>   static inline void drm_ras_node_unregister(struct drm_ras_node *node) { }
+>   static inline int drm_ras_nl_error_event(struct drm_ras_node *node, u32 error_id,
+>   					 const char *error_name, u32 value)
+>   { return 0; }
+> +static inline int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> +					    const struct drm_ras_retired_page *page)
+> +{ return 0; }
+>   #endif
 >   
 >   #endif
-
-Looks mostly okay to me. Just those few small questions to address.
-
-Regards,
-
-Tvrtko
-
+> diff --git a/include/uapi/drm/drm_ras.h b/include/uapi/drm/drm_ras.h
+> index 56e0588af5d5..834741da2459 100644
+> --- a/include/uapi/drm/drm_ras.h
+> +++ b/include/uapi/drm/drm_ras.h
+> @@ -12,12 +12,14 @@
+>   
+>   /*
+>    * Type of the node. The error-counter nodes expose reliability counters for a
+> - * hardware/software component, and telemetry nodes expose an interface for
+> - * reading and writing telemetry values to a device.
+> + * hardware/software component, telemetry nodes expose an interface for reading
+> + * and writing telemetry values to a device, and retired-pages nodes list the
+> + * memory pages that have been taken out of service.
+>    */
+>   enum drm_ras_node_type {
+>   	DRM_RAS_NODE_TYPE_ERROR_COUNTER = 1,
+>   	DRM_RAS_NODE_TYPE_TELEMETRY,
+> +	DRM_RAS_NODE_TYPE_RETIRED_PAGES,
+>   };
+>   
+>   /*
+> @@ -28,6 +30,21 @@ enum drm_ras_telemetry_field_mode {
+>   	DRM_RAS_TELEMETRY_FIELD_MODE_WRITE = 2,
+>   };
+>   
+> +/**
+> + * enum drm_ras_retired_page_status - Status of a retired page.
+> + * @DRM_RAS_RETIRED_PAGE_STATUS_RETIRED: The page is reserved and out of
+> + *   service.
+> + * @DRM_RAS_RETIRED_PAGE_STATUS_PENDING: The retirement is queued, but the
+> + *   reservation is not complete yet.
+> + * @DRM_RAS_RETIRED_PAGE_STATUS_FAILED: The reservation failed, and the page
+> + *   may still be in use.
+> + */
+> +enum drm_ras_retired_page_status {
+> +	DRM_RAS_RETIRED_PAGE_STATUS_RETIRED = 1,
+> +	DRM_RAS_RETIRED_PAGE_STATUS_PENDING,
+> +	DRM_RAS_RETIRED_PAGE_STATUS_FAILED,
+> +};
+> +
+>   enum {
+>   	DRM_RAS_A_NODE_ATTRS_NODE_ID = 1,
+>   	DRM_RAS_A_NODE_ATTRS_DEVICE_NAME,
+> @@ -73,6 +90,17 @@ enum {
+>   	DRM_RAS_A_TELEMETRY_ATTRS_MAX = (__DRM_RAS_A_TELEMETRY_ATTRS_MAX - 1)
+>   };
+>   
+> +enum {
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID = 1,
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS,
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE,
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS,
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES,
+> +
+> +	__DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX,
+> +	DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX = (__DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX - 1)
+> +};
+> +
+>   enum {
+>   	DRM_RAS_CMD_LIST_NODES = 1,
+>   	DRM_RAS_CMD_GET_ERROR_COUNTER,
+> @@ -83,6 +111,8 @@ enum {
+>   	DRM_RAS_CMD_TELEMETRY_GET,
+>   	DRM_RAS_CMD_TELEMETRY_SET,
+>   	DRM_RAS_CMD_TELEMETRY_LIST_FIELDS,
+> +	DRM_RAS_CMD_GET_RETIRED_PAGES,
+> +	DRM_RAS_CMD_GET_RETIRED_PAGES_INFO,
+>   
+>   	__DRM_RAS_CMD_MAX,
+>   	DRM_RAS_CMD_MAX = (__DRM_RAS_CMD_MAX - 1)
