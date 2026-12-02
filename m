@@ -2,115 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404C7606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F11606A336
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 14:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=awqEJIkf
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=yFcUNvs4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F7C710E9F2;
-	Wed,  2 Dec 2026 13:55:25 +0000 (UTC)
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com
- [209.85.160.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F6B610E5A2
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:55:19 +0000 (UTC)
-Received: by mail-qt1-f172.google.com with SMTP id
- d75a77b69052e-55b8cd4e2abso132002261cf.1
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 05:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ziepe.ca; s=google; t=1796219718; x=1796824518; darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pJeAp1VPeFadO8P6pmmzoViAn+qqZmuD47U4FofTomE=;
- b=awqEJIkfHlV0Ob+UIb4wAvVuzPfwc9fSrRxUFrq/CveMfKZqdvRpu3CKJwZG4y8cju
- 8sKkb+QlkZgMfApYCch4sM/byeblcHRwlWoN1lnv5DSaTXLkwFbsbSULX/b8S5N55tjc
- dS/I4QUio5/eW+TX3OqZG+NEmOX1ZLNXxdyh5/vSZbUUVtc2ftGqHCuU2Y/Ozzwv6kqa
- 0AmSdt9XyKTP0yg32XOTLvCc1AwYzWJGDTkOUcECwLcYCQbkFhfI4EeLcLVosbqKMZLy
- r7CX8W3q0NjNE913mK0+SE/uuPeSmu2VY3v0Zk3bsRta9nFyc5oT26qIPDDe/CDd22xy
- ZUHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796219718; x=1796824518;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=pJeAp1VPeFadO8P6pmmzoViAn+qqZmuD47U4FofTomE=;
- b=2KlVMH7gMg8088WBaDSQS27psniW5O4Sp9A4ssVxC2BYqOjtyzD5fWXMuWjEhRN2dR
- 3PLEnvlAu8q/XPvdsAaJWnOmaJXi7ix3wAyjY+env4fn5bS82OrIewF/1UFzS4+w99UU
- lPyLH1k26ogMRKfaf1sfnHxPaWXI7ZahhylYwBa3V0PUZDHsw2sc6Ap1POp5wJZRgnt5
- uUNNLe7TDuF3iC2ykruq4L60iRAONCOs5VJO5yu47hjGBM37U+q6NJyFVdPl/lvaRo+6
- M61u0EXXxQ9KJrL+BWeARKrS9VpULR1G1t5K8xX33UcMqPV7Me0qyeUMKw8fod7DW69K
- rpYQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEwSYcx19g90eCdkiNpCtubdFDDe8v6Ky8218IrrdCx2JSRF5rlKUkuGg9aecHDtulphpvUnkzu9Z4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+FYgECHfcEtNcPE14AYoPDeW3UXbbl7yKgU/bTzxvcdnzkqpMb
- ItDLPSW4/TVc73d31YMJb7cZyr8xQpPbrYPGNKf4d8z+bXoJzimfEU2x/6TdpuGaXGA=
-X-Gm-Gg: AZFdTZf57EG4AO6JxESkVYPNDEWQCnxINWoHrAhMTv3hPlAanPuSIjUOpRxk5PuPfsf
- Tk2J3D/Ak8SrqVcgy2F4s07OOTsFr9F4gmZR5c/LUaExagNlzgWYCtmRqVPsWSAkNrhPHb86FDf
- Ht7Yyb5MWQTvYiNTLjNS9fDgMVFiL7toGGpc5rVaEYLMw6gPhPuN1hEeTzEL+s7xHwYGsJ+DLUP
- jj5+en9JPtFFTFZ4fjXnids2hrcOUK3Wcl0s1TJcUc2c3lt7XzFGwcIKxSmBDLAgjyiuJhJEAWm
- TOydHxv3JosWzLHO4LruwWmsFwhxuJVmEPLjuH3TdOAYEE0hqD0Bb9uUZAmn94rlSHA1IFDirDU
- Jcniqp/bi1ynApZ6C41nHNzvaxftCJy55Z8a/+phdBJs+AFI5h7Dl+bRs8rG3GcWyvChxtvul8w
- Dsq1+1UEfyW4UMOHbL+cqY+/9W39ydr1UYRIRVGgXPSgW2b//z2dqU3SFX2xibiJ3lRK9P6FgqS
- Y1Zv3IqcY7XHxN6TQNwMnKkspb7k/hETYaikapmMVwfOatenypRozi8cUoNFGudscMQoFdn481h
- zoyY
-X-Received: by 2002:a05:622a:2609:b0:55a:df3b:38d4 with SMTP id
- d75a77b69052e-55d76b5b9b8mr723301701cf.75.1796219718275; 
- Wed, 02 Dec 2026 05:55:18 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55d7889f8b6sm342462761cf.28.2026.12.02.05.55.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 05:55:17 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
- (envelope-from <jgg@ziepe.ca>) id 1xYknl-00000003faS-0UWv;
- Wed, 02 Dec 2026 09:55:17 -0400
-Date: Wed, 2 Dec 2026 09:55:17 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
- treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
- Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261202135517.GF351887@ziepe.ca>
-References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E7FDC11220A;
+	Wed,  2 Dec 2026 14:01:23 +0000 (UTC)
+Received: from CWXP265CU008.outbound.protection.outlook.com
+ (mail-ukwestazon11020102.outbound.protection.outlook.com [52.101.195.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BAF7310E5A2
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 14:01:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cIRo3IcoHSqUfDjDdIRJRPeEOe5eRgDOVO+qrzJB/F08mbRyvXOuiPpy/Gih248En9V6HmILEowJtUxihJerO+9IUyTr3D6XKIgEUbkQetH7/DmlnFi/5Hf8l2rngVCI0sLAermFpbrzBxdIQwMWJGFn+TdfSgigi69P2J+t8Sk1jL9JJgqjgXVjyxvuMXel9vCWRGjAuYx8dEnfISfRM2JlRJYWybWD6WT3lLmU3VyY4EHAbzWA5sFE0qPuutPe2BWWr3Hz9pV5We18QkzIK1GYiORsmbxThD2akVmE8N6P8Pp1XPwbGScmk0hM/mH66ryNaGzhr/ccdNsmWQA3Fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
+ b=GZ/AZk6MX92exaNk8FTgxJHQtkSND3rL5vEaSTmLCL/WbMVNi/6nAQ1OiJSr7maK2mZLEZuKSaHPYUFpBjt+A2EDc/UJnbtXGvDyLYx/d4KtTzuSViVTdIrILbkryNuS8r878GCEx6JwpdgLNCSRk3UGXr7mPwXjCY0O5FbgZAY//IkXcZMojgWj/NfHql63wuFwM6U6ds2HC+os5oVEt9JEKvQzw8Napk6B+vAcskLrFevL8Id5TugdI4G0spSCpcJLM2g145FsW8cjQWnYQdfmUx6PkogKDalw1VRKCQqD+83BNM+moewIsCkeA6YCLeOhmQIUI0B+eIivT0Smuw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
+ b=yFcUNvs4nFywG7QdcV2JluTtYFOcLANGNxDKZ/UhISUHNGVgtv82OUVJlSsVfpr/yd7Ltl4lzdPVbJcf6mzokOfOymcCApXkh47jwG3hvv6ze+iGsO3O98+CRYsKUQCT1U/PFLklspw8UaJaaUWnDx/CJQj0zhDx+Sm/KKPzGSE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO4P265MB6154.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:27a::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:01:09 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:01:09 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 14:01:07 +0000
+Message-Id: <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
+Subject: Re: [PATCH v4 0/5] Rust VFIO PCI support and NVIDIA vGPU driver
+From: "Gary Guo" <gary@garyguo.net>
+To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
+ <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>
+Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
+ <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+ <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+In-Reply-To: <20261127224928.1511382-1-xinmengs@nvidia.com>
+X-ClientProxiedBy: LO6P123CA0049.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:310::9) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO4P265MB6154:EE_
+X-MS-Office365-Filtering-Correlation-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021130227099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003|261022115727099003|261028144727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: FrbClaKBd4OwEeQIijkKlEeL4y69B588OJ+pn439KlfLVCj+sZ+eTkFrJ0wSTf7zAwRYUmXd0AgVhXlQ9KbiZqJ4nIOxB173fQzenqgtrjfiSYkeSzj1nRpKb0qrN+VxB2oadx6rm2lrV1vfR5wYQmMLaZKiX+dR+fyVRQxOMuCGl9l77h4ipnOHFOdc2X8GBgEhF8OFyvR/7orn4Bb5SQSzoLLkKduR4z5rhNRwkj5bmxOUxX6ruSMgD0c25a4b/9EBBIBLcxkhstzt7qmkQdG2fJaovqjiguI98zlsfe+yVyoGMfkXcMQLMBQ+Q63l691VQD2vidGfoWWfhS4rxD8dKHRszBcknIRrPXmEqN1E3QYUzJvmrhJx/9e0LH08GDSSm3sgmDgCS+r5YO43lOON46R0zPGYHFYQJI45VetIjjGcfpLgEUNltZNQnxhp95nqGYylCfAlVKdOhuISsMFw9ttcchqVmn8A9hg0R/yO52u1FVhQZqAiCzqYixOfDYbz+21AvJ+tU0RTFmTy/fsHjnY3XN229RiO93q1VlZkfvFcKO+6Qpwy9XlUbkBCaG8cROtLqjCtaMmU7DIGSvcNcXo0unbq05Dnx9s5Ke0FUR8Vcn3tYPKMLNFTq9M6
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021130227099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SjVzUGd3RE1ya2dNTVJ2aFFmSmlSTDJmOWRoTmowNnNzcFduMG1MN1lKQVQz?=
+ =?utf-8?B?SG42dDZXU0lZTHZSMlArOS9iS04xdXlQcmE5bHpmMXB4VmJURUttZTNPU1Bu?=
+ =?utf-8?B?cERNZUVPTG12M1RXT2NpKy9GaE42WU5xamVTaVRUL2dEUXhXYjQ4dzRsT0Fx?=
+ =?utf-8?B?NVJxZys3amdWaFBWQytXalIvSy9XTnpJT0JDdiswRmJGbmRONXNNY2N4R29h?=
+ =?utf-8?B?S3RodTFMQlI4UE1YK0tqT1BjYkdxcUdRUXpHc0tZVWs4ZVEyem1LTDY4Mmx0?=
+ =?utf-8?B?NUFUSU42KzZTYjNxN0QxWk52Nk5uc3U2cnNBcVp0a2pUNDJva3hxaFQzTGJK?=
+ =?utf-8?B?Wkp0LzU5ZXBxYWJ2WmJzYk5sQmtQRmJaMVlVdFdTbjBoS1lHeDFyeThyNDFE?=
+ =?utf-8?B?NVNjZE1HUFR1VjZQOFp5eWplYzJpMWNkUHRzcGJWRjl3UWM0M0VDbk9QSmxj?=
+ =?utf-8?B?U2tNcEUwcjlDVmUzMHlBcDg3Y3RlWkNIY0JtdnpxVXFpL1JNMm0vUUpwUUVJ?=
+ =?utf-8?B?MytoS3JFeXNTcVVUSXlPM3ZPUXVTKy9YTkkycDV5L3kyZ09SMkx4d21GOGxI?=
+ =?utf-8?B?M1ZKQzBWWFpaRkgxNFYvb1F4SldqNzNkU0RLN0RNU3lESnlUbEE3QjVYeG1p?=
+ =?utf-8?B?L09qTzdEa0RxU09CanNYUU5TbzlGeTVLTUQ0ZnNINXpzcHJxUngxMm5kK0ZZ?=
+ =?utf-8?B?Q0hJRUx0Tm9aanEzYUpPRVlYVFd2RERGWmw0REpZTmVodytYaGwvQlhNT2tm?=
+ =?utf-8?B?QVNFbWw3ZmRuMUQ5ZmoxL3pvYTVPK3dLZVBEUHFGNElZUXRQRDBhNGZENHZG?=
+ =?utf-8?B?bFprMHJnc3o5cE5xNG8wcG1ueGREdWs3R0x4Zm0vekRibXR2UGIvMWRCNTZZ?=
+ =?utf-8?B?d05NYzR2eFNhSWpsZXBmcngxWlVCLzVsRnFLcDhKaDBIcCtMWElPNndBUkFB?=
+ =?utf-8?B?Q2xkd3VZdHkyL1RRV0ZOZWNPcmp5SUNDTWdQZWRVeGdrVWFqNW1HMXRCZ0s1?=
+ =?utf-8?B?U3lDa0RqcERFV2Eyd1BTVExzV2I1VFgxQkhreDhDRFRoV0JwYzNEb2dNTEVv?=
+ =?utf-8?B?RUw4bnNMc3RsU3hqL09sdVA4M090M09hcmt3M1dIRWNhYWlzMkxLZHdGV0pV?=
+ =?utf-8?B?QXc3UXhxUUFpNGVpUndjYnFaek8vV1FaTWhPRkdJTGZNMldSTCtLZzJTNDJN?=
+ =?utf-8?B?cHRmbEgrK3o5Z3hCazZZMXI3UCt3TTBXT2c3TUNIYzZWQVdJNTE4ZXJlSVhN?=
+ =?utf-8?B?UDd6bDhISHQyLzlMeHZHeXZMSmVtYzRkLzdUeEx1R1c5OS9VWjRhcmkzVVo4?=
+ =?utf-8?B?VGtvOE40Nnc2bVJ1Z1UrcDBRVFNsODZqL2FwSWxabGhBek5ZdGxzenpMT0dn?=
+ =?utf-8?B?dW1SM2dNK05FOE42b0UzQXViNHZNKzFSS1I1RkJhUERwM1E1TmFNelBKRWFa?=
+ =?utf-8?B?L3U1b2lCZFdWSXR5Y1lGK2pKa2NLOURoVXExWXpBV1gzZ2hHY2h0SzJQMzU2?=
+ =?utf-8?B?Mm5WQTFSTmlyWmx1RjJoM0dleEtUUHdVc3VYdXN0WXVLc1ZHVTQvVXZKUHVS?=
+ =?utf-8?B?NFdOR2VVMHczVWM1UUtYS3JVM01JSVVZSUVPeWEvbHFtRWVLa0trRittOE9B?=
+ =?utf-8?B?UGd1UEdBUll4Qk0vbHJPdWpFT0lnaFFqOE5WckNiQi9PSWk1WVhZQnlubytO?=
+ =?utf-8?B?VGRWVHZ4eXBSMGU1L0dMWmtFaGNIUDVBYWlxTmozSDFMa3hucmRsdUpOZjdy?=
+ =?utf-8?B?eXN2Wmh3QUJMUEkwM3RpZERwNVA2Z1ZPeFVZRm1XdmFDc1ExdzBLYmNYK2E4?=
+ =?utf-8?B?Ymw2a2FvbHFNNVo0UUt5NTVWdlF6dFF0NDNoWDRPZkFBMkJWeTkyS3N2UGNX?=
+ =?utf-8?B?SWNJWGN2SWtkeGk2UXBDVUNyU1ZoQXllNzFHV2xPSExYWUM5WWxVSDNvZUkx?=
+ =?utf-8?B?NlZNbU03NEJSdmgwdzZQR004WGxXeDRZcUxCNG1lVzNoSUJmbHIyM0dNOEwz?=
+ =?utf-8?B?QmdjZTJmM09yVU9tODQ0RE9QZC9MVUZlbGVGM0k5elFsQXpJZ0RRcFNHRUdv?=
+ =?utf-8?B?UU4vWWdwL2pybmNsWnhqNk1IRUtsOWxEKzdJTWo2VStpSkt1MUpaMjZXdDQ4?=
+ =?utf-8?B?WHZFS0x6Rm9rWnNCbEFSejcxdWsrUmVYajYxU1pRZFFPaTZ2R2kvcW55OExh?=
+ =?utf-8?B?SzdVS1dhMXRlREMyU3VjbWxDL042TCtMMFkwQTdsL3FtOTBOdWtWc1pjeTRW?=
+ =?utf-8?B?di9qRkN3MnVOM1JhSjlIeHhURy9RTzVKUHh2VWxnUDF0VWRoem9EVDVZdVR5?=
+ =?utf-8?B?VlkxajBXUU54UTFobzVJMEc0VlRMZ2piSW5qTkRkVWZMTWgzTytBZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:01:08.9437 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7R0iOELQdBRn22BpkOQ4DpYmxxZdab681pyEIXG/0tuIc1d/CHWc0pawfL54vzCrZjX18c9G4i98TfI1BgxibQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO4P265MB6154
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,56 +145,81 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
-> On 12/2/26 14:28, Jason Gunthorpe wrote:
-> > On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
-> > 
-> >> So what I'm hearing is that the exporter should be unmapping as a defense
-> >> against bad importers. I can definitely understand why that might be useful,
-> >> especially as some kind of debug thing, but I don't think we should be basing
-> >> the whole API design around the concept we can't trust importer to implement the
-> >> contract correctly. Especially as that defense might not actually exist in a lot
-> >> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
-> >> trust the importer got things right.
-> > 
-> > +1
-> > 
-> >> I also sense there might be a deeper belief that the mapping of a resource
-> >> (ie. the IOVA) is something owned by the resource rather than the user of that
-> >> resource. 
-> > 
-> > Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
-> > API is owned by its bound driver. In the kernel it is *never* owned by
-> > the memory object being mapped by it.
-> 
-> Yeah I think that pretty much nailed the disagreement.
-> 
-> IOMMU was invented in the first place because both HW as well as
-> it's SW driver is not trustworthy.
-> 
-> So for system memory the IOVA should be owned by the core memory
-> management and not the SW driver who wants to use it.
+On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+> This is v4 of the Rust VFIO PCI abstractions and the NVIDIA VFIO variant
+> driver [1]. The driver uses nova-core's typed SR-IOV PF interface to
+> create, reset and release vGPU instances while VFIO provides userspace
+> access to the PCI device.
 >
-> The same is true for P2P mappings where the exporter who provides
-> the backing store should handle the lifetime of the IOVA for an
-> importer.
+> Patches 1-5 of v3 were applied to driver-core-next, so this version
+> carries the remaining patches. Patch 1 adds the VFIO device handling
+> common to all buses. Patch 2 adds two VmaRef accessors for patch 3, the
+> VFIO PCI abstractions. Patch 4 publishes the typed Nova PF interface,
+> and patch 5 adds the NVIDIA VFIO variant driver.
 >
-> Letting the importer manage the lifetime is like putting the fox in
-> charge of the henhouse and IOMMU pretty much looses its purpose.
+> This series is based on driver-core-next. Patches 1-3 need nothing else.
+> Patches 4 and 5 also depend on v5 of Alok's vGPU manager series [2] and
+> can follow once it has landed.
+>
+> Runtime PM is still not part of this series. It will follow once the
+> generic Rust runtime PM support [3] and the PCI bus handling for it are
+> available. Until then, vfio::pci::Registration keeps the device runtime
+> active while it is registered.
+>
+> Link: https://lore.kernel.org/nova-gpu/20261119215046.2892839-1-xinmengs@=
+nvidia.com/ [1]
+> Link: https://lore.kernel.org/nova-gpu/20261124135937.18583-1-alkumar@nvi=
+dia.com/ [2]
+> Link: https://lore.kernel.org/all/20261124113555.2480381-1-beata.michalsk=
+a@arm.com/ [3]
+>
+> Danilo Krummrich (2):
+>   rust: vfio: add PCI variant driver abstractions
+>   vfio/nova-vgpu: add the Rust VFIO variant driver
+>
+> Simon Song (1):
+>   rust: mm: add VmaRef::size() and VmaRef::pgoff()
+>
+> Zhi Wang (2):
+>   rust: vfio: add common VFIO device handling
+>   gpu: nova-core: publish typed SR-IOV PF APIs
+>
+>  drivers/gpu/Makefile                    |  15 +-
+>  drivers/gpu/nova-core/driver.rs         |  34 +-
+>  drivers/gpu/nova-core/nova_core.rs      |   3 +-
+>  drivers/gpu/nova-core/vgpu.rs           |   1 -
+>  drivers/gpu/nova-core/vgpu/vgpu_api.rs  | 171 +++--
+>  drivers/vfio/pci/Kconfig                |   2 +
+>  drivers/vfio/pci/Makefile               |   2 +
+>  drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
+>  drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
+>  drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 418 ++++++++++++
+>  rust/bindings/bindings_helper.h         |   4 +
+>  rust/kernel/lib.rs                      |   2 +
+>  rust/kernel/mm/virt.rs                  |  14 +
+>  rust/kernel/pci.rs                      |  12 +
+>  rust/kernel/vfio.rs                     | 462 ++++++++++++++
+>  rust/kernel/vfio/pci.rs                 | 812 ++++++++++++++++++++++++
+>  16 files changed, 1930 insertions(+), 45 deletions(-)
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
+>  create mode 100644 rust/kernel/vfio.rs
+>  create mode 100644 rust/kernel/vfio/pci.rs
 
-It is a valid perspective.
+Which tree is this created against? This doesn't apply against rust-next,
+linux-next nor drm-rust-next.
 
-Obviously it is not what Linux implements, how the iommu subsystem is
-designed, or how the DMA API works.
+I checked that the status of all 4 versions of the series is "Failed to App=
+ly"
+on Sashiko so this series never went through Sashiko review.
 
-Nor do I think the difference in a monolithic kernel is as large and
-important as you are making it out to be.
-
-Jason
+Best,
+Gary
