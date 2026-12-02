@@ -2,58 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A29A606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267F4606A681
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=O25/gG8C
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=T3tNRSzw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7225A112D06;
-	Fri,  4 Dec 2026 07:59:47 +0000 (UTC)
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net
- [52.187.6.220])
- by gabe.freedesktop.org (Postfix) with ESMTP id 3341210E513
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:54:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
- bh=m4RECwAggg/TyT8pV5JP/DdvBHIlROOXcCKplBR0MDI=; b=O25/gG8CME0lh
- uYdiIhOBnOcjwBbZFY/M+6KulgKnW4kGwTnb+p3elm4Zkv6RAJJb8urI2r7RrKOk
- q9CIJhjApCuTtOFwlnpwSvmBAtVbX0PYHqFzqShuWecJ7ukds4HxYh4678tuZ574
- Nw20TIxBRqKZK69e2yZVeNQwo+vKlw=
-Received: from qaic_v2_final.eml (unknown [58.206.202.11])
- by web4 (Coremail) with SMTP id ywQGZQBXEwHR6g9r9QN0Ag--.23707S2;
- Wed, 02 Dec 2026 17:54:25 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
- Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian König <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] accel/qaic: hold dma_resv lock when mapping imported
- buffers
-Date: Wed, 02 Dec 2026 17:53:54 +0800
-Message-ID: <179620523445.1748.9890336734113660703@mail.zgclab.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 300B7112D0C;
+	Fri,  4 Dec 2026 07:59:48 +0000 (UTC)
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com
+ [162.62.57.137])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF2941121ED
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:41:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1796218894; bh=ztKCpPwZX3ovx8XyU2p/ZDXuh+AxSTZRnL4smx0qM5o=;
+ h=From:To:Cc:Subject:Date;
+ b=T3tNRSzwk5ZbA/ZKWDXzCkQTRxTX+YCGaKVUxj9ITDqJ9lcShV/kCd9k0D6oihGqH
+ JAtxsAqKQmRsPdwW7GRkw25T7PSIbbdxaJBSPgOzZtN+4RhvVemih1/jCk8wOXlNWg
+ rCi9dkf1GZMulhsy2deop5aV7sTy9RrKneMKdW+w=
+Received: from server36.. ([2001:da8:b000:6213:beb0:6a82:aae7:bc0b])
+ by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+ id A5E078A0; Wed, 02 Dec 2026 21:41:30 +0800
+X-QQ-mid: xmsmtpt1796218890tlugjn4o3
+Message-ID: <tencent_108E6BD0C2683FCD678A1B68C99A5CFFF806@qq.com>
+X-QQ-XMAILINFO: Nx5J06Esz7r7ltC7lyeslrm//T1+hMymGy9JzksxJeAZf6uET4eE8R5Ml4kxW1
+ KxIbwRjdK1fj4NWzZaCLIwOYBCWMPeRCl9AwzmZxktjW51TgPg8pg+CoCDca0AogVSTG/+2+iIFl
+ XYGDK7wa3pD1q5odrRxdswhyZ1OmInXgpVqRxQ7sFKWAej8lZMQIOoZmzeBZKfRaTPWXGYgOPGjS
+ 4iCAEQiGlfPhGgWtaQqgV84Rj0/YOS8jfc/nceWaxS4WIT+8MqdcRT4v00PjZe535RUydsLYtjOB
+ OAfXCKE0rV1T/jVTVlRc3mI/JVH6hIdfZofXvp4iaI2oJUlHBp2/zfuApinnZm802eMSffSJRx/J
+ KBpd6qFWVfTKaDRWL1NrhHCFwVIoB0L0/q0fGgYDBa2U6f6GKEPpsSEWjm8f/ZJFGb+51iUM+Pl0
+ e1t1IXToraEm+LMaqrUKqzttXR3i/xaNT4ED1sYPJ0RgS1yK8L8lNKqzcXaoaVlYlvLFvLZdObAL
+ 4+Q1rVlJb+DjzeEjQl+YsdKeEY/HJtMwb2sdHDhEMPjV1NtZaaiwHI7yOhWTpxllzmdKwAA6esf3
+ 5igObQ4b2QRMKBorTpW2QSEXnfdVyfWk4uPKyAIUvBhsoHc+I7j31jU13noyqAGJDXRk9iYXPCxe
+ hnfYjkg3r+c3LJHuwLYVc2usjTFLIqIgy3z6HDSmWSZHhnUs89uLde8IBIIDhPNbDabGc809WIZ9
+ +fV0VHWP0rV9o0efLnJurc7/++sYHnInYIoSWKrg8dAWE116ksnx9Qgguu6E+W7ThHfFe5pPxP9U
+ RT0uq4EjIZL16Dnh/KnToQkNoZuOu10Jaw7yKnGqTeM14IyBHbkdyFHsp6kRErbGkM6dDEDfs1Xa
+ Ka1DldPLHC26FOA6wVoHb79YvH4trbUw6rLgabds1/YBW5oK493pcXGntEVbZ0jlD38y0DWVAlx3
+ vGYz2282SypHau9EzpqQNB/kl6zkJHDggp7T40aSq8BrINRiJVm7BLUep2qnG7mDkXs6R7V5kmNu
+ YhedxHDtRtmgqJYSA4219Mw1Rz4UTKw4Rcw8H+PA7MM97Ufl+h0oIF3WbcMOC+GYwqBQinnga1sV
+ x+WgIr
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Syh-Xiong <1850029304@qq.com>
+To: airlied@redhat.com
+Cc: kraxel@redhat.com, dmitry.osipenko@collabora.com,
+ gurchetansingh@chromium.org, olvaffe@gmail.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org,
+ virtualization@lists.linux.dev, Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] virtio: Handle vbuf allocation failure in panic path
+Date: Wed,  2 Dec 2026 21:41:06 +0800
+X-OQ-MSGID: <20261202134106.2810523-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQBXEwHR6g9r9QN0Ag--.23707S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF15Gry8CrW7tw43tF1fWFg_yoW8uF4UpF
- WFgr9rCrZ0qrWUZFWUZ3yUGr1Y9w4Yk345uF4DJa4fZFn8WrnIqr18KFnxAFn8Wr9rAF90
- vr17uwn3ur9rAF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUPqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
- C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC
- 4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7
- IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4U
- M4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43Mx
- kIecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s02
- 6c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw
- 0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvE
- c7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
- v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x
- 07bF18QUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQQJD2sP2tohsQAAs3
 X-Mailman-Approved-At: Fri, 04 Dec 2026 07:59:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,59 +68,35 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qaic_prepare_import_bo() maps an imported dma-buf with
-dma_buf_map_attachment() and qaic_unprepare_import_bo() unmaps it with
-dma_buf_unmap_attachment().  Those are the locked variants: the dma-buf
-locking convention requires importers to hold the buffer's reservation
-lock when calling them, and both assert it via dma_resv_assert_held(),
-i.e. lockdep_assert_held() on attach->dmabuf->resv.
+virtio_gpu_panic_get_vbuf() does not check the return value of
+kmem_cache_zalloc(),so a failed allocation is followed by a
+NULL pointer dereference.
 
-qaic calls both without holding the reservation lock, so on a
-lockdep-enabled kernel every slice attach/detach against an imported
-buffer trips the lockdep assertion (a WARNING with a backtrace).
-
-Use the dedicated dma_buf_map_attachment_unlocked() and
-dma_buf_unmap_attachment_unlocked() helpers, which take the reservation
-lock around the map and unmap calls.
-
-Fixes: ff13be830333 ("accel/qaic: Add datapath")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
+ drivers/gpu/drm/virtio/virtgpu_vq.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Changes in v2:
-- Use dma_buf_map_attachment_unlocked() and
-  dma_buf_unmap_attachment_unlocked() instead of open-coding
-  dma_resv_lock()/dma_resv_unlock() (suggested by Jeff).
-
- drivers/accel/qaic/qaic_data.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index ee35e13091b3..1fd24418f6f4 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
- 	struct sg_table *sgt;
- 	int ret;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index d99fb9e326e8..0d7ae4447152 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -94,6 +94,8 @@ virtio_gpu_panic_get_vbuf(struct virtio_gpu_device *vgdev, int size)
+ 	struct virtio_gpu_vbuffer *vbuf;
  
--	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
-+	sgt = dma_buf_map_attachment_unlocked(obj->import_attach, hdr->dir);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		return ret;
-@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
+ 	vbuf = kmem_cache_zalloc(vgdev->vbufs, GFP_ATOMIC);
++	if (!vbuf)
++		return NULL;
  
- static void qaic_unprepare_import_bo(struct qaic_bo *bo)
- {
--	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
-+	dma_buf_unmap_attachment_unlocked(bo->base.import_attach, bo->sgt, bo->dir);
- 	bo->sgt = NULL;
- }
- 
+ 	vbuf->buf = (void *)vbuf + sizeof(*vbuf);
+ 	vbuf->size = size;
+-- 
+2.34.1
 
