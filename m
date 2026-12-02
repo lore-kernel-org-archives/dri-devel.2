@@ -2,128 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7341606A686
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 00:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF29606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 01:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfjDaBks
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMll4OsF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D050F10EB2B;
-	Wed,  2 Dec 2026 00:47:48 +0000 (UTC)
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com
- [209.85.160.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44DB610EB07
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 00:47:43 +0000 (UTC)
-Received: by mail-qt1-f181.google.com with SMTP id
- d75a77b69052e-53634b8328eso117057861cf.0
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 16:47:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796172462; cv=none;
- d=google.com; s=arc-20260327;
- b=NiKWm2KhXxi2aPYJfuaFdF1cC7POWMEyvpKpfivtmNIG2e3iViKSP9fy+QCqnPGjIp
- 08RJyzqYeixOTXOYlL4K3ciDbBMMFNoFcWJNJxfTVIDiu5K9JQ6fWyfK/LEQS2sO3Dnt
- I8H4avDScqrHpJst/xhgzJk171NNw94R94Q5QQGdz+HQKQ/yrtaAHcVVe5eyRYivzoyC
- x9ewFnhesoBpSifLeb9YPfwypDM6lSCWd15X5cTT3MZBwPoLB7CZDKpf/wbDRA8oYsxz
- SRSHub8sfYos1G0IeCCDBVLFxoaZEo45GSCEpALmxLBrK28VBSL4HgYHBJkFwVlMiRrI
- LL5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- fh=MCFg9GxLFdTE2XgIvUVjVueBr3S1aDSS/WNe68erGwE=;
- b=fHfy1WMEVnM900gHtB4J8+qVlKbAz76mv72ptw8YFc9FlCNUtOAkw1z1u3Kp2KTSpn
- kM+8rNfUJLkyGBji04rvemnZ8MkLqTruQJdp2PafAGH/X15LeCuKFSmcMFzcRAMIFfI3
- AIVVs5daW2a93QIgz9NXK6ibOvqW1e1GO6xjqa28HUh8uXrnsX00Eiq/uDoMnduvtqnO
- 9IUz2J9pAC+splQWO25rbtgPdsVvK8WAKH+bH+YzQO3kfFXpnHobYqsrwi+OF4D7aLxV
- bKq6eAt6bY7q5/oZ/sUfsQgWsyGptQd3MdM6x4rXtoTCaky9wTPH0TvgpMJJRNOFpiG1
- 2cyQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796172462; x=1796777262; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- b=CfjDaBks1ihOFjUcemVcgNcmRZ0zHYnVa97IXdLvOI+NTJPbTEVM3jns8fyOkvWBjM
- 2xUz4TmaqcJruMb9VGM6lZGGqEkrKyjj8DHo9TFk2HuprsGTMTsRj+VKyE+Y7cSZN8fi
- Yy96KsZE2425wMDzmj6BoDBZCJap63AADb75H5Zdzfq3nfgXSJLR59m9MP2WZBMmE/Yj
- HlA0yAfVTzj7XxnhovVanieDElKJ8d2pGF6h3mMjcPm23AD3KpJSHx3eJ4nkXWKpADl0
- dTVeO8EdKoz31DV+NcMbsoOmqtzL7Cn7Rcm2h/etdZZcRjTpxXcmg7Ib/CblA9o6aEIc
- nC8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796172462; x=1796777262;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- b=WZt58QEysBQZqeESrrgVLhX4S7pN0+EN/fUVkYkvU/SYRBmn9HZuBubJKSP8e02j/S
- Ds31hFnUcpw7vqBO2IXRMc/p6rRYA8iU0z2YZvUHUDGt2iwPrBoaAwq669rmlmxUidZl
- RSnSysfKRbr3nxp09WCwrugOGedcTlZPYWB4UPxtONtTclg5MRshRhxF9qeobvLMpeZ7
- aWQJLsmwrGm61Sc86UhiKbotZvuNaTPPzz2KW8tG+D1KnNyAzDzzR6NspGgeDuSgSErL
- XI39ovt57mJ4DDTYGOHf5MkcuhM+Ap4AMmEf2nRqSYhUWn6YglbqmZIXK1bwcQghTxzK
- tU5Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErG+VKQhhkh7UwMccYv5LVRUyM5Igc+TUrGl0gEocpfV9zoYW+6KFNbZYaJwyagExA6aDGEW/iZdsEg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9HUuzfZQS4y3yjAkFEPqqX8Pj1+yajzc/5A79/55Ya/cZRegqo
- UsGe7Hm2QmqGcqriKpag8f9ZcLctN4tsGTsUMKW4Qkga2WfDAPKPBKZrykyLIslneHTrDSFK1DN
- +9ofSUCv4IQRiKsKoxk3bKzdCKtx7dcU=
-X-Gm-Gg: AZFdTZf+UtrrOSS3jvCU2DqnTuTosRFFDKDPsut7S9xxz6kN6HNnw3wdUBTtlYv2wVe
- TY8LqBGBjHFTTnayw2rzWKFiQebhQQ7Vh9Kl2ABn22erhjL2F1K+Gx2aCfbbC3SIcyr1N8SonLe
- CXefQzZbHcJSSYBSPJM5JC7sd2jb4gCxLCBjr7VV6ZcjM6JIA3pt5TB/E//ZGQWSaTix01b42iv
- VNOuvFfGWGfAKW7CUKPsETjzJr8U4GzHkfWysvMSiLUiqBFDzaAYGcCEAZIENw9eQQcd9vnHntl
- RpAXSTMiR/zLsvxNvkvlFqKA7cHcoDtZQizrTjEyhzosVUwmNDDVBmALtZmV8zyjYAc2h9pmB+S
- nYTnDzqRTHL118Dj5Z6SZgbcF9rEe0J2O5KjFJLwgJ3ce2fC703IcTxqSETPv3kNvAIx5eKVisV
- Awxg76lZddBjORegJxBhV93w==
-X-Received: by 2002:ac8:6906:0:b0:551:53f5:7e4f with SMTP id
- d75a77b69052e-55d76a269eamr645222151cf.22.1796172462067; Tue, 01 Dec 2026
- 16:47:42 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <awT8prWsj11TBdmP@nvdebian.thelocal>
- <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
- <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
-In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Wed, 2 Dec 2026 10:47:28 +1000
-X-Gm-Features: Aa3M54qmUPEoBGH-IsZUx4oBESfv_rPJJ2QJl1jfdsOqORh1OzgdLVC_fx7cFcA
-Message-ID: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, 
- chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F49C10FE65;
+	Wed,  2 Dec 2026 01:03:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3514110E416;
+ Wed,  2 Dec 2026 01:03:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E5FC3441A4;
+ Wed,  2 Dec 2026 01:03:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D3B1F00897;
+ Wed,  2 Dec 2026 01:03:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796173411;
+ bh=jklcOFd7SqdKJrPvdFgcNr7gWav7rOwSf5vKsftEYi8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=HMll4OsF/HrblZWq5NpIWFG4B0/RmTY7oCopbRasg4KRiLK2JhIcAMs74Enln63ds
+ 7hxMhObtXBmWGD4U3ZaFS9NcWD3BFBreOWjT8m3YHmykRhm9YtMQ9DoS4yvoS95UDD
+ E4ZxEvbpdZCr5iSh5n/4+0fuNqJj16bT6eWNB4VholIkUN9Yg5ueAE9Fn7DUI8NyFB
+ eu8kdu+ZhzkPgXP/u57U/mnGUdbQDj4rmpolVGwUVtwn5iQGU64zJVIZV7sShMZN+D
+ 57g0IdPUDpbCYyBTsUpcuUmebUPjld/qK/0Dw0jZSW8mfgZiOvAm8cN1+Tcd4Mz5BO
+ AVbtiSlXKCoQw==
+Message-ID: <sashiko-outbox-244562@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 30/33] drm/xe: Finalize defrag-IOVA moves with
+ post-copy job
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261201234915.3305331-31-matthew.brost@intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-31-matthew.brost@intel.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 01:03:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,124 +49,257 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, 1 Dec 2026 at 23:25, Christian K=C3=B6nig <christian.koenig@amd.com=
-> wrote:
->
-> On 12/1/26 10:33, Alistair Popple wrote:
-> > On 2026-12-01 at 19:11 +1100, Christian K=C3=B6nig <christian.koenig@am=
-d.com> wrote...
-> >> On 12/1/26 08:13, Alistair Popple wrote:
-> >>> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote..=
-.
-> >>>>> The problem is I can't figure out how to build that low level API.
-> >>
-> >> Seconded.
-> >>
-> >> I can give you quite a bunch of requirements based on what the high le=
-vel DMA-buf API and uAPI has on functionality and based on what I have seen=
- on use cases in the wild.
-> >
-> > I think a bunch of requirements would be helpful, because they've kind =
-of been
-> > scattered across threads at this point and I concluded it was kind of i=
-mpossible
-> > to build given the constraints.
-> >
-> > In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need =
-is the
-> > physical address. That is the vendor agnostic thing below but providing=
- that has
-> > been consistently NACKed and I can't see how you can make any low level=
- API work
-> > without having the physical address.
->
-> Yeah good point, let's start with that one. There are multiple problems w=
-ith using physical addresses.
->
-> First of all a physical address is only what the CPU can see, but there a=
-re a lot of use cases where you need to access resources the CPU can't reac=
-h. For example hidden device memory or even system memory where the CPU int=
-entionally has no address for because of digital rights management reasons =
-etc... Taking a look at all the use cases I have seen I would say that DMA-=
-buf actually contains more non CPU accessible resources than CPU accessible=
- ones.
->
-> Then especially for PCI a physical address is only halve the information =
-you need. The importer can also need additional info to stitch together the=
- TLP, like SH, snooping bit, atomic access ops etc....
->
-> Then there is the reason that we have seen a tremendous amount of cases w=
-here importers abused the physical address and/or struct page pointer which=
- was unfortunately accessible through the SGT. To be honest I can't count t=
-he number of CVE entries given to such bugs.
->
-> There are some use cases for KVM for example which need physical addresse=
-s, but to be honest they look like corner cases.
->
-> Ideally even the exporter shouldn't work with physically addresses I thin=
-k. For example even when you have a PCI P2P API which fills in your mapping=
- it should work with PCI BAR, offset and length and and not a physical addr=
-ess into the BAR.
->
-> > I know in the past you've suggested passing all the importer context th=
-rough to
-> > the exporter, but that is also a complete non-starter. It lets arbitrar=
-y drivers
-> > implement the mapping wrong and likely get all the life-times, which be=
-long to
-> > the importer, wrong. So until we can solve that I'm not really seeing m=
-uch of
-> > way forward here.
->
-> WOW, wait a second. With the exception of the old interface which pins th=
-ings down the lifetime of the mapping belongs to the exporter and not the i=
-mporter!
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/xe: missing kernel fence wait for preempt VMs in
+  xe_bo_trigger_rebind()
+- [High] drm/xe: missing dma-resv fence dependencies in
+  xe_bo_defrag_iova_copy()
+- [Medium] drm/xe: premature defrag list removal in xe_bo_move() on
+  defrag move error
+--
 
-I think this is clearly where the divide is. I'm with Christian here,
-the exporter allocate the resource, then it owns the lifetime of the
-resource. In order for it to have complete ownership of the lifetime
-of the resource it needs the ability to remove the resource from other
-users (i.e. importers). If the exporter wasn't to free some pages, it
-should have all the information necessary to do so but traversing a
-list of places the object has been imported and a method to forcible
-unlink it from that side.
+commit a09033f4b293c49cfeeb973f5688f58056145822
+Author: Matthew Brost <matthew.brost@intel.com>
 
-This directly conflicts with Jason's idea that I'm not giving
-exporters the importers iommu_domain. I think we have to break this
-deadlock to move forward.
+drm/xe: Finalize defrag-IOVA moves with post-copy job
 
-I think I'm still with Christian though. I think you need to export a
-"dma-buf" with a list of supported both platform and device specific
-types that it can be imported into.
+This commit wires up end-to-end defragmentation for IOVA-mapped BOs by
+copying only changed pages into a packed temporary mapping, transferring
+the IOVA reservation to the new TT, and running a post-copy job to relink
+changed pages at their natural offsets without marking the BO evicted.
 
-Then the importer has to give the exporter the "dma-buf", the type of
-import and a set of meta-data about the type so the exporter can
-create the mapping and track it, so it can clean it up later no matter
-what the importer does. The exporter owns the lifetime of the object
-and all things created from it. The exporter then gives back to the
-importer a result of per-type meta-data.
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 1a02fe407d78a..db9a0c7bd44e0 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
-for dma-buf the import meta-data is the struct device, the output
-meta-data is a mapped sg for  that device.
-for PCI P2P, import meta-data might be just the PCI address of the
-importer, snooping, atomic access?, maybe we validate it can be
-reached, but then we return PCI BAR + offset/length lists.
-for iommufd, import meta-data is the iommu_domain, the exporter maps,
-and hands back the correct table of addresses
-for UALINK, import meta-data is some ualink handle, and the result is
-some other ualink handle.
+[ ... ]
 
-The common theme being the exporter has enough information to always
-be able to clean up anything it exported.
+> @@ -1181,6 +1302,159 @@ static void xe_tt_iova_transfer(struct xe_device =
+*xe,
+>  	old_tt->use_iova =3D false;
+>  }
+> =20
+> +/*
+> + * xe_bo_defrag_iova_copy - Run an IOVA defrag move with a packed copy m=
+apping.
+> + *
+> + * Only the changed (non-borrowed) pages of @new_tt are DMA mapped, pack=
+ed
+> + * contiguously into the front of its reservation, the GPU copy blits th=
+em from
+> + * the old tt at natural offsets, and a post-copy finalize job adopts th=
+e old
+> + * tt's full reservation and relinks the changed runs. Returns the final=
+ize
+> + * job's finished fence (the fence the move waits on), or an ERR_PTR on =
+failure
+> + * with all partial state unwound.
+> + */
+> +static struct dma_fence *
+> +xe_bo_defrag_iova_copy(struct xe_device *xe, struct xe_migrate *migrate,
+> +		       struct xe_bo *bo, struct ttm_resource *old_mem,
+> +		       struct ttm_resource *new_mem, struct ttm_tt *old_tt,
+> +		       bool handle_system_ccs)
+> +{
+> +	struct ttm_tt *new_tt =3D bo->ttm.ttm;
+> +	struct xe_ttm_tt *new_xe_tt =3D container_of(new_tt, struct xe_ttm_tt, =
+ttm);
+> +	struct xe_ttm_tt *old_xe_tt =3D container_of(old_tt, struct xe_ttm_tt, =
+ttm);
+> +	struct drm_sched_entity *entity =3D
+> +		xe_dep_scheduler_entity(xe->mem.defrag.iova_sched);
+> +	struct xe_iova_defrag_job *job;
+> +	struct dma_fence *copy_fence;
+> +	struct dma_fence *fence;
+> +	struct xe_tt_iova_copy copy;
+> +	bool packed =3D false;
+> +	int err;
+> +
+> +	xe_assert(xe, new_xe_tt->iova_eligible && !new_xe_tt->use_iova);
+> +	xe_assert(xe, old_xe_tt->use_iova && old_xe_tt->iova_linked);
+> +
+> +	err =3D xe_tt_iova_copy_init(new_tt, old_tt, &copy);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	if (copy.nr_changed) {
+> +		err =3D xe_tt_map_iova_copy(xe, new_tt, &copy);
+> +		if (err)
+> +			goto err_copy;
+> +		packed =3D true;
+> +
+> +		copy_fence =3D xe_migrate_copy_defrag_iova(migrate, bo, old_mem,
+> +							 new_mem, old_tt,
+> +							 copy.nr_changed,
+> +							 handle_system_ccs);
+> +	} else {
+> +		copy_fence =3D dma_fence_get_stub();
+> +	}
+> +	if (IS_ERR(copy_fence)) {
+> +		err =3D PTR_ERR(copy_fence);
+> +		goto err_unmap;
+> +	}
+> +
+> +	job =3D kzalloc(sizeof(*job), GFP_KERNEL);
+> +	if (!job) {
+> +		err =3D -ENOMEM;
+> +		goto err_fence;
+> +	}
+> +
+> +	job->dep.ops =3D &xe_iova_defrag_job_ops;
+> +	job->xe =3D xe;
+> +	job->new_tt =3D new_tt;
+> +	if (packed)
+> +		job->copy_iova =3D new_xe_tt->iova;
+> +	job->copy_bytes =3D (size_t)copy.nr_changed << PAGE_SHIFT;
+> +	job->copy =3D copy;
+> +
+> +	err =3D drm_sched_job_init(&job->dep.drm, entity, 1, NULL, 0);
+> +	if (err)
+> +		goto err_job;
+> +
+> +	err =3D drm_sched_job_add_dependency(&job->dep.drm,
+> +					   dma_fence_get(copy_fence));
+> +	if (err)
+> +		goto err_job_init;
 
-If neither side gives on this I think it will continue to be stuck.
+[Severity: High]
+Does job->dep.drm also need dependencies on bo->ttm.base.resv
+(DMA_RESV_USAGE_BOOKKEEP) when copy_fence is dma_fence_get_stub()?
 
-Dave.
+For non-fault-mode VMs, xe_bo_trigger_rebind() does not synchronously
+wait on DMA_RESV_USAGE_BOOKKEEP fences.  When copy.nr_changed is 0 (or on
+integrated platforms with Flat-CCS when all data pages are borrowed and
+only the trailing CCS backup extra_pages changed, so __xe_migrate_copy()
+creates no migration job and returns dma_fence_get_stub()), copy_fence is
+already signaled and carries no bo->ttm.base.resv dependencies.
+
+With no unsignaled dependency on job->dep.drm, xe_iova_defrag_job_run()
+unlinks and relinks xe_tt->iova immediately, and the ghost object created
+by ttm_bo_move_accel_cleanup() tears down old_tt and frees its
+non-borrowed pages while prior GPU work in bo->ttm.base.resv is still in
+flight.
+
+[ ... ]
+
+> @@ -1574,12 +1849,25 @@ static int xe_bo_trigger_rebind(struct xe_device =
+*xe, struct xe_bo *bo,
+>  		dma_resv_iter_end(&cursor);
+>  	}
+> =20
+> +	/*
+> +	 * A defrag move that reallocates IOVA-mapped backing preserves the
+> +	 * device-visible addresses: the IOVA reservation is transferred from
+> +	 * the old to the new tt, so the existing GPU PTEs stay valid and the
+> +	 * BO must not be marked evicted (the rebind paths in xe_exec_ioctl()
+> +	 * and preempt_rebind_work_func() would otherwise needlessly rebind).
+> +	 * Preempt fences still need to be triggered, and fault-mode / L2
+> +	 * flush-optimized configs still need a TLB invalidation below, so only
+> +	 * the eviction marking is skipped.
+> +	 */
+> +	defrag_iova =3D xe_bo_defrag_use_iova(&bo->ttm);
+> +
+>  	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+>  		struct xe_vm *vm =3D gpuvm_to_vm(vm_bo->vm);
+>  		struct drm_gpuva *gpuva;
+> =20
+>  		if (!xe_vm_in_fault_mode(vm)) {
+> -			drm_gpuvm_bo_evict(vm_bo, true);
+> +			if (!defrag_iova)
+> +				drm_gpuvm_bo_evict(vm_bo, true);
+
+[Severity: High]
+Can skipping drm_gpuvm_bo_evict() here allow a preempt-fence-mode VM to
+resume or start GPU execution while the IOVA defrag copy and
+xe_iova_defrag_job_run() are still unlinking and relinking IOMMU mappings?
+
+For an external BO (bo->vm =3D=3D NULL), ttm_bo_move_accel_cleanup() instal=
+ls
+the finalize job's fence into bo->ttm.base.resv (DMA_RESV_USAGE_KERNEL),
+not xe_vm_resv(vm).  Previously, marking vm_bo evicted caused
+preempt_rebind_work_func() to rebind the VMA, which chained
+bo->ttm.base.resv's kernel fence into xe_vm_resv(vm).  When
+drm_gpuvm_bo_evict() is skipped, no rebind runs, and
+preempt_rebind_work_func() only waits on xe_vm_resv(vm) before resuming
+execution:
+
+drivers/gpu/drm/xe/xe_vm.c:preempt_rebind_work_func() {
+    ...
+	/* Wait on rebinds and munmap style VM unbinds */
+	wait =3D dma_resv_wait_timeout(xe_vm_resv(vm),
+				     DMA_RESV_USAGE_KERNEL,
+				     false, MAX_SCHEDULE_TIMEOUT);
+    ...
+	err =3D resume_and_reinstall_preempt_fences(vm, &exec);
+}
+
+Similarly, if the IOVA defrag move starts before the first compute queue
+is attached to the VM, leaving vm->gpuvm.evict.list empty means a
+concurrent xe_vm_add_compute_exec_queue() sees no pending eviction or
+rebind and does not signal the new queue's preempt fence to wait for the
+in-flight move.
+
+[ ... ]
+
+> @@ -2602,9 +2898,16 @@ static int xe_bo_move(struct ttm_buffer_object *tt=
+m_bo, bool evict,
+>  		fence =3D xe_migrate_clear(migrate, bo, new_mem, flags,
+>  					 ctx->interruptible);
+>  	} else if (has_defrag_old_tt) {
+> -		fence =3D xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
+> -					       ttm_bo->defrag_old_tt,
+> -					       handle_system_ccs);
+> +		if (defrag_iova)
+> +			fence =3D xe_bo_defrag_iova_copy(xe, migrate, bo, old_mem,
+> +						       new_mem,
+> +						       ttm_bo->defrag_old_tt,
+> +						       handle_system_ccs);
+> +		else
+> +			fence =3D xe_migrate_copy_defrag(migrate, bo, old_mem,
+> +						       new_mem,
+> +						       ttm_bo->defrag_old_tt,
+> +						       handle_system_ccs);
+>  	} else {
+>  		fence =3D xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
+>  					handle_system_ccs, ctx->interruptible);
+
+[Severity: Medium]
+If xe_bo_defrag_iova_copy() fails and jumps to out, does the unconditional
+xe_bo_defrag_update(bo) at the end of xe_bo_move() drop the still-fragmented
+BO from xe->mem.defrag.list?
+
+At the out label of xe_bo_move(), bo->ttm.ttm still points to the newly
+populated beneficial-order TT, while ttm_bo_handle_move_mem() only
+destroys that TT and restores bo->ttm =3D bo->defrag_old_tt after
+xe_bo_move() returns:
+
+drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_handle_move_mem() {
+    ...
+out_err:
+	if (bo->defrag_old_tt) {
+		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
+		ttm_bo_tt_destroy(bo);
+		bo->ttm =3D bo->defrag_old_tt;
+		bo->defrag_old_tt =3D NULL;
+	}
+}
+
+Because ttm_tt_is_beneficial_order_failed(bo->ttm.ttm) is false on the
+new TT, xe_bo_defrag_update(bo) sees xe_bo_needs_defrag(bo) =3D=3D false and
+removes the BO from xe->mem.defrag.list before defrag_old_tt is restored.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201234915.3305=
+331-1-matthew.brost@intel.com?part=3D30
