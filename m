@@ -2,25 +2,24 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58504606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86939606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cmTcCMOp
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bIJEopRA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B13B910FF23;
-	Wed,  2 Dec 2026 08:36:15 +0000 (UTC)
-Received: from CH1PR05CU001.outbound.protection.outlook.com
- (mail-northcentralusazon11010016.outbound.protection.outlook.com
- [52.101.193.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D105A10FF23
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 08:36:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E502610FF2A;
+	Wed,  2 Dec 2026 08:36:26 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012059.outbound.protection.outlook.com [52.101.43.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 88FE110FF2A
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 08:36:20 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=w24zCmi4YSjY8FQ4TdeBWK2c8zXgCUIjmnpGM5TCcTpk7fqsYzCpbzm0vI7/lgy0Y1IzGyP7h+VTN3thCLvQOyDjivqbE8YvSsod4dxpy7FGi/nf/VG1fDsqTFdifE1rBSyj2tCHQp3GPgMfLjoJzyY9NBM/ksI9+oloI3WR1McXezUQNllzuj8QxfTTH92z0KGqS5r9sY+oEK71nBbTdjAPvTQFwlpuCrZeQdlGX/xeFvptwdZlqnoG2QG+Kaa7nWQqq/xjj8teZPiqMGwGSj1K0SbDrAyLAFGA5HnZHrIosHlyBKqBg6kcbBlKtldWDBj9CL4noUGI6TwOJxz8Kg==
+ b=ogSfNnDEtwCvy0cIpHGfndgrbnEjobnGIDZuJFONYs9SVJgMVGtUxOU4QC+jDX3zJGx5wMdVwUrDUdQi/rVu2XOszF0MY87zIYkrm/WqV/tN7CZyIo2Tb58cMhGzVRfmv9KFsu5TizgxXMX8gPwjWnr6ACLGlseBYLCEcJpmDFi7jcU1reLGoPSs+OhPlaKvRxf3ol7MH6cHsF76h07ZAR/QB3v3JpzKa9ivZZiMGOdPGlsVNv8GoIDU91a1yLrl7gtEkMpwenseNvN6sdmOuqBKkkLPuH99i0FX+fgK6SFGsvuIBNVgh7ihZwpgxjPjZEKGrmdqnXtp+fkeZSg6aw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4ilu0cx2UnJAAl76CcvbnWR7DayGMpSgmSFqEe2W7Jo=;
- b=nArgl67qAIEeJxpGDt1cODjUnyKpQLqPVajMK0roaS4i2wkZKeRKd/LUNg+o4I0cY5hC7krEIF42lpDQ1bOcsPEASO2+oDFzY5crbbW+fPe9WGHi8wj5wyPqoDUZULTtpmfA19m0xfl3OHUlu1nlI2vgJonvVbi+1moLsIF91oaTuqt5qOV8KrNJwHqwh6eYaKVff6LDFLr76Pk86+OETR8N6Z5M6Xrge3yap9fv3l6Npj0yFl1fEGArSoZgkHUG8Gy0NQKGcgy4EF0fvkVtQSy3uXrqiT6KQiQlOf8fJAMcBpy0PpeWuTQqWQxLFSG5gQp/kGmDBUCF0BUg//X5hg==
+ bh=RRVXEZc6bvV4cRdEMdPsEzXPNyrkHgtAmZJWyn6YFGo=;
+ b=xFEtJQlfELo4XgRfrmpViqwh4uddl5qCDpHANV1/LBTWzrTo6hynmlBXX3lG4K9BAg220ig1R1nQZfnnAJH0+9pjoaS8zjuvUFIm9SQ5YeZ3PmpGoyadEttWqt3gg0UUjz0w9AcxWOSEV/eMZ6WtZlyuHXircd4LDzQIGgiRJ9pQes56/PbxoesmpDDldfdVpdyjGY7a0V76MvqoFKjU4b3xPdLfBDuaqmvlLJ955LAOf7ifuBhIJ0Ld8XyilGcQlgmKd8ni9umikOG1tYvE4sUIPIhKaRks7MGxlbIjm8DIQYANv6aYqwWUbyyYa6L79lui/gR/yeHN/XRRH1G3NA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -28,18 +27,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4ilu0cx2UnJAAl76CcvbnWR7DayGMpSgmSFqEe2W7Jo=;
- b=cmTcCMOpXOj8swG6im903hCM1Sm2GNJnzlubt6TA2LwG2KJ+oNVRnSUlKeE31YPTrRxNe8jYEVUfl0isabr1EhRy7dONnu5Qr0Il8FtK4u1C7x6zYiKzfcCBXXQg83JJjV2HtKkzkJXrHZzX++vCG9+4Y2f9uL1y5vTshH5Y4MduHMl2D48iVNzh368QRtKbsPbuUvWCcvsAfKkC77Xls6QKMksYzCmw+ctXxSLt000w4t8ZxMx4WAOGxoHnKcOR+gg1WP6Y4dfdcEeGR3bLqYFdqoSh0zxI0qP6DnjJ5yWq+2Z7wQiAUtuJbf/DyrlARl0BhKAZqZUppV4yj9rbNg==
-Received: from SJ0PR05CA0077.namprd05.prod.outlook.com (2603:10b6:a03:332::22)
- by BL1PR12MB5827.namprd12.prod.outlook.com (2603:10b6:208:396::19)
+ bh=RRVXEZc6bvV4cRdEMdPsEzXPNyrkHgtAmZJWyn6YFGo=;
+ b=bIJEopRA/xqe28K0tzes5rX7IfQWbnZSs4WJY5mXea5KJe1vwdFghK2NnveBS/Efdbh24Yxzd1xgzCH4XHsI/wPHv/pPiO+i+K1ISRzca2N3h4bxdxr/Ij8mANb52+yrtx8UgCUHxiCho0Ym6QlPjZFdH81BkKWiRGRf3Y7MPfom6gq+G/z24u4SO6RV2Wglex506RHrJ2oEExcfGNPMipPp2ZuTlbxk0sqerOmW+HUp+enhtksoV+q1LaMm3AbXvddobwZ/U+OwGcUu9A20/oEEHU0otzdWSpyBAYyKbHq+O29v6gMLeqMWbKFCHk5oBtEO00N98T5akLwAouWsbQ==
+Received: from SJ0PR13CA0085.namprd13.prod.outlook.com (2603:10b6:a03:2c4::30)
+ by SA0PR12MB4400.namprd12.prod.outlook.com (2603:10b6:806:95::13)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 08:35:59 +0000
-Received: from BY1PEPF0001AE1D.namprd04.prod.outlook.com
- (2603:10b6:a03:332:cafe::50) by SJ0PR05CA0077.outlook.office365.com
- (2603:10b6:a03:332::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.4 via Frontend Transport; Wed, 2
- Dec 2026 08:35:58 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 08:36:15 +0000
+Received: from BY1PEPF0001AE1C.namprd04.prod.outlook.com
+ (2603:10b6:a03:2c4:cafe::6a) by SJ0PR13CA0085.outlook.office365.com
+ (2603:10b6:a03:2c4::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 08:36:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
@@ -48,17 +47,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- BY1PEPF0001AE1D.mail.protection.outlook.com (10.167.242.106) with Microsoft
+ BY1PEPF0001AE1C.mail.protection.outlook.com (10.167.242.105) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:35:58 +0000
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:36:15 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:35:46 -0800
+ 2026 00:36:00 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:35:32 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 00:35:46 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -78,10 +77,10 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v6 15/34] gpu: nova-core: gsp: cmdq: gmc: add types for
- variable-length payloads
-Date: Wed, 2 Dec 2026 13:58:39 +0530
-Message-ID: <f427c2e3dacc3b03e2641fa86bbcb1a44e30267c.1796191007.git.alkumar@nvidia.com>
+Subject: [PATCH v6 16/34] gpu: nova-core: gsp: add the vGPU commands to
+ GmcCommandId
+Date: Wed, 2 Dec 2026 13:58:40 +0530
+Message-ID: <617cccef5b6c56c4aa630762a3aae6cd301c5a69.1796191007.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
 References: <cover.1796191007.git.alkumar@nvidia.com>
@@ -93,29 +92,29 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1D:EE_|BL1PR12MB5827:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3fffb70a-a841-488f-c36a-08df504f49fa
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1C:EE_|SA0PR12MB4400:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2ec533f3-3871-4b14-09bd-08df504f540b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|23010399003|1800799024|7416014|36860700016|376014|18002099003|22082099003|3023799007|56012099006|10067099003|11063799006|5023799004|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: HRpeco3F1+8YwBfrltm6i4JqrzPmvk4WfWO/kOgOFPFmDByGR/D9jMklTIVcEln+QucE9optO3917eV8OTkT5x/WVLeFasRcQ/YVrLcPqBVIyb7MAX2Hy4Qy0ULjAUzIl5qmb8bWHWc8wQTlNqNCbdXFCkMx4dLYdbvcH5Fo8KQIdTc9eDtjgAP9bqToXH4iisrkpZ/5O2aZbJWd01zCGkctJ1ZzlDE3hi7PGXSVIR30+qtz5MSFkAEjc7h7CA22BkgoejE9n58hXGkkPICsWfxyA6bTBh+a9yvmWvySldGZHilHrtYkQJXD6Qhi273YCOY9Nd7HFpbtWgtiudJdAq0g3rZLCwOGIRLhwMfB+cKDQX8L5hAPDEX8Kv0CLctFpsILiqSCXgemNV/sPocCO2pTGmLi+y6SRSPmm5Tj0Wd4hfKXZc3g2AvZjKHUKGVpKKeVQtoPVaHZwmjmCHEtjwLZyuZlVQalACORMVA09EzyvrlDyr0usFxB50YUyPxCW1wpHfK4xEBNZT8HZxy2pOSjvE0A96BBzQdqcGY0/HUgX2o9Qdc+t+XBzxD6eevDsrBSX2B4lBjhOdcFYK7MhojFSlUeKPm3w15nXlduO8e99Ue5u3d/Vj1xfwMc2LpcmUBjvOj2N3ydelGs7oti7Bz3DgbVULnA/xG1Q13oD5azwIFL/wy3zi5RCtDghjHeqsmtXMXz/QLpkUKr7M2VSw==
+ ARA:13230040|1800799024|7416014|376014|82310400026|36860700016|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 6Bhv02ZPbW5cULGinfjD4wHqzLcmJUcBXzg3bM4klu8jDfCNLRPOuc27vu9giNIuPnTVZ1Cw9c2fIQe9AE4Z/bLQY8BRwZns6d5tr6H3jA6qNrYY/4Kk/l8RGCwEiUmYS/nFC40FyJRsFQZ2Aanivsy719CVOkhup4fgeV594m3KceQscCYl0M4EUrvnYdbP6Pz20KMMSmts0+AKMaWiVD5piajly9iOdVvQj5FA89n/ZOOOzOGPKAXHs4yiqXr36/ScNqA4xijaEuRwvUcd/CY68LpSAEuOjgeCUgnW5l3a8SaEM5ZegqQ2+P1xVWe7rZxJBWMV+cUCZKZG3IkwMVf+y5Wpw1W/LIZSlWeervljWZEqBVhn55vsrnW/5u7CMAm0zfRXPoagmd60JXu3JJLFT3FHz48qc4b4A4aW5Ll5i6KZFYS8/sOyKl7YetXL5lbYN5ujedi8zh+Vi8fkrKVe7Og1TFDO0lXhK4H8pVvtjk1mUAESTz+6kzbQLBcgz6Q/vw3baTUUgKfXRoLl0lKZPPfm3vdBa78HrzBL7YlpOfQL62E+0rfMwId1YhrLmyqSfbXqHWVz/K90PjtFhC/kcMBKyiX+Mt85IPKl2mrE8YzZwe7k+KmRNb7804rcxkfGnuIHlHqcUY7VadRbgwGC1T83iZApzwKM3MZrqHwJi9rWAGF1MPdpq5AEebqE/Y9LALqABZX4utcka4ADpg==
 X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(36860700016)(376014)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(11063799006)(5023799004)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003);
+ SFS:(13230040)(1800799024)(7416014)(376014)(82310400026)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: jjbWXoGdY1jdsycMdOl6FjMoDmQkSSx1kfTkQIzimOLUIWnhcCEktlcI196tNhZ6IbZTwFjQsYfesH+FStEryW6cmOyeTySXK3iRG9OtWqX7aAr/PSbfeGaaE39dpePG71TU7WYL7Uhl5IiLP555sq3BTZMtYEaUlmERdtwgP/FnUvOWeynvy5I76+9kVluNxpVR5/kZMSVLFCokwe6WBf9e1ojowLt23X/4jtHFhBVlyBb3aLNRIypQxQkxfP/U3Og4wegqsN9j3I0YsmKlM4xEDAKbyLX7mJuEkGN823fN5hmmgDlBgk4/PhpOuUYkVg8Bftk1TbZioismfgM1b1e30m/ufG46XlzYK1a4c0v46XdtJ7A05OFpmeno354UIMcQ+EyITeZEtG7/TlJA5193+47JsbA7WECbpPRPz0ORZwmbUYncojFdN7jqncae
+X-MS-Exchange-AntiSpam-MessageData-0: fnVmnowyoG7I9BFUO9QxgRPyJikibrTj52jKCyHoIK6uU3nsj9IojzuQHdYloYNEqDgWFnudJBx0H9Wo4ZXfeulUdoMOLai6/jkFKpX00s1NCS/2NubCcpQBu2Fqutz25FTzEOqf02PNRRyhNokGS/O5QxB8ezL6LO+UmO7iBA46Nh/ShGGrMTfnJ85OcXp6yygipYvEwsxWiAo5EF9butfWt6lvBC1RSr+QClGcVE3VpgQauUFczbEjbem0jz/Hh079txoPFKv2k7eF2xNdEqkgtQVuMvnh2PXHX/DDaflmLEZRuJ6DbOaEEWX0uvDnFs24z8iaNTqM2O6mciRiltTFnf51g49oveEx3XfSrrUe66mWdkYRU+V2cLsRLn9P2rY/8Y/BQQxoRlFKLJyR3BHH0c9ct1ht7TJIYmDrtG5VgGe6eUme6jAcN/ayHL2V
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:35:58.3455 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3fffb70a-a841-488f-c36a-08df504f49fa
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:36:15.2296 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2ec533f3-3871-4b14-09bd-08df504f540b
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0001AE1D.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0001AE1C.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5827
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4400
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,205 +136,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexandre Courbot <acourbot@nvidia.com>
 
-Both the `CommandToGsp` and `MessageFromGsp` traits support a
-variable-length payload, described using a `SBufferIter` of two slices
-to represent the fact that the payload might wrap around the message
-queue.
+The vGPU manager sends GMC commands and receives GMC events that
+`GmcCommandId` does not list, so they cannot be recognized.
 
-The type of this slice is rather convoluted, and does not convey its
-purpose, eventually getting in the way of writing clean implementations
-of the traits.
-
-Define two type aliases, `CommandPayload` and `MessagePayload` that are
-shorter to type and obvious as to their purpose, and use them where
-relevant.
+Add them, and make the `gmc` module visible to the rest of the crate so
+the vGPU code can implement its commands.
 
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/cmdq/gmc.rs     | 25 ++++++----
- drivers/gpu/nova-core/gsp/commands/gmc.rs | 56 +++++++++++------------
- drivers/gpu/nova-core/gsp/load_exec.rs    |  9 ++--
- 3 files changed, 45 insertions(+), 45 deletions(-)
+ drivers/gpu/nova-core/gsp/cmdq.rs |  2 +-
+ drivers/gpu/nova-core/gsp/fw.rs   | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-index 9e6c9400f3aa..af99e7d8e19c 100644
---- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-@@ -37,6 +37,18 @@
-     sbuffer::SBufferIter, //
- };
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index 44365958f87b..706754cf178b 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
  
-+/// Payload of a GMC command.
-+///
-+/// Since the command queue is circular, the payload may loop onto the start of the queue. Hence it
-+/// is presented as a [`SBufferIter`] of potentially two elements.
-+pub(crate) type CommandPayload<'a> = SBufferIter<core::array::IntoIter<&'a mut [u8], 2>>;
-+
-+/// Payload of a GMC message.
-+///
-+/// Since the message queue is circular, the payload may loop onto the start of the queue. Hence it
-+/// is presented as a [`SBufferIter`] of potentially two elements.
-+pub(crate) type MessagePayload<'a> = SBufferIter<core::array::IntoIter<&'a [u8], 2>>;
-+
- /// Trait implemented by types representing a GMC command to send to the GSP.
- ///
- /// The main purpose of this trait is to provide [`Cmdq`] with the information it needs to send
-@@ -94,10 +106,7 @@ fn variable_payload_len(&self) -> usize {
-     /// unwritten space will lead to an error.
-     ///
-     /// Most commands don't have a variable-length payload, so this does nothing by default.
--    fn init_variable_payload(
--        &self,
--        _dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
--    ) -> Result {
-+    fn init_variable_payload(&self, _dst: &mut CommandPayload<'_>) -> Result {
-         Ok(())
-     }
- 
-@@ -178,18 +187,14 @@ pub(crate) trait MessageFromGsp: Sized {
-     type InitError;
- 
-     /// Method reading the reply from the payload of the message and returning it.
--    fn read(
--        payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError>;
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError>;
- }
- 
- /// Reply type for commands that the GSP answers with a status and no payload.
- impl MessageFromGsp for () {
-     type InitError = Infallible;
- 
--    fn read(
--        _payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
-+    fn read(_payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
-         Ok(())
+-pub(super) mod gmc;
++pub(crate) mod gmc;
+ // No caller sends an RPC command: GSP_INIT and GSP_SUSPEND replaced the RPC commands that the
+ // driver used during boot and shutdown. The r000 GSP-RM still accepts RPC commands once it is up,
+ // so the RPC send and reply paths stay, and are built as dead code.
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index fa2600b0ebeb..7a2a45192c9a 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -716,6 +716,20 @@ pub(crate) enum GmcCommandId with TryFrom<Bounded<u32, 24>> {
+         ExecGenericBootloader = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
+         ExecHsBinary = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
+         GspSuspend = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
++        QueryVgpuProperties = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_VGPU_PROPERTIES,
++        QueryAssignedVfVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_ASSIGNED_VF_VGPU_TYPE,
++        BootloadGspVgpuPluginTask =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_BOOTLOAD_GSP_VGPU_PLUGIN_TASK,
++        ShutdownGspVgpuPluginTask =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK,
++        ShutdownGspVgpuPluginTaskComplete =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK_COMPLETE,
++        CleanupGspVgpuPluginResources =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_CLEANUP_GSP_VGPU_PLUGIN_RESOURCES,
++        VgpuPluginTriggeredEvent = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_PLUGIN_TRIGGERED_EVENT,
++        VgpuMgrScrubGuestFb = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_SCRUB_GUEST_FB,
++        VgpuMgrAllocGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_ALLOC_GSP_CEUTILS,
++        VgpuMgrFreeGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_FREE_GSP_CEUTILS,
+         MmuFaultQueued = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED,
      }
  }
-diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-index 14e04db90594..e1d47e86c82e 100644
---- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
-+++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-@@ -11,34 +11,33 @@
-     transmute::AsBytes, //
- };
- 
--use crate::{
--    gsp::{
--        cmdq::{
--            gmc::{
--                CommandToGsp,
--                MessageFromGsp, //
--            },
--            NoReply, //
-+use crate::gsp::{
-+    cmdq::{
-+        gmc::{
-+            CommandPayload,
-+            CommandToGsp,
-+            MessageFromGsp,
-+            MessagePayload, //
-         },
--        commands::GspStaticInfo,
--        fw::{
--            self,
--            commands::{
--                GspInitRequest,
--                GspInitResponseSchema, //
--            },
--            GmcCommandId, //
--        },
--        nvkv::{
--            Decoder,
--            Encodable,
--            Encoder,
--            Schema,
--            UnknownKeyPolicy, //
-+        NoReply,
-+    },
-+    commands::GspStaticInfo,
-+    fw::{
-+        self,
-+        commands::{
-+            GspInitRequest,
-+            GspInitResponseSchema, //
-         },
--        GspBootContext, //
-+        GmcCommandId,
-+    },
-+    nvkv::{
-+        Decoder,
-+        Encodable,
-+        Encoder,
-+        Schema,
-+        UnknownKeyPolicy, //
-     },
--    sbuffer::SBufferIter, //
-+    GspBootContext,
- };
- 
- /// The `GSP_INIT` command, which carries the system information and registry keys to GSP-RM.
-@@ -88,10 +87,7 @@ fn variable_payload_len(&self) -> usize {
-         self.payload_bytes().len()
-     }
- 
--    fn init_variable_payload(
--        &self,
--        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
--    ) -> Result {
-+    fn init_variable_payload(&self, dst: &mut CommandPayload<'_>) -> Result {
-         dst.write_all(self.payload_bytes())
-     }
- }
-@@ -147,7 +143,7 @@ impl MessageFromGsp for GspStaticInfo {
-     ///   or omits a required key, if GSP-RM reported no framebuffer region, or if the FIFO engine
-     ///   count or indexed entries exceed the supported table capacity.
-     /// - `ENOMEM` if the words or the decoded regions cannot be allocated.
--    fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Self> {
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
-         let bytes = payload.flush_into_kvec(GFP_KERNEL)?;
- 
-         let chunks = bytes.chunks_exact(size_of::<u64>());
-diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-index 6c3dcb0f80d8..e5cec38e049f 100644
---- a/drivers/gpu/nova-core/gsp/load_exec.rs
-+++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-@@ -12,8 +12,6 @@
- //!   memory (DMEM) of a falcon, and the DMA engine that loads a binary into them. The DMA engine
- //!   accesses the framebuffer or system memory through the FBIF (Framebuffer Interface).
- 
--use core::array;
--
- use kernel::{
-     device,
-     dma::DmaAddress,
-@@ -42,7 +40,8 @@
-     gsp::{
-         cmdq::gmc::{
-             GmcMessage,
--            MessageFromGsp, //
-+            MessageFromGsp,
-+            MessagePayload, //
-         },
-         fw::GmcCommandId,
-         GspBootContext, //
-@@ -384,7 +383,7 @@ struct HsBinaryParams {
- impl MessageFromGsp for HsBinaryParams {
-     type InitError = Error;
- 
--    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
-         let mut params = Self::new_zeroed();
- 
-         payload.read_exact(params.as_mut_bytes())?;
-@@ -500,7 +499,7 @@ fn fbif_target(&self) -> Result<FalconFbifTarget> {
- impl MessageFromGsp for GenericBootloaderParams {
-     type InitError = Error;
- 
--    fn read(payload: &mut SBufferIter<array::IntoIter<&[u8], 2>>) -> Result<Self> {
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
-         let mut params = Self::new_zeroed();
- 
-         payload.read_exact(params.as_mut_bytes())?;
