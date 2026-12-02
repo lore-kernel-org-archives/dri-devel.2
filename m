@@ -2,59 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267F4606A681
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DA1606A683
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 08:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=T3tNRSzw
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=iqvx6px/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 300B7112D0C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 226AF112D08;
 	Fri,  4 Dec 2026 07:59:48 +0000 (UTC)
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com
- [162.62.57.137])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF2941121ED
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:41:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796218894; bh=ztKCpPwZX3ovx8XyU2p/ZDXuh+AxSTZRnL4smx0qM5o=;
- h=From:To:Cc:Subject:Date;
- b=T3tNRSzwk5ZbA/ZKWDXzCkQTRxTX+YCGaKVUxj9ITDqJ9lcShV/kCd9k0D6oihGqH
- JAtxsAqKQmRsPdwW7GRkw25T7PSIbbdxaJBSPgOzZtN+4RhvVemih1/jCk8wOXlNWg
- rCi9dkf1GZMulhsy2deop5aV7sTy9RrKneMKdW+w=
-Received: from server36.. ([2001:da8:b000:6213:beb0:6a82:aae7:bc0b])
- by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
- id A5E078A0; Wed, 02 Dec 2026 21:41:30 +0800
-X-QQ-mid: xmsmtpt1796218890tlugjn4o3
-Message-ID: <tencent_108E6BD0C2683FCD678A1B68C99A5CFFF806@qq.com>
-X-QQ-XMAILINFO: Nx5J06Esz7r7ltC7lyeslrm//T1+hMymGy9JzksxJeAZf6uET4eE8R5Ml4kxW1
- KxIbwRjdK1fj4NWzZaCLIwOYBCWMPeRCl9AwzmZxktjW51TgPg8pg+CoCDca0AogVSTG/+2+iIFl
- XYGDK7wa3pD1q5odrRxdswhyZ1OmInXgpVqRxQ7sFKWAej8lZMQIOoZmzeBZKfRaTPWXGYgOPGjS
- 4iCAEQiGlfPhGgWtaQqgV84Rj0/YOS8jfc/nceWaxS4WIT+8MqdcRT4v00PjZe535RUydsLYtjOB
- OAfXCKE0rV1T/jVTVlRc3mI/JVH6hIdfZofXvp4iaI2oJUlHBp2/zfuApinnZm802eMSffSJRx/J
- KBpd6qFWVfTKaDRWL1NrhHCFwVIoB0L0/q0fGgYDBa2U6f6GKEPpsSEWjm8f/ZJFGb+51iUM+Pl0
- e1t1IXToraEm+LMaqrUKqzttXR3i/xaNT4ED1sYPJ0RgS1yK8L8lNKqzcXaoaVlYlvLFvLZdObAL
- 4+Q1rVlJb+DjzeEjQl+YsdKeEY/HJtMwb2sdHDhEMPjV1NtZaaiwHI7yOhWTpxllzmdKwAA6esf3
- 5igObQ4b2QRMKBorTpW2QSEXnfdVyfWk4uPKyAIUvBhsoHc+I7j31jU13noyqAGJDXRk9iYXPCxe
- hnfYjkg3r+c3LJHuwLYVc2usjTFLIqIgy3z6HDSmWSZHhnUs89uLde8IBIIDhPNbDabGc809WIZ9
- +fV0VHWP0rV9o0efLnJurc7/++sYHnInYIoSWKrg8dAWE116ksnx9Qgguu6E+W7ThHfFe5pPxP9U
- RT0uq4EjIZL16Dnh/KnToQkNoZuOu10Jaw7yKnGqTeM14IyBHbkdyFHsp6kRErbGkM6dDEDfs1Xa
- Ka1DldPLHC26FOA6wVoHb79YvH4trbUw6rLgabds1/YBW5oK493pcXGntEVbZ0jlD38y0DWVAlx3
- vGYz2282SypHau9EzpqQNB/kl6zkJHDggp7T40aSq8BrINRiJVm7BLUep2qnG7mDkXs6R7V5kmNu
- YhedxHDtRtmgqJYSA4219Mw1Rz4UTKw4Rcw8H+PA7MM97Ufl+h0oIF3WbcMOC+GYwqBQinnga1sV
- x+WgIr
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Syh-Xiong <1850029304@qq.com>
-To: airlied@redhat.com
-Cc: kraxel@redhat.com, dmitry.osipenko@collabora.com,
- gurchetansingh@chromium.org, olvaffe@gmail.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- simona@ffwll.ch, dri-devel@lists.freedesktop.org,
- virtualization@lists.linux.dev, Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] virtio: Handle vbuf allocation failure in panic path
-Date: Wed,  2 Dec 2026 21:41:06 +0800
-X-OQ-MSGID: <20261202134106.2810523-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BBCCD10E011
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 20:00:55 +0000 (UTC)
+Received: from smtp1.mailbox.org (smtp1.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfpXh1J8TzMlmW;
+ Wed, 02 Dec 2026 21:00:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+ s=MBO0001; t=1796241652;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=vTzRebf8BL9ChRBNs4a1bymcoSnavQOsWoq22R2oSVI=;
+ b=iqvx6px/Vqmezcogze3tLyhjf8Q5YrUZ34zmHbaHY66LQaQCAiXlVbZ0kEQMXhakSfU5hH
+ BgTAZeVvkxVXdwcNYJVvRF+i2uvyJW/qELQU+fNiF+CYTZKUgxLXDVR/DPhXWJHYuBgAKw
+ hT+E0oKcJWgQVKVT5s9ZNCXPZpFTjQ0jrU4ggaG6z7GL805kNc9IcxcDfhxwkZSGV7uzif
+ sNHAme4kPBnK/zZVFJxyfBwuwl9a0ZXzC0enJ0OKBO/kUYP4JaSPj6TbdyqegJOxpj/ZTa
+ m/crh6TfHMSpxpTHk47C3aMUZEeWOEuvzFC62LTLi1Jos5x3i4iLACbWxk+zNA==
+Authentication-Results: outgoing_mbo_mout; dkim=none;
+ spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates
+ 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Tim Surber <me@timsurber.de>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Andy Yan <andy.yan@rock-chips.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Daniel Stone <daniel@fooishbar.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, kernel@collabora.com,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/rockchip: vop2: Reset the AXI master after detaching
+ the IOMMU
+Date: Wed,  2 Dec 2026 21:00:35 +0100
+Message-ID: <20261202200037.309413-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfpXh1J8TzMlmW
 X-Mailman-Approved-At: Fri, 04 Dec 2026 07:59:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,36 +70,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-virtio_gpu_panic_get_vbuf() does not check the return value of
-kmem_cache_zalloc(),so a failed allocation is followed by a
-NULL pointer dereference.
+Asserting the AXI reset in vop2_disable(), while the IOMMU is still
+attached, can hang RK3588 hard when buffers are mapped into or unmapped
+from the VOP's IOMMU domain at the same time, e.g. when a KMS client
+exits and fbcon takes the display back.
 
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Assert the reset after the IOMMU is detached instead. Mapping and
+unmapping buffers then no longer goes through the VOP's IOMMU, so it
+cannot race with the reset.
+
+Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+Signed-off-by: Tim Surber <me@timsurber.de>
 ---
- drivers/gpu/drm/virtio/virtgpu_vq.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Keep the reset in vop2_disable(), after the IOMMU is detached, instead
+  of moving it to vop2_enable() (Chaoyi Chen)
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index d99fb9e326e8..0d7ae4447152 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -94,6 +94,8 @@ virtio_gpu_panic_get_vbuf(struct virtio_gpu_device *vgdev, int size)
- 	struct virtio_gpu_vbuffer *vbuf;
+Reproducer, as root on RK3588 with a display on HDMI and fbcon on it:
+
+  python3 - <<'EOF' &
+  import fcntl, os, struct
+  fd = os.open("/dev/dri/by-path/platform-display-subsystem-card", os.O_RDWR)
+  try:
+      fcntl.ioctl(fd, 0x641F)        # DRM_IOCTL_DROP_MASTER: leave KMS to fbcon
+  except OSError:
+      pass
+  while True:
+      b = bytearray(struct.pack("6IQ", 2160, 3840, 32, 0, 0, 0, 0))
+      fcntl.ioctl(fd, 0xC02064B2, b)                         # DRM_IOCTL_MODE_CREATE_DUMB
+      handle = struct.unpack("6IQ", b)[4]
+      fcntl.ioctl(fd, 0xC00464B4, struct.pack("I", handle))  # DRM_IOCTL_MODE_DESTROY_DUMB
+  EOF
+  while :; do
+  	echo 4 > /sys/class/graphics/fb0/blank; sleep 0.3
+  	echo 0 > /sys/class/graphics/fb0/blank; sleep 0.7
+  done
+
+Tested on a FriendlyElec CM3588: without this patch the board hangs
+within about a minute; with it, 300 blank cycles ran without a hang.
+
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..539181570127 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
  
- 	vbuf = kmem_cache_zalloc(vgdev->vbufs, GFP_ATOMIC);
-+	if (!vbuf)
-+		return NULL;
+ static void vop2_disable(struct vop2 *vop2)
+ {
+-	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+-
+ 	rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
  
- 	vbuf->buf = (void *)vbuf + sizeof(*vbuf);
- 	vbuf->size = size;
++	/* Resetting with the IOMMU still attached can hang the SoC */
++	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
++
+ 	regcache_drop_region(vop2->map, 0, vop2_regmap_config.max_register);
+ 
+ 	vop2_core_clks_disable_unprepare(vop2);
+
+base-commit: 479e381e77dcde0dfcc9d51e89ff3273da199804
 -- 
-2.34.1
+2.55.0
 
