@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF8C606A329
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2034606A325
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bw1Qc9NM
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kHBacH3O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DCED41122D8;
-	Wed,  2 Dec 2026 15:11:22 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E57CE1122D8
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:11:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41F551122DA;
+	Wed,  2 Dec 2026 15:11:32 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E5641122DA
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:11:26 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id A7F0B4E41835;
- Wed,  2 Dec 2026 15:11:15 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 6B0361A180F;
+ Wed,  2 Dec 2026 15:11:25 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 799006075F;
- Wed,  2 Dec 2026 15:11:15 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3626F6075F;
+ Wed,  2 Dec 2026 15:11:25 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 38F3711EA1C02; Wed, 02 Dec 2026 16:11:05 +0100 (CET)
+ with ESMTPSA id AADA211EA1C05; Wed, 02 Dec 2026 16:11:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796224269; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796224278; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=AceRGa5lDqIabXk8XWgRIXFMrYLZvIuYFzyod2yhXFA=;
- b=Bw1Qc9NMBjgC5sD5hmn601gvYbqpCDmIQXLxYAxHHxupWElCXQOBf73BDwDSPWxs9otYXp
- 9BEsMOipySq7i4NUsb+Zlkp0gRizUXiuGOkIaqSs+NcGLHtgvr2Zl/0Z4vov2cfdhyDQbm
- GvvwujyRP4+B+Vj1UMhVez9jX255KeCPt/cjEDA/jSuSryo1nMU1GQixIOLgZ0qF7A5At+
- jYD3PTeANVwBUPwEd1I4AJsnxMQ8ImSgEZKgJ9rG6vwA7xCV5LYQx7Q2vpQCrV8pXYOE99
- O1/1TKjrhtbCwvSnZvWyMes88Z5qnfo0OjgKhzs+iqfyhq3K7inVuSFQBFy5dQ==
+ bh=T8I7NuN3glRQpNdVAWXc8dhIV3lvKnR9fEih298AUrY=;
+ b=kHBacH3O74pUdzDEiwObmc48ubDpOIQ55ZHnTyILcgB51Tjim00WiV/kb21pwMAN3p9Y7t
+ 1U5Sn6+fHmrw/d2tFsOH7w6LlB0quzw/GlBMcTjQMT+CgRHkbEudYLREytGG3FYz3A6zFQ
+ 4V0DVkSniSj6EGGt/LCf+EUeGURj4k4RkmgV+kJTLIaFChrLxvQM0r3xL0RkRnN35MNfkl
+ Srs/Uqej6kwNV0gc9873cGjIVJxChwdkOu0KmXlWGW8Fr2EhkrT/m2+MEFQp3X7nR0QRvW
+ sZJL+aWkbhQCl9YWMe6EkONFNkQKbbPHJBo6KxuEiqu4Wi7GdtsbmjmHlxei5g==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:03 +0100
-Subject: [PATCH v2 18/22] phy: cadence-torrent: allow config on an
- already-configured DP link
+Date: Wed, 02 Dec 2026 16:09:04 +0100
+Subject: [PATCH v2 19/22] phy: cadence-torrent: track current DP link bit rate
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-18-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-19-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -87,84 +86,76 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow the DisplayPort link to be configured even when the PHY is already
-configured, recovering the number of lanes actually in use from the
-hardware in that case. When the probe finds the PHY already configured,
-the DP lane count is read from the PHY_RESET register.
+Track the configured DisplayPort link bit rate in the link structure
+instead of only its maximum, so that the PHY can be restored at the
+running rate rather than always at the maximum.
+
+max_bit_rate is renamed to bit_rate: it is still initialized from the
+cdns,max-bit-rate property at probe time, but tp_dp_configure_rate() now
+records every programmed rate in link->bit_rate. tp_configure_links()
+then re-initializes the PHY with that stored rate, so after a
+suspend/resume cycle the link comes back at the rate it was running at
+before suspend, instead of falling back to the maximum supported one.
+
+Since bit_rate no longer caps configuration, tp_dp_verify_config() now
+rejects link rates above gphy->attrs.max_link_rate (the value of the
+cdns,max-bit-rate property), on top of the existing validity check.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 36 ++++++++++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 3b4d52ee7a53..0cbbedeefd87 100644
+index 0cbbedeefd87..02e3c91316d5 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -1310,6 +1310,27 @@ static int tp_dp_verify_config(const struct tp_link *link,
+@@ -347,7 +347,7 @@ struct tp_link {
+ 	u8 mlane;
+ 	u8 num_lanes;
+ 	u8 max_lanes;
+-	u16 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
++	u16 bit_rate; /* in Mb/s */
+ 	enum cdns_torrent_ssc_mode ssc_mode;
+ };
+ 
+@@ -1256,6 +1256,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ 
+ 	/* Reconfigure registers associated with link rate */
+ 	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
++
++	link->bit_rate = dp->link_rate;
  	return 0;
  }
  
-+static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struct tp_link *link)
-+{
-+	u32 mlane = link->mlane;
-+	u32 used_lanes_mask;
-+	u32 all_lane_mask;
-+	u32 value;
-+
-+	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
-+	value = tp_reg_dptx_read(tp_data, PHY_RESET);
-+
-+	/* only keep the lanes not in reset */
-+	used_lanes_mask = value & all_lane_mask;
-+
-+	/* only keep the lanes with Tx differential output not into electrical idle */
-+	used_lanes_mask &= (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_mask;
-+
-+	/* update the number of used lanes */
-+	used_lanes_mask >>= mlane;
-+	link->num_lanes = __ffs(~used_lanes_mask);
-+}
-+
- /* Configure lane count as required. */
- static void tp_dp_set_lanes(const struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
- {
-@@ -1433,9 +1454,6 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+@@ -1269,6 +1271,9 @@ static int tp_dp_verify_config(const struct tp_link *link,
  
- 	guard(mutex)(&tp_data->lock);
- 
--	if (tp_data->already_configured)
--		return 0;
--
- 	if (link->phy_type != TYPE_DP)
- 		return -EINVAL;
- 
-@@ -1617,6 +1635,16 @@ static const struct phy_ops cdns_torrent_phy_ops = {
- 	.owner		= THIS_MODULE,
- };
- 
-+static void tp_init_already_configured_links_opts(struct tp_data *tp_data)
-+{
-+	for (u8 i = 0; i < tp_data->nb_links; ++i) {
-+		struct tp_link *link = &tp_data->links[i];
+ 	/* If changing link rate was required, verify it's supported. */
+ 	if (dp->set_rate) {
++		if (dp->link_rate > link->phy->attrs.max_link_rate)
++			return -EINVAL;
 +
-+		if (link->phy_type == TYPE_DP)
-+			tp_dp_find_used_lanes(tp_data, link);
-+	}
-+}
-+
- static int tp_derived_refclk_enable(struct clk_hw *hw)
- {
- 	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
-@@ -2750,6 +2778,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 		ret = tp_ref_clks_init(tp_data);
- 		if (ret)
- 			goto cleanup;
-+	} else {
-+		tp_init_already_configured_links_opts(tp_data);
+ 		if (!tp_dp_is_valid_bit_rate(dp->link_rate))
+ 			return -EINVAL;
  	}
+@@ -2353,7 +2358,7 @@ static int tp_configure_links(struct tp_data *tp_data)
+ 		struct tp_link *link = &tp_data->links[i];
  
- 	ret = tp_dp_reg_base_init(pdev, tp_data);
+ 		if (link->phy_type == TYPE_DP)
+-			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
++			tp_dp_update_pll_freq(tp_data, link, link->bit_rate, false);
+ 	}
+ }
+ 
+@@ -2649,7 +2654,7 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+ 			return -EINVAL;
+ 		}
+ 
+-		link->max_bit_rate = max_bit_rate;
++		link->bit_rate = max_bit_rate;
+ 		gphy->attrs.bus_width = num_lanes;
+ 		gphy->attrs.max_link_rate = max_bit_rate;
+ 		gphy->attrs.mode = PHY_MODE_DP;
 
 -- 
 2.56.1
