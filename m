@@ -2,97 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC99606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9316E606A322
 	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=charmers.ai header.i=@charmers.ai header.a=rsa-sha256 header.s=google header.b=z0A+lk1W
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BkCg0w1D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2C89D10FFFA;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3372F10FFFB;
 	Wed,  2 Dec 2026 09:31:03 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A46210E47F
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 01:57:36 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-386c4d2e2ccso12854963eec.0
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 17:57:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796176655; cv=none;
- d=google.com; s=arc-20260327;
- b=i0TgZ4j66HihKFgGCY/IVUByxybdIqz217f/gfeh6RY6GU7NfrxWx5PVxRXR1keneC
- mqpKliy7yL8E6tah8WOjOXztyvsV7ltugI+B+KHn7AX3i50k7alZZLy4uz+sV3w2JDja
- SnrxWBwujGiRBrtlGgFYj3M0YEHZJzs0BqeUHpDs+s15PDg7mQkkqYqHCGdAl4VCjeo3
- 4D6k4yU7ZsmPTtglMo+j2+8iiiSuA9RDVOvb7bPD5Vs/hJp7061/89RKmEVLYxf/g2QW
- trhV4lWsLSbPUtViF8TgEcz/uetOyWjIgp2WazBfILoEFZSi+GDKdA2tYojDXyBX8rdt
- X0Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:references:in-reply-to:from
- :mime-version:dkim-signature;
- bh=Mm5GEPG8dcPBb0ulbhyaIOaoIElNRpvBzeTr7RUah5U=;
- fh=yKppi1GlGjwR7FLY/MGu9pRerJNpArS6PslCbPlOSD8=;
- b=gb4OGMcT1KWPBIhZgLzWc7HfyfPRPzin5rdUqhpTQ2fmjIezb+snZcd4vBFrG7kmpl
- KbSs6GabyyEhzxmTHJTmYR4zRKqEUbA1FdJ/D77GX0qxpd51XOfACxjrJM9MtcQyNE0U
- fBkTOCQ7ieKhyb5eqEUXuxbx6IbC8WR7LqFb6NN/FYm65WozOv3Eii2ZikYbSn4WQi6d
- SZZUStsUcpKBXDbqIHrRg7vmkZpEBn4s3Z0g8rqdzXHKTfSHZQrghO2X6nJ3ol/wFWfl
- F0kDB1DkqRSxz9ZjpY2x5qFp01+u+nQ6JT/9Ntv3Dl5yWAhSvmpenCyRTeb2HdDP7J5T
- LDBA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com
+ [209.85.217.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C0EF10FA8A
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:50:47 +0000 (UTC)
+Received: by mail-vs1-f50.google.com with SMTP id
+ ada2fe7eead31-7cc81984fceso5192055137.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 18:50:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=charmers.ai; s=google; t=1796176655; x=1796781455; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:references:in-reply-to
- :from:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Mm5GEPG8dcPBb0ulbhyaIOaoIElNRpvBzeTr7RUah5U=;
- b=z0A+lk1Wg8a/SMNbG+zklcfvsJK76LQNakXiBfeaeZ2z/ne+ExMTWDi3YKnmvRORpx
- 1wky2tRAcNTmp1ONV4beeLP+hYtBWK+PRh1Mlm5ENOzJWF7mntgKiH4O4OUGzADaanJX
- R/8k4st6778Dhe+8iiHdo/TUAPw+VMs4XEUn9FhMMjMglEhwrIx9NLByQQeRi9wX4mZw
- 5Tgv9gb5UTP9PcNZRkqp8j7dclFq+zEqcJZT1fn21z7okSrUPTRdRYA5+msBXvN8Y73l
- 2o2i/V8YRIOpQI4Uo+dLqjoRxy6YOMCDzKiVgBYtTk/Sp3fKoftr5gYyP5WIqogPohHr
- RPMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796176655; x=1796781455;
- h=content-type:cc:to:subject:message-id:date:references:in-reply-to
- :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1796179846; x=1796784646; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Mm5GEPG8dcPBb0ulbhyaIOaoIElNRpvBzeTr7RUah5U=;
- b=WzFBt2/G6d5E6Opl5Itn2bsRXmQOTbK8xHbIJdzsBRFTCtqwZLoQqTeuiSymJDR0n0
- gbn3YwJyPfwDGVW/Q/Mhhfq4OXSNkdVJAE6XfvHSoh0k/jOUQp8v1eDcafdLusJuAOZZ
- UJngFOH8lZWdAD7QqRDCzuMs4D1La+APlU3qFMbd2vBDBStE13bME5Zl3OYG5Yk7Z4Vj
- RF9NF9z0EGCtRLJd9QeE3Iu+c3iZ9Y6qqxNNAYu9Mv1nwHgeM0Lg8W2vE2MZSNbtyLba
- DR2LZekT2uDEslwVJfXXH23T97ILP/cdPiwSJi7zQaSmxx/6Xo6ejRwoi+EnHYs3yf8/
- WbOQ==
+ bh=xDeuVX1gZv3V8mfUiHcNMx4DSHFlUTjiSTUEclxyhBo=;
+ b=BkCg0w1Dyn8XtF/5x/MfxYmJgdW8pNdKivdyBqMEY3RDBI1pZae2Bsgen0tB13F+CM
+ tuWpb37zxxxXG475gp2OssMAJaQzk9XHb3XtRPeBi6BB60dNstIXoGVrtNVI2c3YjY/W
+ 6xiHcD5B6q9heDGk9yBxKE3n3JhhfHHiutvivmVIOnzLzw6oPZrCH8KvqoAKeQHtFg9y
+ pbcNvhWDG7Moj5szdYKmxGgWslWfNk97pQGT+7EpQuGkNaokpbv47ZXihZzWlUONUcVk
+ 7PivoF1/3zbqSrrBtCCPWANUz8vi5uD26zNvHyyTnJuueYhybx1rUfV3cRhpw9/LIj0H
+ z5Uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796179846; x=1796784646;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=xDeuVX1gZv3V8mfUiHcNMx4DSHFlUTjiSTUEclxyhBo=;
+ b=Ij4CIoHIXaEf7WBVO4NJWWKlk1PziEZyGZMd/TyuLM/bbc4AErIPPFD4lWsaVPLtyY
+ 5HcfkHo3y74CYghoj4CAIoWk4Rci3Xx853HGttiKQADdqj5HlRL/g7vhGzQ3U7OWMRoy
+ ALqKTJE1+1u325OH5nYSf8kAzPMfx2y+2CabEbIcotJZhrp4pPMeiZ/tdw92/gIrddOD
+ 2Tq/l8yLzdtdY03rH0SZsOmHVlAe+TnYuzVKO7bgjofucL4MJYEsBhwgzfz+Tyzj159R
+ HNzRNPP/XvSRPJ2BNNQgok0obIZy9ZOQN52wXTv9TMhOaZOgnAZsyHWY2ELaRovkVxxI
+ OUcw==
 X-Forwarded-Encrypted: i=1;
- AL+hErE6PUZs6pmqvr+aNSD+QT4REHlDXD/ifcas44KYnK4rVEgODywVnSZS94dLBI3WnnZxz/nRMq0o3nc=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z84PKSXo05RcFf0J7dbILZyJhhIG+bFD7SluVgefNudHbbLO8qX
- 9RMsbAk+8fgdFATdLkGooRH3Es2Ui77RpI5C25F7smBTnAtGVdUkPFmobuJm0xF9n5s5gYAwTLw
- fYF1DFhAta7nBvd5+vVn2ypQtsB1lbyotD76rYo//cg==
-X-Gm-Gg: AZFdTZfBVFUZ2nqaKsNUUKKUWznPwGjuwQQnGxO3GyNnUToRT8PdkHMb74c2o5VGPEI
- aYShNpbBTO2CVq47bN6u1/4g2CyCZtd6UAvpPCWBdcp2Vbcp8/mR1F/9THRN/e75TAu5VBmE45m
- 2X9tn9tohzuuTJadDJAJTye+s7RRINcNsblk8tIuamgwLmxPcc9OHfBJt9PggBHdV46IYAqkAat
- ckGzCJUHmFPOnYfh6vRI7wizzIJ2hlWYF17wkI1+w2V1u7FLqLrvoGy1wLf/Op7CPIyzJDQoXDd
- +IWfLcoZYZIug0+WkW1NOG3KQysKjSfaHTHFlU9AhgFMmQfv/GOp+MINOgXmzpsV7GGn5uvnuaq
- 0bj7UHA3maRr/pm6Rta0PuzU8keDGZXwbQqKCZynxqGGptEZrKnWgTtXy
-X-Received: by 2002:a05:693c:8642:20b0:386:9e22:ca4c with SMTP id
- 5a478bee46e88-3869e22cc7emr39547825eec.35.1796176654693; Tue, 01 Dec 2026
- 17:57:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Wed, 2 Dec 2026 01:57:32 +0000
+ AL+hErESZEJ9GYFoPDswJePrJHXumd4G7ZKQ1Dd/LDDaZX0vB2o0ZmaeHfG4BmlH8uGZRWIbfPItmK1q0UE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/MBkSMabKxS3Pz0TawaUQ0Y5zvaaX+w5DNQ9XM4DHRiD+8ihDy
+ Q3LdP8I9S2W+25AUwqlhKSwTW9vV4ffp3E5yNQD6q+gF0+J3tgNolhd0
+X-Gm-Gg: AZFdTZfdmY8oFnz2wuVHLMnh4uA9AQRYnL41/rHrHIE59XIeWRli5KovP0KyOjo3Hjq
+ w4sSFJ9+jWA0AWRNLxJedFhbpMb9xYWHzvfT+XbUpANXBPTkiOc3jFydbC1yednlR6DNBv7RKYk
+ BgAuirJgYvkhc0NWBbCARYWbAwEVoVqeEa/87OWRgcGwf5dCZNHBj+x8+wQ275mu9Le3SlDkUft
+ wz8bfCemDGD0w3ABwreIW+7gqelvde5AczJjWsX/hHUpPWctV0ncAmtpAJhu04aNh29Q6Uz939X
+ pKmdrLBiPXP4M2/MVh8vZgiTiFSw0DPvI1SieAJFWfXj3QGROQ+AE+ZfKDb+bjH7i8Gu0c6guKq
+ zF/inKb/CkQJO0UMh8kQ0HgJaGOyJw/WEG+dDHeJ+xlAzhwdQ2iFjgvBEed8jDiFSjIVDZ5vOpj
+ SebgWM9Yn6mhsZpX0m39StrHtTREn3QkENj+ObelzHpVBgcRuAv2xQNsiz7KsA0IGQ4rDH1AlWA
+ p+7aq3jLeADgQ6zRN612JCEb7DiubaUA7vCJrF/U6NzI5t3cErusEQF/m+FTYdi62ecJAEtgWP8
+ vS5qEPauwYm616HSZVloJeRVwFbvZu/fJZaHw0rtevItE05RN7BIM2+LbFTgrsjA2FRvXG9/7Ok
+ Q8xHrJ7QdPNW3tv0ce57NP47NMKkaHfQB16er1/dfE583
+X-Received: by 2002:a05:6102:84c8:b0:7a7:19aa:f0d4 with SMTP id
+ ada2fe7eead31-7d7396a6e4dmr17372745137.33.1796179845359; 
+ Tue, 01 Dec 2026 18:50:45 -0800 (PST)
+Received: from fedora.tail32f8bf.ts.net (201-189-218-205.fo.baf.movistar.cl.
+ [201.189.218.205]) by smtp.gmail.com with ESMTPSA id
+ ada2fe7eead31-7d6e81cee49sm41444266137.8.2026.12.01.18.50.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 18:50:45 -0800 (PST)
+From: =?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Miguel Ojeda <ojeda@kernel.org>, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
+Subject: [RFC PATCH v2] gpu: nova-core: gsp: add RM alloc/control/free RPCs
+ and client/device API
+Date: Tue,  1 Dec 2026 21:50:28 -0500
+Message-ID: <20261202025028.43497-2-agustin.pereira.ro@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
+References: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: ed@charmers.ai
-In-Reply-To: <20261123102740.1389-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261123102740.1389-1-atharvatiwarilinuxdev@gmail.com>
-Date: Wed, 2 Dec 2026 01:57:32 +0000
-X-Gm-Features: Aa3M54pp7BnPGdfpYftV6fKgihoK3A1SYTFmGfFtyR_wrtQUDxX6j-4o0PEHXSE
-Message-ID: <CA+8hrDhniU1H7=0oC5GuJHtJaWEfyEX7_HXL0XrqFAbCRu4=gA@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/amd/amdgpu: Add 5K Support for iMac20, 1 and iMac20,
- 2
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: diainquiries@protonmail.com, dev@deq.rocks, alexander.deucher@amd.com, 
- christian.koenig@amd.com, airlied@gmail.com, simona@ffwll.ch, 
- harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 02 Dec 2026 09:30:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,568 +93,1433 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Atharva,
+Nova-core currently supports only fixed boot and teardown GSP RPCs
+(`SetSystemInfo`, `SetRegistry`, `GetGspStaticInfo`, and
+`UnloadingGuestDriver`). Higher-level GPU subsystems such as FIFO, GR,
+and CE engines require allocating, controlling, and freeing GSP-RM
+objects arranged in a client -> device -> subdevice hierarchy.
 
-Thanks for changing the timing check. I reran the mismatched-mode
-test from my November 15 reply on the same iMac20,1. V3 passed all
-nine trials without a GPU hang, whereas v2 hung in all three trials.
+Implement the GSP-RM object RPC layer and RAII handle abstractions:
 
-Cold starts, display sleep and wake, and suspend/resume passed
-with and without the Cinema Display. One reboot stalled before
-the mode test for an unknown reason.
+- Add the r570.144 firmware definitions (`rpc_gsp_rm_alloc_v03_00`,
+  `rpc_gsp_rm_control_v03_00`, `rpc_free_v03_00`,
+  `NV0000_ALLOC_PARAMETERS`, `NV0080_ALLOC_PARAMETERS`, and
+  `NV2080_ALLOC_PARAMETERS`) and wrap them in firmware-independent
+  types in `gsp::fw::commands` with compile-time layout assertions and
+  `RmStatus` (`NV_STATUS` to kernel `Error`) conversion.
+- Validate the outer `rpc_result` field in `CmdqInner::receive_msg()`
+  and avoid returning early before advancing `cpu_read_ptr` on malformed
+  replies.
+- Expose `MsgFunction::GspRmAlloc` and implement typed `CommandToGsp` /
+  `MessageFromGsp` commands (`RmAlloc`, `RmControl`, and `RmFree`) in
+  `gsp::commands`.
+- Add `gsp::rm` providing `RmHandle`, an `IdPool`-backed
+  `RmClientIdAllocator` for handle allocation and recycling, and RAII
+  handles (`RmClient`, `RmDevice`, `RmSubdevice`, and `RmObject`) whose
+  Rust lifetime hierarchy enforces child-before-parent `FREE` teardown.
+- Wire `Gsp::alloc_client()` into a `CONFIG_NOVA_CORE_SELFTESTS` probe
+  self-test and add KUnit unit tests (`nova_core_gsp_rm`) covering
+  handle encoding, allocator growth/recycling, `RmStatus` mapping, and
+  RPC wire serialization/reply decoding.
 
-Tested-by: Ed Schofield <ed@charmers.ai>
-Signed-off-by: Ed Schofield <ed@charmers.ai>
+Testing:
+- Compiled `drivers/gpu/nova-core.o` and `drivers/gpu/nova-drm.o` with
+  `LLVM=1 W=1 CLIPPY=1` (`CONFIG_RUST=y`, `CONFIG_NOVA_CORE=m`,
+  `CONFIG_DRM_NOVA=m`) under both (`CONFIG_NOVA_CORE_SELFTESTS=y`,
+  `CONFIG_KUNIT=y`) and (`CONFIG_NOVA_CORE_SELFTESTS=n`,
+  `CONFIG_KUNIT=n`) with zero warnings.
+- Verified formatting with `rustfmt --check` and patch style with
+  `scripts/checkpatch.pl`.
+- Tested on NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada, rev a.1)
+  with r570.144 TLV firmware on 7.4.0-rc5: `GSP RM` client/device/
+  subdevice alloc/control/free self-test passed on initial probe and
+  re-bind with zero warnings.
 
-For v4, please use ed@charmers.ai for both my Co-developed-by and
-Signed-off-by trailers.
+This change was drafted with the assistance of an AI coding assistant.
 
-Thanks,
-Ed
+Signed-off-by: Agustín Pereira <agustin.pereira.ro@gmail.com>
+---
+Changes in v2:
+- Validate the outer rpc_result field in CmdqInner::receive_msg() and avoid
+  returning early before advancing cpu_read_ptr on malformed replies
+  (reported by Sashiko AI review).
+- Stop draining sbuffer after read_exact() in RmControlReply::read() so
+  unexpectedly large control payloads trigger the unprocessed-data warning
+  (reported by Sashiko AI review).
+- Kept the 16-byte GspRmFree reply payload in RmFreeReply: testing on real
+  AD106M hardware (r570.144) confirmed GSP-RM echoes rpc_free_v03_00 in the
+  FREE reply (using Message = () produced "GSP message Free has unprocessed
+  data" warnings). Both outer rpc_result and params.status are now checked.
+- Tested on real hardware: NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada,
+  rev a.1, r570.144 TLV firmware) on 7.4.0-rc5; GSP RM client/device/subdevice
+  alloc/control/free self-test passed on initial probe and re-bind with zero
+  warnings.
 
+ drivers/gpu/nova-core/gpu.rs                  |   4 +
+ drivers/gpu/nova-core/gsp.rs                  |  17 +-
+ drivers/gpu/nova-core/gsp/cmdq.rs             |  42 +-
+ drivers/gpu/nova-core/gsp/commands.rs         | 186 +++++
+ drivers/gpu/nova-core/gsp/fw.rs               |   7 +
+ drivers/gpu/nova-core/gsp/fw/commands.rs      | 229 +++++++
+ .../gpu/nova-core/gsp/fw/r570_144/bindings.rs |  73 ++
+ drivers/gpu/nova-core/gsp/rm.rs               | 640 ++++++++++++++++++
+ drivers/gpu/nova-core/sbuffer.rs              |   1 -
+ 9 files changed, 1183 insertions(+), 16 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/gsp/rm.rs
 
-On Mon, 23 Nov 2026 05:27:32 -0500, Atharva Tiwari
-<atharvatiwarilinuxdev@gmail.com> wrote:
-> This code adds support for 5K in iMac20,1 and iMac20,2 with
-> support of changing resolutions.
->
-> 0x4F1 is an Apple-specific DPCD register on the iMac 5K TCON that
-> selects tile mode: with 0x4F1 = 0 the panel comes up as a single
-> 3840x2160 display, and with 0x4F1 = 1 it is driven as 5120x2880 over
-> two tiles.
->
-> On these iMacs, 0x4F1 = 1 is also required for the SMU to boot
-> properly. With it unset at SMU init, we see crashes in 5/10 boots even
-> with the 5K support applied (UCLK still works). With it set, or with the
-> display IP block initialized before SMU, crashes drop to 0/10.
->
-> To avoid depending on the bootloader, init the display IP block before
-> SMU on DMI-matched iMac20,1/20,2, so 0x4F1 is set before SMU init.
->
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/4455
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/4895
->
-> (Tested on iMac20,1 and iMacPro1,1)
->
-> Tested-by: Doitall <diainquiries@protonmail.com>
-> Co-developed-by: Ed Schofield <ed@aicharmers.com>
-> Signed-off-by: Ed Schofield <ed@aicharmers.com>
-> Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
-> Changes in v3:
-> - Restricted the display to 10bpc
-> Changes in v2:
-> - Added check to remove thunderbolt devices from 5K list
-> - defined 0x4f1 as DP_APPLE_5K_TILE_MODE
-> - Added iMacPro1,1 to 5K list
->
->  drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 43 +++++++++++++++++--
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 28 ++++++++++++
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  7 +++
->  .../display/amdgpu_dm/amdgpu_dm_connector.c   | 35 +++++++++++++--
->  .../amd/display/amdgpu_dm/amdgpu_dm_quirks.c  | 38 +++++++++++++++-
->  .../gpu/drm/amd/display/dc/core/dc_resource.c |  9 ++++
->  drivers/gpu/drm/amd/display/dc/dc.h           |  2 +
->  drivers/gpu/drm/amd/display/dc/dc_dp_types.h  |  2 +
->  .../amd/display/dc/hwss/dce110/dce110_hwseq.c | 37 ++++++++++++++--
->  .../drm/amd/display/dc/link/link_detection.c  | 13 ++++++
->  .../gpu/drm/amd/display/dc/link/link_dpms.c   |  3 ++
->  .../display/dc/link/protocols/link_dp_phy.c   |  5 +++
->  .../dc/link/protocols/link_dp_training.c      | 10 ++++-
->  13 files changed, 219 insertions(+), 13 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> index 890792a94..a907d5629 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> @@ -21,6 +21,7 @@
->   *
->   */
->
-> +#include <linux/dmi.h>
->  #include <linux/firmware.h>
->  #include <linux/kernfs.h>
->
-> @@ -3412,8 +3413,34 @@ static int amdgpu_discovery_set_ualink_ip_blocks(struct amdgpu_device *adev)
->  	return 0;
->  }
->
-> +static const struct dmi_system_id imac5k_table[] = {
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,1"),
-> +		},
-> +	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,2"),
-> +		},
-> +	},
-> +	{}
-> +};
-> +
-> +static bool amdgpu_discovery_is_imac5k(struct amdgpu_device *adev)
-> +{
-> +	if (pci_is_thunderbolt_attached(adev->pdev) ||
-> +	    dev_is_removable(&adev->pdev->dev))
-> +		return false;
-> +
-> +	return dmi_check_system(imac5k_table);
-> +}
-> +
->  int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
->  {
-> +	bool imac5k;
->  	int r;
->
->  	switch (adev->asic_type) {
-> @@ -4026,15 +4053,25 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
->  		}
->  	}
->
-> +	/* TODO: We should enable 5K in EFI and remove this quirk */
-> +	imac5k = amdgpu_discovery_is_imac5k(adev);
-> +	if (unlikely(imac5k)) {
-> +		r = amdgpu_discovery_set_display_ip_blocks(adev);
-> +		if (r)
-> +			return r;
-> +	}
-> +
->  	if (likely(adev->firmware.load_type == AMDGPU_FW_LOAD_PSP)) {
->  		r = amdgpu_discovery_set_smu_ip_blocks(adev);
->  		if (r)
->  			return r;
->  	}
->
-> -	r = amdgpu_discovery_set_display_ip_blocks(adev);
-> -	if (r)
-> -		return r;
-> +	if (likely(!imac5k)) {
-> +		r = amdgpu_discovery_set_display_ip_blocks(adev);
-> +		if (r)
-> +			return r;
-> +	}
->
->  	r = amdgpu_discovery_set_gc_ip_blocks(adev);
->  	if (r)
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 5b634ae07..ea0af1fdd 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -639,6 +639,8 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
->  	retrieve_dmi_info(&adev->dm);
->  	if (adev->dm.edp0_on_dp1_quirk)
->  		init_data.flags.support_edp0_on_dp1 = true;
-> +	if (adev->dm.imac5K_support)
-> +		init_data.flags.imac5K_support = true;
->
->  	if (adev->dm.bb_from_dmub)
->  		init_data.bb_from_dmub = adev->dm.bb_from_dmub;
-> @@ -1967,6 +1969,11 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
->  		dc_exit_ips_for_hw_access(dm->dc);
->  		WARN_ON(!dc_commit_streams(dm->dc, &commit_params));
->
-> +		if (dm->dc->config.imac5K_using_5K) {
-> +			const u8 value = 1;
-> +
-> +			core_link_write_dpcd(dm->dc->links[0], DP_APPLE_5K_TILE_MODE, &value, 1);
-> +		}
->  		dm_gpureset_commit_state(dm->cached_dc_state, dm);
->
->  		dm_gpureset_toggle_interrupts(adev, dm->cached_dc_state, true);
-> @@ -4739,6 +4746,27 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
->  	dc_exit_ips_for_hw_access(dm->dc);
->  	WARN_ON(!dc_commit_streams(dm->dc, &params));
->
-> +	if (dm->imac5K_support) {
-> +		for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-> +			dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
-> +
-> +			if (!dm_new_crtc_state->stream)
-> +				continue;
-> +
-> +			if (dm_new_crtc_state->stream->signal != SIGNAL_TYPE_EDP)
-> +				continue;
-> +
-> +			if (new_crtc_state->mode.vdisplay == 2880 &&
-> +			    new_crtc_state->mode.hdisplay == 2560) {
-> +				u8 value = 1;
-> +
-> +				core_link_write_dpcd(dm->dc->links[0],
-> +						     DP_APPLE_5K_TILE_MODE, &value, 1);
-> +				dm->dc->config.imac5K_using_5K = true;
-> +			} else
-> +				dm->dc->config.imac5K_using_5K = false;
-> +		}
-> +	}
->  	bool frl_stream_found = false;
->
->  	for (i = 0; i < params.stream_count; i++) {
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> index 1b91fe4c3..65a2330c6 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> @@ -698,6 +698,13 @@ struct amdgpu_display_manager {
->  	 */
->  	bool edp0_on_dp1_quirk;
->
-> +	/**
-> +	 * @imac5K_support:
-> +	 *
-> +	 * quirk for iMac that support 5K
-> +	 */
-> +	bool imac5K_support;
-> +
->  	/**
->  	 * @dpia_aux_lock:
->  	 *
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index 2b81396bd..e51ca7c95 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -123,6 +123,14 @@ STATIC_IFN_KUNIT int dm_encoder_helper_atomic_check(struct drm_encoder *encoder,
->  				       drm_mode_vrefresh(adjusted_mode));
->  			dm_new_connector_state->scaling = RMX_ASPECT;
->  		}
-> +
-> +		/* The 5K panel reports no scaling info, scale every non 5K mode to full */
-> +		if (aconnector->dc_link && aconnector->dc_link->dc->config.imac5K_support) {
-> +			if (crtc_state->mode.vdisplay != 2880)
-> +				dm_new_connector_state->scaling = RMX_FULL;
-> +			else
-> +				dm_new_connector_state->scaling = RMX_OFF;
-> +		}
->  		return 0;
->  	}
->
-> @@ -3130,9 +3138,19 @@ STATIC_IFN_KUNIT int amdgpu_dm_connector_get_modes(struct drm_connector *connect
->  	const struct drm_edid *drm_edid = amdgpu_dm_connector->drm_edid;
->  	struct dc_link_settings *verified_link_cap = &dc_link->verified_link_cap;
->  	const struct dc *dc = dc_link->dc;
-> +	struct dc_sink *sink = amdgpu_dm_connector->dc_sink;
->
->  	encoder = amdgpu_dm_connector_to_encoder(connector);
->
-> +	if (dc->config.imac5K_support && sink &&
-> +	    sink->link->link_index == 1 && !connector->edid_blob_ptr) {
-> +		const struct drm_edid *kept = drm_edid_alloc(sink->dc_edid.raw_edid,
-> +							     sink->dc_edid.length);
-> +
-> +		drm_edid_connector_update(connector, kept);
-> +		drm_edid_free(kept);
-> +	}
-> +
->  	if (!drm_edid) {
->  		amdgpu_dm_connector->num_modes =
->  				drm_add_modes_noedid(connector, 640, 480);
-> @@ -3312,11 +3330,20 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
->  				adev->mode_info.underscan_vborder_property,
->  				0);
->
-> -	if (!aconnector->mst_root)
-> -		drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
-> +	if (!aconnector->mst_root) {
-> +		if (dm->imac5K_support && link_index <= 1)
-> +			drm_connector_attach_max_bpc_property(&aconnector->base, 10, 10);
-> +		else
-> +			drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
-> +	}
->
-> -	aconnector->base.state->max_bpc = 16;
-> -	aconnector->base.state->max_requested_bpc = aconnector->base.state->max_bpc;
-> +	if (dm->imac5K_support && link_index <= 1) {
-> +		aconnector->base.state->max_bpc = 10;
-> +		aconnector->base.state->max_requested_bpc = 10;
-> +	} else {
-> +		aconnector->base.state->max_bpc = 16;
-> +		aconnector->base.state->max_requested_bpc = aconnector->base.state->max_bpc;
-> +	}
->
->  	if (connector_type == DRM_MODE_CONNECTOR_HDMIA) {
->  		/* Content Type is currently only implemented for HDMI. */
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-> index 259966703..a84ff90ef 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
-> @@ -33,11 +33,13 @@
->  struct amdgpu_dm_quirks {
->  	bool aux_hpd_discon;
->  	bool support_edp0_on_dp1;
-> +	bool imac5K_support;
->  };
->
->  static struct amdgpu_dm_quirks quirk_entries = {
->  	.aux_hpd_discon = false,
-> -	.support_edp0_on_dp1 = false
-> +	.support_edp0_on_dp1 = false,
-> +	.imac5K_support = false,
->  };
->
->  static int edp0_on_dp1_callback(const struct dmi_system_id *id)
-> @@ -52,6 +54,12 @@ static int aux_hpd_discon_callback(const struct dmi_system_id *id)
->  	return 0;
->  }
->
-> +static int imac5K_support_callback(const struct dmi_system_id *id)
-> +{
-> +	quirk_entries.imac5K_support = true;
-> +	return 0;
-> +}
-> +
->  static const struct dmi_system_id dmi_quirk_table[] = {
->  	{
->  		.callback = aux_hpd_discon_callback,
-> @@ -151,6 +159,27 @@ static const struct dmi_system_id dmi_quirk_table[] = {
->  			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook 465 16 inch G11 Notebook PC"),
->  		},
->  	},
-> +	{
-> +		.callback = imac5K_support_callback,
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,1"),
-> +		},
-> +	},
-> +	{
-> +		.callback = imac5K_support_callback,
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,2"),
-> +		},
-> +	},
-> +	{
-> +		.callback = imac5K_support_callback,
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMacPro1,1"),
-> +		},
-> +	},
->  	{}
->  	/* TODO: refactor this from a fixed table to a dynamic option */
->  };
-> @@ -162,6 +191,7 @@ void retrieve_dmi_info(struct amdgpu_display_manager *dm)
->
->  	dm->aux_hpd_discon_quirk = false;
->  	dm->edp0_on_dp1_quirk = false;
-> +	dm->imac5K_support = false;
->
->  	dmi_id = dmi_check_system(dmi_quirk_table);
->
-> @@ -176,6 +206,12 @@ void retrieve_dmi_info(struct amdgpu_display_manager *dm)
->  		dm->edp0_on_dp1_quirk = true;
->  		drm_info(dev, "support_edp0_on_dp1 attached\n");
->  	}
-> +	if (quirk_entries.imac5K_support &&
-> +	    !pci_is_thunderbolt_attached(dm->adev->pdev) &&
-> +	    !dev_is_removable(&dm->adev->pdev->dev)) {
-> +		dm->imac5K_support = true;
-> +		drm_info(dev, "imac5K_support attached\n");
-> +	}
->  }
->  EXPORT_IF_KUNIT(retrieve_dmi_info);
->
-> diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-> index 187486d97..e62f14f04 100644
-> --- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-> +++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-> @@ -711,6 +711,15 @@ bool resource_are_streams_timing_synchronizable(
->  				!= stream2->timing.pix_clk_100hz)
->  		return false;
->
-> +	if (stream1->ctx->dc->config.imac5K_support &&
-> +			((stream1->signal == SIGNAL_TYPE_EDP &&
-> +			  stream2->signal == SIGNAL_TYPE_DISPLAY_PORT &&
-> +			  stream2->link->link_index == 1) ||
-> +			 (stream2->signal == SIGNAL_TYPE_EDP &&
-> +			  stream1->signal == SIGNAL_TYPE_DISPLAY_PORT
-> +			  && stream1->link->link_index == 1)))
-> +		return true;
-> +
->  	if (stream1->clamping.c_depth != stream2->clamping.c_depth)
->  		return false;
->
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-> index d3c484f45..a0b746250 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc.h
-> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
-> @@ -635,6 +635,8 @@ struct dc_config {
->  	struct spl_sharpness_range dcn_sharpness_range;
->  	struct spl_sharpness_range dcn_override_sharpness_range;
->  	bool no_native422_support;
-> +	bool imac5K_support;
-> +	bool imac5K_using_5K;
->  };
->
->  enum visual_confirm {
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-> index b0e91b321..09bcb1600 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-> +++ b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-> @@ -1510,6 +1510,8 @@ struct dp_trace {
->  /* TODO - This is a temporary location for any new DPCD definitions.
->   * We should move these to drm_dp header.
->   */
-> +/* Apple 5K iMac TCON, 1 drives the panel as two tiles */
-> +#define DP_APPLE_5K_TILE_MODE				0x4F1
->  #ifndef DP_LINK_SQUARE_PATTERN
->  #define DP_LINK_SQUARE_PATTERN				0x10F
->  #endif
-> diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-> index 7b3aa02dd..aba1dc9b4 100644
-> --- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-> +++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-> @@ -2656,7 +2656,8 @@ enum dc_status dce110_apply_ctx_to_hw(
->  	struct dce_hwseq *hws = dc->hwseq;
->  	struct dc_bios *dcb = dc->ctx->dc_bios;
->  	enum dc_status status;
-> -	unsigned int i;
-> +	unsigned int i, n, enable_order[MAX_PIPES];
-> +	int primary = -1, companion = -1;
->  	bool was_hpo_acquired = resource_is_hpo_acquired(dc->current_state);
->  	bool is_hpo_acquired = resource_is_hpo_acquired(context);
->
-> @@ -2664,6 +2665,32 @@ enum dc_status dce110_apply_ctx_to_hw(
->  	if (dc->config.use_pipe_ctx_sync_logic)
->  		reset_syncd_pipes_from_disabled_pipes(dc, context);
->
-> +	for (i = 0; i < dc->res_pool->pipe_count; i++) {
-> +		struct pipe_ctx *pipe = &context->res_ctx.pipe_ctx[i];
-> +
-> +		enable_order[i] = i;
-> +		if (!dc->config.imac5K_support || !pipe->stream ||
-> +		    pipe->top_pipe || pipe->prev_odm_pipe)
-> +			continue;
-> +		if (pipe->stream->link->link_index == 0)
-> +			primary = i;
-> +		else if (pipe->stream->link->link_index == 1)
-> +			companion = i;
-> +	}
-> +	if (companion >= 0 && primary > companion) {
-> +		enable_order[companion] = primary;
-> +		enable_order[primary] = companion;
-> +	}
-> +
-> +	if (primary >= 0 && companion >= 0) {
-> +		struct pipe_ctx *old = &dc->current_state->res_ctx.pipe_ctx[primary];
-> +		struct dc_link *right = context->res_ctx.pipe_ctx[companion].stream->link;
-> +
-> +		if (!old->stream ||
-> +		    pipe_need_reprogram(old, &context->res_ctx.pipe_ctx[primary]))
-> +			right->link_state_valid = false;
-> +	}
-> +
->  	/* Reset old context */
->  	/* look up the targets that have been removed since last commit */
->  	hws->funcs.reset_hw_ctx_wrap(dc, context);
-> @@ -2705,10 +2732,12 @@ enum dc_status dce110_apply_ctx_to_hw(
->  		dc->hwseq->funcs.setup_hpo_hw_control(dc->hwseq, is_hpo_acquired);
->  	}
->
-> -	for (i = 0; i < dc->res_pool->pipe_count; i++) {
-> +	for (n = 0; n < dc->res_pool->pipe_count; n++) {
->  		struct pipe_ctx *pipe_ctx_old =
-> -					&dc->current_state->res_ctx.pipe_ctx[i];
-> -		struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[i];
-> +			&dc->current_state->res_ctx.pipe_ctx[enable_order[n]];
-> +		struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[enable_order[n]];
-> +
-> +		i = enable_order[n];
->
->  		if (pipe_ctx->stream == NULL)
->  			continue;
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-> index b4546f93a..9b69a8013 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-> @@ -1205,7 +1205,11 @@ static bool detect_link_and_local_sink(struct dc_link *link,
->  				if (!link->dpcd_caps.set_power_state_capable_edp)
->  					link->wa_flags.dp_keep_receiver_powered = true;
->  			}
-> +			if (dc->config.imac5K_support) {
-> +				const uint8_t val = 1;
->
-> +				core_link_write_dpcd(link, DP_APPLE_5K_TILE_MODE, &val, 1);
-> +			}
->  			sink_caps.transaction_type = DDC_TRANSACTION_TYPE_I2C_OVER_AUX;
->  			sink_caps.signal = SIGNAL_TYPE_EDP;
->  			break;
-> @@ -1634,6 +1638,15 @@ bool link_detect(struct dc_link *link, enum dc_detect_reason reason)
->  	bool is_delegated_to_mst_top_mgr = false;
->  	enum dc_connection_type pre_link_type = link->type;
->
-> +	if (link->local_sink &&
-> +			link->dc->config.imac5K_support &&
-> +			link->local_sink->link->link_index == 1)
-> +		return false;
-> +
-> +	if (reason == DETECT_REASON_BOOT && link->dc->config.imac5K_support &&
-> +	    link->link_index == 1)
-> +		msleep(100);
-> +
->  	is_local_sink_detect_success = detect_link_and_local_sink(link, reason);
->
->  	if (is_local_sink_detect_success && link->local_sink) {
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-> index 2aeb9a0e6..3d7d1ddc4 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-> @@ -2084,6 +2084,9 @@ static enum dc_status enable_link_dp(struct dc_state *state,
->  			!link->dc->config.enable_dpia_pre_training)
->  		do_fallback = true;
->
-> +	if (link->dc->config.imac5K_support && link->link_index == 1)
-> +		msleep(100);
-> +
->  	/*
->  	 * Temporary w/a to get DP2.0 link rates to work with SST.
->  	 * TODO DP2.0 - Workaround: Remove w/a if and when the issue is resolved.
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-> index 49521ac4b..e7ce8e903 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_phy.c
-> @@ -53,6 +53,11 @@ void dpcd_write_rx_power_ctrl(struct dc_link *link, bool on)
->  	core_link_write_dpcd(link, DP_SET_POWER, &state,
->  						 sizeof(state));
->
-> +	if (on && link->dc->config.imac5K_support &&
-> +	    link->connector_signal == SIGNAL_TYPE_EDP) {
-> +		state = 1;
-> +		core_link_write_dpcd(link, DP_APPLE_5K_TILE_MODE, &state, sizeof(state));
-> +	}
->  }
->
->  void dp_enable_link_phy(
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-> index 3be36d106..0618333bb 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-> @@ -1540,8 +1540,16 @@ static enum link_training_result dp_transition_to_video_idle(
->  		 */
->  		if (link->connector_signal != SIGNAL_TYPE_EDP && status == LINK_TRAINING_SUCCESS) {
->  			msleep(5);
-> -			if (!link->skip_fallback_on_link_loss)
-> +			if (link->dc->config.imac5K_support && link->link_index == 1) {
-> +				/* The 5K tile link only has to answer AUX */
-> +				uint8_t lanes;
-> +
-> +				if (core_link_read_dpcd(link, DP_LANE0_1_STATUS,
-> +							&lanes, 1) != DC_OK)
-> +					status = LINK_TRAINING_LINK_LOSS;
-> +			} else if (!link->skip_fallback_on_link_loss) {
->  				status = dp_check_link_loss_status(link, lt_settings);
-> +			}
->  		}
->  		return status;
->  	}
-> --
-> 2.55.0
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index 4e59072cab50..10a3d2ae4d6f 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -629,6 +629,10 @@ pub(crate) fn run_selftests(self: Pin<&mut Self>, pdev: &pci::Device<device::Bou
+         ) {
+             dev_err!(dev, "self-tests failed: {:?}\n", err);
+         }
++
++        if let Err(err) = crate::gsp::rm::run_selftest(dev, &this.gsp_resources.gsp) {
++            dev_err!(dev, "GSP RM self-test failed: {:?}\n", err);
++        }
+     }
+ }
+ 
+diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
+index dda58095f40b..8879c9ed99c3 100644
+--- a/drivers/gpu/nova-core/gsp.rs
++++ b/drivers/gpu/nova-core/gsp.rs
+@@ -25,6 +25,7 @@
+ pub(crate) mod commands;
+ mod fw;
+ mod regs;
++pub(crate) mod rm;
+ mod sequencer;
+ 
+ pub(crate) use fw::{
+@@ -46,7 +47,11 @@
+     gpu::Chipset,
+     gsp::{
+         cmdq::Cmdq,
+-        fw::GspArgumentsPadded, //
++        fw::GspArgumentsPadded,
++        rm::{
++            RmClient,
++            RmClientIdAllocator, //
++        }, //
+     },
+     num,
+     vgpu::VgpuManager, //
+@@ -155,6 +160,9 @@ pub(crate) struct Gsp<'gsp> {
+     /// Command queue.
+     #[pin]
+     pub(crate) cmdq: Cmdq<'gsp>,
++    /// RM client handle allocator.
++    #[pin]
++    rm_clients: RmClientIdAllocator,
+     /// RM arguments.
+     rmargs: Coherent<'gsp, GspArgumentsPadded>,
+ }
+@@ -177,6 +185,7 @@ pub(crate) fn new(
+             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
+             Ok(try_pin_init!(Self {
+                 cmdq <- Cmdq::new(dev, bar),
++                rm_clients <- RmClientIdAllocator::new(),
+                 rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
+                 libos: {
+                     let mut libos = CoherentBox::zeroed_slice(
+@@ -223,6 +232,12 @@ pub(crate) fn new(
+     pub(crate) fn get_static_info(&self) -> Result<commands::GetGspStaticInfoReply> {
+         self.cmdq.send_command(commands::GetGspStaticInfo)
+     }
++
++    /// Allocates a new GSP-RM root client (`NV01_ROOT`).
++    #[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++    pub(crate) fn alloc_client(&self) -> Result<RmClient<'_, 'gsp>> {
++        RmClient::new(&self.cmdq, &self.rm_clients)
++    }
+ }
+ 
+ /// Opaque bundle required to unload the GSP. Created by [`Gsp::boot`], consumed by [`Gsp::unload`].
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index 1b2f346a237f..910a52dcd984 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -867,20 +867,34 @@ fn receive_msg<M: MessageFromGsp>(&mut self, timeout: Delta) -> Result<M>
+ 
+         // An early return here would leave the read pointer on this message.
+         let result = if matches!(function, Ok(f) if f == M::FUNCTION) {
+-            let (cmd, contents_1) = M::Message::from_bytes_prefix(message.contents.0).ok_or(EIO)?;
+-            let mut sbuffer = SBufferIter::new_reader([contents_1, message.contents.1]);
+-
+-            M::read(cmd, &mut sbuffer)
+-                .map_err(|e| e.into())
+-                .inspect(|_| {
+-                    if !sbuffer.is_empty() {
+-                        dev_warn!(
+-                            &self.dev,
+-                            "GSP message {:?} has unprocessed data\n",
+-                            M::FUNCTION
+-                        );
+-                    }
+-                })
++            let rpc_result = message.header.rpc_result();
++            if let Err(err) = rpc_result.into_result() {
++                dev_err!(
++                    &self.dev,
++                    "GSP RPC {:?} failed with rpc_result={:#x}\n",
++                    M::FUNCTION,
++                    rpc_result.raw(),
++                );
++                Err(err)
++            } else if let Some((cmd, contents_1)) =
++                M::Message::from_bytes_prefix(message.contents.0)
++            {
++                let mut sbuffer = SBufferIter::new_reader([contents_1, message.contents.1]);
++
++                M::read(cmd, &mut sbuffer)
++                    .map_err(|e| e.into())
++                    .inspect(|_| {
++                        if !sbuffer.is_empty() {
++                            dev_warn!(
++                                &self.dev,
++                                "GSP message {:?} has unprocessed data\n",
++                                M::FUNCTION
++                            );
++                        }
++                    })
++            } else {
++                Err(EIO)
++            }
+         } else {
+             self.log_event(function, seq);
+ 
+diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
+index cdbb13674f08..b52413735504 100644
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -5,6 +5,7 @@
+     array,
+     convert::Infallible,
+     ffi::FromBytesUntilNulError,
++    marker::PhantomData,
+     ops::Range,
+     str::Utf8Error, //
+ };
+@@ -329,3 +330,188 @@ fn read(
+         Ok(UnloadingGuestDriverReply)
+     }
+ }
++
++/// The `GSP_RM_ALLOC` command for allocating an RM object with typed parameters `P`.
++pub(super) struct RmAlloc<'a, P: AsBytes + FromBytes> {
++    client: u32,
++    parent: u32,
++    object: u32,
++    class: u32,
++    params: &'a P,
++}
++
++impl<'a, P: AsBytes + FromBytes> RmAlloc<'a, P> {
++    /// Creates a new `GSP_RM_ALLOC` command.
++    pub(super) fn new(client: u32, parent: u32, object: u32, class: u32, params: &'a P) -> Self {
++        Self {
++            client,
++            parent,
++            object,
++            class,
++            params,
++        }
++    }
++}
++
++impl<P: AsBytes + FromBytes> CommandToGsp for RmAlloc<'_, P> {
++    const FUNCTION: MsgFunction = MsgFunction::GspRmAlloc;
++    type Command = fw::commands::GspRmAllocHeader;
++    type Reply = RmAllocReply;
++    type InitError = Error;
++
++    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
++        fw::commands::GspRmAllocHeader::init(
++            self.client,
++            self.parent,
++            self.object,
++            self.class,
++            size_of::<P>(),
++        )
++    }
++
++    fn variable_payload_len(&self) -> usize {
++        size_of::<P>()
++    }
++
++    fn init_variable_payload(
++        &self,
++        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
++    ) -> Result {
++        dst.write_all(self.params.as_bytes())
++    }
++}
++
++/// The reply from the GSP to [`RmAlloc`].
++pub(super) struct RmAllocReply;
++
++impl MessageFromGsp for RmAllocReply {
++    const FUNCTION: MsgFunction = MsgFunction::GspRmAlloc;
++    type InitError = Error;
++    type Message = fw::commands::GspRmAllocHeader;
++
++    fn read(
++        msg: &Self::Message,
++        sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
++    ) -> Result<Self, Self::InitError> {
++        msg.status().into_result()?;
++
++        // GSP echoes the allocation parameters in the reply; drain them so the
++        // command queue does not warn about unprocessed bytes.
++        while sbuffer.next().is_some() {}
++
++        Ok(RmAllocReply)
++    }
++}
++
++/// The `GSP_RM_CONTROL` command for invoking an RM control call with typed parameters `P`.
++pub(super) struct RmControl<'a, P: AsBytes + FromBytes + Zeroable> {
++    client: u32,
++    object: u32,
++    cmd: u32,
++    params: &'a P,
++    _reply: PhantomData<P>,
++}
++
++impl<'a, P: AsBytes + FromBytes + Zeroable> RmControl<'a, P> {
++    /// Creates a new `GSP_RM_CONTROL` command.
++    pub(super) fn new(client: u32, object: u32, cmd: u32, params: &'a P) -> Self {
++        Self {
++            client,
++            object,
++            cmd,
++            params,
++            _reply: PhantomData,
++        }
++    }
++}
++
++impl<P: AsBytes + FromBytes + Zeroable> CommandToGsp for RmControl<'_, P> {
++    const FUNCTION: MsgFunction = MsgFunction::GspRmControl;
++    type Command = fw::commands::GspRmControlHeader;
++    type Reply = RmControlReply<P>;
++    type InitError = Error;
++
++    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
++        fw::commands::GspRmControlHeader::init(self.client, self.object, self.cmd, size_of::<P>())
++    }
++
++    fn variable_payload_len(&self) -> usize {
++        size_of::<P>()
++    }
++
++    fn init_variable_payload(
++        &self,
++        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
++    ) -> Result {
++        dst.write_all(self.params.as_bytes())
++    }
++}
++
++/// The reply from the GSP to [`RmControl`], carrying the updated parameter structure `P`.
++pub(super) struct RmControlReply<P: AsBytes + FromBytes + Zeroable> {
++    /// Output parameters returned by GSP-RM.
++    pub(super) params: P,
++}
++
++impl<P: AsBytes + FromBytes + Zeroable> MessageFromGsp for RmControlReply<P> {
++    const FUNCTION: MsgFunction = MsgFunction::GspRmControl;
++    type InitError = Error;
++    type Message = fw::commands::GspRmControlHeader;
++
++    fn read(
++        msg: &Self::Message,
++        sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
++    ) -> Result<Self, Self::InitError> {
++        msg.status().into_result()?;
++
++        let mut params = P::zeroed();
++        sbuffer.read_exact(params.as_bytes_mut())?;
++
++        Ok(Self { params })
++    }
++}
++
++/// The `FREE` command for releasing an RM object handle on the GSP.
++pub(super) struct RmFree {
++    root: u32,
++    object: u32,
++}
++
++impl RmFree {
++    /// Creates a new `FREE` command for `object` belonging to client `root`.
++    pub(super) fn new(root: u32, object: u32) -> Self {
++        Self { root, object }
++    }
++}
++
++impl CommandToGsp for RmFree {
++    const FUNCTION: MsgFunction = MsgFunction::Free;
++    type Command = fw::commands::GspRmFree;
++    type Reply = RmFreeReply;
++    type InitError = Infallible;
++
++    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
++        fw::commands::GspRmFree::new(self.root, self.object)
++    }
++}
++
++/// The reply from the GSP to [`RmFree`].
++///
++/// The GSP reports RPC-level completion in the outer header's `rpc_result`
++/// (checked in `CmdqInner::receive_msg`) and echoes back the 16-byte
++/// `rpc_free_v03_00` payload with `params.status`.
++pub(super) struct RmFreeReply;
++
++impl MessageFromGsp for RmFreeReply {
++    const FUNCTION: MsgFunction = MsgFunction::Free;
++    type InitError = Error;
++    type Message = fw::commands::GspRmFree;
++
++    fn read(
++        msg: &Self::Message,
++        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
++    ) -> Result<Self, Self::InitError> {
++        msg.status().into_result()?;
++        Ok(RmFreeReply)
++    }
++}
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index 918a7ae809eb..c41e4a2c4c7f 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -285,6 +285,7 @@ pub(crate) enum MsgFunction {
+     GetGspStaticInfo = bindings::NV_VGPU_MSG_FUNCTION_GET_GSP_STATIC_INFO,
+     GetStaticInfo = bindings::NV_VGPU_MSG_FUNCTION_GET_STATIC_INFO,
+     GspInitPostObjGpu = bindings::NV_VGPU_MSG_FUNCTION_GSP_INIT_POST_OBJGPU,
++    GspRmAlloc = bindings::NV_VGPU_MSG_FUNCTION_GSP_RM_ALLOC,
+     GspRmControl = bindings::NV_VGPU_MSG_FUNCTION_GSP_RM_CONTROL,
+     GspSetSystemInfo = bindings::NV_VGPU_MSG_FUNCTION_GSP_SET_SYSTEM_INFO,
+     Log = bindings::NV_VGPU_MSG_FUNCTION_LOG,
+@@ -328,6 +329,7 @@ fn try_from(value: u32) -> Result<MsgFunction> {
+             bindings::NV_VGPU_MSG_FUNCTION_GSP_INIT_POST_OBJGPU => {
+                 Ok(MsgFunction::GspInitPostObjGpu)
+             }
++            bindings::NV_VGPU_MSG_FUNCTION_GSP_RM_ALLOC => Ok(MsgFunction::GspRmAlloc),
+             bindings::NV_VGPU_MSG_FUNCTION_GSP_RM_CONTROL => Ok(MsgFunction::GspRmControl),
+             bindings::NV_VGPU_MSG_FUNCTION_GSP_SET_SYSTEM_INFO => Ok(MsgFunction::GspSetSystemInfo),
+             bindings::NV_VGPU_MSG_FUNCTION_LOG => Ok(MsgFunction::Log),
+@@ -879,6 +881,11 @@ pub(crate) fn function(&self) -> Result<MsgFunction, u32> {
+     pub(crate) fn element_count(&self) -> u32 {
+         self.inner.elemCount
+     }
++
++    /// Returns the `NV_STATUS` completion code from the outer RPC header.
++    pub(crate) fn rpc_result(&self) -> commands::RmStatus {
++        commands::RmStatus::from_raw(self.inner.rpc.rpc_result)
++    }
+ }
+ 
+ // SAFETY: Padding is explicit and does not contain uninitialized data.
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 567c56fbbfe3..6ed091c3edc2 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -245,3 +245,232 @@ unsafe impl AsBytes for UnloadingGuestDriver {}
+ // SAFETY: This struct only contains integer types for which all bit patterns
+ // are valid.
+ unsafe impl FromBytes for UnloadingGuestDriver {}
++
++/// RM class identifier for allocating a root client (`NV01_ROOT`).
++pub(crate) const RM_CLASS_ROOT: u32 = bindings::NV01_ROOT;
++
++/// RM class identifier for allocating a device (`NV01_DEVICE_0`).
++pub(crate) const RM_CLASS_DEVICE: u32 = bindings::NV01_DEVICE_0;
++
++/// RM class identifier for allocating a subdevice (`NV20_SUBDEVICE_0`).
++pub(crate) const RM_CLASS_SUBDEVICE: u32 = bindings::NV20_SUBDEVICE_0;
++
++/// Status code returned by GSP-RM object RPCs (`NV_STATUS`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++#[repr(transparent)]
++pub(crate) struct RmStatus(u32);
++
++impl RmStatus {
++    /// Creates an [`RmStatus`] from a raw firmware status code.
++    pub(crate) const fn from_raw(status: u32) -> Self {
++        Self(status)
++    }
++
++    /// Returns the raw `NV_STATUS` code.
++    pub(crate) const fn raw(self) -> u32 {
++        self.0
++    }
++
++    /// Converts this `NV_STATUS` into a kernel [`Result`].
++    pub(crate) fn into_result(self) -> Result {
++        match self.0 {
++            bindings::NV_OK => Ok(()),
++            bindings::NV_ERR_NOT_READY | bindings::NV_ERR_TIMEOUT_RETRY => Err(EBUSY),
++            bindings::NV_ERR_NO_MEMORY => Err(ENOMEM),
++            _ => Err(EINVAL),
++        }
++    }
++}
++
++/// Header of the `GSP_RM_ALLOC` RPC command and reply.
++#[repr(transparent)]
++pub(crate) struct GspRmAllocHeader {
++    inner: bindings::rpc_gsp_rm_alloc_v03_00,
++}
++
++static_assert!(size_of::<GspRmAllocHeader>() == 32);
++
++impl GspRmAllocHeader {
++    /// Returns an in-place initializer for a `GSP_RM_ALLOC` header.
++    pub(crate) fn init(
++        client: u32,
++        parent: u32,
++        object: u32,
++        class: u32,
++        params_size: usize,
++    ) -> impl Init<Self, Error> {
++        let init_inner = try_init!(bindings::rpc_gsp_rm_alloc_v03_00 {
++            hClient: client,
++            hParent: parent,
++            hObject: object,
++            hClass: class,
++            status: 0,
++            paramsSize: u32::try_from(params_size).map_err(|_| EOVERFLOW)?,
++            flags: 0,
++            reserved: [0; 4],
++            ..Zeroable::init_zeroed()
++        });
++
++        try_init!(Self {
++            inner <- init_inner,
++        })
++    }
++
++    /// Returns the `NV_STATUS` reported by the GSP in the reply header.
++    pub(crate) fn status(&self) -> RmStatus {
++        RmStatus::from_raw(self.inner.status)
++    }
++}
++
++// SAFETY: All fields are plain integers with no implicit padding.
++unsafe impl AsBytes for GspRmAllocHeader {}
++
++// SAFETY: All bit patterns are valid for the integer fields in this header.
++unsafe impl FromBytes for GspRmAllocHeader {}
++
++/// Header of the `GSP_RM_CONTROL` RPC command and reply.
++#[repr(transparent)]
++pub(crate) struct GspRmControlHeader {
++    inner: bindings::rpc_gsp_rm_control_v03_00,
++}
++
++static_assert!(size_of::<GspRmControlHeader>() == 24);
++
++impl GspRmControlHeader {
++    /// Returns an in-place initializer for a `GSP_RM_CONTROL` header.
++    pub(crate) fn init(
++        client: u32,
++        object: u32,
++        cmd: u32,
++        params_size: usize,
++    ) -> impl Init<Self, Error> {
++        let init_inner = try_init!(bindings::rpc_gsp_rm_control_v03_00 {
++            hClient: client,
++            hObject: object,
++            cmd,
++            status: 0,
++            paramsSize: u32::try_from(params_size).map_err(|_| EOVERFLOW)?,
++            flags: 0,
++            ..Zeroable::init_zeroed()
++        });
++
++        try_init!(Self {
++            inner <- init_inner,
++        })
++    }
++
++    /// Returns the `NV_STATUS` reported by the GSP in the reply header.
++    pub(crate) fn status(&self) -> RmStatus {
++        RmStatus::from_raw(self.inner.status)
++    }
++}
++
++// SAFETY: All fields are plain integers with no implicit padding.
++unsafe impl AsBytes for GspRmControlHeader {}
++
++// SAFETY: All bit patterns are valid for the integer fields in this header.
++unsafe impl FromBytes for GspRmControlHeader {}
++
++/// Payload of the `FREE` RM RPC command and reply.
++#[repr(transparent)]
++#[derive(Clone, Copy, Debug, Zeroable)]
++pub(crate) struct GspRmFree(bindings::rpc_free_v03_00);
++
++static_assert!(size_of::<GspRmFree>() == 16);
++
++impl GspRmFree {
++    /// Creates a new `FREE` payload for freeing `object` under `root`.
++    pub(crate) fn new(root: u32, object: u32) -> Self {
++        Self(bindings::rpc_free_v03_00 {
++            params: bindings::NVOS00_PARAMETERS_v03_00 {
++                hRoot: root,
++                hObjectParent: 0,
++                hObjectOld: object,
++                status: 0,
++            },
++        })
++    }
++
++    /// Returns the `NV_STATUS` reported by the GSP in the reply payload.
++    pub(crate) fn status(&self) -> RmStatus {
++        RmStatus::from_raw(self.0.params.status)
++    }
++}
++
++// SAFETY: All fields are plain integers with no padding.
++unsafe impl AsBytes for GspRmFree {}
++
++// SAFETY: All bit patterns are valid for the integer fields in this struct.
++unsafe impl FromBytes for GspRmFree {}
++
++/// Allocation parameters for an `NV01_ROOT` RM client (`NV0000_ALLOC_PARAMETERS`).
++#[repr(transparent)]
++#[derive(Clone, Copy, Debug, Zeroable)]
++pub(crate) struct RmClientAllocParams(bindings::NV0000_ALLOC_PARAMETERS);
++
++static_assert!(size_of::<RmClientAllocParams>() == 120);
++
++impl RmClientAllocParams {
++    /// Creates allocation parameters for a kernel RM client with `client_handle`.
++    pub(crate) fn new(client_handle: u32) -> Self {
++        Self(bindings::NV0000_ALLOC_PARAMETERS {
++            hClient: client_handle,
++            processID: u32::MAX,
++            processName: [0; 100],
++            __bindgen_padding_0: [0; 4],
++            pOsPidInfo: 0,
++        })
++    }
++}
++
++// SAFETY: Padding is explicit and initialized to zero.
++unsafe impl AsBytes for RmClientAllocParams {}
++
++// SAFETY: All bit patterns are valid for the integer and byte array fields.
++unsafe impl FromBytes for RmClientAllocParams {}
++
++/// Allocation parameters for an `NV01_DEVICE_0` RM device (`NV0080_ALLOC_PARAMETERS`).
++#[repr(transparent)]
++#[derive(Clone, Copy, Debug, Zeroable)]
++pub(crate) struct RmDeviceAllocParams(bindings::NV0080_ALLOC_PARAMETERS);
++
++static_assert!(size_of::<RmDeviceAllocParams>() == 56);
++
++impl RmDeviceAllocParams {
++    /// Creates allocation parameters for device `device_id` under `client_share`.
++    pub(crate) fn new(client_share: u32, device_id: u32) -> Self {
++        Self(bindings::NV0080_ALLOC_PARAMETERS {
++            deviceId: device_id,
++            hClientShare: client_share,
++            ..Zeroable::zeroed()
++        })
++    }
++}
++
++// SAFETY: Padding is explicit and initialized to zero.
++unsafe impl AsBytes for RmDeviceAllocParams {}
++
++// SAFETY: All bit patterns are valid for the integer fields.
++unsafe impl FromBytes for RmDeviceAllocParams {}
++
++/// Allocation parameters for an `NV20_SUBDEVICE_0` RM subdevice (`NV2080_ALLOC_PARAMETERS`).
++#[repr(transparent)]
++#[derive(Clone, Copy, Debug, Zeroable)]
++pub(crate) struct RmSubdeviceAllocParams(bindings::NV2080_ALLOC_PARAMETERS);
++
++static_assert!(size_of::<RmSubdeviceAllocParams>() == 4);
++
++impl RmSubdeviceAllocParams {
++    /// Creates allocation parameters for subdevice `subdevice_id`.
++    pub(crate) fn new(subdevice_id: u32) -> Self {
++        Self(bindings::NV2080_ALLOC_PARAMETERS {
++            subDeviceId: subdevice_id,
++        })
++    }
++}
++
++// SAFETY: This struct contains a single `u32` with no padding.
++unsafe impl AsBytes for RmSubdeviceAllocParams {}
++
++// SAFETY: All bit patterns are valid for `u32`.
++unsafe impl FromBytes for RmSubdeviceAllocParams {}
+diff --git a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
+index afe3e007f088..0bf4e6a0a406 100644
+--- a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
++++ b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
+@@ -33,6 +33,13 @@ fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+ pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_0: u32 = 0;
+ pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_3: u32 = 3;
+ pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_7: u32 = 7;
++pub const NV01_ROOT: u32 = 0x0;
++pub const NV01_DEVICE_0: u32 = 0x80;
++pub const NV20_SUBDEVICE_0: u32 = 0x2080;
++pub const NV_OK: u32 = 0x0;
++pub const NV_ERR_NO_MEMORY: u32 = 0x51;
++pub const NV_ERR_NOT_READY: u32 = 0x55;
++pub const NV_ERR_TIMEOUT_RETRY: u32 = 0x66;
+ pub const NV_VGPU_MSG_SIGNATURE_VALID: u32 = 1129337430;
+ pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS2: u32 = 0;
+ pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS3_BAREMETAL: u32 = 23068672;
+@@ -982,6 +989,72 @@ pub struct rpc_run_cpu_sequencer_v17_00 {
+     pub regSaveArea: [u32_; 8usize],
+     pub commandBuffer: __IncompleteArrayField<u32_>,
+ }
++#[repr(C)]
++#[derive(Debug, Default, MaybeZeroable)]
++pub struct rpc_gsp_rm_alloc_v03_00 {
++    pub hClient: u32_,
++    pub hParent: u32_,
++    pub hObject: u32_,
++    pub hClass: u32_,
++    pub status: u32_,
++    pub paramsSize: u32_,
++    pub flags: u32_,
++    pub reserved: [u8_; 4usize],
++    pub params: __IncompleteArrayField<u8_>,
++}
++#[repr(C)]
++#[derive(Debug, Default, MaybeZeroable)]
++pub struct rpc_gsp_rm_control_v03_00 {
++    pub hClient: u32_,
++    pub hObject: u32_,
++    pub cmd: u32_,
++    pub status: u32_,
++    pub paramsSize: u32_,
++    pub flags: u32_,
++    pub params: __IncompleteArrayField<u8_>,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct NVOS00_PARAMETERS_v03_00 {
++    pub hRoot: u32_,
++    pub hObjectParent: u32_,
++    pub hObjectOld: u32_,
++    pub status: u32_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct rpc_free_v03_00 {
++    pub params: NVOS00_PARAMETERS_v03_00,
++}
++#[repr(C)]
++#[derive(Debug, Copy, Clone, MaybeZeroable)]
++pub struct NV0000_ALLOC_PARAMETERS {
++    pub hClient: u32_,
++    pub processID: u32_,
++    pub processName: [u8_; 100usize],
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub pOsPidInfo: u64_,
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct NV0080_ALLOC_PARAMETERS {
++    pub deviceId: u32_,
++    pub hClientShare: u32_,
++    pub hTargetClient: u32_,
++    pub hTargetDevice: u32_,
++    pub flags: u32_,
++    pub __bindgen_padding_0: [u8; 4usize],
++    pub vaSpaceSize: u64_,
++    pub vaStartInternal: u64_,
++    pub vaLimitInternal: u64_,
++    pub vaMode: u32_,
++    pub __bindgen_padding_1: [u8; 4usize],
++}
++#[repr(C)]
++#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
++pub struct NV2080_ALLOC_PARAMETERS {
++    pub subDeviceId: u32_,
++}
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE: GSP_SEQ_BUF_OPCODE = 0;
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY: GSP_SEQ_BUF_OPCODE = 1;
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL: GSP_SEQ_BUF_OPCODE = 2;
+diff --git a/drivers/gpu/nova-core/gsp/rm.rs b/drivers/gpu/nova-core/gsp/rm.rs
+new file mode 100644
+index 000000000000..29bddfb699de
+--- /dev/null
++++ b/drivers/gpu/nova-core/gsp/rm.rs
+@@ -0,0 +1,640 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++//! GSP-RM object allocation, control, and client/device lifecycle management.
++//!
++//! GSP-RM organizes GPU resources in a handle hierarchy rooted at an RM client
++//! (`NV01_ROOT`), with child devices (`NV01_DEVICE_0`), subdevices
++//! (`NV20_SUBDEVICE_0`), and engine or memory objects underneath.
++//!
++//! This module models that hierarchy using Rust lifetimes and RAII:
++//! - [`RmClient`] borrows the [`Cmdq`] and [`RmClientIdAllocator`] from [`Gsp`].
++//! - [`RmDevice`] borrows its parent [`RmClient`].
++//! - [`RmSubdevice`] borrows its parent [`RmDevice`].
++//! - [`RmObject`] represents an arbitrary child object borrowing its [`RmClient`].
++//!
++//! Dropping any handle automatically issues a `FREE` RPC to GSP-RM, and the
++//! borrow hierarchy guarantees child objects are always freed before their
++//! parent device and client.
++
++use kernel::{
++    id_pool::IdPool,
++    new_mutex,
++    prelude::*,
++    sync::Mutex,
++    transmute::{
++        AsBytes,
++        FromBytes, //
++    }, //
++};
++
++use crate::gsp::{
++    cmdq::Cmdq,
++    commands::{
++        RmAlloc,
++        RmControl,
++        RmFree, //
++    },
++    fw::commands::{
++        RmClientAllocParams,
++        RmDeviceAllocParams,
++        RmSubdeviceAllocParams,
++        RM_CLASS_DEVICE,
++        RM_CLASS_ROOT,
++        RM_CLASS_SUBDEVICE, //
++    }, //
++};
++
++/// Base prefix for RM client handles allocated by nova-core.
++const RM_CLIENT_HANDLE_BASE: u32 = 0xc1d0_0000;
++
++/// Mask covering the 16-bit client ID encoded in an RM client handle.
++const RM_CLIENT_ID_MASK: u32 = 0x0000_ffff;
++
++/// Maximum number of concurrent RM client handles supported per GPU.
++const RM_CLIENT_MAX_IDS: usize = (RM_CLIENT_ID_MASK as usize) + 1;
++
++/// Fixed RM handle used for the primary device object under a client.
++const RM_DEVICE_HANDLE: RmHandle = RmHandle::new(0xde1d_0000);
++
++/// Fixed RM handle used for the primary subdevice object under a device.
++const RM_SUBDEVICE_HANDLE: RmHandle = RmHandle::new(0x5d1d_0000);
++
++/// Strongly typed GSP-RM object handle (`NvHandle`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
++#[repr(transparent)]
++pub(crate) struct RmHandle(u32);
++
++impl RmHandle {
++    /// Creates an [`RmHandle`] from a raw 32-bit RM handle value.
++    pub(crate) const fn new(raw: u32) -> Self {
++        Self(raw)
++    }
++
++    /// Returns the raw 32-bit RM handle value.
++    pub(crate) const fn raw(self) -> u32 {
++        self.0
++    }
++
++    /// Encodes a client ID in `0..=0xffff` into a client [`RmHandle`].
++    ///
++    /// # Errors
++    ///
++    /// Returns `EINVAL` if `id` exceeds [`RM_CLIENT_ID_MASK`].
++    pub(crate) const fn client_from_id(id: u32) -> Result<Self> {
++        if id > RM_CLIENT_ID_MASK {
++            return Err(EINVAL);
++        }
++
++        Ok(Self(RM_CLIENT_HANDLE_BASE | id))
++    }
++
++    /// Extracts the client ID from a client [`RmHandle`], or [`None`] if the
++    /// handle does not carry the client prefix.
++    pub(crate) const fn client_id(self) -> Option<usize> {
++        if (self.0 & !RM_CLIENT_ID_MASK) == RM_CLIENT_HANDLE_BASE {
++            Some((self.0 & RM_CLIENT_ID_MASK) as usize)
++        } else {
++            None
++        }
++    }
++}
++
++/// Thread-safe allocator and recycler for RM client IDs backed by [`IdPool`].
++#[pin_data]
++pub(crate) struct RmClientIdAllocator {
++    #[pin]
++    pool: Mutex<IdPool>,
++}
++
++impl RmClientIdAllocator {
++    /// Creates an in-place initializer for an [`RmClientIdAllocator`].
++    pub(crate) fn new() -> impl PinInit<Self> {
++        pin_init!(Self {
++            pool <- new_mutex!(IdPool::new(), "nova_rm_client_ids"),
++        })
++    }
++
++    /// Allocates an unused client ID and returns its encoded [`RmHandle`].
++    ///
++    /// Grows the underlying [`IdPool`] outside the mutex if all currently
++    /// tracked slots are occupied.
++    ///
++    /// # Errors
++    ///
++    /// - `ENOSPC` if all [`RM_CLIENT_MAX_IDS`] client handles are in use.
++    /// - `ENOMEM` if growing the backing bitmap fails.
++    pub(crate) fn alloc(&self) -> Result<RmHandle> {
++        loop {
++            let mut pool = self.pool.lock();
++            if let Some(unused) = pool.find_unused_id(0) {
++                if unused.as_usize() >= RM_CLIENT_MAX_IDS {
++                    return Err(ENOSPC);
++                }
++                let id = unused.as_u32();
++                let _ = unused.acquire();
++                return RmHandle::client_from_id(id);
++            }
++
++            if pool.capacity() >= RM_CLIENT_MAX_IDS {
++                return Err(ENOSPC);
++            }
++
++            let grow_req = pool.grow_request().ok_or(ENOSPC)?;
++            drop(pool);
++
++            let resizer = grow_req.realloc(GFP_KERNEL)?;
++            self.pool.lock().grow(resizer);
++        }
++    }
++
++    /// Releases a previously allocated client [`RmHandle`] back to the pool.
++    pub(crate) fn free(&self, handle: RmHandle) {
++        if let Some(id) = handle.client_id() {
++            self.pool.lock().release_id(id);
++        }
++    }
++}
++
++/// RAII handle to a GSP-RM root client (`NV01_ROOT`).
++///
++/// Dropping this handle sends a `FREE` RPC to GSP-RM and recycles its client ID.
++pub(crate) struct RmClient<'a, 'gsp> {
++    cmdq: &'a Cmdq<'gsp>,
++    allocator: &'a RmClientIdAllocator,
++    handle: RmHandle,
++}
++
++impl<'a, 'gsp> RmClient<'a, 'gsp> {
++    /// Allocates a new GSP-RM root client (`NV01_ROOT`).
++    pub(super) fn new(cmdq: &'a Cmdq<'gsp>, allocator: &'a RmClientIdAllocator) -> Result<Self> {
++        let handle = allocator.alloc()?;
++        let params = RmClientAllocParams::new(handle.raw());
++
++        if let Err(e) = cmdq.send_command(RmAlloc::new(
++            handle.raw(),
++            handle.raw(),
++            handle.raw(),
++            RM_CLASS_ROOT,
++            &params,
++        )) {
++            allocator.free(handle);
++            return Err(e);
++        }
++
++        Ok(Self {
++            cmdq,
++            allocator,
++            handle,
++        })
++    }
++
++    /// Returns this client's [`RmHandle`].
++    pub(crate) const fn handle(&self) -> RmHandle {
++        self.handle
++    }
++
++    /// Allocates an RM device (`NV01_DEVICE_0`) belonging to this client.
++    #[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++    pub(crate) fn alloc_device(&self, device_id: u32) -> Result<RmDevice<'_, 'gsp>> {
++        RmDevice::new(self, device_id)
++    }
++
++    /// Allocates an arbitrary RM child object under `parent` using typed parameters `P`.
++    #[expect(dead_code)]
++    pub(crate) fn alloc_object<P: AsBytes + FromBytes>(
++        &self,
++        parent: RmHandle,
++        object: RmHandle,
++        class: u32,
++        params: &P,
++    ) -> Result<RmObject<'_, 'gsp>> {
++        self.cmdq.send_command(RmAlloc::new(
++            self.handle.raw(),
++            parent.raw(),
++            object.raw(),
++            class,
++            params,
++        ))?;
++
++        Ok(RmObject {
++            cmdq: self.cmdq,
++            client_handle: self.handle,
++            handle: object,
++        })
++    }
++
++    /// Invokes a `GSP_RM_CONTROL` call targeting `object` under this client.
++    #[expect(dead_code)]
++    pub(crate) fn control<P: AsBytes + FromBytes + Zeroable>(
++        &self,
++        object: RmHandle,
++        cmd: u32,
++        params: &P,
++    ) -> Result<P> {
++        let reply =
++            self.cmdq
++                .send_command(RmControl::new(self.handle.raw(), object.raw(), cmd, params))?;
++
++        Ok(reply.params)
++    }
++}
++
++impl Drop for RmClient<'_, '_> {
++    fn drop(&mut self) {
++        let _ = self
++            .cmdq
++            .send_command(RmFree::new(self.handle.raw(), self.handle.raw()));
++        self.allocator.free(self.handle);
++    }
++}
++
++/// RAII handle to a GSP-RM device (`NV01_DEVICE_0`).
++///
++/// Borrows its parent [`RmClient`] so the device is always freed before its client.
++#[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++pub(crate) struct RmDevice<'a, 'gsp> {
++    cmdq: &'a Cmdq<'gsp>,
++    client_handle: RmHandle,
++    handle: RmHandle,
++}
++
++#[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++impl<'a, 'gsp> RmDevice<'a, 'gsp> {
++    /// Allocates an `NV01_DEVICE_0` object under `client`.
++    fn new(client: &'a RmClient<'_, 'gsp>, device_id: u32) -> Result<Self> {
++        let handle = RM_DEVICE_HANDLE;
++        let client_handle = client.handle();
++        let params = RmDeviceAllocParams::new(client_handle.raw(), device_id);
++
++        client.cmdq.send_command(RmAlloc::new(
++            client_handle.raw(),
++            client_handle.raw(),
++            handle.raw(),
++            RM_CLASS_DEVICE,
++            &params,
++        ))?;
++
++        Ok(Self {
++            cmdq: client.cmdq,
++            client_handle,
++            handle,
++        })
++    }
++
++    /// Returns this device's [`RmHandle`].
++    pub(crate) const fn handle(&self) -> RmHandle {
++        self.handle
++    }
++
++    /// Allocates an RM subdevice (`NV20_SUBDEVICE_0`) belonging to this device.
++    pub(crate) fn alloc_subdevice(&self, subdevice_id: u32) -> Result<RmSubdevice<'_, 'gsp>> {
++        RmSubdevice::new(self, subdevice_id)
++    }
++
++    /// Invokes a `GSP_RM_CONTROL` call targeting this device.
++    #[expect(dead_code)]
++    pub(crate) fn control<P: AsBytes + FromBytes + Zeroable>(
++        &self,
++        cmd: u32,
++        params: &P,
++    ) -> Result<P> {
++        let reply = self.cmdq.send_command(RmControl::new(
++            self.client_handle.raw(),
++            self.handle.raw(),
++            cmd,
++            params,
++        ))?;
++
++        Ok(reply.params)
++    }
++}
++
++impl Drop for RmDevice<'_, '_> {
++    fn drop(&mut self) {
++        let _ = self
++            .cmdq
++            .send_command(RmFree::new(self.client_handle.raw(), self.handle.raw()));
++    }
++}
++
++/// RAII handle to a GSP-RM subdevice (`NV20_SUBDEVICE_0`).
++///
++/// Borrows its parent [`RmDevice`] so the subdevice is always freed before its device.
++#[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++pub(crate) struct RmSubdevice<'a, 'gsp> {
++    cmdq: &'a Cmdq<'gsp>,
++    client_handle: RmHandle,
++    handle: RmHandle,
++}
++
++#[cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
++impl<'a, 'gsp> RmSubdevice<'a, 'gsp> {
++    /// Allocates an `NV20_SUBDEVICE_0` object under `device`.
++    fn new(device: &'a RmDevice<'_, 'gsp>, subdevice_id: u32) -> Result<Self> {
++        let handle = RM_SUBDEVICE_HANDLE;
++        let params = RmSubdeviceAllocParams::new(subdevice_id);
++        let client_handle = device.client_handle;
++
++        device.cmdq.send_command(RmAlloc::new(
++            client_handle.raw(),
++            device.handle().raw(),
++            handle.raw(),
++            RM_CLASS_SUBDEVICE,
++            &params,
++        ))?;
++
++        Ok(Self {
++            cmdq: device.cmdq,
++            client_handle,
++            handle,
++        })
++    }
++
++    /// Returns this subdevice's [`RmHandle`].
++    pub(crate) const fn handle(&self) -> RmHandle {
++        self.handle
++    }
++
++    /// Invokes a `GSP_RM_CONTROL` call targeting this subdevice.
++    #[expect(dead_code)]
++    pub(crate) fn control<P: AsBytes + FromBytes + Zeroable>(
++        &self,
++        cmd: u32,
++        params: &P,
++    ) -> Result<P> {
++        let reply = self.cmdq.send_command(RmControl::new(
++            self.client_handle.raw(),
++            self.handle.raw(),
++            cmd,
++            params,
++        ))?;
++
++        Ok(reply.params)
++    }
++}
++
++impl Drop for RmSubdevice<'_, '_> {
++    fn drop(&mut self) {
++        let _ = self
++            .cmdq
++            .send_command(RmFree::new(self.client_handle.raw(), self.handle.raw()));
++    }
++}
++
++/// RAII handle to an arbitrary child RM object allocated under an [`RmClient`].
++#[expect(dead_code)]
++pub(crate) struct RmObject<'a, 'gsp> {
++    cmdq: &'a Cmdq<'gsp>,
++    client_handle: RmHandle,
++    handle: RmHandle,
++}
++
++#[expect(dead_code)]
++impl RmObject<'_, '_> {
++    /// Returns this object's [`RmHandle`].
++    pub(crate) const fn handle(&self) -> RmHandle {
++        self.handle
++    }
++
++    /// Invokes a `GSP_RM_CONTROL` call targeting this object.
++    pub(crate) fn control<P: AsBytes + FromBytes + Zeroable>(
++        &self,
++        cmd: u32,
++        params: &P,
++    ) -> Result<P> {
++        let reply = self.cmdq.send_command(RmControl::new(
++            self.client_handle.raw(),
++            self.handle.raw(),
++            cmd,
++            params,
++        ))?;
++
++        Ok(reply.params)
++    }
++}
++
++impl Drop for RmObject<'_, '_> {
++    fn drop(&mut self) {
++        let _ = self
++            .cmdq
++            .send_command(RmFree::new(self.client_handle.raw(), self.handle.raw()));
++    }
++}
++
++/// Probe-time self-test verifying RM client, device, and subdevice allocation
++/// and teardown against the booted GSP.
++#[cfg(CONFIG_NOVA_CORE_SELFTESTS)]
++pub(crate) fn run_selftest(
++    dev: &kernel::device::Device<kernel::device::Bound>,
++    gsp: &crate::gsp::Gsp<'_>,
++) -> Result {
++    dev_info!(dev, "GSP RM: Starting client/device self-test...\n");
++
++    let client = gsp.alloc_client()?;
++    let device = client.alloc_device(0)?;
++    let subdevice = device.alloc_subdevice(0)?;
++
++    dev_info!(
++        dev,
++        "GSP RM: Allocated client={:#x}, device={:#x}, subdevice={:#x}\n",
++        client.handle().raw(),
++        device.handle().raw(),
++        subdevice.handle().raw()
++    );
++
++    drop(subdevice);
++    drop(device);
++    drop(client);
++
++    dev_info!(dev, "GSP RM: Self-test PASSED\n");
++    Ok(())
++}
++
++#[kunit_tests(nova_core_gsp_rm)]
++mod tests {
++    use super::*;
++
++    use crate::{
++        gsp::{
++            cmdq::{
++                CommandToGsp,
++                MessageFromGsp, //
++            },
++            commands::{
++                RmAllocReply,
++                RmControlReply,
++                RmFreeReply, //
++            },
++            fw::commands::{
++                GspRmAllocHeader,
++                GspRmControlHeader,
++                GspRmFree,
++                RmStatus, //
++            }, //
++        },
++        sbuffer::SBufferIter, //
++    };
++
++    #[repr(C)]
++    #[derive(Clone, Copy, Debug, PartialEq, Eq, Zeroable)]
++    struct TestCtrlParams {
++        arg: u32,
++        out: u32,
++    }
++
++    // SAFETY: `TestCtrlParams` consists only of two `u32` fields with no padding.
++    unsafe impl AsBytes for TestCtrlParams {}
++
++    // SAFETY: All bit patterns are valid for `u32` fields.
++    unsafe impl FromBytes for TestCtrlParams {}
++
++    #[test]
++    fn handle_client_encoding_and_bounds() -> Result {
++        let h0 = RmHandle::client_from_id(0)?;
++        assert_eq!(h0.raw(), 0xc1d0_0000);
++        assert_eq!(h0.client_id(), Some(0));
++
++        let hmax = RmHandle::client_from_id(0xffff)?;
++        assert_eq!(hmax.raw(), 0xc1d0_ffff);
++        assert_eq!(hmax.client_id(), Some(0xffff));
++
++        assert_eq!(RmHandle::client_from_id(0x1_0000), Err(EINVAL));
++        assert_eq!(RM_DEVICE_HANDLE.client_id(), None);
++        assert_eq!(RM_SUBDEVICE_HANDLE.client_id(), None);
++
++        Ok(())
++    }
++
++    #[test]
++    fn client_id_allocator_recycles_and_grows() -> Result {
++        let alloc = KBox::pin_init(RmClientIdAllocator::new(), GFP_KERNEL)?;
++
++        // Allocate beyond the initial inline IdPool capacity (64) to exercise growth.
++        let mut handles = KVec::with_capacity(80, GFP_KERNEL)?;
++        for expected in 0..80u32 {
++            let h = alloc.alloc()?;
++            assert_eq!(h, RmHandle::client_from_id(expected)?);
++            handles.push(h, GFP_KERNEL)?;
++        }
++
++        // Release an ID in the middle and verify it is recycled first.
++        alloc.free(handles[17]);
++        let reused = alloc.alloc()?;
++        assert_eq!(reused, RmHandle::client_from_id(17)?);
++
++        // Clean up all allocated handles.
++        for h in handles {
++            alloc.free(h);
++        }
++
++        // Slot 0 should now be available again.
++        assert_eq!(alloc.alloc()?, RmHandle::client_from_id(0)?);
++
++        Ok(())
++    }
++
++    #[test]
++    fn rm_status_mapping() {
++        assert_eq!(RmStatus::from_raw(0x0).into_result(), Ok(()));
++        assert_eq!(RmStatus::from_raw(0x51).into_result(), Err(ENOMEM));
++        assert_eq!(RmStatus::from_raw(0x55).into_result(), Err(EBUSY));
++        assert_eq!(RmStatus::from_raw(0x66).into_result(), Err(EBUSY));
++        assert_eq!(RmStatus::from_raw(0xdead_beef).into_result(), Err(EINVAL));
++        assert_eq!(RmStatus::from_raw(0x55).raw(), 0x55);
++    }
++
++    #[test]
++    fn rm_alloc_and_free_serialization() -> Result {
++        let client = RmHandle::client_from_id(3)?;
++        let params = RmClientAllocParams::new(client.raw());
++        let cmd = RmAlloc::new(
++            client.raw(),
++            client.raw(),
++            client.raw(),
++            RM_CLASS_ROOT,
++            &params,
++        );
++
++        assert_eq!(cmd.variable_payload_len(), size_of::<RmClientAllocParams>());
++        let mut payload = KVec::zeroed(cmd.variable_payload_len(), GFP_KERNEL)?;
++        let mut sbuf = SBufferIter::new_writer([payload.as_mut_slice(), &mut []]);
++        cmd.init_variable_payload(&mut sbuf)?;
++        assert!(sbuf.is_empty());
++        drop(sbuf);
++        assert_eq!(payload.as_slice(), params.as_bytes());
++
++        // Verify reply decoding drains trailing echoed parameter bytes.
++        let ok_hdr = KBox::init(
++            GspRmAllocHeader::init(
++                client.raw(),
++                client.raw(),
++                client.raw(),
++                RM_CLASS_ROOT,
++                size_of::<RmClientAllocParams>(),
++            ),
++            GFP_KERNEL,
++        )?;
++        let mut reply_sbuf = SBufferIter::new_reader([payload.as_slice(), &[]]);
++        let _ = RmAllocReply::read(&ok_hdr, &mut reply_sbuf)?;
++        assert!(reply_sbuf.is_empty());
++
++        // Verify RmFree command size and reply payload handling.
++        let free_ok = GspRmFree::new(client.raw(), RM_DEVICE_HANDLE.raw());
++        assert_eq!(free_ok.as_bytes().len(), 16);
++        let mut empty = SBufferIter::new_reader([&[][..], &[][..]]);
++        let _ = RmFreeReply::read(&free_ok, &mut empty)?;
++
++        Ok(())
++    }
++
++    #[test]
++    fn rm_control_roundtrip_and_error() -> Result {
++        let client = RmHandle::client_from_id(1)?;
++        let req = TestCtrlParams {
++            arg: 0x1234_5678,
++            out: 0,
++        };
++        let cmd = RmControl::new(client.raw(), RM_SUBDEVICE_HANDLE.raw(), 0x2080_0101, &req);
++
++        assert_eq!(cmd.variable_payload_len(), size_of::<TestCtrlParams>());
++        let mut req_buf = [0u8; size_of::<TestCtrlParams>()];
++        let mut wbuf = SBufferIter::new_writer([&mut req_buf[..], &mut []]);
++        cmd.init_variable_payload(&mut wbuf)?;
++        drop(wbuf);
++        assert_eq!(&req_buf, req.as_bytes());
++
++        // Simulate a reply carrying updated output parameters split across slices.
++        let expected = TestCtrlParams {
++            arg: 0x1234_5678,
++            out: 0xcafe_babe,
++        };
++        let hdr = KBox::init(
++            GspRmControlHeader::init(
++                client.raw(),
++                RM_SUBDEVICE_HANDLE.raw(),
++                0x2080_0101,
++                size_of::<TestCtrlParams>(),
++            ),
++            GFP_KERNEL,
++        )?;
++        let (p1, p2) = expected.as_bytes().split_at(3);
++        let mut rbuf = SBufferIter::new_reader([p1, p2]);
++        let reply = RmControlReply::<TestCtrlParams>::read(&hdr, &mut rbuf)?;
++        assert_eq!(reply.params, expected);
++        assert!(rbuf.is_empty());
++
++        // Simulate a non-zero NV_STATUS error in reply header (`NV_ERR_NO_MEMORY`).
++        let mut err_hdr_bytes = [0u8; size_of::<GspRmControlHeader>()];
++        err_hdr_bytes.copy_from_slice(hdr.as_bytes());
++        // `status` is the 4th `u32` field (byte offset 12) in `rpc_gsp_rm_control_v03_00`.
++        err_hdr_bytes[12..16].copy_from_slice(&0x51u32.to_le_bytes());
++        let err_hdr = GspRmControlHeader::from_bytes(&err_hdr_bytes).ok_or(EIO)?;
++        let mut rbuf2 = SBufferIter::new_reader([p1, p2]);
++        assert!(matches!(
++            RmControlReply::<TestCtrlParams>::read(err_hdr, &mut rbuf2),
++            Err(ENOMEM)
++        ));
++
++        Ok(())
++    }
++}
+diff --git a/drivers/gpu/nova-core/sbuffer.rs b/drivers/gpu/nova-core/sbuffer.rs
+index 3a41d224c77a..b8c01104c255 100644
+--- a/drivers/gpu/nova-core/sbuffer.rs
++++ b/drivers/gpu/nova-core/sbuffer.rs
+@@ -146,7 +146,6 @@ fn get_slice(&mut self, len: usize) -> Option<&'a [u8]> {
+ 
+     /// Ideally we would implement `Read`, but it is not available in `core`.
+     /// So mimic `std::io::Read::read_exact`.
+-    #[expect(unused)]
+     pub(crate) fn read_exact(&mut self, mut dst: &mut [u8]) -> Result {
+         while !dst.is_empty() {
+             match self.get_slice(dst.len()) {
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
+
