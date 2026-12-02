@@ -2,88 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A96C606A33E
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1739E606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XyFuzoXm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeiY9epp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7F0810FA14;
-	Wed,  2 Dec 2026 06:35:55 +0000 (UTC)
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
- [91.207.212.86])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1969710FA14;
- Wed,  2 Dec 2026 06:35:44 +0000 (UTC)
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
- by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6B25E9k93267371; Wed, 2 Dec 2026 06:35:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=X
- P3vHlLMKnJ9BwlNRsQKN6dvDJ5XXc4W4CC9uIk+R7s=; b=XyFuzoXmP1gS5YDy7
- hro/l/EVfiXM8sPV5tv8sLBgWTVRvy8CRD2KwrxJByw2npymX0+TwAchFcIcWhWa
- Kr2Wib28YYFxGotIgYDwW+5VOqOoZ4PXD2vNDha6gG5MA7DDaR6LOjU5d2oFBSic
- EzUGJPw/Bg3szmAib3fSVVALoR9oxMtVBIbp6ugY7zuzvyXjFaaqac5pZdZLFHPU
- i67Sq2wgsYju95DT5tXKqt9bEzSPUc+xZ3PaClb77xIF2JQnf0JsOn6OkVUh/zJL
- IXXTJPJrmma/vXkEXoiMxOP2KPlsvlYHffVGle+4XFKIFuJnx1o5gpVuYCNDVEw0
- a5vOg==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp7s-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Wed, 02 Dec 2026 06:35:19 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:35:16 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Wed, 2 Dec 2026 08:34:45 +0200
-Subject: [PATCH v2 4/6] drm/imagination: Release firmware after init
+	by gabe.freedesktop.org (Postfix) with ESMTP id 595CE10FABE;
+	Wed,  2 Dec 2026 06:39:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16D9410EA0B;
+ Wed,  2 Dec 2026 06:39:06 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 0C83C61D4C;
+ Wed,  2 Dec 2026 06:39:05 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796193544;
+ b=RUoJI1tyGJU3HsTCDjb1rMO6f1NdjxcjpUf8R+/miZGWgRW/AgQGjRTf1TdhTY9n1Zic
+ 18DrfNCh7+U/NPIBQoOJPXtxhEGMx/JR8wQLpsKFqAuxDaCrgHW7+F+20ve7ZWEm9faIp
+ kl2DtoIIAPTUrWtfEUq/kFs6MbHnLfHtU5pWKPRoJ8BGNDzk4xuzG2QbOAM72Vk83JbZr
+ dqOixT2F/yBXzCZIH7sjfbWG4qH5i/KySCiKgdx+m9Y8d0oqW1zcmQJOLbpI0hN2lYiqG
+ yG+VNhpdgJUFf8EcLqnr6rRGxiSK/e2xvDLm7c7vAEBxcP5fbxaa31s8mNNhnpr+wqw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796193544;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=Ez2wCbqR6eXwjbYzbTVfZu40L9AcwH+1hwAEsZpvEwk=;
+ b=RNdKxUusEvQVnuG+u61ahsgMB7IAtOanEcYJrzKhUcew9ELzRr+4ZzKMxIPxnBoCVFpT
+ NAU/b6WbE6UPRA1PZXq2/VePaB+EBTzszcmINye+DMKtI6QatUhBDSAKzcIvOx64ALkIE
+ seDzLFGtSPBlfTW4SIEabXmUlU1hWh8fxcz/lKpNnIP0+xXopgnki5yvqryuxJhj/vfNV
+ M6szW/ZiRPP5GNPbt1YcCPSZLmb7qbUUBOVoQljj9ho8kbCU3VDkLZgmUzHBlT1oIUqlQ
+ vCBAT8e4oUCOib83+nUEvPrIBV7XYo2ZO8hgK2hZFwp9jd7GH/Vx7sBv9HMRbaKJ2eg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D2C2E1F00896;
+ Wed,  2 Dec 2026 06:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796193544;
+ bh=Ez2wCbqR6eXwjbYzbTVfZu40L9AcwH+1hwAEsZpvEwk=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=SeiY9eppOygOJd4dSZI2lpwbrWzqitulLTqvHgVcEPjo4Y1ONclbtSITH/bk+WJVW
+ RPttL2VlBZTbrYtD97fcQfYfHIaU71PJ+x2HiyU5xFN3XqDWAWQISs79MrVPV/LpXj
+ GakO9guVVcov7yui+zLZpVmGi3SSND+ukbXeWJ2Kje3SxDiSYY7PQqEbeFL+qFnRuL
+ rhijlYH9VBiAcV3bGqn320XFMtsnNxCkVdRuiBCnzJI+k2gPdZAXqrQ0UirX5J+75/
+ sGgm6DiaUrDwXaykvSHmC52DjbYKeG9G41GabRu825gyU1wLnIGDN2TkUWEQTD9X9t
+ OX69Fr4sYCC7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 2CFAD4F2AA;
+ Wed,  2 Dec 2026 06:39:00 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?=
+ <devnull+erenozen.protonmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 09:38:58 +0300
+Subject: [PATCH] drm/amdgpu: count FRAME_CONTROL in the gfx ring frame and
+ IB sizes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-b4-commonize-fw-segment-loading-v2-4-45fd5153c040@imgtec.com>
-References: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
-In-Reply-To: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Paul Walmsley <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <linux-hardening@vger.kernel.org>, Alexandru Dadu
- <alexandru.dadu@imgtec.com>, Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193308; l=15719;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=yoYh5AVWWBNNNmgt9oNgEPEY6jAY7RALXqCFOhJlaLE=;
- b=swk3NiayCSLfYbMHVY5J5uOZP25iW2tjL74DwWyhcMc1ZRiHgGn4wbblUV3BHYlB/e5/wv7i7
- vVv/ffrgjE2BjivRMNqTBrUxlvQ1jARyKguywc1qEKKnLWlXZUkfbsO
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: CfWmOl8t3fiCbKA7KFxAUhlmefKJ7z3E
-X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbc27 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=lS121WGtQZ6s-174XoMA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: CfWmOl8t3fiCbKA7KFxAUhlmefKJ7z3E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX47YjfVkbyfIy
- OW7539SFtO6R1wpUfwoi53OjxTMuBHMFLpNIRQM7tisr1jR52e1RT3KnAOkFx5SZhzNeah3DvY9
- NhxC+uYC5L8jPcVvNefys9Hxc5Z+K9WcArwvuFpu5Dt9zwxC4pZbmfV8AcrsVNrAyyirVeCYokO
- KhpAbS1RFEgqBM7nLfupbzftr+BZE0Ff3YRh+gxi6E5hX5N/sk5y7STZ+LLAhna+kLjhoGvnzav
- HXtuPGRZQLuQAROGJ5xoie89sTEASV+hzYK/gl1KiX9y3SaapPvNMfTrULU5+pUCWZ4HLG7gSIT
- YZ4n0qqCh5r355f+S90bNi1N87fFORhZcJUZoFR0q3PwTzvCGUax4MUIS2yeRi0QQu40AzlBkNI
- ka11pKY+DoJbIo9nf1rjyLypfGFrTegbi3oyhBz1JcNxi1/iTO1Dskn44M+DU/oFzGPBWnXA8Jm
- l8whciHjpTskiixn9+g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXwBpRljMGo9oB
- MOdNLKs0DLyBJWyNH8jISfcmzxNJzxVFHN1gNowl38WVVHqeRIDgok+B6hT8jzYg3SUdU5JyH3P
- Du+9+3fFuJbo5m4p2hyrTF+Pd0PywV8=
+Message-Id: <20261202-gfx-frame-cntl-v1-1-a3a8891e01ed@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDQAwF0K2E+20gBlt0tiJ++MhoQKdlphRB3
+ HuhZwHnQrHsVhDoQravF38lBKorwryNaTX2BYGgos9aRXmNJ8c8HsZz+uy8yNRq18hDWkFFeGe
+ Lfv7DfrjvHzUam9lgAAAA
+X-Change-ID: 20261202-gfx-frame-cntl-d0b829405080
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Huang Rui <ray.huang@amd.com>, Luben Tuikov <ltuikov89@gmail.com>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193539; l=9764;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=9XZPj5+bMRCLPMwd3rvQFzEWpiuz1vrxwbH5Dde+Wl8=;
+ b=MOXqlAwUSsVfB0agwRuhj1twpOBqRmIjFWCgZvt6rzChvXUaqMR7N+DvXx0T/EuzFRSV1/P06
+ p/SLBEBM2k+AsY/Etug8GvDaSRmXdqkFwBACG7RXMHaCj3m2WBEumG1
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,428 +99,211 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: erenozen@protonmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Coster <matt.coster@imgtec.com>
+From: Eren Özen <erenozen@protonmail.com>
 
-There's no need to keep a struct firmware instance around after the
-initial firmware load, as we've already copied everything we need out of
-there during processing.
+On rings with emit_frame_cntl, amdgpu_ib_schedule() writes a
+FRAME_CONTROL start before the first IB and an end after the last one,
+and whenever AMDGPU_IB_FLAGS_SECURE changes between two IBs of a job it
+writes an end and a start back to back. Each FRAME_CONTROL is 2 dwords
+on gfx9, gfx10, gfx11 and gfx13, but neither the gfx emit_frame_size
+nor emit_ib_size of these rings counts them. Userspace sets the secure
+flag per IB (amdgpu_cs.c copies the IB flags unchanged), and nothing
+requires the IBs of a job to agree, so a job that switches the flag
+often enough between its IBs writes more than amdgpu_ring_alloc()
+reserved for it.
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+On gfx9, one job of 63 NOP IBs that alternate the flag makes
+amdgpu_ring_commit() report "writing more dwords to the ring than
+expected!". A job of 192 such IBs, the gfx limit, needs up to about 1740
+dwords, while the reservation and max_dw are 1024. With the default
+sched_hw_submission of 2 the gfx ring holds 2048 dwords, so such a job
+can overwrite commands of another job that is still in flight
+(inferred, not tested).
+
+Count 4 dwords for the start and end in emit_frame_size, and 4 more per
+IB in emit_ib_size for the end and start of a switch. The worst cases
+become 208 + 192 * 8 = 1744 dwords on gfx9 (also for the gfx9 software
+rings used with MCBP), 1741 on gfx10, 1765 on gfx11 and 1699 on gfx13,
+so raise the max_dw of these gfx rings from 1024 to 2048 (otherwise
+amdgpu_ring_init() WARNs). With the default sched_hw_submission of 2
+that makes each gfx ring 16 KiB instead of 8 KiB.
+
+Tested on a Ryzen 7 5800H (Cezanne, GC 9.3.0) with one job per IB
+count on the gfx ring, every other IB secure. Before this change every
+job of 53 to 63 IBs made amdgpu_ring_commit() report the error (larger
+jobs were not submitted on that kernel); with it, no job of 1 to 192
+IBs did. The same jobs without secure IBs stayed clean on both kernels.
+No WARNs at boot, the gfx ring is 16 KiB (debugfs amdgpu_ring_gfx is
+16396 bytes), and the IB tests in debugfs amdgpu_test_ib pass. gfx10,
+gfx11, gfx13 and the gfx9 MCBP software rings are not tested.
+
+Fixes: 0bb5d5b03f78 ("drm/amdgpu: Move to a per-IB secure flag (TMZ)")
+Fixes: f77c9aff85ca ("drm/amdgpu: Fix per-IB secure flag GFX hang")
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_device.c   | 61 ++++++++++++++++--------------
- drivers/gpu/drm/imagination/pvr_fw.c       | 11 +++---
- drivers/gpu/drm/imagination/pvr_fw.h       | 15 ++++----
- drivers/gpu/drm/imagination/pvr_fw_info.c  | 11 +++---
- drivers/gpu/drm/imagination/pvr_fw_meta.c  | 13 ++++---
- drivers/gpu/drm/imagination/pvr_fw_mips.c  |  5 ++-
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  4 +-
- 7 files changed, 66 insertions(+), 54 deletions(-)
+An alternative is to limit the secure-flag switches per job in
+amdgpu_cs and count only that limit. Rejecting mixed flags outright
+would break RADV, which does not set the flag on its postamble IBs, so
+a secure RADV submission can already switch once. I chose the static
+count because the ring has to be sized for the worst case anyway, but I
+can rework it if you prefer a limit.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
-index 0c4832d2cce1..aa9a117c0038 100644
---- a/drivers/gpu/drm/imagination/pvr_device.c
-+++ b/drivers/gpu/drm/imagination/pvr_device.c
-@@ -350,14 +350,6 @@ pvr_build_firmware_filename(struct pvr_device *pvr_dev, const char *base,
- 			 gpu_id->v, gpu_id->n, gpu_id->c, major);
- }
- 
--static void
--pvr_release_firmware(void *data)
--{
--	struct pvr_device *pvr_dev = data;
--
--	release_firmware(pvr_dev->fw_dev.firmware);
--}
--
- /**
-  * pvr_request_firmware() - Load firmware for a PowerVR device
-  * @pvr_dev: Target PowerVR device.
-@@ -365,11 +357,11 @@ pvr_release_firmware(void *data)
-  * See pvr_build_firmware_filename() for details on firmware file naming.
-  *
-  * Return:
-- *  * 0 on success,
-+ *  * A pointer to the loaded firmware on success,
-  *  * Any error returned by pvr_build_firmware_filename(), or
-  *  * Any error returned by request_firmware().
-  */
--static int
-+static const struct firmware *
- pvr_request_firmware(struct pvr_device *pvr_dev)
- {
- 	struct drm_device *drm_dev = &pvr_dev->base;
-@@ -380,7 +372,7 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
- 	filename = pvr_build_firmware_filename(pvr_dev, "powervr/rogue",
- 					       PVR_FW_VERSION_MAJOR);
- 	if (!filename)
--		return -ENOMEM;
-+		return ERR_PTR(-ENOMEM);
- 
- 	/*
- 	 * This function takes a copy of &filename, meaning we can free our
-@@ -396,14 +388,12 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
- 	drm_info(drm_dev, "loaded firmware %s\n", filename);
- 	kfree(filename);
- 
--	pvr_dev->fw_dev.firmware = fw;
--
--	return devm_add_action_or_reset(drm_dev->dev, pvr_release_firmware, pvr_dev);
-+	return fw;
- 
- err_free_filename:
- 	kfree(filename);
- 
--	return err;
-+	return ERR_PTR(err);
- }
- 
- /**
-@@ -701,40 +691,55 @@ pvr_device_info_validate(struct pvr_device *pvr_dev)
- static int
- pvr_device_gpu_init(struct pvr_device *pvr_dev)
- {
-+	const struct firmware *firmware;
- 	int err;
- 
- 	err = pvr_load_gpu_id(pvr_dev);
- 	if (err)
- 		return err;
- 
--	err = pvr_request_firmware(pvr_dev);
--	if (err)
--		return err;
-+	firmware = pvr_request_firmware(pvr_dev);
-+	if (IS_ERR(firmware))
-+		return PTR_ERR(firmware);
- 
--	err = pvr_fw_load_metadata_and_device_info(pvr_dev);
-+	err = pvr_fw_load_metadata_and_device_info(pvr_dev, firmware);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
- 
--	if (PVR_HAS_FEATURE(pvr_dev, meta))
-+	if (PVR_HAS_FEATURE(pvr_dev, meta)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_META;
--	else if (PVR_HAS_FEATURE(pvr_dev, mips))
-+	} else if (PVR_HAS_FEATURE(pvr_dev, mips)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_MIPS;
--	else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor))
-+	} else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_RISCV;
--	else
--		return -EINVAL;
-+	} else {
-+		err = -EINVAL;
-+		goto out_release_firmware;
-+	}
- 
- 	err = pvr_device_info_validate(pvr_dev);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
- 
- 	pvr_stream_create_musthave_masks(pvr_dev);
- 
- 	err = pvr_set_dma_info(pvr_dev);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
-+
-+	err = pvr_fw_init(pvr_dev, firmware);
-+	if (err)
-+		goto out_release_firmware;
-+
-+	err = 0;
-+
-+out_release_firmware:
-+	if (err)
-+		pvr_fw_free_metadata_and_device_info(pvr_dev);
-+
-+	release_firmware(firmware);
- 
--	return pvr_fw_init(pvr_dev);
-+	return err;
- }
- 
- /**
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index 2a5dcd9aeed7..4e082f83cff0 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -466,6 +466,7 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
-  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
-  *                    arguments
-  * @pvr_dev: Device pointer.
-+ * @firmware: Firmware to process
-  *
-  * Returns:
-  *  * 0 on success, or
-@@ -473,11 +474,10 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
-  *  * Any error returned by pvr_fw_object_create_and_map().
-  */
- static int
--pvr_fw_process(struct pvr_device *pvr_dev)
-+pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
--	const u8 *fw = pvr_dev->fw_dev.firmware->data;
- 	const struct pvr_fw_section_desc *private_data;
- 	u8 *fw_code_ptr;
- 	u8 *fw_data_ptr;
-@@ -572,7 +572,7 @@ pvr_fw_process(struct pvr_device *pvr_dev)
- 		goto err_free_kdata;
- 	}
- 
--	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, fw,
-+	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
- 					       fw_mem->code, fw_mem->data, fw_mem->core_code,
- 					       fw_mem->core_data, fw_mem->core_code_alloc_size);
- 
-@@ -743,6 +743,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
- /**
-  * pvr_fw_init() - Initialise and boot firmware
-  * @pvr_dev: Target PowerVR device
-+ * @firmware: Firmware to load
-  *
-  * On successful completion of the function the PowerVR device will be
-  * initialised and ready to use.
-@@ -754,7 +755,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
-  *  * -%ETIMEDOUT if firmware processor fails to boot or on register poll timeout.
-  */
- int
--pvr_fw_init(struct pvr_device *pvr_dev)
-+pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	static const struct pvr_fw_defs *fw_defs[PVR_FW_PROCESSOR_TYPE_COUNT] = {
- 		[PVR_FW_PROCESSOR_TYPE_META] = &pvr_fw_defs_meta,
-@@ -783,7 +784,7 @@ pvr_fw_init(struct pvr_device *pvr_dev)
- 	if (err)
- 		goto err_mm_takedown;
- 
--	err = pvr_fw_process(pvr_dev);
-+	err = pvr_fw_process(pvr_dev, firmware);
- 	if (err)
- 		goto err_mm_takedown;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index 51acefde73ee..45b38d9072a1 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -18,6 +18,9 @@ struct pvr_file;
- /* Forward declaration from "pvr_vm.h". */
- struct pvr_vm_context;
- 
-+/* Forward declaration from <linux/firmware.h> */
-+struct firmware;
-+
- #define ROGUE_FWIF_FWCCB_NUMCMDS_LOG2 5
- 
- #define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
-@@ -169,7 +172,7 @@ struct pvr_fw_defs {
- 	 *
- 	 * Load and process firmware image.
- 	 * @pvr_dev: Target PowerVR device.
--	 * @fw: Pointer to firmware image.
-+	 * @firmware: Pointer to firmware image.
- 	 * @fw_code_ptr: Pointer to firmware code section.
- 	 * @fw_data_ptr: Pointer to firmware data section.
- 	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
-@@ -182,7 +185,7 @@ struct pvr_fw_defs {
- 	 *  * 0 on success, or
- 	 *  * Any appropriate error on failure.
- 	 */
--	int (*fw_process)(struct pvr_device *pvr_dev, const u8 *fw,
-+	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
- 			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
- 
-@@ -357,9 +360,6 @@ struct pvr_fw_mem {
- };
- 
- struct pvr_fw_device {
--	/** @firmware: Handle to the firmware loaded into the device. */
--	const struct firmware *firmware;
--
- 	/** @metadata: Metadata loaded from firmware headers. */
- 	const struct pvr_fw_metadata *metadata;
- 
-@@ -456,7 +456,7 @@ extern const struct pvr_fw_defs pvr_fw_defs_meta;
- extern const struct pvr_fw_defs pvr_fw_defs_mips;
- extern const struct pvr_fw_defs pvr_fw_defs_riscv;
- 
--int pvr_fw_init(struct pvr_device *pvr_dev);
-+int pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware);
- void pvr_fw_fini(struct pvr_device *pvr_dev);
- 
- int pvr_wait_for_fw_boot(struct pvr_device *pvr_dev);
-@@ -560,7 +560,8 @@ pvr_fw_obj_get_object_size(struct pvr_fw_object *fw_obj)
-  * between the types defined above (and in pvr_device_info.h) and the ABI types
-  * defined in pvr_fw_info.h.
-  */
--int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev);
-+int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
-+					 const struct firmware *firmware);
- void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
- 
- /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/imagination/pvr_fw_info.c
-index b0f2dad91fc3..06e175779436 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_info.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
-@@ -229,9 +229,9 @@ pvr_fw_info_header_validate(struct pvr_device *pvr_dev,
- }
- 
- static const struct pvr_fw_metadata *
--pvr_fw_load_metadata(struct pvr_device *pvr_dev, size_t *device_info_offset_out)
-+pvr_fw_load_metadata(struct pvr_device *pvr_dev, const struct firmware *firmware,
-+		     size_t *device_info_offset_out)
- {
--	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	const struct pvr_fw_layout_entry *layout_entries;
- 	const struct pvr_fw_info_header *header;
-@@ -314,6 +314,7 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
-  * pvr_fw_load_metadata_and_device_info() - Load firmware metadata and
-  * initialise device information
-  * @pvr_dev: Target PowerVR device.
-+ * @firmware: Firmware to load from.
-  *
-  * This function must be called before querying device information.
-  *
-@@ -322,13 +323,13 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
-  *  * -%EINVAL if firmware validation fails.
-  */
- int
--pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev)
-+pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
-+				     const struct firmware *firmware)
- {
--	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
- 	const struct pvr_fw_metadata *metadata;
- 	size_t device_info_offset = 0;
- 
--	metadata = pvr_fw_load_metadata(pvr_dev, &device_info_offset);
-+	metadata = pvr_fw_load_metadata(pvr_dev, firmware, &device_info_offset);
- 	if (IS_ERR(metadata))
- 		return PTR_ERR(metadata);
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 9cbeb226527a..8b231df27a60 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -239,7 +239,7 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  * process_ldr_command_stream() - Process LDR firmware image and populate
-  *                                firmware sections
-  * @pvr_dev: Device pointer.
-- * @fw: Pointer to firmware image.
-+ * @firmware: Pointer to firmware image.
-  * @fw_code_ptr: Pointer to FW code section.
-  * @fw_data_ptr: Pointer to FW data section.
-  * @fw_core_code_ptr: Pointer to FW coremem code section.
-@@ -251,16 +251,18 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  *  * -EINVAL on any error in LDR command stream.
-  */
- static int
--process_ldr_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
-+process_ldr_command_stream(struct pvr_device *pvr_dev,
-+			   const struct firmware *firmware, u8 *fw_code_ptr,
- 			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
- 			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
-+	const u8 *fw = firmware->data;
- 	struct rogue_meta_ldr_block_hdr *ldr_header =
- 		(struct rogue_meta_ldr_block_hdr *)fw;
- 	struct rogue_meta_ldr_l1_data_blk *l1_data =
- 		(struct rogue_meta_ldr_l1_data_blk *)(fw + ldr_header->sl_data);
--	const u32 fw_size = pvr_dev->fw_dev.firmware->size;
-+	const u32 fw_size = firmware->size;
- 	int err;
- 
- 	u32 *boot_conf = boot_conf_ptr ? *boot_conf_ptr : NULL;
-@@ -438,7 +440,7 @@ configure_meta_caches(u32 **boot_conf_ptr)
- }
- 
- static int
--pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		    u32 core_code_alloc_size)
- {
-@@ -455,7 +457,8 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	configure_seg_mmu(pvr_dev, &boot_conf);
- 
- 	/* Populate FW sections from LDR image. */
--	err = process_ldr_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr, fw_core_code_ptr,
-+	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
-+					 fw_data_ptr, fw_core_code_ptr,
- 					 fw_core_data_ptr, &boot_conf);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index 619bc844447b..db89a9bc50a9 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -9,6 +9,7 @@
- #include "pvr_vm_mips.h"
- 
- #include <linux/err.h>
-+#include <linux/firmware.h>
- #include <linux/types.h>
- 
- #define ROGUE_FW_HEAP_MIPS_BASE 0xC0000000
-@@ -30,7 +31,7 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
- }
- 
- static int
--pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		    u32 core_code_alloc_size)
- {
-@@ -44,7 +45,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	dma_addr_t dma_addr;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
- 						fw_core_code_ptr, fw_core_data_ptr);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index c59716870677..a88a2b87f61e 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -69,7 +69,7 @@ struct rogue_riscv_fw_boot_data {
- };
- 
- static int
--pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		     u32 core_code_alloc_size)
- {
-@@ -78,7 +78,7 @@ pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	struct rogue_riscv_fw_boot_data *boot_data;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
- 						fw_core_code_ptr, fw_core_data_ptr);
- 	if (err)
- 		goto err_out;
+The test kernel also carried three unrelated amdgpu compute ring
+patches.
 
+I found this with an AI coding assistant while reviewing the ring frame
+sizes. A small test program that triggers the message is available on
+request.
+---
+ drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c |  8 +++++---
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |  8 +++++---
+ drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c |  8 +++++---
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c  | 16 ++++++++++------
+ 4 files changed, 25 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
+index b28dd5eaf1bb..fb87fd059b3f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
+@@ -4680,7 +4680,7 @@ static int gfx_v10_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
+ 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+ 	hw_prio = amdgpu_gfx_is_high_priority_graphics_queue(adev, ring) ?
+ 			AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_NORMAL;
+-	return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
++	return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
+ 				hw_prio, NULL);
+ }
+ 
+@@ -9724,8 +9724,10 @@ static const struct amdgpu_ring_funcs gfx_v10_0_ring_funcs_gfx = {
+ 		8 + 8 + /* FENCE x2 */
+ 		2 + /* SWITCH_BUFFER */
+ 		8 + /* gfx_v10_0_emit_mem_sync */
+-		2, /* gfx_v10_0_ring_emit_cleaner_shader */
+-	.emit_ib_size =	4, /* gfx_v10_0_ring_emit_ib_gfx */
++		2 + /* gfx_v10_0_ring_emit_cleaner_shader */
++		4, /* FRAME_CONTROL start and end */
++	.emit_ib_size =	4 + /* gfx_v10_0_ring_emit_ib_gfx */
++		4, /* FRAME_CONTROL end and start when the secure flag changes */
+ 	.emit_ib = gfx_v10_0_ring_emit_ib_gfx,
+ 	.emit_fence = gfx_v10_0_ring_emit_fence,
+ 	.emit_pipeline_sync = gfx_v10_0_ring_emit_pipeline_sync,
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+index 16b211174c8d..24495d07fd6a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+@@ -1247,7 +1247,7 @@ static int gfx_v11_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
+ 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+ 	hw_prio = amdgpu_gfx_is_high_priority_graphics_queue(adev, ring) ?
+ 		AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_NORMAL;
+-	return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
++	return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
+ 				hw_prio, NULL);
+ }
+ 
+@@ -7047,8 +7047,10 @@ static const struct amdgpu_ring_funcs gfx_v11_0_ring_funcs_gfx = {
+ 		22 + /* SET_Q_PREEMPTION_MODE */
+ 		8 + 8 + /* FENCE x2 */
+ 		8 + /* gfx_v11_0_emit_mem_sync */
+-		2, /* gfx_v11_0_ring_emit_cleaner_shader */
+-	.emit_ib_size =	4, /* gfx_v11_0_ring_emit_ib_gfx */
++		2 + /* gfx_v11_0_ring_emit_cleaner_shader */
++		4, /* FRAME_CONTROL start and end */
++	.emit_ib_size =	4 + /* gfx_v11_0_ring_emit_ib_gfx */
++		4, /* FRAME_CONTROL end and start when the secure flag changes */
+ 	.emit_ib = gfx_v11_0_ring_emit_ib_gfx,
+ 	.emit_fence = gfx_v11_0_ring_emit_fence,
+ 	.emit_pipeline_sync = gfx_v11_0_ring_emit_pipeline_sync,
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+index c06fa6b9b299..48bb10bba677 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+@@ -998,7 +998,7 @@ static int gfx_v13_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
+ 	sprintf(ring->name, "gfx_%d.%d.%d", ring->me, ring->pipe, ring->queue);
+ 
+ 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+-	r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
++	r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
+ 			     AMDGPU_RING_PRIO_DEFAULT, NULL);
+ 	if (r)
+ 		return r;
+@@ -5524,8 +5524,10 @@ static const struct amdgpu_ring_funcs gfx_v13_0_ring_funcs_gfx = {
+ 		5 + /* HDP_INVL */
+ 		8 + 8 + /* FENCE x2 */
+ 		8 + /* gfx_v13_0_emit_mem_sync */
+-		2, /* gfx_v13_0_ring_emit_cleaner_shader */
+-	.emit_ib_size =	4, /* gfx_v13_0_ring_emit_ib_gfx */
++		2 + /* gfx_v13_0_ring_emit_cleaner_shader */
++		4, /* FRAME_CONTROL start and end */
++	.emit_ib_size =	4 + /* gfx_v13_0_ring_emit_ib_gfx */
++		4, /* FRAME_CONTROL end and start when the secure flag changes */
+ 	.emit_ib = gfx_v13_0_ring_emit_ib_gfx,
+ 	.emit_fence = gfx_v13_0_ring_emit_fence,
+ 	.emit_pipeline_sync = gfx_v13_0_ring_emit_pipeline_sync,
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+index c343224423d3..7b90715a2060 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+@@ -2355,7 +2355,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block *ip_block)
+ 		/* disable scheduler on the real ring */
+ 		ring->no_scheduler = adev->gfx.mcbp;
+ 		ring->vm_hub = AMDGPU_GFXHUB(0);
+-		r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq,
++		r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq,
+ 				     AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP,
+ 				     AMDGPU_RING_PRIO_DEFAULT, NULL);
+ 		if (r)
+@@ -2373,7 +2373,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block *ip_block)
+ 			ring->is_sw_ring = true;
+ 			hw_prio = amdgpu_sw_ring_priority(i);
+ 			ring->vm_hub = AMDGPU_GFXHUB(0);
+-			r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq,
++			r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq,
+ 					     AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP, hw_prio,
+ 					     NULL);
+ 			if (r)
+@@ -7631,8 +7631,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_ring_funcs_gfx = {
+ 		8 + 8 + /* FENCE x2 */
+ 		2 + /* SWITCH_BUFFER */
+ 		7 + /* gfx_v9_0_emit_mem_sync */
+-		2, /* gfx_v9_0_ring_emit_cleaner_shader */
+-	.emit_ib_size =	4, /* gfx_v9_0_ring_emit_ib_gfx */
++		2 + /* gfx_v9_0_ring_emit_cleaner_shader */
++		4, /* FRAME_CONTROL start and end */
++	.emit_ib_size =	4 + /* gfx_v9_0_ring_emit_ib_gfx */
++		4, /* FRAME_CONTROL end and start when the secure flag changes */
+ 	.emit_ib = gfx_v9_0_ring_emit_ib_gfx,
+ 	.emit_fence = gfx_v9_0_ring_emit_fence,
+ 	.emit_pipeline_sync = gfx_v9_0_ring_emit_pipeline_sync,
+@@ -7689,8 +7691,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_sw_ring_funcs_gfx = {
+ 		8 + 8 + /* FENCE x2 */
+ 		2 + /* SWITCH_BUFFER */
+ 		7 + /* gfx_v9_0_emit_mem_sync */
+-		2, /* gfx_v9_0_ring_emit_cleaner_shader */
+-	.emit_ib_size =	4, /* gfx_v9_0_ring_emit_ib_gfx */
++		2 + /* gfx_v9_0_ring_emit_cleaner_shader */
++		4, /* FRAME_CONTROL start and end */
++	.emit_ib_size =	4 + /* gfx_v9_0_ring_emit_ib_gfx */
++		4, /* FRAME_CONTROL end and start when the secure flag changes */
+ 	.emit_ib = gfx_v9_0_ring_emit_ib_gfx,
+ 	.emit_fence = gfx_v9_0_ring_emit_fence,
+ 	.emit_pipeline_sync = gfx_v9_0_ring_emit_pipeline_sync,
+
+---
+base-commit: 38541b3d475e3eac453e1064014d5d4356383075
+change-id: 20261202-gfx-frame-cntl-d0b829405080
+
+Best regards,
 -- 
-2.43.0
+Eren Özen <erenozen@protonmail.com>
+
 
