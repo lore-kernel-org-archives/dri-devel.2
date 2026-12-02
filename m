@@ -2,76 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 109CF606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C031B606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 22:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEukd8BU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Empmt+JC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A21D10EAF1;
-	Wed,  2 Dec 2026 22:34:23 +0000 (UTC)
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com
- [74.125.224.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 82F1011257E
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:34:17 +0000 (UTC)
-Received: by mail-yx1-f41.google.com with SMTP id
- 956f58d0204a3-67df3b1ca06so15291714d50.2
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:34:17 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08C7A10E694;
+	Wed,  2 Dec 2026 22:34:26 +0000 (UTC)
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com
+ [74.125.224.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FA6211257F
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 22:34:19 +0000 (UTC)
+Received: by mail-yx1-f44.google.com with SMTP id
+ 956f58d0204a3-67da69e7c31so15581012d50.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 14:34:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796250856; x=1796855656; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796250858; x=1796855658; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0fFN6dOE1CCJdAvDxWIqWdM7VPOA5fszbcS5jd8Yu6Q=;
- b=fEukd8BU2o1nW1m/mVyMmiP2mv8lCV7nXYUeV+WsOBUqDtL9h83amQutM5cFYCvkaq
- fNrfQDm+G4jf2d1U10BRIibbSMhdCDgqSRUS3KXZflg31wiQgpH6/1GZpaCNjFG2SsDM
- K2SU5zKreBkKGKhgJU5ZIbJAq82E6wgVKkfyh2U113yZq2x+LZ5FTH/uLNLJwmHwN8ia
- WXQBw6HZMg4leyn4/JWZDZpDJBCH7/cV9yfYRJ8aSxPWIbgFL/riOnqgpmC4/LeKNxP7
- GvX5Vt6E3zaw3CdsBNceD2Z0ubXd88jnvAJ2YM7/APgJ+MpewV27w68QeQBdns7K3vUT
- xfhg==
+ bh=gYXaeTVqnw/xAO8nLCxG3M8kIjxmcqbKXxlTcOXDFrE=;
+ b=Empmt+JCHxrZNMWamnRIXMlMDyEEvDEZDD37S94iEALqRbud4HaQmYzyKlY5Amkfi6
+ YHkIL5Tk3YTwqxiTGG+CiJZLy+Hb23/pPio0JSopOC5Qa8F4VPG4keGHLzkE9RUhTK4i
+ eaOUNZJebSmZsffDbl3XzXLe7Snz8/QwO0x/ZrRDhorcBHY9jRz2kDbjCtOrndP4ZkA6
+ +8cyOHkG02zYPdItxRK9r0FZlWE9S5B+FsVCfjHgInbxNZ2nCwGub5GKFrXwR971CCLo
+ cjn/sM23rK5kuqx1eFeZ20P+vDmTzgDKQHLyvSVYGBoAYxDXf4BXp54bdhp/g5ZnHJQI
+ EQkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250856; x=1796855656;
+ d=1e100.net; s=20260707; t=1796250858; x=1796855658;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=0fFN6dOE1CCJdAvDxWIqWdM7VPOA5fszbcS5jd8Yu6Q=;
- b=AekKG+eaY/EzXRY6aw8tlfZcWu5YFtuDxtrdTqeOpyoUQLqmGJeyqA3HZ02Oh1xQni
- D+rjetMajkbBe9odcd1huZ11inum/2Swmq1umjV3TmIktAMMsXY5yuW5oayeAM5urCLP
- KRczGKWMUCSG19zVSARnCplgGOBaNeL6fzGEA6cVEOEVOJccrKKnY9Kvk9KXe4NG3h+q
- AR81uR73iagy8LyA067P2OjtYQISqi94PRVjCoySwChSn3jReCSaPETxbXuW76vUO6+Z
- OEBEpk4FmVnHdFaiOV2lhcc1m1U7MwTwuzaw1omIKLvbECBxfmGvut1FWEdTq6G9sZbe
- hesg==
+ bh=gYXaeTVqnw/xAO8nLCxG3M8kIjxmcqbKXxlTcOXDFrE=;
+ b=aJ5SOkpGm5aElGqGCBSL/FCfrvAIa4i8QfIyAyVa957Zbv+41eU0iCfep4pjW27c6d
+ 6JWZltk4xjmiVzE4v9cl8rAptVBH6C00rOM2wwLjIpAY0H6QLirt7oWQH/b2hIGNKPKR
+ KCNHFcs29nxEO73w2wuJfa+4z/AcBL4EvJOqdn3A6a2nH30t4PZS+FDsAPLNpVCt7QUb
+ Nrip75YCJ0qj8c22YuDHgtFRa445f/hIL12pcI8A8G2OYoKprK2rGpqjkCY3gWwemG0s
+ kndLbXqP2snhjDyq9a+kchk+X3lIyenTPElhmYgm7IzZRHD6AaifewuGulGzM3ZGezZ9
+ FvoA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGqo+As1kbtsnrYN5nsVaAR9WngxSYik9CIQrEppMGqxHKM8buhuLA2vy+9xthHhS6p5l8inaj9w7I=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/QRenKeWi7kVjHM+7++NbUOme6mO5uex1qoCtdn0OGRjjh8QPg
- ZzFYAgYza+yGeUX+LEYtBhE6tXYWcayctGY3FewW/O02zJPbMkYa2n0y
-X-Gm-Gg: AZFdTZcNJknIJTNv6t8RaXSIWg/j1qv/I/ehJkCn95o7P3wbHz9aK/meH7LrpB+OQlN
- pcoz0vKnycW32KDz+fyUCnR0vhRAlJsJQHRpJILUsBAUyaR+bKle8esAsaOpyN2bmO5aXSBaOEU
- 2F9bdnlTxMfrQh8SOo50IrzmSlo5SPK70DvFtAzPitoJs0LzdEVwyLTm2g7P92gJKVkkxsyO11W
- Dhlj4ky7Z757gL96NhBkGOLkQtkrnv0hJ0tPQJoBLAKXPM4USMG+bhU1PjWMaQLDEp8RsR+mOLz
- Ld9tcQ4SbyUMdpO4SFQo7Fgbix4bwZeVo3v9khONs6u+VsAQ0tYWe+O95zVYXirWwGbJ30Cwumo
- rW0SRvsQmlNOfc6XjR5y46i0DQtItoJakPI5mbc2y60vtWJBfOK+Es8zJqpLUlLo/FdaXfi5aHo
- dUfeYhBibPEl0o6n6/bUzc2VoSmbk4scG8sBZL+PpMmdP2BV4K5gZ9ifxKOpYKw9jvm210adgVa
- trFt6Z3tpjxR9xUqAiyEhlL4rGfFXENfUhtft6JmmbHB/kzbBfdrghIUt7YjGjAEkiKQX1mEPdn
- 3t/jQGN61U0uHG7f6/jnYyJUAm4hiCiPxSRYn8WakXHoCX85MCQPzI6JGSHh5gB9qH6z3yEmodb
- r0weyC857wAgibP20jx3/BF932HiWH66KzeIVQK9NJWTXWH5qm2S6jWKv1DRtt458FWLG2nHDKQ
- +T4vsOTwSpgjBRswc6nQ==
-X-Received: by 2002:a05:690e:4090:b0:67d:c61c:f42b with SMTP id
- 956f58d0204a3-67df4415fe4mr20895898d50.51.1796250856289; 
- Wed, 02 Dec 2026 14:34:16 -0800 (PST)
+ AL+hErHpMIGvJDgTi5NEVJdmbllta6YVBr/g/VHqg+o6Mi5mCuSr7+pWv18ubYiq6wPWEcEPmjIhfiLUpkM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z82o9oBk+dbTDTUGUZ9y7AI20SdkDWhMTGVKjuAYewz/U7WoxPx
+ 1883EpgJ1GuXYdi+32hvzU4cU+StXR+4uyFC6FsDHtbX2KX1PlU3wF8S
+X-Gm-Gg: AZFdTZefKDpGHEBX45SZm3KIF2BJR4iLrCtKvDY9NRK9KuCT73PapJWarQ0quVTc0QS
+ I8H3dX4OcDg4hEEkZ7DePwgqZ1pI0MxwcDYoJ6VKG9TrOMmoS+oemJr5r0/K8+bK9HO4oYW8N09
+ bfOxTin0fpUso/XPSYputL+Nuu3PH0EW/VAh85/QLT6S/E8H1e57rsgTb1eTDA1MVzcorWJu1PJ
+ vSzYl+E6LxEsjXDrhUasmWD1VFZTP8/lfexCJMnYlNVAUhVBEaOshgYA2Ie1XieIOH1Xcr3BrQu
+ semIvi+KRuDP343Cr6aZENub503MoWmdjeKQwc3ZHTXcPAI+BckN1kRf/tTDmuSxwPLdlNgqgut
+ /MYfqFY5emaYOSuX2/6kcrGvekD6IYQ4OG3y+YLuGfpnOYmcK2H2fEzC3NhH8gK245LHEIGQC64
+ QVXxyJ9XPg5hmljSluwHRoB83zpuMOkdttAW1PxyLOgmmDIFuo0gEOcVjfx8ZLPiqP2ND/Ce3yb
+ WhwFLY1gcMMsWGFc7X68hOKMe0bs/M/7zal8JWVT0hjBOBbmNaOsub+VoxWzyoS4lRhzFZyiSWZ
+ uUWvufXE4W4SmZVVpgXQiwFFxEPRLY7ByTVr5HUybr4OsM5KMx6BWlbx/P8SZyqQhYSpvpbAf5q
+ PtQ3Nx6iVeD9Jt1R6mZ3dvjnxd7myTvkAYksgyo4HfqrbhMKZ3XI+JKARLGRrYTZGt2UD+2l/J3
+ 0KeghPJZlHhEvcEAWAKA==
+X-Received: by 2002:a05:690e:12cd:b0:67d:bc89:3005 with SMTP id
+ 956f58d0204a3-67df440f168mr20487376d50.37.1796250858194; 
+ Wed, 02 Dec 2026 14:34:18 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net.
  [107.220.129.194]) by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-67df330d552sm18668333d50.5.2026.12.02.14.34.13
+ 956f58d0204a3-67df3378f59sm18006055d50.14.2026.12.02.14.34.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 14:34:14 -0800 (PST)
+ Wed, 02 Dec 2026 14:34:17 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:34:11 -0500
-Subject: [PATCH 2/3] drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+Date: Wed, 02 Dec 2026 17:34:12 -0500
+Subject: [PATCH 3/3] drm/amdgpu: don't unmap legacy queues through MES
+ during reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-2-59f622a29769@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-3-59f622a29769@gmail.com>
 References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -83,14 +84,14 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  Jatin Kataria <jkataria@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1492; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=cP4G1mk9AHRCEq5LVyhZPkrcilxYp3NgOYsMdoia/ko=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jxcubBFO/fHC+vsvF7+sKc5+sXxzR9/M8g6B52P3
- aAv/EOr4yMLgxgXw0wxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- BDJ0jOIhcnoMGpnFxaWpRbppBUUOefkliSWZ+XnFevkFqXkF6QV6aZlpJRkZ+UXFqUAj9PJSS0x
- dHd2MDA1MLB0tzJwsHE1NnJ2dDJ3cHB2dXZ2MLM1NDJwtHU1cLc0ZuDgFYK7pbmBkmNAnpT3ptY
- H/6/UptlEaBs8Oe1mJn53BfFpgooZ0x4TKHob/1T0+mpLF92f/k3j6J3FywsmwyXc+hmmZMnya9
- e33wQc3mQE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1971; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=IIhaWpcUX0Ged5riJYBRieKCdsY37vCuHN+vH5E4WW4=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jycbf02RZHn5O4ljuv3uq19a/aswmHN4xWWk/cF6
+ 9+dpB/o1fGRhUGMi2GmmCJL3HpFllltO5b6nJb+BTOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
+ GQIZOkbxEDk9Bo3M4uLS1CLdtIIih7z8ksSSzPy8Yr38gtS8gvQCvbTMtJKMjPyi4lSgEXp5qSW
+ mro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpbmDFycAjDXFCYwMkzcJDrb/e
+ +f/ZVslv7WnrGd69VFExafKBHq+xj/Y/+uj6GMDM/2ygfvPZB01FQx78jn73/WTLPXKJ5zTKLsP
+ pO7hXbuWm4A
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -112,43 +113,53 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_jpeg_reg_dump_fini() and vcn_v1_0_sw_fini() free the IP dump
-buffer but leave adev->jpeg.ip_dump and adev->vcn.ip_dump set. Clear
-them, as amdgpu_vcn_reg_dump_fini() already does for the other VCN
-versions, so that anything looking at them after teardown sees NULL
-rather than a freed buffer.
+Commit 7b1ebbe856fc ("drm/amdgpu: Avoid kcq disable during reset")
+made amdgpu_gfx_disable_kcq() and amdgpu_gfx_disable_kgq() skip the
+KIQ unmap once a reset is in progress, since the reset tears down and
+rebuilds the queues anyway. It did not cover the MES branch that
+commit f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue") had added
+to the same functions earlier.
 
+When MES is hung, each of those unmap requests waits out the MES
+submission timeout of about 2.1 seconds before failing, and the
+failure is ignored, so recovery stalls for that long per queue for
+nothing.
+
+Skip the MES unmap during reset as well, matching the KIQ path.
+
+Fixes: 7b1ebbe856fc ("drm/amdgpu: Avoid kcq disable during reset")
 Suggested-by: Jatin Kataria <jkataria@netflix.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c | 1 +
- drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c    | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-index ec3833c79a01..9f31cb445aa5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-@@ -501,6 +501,7 @@ int amdgpu_jpeg_reg_dump_init(struct amdgpu_device *adev,
- static void amdgpu_jpeg_reg_dump_fini(struct amdgpu_device *adev)
- {
- 	kfree(adev->jpeg.ip_dump);
-+	adev->jpeg.ip_dump = NULL;
- 	adev->jpeg.reg_list = NULL;
- 	adev->jpeg.reg_count = 0;
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
-index 897310d04f83..ee30cf1503ed 100644
---- a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
-@@ -233,6 +233,7 @@ static int vcn_v1_0_sw_fini(struct amdgpu_ip_block *ip_block)
- 	amdgpu_vcn_sw_fini(adev, 0);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index c5a2dcff5058..0e9456b57577 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -586,6 +586,10 @@ int amdgpu_gfx_disable_kcq(struct amdgpu_device *adev, int xcc_id)
+ 	int j;
  
- 	kfree(adev->vcn.ip_dump);
-+	adev->vcn.ip_dump = NULL;
+ 	if (adev->enable_mes) {
++		/* As below for KIQ: the reset tears down and rebuilds the queues. */
++		if (amdgpu_in_reset(adev))
++			return 0;
++
+ 		for (i = 0; i < adev->gfx.num_compute_rings; i++) {
+ 			j = i + xcc_id * adev->gfx.num_compute_rings;
+ 			amdgpu_mes_unmap_legacy_queue(adev,
+@@ -636,6 +640,10 @@ int amdgpu_gfx_disable_kgq(struct amdgpu_device *adev, int xcc_id)
+ 	int j;
  
- 	return 0;
- }
+ 	if (adev->enable_mes) {
++		/* As below for KIQ: the reset tears down and rebuilds the queues. */
++		if (amdgpu_in_reset(adev))
++			return 0;
++
+ 		if (amdgpu_gfx_is_master_xcc(adev, xcc_id)) {
+ 			for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
+ 				j = i + xcc_id * adev->gfx.num_gfx_rings;
 
 -- 
 2.56.1
