@@ -2,63 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D2C606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89234606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TFsIda3S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8leW0B1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B00CA11214B;
-	Wed,  2 Dec 2026 11:44:50 +0000 (UTC)
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B83C11214B
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:44:44 +0000 (UTC)
-Received: from smtp202.mailbox.org (smtp202.mailbox.org
- [IPv6:2001:67c:2050:b231:465::202])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfbX94t9rz8v6V;
- Wed, 02 Dec 2026 12:44:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1796211881; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=3Yox/wWcZMjm9suJt/RViVVYBJE946lsRPSgCD0E6fY=;
- b=TFsIda3SHRbkYJezleEha731LOzpeLgV5+YejRts2nUy9QviWTGy9RMFzvoGJnLOfbv/Xw
- uDtBNeX4jnW4b6ec0BAmBbSWJua/xmPTBILkjFBjIhTF3k8sSGiLzV/5mJdhiyFn1pI0FW
- 49VRbo+FubdWfoqmL28V/dWSVnqAEoQ94IxSk8uBkxLgeKdnbOCqBIQlFHQBTT861i1tYJ
- 3RTiNnUJP7itWr2mhoxT3EQ7zhYTnEhYqxmKAYa5eLKCrswST+ACf82ChsbyVnGlfoMrfX
- O8GZr2PfWi0QVDctgGs4WhzJFEAdNV6GNSa9PyiKIgSVLmUNqfkrFoWgQsc32w==
-Message-ID: <ea7b2b10879f2337f34541b8608261b52b8c4cc6.camel@mailbox.org>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-From: Philipp Stanner <phasta@mailbox.org>
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Wed, 02 Dec 2026 12:44:39 +0100
-In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
- <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id F08C010E045;
+	Wed,  2 Dec 2026 11:47:14 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DA7310E045
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 11:47:08 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A616462799;
+ Wed,  2 Dec 2026 11:47:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EC41F00931;
+ Wed,  2 Dec 2026 11:47:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796212027;
+ bh=Z3YrG+sXF5VggsPAutsCJTrQG4Di4fxqjw8ZYO1rZaM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=E8leW0B1ePTQ5NRQJUS6ciEXspHbNJJEHa2Es7h4sVfeQvScTOl9q/wBQHIdTHAJC
+ 34He3kmKTxNgXe0Hc1FrPshlIP8xp6JSIGesWqESPn6vPTFZnD1F225in772CwrgnW
+ ys1LEh3eSCh3YTWrnFMOiq9ibMYvLmkxED1OT2rMQV9gU/00q+MUmIXVm2+RUZ5WWZ
+ lawRQ1i31nnH4c0lx+m5ylZZFicQuIv0zCU7RPdppKrU27TdIIP+6TETt5xWOVOGEL
+ cRXs2slMBLXO/qFAEQzEBsDM8j0dD16NdvQZFgj43rqZnNeyfe09OjcCdM9SwbjM0W
+ Fd9y671q52pgg==
+Message-ID: <sashiko-outbox-245634@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
+To: "Philipp Stanner" <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org, ojeda@kernel.org,
+ gary@garyguo.net
+In-Reply-To: <20261202113914.1660411-3-phasta@kernel.org>
+References: <20261202113914.1660411-2-phasta@kernel.org>
+ <20261202113914.1660411-3-phasta@kernel.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MBO-RS-META: isfd4fdizmiti53s38xzk7cn1jg6fhb7
-X-MBO-RS-ID: 36636836e42e197a39b
+Date: Wed, 02 Dec 2026 11:47:06 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,32 +49,81 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-I don't want to appear overly nitty, but could we follow the "wait 24
-hours before submitting new revisions" rule?
-Our inboxes aren't getting smaller these days=E2=80=A6
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: rcu: missing #[inline] on RcuState::new() and
+  cond_synchronize()
+--
 
-Thanks
-Philipp
+commit 9b80e8ce3d2823d6c857be2691481f7b6e1c7968
+Author: Philipp Stanner <phasta@kernel.org>
 
-On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> All dependencies get added through drm_sched_job_add_dependency() or
-> variants that call drm_sched_job_add_dependency() internally. At this
-> point, the job is already attached an entity, and we can do the
-> same-entity check there, so we don't insert the fence in the XArray in
-> the first place.
->=20
-> Note that we keep the elimination logic in
-> drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> by ::prepare_job() could also potentially be coming from the same
-> entity.
->=20
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+rust: rcu: Add RcuState
+
+This commit adds RcuState to record an RCU grace period cookie via
+get_state_synchronize_rcu() and conditionally wait for that grace period
+via cond_synchronize_rcu().
+
+> diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
+> index 0daa1ac87d818..7cb5a7d31e57d 100644
+> --- a/rust/kernel/sync/rcu.rs
+> +++ b/rust/kernel/sync/rcu.rs
+> @@ -86,3 +86,38 @@ pub fn synchronize_rcu() {
+>      // SAFETY: `synchronize_rcu()` is always safe to be called from proc=
+ess context.
+>      unsafe { bindings::synchronize_rcu() };
+>  }
+> +
+> +/// An RCU grace period snapshot.
+> +///
+> +/// Useful for waiting for said grace period if necessary. If you just d=
+rop this
+> +/// object, nothing happens.
+> +#[derive(Copy, Clone)]
+> +pub struct RcuState(usize);
+> +
+> +impl RcuState {
+> +    /// Create a new RcuState. It stores an identifier of the current gr=
+ace
+> +    /// period so that you can later water on it.
+> +    pub fn new() -> Self {
+> +        // SAFETY: `get_state_synchronize_rcu()` is always safe to be ca=
+lled.
+> +        let cookie: usize =3D unsafe { bindings::get_state_synchronize_r=
+cu() };
+> +
+> +        Self(cookie)
+> +    }
+> +
+> +    /// Make sure that a full RCU grace period has passed since this Rcu=
+State
+> +    /// was created.
+> +    ///
+> +    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, y=
+ou must
+> +    /// not call this in atomic context.
+> +    pub fn cond_synchronize(self) {
+> +        // SAFETY: This is the right cookie. The function runs in proces=
+s context.
+> +        unsafe { bindings::cond_synchronize_rcu(self.0) };
+> +    }
+> +}
+
+[Severity: Low]
+Should RcuState::new() and RcuState::cond_synchronize() be marked
+#[inline] like the other C binding wrappers in this module so callers in
+other crates can inline them?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202113914.1660=
+411-2-phasta@kernel.org?part=3D1
