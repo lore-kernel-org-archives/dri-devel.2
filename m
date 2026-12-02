@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57EE606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112E7606A33E
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOLwY8s8
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RLzqyBPq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 340A6112092;
-	Wed,  2 Dec 2026 10:57:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 72B6D10E552;
+	Wed,  2 Dec 2026 10:58:16 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 795D9112092
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:57:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68AC010E552
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:58:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AB21A61401;
- Wed,  2 Dec 2026 10:57:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75441F00899;
- Wed,  2 Dec 2026 10:57:36 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E067462632;
+ Wed,  2 Dec 2026 10:58:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3BF91F0092B;
+ Wed,  2 Dec 2026 10:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1796209057;
- bh=Ww9QW4/pcI0oJ6XjK22PvVZSKZrwYZfLlos04giBa7k=;
+ s=korg; t=1796209089;
+ bh=GSLB95ytmiaaXTHOo1vK90uDYJillafprO/2pamVgrE=;
  h=Subject:To:Cc:From:Date;
- b=jOLwY8s8nz8iPWeZLES9b/rs6lpdIEjEdb7RWNZyYvg5SfoY+NSSVVcAY2bSrSDMb
- jdoFPokB5mjrlc/nwXXpuiqDeUAL9m66OIQypF22KwA2vJK/DeqVE8ht2Os98HveRd
- 53FDN3iYfkZeR2M6BI6566sA2OV3VrhAehXVXbCg=
+ b=RLzqyBPqHTGE5/F5K5VQX74fRoe5cSvogn99Lzzl8/897n7zFmbCofDBgANTRRvyY
+ R3UIOLQ9eEx9BS8qCm3nSIYif7V5FBmDjKagOpTZP+IuVNqSJd9srncxCGo/K4xkCo
+ wwOwv/NwBNUgTt7EyVYmO6B0GTi9aDGFIx+99Tys=
 Subject: Patch "drm/vblank: timer: Do not block within critical section" has
- been added to the 6.18-stable tree
+ been added to the 7.3-stable tree
 To: airlied@gmail.com, dri-devel@lists.freedesktop.org,
  gregkh@linuxfoundation.org, javierm@redhat.com, louis.chauvet@bootlin.com,
  maarten.lankhorst@linux.intel.com, mripard@kernel.org, simona@ffwll.ch,
  tzimmermann@suse.de, ville.syrjala@linux.intel.com, zack.rusin@broadcom.com
 Cc: <stable-commits@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 11:56:57 +0100
-Message-ID: <2026120256-catatonic-babble-8610@gregkh>
+Date: Wed, 02 Dec 2026 11:57:09 +0100
+Message-ID: <2026120209-barrier-activator-2193@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,12 +63,12 @@ This is a note to let you know that I've just added the patch titled
 
     drm/vblank: timer: Do not block within critical section
 
-to the 6.18-stable tree which can be found at:
+to the 7.3-stable tree which can be found at:
     http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
 
 The filename of the patch is:
      drm-vblank-timer-do-not-block-within-critical-section.patch
-and it can be found in the queue-6.18 subdirectory.
+and it can be found in the queue-7.3 subdirectory.
 
 If you, or anyone else, feels it should not be added to the stable tree,
 please let <stable@vger.kernel.org> know about it.
@@ -137,7 +137,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/gpu/drm/drm_vblank.c
 +++ b/drivers/gpu/drm/drm_vblank.c
-@@ -2185,19 +2185,18 @@ static enum hrtimer_restart drm_vblank_t
+@@ -2179,19 +2179,18 @@ static enum hrtimer_restart drm_vblank_t
  	struct drm_crtc *crtc = vtimer->crtc;
  	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
  	struct drm_device *dev = crtc->dev;
@@ -165,7 +165,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  	if (ret_overrun != 1)
  		drm_dbg_vbl(dev, "vblank timer overrun\n");
  
-@@ -2226,7 +2225,6 @@ int drm_crtc_vblank_start_timer(struct d
+@@ -2220,7 +2219,6 @@ int drm_crtc_vblank_start_timer(struct d
  {
  	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
  	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
@@ -173,7 +173,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  
  	if (!vtimer->crtc) {
  		/*
-@@ -2236,22 +2234,14 @@ int drm_crtc_vblank_start_timer(struct d
+@@ -2230,22 +2228,14 @@ int drm_crtc_vblank_start_timer(struct d
  		spin_lock_init(&vtimer->interval_lock);
  		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
  			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
@@ -204,6 +204,4 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 Patches currently in stable-queue which might be from tzimmermann@suse.de are
 
-queue-6.18/drm-vblank-timer-do-not-block-within-critical-section.patch
-queue-6.18/drm-gem-dma-support-dedicated-dma-device-for-allocat.patch
-queue-6.18/drm-ast-handle-framebuffer-from-dma-buf.patch
+queue-7.3/drm-vblank-timer-do-not-block-within-critical-section.patch
