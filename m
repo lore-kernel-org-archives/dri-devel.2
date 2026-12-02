@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EDB606A331
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A58A606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjxyH2jm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbhXME6y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 59E2110E4E7;
-	Wed,  2 Dec 2026 16:34:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 517C210E4E7
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:34:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E9C58112367;
+	Wed,  2 Dec 2026 16:36:40 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 370CB112367
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:36:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 617C361265;
- Wed,  2 Dec 2026 16:34:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CCB1F00893;
- Wed,  2 Dec 2026 16:34:34 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DC32845168;
+ Wed,  2 Dec 2026 16:36:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521951F0092A;
+ Wed,  2 Dec 2026 16:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796229275;
- bh=iuiShBTOPgU0YIj90+GJuFA9a9tbtfH7tvED/48CD/4=;
+ s=k20260515; t=1796229394;
+ bh=soaI0syHAjPoiyOBQpgVb0kuBZGYZKNcgOYwV2tXU/o=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QjxyH2jmXqZcCEWenfpv46X+1GoB8EIUOmXAQvFlokaOCCTUDJ6SKlnlyB4EpMHJi
- wr7uv53CnLQIlKTbBmn0jj+IPtzd2Q3vbE8nEtvTX3mq4go1kiBKpgpUHnAeh+NH1K
- GVF52rd89LkclHUjGNB5w5kKtY5EPNEyMa2hO8SJRpdGWqJLUYo9/sgeNH/e1Jyz29
- QpZRYv/5vYKNFJBXK79eKg2tsUOeCTa2ZuyZdecKlO5CmOOjn7lKW/JfMOxtT9AjnX
- NbxoNxIKXeJS6TFDDSwnL+K8EImzrWqL1ov3xzkK5xVeee+s2rnbwz5L8DupHiX+XL
- 40m2KBZHSI4gg==
-Message-ID: <sashiko-outbox-246228@kernel.org>
+ b=BbhXME6yhGhYsPrxTAqP8dlFdEw9hks2rdq39raJpJxOCUwRkk33xHyA81Bf4CbPn
+ Pyw9H7X/yG23xqlw55DBi2tfm15ug711FWYMTws21pX67U77fzqSnqIwoX68Wo7/Pp
+ FxM7mgDjoo+rUAICeM4pnr5b6waswDjtoHUzIGjjjsARoYXOF20iF2YDYExAcR35sq
+ V8CFYSQx4VdyT+5WSbVEuFAwrsCk1/GPdY6rcmez2H1pBTrFKFUv07MAmEzZX3ZJv8
+ wjMyUZB+KVzwjiTc12ZhuFY9XpNFEHpECA0uykeP6tp7Uy7pOcaTh3e8PS7kqJIfs1
+ MwTzkEgxr5ssA==
+Message-ID: <sashiko-outbox-246230@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 01/16] dt-bindings: display: bridge: Add
- starfive,jh7110-inno-hdmi-controller
+Subject: Re: [PATCH v9 07/16] drm/bridge: inno-hdmi: Add .disable platform
+ operation
 To: "Michal Wilczynski" <m.wilczynski@samsung.com>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
- <CGME20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789@eucas1p2.samsung.com>
- <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+ <CGME20261202162823eucas1p23bffd32acd11c19158cd713c91400a14@eucas1p2.samsung.com>
+ <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:34:34 +0000
+Date: Wed, 02 Dec 2026 16:36:33 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,69 +63,48 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: display: bridge: interrupts listed before clocks in
-  schema
+- [Medium] drm/bridge: inno-hdmi: LIFO teardown inversion in
+  atomic_disable()
 --
 
-commit b7f1f6731233256ed32c2274d6c6df764aeb2b97
+commit fa1076c5905c14ed22ffc675387f7daefd68b005
 Author: Michal Wilczynski <m.wilczynski@samsung.com>
 
-dt-bindings: display: bridge: Add starfive,jh7110-inno-hdmi-controller
+drm/bridge: inno-hdmi: Add .disable platform operation
 
-This commit adds the Device Tree binding schema for the StarFive JH7110
-Innosilicon HDMI controller DRM bridge.
+This commit adds a .disable callback to struct inno_hdmi_plat_ops and
+invokes it in inno_hdmi_bridge_atomic_disable() for platform-specific
+power-down sequences.
 
-> diff --git a/Documentation/devicetree/bindings/display/bridge/starfive,jh=
-7110-inno-hdmi-controller.yaml b/Documentation/devicetree/bindings/display/=
-bridge/starfive,jh7110-inno-hdmi-controller.yaml
-> new file mode 100644
-> index 0000000000000..2e933aa4c183b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-in=
-no-hdmi-controller.yaml
-> @@ -0,0 +1,120 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    const: starfive,jh7110-inno-hdmi-controller
+> diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/=
+inno-hdmi.c
+> index b1087f3e86a6a..556edb5282a78 100644
+> --- a/drivers/gpu/drm/bridge/inno-hdmi.c
+> +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
+> @@ -881,6 +881,10 @@ static void inno_hdmi_bridge_atomic_disable(struct d=
+rm_bridge *bridge,
+>  					    struct drm_atomic_commit *state)
+>  {
+>  	struct inno_hdmi *hdmi =3D bridge_to_inno_hdmi(bridge);
+> +	const struct inno_hdmi_plat_ops *plat_ops =3D hdmi->plat_data->ops;
 > +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: The HDMI controller main clock
-> +      - description: Audio master clock
-> +      - description: Audio bit clock, from the I2S transmitter
-> +      - description: The pixel clock, generated by the PHY
-> +
-> +  clock-names:
-> +    items:
-> +      - const: pclk
-> +      - const: mclk
-> +      - const: bclk
-> +      - const: pixel
+> +	if (plat_ops && plat_ops->disable)
+> +		plat_ops->disable(hdmi->dev);
+> =20
+>  	inno_hdmi_standby(hdmi);
+>  }
 
-[ ... ]
+[Severity: Medium]
+Should inno_hdmi_standby(hdmi) run before plat_ops->disable(hdmi->dev)?
 
-> +required:
-> +  - compatible
-> +  - interrupts
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - phys
-> +  - starfive,vout-syscon
-> +  - ports
-
-[Severity: Low]
-In both properties and required, interrupts is listed before clocks and
-clock-names (while the example node below lists clocks and clock-names
-before interrupts).  Could interrupts be placed after clock-names to match
-the canonical DT schema property ordering?
+On the enable path, inno_hdmi_setup() runs plat_ops->enable() in
+inno_hdmi_config_video_timing() before powering on the controller via
+inno_hdmi_power_up() -> inno_hdmi_sys_power(hdmi, true).  Calling
+plat_ops->disable() first powers off the PHY and gates the pixel/TMDS
+clock while the controller is still active, and inno_hdmi_standby() then
+writes to HDMI_SYS_CTRL and the internal PHY registers after their TMDS
+clock source has been turned off.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-jh7110-cle=
-an-send-v9-0-6e546abf0ee8@samsung.com?part=3D1
+an-send-v9-0-6e546abf0ee8@samsung.com?part=3D7
