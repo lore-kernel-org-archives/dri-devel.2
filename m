@@ -2,67 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5FE606A334
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A78606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeblBzUh
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSHYfHn5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 818D71121D2;
-	Wed,  2 Dec 2026 13:28:23 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13C071121E9;
- Wed,  2 Dec 2026 13:28:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796218098; x=1827754098;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=0jXJSzPBtKhPWNIXUJaAzguRdyOSr3DLOn+VjPdrRmo=;
- b=UeblBzUhHfM7879kzc22HO4aeli3SQIy94s7VZYzfsj/c7GOtM2+3MYf
- sWkNUvaVzQX7bN7a/v6y/e1tZYfOLyI/k/4PzFuGpoar7qKZcFs9z8M6n
- X2oAl7DhtfmWZQRbXTUW/Nd98WrZTV/LG7+ytx28qiWAiUj8bfof5YuGn
- mq0Wy/K1mhzvhZzv6OSvCcdd9jbdXVYYmC6Yv+8SsOG1nwHqoPhofxlw5
- W/SX2etEuKbU/IOz6BjTuonabumLQCp27JY5lxfAEXOcZkvQcz3YYrUXb
- TaHUlSW1LOb0inGqn84UgOy53MZjoUJNl6NqkJwQMQ2iVp/KojcfjSI0k Q==;
-X-CSE-ConnectionGUID: gGZVqTkcRtWikUnwHHm1Fw==
-X-CSE-MsgGUID: 0V34qI9jQpCqxO+LRAAx8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5023244"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5023244"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:28:17 -0800
-X-CSE-ConnectionGUID: WuHqnl2jQF2z1vnU3ysQZA==
-X-CSE-MsgGUID: 1RUvsauiRFauQ/Go+CSwgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13340593"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO [10.245.245.166])
- ([10.245.245.166])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:28:13 -0800
-Message-ID: <75ad7b35-f2d6-49cb-9f17-fc98cf8f54f8@intel.com>
-Date: Wed, 2 Dec 2026 13:28:10 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABA6E10FF60;
+	Wed,  2 Dec 2026 13:36:38 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ACDAB10FF60
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:36:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796218590;
+ bh=zLrek6Rii4UzUMHIV9rtf5CcTgza1Ta5EVcjLPCcRew=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=HSHYfHn5Bfx6h2KI2u4lmBTHO4l7iFfAkXkmDJBfNtZuBSM66ys7gDNUwx5xQO7DC
+ dUpjFUEuDChku+ASZLzFGS42b1/rvynPmOdgb4Lg3SIh3AgLtLvl/4apnH9RfteQwS
+ qXwr8d1TO2ZwVvM6TOzNZzLS9ntB6zgkO3drurVUcFpRfinzu3XQORrmV+dIVHDp7n
+ 5YM0LPRCR1OPTtBw/rkYMNPv/hVV/yk4oEjeFCjlmsOkvk3XwvlnXKbeshjddgYD5P
+ 5As9RhKi5zvLNDi3+Irzql7za87BQEOz7uZckMDolivx27/PNd1m4kfFLXRzg/nmde
+ mMGs6OWSS4oHg==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 44C6117E079B;
+ Wed, 02 Dec 2026 14:36:29 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:36:17 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
+ <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
+ <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
+ Diamand <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261202143617.70bec705@fedora1.home>
+In-Reply-To: <132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+ <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+ <132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/20] drm/xe: Add EUDEBUG_ENABLE exec queue property
-To: Mika Kuoppala <mika.kuoppala@linux.intel.com>,
- intel-xe@lists.freedesktop.org
-Cc: simona.vetter@ffwll.ch, matthew.brost@intel.com,
- christian.koenig@amd.com, thomas.hellstrom@linux.intel.com,
- joonas.lahtinen@linux.intel.com, gustavo.sousa@intel.com,
- jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
- rodrigo.vivi@intel.com, andrzej.hajda@intel.com, maciej.patelczyk@intel.com,
- gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
- dri-devel@lists.freedesktop.org,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <20261109135549.4128280-8-mika.kuoppala@linux.intel.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261109135549.4128280-8-mika.kuoppala@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,275 +68,138 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 09/11/2026 13:55, Mika Kuoppala wrote:
-> From: Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-> 
-> Introduce an immutable eudebug property for exec_queues,
-> using a flags value to enable eudebug-specific features. For now, the
-> engine LRC uses this flag to enable the runalone hardware feature.
-> Runalone ensures that only one hardware engine in a group
-> [rcs0, ccs0-3] is active on a tile.
-> 
-> v2: - check CONFIG_DRM_XE_EUDEBUG and LR mode (Matthew)
->      - disable preempt (Dominik)
->      - lrc_create remove from engine init
-> v3: - remove redundant runalone setup (Sashiko)
-> v4: - deny if pxp is on (Sashiko)
->      - deny if secondary mq (Sashiko)
->      - deny if parallel (Sashiko)
->      - really deny if pxp (Claude)
-> v5: - fix the multiqueue (Sashiko)
-> 
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Signed-off-by: Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-> Signed-off-by: Mika Kuoppala <mika.kuoppala@linux.intel.com>
-> ---
->   .../ABI/testing/sysfs-driver-intel-xe-eudebug | 10 +++
->   drivers/gpu/drm/xe/xe_exec_queue.c            | 81 ++++++++++++++++++-
->   drivers/gpu/drm/xe/xe_exec_queue.h            |  2 +
->   drivers/gpu/drm/xe/xe_exec_queue_types.h      |  7 ++
->   drivers/gpu/drm/xe/xe_hw_engine.h             |  9 +++
->   include/uapi/drm/xe_drm.h                     | 12 +++
->   6 files changed, 120 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug b/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> index 884a791789ad..50ab7db1f811 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> @@ -24,6 +24,16 @@ Description:	RW. Controls whether the EU debugger interface is armed for
->   		have to close them or be terminated. A connection shows up as
->   		an "anon_inode:[xe_eudebug]" entry under /proc/<pid>/fd.
->   
-> +		Once enabled, any client with access to the render node can
-> +		also create debuggable exec queues
-> +		(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG), whether or not a
-> +		debugger is attached. While such a queue executes, the other
-> +		render and compute engines of its tile are kept idle
-> +		(runalone), and as its preemption timeout is infinite it is
-> +		not reset if it does not yield the engine when preempted.
-> +		Work from other clients on those engines can therefore be
-> +		held off for as long as such a queue keeps running.
+Hi Philipp,
 
-Is this true with xe_hw_engine_group_suspend_faulting_lr_jobs()? IIUC 
-normal dma-fence based exec() can still come along and globber it even 
-with infinite preempt timeout. GuC won't trip, but there is still 5s 
-timeout in KMD if we don't get a response from GuC before doing a GT 
-reset? Is it worth documenting that?
+On Wed, 02 Dec 2026 13:37:34 +0100
+Philipp Stanner <phasta@mailbox.org> wrote:
 
-> +
->   		Each connection allocates about 4 MiB of kernel memory for
->   		its event queue, held until the connection is closed. The
->   		number of connections is not limited beyond the file
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
-> index 7ade915c59a8..e65bda492e58 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-> @@ -31,6 +31,7 @@
->   #include "xe_trace.h"
->   #include "xe_vm.h"
->   #include "xe_pxp.h"
-> +#include "xe_eudebug.h"
->   
->   /**
->    * DOC: Execution Queue
-> @@ -416,6 +417,9 @@ static int __xe_exec_queue_init(struct xe_exec_queue *q, u32 exec_queue_flags)
->   	if (q->flags & EXEC_QUEUE_FLAG_DISABLE_STATE_CACHE_PERF_FIX)
->   		flags |= XE_LRC_DISABLE_STATE_CACHE_PERF_FIX;
->   
-> +	if (q->eudebug_flags & EXEC_QUEUE_EUDEBUG_FLAG_ENABLE)
-> +		flags |= XE_LRC_CREATE_RUNALONE;
-> +
->   	err = q->ops->init(q);
->   	if (err)
->   		return err;
-> @@ -1050,6 +1054,57 @@ static int exec_queue_set_state_cache_perf_fix(struct xe_device *xe, struct xe_e
->   	return 0;
->   }
->   
-> +static int exec_queue_set_eudebug(struct xe_device *xe, struct xe_exec_queue *q,
-> +				  u64 value)
-> +{
-> +	const u64 known_flags = DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +
-> +	if (XE_IOCTL_DBG(xe, !xe_engine_supports_eudebug(q->class)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, (value & ~known_flags)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, !IS_ENABLED(CONFIG_DRM_XE_EUDEBUG)))
-> +		return -EOPNOTSUPP;
-> +
-> +	/*
-> +	 * The preemption timeout below is infinite, which is only safe where
-> +	 * no dma-fence waits for the queue to be preempted: a fault mode vm
-> +	 * has no preempt fences.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, !xe_exec_queue_is_lr(q) ||
-> +			 !xe_vm_in_fault_mode(q->vm)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, xe_exec_queue_is_parallel(q)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe,
-> +			 !(value & DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, !xe_eudebug_is_enabled(xe)))
-> +		return -EPERM;
-> +
-> +	q->eudebug_flags = EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +	q->sched_props.preempt_timeout_us = 0;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * xe_exec_queue_is_debuggable() - Whether an exec_queue is debuggable
-> + * @q: The exec_queue
-> + *
-> + * Return: True if @q was created with %DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG,
-> + * false otherwise.
-> + */
-> +bool xe_exec_queue_is_debuggable(struct xe_exec_queue *q)
-> +{
-> +	return q->eudebug_flags & EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +}
-> +
->   typedef int (*xe_exec_queue_set_property_fn)(struct xe_device *xe,
->   					     struct xe_exec_queue *q,
->   					     u64 value);
-> @@ -1064,6 +1119,7 @@ static const xe_exec_queue_set_property_fn exec_queue_set_property_funcs[] = {
->   							exec_queue_set_multi_queue_priority,
->   	[DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX] =
->   							exec_queue_set_state_cache_perf_fix,
-> +	[DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG] = exec_queue_set_eudebug,
->   };
->   
->   /**
-> @@ -1136,6 +1192,28 @@ static int exec_queue_user_ext_check(struct xe_exec_queue *q, u64 properties)
->   			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE))))
->   		return -EINVAL;
->   
-> +	/*
-> +	 * A debugger can inspect and modify the EU state and memory of a
-> +	 * debuggable queue, so it must not be combined with protected content.
-> +	 * Test the property mask rather than the queue state, as the extensions
-> +	 * are applied in the order userspace chained them and either one may be
-> +	 * processed first.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG)) &&
-> +			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE))))
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * EUDEBUG turns on runalone, which lets a single engine of the group
-> +	 * execute at a time, while a multi-queue group is there to run several
-> +	 * in parallel. Reject the combination. Testing the property mask
-> +	 * covers the primary as well, and does not depend on the order in
-> +	 * which userspace chained the extensions.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG)) &&
-> +			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP))))
-> +		return -EINVAL;
-> +
->   	return 0;
->   }
->   
-> @@ -1171,7 +1249,8 @@ static int exec_queue_user_ext_set_property(struct xe_device *xe,
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_HANG_REPLAY_STATE &&
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP &&
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_QUEUE_PRIORITY &&
-> -			 ext.property != DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX))
-> +			 ext.property != DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX &&
-> +			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG))
->   		return -EINVAL;
->   
->   	idx = array_index_nospec(ext.property, ARRAY_SIZE(exec_queue_set_property_funcs));
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.h b/drivers/gpu/drm/xe/xe_exec_queue.h
-> index e8963f85cabd..95a0d84b9590 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.h
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.h
-> @@ -162,4 +162,6 @@ int xe_exec_queue_contexts_hwsp_rebase(struct xe_exec_queue *q, void *scratch);
->   struct xe_lrc *xe_exec_queue_lrc(struct xe_exec_queue *q);
->   struct xe_lrc *xe_exec_queue_get_lrc(struct xe_exec_queue *q, u16 idx);
->   
-> +bool xe_exec_queue_is_debuggable(struct xe_exec_queue *q);
-> +
->   #endif
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue_types.h b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> index 48c05398b016..32893341287d 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> @@ -155,6 +155,13 @@ struct xe_exec_queue {
->   	/** @ban_reason: Bitmask of ban reasons (DRM_XE_EXEC_QUEUE_BAN_REASON_*) */
->   	atomic_t ban_reason;
->   
-> +	/**
-> +	 * @eudebug_flags: immutable eudebug flags for this exec queue.
-> +	 * Set up with DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG.
-> +	 */
-> +#define EXEC_QUEUE_EUDEBUG_FLAG_ENABLE		BIT(0)
-> +	unsigned long eudebug_flags;
-> +
->   	union {
->   		/** @execlist: execlist backend specific state for exec queue */
->   		struct xe_execlist_exec_queue *execlist;
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
-> index c3ee37f8cfc0..532d69677981 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine.h
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine.h
-> @@ -78,4 +78,13 @@ enum xe_force_wake_domains xe_hw_engine_to_fw_domain(struct xe_hw_engine *hwe);
->   
->   u32 xe_hw_engine_mmio_read32(struct xe_hw_engine *hwe, struct xe_reg reg);
->   
-> +static inline bool xe_engine_supports_eudebug(const enum xe_engine_class ec)
-> +{
-> +	if (ec == XE_ENGINE_CLASS_COMPUTE ||
-> +	    ec == XE_ENGINE_CLASS_RENDER)
-> +		return true;
-> +
-> +	return false;
-> +}
-> +
->   #endif
-> diff --git a/include/uapi/drm/xe_drm.h b/include/uapi/drm/xe_drm.h
-> index e84b11324f08..1a157bf1589c 100644
-> --- a/include/uapi/drm/xe_drm.h
-> +++ b/include/uapi/drm/xe_drm.h
-> @@ -1396,6 +1396,16 @@ struct drm_xe_vm_get_property {
->    *  - %DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX - Set the queue to
->    *    enable render color cache keying on BTP+BTI instead of just BTI
->    *    (only valid for render queues).
-> + *  - %DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG - Make the queue debuggable
-> + *    by an EU debugger. The queue runs in runalone mode, one engine at
-> + *    a time, with a preemption timeout of 0. Fails with -EINVAL unless
-> + *    the value is exactly %DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE and the
-> + *    queue is a width 1 render or compute queue on a VM created with
-> + *    %DRM_XE_VM_CREATE_FLAG_FAULT_MODE,
-> + *    not combined with %DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE or
-> + *    %DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP. Fails with
-> + *    -EOPNOTSUPP if the kernel is built without CONFIG_DRM_XE_EUDEBUG,
-> + *    and with -EPERM if eudebug is not enabled through sysfs.
->    *
->    * The example below shows how to use &struct drm_xe_exec_queue_create to create
->    * a simple exec_queue (no parallel submission) of class
-> @@ -1443,6 +1453,8 @@ struct drm_xe_exec_queue_create {
->   #define     DRM_XE_MULTI_GROUP_CREATE				(1ull << 63)
->   #define   DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_QUEUE_PRIORITY	5
->   #define   DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX	6
-> +#define   DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG		7
-> +#define     DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE		(1 << 0)
->   	/** @extensions: Pointer to the first extension struct, if any */
->   	__u64 extensions;
->   
+> Yo Boris,
+>=20
+> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+> > All dependencies get added through drm_sched_job_add_dependency() or
+> > variants that call drm_sched_job_add_dependency() internally. At this
+> > point, the job is already attached an entity, and we can do the =20
+>=20
+> typo, attached *to* an entity
 
+Will fix.
+
+>=20
+> [=E2=80=A6]
+>=20
+> > =C2=A0	}
+> > diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/d=
+rm/scheduler/sched_internal.h
+> > index 32d3ddb820be..b7afed36b915 100644
+> > --- a/drivers/gpu/drm/scheduler/sched_internal.h
+> > +++ b/drivers/gpu/drm/scheduler/sched_internal.h =20
+>=20
+> Personally, I'm not a huge fan of code in headers anymore since it
+> makes finding things more bothersome than when it'd be concentrated in
+> sched_entity.c; but I'm not sure whether the kernel has a policy on
+> that.
+
+For such simple helpers, it lets the compiler inline things directly
+rather than relying on LTO to figure it out (note that if both users
+were in sched_main.c, I would have put the helper there, but here we
+have one caller in sched_main.c and the other one in sched_entity.c).
+BTW, we have such inline helpers defined in header files spread
+throughout the codebase, so I'd be surprised if it was
+forbidden/discouraged. It's this sort of things where you have to trust
+you own judgment (is the helper short enough, is this violating API
+layering, ...). As for searching stuff in the code base, I think we
+have good enough LSPs with decent IDE integration that it shouldn't
+really be a problem. And for old school devs, "git grep to the rescue"
+;-).
+
+>=20
+> > @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity =
+*entity)
+> > =C2=A0	return true;
+> > =C2=A0}
+> > =C2=A0
+> > +/**
+> > + * drm_sched_entity_can_skip_dependency() - Check if a dependency can =
+be skipped.
+> > + * @entity: entity the dependency will be waited on =20
+>=20
+> This reads confusing.
+>=20
+> "entity for whose job the dependency will be set"?
+
+It's still confusing, I think, especially since there's no notion of
+job at this level. How about "entity that waits on this dependency"?
+
+>=20
+> > + * @fence: fence representing the dependency =20
+>=20
+> Maybe call it dependency, or dep_fence?
+
+I was just trying to be consistent with the existing helpers which name
+this parameter "fence".
+
+>=20
+> > + *
+> > + * Returns true if the dependency can be skipped, false if it can't. =
+=20
+>=20
+> nit: Official kernel doc style says that the return statement should be
+> marked with "Return: "
+
+Will fix.
+
+>=20
+> > + */
+> > +static inline bool
+> > +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
+> > +				=C2=A0=C2=A0=C2=A0=C2=A0 struct dma_fence *fence)
+> > +{
+> > +	/*
+> > +	 * Fence is a scheduled/finished fence from a job
+> > +	 * which belongs to the same entity, we can ignore
+> > +	 * fences from ourself
+> > +	 */ =20
+>=20
+> nit:
+> since you're already touching it, maybe wrapp the comment to 80 chars?
+
+Sure, I can do that.
+
+>=20
+> > +	return fence->context =3D=3D entity->fence_context ||
+> > +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fence->context =3D=3D entity->fe=
+nce_context + 1;
+> > +}
+> > +
+> > =C2=A0void drm_sched_entity_stats_release(struct kref *kref);
+> > =C2=A0
+> > =C2=A0/**
+> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/s=
+cheduler/sched_main.c
+> > index 85a49e219837..5f123a5e39ff 100644
+> > --- a/drivers/gpu/drm/scheduler/sched_main.c
+> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_=
+job *job,
+> > =C2=A0	if (!fence)
+> > =C2=A0		return 0;
+> > =C2=A0
+> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+> > +		dma_fence_put(fence);
+> > +		return 0;
+> > +	} =20
+>=20
+>=20
+> But otherwise cool patch. Just the other day I had been wondering why
+> we do that check so late currently.
+
+Thanks for the review.
+
+Boris
