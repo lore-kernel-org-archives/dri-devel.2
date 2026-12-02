@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDAF606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B6E606A325
 	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 02:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ClgyylGm
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eaAKh/IM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0AA4A10FEAF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55E2A10FEB1;
 	Wed,  2 Dec 2026 02:20:41 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EA33B10EB66
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F133C10FE9C
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796178029;
- bh=1op0R+P6IfUfngaTX36Fgq05/XmKFDBhUpPDeK3aWIA=;
+ s=mail; t=1796178033;
+ bh=4L3EBs/Dft5+nHijhM1nft29AZ7mT9upZZG+fpWbiV8=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=ClgyylGmot23e0k5U2LMwybZidVlFjtwnGqNTpP4EToYZgbj8OE2l4ppRXvF4BtVh
- /itHBae8JwqqmrmBB/n2gDly9SBxGZXpgUNNhf2Pe5getzn3odrb4VSQVQ7x1SbGQD
- e6D5jopF2VnuaynVlOLlkeLVFlG9bHgeLCjq5oGvnJpRL3OmM6+BW5rtAShV1PrTcL
- rk6tLwGXMUPnBR2THfiAkRJJvJjWWbLDdYSTHSSNndLjozhScxs9rWzn27x4/p6/Dh
- 6nSlPkN2BIy0YQ0hjKlhG8pNlGv9wkIsLu897dspO4JKYOjnSngAxrYeBtT5LUqbIn
- aXW6qdjlw7ypQ==
+ b=eaAKh/IM+evpcQjFMpVuaZewdo/b8zAOEdvZrRv58XTtbTRCHnruKXfAFl18o1jb1
+ sfCkQew+2GiVv1Z80uYtNv21vbIRcPPafNwFOzutJjI7Rzs3griDheEQw1HdRUyfEt
+ FVnelPm9QADmj3fcqm+tPp2KxbNWY+w9mLGSWImv3IU3V1y6bJosQdxAY721uhg/vL
+ Jl9C1sap2ReeR9GqRoRqRoOJwaDol4X5TiIqkGhbduyKsOlBJyhBjCuHSm+YgDjjPk
+ WOxhoK3+RGYYg3O+q/tWXjGK8T8//ulbuF3piYq93fcHZ1InmzW2vAQ1iXq4SCsArl
+ x5sXwjmPn6Xfw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id A30F517E393C;
- Wed, 02 Dec 2026 03:20:29 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 8548617E35DB;
+ Wed, 02 Dec 2026 03:20:33 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:20:09 +0200
-Subject: [PATCH v2 15/25] drm/tests: edid: Add 4K@60Hz EDID with 600MHz
- TMDS
+Date: Wed, 02 Dec 2026 04:20:14 +0200
+Subject: [PATCH v2 20/25] drm/tests: hdmi: Add SPD InfoFrame vendor/product
+ coverage
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-15-ba7d32550ea4@collabora.com>
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-20-ba7d32550ea4@collabora.com>
 References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -68,202 +68,218 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a new test EDID advertising the following capabilities:
+The vendor and product strings provided through struct
+drm_connector_hdmi_funcs end up in the SPD InfoFrame, whose fields are
+defined by the HDMI specification as fixed-size: 8 bytes for the vendor
+name and 16 bytes for the product description, padded with zeros and
+left without any trailing NUL when a name spans the whole field.
 
-Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
-Max BPC:        16
-Max TMDS clock: 600 MHz
-
-This is needed to exercise the new HDMI infrastructure that decides
-whether scrambling needs to be enabled for a given display mode and
-to validate that high-rate modes are properly rejected/accepted
-depending on the source/sink scrambling capability.
-
-The EDID is derived from test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz
-with the following changes:
-
-- Upgraded the first DTD from 3840x2160@30 (297 MHz) to 3840x2160@60
-  (594 MHz).  The H/V totals (4400x2250) and porches already match the
-  HDMI 2.0 4K@60Hz standard timing, so only the pixel clock had to be
-  bumped.
-- Widened Display Range Limits descriptor to cover the new timing, i.e.
-  24-140 kHz H, max dotclock 600 MHz.
-- Updated CTA-861 Video Data Block to advertise VIC 97 (4K@60Hz) instead
-  of VIC 95 (4k30).
-- Bumped HF-VSDB Max TMDS Character Rate to 600 MHz, keeping
-  SCDC_Present set so that the sink advertises scrambling support.
-- Cleared HDMI VSDB Max TMDS clock byte, as required by HDMI 2.0 when
-  the HF-VSDB declares a Max TMDS Character Rate above 340 MHz.
-- Provided a Video Capability Data Block advertising selectable RGB and
-  YCC quantization range plus underscan for IT/CE formats; also set the
-  'IT Video Formats Underscanned' bit in the CTA-861 extension header to
-  match.
-- Aligned base block image size with the DTD (160x90 cm) and set the
-  Week of Manufacture to 0x00 instead of 0xff, since the Model Year
-  flag is not supported by EDID 1.3, so that the Model year field
-  becomes a regular Year of Manufacture.  Both fix inherited EDID
-  conformity failures.
-- Dropped the empty YCbCr 4:2:0 Video Data Block inherited from the
-  parent EDID, which is flagged as a failure by edid-decode v1.33.0
+Add a connector variant implementing the SPD InfoFrame hooks, along with
+parametrized tests covering both the padded and the exact length cases.
+Check the names both in the connector state and in the packed InfoFrame
+passed to the .write_infoframe() hook, which is captured for that
+purpose.
 
 Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_kunit_edid.c | 129 +++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.h |   1 +
- 2 files changed, 130 insertions(+)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 167 ++++++++++++++++++++-
+ 1 file changed, 166 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
-index c41ddfc0e32a..a6c5e8d6077a 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
-@@ -1026,6 +1026,135 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[] = {
- };
- EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index 4a157a6e2363..d32e79c55334 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -38,6 +38,9 @@ struct drm_atomic_helper_connector_hdmi_priv {
+ 	size_t current_edid_len;
  
-+/*
-+ * Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
-+ * Max BPC:        16 for all modes
-+ * Max TMDS clock: 600 MHz
-+ *
-+ * edid-decode (hex):
-+ *
-+ * 00 ff ff ff ff ff ff 00 31 d8 34 00 00 00 00 00
-+ * 00 23 01 03 80 a0 5a 78 0f ee 91 a3 54 4c 99 26
-+ * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
-+ * 01 01 01 01 01 01 08 e8 00 30 f2 70 5a 80 b0 58
-+ * 8a 00 40 84 63 00 00 1e 00 00 00 fc 00 54 65 73
-+ * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
-+ * 55 18 8c 3c 00 0a 20 20 20 20 20 20 00 00 00 10
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 a9
-+ *
-+ * 02 03 28 b1 41 61 6c 03 0c 00 10 00 78 00 20 00
-+ * 00 01 03 6d d8 5d c4 01 78 80 07 00 00 00 00 00
-+ * 00 e2 00 ca e3 0f 01 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-+ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 54
-+ *
-+ * ----------------
-+ *
-+ * Block 0, Base EDID:
-+ *   EDID Structure Version & Revision: 1.3
-+ *   Vendor & Product Identification:
-+ *     Manufacturer: LNX
-+ *     Model: 52
-+ *     Made in: 2025
-+ *   Basic Display Parameters & Features:
-+ *     Digital display
-+ *     Maximum image size: 160 cm x 90 cm
-+ *     Gamma: 2.20
-+ *     RGB color display
-+ *     Default (sRGB) color space is primary color space
-+ *     First detailed timing is the preferred timing
-+ *     Supports GTF timings within operating range
-+ *   Color Characteristics:
-+ *     Red  : 0.6396, 0.3300
-+ *     Green: 0.2998, 0.5996
-+ *     Blue : 0.1503, 0.0595
-+ *     White: 0.3125, 0.3291
-+ *   Established Timings I & II:
-+ *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
-+ *   Standard Timings: none
-+ *   Detailed Timing Descriptors:
-+ *     DTD 1:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz (1600 mm x 900 mm)
-+ *                  Hfront  176 Hsync  88 Hback  296 Hpol P
-+ *                  Vfront    8 Vsync  10 Vback   72 Vpol P
-+ *     Display Product Name: 'Test EDID'
-+ *     Display Range Limits:
-+ *       Monitor ranges (GTF): 24-85 Hz V, 24-140 kHz H, max dotclock 600 MHz
-+ *     Dummy Descriptor:
-+ *   Extension blocks: 1
-+ * Checksum: 0xa9
-+ *
-+ * ----------------
-+ *
-+ * Block 1, CTA-861 Extension Block:
-+ *   Revision: 3
-+ *   Underscans IT Video Formats by default
-+ *   Supports YCbCr 4:4:4
-+ *   Supports YCbCr 4:2:2
-+ *   Native detailed modes: 1
-+ *   Video Data Block:
-+ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
-+ *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
-+ *     Source physical address: 1.0.0.0
-+ *     DC_48bit
-+ *     DC_36bit
-+ *     DC_30bit
-+ *     DC_Y444
-+ *     Maximum TMDS clock: 0 MHz
-+ *     Extended HDMI video details:
-+ *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-+ *     Version: 1
-+ *     Maximum TMDS Character Rate: 600 MHz
-+ *     SCDC Present
-+ *     Supports 16-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     Supports 12-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     Supports 10-bits/component Deep Color 4:2:0 Pixel Encoding
-+ *     VRRmin: 0 Hz
-+ *     VRRmax: 0 Hz
-+ *   Video Capability Data Block:
-+ *     YCbCr quantization: Selectable (via AVI YQ)
-+ *     RGB quantization: Selectable (via AVI Q)
-+ *     PT scan behavior: No Data
-+ *     IT scan behavior: Always Underscanned
-+ *     CE scan behavior: Always Underscanned
-+ *   YCbCr 4:2:0 Capability Map Data Block:
-+ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
-+ * Checksum: 0x54  Unused space in Extension Block: 87 bytes
-+ *
-+ * ----------------
-+ *
-+ * edid-decode 1.33.0
-+ *
-+ * EDID conformity: PASS
-+ */
-+const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[] = {
-+	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x34, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0xa0, 0x5a, 0x78,
-+	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
-+	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x08, 0xe8, 0x00, 0x30, 0xf2, 0x70,
-+	0x5a, 0x80, 0xb0, 0x58, 0x8a, 0x00, 0x40, 0x84, 0x63, 0x00, 0x00, 0x1e,
-+	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
-+	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
-+	0x55, 0x18, 0x8c, 0x3c, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xa9, 0x02, 0x03, 0x28, 0xb1,
-+	0x41, 0x61, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x00, 0x20, 0x00,
-+	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x80, 0x07, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0xe2, 0x00, 0xca, 0xe3, 0x0f, 0x01, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x54,
-+};
-+EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
+ 	int hdmi_update_failures;
 +
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
- MODULE_DESCRIPTION("EDID Definitions for KUnit tests");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.h b/drivers/gpu/drm/tests/drm_kunit_edid.h
-index 28b4df93a555..fb5b0295e35e 100644
---- a/drivers/gpu/drm/tests/drm_kunit_edid.h
-+++ b/drivers/gpu/drm/tests/drm_kunit_edid.h
-@@ -12,5 +12,6 @@ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz[256];
- extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[256];
- extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[256];
-+extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[256];
++	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
++	size_t spd_infoframe_len;
+ };
  
- #endif // DRM_KUNIT_EDID_H_
+ #define connector_to_priv(c) \
+@@ -3445,6 +3448,167 @@ static void drm_test_check_infoframes(struct kunit *test)
+ 	drm_modeset_acquire_fini(&ctx);
+ }
+ 
++struct drm_hdmi_spd_infoframe_test {
++	const char *name;
++	const char *vendor;
++	const char *product;
++	char expected_vendor[HDMI_SPD_INFOFRAME_VENDOR_LEN];
++	char expected_product[HDMI_SPD_INFOFRAME_PRODUCT_LEN];
++};
++
++static const struct drm_hdmi_spd_infoframe_test drm_hdmi_spd_infoframe_tests[] = {
++	{
++		.name = "shorter-than-field",
++		.vendor = "Vend",
++		.product = "Prod",
++		.expected_vendor = { 'V', 'e', 'n', 'd' },
++		.expected_product = { 'P', 'r', 'o', 'd' },
++	},
++	{
++		.name = "whole-field",
++		.vendor = "VendorVe",
++		.product = "ProductProductPr",
++		.expected_vendor = {
++			'V', 'e', 'n', 'd', 'o', 'r', 'V', 'e',
++		},
++		.expected_product = {
++			'P', 'r', 'o', 'd', 'u', 'c', 't',
++			'P', 'r', 'o', 'd', 'u', 'c', 't',
++			'P', 'r',
++		},
++	},
++};
++
++static void drm_hdmi_spd_infoframe_desc(const struct drm_hdmi_spd_infoframe_test *t,
++					char *desc)
++{
++	strscpy(desc, t->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_spd_infoframe, drm_hdmi_spd_infoframe_tests,
++		  drm_hdmi_spd_infoframe_desc);
++
++static int capture_spd_write_infoframe(struct drm_connector *connector,
++				       const u8 *buffer, size_t len)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv =
++		connector_to_priv(connector);
++
++	if (len > sizeof(priv->spd_infoframe))
++		return -EINVAL;
++
++	memcpy(priv->spd_infoframe, buffer, len);
++	priv->spd_infoframe_len = len;
++
++	return 0;
++}
++
++/*
++ * The SPD InfoFrame is only generated for connectors implementing the
++ * related hooks, hence the SPD tests cannot rely on the plain dummy funcs.
++ */
++static const struct drm_connector_hdmi_funcs dummy_connector_hdmi_spd_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_1_4,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.spd = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = capture_spd_write_infoframe,
++	},
++};
++
++/*
++ * Test that the vendor and product names end up in the SPD InfoFrame padded
++ * with zeros, and without any trailing NUL when spanning the whole field,
++ * both in the connector state and in the packed buffer handed over to the
++ * driver.
++ */
++static void drm_test_check_spd_infoframe(struct kunit *test)
++{
++	const struct drm_hdmi_spd_infoframe_test *param = test->param_value;
++	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_spd_funcs;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_connector_state *conn_state;
++	struct drm_display_mode *preferred;
++	struct hdmi_spd_infoframe *frame;
++	struct drm_connector *conn;
++	struct drm_device *drm;
++	struct drm_crtc *crtc;
++	const u8 *payload;
++	int ret;
++
++	hdmi_funcs.vendor = param->vendor;
++	hdmi_funcs.product = param->product;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++				&hdmi_funcs,
++				test_edid_hdmi_1080p_rgb_max_200mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	drm = &priv->drm;
++	crtc = priv->crtc;
++	conn = &priv->connector;
++
++	preferred = find_preferred_mode(conn);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++
++	drm_encoder_helper_add(&priv->encoder, &test_encoder_helper_funcs);
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++retry_conn_enable:
++	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
++						     crtc, conn,
++						     preferred,
++						     &ctx);
++	if (ret == -EDEADLK) {
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_conn_enable;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, priv->hdmi_update_failures, 0);
++
++	conn_state = conn->state;
++	KUNIT_ASSERT_NOT_NULL(test, conn_state);
++	KUNIT_ASSERT_TRUE(test, conn_state->hdmi.infoframes.spd.set);
++
++	frame = &conn_state->hdmi.infoframes.spd.data.spd;
++
++	KUNIT_EXPECT_MEMEQ(test, frame->vendor, param->expected_vendor,
++			   sizeof(frame->vendor));
++	KUNIT_EXPECT_MEMEQ(test, frame->product, param->expected_product,
++			   sizeof(frame->product));
++
++	KUNIT_ASSERT_EQ(test, priv->spd_infoframe_len, HDMI_INFOFRAME_SIZE(SPD));
++	KUNIT_EXPECT_EQ(test, priv->spd_infoframe[0], HDMI_INFOFRAME_TYPE_SPD);
++
++	payload = priv->spd_infoframe + HDMI_INFOFRAME_HEADER_SIZE;
++	KUNIT_EXPECT_MEMEQ(test, payload, param->expected_vendor,
++			   HDMI_SPD_INFOFRAME_VENDOR_LEN);
++	KUNIT_EXPECT_MEMEQ(test, payload + HDMI_SPD_INFOFRAME_VENDOR_LEN,
++			   param->expected_product,
++			   HDMI_SPD_INFOFRAME_PRODUCT_LEN);
++	KUNIT_EXPECT_EQ(test,
++			payload[HDMI_SPD_INFOFRAME_VENDOR_LEN +
++				HDMI_SPD_INFOFRAME_PRODUCT_LEN],
++			HDMI_SPD_SDI_PC);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
+ static int reject_infoframe_write_infoframe(struct drm_connector *connector,
+ 					    const u8 *buffer, size_t len)
+ {
+@@ -3918,9 +4082,10 @@ static void drm_test_check_reject_audio_infoframe(struct kunit *test)
+ 	drm_modeset_acquire_fini(&ctx);
+ }
+ 
+-
+ static struct kunit_case drm_atomic_helper_connector_hdmi_infoframes_tests[] = {
+ 	KUNIT_CASE(drm_test_check_infoframes),
++	KUNIT_CASE_PARAM(drm_test_check_spd_infoframe,
++			 drm_hdmi_spd_infoframe_gen_params),
+ 	KUNIT_CASE(drm_test_check_reject_avi_infoframe),
+ 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_8),
+ 	KUNIT_CASE(drm_test_check_reject_hdr_infoframe_bpc_10),
 
 -- 
 2.56.0
