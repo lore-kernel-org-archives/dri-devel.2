@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF9060A2605
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64E660A263C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iz9QM+XF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=El2LJ0GC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07995112627;
-	Wed,  2 Dec 2026 23:33:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC238112628;
+	Wed,  2 Dec 2026 23:33:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CAB3010EB0D;
- Wed,  2 Dec 2026 23:33:31 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F2E2112626;
+ Wed,  2 Dec 2026 23:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254412; x=1827790412;
+ t=1796254416; x=1827790416;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=xGD6bZzX0eG33Pela8tfJ0Izgr1CCRCO7VQqbG55cQ4=;
- b=Iz9QM+XFHdKOYGt9u69t9DKw6X70SC2E/TY4Hc6Mi/Rim6DJYrPFCUUm
- 0ZSNHgFRLa6NId8gvFkt9VPU5gSJ/zNBqtuO/c4G8sBszxLxRj70zPkLb
- cbul7GPtxQKuYxXqfYWiYdBQQhN1lvyQQgt3wDO2xjKyPDxcxEJYOLDP4
- auw8CUaxshwEo3z3UqDYGi3A5UaJbpXdku2ZD7s5e8g3W3dwTrZ50WMfB
- /TUY4ODFoQaQsRjM4HtAGWQtEXWcoHb8gsN1cpwmRBUVBO6AtX0bJ4qlO
- 6QzoCb6oIrZYsKxHksd2iOvPJ4s2X0BJPI8y2QeZ67Qyq1LIzkbNJaFmL w==;
-X-CSE-ConnectionGUID: JitxyW07S0WpI57d/fxdew==
-X-CSE-MsgGUID: vZ3YyltRREy5i7GtbSme3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203089"
+ bh=J7UGO9sic/G/Fek5A05mOMRleVLMNLo3oJEOKR4SLnw=;
+ b=El2LJ0GCVWkarHtz0iLReRy8YcGLGsx7THmy1wzzeCj6F5AEJBi5oJyy
+ Sgsed0sQr+6Vp6PNNA2k3m5OVKO9BOHPBDZrXgXJvuBeiN8ClXYqzCQUH
+ OBybK6/qNvTyTNlqqrzebzK5ieYNNV7rFYX5BaxMUgVOyqjSTovJD2CeS
+ qD4OoSHbXX8xIbVXHGc66Wx8tYe/A3Nz3zfu7u+grG/jSeKAI7PQQyEHv
+ eW2jrCSqD9HdjMg0gkktPjFpKMJgUQdnNxL6LE+WYvYAS+BqN9199K1+W
+ 8jpjiQvmySLhHfniX1Frv8ru5ucNk5runqHtdX10Y54f2y5n/BztiEQE0 w==;
+X-CSE-ConnectionGUID: 1unIU+4PTkiNuzsZyOQQUA==
+X-CSE-MsgGUID: NOt+JVD1TQWkvGnXy8YHeg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203113"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203089"
+   d="scan'208";a="5203113"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:29 -0800
-X-CSE-ConnectionGUID: quaL5gkBT/iJiKefaXDsDQ==
-X-CSE-MsgGUID: Lx/gz84XQ0uigtEN+2Bd4A==
+X-CSE-ConnectionGUID: 9hRMhWMwTpOjNtbYqT5lHQ==
+X-CSE-MsgGUID: yaJcR4tqSp2v/kO2+p6hrQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484027"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484033"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:28 -0800
@@ -52,9 +52,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v5 02/36] drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
-Date: Wed,  2 Dec 2026 15:32:49 -0800
-Message-Id: <20261202233323.3743190-3-matthew.brost@intel.com>
+Subject: [PATCH v5 04/36] drm/ttm: Introduce ttm_pool_alloc_iter for
+ __ttm_pool_alloc()
+Date: Wed,  2 Dec 2026 15:32:51 -0800
+Message-Id: <20261202233323.3743190-5-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -81,24 +82,23 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-TTM records the allocation order of a multi-order page in page->private at
-allocation time. For pools that do not use dma_alloc the order is stored
-directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
-instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
-order to walk a populated ttm_tt one chunk at a time, but cannot rely on
-folio_order(): TTM allocates high-order pages with alloc_pages_node()
-without __GFP_COMP, so they are not compound and folio_order() always
-returns 0.
+__ttm_pool_alloc() walks the page orders in a single loop whose body is
+about to grow several defragmentation phases (reusing old pages, a move
+budget, out-of-lock preallocation and fault injection). Left inline these
+interleave into one deeply nested block of gotos and combinatorial
+conditionals that is hard to follow and extend.
 
-Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
-recorded in page->private. It is only valid for pages from a pool that does
-not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
-device init time, so callers know from their device configuration that this
-helper applies. Use it from the existing internal ttm_pool_page_order() to
-keep a single source of truth.
+Factor the loop's working state into a struct ttm_pool_alloc_iter and
+pull the per-order page acquisition and order-fallback into small phase
+helpers, so the main loop reads as a short sequence of named steps. This
+is a pure refactor with no functional change; subsequent patches extend
+the iterator with their defrag phases rather than nesting more logic into
+the loop.
 
 v4:
- - const struct page (Niranjana)
+ - Drop restore field from iterator (Niranjana)
+v5:
+ - Drop kernel style comment (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -114,69 +114,206 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
- include/drm/ttm/ttm_pool.h     |  2 ++
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 157 ++++++++++++++++++++++-----------
+ 1 file changed, 104 insertions(+), 53 deletions(-)
 
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 16fd125d7375..c6fbcdba9bdb 100644
+index e06bd3cf6855..a053d78191f6 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigned long num_to_free)
- 	return num_pages;
+@@ -807,18 +807,100 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
+ 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
  }
  
-+/**
-+ * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM page
-+ * @p: The page to query.
++/*
++ * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
 + *
-+ * Return the allocation order that the TTM pool allocator recorded in
-+ * @p->private at allocation time. This only works for pages that were
-+ * allocated from a pool which does *not* use dma_alloc (i.e. pages backed by
-+ * alloc_pages_node()), where TTM stores the order directly in page->private.
-+ *
-+ * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
-+ * pointer and this helper must not be used. Whether a TTM device uses
-+ * dma_alloc is fixed at ttm device init time, so callers are expected to know
-+ * from their TTM device configuration that their pages are not dma_alloc
-+ * backed before using this helper.
-+ *
-+ * Return: The allocation order of the page.
++ * Bundles the immutable inputs and the mutable per-order state that the
++ * allocation phase helpers share, so the main loop reads as a short sequence
++ * of named phases rather than one deeply nested block.
 + */
-+unsigned int ttm_pool_page_order_nodma(const struct page *p)
++struct ttm_pool_alloc_iter {
++	/* Immutable for the duration of the allocation. */
++	struct ttm_pool *pool;
++	struct ttm_tt *tt;
++	const struct ttm_operation_ctx *ctx;
++	struct ttm_pool_alloc_state *alloc;
++	unsigned int beneficial_order;
++	gfp_t gfp_flags;
++
++	/* Mutated as the loop walks the orders. */
++	unsigned int order;
++	enum ttm_caching page_caching;
++	bool allow_pools;
++	struct page *p;
++};
++
++/*
++ * Acquire a single page for the current order, leaving it in @it->p (NULL on
++ * failure). Tries a same-order pool page, then a fresh system allocation.
++ */
++static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
 +{
-+	return p->private;
++	struct ttm_pool_type *pt;
++
++	/* First, try to allocate a page from a pool if one exists. */
++	it->p = NULL;
++	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
++	if (!it->p && pt && it->allow_pools)
++		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
++
++	/*
++	 * If that fails or previously failed, allocate from system. Note that
++	 * this also disallows additional pool allocations using write-back
++	 * cached pools of the same order.
++	 */
++	if (!it->p) {
++		it->page_caching = ttm_cached;
++		it->allow_pools = false;
++		it->p = ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
++					    it->ctx->beneficial_reclaim_backoff);
++	}
 +}
-+EXPORT_SYMBOL(ttm_pool_page_order_nodma);
 +
- /* Return the allocation order based for a page */
- static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
++/*
++ * The current order could not be satisfied. Lower it and retry, recording a
++ * sub-optimal backing (so the driver can later re-defrag) when we drop below
++ * the beneficial order.
++ *
++ * Returns 0 to retry the (lowered) order, or a negative errno.
++ */
++static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
++{
++	if (!it->order)
++		return -ENOMEM;
++
++	/*
++	 * Failing to allocate at the device's beneficial order means we are
++	 * about to back this object with a sub-optimal (smaller order) set of
++	 * pages. Record it so the driver can later try to defragment the object
++	 * back to beneficial order.
++	 */
++	if (it->beneficial_order && it->order == it->beneficial_order)
++		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++
++	it->order--;
++	it->page_caching = it->tt->caching;
++	it->allow_pools = true;
++
++	return 0;
++}
++
+ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			    const struct ttm_operation_ctx *ctx,
+ 			    struct ttm_pool_alloc_state *alloc,
+ 			    struct ttm_pool_tt_restore *restore)
  {
-@@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
- 		return dma->vaddr & ~PAGE_MASK;
- 	}
+-	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+-	enum ttm_caching page_caching;
++	struct ttm_pool_alloc_iter it = {
++		.pool = pool,
++		.tt = tt,
++		.ctx = ctx,
++		.alloc = alloc,
++		.beneficial_order = ttm_pool_beneficial_order(pool),
++		.page_caching = tt->caching,
++		.allow_pools = true,
++	};
+ 	gfp_t gfp_flags = GFP_USER;
+ 	pgoff_t caching_divide;
+-	unsigned int order;
+-	bool allow_pools;
+-	struct page *p;
+ 	int r;
  
--	return p->private;
-+	return ttm_pool_page_order_nodma(p);
- }
+ 	WARN_ON(!alloc->remaining_pages || ttm_tt_is_populated(tt));
+@@ -835,59 +917,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	else
+ 		gfp_flags |= GFP_HIGHUSER;
  
- /*
-diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-index bb6347e5b297..429f4f987a19 100644
---- a/include/drm/ttm/ttm_pool.h
-+++ b/include/drm/ttm/ttm_pool.h
-@@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *ttm,
- int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			       const struct ttm_operation_ctx *ctx);
+-	page_caching = tt->caching;
+-	allow_pools = true;
+-	for (order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+-	     alloc->remaining_pages;
+-	     order = ttm_pool_alloc_find_order(order, alloc)) {
+-		struct ttm_pool_type *pt;
+-
+-		/* First, try to allocate a page from a pool if one exists. */
+-		p = NULL;
+-		pt = ttm_pool_select_type(pool, page_caching, order);
+-		if (pt && allow_pools)
+-			p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
++	it.gfp_flags = gfp_flags;
  
-+unsigned int ttm_pool_page_order_nodma(const struct page *p);
+-		/*
+-		 * If that fails or previously failed, allocate from system.
+-		 * Note that this also disallows additional pool allocations using
+-		 * write-back cached pools of the same order. Consider removing
+-		 * that behaviour.
+-		 */
+-		if (!p) {
+-			page_caching = ttm_cached;
+-			allow_pools = false;
+-			p = ttm_pool_alloc_page(pool, gfp_flags, order,
+-						ctx->beneficial_reclaim_backoff);
+-		}
+-		/* If that fails, lower the order if possible and retry. */
+-		if (!p) {
+-			if (order) {
+-				/*
+-				 * Failing to allocate at the device's beneficial
+-				 * order means we are about to back this object
+-				 * with a sub-optimal (smaller order) set of
+-				 * pages. Record it so the driver can later try to
+-				 * defragment the object back to beneficial order.
+-				 */
+-				if (beneficial_order && order == beneficial_order)
+-					tt->page_flags |=
+-						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+-				--order;
+-				page_caching = tt->caching;
+-				allow_pools = true;
+-				continue;
+-			}
+-			r = -ENOMEM;
+-			goto error_free_all;
++	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
++	     alloc->remaining_pages;
++	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
++		/* Acquire a page (pool / system) for this order. */
++		ttm_pool_iter_acquire_page(&it);
++		if (!it.p) {
++			r = ttm_pool_iter_lower_order(&it);
++			if (r)
++				goto error_free_all;
++			continue;
+ 		}
+-		r = ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
+-					    restore);
 +
- int ttm_pool_mgr_init(void);
- void ttm_pool_mgr_fini(void);
++		r = ttm_pool_page_allocated(pool, it.order, it.p,
++					    it.page_caching, alloc, restore);
+ 		if (r)
+ 			goto error_free_page;
  
+ 		if (ttm_pool_restore_valid(restore)) {
+-			r = ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
++			r = ttm_pool_restore_commit(restore, tt->backup, ctx,
++						    alloc);
+ 			if (r)
+ 				goto error_free_all;
+ 		}
+@@ -903,7 +954,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	return 0;
+ 
+ error_free_page:
+-	ttm_pool_free_page(pool, page_caching, order, p, false);
++	ttm_pool_free_page(pool, it.page_caching, it.order, it.p, false);
+ 
+ error_free_all:
+ 	if (tt->restore)
 -- 
 2.34.1
 
