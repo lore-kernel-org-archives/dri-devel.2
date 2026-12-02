@@ -2,46 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6058B606A327
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679C7606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieQf5Nd1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HAbJvrHr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B344411201D;
-	Wed,  2 Dec 2026 09:44:57 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 76DED11201D
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:44:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D495F611C6;
- Wed,  2 Dec 2026 09:44:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6D41F000C1;
- Wed,  2 Dec 2026 09:44:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796204690;
- bh=uqaftALkP0iJVoXXaZmCYKtn77S2qL6YN9i8EXDfj/Q=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ieQf5Nd1IskYCm60nVJaIHBluLT66l7uxTqEWuhCoFbMOagU5Up7In4noSeAH3gKL
- WIOzqVRA+MUZrpiSSQobi1fLrPV7S9MBgU9WBy160VNXIXbO+CfKh9iuUHLREwkre4
- YHMUsho7w1TeJf3rzkiVc1OZqu//ovswo6WjeoiMUkwbrvPnq/b731VHbDYBicIJ6x
- Izo8w3HlCkWeEBplSH8P4E8krNrzOic27k2j0vvIzbydd8N9j7CQpADBr6GCBMB3B6
- 4n9rD5uoWdE0jQnZRR9MQcnOdE61mNodiou/BbUjr9NatrCuyia7GxYlQqysuvnm7I
- rJYSKs3Bw3bpA==
-Message-ID: <sashiko-outbox-245348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] vfio/pci: Move the excluded windows out of
- vfio_pci_core_do_io_rw()
-To: mhonap@nvidia.com
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
- dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261202093250.1683744-2-mhonap@nvidia.com>
-References: <20261202093250.1683744-1-mhonap@nvidia.com>
- <20261202093250.1683744-2-mhonap@nvidia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA26510E494;
+	Wed,  2 Dec 2026 09:48:31 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B27C810E4CA;
+ Wed,  2 Dec 2026 09:48:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796204906; x=1827740906;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version:content-transfer-encoding;
+ bh=yeGLqyFxhbokAEN6LCzjZxQKb1aeAiFp3tr3aSDaHrs=;
+ b=HAbJvrHrds3qiodSEwo84AwJiqrKJ0e0la49gKEkaQ9soO+JlWAi6AfS
+ 0xQ8FljfrXDVtCU+ri6xEmuutCEwckBcgQLsxxC/sYX03M3w02OMu58s0
+ QEQ2ep9GAhqlHuXogyi0tOqY7jP/nNjMFJvc2/j7cq72N1JMOKfzADEVj
+ kTg+MZJSfJP1YfacBv6gtRosJ9MN3T4wTnOPMKiHX+yrzW8WJZtC4ZuWA
+ oZeOXfhxbqPrd9DnBoNTTBcOdoWY6NU9HzY6ABjEFHWrZxkQjxwTvheH8
+ 5X6BDTsbiAh8kEZzb32k96k/WyPASMEZ1Pn0wPkuWK33xT4srWqZvSPMn Q==;
+X-CSE-ConnectionGUID: l8XO4MA6Tw6VKant77kLxA==
+X-CSE-MsgGUID: VOREAbA1QwOJPvn4zcX2/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977209"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4977209"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 01:48:26 -0800
+X-CSE-ConnectionGUID: L59TLNjET/q8F92cUe/FqA==
+X-CSE-MsgGUID: Ki1SCxQtSVOPo+8EMtRB5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15456724"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.105])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 01:48:23 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>,
+ dri-devel@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 1/5] drm/edid: Introduce
+ drm_edid_get_displayid_product_id()
+In-Reply-To: <20261201181426.15395-2-ville.syrjala@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
+ <20261201181426.15395-2-ville.syrjala@linux.intel.com>
+Date: Wed, 02 Dec 2026 11:48:21 +0200
+Message-ID: <bf6d910c32898f8c721e41a780328274bbf06e16@intel.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:44:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,95 +67,180 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] vfio/nvgrace-gpu: vfio_pci_core_do_io_rw() byte count treated
-  as error [1]
---
+On Tue, 01 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
+> From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+>
+> Add drm_edid_get_displayid_product_id() as the DisplayID based
+> counterpart to the already existing EDID base block based
+> drm_edid_get_product_id().
+>
+> In DisplayID the information is stored in the "Product ID"
+> block (0x00 or 0x20). The layout is slightly different to the
+> EDID one as the vendor ID is a three byte OUI isntead of
+> the compressed ASCII EISA/PNPID of EDID. The "year of
+> manufacture" is now relative to the year 2000, as opposed
+> to 1990 for EDID.
+>
+> There is also a product ID string, but I decided to leave that
+> out from the user visible struct because the variable length
+> would just complicate things.
+>
+> v2: Call it drm_edid_get_displayid_product_id() (Jani)
+>     Return an error to indicate what happened (Jani)
+>
+> Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+> ---
+>  drivers/gpu/drm/drm_displayid_internal.h | 11 +++++
+>  drivers/gpu/drm/drm_edid.c               | 56 ++++++++++++++++++++++++
+>  include/drm/drm_edid.h                   | 10 +++++
+>  3 files changed, 77 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/drm_displayid_internal.h b/drivers/gpu/drm/d=
+rm_displayid_internal.h
+> index ef7e6c9bd4db..2177c19cae4c 100644
+> --- a/drivers/gpu/drm/drm_displayid_internal.h
+> +++ b/drivers/gpu/drm/drm_displayid_internal.h
+> @@ -103,6 +103,17 @@ struct displayid_block {
+>  	u8 num_bytes;
+>  } __packed;
+>=20=20
+> +struct displayid_product_id_block {
+> +	struct displayid_block base;
+> +	u8 vendor_id[3];
+> +	__le16 product_code;
+> +	__le32 serial_number;
+> +	u8 week_of_manufacture;
+> +	u8 year_of_manufacture;
+> +	u8 size_of_product_id_string;
+> +	u8 product_id_string[];
+> +} __packed;
+> +
+>  struct displayid_tiled_block {
+>  	struct displayid_block base;
+>  	u8 tile_cap;
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b8f882a17c8f..8faec57f70d1 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -2791,6 +2791,62 @@ void drm_edid_get_product_id(const struct drm_edid=
+ *drm_edid,
+>  }
+>  EXPORT_SYMBOL(drm_edid_get_product_id);
+>=20=20
+> +static bool displayid_is_product_id_block(const struct displayid_iter *i=
+ter,
+> +					  const struct displayid_block *block)
+> +{
+> +	return (displayid_version(iter) < DISPLAY_ID_STRUCTURE_VER_20 &&
+> +		block->tag =3D=3D DATA_BLOCK_PRODUCT_ID) ||
+> +		(displayid_version(iter) =3D=3D DISPLAY_ID_STRUCTURE_VER_20 &&
+> +		 block->tag =3D=3D DATA_BLOCK_2_PRODUCT_ID);
+> +}
 
-commit 483fcda0dfc229fdf013b0a4d4193d8e61dc59ac
-Author: Manish Honap <mhonap@nvidia.com>
+The r-b still stands, and let's not block this series as they're
+fixes. But I think this will be cleaner with [1]. I can rebase later.
 
-vfio/pci: Move the excluded windows out of vfio_pci_core_do_io_rw()
+[1] https://lore.kernel.org/r/2a6f7a494a37cbdc3f438c71435224ff5e978df8.1796=
+136101.git.jani.nikula@intel.com
 
-This commit moves the excluded range handling out of
-vfio_pci_core_do_io_rw() into a new vfio_pci_excluded_range_rw() helper
-in vfio_pci_bar_rw() and removes the window arguments from
-vfio_pci_core_do_io_rw() and its callers.
+> +
+> +/**
+> + * drm_edid_get_displayid_product_id - Get the vendor and product identi=
+fication from DisplayID
+> + * @drm_edid: EDID
+> + * @id: Where to place the product id
+> + *
+> + * Return: Zero on success, or a negative errno code otherwise.
+> + */
+> +int drm_edid_get_displayid_product_id(const struct drm_edid *drm_edid,
+> +				      struct drm_displayid_product_id *id)
+> +{
+> +	const struct displayid_block *block;
+> +	struct displayid_iter iter;
+> +	int ret =3D -ENOENT;
+> +
+> +	memset(id, 0, sizeof(*id));
+> +
+> +	if (!drm_edid)
+> +		return -EINVAL;
+> +
+> +	displayid_iter_edid_begin(drm_edid, &iter);
+> +	displayid_iter_for_each(block, &iter) {
+> +		const struct displayid_product_id_block *prod_id =3D
+> +			(struct displayid_product_id_block *)block;
 
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgra=
-ce-gpu/main.c
-> index 5ddec340b73ba..432f6b9c2842b 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -787,7 +787,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_=
-device *nvdev,
->  		ret =3D vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     buf, offset, mem_count,
-> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +					     false, VFIO_PCI_IO_WIDTH_8);
->  	}
-> =20
->  	return ret;
-> @@ -925,7 +925,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core=
-_device *nvdev,
->  		ret =3D vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     (char __user *)buf, pos, mem_count,
-> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +					     true, VFIO_PCI_IO_WIDTH_8);
->  	}
-> =20
->  	return ret;
+Ditto [2].
 
-[Severity: High]
-This problem wasn't introduced by this patch, but do
-nvgrace_gpu_map_and_read() and nvgrace_gpu_map_and_write() cause their
-callers to treat a successful vfio_pci_core_do_io_rw() transfer as an
-error [1]?
+[2] https://lore.kernel.org/r/83a63743366ac41a2ed947b9d72f884b439a40be.1796=
+136101.git.jani.nikula@intel.com
 
-vfio_pci_core_do_io_rw() returns the positive byte count transferred on
-success (or a negative errno on failure), whereas the USEMEM_REGION_INDEX
-branch returns 0 on success.  Both nvgrace_gpu_read_mem() and
-nvgrace_gpu_write_mem() check "if (ret) return ret;", so any non-zero
-transfer on RESMEM_REGION_INDEX returns early without advancing *ppos,
-truncates the ssize_t byte count through int ret, and on reads straddling
-memregion->memlength skips filling the unmapped tail [mem_count, count)
-with 0xff and returns mem_count instead of count:
 
-drivers/vfio/pci/nvgrace-gpu/main.c:nvgrace_gpu_read_mem() {
-	...
-	scoped_guard(rwsem_read, &vdev->memory_lock) {
-		...
-		ret =3D nvgrace_gpu_map_and_read(nvdev, buf, mem_count, ppos);
-		if (ret)
-			return ret;
-	}
-
-	for (i =3D mem_count; i < count; i++) {
-		ret =3D put_user(val, (unsigned char __user *)(buf + i));
-		if (ret)
-			return ret;
-	}
-
-	*ppos +=3D count;
-	return count;
-}
-
-[1] https://sashiko.dev/#/bug/linux-1d672947-b9c7-46b6-896d-b4214a0879d3
+> +
+> +		if (!displayid_is_product_id_block(&iter, block))
+> +			continue;
+> +
+> +		if (block->num_bytes < sizeof(*prod_id) - sizeof(prod_id->base))
+> +			continue;
+> +
+> +		id->vendor_id[0] =3D prod_id->vendor_id[0];
+> +		id->vendor_id[1] =3D prod_id->vendor_id[1];
+> +		id->vendor_id[2] =3D prod_id->vendor_id[2];
+> +		id->product_code =3D prod_id->product_code;
+> +		id->serial_number =3D prod_id->serial_number;
+> +		id->week_of_manufacture =3D prod_id->week_of_manufacture;
+> +		id->year_of_manufacture =3D prod_id->year_of_manufacture;
+> +
+> +		ret =3D 0;
+> +		break;
+> +	}
+> +	displayid_iter_end(&iter);
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL(drm_edid_get_displayid_product_id);
+> +
+>  static void decode_date(struct seq_buf *s, const struct drm_edid_product=
+_id *id)
+>  {
+>  	int week =3D id->week_of_manufacture;
+> diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
+> index a2617aa34edf..a4e5366b53ad 100644
+> --- a/include/drm/drm_edid.h
+> +++ b/include/drm/drm_edid.h
+> @@ -288,6 +288,14 @@ struct drm_edid_product_id {
+>  	u8 year_of_manufacture;
+>  } __packed;
+>=20=20
+> +struct drm_displayid_product_id {
+> +	u8 vendor_id[3];
+> +	__le16 product_code;
+> +	__le32 serial_number;
+> +	u8 week_of_manufacture;
+> +	u8 year_of_manufacture;
+> +} __packed;
+> +
+>  struct edid {
+>  	u8 header[8];
+>  	/* Vendor & product info */
+> @@ -484,6 +492,8 @@ int drm_edid_connector_add_modes(struct drm_connector=
+ *connector);
+>  bool drm_edid_is_digital(const struct drm_edid *drm_edid);
+>  void drm_edid_get_product_id(const struct drm_edid *drm_edid,
+>  			     struct drm_edid_product_id *id);
+> +int drm_edid_get_displayid_product_id(const struct drm_edid *drm_edid,
+> +				      struct drm_displayid_product_id *id);
+>  void drm_edid_print_product_id(struct drm_printer *p,
+>  			       const struct drm_edid_product_id *id, bool raw);
+>  u32 drm_edid_get_panel_id(const struct drm_edid *drm_edid);
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202093250.1683=
-744-1-mhonap@nvidia.com?part=3D1
+Jani Nikula, Intel
