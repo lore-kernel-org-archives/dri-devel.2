@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65F6606A33B
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0A5606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:11:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UitQc+M4
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TcqEQZsl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 451D91122CB;
-	Wed,  2 Dec 2026 15:11:05 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B8F6B1122CB
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:10:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A41551122D5;
+	Wed,  2 Dec 2026 15:11:09 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34E681122D2
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 15:11:03 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 76A63C01336;
- Wed,  2 Dec 2026 15:11:08 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 05A801A18DE;
+ Wed,  2 Dec 2026 15:11:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 70BEC6075F;
- Wed,  2 Dec 2026 15:10:57 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id C51AC6075F;
+ Wed,  2 Dec 2026 15:11:01 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 6CF4E11EA1C07; Wed, 02 Dec 2026 16:10:49 +0100 (CET)
+ with ESMTPSA id 0954411EA1BFE; Wed, 02 Dec 2026 16:10:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796224254; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796224259; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=09J6SlXAHaVow5anesph0oxvzPctfoU1RRsTWhK0sdE=;
- b=UitQc+M4cSAPASTDnYT2rzedbuo+cTWVaPCM25zF6hsqJ7ma+dFyImrca2stegm6gWWYod
- bCH7ANo17MRzlhGJqYZJ+xrcPBm1G3xn/Plxrd/V/5eJL3vZe9tCcXDjGt80gFoKseO1Wl
- a7/xLOTIv4nzaWf3H9LCxF3+k9BkeauRdDF1K3tSgTmY16g9jU2gIsv01aSO3Aa70c8QL7
- m8VNV+2wlBhhJYqQlSz0Z40fppPni0Fph2bCvIo72rVTFtVPL6O8OQYDG9IBLvehtuXdrm
- /Jvip8HWJgz/e1sQDR0jgGc7UTpji05yZFtL8yHQCGgUZqFnTREkviKrqLW4+g==
+ bh=pyzsNCz/8K++B6hOV7Hf9h5kOkMy/6oVd9Rkd2t7dqg=;
+ b=TcqEQZslWL++qlEL3QVAomOOGKfgQ5ysV0ymmEfIvOua7Mx+VEK8f48RSpT6yM02br2KvT
+ /WrPj/LI9djHsUuWA5VSIW6v5opqWrtC8HY0FzmfnXr+a6VWLdHHIIwalcr0wm0IRQS6hP
+ B+luVC+0xKAtpaWpPTq/1qiJ8+wGjxafKhtbz0sk1RP5PUomFM6EhACV45vGFXAQ55a7rh
+ p1E3ns7Mjbx6ICU6z3QPK5hKEVprmW9xBAaQ9I/7Yw/by6TozeZW8GowOfsaB4SirKrAxr
+ /eZLBjHLfWZQydLDRiaCrEyQqRsxum4WWJK4NKtZiF4o6Z5CN4VFrR6XbMp0TA==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:00 +0100
-Subject: [PATCH v2 15/22] phy: cadence-torrent: factor out DP PLL frequency
- update
+Date: Wed, 02 Dec 2026 16:09:01 +0100
+Subject: [PATCH v2 16/22] phy: cadence-torrent: store clock and reset
+ handles only on success
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-15-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-16-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -87,82 +87,85 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Factor the "DP Rate Change - VCO Output settings" sequence, which was
-duplicated at the initial PHY configuration and the link rate-change
-paths, into a new tp_dp_update_pll_freq() helper.
+In tp_of_get_reset() and tp_of_get_clk(), retrieve the clock and reset
+handles into local variables and only store them in the tp_data fields
+once the lookup has succeeded. On failure, the struct fields stay NULL,
+which makes the error and cleanup paths easier to reason about: the code
+never has to deal with a phy_data field carrying an ERR_PTR() value.
 
 No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 40 +++++++++++++++----------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index de4ff3a133ff..8acba13ab827 100644
+index 8acba13ab827..9a2621fb3ac7 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -1171,6 +1171,23 @@ static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
- 			     XCVR_DIAG_HSCLK_DIV, hsclk_div_val);
+@@ -2389,38 +2389,42 @@ static int tp_clk_register(struct tp_data *tp_data)
+ static int tp_of_get_reset(struct tp_data *tp_data)
+ {
+ 	struct device *dev = tp_data->dev;
++	struct reset_control *rst;
+ 
+-	tp_data->phy_rst = devm_reset_control_get_exclusive_by_index(dev, 0);
+-	if (IS_ERR(tp_data->phy_rst)) {
+-		dev_err(dev, "%s: failed to get reset\n",
+-			dev->of_node->full_name);
+-		return PTR_ERR(tp_data->phy_rst);
++	rst = devm_reset_control_get_exclusive_by_index(dev, 0);
++	if (IS_ERR(rst)) {
++		dev_err(dev, "%s: failed to get reset\n", dev->of_node->full_name);
++		return PTR_ERR(rst);
+ 	}
++	tp_data->phy_rst = rst;
+ 
+-	tp_data->apb_rst = devm_reset_control_get_optional_exclusive(dev, "torrent_apb");
+-	if (IS_ERR(tp_data->apb_rst)) {
+-		dev_err(dev, "%s: failed to get apb reset\n",
+-			dev->of_node->full_name);
+-		return PTR_ERR(tp_data->apb_rst);
++	rst = devm_reset_control_get_optional_exclusive(dev, "torrent_apb");
++	if (IS_ERR(rst)) {
++		dev_err(dev, "%s: failed to get apb reset\n", dev->of_node->full_name);
++		return PTR_ERR(rst);
+ 	}
+-
++	tp_data->apb_rst = rst;
+ 	return 0;
  }
  
-+static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
-+				  u32 bit_rate, bool ssc)
-+{
-+	/* DP Rate Change - VCO Output settings. */
-+	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
-+		/* PMA common configuration 19.2MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, bit_rate, ssc);
-+	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
-+		/* PMA common configuration 25MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, bit_rate, ssc);
-+	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
-+		/* PMA common configuration 100MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, bit_rate, ssc);
+ static int tp_of_get_clk(struct tp_data *tp_data)
+ {
++	struct device *dev = tp_data->dev;
++	struct clk *clk;
 +
-+	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->num_lanes);
-+}
+ 	/* refclk: Input reference clock for PLL0 */
+-	tp_data->clk = devm_clk_get(tp_data->dev, "refclk");
+-	if (IS_ERR(tp_data->clk))
+-		return dev_err_probe(tp_data->dev, PTR_ERR(tp_data->clk),
+-				     "phy ref clock not found\n");
++	clk = devm_clk_get(dev, "refclk");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "phy ref clock not found\n");
 +
- /*
-  * Perform register operations related to setting link rate, once powerstate is
-  * set and PLL disable request was processed.
-@@ -1203,18 +1220,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
++	tp_data->clk = clk;
  
- 	ndelay(200);
+ 	/* refclk1: Input reference clock for PLL1 */
+-	tp_data->clk1 = devm_clk_get_optional(tp_data->dev, "pll1_refclk");
+-	if (IS_ERR(tp_data->clk1))
+-		return dev_err_probe(tp_data->dev, PTR_ERR(tp_data->clk1),
+-				     "phy PLL1 ref clock not found\n");
++	clk = devm_clk_get_optional(dev, "pll1_refclk");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "phy PLL1 ref clock not found\n");
  
--	/* DP Rate Change - VCO Output settings. */
--	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
--		/* PMA common configuration 19.2MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, dp->link_rate, dp->ssc);
--	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
--		/* PMA common configuration 25MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, dp->link_rate, dp->ssc);
--	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
--		/* PMA common configuration 100MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
--
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_lanes);
-+	/* Reconfigure registers associated with link rate */
-+	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
++	tp_data->clk1 = clk;
+ 	return 0;
+ }
  
- 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
- 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-@@ -1564,14 +1571,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
- 	 * PHY PMA registers configuration functions
- 	 * Initialize PHY with max supported link rate, without SSC.
- 	 */
--	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
--	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
--	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
--
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->num_lanes);
-+	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
- 
- 	/* take out of reset */
- 	tp_dptx_deassert_phy_reset(tp_data);
 
 -- 
 2.56.1
