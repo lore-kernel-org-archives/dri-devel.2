@@ -2,62 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A08D606A323
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23535606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xyg6JpmQ
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ezJCj7YG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E3B21121EE;
-	Wed,  2 Dec 2026 13:44:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 759D11121EE
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796219082; x=1827755082;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=yv0lTXtNhwy9WrVahMcb/6j3A+EEgMK5Py9VQIRpU+M=;
- b=Xyg6JpmQ2na58MLTskF7BUFNyhcszN+iD4dIImLQRDv9dyO02Oihtrby
- wIe2yOVoy5FUUc99lQ7L2cjUWavj20ytnReB6gjRR42Kjm4Blh6IK576S
- TL0iN5j9sfxoUqicSK7lAENOSRr7o9C1Em5uTHg6FcWUsMX4grTWHWjlB
- XaJAIljz1iau73UDvCZHKgFuxW2c7pAnv+AypoDuP6prcicBjVt8Y8Iq1
- 8ExFfNIbn6Ndwdqog7n5ieMDFR84D318EFbVeER0pZnTD9Mq3cFSWR5vf
- rx3q8/bauKPCm//bvNY46jAhGzthSAYE3HcuAnusxi0ve+gFHfHL7BtOo g==;
-X-CSE-ConnectionGUID: +e7l84GXQcq9hvvaUd61xQ==
-X-CSE-MsgGUID: u3RP/foLTvGtIkKMF+DGpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5078597"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5078597"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:44:41 -0800
-X-CSE-ConnectionGUID: Tqaqe8awSpSJvSeWnwPO0g==
-X-CSE-MsgGUID: t5ck+UHfRyWSgxnfJC+pdg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15181488"
-Received: from soc-5cg43972ff.clients.intel.com (HELO [10.102.88.152])
- ([10.102.88.152])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:44:39 -0800
-Message-ID: <aded38b8-5d90-405e-9019-768c6ac27e6b@linux.intel.com>
-Date: Wed, 2 Dec 2026 14:44:37 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 883BC10E843;
+	Wed,  2 Dec 2026 13:47:41 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E33E10E843
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 13:47:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796219253;
+ bh=OH2xPEvficnM99tWtKpoVS466piolu/9bEcYK39dDuk=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=ezJCj7YGoKSG405FjB6i01kTG5VajmUsYwy8H9dWyH02XOb+s7kYe62hJ6Zoa1Mcr
+ Di830QbT4yBB1rQHdhFcPBtvAlFa/7PoJ466SsWs7Cb075rVuJDGCt5uPSangakBiw
+ gePoA+wufpCvdhmYpW8ZH3Kuh+odRlGv7+34tKhN6bhA4VKKEp2xiFw0O0g+kq7z5Y
+ 33CYAx64r4FOwDOWfGSTKKe05el70a4cj0aN8CkQc04MW4zCjVJkC1XJDa2/ClUW3h
+ YFVZpHhnxM4fYTY61vB4XjwfspykY+n4aABb3Zn5De6yfJff9lMkLj4egvxcIS03oA
+ Fhd0eDyv0+Jzw==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id EE3E217E079B;
+ Wed, 02 Dec 2026 14:47:32 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:47:27 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
+ <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
+ <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
+ Diamand <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Subject: Re: [PATCH v4 2/3] drm/sched: Add a
+ drm_sched_job_add_dependency_unwrapped() helper
+Message-ID: <20261202144727.71174d87@fedora1.home>
+In-Reply-To: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+ <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+ <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] accel/ivpu: Shorten bo_list_lock hold time in BO free
-To: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Cc: oded.gabbay@gmail.com, jeff.hugo@oss.qualcomm.com,
- karol.wachowski@linux.intel.com, lizhi.hou@amd.com,
- Jozef Wludzik <jozef.wludzik@linux.intel.com>
-References: <20261201150150.653061-1-dawid.osuchowski@linux.intel.com>
- <20261201150150.653061-4-dawid.osuchowski@linux.intel.com>
-Content-Language: en-US
-From: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
-In-Reply-To: <20261201150150.653061-4-dawid.osuchowski@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,54 +68,85 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01-Dec-26 4:01 PM, Dawid Osuchowski wrote:
-> From: Jozef Wludzik <jozef.wludzik@linux.intel.com>
-> 
-> ivpu_gem_bo_free() held bo_list_lock across the whole BO unbind,
-> including MMU unmapping, TLB invalidation and DMA unmapping.
-> 
-> Unbind the BO under its reservation lock first, and take bo_list_lock
-> only around list_del() at the end. Context teardown can still find the
-> BO on the list until it is unbound, and the reservation lock serializes
-> the two unbind paths, so the context outlives any unbind in progress in
-> the free path.
-> 
-> Signed-off-by: Jozef Wludzik <jozef.wludzik@linux.intel.com>
-> Signed-off-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
-> ---
->   drivers/accel/ivpu/ivpu_gem.c | 5 ++---
->   1 file changed, 2 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/accel/ivpu/ivpu_gem.c b/drivers/accel/ivpu/ivpu_gem.c
-> index 276f2a04aeda..d4250d8d576a 100644
-> --- a/drivers/accel/ivpu/ivpu_gem.c
-> +++ b/drivers/accel/ivpu/ivpu_gem.c
-> @@ -311,9 +311,6 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
->   
->   	drm_WARN_ON(&vdev->drm, list_empty(&bo->bo_list_node));
->   
-> -	mutex_lock(&vdev->bo_list_lock);
-> -	list_del(&bo->bo_list_node);
-> -
->   	drm_WARN_ON(&vdev->drm, !drm_gem_is_imported(&bo->base.base) &&
->   		    !dma_resv_test_signaled(obj->resv, DMA_RESV_USAGE_READ));
->   	drm_WARN_ON(&vdev->drm, ivpu_bo_size(bo) == 0);
-> @@ -323,6 +320,8 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
->   	ivpu_bo_unbind_locked(bo);
->   	ivpu_bo_unlock(bo);
->   
-> +	mutex_lock(&vdev->bo_list_lock);
-> +	list_del(&bo->bo_list_node);
->   	mutex_unlock(&vdev->bo_list_lock);
->   
->   	drm_WARN_ON(&vdev->drm, bo->mmu_mapped);
+On Wed, 02 Dec 2026 13:53:58 +0100
+Philipp Stanner <phasta@mailbox.org> wrote:
 
-Reviewed-by: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
+> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+> >  =20
+>=20
+> [=E2=80=A6]
+>=20
+> > +/**
+> > + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this =
+is a
+> > + * container) and add the resulting fences as job dependencies
+> > + * @job: scheduler job to add the dependencies to
+> > + * @fence: the dma_fence to add to the list of dependencies. =20
+>=20
+> Not entirely true, this is the container containing the dependencies,
+> not the actual dependency. Right?
+
+It can be both: if it's a container fence, it's what you say, but if
+it's a singular fence, the fence is added directly to the XArray. It's a
+bit hard to express that in a short sentence, unfortunately...
+
+>=20
+> Maybe just call  it "dependencies" or "deps" and below "fence" then
+> singular, "dep"?
+
+Well, the fact it can be both a singular fence or a container makes me
+think we should keep the naming vague enough to apply to both. When you
+think about it, it is a single dependency we get passed. We just
+extract non-container fences out of it when we're being passed a
+container, and add the resulting fences get added the dep list.
+
+>=20
+> > + *
+> > + * Note that @fence is consumed in both the success and error cases.
+> > + *
+> > + * Returns: =20
+>=20
+> same nit, "Return: "
+
+Will fix.
+
+>=20
+> > + * 0 on success, or an error on failing to expand the array.
+> > + */
+> > +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
+> > +					=C2=A0=C2=A0 struct dma_fence *fence)
+> > +{
+> > +	struct dma_fence *inner_fence;
+> > +	int ret;
+> > +
+> > +	dma_fence_unwrap_for_each(inner_fence, fence) {
+> > +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence)=
+);
+> > +		if (ret)
+> > +			break;
+> > +	}
+> > +
+> > +	dma_fence_put(fence);
+> > +	return ret;
+> > +}
+> > +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped); =20
+>=20
+>=20
+> But makes sense to me.
+>=20
+> With the docu:
+>=20
+> Reviewed-by: Philipp Stanner <phasta@kernel.org>
+
+Thanks for the review.
+
+Boris
+
