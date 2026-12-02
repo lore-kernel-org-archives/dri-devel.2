@@ -2,72 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC995606A323
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D5F606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QG04rkhX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rhYMMNc9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E72F112070;
-	Wed,  2 Dec 2026 09:58:08 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 80E44112062
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:58:02 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0409D626EF;
- Wed,  2 Dec 2026 09:58:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C65E1F00931;
- Wed,  2 Dec 2026 09:57:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796205481;
- bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=QG04rkhXfnyCWpOFKRc7F4HXUCABK/sRn6O0JXBUQbUncZTioTsUgo+zJ3AQAR0qp
- MtSo3KZuNNydTpcZDgd2UH0FRlsN7+OsZxhJ/6AVZO7QiNkqLCFWZNJmx1UgK+Ew+s
- fBq6p83voeS9FvDXVefRXb7mE/t8pPMX6k2+70VOdP1F/7Vj2UhJIo4q6Y4gtemv3K
- 21pljAwFkH5CBZ5SAwN4d2ZarXob5/Wm0Di3yj9gnPj/hBIvoT1nhGj5QTfzsXUghi
- Ua8UjodcC2S/Y02wGQX9i/CSH3slNzGVLoPAGwMmb9QJHgSoeKJXfGcvTieSWZN9em
- korLGwXx/XLtQ==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-Subject: [PATCH v11 13/23] irqchip/gic-v3-its: Resolve the default NUMA node
- explicitly
-Date: Wed,  2 Dec 2026 15:24:36 +0530
-Message-ID: <20261202095446.2029567-14-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 71573112065;
+	Wed,  2 Dec 2026 09:58:22 +0000 (UTC)
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
+ [209.85.214.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 35108112067
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:58:16 +0000 (UTC)
+Received: by mail-pl1-f169.google.com with SMTP id
+ d9443c01a7336-2f0621eec70so92628175ad.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 01:58:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796205496; cv=none;
+ d=google.com; s=arc-20260327;
+ b=lDiJYT9cyYTNdjWZuteyvNvmi0HV8JYagk5uu/a4QDJC91hFtBtQCUc7dRCI4bJv5u
+ BGKhyKmdVPxWylbWrNkzRwQKjRX2vUh/WErW/Qjb/sbnVRToKyRF4oC8oHV83zEVtqvr
+ zfaaH4MVjna6ox1/ZJi1UA53qI9NSHpJOkCqUB4cH6tmbTNXDO21zgEIsRC+17mUVyNV
+ CHK19D9UDggFBbb7brOVYiFjTloKrn/KqJSmjJQWrXJbFnZaNCnZCUDJBi6t/70Ccqp5
+ wXNhpLjJa6UfO4GEL3SNFn+Ta0kpywMXxW5ELc+36ukepagvDd+PJG1DjspNQhNV9CkE
+ xdJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
+ fh=gPKw8ypDb9scqE7fG/L3qxPcvysqTyRHPbD261P3mFQ=;
+ b=BJey5hqbL7fxmJj4r463+s2e2OWjno+nd4fx191GU1MpS/AyIaueYHETUQswTU0Z9+
+ Fft0LiqdkBk0IdjvjKVS4qR5gRZtcX/lLXNx7+r/6YuhmeuiUgdpoEshu33EAOFycAuW
+ phEoqBsBqdyjAjrOgIHEeCe5ZryMg+Iw1wfYfTL84Um8FiNS+ynIbDjAIRgZByrOeDr4
+ oSsHd+dw2/UUD4ROfdtLMzLEJiIk+0qlKND4pmJeHL09Dpz7v6/5/t2HUF2VAfjjuCdJ
+ 9+ZstcgX+7U/Hu8VUTQP8SkM0RgBrw/2Fvwn0kGhcU6kB+IHz4mO5a1t6iphZCQF4gTM
+ tSLQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796205496; x=1796810296; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
+ b=rhYMMNc9rBBuiBzmuUM+/7ZNmhAx011Edf4ULF6+7h/HQCKNks4Jx1lm4liNTbnVNR
+ 0HIjqOACfU5lDMOk+Ymq9U2u05ML7yP3otPomlRVu5HpL2wPFfbHayKm4kGawtzUa0X+
+ /sLQhL7pu3dq4BeBotcN4Z+5rYy2zJnBxtQ/qZMC0NJLk93Mhp2IlEugfS+1/qbMm3vX
+ jU8tRd/HCWsGDyOJW8t3JLyfpHv24f1CSJ3csa16ARMrptEQpt1cGtqjrYNvw6SHzrgj
+ rNtijU2xJ5kGvAQtcEIIl1/iIqUYvc0nTTX3BCilAd5pgXaR6IORFEileanbQaJl5WfO
+ ljSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796205496; x=1796810296;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
+ b=CKRbUcWnKT6ASysxF6yZ7MVdQRCOiJwiv7MQTOcOGOS3PvBYaVjBfVezhOG4aMmfm3
+ fivalyr67G9eBXO8JTpkLwXPooymdfsiRJd1aED0aYmR45JwPnov8GiszblF/5Wddile
+ GHn+brgmNpVAK8Ton4xVpQcG8GxHd0JH0yy/zmHkwOlIOyZQ9EmDkQr7+fPSeaat0ZPO
+ oFBtLwVcpiYxnjOpwHAJdDmgyNyNhaBlxzrPezds0vrUoMPTpkIMnurVw4cDn57VE+7A
+ gk7U61Vs9Hwwytn0XVAAM3GhV4Aiix9q8Y/McQBx/xVuAsH39RFf1A4Lxikf8wgRDXsn
+ geDg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEMk0OwnMB5zQcVPlSI5PwNTWXiqQJOWm5vy6hBFjuQTrYy2TshqDj4TPf4OtWAn2XyEut2fONId00=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+TTbGzxteASo39XoVEtDNolNdf0zsqbB7MzIc/ih8TugM79o4g
+ lOzSGtAbixUCv37WLGcVPN6L3k+MWKC5MTlgp7URWRDGUU0OFcKw7r+LwaEa6IBx7RKWj6tnOsT
+ kK+PscFVK6FbEyAFP2rbIOzzz32f8Z+4=
+X-Gm-Gg: AZFdTZebHaT5YqAGnskZr3T+lBNAEC12jBxuTO/75Sp6c9xKTOy5sGouZMdmlLTuXQc
+ wIgU0T1d9kLHikHeh7QGmOvw9gWCGd4ldw1Apc4a7nN5IbfuG17hcEazM9pqrxfqkc3UsHKD/QL
+ nTVs15yJz8HFlFmQEZysBVonYlDJeDhysshKO2FK4FhgD/ZkfoPAsyBE369UQuTu8Ez1NxRG29C
+ c0Au9Oy5TrtKr9hKYcoEsIoyWoVAeH1T45V/b8w9Cz9BxMrJCIs6xk81eGj+2TgZVDMPe3a60+4
+ rYbP8lVaoKPPHRWC2sYSs/3gFwaPKJz9RTr/g7yxZjzoNQ+WIEfLUtgwgTia+31kW1Ggk6Jn0Fy
+ 2ot0B4Sc4Gky4zqLqiQVTLw1WxgJkt8MQjdIK
+X-Received: by 2002:a17:902:e5c5:b0:2ed:a96:8a03 with SMTP id
+ d9443c01a7336-2f03f27e77amr381917095ad.55.1796205495615; Wed, 02 Dec 2026
+ 01:58:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125222513.1446099-1-elkin@google.com>
+In-Reply-To: <20261125222513.1446099-1-elkin@google.com>
+From: Iker Pedrosa <ikerpedrosam@gmail.com>
+Date: Wed, 2 Dec 2026 10:58:03 +0100
+X-Gm-Features: Aa3M54qstH1U86bNjSZOvrW-mBfnbHDpN1OfwC5dvturBIQ8TL9PM22hkv7-_20
+Message-ID: <CABdCQ=O8dim1zLQOjpubjUWw_c_gtr60mKejtc9KpiSEHbdz6g@mail.gmail.com>
+Subject: Re: [PATCH 0/3] drm/sitronix: st7920: fix SPI DMA buffer, unplug
+ guard, and row address
+To: Elkin Cruz <elkin@google.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ llvm@lists.linux.dev, irogers@google.com
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,53 +103,13 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-alloc_pages_node() resolves NUMA_NO_NODE to numa_mem_id() internally. In
-preparation for switching ITS allocations to the CoCo shared memory
-allocator, resolve the default node explicitly in
-its_alloc_pages_node().
+Series looks good.
 
-The CoCo shared memory allocator interprets NUMA_NO_NODE as a request to
-apply the current task's memory policy. Resolving it to numa_mem_id() in
-the common ITS allocation helper preserves the existing
-nearest-memory-node placement for all callers
-
-This patch does not change the current allocation behavior.
-
-Cc: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- drivers/irqchip/irq-gic-v3-its.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index c952c069f937..ada5c30af41e 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -32,6 +32,7 @@
- #include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/syscore_ops.h>
-+#include <linux/topology.h>
- 
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-v3.h>
-@@ -218,6 +219,9 @@ static struct page *its_alloc_pages_node(int node, gfp_t gfp,
- 	struct page *page;
- 	int ret = 0;
- 
-+	if (node == NUMA_NO_NODE)
-+		node = numa_mem_id();
-+
- 	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
- 
- 	if (!page)
--- 
-2.43.0
-
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
