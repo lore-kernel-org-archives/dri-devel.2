@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917AE606A681
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57EE606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JL8a3uAi
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOLwY8s8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 90F021120CA;
-	Wed,  2 Dec 2026 10:46:48 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D3A11120C9
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:46:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 340A6112092;
+	Wed,  2 Dec 2026 10:57:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 795D9112092
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:57:38 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C67C9419A2;
- Wed,  2 Dec 2026 10:46:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5A11F00896;
- Wed,  2 Dec 2026 10:46:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796208401;
- bh=nlK7YBGPHA+qwy0kJpeZ1T3OfKvnXs17oWgABNioBEA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JL8a3uAiAOTc4E2Bb+bCtDf/LJMS1jBH2plS48+qTpq5XwN9yIOxdwuZ1LujJ3apD
- tt2SsLnRCDL4f5mqTF0E7mDoP8DQn43UvjlQ3uVmU5x2BBhsNkJpFYGEvU03QkpU3N
- Y87Mem61SNeK0v6XQkms19DQZNCSUqSzDSyB03PjhqhhiIy3C689ZjE27TjAPidoGw
- 9fyKFJhhBZTNtu3DlppGKEyMEXkg2urKzeFfF5otWKBzcq/yUhL+mgWfVXfgx1Ngdn
- SNwnvMUrHNrBdm4L4EAhTFWVZuYXUis2mRYxTEx4mTIEainBlNAvs8Ob02M+lGMCG8
- FYCse49UREBzQ==
-Message-ID: <sashiko-outbox-245513@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 4/4] drm/virtio: wire blob ioctl creation to userptr
- objects
-To: "Honglei Huang" <honghuan@amd.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261202101658.1209083-5-honghuan@amd.com>
-References: <20261202101658.1209083-1-honghuan@amd.com>
- <20261202101658.1209083-5-honghuan@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 10:46:41 +0000
+ by tor.source.kernel.org (Postfix) with ESMTP id AB21A61401;
+ Wed,  2 Dec 2026 10:57:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75441F00899;
+ Wed,  2 Dec 2026 10:57:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+ s=korg; t=1796209057;
+ bh=Ww9QW4/pcI0oJ6XjK22PvVZSKZrwYZfLlos04giBa7k=;
+ h=Subject:To:Cc:From:Date;
+ b=jOLwY8s8nz8iPWeZLES9b/rs6lpdIEjEdb7RWNZyYvg5SfoY+NSSVVcAY2bSrSDMb
+ jdoFPokB5mjrlc/nwXXpuiqDeUAL9m66OIQypF22KwA2vJK/DeqVE8ht2Os98HveRd
+ 53FDN3iYfkZeR2M6BI6566sA2OV3VrhAehXVXbCg=
+Subject: Patch "drm/vblank: timer: Do not block within critical section" has
+ been added to the 6.18-stable tree
+To: airlied@gmail.com, dri-devel@lists.freedesktop.org,
+ gregkh@linuxfoundation.org, javierm@redhat.com, louis.chauvet@bootlin.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, simona@ffwll.ch,
+ tzimmermann@suse.de, ville.syrjala@linux.intel.com, zack.rusin@broadcom.com
+Cc: <stable-commits@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 11:56:57 +0100
+Message-ID: <2026120256-catatonic-babble-8610@gregkh>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-stable: commit
+X-Patchwork-Hint: ignore
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,94 +50,160 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/virtio: out-of-bounds user page pinning in verify_blob() on
-  size ALIGN()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] drm/virtio: silent blob size truncation in verify_blob()
-  [1]
---
 
-commit 47f959d0cfefd215bffd18078894e965cea40441
-Author: Honglei Huang <honghuan@amd.com>
+This is a note to let you know that I've just added the patch titled
 
-drm/virtio: wire blob ioctl creation to userptr objects
+    drm/vblank: timer: Do not block within critical section
 
-This commit wires the blob resource creation ioctl to userptr objects, adds
-support for the VIRTIO_GPU_F_BLOB_READONLY feature, and adjusts blob size a=
-nd
-userptr alignment handling.
+to the 6.18-stable tree which can be found at:
+    http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
 
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/vir=
-tio/virtgpu_ioctl.c
-> index 81e70a12b3569..454d0e9a7d59d 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
+The filename of the patch is:
+     drm-vblank-timer-do-not-block-within-critical-section.patch
+and it can be found in the queue-6.18 subdirectory.
 
-[ ... ]
+If you, or anyone else, feels it should not be added to the stable tree,
+please let <stable@vger.kernel.org> know about it.
 
-> @@ -538,10 +565,16 @@ static int verify_blob(struct virtio_gpu_device *vg=
-dev,
->  	params->blob =3D true;
->  	params->blob_flags =3D rc_blob->blob_flags;
->  	params->blob_hints =3D rc_blob->blob_hints;
-> +	params->userptr =3D rc_blob->userptr;
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but does assigning the 64-bit
-rc_blob->size to params->size just above this [1] silently truncate
-blob sizes over 4 GB on 32-bit architectures?
+From f02d1f70d361c42d09569e51612d6be5ffceb7d6 Mon Sep 17 00:00:00 2001
+From: Thomas Zimmermann <tzimmermann@suse.de>
+Date: Tue, 10 Nov 2026 09:45:19 +0100
+Subject: drm/vblank: timer: Do not block within critical section
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-params->size is an unsigned long, so on 32-bit systems the upper 32 bits of
-rc_blob->size are discarded before alignment checks, allocation, and host
-command submission, allocating a smaller buffer than userspace requested.
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-> -	if (vgdev->has_blob_alignment &&
-> -	    !IS_ALIGNED(params->size, vgdev->blob_alignment))
-> -		return -EINVAL;
-> +	if (vgdev->has_blob_alignment) {
-> +		params->size =3D ALIGN(params->size,
-> +				     max_t(uint32_t, vgdev->blob_alignment,
-> +					   PAGE_SIZE));
-> +
-> +		if (!IS_ALIGNED(params->userptr, vgdev->blob_alignment))
-> +			return -EINVAL;
-> +	}
-> =20
->  	return 0;
->  }
+commit f02d1f70d361c42d09569e51612d6be5ffceb7d6 upstream.
 
-[Severity: High]
-When params->userptr is non-zero and vgdev->blob_alignment is larger than
-PAGE_SIZE, can rounding params->size up to vgdev->blob_alignment cause
-virtio_gpu_userptr_create() to pin guest pages past the end of the
-user-supplied buffer?
+Remove try-to-cancel loop from drm_crtc_vblank_start_timer() to avoid
+a possible livelock while spinning within the loop. Hold interval_lock
+when starting and forwarding the vblank timer's hrtimer to avoid
+forwarding an already queued timer.
 
-Unlike shmem or VRAM blobs that allocate new backing storage of params->siz=
-e,
-virtio_gpu_userptr_init() sets userptr->npages =3D params->size >> PAGE_SHI=
-FT
-and virtio_gpu_userptr_get_pages() pins that many pages from current->mm
-starting at userptr->start.  If userspace passes a userptr buffer whose size
-is not a multiple of vgdev->blob_alignment, the extra pages past
-rc_blob->userptr + rc_blob->size either fail in pin_user_pages_fast() with
--EFAULT or pin and export unrelated pages from an adjacent VMA to the host
-device.
+The vblank helper drm_vblank_disable_and_save() and the vblank IRQ
+handler hold the spin lock vblank_time_lock at some point. This can
+result in a deadlock if the vblank timer's disable code in
+drm_crtc_vblank_cancel_timer() calls hrtimer_cancel() directly: the
+helper waits for the timer function to complete and the timer function
+waits for the helper to release vblank_time_lock.
 
-[1] https://sashiko.dev/#/bug/linux-20577b57-1c85-44eb-8080-3e8c4e2bce2a
+drm_crtc_vblank_cancel_timer() works around this problem by calling
+hrtimer_try_to_cancel() instead. For re-enabling the vblank timer,
+drm_crtc_vblank_start_timer() currently waits for the vblank timer
+to stop. It runs into the same locking problem while waiting for the
+timer function to complete.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202101658.1209=
-083-1-honghuan@amd.com?part=3D4
+Resolve the locking problem by removing hrtimer_try_to_cancel() from
+drm_crtc_vblank_start_timer(). Hold interval_lock while starting or
+forwarding the hrtimer. Without holding interval_lock,
+drm_crtc_vblank_start_timer() could set an interval and start the
+hrtimer; while a concurrent timer function forwards the timer with the
+old interval. This can corrupt the ordering of the hrtimer's internal
+queue. Holding the lock prevents this from happening.
+
+When starting the vblank timer, it is still possible that an already
+running timer sends out a vblank event at the previous vblank interval.
+This is merely an inconsistency and not critical.
+
+Closes: https://lore.kernel.org/dri-devel/20260914111129.300691F00898@smtp.kernel.org/
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Fixes: 74afeb812850 ("drm/vblank: Add vblank timer")
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Javier Martinez Canillas <javierm@redhat.com>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.19+
+Link: https://patch.msgid.link/20261110084710.503870-2-tzimmermann@suse.de
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/gpu/drm/drm_vblank.c |   34 ++++++++++++----------------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
+
+--- a/drivers/gpu/drm/drm_vblank.c
++++ b/drivers/gpu/drm/drm_vblank.c
+@@ -2185,19 +2185,18 @@ static enum hrtimer_restart drm_vblank_t
+ 	struct drm_crtc *crtc = vtimer->crtc;
+ 	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+ 	struct drm_device *dev = crtc->dev;
+-	unsigned long flags;
+-	ktime_t interval;
+-	u64 ret_overrun;
++	u64 ret_overrun = 1;
+ 	bool succ;
+ 
+-	spin_lock_irqsave(&vtimer->interval_lock, flags);
+-	interval = vtimer->interval;
+-	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
++	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
++		ktime_t interval = vtimer->interval;
+ 
+-	if (!interval)
+-		return HRTIMER_NORESTART;
++		if (!interval || hrtimer_is_queued(timer))
++			return HRTIMER_NORESTART;
++
++		ret_overrun = hrtimer_forward_now(timer, interval);
++	}
+ 
+-	ret_overrun = hrtimer_forward_now(&vtimer->timer, interval);
+ 	if (ret_overrun != 1)
+ 		drm_dbg_vbl(dev, "vblank timer overrun\n");
+ 
+@@ -2226,7 +2225,6 @@ int drm_crtc_vblank_start_timer(struct d
+ {
+ 	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
+ 	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
+-	unsigned long flags;
+ 
+ 	if (!vtimer->crtc) {
+ 		/*
+@@ -2236,22 +2234,14 @@ int drm_crtc_vblank_start_timer(struct d
+ 		spin_lock_init(&vtimer->interval_lock);
+ 		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
+ 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	} else {
+-		/*
+-		 * Timer should not be active. If it is, wait for the
+-		 * previous cancel operations to finish.
+-		 */
+-		while (hrtimer_active(&vtimer->timer))
+-			hrtimer_try_to_cancel(&vtimer->timer);
+ 	}
+ 
+ 	drm_calc_timestamping_constants(crtc, &crtc->mode);
+ 
+-	spin_lock_irqsave(&vtimer->interval_lock, flags);
+-	vtimer->interval = ns_to_ktime(vblank->framedur_ns);
+-	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
+-
+-	hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
++	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
++		vtimer->interval = ns_to_ktime(vblank->framedur_ns);
++		hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
++	}
+ 
+ 	return 0;
+ }
+
+
+Patches currently in stable-queue which might be from tzimmermann@suse.de are
+
+queue-6.18/drm-vblank-timer-do-not-block-within-critical-section.patch
+queue-6.18/drm-gem-dma-support-dedicated-dma-device-for-allocat.patch
+queue-6.18/drm-ast-handle-framebuffer-from-dma-buf.patch
