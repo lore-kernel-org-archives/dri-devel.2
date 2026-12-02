@@ -2,50 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FBE606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C5F606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=J2YpXNDw
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=RAmeSdcm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6CE510E431;
-	Wed,  2 Dec 2026 17:18:33 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B40510E431
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 17:18:27 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 6DDC64E41848;
- Wed,  2 Dec 2026 17:18:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 383716075F;
- Wed,  2 Dec 2026 17:18:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 2D8FF11EA1808; Wed, 02 Dec 2026 18:18:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796231904; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=TcQL7rWLyiCxlDXshow0qSOgcJqMxIhM61JXwmJx4ng=;
- b=J2YpXNDwIRi4gSjxHhDdIYR4ckQ9VhEq107T93jnRS/+NepSQOy3G7cXcNp7rDEp4lHVde
- pznfaSrm4jiaH8/osLLMrwPZjNl6HI8708gfXbwT+UH2y31N4jEukvjcyhi5pfE1A0CY8H
- vp4iBRJHSckI2Tew0/2tbrbcyMFsJ/JYSfCB3jLIMyFLT7vBm0JdqD0OuQN/iyUZnbS+DP
- LtrxBZ7LFZuMk9+PTWlaQfOgpzLFXefPgqR9ktV9rop9eDM70Bz7/7WPE6UOIUMzclTrHN
- ON6vLq7Gmeg0Tyqjmcbh7EZkll8vkahy/QbCJxg313MTL8fUM5D/j78rp80Tqw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v2 21/22] phy: cadence-torrent: rewrite Torrent PHY driver
-Date: Wed, 02 Dec 2026 18:18:20 +0100
-Message-ID: <lbqIPw3eTcKROZQUbD6PdA@bootlin.com>
-In-Reply-To: <sashiko-outbox-246119@kernel.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-21-0b493387347b@bootlin.com>
- <sashiko-outbox-246119@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAA9110E5FB;
+	Wed,  2 Dec 2026 17:27:20 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2D4F7112431
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 17:27:14 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bbcb9bccf6so355345e9.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 09:27:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ursulin.net; s=google; t=1796232432; x=1796837232; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:from:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=hdTJRYx5Fjjzwt6/zZR2ezhVSuot39J2Esvr0nBZlGA=;
+ b=RAmeSdcmWJQH7j/oHgI0vjORER4rtgVO+10IknG74R10OKczINu3mxD8UGBCx9t8Im
+ 7fNr4YXxh6+GM+64Q7eb9uXoOIhx/YthUUd6T4OWVgAuFmE0DTNZn+QDEn6Ztq6NQsu8
+ 4bfw8IyYMUIcVBFU8I80kZV3YHwaMhyD1JrBgOa3QVORLOfcCfdtLAm+134rWugfGdCe
+ N7Z00T0eNfQKMnJXKppZNF76xZeQzC68l4shSoGYMJ92yiRzS7H6vflfca+iML2Sla3f
+ t1qbL/sqtTO+Esd9qRyQOB4hN8nRlGoxunYxKBRmQxv5Eb1n/UpEa0AFmtdMvsskykZF
+ Pstw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796232432; x=1796837232;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :references:cc:to:from:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hdTJRYx5Fjjzwt6/zZR2ezhVSuot39J2Esvr0nBZlGA=;
+ b=w2cAe48UufPqcSZX5aU2J37wf+Yl5wGNqP09Xt/c7OXTF+fsqiExl703P7APjv38bN
+ lF6kscQEHLRasFUnj4L3bS31A/9+oZQzlKrLUXfVLV3hNcctR37t+VWETQlbB1r76kac
+ URd9FeCQMugdemaNt7cmIm9QU3kRtjf7HpciMvNacPw+bsNpI19bcFobI3JOEY30kkM9
+ 9NYyfSNb90Zzz7LiOaL5EPFq4zcxBtnTvZm2IKR6mhVohd8ryMmY01/qj4u/ivU1UHy3
+ W0Dz2KC92haW01L1aA7ZyoH2tTFJ9uOcUqUgDFAIHfiQWlbyTamq1W4MuNIzOYFGK5cz
+ Nuog==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGu7FatRvWhVFoifnnQtOCrIP2t8/efh5kGyYgSIpvFevtpzsguRrRqhfV4gqYp6AxdsedkVvGvt0o=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/QJIckOiJ5cyrA1LUNeY4QKapmL5RuwOtcdCK7IBvR08ivtiRy
+ DvvY6RFJi5tCBPemDXUBWoIZrbg6Ul//oTaLg11Afn2m599618PvC/5mpEBpgI2p07w=
+X-Gm-Gg: AZFdTZfMoFetD5SO1/i5cV8OhSPTO1L1rWKMqaQb3jUgQnL65x3uRe027d5i/xrHB+G
+ EkuvhVrQ+SXKmUKKOkZZp0+RzNmvRevGmGrMq+DNDHCn2tKA/nxExQFZ6Lh3iTsdaxDKxVV+FYv
+ TCDmkt7P1BOQ/9NgEJKmovEsVl7RQ128KyP/rToVqclmYae90hqFN+ZTroxza9O639AUrR1fP+T
+ 5r5UpKm0G854PhwZdWMqgcf6XbERvL2aFC7MC4+2np6rCmRSKq1NEF3YYu2PFuKEG1eC1Tiz9Q8
+ nqBZugL9jw1sYHxXPHcMHeTFABvBimVymL7eG579/wZeyD67+ziQ5In/IrBnKMig8k72A0o8PY4
+ 2IsX955n1nHc9J4S9ekTp7Gn6Ecd2A0ALWYZnzBonvt5fRz2ApI46Fx/vO88VefW/nEc6ewZ3bM
+ Qpbfl4Q6HIrhfjY/JlnegauR6ocPr0HD7rEPZvgKy3kaC1IjgqRqdnQdiA8wXn6mqUMCsZqQ+t+
+ Rbvf7iPHEC87aYPauitBPCkYG3/1MI+QOVpb+ot9Fbf/N7KR2RS2Np2K7p7ubcfqM9VqlG1u/mH
+ 2nwaAVuScOLFhz4IaDA4nvUrtihAJzQBcOVzt7ndgd5Xsrf9aJpx1OEdH8Gw1p00DA==
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id
+ 5b1f17b1804b1-4bb8881099cmr771615025e9.12.1796232432305; 
+ Wed, 02 Dec 2026 09:27:12 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbe0055483sm2453265e9.6.2026.12.02.09.27.11
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 02 Dec 2026 09:27:11 -0800 (PST)
+Message-ID: <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
+Date: Wed, 2 Dec 2026 17:27:11 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Gyeyoung Baek <gye976@gmail.com>, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Philipp Stanner <phasta@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>
+References: <20261202100555.3122236-1-gye976@gmail.com>
+ <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
+Content-Language: en-GB
+In-Reply-To: <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,520 +94,425 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wednesday, December 2, 2026 at 4:38=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: broken QSGMII mode check in
->   tp_add_phy_from_of_subnode()
-> - [High] phy: cadence-torrent: divide-by-zero in tp_dp_update_pll_freq()
-> - [High] phy: cadence-torrent: NULL dereference of base in
->   tp_dp_find_used_lanes()
-> - [High] phy: cadence-torrent: A3 timeout on unused DP lanes and partial
->   lane config
-> - [High] phy: cadence-torrent: NULL deref, div-by-zero, and reset bug if
->   preconfigured
-> - [Medium] phy: cadence-torrent: wrong std1 initialization in
->   tp_calc_pll_fb_div_modes()
-> - [Medium] phy: cadence-torrent: broken dual-refclk validation in
->   tp_ref_clk_init()
-> - [Medium] phy: cadence-torrent: rejected standard swap with clk1 in
->   tp_find_link_cfg()
-> --
->=20
-> commit 107a7c6a980951f00c775c6427a095f0f4912099
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rewrite Torrent PHY driver
->=20
-> This commit rewrites the Cadence Torrent PHY driver to compute reference
-> clock and PLL register values at run time and select protocol, revision,
-> and process-node settings from compact configuration tables instead of
-> hard-coded register arrays.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 7c4c20b005a95..21ad6c30a3f20 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > +static void tp_calc_pll_fb_div_modes(struct tp_data *tp_data)
-> > +		if ((std0->flags & STD_FLAG_PCIE_ML) || std1->type =3D=3D STD_TYPE_N=
-ONE)
-> > +			tp_data->plls[PLL1_MODE0].fb_div_mode =3D div_mode;
-> > +		else
-> > +			tp_data->plls[PLL1_MODE0].fb_div_mode =3D PLL_FB_DIV_MODE_FBR;
->=20
-> [Severity: Medium]
-> Should std1 be initialized to &tp_data->standards[1] instead of
-> &tp_data->standards[0]?
->=20
-> Because std1 points to standards[0], std1->type =3D=3D STD_TYPE_NONE is a=
-lways
-> false inside the std0->type =3D=3D STD_TYPE_PCIE branch, so single-link P=
-CIe
-> configurations set plls[PLL1_MODE0].fb_div_mode to PLL_FB_DIV_MODE_FBR
-> instead of div_mode.
 
-This is indeed a bug, and will be fixed in v3.
+On 02/12/2026 14:53, Tvrtko Ursulin wrote:
+> 
+> On 02/12/2026 10:05, Gyeyoung Baek wrote:
+>> The jobs of models with independent branches, such as inception, could
+>> run concurrently, but they currently run one after the other on a
+>> single core.
+>>
+>> For example, if jobs B1, B2 and B3 each read the output of job P, and
+>> none of them reads the output of another:
+>>
+>>          .--> B1
+>>    P ----+--> B2
+>>          '--> B3
+>>
+>>    now:                          with this patch:
+>>    core0  [P ][B1][B2][B3]       core0  [P ][B1]
+>>    core1                         core1      [B2]
+>>    core2                         core2      [B3]
+>>           ----------------> t           --------> t
+>>
+>> This is because all the jobs of a submission go to a single entity, and
+>> an entity runs on one core at a time.
+>>
+>> To fix this:
+>> - Give each file one entity per core, and pick the core when queueing a
+>>    job. Jobs are then only ordered by their BO dependencies. Document
+>>    this in the uAPI.
+> 
+> Strictly speaking you could give all schedulers to all entities, right? 
+> Existing sched->score tracking *should* make sure different entities 
+> submitting in turn get assign different schedulers via 
+> drm_sched_pick_best().
+> 
+> With that I am not sure you would need to complicate things with own 
+> sched selection logic - sounds like it is partly implementing different 
+> drm_sched_pick_best().
+> 
+> In general, the problem with why a single entity does not work really is 
+> that drm_sched_entity_select_rq() has this artificial coupling 
+> preventing run queue / scheduler changes while there are queued or 
+> active jobs in the entity. In the ideal world it should work.
 
-> [ ... ]
->=20
-> > +static int tp_dp_update_pll_freq(struct tp_data *tp_data, const struct=
- tp_link *link,
-> > +				 enum tp_pll_id pll_id, u32 bit_rate, bool ssc)
-> >  {
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_6], 0);
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_5], 1);
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_1], 0);
-> > +	const struct tp_link_cfg *link_cfg =3D tp_data->link_cfg;
-> > +	struct tp_pll_data *pll =3D &tp_data->plls[pll_id];
-> > +	u32 pll_freq_khz =3D 0;
-> > +	u16 val;
-> > =20
-> > -	return 0;
-> > -}
-> > +	if (link_cfg->pll_freq[pll_id] !=3D PLL_DP)
-> > +		return -EINVAL;
-> > =20
-> > -static void tp_refclk_driver_disable(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > +	pll_freq_khz =3D tp_dp_pll_freq_from_bit_rate(bit_rate);
-> > +	if (pll_freq_khz =3D=3D 0)
-> > +		return -EINVAL;
-> > =20
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_1], 1);
-> > -}
-> > +	pll->freq_khz =3D pll_freq_khz;
-> > +	pll->ssc =3D ssc;
-> > +	pll->fractional_mode =3D tp_is_pll_fractional_mode_required(pll);
-> > =20
-> > -static int tp_refclk_driver_is_enabled(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -	u16 val;
-> > +	val =3D tp_dp_pll_clk_sel_from_bit_rate(bit_rate);
-> > +	tp_reg_write(&tp_data->reg_common_cdb, CMN_PDIAG_PLLx_CLK_SEL_Mx(pll_=
-id), val);
-> > =20
-> > -	val =3D tp_reg_field_read(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_=
-1]);
-> > -	return !val;
-> > -}
-> > +	val =3D tp_dp_xcvr_diag_hsclk_div_from_bit_rate(bit_rate);
-> > +	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_l=
-anes,
-> > +			   XCVR_DIAG_HSCLK_DIV, val);
-> > =20
-> > -static u8 tp_refclk_driver_get_parent(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -	u16 val;
-> > +	tp_write_pll_lock_tmr(tp_data, pll_id);
-> > +	tp_write_pll_regs(tp_data, pll_id);
->=20
-> [Severity: High]
-> Can tp_dp_update_pll_freq() divide by zero when tp_data->already_configur=
-ed
-> was true at probe time?
->=20
-> When tp_data->already_configured is true, cdns_torrent_phy_probe() skips
-> both tp_ref_clks_init() and tp_configure_links() (and tp_resume_noirq()
-> also skips tp_configure_links() -> tp_init_plls_data() if nb_phy_on > 0 a=
-nd
-> the PHY remained configured), leaving tp_data->ref_clk_khz and
-> pll->ref_clk_khz at 0.  Calling phy_configure() with opts->dp.set_rate set
-> then reaches tp_dp_update_pll_freq(), where
-> tp_is_pll_fractional_mode_required() and tp_write_pll_regs() divide by
-> pll->ref_clk_khz.
+Scratch this, I got confused due context switching. One entity shouldn't 
+execute in parallel to itself is fundamental.
 
-This is indeed a bug. Previously the configuration was completely disabled.
-In the v3 the rate configuration will only be allowed if the reference clock
-was initialized.
-=20
-> [ ... ]
->=20
-> > +/* Configure link rate as required. */
-> > +static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *lin=
-k,
-> > +			  const struct phy_configure_opts_dp *dp)
-> > +{
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals usb_sgmii_xcvr_diag_ln_vals =3D {
-> > -	.reg_pairs =3D usb_sgmii_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(usb_sgmii_xcvr_diag_ln_regs),
-> > -};
-> > +	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes=
-, POWERSTATE_A3);
-> > +	if (ret)
-> > +		return ret;
->=20
-> [Severity: High]
-> Does tp_dptx_set_power_state() time out here when reconfiguring the link
-> rate while link->num_lanes < link->max_lanes?
->=20
-> When fewer than link->max_lanes lanes are active (for example 1 or 2 lanes
-> on a 4-lane DP link) and phy_configure() updates the link rate without
-> changing the lane count, the active lanes are in POWERSTATE_A0 while unus=
-ed
-> lanes are held in reset with PHY_PMA_XCVR_PLLCLK_EN cleared.  Passing
-> link->max_lanes to tp_dptx_set_power_state() causes (read_val & mask) to =
-be
-> non-zero, and readl_poll_timeout() then waits for the reset lanes to
-> acknowledge POWERSTATE_A3 in PHY_PMA_XCVR_POWER_STATE_ACK and fails with
-> -ETIMEDOUT.
->=20
-> In addition, tp_configure_links() programs per-lane CDB registers only up
-> to link->num_lanes instead of link->max_lanes, which leaves upper lanes
-> unconfigured after a suspend/resume cycle if the lane count is later
-> increased.
+Tvrtko
 
-This might be an issue. In v3 for the lanes in reset, do not try to go to
-POWERSTATE_A3 (ask 0), so it should fix the issue.
-=20
-> [ ... ]
->=20
-> > +static int tp_phy_on(struct phy *phy)
-> > +{
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> > +	u16 val;
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals pcie_sgmii_xcvr_diag_ln_vals =3D=
- {
-> > -	.reg_pairs =3D pcie_sgmii_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(pcie_sgmii_xcvr_diag_ln_regs),
-> > -};
-> > +	guard(mutex)(&tp_data->lock);
-> > =20
-> > -static const struct cdns_torrent_vals sgmii_pcie_xcvr_diag_ln_vals =3D=
- {
-> > -	.reg_pairs =3D sgmii_pcie_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(sgmii_pcie_xcvr_diag_ln_regs),
-> > -};
-> > +	if (tp_data->already_configured) {
-> > +		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
-> > +		usleep_range(5000, 10000);
-> > +		tp_data->nb_phy_on++;
-> > +		return 0;
-> > +	}
->=20
-> [ ... ]
->=20
-> > +static int tp_phy_off(struct phy *phy)
-> > +{
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_cmn_vals =3D {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_cmn_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_cmn_regs),
-> > -};
-> > +	guard(mutex)(&tp_data->lock);
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_tx_ln_vals =3D=
- {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_tx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_tx_ln_regs),
-> > -};
-> > +	ret =3D tp_control_link_reset(link, true);
-> > +	if (ret)
-> > +		return ret;
-> > =20
-> > -static const struct cdns_torrent_vals ti_qsgmii_100_no_ssc_tx_ln_vals =
-=3D {
-> > -	.reg_pairs =3D ti_qsgmii_100_no_ssc_tx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(ti_qsgmii_100_no_ssc_tx_ln_regs),
-> > -};
-> > +	if (tp_data->nb_phy_on =3D=3D 1) {
-> > +		ret =3D reset_control_assert(tp_data->phy_rst);
-> > +		if (ret)
-> > +			return ret;
-> > +	}
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_rx_ln_vals =3D=
- {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_rx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_rx_ln_regs),
-> > -};
-> > +	tp_data->nb_phy_on--;
-> > +	return 0;
-> > +}
->=20
-> [Severity: High]
-> What happens if a pre-configured PHY (tp_data->already_configured =3D=3D =
-true)
-> is powered off and then powered back on?
->=20
-> tp_phy_off() asserts link->lnk_rst and tp_data->phy_rst without clearing
-> tp_data->already_configured, so a subsequent tp_phy_on() takes the early
-> already_configured return and leaves both resets asserted and the PHY
-> unconfigured.  In addition, when tp_data->already_configured is true at
-> probe time, tp_dp_find_used_lanes() dereferences tp_data->base while it is
-> still NULL and tp_dp_update_pll_freq() divides by zero because
-> ref_clk_khz is never initialized.
-
-This might be an issue. In v3 if already_configured then the resets will be
-controlled normally from tp_phy_on().
-
-The NULL dereference is indeed a bug. To fix it tp_dp_reg_base_init() will
-be called earlier in the probe.
-
-> [ ... ]
->=20
-> > +static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *=
-clk, const char *name,
-> > +			   u32 *p_ref_clk_khz)
-> > +{
-> > +	struct device *dev =3D tp_data->dev;
-> > +	u32 ref_clk_rate;
-> > +	int ret;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_SGMII, =
-NO_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > +	ret =3D clk_prepare_enable(clk);
-> > +	if (ret) {
-> > +		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
-> > +		return ret;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, NO=
-_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, EX=
-TERNAL_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, IN=
-TERNAL_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > +	ref_clk_rate =3D clk_get_rate(clk);
-> > +	if (!ref_clk_rate) {
-> > +		dev_err(dev, "Failed to get %s ref clock rate\n", name);
-> > +		ret =3D -EINVAL;
-> > +		goto disable_clk;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, NO_S=
-SC), &usb_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, EXTE=
-RNAL_SSC), &usb_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, INTE=
-RNAL_SSC), &usb_100_no_ssc_rx_ln_vals},
-> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> > +		if (!tp_is_ref_freq_supported(tp_data->links[i].type, ref_clk_rate))=
- {
-> > +			dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
-> > +			ret =3D -EINVAL;
-> > +			goto disable_clk;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does validating ref_clk_rate against all links in tp_data->links[] reject
-> valid dual-reference-clock configurations?
->=20
-> When both refclk (PLL0) and pll1_refclk (PLL1) are provided,
-> tp_ref_clks_init() calls tp_ref_clk_init() for each clock, and this loop
-> requires both frequencies to be supported by every link's standard.  A
-> setup such as SATA at 100 MHz on PLL0 with USXGMII at 156.25 MHz on PLL1
-> fails probe with -EINVAL because 156.25 MHz is not in SATA's supported
-> frequency list (freq_set4).
-
-I largely agree with this remark, but this is the current behavior of the
-Cadence "Torrent Programmers Guide" spreadsheet. So for now, keep the same
-behavior as documented by Cadence, but that seems a bit strange.
-
-> [ ... ]
->=20
-> > +	switch (phy_type) {
-> > +	case PHY_TYPE_PCIE:
-> > +		std_type =3D STD_TYPE_PCIE;
-> > +		break;
-> > +	case PHY_TYPE_USB3:
-> > +		std_type =3D STD_TYPE_USB_TXRX;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_USB_G1 | CDNS_TORRENT_MODE_USB=
-_IO_11V;
-> > +		break;
-> > +	case PHY_TYPE_DP:
-> > +		std_type =3D STD_TYPE_DP;
-> > +		break;
-> > +	case PHY_TYPE_XAUI:
-> > +		std_type =3D STD_TYPE_XAUI;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_XAUI_LP;
-> > +		break;
-> > +	case PHY_TYPE_SGMII:
-> > +		std_type =3D STD_TYPE_SGMII;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_2500_BASEX;
-> > +		break;
-> > +	case PHY_TYPE_QSGMII:
-> > +		std_type =3D STD_TYPE_SGMII;
-> > +		link_flags |=3D STD_FLAG_QSGMII;
-> > +		break;
-> > +	case PHY_TYPE_SATA:
-> > +		std_type =3D STD_TYPE_SATA;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_SATA_LP;
-> > +		break;
-> > +	case PHY_TYPE_USXGMII:
-> > +		std_type =3D STD_TYPE_USXGMII;
-> > +		break;
-> > +	default:
-> > +		dev_err(dev, "Unsupported protocol: %u\n", phy_type);
-> > +		return -EINVAL;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, NO_S=
-SC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, EXTE=
-RNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, INTE=
-RNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > +	if (link_flags & ~supported_flags) {
-> > +		dev_err(dev, "Unsupported modes 0x%X for this PHY type %u\n",
-> > +			link_flags, std_type);
-> > +		return -EINVAL;
-> > +	}
->=20
-> [Severity: High]
-> Does PHY_TYPE_QSGMII always fail this check with -EINVAL?
->=20
-> The PHY_TYPE_QSGMII case sets STD_FLAG_QSGMII in link_flags while leaving
-> supported_flags at 0, so (link_flags & ~supported_flags) is always
-> non-zero.
-
-This is indeed a bug introduced while refactoring and removing the QSGMII f=
-lag
-from dt-bindings. This will be fixed in v3.
-=20
-> [ ... ]
->=20
-> > +	link_cfg =3D tp_find_link_cfg_from_standards(std0, std1);
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, N=
-O_SSC), &usb_100_no_ssc_cmn_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, E=
-XTERNAL_SSC), &usb_100_no_ssc_cmn_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, I=
-NTERNAL_SSC), &usb_100_no_ssc_cmn_vals},
-> > +	/* Only swap the two standards if PLL1 has no dedicated reference clo=
-ck. If
-> > +	 * there are two DTS PHY nodes and the `pll1_refclk` reference clock =
-is
-> > +	 * specified, the user assumes the PLL1 reference clock will be used =
-for the
-> > +	 * second DTS PHY node. If the standards are swapped, this clock woul=
-d be used
-> > +	 * for the first DTS PHY node instead, which could be a problem, for =
-example
-> > +	 * with USXGMII, which prefers a 156.25 MHz reference clock.
-> > +	 */
-> > +	if (!link_cfg && !tp_data->clk1) {
-> > +		link_cfg =3D tp_find_link_cfg_from_standards(std1, std0);
-> > +		if (link_cfg) {
-> > +			/* Swap the 2 standards */
-> > +			swap(tp_data->standards[0], tp_data->standards[1]);
-> > +
-> > +			for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> > +				tp_data->links[i].std_idx ^=3D 1;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does gating the (std1, std0) fallback lookup on !tp_data->clk1 break dual
-> reference clock setups where the first DT subnode uses the protocol routed
-> to PLL1?
->=20
-> tp_add_phy_from_of_subnode() populates standards[0] and standards[1] in DT
-> subnode order (typically ascending lane address, such as phy@0 then phy@2=
-),
-> whereas in tp_link_cfgs[] std0 is always clocked by PLL0 (refclk) and std1
-> by PLL1 (pll1_refclk), and most protocol pairs only exist in one PLL
-> assignment order (for example, PCIe must be std0 on PLL0).  If phy@0 is
-> USXGMII (clocked by pll1_refclk on PLL1) and phy@2 is PCIe (clocked by
-> refclk on PLL0), tp_find_link_cfg_from_standards(std0, std1) returns NULL
-> and !tp_data->clk1 prevents swapping them to match their required PLL0 and
-> PLL1 assignment, failing probe with -EINVAL.
-
-The analysis is correct: this is currently not supported. If a user really
-wants to do that, they have to declare the sub-nodes in the "right" order:
-PCIe first, then USXGMII, even if the USXGMII reg is 0 (the first lane is
-lane 0).
-To support this use case, the only solution would be to add a new DTS
-property to indicate which PLL to use.
-
-The "old" driver behavior is even more broken in this regard, so the new
-code should not introduce any issue.
-
-> [ ... ]
->=20
-> > +	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +	if (!tp_data->already_configured) {
-> > +		ret =3D tp_ref_clks_init(tp_data);
-> > +		if (ret)
-> > +			goto cleanup;
-> > +	} else {
-> > +		tp_init_already_configured_links_opts(tp_data);
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, NO=
-_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, EX=
-TERNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, IN=
-TERNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_read_techno_revision(tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_DP, NO_SSC=
-), &usb_100_no_ssc_tx_ln_vals},
-> > +	tp_check_multiple_pcie_links(tp_data);
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_XAUI, TYPE_PCIE, NO_=
-SSC), &ti_xaui_100_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_find_link_cfg(tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_156_25_MHZ, CLK_156_25_MHZ, TYPE_USXGMII, TYPE_=
-NONE, NO_SSC), &usxgmii_156_25_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_dp_reg_base_init(pdev, tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
->=20
-> [Severity: High]
-> Does tp_init_already_configured_links_opts() dereference a NULL
-> tp_data->base when a DisplayPort link is present?
->=20
-> For DisplayPort links, tp_init_already_configured_links_opts() calls
-> tp_dp_find_used_lanes() -> tp_reg_dptx_read(tp_data, PHY_RESET), which
-> reads from tp_data->base before tp_dp_reg_base_init() maps the DPTX
-> registers.
-
-This is indeed a bug, which was already mentioned:
-
-> In addition, when tp_data->already_configured is true at
-> probe time, tp_dp_find_used_lanes() dereferences tp_data->base while it is
-> still NULL and tp_dp_update_pll_freq() divides by zero because
-> ref_clk_khz is never initialized.
-
-To fix it tp_dp_reg_base_init() will be called earlier in the probe.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+> I touched so many broken DRM scheduler areas recently that I cannot from 
+> the top of my head remember how ingrained is this limitation. I *think* 
+> I tried to fix it by a larger rework couple years back but hit some 
+> issue. So I am now interested to remind myself what the issue was. If I 
+> manage to rememeber I will update the thread. :)
+> 
+> Anyway, I am just thinking out loud here. Feel free to proceed as you 
+> wish in rocket.
+> 
+> Regards,
+> 
+> Tvrtko
+> 
+> P.S. Adding DRM scheduler maintainers for visibility.
+> 
+>> - Pick, in this order: a core whose last job the job depends on, the
+>>    least recently used idle core, the least recently used core.
+>> - Picking the entity now needs the fences in the dma_resv of the BOs,
+>>    which is shared between submissions and can only be read with its
+>>    lock held. So move drm_sched_job_init(), which takes the entity,
+>>    after the BOs are locked and the core is picked.
+>>
+>> On RK3588 with Mesa main, comparing the inference time before and after
+>> this patch (mean of 8 runs of the median of 300 inferences), models with
+>> independent branches got faster. Models without branches also got
+>> slightly faster, as consecutive inferences now take turns on the idle
+>> cores.
+>>
+>>    with branches      inception_v1          -11.3%
+>>                       ssd_mobilenet_v2       -6.1%
+>>                       ssdlite_mobiledet      -5.9%
+>>    without branches   mobilenet_v2           -3.5%
+>>                       mobilenet_v1           -1.6%
+>>
+>> Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+>> ---
+>> Depends on "accel/rocket: publish read fences for input buffers"
+>> (4d8cb7be620e in drm-misc-fixes).
+>>
+>>   drivers/accel/rocket/rocket_core.h   |   5 +
+>>   drivers/accel/rocket/rocket_device.h |   3 +
+>>   drivers/accel/rocket/rocket_drv.h    |   5 +-
+>>   drivers/accel/rocket/rocket_job.c    | 174 ++++++++++++++++++++-------
+>>   include/uapi/drm/rocket_accel.h      |   3 +
+>>   5 files changed, 146 insertions(+), 44 deletions(-)
+>>
+>> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/ 
+>> rocket/rocket_core.h
+>> index f6d7382854ca9..aaaa844539054 100644
+>> --- a/drivers/accel/rocket/rocket_core.h
+>> +++ b/drivers/accel/rocket/rocket_core.h
+>> @@ -55,6 +55,11 @@ struct rocket_core {
+>>       struct drm_gpu_scheduler sched;
+>>       u64 fence_context;
+>>       u64 emit_seqno;
+>> +
+>> +    /* Finished fence of the last job queued on this core, protected 
+>> by sched_lock. */
+>> +    struct dma_fence *last_fence;
+>> +    /* Value of rocket_device.queued_jobs when @last_fence was 
+>> queued. */
+>> +    u64 last_queued;
+>>   };
+>>   int rocket_core_init(struct rocket_core *core);
+>> diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/ 
+>> rocket/rocket_device.h
+>> index c62d567010696..319ce62f601b1 100644
+>> --- a/drivers/accel/rocket/rocket_device.h
+>> +++ b/drivers/accel/rocket/rocket_device.h
+>> @@ -17,6 +17,9 @@ struct rocket_device {
+>>       struct mutex sched_lock;
+>> +    /* Number of jobs queued so far, protected by sched_lock. */
+>> +    u64 queued_jobs;
+>> +
+>>       struct rocket_core *cores;
+>>       unsigned int num_cores;
+>>       unsigned int max_cores;
+>> diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/ 
+>> rocket_drv.h
+>> index 9421e48ec5d84..3bd14542353ad 100644
+>> --- a/drivers/accel/rocket/rocket_drv.h
+>> +++ b/drivers/accel/rocket/rocket_drv.h
+>> @@ -23,8 +23,9 @@ struct rocket_file_priv {
+>>       struct drm_mm mm;
+>>       struct mutex mm_lock;
+>> -    struct drm_gpu_scheduler **scheds;
+>> -    struct drm_sched_entity sched_entity;
+>> +    /* One entity per core, see rocket_pick_core(). */
+>> +    struct drm_sched_entity *sched_entities;
+>> +    unsigned int num_sched_entities;
+>>   };
+>>   struct rocket_iommu_domain *rocket_iommu_domain_get(struct 
+>> rocket_file_priv *rocket_priv);
+>> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/ 
+>> rocket_job.c
+>> index d28167208dc4a..7542c148ac2d0 100644
+>> --- a/drivers/accel/rocket/rocket_job.c
+>> +++ b/drivers/accel/rocket/rocket_job.c
+>> @@ -210,11 +210,91 @@ static void rocket_attach_object_fences(struct 
+>> drm_gem_object **bos,
+>>           dma_resv_add_fence(bos[i]->resv, fence, usage);
+>>   }
+>> -static int rocket_job_push(struct rocket_job *job)
+>> +/* Returns true if @job has to wait for @fence because of its BOs. */
+>> +static bool rocket_job_depends_on(struct rocket_job *job, struct 
+>> dma_fence *fence)
+>>   {
+>> +    struct dma_resv_iter cursor;
+>> +    struct dma_fence *dep;
+>> +    u32 i;
+>> +
+>> +    for (i = 0; i < job->in_bo_count; i++) {
+>> +        dma_resv_for_each_fence(&cursor, job->in_bos[i]->resv,
+>> +                    dma_resv_usage_rw(false), dep) {
+>> +            if (dep == fence)
+>> +                return true;
+>> +        }
+>> +    }
+>> +
+>> +    for (i = 0; i < job->out_bo_count; i++) {
+>> +        dma_resv_for_each_fence(&cursor, job->out_bos[i]->resv,
+>> +                    dma_resv_usage_rw(true), dep) {
+>> +            if (dep == fence)
+>> +                return true;
+>> +        }
+>> +    }
+>> +
+>> +    return false;
+>> +}
+>> +
+>> +/*
+>> + * Returns the core to queue @job on, the first of:
+>> + * 1. a core whose last queued job @job depends on,
+>> + * 2. the least recently used idle core,
+>> + * 3. the least recently used core.
+>> + *
+>> + * Called with the reservations of the BOs of @job and rdev- 
+>> >sched_lock held.
+>> + */
+>> +static unsigned int rocket_pick_core(struct rocket_file_priv *file_priv,
+>> +                     struct rocket_job *job)
+>> +{
+>> +    struct rocket_device *rdev = file_priv->rdev;
+>> +    unsigned int i, best = 0;
+>> +    bool found = false;
+>> +
+>> +    /* 1. */
+>> +    for (i = 0; i < file_priv->num_sched_entities; i++) {
+>> +        struct rocket_core *core = &rdev->cores[i];
+>> +
+>> +        if (!core->last_fence || dma_fence_is_signaled(core- 
+>> >last_fence))
+>> +            continue;
+>> +
+>> +        if (rocket_job_depends_on(job, core->last_fence))
+>> +            return i;
+>> +    }
+>> +
+>> +    /* 2. */
+>> +    for (i = 0; i < file_priv->num_sched_entities; i++) {
+>> +        struct rocket_core *core = &rdev->cores[i];
+>> +
+>> +        if (core->last_fence && !dma_fence_is_signaled(core- 
+>> >last_fence))
+>> +            continue;
+>> +
+>> +        if (!found || core->last_queued < rdev- 
+>> >cores[best].last_queued) {
+>> +            best = i;
+>> +            found = true;
+>> +        }
+>> +    }
+>> +
+>> +    if (found)
+>> +        return best;
+>> +
+>> +    /* 3. */
+>> +    for (i = 1; i < file_priv->num_sched_entities; i++) {
+>> +        if (rdev->cores[i].last_queued < rdev->cores[best].last_queued)
+>> +            best = i;
+>> +    }
+>> +
+>> +    return best;
+>> +}
+>> +
+>> +static int rocket_job_push(struct rocket_job *job, struct drm_file 
+>> *file)
+>> +{
+>> +    struct rocket_file_priv *file_priv = file->driver_priv;
+>>       struct rocket_device *rdev = job->rdev;
+>> +    struct drm_sched_entity *entity;
+>>       struct drm_gem_object **bos;
+>>       struct ww_acquire_ctx acquire_ctx;
+>> +    struct rocket_core *core;
+>>       int bo_count;
+>>       int ret = 0;
+>> @@ -231,24 +311,35 @@ static int rocket_job_push(struct rocket_job *job)
+>>       if (ret)
+>>           goto err;
+>> -    ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
+>> -                       &job->base, false);
+>> -    if (ret)
+>> -        goto err_unlock;
+>> -
+>> -    ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
+>> -                       &job->base, true);
+>> -    if (ret)
+>> -        goto err_unlock;
+>> -
+>>       scoped_guard(mutex, &rdev->sched_lock) {
+>> +        entity = &file_priv- 
+>> >sched_entities[rocket_pick_core(file_priv, job)];
+>> +        ret = drm_sched_job_init(&job->base, entity, 1, NULL, file- 
+>> >client_id);
+>> +        if (ret)
+>> +            goto err_unlock;
+>> +
+>> +        ret = rocket_acquire_object_fences(job->in_bos, job- 
+>> >in_bo_count,
+>> +                           &job->base, false);
+>> +        if (!ret)
+>> +            ret = rocket_acquire_object_fences(job->out_bos, job- 
+>> >out_bo_count,
+>> +                               &job->base, true);
+>> +        if (ret) {
+>> +            drm_sched_job_cleanup(&job->base);
+>> +            goto err_unlock;
+>> +        }
+>> +
+>>           drm_sched_job_arm(&job->base);
+>>           job->inference_done_fence = dma_fence_get(&job- 
+>> >base.s_fence->finished);
+>> +        core = container_of(job->base.sched, struct rocket_core, sched);
+>>           kref_get(&job->refcount); /* put by scheduler job completion */
+>>           drm_sched_entity_push_job(&job->base);
+>> +
+>> +        /* Record the job as the last one of its core, for 
+>> rocket_pick_core(). */
+>> +        dma_fence_put(core->last_fence);
+>> +        core->last_fence = dma_fence_get(job->inference_done_fence);
+>> +        core->last_queued = ++rdev->queued_jobs;
+>>       }
+>>       rocket_attach_object_fences(job->in_bos, job->in_bo_count,
+>> @@ -530,6 +621,9 @@ void rocket_job_fini(struct rocket_core *core)
+>>   {
+>>       drm_sched_fini(&core->sched);
+>> +    dma_fence_put(core->last_fence);
+>> +    core->last_fence = NULL;
+>> +
+>>       cancel_work_sync(&core->reset.work);
+>>       destroy_workqueue(core->reset.wq);
+>>   }
+>> @@ -537,35 +631,42 @@ void rocket_job_fini(struct rocket_core *core)
+>>   int rocket_job_open(struct rocket_file_priv *rocket_priv)
+>>   {
+>>       struct rocket_device *rdev = rocket_priv->rdev;
+>> -    struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
+>> -                             rdev->num_cores);
+>>       unsigned int core;
+>>       int ret;
+>> -    if (!scheds)
+>> +    rocket_priv->sched_entities = kzalloc_objs(*rocket_priv- 
+>> >sched_entities,
+>> +                           rdev->num_cores);
+>> +    if (!rocket_priv->sched_entities)
+>>           return -ENOMEM;
+>> -    for (core = 0; core < rdev->num_cores; core++)
+>> -        scheds[core] = &rdev->cores[core].sched;
+>> +    for (core = 0; core < rdev->num_cores; core++) {
+>> +        struct drm_gpu_scheduler *sched = &rdev->cores[core].sched;
+>> -    ret = drm_sched_entity_init(&rocket_priv->sched_entity,
+>> -                    DRM_SCHED_PRIORITY_NORMAL,
+>> -                    scheds,
+>> -                    rdev->num_cores, NULL);
+>> -    if (ret)
+>> -        kfree(scheds);
+>> -    else
+>> -        rocket_priv->scheds = scheds;
+>> +        ret = drm_sched_entity_init(&rocket_priv->sched_entities[core],
+>> +                        DRM_SCHED_PRIORITY_NORMAL,
+>> +                        &sched, 1, NULL);
+>> +        if (ret)
+>> +            goto err_destroy_entities;
+>> +    }
+>> +
+>> +    rocket_priv->num_sched_entities = rdev->num_cores;
+>> +
+>> +    return 0;
+>> +err_destroy_entities:
+>> +    while (core--)
+>> +        drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
+>> +    kfree(rocket_priv->sched_entities);
+>>       return ret;
+>>   }
+>>   void rocket_job_close(struct rocket_file_priv *rocket_priv)
+>>   {
+>> -    struct drm_sched_entity *entity = &rocket_priv->sched_entity;
+>> +    unsigned int core;
+>> -    drm_sched_entity_destroy(entity);
+>> -    kfree(rocket_priv->scheds);
+>> +    for (core = 0; core < rocket_priv->num_sched_entities; core++)
+>> +        drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
+>> +    kfree(rocket_priv->sched_entities);
+>>   }
+>>   int rocket_job_is_idle(struct rocket_core *core)
+>> @@ -602,37 +703,26 @@ static int rocket_ioctl_submit_job(struct 
+>> drm_device *dev, struct drm_file *file
+>>       rjob->rdev = rdev;
+>>       rjob->domain = rocket_iommu_domain_get(file_priv);
+>> -    ret = drm_sched_job_init(&rjob->base,
+>> -                 &file_priv->sched_entity,
+>> -                 1, NULL, file->client_id);
+>> -    if (ret)
+>> -        goto out_put_job;
+>> -
+>>       ret = rocket_copy_tasks(dev, file, job, rjob);
+>>       if (ret)
+>> -        goto out_cleanup_job;
+>> +        goto out_put_job;
+>>       ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job- 
+>> >in_bo_handles),
+>>                        job->in_bo_handle_count, &rjob->in_bos);
+>>       if (ret)
+>> -        goto out_cleanup_job;
+>> +        goto out_put_job;
+>>       rjob->in_bo_count = job->in_bo_handle_count;
+>>       ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job- 
+>> >out_bo_handles),
+>>                        job->out_bo_handle_count, &rjob->out_bos);
+>>       if (ret)
+>> -        goto out_cleanup_job;
+>> +        goto out_put_job;
+>>       rjob->out_bo_count = job->out_bo_handle_count;
+>> -    ret = rocket_job_push(rjob);
+>> -    if (ret)
+>> -        goto out_cleanup_job;
+>> +    ret = rocket_job_push(rjob, file);
+>> -out_cleanup_job:
+>> -    if (ret)
+>> -        drm_sched_job_cleanup(&rjob->base);
+>>   out_put_job:
+>>       rocket_job_put(rjob);
+>> diff --git a/include/uapi/drm/rocket_accel.h b/include/uapi/drm/ 
+>> rocket_accel.h
+>> index d0685e372b792..6c852e3d00aa3 100644
+>> --- a/include/uapi/drm/rocket_accel.h
+>> +++ b/include/uapi/drm/rocket_accel.h
+>> @@ -161,6 +161,9 @@ struct drm_rocket_job {
+>>    * struct drm_rocket_submit - ioctl argument for submitting commands 
+>> to the NPU.
+>>    *
+>>    * The kernel will schedule the execution of these jobs in 
+>> dependency order.
+>> + * Dependencies, including those on jobs of earlier submissions, are 
+>> only
+>> + * given by the BOs listed in each struct drm_rocket_job. Jobs that 
+>> don't
+>> + * depend on each other may run concurrently on different cores.
+>>    */
+>>   struct drm_rocket_submit {
+>>       /**
+>>
+>> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+>> prerequisite-patch-id: 5f2509e3f6505d397b609881d54814a3d7a47bd8
+> 
 
