@@ -2,62 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7088F606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:37:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4634F606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba16xGwb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpOklHmV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D39FD112671;
-	Wed,  2 Dec 2026 23:37:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FB88112670
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:37:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ACAD811262F;
+	Wed,  2 Dec 2026 23:43:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DC0311261C
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:43:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2D50761F4D
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:37:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA85B1F00893
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:37:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A7EAB452B0
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:43:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892001F00926
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:43:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796254623;
- bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=;
+ s=k20260515; t=1796255015;
+ bh=0hk7GYO51rrEKwUlRVsYQMxpiq8YiuTxtkeXRZ+Z4EI=;
  h=References:In-Reply-To:From:Date:Subject:To:Cc;
- b=Ba16xGwbhGe9vnXjJGenz1wV/fe+ELmED7S2l3Q0MkO4qtADPvrDkQk2ghEJ9A7YJ
- vR8pEzXHEHCUBFTbRhpFcmPPzFoPfqWAcVtfMsRyX+PPdqJkaMaJPONIE8qoxJTKuU
- Gc3skmPNzl+iCGbRiWdtGzALAh1W1PXT+oJe0CIMVx3h1gumhkyh29LKBNeX2tvxka
- e9He8RX7RNflnpOdVxmoiCsBHG6dlVVt1jNo+/CD/gLLoB1ENEoUI5ycYlJKq9volo
- GJt5DpYeA1htDJnj7IIdeqr204V7TA4fdS2PzT6OGMzSQHvYjFXwCkeJFxWb5/LeDP
- IeG4KHchpaclQ==
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-38431138772so18615151eec.1
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:37:03 -0800 (PST)
+ b=QpOklHmVNvbeGI76Tr8Kvz2MabV9A1S6AqLocZ3C28UYUuG+BwvY+gMqqefFIy93v
+ Q7JjNTXJikcV8Wn4ZZnLZhziRdPSzwUy6B6BkB72vCAsdCnzoYV3qSE6JIUxZxgbLb
+ WLrPdPY2eWdffthHQ3bs7nC/sAiTSHIFKC5frz31He3S4yY60DGqmQ/DFVqhAlfiv7
+ CPJ/7UUwcHqyoYP9F7UL0VKlY1aSD6Wr+A/DzBjSoTF8j7yE7+ZaLa5E1WZd2RFX6+
+ jlBz91Z6wc7kBzEbCD0f+3kLE/Tt9KlQavIdwAB3hzdIRN05OtX+NkKevPDqHSOblt
+ Yf486DwOlRndw==
+Received: by mail-dl1-f45.google.com with SMTP id
+ a92af1059eb24-1b5adf7eacdso3564596c88.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:43:35 -0800 (PST)
 X-Forwarded-Encrypted: i=1;
- AL+hErF/dFzISkTUZv0wIUIJdVkdNeIk/HiNxCDGifIg9Bw31kFCxyDo2Vs6m08HLF/uy+VL6RJZC01Bc5w=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/ang3uOyorbE/ZUvJUoC1iF6M66+qH4f2+kXeqmvWKFwRG0ANb
- evSbTTPOgo2cJ6cFFaaEo0u+69vWAMpBtippw9pVIQIhaDL5gNTiEcazHED92uNZXfC2/J+ZHWp
- 4ysg0hL14fcbKLxRWrJosXhFhMTVa9A==
-X-Received: by 2002:a05:7300:6782:b0:387:2e08:8085 with SMTP id
- 5a478bee46e88-3872e0883dfmr5705905eec.31.1796254623326; Wed, 02 Dec 2026
- 15:37:03 -0800 (PST)
+ AL+hErG6RlaXTisyb4zRMGN5X79sQcsoJvrOk6GGGcqmJlZb9333rguMDE8hHnZ6d2ry/Y8nr2hFr7kNr98=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8KevzFUrVhXdPteurpxubF1eKOiKf2Lo7Hrt5m1vgQR6HHQfkT
+ NUlNm3g5N39E7PF4Agv/WVna5X7MApHIwYkaG583meuLuET98doYfPpUGdD56NoHyWNnqjoLRzt
+ yUiBWI2wdUHtjFKpul132TRe5HfkDIA==
+X-Received: by 2002:a05:701b:4555:20b0:1a2:2da2:b278 with SMTP id
+ a92af1059eb24-1b556894b6emr45050081c88.14.1796255014976; Wed, 02 Dec 2026
+ 15:43:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
-In-Reply-To: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
+References: <20261119022523.2767735-1-haoxiang_li2024@163.com>
+In-Reply-To: <20261119022523.2767735-1-haoxiang_li2024@163.com>
 From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Date: Wed, 2 Dec 2026 23:36:50 +0000
-X-Gmail-Original-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
-X-Gm-Features: Aa3M54qHaUVu3rc7VeltDcyEE7jHLbnIvV5hzSbX77b-Or5-hlfKONvqIdpSvTQ
-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/mediatek: dsi: Don't let a signal cut the IRQ wait
- short
-To: zi-hao.huang@mediatek.com
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- shaoming chen <shaoming.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
+Date: Wed, 2 Dec 2026 23:43:21 +0000
+X-Gmail-Original-Message-ID: <CAAOTY_80=7vY9Xy_s5VKnqmmXLSqok+RJB=5Ejn2Wtq=oe7aow@mail.gmail.com>
+X-Gm-Features: Aa3M54pL7pcEHPIsXjY94MFlUMWAz8Hq2qoxO3nkUHEzO1cmdWn7JO-m2Taa30s
+Message-ID: <CAAOTY_80=7vY9Xy_s5VKnqmmXLSqok+RJB=5Ejn2Wtq=oe7aow@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: dp: Unregister child devices on probe
+ failure
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: chunkuang.hu@kernel.org, p.zabel@pengutronix.de, airlied@gmail.com, 
+ simona@ffwll.ch, matthias.bgg@gmail.com, 
+ angelogioacchino.delregno@collabora.com, granquet@baylibre.com, 
+ dmitry.osipenko@collabora.com, rex-bc.chen@mediatek.com, 
+ amergnat@baylibre.com, ck.hu@mediatek.com, dri-devel@lists.freedesktop.org, 
  linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, CK Hu <ck.hu@mediatek.com>
+ linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -78,35 +77,17 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Zi-Hao Huang via B4 Relay
-<devnull+zi-hao.huang.mediatek.com@kernel.org> =E6=96=BC 2026=E5=B9=B411=E6=
-=9C=8818=E6=97=A5=E9=80=B1=E4=B8=89
-=E4=B8=8A=E5=8D=889:33=E5=AF=AB=E9=81=93=EF=BC=9A
+Haoxiang Li <haoxiang_li2024@163.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=
+=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=882:25=E5=AF=AB=E9=81=93=EF=BC=
+=9A
 >
-> From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+> If PHY initialization fails after the audio codec device has been
+> registered, mtk_dp_probe() returns without unregistering the audio
+> device. Later failures during eDP AUX bus setup, panel linking or
+> bridge registration also leave the PHY device registered.
 >
-> mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
-> wait_event_interruptible_timeout(). If it returns early, for example
-> with -ERESTARTSYS when a signal is pending, both callers still treat the
-> command as done, because they only handle a return value of 0 as a
-> failure.
->
-> On an MT8196 board this led to a hard lockup during shutdown. The wait
-> returned before the IRQ arrived, the panel disable sequence went on and
-> restarted video mode, and the late CMD_DONE interrupt was then handled
-> by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
-> clears, but DSI_BUSY stays set while video mode is running, so the CPU
-> never leaves the handler until the watchdog fires. Forcing the wait to
-> return early reproduces the lockup every time, and it no longer
-> happens once the wait cannot return early.
->
-> The wait synchronises the driver with the hardware, and it is bounded by
-> its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
-> the timeout.
->
-> wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
-> switch mtk_dsi_irq() to wake_up(). Without it every wait would last
-> until its timeout.
+> Add error labels to unregister successfully registered child devices
+> in reverse order before returning the probe error.
 
 Applied to mediatek-drm-fixes [1], thanks.
 
@@ -117,14 +98,8 @@ Regards,
 Chun-Kuang.
 
 >
-> Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
-> Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
-> Reviewed-by: CK Hu <ck.hu@mediatek.com>
-> ---
-> Changes in v2:
-> - Drop the remark that the wait is not made on behalf of userspace, since
->   a userspace backlight change can reach it (CK)
-> - Collect Reviewed-by
-> - Link to v1: https://lore.kernel.org/r/20261118-mtk-dsi-irq-wait-v1-1-20=
-5f25fac8b2@mediatek.com
+> Fixes: e71a8ebbe086 ("drm/mediatek: dp: Audio support for MT8195")
+> Fixes: 214a0944e664 ("drm/mediatek: dp: Use devm variant of drm_bridge_ad=
+d()")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 > ---
