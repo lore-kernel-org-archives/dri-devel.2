@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361BC606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA69606A330
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wz5wQSo/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dWMjCUTc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3536B112653;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1C71112631;
 	Wed,  2 Dec 2026 23:34:07 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2CCE11262E;
- Wed,  2 Dec 2026 23:33:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D89F7112642;
+ Wed,  2 Dec 2026 23:33:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254437; x=1827790437;
+ t=1796254435; x=1827790435;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=AkdbwdoNeH2bBUAbERS02AKaUENVeK0Gq9m5XvCyT6I=;
- b=Wz5wQSo/e4xlhMq/8ldir6GkWC2Mqrc/6B4J7WGob3qOEuPNxOb50d/h
- +E/gt1+LhcUDdMBnJ91rrO83Hmp/23bZbj0+L9qczj57aF2IjImJC58rN
- CkguhOM2AD/ytHO0u/Z7W8r7s3UBO4Km3aKdAGbzgWp9M9SEXOmUXUDOT
- Juas5/vSnJeTHtjHEF6xE1KfdpCm3xWkwXcm2Sc6JvXKoJjW90z5nkFxc
- H0fQDr65lXflJ2UpPsoJZ/5pUsF9yzIaSr01g8n4AVhRjhJbUpSyolmm2
- 0b54ygbuNFXLYh8+B7KKbCb+kYOTrHgju9rQXFBWICCuQcHAkEAptPEOw A==;
-X-CSE-ConnectionGUID: ZL6UZs6wQhqyFGljc5u1Hg==
-X-CSE-MsgGUID: T4kC0tuvSoO1KogptYhyUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203286"
+ bh=1qQmXV8UnYSTdLJDMrMt4MWq/I1+Omzsj3bllcBhIjk=;
+ b=dWMjCUTcu9h4E16SnuIjbP0sSTGQFOEav5PkYJR3cRqQCMCL/sjNJwdA
+ zbMTFIZeFK+hOUyy+qD9lChTSo2EWQU3Dnh7XCCBZpWw6zH31jAkqVyLS
+ 0rFEtVNEtIwpLprrNSWRLTaT3gV6TNCJJk1QwyEkCyW08l4TEJOpkrPqT
+ 59uJICGv0GBupSwUbnTBYQEvv/6gzD3SOOo/UhjlFrQwiU8eeKP9DhuOo
+ LTrH5cZ8psh/4M/YK6xhWE1taui7KQiNRnCH0scmQcYtmTq+zopCzNeEa
+ M3N+t+7AEIDw3DJV8mYxOOCNE2ssKckcDAszKlRZ5k8P/eyIHz6dM7uw7 A==;
+X-CSE-ConnectionGUID: 5GDs9WBtQoOAYDYXnCeSZg==
+X-CSE-MsgGUID: Kk2MJdQLRyGX/be8mMaefg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203251"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203286"
+   d="scan'208";a="5203251"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:31 -0800
-X-CSE-ConnectionGUID: HweV8h+sTAGvrvtH4XVzCQ==
-X-CSE-MsgGUID: ixm+FWSbRXedumooK3TjyA==
+X-CSE-ConnectionGUID: WB3xraqeSHarEUUPeMa0gw==
+X-CSE-MsgGUID: pnyMtBNEQU+QWuyV09a1jA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484087"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484077"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:29 -0800
@@ -50,10 +50,11 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 22/36] drm/xe: Add defrag profiling tracepoints
-Date: Wed,  2 Dec 2026 15:33:09 -0800
-Message-Id: <20261202233323.3743190-23-matthew.brost@intel.com>
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v5 19/36] drm/xe: Add defrag GT stats
+Date: Wed,  2 Dec 2026 15:33:06 -0800
+Message-Id: <20261202233323.3743190-20-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -80,27 +81,19 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add two tracepoints to profile the page defragmentation worker:
+Add observability for the page defragmentation worker.
 
- - xe_bo_defrag_worker: emitted on worker entry and exit with the
-   bytes processed in the run.
- - xe_bo_defrag_one: emitted per BO with the run budget, the prealloc
-   fill ratio (got/want) and the lock-held, lock-wait and prealloc
-   durations, plus the bytes consumed and the result.
+Introduce four primary-GT statistics counters: defrag_added_count
+(BOs queued onto the defrag list after being backed at a sub-optimal
+page order), defrag_success_count (BOs fully re-backed at the beneficial
+order), defrag_partial_success_count (BOs only partially re-backed at the
+beneficial order) defrag_failed_count (attempts that failed and left the
+BO on its original backing) and defrag_mb_moved. The
+ineligible/already-removed fast path is intentionally not counted as
+either success or failure.
 
-These break down the cost of a defrag attempt into its locked vs
-unlocked phases, making it possible to confirm that the expensive
-beneficial-order allocation and cpu cache mode change happen outside
-the BO dma-resv lock and that the residual lock-held time is copy-bound
-(with the tail dominated by lock-wait behind active rendering).
-
-v4:
- - Drop count from trace point
- - Add phase 1 to lockwait_us (Niranjana)
 v5:
- - Reword commit (Sashiko)
- - Use pp.count rather than used (Sashiko)
- - Record prealloc_ns regardless of failure (Sashiko)
+ - Mention counter only valid on root GT in kernel doc (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -116,155 +109,112 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c       | 18 +++++++++-
- drivers/gpu/drm/xe/xe_trace_bo.h | 56 ++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
+ drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
+ drivers/gpu/drm/xe/xe_gt_stats_types.h | 21 +++++++++++++++++++++
+ 3 files changed, 43 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index f3ce4e7ed98d..bf8078635932 100644
+index 5944077ba997..b3f1a40c4425 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1515,7 +1515,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	struct ttm_placement placement;
- 	struct ttm_place place;
- 	enum ttm_caching tt_caching;
--	unsigned int order, want = 0;
-+	unsigned int order, want = 0, got = 0;
-+	u64 lock_ns = 0, prealloc_ns = 0, lockwait_ns = 0;
-+	ktime_t t0;
- 	int ret = 0;
+@@ -28,6 +28,7 @@
+ #include "xe_dma_buf.h"
+ #include "xe_drm_client.h"
+ #include "xe_ggtt.h"
++#include "xe_gt_stats.h"
+ #include "xe_map.h"
+ #include "xe_migrate.h"
+ #include "xe_mmio_gem.h"
+@@ -1409,6 +1410,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 		bool kick = list_empty(&xe->mem.defrag.list);
  
- 	*consumed = 0;
-@@ -1527,7 +1529,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	 * the run's byte budget. Then drop the lock so the high-order, possibly
- 	 * reclaim/compaction stalling allocations happen unlocked.
- 	 */
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- 	if (!xe_bo_needs_defrag(bo)) {
- 		xe_bo_defrag_remove(bo);
- 		xe_bo_unlock(bo);
-@@ -1556,7 +1560,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	xe_bo_unlock(bo);
+ 		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++		xe_gt_stats_incr(xe_root_mmio_gt(xe),
++				 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
+ 		if (kick)
+ 			xe_bo_defrag_kick_locked(xe);
+ 	}
+@@ -1531,8 +1534,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
+ 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
  
- 	/* Phase 2: preallocate outside the lock; */
-+	t0 = ktime_get();
- 	ret = ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
-+	prealloc_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
-+	got = pp.count;
- 	if (ret || !pp.count) {
- 		ret = ret ?: -ENOMEM;
- 		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-@@ -1567,7 +1574,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	/*
- 	 * Phase 3: re-take the lock, re-check, and validate using the prealloc.
- 	 */
-+	t0 = ktime_get();
- 	xe_bo_lock(bo, false);
-+	lockwait_ns += ktime_to_ns(ktime_sub(ktime_get(), t0));
-+	t0 = ktime_get();
- 
- 	if (!xe_bo_needs_defrag(bo)) {
- 		xe_bo_defrag_remove(bo);
-@@ -1630,9 +1640,12 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+-	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
++	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
+ 		*needs_more = true;
++		xe_gt_stats_incr(xe_root_mmio_gt(xe),
++				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
++				 1);
++	} else {
++		xe_gt_stats_incr(xe_root_mmio_gt(xe),
++				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
++				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
++	}
++
++	if (!ret)
++		xe_gt_stats_incr(xe_root_mmio_gt(xe),
++				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
++				 *consumed >> 20);
  
  unlock:
  	xe_bo_unlock(bo);
-+	lock_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
- out_err:
- 	ttm_pool_prealloc_fini(pool, &pp);
- out:
-+	trace_xe_bo_defrag_one(bo, budget, want, got, lock_ns, prealloc_ns,
-+			       lockwait_ns, *consumed, ret);
- 	return ret;
- }
+diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
+index 2a40924660ee..5ab0a9fa09dc 100644
+--- a/drivers/gpu/drm/xe/xe_gt_stats.c
++++ b/drivers/gpu/drm/xe/xe_gt_stats.c
+@@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
+ 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
+ 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
+ 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
++	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
++	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
++	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
++	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
++	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
+ };
  
-@@ -1660,6 +1673,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 		return;
- 	}
- 
-+	trace_xe_bo_defrag_worker(xe, 0, true);
-+
- 	/*
- 	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
- 	 * backing per run rather than draining the whole list in one go. Only
-@@ -1762,6 +1777,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 
- 	xe_pm_runtime_put(xe);
- 	drm_dev_exit(idx);
-+	trace_xe_bo_defrag_worker(xe, defrag_bytes, false);
- }
- 
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
-index 36fc7eb65882..e21aa96d9d6f 100644
---- a/drivers/gpu/drm/xe/xe_trace_bo.h
-+++ b/drivers/gpu/drm/xe/xe_trace_bo.h
-@@ -90,6 +90,62 @@ TRACE_EVENT(xe_bo_move,
- 		      __get_str(new_placement_name), __get_str(device_id))
- );
- 
-+TRACE_EVENT(xe_bo_defrag_worker,
-+	    TP_PROTO(struct xe_device *xe, u64 defrag_bytes, bool enter),
-+	    TP_ARGS(xe, defrag_bytes, enter),
-+	    TP_STRUCT__entry(
-+		     __string(dev, dev_name(xe->drm.dev))
-+		     __field(u64, defrag_bytes)
-+		     __field(bool, enter)
-+		     ),
-+	    TP_fast_assign(
-+		   __assign_str(dev);
-+		   __entry->defrag_bytes = defrag_bytes;
-+		   __entry->enter = enter;
-+		   ),
-+	    TP_printk("dev=%s %s defrag_bytes=%llu",
-+		      __get_str(dev), __entry->enter ? "enter" : "exit",
-+		      __entry->defrag_bytes)
-+);
-+
-+TRACE_EVENT(xe_bo_defrag_one,
-+	    TP_PROTO(struct xe_bo *bo, u64 budget, unsigned int prealloc_want,
-+		     unsigned int prealloc_got, u64 lock_ns, u64 prealloc_ns,
-+		     u64 lockwait_ns, u64 consumed, int ret),
-+	    TP_ARGS(bo, budget, prealloc_want, prealloc_got, lock_ns,
-+		    prealloc_ns, lockwait_ns, consumed, ret),
-+	    TP_STRUCT__entry(
-+		     __string(dev, __dev_name_bo(bo))
-+		     __field(size_t, size)
-+		     __field(u64, budget)
-+		     __field(unsigned int, prealloc_want)
-+		     __field(unsigned int, prealloc_got)
-+		     __field(u64, lock_us)
-+		     __field(u64, prealloc_us)
-+		     __field(u64, lockwait_us)
-+		     __field(u64, consumed)
-+		     __field(int, ret)
-+		     ),
-+	    TP_fast_assign(
-+		   __assign_str(dev);
-+		   __entry->size = xe_bo_size(bo);
-+		   __entry->budget = budget;
-+		   __entry->prealloc_want = prealloc_want;
-+		   __entry->prealloc_got = prealloc_got;
-+		   __entry->lock_us = div_u64(lock_ns, 1000);
-+		   __entry->prealloc_us = div_u64(prealloc_ns, 1000);
-+		   __entry->lockwait_us = div_u64(lockwait_ns, 1000);
-+		   __entry->consumed = consumed;
-+		   __entry->ret = ret;
-+		   ),
-+	    TP_printk("dev=%s size=%zu budget=%llu prealloc=%u/%u lock_us=%llu lockwait_us=%llu prealloc_us=%llu consumed=%llu ret=%d",
-+		      __get_str(dev), __entry->size, __entry->budget,
-+		      __entry->prealloc_got, __entry->prealloc_want,
-+		      __entry->lock_us, __entry->lockwait_us,
-+		      __entry->prealloc_us, __entry->consumed,
-+		      __entry->ret)
-+);
-+
- DECLARE_EVENT_CLASS(xe_vma,
- 		    TP_PROTO(struct xe_vma *vma),
- 		    TP_ARGS(vma),
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
+index 24abeb9f2137..41b32c502c3f 100644
+--- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
++++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
+@@ -137,6 +137,22 @@
+  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
+  *   aborted.
+  *
++ * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
++ *   page defragmentation list after being backed at a sub-optimal page order.
++ *   Only valid on root GT.
++ * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
++ *   re-backed a buffer object at the beneficial page order. Only valid on root
++ *   GT.
++ * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
++ *   partially re-backed a buffer object at the beneficial page order. Only
++ *   valid on root GT.
++ * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
++ *   re-back a buffer object at the beneficial page order. Only valid on root
++ *   GT.
++ * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
++ *   re-backing buffer objects at the beneficial page order. Chunks borrowed
++ *   from the old backing for free are not counted. Only valid on root GT.
++ *
+  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
+  *
+  * See Documentation/gpu/xe/xe_gt_stats.rst.
+@@ -203,6 +219,11 @@ enum xe_gt_stats_id {
+ 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
+ 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
+ 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
++	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
++	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
++	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
++	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
++	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
+ 	/* must be the last entry */
+ 	__XE_GT_STATS_NUM_IDS,
+ };
 -- 
 2.34.1
 
