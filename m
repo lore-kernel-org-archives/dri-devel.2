@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B433606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4A5606A682
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XEySBiwS
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dZ0QPELS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E1886112362;
-	Wed,  2 Dec 2026 16:28:27 +0000 (UTC)
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
- [210.118.77.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58C5E112333
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:28:21 +0000 (UTC)
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
- by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261202162820euoutp022d67dbf440241d0948849b40dda7c947~tfKr8gyzo3226532265euoutp026;
- Wed,  2 Dec 2026 16:28:20 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
- 20261202162820euoutp022d67dbf440241d0948849b40dda7c947~tfKr8gyzo3226532265euoutp026
+	by gabe.freedesktop.org (Postfix) with ESMTP id DBEF611236B;
+	Wed,  2 Dec 2026 16:28:29 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 62490112347
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 16:28:23 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261202162822euoutp01903db64c6920d44e22c03ce0e04f1a71~tfKt1-fFP0957609576euoutp01F;
+ Wed,  2 Dec 2026 16:28:22 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261202162822euoutp01903db64c6920d44e22c03ce0e04f1a71~tfKt1-fFP0957609576euoutp01F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796228900;
- bh=TgQX7pgSrq96UsKGrvA4DcwAtXY+DoC9PBBW8vQWysE=;
+ s=mail20170921; t=1796228902;
+ bh=MQhLE5gcQCJ/Mvtwp3a94FFmDLwNW49WnAIkW3FckvE=;
  h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
- b=XEySBiwShysyP8KVwj0XiCASagflLqgJ60nVgpdChFCfeH1CCLg6aaz22I4tz9gez
- MgweRmJxn5ea3xtFaprhtgusf7XSJyJD4Jvlyr/CaKLmJSbe1bavhTTatopN+aq9dd
- KXxNIt+G3CmAocUUMI1hOlgF1uU3bwY5WTYZVIso=
+ b=dZ0QPELSe9V0/tpD9H+I2S6tSM5glpYf6cIK1Q7bi04PQB8XzALV1RMdwiPFXapol
+ IsL8RB4qEx68LS9Zz9aJfe22NT6ce5IMRoOaGl0odS0N2B8wC8YhCxp1zWvxbxZRzQ
+ xJhj6g2+ObvLTwGjZDEFI/2gFPm/xoozofaEvcIo=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
  eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd~tfKrtTiMK2036120361eucas1p1e;
- Wed,  2 Dec 2026 16:28:19 +0000 (GMT)
+ 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8~tfKtfkevG2281922819eucas1p1J;
+ Wed,  2 Dec 2026 16:28:21 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
  [106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261202162818eusmtip2911a069348e7020f007d10d1a69dba21~tfKp-HKBT0662906629eusmtip2K;
- Wed,  2 Dec 2026 16:28:18 +0000 (GMT)
+ 20261202162820eusmtip2c6c077a22ebf8972efab3b1730362a79~tfKrx1NaJ1327413274eusmtip2P;
+ Wed,  2 Dec 2026 16:28:19 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:03 +0100
-Subject: [PATCH v9 05/16] drm/bridge: inno-hdmi: Split probe out of bind
+Date: Wed, 02 Dec 2026 17:28:04 +0100
+Subject: [PATCH v9 06/16] drm/bridge: inno-hdmi: Use a regmap for register
+ access
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-5-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-6-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
  <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -68,26 +69,25 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
  Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
  <u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
- <cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
- Owen O'Hehir <oo.hehir@gmail.com>
+ <cristian.ciocaltea@collabora.com>,  Owen O'Hehir <oo.hehir@gmail.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4781;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3691;
  i=m.wilczynski@samsung.com; h=from:subject:message-id;
- bh=f1+bQpuvrSAk2onmcMWpll2kr4HyUrn4WiFPCUuTAWg=;
- b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIu/vakkqHmyPfBv+ZlsVWahfTMlp5l+/WktZSk9s
- T9g8nz3jlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRZRwM/51t7FReR16fmPlp
- x1eVft4p79Ke91h61ujkSSQ8f7mBdxnDX9lzf/fc4dF7ck03xm2b0oPGNq41bLwHVN7rvovyKPv
- HzA8A
+ bh=dQQ8j61+v6pnNlfrKnwuIBWWH/LYAipy2swoEgyajgo=;
+ b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvbV9grRZ6dUFcnYB/s47Tkhuqrzgny9y9Pzd3JW
+ pCzvPtQRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZhIGj8jw73smTaXbpmEOK3f
+ X7IsPYj/lp2P6rWcbwueFry7wJV3WpeR4YXnPE/1Dcv6WbmZPrZtu5al1XVh4VJmiU4Wow8Ctls
+ OMAAA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
  fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-CMS-MailID: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-RootMTR: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-CMS-RootMailID: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
- <CGME20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd@eucas1p1.samsung.com>
+ <CGME20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8@eucas1p1.samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,123 +107,113 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-inno_hdmi_bind() both sets up the bridge and attaches it to a DRM
-encoder. A platform whose HDMI controller is a child of a larger device
-needs the first half without the second, since it registers as its own
-platform driver and lets the DRM core bind the bridge later.
+On some SoCs the HDMI controller does not own its register window. The
+StarFive JH7110 documents one 64 KB block, u0_hdmitx, that holds both
+the controller and the PHY, so the parent device maps it and owns the
+regmap while the two children share it.
 
-Move the setup into a new exported inno_hdmi_probe(), and reduce
-inno_hdmi_bind() to a wrapper around it. Like inno_hdmi_probe() and
-dw_hdmi_bind(), it now takes the platform_device, so the Rockchip glue
-does the to_platform_device() conversion instead.
+Access the registers through a regmap. Use the one supplied by the
+parent device when there is one, and otherwise create an MMIO regmap
+over our own resource. The MMIO regmap uses 32-bit accesses with a
+4-byte stride, matching the readl_relaxed() and writel_relaxed() calls
+it replaces, so the Rockchip platforms see the same register accesses.
 
-No functional change intended.
-
-Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
-Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/inno-hdmi.c            | 39 +++++++++++++++++++++++----
- drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c |  2 +-
- include/drm/bridge/inno_hdmi.h                |  6 ++++-
- 3 files changed, 40 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/bridge/Kconfig     |  1 +
+ drivers/gpu/drm/bridge/inno-hdmi.c | 39 ++++++++++++++++++++++++++++++++------
+ 2 files changed, 34 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
+index c7da6b02d7b6b281f328fb3016ea2f167f8da093..34bcee88170317a4796178452ab5d2e673daf1fd 100644
+--- a/drivers/gpu/drm/bridge/Kconfig
++++ b/drivers/gpu/drm/bridge/Kconfig
+@@ -105,6 +105,7 @@ config DRM_INNO_HDMI
+ 	select DRM_DISPLAY_HDMI_HELPER
+ 	select DRM_DISPLAY_HELPER
+ 	select DRM_KMS_HELPER
++	select REGMAP_MMIO
+ 
+ config DRM_ITE_IT6263
+ 	tristate "ITE IT6263 LVDS/HDMI bridge"
 diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index e7b743607e4db849d809915f444a8ac0af25d740..a3824e23a46093494bad2c70a3b10e223bd18516 100644
+index a3824e23a46093494bad2c70a3b10e223bd18516..b1087f3e86a6a83335c8f59e0f0ff70498bb481b 100644
 --- a/drivers/gpu/drm/bridge/inno-hdmi.c
 +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -1060,11 +1060,24 @@ static struct i2c_adapter *inno_hdmi_i2c_adapter(struct inno_hdmi *hdmi)
- 	return adap;
+@@ -395,7 +395,7 @@ struct inno_hdmi {
+ 	struct drm_bridge bridge;
+ 	struct clk *pclk;
+ 	struct clk *refclk;
+-	void __iomem *regs;
++	struct regmap *regmap;
+ 	struct regmap *grf;
+ 
+ 	struct inno_hdmi_i2c *i2c;
+@@ -467,14 +467,25 @@ static int inno_hdmi_find_phy_config(struct inno_hdmi *hdmi,
+ 	return -EINVAL;
  }
  
--struct inno_hdmi *inno_hdmi_bind(struct device *dev,
--				 struct drm_encoder *encoder,
--				 const struct inno_hdmi_plat_data *plat_data)
-+/**
-+ * inno_hdmi_probe - Internal helper to perform common setup
-+ * @pdev: platform device
-+ * @plat_data: SoC-specific platform data
-+ *
-+ * This function handles all the common hardware setup: allocating the main
-+ * struct, mapping registers, getting clocks, initializing the hardware,
-+ * setting up the IRQ, and initializing the DDC adapter and bridge struct.
-+ *
-+ * It registers the bridge but does not attach it, for glue drivers that probe
-+ * as their own platform device rather than through a component bind.
-+ *
-+ * Return: the inno_hdmi instance on success, or an ERR_PTR() on failure.
-+ */
-+struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
-+				  const struct inno_hdmi_plat_data *plat_data)
++static const struct regmap_config inno_hdmi_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++};
++
+ static inline u8 hdmi_readb(struct inno_hdmi *hdmi, u16 offset)
  {
--	struct platform_device *pdev = to_platform_device(dev);
-+	struct device *dev = &pdev->dev;
+-	return readl_relaxed(hdmi->regs + (offset) * 0x04);
++	u32 val;
++
++	if (regmap_read(hdmi->regmap, offset * 4, &val))
++		return 0;
++
++	return val;
+ }
+ 
+ static inline void hdmi_writeb(struct inno_hdmi *hdmi, u16 offset, u32 val)
+ {
+-	writel_relaxed(val, hdmi->regs + (offset) * 0x04);
++	regmap_write(hdmi->regmap, offset * 4, val);
+ }
+ 
+ static inline void hdmi_modb(struct inno_hdmi *hdmi, u16 offset,
+@@ -1079,6 +1090,7 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
+ {
+ 	struct device *dev = &pdev->dev;
  	struct inno_hdmi *hdmi;
++	void __iomem *regs;
  	int irq;
  	int ret;
-@@ -1132,7 +1145,23 @@ struct inno_hdmi *inno_hdmi_bind(struct device *dev,
- 	if (ret)
- 		return ERR_PTR(ret);
  
--	ret = drm_bridge_attach(encoder, &hdmi->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	return hdmi;
-+}
-+EXPORT_SYMBOL_GPL(inno_hdmi_probe);
+@@ -1094,9 +1106,24 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
+ 	hdmi->dev = dev;
+ 	hdmi->plat_data = plat_data;
+ 
+-	hdmi->regs = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(hdmi->regs))
+-		return ERR_CAST(hdmi->regs);
++	/*
++	 * On platforms where the controller shares a register space with
++	 * other blocks, the parent owns the regmap. Otherwise map our own
++	 * resource.
++	 */
++	if (dev->parent)
++		hdmi->regmap = dev_get_regmap(dev->parent, NULL);
 +
-+struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
-+				 struct drm_encoder *encoder,
-+				 const struct inno_hdmi_plat_data *plat_data)
-+{
-+	struct inno_hdmi *hdmi;
-+	int ret;
++	if (!hdmi->regmap) {
++		regs = devm_platform_ioremap_resource(pdev, 0);
++		if (IS_ERR(regs))
++			return ERR_CAST(regs);
 +
-+	hdmi = inno_hdmi_probe(pdev, plat_data);
-+	if (IS_ERR(hdmi))
-+		return hdmi;
-+
-+	ret = drm_bridge_attach(encoder, &hdmi->bridge, NULL,
-+				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret)
- 		return ERR_PTR(ret);
++		hdmi->regmap = devm_regmap_init_mmio(dev, regs,
++						     &inno_hdmi_regmap_config);
++		if (IS_ERR(hdmi->regmap))
++			return ERR_CAST(hdmi->regmap);
++	}
  
-diff --git a/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-index 33ff195bd2e65367792710ed2bcfb2f7c217d8e6..1f04489477e07f61e8793e08e03e73566366c725 100644
---- a/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-@@ -127,7 +127,7 @@ static int inno_hdmi_rockchip_bind(struct device *dev, struct device *master, vo
- 
- 	dev_set_drvdata(dev, hdmi);
- 
--	hdmi->base = inno_hdmi_bind(dev, encoder, plat_data);
-+	hdmi->base = inno_hdmi_bind(to_platform_device(dev), encoder, plat_data);
- 
- 	connector = drm_bridge_connector_init(drm, encoder);
- 	if (IS_ERR(connector)) {
-diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
-index 5bbcaeea94e2a20fd0dc0ae0c6946eb5604bbaf6..507d5e999183ca02e7dcbe4ce7568acc21426a89 100644
---- a/include/drm/bridge/inno_hdmi.h
-+++ b/include/drm/bridge/inno_hdmi.h
-@@ -12,6 +12,7 @@ struct device;
- struct drm_encoder;
- struct drm_display_mode;
- struct inno_hdmi;
-+struct platform_device;
- 
- struct inno_hdmi_plat_ops {
- 	void (*enable)(struct device *pdev, struct drm_display_mode *mode);
-@@ -29,7 +30,10 @@ struct inno_hdmi_plat_data {
- 	struct inno_hdmi_phy_config *default_phy_config;
- };
- 
--struct inno_hdmi *inno_hdmi_bind(struct device *pdev,
-+struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
- 				 struct drm_encoder *encoder,
- 				 const struct inno_hdmi_plat_data *plat_data);
-+
-+struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
-+				  const struct inno_hdmi_plat_data *plat_data);
- #endif /* __INNO_HDMI__ */
+ 	hdmi->pclk = devm_clk_get_enabled(hdmi->dev, "pclk");
+ 	if (IS_ERR(hdmi->pclk)) {
 
 -- 
 2.34.1
