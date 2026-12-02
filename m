@@ -2,55 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D21A606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684CE606A33B
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:50:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1k9YIVm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9FAE910FC20;
-	Wed,  2 Dec 2026 06:44:56 +0000 (UTC)
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB3ED10FC36
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 06:44:53 +0000 (UTC)
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
- by APP-01 (Coremail) with SMTP id qwCowADXA_5Ovg9rpZseAg--.43736S2;
- Wed, 02 Dec 2026 14:44:31 +0800 (CST)
-Message-ID: <943081d16341165cb34ccbc5b3d0f966c6369d44.camel@iscas.ac.cn>
-Subject: Re: [PATCH] drm/loongson: Do not add a devres action on every resume
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: arina.kharlamova@mbzuai.ac.ae, Jianmin Lv <lvjianmin@loongson.cn>, 
- Qianhai Wu <wuqianhai@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>,
- Mingcong Bai <jeffbai@aosc.io>,  Xi Ruoyao <xry111@xry111.site>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Philipp Stanner	
- <pstanner@redhat.com>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?gb2312?Q?Wilczy=A8=BDski?=	 <kwilczynski@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Date: Wed, 02 Dec 2026 14:44:28 +0800
-In-Reply-To: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
-References: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id C60AC10E325;
+	Wed,  2 Dec 2026 06:50:07 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 082DE10E325
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 06:50:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id D87556142B;
+ Wed,  2 Dec 2026 06:49:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EA9C1F00893;
+ Wed,  2 Dec 2026 06:49:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796194199;
+ bh=HbBLLBebdb/p0qXHuTinS87J/D3v42c7Zt8DdM/iyJ4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=E1k9YIVmNu86hLT6x9FmLf/8nPzJVJefu2IPcoOe8SGz++c9Hk2H9mwlx4SV7GKQB
+ azYlwruHkxdXy9wqCMskRjyT76yBUUmJopwSjYsAKYOIcF0YAGWa+Gk+1hbp2pwfhh
+ NSmDGJ2/gHiezMmyWnbeOnVPW/Fsaeu2Ksj0bW/UGViN0bKG18oQpkkEqirQZDvhh4
+ GeyzQuvmDlSTpVwPUveLfwD+0xc5HyktkLtIsQpjEvF4ymZPuTQk40DmTai7bL/Atx
+ JU3ca/yVh9eHF8EMQ6UdlV/GSfodWRngrhmGHvR0R37K49WwCCuf/ccipEQR22J4ZY
+ HhTKwngjOeadg==
+Message-ID: <sashiko-outbox-244999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/6] drm/imagination: Save metadata from firmware
+To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261202-b4-commonize-fw-segment-loading-v2-3-45fd5153c040@imgtec.com>
+References: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
+ <20261202-b4-commonize-fw-segment-loading-v2-3-45fd5153c040@imgtec.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-CM-TRANSID: qwCowADXA_5Ovg9rpZseAg--.43736S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFy8uFWUGryUuF45GryUWrg_yoW8Kw4xpr
- Z7JFy0krWkJFyIka1xJr18uF15AayFy3yfurnrC34Igas8C348tFykJ345Xa48Wry8ZF1I
- vws3KFy8Wa1rAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
- 8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
- 64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
- Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l
- c7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
- 1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
- 14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
- IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
- 87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73Uj
- IFyTuYvjxUqiFxDUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Date: Wed, 02 Dec 2026 06:49:59 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,74 +48,196 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-=E5=9C=A8 2026-12-01=E4=BA=8C=E7=9A=84 02:56 +0400=EF=BC=8CArina Kharlamova=
- via B4 Relay=E5=86=99=E9=81=93=EF=BC=9A
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->=20
-> lsdc_pm_suspend() disables the PCI device with pci_disable_device() and
-> lsdc_pm_resume() enables it again with pcim_enable_device(). Since
-> commit f748a07a0b64 ("PCI: Remove legacy pcim_release()") the managed
-> variant registers a new pcim_disable_device() devres action on each
-> call, so every suspend and resume cycle leaves one more action on the
-> device. When the driver is unbound, all of them run: the first one
-> drops the enable count to zero, the next one triggers the "disabling
-> already-disabled device" warning, and each further one makes the count
-> more negative.
->=20
-> The device is already managed from lsdc_pci_probe(). Use the plain
-> pci_enable_device() in the resume path so that it only balances the
-> pci_disable_device() done at suspend. lsdc_pm_resume() is also the
-> .restore callback, and .poweroff does not disable the device, so only
-> enable it when it is disabled.
->=20
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> Found by checks derived from the spec2patch kernel API specifications,
-> with the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix.
-> ---
->  drivers/gpu/drm/loongson/lsdc_drv.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/loongson/lsdc_drv.c b/drivers/gpu/drm/loongs=
-on/lsdc_drv.c
-> index 5a13df31eb90..e5b7b34d739e 100644
-> --- a/drivers/gpu/drm/loongson/lsdc_drv.c
-> +++ b/drivers/gpu/drm/loongson/lsdc_drv.c
-> @@ -428,7 +428,7 @@ static int lsdc_pm_resume(struct device *dev)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/imagination: undefined pvr_exp_fw_support in
+  pvr_fw_load_version()
+- [Medium] drm/imagination: UAF and NULL deref of metadata in
+  pvr_fw_info_get()
+- [Low] drm/imagination: misplaced parenthesis in
+  pvr_fw_info_header_validate()
+--
+
+commit b39417857398d201ed66dd9476480df29442e140
+Author: Matt Coster <opensource@mtcoster.net>
+
+drm/imagination: Save metadata from firmware
+
+This commit extracts firmware version and section layout metadata from the
+firmware header into an allocated struct pvr_fw_metadata during device
+initialization.
+
+> diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagi=
+nation/pvr_fw.c
+> index cbde54c7291c7..2a5dcd9aeed71 100644
+> --- a/drivers/gpu/drm/imagination/pvr_fw.c
+> +++ b/drivers/gpu/drm/imagination/pvr_fw.c
+[ ... ]
+> @@ -1549,8 +1387,8 @@ pvr_fw_info_get(const struct pvr_device *pvr_dev,
+>  	if (fw_info._padding_4)
+>  		return -EINVAL;
 > =20
->  	pci_restore_state(pdev);
+> -	fw_info.major_version =3D pvr_dev->fw_version.major;
+> -	fw_info.minor_version =3D pvr_dev->fw_version.minor;
+> +	fw_info.major_version =3D pvr_dev->fw_dev.metadata->version.major;
+> +	fw_info.minor_version =3D pvr_dev->fw_dev.metadata->version.minor;
 > =20
-> -	if (pcim_enable_device(pdev))
-> +	if (!pci_is_enabled(pdev) && pci_enable_device(pdev))
+>  	err =3D PVR_UOBJ_SET(args->pointer, args->size, fw_info);
+>  	if (err < 0)
 
-Will this lead to -EIO when the device is enabled? The && operator would
-return the false if the first condition is false.
+[Severity: Medium]
+Can pvr_fw_info_get() trigger a use-after-free or NULL pointer dereference
+on pvr_dev->fw_dev.metadata during device removal?
 
-Should it be `(pci_is_enabled(pdev) || pci_enable_device(pdev))` instead?
+Previously, pvr_fw_info_get() read pvr_dev->fw_version, which lived inside
+struct pvr_device for the lifetime of the DRM device.  With this change,
+pvr_fw_free_metadata_and_device_info() frees and clears
+pvr_dev->fw_dev.metadata during pvr_device_fini(), which pvr_remove() runs
+before drm_dev_unplug():
 
-Thanks,
-Icenowy
+CPU0                                    CPU1
+pvr_remove()                            pvr_ioctl_dev_query()
+                                          drm_dev_enter()
+  pvr_device_fini()
+    ...
+      pvr_fw_free_metadata_and_device_info()
+        kfree(pvr_dev->fw_dev.metadata)
+        pvr_dev->fw_dev.metadata =3D NULL
+                                          pvr_fw_info_get()
+                                            pvr_dev->fw_dev.metadata->versi=
+on
+                                            <-- use-after-free / NULL deref
+  drm_dev_unplug()
 
->  		return -EIO;
+> diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagi=
+nation/pvr_fw.h
+> index dab8292a84791..51acefde73ee2 100644
+> --- a/drivers/gpu/drm/imagination/pvr_fw.h
+> +++ b/drivers/gpu/drm/imagination/pvr_fw.h
+> @@ -23,6 +22,30 @@ struct pvr_vm_context;
 > =20
->  	return lsdc_pm_thaw(dev);
->=20
-> ---
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-> change-id: 20261129-s2p-d60-877e4d1f97de
->=20
-> Best regards,
-> -- =20
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>  #define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
+> =20
+> +extern bool pvr_exp_fw_support;
 
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/=
+imagination/pvr_fw_info.c
+> new file mode 100644
+> index 0000000000000..b0f2dad91fc32
+> --- /dev/null
+> +++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
+> @@ -0,0 +1,345 @@
+[ ... ]
+> +static bool
+> +pvr_fw_load_version(struct pvr_device *pvr_dev,
+> +		    const struct pvr_fw_info_header *header,
+> +		    struct pvr_fw_version *version_out)
+> +{
+> +	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
+> +	bool invalid =3D false;
+> +
+> +	struct pvr_fw_version version =3D {
+> +		.major =3D header->fw_version_major,
+> +		.minor =3D header->fw_version_minor,
+> +		.build =3D header->fw_version_build,
+> +		.open_source =3D header->flags & PVR_FW_FLAGS_OPEN_SOURCE,
+> +	};
+> +
+> +	if (!version.open_source) {
+> +		drm_err(drm_dev, "Firmware is not open-source compatible (found versio=
+n " PVR_FW_VERSION_FMT ")\n",
+> +			PVR_FW_VERSION_FMT_ARGS(&version));
+> +		invalid =3D true;
+> +	}
+> +
+> +	if (version.major =3D=3D 0 ||
+> +	    (version.major > PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && !pvr_exp_fw_=
+support) ||
+> +	    (version.major !=3D PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && pvr_exp_f=
+w_support)) {
+> +		drm_err(drm_dev, "Firmware version is unsupported (known range is 1..%=
+u inclusive, found "
+> +				 PVR_FW_VERSION_FMT ")\n",
+> +			PVR_FW_MAX_SUPPORTED_MAJOR_VERSION,
+> +			PVR_FW_VERSION_FMT_ARGS(&version));
+> +		invalid =3D true;
+> +	}
+
+[Severity: High]
+As reported by kernel test robot on v1 [1], is the definition of
+pvr_exp_fw_support missing?  Nothing in the tree defines it, so linking
+vmlinux or modpost for powervr.ko fails with an undefined symbol error.
+
+Also, when pvr_exp_fw_support is true, the check rejects any
+version.major !=3D PVR_FW_MAX_SUPPORTED_MAJOR_VERSION, which blocks
+experimental firmware major versions above PVR_FW_MAX_SUPPORTED_MAJOR_VERSI=
+ON
+instead of allowing them.
+
+> +
+> +	if (invalid)
+> +		return false;
+> +
+> +	*version_out =3D version;
+> +	return true;
+> +}
+> +
+> +static int
+> +pvr_fw_info_header_validate(struct pvr_device *pvr_dev,
+> +			    const struct pvr_fw_info_header *header,
+> +			    struct pvr_fw_version *fw_version_out)
+> +{
+> +	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
+> +	bool invalid =3D false;
+> +
+> +	if (header->info_version !=3D PVR_FW_INFO_VERSION) {
+> +		drm_err(drm_dev,
+> +			"Firmware version is unsupported (known version is %u, found %u)\n",
+> +			PVR_FW_INFO_VERSION, header->info_version);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (header->header_len !=3D sizeof(struct pvr_fw_info_header)) {
+> +		drm_err(drm_dev, "Firmware header size mismatch (found=3D%u, expected=
+=3D%zu)\n)",
+> +			header->header_len, sizeof(struct pvr_fw_info_header));
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (!header->layout_entry_num || !header->layout_entry_size) {
+> +		drm_err(drm_dev, "Firmware layout table missing\n");
+> +		invalid =3D true;
+> +	} else if (header->layout_entry_size !=3D sizeof(struct pvr_fw_layout_e=
+ntry)) {
+> +		drm_err(drm_dev,
+> +			"Firmware layout table entry size mismatch (found=3D%u, expected=3D%z=
+u)\n)",
+> +			header->layout_entry_size, sizeof(struct pvr_fw_layout_entry));
+> +		invalid =3D true;
+> +	} else if (header->layout_entry_num > PVR_FW_INFO_MAX_NUM_ENTRIES) {
+> +		drm_err(drm_dev, "Firmware layout table is too large (found=3D%u, max=
+=3D%u)\n)",
+> +			header->layout_entry_num, PVR_FW_INFO_MAX_NUM_ENTRIES);
+> +		invalid =3D true;
+
+[Severity: Low]
+These three drm_err() format strings end with "\n)" instead of ")\n", which
+prints the closing parenthesis on the next log line.
+
+[1] https://lore.kernel.org/r/20261126130340.K8Rznt4t-lkp@intel.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-b4-commoni=
+ze-fw-segment-loading-v2-0-45fd5153c040@imgtec.com?part=3D3
