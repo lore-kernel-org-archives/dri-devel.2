@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B14606A332
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871E6606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8i3ffnf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 693DA11205C;
-	Wed,  2 Dec 2026 09:56:47 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1F68112058
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D9F3B10E933;
+	Wed,  2 Dec 2026 09:56:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87011112061
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 09:56:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 39374624BB;
+ by sea.source.kernel.org (Postfix) with ESMTP id 6D58D451AC;
+ Wed,  2 Dec 2026 09:56:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81731F00899;
  Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658221F00932;
- Wed,  2 Dec 2026 09:56:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796205399;
- bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
+ s=k20260515; t=1796205412;
+ bh=huEssHtkFTTBYIhOPLmOb/3+lORTnB9fmBDuszd0SUA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=XttGUX0xvdfYxrda1tH0CFxUQfMJgI7pKO2EdvRnttQoWvf/diQLq1Yaz4yBq5nY5
- fyZmZQ6AqLc976KvgHlJoQtoPc0RkHPXq/qPqJ1vMRMdrGan9lwXJEFDhmpVMO21P4
- 99QDS6yLwNJdtO+094nNL8EpWnf5t2lsJ9ZM0F8tE38L/UuM2ZtMP5PvErT5T6UGKm
- U/YNRVf8r0mIvFn6V4KtAs2ObbrQj4xMBhzCpggME/8TeV7IqSmw5drR55VaGh8Iz3
- AeEzhNb8RzmSeGWFcKsKwDxAwX9ymhcGLQsE7DGY2AChF4Ax57NEWPWdWC5TN9k4Vj
- wfb3cIz938Ucg==
+ b=N8i3ffnfZBcsu+nBuYP/6/pxmlzoPeshePFtZBG/vZZ/Iw74JMFw/bCaZU2tFICQu
+ zk9WL16LwqV01qyteVhcNcpISusY9ByKIiWcWckmqDQrXvqoQPn7JH4ugmYqIRllMF
+ /BBEJUvp+Bcx3NF0dULXU7pA1sGiLGZZzYiuktO9fupQYbZFdIWIKKD8opeMQBtOts
+ 9HrQ5O31LZH1cqGsQXM1UskN6GZr3tKeKWgXJDpLc28PlvCE7gahLU6l18L3nvwbXs
+ 6puZ4izZdmWfsIfRjY1DxvtOVTZo9wQ4gFmE2Tpyrkum678HU+Ml48LgMTOnqqzuwi
+ g/mGx0LxI+K3g==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -58,10 +58,10 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
  patches@lists.linux.dev
-Subject: [PATCH v11 07/23] x86/mm: Clear memory after successful decryption
- transitions
-Date: Wed,  2 Dec 2026 15:24:30 +0530
-Message-ID: <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 08/23] mm: Document zeroing by set_memory_decrypted() and
+ update the fallback
+Date: Wed,  2 Dec 2026 15:24:31 +0530
+Message-ID: <20261202095446.2029567-9-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -86,50 +86,48 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clear the final mapping after __set_memory_enc_dec() succeeds.
-Conversion may change the contents, so zeroing must follow the
-successful transition. This applies to the common x86 wrapper, including
-when no encryption change is needed.
+The architecture implementations now clear memory during successful
+private-to-shared transitions. Make the no-encryption generic fallback
+clear the supplied range too.
 
-The VGA caller already uses set_memory_decrypted_nozero() and therefore
-does not acquire this new explicit clear. Leave existing caller clears
-in place until the subsequent cleanup patches.
-
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Andy Lutomirski <luto@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ include/linux/set_memory.h | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index 16f3f57f973b..bf4466ef1220 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+index 27c32fbabfec..43ab0d62b87e 100644
+--- a/include/linux/set_memory.h
++++ b/include/linux/set_memory.h
+@@ -5,6 +5,10 @@
+ #ifndef _LINUX_SET_MEMORY_H_
+ #define _LINUX_SET_MEMORY_H_
  
- int set_memory_decrypted(unsigned long addr, int numpages)
++#include <linux/string.h>
++
++#include <asm/page.h>
++
+ /**
+  * DOC: Kernel page table permissions
+  *
+@@ -21,7 +25,8 @@
+  *
+  * When an architecture does not implement these APIs they succeed without
+  * doing anything, so a return value of 0 does not mean that the permissions
+- * were actually changed.
++ * were actually changed. set_memory_decrypted() also clears the range,
++ * including when no encryption change is needed.
+  *
+  * Callers that depend on the permissions being applied must ensure that the
+  * architecture supports the required operation for the target addresses. The
+@@ -186,6 +191,7 @@ static inline int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ static inline int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	return __set_memory_enc_dec(addr, numpages, false);
-+	int ret = __set_memory_enc_dec(addr, numpages, false);
-+
-+	/*
-+	 * Firmware may scrub pages with nonzero values during private-to-shared
-+	 * conversion. Clear the final shared mapping after the transition so
-+	 * that callers receive zeroed memory.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
-+	return ret;
++	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(set_memory_decrypted);
- 
+ #endif /* CONFIG_ARCH_HAS_MEM_ENCRYPT */
 -- 
 2.43.0
 
