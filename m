@@ -2,76 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705F260A2602
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A299606A334
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:12:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H0Smylp6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mANLrFtD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7A3D10E6BD;
-	Wed,  2 Dec 2026 10:12:17 +0000 (UTC)
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
- [209.85.128.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B5ABD10E6BD
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:12:11 +0000 (UTC)
-Received: by mail-wm1-f45.google.com with SMTP id
- 5b1f17b1804b1-4a2153c8525so103174575e9.3
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:12:11 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BACF310E56B;
+	Wed,  2 Dec 2026 10:12:23 +0000 (UTC)
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38A6B10E56B
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:12:17 +0000 (UTC)
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4a9a8d6cea8so161920755e9.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:12:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796206330; x=1796811130; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=y1WGjR7POHSRJ5DU0B9vWYmXHYtQSTGZlZ1+G4vHlNA=;
- b=H0Smylp6mdiQ2A/RF508moTqmMHP2NLAmw5zDTRB2HIrY38A14EVg+DKXAy4x5AWTi
- Cuyf8JFAiYIn5GSlcbe2UHHKQzUT+BC4GgoKV3FWQeGl8AEm6h7ayJ+lq0rfRVwcUu3Z
- caaIZYH7/2vdkA/Hf1yqyebZCorukfaWPYcXppv/ru9UtHpasX6Rb8s4yOXLOgoEirfn
- Lmhg+ZCtOpdGSbhHCvHobd+tE3SAGAyYGL+KvcD3EB5Dlk77Xs80KHILxI16l18tqoyp
- SCeTiALf3yK+Jmnkx72l6gfzptbo+4BWngktjIy3v9KZIFo7gMQPlLvLylYpZp5JYHFx
- wpqQ==
+ d=gmail.com; s=20260707; t=1796206336; x=1796811136; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=H1BJxdI+0Y7rJrWhOoBFtgephOUUHqYvwoG8/+PM3zI=;
+ b=mANLrFtDXdTTa6U8nZok/IaSgVjiVC81H+i2sTWEepJNygxkxPQjn4EiLgvv+7nn8F
+ FxVw/RENmeAUdwoeaatrs7UE71eG2/XqbRflNoDzbCh6mguYMI/0CzRe9x62sFbAPSOI
+ U9tWqedzISd8CUi0dYPlOBkfo360lvd1lOMIpX4wNqCkQsyX2mAD9oJ5y0ZPh0Rv7nta
+ c25ofXoIDKHepnl82sj7zpKP3Kg7pEUnJHVyonGE3h2fHJBOc4LSm3jtIOCULv26s4Kc
+ 6A09WZyY58GI3rYkv8grDtxKxPyjRgeWij3VK7+JyiHNGg3eEWWF1auEbt4EsFXJVk5B
+ cetA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796206330; x=1796811130;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=y1WGjR7POHSRJ5DU0B9vWYmXHYtQSTGZlZ1+G4vHlNA=;
- b=L73ruWfhf5YlrUBuNZDtuUpqPgO6DVYRsjgxvUT9SQUyeZwjpKGN1/u9/45jjJBnZI
- kQtxLW5LLBfAXl4S3lsQ+dlt7LnalGvUxYtdxUZFXymOjlNNeZoae+Lcb80ic4Mgajwu
- CVKaJ0Bv3hAArf7DbbUqC5/oWOYrW5xBeT5t/I6EKHPOKcL4lWl0S2QzOnso0M+BIB+m
- eGf7K6LSBkUEkB1B0Bh9Q1kesICxMVaakhH36U+gHF/EHTQUOmsNVyyYHZDZc1M9TZt2
- 3YLPp+4hWoImXj2+e1Wla2VZpLL+CeLAB4XJ51tbqwNLUSBAtncdnEy1BnJXAmBNOTi4
- SY1Q==
-X-Gm-Message-State: APuU4Z9WqfJQA2S4AuAo2TORrYuad8EIyCwthOzo8GoJzZyxHkQBATcG
- Qz7iY+LUXDeLqOoeEy+TZh0bAhct0dAzt292IRH09NqepMRslGExRTAd
-X-Gm-Gg: AZFdTZfrK+26U3xrG5vp0ygmbFMDMq7Iko6Jmdkk3MLhjoeLJRSVFFEJ77Q4agxF9qr
- qJqkepzIF2+EinQPD2nq/VfmXugKT7eernc+V5Nd/7NDKdZax7bEa3zVpFkRE/RAGaJ90r/kyyY
- PzsVz2XovKzvrLbI3eSMr58sznXB0n/Lz1fapprZjGs8jB61RRsuXpVDU8hL0TTtrAf9I3z7mLi
- 9Vo2liolFgO+dTHpzM6r0rqKOH/H6NIWWehcxgsUivppp44Q/+3CMmuosKIaharvwVV92icQ2zB
- M1YqHdsLc5FBd9Is479QOpUVAQiUXYJTHZS+E/9G1VlTHT+Y79UovO4N7h7g0o0qPigmrhJwHor
- 5dUhJVS8WTMuGywQ17q4QI5XQ6Qxs0Xtj2ydRIH+hYcizh2ax15L1z8lggWz3dtOsjXOdkY9M8x
- zpwDqEmaL1stdD9MVOmw9GgqeJvUe5VMb0L/Ym105Ik2uC1j5W/9ZZ8VEXbOUdvuMG/WzcRLv7E
- xYYQZRcbJ1aDqeLRqIMRNhWn8kwwsru726l9daT2q9D2nwkEdY+tNs7hExddTpJQAKvX9aHlcnL
- CGERFYzfk/o67sMO1jYRHPNikrNxsS2Cgbua54rzH+fl2LQAy8SwKWwnpVo=
-X-Received: by 2002:a05:600c:4f16:b0:4a2:47:b79c with SMTP id
- 5b1f17b1804b1-4bb8882a66emr865841045e9.32.1796206330016; 
- Wed, 02 Dec 2026 02:12:10 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796206336; x=1796811136;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=H1BJxdI+0Y7rJrWhOoBFtgephOUUHqYvwoG8/+PM3zI=;
+ b=h012LgKfLD/JsL2gSqCekmBBWwrWl6Fssu68JvUUsYUf2K4OCHWzkdfs6oro4aKJDv
+ N2Qwn8l7krPfxTaLHvfY3/xk45LjNENn27G0VGpI6nMM37sQMWU5c15l1js10WZKRCvg
+ y6PUuJfw0nPhYPWia2bDEsJu6XlhsVehOMeo6QxIZ9mslOg2X8gGJpy8I/nFYSQMfW1I
+ XvFI8bArooEoOutLP8kwjUldJ9/4TI9YcfEoY3KRA6VYW2ST1irLk0+fIOFLxb0uF3B2
+ k7XUHUA0vAfHFNm6RP9uAU9JbGOSX95Su4lehKrP/zp/i1iU9mu6x2updsXKf2146pcR
+ nUuQ==
+X-Gm-Message-State: APuU4Z/XZi2Yy5DSPap+za/cKfoxhB6VACRvYnGsCFdqe5pthzxSH9kC
+ MOXjY3IOAXBPqUiL3eMyDg3iKY7jEyUo1rQmAkkT9beYnSr4HHv/BYv1
+X-Gm-Gg: AZFdTZdcpMkdlUK3adwb2RcxeDgRbR0kslWEaEWJ2KLm2829gyngcLCp7AsCoj0KL5x
+ MvnFoys/tq6jaKeAXc2cbrFA6WcwUF5ZrLuhogVv3HwmuugnnhKcXLi2xy0MxZ7x4NfQoSe/Zys
+ aoqThf/lQ0i7sXDoGTQb1aLeaMt8yjTqc5Cg61XqteBMFqQtDpdu1xsUUR+/oQgeFpIlKkozNkE
+ yHpWoFpWNxexL0b9X3piPqK+yDGLdEiZ5nEcOdqwqnmPT6ldwK+/CgWYVlv/RKfVFewtMcMN8YX
+ wD/cG8/E7qljR0rOi6UdgN2E29OZFaQ6cVUwEl4xA0OyIClmpFnFhcfb8NmNoL925JSRrNOKA9q
+ yUeq9Se83bbZy9M5rgj42LruznQ0V7eEickyBlSAI8QlbNZCLcByg+QoeDMwRAvOOnX8sKOeb+R
+ 06U3MjhwaOq7z2wp2xks6Ga5bEYNFVBTD5ZfmKJJGJ+AkEBAUiGAB7aeImiNA3NdE6x/fAdat6c
+ eyevMxE1hnvnHzZeaGYxEY+HSw296xZuxiYwxXMpa+++eWQjz7fRydSALRkU3Z7QEDcqJ5rkIRe
+ 2QalEku9tm+VWF7uDDPUlyVh5Xovb37T48us7g==
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id
+ 5b1f17b1804b1-4bb8881099cmr748240285e9.12.1796206335600; 
+ Wed, 02 Dec 2026 02:12:15 -0800 (PST)
 Received: from [10.185.59.198] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb906cdcc1sm704114235e9.2.2026.12.02.02.12.04
+ 5b1f17b1804b1-4bb906cdcc1sm704114235e9.2.2026.12.02.02.12.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:12:09 -0800 (PST)
+ Wed, 02 Dec 2026 02:12:15 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Subject: [PATCH 0/2] drm/vkms: guard the empty-plane path, re-enable the
- cursor CRC tests
-Date: Wed, 02 Dec 2026 11:11:55 +0100
-Message-Id: <20261202-vkms-cursor-ci-v1-0-ff0140820268@gmail.com>
+Date: Wed, 02 Dec 2026 11:11:56 +0100
+Subject: [PATCH 1/2] drm/ci: re-enable the vkms cursor CRC tests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g0402HQXqV00aYZjVItiUpBv
- HtHXb7F/ysYq7DBrVhBeRGTcchwlwKofQ4No7yzwZc+Onctcek/hjSrjYokWAcfA1WpTiFCjr7
- KSX7H8P44bfOrY5r2C2zbH71FpfhyAAAA
-X-Change-ID: 20261130-vkms-cursor-ci-94264c8f9f46
+Message-Id: <20261202-vkms-cursor-ci-v1-1-ff0140820268@gmail.com>
+References: <20261202-vkms-cursor-ci-v1-0-ff0140820268@gmail.com>
+In-Reply-To: <20261202-vkms-cursor-ci-v1-0-ff0140820268@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
  Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
@@ -93,36 +91,47 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-69c0d83f0eea skipped kms_cursor_crc after a panic in
-compose_active_planes(). The three subtests pass now on 6.18.63,
-drm-misc-next and a vng run on 7.4.0-rc2, so the skip is stale.
+Both 6.18.63 and drm-misc-next pass the three subtests now, so drop the
+skip and the three expected failures.
 
-Patch 1 drops the skip and the expected failures. Patch 2 keeps planes
-without a framebuffer out of active_planes, so a later change cannot
-bring that state back.
-
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
-Oarora Etimis (2):
-      drm/ci: re-enable the vkms cursor CRC tests
-      drm/vkms: skip planes that have no framebuffer
-
  drivers/gpu/drm/ci/xfails/vkms-none-fails.txt | 3 ---
  drivers/gpu/drm/ci/xfails/vkms-none-skips.txt | 1 -
- drivers/gpu/drm/vkms/vkms_crtc.c              | 4 ++--
- 3 files changed, 2 insertions(+), 6 deletions(-)
----
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-change-id: 20261130-vkms-cursor-ci-94264c8f9f46
+ 2 files changed, 4 deletions(-)
 
-Best regards,
---  
-Oarora Etimis <oaroraetimis@gmail.com>
+diff --git a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
+index 029bd4956e85..83346e60e211 100644
+--- a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
++++ b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
+@@ -1,6 +1,3 @@
+-kms_cursor_crc@cursor-rapid-movement-256x85,Fail
+-kms_cursor_crc@cursor-rapid-movement-32x10,Fail
+-kms_cursor_crc@cursor-rapid-movement-64x64,Fail
+ kms_cursor_legacy@basic-flip-before-cursor-atomic,Fail
+ kms_cursor_legacy@basic-flip-before-cursor-legacy,Fail
+ kms_cursor_legacy@cursor-vs-flip-atomic,Fail
+diff --git a/drivers/gpu/drm/ci/xfails/vkms-none-skips.txt b/drivers/gpu/drm/ci/xfails/vkms-none-skips.txt
+index afcc09d1683d..e44157445276 100644
+--- a/drivers/gpu/drm/ci/xfails/vkms-none-skips.txt
++++ b/drivers/gpu/drm/ci/xfails/vkms-none-skips.txt
+@@ -3,7 +3,6 @@ kms_invalid_mode@int-max-clock
+ kms_invalid_mode@overflow-vrefresh
+ 
+ # kernel panic seen with kms_cursor_crc tests
+-kms_cursor_crc.*
+ # kms_cursor_crc@cursor-rapid-movement-32x10
+ # Oops: 0000 [#1] PREEMPT SMP NOPTI
+ # CPU: 0 PID: 2635 Comm: kworker/u8:13 Not tainted 6.9.0-rc7-g40935263a1fd #1
+
+-- 
+2.56.1
 
