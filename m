@@ -2,124 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A0D606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 01:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DC606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 02:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqlsuYyq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhUnkUj5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0672C10E98F;
-	Wed,  2 Dec 2026 01:42:07 +0000 (UTC)
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com
- [209.85.219.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE2DA10EA82
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 01:42:00 +0000 (UTC)
-Received: by mail-qv1-f51.google.com with SMTP id
- 6a1803df08f44-9213922de73so115398596d6.1
- for <dri-devel@lists.freedesktop.org>; Tue, 01 Dec 2026 17:42:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796175720; cv=none;
- d=google.com; s=arc-20260327;
- b=DWyDxUlgIHSRHv4wiJ6PGW4RftWjv6rkOtuKcBhQSO5TIlBtwcAmoGVqhakA6DVWqv
- YxuUmDN8ZOl+3eJnfrfkT6gF8fF8gWorDTdnGtpEQ7QaihQvNc7n4HuW+yJeySy4moE9
- bpjL+/zuDaSBPOISW76Vi//yW5Hkjm11XDjcuKjKiFDwKjZUHSYqTPh7QVlZxAe1zafp
- SoGQpvkoHMu6U5QKIaaVReSluU9WxTSccasK85xXnE7OEdRK2JrgWRfYE2jl0JH0fD2g
- /ZH7NLJ/lK92jsS260uU0n0vMyH/mIaD3dVvkweNyCvKcEY3iJgRvHAIGv+3phQChIuz
- 8oCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
- fh=S23j1oomS/MvrhzGWPjjjzmtdoln7nFzFIEQbepSmBQ=;
- b=swAePk5MVlQTjCw/tpsOsgfPfAsvHmaNe+QLijTHOn63CDJrV5xgBvNd3VSQTHC2ZV
- FaZP1WSA7/2+HoHveb88gCC1szZHZ+YbWlvUIrotMoyiVgWqTvxKBIzmIVLYYSk6RBBa
- M61WpxUXAGIh74B9lHnXQnlCYISeUMXTK05iZSt4IhIGCWs4WuYZI8Z4KWgKgAPUhj4W
- A6z8iSyVxqtuLoAuh3dJTdzrTuel0JgesWlgfgySjh8H/z1eimi0Sna5tG9I9MRL5t4l
- b3l5tpkNP5VsXsF8Cr4EQu3s9BZcJl6Nr/bgPKF1cb9eqQ69fdZbKw0Fn/sbs5DhYj6q
- leTA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796175720; x=1796780520; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
- b=cqlsuYyqYAsyrFikXV5nV3e4aCj1HUmTWxyWcI9cOVmq21zq4Ye5g+qLcAJ2roBbuQ
- 1tYPH6k+Ye6krRBLGyfxdabnio0Eh2DpcSqQUjfjJH94y9uvD3E3SPW/sMUfly2X6DdS
- EEaW5fq3/yhJ6YBxH2kIwly345S6APhtR0bMSZPJoiWAMdUr6iYNNIL6NR6U3Ng+iwzH
- YMFlRHF2KJZ3U3NECu0JR4YX0DFCe5RwQfJzYZRxiVFZ2FfCfnwHvqg9cJgZdNolP6Bz
- prCt+5TpONLiFeKJUIBQHZ+cuvWiw2FE3rXffzqYJDVCx9kUuOMeprFRiU9UkP8JY4yl
- kcqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796175720; x=1796780520;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
- b=pnXagWvtMX8snNAePNrwqQFOGo8Vy0etsTzi9o0u56m6xnGOpk/Uyzvqt6SsBzR0Uy
- dvsDuwR5Ii0zVduYHPIJmByASoM9cjwbwACG4xBaQUyGRF8WoiDkFPWjGRAoqdcTWdC5
- TSTBqPC1gP4hNlHgyUqoZoKgaGr+shvY5LEUjzwsUSSbdeRbzGMYFXvU4Iv5AOn2uI1G
- 8PIovt0E1/Il7VKAeiOAiY/cb7NNw2dUCPccMu9cmpd+dk2S76VGo3cQnWAbch9qwBWK
- qhgYcOxRiJ4ECpuHT13g2Yd7+YYa13CWdtb3TW/7rW0fREjzApk5UCjLxMhTRTMx6V34
- 3aAA==
-X-Forwarded-Encrypted: i=1;
- AL+hErF2EwuUJcVrsv76is8quDeppEREzIuZZZy7VKsBTc6Mi6eL1LRH1+v1wcB3ure4TYx0T6cHgZjszT0=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z902ETTngzQuj5U5y36KhK+8fxfvut32oJo9VYVuiHIqTVKdDci
- 3CF+1AsJgk0wdYu7MtcuQbQypXwdA4hvSBHvuOFjBwtVAqAbW5uhoO62HU3dX2VK6yz4BKphkok
- ++ol14TZeTBgX5rsbuQUobOSEDL21RqE=
-X-Gm-Gg: AZFdTZeN+e4tIpwuX/mPy0M+eyXbt0eFFskZbP/CoWey1873S581zellh6/XgICLJvD
- 6SGKlKvPk44FvxmKpc9c+Wp2/fvkXMHQHBDnp8sYMaytq8DJg8Eyfsn+ZbgC1XQJ+GLYPruPsFP
- tRH8+erp+h93Dsh7B+h+StCN6vyEHkiRDapllA/vZHH2r/dnHR7FhFpRaLNIEb2EUpGm+qXwsTT
- AODMOdEg+ZmewQtOV/dJ+0kb08VeAmt8Vg9Px2i3w4ZM1IK/JE9waALoUM1nLyYVbDS07qcENKf
- +aO8nAvOs6C6+Z6pB8IeVxI6If+mjov+acBhIkZJL2GOH2LhXyB9hwn5XPTS01cstwWLZkJw1M8
- QIPPiqRj4Kzt4y9DLrZMBpwjTnUe0+RmB9H33N21o/h/iz3SAohFa7G4KI3JRRZb9iTHyqyqi6M
- YPT95Z3x6BhD0z2fKCcHq7OA==
-X-Received: by 2002:ad4:5949:0:b0:920:a7c3:669e with SMTP id
- 6a1803df08f44-92134af7bdemr721104176d6.37.1796175719727; Tue, 01 Dec 2026
- 17:41:59 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
-In-Reply-To: <20261202013043.GC351887@ziepe.ca>
-From: Dave Airlie <airlied@gmail.com>
-Date: Wed, 2 Dec 2026 11:41:46 +1000
-X-Gm-Features: Aa3M54odhkQNsBt0EDBRQFJ7hlBehml-tWvzhsMJ1epnsVBq1GlpzSa54ARCfe8
-Message-ID: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Alistair Popple <apopple@nvidia.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, 
- chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 304F210E0E9;
+	Wed,  2 Dec 2026 02:04:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 125C110E0E9
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:04:39 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id BB3D3408AA;
+ Wed,  2 Dec 2026 02:04:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D18D1F00893;
+ Wed,  2 Dec 2026 02:04:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796177078;
+ bh=jx0ehDyqHBC8IyC1buIDXpSIshJvSsOT0NJ6aAkujUY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=UhUnkUj50e5IS2FlJcTx8OlLz6osHt2q0livGhR5tb2xYAaRUiCVyWcoKgWnXkCzt
+ PLBTXQjInB1Jh32rZF9LYFQ05Gj5p0mz2MuLBrhQKCgdbyi2Died1yIiYoE7xJyfDz
+ Qm6TOlWPFfyVFKOr5j9BMKL35UEXYoh56t4XEfiYdhi6afgwjvHUTis/B9j+Qb796W
+ 3QyEj0pKIlCxdqh3Of46YZQ5glrwibIUuq73Vdk1/INp0NgCQqSH6lmJ21lMwEC1Dx
+ jV0hxwb4fu6zrGr1uaoVIkYwquxLk4aabT2q1XqI+xDxCH21Bf0/oJyZ24zxw/8Zrl
+ 2PQ0VdulXs5gA==
+Message-ID: <sashiko-outbox-244619@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] gpu: nova-core: gsp: retain debugfs logs on
+ teardown and capture logpmu
+To: =?utf-8?b?QWd1c3TDrW4gUGVyZWlyYQ==?= <agustin.pereira.ro@gmail.com>,
+ "Danilo
+ Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>, "Alice
+ Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, ojeda@kernel.org,
+ gary@garyguo.net
+In-Reply-To: <20261202015304.152927-1-agustin.pereira.ro@gmail.com>
+References: <20261202015304.152927-1-agustin.pereira.ro@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:04:37 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,119 +53,123 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
->
-> On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
->
-> > I think this is clearly where the divide is. I'm with Christian here,
-> > the exporter allocate the resource, then it owns the lifetime of the
-> > resource. In order for it to have complete ownership of the lifetime
-> > of the resource it needs the ability to remove the resource from other
-> > users (i.e. importers). If the exporter wasn't to free some pages, it
-> > should have all the information necessary to do so but traversing a
-> > list of places the object has been imported and a method to forcible
-> > unlink it from that side.
->
-> If you change iommu mappings without telling the driver you will
-> create data corruption as new mappings can fall to places the device
-> is still doing DMA.
->
-> The driver MUST be involved in any reclaim/move/revoke process and
-> DMABUF already has APIs for that. Managing this lifetime is one of the
-> main things it does.
->
-> I don't like this notion we can trust one side more than the other, it
-> isn't like the exporter drivers are amazing clean things either. There
-> is a reasonable level of nannying..
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: unaligned stack slice in
+  PmuLogBuffer::capture_event()
+- [Medium] gpu: nova-core: RETAINED_LOGS KVec memory leak in
+  DebugfsRootGuard::drop()
+--
 
-This isn't just about trust, it's about lifetime and ownership. If the
-exporter owns the resource, the exporter should have all necessary
-information to invalidate the resource and give it back to the system.
+commit de98d34f69a2abc89f1f11708b2ef5d8075d83df
+Author: Agust=C3=ADn Pereira <agustin.pereira.ro@gmail.com>
 
-> Importers are expected to unmap. I think we have to consider any one
-> that doesn't to be broken. You can't fix broken with more broken
-> things like force DMA unmapping and hoping that there is an iommu,
-> then hoping no corruption happens to crash the system.
+gpu: nova-core: gsp: retain debugfs logs on teardown and capture logpmu
 
-But we should allow the exporter to tell the imported to invalidate,
-wait for a response and then have the exporter free it. What the
-importer does in the invalidate is up to it, but the exporter controls
-the resource lifetime and any things bound to it. If the importer
-fails to invalidate the resource then that is a clear problem. But an
-exporter can at least control all the mappings for the resource and
-tear them down without leaking things.
+This commit moves GSP-RM logging into a dedicated gsp::logs module, captures
+PMU UCODE_LIBOS_PRINT events into a debugfs logpmu buffer, and adds a
+keep_gsp_logging module parameter to snapshot and retain non-empty log
+buffers in debugfs across probe failures or device unbind.
 
->
-> I just saw someone in drivers/media do the most insane thing with the
-> new DMA API, unbelievable. No matter what we build someone will find a
-> creative way to abuse it.
->
-> We need to have a 3rd party "Switzerland" if you want to keep this
-> direction that limits the exposure of either side to the details.
+> diff --git a/drivers/gpu/nova-core/gsp/logs.rs b/drivers/gpu/nova-core/gs=
+p/logs.rs
+> new file mode 100644
+> index 0000000000000..9044315f18db9
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/gsp/logs.rs
+> @@ -0,0 +1,450 @@
 
-If I had rust for this I'd be happier, but we don't get a switzerland,
-but we should at least be speaking in terms of ownership and lifetime
-of resources and what can reasonable be defended against.
+[ ... ]
 
->
-> > I think I'm still with Christian though. I think you need to export a
-> > "dma-buf" with a list of supported both platform and device specific
-> > types that it can be imported into.
->
-> This was the entire idea behind the mapping type series, it came out
-> of Intel asking for support for ualink.
->
-> > for dma-buf the import meta-data is the struct device, the output
-> > meta-data is a mapped sg for  that device.
-> > for PCI P2P, import meta-data might be just the PCI address of the
-> > importer, snooping, atomic access?, maybe we validate it can be
-> > reached, but then we return PCI BAR + offset/length lists.
->
-> No, the output is always a dma_addr_t, the dma api natively supports
-> P2P. You have to decorate it in a special flow to make it work.
->
-> Also nothing uses PCI BAR + offset/length. If you want to make that
-> you can in your own "Switzerland" <shrug> but it is an unnatural
-> interface in practice.
+> +    pub(crate) fn capture_event(&self, contents: (&[u8], &[u8])) -> Resu=
+lt<usize> {
+> +        let total_len =3D contents.0.len().saturating_add(contents.1.len=
+());
+> +        let header_len =3D size_of::<UcodeLibOsPrintHeader>();
+> +        if total_len < header_len {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        let mut sbuf =3D SBufferIter::new_reader([contents.0, contents.1=
+]);
+> +        let mut hdr_bytes =3D [0u8; size_of::<UcodeLibOsPrintHeader>()];
+> +        sbuf.read_exact(&mut hdr_bytes)?;
+> +
+> +        let hdr =3D UcodeLibOsPrintHeader::from_bytes(&hdr_bytes).ok_or(=
+EIO)?;
 
-Okay maybe on that one we can give in, I do think path + offset/length
-lists might make sense for things like NVLINK/UALINK though were there
-is more arbitrary path to the resource than just what is CPU visible,
-but maybe dma_addr_t can encapsulate that, but for some things it
-might still make sense. A lot of this ends up being just "path cookie"
-+ offset/length pairs of arbitary address that make sense for that
-path.
+[Severity: Medium]
+Can UcodeLibOsPrintHeader::from_bytes(&hdr_bytes) fail with Err(EIO) on
+valid events because hdr_bytes is only 1-byte aligned?
 
-> Even the P2P permitted placement selection shouldn't be open coded in
-> drivers, this is a bit tricky to do well and none of the DRM drivers
-> get there.
+UcodeLibOsPrintHeader wraps rpc_ucode_libos_print_v1e_08, which contains
+u32 fields and requires 4-byte alignment, while FromBytes::from_bytes()
+returns None when slice_ptr.is_aligned() is false.  Whenever the compiler
+places hdr_bytes on an address not divisible by 4, capture_event() rejects
+valid PMU print events and fails the KUnit tests.  Using
+UcodeLibOsPrintHeader::from_bytes_copy(&hdr_bytes) avoids the alignment
+requirement.
 
-Because nobody has written the code to do it?
+> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/n=
+ova_core.rs
+> index a8f6dc22057be..028e368f1b831 100644
+> --- a/drivers/gpu/nova-core/nova_core.rs
+> +++ b/drivers/gpu/nova-core/nova_core.rs
+> @@ -35,11 +35,52 @@
+>  // TODO: Move this into per-module data once that exists.
+>  static mut DEBUGFS_ROOT: Option<debugfs::Dir> =3D None;
+> =20
+> -/// Guard that clears `DEBUGFS_ROOT` when dropped.
+> +kernel::sync::global_lock! {
+> +    // SAFETY: Initialized once in `NovaCoreModule::init` before driver =
+registration
+> +    // and cleared in `DebugfsRootGuard::drop` after driver unregistrati=
+on.
+> +    unsafe(uninit) static RETAINED_LOGS: Mutex<KVec<gsp::logs::RetainedL=
+ogEntry>> =3D KVec::new();
+> +}
 
->
-> > for iommufd, import meta-data is the iommu_domain, the exporter maps,
-> > and hands back the correct table of addresses
->
-> FWIW it is a huge pita to make things work like this inside iommufd
-> and if it gets messed up then iommufd will explode in a bad way.
-> It is so much easier to feed through phys_addr_t since we already have
-> this infrastructure.
+[ ... ]
 
-It's easier, but you don't respect lifetimes then.
+> +/// Guard that clears retained logs and `DEBUGFS_ROOT` when dropped.
+>  struct DebugfsRootGuard;
+> =20
+>  impl Drop for DebugfsRootGuard {
+>      fn drop(&mut self) {
+> +        // Drop retained `debugfs` scopes before removing `DEBUGFS_ROOT`.
+> +        RETAINED_LOGS.lock().clear();
+> +
+>          // SAFETY: This guard is dropped after `_driver` (due to field o=
+rder),
+>          // so the driver is unregistered and no probe() can be running.
+>          unsafe { DEBUGFS_ROOT =3D None };
 
-> But if that end up being the only thing that we disagree on then fine,
-> but no giving it directly to any DRM drivers.
+[Severity: Medium]
+Does RETAINED_LOGS.lock().clear() leak the KVec backing buffer on module
+unload?
 
-Most likely DRM drivers or any exporter will just want to add it to
-the mapping list and call a generic iommu interface to do the work.
-The big thing being they can control undoing it later.
+KVec::clear() truncates the vector to length 0 and drops its elements in
+place, but keeps the Kmalloc capacity allocation.  Because RETAINED_LOGS is
+a static item, its Drop implementation never runs when the module is
+unloaded.  In addition, because NovaCoreModule drops _driver before
+_debugfs_guard, unloading the module with keep_gsp_logging=3Dtrue unbinds a=
+ll
+active devices and snapshots their logs into RETAINED_LOGS right before
+DebugfsRootGuard::drop() clears them and leaks the vector buffer.
+Replacing the vector with *RETAINED_LOGS.lock() =3D KVec::new() will drop t=
+he
+old KVec and free its backing memory.
 
-Dave.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202015304.1529=
+27-1-agustin.pereira.ro@gmail.com?part=3D1
