@@ -2,91 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9CA606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0597C606A327
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4xJC7+P
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nYVfu/yK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B576112090;
-	Wed,  2 Dec 2026 10:15:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD56F112094
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:15:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 938BC4074E;
- Wed,  2 Dec 2026 10:15:16 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796206516;
- b=lGXZo0e5kF9EX19j4yh7bQpBC/3KOXMrtiuDPQOP0gOhzVwV3HMRBDcJPCfu23Y6MifE
- qYzhHi9yzNd99BCV8OnwtrTkQo5mpQIbk/lgoX4nFJNiEZx6KmtmQZg9EbCnGoRx/2jks
- TCV1T+yvZ0vc8ZWzBoR1Uzh3/U0KzpZ6AQdCOclay7kSOTyQv9wC5RGDTqEGzwOv/WgSf
- ZO7bQU1UxzC839BA+itp7BtSINkTs4M/FuHkDrSqxUPGPH/Z9BcgaBw79XW3q4Q45GWaW
- Kz/7Ja+YIdqnOthVr4HltC6b28KwPcnTbr/Yaymb636XigPUMAw4cYgTWujpni6zdRQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796206516;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=qN38/tfbERZI7bGLQmYoykoqooEVLYPHYuqrQzjbju8=;
- b=PAzBljIrrXHmgXLnmcgwWNNTb9eCKdx3xdGxIleO5LCh7KTdLtzJt7nuNvMykCqTSbLd
- FRwPRDqWDnliDloWrnSSvpSbsrqHvJlt2X5JVX0aFshctfYeq6BnmZjJCPq/TQomru620
- KJe9Bn6QhNL4bL8o5MRsfl4gPI62dvACMwu5xOYPF8Ii95SBszz4HMAoLVUpx+Gxmul5g
- LGebsg5HImiW6Z1Vku5WUq17Cg0DVsQ4/Dr3Y50TiAcn5PqKh/wj67Urg6GtNHfzve4Y9
- +u8DPx1Nax+9ukjcC/eysFxndgaR/0icfqWS+Z7HSI1V+l6242o0/QHHRK5kaZnmjcQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 205501F0092F;
- Wed,  2 Dec 2026 10:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796206516;
- bh=qN38/tfbERZI7bGLQmYoykoqooEVLYPHYuqrQzjbju8=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=P4xJC7+PqTcZ/aV421ONIKfO4YekxdXy8qiYerF550PqeZob9AX0QnLPvbbVJF4ZI
- eTWEDLsRfnRq7WjjiKXBZyXIt2wSH6EcREosLd5j6x9Qy0uVOqsplNHPKYqKTmuC1a
- u/bLkJyv9wHfQavjnytvpdD7hyLwKqxysLe10JDCLPZ6GRActQw5lQslDZXLF7qzPr
- S18SFVuvI6oxXubC7AbiY2ZJqF42bZlfaP776nhN7jofXn9EaUI1SJlJSwUfiv75Ki
- OBhM5qRXXkCIaGG9AjgUF/G2sld7KTrrPNavrKoqJRN1ENLuy+zPffQzI5nm2zeh4b
- JxSBon6jDWKGA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 6ECE74F380;
- Wed,  2 Dec 2026 10:15:05 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 10:15:05 +0000
-Subject: [PATCH v2] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
- timings preferred
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63E0510E00E;
+	Wed,  2 Dec 2026 10:17:27 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012008.outbound.protection.outlook.com [40.107.209.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5910410E00E
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:17:21 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g6OvyMX7GYLVLcoh7HawRZ97iXoqS15ZEkIcLmOliTkKfNyhpO/UMGg0ek8Yz7GvQL/BoGfeM9GSlNyEpvOf8GTHelZKDkM05Bkc2bGFMyZ6EJsIuCyMrXFWC79Ms6YaVnDsFS/ZjzD0ObUbHpnUS28ZiOR4HIi9cqQWN9LNukrXo/c/DYpMeMjtr5mYkQMNStvIHB0dEAqgSaQvh1DZ26y2h6yBsroqQICLmTES1BnpaQ+L/n3bSCjFpbwoAU2mPjFf+EQK99ej002MSU6uZg7HKSQzLeoCopJrdfp0KcYIzjlH9bVPdc/KCtE8O8oRTto7yaunZ3bKOI0RVwfr/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5kuevGjRVQKWfyII8rLIb0sMIv0CPpHU72QWyz4ZFfY=;
+ b=kKDhBcAsPE1rzwkzDt6vDXdL9l0lzaUgY6IePxexIsKlsGihQBGy634QaVwdn8uGyMQmRFfM5vuutalMYhKQF9dVI47RVE1j7qcrGcvg3h6YR1CaXooIO+ozPFrzvqbkfOcy+f9ACFlNpOg0IwyhvHGE0N1eXL00EHkBtcwPQcPrv38yhwwB7V4jToa0U4azj3XD4ht52egyPtqNlAFL38hRJ01XicbZdmukoFnD5rdupD9EQ8Zoh/yREafShu9Wac1lflZuIVTUrYkywBFW1hvl4tr2DSzfCdOvMK767FpqHaUH10936ofJM5MQmH1VFJgeH1rZ5ELEkBkOKTKKNg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=collabora.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5kuevGjRVQKWfyII8rLIb0sMIv0CPpHU72QWyz4ZFfY=;
+ b=nYVfu/yKKig7VG9h03k3PLnDQvQOomonG+/pSuc/qY2PriC1vaRKU53R0TyTIi2wBqsteUWSF/U4rzEDBqufDNDbxmFsA+LJeE2FqmoT9Tz1JVaa+JTsX6gPe2r9ezvTcXnm8FR+6YP7OG1ZVrXzgn0+xAa4Z5eUOjc5X33Hnnc=
+Received: from CY8PR12CA0017.namprd12.prod.outlook.com (2603:10b6:930:4e::19)
+ by CY5PR12MB6478.namprd12.prod.outlook.com (2603:10b6:930:35::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 10:17:17 +0000
+Received: from CY5PEPF00000E78.namprd02.prod.outlook.com
+ (2603:10b6:930:4e:cafe::a6) by CY8PR12CA0017.outlook.office365.com
+ (2603:10b6:930:4e::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 10:17:17 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY5PEPF00000E78.mail.protection.outlook.com (10.167.247.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 10:17:17 +0000
+Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 04:17:13 -0600
+From: Honglei Huang <honghuan@amd.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
+ <odaki@rsg.ci.i.u-tokyo.ac.jp>, David Airlie <airlied@redhat.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>
+CC: Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
+ <olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
+ <dri-devel@lists.freedesktop.org>, <virtualization@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, Honglei Huang <honghuan@amd.com>
+Subject: [PATCH v11 1/4] drm/virtio: add VIRTIO_GPU_CAPSET_ROCM capability
+Date: Wed, 2 Dec 2026 18:16:55 +0800
+Message-ID: <20261202101658.1209083-2-honghuan@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202101658.1209083-1-honghuan@amd.com>
+References: <20261202101658.1209083-1-honghuan@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NzQ6CMBCEX4Xs2ZrdAmo88R6GQykLrOEvLRIJ4
- d0tcPX4TWa+WcGzE/bwjFZwPIuXoQ+gLxHYxvQ1KykDg0Z9I4pRleLH1ixSqumulkSjwvRhEVO
- kqkAIu9FxJd/D+cpP9p/izXbaRXujET8NbjlOZ9p7p18j/fHPpEJsEtaWUrZxldWdkfZqhw7yb
- dt+fp8Xd8QAAAA=
-X-Change-ID: 20261130-displayid-t7-y420-058c00501fb0
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@intel.com>, Yaroslav Bolyukin <iam@lach.pw>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796206505; l=2821;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=dV2zBzlrwIYVsrEcW/96Wl0Gn4EtXwDelyH+vezDAFA=;
- b=lmEha81BG0VyogoUdthfW2WK6on2AxZOJfnNmcWFCMFJn/wP3dIkcgT0eIJCcUY4954yx1C7i
- LQRPmBETwQqARGBCk6sIy6Cm1pfNMFXywpCq1iuK1k4pfL8122gJSKH
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E78:EE_|CY5PR12MB6478:EE_
+X-MS-Office365-Filtering-Correlation-Id: 31feaa94-d34c-4f98-851c-08df505d713a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: CuJcc+AfbPE4hBc+hhrsY+ndHEeyzxfyygQa1QysJxRlL3ajCom3k5R1a4GDO5aeQiwnfdaS3uTLCjpbmdIBr9KgRG8IWguxJEUBJOcRMqRT1SRKncXOI0Mx9r81xve9vsoDZ/88YlWxmHWVgyb+hbEtAUlTKVW4XszfErFJ4a+x9L/GJR5cVPr+aIR+G9R8pbu+DnidMV1BDw066x3iq2TUXxB0gn7O8Bzbdmiv8P3y1z2opBsNsvc4dGuWID2dfOK+qXQRJ6YWT/lz+8zh5NHI5bSkoUn/DjfXzw3/q1TVF5CcX7v7AGV0tGzNkdIJ9gAgZLekSbna+7EdbmNeNVhPi+Nd9AXG8VAkU3HoUEQwaBpPopxLJzt+DI3guA5PudBE7MxFfcdivvlTp2/bXtTJbmkZlG0nfBFJi1M2jboca93CNzvqtNpN/BRIaPkarj13wpn4+SyA7NN6seUo5rbQ1z2evwofNlsroTOmnwdXOMMNgwkNsHoZ3TXnC7GzfVNfLjd+nn7b5juwLljyzRaNJwsY+husRZ93irMP5bJ5a1iL1CuUX9MJ9vS4idoxf+6GVODXIMFcAaKDbNEDvFkpa6BYS9k/y37sjYNFTIXeahCsxTiPJrPMbhgDFblAf+PQYy9sVtmxV5mYVBqGPLGP+jymQgk3UqV3soRkTEMbATjmy+jqyPGOrf5gDp6ZjYaWogZbcBQeqDLdiWCHIA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: NzXVctZRRqYbExwZ+MqIUKhkVM+XDNgy2d+MBS7ApmVr5jratPslDNNkyUl2SdWCY0iIU/ERHjFoOD5+SRlopj/ah0CQI3C6ouG4cP7qdQXsjBn68QbAuCU+qmCeR6dlKflKDKHJ9zboALbNq8NTpB4BcrA7OzGDItySNFX0wwfV05YHNWmY9QxMyUOf2RljBu++c6MM1Vj3hngeG6Cr6adwxvxcNVG+DZDxoBixqWg+cgZs4duOhHojlUkdhPakaMREzGm8QXunJZ3YyuHRTApLy6eSnlF+fVWw+vHQtnV7IuqGsYWexF0JmBhfohfY6/tbeQ8mwFozAYcRzlz4Fi2GmecUGuU8/AZgFocObFK1ZXLUT/7bKROblAt1LxI+PsCRQfj8i2KnIqJgVl2oB+wueg6cW9pPJaRAouEtUKnhAd4nqKENy4Vpto0YJcdz
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:17:17.0865 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31feaa94-d34c-4f98-851c-08df505d713a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E78.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6478
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,83 +108,61 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Add a new GPU capability set VIRTIO_GPU_CAPSET_ROCM to support ROCm
+compute workloads in virtualized environments.
 
-In a DisplayID Type VII timing data block of revision 2 or later, bit 7
-of the timing options means YCbCr 4:2:0 support, not preferred timing.
-Only treat it as preferred in Type I and older Type VII blocks.
+ROCm (Radeon Open Compute) is AMD's open-source software platform for
+GPU compute and HPC workloads.
 
-Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
-Cc: stable@vger.kernel.org # v5.18+
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+ID 7 is already used by the OpenCL capset (VIRCL), and gfxstream's
+rutabaga_gfx has already claimed IDs 7-9 ahead of any spec or kernel
+header update, so ROCm uses ID 10 to avoid a further collision. A
+matching virtio-gpu specification change is in progress to register this
+assignment.
+
+Also add the matching VIRTGPU_DRM_CAPSET_ROCM alias in virtgpu_drm.h for
+consistency with the other capability sets exposed through
+DRM_IOCTL_VIRTGPU_GET_CAPS.
+
+Signed-off-by: Honglei Huang <honghuan@amd.com>
 ---
-edid-decode reads bit 7 the same way. Local KUnit case: a Type VII
-revision 2 timing with bit 7 set was preferred before and is not after;
-Type I and Type VII revisions 0 and 1 are unchanged. No such display tested.
+ include/uapi/drm/virtgpu_drm.h  | 1 +
+ include/uapi/linux/virtio_gpu.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-If "drm/edid: Add the modes of CTA Type VII video timing data blocks"
-lands first, I will send a new version that passes the revision there too.
-
-Developed with Claude (Anthropic), which wrote the code and commit message; I reviewed it.
----
-Changes in v2:
-- int block_rev, check the revision before the flag, Cc stable (Jani)
-- Link to v1: https://patch.msgid.link/20261201-displayid-t7-y420-v1-1-da4e2c15ec3f@gmail.com
----
- drivers/gpu/drm/drm_edid.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index b8f882a17c8f..93e7b1fb8e46 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
+diff --git a/include/uapi/drm/virtgpu_drm.h b/include/uapi/drm/virtgpu_drm.h
+index 95587e12aed..9b886e9772a 100644
+--- a/include/uapi/drm/virtgpu_drm.h
++++ b/include/uapi/drm/virtgpu_drm.h
+@@ -170,6 +170,7 @@ struct drm_virtgpu_3d_wait {
+ #define VIRTGPU_DRM_CAPSET_VENUS 4
+ #define VIRTGPU_DRM_CAPSET_CROSS_DOMAIN 5
+ #define VIRTGPU_DRM_CAPSET_DRM 6
++#define VIRTGPU_DRM_CAPSET_ROCM 10
+ struct drm_virtgpu_get_caps {
+ 	__u32 cap_set_id;
+ 	__u32 cap_set_ver;
+diff --git a/include/uapi/linux/virtio_gpu.h b/include/uapi/linux/virtio_gpu.h
+index 4f530d90058..e22049835e5 100644
+--- a/include/uapi/linux/virtio_gpu.h
++++ b/include/uapi/linux/virtio_gpu.h
+@@ -321,6 +321,7 @@ struct virtio_gpu_cmd_submit {
+ #define VIRTIO_GPU_CAPSET_VENUS 4
+ #define VIRTIO_GPU_CAPSET_CROSS_DOMAIN 5
+ #define VIRTIO_GPU_CAPSET_DRM 6
++#define VIRTIO_GPU_CAPSET_ROCM 10
  
- static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
- 							    const struct displayid_detailed_timings_1 *timings,
--							    bool type_7)
-+							    bool type_7, int block_rev)
- {
- 	struct drm_display_mode *mode;
- 	unsigned int pixel_clock = (timings->pixel_clock[0] |
-@@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
- 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
- 	mode->type = DRM_MODE_TYPE_DRIVER;
- 
--	if (timings->flags & 0x80)
-+	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
-+	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
- 		mode->type |= DRM_MODE_TYPE_PREFERRED;
- 	drm_mode_set_name(mode);
- 
-@@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 	for (i = 0; i < num_timings; i++) {
- 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
- 
--		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
-+		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
-+						      block->rev & 0x7);
- 		if (!newmode)
- 			continue;
- 
-
----
-base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-change-id: 20261130-displayid-t7-y420-058c00501fb0
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+ /* VIRTIO_GPU_CMD_GET_CAPSET_INFO */
+ struct virtio_gpu_get_capset_info {
+-- 
+2.34.1
 
