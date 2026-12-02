@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4957B606A689
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7C7606A6AF
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x6L4I1F6
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=gMjQzDSi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCA6611244A;
-	Wed,  2 Dec 2026 18:37:24 +0000 (UTC)
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D10C10E844
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 18:37:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92D8610EAC1;
+	Wed,  2 Dec 2026 18:37:29 +0000 (UTC)
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CC90610EAC1
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 18:37:22 +0000 (UTC)
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfmhC73T5z8v6V;
- Wed, 02 Dec 2026 19:37:15 +0100 (CET)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfmhJ0Fj6zKnyr;
+ Wed, 02 Dec 2026 19:37:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; t=1796236636;
+ s=mail20150812; t=1796236640;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=O7Wi1etGNUVIdurKEPzA6gorENn4qVeeea4blBWClKE=;
- b=x6L4I1F69onfpBz4uVdRQCDyiws/ZU91gW8FrHi8NPV4FlfmRNdwyBtmHNwk45Rb6bZGRt
- qT7xCUiw66hRqJxnhMLFJLcLjxPZQRGxNPJ6lK2qDhKP84DuXu6MiKp0YveXqyRkGgLZ2n
- BGK+Dwjw+LOQaWKDOxReLuPuLfiSmUu7vTE2sTp6Ue1EEM61rmbKSghZIbIRRTYbZ4HT5R
- dE9lFXo/xxE7xvj8AS75oj6YGb45AXz2I77X9yNaEYN4n38cUZvGw+8kAxkfiGHJYO08ue
- XXLoqp+JCJeERn9KPNYGDAjLM+XNFXe5OCbsBlqbJKrCJw2zSzJP6s0tnGoTPw==
+ bh=JYLA0Ke+3sJbrc3iCXNlYk5gEYQZ5rzbc6XZp7sWvhk=;
+ b=gMjQzDSiCxDJPYYoNF9595PlLY0h1H3yL63IIkv46xoj3/0O0nrnm2NR4n0DNcYzvI7zcp
+ YW8PVJPUuhk+4WsnFKIO07/cwt6EFnzbwzqXHDMCVrO5420Dohtcngb7P3M9dTwwpUmzMx
+ fibAfwUaAmb+6oTH9BFlGmoKyQdSyHcC8w0MXX1UQzbhHXufpGicdX5xUY0difwwICdOVL
+ Uj+0Dj7U4/nzFEFluD1F8ZVdKr1CuXZ2FluE4AYlj177mq1i2wykhP3W4Ht29NdF3/QKX3
+ zoc8aeYdy3kjP8nD+13X96sctG2cvhXhtLw3DbchX1AMtoFsXZPKeiCS1KKOHw==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Wed, 02 Dec 2026 19:37:04 +0100
-Subject: [PATCH v5 4/7] PCI: Add QEMU vendor ID
+Date: Wed, 02 Dec 2026 19:37:06 +0100
+Subject: [PATCH v5 6/7] rust: completion: add complete()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-4-f7d23d6dbe20@mailbox.org>
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-6-f7d23d6dbe20@mailbox.org>
 References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -60,15 +60,15 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=1050;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=2193;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=AhjbnhWED9YTAm36AFg3tiJVQOaIEb7KUxSljsy47ZQ=;
- b=dUBTK7ZQ2NLsm7kbRErjS1/9Jdj2LVrd3MyJYYXxHMCUu9261WOGVjmHlb6KQ7rINJSXpJXpD
- 5h37fNYvxyzCbzo02cYSiJnPfdiMxpWKVPLLStL+8XXd0+Z4jfkg2MV
+ bh=MmZZ4ucMvHvyA1WZaAxJGpnj2dLJzfqKfaM3nwSeBm8=;
+ b=KmCiywcd4mBe5iB7W3cCrBCBlZzI246Hzsb9cMyBCcy8f5HyHyHYT+FsdxApZBTBRJw9BwN5v
+ aiXophXkAczDQ1Gf2MB96y2hBP2Bx+1ce1NQbvLlnFajUKq5TbhUGUj
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-ID: abd32d3a472763ce323
-X-MBO-RS-META: rbmmweh688eka56yeztgez5of1muy5ao
+X-MBO-RS-META: 5oyxner753jjn6xjaao59ygrntzzhq3t
+X-MBO-RS-ID: 5616536fb33e0742007
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,34 +88,54 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QEMU's emulated PCI devices that predate its Red Hat vendor IDs (stdvga,
-bochs-display, edu) use vendor ID 0x1234. It is not registered with
-PCI-SIG, but it is a de-facto QEMU ID matched by more than one driver:
-`drivers/gpu/drm/tiny/bochs.c` open-codes it, and the Rust EDU sample
-needs it too.
+The initial completion abstraction only added `complete_all()` and
+`wait_for_completion()`. `complete_all()` marks the completion permanently
+done, which makes a single `Completion` unsuitable for signalling the same
+event repeatedly: once `complete_all()` has run, every subsequent
+`wait_for_completion()` returns immediately without waiting.
 
-Add `PCI_VENDOR_ID_QEMU` so these drivers can share the definition.
+Add `complete()`, which wakes a single waiter and increments the internal
+counter by one. Paired one-to-one with `wait_for_completion()`, it allows
+the same completion to be reused across multiple cycles, e.g. to wait for
+consecutive DMA transfers to finish.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Suggested-by: John Hubbard <jhubbard@nvidia.com>
+Acked-by: Gary Guo <gary@garyguo.net>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- include/linux/pci_ids.h | 2 ++
- 1 file changed, 2 insertions(+)
+ rust/kernel/sync/completion.rs | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 030c86dd6d67..cf384fd96f6a 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -1754,6 +1754,8 @@
- #define PCI_DEVICE_ID_3DFX_VOODOO3	0x0005
- #define PCI_DEVICE_ID_3DFX_VOODOO5	0x0009
+diff --git a/rust/kernel/sync/completion.rs b/rust/kernel/sync/completion.rs
+index 1771bfc0ade2..d8150b7b0acb 100644
+--- a/rust/kernel/sync/completion.rs
++++ b/rust/kernel/sync/completion.rs
+@@ -90,6 +90,17 @@ fn as_raw(&self) -> *mut bindings::completion {
+         self.inner.get()
+     }
  
-+#define PCI_VENDOR_ID_QEMU		0x1234
++    /// Signal a single task waiting on this completion.
++    ///
++    /// This method wakes up a single task waiting on this completion.
++    /// If no task is currently waiting, the next
++    /// [`Completion::wait_for_completion`] returns immediately.
++    #[inline]
++    pub fn complete(&self) {
++        // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
++        unsafe { bindings::complete(self.as_raw()) };
++    }
 +
- #define PCI_VENDOR_ID_AVM		0x1244
- #define PCI_DEVICE_ID_AVM_B1		0x0700
- #define PCI_DEVICE_ID_AVM_C4		0x0800
+     /// Signal all tasks waiting on this completion.
+     ///
+     /// This method wakes up all tasks waiting on this completion; after this operation the
+@@ -105,7 +116,7 @@ pub fn complete_all(&self) {
+     /// This method waits for the completion of a task; it is not interruptible and there is no
+     /// timeout.
+     ///
+-    /// See also [`Completion::complete_all`].
++    /// See also [`Completion::complete`] and [`Completion::complete_all`].
+     #[inline]
+     pub fn wait_for_completion(&self) {
+         // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
 
 -- 
 2.54.0
