@@ -2,50 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01866606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 05:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC14F606A323
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 05:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JqFmEodJ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=deV2T77C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3B7E110EA9A;
-	Wed,  2 Dec 2026 05:27:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4231510F7F5;
+	Wed,  2 Dec 2026 05:27:17 +0000 (UTC)
 Received: from SJ2PR03CU001.outbound.protection.outlook.com
  (mail-westusazon11012023.outbound.protection.outlook.com [52.101.43.23])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B9D710F034;
- Wed,  2 Dec 2026 05:27:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 31C4C10EA34;
+ Wed,  2 Dec 2026 05:27:10 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=blcvHSTYvgkPOaK1OFVsMWMh3R7fU+EJ7xLPtcXhlMDUEh0ji6DQOs1clooPQ/po9Rlo7O5ljkR3mu7d9DiZ9hlob6mj4mjAWMYFofUhyDHyfiCZIYQYLVXkIFp8TiOvQsmw7OHmp710zXCUOvFqV+GihiUR/pF0c1Vp5WCHHuy4jMtbMizLfe4DBMVEy4YbqVsu8AO81nBBAUHE564sbgdWBw9uM2RErtrDXGpeuZOMLAcETuAp1jAU3yN+Q7uVOxXuNZgSbQyw3k1bOb83yvL/K3Cn4khXmNRoAC8KcS4slD3Rv1b1lRzQpfQVq7xG6ukBGsilJNdYyqA8+Jr8xA==
+ b=sZ0aJubYS9dfo8TR+9XAasy6Q+lyPZFE6QggMz6pLLYI5IJ4RM7ffI5NgjhUQP/LteqOLSCsO36CfhgIcT0BiYm49U4PF4uF4HFiB7Rx+RPRXtEVNoO8V+aCLkkiscUfslTLEwBD/2tZJc3GOSrUHN0AXNI61UjqWzaZ+FqeUKKb/+GR23tbx5/btZ55cXqVVpiYmaEMfztyS/i6intNOxusFQDJTYj42S2T7ZRmLnOg+9y2CjkJww899dGKYHvGTg6PyZH5yeXZ8QQqefIE3QQToKnANROGvnvJPawAbAdFzkNIu3tcRcnxd2ZpU920tAWC4sJmV8tOC04nr2SU9A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z8hMwHblv+Jqh/NQ84nn2LGVkBYSPDccHhBhwAusnbE=;
- b=RNnJwa5TfOChSA3e3ZiOenDUjCMDVF/CWtiApvzTfoPDijXihjBA6LYkn9TIVRVQUeX7LvtXnRPoeNZL9r4GztXI/3lIRef08kfqktHmWczAytw2yGsY7agGAdDyLXMkc4Kpo8cBDwTu+jpaVzCVj90etIuYxp3b5iNhx1HGLAuPt6RR03Eh3efSQUPgBPAGlF6T3JUnxW84KlwIyvGvhW9JD/JpvapHa1Y3H+8xbMwgtVUijH7uyvfNM8G9uU7TkKKj7iqqzR/cP3tWoi/dsSjthYye8u1a/pLdzp373QYd0sU5K4coO7iDzwIcsG5LByOONZLIa+RvsNeDAZJffA==
+ bh=pHrYgFe28+OIrO1VV07JTS5fwkO4hDGS1o/s4baZstM=;
+ b=vGLChtVnhGoj/EnDaXg0kjFdbMDoWtE4pJ4acTC2hJtFyAxUgUWHJXsFHaryMPmPC6MetMkEMxdqqtitUYsMlkg97Pv9oJNnNfiyjSG42oDTNx95Hu506R+0OU0b/0FuBYL9Dp1pu4gVaQzF3slJd0D/hYoMZUODyeMsnB33cEY+fmFrTW0Yvhp0fpZmojF3glg1YAwtf7GaQsWsiWjObgtYYqZXoDQZsNSJx0Ulej4LwiHQ32QtnJv9VTT4JgM16FjXEpYPlNGqa5iWYrjncwbCgXxsejokjdY89etpJLRa3FnD3m7lQzQcCCK5nKzmB6hqy3Wvg994lfHQHIQdmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z8hMwHblv+Jqh/NQ84nn2LGVkBYSPDccHhBhwAusnbE=;
- b=JqFmEodJYL70Qc93cMjdslwD/ZZVC5hIpwpGoFdf+apzm/nNCw78SV7WjhvbNrLEPk59AVy9bj85cbTXeGDTbB8FwRXYd+wS2qHqgaL3iIZjcu8BL2jReJJs9zdcM8EEQ/OlFgi5pf45hr3zxvB0YIfSKAhMNW/mihkFif1J6OC1tfv+K/1kGlflP1SaQppzh9AAXMDyMiJYvprQVrZOCifkDvqSYGiWXEBa0SzlmQTrzVbBo7V5lRcs9ju80vqCuP/W89wKSDD/AkP/5pXahsviqImOI1d9lSAM8H2v5Ef5an9hidOLf+o37p9Ny8zJEYUZdrssT75JLPvvJpb35Q==
+ bh=pHrYgFe28+OIrO1VV07JTS5fwkO4hDGS1o/s4baZstM=;
+ b=deV2T77C7zUjkwxOVeaguZXltZbMeCx1s/yBUYLWbCx/nGK/0b6ZpsgQV4s93HqH+Z0XPjv9s4HKmG2KLhuo9EGgE4RqwukgaN1l2GX7XekWD1wxphyHRoKOSXjxdYFdXKuM2BkrVQ7cLMPbQzozsXPBpKLIG7dlowr6WmTT3+wral32M2AtxPPMo0G3iqqWoL9NT+J5ZSBCp/W9+117soTIHgv+GQYc2hT3aZJtDI8wGTTbyzSZ1Tf+yb03AD27LOoh9traMi5Z7Clpa0LhZmbqdHYzCrOTBHWchp7uXq3AJcb8l30ZIfjIrUWrIGkMYqZMviqU3jOdD+VoD/3hag==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
  by BN3PR12MB9595.namprd12.prod.outlook.com (2603:10b6:408:2cb::13)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Wed, 2 Dec 2026
- 05:26:54 +0000
+ 05:26:57 +0000
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 05:26:54 +0000
+ 05:26:57 +0000
 From: Mikko Perttunen <mperttunen@nvidia.com>
-Date: Wed, 02 Dec 2026 14:24:21 +0900
-Subject: [PATCH 03/19] drm/nouveau: Add helpers for getting memory target's
- aperture
+Date: Wed, 02 Dec 2026 14:24:22 +0900
+Subject: [PATCH 04/19] drm/nouveau: Program aperture field where necessary
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-nouveau-gv11b-v1-3-758af3553ef6@nvidia.com>
+Message-Id: <20261202-nouveau-gv11b-v1-4-758af3553ef6@nvidia.com>
 References: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
 In-Reply-To: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -55,76 +54,77 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Thierry Reding <thierry.reding@kernel.org>, 
  Jonathan Hunter <jonathanh@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-tegra@vger.kernel.org, Mikko Perttunen <mperttunen@nvidia.com>
+ linux-tegra@vger.kernel.org, Mikko Perttunen <mperttunen@nvidia.com>, 
+ Thierry Reding <treding@nvidia.com>
 X-Mailer: b4 0.16-dev
-X-ClientProxiedBy: TY4PR01CA0026.jpnprd01.prod.outlook.com
- (2603:1096:405:2bf::12) To SJ2PR12MB9161.namprd12.prod.outlook.com
+X-ClientProxiedBy: TYCPR01CA0169.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b2::12) To SJ2PR12MB9161.namprd12.prod.outlook.com
  (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|BN3PR12MB9595:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38b74a90-fc7f-40a5-32d0-08df5034e03c
+X-MS-Office365-Filtering-Correlation-Id: 21c0e8be-d89e-40f3-34d6-08df5034e22a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
  ARA:13230040|1800799024|23010399003|366016|7416014|376014|10070799003|18002099003|22082099003|261009223027099003|261021121427099003|56012099006|11063799006|261021123027099003|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: RjCgQFfQcZ1zda3/7TGv7DaV/FZDron/CgMHCnDOI3K9wLkl8AShUjFz01s00LUTgpMZJ357MERHsImxq2HtPxLXnlpde4EHUbnLKuLhohsahmncH46XGVuwT/LIkj5fHNHwqjiLV9/fazJzUm9TpEmtBFBVqMGI1/mh0ZkXcUDfxCAgv2Tw1s0ECL9JRuyZSS/QziOGyFffEdOHSBxcfEdV/tCeGan67c3pjnNJwyFomaJ3aePM66Ryfq0I1XoOW4ZxcCpkDRRYHAWMHqCBje2jDFJaBXoxcptJeqjIyxtshL7hkmO05ApoOjsmiYd415hKB7gx3vmQLQK2qzHiArLdqB2Jfq8iuqAN69z/pgwN1pA2LLZ54F2givX/vfU5hzq4/TiKkUwlzTB1Uqfc8aQk9dRr+h4msv4T9dm0Ka9JBP1S4HvA30jxYTspwsxKIcVlt57FJPaUCgYWkGVJNthyOCPERh3jzIRR/AAUUr2ZThZFMO/xj4TCWx0ItFsMH/JqkuK3EYqtg2my63CpoS7ulxeUjVH+435KcB6Uu+M5P1LyOo7jMBeFNI2F8JupgSfsdQhfUV4uHtCN7SUQfWVAL/IODIA3PyTjPaFCVYeIs3qZNJbx73FWGRIy2rwAkTR8YYiDo4a37g1v/QWBClc9RyMhnv7aNUjtAZep0Ew=
+X-Microsoft-Antispam-Message-Info: b1vmt6swAlabp3OhiyjknPBhb2nxvJseGwa3N+3QIrzN7S+BmpKSCr1hTSrZcXe9iv4SuokSQ9oXmTts4lDXLHljoUqyuYtrZ/18EepJlJ/3e3ar1Gj3bddWzPW0JVXseofTuhMopTyXAvOXuhGZpDr1pl4UbB9He1H0SVGAF1GHU5k19of7qh4w0J988aYl63HmCnVvmt0Vwe71p5tOrXaQv8Mp4kOc1rbibrsSYXEQsWkxCZSV9p/jyfTd86Cvs7P3dYEkWdDfymUQcwwPnN65j4ckcho4JCLPOguW6CeV0neQk67c5RQ7Cbw6rZMH3aDbKbQabI08XgQZ1svuLokhQQoU81ApYtr85C0kyYzlwP8SvKdtsZmxrl9sflV9lD6pbq+l2TJrt97U625bAgIebe8KFBCP4+Xt4IhYfav7wknorcyyl21/+8rfe2F7PrCN6kPP7IBUAsUNgqYxGVnf/YqSEsmppfsZCPS/19Vlk79vmNFZp+gh0owBkqDOcqU1PtRO26w0924my1ww8tqorday1iM4SlVow15BIW9hD4rga30KTuyScreB8CU6zqTzrXXO5Oktmcpm+eRZI/K0EBGoWlZoWCdV81crZxElWxg97EdJD68YzHYDG/ozzmTWPCpBI53mS6aBV7gFcfsuAWB/yzrbTl2R6nuhJf4=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(10070799003)(18002099003)(22082099003)(261009223027099003)(261021121427099003)(56012099006)(11063799006)(261021123027099003)(10067099003)(261102123227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnRCMUk5MzA2ZFhuV3FwODd0S3RaanNtOVllNkRad0pOT0VPa0xPbzZmQVJE?=
- =?utf-8?B?RzVPdVV0eGxjQ1hGSFBYV1FuU0xmMDNmWFpxMW03d2xiNXI2bnljUm9XbjMv?=
- =?utf-8?B?QVhHN3M0dUtpU0EyNHlTNkFrZVpkbnBSdVFjK2piOGlyWE8ySXJ0dUlMZEZG?=
- =?utf-8?B?bW81MmxiYlFwMmNjdmdWdDBsR0FYKytHOVNYZm9pWThlTlJLcVg2SXFiRmhT?=
- =?utf-8?B?MUNFRjEwVTZOQ1dnVnNWbTBvR2N2Y3NUV1QvOEVpMGtMVmo0Uy9yQldYb3NR?=
- =?utf-8?B?RHhLSDlQeXVSMnVqQ2hxUGJXdDF4TGNnOGxLL1c3YTg4M3E3dWplQTgyT0Jh?=
- =?utf-8?B?aVAzQVdmamtqdGQ5aWVRTTJTa2EyS0VMbnR6YVRoaDZkdm80OWtxRDdtU1FM?=
- =?utf-8?B?enZ0NFJhQTN5ODlhbHVMT0xlc0tzTVp2YVBLLzk5R0N1L05CREpUaG94MWZO?=
- =?utf-8?B?aldFbEUvRGNwT0YvQmJvYVUyOUFPbEVrNWpHTmJXMitJNHQ3eVcyMHdoYWVy?=
- =?utf-8?B?ZUViUDNkbTQ4aXZtQmdpWWlOZzBQZEE2SEJhUmlRZWhSd0RBcEp3V3V4L0Rt?=
- =?utf-8?B?Ykx0aXNXRkdrS1prN0wxZlpOaWNEOHRmYWxkZUVjeVhFNGgvRVFqcWtiOEZL?=
- =?utf-8?B?TzhKLzk1Z1dKZzFqeUtKM2Zvb2FnZ0FZZ2RuNEdvTkZEWktuVjhwR0xtZFhL?=
- =?utf-8?B?dXlac0VEK1ZYcVBmNExDN01uOEVjVXlVcmZnLzdDOFl0WnBmZEg5Nnl6QUs2?=
- =?utf-8?B?TlF0ZTloZjRjb1RHWEdHd0FhMjBLMk5vc3lZd2V3aG5IcmkvMHVRdnVMNUwx?=
- =?utf-8?B?MlBBbGp0UlMzdW1qOEw1blpoc1UvdVBrQ1J3OUI5Ny9iYkhHbmZCRDFuL3VD?=
- =?utf-8?B?TFN1ekNaZlFCb05TRHdBRVhxc3BNREpBdEZqTnd3Z0lFUnREZ2hxL3ZCaWVV?=
- =?utf-8?B?WElmQVU1TndTVXZSSm1xblJuWlcrSk1ndlVSbXk4TFQrM29iZStDNUhxZWNE?=
- =?utf-8?B?V3BLY1ZoQlZOTGppc3c3L3orV2d5SWdNSmJJR29YYTVPK2Z3QXZEcnFGcDZ3?=
- =?utf-8?B?bHRuTmVBc2xqa1paNzlvUHNUNDg0cDB0Wk1naGs1ZExVQVdoVWtvcHpZVGw3?=
- =?utf-8?B?eUtVM3pjaFZWQzF6VXBuNk4wSTUvdFk4QWsrNEhGdFNaQVhqRDRlRGN5MmZn?=
- =?utf-8?B?R240aWVmLy9hWDRldk80MUJHSzBkTDRUQ2R1M0l2T3RPckRqeS9RcTdRaHF6?=
- =?utf-8?B?ZGZRUFNYMEI1dG1CdmxoQ2RmbnA0TENWM2c2R0NoSnhyNmRhYm9UZ0dzTll4?=
- =?utf-8?B?cFYwVS9zRit1SnpMQ21wSDhkYnM0dnRkU0Q5OFZyeGpHdlVVQnlnYzZBaElP?=
- =?utf-8?B?NFNkUlo2L1g0TitzZ0lQckcyZG50WWRMODJod3grSzZTL21vaktYczgrUmdI?=
- =?utf-8?B?RlpsbHFxNHByK2VNbklPTG1nTFMyVUwrdGZuQXdLalE0aEhFNXdwdTFTUlA4?=
- =?utf-8?B?b0poVkN0dnFpeWxLaHU4dFFERHd4bDBZcHBrWExvYm84U0lVK2QzU2cveVQ1?=
- =?utf-8?B?SjQ2Q1Uvb2t0QWF0b0F3bTdqdWJPbjU0RUxwc2RQaGpPb1BVQzdFM20xdlVF?=
- =?utf-8?B?RmtBVjdkRUN4bG13NVlnQ2tRaG9ZWDJJSlRqNzBHR1VVb1VlbXJHN0I1YWJU?=
- =?utf-8?B?NFBKRVROdnp6LzZ2dGlUaVo1Nkk0L1c2QU1HWDFDWGpad1hCMTlPczFnY1Iv?=
- =?utf-8?B?SDNDUmMwZUg4MTNxYVA2em5lVHVyL0Z4NkNycWVIRVpyem40bEVGYVFqYXdm?=
- =?utf-8?B?dU1Mb2xsSjBiL0g3L3YzNjBxYnNBVXRXYVk0d1FwTUV0a01WUUdqMGdhUDlv?=
- =?utf-8?B?YUZoZ29zUlNqZHVkUy9RU0ltd1hKN0NlNzV6Y3BhMzNIeHNuVnRpek85TjBO?=
- =?utf-8?B?TjVjSHBWZW5rOWpTaU1NK1ZLSHk2bkJSL2t4UHdNUWN4M1FSc1FCblJVYjQ2?=
- =?utf-8?B?R1pQZVJ3elo3TmtxOTVRK0VoeXd4Tjhwd05BMzJKbzd6ZkROb2l1VDU2dHNr?=
- =?utf-8?B?Tnd0UEdDNGpGTmhVVHE1VWh6QXA4ZWRrMkhVTGhUVkExK0dwMlZOQzk3UWxK?=
- =?utf-8?B?RWgrZnVXZ29qSW84Vk11ZEZGNGpDVHYrNFBGSVh2ZStWbzhzVlAySmFRdFk4?=
- =?utf-8?B?b2tORFc0TzNWQ2srbUI1WkFSdWtLT0dDczgveU5raU9sLyttWHowbDBhUmVh?=
- =?utf-8?B?T09zZ3QzTjhENnoxUUZzdm5IRE0xV3dQUjE1Um5oOTZKRlFvTjljcDV5M25T?=
- =?utf-8?B?b0hCSHBIczUySDFKWHh5bDZjTUJORytVdVRDelR4eDluQi80ZnlKS0pQRno3?=
- =?utf-8?Q?kNHI8uYLnmwN0f3DWnk1BRlWIenGcIWw/LAMuKYnRTeb+?=
-X-MS-Exchange-AntiSpam-MessageData-1: jL+f9lrbOmP17A==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V3FybXQvWGpxMCt3S2QreDJ4S0hWeFcwNDA1ODBEZm5qbGVjYVAwRmhsaWcy?=
+ =?utf-8?B?Vjdka20vZndVeHMvZ3B1WVRyWDlMWWlzbXhVdy90R1FjdG5Vd2JVL09oMTFN?=
+ =?utf-8?B?cTJqOUtlSVZtUzRJaHZHMnA5emx4cFBYQzhWZDExSzZ3N3pTVi8xbnFzYVU0?=
+ =?utf-8?B?cHRtODBlcGYvWm9WT2M2RjVGVU1MQjJWUFJIa2RlUHB2VWkvdWxYbkpkNFdv?=
+ =?utf-8?B?Z2ZzY3dLOFZ5MEtEd2dEV0EzMjIxdHZvc1NKMjZJbUhWNU1DZUR4djVHcWQ2?=
+ =?utf-8?B?NE1oaEdpeGtEMmM0bkxvM3RmNUtBeFNvVFEzVFc1ZWQydEdxLzU1ZVBWdGpZ?=
+ =?utf-8?B?UW9SNkQ0NDdnbmFMNTAwM2R4ZGFxUW9XMjVPaEloR2lqczJST3U1L2dPWjhT?=
+ =?utf-8?B?L2RVelU4RlhtSzVtRXdkS0tpRm5MZXIySTA2aXZTemZCODR0dS9EbWVzb2lN?=
+ =?utf-8?B?ekJBMFNXSENLemFSa2k1R2UyZGJYWlloRmhnbHkxYnY5eERrTlFFNGZacG9X?=
+ =?utf-8?B?NjVDcWk4YzlEdUhzWXNqbmliNkw5enVWOEhmOElBeXVtTERFV1hxRlB3bzJy?=
+ =?utf-8?B?blB0VmdRZW85M21NQzZYWmhlVERzd2k4MXdvcnd1Z0x1THhTRFR5RVpkL1pm?=
+ =?utf-8?B?dG5aNHJySWZnTVIvOEpJRmhNYWJ4RUJzRWJMbXdxdHF0ZE13UVlBdWVYT2Ri?=
+ =?utf-8?B?ZW80TldaNEtGb3VXeWxWRXpkSG5CTW9rQVZBbGhJem1HT3lidmhldEVUUDFI?=
+ =?utf-8?B?aUxna3V0ZE5oWmZVVUlTby8xYkFjYlhqcWx1VGpZbWZrZTEwTHBMTkVSUFZl?=
+ =?utf-8?B?OXRObFcxaHBzQXNTSFpGSU1FdSt6NUYxKzU0S1h4dmlGL29RSDF1aXo3SnVN?=
+ =?utf-8?B?ckRaMDd5elRrZGNkVUJJTW1kUGNudUlwd3FvV1p6OHpZeElDT056U1lsUjFQ?=
+ =?utf-8?B?dXFPdGZYbHdxdUJDUXFQT0lpNzI4bUIrUVRtZWVVdXpoTWhEa3VwdHpDbTVM?=
+ =?utf-8?B?Mk9EdEY0elI4Si9ValQ4U2JOYlVORUp2bSttM0NSangxekc4MzBNUm8vcWlU?=
+ =?utf-8?B?N0F4VWIwOUR2eXA5SE9aeUVOcXlxWVdvVENxQ1pibmtSdVRDekdtVHlpdHJR?=
+ =?utf-8?B?a0Vsdm81ejdkOFI0RDAxWnpQSDJQQzBneW1BTHBlLzY0NGlvc0tMaFUyelp0?=
+ =?utf-8?B?VUhNRGZhemRNZFo5cUY4MWtERG95VkIwbUM0N1grdlhQbjZtaUFwZUVWR2lR?=
+ =?utf-8?B?c2hiQ05FQ05paGk4cXRlTzFBRndERmg1cVZYUWhVZmJHYnJKQWJUNHZuYnJ0?=
+ =?utf-8?B?Q2diTjZGNlUrNDREOFEydmsveW5HRlV2L1IxSUxtMFZ1Ui9QalFyVC80aGM3?=
+ =?utf-8?B?SEI0bkQyZlhBK1dQbjg3dFhKR0R0TjFQZUhHZXh1OW11cVNuVGl6Qy9hNUxB?=
+ =?utf-8?B?ZUxSd1pUNHZTb1pXRnIrdkNHaHV1UFBldm9ycTAwM1pWQ1RGcjY1czd2UXJB?=
+ =?utf-8?B?RW5rN0F2bndQV01PbHNjNzRIWEtqUkJXZ1ZyMnZOMEdxK1h3cEovNWV2S21l?=
+ =?utf-8?B?VHJPYWNyQldaUjRCb3FPeEdoWE5teXFOVjZibkFQQlQwVWpRKzZxZjNiQU1j?=
+ =?utf-8?B?UnRmZTVhcEc4cmd5WjVOQk02VWZzREF3RmRSdVVLSlpMNndmWVhrN0xSQTVB?=
+ =?utf-8?B?MDBDSUNRR1VLWG5JdFJOczVWbXk3NjdkeTBTdENSTUl5M2dwdHZMWk1ndHJ3?=
+ =?utf-8?B?Um5FblRnb2dUR3J6Q09DeTljM0pIZnpXLzN6Vk5Vb2pmeFhCdjg2NXFSQU5M?=
+ =?utf-8?B?QkNPVHFaMVovSVVlTUx3TS8xYzJJMG9Nc0oxSHhqcTNZTHJsMk8waTlwSERT?=
+ =?utf-8?B?a1FVNzZSOW94Rk9Oc3AySEpxTzVjWWtJeWR1VE0vVG1lNGIvT0UwOWRPNmVS?=
+ =?utf-8?B?UEQ4U0daMmxFMGpTZHVjVXM2MTlwN2ZMMXVNMlcveXBxNUJuV0wvUEdEd2dL?=
+ =?utf-8?B?QVkxNTAxakVxaC8xZFVGWWdlbm5SWGlVaVd3OUJDMXVsOUswRERKYTNKdytM?=
+ =?utf-8?B?Q2h5dGtYdTZtUFRTejdGWmljWi9MaEw0bXlKeEpETGNvUzZhaVJGdkV5UnpY?=
+ =?utf-8?B?c0R6dkJLZno2VXlCUWNmOWF3M0MxZ1E2S1BqNHBYOTBwQVIrcFpCNEZLNXoz?=
+ =?utf-8?B?RFd1aDJHcHN2WWJQRFRQR1gySUppcGpUZTRQRmpvdmcrU0Z3N1Y1RWpIMXl1?=
+ =?utf-8?B?WnMwL1VhQlFid0Z0TWcvekZRVE9vOHByRWlKMVM3ZFFqUFo1MXJLQk1ZMUFE?=
+ =?utf-8?B?d3NDdGJSenFVV01UaHV4M013d2xTZExWaTVjSlo1TWFMc0hrRXhJM3RORVJ5?=
+ =?utf-8?Q?1nSKIr3xfzi8PfLjpqAfYlk+xsS5DUMYJ8237sC1uNmSy?=
+X-MS-Exchange-AntiSpam-MessageData-1: bSaggJRaoK/wnQ==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38b74a90-fc7f-40a5-32d0-08df5034e03c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21c0e8be-d89e-40f3-34d6-08df5034e22a
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:26:54.1704 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:26:57.4878 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z/2sv0W3kFNPcqIIn7ebc7N8oOzo44K+nZTQjsjyv7keM3/uqRltTeW5bUE71Bhvyuj0RLKJtNKfnAb3YvJG1w==
+X-MS-Exchange-CrossTenant-UserPrincipalName: v+z0b+YVIZwU1r6w2nHItBlpsQztGBHqlx5f3zRZV5BTI/uXBiFpgaXQ/KW9R2sWxQKgg0JD50qyKaSN8OVlpQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN3PR12MB9595
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -145,292 +145,112 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Various places have often slightly different switch cases for getting
-the aperture ID corresponding to a memory target, where 0 encodes VRAM,
-2 coherent system memory, and 3 noncoherent system memory.
+From: Thierry Reding <treding@nvidia.com>
 
-We're about to add a bunch more of those, so unify these with a helper
-function, nvkm_memory_target_aperture. Also add an nvkm_memory_aperture
-function that simplifies common cases where a WARN and fallback to VRAM
-is more appropriate than error propagation.
+Some registers and instance block entries need the aperture to be
+programmed correctly. This is important on recent Tegra GPUs where
+the GPU actually checks the value of this field and faults if an
+invalid aperture is programmed.
 
-Based on Thierry Reding's earlier patch.
+For example GV11B no longer supports VRAM and all memory is already
+allocated from system (coherent or non-coherent), so make sure to
+also program the right aperture.
 
-Link: https://lists.freedesktop.org/archives/nouveau/2019-September/033798.html
+Link: https://lists.freedesktop.org/archives/nouveau/2019-September/033800.html
+Signed-off-by: Thierry Reding <treding@nvidia.com>
+Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 ---
- drivers/gpu/drm/nouveau/include/nvkm/core/memory.h |  6 ++++
- drivers/gpu/drm/nouveau/nvkm/core/memory.c         | 25 +++++++++++++
- drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c   |  8 ++---
- drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c   |  8 ++---
- drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c        | 11 ++----
- drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c | 35 +++++-------------
- drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c  | 42 ++++++++--------------
- 7 files changed, 61 insertions(+), 74 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c | 7 +++++--
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c | 8 ++++++--
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c  | 8 ++++++--
+ 3 files changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/core/memory.h b/drivers/gpu/drm/nouveau/include/nvkm/core/memory.h
-index fc0f38981391..89e4bb61535f 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/core/memory.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/core/memory.h
-@@ -46,6 +46,12 @@ struct nvkm_memory_ptrs {
- 	void (*wr32)(struct nvkm_memory *, u64 offset, u32 data);
- };
- 
-+/*
-+ * For hardware fields that encode VRAM as 0, coherent system memory as 2,
-+ * and noncoherent system memory as 3.
-+ */
-+int nvkm_memory_target_aperture(enum nvkm_memory_target target);
-+u32 nvkm_memory_aperture(struct nvkm_memory *memory);
- void nvkm_memory_ctor(const struct nvkm_memory_func *, struct nvkm_memory *);
- int nvkm_memory_new(struct nvkm_device *, enum nvkm_memory_target,
- 		    u64 size, u32 align, bool zero, struct nvkm_memory **);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/core/memory.c b/drivers/gpu/drm/nouveau/nvkm/core/memory.c
-index 548df7b76f02..1f42782536c3 100644
---- a/drivers/gpu/drm/nouveau/nvkm/core/memory.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/core/memory.c
-@@ -26,6 +26,31 @@
- #include <subdev/fb.h>
- #include <subdev/instmem.h>
- 
-+int
-+nvkm_memory_target_aperture(enum nvkm_memory_target target)
-+{
-+	switch (target) {
-+	case NVKM_MEM_TARGET_VRAM:
-+		return 0;
-+	case NVKM_MEM_TARGET_HOST:
-+		return 2;
-+	case NVKM_MEM_TARGET_NCOH:
-+		return 3;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+u32
-+nvkm_memory_aperture(struct nvkm_memory *memory)
-+{
-+	int aper = nvkm_memory_target_aperture(nvkm_memory_target(memory));
-+
-+	if (WARN_ON_ONCE(aper < 0))
-+		return 0;
-+	return aper;
-+}
-+
- void
- nvkm_memory_tags_put(struct nvkm_memory *memory, struct nvkm_device *device,
- 		     struct nvkm_tags **ptags)
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c
-index e4a4fad2eafc..423bac7159ae 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c
-@@ -403,13 +403,9 @@ gf100_runl_commit(struct nvkm_runl *runl, struct nvkm_memory *memory, u32 start,
- 	u64 addr = nvkm_memory_addr(memory) + start;
- 	int target;
- 
--	switch (nvkm_memory_target(memory)) {
--	case NVKM_MEM_TARGET_VRAM: target = 0; break;
--	case NVKM_MEM_TARGET_NCOH: target = 3; break;
--	default:
--		WARN_ON(1);
-+	target = nvkm_memory_target_aperture(nvkm_memory_target(memory));
-+	if (WARN_ON_ONCE(target < 0))
- 		return;
--	}
- 
- 	nvkm_wr32(device, 0x002270, (target << 28) | (addr >> 12));
- 	nvkm_wr32(device, 0x002274, 0x01f00000 | count);
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c
-index 912eb6c3a13d..fc1f65e54c46 100644
+index fc1f65e54c46..4248eed29463 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c
-@@ -447,13 +447,9 @@ gk104_runl_commit(struct nvkm_runl *runl, struct nvkm_memory *memory, u32 start,
- 	u64 addr = nvkm_memory_addr(memory) + start;
- 	int target;
- 
--	switch (nvkm_memory_target(memory)) {
--	case NVKM_MEM_TARGET_VRAM: target = 0; break;
--	case NVKM_MEM_TARGET_NCOH: target = 3; break;
--	default:
--		WARN_ON(1);
-+	target = nvkm_memory_target_aperture(nvkm_memory_target(memory));
-+	if (WARN_ON_ONCE(target < 0))
- 		return;
--	}
- 
- 	spin_lock_irq(&fifo->lock);
- 	nvkm_wr32(device, 0x002270, (target << 28) | (addr >> 12));
-diff --git a/drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c b/drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c
-index 7c43397c19e6..7ca506379ab7 100644
---- a/drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c
-@@ -256,14 +256,9 @@ gm200_flcn_fw_load(struct nvkm_falcon_fw *fw)
- 
- 		nvkm_falcon_mask(falcon, 0x048, 0x00000001, 0x00000001);
- 
--		switch (nvkm_memory_target(fw->inst)) {
--		case NVKM_MEM_TARGET_VRAM: target = 0; break;
--		case NVKM_MEM_TARGET_HOST: target = 2; break;
--		case NVKM_MEM_TARGET_NCOH: target = 3; break;
--		default:
--			WARN_ON(1);
--			return -EINVAL;
--		}
-+		target = nvkm_memory_target_aperture(nvkm_memory_target(fw->inst));
-+		if (WARN_ON(target < 0))
-+			return target;
- 
- 		falcon->func->bind_inst(falcon, target, nvkm_memory_addr(fw->inst));
- 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-index 5e857c02e9aa..7aad34ef08a1 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c
-@@ -189,7 +189,6 @@ gf100_vmm_invalidate(struct nvkm_vmm *vmm, u32 type)
+@@ -64,8 +64,10 @@ void
+ gk104_chan_bind_inst(struct nvkm_chan *chan)
  {
- 	struct nvkm_device *device = vmm->mmu->subdev.device;
- 	struct nvkm_mmu_pt *pd = vmm->pd->pt[0];
--	u64 addr = 0;
+ 	struct nvkm_device *device = chan->cgrp->runl->fifo->engine.subdev.device;
++	const u32 aperture = nvkm_memory_aperture(chan->inst->memory);
  
- 	mutex_lock(&vmm->mmu->mutex);
- 	/* Looks like maybe a "free flush slots" counter, the
-@@ -201,15 +200,7 @@ gf100_vmm_invalidate(struct nvkm_vmm *vmm, u32 type)
- 	);
- 
- 	if (!(type & 0x00000002) /* ALL_PDB. */) {
--		switch (nvkm_memory_target(pd->memory)) {
--		case NVKM_MEM_TARGET_VRAM: addr |= 0x00000000; break;
--		case NVKM_MEM_TARGET_HOST: addr |= 0x00000002; break;
--		case NVKM_MEM_TARGET_NCOH: addr |= 0x00000003; break;
--		default:
--			WARN_ON(1);
--			break;
--		}
--		addr |= (vmm->pd->pt[0]->addr >> 12) << 4;
-+		u64 addr = ((pd->addr >> 12) << 4) | nvkm_memory_aperture(pd->memory);
- 
- 		vmm->func->invalidate_pdb(vmm, addr);
- 	}
-@@ -323,13 +314,7 @@ gf100_vmm_valid(struct nvkm_vmm *vmm, void *argv, u32 argc,
- int
- gf100_vmm_aper(enum nvkm_memory_target target)
- {
--	switch (target) {
--	case NVKM_MEM_TARGET_VRAM: return 0;
--	case NVKM_MEM_TARGET_HOST: return 2;
--	case NVKM_MEM_TARGET_NCOH: return 3;
--	default:
--		return -EINVAL;
--	}
-+	return nvkm_memory_target_aperture(target);
+-	nvkm_wr32(device, 0x800000 + (chan->id * 8), 0x80000000 | chan->inst->addr >> 12);
++	nvkm_wr32(device, 0x800000 + (chan->id * 8),
++		  0x80000000 | (aperture << 28) | (chan->inst->addr >> 12));
  }
  
  void
-@@ -342,18 +327,14 @@ int
- gf100_vmm_join_(struct nvkm_vmm *vmm, struct nvkm_memory *inst, u64 base)
+@@ -83,9 +85,10 @@ gk104_chan_ramfc_write(struct nvkm_chan *chan, u64 offset, u64 length, u32 devm,
  {
- 	struct nvkm_mmu_pt *pd = vmm->pd->pt[0];
-+	enum nvkm_memory_target target = nvkm_memory_target(pd->memory);
-+	int aper = nvkm_memory_target_aperture(target);
+ 	const u64 userd = nvkm_memory_addr(chan->userd.mem) + chan->userd.base;
+ 	const u32 limit2 = ilog2(length / 8);
++	const u32 target = nvkm_memory_aperture(chan->userd.mem);
  
--	switch (nvkm_memory_target(pd->memory)) {
--	case NVKM_MEM_TARGET_VRAM: base |= 0ULL << 0; break;
--	case NVKM_MEM_TARGET_HOST: base |= 2ULL << 0;
-+	if (WARN_ON(aper < 0))
-+		return aper;
-+	if (target == NVKM_MEM_TARGET_HOST)
- 		base |= BIT_ULL(2) /* VOL. */;
--		break;
--	case NVKM_MEM_TARGET_NCOH: base |= 3ULL << 0; break;
--	default:
--		WARN_ON(1);
--		return -EINVAL;
--	}
--	base |= pd->addr;
-+	base |= pd->addr | aper;
+ 	nvkm_kmap(chan->inst);
+-	nvkm_wo32(chan->inst, 0x08, lower_32_bits(userd));
++	nvkm_wo32(chan->inst, 0x08, lower_32_bits(userd) | target);
+ 	nvkm_wo32(chan->inst, 0x0c, upper_32_bits(userd));
+ 	nvkm_wo32(chan->inst, 0x10, 0x0000face);
+ 	nvkm_wo32(chan->inst, 0x30, 0xfffff902);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c
+index d7f046c03cfd..f30fe0c17f1e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c
+@@ -42,9 +42,10 @@ gv100_chan_ramfc_write(struct nvkm_chan *chan, u64 offset, u64 length, u32 devm,
+ {
+ 	const u64 userd = nvkm_memory_addr(chan->userd.mem) + chan->userd.base;
+ 	const u32 limit2 = ilog2(length / 8);
++	const u32 target = nvkm_memory_aperture(chan->userd.mem);
  
- 	nvkm_kmap(inst);
- 	nvkm_wo64(inst, 0x0200, base);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c
-index 5217ce64d005..10fd79355f41 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c
-@@ -108,6 +108,8 @@ nv50_vmm_pde(struct nvkm_vmm *vmm, struct nvkm_vmm_pt *pgt, u64 *pdata)
- 	struct nvkm_mmu_pt *pt;
- 	u64 data = 0xdeadcafe00000000ULL;
- 	if (pgt && (pt = pgt->pt[0])) {
-+		int aper;
+ 	nvkm_kmap(chan->inst);
+-	nvkm_wo32(chan->inst, 0x008, lower_32_bits(userd));
++	nvkm_wo32(chan->inst, 0x008, lower_32_bits(userd) | target);
+ 	nvkm_wo32(chan->inst, 0x00c, upper_32_bits(userd));
+ 	nvkm_wo32(chan->inst, 0x010, 0x0000face);
+ 	nvkm_wo32(chan->inst, 0x030, 0x7ffff902);
+@@ -183,8 +184,11 @@ gv100_runl_insert_chan(struct nvkm_chan *chan, struct nvkm_memory *memory, u64 o
+ {
+ 	const u64 user = nvkm_memory_addr(chan->userd.mem) + chan->userd.base;
+ 	const u64 inst = chan->inst->addr;
++	const u32 userd_aperture = nvkm_memory_aperture(chan->userd.mem);
++	const u32 inst_aperture = nvkm_memory_aperture(chan->inst->memory);
+ 
+-	nvkm_wo32(memory, offset + 0x0, lower_32_bits(user) | chan->runq << 1);
++	nvkm_wo32(memory, offset + 0x0, lower_32_bits(user) | (userd_aperture << 6) |
++		  (inst_aperture << 4) | (chan->runq << 1));
+ 	nvkm_wo32(memory, offset + 0x4, upper_32_bits(user));
+ 	nvkm_wo32(memory, offset + 0x8, lower_32_bits(inst) | chan->id);
+ 	nvkm_wo32(memory, offset + 0xc, upper_32_bits(inst));
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c
+index 6950801d2e03..1e353e9ad57e 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c
+@@ -54,7 +54,9 @@ gf100_bar_bar1_init(struct nvkm_bar *base)
+ 	struct nvkm_device *device = base->subdev.device;
+ 	struct gf100_bar *bar = gf100_bar(base);
+ 	const u32 addr = nvkm_memory_addr(bar->bar[1].inst) >> 12;
+-	nvkm_wr32(device, 0x001704, 0x80000000 | addr);
++	const u32 aperture = nvkm_memory_aperture(bar->bar[1].inst);
 +
- 		switch (pgt->page) {
- 		case 16: data = 0x00000001; break;
- 		case 12: data = 0x00000003;
-@@ -126,16 +128,11 @@ nv50_vmm_pde(struct nvkm_vmm *vmm, struct nvkm_vmm_pt *pgt, u64 *pdata)
- 			return false;
- 		}
++	nvkm_wr32(device, 0x001704, 0x80000000 | (aperture << 28) | addr);
+ }
  
--		switch (nvkm_memory_target(pt->memory)) {
--		case NVKM_MEM_TARGET_VRAM: data |= 0x00000000; break;
--		case NVKM_MEM_TARGET_HOST: data |= 0x00000008; break;
--		case NVKM_MEM_TARGET_NCOH: data |= 0x0000000c; break;
--		default:
--			WARN_ON(1);
-+		aper = nvkm_memory_target_aperture(nvkm_memory_target(pt->memory));
-+		if (WARN_ON(aper < 0))
- 			return false;
--		}
+ struct nvkm_vmm *
+@@ -75,9 +77,11 @@ gf100_bar_bar2_init(struct nvkm_bar *base)
+ 	struct nvkm_device *device = base->subdev.device;
+ 	struct gf100_bar *bar = gf100_bar(base);
+ 	u32 addr = nvkm_memory_addr(bar->bar[0].inst) >> 12;
++	const u32 aperture = nvkm_memory_aperture(bar->bar[0].inst);
++
+ 	if (bar->bar2_halve)
+ 		addr |= 0x40000000;
+-	nvkm_wr32(device, 0x001714, 0x80000000 | addr);
++	nvkm_wr32(device, 0x001714, 0x80000000 | (aperture << 28) | addr);
+ }
  
--		data |= pt->addr;
-+		data |= pt->addr | (aper << 2);
- 	}
- 	*pdata = data;
- 	return true;
-@@ -234,9 +231,11 @@ nv50_vmm_valid(struct nvkm_vmm *vmm, void *argv, u32 argc,
- 	struct nvkm_device *device = vmm->mmu->subdev.device;
- 	struct nvkm_ram *ram = device->fb->ram;
- 	struct nvkm_memory *memory = map->memory;
--	u8  aper, kind, kind_inv, comp, priv, ro;
-+	enum nvkm_memory_target target;
-+	u8  kind, kind_inv, comp, priv, ro;
- 	int kindn, ret = -ENOSYS;
- 	const u8 *kindm;
-+	int aper;
- 
- 	map->type = map->ctag = 0;
- 	map->next = 1 << page->shift;
-@@ -257,25 +256,14 @@ nv50_vmm_valid(struct nvkm_vmm *vmm, void *argv, u32 argc,
- 		return ret;
- 	}
- 
--	switch (nvkm_memory_target(memory)) {
--	case NVKM_MEM_TARGET_VRAM:
--		if (ram->stolen) {
--			map->type |= ram->stolen;
--			aper = 3;
--		} else {
--			aper = 0;
--		}
--		break;
--	case NVKM_MEM_TARGET_HOST:
--		aper = 2;
--		break;
--	case NVKM_MEM_TARGET_NCOH:
--		aper = 3;
--		break;
--	default:
--		WARN_ON(1);
--		return -EINVAL;
-+	target = nvkm_memory_target(memory);
-+	if (target == NVKM_MEM_TARGET_VRAM && ram->stolen) {
-+		map->type |= ram->stolen;
-+		target = NVKM_MEM_TARGET_NCOH;
- 	}
-+	aper = nvkm_memory_target_aperture(target);
-+	if (WARN_ON(aper < 0))
-+		return aper;
- 
- 	kindm = vmm->mmu->func->kind(vmm->mmu, &kindn, &kind_inv);
- 	if (kind >= kindn || kindm[kind] == kind_inv) {
+ static int
 
 -- 
 2.56.1
