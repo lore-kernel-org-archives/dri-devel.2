@@ -2,49 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDC5606A6AF
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E926B60A260B
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=T/rC8bvR
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FMOKWPcT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A70A810E718;
-	Wed,  2 Dec 2026 18:37:18 +0000 (UTC)
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B15210E844
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 18:37:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2808A1123EE;
+	Wed,  2 Dec 2026 18:37:24 +0000 (UTC)
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6786110EADA
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 18:37:15 +0000 (UTC)
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfmh352Y8z8v4q;
- Wed, 02 Dec 2026 19:37:07 +0100 (CET)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfmh76Bn9zKmFm;
+ Wed, 02 Dec 2026 19:37:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; t=1796236627;
+ s=mail20150812; t=1796236631;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=hQ2w1BXzuoW0fVrynMWoAypCFf/AIuJWwoizHaUpdeg=;
- b=T/rC8bvRK/Uk4yOe8W7LVyPhLO/6gPsbRrLAQh0jzB37jU5D7tOLBSO2jaDngtfj1B7YPK
- GQkMgUBcvPJptStUqhB4yzBKDYeR/QoK28uwD/qVe/UQD5CAzVePpDAd/5Fw9Ze/iF5rly
- oEMFBkYBSI4DF15q8A6ZhaEhHLLC5ndnHHCBwvlDSIxZcULyN/GIWYG8BVoRAa13KbQF7/
- V54mLAdfcA4P5QCRu1dbVgwHGSE1w2TayqdBHP5JbBEmt5D2nfDPTIjtm1PQ4aMsnEsy8n
- CQ6+0JnX+G4a8cK+CM2Yid0rM/chiq7OXPx/tKhF16J8NerzEqfki0oAZo0Niw==
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=YHCQt0B3lAl1C1v9cbC4CbXI9LtgpC4kU34MKxj8HAU=;
+ b=FMOKWPcT1h+qloa4cMkIhEdkhN0H/uzCky0FyHuTU9NapBBRGyutm7bTAFC+xpOK86rpSE
+ SqbejnLZMYZn3k2f3kcSDkcCx/xubfuTU9HPLwDShlXc8eaNHkVpuURAzUU8yMoBv4MGwu
+ ZdJewpiFLT9+3ZA7k0XBdcIUgzKFqk6UM7GirgvCznTE02c2WCeAiRpCPLbOgtRjZnCT12
+ kETkS6ssg5upDxgpY6DHg/rKDGbR3bqoKkuzAX97rCIU/ZS0khzh0k7vfYLN5QDHFmA7Dj
+ K1lq6ByHPI58QzPu8fPs0PcjuuHBLV/25ttJwTzW1hYufnCUJv1xYOAI2iewlQ==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Subject: [PATCH v5 0/7] samples: rust: add an EDU PCI driver sample (MMIO +
- IRQ + DMA)
-Date: Wed, 02 Dec 2026 19:37:00 +0100
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
+Date: Wed, 02 Dec 2026 19:37:02 +0100
+Subject: [PATCH v5 2/7] rust: pci: rework device enabling API
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XQy2rDMBCF4VcRs86U0ViyE6/6HqULyxolA22cS
- rZJCX73krT0QjDdnsV34L9AkaxSoDUXyDJr0eEIrfEbA/2hO+4FNUJrgIlrqq3D4DBPZcRTryh
- xwph1loyVeIqBY+wowcbAKUvS8w1+et4YOGgZh/x++5ntdf2XnC0SSpXYNTb4ne8fXzt9CcP5Y
- ch7uKIz/4KYViFGwjrFut66xL1191D1A20tr0IVEvpIwfudE8/hHnLfkLXkVyGHhEySiJsQGmr
- +QstnwCxvkxYdvyouyweDsF0CrgEAAA==
-X-Change-ID: 20260614-b4-rust-pci-edu-driver-3e50db2dda0f
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-2-f7d23d6dbe20@mailbox.org>
+References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
+In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -64,15 +60,15 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=8066;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=4438;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=WxoFbK4rMPDVgpglhI9HO4oJPQw9JlkiOYEANCqAmHk=;
- b=ju/h3ZC/sOnbE258afoymyfeSxKg/KO3fh7bEgv7aBYu+bTBQ30pmEyelKKsMKPGStTBf52Lp
- e9lvzO1E8WXD+RbOUFe1LKqwcw+6ik/I+9ntSXpsczLSKpWdFHOmtsH
+ bh=81VlA5iaUt98riKSNMw5MPqDlaBC+4uzl++gvtNkxPI=;
+ b=lBEHIPHyhr3kgEFY0g88N2LksIRQpWDDnQ55eEDHRQufK7KhFsWpNLYvgSNsZY0CF5mF77FX3
+ rBZIkcr6YIqDuP9HlgNNV+v/3seg4p4K6NF5LRHt1jHYG6VrcMTb0VL
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-ID: 97fa2771a590c44b191
-X-MBO-RS-META: pfdkp4fqx8bdyrws31a4in8ukjofr9rj
+X-MBO-RS-META: p5jtwhe9gmat63tjq4735hdirywfpran
+X-MBO-RS-ID: dfb91ae344b50950066
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,167 +88,113 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Rust sample drivers currently exercise PCI facilities in isolation:
-rust_driver_pci covers MMIO and rust_dma covers DMA, but there is no
-single in-tree example that combines memory-mapped I/O, interrupts and
-DMA in one driver.
+`enable_device_mem()` wraps the unmanaged `pci_enable_device_mem()` and
+has no disable counterpart, so the enable count is leaked on driver
+unbind and the device does not come back up on a subsequent probe.
 
-This series adds one. It targets QEMU's `edu` device -- a small,
-well-documented educational PCI device that supports exactly these three
-facilities and ships with any recent QEMU (`-device edu`), so the sample
-runs without special hardware.
+Replace it with `enable_device()`, which wraps `pci_enable_device()`
+and returns a `DeviceEnableGuard<'a>`: dropping the guard runs
+`pci_disable_device()`. The guard borrows the device's bound scope
+(`&'a Device<Bound>`), so it cannot outlive the driver binding, and
+since it is the only way to enable the device from safe code, the
+enable count always stays balanced.
 
-The sample maps BAR0, reads the PCI configuration space, and runs a set
-of MMIO self-tests (identification, liveness, factorial), allocates an
-MSI vector and registers an IRQ handler, and performs a DMA round-trip.
-The IRQ and DMA tests wait on a `Completion` signalled by the IRQ
-handler; the factorial test polls for completion.
+Obtaining the guard still requires a `&Device<Core>`, i.e. a bus
+callback. Unlike `pci_enable_device_mem()`, `pci_enable_device()`
+enables I/O and memory resources.
 
-As requested by Danilo in the v2 review, the sample replaces
-rust_driver_pci, which it covers a superset of; the removal is the
-first patch.
+Convert nova-core, the only user of `enable_device_mem()`, storing the
+guard as the last field of `NovaCore` so the device is disabled only
+after the GPU teardown.
 
-Prerequisites that had to be implemented:
-
-- pci: rework the device enabling API: replace enable_device_mem()
-  with enable_device(), which returns a DeviceEnableGuard that
-  disables the device again on drop, so the enable count stays
-  balanced across unbind/rebind. This follows the design Danilo
-  proposed in the review of the standalone patch [1], which this
-  series absorbs.
-- pci: keep `set_master()` on `Device<Core>` and require a borrowed
-  `DeviceEnableGuard` for the same device, preserving callback
-  synchronization while ensuring the device is enabled.
-- pci: add PCI_VENDOR_ID_QEMU (0x1234) to pci_ids.h and expose it as
-  Vendor::QEMU, so the sample can match the device.
-- completion: add complete(), so a single Completion can be reused to
-  wait for consecutive events (e.g. back-to-back DMA transfers).
-
-The series is based on rust/rust-next.
-
-Note: DeviceEnableGuard drops from a bound scope, so pci_disable_device()
-can race the pci_dev bitfield word as discussed in [1]; that race
-predates this series and is triggerable from sysfs today. The bitops
-conversion is under way separately on linux-pci [3].
-
-Tested with QEMU `-device edu`.
-
-Not taken from the v3 review (Sashiko):
-
-- The IRQ and DMA completion waits remain unbounded; missing
-  interrupts can block probe.
-- enable_device() uses pci_enable_device(), not
-  pci_enable_device_mem(): it is the single enable API Danilo proposed,
-  and enabling I/O decoding is harmless for memory-only devices.
-
-[1] https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@kernel.org
-[2] https://lore.kernel.org/r/20260719153631.559341-1-dakr@kernel.org
-[3] https://lore.kernel.org/linux-pci/20260714-pci-dev-flags-v2-1-a1d7dc441cf3@mailbox.org/
-
+Link: https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@kernel.org
+Suggested-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
-Changes in v5:
-- pci: mark DeviceEnableGuard::drop() #[inline] (Sashiko).
-- Rebase on rust-next (v7.4-rc5).
-- Link to v4: https://lore.kernel.org/r/20261105-b4-rust-pci-edu-driver-v4-0-20ef027bb707@mailbox.org
+ drivers/gpu/nova-core/driver.rs |  7 +++++--
+ rust/kernel/pci.rs              | 34 +++++++++++++++++++++++++++++++---
+ 2 files changed, 36 insertions(+), 5 deletions(-)
 
-Changes in v4:
-- Drop "rust: pci: make Vendor::from_raw() public" (and its R-b tags);
-  instead add PCI_VENDOR_ID_QEMU to pci_ids.h and expose it as
-  Vendor::QEMU (new patches 4-5) (Alice, John).
-- New patch: pci: require a borrowed enable guard for the same device
-  in `set_master()`, retaining `Device<Core>` callback synchronization;
-  convert nova-core. This enforces enabling before bus-mastering
-  (Danilo) while addressing the concurrency concern (Sashiko).
-- pci: mark DeviceEnableGuard #[must_use] and enable_device() #[inline]
-  (Sashiko, Fiona).
-- completion: reference complete() from wait_for_completion()'s docs
-  (Gary).
-- samples/edu: turn init() and the test helpers into methods on
-  EduDriverData; rename init() to selftest() (Danilo).
-- samples/edu: initialize EduDriverData in a single try_pin_init!(),
-  holding the IRQ vectors and registering the handler with
-  irq::Registration::new() instead of pci::Device::request_irq(); run
-  selftest() via pin_chain() (Danilo).
-- samples/edu: make the magic and DMA base constants local to their
-  users; check the magic via an IDENTIFICATION constant (Danilo).
-- samples/edu: describe the DMA and test IRQ bits as fields of
-  IRQ_STATUS/IRQ_RAISE/IRQ_ACK instead of a DMA_IRQ constant (Danilo).
-- samples/edu: model the DMA registers as a struct accessed through
-  io_project!()/io_write!().
-- samples/edu: compare the liveness pattern via a Not impl on
-  LIVENESS_CHECK (Danilo).
-- samples/edu: replace `as` casts with safe casts (Danilo).
-- samples/edu: return IrqReturn::None for interrupts that are not ours
-  (Sashiko).
-- samples/edu: depend on 64BIT for the 64-bit MMIO accesses (Sashiko).
-- samples/edu: expand the commit message and Kconfig help to describe
-  the sample's coverage, QEMU usage and the 64BIT requirement; mention
-  the MAINTAINERS entry in the commit message (Sashiko).
-- samples/edu: ack stale interrupts before registering the handler
-  (Sashiko).
-- samples/edu: spell out why the IRQ Registration is not leaked (Ewan).
-- Drop the dependency on Danilo's irq Registration rework [2], now in
-  mainline.
-- Rebase on rust-next; adapt to register!() `base:`, Option<&IdInfo>
-  in probe() and the Coherent read_val()/write_val() API.
-- Link to v3: https://lore.kernel.org/r/20260812-b4-rust-pci-edu-driver-v3-0-5d0b5594e52b@mailbox.org
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index 560a70c4f5a7..f0aebfe705ba 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -38,6 +38,8 @@ pub(crate) struct NovaCore<'bound> {
+     pub(crate) gpu: Gpu<'bound>,
+     bar: pci::Bar<'bound, BAR0_SIZE>,
+     bar1: pci::Bar<'bound>,
++    // Declared last so the device stays enabled until everything above is torn down.
++    _enable: pci::DeviceEnableGuard<'bound>,
+ }
+ 
+ pub(crate) struct NovaCoreDriver;
+@@ -103,9 +105,10 @@ fn probe<'bound>(
+         dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
+ 
+         try_pin_init!(NovaCore {
+-            _: {
+-                pdev.enable_device_mem()?;
++            _enable: {
++                let enable = pdev.enable_device()?;
+                 pdev.set_master();
++                enable
+             },
+ 
+             bar: pdev.iomap_region_sized::<BAR0_SIZE>(0, c"nova-core/bar0")?,
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 769d01d23429..984ee21fe3bc 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -469,6 +469,26 @@ pub fn pci_class(&self) -> Class {
+     }
+ }
+ 
++/// A guard that keeps the device's I/O and memory resources enabled.
++///
++/// # Invariants
++///
++/// The device's enable count was incremented once for this guard; dropping the guard decrements
++/// it again.
++#[must_use = "if unused, the device will be immediately disabled"]
++pub struct DeviceEnableGuard<'a> {
++    dev: &'a Device<device::Bound>,
++}
++
++impl Drop for DeviceEnableGuard<'_> {
++    #[inline]
++    fn drop(&mut self) {
++        // SAFETY: `self.dev.as_raw()` is a valid pointer to a `struct pci_dev`, and by the type
++        // invariant this guard holds one increment of the device's enable count.
++        unsafe { bindings::pci_disable_device(self.dev.as_raw()) };
++    }
++}
++
+ impl<'a> Device<device::Core<'a>> {
+     /// Returns the total number of VFs, or [`None`] if SR-IOV is not available.
+     #[inline]
+@@ -482,10 +502,18 @@ pub fn sriov_get_totalvfs(&self) -> Option<NonZero<u16>> {
+         NonZero::new(total_vfs as u16)
+     }
+ 
+-    /// Enable memory resources for this device.
+-    pub fn enable_device_mem(&self) -> Result {
++    /// Enable I/O and memory resources for this device.
++    ///
++    /// The device stays enabled for the lifetime of the returned guard; dropping the guard
++    /// disables the device again. The guard borrows the device's bound scope, so it cannot
++    /// outlive the driver binding.
++    #[inline]
++    pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
+         // SAFETY: `self.as_raw` is guaranteed to be a pointer to a valid `struct pci_dev`.
+-        to_result(unsafe { bindings::pci_enable_device_mem(self.as_raw()) })
++        to_result(unsafe { bindings::pci_enable_device(self.as_raw()) })?;
++
++        // INVARIANT: `pci_enable_device()` succeeded, so the enable count was incremented once.
++        Ok(DeviceEnableGuard { dev: self })
+     }
+ 
+     /// Enable bus-mastering for this device.
 
-Changes in v3:
-- Absorb the device enabling rework [1] into this series, redesigned
-  around DeviceEnableGuard as proposed by Danilo; convert nova-core.
-- Remove rust_driver_pci, replaced by this sample (Danilo).
-- Add access to PCI configuration space (Danilo).
-- Rebase on rust/rust-next on top of Danilo's irq Registration rework
-  [2]; register the handler via pci::Device::request_irq().
-- Use vertical import style.
-- Link to v2: https://lore.kernel.org/r/20260620-b4-rust-pci-edu-driver-v2-0-6fd6684f2c14@mailbox.org
-
-Changes in v2:
-- pci: Vendor::from_raw(): collected Reviewed-by from Gary Guo;
-  wrapped code identifiers in the commit message in backticks (Gary).
-- pci: enable_device(): collected Reviewed-by from Fiona Behrens;
-  made enable_device_mem() #[inline] and added a cross-reference to
-  enable_device() in its docs (Fiona).
-- completion: complete(): tightened the doc comment per Gary's review
-  (emphasise "single", drop the internal-counter detail, drop the
-  complete_all comparison).
-- samples/edu: take &EduDriverData instead of &Arc<EduDriverData> in
-  init()/test_irq()/test_dma() (Ewan Chorynski).
-- samples/edu: simplify wait_until_compute_has_finished() to forward
-  read_poll_timeout()'s error via inspect_err() instead of returning a
-  hard-coded ETIMEDOUT (Ewan Chorynski / Miguel Ojeda).
-- samples/edu: Rebased on rust/rust-next and adapt to the updated
-  pci::Bar / device::Core lifetimes and pci::Driver::Data<'bound>, and
-  obtain the BAR via into_devres().
-- Link to v1: https://lore.kernel.org/r/20260614-b4-rust-pci-edu-driver-v1-0-e3f2471b595c@mailbox.org
-
----
-Maurice Hieronymus (7):
-      samples: rust: remove the rust_driver_pci sample
-      rust: pci: rework device enabling API
-      rust: pci: require an enable guard for `set_master()`
-      PCI: Add QEMU vendor ID
-      rust: pci: add Vendor::QEMU
-      rust: completion: add complete()
-      samples: rust: add EDU PCI driver sample
-
- MAINTAINERS                     |   2 +-
- drivers/gpu/nova-core/driver.rs |   9 +-
- include/linux/pci_ids.h         |   2 +
- rust/kernel/pci.rs              |  46 +++-
- rust/kernel/pci/id.rs           |   1 +
- rust/kernel/sync/completion.rs  |  13 +-
- samples/rust/Kconfig            |  14 +-
- samples/rust/Makefile           |   2 +-
- samples/rust/rust_driver_edu.rs | 475 ++++++++++++++++++++++++++++++++++++++++
- samples/rust/rust_driver_pci.rs | 198 -----------------
- 10 files changed, 548 insertions(+), 214 deletions(-)
----
-base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
-change-id: 20260614-b4-rust-pci-edu-driver-3e50db2dda0f
-
-Best regards,
 -- 
-Maurice Hieronymus <mhi@mailbox.org>
+2.54.0
 
