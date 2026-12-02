@@ -2,81 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1BF606A323
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:06:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37519606A68B
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K58OJDpL
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SqhP4x3W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CD89112095;
-	Wed,  2 Dec 2026 10:06:15 +0000 (UTC)
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com
- [209.85.215.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9148311207B
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:06:09 +0000 (UTC)
-Received: by mail-pg1-f174.google.com with SMTP id
- 41be03b00d2f7-cde827b7b95so4661002a12.0
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 02:06:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796205969; x=1796810769; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EGaUGIQWfSxdb/iq2gDczo2OdcKoUY5B8pF9AVAoKjs=;
- b=K58OJDpLRZucuqruPKQsrgZ+EsNfNFMpTH25LpVdab2D+HborfLn1jEE38kyztV5Yo
- CLVz3LtUHcLGo77P2svz1euUE62h4Qdo9LG8MrixU6I8w/Y6k/Km+AdN6xf9Bf6EJajl
- 9fjgJHWlCyx0lwHNYVIimbP9o4y3sCppuMbv9pM6Vr7JqqoFTc+eQn/F05p1VGzPdj50
- yq10QE8o7oV2GrOD2D055kVj84kCZ1cm3h7dQavi8PWzGyDIP74LDiHoJPAk/kA70YfT
- k2DaRfZyt1cBpgwC0ZX4+L/THne5iRVasTBa1F/ao+yNPqqfu5GYJiQ+bpCbU/U7IfUa
- uIIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796205969; x=1796810769;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=EGaUGIQWfSxdb/iq2gDczo2OdcKoUY5B8pF9AVAoKjs=;
- b=R1WsATMyubroDd4Dh6HavM+HOUG9NU6AdQ6DC2hNoRaY6c4ry0X42r2Qg9zHCHukGp
- nmIgxbAO3rvBaWvU+BI1bSPH7XQ7I96C21HXTrghYHwCKNK0u1uhAqZio7Q/DTbjdJk6
- BTqvir0G5UBdFkCNnbL2S44rTrv8ry0nZTNfFa3ccKJIKoWZFapCyIm5pvSbECrOOe5F
- L2zpEhENZaZEolwCke3QpzM5Epl8N6DH5gbXGjkMZFNt1IjjdpkKLaN8Ao6LtutLWwHR
- ncgWf8M4QIgSHnhzVWxk1G1yIuzjDd0OIiPe9qa2QuzKPlimziPw9rerLJyNjUYRMS+Z
- TXjA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFuvLaaQhbxq8otCyD6GO+AqiDXQegdoGSedYHP8nGDsQbGKs0FE8QCKzhrQ1ujWM021xwIgDtbV/A=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9MtqO/nS2cckQ+t7kztnbjoyrSp/nVnbnih/Ed9Xu/makWJBg+
- Vj/8yiWH3vBKKbu+CEWDHYGlX8tpbhptHWvLZXzaNqvBaoQQXkFghRam
-X-Gm-Gg: AZFdTZdzzB42yzk07Qcr1B2N7Y833FO090fLoafmeuato39K5Jq1tYCuZ4OpJON/1n8
- bpzpdVUhbX6niK7WLO9/wTfXbUsb3lQvcQj2d5Fyzr9FymIChQHQuM980NXyt5pHTVZ1fqTNGN0
- s2P9PGwZEiDqKyuHq9fwBpSQMWeol62ZTUq+1VP/hLMjRsVKYTj4N9KPRWeyOpQkEFlA355jkFJ
- hGYY3sYV+SaA/h/RWmSfeQ8TmmN6Atx4RFdWSAX4EAb4MtJX3Pln2itv4zYe/MFzYOrAIvu0/lg
- GuhFvQDer3niFO1LBUjFdzw51BT4oyR2olx59MbJJei3n1XxX87/H7HSBqkdzsVR2VGl8yYawFM
- cf1fX03SF0XK8nS9cwcT6zhCbUOCGgbn/J9CDAh1VI2Bjtupt0NTkIBvbwkL4HVlOIJLq/liH8+
- OENOLY03f7FjG3vqVTLEdrIQy13FjKQnEqIndfRIA+EVZiutIe6luVI7UH9qKLvB6AHcY/nj9cD
- B/oJBYdCGDqPbRlT9BpeLfrxgztw2c0p6tl1lzEAQTndcxj4yx1ZlnyzvxYVHyrlWsg7+QzkcM9
- WMS1MMnk9L+ME5goTL/s4uSPOVBYuZdGoRJSIPacwW3qbSafg19+46Oc2N+5f+zzkw==
-X-Received: by 2002:a17:90b:578b:b0:3b5:a3:4433 with SMTP id
- 98e67ed59e1d1-3b500a3463bmr24679543a91.34.1796205968909; 
- Wed, 02 Dec 2026 02:06:08 -0800 (PST)
-Received: from gye-System-Product-Name.tail6a86d6.ts.net ([115.88.114.131])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b41ad48786sm61529106a91.9.2026.12.02.02.06.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:06:08 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Gyeyoung Baek <gye976@gmail.com>
-Subject: [PATCH] accel/rocket: Parallelize independent jobs across cores
-Date: Wed,  2 Dec 2026 19:05:55 +0900
-Message-ID: <20261202100555.3122236-1-gye976@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2549112084;
+	Wed,  2 Dec 2026 10:09:28 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01200112084
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 10:09:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796206160;
+ bh=hVZX9fm/yd2oczP6XIeNol/sjxjkLse65C9FSyMQghg=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=SqhP4x3WmJHGLRKemfGKD1N21Zzz8Yw0ex0PLpqhAjta08XdF7VpIPvGVIEa4IFaR
+ lHTdQPBJtYtKUsG3TLXjyw4RntBXO96qxF4EAegRaqRQtIV1DO3FWxJwwGTm6egZPu
+ XpLto/4zHvAAGwfGZ4en3OKAYPTIs+Td1SG8f0GywZoA6wBNXlUtt8/ROuOjG/Zefj
+ BD2iz/01jJrBZLQgQYc19maVl1arIK+D86u1knwaAqtDLOAqDAzIXFRYzI8x7HwL8z
+ zzqf96zakWK6qqpPI9Oj+CNQ1zCzFQjQ1sGYmREiIrsht7DQgnBQOFjJbb6RwBPTQC
+ DrcGKn3/fs1wQ==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id AC1F617E054F;
+ Wed, 02 Dec 2026 11:09:19 +0100 (CET)
+Date: Wed, 2 Dec 2026 11:09:14 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
+ <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
+ <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
+ Diamand <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261202110914.24479237@fedora1.home>
+In-Reply-To: <e53389813348fb03d55eb0e4f9a5826f3b4c6981.camel@mailbox.org>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+ <e53389813348fb03d55eb0e4f9a5826f3b4c6981.camel@mailbox.org>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,386 +66,117 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The jobs of models with independent branches, such as inception, could
-run concurrently, but they currently run one after the other on a
-single core.
+On Tue, 01 Dec 2026 15:09:47 +0100
+Philipp Stanner <phasta@mailbox.org> wrote:
 
-For example, if jobs B1, B2 and B3 each read the output of job P, and
-none of them reads the output of another:
+> On Tue, 2026-12-01 at 14:58 +0100, Boris Brezillon wrote:
+> > If a job is passed a dependency that's coming from the same queue the
+> > job is targeting, we can get rid of the dependency because of the
+> > implicit serialization provided by the queue. =20
+>=20
+> Shouldn't drm_sched be doing that already? See below.
 
-        .--> B1
-  P ----+--> B2
-        '--> B3
+It does do that if the dependency added to the XArray is not a
+container fence. But the case we're having here is a fence_array
+(sync_fd export) or fence_chain (timeline syncobj) being added directly
+to the dependency list.
 
-  now:                          with this patch:
-  core0  [P ][B1][B2][B3]       core0  [P ][B1]
-  core1                         core1      [B2]
-  core2                         core2      [B3]
-         ----------------> t           --------> t
+>=20
+> Am I understanding correctly that someone sets a dependency for
+> something on the same userspace context, not merely relying on FIFO
+> behavior?
 
-This is because all the jobs of a submission go to a single entity, and
-an entity runs on one core at a time.
+Most of the time userspace gets passed objects to wait on
+(Vk[Timeline]Semaphore/Fence) without knowing where they come from, so
+extracting info on whether this is the same queue or not is hard to
+figure out at this level. The KMD has full knowledge of this, which
+makes it the perfect place to do the NOP-dep eviction.
 
-To fix this:
-- Give each file one entity per core, and pick the core when queueing a
-  job. Jobs are then only ordered by their BO dependencies. Document
-  this in the uAPI.
-- Pick, in this order: a core whose last job the job depends on, the
-  least recently used idle core, the least recently used core.
-- Picking the entity now needs the fences in the dma_resv of the BOs,
-  which is shared between submissions and can only be read with its
-  lock held. So move drm_sched_job_init(), which takes the entity,
-  after the BOs are locked and the core is picked.
+>=20
+> JobQueue currently is not deadlock-resistant against that because I
+> expected drivers to ignore such deps.
 
-On RK3588 with Mesa main, comparing the inference time before and after
-this patch (mean of 8 runs of the median of 300 inferences), models with
-independent branches got faster. Models without branches also got
-slightly faster, as consecutive inferences now take turns on the idle
-cores.
+Yep, it's not so much that we're running into a deadlock. This patch
+really is about optimizing stuff by letting drm_sched queue the job
+before its predecessor on the same queue are done. By doing that, we
+avoid an extra FW <-> CPU round-trip to signal the fence and wake up
+drm_sched to re-evaluate the current entity dependency and finally
+push the job to the ringbuf.
 
-  with branches      inception_v1          -11.3%
-                     ssd_mobilenet_v2       -6.1%
-                     ssdlite_mobiledet      -5.9%
-  without branches   mobilenet_v2           -3.5%
-                     mobilenet_v1           -1.6%
+>=20
+> >=20
+> >  =20
+>=20
+> [=E2=80=A6]
+>=20
+> > =C2=A0
+> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_f=
+ence *fence)
+> > +{
+> > +	if (!fence)
+> > +		return true;
+> > +
+> > +	/* This fence comes from our queue, and the serialization happening at
+> > +	 * the queue level makes it so we can skip the CPU wait.
+> > +	 */
+> > +	if (fence->context =3D=3D job->entity->fence_context ||
+> > +	=C2=A0=C2=A0=C2=A0 fence->context =3D=3D job->entity->fence_context +=
+ 1)
+> > +		return true;
+> > + =20
+>=20
+> [=E2=80=A6]
+>=20
+> > +		if (can_skip_dep(job, fence)) {
+> > +			dma_fence_put(fence); =20
+>=20
+> drm_sched does:
+>=20
+> static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *e=
+ntity,
+> 					       struct drm_sched_job *sched_job)
+> {
+> 	struct drm_gpu_scheduler *sched =3D entity->rq->sched;
+> 	struct dma_fence *fence =3D entity->dependency;
+> 	struct drm_sched_fence *s_fence;
+>=20
+> 	if (fence->context =3D=3D entity->fence_context ||
+> 	    fence->context =3D=3D entity->fence_context + 1) {
+> 		/*
+> 		 * Fence is a scheduled/finished fence from a job
+> 		 * which belongs to the same entity, we can ignore
+> 		 * fences from ourself
+> 		 */
+> 		dma_fence_put(entity->dependency);
+> 		return false;
+> 	}
+>=20
+>=20
+>=20
+> I seem to be missing something, because at first glance drm_sched
+> should ignore your added dependencies.
 
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
----
-Depends on "accel/rocket: publish read fences for input buffers"
-(4d8cb7be620e in drm-misc-fixes).
+The catch here is that it doesn't work with container fences. So,
+either we explode container fences at insertion time (when
+drm_sched_job_add_dependency() & co is called), or we do it in
+drm_sched_entity_add_dependency_cb() and try to see through the
+container. The former potentially means adding more entries in the
+Xarray, the latter implies reworking the entity dep tracking logic to
+save the position inside the container being considered (so basically
+an _unwrap() cursor stored somewhere). There's also the case where the
+GPU <-> CPU round-trip doesn't matter because the HW pipeline
+capabilities are too limited (if you have a queue of exactly one job,
+you'll have to wait for the previous job to signal its fence before
+pushing a new job anyway, so there's no point splitting container
+fences if it doesn't save you this round-trip).
 
- drivers/accel/rocket/rocket_core.h   |   5 +
- drivers/accel/rocket/rocket_device.h |   3 +
- drivers/accel/rocket/rocket_drv.h    |   5 +-
- drivers/accel/rocket/rocket_job.c    | 174 ++++++++++++++++++++-------
- include/uapi/drm/rocket_accel.h      |   3 +
- 5 files changed, 146 insertions(+), 44 deletions(-)
-
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index f6d7382854ca9..aaaa844539054 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -55,6 +55,11 @@ struct rocket_core {
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
-+
-+	/* Finished fence of the last job queued on this core, protected by sched_lock. */
-+	struct dma_fence *last_fence;
-+	/* Value of rocket_device.queued_jobs when @last_fence was queued. */
-+	u64 last_queued;
- };
- 
- int rocket_core_init(struct rocket_core *core);
-diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
-index c62d567010696..319ce62f601b1 100644
---- a/drivers/accel/rocket/rocket_device.h
-+++ b/drivers/accel/rocket/rocket_device.h
-@@ -17,6 +17,9 @@ struct rocket_device {
- 
- 	struct mutex sched_lock;
- 
-+	/* Number of jobs queued so far, protected by sched_lock. */
-+	u64 queued_jobs;
-+
- 	struct rocket_core *cores;
- 	unsigned int num_cores;
- 	unsigned int max_cores;
-diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-index 9421e48ec5d84..3bd14542353ad 100644
---- a/drivers/accel/rocket/rocket_drv.h
-+++ b/drivers/accel/rocket/rocket_drv.h
-@@ -23,8 +23,9 @@ struct rocket_file_priv {
- 	struct drm_mm mm;
- 	struct mutex mm_lock;
- 
--	struct drm_gpu_scheduler **scheds;
--	struct drm_sched_entity sched_entity;
-+	/* One entity per core, see rocket_pick_core(). */
-+	struct drm_sched_entity *sched_entities;
-+	unsigned int num_sched_entities;
- };
- 
- struct rocket_iommu_domain *rocket_iommu_domain_get(struct rocket_file_priv *rocket_priv);
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index d28167208dc4a..7542c148ac2d0 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -210,11 +210,91 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
- 		dma_resv_add_fence(bos[i]->resv, fence, usage);
- }
- 
--static int rocket_job_push(struct rocket_job *job)
-+/* Returns true if @job has to wait for @fence because of its BOs. */
-+static bool rocket_job_depends_on(struct rocket_job *job, struct dma_fence *fence)
- {
-+	struct dma_resv_iter cursor;
-+	struct dma_fence *dep;
-+	u32 i;
-+
-+	for (i = 0; i < job->in_bo_count; i++) {
-+		dma_resv_for_each_fence(&cursor, job->in_bos[i]->resv,
-+					dma_resv_usage_rw(false), dep) {
-+			if (dep == fence)
-+				return true;
-+		}
-+	}
-+
-+	for (i = 0; i < job->out_bo_count; i++) {
-+		dma_resv_for_each_fence(&cursor, job->out_bos[i]->resv,
-+					dma_resv_usage_rw(true), dep) {
-+			if (dep == fence)
-+				return true;
-+		}
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Returns the core to queue @job on, the first of:
-+ * 1. a core whose last queued job @job depends on,
-+ * 2. the least recently used idle core,
-+ * 3. the least recently used core.
-+ *
-+ * Called with the reservations of the BOs of @job and rdev->sched_lock held.
-+ */
-+static unsigned int rocket_pick_core(struct rocket_file_priv *file_priv,
-+				     struct rocket_job *job)
-+{
-+	struct rocket_device *rdev = file_priv->rdev;
-+	unsigned int i, best = 0;
-+	bool found = false;
-+
-+	/* 1. */
-+	for (i = 0; i < file_priv->num_sched_entities; i++) {
-+		struct rocket_core *core = &rdev->cores[i];
-+
-+		if (!core->last_fence || dma_fence_is_signaled(core->last_fence))
-+			continue;
-+
-+		if (rocket_job_depends_on(job, core->last_fence))
-+			return i;
-+	}
-+
-+	/* 2. */
-+	for (i = 0; i < file_priv->num_sched_entities; i++) {
-+		struct rocket_core *core = &rdev->cores[i];
-+
-+		if (core->last_fence && !dma_fence_is_signaled(core->last_fence))
-+			continue;
-+
-+		if (!found || core->last_queued < rdev->cores[best].last_queued) {
-+			best = i;
-+			found = true;
-+		}
-+	}
-+
-+	if (found)
-+		return best;
-+
-+	/* 3. */
-+	for (i = 1; i < file_priv->num_sched_entities; i++) {
-+		if (rdev->cores[i].last_queued < rdev->cores[best].last_queued)
-+			best = i;
-+	}
-+
-+	return best;
-+}
-+
-+static int rocket_job_push(struct rocket_job *job, struct drm_file *file)
-+{
-+	struct rocket_file_priv *file_priv = file->driver_priv;
- 	struct rocket_device *rdev = job->rdev;
-+	struct drm_sched_entity *entity;
- 	struct drm_gem_object **bos;
- 	struct ww_acquire_ctx acquire_ctx;
-+	struct rocket_core *core;
- 	int bo_count;
- 	int ret = 0;
- 
-@@ -231,24 +311,35 @@ static int rocket_job_push(struct rocket_job *job)
- 	if (ret)
- 		goto err;
- 
--	ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
--					   &job->base, false);
--	if (ret)
--		goto err_unlock;
--
--	ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
--					   &job->base, true);
--	if (ret)
--		goto err_unlock;
--
- 	scoped_guard(mutex, &rdev->sched_lock) {
-+		entity = &file_priv->sched_entities[rocket_pick_core(file_priv, job)];
-+		ret = drm_sched_job_init(&job->base, entity, 1, NULL, file->client_id);
-+		if (ret)
-+			goto err_unlock;
-+
-+		ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
-+						   &job->base, false);
-+		if (!ret)
-+			ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
-+							   &job->base, true);
-+		if (ret) {
-+			drm_sched_job_cleanup(&job->base);
-+			goto err_unlock;
-+		}
-+
- 		drm_sched_job_arm(&job->base);
- 
- 		job->inference_done_fence = dma_fence_get(&job->base.s_fence->finished);
-+		core = container_of(job->base.sched, struct rocket_core, sched);
- 
- 		kref_get(&job->refcount); /* put by scheduler job completion */
- 
- 		drm_sched_entity_push_job(&job->base);
-+
-+		/* Record the job as the last one of its core, for rocket_pick_core(). */
-+		dma_fence_put(core->last_fence);
-+		core->last_fence = dma_fence_get(job->inference_done_fence);
-+		core->last_queued = ++rdev->queued_jobs;
- 	}
- 
- 	rocket_attach_object_fences(job->in_bos, job->in_bo_count,
-@@ -530,6 +621,9 @@ void rocket_job_fini(struct rocket_core *core)
- {
- 	drm_sched_fini(&core->sched);
- 
-+	dma_fence_put(core->last_fence);
-+	core->last_fence = NULL;
-+
- 	cancel_work_sync(&core->reset.work);
- 	destroy_workqueue(core->reset.wq);
- }
-@@ -537,35 +631,42 @@ void rocket_job_fini(struct rocket_core *core)
- int rocket_job_open(struct rocket_file_priv *rocket_priv)
- {
- 	struct rocket_device *rdev = rocket_priv->rdev;
--	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
--							 rdev->num_cores);
- 	unsigned int core;
- 	int ret;
- 
--	if (!scheds)
-+	rocket_priv->sched_entities = kzalloc_objs(*rocket_priv->sched_entities,
-+						   rdev->num_cores);
-+	if (!rocket_priv->sched_entities)
- 		return -ENOMEM;
- 
--	for (core = 0; core < rdev->num_cores; core++)
--		scheds[core] = &rdev->cores[core].sched;
-+	for (core = 0; core < rdev->num_cores; core++) {
-+		struct drm_gpu_scheduler *sched = &rdev->cores[core].sched;
- 
--	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
--				    DRM_SCHED_PRIORITY_NORMAL,
--				    scheds,
--				    rdev->num_cores, NULL);
--	if (ret)
--		kfree(scheds);
--	else
--		rocket_priv->scheds = scheds;
-+		ret = drm_sched_entity_init(&rocket_priv->sched_entities[core],
-+					    DRM_SCHED_PRIORITY_NORMAL,
-+					    &sched, 1, NULL);
-+		if (ret)
-+			goto err_destroy_entities;
-+	}
-+
-+	rocket_priv->num_sched_entities = rdev->num_cores;
-+
-+	return 0;
- 
-+err_destroy_entities:
-+	while (core--)
-+		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-+	kfree(rocket_priv->sched_entities);
- 	return ret;
- }
- 
- void rocket_job_close(struct rocket_file_priv *rocket_priv)
- {
--	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
-+	unsigned int core;
- 
--	drm_sched_entity_destroy(entity);
--	kfree(rocket_priv->scheds);
-+	for (core = 0; core < rocket_priv->num_sched_entities; core++)
-+		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-+	kfree(rocket_priv->sched_entities);
- }
- 
- int rocket_job_is_idle(struct rocket_core *core)
-@@ -602,37 +703,26 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
- 	rjob->rdev = rdev;
- 	rjob->domain = rocket_iommu_domain_get(file_priv);
- 
--	ret = drm_sched_job_init(&rjob->base,
--				 &file_priv->sched_entity,
--				 1, NULL, file->client_id);
--	if (ret)
--		goto out_put_job;
--
- 	ret = rocket_copy_tasks(dev, file, job, rjob);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->in_bo_handles),
- 				     job->in_bo_handle_count, &rjob->in_bos);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	rjob->in_bo_count = job->in_bo_handle_count;
- 
- 	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->out_bo_handles),
- 				     job->out_bo_handle_count, &rjob->out_bos);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	rjob->out_bo_count = job->out_bo_handle_count;
- 
--	ret = rocket_job_push(rjob);
--	if (ret)
--		goto out_cleanup_job;
-+	ret = rocket_job_push(rjob, file);
- 
--out_cleanup_job:
--	if (ret)
--		drm_sched_job_cleanup(&rjob->base);
- out_put_job:
- 	rocket_job_put(rjob);
- 
-diff --git a/include/uapi/drm/rocket_accel.h b/include/uapi/drm/rocket_accel.h
-index d0685e372b792..6c852e3d00aa3 100644
---- a/include/uapi/drm/rocket_accel.h
-+++ b/include/uapi/drm/rocket_accel.h
-@@ -161,6 +161,9 @@ struct drm_rocket_job {
-  * struct drm_rocket_submit - ioctl argument for submitting commands to the NPU.
-  *
-  * The kernel will schedule the execution of these jobs in dependency order.
-+ * Dependencies, including those on jobs of earlier submissions, are only
-+ * given by the BOs listed in each struct drm_rocket_job. Jobs that don't
-+ * depend on each other may run concurrently on different cores.
-  */
- struct drm_rocket_submit {
- 	/**
-
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-prerequisite-patch-id: 5f2509e3f6505d397b609881d54814a3d7a47bd8
--- 
-2.43.0
-
+TL;DR yes drm_sched has this logic baked in, but it's highly dependent
+on how the driver adds its dependencies, and panthor was just ignoring
+this fact until now.
