@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF1E606A32C
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA2B606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLFmOrLR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSOgGZUk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97F461126A2;
-	Wed,  2 Dec 2026 23:59:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C51181126A1;
+	Wed,  2 Dec 2026 23:59:50 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CFF01126A1;
- Wed,  2 Dec 2026 23:58:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4E5B1126A3;
+ Wed,  2 Dec 2026 23:59:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 483C06228E;
- Wed,  2 Dec 2026 23:58:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE56C1F00896;
- Wed,  2 Dec 2026 23:58:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 69F8260CF1;
+ Wed,  2 Dec 2026 23:59:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 986C51F000C1;
+ Wed,  2 Dec 2026 23:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796255935;
- bh=gabieYkzGzvDooSFyxQMEw8K9UkO/ufM4wwmyVHIpWI=;
+ s=k20260515; t=1796255983;
+ bh=pv5eGTzUcsbGnu9TCd3EalZwxDh4DcqHhtLzSyTMkPQ=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iLFmOrLR8imM+aI9idPAoPwTxmzC+zQW7PraQ/WTzhGcZuk689mcp2s05xu+tlDYf
- J3+IFpFs7o4SVuIC/h+XJ+umyYs/sE17T/Ex5DGg9FD1UZ3lSbY7npCU3HW53zOK6k
- bHSPWN+nXetrLDbj3g3JTchM58HoKUz6/EgWSwZJPWYEbf8SL5eoQYD1iFJSHOlgUX
- zAuatpi1+P7hQiQGtk2GJ5FMtjJwMNoMgHj1GR1MOjJSaSGo4KUewpuVQIOYe2YdWn
- +VTfF2hDakWyQFT+F+tkjwnHCNBArWh3BWVeEyl2A7Xv/suBTwiD3MLUfqF3xnJMUe
- D3jdqnjSALfRg==
-Message-ID: <sashiko-outbox-246789@kernel.org>
+ b=QSOgGZUk+W4NZZPfe9+137DWbVHWTe7sZvYuLqh82Ftx3ZhzWimXxNDw/ymqUYB/t
+ YptUvLjgtKivV1M9uvJW++WiWyDYnJm5v7NiTErX1j+TZN8LrQ5wjUFeOn04QWyNUY
+ ZFGWxHIPQocmnq7OAzh2+E69Oi8yvjQgPwlY0oVPGq4C7sD8h1RW7ERxh6O08v4adp
+ mbyOcXojeUuJsRUduhFbnehi+NdRDMaRtaVKPCmRS/i/0xOFNpEXFv6K2EZ8qoBZ/F
+ wFBut2o3LaNUNR+LLYVTrTT6gReL3+FYNbbclL7hq5Vc1Fdw0BEUzCpWOwHKsfrhK1
+ RQcSCbBC5NxMg==
+Message-ID: <sashiko-outbox-246793@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 27/36] drm/xe/display: Flush cleanup work on unregister
+Subject: Re: [PATCH v5 11/36] drm/ttm: Add full out-of-lock preallocation
+ for ttm_pool_alloc()
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-28-matthew.brost@intel.com>
+In-Reply-To: <20261202233323.3743190-12-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-28-matthew.brost@intel.com>
+ <20261202233323.3743190-12-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:58:54 +0000
+Date: Wed, 02 Dec 2026 23:59:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,103 +61,116 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe/display: incomplete cleanup flush in
-  xe_display_unregister()
+- [Medium] drm/ttm: repeated empty-pool list_lru locking in
+  ttm_pool_prealloc_fill_full()
 --
 
-commit 6c15425fef0fac1bcda715813c673a4c85d77163
+commit a9c3c46ffa013c41ec426391623e966b58881b75
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe/display: Flush cleanup work on unregister
+drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
 
-This commit flushes display atomic cleanup work in xe_display_unregister()
-so that scanout framebuffers are unpinned before xe_bo_pci_dev_remove_all()
-evicts all buffer objects on device removal.
+This commit adds ttm_pool_prealloc_fill_full() to preallocate the entire
+backing of a system-memory ttm_tt at mixed orders outside the dma-resv
+lock.
 
-> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
-/display/xe_display.c
-> index b1a6008bf15c6..68d29d78dc8b2 100644
-> --- a/drivers/gpu/drm/xe/display/xe_display.c
-> +++ b/drivers/gpu/drm/xe/display/xe_display.c
-> @@ -155,6 +155,14 @@ void xe_display_unregister(struct xe_device *xe)
-> =20
->  	intel_display_driver_runtime_pm_disable(display);
->  	intel_display_driver_unregister(display);
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index fa76f880d5632..7b1736324f7e5 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+
+[ ... ]
+
+> +static struct page *ttm_pool_take_page(struct ttm_pool *pool,
+> +				       enum ttm_caching caching,
+> +				       unsigned int *order, gfp_t gfp,
+> +				       bool *need_caching,
+> +				       bool beneficial_reclaim_backoff)
+> +{
+> +	unsigned int beneficial =3D ttm_pool_beneficial_order(pool);
+> +	struct ttm_pool_type *pt;
+> +	struct page *p;
 > +
-> +	/*
-> +	 * The shutdown commit unpins the framebuffers from the asynchronous
-> +	 * cleanup work. Flush it so they are unpinned, and thus visible to
-> +	 * the eviction in xe_bo_pci_dev_remove_all(), before the device
-> +	 * is removed.
-> +	 */
-> +	intel_display_flush_cleanup_work(display);
->  }
+> +	*need_caching =3D false;
+> +
+> +	if (IS_ENABLED(CONFIG_FAULT_INJECTION) && beneficial &&
+> +	    *order >=3D beneficial &&
+> +	    should_fail(&beneficial_order_fault_inject, 1)) {
+> +		*order =3D beneficial;
+> +		return NULL;
+> +	}
+> +
+> +	pt =3D ttm_pool_select_type(pool, caching, *order);
+> +	if (pt) {
+> +		p =3D ttm_pool_type_take(pt, ttm_pool_nid(pool));
+> +		if (p)
+> +			return p;	/* pool page already carries @caching */
+> +	}
+> +
+> +	p =3D ttm_pool_alloc_page(pool, gfp, *order, beneficial_reclaim_backoff=
+);
+> +	if (!p)
+> +		return NULL;
+> +
+> +	/* Fresh system page is write-back; caller applies @caching in bulk. */
+> +	*need_caching =3D true;
+> +	return p;
+> +}
+
+[ ... ]
+
+> +int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
+> +				enum ttm_caching tt_caching,
+> +				struct ttm_pool_prealloc *pp,
+> +				unsigned int num_pages,
+> +				bool beneficial_reclaim_backoff)
+> +{
+
+[ ... ]
+
+> +	while (remaining) {
+> +		unsigned int order =3D min_t(unsigned int, highest,
+> +					   __fls(remaining));
+> +		bool need_caching;
+> +		struct page *p;
+> +
+> +		for (;;) {
+> +			p =3D ttm_pool_take_page(pool, tt_caching, &order, gfp,
+> +					       &need_caching,
+> +					       beneficial_reclaim_backoff);
+> +			if (p)
+> +				break;
+> +			if (!order)
+> +				goto apply_caching;	/* short fill */
+> +			/*
+> +			 * Genuine failure: retry one order down. A fault
+> +			 * injection lowered @order to the beneficial order
+> +			 * above, so this drops it below - landing on a
+> +			 * sub-optimal (defrag-worthy) chunk.
+> +			 */
+> +			order--;
+> +		}
 
 [Severity: Medium]
-Can intel_display_flush_cleanup_work() return while an earlier commit on
-the same CRTC is still unpinning its old scanout framebuffer?
+Should ttm_pool_prealloc_fill_full() stop probing the pool at the current
+order once ttm_pool_type_take() returns NULL, the way
+ttm_pool_iter_acquire_page() does with it->allow_pools?
 
-intel_display_flush_cleanup_work() only waits on the first (newest) entry
-of crtc->base.commit_list:
+In the in-line allocator, once ttm_pool_type_take() misses at a given
+order, it->allow_pools is cleared until the allocator drops to a lower
+order.  Here, ttm_pool_take_page() calls ttm_pool_type_take() on every
+iteration of the while (remaining) loop.
 
-drivers/gpu/drm/i915/display/intel_display.c:intel_display_flush_cleanup_wo=
-rk() {
-    ...
-		spin_lock(&crtc->base.commit_lock);
-		commit =3D list_first_entry_or_null(&crtc->base.commit_list,
-						  struct drm_crtc_commit, commit_entry);
-		if (commit)
-			drm_crtc_commit_get(commit);
-		spin_unlock(&crtc->base.commit_lock);
-
-		if (commit) {
-			wait_for_completion(&commit->cleanup_done);
-			drm_crtc_commit_put(commit);
-		}
-    ...
-}
-
-When drm_atomic_helper_shutdown() submits the shutdown commit (commit 2),
-stall_checks() only waits for cleanup_done of the second previous commit
-(i =3D=3D 1), and drm_atomic_helper_wait_for_dependencies() only waits for
-hw_done and flip_done of the immediately preceding commit (commit 1, e.g.
-from drm_client_dev_unregister() tearing down fbdev or a prior flip).
-drm_atomic_helper_swap_state() prepends commit 2 to the head of
-crtc->commit_list ahead of commit 1.
-
-Because display->wq.cleanup is allocated with WQ_HIGHPRI | WQ_PERCPU and
-max_active =3D 0 (unordered), commit 1 and commit 2 can run
-intel_atomic_cleanup_work() concurrently:
-
-kworker (commit 1)                CPU0 (unregister / commit 2)
-------------------                ----------------------------
-intel_atomic_cleanup_work()
-  intel_atomic_cleanup_planes()
-    __xe_unpin_fb_vma()
-      ...
-                                  drm_atomic_helper_shutdown()
-                                    ...
-                                    queue_work(wq.cleanup,
-                                               &commit2->cleanup_work)
-                                  [commit 2 cleanup_work runs and
-                                   signals commit2->cleanup_done]
-                                  intel_display_flush_cleanup_work()
-                                    wait_for_completion(
-                                      &commit2->cleanup_done)
-                                  xe_bo_pci_dev_remove_all()
-                                    <-- commit 1's old fb BO is still
-                                        pinned and missed by eviction
-
-If commit 2 finishes cleanup_done first while commit 1 is still in
-intel_atomic_cleanup_work(), intel_display_flush_cleanup_work() returns
-before commit 1 unpins its old scanout BO.  That BO stays pinned past
-xe_bo_pci_dev_remove_all() and hits the NULL IOMMU group dereference on
-final release after PCI device removal.
-
-Flushing display->wq.cleanup (or waiting for cleanup_done across all
-commits on crtc->base.commit_list) would ensure all in-flight plane
-cleanups have finished.
+On x86, ttm_write_combined and ttm_uncached use the global pool types, and
+ttm_pool_type_take() -> list_lru_walk_node() unconditionally acquires and
+releases the list_lru spinlock even when the list is empty.  When the
+global WC or UC pool is empty and allocation falls back to order 0 (for
+instance when beneficial_reclaim_backoff skips reclaim at higher orders),
+preallocating a buffer object acquires and releases the global order-0
+list_lru spinlock once per 4K page instead of once per order, contending
+across concurrent unlocked preallocations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D27
+190-1-matthew.brost@intel.com?part=3D11
