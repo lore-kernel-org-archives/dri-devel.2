@@ -2,54 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601D7606A329
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84928606A322
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 17:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnW19HI6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAm2Z5yl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C39A010E07B;
-	Wed,  2 Dec 2026 17:08:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E25AB1123EC;
+	Wed,  2 Dec 2026 17:08:39 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 827A410E07B
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 17:08:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DE9F112317
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 17:08:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8815F6291E;
- Wed,  2 Dec 2026 17:08:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4040D1F00893;
- Wed,  2 Dec 2026 17:08:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A6B8962941;
+ Wed,  2 Dec 2026 17:08:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529CA1F00897;
+ Wed,  2 Dec 2026 17:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796231298;
- bh=dHgXB04CBs6vJp81JqSnGWXXDgEq2UvBVRvXEwyIxqU=;
- h=Subject:From:In-Reply-To:References:Date:To:Cc;
- b=hnW19HI6OGXbJtDHxpctb2JHU0Ay2KAmmopV+97TmytPy3AzvCnT1np9YqEVucqNf
- m9Jut30CcjuC6UMEZNuEGjJGjJiXSYBbXal+bDH/Vcshu0hc9UxG2Qe4w2YJfjzNoV
- stZ48shOfOwLRZmne+/0Q3OAQJG69g/lhlXHpn9MsqaylEuma8acRmS1uAQfHDcnQj
- 5rcpjmKZjJ86v0g7P/4PLrk4P98wfI+PfusACMWHQMMQltqR06TkJTL2rAvPMRQ4jq
- po5cU/1b+wSrFV58df93O3p95KH0ZyRmX9U4RDUviIj4Yjm7Aup1n7sR2B8cxkOifx
- fSvnIizLF6iwQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
- by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
- 346243808236; Wed,  2 Dec 2026 17:08:18 +0000 (UTC)
-Subject: Re: [git pull] drm fix for 7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAPM=9tw16-6bUtVJuZ=cQotNsib26SM7FDUyFgwztbEBPkDo4Q@mail.gmail.com>
-References: <CAPM=9tw16-6bUtVJuZ=cQotNsib26SM7FDUyFgwztbEBPkDo4Q@mail.gmail.com>
-X-PR-Tracked-List-Id: Direct Rendering Infrastructure - Development
- <dri-devel.lists.freedesktop.org>
-X-PR-Tracked-Message-Id: <CAPM=9tw16-6bUtVJuZ=cQotNsib26SM7FDUyFgwztbEBPkDo4Q@mail.gmail.com>
-X-PR-Tracked-Remote: https://gitlab.freedesktop.org/drm/kernel.git
- tags/drm-fixes-2026-12-02
-X-PR-Tracked-Commit-Id: 4cd3c5bdf16789fc8c8736ed1a1a645b8cecb3b6
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: a4e3ddc683aed1e464b607defe73a0b4c69ec531
-Message-Id: <179623129693.2070310.6155549093250550008.pr-tracker-bot@kernel.org>
-Date: Wed, 02 Dec 2026 17:08:16 +0000
-To: Dave Airlie <airlied@gmail.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>,
- dri-devel <dri-devel@lists.freedesktop.org>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+ s=k20260515; t=1796231312;
+ bh=EA7GJ28+wxxOZOFylNu9f2d21//TB9H32/ZK/0Mobuo=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=RAm2Z5ylLpRXEXrxaw4H0oJLpshgzqqKIgka+Jg31ncJbHSR2vXpg1Fevn8ogAZDo
+ K95eSNBG7HViN88U7XjRIYBubv/aryKRbulcD7cVJxbR3SumCx9fDBB+gVDlEweqf0
+ jbWRQ1NaAfwgr86gKywDi6dWrQnadBDfAalzT1MKw0uegKjciKaWmICOiZwMSnRRHL
+ RPcn4kgZsAzBZitQQJck7Xj0nd0kGvs39ylhlEfy48qs+74R4Dlbhsgsj9CvkXGT54
+ c5RYqKuOahj2mx4hGOlcw0WF850xHiUsdKvtPJZR/l4z0/wAQ4J7djI3E3DB2LvVHq
+ BSMJjcpGavF8g==
+Date: Wed, 2 Dec 2026 17:08:26 +0000
+From: Lee Jones <lee@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Daniel Thompson <danielt@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, linux-leds@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v7 4/4] mfd: aat2870: Add support for VIN and IN-LDO
+ power supplies
+Message-ID: <20261202170826.GA98551@kernel.org>
+References: <20261115085826.89641-1-clamor95@gmail.com>
+ <20261115085826.89641-5-clamor95@gmail.com>
+ <20261126114728.GG38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n138PXP88++q4QXiao-7=nzade=e_jAdfKK0_xsEyPtFg@mail.gmail.com>
+ <20261126124719.GJ38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n1xgOqusgO23pXzZdaq0A-j0NyX2PvYPyzrzrqUfYM+3Q@mail.gmail.com>
+ <CAPVz0n3UgNrS1vJnPhbaEFN1rPMyM1eBHHhVt8X+Vq_Lvc8p1w@mail.gmail.com>
+ <CAPVz0n2Rj2EKpKtFcf7o3LbSQfsUJjgNFjFCPvVYLqE3P+tsMg@mail.gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n2Rj2EKpKtFcf7o3LbSQfsUJjgNFjFCPvVYLqE3P+tsMg@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,23 +65,55 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The pull request you sent on Wed, 2 Dec 2026 09:00:17 +1000:
+On Mon, 30 Nov 2026, Svyatoslav Ryhel wrote:
 
-> https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2026-12-02
+> пт, 27 лист. 2026 р. о 17:00 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> >
+> > чт, 26 лист. 2026 р. о 14:50 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> > >
+> > > чт, 26 лист. 2026 р. о 14:47 Lee Jones <lee@kernel.org> пише:
+> > > >
+> > > > On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
+> > > >
+> > > > > чт, 26 лист. 2026 р. о 13:47 Lee Jones <lee@kernel.org> пише:
+> > > > > >
+> > > > > > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
+> > > > > >
+> > > > > > > The AAT2870 supports a dedicated main power supply input alongside parent
+> > > > > > > power supply for its internal regulators.
+> > > > > > >
+> > > > > > > Add support for retrieving and managing these supply regulators
+> > > > > > > (vin-supply and in-ldo-supply) using the regulator framework to ensure
+> > > > > > > proper power supply dependencies and power-up sequencing.
+> > > > > > >
+> > > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > > > > ---
+> > > > > > >  drivers/mfd/aat2870-core.c            | 5 +++++
+> > > > > > >  drivers/regulator/aat2870-regulator.c | 1 +
+> > > > > >
+> > > > > > Is this a build dep?
+> > > > > >
+> >
+> > On the second look, it is a build dependency. Since prev patch
+> > removing platform data changes regulator macro as well. It cannot be
+> > applied independently.
+> 
+> This driver additionally needs depends on GPIOLIB_LEGACY to be dropped
+> on conversion. Let me know if you are ok with all current changes and
+> I will push update removing GPIOLIB_LEGACY.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/a4e3ddc683aed1e464b607defe73a0b4c69ec531
+Can you just submit a new set please.
 
-Thank you!
+We need to look at this with fresh eyes.
+
+Thanks.
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Lee Jones
