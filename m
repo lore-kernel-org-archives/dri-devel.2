@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F2B606A33A
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 02:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733E8606A684
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 02:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=pA8C0kRC
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=AqeyIATr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4156110FEA7;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 956BE10FEAC;
 	Wed,  2 Dec 2026 02:20:48 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 82A5010FEA6
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 773B510FEA7
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 02:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796178035;
- bh=t+xetk0qL/QaEyRk4g+sVAHOwkTarikz1hNl37ieeJk=;
+ s=mail; t=1796178036;
+ bh=gQkw7DDwRisxtPSgc5IQ9q7PWEJh3Le3XGva+GqwDys=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=pA8C0kRC4DVTbtNpOmEPsMwsDxooO4NEnyUXiWXLHzBD5m6mz9eT7S2SU4zZ+dhxi
- GhQijCCVqVyVkn0mH8Vo7mbv992XAGiupnWH38ZtyQaEUv3CNoIDfA4rtxg3Ytk9DZ
- 1VTL4OBHYPS4RZ0VK5SPBejZXJf7tqmlHBEPI7t4+YuoRHF2RSqh0uGlXq5c5ApVKX
- xXBwFFjsKO31KuUzcnBQUhkWTYvASbadZxUbeNwjhlEpLQUxBbgdlW3XotQZcV+g92
- XnhrdZIt6QIBb13b/YIuSPishEeNOMM6VV99RMR2t8LB7HsttJh1FSMJCAGn7YdpRj
- pqW1dkbTLMK2g==
+ b=AqeyIATr5yryh81wDLYqdBDrDN8vUPpG2bvrOjXSjWepNZIly+D4Tl8y58i24Sv+n
+ NoJOVtadns2ENgTeS+YENHjq4HgBsLp6JWrtm0rI9zccaAk5ZxXfkEBSArH5fc27TL
+ 8+m/XyqfdczQrlr0LZ9kmfFxP63BdPi8gGWE/TyalfasmyuwVZ9PAPZqKUMH+Bqz6q
+ KzTQywLfGfpzyWkmWMVfjF6mSAV2BH9lz7Rw1bqS5JhYP6grA1B7kK8HJiHe8o6dBC
+ BrYO9BT0O0TKJHiri7s5YD/+VWZI5awQnwTiY46NLEtepJJro6Uv23FSUTbA/OF3jr
+ +v5gBlMEUdNTw==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 1BDC217E3A03;
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id DA42817E3A23;
  Wed, 02 Dec 2026 03:20:35 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:20:16 +0200
-Subject: [PATCH v2 22/25] drm/tests: hdmi: Verify SCDC resync on hotplug
+Date: Wed, 02 Dec 2026 04:20:17 +0200
+Subject: [PATCH v2 23/25] drm/tests: bridge: Set supported HDMI version
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-22-ba7d32550ea4@collabora.com>
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-23-ba7d32550ea4@collabora.com>
 References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -67,372 +67,42 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a sink gets reconnected while the display pipeline is active, its
-SCDC scrambling setup is lost and must be restored through a CRTC reset.
-This is handled by drm_connector_hdmi_sync_scdc(), which is invoked by
-the HDMI connector hotplug and .force_ctx() helpers.
+Bridges using DRM_BRIDGE_OP_HDMI are now expected to also provide a
+supported HDMI version.  This is not yet enforced, but will become
+mandatory once the migration to the new HDMI connector initialization
+API is completed.
 
-Count the encoder enables to detect CRTC resets, and add tests to make
-sure that:
+Advertise HDMI 1.4 as the default for the test bridges, since that is
+the highest version that does not require additional initialization
+data.  This also avoids implying support for HDMI capabilities they do
+not currently model.
 
-- the CRTC is reset only if the sink got (re)plugged, the active mode
-  needs scrambling and the sink reports scrambling as disabled
-- drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline alone
-  on disconnect, while on reconnect it restores the sink setup only if
-  the sink lost it while being unplugged
-- DDC errors are reported by drm_connector_hdmi_sync_scdc(), but not by
-  drm_atomic_helper_connector_hdmi_hotplug(), as .detect_ctx() may only
-  return a connector status or -EDEADLK
-- drm_atomic_helper_connector_hdmi_force_ctx() restores the sink setup
-
+Reviewed-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 312 +++++++++++++++++++++
- 1 file changed, 312 insertions(+)
+ drivers/gpu/drm/tests/drm_bridge_test.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index 44204fcd4e16..e7b603b7f06c 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -42,6 +42,7 @@ struct drm_atomic_helper_connector_hdmi_priv {
- 	size_t current_edid_len;
+diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
+index f56209c0ab1c..0a0e7a67a886 100644
+--- a/drivers/gpu/drm/tests/drm_bridge_test.c
++++ b/drivers/gpu/drm/tests/drm_bridge_test.c
+@@ -499,6 +499,7 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
+ 			bridge->type = DRM_MODE_CONNECTOR_HDMIA;
+ 			bridge->vendor = "LNX";
+ 			bridge->product = "KUnit";
++			bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
+ 			bridge->supported_formats = (BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
+ 						     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
+ 						     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
+@@ -601,6 +602,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
+ 	bridge->vendor = "LNX";
+ 	bridge->product = "KUnit";
++	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
  
- 	int hdmi_update_failures;
-+	unsigned int encoder_enable_count;
- 
- 	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
- 	size_t spd_infoframe_len;
-@@ -315,6 +316,8 @@ static void test_encoder_atomic_enable(struct drm_encoder *encoder,
- 		encoder_to_priv(encoder);
- 	int ret;
- 
-+	priv->encoder_enable_count++;
-+
- 	ret = drm_atomic_helper_connector_hdmi_update_infoframes(&priv->connector, state);
+ 	ret = drm_kunit_bridge_add(test, bridge);
  	if (ret)
- 		priv->hdmi_update_failures++;
-@@ -4790,12 +4793,321 @@ static struct kunit_suite drm_atomic_helper_connector_hdmi_scrambling_test_suite
- 	.test_cases	= drm_atomic_helper_connector_hdmi_scrambling_tests,
- };
- 
-+static const struct drm_edid *test_read_edid(struct drm_connector *connector)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv =
-+		connector_to_priv(connector);
-+
-+	return drm_edid_alloc(priv->current_edid, priv->current_edid_len);
-+}
-+
-+static const struct drm_connector_hdmi_funcs scdc_read_edid_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_2_0,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
-+	.read_edid = test_read_edid,
-+	.scrambler_enable = count_scrambler_enable,
-+	.scrambler_disable = count_scrambler_disable,
-+	.avi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+	.hdmi = {
-+		.clear_infoframe = accept_infoframe_clear_infoframe,
-+		.write_infoframe = accept_infoframe_write_infoframe,
-+	},
-+};
-+
-+/*
-+ * Sets up an HDMI 2.0 connector attached to a sink supporting scrambling and
-+ * drives the given CEA mode on it, leaving the locks held in @ctx.
-+ */
-+static struct drm_atomic_helper_connector_hdmi_priv *
-+sync_scdc_test_init(struct kunit *test,
-+		    const struct drm_connector_hdmi_funcs *hdmi_funcs,
-+		    u8 vic, struct drm_modeset_acquire_ctx *ctx)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_display_mode *mode;
-+	int ret;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_scdc(test, hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm_encoder_helper_add(&priv->encoder, &test_encoder_helper_funcs);
-+
-+	mode = drm_kunit_display_mode_from_cea_vic(test, &priv->drm, vic);
-+	KUNIT_ASSERT_NOT_NULL(test, mode);
-+
-+	drm_modeset_acquire_init(ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, &priv->drm,
-+						     priv->crtc,
-+						     &priv->connector,
-+						     mode, ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, priv->encoder_enable_count, 1);
-+
-+	return priv;
-+}
-+
-+struct drm_hdmi_sync_scdc_test {
-+	const char *desc;
-+	u8 vic;
-+	bool plugged;
-+	u8 tmds_config;
-+	int xfer_err;
-+	int expected_ret;
-+	bool expected_reset;
-+};
-+
-+static const struct drm_hdmi_sync_scdc_test drm_hdmi_sync_scdc_params[] = {
-+	{
-+		.desc = "scrambling lost",
-+		.vic = 97,
-+		.plugged = true,
-+		.expected_reset = true,
-+	},
-+	{
-+		.desc = "scrambling active",
-+		.vic = 97,
-+		.plugged = true,
-+		.tmds_config = SCDC_SCRAMBLING_ENABLE,
-+	},
-+	{
-+		.desc = "scrambling not needed",
-+		.vic = 16,
-+		.plugged = true,
-+	},
-+	{
-+		.desc = "unplugged",
-+		.vic = 97,
-+		.plugged = false,
-+	},
-+	{
-+		.desc = "ddc error",
-+		.vic = 97,
-+		.plugged = true,
-+		.xfer_err = -EIO,
-+		.expected_ret = -EIO,
-+	},
-+};
-+
-+static void drm_hdmi_sync_scdc_desc(const struct drm_hdmi_sync_scdc_test *t,
-+				    char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc, drm_hdmi_sync_scdc_params,
-+		  drm_hdmi_sync_scdc_desc);
-+
-+/*
-+ * Test that drm_connector_hdmi_sync_scdc() resets the CRTC to restore the sink
-+ * scrambling setup only when the sink got (re)plugged, the active mode needs
-+ * scrambling and the sink reports it as disabled.
-+ */
-+static void drm_test_hdmi_sync_scdc(struct kunit *test)
-+{
-+	const struct drm_hdmi_sync_scdc_test *params = test->param_value;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	unsigned int xfer_count;
-+	int ret;
-+
-+	priv = sync_scdc_test_init(test, &scdc_connector_hdmi_funcs,
-+				   params->vic, &ctx);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.state->hdmi.scrambler_needed,
-+			params->vic == 97);
-+
-+	priv->scdc_regs[SCDC_TMDS_CONFIG] = params->tmds_config;
-+	priv->scdc_xfer_err = params->xfer_err;
-+	xfer_count = priv->scdc_xfer_count;
-+
-+retry:
-+	ret = drm_connector_hdmi_sync_scdc(&priv->connector, params->plugged, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, params->expected_ret);
-+
-+	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
-+			params->expected_reset ? 2 : 1);
-+
-+	if (!params->plugged || params->vic != 97)
-+		KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, xfer_count);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+struct drm_hdmi_sync_scdc_hotplug_test {
-+	const char *desc;
-+	bool sink_reset;
-+};
-+
-+static const struct drm_hdmi_sync_scdc_hotplug_test
-+drm_hdmi_sync_scdc_hotplug_params[] = {
-+	{ .desc = "sink setup lost", .sink_reset = true, },
-+	{ .desc = "sink setup kept", .sink_reset = false, },
-+};
-+
-+static void
-+drm_hdmi_sync_scdc_hotplug_desc(const struct drm_hdmi_sync_scdc_hotplug_test *t,
-+				char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_hdmi_sync_scdc_hotplug,
-+		  drm_hdmi_sync_scdc_hotplug_params,
-+		  drm_hdmi_sync_scdc_hotplug_desc);
-+
-+/*
-+ * Test that drm_atomic_helper_connector_hdmi_hotplug() leaves the pipeline
-+ * alone on disconnect, while on reconnect it restores the sink scrambling
-+ * setup only if the sink lost it while being unplugged.
-+ */
-+static void drm_test_hdmi_sync_scdc_hotplug(struct kunit *test)
-+{
-+	const struct drm_hdmi_sync_scdc_hotplug_test *params = test->param_value;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector *conn;
-+	int ret;
-+
-+	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
-+				   97, &ctx);
-+	KUNIT_ASSERT_TRUE(test, priv->connector.state->hdmi.scrambler_needed);
-+
-+	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_SCRAMBLING_ENABLE;
-+	conn = &priv->connector;
-+
-+retry_disconnect:
-+	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
-+						       connector_status_disconnected);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_disconnect;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
-+	KUNIT_EXPECT_FALSE(test, conn->display_info.is_hdmi);
-+
-+	/* Simulate the sink losing its SCDC setup while being unplugged */
-+	if (params->sink_reset)
-+		priv->scdc_regs[SCDC_TMDS_CONFIG] = 0;
-+
-+retry_connect:
-+	ret = drm_atomic_helper_connector_hdmi_hotplug(conn, &ctx,
-+						       connector_status_connected);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_connect;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
-+	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count,
-+			params->sink_reset ? 2 : 1);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that drm_atomic_helper_connector_hdmi_hotplug() doesn't report SCDC
-+ * errors, as .detect_ctx() may only return a connector status or -EDEADLK.
-+ */
-+static void drm_test_hdmi_sync_scdc_hotplug_ddc_error(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	int ret;
-+
-+	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
-+				   97, &ctx);
-+
-+	priv->scdc_xfer_err = -EIO;
-+
-+retry:
-+	ret = drm_atomic_helper_connector_hdmi_hotplug(&priv->connector, &ctx,
-+						       connector_status_connected);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 1);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that drm_atomic_helper_connector_hdmi_force_ctx() restores the sink
-+ * scrambling setup of a connector forced on.
-+ */
-+static void drm_test_hdmi_sync_scdc_force_ctx(struct kunit *test)
-+{
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	int ret;
-+
-+	priv = sync_scdc_test_init(test, &scdc_read_edid_connector_hdmi_funcs,
-+				   97, &ctx);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_connected);
-+
-+retry:
-+	ret = drm_atomic_helper_connector_hdmi_force_ctx(&priv->connector, &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->encoder_enable_count, 2);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+static struct kunit_case drm_atomic_helper_connector_hdmi_sync_scdc_tests[] = {
-+	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc, drm_hdmi_sync_scdc_gen_params),
-+	KUNIT_CASE_PARAM(drm_test_hdmi_sync_scdc_hotplug,
-+			 drm_hdmi_sync_scdc_hotplug_gen_params),
-+	KUNIT_CASE(drm_test_hdmi_sync_scdc_hotplug_ddc_error),
-+	KUNIT_CASE(drm_test_hdmi_sync_scdc_force_ctx),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_atomic_helper_connector_hdmi_sync_scdc_test_suite = {
-+	.name		= "drm_atomic_helper_connector_hdmi_sync_scdc",
-+	.test_cases	= drm_atomic_helper_connector_hdmi_sync_scdc_tests,
-+};
-+
- kunit_test_suites(
- 	&drm_atomic_helper_connector_hdmi_check_test_suite,
- 	&drm_atomic_helper_connector_hdmi_reset_test_suite,
- 	&drm_atomic_helper_connector_hdmi_mode_valid_test_suite,
- 	&drm_atomic_helper_connector_hdmi_infoframes_test_suite,
- 	&drm_atomic_helper_connector_hdmi_scrambling_test_suite,
-+	&drm_atomic_helper_connector_hdmi_sync_scdc_test_suite,
- );
- 
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
 
 -- 
 2.56.0
