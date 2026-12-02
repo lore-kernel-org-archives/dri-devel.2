@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19909606A337
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D56606A332
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:47:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hv2wAKDb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jVzZe3rI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 730D810EB37;
-	Wed,  2 Dec 2026 23:47:09 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F325011267F
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:47:03 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4a3517554f7so122360415e9.2
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:47:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED04B11268E;
+	Wed,  2 Dec 2026 23:47:13 +0000 (UTC)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4A1C112682
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 23:47:07 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso82819f8f.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 15:47:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796255222; x=1796860022; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796255226; x=1796860026; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ORVH2upX9YrM+jpV/a/pBOfYH5Y/2vihG1GlJdzc73Q=;
- b=hv2wAKDbeNI6fuPq9BMxCg1bk+5zNrV6pT2w3QscoNuFhKB1xeK523qpBco2AhUP6O
- MRsjXjkIcXVsRutFOyqbnAxBpXoVgavJMHrXU4w/9mckkmnfrKhir7lr0yrerdbEiB+M
- IAQdvS+fnZYDNJ+YG6icd20bqUTYarLKRARZKBZsPQFaBeWGgrFp5PT/KD1+EoBIqb8z
- SqB4EvBtnD0nS+MDjK4YCF5VPqqFA6UNXhnM1FupRE3tTHf/BJgjsGGEU4piCqLgLRtF
- L6bBaYu6whdOoQ22bkTmzmamr4iIiJrpJVcPwby7SV7+Ne45WEfn/LUAVHjWpbJj42UN
- X7pg==
+ bh=OSb2KU4tNiwr1e0MkGBtTWct7PIycPnXzmEqcM98fv8=;
+ b=jVzZe3rIMIWYg6w48z1dqTCXf0YtJ3+WUAK+YJuyOGuC8Va/Fc8tCQL2qhrFo/6GKp
+ hcGZORoXPXx3Dyii6bFp9ZC/t2gJZVtdu8Rv7tzm08SZnFtSmhNzdmKw2sWG99bzVuu+
+ LrdD4DL5ttuo+YRFw6eIQfcnM7cCx/rfy0gJ2YxgQw+GZHI/saHRCSNEW6N+A7NrdSWQ
+ nINAr5o2IM9FfWa2YvcIFsLh1I/TZ9/YRuOiqmYg9N84PLTMVQZYBGB8EvoZPRZU5Xze
+ gg6YDK2VPaOzOlK5zdhGsPPoyLIfz2bh2+M1QDi27YYc/S4oy9Vsl4JPEdlJCrdwydQw
+ YOtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796255222; x=1796860022;
+ d=1e100.net; s=20260707; t=1796255226; x=1796860026;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ORVH2upX9YrM+jpV/a/pBOfYH5Y/2vihG1GlJdzc73Q=;
- b=a5tFbb7KvLcgF+LutYBVy8kxYilKiFVQoqje8UYYo/+qV6sSK7A+cPTVPGeANGBchR
- PwtxfbN3fNwWQ6rmyhstPwwrT3jKtjEs7hnkh1N7gCA5RMi66EU+7E/lJIL8ZU3hSXrd
- htEgczwhrW3arObfh2cj6cf5T8xR8zcFingHcNirS7HlPxPpVwumOrWIAUVyxakQNPjS
- KxNCOTXuvLNfjLPdFPWyBX5Gu0KGaQWkI4TdEffVSflCuxc3RlmHcL2WPPjE6429TMuK
- H3DPHjJ5pTlxk3xfCiZH5mpNj/Luzf/SdO0/v51uyamU4NyFrPIWKkT+3zK59FisyKIt
- osBQ==
+ bh=OSb2KU4tNiwr1e0MkGBtTWct7PIycPnXzmEqcM98fv8=;
+ b=V3kTceE3A7jw9ExrglOf35Qy4jqqVyCCX7gJwdiJNkxD3UP6Rrsx9SVK+zbJ0nHBwe
+ pqMGPBaMAWjqqGxtsupvBBJWuQZqTAgv3ayaYLBnTAD+qNrkWXO4pCHuXbq3u9fD4LVq
+ RHnAaEOymz4WNmQ9rIw9VOYB3YMw/gk4ooytdesygEl8haQMzmE4mr7CkYNVS6rhGuoU
+ UZ5h0Q9BuceqAYg4kH0MNR1kgMjPk9UQCqd3BI+zPYTCEbgH96jFfuXJPCnkHD/c2CRT
+ K3IbVyJmHtQMxVY/uLRuChR2UDy/ts3hT+wFuvu+UKG1K8QB2Ry47FmP3k1BYy7UD1B6
+ b90w==
 X-Forwarded-Encrypted: i=1;
- AL+hErG6XWbjW3mUBkw5mFgSnlXdUamtN4BhbQVldJ6QMV8jB3/RNomemFIoilxLTPOulHvXwp/vJVT5cfU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9Y4e4ec6P+vjT/rfkxRVu0tyXvA1jYF7dREbZ3XG/TSYmbSNpT
- vs+y2g3ATPERSOW0B/UJpZJpmaKO/qMKJqQVDDo8BYbpKdU7MtH/m3A=
-X-Gm-Gg: AZFdTZfgzcjaKNrvItwN0epxeeeQW0x6ZOykJUe7y4TSoSMiaGiolcEs6OBH/be8E+v
- Wzn2RCdmasKu6CeP6uuUqrlP8NcNl/Bq5NnkVzlOZZ66mFE+C/ixERKD2LH9dcCboXyyEchNzTG
- n/YqHZG5bAYMpOCrmt60KV9JgUforvC0wihu1AnWtG0Eipa4nU2ZuYvfWhQKydZQ75ithLCODMO
- Du4FCMMB/bWIjd5voESj7wxv5G7aBs5MbqCIFdnTxoWTSaao4XD61phYJQuymsEP8ZHipT416HU
- MmlmFvRaFBjeLvwf1KGDib4FiohxYqkiYA4+HLX9e7v5gdsyKqF+rLeIJgTXMveg7LUlD+PppPy
- 1nuqBIBDDmEAZaCFNurZhPbeQVU0GK7vDDGDnWLGI/aWA2Idgzcn+pvl/qAE1j2EB/NWm1Miew8
- RnhZDcJTBGXkPIFycbNTucdCoF9/MfJSC4FrwGhGNFxDXTDLBTjXnGeF2/yiV8iZfHOGqeDDN2Y
- FDaXk0EkyW/oDSDZo/PuIa/+3ChHFwIvlV77TUSvFPuzjvMPh9kPeUiegBmK+ZY+3UKVM1FP4OL
- T5QMomeTU1a1FdUU3GMCnDD/g0yOQpGf4yY2FOpg58gLOBgZWurkk4FNPZQG+md3C/F/ZfCiOPk
- U086mQu/wT4YJg24=
-X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id
- 5b1f17b1804b1-4bb88804d35mr937368995e9.10.1796255222318; 
- Wed, 02 Dec 2026 15:47:02 -0800 (PST)
+ AL+hErH5dTvhmAzVPxNSag/e1OCj9Al+nIC0WuJ7A+LACRRePhiA0pYGQoBVeoKWxqPC5aa5tRDsJD1TlF4=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9DNNQliZwx7UpQ/HF/y+T0ddAcb6efMGODc06CxfkHVQrizZd0
+ 0bJE5Qf8b/93Ye4RdY5pnObSODYRjSqTyV8xKRgexSNM3OBTUllnacg=
+X-Gm-Gg: AZFdTZe1V1EQCZ91GEZ089VOojd7kY31xaztg9UvEtWJ5QQNloYhRDH8wNDOfxCms0d
+ Vb32WWKCmaDztPSo5fSMfBdOiOwOooFT4Uvgf8g91IKwFCtr4Y9Su+7NWdbAeyq+K05HcI7kqwu
+ mb6C32saRJ75qYvuaj1J/BgtiypIh9mtVPD95nat+QsiWGG9fbqLEl8hOEi+O0VoLAJ5e7jtsbD
+ BHNFPQSaHC7a4qzs0WuWCUjvVQ79Lq1uYRAlPQy4obc+QwSFiWxzpLGL9Uy9+w/oAXEBE1VRD/J
+ x/abL1IROkJTm2+RFyEmCWxcvzegw5E6H5A4zBEcBGm/Ap72YUZcRAVeKW0hqw39Q5scs6//p+Z
+ 93loq6DV0oSzdRnwTDTWtDzPvtBQt6YKL1mDZNUmTNvKFPG7asKxa3UaWzyTxTVik2lvnvgXtug
+ i4O+0TJx+xo6oiUNYaRsyOgAW8sTLD4xBd8PJC6mTKsOmaVaXviL4c3AVEc7IhGirFZ5HHO6NXr
+ qU5WSlrjDTEN1FyfYBlONPLJUbdJl39XiCtPe32mFC8WZt8FHu/9i4diGNNXd2AnyvJKO4NpbNJ
+ TiLLfLAOZ+b0UeDtHdBR/l11NmQE7V3Jj2H3kvH105PIoKYtiMAZzv6YC/oiUH956aGPumDZp02
+ SQoVsmnDy79Z4CkY=
+X-Received: by 2002:a05:6000:29d8:b0:4ce:4963:cbd8 with SMTP id
+ ffacd0b85a97d-4ce4963cdc2mr2210331f8f.1.1796255225958; 
+ Wed, 02 Dec 2026 15:47:05 -0800 (PST)
 Received: from localhost.localdomain ([193.207.72.118])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.47.00
+ ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.47.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 15:47:02 -0800 (PST)
+ Wed, 02 Dec 2026 15:47:04 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -77,10 +77,10 @@ Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3 06/11] drm/msm/dp: track DP_SINK_COUNT capability and sync
- prev_sink_count
-Date: Thu,  3 Dec 2026 00:46:35 +0100
-Message-Id: <20261202234640.9379-7-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v3 07/11] drm/msm/dp: fix HPD plugged, AUX gate,
+ and runtime PM tracking
+Date: Thu,  3 Dec 2026 00:46:36 +0100
+Message-Id: <20261202234640.9379-8-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
 References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
@@ -106,170 +106,289 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-msm_dp_panel_read_link_caps() only checked DP_SINK_COUNT on branch
-devices (without checking count < 0 for AUX errors or updating
-panel->link->sink_count when non-zero), while
-msm_dp_link_parse_sink_status_field() unconditionally read DP_SINK_COUNT
-on every sink.
+Keep dp->plugged, AUX transfer enablement, and runtime PM reference
+counts balanced across hotplug, detection, and link preparation:
 
-On non-branch SST sinks that do not implement DP_SINK_COUNT and return 0
-at DPCD 0x200, sink_count stayed 0 or flipped between 1 and 0 on
-subsequent IRQ_HPD requests, causing msm_dp_display_prepare_link() to
-bail out with -ENOTCONN or msm_dp_link_process_ds_port_status_change()
-to misclassify link maintenance pulses as DS_PORT_STATUS_CHANGED.
+- In msm_dp_hpd_plug_handle(), return early when dp->plugged is already
+  set (re-running msm_dp_display_process_hpd_high() if sink_count == 0
+  so a downstream sink plugged into an already-attached branch dongle is
+  detected on external HPD platforms), unwind AUX transfers, PHY init
+  (if initialized by this call), and runtime PM on DPCD/AUX failures,
+  and keep dp->plugged = true when an empty branch device returns
+  -ENOTCONN so downstream hotplug events remain observable.
+- In msm_dp_hpd_unplug_handle(), avoid clearing video_test or disabling
+  AUX transfers when !dp->plugged.
+- In msm_dp_bridge_detect(), stop mutating priv->plugged (leaving
+  ownership with the HPD plug/unplug handlers), disable AUX transfers on
+  exit whenever !priv->plugged, and unconditionally drop detect's own
+  runtime PM reference.
+- Serialize msm_dp_display_prepare_link() under dp->plugged_lock and
+  check dp->plugged and sink_count before acquiring a runtime PM
+  reference or bringing up the link.
+- Preserve dp->plugged in msm_dp_bridge_hpd_notify() when detect or
+  external HPD reports connector_status_disconnected for an attached
+  branch dongle whose downstream sink was unplugged, updating
+  sink_count and clearing downstream sink state in place.
 
-Query drm_dp_read_sink_count_cap() in msm_dp_panel_read_link_caps() and
-record it in link->has_sink_count, default sinks without DP_SINK_COUNT
-support to sink_count = 1, keep sink_count and prev_sink_count
-synchronized via msm_dp_link_set_sink_count(), and clear both on unplug.
-
-Fixes: 8ede2ecc3e5e ("drm/msm/dp: Add DP compliance tests on Snapdragon Chipsets")
-Fixes: b7ba5db9c863 ("drm/msm/dp: Use drm_dp_read_sink_count() helper")
+Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
+Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_display.c | 11 +++++++++--
- drivers/gpu/drm/msm/dp/dp_link.c    | 26 +++++++++++++++++++++-----
- drivers/gpu/drm/msm/dp/dp_link.h    |  2 ++
- drivers/gpu/drm/msm/dp/dp_panel.c   | 19 +++++++++++++++----
- 4 files changed, 47 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 113 +++++++++++++++++++++-------
+ 1 file changed, 85 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 1b179596d796..dfa643380a8e 100644
+index dfa643380a8e..d1925594da87 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -292,8 +292,10 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
- 	if (!drm_edid) {
- 		DRM_ERROR("panel edid read failed\n");
- 		/* check edid read fail is due to unplug */
--		if (!msm_dp_aux_is_link_connected(dp->aux))
--			return -ETIMEDOUT;
-+		if (!msm_dp_aux_is_link_connected(dp->aux)) {
-+			rc = -ETIMEDOUT;
-+			goto end;
+@@ -412,8 +412,9 @@ static int msm_dp_display_handle_irq_hpd(struct msm_dp_display_private *dp)
+ 
+ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
+ {
+-	int ret;
+ 	struct platform_device *pdev = dp->msm_dp_display.pdev;
++	bool phy_deinit;
++	int ret;
+ 
+ 	drm_dbg_dp(dp->drm_dev, "Before, type=%d sink_count=%d\n",
+ 			dp->msm_dp_display.connector_type,
+@@ -421,6 +422,15 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
+ 
+ 	guard(mutex)(&dp->plugged_lock);
+ 
++	if (dp->plugged) {
++		if (!dp->link->sink_count) {
++			ret = msm_dp_display_process_hpd_high(dp);
++			if (ret && ret != -ENOTCONN)
++				return ret;
 +		}
++		return 0;
++	}
++
+ 	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret) {
+ 		DRM_ERROR("failed to pm_runtime_resume\n");
+@@ -429,9 +439,17 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
+ 
+ 	msm_dp_aux_enable_xfers(dp->aux, true);
+ 
+-	msm_dp_display_host_phy_init(dp);
++	phy_deinit = msm_dp_display_host_phy_init(dp);
+ 
+ 	ret = msm_dp_display_process_hpd_high(dp);
++	if (ret && ret != -ENOTCONN) {
++		dp->link->has_sink_count = false;
++		msm_dp_aux_enable_xfers(dp->aux, false);
++		if (phy_deinit)
++			msm_dp_display_host_phy_exit(dp);
++		pm_runtime_put(&pdev->dev);
++		return ret;
++	}
+ 
+ 	drm_dbg_dp(dp->drm_dev, "After, type=%d sink_count=%d\n",
+ 			dp->msm_dp_display.connector_type,
+@@ -439,8 +457,8 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
+ 
+ 	dp->plugged = true;
+ 
+-	return ret;
+-};
++	return 0;
++}
+ 
+ static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
+ 		bool plugged)
+@@ -456,16 +474,27 @@ static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
+ 							plugged);
+ }
+ 
++static void msm_dp_display_clear_downstream_sink(struct msm_dp_display_private *dp)
++{
++	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
++
++	dp->panel->video_test = false;
++	if (!msm_dp_display->is_edp) {
++		drm_edid_connector_update(msm_dp_display->connector, NULL);
++		drm_dp_set_subconnector_property(msm_dp_display->connector,
++						 connector_status_disconnected,
++						 dp->panel->dpcd,
++						 dp->panel->downstream_ports);
++	}
++	msm_dp_display_handle_plugged_change(msm_dp_display, false);
++}
++
+ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ {
+ 	struct platform_device *pdev = dp->msm_dp_display.pdev;
+ 
+ 	guard(mutex)(&dp->plugged_lock);
+ 
+-	dp->panel->video_test = false;
+-
+-	msm_dp_aux_enable_xfers(dp->aux, false);
+-
+ 	drm_dbg_dp(dp->drm_dev, "Before, type=%d sink_count=%d\n",
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
+@@ -473,6 +502,9 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 	if (!dp->plugged)
+ 		return 0;
+ 
++	dp->panel->video_test = false;
++	msm_dp_aux_enable_xfers(dp->aux, false);
++
+ 	/* Don't forget modes for eDP */
+ 	if (!dp->msm_dp_display.is_edp)
+ 		drm_edid_connector_update(dp->msm_dp_display.connector, NULL);
+@@ -501,10 +533,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
+ 
+-	if (dp->plugged) {
+-		pm_runtime_put(&pdev->dev);
+-		dp->plugged = false;
+-	}
++	dp->plugged = false;
++	pm_runtime_put(&pdev->dev);
+ 
+ 	return 0;
+ }
+@@ -645,15 +675,17 @@ static int msm_dp_display_prepare_link(struct msm_dp_display_private *dp)
+ 	if (msm_dp_display->is_edp)
+ 		msm_dp_hpd_plug_handle(dp);
+ 
++	guard(mutex)(&dp->plugged_lock);
++
++	if (!dp->plugged || dp->link->sink_count == 0)
++		return -ENOTCONN;
++
+ 	rc = pm_runtime_resume_and_get(&msm_dp_display->pdev->dev);
+ 	if (rc) {
+ 		DRM_ERROR("failed to pm_runtime_resume\n");
+ 		return rc;
  	}
  
- 	msm_dp_link_process_request(dp->link);
-@@ -318,6 +320,8 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
- 	msm_dp_link_reset_phy_params_vx_px(dp->link);
+-	if (dp->link->sink_count == 0)
+-		return -ENOTCONN;
+-
+ 	if (!msm_dp_display->power_on) {
+ 		msm_dp_display_host_phy_init(dp);
+ 
+@@ -676,6 +708,9 @@ static int msm_dp_display_enable(struct msm_dp_display_private *dp,
+ 
+ 	guard(mutex)(&dp->plugged_lock);
+ 
++	if (!dp->plugged)
++		return -ENOTCONN;
++
+ 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
+ 	if (msm_dp_display->power_on) {
+ 		drm_dbg_dp(dp->drm_dev, "Link already setup, return\n");
+@@ -934,26 +969,22 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
+ 	DRM_DEBUG_DP("aux link status: %x\n", ret);
+ 	if (!priv->plugged && !ret) {
+ 		DRM_DEBUG_DP("aux not connected\n");
+-		priv->plugged = false;
+ 		goto end;
+ 	}
+ 
+ 	ret = drm_dp_read_dpcd_caps(priv->aux, dpcd);
+ 	if (ret) {
+ 		DRM_DEBUG_DP("failed to read caps\n");
+-		priv->plugged = false;
+ 		goto end;
+ 	}
+ 
+ 	ret = drm_dp_read_desc(priv->aux, &desc, drm_dp_is_branch(dpcd));
+ 	if (ret) {
+ 		DRM_DEBUG_DP("failed to read desc\n");
+-		priv->plugged = false;
+ 		goto end;
+ 	}
+ 
+ 	status = connector_status_connected;
+-	priv->plugged = true;
+ 
+ 	if (drm_dp_read_sink_count_cap(connector, dpcd, &desc)) {
+ 		int sink_count = drm_dp_read_sink_count(priv->aux);
+@@ -966,18 +997,17 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
  
  end:
-+	if (rc)
-+		msm_dp_link_set_sink_count(dp->link, 0);
- 	drm_edid_free(drm_edid);
- 	return rc;
- }
-@@ -477,6 +481,9 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	if (dp->link->sink_count == 0)
- 		msm_dp_display_host_phy_exit(dp);
- 
-+	dp->link->has_sink_count = false;
-+	msm_dp_link_set_sink_count(dp->link, 0);
-+
  	/*
- 	 * We don't need separate work for disconnect as
- 	 * connect/attention interrupts are disabled
-diff --git a/drivers/gpu/drm/msm/dp/dp_link.c b/drivers/gpu/drm/msm/dp/dp_link.c
-index 34a91e194a12..b619707b8e3b 100644
---- a/drivers/gpu/drm/msm/dp/dp_link.c
-+++ b/drivers/gpu/drm/msm/dp/dp_link.c
-@@ -720,12 +720,16 @@ static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link)
- 	int ret;
- 
- 	link->prev_sink_count = link->msm_dp_link.sink_count;
--	ret = drm_dp_read_sink_count(link->aux);
--	if (ret < 0) {
--		DRM_ERROR("DP parse sink count failed\n");
--		return ret;
-+	if (link->msm_dp_link.has_sink_count) {
-+		ret = drm_dp_read_sink_count(link->aux);
-+		if (ret < 0) {
-+			DRM_ERROR("DP parse sink count failed\n");
-+			return ret;
-+		}
-+		link->msm_dp_link.sink_count = ret;
-+	} else {
-+		link->msm_dp_link.sink_count = 1;
+-	 * If we detected the DPRX, leave the controller on so that it doesn't
+-	 * lose the state.
++	 * Leave AUX and PHY enabled when the HPD plug handler already owns a
++	 * plugged sink; always release detect's own runtime PM reference.
+ 	 */
+ 	if (!priv->plugged) {
+-		if (phy_deinit) {
+-			msm_dp_aux_enable_xfers(priv->aux, false);
++		msm_dp_aux_enable_xfers(priv->aux, false);
++		if (phy_deinit)
+ 			msm_dp_display_host_phy_exit(priv);
+-		}
+-
+-		pm_runtime_put_sync(&dp->pdev->dev);
  	}
--	link->msm_dp_link.sink_count = ret;
  
- 	ret = drm_dp_dpcd_read_link_status(link->aux,
- 					   link->link_status);
-@@ -1348,3 +1352,15 @@ struct msm_dp_link *msm_dp_link_get(struct device *dev, struct drm_dp_aux *aux)
- 
- 	return msm_dp_link;
++	pm_runtime_put(&dp->pdev->dev);
++
+ 	return status;
  }
-+
-+void msm_dp_link_set_sink_count(struct msm_dp_link *msm_dp_link, u8 sink_count)
-+{
-+	struct msm_dp_link_private *link;
-+
-+	if (!msm_dp_link)
+ 
+@@ -1497,8 +1527,10 @@ void msm_dp_display_atomic_enable(struct msm_dp *msm_dp_display,
+ 	}
+ 
+ 	rc = msm_dp_display_enable(dp, dp->panel);
+-	if (rc)
++	if (rc) {
+ 		DRM_ERROR("DP display enable failed, rc=%d\n", rc);
 +		return;
-+
-+	link = container_of(msm_dp_link, struct msm_dp_link_private, msm_dp_link);
-+	msm_dp_link->sink_count = sink_count;
-+	link->prev_sink_count = sink_count;
-+}
-diff --git a/drivers/gpu/drm/msm/dp/dp_link.h b/drivers/gpu/drm/msm/dp/dp_link.h
-index 76125e9c07e9..11be55ade0a8 100644
---- a/drivers/gpu/drm/msm/dp/dp_link.h
-+++ b/drivers/gpu/drm/msm/dp/dp_link.h
-@@ -72,6 +72,7 @@ struct msm_dp_link {
- 	u32 test_response;
++	}
  
- 	u8 sink_count;
-+	bool has_sink_count;
- 	struct msm_dp_link_test_video test_video;
- 	struct msm_dp_link_test_audio test_audio;
- 	struct msm_dp_link_phy_params phy_params;
-@@ -112,6 +113,7 @@ static inline u32 msm_dp_link_bit_depth_to_bpp(u32 tbd)
+ 	rc = msm_dp_display_post_enable(msm_dp_display);
+ 	if (rc) {
+@@ -1608,6 +1640,31 @@ void msm_dp_bridge_hpd_disable(struct drm_bridge *bridge)
+ 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
  }
  
- void msm_dp_link_reset_phy_params_vx_px(struct msm_dp_link *msm_dp_link);
-+void msm_dp_link_set_sink_count(struct msm_dp_link *msm_dp_link, u8 sink_count);
- u32 msm_dp_link_get_test_bits_depth(struct msm_dp_link *msm_dp_link, u32 bpp);
- int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link);
- int msm_dp_link_get_colorimetry_config(struct msm_dp_link *msm_dp_link);
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
-index e633afdf2b47..0f81aaa7e6db 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.c
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.c
-@@ -332,6 +332,7 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
- {
- 	int rc, bw_code;
- 	int count;
-+	struct drm_dp_desc desc;
- 	struct msm_dp_panel_private *panel;
- 
- 	if (!msm_dp_panel || !connector) {
-@@ -356,12 +357,22 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
- 		return -EINVAL;
- 	}
- 
--	if (drm_dp_is_branch(msm_dp_panel->dpcd)) {
-+	rc = drm_dp_read_desc(panel->aux, &desc, drm_dp_is_branch(msm_dp_panel->dpcd));
-+	if (rc)
-+		return rc;
++static bool msm_dp_display_is_dongle_plugged(struct msm_dp_display_private *dp,
++					     u32 hpd_link_status)
++{
++	int sink_count;
 +
-+	panel->link->has_sink_count =
-+		drm_dp_read_sink_count_cap(connector, msm_dp_panel->dpcd, &desc);
++	guard(mutex)(&dp->plugged_lock);
 +
-+	if (panel->link->has_sink_count) {
- 		count = drm_dp_read_sink_count(panel->aux);
--		if (!count) {
--			panel->link->sink_count = 0;
--			return -ENOTCONN;
-+		if (count <= 0) {
-+			msm_dp_link_set_sink_count(panel->link, 0);
-+			return count < 0 ? count : -ENOTCONN;
++	if (!dp->plugged || !dp->link->has_sink_count)
++		return false;
++
++	if (!dp->link->sink_count && hpd_link_status != ISR_DISCONNECTED)
++		return true;
++
++	sink_count = drm_dp_read_sink_count(dp->aux);
++	if (sink_count != 0)
++		return false;
++
++	if (dp->link->sink_count) {
++		msm_dp_link_set_sink_count(dp->link, 0);
++		msm_dp_display_clear_downstream_sink(dp);
++	}
++
++	return true;
++}
++
+ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
+ 			      struct drm_connector *connector,
+ 			      enum drm_connector_status status)
+@@ -1636,7 +1693,7 @@ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
+ 		} else {
+ 			msm_dp_hpd_plug_handle(dp);
  		}
-+		msm_dp_link_set_sink_count(panel->link, count);
-+	} else {
-+		msm_dp_link_set_sink_count(panel->link, 1);
+-	} else {
++	} else if (!msm_dp_display_is_dongle_plugged(dp, hpd_link_status)) {
+ 		msm_dp_hpd_unplug_handle(dp);
  	}
  
- 	rc = drm_dp_read_downstream_info(panel->aux, msm_dp_panel->dpcd,
 -- 
 2.25.1
 
