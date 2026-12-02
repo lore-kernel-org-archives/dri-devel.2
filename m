@@ -2,43 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA596606A33D
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 12:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429A4606A334
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 12:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdlUH3QS
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t2Fnd0q8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 15B1F10E9D3;
-	Wed,  2 Dec 2026 12:04:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE04710E9D3
- for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 12:04:49 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 68F0B42E51;
- Wed,  2 Dec 2026 12:04:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DFA1F00925;
- Wed,  2 Dec 2026 12:04:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796213089;
- bh=PeKMZ02xlqfMdNTj1WzJJwL4JUAHSmmFbycPqyBJeSA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JdlUH3QSfLWexGo7NJRrZtW49QdgH3Wto57C0irwPVCJUEoqcQaMaI+zIWLf47rlA
- rbpRe7Dh73qSWTUYgz6BWlmcNLAWLrwjFTB95EqEkdviqZ2m8EUMlW/hW+U737S/RD
- sAehuANimjWbxKKSn/23PR0zjLYoKSkS1uhvr7p+iO7zu5lVuZco0zXR4B/p7K5J1I
- C+8NiBW9rpk4JlfyUxXH48QDStq0aDnJaD5pPqEUhu4HlhU8U3q62xo8rw23nGjVJa
- oNZOt9eekE1vD5rZ3Dg5rz0MTkbXRkQQmTKE0J17axinnPbvLM2jxCwSp2uWxOO/CS
- f0+0nkLwJqVDA==
-Message-ID: <sashiko-outbox-245661@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 8/9] rust: drm: Add JobQueue
-To: "Philipp Stanner" <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org, ojeda@kernel.org,
- gary@garyguo.net
-In-Reply-To: <20261202113914.1660411-10-phasta@kernel.org>
-References: <20261202113914.1660411-2-phasta@kernel.org>
- <20261202113914.1660411-10-phasta@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:04:48 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0F4510E9DF;
+	Wed,  2 Dec 2026 12:07:40 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010049.outbound.protection.outlook.com [52.101.46.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A31610E1BE
+ for <dri-devel@lists.freedesktop.org>; Wed,  2 Dec 2026 12:07:33 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QL/DOjiOZq4jKI9jiwnHNdPiIENTa28RxksAGtqZ9QjfVVXGJa3r54lvHfj9AMyY0jziQ/IjlmvzljI5tVBvjvhkHZdTQ0A3hDi4l9Hlw+c0NV52PxN1r4hiIsSalxjw13Xd/VeAVUjN5FdhNHOPOIJhZ6MpStJ1mbfgZk3OzSecuo6V0BbnG5kQF494FRF3QVkPpvVIUq1b4VLLdzTDMMqePTIITrV+SjoAKWHcgF1PVGg9aqedlwYwrbr7ZijSmGGsgoROFpg9prh0Wz9PiBKSS4FlOuE/q9U4ugEm//N4CWzC2N2aC9gAh3xUiIs6BXlLSvPLMTT8IDTUH54ZcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xxo1zop7o7/jKm45SHrEByJHqJm3koAiu9nhXE67dqE=;
+ b=RAxJvMYb/QkjazJum+OBTpUTTVkmEQaJhBx63TE3tJ1zkMO6cPiK2GS8l9zed7ezE1kHKY5/LmbJR6JB/9gdirJd8Y8n3U9x+/iGEgRurM+kRw+fF5CHXDDuot1Yzrn7F2UbgYsYVjvmoBFPssUWw4k8yH6GUYopgPLcEK42FS///D+vdX4W9O9F02dD271WHwN1ypx8ZbbiKmcA4TynEFy9qKhpc/y5N16ltW9VIvbU7cstKIT0gf+CWqHLeOPPcWkfWYq5K1nH49pKQ6UaWYYb6ZqsHlaKnYbuCdD/BxU8Ll7sswY8c7AGnZEb8Ed193Zhcv6YK+Ct/qyC9W1fxA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xxo1zop7o7/jKm45SHrEByJHqJm3koAiu9nhXE67dqE=;
+ b=t2Fnd0q8JzANIdvWp3I2ocaGUqIqqVEZFsUYlO3qfR86vZgtLZMRj7ldIUSvrJ0oyEZgaHtPsppRs/hNXL6o8HDE/cpS6lZE0avfWP1AJOv1NY7PGbiBX3V023BnNEcO4awLs9LSpDV4CtyMFLgNfSXzWnavGbZKnR6EeRIvfTbpTipyUNAR1JLx+uATXgV1fSFFJsLcUutQHo3WtDTZDMXPMwf02H4cm3H/KSksG3Gpx4vHDtoro23PS3qqgiNuqxf6Uo74brmGGJE0weXW0GhvlhyS/lNH68eErvAbJa8Off52rS0jP9O/v67AtNIIsAzXV6GdWAycgsMD2P7c5w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ SAEPR12MB181460.namprd12.prod.outlook.com (2603:10b6:802:200::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:07:31 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 12:07:31 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Subject: [PATCH v2 0/7] gpu: nova-core: gsp: add r000 load+exec handlers
+Date: Wed, 02 Dec 2026 21:06:32 +0900
+Message-Id: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBAFf4Xs2Zq2IAVO/ofh0C5F1mhrWmw0p
+ P8u4NHjJPPmLRBtIBuhKxYINlEk71aQhwJw0u5qGQ0rg+SyFqLkbNR39I7pASuJZaNkK2CVn8G
+ O9N5Dl/7H8WVuFudtvRkTxdmHz/6UxOb9RZNgnKFpq7FR5lSr6uwSDaSP6B/Q55y/mUJJ2K8AA
+ AA=
+X-Change-ID: 20261130-falcon-adc42c387291
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TYCP286CA0169.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c6::12) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SAEPR12MB181460:EE_
+X-MS-Office365-Filtering-Correlation-Id: e6d01e02-84da-4b9c-b465-08df506cd738
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|10070799003|376014|366016|23010399003|1800799024|261102123227099003|10067099003|56012099006|11063799006|261021121427099003|261009223027099003|261022105027099003|261022075727099003|261022115727099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: S4DFeJEgJnpQEW5qLniEyEW/sXvBJGJH/A5k47mrptopkcmRl4CoefBJwNi7TPaIu8AabFatVOg7sE/Qyan17WTt4wvunesPWhDMQw6qErm61pUwHy0OVzq1OlqU+ajordegdXpGt7ghXXfAEBpJ7vLq23bg1Of9scbtN9fdsMXFKbghXhN64dgpICM4UcRpQGwuCThFuxKUf7YToS+eK2ufuOSsOTiiVtk0OEbUP9i7OskgQgiyA7dGl1kDQbEFf/xYKOwgQF3ErkZqw54ktw4eAsW0xgiePOWd4dZxwLMv+Q0m3F3lhglLlopRBkz7rJFp/P8cs+eijdj6iqneXNQoYJjLWtqD/xomEVE/ubqkAjEvG/QdS7fIWYopiG1NX6RlbUOMqdijU57waH1PjPxTuBP+hQ3IfjBAN4KdHrjqMexMFCuD+Hi0qPGovC2lEY9wM+7AGarwHDSG1nKqmcYkqr3J2QV9WjDz5qrGHvke3ghAtUR0aZ5bl4dgRh9gzvUCiX+JUTFINoGzc5mzkkfttLrkJ3Cfwpgi8YZffG/b+s6VO9xiACz8wkP4+KgGq1Tccki9NckOiezIZi/lmYgY6BKf8GsX+JdJ0g01zQdlg59OhNuRk/s37HgacntcHfH66sFjY3KJNGACBqJMS7SxdczI9Vt41O78yQTu9qY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(376014)(366016)(23010399003)(1800799024)(261102123227099003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261009223027099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(18002099003)(6133799003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?czg5NTUzZ0wrWXpzd2xjZTdJcWJjbnFsRHVYWVBZTXlZUURKY1ZoQk96MUNs?=
+ =?utf-8?B?YmxEWk8rR01GTE1rY0xZMEJycFhpeC92SFg0b080YkZGbWZKOFBCelBMb3Qz?=
+ =?utf-8?B?YlF4UjRCeGJZckFaQkhOL01LTjcreGxYS0p3Ylh1dkZIMUxXVnZTcXN0K2U3?=
+ =?utf-8?B?Q01KSXB6MkdZZVZaMXJIdTBZZ1ZQeGRtZnBTYmh6RHNIVWlPK2RKalBHTEJ4?=
+ =?utf-8?B?dm84a2duRG9Mc3doVTNjSzFtdnQwRzhwS0RjYmlkQllBNzZRSmNpTTk1dlpP?=
+ =?utf-8?B?Q3BHN3I1ZXRBa2tkc3V0blhSc1ZscEo4dDJFM1h6cU54QkhvQUhyN1Rydlpj?=
+ =?utf-8?B?TW51NkZDWEVwdGl5VW1VeXAxUlEraUN0VHdob0Nja3B6empuM3NWNGFLd0JW?=
+ =?utf-8?B?SHBXazdwZjZRRmh1a2xiNys2TkliOFAzZ1JlQnBkTGw5eDFDTzVMVThmNnhp?=
+ =?utf-8?B?cEN2VjFzblEwUlNtK0Z5ZzU2MDJjamx1WmJKZCtFakNObmtDOWxXSnZSYjND?=
+ =?utf-8?B?b1p2eHROQ3QzUnZOa3kvaUt0ek41UnI5aExkMHRub2ZBNnlFb3ZtQUlBT1dG?=
+ =?utf-8?B?VGY1UFlidkxkU1BDOUFEYkR2TDI5R2VYcFhXYVdKRldFTUNUQkJPVTkyTUtZ?=
+ =?utf-8?B?WEV4TEh5dGJGb2YrRE1EQzZwaFRXQ2ZiNHlFRjJOV0RCaDFCYTdWS2hsUWxF?=
+ =?utf-8?B?SXdBRUNvZVU2ZmVCSHRQOWtSdk5iaTBzeFpSY3plQnd6Z3p3ZEZObWhFenRZ?=
+ =?utf-8?B?TkNZQzR3amZHVHhLekN3QnFITnRUQ2FtY2ZCUGhQR1ViUGlSUWZ5dkNlYUdv?=
+ =?utf-8?B?SHFLTUYzVzIvMTd3OWlpS3MyZVJuUmc1WHhKdGpIR0lHOW9OV0NGWHJxSEpy?=
+ =?utf-8?B?T0xlTzJ5Sk9QRnRmR3lqamNIc25QWkh3OUVlUU9ZTmp4N1hsUmw4MGpIYmo3?=
+ =?utf-8?B?TTc5bnBoS1l5NU1ldXVTLzdxOUZQcWVBVHlWVUk5V2p1MC9NczBSSmREa2ly?=
+ =?utf-8?B?M3RqeW9kMHlsTDQ4dnFQejdheUdIWGkvN3VRUWFZamV1djJhTXhVcEI0aTU4?=
+ =?utf-8?B?L3FtSVdnMmNhQ1hVbWp5d3ZsNklwYU9WZ0sxWU41Tnl6OG9teWd0QkgzUXZH?=
+ =?utf-8?B?MUt4eXVwZnJHYm1lcEZUWVFTN2ZiekFrbVkxSGxpdHd2NEhpNlpaclZqZC9j?=
+ =?utf-8?B?bWdVREdqdDBuTFpOSDdJTWtDOU11VHg0cURjbXFKTitNemxnc1BKT0ZzYjZT?=
+ =?utf-8?B?c3lxRUxBQzk1MTRZNGUzeTdLYUtoNVhZOGhwajdYWFFVYVFaQjFXTDlPM0dC?=
+ =?utf-8?B?enQ5WHJWd21DWUQ0N09oTHdjZDZTcnUxWEFnbHdtUnhMeWZBbFltTzRQOGxj?=
+ =?utf-8?B?ZjlTT1VFOHljUXdWYUM3RHJZRGU4MVlNTWxtTVA1cXlBWXdmQ3laQk5DY2dN?=
+ =?utf-8?B?ZEQ5aHhIbHlIMHcvbExyTmNiOXZTN0RNZ1dEVUh5dkV2dEtRdkh0QmMvNmRa?=
+ =?utf-8?B?RHhISk9vS1pNYjRSYTY3UzZ2MktyeG1xSTdQbHg5ajRtWmx2RmVoZzJhVXZv?=
+ =?utf-8?B?NVBYUFlTSXl1QmEwVUY4aE44ZllPbng3LzdKVG5QVFc5S2NuV01reHZYSk5r?=
+ =?utf-8?B?cXNiRnZDWjhOamFPQ1pkMVYzTjh3dnVVWUFFM1pOaElrYVMvaHNwZU1iWFZF?=
+ =?utf-8?B?YjlrZTFTRWE1djFPUklGU29JRVk0YkFSZ1JTR1VLR21ZMG9EMVcxcmE5akZO?=
+ =?utf-8?B?UGRPckFLTTJGNWs1ZE0xK0d2dXJXYzZKL3BLVHdsTC9wRDZvZy9HUDB4czUr?=
+ =?utf-8?B?am9zbGFGSndZZVAzVHJlRlR5cjNVQkFYK1Fnb3BkY1Fmc2hSZzk0Z0xIa1h2?=
+ =?utf-8?B?TWFVam9WYnRmVDgva2ZzR0dXU1cwRWxoWGRodFIvTUZtb2pwaXZqZS9OQVQ0?=
+ =?utf-8?B?VUxqc3YzMW1mbkhkNE9FTU0yWnllOXNJR2FlYVN3ZlhVVXJOTG9BenRlc1E3?=
+ =?utf-8?B?MDUzOWV2RDMrdU5aSm5XSHBLNjYzR2Vjd3hYdlZ0bElFVHJ1emdtQWluS05G?=
+ =?utf-8?B?dWZWVll6dTVGYktmMTJFa2V1MUxFSXFodDRRRUdLRmpzK1M3T0dZZGxYMm1t?=
+ =?utf-8?B?VUt4ZUNVQkVvWEdORGhGWEFqM3FsMTFnanZuaElsWWRoNi9PNmQrbXFZbUNQ?=
+ =?utf-8?B?bXpmRGpVdjZwazFyZEoyQmVaeGkvMlh3Rmh0eUhDalFyajk5N2M0NlNRei8r?=
+ =?utf-8?B?bWNzWm5nRzBmTEJXeXRHNEZxNGluS1g1eGdpaExQV2JCVWx5U3VZeVI0ZFh6?=
+ =?utf-8?B?TlMrWE9OamdiT0s3ajdCRXR4SXZSNEdDSVFwNVdlTGw3cmNxdEJ5cHVTQ2xT?=
+ =?utf-8?Q?Fmb0FBF6eXTHDVIRIgLNX5es/a6aKr2uB/r+x5aG8elOX?=
+X-MS-Exchange-AntiSpam-MessageData-1: 8Tv7qZ8gMttl4w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6d01e02-84da-4b9c-b465-08df506cd738
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:07:31.1284 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gvtDLy6baj4Pw2KW6HrfwlUD7eS+XAWQfptaYEwj3eYJKYvyCKJcEk8y76GAmIBUbdUdC7tJxtRtUbmVdLn2qQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAEPR12MB181460
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,501 +138,124 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] rust: dma_fence: payload destructor skipped in
-  DriverFence::drop()
-- [High] rust: drm: missing Signed-off-by trailer for Co-developed-by
-  author
-- [High] rust: drm: unsound lifetime transmute, aliasing, and teardown
-  in JobQueue
-- [High] rust: drm: fence signaling and job drop under SpinLockIrq in
-  JobQueue
-- [Medium] rust: drm: unscheduled DropWorker in RunWorker::run() on
-  completion race
-- [Medium] rust: drm: unsignaled waiting_jobs and serial RCU waits in
-  JobQueue::drop()
-- [Medium] rust: drm: RunWorker::run() does not re-check parked inside
-  job loop
-- [Medium] rust: drm: missing Release-Acquire ordering on nr_of_deps in
-  job_queue
-- [Medium] rust: drm: signed i64 cast of u64 capacity in
-  RunWorker::run()
-- [Low] rust: drm: spurious and missed worker wakeups in JobQueue
-  completion
-- [Low] rust: drm: broken rustdoc links and missing #[inline] in
-  job_queue.rs
---
+Patches 1-7 from v1 (the falcon `load`/`boot` rework and `zerocopy`
+prep) were applied to drm-rust-next, so v2 only has the remaining r000
+load+exec handler patches based on John's series [1]. 
 
-commit e74c12be9636b8996c8f70b342962e1ee1b25813
-Author: Philipp Stanner <phasta@kernel.org>
+This is based on drm-rust-next.
 
-> rust: drm: Add JobQueue
+[1]: https://lore.kernel.org/20261120044704.165223-1-jhubbard@nvidia.com
+
+John's cover letter, trimmed to what still applies:
+> This series adds the code that runs a falcon binary on behalf of the
+> r000 GSP-RM during boot. It is the next part of the r000 GSP firmware
+> series [2], which moves nova-core onto the GSP firmware of the r615 and
+> later releases. The patches do not depend on the switch to r000, so they
+> are posted on their own, in order to make the rest of that series
+> smaller. With these applied, the driver still boots the r570 firmware.
 >
-> JobQueue is a pure Rust component that handles job submissions for GPUs
-> with firmware scheduling, i.e., GPUs that support one exclusive ring per
-> execution context.
+> Some background (perhaps a refresher for some readers): the GSP falcon
+> has two cores, a falcon core and a RISC-V core, and only one of the two
+> is active at a time. GSP-RM runs on the RISC-V core.
 >
-> JobQueue's primary task is dependency handling, where the user can set
-> dependencies, each in the form of a `dma_buf::Fence`, on a job and then
-> submit it to the queue.
+> During boot, the r000 GSP-RM requires a binary to run on the falcon
+> core. GSP-RM raises a load-and-execute event and suspends the RISC-V
+> core. The driver then resets the GSP falcon, loads and runs the binary,
+> and resumes GSP-RM. There are two such events:
 >
-> Jobs are being executed in FIFO order. Only jobs whose dependencies are
-> all fulfilled get executed, otherwise the JobQueue pauses.
+> * On GA102 and later, the binary is a Heavy-Secured (HS) binary that
+>   GSP-RM has placed in the framebuffer.
 >
-> A core design principle, just like with DmaFence, is to avoid all
-> allocations in job submission paths, since this runs danger of
-> deadlocking. For the same reason JobQueue's run_job workqueue is
-> reclaim-safe.
+> * On Turing and GA100, the binary is an image that the generic falcon
+>   bootloader loads. The event carries a descriptor of the image.
 >
-> Another design principle, new when compared to the older drafts, is the
-> ownership relationship with fences:
+> The series adds a handler for each of the two events, and a dispatcher
+> that selects the handler from the command ID of an event. The handlers
+> share steps with code that the driver already has, so the series first
+> factors those steps out:
 >
->   1. The JobQueue owns the FenceContext exclusively.
->   2. Jobs are created on the JobQueue, ensuring correct fence sequence
->      number ordering.
->   3. Jobs own the respective DriverFence.
->   4. Jobs are owned by the JobQueue.
+> * the wait for the GSP suspend, out of the shutdown path
+> * the core resume, out of the CPU sequencer
 >
-> Consequently, a driver can only interact with fences and FenceContext
-> indirectly through the JobQueue, and can also only complete jobs (and,
-> hence, signal fences) through the JobQueue.
+> The only change in what the driver does with the r570 firmware is a
+> slight change in the appearance of two error messages (mentioned below).
 >
-> Like drm_sched, JobQueue currently does not take errors set on job
-> dependency fences into account. The reasons are that only all
-> dependencies being signaled is decisive for memory safety, and that we
-> would first have to establish what the semantic meaning of fence errors
-> actually is. That's especially difficult when you consider that fences
-> can be shared across drivers. Nevertheless, it would be doable to inform
-> drivers through their run_job callback that this particular jobs has
-> failed (but signaled) dependencies, and then allow the driver to make a
-> decision on how to proceed (i.e., ignore or kill JQ).
+> Changes since v3 of the r000 series. The two handlers and the dispatcher
+> come from v3 patches 15, 17 and 18:
 >
-> When a job shall be run, both its JobQueue::data and Job::data get
-> borrowed back to the driver, together with the sequence number of this
-> job, so that it can perform the appropriate interaction with the
-> hardware.
+> * GSP-RM is now resumed with the core resume of the CPU sequencer.
 >
-> The RunWorker runs all ready jobs based on a credit count system, so
-> that run_job() is infallible. A separate worker drops jobs (and
-> their fences) that are already completed, but only if the user's payload
-> data actually requires Drop. Otherwise, jobs are dropped by the
-> RunWorker directly.
+> * Typesafe handler code: a handler receives its decoded parameters, and
+>   the dispatcher decodes the payload of the event, instead of using two
+>   raw byte slices to describe the payload.
 >
-> Data left over by the workers drops together with JobQueue. For this
-> reason, and because a JobQueue owns a FenceContext, it must only ever
-> be dropped in process context.
+> * The selection of the BAR2 engine ID is now introduced in a separate,
+>   small patch.
 >
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> Co-developed-by: Gary Guo <gary@garyguo.net>
+> * Fixed two error messages in GSP-RM resume.
 >
-> (^ waiting for Gary to sign-off)
+> An LLM coding assistant (Claude Code) helped write every patch, and
+> drafted the commit messages and this letter, all of which I've edited by
+> hand afterwards.
+>
+> [2] https://lore.kernel.org/all/20260918010719.1176945-1-jhubbard@nvidia.com/
 
-[Severity: High]
-Co-developed-by: Gary Guo is missing a matching Signed-off-by: trailer right
-after it, the submitter's Signed-off-by: trailer should come last, and the
-draft note at the bottom is still present.
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+Changes since boot-rework2 v2 and John's v1 [1]:
+- Merge the two series into one (Alex)
+- Add a comment on V2-only bootloader-loaded FWSEC in patch #3 (Alex)
+- Add patch #7, which derives the `zerocopy` traits for
+  `BootloaderDmemDescV2`
+- Drop John's 1/9 (in drm-rust-next as 002b9422b314) and 3/9 (patch #1
+  programs BROM and BOOTVEC in `boot`)
+- Rework John's patches on top of patches #1-#6
+- Link to boot-rework2 v2: https://patch.msgid.link/20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com
 
-> diff --git a/rust/kernel/drm/job_queue.rs b/rust/kernel/drm/job_queue.rs
-> new file mode 100644
-> index 0000000000000..063a04d684b14
-> --- /dev/null
-> +++ b/rust/kernel/drm/job_queue.rs
-[ ... ]
-> +impl<'b, T: JobQueueOps + Send + Sync> FenceCallback for DependencyWaker=
-<'b, '_, T> {
-> +    fn on_signal(&mut self, _res: Result) {
-> +        // Last dependency kicks the worker. This cannot cause UAF on JQ=
- if the
-> +        // associated job was forgotten because only submitted jobs can =
-reach 0.
-> +        if self.nr_of_deps.fetch_sub(1, Relaxed) =3D=3D 1 {
-> +            // The drop-order of JobQueue ensures that all DependencyWak=
-ers are
-> +            // cancelled before the JobQueue itself is dropped.
-> +            self.jq.check_start_run_worker();
-> +        }
-> +    }
-> +}
+---
+Changes in v2:
+- Drop patches #1-#7, applied to drm-rust-next
+- Rebase on drm-rust-next
+- Leave out the module doc until patch #5 adds it (Alex)
+- Always write `Bar2Fn0` on dma cfg reg (Alex)
+- Load the generic bootloader in place instead of passing it in (Alex)
+- Return `EIO` without resuming GSP-RM when `MAILBOX0` is non-zero (Alex)
+- Link to v1: https://patch.msgid.link/20261130-falcon-v1-0-cb94f87b5674@nvidia.com
 
-[Severity: Medium]
-Can RunWorker::run() invoke T::run_job() on weakly-ordered architectures
-before memory writes from dependency fence completions are visible?
+---
+John Hubbard (7):
+      gpu: nova-core: falcon: factor out the wait for the GSP suspend
+      gpu: nova-core: gsp: factor out the core resume
+      gpu: nova-core: gsp: fix resume_gsp_rm()'s error messages
+      gpu: nova-core: falcon: select the BAR2 engine ID for DMA transfers
+      gpu: nova-core: gsp: add the r000 load-and-execute HS binary handler
+      gpu: nova-core: gsp: add the r000 load-and-execute bootloader handler
+      gpu: nova-core: gsp: add the load-and-execute event dispatcher
 
-DependencyWaker::on_signal() and Job::submit() decrement nr_of_deps with
-Relaxed ordering, and RunWorker::run() loads nr_of_deps with Relaxed orderi=
-ng
-before dropping the spinlock and calling T::run_job().  If RunWorker::run()
-is already looping when the last dependency signals, or if a dependency
-signals before Job::submit() performs the final decrement to 0, nothing
-establishes a happens-before relationship between the fence completion and
-T::run_job().  Using Release on the fetch_sub() calls paired with Acquire on
-the load in RunWorker::run() would synchronize all dependency completions.
+ drivers/gpu/nova-core/falcon.rs                  |  15 +-
+ drivers/gpu/nova-core/falcon/gsp.rs              |  15 +
+ drivers/gpu/nova-core/firmware/gen_bootloader.rs |   2 +-
+ drivers/gpu/nova-core/gsp.rs                     |   1 +
+ drivers/gpu/nova-core/gsp/boot.rs                |   8 +-
+ drivers/gpu/nova-core/gsp/load_exec.rs           | 511 +++++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/sequencer.rs           |  42 +-
+ drivers/gpu/nova-core/regs.rs                    |   2 +
+ drivers/gpu/nova-core/sbuffer.rs                 |   1 -
+ 9 files changed, 553 insertions(+), 44 deletions(-)
+---
+base-commit: 73a8f8366b2389c2506959ab3e408c3c5161ac1a
+change-id: 20261130-falcon-adc42c387291
 
-[ ... ]
-> +impl<T: JobQueueOps + Send + Sync> ScopedWorkItem for RunWorker<'_, '_, =
-T> {
-> +    fn run(work: &ScopedWork<Self>) {
-> +        // Synchronize against revocation in `JobQueue::drop`.
-> +        let _lock_guard =3D work.srcu.read_lock();
-> +        if work.parked.load(Relaxed) {
-> +            return;
-> +        }
-> +
-> +        let mut jq =3D work.inner.lock();
-> +
-> +        while let Some(job) =3D jq.waiting_jobs.pop_front() {
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
-[Severity: Medium]
-If JobQueue::park() or JobQueue::drop() runs while T::run_job() is executing
-unlocked inside this loop, doesn't RunWorker::run() keep submitting the
-remaining ready jobs in waiting_jobs?  work.parked is only checked once
-before the loop, while the SRCU read lock is held across all iterations.
-
-> +            // While we didn't hold the lock below for `run_job()`, it c=
-ould be
-> +            // that a new job entered the waiting list which has an unfu=
-lfilled
-> +            // dependency.
-> +            if job.nr_of_deps.load(Relaxed) > 0 {
-> +                jq.waiting_jobs.push_front(job);
-> +                break;
-> +            }
-> +            let new_capacity =3D jq.capacity as i64 - i64::from(job.cost=
-);
-> +            if new_capacity < 0 {
-> +                jq.waiting_jobs.push_front(job);
-> +                break;
-> +            }
-> +            *jq.as_mut().project().capacity =3D new_capacity as u64;
-
-[Severity: Medium]
-Can casting jq.capacity to i64 wrap negative or underflow when JobQueue::ne=
-w()
-is given a capacity above i64::MAX as u64?  Using
-jq.capacity.checked_sub(u64::from(job.cost)) avoids the signed conversion.
-
-> +
-> +            let fence =3D job.fence.as_ref().expect("fence not present");
-> +            let seqno =3D fence.as_fence().seqno();
-> +            let runnable_job =3D JobRunnable {
-> +                seqno,
-> +                data: fence.deref(),
-> +            };
-> +
-> +            drop(jq); // Release lock.
-> +            T::run_job(work.fctx, runnable_job);
-> +            jq =3D work.inner.lock(); // Retake lock.
-> +
-> +            // run_job() above needs to be called without lock protectio=
-n. Thus,
-> +            // it is possible that the driver instructed completion righ=
-t before
-> +            // we could re-take the lock.
-> +            if jq.last_completed >=3D seqno {
-> +                *jq.as_mut().project().capacity +=3D u64::from(job.cost);
-> +                fence.signal(Ok(()));
-> +
-> +                // Drop here directly if possible. Otherwise, let the Dr=
-opWorker
-> +                // take care of it.
-> +                if core::mem::needs_drop::<T::JobDataType>() {
-> +                    jq.drop_list.push_back(job);
-> +                }
-> +            } else {
-> +                jq.running_jobs.push_back(job);
-> +            }
-> +        }
-> +    }
-> +}
-
-[Severity: Medium]
-As reported by Younes Akhouayri on v1 [1], when a job completes while
-T::run_job() is running unlocked, does pushing it onto jq.drop_list here le=
-ave
-the job and its resources stranded until a later completion or queue teardo=
-wn?
-
-RunWorker                          <irq> / DropWorker
-T::run_job()
-                                   complete_jobs_up_to_seqno(seqno)
-                                     *jq.last_completed =3D seqno
-                                     check_start_drop_worker()
-                                   DropWorker::run()
-                                     pop_front() -> None
-jq =3D work.inner.lock()
-if jq.last_completed >=3D seqno
-  jq.drop_list.push_back(job)      <-- drop_worker never re-scheduled
-
-> +
-> +struct DropWorker<'a, 'fctx, T: JobQueueOps + Send + Sync> {
-> +    inner: &'a SpinLockIrq<JobQueueInner<'fctx, T>>,
-> +}
-> +
-> +impl<T: JobQueueOps + Send + Sync> ScopedWorkItem for DropWorker<'_, '_,=
- T> {
-> +    fn run(work: &ScopedWork<Self>) {
-> +        let mut jq_locked =3D work.inner.lock();
-> +
-> +        while let Some(job) =3D jq_locked.drop_list.pop_front() {
-> +            drop(jq_locked);
-> +            drop(job);
-> +            jq_locked =3D work.inner.lock();
-> +        }
-> +    }
-> +}
-
-[Severity: High]
-When DropWorker::run() or JobQueue::drop() drops a job, does T::JobDataType=
-'s
-destructor ever run?
-
-JobQueue::new_job() places the payload in DriverFenceData::data via
-FenceContext::new_fence_allocation(), so dropping the job relies on
-DriverFence::drop() introduced in commit "rust: DmaFence: Replace call_rcu()
-with RcuState":
-
-rust/kernel/dma_buf/dma_fence.rs:DriverFence::drop() {
-    ...
-        // SAFETY: Valid because `self` is valid. RCU above ensures that all
-        // accessors are gone.
-        unsafe { drop_in_place(&raw mut self.data) };
-
-        // SAFETY: Valid because `self` is valid. This is the initial refer=
-ence
-        // from when this `DriverFence` was created.
-        unsafe { bindings::dma_fence_put(self.as_raw()) };
-}
-
-self.data in DriverFence is a NonNull<DriverFenceData<'a, T>> pointer wrapp=
-er
-rather than (*self.data.as_ptr()).data, so drop_in_place(&raw mut self.data)
-is a no-op and dma_fence_put() frees the backing memory without running the
-payload's Drop implementation.
-
-[ ... ]
-> +    /// Give the unique identifier for this JobQueue.
-> +    ///
-> +    /// This corresponds to the JobQueue's underlying [`FenceContext`].
-> +    /// It is unique for all JobQueues in the entire system.
-> +    pub fn id(&self) -> u64 {
-> +        self.fctx.id()
-> +    }
-[ ... ]
-> +    /// Prevent the JobQueue from further calling [`JobQueueOps::run_job=
-()`].
-> +    ///
-> +    /// The JobQueue will not call [`JobQueueOps::run_job()`] anymore af=
-ter this
-> +    /// function returned, until you call [`JobQueue:unpark()`].
-
-[Severity: Low]
-This doc comment has a broken single-colon intra-doc link
-([`JobQueue:unpark()`]), and the [`dma_buf::DriverFence`] and
-[`dma_buf::Fence`] links earlier in this file do not resolve because dma_buf
-is not in scope.  Also, small wrapper and accessor functions in the kernel
-crate (JobQueue::id, JobQueue::deref, JobQueue::set_error, DriverDataWrappe=
-r's
-methods, and UniqueList's methods) should be marked #[inline].
-
-[ ... ]
-> +    pub fn complete_jobs_up_to_seqno(&self, seqno: u64) {
-> +        self.with_inner(|inner| {
-> +            let needs_drop =3D core::mem::needs_drop::<T::JobDataType>();
-> +            let mut jq_locked =3D inner.lock();
-> +            let mut jq =3D jq_locked.as_mut().project();
-> +
-> +            if seqno < *jq.last_completed {
-> +                return;
-> +            }
-> +
-> +            while let Some(mut job) =3D jq.running_jobs.pop_front() {
-> +                if job
-> +                    .as_mut()
-> +                    .project()
-> +                    .fence
-> +                    .as_mut()
-> +                    .expect("fence not present")
-> +                    .as_fence()
-> +                    .seqno()
-> +                    > seqno
-> +                {
-> +                    jq.running_jobs.push_front(job);
-> +                    break;
-> +                }
-> +
-> +                *jq.capacity +=3D u64::from(job.cost);
-> +
-> +                let fence =3D job.fence.as_ref().expect("fence not prese=
-nt");
-> +                fence.signal(Ok(()));
-> +
-> +                if needs_drop {
-> +                    jq.drop_list.push_back(job);
-> +                }
-> +                // Otherwise, job is dropped here directly. Its fence wo=
-n't
-> +                // perform an RCU grace period wait.
-> +            }
-
-[Severity: High]
-Can calling fence.signal(Ok(())) under inner.lock() (and in RunWorker::run(=
-))
-deadlock if a fence callback submits or completes a job?
-
-complete_jobs_up_to_seqno()
-  jq_locked =3D inner.lock()
-  fence.signal(Ok(()))
-    dma_fence_signal_locked()
-      FenceCallback::on_signal()
-        Job::submit()
-          inner.lock()  <-- spins forever
-
-Even across different queues, signaling a fence under inner.lock() nests
-dma_fence->lock inside JobQueue::inner's lockdep class, while a fence callb=
-ack
-calling Job::submit() or complete_jobs_up_to_seqno() acquires JobQueue::inn=
-er
-under dma_fence->lock.  When !needs_drop, dropping job at the end of the lo=
-op
-body also runs under SpinLockIrq, acquiring each dependency fence's lock via
-dma_fence_remove_callback() and freeing the job and dependency allocations
-with interrupts disabled.
-
-> +
-> +            // This enables the RunWorker to complete a job that is not =
-yet
-> +            // in 'running_jobs', in case of a race against the lock.
-> +            *jq.last_completed =3D seqno;
-> +            drop(jq_locked);
-> +
-> +            self.check_start_run_worker();
-> +            if needs_drop {
-> +                self.check_start_drop_worker();
-> +            }
-> +        })
-> +    }
-
-[Severity: Low]
-As reported by Younes Akhouayri on v1 [2], if seqno =3D=3D *jq.last_complet=
-ed (or
-when no jobs in running_jobs had a sequence number <=3D seqno), this does n=
-ot
-return early and unconditionally schedules both run_worker and drop_worker,
-while the raced completion path in RunWorker::run() pushes to jq.drop_list
-without calling check_start_drop_worker().  In addition, RunWorker::run()
-keeps job.dependencies populated after nr_of_deps reaches 0, holding the
-Dependency allocations and upstream fence references until the job finishes=
- on
-hardware.
-
-> +
-> +    /// Set the error with which this JobQueue will signal all running j=
-obs'
-> +    /// fences. (The jobs on the waiting_list will all complete with ECA=
-NCELED
-> +    /// as their error)
-> +    pub fn set_error(mut self: Pin<&mut Self>, error: Error) {
-> +        *self.as_mut().project().err =3D error;
-> +    }
-> +}
-> +
-> +#[pinned_drop]
-> +impl<T: JobQueueOps + Send + Sync> PinnedDrop for JobQueue<T> {
-> +    fn drop(self: Pin<&mut Self>) {
-> +        // Prevent the RunWorker from moving more jobs to `running_jobs`.
-> +        self.park();
-> +        self.with_inner(|inner| {
-> +            let mut inner_locked =3D inner.lock();
-> +            let drop_list =3D core::mem::take(&mut inner_locked.drop_lis=
-t);
-> +            let waiting_jobs =3D core::mem::take(&mut inner_locked.waiti=
-ng_jobs);
-> +            let mut running_jobs =3D core::mem::take(&mut inner_locked.r=
-unning_jobs);
-> +
-> +            drop(inner_locked);
-> +
-> +            while let Some(job) =3D running_jobs.pop_front() {
-> +                let fence =3D job.fence.as_ref().expect("fence not prese=
-nt");
-> +                fence.signal(Err(self.err));
-> +            }
-> +
-> +            drop(drop_list);
-> +            drop(waiting_jobs);
-> +            drop(running_jobs);
-> +        })
-> +    }
-> +}
-
-[Severity: High]
-Does JobQueue::drop() guarantee that all transmuted &JobQueue<T> and
-&FenceContext references in jobs are gone before JobQueue's fields are
-destroyed?
-
-CPU0                                     CPU1 (DropWorker)
-DropWorker::run()
-                                           job =3D jq_locked.drop_list.pop_=
-front()
-                                           drop(jq_locked)
-JobQueue::drop()
-  self.park()
-  take(&mut inner_locked.drop_list)
-  ...
-  // struct fields drop:
-  // drop_queue dropped before drop_worker
-  // fctx dropped
-                                           drop(job)  <-- accesses dangling=
- fctx/jq
-
-There are three related lifetime and teardown issues here:
-
-1. In struct JobQueue, drop_queue and run_queue (OwnedQueue) are declared
-   before drop_worker and run_worker (ScopedWork), so the workqueues are
-   destroyed before the ScopedWork items that run on them are cancelled and
-   dropped (and #[uses('_: invariant, 'parked: invariant, 'srcu: invariant)]
-   is attached to drop_worker instead of run_worker).
-
-2. Because Job::submit() erases the shared borrow of JobQueue, set_error() =
-and
-   PinnedDrop::drop() take Pin<&mut Self> while DependencyWaker callbacks in
-   waiting_jobs still hold &JobQueue<T>; a dependency fence signaling before
-   drop(waiting_jobs) dereferences self.jq concurrently with Pin<&mut Self>
-   and calls check_start_run_worker() after self.park() has returned.
-
-3. If a caller forgets an unsubmitted Job after Job::add_dependency(),
-   fctx.nr_of_unsignaled_fences was never incremented (new_fence() is only
-   called in submit()), so dropping JobQueue leaves the leaked
-   DependencyWaker registered with a dangling &JobQueue<T>.
-
-[Severity: Medium]
-Are waiting_jobs' fences ever signaled with Err(ECANCELED) before
-drop(waiting_jobs)?
-
-Job::submit() already creates each job's DriverFence before pushing it to
-waiting_jobs, so dropping waiting_jobs without signaling them triggers
-DriverFence::drop()'s unsignaled error path (logging "DriverFence drops
-unsignaled. Danger of memory corruption!" and calling an unconditional
-synchronize_rcu() for every waiting job).  Also, in the running_jobs loop
-above, each popped job is dropped at the end of the loop body right after
-fence.signal(Err(self.err)), which waits for a full RCU grace period per
-running job sequentially instead of signaling all fences before dropping the
-jobs.
-
-[1] https://lore.kernel.org/r/kw-1794059738.215694434-299782-0@younes.io
-[2] https://lore.kernel.org/r/kw-1794059738.215694434-299782-0@younes.io
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202113914.1660=
-411-2-phasta@kernel.org?part=3D8
