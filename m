@@ -2,148 +2,156 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF43606A322
-	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3645B606A32C
+	for <dri-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hgYxUHJR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jM57OHNO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4F3B10EA19;
-	Wed,  2 Dec 2026 21:01:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDD5010EA19;
- Wed,  2 Dec 2026 21:01:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8AF8911251B;
+	Wed,  2 Dec 2026 21:01:56 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61CB01124E1;
+ Wed,  2 Dec 2026 21:01:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796245273; x=1827781273;
+ t=1796245311; x=1827781311;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=6fJVuG6bdeRU9bQH462YMJwZ95Y870wPyudKSJOv5Sg=;
- b=hgYxUHJRFmTU6BBUNKxg83CwsSzkH9P4Kp9VfvyriWxhcH37mOyawhwh
- AZ8U0lyMgzFcXGVQG+1VOMYKzpxloSA1xfv9ivJ8ald4V2YYitpOUmv6T
- DTNp/+xgPXsSYaDi5HxM0m6mNd1KKD6TEbmldCHuRb4sMNaYWinhPfPoc
- vRO9iTZwWM2XY9z2kjBku13zJBxuDxb1KvvT4dXG6X7g8Z81rBF+qICPQ
- 7kg//XaMT8x8aZs06HuCz0ysndGjYoJhLLYlMCCHHhB711geA1/ZgjwCH
- g/Xha+JkOiYr6steTYzQXBpD/X2wYtYL8B1dL52g//rKJgT6zo4VhC5FG Q==;
-X-CSE-ConnectionGUID: hTlYu/hrQxiQ08K2eqiMag==
-X-CSE-MsgGUID: Lfjt5TsVQ4KsnbpTNLBBgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5028944"
+ bh=DtiG4CI7zyV9PYXZfv7eXRp6d1twxcN7eD6v3JI+8jw=;
+ b=jM57OHNOa5H0Bz/gTo6iliuS1n41QzSCRVkXzV1RnF70DiDZkgStl35A
+ WvLkWvQuTcHy+maO0Um0Wam7R6zeAbQJGtE0eGC/FG3jalWM1gZ8ku4tF
+ rROaRAanvUvUjcXGVQYHUhJodQjrHbbidekGM3t3/+0VssoAPvOf99tTC
+ UGMsy2qP/O5SXuovOmTG0jB8Tb6Q677IY7Car4R/A/9UO9U/IqOAbdlQC
+ T/piwQHNArvgTyiq82ZvLdmh2DIVZ8nBI6j5wHY8q/IZcN/pS1MpTqwKI
+ O5polVILtuoT7oLeN7phZ25edrec6BfkAmcdmfZWAMPVRHGVEmCqppEyO w==;
+X-CSE-ConnectionGUID: MCc/YGy4TpOY/R+FJIlQKg==
+X-CSE-MsgGUID: 6sJTOd86SDWz4nGnLM7u5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5064850"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5028944"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 13:01:12 -0800
-X-CSE-ConnectionGUID: 7/A8K3mEQb2stQruHtz05Q==
-X-CSE-MsgGUID: 23p1GlrMT8SsR9R0tkhqLw==
+   d="scan'208";a="5064850"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:01:48 -0800
+X-CSE-ConnectionGUID: biI0XumbQI2kxRv0z+1ykg==
+X-CSE-MsgGUID: miSZmU6nQrOm4vKD95HM+g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13851419"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 13:01:12 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13443282"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:01:47 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:01:11 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 13:01:46 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:01:11 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.41) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:01:46 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.9) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:01:11 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 13:01:45 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZlRlw3jdyrU3LJIhbq+lFMSJA5N0lemqcl7ddIxPsi6hgrCdhZQmdELTXXuz7T2SKNRt5PHp/7ybjgBNliOjJh2jSMFNg+VQXBKDpm/9pH40KlbaQC6EPP6Va4NH1vzaEGd0pIeignYNfl1BgTkK0oIqy/4Eb5b2EbMcHuip007dkz6ZCxkNZ9qUpfHTCrq0e78XSVl9X2yHryFciPMM8xQ7RZ1w3NrfA1sZRCOPaL0Aizt3803P/VJOW7yvg+61JbNqvI1j3vcZ++Hi1EFcL3JBo2seI5a9A2ks2Rd3kKUSroGX7FUHRiWjFk2zTHFGLDmVFvMrz+206V9YNFGcZA==
+ b=FebPZ4ZAeOJ0NTBpKM4N7nsxPf4lbL/MRzxZonN0zV29OurN9tdaNEekTGaownFAoRxyfTce/Fxdml2a2mCM2Hzhrc298lUWQ8EXXgvTL6qC4UXular25YeJXsxSNDUtq2VLZ/LIDQz8B0n0lmrDk7gh+dmsBBfuucmigY3jENQOVAxMccBhcOomjs4BzKOcHoyBI3w4mOi8F6B3v1IqmrI/GOXHWVSF2K2wG82lkKMM6MMWBTWTHoalS1EYzx+GOlM+wfP986e+VgMI/BcmXjf+P+LRk+X6bzSOdVvvdmMD9k5UKfRQFejF5sEMjijmD6ZvkAV/uUx3Od5LkVJumg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MxlG0nZFSRopyiIOQrguhmvs4ibm3N3b36Q82gT0nVw=;
- b=sr23yO6OFf3tDkapDEbrE9tjolTc5CsESufKuuJ29YWyTNyuUiF1qFGQ2H/Lasb1DmPlIumeu1+yHYbox2uxEM2sPBtq1/94P4xd57hznYAfD89EWAa9And46/HUHKjsJZ++cdMTxJsoOv4oWLjQEri0/X9jL7NGgW7N6h+8vrZljLO46jcNQnLBV6U9gCsRityLUlEGCmpPL3YtoCKRHRCIiNn4j44B1muFYRfXdPAyfukeW0coOyWkktO1kvJg0g+EdxADcuXSEYRvyieD2kehXxiKGvLVOlOaiCjO4DP7aQh1n3TU9YG5uEbWYQnbEYlq6f1JcufZipJEpvKQeg==
+ bh=1EbeTFb0ZuwqOQc4qua5RWaGZmGGZr1Gzvg6M+YbR8s=;
+ b=spcbvC7d4phmTYfQXWlUAF65E+Af9MbWaI6N+Fg+iypV6CcDpTzOq4hxc81oqA6C4lgIF1AWDcaLTozUvmMBQU1vdlfosHHngf8PoyG1T0xhdx1HzRIRVlv5vifkhO2oCPC2+fGkeDd4ZfskjFTlMBkIQmY95lsW6IKj9/isHEVFJHDAJX3H630+iSdA+4TiVixHilSBb3mHb3z+9uVInh6VVvxAH9nQpSE9jVFy7oSfNirmeAvVV08+wKANP+qDprFzxyxXzWcWWhkoAqrNK8LHuVFPN5E+pX2nLglI33UPc3KMQgTeGzEYojs/Zf9iCRuhAng/heKskNzGRKL/9g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by PH7PR11MB7720.namprd11.prod.outlook.com (2603:10b6:510:2b3::17)
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by PH3PPF8B755DBFD.namprd11.prod.outlook.com (2603:10b6:518:1::d36)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 21:01:05 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 21:01:05 +0000
-Date: Wed, 2 Dec 2026 13:01:03 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 16/33] drm/xe: Handle defrag moves in xe_bo_move()
-Message-ID: <axCHDztWmf6M33lP@gsse-cloud1.jf.intel.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 21:01:36 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 21:01:36 +0000
+Date: Wed, 2 Dec 2026 13:01:33 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 24/33] drm/xe: Add tracepoint for xe_gem_create_ioctl
+Message-ID: <axCHLaGoPgJm-Xhu@nvishwa1-desk>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-17-matthew.brost@intel.com>
- <sashiko-outbox-244482@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
+ <20261201234915.3305331-25-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244482@kernel.org>
-X-ClientProxiedBy: MW4PR02CA0010.namprd02.prod.outlook.com
- (2603:10b6:303:16d::8) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+In-Reply-To: <20261201234915.3305331-25-matthew.brost@intel.com>
+X-ClientProxiedBy: BY3PR03CA0011.namprd03.prod.outlook.com
+ (2603:10b6:a03:39a::16) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB7720:EE_
-X-MS-Office365-Filtering-Correlation-Id: c74f2d1a-d555-4a14-80cf-08df50b76122
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|PH3PPF8B755DBFD:EE_
+X-MS-Office365-Filtering-Correlation-Id: dfd6f703-040d-4bf0-649c-08df50b77399
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: lb8xjp0uhs5ZXk3jXY/qvaGyVXqvNHyjiYT1EdX30ZVCamKmXV4W1NpzcPQ/Q+0oB3aLhWG3x9xN60n/WahFssJk8aXpBWPugYT07hSL8pVkfzlXIrqz4fakQTc74Xr7AFItRl9inpi6v6v48cLLvpHl5RqTangdnCapPjAmydOftQgkD1JxMo3ejTPXmjkUDzdM2/sU/OexBCiSUaIIo+wXqzf61voNMT7UfngTeIM2tky1qPYJfb9GUrsP9JjcqHSaCq5B/0zM/zc1miPIZ2CePc06F78vbU1aTJr41mEDW9mvG8M24sX7WTNwliFNgVFtoNcQ0StI1Nwnpy1Pc365vHaHF2e8/XFFBDqSRBx7OUX68/T96zqRUmeQf1fOt+XSwlTTFVHfSHAQX0MSQptymu7fowOuJO7kmgK8ayOo3icHkt3bfpqac0O7BEUSNxQIbDyDx6Y5LlGAWOhJhZy8/hXPX9xqgHjW/fNne1YLgtxoKH3HSZB5dLTCvlkLsB2tzN2qYIJBG5XKzBgnIz+D6MyXHuH42j5vrmvyrUeCsbwjsx3uzNjrMxfPpjWHZdwaQ6NtoGF9Vb/AaQXatHHM0iVByHgoNLbrPJaxSMs=
+ ARA:13230040|7416014|376014|366016|1800799024|23010399003|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|11063799006|261026140227099003;
+X-Microsoft-Antispam-Message-Info: b6embMOaK2tJOTY+61CjlYqXXjJIsMfRF96fFOmBXWTC5syxxTzR8PUlqUChC/6i7B7F+Bqul/Fi0SPYzOKoh9moQOV2j2Im3aaWmLLmUwgPP5RyHRzQgTJa0fgxMjmoSmhKjWYjTabUqCkDWFY9FyvLmCTrg+9Q1bBQKZVH2xI7lsb1Z1K+QcSnJ2+cXUD4BhLiECPr6U1N22hQENW3IO7ik5xpwbOKmTc4faR2P6gRLG46/eW6kiVLAjiH5HJbsi1ZRDlP/5kcQNFUTec5bjjVWKrOwOSCcQpWPHmavyOLt22MkiE1M2ILzlmYTR564hSBk8iv78yuLtFfAAOAC4zDszQYnbslRUDoimzUnd26jyeNMzVmTmOQE2Jn1nTnXgg5mjyEiqaMITFDsRca8wkBj9qLSEMW0+mRSrhoXUGc1wwC9CG1BJuZL0hbOMdxjNBOPOfJtFnR+8//CWo9Ba90WHB1D1CxOg3Y7sOuCj4FxAruI51t3/OtLJBmivaXgcbmEmbKEOBo2r1AVydnIsZUVd6ZsR6vSPsL12JruIKGCEbnPY7k3H08qN8ECngmfqHHOP8jXSiK6dEZ1z+IRblrW0sWHzYzylumMQQjcg33jzDSUSDOuCWj9FcrSy1pEaQZQgcSUIQ3YuV5vVse59oEOy2Fsakerf4K79ZHMwI=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003);
+ IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(11063799006)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?0yoWjrFyVgU8E6JOwW4fOtJPikkfvso5lm+FH9qREVJN/gogSrzL8jxpYW?=
- =?iso-8859-1?Q?N58bUBUwFIrjOcd+tRp5eurjKSlYN9oyjpne1B7TXhiTR9fp7ijH/kbtP6?=
- =?iso-8859-1?Q?TkWHJymgI/IlYgVGmi+Lk9u/aCkZm58f9eS1jgPse6QxyODBl+secqnP5A?=
- =?iso-8859-1?Q?jEphY81ABqXnbo1BJcVa0GY0eAvSZEW0mPZ51BPevOY20iXbNpPjrdFsSz?=
- =?iso-8859-1?Q?TtqEVYeTBWoiX3HOxgypPualH1Z/+qWjISjjYAYzqABVaJsrw/pAzN/0so?=
- =?iso-8859-1?Q?peF5ItWP9dgwD29ckj0F+cO+GFOOo5hk54w8qpWm5hT8HqKzo2Sucv86Gd?=
- =?iso-8859-1?Q?5m+jxFwE/iL4C6I7+ETZJdspEeA7qhV3dz4qEwLCUSdgy41ROzYv9MPKpf?=
- =?iso-8859-1?Q?8EUCyYq8YkSLe3tC0RnjS+jsh7vA3eM+uW6xBL47q4YvIqeOJ4x73buZVU?=
- =?iso-8859-1?Q?kA9FmCJzlcWntUxtxksPwejEzaNOtYse6urJjc0w1oogTX1xteSi3R20P+?=
- =?iso-8859-1?Q?uCErS8QdUllv9QvL2Bm+thpTTfWLWiqQb6laXekAQTKpcIgbw0Jy2ygmfF?=
- =?iso-8859-1?Q?c/KwVpDd8Mmda8LsIsLfCUPy+nIcVDIWVwLu+ZeMjtHDKGBaNGlw+3I3nq?=
- =?iso-8859-1?Q?mWRJne99UXhAppz9dQwOdB2+iVRr41p8QJdY9DV5/3m/bVsl9puftN88Hx?=
- =?iso-8859-1?Q?+LB3i0SLbO8j+2HqClQmhmW+7HlJ6lbJ440/IMi3Q7e75Wj7cttzSWvOoU?=
- =?iso-8859-1?Q?gFuvZIypfBvqAofv9av43+MA5H1n0U1G9oKoktWOoVN1eV26DdvFfKKA0u?=
- =?iso-8859-1?Q?SCx/wZJH5iFRgHefHHbB43dy6oDoXkiylyFMzjtknAVqrzbDynBUqh0BeC?=
- =?iso-8859-1?Q?Idlqf2jrvW+8I+TKCqSwmYsf5qrmLIN4qB43CFOdUYlwdeDW80Zl4eap/0?=
- =?iso-8859-1?Q?rzXfIpz7a7LLjJaGswjUyMzFgMErJUdpJEWqDkjGtiK0Mkhfhb2/cv1rSc?=
- =?iso-8859-1?Q?Wj/sWfThKrMRdrvpOgzdMYWXdVCUcpi9ETwC/ox8dDeadBhfBuX7VFGsHz?=
- =?iso-8859-1?Q?00z0W69n22zoB7ANghriZwFD2tMOCSRNkWazzn2g1tjJENMQUJ0hYOjNX3?=
- =?iso-8859-1?Q?rm570eW+Jh35bIK7FljoXKb3KbyUYh4SYl1NejONnzke3gZ/w9HGNCFCNr?=
- =?iso-8859-1?Q?Ky4njHbnUwQwbVA6qOTtlBy5Gb0hGgAUlvjU3xT0mkHJERlLh6S19ferTr?=
- =?iso-8859-1?Q?YlJAYDhpKvC1SzUlCMxoX8yToQ3XZI5Ucl2O+65WlAKpQme4eaf+DXrfLD?=
- =?iso-8859-1?Q?+novrbtMVIv/2kcRCElT8YqncRL4JsJl42nU/CKbDDHjyx8nvvUDaONYsQ?=
- =?iso-8859-1?Q?OOucO9iORGeVw0mOizLScgYbVb+Idh2r1th6XvQ8GZxpAVNALF7FGc5kIw?=
- =?iso-8859-1?Q?EehQflUKXzgdQaEThEAKVcc4PWSPXTo7TeI3a8DKhTTsZr4HqSrFYkaJQn?=
- =?iso-8859-1?Q?DZnxecw4MxHfh5u6pWn/v4Rzol4Rx2JLSom+DNaJ1kqjc9H7t+GlD+AX5y?=
- =?iso-8859-1?Q?7UqPlav5bwMuXc5QBgiUIQpStuWgb39Wq2ZSnG0MfuBZO9/24CfqWbAF8f?=
- =?iso-8859-1?Q?of512IvaMd/mWK/lKRGnGVpMT7NhQrmboy//M9E4gDCq0N8/YtyxwHvCI4?=
- =?iso-8859-1?Q?YedR2bHGNZRJ1JbYfa3k6KNsQhRsrDllGlA7myEB/yltQKVgTCCJoMXgm/?=
- =?iso-8859-1?Q?efEOwOrIxpEP6+6EETyZrx9ozeUl80qeXhCcbkFRvmk0ON5e3c6g83eE5h?=
- =?iso-8859-1?Q?zp3IVbqBMA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: TjVFdW7BFog+EOmJ1keaHZ60o1cZmRXg9aV6CQVmaAYR/Qo4VKBlSw88sDK6tn5h3BWstb9Dg1DrNmFrQW7tek+gqkWQyG9BRKQnN7MR0rjieKZOVQDKe0q7lPaw7bAtgNM4+S4xmDV8uDkhld8UT7obmNC+WwHI1J/10r3YHrclcIwWZHtpcVpJcrlneB3gt/+Jzpnu5KIK+u+5s678rxrTv9NswVaLu3nueyMmkHgE5CMbuGGChXzBmbW822RGwAct+12p2m2jsx/HUu2qRnYFlnkknUny0a1PfPAisH1Z+yenbA/oFQoRm1JlIHO+9HRVFo9R1psGHJfIEpKx+g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c74f2d1a-d555-4a14-80cf-08df50b76122
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?qHGUO3T9xOc/N3w+1aPK6zqX9L5Fx6fbsWbUICiLAe/JGm12ijq+01frYv?=
+ =?iso-8859-1?Q?NH/GyB+Zbkqn9oFJGf47quH8l4whVoRLmy8qebFPrdcj015bA/2Hk2eMLE?=
+ =?iso-8859-1?Q?4BCCNX8uQFcTwgmL6OiXtmWudaJs8WtpKXDkCR9oVKGHBks4FfYQ4fdnSt?=
+ =?iso-8859-1?Q?TeQjjzkTGpONCOmRntnKijPOf7mWur0RxZKuaGI5LBe9ZfTuju66H4BKWd?=
+ =?iso-8859-1?Q?ZacuiXnVCGdKctAxkieBhVpvoJ9UTG7x7XUzBjXQzApCvW5VUlW5mCz8O/?=
+ =?iso-8859-1?Q?DvjCnQlOw8QZdWPeCUkmsAju2bCZmtUQB/HLfHqu10ieAQGDUe90kZdlpW?=
+ =?iso-8859-1?Q?tNKocZwIaULntQNo/S9jCFA06nV6HxJaj+IVdCgemqjKcwZYtcUlXUJfPZ?=
+ =?iso-8859-1?Q?EVIB12KHZUKA9M3iwBgKp/Q23MrOFvQwsv7osjlP11urcW5TrPay2IIigd?=
+ =?iso-8859-1?Q?XGnlZ5hlv6qc8YD+hCamGb+VTUcZ/3VsD8vRuXKum86/V8LY2/vX1D7v8s?=
+ =?iso-8859-1?Q?sl1/jx7Lu+T/jZPlsOlIHlnm9ltzAOyr04hKp/7n39mzv2bjQHixEGZssI?=
+ =?iso-8859-1?Q?2aSZL0512wXvHvvD4QGkr/0i9Q1JnGWBWp1/YjVTpvsAOuvkCaKXIpCLGe?=
+ =?iso-8859-1?Q?fuF1VtBfmDD8kMZz8HMl/nZHMX6k4y4JPDBtjXj4cNOF1HAtMmFxBz2T3i?=
+ =?iso-8859-1?Q?Y3u6VG6CrnribdtyquR8FBEHNtdK2CXydleoCrTNCdQ0V1uS2EEavgKOTG?=
+ =?iso-8859-1?Q?czorW2fqFNhpWf8DehjCJywbolZVYDfGggRdgKMf+AOCmE6lo+F6ISpAym?=
+ =?iso-8859-1?Q?cC/6i2G7YBh8rBIpEc2LgOcx9sHD4MXr6pfLI8+AVT4TCoTUeTQkRkz8YO?=
+ =?iso-8859-1?Q?eBtZ5zyK+4F1i6Y7Z6KBRU5gLC44FxU/0WYOzy/t+elX32qK2WH0iycyqu?=
+ =?iso-8859-1?Q?/dpd6nuyeG1Fj0YItsW+uxHjgfkRsab4EVl7PKcCcCRsxRS/d1KnzIF+4x?=
+ =?iso-8859-1?Q?kj0rYeUEbltd+06NDZ0lWPcPebD9PIUXCQF2Qg7HBBUUlym0/CKvj3y7vF?=
+ =?iso-8859-1?Q?vYjDNXXScuinQwGzD8E/y0TFEcY7X3gwDt9N1yz0evldUa4YNHakCcbuAV?=
+ =?iso-8859-1?Q?1D3JVACmpvDFwBoLZGwknRY9IGEry6ZGb3DSi2BvzdC84eRqMThixp4SoJ?=
+ =?iso-8859-1?Q?FVf7r1HZLW0elhZKujWgISKgMJ83hHaMdCx/Ta3Z7nbiP8AycAiNw22RZH?=
+ =?iso-8859-1?Q?uQOo7jRNCvt80+9xVt8U0Pg3udzKbNpj4Zg4EqlK3JGliswlitf61nhX7f?=
+ =?iso-8859-1?Q?oPwUK+XQrSMF3F2O5ikGShBJ00xq2Uk3rY75UeQLLA/vwXvssJoaaOaSFp?=
+ =?iso-8859-1?Q?ZpQLj6rvlO6s2uyLQLA8izN1vm0OnXtrqNro19ula2nPYr4EzC68sOQA0P?=
+ =?iso-8859-1?Q?ioAoVt4Y73BKqd93wUA3BpI60UAgJTChJEPwKzDENa5AcrM/Lj8f4/I7V7?=
+ =?iso-8859-1?Q?rI7fnL1d6sdl2amk/csS2a3V8DQqxmoDWCes3WOdNEukLZhG4cHv0kOgd0?=
+ =?iso-8859-1?Q?PKV10WIQkLeFFItywAHEmmerzBoTTgOa34XLM3u9N0Nz2tOITV4Zk7C16s?=
+ =?iso-8859-1?Q?cBfX1m9O0Zr+YDNMr5ZmiQkhX4fEZ1Iegzh+NhE3iBhom/WgMcO2C7qzr0?=
+ =?iso-8859-1?Q?VBfdfRWG/wZHGS4vGZj0kzxWyS1yDQHRqGT97mwAp7VEH1J2Lio/wA/XHG?=
+ =?iso-8859-1?Q?Tvj4W8yNVDIIQco32V+Q/9NTlfQJIhq3ICrA7+mvOcKjum8bItpACu0NlF?=
+ =?iso-8859-1?Q?X05mhrnGR7+whCH82yCddP0fjVoJQBysMhd6t4ueymwKphtYLOhH?=
+X-Exchange-RoutingPolicyChecked: UmF48I9CUluwObbUkPS36lEkDJRlJXrO+na63itSj/5RiW9nzX/EznmtQJceSAv5m3UnNOWax04jD0JcFs7Hwy9sO8K3NDK4M9i4ISwxpcYANRed/mwWndt59oc1azjAo/tKde4FynYQMPP4foyBkYXmLiE7O8StdhJ7NfwXydcnwuVZxjJWYVK5OflNtXpBIhe4Zj4Uws0vraDdiFVb0OlQGtXRwwz4tNrtLR2IlZJMw/BfPdhDwO4dF80hFLB/B8sZg6/o21waA1ZfE6pMhQEbf7D/vm0Ev7bzplChiOgbH20liOJQ5osgqzVXf67AStzlfua4SpryIijjfzAnHA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: dfd6f703-040d-4bf0-649c-08df50b77399
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:01:04.9883 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:01:36.0472 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vyIgE4ytkTzlP/2SIks7L1eLrBYEkfapGMCVb9nSoyIOTo5+shE+bRI1cZcceXV1lRL6iPlUsZqlhE/wRZuQxg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7720
+X-MS-Exchange-CrossTenant-UserPrincipalName: fgCyJOJ91TvT/hmsCTVU7KTrgpik8NbE8FEB/7sg+H6s+GMA+HW8OevBX5PKVw+HlGaVZnmN2NKQPpx6w0Z+C8LyEPYSKZKrQCRTWZ3L9gVvoLMp72q1REIqa4/qLuml
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF8B755DBFD
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -156,152 +164,152 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:19:05AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] drm/xe: unreserved dma_resv fence slot in xe_bo_move() after
->   move_notify
-
-Fixed by dropping 'Flush L2 asynchronously in xe_bo_trigger_rebind()'
-which is my plan.
-
-> - [Medium] drm/xe: premature defrag list removal in xe_bo_move() on
->   defrag failure
-
-Flagged in earlier patch too (14), fixing there.
-
-Matt
-
-> --
-> 
-> commit cbbba44cdb964f67db155806c03129d18d8b4375
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Handle defrag moves in xe_bo_move()
-> 
-> This commit teaches xe_bo_move() to handle defragmentation moves by
-> copying the old ttm_tt contents stored in defrag_old_tt to the newly
-> allocated backing via xe_migrate_copy_defrag().
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index 0351079eae64e..7448e43eedf58 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > @@ -1300,6 +1300,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  	bool move_lacks_source;
-> >  	bool tt_has_data;
-> >  	bool needs_clear;
-> > +	bool has_defrag_old_tt = !!ttm_bo->defrag_old_tt;
-> >  	bool handle_system_ccs = (!IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo) &&
-> >  				  ttm && ttm_tt_is_populated(ttm)) ? true : false;
-> >  	int ret = 0;
-> > @@ -1340,6 +1341,13 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  	move_lacks_source = !old_mem || (handle_system_ccs ? (!bo->ccs_cleared) :
-> >  					 (!mem_type_is_vram(old_mem_type) && !tt_has_data));
-> >  
-> > +	/*
-> > +	 * A defrag move always copies the existing contents from the stashed
-> > +	 * old tt into the freshly (re)allocated backing.
-> > +	 */
-> > +	if (has_defrag_old_tt)
-> > +		move_lacks_source = false;
-> > +
-> >  	needs_clear = (ttm && ttm->page_flags & TTM_TT_FLAG_ZERO_ALLOC) ||
-> >  		(!ttm && ttm_bo->type == ttm_bo_type_device);
-> >  
-> > @@ -1383,9 +1391,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  	/*
-> >  	 * Failed multi-hop where the old_mem is still marked as
-> >  	 * TTM_PL_FLAG_TEMPORARY, should just be a dummy move.
-> > +	 *
-> > +	 * For a defrag move the old and new tt differ, so fallthrough to the
-> > +	 * copy path instead of treating it as a no-op.
-> >  	 */
-> >  	if (old_mem_type == XE_PL_TT &&
-> > -	    new_mem->mem_type == XE_PL_TT) {
-> > +	    new_mem->mem_type == XE_PL_TT && !has_defrag_old_tt) {
-> >  		ttm_bo_move_null(ttm_bo, new_mem);
-> >  		goto out;
-> >  	}
-> 
-> [Severity: Medium]
-> Can a failed defrag move drop bo from xe->mem.defrag.list while leaving it
-> on its fragmented backing?
-> 
-> If xe_tt_map_sg(), xe_bo_move_notify(), or xe_migrate_copy_defrag() fails,
-> control jumps to the out label where xe_bo_defrag_update(bo) runs
-> unconditionally before ttm_bo_handle_move_mem() rolls ttm_bo->ttm back to
-> ttm_bo->defrag_old_tt:
-> 
-> drivers/gpu/drm/xe/xe_bo.c:xe_bo_move() {
-> 	...
-> out:
-> 	...
-> 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
-> 		bo->lru_stamp = jiffies;
-> 
-> 	xe_bo_defrag_update(bo);
-> 
-> 	return ret;
-> }
-> 
-> At that point ttm_bo->ttm still points to the newly allocated beneficial-
-> order ttm_tt, so xe_bo_needs_defrag() sees
-> !ttm_tt_is_beneficial_order_failed(tt) and calls xe_bo_defrag_remove(bo).
-> ttm_bo_handle_move_mem() then destroys the new ttm_tt and restores
-> bo->ttm = bo->defrag_old_tt, leaving the fragmented BO resident in
-> XE_PL_TT but untracked for future defragmentation.
-> 
-> > @@ -1472,6 +1483,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  
-> >  		fence = xe_migrate_clear(migrate, bo, new_mem, flags,
-> >  					 ctx->interruptible);
-> > +	} else if (has_defrag_old_tt) {
-> > +		struct xe_ttm_tt *old_xe_tt =
-> > +			container_of(ttm_bo->defrag_old_tt, struct xe_ttm_tt, ttm);
-> > +
-> > +		fence = xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
-> > +					       old_xe_tt->sg, handle_system_ccs);
-> >  	} else {
-> >  		fence = xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
-> >  					handle_system_ccs, ctx->interruptible);
-> 
-> [Severity: High]
-> Can ttm_bo_move_accel_cleanup() hit BUG_ON(fobj->num_fences >=
-> fobj->max_fences) in dma_resv_add_fence() after a defrag move's
-> xe_bo_move_notify()?
-> 
-> ttm_bo_handle_move_mem() reserves one fence slot in bo->base.resv before
-> calling xe_bo_move().  For a defrag move, xe_bo_move() runs
-> xe_bo_move_notify() -> xe_bo_trigger_rebind() ->
-> xe_vm_flush_vm_bo_tlb_async() -> xe_vma_tlb_flush_client():
-> 
-> drivers/gpu/drm/xe/xe_vm.c:xe_vma_tlb_flush_client() {
-> 	...
-> 	err = dma_resv_reserve_fences(resv, 1);
+On Tue, Dec 01, 2026 at 03:49:06PM -0800, Matthew Brost wrote:
+>Add a xe_gem_create_ioctl tracepoint to help profile GEM creation, in
+>particular the cost of populating a BO while holding the dma-resv lock
+>versus the total IOCTL cost. This is useful for evaluating the
+>out-of-lock preallocation path, which aims to shrink the time spent
+>under the lock.
+>
+>The tracepoint records the BO size, the requested placement mask, the
+>CPU caching mode, the VM asid (0 when no VM is bound), the total time
+>spent in the IOCTL, and the time spent under the dma-resv lock (the
+>xe_validation_guard region where the lock is held).
+>
+>The asid is captured at VM lookup time rather than at trace emission,
+>since the VM reference is dropped before the tracepoint fires.
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Assisted-by: LLM
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+>---
+> drivers/gpu/drm/xe/xe_bo.c       | 17 +++++++++++++++++
+> drivers/gpu/drm/xe/xe_trace_bo.h | 31 +++++++++++++++++++++++++++++++
+> 2 files changed, 48 insertions(+)
+>
+>diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+>index ed34ab5aeb1e..a3f5d204cd9d 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/xe_bo.c
+>@@ -4493,6 +4493,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 	bool have_prealloc;
+> 	unsigned int bo_flags;
+> 	u32 handle;
+>+	ktime_t ioctl_start = ktime_get();
+>+	ktime_t lock_start = ktime_set(0, 0);
+>+	u64 lock_ns = 0;
+>+	u32 asid = 0;
+> 	int err;
+>
+> 	if (XE_IOCTL_DBG(xe, args->pad[0] || args->pad[1] || args->pad[2]) ||
+>@@ -4571,6 +4575,7 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 		vm = xe_vm_lookup(xef, args->vm_id);
+> 		if (XE_IOCTL_DBG(xe, !vm))
+> 			return -ENOENT;
+>+		asid = vm->usm.asid;
+> 	}
+>
+> 	have_prealloc = xe_gem_create_prealloc(xe, args, bo_flags, &prealloc);
+>@@ -4584,6 +4589,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 			if (err)
+> 				break;
+> 		}
+>+
+>+		if (lock_start == ktime_set(0, 0))
+>+			lock_start = ktime_get();
+>+
+> 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+> 				       bo_flags, have_prealloc ? &prealloc : NULL,
+> 				       &exec);
+>@@ -4594,6 +4603,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 			break;
+> 		}
+> 	}
+>+	if (lock_start != ktime_set(0, 0))
+>+		lock_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+> 	if (have_prealloc)
+> 		ttm_pool_prealloc_fini(&xe->ttm.pool, &prealloc);
 > 	if (err)
-> 		goto out_put;
-> 
-> 	/* Cannot fail; takes its own ref on @dep and returns a referenced fence. */
-> 	fence = xe_tlb_inval_job_push(job, dep);
-> 	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
-> 	...
+>@@ -4626,6 +4637,12 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+> 	if (vm)
+> 		xe_vm_put(vm);
+>
+>+	trace_xe_gem_create_ioctl(xe, args->size, args->placement,
+>+				  args->cpu_caching, asid,
+>+				  div_u64(ktime_to_ns(ktime_sub(ktime_get(),
+>+							ioctl_start)), 1000),
+>+				  div_u64(lock_ns, 1000));
+>+
+
+NIT...as brought up previously, not sure if printing a 'prealloc time' is
+helpful here.
+In any case, patch LGTM.
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+
+> 	return err;
 > }
-> 
-> Because dma_resv_reserve_fences(resv, 1) does not reallocate when at least
-> one free slot already exists, adding the TLB invalidation fence can
-> consume the final slot that ttm_bo_handle_move_mem() reserved, leaving
-> fobj->num_fences == fobj->max_fences.  With no fence wait or
-> dma_resv_reserve_fences() between xe_bo_move_notify() and
-> ttm_bo_move_accel_cleanup(), adding the migration fence from a different
-> fence context then triggers BUG_ON(fobj->num_fences >= fobj->max_fences).
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=16
+>
+>diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
+>index e21aa96d9d6f..1ebfd3026e5a 100644
+>--- a/drivers/gpu/drm/xe/xe_trace_bo.h
+>+++ b/drivers/gpu/drm/xe/xe_trace_bo.h
+>@@ -146,6 +146,37 @@ TRACE_EVENT(xe_bo_defrag_one,
+> 		      __entry->ret)
+> );
+>
+>+TRACE_EVENT(xe_gem_create_ioctl,
+>+	    TP_PROTO(struct xe_device *xe, u64 size, u32 placement,
+>+		     u16 caching, u32 asid, u64 ioctl_us, u64 lock_us),
+>+	    TP_ARGS(xe, size, placement, caching, asid, ioctl_us, lock_us),
+>+
+>+	    TP_STRUCT__entry(
+>+		     __string(dev, dev_name(xe->drm.dev))
+>+		     __field(u64, size)
+>+		     __field(u32, placement)
+>+		     __field(u16, caching)
+>+		     __field(u32, asid)
+>+		     __field(u64, ioctl_us)
+>+		     __field(u64, lock_us)
+>+		     ),
+>+
+>+	    TP_fast_assign(
+>+		   __assign_str(dev);
+>+		   __entry->size = size;
+>+		   __entry->placement = placement;
+>+		   __entry->caching = caching;
+>+		   __entry->asid = asid;
+>+		   __entry->ioctl_us = ioctl_us;
+>+		   __entry->lock_us = lock_us;
+>+		   ),
+>+
+>+	    TP_printk("dev=%s, size=%llu, placement=0x%x, caching=%u, asid=%u, ioctl_us=%llu, lock_us=%llu",
+>+		      __get_str(dev), __entry->size, __entry->placement,
+>+		      __entry->caching, __entry->asid, __entry->ioctl_us,
+>+		      __entry->lock_us)
+>+);
+>+
+> DECLARE_EVENT_CLASS(xe_vma,
+> 		    TP_PROTO(struct xe_vma *vma),
+> 		    TP_ARGS(vma),
+>-- 
+>2.34.1
+>
