@@ -2,68 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE292606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B01606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSciJ/TE
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 191AD10E721;
-	Thu,  3 Dec 2026 13:05:41 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5AC2B10E721
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:05:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796303132;
- bh=sTA3JMTseGjXiVWZ2Dx0Q8GkdijMK8AC7lGfz/EC8/M=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=HSciJ/TE5ClFD1Pe+rshyy88TmZ6DClsJNrfgYPWi8FgkaCIpIZyzsjdKhQNWi/vP
- UV9TQw1UP6+ofQeG9Q+o1dqe9Ae6kIhJeO6GL53yubbPZsOAzVC23kiJe+Nk4ngu+T
- Oa8KlO3vpAA3ZPtTDCabkQw7vHlNpD4vdTemO6X397dGtVKnbYS7W6wWD2Hl84FwLg
- S/gBsj+n+KWEexAKsEfU6Mt++Cg4cNKetLqUJrYLgLkVR/h9uN6Fh8Trl7pIXgnZ5u
- Auzb38V6xOwlBOE49kfvYIi2sOIBnYuf3T8JDiwDFIccLbqRJY2gKe15lUqQRi0mZn
- o64uzr1sUqoRQ==
-Received: from fedora1.home (unknown [100.64.0.11])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id EA1B217E054F;
- Thu, 03 Dec 2026 14:05:31 +0100 (CET)
-Date: Thu, 3 Dec 2026 14:05:24 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Xianzhong Li <xianzhong.li@nxp.com>, Steven Price
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
- <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
- "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-Message-ID: <20261203140524.64fbd216@fedora1.home>
-In-Reply-To: <4dc56c38-5038-443e-bbdb-c39475bf41cf@ursulin.net>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
- <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
- <287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
- <20261203103833.0f99048a@fedora1.home>
- <20261203111718.76144d52@fedora1.home>
- <PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
- <20261203130502.3956873e@fedora1.home>
- <4dc56c38-5038-443e-bbdb-c39475bf41cf@ursulin.net>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BA33E10E703;
+	Thu,  3 Dec 2026 13:13:35 +0000 (UTC)
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
+ [210.118.77.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F29E10E703
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:13:29 +0000 (UTC)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+ by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
+ Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
+ 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796303607;
+ bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+ h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+ b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
+ lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
+ 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+ eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
+ Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+ eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
+ Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
+Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 3 Dec 2026 14:13:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+ <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
+ <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
+ <sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
+ Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+ <svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
+ Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
+ <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,99 +88,297 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 12:14:44 +0000
-Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> Confidential-computing shared DMA allocations require CMA backing memory
+> to be aligned to the architecture shared-memory granule. Passing explicit
+> alignment orders through the DMA allocation stack exposes this derived
+> constraint to callers and requires separate preferred and mandatory values.
+>
+> The DMA core already records whether an allocation needs shared backing in
+> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> entry points and derive the mandatory alignment there before calling CMA.
+> Preserve the existing alignment clamping for ordinary allocations, while
+> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> callers can fall back to the page allocator.
 
-> On 03/12/2026 12:05, Boris Brezillon wrote:
-> > On Thu, 3 Dec 2026 10:38:54 +0000
-> > Xianzhong Li <xianzhong.li@nxp.com> wrote:
-> >   
-> >> Hi Boris,
-> >>
-> >> I finished patch v4 patch verification with glmark2 on NXP i.MX952(GPU: Mali-G310-V2@1GHz, CPU: 4xA55@1.7GHz),
-> >> There is 7.33% improvement with patch v4, a little better than patch v1 and v2, see per-scene improvement as below
-> >>
-> >> TOTAL: [1591,1596,1593.50] -> [1708,1712,1710.25], +7.33%
-> >> [build] use-vbo=false: [1512,1544,1528.00] -> [1497,1523,1510.00], -1.18%
-> >> [build] use-vbo=true: [2797,2818,2807.50] -> [2877,2945,2909.25], +3.62%
-> >> [texture] nearest: [2813,2835,2824.00] -> [2907,2966,2941.75], +4.17%
-> >> [texture] linear: [2794,2798,2796.00] -> [2905,2972,2947.00], +5.40%
-> >> [texture] mipmap: [2848,2860,2854.00] -> [2931,3032,2977.50], +4.33%
-> >> [shading] gouraud: [2131,2138,2134.50] -> [2416,2431,2423.00], +13.52%
-> >> [shading] blinn-phong-inf: [1939,1941,1940.00] -> [2209,2211,2210.00], +13.92%
-> >> [shading] phong: [1497,1502,1499.50] -> [1671,1676,1674.00], +11.64%
-> >> [shading] cel: [1355,1358,1356.50] -> [1496,1501,1499.50], +10.54%
-> >> [bump] high-poly: [873,874,873.50] -> [936,938,937.25], +7.30%
-> >> [bump] normals: [2914,2950,2932.00] -> [3021,3084,3057.25], +4.27%
-> >> [bump] height: [2773,2843,2808.00] -> [2880,2906,2893.25], +3.04%
-> >> [effect2d] 3x3: [1115,1116,1115.50] -> [1214,1220,1217.75], +9.17%
-> >> [effect2d] 5x5: [418,419,418.50] -> [433,434,433.75], +3.64%
-> >> [pulsar]: [2392,2425,2408.50] -> [2507,2540,2521.00], +4.67%
-> >> [desktop] blur: [326,326,326.00] -> [423,425,424.00], +30.06%
-> >> [desktop] shadow: [1067,1073,1070.00] -> [1189,1219,1203.00], +12.43%
-> >> [buffer] map (non-interleave): [204,208,206.00] -> [205,207,206.00], +0.00%
-> >> [buffer] subdata (non-interleave): [202,206,204.00] -> [207,208,207.25], +1.59%
-> >> [buffer] map (interleave): [324,330,327.00] -> [321,323,322.50], -1.38%
-> >> [ideas]: [577,580,578.50] -> [559,563,560.75], -3.07%
-> >> [jellyfish]: [760,760,760.00] -> [800,807,804.50], +5.86%
-> >> [terrain]: [56,57,56.50] -> [58,61,60.25], +6.64%
-> >> [shadow]: [1169,1175,1172.00] -> [1387,1395,1391.75], +18.75%
-> >> [refract]: [163,163,163.00] -> [174,177,176.00], +7.98%
-> >> [conditionals] 0/0: [2678,2702,2690.00] -> [2788,2863,2829.75], +5.20%
-> >> [conditionals] 5/0: [1934,1934,1934.00] -> [2194,2201,2197.25], +13.61%
-> >> [conditionals] 0/5: [2679,2705,2692.00] -> [2799,2842,2819.75], +4.75%
-> >> [function] low: [2384,2387,2385.50] -> [2565,2596,2578.75], +8.10%
-> >> [function] medium: [1501,1502,1501.50] -> [1669,1677,1674.25], +11.51%
-> >> [loop] fragment-loop=false: [2351,2355,2353.00] -> [2558,2573,2565.75], +9.04%
-> >> [loop] fragment-uniform=false: [2354,2359,2356.50] -> [2553,2576,2562.00], +8.72%
-> >> [loop] fragment-uniform=true: [1562,1562,1562.00] -> [1746,1752,1749.50], +12.00%
-> >>  
-> > 
-> > After a few more runs on my side, I can say that scenes with relatively
-> > high scores are just too erratic to be a useful comparison point
-> > (significant diffs between runs on the same setup). The most
-> > interesting ones are probably the ones with lower FPS (terrain, refract,
-> > ...), and on some of those, I can definitely see an improvement
-> > (terrain, for instance, seems to get a 40+% boost on my rk3588 setup).
-> > I've also run gfxbench(gl_manhattan), and got a reproducible 6-ish %
-> > improvement there. So yeah, I confirm the container unwrapping is
-> > helping some GL workloads, and for those which are not helped, I
-> > couldn't spot a diff above the usual noise we see between runs.  
-> 
-> I am glad to hear this! Might be the smaller the CPU the bigger the gain.
-> 
-> Do you know if the above benchamrks see a reduction in number of deps 
-> after unwrapping, or it is about dma-fence-array/chain signalling 
-> overheads?
+Do we really need to pass the information about required alignment to every
+low-level allocator? I think that all low-level allocator obey the common rule
+that the buffer is aligned to the nearest power-of-2 larger/equal to the
+requested size.
 
-After unwrapping+self-dep elimination, I sometimes end up with no deps.
-Most of the time the relationship is 1:1, and occasionally 1:2 or 1:3,
-but I've seen anything above that. I also don't think I've seen
-reduction at all (like 2 containers being turned into a singular
-fence), because it's quite rare to be passed more than one container.
-The perf gain really comes from the advantageous pipelining we get by
-eliminating entity self-deps. The proof is, if I'm unwrapping but
-leaving the self-deps in place and forcing a
-DRM_SCHED_FENCE_DONT_PIPELINE behavior, I end up with the same results
-I have without unwrapping, which is expected because a container fence
-is neither an entity self-dep nor a HW-queue/gpu_scheduler self-dep,
-so it can't be eliminated in drm_sched_entity_add_dependency_cb().
+IMHO it would be much easier to ensure that the caller simply aligns the
+requested buffer size to the shared-memory granule size?
 
-> AFAIR at least the chain is quite bad in this respect, at 
-> least in the pathological case when fences signal one by one with large 
-> enough gaps.
 
-I guess it really depends on what's in the timeline syncobj. If all deps
-come from the same GPU queue, it should nicely map to a single fence at
-unwrap time. If they come from different queues, you might get more
-than one, but my understanding is that, as long as fences that are part
-of the chain signal in a reasonable amount of time, the chain shouldn't
-grow unexpectedly big, because signalled elements get collected each
-time a walk happens.
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  arch/arm/mm/dma-mapping.c   |  5 ++--
+>  drivers/iommu/dma-iommu.c   |  2 +-
+>  include/linux/dma-map-ops.h |  9 +++----
+>  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+>  kernel/dma/direct.c         |  2 +-
+>  kernel/dma/ops_helpers.c    |  2 +-
+>  kernel/dma/pool.c           |  2 +-
+>  kernel/kexec_file.c         |  3 ++-
+>  8 files changed, 50 insertions(+), 22 deletions(-)
+>
+> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+> index fb2eb0ed7bb8..22888880b832 100644
+> --- a/arch/arm/mm/dma-mapping.c
+> +++ b/arch/arm/mm/dma-mapping.c
+> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+>  	struct page *page;
+>  	void *ptr = NULL;
+>  
+> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
+> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
+> +					 gfp & __GFP_NOWARN);
+>  	if (!page)
+>  		return NULL;
+>  
+> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+>  		unsigned long order = get_order(size);
+>  		struct page *page;
+>  
+> -		page = dma_alloc_from_contiguous(dev, count, order,
+> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
+>  						 gfp & __GFP_NOWARN);
+>  		if (!page)
+>  			goto error;
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..2d2781910740 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page = NULL;
+>  	void *cpu_addr;
+>  
+> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
+> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+>  	if (!page) {
+>  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+>  		if (!cpu_addr)
+> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+> index afaf2c12189b..7a83942a10f3 100644
+> --- a/include/linux/dma-map-ops.h
+> +++ b/include/linux/dma-map-ops.h
+> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>  		phys_addr_t limit, struct cma **res_cma, bool fixed);
+>  
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int order, bool no_warn);
+> +		unsigned int order, unsigned long attrs, bool no_warn);
+>  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  				 int count);
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs);
+>  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+>  
+>  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+>  	return -ENOSYS;
+>  }
+>  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+> -		size_t count, unsigned int order, bool no_warn)
+> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+>  {
+>  	return NULL;
+>  }
+> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+>  }
+>  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+>  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> -		gfp_t gfp)
+> +		gfp_t gfp, unsigned long attrs)
+>  {
+>  	return NULL;
+>  }
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627..cb777c71ee38 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -39,6 +39,7 @@
+>  
+>  #include <asm/page.h>
+>  
+> +#include <linux/cc_shared.h>
+>  #include <linux/memblock.h>
+>  #include <linux/err.h>
+>  #include <linux/sizes.h>
+> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>   * dma_alloc_from_contiguous() - allocate pages from contiguous area
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @count: Requested number of pages.
+> - * @align: Requested alignment of pages (in PAGE_SIZE order).
+> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
+> + * @attrs: DMA allocation attributes.
+>   * @no_warn: Avoid printing message about failed allocation.
+>   *
+>   * This function allocates memory buffer for specified device. It uses
+>   * device specific contiguous memory area if available or the default
+>   * global one. Requires architecture specific dev_get_cma_area() helper
+>   * function.
+> + *
+> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
+> + * shared-allocation attribute requires at least the architecture shared
+> + * granule alignment and fails if that exceeds the CMA alignment limit.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
+>  {
+> -	if (align > CONFIG_CMA_ALIGNMENT)
+> -		align = CONFIG_CMA_ALIGNMENT;
+> +	unsigned int required_align = 0;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  
+>  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+>  }
+> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  	return cma_release(dev_get_cma_area(dev), pages, count);
+>  }
+>  
+> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
+> +				      unsigned int align)
+>  {
+> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> -
+>  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
+>  }
+>  
+> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @size:  Requested allocation size.
+>   * @gfp:   Allocation flags.
+> + * @attrs: DMA allocation attributes.
+>   *
+>   * tries to use device specific contiguous memory area if available, or it
+>   * tries to use per-numa cma, if the allocation fails, it will fallback to
+> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * there is no need to waste CMA pages for that kind; it also helps reduce
+>   * fragmentations.
+>   */
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs)
+>  {
+> +	unsigned int required_align = 0;
+> +	unsigned int align = get_order(size);
+>  #ifdef CONFIG_DMA_NUMA_CMA
+>  	int nid = dev_to_node(dev);
+>  #endif
+> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	/* CMA can be used only in the context which permits sleeping */
+>  	if (!gfpflags_allow_blocking(gfp))
+>  		return NULL;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  	if (dev->cma_area)
+> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
+> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
+> +
+>  	if (size <= PAGE_SIZE)
+>  		return NULL;
+>  
+> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  		struct cma *cma = dma_contiguous_numa_area[nid];
+>  		struct page *page;
+>  		if (cma) {
+> -			page = cma_alloc_aligned(cma, size, gfp);
+> +			page = cma_alloc_aligned(cma, size, gfp, align);
+>  			if (page)
+>  				return page;
+>  		}
+> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	if (!dma_contiguous_default_area)
+>  		return NULL;
+>  
+> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
+>  }
+>  
+>  /**
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 4d05817d6245..77ada1f92ca6 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+>  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  
+>  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (page) {
+>  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+>  		    (allow_highmem || !PageHighMem(page)))
+> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+> index 5cdf3f60cf47..11453e5ee0d3 100644
+> --- a/kernel/dma/ops_helpers.c
+> +++ b/kernel/dma/ops_helpers.c
+> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page;
+>  	phys_addr_t phys;
+>  
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (!page) {
+>  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
+>  
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 5e8cf12e8222..088149b99103 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>  		pool_size = 1 << (PAGE_SHIFT + order);
+>  		if (cma_in_zone(gfp))
+>  			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, false);
+> +							 order, 0, false);
+>  		if (!page)
+>  			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>  	} while (!page && order-- > 0);
+> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+> index b668ce8d68ee..5bcba818f046 100644
+> --- a/kernel/kexec_file.c
+> +++ b/kernel/kexec_file.c
+> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+>  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+>  		return -EPERM;
+>  
+> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
+> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
+> +				      get_order(kbuf->buf_align), 0, true);
+>  	if (!p)
+>  		return -ENOMEM;
+>  
+
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
