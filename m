@@ -2,45 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A9606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 11:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6827606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 11:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoTLdL3J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsaGvTO5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9901510E449;
-	Thu,  3 Dec 2026 11:03:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EECC10E68A;
+	Thu,  3 Dec 2026 11:04:14 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C288010E449
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 11:03:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3AF8410E68A
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 11:04:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 867F641B12;
- Thu,  3 Dec 2026 11:03:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B60E1F00896;
- Thu,  3 Dec 2026 11:03:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 23CEE43900;
+ Thu,  3 Dec 2026 11:04:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE0C1F00896;
+ Thu,  3 Dec 2026 11:04:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796295784;
- bh=9Ym8IQK8SFQtkLitxKeEpp5lF/6Wr/kS9rn4Nz4PBGI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=RoTLdL3JAdK7H3mYiklwGqLa3rJ8bmF9ZRqGFbeqtHrXLRlAy5kpI0asGXw1FFAjX
- RokMLlBzw8V9j31b/U/hGWcNoF/ckED6GS8gE2ofQrmz+Nx4vGchNsGV37c0dCUoza
- IWKQ9W+6myHXWaAwh98/++9ROU9CX7fTr71O6VkJcPSfxGYX8H2NBUiJCltekuOBcB
- k1NwhJq7EfCBnCaH0bjXINu0YNwjiUB5feOkfWYEfDL4Sa70CVZuVTdyNGLUSphOyo
- L5E4NIwauqdCXOpgn6prOd8g0vKfh1XFtSs0Fh6rhw9NQAuw2LXgVcXhJmZR/wVacj
- IqMNiiqO07I5Q==
-Message-ID: <sashiko-outbox-247637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/10] phy: qcom: edp: Generalize power-on path for
- per-SoC overrides
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261203-nord-drv-dt-v4-9-a899d23af07a@oss.qualcomm.com>
-References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
- <20261203-nord-drv-dt-v4-9-a899d23af07a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:03:02 +0000
+ s=k20260515; t=1796295847;
+ bh=UPBoIxyUB9DtV8HjmjfVnB6mBjnCLqaB69mELumJ5V8=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=AsaGvTO5Hd8eJ0QjaMEObgLZf6jW3yGcZA5N4FsEBglzZZoC6f6OALmQ85AmNBEKT
+ iCxG23Jfv8eObKxd71THJWcQpdVcgk7Afx7PPbntbtujSZKrzHNv/hLDresOGQIo2b
+ rOpN4FM0DPGxxe4hVbVhNTQurD5RW+0aerQOAXDjV2G+zbvHeHMTsU5jlHUQLR9qEz
+ kZNXa+FDm1bnp6qyMGJ/lBufgaGoPJYLr16/QPjEuOmKjLpBmXLgJAK/joY7FGVL7v
+ gQUH4KXECBtI0LJJCwa0SBqJX5MzzrVW90dUCQet4WJZ3krR8Pecnoke1PoNEw93bQ
+ +4cn6hF0vBdgQ==
+From: Maxime Ripard <mripard@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Jyri Sarha <jyri.sarha@iki.fi>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Maxime Ripard <mripard@kernel.org>
+Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Subject: Re: (subset) [PATCH v10 00/36] drm: Implement state readout support
+Date: Thu,  3 Dec 2026 12:04:01 +0100
+Message-ID: <179629583815.436636.14613411017130855476.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org>
+References: <20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,116 +60,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] phy: qcom: edp: TXn_TX_BAND reordered past
-  com_resetsm_cntrl() on power-on
-- [Medium] phy: qcom: edp: qcom_edp_phy_power_on() bypasses per-SoC
-  TX_DRV_LVL override
---
+On Fri, 27 Nov 2026 10:52:42 +0100, Maxime Ripard wrote:
+> Here's a series that implement what i915 calls "fastboot", ie,
+> initializing the initial KMS state from the hardware state at boot, to
+> skip the first modeset if the firmware already set up the display.
+> 
+> This series creates the infrastructure in KMS to create that state by
+> relying on driver specific hooks. It also implements some infrastructure
+> to check during non-blocking commits that the readout helpers work
+> properly by reading out the state that was just committed and comparing
+> it to what was supposed to be committed.
+> 
+> [...]
 
-commit 493d2990280e67ac4cc64c08d1e81b79f34eee25
-Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+Applied to misc/kernel.git (drm-misc-next)
 
-phy: qcom: edp: Generalize power-on path for per-SoC overrides
+[01/36] drm/bridge-helper: Don't unlock the connection mutex after a backoff
+        commit: 506f75361ad5db3eeda988093d48a0709f90c079
+[02/36] drm/tests: hdmi-state-helper: Handle EDEADLK in the 420-only test
+        commit: 764e502177ee7a296fd6818bf38486ab9bad4a96
+[03/36] drm/tests: hdmi-state-helper: Handle EDEADLK in the color format test
+        commit: d1c93df51855cdcb24173b62e2456adeda36dbce
+[04/36] drm/atomic: Add drm_private_obj name
+        commit: d65b85c4f8103d15d4fd4a4a02e5a087c84c7807
+[05/36] drm/bridge: Switch print_state to use bridge name
+        commit: fecbf2ce9687be366568167da0d0df319625820c
+[19/36] drm/tests: kunit: Add a drm_printer helper
+        commit: d9746a95d1431e11dda96066bfebf82045a75839
 
-This commit adds tx_res_config(), set_voltages(), and dcc_calibrate()
-hooks to phy_ver_ops and moves several PHY register offsets and the
-two-lane bias setting into qcom_edp_phy_cfg so newer SoCs can override
-parts of the DP/eDP PHY power-on and voltage setup paths.
-
-> diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/p=
-hy-qcom-edp.c
-> index 5e773843d6e62..46bc9a7797675 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-edp.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-
-[ ... ]
-
-> @@ -1121,21 +1161,19 @@ static int qcom_edp_phy_power_on(struct phy *phy)
-> =20
->  	/* TX Lane configuration */
->  	writel(0x05, edp->edp + DP_PHY_TX0_TX1_LANE_CTL);
-> -	writel(0x05, edp->edp + DP_PHY_TX2_TX3_LANE_CTL);
-> +	writel(0x05, edp->edp + edp->cfg->tx2_tx3_lane_ctl);
-> =20
->  	/* TX-0 register configuration */
->  	writel(0x03, edp->tx0 + TXn_TRANSCEIVER_BIAS_EN);
->  	writel(0x0f, edp->tx0 + TXn_CLKBUF_ENABLE);
->  	writel(0x03, edp->tx0 + TXn_RESET_TSYNC_EN);
->  	writel(0x01, edp->tx0 + TXn_TRAN_DRVR_EMP_EN);
-> -	writel(0x04, edp->tx0 + TXn_TX_BAND);
-> =20
->  	/* TX-1 register configuration */
->  	writel(0x03, edp->tx1 + TXn_TRANSCEIVER_BIAS_EN);
->  	writel(0x0f, edp->tx1 + TXn_CLKBUF_ENABLE);
->  	writel(0x03, edp->tx1 + TXn_RESET_TSYNC_EN);
->  	writel(0x01, edp->tx1 + TXn_TRAN_DRVR_EMP_EN);
-> -	writel(0x04, edp->tx1 + TXn_TX_BAND);
-> =20
->  	ret =3D qcom_edp_set_vco_div(edp, &pixel_freq);
->  	if (ret)
-
-[Severity: Medium]
-Is it safe to defer the TXn_TX_BAND writes past the PHY reset and
-com_resetsm_cntrl()?
-
-Moving TXn_TX_BAND into qcom_edp_tx_res_config_default() reorders it
-after qcom_edp_set_vco_div(), the DP_PHY_CFG reset sequence, and
-com_resetsm_cntrl() for all existing SoCs.
-
-Sibling QMP DP drivers (qmp_combo_dp_power_on() and
-qmp_usbc_dp_power_on()) also program TX_BAND before DP_PHY_CFG and
-COM_RESETSM_CNTRL, so deferring it may regress PHY bring-up or link
-training on existing platforms.
-
-Keeping TXn_TX_BAND in the pre-reset TX phase via a separate hook or
-config field would preserve the existing sequence.
-
-> @@ -1159,13 +1197,9 @@ static int qcom_edp_phy_power_on(struct phy *phy)
->  	writel(0x00, edp->tx1 + TXn_TX_POL_INV);
->  	writel(0x10, edp->tx0 + TXn_TX_DRV_LVL_OFFSET);
->  	writel(0x10, edp->tx1 + TXn_TX_DRV_LVL_OFFSET);
-> -	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
-> -	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
-> -	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
-> -	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
-> -
-> -	writel(0x10, edp->tx0 + TXn_TX_EMP_POST1_LVL);
-> -	writel(0x10, edp->tx1 + TXn_TX_EMP_POST1_LVL);
-> +	ret =3D edp->cfg->ver_ops->tx_res_config(edp);
-> +	if (ret)
-> +		return ret;
->  	writel(0x1f, edp->tx0 + TXn_TX_DRV_LVL);
->  	writel(0x1f, edp->tx1 + TXn_TX_DRV_LVL);
-
-[Severity: Medium]
-Should the TXn_TX_DRV_LVL writes also move into
-qcom_edp_tx_res_config_default()?
-
-Leaving these hardcoded writes in qcom_edp_phy_power_on() bypasses the
-per-SoC hooks on platforms with relocated TX drive-level registers.
-
-In commit "phy: qcom: edp: Add Nord DP PHY support", Nord initializes
-DP_PHY_TX_LN0_DRV_LVL_NORD and DP_PHY_TX_LN1_DRV_LVL_NORD to 0x12 in
-qcom_edp_tx_res_config_nord() and overrides set_voltages(), yet
-qcom_edp_phy_power_on() still writes 0x1f to TXn_TX_DRV_LVL on tx0/tx1.
-
-On Nord, those writes either hit a repurposed register in the tx0/tx1
-blocks or leave a legacy drive-level register stuck at 0x1f instead of
-0x12.  Moving these writes into qcom_edp_tx_res_config_default()
-alongside TXn_TX_EMP_POST1_LVL would keep the power-on path consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
-t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D9
+Thanks!
+Maxime
