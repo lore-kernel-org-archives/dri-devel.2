@@ -2,93 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47544606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 18:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26799606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 18:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JATzFt+H
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WyRrhcDB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA5A5112A9A;
-	Thu,  3 Dec 2026 18:41:02 +0000 (UTC)
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
- [209.85.210.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 01AFE10E4DF
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 18:40:56 +0000 (UTC)
-Received: by mail-pf1-f176.google.com with SMTP id
- d2e1a72fcca58-8a070781f63so84657b3a.1
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 10:40:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796323256; x=1796928056; darn=lists.freedesktop.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=dcghi5dHgZh7ZmYncSzK+uRWCczAiclTn9yPxLahk6Q=;
- b=JATzFt+HbDk59qkpvjZwiSG7mUzOlGbxXWGSOWpblop210DmbK/xeCsTSUcsqktKZ4
- gztVkK2azoHmRrf1RjkVuEmGlUWhoJWxwTR0U0UJtZG/0JpTlsRzHD2DF/nUalprYTlD
- 6EuFqhwHxRT1xb8IjW3soG5D4suVkgFcRiqy/wgrLdzkqnuig5gC/sbZSmwtjK8cnbym
- v46lq9XDLkoL2vqa6+Zp9Rk3Sxqp3qzDIOX2PKdGfbB3eYIiz+jUa2UpmvyxxEie+yur
- lT6WZiR+PWACrFvLjZZgNOawEjKYikYrjBhLlguoJ4KzZhTl5xYH5iJP+Bpal6+/KnXg
- S3AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796323256; x=1796928056;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=dcghi5dHgZh7ZmYncSzK+uRWCczAiclTn9yPxLahk6Q=;
- b=cZG/KQn7SgN5Ar+c5hgoKZ+CaCSr/XFjTFXSngvA+8PsT+1VvITFR10bSybXw3OdNC
- B2vR/A1qIHneWncb4sl26QQpN/Pew1JYu/3Er2xpML9ooJ4d7s9fCI2g00DuE2qM4l04
- nwqfLIn/ZD/Wh36EHMU/qvqdWAGDEPwqnd6SB5STLyERWtAZ8d7tz+pe4N2d81CqNE9B
- TVEY8OK7cPQo2RapSzfxTQEJCKR0qK7YsQ53lq3/2uIzvWgV1AlYRxezWWMPuTX1WWvT
- hNNnLv+JEHuxGjLYOASrCyF7MRYqsaorDGYWqRtx77otPO2xn8vEl3qU/MQS7gZY10hJ
- Gedw==
-X-Gm-Message-State: APuU4Z/z1M5TpZ1POMywezsskSrvB3RhtPqmjIuPhTWhnAVQYvp3r0Or
- I5Hs57F30bJ1NHFlWr3wmkWejWG3MvljSP00LXovmAODDu9KUtEAlwlw
-X-Gm-Gg: AZFdTZfGe6ELkLaJa1ZQDFhbGHTw+mxcqbqSblbixbSldcaT876dd1XtTWrrfn9NReu
- JL8F9Wt/SUDknYkx3JIu+u/2KAeJDeL6vZ0I8VSC0mAD9wRTV8U4NvtctCwCmHQ0iyYbWrsKNx9
- 4XxIHd8a/NctHb4W5sH0mo2vzY1n+ZAoJLfKQOZ3+PrYdEZCpqoITM6p4LUbOib2jSie5skMPoq
- IKmmHxyu7thVof1DC8g8swOWXvtuFNTxZXfB5n54vCqh3AP9xEQkxQ4z0tuYVuTiDtgTk/AV4Ox
- jKbzVpKfKFZhv7/pmvqQtQ4vfLvdx5cZtw474NzOhqvHrnu2yz6QkswLEpfrg/ZW1L9nMOiqoOO
- XwIomwEObrjpKAFeBcYWMPgjHVb/UvuZy6eQGh+hpF30M1sHdL/IJATOdNHfbuqM924JUMcA3ro
- NdustvJ3Nh+7glflDcKUVV/mNZpfL1RrzSrVI5wuoqL2YiBhIXHpNHRBgHSXEqiXE1gheuW5Atu
- fiiiUhpT/O1w8zSpcY6TSqVwJgsVbhUtRYVW6hETIEotJOwXFeav2z3iRF/2xToKkNcqKMMQFjt
- W+lK2pAWlcWQ7nHo9RglTPJfrQR7wRCCHF3Tynd8nckrHVZHLLFau8uGCoCs8xZ5xMkrbzdX4ob
- nqywPrz6WqK9CTj08ckfGyNNggyAk7yBniynLz5Y=
-X-Received: by 2002:a05:6a00:1d8b:b0:881:fffd:26ab with SMTP id
- d2e1a72fcca58-8c87bfa89d3mr44415423b3a.24.1796323256338; 
- Thu, 03 Dec 2026 10:40:56 -0800 (PST)
-Received: from localhost (32.16.125.34.bc.googleusercontent.com.
- [34.125.16.32]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8de1397c685sm1668b3a.55.2026.12.03.10.40.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 10:40:55 -0800 (PST)
-From: Chia-I Wu <olvaffe@gmail.com>
-Date: Thu, 03 Dec 2026 10:40:40 -0800
-Subject: [PATCH] drm: fix drm_master_check_perm bypass
+	by gabe.freedesktop.org (Postfix) with ESMTP id 80D7A10E569;
+	Thu,  3 Dec 2026 18:45:56 +0000 (UTC)
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97ADD10EAE0
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 18:45:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+ Reply-To:Content-ID:Content-Description;
+ bh=p7XHEDiHcNwcd8CYM8lJzRMyPZxgAbji3XRve2PyzHw=; t=1796323549; x=1797533149; 
+ b=WyRrhcDBoo6cKOsZQ2wr7GWcgqnn9czYs9xGe4M/xjNjNHyEPAxTo2ULeiA9u2bkwuy2EMghYOq
+ OgMes9tOJlR0OzD05diGLL+JCVJ1BGdyobYn91BdODbc/1GFFp4pOYjm04P2BZniLBRzRcLDlULh4
+ 4Xx0Z5DGE54kf08/rJ66jiGftvQaSA5aBzv3MDHh12MkQkCZmuchucn4CGZusp2Zpt95B88PJuQzj
+ 9/+s24sZAb9L2TTeUzbkNMvtLd9hlo/VF5iG0CzByBsQniyuMTr8c45bF5emGWCdF2bwT1m7yPr7N
+ dG3kRtM31/AH2wKmvXucxaZBdNyb1u7f0fUg==;
+Date: Thu, 3 Dec 2026 19:45:42 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, lee@kernel.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261203194542.2fa9b4d6@kemnade.info>
+In-Reply-To: <sashiko-outbox-246704@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+ <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+ <sashiko-outbox-246704@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-drm-master-v1-1-26b472a3607a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKe3EWsC/yXMyw5AMBBA0V+RWWvSVjziV8SidDASj8wgEvHvi
- uVZ3HuBIBMKlNEFjAcJLXOAiSNoBzf3qMgHg9U2M1YnyvOkJicbskpto01WpL7zOYRgZezo/GZ
- V/Vv2ZsR2ew9w3w9ZYdJEbgAAAA==
-X-Change-ID: 20261203-drm-master-52b01685dfd7
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Emil Velikov <emil.l.velikov@gmail.com>, 
- Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, Chia-I Wu <olvaffe@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4694; i=olvaffe@gmail.com;
- h=from:subject:message-id; bh=0eHn5xA+HndzopA9SMR6PVvFeZbd8npKdVikySY0LEI=;
- b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNmC27f9t3ko4amzSStxu8rZ1TP3LfRIuSm+957pnAeHD
- l68u+z1s45SFgYxLgZZMUWWnUqfvwZmFF6+I9y4DmYOKxPIEAYuTgGYyJl6hv9x3O7ha25vPJOX
- +lTuSc3+/9Zr0s+01t5ZcnuyPrv4rT8VjAyLZ15/mMNjkHMpQL+y7+8tzldxZ9YX3PzAqlSfefG
- TUykPAA==
-X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
- fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,152 +50,230 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an unprivileged client races with a privileged orchestrator as
-shown:
+On Wed, 02 Dec 2026 23:10:58 +0000
+sashiko-bot@kernel.org wrote:
 
-  unprivileged client (A)            privileged orchestrator (B)
-  -----------------------            ---------------------------
-  any ioctl:
-    drm_file_update_pid()
-      filp->pid = A
-                                     DRM_IOCTL_SET_MASTER:
-                                       drm_file_update_pid()
-                                         filp->pid = B
-                                         synchronize_rcu() <-- sleeps
-  any ioctl:
-    drm_file_update_pid()
-      filp->pid = A
-                                       drm_setmaster_ioctl()
-                                         drm_set_master()
-                                           was_master = true
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] backlight: aw99703: default-brightness DT property ignored in
+>   aw99703_probe()
+> - [Medium] backlight: aw99703: regulator leak and state desync in
+>   aw99703_set_brightness()
+> - [Low] backlight: aw99703: unused struct aw99703_data fields and
+>   TURNCFG macros
+> --
+> 
+> commit 95c9396e9149f789acacb52aefc88017d878d71c
+> Author: Andreas Kemnade <andreas@kemnade.info>
+> 
+> video: backlight: Add Awinic AW99703
+> 
+> This commit adds a backlight driver for the Awinic AW99703 supporting
+> brightness control over I2C.
+> 
+> > diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
+> > new file mode 100644
+> > index 0000000000000..ef310bda74513
+> > --- /dev/null
+> > +++ b/drivers/video/backlight/aw99703.c  
+> 
+> [ ... ]
+> 
+> > +#define AW99703_REG_LEDLSB			0x06
+> > +#define AW99703_REG_LEDMSB			0x07
+> > +#define AW99703_REG_TURNCFG			0x09  
+> 
+> [ ... ]
+> 
+> > +/* TURNCFG:0x09 */
+> > +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
+> > +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
+> > +
+> > +#define MAX_BRIGHTNESS		(2047)
+> > +
+> > +struct aw99703_data {
+> > +	struct device *dev;
+> > +	struct regmap *regmap;
+> > +	struct regulator *vin;
+> > +	unsigned int brightness;
+> > +	bool enable;
+> > +	u8 pwm_cfg;
+> > +	u8 full_scale_current;
+> > +	struct gpio_desc *hwen_gpio;
+> > +	const char *label;
+> > +	u8 ovp_level;
+> > +	u8 ocp_level;
+> > +	u8 channel_mask;
+> > +	u8 map_type;
+> > +	u8 inductor;
+> > +
+> > +	struct backlight_device *bl_dev;
+> > +};  
+> 
+> [Severity: Low]
+> This isn't a bug, but pwm_cfg, bl_dev, and the AW99703_REG_TURNCFG
+> definitions are unused, and drvdata->brightness is only written in
+> aw99703_set_brightness() to check whether brt_val is zero on the next
+> line.
+> 
+> [ ... ]
+> 
+will drop them.
 
-the client permanently gains the ability to set/drop master because
-drm_master_check_perm returns 0.
+> > +static int aw99703_powerdown(struct aw99703_data *drvdata)
+> > +{
+> > +	int ret;
+> > +
+> > +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +
+> > +	ret = regulator_disable(drvdata->vin);
+> > +	if (ret < 0) {
+> > +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+> > +		return ret;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +
+> > +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
+> > +{
+> > +	int ret;
+> > +
+> > +	if (!drvdata->enable && brt_val > 0) {
+> > +		ret = aw99703_powerup(drvdata);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = aw99703_backlight_init(drvdata);
+> > +		if (ret < 0) {
+> > +			aw99703_powerdown(drvdata);
+> > +			return ret;
+> > +		}
+> > +
+> > +		drvdata->enable = true;
+> > +	}
+> > +
+> > +	if (brt_val > 0) {
+> > +		ret = regmap_write(drvdata->regmap,
+> > +				   AW99703_REG_LEDLSB,
+> > +				   brt_val & 0x07);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = regmap_write(drvdata->regmap,
+> > +				   AW99703_REG_LEDMSB,
+> > +				   (brt_val >> 3) & 0xff);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +
+> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +	} else if (drvdata->enable) {
+> > +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +	}
+> > +
+> > +	drvdata->brightness = brt_val;
+> > +
+> > +	if (drvdata->brightness == 0) {
+> > +		if (drvdata->enable) {
+> > +			/*
+> > +			 * do not report error, the backlight is off with a bit
+> > +			 * more power consumption, turning it back on together
+> > +			 * with an error is probably even worse.
+> > +			 */
+> > +			ret = aw99703_powerdown(drvdata);
+> > +			if (ret < 0)
+> > +				return 0;
+> > +		}
+> > +		drvdata->enable = false;
+> > +	}
+> > +
+> > +	return 0;
+> > +}  
+> 
+> [Severity: Medium]
+> Can error paths in aw99703_set_brightness() and aw99703_powerdown() leak
+> the vin regulator enable count or leave drvdata->enable out of sync with
+> the hardware?
+> 
+> When brt_val is 0 and aw99703_set_work_mode() fails over I2C,
+> aw99703_set_brightness() returns before calling aw99703_powerdown().  If
+> this happens during the devm cleanup callback aw99703_disable() on driver
+> unbind, drvdata->vin is never disabled before devm releases it.
 
-Replace was_master with master_pid and update drm_master_check_perm to
-check only master_pid instead of was_master+pid. drm_file_update_pid can
-no longer affect drm_master_check_perm.
+on removal I wlll probably better ignore I2C errors.
 
-drm_file_update_pid used to check was_master without master_mutex. Now
-that the check is unnecessary, remove it to get rid of the data race.
-This has a (positive) side effect: /sys/kernel/debug/dri/0/clients
-always shows the latest pids even for clients that can become masters.
+> 
+> Similarly, during power-up, drvdata->enable is set to true before writing
+> AW99703_REG_LEDLSB, AW99703_REG_LEDMSB, and AW99703_MODE_WORKMODE_BACKLIGHT;
+> if any of those writes fails, the function returns with drvdata->vin
+> enabled, hwen_gpio asserted, and drvdata->enable set to true.
+> 
+That is what's wanted. drvdata->enable matches the chip state (not the
+backlight state).
 
-Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
-Assisted-by: LLM
-Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
----
- drivers/gpu/drm/drm_auth.c |  7 ++++---
- drivers/gpu/drm/drm_file.c |  9 +--------
- include/drm/drm_file.h     | 22 +++++++++++-----------
- 3 files changed, 16 insertions(+), 22 deletions(-)
+> In aw99703_powerdown(), pulling hwen_gpio low resets the chip's internal
+> registers.  If gpiod_set_value_cansleep() fails, regulator_disable() is
+> skipped; if regulator_disable() fails, hwen_gpio is re-asserted high and
+> aw99703_set_brightness() returns early before clearing drvdata->enable,
+> so later brightness updates will skip aw99703_backlight_init() and drive
+> an unconfigured chip.
+> 
+ok, another bool for initialized.
 
-diff --git a/drivers/gpu/drm/drm_auth.c b/drivers/gpu/drm/drm_auth.c
-index e5013b870ba06..9fa30b3ff52a4 100644
---- a/drivers/gpu/drm/drm_auth.c
-+++ b/drivers/gpu/drm/drm_auth.c
-@@ -156,7 +156,8 @@ static void drm_set_master(struct drm_device *dev, struct drm_file *fpriv,
- 	if (dev->driver->master_set)
- 		dev->driver->master_set(dev, fpriv, new_master);
- 
--	fpriv->was_master = true;
-+	if (!fpriv->master_pid)
-+		fpriv->master_pid = get_pid(task_tgid(current));
- }
- 
- static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
-@@ -232,8 +233,8 @@ static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
- static int
- drm_master_check_perm(struct drm_device *dev, struct drm_file *file_priv)
- {
--	if (file_priv->was_master &&
--	    rcu_access_pointer(file_priv->pid) == task_tgid(current))
-+	if (file_priv->master_pid &&
-+	    file_priv->master_pid == task_tgid(current))
- 		return 0;
- 
- 	if (!capable(CAP_SYS_ADMIN))
-diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
-index ec820686b3021..8e1db4f779926 100644
---- a/drivers/gpu/drm/drm_file.c
-+++ b/drivers/gpu/drm/drm_file.c
-@@ -271,6 +271,7 @@ void drm_file_free(struct drm_file *file)
- 	WARN_ON(!list_empty(&file->event_list));
- 
- 	put_pid(rcu_access_pointer(file->pid));
-+	put_pid(file->master_pid);
- 
- 	mutex_destroy(&file->client_name_lock);
- 	kfree(file->client_name);
-@@ -454,14 +455,6 @@ void drm_file_update_pid(struct drm_file *filp)
- 	struct drm_device *dev;
- 	struct pid *pid, *old;
- 
--	/*
--	 * Master nodes need to keep the original ownership in order for
--	 * drm_master_check_perm to keep working correctly. (See comment in
--	 * drm_auth.c.)
--	 */
--	if (filp->was_master)
--		return;
--
- 	pid = task_tgid(current);
- 
- 	/*
-diff --git a/include/drm/drm_file.h b/include/drm/drm_file.h
-index 6ee70ad65e1fd..a3379c98fb91a 100644
---- a/include/drm/drm_file.h
-+++ b/include/drm/drm_file.h
-@@ -214,17 +214,6 @@ struct drm_file {
- 	 */
- 	bool plane_color_pipeline;
- 
--	/**
--	 * @was_master:
--	 *
--	 * This client has or had, master capability. Protected by struct
--	 * &drm_device.master_mutex.
--	 *
--	 * This is used to ensure that CAP_SYS_ADMIN is not enforced, if the
--	 * client is or was master in the past.
--	 */
--	bool was_master;
--
- 	/**
- 	 * @is_master:
- 	 *
-@@ -276,6 +265,17 @@ struct drm_file {
- 	/** @master_lookup_lock: Serializes @master. */
- 	spinlock_t master_lookup_lock;
- 
-+	/**
-+	 * @master_pid:
-+	 *
-+	 * Process that first acquired master capability on this file, or
-+	 * NULL. Protected by struct &drm_device.master_mutex.
-+	 *
-+	 * This is to allow the same process to drop or re-acquire master
-+	 * capability even without CAP_SYS_ADMIN.
-+	 */
-+	struct pid *master_pid;
-+
- 	/**
- 	 * @pid: Process that is using this file.
- 	 *
+> [ ... ]
+> 
+> > +static int aw99703_probe(struct i2c_client *client)
+> > +{  
+> 
+> [ ... ]
+> 
+> > +	props.type = BACKLIGHT_RAW;
+> > +	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
+> > +					  BACKLIGHT_SCALE_NON_LINEAR;
+> > +	props.max_brightness = MAX_BRIGHTNESS;
+> > +
+> > +	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	bl_dev = devm_backlight_device_register(&client->dev,
+> > +						drvdata->label,
+> > +						&client->dev, drvdata,
+> > +						&aw99703_bl_ops, &props);
+> > +	if (IS_ERR(bl_dev))
+> > +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
+> > +				     "Failed to register backlight!\n");
+> > +
+> > +	return 0;
+> > +}  
+> 
+> [Severity: Medium]
+> Should aw99703_get_dt_data() and aw99703_probe() apply the
+> default-brightness and max-brightness properties from the DT binding and
+> call backlight_update_status(bl_dev)?
+> 
+I just blindly assumed that these properties are handled by
+the core. I will remove that ref to commen.
 
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20261203-drm-master-52b01685dfd7
-
-Best regards,
---  
-Chia-I Wu <olvaffe@gmail.com>
-
+> The binding in Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> inherits common.yaml and uses default-brightness = <100> in its example,
+> but the driver never parses default-brightness or max-brightness, leaves
+> props.brightness at 0, and does not update the backlight status at probe
+> time.
+> 
+Regards,
+Andreas
