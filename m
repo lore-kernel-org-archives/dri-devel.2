@@ -2,61 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F97606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 252A9606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEVmvKvX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MapeSKxZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CB9E10EB4D;
-	Thu,  3 Dec 2026 20:40:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0D0C10EB4D;
- Thu,  3 Dec 2026 20:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796330442; x=1827866442;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=E/rqGQH6V4QiA67Toyn5P9aZDEKr6a0QjrkP0TVypn8=;
- b=PEVmvKvXpYU9DTw2S1zwePBTgSx9ZPTI749J6YvPjSKBf/OcSRiw+W3A
- WHEHMH0uW1aW3xuVx1y1hKcY/nCV+zGZL5K2aExKxJrTC7wT1ub2REMP7
- folUhR+7oWEH1CBCFKZmtUeGs1LUljLSNjTzAx8GnlndF1+tDwVhVU8fX
- +9CQGd/187Zk/BVg6fI5vrQpY06Nkr3hY2cquvI3z4kYZe+jbqNzOl6Lz
- hU6qSXk1GraGVFHsHj2hTcNCnojRvt55S+Wu1/bJK4lLlREwTGEHay9Kq
- HzB/nyITJixIEq6YgfdeGI1UKXco4WR26CEMK72oG0ht5MENiTNfYN14L g==;
-X-CSE-ConnectionGUID: WKN/8eUWRiSJTemY/vZ13w==
-X-CSE-MsgGUID: p8HyBReJR9CS4apywhlehw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5222324"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5222324"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:40:41 -0800
-X-CSE-ConnectionGUID: Dsj4+jklSUqq8iXyDaDS2g==
-X-CSE-MsgGUID: JIr9zgaiRXSpbvdl03yDTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13692429"
-Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.190])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:40:39 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org, jani.nikula@intel.com,
- Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Subject: [PATCH 2/2] CREDITS: Add Jani Nikula
-Date: Thu,  3 Dec 2026 22:40:11 +0200
-Message-ID: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 794D010EB81;
+	Thu,  3 Dec 2026 20:41:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B7C210EB75
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 20:41:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 5D22660245;
+ Thu,  3 Dec 2026 20:41:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E361F1F000CE;
+ Thu,  3 Dec 2026 20:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796330480;
+ bh=RlhD15kZ3/mnY+/Ynr0I0Ys+s3P0RROuZepzWYnheCM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=MapeSKxZERxR5UvmGuUDysPad2YwduPW2aqU9arLWMgZtHvU0WYQlvV1PYDrRsFHp
+ +G5bXNRqyFk+gXUMjgMlWw5bZZfG05svzGYGxZJr8U8kozmde2cw9bWRlCoGfj5p43
+ pGxX3vmSpxntW0Y0qPAvuHtaTshD5svIbS/uSCJobJ6ixV4grAmjDP6DN/O381cZbz
+ U7yxhqILqVPDaY4P85n6isRAqhf/yVhwH9ZqMo4tBWj8TFMXivzynXw5wSrA7lAIkp
+ XKBGFF16MXD0BXZz5tFD70nNbDzHSXSuzhX+WRkmbvXEvPD6vcRm2JxlD8plftIBtR
+ mfz/yFY/b2Lpw==
+Message-ID: <sashiko-outbox-248645@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 8/9] drm/meson: clear pending primary updates while
+ disabled
+To: "Guillaume La Roque" <glaroque@baylibre.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ neil.armstrong@linaro.org
+In-Reply-To: <20261203-meson-g12a-osd2-v3-8-2cf76729b5d5@baylibre.com>
+References: <20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com>
+ <20261203-meson-g12a-osd2-v3-8-2cf76729b5d5@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 20:41:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,43 +50,89 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-As I move on from drm/i915 and Intel display maintainership, it's a good
-time to add myself to CREDITS.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/meson: stale osd[0].commit race remains after
+  meson_crtc_atomic_flush()
+--
 
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Simona Vetter <simona.vetter@ffwll.ch>
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- CREDITS | 7 +++++++
- 1 file changed, 7 insertions(+)
+commit a6c0c91ee07dba45520e5b6a8a5a8aea3e7d0fd6
+Author: Guillaume La Roque <glaroque@baylibre.com>
 
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..dd5a1028cda8 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
- S: Reston, Virginia 20191
- S: USA
- 
-+N: Jani Nikula
-+E: jani@nikula.dev
-+D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-+D: drm/i915 and Intel display maintainer 2014-2026
-+D: drm-misc maintainer 2016-2017
-+S: Finland
-+
- N: Sekhar Nori
- E: nori.sekhar@gmail.com
- D: Maintainer of Texas Instruments DaVinci machine support, contributor
--- 
-2.47.3
+drm/meson: clear pending primary updates while disabled
 
+This commit moves clearing priv->viu.osd[0].commit in meson_crtc_irq() outs=
+ide
+the enabled check so pending primary plane updates are cleared on vsync even
+when OSD1 is disabled.
+
+> diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/m=
+eson_crtc.c
+> index 70acb034b8125..19412d0d74328 100644
+> --- a/drivers/gpu/drm/meson/meson_crtc.c
+> +++ b/drivers/gpu/drm/meson/meson_crtc.c
+> @@ -400,9 +400,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+>  			priv->afbcd.ops->enable(priv);
+>  			meson_crtc->vsync_forced =3D true;
+>  		}
+> -
+> -		priv->viu.osd[0].commit =3D false;
+>  	}
+> +	priv->viu.osd[0].commit =3D false;
+> =20
+>  	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+
+[Severity: Medium]
+Can priv->viu.osd[0].commit still remain set when OSD1 is re-enabled?
+
+meson_crtc_atomic_begin() arms meson_crtc->event before atomic_flush(), and
+meson_crtc_atomic_flush() still sets priv->viu.osd[0].commit =3D true even =
+when
+OSD1 is disabled.  If a vsync IRQ runs between the two on a nonblocking
+commit, it clears the flag and signals flip_done before atomic_flush():
+
+CPU0                                  CPU1 (<hardirq>)
+/* Commit 1: OSD1 disabled */
+meson_crtc_atomic_begin()
+  meson_crtc->event =3D state->event
+                                      meson_crtc_irq()
+                                        osd[0].commit =3D false
+                                        drm_crtc_send_vblank_event()
+                                        /* signals Commit 1 flip_done */
+meson_crtc_atomic_flush()
+  osd[0].commit =3D true
+drm_atomic_helper_commit_hw_done()
+
+/* Commit 2: re-enables OSD1 */
+drm_crtc_commit_wait() /* passes */
+meson_plane_atomic_update()
+  osd[0].enabled =3D true
+                                      meson_crtc_irq()
+                                        /* enabled && commit are true */
+                                        meson_crtc_flush_osd() <-- early
+
+Because Commit 2 only waits on Commit 1's hw_done and flip_done,
+meson_plane_atomic_update() can re-enable OSD1 while the stale commit flag =
+is
+still set.  A vsync IRQ before Commit 2's atomic_flush() then latches the n=
+ew
+register cache prematurely, causing tearing or desynchronized plane updates.
+
+Gating priv->viu.osd[0].commit =3D true on priv->viu.osd[0].enabled in
+meson_crtc_atomic_flush(), clearing commit in meson_plane_atomic_disable(),
+and arming meson_crtc->event in meson_crtc_atomic_flush() under event_lock
+would prevent the stale flag from surviving across commits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-meson-g12a=
+-osd2-v3-0-2cf76729b5d5@baylibre.com?part=3D8
