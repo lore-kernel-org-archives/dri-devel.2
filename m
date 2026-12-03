@@ -2,57 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3609606A68E
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8147606A32F
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ncwyflfE
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PjUGi1gp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2537E10E741;
-	Thu,  3 Dec 2026 15:10:08 +0000 (UTC)
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
- by gabe.freedesktop.org (Postfix) with ESMTP id 3D9AA10E77C
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:09:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-ID:MIME-Version:Content-Transfer-Encoding; bh=NyMzBn29Q8
- yATvob2rDFA9tVB+UHJE+jL7HKT71BbzE=; b=ncwyflfEOEcjD1Ov1uqPpuyJ4N
- vKOtaWiOZEl3hcvmxn4OK7XwH6MHxW0GbMolPMh4VQetX+xoZq6xmax0FxyJdPfT
- yA+Z3zDLnYskCZKR5bfZ4lGydAoaYguDNFAd+XU0n6d0WdplHSUkCJdvLUt8O/YT
- ZzR+ZJBYQ0XRuuKJQ=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.181.162])
- by mailimap2024 (Coremail) with SMTP id 3pYKCgBnxRk_hhFrD6IjAQ--.710S2;
- Thu, 03 Dec 2026 23:09:51 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/panel: skip enable after a failed prepare
-Date: Thu,  3 Dec 2026 23:09:51 +0800
-Message-ID: <20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 385B910E70F;
+	Thu,  3 Dec 2026 15:11:53 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAD5410E74D
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:11:46 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 41A2B1A18DE;
+ Thu,  3 Dec 2026 15:11:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 0E292604ED;
+ Thu,  3 Dec 2026 15:11:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id A078A11EA1896; Thu, 03 Dec 2026 16:11:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796310700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=tn0+7eax+tLt45/53c8f/61NKOWn+n+aRA8e9bLnfaU=;
+ b=PjUGi1gp5q7ooubSfIhPrZOMtM69OtA5TyXClXPAy5RyGGbUfBnDEpyXDnhoN59ElQvM7f
+ a//ZBJJfnIXTtV0YtThTx7JMiDeDgjeqtTRw8eMnqdaeIhjAdxx5UMH9xsg49ZtURbS4b1
+ TU0uSj7bv8YeQ/044TCFu2271EqKfsRofwdDuBy+uXyawkP1Pdy8WulOyByHtMT5XaPnLo
+ y81OGTZW3PtaQhJ2tCdgPd3Vl907yo8rETzFmFOZNLk1RKLGTaIkGq/khXN33XsrrH5zkH
+ G+DVTL5nM2p1tVhBi4P7vxbqNqgSrLgc7F3v3ycz37NEmMRDDeFdgnruBdjMKQ==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH v2 11/22] phy: cadence-torrent: use link lane count and
+ mlane for DP config
+Date: Thu, 03 Dec 2026 16:11:36 +0100
+Message-ID: <PTwJarHJTDS34BTIASEK5Q@bootlin.com>
+In-Reply-To: <sashiko-outbox-246100@kernel.org>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
+ <sashiko-outbox-246100@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: 3pYKCgBnxRk_hhFrD6IjAQ--.710S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw4UXF48ur4xWFW5trWDArb_yoW5ZF1fpF
- Z3JFW3trWktF1Sk3ZxZF4DA3W5tws7Kr1xtasxG3Z8Zw13ArnxA3ykWrZ7ZF4fJr48AFs8
- trnrJF93uw4DC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUkqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
- C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
- 0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
- 1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43
- MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
- 0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
- wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
- W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
- cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU56yI5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAYsg
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,111 +58,112 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_panel_prepare() cannot report a failure to its caller, so a panel
-whose prepare callback failed is left unprepared while the bridge enable
-chain still calls drm_panel_enable(). The core already knows the panel
-was not prepared, since panel->prepared stays false, but that is
-indistinguishable from a panel that never had a prepare callback.
+On Wednesday, December 2, 2026 at 4:28=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] phy: cadence-torrent: per-lane CDB init uses num_lanes
+>   instead of max_lanes
+> --
+>=20
+> commit a7bb6d81b805f076baf2e912724f7f59b580f8d8
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: use link lane count and mlane for DP config
+>=20
+> This commit splits the link lane count into max_lanes and num_lanes in
+> struct tp_link so DisplayPort reconfiguration uses the active lane count
+> when set_lanes is not set, and shifts per-lane register masks by
+> link->mlane.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 28627bd234458..6e48c315e6b1a 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> [ ... ]
+> > @@ -1190,7 +1209,7 @@ static int tp_dp_configure_rate(struct tp_data *t=
+p_data, struct tp_link *link,
+> >  		/* PMA common configuration 100MHz */
+> >  		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->s=
+sc);
+> > =20
+> > -	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, dp->lanes);
+> > +	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_=
+lanes);
+> > =20
+> >  	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
+> >  	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
+> [ ... ]
+> > @@ -1286,58 +1295,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
+p_data *tp_data,
+> [ ... ]
+> > +	/* release master lane reset */
+> > +	value |=3D 1 << mlane;
+> >  	tp_reg_dptx_write(tp_data, PHY_RESET, value);
+> > =20
+> > +	/* update the number of used lanes */
+> > +	link->num_lanes =3D num_lanes;
+> > +
+> >  	/* Wait, until PHY gets ready after releasing PHY reset signal. */
+> >  	ret =3D tp_dptx_wait_pma_cmn_ready(tp_data);
+>=20
+> [Severity: Medium]
+> Does updating link->num_lanes to the active DisplayPort lane count leave
+> upper physical lanes unconfigured when the lane count is later increased?
 
-Record the failure in drm_panel_prepare() and skip the enable callback
-while it is set. unprepare() clears it, as the panel callbacks and
-followers were never run, and disable() returns early for the same
-reason. A later prepare() starts from a clean state, so a retry can
-recover.
+This indeed could be an issue. A lot of registers should be programmed by
+using the max_lanes instead of num_lanes. This will be fixed in v3.
+=20
+> After tp_dp_set_lanes() reduces link->num_lanes below link->max_lanes (for
+> example from 4 lanes to 1 or 2), cdns_torrent_phy_configure_multilink()
+> (called on system resume by tp_resume_noirq() after reset assertion) and
+> tp_phy_init() still loop up to link->num_lanes instead of link->max_lanes
+> when programming per-lane CDB tables (xcvr_diag_vals, tx_ln_vals,
+> rx_ln_vals):
+>=20
+> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_configure_mult=
+ilink() {
+>     ...
+> 			mlane =3D tp_data->links[node].mlane;
+> 			ssc =3D tp_data->links[node].ssc_mode;
+> 			num_lanes =3D tp_data->links[node].num_lanes;
+>     ...
+> 			if (xcvr_diag_vals) {
+> 				reg_pairs =3D xcvr_diag_vals->reg_pairs;
+> 				num_regs =3D xcvr_diag_vals->num_regs;
+> 				for (i =3D 0; i < num_lanes; i++) {
+>     ...
+> }
+>=20
+> If the system suspends and resumes while fewer than max_lanes are active
+> and a later phy_configure() increases dp->lanes back to 4,
+> tp_dp_set_lanes() releases the upper lanes from reset without their
+> per-lane CDB registers initialized (which also remains the case in
+> tp_configure_links() after commit "phy: cadence-torrent: rewrite Torrent
+> PHY driver").
+>=20
+> Similarly, tp_dp_configure_rate() passes link->num_lanes to
+> cdns_torrent_dp_pma_cmn_rate(), which only writes XCVR_DIAG_HSCLK_DIV for
+> 0 .. link->num_lanes - 1; if a rate change happens at 1 or 2 lanes and a
+> subsequent phy_configure() increases the lane count via set_lanes without
+> set_rate, the newly enabled lanes keep stale XCVR_DIAG_HSCLK_DIV values
+> (though commit "phy: cadence-torrent: rewrite Torrent PHY driver" later
+> updates the XCVR_DIAG_HSCLK_DIV write to use link->max_lanes).
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
- drivers/gpu/drm/drm_panel.c | 24 +++++++++++++++++++++++-
- include/drm/drm_panel.h     |  8 ++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d9378..0f22d45 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -588,10 +588,13 @@ void drm_panel_prepare(struct drm_panel *panel)
- 
- 	mutex_lock(&panel->follower_lock);
- 
-+	panel->prepare_failed = false;
- 	if (panel->funcs && panel->funcs->prepare) {
- 		ret = panel->funcs->prepare(panel);
--		if (ret < 0)
-+		if (ret < 0) {
-+			panel->prepare_failed = true;
- 			goto exit;
-+		}
- 	}
- 	panel->prepared = true;
- 
-@@ -627,6 +630,16 @@ void drm_panel_unprepare(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	/*
-+	 * A failed prepare() left the panel unprepared. Drop the failure state
-+	 * so that a later prepare() starts from a clean slate; the panel
-+	 * callbacks and followers were never run.
-+	 */
-+	if (panel->prepare_failed) {
-+		panel->prepare_failed = false;
-+		return;
-+	}
-+
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_unprepare() in its
-@@ -683,6 +696,11 @@ void drm_panel_enable(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	if (panel->prepare_failed) {
-+		dev_warn(panel->dev, "Skipping enable of panel that failed to prepare\n");
-+		return;
-+	}
-+
- 	if (panel->enabled) {
- 		dev_warn(panel->dev, "Skipping enable of already enabled panel\n");
- 		return;
-@@ -733,6 +751,10 @@ void drm_panel_disable(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	/* The panel was never enabled after the failed prepare(). */
-+	if (panel->prepare_failed)
-+		return;
-+
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_disable() in its
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a9..60bcc3f 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -280,6 +280,14 @@ struct drm_panel {
- 	 * If true then the panel has been enabled.
- 	 */
- 	bool enabled;
-+
-+	/**
-+	 * @prepare_failed:
-+	 *
-+	 * If true then the last call to prepare() failed. The panel is not
-+	 * prepared, and enable() will be skipped until prepare() succeeds.
-+	 */
-+	bool prepare_failed;
- };
- 
- void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
--- 
-2.53.0
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
