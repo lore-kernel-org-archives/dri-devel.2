@@ -2,152 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560E8606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 03:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DB3606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 03:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YHmmfsfJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8f1StSK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD89D10E2B5;
-	Thu,  3 Dec 2026 03:43:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 77D7810E083;
- Thu,  3 Dec 2026 03:43:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A8E310E446;
+	Thu,  3 Dec 2026 03:44:35 +0000 (UTC)
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com
+ [209.85.219.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D70410E083
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 03:44:29 +0000 (UTC)
+Received: by mail-qv1-f51.google.com with SMTP id
+ 6a1803df08f44-91c847584b8so5678926d6.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 19:44:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796269468; cv=none;
+ d=google.com; s=arc-20260327;
+ b=jibgp1LuFPvCK0hJsZ6DfpGPp8qHD0S3RrW7TttVGp7p/5dSjHWEAgA/UaqSuUOnFF
+ Ng6+bS3mtuk46JJ+YbPifQwsuHrNt2za71/kg4nxiTTIzz3TmehS04cPE7xpD0/+6jyH
+ ZI/QFwIdZOwz9MoHKZGJ2Pdha0Ge7RiZwKHwN1DbjSCSDKQrto5U/gSG8sgdVsV1ILw7
+ C6rjqXEAXp66fOrkhzaaLgmG8z0PLPvxA9s96GNABx82TrhvsBIzbVrIB0dVfGujgerb
+ T36UDkqr3bPoj7q3i6MmLAzP41fN5grkbpf2RxGya8zlFGm3bm2PkezO7/rvG/QoWft/
+ Ljpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+ fh=je8uJs37w3/TSRhlv3Nu/8qcK2E/Ea3Gx99wvMAOsJ0=;
+ b=YHHvUimlzecVot4Nc0WGjXEs/layrutFgaKz41bp+RCMyZCY1ehQlAMbsgTYpIEHo6
+ V9zT85kBnYdDOSPfkQGkKQtAKaOVrQxjirrUs3ZPCT7TLrJDLcNLw4kFf0Xa5Zq6fkwu
+ 4+d44o9jB/7MNZ6SICS+Wd4zs7ZXziIyJpfmC36KY+/KYWv9gsbLKuchXR3Waq3YgSey
+ 4z+fZFT1JbYyvWFPZDKobD1LWNSQUAWRd+v2euon7CtAwaxBH7GAWosoyn73yti/eaoe
+ EnVmGifvMNh6aDu84z3Z0USklrO9u12GDvCHOFC3lSeXtdQwPtDw54t24SkjxDn1QR/Z
+ FbrA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796269424; x=1827805424;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=6HbqH54FTj6J6IDEvMCupBARH+L0p82aSoe4yGvQea8=;
- b=YHmmfsfJOVQ7S3jo9EwbC/mkY/KOaRqceaTc1IukzDGKE1tTFPvHP6D5
- tvYMjw+SexhA0C/IZvWTywV5HxSG/YVz8fIOTf+cQczSqDGB+L0jaTJ8C
- AhMwiK9Sw5WBpi89FGglKRieuJIlv8D4JppsC2rUuD6ofoJX7zUCINMKF
- jFVZx6Q/lRR9j/qBHxmu3qcZcKRpamK6oL7MqmHJvB1vb/UzlHjQj+R2+
- hAI3ICRw5bxBneB3UdOnsaqpQsq8FDrqXQQVIR2AV1uPIgbNpO4w1/HO3
- CvBTEvS+ne32PGmvvNaAsVs8NLT/gqi3N4qLnT0xfHqEojfXXRO8ReGis Q==;
-X-CSE-ConnectionGUID: fydXE9lzSPq8rOuTISBO2w==
-X-CSE-MsgGUID: 1xkjs1VKRzasOOa3TrkAKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5218319"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5218319"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:43:44 -0800
-X-CSE-ConnectionGUID: sBaZTOiEQTWCUMd2paQlEw==
-X-CSE-MsgGUID: Qx3gVfVjQVOwOVfnm3yYYA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13494841"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:43:44 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:43:43 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:43:43 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.41) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:43:43 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b2XlSGgmbEuWBl6wr9UWdjV1KPHvacMzsoDHIpXlYObcBpMBivTxjB/RoBREABeOcDnQrU0vfLUMH2VJKgpbYAoxI+TB8pphgwnpJmb0iXFzAKPEShnTbjAEwcwLwirJi8UiVNpYaVLisJuK3SLlubSIGGeT4Pnmpcw/rGyul3FLb4fwaHkibA39V1dbAFx4Nq41gbsVPIL5Bnx6ApfOUMXGAgS3wYVRggckdDsHq8GcOtdtbC3LmMPeXb7Oz96s1oPjuTVkgXcVO7MiQhOSK9zWbWuaCVtqFG0EtM/18MEYV29Jv6Flc2fdyruzRKSaM/AceYJisc39yZ/TBDkzAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OoZd3id62X/tIdj8z1tsuNrwn6Y3Wr/JSvgH6R2uPS8=;
- b=azXkSMLxfmkXn7MQeGElC7dpMi4XOfAj+Rr3TGGdxhbpVWEIWCIzFazT2I/kPG9nghx7vmVy6p9tLIyECFELroNtg2bDo6qgEDC6er30YqH4pkSQgEiQxDgFB2UfPf7SzXZNP+UniInusm6dCFooeYA5OI6NqXBWaRA6tiNKNXAe97Vz6oMZygvqCCgUdX2JUw8hqzUVjK0iQ6PSKXffw1hqhQvFXXxcz6i6+Nu282noJglAl+Zai7xJMwkfXtzHe9KR/xWW1gG9ik7q8B4eH5t4WqHwGBf7dMKqYRNqK7tY0md673jUB2jZyclfxSj56hwQGQoxwo28vRNXPBMlyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com (2603:10b6:510:32::11)
- by PH7PR11MB6907.namprd11.prod.outlook.com (2603:10b6:510:203::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 03:43:29 +0000
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289]) by PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 03:43:29 +0000
-Date: Wed, 2 Dec 2026 19:43:26 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Arvind Yadav <arvind.yadav@intel.com>
-CC: <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <thomas.hellstrom@linux.intel.com>,
- <maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>,
- <tzimmermann@suse.de>, <airlied@gmail.com>, <simona@ffwll.ch>,
- <himal.prasad.ghimiray@intel.com>
-Subject: Re: [PATCH] drm/gpusvm: Retry invalid inline DMA mappings after HMM
- faults
-Message-ID: <axDlXn55hn5mgFnk@gsse-cloud1.jf.intel.com>
-References: <20261202080817.55658-1-arvind.yadav@intel.com>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202080817.55658-1-arvind.yadav@intel.com>
-X-ClientProxiedBy: SJ0PR03CA0215.namprd03.prod.outlook.com
- (2603:10b6:a03:39f::10) To PH0PR11MB4792.namprd11.prod.outlook.com
- (2603:10b6:510:32::11)
+ d=gmail.com; s=20260707; t=1796269468; x=1796874268; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+ b=W8f1StSKLW8C0UP48ABAS5epR/jchoVB9qlYLx2jVd2SNL8wB9VrjHFak9dj13+Mnw
+ yhFjqfkwprqZ29FE8T8zD6onv/uRdgjXAwKI1cQqVjZGIt4QO2s0fg8lx0/sVGOeqPxy
+ uITzNpTJZK7xq+Iqssn6UZqz2NZChx5qOW6NCexJlbroyp//eF/Yy/u3FTtBF1OYEfid
+ 3c92FalWp+m55A08SqbPv6X60hVKPVSHK311bE2qnTscmQ1jwReHxLiXN/4H2Nxd01XM
+ LuipSDXJ5aPBKzeP6iMOY3FunLnhNlLhSdiy+oq5cPLddfW4Bt181pNyx9lVYk92IWta
+ y1pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796269468; x=1796874268;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+ b=o1RwcwadcRZWzByd6Uha+QZjTNUWzR3f1Dv+4+NcOAVpMIsMkKhfIeeZgsNCgKidFx
+ kc1wFXNYvXmG/3mnxRAQ2XOyfke9d0D+eQ2MF5tiwlZwcMFtMh/I0mZ0FukF0HLwR/ar
+ loRJ9JvOOUW3D9Lo4Pcks4KXrOAEm8cyzFLujt2evJFWvY4SYAu0JchKBPemyEkUD4v7
+ zO9rDMRPAZoMQHXyfX7txlnW8XqRY3XQwwCPkRYRMrxcsPS32sPtrvmL9yZ5T88Q06nM
+ /0wMdvlXJPq+NXRmV3vx4zVv5NPqfg0DNT5SoboMzMx6WXgHXUcdMrhG2fypN9dGufSi
+ k6dA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErESQGZHUVagJ03rrq+Y61pCb8NTr+n60aIWEi6ovXzvWU5EQO7WiR45ZjcM+HOacWu7MV6ksk6HNg0=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/2w2F8V1fezK3Ch1PfCZxihFP0b1jxkG3OZOu4y9ZRKsJfPqnS
+ ZZaHX2Fait2QrmlYu+7dkcMLk/AVTTGn/qXeBtfMhG6Ra0PPXXG1H8O+qXIz3Z8nmQMK3o1WpjL
+ lOEIcRDnfu/uBnQ6MpCrpTRkgRQZ4y/Q=
+X-Gm-Gg: AZFdTZeieHcGlrnoKDktQOyxVbaC3S6VVJgO/jszHRcj9PygSX8nfgz8CBl4N8gaVE5
+ XA1zOhZ9SUpQUPX55W9FftJ2AxKelmxYple2ll+HPBIZxWfyLQlyXdsxA9zc4k3cN5/7Ib/SThf
+ SKtDSHSewPLfdtsQWgpCq9VDDnfwj9ci7ygz/UAUp1Eo5ihg5Bi4U9JcFK3PjgYVyCxAoGI7GQu
+ CL9VL+4OwEZYadJMWX7Wkl8TonBpvluWBofIPUoFN2JsBrPnZeVFyb3wBPGy6yTRPsIr1Tb/9hE
+ qMjNHj6cOdPRH3i443tCyFvus9nhR1kR8jH0/LYvg13ywlI5Xhj5lE1jedI86W9BhpUfC8ySMHe
+ uSe2/1mpMwhvXXhApd22waJFSdY9KUAVESLBjmEwZclO81la51L4xcGQq3ssHVh4GMYp55mhjTK
+ 44/RMpRLtqCVnRHjraMl/Nlb2uMxYhRoWHUqG6qtQH6Kg=
+X-Received: by 2002:a05:6214:5094:b0:921:d0e:3980 with SMTP id
+ 6a1803df08f44-921d4eb0151mr14429346d6.13.1796269468439; Wed, 02 Dec 2026
+ 19:44:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB4792:EE_|PH7PR11MB6907:EE_
-X-MS-Office365-Filtering-Correlation-Id: b5d96cc2-977b-403a-3403-08df50ef985d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|261009223027099003|261009221227099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261028144727099003|11063799006|261022075727099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: H2ZuWQu4347zuwjfoTKgh0TVgsIfRCU3r5d03BD7/x5DOITtkIoeznpgSiRLUKnh/KpvEOce2tzvFoVYc0iJc00s631rr4vit6jSk06k/83y29/Z7q2LqoSvNJbsRB5GYy+TFxmjq1dlVjUCR8eyWg1onG3PFHyGgU3ucA0GVr549HPUZHO1bhkTmynxltzBCwKKXUYn19OBD6lbwJmzF4oUA26IeI5FQpTBOWU2MbLaN4qhd6qRzhHd+jz3TYL6RMRbIc0167TzLa0ScEUTUX8kWFmdHL7geCzhh9OZvw21d0OkjsZS3WhtV2rZujrlvtnorJ3O0FVeXbuhYzJxF1btYk7uS3Y5zHEyY76L1ObwIBAST//VyyUkI1CnXDWl6KQsK6Uw2zfIJ6IUckqJyXXPSekicRyb/ZB1ydpVOQ9+dIJnXDHlGemRbuGST2zybvEeHzVmbjCI21Iu+E8NlbfcBBsdYRy7MNA9EDspFRSieS5VXcvP+g7B3gF9a1GUyIQbHm+focbwp8tcs9bO0NDzomh+N5PO6Ee+uAKssDX2cKgLyQ4DRbsWH9zedNIuFiv4pB39RyUQ+jI+LkQOZARg2ID7LgXf4RIKCbsH0VNdjGkJ/x9fo36uNFHD0OZdFGUyWEsOp0fGc61zJjxURlCmZstEu/Ud2L+FpbFvgJI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR11MB4792.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261028144727099003)(11063799006)(261022075727099003)(261026140227099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?iQGv4WS9Pbuw13PodZ/t8yrIaq98mmK6w0ZZgZ2B451H2A2hjet/kgLbD4?=
- =?iso-8859-1?Q?w3rbdeAQLZdkKral+6inSHSVz9O/uxa3pUl5YmHpRXaokDLLtwMxIbK9cf?=
- =?iso-8859-1?Q?hYlkMfywoME8lyEjIeXIgHF0Ecwc9brw8vBvPfsZIPRGl4Q+6HNV7EgXIs?=
- =?iso-8859-1?Q?D6IVOCggxBWo3AqQ/C31Vxbu+Y8GaofsNGgNAIm2515re4DnTI7ieSJVsv?=
- =?iso-8859-1?Q?Hsd1RCPga+YXvpP86pWgrgIC9gtazS9Do8TUMXWKocPHA6ZmQ1fLxBLJdT?=
- =?iso-8859-1?Q?ZAVqN5eB5YTCs/Be3GrrjRif/ahOuShCCAsGTsy99NX9eh3YhWa1PiMY6R?=
- =?iso-8859-1?Q?N0OrMzWhUbbfTKmMEFgtKN751u1AS0LVmEva+mOYr2ao0U1RHrWuqeXE5G?=
- =?iso-8859-1?Q?vBhNnJiWpPYrQ0SqLMtdv1AlhlB7ZIc5wVfZuEcW3rFrto2Mkx85BdwafI?=
- =?iso-8859-1?Q?XSKDQuxxRi5ls6MW6sHMywua3v7HDeVZmkbOPplDA3Ck/0gLSgQgfIGIcv?=
- =?iso-8859-1?Q?oh+rSw4eamAflNeHIO9Lk9qpkXkJW9R/5YtotVhsQb2//R4O5MNBtjMZPU?=
- =?iso-8859-1?Q?uSgWlPy9MEXozbRVvJA8GSyqL3jiX7449jf09aoyyc5silLbMBnWqQxAKO?=
- =?iso-8859-1?Q?DKzqq5Cu1doGBylJMIGYjYuVN8X3eeIh58Aj+/mDm0yP5aZa/SHfikOjkY?=
- =?iso-8859-1?Q?7jNqVTG2IzNNVh8tjLu4Sx/iNS2jh1Q8pXNOO02NoZvoAJ2fmTdRHDdUFn?=
- =?iso-8859-1?Q?xg7Bhx95JainWaE9TBcmvrKcEXESq6dqIrDNvMSdynZ3YugFVNWRJsynWo?=
- =?iso-8859-1?Q?j1JjWZ2zSjFJtJBiLr+2ZaXXrpbdvj16RypJqcpszFA33WfoWAnWZ7gQbb?=
- =?iso-8859-1?Q?IIMuTxaRWojmaRJSGtVmzsfaOZu7zhWsj3cY/bVn33EqTA9avY/w7ip45W?=
- =?iso-8859-1?Q?/0mnuZ6Op8jsRrBSQaTc5PfIC8EjgdGWRa/mQ6mjuw/ue23kj0vCUSWeSu?=
- =?iso-8859-1?Q?rhXvdpcOIUTn3nn3lvsHu0h3bazC48t8a2WAECVw2Qup/5a6nhRsHqkVbS?=
- =?iso-8859-1?Q?10FI1Hx+r3SoKIhzIt6/bz6NvcVFCEsuTCre3lf91mkz6EVpw+0WvkiJPu?=
- =?iso-8859-1?Q?wmLMt8F1Q/9j3EA9DM6oOMERXx5vWdjatqglBqsvjvMefE2y+Lxu+EC8m6?=
- =?iso-8859-1?Q?AEHS2AvGVDK2L2kH+sYFwWsU10OkGRu8YiNlqJvLX/lM5FObyZCgjo+Uzz?=
- =?iso-8859-1?Q?4lfMaQg9npw1l0KPBuTOcYbFbtzW7KbHv1mFPAF63jmXc8EsmO18cDFtzv?=
- =?iso-8859-1?Q?Ke5dKDk7+Fk6/0MhwBFIIGezXr/wsj8QdQnBwko9kd2tynAiyTYY86tlKI?=
- =?iso-8859-1?Q?NkVyxRzNAD4VmS6qDtc2b99BY/BlYcjfrZyWZea6MG6O9Vv6wTHDqG1LUi?=
- =?iso-8859-1?Q?OAeGdL5DuSR09HSiTbHuJ6lz0k/0aL4sL6V60D+n7TfazxdmznELVpzyAJ?=
- =?iso-8859-1?Q?QlSQjoZ1OQW5a3fyWDcQtDTKotGxx70N1mHd87FmAVR8SRl98H4FJ0zazH?=
- =?iso-8859-1?Q?X///yzbkbEmYk4Bv3+YMt+r1OhUPEQVbR8OVfNjEIU/KB4E2mw/1llUTfM?=
- =?iso-8859-1?Q?nmcGft8LCsQDjLPnkGr/tNWZjTAMy2WKqzhdTy2qkOlOQTeE5ODmbFkAqE?=
- =?iso-8859-1?Q?sFHrcTCMD3I43Bx2v7dJLdYQeJ7niGkStYINvC/BUo/Th5KR6zW+/0LR8q?=
- =?iso-8859-1?Q?SC6Pa/HvhDFSeLO00pv6gh8A2J+nR8BYfJ5UgPMyp4xayMhzgCDCNiCIZm?=
- =?iso-8859-1?Q?mhIeM5F2fyNpYWeS5hsc0qZIFfwxpk8=3D?=
-X-Exchange-RoutingPolicyChecked: PFS6c1PbyN5q4nBnQTWTFdhcxcb4PCXCyTp0F5WQmiIJydwPQgCvbEVJ0K6B7BH/haOxuQLTEYq+yhjD6xXhVyogA2pLMmCNBmeVQm1sVmcBLAREstmFE3U/s6P+eIskXOR0Q0/fuYG/oiqiVSdxZoPVQ3ftJu7WQklUXhe4zk6fLiWDVYmO/y7r1KVi4xYr8O1WPNXVJAbmW4R26C3OliwZs0vq0udDFQ4oJQySUkMqgVycHX7KiLqhlkv7aZtyEWOEfe0SRb3N6fQ+BjTfDh7JvF4sv0qrN0tm7PdLY26MIjQWspRZ+73HyrITVk7MgNXm2zm8ivp24okYF+C4Yg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b5d96cc2-977b-403a-3403-08df50ef985d
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB4792.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:43:29.5419 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Im8kkAXR5rL7G4K8Q8wa/E/19DYJScGz1iQ7Z5I3Px1udJKWBa8g731/OhDsW02jQPFiHP3r5o24d4/wMFOkZQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6907
-X-OriginatorOrg: intel.com
+References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+In-Reply-To: <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+From: Dave Airlie <airlied@gmail.com>
+Date: Thu, 3 Dec 2026 13:44:16 +1000
+X-Gm-Features: Aa3M54pUYf08fQcYa_D-J-OlVrO0FtdSRPbl9GiGWA6EOIuUbu92-VG2u9Mq6z0
+Message-ID: <CAPM=9tx41X+t4u1xPM6Z_EYg0DBRYXLB0Z5sZdi0LRPx1HMTCQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Dongwon Kim <dongwon.kim@intel.com>, 
+ Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+ Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
+ Felix Kuehling <felix.kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, 
+ Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, 
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+ Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
+ jhubbard@nvidia.com, 
+ chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -159,89 +132,106 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 01:38:17PM +0530, Arvind Yadav wrote:
-> When a devmem callback is present, drm_gpusvm_get_pages() continues
-> through HMM even if the existing DMA mapping is valid. Invalidation
-> during this window can unmap the DMA mapping while leaving its inline
-> storage intact.
-> 
-> HMM refreshes notifier_seq internally, so the later sequence check
-> can pass. The inline entry causes DMA array allocation to be skipped,
-> but the mapper then treats the stored DMA address as an array pointer.
-> This results in:
-> 
->   BUG: KASAN: user-memory-access in drm_gpusvm_get_pages+0xe12/0x1380 [drm_gpusvm_helper]
->   Write of size 16 at addr 000000027abfd000 by task kworker/u64:71/693678
->   Workqueue: xe_prefetch_work_queue prefetch_work_func [xe]
-> 
-> Before mapping, check for invalid inline storage under the notifier
-> lock. Clear it and retry so a DMA array is allocated before the mapper
-> writes to it. The retry uses the existing timeout.
-> 
-> Fixes: 8d242e452ed7 ("drm/gpusvm: keep a single DMA mapping inline for THP")
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
-> ---
->  drivers/gpu/drm/drm_gpusvm.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-> index de2fa2684e84..fd071eb85e24 100644
-> --- a/drivers/gpu/drm/drm_gpusvm.c
-> +++ b/drivers/gpu/drm/drm_gpusvm.c
-> @@ -1888,6 +1888,17 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
->  			if (drm_gpusvm_pages_valid(gpusvm, &svm_pages[p]))
->  				continue;
->  
-> +			/*
-> +			 * HMM may refresh notifier_seq after invalidation, leaving stale
-> +			 * inline storage. Clear it and retry to allocate a DMA array.
-> +			 */
-> +			if (svm_pages[p].flags.inline_dma_mapping) {
-> +				__drm_gpusvm_free_pages(gpusvm, &svm_pages[p]);
-> +				drm_gpusvm_notifier_unlock(gpusvm);
-> +				kvfree(pfns);
-> +				goto retry;
-> +			}
-> +
+On Wed, 2 Dec 2026 at 13:54, Alistair Popple <apopple@nvidia.com> wrote:
+>
+> On 2026-12-02 at 12:41 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> > On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
+> > >
+> > > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+> > >
+> > > > I think this is clearly where the divide is. I'm with Christian here,
+> > > > the exporter allocate the resource, then it owns the lifetime of the
+> > > > resource. In order for it to have complete ownership of the lifetime
+> > > > of the resource it needs the ability to remove the resource from other
+> > > > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > > > should have all the information necessary to do so but traversing a
+> > > > list of places the object has been imported and a method to forcible
+> > > > unlink it from that side.
+> > >
+> > > If you change iommu mappings without telling the driver you will
+> > > create data corruption as new mappings can fall to places the device
+> > > is still doing DMA.
+> > >
+> > > The driver MUST be involved in any reclaim/move/revoke process and
+> > > DMABUF already has APIs for that. Managing this lifetime is one of the
+> > > main things it does.
+> > >
+> > > I don't like this notion we can trust one side more than the other, it
+> > > isn't like the exporter drivers are amazing clean things either. There
+> > > is a reasonable level of nannying..
+> >
+> > This isn't just about trust, it's about lifetime and ownership. If the
+> > exporter owns the resource, the exporter should have all necessary
+> > information to invalidate the resource and give it back to the system.
+>
+> It does - that is what the reclaim/move/revoke callbacks are for - to tell the
+> importer to stop using the resource and invalidate any mappings it holds to the
+> resource because it's about to give it back to the system.
+>
+> That necessarily has to live in the importer. Take for example PCIe P2P - there
+> might not be any IOMMU involved, so the only way to tear down the mapping is to
+> program some importing devices specific MMU (or stop work or whatever importer
+> specific thing needs doing).
+>
+> > > Importers are expected to unmap. I think we have to consider any one
+> > > that doesn't to be broken. You can't fix broken with more broken
+> > > things like force DMA unmapping and hoping that there is an iommu,
+> > > then hoping no corruption happens to crash the system.
+> >
+> > But we should allow the exporter to tell the imported to invalidate,
+> > wait for a response and then have the exporter free it. What the
+> > importer does in the invalidate is up to it, but the exporter controls
+> > the resource lifetime and any things bound to it. If the importer
+> > fails to invalidate the resource then that is a clear problem. But an
+> > exporter can at least control all the mappings for the resource and
+> > tear them down without leaking things.
+>
+> I think we may be conflating two things here - the importer contract and a
+> method of enforcing it.
 
-I don't particular like the retry here - we have a valid set of pages
-from HMM but are in a bad page state. Can't we just clear the inline
-mapping upon unmap - that actually seems like right fix...
+Actually I'd forgotten one more point, we are just talking about the
+closing down end of the bargain.
 
-e.g.,
+We also don't want to trust importers at the setup phase, giving
+importers the physical addresses had led to problems in the past,
+hence we why make sure we remap the pages through their struct device
+before giving them the dma_addr_t pages back, it means the importer
+can't just go remapping the physical addresses and bypass any iommu
+etc.
 
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index 92f46aad71f3..2ca936930fc1 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -1305,6 +1305,11 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
-                        i += 1 << addr->order;
-                }
+In the past these have been buggy importers but they have happened,
+they weren't caught in review, who even is on the hook to review a
+dma-buf importer in another subsystem, like I get Jason isn't going to
+write a bad importer on purpose, but the number of groups that can
+write a good importer on purpose is small, it's more likely we get a
+bad importer by accident. The resource belongs to the exporter, bugs
+stop at it and anything we can do to make importers not open-code a
+phys->ANYTHING else is worth doing, because it's clearly been broken
+before so we are just opening up bugs that we spend years squishing.
 
-+               if (flags.inline_dma_mapping) {
-+                       svm_pages->inline_addr = (struct drm_pagemap_addr){};
-+                       flags.inline_dma_mapping = false;
-+               }
-+
-                /* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
-                flags.has_devmem_pages = false;
-                flags.has_dma_mapping = false;
+We don't worry about bad exporters because bad exporters will get the
+bug reports for bad exports since the pages were allocated by it.
 
-Matt
+In that sense I do get the "Switzerland" idea. But I still think we
+should lean into the exporter controlling what imports receive.
 
->  			err = drm_gpusvm_dma_map_pages(gpusvm, &svm_pages[p], pfns,
->  						       npages, ctx, dma_dir);
->  			if (err) {
-> -- 
-> 2.43.0
-> 
+Like we have a flow of
+Exporter - advertises a shared-buf available as dma pages or iommufd or whatever
+Importer asks for the buf under one of those categories, hands the
+metadata to the exporter (could be completely opaque), exporter hands
+all the info to the swiss border patrol, it returns the necessary info
+for the importer and it gets sent back.
+
+I can see this working for the common cross-device ones, but I'm not
+really sure what to do about transport specific things like ualink or
+protected VRAM. Since who would write/control the swiss piece of the
+library in those cases?
+
+Dave.
