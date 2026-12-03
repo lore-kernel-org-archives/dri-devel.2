@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA09B606A688
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916A7606A32F
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCdZG3/p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA7ceCTo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F1E011290C;
-	Thu,  3 Dec 2026 14:07:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE1DC10E76C;
+	Thu,  3 Dec 2026 14:07:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8AB2710E76C;
- Thu,  3 Dec 2026 14:07:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E51D7112906
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:07:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7246D41FEC;
- Thu,  3 Dec 2026 14:07:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF6B1F00896;
- Thu,  3 Dec 2026 14:07:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B265345A64;
+ Thu,  3 Dec 2026 14:07:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167B91F00899;
+ Thu,  3 Dec 2026 14:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796306864;
- bh=bTiHNM5leW8s9TvfngmbMET42B9ExsFKVDeU2TB0iXI=;
+ s=k20260515; t=1796306867;
+ bh=388ztI594AS+nKGPU4H0M5a2RIBgnI1LfiHUyoQUutQ=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=aCdZG3/pRr+6vedJr3UUykbt3wa+3Ha+F/+GLVhnpet709XrOSr6QjDJXciRvsC6c
- 8lUtj2dUygvqFzu8IFfbdSTx2fTcQY5UCvIhkPclLKjwi2lUvcTQ8bCHp4oRzZjnKz
- 5Nqg9XEC8+c9Xv0jTS0hMpGrZM66YPiagz6FWH3UpVojNxQcQ4ZlLttB2YPa7x5p/T
- /2PJTJcmitd4gmkQ9VayKlz3JaggmAvLsrz7x3T7RTmbED9GjMdkNgaxpXNvsjnFBN
- vLFBbBvMYwBCNmioWWcU1o+Sfx7F9vtok39OPhvZ55ULyPe8TNw8XDJQosCKtui96k
- eWkHSQrCVYmIw==
+ b=cA7ceCToJPezlHf+JleQZuxI8qciO8ycMTomKRD1xcKsD043bxGV2EYDmay/s/Iyn
+ gyrbe3BWH8Zd+ZQekuesnFhLGScFqeOfNsoeGKlD0c5tO2Xgqn/6gWsH3e0ESO4cKF
+ 7ZnBN0qCwjdiF6g7+C3GOrEN6A4f/gPOZjnJrRFfWfxFbhcbSYIdGhGQyZ+pwVf6i2
+ jN6JV9sAuITvo/YTcHoEGV8CvsJmO+i02DYD9JoMXa0LvkiVrEAwxTFHHWaVrBY+aa
+ caaXEN60phCvOPMQbZo/v7xnSmjzuQjRVMx+Ctgh69ksyMMA5nopmpD1AaP+0nXbV5
+ BxJKCXcpIcQYQ==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Thu, 03 Dec 2026 15:07:23 +0100
-Subject: [PATCH v13 5/9] drm/amd/display: Take over the current stream and
- dc_state
+Date: Thu, 03 Dec 2026 15:07:24 +0100
+Subject: [PATCH v13 6/9] drm/vc4: Carry the HVS channel over to created
+ CRTC states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-drm-reset-state-flag-v13-5-b09f19f64e64@kernel.org>
+Message-Id: <20261203-drm-reset-state-flag-v13-6-b09f19f64e64@kernel.org>
 References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
 In-Reply-To: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -53,17 +53,16 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- amd-gfx@lists.freedesktop.org
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4875; i=mripard@kernel.org;
- h=from:subject:message-id; bh=jbeJTM+fmSo0QIFaCb8HKAixfrvcORMJ3Pn+gYCQUAY=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5bMjBdUsWefuv7FJ9X+WVKnHfuf9kxXOKvY61x/ef
- 1SG23F6x1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZjIr9WMDUeWOH94VvLtalLZ
- yXk+RS+FElmWPNHdJKqleuOlBveU3BVz9TvqF3Q0eq17ntOyKfiZLWPD6g9SMscdEv5zWH2+eY1
- jU0uz7axwUfG45jfMP6wK06XK9J99c9+ovvHnl616jhdErioBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6843; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=Aen0UsFhzRDDkrCC3Fuk/+qjL8RrEjAcNfYIsatGIkI=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5bN5K6d+cGg/t9NZ+9PN20Whc2Jcn1Z0TCmYyf27R
+ OzA/Rl7O6ayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEfjxgrFO5v5s1ukQqbor7
+ go/b/SLjr+xvvJWQURxibGPkVZ15SsdyknZ/clHAuurVgQYH+RJlGBvudBmes5ofV1vat972aXm
+ HP28alzzHtyWnTnxk5eQvXueQKFsaufHhgx3RccFWTi0JfwA=
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -86,107 +85,194 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 drm_atomic_commit_fill_with_defaults() builds its commits out of
 states created through atomic_create_state() instead of duplicating
-the current state. A created state comes with no stream nor dc_state,
-while a duplicated state carries the ones in use, with their
-reference.
+the current state. A created CRTC state comes with its
+assigned_channel left to VC4_HVS_CHANNEL_DISABLED, while a duplicated
+state carries the channel currently in use.
 
-The update passes of amdgpu_dm_atomic_check() release the stream and
-dc_state in use and clear the pointer of the new state, on top of the
-reference the current state drops when it gets destroyed. Those
-releases are only balanced if the new state brought a reference of
-its own, so a commit that disables or reconfigures a live CRTC or
-plane through a created state over-releases and frees the stream
-early, leading to a use-after-free when the current state gets
-destroyed. The paths that keep a CRTC or a plane enabled without a
-modeset also work on the stream and dc_state through the new state,
-and hit BUG_ON(dm_new_crtc_state->stream == NULL) since it never had
-one.
+vc4_pv_muxing_atomic_check() skips the CRTCs whose enablement doesn't
+change, so a CRTC that stays enabled with a created state keeps its
+channel unset, and vc4_core_clock_atomic_check() then indexes
+hvs_new_state->fifo_state[] with VC4_HVS_CHANNEL_DISABLED (-1U), far
+outside of the array.
 
-Take the stream and dc_state of the current state over, with a
-reference, at the beginning of amdgpu_dm_atomic_check(), like a
-duplicated state would have carried them. This has to happen before
-the update passes clear the stream of the new states: past that
-point, a state whose stream was cleared can't be told apart from a
-created one.
+Copy the channel of the current state over in the skip branch, like a
+duplicated state would have carried it. This is a no-op for duplicated
+states, which already have the channel set.
 
+Add a KUnit test that enables an output, fills a state with defaults
+and re-applies the same configuration, and checks that the CRTC kept
+its channel.
+
+Acked-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
 
-To: Harry Wentland <harry.wentland@amd.com>
-To: Leo Li <sunpeng.li@amd.com>
-To: Rodrigo Siqueira <siqueira@igalia.com>
-To: Alex Deucher <alexander.deucher@amd.com>
-To: Christian König <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+To: Maíra Canal <mcanal@igalia.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 50 +++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c | 105 +++++++++++++++++++++++++
+ drivers/gpu/drm/vc4/vc4_kms.c                  |  16 +++-
+ 2 files changed, 119 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 019022fba6f1..91d0ce7830f0 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6279,10 +6279,60 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct drm_device *dev,
- 	struct drm_dp_mst_topology_state *mst_state;
- 	struct dsc_mst_fairness_vars vars[MAX_PIPES] = {0};
+diff --git a/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c b/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
+index 7a54f46acff9..c868d2cd1b3d 100644
+--- a/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
++++ b/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c
+@@ -1119,14 +1119,119 @@ drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable_too_many_crtc_state(struct ku
  
- 	trace_amdgpu_dm_atomic_check_begin(state);
+ 	drm_modeset_drop_locks(&ctx);
+ 	drm_modeset_acquire_fini(&ctx);
+ }
  
++/*
++ * Test that a CRTC that stays enabled with a state created through
++ * atomic_create_state(), like the ones drm_atomic_commit_fill_with_defaults()
++ * builds for a reset, keeps the HVS channel it was assigned:
++ * vc4_pv_muxing_atomic_check() skips the CRTCs whose enablement doesn't
++ * change, so their new state has to carry the channel over from the
++ * current state, the way a duplicated state would, for
++ * vc4_core_clock_atomic_check() to see a valid channel.
++ */
++static void
++drm_test_vc5_pv_muxing_bugs_created_state_keeps_channel(struct kunit *test)
++{
++	struct drm_modeset_acquire_ctx ctx;
++	struct drm_atomic_commit *state;
++	struct vc4_crtc_state *new_vc4_crtc_state;
++	struct drm_device *drm;
++	struct vc4_dev *vc4;
++	unsigned int old_channel;
++	int ret;
++
++	vc4 = vc5_mock_device(test);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vc4);
++
++	drm_modeset_acquire_init(&ctx, 0);
++
++	drm = &vc4->base;
++retry_first:
++	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
++
++	ret = vc4_mock_atomic_add_output(test, state, VC4_ENCODER_TYPE_HDMI0);
++	if (ret == -EDEADLK) {
++		drm_atomic_commit_clear(state);
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_first;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	ret = drm_atomic_check_only(state);
++	if (ret == -EDEADLK) {
++		drm_atomic_commit_clear(state);
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_first;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	new_vc4_crtc_state = get_vc4_crtc_state_for_encoder(test, state,
++							    VC4_ENCODER_TYPE_HDMI0);
++	KUNIT_ASSERT_NOT_NULL(test, new_vc4_crtc_state);
++
++	old_channel = new_vc4_crtc_state->assigned_channel;
++	KUNIT_ASSERT_NE(test, old_channel, VC4_HVS_CHANNEL_DISABLED);
++
++	/* Make the enabled state the current one */
++	ret = drm_atomic_helper_swap_state(state, false);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++retry_second:
++	state = drm_kunit_helper_atomic_state_alloc(test, drm, &ctx);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state);
++
 +	/*
-+	 * A CRTC or a plane that stays enabled keeps its stream and
-+	 * dc_state: a duplicated state carries them over, with their
-+	 * reference, but a state created through atomic_create_state()
-+	 * comes with neither. Take them over from the current state,
-+	 * with a reference, like a duplicated state would.
-+	 *
-+	 * The reference is needed when the update passes below
-+	 * reconfigure the CRTC or plane: they release the stream and
-+	 * dc_state in use and clear the pointer of the new state then,
-+	 * on top of the reference the current state drops when it gets
-+	 * destroyed, so that release is only balanced if the new state
-+	 * brought a reference of its own. The pointer is needed when
-+	 * they don't: the paths that keep a CRTC or a plane enabled
-+	 * without a modeset work on the stream and dc_state through
-+	 * the new state.
-+	 *
-+	 * A stream or a dc_state in the current state means the CRTC
-+	 * or the plane is enabled, since they are cleared when it gets
-+	 * disabled, so the conditions below already single out the
-+	 * live objects. They deliberately don't check whether this
-+	 * commit keeps them enabled on top of that: the update passes
-+	 * release the stream and dc_state of the CRTC or plane being
-+	 * disabled too, so their new state has to bring the reference
-+	 * just the same.
-+	 *
-+	 * This has to run before the update passes below clear the
-+	 * stream of the new states: past that point, a state whose
-+	 * stream was cleared can't be told apart from a created one.
++	 * Fill the state with defaults, like a DRM_MODE_ATOMIC_RESET
++	 * commit would, then re-apply the exact same configuration.
 +	 */
-+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
-+		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
-+		dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
-+
-+		if (!dm_new_crtc_state->stream && dm_old_crtc_state->stream) {
-+			dm_new_crtc_state->stream = dm_old_crtc_state->stream;
-+			dc_stream_retain(dm_new_crtc_state->stream);
-+		}
++	ret = drm_atomic_commit_fill_with_defaults(NULL, state);
++	if (ret == -EDEADLK) {
++		drm_atomic_commit_clear(state);
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_second;
 +	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
 +
-+	for_each_oldnew_plane_in_state(state, plane, old_plane_state, new_plane_state, i) {
-+		struct dm_plane_state *dm_old_plane_state = to_dm_plane_state(old_plane_state);
-+		struct dm_plane_state *dm_new_plane_state = to_dm_plane_state(new_plane_state);
-+
-+		if (!dm_new_plane_state->dc_state && dm_old_plane_state->dc_state) {
-+			dm_new_plane_state->dc_state = dm_old_plane_state->dc_state;
-+			dc_plane_state_retain(dm_new_plane_state->dc_state);
-+		}
++	ret = vc4_mock_atomic_add_output(test, state, VC4_ENCODER_TYPE_HDMI0);
++	if (ret == -EDEADLK) {
++		drm_atomic_commit_clear(state);
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_second;
 +	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
 +
- 	ret = drm_atomic_helper_check_modeset(dev, state);
- 	if (ret) {
- 		drm_dbg_atomic(dev, "drm_atomic_helper_check_modeset() failed: %pe\n", ERR_PTR(ret));
- 		goto fail;
- 	}
++	ret = drm_atomic_check_only(state);
++	if (ret == -EDEADLK) {
++		drm_atomic_commit_clear(state);
++		ret = drm_modeset_backoff(&ctx);
++		if (!ret)
++			goto retry_second;
++	}
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	new_vc4_crtc_state = get_vc4_crtc_state_for_encoder(test, state,
++							    VC4_ENCODER_TYPE_HDMI0);
++	KUNIT_ASSERT_NOT_NULL(test, new_vc4_crtc_state);
++
++	KUNIT_EXPECT_EQ(test, new_vc4_crtc_state->assigned_channel, old_channel);
++
++	drm_modeset_drop_locks(&ctx);
++	drm_modeset_acquire_fini(&ctx);
++}
++
+ static struct kunit_case vc5_pv_muxing_bugs_tests[] = {
+ 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable),
+ 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_subsequent_crtc_enable_too_many_crtc_state),
+ 	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_stable_fifo),
++	KUNIT_CASE(drm_test_vc5_pv_muxing_bugs_created_state_keeps_channel),
+ 	{}
+ };
+ 
+ static struct kunit_suite vc5_pv_muxing_bugs_test_suite = {
+ 	.name = "vc5-pv-muxing-bugs",
+diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
+index ab551eb2da50..562f2d1f45a4 100644
+--- a/drivers/gpu/drm/vc4/vc4_kms.c
++++ b/drivers/gpu/drm/vc4/vc4_kms.c
+@@ -970,15 +970,27 @@ static int vc4_pv_muxing_atomic_check(struct drm_device *dev,
+ 
+ 		drm_dbg(dev, "%s: Trying to find a channel.\n", crtc->name);
+ 
+ 		/* Nothing to do here, let's skip it */
+ 		if (old_crtc_state->enable == new_crtc_state->enable) {
+-			if (new_crtc_state->enable)
++			/*
++			 * A CRTC that stays enabled keeps its channel. A
++			 * duplicated state carries it over, but a state
++			 * created through atomic_create_state() comes with
++			 * the channel unset, so copy it from the current
++			 * state to make sure the core clock check and the
++			 * commit see the channel in use.
++			 */
++			if (new_crtc_state->enable) {
++				new_vc4_crtc_state->assigned_channel =
++					old_vc4_crtc_state->assigned_channel;
++
+ 				drm_dbg(dev, "%s: Already enabled, reusing channel %d.\n",
+ 					crtc->name, new_vc4_crtc_state->assigned_channel);
+-			else
++			} else {
+ 				drm_dbg(dev, "%s: Disabled, ignoring.\n", crtc->name);
++			}
+ 
+ 			continue;
+ 		}
+ 
+ 		/* Muxing will need to be modified, mark it as such */
 
 -- 
 2.56.1
