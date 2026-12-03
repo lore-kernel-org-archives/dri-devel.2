@@ -2,143 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570C0606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 03:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2405C606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 03:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YYOCks7n
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NMDpdqRx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C073E10E13F;
-	Thu,  3 Dec 2026 03:47:21 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010048.outbound.protection.outlook.com [52.101.85.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E43310E13F;
- Thu,  3 Dec 2026 03:47:16 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LLfXiYO7Jsn5QgOIebvxOMokpQ956klapnXZXKnt7mBFw04SvEcInIGWlGt/ZY3GlAbUukg2mLiYs2iGG+clDPAvpXokS+57LJgVE44YtCxuvoZd0Lq6rckyqMZxrEGbT6hAAcMDLwPhF/y/3NqBegdUPRCBgspUemLQ+rS4vfZ21jzzLKcMYRemBDXi1/91SP0Wy/BuvEwJM/3CQNx3z+2WQwmlSzQUcSDPaHTR/s4YqbTyUiMAhBo8yxtEjTFVMrL+2T78haVaHUiP0I1HdQC4AlWOy/ZQTckuDSksuBa9UYvm2HKdQ0diZg4/lO1Q8oaoqtr3pYLKxAyuyYR2fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6OWufHC8U1C0TKnrRqqKZBP0quHEbIc+O29kWG/A2dY=;
- b=JRZ2uVIcb8jDP4G/gpwLs7Q97yMeiGRJug/R2Je/w9aFJvQGwdMo0pAI4mPqNz51PLZoju8BXk7nZd+DA7okG6/n1HJrPGI45pRN8AqmJbkDT4kfzQjFAa94EMdfWfU6mHcXKWzuk47SvV/QPhKPbZx0aC+2ule7fgf36abieVMctaeSzLDaTNDZJCRKkn/o73txAcj/zKzMxr6pqA8n7v/x0ZAbkTJhLVYvjqzBd0hPHNiAcelDKQbDJwYCo8V/kmf53s6kvdNxgfwCSFLOiHjPtYDUBsiS0YtffTGDNMPM74tsaTkW6hHhL4ojG3q4CCwIjRe79mt8xBROeT/vWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6OWufHC8U1C0TKnrRqqKZBP0quHEbIc+O29kWG/A2dY=;
- b=YYOCks7nmebNQyOHVmRGgD0uYxFcVayAkpky6OYku/GtWIYi/dY4QHt3X1buvEB63XKvFm0qrYFzk2f2YUbqxjsmDeHewo1R8pRyJ1YY+qmxYBdwXIUByrtf5eXeDO3kxOb5dUyjoDkHsIs0GmFccnAu4FMyfQIVjrz9ywKlZ0dD63uhkP0KFSrzwiFWk8+9PBnuwHqWfcYL9DPMD8CSsPkw3JEJqtNCtSF6L1ye/5KmzI7gIbMy/cI+5JfpYSibhef0U9LFnRScR/9RaPGtqWJl/Yee/bbH2tYpd9+0gKA1vgqqdJMKHukj7Gtpkkxhv8/HY0c/1TlS1O8Xl79jvg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- PH7PR12MB6561.namprd12.prod.outlook.com (2603:10b6:510:213::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 03:47:05 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 03:47:05 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 12:47:01 +0900
-Message-Id: <DNASFSDJTCMH.18Z8X4YTRHURE@nvidia.com>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
- <apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
- <xinmengs@nvidia.com>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v6 04/34] gpu: nova-core: gpu: add a channel ID pool for
- vGPU
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <6f642af8aae42d3b5aeb0d71d1bac64609d77a03.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <6f642af8aae42d3b5aeb0d71d1bac64609d77a03.1796191007.git.alkumar@nvidia.com>
-X-ClientProxiedBy: TYCP301CA0078.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:7b::14) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E81110E344;
+	Thu,  3 Dec 2026 03:48:16 +0000 (UTC)
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com
+ [209.85.128.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9F2F10E344
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 03:48:10 +0000 (UTC)
+Received: by mail-yw1-f171.google.com with SMTP id
+ 00721157ae682-8b315dd057bso85779057b3.1
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 19:48:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796269689; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Cuu7DB2vbIKaenEZZh6WvFHK5zzYEpg3sNvK1QIEp1KGyzznA/a7y9sYJRhyqJrgfe
+ 7RJfBOlpj7RkcPJSBfEcrqAP1c9udTaWQciaesKYeV0K8vNHGHUCtxZBgbWoujC02pSI
+ vBCdLQNGcZKR9MRkOPMpb9ZoOMpqM0+sA/SLaIobN5/u+wDy3uAaxj0LF+7QMnMnX962
+ 4zocFAIRNUYukQhiF51oq7jw7XgMmKGwVGbN74PKr16ruY7VMvzx8JcW88Pz8MAqzbQm
+ 1e2Ukd0j3dxrVrQzIqbBTyR/zO8Wv960Yd5ARNn3fBto6A3TxPn+ahTGurQKpvzmt5Wc
+ 3JJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=pFM6a+9+0ArO1Ud7ElfgWMAMzOXUxljC1MQmP1sXapE=;
+ fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
+ b=OC8uG910eHA7R37BT5Dp7dTRR+WjQOeVMoBOygBjDEcvbPbDSeyYVRpTyda0UCZ/PD
+ GQQ81wlcAesKQ8gj4PR7KtiLi+uE0kfcKF6Ln5rTBVGDA8A1h3kPBKoWjThMNetgWPqS
+ cP5PePACWAzEc0JcDK0B3iDeHdudxS3uogBsnSUip4BrSS593BLa6mq38MZzsk29ASQL
+ LrzZoCyc7SVjYKbgAs+WEM2Yi0C557GsC2GV4H6DTZP7waLYxewiMTBAONbny41sYo0M
+ 9mgVOUH3zQQs8IkT04n8RJAYvRBpe3FRei4NzO4dniEexDP+rnDExzQcbqi2nhQJy2Ob
+ K2nA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796269689; x=1796874489;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=pFM6a+9+0ArO1Ud7ElfgWMAMzOXUxljC1MQmP1sXapE=;
+ b=NMDpdqRx8G6K3Xr8j3kG6dBUfmBAm0UUtMcC1p4ie8DWnWx7cbiFx01ylcVM1s2j9G
+ r3F+yfGJHtG4STXlTd1sLk9JBXihcSAhk/fqenri7JRzru6HGfdPmSZ8dCWGEO3dD3y6
+ dnF2XA1qrU/oX+0c+9CD8giINqFl5KRgo0qz4L/ndF7wC5HT0XcEP23mc+b6v2Li7DhS
+ Z81/EArMAMbNhOERhvSGwwqgwipWPPJ1qtpMkmOPCWN4H0KgdVI6/2mEJiaPeyQG53F1
+ 5+GZmMJITe/j+6JUomGTwlt+vZxQrEjPG15kgZvujseM/ZoOmpbShHCpHHJMl4s0cA36
+ FK+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796269689; x=1796874489;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=pFM6a+9+0ArO1Ud7ElfgWMAMzOXUxljC1MQmP1sXapE=;
+ b=feZ38B0l6ZmNZ8bTsSTU8OUB+17FDPEAagrPTXB5Dfv5j9yTPNHDUdWfafIBeG2hVI
+ DDR1bAk8gBcJBiBUNjmWYnxZsU6KDyEdlux01/vIK0EADN7gUgzB/Hx9XWNJBK8ckX70
+ 5zqxHWuz8/3FG0AR7bLY6LX7J6fm2HUMzB3yheFaH16f1Uq/wuMk1JI3U4wwf2stjeTi
+ 50tCRncE0csqXaOqVeGcVLfIVAzTBKBT673My3xDGJtv5f5P44wjLlL04TzCockX+4Xh
+ FZBQIbS7Gfx28ip8UOboO0u7XIAcYeonJVIwrIWxqJ66IXak5lj/DJG9LOZWDHXkWQIT
+ H55A==
+X-Gm-Message-State: APuU4Z+s5wM4hlP8a/+6M8Ri+IWW1MV79+OuuYI1nUZRjK9piyeWe6Re
+ sQqypLailv9ngr0WCrSbE3Wx06cK/HGuRf1LD0SCCSRBZxz23bdqPEZ1ZhUZBkz3tPtjijhwJfB
+ K382dsesov4/81uRlZ7FdkF7eqM1kvKu5pJsLh7hF/A==
+X-Gm-Gg: AZFdTZfHSfwAH5SA9T0874RnKGywi1ozxU/Oo95jY8JOzRlzz4sHDyKzKxgMTdjlNYh
+ VcgRdzBCQyTJgjpsGuD3IRrfRcMr8yAgBqb/AphoIkF2Zf9NBScuQFJ0cdBAHOxIiC2vq4pqOCL
+ YyyFr+f/5WcaecY7QFLtMv7fUeGyyjy5OASZ4Bl5DRQ8+kBBTzmtgf8t7XsLmsFsnMGmPMg/VBG
+ PWD3oQEKUGeMZqHjMStJZ5R3HbbauQzg2tlV1K5olqIpnXIC6Pb9B3wITQDrRcRu9OMyQSlxbQM
+ sVYCBUpJqwsy6D51MUfzyNtWiiBH7PtViXcXXLCt0Ag7jtkF/9ZkzbH0lT5GepAWeGf9Nu2WsIw
+ JZnejhLxFwFhtX7Ni1C9CN1vQpTELzR8Mmx7GRw==
+X-Received: by 2002:a05:690c:610d:b0:8b3:5121:3d7d with SMTP id
+ 00721157ae682-8b520475df4mr190855777b3.30.1796269689542; Wed, 02 Dec 2026
+ 19:48:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH7PR12MB6561:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ff6c82f-efe8-454a-4888-08df50f018b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|366016|10070799003|376014|1800799024|23010399003|10067099003|56012099006|261022105027099003|261026121527099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: vku3/QWI5leuI9jnJLa7D9A2dL5v/BStgDeCWvq/URlNkbXGXrRxwpM54fixMLrbz4KDWefCaqq0i1uDbI0hJUrQxsjA0ylPj9fe7sColk0iZGY3ASKlsbaw8J1sooEYlH0oZjMUJ9+RPPZhIROpd9NUvShbpyMm3nJ/JB5V16jo3XQz/jaxbro3DknD7PJSnoWWo0hmr3277EePImlPVrflIRY0XOaBYcqQiQY9Ug/1+8WOjpTS5u1KFVQf0BnUUG4uQHthQ8xu2XWmmilX00arTo0TecMqKKL3ZMWm074D1Mjysgkmr/NLDeAuyp0i7HW8QyxVrmcs+89vBtARSAFxZLZ39x8Gh9MUr8nvyiz6yVzRqz4RLWBMlmXPPh6K0P2zQApPLa0ZEVIWfjjgVwPpEuc3MNFWP9wwxrZS5d0HSsm1scdEvGnxOj5VV5TozT9WaGKjbBdVkxFcVPl3hv01YSmwjZVl3VGMdAN05ibxvPh3bU6dSmi/lDJDN92c4J20NdE9gAs5uvi4QpdZ3PakchEnYrdEgcprS0/fBpyOu9BvH3rg+6HNAkZV0T5lB+VUvwGuylIFLKmhGgpciS5LJ3BWsU1QOdkUji7FhKiXiYOwb38GVkFyeBn0zJz2trIWqGTmxBUMka67NnbXIyE10G/s3jA1ijmVCobUCks=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(366016)(10070799003)(376014)(1800799024)(23010399003)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(22082099003)(18002099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aGg5SkF6QTZZYkRhakt1c3BOVGhHMGVSUm9KdkVWQ0QzNkc3dStQZnpvTnNx?=
- =?utf-8?B?ai9aaGlHRktSMGJBb2wwZFlZUnV0MmtyMUpnTGtnMzVOSUZ6QUtFSE5JYldH?=
- =?utf-8?B?UzcrekEyTTF5enQxV2t2aXU1QWtHb0VPUnZ1a05wT0U1UlR5UThMcHg1c1kx?=
- =?utf-8?B?U1JEVlRHOExLWFllekFHUm1GZDNWVlYvaE5yRnZUMlVkbytOVkpsWjFCWDZv?=
- =?utf-8?B?cXl5ajJCOXk5d0lGN3gyaDFZMW1JYzI3alF4dnNMdlJQa1hTa2RXOEVTeWdJ?=
- =?utf-8?B?MmQ3WlF0NjQvMHZSTG8xL1BldUZQS0k5ZmJnQmI5NTNDdk1MYTdOYVRHdXRt?=
- =?utf-8?B?d0xIcTRTZ1Q0ckdZTVp6UTN3NEk1QzVCZStEOSttRkxiZHhlSUpnN1RKU3lZ?=
- =?utf-8?B?SmdCd3NGSG93blc2S1o1bFNKaU1SUVR6L2JMbjE3TVJjczlsOWFFUjg4cW1R?=
- =?utf-8?B?Y05tdGJxb2xZRFBDZ2R3RU9VVE9NZDZkQStsS1Q5UnZMQzFlL1Z1cWV6RUtp?=
- =?utf-8?B?MER2bXZDYW5GZ0JPSXAwdVF2dzBNTzR1dG1HNUsyQXZVWkVucGZ2Sjh5bnpZ?=
- =?utf-8?B?YnRMMEozVGhmS0dsWm9FelhBek1hZEFtbGtHK3VwcTdEQjMxaHJYeC80V2Zx?=
- =?utf-8?B?REVEQ3M4NkN3SFVkU1NaYVRBR3ZGOUJpYzlPWVp6dW45ZWtOSVo0WWtoank5?=
- =?utf-8?B?cjRRc2E4dzkvcjlwWHNsby9CZzVoTnk1RDlyL0RGeGVaUTZPR2VSY0p4bnZ4?=
- =?utf-8?B?K0JTNmloeUpsaGI4WTZhaW1KR1owcENyd0orb2h2ZGhVd1ZsdklnaU1aS2RI?=
- =?utf-8?B?eDVDWmQzZm5sTk0zTnRCQzIwYXZseFBjM1A0aEQ4WklIYWErdUZCeE9BY1g3?=
- =?utf-8?B?Y1VqVHcxdWs5SjV4b0hCRW8zd016Uld0anVuV1VZRlZUWEJBRkVReWJ2bEVn?=
- =?utf-8?B?amF2RUw5NVVtZFQ5MElPdHIwd2JMdGhKQThLTTJRK21uKzFIay9rVWx5bzlr?=
- =?utf-8?B?WHc3ZkJqMGdMRFdiSUlUU1c0TTZRNFJTWW04NGlUQm9oM3Nid2R2alFnWGJP?=
- =?utf-8?B?c21Yc1NZZ1lRdVNvQ3k0UlZ6NGlHK0tLdVEvdDVUZzI0cUc3MGJsVU9oemxh?=
- =?utf-8?B?aDdOQ2JqeTJUaTBRbm5DMWFFY3NlVFNPRUhUZ1hLRTI3dzZFOVpQUkpmNlg3?=
- =?utf-8?B?bmx3d0VhbWdpUVRqN0d4MU9rbUxON2k0YjdiQnN2YXQ3NVJMUGNCdklNNXYv?=
- =?utf-8?B?Um1mMGZFOW13SjByZUQ3dFRGRHZDUk5qREFrdC90WFhHYjNQazhidkF4ZWFx?=
- =?utf-8?B?NTlxRVBDcFcvM1ZKeU5XRnlXdDdDUDdYVFpsWlhtL0w1QXJkSWVlZ1FFemZR?=
- =?utf-8?B?Y0JLREtYZ3htMVRab0tncmNpMUNoM2ljbjF4dVdpMjlXbnFjdktHU3VGdmd6?=
- =?utf-8?B?VHBDUU42aFFWTDdxbmI5Qk9IcmxDaEpONmMva1ZnN1VGMmJxK3YyTmoyZlZU?=
- =?utf-8?B?dkJZMldSY1p1b2VVSXphY0c2TTNZUGNTZWN4QkRJRXkydkg2WUVlZGxJcXpj?=
- =?utf-8?B?ZG92TXNvZHpWSVVpK0ZKZzFxVUhqOTRyWFhqQlhZc1pDTGo5eHQxOVpoR2s4?=
- =?utf-8?B?VnlnTHVyN2J6ZXU1NGVBSnVEc1NCOTJjSnI0SkhZdTJoUHAvK2Y0UmpGYnFH?=
- =?utf-8?B?UHhwT053VEVOSmFROVJKVjRlUkR5RjJ5MjR6Z28xRHdkdldKaG5jTkwwM2VJ?=
- =?utf-8?B?OVRmeHBVZkhka3JvemNpb3hOVTJWeEtuRXVRUHloZjcvdHlxQlp4T2YzbzFp?=
- =?utf-8?B?Ry9vYmNWclpNeDYzRm8vV0tIZGYyeWZkTmVQbGh3VlFZMEZwK2l2RXhySGlq?=
- =?utf-8?B?T3dpNEtrRlA0T1NQYWVENHRuNUhHKzNJL3NuU1ZldC9maWZHTXYzaE9ZOXhY?=
- =?utf-8?B?aGZVQTlWbmc3TnhIWW5ETjlwbkw3T0o3Zm8xYjhrUzRLL2dSU3lwaWFON25G?=
- =?utf-8?B?Sk8wRUV6ODFrMFJFTTRCMm5QOFhGZHMvSiszSjhtUEszMjhUcTFPRXFON2tn?=
- =?utf-8?B?L3dTOHRVOFV0TG5jd1B0Q2xYbE83WFhFTE04Sm9DWTQ4Z3oxdDJ0eHoyUEdS?=
- =?utf-8?B?QUFQUm5XSlF2K1BHOTZOV0RBRnhKeEZVbFZQMVFFaTRjWWl2NUNXS25WMHVW?=
- =?utf-8?B?ZTJtKzFocWhpMlVVa2ZtckZVd3JNaVhZYzMxZW9Nd3djK0hGZGVsOHFTTnpW?=
- =?utf-8?B?UTF6emQrMVNCclU5bnpqVkJxOVRXZUFzOUZOdTFQQjhQMjVDdWcxZitNbkRI?=
- =?utf-8?B?TUtDcEZ0SzFOMzJWcyt3T0xEQUh3SXFMZHdrSWNhN1J0Qk13dTlUcUxCMzAz?=
- =?utf-8?Q?Lq3vPWygliRsybcTtMM5bkEi9qTK93DvQOhX/SBdDrUdP?=
-X-MS-Exchange-AntiSpam-MessageData-1: dfMssvnz/S+NrA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ff6c82f-efe8-454a-4888-08df50f018b8
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:47:05.3563 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZT98KUzGtfGU0QTJEmnYapJeDsG7UacdN0VXwjcxSs8wdfor7zMM0PJQjRwLIVjuYSo2JWpBH3wC09bhWpycbQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6561
+References: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
+ <sashiko-outbox-245686@kernel.org>
+In-Reply-To: <sashiko-outbox-245686@kernel.org>
+From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Date: Thu, 3 Dec 2026 11:47:58 +0800
+X-Gm-Features: Aa3M54pDknMtGnb8aUiwq6C4_C24ENG5wcANXGw_7F2InTit_4LDSDGWjI1N2dM
+Message-ID: <CACNLgL1ivPVfXzK3c+xhP31zK4x+qiGrUXkwBQ9571Sig9LDgw@mail.gmail.com>
+Subject: Re: [PATCH] drm/edid: prefer highest refresh mode within native
+ resolution on eDP
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="000000000000c4274b0661b2a004"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -150,88 +98,431 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 2, 2026 at 5:28 PM JST, Alok Kumar wrote:
-> From: Zhi Wang <zhiw@nvidia.com>
->
-> Channel ID reservations need a GPU-owned pool shared by vGPU instances.
->
-> The pool must remain at a stable address while its reservations exist.
-> Its storage also needs to remain available throughout GPU cleanup.
->
-> Create a private pinned ChannelIdPool with a single 2048-channel
-> capacity constant.
->
-> Cc: Alexandre Courbot <acourbot@nvidia.com>
-> Suggested-by: Eliot Courtney <ecourtney@nvidia.com>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gpu.rs         | 8 ++++++++
->  drivers/gpu/nova-core/gpu/channel.rs | 4 ++++
->  2 files changed, 12 insertions(+)
->
-> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-> index debfc8089b2e..829ef9cea00b 100644
-> --- a/drivers/gpu/nova-core/gpu.rs
-> +++ b/drivers/gpu/nova-core/gpu.rs
-> @@ -29,6 +29,10 @@
->      },
->      fb::SysmemFlush,
->      fsp::Fsp,
-> +    gpu::channel::{
-> +        ChannelIdPool,
-> +        TOTAL_CHANNELS, //
-> +    },
->      gsp::{
->          self,
->          cmdq::Cmdq,
-> @@ -402,6 +406,8 @@ pub(crate) struct Gpu<'gpu> {
->      /// GSP and its resources.
->      #[pin]
->      gsp_resources: GspResources<'gpu>,
-> +    #[pin]
-> +    chid_pool: ChannelIdPool,
->      /// System memory page required for flushing all pending GPU-side me=
-mory writes done through
->      /// PCIE into system memory, via sysmembar (A GPU-initiated HW memor=
-y-barrier operation).
->      ///
-> @@ -479,6 +485,8 @@ pub(crate) fn new<'a>(
->              // Initialize this early because `gsp_resources` depends on =
-it.
->              sysmem_flush: SysmemFlush::register(dev, bar, spec.chipset)?=
-,
-> =20
-> +            chid_pool <- ChannelIdPool::new(cv!(TOTAL_CHANNELS)),
-> +
->              gsp_resources <- try_pin_init!(GspResources {
->                  device: pdev,
-> =20
-> diff --git a/drivers/gpu/nova-core/gpu/channel.rs b/drivers/gpu/nova-core=
-/gpu/channel.rs
-> index 7263bb4227d8..790d9be7c26c 100644
-> --- a/drivers/gpu/nova-core/gpu/channel.rs
-> +++ b/drivers/gpu/nova-core/gpu/channel.rs
-> @@ -21,6 +21,10 @@
->      }, //
->  };
-> =20
-> +// TODO: Query the channel capacity through GMCAPI once an equivalent of
-> +// NV2080_CTRL_CMD_INTERNAL_FIFO_GET_NUM_CHANNELS is available.
-> +pub(super) const TOTAL_CHANNELS: u32 =3D 2048;
+--000000000000c4274b0661b2a004
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Think we can just do:
-```
-pub(super) const TOTAL_CHANNELS: NonZero<usize> =3D cv!(2048);
-```
+v2 of the patch, addressing the AI review of v1.
 
-This should also simplify some code later I think.
+The review raised three points:
 
+1. The preferred mode was promoted before validation, so a mode that is
+   later rejected by ->mode_valid() could carry DRM_MODE_TYPE_PREFERRED.
 
+   v2 no longer promotes blindly: a candidate is selected first and the old
+   PREFERRED bit is cleared only after a different candidate has been
+   confirmed. When the highest refresh mode is already the preferred one
+   the mode list is left untouched. The remaining window, where the
+   candidate itself is pruned later by ->mode_valid(), is inherent to
+   running before drm_mode_prune_invalid() and can only be closed by a
+   driver side fallback, which is outside the scope of this patch.
+
+2. Modes that are not parsed from detailed timings could be promoted.
+
+   Fixed: only modes carrying DRM_MODE_TYPE_DRIVER are considered, both
+   when selecting the candidate and when clearing the flag. Inferred, CVT,
+   standard timing and DisplayID modes are skipped.
+
+3. A mode list without any PREFERRED bit, or with several of them, was
+   mishandled.
+
+   Fixed: the function returns early when no mode is preferred instead of
+   forcing PREFERRED onto the first mode, and the whole list is scanned
+   instead of breaking out on the first PREFERRED hit.
+
+Validation: on eDP panels that report a 60Hz timing as preferred while
+also supporting 120Hz at the native resolution, and on panels that already
+report 120Hz as preferred, userspace now selects the 120Hz mode as
+preferred in both cases.
+
+On Wed, Dec 2, 2026 at 8:18=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] drm/edid: edid_fixup_preferred_max_vrefresh() promotes
+>   unvalidated mode
+> - [Medium] drm/edid: edid_fixup_preferred_max_vrefresh() promotes
+>   non-detailed modes
+> - [Medium] drm/edid: edid_fixup_preferred_max_vrefresh() mishandles
+>   multiple preferred
+> --
+>
+> commit e313f14ca873716202a489a3beac07169e41bd70
+> Author: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+>
+> drm/edid: prefer highest refresh mode within native resolution on eDP
+>
+> This commit adds edid_fixup_preferred_max_vrefresh() to move
+> DRM_MODE_TYPE_PREFERRED to the highest refresh rate mode sharing the
+> preferred mode's resolution on eDP connectors.
+>
+> > diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> > index b8f882a17c8f1..e8a6bdc00e326 100644
+> > --- a/drivers/gpu/drm/drm_edid.c
+> > +++ b/drivers/gpu/drm/drm_edid.c
+> > @@ -3076,6 +3076,53 @@ static void edid_fixup_preferred(struct
+> drm_connector *connector)
+> >       preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
+> >  }
+> >
+> > +/*
+> > + * Walk the mode list for connector and re-point the preferred status
+> to the
+> > + * mode with the highest vertical refresh rate among the modes that
+> share the
+> > + * resolution of the current preferred mode.
+> > + */
+> > +static void edid_fixup_preferred_max_vrefresh(struct drm_connector
+> *connector)
+> > +{
+> > +     struct drm_display_mode *cur_mode, *preferred_mode;
+> > +     int hdisplay, vdisplay;
+> > +
+> > +     if (list_empty(&connector->probed_modes))
+> > +             return;
+> > +
+> > +     preferred_mode =3D list_first_entry(&connector->probed_modes,
+> > +                                       struct drm_display_mode, head);
+> > +     list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> > +             if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
+> > +                     preferred_mode =3D cur_mode;
+> > +                     break;
+> > +             }
+> > +     }
+>
+> [Severity: Medium]
+> Does breaking on the first DRM_MODE_TYPE_PREFERRED mode miss preferred
+> modes at a higher resolution from DisplayID extension blocks?
+>
+> drm_mode_displayid_detailed() adds modes with DRM_MODE_TYPE_PREFERRED
+> after add_detailed_modes().  If the base EDID block has a fallback
+> preferred mode and a DisplayID block has a higher-resolution preferred
+> mode, this loop stops at the base EDID mode and only updates modes at
+> that lower resolution.  Also, if no mode in connector->probed_modes has
+> DRM_MODE_TYPE_PREFERRED set, preferred_mode falls back to
+> list_first_entry() and receives DRM_MODE_TYPE_PREFERRED unconditionally
+> at the end of the function.
+>
+> > +
+> > +     hdisplay =3D preferred_mode->hdisplay;
+> > +     vdisplay =3D preferred_mode->vdisplay;
+> > +
+> > +     list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> > +             if (cur_mode->hdisplay !=3D hdisplay || cur_mode->vdispla=
+y
+> !=3D vdisplay)
+> > +                     continue;
+> > +
+> > +             cur_mode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> > +     }
+> > +
+> > +     list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> > +             if (cur_mode->hdisplay !=3D hdisplay || cur_mode->vdispla=
+y
+> !=3D vdisplay)
+> > +                     continue;
+> > +
+> > +             if (drm_mode_vrefresh(cur_mode) >
+> drm_mode_vrefresh(preferred_mode))
+> > +                     preferred_mode =3D cur_mode;
+> > +     }
+> > +
+> > +     preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
+>
+> [Severity: High]
+> Can moving DRM_MODE_TYPE_PREFERRED to the highest refresh rate mode
+> before mode validation leave connector->modes with no preferred mode or
+> break drivers that latch the preferred mode from probed_modes?
+>
+> _drm_edid_connector_add_modes() runs during .get_modes(), before
+> __drm_helper_update_and_validate() and drm_mode_prune_invalid().  If the
+> highest-refresh mode exceeds the GPU dotclock, VBT limit, or available
+> eDP link bandwidth, drm_mode_prune_invalid() removes it after
+> DRM_MODE_TYPE_PREFERRED has already been cleared from the 60Hz mode.
+>
+> In addition, drivers such as i915 and amdgpu snapshot the preferred mode
+> from connector->probed_modes right after drm_edid_connector_add_modes()
+> before mode_valid() runs.  In i915, intel_edp_init_connector() ->
+> intel_panel_add_edid_fixed_modes() stores that mode as the primary
+> fixed_mode, and intel_dp_can_link_train_fallback_for_edp() rejects any
+> link training fallback rate or lane count that cannot sustain
+> fixed_mode->clock.
+>
+> > +
+> > +     drm_dbg_kms(connector->dev, "[CONNECTOR:%d:%s] preferred mode: "
+> > +                 DRM_MODE_FMT "\n", connector->base.id,
+> connector->name,
+> > +                 DRM_MODE_ARG(preferred_mode));
+> > +}
+> > +
+> >  static bool
+> >  mode_is_rb(const struct drm_display_mode *mode)
+> >  {
+> > @@ -7242,6 +7289,9 @@ static int _drm_edid_connector_add_modes(struct
+> drm_connector *connector,
+> >           drm_edid_has_internal_quirk(connector,
+> EDID_QUIRK_PREFER_LARGE_75))
+> >               edid_fixup_preferred(connector);
+> >
+> > +     if (connector->connector_type =3D=3D DRM_MODE_CONNECTOR_eDP)
+> > +             edid_fixup_preferred_max_vrefresh(connector);
+> > +
+> >       return num_modes;
+> >  }
+>
+> [Severity: Medium]
+> Can calling edid_fixup_preferred_max_vrefresh() here promote an inferred
+> VESA DMT mode over the panel's native detailed timing?
+>
+> At this point in _drm_edid_connector_add_modes(), add_cvt_modes(),
+> add_standard_modes(), add_established_modes(), and add_inferred_modes()
+> have already appended non-detailed modes to connector->probed_modes.  On
+> a VRR eDP panel with DRM_EDID_FEATURE_CONTINUOUS_FREQ and a range
+> descriptor extending above the DTD refresh rate (at a DMT resolution
+> such as 1920x1200 or 2560x1600), drm_dmt_modes_for_range() adds higher
+> refresh DMT timings that do not match the panel's blanking or sync flags,
+> which then replace the panel's DTD as DRM_MODE_TYPE_PREFERRED and break
+> exact timing checks such as i915's is_alt_drrs_mode().  Running this
+> unconditionally after edid_fixup_preferred() also overrides
+> EDID_QUIRK_PREFER_LARGE_60 and EDID_QUIRK_PREFER_LARGE_75 on eDP
+> connectors.
+>
+> --
+> Sashiko AI review =C2=B7
+> https://sashiko.dev/#/patchset/20261202120153.1051508-1-cengjianeng@huaqi=
+n.corp-partner.google.com?part=3D1
+>
+
+--000000000000c4274b0661b2a004
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">v2 of the patch, addressing the AI review of v1.<br><br>Th=
+e review raised three points:<br><br>1. The preferred mode was promoted bef=
+ore validation, so a mode that is<br>=C2=A0 =C2=A0later rejected by -&gt;mo=
+de_valid() could carry DRM_MODE_TYPE_PREFERRED.<br><br>=C2=A0 =C2=A0v2 no l=
+onger promotes blindly: a candidate is selected first and the old<br>=C2=A0=
+ =C2=A0PREFERRED bit is cleared only after a different candidate has been<b=
+r>=C2=A0 =C2=A0confirmed. When the highest refresh mode is already the pref=
+erred one<br>=C2=A0 =C2=A0the mode list is left untouched. The remaining wi=
+ndow, where the<br>=C2=A0 =C2=A0candidate itself is pruned later by -&gt;mo=
+de_valid(), is inherent to<br>=C2=A0 =C2=A0running before drm_mode_prune_in=
+valid() and can only be closed by a<br>=C2=A0 =C2=A0driver side fallback, w=
+hich is outside the scope of this patch.<br><br>2. Modes that are not parse=
+d from detailed timings could be promoted.<br><br>=C2=A0 =C2=A0Fixed: only =
+modes carrying DRM_MODE_TYPE_DRIVER are considered, both<br>=C2=A0 =C2=A0wh=
+en selecting the candidate and when clearing the flag. Inferred, CVT,<br>=
+=C2=A0 =C2=A0standard timing and DisplayID modes are skipped.<br><br>3. A m=
+ode list without any PREFERRED bit, or with several of them, was<br>=C2=A0 =
+=C2=A0mishandled.<br><br>=C2=A0 =C2=A0Fixed: the function returns early whe=
+n no mode is preferred instead of<br>=C2=A0 =C2=A0forcing PREFERRED onto th=
+e first mode, and the whole list is scanned<br>=C2=A0 =C2=A0instead of brea=
+king out on the first PREFERRED hit.<br><br>Validation: on eDP panels that =
+report a 60Hz timing as preferred while<br>also supporting 120Hz at the nat=
+ive resolution, and on panels that already<br>report 120Hz as preferred, us=
+erspace now selects the 120Hz mode as<br>preferred in both cases.<br></div>=
+<br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=
+=3D"gmail_attr">On Wed, Dec 2, 2026 at 8:18=E2=80=AFPM &lt;<a href=3D"mailt=
+o:sashiko-bot@kernel.org">sashiko-bot@kernel.org</a>&gt; wrote:<br></div><b=
+lockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-le=
+ft:1px solid rgb(204,204,204);padding-left:1ex">Thank you for your contribu=
+tion! Sashiko AI review found 3 potential<br>
+issues to consider:<br>
+- [High] drm/edid: edid_fixup_preferred_max_vrefresh() promotes<br>
+=C2=A0 unvalidated mode<br>
+- [Medium] drm/edid: edid_fixup_preferred_max_vrefresh() promotes<br>
+=C2=A0 non-detailed modes<br>
+- [Medium] drm/edid: edid_fixup_preferred_max_vrefresh() mishandles<br>
+=C2=A0 multiple preferred<br>
+--<br>
+<br>
+commit e313f14ca873716202a489a3beac07169e41bd70<br>
+Author: Jianeng Ceng &lt;<a href=3D"mailto:cengjianeng@huaqin.corp-partner.=
+google.com" target=3D"_blank">cengjianeng@huaqin.corp-partner.google.com</a=
+>&gt;<br>
+<br>
+drm/edid: prefer highest refresh mode within native resolution on eDP<br>
+<br>
+This commit adds edid_fixup_preferred_max_vrefresh() to move<br>
+DRM_MODE_TYPE_PREFERRED to the highest refresh rate mode sharing the<br>
+preferred mode&#39;s resolution on eDP connectors.<br>
+<br>
+&gt; diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c<b=
+r>
+&gt; index b8f882a17c8f1..e8a6bdc00e326 100644<br>
+&gt; --- a/drivers/gpu/drm/drm_edid.c<br>
+&gt; +++ b/drivers/gpu/drm/drm_edid.c<br>
+&gt; @@ -3076,6 +3076,53 @@ static void edid_fixup_preferred(struct drm_con=
+nector *connector)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0preferred_mode-&gt;type |=3D DRM_MODE_TYPE_P=
+REFERRED;<br>
+&gt;=C2=A0 }<br>
+&gt;=C2=A0 <br>
+&gt; +/*<br>
+&gt; + * Walk the mode list for connector and re-point the preferred status=
+ to the<br>
+&gt; + * mode with the highest vertical refresh rate among the modes that s=
+hare the<br>
+&gt; + * resolution of the current preferred mode.<br>
+&gt; + */<br>
+&gt; +static void edid_fixup_preferred_max_vrefresh(struct drm_connector *c=
+onnector)<br>
+&gt; +{<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0struct drm_display_mode *cur_mode, *preferred_mod=
+e;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0int hdisplay, vdisplay;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0if (list_empty(&amp;connector-&gt;probed_modes))<=
+br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0preferred_mode =3D list_first_entry(&amp;connecto=
+r-&gt;probed_modes,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struc=
+t drm_display_mode, head);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0list_for_each_entry(cur_mode, &amp;connector-&gt;=
+probed_modes, head) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (cur_mode-&gt;type=
+ &amp; DRM_MODE_TYPE_PREFERRED) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0preferred_mode =3D cur_mode;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0break;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+[Severity: Medium]<br>
+Does breaking on the first DRM_MODE_TYPE_PREFERRED mode miss preferred<br>
+modes at a higher resolution from DisplayID extension blocks?<br>
+<br>
+drm_mode_displayid_detailed() adds modes with DRM_MODE_TYPE_PREFERRED<br>
+after add_detailed_modes().=C2=A0 If the base EDID block has a fallback<br>
+preferred mode and a DisplayID block has a higher-resolution preferred<br>
+mode, this loop stops at the base EDID mode and only updates modes at<br>
+that lower resolution.=C2=A0 Also, if no mode in connector-&gt;probed_modes=
+ has<br>
+DRM_MODE_TYPE_PREFERRED set, preferred_mode falls back to<br>
+list_first_entry() and receives DRM_MODE_TYPE_PREFERRED unconditionally<br>
+at the end of the function.<br>
+<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0hdisplay =3D preferred_mode-&gt;hdisplay;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0vdisplay =3D preferred_mode-&gt;vdisplay;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0list_for_each_entry(cur_mode, &amp;connector-&gt;=
+probed_modes, head) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (cur_mode-&gt;hdis=
+play !=3D hdisplay || cur_mode-&gt;vdisplay !=3D vdisplay)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0continue;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cur_mode-&gt;type &am=
+p;=3D ~DRM_MODE_TYPE_PREFERRED;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0}<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0list_for_each_entry(cur_mode, &amp;connector-&gt;=
+probed_modes, head) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (cur_mode-&gt;hdis=
+play !=3D hdisplay || cur_mode-&gt;vdisplay !=3D vdisplay)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0continue;<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (drm_mode_vrefresh=
+(cur_mode) &gt; drm_mode_vrefresh(preferred_mode))<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0preferred_mode =3D cur_mode;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0}<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0preferred_mode-&gt;type |=3D DRM_MODE_TYPE_PREFER=
+RED;<br>
+<br>
+[Severity: High]<br>
+Can moving DRM_MODE_TYPE_PREFERRED to the highest refresh rate mode<br>
+before mode validation leave connector-&gt;modes with no preferred mode or<=
+br>
+break drivers that latch the preferred mode from probed_modes?<br>
+<br>
+_drm_edid_connector_add_modes() runs during .get_modes(), before<br>
+__drm_helper_update_and_validate() and drm_mode_prune_invalid().=C2=A0 If t=
+he<br>
+highest-refresh mode exceeds the GPU dotclock, VBT limit, or available<br>
+eDP link bandwidth, drm_mode_prune_invalid() removes it after<br>
+DRM_MODE_TYPE_PREFERRED has already been cleared from the 60Hz mode.<br>
+<br>
+In addition, drivers such as i915 and amdgpu snapshot the preferred mode<br=
+>
+from connector-&gt;probed_modes right after drm_edid_connector_add_modes()<=
+br>
+before mode_valid() runs.=C2=A0 In i915, intel_edp_init_connector() -&gt;<b=
+r>
+intel_panel_add_edid_fixed_modes() stores that mode as the primary<br>
+fixed_mode, and intel_dp_can_link_train_fallback_for_edp() rejects any<br>
+link training fallback rate or lane count that cannot sustain<br>
+fixed_mode-&gt;clock.<br>
+<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0drm_dbg_kms(connector-&gt;dev, &quot;[CONNECTOR:%=
+d:%s] preferred mode: &quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0DRM_MOD=
+E_FMT &quot;\n&quot;, connector-&gt;<a href=3D"http://base.id" rel=3D"noref=
+errer" target=3D"_blank">base.id</a>, connector-&gt;name,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0DRM_MOD=
+E_ARG(preferred_mode));<br>
+&gt; +}<br>
+&gt; +<br>
+&gt;=C2=A0 static bool<br>
+&gt;=C2=A0 mode_is_rb(const struct drm_display_mode *mode)<br>
+&gt;=C2=A0 {<br>
+&gt; @@ -7242,6 +7289,9 @@ static int _drm_edid_connector_add_modes(struct =
+drm_connector *connector,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0drm_edid_has_internal_quirk(co=
+nnector, EDID_QUIRK_PREFER_LARGE_75))<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0edid_fixup_prefe=
+rred(connector);<br>
+&gt;=C2=A0 <br>
+&gt; +=C2=A0 =C2=A0 =C2=A0if (connector-&gt;connector_type =3D=3D DRM_MODE_=
+CONNECTOR_eDP)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0edid_fixup_preferred_=
+max_vrefresh(connector);<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return num_modes;<br>
+&gt;=C2=A0 }<br>
+<br>
+[Severity: Medium]<br>
+Can calling edid_fixup_preferred_max_vrefresh() here promote an inferred<br=
+>
+VESA DMT mode over the panel&#39;s native detailed timing?<br>
+<br>
+At this point in _drm_edid_connector_add_modes(), add_cvt_modes(),<br>
+add_standard_modes(), add_established_modes(), and add_inferred_modes()<br>
+have already appended non-detailed modes to connector-&gt;probed_modes.=C2=
+=A0 On<br>
+a VRR eDP panel with DRM_EDID_FEATURE_CONTINUOUS_FREQ and a range<br>
+descriptor extending above the DTD refresh rate (at a DMT resolution<br>
+such as 1920x1200 or 2560x1600), drm_dmt_modes_for_range() adds higher<br>
+refresh DMT timings that do not match the panel&#39;s blanking or sync flag=
+s,<br>
+which then replace the panel&#39;s DTD as DRM_MODE_TYPE_PREFERRED and break=
+<br>
+exact timing checks such as i915&#39;s is_alt_drrs_mode().=C2=A0 Running th=
+is<br>
+unconditionally after edid_fixup_preferred() also overrides<br>
+EDID_QUIRK_PREFER_LARGE_60 and EDID_QUIRK_PREFER_LARGE_75 on eDP<br>
+connectors.<br>
+<br>
+-- <br>
+Sashiko AI review =C2=B7 <a href=3D"https://sashiko.dev/#/patchset/20261202=
+120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com?part=3D1" rel=
+=3D"noreferrer" target=3D"_blank">https://sashiko.dev/#/patchset/2026120212=
+0153.1051508-1-cengjianeng@huaqin.corp-partner.google.com?part=3D1</a><br>
+</blockquote></div>
+
+--000000000000c4274b0661b2a004--
