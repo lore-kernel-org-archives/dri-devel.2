@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2234A606A33E
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFE4606A33F
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUoBQ0FW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY3C6+d8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C826112908;
-	Thu,  3 Dec 2026 14:07:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB306112908
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:07:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7949211290E;
+	Thu,  3 Dec 2026 14:07:42 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1D68D11290E
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:07:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C356243244;
- Thu,  3 Dec 2026 14:07:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 293561F00893;
- Thu,  3 Dec 2026 14:07:30 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 337E96190E;
+ Thu,  3 Dec 2026 14:07:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3041F00919;
+ Thu,  3 Dec 2026 14:07:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796306851;
- bh=1O/iWcpaDLDABo8zbg4rWRqu0twKXVtaRhQrbkT1TJY=;
+ s=k20260515; t=1796306854;
+ bh=BZzGb19ptTpJUAVA4RAupDJkFtE5Lp2ewzR9UQeTeTc=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=IUoBQ0FWB0DyZV+XoWfJ/ZU4/V8HW3VcFqdHKPDXp0gR3iMY457OVNmUVPTOXGUFp
- C04yqMPgUg4jS1W5WdhK+2vhoYkLuKq1iZBa+4t+Oex2wjDJta0R5ITY8T9Cu+hQ8u
- QgjXf57nObOhZ2GvvV/mEfSIMWPFwqAJGEDRjiXJAHlgIQanJWlW2JWBv7gWdVtka6
- lIxbOPsssaY886lWi5ILl464CPfl2AxDEF+ADqnNJAb8VIO6lfJuFZl/An0eze1S3j
- hu0IaeEKwNGwU8PWycykTFH5/36PZZPsxgixw3Wpc5OnHHzecX1TX08B2X1arcSdTC
- w2iwdpHmcb6AQ==
+ b=OY3C6+d8QbDBszm55jQRiv2twIB1Nppor0XtHFUZI5D2KrCfk7JdcuHaZ31HM1cN6
+ 9/p0ivfb5g9G4bN23m3UgOTZuKDv6Lhe2M9uSN4rkApk4CN8GX9aoYkmMcYzS3d/W5
+ HVm/3TyRQH/xJGVbgFS/a+fe1NUZPs3LQPvsN7p+D3Wqr7uTBdgrOJknUTIa+S410C
+ WDBkwCq1MJFqxXURaKXLHMDiizRJifrfAvHJudL9QsQWDWFATcteHaeZrZzsxw0ksz
+ xOIOb24yhAR3F4QeqTNmzpUx1w5v9BcHxe3D06svXwelo+d0TPzIYv5Lz8NcMKMVwV
+ 4pMPXScjG15vg==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Thu, 03 Dec 2026 15:07:19 +0100
-Subject: [PATCH v13 1/9] drm/lease: Add a helper to tell whether a lease
- was revoked
+Date: Thu, 03 Dec 2026 15:07:20 +0100
+Subject: [PATCH v13 2/9] drm/atomic: Add
+ drm_atomic_implements_create_state() helper
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-drm-reset-state-flag-v13-1-b09f19f64e64@kernel.org>
+Message-Id: <20261203-drm-reset-state-flag-v13-2-b09f19f64e64@kernel.org>
 References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
 In-Reply-To: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -54,12 +54,12 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3971; i=mripard@kernel.org;
- h=from:subject:message-id; bh=wRnV+wy9xwdTC2qKWH1mLvRkgp+R/JzXKyINvFvYY98=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5TNdd0auflnO6XvvXsHiGtkE1c6iraE88Xp802ILn
- b4dff2sYyoLgzAng6yYIssTmbDTy9sXVznYr/wBM4eVCWQIAxenAExklyVjfchCha+NyQu3Tnzw
- NXPzBXbdoHQhpdkXGDTfSIWEyrlNmLNtaZ1W5K9rG6vNJ0baGTiuZKz3+yJ9nIuRIdpnxc8FbtE
- LBF66imn+YTI01hDXseZNU7edun5SyrtKlf2H16Q9aa1I0gMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3692; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=KShLUu5NBd/N89uoSL+kBe5iPK48E3CeU1yTM4bz7Ww=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmC5TMZysz63zHNv/rCc/WCVGt/L2bGkxL/0pye3nig9
+ XKf/4uOjqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJrAhXJwCMJHPhxirWbLO/Lj0zWf3gevO
+ +m+PHf7dnHJBw3DHSY+tndapa5bsm8S05105u/MtpTLf7FV3HQ+lMjZ8qa6vEhBctUL9oupry5Y
+ FaS6cDDs5/9y+0rfy/kXpwksVKfOn29zKmS3NIcl+JEXwYjsA
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -80,120 +80,107 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_lease_held() only answers whether a given object is part of a lease,
-and the answer can change from one call to the next. Code that needs to
-look at several objects in a row has no way to tell whether the lease it
-has been checking against is still around by the time it is done.
+The atomic reset path will need to create pristine default states from
+scratch for every plane, CRTC, and connector. This requires all of them
+to implement the atomic_create_state hook.
 
-Add a helper reporting whether a lease has been revoked, so that such
-code can bail out instead of acting on a lease that went away.
+Introduce a drm_atomic_implements_create_state() helper that iterates
+over all planes, CRTCs, and connectors and returns whether they all
+provide the hook. Color operations are excluded since they always use
+drm_atomic_helper_colorop_create_state() directly.
 
+This will be used both as a precondition before filling a commit with
+default states, and to report the device capability to userspace.
+
+Reviewed-by: Daniel Stone <daniels@collabora.com>
 Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/drm_lease.c | 29 +++++++++++++++++++++++++++++
- include/drm/drm_auth.h      | 11 +++++++++++
- include/drm/drm_lease.h     |  2 ++
- 3 files changed, 42 insertions(+)
+ drivers/gpu/drm/drm_atomic.c | 49 ++++++++++++++++++++++++++++++++++++++++++++
+ include/drm/drm_atomic.h     |  2 ++
+ 2 files changed, 51 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
-index 5d2cf724cbd7..c3047934b81e 100644
---- a/drivers/gpu/drm/drm_lease.c
-+++ b/drivers/gpu/drm/drm_lease.c
-@@ -145,10 +145,37 @@ bool drm_lease_held(struct drm_file *file_priv, int id)
- out:
- 	drm_master_put(&master);
- 	return ret;
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index 1c3fe07b327e..5036beb2762a 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -1657,10 +1657,59 @@ drm_atomic_get_new_bridge_state(const struct drm_atomic_commit *state,
+ 
+ 	return drm_priv_to_bridge_state(obj_state);
  }
+ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
  
-+/*
-+ * Checks whether the file is a lessee whose lease has been revoked. A
-+ * lease is always revoked as a whole, but empty leases can also be
-+ * created on purpose, so the revocation is tracked explicitly in
-+ * drm_master rather than inferred from an empty lease.
++/**
++ * drm_atomic_implements_create_state - check if a device supports creating pristine states
++ * @dev: DRM device
++ *
++ * Check whether every plane, CRTC, and connector in @dev implements the
++ * &drm_plane_funcs.atomic_create_state, &drm_crtc_funcs.atomic_create_state,
++ * and &drm_connector_funcs.atomic_create_state hooks respectively. These hooks
++ * are required to create default states from scratch rather than duplicating
++ * the current state.
++ *
++ * Color operations are not checked because they always use
++ * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
++ *
++ * Returns:
++ * True if all objects implement atomic_create_state, false otherwise.
 + */
-+bool drm_lease_revoked(struct drm_file *file_priv)
++bool drm_atomic_implements_create_state(struct drm_device *dev)
 +{
-+	struct drm_master *master;
-+	bool ret = false;
++	struct drm_connector_list_iter conn_iter;
++	struct drm_connector *connector;
++	struct drm_plane *plane;
++	struct drm_crtc *crtc;
 +
-+	if (!file_priv)
-+		return false;
-+
-+	master = drm_file_get_master(file_priv);
-+	if (!master)
-+		return false;
-+
-+	if (master->lessor) {
-+		scoped_guard(mutex, &master->dev->mode_config.idr_mutex)
-+			ret = master->lease_revoked;
-+	}
-+
-+	drm_master_put(&master);
-+	return ret;
-+}
-+
- /*
-  * Given a bitmask of crtcs to check, reconstructs a crtc mask based on the
-  * crtcs which are visible through the specified file.
-  */
- uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs_in)
-@@ -315,10 +342,12 @@ static void _drm_lease_revoke(struct drm_master *top)
- 
- 		/* Evacuate the lease */
- 		idr_for_each_entry(&master->leases, entry, object)
- 			idr_remove(&master->leases, object);
- 
-+		master->lease_revoked = true;
-+
- 		/* Depth-first list walk */
- 
- 		/* Down */
- 		if (!list_empty(&master->lessees)) {
- 			master = list_first_entry(&master->lessees, struct drm_master, lessee_list);
-diff --git a/include/drm/drm_auth.h b/include/drm/drm_auth.h
-index 50131383ed81..b1962f197b05 100644
---- a/include/drm/drm_auth.h
-+++ b/include/drm/drm_auth.h
-@@ -118,10 +118,21 @@ struct drm_master {
- 	 * Objects are leased all together in drm_lease_create(), and are
- 	 * removed all together when the lease is revoked.
- 	 */
- 	struct idr leases;
- 
-+	/**
-+	 * @lease_revoked:
-+	 *
-+	 * Whether the lease of this drm_master has been revoked. Since empty
-+	 * leases can be created on purpose, an empty &leases doesn't imply a
-+	 * revocation, so it has to be tracked explicitly. Never cleared once
-+	 * set: a revoked master cannot be leased anything again. Protected by
-+	 * &drm_device.mode_config's &drm_mode_config.idr_mutex.
++	/*
++	 * colorops don't have an atomic_create_state hook but
++	 * drm_atomic_helper_colorop_create_state()
 +	 */
-+	bool lease_revoked;
 +
- 	/**
- 	 * @lessee_idr:
- 	 *
- 	 * All lessees under this owner (only used where @lessor is NULL).
- 	 * Protected by &drm_device.mode_config's &drm_mode_config.idr_mutex.
-diff --git a/include/drm/drm_lease.h b/include/drm/drm_lease.h
-index 53545b4ca9ef..03f7ea36c37c 100644
---- a/include/drm/drm_lease.h
-+++ b/include/drm/drm_lease.h
-@@ -18,10 +18,12 @@ void drm_lease_destroy(struct drm_master *lessee);
- 
- bool drm_lease_held(struct drm_file *file_priv, int id);
- 
- bool _drm_lease_held(struct drm_file *file_priv, int id);
- 
-+bool drm_lease_revoked(struct drm_file *file_priv);
++	drm_for_each_plane(plane, dev)
++		if (!plane->funcs->atomic_create_state)
++			return false;
 +
- void drm_lease_revoke(struct drm_master *master);
++	drm_for_each_crtc(crtc, dev)
++		if (!crtc->funcs->atomic_create_state)
++			return false;
++
++	drm_connector_list_iter_begin(dev, &conn_iter);
++	drm_for_each_connector_iter(connector, &conn_iter) {
++		if (!connector->funcs->atomic_create_state) {
++			drm_connector_list_iter_end(&conn_iter);
++			return false;
++		}
++	}
++	drm_connector_list_iter_end(&conn_iter);
++
++	return true;
++}
++EXPORT_SYMBOL(drm_atomic_implements_create_state);
++
+ /**
+  * drm_atomic_add_encoder_bridges - add bridges attached to an encoder
+  * @state: atomic state
+  * @encoder: DRM encoder
+  *
+diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
+index c8d0f18fd0fd..6635999d6fcf 100644
+--- a/include/drm/drm_atomic.h
++++ b/include/drm/drm_atomic.h
+@@ -700,10 +700,12 @@ int drm_crtc_commit_wait(struct drm_crtc_commit *commit);
  
- uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs);
+ struct drm_atomic_commit * __must_check
+ drm_atomic_commit_alloc(struct drm_device *dev);
+ void drm_atomic_commit_clear(struct drm_atomic_commit *state);
  
- int drm_mode_create_lease_ioctl(struct drm_device *dev,
++bool drm_atomic_implements_create_state(struct drm_device *dev);
++
+ /**
+  * drm_atomic_commit_get - acquire a reference to the atomic state
+  * @state: The atomic state
+  *
+  * Returns a new reference to the @state
 
 -- 
 2.56.1
