@@ -2,49 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99B6606BB9E
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FC1606BCED
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oaqHy0sc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LWFaoMCy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4923F10E6D6;
-	Thu,  3 Dec 2026 12:09:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F199112820;
+	Thu,  3 Dec 2026 12:09:55 +0000 (UTC)
 Received: from BL2PR02CU003.outbound.protection.outlook.com
  (mail-eastusazon11011053.outbound.protection.outlook.com [52.101.52.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 76F8B10E6D6
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:09:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A618A1127F3
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:09:48 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oa3kRFnESku/DPWmhDI95meUfZ94a3+7qMsLPpbDkdMveZ0lkyAyW1Afzrnv5bsy0wy384vFU187AwkPWsEoQRRa9IVtJHCBLzyqWPJR7WM8eXfsAEyLu3o5BOM+ut7ryIV1Prr9vyykHBeUZFnFMgXGndYejcI7qG3/gwKVhficSinQniJvNXxvE7ehDJoJn+5Vxto/J+zaC5YjLBy1mvwMY36/K+IYwJnT3L0ge2k58rZA3edYIU0cODbVeIxOmH8VwZG3W0fdKx/qdXVfk6JMhD0EKUD8iCzVic82upO9Iuj+XVOOcbQeMhoLlS8DkVeU4vCmAJp2llYCbo9E6A==
+ b=DaXMg68iFqMq+cLgTZYNtQSnmxRgiuSLkIsN1jvKzv78p//oprKdQmPXpT79Utxak3ZjuTNWcKWBx+aV6sFXwnL0z9oKC+wlaIv0Nnf4+ZGl2lSNdtyJPT8FTJzAW0Trb1m/akaC1CgUIYMVvoh3DbHGsj1WBsDuDja7Df+GZUWw18qDixJbegCizxZ4dy7SCr73innaXPm4GIpHhvucaL38vYPvueq1ZKH04dD6JlP25iTiY+/XBNGJN+r8O/82n6ARbkh4COOG8XdYIPZagYyvsiSiOX5hARK+ZUZPUWIsk6uyA4qD06NdXkYJ9hEXLArFnKqotWF1+jLsItHV+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GZeC18spuOZqt+4DU/oSjrm3LINVr9EufOAcazIKnV0=;
- b=aY3nWlMfbmxxg1tdGhU8Zu/AHmsqcUSJDlVk5+YM05PV+DiymDFYak4LGSHnMr1P1TiJkfeiGO34kuIWRW37torat4g/TqQ26GxdMSHvWakBFXIeWy1NOB53S91xl6glfwpYNDUpHogPjEfSxjsDQIKKAgZQLG5y5c3mRrho136HY81ymT/Tgi6DK6GpB5CNxnoA+TQU0Vj9FtJQYz7Z7FyrIQbm33HPPQYoPUzqjM8X8Fhv82jaRyImhhgk4EuXvw0Sg6auYe6qqIbcBI28Da7oGDC679/cQDgW+l3qiaVGy9Y/w23IoAlbSOLi4Rdr6CEsLNIgpFMG3LUF9tLPzA==
+ bh=MaMk5hRknWqvrLS7dG5LwojDkaL5w0Am89p7y+29DH4=;
+ b=NYL90EYn5FmkaGzuHLEsxHA2+nEKyOSKD2kPhoSW+0W5IZEJ17psgmtO+X8RKv68tv0IM+JFsoeLhW2WwHf2VNzigpOVdv7K/9R77L1xUowyxxF07MC4g02siLfYz9AztjDfUPhaHhF+SkjKGnk53LiYao0T1ox+wzZsw0k6xy5wyj3xufpnOHHSTt8+sfmVUYr2H4767UkpuMpPpm7xT1RlaOwwWyfeEeuI9Uulw34cXNNff0sW43keuplEfMAcs7IFy9bQ0wbxJc7vxGf3NKDX2MCKFnc9cAWxgrE4Bu4eZATiTW34qwyApEHEcg3fm7r/RIxRS5I1pZz8uPJLmg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GZeC18spuOZqt+4DU/oSjrm3LINVr9EufOAcazIKnV0=;
- b=oaqHy0scrgPZP81I1hgfRd0l63DAkdhup96EGkOdX/Mcp5I+L4zbvLhcEbE3vlQ77g9Ela/qacC3h4+ozpEHSZOqt13SzLvJK5gsZLoZvxNHywzW93HaWKj8H59QAvYvsc999sYOnLtiVuNmZ4kcqEP+4Dy7pNRQ3fFvJv0yXKal2Zpu9onVw6ppHF7kmwMx8VWSP5PJL8T00nMh2X3tplagvZA1b2QRlJnKSYjO8Y29KAxk1d7qv9BnFPeS20gv63MZ7iUkO4sBpf+r7gJ3IMfxw5u7Th/gN84zvD7bzaKUSXDki+4IHisMpMAtc/u5yDZxSrdaANgNVDm1GYxqtQ==
+ bh=MaMk5hRknWqvrLS7dG5LwojDkaL5w0Am89p7y+29DH4=;
+ b=LWFaoMCy+8dzfMmWs3aCVEnGBuOJWtJxdp2gI4JEApj0GeAEGzaGoq/ATkE6lMWELT6ZA8UMRW9HDBXbz3SSQHgXVmwWE3sG2698sWCkrK30YJPyT+YS2jjbvAWTHpIVg+I47tiYUGilQSkvOjPacoYUfrQ/XK7TGwDBFbve0NnHTeycvuAtfWPCB1H7BwwcJXIZ53nH5KLsobv5yc5MPIMVeujytbxvAcEjqEX/nd1zN/Yt3Q9acL893qO61wIq05m4k4fojIE5ST/8S5M7/93RLLp2Gj30wf3RdZzs3rJItw5SiuGxemzqHJmF4EsUEaX/AXdIC4m3kUB/qOe+QQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
  by LV2PR12MB999073.namprd12.prod.outlook.com (2603:10b6:408:352::23)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 12:09:38 +0000
+ 2026 12:09:41 +0000
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 12:09:38 +0000
+ 12:09:41 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 03 Dec 2026 21:09:18 +0900
-Subject: [PATCH 01/15] gpu: nova-core: gsp: nvkv: add const constructor for Key
+Date: Thu, 03 Dec 2026 21:09:19 +0900
+Subject: [PATCH 02/15] gpu: nova-core: gsp: add the GSP_INIT command and
+ its reply
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
+Message-Id: <20261203-b4-r000-switch-v1-2-b1463ec6dae2@nvidia.com>
 References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
 In-Reply-To: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -69,74 +70,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TY4PR01CA0047.jpnprd01.prod.outlook.com
- (2603:1096:405:372::7) To PH7PR12MB6858.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4P301CA0007.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:26f::6) To PH7PR12MB6858.namprd12.prod.outlook.com
  (2603:10b6:510:1b4::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|LV2PR12MB999073:EE_
-X-MS-Office365-Filtering-Correlation-Id: 05de52a0-8b36-4367-c019-08df51364d90
+X-MS-Office365-Filtering-Correlation-Id: 8776988f-ba57-400d-0a21-08df51364f1a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|22082099003|18002099003|921020|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: z7g31PwaTnJrYdt2kphg5VpuAFkJnvN1RWDia6uk+YJnwl+JfgI9eO4jT73dv3YrRDflc587/DjgBkP/vrz/G9op6aeACZ3cAE6xntO0DMFNcEOdNmokqhREQVD97SsaGJR7QQcHP+60A3cgwXn6CCMYoqU7oH5rBHo8SLkVfsha/Xfg5RoEQz6OClNauX9PavowSrqUIPHAEgViIUUxPOrvzywLAVRZzEdalnyxu31b5DKZHmKTv+DOCfWRKWLiKwOVCGj8mHsc5KeLxGAe/J6vpGM/ethxJYWHtE42JcnG7izI9dAE/mMQ944Azp37xT3JffXlIiVBGV1AKN14hm4penzHeLYZTzDx6mPeFDQ88RD3qhlD+8W0l21abjkTH9lloQAW/MJMF7lVYTwriv/i/nx24SyS+nZxg1T7z1QsRMOcHhwmpnWc/D6fAS/KVY+17xZpCyQifldYe3dhTcaliE9bhKNU1kRHx5IiHx8hW+C1zTvwOcFw8ZIMHwx3WPeFVPQyH7LcuUGgewxBtPVSVq+Wq9/PcAtDQ2tSDCQZCo1xRad1WdGzw6hhFsOeEqbE8FDdnWu2TDTR+kw7RBDA3awhaGLL758daIkd7UQzKCzans+X/kDgKDPzIYYVtlC9tSDbnx8Npyb5GYw379uZWfTAtGE1pHLz83x0hh11F9tbfP+y44fhpum3VJlAdfSH+yM1OVlPKozRSRu/kw==
+ ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|22082099003|18002099003|921020|56012099006|10067099003|261021123027099003|261021135927099003|261028144727099003|261022105027099003|261022113327099003|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261009223027099003|11063799006|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: qhJUYwJZQ9nBx0uctCMo4Onu2CpqdwT2oAPD4A4cV0xn6i/DXGlURdbjk0ywqEzGd0JmhIKhrRapGLadM13sZowVMQ0v5wvqfqJUg9tRhNnT+SmyI1ufBvo2kxudT4zNYl1qA4RGk0u87GIWxT01XHJQAnODw9i+b5KOF8jxA4s19puLvtzIqKpqB46yY97nylD+bAUzBzBmRMTucNwwtV0hrHVvY1IeEgwtMPh1FoDEzI+3f7Iyc7E/h53UjDzCYKJv+aU/9DIemDyW51asIdq12czXaEtFx+UR5cDb0CJpwv4lmw7JJVzSq5mmrLWX3d4CzEqjq3I0epaSJqThCKvVVdSwdjB2gFkpgykYuexit5umOTFZaIbyFfrT4II52UZOYMcXU9bvi88ngjjE1j9n/dpWbnagTSvVw/TAoyTqVGNxLRIxmiqEKAPkWMrUPPjjDxLcVje0u4u6nbLbtCXeIqxlFAefvCXqKcC3Cn+anKW6/OUWaUoZVSmrXSsMs526Oy45eMyYRQKp46ZxdwdoTJKNPkmyxJbJnyw2P2x2pIm5hVuNbSV/MnnFEX1F/0OiH8xGtn+db1tMPnfzOunUIB87QfGQnO7NMZDT6d8bbAYOwqsrDUHiQWz7nywEL1RSPEgMiw4uUFeBQSzQCYRKdiSkw/mlQsULpo/xjZWWbQxU5MjCFU1ZMe4pjlAyccEyg7eGxZ8D320BI2aTnw==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB6858.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261021123027099003)(261021135927099003)(261028144727099003)(261022105027099003)(261022113327099003)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261009223027099003)(11063799006)(6133799003)(13003099007)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aTUwYm9rQzhocGJnbGsyRmlQQ29PWGdZbVFNdWhHZmVUUUd2bWZ0bG90akVQ?=
- =?utf-8?B?TTUwcWplclk2emxqL29aMFo0bHpGL2cvclJYbFF2VFZrT1VOS2thK3hpK3c2?=
- =?utf-8?B?QmtJaHJhWDVla0JMQzJrNGhqNkJKcEpEYnE5VEs5Wjc0dWlNdXI3RTVRZlRJ?=
- =?utf-8?B?dTlmU2FqcDZNMk9SNG5VcE5vd0NhUHo5bXpRclY2c2ZYdThwTWVoN3EvRDQv?=
- =?utf-8?B?YUsvblJ0UVhYUERtK3IzRmprVXVCM1JsY3hmYmFnenFESmJxRHZIUnN4OG5P?=
- =?utf-8?B?NFZWcHpidGwxU3laREJlM3hoSHRMUTc2dXIrSVgzdHR3bktNY3AvL0tNMzFx?=
- =?utf-8?B?a1Y4eFRQWXNyYUJXTEdtZlEzVElYYThsTnpNV29EL3ByUnRoOElLc0hWVnMw?=
- =?utf-8?B?YjRCRTZmYmFDYk9SVnNJTjNDTWxZb3NSaW1mY0NzMjhlNGl6NnF3NGlsRlBz?=
- =?utf-8?B?amhFODVFRzhiWkRMTWYxaU8ya0FKTEY0VGZ6NFBvREZsT0RVbEQ3WWdubUh6?=
- =?utf-8?B?dkcxcU4yM1hxUkllMURLeG9SeXBET29vRGdQa3V4b2FLd0Jodk5zaHluTURy?=
- =?utf-8?B?NjVjWm50dGRrQ0F3RW4rYUZjUlkzcVRQdklMSDJHZHg0K1lhdmM1clZtQ3p6?=
- =?utf-8?B?Sm9HK0ZvYk1wL0MwZUZOZ2pYMnFYMWdLYklzRm93M1pERzdqc3FFME5PeVNX?=
- =?utf-8?B?dFl2VjJReHczOGMzd3JGOEpvZ3JiRXByaVlIbmdzQ1MxMEZFd0RIUUpFMG4w?=
- =?utf-8?B?QlRrN1grSkM3LzI5dFFQcHRTOTVxNFVHYm5zaWF3UWJOVE94TzQwSkxPajJ2?=
- =?utf-8?B?UmRYczhseGM3eEFkMWxPbzg1YWVsazc3MFVvU0xxZnIyYlUwamt0L2YwYzRn?=
- =?utf-8?B?Ujk1UGI2QTRuVm1ueFJMcGliWWI4ZjFSL2xCOFBnUW00Sm1JcE5ZaXFoRzNN?=
- =?utf-8?B?VnFkNWxvc09LK201V1hxTE8yUzl0U3Z4V2RYNHdaeTMzTHhuYXVEMEdmQzFN?=
- =?utf-8?B?am9jbExRQnRzcFJqa2pRT0ZYbFhvNFFqazkyMUlrd2MzL0pDQVhWd3FLOStJ?=
- =?utf-8?B?dFlvTnhpZldxR3FiNUFPc3pYUVhFcGQ3bCtLeHBrWW5sOEFaM1c0U3ErZWlm?=
- =?utf-8?B?VmVvK0U3VGFadjJHT1JKNEhHTnFUR1dKS2RNRnpSdm1JbEV4ai9kdm1LUHRu?=
- =?utf-8?B?S2lGRnJWeFk5Y1EvVjJ3TkU4YllCTEpDYXprMVR6a3h3MGV6elZ5aTB1SlFO?=
- =?utf-8?B?Q0lZelBwZ2IwbWRRUDhIZFVZbUViOGRtVW4xWG9sNENFRzlwbDNYdVZsQlZL?=
- =?utf-8?B?RWtZVDFWcDFhQVZhOG1WUWpqNEVuQ1dJZ3YxcU1YNW14VXk3T1pScnF4a2pW?=
- =?utf-8?B?QWg3TzJGZGdtVGZ3WmZFTkx4UDFwTDlpcE9sVTRqM1d0NGRmNUFtMS9TZGEr?=
- =?utf-8?B?ZWI1bERYc2RaZEJ6NzBNM250UlQrZlEydStLN3YrWHFjejVDZzJMUS81bDUx?=
- =?utf-8?B?RmhKcFhqR1J5N1NQQVJiZVJYN0kxcmMyZkh1QXhmNVhTc29jc3o4N1R1TUhp?=
- =?utf-8?B?ejdEMXpxb3Z2RFFNNHZ0Wm5nZTQ4SGpnSHcxU1JKWXlmQTR1REhqQ0c4bFFo?=
- =?utf-8?B?OWZySmlIb0IwNmVBT0dyTU92N0ExdnhGbFNRWEJQR2NlRFRsYUNQaXE2UGti?=
- =?utf-8?B?akVCQjFPaTAyYSs5eUJOc0lmWU5Wb3oyWEhEamF5eXhTZlQwMC9CUENQZlhv?=
- =?utf-8?B?RDlnWCthbXZsWU5YSGl1djAwZytuSlQrSU5jZkZPeXl1Q205VUVVVjhzaWN3?=
- =?utf-8?B?clVsZVpGTTFIUU15K1NyTmRXcHJzRnIreHRMSVFSV0oxSVZub2UzSzFtdFMz?=
- =?utf-8?B?S3kwSzdydTdXNjRYQ01hTVpSaVFaY0ZIbGF1REttWFVtTTVGUGtHeWVuak5O?=
- =?utf-8?B?bFhTR1N4U3BWRFMxRFRPbXowWjhwYms4SHNvNjEzUzFVWmJHSGhpNFZaTnNn?=
- =?utf-8?B?amRwY0UvSUdJdVZiMm5hSWZsWlh4Y0ZNUFlnZTNsaXF0NmZzQ1dSL0xoVmlu?=
- =?utf-8?B?cnMza0llTEEwbVQwRXBZaHdyQWMrQW4xM3VQWWZva2EwbWUzMWNRTTlWbSth?=
- =?utf-8?B?MlozVjZRNEV4ZlZRK01oSS9SdS9wM1dLVDRxZElZeVVKc0IwY3pnWUF1NGVy?=
- =?utf-8?B?TUxad3hFOGtXVmF5RjZWMGdIc0Q4a2FrVmZYaGxoTHdjVGNZczVBWXd3OFNm?=
- =?utf-8?B?eDdSaWJYeFh2VnN5aDRGN0dmRHM0bExiZGhzNCsrTVVLK1loanBOd2NySlo3?=
- =?utf-8?B?MXhWdXViUmZMc25TMzZWQlNrdzF4d0VmTTErWS9pL045VEtOTTgyOHFpUTJ0?=
- =?utf-8?Q?FvYN0aBn+xFDng1iOgCuq/Y3h2M02DcfpPZRbpehL+4Ui?=
-X-MS-Exchange-AntiSpam-MessageData-1: 1UuidzMkOz5spA==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SVFxbVRjVGlxWUNzRGFSeUs1WlgrbkpwKzhmdVNWaytFMDVGTTZvb09FWDcy?=
+ =?utf-8?B?dzhrTmF6b05kTEIzQmVzY3lFUzlFbGFZK011ZGRHQThHMUd0RjJpcWxYc0ZB?=
+ =?utf-8?B?OHBPdzVKZVNPblpSSXcyNHFubldXUUVXYWNRVndwVFJHM2tqL3ZHOU1OVTNI?=
+ =?utf-8?B?Z3FhaEZzb3dtRkJkM01CYUlsU3g4T3ZoSlF3dnphbVNVMUhBZHFIeDFwQzJ4?=
+ =?utf-8?B?S2xTaCsreFFKYXZKY3VsRVgwV1Nzb1hVZkswcG9jTGhKZTdBUVFKdCtBRkxu?=
+ =?utf-8?B?UTdYY0FUc2FsWWRMVVZ4WTNtYjd4QWRxVE9UNFF3MGJwK3k2Zmw5eG1Icmdw?=
+ =?utf-8?B?d291VFIycU9FWk9nd011NFM5TGxoTUVKdnRabUttQStGVlhxZGlKZ2RTcjAy?=
+ =?utf-8?B?MFQxVndKVCthdVo5TkVNSWJGSHphdUZxNDFucTVRbXB4dnkyWjdnNS9GREpj?=
+ =?utf-8?B?WVg3OGJ6L2lzQ0dlckJjaUI2MkZiOUtrYmhrWjR5eUdZYnUxOHNxVU5RVGlG?=
+ =?utf-8?B?dkVvZjlFNFVGS1Y3NytZQWxOOGNGQXZuSXlSeWlVUndFSVRORjd2YzA1K2Fo?=
+ =?utf-8?B?UTVhKzZTYjk0N2UvVVlaOUlIa2FUV1Z1bFJ5VlV2dFdNb0xiSmJxb0FQVmhH?=
+ =?utf-8?B?L3NkWkhDSG5QYWJEY0Z1RTRzYkN5Rk1adC9seWxGR1FTNFpVQzZoVzdGaXBO?=
+ =?utf-8?B?YU45Y09xRzlSTXBvOVZoYm9RTUh0Mlord1JhWHpUdDc1YU5FYWVFN3Fid3J6?=
+ =?utf-8?B?TWwxQjlhZlRpN1FkU3lKMnlBcURJYTA4RVhra1k3bU9SQWRoWUtDQ3lwOThx?=
+ =?utf-8?B?Q0YvMWNJQWxqMjhmNyt4VUY0bENvSFBrWW4zTTdrRERTbWVBZ1hhSy94ZmFi?=
+ =?utf-8?B?eUVPUGlzMFNlS2c4b081QVNYSzdHNk1QN3AzUzVYMkYzVUplTndOYjhoSnBj?=
+ =?utf-8?B?QUlLeVlKUGhuR2pqZFFiakpZdXRjZjgycHFlZlpxL3dta2dRazVhaXVYUVFI?=
+ =?utf-8?B?M2h6bXRLeHdiRXlPN3FCek8xSUJTMDh0QkozanVwZGZGV1p0R1ZFaFJLeFNO?=
+ =?utf-8?B?eGRERFdlaXIzN1JGQ1BsQVFzTEVod0ZZRlV6RDIxS2RRVXhUcFA1UFdQdHVD?=
+ =?utf-8?B?aDF3WStxVWxkeU0zeSs4NGRqanBublgwNG0xdkpwYkg5ZnhkcEVNRS9BNTlZ?=
+ =?utf-8?B?bjJsVHA3aDcxZ0paaWJTWWhYYXlYY2R6NVY0SEZQTUxQYTNkK3JHM3JOQllE?=
+ =?utf-8?B?OFVMdUxaeHVSRXpJZE80ZE9YYUxjY0JHMGpCZnR0M0x0ZnNoSmp5cEpWK1Nu?=
+ =?utf-8?B?em5hK2F1NCtBekpNL1lDQkpaMmlYQ0tXeHlrZ2JEblhITHZVZWhrTzNEWHNJ?=
+ =?utf-8?B?eW8rZ3AwaFg1WTkxWU5jYk1JUis2S05VSWllT093dExEMXp1akdxVldWRGU3?=
+ =?utf-8?B?YklhWEV2ZDQzbXcrcmJ4SmZaUEVmYkJIS21rUFFDTkdDSXZVcnFvaTVQcHRp?=
+ =?utf-8?B?alRBUHJSNHo1ei85bFZCYWxVWnVpOWZvVUJaSWU5NVp6ZGdZaWFScVVOZUl5?=
+ =?utf-8?B?THNzeFp2QVc0WmYxRFNCTlpLaXlKNTUzY2NBbU1JWkFRN0N3cFN3WlZkK0hD?=
+ =?utf-8?B?RjVTZU5Hb0ZnY2dZZ1pENmRpM2VoWFZSd3BCV3dCU3VVSHNsREw1dXFmZVhp?=
+ =?utf-8?B?R0UrcUtoYUppK2RReDBER1llaVRnTVlaOUt2Q2hrQUJzWDJuV3JOMkhiRlc5?=
+ =?utf-8?B?alVVNHZlMVlHa09OakFxWkNhMXpYQVZOVlY3YWtEOVZoZjkzb01XUHkrSUM2?=
+ =?utf-8?B?Q1VoQXhKclRvTnhtYTcxaitZZk1EQ1ZtN05jY1Q0UTVEZFZLcHNTNUhiS3pD?=
+ =?utf-8?B?QlAweU5tSkxNTVRmcmM1c2MwcmRtMGR1and0NDU2LzNjRnpZVGxrb0w2eVZ4?=
+ =?utf-8?B?MlJhWU8xa2ZMNENHYmNTSUNCWXRiTktOTzRJLzIwdlhibHhyTzIyV2ZFV2Rw?=
+ =?utf-8?B?ckNyRFJaRERGaFlTcFFzakZXRUxkdi9Md0ZDVDFJdFRBcmdTT0FTTzhDWDlJ?=
+ =?utf-8?B?M2V4c0hKT1N0RjcrcFNlTkt3aDJ3dTlpb3NRMEVFSGcwUklMQ2tKT3pncGlC?=
+ =?utf-8?B?endRRjJmcko1RFpZZE5pbTJNcTFmTXNsRzh0TlBEY01YUUxNVnM0eE4xT1Ar?=
+ =?utf-8?B?V20wMXlrWmhqZVkwNVJaUDFmd2FCcVdKeEk4dVhLdVJEQVRRcDRPeklxK2Q3?=
+ =?utf-8?B?MGtFeGtlcW1KWWhEZkk1QTF3Y0t6ckxkR0U0VEtIdlpDN3VMakNiK1oxK05o?=
+ =?utf-8?B?MDRoclBoai9FOWRRTnFRUXhPZTBhbUNTZTNWdFVYVGYvK2RscnQ5c242TnRx?=
+ =?utf-8?Q?jnDWfaIZdbZYpiEH3JuPgWyxRTKNflMEmVflohiydRY+M?=
+X-MS-Exchange-AntiSpam-MessageData-1: Wto1wJDim5N0pg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05de52a0-8b36-4367-c019-08df51364d90
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8776988f-ba57-400d-0a21-08df51364f1a
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:09:38.3026 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:09:40.8745 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1IWvDG2iw5ucoHS4p5G2O8S6Wr4bFWNvWM3eGOWVcoBHM6ygz2hLF/9Q6j9jTGhgHYt8CYufBwCx/bNdpbV7Tw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: fUmXfEZU1GoktC6Lo1WsDh3OAihlh76sejvgHAywovbEHujSPn9OBlmA+L3Fx9b9hFWSCfeVnlmBGzavAC34Fw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB999073
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -149,52 +150,406 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It is useful to be able to build keys as constants, which the `From`
-implementation does not allow. Add a const `new` constructor and use it
-where relevant.
+From: John Hubbard <jhubbard@nvidia.com>
 
+The r000 boot protocol replaces the system-info, registry and
+static-info RPC commands with one GMC command, GSP_INIT, whose payload
+is an NVKV stream of key-value pairs. GSP-RM answers it once it has
+finished starting, with the static GPU configuration.
+
+Nova-core has the NVKV codec and the GSP_INIT schemas. It has no code
+that fills the request schema in from the PCI device, and no code that
+decodes the reply into the static configuration type that the boot
+sequence returns.
+
+Add the GSP_INIT command, whose variable payload is the encoded request,
+and decode its reply into the static configuration type, so that the
+rest of the driver reads the same configuration whichever firmware
+reported it.
+
+The request carries the registry keys that the r570 registry command
+sends, and it reports the architecture that the kernel is built for.
+
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+[acourbot: declare `REGISTRY_ENTRIES` as const `Key`s.]
+[acourbot: avoid double-copy in `read`.]
+[acourbot: use `CStr` in `RegKey::new`.]
+[acourbot: return fixed-size arrays from `GspInitResponse`.]
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/nvkv.rs | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/gpu/nova-core/gsp/commands.rs     |   3 +
+ drivers/gpu/nova-core/gsp/commands/gmc.rs | 133 +++++++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/fw/commands.rs  | 155 +++++++++++++++++++++++++++---
+ 3 files changed, 279 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gsp/nvkv.rs
-index f81a9e60d89c..20015b5b0509 100644
---- a/drivers/gpu/nova-core/gsp/nvkv.rs
-+++ b/drivers/gpu/nova-core/gsp/nvkv.rs
-@@ -50,17 +50,22 @@ impl<T, const KEY_ID: KeyId, As> Key<T, KEY_ID, As> {
-     /// The maximum size in bytes we allow to materialize on the stack while
-     /// encoding or decoding a [`Key`]. This is checked at compile time.
-     const MAX_STACK_SIZE: usize = 32;
+diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
+index 91f63f704e55..b48cf30978cf 100644
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -1,6 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ 
++// The r570 firmware does not use GMC.
++#[expect(dead_code)]
++pub(crate) mod gmc;
+ pub(crate) mod rpc;
+ 
+ use core::{
+diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+new file mode 100644
+index 000000000000..f74ada78f7ac
+--- /dev/null
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 +
-+    /// Create a new [`Key`] from `value`.
-+    pub(crate) const fn new(value: T) -> Self {
-+        Self(value, PhantomData)
++//! GMC (GPU Management Controller) API commands.
++
++use core::convert::Infallible;
++
++use kernel::{
++    device,
++    pci,
++    prelude::*,
++    time::Delta,
++    transmute::AsBytes, //
++};
++
++use crate::{
++    gpu::Chipset,
++    gsp::{
++        cmdq::gmc::{
++            CommandToGsp,
++            MessageFromGsp, //
++        },
++        commands::GspStaticInfo,
++        fw::{
++            commands::{
++                GspInitRequest,
++                GspInitResponseSchema, //
++            },
++            GmcCommandId, //
++        },
++        nvkv::{
++            Decoder,
++            Encodable,
++            Encoder,
++            Schema,
++            UnknownKeyPolicy, //
++        },
++    },
++    sbuffer::SBufferIter,
++};
++
++/// The `GSP_INIT` command, which carries the system information and registry keys to GSP-RM.
++///
++/// GSP-RM answers it with the static GPU configuration once it has finished starting.
++pub(crate) struct GspInit {
++    /// The NVKV-encoded request.
++    payload: KVVec<u64>,
++}
++
++impl GspInit {
++    /// Builds the request for `pdev`.
++    ///
++    /// # Errors
++    ///
++    /// - `ENOMEM` if the request or the encoder buffer cannot be allocated.
++    pub(crate) fn new(pdev: &pci::Device<device::Bound>, chipset: Chipset) -> Result<Self> {
++        let mut encoder = Encoder::new();
++        GspInitRequest::new(pdev, chipset)?.encode(&mut encoder)?;
++
++        Ok(Self {
++            payload: encoder.finish(),
++        })
 +    }
- }
- 
- impl<T, const KEY_ID: KeyId, As> From<T> for Key<T, KEY_ID, As> {
-     fn from(value: T) -> Self {
--        Self(value, PhantomData)
-+        Self::new(value)
++
++    /// Returns the request as the bytes that the GSP reads.
++    fn payload_bytes(&self) -> &[u8] {
++        AsBytes::as_bytes(self.payload.as_slice())
++    }
++}
++
++impl CommandToGsp for GspInit {
++    const COMMAND: GmcCommandId = GmcCommandId::GspInit;
++    /// Largest reply that the driver accepts, in bytes.
++    const MAX_REPLY_SIZE: u32 = 48 * 1024;
++    /// `GspInit` can take longer than 5 seconds to complete on some SKUs.
++    const COMPLETION_TIMEOUT: Delta = Delta::from_secs(15);
++    type Command = ();
++    type Reply = GspStaticInfo;
++    type InitError = Infallible;
++
++    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
++        pin_init::init_zeroed()
++    }
++
++    fn variable_payload_len(&self) -> usize {
++        self.payload_bytes().len()
++    }
++
++    fn init_variable_payload(
++        &self,
++        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
++    ) -> Result {
++        dst.write_all(self.payload_bytes())
++    }
++}
++
++impl MessageFromGsp for GspStaticInfo {
++    type InitError = Error;
++
++    /// Decodes the `GSP_INIT` reply, an NVKV stream, into the static configuration.
++    ///
++    /// # Errors
++    ///
++    /// - `EINVAL` if the payload is not a whole number of NVKV words, if the stream is malformed
++    ///   or omits a required key, or if GSP-RM reported no framebuffer region.
++    /// - `ENOMEM` if the words or the decoded regions cannot be allocated.
++    fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Self> {
++        let mut words = KVVec::new();
++        while !payload.is_empty() {
++            let mut word = [0u8; size_of::<u64>()];
++            payload.read_exact(&mut word)?;
++            words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
++        }
++
++        let decoder = Decoder::new(&words, UnknownKeyPolicy::Ignore);
++        let mut schema = KBox::init(GspInitResponseSchema::init(), GFP_KERNEL)?;
++        let reply = KBox::try_init(decoder.decode(&mut *schema)?, GFP_KERNEL)?;
++
++        let mut usable_fb_regions = KVec::new();
++        for region in reply.usable_fb_regions() {
++            usable_fb_regions.push(region, GFP_KERNEL)?;
++        }
++
++        Ok(GspStaticInfo {
++            gpu_name: reply.gpu_name(),
++            gpu_short_name: reply.gpu_short_name(),
++            gpu_gid: reply.gpu_gid(),
++            bar1_pde_base: reply.bar1_pde_base(),
++            usable_fb_regions,
++            total_fb_end: reply.total_fb_end().ok_or(EINVAL)?,
++        })
++    }
++}
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 76f8d4a75562..c7f544775ce9 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -331,6 +331,25 @@ fn from(value: HostArch) -> Self {
      }
  }
  
- impl<'a, T, const KEY_ID: KeyId, As, const N: usize> From<&'a [T; N]> for Key<&'a [T], KEY_ID, As> {
-     fn from(value: &'a [T; N]) -> Self {
--        Self(&value[..], PhantomData)
-+        Self::new(&value[..])
++impl HostArch {
++    /// Returns the variant that names the architecture for which this kernel is built.
++    fn host() -> Self {
++        if cfg!(target_arch = "x86_64") {
++            Self::X86_64
++        } else if cfg!(target_arch = "aarch64") {
++            Self::Aarch64
++        } else if cfg!(all(target_arch = "powerpc64", target_endian = "little")) {
++            Self::Ppc64le
++        } else if cfg!(target_arch = "arm") {
++            Self::Arm
++        } else if cfg!(target_arch = "riscv64") {
++            Self::Riscv64
++        } else {
++            Self::None
++        }
++    }
++}
++
+ nvkv_encode! {
+     /// A GSP registry entry.
+     struct RegKey {
+@@ -339,6 +358,18 @@ struct RegKey {
      }
  }
  
++impl RegKey {
++    /// Creates a registry entry.
++    ///
++    /// GSP-RM counts the NUL terminator in the encoded name length.
++    const fn new(key_name: &'static CStr, key_value: u32) -> Self {
++        Self {
++            key_name: Key::new(key_name.to_bytes_with_nul()),
++            key_value: Key::new(key_value),
++        }
++    }
++}
++
+ impl Encodable for KVVec<RegKey> {
+     fn encode(&self, encoder: &mut Encoder) -> Result {
+         for regkey in self {
+@@ -362,10 +393,7 @@ struct VfInfo {
+ 
+ nvkv_encode! {
+     /// Payload of the `GSP_INIT` command.
+-    // TODO: expect() doesn't work here before rustc 1.97.0
+-    // https://github.com/rust-lang/rust/pull/154377
+-    #[allow(dead_code)]
+-    struct GspInitRequest {
++    pub(crate) struct GspInitRequest {
+         pci_device_id: Key<u32, 0x0001>,
+         pci_sub_device_id: Key<u32, 0x0002>,
+         pci_revision_id: Key<u32, 0x0003>,
+@@ -406,15 +434,55 @@ fn new(dev: &pci::Device<device::Bound>) -> Self {
+     }
+ }
+ 
++/// Registry entries that the driver sends to GSP-RM on every boot.
++const REGISTRY_ENTRIES: [RegKey; 3] = [
++    // Enables PCI secondary bus reset.
++    RegKey::new(c"RMSecBusResetEnable", 1),
++    // Makes GSP-RM preserve PCI configuration registers across any PCI reset.
++    RegKey::new(c"RMForcePcieConfigSave", 1),
++    // Lets GSP-RM boot when the PCI device id is absent from its product name database.
++    RegKey::new(c"RMDevidCheckIgnore", 1),
++];
++
++impl GspInitRequest {
++    /// Creates the request for `dev`.
++    ///
++    /// The registry keys are [`REGISTRY_ENTRIES`].
++    ///
++    /// # Errors
++    ///
++    /// - `ENOMEM` if the registry list cannot be allocated.
++    pub(crate) fn new(dev: &pci::Device<device::Bound>, chipset: Chipset) -> Result<Self> {
++        let mut regkeys = KVVec::new();
++        for entry in REGISTRY_ENTRIES {
++            regkeys.push(entry, GFP_KERNEL)?;
++        }
++
++        let mirror = chipset.pci_config_mirror_range();
++        let device_id = (u32::from(dev.device_id()) << 16) | u32::from(dev.vendor_id().as_raw());
++        let sub_device_id =
++            (u32::from(dev.subsystem_device_id()) << 16) | u32::from(dev.subsystem_vendor_id());
++
++        Ok(Self {
++            pci_device_id: device_id.into(),
++            pci_sub_device_id: sub_device_id.into(),
++            pci_revision_id: u32::from(dev.revision_id()).into(),
++            pci_config_mirror_base: mirror.start.into(),
++            pci_config_mirror_size: (mirror.end - mirror.start).into(),
++            host_arch: HostArch::host().into(),
++            bus_device_func: u64::from(DomainBusDevice::new(dev)).into(),
++            regkeys,
++            vf_info: None,
++        })
++    }
++}
++
+ // Decode:
+ 
+ // Should decode with UnknownKeyPolicy::Ignore.
+ nvkv_decode! {
+     /// Schema for the `GSP_INIT` response.
+-    // TODO: expect() doesn't work here before rustc 1.97.0
+-    // https://github.com/rust-lang/rust/pull/154377
+-    #[allow(dead_code)]
+-    struct GspInitResponseSchema => GspInitResponse {
++    pub(crate) struct GspInitResponseSchema => GspInitResponse {
+         gpu_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }, 0x2000>,
+         gpu_short_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }, 0x2001>,
+         gpu_gid: TruncatingArray<u8, { GspStaticInfo::GID_LEN }, 0x2002>,
+@@ -425,10 +493,7 @@ struct GspInitResponseSchema => GspInitResponse {
+ }
+ 
+ /// Payload of the `GSP_INIT` response.
+-// TODO: expect() doesn't work here before rustc 1.97.0
+-// https://github.com/rust-lang/rust/pull/154377
+-#[allow(dead_code)]
+-struct GspInitResponse {
++pub(crate) struct GspInitResponse {
+     gpu_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
+     gpu_short_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
+     gpu_gid: ArrayVec<u8, { GspStaticInfo::GID_LEN }>,
+@@ -437,6 +502,72 @@ struct GspInitResponse {
+     vmmu_segment_size: u64,
+ }
+ 
++/// Copies `src` to the start of a zero-initialized array.
++fn zero_padded_array<const N: usize>(src: &ArrayVec<u8, N>) -> [u8; N] {
++    let mut dst = [0u8; N];
++    // PANIC: `src.len()` never exceeds `N` per the invariant of `ArrayVec`.
++    dst[..src.len()].copy_from_slice(src);
++    dst
++}
++
++impl GspInitResponse {
++    /// Tag of a general-purpose region. Any other tag marks a region that GSP-RM reserves for the
++    /// use that the tag names.
++    const FB_REGION_TAG_NONE: u32 = 0;
++
++    /// Returns the GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_NAME_LEN`] bytes.
++    pub(crate) fn gpu_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
++        zero_padded_array(&self.gpu_name)
++    }
++
++    /// Returns the short GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_NAME_LEN`] bytes.
++    pub(crate) fn gpu_short_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
++        zero_padded_array(&self.gpu_short_name)
++    }
++
++    /// Returns the SHA-1 based GPU identifier (GID), zero-padded to [`GspStaticInfo::GID_LEN`]
++    /// bytes.
++    pub(crate) fn gpu_gid(&self) -> [u8; GspStaticInfo::GID_LEN] {
++        zero_padded_array(&self.gpu_gid)
++    }
++
++    /// Returns an iterator over the FB regions from which the driver may allocate: the
++    /// general-purpose regions that are not protected and that support both compression and
++    /// isochronous access.
++    pub(crate) fn usable_fb_regions(&self) -> impl Iterator<Item = Range<u64>> + '_ {
++        self.fb_regions.iter().filter_map(|region| {
++            if region.limit >= region.base
++                && region.tag == Self::FB_REGION_TAG_NONE
++                && !region.flags.protected()
++                && region.flags.support_compressed()
++                && region.flags.support_iso()
++            {
++                region.limit.checked_add(1).map(|end| region.base..end)
++            } else {
++                None
++            }
++        })
++    }
++
++    /// Returns the exclusive end of the FB physical address space, which spans every region
++    /// including the ones that [`Self::usable_fb_regions`] leaves out.
++    ///
++    /// Returns `None` if no region that GSP-RM reported has a limit at or above its base.
++    pub(crate) fn total_fb_end(&self) -> Option<u64> {
++        self.fb_regions
++            .iter()
++            .filter(|region| region.limit >= region.base)
++            .map(|region| region.limit)
++            .max()?
++            .checked_add(1)
++    }
++
++    /// Returns the BAR1 page directory entry base address.
++    pub(crate) fn bar1_pde_base(&self) -> u64 {
++        self.bar1_pde_base
++    }
++}
++
+ nvkv_decode! {
+     /// Schema for one FB region of the `GSP_INIT` response.
+     struct FbRegionSchema => FbRegion {
 
 -- 
 2.56.1
