@@ -2,81 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B01606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBA9606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RT26OWIQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA33E10E703;
-	Thu,  3 Dec 2026 13:13:35 +0000 (UTC)
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com
- [210.118.77.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F29E10E703
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:13:29 +0000 (UTC)
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
- by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id
- 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
- Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com
- 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
- s=mail20170921; t=1796303607;
- bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
- h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
- b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
- lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
- 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
- eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
- 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
- Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
- eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
- 20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
- Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
-Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
-Date: Thu, 3 Dec 2026 14:13:21 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
- <catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
- <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
- <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
- <sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
- Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
- Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
- <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
- <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 726BF1128A2;
+	Thu,  3 Dec 2026 13:23:23 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C071112873
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:23:16 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 2DED140320;
+ Thu,  3 Dec 2026 13:23:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06661F000C1;
+ Thu,  3 Dec 2026 13:23:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796304196;
+ bh=uFEcd3WiC+munrFJLAnrD1alGkYc9GF/Gp/+d+nYIUM=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=RT26OWIQ3t1B2g9fyh9G70RrgJyyNcpEFghTs/RNefMyhPSFOh06rNTg9/wUlLRAS
+ BDVep+ArMF9JZSB9iSFZnK0T0eu02LpJ/iYVKXq1oPrPJOjqySEDIx8hZ5xJ8shiHv
+ KuQU3DMvIIu4N0A8kGWsjWAu+pC/SrkM4stqSjzZE0hkR21D1o9QOoKr0ERmwV5zL3
+ Li3SxRy4Uhccx4IgccF4HP39fF8Fdl9T9CZfUn3NCFQEWJioIULA09zcigLq2YCUoX
+ IX/WBQ9WMvH9+uW2nIBYfKD32Hchkavq9JrQVDWm+jJj2aj28KMJIG+jU67atEDR86
+ bnczPfwvTsA7g==
+Message-ID: <sashiko-outbox-247851@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/15] gpu: nova-core: switch to the r000 GSP firmware
+To: "Alexandre Courbot" <acourbot@nvidia.com>,
+ "Danilo Krummrich" <dakr@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>,
+ "Maxime Ripard" <mripard@kernel.org>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
+Cc: "John Hubbard" <jhubbard@nvidia.com>,
+ "Alistair Popple" <apopple@nvidia.com>, "Timur
+ Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
+ Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261203-b4-r000-switch-v1-12-b1463ec6dae2@nvidia.com>
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-12-b1463ec6dae2@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:23:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,298 +66,298 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
-> Confidential-computing shared DMA allocations require CMA backing memory
-> to be aligned to the architecture shared-memory granule. Passing explicit
-> alignment orders through the DMA allocation stack exposes this derived
-> constraint to callers and requires separate preferred and mandatory values.
->
-> The DMA core already records whether an allocation needs shared backing in
-> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
-> entry points and derive the mandatory alignment there before calling CMA.
-> Preserve the existing alignment clamping for ordinary allocations, while
-> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
-> callers can fall back to the page allocator.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] nova-core: missing element_len check in wait_for_msg() causes
+  panic
+- [Medium] gpu: nova-core: 1us BAR0 MMIO busy-wait polling storm in cmdq
+- [Medium] nova-core: wait_for_msg() does not bound element_len()
+  against readable area
+- [Medium] gpu: nova-core: unfulfilled expect(dead_code) in
+  nvkv/encode.rs
+- [Low] gpu: nova-core: dma_mb(Full) used instead of mb(Full) for MMIO
+  ordering
+--
 
-Do we really need to pass the information about required alignment to every
-low-level allocator? I think that all low-level allocator obey the common rule
-that the buffer is aligned to the nearest power-of-2 larger/equal to the
-requested size.
+commit b84d5985668cf177648c64b977c82247b207c333
+Author: John Hubbard <jhubbard@nvidia.com>
 
-IMHO it would be much easier to ensure that the caller simply aligns the
-requested buffer size to the shared-memory granule size?
+gpu: nova-core: switch to the r000 GSP firmware
 
+This commit switches nova-core's GSP bindings, message queue transport,
+boot sequence, and shutdown path from the r570 firmware interface to r000,
+moving queue pointers to BAR0 registers and replacing the r570 boot and
+shutdown RPC commands with GMC commands.
 
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  arch/arm/mm/dma-mapping.c   |  5 ++--
->  drivers/iommu/dma-iommu.c   |  2 +-
->  include/linux/dma-map-ops.h |  9 +++----
->  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
->  kernel/dma/direct.c         |  2 +-
->  kernel/dma/ops_helpers.c    |  2 +-
->  kernel/dma/pool.c           |  2 +-
->  kernel/kexec_file.c         |  3 ++-
->  8 files changed, 50 insertions(+), 22 deletions(-)
->
-> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
-> index fb2eb0ed7bb8..22888880b832 100644
-> --- a/arch/arm/mm/dma-mapping.c
-> +++ b/arch/arm/mm/dma-mapping.c
-> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
->  	struct page *page;
->  	void *ptr = NULL;
->  
-> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
-> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
-> +					 gfp & __GFP_NOWARN);
->  	if (!page)
->  		return NULL;
->  
-> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
->  		unsigned long order = get_order(size);
->  		struct page *page;
->  
-> -		page = dma_alloc_from_contiguous(dev, count, order,
-> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
->  						 gfp & __GFP_NOWARN);
->  		if (!page)
->  			goto error;
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932..2d2781910740 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
->  	struct page *page = NULL;
->  	void *cpu_addr;
->  
-> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
-> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
->  	if (!page) {
->  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
->  		if (!cpu_addr)
-> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
-> index afaf2c12189b..7a83942a10f3 100644
-> --- a/include/linux/dma-map-ops.h
-> +++ b/include/linux/dma-map-ops.h
-> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
->  		phys_addr_t limit, struct cma **res_cma, bool fixed);
->  
->  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
-> -				       unsigned int order, bool no_warn);
-> +		unsigned int order, unsigned long attrs, bool no_warn);
->  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
->  				 int count);
-> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
-> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-> +				  gfp_t gfp, unsigned long attrs);
->  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
->  
->  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
-> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
->  	return -ENOSYS;
->  }
->  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-> -		size_t count, unsigned int order, bool no_warn)
-> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
->  {
->  	return NULL;
->  }
-> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
->  }
->  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
->  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-> -		gfp_t gfp)
-> +		gfp_t gfp, unsigned long attrs)
->  {
->  	return NULL;
->  }
-> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-> index 90937dc7c627..cb777c71ee38 100644
-> --- a/kernel/dma/contiguous.c
-> +++ b/kernel/dma/contiguous.c
-> @@ -39,6 +39,7 @@
->  
->  #include <asm/page.h>
->  
-> +#include <linux/cc_shared.h>
->  #include <linux/memblock.h>
->  #include <linux/err.h>
->  #include <linux/sizes.h>
-> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
->   * dma_alloc_from_contiguous() - allocate pages from contiguous area
->   * @dev:   Pointer to device for which the allocation is performed.
->   * @count: Requested number of pages.
-> - * @align: Requested alignment of pages (in PAGE_SIZE order).
-> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
-> + * @attrs: DMA allocation attributes.
->   * @no_warn: Avoid printing message about failed allocation.
->   *
->   * This function allocates memory buffer for specified device. It uses
->   * device specific contiguous memory area if available or the default
->   * global one. Requires architecture specific dev_get_cma_area() helper
->   * function.
-> + *
-> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
-> + * shared-allocation attribute requires at least the architecture shared
-> + * granule alignment and fails if that exceeds the CMA alignment limit.
->   */
->  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
-> -				       unsigned int align, bool no_warn)
-> +		unsigned int align, unsigned long attrs, bool no_warn)
->  {
-> -	if (align > CONFIG_CMA_ALIGNMENT)
-> -		align = CONFIG_CMA_ALIGNMENT;
-> +	unsigned int required_align = 0;
-> +
-> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
-> +		required_align = get_order(cc_shared_granule_size());
-> +
-> +	if (required_align > CONFIG_CMA_ALIGNMENT)
-> +		return NULL;
-> +
-> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
->  
->  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
->  }
-> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
->  	return cma_release(dev_get_cma_area(dev), pages, count);
->  }
->  
-> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
-> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
-> +				      unsigned int align)
->  {
-> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index fb474e5984a80..763dbe1f8fdb4 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+
+[ ... ]
+
+> @@ -82,14 +85,19 @@ pub(crate) fn boot(
+> =20
+>          dev_dbg!(pdev, "RISC-V active? {}\n", gsp_falcon.is_riscv_active=
+(),);
+> =20
+> -        hal.post_boot(&self, ctx, &gsp_fw)?;
 > -
->  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
->  }
->  
-> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
->   * @dev:   Pointer to device for which the allocation is performed.
->   * @size:  Requested allocation size.
->   * @gfp:   Allocation flags.
-> + * @attrs: DMA allocation attributes.
->   *
->   * tries to use device specific contiguous memory area if available, or it
->   * tries to use per-numa cma, if the allocation fails, it will fallback to
-> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
->   * there is no need to waste CMA pages for that kind; it also helps reduce
->   * fragmentations.
->   */
-> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
-> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-> +				  gfp_t gfp, unsigned long attrs)
->  {
-> +	unsigned int required_align = 0;
-> +	unsigned int align = get_order(size);
->  #ifdef CONFIG_DMA_NUMA_CMA
->  	int nid = dev_to_node(dev);
->  #endif
-> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
->  	/* CMA can be used only in the context which permits sleeping */
->  	if (!gfpflags_allow_blocking(gfp))
->  		return NULL;
-> +
-> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
-> +		required_align = get_order(cc_shared_granule_size());
-> +
-> +	if (required_align > CONFIG_CMA_ALIGNMENT)
-> +		return NULL;
-> +
-> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
->  	if (dev->cma_area)
-> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
-> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
-> +
->  	if (size <= PAGE_SIZE)
->  		return NULL;
->  
-> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
->  		struct cma *cma = dma_contiguous_numa_area[nid];
->  		struct page *page;
->  		if (cma) {
-> -			page = cma_alloc_aligned(cma, size, gfp);
-> +			page = cma_alloc_aligned(cma, size, gfp, align);
->  			if (page)
->  				return page;
->  		}
-> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
->  	if (!dma_contiguous_default_area)
->  		return NULL;
->  
-> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
-> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
->  }
->  
->  /**
-> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-> index 4d05817d6245..77ada1f92ca6 100644
-> --- a/kernel/dma/direct.c
-> +++ b/kernel/dma/direct.c
-> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
->  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
->  
->  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
-> -	page = dma_alloc_contiguous(dev, size, gfp);
-> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
->  	if (page) {
->  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
->  		    (allow_highmem || !PageHighMem(page)))
-> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
-> index 5cdf3f60cf47..11453e5ee0d3 100644
-> --- a/kernel/dma/ops_helpers.c
-> +++ b/kernel/dma/ops_helpers.c
-> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
->  	struct page *page;
->  	phys_addr_t phys;
->  
-> -	page = dma_alloc_contiguous(dev, size, gfp);
-> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
->  	if (!page) {
->  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
->  
-> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
-> index 5e8cf12e8222..088149b99103 100644
-> --- a/kernel/dma/pool.c
-> +++ b/kernel/dma/pool.c
-> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->  		pool_size = 1 << (PAGE_SHIFT + order);
->  		if (cma_in_zone(gfp))
->  			page = dma_alloc_from_contiguous(NULL, 1 << order,
-> -							 order, false);
-> +							 order, 0, false);
->  		if (!page)
->  			page = alloc_pages(gfp | __GFP_NOWARN, order);
->  	} while (!page && order-- > 0);
-> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
-> index b668ce8d68ee..5bcba818f046 100644
-> --- a/kernel/kexec_file.c
-> +++ b/kernel/kexec_file.c
-> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
->  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
->  		return -EPERM;
->  
-> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
-> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
-> +				      get_order(kbuf->buf_align), 0, true);
->  	if (!p)
->  		return -ENOMEM;
->  
+> -        // Wait until GSP is fully initialized.
+> -        commands::rpc::wait_gsp_init_done(&self.cmdq)?;
+> -
+> +        // GSP-RM answers `GSP_INIT` once it has finished starting, whic=
+h includes the
+> +        // load-and-execute events that it raises along the way.
+> +        let libos_dma_address =3D self.libos.dma_address();
+> +        let bootloader_app_version =3D gsp_fw.bootloader.app_version;
+>          let static_info =3D self
+>              .cmdq
+> -            .send_rpc_command(commands::rpc::GetGspStaticInfo)?;
+> +            .send_gmc_command(GspInit::new(pdev, chipset, ctx.vgpu.state=
+())?, |event| {
+> +                ctx.handle_load_exec_event(libos_dma_address, bootloader=
+_app_version, event)
+> +            })?
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+[Severity: Medium]
+Does calling GspInit::new() here make all non-test items in
+drivers/gpu/nova-core/gsp/nvkv/encode.rs live, leaving its module-level
+#![cfg_attr(not(CONFIG_KUNIT =3D "y"), expect(dead_code))] attribute
+unfulfilled?
 
+When CONFIG_KUNIT is n or m (including allmodconfig), rustc emits an
+unfulfilled_lint_expectations warning that fails the build under
+CONFIG_WERROR=3Dy.  Removing that attribute from nvkv/encode.rs resolves it.
+
+> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gs=
+p/cmdq.rs
+> index 10f6ddcf3eb52..f6bede6a77e7a 100644
+> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
+> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+
+[ ... ]
+
+> @@ -328,76 +332,73 @@ fn allocate_command(&mut self, size: usize, timeout=
+: Delta) -> Result<GspCommand
+>          })
+>      }
+> =20
+> -    // Returns the index of the memory page the GSP will write the next =
+message to.
+> -    //
+> -    // # Invariants
+> -    //
+> -    // - The returned value is within `0..MSGQ_NUM_PAGES`.
+> +    /// Returns the GSP's count of posted messages.
+>      fn gsp_write_ptr(&self) -> u32 {
+> -        let ptr =3D MsgqTxHeader::write_ptr(io_project!(self.mem, .gspq.=
+tx)) % MSGQ_NUM_PAGES;
+> +        // ORDERING: `readl` ends in a read barrier, which orders this r=
+ead before the data reads
+> +        // that follow it.
+> +        let ptr =3D u32::from(self.bar.read(regs::NV_PGSP_MSGQ_HEAD::at(=
+0)).val());
+> =20
+> -        // ORDERING: LOAD->LOAD ordering needed to order `gsp_write_ptr`=
+ read before data read.
+> -        dma_mb(Read);
+> +        // Ignore out-of-range reads (e.g. a register zeroed while GSP-R=
+M is suspended).
+> +        if ptr.wrapping_sub(self.cpu_read_ptr) > MSGQ_NUM_PAGES {
+> +            return self.last_gsp_write_ptr.get();
+> +        }
+> =20
+> +        self.last_gsp_write_ptr.set(ptr);
+>          ptr
+>      }
+
+[Severity: Medium]
+Does moving gsp_write_ptr() and gsp_read_ptr() from coherent RAM to BAR0
+MMIO reads turn the 1-microsecond read_poll_timeout() loops in
+wait_for_msg() and allocate_command() into a non-sleeping MMIO polling
+storm?
+
+fsleep() uses udelay() for intervals up to 10 microseconds, so
+Delta::from_micros(1) busy-spins without yielding while issuing non-posted
+BAR0 readl() transactions for up to 15 seconds during GspInit boot and 5
+seconds on other waits.  On PREEMPT_NONE or PREEMPT_VOLUNTARY kernels this
+pegs the calling CPU at 100% while flooding the GPU BAR0 interface.
+
+In addition, allocate_command() calls driver_write_area() immediately
+after read_poll_timeout() succeeds on driver_write_area_size(), issuing a
+redundant BAR0 read and barrier on every command send.
+
+> +    /// Returns the GSP's count of consumed commands.
+>      fn gsp_read_ptr(&self) -> u32 {
+> -        let ptr =3D MsgqRxHeader::read_ptr(io_project!(self.mem, .gspq.r=
+x)) % MSGQ_NUM_PAGES;
+> +        let ptr =3D u32::from(self.bar.read(regs::NV_PGSP_QUEUE_TAIL::at=
+(0)).address());
+> =20
+> -        // ORDERING: LOAD->STORE ordering needed to order `gsp_read_ptr`=
+ read before data write.
+> +        // ORDERING: the data writes that follow must not pass this read=
+. `readl` orders only the
+> +        // reads that follow it, so the writes need a full barrier.
+>          dma_mb(Full);
+
+[ ... ]
+
+> +    /// Releases `elem_count` more elements of the message queue to the =
+GSP.
+>      fn advance_cpu_read_ptr(&mut self, elem_count: u32) {
+> -        // ORDERING: LOAD->STORE ordering needed to order `cpu_read_ptr`=
+ write after data read.
+> -        dma_mb(Full);
+> +        self.cpu_read_ptr =3D self.cpu_read_ptr.wrapping_add(elem_count);
+> =20
+> -        let rx =3D io_project!(self.mem, .cpuq.rx);
+> -        let rptr =3D MsgqRxHeader::read_ptr(rx).wrapping_add(elem_count)=
+ % MSGQ_NUM_PAGES;
+> -        MsgqRxHeader::set_read_ptr(rx, rptr)
+> -    }
+> +        // ORDERING: the data reads must complete before this write rele=
+ases the slots to the GSP.
+> +        // `writel` orders only the writes before it, so the reads need =
+a full barrier.
+> +        dma_mb(Full);
+> =20
+> -    // Returns the index of the memory page the CPU can write the next c=
+ommand to.
+> -    //
+> -    // # Invariants
+> -    //
+> -    // - The returned value is within `0..MSGQ_NUM_PAGES`.
+> -    fn cpu_write_ptr(&self) -> u32 {
+> -        MsgqTxHeader::write_ptr(io_project!(self.mem, .cpuq.tx)) % MSGQ_=
+NUM_PAGES
+> +        self.bar.write(
+> +            Array::at(0),
+> +            regs::NV_PGSP_MSGQ_TAIL::zeroed().with_val(self.cpu_read_ptr=
+),
+> +        );
+>      }
+
+[Severity: Low]
+Should gsp_read_ptr() and advance_cpu_read_ptr() use mb(Full) instead of
+dma_mb(Full) now that the pointers live in BAR0 MMIO registers?
+
+Per Documentation/memory-barriers.txt, dma_*() barriers do not guarantee
+ordering with MMIO accesses.  While dma_mb() currently falls back to mb()
+or an equivalent barrier on supported architectures, using mb(Full)
+matches the kernel barrier contract.
+
+[ ... ]
+
+> @@ -643,23 +618,23 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<Gs=
+pMessage<'_>> {
+>          }
+>          .map(|(slice_1, slice_2)| (slice_1.as_flattened(), slice_2.as_fl=
+attened()))?;
+> =20
+> -        // Extract the `GspMsgElement`.
+> -        let (header, slice_1) =3D GspMsgElement::from_bytes_prefix(slice=
+_1).ok_or(EIO)?;
+> -
+> -        // Validate checksum after truncating the message to its exact l=
+ength.
+> -        if Cmdq::calculate_checksum(
+> -            SBufferIter::new_reader([header.as_bytes(), slice_1, slice_2=
+])
+> -                .take(header.msg_length()),
+> -        ) !=3D 0
+> -        {
+> -            dev_err!(&self.dev, "GSP receive: bad checksum\n");
+> -            return Err(EIO);
+> -        }
+> +        // Extract the `QueueElementHeader`.
+> +        let (header, slice_1) =3D QueueElementHeader::ref_from_prefix(sl=
+ice_1).map_err(|_| EIO)?;
+> =20
+> -        Ok(GspMessage {
+> -            header,
+> -            contents: (slice_1, slice_2),
+> -        })
+> +        header.validate().inspect_err(|_| {
+> +            dev_err!(&self.dev, "GSP receive: bad queue element header\n=
+");
+> +        })?;
+> +
+> +        // Cut the message slices down to the length that the queue elem=
+ent header declares.
+> +        let contents =3D
+> +            trim_message_slice((slice_1, slice_2), header.message_len())=
+.inspect_err(|_| {
+> +                dev_err!(
+> +                    &self.dev,
+> +                    "GSP receive: read area shorter than the message\n"
+> +                );
+> +            })?;
+> +
+> +        Ok(GspMessage { header, contents })
+>      }
+
+[Severity: High]
+Can a GSP queue element whose mctp_payload_size spans more slots than are
+currently readable panic the kernel in driver_read_area()?
+
+QueueElementHeader::validate() allows element_len() to exceed
+size_of::<QueueElementHeader>() + message_len() up to 16 pages, and
+wait_for_msg() only bounds message_len() via trim_message_slice().  If 1
+slot is readable (NV_PGSP_MSGQ_HEAD =3D=3D 1) and a message has
+nvdm_payload_size =3D=3D 64 with mctp_payload_size =3D=3D 8192 (element_cou=
+nt() =3D=3D
+2), consume_element() advances cpu_read_ptr to 2 past both
+NV_PGSP_MSGQ_HEAD and last_gsp_write_ptr.
+
+On the next driver_read_area() call, gsp_write_ptr() sees the wrapped
+difference exceed MSGQ_NUM_PAGES and falls back to last_gsp_write_ptr (1),
+so gspq_readable_slots() underflows to u32::MAX and
+io_project!(self.mem, .gspq.msgq.data[panic: ..before_len]) panics out of
+bounds.  Verifying that header.element_len() fits in the readable area in
+wait_for_msg() prevents this.
+
+[ ... ]
+
+> @@ -683,14 +659,25 @@ fn consume_element<R>(
+>          f: impl FnOnce(GspParsedMessage<'_>) -> R,
+>      ) -> Result<R> {
+>          let message =3D self.wait_for_msg(timeout)?;
+> -        let elem_count =3D u32::try_from(message.header.msg_length().div=
+_ceil(GSP_PAGE_SIZE))
+> -            .map_err(|_| {
+> -                dev_err!(&self.dev, "GSP receive: message length overflo=
+w\n");
+> -                EIO
+> -            })?;
+> +        let elem_count =3D message.header.element_count();
+
+[Severity: Medium]
+Can advancing cpu_read_ptr by element_count() here without first checking
+element_len() against the readable slots underflow gspq_readable_slots()
+and panic in driver_read_area() instead of returning EIO?
+
+Because wait_for_msg() only validates message_len() against the readable
+slices and QueueElementHeader is borrowed in place from coherent DMA
+memory via ref_from_prefix() across validate(), message_len(),
+element_count(), and nvdm_type(), a misframed or concurrently modified
+header can cause advance_cpu_read_ptr() to overtake last_gsp_write_ptr.
+Copying the 24-byte QueueElementHeader by value, validating element_len()
+against the readable area, and clamping gspq_readable_slots() to
+MSGQ_NUM_PAGES eliminates this panic path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-r000-sw=
+itch-v1-0-b1463ec6dae2@nvidia.com?part=3D12
