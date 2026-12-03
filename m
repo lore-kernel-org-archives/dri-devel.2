@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063D6606A335
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:04:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F354B606A681
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXOz10JP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK+R8B9Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 434621126AF;
-	Thu,  3 Dec 2026 00:04:04 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E7981126AE
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 00:03:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 616AE1126B0;
+	Thu,  3 Dec 2026 00:04:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A04A91126B0
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 00:04:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7502260EF1;
- Thu,  3 Dec 2026 00:03:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090E81F0092C;
- Thu,  3 Dec 2026 00:03:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 47817435E5;
+ Thu,  3 Dec 2026 00:04:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C01E1F00893;
+ Thu,  3 Dec 2026 00:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796256237;
- bh=jz1hufe+q2s82IJfumEoyrKSmzocNEAG6uKnFz/wFEA=;
+ s=k20260515; t=1796256258;
+ bh=zcIB/3SRxjGNeggG85xFSkPDT6r6nfjDMzONcFUJY3Q=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oXOz10JPqPLPimua443KSFawaUnogr8UTQoJngNTdv/i2/M0Ruh3tOITA3JYQ2i+b
- lPEoJHS/vo086Xk0G1kYxbEONArQhaOgOe84gUqRrYQ643NGNbaQyBX9qdJ4s5SsB8
- VHSuQTEBk5CLBqFbiTwDOZLPs9OsdRMdPEx8QnPzfHjWw/pY75u7rx9BaF8cCcl/30
- aNNlxoTom/vGXm9YluXpChCa52/DTA5ZQba57/3rjIk7KetNiz+zYXtji7N/5VFvuh
- /Ju0wIrrHx070n8XLqzMIyhVFbBGgXZQmL2H5nd+Mhk3ME5K0D0FA4yoJ2ni0h7Iyt
- ONdcBu8uNa/sw==
-Message-ID: <sashiko-outbox-246795@kernel.org>
+ b=WK+R8B9QK9h+NLvv1iKhsA25KIAjRkL5pm8f3fX5vIyO4TUckX62B/k9jrHBcMZeV
+ VM8WHbC+/lbV040XlyWNzo+IEskDP9jP5xdwGyMJ5GYlhRDuPmGJEvDBi0eZNnHZ6K
+ Y1qyiyrsmjNZUpxNck6F7f7kKS5DAiEp0ixMB3wQGvYusJqb2XarDQhniIHxP5vpsg
+ qdqtT3iWZeMqO1hbOcLksILv17odLgBWjiGzRLrJP63hNaiIyUVTg63TjSn/FKvQir
+ 08rDmMDldnAZ3wIqUF/SxZjonN0JzX8x7MioGMaVcsuLIciO3zZDF/3m/pK7ytC27r
+ ojxJy0+JODEJg==
+Message-ID: <sashiko-outbox-246796@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/11] drm/msm/dp: reinit video_comp and guard stream
- state on link maintenance
+Subject: Re: [PATCH v3 10/11] drm/msm/dp: guard internal HPD state checks
+ when external HPD is used
 To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202234640.9379-5-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261202234640.9379-11-gianfranco.mariotti94@gmail.com>
 References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
- <20261202234640.9379-5-gianfranco.mariotti94@gmail.com>
+ <20261202234640.9379-11-gianfranco.mariotti94@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 00:03:56 +0000
+Date: Thu, 03 Dec 2026 00:04:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,92 +61,68 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/msm/dp: race in msm_dp_ctrl_link_maintenance() during
-  stream disable
+- [High] drm/msm/dp: inverted read_link_status check in
+  msm_dp_ctrl_on_link()
 --
 
-commit 92cb901a22d0365654c6eb38972e3118d6b87858
+commit 8c690997a9febc2815a307edb04f4bd93ad4035f
 Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-drm/msm/dp: reinit video_comp and guard stream state on link maintenance
+drm/msm/dp: guard internal HPD state checks when external HPD is used
 
-This commit reinitializes ctrl->video_comp and checks ctrl->stream_clks_on
-during link maintenance, turns off the pixel clock on video-ready failure
-in msm_dp_ctrl_on_stream(), and takes dp->plugged_lock across display
-enable and disable callbacks.
+This commit tracks whether the DP controller's internal HPD block is enabled
+and gates internal HPD state checks on it, while also adding an error check
+for drm_dp_dpcd_read_link_status() in msm_dp_ctrl_on_link().
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index b8373740275bc..d522b7d254b44 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-[ ... ]
-> @@ -724,6 +726,8 @@ static int msm_dp_display_disable(struct msm_dp_displ=
-ay_private *dp,
->  {
->  	struct msm_dp *msm_dp_display =3D &dp->msm_dp_display;
+> diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp=
+_ctrl.c
+> index ceff9a99147f2..36fc9c6bd9f45 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> @@ -2435,10 +2435,13 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_d=
+p_ctrl,
+>  			break;
+>  		} else if (training_step =3D=3D DP_TRAINING_1) {
+>  			/* link train_1 failed */
+> -			if (!msm_dp_aux_is_link_connected(ctrl->aux))
+> +			if (msm_dp_aux_is_hpd_enabled(ctrl->aux) &&
+> +			    !msm_dp_aux_is_link_connected(ctrl->aux))
+>  				break;
 > =20
-> +	guard(mutex)(&dp->plugged_lock);
-> +
->  	if (!msm_dp_display->power_on)
->  		return 0;
+> -			drm_dp_dpcd_read_link_status(ctrl->aux, link_status);
+> +			if (drm_dp_dpcd_read_link_status(ctrl->aux,
+> +							 link_status) <=3D 0)
+> +				break;
 > =20
-> @@ -1504,6 +1508,8 @@ void msm_dp_display_atomic_disable(struct msm_dp *d=
-p)
+>  			rc =3D msm_dp_ctrl_link_rate_down_shift(ctrl);
+>  			if (rc < 0) { /* already in RBR =3D 1.6G */
+> @@ -2460,10 +2463,13 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_d=
+p_ctrl,
+>  			}
+>  		} else if (training_step =3D=3D DP_TRAINING_2) {
+>  			/* link train_2 failed */
+> -			if (!msm_dp_aux_is_link_connected(ctrl->aux))
+> +			if (msm_dp_aux_is_hpd_enabled(ctrl->aux) &&
+> +			    !msm_dp_aux_is_link_connected(ctrl->aux))
+>  				break;
 > =20
->  	msm_dp_display =3D container_of(dp, struct msm_dp_display_private, msm_=
-dp_display);
+> -			drm_dp_dpcd_read_link_status(ctrl->aux, link_status);
+> +			if (drm_dp_dpcd_read_link_status(ctrl->aux,
+> +							 link_status) <=3D 0)
+> +				break;
 > =20
-> +	guard(mutex)(&msm_dp_display->plugged_lock);
-> +
->  	/*
->  	 * If .atomic_enable() bailed out - link training failure is the common
->  	 * case - the mainlink was never brought up and ->power_on stayed false.
+>  			if (!drm_dp_clock_recovery_ok(link_status,
+>  					ctrl->link->link_params.num_lanes))
 
-[Severity: Medium]
-Can an IRQ_HPD link maintenance run between msm_dp_display_atomic_disable()
-and msm_dp_display_disable() and put the controller back into
-DP_STATE_CTRL_SEND_VIDEO while the stream is being torn down?
+[Severity: High]
+Should both of these checks test `< 0` rather than `<=3D 0`?
 
-CPU0                                      CPU1 (IRQ_HPD)
-msm_dp_display_atomic_disable()
-  mutex_lock(&dp->plugged_lock)
-  msm_dp_ctrl_push_idle()
-  mutex_unlock(&dp->plugged_lock)
-                                          msm_dp_irq_hpd_handle()
-                                            mutex_lock(&dp->plugged_lock)
-                                            ...
-                                            msm_dp_ctrl_link_maintenance()
-                                              /* stream_clks_on is still tr=
-ue */
-                                              msm_dp_ctrl_push_idle()
-                                              ...
-                                              msm_dp_write_link(...,
-                                                DP_STATE_CTRL_SEND_VIDEO)
-                                              msm_dp_ctrl_wait4video_ready()
-                                                <-- times out, stream stopp=
-ed
-                                            mutex_unlock(&dp->plugged_lock)
-msm_dp_display_atomic_post_disable()
-  msm_dp_display_audio_notify_disable()
-  msm_dp_display_disable()
-    mutex_lock(&dp->plugged_lock)
-    msm_dp_ctrl_off_pixel_clk()
-      ctrl->stream_clks_on[...] =3D false
-
-msm_dp_display_atomic_disable() pushes the link to idle and drops
-dp->plugged_lock, but ctrl->stream_clks_on[panel->stream_id] is not cleared
-until msm_dp_display_disable() runs in msm_dp_display_atomic_post_disable()
-(after DPU encoder disable and msm_dp_display_audio_notify_disable()).
-
-If an IRQ_HPD arrives in that window, msm_dp_ctrl_link_maintenance() sees
-ctrl->stream_clks_on[panel->stream_id] =3D=3D true, drives PUSH_IDLE a seco=
-nd
-time (timing out on ctrl->idle_comp), retrains, writes
-DP_STATE_CTRL_SEND_VIDEO, and times out in msm_dp_ctrl_wait4video_ready(),
-leaving the controller in SEND_VIDEO when msm_dp_display_disable() turns
-off the pixel clock.
+Since fcbb93f1e48a ("drm/display: dp: change drm_dp_dpcd_read_link_status()
+return value"), drm_dp_dpcd_read_link_status() returns 0 on success and a
+negative errno on failure.  Testing `<=3D 0` is always true, so any
+DP_TRAINING_1 or DP_TRAINING_2 failure aborts the retry loop immediately
+instead of downshifting the link rate or lane count.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202234640.9379=
--1-gianfranco.mariotti94@gmail.com?part=3D4
+-1-gianfranco.mariotti94@gmail.com?part=3D10
