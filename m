@@ -2,123 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8424606A332
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EBD606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dLzpoOfX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=prrFzaJo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L2EiYLLf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27BE0112768;
-	Thu,  3 Dec 2026 10:35:51 +0000 (UTC)
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
- [209.85.221.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB609112768
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:35:44 +0000 (UTC)
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-491971ac844so12298692f8f.2
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:35:44 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34F2C10E38B;
+	Thu,  3 Dec 2026 10:36:51 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 295F1112780
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:36:40 +0000 (UTC)
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B3AGRLQ2692217
+ for <dri-devel@lists.freedesktop.org>; Thu, 3 Dec 2026 10:36:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=qcppdkim1; bh=zDgV27fnK1GLm+iaP3KMyA
+ QERPkwd25dNyMUgrpVQMk=; b=prrFzaJoqlBq28p9yW8ebRhsVD0d1iqcG8Uyxd
+ ehCPpI5MYo1i/MxY6SwSVZOA3KcoYv8hEkycyu6mjpgnUCLl/PItaNbzrIc3O2hb
+ +WDo6SaHpAaTiKWBoBCnW+LYe6hOnUYaFlTrDj96afhgvqQZVno53H2UEIA/33mG
+ FeqiLr2dEf/wfy9TKfAesNDfUvtEFZeh0DqUGLB9punNsNrDniCgrpiYxKlMf+I/
+ jY6SyYn43ZDuOm8ulwtDPIO3oE2eIk4qy0dUFGhcdHWYupvDJyzMLemBJIdpUiMn
+ mbTLRYYDO6J/T/FLGiKeaUKRzYbMhoLTAhWiSEo+Yy8G/msw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
+ [209.85.210.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28g9anr-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 10:36:39 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id
+ d2e1a72fcca58-89f84753b43so11337901b3a.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:36:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796294143; x=1796898943; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
- b=dLzpoOfXIKkiEmzclJYtxA4XbZDXHZArT50B08SVcPvpV4DqPT5auZWNt3S2J4SKs+
- Hgl28khqzbCu2fF+Cq4QsO2hhn5TXKbI4pjDaD5X9NUkj8DYjHIqHfF63+8DZAAKBw1t
- 1YkG01XWreD21Af8kEe27MtyCbwUyohLLt0/M+x0lshSoIDkj4r2vUresnH6FbDAJMYU
- JgHzQK2uVvZZ9jRR1aJq13lRrNxqltAgTiRQ/7QnkCT0Pj85YXEU9BKjtUV7h99ybTtP
- xsvabLgFTSzoqb5IK5DnJ0y6ZhsGqHVznfVYCarwwhQCAlBpjiQC74XURzRDZx7GaXTj
- pqpg==
+ d=oss.qualcomm.com; s=google; t=1796294199; x=1796898999;
+ darn=lists.freedesktop.org; 
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=zDgV27fnK1GLm+iaP3KMyAQERPkwd25dNyMUgrpVQMk=;
+ b=L2EiYLLfgAvNwOTMGw5oEOaINpFVByDLHmz3PzhZ+PkznNaDcuTKu44ruiO3w3JvnG
+ XkSxRi7CHwHspxiTfD114C+IYv7MnFdvbK8eJWckJD/LLf6zZHlIsfuHUEjsvhmrFYry
+ 9KgSNE/D5GiyoNjg4yRwZZRLT3GO4s1gRJDVG7mQ7b1HMrPAVLgXnNHsK5upQx53Hu2r
+ TSNyeTZJNhuHi+0ZH9OaeaRO5gRKU6lkandj54i4WqEtZjpdsuoZiwFRAtOjy+KoV3jM
+ CO//9+vtbKyBMHgQ4lLTPh//4DTTE+cD8cEEnt2xtWh7xhZG0k9FFL+R8V/WsOAL3O1V
+ MzMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796294143; x=1796898943;
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
- b=H5a9pEUDuS8KD2IztdK5pu67rOI2H5KiWjh8iCIXz1RWCHcLxLJMAjxm2xz7EBZRAO
- fp9QgYSNCWNKb/1vLTfHMXuk6BrbyNK1S/TENcjauoyxSoe426JMC+meDUeipq4dNqcG
- A1QhIY9Q2Tszex8ufZ3UgeIz9EMkDDhgbxjB8hHHina6owl7NgnY7q5ldkdb/K4QWOUi
- BwadoR/ciT4fwplJejd+nhgoM9wmL88iZUwOaHmQVDZVdFjSy/YlgEeWp3eQKb996WWW
- /OXw3slHQcbkizQuybOhL0kMmVGkfm8QFGiaCfMT3Wf3VBqLObtlNHbm96X2ttNH0g8w
- cPpQ==
+ d=1e100.net; s=20260707; t=1796294199; x=1796898999;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=zDgV27fnK1GLm+iaP3KMyAQERPkwd25dNyMUgrpVQMk=;
+ b=JdZ3Co+2wXtNFuzcst8Dpp/gTeUcT0E3G01NjRQmbQBLY7ydjfA/yU3PNeo+YNMJ3e
+ jW7gb6Z80lyau13bPH5kvnkIGOje8XGW4SqzEPRI/RXl1vrioW5tq9wfXOKzLa4kB3Hy
+ Z9eJB0U8km+f+g1HGMNt6/AZ5+Eaf9s/l9Qzo4LhvUfk37mib7Lb6AJORfqeJC5caogE
+ 0bMulAcZaxP8YvrPDfxY+Ekn58mYaA70zl153GhMP1qa+hPyJfrsBZ0g0xd+QqW72Z7x
+ wQY2I6LApiKbEgbdFC59psQxC0SkvPaJbEDqyShgkiESfbmcNsRWEOYZt1VzYR7gYpLK
+ 2R0g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGzGhegxeF9RSZfohD9v9OMrBusyQYMRCSlyunVHbALzs0ICiYhWL7YTIXE7zVZBQxbna9EOFHaS7U=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/AhYkQyImMIupIpTYnEd/vB+KbQq2+epoh4k/NA6O94gD9R4sg
- 8nujfGCXCA/xO13zT8qpgrgntmREUzUn8fwQa/7zCWbYFC+YbmmGLrw8nSTT4/psMT4=
-X-Gm-Gg: AZFdTZdWXnpn+Wd+V1frxbKlAmNg7v/Uqq52Tg6Ouw8P3eo3AkEeHuJGxlH/tB4u6FJ
- iR1TUxs20VDKEv/d3p5xvmfGhowtYTvKwJTS0tJtLC+Oe2IZ5m2W3Qz6uQxxlZiIdsqSi+X0YUm
- DsSJQdR2IScO9xx/iO6xaXVgU59KtUeEVXb/7IWqiTKaIc+JIXSGlHy1Bd5DH1J94Vamb1my5y4
- rYK7ZVdif6pKHSP5qap4UcNLq/vaBVQD1QnymG7Nv42clFh4lhTCvWY4vVOuMWilsRwvMwfnyCR
- ffCHb1pp42wTAnoYPtovNvBbAkr9iHnTQElxMLIgBVk6HNN0GY9vkeSTzYNmMDyn/lzKyi+JiUr
- BT04arfIZFpV5rg+70KB7uY6vOBjCl1maPAgnV96A2WGGSvxVUY6mcrzlhnYvOy94Tvu0E62kRN
- oP8CPNX//T6n074Ak/hdWKXvCKVvKgxHK66gDPagoXgSMJEgWuJK9CRYrVpngX+NjFaFPiEEqXO
- MQchKbHVBhTuOT0wyzTaQ4KX+DyHjlBdwp0JO4NmpVJDaVN5LmJNiMxlipdiwkC9/YjbveiGdRK
- SfXGfu1T5zk0lBIBerFfoj88HaddBDzO8rsdovz/v4al7BCrMKvKZzNHtsEoDYMWiyPIvO9Wty0
- /0b7pdqU=
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id
- 5b1f17b1804b1-4bb887fe7f7mr726321265e9.5.1796294143080; 
- Thu, 03 Dec 2026 02:35:43 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b?
- ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+ AL+hErEtzi/5DByAh1Z4Ana5AqZsAmR/8srVr7zZNSwVt7aF+J7vVRPo8eLptWLiq+XipSz5ZogQEHx/0Sw=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+tJBAl8ZnptqE5cszp0LtlrtB0r8UDBdjj0SBp0dOXM6VUEVhH
+ mAaMjdFIg6BtB8aSKMs/0/94Ra26MS4ooAtWnz3SF4fcT09KhUGOqs0kitEfLkxC/zoy+Q9TAS3
+ V/HIFc7CYJ17amzJbBRPS4+HGEOGINX+v7ncVjmbMFUaydzwHZt63kP5LoK0SeYvBXbWYczE=
+X-Gm-Gg: AZFdTZctCbgnOMnjwIJd+4h2F4NjVaaFkl1MvoYLKgpzdw5Jc7LCFjN5zemTjHVQbN+
+ hyXjCLsL0HQqNWckTXseHWFX+Z6d7pDxJZBfTFwJwZlJVWnhmfYaemj1JIikVzAvf5GnZmQPbni
+ kd+8kdcr3gvmd11JtMs7S91YkUpoNIY7H/D6j/dFdx3THebWaatWTvGN8Av+cCtupyeh85l8AcD
+ vTnK+EFD7mWEsWqch0F1NlFJ5D4LR7IxJogAMUuWIrN3HEFshzTuK+B0v2ljAnJNZPHEl2AI3+C
+ YxlFk0wpxh2ZbmnvnfgL5C9HPK3Z/BjNIpkDU6esqr/Fuo32gHk+rRXBquS6yL9VdLsMhD0uXkv
+ Yax+n6TEHr1QE+uaOnZtSMSn3htdIdgfUQoGRYniTDVr7KQHeTknb/eJ1YPcohtRz5poTouyR1Q
+ iC
+X-Received: by 2002:a05:6a00:21c8:b0:89d:f19f:5dd1 with SMTP id
+ d2e1a72fcca58-8c87c862aadmr41329036b3a.33.1796294198904; 
+ Thu, 03 Dec 2026 02:36:38 -0800 (PST)
+X-Received: by 2002:a05:6a00:21c8:b0:89d:f19f:5dd1 with SMTP id
+ d2e1a72fcca58-8c87c862aadmr41328990b3a.33.1796294198403; 
+ Thu, 03 Dec 2026 02:36:38 -0800 (PST)
+Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe0030c6fsm70252125e9.2.2026.12.03.02.35.42
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 02:35:42 -0800 (PST)
-Message-ID: <13d4ebe3-6ccb-414d-8401-93411077b71a@linaro.org>
-Date: Thu, 3 Dec 2026 11:35:41 +0100
+ d2e1a72fcca58-8c872951febsm23361403b3a.14.2026.12.03.02.36.29
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 02:36:37 -0800 (PST)
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Subject: [PATCH v4 00/10] Add Qualcomm Nord display and eDP PHY support
+Date: Thu, 03 Dec 2026 16:06:10 +0530
+Message-Id: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/5] drm/panel: lg-sw43408: split enable/disable from
- prepare/unprepare
-To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
- <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABpGEWsC/3XO3WoCMRAF4FeRXBvJTHZX4lXfo/QiPxNNqRubr
+ KFF9t1NVlAEvRk4cOabubBMKVBmu9WFJSohhzjW0K1XzB70uCceXM0MBQ5CAfAxJsddKtxN3Al
+ lELzcalKsbpwS+fC3aJ9ft5zP5pvs1IjWOIQ8xfS/nCvQeq/lAlxwwt6KrbQezPARc978nvWPj
+ cfjpg7WDhS8EyAAnwmshEZtlPaq7xy+IeSDABieCdm+kE4aLwhtp14Q8zxfAX/4vPVFAQAA
+X-Change-ID: 20260911-nord-drv-dt-d09b21f37ae9
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kuogee Hsieh <quic_khsieh@quicinc.com>,
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+ Nabige Aala <nabige.aala@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+X-Mailer: b4 0.16-dev-d5d98
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796294189; l=4758;
+ i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
+ bh=JHxLEeMzPYZwhRA+v30cMnW+hRQ2TVc7nv+BcqXs8G8=;
+ b=JF6AGN5nvkWlI2FxYbye/QbY3q1yU5cXr3g3fWrWRMno7V0H7S1YFn+AVJmugitovPz5AwCoN
+ 2r/PR286I29APhi5GlRe5NsvkOSkp747FVXSghsZNl0NeSruWMNbbqm
+X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
+ pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
+X-Proofpoint-ORIG-GUID: P8yvT3fwh72abuaX9wDw5-qJToP_PGJw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX801xRcUSCUnJ
+ fTmNdKaNyFDLFk60g6BtFRneIgfjB9ZU4b9TGWZBsamW8paTvJC0b68jOWfhVjiKEoBSjcaH88L
+ 8E8nJYepAh1M994vp8dRU7sfwEAfkJNtkzWmqDSNVUDuEysHT2Q3FJ9ygDYQPhOc0/+CqFSMI0q
+ CppthuWld/mw/nZ1r8OhPa2mPmmWQT/eMITUMpn4a7sAP6SLc5YpTxWE2yh3NiXczNMrUsSwJ/c
+ TTWr6O+JK07ZXd+CFfS/D+R8j8E6sprmKLNvQRk4y15zHKxzq2cn3nDI1X95OWaCgTp3kkH7qkT
+ z5lXKNec9mjJgEXvBUQfhErfrM3PnWIDqxQlkSPh3xiIhB8iADZn8aDUlL99QjqcZDGaLKoHszZ
+ Sna7OUjcPOSqMfuCe5m3zpIwznp2/KQatsJtn7BLYgIrPm6H5RjOx4jq8RsWmulvHM95CxMBgMk
+ 87V/NYPJgb5tNpQhwbw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfXz9BMYyozuvpQ
+ s2KuM6LGUxvctB4md/3e3QuL0VZxIP2xoWoerX0X6JnY9hwabj8yRmgs9+wAo8eBbPdTvwmpPei
+ xMuIH2jUQecgRoFpKrPshSDDNXni9TQ=
+X-Proofpoint-GUID: P8yvT3fwh72abuaX9wDw5-qJToP_PGJw
+X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b114637 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
+ a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8 a=COk6AnOGAAAA:8
+ a=JfrnYn6hAAAA:8 a=e5mUnYsNAAAA:8 a=VLagYuF82rudLD4T15cA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=TjNXssC_j7lpFel5tvFf:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030042
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,154 +169,119 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/26 14:08, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> Separate display blanking (enable/disable) from panel power sequencing
-> (prepare/unprepare), matching DRM panel conventions and other SDM845
-> AMOLED panel drivers:
-> 
-> - Move MIPI_DCS_SET_DISPLAY_OFF, MIPI_DCS_ENTER_SLEEP_MODE, and the
->    100 ms sleep into sw43408_disable(), leaving sw43408_unprepare() to
->    handle panel power-down.
-> - Move MIPI_DCS_SET_DISPLAY_ON and the 50 ms delay into sw43408_enable().
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->   drivers/gpu/drm/panel/panel-lg-sw43408.c | 32 +++++++++++++++++++++++---------
->   1 file changed, 23 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43408.c b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> index 7f7d7b6b17f61..7123ad18744cf 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> @@ -38,33 +38,38 @@ struct sw43408_panel {
->   	struct drm_dsc_config dsc;
->   };
->   
->   static inline struct sw43408_panel *to_panel_info(struct drm_panel *panel)
->   {
->   	return container_of(panel, struct sw43408_panel, base);
->   }
->   
-> -static int sw43408_unprepare(struct drm_panel *panel)
-> +static int sw43408_disable(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> -	int ret;
->   
->   	mipi_dsi_dcs_set_display_off_multi(&ctx);
->   
->   	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
->   
->   	mipi_dsi_msleep(&ctx, 100);
->   
-> -	gpiod_set_value(sw43408->reset_gpio, 1);
-> +	return ctx.accum_err;
-> +}
-> +
-> +static int sw43408_unprepare(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   
-> -	ret = regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies), sw43408->supplies);
-> +	gpiod_set_value(sw43408->reset_gpio, 1);
->   
-> -	return ret ? : ctx.accum_err;
-> +	return regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies),
-> +				      sw43408->supplies);
->   }
->   
->   static int sw43408_program(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
->   	struct drm_dsc_picture_parameter_set pps;
->   
-> @@ -97,20 +102,16 @@ static int sw43408_program(struct drm_panel *panel)
->   			       0x00, 0x00, 0x00, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x16, 0x16);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xcb, 0x80, 0x5c, 0x07, 0x03, 0x28);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xc0, 0x02, 0x02, 0x0f);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0x55, 0x04, 0x61, 0xdb, 0x04, 0x70, 0xdb);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xb0, 0xca);
->   
-> -	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> -
-> -	mipi_dsi_msleep(&ctx, 50);
-> -
->   	sw43408->link->mode_flags &= ~MIPI_DSI_MODE_LPM;
->   
->   	drm_dsc_pps_payload_pack(&pps, sw43408->link->dsc);
->   
->   	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
->   
->   	sw43408->link->mode_flags |= MIPI_DSI_MODE_LPM;
->   
-> @@ -119,16 +120,27 @@ static int sw43408_program(struct drm_panel *panel)
->   	 * PPS 1 if pps_identifier is 0
->   	 * PPS 2 if pps_identifier is 1
->   	 */
->   	mipi_dsi_compression_mode_ext_multi(&ctx, true,
->   					    MIPI_DSI_COMPRESSION_DSC, 1);
->   	return ctx.accum_err;
->   }
->   
-> +static int sw43408_enable(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
-> +	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> +
-> +	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 50);
-> +
-> +	return ctx.accum_err;
-> +}
-> +
->   static void sw43408_reset(struct sw43408_panel *ctx)
->   {
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(1000, 2000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
-> @@ -217,18 +229,20 @@ static int sw43408_backlight_init(struct sw43408_panel *ctx)
->   	if (IS_ERR(ctx->base.backlight))
->   		return dev_err_probe(dev, PTR_ERR(ctx->base.backlight),
->   				     "Failed to create backlight\n");
->   
->   	return 0;
->   }
->   
->   static const struct drm_panel_funcs sw43408_funcs = {
-> +	.disable = sw43408_disable,
->   	.unprepare = sw43408_unprepare,
->   	.prepare = sw43408_prepare,
-> +	.enable = sw43408_enable,
->   	.get_modes = sw43408_get_modes,
->   };
->   
->   static const struct of_device_id sw43408_of_match[] = {
->   	{ .compatible = "lg,sw43408", }, /* legacy */
->   	{ .compatible = "lg,sw43408-lh546wf1-ed01", },
->   	{ /* sentinel */ }
->   };
-> 
+Nord is a Qualcomm SoC with a DP-only display subsystem
+(MDSS 12.1 / DPU 1499A) and two independent DP controllers
+backed by eDP PHY.  The PHY uses a different register layout,
+PLL/SSC coefficients and TX signal parameters compared to
+all existing SoCs supported by the qcom-edp driver.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+This series enables the display pipeline on Nord by adding
+DT bindings for the MDSS, DP controller and eDP PHY, DPU
+catalog and driver entries for MDSS and DP, and full eDP
+PHY support.
 
-Thanks,
-Neil
+Tested on Nord Ride SX board with one DPU. Both MDSS and
+DP controllers probe cleanly and panels render correctly.
+
+---
+Changes in v4:
+- Add Nord DCC calibration. 
+- Program AUX_CFG2 and TX band based on link rate.
+- Drop the Nord specific header file and used QSERDES_V6_COM_* existing header.
+- Drop the R-by from patch "phy: qcom: edp: Generalize power-on path for per-SoC overrides" as 
+  the patch has been updated to add the voltage and dcc hooks.
+- Link to v3: https://patch.msgid.link/20261116-nord-drv-dt-v3-0-e3d3bf0e2c49@oss.qualcomm.com
+
+Changes in v3:
+- Used the SA8775p desc table instead of adding new for Nord (Krzysztof)
+- Add the bindings for Nord DPU (Krzysztof)
+- Split the patch "Add support for DPU 12.1 on Nord" (Dmitry)
+- Squash the edp patches into 3 patches. (Dmitry)
+- Link to v2: https://patch.msgid.link/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com
+
+Changes in v2:
+- Reduced the PHY patches from 11 to 7. (Dmitry) 
+- Removed redundent comments. (Dmitry)
+- Addressed review feedback from v1. 
+- Link to v1: https://patch.msgid.link/20260911-nord-drv-dt-v1-0-e25c073cf1b6@oss.qualcomm.com
+
+Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kuogee Hsieh <quic_khsieh@quicinc.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+
+---
+Mahadevan P (6):
+      dt-bindings: phy: qcom,edp-phy: Add DP PHY compatible for Nord
+      dt-bindings: display: msm: dp-controller: Document Nord DisplayPort Controller
+      dt-bindings: display/msm: Document Nord MDSS
+      drm/msm/dpu: Add support for DPU 12.1 on Nord
+      drm/msm: mdss: Add support for MDSS on Nord
+      drm/msm/dp: Add support for DP controllers on Nord
+
+Nabige Aala (2):
+      dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+      drm/msm/dpu: Add missing INTF_9/INTF_10 interrupts
+
+Ritesh Kumar (2):
+      phy: qcom: edp: Generalize power-on path for per-SoC overrides
+      phy: qcom: edp: Add Nord DP PHY support
+
+ .../bindings/display/msm/dp-controller.yaml        |   1 +
+ .../bindings/display/msm/qcom,nord-mdss.yaml       | 403 +++++++++++++++
+ .../bindings/display/msm/qcom,sm8650-dpu.yaml      |   1 +
+ .../devicetree/bindings/phy/qcom,edp-phy.yaml      |   2 +
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c  |  20 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h  |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h        |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
+ drivers/gpu/drm/msm/dp/dp_display.c                |   2 +
+ drivers/gpu/drm/msm/msm_mdss.c                     |   1 +
+ drivers/phy/qualcomm/phy-qcom-edp.c                | 376 +++++++++++++-
+ 14 files changed, 1338 insertions(+), 19 deletions(-)
+---
+base-commit: 693de981a44b0e7e3b6a73f0b0bcbae9c8d068e6
+change-id: 20260911-nord-drv-dt-d09b21f37ae9
+
+Best regards,
+--  
+Nabige Aala <nabige.aala@oss.qualcomm.com>
+
