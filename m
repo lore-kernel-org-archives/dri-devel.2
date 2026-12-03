@@ -2,97 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EA8606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BAD606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d8s74uiI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixbhbELK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C4DA10E693;
-	Thu,  3 Dec 2026 13:54:28 +0000 (UTC)
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com
- [74.125.224.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69F6B10E693
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:54:22 +0000 (UTC)
-Received: by mail-yx1-f53.google.com with SMTP id
- 956f58d0204a3-679a2b5fe87so12885673d50.3
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 05:54:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796306061; cv=none;
- d=google.com; s=arc-20260327;
- b=i1WUUGDR4qk3c3MoZncN3bQorzbL4j1Hy02Or8KvT95bmbmLVTtsZ/UnTl1/yXBlyg
- gqEIeLzBGitNxqKBBvxtdw/GBN4tVpAcyVQeq+8GPeVRSg6pVTHaWPI7yp/UQ8eGX/6P
- QKyM3dEvym79n6dqRrzmdAT7ynSHl4JvCoSqkweSQkNlpL/mqPkOp/QWIoqOfgsaMAnw
- EeL3tmFOvY2t7TrFdPEKa0qq6e5Qcn+H5DidMOH78ifugxws3oOm84A274FM+cuEgP8E
- jRWqAXBf0usCm3ff+427tZWvrPi3KpXRQbkMoHv9uzSFGGbfs0P7M9uJCNe7mWdyX94J
- gIYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=sVDr588ih2i0Pgp+VPp/QpfbsOsXtGMqoQZdJqvOwK0=;
- fh=1as9Oefey8gv1UTHzzOZftScfqWIY+vt2SuO5Ewys+8=;
- b=fl8bCZGgvBVd2bi600P6pGJO40jsVRJGgv9abH5w5GdQPJbtDqEXnQduqiKX0gmX3f
- M6+mZ7ZATVL1v7CPOG+DCn/WlvmX2MS9GIM0iQEIlyPSbniLeVRE1OqWr68Um4fwF0ww
- FPcbtSKo+JzIGgHVYjpOoCgkZ8BWY1NeeKa98+tVS7LBuTwut3SsDCMq4rCei2GD79/K
- 1rKArAnGImLBYxf70XwtZ3kk1GBHU/hhem2PsDpOiSfHCUwl90d6pM9Luvf19GiGzqU5
- LBtmxrScHOezafjNKfOmU05NFv4KSty2twcIAmETk/WVVT7ZaGEZPfnwafPWyXWZ9HSv
- vffA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1796306061; x=1796910861;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=sVDr588ih2i0Pgp+VPp/QpfbsOsXtGMqoQZdJqvOwK0=;
- b=d8s74uiIzx3//1yVuaszKZOgMWeQh9NAL2TUt0nyROabPg9smOjJhPb7LdylTglMwx
- luf7XM0mUg/sGeNXhrBw9hlwoHUnHy7FA505/jUUVDZYBkDM7sPmlf7dJwZbLqfT5HJi
- T67OaoLje0/mJgl3+pKRIagU5I+5i1XK2knpk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796306061; x=1796910861;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=sVDr588ih2i0Pgp+VPp/QpfbsOsXtGMqoQZdJqvOwK0=;
- b=GPI+us0kh2PL9sIP4QvcbbEE4GXtcZj9FKaeXmQ28NHHcqhHVkf+1nAasF3PNAtYns
- GpfUOu8MIbONdEd1FlUBH2WyvrT21dTyG0q8i2GKMbqpDRrB+MVf3aHl5oI2H78gsZeC
- TVdeR3M1eUzUw/fJ2DO+9pwxWJtYOQ3GiMJ3zHs0P/uyAVjhGeUHFuVgN3J7KASCuKPC
- pnWc8b1h0/HMPN6RAWD4QIK5Rv2XweXCpt92Eheqw/gliFKy+Ha18f5ofT4FDWSW2ugB
- zSMqzakSMJydJ/xgNidiVfxODMINBS8G6IfICzsDfMndWgRr87vbLrJRM4B7OwSS+3l1
- lPQA==
-X-Forwarded-Encrypted: i=1;
- AL+hErF6CRJ60SCXJ2vKVxvIb4EaDEXm/dnTA4tCVez6PBhdGOVHwCzwyY7auII1TJjBZSibLv7eeSNVX94=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+TGhML8+i0FcCDHILDOQZQO1IZahzAZFub9BiNuidhVZQ4k0gT
- gWBZpl5kxx5OYFJ523gESz2mBLGKhDCfWIwT9yNoVhwBRAPUgFyS5LzhPExqexXSDjC3S1em2Zd
- V2qIon4V/ZmUKwYnUj/2hrRy8UBz2/yzJnNpBSBGr
-X-Gm-Gg: AZFdTZeYQqJpfJDlV9BLQ4Jg/Odi1BzSng+HC0ZEyGWEl7jehNCAZ8gJMWPVTY7GMtT
- DebuaBPApI3pxLzl5a02/gTgzApCEc3o6JY9MPMhNBjQksorOXgMLSNe1hOYAfLjyBqd5mwNyyg
- p78HA8XWply2ofMzWPYnirKNFRpdO08W8ltEcp7vX2QTWRMdz6Dzqudw0J0yIJvKfXkLwq3oLM+
- D6AK059+1pltgLrlCYikbzO+D0piCzuxpBXkfxMgndEDVMByaZCRcU0zQWIwAiY4iBlwVSQi0oT
- wVGL16dMHaxcR3IGCFlsuAknATgHJ9PObna2aF0uaaejH+1IE9F/arYwXW8D7wk0cHYRDWRMERi
- wq2bQdakUiryHC2PwIkG6WfABJFSuIc2KtlFSMA==
-X-Received: by 2002:a05:690e:1388:b0:67c:1cf8:84fc with SMTP id
- 956f58d0204a3-67df44f731dmr20038906d50.125.1796306061288; Thu, 03 Dec 2026
- 05:54:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1BDEC1128BF;
+	Thu,  3 Dec 2026 13:55:23 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 709BC1128CC
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:55:16 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 77FD361220;
+ Thu,  3 Dec 2026 13:55:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925961F000C1;
+ Thu,  3 Dec 2026 13:55:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796306115;
+ bh=DqBjnRPBYcfx0TCMT5JeDzBRgnY6Ao7FOBU2JCBB7Qw=;
+ h=From:To:Subject:Date;
+ b=ixbhbELKmo3JSqNNO8WgXdVuoDCjADTaIWZBEx2INsWSXPXxoZzX5YCL4LgZ1HI+b
+ 0R+rRRY7DzvXzduEF25WKkEEgRrge0bLf1T2fXeV6VpsIS+fzh2KNYsyDvD5aLwgnS
+ sOLL5YTWJp1BN55D4SXLV7XQ4VW+Ok/PttEBqVRb8ftjXdtTQXXC8Kd0km5F8i0Lh7
+ G3YDjT1HruiVLhq/GOp3fRlEZrZZ9EKBTN/+L4Rdtzoi8XP41M575ku555wl59wx87
+ 6yM0SGySmtAknQynsU+EuMtMaHAj7tXxUVrXkjeq68qY6fCIIMmv18/3PINYQlTGJt
+ gus3eiA9efF4Q==
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+To: David Airlie <airlied@linux.ie>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org,
+ Luca Leonardo Scorcia <l.scorcia@gmail.com>, zoan37 <agentzoan@gmail.com>,
+ Ben Grisdale <bengris32@protonmail.ch>, Yige Jiang <yigejiang86@gmail.com>,
+ Fei Shao <fshao@chromium.org>, Roman Vivchar <rva333@protonmail.com>,
+ Zi-Hao Huang <zi-hao.huang@mediatek.com>,
+ Haoxiang Li <haoxiang_li2024@163.com>, Ian Rogers <irogers@google.com>,
+ Ilia Snezhkov <iasnezhkov@gmail.com>, Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [GIT PULL] mediatek drm fixes - 20261203
+Date: Thu,  3 Dec 2026 13:55:09 +0000
+Message-ID: <20261203135509.13254-1-chunkuang.hu@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202-kbug-l955-v1-1-54b0fdfb7a63@gmail.com>
-In-Reply-To: <20261202-kbug-l955-v1-1-54b0fdfb7a63@gmail.com>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Thu, 3 Dec 2026 22:54:10 +0900
-X-Gm-Features: Aa3M54oS2L8Chagf3Eq-0S0B9Btbjm3ntXk5djya_z3Y0XxMQ8wPgpX_tIg8rKg
-Message-ID: <CAGXv+5FrSK8Mz9k-sL6xzm100Ets2Pcu4=8ZYVTsie8wjF+ZOA@mail.gmail.com>
-Subject: Re: [PATCH] drm/gem-dma: Read vaddr before dropping the object
- reference
-To: zzjas98@gmail.com
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Benjamin Gaignard <benjamin.gaignard@linaro.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,25 +54,111 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 12:09=E2=80=AFPM Zijie Zhao via B4 Relay
-<devnull+zzjas98.gmail.com@kernel.org> wrote:
->
-> From: Zijie Zhao <zzjas98@gmail.com>
->
-> drm_gem_dma_get_unmapped_area() reads dma_obj->vaddr after
-> drm_gem_object_put(), which may have dropped the last reference and
-> freed the object. Read it before the put.
->
-> Found by a static analysis tool.
->
-> Fixes: 62a0d98a188c ("drm: allow to use mmuless SoC")
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Hi, Dave & Sima:
 
-Reviewed-by: Chen-Yu Tsai <wenst@chromium.org>
+This includes:
+1. mtk_hdmi: Set tz_disabled for mt8167
+2. mtk_hdmi: Improve the secure output bit toggle
+3. mtk_crtc: Look up connector routes in the CRTC's own mmsys
+4. mtk_crtc: Skip the empty connector route slot in destroy
+5. mtk_crtc: Pick the connector route on every CRTC enable
+6. dsi: Fix handling of long packet reads
+7. Keep the mutex node reference across deferred binds
+8. Validate gamma_lut size
+9. mtk_dsi: do not enable HS clock in pre-enable for LPM panels
+10. dsi: Don't let a signal cut the IRQ wait short
+11. dp: Unregister child devices on probe failure
+12. mtk_hdmi_common: Fix clock reference leaks
+13. Initialize ret in mtk_drm_of_ddp_path_build()
+14. dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
+15. ovl: Report coverage blending on older SoCs
+
+Regards,
+Chun-Kuang.
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git tags/mediatek-drm-fixes-20261203
+
+for you to fetch changes up to 7f98ed92a6938cc40e20fae551ab8c2fa7db40cc:
+
+  drm/mediatek: ovl: Report coverage blending on older SoCs (2026-12-03 13:24:42 +0000)
+
+----------------------------------------------------------------
+Mediatek DRM Fixes - 20261203
+
+1. mtk_hdmi: Set tz_disabled for mt8167
+2. mtk_hdmi: Improve the secure output bit toggle
+3. mtk_crtc: Look up connector routes in the CRTC's own mmsys
+4. mtk_crtc: Skip the empty connector route slot in destroy
+5. mtk_crtc: Pick the connector route on every CRTC enable
+6. dsi: Fix handling of long packet reads
+7. Keep the mutex node reference across deferred binds
+8. Validate gamma_lut size
+9. mtk_dsi: do not enable HS clock in pre-enable for LPM panels
+10. dsi: Don't let a signal cut the IRQ wait short
+11. dp: Unregister child devices on probe failure
+12. mtk_hdmi_common: Fix clock reference leaks
+13. Initialize ret in mtk_drm_of_ddp_path_build()
+14. dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
+15. ovl: Report coverage blending on older SoCs
+
+----------------------------------------------------------------
+Ben Grisdale (1):
+      drm/mediatek: dsi: Fix handling of long packet reads
+
+Fei Shao (1):
+      drm/mediatek: Validate gamma_lut size
+
+Haoxiang Li (2):
+      drm/mediatek: dp: Unregister child devices on probe failure
+      drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
+
+Ian Rogers (1):
+      drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
+
+Ilia Snezhkov (1):
+      drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
+
+Luca Leonardo Scorcia (2):
+      drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
+      drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
+
+Roman Vivchar (1):
+      drm/mediatek: mtk_dsi: do not enable HS clock in pre-enable for LPM panels
+
+Ryan Brue (1):
+      drm/mediatek: ovl: Report coverage blending on older SoCs
+
+Yige Jiang (1):
+      drm/mediatek: Keep the mutex node reference across deferred binds
+
+Zi-Hao Huang (1):
+      drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
+
+zoan37 (3):
+      drm/mediatek: mtk_crtc: Look up connector routes in the CRTC's own mmsys
+      drm/mediatek: mtk_crtc: Skip the empty connector route slot in destroy
+      drm/mediatek: mtk_crtc: Pick the connector route on every CRTC enable
+
+ drivers/gpu/drm/mediatek/mtk_crtc.c        | 26 +++++++++++++++++++-------
+ drivers/gpu/drm/mediatek/mtk_disp_ovl.c    | 20 +++++++++++---------
+ drivers/gpu/drm/mediatek/mtk_dp.c          | 20 +++++++++++++++-----
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c     |  3 +--
+ drivers/gpu/drm/mediatek/mtk_dsi.c         | 20 +++++++++++++-------
+ drivers/gpu/drm/mediatek/mtk_hdmi.c        |  3 ++-
+ drivers/gpu/drm/mediatek/mtk_hdmi_common.c |  6 +++---
+ drivers/gpu/drm/mediatek/mtk_hdmi_regs.h   |  1 +
+ 8 files changed, 65 insertions(+), 34 deletions(-)
