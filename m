@@ -2,64 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC1E606C500
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6650D606C52B
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M2VBtz3P
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVANwZu5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E9CA112B79;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 297C3112B64;
 	Thu,  3 Dec 2026 20:24:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2EED10EB6E
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 20:23:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4D5610EB3C;
+ Thu,  3 Dec 2026 20:23:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796329440; x=1827865440;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=+yEPvWqFoAhWfbALla59NOP6kdGR45gDd+wjStCovL8=;
- b=M2VBtz3PnMCRj40wOIDDxWKXNZ2dU9sZSC5QZY410hX7Pin1GKWqxKv+
- OQD9Ep9v69Lq2F3/9efQ6lkIhXPnenTYAfh7gpIJHf7N8Y9u+4t0tG5g5
- rYtIQotxBTCCIYJ3WE+fPl6rIzQ9AzdjaqwGJ/c07NNf3exHJAVmqNfqV
- TpwwJlYB/OLUezpKgc3gP9ZSBn2YC5jWw6X4jU2bOtkPSyQcUUpwScrlU
- PC9XInmfrH0vd5vQKRaBoG1d7LmicCPiS7OgOkN3QYzuXY1z/xHDyEjRK
- GFzBGwm4zJTcr46KeVAz6FkiyqDpo6H9cEm7MaTWFvNjctymMHydH2fp3 A==;
-X-CSE-ConnectionGUID: HHn0Y3zITmigQkHoayPLnQ==
-X-CSE-MsgGUID: RzuFnx/TRTW0i1j6Xj0OVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5202438"
+ t=1796329439; x=1827865439;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=Q101RlCTcRB4Hh7ssZtGkl2UFOnW4tZFBdbHLvuscWM=;
+ b=YVANwZu5kjV91I+5K6vw6cuWKn93INdPdF+TbwDCRH7D50LU70J+hxbz
+ akeeL/Du7m0yYRZb9ipLuJxOqQgtuhZXZNI8XAGKrPGh8DsqS2Nmhz+m7
+ xc8UpXjnaeXeW9RXkbksVCdW+Wx2uzgPTBjs/d5qjZfJjjAVYNLYS0fPJ
+ +PAsFh+Xb8mvTaKih6OiYbCaAiTZNvq36TyIgecBbvIndHHx0o4Uq+Oew
+ JP45MI1YKslXQh+x89ZbH98DcqiHj0Mk1GJQZ7LCOMbP6IG/o3ekLAg/W
+ zUe5me/6+hHp8spyJRVwu5fGP348wHRqGtkQ7TDth8t50KS1SejJQLTCI Q==;
+X-CSE-ConnectionGUID: ZY1JEdw1TdKY/GtUDOqVHA==
+X-CSE-MsgGUID: 5ImnXksgRPqfo7IpylwsJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5350980"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5202438"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:59 -0800
-X-CSE-ConnectionGUID: 8pdGzQtCTS26U1vuHH7Nzw==
-X-CSE-MsgGUID: brlEFx98ToKtQm1oRd0k1Q==
+   d="scan'208";a="5350980"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 12:23:58 -0800
+X-CSE-ConnectionGUID: 6dPQjn2iRhCAadFCbzqTyA==
+X-CSE-MsgGUID: yTUi8fIiSSWa++6R9CIu7g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14137604"
-Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.190])
+   d="scan'208";a="15862407"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:56 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Eriksen Xie <xiaolu.xie@intel.com>, dri-devel@lists.freedesktop.org
-Cc: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>, Maarten
- Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ 03 Dec 2026 12:23:57 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, Eriksen Xie
- <xiaolu.xie@intel.com>
-Subject: Re: [PATCH] drm/edid: Don't prefer reduced blanking for standard
- timings on EDID < 1.4
-In-Reply-To: <20261203170755.3958928-1-xiaolu.xie@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261203170755.3958928-1-xiaolu.xie@intel.com>
-Date: Thu, 03 Dec 2026 22:23:52 +0200
-Message-ID: <59a45731615cc6b5b521625f88fed44d6c4758e7@intel.com>
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v6 01/35] drm/ttm/pool: Allow backing off reclaim at the
+ beneficial order
+Date: Thu,  3 Dec 2026 12:23:18 -0800
+Message-Id: <20261203202352.4153159-2-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,122 +75,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026, Eriksen Xie <xiaolu.xie@intel.com> wrote:
-> drm_monitor_supports_rb() can only read the reduced blanking flag from
-> the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
-> that every digital sink supports reduced blanking.
->
-> drm_mode_std() uses that to prefer the reduced blanking variant of a
-> standard timing. The preference was added by
-> commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduced-blanking modes")
-> and only took effect once
-> commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the DMT list")
-> added the RB entries to the DMT table.
->
-> As a result a sink that lists, for example, 1920x1200@60 as a standard
-> timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
-> even if its EDID is 1.3 with only GTF range limits and never claims RB
-> support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
-> P2715Q (EDID 1.3) is one such sink.
+Allocating at the pool's beneficial order normally uses
+__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
+beneficial-order allocations have recently been failing, this retry just
+burns CPU cycles in reclaim/compaction before falling back to a smaller
+order anyway.
 
-Please share the EDID. We might as well add the EDID in the commit
-message.
+Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
+plumb it through to ttm_pool_alloc_page(). When set, the beneficial
+order is treated like the orders we already consider not worth stalling
+for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
+entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
+is skipped. Together this makes the allocator back off quickly to a
+smaller order instead of stalling.
 
-BR,
-Jani.
+This is a no-op until a caller opts in.
 
->
-> Where the support is only a guess, keep the plain DMT mode if it is
-> within the sink's range limits and only fall back to the reduced
-> blanking mode when it is not, or when there is no range limits
-> descriptor. That keeps RB for sinks that need it to fit their pixel
-> clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
-> unchanged.
->
-> Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
-> ---
->  drivers/gpu/drm/drm_edid.c | 54 ++++++++++++++++++++++++++++++++++++++
->  1 file changed, 54 insertions(+)
->
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b8f882a17..a657da8c5 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
-> @@ -3402,6 +3402,45 @@ drm_gtf2_mode(struct drm_device *dev,
->  	return mode;
->  }
->  
-> +static bool mode_in_range(const struct drm_display_mode *mode,
-> +			  const struct drm_edid *drm_edid,
-> +			  const struct detailed_timing *timing);
-> +
-> +struct std_dmt_range_closure {
-> +	const struct drm_display_mode *mode;
-> +	const struct drm_edid *drm_edid;
-> +	bool found;
-> +	bool in_range;
-> +};
-> +
-> +static void std_dmt_in_range(const struct detailed_timing *timing, void *data)
-> +{
-> +	struct std_dmt_range_closure *closure = data;
-> +
-> +	if (!is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
-> +		return;
-> +
-> +	closure->found = true;
-> +	closure->in_range = mode_in_range(closure->mode, closure->drm_edid, timing);
-> +}
-> +
-> +/*
-> + * True only if the sink has a range limits descriptor and the plain
-> + * (non-reduced-blanking) DMT mode is inside it.
-> + */
-> +static bool std_dmt_mode_in_monitor_range(const struct drm_edid *drm_edid,
-> +					  const struct drm_display_mode *mode)
-> +{
-> +	struct std_dmt_range_closure closure = {
-> +		.mode = mode,
-> +		.drm_edid = drm_edid,
-> +	};
-> +
-> +	drm_for_each_detailed_block(drm_edid, std_dmt_in_range, &closure);
-> +
-> +	return closure.found && closure.in_range;
-> +}
-> +
->  /*
->   * Take the standard timing params (in this case width, aspect, and refresh)
->   * and convert them into a real mode using CVT/GTF/DMT.
-> @@ -3473,6 +3512,21 @@ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
->  
->  	/* check whether it can be found in default mode table */
->  	if (drm_monitor_supports_rb(drm_edid)) {
-> +		/*
-> +		 * Before EDID 1.4 reduced blanking support is only guessed, so
-> +		 * don't let the guess replace the timing the sink listed: keep
-> +		 * the plain DMT mode if it is within the sink's range limits.
-> +		 */
-> +		if (drm_edid->edid->revision < 4) {
-> +			mode = drm_mode_find_dmt(dev, hsize, vsize,
-> +						 vrefresh_rate, false);
-> +			if (mode) {
-> +				if (std_dmt_mode_in_monitor_range(drm_edid, mode))
-> +					return mode;
-> +				drm_mode_destroy(dev, mode);
-> +			}
-> +		}
-> +
->  		mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
->  					 true);
->  		if (mode)
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+---
+ drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
+ include/drm/ttm/ttm_bo.h       |  7 +++++++
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 6894536e85ce..16fd125d7375 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+ 
+ /* Allocate pages of size 1 << order with the given gfp_flags */
+ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+-					unsigned int order)
++					unsigned int order,
++					bool beneficial_reclaim_backoff)
+ {
+ 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+ 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
+@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+ 	 * Do not add latency to the allocation path for allocations orders
+ 	 * device tolds us do not bring them additional performance gains.
+ 	 */
+-	if (order && beneficial_order && order != beneficial_order)
++	if (order && beneficial_order &&
++	    (beneficial_reclaim_backoff || order != beneficial_order))
+ 		gfp_flags &= ~__GFP_RECLAIM;
+ 
+-	if (beneficial_order && order == beneficial_order) {
++	if (!beneficial_reclaim_backoff &&
++	    beneficial_order && order == beneficial_order) {
+ 		gfp_flags &= ~__GFP_NORETRY;
+ 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+ 	}
+@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		if (!p) {
+ 			page_caching = ttm_cached;
+ 			allow_pools = false;
+-			p = ttm_pool_alloc_page(pool, gfp_flags, order);
++			p = ttm_pool_alloc_page(pool, gfp_flags, order,
++						ctx->beneficial_reclaim_backoff);
+ 		}
+ 		/* If that fails, lower the order if possible and retry. */
+ 		if (!p) {
+diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+index 53d130a02111..cd3d3980dbce 100644
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
+ 	 * when multiple BOs share the same reservation object @resv.
+ 	 */
+ 	bool allow_res_evict;
++	/**
++	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
++	 * pool's beneficial order. Useful when beneficial-order allocation has
++	 * recently been failing, to avoid burning CPU cycles in
++	 * reclaim/compaction before falling back to a smaller order anyway.
++	 */
++	bool beneficial_reclaim_backoff;
+ 	/**
+ 	 * @resv: Reservation object to be used together with
+ 	 * @allow_res_evict.
 -- 
-Jani Nikula, Intel
+2.34.1
+
