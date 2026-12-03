@@ -2,152 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB67E606A32F
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEF6606A335
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 00:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N6rEAlrb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N8o8pyfB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3578C10E210;
-	Thu,  3 Dec 2026 00:30:13 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69EB51126C9;
- Thu,  3 Dec 2026 00:30:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92E551126CC;
+	Thu,  3 Dec 2026 00:34:26 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 984C910EB2C;
+ Thu,  3 Dec 2026 00:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796257807; x=1827793807;
+ t=1796258061; x=1827794061;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=HG8/EXQVsNEPjZOhmtjlabCCPpTTFzLbyhZRzX7WxHA=;
- b=N6rEAlrb/feMCDYZJaQLCApbsXx50Z38lrstqggKd3tM2fZzxsNUYhk5
- CJNxTZAOH3EFpW1tqXHWHwceIq5t0aE2MBuFYNZq3YAOcZMPCfchYYwqK
- zeEbL4AHoep1V3Lq0tyud+QeEGvp71JXnpWak13+YFQ9tPPUiAoRlQJaq
- YqLLoUbKPf7sBU1xxNVC9hwAOmK1PrBu6Odr4mqcoOxDKe3nTiEWVhd4D
- aIKMoTMWo7XgUOnIT2s/xb4y8HIuBlCK0EwvzfW8stQ1Ee5Eyh/6XjOCT
- Zjx2qGN3flCHu/5yqOR+8Gig3CzMUNvTgPmZ5eR4kDzFpvcdibXOuzBP8 A==;
-X-CSE-ConnectionGUID: y5UnVN5rQ0SjivSHA7YXTw==
-X-CSE-MsgGUID: 3JKTcfObRnGxlExpdN++6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5111417"
+ bh=8w73oFLbsknryI1QvI95pkfw5CPYi2UUKNd2VFDpKm8=;
+ b=N8o8pyfB+uyWUFeeRnypVN9ilqxhnJL1bXTj3czbj7Cg/T4gQEc9/qko
+ ZkAykayfKpuQXSsLQ/A+RmJtyOufNpZAfJxIsTUPs1LQxcSV8K92bGDIQ
+ ExVzHU7WsD92AxPaNQTaRXHshFxKRhpTqnNAPd1dWRl28EPcpRsQtetxO
+ 0Sdoo+Xv+xtMF65hMAx+peu2a5CZdwWhso7pmyClqyvoss2R1jRLkrZ8p
+ XbPlqKQOI69cY2HUtBMRLySL7t065kWmmi4AYQOGhXPo4RHIDNGHRzj2T
+ EBsYNqdFurG1g8sbd6rg5ffz3b9rwQARLP2ZbCjI8dhBgWHHg8+1SeJPh A==;
+X-CSE-ConnectionGUID: idXfhNzEREqzmi8/sjIn5g==
+X-CSE-MsgGUID: +LSfU8aNTN2AVYDiBJHzGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5118462"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5111417"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 16:30:06 -0800
-X-CSE-ConnectionGUID: i3FC/7MJQHaepcigezbV2A==
-X-CSE-MsgGUID: iyUXHi7+QgmCPjiWwUp5hQ==
+   d="scan'208";a="5118462"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 16:34:20 -0800
+X-CSE-ConnectionGUID: 2p5fMJiyT1KxUHgK35dLkw==
+X-CSE-MsgGUID: SktnUcMRSeepgo3v0ZAKMw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13483345"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 16:30:06 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13538091"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 16:34:20 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:30:05 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 16:34:19 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:30:05 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.20) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:34:19 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.0) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:30:04 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 16:34:19 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HuP8UQCyj0Vx4umxvxEuxSWCTThZt0qrrKzg+g6Mj5YrFsG97MbZSMQTsmFLmh9UmeX5/dq69JzVoSZm182B/Y8MjJTdbqi/Zzyo3M7C3BVdgo/whPKnJYp2W8U/lzXXfSIH4VnAua60BHtus4s0IZBgjTH13eW+OHRWJel8gYvUDFhrdmA1grVZbBBvFIY72NciKQmUm3rHjxpYFfR5op64oRgv1K6/I5SnQSVPLVudyUvJR6n2tq8RA0pbIX4LgkKVOtMH0b2/JYYi1AuGjK8dSVS2MI1PAuq3qTcdoulVjEYB1kO/yIRSDDsEgyFqyHEQ0+s3EiZLtQPu6Z1xDQ==
+ b=vybnpDqTcmtyDMvgHVF7BopqYsQIuj3obQCP+0yZis40hiZ5yFV0X2Oqtkb+1FnUMuXTManpPK67XYXPVXjOTwz3X0ZIsH55L70U4BEThMjqvPEZtCqqVIUw+5PFYmbaIukVTdCHB/gREkSAXaKmdy9XfedNiDZk4GJJ0xuyPcnZ9Q8nJxL0cVQ76brOcQIgxBstf1gzrqbajJqQezoolHWUJbZ5imXQG8Z5uCUyu8JIszwbZ7u6s2t//qj2ASXQbOrYDkF+v+koHgAo4pG1LeJkmvtrvvvb1nCmttBP+f/n2/ZIi9U+d0c0Kqt6TAHVnalZURp+dS8pqL9/t2sNUA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A4F2SzivouMFxdfj1Tl3sypOaIzFjfBX41L0lr+XbYY=;
- b=EIbHfS6jbG/EwswCjfi70zt2GgLuzIKyyw/VT2FS+P5kfj039L5BjYHDYz5ddQedBDbOp19jCxBzBj+flDnxWPfTOpB47B8dn2DIBfFbpxKtYo+tlsfYQD4PkQ8xyVo530/8CVx0IbvT6M5qZqvhd2MPWscXm7uIgp/nHdjcgFaycxawCw/udyCUxAbFee4uourRx+2Tqaby0cOQfW+YsAvX7GrhwE+UOEC/yKAY2NZ2YyzYa2WWDsawpTJwMYosimZGjpjhznxhP4GfiQUdGX19vTboAx0MfIP3zPTD22WcqeKYaa4NEv04LM8DQMx9wTfnnC5VG75CZ92WrXelaA==
+ bh=XG6ZVYLMFlw8gOrEEs0N0mZIDQ/bPWz5ROFG9J9+cOY=;
+ b=NDGiQwh2VZ6xeqyphGDZXxikT6alHBv7mHcb5ok4M8u7+xrnHx51QsTZOLogSvuBNJQMfGQVdh0ovCCR6ZuRoaC86IRMwoJdXAc5MXyuHZwigVIpYIyAbI00tPsmwp5U3ALNTPhZBI6EkGHo+bb3zDSu4vjeYhtnTO51eP+osPY9yw+Ab2rqPaiInK96vkBIaXa6ne8V2o5zF5s/wPh5R/E3VI2P1nzzOTrR+kAt9T5SYnlwzlhYipdab1WQyr8P88IX9lt6YSKXFoBhoQQjaO+RqopZ6dL8v6aVEBhy9k1nb8gNS86+Qepw5ZFIAhHUxvit3oNl5Q7JZifcXYwuvw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA1PR11MB7319.namprd11.prod.outlook.com (2603:10b6:208:425::6)
- with Microsoft SMTP Server (version=TLS1_2,
+Received: from PH0PR11MB4792.namprd11.prod.outlook.com (2603:10b6:510:32::11)
+ by DM4PR11MB8132.namprd11.prod.outlook.com (2603:10b6:8:17e::13) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 00:29:56 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 00:29:56 +0000
-Date: Wed, 2 Dec 2026 16:29:54 -0800
+ 2026 00:34:17 +0000
+Received: from PH0PR11MB4792.namprd11.prod.outlook.com
+ ([fe80::fec9:8db4:c768:8289]) by PH0PR11MB4792.namprd11.prod.outlook.com
+ ([fe80::fec9:8db4:c768:8289%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 00:34:17 +0000
+Date: Wed, 2 Dec 2026 16:34:14 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>
-Subject: Re: [PATCH v5 13/36] drm/xe: Add debugfs stats for DMA-mapped pages
- per order
-Message-ID: <axC4AqPA5viw8SkG@gsse-cloud1.jf.intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v5 14/36] drm/xe: Track BOs backed at a sub-optimal page
+ order
+Message-ID: <axC5BjlWPts614qr@gsse-cloud1.jf.intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-14-matthew.brost@intel.com>
- <axC2-z889iKLRm6O@nvishwa1-desk>
+ <20261202233323.3743190-15-matthew.brost@intel.com>
+ <sashiko-outbox-246781@kernel.org>
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axC2-z889iKLRm6O@nvishwa1-desk>
-X-ClientProxiedBy: MW4PR03CA0292.namprd03.prod.outlook.com
- (2603:10b6:303:b5::27) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+In-Reply-To: <sashiko-outbox-246781@kernel.org>
+X-ClientProxiedBy: MW4PR03CA0130.namprd03.prod.outlook.com
+ (2603:10b6:303:8c::15) To PH0PR11MB4792.namprd11.prod.outlook.com
+ (2603:10b6:510:32::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB7319:EE_
-X-MS-Office365-Filtering-Correlation-Id: be1c3e9c-9a4a-475c-8031-08df50d48e48
+X-MS-TrafficTypeDiagnostic: PH0PR11MB4792:EE_|DM4PR11MB8132:EE_
+X-MS-Office365-Filtering-Correlation-Id: 707ed5ba-3e8c-498f-9c68-08df50d529fe
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|11063799006|4143699003|18002099003|6133799003|261009221227099003|261009223027099003|22082099003|10067099003|56012099006|261022075727099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: 3Q8J1rSDBe7uSQlKtQ65x3r4FeZ5o4BmZZl6uR+npTZHLWCRDb0zV7VCMb1V4SCRC1sZ1TbYDu80xkYnN64l5duye+qlvdlUXIWrkG6w3a7HmCWYZLXBFPCzhlE8Rq91+d+2T2xRoC9R+1tjesb5VZyCg8GzSqi6CbPtHpoFpd5OK24X6vj8stNcaODgC3nRwP/shsvmI8UiFfiKtIPDv91sq70FoATIQhIh+iB7WkEMNhUkF+pZdUH9Pj5Em2T/u1H8vqsm+/urBTFqUDOPVMcJ/DL0pBi4frYS0bpvNjrSH9bjfgyDlRa41KghGy0O7/FzvxTf1Vclwpq1NQfSzWLkCIdymkzboZ40U9hT8l19/Syv1MG3rn84CmR3N4BRpFLWjkBAyQfX3OsKrjM1Sg/RLzNqwERKVYnzTckAWa8XjAffkVbmUDrWD6Qm/fBPsS3yvg3VDu5cJALahZHl3A7ESYRaeAANv5AgC4jeaHZUjIc1UuZ91Da1TQRZvA4jPpz5XqSqQ1YbBMtbygCCZiA96aDct5cQ/ZMdKnnc8BXdue9bv5ndHU6Z8DWCM+PFWRL6MXRADAeB9m1WI8IeIkGX5XPSY7L9dNMS81eEFsp2khrD3XdGufuXYzqCaWgZAdTMG90+ixoDnePB8fCjYPP3bYiFzEzQfzX2tIDEx/M=
+ ARA:13230040|376014|366016|23010399003|1800799024|261028144727099003|10067099003|56012099006|261026121527099003|261026140227099003|261009223027099003|261022105027099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: ai7LJkdMRizdbMW6io0goqAsD9SaeQkqOyHBvrYrJ64zZNBNKSfTHMCe9xBO+tipoxFmj34X58OHuAwSsELDuF/UVY6uiAu+/9ncNK8B3fdldpk4+IwodlNyy3rN6Q5iOmA9kJvX1k1rIu57Cu86Sm6VeOFSQ7IhjqJ7ILb4K3HWHwLPf+M7LwkDjh8BlN6V5vXn7yt7cI1TsZtkiCSZncV8RcvOsTRvbxfYG961jp29p27FvAE7+XlWcHy1mon8xqkUuhA9TrcY7WGAp1J58cm5tCw1aWdqEB9ZbRnjb5Wl16u5OoesUMKKFhTy3+y6uT7uzSCrtQdPearAs+VUKXu/v4m0fzPrsrSIxlfqsIsnq4OYQ0r8oN9Gh5CTN1ZTpZRbLnVrC5ZlmDm3pgX6EGh/DjUD1cE3NHKWNYwd7rZIPvrLz1CGWbZYOXX9ntvhTlPfvxUPQB0Mkbt9mGLl0GpU5csTUi/X9KaCyebeVrJWwla4ub7npH7hNrZRkYzAKz8SX3uzlKADC1YBcMNh9CUNmx0fCGNbBTb1GnX1g06O6n8voo3yZRbBcC28h54a3AfKwAVcoXjysa1QvLS4u8KdAh/eyA2esPTt8luQCPU=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(6133799003)(261009221227099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003);
+ IPV:NLI; SFV:NSPM; H:PH0PR11MB4792.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(261028144727099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261009223027099003)(261022105027099003)(22082099003)(18002099003)(4143699003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?hU34ycpCOH1Fmurtac5gZ0E1DGwxVwLgUOYUx/FxGcpH8quhWI8uYurC7r?=
- =?iso-8859-1?Q?Mjb3xCDxPEwZFJG+xoeKiOSA2PppAVGvb6w9kSN3Ixa5Zxjm4eXvWW2Kzx?=
- =?iso-8859-1?Q?Ul0YuSZjn+ZqA97vBrufYsiAHUWqqdppn48u0Q5a6/KULfTs3DPbjB89Wf?=
- =?iso-8859-1?Q?7q9rcGAEOCx3aBZDytJu825pn0Qa3lmof44WRCnpT8Zitj14Mwpn/yJN3F?=
- =?iso-8859-1?Q?BlG6G+3PJzMN99WXSt4UdVbuMjriOBHVIVrusJD49rcIg3MzBeQNHdA5f6?=
- =?iso-8859-1?Q?Zz+tjo2L7d3/hJ0EYJRdWD6O+W6VctZqZ9xsNRmN4vMGMqAerQrBY4FX4t?=
- =?iso-8859-1?Q?uqWJF7UcfGlUuxEk4jmPk7jxa4mPO356UbsGoXVigUnKdeeTAtNFa4g7yO?=
- =?iso-8859-1?Q?C+cwKmFyEZ8GlY8NDo6Sz15kWLBZnNZQJSdnNj1/DaiNB7uKuL+b+GLfxT?=
- =?iso-8859-1?Q?HA5ipF0cMx8emNX62cJBMaYcqrBfQ2F/uIdYDpkkoYzLEkF3jGxjPVzoXQ?=
- =?iso-8859-1?Q?DUXJl3Tk1Kf96t4SsmFVrg586HbGxdYcDKST1GyN3h6v4uB+QZnORkF/hj?=
- =?iso-8859-1?Q?s0T1pdTeFM5AJ2psP8id0/Ig7y8LorJXa4u4eIjYM2sDY2OQYJ5U+mPdUF?=
- =?iso-8859-1?Q?4cQlCbDsDHIG76ImPEYzqwWsfhklZoUW2AU2x0HQnFMO3886OvAhSmQbZE?=
- =?iso-8859-1?Q?JS+S0rAg0XK0CE7oLFb456SI4ARjr70xnyQCOuY63/Z4dJTmRKgqd15qHk?=
- =?iso-8859-1?Q?jT8N7rhTBWZgtD21c58cT1n5TEGJ+1syqmmi2XauI2C3ziLSeKEq9J0igi?=
- =?iso-8859-1?Q?ACwjn1WNfInFuxbz4hKUECrHjKmQddnMQ7QyGwHT/gUCkXKJaWS/c8ym93?=
- =?iso-8859-1?Q?ppKtA0KNKPg7VW0uwKiB9IQqKXpwkUMPCb8uLQrslwnYcWX2Kov3u7D5In?=
- =?iso-8859-1?Q?cVoASGVLlyG5eFMJbuSg9tI+zdP/X2YznjLhFf02lRp9YcdHjRB5p9pF0o?=
- =?iso-8859-1?Q?zhS6nkQSZhD/qYDUmsmXFaxXxWrJRYoI1Vzuju/bQHJxFgxIerd9i//l/q?=
- =?iso-8859-1?Q?EuYkaFM5dfgLlUJE/8yXJmbZf8z4n/Ruc2OJPfjq+Bq8ylVjfpvbgJEYXp?=
- =?iso-8859-1?Q?bn19O7dY7RJUPXXNk/xoWjruwyA2+r6eJ7luolL50nWTBpG+1+xlM8TA2q?=
- =?iso-8859-1?Q?wxd4AA4qNLt++6XUGm8Z95gYKn1c9G3o011ZFy18vsZM5Gv4rJ4hzOPttN?=
- =?iso-8859-1?Q?gZv1ZSWPbK5VhuM572B+ZTCHfyFliLt4Qgbcl7AQ7obOYEZHotnvlPl32y?=
- =?iso-8859-1?Q?hkGJWLIGEaMnJUgtJv4bShjpYvt2LH9+ac2ByfqA24DAsMhJHXpYlOnNf+?=
- =?iso-8859-1?Q?jZ0Dea+nPeKJCuFeRBek4XfmVB0x5ptQPsagiwpD7uxp4tlPBDnkYAeX+P?=
- =?iso-8859-1?Q?EQ8A6G1/S031Ayz7c74lgrxGnfik4RwbESHPdp4mCsIlLrWWbDF+upaXKN?=
- =?iso-8859-1?Q?lPGH2ieMowbx76NcfDiDvlgpeYzb0kn5UmuDfHN/FFptWAZQ8OtxcB8O8n?=
- =?iso-8859-1?Q?t/pYIhXJkhST/KO5jnek+8HFo6nZIGr+8rss7XORPxP1B08kAk51jhWWI5?=
- =?iso-8859-1?Q?hlOFhiYjug/Cw3DR5iByjDT9WLl5Cm7Sdff/zJpe0Z/db4DtFuT8xR/gik?=
- =?iso-8859-1?Q?j9QgUaSRdUXA10Yq0ILZVfg+Oatyl6Z46Z8QRuNUHYjElE2GsOMY+DS7mw?=
- =?iso-8859-1?Q?hp5hzEGnCsqFapS3iZTegaAdZRhyWAN8rNq8ln/ClrGm9NaGgCi7hib8O7?=
- =?iso-8859-1?Q?6TL4UBwJBwOitDbCyozfwJ06ZFu1sj0=3D?=
-X-Exchange-RoutingPolicyChecked: OP+M09S46KYErhoR33qBALkQLoIDA19makBatbn+JwUUFWXhyQABuHXj5i8x84x59mVt2YWSKfTDk4E+p3c29HHyp1S0Vu/ZBhF9MxC3Om6jrdS1RBmzVkpp8BJxoQuoONpj0jLkrMLr8UsdA2ko9+EGnCI+HQlRB+4yYe7MeN9IMjdPhE7UvSJMgffEdFNuh4utI4ji5s5WLMR4eEPWU/Ry2taqIRPHJDax+FG9yh584RNjThdV8jCcldIp8pjP1Mkmt168pE3i/Yk3iQ/fZsqTYXlVTvSRVLsAw/Aoks+6Vhvm5PRGj9JYJ79Nd7dfyGg0OER/RKGCdzDHuhG3ow==
-X-MS-Exchange-CrossTenant-Network-Message-Id: be1c3e9c-9a4a-475c-8031-08df50d48e48
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?1kH8Jxli7VZynYUjw2l2jNEBkT8BnSrq0zoLKNY+8hLJuPkv/iIcxohzVs?=
+ =?iso-8859-1?Q?Gh7KZPE/kyDwPYCzIE5XI9b7DbnhQksTn9p3c4VvN4KpvlHMAPPnW9xZpS?=
+ =?iso-8859-1?Q?pukpEX90uVppqXoNEmJ1NmUUdBv/Xaqf4WZg7w6V6JvyJ2zAKQp22BE8Gb?=
+ =?iso-8859-1?Q?lILUwuR7dL/hFN0FBv5wSdSzwUfP9GGbgO38G/tMeT6Bqi76mjiUnGMrVf?=
+ =?iso-8859-1?Q?1iXYSDzFLmdekaUirH/NZVKLn3vAZ6qQP7Zwv8rtAzWm3+wA/SQWgxO8om?=
+ =?iso-8859-1?Q?P9K11ZwrmLkM5S43lX2QkPOhKs2/aSd/g2zGpiWXoRhzLJwP6Q0DfmMxjH?=
+ =?iso-8859-1?Q?KlBmrE08owRlOF7UQYvpDpmb/ef+P/oNVqET6BPJ7Em0Q6TcaFaPnhivlV?=
+ =?iso-8859-1?Q?iJl744PBAmQzBkzbLUbmeHLhpsC0SMirpFZwAI2v6xm1q/EIcm8XdOvZAs?=
+ =?iso-8859-1?Q?7SYkN1d4dL4dYLjLtGGqlyeDETmUL/sI+K0uKByHoF6wwWP7Dyk6BDIzv0?=
+ =?iso-8859-1?Q?zebDCXnxlGnsP9qDAg/KhiX392DrPMVobiQd5UwFwKQ4qda956NhAeNBtB?=
+ =?iso-8859-1?Q?waXqVGBpLwsN2dmnt0Hu9npDPvCBNTha253Fn2aOjXKpmHiaUgScbjhsp5?=
+ =?iso-8859-1?Q?QtJxqjYb/X7MzKJpRDb4lCcqHpHom5j62WZjfSRHDoF+nxkXrek2hDdOHG?=
+ =?iso-8859-1?Q?8yWEihxtzeezh9zYOAGEUtwfSQg1iyNjZvAX8xxoFTp6y/C8kU847zbsEL?=
+ =?iso-8859-1?Q?CQuKS/eRVKD17WXLPQCTNEt8bkz+18Ejd46oEiRH0/oLCXmasdhSfhRQ2J?=
+ =?iso-8859-1?Q?+14+iOIar5Y+Hsrmp+Es4TGRmzHLvWgGGgZRATgVph8NxXI+zqrYb5mie7?=
+ =?iso-8859-1?Q?Z977+DYqd9J97cAMVxisuJu/WZADIXD/h4VyHIFl817ghbrNdtWUOPKD3C?=
+ =?iso-8859-1?Q?Prv3ZaJs13FI721h/7PQshQKGQd3ke1HqODhxWVMBfMv3waUmMAsaYNmya?=
+ =?iso-8859-1?Q?ZoenI9U8a6q59nya/XR5znvuZUoPKuvTjP0sOz8i1J4xS4wIiE7LZQpZda?=
+ =?iso-8859-1?Q?NtLDoVjcDPyQarXzUlAGiVyC/YoisV0z+EQgnMYX5MdK1xwUqPA3A+Tjur?=
+ =?iso-8859-1?Q?2yK/+zCez93JsTHAdZg0g/rPvGKmlSbQ8o80RQXqqDmiQQAPzV3qBWwfyn?=
+ =?iso-8859-1?Q?6jvRzPRavJjhnd3RXstfhu2llNyw0AiFE6x1VXk+Wa0wztkv0L9OIn1b8Z?=
+ =?iso-8859-1?Q?Xg4Wyz9hNnplE84sPMRduN+yca04YHWm86bceNhhlH4L0Maz/WsamU3BlX?=
+ =?iso-8859-1?Q?ju/R9qHNLE0zsOKySEACh/z5eSYrEJy7E7ZVp5eFGecl3hnjh34hjbSJQQ?=
+ =?iso-8859-1?Q?GqMnz9+A3jcItHELimpYdHNR196YRMiZYAolg028/hsH2EZ4R11dtgk2QW?=
+ =?iso-8859-1?Q?GxpD+hcwv08VDfu9SJBwmZgp6dvKZUPG+N3GHR6JhJk82ihmtphFY4mnpZ?=
+ =?iso-8859-1?Q?nGsRMrT/1dv5+w8xWTIgP1huPpzzgIHBQ5wSBpStnacyxW18szjjkmRBSj?=
+ =?iso-8859-1?Q?5w+LGRqPgfmB2FipQ3yb3aT5mZcHsdK9ZHYBKgIfWLdJIDtla9ODjNG2jQ?=
+ =?iso-8859-1?Q?UWY+g3Mf4y6elCok8YNjcPQ1LmQyHEH0YY/2w5mM/8W0MV+hojm0N+oAiP?=
+ =?iso-8859-1?Q?Gf4EiJHf2x0DK522+oKzMgT/3Vua3VoaabtbiwhVJAfJLZvyDwKlPiiYb9?=
+ =?iso-8859-1?Q?sIYJIwFQiN44F4TWAg6d6Lz30oXrvd9bWhRbpl5EOBwoxAh2xuZwPOksP/?=
+ =?iso-8859-1?Q?1H62BjD4nWY8deECevrvC8qLYpUJT5w=3D?=
+X-Exchange-RoutingPolicyChecked: MDKexlJXfM/l0rnGfOZSQHigHHVFzPMvlPvhlAE9e+e8LoRMtobHrpIc8qYut8RoTHYvdE439UBEOELkJGH3Q0PVt3KPyq5Ccxi7H/Bg9DC0sIWwfoHWnuFbEbRusPXWzf0wphmdib4QzqYLG08Q5AybmIHky4Eq31QzSdNGOmCWnm1VXQ2idk5K4gIBdh2MaRWLrOq0yPu/4VJ2AWMzYsyD51LqperVPFozFqWbfPzTeLC3jVbsc9z+3npCR5DDjiZEHaSRgvBLZrETz+uKTUAT6sSWsVL34E60QvrWS36NY5BjhNb70CHCM+thGLlTBS29FUwJZx441WS/XVFYmw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 707ed5ba-3e8c-498f-9c68-08df50d529fe
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB4792.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:29:56.1656 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:34:17.5894 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JcUqYgm7O4vfajAMqOypFFeT7l2JKrJQvDxtMR9BauLaUn27xKaTGobRo7Uq8z2AxSmR73z6w3kF8RA7z/S5GQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7319
+X-MS-Exchange-CrossTenant-UserPrincipalName: kauJ4uzE15iIq6LP9tt2pZlWRkv0W9MZHJXztI3u0FylnpKGOggsOD6g7hG5Eb8/2hZJV5A/2gieF9GQz5hnnw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB8132
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -160,467 +157,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 04:25:31PM -0800, Niranjana Vishwanathapura wrote:
-> On Wed, Dec 02, 2026 at 03:33:00PM -0800, Matthew Brost wrote:
-> > From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > 
-> > Expose per-page-order DMA mapping counts for the system memory that the
-> > xe driver maps for GPU access, split into two categories: TTM buffer
-> > objects, and the GPU SVM / userptr ranges (which share a single
-> > drm_gpusvm instance per VM).
-> > 
-> > The stats are visible at:
-> > 
-> >  <debugfs>/dri/<N>/dma_mapped_pages
-> > 
-> > and are broken out into two rows (bo, svm/userptr), one column per page
-> > order, mirroring the layout of the TTM pool page_pool stat.
-> > 
-> > For TTM BOs the per-order counts are derived from the DMA scatter-gather
-> > table: each mapped segment is physically contiguous, so its page count is
-> > split into the largest power-of-two runs (a segment of N pages contributes
-> > a 2^k chunk for the largest k with 2^k <= N, repeated for the remainder).
-> > Driving the accounting off the sg table rather than the pages[] array keeps
-> > it correct even when pages[] entries are cleared while still DMA-mapped,
-> > as happens on the defrag page-borrowing path. Dma-buf BOs are not
-> > accounted for in dma_mapped_pages stats.
-> > 
-> > For the SVM and userptr ranges the accounting is driven by the
-> > drm_gpusvm @dma_map_account callback, which fires once per dma_addr[]
-> > entry at the exact point the entry is DMA-mapped and unmapped. This
-> > makes the accounting symmetric by construction and avoids driver-side
-> > walks that could drift across migration, partial unmaps and the iova vs
-> > non-iova paths. Only DRM_INTERCONNECT_SYSTEM entries are real DMA maps
-> > and counted; device interconnect (VRAM, P2P) entries are skipped, so the
-> > counter reflects only system pages actually mapped through the DMA layer.
-> > 
-> > The callback is shared between the full SVM instance (fault mode) and the
-> > core drm_gpusvm_pages-only instance used for userptr, so userptr
-> > mappings are accounted in both the CONFIG_DRM_XE_GPUSVM=y and =n (but
-> > CONFIG_DRM_GPUSVM=y) configurations, into the same svm/userptr counter.
-> > 
-> > Since the counts are only ever consumed through debugfs, gate the counter
-> > storage and all accounting on CONFIG_DEBUG_FS so that builds without
-> > debugfs carry no extra atomic traffic or device state; the drm_gpusvm
-> > callback is simply left unregistered in that case.
-> > 
-> > On device teardown assert that every counter has returned to zero, to
-> > catch any unbalanced accounting (a leaked DMA mapping) during testing.
-> > 
-> > Cc: Natalie Vock <nat@pixelcluster.dev>
-> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> > Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > ---
-> > drivers/gpu/drm/xe/xe_bo.c           | 53 ++++++++++++++++++++---
-> > drivers/gpu/drm/xe/xe_debugfs.c      | 26 ++++++++++++
-> > drivers/gpu/drm/xe/xe_device.c       | 24 +++++++++++
-> > drivers/gpu/drm/xe/xe_device_types.h | 17 ++++++++
-> > drivers/gpu/drm/xe/xe_svm.c          |  8 +++-
-> > drivers/gpu/drm/xe/xe_svm.h          |  4 +-
-> > drivers/gpu/drm/xe/xe_userptr.c      | 63 ++++++++++++++++++++++++++++
-> > drivers/gpu/drm/xe/xe_userptr.h      |  7 ++++
-> > 8 files changed, 194 insertions(+), 8 deletions(-)
-> > 
+On Wed, Dec 02, 2026 at 11:53:58PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/xe: no-op xe_bo_defrag_update() on CPU fault in
+>   xe_bo_fault_migrate()
+> --
+> 
+> commit 22495e3a9f5a9f486e4a553586605bb281ab160e
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Track BOs backed at a sub-optimal page order
+> 
+> This commit adds per-device tracking for buffer objects whose backing TT
+> pages were allocated below the pool's beneficial order so they can be
+> candidates for future defragmentation.
+> 
 > > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index c89b39b503fe..ff5610ba4b74 100644
+> > index ff5610ba4b740..98c0b32e95439 100644
 > > --- a/drivers/gpu/drm/xe/xe_bo.c
 > > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > @@ -398,6 +398,50 @@ struct xe_ttm_tt {
-> > 	bool purgeable;
-> > };
-> > 
-> > +/*
-> > + * xe_tt_account_dma_pages - account DMA-mapped tt pages per order
-> > + * @xe: the xe device
-> > + * @xe_tt: the xe_ttm_tt whose sg table to walk
-> > + * @sign: +1 to add, -1 to subtract
-> > + *
-> > + * Walk the tt's DMA scatter-gather table and split each (physically
-> > + * contiguous) segment into the largest power-of-two page runs: a segment of N
-> > + * pages contributes a 2^k chunk for the largest k with 2^k <= N, repeated for
-> > + * the remainder. Accumulate the count of 2^k pages into
-> > + * xe->mem.dma_mapped_pages[k]. Driving this off the sg table rather than
-> > + * tt->pages keeps the accounting correct even when pages[] entries are cleared
-> > + * while still DMA-mapped (e.g. the defrag page-borrowing path).
-> > + */
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +static void xe_tt_account_dma_pages(struct xe_device *xe,
-> > +				    struct xe_ttm_tt *xe_tt, int sign)
+> [ ... ]
+> > +static bool xe_bo_needs_defrag(struct xe_bo *bo)
 > > +{
-> > +	struct scatterlist *sg;
-> > +	unsigned int i;
+> > +	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+> > +	struct ttm_tt *tt = ttm_bo->ttm;
 > > +
-> > +	for_each_sgtable_sg(xe_tt->sg, sg, i) {
-> > +		unsigned long nr_pages = sg->length >> PAGE_SHIFT;
+> > +	xe_bo_assert_held(bo);
 > > +
-> > +		while (nr_pages) {
-> > +			unsigned int order = min_t(unsigned int,
-> > +						   __fls(nr_pages),
-> > +						   MAX_PAGE_ORDER);
-> > +			unsigned long chunk = 1UL << order;
+> > +	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
+> > +		ttm_bo->type == ttm_bo_type_device && tt &&
+> > +		!xe_bo_madv_is_dontneed(bo) &&
+> > +		ttm_tt_is_populated(tt) &&
+> > +		ttm_tt_is_beneficial_order_failed(tt) &&
+> > +		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
+> > +		!xe_bo_is_pinned(bo);
+> > +}
+> [ ... ]
+> > @@ -2245,9 +2379,14 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
+> >  	int err = 0;
+> >  
+> >  	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
+> > +		bool populated = tbo->ttm && ttm_tt_is_populated(tbo->ttm);
 > > +
-> > +			atomic_long_add((long)chunk * sign,
-> > +					&xe->mem.dma_mapped_pages[order]);
-> 
-> NIT...'chunk' here uses 'order' which is clamped value.
-> In xe_userptr_dma_map_account(), '1UL << addr->order' is used and
-> addr->order is not clamped. I think it is fine, just that this
-> asymmetry may raise eyebrows.
-> 
-> > +
-> > +			nr_pages -= chunk;
+> >  		err = xe_bo_wait_usage_kernel(bo, ctx);
+> > -		if (!err)
+> > +		if (!err) {
+> >  			err = ttm_bo_populate(&bo->ttm, ctx);
+> > +			if (!err && !populated)
+> > +				xe_bo_defrag_update(bo);
 > > +		}
-> > +	}
-> > +}
-> > +#else
-> > +static void xe_tt_account_dma_pages(struct xe_device *xe,
-> > +				    struct xe_ttm_tt *xe_tt, int sign)
-> > +{
-> > +}
-> > +#endif
-> > +
-> > static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
-> > {
-> > 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> > @@ -427,6 +471,7 @@ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
-> > 		return ret;
-> > 	}
-> > 
-> > +	xe_tt_account_dma_pages(xe, xe_tt, 1);
-> > 	return 0;
-> > }
-> > 
-> > @@ -435,6 +480,7 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
-> > 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> > 
-> > 	if (xe_tt->sg) {
-> > +		xe_tt_account_dma_pages(xe, xe_tt, -1);
-> > 		dma_unmap_sgtable(xe->drm.dev, xe_tt->sg,
-> > 				  DMA_BIDIRECTIONAL, 0);
-> > 		sg_free_table(xe_tt->sg);
-> > @@ -1890,11 +1936,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
-> > 			ttm_bo->sg = NULL;
-> > 			xe_tt->sg = NULL;
-> > 		} else if (xe_tt->sg) {
-> > -			dma_unmap_sgtable(ttm_to_xe_device(ttm_bo->bdev)->drm.dev,
-> > -					  xe_tt->sg,
-> > -					  DMA_BIDIRECTIONAL, 0);
-> > -			sg_free_table(xe_tt->sg);
-> > -			xe_tt->sg = NULL;
-> > +			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
-> > +				       &xe_tt->ttm);
-> > 		}
-> > 	}
-> > 
-> > diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
-> > index bc62d1054d29..be533435097f 100644
-> > --- a/drivers/gpu/drm/xe/xe_debugfs.c
-> > +++ b/drivers/gpu/drm/xe/xe_debugfs.c
-> > @@ -8,6 +8,7 @@
-> > #include <linux/array_size.h>
-> > #include <linux/bits.h>
-> > #include <linux/debugfs.h>
-> > +#include <linux/mmzone.h>
-> > #include <linux/fault-inject.h>
-> > #include <linux/string_helpers.h>
-> > 
-> > @@ -349,6 +350,28 @@ static int dgfx_pcie_link_residencies_show(struct seq_file *m, void *data)
-> > 	return 0;
-> > }
-> > 
-> > +static int dma_mapped_pages_show(struct seq_file *m, void *data)
-> > +{
-> > +	struct xe_device *xe = m->private;
-> > +	unsigned int i;
-> > +
-> > +	seq_printf(m, "%-11s ", "");
-> > +	for (i = 0; i < NR_PAGE_ORDERS; i++)
-> > +		seq_printf(m, " ---%2u---", i);
-> > +	seq_printf(m, "\n%-11s:", "bo");
-> > +	for (i = 0; i < NR_PAGE_ORDERS; i++)
-> > +		seq_printf(m, " %8ld",
-> > +			   atomic_long_read(&xe->mem.dma_mapped_pages[i]));
-> > +	seq_printf(m, "\n%-11s:", "svm/userptr");
-> > +	for (i = 0; i < NR_PAGE_ORDERS; i++)
-> > +		seq_printf(m, " %8ld",
-> > +			   atomic_long_read(&xe->mem.dma_mapped_pages_svm[i]));
-> > +	seq_puts(m, "\n");
-> > +
-> > +	return 0;
-> > +}
-> > +DEFINE_SHOW_ATTRIBUTE(dma_mapped_pages);
-> > +
-> > static const struct drm_info_list debugfs_list[] = {
-> > 	{"info", info, 0},
-> > 	{ .name = "sriov_info", .show = sriov_info, },
-> > @@ -768,6 +791,9 @@ void xe_debugfs_register(struct xe_device *xe)
-> > 
-> > 	xe_ttm_vram_debugfs_init(xe, root);
-> > 
-> > +	debugfs_create_file("dma_mapped_pages", 0444, root, xe,
-> > +			    &dma_mapped_pages_fops);
-> > +
-> > 	for_each_tile(tile, xe, tile_id)
-> > 		xe_tile_debugfs_register(tile);
-> > 
-> > diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-> > index 86de5f183c0a..781324ef950d 100644
-> > --- a/drivers/gpu/drm/xe/xe_device.c
-> > +++ b/drivers/gpu/drm/xe/xe_device.c
-> > @@ -382,6 +382,28 @@ bool xe_device_is_admin_only(const struct xe_device *xe)
-> > /* Number of allocated struct xe_device */
-> > static atomic_t xe_device_count;
-> > 
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
-> > +{
-> > +	unsigned int i;
-> > +
-> > +	/*
-> > +	 * All BOs, userptr VMAs and SVM ranges must have been torn down by the
-> > +	 * time the device is destroyed, so every DMA-mapped-pages counter must
-> > +	 * have returned to zero. A non-zero value indicates unbalanced
-> > +	 * accounting, i.e. a missing unmap-side decrement.
-> > +	 */
-> > +	for (i = 0; i < NR_PAGE_ORDERS; i++) {
-> > +		xe_assert(xe, !atomic_long_read(&xe->mem.dma_mapped_pages[i]));
-> > +		xe_assert(xe, !atomic_long_read(&xe->mem.dma_mapped_pages_svm[i]));
-> > +	}
-> > +}
-> > +#else
-> > +static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
-> > +{
-> > +}
-> > +#endif
-> > +
-> > static void xe_device_destroy(struct drm_device *dev, void *dummy)
-> > {
-> > 	struct xe_device *xe = to_xe_device(dev);
-> > @@ -405,6 +427,8 @@ static void xe_device_destroy(struct drm_device *dev, void *dummy)
-> > 
-> > 	ttm_device_fini(&xe->ttm);
-> > 
-> > +	xe_device_assert_dma_pages_zero(xe);
-> > +
-> > 	if (atomic_dec_and_test(&xe_device_count))
-> > 		wake_up_var(&xe_device_count);
-> > }
-> > diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-> > index e4e2fba44c8e..f00fc544d21c 100644
-> > --- a/drivers/gpu/drm/xe/xe_device_types.h
-> > +++ b/drivers/gpu/drm/xe/xe_device_types.h
-> > @@ -6,6 +6,7 @@
-> > #ifndef _XE_DEVICE_TYPES_H_
-> > #define _XE_DEVICE_TYPES_H_
-> > 
-> > +#include <linux/mmzone.h>
-> > #include <linux/pci.h>
-> > #include <linux/workqueue.h>
-> > 
-> > @@ -307,6 +308,22 @@ struct xe_device {
-> > 		struct xe_shrinker *shrinker;
-> > 		/** @mem.stolen_mgr: stolen memory manager. */
-> > 		struct xe_ttm_stolen_mgr *stolen_mgr;
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +		/**
-> > +		 * @mem.dma_mapped_pages: number of DMA-mapped pages per page
-> > +		 * order currently live for this device, for TTM BOs. Only
-> > +		 * accounted when CONFIG_DEBUG_FS is enabled, since it is solely
-> > +		 * exposed through debugfs.
-> > +		 */
-> > +		atomic_long_t dma_mapped_pages[NR_PAGE_ORDERS];
-> > +		/**
-> > +		 * @mem.dma_mapped_pages_svm: number of DMA-mapped pages per
-> > +		 * page order currently live for this device, for SVM ranges
-> > +		 * and userptr VMAs (both share a single drm_gpusvm instance).
-> > +		 * Only accounted when CONFIG_DEBUG_FS is enabled.
-> > +		 */
-> > +		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
-> > +#endif
-> > 	} mem;
-> > 
-> > 	/** @sriov: device level virtualization data */
-> > diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-> > index bc6902b5bf57..3f90b8314132 100644
-> > --- a/drivers/gpu/drm/xe/xe_svm.c
-> > +++ b/drivers/gpu/drm/xe/xe_svm.c
-> > @@ -24,6 +24,7 @@
-> > #include "xe_tile.h"
-> > #include "xe_tlb_inval.h"
-> > #include "xe_ttm_vram_mgr.h"
-> > +#include "xe_userptr.h"
-> > #include "xe_vm.h"
-> > #include "xe_vm_types.h"
-> > #include "xe_vram_types.h"
-> > @@ -850,6 +851,9 @@ static const struct drm_gpusvm_ops gpusvm_ops = {
-> > 	.range_alloc = xe_svm_range_alloc,
-> > 	.range_free = xe_svm_range_free,
-> > 	.invalidate = xe_svm_invalidate,
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +	.dma_map_account = xe_userptr_dma_map_account,
-> > +#endif
-> > };
-> > 
-> > static const unsigned long fault_chunk_sizes[] = {
-> > @@ -947,8 +951,8 @@ int xe_svm_init(struct xe_vm *vm)
-> > 		}
-> > 	} else {
-> > 		err = drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
-> > -				      NULL, 0, 0, 0, NULL,
-> > -				      NULL, 0);
-> > +				      NULL, 0, 0, 0,
-> > +				      xe_userptr_gpusvm_ops_get(), NULL, 0);
-> > 		if (err)
-> > 			goto out_err;
-> > 	}
-> > diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
-> > index ffc1cc808102..f8b908a74ba9 100644
-> > --- a/drivers/gpu/drm/xe/xe_svm.h
-> > +++ b/drivers/gpu/drm/xe/xe_svm.h
-> > @@ -249,6 +249,7 @@ struct drm_pagemap *xe_drm_pagemap_from_fd(int fd, u32 region_instance);
-> > 
-> > #else
-> > #include <linux/interval_tree.h>
-> > +#include "xe_userptr.h"
-> > #include "xe_vm.h"
-> > 
-> > struct drm_pagemap_addr;
-> > @@ -296,7 +297,8 @@ int xe_svm_init(struct xe_vm *vm)
-> > {
-> > #if IS_ENABLED(CONFIG_DRM_GPUSVM)
-> > 	return drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
-> > -			       NULL, 0, 0, 0, NULL, NULL, 0);
-> > +			       NULL, 0, 0, 0,
-> > +			       xe_userptr_gpusvm_ops_get(), NULL, 0);
-> > #else
-> > 	return 0;
-> > #endif
-> > diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
-> > index 39806ca9f54a..28770bffeced 100644
-> > --- a/drivers/gpu/drm/xe/xe_userptr.c
-> > +++ b/drivers/gpu/drm/xe/xe_userptr.c
-> > @@ -8,9 +8,72 @@
-> > 
-> > #include <linux/mm.h>
-> > 
-> > +#include <drm/drm_pagemap.h>
-> > +
-> > #include "xe_tlb_inval.h"
-> > #include "xe_trace_bo.h"
-> > 
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +/*
-> > + * xe_userptr_dma_map_account() - drm_gpusvm DMA-mapping accounting callback
-> > + * @gpusvm: The GPU SVM the mapping belongs to
-> > + * @addr: The address descriptor of the chunk being (un)mapped
-> > + * @sign: +1 when @addr was DMA-mapped, -1 when it is being unmapped
-> > + *
-> > + * Account, per page order, the system-memory pages DMA-mapped for GPU access
-> > + * through the drm_gpusvm_pages instance shared by userptr (and, in fault mode,
-> > + * SVM). Only DRM_INTERCONNECT_SYSTEM entries are real DMA maps and counted;
-> > + * device interconnect (VRAM, P2P) entries are skipped. The counts are solely
-> > + * exposed through debugfs, so the callback is only registered when
-> > + * CONFIG_DEBUG_FS is enabled.
-> > + */
-> > +void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
-> > +				const struct drm_pagemap_addr *addr,
-> > +				int sign)
-> > +{
-> > +	struct xe_vm *vm = container_of(gpusvm, struct xe_vm, svm.gpusvm);
+> >  	} else if (should_migrate_to_smem(bo)) {
 > 
-> NIT...should gpusvm_to_vm() be moved from xe_svm.c to xe_svm.h and used here
-> instead?
+> [Severity: Medium]
+> Can xe_bo_defrag_update(bo) ever add a BO to xe->mem.defrag.list from
+> xe_bo_fault_migrate()?
 > 
 
-Not a huge ROI on that and xe_svm doesn't build in some Kconfigs, I
-suppose if it is inline in xe_svm.h it probably doesn't matter but I'd
-rather not have include xe_svm.h just container_of.
+This is dead code and we actually don't have to call xe_bo_defrag_update
+here.
+
+The CPU is free to fault the buffer + populate when in SYSTEM but before
+GPU can use we move to TT which will call xe_bo_defrag_update in
+xe_bo_move. So I'm going to remove this code in the next rev.
 
 Matt
 
-> In anycase,
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+> Any BO resident in XE_PL_TT is already populated before xe_bo_move() runs,
+> and all shrink, swapout and deferred-backing paths leave unpopulated BOs
+> in XE_PL_SYSTEM.  When !populated is true here, tbo->resource->mem_type is
+> always XE_PL_SYSTEM, and ttm_bo_populate() populates tbo->ttm in place
+> without changing the resource's mem_type.  Because xe_bo_needs_defrag()
+> requires ttm_bo->resource->mem_type == XE_PL_TT, BOs populated on a CPU
+> page fault at a sub-optimal order will never be added to the defrag list.
 > 
-> Niranjana
-> 
-> > +	unsigned int order = addr->order;
-> > +
-> > +	if (addr->proto != DRM_INTERCONNECT_SYSTEM)
-> > +		return;
-> > +
-> > +	/*
-> > +	 * The CPU-PTE map order reported by hmm can exceed MAX_PAGE_ORDER
-> > +	 * (e.g. an order-18 1GB mapping), so clamp the array index to avoid an
-> > +	 * out-of-bounds access. Clamping is symmetric across the +1/-1 calls,
-> > +	 * so the per-order counters stay balanced.
-> > +	 */
-> > +	order = min(order, (unsigned int)NR_PAGE_ORDERS - 1);
-> > +
-> > +	atomic_long_add((long)(1UL << addr->order) * sign,
-> > +			&vm->xe->mem.dma_mapped_pages_svm[order]);
-> > +}
-> > +
-> > +static const struct drm_gpusvm_ops xe_userptr_gpusvm_ops = {
-> > +	.dma_map_account = xe_userptr_dma_map_account,
-> > +};
-> > +#endif
-> > +
-> > +/**
-> > + * xe_userptr_gpusvm_ops_get() - Accounting ops for the simple gpusvm instance
-> > + *
-> > + * The core drm_gpusvm_pages-only instance used for userptr (and, in fault
-> > + * mode, shared with SVM) is initialised with these ops so that DMA-mapped
-> > + * system pages are accounted and exposed through debugfs. Returns NULL when
-> > + * CONFIG_DEBUG_FS is disabled, in which case no accounting is kept and the
-> > + * instance is initialised without ops.
-> > + *
-> > + * Return: Pointer to the restricted &drm_gpusvm_ops, or NULL.
-> > + */
-> > +const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void)
-> > +{
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +	return &xe_userptr_gpusvm_ops;
-> > +#else
-> > +	return NULL;
-> > +#endif
-> > +}
-> > +
-> > static void xe_userptr_assert_in_notifier(struct xe_vm *vm)
-> > {
-> > 	lockdep_assert(lockdep_is_held_type(&vm->svm.gpusvm.notifier_lock, 0) ||
-> > diff --git a/drivers/gpu/drm/xe/xe_userptr.h b/drivers/gpu/drm/xe/xe_userptr.h
-> > index 179f2aca26a3..52d9734ccecc 100644
-> > --- a/drivers/gpu/drm/xe/xe_userptr.h
-> > +++ b/drivers/gpu/drm/xe/xe_userptr.h
-> > @@ -151,6 +151,12 @@ struct xe_userptr {
-> > };
-> > 
-> > #if IS_ENABLED(CONFIG_DRM_GPUSVM)
-> > +
-> > +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> > +void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
-> > +				const struct drm_pagemap_addr *addr, int sign);
-> > +#endif
-> > +
-> > void xe_userptr_remove(struct xe_userptr_vma *uvma);
-> > int xe_userptr_setup(struct xe_userptr_vma *uvma, unsigned long start,
-> > 		     unsigned long range);
-> > @@ -161,6 +167,7 @@ int __xe_vm_userptr_needs_repin(struct xe_vm *vm);
-> > int xe_vm_userptr_check_repin(struct xe_vm *vm);
-> > int xe_vma_userptr_pin_pages(struct xe_userptr_vma *uvma);
-> > int xe_vma_userptr_check_repin(struct xe_userptr_vma *uvma);
-> > +const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void);
-> > #else
-> > static inline void xe_userptr_remove(struct xe_userptr_vma *uvma) {}
-> > 
-> > -- 
-> > 2.34.1
-> > 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261202233323.3743190-1-matthew.brost@intel.com?part=14
