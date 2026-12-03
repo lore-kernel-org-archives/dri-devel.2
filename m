@@ -2,56 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03BC606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64856606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DfADLbXC
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=RV80iU/M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2F5DB1122A4;
-	Thu,  3 Dec 2026 09:46:56 +0000 (UTC)
-Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A31A91122A4
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:46:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796291208;
- bh=8l0b/+NlKcz+Pxux0oxTpexnN3oXVq4AElVG20UiEPU=;
- h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=DfADLbXCjXUfKIPot/JDzUaTRw9s/5cSgD/zMzYqs7JR/UxllvLKlPFi/PgTlo83n
- YJzpWbiynFf9Xqf+qbEGAQmKZ3xi3HhPMIGKQXrL1Ow7tnKPrXNWvWZXB5StjmbKi7
- XgNiD6HlM7Ke/PGne+i0vMfH+hFA4rxCsWDI0slygJBSC10/VMbrw+H5q7qpGKg5b+
- tOjEZz8jylUa1TPc5RUt3S9xTGfRsGyGrE0iUfb7n3coXytpHPiMIeMgfqkG26NlDX
- bXpFiOiuXSwfEPRZhi6/MSH1TPhkbkyA2u0A6/mIdq+1psTvfTqkykNJSYatQBqgvo
- Ogq0G9EqM6nMA==
-Received: from fedora1.home (unknown [100.64.0.11])
+	by gabe.freedesktop.org (Postfix) with ESMTP id C5F9410E3AC;
+	Thu,  3 Dec 2026 10:09:26 +0000 (UTC)
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0631010E556;
+ Thu,  3 Dec 2026 10:09:20 +0000 (UTC)
+Received: from smtp202.mailbox.org (smtp202.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::202])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id AB74617E0967;
- Thu, 03 Dec 2026 10:46:47 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:46:40 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Steven Price <steven.price@arm.com>
-Cc: Liviu Dudau <liviu.dudau@arm.com>, =?UTF-8?B?QWRyacOhbg==?= Larumbe
- <adrian.larumbe@collabora.com>, Akash Goel <akash.goel@arm.com>, Maarten
+ by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jg9Md56WrzMlmv;
+ Thu, 03 Dec 2026 11:09:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1796292557; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=yUukD4GzgRxJedTQMUNTCikHhvYKpATIIiLMRx6pnSY=;
+ b=RV80iU/MYME0MXoolqjxnv0NZl55sidqJxTHGJou6C3r2/gP+4rZ2+w+Bar9YI8xhLRt0g
+ HGE4A31hfjsiWlYsgWxCj2RvBW3uWQE/cyv4ZaW6aCFNXgtE4t5y94GOP1N3zuhghyccpC
+ GFQEdGR79wikt0EoqaJyNERLYcUeIBhmm80P5MVbVnsZm97oqbOLy0M5E1DRcWRHwplLkd
+ dtJRaxIdRTj60pQMBKir+vpNFJjRKWwpo2MC9NSnqePse0NmYU4nFxpTwcjtjtcnsWvwYS
+ lFr+HnA5n8esBpd8sLw69w2en/Pia8EE/iQD+WfrYKD4q5q+uUScTwpQs+PFQA==
+Message-ID: <944048822422e000f5af5abbb04797dd3159e763.camel@mailbox.org>
+Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
+From: Philipp Stanner <phasta@mailbox.org>
+To: Philipp Stanner <phasta@kernel.org>, Sumit Semwal
+ <sumit.semwal@linaro.org>,  Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Alex Deucher <alexander.deucher@amd.com>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Maarten
  Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] drm/panthor: Fix iova_mapped_as_huge_page() for
- imported BOs
-Message-ID: <20261203104640.4db9c2ae@fedora1.home>
-In-Reply-To: <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
-References: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
- <20260924-panthor-fix-partial-unmap-v2-2-59a68a1f9e14@collabora.com>
- <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, Tvrtko
+ Ursulin <tvrtko.ursulin@igalia.com>,  Pierre-Eric Pelloux-Prayer
+ <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
+ <shahyan.soltani@amd.com>, Ruslan Vagner	 <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>,  Gustavo Padovan
+ <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 11:09:14 +0100
+In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
+References: <20261201091712.716354-2-phasta@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 46c27bc70423857f83d
+X-MBO-RS-META: e8i64qkpjgep7nxzqrqr6jmedc5m8ces
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,104 +69,41 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 5 Oct 2026 11:28:43 +0100
-Steven Price <steven.price@arm.com> wrote:
+On Tue, 2026-12-01 at 10:17 +0100, Philipp Stanner wrote:
+> Changes in v2:
+> =C2=A0 - Expand commit messages. (Tvrtko)
+> =C2=A0 - Avoid "hotfix" rhetoric. (Danilo)
+>=20
+> I propose stuffing these hotfixes into the stable kernel / misc-fixes
+> while we move on on misc-next with a more proper solution. I'll post a
+> series for that soonish, too.
+>=20
+> P.
+>=20
+> Philipp Stanner (3):
+> =C2=A0 dma-buf: dma-fence: Fix timestamp misordering
+> =C2=A0 drm/sched: Prevent overwrite of non-existing timestamp
+> =C2=A0 drm/amdgpu: Fix timestamp misordering
+>=20
+> =C2=A0drivers/dma-buf/dma-fence.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 9 +++++++++
+> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |=C2=A0 4 ++--
+> =C2=A0drivers/gpu/drm/scheduler/sched_main.c=C2=A0 | 15 +++++++++++++--
+> =C2=A0include/linux/dma-fence.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 6 +++++-
+> =C2=A04 files changed, 29 insertions(+), 5 deletions(-)
 
-> On 24/09/2026 12:04, Boris Brezillon wrote:
-> > Imported BOs have no backing.pages array allocated, leading to a NULL
-> > deref when iova_mapped_as_huge_page() gets called on them.
-> > 
-> > Implement this check through and sgt walk to reach the position of the  
-> NIT:                           ^^^
-> s/and/an/
-> 
-> > sgt targeted by a VA, and check that the DMA address is properly aligned
-> > and the size remaining in the SG entry is bigger than a huge page.
-> > This is basically matching the logic in vm_map_pages(), with get_pgsize()
-> > being replaced by a simpler test, because we don't care about the pgcount
-> > info.
-> > 
-> > Reported-by: Akash Goel <akash.goel@arm.com>
-> > Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
-> > Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> > Reviewed-by: Akash Goel <akash.goel@arm.com>
-> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>  
-> 
-> Reviewed-by: Steven Price <stevne.price@arm.com>
-> 
-> Although there's a minor style issue below if you do respin (see below).
-> 
-> > ---
-> >  drivers/gpu/drm/panthor/panthor_mmu.c | 44 ++++++++++++++++++++++++++++-------
-> >  1 file changed, 36 insertions(+), 8 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
-> > index b0a7033480e6..6cef954e2cba 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_mmu.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
-> > @@ -2299,7 +2299,6 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
-> >  {
-> >  	struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
-> >  	u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
-> > -	const struct page *pg;
-> >  	pgoff_t bo_offset;
-> >  
-> >  	/* If the 2M-aligned VA is outside the mapping being tested, we know
-> > @@ -2309,16 +2308,45 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
-> >  		return false;
-> >  
-> >  	bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
-> > -	pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
-> >  
-> > -	/* In case of shmem backing, we know we can only have a huge mapping
-> > -	 * if the bo_offset is 2M aligned, meaning we can skip the folio size
-> > -	 * check if it's not the case.
-> > -	 */
-> > -	if (!IS_ALIGNED(bo_offset, SZ_2M))
-> > +	if (drm_gem_is_imported(&bo->base)) {
-> > +		struct sg_table *sgt = bo->dmap.sgt;
-> > +		struct scatterlist *sgl;
-> > +		unsigned int count;
-> > +
-> > +		/* If this is an imported BO, we have to walk the SGT and
-> > +		 * check the dma address/size alignment to determine if it's
-> > +		 * a huge map or not.
-> > +		 */
-> > +		for_each_sgtable_dma_sg(sgt, sgl, count) {
-> > +			size_t len = sg_dma_len(sgl);
-> > +			dma_addr_t daddr;
-> > +
-> > +			if (len <= bo_offset) {
-> > +				bo_offset -= len;
-> > +				continue;
-> > +			}
-> > +
-> > +			len -= bo_offset;
-> > +			daddr = sg_dma_address(sgl) + bo_offset;
-> > +
-> > +			return IS_ALIGNED(daddr, SZ_2M) &&
-> > +			       len >= SZ_2M;
-> > +		}
-> > +
-> >  		return false;
-> > +	} else {  
-> 
-> This 'else' branch isn't needed - since the above branch returns early.
-> Dropping the below back out of the braces would make the diff easier to
-> read - effectively the drm_gem_is_imported() branch is just added and
-> the rest of the code is left as is.
 
-I ended up not going for this approach, so the pg variable is scoped to
-this branch instead of being declared at the top, with the risk of
-dereferencing it when it's uninitialized in other places. We can always
-change that in a follow-up patch if you think it's still preferable
-over the extra indentation level the else branch adds.
+Applied to drm-misc-fixes
+
+Thx guys
+P.
