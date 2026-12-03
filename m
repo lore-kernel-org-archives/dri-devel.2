@@ -2,43 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B73606A689
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4183606AC58
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4wYq7CL
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWo/pPzO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2D0A610E4C9;
-	Thu,  3 Dec 2026 15:03:03 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC30110E701
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:02:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D665C629F9
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:02:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724571F000C1;
- Thu,  3 Dec 2026 15:02:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796310175;
- bh=PQPfcPn5dUE0Sdlwy/TNT6WS55xFEWVbTfybHIFWB4c=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=l4wYq7CL8TOAcPgzKwptOF4BnxZkqB9OzJHYTvvZypHnBmgG3M8/YOTkJTiRwNr0j
- Q/FvJgDF9sJ7bzx1ItIdtQrUC0KyF3RIyaUhFnyWAXc9jrmFQdCaqM7MGZV7+zHpFy
- 08ngJMlyMifpTNZKGHlb/8+e8Obnaf+jmj5HiD4LPDpR/bYsyOK/YvYQvrhnNDFBLh
- 8/KRcEOO1g9psOKCM1zdlB/NEPZERPsH1y9g1wpFTYPwuza8gHht2mC7TsiIz8YZo3
- e0IAa1I7BJVuOD2M4WsaAr/E2c0v/EDMNeYr1+qSQjFykfXWs23laUHj8fo6jJxi8G
- VfwWjwW40GSjw==
-Message-ID: <sashiko-outbox-248051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 3/9] drm/atomic: Allow filling a commit with
- pristine object states
-To: "Maxime Ripard" <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261203-drm-reset-state-flag-v13-3-b09f19f64e64@kernel.org>
-References: <20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org>
- <20261203-drm-reset-state-flag-v13-3-b09f19f64e64@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:02:55 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 03A3E10E701;
+	Thu,  3 Dec 2026 15:04:09 +0000 (UTC)
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
+ [185.132.180.163])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E648010E701;
+ Thu,  3 Dec 2026 15:04:01 +0000 (UTC)
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+ by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6B38fLKq2179675; Thu, 3 Dec 2026 15:03:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=dk201812; bh=m
+ PV4jH6sOvyc4T1qYd7aMiCSbvDxAKiII1gJXCYu8J0=; b=kWo/pPzOzL3xCg6hM
+ fgFpEPsrYzAXMG+d3vKielyp4NTy47tVRJ+3LmJmA1t8xTEm50AN/K2qWpNhhC4g
+ 208DlOhO73ruohUF/YrWJxpkAOXv2jgR6/J7DBGwiYY55ZN1ls4dlH0nL7KauDEV
+ 6BUYHo5tNoBAfTpUkt56MfjGoxe1uwnBaM+vA8Zxq4/IZ8Urti6NxW8y+XKQpeAC
+ Rw056W3PVm04AvXA1ci7FZIkjBlpX8rWrEzNvIAupNafz+pHqC/7BxPBu4wgog2S
+ 9ejiRxIh6r0rHgE1hoFYlqTFUsJjMjmzcEsQ0/zT/UR3JrDZ+QkJEIhi5ttVQZLu
+ joB4A==
+Received: from hhmail02.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jaud3gn2g-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Thu, 03 Dec 2026 15:03:46 +0000 (GMT)
+Received: from NP-A-BELLE.kl.imgtec.org (172.25.4.142) by
+ HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 15:03:45 +0000
+From: Alessio Belle <alessio.belle@imgtec.com>
+To: <luigi.santivetti@imgtec.com>, Suyuan Wang <shyckless@gmail.com>
+CC: <donald.robson@imgtec.com>, <mripard@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <maarten.lankhorst@linux.intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <tzimmermann@suse.de>,
+ <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>
+In-Reply-To: <20261121-pvr-hwrt-common-v2-0-9f53bdf954de@gmail.com>
+References: <20261121-pvr-hwrt-common-v2-0-9f53bdf954de@gmail.com>
+Subject: Re: [PATCH v2 0/2] drm/imagination: Fix leaks in HWRT data set
+ handling
+Message-ID: <179631022508.406113.14315266551864764781.b4-ty@b4>
+Date: Thu, 3 Dec 2026 15:03:45 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1OSBTYWx0ZWRfX6vY5/T2vWJmt
+ IS8y8tnMmGDdOY4TC/hJFzCA7uM63uUZ99tatTSzsJXVGTgGpsGhSH8ScZmO6gsdKG4fxQe8wXr
+ dNahQlkIN835RpB+8o9bindgDwRdiTU=
+X-Proofpoint-GUID: c1ypNZxxGz2PdTEAhMqQji4BLbq6GTXk
+X-Proofpoint-ORIG-GUID: c1ypNZxxGz2PdTEAhMqQji4BLbq6GTXk
+X-Authority-Analysis: v=2.4 cv=B8csQ+tM c=1 sm=1 tr=0 ts=6b1184d2 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=qUxLKcUkypEA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=UgmMHMaHOTmHacm015cA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1OSBTYWx0ZWRfX5fWa8eQ9bYGC
+ xNgahEj8NArd4t7eyhzas5QO1BHBVyMUiMxTnJ9+mbwoAfNdQDQmu23+l6PWDc0qgH4Ych/NVQE
+ 6PA3BjPOLzM6z0Kk87y27BIqh2bdPBwXUQ79Kk/SRv5SaU/h8CiFq/IYN/+Oe62HVOWSqZDj+kT
+ NRRgQkNVRDIVtLMDDGmS9JYkxSd5+/rBT8/ZULB5L2OGHxIZ6pfR3qBxgyDkR7NjAoca1MMABNN
+ EsZxu6aVL/5LvHWzcIQMSMQnU9HVzf64HB0fj4NcyTcIEQ8qv5CvBtp9P8Z9XFgOk9mNAW8+uw8
+ zseV/O/LfgZC7pTuYy3OzchkepBJPGmy+DfOfXkx7NMRCtPRzuvikJbEja3YDk27G5zc3BL+ErS
+ b8wfbb/hYLfdQwJKGbzCX7ToEMLrWzRMJpedSDWm+EnutsIQwnWwKDCUcjvlFIHjV9ONeqI61KW
+ mTBiyvJP16mpQnRKtkw==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,139 +81,33 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/atomic: lost driver state in
-  drm_atomic_commit_fill_with_defaults()
-- [Low] drm/atomic: commit message says -ENOENT instead of -EACCES for
-  split leases
-- [Low] drm/atomic: incomplete kernel-doc contract for
-  drm_atomic_commit_fill_with_defaults()
---
+On Sat, 21 Nov 2026 15:47:18 +0000, Suyuan Wang wrote:
+> Patch 1 is v1 with the Fixes tag corrected: the error path that skips
+> hwrt_fini_common_fw_structure() came with f1f55ed3ffe4, not with the
+> commit that added the ioctl (thanks to the Sashiko review).
+> 
+> Patch 2 fixes the other leak that review pointed out: the 32-bit layer
+> count is truncated into the 16-bit max_rts, so the SRTC and RAA objects
+> allocated for layers > 1 can be skipped on destroy.
+> 
+> [...]
 
-commit e865390bfad964b059339362263f954229009ccf
-Author: Maxime Ripard <mripard@kernel.org>
+Applied to drm-misc-fixes, thanks!
 
-drm/atomic: Allow filling a commit with pristine object states
+[1/2] drm/imagination: Destroy the common FW object when HWRT data setup fails
+      commit: 804817b9b4fba26c12fb8eb4edad4d4b99a2d848
+[2/2] drm/imagination: Don't truncate the layer count in max_rts
+      commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
 
-This commit adds drm_atomic_commit_fill_with_defaults() to populate an
-atomic commit with freshly created default states for CRTCs, planes,
-connectors, and color operations, scoped to the caller's lease.
+Best regards,
+-- 
+Alessio Belle <alessio.belle@imgtec.com>
 
-> A lessee only gets the objects of its lease reset, the other ones
-> keeping their current state. Partial pipelines aren't supported
-> though: detaching a plane or a connector from its CRTC, and disabling
-> a CRTC driving them, both need the two sides in the commit, so a lease
-> that splits a pipeline is rejected with -ENOENT.
-
-[Severity: Low]
-As reported by Thomas Zimmermann on v12 [1], the code and kernel-doc now
-return -EACCES for split leases rather than -ENOENT.  Should the commit
-message be updated to match?
-
-> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-> index 5036beb2762ad..84af0b6e9bb07 100644
-> --- a/drivers/gpu/drm/drm_atomic.c
-> +++ b/drivers/gpu/drm/drm_atomic.c
-> @@ -1708,6 +1708,327 @@ bool drm_atomic_implements_create_state(struct dr=
-m_device *dev)
->  }
->  EXPORT_SYMBOL(drm_atomic_implements_create_state);
-> =20
-> +/**
-> + * drm_atomic_commit_fill_with_defaults - populate a commit with pristin=
-e states
-> + * @file_priv: DRM file the reset was requested from, or NULL
-> + * @commit: atomic commit to fill
-
-[ ... ]
-
-> + * Returns:
-> + * 0 on success, -EACCES if a leased plane or connector is bound to a
-> + * CRTC that isn't leased or if the lease was revoked, or a negative
-> + * error code on failure.
-> + */
-> +int drm_atomic_commit_fill_with_defaults(struct drm_file *file_priv,
-> +					 struct drm_atomic_commit *commit)
-
-[Severity: Low]
-Since drm_atomic_commit_fill_with_defaults() is exported, should its
-kernel-doc spell out the caller contract and return values?
-
-Callers must pass an empty commit with an initialized acquire_ctx and
-verify drm_atomic_implements_create_state() beforehand, as the CRTC and
-plane atomic_create_state hooks are called without NULL checks and
-existing slots would be overwritten without cleanup.
-
-The function also acquires modeset locks that stay held on both success
-and failure, so callers need to clear partial state on error and handle
--EDEADLK backoff.  The Returns section omits -EDEADLK, -EOPNOTSUPP (for
-a hotplugged connector without atomic_create_state), and the -EACCES
-cases where a leased CRTC drives an unleased plane or connector.
-
-[ ... ]
-
-> +		crtc_state =3D crtc->funcs->atomic_create_state(crtc);
-> +		if (IS_ERR(crtc_state))
-> +			return PTR_ERR(crtc_state);
-
-[ ... ]
-
-> +		drm_mode_copy(&crtc_state->adjusted_mode,
-> +			      &crtc->state->adjusted_mode);
-
-[ ... ]
-
-> +		plane_state =3D plane->funcs->atomic_create_state(plane);
-> +		if (IS_ERR(plane_state))
-> +			return PTR_ERR(plane_state);
-
-[ ... ]
-
-> +		connector_state->best_encoder =3D connector->state->best_encoder;
-
-[Severity: High]
-Can populating a live commit with atomic_create_state() while carrying
-over adjusted_mode and best_encoder leave driver-private state zeroed in
-drivers that satisfy drm_atomic_implements_create_state()?
-
-Drivers assume a live atomic commit starts from duplicated state, so
-skipping a modeset on a reset commit leaves subclass fields unpopulated
-even after the amdgpu_dm, vc4, and msm/dpu1 adjustments later in the
-series:
-
-- msm/mdp5: keeping a CRTC active with no visible planes sets
-  mdp5_cstate->ctl in mdp5_encoder_atomic_check(), while
-  mdp5_crtc_atomic_check() returns early before setting up
-  pipeline.mixer, causing a NULL pointer dereference on mixer->lm in
-  blend_setup().  mdp5_plane_atomic_check_with_state() also releases
-  hwpipe and r_hwpipe from the new plane state, which are NULL after
-  mdp5_plane_create_state(), leaking the previously assigned pipes.
-
-- nouveau dispnv50: on a no-modeset reset keeping the same framebuffer,
-  nv50_wndw_atomic_check_acquire() skips populating asyw->image, causing
-  curs507a_acquire() to fail with -EINVAL and leaving window handles
-  zeroed.  nv50_head_atomic_check() similarly leaves head fields zeroed,
-  and resetting connector properties to defaults leaves asyc->set.mask
-  clear so hardware reprogramming is skipped.
-
-- arm/komeda: komeda_crtc_create_state() zeroes affected_pipes,
-  clock_ratio, and max_slave_zorder instead of copying them from the old
-  state, so a no-modeset reset leaves clock_ratio zero and passes a
-  zeroed affected_pipes to komeda_release_unclaimed_resources().
-
-[1] https://lore.kernel.org/r/4653f381-cee3-4407-b393-5fc3352b3a39@suse.de
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-drm-reset-=
-state-flag-v13-0-b09f19f64e64@kernel.org?part=3D3
