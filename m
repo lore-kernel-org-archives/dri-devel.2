@@ -2,159 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B21606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C50606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTWogLNl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YDZ7O/F/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E49C010E65B;
-	Thu,  3 Dec 2026 21:00:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55096112BF7;
+	Thu,  3 Dec 2026 21:03:28 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 26F4710E65B;
- Thu,  3 Dec 2026 21:00:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2AD9810E734;
+ Thu,  3 Dec 2026 21:03:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796331647; x=1827867647;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=VikIuwQDb7WsdHGP58SqOoeoBspt/ZkfQUz4RK2JC/M=;
- b=dTWogLNl0E8mEJj0AJk07b5qJKCTSLqxVzgu1y52dJxGWEKDrjPLYFuT
- S06BU448VK4IP1JYMliOqITSlkeFPRp24Mt/4YKMcvbPjRe7B3gQz0cBa
- 6Ct3WU1RoGCIbbjGZDNmhwlGZ4/P+Wq4M4MtWR30q5LRq0dqGiaLBSiVO
- yRH70bqgrFt55GvhJj6QhwRIvd2ypX3LebFaqC62b6rm2Zc/7SlwcF0XO
- m5M8T5mcPvjxk+wKiroUeh3fRbJRN9IxBkzd1zsieDr8+foDASFf2pkMJ
- 0iRnKBXOUs4/4vmalCpO+V6HKbsB+NDyV2UEk9J7J/5GxunHu0QoU68Hm A==;
-X-CSE-ConnectionGUID: Zp/2a+SOQsqGgp2bj6BDug==
-X-CSE-MsgGUID: xpxbZjr5RlqjxAczjbz2aQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5323758"
+ t=1796331796; x=1827867796;
+ h=date:from:to:cc:subject:message-id:mime-version;
+ bh=F7uuvwA26c2dixs4qgP/hpaw8r0J6jhOjUAUXEP3PXI=;
+ b=YDZ7O/F/F7jZ7P4PhjdkDOT9dJqsiMQMD3xAoKoGzXHV0k1g5yOtKN/y
+ Whrla0EQPs6tgJOQl0o/yyxTbgzO+vvbKay81Fb8gZaVL2FJhMZzMk/q6
+ S6cbxXY0JTuFu5Ce+iuKAHM+Jc3LKkQU9bJn7xOsZpjJBn5qC9xFFSCVK
+ JY1iktomjGbOp38RVn41/IoTGn3Z/A0v9up9c/+O/zIK1yEIyUPxlAUex
+ b+ZGyybqBc+srxw3JdI1n5GWieaLHrc1xrHP084LgO6tnkLyGsGeTG1qC
+ Q7fVCvJeFnLu76n1r1P2fTArhKFehw3zZkMCwgUyoqJtcl856/mlvUMdk g==;
+X-CSE-ConnectionGUID: K6ZnSflPQ0afJR9vDL4bXg==
+X-CSE-MsgGUID: Tkei1oGtRfWf7z65DJ14IQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5323981"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5323758"
+   d="scan'208";a="5323981"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 13:00:47 -0800
-X-CSE-ConnectionGUID: i83QXd3IQpWza9Kqq63Zpw==
-X-CSE-MsgGUID: PWEyo3BlRfW9r/FoHBwQMA==
+ 03 Dec 2026 13:03:16 -0800
+X-CSE-ConnectionGUID: 8+0ZP/g9RfK0oF3lbOFcAQ==
+X-CSE-MsgGUID: bTj1HRKzSgq0OJWKMdoteQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13946924"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 13:00:47 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 13:00:45 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 13:00:45 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.58) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 13:00:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=A+A3DVUjPrhwe9PbbMaxIyC8JgE4Ciryxjh7PSksdMLP9UyPr+P9jk9wu7YW+sqm8FqA/6BRcsCKH+mkeXqirXXOfdl03IKRZH73Ff8OoWQnu09EEVCB++2RzGtMKhntIxhU+5OZ06nSGcX6DikoQavv4oonAl6PV8OFDxVxHuS1plB6MUWJVKnyHgVwQQ6to+y9T0vyZZoDsJSYkWHIW8cgpoTijjBY7d3jwmSHnzCjYPiJ6tGg6/qSiwxWzltMPuWoMJZa632Q5m8ccHWyN/VBIVEHyD7jK4yjmUGrbPAv8ajETLBRONgw27VGWTdBrmFFxbrn95q3Q8AlPCJP5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EAGUB4B/OZySSSz2qr85/46XH3TM+QmdJre+46H2WZo=;
- b=ZvcQ8IPrnDiPa9wnpn9BG2jy3YYOK8Y8CiwGVY23+II3c+5xkis6Z5NF6zZ8F76UTAkRG4cGLuS5r1dajp+B5+RTODv262ScRxDipEEwu8X4TSQCMnTsKHypySB3VdGixBzjRvkqzMc4ZOcXiPlucVl71ZThpNpdPIG5ddQYrWaEYniuhrwKVGhoo6kur9iZbMCrcc7Pre4msjUkyHftrW7O6gYGSDI7L7P+/4utBiIMax5dfcH4CjhNvsl/7fdInJQMmgT/ULr5YzpLaatA0wpDt1y275y8VDcQauZQVfr6V6Kv1RlcOUkI6VSIk5/grq5oH9lbVDj9L8G0qQinbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
- by CH3PR11MB7275.namprd11.prod.outlook.com (2603:10b6:610:14c::20)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 21:00:41 +0000
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 21:00:38 +0000
-Date: Thu, 3 Dec 2026 13:00:36 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v6 07/35] drm/ttm/pool: Keep chunks self-aligned when
- resuming an interrupted restore
-Message-ID: <axHYdPhldrBQ1Saz@nvishwa1-desk>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-8-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203202352.4153159-8-matthew.brost@intel.com>
-X-ClientProxiedBy: SJ0PR13CA0198.namprd13.prod.outlook.com
- (2603:10b6:a03:2c3::23) To MW3PR11MB4684.namprd11.prod.outlook.com
- (2603:10b6:303:5d::14)
+   d="scan'208";a="13947104"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO fedora)
+ ([10.245.244.105])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 13:03:11 -0800
+Date: Thu, 3 Dec 2026 22:02:50 +0100
+From: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-xe-next
+Message-ID: <axHY-jGIybA0V6-L@fedora>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|CH3PR11MB7275:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7e301a9c-7e63-49aa-35e4-08df51807b74
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|23010399003|366016|11063799006|4143699003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|18002099003|22082099003|261021123027099003|261022105027099003|10067099003|261102123227099003|56012099006|261028144727099003|261021121427099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: QmtNp8AsbqDQKl2V71Q3B8US/TdOjdk7PeJNaVwd8rbUj/7BoxxCBXddejhj6P580PAMUBlg9Z8+p22mJC439hnf2OOpt1GRR/ZfZyuAwjAgZN6zOGAkTEcJ37Lhk4sE0SA3aYC1NeITpWFv8GbJAxwTP9XuMELmLlgEQpVJSRBJ7HGV2/pFFF8vt0UmEN5CANG+rPFF2S4xTA32a3aPQ4V9A6FTuqKH64oeUkGTJCRh0BHeIboWgT137BrwAJt7JvPfT7Eezcby90YAj86iDXaToG5m6Hh9yDBvUVleqCdZrf6l7Dk+F++rysiysMJyDPccfH4p55wwh6+Dz4LJ3cG9N/oDIalzxxnk8BBoiT+YXZDYZfSvZd2ANqUASFy0jy2VCjLzAZ9hXgHFdk1p7gUaIT0urmfMTSr/9Ks/gJK83cuiB7vumEHjQRIOfsNOswQwWNkc/u4CXtMvMo9sv6+kcZFiKt8QUzh8gJFZMAlUhPfI99vy4+xuJIm/etC948Fs+mKANSzoNGV/IME7u94WmJfwl//jMhtk6N8d3u6dtlmrAvKHonQOn5j9Y06pZAEmfxDFkxOBcVubiUx50cD0Y/H9U9wkG8Fwqn7WyqjyDkyn2Srrpb/ehQnuhZwRRd1sramPDpbQIpuNyhAs9yAOE+pLMA0EcgQBFs5F8XU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(18002099003)(22082099003)(261021123027099003)(261022105027099003)(10067099003)(261102123227099003)(56012099006)(261028144727099003)(261021121427099003)(261026140227099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?ZvP6DzGI0OKZpKMMlpXwj7Q//1jbC7lSdY8mR+Admt9p+qq9ULHaJJ1Nrx?=
- =?iso-8859-1?Q?RaVeyde6xQO+BAU1hV/Y54y0zJ7Hs4rH6O4JlQWfgk7nbRoKshr1UFK71p?=
- =?iso-8859-1?Q?aOr27LmIH5pfgwOlf6EI10aheIvskIvNFbtskajMWCjKBNIsoAMg1G2tZs?=
- =?iso-8859-1?Q?QRX8cst4w5/3QSH7z4mAoM7D0wSB/oCtHvqJ22dfMwQhQ+JBiR3/B7wra8?=
- =?iso-8859-1?Q?ZjewnWITXKREP1zIZ+pC0EVdzdqaDafCh11RxCeGy8/45OD7xiHJqJuc5h?=
- =?iso-8859-1?Q?XMQE9yxKW1n63evtpRC85/ESsRlUdypuJM62BZYPVFlz2L1zIu3HdwIhD8?=
- =?iso-8859-1?Q?aIVEeZyawHWOtPRlan5OjyF159WbV7SScE4XWpVTsmmVL/mEPjsP/P4zYS?=
- =?iso-8859-1?Q?gm/oPmbvtyFKh+ZLSQVFW79Hx+JwMID+fvvlSUokWVfqm/yzr9aEMs+Yxb?=
- =?iso-8859-1?Q?6vmPqJ+2unmWOnVPnMJBgFT49G1SSYSr9XgHpVslpFJuFERH7Wvv24Kxgq?=
- =?iso-8859-1?Q?ouMXSsjgd9xfL/ZBfDavTnAdP/GJfhmB7BMK8tt4ELhmS4GHakOp7X9nbi?=
- =?iso-8859-1?Q?OQij4ZWEsmttLR/lV0TOvfm3HxM9XWh0bJeC7TMc49SFBoOxDVMuHMXBQX?=
- =?iso-8859-1?Q?ERowCy5jw+v/Eu5PW0wJ8YG7XCGLwU1+KOmMPhdLSTaF4wAAOxUsKebF2L?=
- =?iso-8859-1?Q?J0nBe27Xyc2e3iIFWUg4/9vXnDPWkAbbm88u8zGJeDw6NKAL9PJvJc+HmJ?=
- =?iso-8859-1?Q?YZecS9LfNvAgT5M+65pqXUuW8YBYucNSnOPvS83jDs50+uGGwy+we2EYnF?=
- =?iso-8859-1?Q?2412Obx2zSBcKzAlTAWGkwSODqwOlGcji7ca9Af307j9pA7VWK6WP4gwzx?=
- =?iso-8859-1?Q?okcGDUinq43plJqKeiJK8bRZTIeyJZ1zIyh+th7IPkiLaoSl2zc/vlc5vU?=
- =?iso-8859-1?Q?qvfmemNNbKWtWCgrWEEuddgTzD480kvXxyHtTUfBc0nmJjYeqIxMV7a54+?=
- =?iso-8859-1?Q?VDuSUCTm8xOuAtNaPWItc7ZSQkKnFovcEVSAUuIzv02H2WxwaMjHlMq6DB?=
- =?iso-8859-1?Q?Fwci4yJgO9UDFWA4Zd9GjG7ca0nraAMnsclTC0/AvesPWOZEEUbi8l6F0S?=
- =?iso-8859-1?Q?uvhNxDfxXOGAostcMH/eoU7/0RMqlGXnlvGF6B/rI8/VSX8quyCIqIo9DC?=
- =?iso-8859-1?Q?lB9vgHOEZ3XmLbpVj6JFuXSaB9R/V6YzJfDp6k9KmjoQgZI9WMYzxYLCOP?=
- =?iso-8859-1?Q?oCVjlHCvUUl/VNa0oTlUgWc3suRg/0pFJbd23g0NcxQj6QZXJyzfA/JrGZ?=
- =?iso-8859-1?Q?1mQhvTdGQBzm5aF/jkXAfNni1LPWWd/cMbjANcua9Bd0agVcEGEWxyUS9i?=
- =?iso-8859-1?Q?TXKLEUCnYNiRHIeod/ARj73GkdcC4Mjt04QZ/8uwr+Rk3NIIxyTB1gJm1l?=
- =?iso-8859-1?Q?ECbd+d4snFSD34q4ZYzY6JmmNcj9nDDDw/ePXBirnUvdJiEhUAZJbnV5FD?=
- =?iso-8859-1?Q?sMkVUoJ1FMf2oielfwF4USNeGwqrPcNbUq3byL+Kb0E4H3RgUxSFCs8dZN?=
- =?iso-8859-1?Q?Q2jkzlzMJYfccJwFg0quAW3BBmLD24r/X42AvKcLgQMOCZl7GPobrAFc4/?=
- =?iso-8859-1?Q?t4wkGFVHoraZ8RN6jrvJrp7yM4fjhayfgEKxGRcY/lgF5vHLMM9iha+aWl?=
- =?iso-8859-1?Q?4oEE84rSXkWr4WQ+bNSOr+VUP5eZV+cJilXTBcmW/WLq0rAO2Ed/eF5nrK?=
- =?iso-8859-1?Q?kxlgirtPqXJGvI51wpbpqU9ahLMwm1NOjlRxYgEHP/S88jbhXG1kW98u9A?=
- =?iso-8859-1?Q?CXZdIXRmy/VFvmjAmSDXmsPlkaQ5S0yJZpzAiYBheKnTzIatwqZ7?=
-X-Exchange-RoutingPolicyChecked: TuSjGcdmsKwsLtVuPSIElAMEp92oSHSioWa85I+gBDuM/oN/XTfDZmX6vIDyuvElcFvM4XU1szFHOixNb+JLI3K7iQEFPwOfoiq2mdVzffacrck1Df6YAvBJaf2Ag2lQ+Oj6cw/icSZlFmgsWe0HnYh39lTBc4/+LcM4Gzf1nzWn8rE6se9F4twg3SRh6NVRSe6X5aXYAOz3PFo51770lUzwkAHjNzs7P/VpGGtgaYEYqi00+gHW3GNJwrjpfvEcKgsKydMK6lTXVa9Y0lfhqIQQmFrYDYo8si1bTKSLqh/rmHc1Csk9MIMNMvCaBZj9d3ieWd4l8QCWNpWsUTEd2g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7e301a9c-7e63-49aa-35e4-08df51807b74
-X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:00:38.0097 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lZRaZRos66PVLIFTXx7Z6LIu4M6dCf6suOvA24m45RK0JHkO+JgcpPwINUSGytbh/nKfRqe24pPIXwuR7CBW+CkcbJwuIGWKYK7tnuIFqVnLfrWNTqzXfCebUUYPyunG
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7275
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -166,83 +72,456 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 12:23:24PM -0800, Matthew Brost wrote:
->__ttm_pool_alloc() fills a tt with a non-increasing order walk starting
->at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
->in the tt. ttm_pool_restore_and_alloc() however may be interrupted
->(e.g. -EINTR from ttm_pool_restore_commit()) and later resume
->__ttm_pool_alloc() at a non-zero offset. The walk then restarts at
->MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
->place a large chunk at an unaligned offset (e.g. an order-9 chunk at
->offset 256 after an order-8 fallback).
->
->That is harmless today, but upcoming defragmentation support relies on
->chunks being self-aligned to borrow whole chunks from an old tt at the
->same offset. Cap the starting order by the alignment of the offset being
->resumed at, which keeps the invariant at negligible cost: at worst an
->interrupted restore misses a single larger order.
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
->---
-> drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
-> 1 file changed, 13 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
->index 4e146798848a..5c7fec62aa30 100644
->--- a/drivers/gpu/drm/ttm/ttm_pool.c
->+++ b/drivers/gpu/drm/ttm/ttm_pool.c
->@@ -927,6 +927,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 		.page_caching = tt->caching,
-> 		.allow_pools = true,
-> 	};
->+	pgoff_t off = tt->num_pages - alloc->remaining_pages;
->+	unsigned int start_order = MAX_PAGE_ORDER;
-> 	gfp_t gfp_flags = GFP_USER;
-> 	pgoff_t caching_divide;
-> 	int r;
->@@ -947,7 +949,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
->
-> 	it.gfp_flags = gfp_flags;
->
->-	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
->+	/*
->+	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
->+	 * the order walk below is non-increasing, so that holds as long as it
->+	 * starts at an order @off is aligned to. @off is only non-zero when
->+	 * resuming an interrupted restore, which would otherwise restart at
->+	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
->+	 */
->+	if (off)
->+		start_order = min_t(unsigned int, start_order, __ffs(off));
->+
->+	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
-> 	     alloc->remaining_pages;
-> 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-> 		/* Acquire a page (pool / system) for this order. */
+Hi Dave, Sima
 
-LGTM.
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+This week's drm-xe-next PR for 7.5. There might be an additional PR tomorrow
+as discussed on irc.
 
->-- 
->2.34.1
->
+Highlights:
+
+Series
+------
+
+- drm/xe/hwmon: Add fan control support
+  11/11 patches pushed
+  Adds Intel Xe fan control through the hwmon sysfs ABI: fanN_max, pwm[1-3],
+  pwm[1-3]_enable and programmable fan curves (BMG). Stock fan tables are read
+  from firmware and a user table is cached in the driver and written back via
+  PCODE, with handling for system/runtime suspend-resume and late binding.
+  (Karthik Poosa)
+
+- Set up for debug configfs group
+  8/8 patches pushed
+  Refactors the xe configfs code (split data structures, sorted fields,
+  survivability_mode as a bitmap, inverted vram_page_offline) in preparation
+  for a debug-focused configfs group, and fixes wa_bb locking, an
+  out-of-bounds read in parse_wa_bb_lines() and unguarded attribute reads.
+  (Stuart Summers)
+
+- Cleanup OA stream on PCI unbind/remove
+  7/7 patches pushed
+  Fixes a NULL pointer dereference and reboot when the PCI device is removed or
+  unbound with an OA stream fd open. OA streams are quiesced on unbind/PCI
+  reset, ioctls and mmap are fenced against unplug and wedging, and in-flight
+  batches are waited for before HW teardown.
+  (Umesh Nerlige Ramappa)
+
+- Interruptible bb wait + related bits
+  6/6 patches pushed
+  Lets callers choose whether suballocator (bb) waits are interruptible, keeping
+  them uninterruptible once multi-pass migration is in flight. Also reduces bb
+  pool pressure (dropping prefetch padding, optimised identity VRAM clear chunk
+  sizes) and removes the unused shadow BO helpers.
+  (Matthew Auld)
+
+- drm/xe/cper: Software (driver-detected) CPER error reporting
+  6/6 patches pushed
+  Wires up CPER record generation for driver-detected (software) errors in the
+  INTEL_SIGID software range alongside the existing RAS-counter-sourced path,
+  including atomic-context allocation and KUnit coverage.
+  (Mallesh Koujalagi)
+
+- Process AMC alert
+  5/5 patches pushed
+  Requests the appropriate recovery (cold reset or vendor recovery) for AMC
+  thermal trip, OOB request, CATERR and firmware download alerts, and exposes
+  the AMC alert reason through sysfs.
+  (Badal Nilawar)
+
+- drm/xe/vram: Decay-based reinstatement of soft-offlined VRAM pages
+  3/3 patches pushed
+  Adds a per-VRAM-manager decay timer, configurable through configfs, that
+  reinstates soft-offlined pages after a window without further reports.
+  Hard-offlined pages are never reinstated; two fixes stop the worker
+  rescheduling forever and keep firmware-confirmed bad pages retired.
+  (Tejas Upadhyay)
+
+- drm/xe/forcewake: Add delayed release for engine-cycle queries
+  3/3 patches pushed
+  Adds an opt-in delayed forcewake release (5 ms hold) so repeated
+  engine-cycle queries from profilers avoid the wake/ACK latency, flushed at
+  power and teardown boundaries, and uses it for the query ioctl.
+  (Zongyao Bai)
+
+- Add a minimum age gate to the shrinker + LRU fixes
+  3/3 patches pushed (2 drm/xe, 1 drm/ttm)
+  Fixes TTM LRU misuse in xe by bumping the LRU on successful page fault,
+  adds a TTM LRU cursor option to skip to the next priority, and adds a
+  minimum age gate to the shrinker behind a tuning Kconfig.
+  (Matthew Brost)
+
+- drm/xe/xe3p_lpg: Implement Wa_14028597154
+  2/2 patches pushed
+  Implements Wa_14028597154 for graphics version 35.10 with multi-queue: a
+  dummy-page backing for the low GGTT PTEs and the GuC KLV that disables PPHWSP
+  access for the multi-queue semaphore token.
+  (Varun Gupta, Tangudu Tilak Tirumalesh)
+
+- drm/xe: Use MI_SEMAPHORE_WAIT_64 (Wa_16029281913)
+  2/2 patches pushed
+  Adds the MI_SEMAPHORE_WAIT_64 instruction definition and uses it in the fake
+  watchdog emission where the GT supports it.
+  (Tangudu Tilak Tirumalesh)
+
+- Some error handling improvements in GuC
+  2/2 patches pushed
+  Fixes found by static analysis: sanity checks the GuC-reported hwconfig
+  table size and rejects duplicate deregister-done G2H messages.
+  (Umesh Nerlige Ramappa)
+
+- Refactor to prepare for CRI media workaround
+  2/2 patches pushed
+  Preallocates sysctrl mailbox staging buffers to avoid allocation in the
+  resume path, and processes device OOB workarounds earlier in early info init.
+  (Stuart Summers)
+
+- drm/xe/vf: Support PCIe FLR
+  2/2 patches pushed
+  Enables PCIe FLR handling for VFs on discrete platforms, tearing down exec
+  queues on FLR prepare and waiting for GuC to accept VF requests again.
+  (Lukasz Laguna)
+
+- drm/xe/multi_queue: Expose CGP address via PPHWSP
+  2/2 patches pushed
+  Stores the Context Group Page GGTT address in the PPHWSP of the primary queue
+  so debug tools can find it; CGP info is now set only for the primary queue.
+  (Tangudu Tilak Tirumalesh)
+
+- Increase CCS preempt timeout and scale GuC suspend wait
+  2/2 patches pushed
+  Raises the default CCS preempt timeout to 7.5s on CRI and scales the GuC
+  suspend wait timeout with the preempt timeout.
+  (Himal Prasad Ghimiray)
+
+- Expose power1_cap_max
+  2/2 patches pushed
+  Adds a read-only power<i>_cap_max hwmon attribute and makes mailbox power
+  unit setup and attribute visibility robust against boot-time limit read
+  failures.
+  (Karthik Poosa)
+
+
+Single patches
+--------------
+
+- drm/xe/debugfs: Fix the indentation of a return statement (Sasha Levin)
+- drm/xe/xe_ras: Downgrade software-caused core compute errors to info (Ravi Kishore Koppuravuri)
+- drm/xe/xe_ras: Skip gpu_health sysfs commands when wedged (Ravi Kishore Koppuravuri)
+- drm/xe/nvl-p: Add Wa_14028564128 (Tejas Upadhyay)
+- drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE (Matthew Auld)
+- drm/xe/ras: Distinguish between detailed and aggregate counters (Raag Jadav)
+- drm/xe: Unplug the drm device on probe failure (Raag Jadav)
+- drm/xe/ras: Add SIGID logging for fabric errors (Riana Tauro)
+
+Thanks,
+Thomas
+
+The following changes since commit fbb92c0bbf597c21d57d52e8f99f9eabfbf3adbc:
+
+  Merge tag 'drm-misc-next-2026-11-27' of https://gitlab.freedesktop.org/drm/misc/kernel into drm-next (2026-11-30 06:35:50 +1000)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/xe/kernel.git tags/drm-xe-next-2026-12-03
+
+for you to fetch changes up to d2d544ad2d8c0c0edc344e7f49d774c4f68dc9b1:
+
+  drm/xe/debugfs: Fix the indentation of a return statement (2026-12-03 10:00:36 -0500)
+
+----------------------------------------------------------------
+Core Changes:
+- drm/ttm: Allow skipping to the next priority in the bo LRU cursor (Matthew Brost)
+
+Driver Changes:
+- drm/xe/debugfs: Fix the indentation of a return statement (Sasha Levin)
+- drm/xe/hwmon: Add kernel-doc for fan control (Karthik Poosa)
+- drm/xe/hwmon: Refresh fan data after late binding (Karthik Poosa)
+- drm/xe/hwmon: Restore fan user tables after resume (Karthik Poosa)
+- drm/xe: Expose tjmax_fan_control_enable device sysfs (Karthik Poosa)
+- drm/xe/hwmon: Enable fan curve control support (Karthik Poosa)
+- drm/xe/hwmon: Expose pwm[1-3]_enable (Karthik Poosa)
+- drm/xe/hwmon: Expose pwm[1-3] (Karthik Poosa)
+- drm/xe/pcode: Add ordered write batch helper (Karthik Poosa)
+- drm/xe/hwmon: Expose fanN_max (Karthik Poosa)
+- drm/xe/hwmon: Initialize fan-control backend and table cache (Karthik Poosa)
+- drm/xe/hwmon: Rename has_fan_control to has_fan (Karthik Poosa)
+- drm/xe/xe_ras: Downgrade software-caused core compute errors to info (Ravi Kishore Koppuravuri)
+- drm/xe/guc: Enable the KLV for Wa_14028597154 (Tangudu Tilak Tirumalesh)
+- drm/xe/xe3p_lpg: Implement Wa_14028597154 (Varun Gupta)
+- drm/xe/vram: stop decay worker from rescheduling itself forever (Tejas Upadhyay)
+- drm/xe/vram: don't let firmware-confirmed permanent bad pages decay back in (Tejas Upadhyay)
+- drm/xe/vram: add decay-based reinstatement of soft-offlined VRAM pages (Tejas Upadhyay)
+- drm/xe/query: use delayed forcewake release for engine-cycle queries (Zongyao Bai)
+- drm/xe/forcewake: flush delayed release at power and teardown boundaries (Zongyao Bai)
+- drm/xe/forcewake: add delayed release with hysteresis (Zongyao Bai)
+- drm/xe: Use MI_SEMAPHORE_WAIT_64 for fake watchdog where supported (Tangudu Tilak Tirumalesh)
+- drm/xe: Add MI_SEMAPHORE_WAIT_64 instruction definition (Tangudu Tilak Tirumalesh)
+- drm/xe: Request vendor recovery for AMC firmware download alert (Badal Nilawar)
+- drm/xe/i2c: Expose AMC alert reason through sysfs (Badal Nilawar)
+- drm/xe: Request cold-reset recovery on AMC CATERR alert (Badal Nilawar)
+- drm/xe: Request cold-reset recovery on AMC OOB request alert (Badal Nilawar)
+- drm/xe: Request cold-reset recovery on AMC thermal trip alert (Badal Nilawar)
+- drm/xe/guc: Sanity check GuC-reported hwconfig table size (Umesh Nerlige Ramappa)
+- drm/xe/guc: Reject a duplicate deregister-done G2H (Umesh Nerlige Ramappa)
+- drm/xe: Process device OOB workarounds during early info init (Stuart Summers)
+- drm/xe/sysctrl: Use preallocated mailbox staging buffers (Stuart Summers)
+- drm/xe: Add a new debug focused configfs group (Stuart Summers)
+- drm/xe: Split out configfs data structures (Stuart Summers)
+- drm/xe: Sort xe_config_device fields (Stuart Summers)
+- drm/xe: Make survivability_mode configfs attribute a bitmap (Stuart Summers)
+- drm/xe: Invert vram_page_offline configfs attribute (Stuart Summers)
+- drm/xe/configfs: Copy wa_bb out under the configfs lock (Stuart Summers)
+- drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines() (Stuart Summers)
+- drm/xe: Guard configfs attribute reads in getters (Stuart Summers)
+- drm/xe/nvl-p: Add Wa_14028564128 (Tejas Upadhyay)
+- drm/xe/sa: remove unused shadow BO and two-step bb helpers (Matthew Auld)
+- drm/xe/bb: drop per-batch prefetch padding (Matthew Auld)
+- drm/xe/migrate: optimise chunk sizes for identity VRAM clears (Matthew Auld)
+- drm/xe/migrate: avoid interruptible waits once passes are in flight (Matthew Auld)
+- drm/xe/migrate: plumb interruptible wait flag to clear and copy (Matthew Auld)
+- drm/xe/sa: allow callers to specify interruptible suballocator waits (Matthew Auld)
+- drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE (Matthew Auld)
+- drm/xe/oa: Quiesce OA streams on driver unbind and PCI reset (Umesh Nerlige Ramappa)
+- drm/xe/oa: Free the OA buffer and the stream after the stream destroy (Umesh Nerlige Ramappa)
+- drm/xe/oa: Fence OA ioctls and mmap against device unplug and wedging (Umesh Nerlige Ramappa)
+- drm/xe/oa: Wait for in-flight OA batches before stream HW teardown (Umesh Nerlige Ramappa)
+- drm/xe: Reject vm_ops->access on BO mappings of an unplugged device (Umesh Nerlige Ramappa)
+- drm/xe/oa: Use the drm device address_space for the OA stream fd (Umesh Nerlige Ramappa)
+- drm/xe/oa: Ignore a HW tail pointer outside the OA buffer (Umesh Nerlige Ramappa)
+- drm/xe: Add a minimum age gate to the shrinker (Matthew Brost)
+- drm/xe: Bump the LRU on a successful page fault (Matthew Brost)
+- drm/xe/ras: Distinguish between detailed and aggregate counters (Raag Jadav)
+- drm/xe: Unplug the drm device on probe failure (Raag Jadav)
+- drm/xe/vf: Support PCIe FLR (Lukasz Laguna)
+- drm/xe/guc: Tear down exec queues on VF FLR prepare (Lukasz Laguna)
+- drm/xe/multi_queue: Expose CGP address to debug tools via PPHWSP (Tangudu Tilak Tirumalesh)
+- drm/xe/guc: Set CGP info only for multi queue primary (Tangudu Tilak Tirumalesh)
+- drm/xe/log: Test software CPER emission parameters (Mallesh Koujalagi)
+- drm/xe/log: Add software CPER information to KUnit output (Mallesh Koujalagi)
+- drm/xe/cper: Handle CPER allocations in atomic context (Mallesh Koujalagi)
+- drm/xe/cper: Emit software CPER records (Mallesh Koujalagi)
+- drm/xe/cper: Prepare CPER headers for software errors (Mallesh Koujalagi)
+- drm/xe/cper: Add software CPER emission entry point (Mallesh Koujalagi)
+- drm/xe/xe_ras: Skip gpu_health sysfs commands when wedged (Ravi Kishore Koppuravuri)
+- drm/xe/cri: Increase default CCS preempt timeout to 7.5s (Himal Prasad Ghimiray)
+- drm/xe/guc: Scale suspend wait timeout with preempt timeout (Himal Prasad Ghimiray)
+- drm/xe/ras: Add SIGID logging for fabric errors (Riana Tauro)
+- drm/xe/hwmon: Expose powerX_cap_max (Karthik Poosa)
+- drm/xe/hwmon: Improve mailbox power limit init and visibility (Karthik Poosa)
+
+----------------------------------------------------------------
+Badal Nilawar (5):
+      drm/xe: Request cold-reset recovery on AMC thermal trip alert
+      drm/xe: Request cold-reset recovery on AMC OOB request alert
+      drm/xe: Request cold-reset recovery on AMC CATERR alert
+      drm/xe/i2c: Expose AMC alert reason through sysfs
+      drm/xe: Request vendor recovery for AMC firmware download alert
+
+Himal Prasad Ghimiray (2):
+      drm/xe/guc: Scale suspend wait timeout with preempt timeout
+      drm/xe/cri: Increase default CCS preempt timeout to 7.5s
+
+Karthik Poosa (13):
+      drm/xe/hwmon: Improve mailbox power limit init and visibility
+      drm/xe/hwmon: Expose powerX_cap_max
+      drm/xe/hwmon: Rename has_fan_control to has_fan
+      drm/xe/hwmon: Initialize fan-control backend and table cache
+      drm/xe/hwmon: Expose fanN_max
+      drm/xe/pcode: Add ordered write batch helper
+      drm/xe/hwmon: Expose pwm[1-3]
+      drm/xe/hwmon: Expose pwm[1-3]_enable
+      drm/xe/hwmon: Enable fan curve control support
+      drm/xe: Expose tjmax_fan_control_enable device sysfs
+      drm/xe/hwmon: Restore fan user tables after resume
+      drm/xe/hwmon: Refresh fan data after late binding
+      drm/xe/hwmon: Add kernel-doc for fan control
+
+Lukasz Laguna (2):
+      drm/xe/guc: Tear down exec queues on VF FLR prepare
+      drm/xe/vf: Support PCIe FLR
+
+Mallesh Koujalagi (6):
+      drm/xe/cper: Add software CPER emission entry point
+      drm/xe/cper: Prepare CPER headers for software errors
+      drm/xe/cper: Emit software CPER records
+      drm/xe/cper: Handle CPER allocations in atomic context
+      drm/xe/log: Add software CPER information to KUnit output
+      drm/xe/log: Test software CPER emission parameters
+
+Matthew Auld (7):
+      drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE
+      drm/xe/sa: allow callers to specify interruptible suballocator waits
+      drm/xe/migrate: plumb interruptible wait flag to clear and copy
+      drm/xe/migrate: avoid interruptible waits once passes are in flight
+      drm/xe/migrate: optimise chunk sizes for identity VRAM clears
+      drm/xe/bb: drop per-batch prefetch padding
+      drm/xe/sa: remove unused shadow BO and two-step bb helpers
+
+Matthew Brost (3):
+      drm/xe: Bump the LRU on a successful page fault
+      drm/ttm: Allow skipping to the next priority in the bo LRU cursor
+      drm/xe: Add a minimum age gate to the shrinker
+
+Raag Jadav (2):
+      drm/xe: Unplug the drm device on probe failure
+      drm/xe/ras: Distinguish between detailed and aggregate counters
+
+Ravi Kishore Koppuravuri (2):
+      drm/xe/xe_ras: Skip gpu_health sysfs commands when wedged
+      drm/xe/xe_ras: Downgrade software-caused core compute errors to info
+
+Riana Tauro (1):
+      drm/xe/ras: Add SIGID logging for fabric errors
+
+Rodrigo Vivi (1):
+      Merge drm/drm-next into drm-xe-next
+
+Sasha Levin (1):
+      drm/xe/debugfs: Fix the indentation of a return statement
+
+Stuart Summers (10):
+      drm/xe: Guard configfs attribute reads in getters
+      drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
+      drm/xe/configfs: Copy wa_bb out under the configfs lock
+      drm/xe: Invert vram_page_offline configfs attribute
+      drm/xe: Make survivability_mode configfs attribute a bitmap
+      drm/xe: Sort xe_config_device fields
+      drm/xe: Split out configfs data structures
+      drm/xe: Add a new debug focused configfs group
+      drm/xe/sysctrl: Use preallocated mailbox staging buffers
+      drm/xe: Process device OOB workarounds during early info init
+
+Tangudu Tilak Tirumalesh (5):
+      drm/xe/guc: Set CGP info only for multi queue primary
+      drm/xe/multi_queue: Expose CGP address to debug tools via PPHWSP
+      drm/xe: Add MI_SEMAPHORE_WAIT_64 instruction definition
+      drm/xe: Use MI_SEMAPHORE_WAIT_64 for fake watchdog where supported
+      drm/xe/guc: Enable the KLV for Wa_14028597154
+
+Tejas Upadhyay (4):
+      drm/xe/nvl-p: Add Wa_14028564128
+      drm/xe/vram: add decay-based reinstatement of soft-offlined VRAM pages
+      drm/xe/vram: don't let firmware-confirmed permanent bad pages decay back in
+      drm/xe/vram: stop decay worker from rescheduling itself forever
+
+Umesh Nerlige Ramappa (9):
+      drm/xe/oa: Ignore a HW tail pointer outside the OA buffer
+      drm/xe/oa: Use the drm device address_space for the OA stream fd
+      drm/xe: Reject vm_ops->access on BO mappings of an unplugged device
+      drm/xe/oa: Wait for in-flight OA batches before stream HW teardown
+      drm/xe/oa: Fence OA ioctls and mmap against device unplug and wedging
+      drm/xe/oa: Free the OA buffer and the stream after the stream destroy
+      drm/xe/oa: Quiesce OA streams on driver unbind and PCI reset
+      drm/xe/guc: Reject a duplicate deregister-done G2H
+      drm/xe/guc: Sanity check GuC-reported hwconfig table size
+
+Varun Gupta (1):
+      drm/xe/xe3p_lpg: Implement Wa_14028597154
+
+Zongyao Bai (3):
+      drm/xe/forcewake: add delayed release with hysteresis
+      drm/xe/forcewake: flush delayed release at power and teardown boundaries
+      drm/xe/query: use delayed forcewake release for engine-cycle queries
+
+ .../ABI/testing/sysfs-driver-intel-xe-amc          |   24 +
+ .../ABI/testing/sysfs-driver-intel-xe-gpu          |   20 +
+ .../ABI/testing/sysfs-driver-intel-xe-hwmon        |  107 ++
+ drivers/gpu/drm/ttm/ttm_bo_util.c                  |   19 +
+ drivers/gpu/drm/ttm/ttm_resource.c                 |   33 +-
+ drivers/gpu/drm/xe/Kconfig.profile                 |   15 +
+ drivers/gpu/drm/xe/Makefile                        |    1 +
+ drivers/gpu/drm/xe/abi/guc_klvs_abi.h              |    1 +
+ drivers/gpu/drm/xe/display/xe_display_bo.c         |    3 +-
+ drivers/gpu/drm/xe/instructions/xe_mi_commands.h   |    5 +
+ drivers/gpu/drm/xe/regs/xe_pmt.h                   |    5 +
+ drivers/gpu/drm/xe/tests/xe_bo.c                   |    2 +-
+ drivers/gpu/drm/xe/tests/xe_log_kunit.c            |  103 +-
+ drivers/gpu/drm/xe/tests/xe_migrate.c              |   12 +-
+ drivers/gpu/drm/xe/xe_amc.c                        |   91 +-
+ drivers/gpu/drm/xe/xe_bb.c                         |   90 +-
+ drivers/gpu/drm/xe/xe_bb.h                         |   12 +-
+ drivers/gpu/drm/xe/xe_bo.c                         |  111 +-
+ drivers/gpu/drm/xe/xe_bo.h                         |    5 +
+ drivers/gpu/drm/xe/xe_bo_types.h                   |    8 +
+ drivers/gpu/drm/xe/xe_configfs.c                   | 1585 ++++++++++----------
+ drivers/gpu/drm/xe/xe_configfs.h                   |   38 +-
+ drivers/gpu/drm/xe/xe_configfs_debug.c             |   14 +
+ drivers/gpu/drm/xe/xe_configfs_debug.h             |   13 +
+ drivers/gpu/drm/xe/xe_configfs_types.h             |   60 +
+ drivers/gpu/drm/xe/xe_cper.c                       |   63 +-
+ drivers/gpu/drm/xe/xe_cper_types.h                 |   36 +-
+ drivers/gpu/drm/xe/xe_debugfs.c                    |    2 +-
+ drivers/gpu/drm/xe/xe_device.c                     |   28 +-
+ drivers/gpu/drm/xe/xe_device_sysfs.c               |   98 ++
+ drivers/gpu/drm/xe/xe_device_types.h               |    4 +
+ drivers/gpu/drm/xe/xe_exec_queue.c                 |    7 +
+ drivers/gpu/drm/xe/xe_force_wake.c                 |  273 +++-
+ drivers/gpu/drm/xe/xe_force_wake.h                 |   43 +-
+ drivers/gpu/drm/xe/xe_force_wake_types.h           |   48 +
+ drivers/gpu/drm/xe/xe_ggtt.c                       |   97 +-
+ drivers/gpu/drm/xe/xe_ggtt.h                       |    1 +
+ drivers/gpu/drm/xe/xe_gt.c                         |   16 +-
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c         |    3 +-
+ drivers/gpu/drm/xe/xe_guc.c                        |    2 +-
+ drivers/gpu/drm/xe/xe_guc_ads.c                    |   12 +
+ drivers/gpu/drm/xe/xe_guc_buf.c                    |    6 +-
+ drivers/gpu/drm/xe/xe_guc_hwconfig.c               |   19 +
+ drivers/gpu/drm/xe/xe_guc_submit.c                 |   39 +-
+ drivers/gpu/drm/xe/xe_hw_engine.c                  |    7 +
+ drivers/gpu/drm/xe/xe_hw_error.c                   |    2 +-
+ drivers/gpu/drm/xe/xe_hwmon.c                      | 1493 +++++++++++++++++-
+ drivers/gpu/drm/xe/xe_hwmon.h                      |    6 +
+ drivers/gpu/drm/xe/xe_lrc.c                        |   59 +-
+ drivers/gpu/drm/xe/xe_lrc.h                        |    1 +
+ drivers/gpu/drm/xe/xe_migrate.c                    |   35 +-
+ drivers/gpu/drm/xe/xe_migrate.h                    |    6 +-
+ drivers/gpu/drm/xe/xe_oa.c                         |  309 +++-
+ drivers/gpu/drm/xe/xe_oa_types.h                   |    3 +
+ drivers/gpu/drm/xe/xe_observation.c                |   20 +-
+ drivers/gpu/drm/xe/xe_page_reclaim.c               |    2 +-
+ drivers/gpu/drm/xe/xe_pagefault.c                  |    7 +
+ drivers/gpu/drm/xe/xe_pat.c                        |   29 +-
+ drivers/gpu/drm/xe/xe_pci.c                        |   15 +-
+ drivers/gpu/drm/xe/xe_pci_error.c                  |    9 +-
+ drivers/gpu/drm/xe/xe_pci_types.h                  |    2 +
+ drivers/gpu/drm/xe/xe_pcode.c                      |   49 +
+ drivers/gpu/drm/xe/xe_pcode.h                      |   12 +
+ drivers/gpu/drm/xe/xe_pcode_api.h                  |   11 +
+ drivers/gpu/drm/xe/xe_pm.c                         |   19 +-
+ drivers/gpu/drm/xe/xe_query.c                      |    2 +-
+ drivers/gpu/drm/xe/xe_ras.c                        |   64 +-
+ drivers/gpu/drm/xe/xe_ras.h                        |    2 +-
+ drivers/gpu/drm/xe/xe_ras_types.h                  |    8 +-
+ drivers/gpu/drm/xe/xe_ring_ops.c                   |   23 +-
+ drivers/gpu/drm/xe/xe_sa.c                         |  109 +-
+ drivers/gpu/drm/xe/xe_sa.h                         |   31 +-
+ drivers/gpu/drm/xe/xe_sa_types.h                   |    3 -
+ drivers/gpu/drm/xe/xe_shrinker.c                   |  164 +-
+ drivers/gpu/drm/xe/xe_shrinker.h                   |    3 +
+ drivers/gpu/drm/xe/xe_sriov.c                      |   31 +
+ drivers/gpu/drm/xe/xe_sriov.h                      |    1 +
+ drivers/gpu/drm/xe/xe_survivability_mode.c         |    7 +-
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox.c            |   56 +-
+ drivers/gpu/drm/xe/xe_sysctrl_types.h              |   11 +
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c               |  105 +-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h               |    2 +-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h         |   16 +
+ drivers/gpu/drm/xe/xe_vm.c                         |    6 +-
+ drivers/gpu/drm/xe/xe_vm_types.h                   |    8 +
+ drivers/gpu/drm/xe/xe_vram.c                       |    2 +-
+ drivers/gpu/drm/xe/xe_wa_oob.rules                 |    2 +
+ drivers/gpu/drm/xe/xe_wedge.c                      |   19 +
+ include/drm/ttm/ttm_bo.h                           |    2 +
+ include/drm/ttm/ttm_resource.h                     |    1 +
+ 90 files changed, 4676 insertions(+), 1272 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-intel-xe-amc
+ create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug.c
+ create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug.h
+ create mode 100644 drivers/gpu/drm/xe/xe_configfs_types.h
