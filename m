@@ -2,43 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6AF606A692
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F94606A682
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=X0Z5yyFK
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=k1G3qrVP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C791210E581;
-	Thu,  3 Dec 2026 21:45:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4AF010E7AE;
+	Thu,  3 Dec 2026 21:45:46 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1829610E1E5;
- Thu,  3 Dec 2026 21:45:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66EA610E51C;
+ Thu,  3 Dec 2026 21:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
- h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
- Message-Id:Date:Subject:From:From:Reply-To;
- bh=2mFP198mLLI4YMWEY+nSNvI+QbiFfDF8hiVIyEJC0ZE=; t=1796334338; x=2111694338; 
- b=X0Z5yyFKK3eZVLjJmRXpNxuYbEm2rwhGq1vS1jCeuKYbiBBt33LHo3A+RYsbazdCMCb+t477TCE
- WydkNXDTbf+AB/PdXCVthwBYX1gaGBTIdY2cqzUG/4CRRsWjWL4V7+6tqoS1wtTYYqAPTeeOSzsQx
- b/9wzcKKj+cAVsX5ipERj0q/zstKBPoHZXY/uNTmSDMhRxaKQOHouEjOyKgIvEHGxnFePFNQ019F0
- EeKKFMIeAhRfwvzpHQFic94nf5L4eCyzlr0dkV/d3fA0qHNP16LTohAQPlChbySqFYAffIh7C1M7l
- 19U3NIhWcUjq9VU4RHCq73ZGffOE4Avjl/+A==;
+ h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+ MIME-Version:Subject:Date:From:From:Reply-To;
+ bh=XJnnWepgNnKLksUTxelNk4HSntNUmlPAHQ9N6/+opiM=; t=1796334340; x=2111694340; 
+ b=k1G3qrVPTkC1cQ7hFYSKcMKS3pze5i/V3+mX2yaqLT+GAIf6HjyAR647sgl6aEJvWD8VuS+SQMu
+ 4h0brfZMsticoVh0/kSFw3L/xjhnH6A2OFsoCqiVpMM2MRlN+toN6bz9DRDxvF809AcOIRxpc9cLz
+ HidhkTlqXVDKrnA0dEzwBCePtPdlHMeqk4HxKGUgl1m2jgVvbMT/+8TyWOPDQm49JwQbKTuq4bzpq
+ emsQELX2I9EMsOzy16a6rQJmXZ6GfBRuuZR6Dd/2GcWhfR/qGJmPq09Pq8CN8v1/1ZyxAX15G4T7B
+ uMBfDlzQiQcBjyxRG0Z4TBw8cwQlbzVpTpaA==;
 Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1]
  helo=[127.0.0.1]) by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <cascardo@igalia.com>) id 1xZEcQ-00000001pLx-2x9x;
- Thu, 03 Dec 2026 22:45:35 +0100
+ (envelope-from <cascardo@igalia.com>) id 1xZEcU-00000001pLx-0Lkx;
+ Thu, 03 Dec 2026 22:45:38 +0100
 From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Subject: [PATCH 0/2] drm/amdgpu: Small cleanup for amdgpu_vm_update_funcs
-Date: Thu, 03 Dec 2026 18:41:50 -0300
-Message-Id: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
+Date: Thu, 03 Dec 2026 18:41:51 -0300
+Subject: [PATCH 1/2] drm/amdgpu: make amdgpu_vm_update_funcs commit return void
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEXiEWsC/yXNQQrCMBBA0auUWRtIY1vQq4iEMZnUERtDpilC6
- d1N6/Jt/l9BKDMJXJsVMi0s/IkV7akB98Q4kmJfDUaboTX6rHDyYyp2mWxJHmeyoUQn1r0JY0l
- Km74fdOjCpUOokZQp8PcY3O5/S3m8yM17FbbtB/kLoE+CAAAA
-X-Change-ID: 20261203-amdgpu_vm_update_funcs_cleanup-025560f4f94a
+Message-Id: <20261203-amdgpu_vm_update_funcs_cleanup-v1-1-bc9e80055e41@igalia.com>
+References: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
+In-Reply-To: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -57,40 +55,146 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These small fixups may help on some potential fixes later on. They
-remove an unecessary error check and move one parameter to struct
-amdgpu_vm_update_params.
-
-The only functional change is a debug identification of the job origin,
-which would now show up as the source of the request, not the
-resubmission.
+As both SDMA and CPU implementations always return 0, they can as well
+just return void.
 
 Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 ---
-Thadeu Lima de Souza Cascardo (2):
-      drm/amdgpu: make amdgpu_vm_update_funcs commit return void
-      drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  8 +++-----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  4 ++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 11 +++--------
+ 5 files changed, 11 insertions(+), 22 deletions(-)
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          | 16 ++++++----------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      | 12 ++++--------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h | 11 ++++++++---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  6 +++---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 23 ++++++++---------------
- 5 files changed, 29 insertions(+), 39 deletions(-)
----
-base-commit: 1593170fbfe185c107343775d7fae86b6354bd86
-base-tree: https://gitlab.freedesktop.org/agd5f/linux.git drm-next
-change-id: 20261203-amdgpu_vm_update_funcs_cleanup-025560f4f94a
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 19177ff37ac8..f8f28cd99e15 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -1073,9 +1073,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+ 			goto error;
+ 	}
+ 
+-	r = vm->update_funcs->commit(&params, &vm->last_update);
+-	if (r)
+-		goto error;
++	vm->update_funcs->commit(&params, &vm->last_update);
+ 
+ 	if (flush_tlb_needed)
+ 		atomic64_inc(&vm->tlb_seq);
+@@ -1286,9 +1284,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 		start = tmp;
+ 	}
+ 
+-	r = vm->update_funcs->commit(&params, fence);
+-	if (r)
+-		goto error_free;
++	vm->update_funcs->commit(&params, fence);
+ 
+ 	if (params.needs_flush) {
+ 		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+index d03b9bbe20c7..ec715bcaa0f2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+@@ -117,8 +117,8 @@ static int amdgpu_vm_cpu_update(struct amdgpu_vm_update_params *p,
+  *
+  * Make sure that the hardware sees the page table updates.
+  */
+-static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+-				struct dma_fence **fence)
++static void amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
++				 struct dma_fence **fence)
+ {
+ 	struct amdgpu_device *adev = p->adev;
+ 
+@@ -128,12 +128,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+ 	mb();
+ 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
+ 	if (!down_read_trylock(&adev->reset_domain->sem))
+-		return 0;
++		return;
+ 
+ 	amdgpu_device_flush_hdp(adev, NULL);
+ 	up_read(&adev->reset_domain->sem);
+-
+-	return 0;
+ }
+ 
+ const struct amdgpu_vm_update_funcs amdgpu_vm_cpu_funcs = {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+index 8ebb0b033291..0b7cc3a1701e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+@@ -111,8 +111,8 @@ struct amdgpu_vm_update_funcs {
+ 	int (*update)(struct amdgpu_vm_update_params *p,
+ 		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
+ 		      unsigned count, uint32_t incr, uint64_t flags);
+-	int (*commit)(struct amdgpu_vm_update_params *p,
+-		      struct dma_fence **fence);
++	void (*commit)(struct amdgpu_vm_update_params *p,
++		       struct dma_fence **fence);
+ };
+ 
+ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+index 8f1e0bc7d65a..0eed53863604 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+@@ -431,7 +431,7 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 	if (r)
+ 		goto exit;
+ 
+-	r = vm->update_funcs->commit(&params, &vm->last_update);
++	vm->update_funcs->commit(&params, &vm->last_update);
+ exit:
+ 	drm_dev_exit(idx);
+ 	return r;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+index d3a5e8487419..9b417bf3ea88 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+@@ -101,11 +101,9 @@ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
+  * @p: see amdgpu_vm_update_params definition
+  * @fence: resulting fence
+  *
+- * Returns:
+- * Negativ errno, 0 for success.
+  */
+-static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+-				 struct dma_fence **fence)
++static void amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
++				  struct dma_fence **fence)
+ {
+ 	struct amdgpu_ib *ib = p->job->ibs;
+ 	struct amdgpu_ring *ring;
+@@ -143,7 +141,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+ 		swap(*fence, f);
+ 	}
+ 	dma_fence_put(f);
+-	return 0;
+ }
+ 
+ /**
+@@ -246,9 +243,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
+ 		ndw -= p->job->ibs->length_dw;
+ 
+ 		if (ndw < 32) {
+-			r = amdgpu_vm_sdma_commit(p, NULL);
+-			if (r)
+-				return r;
++			amdgpu_vm_sdma_commit(p, NULL);
+ 
+ 			r = amdgpu_vm_sdma_alloc_job(p, count,
+ 						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
 
-Best regards,
---  
-Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+-- 
+2.47.3
 
