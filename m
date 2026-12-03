@@ -2,93 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A31606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC7B606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yxg+z8fJ
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dlWbKvTy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 707DE10E752;
-	Thu,  3 Dec 2026 14:50:52 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B71510E752
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:50:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796309445;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=7O8I1NW+60i8elDi0fmGMmYreqwhucbIWe8U/Pr7RgM=;
- b=Yxg+z8fJqsLWstxEEosEUy8YyrmUVn5iO3QDNspTF+7okXIC0C3VMxgvxNgb6vQG2wWQYo
- 5veL5bzTyYm8zZVqh4Om2VtXl8or6Bnrxzf3JX+/CaYpzjZFUyS9Kyw4qJaurhfZlhHf0G
- Rze7S/oJBYi6YYuBAh/E2kEN6EmJa0U=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-363-SvkzSeMcPM2Tbr3Ik8nhwg-1; Thu, 3 Dec 2026 14:50:43 +0000
-X-MC-Unique: SvkzSeMcPM2Tbr3Ik8nhwg-1
-X-Mimecast-MFC-AGG-ID: SvkzSeMcPM2Tbr3Ik8nhwg_1796309442
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-4bb6bbc025aso112029505e9.3
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 06:50:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796309442; x=1796914242;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=7O8I1NW+60i8elDi0fmGMmYreqwhucbIWe8U/Pr7RgM=;
- b=COdBYabZ26oFjmNrAdRSAtAVIs0m5yYFqbNaahpt7C8a8hV+8dhPw1f4++bP0Ff+2Y
- j51V+JZfIDElHO1apVvoykjcM0DtmLq9SYPfB+vMNKcBlZoe0oGgTQmIVmMs/gnqdBsY
- HfR7wJvRMQLKxYP4bwEKs7GD9a+l6bKIqecdv70J2OOW9Z6/oB62GIOfQnN2oHKSp/6k
- 6baFiPBG9tr2t32ZIPEGv6yttHqNp1+5CZ/CW7bHl14t0zp6jYWYv7P/5DXkGFAS2xk3
- y2jKtyOt45orXQHfpEyTUrrMiUmJBQFiQaMtfryqmyGGkubLSeFPCv3nCvIFe0J26hfC
- rMWg==
-X-Forwarded-Encrypted: i=1;
- AL+hErF1Bt2EiZQNBtMUwkS5G/ktLJ4SHfkv+5fpR9GEhmDwGu7iFMp2Zl9RtBMCUEgTPA/RO6tNiatltYY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9m5S+GSPTyFjiE+3lvgjjRDrmgX0YN/ieJthC3+IjNzggutkVj
- 2QSeacxQWh/eYvmkIbKh6FkY4EYPRhD66+DPbowHtHG9Yse5Bjd1VoXDUmo8741FqbvZJRZaUNG
- jXhGbvCHTUPYAjmgtiPZEjymoGgnQ3yss8fPvu5+GlKM6Z7eylG2ZEvm6IQVd202RgUEZ0w==
-X-Gm-Gg: AZFdTZcxbmEoaHGODKOUx2yje/8tzQQcX+qoUpvkuL9nh0knZsUc0DlXbz4vmvcwJmP
- FoECl0tOu4GY8p3gjJTr3F/wdegT2t5hzyuvCD5LN2yV3En7ckTDGnZB7cz/FOJwfBB5NWGOR9C
- 9f5iLBh8fOm9lu+TZRuJZYwkIpFtrcG6InCbuOMyrj9yk09SxImiOaiFLs+ru0GbLHRn+w+2raZ
- V23WxTj5TxZK9mu4vtJqUisCTYLbGVz/uu9aFeEmWkNOAGJp1TVGmCnF6XQpWWaT/yi/xPZVbCx
- EKy0DLJrVPqABhuhHXiylgAjQhSr0/Cy3ak8RHrfoMtHDOOK03Gbgpj7LUU1Lo2eKL9yvOpg3vJ
- 5IQv6MvU0HSYjAF73a33JUh+sTXQF+6aqGwdhCbVzMxBmEDBdQwqrT+2LN/zp3FgFbQ5YF4l6IY
- YU2pu0okXs1JGQCV37/+4=
-X-Received: by 2002:a05:600c:4e87:b0:4bb:e561:dda2 with SMTP id
- 5b1f17b1804b1-4bbe561de52mr32078685e9.23.1796309441855; 
- Thu, 03 Dec 2026 06:50:41 -0800 (PST)
-X-Received: by 2002:a05:600c:4e87:b0:4bb:e561:dda2 with SMTP id
- 5b1f17b1804b1-4bbe561de52mr32077965e9.23.1796309441159; 
- Thu, 03 Dec 2026 06:50:41 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9?
- ([2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb906640a2sm743836585e9.0.2026.12.03.06.50.37
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 06:50:40 -0800 (PST)
-Message-ID: <7b0e7343-67a6-49c6-9300-b1cc33851b83@redhat.com>
-Date: Thu, 3 Dec 2026 15:50:36 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87B94112961;
+	Thu,  3 Dec 2026 14:50:59 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 93220112961
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:50:53 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 43BEE497;
+ Thu,  3 Dec 2026 06:50:50 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1AED33F86F;
+ Thu,  3 Dec 2026 06:50:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796309453; bh=HqkJUhn/RV0npPaILKr20onEv8TPKKFCZHM3Qqng5CI=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=dlWbKvTykoay5yiP8BYApYHXJyNN/KpafjkecOxJvyOl7spMHGXDfGZnUfAb41zG2
+ OOkVME1HsSDPeJj48r8y7lkGEb2YQz7KLWV9qjzGrQWQWUObX0F6R5yAdAHBE3/OmI
+ UjIfNHAbEEwwRGCEYMIrpDFSgbeocuDIVX7gGbS0=
+Message-ID: <b10c195d-5d1f-4e8d-b247-f1b9cf1e95bc@arm.com>
+Date: Thu, 3 Dec 2026 14:50:48 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] drm/panic: Speed up QR code encoding
-To: peder.bergan@gmail.com, Javier Martinez Canillas <javierm@redhat.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+Subject: Re: [PATCH v2 2/5] drm/panthor: Fix iova_mapped_as_huge_page() for
+ imported BOs
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Liviu Dudau <liviu.dudau@arm.com>,
+ =?UTF-8?Q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>,
+ Akash Goel <akash.goel@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261126-perf-drm-panic-qr-v1-0-51856937dc4d@gmail.com>
-From: Jocelyn Falempe <jfalempe@redhat.com>
-In-Reply-To: <20261126-perf-drm-panic-qr-v1-0-51856937dc4d@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nhIPkdqqMTSbWrupXZZunrHHHNq8VhNSJBxWNwYrtrg_1796309442
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US, fr
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+ <20260924-panthor-fix-partial-unmap-v2-2-59a68a1f9e14@collabora.com>
+ <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
+ <20261203104640.4db9c2ae@fedora1.home>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261203104640.4db9c2ae@fedora1.home>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -101,61 +59,110 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/26/26 17:53, Peder Bergan via B4 Relay wrote:
-> The DRM panic helper encodes kernel log data into a QR code. Speed up
-> encoding by searching alignment centers per axis, applying fixed mask 0
-> during data placement, and simplifying exponent reduction in
-> Reed-Solomon error correction.
+On 03/12/2026 09:46, Boris Brezillon wrote:
+> On Mon, 5 Oct 2026 11:28:43 +0100
+> Steven Price <steven.price@arm.com> wrote:
 > 
-> I benchmarked the extracted encoder with Rust 1.100.0 on an x86-64
-> Ryzen 7 9800X3D. Across 12 paired warm runs per workload, median
-> version-40 encoding time fell from 1.778 ms to 0.277 ms with a
-> 2,900-byte raw payload and from 1.782 ms to 0.284 ms with a URL and
-> a 2,800-byte payload encoded in numeric mode. Both workloads produced
-> identical QR images. The timings cover encoding only. Log collection,
-> compression and framebuffer drawing were outside the benchmark.
+>> On 24/09/2026 12:04, Boris Brezillon wrote:
+>>> Imported BOs have no backing.pages array allocated, leading to a NULL
+>>> deref when iova_mapped_as_huge_page() gets called on them.
+>>>
+>>> Implement this check through and sgt walk to reach the position of the  
+>> NIT:                           ^^^
+>> s/and/an/
+>>
+>>> sgt targeted by a VA, and check that the DMA address is properly aligned
+>>> and the size remaining in the SG entry is bigger than a huge page.
+>>> This is basically matching the logic in vm_map_pages(), with get_pgsize()
+>>> being replaced by a simpler test, because we don't care about the pgcount
+>>> info.
+>>>
+>>> Reported-by: Akash Goel <akash.goel@arm.com>
+>>> Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
+>>> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+>>> Reviewed-by: Akash Goel <akash.goel@arm.com>
+>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>  
+>>
+>> Reviewed-by: Steven Price <stevne.price@arm.com>
+>>
+>> Although there's a minor style issue below if you do respin (see below).
+>>
+>>> ---
+>>>  drivers/gpu/drm/panthor/panthor_mmu.c | 44 ++++++++++++++++++++++++++++-------
+>>>  1 file changed, 36 insertions(+), 8 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> index b0a7033480e6..6cef954e2cba 100644
+>>> --- a/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+>>> @@ -2299,7 +2299,6 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+>>>  {
+>>>  	struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
+>>>  	u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
+>>> -	const struct page *pg;
+>>>  	pgoff_t bo_offset;
+>>>  
+>>>  	/* If the 2M-aligned VA is outside the mapping being tested, we know
+>>> @@ -2309,16 +2308,45 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+>>>  		return false;
+>>>  
+>>>  	bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
+>>> -	pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
+>>>  
+>>> -	/* In case of shmem backing, we know we can only have a huge mapping
+>>> -	 * if the bo_offset is 2M aligned, meaning we can skip the folio size
+>>> -	 * check if it's not the case.
+>>> -	 */
+>>> -	if (!IS_ALIGNED(bo_offset, SZ_2M))
+>>> +	if (drm_gem_is_imported(&bo->base)) {
+>>> +		struct sg_table *sgt = bo->dmap.sgt;
+>>> +		struct scatterlist *sgl;
+>>> +		unsigned int count;
+>>> +
+>>> +		/* If this is an imported BO, we have to walk the SGT and
+>>> +		 * check the dma address/size alignment to determine if it's
+>>> +		 * a huge map or not.
+>>> +		 */
+>>> +		for_each_sgtable_dma_sg(sgt, sgl, count) {
+>>> +			size_t len = sg_dma_len(sgl);
+>>> +			dma_addr_t daddr;
+>>> +
+>>> +			if (len <= bo_offset) {
+>>> +				bo_offset -= len;
+>>> +				continue;
+>>> +			}
+>>> +
+>>> +			len -= bo_offset;
+>>> +			daddr = sg_dma_address(sgl) + bo_offset;
+>>> +
+>>> +			return IS_ALIGNED(daddr, SZ_2M) &&
+>>> +			       len >= SZ_2M;
+>>> +		}
+>>> +
+>>>  		return false;
+>>> +	} else {  
+>>
+>> This 'else' branch isn't needed - since the above branch returns early.
+>> Dropping the below back out of the braces would make the diff easier to
+>> read - effectively the drm_gem_is_imported() branch is just added and
+>> the rest of the code is left as is.
 > 
-> In the differential checks, each patch preserved the returned width
-> and all output bytes across 6,002 raw and URL test inputs. The mask
-> traversal check covered all 40 QR versions, including the remainder
-> modules.
-> 
-> I also ran the drm_panic_helper KUnit suite in x86-64 QEMU/KVM with
-> the QR URL empty and with a URL configured. Both runs passed all 45
-> checks, including 15 QR cases.
+> I ended up not going for this approach, so the pg variable is scoped to
+> this branch instead of being declared at the top, with the risk of
+> dereferencing it when it's uninitialized in other places. We can always
+> change that in a follow-up patch if you think it's still preferable
+> over the extra indentation level the else branch adds.
 
-I pushed it to drm-misc-next.
-Thanks for your contribution.
+No that's fine - it was very much only if you were going to respin anyway.
 
-Best regards,
-
--- 
-
-Jocelyn>
-> ---
-> OpenAI Codex assisted with coding and testing.
-> 
-> ---
-> Peder Bergan (3):
->        drm/panic: Check QR alignment centers one axis at a time
->        drm/panic: Apply the QR mask while drawing data modules
->        drm/panic: Simplify QR error correction exponent reduction
-> 
->   drivers/gpu/drm/drm_panic_helper_qr.rs | 59 +++++++++++++---------------------
->   1 file changed, 23 insertions(+), 36 deletions(-)
-> ---
-> base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-> change-id: 20261126-perf-drm-panic-qr-58b69ed0f455
-> 
-> Best regards,
-> --
-> Peder Bergan <peder.bergan@gmail.com>
+Thanks,
+Steve
 
