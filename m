@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0443E606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F78F606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PAHsQ1FB
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=IdjB6VPu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 766351128F7;
-	Thu,  3 Dec 2026 14:01:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E57C41128F3;
+	Thu,  3 Dec 2026 14:01:54 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C45FB10E75C
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:01:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 488501128DD
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:01:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=/42BAgYTH2Ln2OoeObIP978FcQGb+U16vs5siJmuNP8=; t=1796306497; x=2111666497; 
- b=PAHsQ1FBD7+1oLHalCfyOEuCrf5YjYuTv+Q+inc2ihNq7fWCTE0jR33fgugSQE72dkC3tCtFlSo
- G5u8NHFeq8dYcj+15TN8+7112g52pqhIn9ERONFEpJyRBGgesJG4bJoPCJt1Y9f7tV+3PeIeo5tlW
- X5a56DZxLrGyc5AUWcbWsdsujjZw1dRltfKYHMNMH7exViGrRx2M3W8KlVO1K/cY0kq6jN7OLoudS
- jfU8XENqy5cpWdptaqA+FpG6apx81Lldt2IuKDWKJm0Dq0KGWDjwrXntqU7WGi2oGDS///hLPUldY
- wbEqo1I5+emIs0DctfmuDTtcTfcF09FMZJJw==;
+ bh=p29CifQjbROEFvW4dz+y9KASZ43XzkE05C2nfvyPYwQ=; t=1796306499; x=2111666499; 
+ b=IdjB6VPu8R8y79HBZARXHLpg3r2tr1H4AyE17cPIIj3WpeMAw2CA7Vn8QKScntb9muM99XhzLA1
+ 97rnwVy6ShzgIsycLSUrmLVxbzlwTHceAlOK7bd5OQvwqZxUkoBgUWpbrT3PjXWT53FQBkw/r3EkD
+ Kq2rU3OjsWVLBp0ePcC5MVwLSc/KKQV260Lt6PuNIya7StZJw05qHQhnZV7pHnQqfeO16HpszkpJ3
+ zvK7DntGsBBLsqTefOdSWPjYXubK8boVyxy97lB4VXQq62kxfUgikY1uAqYkwVF1u65nraiXPpc6z
+ vFA2C7XMUpvJDZOx9YUVhvUjv3+0CjZHKnOw==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xZ7NQ-00000001fXQ-0vBc; Thu, 03 Dec 2026 15:01:36 +0100
+ id 1xZ7NR-00000001fY9-2RjN; Thu, 03 Dec 2026 15:01:37 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: dri-devel@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
@@ -34,10 +34,10 @@ Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Danilo Krummrich <dakr@kernel.org>,
  Matthew Brost <matthew.brost@intel.com>,
  Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH v2 06/10] drm/sched: Disallow initializing entities with
- un-initialized schedulers
-Date: Thu,  3 Dec 2026 14:01:24 +0000
-Message-ID: <20261203140128.6813-7-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v2 08/10] drm/sched: Ignore stopped entity attempt to change
+ its run-queue
+Date: Thu,  3 Dec 2026 14:01:26 +0000
+Message-ID: <20261203140128.6813-9-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
 References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
@@ -63,8 +63,13 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Simplify the code and theoretical runtime combinations by disallowing
-initializing entities with un-initialized schedulers.
+Jobs submitted to a stopped entity do not go anywhere due how they are
+handled in drm_sched_rq_add_entity() so there is no point to allow them
+to change their run-queue. We can simply bail out early which makes
+entity->stopped a clearer boundary than it currently is.
+
+This is completely safe because it is always guaranteed entity->rq is
+valid if drm_sched_entity_init() succeeded.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Cc: Christian König <christian.koenig@amd.com>
@@ -72,87 +77,42 @@ Cc: Danilo Krummrich <dakr@kernel.org>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Philipp Stanner <phasta@kernel.org>
 ---
-I do not *think* any of the drivers relies on this inverted initialization
-order but it needs more eyes for sure.
----
- drivers/gpu/drm/scheduler/sched_entity.c | 36 ++++++++++++++++--------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/scheduler/sched_entity.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 03e68b4102d5..69bcefdf2c55 100644
+index ac15247f462a..cdc55906c413 100644
 --- a/drivers/gpu/drm/scheduler/sched_entity.c
 +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -90,6 +90,19 @@ ktime_t drm_sched_entity_stats_job_add_gpu_time(struct drm_sched_job *job)
- 	return duration;
- }
- 
-+static bool drm_sched_list_is_initialized(struct drm_gpu_scheduler **sched_list,
-+					  unsigned int num_sched_list)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < num_sched_list; i++) {
-+		if (!sched_list[i] || !sched_list[i]->sched_rq)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- /**
-  * drm_sched_entity_init - Init a context entity used by scheduler when
-  * submit to HW ring.
-@@ -119,7 +132,10 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 			  unsigned int num_sched_list,
- 			  atomic_t *guilty)
- {
--	if (!entity || !sched_list || !num_sched_list || !sched_list[0])
-+	if (!entity || !sched_list || !num_sched_list)
-+		return -EINVAL;
-+
-+	if (!drm_sched_list_is_initialized(sched_list, num_sched_list))
- 		return -EINVAL;
- 
- 	memset(entity, 0, sizeof(struct drm_sched_entity));
-@@ -135,13 +151,7 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 	entity->sched_list = num_sched_list > 1 ? sched_list : NULL;
- 	RB_CLEAR_NODE(&entity->rb_tree_node);
- 
--	if (!sched_list[0]->sched_rq) {
--		/* Since every entry covered by num_sched_list
--		 * should be non-NULL and therefore we warn drivers
--		 * not to do this and to fix their DRM calling order.
--		 */
--		pr_warn("%s: called with uninitialized scheduler\n", __func__);
--	} else if (priority >= sched_list[0]->num_user_rqs) {
-+	if (priority >= sched_list[0]->num_user_rqs) {
- 		/*
- 		 * The "priority" of an entity cannot exceed the number of
- 		 * run-queues of a scheduler. Protect against num_rqs being 0,
-@@ -158,8 +168,7 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 	entity->priority = priority;
- 	entity->rq_priority = drm_sched_policy == DRM_SCHED_POLICY_FAIR ?
- 			      DRM_SCHED_PRIORITY_KERNEL : priority;
--	if (sched_list[0]->sched_rq)
--		entity->rq = sched_list[0]->sched_rq[entity->rq_priority];
-+	entity->rq = sched_list[0]->sched_rq[entity->rq_priority];
- 
- 	init_completion(&entity->entity_idle);
- 
-@@ -192,7 +201,12 @@ void drm_sched_entity_modify_sched(struct drm_sched_entity *entity,
- 				    struct drm_gpu_scheduler **sched_list,
- 				    unsigned int num_sched_list)
- {
--	WARN_ON(!num_sched_list || !sched_list);
-+	if (WARN_ON(!num_sched_list || !sched_list))
-+		return;
-+
-+	if (WARN_ON_ONCE(!drm_sched_list_is_initialized(sched_list,
-+							num_sched_list)))
-+		return;
+@@ -605,13 +605,16 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 		return;
  
  	spin_lock(&entity->lock);
- 	entity->sched_list = sched_list;
++
++	/* Cannot submit to stopped entity anyway so bail out early. */
++	if (entity->stopped)
++		goto out;
++
+ 	fence = entity->last_scheduled;
+ 
+ 	/* stay on the same engine if the previous job hasn't finished */
+-	if (fence && !dma_fence_is_signaled(fence)) {
+-		spin_unlock(&entity->lock);
+-		return;
+-	}
++	if (fence && !dma_fence_is_signaled(fence))
++		goto out;
+ 
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+ 	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+@@ -623,6 +626,7 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 	if (entity->num_sched_list == 1)
+ 		entity->sched_list = NULL;
+ 
++out:
+ 	spin_unlock(&entity->lock);
+ }
+ 
 -- 
 2.56.0
 
