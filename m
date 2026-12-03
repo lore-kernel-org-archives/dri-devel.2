@@ -2,51 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B29606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 16:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062C5606A32F
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 16:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSWKHUMu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AE+CqrKB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04C4B10E758;
-	Thu,  3 Dec 2026 16:18:21 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3A0AF1129CB
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 16:18:15 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8FB5462BE0;
- Thu,  3 Dec 2026 16:18:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185351F000C1;
- Thu,  3 Dec 2026 16:18:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796314694;
- bh=6ykY1X1cLug9d8cfD9k2O2cxj+BaOaxG/5iy6V4y/lo=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=DSWKHUMuoe4a1L08KszsjbSY/umHqEU2vBPaSm8NXjrvoo4fZ/aHjrs6CslHlOoBJ
- wFnk7gzY58loqIfuiIOvInxFRQl6hNZjLPrJjUg/SnrqdYVshwPUjw05NQ7u9SVuLs
- 8RX/yEHMgiwmxn+uno8N8FSZY7jUyM/U3zfCCxrDtbrK1gUPqvk1DOYRcznZ0qhx+v
- S+UMflON3vZsfC/druT4c7hTc4aemb4eRvstBiH24+I9kHxO8FQPdL8F4ysxOzoveW
- FOqHd0rq06XPh6uJcTEftzej471vQcICYaI/KHVh0rGZj/Rjt4Ap/g7VbarFUb9h/v
- bqVbwNQMj5r4w==
-Date: Thu, 3 Dec 2026 10:18:12 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Luo Liu <Luo.Liu@cixtech.com>
-Cc: luca.ceresoli@bootlin.com, neil.armstrong@linaro.org,
- tzimmermann@suse.de, mripard@kernel.org, devicetree@vger.kernel.org,
- andrzej.hajda@intel.com, dri-devel@lists.freedesktop.org,
- krzk+dt@kernel.org, cix-kernel-upstream@cixtech.com,
- rfoss@kernel.org, laurent.pinchart@ideasonboard.com,
- conor+dt@kernel.org, jernej.skrabec@gmail.com, jonas@kwiboo.se,
- maarten.lankhorst@linux.intel.com, wuyi.shen@cixtech.com
-Subject: Re: [PATCH v8 1/5] dt-bindings: display: add CIX Sky1 DisplayPort
- transmitter
-Message-ID: <179631469125.3065677.3900629344145888438.robh@kernel.org>
-References: <20261130022510.762141-1-Luo.Liu@cixtech.com>
- <20261130022510.762141-2-Luo.Liu@cixtech.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6221910E798;
+	Thu,  3 Dec 2026 16:18:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DDEEF10E781;
+ Thu,  3 Dec 2026 16:18:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796314732; x=1827850732;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=z3LAi4A1AmUpMoWz0iADYGASZsEfFhk8/z0rdVXqoy4=;
+ b=AE+CqrKB3w1JiXDqgGZtPCJoPFf7c2Q3AAhoo8T7IQqk/jhy0qu58/I2
+ 6/sn81vsz2/YYpDp47wMYlI9FPHUB7+dTvMprLhMfBiLcgMmUYTKfL2M8
+ 9Ht2Mul83me8reYGGPAfzO9aNWZk8WjqhMShunkdAE9s74tugFbOYpg4H
+ UrbyAmsU03s/SeICLHL5GXmSjQjaFw6l0A6logtXHAH2Z5Sdy5bvlbMT/
+ W4ihSlpkgizaXx8PZyZZ/CQQrrh+pzRV1J99wEkZ9Gyk7w3+HaTRnQSuo
+ +OQpm9PMMv2FsAwakyr3qrdcRDfg01et22qgdlmNLhF5uFtr0TfYAUg// A==;
+X-CSE-ConnectionGUID: yCrRCsStSXa5fG0JO6Qtjg==
+X-CSE-MsgGUID: JcjV6kM0SZWUvRr9QofH4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5291301"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5291301"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 08:18:49 -0800
+X-CSE-ConnectionGUID: j6Y9GJQ3SQyLC0BPmapzJA==
+X-CSE-MsgGUID: yQeIRAuQTumw4dUDZr9O0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13884278"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO [10.245.244.94])
+ ([10.245.244.94])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 08:18:48 -0800
+Message-ID: <0dcdb524-1e3f-4119-a825-e58abd46cc28@intel.com>
+Date: Thu, 3 Dec 2026 16:18:45 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130022510.762141-2-Luo.Liu@cixtech.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 28/36] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
+To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ stable@vger.kernel.org
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-29-matthew.brost@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261202233323.3743190-29-matthew.brost@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,34 +68,31 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 02/12/2026 23:33, Matthew Brost wrote:
+> xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
+> callback with only a bo reference held. Unlike the other pinned
+> callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
+> so on device removal it can race with an importer unpinning an exported
+> bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
+> tt, resulting in a double DMA unmap and sg table free. The imported-bo
+> branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
+> lock is held.
+> 
+> Take the bo lock around the unmap.
+> 
+> Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: stable@vger.kernel.org # v6.16+
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-On Mon, 30 Nov 2026 10:25:06 +0800, Luo Liu wrote:
-> Add a binding for the Trilinear DisplayPort transmitter integrated on
-> CIX Sky1. The USB-C and the native DP/eDP transmitters use different
-> RCSU video-adapter register offsets and bit layouts, so each has its own
-> compatible.
-> 
-> The binding describes the full video link: port@0 is the input from the
-> display pipeline, and port@1 is the output towards the display
-> connector, a bridge in front of it, or the USB-C combo PHY that carries
-> the DP lanes to the receptacle. The driver drives the link through phys
-> and gets its connector from drm_bridge_connector_init(), so it does not
-> parse the output port; the port documents the board wiring.
-> 
-> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
-> ---
->  .../bindings/display/cix,sky1-dp.yaml         | 133 ++++++++++++++++++
->  MAINTAINERS                                   |   8 ++
->  2 files changed, 141 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
-> 
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 
