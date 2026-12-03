@@ -2,123 +2,132 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70682606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 22:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE889606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 22:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=0KxEbTyR
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IRRZqdDW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EVC57X4R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C7821112BD3;
-	Thu,  3 Dec 2026 22:13:34 +0000 (UTC)
-Received: from CWXP265CU008.outbound.protection.outlook.com
- (mail-ukwestazon11020079.outbound.protection.outlook.com [52.101.195.79])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EEB9310EB93
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 22:13:27 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MZpxh4UmgIMGMwrEaaTqqbR+MbVxfhr1n4l0S2aEnfPxglJrPuDf13hqPoluiTUEexKxi3bCTV0qhVMjQc+HdYSo6zfvnyaOPOK1dmvLZGY2TFJsXyBDxN1SPpt8/V5HSfu0uJVkCNCZSlDv95CbEO5uAphpu58dtW7Ud2WT6/xvKK5lL+636jRETd+qvPoWNijNMq/6NgGQLJPPdutvUtwEegC7mLwMHsBPSagHsw7edp9PIS/fXs9qjo+lr9Zf558xQ+AY8Hqo9Lb6mwT8QiczOrp8Vqww16cUSVOZVLvoejDq80bIXMD3bxN8UxiHneTCYpBSqHrGzfPfI2iFxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UeMtCPaC3PLZDHiTVClzLoidIqLBYWAEHOIwEe8YrGo=;
- b=lnYIxFp5b/70uQTLsbSEgV39AR1WdjvR+E7jNPCDLYt8Yg9gH//Y2pBM11FcoJq7VZQavNjj+cMoNXk9x82MtDw1g4MmEGs1zXUEw/Hgxu9UU9rztg/YoISzJPNo/ffkRdYG5f5nAluoME8szu4q6gwi3IYATtYxN2SHdjOwra/NrCM6127LfTob1s2vLurOODd2b5bwP1PViFmPPXeC0nQD7CJ+BpB89ZFn7SMttds4876XSD0xr0pPGl9jWCrS/mwpKgq3I3MF4WD5awfakDcX2QW1ncfm1/hFtvhuF4kgUtkV0sodKUgztISrpDYeL4USxNWYcQjLgLjNk9iT+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UeMtCPaC3PLZDHiTVClzLoidIqLBYWAEHOIwEe8YrGo=;
- b=0KxEbTyRRga6JEn+fS43qqdwNrXzgvBpsmdljudYDeppEJzR4LfQ0D67MJ4YAK8OZ46uEZBlFm3QgVGOHabzvUDUdSWUvdfFLa1VXLXzV+OA691mJNg7aQYK6IgHuYXjy4YlrpW5VsTGqjMCGBhigau9HuQm3tPt7IRznmT0fhI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LOYP265MB2048.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:110::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 22:13:26 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 22:13:26 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 22:13:25 +0000
-Message-Id: <DNBFYWMB2TCU.2MDDNNP54FYNW@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, <acourbot@nvidia.com>
-Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/2] gpu: nova-core: mm: document fence signalling lock
- dependencies
-From: "Gary Guo" <gary@garyguo.net>
-X-Mailer: aerc 0.22.0
-References: <20261203215019.2870117-1-dakr@kernel.org>
-In-Reply-To: <20261203215019.2870117-1-dakr@kernel.org>
-X-ClientProxiedBy: LO4P265CA0187.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:311::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F56B10EB72;
+	Thu,  3 Dec 2026 22:29:22 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E461810EB72
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 22:29:10 +0000 (UTC)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B3L6MXJ449929
+ for <dri-devel@lists.freedesktop.org>; Thu, 3 Dec 2026 22:29:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2
+ ufiospkU=; b=IRRZqdDWptf59JnJDsOjELZTT2Z7fOnZ1cDlDxNMQwZDFyBoKwW
+ ymYb7ae9stOp3zrmaOM+rYAKzjNngqIiJ12ivM/MnjWNXnQdk9wpIjAso0unO481
+ tBejwgyf/9LEnNJGc6eBgIya/3nets08xmyVf1slMJwJp5Yniht+X808oHLl5BpF
+ lhW9RQkYUbNfYAb4nmmZfqF9o9ZR5FLxGF/fW5Whv6SE/+3DvL5COJAO/avlCjtT
+ j40N32E9WG6SKSm6hro3khEsOEwNsNNmohxXh3IYPeHgJZ1vJxnr4gXparxQdCME
+ Se4gjFx5MGhS0C4vFOz90zPds8FM73tnVEw==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
+ [209.85.214.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg228csg-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 22:29:09 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id
+ d9443c01a7336-2f02c63901aso2839895ad.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 14:29:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796336948; x=1796941748;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2ufiospkU=;
+ b=EVC57X4RlFFIoZ0UQp7Xt4NO5pqkSy8RN2NfTpcbq1GX9MWnMif+uWBW3YbxmPvrcf
+ 6/L52xDQOI+jlxBq09FYZiyHqdURf2SJEHBjf1rk+YC0ZFStzdfc/y/ayOk7mJzriafk
+ eGYe3VoV+NrIP2nvufN3tNHuPZaFPmM17wxgcZo77XJFbb1nXrGIN4dc1uqt9YE/E5Y3
+ ms/V2pTaN7q+vCiMIh8hh1+feh462+iESJqXJ8M81NDK1mCLexekW0Og6FHWPtepzJaq
+ mcs8KmDQ7TquTX2v5QbDYNhNkKbvssPSQ9FnInaR/5O8PM8PPC/pO9oeZoVUYFDHN1Vu
+ JaWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796336948; x=1796941748;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=l5sijFu6ACG/mgGqy+9QQRKwWTZGovzrGD2ufiospkU=;
+ b=DrzLjS9sne06qI21RTaGMo/LHQGB6qIzIeK3WyzeyozCSkFGLhT1X4ylOXPrxgU21C
+ IMorBHMdbvljb+372eqU36VdsZQQRWeypQc/WCql5rMdys/KdbpdsyaLuX+V7upt3Xg0
+ D/CjyW1BPT8j9EoUAWm+tRbC/gV5oVuINRRWqL9r788U1Yvied/ALsyEnng8sFmInQSb
+ gz5zbF6US04KncbCJdx2l507H0mdElpL/f9qTcFhdCWgXibMHMysLSQY1GVZMrXNXCTD
+ tox6YZuTaFot0r69749/BFD07LRhKoJyHkyvCs3mtmHyC4LOGHWQCXrOWIEKl6fl2o26
+ weSA==
+X-Gm-Message-State: APuU4Z8nMbj+42FUyKN5VCMHMRMOEj7NkLOcrc1ReyGQjzDckTzZ1sc+
+ XI4Gr1uZmKZ+DuwEvGn/+oLfI/TSeXWiHYGhAQH7w0vAORJPg4bL6SQ9G8v4N5IqVm9veN1rDTW
+ Q4pXKS9mxrEXhPSdNF2VZuuBdpWI1Xwxqb9rHDaRIC5YTkH6lbLZDzSmA9r6obAa7Yakc3a/zZf
+ KhtEY=
+X-Gm-Gg: AZFdTZeaURgCqfT+4RmxSjbBjR1P7EcOFeIxpewKcFl4EU5vkZ4YI6QpJ3VsYwRXDQb
+ 3JL6pkW0xQoU1DPFWbNh0PT9yThlrtsFOub78dtUdBjB+fjp8regCTwhDMRDVpeSy9Ab/7jrfB5
+ u15b4/tvbfN6vTIN8lds+UW4jvH/6RbXtnd0dEUTs5Ww/qNpeBsRkkY20F03jEw/goY0mMS3Gox
+ yKvH4J+id/Gvgw94wgfOoj+ajWOrfkNUbia+LI+BQDFPjTRAA6Oa0jJ2Vr8xHwOfMFTAMlt5SZ7
+ v5oVraTkLumptykjKa+abQ0pGJnNzq7vxbR2gZ1n1JY37RiM9bAGXEERhP5Rtq2tSt7w95HvPRO
+ CRZ8JEnPOM0vfSWHQJI3bahOBtKKWUnnNJGei8C//2lMiY1LzFo69zZdNZxi583HUut3w3di7Ra
+ 6iIOVdlnVn/dmP6ueiwaEkXgs+e2YLNtQGg6RFbu7UOfyMtnxOOrKyd0iufGV3
+X-Received: by 2002:a17:903:40d1:b0:2f0:b599:8c98 with SMTP id
+ d9443c01a7336-2f0b5998f1emr380925345ad.42.1796336948385; 
+ Thu, 03 Dec 2026 14:29:08 -0800 (PST)
+X-Received: by 2002:a17:903:40d1:b0:2f0:b599:8c98 with SMTP id
+ d9443c01a7336-2f0b5998f1emr380925065ad.42.1796336947838; 
+ Thu, 03 Dec 2026 14:29:07 -0800 (PST)
+Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net.
+ [67.168.198.145]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f1b798ef28sm1132245ad.74.2026.12.03.14.29.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 14:29:07 -0800 (PST)
+From: Rob Clark <robin.clark@oss.qualcomm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ linux-kernel@vger.kernel.org (open list)
+Subject: [RFT PATCH v2] drm/msm: Fix separate_gpu_kms for multi-gpu
+Date: Thu,  3 Dec 2026 14:28:58 -0800
+Message-ID: <20261203222900.28311-1-robin.clark@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOYP265MB2048:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6bfbbee8-75c2-4618-b108-08df518aa70f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|10070799003|366016|376014|1800799024|261022075727099003|261102123227099003|261021123027099003|10067099003|261026121527099003|261021121427099003|261009223027099003|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: Pdy5z/lnzldNy4fC/I0p1qI3bavhY2ZFO24Yxgx0wiK9W5a3oJMdTpqNu6EjQg1JqAzuzuzWv/sMzsltu/0tPEHCdQd810p++/ghQz9WEmRJiotu6IfErEmtLIYalVxiup2L4zhUPl9uVmwvZ7x7u3AwprA9R11PXdDKPomfawt72EaJNHAuZwWtMjeQ3uYH3N3ucuUY76oN3OSqB43wPBWZqsaKSAe9OM+pU1amEeEm7quIO2JE3V5KRcJeSAmwOD2vvz58LvbZa6E/XYwHP1KQEQqgfJFAkpWQH5TAt1enPuPfrL0XpLPhYAYaEmKv8pkR/qxL0tOIb1/16UTCm7cpfTu+kMO2DJ1Geh1zc/u8ndC85z6c4sJ51p0nBFMrFRa2cdPYwNVSN2SC9YrdbeM/VDZb59ZxGkTXHh+OjwxPRFEvkaaqzS0Oad8e8AsnGb/kS+UN8mSWvuhkT9emuvye7n+O+QflgxroOY0et55ys1HGa4db3uMKzsXFq7BvDu53RWR1M4Th8sAM5GMZ3VpvjxbtOuv402ysw3KROTt56hBgojw84lNvtWUMQ0RQ4eQRT/7MgW2r72eHckuJQQRLSvVtc9pHa6p5hPYxqMvcUNu1VIkfv4gUNM8Y87P8
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(261022075727099003)(261102123227099003)(261021123027099003)(10067099003)(261026121527099003)(261021121427099003)(261009223027099003)(56012099006)(22082099003)(18002099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q1o3QU5uZ2Vtakg2dWdtQ2VsWGwyYXNuektINVFKK2thVzNEUk5IYm9kUXJu?=
- =?utf-8?B?ZFJHMzhLdzRXLzQzZHJIZFB2aW9KZnJOdHJJLzlockVrdmJVRFpxWTFDS0ph?=
- =?utf-8?B?SVdpUXM5TUNMSlByeGZVbHMya3ZBb0V6S0xnaHNlYWxSMmw5c2J0NE5PVjhV?=
- =?utf-8?B?SU0rL3hqOTZGTWt4NFNXdWMrUXY1U05TT29CZzF2U2hvZU9lc1BIaXVzYldm?=
- =?utf-8?B?N2NhNHJlMENBb1BuTDNHekRRZ0Fpd0hnTTRMMEFYZk1vb2Uya2NWcEdKOEV3?=
- =?utf-8?B?S1QvSE9wWDdwMDQvNmtpeGllSWFHRkxLR3YrK1dhVFV4aitzV2dZd2hyYmVG?=
- =?utf-8?B?RVV6dWVFcGRvZkdHR1oxeHRqeC9DekNtbTZQOXlTT2ZoZG8vUE9BVjhUdG9y?=
- =?utf-8?B?QUVpdGVtMWJvTERhTElhbzB1SnpRRU94MVVFT3NaUW4wRmpxMGxQd2VvaTZ3?=
- =?utf-8?B?Z204SjFSVzA0emZVUHJQcDh4VFFaUFRZdDUrK2oyb29OZDZoQ3FZT0ZJTURL?=
- =?utf-8?B?ZXl4YW01V1pvOXN1K1RIWENoSVUwblZpem1EN0VZVG9nTE43aVY2Q1UyNG9z?=
- =?utf-8?B?MXY0cXBIQUhHa1RkK3hCK1B4c2s1L2VZS2JkZGJHVU40RmtzZnFVcktUaHNC?=
- =?utf-8?B?Nzh3SGFNdXR2YmZlQVZUbm9UbDliZm9PS001RTZlVWdWZWFCMnBZMGg2cGtO?=
- =?utf-8?B?N3g0ZHlQQTI5QnBKY3NrRUlTYml4emVhWEp0VDhROHl0YVJ5c1V4TVhyRVdT?=
- =?utf-8?B?dVFYRkk0VTU1NTd2TVlleUxxWFFJNzhmWDZvMSt3cEtXWUlXWDkrbUdOZVNz?=
- =?utf-8?B?TWR0Z1YwdzJVS2Z2d09ZWWpFMGVQOHJjUFlGZGpYZ0IvVXBCY0d3V1JHb0t3?=
- =?utf-8?B?U0FRTkp5aGdzMDMyVi9XQWo5ZmZLcDNxclZSMUtFd1hBR3Z3OU1wQ3FnYmJ4?=
- =?utf-8?B?d29vdzNiNHJYN2hiNytyL2NxNVBPRUFRS1RNM29KT0xxRG5YL0dVRFhBM0dT?=
- =?utf-8?B?U3N2NlUzVURjUzJXZVJUSEtkVzNKQXlPT0NtUEZLMEROcVdHS2s5UFdqdmxE?=
- =?utf-8?B?OVVrUGRaaDVTck1vT1doYm05S0Rmc0xUdzVZUW56Qi9WUG1UWG95am5LWlI0?=
- =?utf-8?B?VEJlb3JJNmlRSlZYc3d1U2ZENVJwYkp2OE9UcGFJQWhNV1RHMmtweThSSW9z?=
- =?utf-8?B?QUFVQVIvdVU1elJsNmsxakVmUFhWbjdva3dHUzV2SWs2L3J1azhUNWl0L1pk?=
- =?utf-8?B?OGFiRzVELzNXU3BZMFByQThGbnNYRkxKdFdVUXptZW8rbkZEQlBLamswUFll?=
- =?utf-8?B?MEpacnRFQm9oVnNjRjgyNGxPV3JIbEtnckY0dEMvN1pPOXlpT3NzNFlxN3gz?=
- =?utf-8?B?SXpVUHlJZVBKUlRYQTdKV3BtMUFGc0dYL3VLR0RiNE1MM1pGandPN250aVhW?=
- =?utf-8?B?UnUwSnFnK3RpRFZMUVBWLzBTZ1pPZUhhQ3RSY1QrRC9KNy9maDlEK0Z5a0E2?=
- =?utf-8?B?eHNmUEtHRm5HZlpVUUIyYVFtd3VVdDRjVTBFT3VJRktBNzdTbHAzRzB5ckJ4?=
- =?utf-8?B?eGxoazBKb3BhTVp2SUU1MmkrbERCeHdZSG14VjByQ3FJS3M1eXJNeHovalJY?=
- =?utf-8?B?MWFVT2xTb3prcDlKZk9Wam1GZ0pISGVGQjJOZnZsZFRKRndVQXAvUFd6Y1o3?=
- =?utf-8?B?VThtcTdLWXRRMTJtVjJZUUI3RHFsZm1lNGRUbGpGV0lWN0hjWDNFY0NMY2Jv?=
- =?utf-8?B?YVFUenkzamlKSTFGRkJyL09xQk9qajJydkYvL0s4LzJhaGxPY3E4VHp6MFUr?=
- =?utf-8?B?VnpHOG1scHlUT0lTelhJU0UyN3dmbWN5bjF6bndlNDdUbmIyYnIzSTZSUzFz?=
- =?utf-8?B?dGlwUGRDbFB1SUVKcDBFQXlxcVNiMW1VMkhHZ2NPWkIyTjZ3bHJpNE8wQlJw?=
- =?utf-8?B?WTdicmxhOTVocGhpV3Irc1dtSXV6STlodUxYVEZGbXRQYnpFeVVkU2tQdUQ2?=
- =?utf-8?B?Wm9HRFBITmZRYzVHOUpuK0lmeHBUMzJVcUIzajMrbW8vZitLeEwvTUdvVEV0?=
- =?utf-8?B?VWpONnQwa2NSREdWZ25DOTExQ1dxU0pHT0pSSVhVdS8rR2NJbUU2SkI4Y0Jm?=
- =?utf-8?B?cmF2c1JaWGFLT0F1YkJOSy83bG1iY3RtZ2lsUUdRbmJyZTRXWGFrUzlYV2tQ?=
- =?utf-8?B?U0VyZE9KUXJldUtRSnlkQTNIMFVDWDFPRHFIU2djcFE1VTFEc0h2SEFCVEtY?=
- =?utf-8?B?L2R2bTlkS2k4RkRUbjBiblNHaDRvKzl3aWM5V3VkVDJuTUFnNkY5M1JoZFpk?=
- =?utf-8?B?UkdVdXFxME4rS1FTSGVmVDYvWXQ3REFyQ3dwaGFaMUVmbjI1anRwdz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6bfbbee8-75c2-4618-b108-08df518aa70f
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:13:26.1013 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nTy4luksecIOhb4DKa+omlbYtfGAtEUUypztaPG5sKpFTMFCS/MTjVjgZ2QxgJQjLQjU2mXnrciMjPuESYTb+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOYP265MB2048
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: tygOLcVNBNw5owHnPbksO0tJhOvEnmjT
+X-Authority-Analysis: v=2.4 cv=Rf4FmFtv c=1 sm=1 tr=0 ts=6b11ed35 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=BjBqa_MPbRxcjjDCQNoA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: tygOLcVNBNw5owHnPbksO0tJhOvEnmjT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4OSBTYWx0ZWRfX9U9itfLAG/14
+ cB9w21uO3An2ddreGWz1wL+xrD5tpG1YimkhLE4wWvd/GNjdMZGLvz9RHHWejf7T3xCiioJ6yx+
+ GqqWyG9nS5KZRsASoEgKvKBJU7Znxx8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4OSBTYWx0ZWRfX8RV4W4dV8Sbb
+ Wfq3p2bad0gfBdNR1fFkfJhJX8Mrgz6VHCieGCptssyeZEVJvCMgdaJSlT2RxVTSEq6WsZuyyeE
+ rZloLmOIs8SXvF9RL74nt+dMi3o77Ty21rEr11cSHGeCnWVC01bb06/8nkG1su+fXD59PBN0TXP
+ f7/ZHj+5BjnKjIW4A9ZsB+eItAPsWd7d4vn7prvcod/N8YqDYkEU5pYm3/A96TmTZ3on0dBOCki
+ /DVB9hu8oPVZ67I00EPjXZ4A0YZnKPfz3BDVr7UV+7N5R07jCj03sfAXcG4CZAk4oRCyubmOb3W
+ pmXT1wZLgdigMbyF75qrsTp9MCgclwoDka5E2c9RGQxBxNS/9+xNK83RYGsY5VzDoADmWoSgvNc
+ JOx0jyAC/DoQytmAqujR/KTLJz9N6aCfpD4xPKjU+hL/E3aqhM/MHjLFQdoR8P9FX7q/1M5r18m
+ KiEUvyj7eoZLmFe44bg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 spamscore=0 bulkscore=0
+ adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030089
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,24 +139,293 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 3, 2026 at 9:50 PM GMT, Danilo Krummrich wrote:
-> Expand the MM module documentation on locking and DMA fence signalling.
->=20
-> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-> Link: https://lore.kernel.org/all/DN6H2GAT9F0Y.2ZZRVU8FZCYZB@nvidia.com/
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+The auto mode was falling back to separate devices if the # of GPUs
+or # of displays was greater than 1.  Rework this so that we pair
+up displays and GPUs until we run out of one or the other, and then
+create standalone devices for anything remaining.
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+---
+ drivers/gpu/drm/msm/adreno/adreno_device.c |  4 +-
+ drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c   |  9 ++-
+ drivers/gpu/drm/msm/msm_drv.c              | 91 ++++++++++++++--------
+ drivers/gpu/drm/msm/msm_drv.h              | 10 +--
+ drivers/gpu/drm/msm/msm_mdss.c             |  9 ++-
+ 5 files changed, 79 insertions(+), 44 deletions(-)
 
-> ---
->  drivers/gpu/nova-core/mm.rs     | 25 +++++++++++++++++++++++--
->  drivers/gpu/nova-core/mm/tlb.rs |  8 ++++----
->  2 files changed, 27 insertions(+), 6 deletions(-)
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_device.c b/drivers/gpu/drm/msm/adreno/adreno_device.c
+index a3b2440a1a27..bf401dcceb30 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_device.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
+@@ -272,7 +272,7 @@ static int adreno_probe(struct platform_device *pdev)
+ {
+ 	int ret;
+ 
+-	if (!msm_separate_gpu_kms_components())
++	if (!msm_separate_gpu_kms_components(&pdev->dev, true))
+ 		return component_add(&pdev->dev, &a3xx_ops);
+ 
+ 	if (!adreno_has_gpu(pdev->dev.of_node))
+@@ -292,7 +292,7 @@ static int adreno_probe(struct platform_device *pdev)
+ static void adreno_remove(struct platform_device *pdev)
+ {
+ 	component_del(&pdev->dev, &a3xx_ops);
+-	if (msm_separate_gpu_kms_components())
++	if (msm_separate_gpu_kms_components(&pdev->dev, true))
+ 		msm_gpu_remove(pdev);
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
+index ad08a040982f..8bff3a075c79 100644
+--- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
++++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
+@@ -16,14 +16,19 @@
+ #include "mdp4_kms.h"
+ 
+ static const struct of_device_id mdp4_dt_match[];
+-int msm_count_mdp4(void)
++int msm_count_mdp4(struct device_node *target_np)
+ {
+ 	struct device_node *np;
+ 	int count = 0;
+ 
+ 	for_each_matching_node(np, mdp4_dt_match) {
+-		if (of_device_is_available(np))
++		if (of_device_is_available(np)) {
+ 			count++;
++			if (target_np == np) {
++				of_node_put(np);
++				return count;
++			}
++		}
+ 	}
+ 
+ 	return count;
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index cd59daa02bf9..f7a0d43cd06b 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -56,16 +56,15 @@ MODULE_PARM_DESC(modeset, "Use kernel modesetting [KMS] (1=on (default), 0=disab
+ module_param(modeset, bool, 0600);
+ 
+ /*
+- * separate_gpu_kms (tristate):
+- *   -1 (default): decide automatically based on hardware topology. Split devices
+- *                 if there is more than one GPU or more than one display master.
+- *    0: force single DRM device (bind display + GPU)
+- *    1: force separate DRM devices
++ * When not using separate gpu and kms devices, the display and gpu devices
++ * are #'d, with the n'th gpu being paired off with the n'th display, until
++ * we run out of gpu or display devices at which point any remaining devices
++ * are stand-alone (ie. either gpu-only or display-only).
+  */
+-static int separate_gpu_kms = -1;
++static bool separate_gpu_kms = 0;
+ MODULE_PARM_DESC(separate_gpu_kms,
+-		 "Use separate DRM device for the GPU (-1=auto (default), 0=single DRM device, 1=separate DRM devices)");
+-module_param(separate_gpu_kms, int, 0400);
++		 "Use separate DRM device for the GPU (0=single DRM device per pair of GPU+DPU, 1=separate DRM devices)");
++module_param(separate_gpu_kms, bool, 0400);
+ 
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+ static bool transparent_hugepage = true;
+@@ -98,43 +97,53 @@ static inline bool msm_gpu_node_present(struct device_node *np)
+ 	return np && of_device_is_available(np) && adreno_has_gpu(np);
+ }
+ 
+-static int msm_count_gpus(void)
++static int msm_count_gpus(struct device_node *target_np)
+ {
+ 	struct device_node *np;
+ 	int count = 0;
+ 
+ 	for_each_matching_node(np, msm_gpu_match) {
+-		if (msm_gpu_node_present(np))
++		if (msm_gpu_node_present(np)) {
+ 			count++;
++			if (target_np == np) {
++				of_node_put(np);
++				return count;
++			}
++		}
+ 	}
+ 
+ 	return count;
+ }
+ 
+-static bool msm_separate_gpu_kms_auto(void)
++static int msm_display_idx(struct device *dev)
+ {
+-	int gpus = msm_count_gpus();
+-	int display_subsystems = msm_count_mdss() + msm_count_mdp4();
++	int disp_idx = msm_count_mdp4(dev->of_node);
+ 
+-	/* Single card if there is exactly one GPU and one display subsystem */
+-	if (gpus == 1 && display_subsystems == 1)
+-		return false;
++	if (dev->parent)
++		disp_idx += msm_count_mdss(dev->parent->of_node);
+ 
+-	return true;
++	return disp_idx;
+ }
+ 
+-bool msm_separate_gpu_kms_components(void)
++bool msm_separate_gpu_kms_components(struct device *dev, bool is_gpu)
+ {
+-	if (msm_count_gpus() == 0)
++	if (separate_gpu_kms)
+ 		return true;
+ 
+-	switch (separate_gpu_kms) {
+-	case 0:
+-		return false;
+-	case 1:
+-		return true;
+-	default:
+-		return msm_separate_gpu_kms_auto();
++	if (is_gpu) {
++		int gpu_idx = msm_count_gpus(dev->of_node);
++		int num_disp = msm_count_mdp4(NULL) + msm_count_mdss(NULL);
++
++		pr_err("%s: gpu: %u > %u\n", __func__, gpu_idx, num_disp);
++
++		return gpu_idx > num_disp;
++	} else {
++		int num_gpu = msm_count_gpus(NULL);
++		int disp_idx = msm_display_idx(dev);
++
++		pr_err("%s: display: %u > %u\n", __func__, disp_idx, num_gpu);
++
++		return disp_idx > num_gpu;
+ 	}
+ }
+ 
+@@ -1099,8 +1108,7 @@ static int add_gpu_components(struct device *dev,
+ 			      struct device_node *gpu_np,
+ 			      struct component_match **matchptr)
+ {
+-	struct device_node *np __free(device_node) = gpu_np ?
+-		of_node_get(gpu_np) : of_find_matching_node(NULL, msm_gpu_match);
++	struct device_node *np __free(device_node) = of_node_get(gpu_np);
+ 
+ 	if (!np || !msm_gpu_node_present(np))
+ 		return 0;
+@@ -1121,7 +1129,7 @@ static int msm_drm_bind(struct device *dev)
+ 
+ 	if (!priv->kms_init)
+ 		drv = &msm_gpu_driver;
+-	else if (msm_separate_gpu_kms_components())
++	else if (msm_separate_gpu_kms_components(dev, false))
+ 		drv = &msm_kms_driver;
+ 	else
+ 		drv = &msm_driver;
+@@ -1164,10 +1172,27 @@ int msm_drv_probe(struct device *master_dev,
+ 			return ret;
+ 	}
+ 
+-	if (!kms_init || !msm_separate_gpu_kms_components()) {
+-		ret = add_gpu_components(master_dev, gpu_np, &match);
+-		if (ret)
+-			return ret;
++	if (!kms_init || !msm_separate_gpu_kms_components(master_dev, false)) {
++		if (gpu_np) {
++			ret = add_gpu_components(master_dev, gpu_np, &match);
++			if (ret)
++				return ret;
++		} else {
++			int disp_idx = msm_display_idx(master_dev);
++			struct device_node *np;
++
++			/* If we are the display, try adding the matching gpu: */
++			for_each_matching_node (np, msm_gpu_match) {
++				if (disp_idx != msm_count_gpus(np))
++					continue;
++				ret = add_gpu_components(master_dev, np, &match);
++				if (ret)
++					return ret;
++				pr_err("%s: matched: %s + %s\n", __func__,
++					of_node_full_name(master_dev->of_node),
++					of_node_full_name(np));
++			}
++		}
+ 	}
+ 
+ 	/* on all devices that I am aware of, iommu's which can map
+diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
+index b65702ac0140..628eb9965704 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -394,11 +394,11 @@ static inline bool msm_dp_wide_bus_available(const struct msm_dp *dp_display)
+ #ifdef CONFIG_DRM_MSM_MDP4
+ void msm_mdp4_register(void);
+ void msm_mdp4_unregister(void);
+-int msm_count_mdp4(void);
++int msm_count_mdp4(struct device_node *target_np);
+ #else
+ static inline void msm_mdp4_register(void) {}
+ static inline void msm_mdp4_unregister(void) {}
+-static inline int msm_count_mdp4(void) { return 0; }
++static inline int msm_count_mdp4(struct device_node *target_np) { return 0; }
+ #endif
+ 
+ #ifdef CONFIG_DRM_MSM_MDP5
+@@ -420,11 +420,11 @@ static inline void msm_dpu_unregister(void) {}
+ #ifdef CONFIG_DRM_MSM_MDSS
+ void msm_mdss_register(void);
+ void msm_mdss_unregister(void);
+-int msm_count_mdss(void);
++int msm_count_mdss(struct device_node *target_np);
+ #else
+ static inline void msm_mdss_register(void) {}
+ static inline void msm_mdss_unregister(void) {}
+-static inline int msm_count_mdss(void) { return 0; }
++static inline int msm_count_mdss(struct device_node *target_np) { return 0; }
+ #endif
+ 
+ #ifdef CONFIG_DEBUG_FS
+@@ -539,6 +539,6 @@ void msm_kms_shutdown(struct platform_device *pdev);
+ 
+ bool msm_disp_drv_should_bind(struct device *dev, bool dpu_driver);
+ 
+-bool msm_separate_gpu_kms_components(void);
++bool msm_separate_gpu_kms_components(struct device *dev, bool is_gpu);
+ 
+ #endif /* __MSM_DRV_H__ */
+diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
+index fb0261ae9c78..506ae31c5587 100644
+--- a/drivers/gpu/drm/msm/msm_mdss.c
++++ b/drivers/gpu/drm/msm/msm_mdss.c
+@@ -77,14 +77,19 @@ static int msm_mdss_parse_data_bus_icc_path(struct device *dev,
+ 
+ static const struct of_device_id mdss_dt_match[];
+ 
+-int msm_count_mdss(void)
++int msm_count_mdss(struct device_node *target_np)
+ {
+ 	struct device_node *np;
+ 	int count = 0;
+ 
+ 	for_each_matching_node(np, mdss_dt_match) {
+-		if (of_device_is_available(np))
++		if (of_device_is_available(np)) {
+ 			count++;
++			if (target_np == np) {
++				of_node_put(np);
++				return count;
++			}
++		}
+ 	}
+ 
+ 	return count;
+-- 
+2.56.1
 
