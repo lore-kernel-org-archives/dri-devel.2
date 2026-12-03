@@ -2,43 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0648606A32F
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F06C60A2611
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6Oeb9hn
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=adKnALno
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 04E2A112B4A;
-	Thu,  3 Dec 2026 19:34:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87FC3112B4A
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:34:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1F4C24455E;
- Thu,  3 Dec 2026 19:34:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33CC1F000C2;
- Thu,  3 Dec 2026 19:34:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796326491;
- bh=2KwadswVuwdwCHhg5C2+qvSY0FKpQnhbmaNTrt0ICU0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=T6Oeb9hnSE+p6lt2m8rLpLcQxE7XEpR7nsurCzgvCmM9SSpy8n7MJtsLks3eH+LeZ
- yKUichrEgnZIn+TDJZ+qNJTY9h/lucxzotz2AIcu9KW7ZPRhODY2UMN57jFiSiFiNG
- dm3T2RyuYjues4iqTfLZoBvKr+BohQImWdpCn1Vvx79EWiJAUAptfTsOH7DE7+j5zb
- UntofN7EAD5l625A3j3IKB90ueYKRSwZa3B5cX5oQDOvRKKcHFLh14nGppCyQbGMFF
- LxSWmDWdl7e1ZWKOMyipBj+G4skb5+MvuIZwJor800zmaeFE2dd0ymahBhpVKbNsN8
- /HQEWafRasjeA==
-Message-ID: <sashiko-outbox-248521@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/10] i2c: sh_mobile: Terminate DMA before freeing
- bounce buffer in sh_mobile_xfer()
-To: "Lee Jones" <lee@kernel.org>, dri-devel@lists.freedesktop.org
-Cc: media-ci@linuxtv.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261203183214.1939736-4-lee@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
- <20261203183214.1939736-4-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:34:49 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6CF0310EB4C;
+	Thu,  3 Dec 2026 19:36:54 +0000 (UTC)
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
+ [209.85.221.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E7E610E533
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:36:48 +0000 (UTC)
+Received: by mail-wr1-f48.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso174511f8f.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796326606; x=1796931406; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ShKGuKQqO6ogBglLeEd2Yp2eYiG1soB6ULR8U0nVQTk=;
+ b=adKnALno04Rxr+PerEOLFQ2a+y6m5Fnc/ptYOnCIixDHLGU//PAf3SoJJntCiFZe1m
+ QNM5f+/QuT4RdltwDni+35IzfVS4AyvicCRsaHghmbqu9L0lycbUwpalCjtbzW6iwZUD
+ O2mkuQKgHlKD4uNXSb70Toez+JMjHv4OtALKEcJpiPmchrUcSQ7wBO6zSdFo+U4wU4JM
+ DP6U2siqATPiIHJuFyQPCresbyO47nmu2m/0w8RMIUB9mQor5tKyEw5d9VFc1cxoJaWt
+ tfW3R8YTCcJm8LbLETaecmwFaaQHehnxPzSAuWv/D/nIZTWfFBxQogAaDb3XL7mZg5BH
+ l05g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796326606; x=1796931406;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ShKGuKQqO6ogBglLeEd2Yp2eYiG1soB6ULR8U0nVQTk=;
+ b=popoExqJxQk7YCDZbZ0r9TkH6ZsEfvtUfeYxX6Uk77eoDIXhEBxrocTMewrsJXlP9a
+ Y8RmLKRscekmR3Ge3A69nyRemLxjSKL4tftqmhItqj8H0EESwbsvuomCS8K1N0HuLSDt
+ 14jK6UhhqSzphdT8kDsfjirL7Cq7JtF4wYKAKk1CfcmEwT90nvuZOUtYlaZrr+KQmPpI
+ ZoRxEZgCkztLYiEc0W8nlTgcr66U5AzHPYktnq5vs3MsVZE8KdzJXU02ncya/Mf/uJOr
+ ZGBLWCpRL9cMK6Wjdhh8ZxPToduD+q5g1Jot3+2UUWAzLjAiCn+Eaf8KpxEsougXT7ko
+ gZTw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEtKVfNQHStFahVJnHs2IsinirvnKl7nSLXi5MnZg74ZqSsdErFbGRJJ62AgsVKqDrHyNwqn+bromI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/tG2CN4kEgmNLz56PDt5ziXLR2U4rdngrc66BcH8e2sXr6f1eH
+ fZu/24hfB1KuXL3SSCRSWb++58EruWuhkDiwP9j4GdcMu1vZqJyHd589ImZo9yKh/zM=
+X-Gm-Gg: AZFdTZdPZ5dQHnvDqcAbH2YkTYlHO8/H+d3yMrvYe1C/pbEFZ5rNYsIJ5LIqmRhST4c
+ ThS8A2xnPRmzbU38SxtG9px2TlhEwHKFB4MIpjQYV3QL5wXzZFDD2SVYCSbLnSG6jG68AIowldU
+ +rcGnfF1LjZNT00UOKwqottQtVpgvOGb9UPcp71A+u+D/EvhYijHcj0ZibQC+Y1o28tV85zZc3d
+ O14081dVUwC8cSWAuL4nG66tew+p0DabTnFp8pAmKGE6MHBUMH5W/ZeBKsVkYjcQNYQBDlpq+KJ
+ hf8VLfj0ec6r3pGWykcCYTTzOCPjfdQCzue6P4FRdqMTGPNBZ5FyCvDPxN93AVyI+s6cIHzv9ij
+ B8IVxg9mftnyy6SLN1h77LwJZ+HxI8gDZkWXU51d9hvhq645ldKk0dC4EKJVcN3rQeGydx2TAC9
+ NncmWQVXwA50NwdSOkupD8xrAcZ1/t0wtbX2tQ3QqRfjWi11UacJX4yTCx9o3jyIvspgiVpWcwm
+ Hr5POLhCLVHu9x1q4yVHRPCVgCOYg6AzWiQTKaJsN+z1xjDzCyHWZkkgkTwbz6UtP4H+UjrUOes
+ ypWvgs1iUK55z6UkPuKN2m7Sdu4rglfN3WC/NHmtFT86rwfxqw==
+X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id
+ 5b1f17b1804b1-4bb8881c5bdmr890600465e9.20.1796326606421; 
+ Thu, 03 Dec 2026 11:36:46 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 11:36:46 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>, 
+ Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261102140524.1544755-1-zhengxingda@iscas.ac.cn>
+References: <20261102140524.1544755-1-zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v2] drm/panel: ilitek-ili9881c: add Mingjun
+ MJ070BI30IA2
+Message-Id: <179632660581.1541542.3362741527145655634.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:45 +0100
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,80 +90,36 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] i2c: sh_mobile: data race on dma_direction in
-  sh_mobile_i2c_dma_callback()
---
+Hi,
 
-commit c6b6af1c3ce9c1df00cdd2b1dc80f991c809d4d9
-Author: Lee Jones <lee@kernel.org>
+On Mon, 02 Nov 2026 22:05:24 +0800, Icenowy Zheng wrote:
+> Mingjun MJ070BI30IA2 is a 7" MIPI DSI LCD panel used by Lichee Console
+> 4A, with a initialization sequence matching the pattern of Ilitek
+> ILI9881C driver chip.
+> 
+> Add it to the driver for ILI9881C-based panels.
+> 
+> As the sequence provided by Sipeed is captured with a logic analyzer,
+> some values are obviously wrong and I patched them with other panels'
+> sequence as reference. This fixes a weird problem that the liquid
+> crystal gets DC polarized when the panel enters sleep mode, and I am
+> grateful to Sashiko for pointing this out.
+> 
+> [...]
 
-i2c: sh_mobile: Terminate DMA before freeing bounce buffer in sh_mobile_xfe=
-r()
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
 
-This commit terminates and synchronizes any active DMA channel in
-sh_mobile_xfer() before freeing the bounce buffer with
-i2c_put_dma_safe_msg_buf().  It also selects the DMA channel from
-pd->msg->flags, re-checks pd->dma_direction after dmaengine_terminate_sync(=
-),
-and reorders sh_mobile_i2c_dma_callback().
+[1/1] drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/86808ff9b455051f8f9d1191a0ef6ca12ebfb4d2
 
-> diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-=
-sh_mobile.c
-> index 0d10742a8ec0c..d7aa710767c75 100644
-> --- a/drivers/i2c/busses/i2c-sh_mobile.c
-> +++ b/drivers/i2c/busses/i2c-sh_mobile.c
+-- 
+Neil
 
-[ ... ]
-
-> @@ -462,11 +467,10 @@ static void sh_mobile_i2c_dma_callback(void *data)
->  {
->  	struct sh_mobile_i2c_data *pd =3D data;
-> =20
-> -	sh_mobile_i2c_cleanup_dma(pd, false);
->  	pd->pos =3D pd->msg->len;
->  	pd->stop_after_dma =3D true;
-> -
->  	iic_set_clr(pd, ICIC, 0, ICIC_TDMAE | ICIC_RDMAE);
-> +	sh_mobile_i2c_cleanup_dma(pd, false);
->  }
-
-[Severity: Low]
-Does moving sh_mobile_i2c_cleanup_dma() after iic_set_clr() introduce a data
-race on pd->dma_direction?
-
-Clearing ICIC_TDMAE and ICIC_RDMAE unmasks the I2C hardware interrupt before
-dma_unmap_single() and the store to pd->dma_direction complete:
-
-CPU0 (DMAC threaded IRQ)          CPU1 (<hardirq>)
-sh_mobile_i2c_dma_callback()
-  iic_set_clr(pd, ICIC, 0, ...)
-  sh_mobile_i2c_cleanup_dma()     sh_mobile_i2c_isr()
-    dma_unmap_single(...)
-    pd->dma_direction =3D DMA_NONE    if (pd->dma_direction =3D=3D ...)
-                                    <-- data race
-
-sh_mobile_i2c_isr() reads pd->dma_direction unconditionally without locking
-or READ_ONCE(), triggering a KCSAN data race on every normal DMA completion.
-It can also wake sh_mobile_xfer() before dma_unmap_single() finishes, forci=
-ng
-dmaengine_terminate_sync() to wait on the callback.
-
-Calling sh_mobile_i2c_cleanup_dma(pd, false) after setting pd->pos and
-pd->stop_after_dma, but before iic_set_clr(), avoids both the data race and
-the premature wakeup.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203183214.1939=
-736-1-lee@kernel.org?part=3D3
