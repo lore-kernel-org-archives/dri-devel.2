@@ -2,61 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29883606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742F3606A335
 	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lKO+zuCi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LLoQuK7Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D89A112BE4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EB70112BE6;
 	Thu,  3 Dec 2026 20:24:51 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C53AB112BCF;
- Thu,  3 Dec 2026 20:24:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3E2B112BBA;
+ Thu,  3 Dec 2026 20:24:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796329470; x=1827865470;
+ t=1796329476; x=1827865476;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=sbxCVIdHxv6eF+oMmh8fMJdT+SNVTOGIZa5lJzjrDbk=;
- b=lKO+zuCiXQ2eP0CndMX5mgNzNvxJecNAAeIdsH+Uz5FjucEYQF5q/tnG
- xQWBB/P176F9a5Y8A9w6NAHOnIb+QHUdCex4oH5jngFMsv2NDjcmrcTa7
- iyRFdWd1Tjiv1Y5VhEbskC0+42ggahlMSQMZC3RfYe61EehLimoCNRO5V
- 3nSGcAhr7HBmvScc8Y67tODIWEbQhxNiVDQAk8kT9FbyLV7hj16nm6vcG
- qhlIHULP/j2tWOAcZWhTeuE5DsG1iRv4rHLb9mpUGwVIRHqAyoyv/Tik5
- Mw4/XWvAJQNq+oyTeB9nTDWbCdXwbBh576lnRzBDwPQeU40h8n3j+VMx5 g==;
-X-CSE-ConnectionGUID: gt9yg5DCT1a4epXCW+kyjw==
-X-CSE-MsgGUID: HgCo0tRET/+iMm7NIqYZQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351217"
+ bh=3L2WxNotMK4S/tmQTC69ru34tur8jmgsL2GLTLPjMg8=;
+ b=LLoQuK7ZT/VS2CwT0DZjpoGsurAw+16EmMZNfKQ2ZxeD4qFcXpjWN99F
+ NdGtJqsCOaznuj9QxZpvHcbfIUYWN4VZcA9qQXLUJNPRytfNG6AAfTout
+ aTJW/wxSHsBCQpkJPgg4Zdb9iwXw7Yrd/kK7LJVxYpEtgavZgNN7PLrt2
+ XEFAIzFy9969rIhUQuBbReYPqJSd8uaP3P+B6Yqd8X4uwboUzWJpdET6n
+ AzdM9UpIsd3u3fw0MV3Dm/bZYwPcREuYiemGdOackHBdmujK3yVI/BcJQ
+ 2EHCkU97xQi6A0etS11VXqNBudzuCw0Mbl3pHM7os3f79IvzR5UlkxRhE w==;
+X-CSE-ConnectionGUID: n1czxN2fST+jSRfOBy9ZmA==
+X-CSE-MsgGUID: 8M1iIp1hTli4puQlOoRMZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351260"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351217"
+   d="scan'208";a="5351260"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:24:07 -0800
-X-CSE-ConnectionGUID: ioqH76D0RzOOhlP6TZpaOQ==
-X-CSE-MsgGUID: V38VtY0+S828dAj3Tv4LYA==
+ 03 Dec 2026 12:24:09 -0800
+X-CSE-ConnectionGUID: wRKw8frXTbecNgYNoa518w==
+X-CSE-MsgGUID: R/RRt1gwSnWk/CUURHg1kw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862524"
+   d="scan'208";a="15862545"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:24:07 -0800
+ 03 Dec 2026 12:24:08 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
 Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v6 29/35] drm/xe: Add per-device dependency scheduler for IOVA
- defrag finalize
-Date: Thu,  3 Dec 2026 12:23:46 -0800
-Message-Id: <20261203202352.4153159-30-matthew.brost@intel.com>
+Subject: [PATCH v6 34/35] drm/xe: Add bo_defrag debugfs entry
+Date: Thu,  3 Dec 2026 12:23:51 -0800
+Message-Id: <20261203202352.4153159-35-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
 References: <20261203202352.4153159-1-matthew.brost@intel.com>
@@ -78,118 +73,186 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A future patch performs the destination DMA mapping of a defrag move in
-two stages when the BO is IOVA mapped: a temporary contiguous mapping of
-just that changed pages used for the GPU copy, followed by a post-copy
-finalize step that tears that mapping down and links the new backing
-into the (transferred) IOVA reservation. The finalize step must run only
-after the GPU copy it depends on has completed, so it is dispatched as
-an xe_dep_job.
+Add a bo_defrag debugfs file to inspect the state of the BO
+defragmentation worker. It reports whether defrag is supported, the
+beneficial page order, the per-run size limit, the current (possibly
+backed-off) worker interval along with its default and maximum, whether
+the worker is pending (and when it will next run), running or idle, and
+the number of BOs on the defrag list.
 
-Add a per-device xe_dep_scheduler dedicated to these finalize jobs,
-created in xe_bo_defrag_init() (after the migrate contexts are up) and
-torn down in xe_bo_defrag_fini(). No users yet; the job itself is added
-in a later patch.
+Each BO on the defrag list is then printed with its size, the number of
+bytes still backed below the beneficial order (the bytes a defrag move
+would reallocate) and whether it still needs defrag, followed by totals.
 
-v4:
- -Gate dep scheduler creation on use_dma_iommu (Niranjana)
+A reference to each listed BO is taken under the defrag list lock and
+the BO is then locked to sample its backing, as the tt can be torn down
+while the BO is still on the list. The per-BO output is therefore a
+best-effort snapshot.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 18 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_device_types.h | 10 ++++++++++
- 2 files changed, 28 insertions(+)
+ drivers/gpu/drm/xe/xe_bo.c      | 97 +++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.h      |  1 +
+ drivers/gpu/drm/xe/xe_debugfs.c |  9 +++
+ 3 files changed, 107 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 06922c386c28..aeb633c2bdf5 100644
+index d5d27727c910..a6b687042107 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -28,6 +28,7 @@
- #include <trace/events/gpu_mem.h>
- 
- #include "xe_device.h"
-+#include "xe_dep_scheduler.h"
- #include "xe_dma_buf.h"
- #include "xe_drm_client.h"
- #include "xe_ggtt.h"
-@@ -1539,6 +1540,10 @@ static void xe_bo_defrag_fini(void *arg)
- 	struct xe_device *xe = arg;
- 
- 	disable_delayed_work_sync(&xe->mem.defrag.worker);
-+	if (xe->mem.defrag.iova_sched) {
-+		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
-+		xe->mem.defrag.iova_sched = NULL;
-+	}
+@@ -2476,6 +2476,103 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ 		xe_bo_defrag_remove(bo);
  }
  
- /**
-@@ -1578,6 +1583,19 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
-  */
- int xe_bo_defrag_init(struct xe_device *xe)
- {
-+	if (use_dma_iommu(xe->drm.dev)) {
-+		struct xe_dep_scheduler *iova_sched;
++/**
++ * xe_bo_defrag_print() - Print the BO defragmentation state
++ * @xe: xe device instance
++ * @p: The drm_printer to print to
++ *
++ * Print the defrag worker configuration and state, followed by each BO on the
++ * defrag list with its size and the bytes still backed below the beneficial
++ * order (i.e. the bytes a defrag move would reallocate). A reference to each
++ * listed BO is taken under the list lock and the BO is then locked to sample
++ * its backing, so the per-BO output is a best-effort snapshot.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p)
++{
++	struct delayed_work *dwork = &xe->mem.defrag.worker;
++	u64 total_size = 0, total_subopt = 0;
++	unsigned int count = 0, nr = 0, i;
++	unsigned int interval_ms;
++	struct xe_bo **bos, *bo;
++	int err = 0;
 +
-+#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
-+		iova_sched = xe_dep_scheduler_create(xe, NULL, "xe_iova_defrag",
-+						     XE_BO_MAX_IOVA_DEFRAG_JOBS);
-+#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
-+		if (IS_ERR(iova_sched))
-+			return PTR_ERR(iova_sched);
++	drm_printf(p, "supported: %s\n",
++		   str_yes_no(xe_bo_defrag_supported(xe)));
++	if (!xe_bo_defrag_supported(xe))
++		return 0;
 +
-+		xe->mem.defrag.iova_sched = iova_sched;
++	scoped_guard(spinlock, &xe->mem.defrag.lock) {
++		interval_ms = xe->mem.defrag.interval_ms;
++		list_for_each_entry(bo, &xe->mem.defrag.list, defrag_link)
++			count++;
 +	}
 +
- 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
++	drm_printf(p, "beneficial_order: %u\n",
++		   ttm_pool_prealloc_order(&xe->ttm.pool));
++	drm_printf(p, "size_limit: %llu\n", (u64)XE_BO_DEFRAG_SIZE_LIMIT);
++	drm_printf(p, "interval_ms: %u (default %u, max %u)\n", interval_ms,
++		   XE_BO_DEFRAG_INTERVAL_MS, XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	if (delayed_work_pending(dwork)) {
++		long delay = (long)(READ_ONCE(dwork->timer.expires) - jiffies);
++
++		drm_printf(p, "worker: pending, next run in %u ms\n",
++			   jiffies_to_msecs(max(delay, 0L)));
++	} else {
++		drm_printf(p, "worker: %s\n",
++			   work_busy(&dwork->work) ? "running" : "idle");
++	}
++	drm_printf(p, "list_count: %u\n", count);
++	if (!count)
++		return 0;
++
++	bos = kvmalloc_array(count, sizeof(*bos), GFP_KERNEL);
++	if (!bos)
++		return -ENOMEM;
++
++	/* The list may have changed while unlocked; snapshot at most @count. */
++	scoped_guard(spinlock, &xe->mem.defrag.lock) {
++		list_for_each_entry(bo, &xe->mem.defrag.list, defrag_link) {
++			if (nr == count)
++				break;
++			bos[nr] = xe_bo_get_unless_zero(bo);
++			if (bos[nr])
++				nr++;
++		}
++	}
++
++	for (i = 0; i < nr; i++) {
++		u64 size, subopt = 0;
++		bool needs;
++
++		bo = bos[i];
++		if (!err)
++			err = xe_bo_lock(bo, true);
++		if (!err) {
++			size = xe_bo_size(bo);
++			if (bo->ttm.ttm)
++				subopt = (u64)ttm_tt_suboptimal_pages(bo->ttm.ttm) <<
++					PAGE_SHIFT;
++			needs = xe_bo_needs_defrag(bo);
++			xe_bo_unlock(bo);
++
++			drm_printf(p, "  bo[%u] %p: size=%llu suboptimal=%llu needs_defrag=%s\n",
++				   i, bo, size, subopt, str_yes_no(needs));
++			total_size += size;
++			total_subopt += subopt;
++		}
++		xe_bo_put(bo);
++	}
++	kvfree(bos);
++
++	if (!err)
++		drm_printf(p, "total: bos=%u size=%llu suboptimal=%llu\n",
++			   nr, total_size, total_subopt);
++
++	return err;
++}
++
+ /*
+  * Attempt to defragment a single BO by forcing a move that reallocates its
+  * backing at the device's beneficial order. @budget bounds how many bytes of
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 871d1aa1425c..28325341b4d1 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -241,6 +241,7 @@ int xe_bo_defrag_init(struct xe_device *xe);
+ void xe_bo_defrag_suspend(struct xe_device *xe);
+ void xe_bo_defrag_resume(struct xe_device *xe);
+ void xe_bo_defrag_kick(struct xe_device *xe);
++int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p);
+ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 		   struct drm_exec *exec);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
+index f82ae37a0a75..51ef2ca2166d 100644
+--- a/drivers/gpu/drm/xe/xe_debugfs.c
++++ b/drivers/gpu/drm/xe/xe_debugfs.c
+@@ -372,11 +372,20 @@ static int dma_mapped_pages_show(struct seq_file *m, void *data)
  }
+ DEFINE_SHOW_ATTRIBUTE(dma_mapped_pages);
  
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 1c3f4b5c9232..90ab7288f8fe 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -42,6 +42,7 @@
++static int bo_defrag(struct seq_file *m, void *data)
++{
++	struct xe_device *xe = node_to_xe(m->private);
++	struct drm_printer p = drm_seq_file_printer(m);
++
++	return xe_bo_defrag_print(xe, &p);
++}
++
+ static const struct drm_info_list debugfs_list[] = {
+ 	{"info", info, 0},
+ 	{ .name = "sriov_info", .show = sriov_info, },
+ 	{ .name = "workarounds", .show = workaround_info, },
+ 	{ .name = "pagefault_info", .show = pagefault_info, },
++	{ .name = "bo_defrag", .show = bo_defrag, },
+ };
  
- struct drm_pagemap_shrinker;
- struct intel_display;
-+struct xe_dep_scheduler;
- struct intel_dg_nvm_dev;
- struct xe_cpu_bind;
- struct xe_ggtt;
-@@ -356,6 +357,15 @@ struct xe_device {
- 			 * not be queued. Protected by @mem.defrag.lock.
- 			 */
- 			bool suspended;
-+			/**
-+			 * @mem.defrag.iova_sched: Dependency scheduler used to
-+			 * run the post-copy IOVA finalize job for defrag moves
-+			 * of IOVA-mapped BOs. The job tears down the temporary
-+			 * copy-step IOVA mapping and links the new backing into
-+			 * the (transferred) reservation once the GPU copy that
-+			 * its dependencies gate has completed.
-+			 */
-+			struct xe_dep_scheduler *iova_sched;
- 		} defrag;
- 	} mem;
- 
+ static const struct drm_info_list pcode_info_debugfs[] = {
 -- 
 2.34.1
 
