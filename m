@@ -2,129 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DDA606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3267606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MpIGZsAx
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UD09ITDd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 88E8E11279C;
-	Thu,  3 Dec 2026 10:40:47 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012049.outbound.protection.outlook.com [52.101.43.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 03F0911279F
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:40:41 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=StQc5FsVj8N12JfW98t76uBnQE26d+n9nKjuJaM2+AYYCNnT+mY65GaeMSoU9OCgx//a+I9ln9V7FZ9duOybQ6gj5KXj0LdWVxRhSWS+bHK8rqS3YzoNXW8xkokqi9iyV8kLnyuaZct66U0HptxzhJ5fq5fq3zyPdxHtIjQuv9kohkGBbbUjf2YyxzDzQZIYWHGdjeIefFajOeGy0QkIWWff2PDKWjQGwIcfAhdASMf22rAKS07U3qGE9rwFOUWipb9lHVuULIjdmfRhCghbeTW2kqt5Vc0gS0/eaIxcotjR98Rbb/U0kX9r7Ry2UfSvB1vP3pwndtPkCMJIZ+CqSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uLUmx7IUaP0fIHMOUdBwxP71D+SeaJrdHBpJhyfq628=;
- b=xlkihrnZ0puIHchfBMMcj9GbZuZBGifhoNrEyTq2vdIKXP7SzkDrXhs7DCX1Uv8LTIL/YJgBSirq6h1CzsPc1paRNsspylfpC6yUfiUsb0vp6J0u+Rel2Mi0DtTSOAtHjq7yEmaBH9LmWAo7efjkpaqOFbdkVWplUjnJS76MoHt3rhN2rYazbntd2s3NqEcArKf3VK2K6X43SXmeAkv7Xvjaoq9i+BXN4PzZeOvQXe+7wiUaJuqX1XhxSKh1oBOKBc0VumyJ1beZruXPYp6LquU/yvhMTEWf0C6MorJryXhN8nDuyhoBlUV9leangr66LzwMV8KsumDICpdtnKoJVw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uLUmx7IUaP0fIHMOUdBwxP71D+SeaJrdHBpJhyfq628=;
- b=MpIGZsAxw7hTCW5Ab+M/Ozt4noUjbrDlCsZzjzqB18rWMHU/6g3keYPKyycdwxEPoHa8BrvdRgGnKbrfw21EtOLcj1v6T2WXYprUMGgKjCed7TPjYiaLJrjddWwc/kYO0hp4hwwuiqDg19aBNynMpqwKuN56bfD/Ehqg/3j61MSJzf7eDPqzl7yNz747toeFT5DG0oANfuON3f2GesSXRMtCOQTO2N2ypxca36E02CXN2HiBdL4jO5MuD3MQ88D+OfABjRVuL76C8KuxW56W8NcI73n8zUZqmg/c+e2LC2L+KMXsJ9n5lVFh0M3FhhIDNbmiTVJbzc3x4gN17wBnNw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
- by PH8PR12MB6748.namprd12.prod.outlook.com (2603:10b6:510:1c4::5)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 10:40:25 +0000
-Received: from PH7PR12MB6858.namprd12.prod.outlook.com
- ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
- ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 10:40:25 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 19:40:22 +0900
-Message-Id: <DNB189L6ZNPY.23ATW1K70PKZO@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
- <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 7/7] gpu: nova-core: gsp: add the load-and-execute
- event dispatcher
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-References: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
- <20261202-falcon-v2-7-33ed73a20796@nvidia.com>
-In-Reply-To: <20261202-falcon-v2-7-33ed73a20796@nvidia.com>
-X-ClientProxiedBy: TY6PR01CA0040.jpnprd01.prod.outlook.com
- (2603:1096:405:3bd::16) To PH7PR12MB6858.namprd12.prod.outlook.com
- (2603:10b6:510:1b4::20)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33FCC112797;
+	Thu,  3 Dec 2026 10:41:30 +0000 (UTC)
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
+ [209.85.128.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B9641127BB
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:41:23 +0000 (UTC)
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so116969795e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:41:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796294482; cv=none;
+ d=google.com; s=arc-20260327;
+ b=YhkGVGhbnL7XDtHMuVJt3vay2S8LWkxXTfdCjMEHrO7B5p+jl79ABntrFHZbLZOVuK
+ Y0gZk75O4xYZlNoanczbfnBrN+DFnpcFHjpnDyqY2phm23o+/Wd4fmEQlNFWCSq+PLho
+ DLh10UK4kmBKyA8jWRM0BMJBo2lmD1264f+k8r3JMZBflo8iu3Vm7qVOL716yegVz+CA
+ AHQ/Gj/2MLg+MRDoGwwga4z/k6D6RInGmURT1j+iawXojXeVVsztKwseUtBB3gl/n6Fo
+ WxWkWc2YtYVYYuG5hbehdoSPq0SJ6ypDmcXZAsMc3c4+wfgc0rPgHovtLEb3oqWFBXmi
+ zwQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=IsHc2HG9+ow9MHD0ZqzIMkTs2dhvfegWbdoErc/xVpc=;
+ fh=FRat0R2s7SNNmL6BY7iQtq07LHOC5XYsNtmIMuXrcRk=;
+ b=g55BbStqxno/Jn4+lrFnfa1e3DArbBEeG3Vb0phfUM8eWUhmi93LOdc9cz0DfPjqAX
+ FzwpzZObcKU5jrt6BgFpNVRaxycDbT6IM2/H5c5McROz9Yt5y6eDcyPkxMOSmZ4scTfO
+ wsCpBWsflMF5uuEgehMsvvlCn2YHxssypNjzMgu/X2LD98jTlPv325UG1LPdZcoSaqQl
+ QpextH7Z3JJ2AwCsaw6xRWMTXxxBdTf864BGLxfaGd+2blX7i3AyItTFz3rcCbIWXsFv
+ lm4630Ler0M/8qSnuWXD1OWZzFXTPTxIPf/3gbxXWteKA6T1nzEP9WJKPFORibftFp/u
+ UDRA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796294482; x=1796899282;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=IsHc2HG9+ow9MHD0ZqzIMkTs2dhvfegWbdoErc/xVpc=;
+ b=UD09ITDdLrPNe9gYYOWiebx6wkolnFTeyoQCijChSb9YrtiegsxmfeG71w8ZSBgeRD
+ yRCsrkdkwc066ux6gnFyhoRPzM9BEy8ot0L4XCGv09m9NLRqipFCqwKg1+arOUjKJfx1
+ qmpYIZKt+yxm/gJ33+nbkpiNGKTODJtvsBICD6z5JovBYOfCmu2kAVB2aD9qjZzcGC59
+ KKVMxI4KEtYzmBE0JJe9bbKcrgIL0wj6jtHSuNnvdkoPgvp4oZP0K0CbU+JIsKG+KWnr
+ A/t4LO6d40sD2f6G+83+yfX+P8X2RuVi1Kahwo+PQAVgtpQYe8A+SN8/Tvaa8Nz99cVF
+ 0ROg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796294482; x=1796899282;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=IsHc2HG9+ow9MHD0ZqzIMkTs2dhvfegWbdoErc/xVpc=;
+ b=IhniZFki9Qaoy41fQN08HI4X7a7d36l6elLyWri4KzarvvVzg/GxzvPG8ur9YnX7xE
+ djzsZ9R/DeH7uNo28YWc4hdW9xqtIKcvJCYTH4WcCVCaFal4nT1l7vb8WgKp6o320hfB
+ SIycwNkWW6qGulxo1axdN3vK6v0Fin5vbwmXUODTPX7oaB88867nHgaQi0iKaQm2B3HY
+ QlYHwJTPd+ncjWzaXHMHW4dWcFVAYgxJUP4T7JnPi7jJP3GzWvNuXmbdoRqBbWKQRB6Y
+ yPMk06A0tbLST5YPTw1+GFtfclVe3902ReQdzDsaO7GkKdaaKSG7fhmKEA8MrC+Q0AVV
+ 2I8w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEFpvnqTnUMJkb80Q3b/NislhRK/lGZ82Hos7BG4ctfoBPslAtu6GXbSHO4ExUYy13ViJj+C2ozftI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z97ibQ3BEbJESWdfZGDROjPWkv+MG7TVOgkitTisy2XJIXb8w/l
+ Oi08VdwzJpFENk51D3sRdjpOrI0oYg09mPjtgWC6QtPANoB9UdbADiWWzpomZCwZgOiQhvrs9K/
+ nv9Udl0cZKRvLz0/Q7b3Ka6Lls76oXz3S30k35b17
+X-Gm-Gg: AZFdTZdmA1OHS5e2npK6w/NMB1MQp69cBj/ruLYIA1YkGL3svAxrJJo4aIe02jxY/I2
+ XChETkP6zeZgjwoCETGxCsPKQ+CssfP/qFwbkhSk54wcaJu0zgbaiIw8d6Vuqi+SZiobkUynZHU
+ j5G0rvJcXhHuK8ZKrBHsTI0FKg+m0DuLz9LO3k70ezdy/+BotQWiDsxlRzVSwsYh07nspnAgL33
+ 5d2wzKW3bBg4B5rG5+MIcxfjGKaSUr62ELYB8laCJhH3EIdOxOl6Y5kJQpU1uQRiA/wLIWn1s7I
+ XgH350ffsbJdOzOEuig+wdxDvakq78VL5yrExGm5Nzz7WAE+JrYxj7o0Rs0DwYMyDMu0fVzli23
+ GtMOK8Fs9qQXS9zOZIMEeluZ2i0UEc5CpIIDfUxjOvel4wCQNB4I96wz2uZlesuMAzLE0ZzNR/3
+ V0W0cOwRM6xAu8
+X-Received: by 2002:a05:600c:1546:b0:4a1:fc98:1cb1 with SMTP id
+ 5b1f17b1804b1-4bb887c2cb0mr926554915e9.2.1796294481033; Thu, 03 Dec 2026
+ 02:41:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|PH8PR12MB6748:EE_
-X-MS-Office365-Filtering-Correlation-Id: b47d5032-3f27-49ae-32d0-08df5129d6c2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|10070799003|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: Uba2klx6r74GE+WVPAC9QBJubXIbCcfUUiygIzzLX0F7WDt/hcPzaCCJBWxnKm20el3liOAaThvwrdsDZWoS2AnG6Kr3fjQXROJ1M6Pv8Yz40LCoIXVfhKQ8dbrBwAeVPgVKpnOqbIgowXqoAsDui5RPu/FXImfRRaWtswx+MPrToo3rDLiqJoVKue9g+jM3AUCtE1PZ5TAkPf/+3u+7zxgbhXlBT8w6609sg95N9wt08vi4P2rVWVUo4fNGwJad7Z4jfxB0kufKVU3Lpseu+afTuLUyzfXlSbwKR32Fegpsaat8I+M2irC9JxVi39DapGdJoHi/ITW+MdFg8/e9BwCklSYN413zQdwlBPIsV+OMoW8M0fLztBEox8c9Eh2WtUeaOF9t8Sr5J05gMtlSqFCKGjR/tzh6d37rdp04UzwuSApFSyHCU68wsVJnYbhKtaJjzBMuvaoI2n76bxjTE+lBRIiuzuZiNEsZsxd+m5ecf62Sn3URjphJnyLlK/3s7tyKmExTlCpuxXvq2n/U6tREru+cCj6I6YkmE0QzYyJdwYAYqpRXl3RCCMSNIVElRSmhyyJ0dEx4XhPmzQd6KxnuKlH6njmlHgLWCuWFvP3vDvstOztnD1ywZBo+i9Q2BkUvst+VFdSlqfJy1Qf/9XQwY/4whCrDe4Kc16t3C10=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB6858.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(10070799003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(11063799006)(4143699003)(6133799003)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QS9FWXlZM0lFL2Vxb3planU1OGhQMnEyNU9KU25jUmo4WmhCSjV2dS9KTnQ1?=
- =?utf-8?B?cjZubDE1Y05HMVlyNCtObTUxN3dxU29ZWkRUaTNsL3FFNmkwbktJSXd0Zkg3?=
- =?utf-8?B?RjdmUzlqSFN0VEkzQUV2Y0FpOExReHVOSmhVNWFOYWZmdzZpS2RuWEd6Vjhh?=
- =?utf-8?B?empadXh0ZHhLKzUwRmR5dGttdDRHZUdWNk5vUE9QTjNlNzk0b2RqeERDeGJ5?=
- =?utf-8?B?WXJwbCtLUkZRelBoZ254dDlrcWM1cHM1T09FQTlHcngrVkluZGdVNWRuSlBP?=
- =?utf-8?B?ZEQ1Q21JTDJlanJ6eEVTVm4xd3E0ZzFuZm5rV3FCNTJ2UGdNcEVvRjVLWnYv?=
- =?utf-8?B?dXVQaWZybnJ2a3g1RVFiUVJSYzNOdlNXbjlnQk9FU3IycFQ0WVpSZ3RqV0Uv?=
- =?utf-8?B?Wk52YUsvZVBsZ1BkSEdCWDlwZTlWRDVXQUdVaWQ2aTlwc3JPdWNqSDVRZGI1?=
- =?utf-8?B?ZVpVMTRwSk5xMW1XMG00RFJYK09XOHIyeUU4NEJFT0xHUGRzeHdrNlRuTUlq?=
- =?utf-8?B?UGoyaW4wL2tCWkllRTZmcUZnZ3RyQkp2d0dGU1NucHlmd1dRai95NXROSW16?=
- =?utf-8?B?VXZoZm1OdzdGVXNnbWxac2NKN1lTdGZXdUlLVGxWeUNpdW9QUEVSay94ZkNU?=
- =?utf-8?B?Z3hTKzgrT0FmSHJEMm11SkpZVzZ6Z0dhSmxSNmZXN2RoQ01lenZIdFJjM2dW?=
- =?utf-8?B?NW00MHA1a3Y4UTZsUjNXcExkWk14V2podUlnZzJncStpdUJLc0dyQW4vSlJy?=
- =?utf-8?B?RFh5Y05tL2Q3dEh6cFptaGhwOTFvM3hlQmhCbHVBMTV3Vnl3YjJaYXBIcHpl?=
- =?utf-8?B?aVM0bzBHSm1ORTgvVUpBWkErVnVMd1Y1dWVhN0tCNEVUbURCRlpCWWk4UHpn?=
- =?utf-8?B?VEZOZWRZWDdYcjJqVm1qaCtpVnFNVGgzWDZNaUd6cEVBb3NqK1VDazVLbitP?=
- =?utf-8?B?aExXMDF0Z2ZRd0JFcjZBbngvK3FEcFVOa0JTek9kSHpNT3BVSlR6VmZCekh2?=
- =?utf-8?B?b2t4WFU3Ry9nNXB2VVBBRU51cCs1Q2N3Q3RwUnk2WUpseTk0K3lNMldleEFI?=
- =?utf-8?B?a2FabDhuOW9wbE5DZTNQUllCQWYxQ1hQcm5VZEVzNDRrMkJLUWxnaWdZdnA4?=
- =?utf-8?B?VkNJMHIweEN2Y2IrTFFieFhnMTI3aVhZeGt5Nkxnc004SlhSTmFQeWVHWTNV?=
- =?utf-8?B?SyszZ0oydnovaWc3VW9NQmtEYjhyOHU3WTY2cm1ZWkQyekY3L1NtaVZwVjU0?=
- =?utf-8?B?bjJJRHBxcFROai9mTVp6NXI1aUV5NTJ2MjRZeU1NZjI5ZE0wZTY0NWxSWk5F?=
- =?utf-8?B?WHpDeEZLVzhrZmtNN0t3czNnclN5RUwrNlhVRnh3TCtmcjhzNnk5U3R4UDgw?=
- =?utf-8?B?bndGVjJRTThCZHZmSUZUOTRIbFpUbUFTWDNrSFI0YnBIckRPc1FQWUluUFA5?=
- =?utf-8?B?K0ExMFJGZmsxajg0QUtseW85VkthS1BKQ2k5TWRwUmttRlBBV2h1RW9hTUhZ?=
- =?utf-8?B?TVJIQnpBS25DUjk1bGhLd3Q1TG5vMzhPNkdnekFnVC82S1ZvQmMrK1BYTUcx?=
- =?utf-8?B?eXllVno5Q2ExNmw2cXNXbXBrS1czcUR0Z1VOY3F4RlNEQ0hIWWNoTUpBVWtL?=
- =?utf-8?B?eXNmRnl1TEJnRTNYeW4zUUcrV0xjMHdWYXp6YUYvc3lTQ2NKRCswMTJPYzdP?=
- =?utf-8?B?aTluSTlhRS9xckNtSS8wSkU0Qit5cHM2ZXFPOHI1QmpSODY5SzZmZWJPdjM0?=
- =?utf-8?B?R3lIQUdQWjhmL3NIL1oveFhxN1ZZaEkrS0FldUt6V1p2RWg1amlGNlExNERy?=
- =?utf-8?B?T21LNFpsVFVaekI0VlNxRTR5cTVyZkFHZk5SVElOYWwvWE0rL3BScWtzQ05q?=
- =?utf-8?B?cXhDR3gxVWw5TldTSXd3Tmc1T3pndVJZN2ozaG1sUlBBVy84cVo4RXc3V2JN?=
- =?utf-8?B?eS9GZlhXZVhOWllIMGZRUXZySUxVSW1CTlFXOTN0enJyekVvYjlXV1ErQS9C?=
- =?utf-8?B?ZkZkOXArL3ZsLy9IVUxhRlE3eldmTnl5RVFUVmNKOXB5N3NFcVZBWFJBRUJx?=
- =?utf-8?B?Q1NNNkFZaWxTQU82d013OHBrc1gwOC84SGtQSXhwb2VzeVUwZmFQMEdnVytH?=
- =?utf-8?B?ZkhKSmFWeVhYaHJnWFRXbVVPb1JsV1hOSUJjOEp5eWJ1R2RoWVhKWEprb3l5?=
- =?utf-8?B?N0psZVFBOE1oaGRXUUt2Z0N3LzRhS01renEvTGMzUHA2SEoveWxJV3VnSGU2?=
- =?utf-8?B?RlNqeG0wVUtsbzF5K2hJUW9aNEV3a3RPZG4xYnozcGpHbDR1d1FjekNnbS84?=
- =?utf-8?B?YVBoUENNNHdlV2ZIVTgrRVFNeEtWbWxaTExPb0NxSEZ3U3k3U3AyRnNkUVFx?=
- =?utf-8?Q?aELezu+7r9lPBe/5gPL5Hu6iRmfUsfwJUixdGW4WM4sn/?=
-X-MS-Exchange-AntiSpam-MessageData-1: 8k9Wf9yPZF3Y1w==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b47d5032-3f27-49ae-32d0-08df5129d6c2
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:40:25.0228 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JCI++k0p7zm1UjKywFpFYNukEAnceoISZlXm/ep5H+4jJ7KyWuK6wsOP5VaY7Uhv8qOO1FGuKIOpvdxoOPmQeg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6748
+References: <20261202113914.1660411-2-phasta@kernel.org>
+ <20261202113914.1660411-3-phasta@kernel.org>
+ <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
+ <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+In-Reply-To: <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Thu, 3 Dec 2026 11:41:06 +0100
+X-Gm-Features: Aa3M54pj3syk9rt4KVw4urPlL9sVDLovY2QfvTpLAqc_dAhfiJKYwI68X9JjUZ8
+Message-ID: <CAH5fLggdaY3dYi3z4N6Woc3sY8f7AuL-BDVag-UqB4d2=OOgfA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
+To: phasta@kernel.org
+Cc: Gary Guo <gary@garyguo.net>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, 
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Matthew Brost <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, "Paul E. McKenney" <paulmck@kernel.org>, 
+ Frederic Weisbecker <frederic@kernel.org>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+ Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Lai Jiangshan <jiangshanlai@gmail.com>, 
+ Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, 
+ "Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Yuvan Shen <yuvi.shen@outlook.com>, rust-for-linux@vger.kernel.org, 
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ rcu@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,36 +129,74 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 2, 2026 at 9:06 PM JST, Eliot Courtney wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
+On Thu, Dec 3, 2026 at 11:26=E2=80=AFAM Philipp Stanner <phasta@mailbox.org=
+> wrote:
 >
-> The two load-and-execute events of the r000 boot protocol arrive as GMC
-> events, and the command ID of a GMC event names its kind. Nova-core has
-> a handler for each of the two events, and no code that selects the
-> handler from the command ID.
+> On Wed, 2026-12-02 at 17:06 +0000, Gary Guo wrote:
+> > On Wed Dec 2, 2026 at 11:39 AM GMT, Philipp Stanner wrote:
+> > > Currently, Rust's RCU abstractions only provide a full
+> > > synchronize_rcu(). Many users, however, only want to wait for one gra=
+ce
+> > > period if a specific grace period has not already passed.
+> > >
+> > > Add RcuState, an object identifying a grace period, and implement a
+> > > method to conditionally synchronize for that grace period.
+> > >
+> > > Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> > > Suggested-by: Gary Guo <gary@garyguo.net>
+> >
+> > Please ensure `#[inline]` is added as Sashiko points out.
+> >
+> > Acked-by: Gary Guo <gary@garyguo.net>
 >
-> Add a dispatcher that selects the handler from the command ID of a GMC
-> event, decodes the payload of the event into the parameters of that
-> handler, and rejects an event with any other command ID.
+> Thx for the Ack
 >
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> [ecourtney: check MAILBOX0 and call `resume_gsp_rm()` here, for both even=
-ts]
-> [ecourtney: return EIO without resuming if MAILBOX0 !=3D FLCN_OK]
-> [ecourtney: move to `GspBootContext::handle_load_exec_event()`]
-> [ecourtney: drop `bootloader` param, loaded in handler]
-> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+> in this case inline is kind of non-controversial, but I still don't get
+> what the inline-rules are for Rust.
+>
+> Sashiko-bro for example also wants this to be inline, which does not
+> seem reasonable to me for status():
+>
+>
+>     unsafe fn __status(&self) -> Result {
+>         // SAFETY: Safe by the function's safety requirements.
+>         let res =3D unsafe { (*self.as_raw()).error };
+>
+>         to_result(res)
+>     }
+>
+>     /// Query a fence's status at the moment of the function call.
+>     ///
+>     /// If it is signaled, return the fence's result, i.e., determine if =
+it was
+>     /// signaled with an error.
+>     pub fn status(&self) -> Poll<Result> {
+>         // SAFETY: `self` is valid.
+>         if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
+>             // SAFETY: The fence is signaled. The C backend ensures order=
+ing.
+>             let status =3D unsafe { self.__status() };
+>
+>             return Poll::Ready(status);
+>         }
+>
+>         Poll::Pending
+>     }
+>
+> In C we spent years explaining to people that the compiler should
+> decide what to inline, with only some exceptions. Yet for Rust we shall
+> decide ourselves. Why?
 
-Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+We make exactly the same decisions in C when we decide whether to
+declare a function as 'static inline' in a header file, or as a normal
+function.
 
-(dropping my Co-developed-by as I'm not sure I actually contributed much
-to this one)
+Alice
