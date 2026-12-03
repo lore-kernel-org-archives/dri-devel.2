@@ -2,94 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B57606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB90A606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYeQkijD
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DymlSez4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F0D010E706;
-	Thu,  3 Dec 2026 12:36:51 +0000 (UTC)
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB34911280F
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:36:44 +0000 (UTC)
-Received: by mail-dl1-f46.google.com with SMTP id
- a92af1059eb24-1a2761c69fbso314336c88.0
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 04:36:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796301404; cv=none;
- d=google.com; s=arc-20260327;
- b=V/Qi1wMOxHk4XHrUwS3y7LKXx9djp77gaTcYi6/iqHihLjSoznmf9O3Hl0p7tr868G
- KAMLDVVQio4YFYV6gQ3m/e7MdJlcfeWEZ4ax4YzrK4pBLil38qiRkHa4lXTqbw5N702X
- PSu4Luroh8fPxnV9eAR09r4utjKGNx6XWsFnFQFhqZbHfBTi/4wMR5VeVmUrSUumBeMU
- GqPc5KSgU+yC1FtyErMe7sGufl5W8l/JKCdkO96cbV2bBuvr6Kf/X/hvfbnRcoZsKpYU
- 37SoTqhJUqFKrjGY+NxgkUhiMEjDffhObinrUqxGKPkTUx9scZPTl1yj72iYspUbM8Gd
- POAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=p9bkk2So+DIrWMNY8JMnbydIK8rWjdGiviELlAiEk44=;
- fh=D7c7bHQEJruJm61trAF7l2ifbC46x8LFiRW1q1sDnnU=;
- b=Y8zsGgfEiTcngoheWq8fPQwivHUzmxhJXKFl9692Ea0mZsE2FcJ6nXcKDZnYPdFaRJ
- vrBeEtJsprHO0fxrKYRPK8J1Kzv4GJToxVq4q8wur4L4807qEqVyQd6uS4SPZvvDk8Ol
- FONEWCYBH5zZpL6oKR21uXybl+ZB7BrFHhQpWg34JlYYZJ/3i0UNbiwR9jTT5TS1w/UE
- gFGIwgZmKtuLExCDWFxtUEs2A2wgtF57F8am7YdikCVrh9uy//rAxREGsvnlViRNDc7J
- DZLR1vhXrsrukUekRrCEzKWPZjwcItZAcfdLbjSvc55phqqiLsgvCg2y72eGku54lm7K
- VIrg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796301404; x=1796906204; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=p9bkk2So+DIrWMNY8JMnbydIK8rWjdGiviELlAiEk44=;
- b=LYeQkijDlM9hLWN+MXeSkLJB0uE+JlYK8ypEVHh+YvirOZlFoXtp3VHas7ZYRuBsrE
- YNr4K6IHokS2AByd4B9FEFMk43R2LEJ5GWpA2Wo6gVSz5Ym2L2CFRSMdgdUq3ckqwcf3
- xnv3dhcKPJoP5jBa65syO7bJ54t/3VgNwfjjdJw1WDefjwuzKJOox1cR+8NEa5FC6YGN
- oeZzcEJboNiXiHzmL4qN/Xj3jnfsfskOjfRlOaIWTDww4aMdHSFnn1AK/LzUAkOfYk/J
- IJYPVuK+fe1MagHJttBJCIu03LqOyfXdP3WSmE+SSZh154ZyfPA5wx2Wr8eKPe1HCJaS
- dPlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796301404; x=1796906204;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=p9bkk2So+DIrWMNY8JMnbydIK8rWjdGiviELlAiEk44=;
- b=Ogy1bDt1W9muk+Ugp/e7hKAIZrbnV2GmwDDNkacakNMg7g+A9mGISRoNByGEiiUnH3
- 9Ixg8wvn9ZrGgzKwOgzxWoB67Rn5cF6FXdVT8WDHbJDoLIJxAfY/zJLfr2OHZ1DYuVaN
- tGCCrxRcuuwRL9rrxEn6qDMKyECTwU5cRqU6NijhAWfvs/gLNCPMMcHzUMfvxbVHn9WY
- seMUfkNLJgB8sCRRPMzg9TeRUu9CVFlVqoh2tei5Bh7ytBWzT9iWkGU6gSDFrwqaClmk
- xYPjKPUZSx7koCEgaUC9+ov0sy71URYclBEOYv7DdaBVNb6eOoBt20Fc/zlRyH1tkvsX
- 7aSQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHr/UtvDgH/osqCbWRqXx0kq1f7kEgPkUO6Oj36jQuQ0b9e7ZK5Zn/XXp425rELeYmlPrYj/mUgKzM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9VDZgjxE6GDF3g3v7gNgTA//VJw3yUiwrVx7GIz3BMCZEVQacV
- uXHDY3sqjB4yCjvYtO5mHYCNeR71E7R0GzRuhq2xQU4Ct0PWYOp1J5GuZqzuXDf3D/owQztFGXP
- cG2gnVcaSAi0ZdWrFv8Mlja/aLzbtvig=
-X-Gm-Gg: AZFdTZfiYpk3jgkdUxRWqs5ca1g62QhcPltDca6MVfUFEd2TWE3mtxDRtd4NGdme+7p
- PT4wYteTx7fx9ZyMHimBAon/48zrgfLGDTEYaEIGHQXauSM2r/pmj896fX6Zv677E1RG/EdwRE5
- 0XouI7L17dWnhtMhyIhD9i/mRPRcjdroAlc9jCAQyjFwcDA2LOncVnbfejdExcRyipLQtRjJkNO
- 4cOYbqD1AWCFnAJUjVe2TkwJAlIA/JFBAX+BsEdV7KOeTB8FxkL50OAbbMR0mfTzxq90fzXzdSy
- tWdVrlCw+8/inchKbaECj2jOvnDPt1Yq+Z/hnpHARK2Cs52xHvDy1ot8rm5R0A0o6uXwH8hBYpP
- 3Q/rIXMEMYiXfDo0TVbhbU5SAmJeFAQL/DuM69dg+6QTv6yMB45F6khKlHNDjmIy3har7LGFGJt
- +D/mh8tuVjURgyZfWiR+PSWSJzg0L4pR5af+BoNIjZrMBtK8EogBnu2Q==
-X-Received: by 2002:a05:7022:1587:b0:1b2:6d5b:36bc with SMTP id
- a92af1059eb24-1b5568efd35mr52626904c88.23.1796301403393; Thu, 03 Dec 2026
- 04:36:43 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3970410E70B;
+	Thu,  3 Dec 2026 12:37:13 +0000 (UTC)
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
+ [165.173.180.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DD52E10E70B
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:37:06 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796301420; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=MhtuDyxa/M+LZlKXWjkaeJGjhEVTnn/hv1Ie1bu+4k34yJ8ZTXQQ8oPDNkaOTUrWo7KZ+Bwq7rsIhsJkl/5v98gXvBg/Kio/bj6bzXKVdPwfMmqVV/REiA1aODq/iN/yEvYoHbXpVfMTt+N2mYLRgJ2+//RqsBBuf3UW0xF4JaY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796301420;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=; 
+ b=Ku6+SDj1kRa22ilGmRo0Hz7TqgJV4lz2IRVkYK30chHZDMROE+hOt7BqY4TVd7AlM3273TJfqIJ000pSZVgTB/fgsJa5VGvHVxPni6FAzn1RI326ZC0JO14REMyYwHiL/KA9AmHINx/PKScG2ykewPQHZ3jpUyCospevkXWzfzw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+ dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=DymlSez4OrVsYxEfo1Rd9sUw8jS9TdKEi7Sv8lvGDj9MZep336REPWP85olJ2KCrD3xlabzGCbS3Dqgq3HcYgrQyevmPx+vrYv1rf4k/UVS8BNF4M/rwueKzJapip6hRpoTJ8EmgRdpSFjf7JTEe+rGWIIUUD5dV7RIr0eC7n2A=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179630141902414.026398955337072; 
+ Thu, 3 Dec 2026 04:36:59 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261109230147.16302-1-claudioforain@gmail.com>
- <20261116001151.28754-1-claudioforain@gmail.com>
-In-Reply-To: <20261116001151.28754-1-claudioforain@gmail.com>
-From: =?UTF-8?Q?Cl=C3=A1udio_Forain?= <claudioforain@gmail.com>
-Date: Thu, 3 Dec 2026 06:36:32 -0600
-X-Gm-Features: Aa3M54rpraOJDL6eEheD53nB26JXy2FJTrEBSIJ9Oq_jkqaw5cq42DA8C9E4FMI
-Message-ID: <CAOKbSHSF6GDdoQze6bN32D8pKASjH6LUHzHJDhOzcbGidO0yeA@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/amd/display: Disallow idle on cursor update during
- ISM hysteresis
-To: amd-gfx@lists.freedesktop.org
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, alexander.deucher@amd.com, 
- ray.wu@amd.com, alex.hung@amd.com, superm1@kernel.org, siqueira@igalia.com, 
- dri-devel@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="0000000000000f16d00661ba0310"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 0/3] drm/tyr: use pin-init self-referential support
+From: Daniel Almeida <daniel.almeida@collabora.com>
+In-Reply-To: <20261130231950.955224-1-dakr@kernel.org>
+Date: Thu, 3 Dec 2026 09:36:41 -0300
+Cc: aliceryhl@google.com, airlied@gmail.com, simona@ffwll.ch,
+ lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, boqun@kernel.org,
+ bjorn3_gh@protonmail.com, a.hindborg@kernel.org, tmgross@umich.edu,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <41CFECBF-0115-42BB-9544-887D4263BFC7@collabora.com>
+References: <20261130231950.955224-1-dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-ZohoMailClient: External
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,752 +63,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000000f16d00661ba0310
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi folks,
 
-Hello, just bumping this, double-checking if there isn't anything missing
-for this submission. Thanks!
+> On 30 Nov 2026, at 20:19, Danilo Krummrich <dakr@kernel.org> wrote:
+>=20
+> This series uses pin-init's self-referential support to replace Arcs =
+for
+> resources whose lifetimes are bounded by their owners.
+>=20
+> It also cleans up lifetime names and simplifies firmware loading =
+cleanup with
+> ScopeGuard.
+>=20
+> Changes in v2:
+> - Use generic names for covariant lifetime parameters and resource =
+names
+>  for invariant ones.
+> - Include VmAsData, GpuVmData, the VM operation types and =
+PtUpdateContext
+>  in the lifetime cleanup.
+> - Drop the pin-init lint suppression patch and temporarily allow
+>  clippy::multiple_bound_locations in Tyr instead.
+>=20
+> Danilo Krummrich (3):
+>  drm/tyr: clarify resource lifetime names
+>  drm/tyr: use pin-init self-referential support
+>  drm/tyr: use ScopeGuard for firmware loading cleanup
+>=20
+> drivers/gpu/drm/tyr/driver.rs            |  38 +++--
+> drivers/gpu/drm/tyr/fw.rs                | 151 +++++++++----------
+> drivers/gpu/drm/tyr/gem.rs               |  15 +-
+> drivers/gpu/drm/tyr/mmu.rs               |  56 ++++----
+> drivers/gpu/drm/tyr/mmu/address_space.rs |  54 +++----
+> drivers/gpu/drm/tyr/tyr.rs               |   5 +
+> drivers/gpu/drm/tyr/vm.rs                | 175 +++++++++++------------
+> 7 files changed, 247 insertions(+), 247 deletions(-)
+>=20
+>=20
+> base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
+> --=20
+> 2.56.1
+>=20
 
-On Sun, Nov 15, 2026 at 6:14=E2=80=AFPM Claudio Forain <claudioforain@gmail=
-.com>
-wrote:
+I am actively trying to rebase our downstream work on this.
 
-> [Why]
-> Idle optimizations are HW-wide, but the Idle State Manager (ISM) runs per
-> CRTC. With two displays, a static CRTC's ISM reaches OPTIMIZED_IDLE and
-> allows idle optimizations while another CRTC is receiving legacy cursor
-> updates, which hold no vblank reference. The cursor CRTC's ISM then sits =
-in
-> HYSTERESIS_WAITING, and BEGIN_CURSOR_UPDATE only moves it to
-> HYSTERESIS_BUSY without touching idle.
->
-> Every cursor update then calls dc_stream_program_cursor_attributes(),
-> which exits and re-enters idle through synchronous DMUB commands. On DCNs
-> that set debug.exit_idle_opt_for_cursor_updates,
-> dc_stream_program_cursor_position() does the same, for up to four DMUB
-> commands per cursor update under dc_lock. On Xorg with an RX 9070 XT
-> (DCN401) the cursor visibly speeds up and slows down.
->
-> ISM tracing on v7.3.3 while moving the cursor: of 12675 cursor updates th=
-at
-> started in HYSTERESIS_WAITING, 9172 ran with idle allowed; none of the 86=
-6
-> that started in FULL_POWER_RUNNING did, as vblank was enabled there.
->
-> [How]
-> When BEGIN_CURSOR_UPDATE moves a CRTC from HYSTERESIS_WAITING to
-> HYSTERESIS_BUSY, disallow idle. The CRTC's hysteresis timer, re-armed on
-> END_CURSOR_UPDATE, allows idle again once the cursor stops. Only idle is
-> touched; static screen optimizations are left alone. FULL_POWER states
-> are not changed: no timer is pending there that would allow idle again.
-> The change is not DCN specific, as the cursor attributes path exits idle
-> on every DCN.
->
-> With this change, the same trace shows none of 22732 cursor updates
-> running with idle allowed, and idle is allowed again once the cursor
-> stops. Static desktop GPU power is unchanged (25.9 W average over 40 s,
-> with and without the change).
->
-> Add KUnit tests for the veto and for FULL_POWER_RUNNING leaving idle
-> untouched.
->
-> Fixes: 754003486c3c ("drm/amd/display: Add Idle state manager(ISM)")
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6115
-> Link: https://gitlab.freedesktop.org/drm/amd/-/issues/4906
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Claudio Forain <claudioforain@gmail.com>
-> ---
->
-> Notes:
->     v2:
->     - New approach. v1 allowed idle only when every CRTC was idle, which
-> read
->       other CRTCs' state under only dc_lock, could leave idle disallowed
-> for
->       good after a CRTC was enabled or resumed static, and broke the ISM
-> KUnit
->       commit tests (all found by the sashiko.dev review). v2 keeps the
->       per-CRTC model: it only disallows idle when a cursor update starts
-> on a
->       CRTC in hysteresis, and that CRTC's own timer allows it again. No
-> other
->       CRTC's state is read.
->     - Call dc_allow_idle_optimizations() directly rather than
->       dm_ism_commit_idle_optimization_state(), which would also toggle th=
-e
->       PSR/Replay static screen events on every cursor update. The veto
-> shows
->       in the amdgpu_dm_ism_event trace as HYSTERESIS_WAITING ->
->       HYSTERESIS_BUSY on BEGIN_CURSOR_UPDATE, and in the DC IPS log with
->       dm_ism_dispatch_power_state as the caller.
->     - Add KUnit tests.
->
->     v1:
-> https://lore.kernel.org/r/20261109230147.16302-1-claudioforain@gmail.com/
->
->     AI assistance: Claude Code (claude-opus-5-5) helped me trace the ISM
-> and
->     idle interaction, wrote the ftrace capture and analysis scripts, and
->     drafted the code change, the KUnit tests and this changelog. I review=
-ed
->     all of it and ran the traces, power measurements and KUnit tests
-> myself.
->     Before sending, I ran a local Sashiko review (with Claude) on v2. It
->     found a KUNIT_ASSERT inside a scoped_guard, a redundant
->     idle_optimizations_allowed check with a test that could not fail, and
->     a changelog that understated which DCNs are affected; all are fixed
-> here.
->
->     Tested:
->     - RX 9070 XT (DCN401), Xorg, two DP displays (240 Hz, and 60 Hz
-> rotated),
->       patch applied to v7.3.3: the ISM traces in the changelog, plus afte=
-r
->       DPMS off/on and after a modeset of the 60 Hz display. In both, idle
-> was
->       allowed again after the cursor stopped and no cursor update ran wit=
-h
->       idle allowed.
->     - ISM KUnit suite on amd-staging-drm-next (UML): all pass.
->
->     Not tested:
->     - Suspend/resume: CONFIG_SUSPEND is not set on this machine, so I cou=
-ld
->       not test it as I said I would in the v1 thread.
->     - Other DCNs and APUs. With IPS, idle now stays off for the hysteresi=
-s
->       window while the cursor moves instead of being exited and re-entere=
-d
-> on
->       every update; I have not measured the power impact there.
->     - PSR/Replay panels and Wayland compositors.
->
->  .../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c |  17 +++
->  .../amdgpu_dm/tests/amdgpu_dm_ism_test.c      | 110 ++++++++++++++++++
->  2 files changed, 127 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> index 127eaba4de..21eeae66cb 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> @@ -401,6 +401,23 @@ static enum amdgpu_dm_ism_event
-> dm_ism_dispatch_power_state(
->                         mod_delayed_work(system_dfl_wq, &ism->delayed_wor=
-k,
->                                          nsecs_to_jiffies(delay_ns));
->                 break;
-> +       case DM_ISM_STATE_HYSTERESIS_BUSY:
-> +               /*
-> +                * Idle optimizations are HW-wide, so another CRTC's ISM
-> may have
-> +                * allowed them while this CRTC was still in hysteresis.
-> Every
-> +                * cursor update would then exit and re-enter idle throug=
-h
-> DMUB.
-> +                * Disallow idle when a cursor update starts here; this
-> CRTC's
-> +                * hysteresis timer, re-armed on END_CURSOR_UPDATE, allow=
-s
-> it
-> +                * again once the cursor stops. Only idle is touched, not
-> static
-> +                * screen optimizations.
-> +                */
-> +               if (ism->previous_state =3D=3D
-> DM_ISM_STATE_HYSTERESIS_WAITING) {
-> +                       struct amdgpu_crtc *acrtc =3D
-> ism_to_amdgpu_crtc(ism);
-> +                       struct dc *dc =3D drm_to_adev(acrtc->base.dev
-> )->dm.dc;
-> +
-> +                       dc_allow_idle_optimizations(dc, false);
-> +               }
-> +               break;
->         case DM_ISM_STATE_OPTIMIZED_IDLE:
->                 sso_delay_ns =3D dm_ism_get_sso_delay(ism,
-> acrtc_state->stream);
->                 if (sso_delay_ns > 0) {
-> diff --git
-> a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-> index a9c6485e2a..6c51129826 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-> @@ -1375,6 +1375,114 @@ static void
-> dm_test_ism_commit_disallows_idle_on_timer_aborted(struct kunit *tes
->         amdgpu_dm_ism_flush(&acrtc->ism);
->  }
->
-> +/*
-> + * Config and history shared by the cursor tests below: a non-zero
-> idle-allow
-> + * delay parks the FSM in HYSTERESIS_WAITING, and sso_num_frames =3D 0 l=
-ets
-> the
-> + * timer cascade straight to OPTIMIZED_IDLE_SSO.
-> + */
-> +static const struct amdgpu_dm_ism_config dm_ism_test_cursor_config =3D {
-> +       .filter_num_frames =3D 5,
-> +       .filter_entry_count =3D 3,
-> +       .activation_num_delay_frames =3D 10,
-> +       .filter_history_size =3D 8,
-> +       .filter_old_history_threshold =3D 0,
-> +       .sso_num_frames =3D 0,
-> +};
-> +
-> +/**
-> + * dm_test_ism_cursor_in_hysteresis_disallows_idle - cursor vetoes
-> foreign idle
-> + * @test: KUnit test context
-> + *
-> + * Idle optimizations are HW-wide; here another CRTC is modelled as havi=
-ng
-> + * allowed them while this CRTC waits in HYSTERESIS_WAITING. A cursor
-> update
-> + * (BEGIN_CURSOR_UPDATE -> HYSTERESIS_BUSY) must disallow idle so that
-> cursor
-> + * programming does not exit and re-enter idle per update.
-> END_CURSOR_UPDATE
-> + * must re-arm the hysteresis timer without re-allowing, and the timer
-> must
-> + * allow idle again.
-> + */
-> +static void dm_test_ism_cursor_in_hysteresis_disallows_idle(struct kunit
-> *test)
-> +{
-> +       struct amdgpu_device *adev;
-> +       struct amdgpu_crtc *acrtc =3D alloc_test_acrtc(test, &adev);
-> +       struct amdgpu_dm_ism_config config =3D dm_ism_test_cursor_config;
-> +       struct dc_stream_state *stream;
-> +
-> +       stream =3D setup_commit_test(test, acrtc, &config);
-> +       setup_idle_delay_history(&acrtc->ism, stream);
-> +
-> +       scoped_guard(mutex, &adev->dm.dc_lock) {
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +
-> DM_ISM_EVENT_ENTER_IDLE_REQUESTED);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_HYSTERESIS_WAITING);
-> +
-> +               /* Another CRTC's ISM allowed HW-wide idle. */
-> +               adev->dm.dc->idle_optimizations_allowed =3D true;
-> +
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +
-> DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_HYSTERESIS_BUSY);
-> +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
-> +               KUNIT_EXPECT_FALSE(test, dm_ism_test_idle.last_allow);
-> +               KUNIT_EXPECT_FALSE(test,
-> adev->dm.dc->idle_optimizations_allowed);
-> +
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +                                          DM_ISM_EVENT_END_CURSOR_UPDATE=
-);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_HYSTERESIS_WAITING);
-> +               KUNIT_EXPECT_TRUE(test,
-> delayed_work_pending(&acrtc->ism.delayed_work));
-> +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
-> +               KUNIT_EXPECT_FALSE(test,
-> adev->dm.dc->idle_optimizations_allowed);
-> +
-> +               /* Run the hysteresis timer's event by hand. */
-> +               cancel_delayed_work(&acrtc->ism.delayed_work);
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +                                          DM_ISM_EVENT_TIMER_ELAPSED);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_OPTIMIZED_IDLE_SSO);
-> +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 2);
-> +               KUNIT_EXPECT_TRUE(test, dm_ism_test_idle.last_allow);
-> +               KUNIT_EXPECT_TRUE(test,
-> adev->dm.dc->idle_optimizations_allowed);
-> +       }
-> +
-> +       amdgpu_dm_ism_flush(&acrtc->ism);
-> +}
-> +
-> +/**
-> + * dm_test_ism_cursor_in_full_power_leaves_idle - FULL_POWER cursor is a
-> no-op
-> + * @test: KUnit test context
-> + *
-> + * A CRTC in FULL_POWER_RUNNING has no pending hysteresis timer that wou=
-ld
-> + * allow idle again, so a cursor update there must not disallow idle;
-> + * otherwise idle could stay off after the cursor stops.
-> + */
-> +static void dm_test_ism_cursor_in_full_power_leaves_idle(struct kunit
-> *test)
-> +{
-> +       struct amdgpu_device *adev;
-> +       struct amdgpu_crtc *acrtc =3D alloc_test_acrtc(test, &adev);
-> +       struct amdgpu_dm_ism_config config =3D dm_ism_test_cursor_config;
-> +
-> +       setup_commit_test(test, acrtc, &config);
-> +       adev->dm.dc->idle_optimizations_allowed =3D true;
-> +
-> +       scoped_guard(mutex, &adev->dm.dc_lock) {
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +
-> DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_FULL_POWER_BUSY);
-> +               amdgpu_dm_ism_commit_event(&acrtc->ism,
-> +                                          DM_ISM_EVENT_END_CURSOR_UPDATE=
-);
-> +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-> +                               (int)DM_ISM_STATE_FULL_POWER_RUNNING);
-> +
-> +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 0);
-> +               KUNIT_EXPECT_TRUE(test,
-> adev->dm.dc->idle_optimizations_allowed);
-> +       }
-> +
-> +       amdgpu_dm_ism_flush(&acrtc->ism);
-> +}
-> +
->  /**
->   * dm_test_ism_exit_from_optimized_idle_disallows_idle - leaving
-> OPTIMIZED_IDLE
->   * @test: KUnit test context
-> @@ -1615,6 +1723,8 @@ static struct kunit_case dm_ism_test_cases[] =3D {
->         KUNIT_CASE(dm_test_ism_commit_allows_idle_on_optimized_idle),
->         KUNIT_CASE(dm_test_ism_commit_enables_sso_on_optimized_idle_sso),
->         KUNIT_CASE(dm_test_ism_commit_disallows_idle_on_timer_aborted),
-> +       KUNIT_CASE(dm_test_ism_cursor_in_hysteresis_disallows_idle),
-> +       KUNIT_CASE(dm_test_ism_cursor_in_full_power_leaves_idle),
->         /* dm_ism_dispatch_power_state previous-state arms */
->         KUNIT_CASE(dm_test_ism_exit_from_optimized_idle_disallows_idle),
->         KUNIT_CASE(dm_test_ism_exit_from_sso_disallows_idle),
-> --
-> 2.56.0
->
->
+Please wait for a tested-by tag, it may or may not reveal something =
+relevant.
 
---0000000000000f16d00661ba0310
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hello, just bumping this, double-checking if there isn&#39=
-;t anything missing for this submission. Thanks!</div><br><div class=3D"gma=
-il_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Su=
-n, Nov 15, 2026 at 6:14=E2=80=AFPM Claudio Forain &lt;<a href=3D"mailto:cla=
-udioforain@gmail.com">claudioforain@gmail.com</a>&gt; wrote:<br></div><bloc=
-kquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:=
-1px solid rgb(204,204,204);padding-left:1ex">[Why]<br>
-Idle optimizations are HW-wide, but the Idle State Manager (ISM) runs per<b=
-r>
-CRTC. With two displays, a static CRTC&#39;s ISM reaches OPTIMIZED_IDLE and=
-<br>
-allows idle optimizations while another CRTC is receiving legacy cursor<br>
-updates, which hold no vblank reference. The cursor CRTC&#39;s ISM then sit=
-s in<br>
-HYSTERESIS_WAITING, and BEGIN_CURSOR_UPDATE only moves it to<br>
-HYSTERESIS_BUSY without touching idle.<br>
-<br>
-Every cursor update then calls dc_stream_program_cursor_attributes(),<br>
-which exits and re-enters idle through synchronous DMUB commands. On DCNs<b=
-r>
-that set debug.exit_idle_opt_for_cursor_updates,<br>
-dc_stream_program_cursor_position() does the same, for up to four DMUB<br>
-commands per cursor update under dc_lock. On Xorg with an RX 9070 XT<br>
-(DCN401) the cursor visibly speeds up and slows down.<br>
-<br>
-ISM tracing on v7.3.3 while moving the cursor: of 12675 cursor updates that=
-<br>
-started in HYSTERESIS_WAITING, 9172 ran with idle allowed; none of the 866<=
-br>
-that started in FULL_POWER_RUNNING did, as vblank was enabled there.<br>
-<br>
-[How]<br>
-When BEGIN_CURSOR_UPDATE moves a CRTC from HYSTERESIS_WAITING to<br>
-HYSTERESIS_BUSY, disallow idle. The CRTC&#39;s hysteresis timer, re-armed o=
-n<br>
-END_CURSOR_UPDATE, allows idle again once the cursor stops. Only idle is<br=
->
-touched; static screen optimizations are left alone. FULL_POWER states<br>
-are not changed: no timer is pending there that would allow idle again.<br>
-The change is not DCN specific, as the cursor attributes path exits idle<br=
->
-on every DCN.<br>
-<br>
-With this change, the same trace shows none of 22732 cursor updates<br>
-running with idle allowed, and idle is allowed again once the cursor<br>
-stops. Static desktop GPU power is unchanged (25.9 W average over 40 s,<br>
-with and without the change).<br>
-<br>
-Add KUnit tests for the veto and for FULL_POWER_RUNNING leaving idle<br>
-untouched.<br>
-<br>
-Fixes: 754003486c3c (&quot;drm/amd/display: Add Idle state manager(ISM)&quo=
-t;)<br>
-Closes: <a href=3D"https://gitlab.freedesktop.org/drm/amd/-/issues/6115" re=
-l=3D"noreferrer" target=3D"_blank">https://gitlab.freedesktop.org/drm/amd/-=
-/issues/6115</a><br>
-Link: <a href=3D"https://gitlab.freedesktop.org/drm/amd/-/issues/4906" rel=
-=3D"noreferrer" target=3D"_blank">https://gitlab.freedesktop.org/drm/amd/-/=
-issues/4906</a><br>
-Assisted-by: Claude:claude-opus-5-5<br>
-Signed-off-by: Claudio Forain &lt;<a href=3D"mailto:claudioforain@gmail.com=
-" target=3D"_blank">claudioforain@gmail.com</a>&gt;<br>
----<br>
-<br>
-Notes:<br>
-=C2=A0 =C2=A0 v2:<br>
-=C2=A0 =C2=A0 - New approach. v1 allowed idle only when every CRTC was idle=
-, which read<br>
-=C2=A0 =C2=A0 =C2=A0 other CRTCs&#39; state under only dc_lock, could leave=
- idle disallowed for<br>
-=C2=A0 =C2=A0 =C2=A0 good after a CRTC was enabled or resumed static, and b=
-roke the ISM KUnit<br>
-=C2=A0 =C2=A0 =C2=A0 commit tests (all found by the <a href=3D"http://sashi=
-ko.dev" rel=3D"noreferrer" target=3D"_blank">sashiko.dev</a> review). v2 ke=
-eps the<br>
-=C2=A0 =C2=A0 =C2=A0 per-CRTC model: it only disallows idle when a cursor u=
-pdate starts on a<br>
-=C2=A0 =C2=A0 =C2=A0 CRTC in hysteresis, and that CRTC&#39;s own timer allo=
-ws it again. No other<br>
-=C2=A0 =C2=A0 =C2=A0 CRTC&#39;s state is read.<br>
-=C2=A0 =C2=A0 - Call dc_allow_idle_optimizations() directly rather than<br>
-=C2=A0 =C2=A0 =C2=A0 dm_ism_commit_idle_optimization_state(), which would a=
-lso toggle the<br>
-=C2=A0 =C2=A0 =C2=A0 PSR/Replay static screen events on every cursor update=
-. The veto shows<br>
-=C2=A0 =C2=A0 =C2=A0 in the amdgpu_dm_ism_event trace as HYSTERESIS_WAITING=
- -&gt;<br>
-=C2=A0 =C2=A0 =C2=A0 HYSTERESIS_BUSY on BEGIN_CURSOR_UPDATE, and in the DC =
-IPS log with<br>
-=C2=A0 =C2=A0 =C2=A0 dm_ism_dispatch_power_state as the caller.<br>
-=C2=A0 =C2=A0 - Add KUnit tests.<br>
-<br>
-=C2=A0 =C2=A0 v1: <a href=3D"https://lore.kernel.org/r/20261109230147.16302=
--1-claudioforain@gmail.com/" rel=3D"noreferrer" target=3D"_blank">https://l=
-ore.kernel.org/r/20261109230147.16302-1-claudioforain@gmail.com/</a><br>
-<br>
-=C2=A0 =C2=A0 AI assistance: Claude Code (claude-opus-5-5) helped me trace =
-the ISM and<br>
-=C2=A0 =C2=A0 idle interaction, wrote the ftrace capture and analysis scrip=
-ts, and<br>
-=C2=A0 =C2=A0 drafted the code change, the KUnit tests and this changelog. =
-I reviewed<br>
-=C2=A0 =C2=A0 all of it and ran the traces, power measurements and KUnit te=
-sts myself.<br>
-=C2=A0 =C2=A0 Before sending, I ran a local Sashiko review (with Claude) on=
- v2. It<br>
-=C2=A0 =C2=A0 found a KUNIT_ASSERT inside a scoped_guard, a redundant<br>
-=C2=A0 =C2=A0 idle_optimizations_allowed check with a test that could not f=
-ail, and<br>
-=C2=A0 =C2=A0 a changelog that understated which DCNs are affected; all are=
- fixed here.<br>
-<br>
-=C2=A0 =C2=A0 Tested:<br>
-=C2=A0 =C2=A0 - RX 9070 XT (DCN401), Xorg, two DP displays (240 Hz, and 60 =
-Hz rotated),<br>
-=C2=A0 =C2=A0 =C2=A0 patch applied to v7.3.3: the ISM traces in the changel=
-og, plus after<br>
-=C2=A0 =C2=A0 =C2=A0 DPMS off/on and after a modeset of the 60 Hz display. =
-In both, idle was<br>
-=C2=A0 =C2=A0 =C2=A0 allowed again after the cursor stopped and no cursor u=
-pdate ran with<br>
-=C2=A0 =C2=A0 =C2=A0 idle allowed.<br>
-=C2=A0 =C2=A0 - ISM KUnit suite on amd-staging-drm-next (UML): all pass.<br=
->
-<br>
-=C2=A0 =C2=A0 Not tested:<br>
-=C2=A0 =C2=A0 - Suspend/resume: CONFIG_SUSPEND is not set on this machine, =
-so I could<br>
-=C2=A0 =C2=A0 =C2=A0 not test it as I said I would in the v1 thread.<br>
-=C2=A0 =C2=A0 - Other DCNs and APUs. With IPS, idle now stays off for the h=
-ysteresis<br>
-=C2=A0 =C2=A0 =C2=A0 window while the cursor moves instead of being exited =
-and re-entered on<br>
-=C2=A0 =C2=A0 =C2=A0 every update; I have not measured the power impact the=
-re.<br>
-=C2=A0 =C2=A0 - PSR/Replay panels and Wayland compositors.<br>
-<br>
-=C2=A0.../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c |=C2=A0 17 +++<br>
-=C2=A0.../amdgpu_dm/tests/amdgpu_dm_ism_test.c=C2=A0 =C2=A0 =C2=A0 | 110 ++=
-++++++++++++++++<br>
-=C2=A02 files changed, 127 insertions(+)<br>
-<br>
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/driver=
-s/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c<br>
-index 127eaba4de..21eeae66cb 100644<br>
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c<br>
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c<br>
-@@ -401,6 +401,23 @@ static enum amdgpu_dm_ism_event dm_ism_dispatch_power_=
-state(<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 mod_delayed_work(system_dfl_wq, &amp;ism-&gt;delayed_work,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ns=
-ecs_to_jiffies(delay_ns));<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0case DM_ISM_STATE_HYSTERESIS_BUSY:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Idle optimizatio=
-ns are HW-wide, so another CRTC&#39;s ISM may have<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * allowed them whi=
-le this CRTC was still in hysteresis. Every<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * cursor update wo=
-uld then exit and re-enter idle through DMUB.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Disallow idle wh=
-en a cursor update starts here; this CRTC&#39;s<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * hysteresis timer=
-, re-armed on END_CURSOR_UPDATE, allows it<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * again once the c=
-ursor stops. Only idle is touched, not static<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * screen optimizat=
-ions.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (ism-&gt;previou=
-s_state =3D=3D DM_ISM_STATE_HYSTERESIS_WAITING) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0struct amdgpu_crtc *acrtc =3D ism_to_amdgpu_crtc(ism);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0struct dc *dc =3D drm_to_adev(acrtc-&gt;<a href=3D"http://base.de=
-v" rel=3D"noreferrer" target=3D"_blank">base.dev</a>)-&gt;dm.dc;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0dc_allow_idle_optimizations(dc, false);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 case DM_ISM_STATE_OPTIMIZED_IDLE:<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sso_delay_ns =3D dm=
-_ism_get_sso_delay(ism, acrtc_state-&gt;stream);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (sso_delay_ns &g=
-t; 0) {<br>
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test=
-.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c<br>
-index a9c6485e2a..6c51129826 100644<br>
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c<br>
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c<br>
-@@ -1375,6 +1375,114 @@ static void dm_test_ism_commit_disallows_idle_on_ti=
-mer_aborted(struct kunit *tes<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 amdgpu_dm_ism_flush(&amp;acrtc-&gt;ism);<br>
-=C2=A0}<br>
-<br>
-+/*<br>
-+ * Config and history shared by the cursor tests below: a non-zero idle-al=
-low<br>
-+ * delay parks the FSM in HYSTERESIS_WAITING, and sso_num_frames =3D 0 let=
-s the<br>
-+ * timer cascade straight to OPTIMIZED_IDLE_SSO.<br>
-+ */<br>
-+static const struct amdgpu_dm_ism_config dm_ism_test_cursor_config =3D {<b=
-r>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.filter_num_frames =3D 5,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.filter_entry_count =3D 3,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.activation_num_delay_frames =3D 10,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.filter_history_size =3D 8,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.filter_old_history_threshold =3D 0,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.sso_num_frames =3D 0,<br>
-+};<br>
-+<br>
-+/**<br>
-+ * dm_test_ism_cursor_in_hysteresis_disallows_idle - cursor vetoes foreign=
- idle<br>
-+ * @test: KUnit test context<br>
-+ *<br>
-+ * Idle optimizations are HW-wide; here another CRTC is modelled as having=
-<br>
-+ * allowed them while this CRTC waits in HYSTERESIS_WAITING. A cursor upda=
-te<br>
-+ * (BEGIN_CURSOR_UPDATE -&gt; HYSTERESIS_BUSY) must disallow idle so that =
-cursor<br>
-+ * programming does not exit and re-enter idle per update. END_CURSOR_UPDA=
-TE<br>
-+ * must re-arm the hysteresis timer without re-allowing, and the timer mus=
-t<br>
-+ * allow idle again.<br>
-+ */<br>
-+static void dm_test_ism_cursor_in_hysteresis_disallows_idle(struct kunit *=
-test)<br>
-+{<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_device *adev;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_crtc *acrtc =3D alloc_test_acrtc(=
-test, &amp;adev);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_dm_ism_config config =3D dm_ism_t=
-est_cursor_config;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct dc_stream_state *stream;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0stream =3D setup_commit_test(test, acrtc, &amp;=
-config);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0setup_idle_delay_history(&amp;acrtc-&gt;ism, st=
-ream);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0scoped_guard(mutex, &amp;adev-&gt;dm.dc_lock) {=
-<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_ENTER_IDLE_REQUESTED);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_HYSTERESIS_WAITING)=
-;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Another CRTC&#39=
-;s ISM allowed HW-wide idle. */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0adev-&gt;dm.dc-&gt;=
-idle_optimizations_allowed =3D true;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_BEGIN_CURSOR_UPDATE);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_HYSTERESIS_BUSY);<b=
-r>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, dm_ism_test_idle.calls, 1);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_FALSE(=
-test, dm_ism_test_idle.last_allow);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_FALSE(=
-test, adev-&gt;dm.dc-&gt;idle_optimizations_allowed);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_END_CURSOR_UPDATE);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_HYSTERESIS_WAITING)=
-;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_TRUE(t=
-est, delayed_work_pending(&amp;acrtc-&gt;ism.delayed_work));<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, dm_ism_test_idle.calls, 1);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_FALSE(=
-test, adev-&gt;dm.dc-&gt;idle_optimizations_allowed);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Run the hysteres=
-is timer&#39;s event by hand. */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cancel_delayed_work=
-(&amp;acrtc-&gt;ism.delayed_work);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_TIMER_ELAPSED);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_OPTIMIZED_IDLE_SSO)=
-;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, dm_ism_test_idle.calls, 2);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_TRUE(t=
-est, dm_ism_test_idle.last_allow);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_TRUE(t=
-est, adev-&gt;dm.dc-&gt;idle_optimizations_allowed);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_flush(&amp;acrtc-&gt;ism);<br>
-+}<br>
-+<br>
-+/**<br>
-+ * dm_test_ism_cursor_in_full_power_leaves_idle - FULL_POWER cursor is a n=
-o-op<br>
-+ * @test: KUnit test context<br>
-+ *<br>
-+ * A CRTC in FULL_POWER_RUNNING has no pending hysteresis timer that would=
-<br>
-+ * allow idle again, so a cursor update there must not disallow idle;<br>
-+ * otherwise idle could stay off after the cursor stops.<br>
-+ */<br>
-+static void dm_test_ism_cursor_in_full_power_leaves_idle(struct kunit *tes=
-t)<br>
-+{<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_device *adev;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_crtc *acrtc =3D alloc_test_acrtc(=
-test, &amp;adev);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_dm_ism_config config =3D dm_ism_t=
-est_cursor_config;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0setup_commit_test(test, acrtc, &amp;config);<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0adev-&gt;dm.dc-&gt;idle_optimizations_allowed =
-=3D true;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0scoped_guard(mutex, &amp;adev-&gt;dm.dc_lock) {=
-<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_BEGIN_CURSOR_UPDATE);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_FULL_POWER_BUSY);<b=
-r>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_commi=
-t_event(&amp;acrtc-&gt;ism,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 D=
-M_ISM_EVENT_END_CURSOR_UPDATE);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, (int)acrtc-&gt;ism.current_state,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(int)DM_ISM_STATE_FULL_POWER_RUNNING)=
-;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_EQ(tes=
-t, dm_ism_test_idle.calls, 0);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_EXPECT_TRUE(t=
-est, adev-&gt;dm.dc-&gt;idle_optimizations_allowed);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_dm_ism_flush(&amp;acrtc-&gt;ism);<br>
-+}<br>
-+<br>
-=C2=A0/**<br>
-=C2=A0 * dm_test_ism_exit_from_optimized_idle_disallows_idle - leaving OPTI=
-MIZED_IDLE<br>
-=C2=A0 * @test: KUnit test context<br>
-@@ -1615,6 +1723,8 @@ static struct kunit_case dm_ism_test_cases[] =3D {<br=
->
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 KUNIT_CASE(dm_test_ism_commit_allows_idle_on_op=
-timized_idle),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 KUNIT_CASE(dm_test_ism_commit_enables_sso_on_op=
-timized_idle_sso),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 KUNIT_CASE(dm_test_ism_commit_disallows_idle_on=
-_timer_aborted),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_CASE(dm_test_ism_cursor_in_hysteresis_dis=
-allows_idle),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0KUNIT_CASE(dm_test_ism_cursor_in_full_power_lea=
-ves_idle),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* dm_ism_dispatch_power_state previous-state a=
-rms */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 KUNIT_CASE(dm_test_ism_exit_from_optimized_idle=
-_disallows_idle),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 KUNIT_CASE(dm_test_ism_exit_from_sso_disallows_=
-idle),<br>
--- <br>
-2.56.0<br>
-<br>
-</blockquote></div>
-
---0000000000000f16d00661ba0310--
+=E2=80=94 Daniel=
