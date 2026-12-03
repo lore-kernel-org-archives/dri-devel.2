@@ -2,58 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2171E606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8A8606A32F
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBUFYDDE
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TqALMN1n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C37910E63E;
-	Thu,  3 Dec 2026 10:32:05 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FDA410E63E
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:31:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B60214106F;
- Thu,  3 Dec 2026 10:31:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61731F00896;
- Thu,  3 Dec 2026 10:31:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796293918;
- bh=0BmvjBYmmDwkfJfrGSeYrAYPWoeGLsZ7y+Xa6q5M4qw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SBUFYDDELnkoHqo2Rr37ziBrqsXo1iqKAWVbGdP0f3Iem8JO4tqQZR+E2H1X5T7lg
- /HYTi7GOsCxrfHvbDGnjpao+041WEUvJfyDDeWWTnjpMr1GHiDd9XSMdmZJmuM4fVU
- Mi+AsK12nbIDi01gCThS4+r+T0GC70q1ahIqXU2f1jGq5yxfGWJiQO0VFq1v7UpkXu
- a+eYfs4XIe/G+lbIGjy4x2YpPN+A5ekke2zEqrFdmspSg5kwF12CU1G5MphGiAKWuk
- DkB/dyUk7lj/N9mfRg4Cs9ZVx81e7ckfA/JWLz7MRLsGOxAFlsuCVKqO27fC3z0QlA
- S2Z58ui9LNYjg==
-Message-ID: <sashiko-outbox-247585@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] rust: drm: gem: shmem: Implement
- prime_import_sg_table callback
-To: "Janne Grunau" <j@jannau.net>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
- =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>,
- "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Lyude Paul" <lyude@redhat.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>, "Thomas
- Zimmermann" <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev,
- stable+noautosel@kernel.org, "Deborah
- Brouwer" <deborah.brouwer@collabora.com>
-In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:31:50 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4061910E5F7;
+	Thu,  3 Dec 2026 10:32:48 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B47B511273B
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:32:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796293961;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=RZIWEZihQfZc4fUB/WmMR7gCu7NtXidUhPGr+LoSemk=;
+ b=TqALMN1nd//ReV4yjmxU9jGNlhtz8VhGklFBquSDmNjJUZeeStUt8qa+8X/jW2BSUwHpO/
+ H5yJVKN4zyhBnXQpTR7awfFFv7k7i9ygXb+8IOt5wq4g5d/CKjdLoo61HG93bmJLo4pm5H
+ QuCGKRdx5ZQtvic6ojLqI74L95P+2SE=
+X-MC-Rep: binary re single
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-647-N5Axlc-INvqRu9rNlCi2nw-1; Thu, 3 Dec 2026 10:32:39 +0000
+X-MC-Unique: N5Axlc-INvqRu9rNlCi2nw-1
+X-Mimecast-MFC-AGG-ID: N5Axlc-INvqRu9rNlCi2nw_1796293958
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-383ec96a7deso17065115eec.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:32:38 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796293958; x=1796898758;
+ h=content-type:mime-version:message-id:date:references:in-reply-to
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=RZIWEZihQfZc4fUB/WmMR7gCu7NtXidUhPGr+LoSemk=;
+ b=RmJe2/PNhux6Leh7V5LyO3nV7X5FhqFFy1wJRwK5B33tsoL4tE+WFstO6GCIxjZYC4
+ CO+v+akuOPt5P+0w6nb8He1IrOkQUfxU0SJ92J5I/7KQU5Nzp7KnDb6p/XPXWg65mUf8
+ u6jbKPB+e4wViPXxVUxBRu3wQ3v9mfaOA8F6NiZbwxrbvRededKXEI3S1tmz90UWRMJ4
+ E2DN580uvVEgEOpmzMOa9qoNexht9NDiuYjGLNaHqQUlVUOMspMj/0IwAqG/rpMWmem9
+ TH1lVj94mUF6wTFBTK7daONmvH4OMt92IaTHLBsa5D4IpzTH7ZvboXV7LL9kFV1giFDe
+ FPIg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFfeinjUzPZp11OiJW7hfBLLOGS1qmvbj8Jb7PQqOsa9QCZg7pSny+J24n8FvqjjN1avkOjNQsZnMI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9Q1IVZzMfh2NboL0xmpD2UUCAon6ep5CGT+8hTC7eXr1sfIGBq
+ KhEjqqNMYD0K3TOiuG0cT64f6ACnBjlSYuQ0/lE6jIvE1B1SyYVN6zS3YBcw45kzKOxCaoPM+2E
+ iwHKy09dB2D5fNQDywD6vd4PV2qQS2C+g6D2g+h25MCrpz9TcfnjUwT4ec6ccc7Er62e3UA==
+X-Gm-Gg: AZFdTZeHZojCkZZfwdZAlj6Gj5cUZgIaOOa+LyX/QRJryYY0QpK1fFXZzK/OBIZMTeE
+ YKftgZloJxZQn9LUvvp/7ddOtSMndDp5rS1TAleTOu/txo6AdCVdsGxq2oArnCLsoz+BqB25DUL
+ IOc22NpmI/I+pa1GUdExklUwcvGTn7mhdmk0Bs0r3UUABEJXLLh1asNCIkrMB4eEeVg47eV+1uF
+ 5cuZoOs6zsi+BoIhUbGXY+YAKO7gEdbR884Dy+8rEXNulv4WS/hLKqAdeINGL9kHW76WYRM8Ypt
+ oxBUp8nxy9XkeT9QSFxbU9tB+ecR7up3cuYf5LQQ2A7hfealfyx496HAPdwNufr9BYsKgsaPePd
+ FxaX++jeS5AzIqbiCZ8LAYrg88CFblgUt03xZWAOOFAVl6iGzZ9lExvKFJ9VMzo8UC31hwLo02z
+ RfFBNwqa0=
+X-Received: by 2002:a05:7300:c011:20b0:386:b100:467f with SMTP id
+ 5a478bee46e88-386b1004ac7mr37869808eec.11.1796293957680; 
+ Thu, 03 Dec 2026 02:32:37 -0800 (PST)
+X-Received: by 2002:a05:7300:c011:20b0:386:b100:467f with SMTP id
+ 5a478bee46e88-386b1004ac7mr37869786eec.11.1796293956996; 
+ Thu, 03 Dec 2026 02:32:36 -0800 (PST)
+Received: from localhost ([77.67.24.218]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38566cd40c5sm158019731eec.10.2026.12.03.02.32.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 02:32:36 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Maxime Ripard <mripard@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
+ <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Jyri Sarha
+ <jyri.sarha@iki.fi>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org,
+ Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH v10 02/36] drm/tests: hdmi-state-helper: Handle EDEADLK
+ in the 420-only test
+In-Reply-To: <20261127-drm-state-readout-v10-2-0259582d45a8@kernel.org>
+References: <20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org>
+ <20261127-drm-state-readout-v10-2-0259582d45a8@kernel.org>
+Date: Thu, 03 Dec 2026 11:32:31 +0100
+Message-ID: <xlv1ik1apscg.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: AyekD5v_1i30-ibEHwa4nPZrQXYsw2IGlsaPWjew2x4_1796293958
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,98 +100,38 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rust: drm: shmem: no INVARIANT comment in
-  prime_import_sg_table_callback()
---
+Maxime Ripard <mripard@kernel.org> writes:
 
-commit 3732704b088a1bef031019801b36e225d905f2b8
-Author: Janne Grunau <j@jannau.net>
+> The atomic state API is allowed to return -EDEADLK whenever the
+> wound/wait mutex code detects a deadlock, and the caller is then
+> expected to back off and restart the whole sequence.
+>
+> drm_test_check_hdmi_color_format_420_only() wasn't doing any of that,
+> and reported a spurious failure when drm_atomic_set_crtc_for_connector()
+> returned -EDEADLK. Since the ticket ordering depends on the execution,
+> this could only be observed occasionally: the structurally identical
+> drm_test_check_hdmi_color_format() test hasn't been observed to fail so
+> far.
+>
+> Add the usual backoff and restart pattern.
+>
+> Fixes: f7235a4805a4 ("drm/tests: hdmi: Add tests for the color_format property")
+> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+> ---
 
-rust: drm: gem: shmem: Implement prime_import_sg_table callback
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
-This commit implements the gem_prime_import_sg_table callback in Rust for
-DRM shmem GEM objects so Object<T> is allocated and destroyed in Rust rather
-than C. It also adds DriverObject::create_imported() and implements it for
-Nova, Tyr, and the shmem KUnit test driver.
+-- 
+Best regards,
 
-Link: https://lore.kernel.org/rust-for-linux/20261118114102.490384-1-alicer=
-yhl@google.com/ [1]
-
-> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-> index 264ab188f77d4..d6977673e21a9 100644
-> --- a/rust/kernel/drm/gem/shmem.rs
-> +++ b/rust/kernel/drm/gem/shmem.rs
-
-[ ... ]
-
-> @@ -345,6 +346,67 @@ pub fn new(
->          Ok(obj)
->      }
-> =20
-> +    /// Create a new shmem GEM object from another driver's scatter/gath=
-er table of pinned pages.
-> +    ///
-> +    /// This is a Rust re-implemetation of `drm_gem_shmem_prime_import_s=
-g_table()` to avoid
-> +    /// creating and destroying `Self` in C code.
-> +    /// This function imports a scatter/gather table exported via DMA-BU=
-F by another driver.
-> +    /// It should be only called via the &drm_driver.gem_prime_import_sg=
-_table callback.
-> +    extern "C" fn prime_import_sg_table_callback(
-> +        raw_dev: *mut bindings::drm_device,
-> +        raw_attach: *mut bindings::dma_buf_attachment,
-> +        raw_sgt: *mut bindings::sg_table,
-> +    ) -> *mut bindings::drm_gem_object {
-
-[ ... ]
-
-> +        let new: Pin<KBox<Self>> =3D match KBox::try_pin_init(
-> +            try_pin_init!(Self {
-> +                obj <- Opaque::init_zeroed(),
-> +                parent_resv_obj: None,
-> +                sgt_res: ManuallyDrop::new(SetOnce::new()),
-> +                sgt_lock <- new_mutex!(()),
-> +                inner <- T::create_imported(dev, size),
-> +            }),
-> +            GFP_KERNEL,
-> +        ) {
-> +            Ok(new) =3D> new,
-> +            Err(e) =3D> return e.to_ptr(),
-> +        };
-> +
-> +        // SAFETY: `new.as_raw()` is guaranteed to be valid by the initi=
-alization above.
-> +        unsafe { (*new.as_raw()).funcs =3D &Self::VTABLE };
-> +
-> +        // SAFETY: The arguments are all valid via the type invariants.
-> +        if let Err(e) =3D to_result(unsafe {
-> +            bindings::drm_gem_shmem_init(dev.as_raw(), new.as_raw_shmem(=
-), size, true)
-> +        }) {
-> +            return e.to_ptr();
-> +        };
-
-[Severity: Low]
-Should this try_pin_init!(Self { ... }) carry an // INVARIANT: comment?
-
-shmem::Object<T> documents an Invariants section requiring obj to hold a
-valid initialized struct drm_gem_shmem_object for its lifetime. Per kernel
-Rust coding guidelines, constructing it should explain why that invariant
-holds once drm_gem_shmem_init() succeeds before exposing the object.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-rust-drm-g=
-em-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net?part=3D3
+Javier Martinez Canillas
+Core Platforms
+Red Hat
