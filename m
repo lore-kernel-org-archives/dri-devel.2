@@ -2,101 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51A1606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F587606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mrk6AIB9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TB01LWAo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 232F91126B2;
-	Thu,  3 Dec 2026 10:31:03 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98E81112697
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:30:56 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bb72b44a97so122563085e9.0
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:30:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796293855; cv=none;
- d=google.com; s=arc-20260327;
- b=Q/0lIgcMr1H+ckcD+cu7SzwQlCuir8p0qT5cRo4sW/RoCvnVDwVSZDv/RVxrS4TXz2
- NhfbKZkEuUhS7axAcJGTU4BitBhqUxYtel+Y6E3r789h9SvdqcKZTM23TBavEzrbPAPf
- WuUSJD08JvVH+IzD1vIwPKwUARmiVcClTQeRdFJCKY9L0chOMqObiwf/L7NTtnsRMiy4
- iGZIMCbXh9EMOR/1olBDXQZ/mJDPOakbngqnzMr9q3ltihYNvdPLDZ+hJiOMql/niXQG
- G0x0LWbbE8jIcJ6QXpQywR/R2wCuV9YV+lAuhwjS28sL/DHHvw6kPxJ0S7zJhGSXPZW7
- UMkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
- fh=cWfnRIUTq/a2KbpTrfhIpW2N0HF4WWRaBZ77zgzljGo=;
- b=cumW90nhn4dq/jgA5/AsoK1kGLat1N7UESs8vhCn835T+zO7WHiFsiB68dasWQHdZO
- Ps1NpBiunrJw50d8gmHj/h1s5hPAee7VZdiNd3n4DL2L+l4KOsHDFo3RZl6cva9UGt7b
- 2j3u53FgoP1nDkQc1nUbklEi7XNGpYbS6x/aG/5Q58ZU9TYhXaCcR0P6suu/7WgtM4f6
- zFuMSOrapOqMZVmC/6SycKpUcVpgyHPCvWT2swdsDezjmk94CWmKnY4RnQCOPD4xjloz
- zXdrDSYFWiUP9l3z5Xk976yCBEIWFxGn8WB3E4JsNEoqMZumoyh9ABzQJdTyBfABFtas
- h93g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAA9E1126FB;
+	Thu,  3 Dec 2026 10:31:37 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 684EC112697;
+ Thu,  3 Dec 2026 10:31:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796293855; x=1796898655;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
- b=Mrk6AIB9J9s40Bi2G6SyERYJo18196xw2chjpv+8k8JXI4ZJufYdixz02gyDLS5eZe
- NANfDQAaAuMHhim3TIs3dIxx/6mJOP9b7v7v32qLoACoA3ay7n3n6+euL+hMX0d1udEi
- 6jDBOueD2b2DsNRXjRFFEAm7iG2ecTUuJ184Q7cl4eiTitG8ITXdAWeO8QgJhaYZcMjS
- McgcQgqjEl0n9uERC6QsJ0/XaNDySUumI3lITWpCL+kX/I4O9e2meJCntVGghZp1f9+r
- z6y8mcjb/Gq1WaLlercxTEoOBNEIxEDauwie6v43FOzakY5VYp0GesCLy3RNp+blli7r
- md4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796293855; x=1796898655;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
- b=RIg1U2khN4cxLj53MjPIOzkuhdbOsIGYtGg0u+LJTvkP7n8E2ue6i+GKQbtd8Yw4vo
- +sjXLUUgm93Vkl16nHxtWQsPkfi/fHhnBtm3ZUVZMhUDijqtJo/nl3CKyEtaX1nyEXcR
- pXYkWi5WRIH1BrA9BTne4Lh/eIoo/pTwD0/t/+BYWvaXxjI5N9nVcXWx9CxAu5vXQgha
- 6ZG3ZrXCrob44+cqXZN3jCKNTNtROFh4znB1K6obZ60eCWVGX2rXVA5UCrAd5/IY0kFl
- 6iH2GpAd3YZbP2h+9AsVM8YwxBac5q1Mz6YPN3K2jwMa0RFpu5soLYTzW0luWKQmRKcK
- hbmw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFX92R5p6iMTucQ6uZ7Bx4dnJHhSJaRkLwLRRuxg4+X9cmya+1SxeR7jtYvgz/aE9HwV0mrE2ZEQV4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/z7FcQSHOYSm1CmwIjyW/nD2czXlPWD8gaYDKieqpwfxgYEEL/
- KDeM+j7yc6Az7M6rkvYDuWW8ffirYSknSS9eY9ubskJf06lcZGkvwDjddg51fMecMsq1+M91R4X
- vxNXMXPJQfK7WCI7LvMMXdfI/Y3AZ+O7XdoaE7kIS
-X-Gm-Gg: AZFdTZd+49NCw4cVbSn/XGtJ6JWBYWJovlmslfa2vveIvQllTXz/LzsDkTkaoed1OjF
- uBn0Sqrb6G2u/MvafzO5Q5nLjqQq9op3aCJWhkKFlTB8GsGejZtt+yE3UPv9MsZrbjvI0pUJtth
- twKxMNHGyqqfkH1IshNxrXMmmhH1DzoX8vQp1hkOd+nawkE9X/DQUos3VwjWiRnpAK0qpig3WBk
- DTwy/UgSWo6BBHQpph6XSLjVaIzNbJ38ay0b3YbZTMvpqAODAZxE970jca/gsVXgkDPeYTQxyqy
- fl9ohpJkWeeM/pBmBjOG23/iM04A/T/2k1nn8itCD26sbJSQys0yuKapTGR3VWcWzcfYtqIgdPf
- yXuSe1eAZmeUo1cE4lkyj+oVQGCy71yK+VdWnn3fEI06efUSz4v3GVogmI1pQox3zs4UaAknXJ5
- rpm5M5A/ZPOCPB
-X-Received: by 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id
- 5b1f17b1804b1-4bb8881b52dmr775854345e9.23.1796293853445; Thu, 03 Dec 2026
- 02:30:53 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796293892; x=1827829892;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=yOm8u9WPF+w8E82+wNLYAqH6EZ4ptZeD2bfW1Ref9G0=;
+ b=TB01LWAocctf/J2mtS7OB1Ib13Zs7PsgWBExBXnf6hfhJ6jm+GxgxhL9
+ 5WNe7UynTawxNKfoXlFeuNAJ9MQOTB1TKl7RBlmjTVGtYjrWjuWGGU6+w
+ x/ThoTaGVLRlAYovZdgi3U830G3QDNgXaZ6Urj2IjMNR83w/WkGhB0u9U
+ beQaLDOuTMEvbd7HDujLLOBbDPmZjtORJsJarucZCs9AlflrRgM2SaiOC
+ nPJAZ7mPwAK2CZBfqcw+M705juOCvEsMRWR1zBY+Ck38Asi7xsIYyg+ih
+ XOTHoekO3+4IyRFIpE+UXcOaAS+9gSNSYtmMC7WevRgeaEEnnBPFDWKbx g==;
+X-CSE-ConnectionGUID: LT0HHCRpQsysxRw3KCA+gw==
+X-CSE-MsgGUID: dukAjsRUT2W4L4LmKOQ3kg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5328273"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5328273"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:31:32 -0800
+X-CSE-ConnectionGUID: aolTWjCJT2irXU1rq4HZ/A==
+X-CSE-MsgGUID: Mbg7qRvIQj+ouEhgjUYyqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13580685"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO [10.245.244.94])
+ ([10.245.244.94])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:31:29 -0800
+Message-ID: <d48e2782-be3b-4c02-8d2b-d5dd402ac735@intel.com>
+Date: Thu, 3 Dec 2026 10:31:27 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130231950.955224-1-dakr@kernel.org>
- <20261130231950.955224-2-dakr@kernel.org>
-In-Reply-To: <20261130231950.955224-2-dakr@kernel.org>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Thu, 3 Dec 2026 11:30:40 +0100
-X-Gm-Features: Aa3M54rBVNag4yV1L-YK9i44hQVENyV9O5HU-rysgUZFMUZSYS6BCQfr7JBtJ7M
-Message-ID: <CAH5fLgiAVebt080kacFofoLuTWDei6crXef-3yGvYKF2GsjAiQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] drm/tyr: clarify resource lifetime names
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch, 
- lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, boqun@kernel.org, 
- bjorn3_gh@protonmail.com, a.hindborg@kernel.org, tmgross@umich.edu, 
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 35/36] drm/xe: Add bo_defrag debugfs entry
+To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-36-matthew.brost@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261202233323.3743190-36-matthew.brost@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -108,24 +70,37 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 12:20=E2=80=AFAM Danilo Krummrich <dakr@kernel.org> =
-wrote:
->
-> Use generic names for covariant lifetime parameters and 'res for
-> invariant device resource lifetimes throughout Tyr's firmware, buffer,
-> VM and MMU code.
->
-> Apply this convention consistently in preparation for introducing
-> additional borrow lifetimes with self-referential pin-init.
->
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+On 02/12/2026 23:33, Matthew Brost wrote:
+> Add a bo_defrag debugfs file to inspect the state of the BO
+> defragmentation worker. It reports whether defrag is supported, the
+> beneficial page order, the per-run size limit, the current (possibly
+> backed-off) worker interval along with its default and maximum, whether
+> the worker is pending (and when it will next run), running or idle, and
+> the number of BOs on the defrag list.
+> 
+> Each BO on the defrag list is then printed with its size, the number of
+> bytes still backed below the beneficial order (the bytes a defrag move
+> would reallocate) and whether it still needs defrag, followed by totals.
+> 
+> A reference to each listed BO is taken under the defrag list lock and
+> the BO is then locked to sample its backing, as the tt can be torn down
+> while the BO is still on the list. The per-BO output is therefore a
+> best-effort snapshot.
+> 
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
