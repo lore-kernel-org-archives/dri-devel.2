@@ -2,158 +2,155 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDFA606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 23:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9936606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 23:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VS2ir/tb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hd/6iJMz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B82010E11A;
-	Thu,  3 Dec 2026 23:11:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8E5BE10E11A;
- Thu,  3 Dec 2026 23:11:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61C8F112697;
+	Thu,  3 Dec 2026 23:41:29 +0000 (UTC)
+X-Greylist: delayed 427 seconds by postgrey-1.36 at gabe;
+ Thu, 03 Dec 2026 23:41:23 UTC
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 517C210EA2F;
+ Thu,  3 Dec 2026 23:41:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796339497; x=1827875497;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=j1w/aZXx92+Ea+6O5vK9bSNtl6rbRm2UTTjJbTVeSxM=;
- b=VS2ir/tbS5AJNRmOJ2GKmRf9CxSq3uS+R3ZKXdWqHoXulqXgv0zAXWKY
- Lmk4zXbntuZqDMUSQFWQ00LauCUJ77axS64f9ha3DdAGvn9N36H0G4yWV
- 2Elb1by+kJTzllDWeocijI6UPuFFRrNNhCvQjht6D9TaIVyavXRMep2Ny
- 6NdXY6Ez5DgVYmBjeKOl/ilQvqAfeh/wqMdKD6XH0kITtAI9zQ0bC3Pg8
- WAcsGT16uliZICMps0Wi1O1pF8AUqFZ8Qpf++yExjzxz+iXVIXm3CBDwu
- AcOfvbbbjr2vYWz/Vrm/aUv4+P4/7eCUBMfCOWdSLXMBGU3iplarn60sr Q==;
-X-CSE-ConnectionGUID: m61lKT18RkihoON43RC1qg==
-X-CSE-MsgGUID: 5BAMSy8xRV6y08z4Gw2DaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5419298"
+ t=1796341284; x=1827877284;
+ h=date:from:to:cc:subject:message-id:
+ content-transfer-encoding:mime-version;
+ bh=E29M8ovsfWBOH8vBdPUtuXOfH5vmqHh4Qj+672WyDkg=;
+ b=Hd/6iJMzphjCnVp0+GQ6ykXSYANGmwHL46jO0Ja9cnqk3Q1Wb81C4BW9
+ 7Zp2BIY3VLySTvL9ZK8ZUGB2gR2RmJdO9vYtWSs2Y8ppqOPYqeh+6m7MG
+ 6LfnlLZLexOZqGIBiXuV/S3LKNmTeUV15TnPg3+KMVxJW0ebQYyPVIhJP
+ cJhizbvpDF7wIP4oKDwjFjJoY7GIFw6YiG9wd38Z3XOs9edIs6TMg2OS3
+ AGJLYQm8fqsvcRn0RaGBqMxiklfGqc9l0Q1eVFkZss8xPClBqlIuqgRSp
+ 6BdripH1qJcFkdTC0KfghHHUEJztxURYsqFfjKeXrRrniG+aYO9YUrSPd Q==;
+X-CSE-ConnectionGUID: 8QQhGcj3StK8MBFU4sEgBw==
+X-CSE-MsgGUID: NZQN53jDS+OZhnA45V5aLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="69606"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5419298"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 15:11:34 -0800
-X-CSE-ConnectionGUID: 180anRrQSJuasplh17HT9A==
-X-CSE-MsgGUID: xYuj2jX9RXed5AJDNkYsxA==
+   d="scan'208";a="69606"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 15:34:17 -0800
+X-CSE-ConnectionGUID: phyWCTH0R1a/grQ435bUKQ==
+X-CSE-MsgGUID: 2QMmmTieSEuU5uN0EXQaug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14305392"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 15:11:34 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+   d="scan'208";a="13723518"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 15:34:16 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 15:11:33 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Thu, 3 Dec 2026 15:34:15 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 15:11:33 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.13) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 15:34:15 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.2) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 15:11:33 -0800
+ 15.2.2562.57; Thu, 3 Dec 2026 15:34:15 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YNp9tv81ok8gIHOzhW/+NXfMEttfEtQCK+CHIe/p0QQk7XhXCQu0jiWJPgXRmq1B7nRx4kme8tfgonLB9b/BPXjS/B1GSYLWTwMyP4ifkDtVMMmgGUC8YMrkXhKN7jrhI21f006Z2bvPi3eAA+iFRJPSiE0sLeyu3PbMkU8Hzdk3gcMtW35PGN/gU6xSfl6EkoKSETLSiyA8xuJB8kQHzwyGbU4dopqODr+1WEQI+86KMItJaE6oezUMKEJ/xfdbE2MLnTF6sUox8uYbjpg9faoJ7W1GyZga3nrXgYJesYlac47nBqRggOyR+6aYOoWYO5ylv2tbXM8kB9HKIKIZxg==
+ b=Wbj7yEPiFmxjyKQFVvNqHli6+nptH9r7Q4+sGkqPaMn9LljOKtHnIUUOXq34Tlltv5vaxq8bc4U6X959kfXayIMfUJ7sOZNhFiJIrriqxo8EMKtyxxl0GUasIibNgfj316NdcsP4nPKOSu/LFMahyrO/iqRNF8foCer3UGP4S9u85TkpGvWf9s6fGtm9SMr1NpVt5QisoMkjSDIkBTqDjpzvEhO+PLOtAecaB7canJ7CyiRD1q63d8fAoR+D8SCvRcaIjWYgUGbj2u4+4FebCAq7hfQjmZCocJ+c3AAjHrllluMMNR2h17YlKTLGoYC46OAMBhRK7RO9izacwnO5wg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=AuhhYi67OS0La92XhIjYNwSfdRzmbq1YX6dqKhAE+QA=;
- b=rE77I0dzWv55mrs0nV4iXRc3UbAs0TIZZmmYo8LoOfqqq05o6XcKqU0m5/mE3SGSvsT+9IdDMdMtJ3P4WYuYSlLjRDt2ZUrpZkV0otK79G4u12NMvWLmHzlki3zWw9RPbSpHwXNwW2HGa3Re6ybXC2P577zTO8O/birkQUfwmlRpiiA0lxZIWeH83GgN4b5L3/IMvhuV7cXGRUDncr+c8DdeKDGuAKHE+lkR9c4oPj2lMvJVNBN9wASpxM5gfWj9o/0DEIlaSl6DPduhMd8Y3iyOa5Jg7ixEn35t3Ad4q7/oOrkdcxSu2sqaZUWR1eKQaR35P+2o/D5H9RXKZUmJEQ==
+ bh=o7S4+I7bCNn8J5zaRpgOiDZS29JpEL8yvuoUlXeP/tk=;
+ b=oAxBbY+oe2n5hpRRqC4K+SjaBpKBdlLmslorOheWnhP+t9a215qw6PXfAnq/k3KIf2ics1//7Lt1M8uDcgUD4A4oMO+vVRt+JjuEij65sKYIvUAcnBuW1WPfCpQj/sBTy8XP8ByvKkhioLtW6bk5EgsaRaMdoxCti9vbE+If2mgnn2hYBY1MbZIi/fd/wa5EYLGBoOACgaJv7P3FSgQuLtkRYTS2eKy9ThNz4eAP/mYrmQwrcgv/Rz6rJUpt1sDDZw8VR8SusEjTi4QjoIqu7HfzKv1FKJl6DGw8cnR5lPVx/zuqmyDjIuwZH2aWyvNKyHF3anFvXl8VLNcP04LW8g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
- by SN7PR11MB7139.namprd11.prod.outlook.com (2603:10b6:806:2a2::14)
+Received: from PH0PR11MB4792.namprd11.prod.outlook.com (2603:10b6:510:32::11)
+ by IA6PR11MB975055.namprd11.prod.outlook.com (2603:10b6:208:5ec::18)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 23:11:28 +0000
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 23:11:28 +0000
-Date: Thu, 3 Dec 2026 15:11:25 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v6 08/35] drm/ttm: Harvest beneficial-order pages on
- defragmentation moves
-Message-ID: <axH3Hex6J8RdK-Mp@nvishwa1-desk>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-9-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 23:34:12 +0000
+Received: from PH0PR11MB4792.namprd11.prod.outlook.com
+ ([fe80::fec9:8db4:c768:8289]) by PH0PR11MB4792.namprd11.prod.outlook.com
+ ([fe80::fec9:8db4:c768:8289%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 23:34:12 +0000
+Date: Thu, 3 Dec 2026 15:34:09 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+CC: Jani Nikula <jani.nikula@linux.intel.com>, Joonas Lahtinen
+ <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Thomas Zimmermann
+ <tzimmermann@suse.de>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, "Oded
+ Gabbay" <ogabbay@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ <dim-tools@lists.freedesktop.org>
+Subject: [PULL] drm-xe-fixes
+Message-ID: <axH8cbzkP6lyl4a9@gsse-cloud1.jf.intel.com>
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203202352.4153159-9-matthew.brost@intel.com>
-X-ClientProxiedBy: PH3PEPF0000409B.namprd05.prod.outlook.com
- (2603:10b6:518:1::47) To MW3PR11MB4684.namprd11.prod.outlook.com
- (2603:10b6:303:5d::14)
+X-ClientProxiedBy: PH8PR15CA0022.namprd15.prod.outlook.com
+ (2603:10b6:510:2d2::19) To PH0PR11MB4792.namprd11.prod.outlook.com
+ (2603:10b6:510:32::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|SN7PR11MB7139:EE_
-X-MS-Office365-Filtering-Correlation-Id: 374004a0-449b-4ad6-fbc0-08df5192c29a
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: PH0PR11MB4792:EE_|IA6PR11MB975055:EE_
+X-MS-Office365-Filtering-Correlation-Id: 14532b97-d260-499b-6ac2-08df5195efb0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|1800799024|23010399003|366016|261102123227099003|10067099003|261021130227099003|56012099006|261021135927099003|261102130727099003|261022075727099003|261022115727099003|261022105027099003|261021121427099003|261021133027099003|261026130827099003|261026121527099003|261028144727099003|261026140227099003|261026135527099003|261021123027099003|261022113327099003|261009220027099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|18002099003|22082099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: cVI1SGXh3uc0a3ds6byfPfFHjDZG+sr98A1JcX6wcBsPFKBu8pzASlR7QkWQrdUcRSoBaUb0uBzgS7Le/XsMztoNmDOhtXp7Y7Y3jYVbG7Neejk0iHKht+QOOQ5H2OnZSTlNt5RpZdl/9TBXzwKS9n17N2vtacVJ4H8aTyMUv5ot2tzxeq7LPZQTw1TP/lHj2l4zeOU9N3DGx2iVmlif6CXg7s46pluw+XMEoYeHm8Uw4SC20qFunoVYo9yZIsrIMkCgHQuOtLY2KO7u04Kr8MhgDKUma60DEK5M4/OrpoWXimJEnIfrveIYoOzzKNE0ab4bSZbofXk1FSbywAyBaSBhRsudXLmeQZsmTShC350Iuu+FL0dCx2urfxfH4P9mFh3W53r8hxgJX7WNtoEHL9bnYO+4LL5EVVCefGaztIrprBWs5b62t1iCy0As61m5RopULHncKrCiGnWXT47yxrwDvspwyoHZ/LBXfvkfEQSjnXcMxbKiRmITqDgDZ3R3fnGldhToHjz1FdcJoKG4LQwOu8MqIl4gjxIXgqBCBh12MzmlW7cZ6zjhQJrb32KFnFZm5n4yohyrnleXFMoOkZgojA4OalQ1RUiaVvoblCoOMP5dcuNqQrZPtD6A7AcejiX8O9ZnxqXVB3q3UDq+AqKujzoKHQoNydnLxLFomb8=
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|18002099003|261026140227099003|56012099006|261021123027099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|10067099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: Rhm6fpG1cSRjfqAkpM+w+ANc9GdyatUsGhRXYJkQv00aaLKRepfEu9W+VSC2tfiYzoXj4G7DpPYAvb6qIoJqqBAUDfc38GF1WhFMsvoXPjAgrXPk4jDJQHqqU01MD8Tz82MpaoGwtuxxeSs2X/VdT6Ou9y9PhvI7UgoplumpJTs1r2Bw5vEMVT6yveyb+xhgEmyYbh6ZTnl3jiAgdtqUr9JsoV97JdYkGCR3mtvqfBzKOg7MdfJ8Kg8QnfLeedtY1DtBh5ILuCJdcVOrpCHbY/Fxa0NilN1p++0NDgG7nl4kAuobmC8AiWBOvETz4DBQggTmStFKvU69Sgc/39M7DV0Z3zMF0UYwolo1zsmlB5hEBXVU1n3HdSrkv8dMWuMHnwStG4u7Wk3xRssF/PZmSxW9lHDgpw2NVrrnXxME5T6eaEti8F8QaqT6bmp+n7QeYn0HBfBRiE7OBYuC/ZZ9fWQbipgjXMj4vwmx811f/b6+xjLWXWdlSJ4P7tSD2JVJceaYXbB9DuVgfXU9upr7YwmAcj/j6QOr6Vu/yBMHC3x5eICgW8dNw02mz/Tso49mzmH++aV7lQfZgjFtzSrtqL++d75yefJJ9I2GzL2zWji348xtF+DQurnDdtLWuVok
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(261102123227099003)(10067099003)(261021130227099003)(56012099006)(261021135927099003)(261102130727099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261021133027099003)(261026130827099003)(261026121527099003)(261028144727099003)(261026140227099003)(261026135527099003)(261021123027099003)(261022113327099003)(261009220027099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);
+ IPV:NLI; SFV:NSPM; H:PH0PR11MB4792.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(10067099003)(261009223027099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?zqFl3Qz4loGh0cVudEm1EQlXIZSGEWZ8tFufHDz4Q1OG+n0n2My010gIh7?=
- =?iso-8859-1?Q?Zuj343SfTao50dqkQMmjT0bTheFkJbCtfNGRJInT1KzsoJFq+jMitG7muH?=
- =?iso-8859-1?Q?i2raKpaGo8MDvPIClkrxiK71lco8Z9zaOeL2EgcjjldIXo8UYbqd851NP7?=
- =?iso-8859-1?Q?Vl1S4sP6BdF0+CPRXv3+3DeVK1Fpkj3vAQxkKnIBEvp1GviBdnaVDwrxJl?=
- =?iso-8859-1?Q?UOpdiOhXWQBMLHAbdvrxUitb+X7Hp4jqqqBMRpPbzuon6d47hKM9f1cyCu?=
- =?iso-8859-1?Q?syJ3in9kIl8VqiS5IwhVGcwIOdG5rGwjuJwBicLGtLoMAfGV/LE5jT/sz+?=
- =?iso-8859-1?Q?qiTl39KNLFYKNN9g9Mvny1eCCoGcoOiU0Aw0SsRzQgbstgo+B4NND0jQMO?=
- =?iso-8859-1?Q?YjAeG/8dSTCyiq9vz4S8QAr1uRb7WyFnN/T25h0EUQoYl+Dq+eXIjcKAok?=
- =?iso-8859-1?Q?g4Fj2a9GWnLUiHBTEzwEA568kkekRiUNqAVTAalQc2FYobnRsVUPh7Twvt?=
- =?iso-8859-1?Q?MRtrbHD6lkPs32WdNHCtIAjVkOb0ZW3PJhXNutfIhZHH5Q4ibfsgYf9Izq?=
- =?iso-8859-1?Q?rNKDwN9ZhhdjbPAACMGA8cTUMbPJXoqEm6QBowui6soVqYXdU6wkgrO4Up?=
- =?iso-8859-1?Q?26SOq/Ke0PK270dvp8PCUolmvDkraH1JD4PaMPmYrpCTjgp4LEHZgVaO93?=
- =?iso-8859-1?Q?hgSaWRljKOtrxwkFKMvRxiTpANhVY1a/YmFUM5D3FHZ+V0ptJiEchYcP7M?=
- =?iso-8859-1?Q?uqKeSBMUYd0YHh89mTsFVxVvhAdhX0VclBlAuYHK1LjC2DUZJoNOoQdM3t?=
- =?iso-8859-1?Q?6MLsfePQ6ofhAjWxS0r8DMBP1qqhI9iEwl0yinx77rWCb8Nsaar7/s7tsj?=
- =?iso-8859-1?Q?qLn04nNRO16mHmC8RhOUxeZ0VAuTJFcntdsVfSC4ETMKq+Kn13xsPmPf2H?=
- =?iso-8859-1?Q?7KZHdTfas+rdTfzcoJTtp2q2rmK4qPaNgtoHuUd43+5HyqUyqJc9FuS3+r?=
- =?iso-8859-1?Q?qjUbBLp64cTYpqRYJwV3iQ65Dz9VdyVVsV61zzhBdVl1BWQ1TKwFjnSCQd?=
- =?iso-8859-1?Q?++j9wBcvlKkr3kAIhKJHx/dNw46NONYWERTV9YGf9UJ8q4a4OXLYV6WGob?=
- =?iso-8859-1?Q?vSAaRAcqErSoCO/fT6nFA4iGH4BjbAtXAxCwsDIcEcSumP+7K1l3S4qKpA?=
- =?iso-8859-1?Q?E8CjVS2zEfpg1/U4tsN6U9iIWCO266QjEXFBaXhKU2a9ph+wrzW4aMPRPf?=
- =?iso-8859-1?Q?6GHPuT+56MmmhDgxHuqP1HGAhgqCDPyh42JQ8z3Affpe9OJJYwh/hFh4cr?=
- =?iso-8859-1?Q?4cCsNaOt7IpuKpdnzwjPDmmcfrg7Y8pJd2DzIXU9eOMdFPLHu7fEuuKoGA?=
- =?iso-8859-1?Q?zMf6tKSx+EGVpW2nD0szs3egJKEA/5qJVCXE6F9eW/p5kBzcHrJvZy629+?=
- =?iso-8859-1?Q?HtmEs0dOp38g7Jte6HaK2ja2P3lf2jhATRaklNXnGv7v4cSbRHOla9Xmib?=
- =?iso-8859-1?Q?Y6okmiPvvWX6ajW3SQnIHOXfX3+SkjBHI6GA8gwr91d/soPWKoAXNG2FxM?=
- =?iso-8859-1?Q?V3yenioUV3xPKF0a2FsfybZAbdE1MM7XCa8kuj4921pfB/JmhhsaAGQOZp?=
- =?iso-8859-1?Q?kRU7xBDuijncezim0XtRNEmbxWPyEE/Z+PgRNG2d7xATT/qAtLz3FxlSt6?=
- =?iso-8859-1?Q?XrD+uflGgyk6gXs0gC4GvE+Pg/F11y7tUUWq3LJ4jO/OTM4BhaYkLxV1ao?=
- =?iso-8859-1?Q?OkOb/DPmxOI2r9xW14ctQCu3Dk4jV2ezEh0kXphaf3cFLr1FGhxwfomdkV?=
- =?iso-8859-1?Q?uPedInqS3UMUxoN3qeTfymnAuKoqaz5KKHaEqlAXngGO1aPkTtiB?=
-X-Exchange-RoutingPolicyChecked: SQTyxw4inCNjeaJEGRuB3BKBH1mES5ChrbHs69olymLDcfI1OV6VbbtlH4tsYGXJf0GhC5hhvug8GnS0QU4FQSHwUWySLA11+Tsajjssm8VDr18SJcT9Zr6Vze3Cqm5jp2qEHc3xBYd6G/k1STTzkL/6fR/F1LJVvho6baVTc8OHbdBYezZ3hC3W8n4opjEMA5rwVh3RYnik/Cd1U0y02Nwrn3OfJDtir9tBSAf/iZrkZcfAfaZ5w+lLsE09f9alzajCabmuOwPr3XeLRPaCdddzs7wncnz3dJxW8Y4rTt/qVnzJtmELNsiLGsknIR/wTpV50LsoNQTMGeYo86VxNA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 374004a0-449b-4ad6-fbc0-08df5192c29a
-X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?9xUR68YRDmBm+Y1XEKMaExNTjREU6tAn96cv6l+z9bNRbJpirXMjcXJ+Bg?=
+ =?iso-8859-1?Q?EQeB1TCaVwmO3vQ3WWn+VPOO5VXq9omnKq1dSH9D4/H6X4BKCIRj+hslN1?=
+ =?iso-8859-1?Q?y680JQY4anX3OJ37UUzoquHwyfWQiFJerZasXViWOhWg8VoV8b0sWrvMC5?=
+ =?iso-8859-1?Q?tMgf41orbQ/Dj5mgaw53vPfYhks+R+fN3TWWPUCs7PuYwpRYXAGOEBnOrx?=
+ =?iso-8859-1?Q?bf2l2DC2rEjK8measmLTbqVeot2kEjy96GTbBdMUJH2+jfYBCwH9c8rD3v?=
+ =?iso-8859-1?Q?uSz1z9mORBdqslNJF1T1XxH6HjLs2j+Jlusqq+2pw9OkJ58Y1nNIyCXK+P?=
+ =?iso-8859-1?Q?WreB8YaiMsnrut8wbzayICHRuFqBEACTWR4QpYAPeshehbunoZ+OXqKZH9?=
+ =?iso-8859-1?Q?kysSALDDcoSWfNiv5/tP+JCeB6RMtddHuvq15rWnZDcrv5Kk3SkSnwaUem?=
+ =?iso-8859-1?Q?mJMe7UP5YMsacZ4EX/P+n6Djz04plPhXDSxD5GRY/OScH9QG3OtwRi7UKj?=
+ =?iso-8859-1?Q?uUra7aOwITUqFTU811/3oJln0zSGscvmGOVr0GCQKTCbfjlQ+h19r0+Qs3?=
+ =?iso-8859-1?Q?YmQBpe2r3oAcaThYebjZo0v0CS+095dcmV9n6xwgRg3afIYwEp3G5COQMe?=
+ =?iso-8859-1?Q?gNbGlkdanBDDgjLAW0ySVkEGr/fiDMlNtZaN34IW4LQcMC5BHOnCWo4olC?=
+ =?iso-8859-1?Q?mNX5yo/OSQC6B2EtxzEMqSzeBfbpUHyEv4VDIxT68j+0SEibGr959NfXwi?=
+ =?iso-8859-1?Q?4NDAd2s/kXUUzvXffd3u7wYdnUvTz1zeS8h8xMTzP+1GgODGz8omrDF48X?=
+ =?iso-8859-1?Q?3SaenXxNvS05sbEdFjrTq+AJsD+KlkwaxaMGVRmMGmHmYLxGCDSaJrDhdV?=
+ =?iso-8859-1?Q?ModKZl2IlGJSY0a8kcqFvy1oLnv/TZsh6kDMD/eaVySkY6jNvX0iXXg0gh?=
+ =?iso-8859-1?Q?ETKllHYVmFzWSw+Vb6uGfk36z+Wfyv1dtb+UY/q8TBEyi1Zr3fnOL1JBgO?=
+ =?iso-8859-1?Q?78VxKCX2d4C6mt2Xf+YZuasPw9cyIIM9faeCDyzRMXaA+QV+81IN8eoSXt?=
+ =?iso-8859-1?Q?e4blnzZEcZJK54Y9HtoAhQI9740S47HFwLdNp3wCnRs5bh/Rs0YovupTKk?=
+ =?iso-8859-1?Q?EKII5W+iL/DKe98XcnKzpBH3V9yby4xKZky5KxpWtS3GuGhzmCP1pQWUOC?=
+ =?iso-8859-1?Q?XDRn+J52tIvXbfe23y2zs+C9IZ8fXC2z69y0EXO5lZG/WBL6C7qgbew1rt?=
+ =?iso-8859-1?Q?0NkKc8+qnB5qMmICLwOjMh3UxYLtsl2b7pD8tTimjMKCBd9ysM2gADnD0t?=
+ =?iso-8859-1?Q?svAEdMFNMjgI8AXXbgdxf+GXb4ALhRR18UNYKePlScpMzXxoDLlKeocCQE?=
+ =?iso-8859-1?Q?w4nLwng3xLvcEPJpPSCmpfxn6hBiJuKtfB7ls6g/QHCQmi4UNfUBDMumkv?=
+ =?iso-8859-1?Q?NkQtOz1QHzpAqfETLIbpScp25d1wvcvm8E9U18Aq4Jmghm5Ft6mG/kJ4Al?=
+ =?iso-8859-1?Q?jfnnCrxmPZH6MaK0rXaXQdpAcqnZw2uZAYJOZuTw8fhwoPJil51ojdcjmd?=
+ =?iso-8859-1?Q?0b1oZ/MALzQuM5R0qac+ZmwqK9yJqCnNKbOPfO72PYlPosCPYezZCeFs0Z?=
+ =?iso-8859-1?Q?cc7JZwC2sHMMfhILLxOa7EMsd+03tzGZtaOU5TDUIIgI2VZ2hI0sln6BSC?=
+ =?iso-8859-1?Q?J1q1z+8rI21ASQjgTNMvkICMPP7plQAmgk6Ft203i3q+5bf1+8KAfa6/2h?=
+ =?iso-8859-1?Q?9Yham6iYqEcgoPXhwkEYjBxdBRZDfUtZLtqc29slzf7SXejYaTZrj+Den1?=
+ =?iso-8859-1?Q?VyMfdkZWGjZ7WPytMDKMnswpHbJCnB0=3D?=
+X-Exchange-RoutingPolicyChecked: OR1VmpBEXATzjbWoMXOJfjB0w7n3t30euXBPuJvVuE3v+Ch+5rS/awPrkrPsIAuFJTa87U1WL5glH5y8J/+LcPEOzZ2HuZUiLp8Rba5DRfV417uKiK5EtSl9Zn0TqHips7lUI6q9pk3Zg+YxjrEk55MEIoZuiGFcITn33tXbdcofXPDLisfj4VrVg7OPpqXYtqQjTwtO44+jdwbJo/KMxrhZBWVXtx5WSlrkr6y7AfYDgGjurfaVLz3AxNovedC2R/7ZYElZqxS5CP8Kp7TwpCku2NeNEpfBS4hF/+NrVRWesHIdzDzhVIfmYpxY75ULHaUXRZUFO32bXIuCozqJPQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 14532b97-d260-499b-6ac2-08df5195efb0
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB4792.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 23:11:28.3120 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 23:34:12.4366 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 10clz4rM9wWwBv0TB3FR5PzEwiQpYgEE03iWIxbP3UERhiQxtijFczCa/wobjWZANQyCEHP4U+dJ45qe2C6w/Al2iX4WHs91RpFd/pbLt1satyiqSnfr7dGzq7x8CCjF
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7139
+X-MS-Exchange-CrossTenant-UserPrincipalName: mZXwsIXO28V4SnD1eyBvn3knJZEZjl9f2Rc2OQbV4s8RBYmvIdZgNJeiTfoxbqG3GE4U3NchIz1f1bcUOboZxA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA6PR11MB975055
 X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -168,617 +165,126 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 12:23:25PM -0800, Matthew Brost wrote:
->A defragmentation move relocates a populated tt into a freshly allocated
->one so that sub-beneficial-order chunks can be upgraded to the device's
->beneficial order. Previously, if allocation could not complete entirely
->at beneficial order, the move failed and all progress was discarded.
->
->Instead, once allocation has successfully upgraded part of the object,
->the remainder of the old tt is harvested to complete the new tt. Thread
->the BO's old, still-populated tt into the page allocator via a new
->ttm_operation_ctx::defrag_old_tt. While allocation is still proceeding,
->any existing chunk already at (or above) the beneficial order is reused
->directly instead of being reallocated. If allocation later has to fall
->back below beneficial_order after making partial progress, the remainder
->of the old tt is harvested instead of failing the move. This preserves
->the beneficial-order upgrades already made while leaving the rest of the
->object unchanged, allowing subsequent defragmentation attempts to make
->additional forward progress.
->
->Harvesting only borrows the pages; they remain owned by the old tt until
->the move commits. This keeps every unwind path non-destructive: if the
->(re)allocation or the move later fails, the new tt is torn down without
->freeing the borrowed pages and the old tt is restored fully intact.
->Ownership of the shared pages is transferred to the new tt only once the
->move has committed. ttm_tt_defrag_disown_borrowed() implements both
->directions of the transfer by clearing a tt's slots for every page it
->shares with the other tt (same struct page at the same index), so that
->tt's teardown leaves the shared pages alone and each page is freed
->exactly once by its owner:
->
->- on the alloc unwind and the failed-move paths, the new tt disowns the
->  borrowed pages, leaving the old tt as the sole owner;
->- on the successful-move paths (synchronous teardown and the pipelined
->  ghost-object teardown), the old tt disowns the now-transferred pages,
->  leaving the new tt as the sole owner.
->
->Detecting shared pages by same-index struct page identity needs no extra
->per-tt bookkeeping, since two distinct allocations never alias. This is
->safe with drivers, such as Xe, that build their own per-tt sg table and
->DMA-map it independently: each tt maps and unmaps its own sg, so sharing
->the underlying pages between tts is DMA-clean.
->
->This is a no-op unless ctx->defrag_old_tt is set, which only happens on a
->defragmentation move.
->
->v4:
-> - Check for backup handle in ttm_pool_harvest_remaining (Niranjana)
->v5:
-> - Harden harvest code around index / order assumptions (Sashiko)
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Dave, Sima,
 
-LGTM.
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Here is this week's PR for drm-xe-fixes. It has been a busy week, with
+more patches than I would have liked, but all of them are quite small.
+The fixes cover memory safety issues, OA, RAS, SR-IOV, and GuC-related
+problems.
 
->---
-> drivers/gpu/drm/ttm/ttm_bo.c      |  20 ++-
-> drivers/gpu/drm/ttm/ttm_bo_util.c |   5 +
-> drivers/gpu/drm/ttm/ttm_pool.c    | 259 ++++++++++++++++++++++++++++--
-> drivers/gpu/drm/ttm/ttm_tt.c      |  67 ++++++++
-> include/drm/ttm/ttm_bo.h          |  12 ++
-> include/drm/ttm/ttm_tt.h          |   2 +
-> 6 files changed, 348 insertions(+), 17 deletions(-)
->
->diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
->index a32b78c80989..67a97a5e0dfb 100644
->--- a/drivers/gpu/drm/ttm/ttm_bo.c
->+++ b/drivers/gpu/drm/ttm/ttm_bo.c
->@@ -171,7 +171,14 @@ static int ttm_bo_handle_move_mem(struct ttm_buffer_object *bo,
-> 		}
->
-> 		if (defrag_old_tt || mem->mem_type != TTM_PL_SYSTEM) {
->+			/*
->+			 * Let the page allocator harvest already
->+			 * beneficial-order chunks out of the old tt to back
->+			 * the new one, rather than reallocating them.
->+			 */
->+			ctx->defrag_old_tt = defrag_old_tt;
-> 			ret = ttm_bo_populate(bo, ctx);
->+			ctx->defrag_old_tt = NULL;
-> 			if (ret) {
-> 				/*
-> 				 * Discharge the freshly allocated backing and
->@@ -221,6 +228,12 @@ static int ttm_bo_handle_move_mem(struct ttm_buffer_object *bo,
-> 	}
->
-> 	if (bo->defrag_old_tt) {
->+		/*
->+		 * Successful defrag move: any pages the new tt borrowed from the
->+		 * old tt are now owned by the new tt. Disown them from the old
->+		 * tt before it is torn down so they are not freed.
->+		 */
->+		ttm_tt_defrag_disown_borrowed(bo->defrag_old_tt, bo->ttm);
-> 		ttm_tt_unpopulate(bo->bdev, bo->defrag_old_tt);
-> 		ttm_tt_destroy(bo->bdev, bo->defrag_old_tt);
-> 		bo->defrag_old_tt = NULL;
->@@ -231,7 +244,12 @@ static int ttm_bo_handle_move_mem(struct ttm_buffer_object *bo,
->
-> out_err:
-> 	if (bo->defrag_old_tt) {
->-		/* Failed defrag move: restore the original backing. */
->+		/*
->+		 * Failed defrag move: drop any pages the new tt borrowed from
->+		 * the old tt (still owned by the old tt) before destroying the
->+		 * new tt, then restore the original backing.
->+		 */
->+		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
-> 		ttm_bo_tt_destroy(bo);
-> 		bo->ttm = bo->defrag_old_tt;
-> 		bo->defrag_old_tt = NULL;
->diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_bo_util.c
->index 21a25048d64d..4799b06fbb1a 100644
->--- a/drivers/gpu/drm/ttm/ttm_bo_util.c
->+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
->@@ -660,7 +660,12 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_object *bo,
-> 		 * tt (the move's source) to the ghost so it is kept populated
-> 		 * until @fence signals and then unbound and destroyed, instead
-> 		 * of being torn down synchronously. @bo keeps its new tt.
->+		 *
->+		 * Any pages the new tt borrowed from the old tt are now owned by
->+		 * the new tt; disown them from the old tt so the ghost teardown
->+		 * leaves them alone.
-> 		 */
->+		ttm_tt_defrag_disown_borrowed(bo->defrag_old_tt, bo->ttm);
-> 		ghost_obj->ttm = bo->defrag_old_tt;
-> 		ghost_obj->defrag_old_tt = NULL;
-> 		bo->defrag_old_tt = NULL;
->diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
->index 5c7fec62aa30..facff745cc7d 100644
->--- a/drivers/gpu/drm/ttm/ttm_pool.c
->+++ b/drivers/gpu/drm/ttm/ttm_pool.c
->@@ -808,6 +808,160 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
-> 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
-> }
->
->+/*
->+ * Defragmentation page harvesting.
->+ *
->+ * A defrag move relocates a populated tt into a freshly allocated one in order
->+ * to upgrade sub-beneficial-order chunks to the device's beneficial order.
->+ * Chunks in the old tt (ctx->defrag_old_tt) that are ALREADY at the beneficial
->+ * order do not need to be reallocated: their physical pages can simply be
->+ * transferred ("harvested") into the new tt at the same offset, avoiding the
->+ * alloc/free churn that is significant for large buffers.
->+ *
->+ * Harvesting only borrows the pages: the new tt simply references the old tt's
->+ * pages, which remain owned by the old tt. This keeps the unwind paths simple -
->+ * if the (re)allocation or the move later fails, the new tt is torn down without
->+ * freeing the borrowed pages and the old tt is restored fully intact. Ownership
->+ * of the shared pages is transferred to the new tt only once the move has
->+ * committed, via ttm_tt_defrag_disown_borrowed() (see ttm_tt.c).
->+ */
->+
->+/*
->+ * Return the allocation order of the old tt chunk whose head sits at @off, or 0
->+ * if the slot is empty / backed up. @cursor monotonically tracks the old chunk
->+ * boundary and must be advanced past every offset that has already been
->+ * queried; a page order may only be read from a chunk head page, hence the lazy
->+ * walk.
->+ *
->+ * Old tt chunks are self-aligned (see __ttm_pool_alloc()) and defrag only ever
->+ * advances @off by whole old chunks or by fresh chunks at least as large as the
->+ * old chunks they replace, so @off is always an old chunk boundary. Should that
->+ * invariant ever break, borrowing from @off would split an old chunk (treating
->+ * its tail pages as order-0 chunks) and corrupt page ownership between the old
->+ * and new tt, so fail the move instead.
->+ *
->+ * Returns: the old chunk order, or -EINVAL if @off is not an old chunk head.
->+ */
->+static int ttm_pool_defrag_old_order(struct ttm_pool *pool,
->+				     struct ttm_tt *old_tt,
->+				     pgoff_t off, pgoff_t *cursor)
->+{
->+	struct page *p;
->+
->+	while (*cursor < off) {
->+		p = old_tt->pages[*cursor];
->+		*cursor += (!p || ttm_backup_page_ptr_is_handle(p)) ? 1 :
->+			   1UL << ttm_pool_page_order(pool, p);
->+	}
->+
->+	if (WARN_ON_ONCE(*cursor != off))
->+		return -EINVAL;
->+
->+	p = old_tt->pages[off];
->+	if (!p || ttm_backup_page_ptr_is_handle(p))
->+		return 0;
->+
->+	return ttm_pool_page_order(pool, p);
->+}
->+
->+/*
->+ * Borrow an already beneficial-order chunk from the old tt into @alloc. The
->+ * pages stay owned by the old tt until the move commits.
->+ */
->+static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
->+				 pgoff_t off, struct ttm_pool_alloc_state *alloc)
->+{
->+	pgoff_t nr = 1UL << order;
->+	int r;
->+
->+	/*
->+	 * A harvested chunk keeps the (same) bo's caching, so the deferred
->+	 * caching range is consistent here; flush it before committing, exactly
->+	 * like the caching-consistent path in ttm_pool_page_allocated().
->+	 */
->+	r = ttm_pool_apply_caching(alloc);
->+	if (r)
->+		return r;
->+
->+	/*
->+	 * The borrowed chunk's page pointers (consecutive struct pages of one
->+	 * compound allocation) and dma addresses already sit contiguously in
->+	 * the old tt at @off. Copy the whole run with memcpy() instead of the
->+	 * per-page increment loop in ttm_pool_allocated_page_commit(): for a
->+	 * large defrag the borrowed pages dominate the new tt, so this turns
->+	 * the populate fill from O(num_pages) individual stores into a handful
->+	 * of bulk copies.
->+	 */
->+	memcpy(alloc->pages, &old_tt->pages[off], nr * sizeof(*alloc->pages));
->+	alloc->pages += nr;
->+	alloc->remaining_pages -= nr;
->+
->+	if (alloc->dma_addr) {
->+		memcpy(alloc->dma_addr, &old_tt->dma_address[off],
->+		       nr * sizeof(*alloc->dma_addr));
->+		alloc->dma_addr += nr;
->+	}
->+
->+	alloc->caching_divide = alloc->pages;
->+
->+	return 0;
->+}
->+
->+static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
->+				      struct ttm_tt *old_tt, pgoff_t off,
->+				      pgoff_t *cursor,
->+				      struct ttm_pool_alloc_state *alloc)
->+{
->+	/*
->+	 * @off is always an old-tt chunk head here, never a tail page. This
->+	 * holds because:
->+	 *  - Old chunks are self-aligned: the order walk in __ttm_pool_alloc()
->+	 *    is non-increasing and starts at an order the current offset is
->+	 *    aligned to, so an order-k chunk sits at a 2^k-aligned offset.
->+	 *  - Fresh defrag allocations are only made where the old chunk is
->+	 *    below the beneficial order, at an order >= the beneficial order
->+	 *    and aligned to it, so they cover whole old chunks and never stop
->+	 *    in the middle of one; old chunks at or above the beneficial order
->+	 *    are always harvested whole by ttm_pool_iter_reuse_old().
->+	 * ttm_pool_defrag_old_order() verifies this against @cursor and fails
->+	 * the move rather than ever borrowing a tail page.
->+	 */
->+	while (alloc->remaining_pages) {
->+		int order = ttm_pool_defrag_old_order(pool, old_tt, off,
->+						      cursor);
->+		pgoff_t nr;
->+		int r;
->+
->+		if (order < 0)
->+			return order;
->+		nr = 1UL << order;
->+
->+		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
->+		if (r)
->+			return r;
->+
->+		off += nr;
->+	}
->+
->+	return 0;
->+}
->+
->+/**
->+ * enum ttm_pool_iter_action - Outcome of a per-order allocation phase
->+ * @TTM_POOL_ITER_FILL: A page (@it->p) was acquired; proceed to fill it in.
->+ * @TTM_POOL_ITER_RETRY: Loop state was adjusted (e.g. order lowered or a chunk
->+ *	harvested); re-enter the loop body for the next order.
->+ * @TTM_POOL_ITER_STOP: The allocation is complete; stop the loop.
->+ *
->+ * Phase helpers return one of these (>= 0) on success, or a negative errno on
->+ * failure (the caller then unwinds via error_free_all).
->+ */
->+enum ttm_pool_iter_action {
->+	TTM_POOL_ITER_FILL,
->+	TTM_POOL_ITER_RETRY,
->+	TTM_POOL_ITER_STOP,
->+};
->+
-> /*
->  * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
->  *
->@@ -821,6 +975,7 @@ struct ttm_pool_alloc_iter {
-> 	struct ttm_tt *tt;
-> 	const struct ttm_operation_ctx *ctx;
-> 	struct ttm_pool_alloc_state *alloc;
->+	struct ttm_tt *defrag_old_tt;
-> 	unsigned int beneficial_order;
-> 	gfp_t gfp_flags;
->
->@@ -829,9 +984,52 @@ struct ttm_pool_alloc_iter {
-> 	enum ttm_caching page_caching;
-> 	bool allow_pools;
-> 	bool fail_beneficial;
->+	unsigned int alloc_count;
->+	pgoff_t old_cursor;
-> 	struct page *p;
-> };
->
->+/*
->+ * Defrag move: reuse an already beneficial-order chunk from the old tt at this
->+ * offset rather than reallocating it. Harvest whatever order the old chunk has
->+ * (>= beneficial order), which may exceed the order the new tt would otherwise
->+ * pick. An order below beneficial_order is only reused for the unaligned tail
->+ * (where there is no benefit to reallocating). Only borrows the pages; the alloc
->+ * unwind path can drop them again.
->+ *
->+ * Returns TTM_POOL_ITER_RETRY when a chunk was harvested, TTM_POOL_ITER_FILL to
->+ * fall back to a fresh allocation, or a negative errno.
->+ */
->+static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
->+{
->+	int harvest_order;
->+	pgoff_t off;
->+	int r;
->+
->+	if (!it->defrag_old_tt || !it->beneficial_order)
->+		return TTM_POOL_ITER_FILL;
->+
->+	off = it->tt->num_pages - it->alloc->remaining_pages;
->+	harvest_order = ttm_pool_defrag_old_order(it->pool, it->defrag_old_tt,
->+						  off, &it->old_cursor);
->+	if (harvest_order < 0)
->+		return harvest_order;
->+
->+	if (harvest_order < it->beneficial_order &&
->+	    it->order >= it->beneficial_order)
->+		return TTM_POOL_ITER_FILL;
->+
->+	it->order = harvest_order;
->+	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off, it->alloc);
->+	if (r)
->+		return r;
->+
->+	it->page_caching = it->tt->caching;
->+	it->allow_pools = true;
->+
->+	return TTM_POOL_ITER_RETRY;
->+}
->+
-> /*
->  * Acquire a single page for the current order, leaving it in @it->p (NULL on
->  * failure). Tries a same-order pool page, then a fresh system allocation. Fault
->@@ -874,9 +1072,10 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
-> /*
->  * The current order could not be satisfied. Lower it and retry, recording a
->  * sub-optimal backing (so the driver can later re-defrag) when we drop below
->- * the beneficial order.
->+ * the beneficial order. For a defrag move that has already made partial
->+ * progress, harvest the remaining old pages and stop instead.
->  *
->- * Returns 0 to retry the (lowered) order, or a negative errno.
->+ * Returns TTM_POOL_ITER_RETRY, TTM_POOL_ITER_STOP, or a negative errno.
->  */
-> static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> {
->@@ -886,21 +1085,30 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> 	if (!it->order)
-> 		return -ENOMEM;
->
->-	/*
->-	 * Failing to allocate at the device's beneficial order means we are
->-	 * about to back this object with a sub-optimal (smaller order) set of
->-	 * pages. Record it so the driver can later try to defragment the object
->-	 * back to beneficial order.
->-	 */
-> 	if (it->fail_beneficial || at_beneficial) {
-> 		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->
->-		/*
->-		 * If we are defragmenting, we only want beneficial_order, so
->-		 * any failure is treated as -ENOMEM.
->-		 */
->-		if (it->ctx->defrag)
->+		if (it->alloc_count && it->defrag_old_tt) {
->+			pgoff_t off = it->tt->num_pages -
->+				      it->alloc->remaining_pages;
->+			int r;
->+
->+			r = ttm_pool_harvest_remaining(it->pool,
->+						       it->defrag_old_tt, off,
->+						       &it->old_cursor,
->+						       it->alloc);
->+			if (r)
->+				return r;
->+
->+			return TTM_POOL_ITER_STOP;
->+		} else if (it->defrag_old_tt) {
->+			/*
->+			 * If we are defragmenting, we only want
->+			 * beneficial_order, so any failure is treated as
->+			 * -ENOMEM.
->+			 */
-> 			return -ENOMEM;
->+		}
-> 	}
->
-> 	if (it->fail_beneficial)
->@@ -910,7 +1118,7 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> 	it->page_caching = it->tt->caching;
-> 	it->allow_pools = true;
->
->-	return 0;
->+	return TTM_POOL_ITER_RETRY;
-> }
->
-> static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
->@@ -923,6 +1131,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 		.tt = tt,
-> 		.ctx = ctx,
-> 		.alloc = alloc,
->+		.defrag_old_tt = restore ? NULL : ctx->defrag_old_tt,
-> 		.beneficial_order = ttm_pool_beneficial_order(pool),
-> 		.page_caching = tt->caching,
-> 		.allow_pools = true,
->@@ -955,6 +1164,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 	 * starts at an order @off is aligned to. @off is only non-zero when
-> 	 * resuming an interrupted restore, which would otherwise restart at
-> 	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
->+	 * Defrag relies on this to borrow whole old chunks.
-> 	 */
-> 	if (off)
-> 		start_order = min_t(unsigned int, start_order, __ffs(off));
->@@ -962,13 +1172,22 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
-> 	     alloc->remaining_pages;
-> 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
->+		/* Reuse an already beneficial-order chunk from the old tt. */
->+		r = ttm_pool_iter_reuse_old(&it);
->+		if (r < 0)
->+			goto error_free_all;
->+		if (r == TTM_POOL_ITER_RETRY)
->+			continue;
->+
-> 		/* Acquire a page (pool / system) for this order. */
-> 		ttm_pool_iter_acquire_page(&it);
-> 		if (!it.p) {
-> 			r = ttm_pool_iter_lower_order(&it);
->-			if (r)
->+			if (r < 0)
-> 				goto error_free_all;
->-			continue;
->+			if (r == TTM_POOL_ITER_RETRY)
->+				continue;
->+			break;	/* TTM_POOL_ITER_STOP */
-> 		}
->
-> 		r = ttm_pool_page_allocated(pool, it.order, it.p,
->@@ -982,6 +1201,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 			if (r)
-> 				goto error_free_all;
-> 		}
->+
->+		it.alloc_count++;
-> 	}
->
-> 	r = ttm_pool_apply_caching(alloc);
->@@ -1000,6 +1221,12 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 	if (tt->restore)
-> 		return r;
->
->+	/*
->+	 * Drop any pages borrowed from the old tt during a defrag move: they are
->+	 * still owned by the old tt and must not be freed here.
->+	 */
->+	ttm_tt_defrag_disown_borrowed(tt, it.defrag_old_tt);
->+
-> 	caching_divide = alloc->caching_divide - tt->pages;
-> 	ttm_pool_free_range(pool, tt, tt->caching, 0, caching_divide);
-> 	ttm_pool_free_range(pool, tt, ttm_cached, caching_divide,
->diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
->index b645a1818184..2388ff794a59 100644
->--- a/drivers/gpu/drm/ttm/ttm_tt.c
->+++ b/drivers/gpu/drm/ttm/ttm_tt.c
->@@ -450,6 +450,73 @@ void ttm_tt_unpopulate(struct ttm_device *bdev, struct ttm_tt *ttm)
-> }
-> EXPORT_SYMBOL_FOR_TESTS_ONLY(ttm_tt_unpopulate);
->
->+/**
->+ * ttm_tt_defrag_disown_borrowed() - Drop borrowed defrag pages from a tt
->+ * @tt: The tt to drop the borrowed page references from.
->+ * @src: The tt the pages may have been harvested from, or NULL.
->+ *
->+ * During a defragmentation move the freshly (re)allocated tt may harvest
->+ * already beneficial-order chunks from the BO's old tt, sharing the underlying
->+ * pages instead of reallocating them. Until the move commits these pages stay
->+ * owned by the old tt. Clearing a tt's slots for every page it shares with
->+ * @src (the same struct page at the same index) makes that tt's teardown leave
->+ * the shared pages alone, so they are freed exactly once by their owner.
->+ *
->+ * This is used both to unwind a failed defrag move (disown the borrowed pages
->+ * from the new tt, leaving the old tt intact) and to commit a successful one
->+ * (disown the now-transferred pages from the old tt, leaving them owned by the
->+ * new tt).
->+ */
->+void ttm_tt_defrag_disown_borrowed(struct ttm_tt *tt, const struct ttm_tt *src)
->+{
->+	pgoff_t i = 0, run_start = 0;
->+	bool in_run = false;
->+
->+	if (!tt || !src)
->+		return;
->+
->+	/*
->+	 * Borrowing happens at chunk granularity: a borrowed chunk shares the
->+	 * same struct page on both tts across its whole allocation order, while
->+	 * a non-borrowed chunk differs across its whole order. Stride by @src's
->+	 * chunk order instead of walking every page, coalescing the borrowed
->+	 * (matching) chunks into runs and clearing each run with a single
->+	 * memset rather than a per-page store. @src is a fully populated,
->+	 * non-dma_alloc tt (the defrag path), so its page order is recorded in
->+	 * page->private and read via ttm_pool_page_order_nodma().
->+	 */
->+	while (i < tt->num_pages) {
->+		struct page *sp = src->pages[i];
->+		unsigned int order = sp ? ttm_pool_page_order_nodma(sp) : 0;
->+		pgoff_t nr = 1UL << order;
->+
->+		if (sp && tt->pages[i] == sp) {
->+			if (!in_run) {
->+				run_start = i;
->+				in_run = true;
->+			}
->+		} else if (in_run) {
->+			memset(&tt->pages[run_start], 0,
->+			       (i - run_start) * sizeof(*tt->pages));
->+			if (tt->dma_address)
->+				memset(&tt->dma_address[run_start], 0,
->+				       (i - run_start) *
->+				       sizeof(*tt->dma_address));
->+			in_run = false;
->+		}
->+
->+		i += nr;
->+	}
->+
->+	if (in_run) {
->+		memset(&tt->pages[run_start], 0,
->+		       (i - run_start) * sizeof(*tt->pages));
->+		if (tt->dma_address)
->+			memset(&tt->dma_address[run_start], 0,
->+			       (i - run_start) * sizeof(*tt->dma_address));
->+	}
->+}
->+
-> #ifdef CONFIG_DEBUG_FS
->
-> /* Test the shrinker functions and dump the result */
->diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
->index c5205b8e8f10..22d12fea6f3c 100644
->--- a/include/drm/ttm/ttm_bo.h
->+++ b/include/drm/ttm/ttm_bo.h
->@@ -211,6 +211,18 @@ struct ttm_operation_ctx {
-> 	 * order.
-> 	 */
-> 	bool defrag;
->+	/**
->+	 * @defrag_old_tt: During a defragmentation move, the bo's existing
->+	 * (populated) tt that is being relocated. The page allocator may
->+	 * harvest already beneficial-order chunks from this tt to back the new
->+	 * tt instead of reallocating them, avoiding alloc/free churn for large
->+	 * buffers. Harvested pages are only borrowed: they stay owned by
->+	 * @defrag_old_tt until the move commits, at which point
->+	 * ttm_tt_defrag_disown_borrowed() clears the old tt's slots for the
->+	 * transferred pages so they are not freed when the old tt is torn down.
->+	 * NULL for non-defrag operations.
->+	 */
->+	struct ttm_tt *defrag_old_tt;
-> 	/**
-> 	 * @resv: Reservation object to be used together with
-> 	 * @allow_res_evict.
->diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
->index ce7533677d77..55c35bcf134d 100644
->--- a/include/drm/ttm/ttm_tt.h
->+++ b/include/drm/ttm/ttm_tt.h
->@@ -284,6 +284,8 @@ int ttm_tt_populate(struct ttm_device *bdev, struct ttm_tt *ttm,
->  */
-> void ttm_tt_unpopulate(struct ttm_device *bdev, struct ttm_tt *ttm);
->
->+void ttm_tt_defrag_disown_borrowed(struct ttm_tt *tt, const struct ttm_tt *src);
->+
-> /**
->  * ttm_tt_mark_for_clear - Mark pages for clearing on populate.
->  *
->-- 
->2.34.1
->
+Matt
+
+drm-xe-fixes-2026-12-03:
+Driver Changes:
+- Hold a fence reference while waiting for migration (Bommu)
+- VSEC requires soc-remapper (Michael)
+- Restore default PF scheduling on failed VF enable (Marcin)
+- restore userptr invalidations on VMA op unwind (Auld)
+- vf: Free preempt fences on rebind worker retry (Thomas)
+- survivability: Fix infinite loop in aux info traversal (Sk Anirban)
+- hwmon: Improve mailbox power limit init and visibility (Karthik)
+- guc: Scale suspend wait timeout with preempt timeout (Himal)
+- Unplug the drm device on probe failure (Raag)
+- Bump the LRU on a successful page fault (Brost)
+- OA fixes related to cleanup stream on PCI unbind/remove (Umesh)
+- migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE (Auld)
+- allow callers to specify interruptible suballocator waits (Auld)
+- configfs: Fix out-of-bounds read in parse_wa_bb_lines (Stuart)
+- GuC state machine harding checks (Umesh)
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/xe/kernel.git tags/drm-xe-fixes-2026-12-03
+
+for you to fetch changes up to 768b0a41fe043deeacca43848f141cb8eff5eaca:
+
+  drm/xe/guc: Sanity check GuC-reported hwconfig table size (2026-12-02 09:55:37 -0800)
+
+----------------------------------------------------------------
+Driver Changes:
+- Hold a fence reference while waiting for migration (Bommu)
+- VSEC requires soc-remapper (Michael)
+- Restore default PF scheduling on failed VF enable (Marcin)
+- restore userptr invalidations on VMA op unwind (Auld)
+- vf: Free preempt fences on rebind worker retry (Thomas)
+- survivability: Fix infinite loop in aux info traversal (Sk Anirban)
+- hwmon: Improve mailbox power limit init and visibility (Karthik)
+- guc: Scale suspend wait timeout with preempt timeout (Himal)
+- Unplug the drm device on probe failure (Raag)
+- Bump the LRU on a successful page fault (Brost)
+- OA fixes related to cleanup stream on PCI unbind/remove (Umesh)
+- migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE (Auld)
+- allow callers to specify interruptible suballocator waits (Auld)
+- configfs: Fix out-of-bounds read in parse_wa_bb_lines (Stuart)
+- GuC state machine harding checks (Umesh)
+
+----------------------------------------------------------------
+Bommu Krishnaiah (1):
+      drm/xe: Hold a fence reference while waiting for migration
+
+Himal Prasad Ghimiray (1):
+      drm/xe/guc: Scale suspend wait timeout with preempt timeout
+
+Karthik Poosa (1):
+      drm/xe/hwmon: Improve mailbox power limit init and visibility
+
+Marcin Bernatowicz (1):
+      drm/xe/pf: Restore default PF scheduling on failed VF enable
+
+Matthew Auld (3):
+      drm/xe/vm: restore userptr invalidations on VMA op unwind
+      drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE
+      drm/xe/sa: allow callers to specify interruptible suballocator waits
+
+Matthew Brost (1):
+      drm/xe: Bump the LRU on a successful page fault
+
+Michael J. Ruhl (1):
+      drm/xe/vsec: VSEC requires soc-remapper
+
+Raag Jadav (1):
+      drm/xe: Unplug the drm device on probe failure
+
+Sk Anirban (1):
+      drm/xe/survivability: Fix infinite loop in aux info traversal
+
+Stuart Summers (1):
+      drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
+
+Thomas Hellström (1):
+      drm/xe/vf: Free preempt fences on rebind worker retry
+
+Umesh Nerlige Ramappa (5):
+      drm/xe/oa: Ignore a HW tail pointer outside the OA buffer
+      drm/xe/oa: Use the drm device address_space for the OA stream fd
+      drm/xe: Reject vm_ops->access on BO mappings of an unplugged device
+      drm/xe/guc: Reject a duplicate deregister-done G2H
+      drm/xe/guc: Sanity check GuC-reported hwconfig table size
+
+ drivers/gpu/drm/xe/xe_bb.c                 |  4 +--
+ drivers/gpu/drm/xe/xe_bb.h                 |  9 +++++-
+ drivers/gpu/drm/xe/xe_bo.c                 | 15 +++++++--
+ drivers/gpu/drm/xe/xe_configfs.c           |  6 +++-
+ drivers/gpu/drm/xe/xe_device.c             |  2 +-
+ drivers/gpu/drm/xe/xe_guc_buf.c            |  4 +--
+ drivers/gpu/drm/xe/xe_guc_hwconfig.c       | 19 ++++++++++++
+ drivers/gpu/drm/xe/xe_guc_submit.c         | 34 +++++++++++++++-----
+ drivers/gpu/drm/xe/xe_hwmon.c              | 16 ++++++----
+ drivers/gpu/drm/xe/xe_migrate.c            | 22 +++++++++----
+ drivers/gpu/drm/xe/xe_oa.c                 | 50 +++++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_page_reclaim.c       |  2 +-
+ drivers/gpu/drm/xe/xe_pagefault.c          |  6 ++++
+ drivers/gpu/drm/xe/xe_pci_sriov.c          |  1 +
+ drivers/gpu/drm/xe/xe_sa.c                 |  6 ++--
+ drivers/gpu/drm/xe/xe_sa.h                 |  9 ++++--
+ drivers/gpu/drm/xe/xe_survivability_mode.c |  8 ++---
+ drivers/gpu/drm/xe/xe_vm.c                 | 37 +++++++++++++++-------
+ 18 files changed, 200 insertions(+), 50 deletions(-)
