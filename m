@@ -2,96 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDC0606A32D
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BB3606A335
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=2iybPoZW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=AY43YPuM
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=P62UGjWu;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Nk8aiRkE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47FAE10E37B;
-	Thu,  3 Dec 2026 10:14:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4494E10E628;
+	Thu,  3 Dec 2026 10:14:50 +0000 (UTC)
 Received: from fhigh-a7-smtp.messagingengine.com
  (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8C1610E31C
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:14:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9154610E628
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:14:38 +0000 (UTC)
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 441751400198
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 05:14:33 -0500 (EST)
+ by mailfhigh.phl.internal (Postfix) with ESMTP id F25C71400187
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 05:14:37 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
- by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 05:14:33 -0500
+ by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 05:14:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
  :cc:content-transfer-encoding:content-type:content-type:date
  :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm2; t=1796292873;
- x=1796379273; bh=136I1Pxf8v5QMrY1h7C8tfACfRbOqxnFtLlQbLVjgSc=; b=
- 2iybPoZW8/hlyLCnEBw9b3bl4f8tIPQ5dzbhdn2y9dN2qRLOzAQCWNLAxWXTucPt
- AZeGTHH3XflTKl3MxXf91ap4wackg8627W38UTjw7rxeXJ1PLR2oRgTwj4784vc9
- pe/CbyHcqISjCjYXrUqywB06LBfetJrSEN6++I29bugkVJEzgQauY8CDcdMcYk7G
- Hwxt5WerQMi4PKcd93yfTjzzvldtoFTtO9no7nfcCQmaTwzqy5Nb253QvckenhYQ
- Cu+u8W9OiPDRr/11a4Ao4G2hXCmgqI017XPrXM7kMSkjm41Sg93q0f2AwZxS0Bxu
- lN2yfkXZT67HlBFM6BQatg==
+ :references:reply-to:subject:subject:to:to; s=fm2; t=1796292877;
+ x=1796379277; bh=5BHqavIALIlC+UWVo06QXxM83QAQ+AvVALTz3XQex7Q=; b=
+ P62UGjWuUDiQ6CzMKk9zK9tivEwDK8AI7rD9SOlcEFIDo63pP+KXTXwV/O5UgQPR
+ dEfy9vN7zx8EVH8PIdjbZD0vzgqxbvkq16praAakS+KkXZsu06YZRurvsTLoAjuO
+ 3bJV0WXl/DFI0ieOlm+jQGR11EHWE3Mx6K/Ii8UyU/lfmhRXz5+/uw4mG6SEcdN/
+ u6Q9U/QgznxhnvpiVyVv0X6Wf5nj/8jBai0hEv6W2X3BR1usYX1qsLohM/kegRVq
+ I9SGY4GytoOqUecbyrPPfBASPt/s1U0SUPHFMW7+NEtjfw96t01tYavGPmwDQhAU
+ N7j5VkQb3XAsjIeOC3O+0w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
  :content-type:content-type:date:date:feedback-id:feedback-id
  :from:from:in-reply-to:in-reply-to:message-id:mime-version
  :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796292873; x=
- 1796379273; bh=136I1Pxf8v5QMrY1h7C8tfACfRbOqxnFtLlQbLVjgSc=; b=A
- Y43YPuM5w0JHOUdl1PNLm9fltozsAPH93NfUilI4kwZMA12IzgK9ZUSplKi64mL+
- mNh9YS7oqmJVWyvtDAvTmETmkrs3Nqt2MOdcL6FHkgT+iR01Ae1cc+e73jZh9HQ8
- YznSNxqDj3eWccqq1zWLGxSp55ufcbSvrTJAnS0bqCS3NFitKz1nNOUd4WAAMP/a
- spMWSzTirQ0tek+IRiR2RVAERL3mGjjp/wdq0KfFQbvKDvXczblKxM6/ZlcXGlqw
- vWpQBKFxR2PMUPOKZfEzn5OXFctkE2g4JON8LIf5r7CSSK4/g+e+p6EzTS+w+T21
- ee8m7T82md7OQmN+quBkA==
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796292877; x=
+ 1796379277; bh=5BHqavIALIlC+UWVo06QXxM83QAQ+AvVALTz3XQex7Q=; b=N
+ k8aiRkE/SHX17rTgaGPBmtU929xulrgEnmJjlOVF1m6jv8DavaUWiftlrCbF5HkP
+ 09w0YYvoWWrHq5gd+KA4fhlFCqVRgqOfBq/q5lik2rbXhAbeZmqz+LzXVIcKBWMN
+ Bg30egr/2XgpujIj7GRca3jTHj3o5LqyeMVS7kwiN4f5IITf0sqUg+p5pNYYkg5/
+ cMctheuSTtGxd/QeDgBzuke9xPthVPDWwOnufJzgMbYahrxhzdfJ8HuWH3Bq+Ct6
+ djuOsl/xF4WuIubt04uy37hUyk4YSV9wKcp7dyr4CrigiCu8C6UIyiZtaRn7EjDF
+ YHZa18beZlfwaDcuvMjuQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796292873; d=jannau.net; mf=PGpAamFubmF1Lm5ldD4=;
+DKIM2-Signature: i=1; m=1; t=1796292877; d=jannau.net; mf=PGpAamFubmF1Lm5ldD4=;
  rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm2:rsa-sha256:JnDBV/Tq0zj8NEdiyrq0IGEGAtwoUrBH2PMfod7SvUgzOFV
- KocdeMHNZ6tj7nBkw2JpC7vGcI6/0pH2hGh/2EouJY8JkPBxQmPJx1lp3/TSi9XQ
- rF+LBfMEXnle+cJe5bnF5ygXPl2EgvdU7zDzZUy9V/qBpva/wGds/riNnvt7opPX
- ahOBkochHjfZPBMgB4GsolqaOncB9lWJXKkRlDZdJtrf+aV09VTy7kO6AmrgfPp9
- 2qDYlhk2/xAtSJ0dcSo+evyQ5wXwEfsCJFB1Tn5YT4WOfU8aQtAHkAsYLmEmJouN
- +W9I8oRM0TKuHmu9LTB1hzjK7BhCDza+vpGlYEg==;
+ s=fm2:rsa-sha256:ozCOsxkdsCZR01DpBr0Tu+v7X2ai6C06MCzPDbIY3RbUvUd
+ 5q99s99kYFAs6XuKtIed5vgXMLC1P6xVnJsFBMMtRMKBmPAeWiDIYxAZbipADIss
+ bLnwPIi+lCyYMT7vswwHF5UOPvozOeZBRLDyNlyAskGnZx3bOPPOFGyaSdTp+ARi
+ 8NbM4Mo0HFmiRyNuOSke2C9jcSDs4+NragZFid6BarpRK/MlfJOz9sgXt6EjUR0/
+ SmJNCHSgqo4QacjWaYvwhBzZFPS4IH/XwV3nk5ODHaB3RfwqSZjc2PbhT3c/fIBw
+ 0NcFK2gwAHpzJhcMINc/H3XWlPM1ditXP5Khs3A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
  action=mi-m=1; hc=12;
  hn=cc,content-transfer-encoding,content-type,date,feedback-id,
  from,in-reply-to,message-id,mime-version,references,subject,to;
 Message-Instance: m=1;
- h=sha256:m2JM7fYz3aUR6m0CXgWukVEQ/mDirJUVHMhZQoHkkdE=:Lf4KYfogDO1jydQBEfO9hArnckQWTokK8huNtKaAzsQ=;
-X-ME-Sender: <xms:CEERa1wjiYVE_NpLUrt1cjoxyHN5XvX4oHVdtGZg4ZnIB5FTg0Yl9A>
- <xme:CEERa0-LgKi-Hmg7YQNU8zM3f5g2-glnCuqBjCzX55Ot3qMkEha1uxwcyFBq2eHR0
- SPrIpH5HQubzuM3Cf5mXIqfZQUHsz41wTQItA6VIi5cRk63vVPPz54>
-X-ME-Received: <xmr:CEERa6KQkn1CUkm9NRspQLEbcHToMGLVgh8g2J4J2CLGcBNYtI1JtliwNNZMKj7kpLRaG8Vd8AX2nm1Yf6EXIl4BfQMlT6qF0pnR3g>
-X-ME-Proxy-Cause: dmFkZTEFgV9qLs80HTWFKEUZx6Mxs2eqTiF//4vIMbiq5rr9Ft8MMopkeeESfB7n7ktJvM
- uGWX9sSpreAV6pV5N5Xr4VoZJF0hhWBqW7KkAFDqastejh2JB8AjV4BKgNx7yhN93K5xcK
- VgZOViKitZVj50s8QVS2ufckoTyj1/BBHIAWQ5n8eer0l/6w+ZR734g5OukntzR6BstmjK
- JnOqA4sJ+MkvIilGsmgwfJYY1TEpKkD7zYiPLlyZd/WRrnM/9Zw3ONfGB5/6IadUuPcOJX
- 9JJ0bj0N1QmiL3AW4QEYWohcFaNisz/hCowd8UQ76/0fQOXMr2G5Y7S1fWYUfrnspL5XSP
- 80eHJX7qzCWL97+REJy0SfwaF4TW1x02qh4YzqfQqz3N8ia8mcNfKwUKjp3U+R5U8D4Y8D
- dB5dYR4tArhd6W2S8dYXTGkfHjPYp4oMX5ZvjZm9LOGT2xFzXq9pq5mjPomn+N7fU1XBp9
- bbM0Mlwm0xF4bbW15FuRFm/sSs//CRZEWXSKkoHKjKMTmleNYwPpe6KpjGEbCbzt/mcPPc
- 7WAtB9zfWl6t7QMR1oykA1Qia6xtppJTtsBinqltATd66fsujHzV6KBJzn7cWPh/G01p4r
- iPczaKFVNxsXXoqd333iTLVyqmCEYdWfZxgGcJV90vqZJ0bDg6O0AhUgnBgQ
-X-ME-Proxy: <xmx:CEERa5_cARXS6EhRrHN7jpCFD0ooZWdInXO_F62OkzFsHQsGUR053A>
- <xmx:CEERa2Fi2kyJeu28pfN0lY91xeVpDKDWJpCy6lwdavWmOavs0WxjDw>
- <xmx:CEERa5Nhj-dJ4J7rrxHH_3mjQc81iCFtmneWvUd7dARdMUm3dY8J5g>
- <xmx:CEERa1TPmMimqzzU4gH6r9uut6R1Xl8CIg4B6U3O8VXwh58Ukb7SxA>
- <xmx:CUERa1OhKE-0gvsdEaO7YNuxFzmPU4qeA6_y_ghG0EOvtVZ1lZuedis_>
+ h=sha256:ngZotZKCL9YRCm5TOh0CtRoD4WZwBSR7xRgCNlgn9x0=:1bx9DN5MPD6KYnS8N52UakPtZzdAPuWKsdEJ7CtASHg=;
+X-ME-Sender: <xms:DUERayKAI_z-Wf1HWayiz94nQp4Zb-v7ToFzV6t54-xo313piQbGNQ>
+ <xme:DUERa7PRRMPmraCrIczVA8GlrR4YrwsoJeHsDdcmmdzULIDG5vfcHorWdGLGfwuYQ
+ oe2lq0MzGf9w5pzo35my57DykpVE6CRf8-TOYsNe8ZdInn5zOGKRRIh>
+X-ME-Received: <xmr:DUERa1rwP7qZ2jIqqfuf-43pcnyDwQYI-lEZYc2XUTt34mLXpFJc3z1rfs2EjQasCIjA_1xh0Z1biGjPU7LKooazL0M2ZMXc7SQYmw>
+X-ME-Proxy-Cause: dmFkZTFaqfGs/I9+aDB3VGN75CXN+21ZsrXE+S5U92AhYCcUDc+p3ecpWk0vBZZPe/Wkea
+ sGtxtkdG3nJLC52yNTrCO0JOlwIVPI0Tl6O4UvUfBZqt47PXHBmrDAmihqZqClW9020Y7V
+ reGMmlhlHY0YdjN0eOigOehSEZTMOw0xh6KoOr5xW7At0yHz0cZafM9wto5/EXnPUeZknn
+ m9ZRlqOAdkjhVpKrZwLN1SUVzlT/JB2qYy0gvJ7nqSVoTsaRBWoFQdYcopaCGs/OQTwZMW
+ 5Gxqbs2jgfPog6iVlaoREQ3/1c16D7ik+MaFRo4VwFfOT+rB9LiP2sItWl5NR04CYUL9LK
+ JUk594Asyvg/H/kyOz/7B/xv0nNRD2Cwquhl2wTcrm2IURwaKVhugD7A7oydm3rgUQ3S3C
+ UPJAYREC6MCB88//cNV/OvfhB4dRKORIs2vKkDpH96sKflc4gcGVC/y4DUtTLzLcn7H53N
+ lIe8yl6eDqwb2i2igfQuEVHbRBo+wkUxzFR9KIip82idkSyVcHHhmqYk88Mj56LKPZ4vnn
+ 7jA+2Ndwr3+tMGEJ6enGoKRe2NjLQq65cCydECKKi/5dOOWzQeEgYRG0OoEukke7wxreib
+ Vn0vpS4XxH1zGLM9/XHnEfc/slT8RMGB6siGZFFBnZdvCiM3IWeXfEZoOKOw
+X-ME-Proxy: <xmx:DUERa1F4_LD9NpdIGv0mz7xjTPB36Uid-_NyGqzuDucCGzW5_r4Z_w>
+ <xmx:DUERayK8lHafcoy0uM-KzQ9mElCb2v5RgZRpHzPJnKDAeFms1ZR4xg>
+ <xmx:DUERayg_93OmXWciT9sAR0Vl9ytF0hxHclNO6s4XWhYjkwIhp8vCgA>
+ <xmx:DUERa04sqJZOqrECs10gj20oKT66spU9pIRCRV1zP0iNm2v5x6G9pg>
+ <xmx:DUERa8LuA2AsVF3AucjLCWgu8MFGIx5cQ1oFpknkifDvlhw9QMLWj7_C>
 Feedback-ID: i47b949f6:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 05:14:32 -0500 (EST)
+ 3 Dec 2026 05:14:37 -0500 (EST)
 From: Janne Grunau <j@jannau.net>
-Date: Thu, 03 Dec 2026 11:14:06 +0100
-Subject: [PATCH v3 2/5] drm/gem/shmem: Initialize private objects via
- drm_gem_shmem_init() too
+Date: Thu, 03 Dec 2026 11:14:08 +0100
+Subject: [PATCH v3 4/5] rust: drm: gem: add an is_imported() accessor
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-2-8ca393e83e20@jannau.net>
+Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-4-8ca393e83e20@jannau.net>
 References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
 In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -113,13 +112,13 @@ Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
  Janne Grunau <j@jannau.net>, 
  Deborah Brouwer <deborah.brouwer@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4417; i=j@jannau.net;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1820; i=j@jannau.net;
  s=yk2025; h=from:subject:message-id;
- bh=Lf4KYfogDO1jydQBEfO9hArnckQWTokK8huNtKaAzsQ=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBR4aVc/8cEOBqP5LG/9lf8N5Wcbs21hLvrit3eT77+
- 1yIeHSpo5SFQYyLQVZMkSVJ+2UHw+oaxZjaB2Ewc1iZQIYwcHEKwEQe9DL8j2zpnrwxMy78Bcv/
- 1H4NVz5dNebjy09X3Pv9SZ0/Mm8tA8NfkWWfJvT7fHn3jz+iQlPR543nhXi5c5GX05jFCvbx5y1
- nAAA=
+ bh=xshlJWd/u0/ShZcxh+KU2OAY3Ta3Ro3vrgMticrbvzo=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBR8bty+ZfnHx0Y3nXMdEPrN+C7rK/NP/asy7qbm5kl
+ Fkc362gjlIWBjEuBlkxRZYk7ZcdDKtrFGNqH4TBzGFlAhnCwMUpABO5u47hv0dsvlDUuvkCjeZ8
+ N26kMvG8Do5Oe2Xq5a4z9d9m80L7OkaGm8FL/8RsX6W79OG5M1bfLH43Gz7RPLnWzL4/TGW22pU
+ SZgA=
 X-Developer-Key: i=j@jannau.net; a=openpgp;
  fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -141,110 +140,58 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rust drivers need to initialize private gem objects when importing
-DMA-bufs. As with regular objects the ideal way is to allocate the
-object in Rust and initialize it via the DRM gem shmem helper. Expose
-the `private` to the exported drm_gem_shmem_init() function.
+From: Sami Tolvanen <samitolvanen@google.com>
 
-Link: https://lore.kernel.org/rust-for-linux/20261118114102.490384-1-aliceryhl@google.com/ [1]
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Drivers need to check whether a GEM object is PRIME-imported.
+
+Add BaseObject::is_imported(), wrapping drm_gem_is_imported() through a
+C helper shim.
+
 Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
 Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- drivers/gpu/drm/drm_gem_shmem_helper.c | 34 +++++++++++++++-------------------
- include/drm/drm_gem_shmem_helper.h     |  3 ++-
- rust/kernel/drm/gem/shmem.rs           |  4 +++-
- 3 files changed, 20 insertions(+), 21 deletions(-)
+ rust/helpers/drm.c         | 6 ++++++
+ rust/kernel/drm/gem/mod.rs | 8 ++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_gem_shmem_helper.c b/drivers/gpu/drm/drm_gem_shmem_helper.c
-index d654a22a30de..7042d59ef86d 100644
---- a/drivers/gpu/drm/drm_gem_shmem_helper.c
-+++ b/drivers/gpu/drm/drm_gem_shmem_helper.c
-@@ -51,8 +51,20 @@ static const struct drm_gem_object_funcs drm_gem_shmem_funcs = {
- 	.vm_ops = &drm_gem_shmem_vm_ops,
- };
- 
--static int __drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_object *shmem,
--				size_t size, bool private)
-+/**
-+ * drm_gem_shmem_init - Initialize an allocated object.
-+ * @dev: DRM device
-+ * @shmem: shmem GEM object to initialize
-+ * @size: Buffer size in bytes
-+ * @private: Object w/o GEM backing store if true, for example dma-buf
-+ *
-+ * This function initializes an allocated shmem GEM object.
-+ *
-+ * Returns:
-+ * 0 on success, or a negative error code on failure.
-+ */
-+int drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_object *shmem,
-+		       size_t size, bool private)
- {
- 	struct drm_gem_object *obj = &shmem->base;
- 	int ret = 0;
-@@ -94,22 +106,6 @@ static int __drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_obj
- 	drm_gem_object_release(obj);
- 	return ret;
+diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
+index 65f3f22b0e1d..8cf3ca7aeeb2 100644
+--- a/rust/helpers/drm.c
++++ b/rust/helpers/drm.c
+@@ -16,6 +16,12 @@ __rust_helper void rust_helper_drm_gem_object_put(struct drm_gem_object *obj)
+ 	drm_gem_object_put(obj);
  }
--
--/**
-- * drm_gem_shmem_init - Initialize an allocated object.
-- * @dev: DRM device
-- * @shmem: shmem GEM object to initialize
-- * @size: Buffer size in bytes
-- *
-- * This function initializes an allocated shmem GEM object.
-- *
-- * Returns:
-- * 0 on success, or a negative error code on failure.
-- */
--int drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_object *shmem, size_t size)
--{
--	return __drm_gem_shmem_init(dev, shmem, size, false);
--}
- EXPORT_SYMBOL_GPL(drm_gem_shmem_init);
  
- static struct drm_gem_shmem_object *
-@@ -133,7 +129,7 @@ __drm_gem_shmem_create(struct drm_device *dev, size_t size, bool private)
- 		obj = &shmem->base;
- 	}
++__rust_helper bool
++rust_helper_drm_gem_is_imported(const struct drm_gem_object *obj)
++{
++	return drm_gem_is_imported(obj);
++}
++
+ __rust_helper __u64
+ rust_helper_drm_vma_node_offset_addr(struct drm_vma_offset_node *node)
+ {
+diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
+index e01b8311dd89..8cedfabe712b 100644
+--- a/rust/kernel/drm/gem/mod.rs
++++ b/rust/kernel/drm/gem/mod.rs
+@@ -187,6 +187,14 @@ fn size(&self) -> usize {
+         unsafe { (*self.as_raw()).size }
+     }
  
--	ret = __drm_gem_shmem_init(dev, shmem, size, private);
-+	ret = drm_gem_shmem_init(dev, shmem, size, private);
- 	if (ret) {
- 		kfree(obj);
- 		return ERR_PTR(ret);
-diff --git a/include/drm/drm_gem_shmem_helper.h b/include/drm/drm_gem_shmem_helper.h
-index bcbb92f3fe9b..60a09a3289a7 100644
---- a/include/drm/drm_gem_shmem_helper.h
-+++ b/include/drm/drm_gem_shmem_helper.h
-@@ -107,7 +107,8 @@ struct drm_gem_shmem_object {
- #define to_drm_gem_shmem_obj(obj) \
- 	container_of(obj, struct drm_gem_shmem_object, base)
- 
--int drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_object *shmem, size_t size);
-+int drm_gem_shmem_init(struct drm_device *dev, struct drm_gem_shmem_object *shmem,
-+		       size_t size, bool private);
- struct drm_gem_shmem_object *drm_gem_shmem_create(struct drm_device *dev, size_t size);
- void drm_gem_shmem_release(struct drm_gem_shmem_object *shmem);
- void drm_gem_shmem_free(struct drm_gem_shmem_object *shmem);
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 78a152f0f30c..264ab188f77d 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -320,7 +320,9 @@ pub fn new(
-         unsafe { (*new.as_raw()).funcs = &Self::VTABLE };
- 
-         // SAFETY: The arguments are all valid via the type invariants.
--        to_result(unsafe { bindings::drm_gem_shmem_init(dev.as_raw(), new.as_raw_shmem(), size) })?;
-+        to_result(unsafe {
-+            bindings::drm_gem_shmem_init(dev.as_raw(), new.as_raw_shmem(), size, false)
-+        })?;
- 
-         // SAFETY: We never move out of `self`.
-         let new = KBox::into_raw(unsafe { Pin::into_inner_unchecked(new) });
++    /// Returns whether the object's backing buffer is imported from another
++    /// driver.
++    #[inline]
++    fn is_imported(&self) -> bool {
++        // SAFETY: `self.as_raw()` is guaranteed to be a pointer to a valid `struct drm_gem_object`.
++        unsafe { bindings::drm_gem_is_imported(self.as_raw()) }
++    }
++
+     /// Creates a new handle for the object associated with a given `File`
+     /// (or returns an existing one).
+     fn create_handle<D, F>(&self, file: &drm::File<F>) -> Result<u32>
 
 -- 
 2.56.1
