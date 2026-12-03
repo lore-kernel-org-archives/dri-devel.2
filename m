@@ -2,48 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB7F606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03BC606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CYZTFbV+
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DfADLbXC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CE6911225B;
-	Thu,  3 Dec 2026 09:43:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F5DB1122A4;
+	Thu,  3 Dec 2026 09:46:56 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8FC42112192
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:43:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A31A91122A4
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796290994;
- bh=rTxiDC/FGWyDGvbvgZoyLSOyo7f8Iu9LRMy2GdyQm5w=;
+ s=mail; t=1796291208;
+ bh=8l0b/+NlKcz+Pxux0oxTpexnN3oXVq4AElVG20UiEPU=;
  h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
- b=CYZTFbV+FV7/MWtRR0+JtLUziwW2ra9Rqi0hI7Inec2J8jAFfvfVDKFNFdof1c+4P
- h1Fko9e6P8UBzuqFCV5kFK33H94sU2+XZ7mJWWk2IBilulJnMRI3WeLRdqz3ZAT0uA
- eWduU6aJURH8CQJ4vg4f8ul2AlOqOv9sNyCx3HxsO8+CJ9MWFka7kVsN4DzdM6umr1
- IWPGRkgvnJpGWJkul7jo9w5FN+iyVIhIG4lDWekaO/alqqWwOCl79RV3egiCZaU0qo
- bTOBy0+pLZrUMdsrKKp/JruHFRVV0sJ8/TqpVH+jkyELQU6yZ9HurQrJReh3pxRMzC
- A2H+kjGFxhVAg==
+ b=DfADLbXCjXUfKIPot/JDzUaTRw9s/5cSgD/zMzYqs7JR/UxllvLKlPFi/PgTlo83n
+ YJzpWbiynFf9Xqf+qbEGAQmKZ3xi3HhPMIGKQXrL1Ow7tnKPrXNWvWZXB5StjmbKi7
+ XgNiD6HlM7Ke/PGne+i0vMfH+hFA4rxCsWDI0slygJBSC10/VMbrw+H5q7qpGKg5b+
+ tOjEZz8jylUa1TPc5RUt3S9xTGfRsGyGrE0iUfb7n3coXytpHPiMIeMgfqkG26NlDX
+ bXpFiOiuXSwfEPRZhi6/MSH1TPhkbkyA2u0A6/mIdq+1psTvfTqkykNJSYatQBqgvo
+ Ogq0G9EqM6nMA==
 Received: from fedora1.home (unknown [100.64.0.11])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: bbrezillon)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 541CC17E052D;
- Thu, 03 Dec 2026 10:43:13 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:43:10 +0100
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id AB74617E0967;
+ Thu, 03 Dec 2026 10:46:47 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:46:40 +0100
 From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- =?UTF-8?B?QWRyacOhbg==?= Larumbe <adrian.larumbe@collabora.com>, Akash Goel
- <akash.goel@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+To: Steven Price <steven.price@arm.com>
+Cc: Liviu Dudau <liviu.dudau@arm.com>, =?UTF-8?B?QWRyacOhbg==?= Larumbe
+ <adrian.larumbe@collabora.com>, Akash Goel <akash.goel@arm.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
  <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
  <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH v2 0/5] drm/panthor: Fix partial unmaps, again
-Message-ID: <20261203104310.2e8af851@fedora1.home>
-In-Reply-To: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/5] drm/panthor: Fix iova_mapped_as_huge_page() for
+ imported BOs
+Message-ID: <20261203104640.4db9c2ae@fedora1.home>
+In-Reply-To: <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
 References: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+ <20260924-panthor-fix-partial-unmap-v2-2-59a68a1f9e14@collabora.com>
+ <043e60c3-bf24-479b-9b87-1a6682a7f576@arm.com>
 Organization: Collabora
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
@@ -69,45 +71,95 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-+Dominik who sent a slightly different fix for the same bug.
+On Mon, 5 Oct 2026 11:28:43 +0100
+Steven Price <steven.price@arm.com> wrote:
 
-On Thu, 24 Sep 2026 13:04:37 +0200
-Boris Brezillon <boris.brezillon@collabora.com> wrote:
+> On 24/09/2026 12:04, Boris Brezillon wrote:
+> > Imported BOs have no backing.pages array allocated, leading to a NULL
+> > deref when iova_mapped_as_huge_page() gets called on them.
+> > 
+> > Implement this check through and sgt walk to reach the position of the  
+> NIT:                           ^^^
+> s/and/an/
+> 
+> > sgt targeted by a VA, and check that the DMA address is properly aligned
+> > and the size remaining in the SG entry is bigger than a huge page.
+> > This is basically matching the logic in vm_map_pages(), with get_pgsize()
+> > being replaced by a simpler test, because we don't care about the pgcount
+> > info.
+> > 
+> > Reported-by: Akash Goel <akash.goel@arm.com>
+> > Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
+> > Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> > Reviewed-by: Akash Goel <akash.goel@arm.com>
+> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>  
+> 
+> Reviewed-by: Steven Price <stevne.price@arm.com>
+> 
+> Although there's a minor style issue below if you do respin (see below).
+> 
+> > ---
+> >  drivers/gpu/drm/panthor/panthor_mmu.c | 44 ++++++++++++++++++++++++++++-------
+> >  1 file changed, 36 insertions(+), 8 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+> > index b0a7033480e6..6cef954e2cba 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_mmu.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+> > @@ -2299,7 +2299,6 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+> >  {
+> >  	struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
+> >  	u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
+> > -	const struct page *pg;
+> >  	pgoff_t bo_offset;
+> >  
+> >  	/* If the 2M-aligned VA is outside the mapping being tested, we know
+> > @@ -2309,16 +2308,45 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+> >  		return false;
+> >  
+> >  	bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
+> > -	pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
+> >  
+> > -	/* In case of shmem backing, we know we can only have a huge mapping
+> > -	 * if the bo_offset is 2M aligned, meaning we can skip the folio size
+> > -	 * check if it's not the case.
+> > -	 */
+> > -	if (!IS_ALIGNED(bo_offset, SZ_2M))
+> > +	if (drm_gem_is_imported(&bo->base)) {
+> > +		struct sg_table *sgt = bo->dmap.sgt;
+> > +		struct scatterlist *sgl;
+> > +		unsigned int count;
+> > +
+> > +		/* If this is an imported BO, we have to walk the SGT and
+> > +		 * check the dma address/size alignment to determine if it's
+> > +		 * a huge map or not.
+> > +		 */
+> > +		for_each_sgtable_dma_sg(sgt, sgl, count) {
+> > +			size_t len = sg_dma_len(sgl);
+> > +			dma_addr_t daddr;
+> > +
+> > +			if (len <= bo_offset) {
+> > +				bo_offset -= len;
+> > +				continue;
+> > +			}
+> > +
+> > +			len -= bo_offset;
+> > +			daddr = sg_dma_address(sgl) + bo_offset;
+> > +
+> > +			return IS_ALIGNED(daddr, SZ_2M) &&
+> > +			       len >= SZ_2M;
+> > +		}
+> > +
+> >  		return false;
+> > +	} else {  
+> 
+> This 'else' branch isn't needed - since the above branch returns early.
+> Dropping the below back out of the braces would make the diff easier to
+> read - effectively the drm_gem_is_imported() branch is just added and
+> the rest of the code is left as is.
 
-> The first patch is just a theoretical perf improvement to avoid
-> unnecessary unmap+map caused by false positive returned by
-> iova_mapped_as_huge_page(). The second patch is a fix for a real
-> bug when iova_mapped_as_huge_page() is called on an imported BO.
-> The last 2 patches are just consolidating the logic to make things
-> clearer.
-> 
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> ---
-> Changes in v2:
-> - Add a commit dropping a redundant panthor_fix_sparse_map_offset() call
-> - Collect R-bs
-> - Link to v1: https://patch.msgid.link/20260917-panthor-fix-partial-unmap-v1-0-c7008f15fea3@collabora.com
-> 
-> ---
-> Boris Brezillon (5):
->       drm/panthor: Avoid false positives in iova_mapped_as_huge_page()
->       drm/panthor: Fix iova_mapped_as_huge_page() for imported BOs
->       drm/panthor: Consolidate the is-huge-page-mapping test
->       drm/panthor: Actually check huge-page mapping on sparse regions
->       drm/panthor: Remove redundant panthor_fix_sparse_map_offset() call
-
-Oops, looks like another one of those fell through the cracks. Queued to
-drm-misc-fixes now.
-
-> 
->  drivers/gpu/drm/panthor/panthor_mmu.c | 112 +++++++++++++++++++++++-----------
->  1 file changed, 77 insertions(+), 35 deletions(-)
-> ---
-> base-commit: 45585c3aa285854face65293acc95eff73063d6d
-> change-id: 20260916-panthor-fix-partial-unmap-a52034f21184
-> 
-> Best regards,
-> --  
-> Boris Brezillon <boris.brezillon@collabora.com>
-> 
-
+I ended up not going for this approach, so the pg variable is scoped to
+this branch instead of being declared at the top, with the risk of
+dereferencing it when it's uninitialized in other places. We can always
+change that in a follow-up patch if you think it's still preferable
+over the extra indentation level the else branch adds.
