@@ -2,94 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D6606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8934E606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cXSU3fAN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k12brN6n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AE3F9112C8C;
-	Thu,  3 Dec 2026 21:31:39 +0000 (UTC)
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com
- [209.85.210.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44BEF112C86
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 21:31:33 +0000 (UTC)
-Received: by mail-ot1-f50.google.com with SMTP id
- 46e09a7af769-862b273ed58so33508a34.2
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 13:31:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796333492; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42CEB10E3E3;
+	Thu,  3 Dec 2026 21:39:54 +0000 (UTC)
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com
+ [209.85.210.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEB910E581
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 21:39:48 +0000 (UTC)
+Received: by mail-ot1-f46.google.com with SMTP id
+ 46e09a7af769-862b273ed58so34282a34.2
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 13:39:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796333987; cv=none;
  d=google.com; s=arc-20260327;
- b=k42E7ONMIeZS3EUo/wHpTRBgAjITl9wZCvCJ6zEl8Cp48rdB/mOW/tp2ivm3rGekfX
- HW+dr6pbBkLdCHmkWugKBLisJUWpd4Fqqr2jzBeYcwUXtPhZFVC+1k+o2dP2hsVtOCk0
- ZgE3fS9cxTFiODDoEsRFneUR80OvzwqLXQgtj9qb3FI8hrfeVVNV6RljzqQSGfHk2wST
- 9n89mk3g8qVvqSUEa+cK8viibj760wuKmaU5Su7AFMl7FGmQO2xd49GvcZL5tMtbq02h
- d64mskkaPJbLQP0LU8wE1grYLgz8i8VkNPsewFPM80t+8Y9Pbx562Ar/ec1sckSmb/yE
- 434w==
+ b=n62j3D5JTkvC0i45kqpnqugoyR5zGNAus52EfhPZEjZLcdMCuPCTV5ehsXGvfQ5t8G
+ NMErwUcggt5XLx5vz92qYXsKeuoJ48boz5EWHzSs6wHgLYmAZXfHksCdSqLt/ZaUYHM2
+ 5LSOzafRdNsKGtRnj4LeReQchY2Tiq8niNaB6QVSeXgGcwcjICwLZ8bRDR7wk2HigCwj
+ DCGjbe4HAf9QzuWdwFVAWuYTy8KdWWC1PY6bfoYdkmr97cLj5G0/ZOcziWZGNwqas+pI
+ TjmihVxDDqhzOSEKSnVl+zIvtjVzL273BfIuKPQZvAaLnuHWiYyyzejUNYCEpS2pQ+Cf
+ 5vwg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
- fh=iF4fBFu0KVFTLi0OwxtRxNKN44tfNJV5HfAojVLCkU4=;
- b=g6WzouVcx2/zNB4M4SgdCOdUcmuZz39FK9Ed+2pZST72rYCuY5CBgnNtXBybsOMOpT
- G/3tgkljdDc9oGMpgH7CwgJrD7ANmpSrq2VPd9Y5LswvCtBGwoEZQf4UarHotE+B7Irp
- j0fNLv/DqUE2GaQC/pe+xN9ADfkj/AewYAefaxnKFRG06j/y0CIa0hLVmNWCuTshp9QL
- eZl/7LhUeOICpr47cUGuVMF8vklWwLBzGBAJi1yIs+d/U5pITwUftccIJoqblTBbXPu0
- OXQI1UFNhVudlGHNAYn+/yQ1KQ1IPUTSY4H++Kgc8s3rWzPJ7A25GE14gy42bwLVFanR
- ghFg==; darn=lists.freedesktop.org
+ bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+ fh=zVUTvZJd6zODdOv/emuysWfh8SAq8WKyvPZFh7idzM0=;
+ b=W/KrT5DCedT6KMyS7MfacymUIc9P5BWiXllxQdICeCaVH0Rwa+Lvj4s/cdNdr09Al1
+ OEWc6kYb6vqU6J1Yk3MZ9NqRruWaqpzy1xsf5c1ZSnKi5aCsxTE9tWJkJcxJVVCRR8m9
+ v+QtX+2E+/RrDRcbHWhtUEsAguht1v6+7tmdpDtT7ntSVKBeVSlgB+gxnnXvNBvptivb
+ ZEzz/2uyGn7nYhZaMEcV8fwKkaph7lwREyLu4duXfdjoKFN2oGxeIBbB2kN+YHWRldFR
+ 8AoMCweUmEGwE3wL7BQjDg6F21lDwgIpDIdo+I24WmpnV0VNsa3tBIgKqgIDbwl16j7S
+ Sf8g==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796333492; x=1796938292; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796333987; x=1796938787; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
- b=cXSU3fANPC2ajg0MRRFIXN8Ttt441OKbnM6BPTm4C/GqDvbAFsWNS9uaiX8Y7sYwxg
- LJh7ApqNCEyZrBS/ehie/fcsFXevJq2M35qyfyyjetCQsz2H07G91Mb/rZQLRL4Do3W2
- u9FdoCmsLIEIvPjX37vkn4FDaIQeL4qGf0HZI1pmhdIEEN2d+uUS7mxrkv5Jd26y3Tac
- 9kfyO6rL5Cm792hvzrRSN2QUdl1rcjmsNU5Sn+L9WN5lai6Y1du9ch+rJLjsOTIBDZPd
- d/P7gowk8Gww9Nm3RKgBHJlOpQqVgghG80lOE3CVnONdUmXAUvZMJ+XP88Fps87cvnbe
- hTyA==
+ bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+ b=k12brN6njnIDYt4rjMvtnqnN+Shj3HEmRyCHP+cya39Zk5c+2TNngC887S0czDtBHA
+ ZbWcvF1fkYmmDqI3d4rqqaGMGbo+W2F88TwJxU0lGXgDrqGGm1ESN34ACSOn69Lwg2Gt
+ 3MGxmExyxBpp5kKDeEKwtceLrH4QKxwsZY3ehaoct4PzxR90ZQzeZRTV74McYCdj8OVU
+ JgnwpoTpJ/c6ruVroP15jVq6NMmQM7qOzuAYNJqu6Jz14vl00gtKv4uOJX89H4v3x8tP
+ vgshKjzticONilsA0G1Ec9K4O4AwtBKCWAzmPN6dvDsSowMs+SOsGIt4q/E0LOX2SzKw
+ +RZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796333492; x=1796938292;
+ d=1e100.net; s=20260707; t=1796333987; x=1796938787;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
- b=kFMtNerdjAHwMtaRFPEXYTo56OQUI1Gfeo4uaKDalCA6XDb0NE78XLPEI91ksmNGYP
- fjTn51QkIb/zUXdMUbRBOfi8kRV7Y6t53gYbviUKXz9sN14vup75gnIrLHglnG3vgIhF
- od1iiRAnvllk+lp2wEwuWkPZM5hZR3gvkZjcIwCco21NuGC0fEw4/EoK+e237n13vctj
- 4I5o9QYo60/Y/pZpXuWuVimVqHIN+8qo8P9loaiU7e3V/HWCu1cdWsUVOyeD53NRz5OM
- cZ/ej2d6Vmm5YTjwppjYPLiDlsuQ/xlWpHnHvC+7gBPJVSGSY0LKE5e/WtppIe7goUVZ
- 2htw==
+ bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+ b=bYVIf5XHBkxgh25UcPsDvbpP0qKus4Z5qvX5yVYy+rHXGKX7wlkeK96LkFMA0WEfpa
+ 7CjjwEg2zyeJM94PlFSrIeYvD03hN7If+hpr1Hd39wZjA3F1vcnMYxe/KNWQKsOZlqUr
+ OzdEmpopxRFGmbtfrLftVKpgQ36FT3yia9eaZSnz+QfktwLfKbY0ZzNVWHdZWG+yFZVy
+ Ew6HApe+3oNRa5oS9OeNelr4CwqHnk9S8YDUVI/RK1wLKmWLGAGOvh6SH29X3l3zrY3S
+ P14CCD/IeuCexdCyAV7UcptGqXNsgWRZBcPKJJxPDX30boEZ4ecT2dN/0++iDPP2v8ag
+ 5SGA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGVunbtu6iW80mgPALLkmuL4bbn2hSZmKT91+COx4hr5K/BHrCAb4cOkw1doeY5gYDwyFhy0VyxRLo=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Cw+uYn9tY3JnNCIddpNad4DuMVLao7/5HS5tn7QSWRBMgDua+
- GHooU0k5bjBexFGLYI7eNsQ1mprvoUrXFuGTnEIT38kgMmiceo3q7vjaD+ny3p7qnDBEp89PQEE
- iCtZnwGreLc99xxe7FfZAa+7o+jJ2SpM=
-X-Gm-Gg: AZFdTZcDgWn1HtXnuabhdJzV5tkAi/LcpFtSG+lVg8lGnFkI7bJi+ax/oqowZ2rwN/b
- E10wN/BS6RTaxWNtFIlTYk23JaHttvmyk9HXz9Y7B8ZhSz8SEf00WZG5jj9K2EE9Nuq41tNcQhB
- YT2i6TYvv5HeTWkSgDA/QU1KWVHpDU3ypmNCaYpGeytcH2x81GADpGk/3myePHFj7tjKagbYX33
- utsNe/QyQ32AphWkwd6gINJ9B5L0zM1fnuqRt1rkHQS4xPheSZy5h8L72eNPogwop3iAluCwJ7D
- b6wVSVxCZ9ipsFMdMQsqPd8VpCnzSRUC0mIgc43pfAWja2u6/XF9vcFgDZV0G/c0qKSZ9h1TFFL
- yjXY8qf82cSrED2+1sd/ehb3221g07N4MIlANJ2qDVLyfsBK6YlDHlOxfhfao+ncr1RxEROG1+v
- VIsSTXw3KCHqL0ZLec4tWWGr4Kkk/O0OueIP8K6WMEgfc4IcECL/oxB0A3bWk=
+ AL+hErEPZYKHJ2L9b4/XFRd+JFnioFxifjaH+sBK390IsAnYvemxlivGkbbLR7DJzh3hJvI8oi0lDjrR980=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9HCKEsdmyB93nnVvHdioGhI9uyOjG2lZmxXhFDRiu6CHhSi+Ct
+ WFXbQPXl49WxThHuC9Fh5nP0N3rXAq+PN9r2j3bRICaUseF07B1Q76oJzPZV7oRlXUtUQ9kBY+5
+ X3QqwRAlGQzJh7Gr/8kCJXeZXcdHxrJ8=
+X-Gm-Gg: AZFdTZdQKhL9tpiVHTxP3pRO21WzcJ1NrQcjKfnO1yljT2lOnwSTNv5e4NllPAuy6ao
+ wLzS7X22u57SjFqGhnIw0IwwAqqgbk1lapbpdIbDcA9atevEpfGg1StOHy+P+8jL5lNJ9YKeeQE
+ 2VtSMKOSi3aIs1LbTMJE6ujnS69HE2cVPPIffHZNAxmfqLrYBj0NiZHilOIdW9CI3EM6zbox9Fq
+ ne/BGkdqhY4IR/j0soGV2IFDjBkmDDWda1ZHLZRe4WfLLAcbmxjvVfhPE4fmX7bAeZfmOHBr3Ys
+ lNMsi5UCFN5wk3ehckZ7T6Gt4nKJEJg29O/wyCa8XUU1KEhlUZy7DfXu9Wj+CWwffCCB4OA8Nuc
+ m9hIdJM9wfwDiN43nWIJqdpXFWg1g4i4srTTJZ8JNhMTvrvpYlTFSH7FuFU5eT370Apm4zvi1Jq
+ /kAojhRUAtcNizd6c9AOcRv5yc9Rf9WN8IaAwJ2cSQmdtgZ/ku4ml0lu1VAts=
 X-Received: by 2002:a05:6820:5291:b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71be2d0c596mr2947008eaf.2.1796333492351; Thu, 03 Dec 2026
- 13:31:32 -0800 (PST)
+ 006d021491bc7-71be2d0c596mr2965081eaf.2.1796333987377; Thu, 03 Dec 2026
+ 13:39:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202-85cdeb22ca-drm-amdgpu@mail.sdu.edu.cn>
-In-Reply-To: <20261202-85cdeb22ca-drm-amdgpu@mail.sdu.edu.cn>
+References: <20261202212247.2174902-1-julianbraha@gmail.com>
+In-Reply-To: <20261202212247.2174902-1-julianbraha@gmail.com>
 From: Alex Deucher <alexdeucher@gmail.com>
-Date: Thu, 3 Dec 2026 16:31:21 -0500
-X-Gm-Features: Aa3M54r5LfzmZ-vuk6wVJHh2EGtxJ6b5HXJYFRMAma3UTddYceF0fOWjkVywL1g
-Message-ID: <CADnq5_M1yaqDUfmHzojo5-q1wGHHXw1GohS7S8Pb2x2PbAjCvQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: Fix potential stale ACP domain on
- initialization failure
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Date: Thu, 3 Dec 2026 16:39:36 -0500
+X-Gm-Features: Aa3M54pNhhXNLgwbbaDsh1x2rInHcnIoPcyZtpxv5-A_FFic-te4J6Q--PuZ2Ho
+Message-ID: <CADnq5_MRZJAtgp8Uh+2oQBXP+jYvQbDy+O3gvvACokz5NmZGXg@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: cleanup dead dimgrey_cavefish_reg_init.c
+To: Julian Braha <julianbraha@gmail.com>
 Cc: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com, 
- simona@ffwll.ch, navid.emamdoost@gmail.com, amd-gfx@lists.freedesktop.org, 
+ simona@ffwll.ch, linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
  dri-devel@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
@@ -112,56 +111,116 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Acked and applied.  Thanks!
+Reviewed and applied.  Thanks!
 
 Alex
 
-On Wed, Dec 2, 2026 at 7:46=E2=80=AFAM Guangshuo Li <liguangshuo@mail.sdu.e=
-du.cn> wrote:
+On Wed, Dec 2, 2026 at 4:23=E2=80=AFPM Julian Braha <julianbraha@gmail.com>=
+ wrote:
 >
-> The ACP initialization error paths free acp_genpd without removing its
-> generic power domain. The global domain list can then reference freed
-> storage.
+> Commit 0d055f09e121 ("drm/amdgpu: drop navi reg init functions") removed
+> several other navi register init files, but seems to have accidentally
+> missed this file:
+>     drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
 >
-> Remove the initialized domain before freeing it, and handle domain
-> initialization failure without attempting to remove an unregistered
-> domain.
+> It is not referenced in any Makefiles and not included by any other
+> C source files, making it dead code. Let's remove it.
 >
-> This issue was found by our static analysis tool under development.
->
-> Fixes: 57be09c6e874 ("drm/amdgpu: fix multiple memory leaks in acp_hw_ini=
-t")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
 > ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+>  .../amd/amdgpu/dimgrey_cavefish_reg_init.c    | 54 -------------------
+>  1 file changed, 54 deletions(-)
+>  delete mode 100644 drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.=
+c
 >
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_acp.c
-> index f7dc385e6582..da3e249f40c7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
-> @@ -254,7 +254,9 @@ static int acp_hw_init(struct amdgpu_ip_block *ip_blo=
-ck)
->         adev->acp.acp_genpd->gpd.power_on =3D acp_poweron;
->         adev->acp.acp_genpd->adev =3D adev;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c b/dri=
+vers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+> deleted file mode 100644
+> index e9f177e9e3cf..000000000000
+> --- a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+> +++ /dev/null
+> @@ -1,54 +0,0 @@
+> -/*
+> - * Copyright 2020 Advanced Micro Devices, Inc.
+> - *
+> - * Permission is hereby granted, free of charge, to any person obtaining=
+ a
+> - * copy of this software and associated documentation files (the "Softwa=
+re"),
+> - * to deal in the Software without restriction, including without limita=
+tion
+> - * the rights to use, copy, modify, merge, publish, distribute, sublicen=
+se,
+> - * and/or sell copies of the Software, and to permit persons to whom the
+> - * Software is furnished to do so, subject to the following conditions:
+> - *
+> - * The above copyright notice and this permission notice shall be includ=
+ed in
+> - * all copies or substantial portions of the Software.
+> - *
+> - * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRE=
+SS OR
+> - * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILI=
+TY,
+> - * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SH=
+ALL
+> - * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES=
+ OR
+> - * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+> - * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+> - * OTHER DEALINGS IN THE SOFTWARE.
+> - *
+> - */
+> -#include "amdgpu.h"
+> -#include "nv.h"
+> -
+> -#include "soc15_common.h"
+> -#include "soc15_hw_ip.h"
+> -#include "dimgrey_cavefish_ip_offset.h"
+> -
+> -int dimgrey_cavefish_reg_base_init(struct amdgpu_device *adev)
+> -{
+> -       /* HW has more IP blocks,  only initialize the block needed by dr=
+iver */
+> -       uint32_t i;
+> -       for (i =3D 0 ; i < MAX_INSTANCE ; ++i) {
+> -               adev->reg_offset[GC_HWIP][i] =3D (uint32_t *)(&(GC_BASE.i=
+nstance[i]));
+> -               adev->reg_offset[HDP_HWIP][i] =3D (uint32_t *)(&(HDP_BASE=
+.instance[i]));
+> -               adev->reg_offset[MMHUB_HWIP][i] =3D (uint32_t *)(&(MMHUB_=
+BASE.instance[i]));
+> -               adev->reg_offset[ATHUB_HWIP][i] =3D (uint32_t *)(&(ATHUB_=
+BASE.instance[i]));
+> -               adev->reg_offset[NBIO_HWIP][i] =3D (uint32_t *)(&(NBIO_BA=
+SE.instance[i]));
+> -               adev->reg_offset[MP0_HWIP][i] =3D (uint32_t *)(&(MP0_BASE=
+.instance[i]));
+> -               adev->reg_offset[MP1_HWIP][i] =3D (uint32_t *)(&(MP1_BASE=
+.instance[i]));
+> -               adev->reg_offset[VCN_HWIP][i] =3D (uint32_t *)(&(VCN0_BAS=
+E.instance[i]));
+> -               adev->reg_offset[DF_HWIP][i] =3D (uint32_t *)(&(DF_BASE.i=
+nstance[i]));
+> -               adev->reg_offset[DCE_HWIP][i] =3D (uint32_t *)(&(DCN_BASE=
+.instance[i]));
+> -               adev->reg_offset[OSSSYS_HWIP][i] =3D (uint32_t *)(&(OSSSY=
+S_BASE.instance[i]));
+> -               adev->reg_offset[SDMA0_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA1_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA2_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA3_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SMUIO_HWIP][i] =3D (uint32_t *)(&(SMUIO_=
+BASE.instance[i]));
+> -               adev->reg_offset[THM_HWIP][i] =3D (uint32_t *)(&(THM_BASE=
+.instance[i]));
+> -       }
+> -       return 0;
+> -}
+> --
+> 2.56.0
 >
-> -       pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
-> +       r =3D pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
-> +       if (r)
-> +               goto free_genpd;
->         dmi_check_system(acp_quirk_table);
->         switch (acp_machine_id) {
->         case ST_JADEITE:
-> @@ -498,6 +500,8 @@ static int acp_hw_init(struct amdgpu_ip_block *ip_blo=
-ck)
->         kfree(adev->acp.i2s_pdata);
->         kfree(adev->acp.acp_res);
->         kfree(adev->acp.acp_cell);
-> +       pm_genpd_remove(&adev->acp.acp_genpd->gpd);
-> +free_genpd:
->         kfree(adev->acp.acp_genpd);
->         return r;
->  }
->
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
