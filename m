@@ -2,63 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FCA606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C167606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mECtL0lC
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=T2zFMyAd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9827010E6DA;
-	Thu,  3 Dec 2026 12:34:08 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1695F10E6DA;
- Thu,  3 Dec 2026 12:34:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796301242; x=1827837242;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=ttXrmzDpr03pH6leu7ujl2Ebq0k9JY3XogrktTs8TQA=;
- b=mECtL0lCnkGEyW182lnHCQqKPdcq1qNbVwxVmwZBm6mhUNtoB0EOizaE
- YcbPIYvhSJHuVjkzJYAhATVZDDrEu9pBP98zwbAzCWUOTUzuu6/s7OwfL
- waCkZ5Slnu7Wl83xCLgujXIuwNnBHU1VJllxkeMHf0vZWmGBrz/rUigEY
- 4dhWPcNbRUGR9kaAhXGvPWbKDyv6x+5giN/whOiQHChgsT9afAqvd+Boc
- ljX6c3+clIz2V6yQ2+KCCFnNwX2XFizz63CDPqzOBeA2OkC6cj9jrnDVj
- iUJsoOlcVQZqIooL6JOpxnNqmlHhG+Z0pJmh5cl7Bgb9ZtQaVExiP+kzP w==;
-X-CSE-ConnectionGUID: ju17pe65RY2WnnwVoXlgKg==
-X-CSE-MsgGUID: vHBknRalQuC4+/SRdBsobA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5170120"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5170120"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 04:34:02 -0800
-X-CSE-ConnectionGUID: MXsJi+IgQQCMFEFy2Ve5Yg==
-X-CSE-MsgGUID: 5grRvP0ARKapj1elzN5XcA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14043100"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.117])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 04:34:00 -0800
-Date: Thu, 3 Dec 2026 14:33:56 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: dri-devel@lists.freedesktop.org, dri-misc@lists.freedesktop.org
-Subject: Re: [PATCH v2] drm/edid: prefer highest refresh mode within native
- resolution on eDP
-Message-ID: <axFhtKzeV0bNMRj3@intel.com>
-References: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
- <20261203034601.675116-1-cengjianeng@huaqin.corp-partner.google.com>
- <axFgLeH-mXuFB8Y1@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BEF1010E720;
+	Thu,  3 Dec 2026 12:36:19 +0000 (UTC)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com
+ [210.118.77.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F35A112885
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:36:13 +0000 (UTC)
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+ by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id
+ 20261203123612euoutp0183847dea48213bceabe43d431fae6c3e~tvpSpNp592130821308euoutp01Y
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:36:12 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com
+ 20261203123612euoutp0183847dea48213bceabe43d431fae6c3e~tvpSpNp592130821308euoutp01Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+ s=mail20170921; t=1796301372;
+ bh=ms5OKR/9AIhlpNhxMilu7C3ooLqN9vd88Ho5bTAJrwE=;
+ h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+ b=T2zFMyAdLa+xyaAiBEtU1pG7uPYyHuUqeNhlg2K2osTAC/l7bAfhKybSlEVLYMmsu
+ kRKymSVhnprxV+FMzOVdmS7R3oSgRMSV8UiRdm92tTNRIK4YX3HE2DMA/fRdflKShe
+ EPDSLTpWlppu1W8GJtJyajqddT3vognrEva/PpQ8=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+ eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+ 20261203123611eucas1p26d86a7891600360029fe938c8225c567~tvpSBXArR0426304263eucas1p20;
+ Thu,  3 Dec 2026 12:36:11 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+ eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+ 20261203123610eusmtip16936946e40816e636470da1c2de81832~tvpQ3lq9D3160731607eusmtip1-;
+ Thu,  3 Dec 2026 12:36:10 +0000 (GMT)
+Message-ID: <8e78d465-78ed-4ae5-a34f-a3a31dfc9d0e@samsung.com>
+Date: Thu, 3 Dec 2026 13:36:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axFgLeH-mXuFB8Y1@intel.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] drm/bridge: lt9611: Don't override ADDR strap when
+ strapped low
+To: dri-devel@lists.freedesktop.org
+Cc: Laurent.pinchart@ideasonboard.com, andersson@kernel.org,
+ andrzej.hajda@intel.com, jernej.skrabec@gmail.com, jonas@kwiboo.se,
+ linux-arm-msm@vger.kernel.org, luca.ceresoli@bootlin.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ neil.armstrong@linaro.org, rfoss@kernel.org, sam@ravnborg.org,
+ srini@kernel.org, tzimmermann@suse.de, Hongyang Zhao
+ <hongyang.zhao@thundersoft.com>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261030092527.131154-1-hongyang.zhao@thundersoft.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261203123611eucas1p26d86a7891600360029fe938c8225c567
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261030092555eucas1p2a8b5fb48248e47b935daa0c0635912d1
+X-EPHeader: CA
+X-CMS-RootMailID: 20261030092555eucas1p2a8b5fb48248e47b935daa0c0635912d1
+References: <20261030074518.516993-1-m.szyprowski@samsung.com>
+ <CGME20261030092555eucas1p2a8b5fb48248e47b935daa0c0635912d1@eucas1p2.samsung.com>
+ <20261030092527.131154-1-hongyang.zhao@thundersoft.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,38 +73,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:27:25PM +0200, Ville Syrjälä wrote:
-> On Thu, Dec 03, 2026 at 11:46:01AM +0800, cengjianeng wrote:
-> > From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
-> > 
-> > Some eDP panels advertise the same native resolution at multiple refresh
-> > rates, but mark the lowest refresh rate (typically 60Hz) as the preferred
-> > mode in their EDID. The panel is capable of multi-refresh-rate operation
-> > and is meant to be driven at its highest refresh rate by default, so the
-> > kernel hands userspace a preferred mode below the panel capability. The
-> > compositor then picks a non-preferred mode, or keeps the panel at its
-> > lowest refresh rate until userspace makes an explicit choice.
-> 
-> I think one thing we're missing is considering the DisplayID vs. EDID
-> factor in the selection of the preferred mode. IIRC DisplayID is maybe
-> supposed to take precedence over the EDID, at least in some cases.
-> And IIRC there is also some kind of mode preference EDID block
-> that we're not using.
-> 
-> It seems to me that this patch would basically amount to just removing
-> the idea of the preferred mode completely, and just picking the first
-> mode from the sorted list.
+On 30.10.2026 10:25, Hongyang Zhao wrote:
+> On Fri, 30 Oct 2026 08:45:17 +0100, Marek Szyprowski <m.szyprowski@samsung.com> wrote:
+>> lt9611_sleep_setup() writes 0x8023 = 0x01, which overrides the ADDR
+>> strap and moves the chip to I2C address 0x3b, and then configures the
+>> ADDR pin as an output (0x8157/0x8149). On boards where the pin is
+>> strapped low (address 0x39, e.g. Thundercomm RUBIK Pi 3) the chip
+>> becomes unreachable as soon as the bridge is disabled: all further
+>> register accesses NACK and on resume the bridge fails with "power on
+>> failed", leaving HDMI dead until reboot.
+>>
+>> Skip the address override and ADDR pin setup when the device sits at
+>> the low-strap address.
+>>
+>> While touching this driver, also fix the misleading error messages in
+>> atomic disable path.
+> Thanks for the fix. Tested on RUBIK Pi 3, and the patch works as
+> expected.
+>
+> Reviewed-by: Hongyang Zhao <hongyang.zhao@thundersoft.com>
+> Tested-by: Hongyang Zhao <hongyang.zhao@thundersoft.com>
 
-Fastboot stuff might also be impacted here if we don't end up picking
-the same preferred mode at the firmware.
+Gentle ping to DRM bridge maintainers...
 
+Best regards
 -- 
-Ville Syrjälä
-Intel
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
