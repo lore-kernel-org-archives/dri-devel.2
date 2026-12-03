@@ -2,77 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5E1606A339
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810EB606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eZ4KLZ43
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nLvsE347
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44F401126DA;
-	Thu,  3 Dec 2026 10:33:25 +0000 (UTC)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
- [209.85.221.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E0F01126DA
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:33:19 +0000 (UTC)
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so3019941f8f.1
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:33:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D67D911273B;
+	Thu,  3 Dec 2026 10:33:43 +0000 (UTC)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6AE5311273B
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:33:38 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bb6886d30aso134637805e9.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796293997; x=1796898797; darn=lists.freedesktop.org;
+ d=linaro.org; s=google; t=1796294017; x=1796898817; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QR3/BPkLJANVqOBcsrqRlLyJ2F6sI2auBXHAC2B6ScY=;
- b=eZ4KLZ431bvswyKwUPHAqFa08L2oMH+gdwkv6vHB6oFo9GO/zBJdvY88OwX5/dXzsV
- BZ9/5cN0csz75v5i1W442NtRCrqATtQAMuN6M3ZsfXzwrZBFf848YuXFIaJBzcNkACyI
- DQ7Hf9o68d0XchZDb6bfEO6WgfW+ZQlocZ5bvirWb4/L42xnrK21B1nmGYgftMKNemK+
- RGLbBQaFR3G2Q840xGEdWH3Y+ATG0SS1jGc1xEwccg6CdkLDu3d9l4EAXjmZyhPn8xyR
- mi1iJo9pPO+YJpQD9DBSbw+G5b4nYbEAD6l8HCAYaiZTFLSL7CoSX10YPg1DbSuAxxXD
- 0/aw==
+ bh=gVtcGVh2k/IE3vo3/445s3T+3X7eWJ+Pp/L/nOKqgnA=;
+ b=nLvsE34711MKE6R5z5TSjVcI4PIywcNM7n0+yO5R2Iw+h5B1xmFsOAqz1Vhm78SVwn
+ ZyFcdScblPo3S1l1k95bzgsEtHNqPVL33XdFqhnqkSlXD2AuW3tayQOp8yay7CNxfL4h
+ Q14qaaIPBIyFeaUsRrhaoCoN+/jvyNZWtpR4HjmI8KDdVvaYCqHOAJzQT4SOjg46y3Yj
+ thRMh9Z+JJcyQgm1bpFEr9n5lSuI26zBVooavYduJHEiMdQJVG+VuFsvfXX2OppmL0Ww
+ ZWqSuXYDNFL4Mp5D9F0u4Y4125FMqi3EpM0GwoAWArp/cua+D/SDCaO3YtgtScxOo3SA
+ j/qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796293997; x=1796898797;
+ d=1e100.net; s=20260707; t=1796294017; x=1796898817;
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=QR3/BPkLJANVqOBcsrqRlLyJ2F6sI2auBXHAC2B6ScY=;
- b=yBncat6yHZPhdCx3L3aXnxAr65lXLDCGpGynus0EwMe73yimPnu0Y/1MDeTCbqTwZr
- gllSurx3BqFfE2GDjuW69jLU7tt94IOqbKkv0nP/Nl2BBr4faeSIp4CAYP9P7J0ljHqQ
- BhCKA581VrMK18PCp0R3IuydpHcHcEtcFohyl9c0yWeIEOb/iLaDjsOBxrx9CZXdaDhl
- qWmyRa2z417Hc9R8I+Bpjwi2I0/32LP74T+3ZD0xuMpLS9tHrOzFprUDn0yi82DWdNfh
- tLvE7xYnMWv+QXvJ1Tn2iv1eymtYDmbfEmOuoS/PH9XZ3KV4m67x1sXBhrbSXlIkUaG+
- NiRg==
+ bh=gVtcGVh2k/IE3vo3/445s3T+3X7eWJ+Pp/L/nOKqgnA=;
+ b=0cQzabEU9DABr8KDbAmdXyoCNowfycts7ssfBSlflEehJE0mi5WDOuDWfraP5oSllR
+ 3uqRsIrKS8zYNv+xTO1Ao/NUR1xF5vEPqHbDc8Gd58DVpTyUi39+gQfqZGPwzAFHEA4S
+ pjEj7oKR8urcf1yYoIjB4bqOBYSVB0B5fWFxENL+2+Rb6t0fdRi2bo2th5zQWjKBvMzU
+ oPtq+j/5WGPROZ1bBRn79HKcVh8Zetxo9vO6ai1+ggAh41/x/YzbgduzFJ8heHEuJLys
+ RLJj4TEBYRAq1yAT8+THKmXpoJNkzI0PeW8lWDG3S0TSu4Vr7cjoHm7zIb2gUa8lFgTd
+ iFIg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFvD2emd/ZkSo7drVWQIItVxyb073yLAv2ZrIGuV5bEwgKfvhek80MeQvnU8and21mXVABU7Lr30XI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+eZj+Sh24RLwLgkF5FzkhD3F2guEMCPO0m1PrNuc6oMtv+Rzhu
- VZLpzLcSL9TNywMEghDOKbc1MRapZz1vzTONvZjmTtHMAxhUaztSA9rR83QPKnNwkdQ=
-X-Gm-Gg: AZFdTZeMoWhZJBlxLjkjFkfcjQJhmDNR8XzWmXUfSpdFKr61NLmqrav4PMjYuoTO2Mv
- Apa+zsy1C5QGpLO5GsYNQrSvhskrTsoEX5+eEEP5PW5h21G6uc3aI3JE7wcTQw7dVdjQ44fC4Mq
- st7IEi+8yF/rBhxHKr/09DKjkoTfkB7XrYou/S5htn01eC5OqigDFki6jPZUXzYHcaW4qbfKEY5
- Ndtr1AJeOPH8OvL+swOpIjc2LC8jNYgQnDICPHbgofPxVu1bu4zwI3t0mxWCSeQC8aTKDDjaNEP
- vlfb8EHZDmlJLNUI+4KH3uu82yThnO0tNEcXAKJfvdatV4kpXDYfZ+6jUx9u+Z39hBFZTpFX0Ao
- uZCeSwOCi9faxt/UDjFFQHBoEHwO/CIaDYXlHo99/NlAjJtQs04rqsz6xaA4J4ZBvV6TINMvhZX
- RNw8SzqRP+pyKpdzY5jCv0D1dNe+T7L9/8+larRF1TB4KO9xpcR/PFrRTpEjgbwm9UBvwu2Y/IX
- METFkM/ISBanZl0uvG+MorVli9XqmZZSXlDTBGH6ATsDpqnkPTSnxSYE3xNECMDd7gXCwGrQKFF
- YiSXdSxSG/yZl8VbN1K5E7Suk9LpjCd0G9hNVegnEbCxZdlRilokZ0Mv7gpSUWB+dqcufWgihDH
- auGoyUy4=
-X-Received: by 2002:a05:6000:2c13:b0:4a5:b0ea:3f5c with SMTP id
- ffacd0b85a97d-4abaac57beamr83755742f8f.2.1796293997344; 
- Thu, 03 Dec 2026 02:33:17 -0800 (PST)
+ AL+hErHfexuQ1U+VUwSZf2LzBkuv/m272+Dbva2Dd1pgS9a6L0gpQhvpg2c8IEplaPdOt9PgyxM7rM7VnW0=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+NW187aS7JWsG54b48S3JKyplHWolznaK/vWHG54B3RSwq6KEQ
+ BzQwl0rnAtWEXk5OqU6/qQYRHYK/G947x9efwfST4cKSc1gTSy0c6tL2IOzXIywExkk9qGQZ4ed
+ R6Y+Ku0wRYA==
+X-Gm-Gg: AZFdTZfnHBEatpphVVhuwSwcNcucR8DfToiFZUmQrxlmcpNqdj81Jxg2H7Nhaz5WtIT
+ ojQtS2Iqqy8H6ZJPZY/sEbJg2Bkidj0anyskrZJFWIGuFaBVxPaE086cEKGBdy3SbenmK8/Aj4W
+ Ybv+PnTK0JeKA3T8s88nOsabkMwIX1q9EhR6Bns14EYOszOnKu89vBbWOMw1uo3TXMmuKjEBCH1
+ ykRqGB5HRLcOO7tz5iCUhnw3vKY3V/xHkgCJJ6vNpu2270qNkmtE3jy4Fqw4MpZM9al+W6EayJr
+ O2cyhNYiQBHE+19oj/40wMNWeyJh1wHdxvqsglTHRQlP8+L1ZsHmPy9v6+zMDV9kpRaibYOj3Wc
+ mjWayr9h627QKXl8CgqpQYcDbjLnAF0etllRrucC+bEj3/r0kcw9JQ3QMzEZviQfU6w1/oboGMS
+ HebWAb9nYEwkpnxTNV4qqgxn2TNWl9n4mlsdr3tcEci1RiGYTuRHJE8sXRyCNISL0xwZnELWLIU
+ TqEUg5QqlTcCPaYv7cr8DH3ZdMLxHgwAqnLqy8TDYgT+h1pe2u3mwqf07+5zdnT3FPIEuW2R27O
+ poy1yhKlS31P/pTtp1fcrLL43jE+r/6KzySdRmQ6S42Qp0baim6SHtOOx7PY9w7RyRROfcSxR0Y
+ FzwpPiDh28L4n/cqulAOfpFTbjnsp
+X-Received: by 2002:a05:600c:4e02:b0:4a4:4d57:8462 with SMTP id
+ 5b1f17b1804b1-4bb88812b1cmr837173915e9.24.1796294016655; 
+ Thu, 03 Dec 2026 02:33:36 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b?
  ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b70c05b9desm59604478f8f.54.2026.12.03.02.33.14
+ 5b1f17b1804b1-4bbe00792c9sm66309905e9.3.2026.12.03.02.33.35
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 02:33:17 -0800 (PST)
-Message-ID: <10bf2e61-2486-4fcf-935c-d0143d0ac858@linaro.org>
-Date: Thu, 3 Dec 2026 11:33:13 +0100
+ Thu, 03 Dec 2026 02:33:36 -0800 (PST)
+Message-ID: <c9de620d-128e-4b42-8d79-905d8840cd02@linaro.org>
+Date: Thu, 3 Dec 2026 11:33:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 04/10] drm/panel: novatek-nt36672e: Make the AVDD and
- AVEE supplies optional
+Subject: Re: [PATCH v2 05/10] drm/panel: novatek-nt36672e: Support the bias
+ enable GPIO
 To: Vladimir Zapolskiy <vz@kernel.org>, Jessica Zhang
  <jesszhan0024@gmail.com>, Ritesh Kumar <quic_riteshk@quicinc.com>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -85,7 +86,7 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
  linux-arm-msm@vger.kernel.org
 References: <20261126134508.320700-1-vz@kernel.org>
- <20261126134508.320700-5-vz@kernel.org>
+ <20261126134508.320700-6-vz@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -112,7 +113,7 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261126134508.320700-5-vz@kernel.org>
+In-Reply-To: <20261126134508.320700-6-vz@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -136,141 +137,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/26/26 14:45, Vladimir Zapolskiy wrote:
-> The positive and negative bias supplies of NT36672E panel may generate
-> the bias on the module itself, and be not exposed by the panel modules.
-> 
-> Split the supplies into the required VDDI supply and the pair of AVDD
-> and AVEE bias supplies, which are either both described or both absent,
-> and get the bias supplies only if they are described.
+> Some NT36672E panel modules generate their positive and negative bias
+> supplies on the module, and expose only a bias enable signal instead of
+> the AVDD and AVEE supply inputs, add support of such bias enable GPIO.
 > 
 > Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
 > ---
->   .../gpu/drm/panel/panel-novatek-nt36672e.c    | 69 +++++++++++++------
->   1 file changed, 49 insertions(+), 20 deletions(-)
+>   drivers/gpu/drm/panel/panel-novatek-nt36672e.c | 14 ++++++++++++++
+>   1 file changed, 14 insertions(+)
 > 
 > diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> index 364e0855280f..de070637c208 100644
+> index de070637c208..4836751b7d5d 100644
 > --- a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
 > +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> @@ -13,16 +13,13 @@
->   
->   #include <video/mipi_display.h>
->   
-> -static const char * const regulator_names[] = {
-> -	"vddi",
-> -	"avdd",
-> -	"avee",
-> +static const struct regulator_bulk_data nt36672e_supplies[] = {
-> +	{ .supply = "vddi", .init_load_uA = 62000 },
->   };
->   
-> -static const unsigned long regulator_enable_loads[] = {
-> -	62000,
-> -	100000,
-> -	100000,
-> +static const struct regulator_bulk_data nt36672e_bias_supplies[] = {
-> +	{ .supply = "avdd", .init_load_uA = 100000 },
-> +	{ .supply = "avee", .init_load_uA = 100000 },
->   };
->   
->   struct panel_desc {
-> @@ -40,7 +37,8 @@ struct nt36672e_panel {
+> @@ -37,6 +37,7 @@ struct nt36672e_panel {
 >   	struct drm_panel panel;
 >   	struct mipi_dsi_device *dsi;
 >   	struct gpio_desc *reset_gpio;
-> -	struct regulator_bulk_data supplies[3];
-> +	struct regulator_bulk_data *supplies;
-> +	struct regulator_bulk_data *bias_supplies;
+> +	struct gpio_desc *enable_gpio;
+>   	struct regulator_bulk_data *supplies;
+>   	struct regulator_bulk_data *bias_supplies;
 >   	const struct panel_desc *desc;
->   };
->   
-> @@ -362,12 +360,23 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
->   	struct mipi_dsi_device *dsi = ctx->dsi;
->   	int ret;
->   
-> -	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
-> +	ret = regulator_bulk_enable(ARRAY_SIZE(nt36672e_supplies), ctx->supplies);
->   	if (ret < 0) {
->   		dev_err(&dsi->dev, "regulator bulk enable failed: %d\n", ret);
->   		return ret;
+> @@ -377,6 +378,8 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
+>   		}
 >   	}
 >   
-> +	if (ctx->bias_supplies) {
-> +		ret = regulator_bulk_enable(ARRAY_SIZE(nt36672e_bias_supplies),
-> +					    ctx->bias_supplies);
-> +		if (ret < 0) {
-> +			dev_err(&dsi->dev, "bias regulator enable failed: %d\n", ret);
-> +			regulator_bulk_disable(ARRAY_SIZE(nt36672e_supplies),
-> +					       ctx->supplies);
-> +			return ret;
-> +		}
-> +	}
+> +	gpiod_set_value_cansleep(ctx->enable_gpio, 1);
 > +
 >   	/*
 >   	 * Reset sequence of nt36672e panel requires the panel to be out of reset
 >   	 * for 10ms, followed by being held in reset for 10ms and then out again.
-> @@ -389,7 +398,14 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
+> @@ -397,6 +400,7 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
+>   	int ret = 0;
 >   
 >   	gpiod_set_value(ctx->reset_gpio, 1);
+> +	gpiod_set_value_cansleep(ctx->enable_gpio, 0);
 >   
-> -	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
-> +	if (ctx->bias_supplies) {
-> +		ret = regulator_bulk_disable(ARRAY_SIZE(nt36672e_bias_supplies),
-> +					     ctx->bias_supplies);
-> +		if (ret)
-> +			dev_err(&dsi->dev, "bias regulator disable failed: %d\n", ret);
-> +	}
-> +
-> +	ret = regulator_bulk_disable(ARRAY_SIZE(nt36672e_supplies), ctx->supplies);
->   	if (ret)
->   		dev_err(&dsi->dev, "regulator bulk disable failed: %d\n", ret);
->   
-> @@ -520,7 +536,8 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
->   {
->   	struct device *dev = &dsi->dev;
->   	struct nt36672e_panel *ctx;
-> -	int i, ret = 0;
-> +	bool avdd, avee;
-> +	int ret = 0;
->   
->   	ctx = devm_drm_panel_alloc(dev, struct nt36672e_panel, panel,
->   				   &nt36672e_drm_funcs,
-> @@ -534,15 +551,27 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
->   		return -ENODEV;
->   	}
->   
-> -	for (i = 0; i < ARRAY_SIZE(ctx->supplies); i++) {
-> -		ctx->supplies[i].supply = regulator_names[i];
-> -		ctx->supplies[i].init_load_uA = regulator_enable_loads[i];
-> -	}
-> -
-> -	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ctx->supplies),
-> -			ctx->supplies);
-> +	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(nt36672e_supplies),
-> +					    nt36672e_supplies, &ctx->supplies);
->   	if (ret < 0)
-> -		return ret;
-> +		return dev_err_probe(dev, ret, "Failed to get regulators\n");
-> +
-> +	/* The bias supplies are either both described or generated on the module */
-> +	avdd = of_property_present(dev->of_node, "avdd-supply");
-> +	avee = of_property_present(dev->of_node, "avee-supply");
-> +	if (avdd != avee)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "avdd and avee supplies must be described together\n");
-> +
-> +	if (avdd) {
-> +		ret = devm_regulator_bulk_get_const(dev,
-> +						    ARRAY_SIZE(nt36672e_bias_supplies),
-> +						    nt36672e_bias_supplies,
-> +						    &ctx->bias_supplies);
-> +		if (ret < 0)
-> +			return dev_err_probe(dev, ret,
-> +					     "Failed to get bias regulators\n");
-> +	}
->   
->   	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+>   	if (ctx->bias_supplies) {
+>   		ret = regulator_bulk_disable(ARRAY_SIZE(nt36672e_bias_supplies),
+> @@ -577,6 +581,16 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
 >   	if (IS_ERR(ctx->reset_gpio))
+>   		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "Failed to get reset-gpios\n");
+>   
+> +	ctx->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
+> +	if (IS_ERR(ctx->enable_gpio))
+> +		return dev_err_probe(dev, PTR_ERR(ctx->enable_gpio),
+> +				     "Failed to get enable-gpios\n");
+> +
+> +	/* The bias is either supplied to or generated on the panel module */
+> +	if (ctx->enable_gpio && ctx->bias_supplies)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "enable-gpios and bias supplies are mutually exclusive\n");
+> +
+>   	ctx->dsi = dsi;
+>   	mipi_dsi_set_drvdata(dsi, ctx);
+>   
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
