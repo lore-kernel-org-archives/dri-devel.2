@@ -2,42 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418A1606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB89606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/UhM9+y
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HvW5IS1Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9FEA4112799;
-	Thu,  3 Dec 2026 10:45:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 111AE112799
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:45:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BDF2541114;
- Thu,  3 Dec 2026 10:45:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4CE1F000C1;
- Thu,  3 Dec 2026 10:45:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796294721;
- bh=JahyzSUOI64xdTdZVvozp/fzJIGCiJrOno2552Kc35I=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=H/UhM9+ydFc07G/fgE/ykTRhNpQdGu1F2BHd0O0k8cdpWsL6mr2hu5ElGLbGBDPte
- t/k7hWE8ZxNEBQSq1fen1/qjrvcHU+sfqrIiLK2BHWjZOLiQU++r7ib9+jzMjR55gt
- eGt2T6ZjqyY7vOoGd43jAHpUGcsnYkvQblpG0bOAco4buJaia9PngGKv0pn89Uih7s
- jKM6+qBMJrnTc3PpVwfgT+h+BKjY9tZiDC59EquzQCnmIarn4tqccbULvPURyoUACA
- N4zhfo0xgctHTnCD2y3YJ76wiOzMXagDhtsvVwM9e/Dg5af8C90Uf3mdyGLW/PsC+x
- 5grNY1w82TEug==
-Message-ID: <sashiko-outbox-247601@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] drm/imagination: re-check firmware idle state before
- runtime suspend
-To: "Baihui Liang" <liangbaihui@linux.spacemit.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com>
-References: <20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:45:21 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 413C71127A8;
+	Thu,  3 Dec 2026 10:46:21 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012014.outbound.protection.outlook.com [52.101.43.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEEFD1127A8
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:46:15 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oICOtsooS3nJbDiNqS9LMYObLkEdNKXV2LaMLQgsrk7Y7ibMliiF+nbuvmxJzIWw3G3TsRImteRKPvG+HYTmH6Zp2esoZdTGbYuqwDuZCVCTfWaYykc9chXxmQPC63gjg5RWDSp1tr5bD+IK/ChVMl5BdnVmO8q3hBCnXUDUJzwk3AsBRHZS4qObbdSCgpx3300gQK1R9+VYfse22scsiNEc4qSWzMdsEYZbogHm2ntYHQJxszawBtvj52/Z/ETT7mLjGueRbT7UquK+w2qcuncu/GFp1tPHGuvNy7g7kB1EenGTKkDyrOrTBjBX3e8vEjLe84i9LFtrc0VEqbRBLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nK7KSnWHjDGsC+FM3PiSPf7s7z+cuXKvJNuQjNnM8Kk=;
+ b=iqU4HhlNZFQAh6kUbSTRxlszoTuVAqQKbfO2G9raJfbQgCATolJvAOiEPyflQ079dMprvsTl/vdTa1vUHsxZEKN8GxJ4TNzWlBGOmeNVqasgK6fgsKbYPK2u7TKwwfQMyLgvCmrlRfPKz7qDuMVML0HWsDsMTl46nKlnCI10eKsmUMmwgRDlRNcKH34ooQLSmsVigTZ66JGuIg+Vk7yb6T7P4Nm5Zl0C2Ym9UGQqDsvz8eZMrVRZa3D8kvNvNG0ADxD6n4z57fK3prTkZ+GLZdzMtVfoF3QDfUo13KnstU9keNLiRtFC49iVr20QycHQzeHXW6qzcuGb8Y+Aw0g3PA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nK7KSnWHjDGsC+FM3PiSPf7s7z+cuXKvJNuQjNnM8Kk=;
+ b=HvW5IS1QSWemmWPBRCKSWQ25JRbAMrdWWp7Di1C31OPjJ2VGZBdtsbPAviKDC+dce4UOgZGhhm/iSzx0+LqBca0VIIco5pn5dLuWszS2+kA2JXlvNG3oHjHByY4VmVjZUeqXnkgjN1HBib4wTxgRwC2UuhnnHW82YzbNVHrnaCsQDBB+Kq+C8v/q1YRS41lCqCEwzuzE92IHJFmMwcyom+tmJJGTMJx6sxLD9yRINe4HC/k7rS2OzWsIxa2SrDEaZoLmwYx26bNXDeehuCnLCEVpmELWVVXHdtBdtEy8dvQ3LfDCequx64XYQrNq9bzEVj7HFPjqJErqdBRSKOssjA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
+ by SA0PR12MB7073.namprd12.prod.outlook.com (2603:10b6:806:2d5::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 10:46:08 +0000
+Received: from PH7PR12MB6858.namprd12.prod.outlook.com
+ ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
+ ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 10:46:07 +0000
+From: Alexandre Courbot <acourbot@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Eliot Courtney <ecourtney@nvidia.com>
+Cc: John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>,
+ Timur Tabi <ttabi@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
+References: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
+Subject: Re: [PATCH v2 0/7] gpu: nova-core: gsp: add r000 load+exec handlers
+Message-Id: <179629474365.3388146.12135896994351764982.b4-ty@b4>
+Date: Thu, 03 Dec 2026 19:45:43 +0900
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TYZPR06CA0040.apcprd06.prod.outlook.com
+ (2603:1096:405:1a5::26) To PH7PR12MB6858.namprd12.prod.outlook.com
+ (2603:10b6:510:1b4::20)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|SA0PR12MB7073:EE_
+X-MS-Office365-Filtering-Correlation-Id: fa2eac23-cf26-4174-651b-08df512aa2ff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|10070799003|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: S5wlTo9iwVsWw9Usf737vvKyZpaeM1l6ivGpt9Pdl5HRIhxMpURfgxdz8sGag3Oh4Ft2YwXZLDMjVQ0tu5Nvshu0ZPqeudWr0P2cXNiN9BstdpgWZKWtAD4yBmM3VOKVS9mPrQ+jM6jRSb0Fdq4rHfxl4+9DXM872fpAg2LJW/EEP1VsJowPDI+WedotRMNntf8f2oS+265aiv7PadpKGsfkl9sewNQ7kJXiDmHVT7tBqUoy77NHKC0JFr3rgAkqhVuCnOXt6PC1ehYLnbOJ4Woe5WdKFWPeqDPRn752nz6Fm5AmTuR0px+UqPqLHFZMKlQOMoZLKyezf0TwEM3H3CPqzXKADwnIWuKb0w9O+U9lBzE+rkJ83ZYeg6DKzJNlIjf2j8h8NQpaPxZP8eKCSpsr0XS8x7GgtH9LslejWToLwbZ4WZ4CjunXfr0zv05Saw2uwm6ke3iBRMBpFcLHb8cMjxxKKYrsz/gXWzNJc/v1u1IKBeg/zLptoyMUFB7Ag2xnMKA5Vis6c4+9T6nQpIFdgnrqE/2hTJbSRrps7wYuNNuTWPZxAZpHfvOgyFiXgbE/qo7evTd1ei8HNKhxwTCirQMlWIKlDvO/PnSI3jtBgDDw6bu2povsaTAaeY0WvosAsHOtoDfVH/Ma08OfmxuiTbNi1ZEW9F88+63opnw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB6858.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c0hJa2tORHRCSzBQK21zQXM1N213N1kwbGNYQ1dpZ2xPelcwQnU5YnFoVlRx?=
+ =?utf-8?B?UGlyRVM5VnBzYmcvYUJzNXM5aWl0L05ZS3hVVVFIMWtWY01JY00rcmZVRito?=
+ =?utf-8?B?eVhxNnI5aVFQa2xxU1ByN1pUUWxzQ2x5QkFYUG5kcXo1eHh5VjgvdnduMmlW?=
+ =?utf-8?B?SUxJMDZjZEVic2dHUGw1TVhwSERhUHA2djJjQjFOV2NONDc1cGJsTjIvOEdv?=
+ =?utf-8?B?TUV6eWtCcUZ0OURJWVdSZkZ1czFjUkxhNFU1aWhvQnh2OTdtTmt1OW5xR2Ny?=
+ =?utf-8?B?U3ZpQS9GV3RycDBsVGNjcWpmY1BCLzkzZDMvS2t5N3Rjd2ZyR3VzSGdkdkIv?=
+ =?utf-8?B?TXUrcC9TTjBYeXd4eEM5SlJRNEROZXVDMGZjUGk2MFhGVmJ5andsMEc0UnQ0?=
+ =?utf-8?B?dFh2MEN0Sks2alFvL1NxM1BrazBUYUVhdFU2TUI5MlJuSDNnMmk3Y3ptU1NQ?=
+ =?utf-8?B?WWcvVmhWMWVPMFVWeFpFMWNXRGM4T05acUtuMm9uM3ZCcEV5K2ZWamNpU3lG?=
+ =?utf-8?B?VE9YdU0xWnBJRnArak5UbmxnaWNNQXJoK29sT1R1NDQycDNSVHVUWGV3dHpz?=
+ =?utf-8?B?c2FqdTlKZXVFS1VmZkVKRmlHSG53OUk5QzhmZ0l5V0N0eTZwUC9rR3A5RFNr?=
+ =?utf-8?B?RlJFMmkwRzRPd2Q0ZkhYWFIzMm13QlNaV0cwQW5wbTNFV0lUT0ZZcmJRb0VD?=
+ =?utf-8?B?ZkczS2Z4ZUk5VlkxaUtPa0l0dzFaREF0ODJXRWd5blJ0SmZrRmd2ZFY3Z1hI?=
+ =?utf-8?B?aTN3SDRlWGo0RE5jMFFjUFMrNkFHZWVSbFQ3RHVISFF3NXcwMjh1eFhSNkNT?=
+ =?utf-8?B?UjJQaHRxRUtPTDdyNEsyY2cydTdxU1YyNGlUWVRTN2JGdWRkWjB2UWhKYm02?=
+ =?utf-8?B?aFJlSDhMcEFuZXN6cWFraE9LZlJFSCtaUGkwcTBIdHptTGRuTGpzd29IZzBE?=
+ =?utf-8?B?LzBick91UFkycFlnNGd4ZXk0OTVENklBRmxPeG42NmZkL0YwWlkzbDVEUmNp?=
+ =?utf-8?B?L0Y2OXowVld3SnFGWVVHOUpsT1lBVG51NHVSMmEvaitOZHh4RE8yQ0p5T0JE?=
+ =?utf-8?B?dVNpMWFFT2JJUlNSemFyajdRYWVFYm5WcENieVVnbmdvbnByNCtRM3VyWXo3?=
+ =?utf-8?B?Y2NWNysvanJTOU0zQ29uYnBsdDVaRUNjRnhBeE11ZEx3VTVmbXk2bkVlcWVy?=
+ =?utf-8?B?bEFmZGZLR0YrTWtCbGdEZ0QvN0ZhVGNydzN2WlZWMytQQmRxbnVBT2dHWEl2?=
+ =?utf-8?B?M3l6N0NjSm5QUDMrUXo1YWcxK2Q0ZUZtQm1qbk9aUitsdCt5c2VQcjdGOTVr?=
+ =?utf-8?B?QkNjYmVwblA1eFhPbE5Ma21Oc1JIeUhJd1BnTkM4YmlxSEFtcy9OcjY3OVJM?=
+ =?utf-8?B?OFhRdDVMMjZIMVdTQ2pUcDFGbmRFQkN3Y2g5QXRRKzR1ZzgwTGZ3Mk9NbGtY?=
+ =?utf-8?B?OTZpc0F1cldENWlTNVdObnV0M3dIaERlQVNTK01RMmRYQ0duc1FUVnZBTHJp?=
+ =?utf-8?B?bWtmWTJsYk91bWh0RHM0b21yYk9HV0JvTkJuc0FXVUJoR1dxMmhEdllTWHYz?=
+ =?utf-8?B?Zi9VYWw4Wlk5S2JqWEJmaVVZSWl5SHZsQm5aRVN4Vk9SM1IveUh1M2J4dGly?=
+ =?utf-8?B?L2pkWXdjT1A3Sm9raVBTdlVJNkwvSTFJUmhXY2dodFNvUmNlVjduUko4YWhj?=
+ =?utf-8?B?a29NTTRlZzZYSnJYQVcrakZMQTBQRjJvczBWQUVwbGpwcEFOak1XcHVEeStQ?=
+ =?utf-8?B?NHl4S21ZakpqWCt0WUl4QXZHdGJCSmY5NHJMa3lEbVM4N2RDN2VJaHBZWEdQ?=
+ =?utf-8?B?YjUrbEtEb0tqVS9RUldETHk3dlZPYllMa25Ddk9TazBiYStYTnBlY3ZNTUt5?=
+ =?utf-8?B?ekdqS1VNVjd0Q1dRVjdENFF5YmQ0Z3RUQVlwQUhXQlQyZ2IvUXlMMEhvRkUx?=
+ =?utf-8?B?RllnYlBpaEpUSDhTZENZVW1yMFV1RzlqOFNwc0l3MFd6cHY4b0ZBNS80VDE4?=
+ =?utf-8?B?WFlPSk5BbnVNaUozZnczSkVFTEFmTWp4Rjdta1BHdmJMMENFeUpuMkJEUEFF?=
+ =?utf-8?B?RUg2ckVIQUhkMnV0NGx3STU3c1hDeUFiZktZYkJCcGlya2xkUTdRNktVaUlh?=
+ =?utf-8?B?cVRkOUZ1S1Z3d2c4QzRna3NUZm9zbi9rYlVTR2dBeEtrMUNRLytPYmx1ZktU?=
+ =?utf-8?B?Ri9Fb0Z6cGZoclh3VzFzRExHeS9mSWNxWm5UdUt2ODh1KzdXN3FZeDB6SzYz?=
+ =?utf-8?B?aGprSGtGd0w4MEpQbDVlSFV2NjJ0M0xkdkpaTkM5YVBWcDZKZ1laNEQxL3h2?=
+ =?utf-8?B?dXEvMXdVUmZySUhubWVGcWVLMzlUNEMxNnpuekZLdHlid1hVQlN4VVVUMlV3?=
+ =?utf-8?Q?7vXRvNObKPcvkX+a4Zj8x5Bg0qeHBmUFB+ic9u2GPOmg3?=
+X-MS-Exchange-AntiSpam-MessageData-1: XPyH0F2maDqDgA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa2eac23-cf26-4174-651b-08df512aa2ff
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:46:07.7858 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VMNxONgfvxko0T8J++1WoPOfK+PEehDcj4KOtZ2u9rwZbIDirOP90Z90yWlgTslw9AyHUTj/sqnC3UUaTcXRgQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB7073
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,192 +133,38 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/imagination: unsynchronized power-off race and deadlock in
-  pvr_remove()
-- [Medium] drm/imagination: infinite autosuspend retry loop on lost GPU
---
+On Wed, 02 Dec 2026 21:06:32 +0900, Eliot Courtney wrote:
+> Patches 1-7 from v1 (the falcon `load`/`boot` rework and `zerocopy`
+> prep) were applied to drm-rust-next, so v2 only has the remaining r000
+> load+exec handler patches based on John's series [1].
+> 
+> This is based on drm-rust-next.
+> 
+> [1]: https://lore.kernel.org/20261120044704.165223-1-jhubbard@nvidia.com
+> 
+> [...]
 
-commit 07c0fd1fa75337c7be88e0e0451b0831ac6bfbeb
-Author: Baihui Liang <liangbaihui@linux.spacemit.com>
+Applied to drm-rust-next, thanks!
 
-drm/imagination: re-check firmware idle state before runtime suspend
-
-This commit moves the firmware idle check from the runtime_idle callback
-into pvr_power_device_suspend(), returning -EBUSY after refreshing
-last_busy so the PM core retries autosuspend.  It also extracts
-pvr_power_device_off() and calls it directly from pvr_remove() with
-runtime PM disabled.
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imag=
-ination/pvr_drv.c
-> index 5c965ef0274ff..36ba30f859be1 100644
-> --- a/drivers/gpu/drm/imagination/pvr_drv.c
-> +++ b/drivers/gpu/drm/imagination/pvr_drv.c
-
-[ ... ]
-
-> @@ -1469,19 +1470,38 @@ static void pvr_remove(struct platform_device *pl=
-at_dev)
->  	struct drm_device *drm_dev =3D platform_get_drvdata(plat_dev);
->  	struct pvr_device *pvr_dev =3D to_pvr_device(drm_dev);
-> =20
-> +	pm_runtime_disable(drm_dev->dev);
-> +
->  	WARN_ON(!xa_empty(&pvr_dev->job_ids));
->  	WARN_ON(!xa_empty(&pvr_dev->free_list_ids));
-> =20
-> -	xa_destroy(&pvr_dev->job_ids);
-> -	xa_destroy(&pvr_dev->free_list_ids);
-> +	/*
-> +	 * Power the device off before teardown. If this fails the IRQ may rema=
-in
-> +	 * enabled and its handler can still process firmware commands and look
-> +	 * up free-list IDs, so the ID arrays must outlive pvr_device_fini(),
-> +	 * which releases the IRQ.
-> +	 */
-> +	if (!pm_runtime_status_suspended(drm_dev->dev)) {
-> +		int err =3D pvr_power_device_off(pvr_dev);
-> +
-> +		if (!err)
-> +			pm_runtime_set_suspended(drm_dev->dev);
-> +		else
-> +			drm_err(drm_dev, "Failed to power the device off (%d)\n", err);
-> +	}
-> =20
-> -	pm_runtime_suspend(drm_dev->dev);
->  	pvr_device_fini(pvr_dev);
->  	drm_dev_unplug(drm_dev);
->  	pvr_watchdog_fini(pvr_dev);
->  	pvr_queue_device_fini(pvr_dev);
-
-[Severity: High]
-Can calling pvr_power_device_off() directly in pvr_remove() deadlock with
-a concurrent GPU reset or power off the hardware while it is still in use?
-
-Previously, pm_runtime_suspend() refused to power off the device while
-usage_count was non-zero.  pm_runtime_disable() only waits for in-flight
-PM callbacks, and pvr_remove() now calls pvr_power_device_off() without
-holding reset_sem and before freeing the IRQ or unplugging the DRM device.
-
-Because __device_release_driver() resumes the device right before calling
-pvr_remove(), IRQs and watchdog.work can be active even with no open DRM
-FDs.  If the threaded IRQ handler (on a firmware restart request) enters
-pvr_power_reset() and hits err_device_lost, it deadlocks:
-
-CPU0                              CPU1
-pvr_remove()                      pvr_device_irq_thread_handler()
-  pm_runtime_disable()              pvr_power_reset()
-  pvr_power_device_off()              pvr_power_get_clear() -> -EACCES
-    drm_dev_enter()                   ...
-    pvr_power_fw_disable()            err_device_lost:
-      disable_irq()                     pvr_device_lost()
-        (waits for IRQ thread)            drm_dev_unplug()
-                                            synchronize_srcu() <-- deadlock
-
-Without reset_sem, pvr_remove() can also race with a hard reset in
-pvr_power_reset() and run power_off() twice while runtime status stays
-RPM_ACTIVE, underflowing clock or pwrseq refcounts, or leave the GPU
-powered back on after pm_runtime_set_suspended().
-
-During sysfs unbind with active workloads, pvr_power_device_off() can also
-gate clocks and assert reset while pvr_queue_run_job() or an ioctl holds a
-runtime PM reference and performs MMIO writes, risking an external abort.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/im=
-agination/pvr_power.c
-> index eb4b6ecdf4f4d..857e0c5cc0e2a 100644
-> --- a/drivers/gpu/drm/imagination/pvr_power.c
-> +++ b/drivers/gpu/drm/imagination/pvr_power.c
-
-[ ... ]
-
-> @@ -367,12 +371,10 @@ const struct pvr_power_sequence_ops pvr_power_seque=
-nce_ops_pwrseq =3D {
->  };
-> =20
->  int
-> -pvr_power_device_suspend(struct device *dev)
-> +pvr_power_device_off(struct pvr_device *pvr_dev)
->  {
-> -	struct platform_device *plat_dev =3D to_platform_device(dev);
-> -	struct drm_device *drm_dev =3D platform_get_drvdata(plat_dev);
-> -	struct pvr_device *pvr_dev =3D to_pvr_device(drm_dev);
-> -	int err =3D 0;
-> +	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
-> +	int err;
->  	int idx;
-> =20
->  	if (!drm_dev_enter(drm_dev, &idx))
-> @@ -381,17 +383,38 @@ pvr_power_device_suspend(struct device *dev)
->  	if (READ_ONCE(pvr_dev->fw_dev.initialised)) {
->  		err =3D pvr_power_fw_disable(pvr_dev, false, true);
->  		if (err)
-> -			goto err_drm_dev_exit;
-> +			goto out;
->  	}
-> =20
->  	err =3D pvr_dev->device_data->pwr_ops->power_off(pvr_dev);
-> =20
-> -err_drm_dev_exit:
-> +out:
->  	drm_dev_exit(idx);
-> =20
->  	return err;
->  }
-> =20
-> +int
-> +pvr_power_device_suspend(struct device *dev)
-> +{
-> +	struct platform_device *plat_dev =3D to_platform_device(dev);
-> +	struct drm_device *drm_dev =3D platform_get_drvdata(plat_dev);
-> +	struct pvr_device *pvr_dev =3D to_pvr_device(drm_dev);
-> +
-> +	if (!pvr_power_is_idle(pvr_dev)) {
-> +		/*
-> +		 * The firmware has not drained the GPU yet. Refresh last_busy so
-> +		 * the PM core reschedules the autosuspend and retries this callback
-> +		 * until the firmware becomes idle.
-> +		 */
-> +		pm_runtime_mark_last_busy(dev);
-> +
-> +		return -EBUSY;
-> +	}
-> +
-> +	return pvr_power_device_off(pvr_dev);
-> +}
-
-[Severity: Medium]
-Does checking pvr_power_is_idle() before drm_dev_enter() put a lost GPU
-into an infinite autosuspend retry loop?
-
-pvr_device_lost() unplugs the DRM device without clearing
-fw_dev.initialised or disabling runtime PM.  If pvr_power_reset() fails
-after pvr_fw_hard_reset() zeroes fwif_sysdata, fw_dev.initialised stays
-true while pow_state remains ROGUE_FWIF_POW_OFF (not ROGUE_FWIF_POW_IDLE).
-
-Once usage_count hits zero, pvr_power_is_idle() stays false, so this
-refreshes last_busy and returns -EBUSY before drm_dev_enter() runs.
-rpm_suspend() leaves runtime_error clear on -EBUSY and re-arms the 50 ms
-autosuspend timer, spinning in a permanent 20 Hz wakeup loop.
-
-Checking drm_dev_is_unplugged() (or drm_dev_enter()) before
-pvr_power_is_idle() in pvr_power_device_suspend() would return -EIO
-immediately as before and stop retries.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-img-pm-aut=
-osuspend-v4-1-dfc0874198e5@linux.spacemit.com?part=3D1
+[1/7] gpu: nova-core: falcon: factor out the wait for the GSP suspend
+      commit: 92e3fa9f4bbd255b271a052a2843eb97696b2b32
+[2/7] gpu: nova-core: gsp: factor out the core resume
+      commit: 81001818e7d3494e5601bb269935bf0a1d56d586
+[3/7] gpu: nova-core: gsp: fix resume_gsp_rm()'s error messages
+      commit: 5894d1ae93dd3397f43de8e15906ae262524ea34
+[4/7] gpu: nova-core: falcon: select the BAR2 engine ID for DMA transfers
+      commit: b1d222a66a78e2131ad096e543f1ad7b00dac01b
+[5/7] gpu: nova-core: gsp: add the r000 load-and-execute HS binary handler
+      commit: d6be3dc4621dea337e95b7d4bb8ab71d0635048c
+[6/7] gpu: nova-core: gsp: add the r000 load-and-execute bootloader handler
+      commit: eaae12fba27a294862325283b7a097da0b848664
+[7/7] gpu: nova-core: gsp: add the load-and-execute event dispatcher
+      commit: d9da44362d77bcbf1f5bfd2ba1c514e776fdb07c
