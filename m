@@ -2,88 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC9660A263E
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4816E60A3806
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ph/Fegfq
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RWAExSn/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8778B10E176;
-	Thu,  3 Dec 2026 19:36:55 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1084810EB4C
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:36:49 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bb9d8e8e90so1197255e9.3
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41B1010EB63;
+	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D99EF10EB3D
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:36:50 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so1014985e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:36:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796326607; x=1796931407; darn=lists.freedesktop.org;
+ d=linaro.org; s=google; t=1796326609; x=1796931409; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
- b=Ph/FegfqTVhdqRS17uk+nmnpEiAk1FQL7NyNgsPqt8sLoh8QZe1JeqyHB0+ljPq3rz
- qd6RGeUm7R57urxsovQi1NyGYz+ttoUDOPZz76oW0QitkoVv80a2iHoxbkwWZhq+hrU8
- rt05XAP0Atr2BYhsoGUfGnF02BVVy8N5ulX0qMqmqz2rdckTQV09de16s55toSEtnaYQ
- fr7TOfaERhkrhp4j12XlzERIpeII4vvJb4+u7VBsYCyVmVMmaoJnDVyHyz6ai5yMxXWU
- cbDjtW0RdTADeexCejcgtc8PtLvkhE/mxYLfyi1ftDq6GpXOw2R5oxoPZlzgUwAs5dTe
- LR0w==
+ bh=e6q/wZsW15JiMSY5LsHwC7Eyk5wcqer6J61V1gNUJG8=;
+ b=RWAExSn/vfPqMBwZn8tW2A8o8Dfd5qcMuVjZC8UiRvWabG+eBqS/OD2d1lMxxwOxvN
+ rfFa/cZhCaIgwmZM0bySFcvTAWdbowsrmAEZgp/fWTWb2I1ZoymLAPsfMAB4qelU0a2+
+ N4qwiwrwRc/A1C7o0UMsS8Xqc4GdcI5G7AWX4+qEN4LaSwsRSdfwLqzUB2of+iX+uI3m
+ DE+jW3yMitOLE13LFP0q6XNZQHneL2nXSpdWvQapHGm4g2ChM5E+KielwBqn5Quaufh2
+ CeHFjtqOozaVX4y38P7GUS4rsXKJWTn3KX7IHq5WPsBA4y1njA4NnRiVTTerBzJYpqGZ
+ Gqdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796326607; x=1796931407;
+ d=1e100.net; s=20260707; t=1796326609; x=1796931409;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
- b=LfapFfnvIoxWr27V6YoVV851t+QIEBUkWfO1DzAEEDJ9XkgDcbxIk1xxPgBQTqZVn3
- NViXn5+/x8BX3numo6qjvnlRIx+3W3TF6ApNVwS/eyM2C+QefaII8a7bQ18revfakQEU
- lHQ46pm3a26dejzJsQRyU6gO9Lt+m91z6WmGdESsZoJZCkAjKBBnpie4Xi/uHymNbCDB
- xxNGS4ZuzKcJhnh+9guE4EgCet3f50PW0jtax48YUlSH6oemBYh0aSKmSBUilgX8m7KU
- Uxs7qMYzM0fEsA4Cit93olh4YR1dLVvRvKEEkLJwcByUYxCSLtLJ50NzEvHGRkqBxjOO
- anVA==
+ bh=e6q/wZsW15JiMSY5LsHwC7Eyk5wcqer6J61V1gNUJG8=;
+ b=D1uRctmlb1aO4UMoFGvDGJ++xrPxebBSR+RzjorOXVORPz1lcKbh07z7hgxjrBXlvY
+ SH9TWoLYrpUUVrjq364qSPLU0u4tEjCuuV4tkvW7wJ3+bbrRwJ/aV0g1YF8TumKUw8ei
+ AYiaOL3UqWh5VdFuH5+LyBXuMmxpfWO0uZSaIto6NU58sY4kNEiC2fqeI0dJkzbtpvRN
+ v6b9cWkR4e7wbOAPv+FrretpLGtF5pWANYh0wQm9Zb0a5PzJ3gA8lNbiCxj4uSuc/M3x
+ WIH167eZxs2nxmSvoHIJ2y5l6kz6e5uZH5kl4STQVtRFw9EabPwKNIdcltovoiG+3PwS
+ v0Bw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF4wss1lvQ1nC/TWgIcI+5GnrwEZbfu8vSzI9R871hJtlk+sWMczod0a57lCL/LkOXKKSFDEuUvgtI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/ZxLiwgUCdaFmnooQvaBXPUOsFXWl5ZcTv1M4vq11luNBAvM0A
- rGhfgX3BKeTHNMbrQ+/jpIWO/377EOpz03KxpOTgEA2tChOZyI3J5hT0Tcwn7XUwoYA=
-X-Gm-Gg: AZFdTZdG3H4X+1Q/qxsATIhOZ1yaIF/0mVc3VLhkYPXacrwOW99G5JOcCOjNkuxM3os
- GH60DeMtJcqqBoTwodLmEXGvGgLexb68caZfiRJscrmAlriZ3DJyFRULq/NUYmXrWfwYvlQeSfg
- am129M1tS3IYO4gGXRC0iUBXnOA2dW3E4aIyl3iEf62d4NikKmZgzAiHrhsef9A92CPO/xCqlex
- Nek478nUnbwUUWIn2oL5Z+7xDKLtQ2xlQDocTFz3C6H7/TYrDI+MJxSicHrw36UbSvLkz9LuKE2
- Kz0t+g6Lo9kUZ2IcdEHhjFutxDkxLjFO/SVi9YQ4kA3/5XQ4dV5A1I9vPUo9KKMCbs3+l4esD3M
- Ktof3nNmFuh32WJHJjmrkoblEOeC0+Knih4mqFpV5TeK6/OGd/0JUcsDZhC3YPPx961H30gyDHr
- SfU6WAHbStl2U6hdaWnO0vJuYq9gU5OSmjjYZD4yJZQ13eQH0MfHO1BnWoTcGl6LZvwip3xvLHh
- b51Z0L52ZOc4GWYgZWzbT4fyPnySqEoj2JUJxZKroa03xAVB5eayCQsPpdX+uv7AoiKA1XflfLD
- BE+Pg/l7IJ/fMs61IjnqGVsB+LQ4rhhPRr6Ft6qRdVysa/jQ0w==
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id
- 5b1f17b1804b1-4bb88813444mr1017697315e9.27.1796326607405; 
- Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+ AL+hErGESvQZQD2p5c1JJ6Ga9QvGtJdW1zrptyKENivlyhEwLSomMs3yV1rPivS6dsuO50CbYwe8rJWYd3w=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+q9f90npIci9UTUAgW+UCf0wbKfyIZjI/M1xWKf4izVp5aFjvB
+ EbQg4KY4nMTeBhZyxNOBLUSMhSXodq0GKgCjMWg0A54Y4Ue1/nxLNmEZpiC5Xpk2o2Q=
+X-Gm-Gg: AZFdTZeSLhmB7THJghvQhXhOpsHNGecelRsal3px8hkt41gUYPOZU8HWAGWWPHpE0tz
+ ES639wiiJJIthtPhZruvPxtLp6wX0AEh/u0yrMGrAqwzXOQcmzuUqOdJnJHWag17u1rKxNrOxjB
+ mdSR4B+gmv8V+V0FsbzleVJe+pyI/0eLqq4IokRpKZaXLC0Q9GJCJQZ44EczH9cjzZdCQ7E/hsq
+ qnivL9zFBsazXiOEBeUvVnMUq0ObLA4GL2O5tAIqTyrtqGOHm19N4NNUdtam6pte7kAVBwgfGcl
+ mCo06qkyjfz56JB386RpyTnRqLQ9W3e3+/4ak8ShoGdx6QTYIGPFNgbsABAG39XaUUNQwzyKgYz
+ d+w17qgffoY/pSIv+DPY6CLuzcCPT9ICa7ynVgj7er40pqfwHSSl/C45u3+Ae8ukXHGr2tmfBK4
+ loimigdJF8ZhwTTcE8l8JXxEfwBPt/1F3/rIOpISyk5/pcgIn3l++51Dwvhomo9l0ocxCptnWfE
+ HvPNFP6IjPYcHDgmutdsp+jYwZWP4V7LqyYK+MbdMGBnJRLVdXvptflMnjt2MSWdc2aI/2Y8BgF
+ 5m1n50RmnDi4dNwwBQP9X6ghkHhQbT51rsm5LWVUrLg9BIZ2lw==
+X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id
+ 5b1f17b1804b1-4bb889234a7mr843008435e9.16.1796326609073; 
+ Thu, 03 Dec 2026 11:36:49 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.46
+ 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+ Thu, 03 Dec 2026 11:36:48 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Dzmitry Sankouski <dsankouski@gmail.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
+ Leonhard Hesse <leonhard.hesse@bshg.com>, simon.holesch@bshg.com, 
+ Valeriy.Yatsenko@bshg.com, linux-amarula@amarulasolutions.com, 
+ michael@amarulasolutions.com, David Airlie <airlied@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- David Heidelberg <david@ixit.cz>
-Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
-References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
-Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
-Message-Id: <179632660653.1541542.12377092224886458793.b4-ty@b4>
-Date: Thu, 03 Dec 2026 20:36:46 +0100
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
+References: <20261202100443.565075-1-dario.binacchi@amarulasolutions.com>
+Subject: Re: [PATCH 0/3] drm/panel: synaptics-r63353: Sharp LS068B3SX02 fixes
+Message-Id: <179632660838.1541542.10856268164617313064.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -109,33 +102,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
-> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
+On Wed, 02 Dec 2026 11:04:20 +0100, Dario Binacchi wrote:
+> This series aligns the timings and the power off sequence of the
+> Sharp LS068B3SX02 panel with the ones used on the BSH products.
 > 
-> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
-> used by Samsung S9 (Korea version).
+> Tested on i.MX8MN (BSH SMM S2 PRO).
 > 
-> Patches 7 and 9 switch to the new compatibles, so they must not reach
-> the qcom tree before the driver patches land.
+> 
+> Leonhard Hesse (1):
+>   drm/panel: synaptics-r63353: Set the refresh rate to 60 Hz
 > 
 > [...]
 
 Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
 
-[1/9] dt-bindings: display: panel: s6e3ha8: Adjust to reflect the DDIC and panel used
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a16d739987d029d76025e1a57a06cf63ba1034ae
-[2/9] dt-bindings: display: panel: s6e3ha8: Add AMB630QY01 panel
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/081bedc7cf324211011ea3c77e2a1ce47c826c72
-[3/9] drm/panel: s6e3ha8: Introduce AMB577PX01 panel compatible
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/9b1b064eb3c7e1841e3a34bf59283a4c2177659b
-[4/9] drm/panel: s6e3ha8: Prepare for supporting multiple panels
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f092969d56bac4c31b4ca5dcc8ee4d7dfb28a494
-[5/9] drm/panel: s6e3ha8: Correct the polarity logic within
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/b42a60aeb1391e3fe1008f190af35d8b6435c826
-[6/9] drm/panel: s6e3ha8: Assert reset GPIO in unprepare
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/d50fa31a7069000228bcfc6ee7e507b97cf8856c
-[7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google Pixel 3 XL) panel
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3475fc73c9382a0bd3d54632a7969a3aa7ce5835
+[1/3] drm/panel: synaptics-r63353: Fix the last line of the display
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/e3dd92c806fec753dafada1aea60008460cb05b2
+[2/3] drm/panel: synaptics-r63353: Set the refresh rate to 60 Hz
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/bec8a39c855357393953ef754bb430f4e578802a
+[3/3] drm/panel: synaptics-r63353: Fix the power off sequence
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3979ad7d3c20448f7f38c1e78f33dcf7846413a0
 
 -- 
 Neil
