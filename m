@@ -2,48 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCB8606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C7D606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RxZpmj6C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwL9huN+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFAA610E1E5;
-	Thu,  3 Dec 2026 21:45:49 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC45210E1E5;
- Thu,  3 Dec 2026 21:45:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
- MIME-Version:Subject:Date:From:From:Reply-To;
- bh=AGNvq5SMvoXvqaQwgXuEaTDTBZWgjAoT55cmueYkak4=; t=1796334343; x=2111694343; 
- b=RxZpmj6C9JkWpV1/vAqHWXDwCXK/76xIVVRR29HnXpHIFtJ8JmKhmpYJfuWy2t4Gc45/zOtZNmB
- wYcchVg4GnsMUR1epfqnd6TIL5xv9JNGxOEFWXCg0V9C1p45si08pKKGcR6Z8WgDlF0nYfNeiQztB
- Ckw5SYHjuqPqrFrB2ZTH1/Miau+rs9FhfvLRi+MMVESm84z293809BwtxFhsmGRammVBlF0z0YNlW
- jR4Ti7ilsTyfPWFWI1/G9FeJ79BA+Fr4bx+jubirQmq9OR5QQj5bASPo+3K8qP1B+au5okc2GXU1m
- 0AGvbFLhX9poi5yr5zMfYtXbETWTvsVm4EUw==;
-Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1]
- helo=[127.0.0.1]) by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <cascardo@igalia.com>) id 1xZEcX-00000001pLx-15ua;
- Thu, 03 Dec 2026 22:45:41 +0100
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Date: Thu, 03 Dec 2026 18:41:52 -0300
-Subject: [PATCH 2/2] drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98B3010EB57;
+	Thu,  3 Dec 2026 21:50:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6529710EB57
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 21:50:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 74D2860CE1;
+ Thu,  3 Dec 2026 21:50:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E160C1F000C2;
+ Thu,  3 Dec 2026 21:50:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796334627;
+ bh=rOBWyex052XAYeThI6k9YmqCmiD2mRw9OAvRvBP4MPI=;
+ h=From:To:Cc:Subject:Date;
+ b=dwL9huN+9ZTV6zodOdbD6KJE80YtfCbIf3ptU0CyO8xRyRUtkffh3b5D2Ds4lq4NS
+ 05SFQh8c7tbgxS82Jgj384NhQzvdAFtvaIY5XdPmqzW6hK/yc1b1pwHjbDuuJquhvU
+ 0hnwZjYLhCenefX2gmndMa3QD8Rk37zK3FbCcveQtz3RInt5qISB/Sgr03MrCIy5YE
+ VjdZ5h/OaAo2pvY4uNGjUIGlnsScCJVgKnSUKDNKhnq1N5WFTyKdMl81UXftDsin6u
+ 2YEVqesYyx3xMtSqhSP9lNeS1jRd/SXhhwjin8Zmy79cfJtXhb9+43/4RgXb+iCbWq
+ UQEhnpEZ+TKXA==
+From: Danilo Krummrich <dakr@kernel.org>
+To: dakr@kernel.org,
+	acourbot@nvidia.com
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] gpu: nova-core: mm: document fence signalling lock
+ dependencies
+Date: Thu,  3 Dec 2026 22:50:02 +0100
+Message-ID: <20261203215019.2870117-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-amdgpu_vm_update_funcs_cleanup-v1-2-bc9e80055e41@igalia.com>
-References: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
-In-Reply-To: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sumit Semwal <sumit.semwal@linaro.org>, Zihao Mu <zmu@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- kernel-dev@igalia.com, Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-X-Mailer: b4 0.17-dev-04696
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,184 +51,87 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep the original identifier in the update context so replacement jobs
-and phases restarted around allocation use the same tracing identity.
+Expand the MM module documentation on locking and DMA fence signalling.
 
-Initialize the ID for range, PDE and table-clear contexts. Use it in
-SDMA's initial and rollover allocations, and remove prepare's separate
-job-ID argument from both backends and the callback type.
-
-v2:
-Setting params.k_job_id is group with setting other params fields.
-
-[zmu: Complete the SDMA prepare/alloc_job/rollover changes omitted from
-the inline proposal, and adapt to the current context layout.]
-Link: https://lore.kernel.org/amd-gfx/avRl4ajLaCSa8AeG@quatroqueijos.cascardo.eti.br/
-Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Signed-off-by: Zihao Mu <zmu@amd.com>
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Link: https://lore.kernel.org/all/DN6H2GAT9F0Y.2ZZRVU8FZCYZB@nvidia.com/
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  4 +---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  7 ++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  4 ++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 12 +++++-------
- 5 files changed, 18 insertions(+), 17 deletions(-)
+ drivers/gpu/nova-core/mm.rs     | 25 +++++++++++++++++++++++--
+ drivers/gpu/nova-core/mm/tlb.rs |  8 ++++----
+ 2 files changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index f8f28cd99e15..54dbf7d63447 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -1058,9 +1058,9 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES;
+diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
+index 795939a5c8ab..0818358ab12c 100644
+--- a/drivers/gpu/nova-core/mm.rs
++++ b/drivers/gpu/nova-core/mm.rs
+@@ -2,6 +2,27 @@
+ // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
  
--	r = vm->update_funcs->prepare(&params, NULL,
--				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
-+	r = vm->update_funcs->prepare(&params, NULL);
- 	if (r)
- 		goto error;
+ //! Memory management subsystems.
++//!
++//! # Locking
++//!
++//! A reclaimable allocation while holding a lock that may be acquired in the DMA
++//! fence signalling critical path (such as the PRAMIN or TLB lock) can deadlock:
++//! reclaim may wait for a DMA fence whose signalling path needs the same lock.
++//!
++//! The restriction is transitive: if code holding lock A can block acquiring
++//! lock B, and fence signalling needs A, B must not be held across reclaimable
++//! allocations on any path, even outside the signalling path (the same applies to
++//! every lock in the dependency chain). Otherwise a holder of B can enter reclaim
++//! and wait for a fence whose signalling is blocked on A or B.
++//!
++//! The allocation restriction also applies to work needed to signal a fence that
++//! other threads can already wait on, even when no lock is held. If an allocation
++//! in that work enters reclaim and waits for the same fence, the work cannot
++//! reach the code that signals it.
++//!
++//! See the DMA-fence
++//! [contract](https://docs.kernel.org/driver-api/dma-buf.html#dma-fence-cross-driver-contract)
++//! for the full requirements.
  
-@@ -1208,6 +1208,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	params.unlocked = unlocked;
- 	params.needs_flush = flush_tlb;
- 	params.override_pte = allow_override && adev->gmc.override_pte;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE;
- 	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
+ #![cfg_attr(not(CONFIG_NOVA_CORE_SELFTESTS), expect(dead_code))]
  
- 	r = amdgpu_vm_begin_critical(&params);
-@@ -1223,8 +1224,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 		dma_fence_put(tmp);
- 	}
+@@ -116,8 +137,8 @@ pub(crate) fn buddy(&self) -> &GpuBuddy {
  
--	r = vm->update_funcs->prepare(&params, sync,
--				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
-+	r = vm->update_funcs->prepare(&params, sync);
- 	if (r)
- 		goto error_free;
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-index ec715bcaa0f2..ad645cbafbde 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-@@ -43,14 +43,12 @@ static int amdgpu_vm_cpu_map_table(struct amdgpu_bo_vm *table)
-  *
-  * @p: see amdgpu_vm_update_params definition
-  * @sync: sync obj with fences to wait on
-- * @k_job_id: the id for tracing/debug purposes
-  *
-  * Returns:
-  * Negativ errno, 0 for success.
-  */
- static int amdgpu_vm_cpu_prepare(struct amdgpu_vm_update_params *p,
--				 struct amdgpu_sync *sync,
--				 u64 k_job_id)
-+				 struct amdgpu_sync *sync)
- {
- 	if (!sync)
- 		return 0;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-index 0b7cc3a1701e..ea52be053d8b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-@@ -77,6 +77,11 @@ struct amdgpu_vm_update_params {
- 	 */
- 	struct amdgpu_job *job;
- 
-+	/**
-+	 * @k_job_id: original job identifier for every submission in this context
-+	 */
-+	u64 k_job_id;
-+
- 	/**
- 	 * @num_dw_left: number of dw left for the IB
- 	 */
-@@ -107,7 +112,7 @@ struct amdgpu_vm_update_params {
- struct amdgpu_vm_update_funcs {
- 	int (*map_table)(struct amdgpu_bo_vm *bo);
- 	int (*prepare)(struct amdgpu_vm_update_params *p,
--		       struct amdgpu_sync *sync, u64 k_job_id);
-+		       struct amdgpu_sync *sync);
- 	int (*update)(struct amdgpu_vm_update_params *p,
- 		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
- 		      unsigned count, uint32_t incr, uint64_t flags);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-index 0eed53863604..3e6f6d7f6434 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-@@ -419,9 +419,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR;
- 
--	r = vm->update_funcs->prepare(&params, NULL,
--				      AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR);
-+	r = vm->update_funcs->prepare(&params, NULL);
- 	if (r)
- 		goto exit;
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-index 9b417bf3ea88..6b76349cf433 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-@@ -41,7 +41,7 @@ static int amdgpu_vm_sdma_map_table(struct amdgpu_bo_vm *table)
- 
- /* Allocate a new job for @count PTE updates */
- static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
--				    unsigned int count, u64 k_job_id)
-+				    unsigned int count)
- {
- 	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
- 		: AMDGPU_IB_POOL_DELAYED;
-@@ -57,7 +57,7 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
- 	ndw = min(ndw, AMDGPU_VM_SDMA_MAX_NUM_DW);
- 
- 	r = amdgpu_job_alloc_with_ib(p->adev, entity, AMDGPU_FENCE_OWNER_VM,
--				     ndw * 4, pool, k_job_id, &p->job);
-+				     ndw * 4, pool, p->k_job_id, &p->job);
- 	if (r)
- 		return r;
- 
-@@ -70,17 +70,16 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
-  *
-  * @p: see amdgpu_vm_update_params definition
-  * @sync: amdgpu_sync object with fences to wait for
-- * @k_job_id: identifier of the job, for tracing purpose
-  *
-  * Returns:
-  * Negativ errno, 0 for success.
-  */
- static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
--				  struct amdgpu_sync *sync, u64 k_job_id)
-+				  struct amdgpu_sync *sync)
- {
- 	int r;
- 
--	r = amdgpu_vm_sdma_alloc_job(p, 0, k_job_id);
-+	r = amdgpu_vm_sdma_alloc_job(p, 0);
- 	if (r)
- 		return r;
- 
-@@ -245,8 +244,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
- 		if (ndw < 32) {
- 			amdgpu_vm_sdma_commit(p, NULL);
- 
--			r = amdgpu_vm_sdma_alloc_job(p, count,
--						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
-+			r = amdgpu_vm_sdma_alloc_job(p, count);
- 			if (r)
- 				return r;
- 
+     /// Runs `f` with exclusive access to the PRAMIN window.
+     ///
+-    /// Do not perform reclaimable allocations in `f`: reclaim may wait for a DMA
+-    /// fence whose signalling path needs the PRAMIN lock, causing a deadlock.
++    /// Do not perform reclaimable allocations in `f`; see the
++    /// [MM locking rules](crate::mm#locking).
+     fn with_pramin_locked<R>(&self, f: impl FnOnce(&mut pramin::Pramin<'_>) -> R) -> R {
+         self.with_pramin(|pramin| f(&mut pramin.lock()))
+     }
+diff --git a/drivers/gpu/nova-core/mm/tlb.rs b/drivers/gpu/nova-core/mm/tlb.rs
+index cc862e8159a1..fff66dc03549 100644
+--- a/drivers/gpu/nova-core/mm/tlb.rs
++++ b/drivers/gpu/nova-core/mm/tlb.rs
+@@ -66,10 +66,10 @@ pub(crate) enum TlbAckMode with TryFrom<Bounded<u32, 2>> {
+ #[pin_data]
+ pub(crate) struct Tlb<'gpu> {
+     bar: Bar0<'gpu>,
+-    /// TLB flush serialization lock: This lock is designed to be acquired during
+-    /// the DMA fence signalling critical path. It should NEVER be held across any
+-    /// reclaimable CPU memory allocations because the memory reclaim path can
+-    /// call `dma_fence_wait()` (when implemented), which would deadlock if lock held.
++    /// TLB flush serialization lock.
++    ///
++    /// Do not hold this lock across reclaimable memory allocations; see the
++    /// [MM locking rules](crate::mm#locking).
+     #[pin]
+     lock: Mutex<()>,
+ }
 
+base-commit: d9da44362d77bcbf1f5bfd2ba1c514e776fdb07c
 -- 
-2.47.3
+2.56.1
 
