@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B1A606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA56D606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vR/zhivg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlAL6Mlo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C4B8A10E7A5;
-	Thu,  3 Dec 2026 15:43:10 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 285741129CB
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:43:04 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2E3114BF;
- Thu,  3 Dec 2026 07:43:00 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43D133F7D8;
- Thu,  3 Dec 2026 07:43:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796312583; bh=16mfJBlrr+KYbSKatlqT1XetpMrXwd0S3meoUFyCJ5c=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=vR/zhivgXuX7x6NY52CL0FbUUCWeD5A6P0RWm/C8oiGd540G1axqugqZwnqsuIpZo
- QKi5sOHW2nmb/0VFZZny0XcUr+1ijHACGwL/9WpT6+GJ8WK1Ke+MNfw6lHfULVetid
- ZaUa3N+yz87ihZwFTXXb3iSH2l+dlQFY8ltEyc8s=
-Message-ID: <c2861f78-fd33-4521-8b5b-8d342917859f@arm.com>
-Date: Thu, 3 Dec 2026 15:42:57 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2ACC3112A06;
+	Thu,  3 Dec 2026 15:48:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 801EF112A06
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:48:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9053E61249;
+ Thu,  3 Dec 2026 15:48:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7391F000C1;
+ Thu,  3 Dec 2026 15:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796312900;
+ bh=w7bESoPNXjWjKPRU0jzEaIdAHmXsiYcF3V6wwb4cQeA=;
+ h=Date:From:To:Cc:Subject:In-Reply-To;
+ b=PlAL6Mlo934/hCsT98VFJzK0mI6LxAglZyM2oQu8yofON6xk1doG5K/wVWWA02vpb
+ 10Z/DzmMEwYSfFkbjsyK1eQh+/35aonru/vEn5CSNxZSzguoqGr4kthq20z5MJm+Hb
+ iEIUbWu+600MLGQr2xfMxs8RxyYIBbA5VZ07NJTeJeiFGGwOQxLB/bBFeeuxxZzwQX
+ eDeqfUSaRKO4QcP1zxmjjI/Ib8fwQ1lmB0J4DxD7pdwE44XDqJKFY7F4OMLcovTgpm
+ rMnEt71yCCF9t6I2bmQdit9jpmrjMODSoNgFO6HXfkdUV0F0QImbyYJ10Ef/ToiMM1
+ l54JDndoPBikw==
+Date: Thu, 3 Dec 2026 09:48:19 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: Jianmin Lv <lvjianmin@loongson.cn>, Qianhai Wu <wuqianhai@loongson.cn>,
+ Huacai Chen <chenhuacai@kernel.org>, Mingcong Bai <jeffbai@aosc.io>,
+ Xi Ruoyao <xry111@xry111.site>, Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Philipp Stanner <pstanner@redhat.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
+ Vaibhav Gupta <vaibhavgupta40@gmail.com>
+Subject: Re: [PATCH] drm/loongson: Do not add a devres action on every resume
+Message-ID: <20261203154819.GA802463@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 6/9] drm/panthor: Derive MMU AS register addresses from
- base and stride
-To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org,
- Liviu Dudau <liviu.dudau@arm.com>
-Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
- linux-kernel@vger.kernel.org, Akash Goel <akash.goel@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20261124161952.1053586-1-karunika.choo@arm.com>
- <20261124161952.1053586-7-karunika.choo@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261124161952.1053586-7-karunika.choo@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,300 +59,60 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 24/11/2026 16:19, Karunika Choo wrote:
-> Move the MMU address-space register layout into the hardware description
-> by storing the MMU_AS base offset and per-AS stride in the Panthor HW
-> map.
+[+cc Vaibhav, who's done a lot of PCI suspend/resume rework]
+
+On Tue, Dec 01, 2026 at 02:56:08AM +0400, Arina Kharlamova wrote:
+> lsdc_pm_suspend() disables the PCI device with pci_disable_device() and
+> lsdc_pm_resume() enables it again with pcim_enable_device(). Since
+> commit f748a07a0b64 ("PCI: Remove legacy pcim_release()") the managed
+> variant registers a new pcim_disable_device() devres action on each
+> call, so every suspend and resume cycle leaves one more action on the
+> device. When the driver is unbound, all of them run: the first one
+> drops the enable count to zero, the next one triggers the "disabling
+> already-disabled device" warning, and each further one makes the count
+> more negative.
 > 
-> Use those values to compute the iomem pointer for each AS slot and make
-> the MMU AS register definitions relative to the per-slot register window
-> instead of hard-coding the slot offset in every register macro.
+> The device is already managed from lsdc_pci_probe(). Use the plain
+> pci_enable_device() in the resume path so that it only balances the
+> pci_disable_device() done at suspend. lsdc_pm_resume() is also the
+> .restore callback, and .poweroff does not disable the device, so only
+> enable it when it is disabled.
 > 
-> This prepares the MMU code for GPUs where the MMU AS register region is
-> not at a fixed offset while keeping the existing register accesses
-> scoped to a single AS window.
-> 
-> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > ---
-> v4:
-> - Picked up R-b from Boris
-> v2:
-> - Picked up R-b from Liviu
-> - Avoid enabling all AS IRQs on init and replace with explicit IRQ clear
->   to preserve init behaviour. AS IRQs are enabled as part of
->   panthor_mmu_as_enable(). This also prevents accessing NULL iomem
->   pointers for initialized AS during init per sashiko's comment.
-> - Link: https://lore.kernel.org/all/20260922210016.0C0961F000FF@smtp.kernel.org/
-> v1:
-> - align with updated panthor_hw_regbank structure.
-> - moved AS iomem tracking into panthor_as_slot and introduced as_iomem()
->   to retrieve it.
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  drivers/gpu/drm/loongson/lsdc_drv.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
->  drivers/gpu/drm/panthor/panthor_hw.c       |  8 ++++
->  drivers/gpu/drm/panthor/panthor_hw.h       |  3 ++
->  drivers/gpu/drm/panthor/panthor_mmu.c      | 47 ++++++++++++++--------
->  drivers/gpu/drm/panthor/panthor_mmu_regs.h | 23 +++++------
->  4 files changed, 51 insertions(+), 30 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
-> index 4fe9e6aeadf76..593bf6743d6df 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
-> @@ -43,6 +43,10 @@ static struct panthor_hw panthor_hw_arch_v10 = {
->  		.mcu_control = {
->  			.offset = 0x700,
->  		},
-> +		.mmu_as_control = {
-> +			.offset = 0x2400,
-> +			.stride = 0x40,
-> +		},
->  	},
->  };
+> diff --git a/drivers/gpu/drm/loongson/lsdc_drv.c b/drivers/gpu/drm/loongson/lsdc_drv.c
+> index 5a13df31eb90..e5b7b34d739e 100644
+> --- a/drivers/gpu/drm/loongson/lsdc_drv.c
+> +++ b/drivers/gpu/drm/loongson/lsdc_drv.c
+> @@ -428,7 +428,7 @@ static int lsdc_pm_resume(struct device *dev)
 >  
-> @@ -62,6 +66,10 @@ static struct panthor_hw panthor_hw_arch_v14 = {
->  		.pwr_control = {
->  			.offset = 0x800,
->  		},
-> +		.mmu_as_control = {
-> +			.offset = 0x2400,
-> +			.stride = 0x40,
-> +		},
->  	},
->  };
+>  	pci_restore_state(pdev);
 >  
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index 0a82152d772ad..4cb603a3acef6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -49,6 +49,9 @@ struct panthor_hw_regs_layout {
+> -	if (pcim_enable_device(pdev))
+> +	if (!pci_is_enabled(pdev) && pci_enable_device(pdev))
+>  		return -EIO;
 >  
->  	/** @mcu_control: MCU_CONTROL register bank layout */
->  	struct panthor_hw_regbank mcu_control;
-> +
-> +	/** @mmu_as_control: MMU_AS_CONTROL register bank layout */
-> +	struct panthor_hw_regbank mmu_as_control;
->  };
->  
->  /**
-> diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
-> index d1c29eec46f21..718160c0779ae 100644
-> --- a/drivers/gpu/drm/panthor/panthor_mmu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_mmu.c
-> @@ -35,6 +35,7 @@
->  #include "panthor_gpu.h"
->  #include "panthor_gpu_regs.h"
->  #include "panthor_heap.h"
-> +#include "panthor_hw.h"
->  #include "panthor_mmu.h"
->  #include "panthor_mmu_regs.h"
->  #include "panthor_sched.h"
-> @@ -49,15 +50,15 @@ struct panthor_vm;
->  struct panthor_as_slot {
->  	/** @vm: VM bound to this slot. NULL is no VM is bound. */
->  	struct panthor_vm *vm;
-> +
-> +	/** @iomem: CPU mapping for MMU_AS_CONTROL iomem region */
-> +	void __iomem *iomem;
->  };
->  
->  /**
->   * struct panthor_mmu - MMU related data
->   */
->  struct panthor_mmu {
-> -	/** @iomem: CPU mapping of MMU_AS_CONTROL iomem region */
-> -	void __iomem *iomem;
-> -
->  	/** @irq: The MMU irq. */
->  	struct panthor_irq irq;
->  
-> @@ -533,6 +534,11 @@ static void free_pt(void *cookie, void *data, size_t size)
->  	kmem_cache_free(pt_cache, data);
->  }
->  
-> +static void __iomem *as_iomem(struct panthor_mmu *mmu, u32 as_nr)
-> +{
-> +	return mmu->as.slots[as_nr].iomem;
-> +}
-> +
->  static int wait_ready(struct panthor_device *ptdev, u32 as_nr)
->  {
->  	struct panthor_mmu *mmu = ptdev->mmu;
-> @@ -542,7 +548,7 @@ static int wait_ready(struct panthor_device *ptdev, u32 as_nr)
->  	/* Wait for the MMU status to indicate there is no active command, in
->  	 * case one is pending.
->  	 */
-> -	ret = gpu_read_relaxed_poll_timeout_atomic(mmu->iomem, AS_STATUS(as_nr), val,
-> +	ret = gpu_read_relaxed_poll_timeout_atomic(as_iomem(mmu, as_nr), AS_STATUS, val,
->  						   !(val & AS_STATUS_AS_ACTIVE), 10, 100000);
->  
->  	if (ret) {
-> @@ -560,7 +566,7 @@ static int as_send_cmd_and_wait(struct panthor_device *ptdev, u32 as_nr, u32 cmd
->  	/* write AS_COMMAND when MMU is ready to accept another command */
->  	status = wait_ready(ptdev, as_nr);
->  	if (!status) {
-> -		gpu_write(ptdev->mmu->iomem, AS_COMMAND(as_nr), cmd);
-> +		gpu_write(as_iomem(ptdev->mmu, as_nr), AS_COMMAND, cmd);
->  		status = wait_ready(ptdev, as_nr);
->  	}
->  
-> @@ -603,9 +609,9 @@ static int panthor_mmu_as_enable(struct panthor_device *ptdev, u32 as_nr,
->  
->  	panthor_irq_enable_events(&ptdev->mmu->irq, MMU_INT_AS_FAULT(as_nr));
->  
-> -	gpu_write64(mmu->iomem, AS_TRANSTAB(as_nr), transtab);
-> -	gpu_write64(mmu->iomem, AS_MEMATTR(as_nr), memattr);
-> -	gpu_write64(mmu->iomem, AS_TRANSCFG(as_nr), transcfg);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSTAB, transtab);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_MEMATTR, memattr);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSCFG, transcfg);
->  
->  	return as_send_cmd_and_wait(ptdev, as_nr, AS_COMMAND_UPDATE);
->  }
-> @@ -627,9 +633,9 @@ static int panthor_mmu_as_disable(struct panthor_device *ptdev, u32 as_nr)
->  			return ret;
->  	}
->  
-> -	gpu_write64(mmu->iomem, AS_TRANSTAB(as_nr), 0);
-> -	gpu_write64(mmu->iomem, AS_MEMATTR(as_nr), 0);
-> -	gpu_write64(mmu->iomem, AS_TRANSCFG(as_nr), AS_TRANSCFG_ADRMODE_UNMAPPED);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSTAB, 0);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_MEMATTR, 0);
-> +	gpu_write64(as_iomem(mmu, as_nr), AS_TRANSCFG, AS_TRANSCFG_ADRMODE_UNMAPPED);
->  
->  	ret = as_send_cmd_and_wait(ptdev, as_nr, AS_COMMAND_UPDATE);
->  	if (ret)
-> @@ -1799,7 +1805,7 @@ static int panthor_vm_lock_region(struct panthor_vm *vm, u64 start, u64 size)
->  	mutex_lock(&ptdev->mmu->as.slots_lock);
->  	if (vm->as.id >= 0 && size) {
->  		/* Lock the region that needs to be updated */
-> -		gpu_write64(ptdev->mmu->iomem, AS_LOCKADDR(vm->as.id),
-> +		gpu_write64(as_iomem(ptdev->mmu, vm->as.id), AS_LOCKADDR,
->  			    pack_region_range(ptdev, &start, &size));
->  
->  		/* If the lock succeeded, update the locked_region info. */
-> @@ -1861,8 +1867,8 @@ static void panthor_mmu_irq_handler(struct panthor_irq *pirq, u32 status)
->  		u32 access_type;
->  		u32 source_id;
->  
-> -		fault_status = gpu_read(mmu->iomem, AS_FAULTSTATUS(as));
-> -		addr = gpu_read64(mmu->iomem, AS_FAULTADDRESS(as));
-> +		fault_status = gpu_read(as_iomem(mmu, as), AS_FAULTSTATUS);
-> +		addr = gpu_read64(as_iomem(mmu, as), AS_FAULTADDRESS);
->  
->  		/* decode the fault status */
->  		exception_type = fault_status & 0xFF;
-> @@ -3429,8 +3435,11 @@ static void panthor_mmu_info_init(struct panthor_device *ptdev)
->  int panthor_mmu_init(struct panthor_device *ptdev)
->  {
->  	u32 va_bits = GPU_MMU_FEATURES_VA_BITS(ptdev->gpu_info.mmu_features);
-> +	unsigned long as_present_mask = ptdev->gpu_info.as_present;
-> +	struct panthor_hw_regbank *regbank = &ptdev->hw->regs.mmu_as_control;
->  	struct panthor_mmu *mmu;
->  	int ret, irq;
-> +	u32 as_id;
->  
->  	panthor_mmu_info_init(ptdev);
->  
-> @@ -3449,7 +3458,13 @@ int panthor_mmu_init(struct panthor_device *ptdev)
->  	if (ret)
->  		return ret;
->  
-> -	mmu->iomem = ptdev->iomem + MMU_AS_BASE;
-> +	for_each_set_bit(as_id, &as_present_mask, MAX_AS_SLOTS) {
-> +		u64 offset = regbank->offset + (regbank->stride * as_id);
-> +
-> +		guard(mutex)(&mmu->as.slots_lock);
-> +		mmu->as.slots[as_id].iomem = ptdev->iomem + offset;
-> +	}
-> +
->  	ptdev->mmu = mmu;
->  
->  	irq = platform_get_irq_byname(to_platform_device(ptdev->base.dev), "mmu");
-> @@ -3479,7 +3494,7 @@ int panthor_mmu_init(struct panthor_device *ptdev)
->  	if (ret)
->  		return ret;
->  
-> -	panthor_irq_enable_events(&mmu->irq, panthor_mmu_fault_mask(ptdev, ~0));
-> +	gpu_write(mmu->irq.iomem, INT_CLEAR, panthor_mmu_fault_mask(ptdev, ~0));
+>  	return lsdc_pm_thaw(dev);
 
-This isn't equivalent and shouldn't be in this patch.
+Taking a step back, why do lsdc_pm_suspend() and lsdc_pm_resume() need
+those PCI things in the first place?  The PCI core should take care of
+the pci_save_state() and power management already, without having to
+do it in the driver.
 
-But I see Liviu has just pushed the series... so I won't bother
-reviewing the rest :(
-
-Steve
-
->  	panthor_irq_resume(&mmu->irq);
->  	return 0;
->  }
-> diff --git a/drivers/gpu/drm/panthor/panthor_mmu_regs.h b/drivers/gpu/drm/panthor/panthor_mmu_regs.h
-> index 1ec7f5ef2b196..82661283b46ab 100644
-> --- a/drivers/gpu/drm/panthor/panthor_mmu_regs.h
-> +++ b/drivers/gpu/drm/panthor/panthor_mmu_regs.h
-> @@ -11,13 +11,8 @@
->  
->  /* AS_COMMAND register commands */
->  
-> -#define MMU_AS_BASE					0x2400
-> -
-> -#define MMU_AS_SHIFT					6
-> -#define MMU_AS(as)					((as) << MMU_AS_SHIFT)
-> -
-> -#define AS_TRANSTAB(as)					(MMU_AS(as) + 0x0)
-> -#define AS_MEMATTR(as)					(MMU_AS(as) + 0x8)
-> +#define AS_TRANSTAB					0x0
-> +#define AS_MEMATTR					0x8
->  #define   AS_MEMATTR_AARCH64_INNER_ALLOC_IMPL		(2 << 2)
->  #define   AS_MEMATTR_AARCH64_INNER_ALLOC_EXPL(w, r)	((3 << 2) | \
->  							 ((w) ? BIT(0) : 0) | \
-> @@ -29,8 +24,8 @@
->  #define   AS_MEMATTR_AARCH64_INNER_OUTER_NC		(1 << 6)
->  #define   AS_MEMATTR_AARCH64_INNER_OUTER_WB		(2 << 6)
->  #define   AS_MEMATTR_AARCH64_FAULT			(3 << 6)
-> -#define AS_LOCKADDR(as)					(MMU_AS(as) + 0x10)
-> -#define AS_COMMAND(as)					(MMU_AS(as) + 0x18)
-> +#define AS_LOCKADDR					0x10
-> +#define AS_COMMAND					0x18
->  #define   AS_COMMAND_NOP				0
->  #define   AS_COMMAND_UPDATE				1
->  #define   AS_COMMAND_LOCK				2
-> @@ -38,16 +33,16 @@
->  #define   AS_COMMAND_FLUSH_PT				4
->  #define   AS_COMMAND_FLUSH_MEM				5
->  #define   AS_LOCK_REGION_MIN_SIZE			(1ULL << 15)
-> -#define AS_FAULTSTATUS(as)				(MMU_AS(as) + 0x1C)
-> +#define AS_FAULTSTATUS					0x1C
->  #define  AS_FAULTSTATUS_ACCESS_TYPE_MASK		(0x3 << 8)
->  #define  AS_FAULTSTATUS_ACCESS_TYPE_ATOMIC		(0x0 << 8)
->  #define  AS_FAULTSTATUS_ACCESS_TYPE_EX			(0x1 << 8)
->  #define  AS_FAULTSTATUS_ACCESS_TYPE_READ		(0x2 << 8)
->  #define  AS_FAULTSTATUS_ACCESS_TYPE_WRITE		(0x3 << 8)
-> -#define AS_FAULTADDRESS(as)				(MMU_AS(as) + 0x20)
-> -#define AS_STATUS(as)					(MMU_AS(as) + 0x28)
-> +#define AS_FAULTADDRESS					0x20
-> +#define AS_STATUS					0x28
->  #define   AS_STATUS_AS_ACTIVE				BIT(0)
-> -#define AS_TRANSCFG(as)					(MMU_AS(as) + 0x30)
-> +#define AS_TRANSCFG					0x30
->  #define   AS_TRANSCFG_ADRMODE_UNMAPPED			(1 << 0)
->  #define   AS_TRANSCFG_ADRMODE_IDENTITY			(2 << 0)
->  #define   AS_TRANSCFG_ADRMODE_AARCH64_4K		(6 << 0)
-> @@ -65,6 +60,6 @@
->  #define   AS_TRANSCFG_DISABLE_AF_FAULT			BIT(34)
->  #define   AS_TRANSCFG_WXN				BIT(35)
->  #define   AS_TRANSCFG_XREADABLE				BIT(36)
-> -#define AS_FAULTEXTRA(as)				(MMU_AS(as) + 0x38)
-> +#define AS_FAULTEXTRA					0x38
->  
->  #endif /* __PANTHOR_MMU_REGS_H__ */
-
+Bjorn
