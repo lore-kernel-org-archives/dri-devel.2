@@ -2,105 +2,114 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D43606A69B
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:22:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59179606A69C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aP0nd2/g
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lKt8Lgyr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A596F112B1F;
-	Thu,  3 Dec 2026 19:22:23 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010061.outbound.protection.outlook.com [52.101.61.61])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C25E7112B4F;
- Thu,  3 Dec 2026 19:22:16 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=klDJwqq/FTt0l450SlWTxBkgme3j0XAfOaB8sWm7XovQJ+7mIlU0l51yd18ZS5iI3wPoKU18P3pyClGiIF6B9J/ShjxDHSYV0vpf5h34PIS4lPvn5ZLqwaOhuEDepSdL7MOcXgrpEUixZD/LIKqdtsByciLbkUOlfiVGXriJPk3JYOKYgUKdVikukUgh9dGSVkbHPqOmV8s0B3W4EEFs+NkM2ZDTndBwF/Gb2W/VP6nIsyOJwkwd9c5138kRNrgA6bkAHAZQuOTaJ/s6xbPx67wFp++H0joWcB+y2TApyVdO2omTa8sDmcqOUnPa9fL6TaeEGHqmGo6u6k1uBOmRxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IfsdSvCw8RXfiPzEejOgqoD4pNC0eDOscfbnKpvqo1o=;
- b=xwpEOGiyeAL2OkxD3+CAtU0Spv++HkVHJ1QjMuv6cyfznQ3awWlLwG+qRd68pBaJZDtUFXxsAi4qHkxJEOIojos+D5vJ1g52ywZ8vxJTX1qNm0qZS+kTTu3yPaWJMublpEjwH1KcNbYcbmMkOKJYRzFhkP57nNiEMzsjFCTwjtq2ssAD3RtUFEaF+FXpQuVDUc3odDoNKX0AP0MRxAvWx76PYGA07SWM9NKJWhuWmLaTPczH+4QTCTGSCqADvXBlJcyvI3LKhWmpnuurt190u17W88GOeaRozVLYZFhqXIa0UY5V5D1T4xfz9svv9yIMyC+0/c4hAd67fZmXbBtZuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IfsdSvCw8RXfiPzEejOgqoD4pNC0eDOscfbnKpvqo1o=;
- b=aP0nd2/gtaki3V8A5ah5YqaAC3Sm+HEDOwyvWqNhhvQN/n6fHgyXYPJq8OXMexkzbabTQa/WS1QrubgsH7Y6VVibdVecnBv5U95fhXaGPD2VrZ3ArSfKX8L1dCqWZ2XGwmrZQ5AXRzqT41QGKbpoOXlHicfU+rSIgoOQqF9aIJk=
-Received: from SJ0PR13CA0062.namprd13.prod.outlook.com (2603:10b6:a03:2c4::7)
- by CH8PR12MB608111.namprd12.prod.outlook.com (2603:10b6:610:704::18)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 19:22:10 +0000
-Received: from SJ5PEPF000001F0.namprd05.prod.outlook.com
- (2603:10b6:a03:2c4:cafe::71) by SJ0PR13CA0062.outlook.office365.com
- (2603:10b6:a03:2c4::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Thu, 3
- Dec 2026 19:22:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ5PEPF000001F0.mail.protection.outlook.com (10.167.242.68) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 19:22:10 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 13:22:04 -0600
-Received: from [10.254.92.220] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 13:22:03 -0600
-Message-ID: <5365e2c1-55ce-4681-b493-c2ce3ea50846@amd.com>
-Date: Thu, 3 Dec 2026 14:22:03 -0500
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6588112B07;
+	Thu,  3 Dec 2026 19:22:26 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F0C010EAE0
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:22:21 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bb70074ab2so1331625e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:22:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796325739; x=1796930539; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
+ b=lKt8Lgyr5/lUm/Su5v11jlw74BFe35vYRwurMON8g1VMzEMA9JFmnzLSGX0iRr+C7c
+ P4ORHGku5I5QVlGck/xv/HseGcDaAJyranSA5u+keiFhY7MBz9N97X7gjr9jSdeN8p38
+ 0JInaYlDeQo5ZSOj7ug5zOItOpiZnpWlGOgkj8eV3Kh4ZZZg1rgMVCmg/HarNpALKvL2
+ yLZyHOb5cXHo563j1yqx/tnC1tuLZcZbwXz1Rp5rCxGDAY2zwY5lMebj4LZHvcQWY/oH
+ uH6eYcCT8IAV5ycEi8qFxr7XdX5kC7RF7BeiDXy0h1eqLV3UT9BXKP6unqurYbHv7Wl2
+ wB7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796325739; x=1796930539;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0Xm/zgML7SNZTqjxAHnxmKa2jvmgWOyQBkGeWEenanQ=;
+ b=jduyz9K0PoBDOMJM39VTHItM53PRXs9v+rfo6Ok7cGmJBTivBMChiSmdnN7tqyqf5n
+ nbg4WENWR2EVZE+I8PwQgLHKDjcksXqAhAOElWcb9I5jMD+4Lfm4wr8k0l1GS/XWJ0Jj
+ wrzLvGVbmhpdDLWYt+dvmZGLoj9imSIqY8YUigrS24ubYqEvBgLp+jdXdUuD8aUwHm1w
+ tLtmMpsjVfxhVWWTrtcmgbpq7jgEP5jiYAw+PeIr0TRJQx2PpN3CwvB8qeQvNZ2zJKvi
+ L78eU8ff2AYHFsg1m6MSQ77rzjYXPpSA1P4AqSSMSF21R15dXH0O5VhWde3Eo7pAaBjQ
+ AUDA==
+X-Gm-Message-State: APuU4Z8euDQxSGPGG7ICWPJTgZa/qjnlLjmzAuog6JXoNxmztT69Ld2B
+ YI0Lvckn8+ea9usSHDIkDkTHHto5AvAu+YfcMB9TzeQ7aX09ZuFV29VPkM0LT1udcew=
+X-Gm-Gg: AZFdTZc28lwsHUud90nd/+xMoXnCuZsmQGTie1AMVHi6NxIxTj09q3g2grA6zdFOX/B
+ G5pzL/9EIkT1Am4YrGDtjz6M44b2VmzSpWBA0xNNif2ikeiC4Xlk61s8Ku9iQTerRgbD9Kk/GSZ
+ gOHRY/j1ECxsodlRy/9jvGP0Xly3HYOnMmzGDo5omFSOen/BU/hyeduCfvalI0nK6mST7GGoOpA
+ 4aw8r9DUy5ous699Y9aEmEBjNuAQT5fqorNSom7SS9C6lVb7sVTcW57io/4wTlZSTEoLSvMQ+XA
+ Eq/PqTaTqjFE53kl6JsyDf3DlvnAZboeu00j1/OMP6XqxyL6v7ZCNgx8qOSb8knBSiUmyeobcpn
+ XVLuCysEsCgZcSRGqP7oOhwUdNSFsFzuHqICvyzfa0Kua4IU3JH+FZiHFxHcbwPc8MU6qQFMlb5
+ q/QMbed0Cf+b0S3NG2E1GMYV33vjkhgDEpfXCkpN5kQ1++jE/nd/giw6o7quy5+5dGuq82xxakQ
+ sQa67YpYdlpDdmtbP1zKlAIByvhNnoCcQMlJZvDzP9F/jqq2zpw6EkYwU7ICmwf3nYpBLPBWmqY
+ 4OVFC4bfC4cmqHvT1hSJHpi2341OHkIUUX382bR2zj1SP4PdVT7pH6+Q/xHdUB5MJo3/n6ttiRV
+ hz3gGKfYooeHwDndlpM6HAAJCZ/rcDA==
+X-Received: by 2002:a05:600c:530f:b0:4a2:677:ad8e with SMTP id
+ 5b1f17b1804b1-4bb8892a21amr803224065e9.34.1796325739525; 
+ Thu, 03 Dec 2026 11:22:19 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b?
+ ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbdff53b41sm113370555e9.0.2026.12.03.11.22.18
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 03 Dec 2026 11:22:18 -0800 (PST)
+Message-ID: <53498b87-cdbf-4e60-bcc7-20f7e0b2f66c@linaro.org>
+Date: Thu, 3 Dec 2026 20:22:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amd/display: Disallow idle on cursor update during
- ISM hysteresis
-To: =?UTF-8?Q?Cl=C3=A1udio_Forain?= <claudioforain@gmail.com>,
- <amd-gfx@lists.freedesktop.org>
-CC: <harry.wentland@amd.com>, <alexander.deucher@amd.com>, <ray.wu@amd.com>,
- <alex.hung@amd.com>, <superm1@kernel.org>, <siqueira@igalia.com>,
- <dri-devel@lists.freedesktop.org>
-References: <20261109230147.16302-1-claudioforain@gmail.com>
- <20261116001151.28754-1-claudioforain@gmail.com>
- <CAOKbSHSF6GDdoQze6bN32D8pKASjH6LUHzHJDhOzcbGidO0yeA@mail.gmail.com>
-Content-Language: en-US
-From: Leo Li <sunpeng.li@amd.com>
-In-Reply-To: <CAOKbSHSF6GDdoQze6bN32D8pKASjH6LUHzHJDhOzcbGidO0yeA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001F0:EE_|CH8PR12MB608111:EE_
-X-MS-Office365-Filtering-Correlation-Id: faad67b9-e4e4-4ced-8688-08df5172ba30
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|36860700016|23010399003|82310400026|42112799006|18002099003|22082099003|261026140227099003|56012099006|261021123027099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|10067099003|261009220027099003|261009223027099003|261009221727099003|261009223327099003|261009221227099003|5023799004|4143699003|11063799006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: c3TaXP0AnlCUo8MXWU0oJecO7V2xYyN4hcb0JuCLqOBVfkWCzokKtLIYeFBZzerqzndsLmARuOKjp7TZhWBEpgmDo/QqZ4MdzsPP4G7EhEzMvZFiKiak8Rm85CyDszxnNDBcXArnSPUu7yRecobyTfGTJ+OMX5sUMOatzdik8ti1aUDLlPoHvnHsMy3NKqKJuslk0+l5A+aCjHZj7u2SLVpN556xX1wrPiAsC3BWb+i+yEHy/0HPW8RzoNDMCvd72wsUlwJFT4xsANGQuBYzaszXlEPrGPovi+GwAJzLzZfhc2KqWJEu6Gp/nq74n6fyqp2Q6N5+2twmOpoXl5BlskZGQBs8sdOfDtrMT461wG0ejQqs7sOU7MrZEuJfSWXVseCAmEoC88X9S930iJmBcy0t/utOtKQLiH1D8V6JqVYwJtG2fHKs4d4KDVrae3xtP9WAG0c8GNWwPs9fPubpLIR1smQkRUrj7WLNX/ewsrgffPU57I1Xr7qg8/Z8nfqC4bGcJxaPVKKJsudLZL3XRgNaBBNP2FXDYjVucQNcEX2TxMHVYPmcFIz6frUMI19JLTEhfin23qPKEwGZKdTxwjhRbDuQ1DDwCBKCEmHbGAU9tnRxVTKWebOsWpiHag3Cz8Co3NnXCfxmoz2KgVddKw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(36860700016)(23010399003)(82310400026)(42112799006)(18002099003)(22082099003)(261026140227099003)(56012099006)(261021123027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(10067099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009223327099003)(261009221227099003)(5023799004)(4143699003)(11063799006)(13003099007)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 28Psbvsj8Awz03dVRkW0RW2sZvScRn9TWWYXxtDxz0Caq6UcY8qsY8mj+VYtBDguH94hrVNGK/xrYAMCP/3eoVxNBab/OcCUdAW3bCFUUfP6h3DJ2PeanF3vwF7d/USJipjs5UTTQ98IwK32rM7i6yvhdVeI1zSTnsnAcM9i+86PcbEY5iSuEVPLA3x+DMuGZqJ8pw9sCjn+BLylCYDSgFdS10d8nNfeSN/ht6EnfrQaca1KtKpX+KoBd1wsE6MCguXfCCPnivwnvgar2VqsUUSebU4dXrAa9qcRBXH0954dT5zIL6kv1g5XJXD7HG5OS9ULkqHbs0aIc9bPURpAtI2Cojb5FtHWJiDINvO7wB8/yX9zM0zst+ef1jnscUpUAKwflWSAHWeorGjip69o7rZP3BASCUhH0wqirIVTtoZqmQr7VC7foGYFO4VLPNXo
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:22:10.0474 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: faad67b9-e4e4-4ced-8688-08df5172ba30
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001F0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB608111
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2] drm/panel: boe-bf060y8m-aj0: Correct display pixel
+ clock
+To: Dang Huynh <dang.huynh@mainlining.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sam Ravnborg <sam@ravnborg.org>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261109-pro1x-display-pixelclock-v2-1-670b1eeed6a9@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,277 +120,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/8/26 22:51, Dang Huynh wrote:
+> The driver has been using the wrong pixel clock ever since it's
+> submission.
+> 
+> The panel is 60Hz, but the mainline driver ran at 165268 Hz
+> which is 61Hz and the following formula can confirm this:
+> (1080 + 36 + 24 + 96) * (2160 + 16 + 1 + 15) * 61 / 1000
+> 
+> This causes the touchscreen on the F(x)tec Pro1x to show heavy
+> signs of ghost touches, making the touchscreen unusable for
+> anything practical.
+> 
+> After the pixel clock is corrected, the touchscreen no longer show
+> any sign of ghost touches.
+> 
+> Fixes: a19125a28112 ("drm/panel: Add BOE BF060Y8M-AJ0 5.99" AMOLED panel driver")
+> Signed-off-by: Dang Huynh <dang.huynh@mainlining.org>
+> ---
+> Changes in v2:
+> - The mentioned "panel" and "ghost touch" is the display unit on the F(x)tec Pro1x. Whoops!
+> - Link to v1: https://patch.msgid.link/20261109-pro1x-display-pixelclock-v1-1-c81453fab5e4@mainlining.org
+> ---
+>   drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c b/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
+> index 84c21c62a43e..b1f428e0808d 100644
+> --- a/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
+> +++ b/drivers/gpu/drm/panel/panel-boe-bf060y8m-aj0.c
+> @@ -168,7 +168,7 @@ static int boe_bf060y8m_aj0_unprepare(struct drm_panel *panel)
+>   }
+>   
+>   static const struct drm_display_mode boe_bf060y8m_aj0_mode = {
+> -	.clock = 165268,
+> +	.clock = (1080 + 36 + 24 + 96) * (2160 + 16 + 1 + 15) * 60 / 1000,
+>   	.hdisplay = 1080,
+>   	.hsync_start = 1080 + 36,
+>   	.hsync_end = 1080 + 36 + 24,
+> 
+> ---
+> base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
+> change-id: 20261109-pro1x-display-pixelclock-8b00f09972fd
+> 
+> Best regards,
+> --
+> Dang Huynh <dang.huynh@mainlining.org>
 
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-On 2026-12-03 07:36, Cláudio Forain wrote:
-> Hello, just bumping this, double-checking if there isn't anything missing for this submission. Thanks!
-
-Hi Cláudio, thanks for the change.
-
-There's some internal discussions going on with how amdgpu_dm should handle IPS, so this may end up looking different in the future.
-For now, this fix makes sense to me.
-
-Reviewed-by: Leo Li <sunpeng.li@amd.com
-> 
-> On Sun, Nov 15, 2026 at 6:14 PM Claudio Forain <claudioforain@gmail.com <mailto:claudioforain@gmail.com>> wrote:
-> 
->     [Why]
->     Idle optimizations are HW-wide, but the Idle State Manager (ISM) runs per
->     CRTC. With two displays, a static CRTC's ISM reaches OPTIMIZED_IDLE and
->     allows idle optimizations while another CRTC is receiving legacy cursor
->     updates, which hold no vblank reference. The cursor CRTC's ISM then sits in
->     HYSTERESIS_WAITING, and BEGIN_CURSOR_UPDATE only moves it to
->     HYSTERESIS_BUSY without touching idle.
-> 
->     Every cursor update then calls dc_stream_program_cursor_attributes(),
->     which exits and re-enters idle through synchronous DMUB commands. On DCNs
->     that set debug.exit_idle_opt_for_cursor_updates,
->     dc_stream_program_cursor_position() does the same, for up to four DMUB
->     commands per cursor update under dc_lock. On Xorg with an RX 9070 XT
->     (DCN401) the cursor visibly speeds up and slows down.
-> 
->     ISM tracing on v7.3.3 while moving the cursor: of 12675 cursor updates that
->     started in HYSTERESIS_WAITING, 9172 ran with idle allowed; none of the 866
->     that started in FULL_POWER_RUNNING did, as vblank was enabled there.
-> 
->     [How]
->     When BEGIN_CURSOR_UPDATE moves a CRTC from HYSTERESIS_WAITING to
->     HYSTERESIS_BUSY, disallow idle. The CRTC's hysteresis timer, re-armed on
->     END_CURSOR_UPDATE, allows idle again once the cursor stops. Only idle is
->     touched; static screen optimizations are left alone. FULL_POWER states
->     are not changed: no timer is pending there that would allow idle again.
->     The change is not DCN specific, as the cursor attributes path exits idle
->     on every DCN.
-> 
->     With this change, the same trace shows none of 22732 cursor updates
->     running with idle allowed, and idle is allowed again once the cursor
->     stops. Static desktop GPU power is unchanged (25.9 W average over 40 s,
->     with and without the change).
-> 
->     Add KUnit tests for the veto and for FULL_POWER_RUNNING leaving idle
->     untouched.
-> 
->     Fixes: 754003486c3c ("drm/amd/display: Add Idle state manager(ISM)")
->     Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6115 <https://gitlab.freedesktop.org/drm/amd/-/issues/6115>
->     Link: https://gitlab.freedesktop.org/drm/amd/-/issues/4906 <https://gitlab.freedesktop.org/drm/amd/-/issues/4906>
->     Assisted-by: Claude:claude-opus-5-5
->     Signed-off-by: Claudio Forain <claudioforain@gmail.com <mailto:claudioforain@gmail.com>>
->     ---
-> 
->     Notes:
->         v2:
->         - New approach. v1 allowed idle only when every CRTC was idle, which read
->           other CRTCs' state under only dc_lock, could leave idle disallowed for
->           good after a CRTC was enabled or resumed static, and broke the ISM KUnit
->           commit tests (all found by the sashiko.dev <http://sashiko.dev> review). v2 keeps the
->           per-CRTC model: it only disallows idle when a cursor update starts on a
->           CRTC in hysteresis, and that CRTC's own timer allows it again. No other
->           CRTC's state is read.
->         - Call dc_allow_idle_optimizations() directly rather than
->           dm_ism_commit_idle_optimization_state(), which would also toggle the
->           PSR/Replay static screen events on every cursor update. The veto shows
->           in the amdgpu_dm_ism_event trace as HYSTERESIS_WAITING ->
->           HYSTERESIS_BUSY on BEGIN_CURSOR_UPDATE, and in the DC IPS log with
->           dm_ism_dispatch_power_state as the caller.
->         - Add KUnit tests.
-> 
->         v1: https://lore.kernel.org/r/20261109230147.16302-1-claudioforain@gmail.com/ <https://lore.kernel.org/r/20261109230147.16302-1-claudioforain@gmail.com/>
-> 
->         AI assistance: Claude Code (claude-opus-5-5) helped me trace the ISM and
->         idle interaction, wrote the ftrace capture and analysis scripts, and
->         drafted the code change, the KUnit tests and this changelog. I reviewed
->         all of it and ran the traces, power measurements and KUnit tests myself.
->         Before sending, I ran a local Sashiko review (with Claude) on v2. It
->         found a KUNIT_ASSERT inside a scoped_guard, a redundant
->         idle_optimizations_allowed check with a test that could not fail, and
->         a changelog that understated which DCNs are affected; all are fixed here.
-> 
->         Tested:
->         - RX 9070 XT (DCN401), Xorg, two DP displays (240 Hz, and 60 Hz rotated),
->           patch applied to v7.3.3: the ISM traces in the changelog, plus after
->           DPMS off/on and after a modeset of the 60 Hz display. In both, idle was
->           allowed again after the cursor stopped and no cursor update ran with
->           idle allowed.
->         - ISM KUnit suite on amd-staging-drm-next (UML): all pass.
-> 
->         Not tested:
->         - Suspend/resume: CONFIG_SUSPEND is not set on this machine, so I could
->           not test it as I said I would in the v1 thread.
->         - Other DCNs and APUs. With IPS, idle now stays off for the hysteresis
->           window while the cursor moves instead of being exited and re-entered on
->           every update; I have not measured the power impact there.
->         - PSR/Replay panels and Wayland compositors.
-> 
->      .../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c |  17 +++
->      .../amdgpu_dm/tests/amdgpu_dm_ism_test.c      | 110 ++++++++++++++++++
->      2 files changed, 127 insertions(+)
-> 
->     diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
->     index 127eaba4de..21eeae66cb 100644
->     --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
->     +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
->     @@ -401,6 +401,23 @@ static enum amdgpu_dm_ism_event dm_ism_dispatch_power_state(
->                             mod_delayed_work(system_dfl_wq, &ism->delayed_work,
->                                              nsecs_to_jiffies(delay_ns));
->                     break;
->     +       case DM_ISM_STATE_HYSTERESIS_BUSY:
->     +               /*
->     +                * Idle optimizations are HW-wide, so another CRTC's ISM may have
->     +                * allowed them while this CRTC was still in hysteresis. Every
->     +                * cursor update would then exit and re-enter idle through DMUB.
->     +                * Disallow idle when a cursor update starts here; this CRTC's
->     +                * hysteresis timer, re-armed on END_CURSOR_UPDATE, allows it
->     +                * again once the cursor stops. Only idle is touched, not static
->     +                * screen optimizations.
->     +                */
->     +               if (ism->previous_state == DM_ISM_STATE_HYSTERESIS_WAITING) {
->     +                       struct amdgpu_crtc *acrtc = ism_to_amdgpu_crtc(ism);
->     +                       struct dc *dc = drm_to_adev(acrtc->base.dev <http://base.dev>)->dm.dc;
->     +
->     +                       dc_allow_idle_optimizations(dc, false);
->     +               }
->     +               break;
->             case DM_ISM_STATE_OPTIMIZED_IDLE:
->                     sso_delay_ns = dm_ism_get_sso_delay(ism, acrtc_state->stream);
->                     if (sso_delay_ns > 0) {
->     diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
->     index a9c6485e2a..6c51129826 100644
->     --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
->     +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
->     @@ -1375,6 +1375,114 @@ static void dm_test_ism_commit_disallows_idle_on_timer_aborted(struct kunit *tes
->             amdgpu_dm_ism_flush(&acrtc->ism);
->      }
-> 
->     +/*
->     + * Config and history shared by the cursor tests below: a non-zero idle-allow
->     + * delay parks the FSM in HYSTERESIS_WAITING, and sso_num_frames = 0 lets the
->     + * timer cascade straight to OPTIMIZED_IDLE_SSO.
->     + */
->     +static const struct amdgpu_dm_ism_config dm_ism_test_cursor_config = {
->     +       .filter_num_frames = 5,
->     +       .filter_entry_count = 3,
->     +       .activation_num_delay_frames = 10,
->     +       .filter_history_size = 8,
->     +       .filter_old_history_threshold = 0,
->     +       .sso_num_frames = 0,
->     +};
->     +
->     +/**
->     + * dm_test_ism_cursor_in_hysteresis_disallows_idle - cursor vetoes foreign idle
->     + * @test: KUnit test context
->     + *
->     + * Idle optimizations are HW-wide; here another CRTC is modelled as having
->     + * allowed them while this CRTC waits in HYSTERESIS_WAITING. A cursor update
->     + * (BEGIN_CURSOR_UPDATE -> HYSTERESIS_BUSY) must disallow idle so that cursor
->     + * programming does not exit and re-enter idle per update. END_CURSOR_UPDATE
->     + * must re-arm the hysteresis timer without re-allowing, and the timer must
->     + * allow idle again.
->     + */
->     +static void dm_test_ism_cursor_in_hysteresis_disallows_idle(struct kunit *test)
->     +{
->     +       struct amdgpu_device *adev;
->     +       struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
->     +       struct amdgpu_dm_ism_config config = dm_ism_test_cursor_config;
->     +       struct dc_stream_state *stream;
->     +
->     +       stream = setup_commit_test(test, acrtc, &config);
->     +       setup_idle_delay_history(&acrtc->ism, stream);
->     +
->     +       scoped_guard(mutex, &adev->dm.dc_lock) {
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_ENTER_IDLE_REQUESTED);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_HYSTERESIS_WAITING);
->     +
->     +               /* Another CRTC's ISM allowed HW-wide idle. */
->     +               adev->dm.dc->idle_optimizations_allowed = true;
->     +
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_HYSTERESIS_BUSY);
->     +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
->     +               KUNIT_EXPECT_FALSE(test, dm_ism_test_idle.last_allow);
->     +               KUNIT_EXPECT_FALSE(test, adev->dm.dc->idle_optimizations_allowed);
->     +
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_END_CURSOR_UPDATE);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_HYSTERESIS_WAITING);
->     +               KUNIT_EXPECT_TRUE(test, delayed_work_pending(&acrtc->ism.delayed_work));
->     +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
->     +               KUNIT_EXPECT_FALSE(test, adev->dm.dc->idle_optimizations_allowed);
->     +
->     +               /* Run the hysteresis timer's event by hand. */
->     +               cancel_delayed_work(&acrtc->ism.delayed_work);
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_TIMER_ELAPSED);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_OPTIMIZED_IDLE_SSO);
->     +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 2);
->     +               KUNIT_EXPECT_TRUE(test, dm_ism_test_idle.last_allow);
->     +               KUNIT_EXPECT_TRUE(test, adev->dm.dc->idle_optimizations_allowed);
->     +       }
->     +
->     +       amdgpu_dm_ism_flush(&acrtc->ism);
->     +}
->     +
->     +/**
->     + * dm_test_ism_cursor_in_full_power_leaves_idle - FULL_POWER cursor is a no-op
->     + * @test: KUnit test context
->     + *
->     + * A CRTC in FULL_POWER_RUNNING has no pending hysteresis timer that would
->     + * allow idle again, so a cursor update there must not disallow idle;
->     + * otherwise idle could stay off after the cursor stops.
->     + */
->     +static void dm_test_ism_cursor_in_full_power_leaves_idle(struct kunit *test)
->     +{
->     +       struct amdgpu_device *adev;
->     +       struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
->     +       struct amdgpu_dm_ism_config config = dm_ism_test_cursor_config;
->     +
->     +       setup_commit_test(test, acrtc, &config);
->     +       adev->dm.dc->idle_optimizations_allowed = true;
->     +
->     +       scoped_guard(mutex, &adev->dm.dc_lock) {
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_FULL_POWER_BUSY);
->     +               amdgpu_dm_ism_commit_event(&acrtc->ism,
->     +                                          DM_ISM_EVENT_END_CURSOR_UPDATE);
->     +               KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
->     +                               (int)DM_ISM_STATE_FULL_POWER_RUNNING);
->     +
->     +               KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 0);
->     +               KUNIT_EXPECT_TRUE(test, adev->dm.dc->idle_optimizations_allowed);
->     +       }
->     +
->     +       amdgpu_dm_ism_flush(&acrtc->ism);
->     +}
->     +
->      /**
->       * dm_test_ism_exit_from_optimized_idle_disallows_idle - leaving OPTIMIZED_IDLE
->       * @test: KUnit test context
->     @@ -1615,6 +1723,8 @@ static struct kunit_case dm_ism_test_cases[] = {
->             KUNIT_CASE(dm_test_ism_commit_allows_idle_on_optimized_idle),
->             KUNIT_CASE(dm_test_ism_commit_enables_sso_on_optimized_idle_sso),
->             KUNIT_CASE(dm_test_ism_commit_disallows_idle_on_timer_aborted),
->     +       KUNIT_CASE(dm_test_ism_cursor_in_hysteresis_disallows_idle),
->     +       KUNIT_CASE(dm_test_ism_cursor_in_full_power_leaves_idle),
->             /* dm_ism_dispatch_power_state previous-state arms */
->             KUNIT_CASE(dm_test_ism_exit_from_optimized_idle_disallows_idle),
->             KUNIT_CASE(dm_test_ism_exit_from_sso_disallows_idle),
->     -- 
->     2.56.0
-> 
-
+Thanks,
+Neil
