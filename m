@@ -2,45 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5205606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021ED606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=qHgi26lE
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EKnyv0K5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8C6B1128E4;
-	Thu,  3 Dec 2026 14:01:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0574188CFA;
+	Thu,  3 Dec 2026 14:01:47 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C2C410E763;
- Thu,  3 Dec 2026 14:01:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AAF8D10E757
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=PJN+eoAPjo109OaLF3ZmWJ97/x+4PyFWlD9Wm9vIGxY=;
- t=1796306495; x=2111666495; b=qHgi26lE4QaFGYvTdGhqyaSXQH1vwTPWpy4dQzFKT5Hwakf
- qGjEUUJe+hu5HXmix5smZdetXu9KTaw7Inj9I3yUA7OnZEtACI4ySulShuXLBXDQuVJRGWrgXpuhu
- Db2p3eZC2FK5EmXvxXx66njUUbwJusz70LpEeZPL6rvVIkp0AQZIvYic35yX9Mg5Hv8BKW9VCccYm
- lNalHT+nVWdxkePt1m9RsbR/phqueqUSqlEHpmHyPIuaX74wn+7H826ibrQHqfUwTr5TZ6+FAi1d8
- 4DilDUulFxD3b5NTjayzLvzG0JZD+CGAeBReCX4o6zRK3YHVXMP/8kcZlJN687VQ==;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:From:Reply-To;
+ bh=OMJ6UAjTYe3grMboxw6VKMhQp64upejny0qFqg3ppj8=; t=1796306500; x=2111666500; 
+ b=EKnyv0K5Wbhv1k5tIOErBFhGCm0aWzy5bpl+OPmDDEePO7gsgFU9tbPoeY+xWxxYrRRuXN9lNEE
+ LhZZpMA3KIaRqAmKuriDzYnmwXtNz/nM5ca/DIiiwFIIaemrUS8k8bWh0Ead5/ipnZRfMLswqT7bt
+ zdgNhguJS5hnTkwoyOIdOOXxexyfURiCIrM8W8apE9T/7EJQeKMwE+9XqRqr5cjNhrvPciVgTa6eP
+ a9GMH9rbF/l0+WMK2Rhp9FxlDjoBAid2KuCisCznr19O/iNmpUGZjEC/IigfvuiP8I5jN0qAbhzEX
+ S+QyrARGOGMYzqCXP3QsFB4sHWHCcvBWPWFg==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xZ7NN-00000001fWg-1z0A; Thu, 03 Dec 2026 15:01:33 +0100
+ id 1xZ7NT-00000001fYa-0D0E; Thu, 03 Dec 2026 15:01:39 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: dri-devel@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>,
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- etnaviv@lists.freedesktop.org
-Subject: [PATCH v2 02/10] drm/etnaviv: Release context id on failure
-Date: Thu,  3 Dec 2026 14:01:20 +0000
-Message-ID: <20261203140128.6813-3-tvrtko.ursulin@igalia.com>
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH v2 10/10] drm/sched: Address the fence_seq fixme
+Date: Thu,  3 Dec 2026 14:01:28 +0000
+Message-ID: <20261203140128.6813-11-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
 References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,45 +62,144 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Cleanup on the etnaviv_open() failure path looks incomplete in that the
-context id is left allocated. Fix it by adding proper onion unwind.
+Address a FIXME against struct drm_sched_entity->fence_seq which
+documented this field does not need to be atomic_t.
+
+Indeed now that most of the flow is guarded with entity->lock we can pull
+out the lock a step up, to drm_sched_job_arm(), which also simplifies
+drm_sched_entity_select_rq() and convert the field to a standard unsigned
+long.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>
-Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
-Cc: etnaviv@lists.freedesktop.org
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Philipp Stanner <phasta@kernel.org>
 ---
-Compile tested only.
+ drivers/gpu/drm/scheduler/sched_entity.c | 12 ++++--------
+ drivers/gpu/drm/scheduler/sched_fence.c  |  6 ++++--
+ drivers/gpu/drm/scheduler/sched_main.c   |  7 ++++++-
+ include/drm/gpu_scheduler.h              |  7 ++-----
+ 4 files changed, 16 insertions(+), 16 deletions(-)
 
-And as I cannot see that these ids are used anywhere I am not marking
-this as a fix.
----
- drivers/gpu/drm/etnaviv/etnaviv_drv.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-index ec1352c1b09f..7bd7aef723c3 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-@@ -79,7 +79,7 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
- 					      priv->cmdbuf_suballoc);
- 	if (!ctx->mmu) {
- 		ret = -ENOMEM;
--		goto out_free;
-+		goto out_id;
- 	}
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index 599dd4ff589b..bc5141c85fbc 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -188,7 +188,6 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
+ 	spin_lock_init(&entity->lock);
+ 	spsc_queue_init(&entity->job_queue);
  
- 	for (i = 0; i < ETNA_MAX_PIPES; i++) {
-@@ -98,6 +98,8 @@ static int etnaviv_open(struct drm_device *dev, struct drm_file *file)
+-	atomic_set(&entity->fence_seq, 0);
+ 	entity->fence_context = dma_fence_context_alloc(2);
  
  	return 0;
+@@ -607,21 +606,21 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 	struct drm_gpu_scheduler *sched;
+ 	struct drm_sched_rq *rq;
  
-+out_id:
-+	xa_erase(&priv->active_contexts, ctx->id);
- out_free:
- 	kfree(ctx);
- 	return ret;
++	lockdep_assert_held(&entity->lock);
++
+ 	/* queue non-empty, stay on the same engine */
+ 	if (spsc_queue_count(&entity->job_queue))
+ 		return;
+ 
+-	spin_lock(&entity->lock);
+-
+ 	/* Cannot submit to stopped entity anyway so bail out early. */
+ 	if (entity->stopped)
+-		goto out;
++		return;
+ 
+ 	fence = entity->last_scheduled;
+ 
+ 	/* stay on the same engine if the previous job hasn't finished */
+ 	if (fence && !dma_fence_is_signaled(fence))
+-		goto out;
++		return;
+ 
+ 	if (entity->num_sched_list == 1)
+ 		sched = entity->sched;
+@@ -633,9 +632,6 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 		drm_sched_rq_remove_entity(entity->rq, entity);
+ 		entity->rq = rq;
+ 	}
+-
+-out:
+-	spin_unlock(&entity->lock);
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/scheduler/sched_fence.c b/drivers/gpu/drm/scheduler/sched_fence.c
+index 94ba0cf4fe02..9f938f5a7e55 100644
+--- a/drivers/gpu/drm/scheduler/sched_fence.c
++++ b/drivers/gpu/drm/scheduler/sched_fence.c
+@@ -224,10 +224,12 @@ struct drm_sched_fence *drm_sched_fence_alloc(void *owner,
+ void drm_sched_fence_init(struct drm_sched_fence *fence,
+ 			  struct drm_sched_entity *entity)
+ {
+-	unsigned seq;
++	unsigned long seq;
++
++	lockdep_assert_held(&entity->lock);
+ 
+ 	fence->sched = entity->rq->sched;
+-	seq = atomic_inc_return(&entity->fence_seq);
++	seq = ++entity->fence_seq;
+ 	dma_fence_init(&fence->scheduled, &drm_sched_fence_ops_scheduled,
+ 		       &fence->lock, entity->fence_context, seq, 0);
+ 	dma_fence_init(&fence->finished, &drm_sched_fence_ops_finished,
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 34bedb02d798..604b2f66ce97 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -646,6 +646,9 @@ void drm_sched_job_arm(struct drm_sched_job *job)
+ 	struct drm_sched_entity *entity = job->entity;
+ 
+ 	BUG_ON(!entity);
++
++	spin_lock(&entity->lock);
++
+ 	drm_sched_entity_select_rq(entity);
+ 	sched = entity->rq->sched;
+ 
+@@ -653,7 +656,9 @@ void drm_sched_job_arm(struct drm_sched_job *job)
+ 	job->s_priority = entity->priority;
+ 	job->entity_stats = drm_sched_entity_stats_get(entity->stats);
+ 
+-	drm_sched_fence_init(job->s_fence, job->entity);
++	drm_sched_fence_init(job->s_fence, entity);
++
++	spin_unlock(&entity->lock);
+ }
+ EXPORT_SYMBOL(drm_sched_job_arm);
+ 
+diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
+index 3978ccecbd15..748a93f5a0a4 100644
+--- a/include/drm/gpu_scheduler.h
++++ b/include/drm/gpu_scheduler.h
+@@ -101,7 +101,7 @@ struct drm_sched_entity {
+ 	 *
+ 	 * Lock protecting the run-queue (@rq) to which this entity belongs,
+ 	 * @priority, @last_scheduled and the list of schedulers (@sched_list,
+-	 * @num_sched_list), @rr_ts and @stopped.
++	 * @num_sched_list), @rr_ts, @stopped and @fence_seq.
+ 	 */
+ 	spinlock_t			lock;
+ 
+@@ -184,11 +184,8 @@ struct drm_sched_entity {
+ 	 *
+ 	 * A linearly increasing seqno incremented with each new
+ 	 * &drm_sched_fence which is part of the entity.
+-	 *
+-	 * FIXME: Callers of drm_sched_job_arm() need to ensure correct locking,
+-	 * this doesn't need to be atomic.
+ 	 */
+-	atomic_t			fence_seq;
++	unsigned long			fence_seq;
+ 
+ 	/**
+ 	 * @fence_context:
 -- 
 2.56.0
 
