@@ -2,33 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2A2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B898606A32F
 	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:38:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f59aYGFc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C51011295C;
-	Thu,  3 Dec 2026 14:38:52 +0000 (UTC)
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16B0411295C
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:38:51 +0000 (UTC)
-Received: from local by pidgin.makrotopia.org with esmtpsa
- (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768) (Exim 4.100.1)
- (envelope-from <daniel@makrotopia.org>) id 1xZ6MP-000000003HD-2rzy;
- Thu, 03 Dec 2026 14:38:45 +0000
-Date: Thu, 3 Dec 2026 14:38:42 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2C5C11293E;
+	Thu,  3 Dec 2026 14:38:47 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6251711295D
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:38:41 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D70C34550D;
+ Thu,  3 Dec 2026 14:38:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D81A1F000C1;
+ Thu,  3 Dec 2026 14:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796308720;
+ bh=Pw868bEcsXbpvL9qDvIBW5CYMP/a/ScZCMi6oYefaM8=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=f59aYGFcCM7GSUk6mm6hOkbIsT6he0vdJVAkD5SMR0TdOqlkDqkvoXCapPK+Zp9JK
+ ZsxwFTfRiMkxWKzeO6H//1M213ev1klEubp+0Abj0FJtBzAg6bzYWpAcvBLKOfN6+C
+ AX9PuXMkSsM7ETkjD9dg/CVstDwLplJM3cEac48IVv0uUQxG6z5SkjBNZvQ5NjaB1f
+ OVwrUQtZPsFAHwiYVMZYIs0UqgGO7MVO2xfK52PIrDjtGIhTEYmt0kL+ugZAe9yEfS
+ LmzcAZfz/Rl1gRecvj55bnEAORZnM2vkLpS5/cSLSo4/Bjl/eyc1+LWG0X4NFNWG2X
+ USnvmgbVKx5KQ==
+Date: Thu, 3 Dec 2026 15:38:38 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Alexandre Courbot <acourbot@nvidia.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Samuel Holland <samuel@sholland.org>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: [PATCH] drm/sun4i: mixer: Disable layers of detached planes
-Message-ID: <bec35b18caaf6ae11c56ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org>
+ Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, 
+ Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>, 
+ Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, 
+ Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>,
+ nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
+ GSP_INIT
+Message-ID: <axF-3kSu3JfPGDon@houat>
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
+ <axF2hLqWs-uJhuDb@houat>
+ <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha384;
+ protocol="application/pgp-signature"; boundary="spjbj7nfba6k6zac"
 Content-Disposition: inline
+In-Reply-To: <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -40,116 +74,52 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit fc9b4e3b78d9 ("drm/sun4i: mixer: Move layer enabling to
-atomic_update"), only the atomic_update() of a plane disables its layer.
 
-The driver commits with drm_atomic_helper_commit_tail_rpm(), which skips
-the planes of an inactive CRTC, so a plane detached while its CRTC is
-off keeps its layer enabled. When the CRTC is enabled again, that layer
-scans out the last framebuffer of the plane, which userspace has freed
-by then; on H616 this shows as a flood of IOMMU page faults and a
-corrupted picture. Disable the layer of every plane which
-sun8i_mixer_commit() finds disabled.
+--spjbj7nfba6k6zac
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
+ GSP_INIT
+MIME-Version: 1.0
 
-Fixes: fc9b4e3b78d9 ("drm/sun4i: mixer: Move layer enabling to atomic_update")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-Disclosure: Issue found by LLM after being observed on real hardware;
-LLM has also proposed the fix.
+On Thu, Dec 03, 2026 at 03:32:42PM +0100, Miguel Ojeda wrote:
+> On Thu, Dec 3, 2026 at 3:03=E2=80=AFPM Maxime Ripard <mripard@kernel.org>=
+ wrote:
+> >
+> > It looks like you have a spurious comment here?
+>=20
+> It is a workaround to get `rustfmt` to do what we want, which avoids
+> merge conflicts; please see:
+>=20
+>   https://docs.kernel.org/rust/coding-guidelines.html#imports
+>=20
+> (We are trying to get that feature stabilized in `rustfmt`; we may get
+> it for the next Debian Stable; otherwise, the next one)
+>=20
+> I hope that helps!
 
- drivers/gpu/drm/sun4i/sun8i_mixer.c    | 13 ++++++++++++-
- drivers/gpu/drm/sun4i/sun8i_ui_layer.c |  2 +-
- drivers/gpu/drm/sun4i/sun8i_ui_layer.h |  1 +
- drivers/gpu/drm/sun4i/sun8i_vi_layer.c |  2 +-
- drivers/gpu/drm/sun4i/sun8i_vi_layer.h |  1 +
- 5 files changed, 16 insertions(+), 3 deletions(-)
+Yeah, it does. Sorry for the noise :)
 
-diff --git a/drivers/gpu/drm/sun4i/sun8i_mixer.c b/drivers/gpu/drm/sun4i/sun8i_mixer.c
-index dbde80b320808..9e8b43a0c622e 100644
---- a/drivers/gpu/drm/sun4i/sun8i_mixer.c
-+++ b/drivers/gpu/drm/sun4i/sun8i_mixer.c
-@@ -251,6 +251,14 @@ int sun8i_mixer_drm_format_to_hw(u32 format, u32 *hw_format)
- 	return -EINVAL;
- }
- 
-+static void sun8i_layer_disable(struct sun8i_layer *layer)
-+{
-+	if (layer->type == SUN8I_LAYER_TYPE_VI)
-+		sun8i_vi_layer_disable(layer);
-+	else
-+		sun8i_ui_layer_disable(layer);
-+}
-+
- static void sun8i_mixer_commit(struct sunxi_engine *engine,
- 			       struct drm_crtc *crtc,
- 			       struct drm_atomic_commit *state)
-@@ -287,8 +295,11 @@ static void sun8i_mixer_commit(struct sunxi_engine *engine,
- 				 plane->base.id, layer->index, layer->overlay,
- 				 enable, zpos, x, y, w, h);
- 
--		if (!enable)
-+		/* a plane detached while the CRTC was off missed atomic_update() */
-+		if (!enable) {
-+			sun8i_layer_disable(layer);
- 			continue;
-+		}
- 
- 		/* Route layer to pipe based on zpos */
- 		route |= layer->index << SUN8I_MIXER_BLEND_ROUTE_PIPE_SHIFT(zpos);
-diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-index cf66f676824e6..97c2cb0ae548e 100644
---- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-+++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-@@ -26,7 +26,7 @@
- #include "sun8i_ui_scaler.h"
- #include "sun8i_vi_scaler.h"
- 
--static void sun8i_ui_layer_disable(struct sun8i_layer *layer)
-+void sun8i_ui_layer_disable(struct sun8i_layer *layer)
- {
- 	u32 ch_base = sun8i_channel_base(layer);
- 
-diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.h b/drivers/gpu/drm/sun4i/sun8i_ui_layer.h
-index 1581ffc6d4e5c..3ff972ef5225b 100644
---- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.h
-+++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.h
-@@ -55,4 +55,5 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct drm_device *drm,
- 					    int index, int phy_index,
- 					    int plane_cnt,
- 					    const struct sun8i_layer_cfg *cfg);
-+void sun8i_ui_layer_disable(struct sun8i_layer *layer);
- #endif /* _SUN8I_UI_LAYER_H_ */
-diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-index 6b19fafd50ad3..28c5b1c2b80af 100644
---- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-+++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-@@ -20,7 +20,7 @@
- #include "sun8i_vi_layer.h"
- #include "sun8i_vi_scaler.h"
- 
--static void sun8i_vi_layer_disable(struct sun8i_layer *layer)
-+void sun8i_vi_layer_disable(struct sun8i_layer *layer)
- {
- 	u32 ch_base = sun8i_channel_base(layer);
- 
-diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.h b/drivers/gpu/drm/sun4i/sun8i_vi_layer.h
-index 29cc5573691f9..53bb0c58cc879 100644
---- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.h
-+++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.h
-@@ -60,4 +60,5 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct drm_device *drm,
- 					    int index, int phy_index,
- 					    int plane_cnt,
- 					    const struct sun8i_layer_cfg *cfg);
-+void sun8i_vi_layer_disable(struct sun8i_layer *layer);
- #endif /* _SUN8I_VI_LAYER_H_ */
+Maxime
 
-base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
--- 
-2.56.1
+--spjbj7nfba6k6zac
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxF+7QAKCRAnX84Zoj2+
+dr/dAX0VFFlf1fS4VbUdWIVD/gGuD02lkEWSUWbTFrxSEYmoTz7l74VZ/3cWEnlT
+6JSbndsBfiApcCCQs1gZoZgYFSXR0J7IvmwzQ+WuY+xucR0IVM/0pEuLzCsvl+Fl
+xSbV0tKjyQ==
+=5ETU
+-----END PGP SIGNATURE-----
+
+--spjbj7nfba6k6zac--
