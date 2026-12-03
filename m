@@ -2,49 +2,112 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7AA606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87D9606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WBabNOjk
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=n7QvrhuB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 34F1F1129CA;
-	Thu,  3 Dec 2026 15:35:25 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 5B3D61129CA
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:35:19 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 09B58497;
- Thu,  3 Dec 2026 07:35:16 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5032C3F7D8;
- Thu,  3 Dec 2026 07:35:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796312118; bh=7seqBmwhElrQCzScyXQmjKs6CE27DblhDJtXC7ap12w=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=WBabNOjkaISwTW98yhuM0vSksZnOFyKbdgt8UXHRiE9SUM9vHUi2+6YaDpJcb0y6K
- 3MSu1a1PGtzw85xHFmQO9eSHhCPLDn6ijgwHI1H90aaKHaEUiS4NtDum/q87+/QXSP
- w2TUo1wSselq7HX0leYUqrSvS1Q4M3EOjOBaueSQ=
-Message-ID: <f24f9534-87f2-4d89-b913-2c3e5e5513f7@arm.com>
-Date: Thu, 3 Dec 2026 15:35:13 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1260E1129AE;
+	Thu,  3 Dec 2026 15:36:53 +0000 (UTC)
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
+ [74.125.82.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 767301129D9
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:36:47 +0000 (UTC)
+Received: by mail-dy1-f170.google.com with SMTP id
+ 5a478bee46e88-386d1859e1cso964622eec.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=lists.freedesktop.org; 
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
+ b=n7QvrhuBf6ww7LYQXEaeCmhewHd9/tIUAVjcMLbRqu2VMxgyoMx21huQ0+4PnCrsZ/
+ zPk31YicLaQK2y6NtNoYrrtyfxXXVlfqDavhDQJ8TQwKQqgC16nLCQBDG7muDki01YH9
+ DTO6YE9wNqiAHiQxm+vQdE9SJj0yEiCGTrLRcXMIOoPKiB09NiSKVWVmOmeUjADJgiyf
+ olJCO1Gd+5WQ7q59AYBsc+DmPt6R3sIzreoxY1mIzbi0iQ6FNonugLNj2h2Vc5yPbFSw
+ Mitr8+scJEGXsNcAu7htm8UnSGalrCfxvhX+jyqVVb09axhazGsnsgHFQwuEj4C8wX9b
+ z39A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796312207; x=1796917007;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :content-type:mime-version:references:message-id:subject:cc:to:from
+ :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
+ b=E+xYyEa7AbpMpGOm3bQOyFnHNXejB/AClJ9JLnJU0actN/PdcUfoOwo6zNw8UHXExP
+ 37lT9OuuARntEzBUcuGDHauZIWmTRlvxSlatdvnxthiQoLStilpCW7nVerhrLj7aLTr6
+ AcpWENhqtTFM/XuTqajWiZTPqfobrh8rUoAJoipMvG5Lnad7sR3tR7x/Z60jtm3VhYu2
+ sAA1MHNSWBVcOCH/e94elwF7mLWgfHrnRYM9ObWY2RuT/AnXoTNRu60sHcgZRCzAnCpR
+ BDEjZmFA5aZ1aK32JljFpsZlLRNVUxexMJsInaXzWzSW44ZqPiHyQLq44CwqJZoaSr9Y
+ Inmw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGNwtootxTEaUcViUAHfFxuhTciyyqLqbwyw+WkPFDXUL1EPEEz1R+PRchFmurP3GMPxPflbgJkO/s=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/AOEjG/NParY0fqafWCRxlxI6HJxxvuuZf6idfPJqL7NrLnKvL
+ sDTJuvZ7aumJsStcrQAGLuvykafV1ReB63MA8/19kScSMr2KmIQTDLTmhx7v7U4YDK8=
+X-Gm-Gg: AZFdTZeVbabQ4uOZNBI7/ZEUGz0iW+EXMbCjEMO2a0PWdNdN7Ar5uZsN2DI50cgJmaA
+ cbr08d5fym/yi0QA61YnA3GPIH0u7KHTLNiYBz7ILL6HKPv3o7TORWV/lultJ3/ZqyVFW9Z1esy
+ 087ZLIkfm/V6QREa2Gubu0RNAp+yOiTAOEnWmbjMeADq4o6TH1TKFKWUMI1INUnhGvHsZ4sp5Mg
+ wBE9SopllFyeM2IUatx2748ijwJbdBQArW5TGWwV4CjcbqpMfAIXudAjpi7ZYkNhoZiIaY0n89h
+ 9t6W2jpGGaGDYbOHGjd4bz8TnawSM0bWvBLX7jjuogi8Hzwi0mqdTAn11StuXE5YrdduiTerAs6
+ fNetROPbIHx4pB3Zz/RtCmWb7ZnlEt+lUJOSdGTI1PgkQ5CsoAaatpvHgkdPtXsw/wOUFpEnCN/
+ fXzZB17Lv3aZ7+MTw2oOLR8ytDQbQPbdHKyzuwncUrMSiAHX2RL+4GhcI+iK+mMKRuR6Cq1Dlmv
+ Md5BlQtxlwljGAu+V4lA+akFoj3J9VE6d7fRf1HvFn2RyIJzYe2BT9w3WbWunAltV0cg8AYj8A7
+ qRM=
+X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id
+ 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401; 
+ Thu, 03 Dec 2026 07:36:46 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 07:36:45 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+ (envelope-from <jgg@ziepe.ca>) id 1xZ8rU-00000006lIB-2LN9;
+ Thu, 03 Dec 2026 11:36:44 -0400
+Date: Thu, 3 Dec 2026 11:36:44 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org,
+ linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+Message-ID: <20261203153644.GA1074888@ziepe.ca>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/9] drm/panthor: Parse and store GPU_ID fields
-To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
- Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
- Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20261124161952.1053586-1-karunika.choo@arm.com>
- <20261124161952.1053586-5-karunika.choo@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261124161952.1053586-5-karunika.choo@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,220 +119,106 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 24/11/2026 16:19, Karunika Choo wrote:
-> Prepare for Mali v15, where GPU_ID expands to 64 bits and its field
-> layout changes.
+On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> > Confidential-computing shared DMA allocations require CMA backing memory
+> > to be aligned to the architecture shared-memory granule. Passing explicit
+> > alignment orders through the DMA allocation stack exposes this derived
+> > constraint to callers and requires separate preferred and mandatory values.
+> >
+> > The DMA core already records whether an allocation needs shared backing in
+> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> > entry points and derive the mandatory alignment there before calling CMA.
+> > Preserve the existing alignment clamping for ordinary allocations, while
+> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> > callers can fall back to the page allocator.
 > 
-> Introduce a small panthor_gpu_id structure and parse the GPU_ID fields
-> once during hardware initialization. Convert existing users to consume
-> the cached fields instead of extracting them repeatedly from the raw
-> register value.
-> 
-> This centralizes GPU_ID decoding and makes it easier to support both the
-> existing and v15 formats.
-> 
-> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+> Do we really need to pass the information about required alignment to every
+> low-level allocator? I think that all low-level allocator obey the common rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
 
-One nit below, but otherwise
+The CMA API is a little weird and doesn't do that..
 
-Reviewed-by: Steven Price <steven.price@arm.com>
+dma_alloc_from_contiguous() is probably the wrong API for the users,
+all of them are doing like this:
 
-> ---
-> v4:
-> - Picked up R-b from Boris
-> v2:
-> - Picked up R-b from Liviu
-> - Avoid modifying the printed id field for existing GPUs.
-> - Link: https://lore.kernel.org/all/20260922205659.3C4F21F000FF@smtp.kernel.org/
-> v1:
-> - changed struct panthor_gpu_id into a flat structure instead of
->   inconsistent groupings.
-> 
->  drivers/gpu/drm/panthor/panthor_device.h | 29 ++++++++++++++++++++++++
->  drivers/gpu/drm/panthor/panthor_fw.c     |  4 ++--
->  drivers/gpu/drm/panthor/panthor_gpu.c    |  2 +-
->  drivers/gpu/drm/panthor/panthor_hw.c     | 24 ++++++++++++++------
->  drivers/gpu/drm/panthor/panthor_hw.h     |  4 ++--
->  5 files changed, 51 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-> index 4add31b12cfd7..f0a96ff0f13da 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.h
-> +++ b/drivers/gpu/drm/panthor/panthor_device.h
-> @@ -111,6 +111,32 @@ struct panthor_irq {
->  	enum panthor_irq_state state;
->  };
->  
-> +/**
-> + * struct panthor_gpu_id - Parsed GPU_ID fields
-> + */
-> +struct panthor_gpu_id {
-> +	/** @arch_major: Architecture major revision */
-> +	u8 arch_major;
-> +
-> +	/** @arch_minor: Architecture minor revision */
-> +	u8 arch_minor;
-> +
-> +	/** @arch_rev: Architecture patch revision */
-> +	u8 arch_rev;
-> +
-> +	/** @prod_major: Product identifier */
-> +	u8 prod_major;
-> +
-> +	/** @ver_major: Major release version number */
-> +	u8 ver_major;
-> +
-> +	/** @ver_minor: Minor release version number */
-> +	u8 ver_minor;
-> +
-> +	/** @ver_status: Status of GPU release */
-> +	u8 ver_status;
-> +};
-> +
->  /**
->   * enum panthor_device_profiling_mode - Profiling state
->   */
-> @@ -170,6 +196,9 @@ struct panthor_device {
->  	/** @mmu_info: MMU info */
->  	struct drm_panthor_mmu_info mmu_info;
->  
-> +	/** @gpu_id: Parsed GPU_ID fields */
-> +	struct panthor_gpu_id gpu_id;
-> +
->  	/** @hw: GPU-specific data. */
->  	struct panthor_hw *hw;
->  
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> index 4f1fab66a13bf..13efed3a2ea72 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> @@ -809,8 +809,8 @@ static int panthor_fw_load(struct panthor_device *ptdev)
->  	int ret;
->  
->  	snprintf(fw_path, sizeof(fw_path), "arm/mali/arch%d.%d/%s",
-> -		 (u32)GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id),
-> -		 (u32)GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id),
-> +		 (u32)ptdev->gpu_id.arch_major,
-> +		 (u32)ptdev->gpu_id.arch_minor,
->  		 CSF_FW_NAME);
->  
->  	ret = request_firmware(&fw, fw_path, ptdev->base.dev);
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index b8df5663f04e4..c5c37f22993d6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -74,7 +74,7 @@ static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
->  	if (!data || !data->asn_hash_enable)
->  		return;
->  
-> -	if (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) < 11) {
-> +	if (ptdev->gpu_id.arch_major < 11) {
->  		drm_err(&ptdev->base, "Custom ASN hash not supported by the device");
->  		return;
->  	}
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
-> index 34dc4b9d9dc09..854874a9f322a 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
-> @@ -119,9 +119,9 @@ void panthor_hw_power_status_unregister(void)
->  
->  static char *get_gpu_model_name(struct panthor_device *ptdev)
->  {
-> -	const u32 gpu_id = ptdev->gpu_info.gpu_id;
-> -	const u32 product_id = GPU_PROD_ID_MAKE(GPU_ARCH_MAJOR(gpu_id),
-> -						GPU_PROD_MAJOR(gpu_id));
-> +	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
-> +	const u32 product_id = GPU_PROD_ID_MAKE(gpu_id->arch_major,
-> +						gpu_id->prod_major);
->  	const bool ray_intersection = !!(ptdev->gpu_info.gpu_features &
->  					 GPU_FEATURES_RAY_INTERSECTION);
->  	const u8 shader_core_count = hweight64(ptdev->gpu_info.shader_present);
-> @@ -245,9 +245,9 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
->  	if (ret)
->  		return ret;
->  
-> -	major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
-> -	minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
-> -	status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
-> +	major = ptdev->gpu_id.ver_major;
-> +	minor = ptdev->gpu_id.ver_minor;
-> +	status = ptdev->gpu_id.ver_status;
->  
->  	drm_info(&ptdev->base,
->  		 "%s id 0x%x major 0x%x minor 0x%x status 0x%x",
-> @@ -273,7 +273,7 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
->  static int panthor_hw_bind_device(struct panthor_device *ptdev)
->  {
->  	struct panthor_hw *hdev = NULL;
-> -	const u32 arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
-> +	const u32 arch_major = ptdev->gpu_id.arch_major;
->  	int i = 0;
->  
->  	for (i = 0; i < ARRAY_SIZE(panthor_hw_match); i++) {
-> @@ -295,10 +295,20 @@ static int panthor_hw_bind_device(struct panthor_device *ptdev)
->  
->  static int panthor_hw_gpu_id_init(struct panthor_device *ptdev)
->  {
-> +	struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
->  	ptdev->gpu_info.gpu_id = gpu_read(ptdev->iomem, GPU_ID);
-> +
+			page = dma_alloc_from_contiguous(NULL, 1 << order,
+							 order,
+							 false);
 
-NIT: Blank line in the wrong place - it should be after the declarations
-- i.e. after gpu_id is defined, not after the (non declaration) assignment.
+Which effectively makes everything aligned to the size in the first
+place. 
 
-You might also want to consider using a compound literal assignment here
-instead and a local variable for the ID, e.g.:
+I don't really understand why we have both
 
-  ptdev->gpu_id = (struct panthor_gpu_id){
-        .arch_major = GPU_ARCH_MAJOR(gpu_id32),
-        .arch_minor = GPU_ARCH_MINOR(gpu_id32),
-        /* ... */
-  };
+static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+		gfp_t gfp, unsigned long attrs)
 
-Thanks,
-Steve
+And
 
->  	if (!ptdev->gpu_info.gpu_id)
->  		return -ENXIO;
->  
-> +	gpu_id->arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->arch_minor = GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->arch_rev = GPU_ARCH_REV(ptdev->gpu_info.gpu_id);
-> +	gpu_id->prod_major = GPU_PROD_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
-> +
->  	return 0;
->  }
->  
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index f770dc40e6216..c4a490bc39de6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -58,12 +58,12 @@ static inline void panthor_hw_l2_power_off(struct panthor_device *ptdev)
->  
->  static inline bool panthor_hw_has_pwr_ctrl(struct panthor_device *ptdev)
->  {
-> -	return GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14;
-> +	return ptdev->gpu_id.arch_major >= 14;
->  }
->  
->  static inline bool panthor_hw_has_neural(struct panthor_device *ptdev)
->  {
-> -	return (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14 &&
-> +	return (ptdev->gpu_id.arch_major >= 14 &&
->  		ptdev->gpu_info.gpu_features & GPU_FEATURES_NX);
->  }
->  
+static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+		size_t count, unsigned int order, unsigned long attrs,
+		bool no_warn)
 
+Can't the atomic pool just use dma_alloc_contiguous with a size
+instead of the other API?
+
+I say this because:
+
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size to the shared-memory granule size?
+
+The overal design of this series is to hide the set_memory_decrypted()
+inside the allocators.
+
+So, IMHO, it is a mistake that cma_alloc() or related isn't calling
+the set_memory_decrypted, and all the remaing calls to
+cc_make_shared() look misplaced to me because they are not immediately
+linked to a low level allocator.
+
+dma_alloc_contiguous() has attrs in this series, and it can be updated
+to call shared versions of both the plain and CMA allocators and just
+return already shared memory directly.
+
+This would eliminate the rest of the open coding of cc_make_shared(),
+I think.
+
+With another little fix to allow the NULL dev we can just use it in
+the atomic pools directly. For example a little helper like this:
+
+static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
+					     unsigned int order, gfp_t gfp)
+{
+	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
+	struct page *page;
+	void *addr;
+
+	if (cma_in_zone(gfp)) {
+		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
+		if (page)
+			return page;
+	}
+
+	if (dma_pool->cc_shared) {
+		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
+		return addr ? virt_to_page(addr) : NULL;
+	}
+
+	return alloc_pages(gfp | __GFP_NOWARN, order);
+}
+
+Shows how it would be organized.
+
+This helper is quite close to what __dma_direct_alloc_pages() does, so
+perhaps there is some room for further sharing in this twisty maze of
+allocator paths we have :\
+
+Jason
