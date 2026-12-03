@@ -2,47 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BAD606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4669F606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixbhbELK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JMNzdtfL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BDEC1128BF;
-	Thu,  3 Dec 2026 13:55:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 709BC1128CC
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:55:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 77FD361220;
- Thu,  3 Dec 2026 13:55:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925961F000C1;
- Thu,  3 Dec 2026 13:55:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796306115;
- bh=DqBjnRPBYcfx0TCMT5JeDzBRgnY6Ao7FOBU2JCBB7Qw=;
- h=From:To:Subject:Date;
- b=ixbhbELKmo3JSqNNO8WgXdVuoDCjADTaIWZBEx2INsWSXPXxoZzX5YCL4LgZ1HI+b
- 0R+rRRY7DzvXzduEF25WKkEEgRrge0bLf1T2fXeV6VpsIS+fzh2KNYsyDvD5aLwgnS
- sOLL5YTWJp1BN55D4SXLV7XQ4VW+Ok/PttEBqVRb8ftjXdtTQXXC8Kd0km5F8i0Lh7
- G3YDjT1HruiVLhq/GOp3fRlEZrZZ9EKBTN/+L4Rdtzoi8XP41M575ku555wl59wx87
- 6yM0SGySmtAknQynsU+EuMtMaHAj7tXxUVrXkjeq68qY6fCIIMmv18/3PINYQlTGJt
- gus3eiA9efF4Q==
-From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-To: David Airlie <airlied@linux.ie>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org,
- Luca Leonardo Scorcia <l.scorcia@gmail.com>, zoan37 <agentzoan@gmail.com>,
- Ben Grisdale <bengris32@protonmail.ch>, Yige Jiang <yigejiang86@gmail.com>,
- Fei Shao <fshao@chromium.org>, Roman Vivchar <rva333@protonmail.com>,
- Zi-Hao Huang <zi-hao.huang@mediatek.com>,
- Haoxiang Li <haoxiang_li2024@163.com>, Ian Rogers <irogers@google.com>,
- Ilia Snezhkov <iasnezhkov@gmail.com>, Ryan Brue <ryanbrue.dev@gmail.com>
-Subject: [GIT PULL] mediatek drm fixes - 20261203
-Date: Thu,  3 Dec 2026 13:55:09 +0000
-Message-ID: <20261203135509.13254-1-chunkuang.hu@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A284F10E735;
+	Thu,  3 Dec 2026 13:59:51 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C40410E735
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 13:59:45 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 1A4EA4E41861;
+ Thu,  3 Dec 2026 13:59:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id E2252604ED;
+ Thu,  3 Dec 2026 13:59:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 2117411EA0CD5; Thu, 03 Dec 2026 14:59:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796306382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=VeyqKw3jKmCvvtbDPqhbtfIOpRIAj2U4Gn7JlpomjFY=;
+ b=JMNzdtfLZuUA46KyGHH0Bqzxe2vl19nF42mnwXe++gd8A42wlHIXh+jQD5TqIxtIs0K3Lj
+ ztMZVoX8pa2jSdlvAFGCElvjOedgIXXtw8+GqKCXiQLtvQMmbKFidtGJ9aV6l+rwqG3QDX
+ lKHH81oYIgN2dLH9G798VLFGQSZeCemgOilIgd73dc9hRojjLgLx83ZbPVXPgq7vuPLke7
+ fw5hZpP/iGPM/flJTbxu85kvGP0Gmo+gBtWhaEHzNPI94vpWBREpXJ7TN2pGQyKcF0+o58
+ L36wD3EM4ToqtxAyGoHvf3+GlVP62EFQT21EnRq5eZTUG9ZU9RZXY5bwXwqLxA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH v2 01/22] arm64: dts: ti: k3-j7200: Fix QSGMII overlay by
+ adding SERDES PHY
+Date: Thu, 03 Dec 2026 14:59:39 +0100
+Message-ID: <Kco9_Vv-QRmL0LJaArVdXA@bootlin.com>
+In-Reply-To: <sashiko-outbox-246086@kernel.org>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-1-0b493387347b@bootlin.com>
+ <sashiko-outbox-246086@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,111 +58,63 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Dave & Sima:
+On Wednesday, December 2, 2026 at 4:24=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] arm64: dts: ti: missing SERDES PHY on cpsw0_port2..4 in J7200
+>   QSGMII overlay
+> --
+>=20
+> commit 9308aaccf0ec64c66667e093bd8f8f0c3d7d8571
+> Author: Chintan Vankar <c-vankar@ti.com>
+>=20
+> arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding SERDES PHY
+>=20
+> This commit adds the serdes0_qsgmii_link PHY phandle and phy-names to
+> cpsw0_port1 in the J7200 QSGMII quad-port Ethernet expansion overlay.
+>=20
+> > diff --git a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso=
+ b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
+> > index 6432ca08ee8e4..4824d53c95bb3 100644
+> > --- a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
+> > +++ b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
+> > @@ -32,7 +32,8 @@ &cpsw0_port1 {
+> >  	phy-handle =3D <&cpsw5g_phy0>;
+> >  	phy-mode =3D "qsgmii";
+> >  	mac-address =3D [00 00 00 00 00 00];
+> > -	phys =3D <&cpsw0_phy_gmii_sel 1>;
+> > +	phys =3D <&cpsw0_phy_gmii_sel 1>, <&serdes0_qsgmii_link>;
+> > +	phy-names =3D "mac", "serdes";
+> >  };
+> > =20
+> >  &cpsw0_port2 {
+>=20
+> [Severity: Medium]
+> Should cpsw0_port2, cpsw0_port3, and cpsw0_port4 also reference
+> <&serdes0_qsgmii_link> with phy-names =3D "mac", "serdes"?
+>=20
+> am65_cpsw_nuss_init_slave_ports() skips disabled ports and calls
+> am65_cpsw_init_serdes_phy() on each enabled port.  If cpsw0_port1 is
+> disabled while any of cpsw0_port2..4 remain enabled, serdes0_qsgmii_link
+> is never initialized or powered on and QSGMII link fails on the remaining
+> ports.  In k3-j784s4-evm-quad-port-eth-exp1.dtso, all four QSGMII ports
+> specify both the gmii_sel PHY and the shared QSGMII SERDES link PHY.
 
-This includes:
-1. mtk_hdmi: Set tz_disabled for mt8167
-2. mtk_hdmi: Improve the secure output bit toggle
-3. mtk_crtc: Look up connector routes in the CRTC's own mmsys
-4. mtk_crtc: Skip the empty connector route slot in destroy
-5. mtk_crtc: Pick the connector route on every CRTC enable
-6. dsi: Fix handling of long packet reads
-7. Keep the mutex node reference across deferred binds
-8. Validate gamma_lut size
-9. mtk_dsi: do not enable HS clock in pre-enable for LPM panels
-10. dsi: Don't let a signal cut the IRQ wait short
-11. dp: Unregister child devices on probe failure
-12. mtk_hdmi_common: Fix clock reference leaks
-13. Initialize ret in mtk_drm_of_ddp_path_build()
-14. dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-15. ovl: Report coverage blending on older SoCs
+Indeed this could be an issue if the first port is disabled, this will
+be fixed in v3.
 
-Regards,
-Chun-Kuang.
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git tags/mediatek-drm-fixes-20261203
-
-for you to fetch changes up to 7f98ed92a6938cc40e20fae551ab8c2fa7db40cc:
-
-  drm/mediatek: ovl: Report coverage blending on older SoCs (2026-12-03 13:24:42 +0000)
-
-----------------------------------------------------------------
-Mediatek DRM Fixes - 20261203
-
-1. mtk_hdmi: Set tz_disabled for mt8167
-2. mtk_hdmi: Improve the secure output bit toggle
-3. mtk_crtc: Look up connector routes in the CRTC's own mmsys
-4. mtk_crtc: Skip the empty connector route slot in destroy
-5. mtk_crtc: Pick the connector route on every CRTC enable
-6. dsi: Fix handling of long packet reads
-7. Keep the mutex node reference across deferred binds
-8. Validate gamma_lut size
-9. mtk_dsi: do not enable HS clock in pre-enable for LPM panels
-10. dsi: Don't let a signal cut the IRQ wait short
-11. dp: Unregister child devices on probe failure
-12. mtk_hdmi_common: Fix clock reference leaks
-13. Initialize ret in mtk_drm_of_ddp_path_build()
-14. dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-15. ovl: Report coverage blending on older SoCs
-
-----------------------------------------------------------------
-Ben Grisdale (1):
-      drm/mediatek: dsi: Fix handling of long packet reads
-
-Fei Shao (1):
-      drm/mediatek: Validate gamma_lut size
-
-Haoxiang Li (2):
-      drm/mediatek: dp: Unregister child devices on probe failure
-      drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
-
-Ian Rogers (1):
-      drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
-
-Ilia Snezhkov (1):
-      drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-
-Luca Leonardo Scorcia (2):
-      drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
-      drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
-
-Roman Vivchar (1):
-      drm/mediatek: mtk_dsi: do not enable HS clock in pre-enable for LPM panels
-
-Ryan Brue (1):
-      drm/mediatek: ovl: Report coverage blending on older SoCs
-
-Yige Jiang (1):
-      drm/mediatek: Keep the mutex node reference across deferred binds
-
-Zi-Hao Huang (1):
-      drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
-
-zoan37 (3):
-      drm/mediatek: mtk_crtc: Look up connector routes in the CRTC's own mmsys
-      drm/mediatek: mtk_crtc: Skip the empty connector route slot in destroy
-      drm/mediatek: mtk_crtc: Pick the connector route on every CRTC enable
-
- drivers/gpu/drm/mediatek/mtk_crtc.c        | 26 +++++++++++++++++++-------
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c    | 20 +++++++++++---------
- drivers/gpu/drm/mediatek/mtk_dp.c          | 20 +++++++++++++++-----
- drivers/gpu/drm/mediatek/mtk_drm_drv.c     |  3 +--
- drivers/gpu/drm/mediatek/mtk_dsi.c         | 20 +++++++++++++-------
- drivers/gpu/drm/mediatek/mtk_hdmi.c        |  3 ++-
- drivers/gpu/drm/mediatek/mtk_hdmi_common.c |  6 +++---
- drivers/gpu/drm/mediatek/mtk_hdmi_regs.h   |  1 +
- 8 files changed, 65 insertions(+), 34 deletions(-)
