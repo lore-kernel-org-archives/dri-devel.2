@@ -2,44 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDD4606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB7F606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:43:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD1VE0zv
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CYZTFbV+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 156AD11224C;
-	Thu,  3 Dec 2026 09:43:20 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D2AF110E5A9;
- Thu,  3 Dec 2026 09:43:13 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8E5D5434AB;
- Thu,  3 Dec 2026 09:43:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507E31F00893;
- Thu,  3 Dec 2026 09:43:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796290993;
- bh=w9PZG6PyyL9xw6+DGpnt3htVdossz5JMJZPSCTLVvh8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FD1VE0zvNx/j2bbWJxwoQHw2s9g0t45KZlo/p5jxdWTmnZMfTyarzjKOn0P/daBzm
- l3f2nkcsg9DmxHE5kfop+Gcd3Z68Vy5JRilwMb7ckgjTY+4v/mCg2QyFYxzaU32v4L
- wz5awP2a0bKpWFVtyYU9+CsiBuGok9U3tj6aEmgiKCeipPzfxafSi5XLrAQea4nclq
- taDl6yP0yubx2MXMgkbCSpvVmq7hcTUTBcSQkFiPCAgd7m8hEcQrOWOn4gwBwo192E
- r/+QoX5u4eYodrLzMyTauP7f7i+4rvYU09o6tpjCWihvG7wP9CCSuq9NOCUmN/FcQ5
- qHCszj1VPMvzQ==
-Message-ID: <sashiko-outbox-247491@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] drm/xe: Don't fail runtime suspend permanently
- on VRAM eviction -ENOMEM
-To: =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
- intel-xe@lists.freedesktop.org
-Cc: DRI-devel <dri-devel@lists.freedesktop.org>
-In-Reply-To: <20261203085321.235694-3-thomas.hellstrom@linux.intel.com>
-References: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
- <20261203085321.235694-3-thomas.hellstrom@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:43:12 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3CE6911225B;
+	Thu,  3 Dec 2026 09:43:25 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8FC42112192
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:43:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796290994;
+ bh=rTxiDC/FGWyDGvbvgZoyLSOyo7f8Iu9LRMy2GdyQm5w=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=CYZTFbV+FV7/MWtRR0+JtLUziwW2ra9Rqi0hI7Inec2J8jAFfvfVDKFNFdof1c+4P
+ h1Fko9e6P8UBzuqFCV5kFK33H94sU2+XZ7mJWWk2IBilulJnMRI3WeLRdqz3ZAT0uA
+ eWduU6aJURH8CQJ4vg4f8ul2AlOqOv9sNyCx3HxsO8+CJ9MWFka7kVsN4DzdM6umr1
+ IWPGRkgvnJpGWJkul7jo9w5FN+iyVIhIG4lDWekaO/alqqWwOCl79RV3egiCZaU0qo
+ bTOBy0+pLZrUMdsrKKp/JruHFRVV0sJ8/TqpVH+jkyELQU6yZ9HurQrJReh3pxRMzC
+ A2H+kjGFxhVAg==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 541CC17E052D;
+ Thu, 03 Dec 2026 10:43:13 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:43:10 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ =?UTF-8?B?QWRyacOhbg==?= Larumbe <adrian.larumbe@collabora.com>, Akash Goel
+ <akash.goel@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH v2 0/5] drm/panthor: Fix partial unmaps, again
+Message-ID: <20261203104310.2e8af851@fedora1.home>
+In-Reply-To: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+References: <20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,78 +60,54 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: -EAGAIN in xe_pm_runtime_suspend() self-retriggers
-  OOM retry storm
---
++Dominik who sent a slightly different fix for the same bug.
 
-commit 432d67d7cb644bed2d1d62b6cc14bc747772f450
-Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+On Thu, 24 Sep 2026 13:04:37 +0200
+Boris Brezillon <boris.brezillon@collabora.com> wrote:
 
-drm/xe: Don't fail runtime suspend permanently on VRAM eviction -ENOMEM
+> The first patch is just a theoretical perf improvement to avoid
+> unnecessary unmap+map caused by false positive returned by
+> iova_mapped_as_huge_page(). The second patch is a fix for a real
+> bug when iova_mapped_as_huge_page() is called on an imported BO.
+> The last 2 patches are just consolidating the logic to make things
+> clearer.
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> ---
+> Changes in v2:
+> - Add a commit dropping a redundant panthor_fix_sparse_map_offset() call
+> - Collect R-bs
+> - Link to v1: https://patch.msgid.link/20260917-panthor-fix-partial-unmap-v1-0-c7008f15fea3@collabora.com
+> 
+> ---
+> Boris Brezillon (5):
+>       drm/panthor: Avoid false positives in iova_mapped_as_huge_page()
+>       drm/panthor: Fix iova_mapped_as_huge_page() for imported BOs
+>       drm/panthor: Consolidate the is-huge-page-mapping test
+>       drm/panthor: Actually check huge-page mapping on sparse regions
+>       drm/panthor: Remove redundant panthor_fix_sparse_map_offset() call
 
-This commit converts -ENOMEM returned by xe_bo_evict_all() during D3cold
-runtime suspend into -EAGAIN so the runtime PM core does not record a
-permanent runtime error on the device.
+Oops, looks like another one of those fell through the cracks. Queued to
+drm-misc-fixes now.
 
-> diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-> index 103290fd6445c..f1dc97afb72a2 100644
-> --- a/drivers/gpu/drm/xe/xe_pm.c
-> +++ b/drivers/gpu/drm/xe/xe_pm.c
-> @@ -581,8 +581,16 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
-> =20
->  	if (xe->d3cold.allowed) {
->  		err =3D xe_bo_evict_all(xe);
-> -		if (err)
-> +		if (err) {
-> +			/*
-> +			 * Runtime PM treats errors other than -EAGAIN and
-> +			 * -EBUSY as fatal, so report memory shortage as
-> +			 * transient to allow a later retry.
-> +			 */
-> +			if (err =3D=3D -ENOMEM)
-> +				err =3D -EAGAIN;
->  			goto out_resume;
-> +		}
->  	}
+> 
+>  drivers/gpu/drm/panthor/panthor_mmu.c | 112 +++++++++++++++++++++++-----------
+>  1 file changed, 77 insertions(+), 35 deletions(-)
+> ---
+> base-commit: 45585c3aa285854face65293acc95eff73063d6d
+> change-id: 20260916-panthor-fix-partial-unmap-a52034f21184
+> 
+> Best regards,
+> --  
+> Boris Brezillon <boris.brezillon@collabora.com>
+> 
 
-[Severity: Medium]
-Can returning -EAGAIN here trigger an unbounded runtime suspend retry loop
-while the GPU is idle under persistent memory pressure?
-
-During xe_bo_evict_all(), evicting a BO on xe->pinned.late.external or
-xe->pinned.late.kernel_bo_present submits a migration job via
-xe_sched_job_create(), which calls xe_pm_runtime_get_noresume().  If a later
-pinned BO hits -ENOMEM, xe_bo_evict_all_undo() discards all new backups.
-
-When that migration job finishes, drm_sched_free_job_work() runs on the
-scheduler submit_wq worker and calls xe_sched_job_destroy() ->
-xe_pm_runtime_put().  Because current is not xe->pm_callback_task, it calls
-pm_runtime_mark_last_busy() and pm_runtime_put() instead of the noidle path.
-
-Because -EAGAIN leaves dev->power.runtime_error clear, that off-thread put
-either refreshes last_busy before rpm_suspend() checks autosuspend expirati=
-on
-or drops usage_count to zero after RPM_ACTIVE is restored and queues
-RPM_REQ_IDLE.  Either way, autosuspend re-arms every autosuspend_delay_ms.
-
-Each retry drives repeated __GFP_RETRY_MAYFAIL reclaim on a memory-starved
-host, submits GPU copies whose backups are immediately undone, and runs full
-display D3cold teardown and re-init via xe_display_disable_d3cold().  Falli=
-ng
-back to D3hot on -ENOMEM would avoid this self-retriggering loop.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203085321.2356=
-94-1-thomas.hellstrom@linux.intel.com?part=3D2
