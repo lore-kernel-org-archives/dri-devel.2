@@ -2,57 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA44C606ABE4
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC1E606C500
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lhOzpP+R
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M2VBtz3P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2123810E7D1;
-	Thu,  3 Dec 2026 20:24:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 73A9810E7D1;
- Thu,  3 Dec 2026 20:23:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E9CA112B79;
+	Thu,  3 Dec 2026 20:24:05 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A2EED10EB6E
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 20:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796329438; x=1827865438;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=m/N5/wzlU2nn7F6XFmya3dBz6T+XUdikx7ptDJ4bSjo=;
- b=lhOzpP+RkWXXMjIF5iwmvnEYFEd86I/8mMsy/uK4Pv3IHyHoaJAK+HxV
- yisYzpmByy4fBn5lcW5YS4UBA8tIacSzU4B/j8EcyJngVPxCd5Mk6wl6Q
- x9XeDNPQ9dJMz2UQlOSW10Nuky49KdXsBQBaxO1+ZlIOc5/GrjgqsRMEt
- 072N5SrnOZq8Uj6iN8QOkjsfFO65rIbDZojfl3s8nZTbvqhiRJXhl38II
- 1h9JerMaEFfxXcpWQQZDUPg6zqeksNT/IL8rrfUtXZB5q9zCAzQSJ4kcm
- 9/rqMOwD9dtvRjnqDqLkQKr2weJU4VlYi241cJqRwjKQ941GYgnXID8T4 g==;
-X-CSE-ConnectionGUID: pfNcO4bPQb6eM5UkKIxZHQ==
-X-CSE-MsgGUID: G97NaKXkR1Ga6qKMI6xXPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5350979"
+ t=1796329440; x=1827865440;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version;
+ bh=+yEPvWqFoAhWfbALla59NOP6kdGR45gDd+wjStCovL8=;
+ b=M2VBtz3PnMCRj40wOIDDxWKXNZ2dU9sZSC5QZY410hX7Pin1GKWqxKv+
+ OQD9Ep9v69Lq2F3/9efQ6lkIhXPnenTYAfh7gpIJHf7N8Y9u+4t0tG5g5
+ rYtIQotxBTCCIYJ3WE+fPl6rIzQ9AzdjaqwGJ/c07NNf3exHJAVmqNfqV
+ TpwwJlYB/OLUezpKgc3gP9ZSBn2YC5jWw6X4jU2bOtkPSyQcUUpwScrlU
+ PC9XInmfrH0vd5vQKRaBoG1d7LmicCPiS7OgOkN3QYzuXY1z/xHDyEjRK
+ GFzBGwm4zJTcr46KeVAz6FkiyqDpo6H9cEm7MaTWFvNjctymMHydH2fp3 A==;
+X-CSE-ConnectionGUID: HHn0Y3zITmigQkHoayPLnQ==
+X-CSE-MsgGUID: RzuFnx/TRTW0i1j6Xj0OVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5202438"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5350979"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:58 -0800
-X-CSE-ConnectionGUID: HFVDpXj0QQet3B5yM3/bcQ==
-X-CSE-MsgGUID: 08q4Z/miRouxBtrihn2niQ==
+   d="scan'208";a="5202438"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 12:23:59 -0800
+X-CSE-ConnectionGUID: 8pdGzQtCTS26U1vuHH7Nzw==
+X-CSE-MsgGUID: brlEFx98ToKtQm1oRd0k1Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862403"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+   d="scan'208";a="14137604"
+Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.190])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:57 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v6 00/35] drm/ttm,
- drm/xe: Avoid foreground high-order reclaim and defragment
- sub-optimally backed BOs
-Date: Thu,  3 Dec 2026 12:23:17 -0800
-Message-Id: <20261203202352.4153159-1-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
+ 03 Dec 2026 12:23:56 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Eriksen Xie <xiaolu.xie@intel.com>, dri-devel@lists.freedesktop.org
+Cc: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>, Maarten
+ Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, Eriksen Xie
+ <xiaolu.xie@intel.com>
+Subject: Re: [PATCH] drm/edid: Don't prefer reduced blanking for standard
+ timings on EDID < 1.4
+In-Reply-To: <20261203170755.3958928-1-xiaolu.xie@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261203170755.3958928-1-xiaolu.xie@intel.com>
+Date: Thu, 03 Dec 2026 22:23:52 +0200
+Message-ID: <59a45731615cc6b5b521625f88fed44d6c4758e7@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,146 +71,122 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The overarching goal of this series is to never enter reclaim for
-higher-order allocations in the foreground - i.e., on any user-facing
-path (gem_create, BO moves / validation, exec, faults) where a stall
-could ultimately delay a page flip. Foreground allocations try the
-beneficial order opportunistically and fall back to lower orders rather
-than entering direct reclaim / compaction. The aggressive reclaim needed
-to obtain high-order pages is pushed into the background (defrag), and
-that work is likewise done outside the dma-resv lock, since holding the
-reservation while reclaiming could just as easily stall a page flip.
-Keeping the dma-resv hold time as short as possible remains desirable
-and falls out of the same design.
+On Fri, 04 Dec 2026, Eriksen Xie <xiaolu.xie@intel.com> wrote:
+> drm_monitor_supports_rb() can only read the reduced blanking flag from
+> the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
+> that every digital sink supports reduced blanking.
+>
+> drm_mode_std() uses that to prefer the reduced blanking variant of a
+> standard timing. The preference was added by
+> commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduced-blanking modes")
+> and only took effect once
+> commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the DMT list")
+> added the RB entries to the DMT table.
+>
+> As a result a sink that lists, for example, 1920x1200@60 as a standard
+> timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
+> even if its EDID is 1.3 with only GTF range limits and never claims RB
+> support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
+> P2715Q (EDID 1.3) is one such sink.
 
-Two related mechanisms fall out of that goal:
+Please share the EDID. We might as well add the EDID in the commit
+message.
 
- - Out-of-lock backing. Page allocation and DMA mapping are the dominant
-   cost of gem_create and of BO moves, and doing them under the dma-resv
-   lock serializes otherwise-independent clients. This series preallocates
-   the backing pages (and, where applicable, builds the DMA/IOVA mapping)
-   outside the lock, then transfers the result into the BO under a brief
-   lock hold. Foreground preallocation backs off reclaim at the beneficial
-   order, so the user gets a fast IOCTL return even under memory pressure.
+BR,
+Jani.
 
- - Page defragmentation. A BO allocated without high-order reclaim may
-   end up with scattered, sub-optimally-ordered backing, costing TLB
-   efficiency for its entire lifetime. TTM grows the plumbing to track
-   order-failure and to re-back a populated BO in place at the beneficial
-   order, and Xe wires up a background delayed worker that is allowed to
-   reclaim aggressively for high-order pages - outside the dma-resv lock -
-   and then promotes such BOs on the GPU under a brief lock hold, off the
-   hot path and without stalling the submitting thread or the display.
-
-Testing
-=======
-
- - 3D benchmarks on Ubuntu and on Android, with memory intentionally
-   fragmented by a separate program at launch (plus beneficial-order
-   error injection). BOs are initially backed at a sub-optimal order and
-   scores start lower; the background defrag worker then promotes the
-   backing to the beneficial order and scores climb back in line with the
-   unfragmented baseline.
- - IGT:
-   https://patchwork.freedesktop.org/patch/739052/?series=170046&rev=2
-
-Matt
-
-v3:
- - Fix valid raised raised by Sashiko on v2
-v4:
- - Rebase + address v3 feedback
-v5:
- - Address Sashiko feedback, includes 3 standaline fixes flagged
-v6:
- - Address Sashiko feedback, drop display fix
-
-Matthew Brost (33):
-  drm/ttm/pool: Allow backing off reclaim at the beneficial order
-  drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
-  drm/ttm: Record sub-optimal page order allocations in ttm_tt
-  drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
-  drm/ttm: Support defragmentation moves
-  drm/ttm: Add fault injection for beneficial-order allocation failures
-  drm/ttm/pool: Keep chunks self-aligned when resuming an interrupted
-    restore
-  drm/ttm: Harvest beneficial-order pages on defragmentation moves
-  drm/ttm: Bound page (re)allocation per defragmentation move
-  drm/ttm: Preallocate beneficial-order defrag pages outside the lock
-  drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
-  drm/xe: Track BOs backed at a sub-optimal page order
-  drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
-  drm/xe: Handle defrag moves in xe_bo_move()
-  drm/xe: Skip self-copies for borrowed pages on defrag moves
-  drm/xe: Add a page defragmentation worker
-  drm/xe: Add defrag GT stats
-  drm/xe: Add Kconfig.profile options for BO defrag configuration
-  drm/xe: Defrag using out-of-lock page preallocation
-  drm/xe: Add defrag profiling tracepoints
-  drm/xe: Preallocate system BO backing outside the dma-resv lock
-  drm/xe: Add tracepoint for xe_gem_create_ioctl
-  drm/xe: Add IOVA-based xe_res_cursor variant
-  drm/xe: Don't DMA map tt pages after device unplug
-  drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-  drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
-  drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
-  drm/xe: Add packed copy-step IOVA mapping for defrag
-  drm/xe: Blit src-natural to dst-packed for defrag-IOVA copies
-  drm/xe: Finalize defrag-IOVA moves with post-copy job
-  drm/xe: Grow the USM batch pool to 2M and map it via a single PDE
-  drm/xe: Add bo_defrag debugfs entry
-  drm/xe: Make BO defrag tunables configurable via sysfs
-
-Thomas Hellström (2):
-  drm/gpusvm: Add a DMA-mapping accounting callback
-  drm/xe: Add debugfs stats for DMA-mapped pages per order
-
- drivers/gpu/drm/drm_gpusvm.c           |   41 +-
- drivers/gpu/drm/ttm/ttm_bo.c           |  108 +-
- drivers/gpu/drm/ttm/ttm_bo_util.c      |   23 +-
- drivers/gpu/drm/ttm/ttm_pool.c         | 1039 +++++++-
- drivers/gpu/drm/ttm/ttm_tt.c           |   67 +
- drivers/gpu/drm/xe/Kconfig.profile     |   36 +
- drivers/gpu/drm/xe/tests/xe_bo.c       |   12 +-
- drivers/gpu/drm/xe/tests/xe_dma_buf.c  |    4 +-
- drivers/gpu/drm/xe/tests/xe_migrate.c  |   15 +-
- drivers/gpu/drm/xe/xe_bo.c             | 3151 ++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_bo.h             |   36 +-
- drivers/gpu/drm/xe/xe_bo_types.h       |    6 +
- drivers/gpu/drm/xe/xe_debugfs.c        |   35 +
- drivers/gpu/drm/xe/xe_device.c         |   49 +-
- drivers/gpu/drm/xe/xe_device_sysfs.c   |  157 ++
- drivers/gpu/drm/xe/xe_device_types.h   |   86 +
- drivers/gpu/drm/xe/xe_dma_buf.c        |    3 +-
- drivers/gpu/drm/xe/xe_ggtt.c           |    2 +-
- drivers/gpu/drm/xe/xe_gt.c             |    4 +-
- drivers/gpu/drm/xe/xe_gt_stats.c       |    5 +
- drivers/gpu/drm/xe/xe_gt_stats_types.h |   21 +
- drivers/gpu/drm/xe/xe_migrate.c        |  506 +++-
- drivers/gpu/drm/xe/xe_migrate.h        |   17 +
- drivers/gpu/drm/xe/xe_pm.c             |   12 +
- drivers/gpu/drm/xe/xe_pt.c             |    2 +-
- drivers/gpu/drm/xe/xe_res_cursor.h     |   52 +-
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.c   |   17 +-
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.h   |   23 +
- drivers/gpu/drm/xe/xe_svm.c            |    8 +-
- drivers/gpu/drm/xe/xe_svm.h            |    4 +-
- drivers/gpu/drm/xe/xe_trace_bo.h       |   81 +
- drivers/gpu/drm/xe/xe_userptr.c        |   63 +
- drivers/gpu/drm/xe/xe_userptr.h        |    7 +
- include/drm/drm_gpusvm.h               |   19 +
- include/drm/ttm/ttm_bo.h               |   66 +
- include/drm/ttm/ttm_pool.h             |   46 +
- include/drm/ttm/ttm_tt.h               |   44 +-
- 37 files changed, 5189 insertions(+), 678 deletions(-)
+>
+> Where the support is only a guess, keep the plain DMT mode if it is
+> within the sink's range limits and only fall back to the reduced
+> blanking mode when it is not, or when there is no range limits
+> descriptor. That keeps RB for sinks that need it to fit their pixel
+> clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
+> unchanged.
+>
+> Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
+> ---
+>  drivers/gpu/drm/drm_edid.c | 54 ++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 54 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b8f882a17..a657da8c5 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -3402,6 +3402,45 @@ drm_gtf2_mode(struct drm_device *dev,
+>  	return mode;
+>  }
+>  
+> +static bool mode_in_range(const struct drm_display_mode *mode,
+> +			  const struct drm_edid *drm_edid,
+> +			  const struct detailed_timing *timing);
+> +
+> +struct std_dmt_range_closure {
+> +	const struct drm_display_mode *mode;
+> +	const struct drm_edid *drm_edid;
+> +	bool found;
+> +	bool in_range;
+> +};
+> +
+> +static void std_dmt_in_range(const struct detailed_timing *timing, void *data)
+> +{
+> +	struct std_dmt_range_closure *closure = data;
+> +
+> +	if (!is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
+> +		return;
+> +
+> +	closure->found = true;
+> +	closure->in_range = mode_in_range(closure->mode, closure->drm_edid, timing);
+> +}
+> +
+> +/*
+> + * True only if the sink has a range limits descriptor and the plain
+> + * (non-reduced-blanking) DMT mode is inside it.
+> + */
+> +static bool std_dmt_mode_in_monitor_range(const struct drm_edid *drm_edid,
+> +					  const struct drm_display_mode *mode)
+> +{
+> +	struct std_dmt_range_closure closure = {
+> +		.mode = mode,
+> +		.drm_edid = drm_edid,
+> +	};
+> +
+> +	drm_for_each_detailed_block(drm_edid, std_dmt_in_range, &closure);
+> +
+> +	return closure.found && closure.in_range;
+> +}
+> +
+>  /*
+>   * Take the standard timing params (in this case width, aspect, and refresh)
+>   * and convert them into a real mode using CVT/GTF/DMT.
+> @@ -3473,6 +3512,21 @@ static struct drm_display_mode *drm_mode_std(struct drm_connector *connector,
+>  
+>  	/* check whether it can be found in default mode table */
+>  	if (drm_monitor_supports_rb(drm_edid)) {
+> +		/*
+> +		 * Before EDID 1.4 reduced blanking support is only guessed, so
+> +		 * don't let the guess replace the timing the sink listed: keep
+> +		 * the plain DMT mode if it is within the sink's range limits.
+> +		 */
+> +		if (drm_edid->edid->revision < 4) {
+> +			mode = drm_mode_find_dmt(dev, hsize, vsize,
+> +						 vrefresh_rate, false);
+> +			if (mode) {
+> +				if (std_dmt_mode_in_monitor_range(drm_edid, mode))
+> +					return mode;
+> +				drm_mode_destroy(dev, mode);
+> +			}
+> +		}
+> +
+>  		mode = drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
+>  					 true);
+>  		if (mode)
 
 -- 
-2.34.1
-
+Jani Nikula, Intel
