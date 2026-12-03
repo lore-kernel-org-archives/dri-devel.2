@@ -2,147 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF8B606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544CA606B1EE
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=BMrX3sG2
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SNFkVELO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B607D10E6BC;
-	Thu,  3 Dec 2026 12:02:40 +0000 (UTC)
-Received: from CWXP265CU009.outbound.protection.outlook.com
- (mail-ukwestazon11021124.outbound.protection.outlook.com [52.101.100.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 544ED10E6BC
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:02:35 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=omW4tlefF/4XTCqM5v9UC/Kp4eBDodKDCpnUnmZBkICxpjm97f2ytvMtNrDKQGggK9499EPiKpU/7IG6YCkUK1KlMbsZThg1DQmYV+yGNR3VsLfRTaTdUouHZkLKkr6VoZtwCMsbLmpT2nabFfOKgSeAw0tbBOf0eV3dMVyMUpHucQv2AGuO7Fiqf0gPt7BZyEMF+9YIYIfMoghPo1vSpVVMiplH3/RW5FYxZv7QnjVTi9hFzqzu3YnrsUFbmY2fhE5LlTtqFCnWBmRyUd0+ewPUs1a9FQgcJGqe8DDKgs2I2UsKI6qlaoF37K60bIndfjpyKsg/n6UWKCMsPUOAnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/mB/CXcofsWN3CWiX23+BumKvW3h649gpiYcT0ag4E8=;
- b=AT0MrTaYEBkC/1kmmKKj+lDWgYjmEGngOdKAZX3bqruFX7WbLIhlnIr5de/f43wl0fDi2IeybjcD3N5gM5qcwAxmnIDDCIvetkLOGhkJPcE36EuZd/jL9WebZa7/q2fu0Ahbysxg1eTuqNb/iTB10ClZr3jHvZ5qawgcwog5BqJ623yrUR905AAL+pc4NlRp76xoxOeQQ6wWcDzS+ivjSZNcqHjyRbgUjnrrzThtATiybA7hYR3ivjqdS5HCPs0uWtL8uOCSwX1XnYVaPgZzQAUizZ5uNrdNZ6xDy2RltuEjbdTIgWwnCNifLAPtIF+34utoq5irEV0xZ9QgV0m0OQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/mB/CXcofsWN3CWiX23+BumKvW3h649gpiYcT0ag4E8=;
- b=BMrX3sG2xjIO0HFDhacYm5lEXyNqrnH2ppkpV8UWcTWRvxyTwF3w1+9n3tDgRjykvajFO3PlbIid8JUE9+aiqzcXquRcE5xdU80sQrDFy/J378qo+c8iYCJBvhj8UmEooSMwSA7lIgQ13FG+i/sRosvYcSu+zlsPCIx/h38A0/g=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO8P265MB7872.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:3ad::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 12:02:31 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 12:02:30 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 12:02:29 +0000
-Message-Id: <DNB2Z5056BPT.3TWRDB210VK0A@garyguo.net>
-To: <phasta@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>
-Cc: "Gary Guo" <gary@garyguo.net>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Danilo Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, "Matthew
- Brost" <matthew.brost@intel.com>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Paul E. McKenney" <paulmck@kernel.org>,
- "Frederic Weisbecker" <frederic@kernel.org>, "Neeraj Upadhyay"
- <neeraj.upadhyay@kernel.org>, "Joel Fernandes" <joelagnelf@nvidia.com>,
- "Josh Triplett" <josh@joshtriplett.org>, "Uladzislau Rezki"
- <urezki@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Mathieu
- Desnoyers" <mathieu.desnoyers@efficios.com>, "Lai Jiangshan"
- <jiangshanlai@gmail.com>, "Zqiang" <qiang.zhang@linux.dev>, "Lyude Paul"
- <lyude@redhat.com>, "Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
- "Boris Brezillon" <boris.brezillon@collabora.com>, "Yuvan Shen"
- <yuvi.shen@outlook.com>, <rust-for-linux@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <rcu@vger.kernel.org>
-Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
-From: "Gary Guo" <gary@garyguo.net>
-X-Mailer: aerc 0.22.0
-References: <20261202113914.1660411-2-phasta@kernel.org>
- <20261202113914.1660411-3-phasta@kernel.org>
- <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
- <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
- <CAH5fLggdaY3dYi3z4N6Woc3sY8f7AuL-BDVag-UqB4d2=OOgfA@mail.gmail.com>
- <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
-In-Reply-To: <cad27a77f8da623920842a4f26e5332b721f71d9.camel@mailbox.org>
-X-ClientProxiedBy: LO3P265CA0033.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:387::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8DA0810E6C4;
+	Thu,  3 Dec 2026 12:05:24 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7458A10E6C4
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796299516;
+ bh=qZ3kZVE4xDTiIxW4eCow61uvoclXEMhhjXCKnpoM1j0=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=SNFkVELOumAOqDbVzNkGSr493cyUQygxgAbZfEX+LC3J9BgInJ0Rtcb+nosqmvZmG
+ bI48YiCTI2NIt4Rc7VyqEeaAmKl/5byUtuSh/WEFXRbP0wO9Xebmo/2AdDG87o0uw0
+ JI724OXl0N6PdeTocx2q3zdtv/+gIf798KYBfvqNcixqxN8BEyY/4DmH2kZSv/iuM+
+ AobjBqyeQYH8ywfebwuHYgn5CNnfrxkge9ZfUp8W0kSdHHgkstZyt9SYOgJcNLUixR
+ BiK9tQZPNKOSvjHkegBoi6uZ+4fVonrpmybv9YIC5LcA933SvISD/ztlyOLHcwL17u
+ BuJ9Fjrwhyl8w==
+Received: from fedora1.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id DDB0217E05F2;
+ Thu, 03 Dec 2026 13:05:15 +0100 (CET)
+Date: Thu, 3 Dec 2026 13:05:02 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Xianzhong Li <xianzhong.li@nxp.com>
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>, Steven Price
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+ <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261203130502.3956873e@fedora1.home>
+In-Reply-To: <PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+ <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+ <287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+ <20261203103833.0f99048a@fedora1.home>
+ <20261203111718.76144d52@fedora1.home>
+ <PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO8P265MB7872:EE_
-X-MS-Office365-Filtering-Correlation-Id: a16d35ee-819c-46d3-bd61-08df51354eb2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|23010399003|1800799024|366016|376014|7416014|4143699003|22082099003|18002099003|10067099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: Z+m8HWjMwz0JCdh2/h3VnKwKmjdFN8Ad1vUB4zZB106MInm7S3a2LFlPvRcK1U8/rMDrPcsBvKaEMJQnPHH08rDCZSJnPgCJAUcNSlaHVzZvn0ZpwmvofQlc2WOCPw76XWjKyj4SaQcwtPOe8pEPN06633GIkAIOB1Rizfz4noekrJZ16qVaAEtENN8WExnYZ9vrRsAUJqxQp9A12ivuLYlL0Uak3ROz3h3l8izu6SLd4mpn0PL//iCeF7GERBVc7tY+Vg/8rIKAnQI00my+8UwQez8jM2A+HeDQdI3QcfuOSfWZGhQHiVUzeB+pQhIzhxuzlAgHA+EoWeodxOUba2wx4u7oZ8x6Fj9iA7/D8talW9Fq4o23aadTvd8dwX/+XWZiL+5EpawURI7Iulypi1F6b836BRlxJyeGyy9+r2Y2aq9NDXDA/M4iMkXU5Fu9yOVGII1xv4ifmIksMccJ6lpU4M7ZHyfwF/oJOExYruldY/kIw2W85SlQW6x13tvX8qoAvgFQcfL54h0b2D+f6SsCyk81HyEdT+1GaXygb0VYSWmpZts+NkvluHeJhHo8vydE8wf3WQHURXK9tZYvBKiiQApvj7YIbcWmVPYuEAkKwNpSrU0SY+aXlHdKMGdCR8qH9C0RczKUUMXaqAkc4dd7pt88Yu8hqa17T6/KXkM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SC9GS21xaGRPU29lS3k5ckx2dGFab29Wcmpsd2djL2g0YkIxMjRrZ2hHVFZW?=
- =?utf-8?B?RzR5bzBFMlNxbjVHVVdob0ZtUnRMQlQ1QWZvelNhcUpQQ2xoa04ybFVCVVl1?=
- =?utf-8?B?Q1JQMW1DRjV2amtORW8xQ2VCQWljb0prdzBoQ1BkelE5ZCtBWnJ3ajdEOGN5?=
- =?utf-8?B?Y2x2ZEphbENrc0h4UkhBOWZPaFZIb2gvMFBmak04UlFGcVVYOVQ4elJ3MWFo?=
- =?utf-8?B?bDJESUlBUzNEclpXUWNJVUduYndNK3Y1UjlHK0owMHl0YzZ1SHlZM2ZtK3pL?=
- =?utf-8?B?by9iWFhwd2VCWHJ3V24yVE1LKy9vbWNEcXhzMTRaV1ZuK3NtVVRnYkdkTFB4?=
- =?utf-8?B?R08yQUNiOWZHQ3ViWDYxUjdWOGNJQ2ZwYXNhR2VNdUl1UndoT0ZQQWhtZW5t?=
- =?utf-8?B?dm1pNnlTREkxS2J2a25WTUtBbWdycjB5dXRWbHhDYmIzbFF0NGhzUHpua0po?=
- =?utf-8?B?NTd0Y05WVEJHaDIwTjNsNzFSS3FkT1d0WE1qZ1lxMXR6bGcvTG1kTTQzSENL?=
- =?utf-8?B?WFVsQmlpdFEzTFc0eEVCTTcrdVR6NnkwK3dvMkpjd3Q0Zk55LzlEblFFYWQ1?=
- =?utf-8?B?L0RXTUVDYXNLT0hSeFpibmxHRW5lMjVUWTlnMFRUYWlpZEhrSGZFRnBva0Q4?=
- =?utf-8?B?N1hNT0hlamNiWFhhV0ptVSt4M3ZYMkNrT0hqcTUydmVQeFJQWWJWVEs1d3Z6?=
- =?utf-8?B?RzRrcjM1NElDRzI0b2ZoU3FZZVdGSER0cXNHRnpEanYvbGVZQWlrWUFUYzU2?=
- =?utf-8?B?YWp4cFhmR0hkN1pjZmVGN0pneHJhRlhtNGdoLzZxOERwQU16by91UkFsU2NT?=
- =?utf-8?B?Y2ZFajRmUSt6MllLNnd1cE5QOVBScy9VMmw5d0hsaEZMcGloUHgwZmQwK2ZC?=
- =?utf-8?B?MDdpUjhkUkh0TTU3OUdqdVBPWjNqMUVLb1ZvUnM5czhuWHVrZWRhdjluSUJX?=
- =?utf-8?B?Zk9oOXBjbTlyM00rUDZNaCswYVpuWEFZSnMyU0tMQWpCWHFjQmlWdVhDZnJp?=
- =?utf-8?B?bnNLSXpyVEFRM0pLNVEzV3pHTGtJdVl2OEVEV1k5ckx1eExHWXQ5Sm9XR2Ix?=
- =?utf-8?B?dGJIbmZBMkZ3VUxCWlRsQ0FCTHZORXc1ZjU3cU84UnFnMkdVb3pwak9oWEdV?=
- =?utf-8?B?TnR5d2lLL1hlWU55ZnBtcWNrTHEwTzFLR2N6R0JEUHgrVS9YSlhmSnJsUXFJ?=
- =?utf-8?B?dVJjQXBZaFd1bkNla0xqTzVheHN6dWVYVm9sUk9nYXVTNlIwai9jM3k4cllY?=
- =?utf-8?B?eGE2N2U0VnBPMDBYMHpRbjA2dUdELzF2anp2b2Y4YzVHRlA0eW5ib09KaFlE?=
- =?utf-8?B?eEhDK0tjK2F4RENvNGRqTmdYRWRiZkY4L1JLbXo3Ly9NUkxNRHdXRVJmR091?=
- =?utf-8?B?RnZCeFVxSWd5aTFPVGtJVUtPWTBDYzFmYVk4aGdQUmpER3hWYTNXN1NRMVRW?=
- =?utf-8?B?Zm1oemNmZXB3cG8wS296NFJWaGJ6RCt0TU9leEsrWjN4d3R0QllUQzZkbm5O?=
- =?utf-8?B?THE0M2xhNlBBL0VHbkt2Z3RlN2hLQm9QbmY3dGpqUjFYdHoxellqcndETVBN?=
- =?utf-8?B?ZTRDTjdoVFVRK3VLOGJVS0MrNHhpNmI3Tlo4QnVpWnlwUHVqdUlBeVhaSWJX?=
- =?utf-8?B?OFRZcEUwT0VMbUJOdTFMTWpWbTFVS2dveHR6dHVkYklsMTJFMTZTejQrTjh2?=
- =?utf-8?B?alRHWjF6VFFZdUtOd01iaUNPSWlaWGl4Mm9tOXBDRVl5ckxhVW1DcjJ5L0dy?=
- =?utf-8?B?dlVvRzkrNjh2a1dDZjNiUFdHK2MzT0pCcjN5OWRUMmV1SU9ibDR1anRjaUNG?=
- =?utf-8?B?aVN4ZnJmN3g0Z0hlOWlNNkN6WXBXdG4rbjZXa01zbFdobEZaMjhUT3duVlp3?=
- =?utf-8?B?b0t0VmlxOXI0NTYydUJnekMzRlZtZ1hOT0tZYkhsUTAwRUR0d21lUTkrUlAw?=
- =?utf-8?B?cjVqcHdVV0lFSGVzN0RZdzVtWDlwMG5VTmhod0d4SHBwNzFGSmtMOVJlOTYx?=
- =?utf-8?B?RHE2dVMwM3lEN1FpTDZhamNLek9kWnc5dnFRNWljNmJzRUFYemVGNDc1ZU9s?=
- =?utf-8?B?MWVkNVlUZDUrTEZZWXJzMll0VHJsZEpvSFVVRy9wRm5rNmhkbENGblpiVytp?=
- =?utf-8?B?MmtTR3drb01WL1dvVVZLMUhiL3RTa2pBWUpwTERQWFVUTGFYd2NyN2tHc1lt?=
- =?utf-8?B?SXNSUEpwME1GQWVZU2daWlM4bmpBS2krS214OW9ZN3EycFBjdHRSSlRncC9N?=
- =?utf-8?B?SCs5TTZmMnFuSnZTa09ZbHlhYVhXak55V0k3dnVpTHdSc2w0ZTBhMVI5MlJm?=
- =?utf-8?B?M3pyMFpaSEJBdmpLV1hub0pBSVRLVTBRVStQNGJKS1J2TUU2RFBsQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: a16d35ee-819c-46d3-bd61-08df51354eb2
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:02:30.7219 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Hb0f7vGBVUvlQ6Pc6eOBe2T6CCAZDqV4nOhxfh/tOvGlhkqS5C2hI1J5Va544OSbWIYluOycF9i+6P+KRkp61w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO8P265MB7872
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -154,31 +73,64 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 3, 2026 at 11:14 AM GMT, Philipp Stanner wrote:
-> On Thu, 2026-12-03 at 11:41 +0100, Alice Ryhl wrote:
->> On Thu, Dec 3, 2026 at 11:26=E2=80=AFAM Philipp Stanner <phasta@mailbox.=
-org> wrote:
->> > In C we spent years explaining to people that the compiler should
->> > decide what to inline, with only some exceptions. Yet for Rust we shal=
-l
->> > decide ourselves. Why?
->>=20
->> We make exactly the same decisions in C when we decide whether to
->> declare a function as 'static inline' in a header file, or as a normal
->> function.
->
-> Then why can't I decide that foo(), despite only consisting of three
-> lines, is a slow path, unimportant, can have its own symbol and does
-> not have to be inlined?
+On Thu, 3 Dec 2026 10:38:54 +0000
+Xianzhong Li <xianzhong.li@nxp.com> wrote:
 
-Why is `status` slow path?
+> Hi Boris,
+> 
+> I finished patch v4 patch verification with glmark2 on NXP i.MX952(GPU: Mali-G310-V2@1GHz, CPU: 4xA55@1.7GHz),
+> There is 7.33% improvement with patch v4, a little better than patch v1 and v2, see per-scene improvement as below
+> 
+> TOTAL: [1591,1596,1593.50] -> [1708,1712,1710.25], +7.33%
+> [build] use-vbo=false: [1512,1544,1528.00] -> [1497,1523,1510.00], -1.18%
+> [build] use-vbo=true: [2797,2818,2807.50] -> [2877,2945,2909.25], +3.62%
+> [texture] nearest: [2813,2835,2824.00] -> [2907,2966,2941.75], +4.17%
+> [texture] linear: [2794,2798,2796.00] -> [2905,2972,2947.00], +5.40%
+> [texture] mipmap: [2848,2860,2854.00] -> [2931,3032,2977.50], +4.33%
+> [shading] gouraud: [2131,2138,2134.50] -> [2416,2431,2423.00], +13.52%
+> [shading] blinn-phong-inf: [1939,1941,1940.00] -> [2209,2211,2210.00], +13.92%
+> [shading] phong: [1497,1502,1499.50] -> [1671,1676,1674.00], +11.64%
+> [shading] cel: [1355,1358,1356.50] -> [1496,1501,1499.50], +10.54%
+> [bump] high-poly: [873,874,873.50] -> [936,938,937.25], +7.30%
+> [bump] normals: [2914,2950,2932.00] -> [3021,3084,3057.25], +4.27%
+> [bump] height: [2773,2843,2808.00] -> [2880,2906,2893.25], +3.04%
+> [effect2d] 3x3: [1115,1116,1115.50] -> [1214,1220,1217.75], +9.17%
+> [effect2d] 5x5: [418,419,418.50] -> [433,434,433.75], +3.64%
+> [pulsar]: [2392,2425,2408.50] -> [2507,2540,2521.00], +4.67%
+> [desktop] blur: [326,326,326.00] -> [423,425,424.00], +30.06%
+> [desktop] shadow: [1067,1073,1070.00] -> [1189,1219,1203.00], +12.43%
+> [buffer] map (non-interleave): [204,208,206.00] -> [205,207,206.00], +0.00%
+> [buffer] subdata (non-interleave): [202,206,204.00] -> [207,208,207.25], +1.59%
+> [buffer] map (interleave): [324,330,327.00] -> [321,323,322.50], -1.38%
+> [ideas]: [577,580,578.50] -> [559,563,560.75], -3.07%
+> [jellyfish]: [760,760,760.00] -> [800,807,804.50], +5.86%
+> [terrain]: [56,57,56.50] -> [58,61,60.25], +6.64%
+> [shadow]: [1169,1175,1172.00] -> [1387,1395,1391.75], +18.75%
+> [refract]: [163,163,163.00] -> [174,177,176.00], +7.98%
+> [conditionals] 0/0: [2678,2702,2690.00] -> [2788,2863,2829.75], +5.20%
+> [conditionals] 5/0: [1934,1934,1934.00] -> [2194,2201,2197.25], +13.61%
+> [conditionals] 0/5: [2679,2705,2692.00] -> [2799,2842,2819.75], +4.75%
+> [function] low: [2384,2387,2385.50] -> [2565,2596,2578.75], +8.10%
+> [function] medium: [1501,1502,1501.50] -> [1669,1677,1674.25], +11.51%
+> [loop] fragment-loop=false: [2351,2355,2353.00] -> [2558,2573,2565.75], +9.04%
+> [loop] fragment-uniform=false: [2354,2359,2356.50] -> [2553,2576,2562.00], +8.72%
+> [loop] fragment-uniform=true: [1562,1562,1562.00] -> [1746,1752,1749.50], +12.00%
+> 
 
-Best,
-Gary
+After a few more runs on my side, I can say that scenes with relatively
+high scores are just too erratic to be a useful comparison point
+(significant diffs between runs on the same setup). The most
+interesting ones are probably the ones with lower FPS (terrain, refract,
+...), and on some of those, I can definitely see an improvement
+(terrain, for instance, seems to get a 40+% boost on my rk3588 setup).
+I've also run gfxbench(gl_manhattan), and got a reproducible 6-ish %
+improvement there. So yeah, I confirm the container unwrapping is
+helping some GL workloads, and for those which are not helped, I
+couldn't spot a diff above the usual noise we see between runs.
