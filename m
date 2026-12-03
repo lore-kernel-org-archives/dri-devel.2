@@ -2,96 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8934E606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6855606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k12brN6n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2anQtpt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 42CEB10E3E3;
-	Thu,  3 Dec 2026 21:39:54 +0000 (UTC)
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com
- [209.85.210.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEB910E581
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 21:39:48 +0000 (UTC)
-Received: by mail-ot1-f46.google.com with SMTP id
- 46e09a7af769-862b273ed58so34282a34.2
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 13:39:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796333987; cv=none;
- d=google.com; s=arc-20260327;
- b=n62j3D5JTkvC0i45kqpnqugoyR5zGNAus52EfhPZEjZLcdMCuPCTV5ehsXGvfQ5t8G
- NMErwUcggt5XLx5vz92qYXsKeuoJ48boz5EWHzSs6wHgLYmAZXfHksCdSqLt/ZaUYHM2
- 5LSOzafRdNsKGtRnj4LeReQchY2Tiq8niNaB6QVSeXgGcwcjICwLZ8bRDR7wk2HigCwj
- DCGjbe4HAf9QzuWdwFVAWuYTy8KdWWC1PY6bfoYdkmr97cLj5G0/ZOcziWZGNwqas+pI
- TjmihVxDDqhzOSEKSnVl+zIvtjVzL273BfIuKPQZvAaLnuHWiYyyzejUNYCEpS2pQ+Cf
- 5vwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
- fh=zVUTvZJd6zODdOv/emuysWfh8SAq8WKyvPZFh7idzM0=;
- b=W/KrT5DCedT6KMyS7MfacymUIc9P5BWiXllxQdICeCaVH0Rwa+Lvj4s/cdNdr09Al1
- OEWc6kYb6vqU6J1Yk3MZ9NqRruWaqpzy1xsf5c1ZSnKi5aCsxTE9tWJkJcxJVVCRR8m9
- v+QtX+2E+/RrDRcbHWhtUEsAguht1v6+7tmdpDtT7ntSVKBeVSlgB+gxnnXvNBvptivb
- ZEzz/2uyGn7nYhZaMEcV8fwKkaph7lwREyLu4duXfdjoKFN2oGxeIBbB2kN+YHWRldFR
- 8AoMCweUmEGwE3wL7BQjDg6F21lDwgIpDIdo+I24WmpnV0VNsa3tBIgKqgIDbwl16j7S
- Sf8g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796333987; x=1796938787; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
- b=k12brN6njnIDYt4rjMvtnqnN+Shj3HEmRyCHP+cya39Zk5c+2TNngC887S0czDtBHA
- ZbWcvF1fkYmmDqI3d4rqqaGMGbo+W2F88TwJxU0lGXgDrqGGm1ESN34ACSOn69Lwg2Gt
- 3MGxmExyxBpp5kKDeEKwtceLrH4QKxwsZY3ehaoct4PzxR90ZQzeZRTV74McYCdj8OVU
- JgnwpoTpJ/c6ruVroP15jVq6NMmQM7qOzuAYNJqu6Jz14vl00gtKv4uOJX89H4v3x8tP
- vgshKjzticONilsA0G1Ec9K4O4AwtBKCWAzmPN6dvDsSowMs+SOsGIt4q/E0LOX2SzKw
- +RZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796333987; x=1796938787;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
- b=bYVIf5XHBkxgh25UcPsDvbpP0qKus4Z5qvX5yVYy+rHXGKX7wlkeK96LkFMA0WEfpa
- 7CjjwEg2zyeJM94PlFSrIeYvD03hN7If+hpr1Hd39wZjA3F1vcnMYxe/KNWQKsOZlqUr
- OzdEmpopxRFGmbtfrLftVKpgQ36FT3yia9eaZSnz+QfktwLfKbY0ZzNVWHdZWG+yFZVy
- Ew6HApe+3oNRa5oS9OeNelr4CwqHnk9S8YDUVI/RK1wLKmWLGAGOvh6SH29X3l3zrY3S
- P14CCD/IeuCexdCyAV7UcptGqXNsgWRZBcPKJJxPDX30boEZ4ecT2dN/0++iDPP2v8ag
- 5SGA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEPZYKHJ2L9b4/XFRd+JFnioFxifjaH+sBK390IsAnYvemxlivGkbbLR7DJzh3hJvI8oi0lDjrR980=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9HCKEsdmyB93nnVvHdioGhI9uyOjG2lZmxXhFDRiu6CHhSi+Ct
- WFXbQPXl49WxThHuC9Fh5nP0N3rXAq+PN9r2j3bRICaUseF07B1Q76oJzPZV7oRlXUtUQ9kBY+5
- X3QqwRAlGQzJh7Gr/8kCJXeZXcdHxrJ8=
-X-Gm-Gg: AZFdTZdQKhL9tpiVHTxP3pRO21WzcJ1NrQcjKfnO1yljT2lOnwSTNv5e4NllPAuy6ao
- wLzS7X22u57SjFqGhnIw0IwwAqqgbk1lapbpdIbDcA9atevEpfGg1StOHy+P+8jL5lNJ9YKeeQE
- 2VtSMKOSi3aIs1LbTMJE6ujnS69HE2cVPPIffHZNAxmfqLrYBj0NiZHilOIdW9CI3EM6zbox9Fq
- ne/BGkdqhY4IR/j0soGV2IFDjBkmDDWda1ZHLZRe4WfLLAcbmxjvVfhPE4fmX7bAeZfmOHBr3Ys
- lNMsi5UCFN5wk3ehckZ7T6Gt4nKJEJg29O/wyCa8XUU1KEhlUZy7DfXu9Wj+CWwffCCB4OA8Nuc
- m9hIdJM9wfwDiN43nWIJqdpXFWg1g4i4srTTJZ8JNhMTvrvpYlTFSH7FuFU5eT370Apm4zvi1Jq
- /kAojhRUAtcNizd6c9AOcRv5yc9Rf9WN8IaAwJ2cSQmdtgZ/ku4ml0lu1VAts=
-X-Received: by 2002:a05:6820:5291:b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71be2d0c596mr2965081eaf.2.1796333987377; Thu, 03 Dec 2026
- 13:39:47 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261202212247.2174902-1-julianbraha@gmail.com>
-In-Reply-To: <20261202212247.2174902-1-julianbraha@gmail.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Thu, 3 Dec 2026 16:39:36 -0500
-X-Gm-Features: Aa3M54pNhhXNLgwbbaDsh1x2rInHcnIoPcyZtpxv5-A_FFic-te4J6Q--PuZ2Ho
-Message-ID: <CADnq5_MRZJAtgp8Uh+2oQBXP+jYvQbDy+O3gvvACokz5NmZGXg@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: cleanup dead dimgrey_cavefish_reg_init.c
-To: Julian Braha <julianbraha@gmail.com>
-Cc: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com, 
- simona@ffwll.ch, linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4FEDF10E6C5;
+	Thu,  3 Dec 2026 21:39:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D3D510E51C
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 21:39:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 06998408B2;
+ Thu,  3 Dec 2026 21:39:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2131F0092C;
+ Thu,  3 Dec 2026 21:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796333989;
+ bh=16DXNNsrBP01S/GniP3JOZvaLhKXJp1FVFZDau81fRc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=A2anQtptC2nRFF6Lf1f+oo3Frr7SBeIsJRAoskgCt8XKwwmWnxuf8bqcdA6gOZzoZ
+ QjLF9/vFMeyShqzZTwQs/BO94eIiA6KLs0XBu37G1CffMQQ6l9aPnCUZCUdWDM19A0
+ dXfUuYv0H8h3UZ4XT+j9uvC/M+pvpdTB1o+HomgIG6aWuFpBvsBApoUCxyPfOuCA1n
+ 9eXxTGkl2zHzmN4PsBgszgJoGS5eJldL9gnNucmQBFYCsnl8g6YKr9sHC4Aa0bwpOt
+ 8CQVymLpumCLYALotdRjtKfQjdlkLK3/Z990z9eqUX/nIu664NkxdbUYePDF2p2ztx
+ TVEKms/c/1uXQ==
+Message-ID: <sashiko-outbox-248706@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/virtio: Reset device before deleting virtqueues on
+ init failure
+To: "Yuho Choi" <oss.patchbox@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261203212127.2147347-2-oss.patchbox@gmail.com>
+References: <20261203212127.2147347-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 21:39:49 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,125 +49,58 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Reviewed and applied.  Thanks!
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/virtio: redundant double virtio_reset_device() in
+  virtio_gpu_init()
+--
 
-Alex
+commit 4d07ab1dc65a97542b38fd22d37c228f75391c94
+Author: Yuho Choi <oss.patchbox@gmail.com>
 
-On Wed, Dec 2, 2026 at 4:23=E2=80=AFPM Julian Braha <julianbraha@gmail.com>=
- wrote:
->
-> Commit 0d055f09e121 ("drm/amdgpu: drop navi reg init functions") removed
-> several other navi register init files, but seems to have accidentally
-> missed this file:
->     drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
->
-> It is not referenced in any Makefiles and not included by any other
-> C source files, making it dead code. Let's remove it.
->
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
->  .../amd/amdgpu/dimgrey_cavefish_reg_init.c    | 54 -------------------
->  1 file changed, 54 deletions(-)
->  delete mode 100644 drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.=
-c
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c b/dri=
-vers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
-> deleted file mode 100644
-> index e9f177e9e3cf..000000000000
-> --- a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
-> +++ /dev/null
-> @@ -1,54 +0,0 @@
-> -/*
-> - * Copyright 2020 Advanced Micro Devices, Inc.
-> - *
-> - * Permission is hereby granted, free of charge, to any person obtaining=
- a
-> - * copy of this software and associated documentation files (the "Softwa=
-re"),
-> - * to deal in the Software without restriction, including without limita=
-tion
-> - * the rights to use, copy, modify, merge, publish, distribute, sublicen=
-se,
-> - * and/or sell copies of the Software, and to permit persons to whom the
-> - * Software is furnished to do so, subject to the following conditions:
-> - *
-> - * The above copyright notice and this permission notice shall be includ=
-ed in
-> - * all copies or substantial portions of the Software.
-> - *
-> - * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRE=
-SS OR
-> - * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILI=
-TY,
-> - * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SH=
-ALL
-> - * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES=
- OR
-> - * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-> - * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-> - * OTHER DEALINGS IN THE SOFTWARE.
-> - *
-> - */
-> -#include "amdgpu.h"
-> -#include "nv.h"
-> -
-> -#include "soc15_common.h"
-> -#include "soc15_hw_ip.h"
-> -#include "dimgrey_cavefish_ip_offset.h"
-> -
-> -int dimgrey_cavefish_reg_base_init(struct amdgpu_device *adev)
-> -{
-> -       /* HW has more IP blocks,  only initialize the block needed by dr=
-iver */
-> -       uint32_t i;
-> -       for (i =3D 0 ; i < MAX_INSTANCE ; ++i) {
-> -               adev->reg_offset[GC_HWIP][i] =3D (uint32_t *)(&(GC_BASE.i=
-nstance[i]));
-> -               adev->reg_offset[HDP_HWIP][i] =3D (uint32_t *)(&(HDP_BASE=
-.instance[i]));
-> -               adev->reg_offset[MMHUB_HWIP][i] =3D (uint32_t *)(&(MMHUB_=
-BASE.instance[i]));
-> -               adev->reg_offset[ATHUB_HWIP][i] =3D (uint32_t *)(&(ATHUB_=
-BASE.instance[i]));
-> -               adev->reg_offset[NBIO_HWIP][i] =3D (uint32_t *)(&(NBIO_BA=
-SE.instance[i]));
-> -               adev->reg_offset[MP0_HWIP][i] =3D (uint32_t *)(&(MP0_BASE=
-.instance[i]));
-> -               adev->reg_offset[MP1_HWIP][i] =3D (uint32_t *)(&(MP1_BASE=
-.instance[i]));
-> -               adev->reg_offset[VCN_HWIP][i] =3D (uint32_t *)(&(VCN0_BAS=
-E.instance[i]));
-> -               adev->reg_offset[DF_HWIP][i] =3D (uint32_t *)(&(DF_BASE.i=
-nstance[i]));
-> -               adev->reg_offset[DCE_HWIP][i] =3D (uint32_t *)(&(DCN_BASE=
-.instance[i]));
-> -               adev->reg_offset[OSSSYS_HWIP][i] =3D (uint32_t *)(&(OSSSY=
-S_BASE.instance[i]));
-> -               adev->reg_offset[SDMA0_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
-E.instance[i]));
-> -               adev->reg_offset[SDMA1_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
-E.instance[i]));
-> -               adev->reg_offset[SDMA2_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
-E.instance[i]));
-> -               adev->reg_offset[SDMA3_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
-E.instance[i]));
-> -               adev->reg_offset[SMUIO_HWIP][i] =3D (uint32_t *)(&(SMUIO_=
-BASE.instance[i]));
-> -               adev->reg_offset[THM_HWIP][i] =3D (uint32_t *)(&(THM_BASE=
-.instance[i]));
-> -       }
-> -       return 0;
-> -}
-> --
-> 2.56.0
->
+drm/virtio: Reset device before deleting virtqueues on init failure
+
+This commit adds a virtio_reset_device() call in the err_vbufs error path
+of virtio_gpu_init() so the device is reset before deleting virtqueues when
+virtio_gpu_alloc_vbufs() or virtio_gpu_modeset_init() fails.
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virti=
+o/virtgpu_kms.c
+> index 1d4d3bf46a202..c729545e41f52 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+> @@ -326,6 +326,7 @@ int virtio_gpu_init(struct virtio_device *vdev, struc=
+t drm_device *dev)
+>  err_scanouts:
+>  	virtio_gpu_free_vbufs(vgdev);
+>  err_vbufs:
+> +	virtio_reset_device(vgdev->vdev);
+>  	vgdev->vdev->config->del_vqs(vgdev->vdev);
+>  err_vqs:
+>  	dev->dev_private =3D NULL;
+
+[Severity: Low]
+Does the err_reset_device unwind path now call virtio_reset_device() twice?
+
+When waiting for display info times out, virtio_gpu_init() jumps to
+err_reset_device, calls virtio_reset_device(), and falls through into
+err_vbufs to reset the device again before del_vqs().  The second call
+repeats the transport reset and virtio_synchronize_cbs() unnecessarily.
+
+Skipping the second virtio_reset_device() on the err_reset_device path by
+jumping directly to del_vqs() after virtio_gpu_free_vbufs() would avoid
+the redundant reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203212127.2147=
+347-2-oss.patchbox@gmail.com?part=3D1
