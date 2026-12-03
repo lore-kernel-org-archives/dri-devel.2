@@ -2,63 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64856606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA9E606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=RV80iU/M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6LtDsOF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C5F9410E3AC;
-	Thu,  3 Dec 2026 10:09:26 +0000 (UTC)
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0631010E556;
- Thu,  3 Dec 2026 10:09:20 +0000 (UTC)
-Received: from smtp202.mailbox.org (smtp202.mailbox.org
- [IPv6:2001:67c:2050:b231:465::202])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jg9Md56WrzMlmv;
- Thu, 03 Dec 2026 11:09:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1796292557; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=yUukD4GzgRxJedTQMUNTCikHhvYKpATIIiLMRx6pnSY=;
- b=RV80iU/MYME0MXoolqjxnv0NZl55sidqJxTHGJou6C3r2/gP+4rZ2+w+Bar9YI8xhLRt0g
- HGE4A31hfjsiWlYsgWxCj2RvBW3uWQE/cyv4ZaW6aCFNXgtE4t5y94GOP1N3zuhghyccpC
- GFQEdGR79wikt0EoqaJyNERLYcUeIBhmm80P5MVbVnsZm97oqbOLy0M5E1DRcWRHwplLkd
- dtJRaxIdRTj60pQMBKir+vpNFJjRKWwpo2MC9NSnqePse0NmYU4nFxpTwcjtjtcnsWvwYS
- lFr+HnA5n8esBpd8sLw69w2en/Pia8EE/iQD+WfrYKD4q5q+uUScTwpQs+PFQA==
-Message-ID: <944048822422e000f5af5abbb04797dd3159e763.camel@mailbox.org>
-Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
-From: Philipp Stanner <phasta@mailbox.org>
-To: Philipp Stanner <phasta@kernel.org>, Sumit Semwal
- <sumit.semwal@linaro.org>,  Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Alex Deucher <alexander.deucher@amd.com>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Matthew Brost	
- <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, Tvrtko
- Ursulin <tvrtko.ursulin@igalia.com>,  Pierre-Eric Pelloux-Prayer
- <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
- <shahyan.soltani@amd.com>, Ruslan Vagner	 <rusya92266@gmail.com>, "Mario
- Limonciello (AMD)" <superm1@kernel.org>,  Gustavo Padovan
- <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org
-Date: Thu, 03 Dec 2026 11:09:14 +0100
-In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9AD810E616;
+	Thu,  3 Dec 2026 10:10:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B28D210E556
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:09:58 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B031E6129F;
+ Thu,  3 Dec 2026 10:09:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D531F00893;
+ Thu,  3 Dec 2026 10:09:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796292597;
+ bh=EHwh6GxQQPeSXbB0UqMLFghQGfjfmYUnXQeT19VKtl4=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=M6LtDsOFu4bVoOONHtzqo7XBkYRqoHToH0MmMtQ0Db9Ml4D+pJbzkoMmPYg4Jmu/S
+ tsZEKGXzxLU9pNdJ9r4x1ShJ4nClvGGAuvdDqqRtd+J2q6ZTG78NWFfX6DoA9fRgwh
+ 96X5BGekjV2dhC3LBmuzChWi4tjUPgZbaAPoQwpbID1YPr6vAk+uPbvgE2IhAJnaM4
+ a8dDJasybarK+IPNSLWIPCNYSx8ezOwevBaZl4+x/r0mT7WbDfrHZcQFr4pm452xWA
+ jkCdhTAKffYP9rbVUGlhH+dOOrC1kBYWQajfDY920DuovR9bwFt1xsn+5D2sTzcRbb
+ QOOKJAUI2sQ+A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org,
+ kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator
+ for host-shared memory
+In-Reply-To: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Thu, 03 Dec 2026 15:39:42 +0530
+Message-ID: <yq5aik1a3cbd.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: 46c27bc70423857f83d
-X-MBO-RS-META: e8i64qkpjgep7nxzqrqr6jmedc5m8ces
+Content-Type: text/plain
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,41 +78,44 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 2026-12-01 at 10:17 +0100, Philipp Stanner wrote:
-> Changes in v2:
-> =C2=A0 - Expand commit messages. (Tvrtko)
-> =C2=A0 - Avoid "hotfix" rhetoric. (Danilo)
->=20
-> I propose stuffing these hotfixes into the stable kernel / misc-fixes
-> while we move on on misc-next with a more proper solution. I'll post a
-> series for that soonish, too.
->=20
-> P.
->=20
-> Philipp Stanner (3):
-> =C2=A0 dma-buf: dma-fence: Fix timestamp misordering
-> =C2=A0 drm/sched: Prevent overwrite of non-existing timestamp
-> =C2=A0 drm/amdgpu: Fix timestamp misordering
->=20
-> =C2=A0drivers/dma-buf/dma-fence.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 9 +++++++++
-> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |=C2=A0 4 ++--
-> =C2=A0drivers/gpu/drm/scheduler/sched_main.c=C2=A0 | 15 +++++++++++++--
-> =C2=A0include/linux/dma-fence.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 6 +++++-
-> =C2=A04 files changed, 29 insertions(+), 5 deletions(-)
+Hi Dave,
 
+Dave Hansen <dave.hansen@intel.com> writes:
 
-Applied to drm-misc-fixes
+> On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+>> This series tightens the alignment requirements for buffers that are shared
+>> between confidential-computing guests and the host, and adds a common
+>> allocator for host-shared memory.
+>
+> Thanks for splitting things out. So, serious question here: Have you,
+> Aneesh, the human, gone and looked through this series?
+>
+> Because, I suspect that you want me, Dave, the human to go through
+> these.
+>
+> There's already quite an asymmetry between submitter bandwidth and
+> reviewer bandwidth. If you're not looking at these, in detail, before
+> they go out the door but you expect me to do so, I'm not sure wor that
+> could possible work.
 
-Thx guys
-P.
+Yes, I wrote this series. I used Codex to improve the grammar in commit
+messages and code comments, and as an additional check when reviewing
+changes I made.
+
+This is v11 of the series and incorporates feedback from earlier
+reviews. It has evolved through those discussions and is not an entirely
+new series.
+
+Was there a particular change, comment, or commit message that prompted
+your concern? 
+
+-aneesh
+
