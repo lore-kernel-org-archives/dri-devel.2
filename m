@@ -2,140 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77995606A32F
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964B0606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RMAqTH5A;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=brNuFnEw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E/cCD5J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D0B2111234F;
-	Thu,  3 Dec 2026 09:25:37 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E02A10E555
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:25:26 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B36kbG91388697
- for <dri-devel@lists.freedesktop.org>; Thu, 3 Dec 2026 09:25:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=; b=RMAqTH5AQRarHRur
- zINVIMvL4Dlf/TeJ6uKHx8WY3N2J9v/hdCQo86xRSMQbsrs09MKDew6yYBtcSt+W
- n4+eJI4tgkwrrl+xrAZli+4Funk44h4Rxgw1q0IfXlt7pVcvNsm+Jh7JkMQ+rVR0
- nLyfj7FQ934Q3AOrotq8DbjvL440ZxGfbIp0SmO9ib13O8DmzCWatVEsUfuinRi7
- 64Q0L24Cjil+dRhT0IyTIR81SoWor/3DizQEKSo6t7IIuw/8x81RnenCzdmX8993
- qq7i5Wf9d8trBhq1kWG6UsLlnY2iK7faapNxiv6T/x0Lj+mhv5ahyz5rXCuSj1D7
- lHcXuA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3f28me3-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 09:25:25 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b41e8c1ac0so7663497a91.2
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 01:25:25 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 067BB10E497;
+	Thu,  3 Dec 2026 09:27:07 +0000 (UTC)
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
+ [74.125.82.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D578610E51E
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:27:00 +0000 (UTC)
+Received: by mail-dy1-f169.google.com with SMTP id
+ 5a478bee46e88-38747f42472so372712eec.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 01:27:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796290020; cv=none;
+ d=google.com; s=arc-20260327;
+ b=WoiGj08StqL1fplfWEeMA/8/sjHPz2w4wk9OQtwprXF/sITf5+WytlHOum2qx0iVs1
+ F7kHbq+PWaaUe4+ZZ5jU6DUABDl74RdrO4TGfGbChz4s36Vuuq/fbsgRAIIGZQi2Immn
+ KEjlhvOgscjzBFqrht7Go1RGEe25XhzW3X6zMDnPaYj05upkKUNWa5KqnB9p+ZmDqh7a
+ ZpVSEo+yCqu/epo6jyKG+y0vUiHW5BVnLKAwx/Kbp/I9mgxRtgEE45i2GkZW3hRSUY8B
+ ys0wQqXK5PgXfnPrFsLYOrAAToD0cUdZ1pLmbHcJ+IMqYgX+CeQGee2U1q6BFZ3hCo0w
+ uFYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=YodXR63cVU66ElhGplNc3gWs+ySIlGQ3VPIl9gLdx+Q=;
+ fh=QS8vIBaoktiYt9WWDTABzrFQhZ+2gelIUDkOLL8O6zs=;
+ b=mqzlhtcvEnLspLJm9A/Y1jrRr5r4o8rudFwcOpkd+QipnOP0g1f1V+ks999RjP4O/K
+ XVyH1pYGWDd2ZY6YuF97+pY3lS5AT2wpcRvPYp9/jTbrWUoM9NH4Hx4xgPjhAQwoDzIC
+ Jg8ZHS9obUe29v4N37naH08Y4w6KFJFPi/S6fXVabe2pL23pNH6Z59Tvjk2a0LRnEETJ
+ GNZ7tSmqv7EiH8lEwox4yAeBMvcHm3zB+vn8oodnphO3yvwgVCSl7Nc+j/USax94nwKX
+ 9REemD3KpVLeWnMk0ibO9T5zaMT6PP0O5kLilaJuC0k0bm057P9KIHU3b4zXhI17unPk
+ hbvA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796289925; x=1796894725;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=;
- b=brNuFnEw7u/UUhz1fBZPnCwf9J6tqMBHQr2s0jDnvh2S6Hc9zWIQuEdbJJ2JSnWf2a
- 1W8RDVbIcGrIuvucPwkMvlxb8WJFnLFxUejcPT+IRQI1lzucQl/jcejhaYOjon9tvscp
- lF8hzvl2Ebli7bFaGS7CAEZnSrlc8CgImVHBWQn4hliUXGnQPR0ZDcP88MPda3/y6n5F
- 317UQiRq9XEO10stfzOSEQL3Gq1DYRYepLG+645CI4svRtvE+dRiebEBu6IS/QdANJRe
- 5m4GK3O7wxkSsTJAwJz+Naphev/NMiyaDXmgcfMvor9SyYFEEBUZbrIUSB98TlUn0qoo
- Etkg==
+ d=gmail.com; s=20260707; t=1796290020; x=1796894820; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YodXR63cVU66ElhGplNc3gWs+ySIlGQ3VPIl9gLdx+Q=;
+ b=0E/cCD5Js0UmsJpuQ9gTfKhb7Ky6PTjtCtPCrLeDIJduzDnE6frBjrc9qHStYHKRFH
+ h6V+f0L4B/l7vuHZNqooioxXA0yPs+qZk9LUsmuYVleyLWEG333nEYVSPtp4a+vaGbET
+ aYh86cxiVwoI6puODyTM1UUU9ZALoG4m4MWxDrJzdv/ljR2jq3JzBec3ZbAlAaFYP/lh
+ lSr/EmNJWJsZWv50EySyMCM3ZlW/mkxbQunB/AMTYgkkc/+M7pscXjO6ivofeftByDd2
+ 8I0qGS6PF3mszFfc4JCJ6Xvw+xraR04xpJEp250e80YgUfTN1ipmEj58Au6jyLw2VXft
+ MWlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796289925; x=1796894725;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=NpE89BCFasAITBqL2KiV+rct8SXaMoxjSlcqCGKD0cY=;
- b=DgF3SH6NrVsoFZ1pUbyX6VT2fnX5eI5QC/ZNJJu7LzPtHfXTvIm+9ljUuoivfap/d2
- d5jCZc9xOWHhoTuC8ayASzr3HnEXv2I5bGYNvAaq81kbZ6ZeODf6Qw8qwRiej+hUWlwf
- tha/bxlXvldHHO6+soC1N7NW552msT224pxRx2Ehobqwot+oBf0IzcsvYIcpqpYyWRPL
- E3tLA5uVpWeYwadLp4QGl7kJ9hHKEqgPOaewhuxssd7QYCDfmIcAWjzs3mKgoj9qLb8j
- wjei45YgvVLNthmA9VVB2GZ15YKTqAsjZyGwDMZQ1qtNX3HbmWzf4cfVvirq2Kw5oAqP
- 70mA==
+ d=1e100.net; s=20260707; t=1796290020; x=1796894820;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=YodXR63cVU66ElhGplNc3gWs+ySIlGQ3VPIl9gLdx+Q=;
+ b=mSwvkU/rJ3LQu0hmrOEw7b57SKa52Zwv6RLyXO0Tvh06eavDvSsoPKFE6q2WHojZlU
+ TcB+eo2SETjHf61qVP0OkZCS9f6oA+uc6zPbbum7nBDcMrLD28ySJmmLpDVwZb/HVFDn
+ es17N5JpjWRYY1R/9LXaXTwOmLXQgJNwRT6OR0wiJ7U86LgRb08Xd8m40MmDZUCX2fpa
+ OvDcq4Io186n5Z9aq5JgBk3Y00dazIrIJDXTAcv1BydXWyquagX3f5+VSv6c2Fbx6O9z
+ PVjXi3bAg6gcEA0Gw7T28nspPIbjTlu68tGKMr+l8KhtemQimtp2XagdCGqri0Zv7scP
+ s+sA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHoyVvzldiVuGheE3VdqNCNvXHKu56qUSZ4I0F/J6sLPSEZOR6M4fOSfQZXB0Ltjbxl/WU50nGQ2Hw=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8qSTu2ERSjjNMyOT4bA9VnPWL0GFV3tzqT/WkNCKuk0qFMlto1
- 5NSEaTnihxGoGmAivyRK/kCg/h0RZY+Kxsjnqq6wBfsxBStFXvw8q16MTZmN3CUsqacAqmn1U5n
- EmoATRvS+y+rHIxXT88Z6e2GPLiPKqXI2D4eS+7PjR1qSGsAH6u2ix4JEAo80sQV+YAHriek=
-X-Gm-Gg: AZFdTZekHIx+q2fOWo2o9E36B4a1lP1bgNJAshjiraYpsLkMpjObZupDaNsIQpQfDA7
- euLY3clDGkfFB6EnXXBhVoMaVrhdJ/owMzygiTWAjskx3YdLjzRkVm06cRTaWGapJCtMszvaH64
- momdjHhcf9zbhioCBRJsQGjEcqztSAYuBKmOK74+bRR8zQFW2Z9mCo/06lpVAJJd/8zwM1e2/Rb
- QOiFMbobIh56ZfNGP9UVLgsGOa8S3/vGL+8AIXbTwDsSNEDTvekSqE+Hgy2DlmF3rru3w7w7hg5
- D+dGVChGaT0rZZbZRVcZTVo6QW/zrSXsWeG6MXICE7lbLRfdAZPXBvyIzc1/ZZkiJDax2Yoc/1n
- izOXnB3qqtwnTWP6Jf5UpodG7wdmSySRGJNjr97YrgY6qS7NIzIZv+lWjCqFXvauUtKBfuplITT
- A=
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id
- 98e67ed59e1d1-3b41c9758d8mr46360377a91.49.1796289924616; 
- Thu, 03 Dec 2026 01:25:24 -0800 (PST)
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id
- 98e67ed59e1d1-3b41c9758d8mr46360366a91.49.1796289924158; 
- Thu, 03 Dec 2026 01:25:24 -0800 (PST)
-Received: from [10.64.69.173] ([114.94.8.21]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c78769b4sm3453437a91.10.2026.12.03.01.25.19
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 01:25:23 -0800 (PST)
-Message-ID: <89b1c1fb-0d2b-48d8-b6cd-0b736f40829a@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 17:25:15 +0800
+ AL+hErED+GID1ORmgAXaroYcu7Bvl039R3SFh2xAA1g7egR5zP540YSvASF3ubbDpFYIMalKpZdBWgoTn4w=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8XaxXqn/FqBnP1zLVwf59Q0l7My80YITyscYOvMRxKWVnqsz6w
+ Rbf2RXPMvewRdtFJtLeyMXPteOBU1/kCmbgwogr7IvlxF9sPe7D5ADQZNDXNY0anKW64Fb+Cosx
+ H5T+3WZzGIx4XtmKjvPl/HdjFcf7cJKQ=
+X-Gm-Gg: AZFdTZep/RUKWQF+dsBaq+1bfa+euAmvFHNf1zDdX00+8sQu62E0uC/X60LO+ejHvcR
+ Zs06D3BHGd+OG8pd0aE2xqUiIovqcZhcMLn+d+8Hzi9ZFMHMMZ3TuomMcVX65TZnjcS2plgPYtn
+ Nwag8M3GJLsRneuDSatzdGBuTZ4xuBdfRXERurmuBCaz7n74f4sY4qDappaLyIoOqM2dGxbzChP
+ 5+APmM5SHptvxgORQgezBc1f5nrJQk+/ME3rz1OcNlR0nuQxcgO9PhV5kMUokF8/FqjNUXOylLB
+ pC+JhLYOsreHszuhLHbvu7FPHi5+6scSlwVC0Ajj4VAtOk2O6VxdQaY75UuI2RlG/k1i/HilnKj
+ /UyGK8hu68m03yJJ+ZMfjnqS3q0CVlrteqQDdxbuUZUVMMf02WzcsP7GTi4gj1zt3wMCazQ==
+X-Received: by 2002:a05:7023:e41:10b0:1b5:43f6:74ee with SMTP id
+ a92af1059eb24-1b5567c1250mr37965581c88.1.1796290019859; Thu, 03 Dec 2026
+ 01:26:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/29] drm/msm/dp: Add MST support for MSM chipsets
-To: Joonhoe Kim <26rote@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jessica Zhang <jesszhan0024@gmail.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com>
- <20261119115405.162-1-26rote@gmail.com>
-Content-Language: en-US
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-In-Reply-To: <20261119115405.162-1-26rote@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNyBTYWx0ZWRfX/EF//u/ZhINq
- BYcSJ8q8hyRXeeagXgeDj6XM8XFvzd0w3BBDr0BaOeZiyKCRjIb50zsRFJr964t+YoADnXJ/YW7
- EjbWewPDOeRhr5B9uW/ReDkH3iwvEQhxgCPGE2xPGHpx6D1HOFiscbuCWWz6JOkuFU2UHxl+oAz
- 0jM8gxatyewqWAiyVC3plaepfYw/WGNX8f+JkEjam9qtN/xJbcBVOnG20zcek+bSMorZpT6hy7K
- RVdcA4z6YCB7V1iwt8ErxK/6QtuwALcApovegbRNMgamx2tsBHFRf2EdXecEjq0enmNaVUavi4y
- RU7Z8dpfuYH9t6yD5iHEM4/ddeJcuwilERNtEy61fyOvRosdcTCKHer1eQZaT0iwLgETxuhiqoP
- l32fanAStA/m/wnELfLOWkOmV7MtVSnuHAxlPUBO6RvcTt1vx47nIkSiNlXiPmcPFgitCiC8lZW
- Rt8qcqsprNAJ9V3dvDA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNyBTYWx0ZWRfX4vDCqkHJVF3w
- eegVLJE+dZcdCPZG+88K+2tn8PM3gAlqw/WCicIa9Db6tEM1tA60untUjfPz/K92v83Zas2QvAp
- KUhwidCuHJ/QjTi36fmn2XAoNsMX8xc=
-X-Proofpoint-ORIG-GUID: uJ7sQZCQmiYjQ1JQFkvDzmscgqOFCRn4
-X-Proofpoint-GUID: uJ7sQZCQmiYjQ1JQFkvDzmscgqOFCRn4
-X-Authority-Analysis: v=2.4 cv=QYPzLcbv c=1 sm=1 tr=0 ts=6b113585 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=tjF9TaR5AAAA:20 a=9gQGNQpYfaYpqJksAOYA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030037
+References: <20261030-etnaviv-rpm-reset-v1-1-f45761846329@baylibre.com>
+In-Reply-To: <20261030-etnaviv-rpm-reset-v1-1-f45761846329@baylibre.com>
+From: Christian Gmeiner <christian.gmeiner@gmail.com>
+Date: Thu, 3 Dec 2026 10:26:48 +0100
+X-Gm-Features: Aa3M54oJ4_VVZt5tCQH7xAok5s8bPbSLgsbBsXaKlTwJTEJOq9TOhkaA5XprgWM
+Message-ID: <CAH9NwWdwAtfCBwW=O4TcD8vNaOmLzHacW__ccq5CnGxdX73KwA@mail.gmail.com>
+Subject: Re: [PATCH] drm/etnaviv: hold the core in reset while runtime
+ suspended
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Lucas Stach <l.stach@pengutronix.de>,
+ Russell King <linux+etnaviv@armlinux.org.uk>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Simon Lenain <simon.lenain@thalesgroup.com>, 
+ LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>,
+ Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+ etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -147,70 +106,234 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Jerome,
 
+Thanks for the patch!
 
-On 11/19/2026 7:54 PM, Joonhoe Kim wrote:
-> On Thu, 19 Nov 2026, Yongxing Mou wrote:
->> Add support for Multi-stream transport for MSM chipsets that allow
->> a single instance of DP controller to send multiple streams.
-> 
-> Hi Yongxing,
-> 
-> On v7 I reported that s2idle hangs on resume with MST active, and you
-> said I could send the fix. I will not have time to follow it up as a
-> separate patch, so here it is for you to take into the series if it is
-> useful.
-> 
-> The series never calls drm_dp_mst_topology_mgr_suspend() or
-> drm_dp_mst_topology_mgr_resume(). While MST is active the link is kept
-> up after the last stream is disabled, so system suspend powers the
-> controller down with link_ready still set; on resume the first stream
-> enable skips link training, and the payload table write hangs retrying
-> AUX over a link that is down.
-> 
-> The fix suspends the topology manager and takes the link down before the
-> controller is suspended, and on resume initializes the PHY again and
-> resumes the topology manager (turning MST off with a hotplug event if
-> the branch device is gone). The version on top of v7 of this series is
-> here:
-> 
-> https://github.com/joonhoekim/tb323fu-linux/blob/0e73bc96d65386bee31cc003f2e76a2e9623f631/kernel/patches/0202-drm-msm-dp-suspend-and-resume-the-MST-topology-acros.patch
-> 
-> With it, a Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with two displays on
-> an MST hub resumed from s2idle 3 times out of 3. On v9,
-> msm_dp_display_unprepare() should move into the patch's
-> msm_dp_mst_suspend() and run under mst_lock, as
-> msm_dp_mst_stream_post_disable() holds that lock when it calls it. If
-> post_disable starts taking the link down after the last stream
-> (Sashiko's comment on 18/29), only the topology manager suspend/resume
-> part is still needed. Feel free to take it under your own name or keep
-> my authorship.
-> 
-> Thanks,
-> Joonhoe Kim
-Hi Joonhoe,
+> The reset is asserted at probe and released once, in etnaviv_gpu_init(),
+> and is never asserted again. Runtime suspend only stops the clocks, and the
+> power domain may then cut power to the core. On the next runtime resume,
+> the domain powers the core up again while the reset is still deasserted.
+>
+> On the Amlogic A311D NPU, the power domain lifts isolation on a core that
+> is out of reset, which locks up the SoC on the first runtime resume after
+> a runtime suspend. Toggling the reset again solves the problem.
+>
+> From an existing comment in the driver, the reset must be deasserted with
+> the clock running, so handle it together with the clocks. Rename the clock
+> helpers accordingly, as they now handle the reset as well. This way the
+> reset is properly handled whether or not CONFIG_PM is enabled.
+>
+> Fixes: 6bde14ba5f7e ("drm/etnaviv: add optional reset support")
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> ---
+> This was found while running the MobileNetV1 demo with Teflon on the
+> Khadas VIM3 (Amlogic A311D).
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 64 +++++++++++++++--------------------
+>  1 file changed, 28 insertions(+), 36 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> index e75dab5e407d..b372f454f676 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> @@ -175,29 +175,6 @@ int etnaviv_gpu_get_param(struct etnaviv_gpu *gpu, u32 param, u64 *value)
+>         return 0;
+>  }
+>
+> -static int etnaviv_gpu_reset_deassert(struct etnaviv_gpu *gpu)
+> -{
+> -       int ret;
+> -
+> -       /*
+> -        * 32 core clock cycles (slowest clock) required before deassertion
+> -        * 1 microsecond might match all implementations without computation
+> -        */
+> -       usleep_range(1, 2);
+> -
+> -       ret = reset_control_deassert(gpu->rst);
+> -       if (ret)
+> -               return ret;
+> -
+> -       /*
+> -        * 128 core clock cycles (slowest clock) required before any activity on AHB
+> -        * 1 microsecond might match all implementations without computation
+> -        */
+> -       usleep_range(1, 2);
+> -
+> -       return 0;
+> -}
+> -
+>  static inline bool etnaviv_is_model_rev(struct etnaviv_gpu *gpu, u32 model, u32 revision)
+>  {
+>         return gpu->identity.model == model &&
+> @@ -842,12 +819,6 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+>                 goto pm_put;
+>         }
+>
+> -       ret = etnaviv_gpu_reset_deassert(gpu);
+> -       if (ret) {
+> -               dev_err(gpu->dev, "GPU reset deassert failed\n");
+> -               goto fail;
+> -       }
+> -
+>         etnaviv_hw_identify(gpu);
+>
+>         if (gpu->identity.model == 0) {
+> @@ -1649,7 +1620,7 @@ static irqreturn_t irq_handler(int irq, void *data)
+>         return ret;
+>  }
+>
+> -static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+> +static int etnaviv_gpu_clk_rst_enable(struct etnaviv_gpu *gpu)
 
-Thanks a lot for your test and the patch. I can confirm it fixes the 
-s2idle resume hang with MST active, and I will include it in v10. And 
-will keep you as the author with your Signed-off-by.
+I am not a big fan of this rename. etnaviv_gpu_clk_rst_enable(..)
+reads now like "enable the reset",
+but it does the opposite.
 
-Compared with v7, which your patch is based on, v10 changes when
-msm_dp_display_unprepare() is called: the post_disable of the last MST
-stream on the topology now calls it, so the link is already down by the
-time the DP device suspends. The suspend path therefore no longer needs
-to call msm_dp_display_unprepare() and only suspends/resumes the
-topology manager, handling the PHY around it.
+Can you drop the whole _rst rename thing?
 
-Once v10 is out, any further comments or testing on your side would be
-very welcome.
+>  {
+>         int ret;
+>
+> @@ -1669,8 +1640,26 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+>         if (ret)
+>                 goto disable_clk_core;
+>
+> +       /*
+> +        * 32 core clock cycles (slowest clock) required before deassertion
+> +        * 1 microsecond might match all implementations without computation
+> +        */
+> +       usleep_range(1, 2);
+> +
+> +       ret = reset_control_deassert(gpu->rst);
+> +       if (ret)
+> +               goto disable_clk_shader;
+> +
+> +       /*
+> +        * 128 core clock cycles (slowest clock) required before any activity on AHB
+> +        * 1 microsecond might match all implementations without computation
+> +        */
+> +       usleep_range(1, 2);
+> +
+>         return 0;
+>
+> +disable_clk_shader:
+> +       clk_disable_unprepare(gpu->clk_shader);
+>  disable_clk_core:
+>         clk_disable_unprepare(gpu->clk_core);
+>  disable_clk_bus:
+> @@ -1681,8 +1670,11 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+>         return ret;
+>  }
+>
+> -static int etnaviv_gpu_clk_disable(struct etnaviv_gpu *gpu)
+> +static int etnaviv_gpu_clk_rst_disable(struct etnaviv_gpu *gpu)
+>  {
+> +       /* The core may lose power: keep it in reset until it is clocked again */
+> +       reset_control_assert(gpu->rst);
+> +
+>         clk_disable_unprepare(gpu->clk_shader);
+>         clk_disable_unprepare(gpu->clk_core);
+>         clk_disable_unprepare(gpu->clk_bus);
+> @@ -1817,7 +1809,7 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
+>                 goto out_workqueue;
+>
+>         if (!IS_ENABLED(CONFIG_PM)) {
+> -               ret = etnaviv_gpu_clk_enable(gpu);
+> +               ret = etnaviv_gpu_clk_rst_enable(gpu);
+>                 if (ret < 0)
+>                         goto out_sched;
+>         }
+> @@ -1863,7 +1855,7 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+>                 pm_runtime_put_sync_suspend(gpu->dev);
+>         } else {
+>                 etnaviv_gpu_hw_suspend(gpu);
+> -               etnaviv_gpu_clk_disable(gpu);
+> +               etnaviv_gpu_clk_rst_disable(gpu);
+>         }
+>
+>         if (gpu->mmu_context)
+> @@ -2013,7 +2005,7 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
+>
+>         gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+>
+> -       return etnaviv_gpu_clk_disable(gpu);
+> +       return etnaviv_gpu_clk_rst_disable(gpu);
+>  }
+>
+>  static int etnaviv_gpu_rpm_resume(struct device *dev)
+> @@ -2021,7 +2013,7 @@ static int etnaviv_gpu_rpm_resume(struct device *dev)
+>         struct etnaviv_gpu *gpu = dev_get_drvdata(dev);
+>         int ret;
+>
+> -       ret = etnaviv_gpu_clk_enable(gpu);
+> +       ret = etnaviv_gpu_clk_rst_enable(gpu);
+>         if (ret)
+>                 return ret;
+>
+> @@ -2029,7 +2021,7 @@ static int etnaviv_gpu_rpm_resume(struct device *dev)
+>         if (gpu->state == ETNA_GPU_STATE_IDENTIFIED) {
+>                 ret = etnaviv_gpu_hw_resume(gpu);
+>                 if (ret) {
+> -                       etnaviv_gpu_clk_disable(gpu);
+> +                       etnaviv_gpu_clk_rst_disable(gpu);
+>                         return ret;
+>                 }
+>         }
+>
 
-Thanks,
-Yongxing
+We could also keep etnaviv_gpu_reset_deassert(..) and do the following:
+
+static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+{
+        ...
+        ret = clk_prepare_enable(gpu->clk_shader);
+        if (ret)
+                goto disable_clk_core;
+
+        ret = etnaviv_gpu_reset_deassert(gpu);
+        if (ret) {
+                dev_err(gpu->dev, "GPU reset deassert failed\n");
+                goto disable_clk_shader;
+        }
+
+        return 0;
+
+disable_clk_shader:
+        clk_disable_unprepare(gpu->clk_shader);
+disable_clk_core:
+        ...
+}
+
+and
+
+static int etnaviv_gpu_clk_disable(struct etnaviv_gpu *gpu)
+{
+        int ret;
+
+        /* The core may lose power: keep it in reset until it is
+clocked again */
+        ret = reset_control_assert(gpu->rst);
+        if (ret)
+                dev_err(gpu->dev, "GPU reset assert failed: %d\n", ret);
+
+        clk_disable_unprepare(gpu->clk_shader);
+        ...
+        return 0;
+}
+
+-- 
+greets
+--
+Christian Gmeiner, MSc
+
+https://christian-gmeiner.info/privacypolicy
