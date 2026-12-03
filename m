@@ -2,77 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8D7606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 05:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49A4606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 05:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roURFabx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qWz/52/6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5700A10E1AF;
-	Thu,  3 Dec 2026 05:10:30 +0000 (UTC)
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
- [209.85.210.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 53B0E10E16E
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 05:10:23 +0000 (UTC)
-Received: by mail-pf1-f172.google.com with SMTP id
- d2e1a72fcca58-8b600fae14dso5457729b3a.2
- for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 21:10:23 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 559C310E195;
+	Thu,  3 Dec 2026 05:10:32 +0000 (UTC)
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
+ [209.85.210.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8249F10E195
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 05:10:26 +0000 (UTC)
+Received: by mail-pf1-f179.google.com with SMTP id
+ d2e1a72fcca58-8b68e59ab33so10105523b3a.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 02 Dec 2026 21:10:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796274623; x=1796879423; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796274626; x=1796879426; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QpLvF1oMPbv8CLzGri4YAYlelp/GH3oosgnyA4HfTwM=;
- b=roURFabxwrVnEPJuXPUSFyor+5rk59Xr+0AV8E+m6as+BxloXWr/TJFZwoaJugpM3S
- iV/roIEeJHuVEd2BmFvvUS0flmdEz8lPYw4NM81SZax6bTwj06jAEDhYnvX1AZmSGYM6
- HHl4l7eDiAdJrGofmnd7umQrqXm5K4DVs/lAjhBWmDc79fRW/Y0mqrdA87MLYN1MS6ie
- jpL1UBqLs/zqyHSzdLnpgcqUe+Eq7DOQFNluizLvVl5fWI7uNypqxegTUbvQiI2dOJI0
- H285sNIiaVaW+h/HBzHaHOuMNYWkIKF7raTHpbAxb9eBNET/gUs2/LcQOcYOCJDuRRtQ
- tGxg==
+ bh=YP2vyUqAkfLl9Sf294hNZeEN886zp7BDnFDh59ofuF0=;
+ b=qWz/52/6bXOhJ8na2fAdrnKn2sLhrByM52mzS9No1S4KfOai8AGRQGel9vmjOY6U4q
+ /c9r2HyK6gx/YbFV4YXGofe8BwmQpJoYW0PRGQJPFcP1dq46Z9lZIee2zYccYSxyANhJ
+ AQuE4rZMMGmEvkZOutbQu0eMvpCvyCvkJVNxiH18T06+A+3Y4Bn5OwfoQ3U+MIoF4ols
+ YRzMrszT2MOdDOyagpz21Ipva/7YKlSfBwaT4joB3MDAkONxi3n1EVkRSAn90h4mOnWB
+ WofyYblSHUhhOCLSoBkIfP0N9oBWHFDNIeArGoeJYlaR+tknG3J12RFHRAdWOuQ/uPbx
+ TjwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796274623; x=1796879423;
+ d=1e100.net; s=20260707; t=1796274626; x=1796879426;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QpLvF1oMPbv8CLzGri4YAYlelp/GH3oosgnyA4HfTwM=;
- b=ROzO3x0AU7Z8Ko+76/0mK/9jhns7CzcAFBzFCxxzXBVkdEB//R43meTpdXAXycctSt
- LOR/TygPuExvtdUnFw+tWiMc0piSmoRoi3mfbhL5UQYOsVXXihLBlp4rDsZl9XXjRvVp
- F6loohBjAEKOxdw/HdFFTr0O7/lAZW9YwnpK96BXC73qo83CCTwyxOgBifm0i04MES4B
- 8i/tgQnWyodg580df8lv9wm9yBiGE4u5/cQBi5SPil6AxdkzEtOd+Qquhd3Y6opbai8J
- X4CFbHLZKJIMwc4hjiYzVRhLwByIX8BmQVF14h27bvJlZM26Ks8xZonNQLAsZdrThlkP
- g9lw==
+ bh=YP2vyUqAkfLl9Sf294hNZeEN886zp7BDnFDh59ofuF0=;
+ b=QLG/L4aKhzy/0G9ILb6KBjeSaTtXvyQHADbSzoomqUEToMFckMu8iedE94YosUUr7r
+ J7I17FvBqs5fSRkTxv25l0ENsIL1J4DGw4Nn28ZDrvAV2sQ73f6euyDzKJCqQHwTDz+1
+ Uet/9CDZgKdHcF4+aGEXMAOTNNhN71REAgQdoyX/codDrFz/HiSuliDN6mODkPswdTXV
+ iHHTEaAemwxgzdqEiFKlsj5eGeHy3FLRGP1CWhJfkkpJ214tkbG/2rudcnqxhuLye8bG
+ kdVaYrECsV9i4D9JRH5L97/vrF39johLMGKz9cNpaGOFLxFMGVo31TT7FsLTwHduQLtw
+ bo7Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErHzgBTEBpjKi92hxZJYoKY6Fgo0GzyFTWYIDi+1lSNKSmAxY6uJWn//FtfFSyiRL2dSeY6VIDcBfws=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+WQ7LdGiWHCv38dQIBqzdUxFnJJpSyyIpJcbgoP3l1MfMaRymY
- kez3l4PRoTlqRhZzb2Yq2Kh1xw5WIVoh0XluwrYTfnUoVX0x0jSrHCQ4
-X-Gm-Gg: AZFdTZcoA5xpi2AkdsRQ2BI3A8Gt/YcrFZ9BNcjZrMlBxib8L/dBCQGyYBasVxjDHda
- QXmsty43f5UAsPFPUJbvJgPNPKPSrtPYKIewT4XogLL14MkGsDLlDn/Nmbw4sj+15upyuCXeg1C
- 815aV+mAykYRYuaQw0c1yqh8zlZk5u4VbmHK5OMcKfcwD/aipq2nmL928X8fOCyHf94BW+1XPHK
- c5qYWteuZrApu85IxM86yaoUXRVUe2orYlNb1oAzQzzwl8xwwtnJZVT+IRRBPVl0E5uoN86/4hS
- cLlDCo7vcIoJxWzjfYiOJKIyEklEan73SK7oF5hVFk4SrE8oHgmOlM72US/SEFhj+6nkh3bB++f
- 22Z8y4OcAMLOMt5zxIWIlPobuettkvPbSprvJgmUfTF3ZenZD9LTlNLivWD9bz4uk4mRLd2Lgrs
- G5cAXKNmQjqVMAL0aAdg1M0xN6xrgTAaJh0rZZJHPZQJoW9Qs1pnMxm8WTL35xpS+FOGW2d33yh
- wnRRuJ58o60x6PErOr1jLVG7jnuUuSwQsoIlTNuYsKMU5z5ZD8g0VsnYBMV+VdGtTdWGfQfSOOM
- cookpzK4AJErNg048GHN6iO9uKcCzFai2jMfW7gvPqiSJUzeJ6tNLbaCN63fjmnQmu+RLwckJuw
- reTXa5vOOo0SbY87zCMzP6H3f8TMWoSkMLfbrpHbLFA==
-X-Received: by 2002:a05:6a00:14d6:b0:89e:71df:d6d5 with SMTP id
- d2e1a72fcca58-8c87bcbdc8emr40234049b3a.10.1796274622666; 
- Wed, 02 Dec 2026 21:10:22 -0800 (PST)
+ AL+hErHV1RRgauYjsnaYfdMpZjjwFZJvvjRksIRVNKT3ynNKPTrvM5X2n/d5ASLQ/De3F2hV7wr10H95a3M=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8hS4PTWZ5iMbUgvOpn2dAvWnQGZv30Xm6tya+Nmeh/gWaRCmUL
+ wda7BAosyH++0DRns/m1WvfdjwOyCSRhM9i0op+RjZFDe+aaUAosV+ib
+X-Gm-Gg: AZFdTZdxTHjGaBX3QDSPbGm2W9E4TG0ZvNTNMOU8WAu13A8JPJ2xKKfdc8HiW9tKEe9
+ 07AAbSpmBEyLavnAqssmdRbzGTC7nLv4sZEi8pSNfPpGiF+QShTyvYM/8nQr1GuzBsMKUBGI14h
+ e5cQWhoTfk5yA4Kv5ooPoZv9q1v8YY3Pq9p88K9ojd6Ebe2AYapcsxdDFWOCcgmg2CtN2WYz1Ms
+ 0K0oMEGhyjPftPYPjCGtyew2ooAYgKSiIezHHEeQRWBR7Oy1pJelsVh4BFRgjTotiulyOj2HheB
+ JJs1ZHwolQ3hFB41jtdTw2slJRaTldiPNH3uIPsEtdKSWxb6GYgEgHlbvoDqSXAqBWbLz73q4Ja
+ kWTWA4SzXxdIstaW42nHbPpNEAruSnOKkHqM5Sq2K9CetqnoLb+/cGy0c2hXYi6wePQRSt0sYt2
+ EerUXXPzenOT6kLrCO6JULS9DC+B5cIn1/hHLHkW/C4vXlwZ9zOkYNnlsPJv9xGse0mcDTHEYOM
+ MnoUDkY1qld/lgD0GwXchwiKulEI5HWWuwqsujeTv+6czSFH7j5/hg+24ddqiJwbsZXkfVUxfqi
+ 9HHdRjljAq+eO3WY6kM8mfNfCxUxYlULjs9K9N1G82GzZ5RXMX7e66D2uHj8Vzcmwkk7CSDnCaC
+ z2t4nsCVxMyDkG0MGHOIL90FtjL0Rn97e0O/9TYjr9Q==
+X-Received: by 2002:a05:6a00:414e:b0:8bd:281a:5cb0 with SMTP id
+ d2e1a72fcca58-8c8796a7bb0mr40531108b3a.6.1796274625970; 
+ Wed, 02 Dec 2026 21:10:25 -0800 (PST)
 Received: from NB150512.ADVANTECH.CORP (180-177-145-62.dynamic.kbronet.com.tw.
  [180.177.145.62]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87077fe3fsm23721870b3a.4.2026.12.02.21.10.19
+ d2e1a72fcca58-8c87077fe3fsm23721870b3a.4.2026.12.02.21.10.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 21:10:22 -0800 (PST)
+ Wed, 02 Dec 2026 21:10:25 -0800 (PST)
 From: Hsieh Hung-En <hungen3108@gmail.com>
 To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, dianders@chromium.org,
  akoskovich@pm.me, luca.weiss@fairphone.com
 Cc: dmitry.baryshkov@oss.qualcomm.com, maarten.lankhorst@linux.intel.com,
  mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
  simona@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Hsieh Hung-En <hungen3108@gmail.com>,
- Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH 1/3] drm/panel: novatek-nt37705: Fix prepare error cleanup
-Date: Thu,  3 Dec 2026 13:10:09 +0800
-Message-ID: <20261203051011.447841-2-hungen3108@gmail.com>
+ linux-kernel@vger.kernel.org, Hsieh Hung-En <hungen3108@gmail.com>
+Subject: [PATCH 2/3] drm/panel: novatek-nt37705: Use mipi_dsi_*_multi() in
+ prepare()
+Date: Thu,  3 Dec 2026 13:10:10 +0800
+Message-ID: <20261203051011.447841-3-hungen3108@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203051011.447841-1-hungen3108@gmail.com>
 References: <20261203051011.447841-1-hungen3108@gmail.com>
@@ -98,65 +98,62 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If mipi_dsi_picture_parameter_set() or mipi_dsi_compression_mode() fails
-in nt37705_prepare(), the error is returned directly without asserting
-reset_gpio or disabling the regulators. Because drm_panel_prepare() does
-not mark the panel as prepared on failure, nt37705_unprepare() will not
-be called, leaving reset deasserted and leaking the enable count on all
-three supplies (vddio, dvdd, vci) so they can no longer be powered off.
+Replace the deprecated mipi_dsi_picture_parameter_set() call in
+nt37705_prepare() with mipi_dsi_picture_parameter_set_multi(), as
+suggested in Documentation/gpu/todo.rst. Also convert the subsequent
+mipi_dsi_compression_mode() and msleep(28) calls to
+mipi_dsi_compression_mode_multi() and mipi_dsi_msleep() so the whole
+DSC setup sequence shares one mipi_dsi_multi_context and a single
+error check.
 
-Route all failure paths after nt37705_reset() through a shared error
-cleanup path that asserts reset_gpio and disables the supplies.
+The _multi() helpers log transfer errors automatically, removing the
+need for the manual dev_err() calls. As before, the 28ms delay is
+skipped on failure. The command sequence and error cleanup path are
+unchanged.
 
-Fixes: 9ffe0df0262b ("drm/panel: Add driver for Novatek NT37705 panel")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-165407@kernel.org
 Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt37705.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/panel/panel-novatek-nt37705.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37705.c b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
-index 342e58591bab..a37bbd569ee5 100644
+index a37bbd569ee5..55abc4034823 100644
 --- a/drivers/gpu/drm/panel/panel-novatek-nt37705.c
 +++ b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
-@@ -209,9 +209,7 @@ static int nt37705_prepare(struct drm_panel *panel)
- 	ret = nt37705_on(ctx);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
--		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
--		regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
--		return ret;
-+		goto err;
+@@ -194,6 +194,7 @@ static int nt37705_off(struct nt37705_panel *ctx)
+ static int nt37705_prepare(struct drm_panel *panel)
+ {
+ 	struct nt37705_panel *ctx = to_nt37705_panel(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
+ 	struct device *dev = &ctx->dsi->dev;
+ 	struct drm_dsc_picture_parameter_set pps;
+ 	int ret;
+@@ -213,20 +214,13 @@ static int nt37705_prepare(struct drm_panel *panel)
  	}
  
  	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
-@@ -219,18 +217,23 @@ static int nt37705_prepare(struct drm_panel *panel)
- 	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
- 	if (ret < 0) {
- 		dev_err(panel->dev, "failed to transmit PPS: %d\n", ret);
--		return ret;
-+		goto err;
- 	}
++	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
++	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
++	mipi_dsi_msleep(&dsi_ctx, 28); /* TODO: Is this panel-dependent? */
  
- 	ret = mipi_dsi_compression_mode(ctx->dsi, true);
- 	if (ret < 0) {
- 		dev_err(dev, "failed to enable compression mode: %d\n", ret);
--		return ret;
-+		goto err;
- 	}
- 
- 	msleep(28); /* TODO: Is this panel-dependent? */
+-	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
+-	if (ret < 0) {
+-		dev_err(panel->dev, "failed to transmit PPS: %d\n", ret);
+-		goto err;
+-	}
+-
+-	ret = mipi_dsi_compression_mode(ctx->dsi, true);
+-	if (ret < 0) {
+-		dev_err(dev, "failed to enable compression mode: %d\n", ret);
++	ret = dsi_ctx.accum_err;
++	if (ret)
+ 		goto err;
+-	}
+-
+-	msleep(28); /* TODO: Is this panel-dependent? */
  
  	return 0;
-+
-+err:
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
-+	return ret;
- }
  
- static int nt37705_unprepare(struct drm_panel *panel)
 -- 
 2.43.0
 
