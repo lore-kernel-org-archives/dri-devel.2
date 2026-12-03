@@ -2,66 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45287606A332
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514A9606A32D
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:55:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I4+tzTCc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p9gmokqY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AAD09112A0B;
-	Thu,  3 Dec 2026 15:49:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C8073112A0B;
- Thu,  3 Dec 2026 15:49:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796312985; x=1827848985;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=ASJZJyFfPO3jn+KiBJ76XYiSqOD1KHJHN7KWtK9+m1A=;
- b=I4+tzTCcs3x+n564PV2EUt4hgRkwiM9mpDM1bQbyo/2Wrxtbx/jsipyA
- Llai3Bm5OF6ZZyMBCcYPMUgG0smClxRjS1KS1tx+DUnsMwsvi6yhitrh0
- NndVhiGJuSLwtyRIVSIu7sZxtyUb1IsSpwsCWOsOIp9SKmyLEVMX84lBM
- EX/6kN3X5BYYmHgOVTov7XyTW4Em97D3nOXSoUycBlb1Umt/kjKNnIwqi
- T3s/UH4+avKH/mZQfNR1o+m3Cx1b8mcvGQu6UO+9Gh8LPZdLnYTE5sovM
- Ofgrq2+H426VRtUh3dM8inY2mfMFTbhYs6vS9hgi+gum5/9K59KE3besg Q==;
-X-CSE-ConnectionGUID: 6yobkuIYRXeCKTyT/A+hog==
-X-CSE-MsgGUID: zikQsZg7SYyW2TwW8chkJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5198006"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5198006"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 07:49:44 -0800
-X-CSE-ConnectionGUID: z896zMIBTbqBCpidjjatuw==
-X-CSE-MsgGUID: VtAz33O8TI6Ui4TiZmptNA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14082032"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.117])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 07:49:40 -0800
-Date: Thu, 3 Dec 2026 17:49:36 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: ville.syrjala@intel.com, rodrigo.vivi@intel.com,
- jani.nikula@linux.intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH RESEND v3] drm/i915/display: Handle struct
- drm_plane_state.ignore_damage_clips
-Message-ID: <axGPkHDdBjGRyfjK@intel.com>
-References: <20261124084108.528317-1-tzimmermann@suse.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B8AC1112A4A;
+	Thu,  3 Dec 2026 15:55:25 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010055.outbound.protection.outlook.com [52.101.201.55])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D12B2112A4A
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:55:19 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l5bCxFuB6LJuapvnDhTxHs3SMR8I0lq8Zsr0UMSBq7uazGruRpjuHhG+/jYFPADWmsgLhiDSZxoicL8OLGkmvtAFP/31rBuo7IIPh++RX8zQ56eLcb0QFHVdVRa8nTaCXEkE4AZe1Akt9U8chQY+L28htXSeUHVKjvS/3tGGdZJudBs40hVCypN8U6r3mT3sP0iRju4zW38+Urfip3p0NIkldA91vu+guZsV0HjemFm9kIm2i+lGYq2138i876soqmWBoFplWAuSumNtjKOpLWdl7xU9UzKNO1iTYRhPYIQePY48hzTTUeyHONIUysuKBVprDeOk0rR7/ZIJH64JAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
+ b=mzYA6osu3L37W7YxlBFS2jSDWfqAW4iaUwGCm3goFnhnLaIMfAIR2pCAUMjWhmkkxEPeebfFMcxi0kgj6vhtgbT2lvCFzlitb91La8F9T+6wm8cuuND9uO3D+FOI7HtDeA5aj6jBcs28fj+sZO8KpAHSIayQG644RHOOCnFNezWiqQ0sTt6E75ySFXwJVwtAhtkKKAC7greF3lv0CoPpk0xPHceST2pQgs9m+JBVl+BY7bByidBopQixhH1LK+m3UCWb2OBIeopJN5j2NtznSE28kHPMVeZ0172kOXk2yzx2NTVH6i/F9vvHle4qBiponn0heD0AER3C7BVVOZRcSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
+ b=p9gmokqYsVYJ3G9BGzkn2oYCzTd9+G+GYAuQcU2QMbF8wWuDt4ADMvNta6J8K2FxVKJfsChPsdhRzs3UU35v8TWA5EH2GfkUauI/g4MeL5yksjvX9xXZaGZDAWXL8buqFP6lQC53w62RIDGxgKpZ1UNXccciEKtXk9A42RkvljU/C+drOi2a9cdMetY70vvfhGECs978OIOd7baNfR08+7AUIl6wT+NGmhhp9H+ke/p1z11LEF1QFYqG8yGd5Qq0uXE3GO5hzm+mFnSTUI1rzANeesVrKtOwKaOaxlWd6o3RrOJCNmgXwMA+hNnk5YpPrrEEcXM+JLojDdAEXKmmEQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by IA1PR12MB6387.namprd12.prod.outlook.com (2603:10b6:208:389::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 15:55:11 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 15:55:10 +0000
+Message-ID: <f0e42d5c-b227-4015-bfe7-a9a5612e9670@nvidia.com>
+Date: Thu, 3 Dec 2026 10:55:04 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+To: Gary Guo <gary@garyguo.net>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: Zhi Wang <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com,
+ yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com,
+ airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ linux-kernel@vger.kernel.org, zhiwang@kernel.org, boqun@kernel.org,
+ daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev,
+ jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org,
+ "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
+ Lorenzo Stoakes <ljs@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+Content-Language: en-US
+From: Simon Song <xinmengs@nvidia.com>
+In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DS7P220CA0102.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:8:25d::10) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124084108.528317-1-tzimmermann@suse.de>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6387:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|261026121527099003|10067099003|56012099006|11063799006|5023799004|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|22082099003|18002099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: mgsK19cTMHH+g1nAvihxZYKRLckOC2r6Pv9aOxXt3votMaBuR1h8YMIV9v2v8AcF+vgi3e6I0qdotxr/P4FVV71X65THh0rlLQDHcVuECKU/usBlEAG0LKYUSsafg6+/HBtUPcPQObt/qF4gTG3WhwtDsSUdRqyQw8e9DUo8mJQukbQGq1T3QYMb5g8wSaIQZXHELEe42u/dCqruLfAWynm0e9Gd/tYFy9ZkHGcelaV6Yp5o5ZB/BYyByvKK7rmt/Wh44dkpXGQlR1V6wC565Z2kVIyCeGKfWUyawxRxbl7Al/zBl//4d1f4eQb/AKepmtIv8ZZ35hFdHkKtZeLhl3m9bjXQA/YLWcw+FHwxEYus0beXuX46I3EkaXWjff1gmj/zwdqnt5/ABP280ZmSYtmcbTsjtI+l7PiLBM6RhEEZ2UEKBpzm1y7P7eGSJZz+WXnCvkHIdR/uTn1qy+4GI7m3vtp5V3XZ3dSdgvp4eFJuXHMISwtpFlT7iZE43IQjW72t09osJvyxE+kA3czVO/qxGhyutr9OI7aQ8x7Rr3dryn2xV2jkzkScjFzCGDJ6TiNy4BAkUtHn817nWFXXebESt1l9dFWtPQU6OUKJtqDVJDH4RJ3QC1VQ22B/heoNha8+wRsKVbvVt3iUeax+WA==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY5PR12MB6549.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(261026121527099003)(10067099003)(56012099006)(11063799006)(5023799004)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(4143699003)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UkdSUWt6cFczUVpFN2JEaE5RazFNTkoxWU5mQjJMQTBRSDYzaHducnBUWENt?=
+ =?utf-8?B?R1p4SmkrNUJnTWVFWmszakx4ZHpvVG5nMDlIR3V6aU1zd29vRUcvMDVsMHk3?=
+ =?utf-8?B?a3JHZzZkd3lZK3BiQkJKWm0yMDJ1UTdzV3hOVUNKb3pGaUVWVVd0QVhJZ0xt?=
+ =?utf-8?B?QU9KaE5xdmcxdXNpcGIwSFZrYXZ2TDVnZ0hSU1ZWWU9QYnRzanhtV3FldFNp?=
+ =?utf-8?B?Z0p2R1FDLzRqNWc4QlVJMldaK01hS3Q2VEFncElKdmRaeXJrWXU4bG5oWW9h?=
+ =?utf-8?B?Ym5TeXdiSFg1TW5CemlqelJNbXpSNkozUGdWYWJlTGNpaEszQnZvR2NlTUwr?=
+ =?utf-8?B?d3JrV2FTTHZvUXp0eFhYem40SlZnWHVwTUlSYlZIakNVWmZ3d1lRTUxRMmNN?=
+ =?utf-8?B?dHJSZGxsK01qZ2RHT3lraVVBYXlkUEMxa2pPeVlrYmhRTDR5UHM0UmZsdDN0?=
+ =?utf-8?B?eC94OGkwMVNjTXN5TG9xdjF4N1VMazh4YjhkU3FDUU1GNHgzSkhpY0x6SWh6?=
+ =?utf-8?B?WUNQaVVjT2k5U1pVVTdxNzl5RGU4N1krU3NTRERiSGE5dGZpQmdia1plYlhJ?=
+ =?utf-8?B?WHNVQVlsV2FsSlluTncwOVVrQ2RKaWFJVFR5SEdMSC90SGJhOVRrV2g4dVZm?=
+ =?utf-8?B?RFpRTnJyeWE3L256ZVRpOFhZaSsxZlJMano1OGs1MlN0YTRJM2tEbnFkNDhX?=
+ =?utf-8?B?aWVZQm9aQVFjRzJNS01GcVBHMnZ4NVZMaUxmMXU4ODdrem5nQWt3dms2QldV?=
+ =?utf-8?B?V3JacUN6Nk5XOHppNWdBZVVCcHlRSXBJb0ttcndrcTdoalRxU3BnZ0pDWUIx?=
+ =?utf-8?B?SXJzMHVzZnJtVHZDS2hkK0ZqeUkvRlZjb1VlK2Q0QzFpYnZJck9KRlM2SVNL?=
+ =?utf-8?B?Y2svVG5xOVRJZzdHT2pnbFRrNkVJVkZiSk5SUnNPZ254bXBUOUpEeUhrR1VR?=
+ =?utf-8?B?dG5PM1h0OTRoNGYzSXBycjFtQUJ5bHN0Y3VsOWF2L1ZNRTZoOWNaWHVYK0VO?=
+ =?utf-8?B?bGhzMUVkUmcrVVFKZENjYUFSSzlGcmFCK1psZWJjODlKdGJXZ0U3djdVVlZm?=
+ =?utf-8?B?eDN2eHVLMUpjRzRUbWM0MmZLSnROYjMxVHNDV0pQM2Ryd2xoVmlhVE1hYlZo?=
+ =?utf-8?B?ZVlOMWl3Ym1uSmVpSU9RNDM3OXViYW9ZUzdrY2N5QU8yN1VzU1E0Z2liRlQx?=
+ =?utf-8?B?Sy9wRUV2Vjh5YUVjbTJ1ZDAzL2JYa3ltdU91TjgyVXRaYkN6aTlyR2R3dmox?=
+ =?utf-8?B?QURpblB6cWVGbVk2R1pqRVU0VnlnclJNOGdmY1lIbkhRU3ZjeStxRGJoMDg4?=
+ =?utf-8?B?eHJxOVFORjY0NG9KS1ZRTXZ4VDc4VjI2RjNFMGR0bFhEQ2tLcmpjRGpubnVs?=
+ =?utf-8?B?VVZNZUZaeE9JbVJtWEV4dnV2V2ZFLzhFM1o5d3VieFdPd1NmUHpFQ0lvU3cz?=
+ =?utf-8?B?cVp2MlA0N3VxdjlUU216WGlVZDh6SDM0eHg4ZzEwUzZJTTJMcGVsY2xHd3lv?=
+ =?utf-8?B?VjVmQlQ5MDVLZnRnR25xTWxxeWl4UVlwVGNvRTRvVXlXT1NGcGlza1R4RWdq?=
+ =?utf-8?B?Nmw0UmN4WkE5MTNsNzZkUTkxWEtVNEJnYlEvc1kvWlFuaDJzSzgyTVpac0tz?=
+ =?utf-8?B?Ti9adFBBcXhscmpQdjNJeXlPSmVMak96K1h0TS9FRGpKYVpWYmJ3NngxUlJV?=
+ =?utf-8?B?cWNEOXlaTitibjRSTTZQa0JuV0d4VHU3aXVBQlVObFNtRzBBSEsrclU4NzMz?=
+ =?utf-8?B?U25uTEV6WUV6bFBiZzg2SFR2dG1mNm1yalo4Qm8yUnQxYXg2Umdxc25xNnRj?=
+ =?utf-8?B?MnFVdGRXY2VQY2xlMVMwWFg1LzJUaFZPZzhYb0tkTlcvS1diaGovQWpZSnBJ?=
+ =?utf-8?B?ZDhSQlBaa3FwSlFDblhPTzNYeThHNzZxM1E4Q2IvN2JXM0sxWFhUOEpCcVBM?=
+ =?utf-8?B?bDlkaUhlb2ZYNGhqVlc3VUZvUkhvanhxSkROalFyZEs0WHROem5UNmNlSTll?=
+ =?utf-8?B?dDBoZ29XNit1WVpscU04NFlFWG5EN0RZSG1ISVFvTTliVjdacVBUL204K05j?=
+ =?utf-8?B?S0YxVEdzT3AvSVBVUndBZ3kyRUM1RUlwZjVYY0NScURyYjNQOE5CUzBRTHF5?=
+ =?utf-8?B?cTk5UXpxM2NtVnQwUnpkMC84bkRhbFFFQ1Y0L09TR1JiL0srSWJMSHJlcUJp?=
+ =?utf-8?B?VGR0Wk5pbEpKK1NheVEyZ01pY1JsTkJVVlVmL1Z0d052RTlIeUtTdVZGdWJn?=
+ =?utf-8?B?K0NaZ1JWclVaYldGT0xMQkxWeXRhaDRuRDJPUDNRWHp1Q3I4dkcyTzFHcmhx?=
+ =?utf-8?B?TVREbnlFY29xZ1BETndBMHZYVEM1V0s1Mlp6QjVFWXFaaEk3VTM4QT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:55:09.7580 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: y1PcYG2mJL3NVJOcxbaUFUQBelk0z52sPYW/yGvLCs9WX6LXvfCKvE0keVfzdB+ICXAEyrDR9z8fwmfNdtbX2w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6387
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,111 +146,216 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 09:40:01AM +0100, Thomas Zimmermann wrote:
-> Call drm_atomic_helper_check_plane_damage() in plane_atomic_check()
-> before copying the damage information to guarantees that ignore_damage_clips
-> from struct drm_plane_state has the correct value. Although i915 does not
-> directly modify or use the flag, DRM's damage iterator will soon rely on
-> it.
+On 12/2/2026 10:58 AM, Gary Guo wrote:
+...
+>> +//! Virtual Function I/O (VFIO) devices and callback data.
+>> +//!
+>> +//! `DeviceBase` combines a C VFIO device structure with the data its callbacks use.
+>> +//! [`Device`] is an alias of it for `struct vfio_device`.
 > 
-> As a side effect, if the CRTC has been marked for a full modeset before
-> the call to drm_atomic_helper_check_plane_damage() happens, the plane now
-> ignores all damage clips and does a full update.
+> `DeviceBase` is mentioned here in public-facing documentation while the type
+> itself is hidden.
 > 
-> Git commit 35ed38d58257 ("drm: Allow drivers to indicate the damage
-> helpers to ignore damage clips") introduced ignore_damage_clips to
-> selectively ignore damage clipping for certain framebuffer changes. The
-> mode-setting pipeline can disabled damage clippings for an atomic commit
-> by setting ignore_damage_clips in struct drm_plane_state. The atomic
-> commit will then do a full display update.
+Good catch, I will describe Device directly and no longer names DeviceBase
+>> +//!
+>> +//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
+>> +
+>> +use crate::{
+>> +    bindings,
+>> +    prelude::*,
+>> +    sync::aref::AlwaysRefCounted,
+>> +    types::{
+>> +        ForeignOwnable,
+>> +        NotThreadSafe,
+>> +        Opaque, //
+>> +    },
+>> +    uaccess::{
+>> +        UserPtr,
+>> +        UserSlice, //
+>> +    }, //
+>> +};
+>> +use core::{
+>> +    cell::UnsafeCell,
+>> +    marker::PhantomData,
+>> +    ops::Range,
+>> +    ptr::NonNull, //
+>> +};
+>> +
+>> +/// Reset the VFIO device.
+>> +pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
+>> +
+>> +/// The context in which a VFIO device reference is valid.
+>> +///
+>> +/// Callback views can only be borrowed from the corresponding VFIO trampoline.
+>> +/// They cannot be refcounted or shared across threads.
+>> +pub trait DeviceContext: private::Sealed {}
+>> +
+>> +/// A callback context in which VFIO keeps the device open.
+>> +///
+>> +/// Registration data and open data are available throughout such a callback.
+>> +pub trait IoContext: DeviceContext {}
+>> +
+>> +/// An ordinary device reference, without callback-specific operations.
+>> +pub struct Normal;
+>> +
+>> +/// The device is undergoing its exclusive first-open callback.
+>> +pub struct Open;
+>> +
+>> +/// The device is borrowed for a VFIO ioctl callback on the current thread.
+>> +pub struct Ioctl;
+>> +
+>> +/// The device is borrowed for a VFIO read callback on the current thread.
+>> +pub struct Read;
+>> +
+>> +/// The device is borrowed for a VFIO write callback on the current thread.
+>> +pub struct Write;
+>> +
+>> +/// The device is borrowed for a VFIO mmap callback on the current thread.
+>> +pub struct Mmap;
+>> +
+>> +/// The device is borrowed for a VFIO region-info callback on the current thread.
+>> +pub struct GetRegionInfo;
 > 
-> Future directions: there's currently a multitude of options that affect
-> damage clipping; with different places seeing different state. In order
-> to unify this, drm_atomic_helper_check_plane_state() will soon evaluate
-> all options in a single place and set ignore_damage_clips accordingly. All
-> later stages of the mode-setting pipeline will only look at this field.
+> That's a lot of type states. It looks like all of these are only used to ensure
+> only corresponding vfio_pci_core callbacks can be delegated to. Are these really
+> needed for soundness? I can understand that the `Open` one might be needed, but
+> the rest might be mergeable?
 > 
-> v3:
-> - fix the call to drm_atomic_helper_check_plane_state()
-> - use primary-CRTC's plane state (Sashiko)
-> - note full-plane updates in commit description
-> v2:
-> - move _check_plane_damage() before reading damage first time (Sashiko)
-> - expand commit description
+As Danilo wrote, they're not needed for soundness, but to limit a callback to its own core function:
+for example, core_write() cannot be called from read()
+
+...
+>> +#[expect(dead_code)]
+>> +impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
+>> +    /// Creates the open data from the registration data.
+>> +    ///
+>> +    /// The [`Open`] context guarantees an exclusive first open of a registered device, whose
+>> +    /// registration data remains valid until the last close.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// - No open data may exist.
+>> +    /// - The caller chooses `'a` and `'reg`; this function cannot tie either to the time the
+>> +    ///   data is valid. `init` must therefore use the registration data parametrically, as a
+>> +    ///   function generic over its lifetimes does: nothing borrowed from it may escape, other
+>> +    ///   than into the returned open data.
+>> +    /// - `init` must not capture references that are only valid for the callback and store
+>> +    ///   them in the open data, which outlives the callback.
+>> +    /// - The open data must be destroyed with [`DeviceBase::close`] at the last close.
+>> +    unsafe fn open<'a, 'reg: 'a, I>(
+>> +        &'a self,
+>> +        init: impl FnOnce(&'a T::RegistrationData<'reg>) -> I,
+>> +    ) -> Result
+>> +    where
+>> +        I: PinInit<T::OpenData<'a, 'reg>, Error>,
 > 
-> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-> ---
->  drivers/gpu/drm/i915/display/intel_plane.c | 10 +++++++++-
->  1 file changed, 9 insertions(+), 1 deletion(-)
+> `Device<Open>` can escape into `T::OpenData` and break the invariants. You need
+> to change `pci::Operations::open_device` to give `dev` an anonymous lifetime.
 > 
-> diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
-> index d23de0f34e4b..058e92f383e4 100644
-> --- a/drivers/gpu/drm/i915/display/intel_plane.c
-> +++ b/drivers/gpu/drm/i915/display/intel_plane.c
-> @@ -955,7 +955,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
->  		intel_atomic_get_new_plane_state(state, plane);
->  	const struct intel_plane_state *old_plane_state =
->  		intel_atomic_get_old_plane_state(state, plane);
-> -	const struct intel_plane_state *new_primary_crtc_plane_state;
-> +	struct intel_plane_state *new_primary_crtc_plane_state;
->  	const struct intel_plane_state *old_primary_crtc_plane_state;
->  	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
->  	const struct intel_crtc_state *old_crtc_state =
-> @@ -978,6 +978,14 @@ static int plane_atomic_check(struct intel_atomic_state *state,
->  		old_primary_crtc_plane_state = old_plane_state;
->  	}
->  
-> +	/*
-> +	 * Prepare plane-damage state before using it; do this on all
-> +	 * display versions to keep the underlying DRM plane state in
-> +	 * good shape.
-> +	 */
-> +	drm_atomic_helper_check_plane_damage(&state->base,
-> +					     &new_primary_crtc_plane_state->uapi);
+will make this change as your suggestion in patch 3
 
-This seems to be making assumptions about what the
-hardware/driver aims to do with the damage. And we don't
-even know yet whether a full modeset is going to happen
-or not, so this more or less just adding checks that we
-anyway have to repeat later.
-
-I also really dislike the fact that the helper is now messing
-with the actual uapi provided blob. IMO nothing but the
-direct uapi facing code should ever mutate the uapi state.
-
-In general I think the entire damage helper is rather
-overengineered. All we really want is a trivial
-
-for_each_damage_rect
-	drm_rect_union()
-
-to get the full uapi damage, and then we can do with it as
-we wish. I have a local branch where I'm rewriting our PSR
-selective fetch stuff and there I used just such a simple
-approach.
-
-So, I suspect this wouldn't actually break anything, but
-it's not really doing anything useful either. And as
-mentioned I think the "mutate the uapi state in the helper"
-approach is very wrong.
-
-> +
->  	intel_plane_copy_uapi_plane_damage(new_plane_state,
->  					   old_primary_crtc_plane_state,
->  					   new_primary_crtc_plane_state);
+>> +    {
+>> +        // SAFETY: By the type invariants, an `Open` reference only exists for a registered
+>> +        // device, which has published registration data that nothing changes anymore. The
+>> +        // data remains valid until the last close.
+>> +        let reg_data = unsafe { *self.data.reg_data.get() }
+>> +            .expect("VFIO registration data is expected to be published.");
+>> +        // SAFETY: By the same reasoning above, the registration data is valid; only its
+>> +        // lifetime is named here.
+>> +        let reg_data = unsafe { reg_data.cast::<T::RegistrationData<'reg>>().as_ref() };
+>> +
+>> +        // Allocate before calling the driver so allocation failure cannot follow open.
+>> +        let data = KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(reg_data))), GFP_KERNEL)?;
+>> +        // The stored type only differs in lifetimes, which do not affect the layout.
+>> +        let raw = data.into_foreign().cast::<T::OpenData<'static, 'static>>();
+>> +        // SAFETY: The first open is exclusive, and no I/O callback runs before it returns.
+>> +        // INVARIANT: The allocation is pinned and owned by the slot until `close()`.
+>> +        unsafe { *self.data.open_data.get() = NonNull::new(raw) };
+>> +        Ok(())
+>> +    }
+>> +}
+>> +
+>> +#[expect(dead_code)]
+>> +impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
+>> +    /// Returns the registration data and the open data, for an I/O callback.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The data is named with the placeholder lifetime `'static`, which is not the time the
+>> +    /// data is valid. The caller must use both parametrically, as a function generic over
+>> +    /// their lifetimes does: nothing borrowed from them may outlive the callback, and nothing
+>> +    /// borrowed for the callback may be stored in them.
+>> +    unsafe fn callback_data(
+>> +        &self,
+>> +    ) -> (
+>> +        &T::RegistrationData<'static>,
+>> +        Pin<&T::OpenData<'static, 'static>>,
+>> +    ) {
+>> +        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
+>> +        // callback on an open, registered device. VFIO excludes the last close and
+>> +        // unregistration for its duration, so by the type invariants of `CallbackData` both
+>> +        // slots hold valid data that nothing changes, and the open data is pinned.
+>> +        let reg_data = unsafe { *self.data.reg_data.get() }
+>> +            .expect("VFIO registration data is expected to be published.");
+>> +        // SAFETY: By the same reasoning above, nothing changes the open data slot.
+>> +        let open_data = unsafe { *self.data.open_data.get() }
+>> +            .expect("VFIO OpenData is expected to be populated.");
+>> +        // SAFETY: By the same reasoning above, the registration data is valid for this callback.
+>> +        let reg_data = unsafe { reg_data.as_ref() };
+>> +        // SAFETY: By the same reasoning above, the open data is valid for this callback.
+>> +        let open_data = unsafe { open_data.as_ref() };
+>> +        // SAFETY: By the same reasoning above, the open data is pinned until the last close.
+>> +        (reg_data, unsafe { Pin::new_unchecked(open_data) })
+>> +    }
+>> +}
+>> +
+>> +// SAFETY: VFIO uses the embedded class device's refcount to own the full allocation.
+>> +unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
+>> +    fn inc_ref(&self) {
+>> +        // SAFETY: A shared reference keeps the initialized VFIO device alive.
+>> +        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).device) };
+>> +    }
+>> +
+>> +    unsafe fn dec_ref(obj: NonNull<Self>) {
+>> +        // By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the first
+>> +        // field of `Self`.
+>> +        let vdev = obj.as_ptr().cast::<bindings::vfio_device>();
+>> +        // SAFETY: The caller owns the VFIO reference being released.
+>> +        unsafe { bindings::put_device(&raw mut (*vdev).device) };
+>> +    }
+>> +}
+>> +
+>> +// SAFETY: VFIO serializes open/close transitions, and callback data is `Send + Sync`.
+>> +unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
+>> +
+>> +// SAFETY: Shared access only changes the embedded class device's reference count. I/O callbacks
+>> +// share `Sync` data; VFIO excludes them from mutations of `open_data` during first open and
+>> +// last close, and registration data follows the registration lifetime. Mutable C state is
+>> +// managed by the VFIO core.
+>> +unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
+>> +
+>> +/// Capability buffer supplied by VFIO for a region-info callback.
+>> +pub struct InfoCap<'a> {
+>> +    #[expect(dead_code)]
+>> +    raw: &'a mut bindings::vfio_info_cap,
+>> +}
 > 
-> base-commit: 401a3e7b64d174c4f2b256b035de716c7b79bdc1
-> -- 
-> 2.56.1
+> Any reason that this isn't
+> 
+>     #[repr(transparent)
+>     pub struct InfoCap {
+>         raw: Opaque<bindings::vfio_info_cap>,
+>     }
+> 
+> ?
+> 
+good catch, will include in next respin
 
--- 
-Ville Syrjälä
-Intel
+
