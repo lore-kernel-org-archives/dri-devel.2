@@ -2,65 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C54B606A332
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:30:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=ZRmICv8p
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E69A606A332
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:42:26 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E1EC210E0AA;
-	Thu,  3 Dec 2026 07:30:27 +0000 (UTC)
-Received: from sender5-pp-e106.zoho.com (sender5-pp-e106.zoho.com
- [165.173.182.106])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D40C310E0AA
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 07:30:20 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796283014; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=BMlLPb5VdhfPOpuYGPKev55qsm2c0zKSGzb1/haxmnJZEvU4edJJlsUOoRRaUDvgauHLU/zU+fTa6cHMU7bxm75JOK/fGrbaOeA9b8PGSxMSs6ahZi/x1FT264hv75JkRvTSegVMltIRnX+JhHFHwFyyi6xBYO4aPGAInfA2Oh4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796283014;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=; 
- b=WQWJqtL7VzdTQtZe+uvw2Ki1rhymIKyHPsdS/Jpg7Dgjv5wuWp3cxllf6FILPvEIZZRPj/vRxarPBDS95iUXizE/XZ+76HEvJVBRAOUk3907+Jx2Ab7EQNHtDVMsNAC5SeFxq+Kif/8dC8V6RZrIrmb8lSFpMRw1hxpw4pq4vow=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=icenowy.me;
- spf=pass  smtp.mailfrom=uwu@icenowy.me;
- dmarc=pass header.from=<uwu@icenowy.me>
-DKIM-Signature: a=rsa-sha256;
- b=ZRmICv8pVd8JNxejiNn+zxjqPl+C2p1eSrbvy2iNXe7yhBYFjFWaaAlQacqsksWeNSlp2CamcFRuJVeXn7AjOlycFLB/3nHV+q19zo9G6AW/5ceIZRz7k3TGpte779nbFLwes2FaOod2URNrayULUBuODabvxKN4KESHIerTD1yF0qk+O4Kkatn0WQ66b0zqbZXA+4Dla1BjPcZHys3+0oRP0uwEljL3/r4u1QSoBzamVdpMT+d9hqzx6BOXGhVnq8F7llYwGk10tuDJAX3usKZaUGK03khrDJLzn9A4LHW7N5Oc9RifIwKm9Tf5H0lDZhA/Bbn8oNrIXNIdIwdYTg==;
- c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1;
- bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796283011435865.8657013774646;
- Wed, 2 Dec 2026 23:30:11 -0800 (PST)
-Message-ID: <bbfb1cf8aa3b75d48961ecd62f48b7179b0c4b0e.camel@icenowy.me>
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: ilitek, ili9488:
- make the port optional
-From: Icenowy Zheng <uwu@icenowy.me>
-To: Romain TISSERAND <romain.tisserand@gmail.com>, Krzysztof Kozlowski
- <krzk@kernel.org>
-Cc: Igor Reznichenko <igor@reznichenko.net>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, 	dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-Date: Thu, 03 Dec 2026 15:29:57 +0800
-In-Reply-To: <20261202212408.3031755-1-romain.tisserand@gmail.com>
-References: <20261109160706.2272332-1-romain.tisserand@gmail.com>
- <20261109160706.2272332-2-romain.tisserand@gmail.com>
- <20261110-comical-adder-from-saturn-8c8fbb@quoll>
- <68b5a51d767248a71c050110d5faf6c50c964d50.camel@icenowy.me>
- <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
- <20261202212408.3031755-1-romain.tisserand@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2DB710E1D9;
+	Thu,  3 Dec 2026 07:42:25 +0000 (UTC)
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 557CF10E1D9
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 07:42:22 +0000 (UTC)
+Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.163])
+ by APP-05 (Coremail) with SMTP id zQCowADXbbNWHRFrRV98Ag--.1032S2;
+ Thu, 03 Dec 2026 15:42:16 +0800 (CST)
+Message-ID: <7e1e58b7766d5a260d9be3a2d83321551e359c5b.camel@iscas.ac.cn>
+Subject: Re: [PATCH 3/3] drm/panel: ilitek-ili9881c: Add GPD XD panel
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Romain TISSERAND <romain.tisserand@gmail.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Pierre-Hugues Husson <phh@phh.me>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Date: Thu, 03 Dec 2026 15:42:14 +0800
+In-Reply-To: <20261202211233.3024959-4-romain.tisserand@gmail.com>
+References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
+ <20261202211233.3024959-4-romain.tisserand@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.58.3 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ZohoMailClient: External
+X-CM-TRANSID: zQCowADXbbNWHRFrRV98Ag--.1032S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3Kw15tw4xCF4UWw4xKr18AFb_yoW8Jr1Uuo
+ WYqF4kAan8WrW0vwn8C34Syrn7CanxCw18Kan8tFWvqas3ua18Wwn3Wr4kJrZFqF93GFWI
+ vF1xA3y5XrWIqrs3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+ AaLaJ3UjIYCTnIWjp_UUUYa7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
+ x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
+ 1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0
+ I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
+ C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+ 0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+ 1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
+ MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+ 4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+ 67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+ x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+ z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
+ UI43ZEXa7IU56yI5UUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,47 +63,307 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:23 +0100=EF=BC=8CRomain TISSERAND=
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:12 +0100=EF=BC=8CRomain TISSERAND=
 =E5=86=99=E9=81=93=EF=BC=9A
-> On 11/11/2026 11:28, Krzysztof Kozlowski wrote:
-> > Yes, the same for Qualcomm. So I actually wonder who needs the change h=
-ere.
+> Add the 5.0" 720x1280 panel of the GPD XD (RK3288 handheld), an ILI9881C
+> on 4 DSI lanes.
 >=20
-> Sorry for the late answer. The Allwinner sun6i-a31-mipi-dsi host needs
-> it, and the PocketGo S30 of patch 3 uses that host (A33). Its binding
-> has only the input port, no output port for a panel endpoint, and the
-> driver finds the panel from the DSI child node with
-> of_drm_find_panel(device->dev.of_node), as Icenowy described. Panels on
-> this host are described that way upstream today, e.g. the PinePhone
-> one in sun50i-a64-pinephone.dtsi, without a port.
+> The initialization sequence and the timings are the ones of the stock
+> Android firmware (screen-on-cmds and display-timings in its device tree:
+> 60 MHz, horizontal front porch/sync/back porch 10/13/4, vertical 48/4/8).
+> The final page 0, TE-on, sleep-out and display-on commands of the stock
+> sequence are left out: the driver sends them. Pierre-Hugues Husson first
+> used this sequence in "panel ili9881: Add panel for GPD XD", in the
+> rk3288-2023-09 branch of https://github.com/phhusson/linux
+> (https://github.com/phhusson/linux/commit/c918f1d0fd1f).
+>=20
+> The panel does not display correctly in burst mode; it works in
+> non-burst mode with sync pulses, with commands sent in low-power mode.
+> On RK3288, non-burst mode also needs "drm/bridge: dw-mipi-dsi: let the
+> glue compute the hcomponent lbcc" (under review) for a stable picture.
+> The physical size is from the 5.0" 16:9 diagonal.
+>=20
+> Co-developed-by: Pierre-Hugues Husson <phh@phh.me>
+> Signed-off-by: Pierre-Hugues Husson <phh@phh.me>
+> Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
+> ---
+>  drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 216 ++++++++++++++++++
+>  1 file changed, 216 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/=
+drm/panel/panel-ilitek-ili9881c.c
+> index acc560dc5ea5..d962df390815 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> @@ -2387,6 +2387,195 @@ static const struct ili9881c_instr dt300249_init[=
+] =3D {
+>  	ILI9881C_COMMAND_INSTR(0xd3, 0x3f),
+>  };
+> =20
+> +static const struct ili9881c_instr gpd_xd_init[] =3D {
+> +	ILI9881C_SWITCH_PAGE_INSTR(3),
+> +	ILI9881C_COMMAND_INSTR(0x01, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x02, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x03, 0x53),
+> +	ILI9881C_COMMAND_INSTR(0x04, 0x13),
+> +	ILI9881C_COMMAND_INSTR(0x05, 0x13),
+> +	ILI9881C_COMMAND_INSTR(0x06, 0x06),
+> +	ILI9881C_COMMAND_INSTR(0x07, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x08, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x09, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x0a, 0x03),
+> +	ILI9881C_COMMAND_INSTR(0x0b, 0x03),
+> +	ILI9881C_COMMAND_INSTR(0x0c, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x0d, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x0e, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x0f, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x10, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x11, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x12, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x13, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x14, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x15, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x16, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x17, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x18, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x19, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x1a, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x1b, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x1c, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x1d, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x1e, 0xc0),
+> +	ILI9881C_COMMAND_INSTR(0x1f, 0x80),
+> +	ILI9881C_COMMAND_INSTR(0x20, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x21, 0x0b),
+> +	ILI9881C_COMMAND_INSTR(0x22, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x23, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x24, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x25, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x26, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x27, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x28, 0x55),
+> +	ILI9881C_COMMAND_INSTR(0x29, 0x03),
+> +	ILI9881C_COMMAND_INSTR(0x2a, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x2b, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x2c, 0x06),
+> +	ILI9881C_COMMAND_INSTR(0x2d, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x2e, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x2f, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x30, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x32, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x33, 0x30),
+> +	ILI9881C_COMMAND_INSTR(0x34, 0x04),
+> +	ILI9881C_COMMAND_INSTR(0x35, 0x05),
+> +	ILI9881C_COMMAND_INSTR(0x36, 0x05),
+> +	ILI9881C_COMMAND_INSTR(0x37, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x38, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x39, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x3a, 0x40),
+> +	ILI9881C_COMMAND_INSTR(0x3b, 0x40),
+> +	ILI9881C_COMMAND_INSTR(0x3c, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x3d, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x3e, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x3f, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x40, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x41, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x42, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x43, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x44, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x50, 0x01),
+> +	ILI9881C_COMMAND_INSTR(0x51, 0x23),
+> +	ILI9881C_COMMAND_INSTR(0x52, 0x45),
+> +	ILI9881C_COMMAND_INSTR(0x53, 0x67),
+> +	ILI9881C_COMMAND_INSTR(0x54, 0x89),
+> +	ILI9881C_COMMAND_INSTR(0x55, 0xab),
+> +	ILI9881C_COMMAND_INSTR(0x56, 0x01),
+> +	ILI9881C_COMMAND_INSTR(0x57, 0x23),
+> +	ILI9881C_COMMAND_INSTR(0x58, 0x45),
+> +	ILI9881C_COMMAND_INSTR(0x59, 0x67),
+> +	ILI9881C_COMMAND_INSTR(0x5a, 0x89),
+> +	ILI9881C_COMMAND_INSTR(0x5b, 0xab),
+> +	ILI9881C_COMMAND_INSTR(0x5c, 0xcd),
+> +	ILI9881C_COMMAND_INSTR(0x5d, 0xef),
+> +	ILI9881C_COMMAND_INSTR(0x5e, 0x01),
+> +	ILI9881C_COMMAND_INSTR(0x5f, 0x14),
+> +	ILI9881C_COMMAND_INSTR(0x60, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0x61, 0x0c),
+> +	ILI9881C_COMMAND_INSTR(0x62, 0x0d),
+> +	ILI9881C_COMMAND_INSTR(0x63, 0x0e),
+> +	ILI9881C_COMMAND_INSTR(0x64, 0x0f),
+> +	ILI9881C_COMMAND_INSTR(0x65, 0x10),
+> +	ILI9881C_COMMAND_INSTR(0x66, 0x11),
+> +	ILI9881C_COMMAND_INSTR(0x67, 0x08),
+> +	ILI9881C_COMMAND_INSTR(0x68, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x69, 0x0a),
+> +	ILI9881C_COMMAND_INSTR(0x6a, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x6b, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x6c, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x6d, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x6e, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x6f, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x70, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x71, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x72, 0x06),
+> +	ILI9881C_COMMAND_INSTR(0x73, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x74, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x75, 0x14),
+> +	ILI9881C_COMMAND_INSTR(0x76, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0x77, 0x11),
+> +	ILI9881C_COMMAND_INSTR(0x78, 0x10),
+> +	ILI9881C_COMMAND_INSTR(0x79, 0x0f),
+> +	ILI9881C_COMMAND_INSTR(0x7a, 0x0e),
+> +	ILI9881C_COMMAND_INSTR(0x7b, 0x0d),
+> +	ILI9881C_COMMAND_INSTR(0x7c, 0x0c),
+> +	ILI9881C_COMMAND_INSTR(0x7d, 0x06),
+> +	ILI9881C_COMMAND_INSTR(0x7e, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x7f, 0x0a),
+> +	ILI9881C_COMMAND_INSTR(0x80, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x81, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x82, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x83, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x84, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x85, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x86, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x87, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x88, 0x08),
+> +	ILI9881C_COMMAND_INSTR(0x89, 0x02),
+> +	ILI9881C_COMMAND_INSTR(0x8a, 0x02),
+> +	ILI9881C_SWITCH_PAGE_INSTR(4),
+> +	ILI9881C_COMMAND_INSTR(0x6c, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0x6e, 0x3b),
+> +	ILI9881C_COMMAND_INSTR(0x6f, 0x53),
+> +	ILI9881C_COMMAND_INSTR(0x3a, 0xa4),
+> +	ILI9881C_COMMAND_INSTR(0x8d, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0x87, 0xba),
+> +	ILI9881C_COMMAND_INSTR(0xb2, 0xd1),
+> +	ILI9881C_COMMAND_INSTR(0x26, 0x76),
+> +	ILI9881C_COMMAND_INSTR(0x88, 0x0b),
+> +	ILI9881C_SWITCH_PAGE_INSTR(1),
+> +	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
+> +	ILI9881C_COMMAND_INSTR(0x31, 0x00),
+> +	ILI9881C_COMMAND_INSTR(0x53, 0x8a),
+> +	ILI9881C_COMMAND_INSTR(0x55, 0x88),
+> +	ILI9881C_COMMAND_INSTR(0x50, 0xa6),
+> +	ILI9881C_COMMAND_INSTR(0x51, 0xa6),
+> +	ILI9881C_COMMAND_INSTR(0x60, 0x14),
+> +	ILI9881C_COMMAND_INSTR(0xa0, 0x08),
+> +	ILI9881C_COMMAND_INSTR(0xa1, 0x27),
+> +	ILI9881C_COMMAND_INSTR(0xa2, 0x36),
+> +	ILI9881C_COMMAND_INSTR(0xa3, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0xa4, 0x17),
+> +	ILI9881C_COMMAND_INSTR(0xa5, 0x2b),
+> +	ILI9881C_COMMAND_INSTR(0xa6, 0x1e),
+> +	ILI9881C_COMMAND_INSTR(0xa7, 0x1f),
+> +	ILI9881C_COMMAND_INSTR(0xa8, 0x96),
+> +	ILI9881C_COMMAND_INSTR(0xa9, 0x1c),
+> +	ILI9881C_COMMAND_INSTR(0xaa, 0x28),
+> +	ILI9881C_COMMAND_INSTR(0xab, 0x7c),
+> +	ILI9881C_COMMAND_INSTR(0xac, 0x1b),
+> +	ILI9881C_COMMAND_INSTR(0xad, 0x1a),
+> +	ILI9881C_COMMAND_INSTR(0xae, 0x4d),
+> +	ILI9881C_COMMAND_INSTR(0xaf, 0x23),
+> +	ILI9881C_COMMAND_INSTR(0xb0, 0x29),
+> +	ILI9881C_COMMAND_INSTR(0xb1, 0x4b),
+> +	ILI9881C_COMMAND_INSTR(0xb2, 0x5a),
+> +	ILI9881C_COMMAND_INSTR(0xb3, 0x2c),
+> +	ILI9881C_COMMAND_INSTR(0xc0, 0x08),
+> +	ILI9881C_COMMAND_INSTR(0xc1, 0x26),
+> +	ILI9881C_COMMAND_INSTR(0xc2, 0x36),
+> +	ILI9881C_COMMAND_INSTR(0xc3, 0x15),
+> +	ILI9881C_COMMAND_INSTR(0xc4, 0x17),
+> +	ILI9881C_COMMAND_INSTR(0xc5, 0x2b),
+> +	ILI9881C_COMMAND_INSTR(0xc6, 0x1f),
+> +	ILI9881C_COMMAND_INSTR(0xc7, 0x1f),
+> +	ILI9881C_COMMAND_INSTR(0xc8, 0x96),
+> +	ILI9881C_COMMAND_INSTR(0xc9, 0x1c),
+> +	ILI9881C_COMMAND_INSTR(0xca, 0x29),
+> +	ILI9881C_COMMAND_INSTR(0xcb, 0x7c),
+> +	ILI9881C_COMMAND_INSTR(0xcc, 0x1a),
+> +	ILI9881C_COMMAND_INSTR(0xcd, 0x19),
+> +	ILI9881C_COMMAND_INSTR(0xce, 0x4d),
+> +	ILI9881C_COMMAND_INSTR(0xcf, 0x22),
+> +	ILI9881C_COMMAND_INSTR(0xd0, 0x29),
+> +	ILI9881C_COMMAND_INSTR(0xd1, 0x4b),
+> +	ILI9881C_COMMAND_INSTR(0xd2, 0x59),
+> +	ILI9881C_COMMAND_INSTR(0xd3, 0x2c),
+> +};
+> +
+>  static inline struct ili9881c *panel_to_ili9881c(struct drm_panel *panel=
+)
+>  {
+>  	return container_of(panel, struct ili9881c, panel);
+> @@ -2699,6 +2888,23 @@ static const struct drm_display_mode dt300249_defa=
+ult_mode =3D {
+>  	.height_mm	=3D 121,
+>  };
+> =20
+> +static const struct drm_display_mode gpd_xd_default_mode =3D {
+> +	.clock		=3D 60000,
+> +
+> +	.hdisplay	=3D 720,
+> +	.hsync_start	=3D 720 + 10,
+> +	.hsync_end	=3D 720 + 10 + 13,
+> +	.htotal		=3D 720 + 10 + 13 + 4,
 
-Personally I would consider the panel without port practice legacy, see
-[1].
+Comparing to other panels in the same file, this panel seems to have a
+quite small HBP value.
 
-Maybe it'd be better to allow ports at sun6i-mipi-dsi binding and add them
-to allwinner DTs.
+The ILI9881C datasheet says that Page 1 Reg 27h~28h controls the HBP value,
+the default value is 5 and no panel in this file really sets these values;
+however all these panels are having a HBP value of at least 20.
+
+This seems to be weird, and can be a reason that the panel cannot
+synchronize to DSI signals.
 
 Thanks,
 Icenowy
 
-[1]
-http://patch.msgid.link/dki5db5xizrwwijmjbnbx7irg6if24l7punctr2wx35j4toi5c@=
-4rip7azwzt2k
+> +
+> +	.vdisplay	=3D 1280,
+> +	.vsync_start	=3D 1280 + 48,
+> +	.vsync_end	=3D 1280 + 48 + 4,
+> +	.vtotal		=3D 1280 + 48 + 4 + 8,
+> +
+> +	.width_mm	=3D 62,
+> +	.height_mm	=3D 111,
+> +};
+> +
+>  static int ili9881c_get_modes(struct drm_panel *panel,
+>  			      struct drm_connector *connector)
+>  {
+> @@ -2913,11 +3119,21 @@ static const struct ili9881c_desc dt300249_desc =
+=3D {
+>  	.lanes =3D 4,
+>  };
+> =20
+> +static const struct ili9881c_desc gpd_xd_desc =3D {
+> +	.init =3D gpd_xd_init,
+> +	.init_length =3D ARRAY_SIZE(gpd_xd_init),
+> +	.mode =3D &gpd_xd_default_mode,
+> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
+> +		      MIPI_DSI_MODE_LPM,
+> +	.lanes =3D 4,
+> +};
+> +
+>  static const struct of_device_id ili9881c_of_match[] =3D {
+>  	{ .compatible =3D "bananapi,lhr050h41", .data =3D &lhr050h41_desc },
+>  	{ .compatible =3D "bestar,bsd1218-a101kl68", .data =3D &bsd1218_a101kl6=
+8_desc },
+>  	{ .compatible =3D "dcltek,dt300249", .data =3D &dt300249_desc },
+>  	{ .compatible =3D "feixin,k101-im2byl02", .data =3D &k101_im2byl02_desc=
+ },
+> +	{ .compatible =3D "gpd,xd-panel", .data =3D &gpd_xd_desc },
+>  	{ .compatible =3D "startek,kd050hdfia020", .data =3D &kd050hdfia020_des=
+c },
+>  	{ .compatible =3D "tdo,tl050hdv35", .data =3D &tl050hdv35_desc },
+>  	{ .compatible =3D "wanchanglong,w552946aaa", .data =3D &w552946aaa_desc=
+ },
 
->=20
-> The S30 board devicetree is not posted yet; it will follow with the
-> panel as a child of the DSI host in the same way. With the port
-> required, it could not pass dtbs_check, as there is nothing on this
-> host for the port to point at.
->=20
-> The Rockchip and Qualcomm hosts keep linking their panel through the
-> graph; panel-common still allows the port for them.
->=20
-> Thanks,
-> Romain
