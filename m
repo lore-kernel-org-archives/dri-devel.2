@@ -2,63 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE09606A690
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD66A606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JLo6Cm/7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhVlglFH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01D9911291B;
-	Thu,  3 Dec 2026 14:23:01 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BA8211291B
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796307775; x=1827843775;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=89lBwLcVkRhjDLMgLmXP1k23QRvmmmPjJ1+Tp4BojuI=;
- b=JLo6Cm/7uaoEdTrHsgIpBRJaxejAYQ//9bYtzEANcOeoyFBuKkEV3UoX
- QyigRmfAJyRuK5aFBNoW0+UnDRWBZiVp7QJLzLppz2PMsHy64GXCQOWdO
- FiTkViT/pcuLx/Ndf1D8FzYJRj05hvB+yDGlCw22ddaaKPIIuVpsQYTq5
- qEARjtfz/naz1I5IiGPNgvkm2UfAnWpzyMr/y4SoLDlj7nOOVLv2VQuC5
- ufXYqdLzGaTlKq0c3kN20j4zKIczK9LvwEYxtnUjZMCKdStoMMi3kpjO7
- FEU7Yant6qvUgP2VP/RJCZrvWu9CX1+Zet3Ig8ihH08CpVRy38vFEnuaE w==;
-X-CSE-ConnectionGUID: jBYf8agmS22FMn6h5r2h+Q==
-X-CSE-MsgGUID: ZcbJIWmDR2+MN8qscSqUeQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5167168"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5167168"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 06:22:55 -0800
-X-CSE-ConnectionGUID: rsbI6JFVQiCxBVyVbUXPwQ==
-X-CSE-MsgGUID: /kQRnc2BQairIWxdvrYSkw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14376130"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.132])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 06:22:53 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Yaroslav
- Bolyukin <iam@lach.pw>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-Subject: Re: [PATCH v2] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
- timings preferred
-In-Reply-To: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
-Date: Thu, 03 Dec 2026 16:22:49 +0200
-Message-ID: <4dc03a3615f8ed9272bf3982452fb81ac502c05b@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33DDB11291D;
+	Thu,  3 Dec 2026 14:23:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 71F0C11291D
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 14:23:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id AC299629C3;
+ Thu,  3 Dec 2026 14:23:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6461F00896;
+ Thu,  3 Dec 2026 14:23:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796307797;
+ bh=NkRmC4x/jQEv1TL36DFCuwN1sMKMFbDl4F8hZ4P8XTs=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=HhVlglFHo08OgsBuH+PCfN8riL8TE/UjuUcHEmSUsT51OL1RzHYTmH7miOtYtWApb
+ taAg9KL3gA9/76JWRwQ11c68cECqcqoY7bE9dg9GelSZk67u2kZQ4GXaNHETQ8Wik9
+ B5UL3EMgB0bHvnrcXbokL1wgFKSgRZVJFWeOiC5YTYXSkx8uL+3yxJAxJlvnGYqYV3
+ D3Hw6N136R2cZCdUI2fHmh3qZGaQ2skxb8Um2EhGv9Lrwc3raHVi857AH+XzxEsrqH
+ scw0QX/rUY5o3RL9Y77nuYxDQToc30aho0cmP6UqrGaviXJdsBUqnEd01fb95fbQZS
+ 4zYTQK/2ZW4ZA==
+Message-ID: <sashiko-outbox-247951@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 04/10] drm/msm: Check drm_sched_entity_init() return
+ value
+To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261203140128.6813-5-tvrtko.ursulin@igalia.com>
+References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
+ <20261203140128.6813-5-tvrtko.ursulin@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:23:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,91 +49,53 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Wed, 02 Dec 2026, Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org> wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->
-> In a DisplayID Type VII timing data block of revision 2 or later, bit 7
-> of the timing options means YCbCr 4:2:0 support, not preferred timing.
-> Only treat it as preferred in Type I and older Type VII blocks.
->
-> Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
-> Cc: stable@vger.kernel.org # v5.18+
-> Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm: inaccurate commit message and missing Fixes tag
+--
 
-Pushed to drm-misc-fixes, thanks for the patch.
+commit 21999ea1c8eea57d5acd6db9fdbfa393532b555c
+Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-BR,
-Jani.
+> drm/msm: Check drm_sched_entity_init() return value
+>
+> Start checking drm_sched_entity_init() return value in preparation of
+> making that API a bit stricter.
+>
+> No functional change intended as the failure path should never trigger in
+> this driver given drm_sched_init() happens before and it's failure is
+> always fatal.
+>
+> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
+> Cc: Dmitry Baryshkov <lumag@kernel.org>
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: freedreno@lists.freedesktop.org
 
-> ---
-> edid-decode reads bit 7 the same way. Local KUnit case: a Type VII
-> revision 2 timing with bit 7 set was preferred before and is not after;
-> Type I and Type VII revisions 0 and 1 are unchanged. No such display tested.
->
-> If "drm/edid: Add the modes of CTA Type VII video timing data blocks"
-> lands first, I will send a new version that passes the revision there too.
->
-> Developed with Claude (Anthropic), which wrote the code and commit message; I reviewed it.
-> ---
-> Changes in v2:
-> - int block_rev, check the revision before the flag, Cc stable (Jani)
-> - Link to v1: https://patch.msgid.link/20261201-displayid-t7-y420-v1-1-da4e2c15ec3f@gmail.com
-> ---
->  drivers/gpu/drm/drm_edid.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b8f882a17c8f..93e7b1fb8e46 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
-> @@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
->  
->  static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
->  							    const struct displayid_detailed_timings_1 *timings,
-> -							    bool type_7)
-> +							    bool type_7, int block_rev)
->  {
->  	struct drm_display_mode *mode;
->  	unsigned int pixel_clock = (timings->pixel_clock[0] |
-> @@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
->  	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
->  	mode->type = DRM_MODE_TYPE_DRIVER;
->  
-> -	if (timings->flags & 0x80)
-> +	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
-> +	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
->  		mode->type |= DRM_MODE_TYPE_PREFERRED;
->  	drm_mode_set_name(mode);
->  
-> @@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
->  	for (i = 0; i < num_timings; i++) {
->  		struct displayid_detailed_timings_1 *timings = &det->timings[i];
->  
-> -		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
-> +		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
-> +						      block->rev & 0x7);
->  		if (!newmode)
->  			continue;
->  
->
-> ---
-> base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-> change-id: 20261130-displayid-t7-y420-058c00501fb0
->
-> Best regards,
-> --  
-> Arun Iyengar <aiyengar1990@gmail.com>
->
->
+[Severity: Low]
+Is the "no functional change intended" claim accurate here?
 
--- 
-Jani Nikula, Intel
+drm_sched_entity_init() allocates entity->stats via
+drm_sched_entity_stats_new() and returns -ENOMEM on allocation failure even
+when drm_sched_init() succeeded.  Previously, ignoring that error left
+queue->entity zeroed while still registering the queue, leading to a NULL
+pointer dereference in drm_sched_entity_stats_put() on teardown.
+
+Since this fixes a reachable allocation-failure crash, should the commit
+message be updated and include:
+
+  Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203140128.6813=
+-1-tvrtko.ursulin@igalia.com?part=3D4
