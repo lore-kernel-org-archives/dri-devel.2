@@ -2,49 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F936606BCE4
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D5606BCC1
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tJfa4u9E
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=aRsFS316
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A83B9112839;
-	Thu,  3 Dec 2026 12:10:46 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010045.outbound.protection.outlook.com [52.101.46.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 04961112848
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:10:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF179112844;
+	Thu,  3 Dec 2026 12:10:47 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011004.outbound.protection.outlook.com [52.101.52.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 19DB0112839
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:10:41 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e3MCXpgCIkWSYM0yGbtFQD0G7TmofLZmAcSx4LJ+RX8GDA1WYzEZRO6YCaV2Zi2UYuxOMeZ+s+lddyqSldoA2tNZSf4lUt54hm7EEPSbHdQxeWWoj2/f+Z0peMf6CkF1+86zuON3Z88/uUPaUTLWRUKLyaYv85zekX8kpjBXi3iRtVowCSAqoYkXLukjarP+JhAho8E8uAsOLPgaDMmfSQNiV5osqUXZ7KVnm57s8yZiSGGPtkBcLmTJIiHvVEDQ5FTbFhieum6sTXrgec3kFGXkCxc34x9/2N8bhfJ7u+H2UqmMia+0PaNOZaHkmA+e1m52sx6TgZ4HzJPwIUblSQ==
+ b=AssD2xj2Bq0B1vpkUXMMcAD9pm+sah6vig3QQBpdgVrLFus30rOFyWLRiHO0LmDCJ/sdIi+MFPUo6NMbUJlf1kUGildnBHk0Nd/U6GZ8YHt7y80nV0w9NsR3Cd5dMZ1FlJMorI6/PYUFfi/2+flEVeLMb6jEDYcGHtRUSMAKc2DetoF55Rm84OvtnJy6DgyKggm3E5v/SPDhbMrAEfcMEuBpJyq7tbObRiJRz51AdUdu4HJ4CKBfIg+d9ONYmyCIdie8wMQB5zsJNoM13YR6b7D417k2kPcL4feDZS+VngXwVrCVCq++xlt6/9+QC2qGgtO/o1EN1+wHxYn+n1Pmqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f6X9b732gWSKi6t6oSSwuroR6e9ebV5Ir6e/zlZw5tI=;
- b=i3bdLEW3sv++ST0ScJudDbqn0pF6vzJVZ43cn/2Cn7ux6B1AcGP99PbLppQJuVD1G9mY1C3s6IbRjuH8rZulwR/IjRa42vMzNQTEtXusSCBMVbkJVn/0wapxJAvH4hM6pukWgyWMZ4xw8Ztm2UtI2vYjXrDzP0kZ0CNsUJxnBgi3XMLh1LZ2chjFI0cujDVAbNQ7IZWt0lL8TJZSnk3PSCZG9vZeUNlit7EMFPaXT9EkFeYUk12Jd+BidqwFN3Gr1yAJnE0pebHgVvTP0XhivIEnmQMDO+0UzGIUgRK1Sbu8WacnX1sMST5B2LHUDOKtQXhpnohwM90AbihaFLca5g==
+ bh=5XIZQbmfvUqvQ1+1cJo2z2WofBW7qUzEveoEwzVO1QU=;
+ b=jVMK+PFAfNKxbQ0z2vDXXzn5+eg9NncX4/IrY9PvKgFfRphnTrJFUVQRiJ75Z6Ufu/WAL4NSfFGRiBTwjRGDr5+z2M7+JcUSazTYeAcUpwqi3bgsftcJ68Vh9lmj2/wv0BOzEHsH1Vn2hDciKGXDiFNVAEAXraSpa7TRnuc4LfJnhwJw47ifMzPKV7wyA/qxyFUaI11iMqxUDuT1aecMA1rChBK6+BlB15Li9wntTGPjhxxjshLOTXggxUAnd2dMK4BFFd0n/ygO3CLoolVh4PXdG/r7I4ufhGzJwlMwBnHDxrtd4TDzeapHxQaOSgjvqf7xEldXrJxsb1HeuqNpAg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f6X9b732gWSKi6t6oSSwuroR6e9ebV5Ir6e/zlZw5tI=;
- b=tJfa4u9EFG6vOYyn6FXkqyzuQ38LKGup+0oM//fEXCjZVh4Ta60DSUcoUYe10z/4k0jpuYtvkYOJenpKGJD8CmtM7Gzl8FGt7/NQrlihD7+DzGisxRfLU8HcFo8FvjbGgf338D1Sd7vPRSLpMlzRCTVp1nTTfiVin3LSF34YMFZ1gCuK/80i62wROzDzq0iPIcsyFr3hXgCw3B9s5ijpkQoiQblOAnG2e+YQRcuf2Z7kAfjYPsMTSzV9oWY+5HzxMe28Kee2KnmJynsYrdtyZm6601Nm/rpo7ofFVB9E+9PB+M4iyMkslVHzAMAxnv70EuCMXmadnq9zrpyt0C+YeA==
+ bh=5XIZQbmfvUqvQ1+1cJo2z2WofBW7qUzEveoEwzVO1QU=;
+ b=aRsFS316eCT/7F+wUkAuQdLWADzSijVq2a1XOvy4ozRAcHFSHpsiD8zkkvnAv/izXFN24w7+fFgyRDtzWkDai7XkLtVVorNXz8OYOBrETQ/pkdIgA7PADrjw8vFR0/WMtKiHe7lKqq7sPPnr+y7hhwzh/cZxlanV/ur7o4Fx4vJmn9rPOxMnvc5Xtxtu/i9rFQHJKNWk+N0cGR0KFQ5r48jL0vrBC3yRF7bHHiou/z5Uyui6BTLuVqeWvlm5398Fk0iDd+jupCwOpJIej/h6mBUmOrw1BTr+6aZAEP4IxNAa4PHP2bka7c9JBcZxI5DRzflC16SMZCAo2Kx/aYY8Jg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
  by IA0PR12MB8984.namprd12.prod.outlook.com (2603:10b6:208:492::13)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Thu, 3 Dec
- 2026 12:10:23 +0000
+ 2026 12:10:29 +0000
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 12:10:23 +0000
+ 12:10:27 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 03 Dec 2026 21:09:31 +0900
-Subject: [PATCH 14/15] gpu: nova-core: gsp: delete the r570 RPC commands
+Date: Thu, 03 Dec 2026 21:09:32 +0900
+Subject: [PATCH 15/15] gpu: nova-core: firmware: delete the r570 bindings
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-b4-r000-switch-v1-14-b1463ec6dae2@nvidia.com>
+Message-Id: <20261203-b4-r000-switch-v1-15-b1463ec6dae2@nvidia.com>
 References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
 In-Reply-To: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -69,74 +69,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TY4P301CA0037.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:2be::6) To PH7PR12MB6858.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4P286CA0136.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:37f::13) To PH7PR12MB6858.namprd12.prod.outlook.com
  (2603:10b6:510:1b4::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|IA0PR12MB8984:EE_
-X-MS-Office365-Filtering-Correlation-Id: a45b7d76-7e90-4a96-7bac-08df5136681b
+X-MS-Office365-Filtering-Correlation-Id: 49195c55-6626-4b19-b39e-08df51366a99
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|23010399003|366016|376014|1800799024|7416014|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|921020|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261022113327099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: sZ5B2oWlvrjSA5hu3vIct9gId9QamC/Iv+DjCd2ZsMq8YyK0ieyigN65QQU21T2LvL72J+gSnXSwcFgBLpxpre7oShbvt71MdtvNR/KpF8xg6ZwHT2iT+59dJ5wtjGqsjTmWAaDXQCnjWzisvXwcUFxHOmIdy+z7dS6xFjxtVECIMXAPA8HwPcS3YQnjxe7Q1R/sBT+li0w/xSmuQH2sJFHk8ZNUGqTW/TCYPUAc2mPBCZz6EtL0LqMWPOlUFyk42ZdtXnHwTUGIoTJOpnzr+AfH/gvSNehdaGiMDYygB4vO6+sRoJK46e2FI1zxX0q7bNfT7DUAIrH6EkxEmL7tpxp4Pbb9HfAMf2YXGIx75kF5atR0Ebmd9qEJD/9Mx95kokbo4f+6vkKr2CYmNJvuVLNmeVRf3FX77XD54eerzl3kM3SzfhpuUEJTbwfFdwC9QBAkp5ZxJj3GHr5PJog6JaeKTUVBzT841NPtYV2X1AOTZPW7BCRcPICpZr5e1JkvFbwuOHRe7ZOQVKBRgQKda7jHbCq4djnjFu/elBsXk2u9Rf2PL62dxuEjNs8IlmR8Wq1w1DInJ9dISvozSRUOhXxUFaXOmZ2BihIc1LX5gyJcU+t6Eys6QqrhNPRt7ItYGi4PCcmeB6hwERKUS833InMfnLtDRoEzmxqUKfwftAA0mbB71MZ5UZMKKWmwvs7hKLTdu57X0QIafm+CWrf2Sw==
+ ARA:13230040|10070799003|23010399003|366016|376014|1800799024|7416014|11063799006|5023799004|6133799003|261009220027099003|261009223027099003|261009221227099003|261009223327099003|261009221727099003|18002099003|22082099003|3023799007|921020|260925022911599003|260925021911599003|260925021311599003|10067099003|56012099006|261026121527099003|261102130727099003|261102123227099003|261021123027099003|261022115727099003|261022113327099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info: le8xMTyoiwh6XqG3p3VYTR54zjNa5o5vqFlkme6dAfU/YpIeA2DCE1+blftCeUb5TIxfCsZnQBj8Tw+KteLM7zoNXaKzW1OXeEg0d/u5ZRmPAfyZfSxhXtuPOL++f84+xbJAYgQIx55mg4OcnvGWAqXh8TTkJsWeu23hZvqlAu1iT5S1EGx5rLQMQ4lOaq/InkvwDhXXh5YzWv75+9L3SQPQ/3M1FWurZKHGFMT0wV2kH1UnQ3zCHDyB3ZWuyiDv5t5kPPShTw516BBtEpMxebhFS8pUXrKlG6GzvWWNjx+K/AdUOez3WX8XQfYK9TOc9eZz+jgheCJ22Szc9w1LY2KydWsE0Rbl0WxDs0fFB6afR+Y35SggnKIUJlrIXRzZoq5luMpFgrutjN9VQm9b53JRCA/eNy42CIDQ8dmU8OoDfNXQBBBb67p3E7EujEl3tugyPxTOIXwjp4SOt5HxPj1CVS+usYnorURjBOZun9YGYy7Kb3B3tDy7V0Ki++/unxlBjyD8E9+mtzKMGjdBHoFt34Ruxnnkv9OkAQJLHYTgWoV8Gie44KHkgIsHFR+xIECHCmpd9+GyC/QgZzc6nJM94/BoxuJq1TWSxWdazvEOXplzmpe4GkThsl0LmxzsD9Gf6rFCJ0U0bXI3qWt2jZVgtQqnj48vc3+/uv4nSddiMPKerm2NcQK1mSfIwagA+3OhcMVEHdJBoCHw5NwHvA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB6858.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(23010399003)(366016)(376014)(1800799024)(7416014)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(921020)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261022113327099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003);
+ SFS:(13230040)(10070799003)(23010399003)(366016)(376014)(1800799024)(7416014)(11063799006)(5023799004)(6133799003)(261009220027099003)(261009223027099003)(261009221227099003)(261009223327099003)(261009221727099003)(18002099003)(22082099003)(3023799007)(921020)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(56012099006)(261026121527099003)(261102130727099003)(261102123227099003)(261021123027099003)(261022115727099003)(261022113327099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021135927099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RTlEVEI5VmJnd0JuNzlmT0VzTG1kSDE2Y0JmaTJ5M215VFRqcTNIb0Q1dmhS?=
- =?utf-8?B?aWJFVzBOb2x4T01LSVVDejFjbVdmZUlucXhCR29QSnR6bVVJL0lkSUhRdFhu?=
- =?utf-8?B?eWRBMnRMeXZ2T0dwV1I5RFZHMUF4SG1LczhSL21CUFY2Ti9UUTdrUWdBNlNp?=
- =?utf-8?B?aks1ZjNwUkEwMXJQN2M3eU1kNzQ4SXU3dVR5empHNkFES0pCQlBSaE1yTTZv?=
- =?utf-8?B?Mi95SjY5ZUlCSmp4TFhnVXdUM214MnUwQ1FadHE2bnQwWVBjaVVJMVNHVi9C?=
- =?utf-8?B?c3JXRFN3a05ObSswZTdrL3dFcnAwUjF2WEVEWGwzOFpVRzNhemFuTTNsS0NX?=
- =?utf-8?B?MXdNc0VPdXdLN0wrMWFvdXA4eVBNb3lXWjN2SmJtZDQzN3dsNDd4VWQxTjR3?=
- =?utf-8?B?LzkwUy84dWowWTRjSXBXc2k4SW9RaS94MzZlS0gyZUtoZHlPZVJSRE1SYW1I?=
- =?utf-8?B?MG5IeHd0d0Q2Y3U3RWdiQ3NmUHlsM1lmdVIrNW9abXdZbGdGZzRXM3hvb3ky?=
- =?utf-8?B?Zll2Y00yZ1NHNlVJeUt4MzQycVlFWldCSzNhcHVsUHBiNFU4TkdDVEk2QzVl?=
- =?utf-8?B?QzcxM2hXU1FUd1NwWDI4QWhHaitNdkRjbHM3MTd0N2NlQlltL3lMdktXY2RS?=
- =?utf-8?B?b2hqR2VSWE1kNk92SXY5KzJERFZjRXA2UXgzaVRLbm9peHFlcElnZUtVVEZr?=
- =?utf-8?B?WEVSUHRBNEY5OUdZSWp2cytBd0FCZXRKWllCS0U5STh3NEc5T2dYZjdsQmZZ?=
- =?utf-8?B?cUY2UFBjVFQyY1hNMjFTUFVwUE16M211Q1A5b0RXdmRPZzlnWGF2SDVvcmNR?=
- =?utf-8?B?clVaK1d0Nmhqc2Z5UlVkblFGZXA1eHZQU0ZiWjlJaGdZd0pWNWFXaFdKSXpv?=
- =?utf-8?B?M2tCUEtGNnRjWG9IYlp1VEtEVHZyL3JjQXQwUHRzYlArYXpmczBWWDlrQStq?=
- =?utf-8?B?dUlLOWRmUWJ1ZmdqSm1iUUduUXYvVzlSeE95MlhSMzFzajZ4bFdaUVptaGhT?=
- =?utf-8?B?THhaY0RNU2tEYWNoV0YxM1hYQmpXcmM4Y0VyaWtKK1I1b2tUM0pCNFJRdUtt?=
- =?utf-8?B?OWhWUzBVWk9xeDZCRXVOcWdSNG5TZzZ3a2ROUHdOVWo2OXp5aGxhVk9uQWNj?=
- =?utf-8?B?QzZYVGJHWVI5VEd5N2JHR2JnRGxRRmFkRk9odWh3eDZUbm9WNCtJczZIUncr?=
- =?utf-8?B?aC9qdGVBV2tNaThieDM3ZWliK0J6eUwvZjZjWnhTNWxraTVmRW9ZUkRXemFZ?=
- =?utf-8?B?U3dlNS9YQ1JldDFaM3dtanorc1JDZ2o2dnp2dGk5eXV4Z0k0d0xGeFZiaHFj?=
- =?utf-8?B?bzhpZUk3czhTY1dyVk5ud2N4QkdQN0N2UUJVNGFzOFplVHo1bGUybWkzSjZM?=
- =?utf-8?B?UWEydFRDL2I1VVU0N1NEb3FHUGNxNE83eHlnUzZFTHJtNDFxV0pMeE0vUFBZ?=
- =?utf-8?B?Nms5b2hvQUpOcm1acWVRSS9ieStpZ2RIcmVjRHNxZ05xS2tGRGRKeHE0NXpj?=
- =?utf-8?B?K0UzTmE4dEVYUTdLVDcwRWRXYjExR2lvMVpDOWo0dUNGYWFzNWpRQlhKZy9E?=
- =?utf-8?B?K0wySEdKVDV4OE1lKyt2eG5wN1JNalNhK2kwUGhUSVdHOVZEN1c3aDJydmZx?=
- =?utf-8?B?dEJNNkZHa1lOQmJFM3BKVFovbVZ0Q2VoTjBSdm1DTU92Vmk4UFBHWlBzSUhI?=
- =?utf-8?B?SUY1ZE9IL0lXWnFxTS8zeHhlWk1vdUxHQkQ1VkFZRXIzajBMOC90a2t1OGVv?=
- =?utf-8?B?cWhjdzdiRlIzSVJrRVExNjF5THlHWlhZOUVyY1U4STBVNTF2WlhOMkVhaWpI?=
- =?utf-8?B?dHVzTVc0S1FYVUpwUUhhYlhIK1RLM0NhVVpvZnQzZElVaW4rRVpRS1RnbXk5?=
- =?utf-8?B?TU9ZUWVQcHFMZlQrQUFncjl3ZVpXY1REOUhad0tENDNhMzVOeDJDU3ExTnN6?=
- =?utf-8?B?d0ExeFd5aGRxUURkMnZGOUIwR1huREZrUVI4NFc5MysydEI4QXN3d29yLzJJ?=
- =?utf-8?B?QTBzWlRBYlF2N1J1R1NYazRmRnZ0Z3FpRUhPYkV1UTFhaEVvWmk3amdKNkFT?=
- =?utf-8?B?cXF4N0V3Qi92Q2xuNDA1VEdXVEVLemRMWjBzcW1HTkV4cEtBTlB0MXh5cG1r?=
- =?utf-8?B?RDFZM3lRL0dtVXl4RnFUeDlSOXRtMEVuNzhnRE1nMmJCb2JTN2pkZzdoSk11?=
- =?utf-8?B?SEY2eFl1REF4b1J3MFZ3aEN4MW1sdjdOYUUvUDJRT2YzVEV4WkJsRWtDT2RV?=
- =?utf-8?B?dUdjeWFIR01sTGRId2FKcFBMR3VyYVJ2SVNRb3NPNEFvKzI3NCs0TnpFazVn?=
- =?utf-8?B?aVkvdUdTelhmZFNRWE05aW00NUFJQTk4OU9BVjBBVlVEazA4aUdqMDRaYmwz?=
- =?utf-8?Q?P3lw9PUhDNg6vd+Kvo1/S4lmWGvC7D8LoHMDDU2wJ/K6A?=
-X-MS-Exchange-AntiSpam-MessageData-1: cbRaelZGipORuA==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YzVxZVJzSEVZeWZJYWM0TXpNL2gxTHJIL0U5OEpnM3hiQS9aL281aHJlQkJJ?=
+ =?utf-8?B?dVhvVytDcXVJSTVnbWh5TGFwenFCSURURCs5cDBUU3g5ck40Ni8wd2hFN0lq?=
+ =?utf-8?B?alVjRWRGbE5zZjRMbDV0Q2FjalloVzU3QS9rR2FzYjdHWkZjYUVjbjhZcnVP?=
+ =?utf-8?B?cDN1bXl2MDM0Z1BvblcwZDhYekdnYWpxYnBKUlY1Vjd6QTJJZ2RIS0V1MVFa?=
+ =?utf-8?B?dTBUMjR2M1NXSHhIRjFIajhhRWlhUzczcTJBN3BBWWhWS1hOVVVROFVxTVYx?=
+ =?utf-8?B?dnNSZzZaSHRpaG14UVRpa012OXMzNTVLRHp2QUlXQW03SktiMDU4NzhWdDhP?=
+ =?utf-8?B?YmFsQVZUamdhMzlWVW1ydWxLRjdIK3I1RDdGbjJFTnoxcmsrcUtGaFQxbmV0?=
+ =?utf-8?B?K0tTbjRTeTRwZTI4WEUyV0hrTUQ3K3FHQWw5S2lDYy9CQ0JaUnJrU1NUWkF5?=
+ =?utf-8?B?cTBFc0JsY001cElTQlM0YkphUHJ6WlpzTFVlYXVQRm9ZbHRGNG9pNmx1c2FN?=
+ =?utf-8?B?UC9henJ3OU5zYitpSDN0b21tRDFseS9YTjJsVHJSQm1kWmhmZ2tKZ3NXSUx3?=
+ =?utf-8?B?TXVCbjQzZmsvTkRHcDBjOXhiT21RNmZkdmg5MWxmV2NnSG9nRUpkeTdEdmpS?=
+ =?utf-8?B?a0xWZS96STdkQ3BzVjQ2L08vS3Rud1owWEY0RG1zWWJUWTAvWkpDSkMyVDZO?=
+ =?utf-8?B?d05qOWhSOStmeWJ4clRnNjVGeEpKU3VjU1pDdXZkQTBtTlFSQ3JjcTNtcElJ?=
+ =?utf-8?B?SjZJc2pscVdVZFBLaDJkN3NaRWdkQU5CdFpVUWxFYlJJaHh2NzNSSkM0dlk5?=
+ =?utf-8?B?RzR6T3Y3V0tScHZzZUVVR3VidUlYMmtXaGU1Y0JIQkg4N2twd0hUUHdndlpV?=
+ =?utf-8?B?UlFXSjJQdGpLZ3dUTDRYZ1hIUHdUcmF3UU5XbkpkNkFKT0VlNUg0M2pOVnNP?=
+ =?utf-8?B?cWV0cTlMeTBBTmx5R1cwdnhUUG1JUmxoTXdIalg1R1loS1VxdXpwbi82VitQ?=
+ =?utf-8?B?MnR0OWZZdDdBcEdwR2NCUGdxWW85a3NJR3RySHRxaVphYmZpYnJwU0hraXV2?=
+ =?utf-8?B?QlFvY1A2M3pPWkJpQy94S1QxRktlRThQaHllZjRqa1pKYnlpQ1VyT2lWd0xP?=
+ =?utf-8?B?QXY4bWppRmNsZXpCTGtvQzE4WnlEVUFwTjhKS2ZURU5lZjc2QlZITHFXSStE?=
+ =?utf-8?B?RnBWQ0Y5cmEwV2ZncUp0dk5mQ2plblYxQmw4UmtvbWRWM0d2aExndFlSQTVM?=
+ =?utf-8?B?ZERGMFFyRFNKeFdncmliNTJ6ZkN6YUJxSTk1dHd3WjlJYmc1eG13c2RZYWwy?=
+ =?utf-8?B?TnZPWDhoVU4wcVdFV2J4cGZzL2hsS0xEMHEzdHZyMDIrWGRuZW1TU201T2dw?=
+ =?utf-8?B?NXg3RjFGa2dpRCtycGJDcUZ2clpJL1pCKzRpRExvbmVDanJIZW8xMVYxcGlH?=
+ =?utf-8?B?a1JibVRFYmFtN3RHcXBKbUZ1Y1puSGJQRHg5NG1TR0xYOWc1dGdCMEJLY2k0?=
+ =?utf-8?B?TUJBeThRSGowTVVMclJ0YjlZa0l0Y2s2NldxVE5DSUN6bkljREI2ZlFROGR0?=
+ =?utf-8?B?NGNZWm01V3hnQlZ5dVBMU09xWjlNYzF4eWNmekhVcU5JOHkvOTkxVHhlQ1JT?=
+ =?utf-8?B?NHBhMS9mYUcvWnBLRjFrQUxFdVJINkpsaFlYa3U0R0dTNUp1TVROaXNNTTRq?=
+ =?utf-8?B?Vmp2eUpRTk1vVlp4OVpvUlMyR0R3MkU5dWIwd1o2a25OZGlCQTNmbGdJbExR?=
+ =?utf-8?B?bGtLRmFWOHRONjlCSjEwWHJvR1BHZ1Z2c20zbU9BSEY4VFgydlhyYjlmSTBu?=
+ =?utf-8?B?d3lZaFZsekhtTzVkR2FmL0dqR2JlY21Ud1dIWjBWNnorVWtValU4dEpWa1NB?=
+ =?utf-8?B?QnJVaUFub0o4NzF3Ym9zMStJRCtGQUJpWU13amxBck5zaGIyNnAzbTJGT051?=
+ =?utf-8?B?eGRxczVKTUJJY2VPYjlrTCtROXdiV0FYZWt1Z1loRGhiMExNbUNYUmtjQlJ0?=
+ =?utf-8?B?WmxFY1VHbDhDbWVsOWIxVUs0a2t6K2FQZ1lrYzVtNTBrNzIxdzVYSkhEQUFi?=
+ =?utf-8?B?bzQ5eHZidzJ3STdTRi91anYzeDY0R1hZb1dwVm02aUFDQ0NxSEhUZ0syM2dW?=
+ =?utf-8?B?Nk9hUGFnUUF3UmlNT0JOc1B1MUNQWWpsRHM0aHVRQmQycVFFOG1sMDFtYzM3?=
+ =?utf-8?B?cEpEUjJpaC9LcktJZnduMjRGaXFEeXM0bDB4dHUwbjVJMTZNaFRCRmgwaWNv?=
+ =?utf-8?B?cFN6SFozOHhaeEpnd2tYT2NKWlExVGhrcDB3VzRNN1p1bE52dDdlN1lkb3A5?=
+ =?utf-8?B?eGZIaitpaWY5R0xSbWVVUXpsUXJhMlBsZnRKbGFJUFFVelFHM1lOUXU0TVVV?=
+ =?utf-8?Q?TOrV/RgtJJpbzsVlzUIjs/zjXRky+CqHwy9N+NgN8QA2q?=
+X-MS-Exchange-AntiSpam-MessageData-1: S664Wg4/kwskTQ==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a45b7d76-7e90-4a96-7bac-08df5136681b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 49195c55-6626-4b19-b39e-08df51366a99
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:10:22.9498 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:10:27.4034 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6wZlv1ZKTavNyZScHh8dETj1ETie2EpvQCXU98tyWTwgBmFA48ckm63X5tc3n7xSRwliZVojrv++DWdApBpQmA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: ypJoShhpF5leGtMvyAUDfR7J5sVZrC5JxFDMAwER5FYP3TzTDa2ZLJ9rzQR076eo1gVBJrrY3OReMPQdvQBi6w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8984
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -159,607 +159,1152 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: John Hubbard <jhubbard@nvidia.com>
 
-With the switch to the r000 GSP firmware, the GSP_INIT and GSP_SUSPEND
-GMC commands replaced the four RPC commands that the r570 boot and
-shutdown paths sent (SetSystemInfo, SetRegistry, GetGspStaticInfo and
-UnloadingGuestDriver), and the reply to GSP_INIT replaced the init-done
-event.
+The driver no longer refers to the r570 bindings, but their module is
+still declared, and its generated definitions are still compiled.
 
-Delete the unused r570 RPC commands module and its firmware payload
-wrappers.
+Delete the r570 bindings module, along with the last comment that names
+r570.
 
 Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+Reviewed-by: Timur Tabi <ttabi@nvidia.com>
+Reviewed-by: Zhi Wang <zhiw@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/commands.rs     |   2 -
- drivers/gpu/nova-core/gsp/commands/rpc.rs | 285 ------------------------------
- drivers/gpu/nova-core/gsp/fw/commands.rs  | 250 +-------------------------
- 3 files changed, 3 insertions(+), 534 deletions(-)
+ drivers/gpu/nova-core/fsp.rs                      |    3 +-
+ drivers/gpu/nova-core/gsp/fw.rs                   |    1 -
+ drivers/gpu/nova-core/gsp/fw/r570_144.rs          |   31 -
+ drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs | 1060 ---------------------
+ 4 files changed, 2 insertions(+), 1093 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
-index df920e3d8322..cf522a90eae4 100644
---- a/drivers/gpu/nova-core/gsp/commands.rs
-+++ b/drivers/gpu/nova-core/gsp/commands.rs
-@@ -2,8 +2,6 @@
- // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+index ea08cd58346f..5976a1730981 100644
+--- a/drivers/gpu/nova-core/fsp.rs
++++ b/drivers/gpu/nova-core/fsp.rs
+@@ -259,7 +259,8 @@ fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info: &FbSizes) -> Result<u64> {
+         // As per OpenRM's `kfspPrepareBootCommands_GH100`.
+         if fb_info.pmu_reserved_size != 0 {
+             offset = (offset + u64::from(fb_info.pmu_reserved_size))
+-                // The 2 MiB alignment is r570-specific.
++                // This must be aligned to WPR alignment (128 KiB) and be at least 128 KiB in size.
++                // 2 MiB satisfies both.
+                 .align_up(Alignment::SZ_2M)
+                 .ok_or(EINVAL)?;
+         }
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index c5ed5d47918a..48e0ea6aaea9 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -3,7 +3,6 @@
  
- pub(crate) mod gmc;
--#[expect(dead_code)]
--pub(crate) mod rpc;
+ pub(crate) mod commands;
+ mod r000_00;
+-mod r570_144;
  
- use core::{
-     ffi::FromBytesUntilNulError,
-diff --git a/drivers/gpu/nova-core/gsp/commands/rpc.rs b/drivers/gpu/nova-core/gsp/commands/rpc.rs
+ // Alias to avoid repeating the version number with every use.
+ use r000_00 as bindings;
+diff --git a/drivers/gpu/nova-core/gsp/fw/r570_144.rs b/drivers/gpu/nova-core/gsp/fw/r570_144.rs
 deleted file mode 100644
-index 084214d69f1f..000000000000
---- a/drivers/gpu/nova-core/gsp/commands/rpc.rs
+index 2e6f0d298756..000000000000
+--- a/drivers/gpu/nova-core/gsp/fw/r570_144.rs
 +++ /dev/null
-@@ -1,285 +0,0 @@
+@@ -1,31 +0,0 @@
 -// SPDX-License-Identifier: GPL-2.0
--// SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 -
--use core::{
--    array,
--    convert::Infallible, //
--};
+-//! Firmware bindings.
+-//!
+-//! Imports the generated bindings by `bindgen`.
+-//!
+-//! This module may not be directly used. Please abstract or re-export the needed symbols in the
+-//! parent module instead.
 -
--use kernel::{
--    device,
--    pci,
--    prelude::*,
--    transmute::{
--        AsBytes,
--        FromBytes, //
--    }, //
--};
+-#![allow(
+-    dead_code,
+-    clippy::all,
+-    clippy::undocumented_unsafe_blocks,
+-    clippy::ptr_as_ptr,
+-    clippy::ref_as_ptr,
+-    missing_docs,
+-    non_camel_case_types,
+-    non_upper_case_globals,
+-    non_snake_case,
+-    improper_ctypes,
+-    unreachable_pub,
+-    unsafe_op_in_unsafe_fn
+-)]
+-use kernel::ffi;
+-use pin_init::MaybeZeroable;
 -
--use crate::{
--    gpu::Chipset,
--    gsp::{
--        cmdq::{
--            rpc::{
--                CommandToGsp,
--                MessageFromGsp, //
--            },
--            Cmdq,
--            NoReply, //
--        },
--        commands::{
--            GspStaticInfo,
--            PowerStateLevel, //
--        },
--        fw::{
--            self,
--            MsgFunction, //
--        },
--    },
--    sbuffer::SBufferIter,
--    vgpu::VgpuState, //
--};
+-include!("r570_144/bindings.rs");
 -
--/// The `GspSetSystemInfo` command.
--pub(crate) struct SetSystemInfo<'a> {
--    pdev: &'a pci::Device<device::Bound>,
--    chipset: Chipset,
--    vgpu_state: VgpuState,
+-// SAFETY: This type has a size of zero, so its inclusion into another type should not affect their
+-// ability to implement `Zeroable`.
+-unsafe impl<T> kernel::prelude::Zeroable for __IncompleteArrayField<T> {}
+diff --git a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
+deleted file mode 100644
+index afe3e007f088..000000000000
+--- a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
++++ /dev/null
+@@ -1,1060 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-
+-#[repr(C)]
+-#[derive(Default)]
+-pub struct __IncompleteArrayField<T>(::core::marker::PhantomData<T>, [T; 0]);
+-impl<T> __IncompleteArrayField<T> {
+-    #[inline]
+-    pub const fn new() -> Self {
+-        __IncompleteArrayField(::core::marker::PhantomData, [])
+-    }
+-    #[inline]
+-    pub fn as_ptr(&self) -> *const T {
+-        self as *const _ as *const T
+-    }
+-    #[inline]
+-    pub fn as_mut_ptr(&mut self) -> *mut T {
+-        self as *mut _ as *mut T
+-    }
+-    #[inline]
+-    pub unsafe fn as_slice(&self, len: usize) -> &[T] {
+-        ::core::slice::from_raw_parts(self.as_ptr(), len)
+-    }
+-    #[inline]
+-    pub unsafe fn as_mut_slice(&mut self, len: usize) -> &mut [T] {
+-        ::core::slice::from_raw_parts_mut(self.as_mut_ptr(), len)
+-    }
 -}
--
--impl<'a> SetSystemInfo<'a> {
--    /// Creates a new `GspSetSystemInfo` command using the parameters of `pdev`.
--    pub(crate) fn new(
--        pdev: &'a pci::Device<device::Bound>,
--        chipset: Chipset,
--        vgpu_state: VgpuState,
--    ) -> Self {
--        Self {
--            pdev,
--            chipset,
--            vgpu_state,
+-impl<T> ::core::fmt::Debug for __IncompleteArrayField<T> {
+-    fn fmt(&self, fmt: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+-        fmt.write_str("__IncompleteArrayField")
+-    }
+-}
+-pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_0: u32 = 0;
+-pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_3: u32 = 3;
+-pub const NV2080_CTRL_GPU_SET_POWER_STATE_GPU_LEVEL_7: u32 = 7;
+-pub const NV_VGPU_MSG_SIGNATURE_VALID: u32 = 1129337430;
+-pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS2: u32 = 0;
+-pub const GSP_FW_HEAP_PARAM_OS_SIZE_LIBOS3_BAREMETAL: u32 = 23068672;
+-pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_TU10X: u32 = 8388608;
+-pub const GSP_FW_HEAP_PARAM_BASE_RM_SIZE_GH100: u32 = 14680064;
+-pub const GSP_FW_HEAP_PARAM_SIZE_PER_GB_FB: u32 = 98304;
+-pub const GSP_FW_HEAP_PARAM_CLIENT_ALLOC_SIZE: u32 = 100663296;
+-pub const GSP_FW_HEAP_SIZE_VGPU_DEFAULT: u32 = 609222656;
+-pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MIN_MB: u32 = 64;
+-pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS2_MAX_MB: u32 = 256;
+-pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MIN_MB: u32 = 88;
+-pub const GSP_FW_HEAP_SIZE_OVERRIDE_LIBOS3_BAREMETAL_MAX_MB: u32 = 280;
+-pub const GSP_FW_WPR_META_REVISION: u32 = 1;
+-pub const GSP_FW_WPR_META_MAGIC: i64 = -2577556379034558285;
+-pub const REGISTRY_TABLE_ENTRY_TYPE_DWORD: u32 = 1;
+-pub const GSP_MSG_QUEUE_ELEMENT_SIZE_MAX: u32 = 65536;
+-pub type __u8 = ffi::c_uchar;
+-pub type __u16 = ffi::c_ushort;
+-pub type __u32 = ffi::c_uint;
+-pub type __u64 = ffi::c_ulonglong;
+-pub type u8_ = __u8;
+-pub type u16_ = __u16;
+-pub type u32_ = __u32;
+-pub type u64_ = __u64;
+-pub const NV_VGPU_MSG_FUNCTION_NOP: _bindgen_ty_2 = 0;
+-pub const NV_VGPU_MSG_FUNCTION_SET_GUEST_SYSTEM_INFO: _bindgen_ty_2 = 1;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_ROOT: _bindgen_ty_2 = 2;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_DEVICE: _bindgen_ty_2 = 3;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_MEMORY: _bindgen_ty_2 = 4;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_CTX_DMA: _bindgen_ty_2 = 5;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_CHANNEL_DMA: _bindgen_ty_2 = 6;
+-pub const NV_VGPU_MSG_FUNCTION_MAP_MEMORY: _bindgen_ty_2 = 7;
+-pub const NV_VGPU_MSG_FUNCTION_BIND_CTX_DMA: _bindgen_ty_2 = 8;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_OBJECT: _bindgen_ty_2 = 9;
+-pub const NV_VGPU_MSG_FUNCTION_FREE: _bindgen_ty_2 = 10;
+-pub const NV_VGPU_MSG_FUNCTION_LOG: _bindgen_ty_2 = 11;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_VIDMEM: _bindgen_ty_2 = 12;
+-pub const NV_VGPU_MSG_FUNCTION_UNMAP_MEMORY: _bindgen_ty_2 = 13;
+-pub const NV_VGPU_MSG_FUNCTION_MAP_MEMORY_DMA: _bindgen_ty_2 = 14;
+-pub const NV_VGPU_MSG_FUNCTION_UNMAP_MEMORY_DMA: _bindgen_ty_2 = 15;
+-pub const NV_VGPU_MSG_FUNCTION_GET_EDID: _bindgen_ty_2 = 16;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_DISP_CHANNEL: _bindgen_ty_2 = 17;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_DISP_OBJECT: _bindgen_ty_2 = 18;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_SUBDEVICE: _bindgen_ty_2 = 19;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_DYNAMIC_MEMORY: _bindgen_ty_2 = 20;
+-pub const NV_VGPU_MSG_FUNCTION_DUP_OBJECT: _bindgen_ty_2 = 21;
+-pub const NV_VGPU_MSG_FUNCTION_IDLE_CHANNELS: _bindgen_ty_2 = 22;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_EVENT: _bindgen_ty_2 = 23;
+-pub const NV_VGPU_MSG_FUNCTION_SEND_EVENT: _bindgen_ty_2 = 24;
+-pub const NV_VGPU_MSG_FUNCTION_REMAPPER_CONTROL: _bindgen_ty_2 = 25;
+-pub const NV_VGPU_MSG_FUNCTION_DMA_CONTROL: _bindgen_ty_2 = 26;
+-pub const NV_VGPU_MSG_FUNCTION_DMA_FILL_PTE_MEM: _bindgen_ty_2 = 27;
+-pub const NV_VGPU_MSG_FUNCTION_MANAGE_HW_RESOURCE: _bindgen_ty_2 = 28;
+-pub const NV_VGPU_MSG_FUNCTION_BIND_ARBITRARY_CTX_DMA: _bindgen_ty_2 = 29;
+-pub const NV_VGPU_MSG_FUNCTION_CREATE_FB_SEGMENT: _bindgen_ty_2 = 30;
+-pub const NV_VGPU_MSG_FUNCTION_DESTROY_FB_SEGMENT: _bindgen_ty_2 = 31;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_SHARE_DEVICE: _bindgen_ty_2 = 32;
+-pub const NV_VGPU_MSG_FUNCTION_DEFERRED_API_CONTROL: _bindgen_ty_2 = 33;
+-pub const NV_VGPU_MSG_FUNCTION_REMOVE_DEFERRED_API: _bindgen_ty_2 = 34;
+-pub const NV_VGPU_MSG_FUNCTION_SIM_ESCAPE_READ: _bindgen_ty_2 = 35;
+-pub const NV_VGPU_MSG_FUNCTION_SIM_ESCAPE_WRITE: _bindgen_ty_2 = 36;
+-pub const NV_VGPU_MSG_FUNCTION_SIM_MANAGE_DISPLAY_CONTEXT_DMA: _bindgen_ty_2 = 37;
+-pub const NV_VGPU_MSG_FUNCTION_FREE_VIDMEM_VIRT: _bindgen_ty_2 = 38;
+-pub const NV_VGPU_MSG_FUNCTION_PERF_GET_PSTATE_INFO: _bindgen_ty_2 = 39;
+-pub const NV_VGPU_MSG_FUNCTION_PERF_GET_PERFMON_SAMPLE: _bindgen_ty_2 = 40;
+-pub const NV_VGPU_MSG_FUNCTION_PERF_GET_VIRTUAL_PSTATE_INFO: _bindgen_ty_2 = 41;
+-pub const NV_VGPU_MSG_FUNCTION_PERF_GET_LEVEL_INFO: _bindgen_ty_2 = 42;
+-pub const NV_VGPU_MSG_FUNCTION_MAP_SEMA_MEMORY: _bindgen_ty_2 = 43;
+-pub const NV_VGPU_MSG_FUNCTION_UNMAP_SEMA_MEMORY: _bindgen_ty_2 = 44;
+-pub const NV_VGPU_MSG_FUNCTION_SET_SURFACE_PROPERTIES: _bindgen_ty_2 = 45;
+-pub const NV_VGPU_MSG_FUNCTION_CLEANUP_SURFACE: _bindgen_ty_2 = 46;
+-pub const NV_VGPU_MSG_FUNCTION_UNLOADING_GUEST_DRIVER: _bindgen_ty_2 = 47;
+-pub const NV_VGPU_MSG_FUNCTION_TDR_SET_TIMEOUT_STATE: _bindgen_ty_2 = 48;
+-pub const NV_VGPU_MSG_FUNCTION_SWITCH_TO_VGA: _bindgen_ty_2 = 49;
+-pub const NV_VGPU_MSG_FUNCTION_GPU_EXEC_REG_OPS: _bindgen_ty_2 = 50;
+-pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_INFO: _bindgen_ty_2 = 51;
+-pub const NV_VGPU_MSG_FUNCTION_ALLOC_VIRTMEM: _bindgen_ty_2 = 52;
+-pub const NV_VGPU_MSG_FUNCTION_UPDATE_PDE_2: _bindgen_ty_2 = 53;
+-pub const NV_VGPU_MSG_FUNCTION_SET_PAGE_DIRECTORY: _bindgen_ty_2 = 54;
+-pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_PSTATE_INFO: _bindgen_ty_2 = 55;
+-pub const NV_VGPU_MSG_FUNCTION_TRANSLATE_GUEST_GPU_PTES: _bindgen_ty_2 = 56;
+-pub const NV_VGPU_MSG_FUNCTION_RESERVED_57: _bindgen_ty_2 = 57;
+-pub const NV_VGPU_MSG_FUNCTION_RESET_CURRENT_GR_CONTEXT: _bindgen_ty_2 = 58;
+-pub const NV_VGPU_MSG_FUNCTION_SET_SEMA_MEM_VALIDATION_STATE: _bindgen_ty_2 = 59;
+-pub const NV_VGPU_MSG_FUNCTION_GET_ENGINE_UTILIZATION: _bindgen_ty_2 = 60;
+-pub const NV_VGPU_MSG_FUNCTION_UPDATE_GPU_PDES: _bindgen_ty_2 = 61;
+-pub const NV_VGPU_MSG_FUNCTION_GET_ENCODER_CAPACITY: _bindgen_ty_2 = 62;
+-pub const NV_VGPU_MSG_FUNCTION_VGPU_PF_REG_READ32: _bindgen_ty_2 = 63;
+-pub const NV_VGPU_MSG_FUNCTION_SET_GUEST_SYSTEM_INFO_EXT: _bindgen_ty_2 = 64;
+-pub const NV_VGPU_MSG_FUNCTION_GET_GSP_STATIC_INFO: _bindgen_ty_2 = 65;
+-pub const NV_VGPU_MSG_FUNCTION_RMFS_INIT: _bindgen_ty_2 = 66;
+-pub const NV_VGPU_MSG_FUNCTION_RMFS_CLOSE_QUEUE: _bindgen_ty_2 = 67;
+-pub const NV_VGPU_MSG_FUNCTION_RMFS_CLEANUP: _bindgen_ty_2 = 68;
+-pub const NV_VGPU_MSG_FUNCTION_RMFS_TEST: _bindgen_ty_2 = 69;
+-pub const NV_VGPU_MSG_FUNCTION_UPDATE_BAR_PDE: _bindgen_ty_2 = 70;
+-pub const NV_VGPU_MSG_FUNCTION_CONTINUATION_RECORD: _bindgen_ty_2 = 71;
+-pub const NV_VGPU_MSG_FUNCTION_GSP_SET_SYSTEM_INFO: _bindgen_ty_2 = 72;
+-pub const NV_VGPU_MSG_FUNCTION_SET_REGISTRY: _bindgen_ty_2 = 73;
+-pub const NV_VGPU_MSG_FUNCTION_GSP_INIT_POST_OBJGPU: _bindgen_ty_2 = 74;
+-pub const NV_VGPU_MSG_FUNCTION_SUBDEV_EVENT_SET_NOTIFICATION: _bindgen_ty_2 = 75;
+-pub const NV_VGPU_MSG_FUNCTION_GSP_RM_CONTROL: _bindgen_ty_2 = 76;
+-pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_INFO2: _bindgen_ty_2 = 77;
+-pub const NV_VGPU_MSG_FUNCTION_DUMP_PROTOBUF_COMPONENT: _bindgen_ty_2 = 78;
+-pub const NV_VGPU_MSG_FUNCTION_UNSET_PAGE_DIRECTORY: _bindgen_ty_2 = 79;
+-pub const NV_VGPU_MSG_FUNCTION_GET_CONSOLIDATED_STATIC_INFO: _bindgen_ty_2 = 80;
+-pub const NV_VGPU_MSG_FUNCTION_GMMU_REGISTER_FAULT_BUFFER: _bindgen_ty_2 = 81;
+-pub const NV_VGPU_MSG_FUNCTION_GMMU_UNREGISTER_FAULT_BUFFER: _bindgen_ty_2 = 82;
+-pub const NV_VGPU_MSG_FUNCTION_GMMU_REGISTER_CLIENT_SHADOW_FAULT_BUFFER: _bindgen_ty_2 = 83;
+-pub const NV_VGPU_MSG_FUNCTION_GMMU_UNREGISTER_CLIENT_SHADOW_FAULT_BUFFER: _bindgen_ty_2 = 84;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_VGPU_FB_USAGE: _bindgen_ty_2 = 85;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_NVFBC_SW_SESSION_UPDATE_INFO: _bindgen_ty_2 = 86;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_NVENC_SW_SESSION_UPDATE_INFO: _bindgen_ty_2 = 87;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESET_CHANNEL: _bindgen_ty_2 = 88;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESET_ISOLATED_CHANNEL: _bindgen_ty_2 = 89;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_HANDLE_VF_PRI_FAULT: _bindgen_ty_2 = 90;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CLK_GET_EXTENDED_INFO: _bindgen_ty_2 = 91;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PERF_BOOST: _bindgen_ty_2 = 92;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PERF_VPSTATES_GET_CONTROL: _bindgen_ty_2 = 93;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_ZBC_CLEAR_TABLE: _bindgen_ty_2 = 94;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_ZBC_COLOR_CLEAR: _bindgen_ty_2 = 95;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_ZBC_DEPTH_CLEAR: _bindgen_ty_2 = 96;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPFIFO_SCHEDULE: _bindgen_ty_2 = 97;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_TIMESLICE: _bindgen_ty_2 = 98;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PREEMPT: _bindgen_ty_2 = 99;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FIFO_DISABLE_CHANNELS: _bindgen_ty_2 = 100;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_TSG_INTERLEAVE_LEVEL: _bindgen_ty_2 = 101;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_CHANNEL_INTERLEAVE_LEVEL: _bindgen_ty_2 = 102;
+-pub const NV_VGPU_MSG_FUNCTION_GSP_RM_ALLOC: _bindgen_ty_2 = 103;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_P2P_CAPS_V2: _bindgen_ty_2 = 104;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CIPHER_AES_ENCRYPT: _bindgen_ty_2 = 105;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CIPHER_SESSION_KEY: _bindgen_ty_2 = 106;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CIPHER_SESSION_KEY_STATUS: _bindgen_ty_2 = 107;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_CLEAR_ALL_SM_ERROR_STATES: _bindgen_ty_2 = 108;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_READ_ALL_SM_ERROR_STATES: _bindgen_ty_2 = 109;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_EXCEPTION_MASK: _bindgen_ty_2 = 110;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_PROMOTE_CTX: _bindgen_ty_2 = 111;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_CTXSW_PREEMPTION_BIND: _bindgen_ty_2 = 112;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_SET_CTXSW_PREEMPTION_MODE: _bindgen_ty_2 = 113;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_CTXSW_ZCULL_BIND: _bindgen_ty_2 = 114;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_INITIALIZE_CTX: _bindgen_ty_2 = 115;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_VASPACE_COPY_SERVER_RESERVED_PDES: _bindgen_ty_2 = 116;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FIFO_CLEAR_FAULTED_BIT: _bindgen_ty_2 = 117;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_LATEST_ECC_ADDRESSES: _bindgen_ty_2 = 118;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_MC_SERVICE_INTERRUPTS: _bindgen_ty_2 = 119;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DMA_SET_DEFAULT_VASPACE: _bindgen_ty_2 = 120;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_CE_PCE_MASK: _bindgen_ty_2 = 121;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_ZBC_CLEAR_TABLE_ENTRY: _bindgen_ty_2 = 122;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_NVLINK_PEER_ID_MASK: _bindgen_ty_2 = 123;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_NVLINK_STATUS: _bindgen_ty_2 = 124;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_P2P_CAPS: _bindgen_ty_2 = 125;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_P2P_CAPS_MATRIX: _bindgen_ty_2 = 126;
+-pub const NV_VGPU_MSG_FUNCTION_RESERVED_0: _bindgen_ty_2 = 127;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESERVE_PM_AREA_SMPC: _bindgen_ty_2 = 128;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESERVE_HWPM_LEGACY: _bindgen_ty_2 = 129;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_B0CC_EXEC_REG_OPS: _bindgen_ty_2 = 130;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_BIND_PM_RESOURCES: _bindgen_ty_2 = 131;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SUSPEND_CONTEXT: _bindgen_ty_2 = 132;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_RESUME_CONTEXT: _bindgen_ty_2 = 133;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_EXEC_REG_OPS: _bindgen_ty_2 = 134;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_MODE_MMU_DEBUG: _bindgen_ty_2 = 135;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_READ_SINGLE_SM_ERROR_STATE: _bindgen_ty_2 = 136;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_CLEAR_SINGLE_SM_ERROR_STATE: _bindgen_ty_2 = 137;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_MODE_ERRBAR_DEBUG: _bindgen_ty_2 = 138;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_NEXT_STOP_TRIGGER_TYPE: _bindgen_ty_2 = 139;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_ALLOC_PMA_STREAM: _bindgen_ty_2 = 140;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PMA_STREAM_UPDATE_GET_PUT: _bindgen_ty_2 = 141;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FB_GET_INFO_V2: _bindgen_ty_2 = 142;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FIFO_SET_CHANNEL_PROPERTIES: _bindgen_ty_2 = 143;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_GET_CTX_BUFFER_INFO: _bindgen_ty_2 = 144;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_KGR_GET_CTX_BUFFER_PTES: _bindgen_ty_2 = 145;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_EVICT_CTX: _bindgen_ty_2 = 146;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FB_GET_FS_INFO: _bindgen_ty_2 = 147;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GRMGR_GET_GR_FS_INFO: _bindgen_ty_2 = 148;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_STOP_CHANNEL: _bindgen_ty_2 = 149;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_PC_SAMPLING_MODE: _bindgen_ty_2 = 150;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PERF_RATED_TDP_GET_STATUS: _bindgen_ty_2 = 151;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PERF_RATED_TDP_SET_CONTROL: _bindgen_ty_2 = 152;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FREE_PMA_STREAM: _bindgen_ty_2 = 153;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_TIMER_SET_GR_TICK_FREQ: _bindgen_ty_2 = 154;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FIFO_SETUP_VF_ZOMBIE_SUBCTX_PDB: _bindgen_ty_2 = 155;
+-pub const NV_VGPU_MSG_FUNCTION_GET_CONSOLIDATED_GR_STATIC_INFO: _bindgen_ty_2 = 156;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_SINGLE_SM_SINGLE_STEP: _bindgen_ty_2 = 157;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_GET_TPC_PARTITION_MODE: _bindgen_ty_2 = 158;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GR_SET_TPC_PARTITION_MODE: _bindgen_ty_2 = 159;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_ALLOCATE: _bindgen_ty_2 = 160;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_DESTROY: _bindgen_ty_2 = 161;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_MAP: _bindgen_ty_2 = 162;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_UNMAP: _bindgen_ty_2 = 163;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_PUSH_STREAM: _bindgen_ty_2 = 164;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_PAGING_CHANNEL_SET_HANDLES: _bindgen_ty_2 = 165;
+-pub const NV_VGPU_MSG_FUNCTION_UVM_METHOD_STREAM_GUEST_PAGES_OPERATION: _bindgen_ty_2 = 166;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_INTERNAL_QUIESCE_PMA_CHANNEL: _bindgen_ty_2 = 167;
+-pub const NV_VGPU_MSG_FUNCTION_DCE_RM_INIT: _bindgen_ty_2 = 168;
+-pub const NV_VGPU_MSG_FUNCTION_REGISTER_VIRTUAL_EVENT_BUFFER: _bindgen_ty_2 = 169;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_EVENT_BUFFER_UPDATE_GET: _bindgen_ty_2 = 170;
+-pub const NV_VGPU_MSG_FUNCTION_GET_PLCABLE_ADDRESS_KIND: _bindgen_ty_2 = 171;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PERF_LIMITS_SET_STATUS_V2: _bindgen_ty_2 = 172;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_INTERNAL_SRIOV_PROMOTE_PMA_STREAM: _bindgen_ty_2 = 173;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_MMU_DEBUG_MODE: _bindgen_ty_2 = 174;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_INTERNAL_PROMOTE_FAULT_METHOD_BUFFERS: _bindgen_ty_2 = 175;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FLCN_GET_CTX_BUFFER_SIZE: _bindgen_ty_2 = 176;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FLCN_GET_CTX_BUFFER_INFO: _bindgen_ty_2 = 177;
+-pub const NV_VGPU_MSG_FUNCTION_DISABLE_CHANNELS: _bindgen_ty_2 = 178;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FABRIC_MEMORY_DESCRIBE: _bindgen_ty_2 = 179;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FABRIC_MEM_STATS: _bindgen_ty_2 = 180;
+-pub const NV_VGPU_MSG_FUNCTION_SAVE_HIBERNATION_DATA: _bindgen_ty_2 = 181;
+-pub const NV_VGPU_MSG_FUNCTION_RESTORE_HIBERNATION_DATA: _bindgen_ty_2 = 182;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_INTERNAL_MEMSYS_SET_ZBC_REFERENCED: _bindgen_ty_2 = 183;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_EXEC_PARTITIONS_CREATE: _bindgen_ty_2 = 184;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_EXEC_PARTITIONS_DELETE: _bindgen_ty_2 = 185;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPFIFO_GET_WORK_SUBMIT_TOKEN: _bindgen_ty_2 = 186;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPFIFO_SET_WORK_SUBMIT_TOKEN_NOTIF_INDEX: _bindgen_ty_2 = 187;
+-pub const NV_VGPU_MSG_FUNCTION_PMA_SCRUBBER_SHARED_BUFFER_GUEST_PAGES_OPERATION: _bindgen_ty_2 =
+-    188;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_MASTER_GET_VIRTUAL_FUNCTION_ERROR_CONT_INTR_MASK:
+-    _bindgen_ty_2 = 189;
+-pub const NV_VGPU_MSG_FUNCTION_SET_SYSMEM_DIRTY_PAGE_TRACKING_BUFFER: _bindgen_ty_2 = 190;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SUBDEVICE_GET_P2P_CAPS: _bindgen_ty_2 = 191;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_BUS_SET_P2P_MAPPING: _bindgen_ty_2 = 192;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_BUS_UNSET_P2P_MAPPING: _bindgen_ty_2 = 193;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_FLA_SETUP_INSTANCE_MEM_BLOCK: _bindgen_ty_2 = 194;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_MIGRATABLE_OPS: _bindgen_ty_2 = 195;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_TOTAL_HS_CREDITS: _bindgen_ty_2 = 196;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GET_HS_CREDITS: _bindgen_ty_2 = 197;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_HS_CREDITS: _bindgen_ty_2 = 198;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_PM_AREA_PC_SAMPLER: _bindgen_ty_2 = 199;
+-pub const NV_VGPU_MSG_FUNCTION_INVALIDATE_TLB: _bindgen_ty_2 = 200;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_QUERY_ECC_STATUS: _bindgen_ty_2 = 201;
+-pub const NV_VGPU_MSG_FUNCTION_ECC_NOTIFIER_WRITE_ACK: _bindgen_ty_2 = 202;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_GET_MODE_MMU_DEBUG: _bindgen_ty_2 = 203;
+-pub const NV_VGPU_MSG_FUNCTION_RM_API_CONTROL: _bindgen_ty_2 = 204;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CMD_INTERNAL_GPU_START_FABRIC_PROBE: _bindgen_ty_2 = 205;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_NVLINK_GET_INBAND_RECEIVED_DATA: _bindgen_ty_2 = 206;
+-pub const NV_VGPU_MSG_FUNCTION_GET_STATIC_DATA: _bindgen_ty_2 = 207;
+-pub const NV_VGPU_MSG_FUNCTION_RESERVED_208: _bindgen_ty_2 = 208;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_GPU_GET_INFO_V2: _bindgen_ty_2 = 209;
+-pub const NV_VGPU_MSG_FUNCTION_GET_BRAND_CAPS: _bindgen_ty_2 = 210;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CMD_NVLINK_INBAND_SEND_DATA: _bindgen_ty_2 = 211;
+-pub const NV_VGPU_MSG_FUNCTION_UPDATE_GPM_GUEST_BUFFER_INFO: _bindgen_ty_2 = 212;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CMD_INTERNAL_CONTROL_GSP_TRACE: _bindgen_ty_2 = 213;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SET_ZBC_STENCIL_CLEAR: _bindgen_ty_2 = 214;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SUBDEVICE_GET_VGPU_HEAP_STATS: _bindgen_ty_2 = 215;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_SUBDEVICE_GET_LIBOS_HEAP_STATS: _bindgen_ty_2 = 216;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_SET_MODE_MMU_GCC_DEBUG: _bindgen_ty_2 = 217;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_DBG_GET_MODE_MMU_GCC_DEBUG: _bindgen_ty_2 = 218;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESERVE_HES: _bindgen_ty_2 = 219;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RELEASE_HES: _bindgen_ty_2 = 220;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RESERVE_CCU_PROF: _bindgen_ty_2 = 221;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_RELEASE_CCU_PROF: _bindgen_ty_2 = 222;
+-pub const NV_VGPU_MSG_FUNCTION_RESERVED: _bindgen_ty_2 = 223;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CMD_GET_CHIPLET_HS_CREDIT_POOL: _bindgen_ty_2 = 224;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_CMD_GET_HS_CREDITS_MAPPING: _bindgen_ty_2 = 225;
+-pub const NV_VGPU_MSG_FUNCTION_CTRL_EXEC_PARTITIONS_EXPORT: _bindgen_ty_2 = 226;
+-pub const NV_VGPU_MSG_FUNCTION_NUM_FUNCTIONS: _bindgen_ty_2 = 227;
+-pub type _bindgen_ty_2 = ffi::c_uint;
+-pub const NV_VGPU_MSG_EVENT_FIRST_EVENT: _bindgen_ty_3 = 4096;
+-pub const NV_VGPU_MSG_EVENT_GSP_INIT_DONE: _bindgen_ty_3 = 4097;
+-pub const NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER: _bindgen_ty_3 = 4098;
+-pub const NV_VGPU_MSG_EVENT_POST_EVENT: _bindgen_ty_3 = 4099;
+-pub const NV_VGPU_MSG_EVENT_RC_TRIGGERED: _bindgen_ty_3 = 4100;
+-pub const NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED: _bindgen_ty_3 = 4101;
+-pub const NV_VGPU_MSG_EVENT_OS_ERROR_LOG: _bindgen_ty_3 = 4102;
+-pub const NV_VGPU_MSG_EVENT_RG_LINE_INTR: _bindgen_ty_3 = 4103;
+-pub const NV_VGPU_MSG_EVENT_GPUACCT_PERFMON_UTIL_SAMPLES: _bindgen_ty_3 = 4104;
+-pub const NV_VGPU_MSG_EVENT_SIM_READ: _bindgen_ty_3 = 4105;
+-pub const NV_VGPU_MSG_EVENT_SIM_WRITE: _bindgen_ty_3 = 4106;
+-pub const NV_VGPU_MSG_EVENT_SEMAPHORE_SCHEDULE_CALLBACK: _bindgen_ty_3 = 4107;
+-pub const NV_VGPU_MSG_EVENT_UCODE_LIBOS_PRINT: _bindgen_ty_3 = 4108;
+-pub const NV_VGPU_MSG_EVENT_VGPU_GSP_PLUGIN_TRIGGERED: _bindgen_ty_3 = 4109;
+-pub const NV_VGPU_MSG_EVENT_PERF_GPU_BOOST_SYNC_LIMITS_CALLBACK: _bindgen_ty_3 = 4110;
+-pub const NV_VGPU_MSG_EVENT_PERF_BRIDGELESS_INFO_UPDATE: _bindgen_ty_3 = 4111;
+-pub const NV_VGPU_MSG_EVENT_VGPU_CONFIG: _bindgen_ty_3 = 4112;
+-pub const NV_VGPU_MSG_EVENT_DISPLAY_MODESET: _bindgen_ty_3 = 4113;
+-pub const NV_VGPU_MSG_EVENT_EXTDEV_INTR_SERVICE: _bindgen_ty_3 = 4114;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_INBAND_RECEIVED_DATA_256: _bindgen_ty_3 = 4115;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_INBAND_RECEIVED_DATA_512: _bindgen_ty_3 = 4116;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_INBAND_RECEIVED_DATA_1024: _bindgen_ty_3 = 4117;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_INBAND_RECEIVED_DATA_2048: _bindgen_ty_3 = 4118;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_INBAND_RECEIVED_DATA_4096: _bindgen_ty_3 = 4119;
+-pub const NV_VGPU_MSG_EVENT_TIMED_SEMAPHORE_RELEASE: _bindgen_ty_3 = 4120;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_IS_GPU_DEGRADED: _bindgen_ty_3 = 4121;
+-pub const NV_VGPU_MSG_EVENT_PFM_REQ_HNDLR_STATE_SYNC_CALLBACK: _bindgen_ty_3 = 4122;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_FAULT_UP: _bindgen_ty_3 = 4123;
+-pub const NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE: _bindgen_ty_3 = 4124;
+-pub const NV_VGPU_MSG_EVENT_MIG_CI_CONFIG_UPDATE: _bindgen_ty_3 = 4125;
+-pub const NV_VGPU_MSG_EVENT_UPDATE_GSP_TRACE: _bindgen_ty_3 = 4126;
+-pub const NV_VGPU_MSG_EVENT_NVLINK_FATAL_ERROR_RECOVERY: _bindgen_ty_3 = 4127;
+-pub const NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD: _bindgen_ty_3 = 4128;
+-pub const NV_VGPU_MSG_EVENT_FECS_ERROR: _bindgen_ty_3 = 4129;
+-pub const NV_VGPU_MSG_EVENT_RECOVERY_ACTION: _bindgen_ty_3 = 4130;
+-pub const NV_VGPU_MSG_EVENT_NUM_EVENTS: _bindgen_ty_3 = 4131;
+-pub type _bindgen_ty_3 = ffi::c_uint;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct NV0080_CTRL_GPU_GET_SRIOV_CAPS_PARAMS {
+-    pub totalVFs: u32_,
+-    pub firstVfOffset: u32_,
+-    pub vfFeatureMask: u32_,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub FirstVFBar0Address: u64_,
+-    pub FirstVFBar1Address: u64_,
+-    pub FirstVFBar2Address: u64_,
+-    pub bar0Size: u64_,
+-    pub bar1Size: u64_,
+-    pub bar2Size: u64_,
+-    pub b64bitBar0: u8_,
+-    pub b64bitBar1: u8_,
+-    pub b64bitBar2: u8_,
+-    pub bSriovEnabled: u8_,
+-    pub bSriovHeavyEnabled: u8_,
+-    pub bEmulateVFBar0TlbInvalidationRegister: u8_,
+-    pub bClientRmAllocatedCtxBuffer: u8_,
+-    pub bNonPowerOf2ChannelCountSupported: u8_,
+-    pub bVfResizableBAR1Supported: u8_,
+-    pub __bindgen_padding_1: [u8; 7usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct NV2080_CTRL_BIOS_GET_SKU_INFO_PARAMS {
+-    pub BoardID: u32_,
+-    pub chipSKU: [ffi::c_char; 9usize],
+-    pub chipSKUMod: [ffi::c_char; 5usize],
+-    pub __bindgen_padding_0: [u8; 2usize],
+-    pub skuConfigVersion: u32_,
+-    pub project: [ffi::c_char; 5usize],
+-    pub projectSKU: [ffi::c_char; 5usize],
+-    pub CDP: [ffi::c_char; 6usize],
+-    pub projectSKUMod: [ffi::c_char; 2usize],
+-    pub __bindgen_padding_1: [u8; 2usize],
+-    pub businessCycle: u32_,
+-}
+-pub type NV2080_CTRL_CMD_FB_GET_FB_REGION_SURFACE_MEM_TYPE_FLAG = [u8_; 17usize];
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct NV2080_CTRL_CMD_FB_GET_FB_REGION_FB_REGION_INFO {
+-    pub base: u64_,
+-    pub limit: u64_,
+-    pub reserved: u64_,
+-    pub performance: u32_,
+-    pub supportCompressed: u8_,
+-    pub supportISO: u8_,
+-    pub bProtected: u8_,
+-    pub blackList: NV2080_CTRL_CMD_FB_GET_FB_REGION_SURFACE_MEM_TYPE_FLAG,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct NV2080_CTRL_CMD_FB_GET_FB_REGION_INFO_PARAMS {
+-    pub numFBRegions: u32_,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub fbRegion: [NV2080_CTRL_CMD_FB_GET_FB_REGION_FB_REGION_INFO; 16usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct NV2080_CTRL_GPU_GET_GID_INFO_PARAMS {
+-    pub index: u32_,
+-    pub flags: u32_,
+-    pub length: u32_,
+-    pub data: [u8_; 256usize],
+-}
+-impl Default for NV2080_CTRL_GPU_GET_GID_INFO_PARAMS {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
 -        }
 -    }
 -}
--
--impl<'a> CommandToGsp for SetSystemInfo<'a> {
--    const FUNCTION: MsgFunction = MsgFunction::GspSetSystemInfo;
--    type Command = fw::commands::GspSetSystemInfo;
--    type Reply = NoReply;
--    type InitError = Error;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init(self.pdev, self.chipset, self.vgpu_state)
--    }
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct DOD_METHOD_DATA {
+-    pub status: u32_,
+-    pub acpiIdListLen: u32_,
+-    pub acpiIdList: [u32_; 16usize],
 -}
--
--struct RegistryEntry {
--    key: &'static str,
--    value: u32,
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct JT_METHOD_DATA {
+-    pub status: u32_,
+-    pub jtCaps: u32_,
+-    pub jtRevId: u16_,
+-    pub bSBIOSCaps: u8_,
+-    pub __bindgen_padding_0: u8,
 -}
--
--/// The `SetRegistry` command.
--pub(crate) struct SetRegistry {
--    entries: KVec<RegistryEntry>,
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct MUX_METHOD_DATA_ELEMENT {
+-    pub acpiId: u32_,
+-    pub mode: u32_,
+-    pub status: u32_,
 -}
--
--impl SetRegistry {
--    /// Creates a new `SetRegistry` command, using a set of hardcoded entries.
--    pub(crate) fn new(vgpu_state: VgpuState) -> Result<Self> {
--        let mut entries = KVec::new();
--
--        // RMSecBusResetEnable - enables PCI secondary bus reset
--        entries.push(
--            RegistryEntry {
--                key: "RMSecBusResetEnable",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        // RMForcePcieConfigSave - forces GSP-RM to preserve PCI configuration registers on
--        // any PCI reset.
--        entries.push(
--            RegistryEntry {
--                key: "RMForcePcieConfigSave",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        // RMDevidCheckIgnore - allows GSP-RM to boot even if the PCI dev ID is not found
--        // in the internal product name database.
--        entries.push(
--            RegistryEntry {
--                key: "RMDevidCheckIgnore",
--                value: 1,
--            },
--            GFP_KERNEL,
--        )?;
--
--        if matches!(vgpu_state, VgpuState::Enabled { .. }) {
--            // RMSetSriovMode - required when vGPU is enabled.
--            entries.push(
--                RegistryEntry {
--                    key: "RMSetSriovMode",
--                    value: 1,
--                },
--                GFP_KERNEL,
--            )?;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct MUX_METHOD_DATA {
+-    pub tableLen: u32_,
+-    pub acpiIdMuxModeTable: [MUX_METHOD_DATA_ELEMENT; 16usize],
+-    pub acpiIdMuxPartTable: [MUX_METHOD_DATA_ELEMENT; 16usize],
+-    pub acpiIdMuxStateTable: [MUX_METHOD_DATA_ELEMENT; 16usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct CAPS_METHOD_DATA {
+-    pub status: u32_,
+-    pub optimusCaps: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct ACPI_METHOD_DATA {
+-    pub bValid: u8_,
+-    pub __bindgen_padding_0: [u8; 3usize],
+-    pub dodMethodData: DOD_METHOD_DATA,
+-    pub jtMethodData: JT_METHOD_DATA,
+-    pub muxMethodData: MUX_METHOD_DATA,
+-    pub capsMethodData: CAPS_METHOD_DATA,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct VIRTUAL_DISPLAY_GET_MAX_RESOLUTION_PARAMS {
+-    pub headIndex: u32_,
+-    pub maxHResolution: u32_,
+-    pub maxVResolution: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct VIRTUAL_DISPLAY_GET_NUM_HEADS_PARAMS {
+-    pub numHeads: u32_,
+-    pub maxNumHeads: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct BUSINFO {
+-    pub deviceID: u16_,
+-    pub vendorID: u16_,
+-    pub subdeviceID: u16_,
+-    pub subvendorID: u16_,
+-    pub revisionID: u8_,
+-    pub __bindgen_padding_0: u8,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_VF_INFO {
+-    pub totalVFs: u32_,
+-    pub firstVFOffset: u32_,
+-    pub FirstVFBar0Address: u64_,
+-    pub FirstVFBar1Address: u64_,
+-    pub FirstVFBar2Address: u64_,
+-    pub b64bitBar0: u8_,
+-    pub b64bitBar1: u8_,
+-    pub b64bitBar2: u8_,
+-    pub __bindgen_padding_0: [u8; 5usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_PCIE_CONFIG_REG {
+-    pub linkCap: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct EcidManufacturingInfo {
+-    pub ecidLow: u32_,
+-    pub ecidHigh: u32_,
+-    pub ecidExtended: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct FW_WPR_LAYOUT_OFFSET {
+-    pub nonWprHeapOffset: u64_,
+-    pub frtsOffset: u64_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct GspStaticConfigInfo_t {
+-    pub grCapsBits: [u8_; 23usize],
+-    pub __bindgen_padding_0: u8,
+-    pub gidInfo: NV2080_CTRL_GPU_GET_GID_INFO_PARAMS,
+-    pub SKUInfo: NV2080_CTRL_BIOS_GET_SKU_INFO_PARAMS,
+-    pub __bindgen_padding_1: [u8; 4usize],
+-    pub fbRegionInfoParams: NV2080_CTRL_CMD_FB_GET_FB_REGION_INFO_PARAMS,
+-    pub sriovCaps: NV0080_CTRL_GPU_GET_SRIOV_CAPS_PARAMS,
+-    pub sriovMaxGfid: u32_,
+-    pub engineCaps: [u32_; 3usize],
+-    pub poisonFuseEnabled: u8_,
+-    pub __bindgen_padding_2: [u8; 7usize],
+-    pub fb_length: u64_,
+-    pub fbio_mask: u64_,
+-    pub fb_bus_width: u32_,
+-    pub fb_ram_type: u32_,
+-    pub fbp_mask: u64_,
+-    pub l2_cache_size: u32_,
+-    pub gpuNameString: [u8_; 64usize],
+-    pub gpuShortNameString: [u8_; 64usize],
+-    pub gpuNameString_Unicode: [u16_; 64usize],
+-    pub bGpuInternalSku: u8_,
+-    pub bIsQuadroGeneric: u8_,
+-    pub bIsQuadroAd: u8_,
+-    pub bIsNvidiaNvs: u8_,
+-    pub bIsVgx: u8_,
+-    pub bGeforceSmb: u8_,
+-    pub bIsTitan: u8_,
+-    pub bIsTesla: u8_,
+-    pub bIsMobile: u8_,
+-    pub bIsGc6Rtd3Allowed: u8_,
+-    pub bIsGc8Rtd3Allowed: u8_,
+-    pub bIsGcOffRtd3Allowed: u8_,
+-    pub bIsGcoffLegacyAllowed: u8_,
+-    pub bIsMigSupported: u8_,
+-    pub RTD3GC6TotalBoardPower: u16_,
+-    pub RTD3GC6PerstDelay: u16_,
+-    pub __bindgen_padding_3: [u8; 2usize],
+-    pub bar1PdeBase: u64_,
+-    pub bar2PdeBase: u64_,
+-    pub bVbiosValid: u8_,
+-    pub __bindgen_padding_4: [u8; 3usize],
+-    pub vbiosSubVendor: u32_,
+-    pub vbiosSubDevice: u32_,
+-    pub bPageRetirementSupported: u8_,
+-    pub bSplitVasBetweenServerClientRm: u8_,
+-    pub bClRootportNeedsNosnoopWAR: u8_,
+-    pub __bindgen_padding_5: u8,
+-    pub displaylessMaxHeads: VIRTUAL_DISPLAY_GET_NUM_HEADS_PARAMS,
+-    pub displaylessMaxResolution: VIRTUAL_DISPLAY_GET_MAX_RESOLUTION_PARAMS,
+-    pub __bindgen_padding_6: [u8; 4usize],
+-    pub displaylessMaxPixels: u64_,
+-    pub hInternalClient: u32_,
+-    pub hInternalDevice: u32_,
+-    pub hInternalSubdevice: u32_,
+-    pub bSelfHostedMode: u8_,
+-    pub bAtsSupported: u8_,
+-    pub bIsGpuUefi: u8_,
+-    pub bIsEfiInit: u8_,
+-    pub ecidInfo: [EcidManufacturingInfo; 2usize],
+-    pub fwWprLayoutOffset: FW_WPR_LAYOUT_OFFSET,
+-}
+-impl Default for GspStaticConfigInfo_t {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
 -        }
--
--        Ok(Self { entries })
 -    }
 -}
--
--impl CommandToGsp for SetRegistry {
--    const FUNCTION: MsgFunction = MsgFunction::SetRegistry;
--    type Command = fw::commands::PackedRegistryTable;
--    type Reply = NoReply;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init(self.entries.len() as u32, self.size() as u32)
--    }
--
--    fn variable_payload_len(&self) -> usize {
--        let mut key_size = 0;
--        for entry in self.entries.iter() {
--            key_size += entry.key.len() + 1; // +1 for NULL terminator
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GspSystemInfo {
+-    pub gpuPhysAddr: u64_,
+-    pub gpuPhysFbAddr: u64_,
+-    pub gpuPhysInstAddr: u64_,
+-    pub gpuPhysIoAddr: u64_,
+-    pub nvDomainBusDeviceFunc: u64_,
+-    pub simAccessBufPhysAddr: u64_,
+-    pub notifyOpSharedSurfacePhysAddr: u64_,
+-    pub pcieAtomicsOpMask: u64_,
+-    pub consoleMemSize: u64_,
+-    pub maxUserVa: u64_,
+-    pub pciConfigMirrorBase: u32_,
+-    pub pciConfigMirrorSize: u32_,
+-    pub PCIDeviceID: u32_,
+-    pub PCISubDeviceID: u32_,
+-    pub PCIRevisionID: u32_,
+-    pub pcieAtomicsCplDeviceCapMask: u32_,
+-    pub oorArch: u8_,
+-    pub __bindgen_padding_0: [u8; 7usize],
+-    pub clPdbProperties: u64_,
+-    pub Chipset: u32_,
+-    pub bGpuBehindBridge: u8_,
+-    pub bFlrSupported: u8_,
+-    pub b64bBar0Supported: u8_,
+-    pub bMnocAvailable: u8_,
+-    pub chipsetL1ssEnable: u32_,
+-    pub bUpstreamL0sUnsupported: u8_,
+-    pub bUpstreamL1Unsupported: u8_,
+-    pub bUpstreamL1PorSupported: u8_,
+-    pub bUpstreamL1PorMobileOnly: u8_,
+-    pub bSystemHasMux: u8_,
+-    pub upstreamAddressValid: u8_,
+-    pub FHBBusInfo: BUSINFO,
+-    pub chipsetIDInfo: BUSINFO,
+-    pub __bindgen_padding_1: [u8; 2usize],
+-    pub acpiMethodData: ACPI_METHOD_DATA,
+-    pub hypervisorType: u32_,
+-    pub bIsPassthru: u8_,
+-    pub __bindgen_padding_2: [u8; 7usize],
+-    pub sysTimerOffsetNs: u64_,
+-    pub gspVFInfo: GSP_VF_INFO,
+-    pub bIsPrimary: u8_,
+-    pub isGridBuild: u8_,
+-    pub __bindgen_padding_3: [u8; 2usize],
+-    pub pcieConfigReg: GSP_PCIE_CONFIG_REG,
+-    pub gridBuildCsp: u32_,
+-    pub bPreserveVideoMemoryAllocations: u8_,
+-    pub bTdrEventSupported: u8_,
+-    pub bFeatureStretchVblankCapable: u8_,
+-    pub bEnableDynamicGranularityPageArrays: u8_,
+-    pub bClockBoostSupported: u8_,
+-    pub bRouteDispIntrsToCPU: u8_,
+-    pub __bindgen_padding_4: [u8; 6usize],
+-    pub hostPageSize: u64_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct MESSAGE_QUEUE_INIT_ARGUMENTS {
+-    pub sharedMemPhysAddr: u64_,
+-    pub pageTableEntryCount: u32_,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub cmdQueueOffset: u64_,
+-    pub statQueueOffset: u64_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SR_INIT_ARGUMENTS {
+-    pub oldLevel: u32_,
+-    pub flags: u32_,
+-    pub bInPMTransition: u8_,
+-    pub __bindgen_padding_0: [u8; 3usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_ARGUMENTS_CACHED {
+-    pub messageQueueInitArguments: MESSAGE_QUEUE_INIT_ARGUMENTS,
+-    pub srInitArguments: GSP_SR_INIT_ARGUMENTS,
+-    pub gpuInstance: u32_,
+-    pub bDmemStack: u8_,
+-    pub __bindgen_padding_0: [u8; 7usize],
+-    pub profilerArgs: GSP_ARGUMENTS_CACHED__bindgen_ty_1,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_ARGUMENTS_CACHED__bindgen_ty_1 {
+-    pub pa: u64_,
+-    pub size: u64_,
+-}
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub union rpc_message_rpc_union_field_v03_00 {
+-    pub spare: u32_,
+-    pub cpuRmGfid: u32_,
+-}
+-impl Default for rpc_message_rpc_union_field_v03_00 {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
 -        }
--        self.entries.len() * size_of::<fw::commands::PackedRegistryEntry>() + key_size
 -    }
--
--    fn init_variable_payload(
--        &self,
--        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
--    ) -> Result {
--        let string_data_start_offset = size_of::<Self::Command>()
--            + self.entries.len() * size_of::<fw::commands::PackedRegistryEntry>();
--
--        // Array for string data.
--        let mut string_data = KVec::new();
--
--        for entry in self.entries.iter() {
--            dst.write_all(
--                fw::commands::PackedRegistryEntry::new(
--                    (string_data_start_offset + string_data.len()) as u32,
--                    entry.value,
--                )
--                .as_bytes(),
--            )?;
--
--            let key_bytes = entry.key.as_bytes();
--            string_data.extend_from_slice(key_bytes, GFP_KERNEL)?;
--            string_data.push(0, GFP_KERNEL)?;
+-}
+-pub type rpc_message_rpc_union_field_v = rpc_message_rpc_union_field_v03_00;
+-#[repr(C)]
+-#[derive(MaybeZeroable)]
+-pub struct rpc_message_header_v03_00 {
+-    pub header_version: u32_,
+-    pub signature: u32_,
+-    pub length: u32_,
+-    pub function: u32_,
+-    pub rpc_result: u32_,
+-    pub rpc_result_private: u32_,
+-    pub sequence: u32_,
+-    pub u: rpc_message_rpc_union_field_v,
+-    pub rpc_message_data: __IncompleteArrayField<u8_>,
+-}
+-impl Default for rpc_message_header_v03_00 {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
 -        }
--
--        dst.write_all(string_data.as_slice())
 -    }
 -}
--
--/// Message type for GSP initialization done notification.
--struct GspInitDone;
--
--// SAFETY: `GspInitDone` is a zero-sized type with no bytes, therefore it
--// trivially has no uninitialized bytes.
--unsafe impl FromBytes for GspInitDone {}
--
--impl MessageFromGsp for GspInitDone {
--    const FUNCTION: MsgFunction = MsgFunction::GspInitDone;
--    type InitError = Infallible;
--    type Message = ();
--
--    fn read(
--        _msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        Ok(GspInitDone)
--    }
+-pub type rpc_message_header_v = rpc_message_header_v03_00;
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub struct GspFwWprMeta {
+-    pub magic: u64_,
+-    pub revision: u64_,
+-    pub sysmemAddrOfRadix3Elf: u64_,
+-    pub sizeOfRadix3Elf: u64_,
+-    pub sysmemAddrOfBootloader: u64_,
+-    pub sizeOfBootloader: u64_,
+-    pub bootloaderCodeOffset: u64_,
+-    pub bootloaderDataOffset: u64_,
+-    pub bootloaderManifestOffset: u64_,
+-    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1,
+-    pub gspFwRsvdStart: u64_,
+-    pub nonWprHeapOffset: u64_,
+-    pub nonWprHeapSize: u64_,
+-    pub gspFwWprStart: u64_,
+-    pub gspFwHeapOffset: u64_,
+-    pub gspFwHeapSize: u64_,
+-    pub gspFwOffset: u64_,
+-    pub bootBinOffset: u64_,
+-    pub frtsOffset: u64_,
+-    pub frtsSize: u64_,
+-    pub gspFwWprEnd: u64_,
+-    pub fbSize: u64_,
+-    pub vgaWorkspaceOffset: u64_,
+-    pub vgaWorkspaceSize: u64_,
+-    pub bootCount: u64_,
+-    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2,
+-    pub gspFwHeapVfPartitionCount: u8_,
+-    pub flags: u8_,
+-    pub padding: [u8_; 2usize],
+-    pub pmuReservedSize: u32_,
+-    pub verified: u64_,
 -}
--
--/// Waits for GSP initialization to complete.
--pub(crate) fn wait_gsp_init_done(cmdq: &Cmdq<'_>) -> Result {
--    cmdq.await_rpc_msg::<GspInitDone>().map(|_| ())
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub union GspFwWprMeta__bindgen_ty_1 {
+-    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_1__bindgen_ty_1,
+-    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_1__bindgen_ty_2,
 -}
--
--/// The `GetGspStaticInfo` command.
--pub(crate) struct GetGspStaticInfo;
--
--impl CommandToGsp for GetGspStaticInfo {
--    const FUNCTION: MsgFunction = MsgFunction::GetGspStaticInfo;
--    type Command = fw::commands::GspStaticConfigInfo;
--    type Reply = GspStaticInfo;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        Self::Command::init_zeroed()
--    }
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_1 {
+-    pub sysmemAddrOfSignature: u64_,
+-    pub sizeOfSignature: u64_,
 -}
--
--impl MessageFromGsp for GspStaticInfo {
--    const FUNCTION: MsgFunction = MsgFunction::GetGspStaticInfo;
--    type Message = fw::commands::GspStaticConfigInfo;
--    type InitError = Error;
--
--    fn read(
--        msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        let mut usable_fb_regions = KVec::new();
--        for region in msg.usable_fb_regions() {
--            usable_fb_regions.push(region, GFP_KERNEL)?;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GspFwWprMeta__bindgen_ty_1__bindgen_ty_2 {
+-    pub gspFwHeapFreeListWprOffset: u32_,
+-    pub unused0: u32_,
+-    pub unused1: u64_,
+-}
+-impl Default for GspFwWprMeta__bindgen_ty_1 {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
 -        }
--        let total_fb_end = msg.total_fb_end().ok_or(EINVAL)?;
--
--        Ok(GspStaticInfo {
--            gpu_name: msg.gpu_name_str(),
--            gpu_short_name: msg.gpu_short_name_str(),
--            gpu_gid: msg.gpu_gid(),
--            bar1_pde_base: msg.bar1_pde_base(),
--            usable_fb_regions,
--            total_fb_end,
--        })
 -    }
 -}
--
--/// The `UnloadingGuestDriver` command, used to shut down the GSP.
--///
--/// Only used within the `gsp` module.
--pub(crate) struct UnloadingGuestDriver {
--    level: PowerStateLevel,
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub union GspFwWprMeta__bindgen_ty_2 {
+-    pub __bindgen_anon_1: GspFwWprMeta__bindgen_ty_2__bindgen_ty_1,
+-    pub __bindgen_anon_2: GspFwWprMeta__bindgen_ty_2__bindgen_ty_2,
 -}
--
--impl UnloadingGuestDriver {
--    /// Creates a new `UnloadingGuestDriver` command for the given [`PowerStateLevel`].
--    pub(crate) fn new(level: PowerStateLevel) -> Self {
--        Self { level }
--    }
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_1 {
+-    pub partitionRpcAddr: u64_,
+-    pub partitionRpcRequestOffset: u16_,
+-    pub partitionRpcReplyOffset: u16_,
+-    pub elfCodeOffset: u32_,
+-    pub elfDataOffset: u32_,
+-    pub elfCodeSize: u32_,
+-    pub elfDataSize: u32_,
+-    pub lsUcodeVersion: u32_,
 -}
--
--impl CommandToGsp for UnloadingGuestDriver {
--    const FUNCTION: MsgFunction = MsgFunction::UnloadingGuestDriver;
--    type Command = fw::commands::UnloadingGuestDriver;
--    type Reply = UnloadingGuestDriverReply;
--    type InitError = Infallible;
--
--    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
--        fw::commands::UnloadingGuestDriver::new(self.level)
--    }
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GspFwWprMeta__bindgen_ty_2__bindgen_ty_2 {
+-    pub partitionRpcPadding: [u32_; 4usize],
+-    pub sysmemAddrOfCrashReportQueue: u64_,
+-    pub sizeOfCrashReportQueue: u32_,
+-    pub lsUcodeVersionPadding: [u32_; 1usize],
 -}
--
--/// The reply from the GSP to the [`UnloadingGuestDriver`] command.
--pub(crate) struct UnloadingGuestDriverReply;
--
--impl MessageFromGsp for UnloadingGuestDriverReply {
--    const FUNCTION: MsgFunction = MsgFunction::UnloadingGuestDriver;
--    type InitError = Infallible;
--    type Message = ();
--
--    fn read(
--        _msg: &Self::Message,
--        _sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        Ok(UnloadingGuestDriverReply)
+-impl Default for GspFwWprMeta__bindgen_ty_2 {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
 -    }
 -}
-diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
-index f83a04bc0816..f72b4c94efe6 100644
---- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-@@ -11,11 +11,7 @@
-     bitfield,
-     device,
-     pci,
--    prelude::*,
--    transmute::{
--        AsBytes,
--        FromBytes, //
--    }, //
-+    prelude::*, //
- };
- 
- use crate::{
-@@ -32,230 +28,13 @@
-             Required,
-             TruncatingArray, //
-         },
--        GSP_PAGE_SIZE, //
-     },
--    num::IntoSafeCast,
-     vgpu::VgpuState, //
- };
- 
--use super::r570_144 as bindings;
-+use super::bindings;
- 
--/// Payload of the `GspSetSystemInfo` command.
--#[repr(transparent)]
--pub(crate) struct GspSetSystemInfo {
--    inner: bindings::GspSystemInfo,
--}
--static_assert!(size_of::<GspSetSystemInfo>() < GSP_PAGE_SIZE);
--
--impl GspSetSystemInfo {
--    /// Builds the VF topology passed to GSP-RM as part of the system information.
--    fn build_vf_info(
--        dev: &pci::Device<device::Bound>,
--        vgpu_state: VgpuState,
--    ) -> Result<bindings::GSP_VF_INFO> {
--        let VgpuState::Enabled { total_vfs } = vgpu_state else {
--            return Ok(Zeroable::zeroed());
--        };
--
--        let sriov = dev
--            .config_space_extended()?
--            .find_ext_capability::<pci::ExtSriovRegs>()?
--            .ok_or(ENODEV)?;
--
--        let mut vf_bars = sriov.vf_bars()?;
--        let bar0 = vf_bars.next().ok_or(EINVAL)?;
--        let bar1 = vf_bars.next().ok_or(EINVAL)?;
--        let bar2 = vf_bars.next().ok_or(EINVAL)?;
--
--        Ok(bindings::GSP_VF_INFO {
--            totalVFs: u32::from(total_vfs.get()),
--            firstVFOffset: u32::from(sriov.first_vf_offset()),
--            FirstVFBar0Address: bar0.address,
--            FirstVFBar1Address: bar1.address,
--            FirstVFBar2Address: bar2.address,
--            b64bitBar0: u8::from(bar0.is_64bit),
--            b64bitBar1: u8::from(bar1.is_64bit),
--            b64bitBar2: u8::from(bar2.is_64bit),
--            ..Zeroable::zeroed()
--        })
--    }
--
--    /// Returns an in-place initializer for the `GspSetSystemInfo` command.
--    pub(crate) fn init<'a>(
--        dev: &'a pci::Device<device::Bound>,
--        chipset: Chipset,
--        vgpu_state: VgpuState,
--    ) -> impl Init<Self, Error> + 'a {
--        type InnerGspSystemInfo = bindings::GspSystemInfo;
--        let pci_config_mirror_range = chipset.pci_config_mirror_range();
--        let init_inner = try_init!(InnerGspSystemInfo {
--            gpuPhysAddr: dev.resource_start(0)?,
--            gpuPhysFbAddr: dev.resource_start(1)?,
--            gpuPhysInstAddr: dev.resource_start(3)?,
--            nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
--
--            // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
--            // TASK_SIZE is per-task. That's probably a design issue in GSP-RM though.
--            maxUserVa: (1 << 47) - 4096,
--            pciConfigMirrorBase: pci_config_mirror_range.start,
--            pciConfigMirrorSize: pci_config_mirror_range.end - pci_config_mirror_range.start,
--
--            PCIDeviceID: (u32::from(dev.device_id()) << 16) | u32::from(dev.vendor_id().as_raw()),
--            PCISubDeviceID: (u32::from(dev.subsystem_device_id()) << 16)
--                | u32::from(dev.subsystem_vendor_id()),
--            PCIRevisionID: u32::from(dev.revision_id()),
--            bIsPrimary: 0,
--            bPreserveVideoMemoryAllocations: 0,
--            gspVFInfo: Self::build_vf_info(dev, vgpu_state)?,
--            ..Zeroable::init_zeroed()
--        });
--
--        try_init!(GspSetSystemInfo {
--            inner <- init_inner,
--        })
+-impl Default for GspFwWprMeta {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
 -    }
 -}
--
--// SAFETY: These structs don't meet the no-padding requirements of AsBytes but
--//         that is not a problem because they are not used outside the kernel.
--unsafe impl AsBytes for GspSetSystemInfo {}
--
--// SAFETY: These structs don't meet the no-padding requirements of FromBytes but
--//         that is not a problem because they are not used outside the kernel.
--unsafe impl FromBytes for GspSetSystemInfo {}
--
--#[repr(transparent)]
--pub(crate) struct PackedRegistryEntry(bindings::PACKED_REGISTRY_ENTRY);
--
--impl PackedRegistryEntry {
--    pub(crate) fn new(offset: u32, value: u32) -> Self {
--        Self({
--            bindings::PACKED_REGISTRY_ENTRY {
--                nameOffset: offset,
--
--                // We only support DWORD types for now. Support for other types
--                // will come later if required.
--                type_: cv!(bindings::REGISTRY_TABLE_ENTRY_TYPE_DWORD),
--                __bindgen_padding_0: Default::default(),
--                data: value,
--                length: 0,
--            }
--        })
+-pub type LibosAddress = u64_;
+-pub const LibosMemoryRegionKind_LIBOS_MEMORY_REGION_NONE: LibosMemoryRegionKind = 0;
+-pub const LibosMemoryRegionKind_LIBOS_MEMORY_REGION_CONTIGUOUS: LibosMemoryRegionKind = 1;
+-pub const LibosMemoryRegionKind_LIBOS_MEMORY_REGION_RADIX3: LibosMemoryRegionKind = 2;
+-pub type LibosMemoryRegionKind = ffi::c_uint;
+-pub const LibosMemoryRegionLoc_LIBOS_MEMORY_REGION_LOC_NONE: LibosMemoryRegionLoc = 0;
+-pub const LibosMemoryRegionLoc_LIBOS_MEMORY_REGION_LOC_SYSMEM: LibosMemoryRegionLoc = 1;
+-pub const LibosMemoryRegionLoc_LIBOS_MEMORY_REGION_LOC_FB: LibosMemoryRegionLoc = 2;
+-pub type LibosMemoryRegionLoc = ffi::c_uint;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct LibosMemoryRegionInitArgument {
+-    pub id8: LibosAddress,
+-    pub pa: LibosAddress,
+-    pub size: LibosAddress,
+-    pub kind: u8_,
+-    pub loc: u8_,
+-    pub __bindgen_padding_0: [u8; 6usize],
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct PACKED_REGISTRY_ENTRY {
+-    pub nameOffset: u32_,
+-    pub type_: u8_,
+-    pub __bindgen_padding_0: [u8; 3usize],
+-    pub data: u32_,
+-    pub length: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, MaybeZeroable)]
+-pub struct PACKED_REGISTRY_TABLE {
+-    pub size: u32_,
+-    pub numEntries: u32_,
+-    pub entries: __IncompleteArrayField<PACKED_REGISTRY_ENTRY>,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct msgqTxHeader {
+-    pub version: u32_,
+-    pub size: u32_,
+-    pub msgSize: u32_,
+-    pub msgCount: u32_,
+-    pub writePtr: u32_,
+-    pub flags: u32_,
+-    pub rxHdrOff: u32_,
+-    pub entryOff: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct msgqRxHeader {
+-    pub readPtr: u32_,
+-}
+-#[repr(C)]
+-#[repr(align(8))]
+-#[derive(MaybeZeroable)]
+-pub struct GSP_MSG_QUEUE_ELEMENT {
+-    pub authTagBuffer: [u8_; 16usize],
+-    pub aadBuffer: [u8_; 16usize],
+-    pub checkSum: u32_,
+-    pub seqNum: u32_,
+-    pub elemCount: u32_,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub rpc: rpc_message_header_v,
+-}
+-impl Default for GSP_MSG_QUEUE_ELEMENT {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
 -    }
 -}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for PackedRegistryEntry {}
--
--/// Payload of the `SetRegistry` command.
--#[repr(transparent)]
--pub(crate) struct PackedRegistryTable {
--    inner: bindings::PACKED_REGISTRY_TABLE,
+-pub const GSP_DMA_TARGET_GSP_DMA_TARGET_LOCAL_FB: GSP_DMA_TARGET = 0;
+-pub const GSP_DMA_TARGET_GSP_DMA_TARGET_COHERENT_SYSTEM: GSP_DMA_TARGET = 1;
+-pub const GSP_DMA_TARGET_GSP_DMA_TARGET_NONCOHERENT_SYSTEM: GSP_DMA_TARGET = 2;
+-pub const GSP_DMA_TARGET_GSP_DMA_TARGET_COUNT: GSP_DMA_TARGET = 3;
+-pub type GSP_DMA_TARGET = ffi::c_uint;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_FMC_INIT_PARAMS {
+-    pub regkeys: u32_,
 -}
--
--impl PackedRegistryTable {
--    pub(crate) fn init(num_entries: u32, size: u32) -> impl Init<Self> {
--        type InnerPackedRegistryTable = bindings::PACKED_REGISTRY_TABLE;
--        let init_inner = init!(InnerPackedRegistryTable {
--            numEntries: num_entries,
--            size,
--            entries: Default::default()
--        });
--
--        init!(PackedRegistryTable { inner <- init_inner })
--    }
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_ACR_BOOT_GSP_RM_PARAMS {
+-    pub target: GSP_DMA_TARGET,
+-    pub gspRmDescSize: u32_,
+-    pub gspRmDescOffset: u64_,
+-    pub wprCarveoutOffset: u64_,
+-    pub wprCarveoutSize: u32_,
+-    pub bIsGspRmBoot: u8_,
+-    pub __bindgen_padding_0: [u8; 3usize],
 -}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for PackedRegistryTable {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for PackedRegistryTable {}
--
--/// Payload of the `GetGspStaticInfo` command and message.
--#[repr(transparent)]
--#[derive(Zeroable)]
--pub(crate) struct GspStaticConfigInfo(bindings::GspStaticConfigInfo_t);
--
--impl GspStaticConfigInfo {
--    /// Returns a bytes array containing the (hopefully) zero-terminated name of this GPU.
--    pub(crate) fn gpu_name_str(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
--        self.0.gpuNameString
--    }
--
--    /// Returns a bytes array containing the (hopefully) zero-terminated short name of this GPU.
--    pub(crate) fn gpu_short_name_str(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LEN] {
--        self.0.gpuShortNameString
--    }
--
--    /// Returns the 16-byte SHA-1 GPU identifier supplied by GSP-RM.
--    ///
--    /// GSP-RM reports the GID in binary SHA-1 form, which occupies the first 16 bytes of the
--    /// GID info payload.
--    pub(crate) fn gpu_gid(&self) -> [u8; GspStaticInfo::GID_LEN] {
--        let mut gid = [0u8; GspStaticInfo::GID_LEN];
--        gid.copy_from_slice(&self.0.gidInfo.data[..GspStaticInfo::GID_LEN]);
--        gid
--    }
--
--    /// Returns the BAR1 Page Directory Entry base address.
--    ///
--    /// This is the root page table address for BAR1 virtual memory,
--    /// set up by GSP-RM firmware.
--    pub(crate) fn bar1_pde_base(&self) -> u64 {
--        self.0.bar1PdeBase
--    }
--
--    /// Returns an iterator over valid FB regions from GSP firmware data.
--    fn fb_regions(
--        &self,
--    ) -> impl Iterator<Item = &bindings::NV2080_CTRL_CMD_FB_GET_FB_REGION_FB_REGION_INFO> {
--        let fb_info = &self.0.fbRegionInfoParams;
--        fb_info
--            .fbRegion
--            .iter()
--            .take(fb_info.numFBRegions.into_safe_cast())
--            .filter(|reg| reg.limit >= reg.base)
--    }
--
--    /// Iterates over usable FB regions from GSP firmware data.
--    ///
--    /// Each yielded region is a [`Range<u64>`] suitable for driver memory allocation.
--    /// Usable regions are those that satisfy all the following properties:
--    /// - Are not reserved for firmware internal use.
--    /// - Are not protected (hardware-enforced access restrictions).
--    /// - Support compression (can use GPU memory compression for bandwidth).
--    /// - Support ISO (isochronous memory for display requiring guaranteed bandwidth).
--    pub(crate) fn usable_fb_regions(&self) -> impl Iterator<Item = Range<u64>> + '_ {
--        self.fb_regions().filter_map(|reg| {
--            // Filter: not reserved, not protected, supports compression and ISO.
--            if reg.reserved == 0
--                && reg.bProtected == 0
--                && reg.supportCompressed != 0
--                && reg.supportISO != 0
--            {
--                reg.limit.checked_add(1).map(|end| reg.base..end)
--            } else {
--                None
--            }
--        })
--    }
--
--    /// Computes the exclusive end of the FB physical address space.
--    pub(crate) fn total_fb_end(&self) -> Option<u64> {
--        self.fb_regions().map(|reg| reg.limit).max()?.checked_add(1)
+-impl Default for GSP_ACR_BOOT_GSP_RM_PARAMS {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
 -    }
 -}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for GspStaticConfigInfo {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for GspStaticConfigInfo {}
--
--/// Power level requested to the [`UnloadingGuestDriver`] command.
-+/// Power level that a `GSP_SUSPEND` request names.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- #[repr(u32)]
- #[expect(unused)]
-@@ -295,29 +74,6 @@ fn from(level: PowerStateLevel) -> Self {
-     }
- }
- 
--/// Payload of the `UnloadingGuestDriver` command and message.
--#[repr(transparent)]
--#[derive(Clone, Copy, Debug, Zeroable)]
--pub(crate) struct UnloadingGuestDriver(bindings::rpc_unloading_guest_driver_v1F_07);
--
--impl UnloadingGuestDriver {
--    pub(crate) fn new(level: PowerStateLevel) -> Self {
--        Self(bindings::rpc_unloading_guest_driver_v1F_07 {
--            bInPMTransition: u8::from(level.is_power_transition()),
--            bGc6Entering: 0,
--            newLevel: level as u32,
--            ..Zeroable::zeroed()
--        })
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_RM_PARAMS {
+-    pub target: GSP_DMA_TARGET,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub bootArgsOffset: u64_,
+-}
+-impl Default for GSP_RM_PARAMS {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
 -    }
 -}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for UnloadingGuestDriver {}
--
--// SAFETY: This struct only contains integer types for which all bit patterns
--// are valid.
--unsafe impl FromBytes for UnloadingGuestDriver {}
--
- /// The host CPU architecture.
- #[derive(Clone, Copy)]
- enum HostArch {
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SPDM_PARAMS {
+-    pub target: GSP_DMA_TARGET,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub payloadBufferOffset: u64_,
+-    pub payloadBufferSize: u32_,
+-    pub __bindgen_padding_1: [u8; 4usize],
+-}
+-impl Default for GSP_SPDM_PARAMS {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
+-    }
+-}
+-#[repr(C)]
+-#[derive(Debug, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_FMC_BOOT_PARAMS {
+-    pub initParams: GSP_FMC_INIT_PARAMS,
+-    pub __bindgen_padding_0: [u8; 4usize],
+-    pub bootGspRmParams: GSP_ACR_BOOT_GSP_RM_PARAMS,
+-    pub gspRmParams: GSP_RM_PARAMS,
+-    pub gspSpdmParams: GSP_SPDM_PARAMS,
+-}
+-impl Default for GSP_FMC_BOOT_PARAMS {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
+-    }
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct rpc_unloading_guest_driver_v1F_07 {
+-    pub bInPMTransition: u8_,
+-    pub bGc6Entering: u8_,
+-    pub __bindgen_padding_0: [u8; 2usize],
+-    pub newLevel: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, MaybeZeroable)]
+-pub struct rpc_run_cpu_sequencer_v17_00 {
+-    pub bufferSizeDWord: u32_,
+-    pub cmdIndex: u32_,
+-    pub regSaveArea: [u32_; 8usize],
+-    pub commandBuffer: __IncompleteArrayField<u32_>,
+-}
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE: GSP_SEQ_BUF_OPCODE = 0;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY: GSP_SEQ_BUF_OPCODE = 1;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL: GSP_SEQ_BUF_OPCODE = 2;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US: GSP_SEQ_BUF_OPCODE = 3;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE: GSP_SEQ_BUF_OPCODE = 4;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET: GSP_SEQ_BUF_OPCODE = 5;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START: GSP_SEQ_BUF_OPCODE = 6;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT: GSP_SEQ_BUF_OPCODE = 7;
+-pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME: GSP_SEQ_BUF_OPCODE = 8;
+-pub type GSP_SEQ_BUF_OPCODE = ffi::c_uint;
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQ_BUF_PAYLOAD_REG_WRITE {
+-    pub addr: u32_,
+-    pub val: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQ_BUF_PAYLOAD_REG_MODIFY {
+-    pub addr: u32_,
+-    pub mask: u32_,
+-    pub val: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQ_BUF_PAYLOAD_REG_POLL {
+-    pub addr: u32_,
+-    pub mask: u32_,
+-    pub val: u32_,
+-    pub timeout: u32_,
+-    pub error: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQ_BUF_PAYLOAD_DELAY_US {
+-    pub val: u32_,
+-}
+-#[repr(C)]
+-#[derive(Debug, Default, Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQ_BUF_PAYLOAD_REG_STORE {
+-    pub addr: u32_,
+-    pub index: u32_,
+-}
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub struct GSP_SEQUENCER_BUFFER_CMD {
+-    pub opCode: GSP_SEQ_BUF_OPCODE,
+-    pub payload: GSP_SEQUENCER_BUFFER_CMD__bindgen_ty_1,
+-}
+-#[repr(C)]
+-#[derive(Copy, Clone, MaybeZeroable)]
+-pub union GSP_SEQUENCER_BUFFER_CMD__bindgen_ty_1 {
+-    pub regWrite: GSP_SEQ_BUF_PAYLOAD_REG_WRITE,
+-    pub regModify: GSP_SEQ_BUF_PAYLOAD_REG_MODIFY,
+-    pub regPoll: GSP_SEQ_BUF_PAYLOAD_REG_POLL,
+-    pub delayUs: GSP_SEQ_BUF_PAYLOAD_DELAY_US,
+-    pub regStore: GSP_SEQ_BUF_PAYLOAD_REG_STORE,
+-}
+-impl Default for GSP_SEQUENCER_BUFFER_CMD__bindgen_ty_1 {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
+-    }
+-}
+-impl Default for GSP_SEQUENCER_BUFFER_CMD {
+-    fn default() -> Self {
+-        let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
+-        unsafe {
+-            ::core::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+-            s.assume_init()
+-        }
+-    }
+-}
 
 -- 
 2.56.1
