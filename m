@@ -2,51 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48302606A68F
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21BF606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 18:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RnoBY5dk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bc86xgk5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB5A010E937;
-	Thu,  3 Dec 2026 17:57:35 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 778B310E922;
- Thu,  3 Dec 2026 17:57:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
- From:Reply-To; bh=qA+54ysYd9akq/rOR7HMWxgbzOHCHEeB1hbJTz37YDo=; t=1796320649; 
- x=2111680649; b=RnoBY5dkbyGIvxugX30zmb5lo4WJ8nOF0wG82kyEAtxAPYOSCcWS2gf2jL8E4
- mvCFd5yKDYnNUlhHt6qkVJ410z6SqX4r4ZQynrk4QgkP/26+8CcqYLDIpKmnfkt4Eujg0zeCEzcbb
- vI5rVp2qMWHDw5Z9GW7cmVP4QbjENnLaENtJUhAicllpmxoHFeMmQdFdMGjGzl/K/urXnk57hZTX9
- o7SnVherz9kGfqelk0NW10cCCYNPsJHTKOKOBwoppMBTiWy1739Ix26Q6aoawsEp0CCldp8WckgdV
- A27JfBA3za8s9FnRark4rQV+lGFgOUMRsMIlavNSF+YB57fKJA==;
-Received: from [81.79.79.1] (helo=localhost)
- by fanzine2.igalia.com with utf8esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <tursulin@igalia.com>) id 1xZB3c-00000001kvk-1xgo;
- Thu, 03 Dec 2026 18:57:24 +0100
-Date: Thu, 3 Dec 2026 17:57:23 +0000
-From: Tvrtko Ursulin <tursulin@igalia.com>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>,
- Lucas De Marchi <lucas.demarchi@intel.com>,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-intel-gt-next
-Message-ID: <axGtg4R154GO8PXp@localhost.localdomain>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B28710E12E;
+	Thu,  3 Dec 2026 18:21:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F7E610E809
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 18:21:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 3F33260136;
+ Thu,  3 Dec 2026 18:21:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63A21F000C1;
+ Thu,  3 Dec 2026 18:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796322092;
+ bh=XpE3AtH9bizIoBrM2EtgksnZM41cGsE1nOLMaArrdKc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Bc86xgk5SQXIuXlcub5ICIX4Ns0QV1VGFePcXSE9d98V541UZ7Z1DEBO1yAgC/MbO
+ RRlFyAeVJq3fvWBeBkC9h8wmr9NEiFwcwbatu/Ey3yr3p93Bh2AEEvd4yTDSgbs19j
+ pK1D5tZY8w5lZuz+hEDbTgSXvUiYQYE5R4NIxSeNO8MFC3uN5dSJrMkXjE29KyMWFr
+ Z/atcvqvOZgToMjs+v2MwJJ9jecPYgUqnyXwiM58Ej9OoxTrSmUmO4XDNKzTs9Vgu2
+ /qy4SdPqY1Lopvl3Ugr/J7uso5ANPDgPtsuka+GXsok8ZegVGofq4GUuXIw1HrTJ5R
+ 9b9ZpF8levY+Q==
+Message-ID: <sashiko-outbox-248374@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/edid: Don't prefer reduced blanking for standard
+ timings on EDID < 1.4
+To: "Eriksen Xie" <xiaolu.xie@intel.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261203170755.3958928-1-xiaolu.xie@intel.com>
+References: <20261203170755.3958928-1-xiaolu.xie@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:21:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,79 +47,184 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/edid: std_dmt_in_range() ignores unspecified max pixel
+  clock
+- [Low] drm/edid: std_dmt_in_range() overwrites in_range across range
+  descriptors
+- [Low] drm/edid: missing Fixes trailer for commit f6e252bac45c
+- [Low] drm/edid: redundant DMT lookup and alloc/free cycle in
+  drm_mode_std()
+--
 
-Hi Dave, Sima,
+commit 2399ce37e3ebb2fde8967f9739e27ee27247f004
+Author: Eriksen Xie <xiaolu.xie@intel.com>
 
-A few cleanups landed since last week so this is the last drm-intel-gt-next
-pull request for 7.5.
+> drm/edid: Don't prefer reduced blanking for standard timings on EDID < 1.4
+>
+> drm_monitor_supports_rb() can only read the reduced blanking flag from
+> the range limits descriptor on EDID 1.4. For older EDIDs it just assumes
+> that every digital sink supports reduced blanking.
+>
+> drm_mode_std() uses that to prefer the reduced blanking variant of a
+> standard timing. The preference was added by
+> commit f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduc=
+ed-blanking modes")
+> and only took effect once
+> commit 383a6d5fdd9a ("drm/edid: Add the reduced blanking DMT modes to the=
+ DMT list")
+> added the RB entries to the DMT table.
+>
+> As a result a sink that lists, for example, 1920x1200@60 as a standard
+> timing (DMT 0x45, 193.25 MHz) gets DMT 0x44 (154.0 MHz, RB) instead,
+> even if its EDID is 1.3 with only GTF range limits and never claims RB
+> support. 1680x1050@60 and 1280x800@60 are replaced the same way. A DELL
+> P2715Q (EDID 1.3) is one such sink.
+>
+> Where the support is only a guess, keep the plain DMT mode if it is
+> within the sink's range limits and only fall back to the reduced
+> blanking mode when it is not, or when there is no range limits
+> descriptor. That keeps RB for sinks that need it to fit their pixel
+> clock limit. EDID 1.4 sinks that explicitly declare reduced blanking are
+> unchanged.
+>
+> Signed-off-by: Eriksen Xie <xiaolu.xie@intel.com>
 
-Apart from a security fix for read-only userptr objects, there are
-improvements and fixes to large object allocations and shmem folio code,
-and finally some stolen memory selftest improvements and fixes too.
+[Severity: Low]
+This looks like a bug fix for the reduced-blanking preference in
+drm_mode_std().  Should this include:
 
-Tvrtko
+  Fixes: f6e252bac45c ("drm/edid: Allow drm_mode_find_dmt to hunt for reduc=
+ed-blanking modes")
 
-drm-intel-gt-next-2026-12-03:
-Driver Changes:
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b8f882a17c8f1..a657da8c5e2d0 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -3402,6 +3402,45 @@ drm_gtf2_mode(struct drm_device *dev,
+>  	return mode;
+>  }
+> =20
+> +static bool mode_in_range(const struct drm_display_mode *mode,
+> +			  const struct drm_edid *drm_edid,
+> +			  const struct detailed_timing *timing);
+> +
+> +struct std_dmt_range_closure {
+> +	const struct drm_display_mode *mode;
+> +	const struct drm_edid *drm_edid;
+> +	bool found;
+> +	bool in_range;
+> +};
+> +
+> +static void std_dmt_in_range(const struct detailed_timing *timing, void =
+*data)
+> +{
+> +	struct std_dmt_range_closure *closure =3D data;
+> +
+> +	if (!is_display_descriptor(timing, EDID_DETAIL_MONITOR_RANGE))
+> +		return;
+> +
+> +	closure->found =3D true;
+> +	closure->in_range =3D mode_in_range(closure->mode, closure->drm_edid, t=
+iming);
+> +}
 
-Fixes/improvements/new stuff:
+[Severity: Medium]
+Can std_dmt_in_range() accept a plain DMT mode when the range limits
+descriptor leaves the maximum pixel clock unspecified?
 
-- Reject relocation writes to RO userptr (Joonas Lahtinen)
-- Fixes and improvements for large object allocation and folio handling  (Krzysztof Karas)
+range_pixel_clock() returns 0 when byte 9 is 0 or 255, and
+mode_in_range() skips the pixel clock check when max_clock is 0.  Plain
+and RB 60 Hz DMT pairs like 1920x1200@60 (193.25 MHz vs 154.0 MHz RB)
+have nearly identical hsync and vsync, so the plain mode still passes.
 
-Miscellaneous:
+On an EDID < 1.4 digital sink limited by single-link DVI (165 MHz) that
+leaves byte 9 unspecified, this regression causes the higher-clock plain
+mode to be pruned or fail modeset instead of falling back to RB.  Should
+std_dmt_in_range() require a non-zero range_pixel_clock()?
 
-- Stolen memory selftests fixes and improvements (Sebastian Brzezinka)
-The following changes since commit 4e9db08db75f55c920986ac929cfd82a4ee99f41:
+> +/*
+> + * True only if the sink has a range limits descriptor and the plain
+> + * (non-reduced-blanking) DMT mode is inside it.
+> + */
+> +static bool std_dmt_mode_in_monitor_range(const struct drm_edid *drm_edi=
+d,
+> +					  const struct drm_display_mode *mode)
+> +{
+> +	struct std_dmt_range_closure closure =3D {
+> +		.mode =3D mode,
+> +		.drm_edid =3D drm_edid,
+> +	};
+> +
+> +	drm_for_each_detailed_block(drm_edid, std_dmt_in_range, &closure);
+> +
+> +	return closure.found && closure.in_range;
+> +}
 
-  drm/i915/gem: Reset err for each fence entry (2026-10-29 09:40:26 +0100)
+[Severity: Low]
+Can std_dmt_in_range() overwrite an earlier match if an EDID has more
+than one EDID_DETAIL_MONITOR_RANGE descriptor?
 
-are available in the Git repository at:
+drm_for_each_detailed_block() visits every detailed block across the
+base, CEA, and VTB blocks without stopping, so assigning
+closure->in_range directly keeps only the last range descriptor's
+result instead of matching if any descriptor covers the mode.
 
-  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-gt-next-2026-12-03
+Also, closure.found is redundant because closure.in_range starts as
+false and is only set inside std_dmt_in_range().  Dropping found and
+using closure->in_range |=3D mode_in_range(...) handles both.
 
-for you to fetch changes up to 71c055728b729a412e71d38daad6e1baf4739d7e:
+[ ... ]
 
-  drm/i915/selftests: take error_mutex in stolen reset test (2026-12-02 16:47:10 +0100)
+> @@ -3473,6 +3512,21 @@ static struct drm_display_mode *drm_mode_std(struc=
+t drm_connector *connector,
+> =20
+>  	/* check whether it can be found in default mode table */
+>  	if (drm_monitor_supports_rb(drm_edid)) {
+> +		/*
+> +		 * Before EDID 1.4 reduced blanking support is only guessed, so
+> +		 * don't let the guess replace the timing the sink listed: keep
+> +		 * the plain DMT mode if it is within the sink's range limits.
+> +		 */
+> +		if (drm_edid->edid->revision < 4) {
+> +			mode =3D drm_mode_find_dmt(dev, hsize, vsize,
+> +						 vrefresh_rate, false);
+> +			if (mode) {
+> +				if (std_dmt_mode_in_monitor_range(drm_edid, mode))
+> +					return mode;
+> +				drm_mode_destroy(dev, mode);
+> +			}
+> +		}
+> +
+>  		mode =3D drm_mode_find_dmt(dev, hsize, vsize, vrefresh_rate,
+>  					 true);
+>  		if (mode)
 
-----------------------------------------------------------------
-Driver Changes:
+[Severity: Low]
+Does this path allocate, free, and re-allocate the same plain DMT mode
+for standard timings that have no reduced-blanking DMT entry?
 
-Fixes/improvements/new stuff:
+On an EDID < 1.4 digital sink without a range limits descriptor, a
+timing like 1920x1080@60 allocates the plain mode here, walks all
+detailed blocks, destroys it, finds no RB entry, and then calls
+drm_mode_find_dmt() with rb =3D false a second time right below.
 
-- Reject relocation writes to RO userptr (Joonas Lahtinen)
-- Fixes and improvements for large object allocation and folio handling  (Krzysztof Karas)
+Splitting a static non-allocating DMT lookup helper out of
+drm_mode_find_dmt() would let drm_mode_std() check for a competing RB
+entry first, run std_dmt_mode_in_monitor_range() directly on the const
+table entry, and call drm_mode_duplicate() once.
 
-Miscellaneous:
-
-- Stolen memory selftests fixes and improvements (Sebastian Brzezinka)
-
-----------------------------------------------------------------
-Joonas Lahtinen (1):
-      drm/i915: Reject relocation writes to RO userptr
-
-Krzysztof Karas (6):
-      drm/i915/shmem: Validate max_segment
-      drm/i915/gem: Count mapped pages in a folio
-      drm/i915/gem: Free sg table on failure to acquire second folio
-      drm/i915/gem: Pull out size validation into a separate function
-      drm/i915/gem: Read and shrink memory in a separate function
-      drm/i915/gem: Remove iterator and use while loop
-
-Sebastian Brzezinka (3):
-      drm/i915/selftests: Fix unlocked mm.stolen in reset selftest
-      drm/i915/selftests: Limit stolen reset test to usable stolen
-      drm/i915/selftests: take error_mutex in stolen reset test
-
- drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |   4 +
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c      | 169 +++++++++++++++----------
- drivers/gpu/drm/i915/gt/selftest_reset.c       |  52 +++++---
- 3 files changed, 142 insertions(+), 83 deletions(-)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203170755.3958=
+928-1-xiaolu.xie@intel.com?part=3D1
