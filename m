@@ -2,56 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB90A606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43929606A330
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DymlSez4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1+9j2RY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3970410E70B;
-	Thu,  3 Dec 2026 12:37:13 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD52E10E70B
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:37:06 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796301420; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=MhtuDyxa/M+LZlKXWjkaeJGjhEVTnn/hv1Ie1bu+4k34yJ8ZTXQQ8oPDNkaOTUrWo7KZ+Bwq7rsIhsJkl/5v98gXvBg/Kio/bj6bzXKVdPwfMmqVV/REiA1aODq/iN/yEvYoHbXpVfMTt+N2mYLRgJ2+//RqsBBuf3UW0xF4JaY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796301420;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=; 
- b=Ku6+SDj1kRa22ilGmRo0Hz7TqgJV4lz2IRVkYK30chHZDMROE+hOt7BqY4TVd7AlM3273TJfqIJ000pSZVgTB/fgsJa5VGvHVxPni6FAzn1RI326ZC0JO14REMyYwHiL/KA9AmHINx/PKScG2ykewPQHZ3jpUyCospevkXWzfzw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
- dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=DymlSez4OrVsYxEfo1Rd9sUw8jS9TdKEi7Sv8lvGDj9MZep336REPWP85olJ2KCrD3xlabzGCbS3Dqgq3HcYgrQyevmPx+vrYv1rf4k/UVS8BNF4M/rwueKzJapip6hRpoTJ8EmgRdpSFjf7JTEe+rGWIIUUD5dV7RIr0eC7n2A=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=jFrGfylmw/Thzq4eOUyDDES0K/0yQq85IzcTb0z6yyM=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179630141902414.026398955337072; 
- Thu, 3 Dec 2026 04:36:59 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92F0F10E711;
+	Thu,  3 Dec 2026 12:39:06 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97D78112668
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 12:39:00 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C28276061E;
+ Thu,  3 Dec 2026 12:38:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C1D1F00896;
+ Thu,  3 Dec 2026 12:38:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796301539;
+ bh=hvLjUIQ88BakjHy37oqah6+M5dRrIceLBExbv7pXeuM=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=G1+9j2RYepBzFDPQUO1DmzAYjpJtbiwGjg0UmKFKCqNuaJO0lX2CwiEL5V759zuau
+ Dl3mJZOn3UPOYKTMvfhWKCrHMEmvwIhzy0/+FqQCTQrrD12ZoyJWF340Y0L5mUFxnZ
+ dpbzcBaQpZ3it5DvNAryPUCZjw1tRa9Ua4orNCiKdh3ftPeqoyVBIqUSp0fg8ZMS3d
+ LRBjGPsE6otZj47PXO9TLA3kHgq/c928g+AYR6aUUVfiCn6vcrIqOA65GYVI/VCnF3
+ GQJ5WIJZM5V6ht1LOU+jmE/Mn3sQ+LwPfIH3/1aeXqsdZ/m5bAY7PAzwWKywDTO5qa
+ JU9FP+RiAxOuQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+ by mailfauth.ams.internal (Postfix) with ESMTP id 124041980052;
+ Thu,  3 Dec 2026 07:38:57 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+ by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 07:38:57 -0500
+X-ME-Sender: <xms:4GIRa8ushBmNg2Z8blW8HZKT_1RmXb0Qv5uO6XkHJAYXQGOgFoTAbg>
+ <xme:4GIRa1fyl0YIwjG8Uyg--p98XCZr4IgzBoj9eOPXu6eXLXPdHp0_fYOIc-UvTd8Dc
+ r6RCz6yEPtN_fr3NEEUfAuWbqsPZsBNelKoMqc9iH15hyKp4RN0S1wcCQ>
+X-ME-Received: <xmr:4GIRa5-pY-8a_SlEgdFQCYN6nIgrT2RhFxZrlZPxxEbQgteEgEDpTV2txZnn7LMXsyPMfg>
+X-ME-Proxy-Cause: dmFkZTEzUP7oUndvTVMuvLhEgdiLNlNQW/qlIlruNAdXbOBZp356j+WG09uPcVzVAaOgUR
+ 6CfP6TqqJO1hw7KTbNG96+u+i5WbuT8fQRcPPehXuftxUKj88G1XB+QgM6eYf05hSNkPSB
+ bHb/9sC3kfvyFd9yD7LuxLjD2QTzoldv9eKgbMrlZGyxK/AlR5emntRwrxJkLB3OifhfE3
+ wVl2NunSqqQzLmY16kycqLHaw3UDFFfG1xd4EvFzUU+CutO/4Z5RHarVGfGLZvVpWr1fnJ
+ IY0R6UZhDvon1o4JbHZPn0O/spnNhCEXxnWXqLnbMVoKUKV9WXyiNqJ9AHbuSUhKjkxoV1
+ NM67Pzh7+NIepve3KeJpDpmSTjRBmaWs3rvdYwi3WLC1HG4yLe+cb0q7cOhmE5ZE1sDZ1b
+ ZfkPCFScp95hvI0FiZUmKUKiDUHgu1kWs+bDwVU2mgxi9UeE62HOY4Agb4knCPYE4bdOxc
+ zQrsYWqJ9QyDB0O9exJzZsEtlb5YNNRNFRDzjucj+g44odxGXei45MnwMlSS2AH8f+21BA
+ +yy6Bgxjpf51CKfDpUfXjBPb7THL57G95Y/JD2MHOBmpmhgWI/Q7zgTBGGRJbe6/qhzjBQ
+ i3hgEJ3O13/LHoynFMUkJxK3WHy0G0bNoEEltQbbB9p5NW4pkU64QrOCsrYQ
+X-ME-Proxy: <xmx:4WIRawTzG-vkBCPr0M4sT9HispsJc2v5WUGJCClodMlZPmGUV9RR6Q>
+ <xmx:4WIRa6rlCT6wf7gz8bgrvuuBevlp5hcODjWPemPBXD5oaOdyqoL1gA>
+ <xmx:4WIRa9k60oAtnDPAf_Uh6hjApUL9swzn7cl8TxuXQApn_0zXnX7fHg>
+ <xmx:4WIRazc07qkHfx4oZSnx8KfJGJbNTdecJH6yxIecb8poeQaKX-xAVA>
+ <xmx:4WIRa5pbq0MO9NrPWo1kGBhVpyc5cwReCVlHM5Jk5nRPeLQrA5crhHaf>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 07:38:54 -0500 (EST)
+Message-ID: <0bccb0cd-891a-4667-a509-5536cf789242@kernel.org>
+Date: Thu, 3 Dec 2026 13:38:53 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 0/3] drm/tyr: use pin-init self-referential support
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261130231950.955224-1-dakr@kernel.org>
-Date: Thu, 3 Dec 2026 09:36:41 -0300
-Cc: aliceryhl@google.com, airlied@gmail.com, simona@ffwll.ch,
- lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, boqun@kernel.org,
- bjorn3_gh@protonmail.com, a.hindborg@kernel.org, tmgross@umich.edu,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <41CFECBF-0115-42BB-9544-887D4263BFC7@collabora.com>
-References: <20261130231950.955224-1-dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] nova-core: only bind to GPUs when explicitly
+ requested
+To: Gary Guo <gary@garyguo.net>
+Cc: Dave Airlie <airlied@gmail.com>, airlied@redhat.com,
+ Lyude Paul <lyude@redhat.com>, Alexandre Courbot <acourbot@nvidia.com>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev
+References: <20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com>
+ <20261124-nova-nouveau-gsp-v3-2-e1440479ded6@redhat.com>
+ <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
+ <CAPM=9ty4D=Puo4C5-B9fDtGNSu52h-ZUQgaiNBcw0LeXxfh6Dg@mail.gmail.com>
+ <DNB3LISLMKHJ.1ZTBLQHMGS28O@garyguo.net>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <DNB3LISLMKHJ.1ZTBLQHMGS28O@garyguo.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,58 +87,85 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi folks,
 
-> On 30 Nov 2026, at 20:19, Danilo Krummrich <dakr@kernel.org> wrote:
->=20
-> This series uses pin-init's self-referential support to replace Arcs =
-for
-> resources whose lifetimes are bounded by their owners.
->=20
-> It also cleans up lifetime names and simplifies firmware loading =
-cleanup with
-> ScopeGuard.
->=20
-> Changes in v2:
-> - Use generic names for covariant lifetime parameters and resource =
-names
->  for invariant ones.
-> - Include VmAsData, GpuVmData, the VM operation types and =
-PtUpdateContext
->  in the lifetime cleanup.
-> - Drop the pin-init lint suppression patch and temporarily allow
->  clippy::multiple_bound_locations in Tyr instead.
->=20
-> Danilo Krummrich (3):
->  drm/tyr: clarify resource lifetime names
->  drm/tyr: use pin-init self-referential support
->  drm/tyr: use ScopeGuard for firmware loading cleanup
->=20
-> drivers/gpu/drm/tyr/driver.rs            |  38 +++--
-> drivers/gpu/drm/tyr/fw.rs                | 151 +++++++++----------
-> drivers/gpu/drm/tyr/gem.rs               |  15 +-
-> drivers/gpu/drm/tyr/mmu.rs               |  56 ++++----
-> drivers/gpu/drm/tyr/mmu/address_space.rs |  54 +++----
-> drivers/gpu/drm/tyr/tyr.rs               |   5 +
-> drivers/gpu/drm/tyr/vm.rs                | 175 +++++++++++------------
-> 7 files changed, 247 insertions(+), 247 deletions(-)
->=20
->=20
-> base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
-> --=20
-> 2.56.1
->=20
 
-I am actively trying to rebase our downstream work on this.
+On 12/3/26 1:31 PM, Gary Guo wrote:
+> On Thu Dec 3, 2026 at 3:51 AM GMT, Dave Airlie wrote:
+>> On Wed, 25 Nov 2026 at 00:26, Gary Guo <gary@garyguo.net> wrote:
+>>>
+>>> On Tue Nov 24, 2026 at 5:50 AM GMT, Dave Airlie via B4 Relay wrote:
+>>>> From: Dave Airlie <airlied@redhat.com>
+>>>>
+>>>> nova-core currently binds to every NVIDIA GPU it supports
+>>>> (GSP-capable, Turing and later GPUs), competing with nouveau for the
+>>>> same devices.
+>>>>
+>>>> Add the NOVA_CORE_BIND_GSP Kconfig option (default n) and a bind_gsp
+>>>> module parameter, defaulting to the Kconfig value and able to override
+>>>> it in both directions. Unless one of them requests binding, probe()
+>>>> rejects the GPU with -ENODEV and leaves the device to other drivers,
+>>>> such as nouveau. The PCI driver still registers, so module autoloading
+>>>> via modalias keeps working when binding is disabled.
+>>>>
+>>>> Signed-off-by: Dave Airlie <airlied@redhat.com>
+>>>> ---
+>>>>  drivers/gpu/nova-core/Kconfig      | 21 +++++++++++++++++++++
+>>>>  drivers/gpu/nova-core/driver.rs    |  4 ++++
+>>>>  drivers/gpu/nova-core/nova_core.rs | 23 +++++++++++++++++++++++
+>>>>  3 files changed, 48 insertions(+)
+>>>>
+>>>> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+>>>> index 84f777844592..483e5c1d427b 100644
+>>>> --- a/drivers/gpu/nova-core/nova_core.rs
+>>>> +++ b/drivers/gpu/nova-core/nova_core.rs
+>>>> @@ -68,6 +68,25 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
+>>>>      }
+>>>>  }
+>>>>
+>>>> +impl NovaCoreModule {
+>>>> +    /// Check whether nova-core is allowed to bind to GPUs.
+>>>> +    ///
+>>>> +    /// Binding needs to be requested explicitly, either through the
+>>>> +    /// NOVA_CORE_BIND_GSP Kconfig option or the `bind_gsp` module parameter.
+>>>> +    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
+>>>> +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<device::Core<'_>>) -> Result {
+>>>> +        if crate::module_parameters::bind_gsp.value() {
+>>>> +            return Ok(());
+>>>> +        }
+>>>
+>>> This will reject binding via sysfs, which I think should still be allowed
+>>> despite CONFIG_NOVA_CORE_BIND_GSP. I wonder if we can support such cases just by
+>>> setting ID table to override_only if the config option is set?
+>>>
+>>> If module parameter is set, then we can pci_add_dynid to add a match without
+>>> override_only being set.
+>>>
+>>
+>> While I think it "should" be allowed, it's not a simple case to just make work,
+>>
+>> the current override stuff is vfio only so we'd need to extend the PCI
+>> override, which I think if this is something we want people can do it
+>> later, it's over complicating this series, whose main goal is stop
+>> distros doing stupid things, not enable users to do more stupid
+>> things.
+>>
+> 
+> Fair. I mostly think this as a useful thing for testing. Danilo suggested to me
+> in testing environment it could simply be achieved by rmmod + modprobe again but
+> with bind_gsp set, so no objection from me.
 
-Please wait for a tested-by tag, it may or may not reveal something =
-relevant.
+Of course that still has limitations if you have multiple cards, but it should be
+good enough for our needs.
 
-=E2=80=94 Daniel=
+Having "competing" in-tree drivers is rare enough to not consider it in (driver)
+core infrastructure.
+
+
