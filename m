@@ -2,64 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F9F606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 08:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD347606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iZdrLlBY
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=KOo5JNcE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF742112094;
-	Thu,  3 Dec 2026 08:54:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CD47E10FFEF;
- Thu,  3 Dec 2026 08:53:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796288037; x=1827824037;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=T6BFBDA786gAQKe6hBtKmXnU5olc3/v10UQ71zRpHGw=;
- b=iZdrLlBYF6oB9ALyHKmxNxWTQIgBVwSwRYxuo1PNb3Dy5hlqKwnYPyUK
- wMENK3H2nvsK4E8xqxPEonjz3Wwxp3fouNI1QASVjbvbFklcNpYRFw2IX
- pGjpe1wsjB2lceECmDmrjftqU0e8v/OJ0x40zP2PolIRrgXvU/VavU830
- jKmOVJrDkxPY72pidWVEebNyiUrlm0+RaDfMkWf9Eo7hMKY9U+EA9MWe1
- ShdSFE+/wbwZQBM3sMmiv1Jcbczs5FlEgZrs1h65/7SPAnVSeiTgarmAa
- AXqHoxjC3xIW1o0q0z6/oKBidq8LuaB2KGYI+8C8NQ6an1IAITr3G/2ST w==;
-X-CSE-ConnectionGUID: vvd17jUoSwWyJ6GlIsMexQ==
-X-CSE-MsgGUID: RqyWqDn9S4m8Bq8kGDpQcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248399"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5248399"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:53:57 -0800
-X-CSE-ConnectionGUID: tfkXEJutScS8zm4guedx5g==
-X-CSE-MsgGUID: BJlvCq+TRdeZ69QAMaBWNA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14077766"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO fedora)
- ([10.245.244.75])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:53:56 -0800
-From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
- Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-Subject: [PATCH v2 3/3] drm/ttm,
- drm/xe: Don't invoke the OOM killer when evicting VRAM at suspend
-Date: Thu,  3 Dec 2026 09:53:21 +0100
-Message-ID: <20261203085321.235694-4-thomas.hellstrom@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
-References: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40AFD10E57A;
+	Thu,  3 Dec 2026 09:09:43 +0000 (UTC)
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43A9010E2E6
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 09:09:37 +0000 (UTC)
+Received: from smtp102.mailbox.org (smtp102.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::102])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jg82k55S2zKnCL;
+ Thu, 03 Dec 2026 10:09:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1796288974; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=VmcSP2CP0Gyw8YOpqG74VnAMcyM5bXTG/WJjyrIh/lQ=;
+ b=KOo5JNcE7dT2SSNHPEnBSNan7hz6o0Ue8yMT4UELjkWMcs0V9bL1rMGKwdz7iBBugJqrmI
+ oRWjGV7dZ7tfvauAHoZ7F/HxX3tvl0qj5cdmH539hd7fWHLK0FyeAhUdJTR0hM2ajQWBNe
+ HTAlSF6QeLkM5Yi+jlmsLWzJ2wtrKUExhSz4sPmD+JZoTt+Xmzbl0pMbub78A9BJdtQrRr
+ npdo/fVCPHv3PaHwbxQuIN1q59lQJlFwfjjSLE7lqHVhiltbYVCLpiKyt9Wx/9Nm+o/HN6
+ D63QLeKAX3Mj+m6U5IwplB9jDcagWpH0hPn/6Jax3vxAzsLV+/g6rGd5mND8sg==
+Message-ID: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
+Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
+From: Philipp Stanner <phasta@mailbox.org>
+To: Gyeyoung Baek <gye976@gmail.com>, Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
+ Heiko Stuebner	 <heiko@sntech.de>, David Airlie <airlied@gmail.com>, Simona
+ Vetter	 <simona@ffwll.ch>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, Philipp
+ Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Christian
+ =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>
+Date: Thu, 03 Dec 2026 10:09:31 +0100
+In-Reply-To: <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
+References: <20261202100555.3122236-1-gye976@gmail.com>
+ <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
+ <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
+ <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: c44bb118151934b02b0
+X-MBO-RS-META: bde373gwpeoi3mh6bjbyet3cddb8y19d
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,174 +67,72 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When evicting user BOs from VRAM at suspend time, allocating system
-memory for the eviction may currently invoke the OOM killer. Under
-memory pressure it is preferable to abort the suspend and return
--ENOMEM rather than killing processes.
++Cc Christian
 
-TTM's ttm_resource_manager_evict_all() uses a default operation
-context, which doesn't allow the caller to request
-__GFP_RETRY_MAYFAIL allocations. Introduce
-ttm_resource_manager_evict_all_ctx() taking a caller-supplied
-struct ttm_operation_ctx, keeping ttm_resource_manager_evict_all()
-as an exported wrapper using a default context so that existing
-users are unaffected. Also honor the ctx interruptible setting when
-waiting for the eviction fences.
+On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
+> > > In general, the problem with why a single entity does not work really=
+ is
+> > > that drm_sched_entity_select_rq() has this artificial coupling
+> > > preventing run queue / scheduler changes while there are queued or
+> > > active jobs in the entity. In the ideal world it should work.
+> >=20
+> > Scratch this, I got confused due context switching. One entity shouldn'=
+t
+> > execute in parallel to itself is fundamental.
+>=20
+> Yes. So an entity alone can't run jobs that don't depend on each other
+> concurrently on the cores of hardware like rocket.
+>=20
+> I think drm_sched needs a new queue object, separate from the entity,
+> that orders jobs only by their dependencies:
+>=20
+> - An entity orders its jobs in two ways:
+> =C2=A0 1. the dependency fences of each job
+> =C2=A0 2. the order in which the jobs were queued
 
-Use the new function from xe_bo_evict_all_user() with
-gfp_retry_mayfail set.
+I don't think that's a formally correct description. jobs within an
+entity are always ordered as FIFO, hence point 2 from your list.
 
-Note that the PM notifier eviction is best-effort and ignores errors.
-Any remaining BOs are evicted again from the .suspend() callback,
-where an -ENOMEM might then cause the suspend to be aborted.
+Dependency fences merely determine which entity is runnable.
 
-Fixes: c6a4d46ec1d7 ("drm/xe: evict user memory in PM notifier")
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.16+
-Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9615
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
----
- drivers/gpu/drm/ttm/ttm_resource.c | 37 +++++++++++++++++++++++-------
- drivers/gpu/drm/xe/xe_bo_evict.c   |  5 +++-
- include/drm/ttm/ttm_resource.h     |  5 ++++
- 3 files changed, 38 insertions(+), 9 deletions(-)
+>=20
+> - The problem is 2. Because of it, a job waits for the job queued before
+> =C2=A0 it even without a dependency, so rocket had to work around it with=
+ one
+> =C2=A0 entity per core.
 
-diff --git a/drivers/gpu/drm/ttm/ttm_resource.c b/drivers/gpu/drm/ttm/ttm_resource.c
-index 2db5d9bbfbe7..d1eccaeb1047 100644
---- a/drivers/gpu/drm/ttm/ttm_resource.c
-+++ b/drivers/gpu/drm/ttm/ttm_resource.c
-@@ -568,24 +568,26 @@ void ttm_resource_manager_init(struct ttm_resource_manager *man,
- }
- EXPORT_SYMBOL(ttm_resource_manager_init);
- 
--/*
-- * ttm_resource_manager_evict_all
-- *
-+/**
-+ * ttm_resource_manager_evict_all_ctx() - Evict all objects from a manager
-  * @bdev: device to use
-  * @man: manager to use
-+ * @ctx: operation context for the eviction
-  *
-  * Evict all the objects out of a memory manager until it is empty.
-  * Part of memory manager cleanup sequence.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-  */
--int ttm_resource_manager_evict_all(struct ttm_device *bdev,
--				   struct ttm_resource_manager *man)
-+int ttm_resource_manager_evict_all_ctx(struct ttm_device *bdev,
-+				       struct ttm_resource_manager *man,
-+				       struct ttm_operation_ctx *ctx)
- {
--	struct ttm_operation_ctx ctx = { };
- 	struct dma_fence *fence;
- 	int ret, i;
- 
- 	do {
--		ret = ttm_bo_evict_first(bdev, man, &ctx);
-+		ret = ttm_bo_evict_first(bdev, man, ctx);
- 		cond_resched();
- 	} while (!ret);
- 
-@@ -600,7 +602,7 @@ int ttm_resource_manager_evict_all(struct ttm_device *bdev,
- 		if (fence && !dma_fence_is_signaled(fence)) {
- 			dma_fence_get(fence);
- 			spin_unlock(&man->eviction_lock);
--			ret = dma_fence_wait(fence, false);
-+			ret = dma_fence_wait(fence, ctx->interruptible);
- 			dma_fence_put(fence);
- 			if (ret)
- 				return ret;
-@@ -611,6 +613,25 @@ int ttm_resource_manager_evict_all(struct ttm_device *bdev,
- 
- 	return ret;
- }
-+EXPORT_SYMBOL(ttm_resource_manager_evict_all_ctx);
-+
-+/**
-+ * ttm_resource_manager_evict_all() - Evict all objects from a manager
-+ * @bdev: device to use
-+ * @man: manager to use
-+ *
-+ * Same as ttm_resource_manager_evict_all_ctx() using a default,
-+ * non-interruptible operation context.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int ttm_resource_manager_evict_all(struct ttm_device *bdev,
-+				   struct ttm_resource_manager *man)
-+{
-+	struct ttm_operation_ctx ctx = { };
-+
-+	return ttm_resource_manager_evict_all_ctx(bdev, man, &ctx);
-+}
- EXPORT_SYMBOL(ttm_resource_manager_evict_all);
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_bo_evict.c b/drivers/gpu/drm/xe/xe_bo_evict.c
-index 61986422772c..7fdbe32473ab 100644
---- a/drivers/gpu/drm/xe/xe_bo_evict.c
-+++ b/drivers/gpu/drm/xe/xe_bo_evict.c
-@@ -156,6 +156,9 @@ static int xe_bo_evict_all_ccs(struct ttm_resource_manager *man)
-  */
- int xe_bo_evict_all_user(struct xe_device *xe)
- {
-+	struct ttm_operation_ctx ctx = {
-+		.gfp_retry_mayfail = true,
-+	};
- 	struct ttm_device *bdev = &xe->ttm;
- 	u32 mem_type;
- 	int ret;
-@@ -182,7 +185,7 @@ int xe_bo_evict_all_user(struct xe_device *xe)
- 			continue;
- 		}
- 
--		ret = ttm_resource_manager_evict_all(bdev, man);
-+		ret = ttm_resource_manager_evict_all_ctx(bdev, man, &ctx);
- 		if (ret)
- 			return ret;
- 	}
-diff --git a/include/drm/ttm/ttm_resource.h b/include/drm/ttm/ttm_resource.h
-index d90e1cffa862..103a241525e6 100644
---- a/include/drm/ttm/ttm_resource.h
-+++ b/include/drm/ttm/ttm_resource.h
-@@ -42,6 +42,7 @@ struct dmem_cgroup_device;
- struct dmem_cgroup_region;
- struct drm_printer;
- struct ttm_device;
-+struct ttm_operation_ctx;
- struct ttm_resource_manager;
- struct ttm_resource;
- struct ttm_place;
-@@ -488,6 +489,10 @@ void ttm_resource_manager_set_dmem_region(struct ttm_resource_manager *man,
- int ttm_resource_manager_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
- 				      u64 target_bytes, void *priv);
- 
-+int ttm_resource_manager_evict_all_ctx(struct ttm_device *bdev,
-+				       struct ttm_resource_manager *man,
-+				       struct ttm_operation_ctx *ctx);
-+
- int ttm_resource_manager_evict_all(struct ttm_device *bdev,
- 				   struct ttm_resource_manager *man);
- 
--- 
-2.56.1
+Can you elaborate a bit more how your hardware works. So what other
+drivers call their ring, for you consists of multiple cores, and each
+core can process 1 job in parallel?
 
+If my description above is correct, then it would seem that having one
+entity per core is the right thing to do. Or do they then not match the
+user(space) queues?
+
+> - 1 can express 2: if each job depends on the previous one, we get 2.
+> =C2=A0 So an interface that orders jobs by 1 alone is the more general on=
+e.
+>=20
+> I also think drm_sched should provide this, as other multi-core
+> accelerators need the same (e.g. the thames driver). I only did it in
+> rocket to start small.
+>=20
+> Please let me know if I got anything wrong so far. Otherwise I'll send
+> an RFC.
+
+drm_sched is unfortunately not a very stable code base, so if we can
+avoid a big rework completely re-conceptualizing the concept of an
+entity, that would be kind of nice :(
+
+
+Thx
+Philipp
