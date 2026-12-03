@@ -2,94 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED48606A32C
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51A1606A32C
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UlyU+NnT
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mrk6AIB9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EA7010E60D;
-	Thu,  3 Dec 2026 10:30:54 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46D60112697
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:30:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796293846;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=IbnuKEZAIsHMKGwTkQKteuU2qQNzULGvD2bGfvrxGNU=;
- b=UlyU+NnTHPTLpWutbaceovnQ1AWyzQc/2FlDOQipoZpu08kq54OsC2n4JsKD4bepRmPBS+
- cC3FWjtCY199V/N2iX7yK7lnDP7sIVR669YWrx6GUKvvxLbdZa8r+8by9fR1e0KAcaXqYr
- FuxY9ozd7edYURjsIYajmrV7jof+XNI=
-X-MC-Rep: binary re single
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-64-g_XAUZmiPHSMmN1TRyF20w-1; Thu, 3 Dec 2026 10:30:44 +0000
-X-MC-Unique: g_XAUZmiPHSMmN1TRyF20w-1
-X-Mimecast-MFC-AGG-ID: g_XAUZmiPHSMmN1TRyF20w_1796293843
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-375bac6bd21so975242eec.0
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:30:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796293843; x=1796898643;
- h=content-type:mime-version:message-id:date:references:in-reply-to
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+	by gabe.freedesktop.org (Postfix) with ESMTP id 232F91126B2;
+	Thu,  3 Dec 2026 10:31:03 +0000 (UTC)
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
+ [209.85.128.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98E81112697
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 10:30:56 +0000 (UTC)
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4bb72b44a97so122563085e9.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 02:30:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796293855; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Q/0lIgcMr1H+ckcD+cu7SzwQlCuir8p0qT5cRo4sW/RoCvnVDwVSZDv/RVxrS4TXz2
+ NhfbKZkEuUhS7axAcJGTU4BitBhqUxYtel+Y6E3r789h9SvdqcKZTM23TBavEzrbPAPf
+ WuUSJD08JvVH+IzD1vIwPKwUARmiVcClTQeRdFJCKY9L0chOMqObiwf/L7NTtnsRMiy4
+ iGZIMCbXh9EMOR/1olBDXQZ/mJDPOakbngqnzMr9q3ltihYNvdPLDZ+hJiOMql/niXQG
+ G0x0LWbbE8jIcJ6QXpQywR/R2wCuV9YV+lAuhwjS28sL/DHHvw6kPxJ0S7zJhGSXPZW7
+ UMkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+ fh=cWfnRIUTq/a2KbpTrfhIpW2N0HF4WWRaBZ77zgzljGo=;
+ b=cumW90nhn4dq/jgA5/AsoK1kGLat1N7UESs8vhCn835T+zO7WHiFsiB68dasWQHdZO
+ Ps1NpBiunrJw50d8gmHj/h1s5hPAee7VZdiNd3n4DL2L+l4KOsHDFo3RZl6cva9UGt7b
+ 2j3u53FgoP1nDkQc1nUbklEi7XNGpYbS6x/aG/5Q58ZU9TYhXaCcR0P6suu/7WgtM4f6
+ zFuMSOrapOqMZVmC/6SycKpUcVpgyHPCvWT2swdsDezjmk94CWmKnY4RnQCOPD4xjloz
+ zXdrDSYFWiUP9l3z5Xk976yCBEIWFxGn8WB3E4JsNEoqMZumoyh9ABzQJdTyBfABFtas
+ h93g==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796293855; x=1796898655;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=IbnuKEZAIsHMKGwTkQKteuU2qQNzULGvD2bGfvrxGNU=;
- b=1ph3ZJtPXcdahHa7s0h+Tz2CEid43C444CCCVllzWaYQGv7lVSLhmwBqo5HkXXA8h0
- Pwrbmq8dk4cHHWgRd6zpk+jASx40rP23nfozs+77fQWLOQ5GAYxtI78B0IHr7UYdER3A
- Thl7ytXu0vnvSIs8nI68dwFGET0bUID8/0rXQGQHSfsKELtfJDZ9mgwj2YXDjIijXxNl
- iVMbTaHL43haXyTR/p6U+KdM2JQCvDc/UOrbItcip2Nj4HRTRmv91KT69zTbFNQVyZrO
- KMl3OICxZBdIBiykvWSRge2kmONPoSCK9r/u0NorsFWps/HDdwvyLzcBedxvIoZ70WvC
- 7YGg==
+ bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+ b=Mrk6AIB9J9s40Bi2G6SyERYJo18196xw2chjpv+8k8JXI4ZJufYdixz02gyDLS5eZe
+ NANfDQAaAuMHhim3TIs3dIxx/6mJOP9b7v7v32qLoACoA3ay7n3n6+euL+hMX0d1udEi
+ 6jDBOueD2b2DsNRXjRFFEAm7iG2ecTUuJ184Q7cl4eiTitG8ITXdAWeO8QgJhaYZcMjS
+ McgcQgqjEl0n9uERC6QsJ0/XaNDySUumI3lITWpCL+kX/I4O9e2meJCntVGghZp1f9+r
+ z6y8mcjb/Gq1WaLlercxTEoOBNEIxEDauwie6v43FOzakY5VYp0GesCLy3RNp+blli7r
+ md4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796293855; x=1796898655;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=SeyY/Q3mxoLbrMcsOcYoX7xjj6nJ3EzzbvWlMpLKa0g=;
+ b=RIg1U2khN4cxLj53MjPIOzkuhdbOsIGYtGg0u+LJTvkP7n8E2ue6i+GKQbtd8Yw4vo
+ +sjXLUUgm93Vkl16nHxtWQsPkfi/fHhnBtm3ZUVZMhUDijqtJo/nl3CKyEtaX1nyEXcR
+ pXYkWi5WRIH1BrA9BTne4Lh/eIoo/pTwD0/t/+BYWvaXxjI5N9nVcXWx9CxAu5vXQgha
+ 6ZG3ZrXCrob44+cqXZN3jCKNTNtROFh4znB1K6obZ60eCWVGX2rXVA5UCrAd5/IY0kFl
+ 6iH2GpAd3YZbP2h+9AsVM8YwxBac5q1Mz6YPN3K2jwMa0RFpu5soLYTzW0luWKQmRKcK
+ hbmw==
 X-Forwarded-Encrypted: i=1;
- AL+hErE+D9PP56iX07RNcStvF/AshO7wog2BX8oUsL66R00iVIs0vrl16OStFP1/L6BCwTgD2A9YOxk+54A=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9oyof9rtb3SOoMX/wcmid1YTZ8SU3hHUPo/xv2JA/BPQqpp06B
- I3cq+ikpN9EV6OrMQaxtZNbECcvry/m6sSkZIxjnVS373vS6wD4zb87xuRsN5shKqVcX86LQ6gJ
- D5XQVIM7sNE1Pury76qo0sYgElz5oSKONPmT5btDfXzO82oV1Qvk2Id4liWTgA65zN2WRVw==
-X-Gm-Gg: AZFdTZetFQoRNFUzkUiu6aMSq/So5S+rFgTfTdovtjEFXN2DomoSeGVKdrJaDTg8yo3
- ekPnQfZkKBkJtEt+Bra5IPsV9G2746b1n6+PTDCiAK9I4YPj5enl7reqdISBTxMQz7hci9JeN7f
- 7hAC78Nj5T2nAwluwgrCftzEVOueAUQZM0qp6eOx51Epv9mYXFvFINOKcRz5vND+m7/Le3D5v+4
- uMJmDRepXiLvYjDQDI90lI/2hyKRNw6gmS1Bnx6UHRSCUB799lkqyHclrhlaQvc1kr29pPOTbtK
- YHhRtguQTpNuj8Q4FRA04HyPb/O2ntEcBHvxKSGXpsBwI943TBSJr8CGWXuH1jHzL94j2aLMuE2
- pOpZ+RP9zynBYgv+HF5m7eYATP+WwvC4NmKZZ5XzeO+mPsOxwceldR5IuPJPfa/7toLn9lqZ/O+
- RfGuwwUUE=
-X-Received: by 2002:a05:7301:6786:b0:386:c453:dfd8 with SMTP id
- 5a478bee46e88-38742d5d9dfmr2275224eec.14.1796293842682; 
- Thu, 03 Dec 2026 02:30:42 -0800 (PST)
-X-Received: by 2002:a05:7301:6786:b0:386:c453:dfd8 with SMTP id
- 5a478bee46e88-38742d5d9dfmr2275187eec.14.1796293842003; 
- Thu, 03 Dec 2026 02:30:42 -0800 (PST)
-Received: from localhost ([77.67.24.218]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385672c6f31sm125419992eec.15.2026.12.03.02.30.40
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 02:30:41 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Maxime Ripard <mripard@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
- <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
- <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
- Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Jyri Sarha
- <jyri.sarha@iki.fi>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Devarsh Thakkar <devarsht@ti.com>, dri-devel@lists.freedesktop.org,
- Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v10 01/36] drm/bridge-helper: Don't unlock the
- connection mutex after a backoff
-In-Reply-To: <20261127-drm-state-readout-v10-1-0259582d45a8@kernel.org>
-References: <20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org>
- <20261127-drm-state-readout-v10-1-0259582d45a8@kernel.org>
-Date: Thu, 03 Dec 2026 11:30:36 +0100
-Message-ID: <xlv1ld66psfn.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ AL+hErFX92R5p6iMTucQ6uZ7Bx4dnJHhSJaRkLwLRRuxg4+X9cmya+1SxeR7jtYvgz/aE9HwV0mrE2ZEQV4=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/z7FcQSHOYSm1CmwIjyW/nD2czXlPWD8gaYDKieqpwfxgYEEL/
+ KDeM+j7yc6Az7M6rkvYDuWW8ffirYSknSS9eY9ubskJf06lcZGkvwDjddg51fMecMsq1+M91R4X
+ vxNXMXPJQfK7WCI7LvMMXdfI/Y3AZ+O7XdoaE7kIS
+X-Gm-Gg: AZFdTZd+49NCw4cVbSn/XGtJ6JWBYWJovlmslfa2vveIvQllTXz/LzsDkTkaoed1OjF
+ uBn0Sqrb6G2u/MvafzO5Q5nLjqQq9op3aCJWhkKFlTB8GsGejZtt+yE3UPv9MsZrbjvI0pUJtth
+ twKxMNHGyqqfkH1IshNxrXMmmhH1DzoX8vQp1hkOd+nawkE9X/DQUos3VwjWiRnpAK0qpig3WBk
+ DTwy/UgSWo6BBHQpph6XSLjVaIzNbJ38ay0b3YbZTMvpqAODAZxE970jca/gsVXgkDPeYTQxyqy
+ fl9ohpJkWeeM/pBmBjOG23/iM04A/T/2k1nn8itCD26sbJSQys0yuKapTGR3VWcWzcfYtqIgdPf
+ yXuSe1eAZmeUo1cE4lkyj+oVQGCy71yK+VdWnn3fEI06efUSz4v3GVogmI1pQox3zs4UaAknXJ5
+ rpm5M5A/ZPOCPB
+X-Received: by 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id
+ 5b1f17b1804b1-4bb8881b52dmr775854345e9.23.1796293853445; Thu, 03 Dec 2026
+ 02:30:53 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: gqBwVxevuiZbI1FRrtuVYPa5GkArb7tKK9YslUL4S0E_1796293843
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain
+References: <20261130231950.955224-1-dakr@kernel.org>
+ <20261130231950.955224-2-dakr@kernel.org>
+In-Reply-To: <20261130231950.955224-2-dakr@kernel.org>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Thu, 3 Dec 2026 11:30:40 +0100
+X-Gm-Features: Aa3M54rBVNag4yV1L-YK9i44hQVENyV9O5HU-rysgUZFMUZSYS6BCQfr7JBtJ7M
+Message-ID: <CAH5fLgiAVebt080kacFofoLuTWDei6crXef-3yGvYKF2GsjAiQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] drm/tyr: clarify resource lifetime names
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: daniel.almeida@collabora.com, airlied@gmail.com, simona@ffwll.ch, 
+ lossin@kernel.org, gary@garyguo.net, ojeda@kernel.org, boqun@kernel.org, 
+ bjorn3_gh@protonmail.com, a.hindborg@kernel.org, tmgross@umich.edu, 
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,42 +108,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Maxime Ripard <mripard@kernel.org> writes:
-
-> drm_bridge_helper_reset_crtc() takes the connection mutex using the
-> acquire context provided by the caller, and then relies on
-> drm_atomic_get_connector_for_encoder() and
-> drm_atomic_helper_reset_crtc() that both use the same context.
+On Tue, Dec 1, 2026 at 12:20=E2=80=AFAM Danilo Krummrich <dakr@kernel.org> =
+wrote:
 >
-> However, drm_atomic_get_connector_for_encoder() takes the connection
-> mutex itself and unlocks it on its way out. The connection mutex taken
-> by drm_bridge_helper_reset_crtc() was thus already released when the
-> function unlocked it again on its exit path, and the connector state
-> was looked at without holding it.
+> Use generic names for covariant lifetime parameters and 'res for
+> invariant device resource lifetimes throughout Tyr's firmware, buffer,
+> VM and MMU code.
 >
-> The callers already have to release the context locks through
-> drm_modeset_drop_locks() and to handle the -EDEADLK error, so we can
-> leave the connection mutex release to them. Look the connector up with
-> drm_atomic_get_connector_for_encoder_locked() instead, so that the
-> connection mutex stays held from the lookup until the CRTC reset, and
-> make sure the connector is bound to a CRTC before resetting it.
+> Apply this convention consistently in preparation for introducing
+> additional borrow lifetimes with self-referential pin-init.
 >
-> Fixes: 56ae62124177 ("drm/bridge: Add helper to reset bridge pipeline")
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
-> ---
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-
--- 
-Best regards,
-
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
