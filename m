@@ -2,139 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514A9606A32D
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DF7606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p9gmokqY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tfLui/El
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8AC1112A4A;
-	Thu,  3 Dec 2026 15:55:25 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010055.outbound.protection.outlook.com [52.101.201.55])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D12B2112A4A
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:55:19 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l5bCxFuB6LJuapvnDhTxHs3SMR8I0lq8Zsr0UMSBq7uazGruRpjuHhG+/jYFPADWmsgLhiDSZxoicL8OLGkmvtAFP/31rBuo7IIPh++RX8zQ56eLcb0QFHVdVRa8nTaCXEkE4AZe1Akt9U8chQY+L28htXSeUHVKjvS/3tGGdZJudBs40hVCypN8U6r3mT3sP0iRju4zW38+Urfip3p0NIkldA91vu+guZsV0HjemFm9kIm2i+lGYq2138i876soqmWBoFplWAuSumNtjKOpLWdl7xU9UzKNO1iTYRhPYIQePY48hzTTUeyHONIUysuKBVprDeOk0rR7/ZIJH64JAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
- b=mzYA6osu3L37W7YxlBFS2jSDWfqAW4iaUwGCm3goFnhnLaIMfAIR2pCAUMjWhmkkxEPeebfFMcxi0kgj6vhtgbT2lvCFzlitb91La8F9T+6wm8cuuND9uO3D+FOI7HtDeA5aj6jBcs28fj+sZO8KpAHSIayQG644RHOOCnFNezWiqQ0sTt6E75ySFXwJVwtAhtkKKAC7greF3lv0CoPpk0xPHceST2pQgs9m+JBVl+BY7bByidBopQixhH1LK+m3UCWb2OBIeopJN5j2NtznSE28kHPMVeZ0172kOXk2yzx2NTVH6i/F9vvHle4qBiponn0heD0AER3C7BVVOZRcSQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
- b=p9gmokqYsVYJ3G9BGzkn2oYCzTd9+G+GYAuQcU2QMbF8wWuDt4ADMvNta6J8K2FxVKJfsChPsdhRzs3UU35v8TWA5EH2GfkUauI/g4MeL5yksjvX9xXZaGZDAWXL8buqFP6lQC53w62RIDGxgKpZ1UNXccciEKtXk9A42RkvljU/C+drOi2a9cdMetY70vvfhGECs978OIOd7baNfR08+7AUIl6wT+NGmhhp9H+ke/p1z11LEF1QFYqG8yGd5Qq0uXE3GO5hzm+mFnSTUI1rzANeesVrKtOwKaOaxlWd6o3RrOJCNmgXwMA+hNnk5YpPrrEEcXM+JLojDdAEXKmmEQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
- by IA1PR12MB6387.namprd12.prod.outlook.com (2603:10b6:208:389::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 15:55:11 +0000
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 15:55:10 +0000
-Message-ID: <f0e42d5c-b227-4015-bfe7-a9a5612e9670@nvidia.com>
-Date: Thu, 3 Dec 2026 10:55:04 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-To: Gary Guo <gary@garyguo.net>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: Zhi Wang <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com,
- yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com,
- airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
- boqun.feng@gmail.com, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com,
- aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
- linux-kernel@vger.kernel.org, zhiwang@kernel.org, boqun@kernel.org,
- daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev,
- jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org,
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-Content-Language: en-US
-From: Simon Song <xinmengs@nvidia.com>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS7P220CA0102.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:8:25d::10) To CY5PR12MB6549.namprd12.prod.outlook.com
- (2603:10b6:930:43::6)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B88EA112A4C;
+	Thu,  3 Dec 2026 15:56:32 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4D79112A4C
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:56:25 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id CD44EC003C2;
+ Thu,  3 Dec 2026 15:56:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 47164604C0;
+ Thu,  3 Dec 2026 15:56:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id D699111EA1873; Thu, 03 Dec 2026 16:56:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796313378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=pPw6g/8h6arc5BoN3cJw8v+KXcb5/poNv1IGGwNvLNM=;
+ b=tfLui/Ell+LgHnJSsYzMfSkXI0yn2MQkdPq82PeCiCkydVvIa3H2fM2ptN7kvmkGMHg6o0
+ mvJH7M2rEAvtmDdoW1ZkLK2ux7XcUjI9vc5ZRBUArV1xBTbNaj3YYrOSjWq2OTX9WpTala
+ Daii/oc0TSQunJXVzTWxJPndbgMWh586nkOP0gsZFF2Dq28o1Iv5Gzit8zkgXiW8T0HxsR
+ H2ZWdtRwIJ5+sG4oUg9xQTgfoWTsWlRik+QVslIxV7MRK3G8TmeYDBtE3gHDEU7aXNB8mt
+ XTypfrKXv1RcyyUDtxDoDU6IlxNyYlCeTXDcjLWK4QBDsxM4FTZEX89gbZ45/w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH v2 18/22] phy: cadence-torrent: allow config on an
+ already-configured DP link
+Date: Thu, 03 Dec 2026 16:56:15 +0100
+Message-ID: <DAkQasmQTcaIDEGTabrLdA@bootlin.com>
+In-Reply-To: <sashiko-outbox-246108@kernel.org>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-18-0b493387347b@bootlin.com>
+ <sashiko-outbox-246108@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6387:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|7416014|23010399003|261026121527099003|10067099003|56012099006|11063799006|5023799004|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|22082099003|18002099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: mgsK19cTMHH+g1nAvihxZYKRLckOC2r6Pv9aOxXt3votMaBuR1h8YMIV9v2v8AcF+vgi3e6I0qdotxr/P4FVV71X65THh0rlLQDHcVuECKU/usBlEAG0LKYUSsafg6+/HBtUPcPQObt/qF4gTG3WhwtDsSUdRqyQw8e9DUo8mJQukbQGq1T3QYMb5g8wSaIQZXHELEe42u/dCqruLfAWynm0e9Gd/tYFy9ZkHGcelaV6Yp5o5ZB/BYyByvKK7rmt/Wh44dkpXGQlR1V6wC565Z2kVIyCeGKfWUyawxRxbl7Al/zBl//4d1f4eQb/AKepmtIv8ZZ35hFdHkKtZeLhl3m9bjXQA/YLWcw+FHwxEYus0beXuX46I3EkaXWjff1gmj/zwdqnt5/ABP280ZmSYtmcbTsjtI+l7PiLBM6RhEEZ2UEKBpzm1y7P7eGSJZz+WXnCvkHIdR/uTn1qy+4GI7m3vtp5V3XZ3dSdgvp4eFJuXHMISwtpFlT7iZE43IQjW72t09osJvyxE+kA3czVO/qxGhyutr9OI7aQ8x7Rr3dryn2xV2jkzkScjFzCGDJ6TiNy4BAkUtHn817nWFXXebESt1l9dFWtPQU6OUKJtqDVJDH4RJ3QC1VQ22B/heoNha8+wRsKVbvVt3iUeax+WA==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CY5PR12MB6549.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(261026121527099003)(10067099003)(56012099006)(11063799006)(5023799004)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UkdSUWt6cFczUVpFN2JEaE5RazFNTkoxWU5mQjJMQTBRSDYzaHducnBUWENt?=
- =?utf-8?B?R1p4SmkrNUJnTWVFWmszakx4ZHpvVG5nMDlIR3V6aU1zd29vRUcvMDVsMHk3?=
- =?utf-8?B?a3JHZzZkd3lZK3BiQkJKWm0yMDJ1UTdzV3hOVUNKb3pGaUVWVVd0QVhJZ0xt?=
- =?utf-8?B?QU9KaE5xdmcxdXNpcGIwSFZrYXZ2TDVnZ0hSU1ZWWU9QYnRzanhtV3FldFNp?=
- =?utf-8?B?Z0p2R1FDLzRqNWc4QlVJMldaK01hS3Q2VEFncElKdmRaeXJrWXU4bG5oWW9h?=
- =?utf-8?B?Ym5TeXdiSFg1TW5CemlqelJNbXpSNkozUGdWYWJlTGNpaEszQnZvR2NlTUwr?=
- =?utf-8?B?d3JrV2FTTHZvUXp0eFhYem40SlZnWHVwTUlSYlZIakNVWmZ3d1lRTUxRMmNN?=
- =?utf-8?B?dHJSZGxsK01qZ2RHT3lraVVBYXlkUEMxa2pPeVlrYmhRTDR5UHM0UmZsdDN0?=
- =?utf-8?B?eC94OGkwMVNjTXN5TG9xdjF4N1VMazh4YjhkU3FDUU1GNHgzSkhpY0x6SWh6?=
- =?utf-8?B?WUNQaVVjT2k5U1pVVTdxNzl5RGU4N1krU3NTRERiSGE5dGZpQmdia1plYlhJ?=
- =?utf-8?B?WHNVQVlsV2FsSlluTncwOVVrQ2RKaWFJVFR5SEdMSC90SGJhOVRrV2g4dVZm?=
- =?utf-8?B?RFpRTnJyeWE3L256ZVRpOFhZaSsxZlJMano1OGs1MlN0YTRJM2tEbnFkNDhX?=
- =?utf-8?B?aWVZQm9aQVFjRzJNS01GcVBHMnZ4NVZMaUxmMXU4ODdrem5nQWt3dms2QldV?=
- =?utf-8?B?V3JacUN6Nk5XOHppNWdBZVVCcHlRSXBJb0ttcndrcTdoalRxU3BnZ0pDWUIx?=
- =?utf-8?B?SXJzMHVzZnJtVHZDS2hkK0ZqeUkvRlZjb1VlK2Q0QzFpYnZJck9KRlM2SVNL?=
- =?utf-8?B?Y2svVG5xOVRJZzdHT2pnbFRrNkVJVkZiSk5SUnNPZ254bXBUOUpEeUhrR1VR?=
- =?utf-8?B?dG5PM1h0OTRoNGYzSXBycjFtQUJ5bHN0Y3VsOWF2L1ZNRTZoOWNaWHVYK0VO?=
- =?utf-8?B?bGhzMUVkUmcrVVFKZENjYUFSSzlGcmFCK1psZWJjODlKdGJXZ0U3djdVVlZm?=
- =?utf-8?B?eDN2eHVLMUpjRzRUbWM0MmZLSnROYjMxVHNDV0pQM2Ryd2xoVmlhVE1hYlZo?=
- =?utf-8?B?ZVlOMWl3Ym1uSmVpSU9RNDM3OXViYW9ZUzdrY2N5QU8yN1VzU1E0Z2liRlQx?=
- =?utf-8?B?Sy9wRUV2Vjh5YUVjbTJ1ZDAzL2JYa3ltdU91TjgyVXRaYkN6aTlyR2R3dmox?=
- =?utf-8?B?QURpblB6cWVGbVk2R1pqRVU0VnlnclJNOGdmY1lIbkhRU3ZjeStxRGJoMDg4?=
- =?utf-8?B?eHJxOVFORjY0NG9KS1ZRTXZ4VDc4VjI2RjNFMGR0bFhEQ2tLcmpjRGpubnVs?=
- =?utf-8?B?VVZNZUZaeE9JbVJtWEV4dnV2V2ZFLzhFM1o5d3VieFdPd1NmUHpFQ0lvU3cz?=
- =?utf-8?B?cVp2MlA0N3VxdjlUU216WGlVZDh6SDM0eHg4ZzEwUzZJTTJMcGVsY2xHd3lv?=
- =?utf-8?B?VjVmQlQ5MDVLZnRnR25xTWxxeWl4UVlwVGNvRTRvVXlXT1NGcGlza1R4RWdq?=
- =?utf-8?B?Nmw0UmN4WkE5MTNsNzZkUTkxWEtVNEJnYlEvc1kvWlFuaDJzSzgyTVpac0tz?=
- =?utf-8?B?Ti9adFBBcXhscmpQdjNJeXlPSmVMak96K1h0TS9FRGpKYVpWYmJ3NngxUlJV?=
- =?utf-8?B?cWNEOXlaTitibjRSTTZQa0JuV0d4VHU3aXVBQlVObFNtRzBBSEsrclU4NzMz?=
- =?utf-8?B?U25uTEV6WUV6bFBiZzg2SFR2dG1mNm1yalo4Qm8yUnQxYXg2Umdxc25xNnRj?=
- =?utf-8?B?MnFVdGRXY2VQY2xlMVMwWFg1LzJUaFZPZzhYb0tkTlcvS1diaGovQWpZSnBJ?=
- =?utf-8?B?ZDhSQlBaa3FwSlFDblhPTzNYeThHNzZxM1E4Q2IvN2JXM0sxWFhUOEpCcVBM?=
- =?utf-8?B?bDlkaUhlb2ZYNGhqVlc3VUZvUkhvanhxSkROalFyZEs0WHROem5UNmNlSTll?=
- =?utf-8?B?dDBoZ29XNit1WVpscU04NFlFWG5EN0RZSG1ISVFvTTliVjdacVBUL204K05j?=
- =?utf-8?B?S0YxVEdzT3AvSVBVUndBZ3kyRUM1RUlwZjVYY0NScURyYjNQOE5CUzBRTHF5?=
- =?utf-8?B?cTk5UXpxM2NtVnQwUnpkMC84bkRhbFFFQ1Y0L09TR1JiL0srSWJMSHJlcUJp?=
- =?utf-8?B?VGR0Wk5pbEpKK1NheVEyZ01pY1JsTkJVVlVmL1Z0d052RTlIeUtTdVZGdWJn?=
- =?utf-8?B?K0NaZ1JWclVaYldGT0xMQkxWeXRhaDRuRDJPUDNRWHp1Q3I4dkcyTzFHcmhx?=
- =?utf-8?B?TVREbnlFY29xZ1BETndBMHZYVEM1V0s1Mlp6QjVFWXFaaEk3VTM4QT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:55:09.7580 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y1PcYG2mJL3NVJOcxbaUFUQBelk0z52sPYW/yGvLCs9WX6LXvfCKvE0keVfzdB+ICXAEyrDR9z8fwmfNdtbX2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6387
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,216 +58,169 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/2026 10:58 AM, Gary Guo wrote:
-...
->> +//! Virtual Function I/O (VFIO) devices and callback data.
->> +//!
->> +//! `DeviceBase` combines a C VFIO device structure with the data its callbacks use.
->> +//! [`Device`] is an alias of it for `struct vfio_device`.
-> 
-> `DeviceBase` is mentioned here in public-facing documentation while the type
-> itself is hidden.
-> 
-Good catch, I will describe Device directly and no longer names DeviceBase
->> +//!
->> +//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
->> +
->> +use crate::{
->> +    bindings,
->> +    prelude::*,
->> +    sync::aref::AlwaysRefCounted,
->> +    types::{
->> +        ForeignOwnable,
->> +        NotThreadSafe,
->> +        Opaque, //
->> +    },
->> +    uaccess::{
->> +        UserPtr,
->> +        UserSlice, //
->> +    }, //
->> +};
->> +use core::{
->> +    cell::UnsafeCell,
->> +    marker::PhantomData,
->> +    ops::Range,
->> +    ptr::NonNull, //
->> +};
->> +
->> +/// Reset the VFIO device.
->> +pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
->> +
->> +/// The context in which a VFIO device reference is valid.
->> +///
->> +/// Callback views can only be borrowed from the corresponding VFIO trampoline.
->> +/// They cannot be refcounted or shared across threads.
->> +pub trait DeviceContext: private::Sealed {}
->> +
->> +/// A callback context in which VFIO keeps the device open.
->> +///
->> +/// Registration data and open data are available throughout such a callback.
->> +pub trait IoContext: DeviceContext {}
->> +
->> +/// An ordinary device reference, without callback-specific operations.
->> +pub struct Normal;
->> +
->> +/// The device is undergoing its exclusive first-open callback.
->> +pub struct Open;
->> +
->> +/// The device is borrowed for a VFIO ioctl callback on the current thread.
->> +pub struct Ioctl;
->> +
->> +/// The device is borrowed for a VFIO read callback on the current thread.
->> +pub struct Read;
->> +
->> +/// The device is borrowed for a VFIO write callback on the current thread.
->> +pub struct Write;
->> +
->> +/// The device is borrowed for a VFIO mmap callback on the current thread.
->> +pub struct Mmap;
->> +
->> +/// The device is borrowed for a VFIO region-info callback on the current thread.
->> +pub struct GetRegionInfo;
-> 
-> That's a lot of type states. It looks like all of these are only used to ensure
-> only corresponding vfio_pci_core callbacks can be delegated to. Are these really
-> needed for soundness? I can understand that the `Open` one might be needed, but
-> the rest might be mergeable?
-> 
-As Danilo wrote, they're not needed for soundness, but to limit a callback to its own core function:
-for example, core_write() cannot be called from read()
+On Wednesday, December 2, 2026 at 4:31=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] phy: cadence-torrent: NULL pointer dereference in
+>   tp_dp_find_used_lanes()
+> - [High] phy: cadence-torrent: uninitialized dp_pll and ref_clk in
+>   tp_phy_configure()
+> - [Medium] phy: cadence-torrent: link->num_lanes set to 0 in
+>   tp_dp_find_used_lanes()
+> --
+>=20
+> commit 26b8eac666ec602cc77dee851e18adb2e17e76e7
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: allow config on an already-configured DP link
+>=20
+> This commit removes the early return for already-configured PHYs in
+> tp_phy_configure() and reads the active DisplayPort lane count from the
+> PHY_RESET register during probe when the PHY is already configured.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 3b4d52ee7a531..0cbbedeefd87a 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> > @@ -1310,6 +1310,27 @@ static int tp_dp_verify_config(const struct tp_l=
+ink *link,
+> >  	return 0;
+> >  }
+> > =20
+> > +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struc=
+t tp_link *link)
+> > +{
+> > +	u32 mlane =3D link->mlane;
+> > +	u32 used_lanes_mask;
+> > +	u32 all_lane_mask;
+> > +	u32 value;
+> > +
+> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
+> > +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
+> > +
+> > +	/* only keep the lanes not in reset */
+> > +	used_lanes_mask =3D value & all_lane_mask;
+> > +
+> > +	/* only keep the lanes with Tx differential output not into electrica=
+l idle */
+> > +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_=
+mask;
+> > +
+> > +	/* update the number of used lanes */
+> > +	used_lanes_mask >>=3D mlane;
+> > +	link->num_lanes =3D __ffs(~used_lanes_mask);
+> > +}
+>=20
+> [Severity: Medium]
+> Can tp_dp_find_used_lanes() overwrite link->num_lanes with 0 when all
+> DisplayPort lanes are held in reset or electrical idle at probe time?
 
-...
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
->> +    /// Creates the open data from the registration data.
->> +    ///
->> +    /// The [`Open`] context guarantees an exclusive first open of a registered device, whose
->> +    /// registration data remains valid until the last close.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// - No open data may exist.
->> +    /// - The caller chooses `'a` and `'reg`; this function cannot tie either to the time the
->> +    ///   data is valid. `init` must therefore use the registration data parametrically, as a
->> +    ///   function generic over its lifetimes does: nothing borrowed from it may escape, other
->> +    ///   than into the returned open data.
->> +    /// - `init` must not capture references that are only valid for the callback and store
->> +    ///   them in the open data, which outlives the callback.
->> +    /// - The open data must be destroyed with [`DeviceBase::close`] at the last close.
->> +    unsafe fn open<'a, 'reg: 'a, I>(
->> +        &'a self,
->> +        init: impl FnOnce(&'a T::RegistrationData<'reg>) -> I,
->> +    ) -> Result
->> +    where
->> +        I: PinInit<T::OpenData<'a, 'reg>, Error>,
-> 
-> `Device<Open>` can escape into `T::OpenData` and break the invariants. You need
-> to change `pci::Operations::open_device` to give `dev` an anonymous lifetime.
-> 
-will make this change as your suggestion in patch 3
+Yes it could, and this should not be an issue, except for the bug described
+below.
 
->> +    {
->> +        // SAFETY: By the type invariants, an `Open` reference only exists for a registered
->> +        // device, which has published registration data that nothing changes anymore. The
->> +        // data remains valid until the last close.
->> +        let reg_data = unsafe { *self.data.reg_data.get() }
->> +            .expect("VFIO registration data is expected to be published.");
->> +        // SAFETY: By the same reasoning above, the registration data is valid; only its
->> +        // lifetime is named here.
->> +        let reg_data = unsafe { reg_data.cast::<T::RegistrationData<'reg>>().as_ref() };
->> +
->> +        // Allocate before calling the driver so allocation failure cannot follow open.
->> +        let data = KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(reg_data))), GFP_KERNEL)?;
->> +        // The stored type only differs in lifetimes, which do not affect the layout.
->> +        let raw = data.into_foreign().cast::<T::OpenData<'static, 'static>>();
->> +        // SAFETY: The first open is exclusive, and no I/O callback runs before it returns.
->> +        // INVARIANT: The allocation is pinned and owned by the slot until `close()`.
->> +        unsafe { *self.data.open_data.get() = NonNull::new(raw) };
->> +        Ok(())
->> +    }
->> +}
->> +
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
->> +    /// Returns the registration data and the open data, for an I/O callback.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The data is named with the placeholder lifetime `'static`, which is not the time the
->> +    /// data is valid. The caller must use both parametrically, as a function generic over
->> +    /// their lifetimes does: nothing borrowed from them may outlive the callback, and nothing
->> +    /// borrowed for the callback may be stored in them.
->> +    unsafe fn callback_data(
->> +        &self,
->> +    ) -> (
->> +        &T::RegistrationData<'static>,
->> +        Pin<&T::OpenData<'static, 'static>>,
->> +    ) {
->> +        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
->> +        // callback on an open, registered device. VFIO excludes the last close and
->> +        // unregistration for its duration, so by the type invariants of `CallbackData` both
->> +        // slots hold valid data that nothing changes, and the open data is pinned.
->> +        let reg_data = unsafe { *self.data.reg_data.get() }
->> +            .expect("VFIO registration data is expected to be published.");
->> +        // SAFETY: By the same reasoning above, nothing changes the open data slot.
->> +        let open_data = unsafe { *self.data.open_data.get() }
->> +            .expect("VFIO OpenData is expected to be populated.");
->> +        // SAFETY: By the same reasoning above, the registration data is valid for this callback.
->> +        let reg_data = unsafe { reg_data.as_ref() };
->> +        // SAFETY: By the same reasoning above, the open data is valid for this callback.
->> +        let open_data = unsafe { open_data.as_ref() };
->> +        // SAFETY: By the same reasoning above, the open data is pinned until the last close.
->> +        (reg_data, unsafe { Pin::new_unchecked(open_data) })
->> +    }
->> +}
->> +
->> +// SAFETY: VFIO uses the embedded class device's refcount to own the full allocation.
->> +unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
->> +    fn inc_ref(&self) {
->> +        // SAFETY: A shared reference keeps the initialized VFIO device alive.
->> +        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).device) };
->> +    }
->> +
->> +    unsafe fn dec_ref(obj: NonNull<Self>) {
->> +        // By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the first
->> +        // field of `Self`.
->> +        let vdev = obj.as_ptr().cast::<bindings::vfio_device>();
->> +        // SAFETY: The caller owns the VFIO reference being released.
->> +        unsafe { bindings::put_device(&raw mut (*vdev).device) };
->> +    }
->> +}
->> +
->> +// SAFETY: VFIO serializes open/close transitions, and callback data is `Send + Sync`.
->> +unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
->> +
->> +// SAFETY: Shared access only changes the embedded class device's reference count. I/O callbacks
->> +// share `Sync` data; VFIO excludes them from mutations of `open_data` during first open and
->> +// last close, and registration data follows the registration lifetime. Mutable C state is
->> +// managed by the VFIO core.
->> +unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
->> +
->> +/// Capability buffer supplied by VFIO for a region-info callback.
->> +pub struct InfoCap<'a> {
->> +    #[expect(dead_code)]
->> +    raw: &'a mut bindings::vfio_info_cap,
->> +}
-> 
-> Any reason that this isn't
-> 
->     #[repr(transparent)
->     pub struct InfoCap {
->         raw: Opaque<bindings::vfio_info_cap>,
->     }
-> 
-> ?
-> 
-good catch, will include in next respin
+> In a multi-link setup where the bootloader only configured the non-DP lin=
+k,
+> tp_is_already_configured() still returns true because the shared
+> PHY_PMA_CMN_CTRL1 bit 0 is set, while the DP lanes in PHY_RESET have
+> used_lanes_mask =3D=3D 0 and __ffs(~used_lanes_mask) =3D=3D 0.  If the sy=
+stem
+> suspends and resumes before DP link training updates link->num_lanes,
+> tp_resume_noirq() -> tp_configure_links() loops over 0 .. link->num_lanes=
+ - 1
+> and skips programming the per-lane PMA TX/RX CDB registers for the DP lin=
+k.
+
+In v3 it will not skip programming the per-lane PMA TX/RX CDB registers for
+the DP link since max_lanes will be used instead of num_lanes.
+So this part of the issue will be fixed.
+=20
+> > @@ -1433,9 +1454,6 @@ static int tp_phy_configure(struct phy *phy, unio=
+n phy_configure_opts *opts)
+> > =20
+> >  	guard(mutex)(&tp_data->lock);
+> > =20
+> > -	if (tp_data->already_configured)
+> > -		return 0;
+> > -
+> >  	if (link->phy_type !=3D TYPE_DP)
+> >  		return -EINVAL;
+>=20
+> [Severity: High]
+> Will tp_phy_configure() fail with -ETIMEDOUT when opts->dp.set_rate is set
+> on an already-configured PHY because tp_data->dp_pll and
+> tp_data->ref_clk_rate were never initialized?
+
+In v3 set_rate will be disabled if ref_clks_initialized is false because
+already_configured was true. This is technically impossible to configure
+the DP rate if the reference clock frequency is unknown.
+In practice U-boot does not configure the torrent PHY for DisplayPort link
+so already_configured is false in this case.
+=20
+> When tp_data->already_configured is true, cdns_torrent_phy_probe() skips
+> both tp_ref_clks_init() and tp_configure_links() (which calls
+> cdns_torrent_dp_get_pll()), leaving tp_data->dp_pll and
+> tp_data->ref_clk_rate at 0.  When tp_phy_configure() calls
+> tp_dp_set_rate() -> tp_dp_configure_rate(), pll_mask is 0 after the lanes
+> have already been put into POWERSTATE_A3:
+>=20
+> drivers/phy/cadence/phy-cadence-torrent.c:tp_dp_configure_rate() {
+> 	...
+> 	pll_mask =3D tp_data->dp_pll;
+> 	...
+> 	tp_reg_clear_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
+> 	...
+> 	ret =3D read_poll_timeout(tp_reg_read, val, (val & (pll_mask << 2)) !=3D=
+ 0, 0,
+> 				POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
+> 	...
+> }
+>=20
+> Because (val & (pll_mask << 2)) !=3D 0 is always false, tp_dp_configure_r=
+ate()
+> times out and leaves the DisplayPort lanes powered down.  Later in the
+> series, commit "phy: cadence-torrent: rewrite Torrent PHY driver" replaces
+> dp_pll with 1U << link->std_idx, but tp_ref_clks_init() and
+> tp_init_plls_data() are still skipped when tp_data->already_configured is
+> true, leaving pll->ref_clk_khz at 0 in tp_write_pll_regs().
+>=20
+> [ ... ]
+>=20
+> > @@ -2750,6 +2778,8 @@ static int cdns_torrent_phy_probe(struct platform=
+_device *pdev)
+> >  		ret =3D tp_ref_clks_init(tp_data);
+> >  		if (ret)
+> >  			goto cleanup;
+> > +	} else {
+> > +		tp_init_already_configured_links_opts(tp_data);
+> >  	}
+> > =20
+> >  	ret =3D tp_dp_reg_base_init(pdev, tp_data);
+>=20
+> [Severity: High]
+> Does calling tp_init_already_configured_links_opts() before
+> tp_dp_reg_base_init() cause a NULL pointer dereference on tp_data->base?
+>=20
+> When tp_data->already_configured is true and a TYPE_DP link is present,
+> tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() ->
+> tp_reg_dptx_read() reads from tp_data->base + PHY_RESET, but tp_data->base
+> is only ioremapped in tp_dp_reg_base_init() immediately afterwards.
+
+Yes it does... It will be fixed in v3
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
 
 
