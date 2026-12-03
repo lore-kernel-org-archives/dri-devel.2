@@ -2,79 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F06C60A2611
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC9660A263E
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 19:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=adKnALno
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ph/Fegfq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6CF0310EB4C;
-	Thu,  3 Dec 2026 19:36:54 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E7E610E533
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:36:48 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4cf418d85bbso174511f8f.2
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8778B10E176;
+	Thu,  3 Dec 2026 19:36:55 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1084810EB4C
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 19:36:49 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bb9d8e8e90so1197255e9.3
  for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796326606; x=1796931406; darn=lists.freedesktop.org;
+ d=linaro.org; s=google; t=1796326607; x=1796931407; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ShKGuKQqO6ogBglLeEd2Yp2eYiG1soB6ULR8U0nVQTk=;
- b=adKnALno04Rxr+PerEOLFQ2a+y6m5Fnc/ptYOnCIixDHLGU//PAf3SoJJntCiFZe1m
- QNM5f+/QuT4RdltwDni+35IzfVS4AyvicCRsaHghmbqu9L0lycbUwpalCjtbzW6iwZUD
- O2mkuQKgHlKD4uNXSb70Toez+JMjHv4OtALKEcJpiPmchrUcSQ7wBO6zSdFo+U4wU4JM
- DP6U2siqATPiIHJuFyQPCresbyO47nmu2m/0w8RMIUB9mQor5tKyEw5d9VFc1cxoJaWt
- tfW3R8YTCcJm8LbLETaecmwFaaQHehnxPzSAuWv/D/nIZTWfFBxQogAaDb3XL7mZg5BH
- l05g==
+ bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+ b=Ph/FegfqTVhdqRS17uk+nmnpEiAk1FQL7NyNgsPqt8sLoh8QZe1JeqyHB0+ljPq3rz
+ qd6RGeUm7R57urxsovQi1NyGYz+ttoUDOPZz76oW0QitkoVv80a2iHoxbkwWZhq+hrU8
+ rt05XAP0Atr2BYhsoGUfGnF02BVVy8N5ulX0qMqmqz2rdckTQV09de16s55toSEtnaYQ
+ fr7TOfaERhkrhp4j12XlzERIpeII4vvJb4+u7VBsYCyVmVMmaoJnDVyHyz6ai5yMxXWU
+ cbDjtW0RdTADeexCejcgtc8PtLvkhE/mxYLfyi1ftDq6GpXOw2R5oxoPZlzgUwAs5dTe
+ LR0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796326606; x=1796931406;
+ d=1e100.net; s=20260707; t=1796326607; x=1796931407;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ShKGuKQqO6ogBglLeEd2Yp2eYiG1soB6ULR8U0nVQTk=;
- b=popoExqJxQk7YCDZbZ0r9TkH6ZsEfvtUfeYxX6Uk77eoDIXhEBxrocTMewrsJXlP9a
- Y8RmLKRscekmR3Ge3A69nyRemLxjSKL4tftqmhItqj8H0EESwbsvuomCS8K1N0HuLSDt
- 14jK6UhhqSzphdT8kDsfjirL7Cq7JtF4wYKAKk1CfcmEwT90nvuZOUtYlaZrr+KQmPpI
- ZoRxEZgCkztLYiEc0W8nlTgcr66U5AzHPYktnq5vs3MsVZE8KdzJXU02ncya/Mf/uJOr
- ZGBLWCpRL9cMK6Wjdhh8ZxPToduD+q5g1Jot3+2UUWAzLjAiCn+Eaf8KpxEsougXT7ko
- gZTw==
+ bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+ b=LfapFfnvIoxWr27V6YoVV851t+QIEBUkWfO1DzAEEDJ9XkgDcbxIk1xxPgBQTqZVn3
+ NViXn5+/x8BX3numo6qjvnlRIx+3W3TF6ApNVwS/eyM2C+QefaII8a7bQ18revfakQEU
+ lHQ46pm3a26dejzJsQRyU6gO9Lt+m91z6WmGdESsZoJZCkAjKBBnpie4Xi/uHymNbCDB
+ xxNGS4ZuzKcJhnh+9guE4EgCet3f50PW0jtax48YUlSH6oemBYh0aSKmSBUilgX8m7KU
+ Uxs7qMYzM0fEsA4Cit93olh4YR1dLVvRvKEEkLJwcByUYxCSLtLJ50NzEvHGRkqBxjOO
+ anVA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEtKVfNQHStFahVJnHs2IsinirvnKl7nSLXi5MnZg74ZqSsdErFbGRJJ62AgsVKqDrHyNwqn+bromI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/tG2CN4kEgmNLz56PDt5ziXLR2U4rdngrc66BcH8e2sXr6f1eH
- fZu/24hfB1KuXL3SSCRSWb++58EruWuhkDiwP9j4GdcMu1vZqJyHd589ImZo9yKh/zM=
-X-Gm-Gg: AZFdTZdPZ5dQHnvDqcAbH2YkTYlHO8/H+d3yMrvYe1C/pbEFZ5rNYsIJ5LIqmRhST4c
- ThS8A2xnPRmzbU38SxtG9px2TlhEwHKFB4MIpjQYV3QL5wXzZFDD2SVYCSbLnSG6jG68AIowldU
- +rcGnfF1LjZNT00UOKwqottQtVpgvOGb9UPcp71A+u+D/EvhYijHcj0ZibQC+Y1o28tV85zZc3d
- O14081dVUwC8cSWAuL4nG66tew+p0DabTnFp8pAmKGE6MHBUMH5W/ZeBKsVkYjcQNYQBDlpq+KJ
- hf8VLfj0ec6r3pGWykcCYTTzOCPjfdQCzue6P4FRdqMTGPNBZ5FyCvDPxN93AVyI+s6cIHzv9ij
- B8IVxg9mftnyy6SLN1h77LwJZ+HxI8gDZkWXU51d9hvhq645ldKk0dC4EKJVcN3rQeGydx2TAC9
- NncmWQVXwA50NwdSOkupD8xrAcZ1/t0wtbX2tQ3QqRfjWi11UacJX4yTCx9o3jyIvspgiVpWcwm
- Hr5POLhCLVHu9x1q4yVHRPCVgCOYg6AzWiQTKaJsN+z1xjDzCyHWZkkgkTwbz6UtP4H+UjrUOes
- ypWvgs1iUK55z6UkPuKN2m7Sdu4rglfN3WC/NHmtFT86rwfxqw==
-X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id
- 5b1f17b1804b1-4bb8881c5bdmr890600465e9.20.1796326606421; 
- Thu, 03 Dec 2026 11:36:46 -0800 (PST)
+ AL+hErF4wss1lvQ1nC/TWgIcI+5GnrwEZbfu8vSzI9R871hJtlk+sWMczod0a57lCL/LkOXKKSFDEuUvgtI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/ZxLiwgUCdaFmnooQvaBXPUOsFXWl5ZcTv1M4vq11luNBAvM0A
+ rGhfgX3BKeTHNMbrQ+/jpIWO/377EOpz03KxpOTgEA2tChOZyI3J5hT0Tcwn7XUwoYA=
+X-Gm-Gg: AZFdTZdG3H4X+1Q/qxsATIhOZ1yaIF/0mVc3VLhkYPXacrwOW99G5JOcCOjNkuxM3os
+ GH60DeMtJcqqBoTwodLmEXGvGgLexb68caZfiRJscrmAlriZ3DJyFRULq/NUYmXrWfwYvlQeSfg
+ am129M1tS3IYO4gGXRC0iUBXnOA2dW3E4aIyl3iEf62d4NikKmZgzAiHrhsef9A92CPO/xCqlex
+ Nek478nUnbwUUWIn2oL5Z+7xDKLtQ2xlQDocTFz3C6H7/TYrDI+MJxSicHrw36UbSvLkz9LuKE2
+ Kz0t+g6Lo9kUZ2IcdEHhjFutxDkxLjFO/SVi9YQ4kA3/5XQ4dV5A1I9vPUo9KKMCbs3+l4esD3M
+ Ktof3nNmFuh32WJHJjmrkoblEOeC0+Knih4mqFpV5TeK6/OGd/0JUcsDZhC3YPPx961H30gyDHr
+ SfU6WAHbStl2U6hdaWnO0vJuYq9gU5OSmjjYZD4yJZQ13eQH0MfHO1BnWoTcGl6LZvwip3xvLHh
+ b51Z0L52ZOc4GWYgZWzbT4fyPnySqEoj2JUJxZKroa03xAVB5eayCQsPpdX+uv7AoiKA1XflfLD
+ BE+Pg/l7IJ/fMs61IjnqGVsB+LQ4rhhPRr6Ft6qRdVysa/jQ0w==
+X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id
+ 5b1f17b1804b1-4bb88813444mr1017697315e9.27.1796326607405; 
+ Thu, 03 Dec 2026 11:36:47 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.45
+ 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 11:36:46 -0800 (PST)
+ Thu, 03 Dec 2026 11:36:47 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Jessica Zhang <jesszhan0024@gmail.com>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+To: Dzmitry Sankouski <dsankouski@gmail.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261102140524.1544755-1-zhengxingda@iscas.ac.cn>
-References: <20261102140524.1544755-1-zhengxingda@iscas.ac.cn>
-Subject: Re: [PATCH v2] drm/panel: ilitek-ili9881c: add Mingjun
- MJ070BI30IA2
-Message-Id: <179632660581.1541542.3362741527145655634.b4-ty@b4>
-Date: Thu, 03 Dec 2026 20:36:45 +0100
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ David Heidelberg <david@ixit.cz>
+Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
+Message-Id: <179632660653.1541542.12377092224886458793.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -100,25 +109,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Mon, 02 Nov 2026 22:05:24 +0800, Icenowy Zheng wrote:
-> Mingjun MJ070BI30IA2 is a 7" MIPI DSI LCD panel used by Lichee Console
-> 4A, with a initialization sequence matching the pattern of Ilitek
-> ILI9881C driver chip.
+On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
+> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
 > 
-> Add it to the driver for ILI9881C-based panels.
+> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
+> used by Samsung S9 (Korea version).
 > 
-> As the sequence provided by Sipeed is captured with a logic analyzer,
-> some values are obviously wrong and I patched them with other panels'
-> sequence as reference. This fixes a weird problem that the liquid
-> crystal gets DC polarized when the panel enters sleep mode, and I am
-> grateful to Sashiko for pointing this out.
+> Patches 7 and 9 switch to the new compatibles, so they must not reach
+> the qcom tree before the driver patches land.
 > 
 > [...]
 
 Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
 
-[1/1] drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/86808ff9b455051f8f9d1191a0ef6ca12ebfb4d2
+[1/9] dt-bindings: display: panel: s6e3ha8: Adjust to reflect the DDIC and panel used
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a16d739987d029d76025e1a57a06cf63ba1034ae
+[2/9] dt-bindings: display: panel: s6e3ha8: Add AMB630QY01 panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/081bedc7cf324211011ea3c77e2a1ce47c826c72
+[3/9] drm/panel: s6e3ha8: Introduce AMB577PX01 panel compatible
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/9b1b064eb3c7e1841e3a34bf59283a4c2177659b
+[4/9] drm/panel: s6e3ha8: Prepare for supporting multiple panels
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f092969d56bac4c31b4ca5dcc8ee4d7dfb28a494
+[5/9] drm/panel: s6e3ha8: Correct the polarity logic within
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/b42a60aeb1391e3fe1008f190af35d8b6435c826
+[6/9] drm/panel: s6e3ha8: Assert reset GPIO in unprepare
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/d50fa31a7069000228bcfc6ee7e507b97cf8856c
+[7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google Pixel 3 XL) panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3475fc73c9382a0bd3d54632a7969a3aa7ce5835
 
 -- 
 Neil
