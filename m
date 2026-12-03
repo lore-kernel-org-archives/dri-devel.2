@@ -2,112 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87D9606A322
-	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18697606A322
+	for <dri-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=n7QvrhuB
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mt2tnbtO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1260E1129AE;
-	Thu,  3 Dec 2026 15:36:53 +0000 (UTC)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com
- [74.125.82.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 767301129D9
- for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:36:47 +0000 (UTC)
-Received: by mail-dy1-f170.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso964622eec.0
- for <dri-devel@lists.freedesktop.org>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
- b=n7QvrhuBf6ww7LYQXEaeCmhewHd9/tIUAVjcMLbRqu2VMxgyoMx21huQ0+4PnCrsZ/
- zPk31YicLaQK2y6NtNoYrrtyfxXXVlfqDavhDQJ8TQwKQqgC16nLCQBDG7muDki01YH9
- DTO6YE9wNqiAHiQxm+vQdE9SJj0yEiCGTrLRcXMIOoPKiB09NiSKVWVmOmeUjADJgiyf
- olJCO1Gd+5WQ7q59AYBsc+DmPt6R3sIzreoxY1mIzbi0iQ6FNonugLNj2h2Vc5yPbFSw
- Mitr8+scJEGXsNcAu7htm8UnSGalrCfxvhX+jyqVVb09axhazGsnsgHFQwuEj4C8wX9b
- z39A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796312207; x=1796917007;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
- b=E+xYyEa7AbpMpGOm3bQOyFnHNXejB/AClJ9JLnJU0actN/PdcUfoOwo6zNw8UHXExP
- 37lT9OuuARntEzBUcuGDHauZIWmTRlvxSlatdvnxthiQoLStilpCW7nVerhrLj7aLTr6
- AcpWENhqtTFM/XuTqajWiZTPqfobrh8rUoAJoipMvG5Lnad7sR3tR7x/Z60jtm3VhYu2
- sAA1MHNSWBVcOCH/e94elwF7mLWgfHrnRYM9ObWY2RuT/AnXoTNRu60sHcgZRCzAnCpR
- BDEjZmFA5aZ1aK32JljFpsZlLRNVUxexMJsInaXzWzSW44ZqPiHyQLq44CwqJZoaSr9Y
- Inmw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGNwtootxTEaUcViUAHfFxuhTciyyqLqbwyw+WkPFDXUL1EPEEz1R+PRchFmurP3GMPxPflbgJkO/s=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/AOEjG/NParY0fqafWCRxlxI6HJxxvuuZf6idfPJqL7NrLnKvL
- sDTJuvZ7aumJsStcrQAGLuvykafV1ReB63MA8/19kScSMr2KmIQTDLTmhx7v7U4YDK8=
-X-Gm-Gg: AZFdTZeVbabQ4uOZNBI7/ZEUGz0iW+EXMbCjEMO2a0PWdNdN7Ar5uZsN2DI50cgJmaA
- cbr08d5fym/yi0QA61YnA3GPIH0u7KHTLNiYBz7ILL6HKPv3o7TORWV/lultJ3/ZqyVFW9Z1esy
- 087ZLIkfm/V6QREa2Gubu0RNAp+yOiTAOEnWmbjMeADq4o6TH1TKFKWUMI1INUnhGvHsZ4sp5Mg
- wBE9SopllFyeM2IUatx2748ijwJbdBQArW5TGWwV4CjcbqpMfAIXudAjpi7ZYkNhoZiIaY0n89h
- 9t6W2jpGGaGDYbOHGjd4bz8TnawSM0bWvBLX7jjuogi8Hzwi0mqdTAn11StuXE5YrdduiTerAs6
- fNetROPbIHx4pB3Zz/RtCmWb7ZnlEt+lUJOSdGTI1PgkQ5CsoAaatpvHgkdPtXsw/wOUFpEnCN/
- fXzZB17Lv3aZ7+MTw2oOLR8ytDQbQPbdHKyzuwncUrMSiAHX2RL+4GhcI+iK+mMKRuR6Cq1Dlmv
- Md5BlQtxlwljGAu+V4lA+akFoj3J9VE6d7fRf1HvFn2RyIJzYe2BT9w3WbWunAltV0cg8AYj8A7
- qRM=
-X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id
- 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401; 
- Thu, 03 Dec 2026 07:36:46 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 07:36:45 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
- (envelope-from <jgg@ziepe.ca>) id 1xZ8rU-00000006lIB-2LN9;
- Thu, 03 Dec 2026 11:36:44 -0400
-Date: Thu, 3 Dec 2026 11:36:44 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-Message-ID: <20261203153644.GA1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79B1C10E79A;
+	Thu,  3 Dec 2026 15:37:35 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 1C2BE10E79A
+ for <dri-devel@lists.freedesktop.org>; Thu,  3 Dec 2026 15:37:30 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB2C4497;
+ Thu,  3 Dec 2026 07:37:26 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F1AB63F7D8;
+ Thu,  3 Dec 2026 07:37:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796312249; bh=P9jBWh2gvnneSWbJ4NcQNC3z5gmhDCoT24qAkxvOdMM=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=Mt2tnbtOeTjU+8YXZCNHzMHiuz7q522OtUnx1syoDHO+lzIhobim5LQtVmHaixU/Z
+ 0w/w3mCvGcq5NJVKBXo1SRj/6t+2BZ3LPVimI0Palue7/cEGT+4Jnplpmwn+n4muWF
+ wAmqwRe44HfqIIm7+SloxjF3DdIlPfe38TDKeF6c=
+Message-ID: <ee9e9f52-d013-4e63-8fe0-0c1e8cd5ef0b@arm.com>
+Date: Thu, 3 Dec 2026 15:37:24 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 5/9] drm/panthor: Move register base offsets to the HW
+ description
+To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
+Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
+ Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-6-karunika.choo@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261124161952.1053586-6-karunika.choo@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,106 +57,248 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
-> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
-> > Confidential-computing shared DMA allocations require CMA backing memory
-> > to be aligned to the architecture shared-memory granule. Passing explicit
-> > alignment orders through the DMA allocation stack exposes this derived
-> > constraint to callers and requires separate preferred and mandatory values.
-> >
-> > The DMA core already records whether an allocation needs shared backing in
-> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
-> > entry points and derive the mandatory alignment there before calling CMA.
-> > Preserve the existing alignment clamping for ordinary allocations, while
-> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
-> > callers can fall back to the page allocator.
+On 24/11/2026 16:19, Karunika Choo wrote:
+> Mali v15 reorders several register regions, including GPU_CONTROL,
+> MCU_CONTROL and PWR_CONTROL, so the driver can no longer assume a single
+> fixed base layout across all supported GPUs.
 > 
-> Do we really need to pass the information about required alignment to every
-> low-level allocator? I think that all low-level allocator obey the common rule
-> that the buffer is aligned to the nearest power-of-2 larger/equal to the
-> requested size.
+> Add per-GPU register base offsets to the panthor hardware description
+> and switch the GPU, FW and PWR local iomem setup to use those stored
+> values. With the base addresses now owned by the hardware description,
+> drop the corresponding fixed base-offset definitions from the register
+> headers.
+> 
+> This prepares the driver for GPUs with different register layouts
+> without changing the existing behaviour on currently supported parts.
+> 
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-The CMA API is a little weird and doesn't do that..
+There's an unrelated change which shouldn't be in this patch (see
+below). But with that split out:
 
-dma_alloc_from_contiguous() is probably the wrong API for the users,
-all of them are doing like this:
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-			page = dma_alloc_from_contiguous(NULL, 1 << order,
-							 order,
-							 false);
+> ---
+> v4:
+> - Picked up R-b from Boris
+> v2:
+> - Picked up R-b from Liviu
+> v1:
+> - rebased on drm-misc-next
+> - use a generic panthor_hw_regbank structure for all register offsets.
+> 
+>  drivers/gpu/drm/panthor/panthor_fw.c       |  2 +-
+>  drivers/gpu/drm/panthor/panthor_fw_regs.h  |  2 --
+>  drivers/gpu/drm/panthor/panthor_gpu.c      |  4 +--
+>  drivers/gpu/drm/panthor/panthor_gpu_regs.h |  2 --
+>  drivers/gpu/drm/panthor/panthor_hw.c       | 23 +++++++++++++++--
+>  drivers/gpu/drm/panthor/panthor_hw.h       | 29 ++++++++++++++++++++--
+>  drivers/gpu/drm/panthor/panthor_pwr.c      |  2 +-
+>  drivers/gpu/drm/panthor/panthor_pwr_regs.h |  2 --
+>  8 files changed, 52 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+> index 13efed3a2ea72..679ea1d233d53 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+> @@ -1500,7 +1500,7 @@ int panthor_fw_init(struct panthor_device *ptdev)
+>  	if (!fw)
+>  		return -ENOMEM;
+>  
+> -	fw->iomem = ptdev->iomem + MCU_CONTROL_BASE;
+> +	fw->iomem = ptdev->iomem + ptdev->hw->regs.mcu_control.offset;
+>  	ptdev->fw = fw;
+>  	init_waitqueue_head(&fw->req_waitqueue);
+>  	INIT_LIST_HEAD(&fw->sections);
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw_regs.h b/drivers/gpu/drm/panthor/panthor_fw_regs.h
+> index b2e59cfc22b00..a3492f7f913f9 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw_regs.h
+> +++ b/drivers/gpu/drm/panthor/panthor_fw_regs.h
+> @@ -4,8 +4,6 @@
+>  #ifndef __PANTHOR_FW_REGS_H__
+>  #define __PANTHOR_FW_REGS_H__
+>  
+> -#define MCU_CONTROL_BASE				0x700
+> -
+>  #define MCU_CONTROL					0x0
+>  #define   MCU_CONTROL_ENABLE				1
+>  #define   MCU_CONTROL_AUTO				2
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> index c5c37f22993d6..ab54119314da0 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> @@ -159,7 +159,7 @@ int panthor_gpu_init(struct panthor_device *ptdev)
+>  	if (!gpu)
+>  		return -ENOMEM;
+>  
+> -	gpu->iomem = ptdev->iomem + GPU_CONTROL_BASE;
+> +	gpu->iomem = ptdev->iomem + ptdev->hw->regs.gpu_control.offset;
+>  	spin_lock_init(&gpu->reqs_lock);
+>  	init_waitqueue_head(&gpu->reqs_acked);
+>  	mutex_init(&gpu->cache_flush_lock);
+> @@ -176,7 +176,7 @@ int panthor_gpu_init(struct panthor_device *ptdev)
+>  		return irq;
+>  
+>  	ret = panthor_irq_request(ptdev, &ptdev->gpu->irq, irq,
+> -				  ptdev->iomem + GPU_INT_BASE, "gpu",
+> +				  gpu->iomem + GPU_INT_BASE, "gpu",
+>  				  panthor_gpu_irq_threaded_handler);
+>  	if (ret)
+>  		return ret;
+> diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> index c7581b6d4c5be..60819c4ace428 100644
+> --- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> +++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+> @@ -4,8 +4,6 @@
+>  #ifndef __PANTHOR_GPU_REGS_H__
+>  #define __PANTHOR_GPU_REGS_H__
+>  
+> -#define GPU_CONTROL_BASE				0x0
+> -
+>  #define GPU_ID						0x0
+>  #define   GPU_ARCH_MAJOR(x)				((x) >> 28)
+>  #define   GPU_ARCH_MINOR(x)				(((x) & GENMASK(27, 24)) >> 24)
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
+> index 854874a9f322a..4fe9e6aeadf76 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
+> @@ -36,6 +36,14 @@ static struct panthor_hw panthor_hw_arch_v10 = {
+>  		.power_changed_off = panthor_gpu_power_changed_off,
+>  		.power_changed_on = panthor_gpu_power_changed_on,
+>  	},
+> +	.regs = {
+> +		.gpu_control = {
+> +			.offset = 0x0,
+> +		},
+> +		.mcu_control = {
+> +			.offset = 0x700,
+> +		},
+> +	},
+>  };
+>  
+>  static struct panthor_hw panthor_hw_arch_v14 = {
+> @@ -44,6 +52,17 @@ static struct panthor_hw panthor_hw_arch_v14 = {
+>  		.l2_power_off = panthor_pwr_l2_power_off,
+>  		.l2_power_on = panthor_pwr_l2_power_on,
+>  	},
+> +	.regs = {
+> +		.gpu_control = {
+> +			.offset = 0x0,
+> +		},
+> +		.mcu_control = {
+> +			.offset = 0x700,
+> +		},
+> +		.pwr_control = {
+> +			.offset = 0x800,
+> +		},
+> +	},
+>  };
+>  
+>  static struct panthor_hw_entry panthor_hw_match[] = {
+> @@ -195,7 +214,7 @@ static int panthor_gpu_info_init(struct panthor_device *ptdev)
+>  {
+>  	unsigned int i;
+>  
+> -	void __iomem *gpu_iomem = ptdev->iomem + GPU_CONTROL_BASE;
+> +	void __iomem *gpu_iomem = ptdev->iomem + ptdev->hw->regs.gpu_control.offset;
+>  
+>  	ptdev->gpu_info.csf_id = gpu_read(gpu_iomem, GPU_CSF_ID);
+>  	ptdev->gpu_info.gpu_rev = gpu_read(gpu_iomem, GPU_REVID);
+> @@ -221,7 +240,7 @@ static int panthor_gpu_info_init(struct panthor_device *ptdev)
+>  	ptdev->gpu_info.gpu_features = gpu_read64(gpu_iomem, GPU_FEATURES);
+>  
+>  	if (panthor_hw_has_pwr_ctrl(ptdev)) {
+> -		void __iomem *pwr_iomem = gpu_iomem + PWR_CONTROL_BASE;
+> +		void __iomem *pwr_iomem = ptdev->iomem + ptdev->hw->regs.pwr_control.offset;
+>  
+>  		/* Introduced in arch 14.x */
+>  		ptdev->gpu_info.l2_present = gpu_read64(pwr_iomem, PWR_L2_PRESENT);
+> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+> index c4a490bc39de6..0a82152d772ad 100644
+> --- a/drivers/gpu/drm/panthor/panthor_hw.h
+> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
+> @@ -27,14 +27,39 @@ struct panthor_hw_ops {
+>  	void (*power_changed_off)(struct panthor_device *ptdev);
+>  };
+>  
+> +/** struct panthor_hw_regbank - Register offset and instance stride information */
+> +struct panthor_hw_regbank {
+> +	/** @offset: Register offset relative to &struct panthor_device.iomem */
+> +	u32 offset;
+> +
+> +	/**
+> +	 * @stride: Register offset between instances, or 0 for non-instanced
+> +	 * registers
+> +	 */
+> +	u32 stride;
+> +};
+> +
+> +/** struct panthor_hw_regs_layout - Hardware register bank layout */
+> +struct panthor_hw_regs_layout {
+> +	/** @gpu_control: GPU_CONTROL register bank layout */
+> +	struct panthor_hw_regbank gpu_control;
+> +
+> +	/** @pwr_control: PWR_CONTROL register bank layout */
+> +	struct panthor_hw_regbank pwr_control;
+> +
+> +	/** @mcu_control: MCU_CONTROL register bank layout */
+> +	struct panthor_hw_regbank mcu_control;
+> +};
+> +
+>  /**
+>   * struct panthor_hw - GPU specific register mapping and functions
+>   */
+>  struct panthor_hw {
+> -	/** @features: Bitmap containing panthor_hw_feature */
+> -
 
-Which effectively makes everything aligned to the size in the first
-place. 
+Unrelated change shouldn't be in this patch.
 
-I don't really understand why we have both
+Thanks,
+Steve
 
-static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-		gfp_t gfp, unsigned long attrs)
+>  	/** @ops: Panthor HW specific operations */
+>  	struct panthor_hw_ops ops;
+> +
+> +	/** @regs: Hardware register bank layout */
+> +	struct panthor_hw_regs_layout regs;
+>  };
+>  
+>  int panthor_hw_init(struct panthor_device *ptdev);
+> diff --git a/drivers/gpu/drm/panthor/panthor_pwr.c b/drivers/gpu/drm/panthor/panthor_pwr.c
+> index b1000001325ea..1cfd4b658c81b 100644
+> --- a/drivers/gpu/drm/panthor/panthor_pwr.c
+> +++ b/drivers/gpu/drm/panthor/panthor_pwr.c
+> @@ -502,7 +502,7 @@ int panthor_pwr_init(struct panthor_device *ptdev)
+>  	if (!pwr)
+>  		return -ENOMEM;
+>  
+> -	pwr->iomem = ptdev->iomem + PWR_CONTROL_BASE;
+> +	pwr->iomem = ptdev->iomem + ptdev->hw->regs.pwr_control.offset;
+>  	spin_lock_init(&pwr->reqs_lock);
+>  	init_waitqueue_head(&pwr->reqs_acked);
+>  	ptdev->pwr = pwr;
+> diff --git a/drivers/gpu/drm/panthor/panthor_pwr_regs.h b/drivers/gpu/drm/panthor/panthor_pwr_regs.h
+> index 80d8e1e522298..e1f3153285bd7 100644
+> --- a/drivers/gpu/drm/panthor/panthor_pwr_regs.h
+> +++ b/drivers/gpu/drm/panthor/panthor_pwr_regs.h
+> @@ -4,8 +4,6 @@
+>  #ifndef __PANTHOR_PWR_REGS_H__
+>  #define __PANTHOR_PWR_REGS_H__
+>  
+> -#define PWR_CONTROL_BASE				0x800
+> -
+>  #define PWR_INT_BASE					0x0
+>  #define   PWR_IRQ_POWER_CHANGED_SINGLE			BIT(0)
+>  #define   PWR_IRQ_POWER_CHANGED_ALL			BIT(1)
 
-And
-
-static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-		size_t count, unsigned int order, unsigned long attrs,
-		bool no_warn)
-
-Can't the atomic pool just use dma_alloc_contiguous with a size
-instead of the other API?
-
-I say this because:
-
-> IMHO it would be much easier to ensure that the caller simply aligns the
-> requested buffer size to the shared-memory granule size?
-
-The overal design of this series is to hide the set_memory_decrypted()
-inside the allocators.
-
-So, IMHO, it is a mistake that cma_alloc() or related isn't calling
-the set_memory_decrypted, and all the remaing calls to
-cc_make_shared() look misplaced to me because they are not immediately
-linked to a low level allocator.
-
-dma_alloc_contiguous() has attrs in this series, and it can be updated
-to call shared versions of both the plain and CMA allocators and just
-return already shared memory directly.
-
-This would eliminate the rest of the open coding of cc_make_shared(),
-I think.
-
-With another little fix to allow the NULL dev we can just use it in
-the atomic pools directly. For example a little helper like this:
-
-static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
-					     unsigned int order, gfp_t gfp)
-{
-	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
-	struct page *page;
-	void *addr;
-
-	if (cma_in_zone(gfp)) {
-		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
-		if (page)
-			return page;
-	}
-
-	if (dma_pool->cc_shared) {
-		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
-		return addr ? virt_to_page(addr) : NULL;
-	}
-
-	return alloc_pages(gfp | __GFP_NOWARN, order);
-}
-
-Shows how it would be organized.
-
-This helper is quite close to what __dma_direct_alloc_pages() does, so
-perhaps there is some room for further sharing in this twisty maze of
-allocator paths we have :\
-
-Jason
