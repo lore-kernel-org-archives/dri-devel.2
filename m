@@ -2,44 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA57606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D5A606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrRJzMDy
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=xP4dPH59
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD2E3112FFF;
-	Fri,  4 Dec 2026 14:53:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EB75112FF9
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 14:53:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C3B0443222;
- Fri,  4 Dec 2026 14:53:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711831F000C2;
- Fri,  4 Dec 2026 14:53:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796396019;
- bh=K4KVK39Xu0LcxgPq8yqOPGVM6IerWE2324Y6uWUCDEc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FrRJzMDyjOLvtFv6wSkBppOyDDBOWkYgDkS/pkmNIYuZDTztwGLKxvYT2PPqogMyF
- C1hmStZ7h+swdUMxcGbQUFx0olKOsIL0J57ndlx5yySuMiw9S4OFU4iBtsqdrBgO5z
- QRv1o/9xFHbY+9lSX6dnAxyIYLiQbsmbY9SQLkeZeyTj3rRj5FZm/AIbyjiMyCllpb
- 9AtoWTFl29OiyeQDaZu96B57JOhigQGn05gjZZn7eNPp/eKaykX/+tA2gD7ebxr+/a
- SD0IHQH7KFPEx9NX/1v1WcFpN6nZhKoyjbXqYtFG77I4UmI34s7rgKjFgRhDsYQW27
- u7sv9GZHE7RJg==
-Message-ID: <sashiko-outbox-250027@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 4/5] drm/bridge: trilinear: add the DPTX core and
- build glue
-To: "Luo Liu" <Luo.Liu@cixtech.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204131053.351956-5-Luo.Liu@cixtech.com>
-References: <20261204131053.351956-1-Luo.Liu@cixtech.com>
- <20261204131053.351956-5-Luo.Liu@cixtech.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1DFD110E88F;
+	Fri,  4 Dec 2026 14:54:21 +0000 (UTC)
+Received: from 4.mo2.mail-out.ovh.net (4.mo2.mail-out.ovh.net [46.105.54.237])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EB04D10E88F
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 14:54:14 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net
+ (director2.derp.mail-out.ovh.net [79.137.60.36])
+ by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jgvdw2k32z431p;
+ Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net
+ (director2.derp.mail-out.ovh.net. [127.0.0.1])
+ by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.109.231.2])
+ by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgvdw1B5Tz1xyM;
+ Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.1])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id BC173B8178D; 
+ Fri,  4 Dec 2026 14:54:11 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-108S002d85514f2-9491-4f42-864f-bd8aa797ee2a,
+ C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>
+Cc: Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when
+ it's no longer needed
+Date: Fri, 04 Dec 2026 15:54:11 +0100
+Message-ID: <XCxCL68CSaedPpfBDvs9nQ@pixelcluster.dev>
+In-Reply-To: <20261124190954.47690-1-thomas.hellstrom@linux.intel.com>
+References: <20261124190954.47690-1-thomas.hellstrom@linux.intel.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:53:39 +0000
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 15281839438858314011
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTE4XTwNsxlZKrWijd539zQh02RIfXGwRUOuxJnDPUsjv+2YgwFxiwEVx384n3kU7NyAsNaDBAJs5NCINzchdkLk4GCk+bMb13PxqPcc2RdnKt1+qV3jVYlUezAaC8fqIfCF0KTu90fi09hozwHRZgO2Ih3rDYYU5NeJa2rtYW2CLklDeH4MGqeAcEgE68moQiepdZTbkXTrUCcnWyMkLECPMUKxHpzqcOnZ4JZp9Pb8qW4TluwT2jCgImJtkaiEFKGrFetQ4jPzvWceXNh4roapOYNMnFJ/mu6VTox1Z4hGEeFBrWuI6lBa7n8o/aH8NhVe0+HWgx0PLyOERe8vdvwWdgErkuUqZSJ2D7msb4U37TIhWKGDDWNH8DMaN+BeiOZyMF1pMhSW/HA6taJ/wj/anW6JGjoEDWBpMsmahHEe9RpcFmmwpsHyNFH8yJVRBSZpwFiOKzPL6LjdcfoHOPub9VAjSRREqVeC7HebwJqgS4KjvKbnCUileQIG+gmnjc7aUzP9+tyjdNmsqNgKG+C/RI8InbjhKAcOAO5OQ7vSHg7g/qP4yL563uopC026NXUZ/s9l1igTkqn+aB4+5moUTH+SZ7LSyMqWFSdcHnKmwF+IoAUiPgkWXl72lGOu4oqA9sD7yugGhd3ND9+kkEnLhfSjSlHzfer7ZOIf/w3RZA
+DKIM-Signature: a=rsa-sha256; bh=eZKs0ucRHZqAn1nx9uAbO5fRYEl6lahusUIF98jrD6c=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1796396052; v=1;
+ b=xP4dPH59OshFLh15Fu9MZ888d/EMOoFIsgOwz/6cM7oN17Pv/78c46tcSCm1GTBp2V7qcj0n
+ NbdJr9gqHpgjbSbAB/OBGnhEqe5PxxMFLfuItVh3qJDrKCYrBmSHZt7ro5tQg4txLTcVWSxwL8g
+ WZlfBjS/iu1/jGD5C5UKYugrhOn4QIvu/9DEYQY45Wl9HHYVNkBQbNa+GWreR8SXE326MquAkuF
+ lt7fG1xR/4CWyCglkzomKp9LHa3KatL3zV7vD7xMskUNmNSDxz3nXjUphgKWHUwW3zqvFZ1qOXv
+ r3egOdd+dZoaZU3bAqBT2enlxHuJjhkiPyDkcGRntp3Qg==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,290 +71,107 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] drm/bridge: trilinear: dptx_hw_link_clock_recovery() skips max
-  vswing
-- [Medium] drm/bridge: trilinear: stale phy_dp_tries counter across HPD
-  wait abort
-- [Medium] drm/bridge: trilinear: force_hpd not rolled back when connect
-  fails
-- [Medium] drm/bridge: trilinear: synchronous AUX stall and double HPD
-  work on resume
-- [Medium] drm/bridge: trilinear: port@1 chaining breaks HPD notify and
-  PHY aux-bridge
-- [Low] drm/bridge: trilinear: top-of-function __free() NULL init in
-  probe
-- [Low] drm/bridge: trilinear: redundant dptx_read_sink_caps() calls on
-  enable
---
+On Tuesday, 24 November 2026 20:09 Thomas Hellstr=C3=B6m wrote:
+> The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
+> VRAM. In that case the bo may still carry a ttm_tt that was created
+> for its deferred placement, and it is left dangling on a bo whose new
+> resource doesn't use a ttm_tt.
+>=20
+> Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
+> or its memory type manager doesn't use a ttm_tt.
+>=20
+> ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
+> exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
+> export that instead.
+>=20
+> Patch and commit message was drafted using an LLM.
+>=20
+> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: <stable@vger.kernel.org> # v6.8+
+> Signed-off-by: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-commit ebf11715f61cdf2f6b730942cc014262527875ef
-Author: Luo Liu <Luo.Liu@cixtech.com>
+Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
 
-drm/bridge: trilinear: add the DPTX core and build glue
-
-This commit adds the Trilinear DPTX core state machine, probe path,
-hotplug workers, and suspend/resume handling, and hooks the driver into
-the DRM bridge Kconfig and Makefile.
-
-> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_core.c b/drivers/gpu/d=
-rm/bridge/trilinear/dptx_core.c
-> new file mode 100644
-> index 0000000000000..8f92b00142511
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_core.c
-> @@ -0,0 +1,1076 @@
-
-[ ... ]
-
-> +static int dptx_train_loop(struct dptx_dev *dp)
+> ---
+>  drivers/gpu/drm/ttm/ttm_bo_util.c | 20 ++++++++++++++++++++
+>  include/drm/ttm/ttm_bo.h          | 15 ++-------------
+>  2 files changed, 22 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
+bo_util.c
+> index f9458a4d5a09..7f3459db596a 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+> @@ -202,6 +202,26 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
+>  }
+>  EXPORT_SYMBOL(ttm_bo_move_memcpy);
+> =20
+> +/**
+> + * ttm_bo_move_null() - assign memory for a buffer object.
+> + * @bo: The bo to assign the memory to.
+> + * @new_mem: The memory to be assigned, or NULL.
+> + *
+> + * Free the current resource of @bo and assign @new_mem to it. If @new_m=
+em is
+> + * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
+> + * &struct ttm_tt, if any, is unpopulated and destroyed.
+> + */
+> +void ttm_bo_move_null(struct ttm_buffer_object *bo,
+> +		      struct ttm_resource *new_mem)
 > +{
-
-[ ... ]
-
-> +			ret =3D dp->hw->ops->link_train(dp->hw, dp->phy,
-> +						      mode->bw_code,
-> +						      mode->lane_cnt);
-
-[Severity: High]
-Does dptx_hw_link_clock_recovery() abort before ever transmitting maximum
-voltage swing?
-
-In drivers/gpu/drm/bridge/trilinear/dptx_hw.c:dptx_hw_link_clock_recovery()=
- {
-    ...
-		memcpy(prev, hw->train_setting, lane_cnt);
-		dptx_hw_link_adjust_train(hw, lane_cnt, link_status);
-
-		if (dptx_hw_link_max_vswing_reached(hw->train_setting, lane_cnt))
-			break;
-    ...
-}
-
-dptx_hw_link_max_vswing_reached() is called on the newly adjusted
-hw->train_setting rather than prev.  When all active lanes request level-3
-voltage swing, the loop breaks out and returns -EIO before the next
-iteration can apply that level-3 setting to the PHY or write it to DPCD,
-causing premature link-rate downshifts or blank displays on sinks that need
-maximum swing.
-
-[ ... ]
-
-> +static bool dptx_check_oob_sink(struct dptx_dev *dp)
-> +{
-> +	if (!dp->oob_hpd ||
-> +	    dp->force_hpd !=3D connector_status_unknown ||
-> +	    phy_get_mode(dp->phy) !=3D PHY_MODE_DP ||
-> +	    !dp->hw->ops->sink_present(dp->hw))
-> +		return false;
+> +	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
+> +		ttm_bo_tt_destroy(bo);
 > +
-> +	dp->force_hpd =3D connector_status_connected;
-> +
-> +	return true;
+> +	ttm_resource_free(bo, &bo->resource);
+> +	ttm_bo_assign_mem(bo, new_mem);
 > +}
+> +EXPORT_SYMBOL(ttm_bo_move_null);
 > +
-> +static int dptx_detect_locked(struct dptx_dev *dp)
-> +{
-> +	if (dp->released)
-> +		return -ENODEV;
-> +
-> +	if (dp->state & DPTX_STATE_SUSPENDED)
-> +		return -EBUSY;
-> +
-> +	if (!(dp->state & DPTX_STATE_INITIALIZED)) {
-> +		dev_warn_once(dp->dev, "detect with uninitialized host\n");
-> +		return -ENODEV;
-> +	}
-> +
-> +	if (!dptx_get_hpd_state(dp)) {
-> +		if (!dptx_check_oob_sink(dp)) {
-> +			dptx_handle_disconnect(dp);
-> +			return -ENODEV;
-> +		}
-> +	}
-> +
-> +	return dptx_handle_connect(dp);
-> +}
+>  static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
+>  {
+>  	struct ttm_transfer_obj *fbo;
+> diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+> index 32791c4db2a9..d525e04893ed 100644
+> --- a/include/drm/ttm/ttm_bo.h
+> +++ b/include/drm/ttm/ttm_bo.h
+> @@ -356,19 +356,8 @@ static inline void ttm_bo_assign_mem(struct ttm_buff=
+er_object *bo,
+>  	bo->resource =3D new_mem;
+>  }
+> =20
+> -/**
+> - * ttm_bo_move_null - assign memory for a buffer object.
+> - * @bo: The bo to assign the memory to
+> - * @new_mem: The memory to be assigned.
+> - *
+> - * Assign the memory from new_mem to the memory of the buffer object bo.
+> - */
+> -static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
+> -				    struct ttm_resource *new_mem)
+> -{
+> -	ttm_resource_free(bo, &bo->resource);
+> -	ttm_bo_assign_mem(bo, new_mem);
+> -}
+> +void ttm_bo_move_null(struct ttm_buffer_object *bo,
+> +		      struct ttm_resource *new_mem);
+> =20
+>  /**
+>   * ttm_bo_unreserve
+>=20
 
-[Severity: Medium]
-Can dp->force_hpd remain stuck at connector_status_connected if
-dptx_handle_connect() fails right after dptx_check_oob_sink() succeeds?
 
-If the sink is unplugged mid-probe or full DPCD capability reads fail,
-neither dptx_detect_locked() nor dptx_prepare() rolls dp->force_hpd back to
-connector_status_unknown.  Later dptx_detect_locked() calls then see
-dptx_get_hpd_state(dp) true and skip dptx_handle_disconnect(), keeping
-dp->force_hpd latched until an external disconnect or suspend.
 
-[ ... ]
 
-> +static bool dptx_phy_dp_mode_ready(struct dptx_dev *dp)
-> +{
-> +	if (phy_get_mode(dp->phy) =3D=3D PHY_MODE_DP) {
-> +		dp->phy_dp_tries =3D 0;
-> +		return true;
-> +	}
-> +
-> +	if (dptx_hpd_wait_aborted(dp) ||
-> +	    ++dp->phy_dp_tries > DP_HPD_MAX_TRIES) {
-> +		dp->phy_dp_tries =3D 0;
-> +		dev_dbg(dp->dev, "PHY did not enter DP mode\n");
-> +		return false;
-> +	}
-> +
-> +	queue_delayed_work(system_freezable_wq, &dp->hpd_event_work,
-> +			   msecs_to_jiffies(100));
-> +
-> +	return false;
-> +}
-> +
-> +static void dptx_hpd_event_work_func(struct work_struct *work)
-> +{
-> +	struct dptx_dev *dp =3D container_of(work, struct dptx_dev,
-> +					 hpd_event_work.work);
-> +	enum drm_connector_status status;
-> +	bool hpd;
-> +
-> +	scoped_guard(mutex, &dp->lock) {
-> +		if (dptx_hpd_work_aborted(dp))
-> +			return;
-> +
-> +		hpd =3D dptx_get_hpd_state(dp);
-> +	}
-> +
-> +	if (hpd && dp->oob_hpd && !dptx_phy_dp_mode_ready(dp))
-> +		return;
-
-[Severity: Medium]
-Can dp->phy_dp_tries carry a stale count into the next hotplug?
-
-dp->phy_dp_tries is only cleared inside dptx_phy_dp_mode_ready().  If HPD
-drops during a 100 ms retry window (so hpd is false here) or
-dptx_cancel_hpd_works() cancels the pending work on suspend or detach,
-dp->phy_dp_tries stays non-zero and later USB-C hotplugs can hit
-DP_HPD_MAX_TRIES early and abort detection before the PHY enters DP mode.
-
-[ ... ]
-
-> +static int dptx_pm_complete(struct dptx_dev *dp)
-> +{
-> +	bool replay =3D false;
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &dp->lock) {
-> +		ret =3D dptx_host_resume(dp);
-> +		if (!ret)
-> +			replay =3D !dp->hpd_stopped && dp->attached;
-> +	}
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (replay) {
-> +		dp->ops->replay_deferred_hotplug(dp);
-> +
-> +		scoped_guard(mutex, &dp->lock) {
-> +			if (!dptx_hpd_work_aborted(dp))
-> +				queue_delayed_work(system_freezable_wq,
-> +						   &dp->hpd_event_work, 0);
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Why call replay_deferred_hotplug() synchronously before unconditionally
-queuing hpd_event_work?
-
-On an OOB-HPD port in PHY_MODE_DP with no sink answering,
-dptx_replay_deferred_hotplug() -> dptx_check_oob_sink() runs a 32-retry
-DPCD read in drm_dp_dpcd_access(), stalling the PM resume thread for up to
-~128 ms per port before hpd_event_work repeats the same probe
-asynchronously.  When a sink is present, replay_deferred_hotplug() queues
-hpd_event_work and drops dp->lock, so if a worker starts it before the
-second queue_delayed_work(), dptx_hpd_event_work_func() runs twice.
-Queuing hpd_event_work once after dptx_host_resume() avoids both.
-
-[ ... ]
-
-> +	if (!dptx_get_hpd_state(dp) && !dptx_check_oob_sink(dp))
-> +		return -ENODEV;
-> +
-> +	return dptx_handle_connect(dp);
-> +}
-
-[Severity: Low]
-Does every display enable perform three back-to-back dptx_read_sink_caps()
-sequences?
-
-dptx_bridge_atomic_enable() calls dp->ops->prepare(dp), then immediately
-calls dptx_bridge_mode_set() which starts with dp->ops->detect(dp) with no
-intervening hardware change, and then calls dp->ops->encoder_enable() ->
-dptx_core_on() which calls dptx_read_sink_caps() a third time.  Dropping
-the redundant detect call in dptx_bridge_mode_set() would avoid extra
-polled AUX transactions on every modeset and DPMS-on.
-
-[ ... ]
-
-> +struct dptx_dev *trilinear_dptx_probe(struct device *dev,
-> +				      const struct dptx_plat_data *soc_data,
-> +				      void *priv)
-> +{
-> +	struct dptx_dev *dp;
-> +	struct dp_hw *hw;
-> +	struct device_node *remote __free(device_node) =3D NULL;
-> +	int ret;
-
-[Severity: Low]
-This isn't a bug, but remote is assigned unconditionally at top-level scope
-below, so it can be defined and initialized in one statement at the
-of_graph_get_remote_node() call to follow Cleanup API conventions.
-
-[ ... ]
-
-> +	remote =3D of_graph_get_remote_node(dev->of_node, 1, 0);
-> +	if (remote && remote !=3D dp->phy->dev.of_node) {
-> +		dp->next_bridge =3D of_drm_find_and_get_bridge(remote);
-> +		if (!dp->next_bridge) {
-> +			dptx_deinit(dp);
-> +			return ERR_PTR(-EPROBE_DEFER);
-> +		}
-> +	}
-> +
-> +	if (!dp->next_bridge ||
-> +	    !(dp->next_bridge->ops & DRM_BRIDGE_OP_DETECT))
-> +		dp->bridge.ops |=3D DRM_BRIDGE_OP_HPD;
-
-[Severity: Medium]
-Can chaining a downstream DRM_BRIDGE_OP_HPD bridge silently drop HPD
-notifications from dptx_hpd_event_work_func()?
-
-Bridges like display-connector (for DP with hpd-gpios) and
-drm_aux_hpd_bridge set DRM_BRIDGE_OP_HPD without DRM_BRIDGE_OP_DETECT.
-drm_bridge_connector_init() picks the last bridge with DRM_BRIDGE_OP_HPD as
-bridge_connector->bridge_hpd and only calls drm_bridge_hpd_enable() on it,
-leaving dp->bridge.hpd_cb NULL so dptx_notify_hpd() becomes a no-op after
-delayed PHY DP-mode polling or system resume.
-
-In addition, skipping of_drm_find_and_get_bridge(remote) whenever
-remote =3D=3D dp->phy->dev.of_node prevents attaching a PHY-hosted
-drm_aux_bridge on combo PHYs.  That leaves &dp->bridge as the last bridge,
-so connector->fwnode points to the DPTX node instead of usb-c-connector,
-causing drm_connector_oob_hotplug_event() from Type-C DP altmode to miss
-the connector.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131053.3519=
-56-1-Luo.Liu@cixtech.com?part=3D4
