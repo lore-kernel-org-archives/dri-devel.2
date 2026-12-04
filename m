@@ -2,121 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65876606A330
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A8E606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:16:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3pDtTWx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C4ECE10E774;
-	Fri,  4 Dec 2026 12:11:58 +0000 (UTC)
-Received: from TYPPR03CU001.outbound.protection.outlook.com
- (mail-japaneastazon11022098.outbound.protection.outlook.com [52.101.126.98])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3324B10E326
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:11:56 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yj8CbF53NpwpWBfO8dbGdydCpSwCLXHwar1cczcRjM/Hl4SlfoXB6EvaEQdJMIplcF/SOID/QHfEecjST0NAxPChmhoZo3sZOZjUFpPmkkGnCzWCQwZUak/DDC7PVGV0VUBwOfB/RMPkJhT0baUn852aFuP9CQ/JLFYQNz1pR1+KQTdt3Ofp6Hfxg55Dx9w53uJHM5Sh2crlDIXwctW9kD3fi2gxnVWhCi/IWb6T5FApW8weQHkip/qKLflbagpkgwcorb7ZbC+3O1Ks+PwjmnP41CP3lY6OyBj5zb8xaKH8kNOyN/VOAKtBXXsQrBibS1E6wAggEYNCzjtV9QUkDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=34xGTE4gWVIlIeuZD7YJmBig2CSzdKO0h5sceA1ULcg=;
- b=AqpFDRRRlz9ns80zipFUZ8HdQK/aS6DhquGqzBQ7Tg/xapuuxiXOagxhOPpNbS2maBex7XNifnMb4c813oLlC8nZEuG7Uhvil5/tA82R7B7nSK2fsfRiO1nN7/+aLQiAMTevM76D0lWhbBjafp1tdziU9GyJjsGBTIoow8A5LFQgwJWp2mCCL140kUNWyUTYUNUZbpmYsvK8DKg+eikTlc+sybDNMr7JfbHY5Hd8MWE5IRKVt2QES9S/j6rgoz4dU0RuD/3fT80wVE+cQuR21xhThAzINE8CPiXLWKujM5wmxrDEoC41ts4AAnc3vmJtEIqtSfegW8LA1WbabFxDFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=cixtech.com; dmarc=pass action=none header.from=cixtech.com;
- dkim=pass header.d=cixtech.com; arc=none
-Received: from JH0SPRMB0074.apcprd06.prod.outlook.com (2603:1096:990:63::5) by
- TYQPR06MB8042.apcprd06.prod.outlook.com with HTTP via P2P;
- Fri, 4 Dec 2026 12:11:51 +0000
-Received: from JH0SPRMB0074.apcprd06.prod.outlook.com
- ([fe80::d5a:16db:d97c:df7a]) by JH0SPRMB0074.apcprd06.prod.outlook.com
- ([fe80::d5a:16db:d97c:df7a%5]) with mapi id 15.21.0709.004; Fri, 4 Dec 2026
- 12:11:51 +0000
-From: Luo Liu <Luo.Liu@cixtech.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, "robh@kernel.org"
- <robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>
-Subject: =?utf-8?B?5Zue5aSNOiBbUEFUQ0ggdjEwIDUvNV0gZHJtL2NpeDogYWRkIHRoZSBTa3kx?=
- =?utf-8?Q?_DisplayPort_platform_glue?=
-Thread-Topic: [PATCH v10 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Thread-Index: AQHdg+S2k0Zxdw6zX0KGagKe1+Og0LdMxrgAgAACsHA=
-Date: Fri, 4 Dec 2026 12:11:51 +0000
-Message-ID: <JH0SPRMB00741453E6F70122F4D58DCAF54A2@JH0SPRMB0074.apcprd06.prod.outlook.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2525310E16F;
+	Fri,  4 Dec 2026 12:16:06 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BC1210E7E6
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:15:59 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 97CBD631C2;
+ Fri,  4 Dec 2026 12:15:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191EA1F00897;
+ Fri,  4 Dec 2026 12:15:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796386558;
+ bh=52d7szNk6sMReDF1G9LoFw0B7CSgke60qQTMjWAMrHk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=F3pDtTWxrFsw/BCia8jmfdz4HsO2xICX/fui3EomXzWhyrOQyaSFrdNzADuv5L+DJ
+ nDc1JMRZB6MlqWjRgcZaqCOjOZENeWF0JRBH/ZKo344qdpXafbhnSQGJT8l7HHTYUt
+ ho6sAQ4+Vkamc2qKTP2cpFHPUR7XmC2TK+EPcfqkYgrTdZdnJfTeDp3U7wnX637y/V
+ RFZTxeGINJXIpDtADdo7ugO7Cd47XdruY7hy//vYHCGY/Mv4lU8sRlkbz9qj+q7wAs
+ cq2x+Ja2PuE4jhS9eHsDoLFFtkES6ZUG1YdURqe4tI8mUGjjI8F46P+p3mTdKm/9fn
+ kSiri58JRziMQ==
+Message-ID: <sashiko-outbox-249774@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 4/5] drm/bridge: trilinear: add the DPTX core and
+ build glue
+To: "Luo Liu" <Luo.Liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204114332.280808-5-Luo.Liu@cixtech.com>
 References: <20261204114332.280808-1-Luo.Liu@cixtech.com>
- <20261204114332.280808-6-Luo.Liu@cixtech.com>
- <sashiko-outbox-249745@kernel.org>
-In-Reply-To: <sashiko-outbox-249745@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cixtech.com;
-x-ms-traffictypediagnostic: JH0SPRMB0074:EE_|TYQPR06MB8042:EE_
-x-ms-publictraffictype: Email
-client-request-id: b7e3c01a-1d8f-4573-bfb0-a0406f49aff1
-request-id: d2d68907-a777-4bed-abb5-08df51ffc733
-x-ms-office365-filtering-correlation-id: d2d68907-a777-4bed-abb5-08df51ffc733
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|376014|42112799006|366016|23010399003|4143699003|6133799003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261009221727099003|261009223327099003|261026140227099003|261009221227099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261009220027099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info: MdYbqA9Q+y6jDH/ItddOiJ0yjeQyEY3GR1PPnpnU0z8NqKdIsg5LfFozWEdy2UZ4uTrqhF0iF0r8YbCUg4plsnyBcr9LiJ9n6bN+0HiiU/MLnRFC3IF+9USWbZ8H07wTUvI5vF3m6bh78pMn5IMqOJUY0iq4c6h0Y+9DSrgtnafb0g0BtGhp2NlI/ymiZpiPvkblmXiEAyHRtXzVp5WE0+OhQRz1bIfg8JDF5eNqb2K9HDOZ6CDvnt/UopELuQR9Vx6QtdliFTP/C5jGNo5jBZbr02FFi0BNpneejpYXy1qU8lGmuQ5tGi6gg/zFLh/l2pUnWUrRtLZ/zqnuDMX/5KjjytO2WAc4iF36kImRYTcuyf5d5/k6xW6Z3MzB1zccb0XRUN5MT2WHimEavIGGhRs+aAn8GOT4IwyM1mANS1QTJ95ubOUrM2IJVxygzqRjuMvqbUvi//iBcNJKge2NATNUYHdtKr7tFAvxVglWDkMdb01EhdVdWAWfdHPMQCVwQEMi+tLL7ylPwtFCcXs0MYkuGWbjJYJ3wJxCTaoGj69ZN79hY8MpsId8QnSRCrAakIE0+KmWT2YDYJScB7MCHM/qLRZkj7jqBlXI6nKaoeit+txTaT24/2QPLOCLGtz3g7f9qy4yuxNIBObDujZLTPGiJZGtajlOPu2sUiWEup0=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:zh-cn; SCL:1;
- SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(42112799006)(366016)(23010399003)(4143699003)(6133799003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009221727099003)(261009223327099003)(261026140227099003)(261009221227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009220027099003)(261009223027099003)(38070700021);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?QnJaNEhZZnhVN2xnYkFFSlFKWGQ4TVRXVWtVNCtZOUlGT1oyQzlTdHpKWGpz?=
- =?utf-8?B?TElOUDFmK29rZWFMeWg3Si8walhqTGJLZE51QTRjeER6RjB2VnhRbkREYnZL?=
- =?utf-8?B?WnljRk1TdVlBWURrOG5yV2R4L2FTRHZBZ0pRS2J6TE5YNzlqeFVaN09xVUMv?=
- =?utf-8?B?OFEwQm9GN1ZiZWpRRWVrRFBwZXpkV05VSFB4c2xvdEFmQ2UzL3l4Q05aQ2hs?=
- =?utf-8?B?UXEvRWkzQjI0TnNpQjhZYk1aVEphVGNYNk5DaFd6M3BjRkYzdmlxTTNrdDRJ?=
- =?utf-8?B?aWNQcHljb2hpdjJwcmMwaHRoSUNGV2lNZ3pLYlVkRXFkVWlHUzVKczVOOGN3?=
- =?utf-8?B?VjZ0bGFiV3RRK1RtVzVPL1pkUG40VlJ0QW1rRGhPQmh3ZzFkT1FheEVTbVNp?=
- =?utf-8?B?QUJvYmpUUUdGSVN4SjVkV0U0cnBOYzhObEt3U04wMnkzTDdsRE4vMlB5ck5W?=
- =?utf-8?B?TEVyU1MveGpkbzliZnhrWG1YdXBuZHRyVTBCaVp0dkpUakNyM052bjhhVW9J?=
- =?utf-8?B?ZjJuc3Nqa0NVUWZ3WTNJbW9UZTloaXFyNWpnM2VGTDA0SFcxR0F4emlydCtP?=
- =?utf-8?B?RkgwamNYdzJFNHdQUTNQUjRmQmxYeXhNNVQyV1NINnZKTkxTQWprWTdqb2dS?=
- =?utf-8?B?K1ZsZzkzak9JanI2MTAzKzNpQWlkQU9XazUyWGRIMUtSSlVYajBmWlpUcjBY?=
- =?utf-8?B?eGUxSGRpOGZ0Q0ZuaVNuSmJhRnhiYjNsSThPWm5jV2FGVVZPNjdyR0FycUZj?=
- =?utf-8?B?MXA5UmQ4QlZwSDI1YTdmb2EvSHVvZU4xTkFvREZXN0ZSaVNaN3JtTFdORFpv?=
- =?utf-8?B?UmVtclN3QnMvS2JZZzBDUXQ3Vy9objF5cVRQL2FieGVtcFBESzNxS3VUWG1R?=
- =?utf-8?B?Tk9VZjlybXBWU2NXQ2RUc2ovYm9RelJTWHZwWms5LzFKSHNQcG9DMlN3cmN4?=
- =?utf-8?B?M05lRnN6T1VIV2sxbDhGNmhoVzRkeUF5bnhYZVBZL3Z6Nk5QUDlxcUx6MTNs?=
- =?utf-8?B?U2h0YStCRWVqSkRBVXBQbXVQaUl4TnRSb3BwOG1Ec2syZWg5c1lXMEI5eXdl?=
- =?utf-8?B?SUNhT2JReVFMak44OGl4TG0wMU5uUko1ZUhoeGxXTmVjUDBCVEhYeFdaWGdL?=
- =?utf-8?B?SkM0ZUtMVytHVlJpZG5hZmFxVzhzdU9HNkc4SzVnSVFHOFBidWg2bzhNZC92?=
- =?utf-8?B?Y1JRdjNpRG51RWtxbklBZDBIN1JoRzQ5eUM4ZTJDQkVuVFoyRURyRGpJaUtz?=
- =?utf-8?B?RUFPZjBCSlhMWUZtT0xvYTBpbzNralVGS3VpbzVvb3VuOWhadXhCbyt6Rk9u?=
- =?utf-8?B?bldrSWowWXJ6OXp0Z2RhSHRVSHd0OVJ4SUsxUG1SdWFBV3VpZjdIdURNc200?=
- =?utf-8?B?c2RiVXFGUGdEenY2YjdwUkd5OHVaNUNUSCt6cERsNEdGREhJbVlTMklYanZ4?=
- =?utf-8?B?RkIzdVlBOCtVY3ZsR3lvTXBuNk56bFM4U3RsVUZBbHovRWtzZmVuaDJWbU55?=
- =?utf-8?B?aTc2b09wSzdtMFpvb3hSWityS3pRMGh2Z3dhNGpsOW5CSXBESFFrR1M2cnFy?=
- =?utf-8?B?ZC95YVRDTWd1ZmlzMEE4Rzk1ZEVGbDNTYlFnRXJlYzI1bVhUNzh2WkhvZDdR?=
- =?utf-8?B?N0VidXF4RGZ4NUNFL1NaZ0xzUmdyRnlMdXZQdEcyNkNWUWN3KythbitRcmhD?=
- =?utf-8?B?ZHRWRWJvVy9jcUlzNmdqQjVLY0FodDV1TC9ZZXFLdGppV3F4elBoYzBoSkpM?=
- =?utf-8?B?Qy94L0p0VHJ1OVN2c1hZTWhoR051dGlaU1pIYldzMU14TGR6ekRyT043Lyt0?=
- =?utf-8?B?S1hmWkR1UnNPNmZmOTlHMjAwcm5hL2dNQ0dTZGUwK2w0NHZpZHdwNHoxTFlW?=
- =?utf-8?B?NjhmeG04eUhSWDhYdmtJUmhVSGtXMTVFaDFMbHcwQTduTy9mZkJ3SDdoOFcy?=
- =?utf-8?B?b1VmUjc2bEU4djVzWnJhZHBqYzd5bHVCTUZVQ1M1K0QwS1JiS2lYSDQ0eUs1?=
- =?utf-8?B?azkyaFNvbGF6Z0JSQVpUbkNkTER2cGxEYVBoZitwUHhGclM0WXZEaCtVWXpH?=
- =?utf-8?B?VElaVGxRdUV0b3JFM0pZYi9WR1NveGl0MG1ZbThadXNobUJGUkZ1a1FFWkRp?=
- =?utf-8?B?L2xQNE9jbWl1S1lLRXlUdkFueksweGs2ZW01MUZrelFLd3ByY24xVFZXZk8w?=
- =?utf-8?B?RElVMjhMb3JhNFY4b0VCVWRlblR2dzJ2WmdRU1FyTmxlSnVvdjhVSG9hRjNq?=
- =?utf-8?B?c0ltbXRjNmdlV2ZFcW5iK2ZhNVN6VDlGeUtXcW1XeHJwVW5tUmsyMmtsZDBu?=
- =?utf-8?Q?lyURi/F1oAKXaU8tfr?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: JH0SPRMB0074.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d2d68907-a777-4bed-abb5-08df51ffc733
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 12:11:51.0402 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: sTSQ1mVsw7P41UiufiT1y8cjn0n4eGukovlJw3aXy8WfWbC3OWX5WPQF5h8jZjQDfC99+6BF5qsdvubbuYxrDg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYQPR06MB8042
+ <20261204114332.280808-5-Luo.Liu@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:15:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,148 +50,299 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-DQoNCj4gLS0tLS3pgq7ku7bljp/ku7YtLS0tLQ0KPiDlj5Hku7bkuro6IHNhc2hpa28tYm90QGtl
-cm5lbC5vcmcgPHNhc2hpa28tYm90QGtlcm5lbC5vcmc+DQo+IOWPkemAgeaXtumXtDogMjAyNuW5
-tDEy5pyINOaXpSAyMDowMg0KPiDmlLbku7bkuro6IEx1byBMaXUgPEx1by5MaXVAY2l4dGVjaC5j
-b20+DQo+IOaKhOmAgTogZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgZGV2aWNldHJl
-ZUB2Z2VyLmtlcm5lbC5vcmc7DQo+IHJvYmhAa2VybmVsLm9yZzsgY29ub3IrZHRAa2VybmVsLm9y
-Zw0KPiDkuLvpopg6IFJlOiBbUEFUQ0ggdjEwIDUvNV0gZHJtL2NpeDogYWRkIHRoZSBTa3kxIERp
-c3BsYXlQb3J0IHBsYXRmb3JtIGdsdWUNCj4NCj4gRVhURVJOQUwgRU1BSUwNCj4NCj4gVGhhbmsg
-eW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMyBwb3Rl
-bnRpYWwgaXNzdWVzIHRvDQo+IGNvbnNpZGVyOg0KPiAtIFtNZWRpdW1dIGRybS9icmlkZ2U6IHRy
-aWxpbmVhcjogdW5sb2NrZWQgZGV2aWNlX2xpbmtfcmVtb3ZlKCkgVUFGIG9uDQo+ICAgZHAtPmRl
-dg0KPiAtIFtNZWRpdW1dIGRybS9icmlkZ2U6IHRyaWxpbmVhcjogbWlzc2luZyBkcC0+cmVsZWFz
-ZWQgY2hlY2sgaW4NCj4gICBkcHR4X2JyaWRnZV9tb2RlX3NldCgpDQo+IC0gW0xvd10gZHJtL2Np
-eDogYnJpZGdlIGdsdWUgcGxhY2VkIGluIHRvcC1sZXZlbCBkcm0vY2l4LyBpbnN0ZWFkIG9mDQo+
-ICAgZHJtL2JyaWRnZS8NCj4gLS0NCj4NCj4gY29tbWl0IDFlNDE0NTE4OGIzNmMzNTMyMDg4Njcz
-NTgzY2U0OWQ0YjEwMGI1YjkNCj4gQXV0aG9yOiBMdW8gTGl1IDxMdW8uTGl1QGNpeHRlY2guY29t
-Pg0KPg0KPiBkcm0vY2l4OiBhZGQgdGhlIFNreTEgRGlzcGxheVBvcnQgcGxhdGZvcm0gZ2x1ZQ0K
-Pg0KPiBUaGlzIGNvbW1pdCBhZGRzIHRoZSBDaXggU2t5MSBwbGF0Zm9ybSBnbHVlIGRyaXZlciB0
-aGF0IG1hcHMgdGhlIFJDU1UgdmlkZW8NCj4gYWRhcHRlciByZWdpc3RlcnMgYW5kIGJpbmRzIHRo
-ZSBzaGFyZWQgVHJpbGluZWFyIERpc3BsYXlQb3J0IGJyaWRnZSBkcml2ZXIuDQo+DQo+IFsgLi4u
-IF0NCj4NCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL0tjb25maWcgYi9kcml2ZXJz
-L2dwdS9kcm0vS2NvbmZpZyBpbmRleA0KPiA+IDYxMTExZDUwYjFjNjUuLmExODA4ZGI4YjljOGEg
-MTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL0tjb25maWcNCj4gPiArKysgYi9kcml2
-ZXJzL2dwdS9kcm0vS2NvbmZpZw0KPiA+IEBAIC0zMTEsNiArMzExLDcgQEAgc291cmNlICJkcml2
-ZXJzL2dwdS9kcm0vYXNwZWVkL0tjb25maWciDQo+ID4gIHNvdXJjZSAiZHJpdmVycy9ncHUvZHJt
-L2FzdC9LY29uZmlnIg0KPiA+ICBzb3VyY2UgImRyaXZlcnMvZ3B1L2RybS9hdG1lbC1obGNkYy9L
-Y29uZmlnIg0KPiA+ICBzb3VyY2UgImRyaXZlcnMvZ3B1L2RybS9icmlkZ2UvS2NvbmZpZyINCj4g
-PiArc291cmNlICJkcml2ZXJzL2dwdS9kcm0vY2l4L0tjb25maWciDQo+ID4gIHNvdXJjZSAiZHJp
-dmVycy9ncHUvZHJtL2V0bmF2aXYvS2NvbmZpZyINCj4gPiAgc291cmNlICJkcml2ZXJzL2dwdS9k
-cm0vZXh5bm9zL0tjb25maWciDQo+ID4gIHNvdXJjZSAiZHJpdmVycy9ncHUvZHJtL2ZzbC1kY3Uv
-S2NvbmZpZyINCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL01ha2VmaWxlIGIvZHJp
-dmVycy9ncHUvZHJtL01ha2VmaWxlIGluZGV4DQo+ID4gMmM2YmMwOTNhOTIzYS4uNmVkNzQ1NmJi
-OTkzYSAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vTWFrZWZpbGUNCj4gPiArKysg
-Yi9kcml2ZXJzL2dwdS9kcm0vTWFrZWZpbGUNCj4gPiBAQCAtMTY5LDYgKzE2OSw3IEBAIG9iai15
-ICAgICAgICAgICAgICAgICAgICAgKz0gdGVzdHMvDQo+ID4gIG9iai0kKENPTkZJR19EUk1fTUlQ
-SV9EQkkpICs9IGRybV9taXBpX2RiaS5vDQo+ID4gIG9iai0kKENPTkZJR19EUk1fTUlQSV9EU0kp
-ICs9IGRybV9taXBpX2RzaS5vDQo+ID4gIG9iai15ICAgICAgICAgICAgICAgICAgICAgICAgKz0g
-YXJtLw0KPiA+ICtvYmoteSAgICAgICAgICAgICAgICAgICAgICAgICs9IGNpeC8NCj4gPiAgb2Jq
-LXkgICAgICAgICAgICAgICAgICAgICAgICArPSBjbGllbnRzLw0KPiA+ICBvYmoteSAgICAgICAg
-ICAgICAgICAgICAgICAgICs9IGRpc3BsYXkvDQo+ID4gIG9iai0kKENPTkZJR19EUk1fVFRNKSAg
-ICAgICAgKz0gdHRtLw0KPg0KPiBbU2V2ZXJpdHk6IExvd10NCj4gU2hvdWxkIHRoaXMgYnJpZGdl
-IHBsYXRmb3JtIGdsdWUgbGl2ZSB1bmRlciBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlLyAob3INCj4g
-ZHJpdmVycy9ncHUvZHJtL2JyaWRnZS90cmlsaW5lYXIvKSByYXRoZXIgdGhhbiBhIG5ldyB0b3At
-bGV2ZWwNCj4gZHJpdmVycy9ncHUvZHJtL2NpeC8gZGlyZWN0b3J5Pw0KPg0KPiBkcml2ZXJzL2dw
-dS9kcm0vY2l4LyBjb250YWlucyBubyBkcm1fZHJpdmVyLCBvbmx5IGEgc2luZ2xlIDE4MS1saW5l
-IHdyYXBwZXIgZm9yDQo+IHRoZSBUcmlsaW5lYXIgYnJpZGdlIGRyaXZlci4gIFB1dHRpbmcgaXQg
-YXQgdGhlIHRvcCBsZXZlbCBleHBvc2VzIERSTV9DSVhfRFANCj4gb3V0c2lkZSB0aGUgRGlzcGxh
-eSBJbnRlcmZhY2UgQnJpZGdlcyBtZW51IGFuZCBhZGRzIGZvdXIgZXh0cmEgS2NvbmZpZy9NYWtl
-ZmlsZQ0KPiBmaWxlcywgd2hlcmVhcyBjb21wYXJhYmxlIFNvQyBicmlkZ2Ugd3JhcHBlcnMgc3Vj
-aCBhcw0KPiBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlL3RoMTUyMC1kdy1oZG1pLmMgYW5kDQo+IGRy
-aXZlcnMvZ3B1L2RybS9icmlkZ2UvY2FkZW5jZS9jZG5zLW1oZHA4NTQ2LWo3MjFlLmMgc2l0IHVu
-ZGVyDQo+IGRyaXZlcnMvZ3B1L2RybS9icmlkZ2UvLg0KDQoNClRoZSBDSVggZGlyZWN0b3J5IGlz
-IGludGVudGlvbmFsLiBJdCBpcyBub3QgYSB3cmFwcGVyIGFyb3VuZCB0aGUNClRyaWxpbmVhciBi
-cmlkZ2U6IGl0IGltcGxlbWVudHMgdGhlIENJWC1zcGVjaWZpYyBzaWRlLCBuYW1lbHkgdGhlIFJD
-U1UNCnZpZGVvLWFkYXB0ZXIgZm9ybWF0IGFuZCBwaXhlbC1wZXItY3ljbGUgcHJvZ3JhbW1pbmcs
-IGFuZCBpdCBzdXBwbGllcw0KdGhlIHBlci1jb21wYXRpYmxlIHBsYXRmb3JtIGRhdGEgKFVTQi1D
-IHZlcnN1cyBuYXRpdmUgRFAsIG91dC1vZi1iYW5kDQpIUEQsIGxpbmsgbGltaXRzKSB0aGF0IHRo
-ZSBzaGFyZWQgY29kZSBpbiBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlLw0KdHJpbGluZWFyLyBtdXN0
-IG5vdCBrbm93IGFib3V0Lg0KDQpUaGF0IGNvZGUgd2lsbCBrZWVwIGdyb3dpbmcgYXMgbW9yZSBD
-SVggU29DcyBhbmQgb3V0cHV0IHZhcmlhbnRzIChlRFAsDQpIRE1JIHRocm91Z2ggYSBjb252ZXJ0
-ZXIpIGFyZSBzdXBwb3J0ZWQsIGVhY2ggd2l0aCBpdHMgb3duIHJlZ2lzdGVyDQpsYXlvdXQgYW5k
-IHF1aXJrcy4gS2VlcGluZyBpdCBpbiBhIHByaXZhdGUgdmVuZG9yIGRpcmVjdG9yeSBrZWVwcyB0
-aGUNClRyaWxpbmVhciBjb2RlIFNvQy1hZ25vc3RpYyBhbmQgZ2l2ZXMgdGhlIENJWCBjb2RlIGEg
-c3RhYmxlIGhvbWUgaW5zdGVhZA0Kb2YgbW92aW5nIGl0IGxhdGVyLiBJZiB0aGUgS2NvbmZpZyBt
-ZW51IHBsYWNlbWVudCBpcyB0aGUgY29uY2VybiByYXRoZXINCnRoYW4gdGhlIGRpcmVjdG9yeSwg
-SSBjYW4gc291cmNlIHRoZSBDSVggS2NvbmZpZyBmcm9tIHRoZSBicmlkZ2UgbWVudS4NCg0KDQo+
-DQo+IFsgLi4uIF0NCj4NCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL2NpeC9kcHR4
-L2NpeF9kcHR4LmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS9jaXgvZHB0eC9jaXhfZHB0eC5jDQo+
-ID4gbmV3IGZpbGUgbW9kZSAxMDA2NDQNCj4gPiBpbmRleCAwMDAwMDAwMDAwMDAwLi5lMjViM2Iz
-NjVkN2I4DQo+ID4gLS0tIC9kZXYvbnVsbA0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9jaXgv
-ZHB0eC9jaXhfZHB0eC5jDQo+DQo+IFsgLi4uIF0NCj4NCj4gPiArc3RhdGljIHZvaWQgY2l4X2Rw
-dHhfcmVtb3ZlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpIHsNCj4gPiArICAgICB0cmls
-aW5lYXJfZHB0eF9yZW1vdmUocGxhdGZvcm1fZ2V0X2RydmRhdGEocGRldikpOw0KPiA+ICt9DQo+
-DQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gY2l4X2RwdHhfcmVtb3ZlKCkgYWxsb3cgZHAt
-PmRldiB0byBiZSBmcmVlZCB3aGlsZSBkcHR4X2JyaWRnZV9kZXRhY2goKSBpcw0KPiBzdGlsbCBh
-Ym91dCB0byBwYXNzIGl0IHRvIGRldmljZV9saW5rX3JlbW92ZSgpPw0KPg0KPiBDUFUwIChicmlk
-Z2UgZGV0YWNoKSAgICAgICAgICAgICAgQ1BVMSAocGxhdGZvcm0gZGV2aWNlIGRlbGV0ZSkNCj4g
-ZHB0eF9icmlkZ2VfZGV0YWNoKCkNCj4gICBsb2NrKCZkcC0+bG9jaykNCj4gICBjb25zdW1lciA9
-IGRwLT5saW5rX2NvbnN1bWVyDQo+ICAgZHAtPmxpbmtfY29uc3VtZXIgPSBOVUxMDQo+ICAgdW5s
-b2NrKCZkcC0+bG9jaykNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGRldmlj
-ZV91bnJlZ2lzdGVyKGRwLT5kZXYpDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIGRldmljZV9kZWwoZHAtPmRldikNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBjaXhfZHB0eF9yZW1vdmUoKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgZHB0eF9kZWluaXQoKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBsb2NrKCZkcC0+bG9jaykNCj4gICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgLyogbGlua19jb25zdW1lciA9PSBOVUxMDQo+ICovDQo+ICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHVubG9jaygmZHAtPmxvY2spDQo+
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZGV2aWNlX2xpbmtzX3B1cmdl
-KGRwLT5kZXYpDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHB1dF9kZXZp
-Y2UoZHAtPmRldikgLyogZnJlZWQgKi8NCj4gICBkZXZpY2VfbGlua19yZW1vdmUoY29uc3VtZXIs
-DQo+ICAgICAgICAgICAgICAgICAgICAgIGRwLT5kZXYpICA8LS0gdXNlLWFmdGVyLWZyZWUNCj4N
-Cj4gdHJpbGluZWFyX2RwdHhfcHJvYmUoKSBzdG9yZXMgZHAtPmRldiB3aXRob3V0IHRha2luZyBh
-IGRldmljZSByZWZlcmVuY2UsIGFuZA0KPiBkcHR4X2JyaWRnZV9hdHRhY2goKSBhZGRzIGEgRExf
-RkxBR19TVEFURUxFU1MgbGluaywgc28gcmVtb3ZpbmcgdGhlIHN1cHBsaWVyDQo+IGRldmljZSBk
-b2VzIG5vdCB1bmJpbmQgdGhlIGNvbnN1bWVyIGZpcnN0LiAgQmVjYXVzZSBkcHR4X2JyaWRnZV9k
-ZXRhY2goKQ0KPiBjbGVhcnMgZHAtPmxpbmtfY29uc3VtZXIgYW5kIGRyb3BzIGRwLT5sb2NrIGJl
-Zm9yZSBjYWxsaW5nDQo+IGRldmljZV9saW5rX3JlbW92ZSgpLCBkcHR4X2RlaW5pdCgpIHJldHVy
-bnMgaW1tZWRpYXRlbHkgYW5kIGRldmljZV9kZWwoKQ0KPiBwdXJnZXMgdGhlIGxpbmsgYW5kIGZy
-ZWVzIGRwLT5kZXYgYmVmb3JlIGRldmljZV9saW5rX3JlbW92ZSgpIHdhbGtzDQo+IHN1cHBsaWVy
-LT5saW5rcy5jb25zdW1lcnMuDQo+DQo+IENhbGxpbmcgZGV2aWNlX2xpbmtfcmVtb3ZlKCkgd2hp
-bGUgc3RpbGwgaG9sZGluZyBkcC0+bG9jayBpbg0KPiBkcHR4X2JyaWRnZV9kZXRhY2goKSAobWF0
-Y2hpbmcgdGhlIGRwLT5sb2NrIC0+IGRldmljZV9saW5rc193cml0ZV9sb2NrDQo+IG9yZGVyaW5n
-IGFscmVhZHkgdXNlZCBpbiBkcHR4X2JyaWRnZV9hdHRhY2goKSkgd291bGQgc2VyaWFsaXplIGxp
-bmsgcmVtb3ZhbCB3aXRoDQo+IGRwdHhfZGVpbml0KCkuDQo+DQo+IFtTZXZlcml0eTogTWVkaXVt
-XQ0KPiBDYW4gZHB0eF9icmlkZ2VfbW9kZV9zZXQoKSBkZXJlZmVyZW5jZSBhIGZyZWVkIGRwLT5k
-ZXYgaWYgY2l4X2RwdHhfcmVtb3ZlKCkNCj4gcnVucyBiZXR3ZWVuIGRwLT5vcHMtPmRldGVjdCgp
-IGFuZCByZWFjcXVpcmluZyBkcC0+bG9jaz8NCj4NCj4gQ1BVMCAobW9kZXNldCkgICAgICAgICAg
-ICAgICAgICAgIENQVTEgKHBsYXRmb3JtIGRldmljZSBkZWxldGUpDQo+IGRwdHhfYnJpZGdlX21v
-ZGVfc2V0KCkNCj4gICBkcC0+b3BzLT5kZXRlY3QoZHApDQo+ICAgICAvKiBsb2NrcywgY2hlY2tz
-IHJlbGVhc2VkLA0KPiAgICAgICAgdW5sb2NrcyAqLw0KPiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgZGV2aWNlX3VucmVnaXN0ZXIoZHAtPmRldikNCj4gICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgY2l4X2RwdHhfcmVtb3ZlKCkNCj4gICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBkcHR4X2RlaW5pdCgpDQo+ICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBkcC0+cmVsZWFzZWQgPSB0cnVlDQo+ICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkZXZpY2VfbGlua19yZW1vdmUoLi4uKQ0KPiAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBwdXRfZGV2aWNlKGRwLT5kZXYpIC8q
-IGZyZWVkICovDQo+ICAgZ3VhcmQobXV0ZXgpKCZkcC0+bG9jaykNCj4gICAvKiBubyBkcC0+cmVs
-ZWFzZWQgY2hlY2sgKi8NCj4gICBkZXZfZGJnKGRwLT5kZXYsIC4uLikgIDwtLSB1c2UtYWZ0ZXIt
-ZnJlZQ0KPg0KPiBkcHR4X2JyaWRnZV9tb2RlX3NldCgpIHJlbGVhc2VzIGRwLT5sb2NrIHdoZW4g
-ZHAtPm9wcy0+ZGV0ZWN0KCkgcmV0dXJucyBhbmQNCj4gZG9lcyBub3QgcmUtY2hlY2sgZHAtPnJl
-bGVhc2VkIGFmdGVyIHJlYWNxdWlyaW5nIGl0LiAgQmVjYXVzZSBkcC0+YnJpZGdlIGtlZXBzDQo+
-IGRwIGFsaXZlIGFmdGVyIGRwLT5kZXYgaXMgZnJlZWQsIGRwdHhfYnJpZGdlX21vZGVfc2V0KCkg
-bXV0YXRlcyBzdGF0ZSBvbiBhDQo+IHJlbGVhc2VkIGJyaWRnZSBhbmQgZGVyZWZlcmVuY2VzIGZy
-ZWVkIGRwLT5kZXYgaW4gZGV2X2RiZygpIHdoZW4gZHluYW1pYw0KPiBkZWJ1ZyBpcyBlbmFibGVk
-Lg0KPg0KPiBDaGVja2luZyBkcC0+cmVsZWFzZWQgYW5kIHJldHVybmluZyAtRU5PREVWIGltbWVk
-aWF0ZWx5IGFmdGVyIGFjcXVpcmluZw0KPiBkcC0+bG9jayBpbiBkcHR4X2JyaWRnZV9tb2RlX3Nl
-dCgpIHdvdWxkIGNsb3NlIHRoaXMgd2luZG93Lg0KPg0KPiAtLQ0KPiBTYXNoaWtvIEFJDQo+IHJl
-dmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDQxMTQzMzIuMjgw
-ODA4LTEtTHVvLkxpdUBjDQo+IGl4dGVjaC5jb20/cGFydD01DQoNCg0K5pys6YKu5Lu25Y+K5YW2
-6ZmE5Lu25YyF5ZCrQ0lY5YWs5Y+455qE5L+d5a+G5L+h5oGv77yM5Y+X5rOV5b6L5L+d5oqk77yM
-5LuF5L6b5pys6YKu5Lu25oyH5a6a55qE5pS25Lu25Lq65p+l6ZiF44CC5Lil56aB5Lu75L2V5pyq
-57uP5o6I5p2D55qE5L2/55So44CB5Lyg5pKt44CB5YiG5Y+R5oiW5aSN5Yi25pys6YKu5Lu25Y+K
-5YW25Lu75L2V5YaF5a6544CC5q2k6ZmQ5Yi26YCC55So5LqO5oyH5a6a5pS25Lu25Lq65Lul5aSW
-55qE5omA5pyJ5Lq65ZGY77yM5YyF5ous5pyq57uP5piO56Gu5o6I5p2D5aSE55CG5q2k57G75L+h
-5oGv55qEQ0lY5YWs5Y+45ZGY5bel5oiW5Luj55CG5Lq644CC6Iul5oKo6K+v5pS25pys6YKu5Lu2
-77yM6K+356uL5Y2z6YCa55+l5Y+R5Lu25Lq677yM5bm25rC45LmF5Yig6Zmk6YKu5Lu25Y+K5omA
-5pyJ6ZmE5Lu244CC5LqS6IGU572R5Lyg6L6T5peg5rOV5L+d6K+B5Y+K5pe25oCn44CB5a6J5YWo
-5oCn44CB5a6M5pW05oCn5ZKM5peg55eF5q+S5oCn77yMQ0lY5YWs5Y+45a+55Lu75L2V5Lyg6L6T
-6ZSZ6K+v5oiW6YGX5ryP5qaC5LiN5om/5ouF6LSj5Lu744CCDQo=
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/bridge: trilinear: dptx_hw_link_vs_emph() returns byte
+  count as error
+- [Medium] drm/bridge: trilinear: UAF on dp->dev calling
+  device_link_remove() unlocked
+- [Medium] drm/bridge: trilinear: dptx_deinit() lets detach skip
+  aux_unregister()
+- [Medium] drm/bridge: trilinear: UAF of dp->dev in
+  dptx_bridge_mode_set()
+- [Medium] drm/bridge: trilinear: port@1 chaining breaks OOB HPD replay
+  and notify
+- [Low] drm/bridge: trilinear: dptx_init() leaks IRQ_DISABLE_UNLAZY on
+  error
+- [Low] drm/bridge: trilinear: redundant OF lookup and __free() style in
+  probe
+--
+
+commit 73b96bebc6d815be1eb22b178ab9b6dfb9d2585a
+Author: Luo Liu <Luo.Liu@cixtech.com>
+
+drm/bridge: trilinear: add the DPTX core and build glue
+
+This commit adds the Trilinear DisplayPort transmitter core driver
+(probe, PM callbacks, hotplug workers, and stream/link state machine),
+exports trilinear_dptx_remove(), and hooks the driver into the DRM bridge
+Kconfig and Makefile.
+
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_core.c b/drivers/gpu/d=
+rm/bridge/trilinear/dptx_core.c
+> new file mode 100644
+> index 0000000000000..5ca90acfb981f
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_core.c
+
+[ ... ]
+
+> +static int dptx_train_loop(struct dptx_dev *dp)
+> +{
+
+[ ... ]
+
+> +			ret =3D dp->hw->ops->link_train(dp->hw, dp->phy,
+> +						      mode->bw_code,
+> +						      mode->lane_cnt);
+> +			if (!ret) {
+> +				if (dp->active_stream_cnt &&
+> +				    (mode->bw_code !=3D prev_bw ||
+> +				     mode->lane_cnt !=3D prev_lanes))
+> +					dptx_active_streams(dp);
+> +				return 0;
+> +			}
+> +
+> +			if (ret !=3D -EIO)
+> +				goto err_restore;
+
+[Severity: High]
+Will link training always fail here when the first DPCD write succeeds?
+
+In drivers/gpu/drm/bridge/trilinear/dptx_hw.c, dptx_hw_link_vs_emph()
+returns the result of drm_dp_dpcd_write() directly, which is the positive
+byte count (lane_cnt) on success rather than 0:
+
+drivers/gpu/drm/bridge/trilinear/dptx_hw.c:dptx_hw_link_vs_emph() {
+	...
+	return drm_dp_dpcd_write(&hw->aux, DP_TRAINING_LANE0_SET,
+				 hw->train_setting, lane_cnt);
+}
+
+Both dptx_hw_link_clock_recovery() and dptx_hw_link_channel_equalization()
+treat any non-zero return as an error (if (ret) return ret;), so positive
+lane_cnt propagates back to dptx_train_loop(), hits the ret !=3D -EIO branc=
+h,
+and causes dptx_core_on() to power down the link on every enable.
+
+Using drm_dp_dpcd_write_data() in dptx_hw_link_vs_emph() (or normalizing a
+non-negative return to 0) would fix this.
+
+[ ... ]
+
+> +static int dptx_init(struct dptx_dev *dp)
+> +{
+
+[ ... ]
+
+> +	irq_set_status_flags(dp->irq, IRQ_DISABLE_UNLAZY);
+> +	ret =3D devm_request_threaded_irq(dp->dev, dp->irq, NULL,
+> +					dptx_irq_handler, IRQF_ONESHOT,
+> +				       dev_name(dp->dev), dp);
+> +	if (ret < 0)
+> +		goto err_deinit;
+> +
+> +	return 0;
+> +
+> +err_deinit:
+> +	dptx_host_deinit(dp);
+> +err_configured:
+> +	dp->state &=3D ~DPTX_STATE_CONFIGURED;
+> +	return ret;
+> +}
+
+[Severity: Low]
+Does the err_deinit path leave IRQ_DISABLE_UNLAZY set on dp->irq if
+devm_request_threaded_irq() fails?
+
+__free_irq() only clears IRQ_DISABLE_UNLAZY when freeing a registered
+action, so a failed request leaks the flag on the IRQ descriptor.  Setting
+IRQ_DISABLE_UNLAZY after devm_request_threaded_irq() succeeds (or clearing
+it on err_deinit) avoids that.
+
+> +
+> +static void dptx_deinit(struct dptx_dev *dp)
+> +{
+> +	struct device *consumer =3D NULL;
+> +
+> +	scoped_guard(mutex, &dp->lock) {
+> +		if (!(dp->state & DPTX_STATE_CONFIGURED))
+> +			return;
+> +
+> +		WRITE_ONCE(dp->hpd_stopped, true);
+> +		dp->released =3D true;
+> +		dptx_irq_off(dp);
+> +	}
+
+[Severity: Medium]
+Can dptx_bridge_mode_set() hit a use-after-free on dp->dev if platform
+removal runs between dp->ops->detect() and acquiring dp->lock?
+
+Because dp->dev is not refcounted and the DL_FLAG_STATELESS device link
+does not unbind the display controller when the DPTX device is removed,
+trilinear_dptx_remove() can run concurrently with a modeset:
+
+CPU0                              CPU1
+dptx_bridge_mode_set()
+  dp->ops->detect(dp)
+    mutex_lock(&dp->lock)
+    ...
+    mutex_unlock(&dp->lock)
+                                  trilinear_dptx_remove()
+                                    dptx_deinit()
+                                      dp->released =3D true
+                                    device_del(dp->dev)
+                                    put_device(dp->dev)  (freed)
+  mutex_lock(&dp->lock)
+  ...
+  dev_dbg(dp->dev, ...)  <-- use-after-free
+
+dptx_bridge_mode_set() in dptx_drm.c does not recheck dp->released after
+acquiring dp->lock before calling dev_dbg(dp->dev, ...).  Rechecking
+dp->released under dp->lock (or logging with drm_dbg_kms(dp->bridge.dev,
+...)) avoids dereferencing a freed dp->dev.
+
+> +
+> +	dptx_cancel_hpd_works(dp);
+> +
+> +	scoped_guard(mutex, &dp->lock) {
+> +		dptx_stop_streams(dp);
+> +		dptx_host_deinit(dp);
+> +		dp->hw->ops->aux_unregister(dp->hw);
+
+[Severity: Medium]
+Can setting dp->released before dptx_cancel_hpd_works() cause
+dptx_bridge_detach() to skip aux_unregister() and leave aux->drm_dev
+dangling?
+
+In dptx_drm.c, dptx_bridge_detach() only calls aux_unregister() when
+!dp->released:
+
+CPU0                              CPU1
+dptx_deinit()
+  mutex_lock(&dp->lock)
+  dp->released =3D true
+  mutex_unlock(&dp->lock)
+  dptx_cancel_hpd_works()
+                                  dptx_bridge_detach()
+                                    mutex_lock(&dp->lock)
+                                    /* dp->released is true: skips
+                                       aux_unregister() */
+                                    mutex_unlock(&dp->lock)
+                                  drm_dev_release(bridge->dev)  (freed)
+  mutex_lock(&dp->lock)
+  dptx_host_deinit()
+    dptx_hw_dpcd_power_down()
+      drm_dp_dpcd_readb(&hw->aux)  <-- use-after-free
+  aux_unregister(dp->hw)
+
+While /dev/drm_dp_auxN and the I2C adapter stay registered, both
+dptx_hw_dpcd_power_down() (via drm_dp_dump_access() -> drm_dbg_dp()) and
+concurrent userspace AUX transfers can dereference the freed
+struct drm_device.  Since dptx_hw_aux_unregister() is idempotent,
+dptx_bridge_detach() can unregister AUX unconditionally under dp->lock,
+and dptx_deinit() should avoid DPCD transfers with a stale aux->drm_dev.
+
+> +		dp->state &=3D ~(DPTX_STATE_CONFIGURED);
+> +		consumer =3D dp->link_consumer;
+> +		dp->link_consumer =3D NULL;
+> +	}
+> +
+> +	if (consumer)
+> +		device_link_remove(consumer, dp->dev);
+> +}
+
+[Severity: Medium]
+Can calling device_link_remove() outside dp->lock race with platform device
+removal and cause a use-after-free on dp->dev?
+
+Both dptx_deinit() and dptx_bridge_detach() clear dp->link_consumer under
+dp->lock and drop the lock before calling device_link_remove().  Because
+the link is DL_FLAG_STATELESS, supplier removal does not unbind the
+consumer first:
+
+CPU0                              CPU1
+dptx_bridge_detach()
+  mutex_lock(&dp->lock)
+  consumer =3D dp->link_consumer
+  dp->link_consumer =3D NULL
+  mutex_unlock(&dp->lock)
+                                  trilinear_dptx_remove()
+                                    dptx_deinit()
+                                      /* sees link_consumer =3D=3D NULL */
+                                    device_del(dp->dev)
+                                    put_device(dp->dev)  (freed)
+  device_link_remove(consumer, dp->dev)
+    list_for_each_entry(..., &dp->dev->links.consumers, ...)
+      <-- use-after-free
+
+Calling device_link_remove() while holding dp->lock in both
+dptx_bridge_detach() and dptx_deinit() (matching device_link_add() in
+dptx_bridge_attach()) serializes link removal against supplier teardown.
+
+[ ... ]
+
+> +struct dptx_dev *trilinear_dptx_probe(struct device *dev,
+> +				      const struct dptx_plat_data *soc_data,
+> +				      void *priv)
+> +{
+> +	struct device_node *remote __free(device_node) =3D NULL;
+
+[Severity: Low]
+This isn't a bug, but remote is declared with __free(device_node) =3D NULL =
+at
+the top of the function and assigned much later, whereas the cleanup API
+convention is to initialize __free() variables at acquisition.
+
+In addition, of_drm_get_bridge_by_endpoint() already calls
+of_graph_get_remote_node() internally and returns ERR_PTR(-ENODEV) when no
+remote endpoint is present, so calling of_drm_get_bridge_by_endpoint()
+directly and ignoring -ENODEV drops both the redundant OF lookup and the
+remote variable.
+
+[ ... ]
+
+> +	remote =3D of_graph_get_remote_node(dev->of_node, 1, 0);
+> +	if (remote) {
+> +		dp->next_bridge =3D of_drm_get_bridge_by_endpoint(dev->of_node,
+> +								1, 0);
+> +		if (IS_ERR(dp->next_bridge)) {
+> +			ret =3D PTR_ERR(dp->next_bridge);
+> +			dp->next_bridge =3D NULL;
+> +			dptx_deinit(dp);
+> +			return ERR_PTR(ret);
+> +		}
+> +	}
+
+[Severity: Medium]
+Does chaining a downstream bridge on port@1 break out-of-band HPD replay
+and notifications on USB-C DisplayPort?
+
+In upstream USB-C DP Alt Mode topologies, the chain ends at a
+drm_aux_hpd_bridge (which sets DRM_BRIDGE_OP_HPD), and a dp-connector with
+hpd-gpios also sets DRM_BRIDGE_OP_HPD.  drm_bridge_connector_init() picks
+the last bridge with DRM_BRIDGE_OP_HPD as bridge_connector->bridge_hpd, so
+drm_bridge_connector_enable_hpd() never calls dptx_bridge_hpd_enable() on
+&dp->bridge and dp->bridge.hpd_cb stays NULL.
+
+As a result, boot-time dptx_replay_deferred_hotplug() never runs for an
+already-plugged USB-C sink, and dptx_notify_hpd() becomes a silent no-op,
+dropping notifications from delayed PHY DP-mode polling and system resume
+in dptx_pm_complete().  Conversely, wiring port@1 directly to a USB-C combo
+PHY that does not register a struct drm_bridge (as documented in
+cix,sky1-dp.yaml) makes of_drm_get_bridge_by_endpoint() return
+-EPROBE_DEFER indefinitely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204114332.2808=
+08-1-Luo.Liu@cixtech.com?part=3D4
