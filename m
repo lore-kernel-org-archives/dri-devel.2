@@ -2,33 +2,33 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863D9606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 21:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCC606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 21:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=JsIgi253
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=HydhY3tq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 16ECA10ECC1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6942D10E255;
 	Fri,  4 Dec 2026 21:46:27 +0000 (UTC)
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A28B10ECE1
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 963B710E89F
  for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 21:46:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
  Reply-To:Content-ID:Content-Description;
- bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796420781; x=1797630381; 
- b=JsIgi253xtk3qv21d98mBXiQnc2r0CXSLWDPWVDJF9KDaEPnDR6FjP/O6K1LZNwDNEoFzRgHkT9
- y8O0iQdKqNH+q2t1PHFBQMr2b/R3qA0hof+YyKDFd8ONnnWW6e9VHYrhJY4f0stnPdlHrVgnBWEl+
- aiMKZtoRgS72wYQsjeucyQt+L94VX5VSRQJ2qjyd8dJOWWfgEo6Rr1z9d6zw9XI4EZLvRp9cwoEaW
- FEywKBHJQHMb3yNCM4zCki5YeUOn2P6G5VRI+CVP6eRba+CknK4NOE28vUYpWzZP80Kz03Rrs8ZuD
- PiT8tQdLfjgI7kvw9mog5zn0Atdu1u9K/K/A==;
+ bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; t=1796420781; x=1797630381; 
+ b=HydhY3tqjGO34dgda+bLnjLR37LWAv8A5yC7VcurZFbEUOnhYXv2wJ+URkmo1D2o+Hkclaf7FsK
+ G6sikozt+Mbl/pc/JMCrGya+e/zfrgVlhCMnpInAr9EXrRtTQRyxThmOW+Co1NgnWkVE/1COBuVfo
+ KYWYT+NKLLMM2iMUoD35c0O+uZsPLuuMBnkDzqD2mXL2lHDWkOSwWYtYck/ocmw3rDGNTBIUsT2ai
+ XMi7+hNroFFLwrRGrKcz/fOGA1cWeTtzh15ugpFbR9Wn+EfTjBOlGu+1nPYfp5eVsbaFZENYftR8g
+ 3UBt7dee1XBNjnJ5lwSU8iK7YFKl8I2+hcYA==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Fri, 04 Dec 2026 22:44:08 +0100
-Subject: [PATCH v3 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+Date: Fri, 04 Dec 2026 22:44:09 +0100
+Subject: [PATCH v3 4/4] arm: mach-imx: enable shared gpios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-bl-aw99703-upstr-v3-3-b98b78720ac2@kemnade.info>
+Message-Id: <20261204-bl-aw99703-upstr-v3-4-b98b78720ac2@kemnade.info>
 References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
 In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
@@ -45,21 +45,20 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info; 
- h=from:subject:message-id;
- bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=; 
- b=kA0DAAoBhGFF+kAo3PEByyZiAGsTNJOjIL6Mo1zD2ouNXOUMvztxrMdQOUVeUfrKT1gcbsp5l
- okCMwQAAQoAHRYhBNjrEJkvRMQTVcd8WIRhRfpAKNzxBQJrEzSTAAoJEIRhRfpAKNzxrocP/12l
- 7oFf9Izktrk6goo5A12BkVhz5qpWVCLz02hcyQztc0FOJ0qigoGEipolawDj7F5bF/XWqYANzlV
- Czld3/rkyDnILL97vN/Zm9DiJ366kdYNRO2vPlfQkr1bzyZhQZDoH/HRjr+Biz7h4uZuEN/eU3z
- SEIG422teUX92ArUiLU8JtwsyviMLyFPP9C3JRhSSaxM1w7dz4v7OziiGieOvLzhkxhk1IjfD94
- L/YxmHGdg33QQcRHL6886SV0FEv64iuS245TRhUV8f1w+VSz4Q1yoxBSeMnrQGSKn6V/GR6FVUf
- hs+SOqTAV1LMf+WX+pv20+X/+UrJIJkA5zaJfv1xtBJQN6Dpk83O/lh00EqmvnjtTjLZ4miJw1L
- lxW8sqat4EbVE6/YDd2u3+9Nezfj/2WGBl85Z6L0Hm9iNJQSOMt0tMlOnVBUQCi8lix6HgRAdsT
- xZG0z/QLhtzVNRcsv6Nkr/IuzKyDkswxRiRcl0pwO0LUBQgLqSACh5P5MsGgOAvWlpvetnhfW1N
- RYQ4jXFwvijP+k8LLyoA2sQQBpk5FU/Qx+Te/bR+t6Ga6jJj9HRujGhCcAA+3Qd5jjOb1ytqNiM
- e8zu4kMkZL/ia+kreQknX7MsW8MAr4kTlE0ClUav9iqasCN3O8M4YnwVWsee8CyxVpcIs9XnH8P
- DZo5g
+X-Developer-Signature: v=1; a=openpgp-sha256; l=576; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=SZDDq+kT9+NwzxJD5Yfr3A1GtjR6B3ouiNUf4z6+W1o=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSXViKLV//l9aJOUltJrutALmr43dO6St1ei
+ yKPEsj2WKiJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0lwAKCRCEYUX6QCjc
+ 8UxmD/9SAglAOD793kHp4h6ryWLHPOq5DYEbCt1hqMn6Ut4KjY7Kijxbh2I7OJbKvwtHet4vLuu
+ GW5v/pZhTcDPTzgB03+m03O9dpYQRaiRyHnzeBtatyd1VtXDsyiI7cGl7gkR4KcYuBjWTVmX4Xw
+ aU+n7xye9O0FYnDeIp6tVlvZAKb4EDQ90AgwId/j5dwxh3YXH5LKLeZxQqECsaEiVx1QtWX2Xnp
+ pN0+J4dbg2YyehyBZ5Nspevs+OpAcXDHLDm3WmopFQNEbbf5IVq6S3AdhHJFn71xNYogygLgSbA
+ lzElTS4kRHZCStHudMSH2ohnjvey7zQDp4gvaPlpuVahGg6PlWH07Q3jdEAKnP7eHviwKWUpTFv
+ ziCnYrrppM4vKVXvy8kzMNlSOiea7Iy9jaNFIfvadSZyHSM39L8NlUERz+ZOdXvXK8KytAM1P0c
+ A4JINY1gziZRqdVHjuBXv0G/B3PY70ktxo3M0GZEpvkQZp8JhIR7viQ3L15tghDsXMtzUwVpnkG
+ mXIV9/nz5YJ+x2j+54W6raB9epNkjC34NWQXy7bQi7LImcdig1udf9OOyu+OJHbNH1R3TB5CdBo
+ t5eNK/41kLmCeLEAnLsQWK9J50VDjJ8PeRRhjQzAz+oHNkNIgZNfNu1u+8xPldnODBbFOTT8Zbi
+ 6Za2buDnJmgwR7A==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -80,73 +79,25 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+Backlights of Kobo Clara 2e use a shared enable.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ arch/arm/mach-imx/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
+diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
+index 3f0521c652cb0..67b1e9e4dd743 100644
+--- a/arch/arm/mach-imx/Kconfig
++++ b/arch/arm/mach-imx/Kconfig
+@@ -10,6 +10,7 @@ menuconfig ARCH_MXC
+ 	select PM_OPP if PM
+ 	select SOC_BUS
+ 	select SRAM
++        select HAVE_SHARED_GPIOS
+ 	help
+ 	  Support for Freescale MXC/iMX-based family of processors
  
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
-+
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
 
 -- 
 2.47.3
