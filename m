@@ -2,60 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF72E606A32F
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0D3606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:36:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehqJzTlK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48DA2112E3C;
-	Fri,  4 Dec 2026 09:36:14 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id F3211112E3C
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:36:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3fMRxyUcAm
- ed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=; b=F4zSB/i0AzCmRkeJNILUhxQSJC
- DkhUrj6LHu61fugFDbxtOTUVhDElmcLs6TUE/knPiV/4EBiEmcpEGY4EIQq/1nYP
- PfjYcaccy2gDwtoTdKRphPev1oGz9j+NPWUnRpVRfG3B00Up/e5uuJbQeSG6pXZl
- ssC50x8KCa6fzULiA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
- by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id
- BLQMCkC2+v+CiRJrxg2LAg--.14895S2; 
- Fri, 04 Dec 2026 17:36:03 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2 0/2] fbdev: fix udlfb shadow buffer and framebuffer
- registration
-Date: Fri,  4 Dec 2026 17:35:59 +0800
-Message-Id: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BLQMCkC2+v+CiRJrxg2LAg--.14895S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Gw4xpF
- ZxKay5tr4DGr42vF43CF48tFyrCan7GFyUKFW7tr15tr15ur1jgr1xKryUWFyIkrn7Xr1j
- 9r1Y9F48GF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
- C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
- 07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
- 15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
- r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
- 4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
- Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
- 0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
- JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
- AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5v-e3UUUUU=
- =
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAADsO
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9287E112E11;
+	Fri,  4 Dec 2026 09:36:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9610B112E50;
+ Fri,  4 Dec 2026 09:36:42 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D4B045755;
+ Fri,  4 Dec 2026 09:36:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C43BB1F0092C;
+ Fri,  4 Dec 2026 09:36:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796377001;
+ bh=yhn+lDLH46P8gslhV+JASPRX2crDyiRP9/RFGOlB2jE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ehqJzTlKttwthjvyaDz+FGKvTXCzKYKPCba4nUDx9W+lBUKj21r9YKJb6A9jXqSkF
+ xwzvVxDWSV8pWNJRe0J0ZsNFhzXlC9TscgVtnZD2HBc5e9pC3eNn2KMN2wrcWym56H
+ Ta2WSs577nF+BKbl+uZbfR+Wn8pYFm8l91Ol3kT7tW4dHmcXhhm7Xnv2E8T/aIWr2O
+ 3mtBA4z4dU3z4rBU1jzzAy96piEXYO2aqBi3IMPO6k6ValWZTc6Pi+NCifoxwTu258
+ ItXUdCu7eRvVNFtV3GRTExlGqvk4wqMF2wVp/Q2haQvu5x7H6J+72xbv+zNvNgxOWB
+ HeMpDWdWEbA4Q==
+Message-ID: <sashiko-outbox-249524@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 02/15] drm/i915/dp: Account for FRL 16b/18b encoding
+ overhead
+To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261204085746.391918-3-ankit.k.nautiyal@intel.com>
+References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
+ <20261204085746.391918-3-ankit.k.nautiyal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:36:41 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,47 +50,87 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/i915/dp: 16/18 FRL scaling in intel_dp_frl_bw_valid()
+  rejects valid modes
+- [Low] drm/i915/dp: missing Fixes trailer for FRL bandwidth fix
+--
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
+commit 107918ff8c7591551a5888b705f8709b7104d051
+Author: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
+> drm/i915/dp: Account for FRL 16b/18b encoding overhead
+>
+> HDMI 2.1 FRL uses 16b/18b line coding, so only 16/18 of the raw FRL
+> rate carries payload. The FRL bandwidth check compared the required
+> bandwidth against the raw rate of the PCON and the sink, and so
+> accepted modes that cannot be carried.
+>
+> Use the payload bandwidth for the check. The requirement is still
+> estimated from the full pixel clock including blanking, so it remains
+> an upper bound.
+>
+> Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 
-Changes in v2:
-  - Patch 1: publish the new buffers and geometry under
-    dlfb->render_mutex, free the stale shadow buffer directly, and
-    validate damage requests against the installed framebuffer.
-    Patch 2 is unchanged.
+[Severity: Low]
+This looks like a bug fix for the FRL bandwidth check.  Should this
+include:
 
-Based on v7.3.5.
+  Fixes: 2f78347e3634 ("drm/i915: Capture max frl rate for PCON in dfp cap =
+structure")
 
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 179e0d8b89c2c..c0cf0938a7b64 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -1206,8 +1206,11 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, i=
+nt target_clock,
+>  	max_frl_bw =3D min(intel_dp->dfp.pcon_max_frl_bw,
+>  			 intel_dp_hdmi_sink_max_frl(intel_dp));
+> =20
+> -	/* converting bw from Gbps to Kbps*/
+> -	max_frl_bw =3D max_frl_bw * 1000000;
+> +	/*
+> +	 * Convert the rate from Gbps to kbps. FRL uses 16b/18b line coding, so
+> +	 * only 16/18 of the raw rate carries payload.
+> +	 */
+> +	max_frl_bw =3D max_frl_bw * 1000000 * 16 / 18;
+> =20
+>  	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support D=
+SC */
+>  	if (target_bw > max_frl_bw)
 
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 45 +++++++++++++++++++++++++-------
- 2 files changed, 43 insertions(+), 10 deletions(-)
+[Severity: High]
+Does scaling max_frl_bw by 16/18 without adjusting frl_required_bw() reject
+valid HDMI 2.1 modes?
 
--- 
-2.34.1
+frl_required_bw() still multiplies the full pixel clock, including blanking,
+by bpc * 3, whereas FRL carries blanking at much lower overhead than active
+pixels.  For 3840x2160@120Hz (1188 MHz) at 8 bpc on a 32 Gbps FRL link,
+target_bw is 28,512,000 kbps against a reduced max_frl_bw of 28,444,444 kbp=
+s.
 
+That causes intel_dp_mode_valid_downstream() to prune standard 1188 MHz mod=
+es
+on 32 Gbps links, and intel_dp_hdmi_compute_bpc() to downgrade valid 10 bpc
+to 8 bpc on 40 Gbps links (and 12 bpc to 10 bpc on 24/48 Gbps links).
+
+Separately, for reduced-blanking timings such as CVT-RBv2, the full pixel
+clock estimate is not an upper bound either because FRL also incurs roughly
+2% RS-FEC, super-block, and map framing overhead beyond 16b/18b coding.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085746.3919=
+18-1-ankit.k.nautiyal@intel.com?part=3D2
