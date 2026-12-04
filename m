@@ -2,43 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B1B606A32C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C040D606A337
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqBYYo9n
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=susUnOqM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7078C11309B;
-	Fri,  4 Dec 2026 15:11:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CCFF113099
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 15:11:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D9F5D405DA;
- Fri,  4 Dec 2026 15:11:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE37B1F00935;
- Fri,  4 Dec 2026 15:11:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796397067;
- bh=x8qU33v+F46zi8k3ZTJAMxu/oaATnkiI1UjeLpi3YNU=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=aqBYYo9nq8sqRZHqMhjyIqxJ0GENT+CAYXXFPt5XZ3bgLgpwkzEXSmPxmsGwoYa3s
- KYoJdkC0gnduCYyH9dxCDBChYztl1AzAQIlJ9wQnJSw/QD3V/giKJxuDt4CjcD8fxB
- nvC/edW/pwmRMNys7C6acwl3eEyn32rsawt+feve22SsBIcvFDE9+lIoXQwbuLokKm
- FtDhPEw3kQvHz+BbWuv48ZlZ9rYUsQwUknuN3Tiz7MJBV7TlYybWovzhhqHh/GbVWw
- 1XXQeg8PvRMqyyzjXxwCZMDJ9b2ytsnn6vp6A8nRraBLQ4nVi3yIDLGBLisLVecX4r
- JnVMbZwktayjw==
-Message-ID: <sashiko-outbox-250065@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] drm/vkms: Add support for
- DRM_COLOROP_1D_CURVE_GAMMA24
-To: "Robert Mader" <robert.mader@collabora.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204145427.221618-5-robert.mader@collabora.com>
-References: <20261204145427.221618-1-robert.mader@collabora.com>
- <20261204145427.221618-5-robert.mader@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:11:07 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F7CA10EBF7;
+	Fri,  4 Dec 2026 15:23:03 +0000 (UTC)
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
+ [209.85.221.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 354B310E9BF
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 15:22:56 +0000 (UTC)
+Received: by mail-wr1-f48.google.com with SMTP id
+ ffacd0b85a97d-492fcbfaa88so681984f8f.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 07:22:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ursulin.net; s=google; t=1796397774; x=1797002574; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=nYTCJ6EBPcySkDmQpIXaLebW/UGfiM7mYW1C6bW7k7Y=;
+ b=susUnOqMhybsH+/3cGFBXqcz9SviJ0zSff3mw89WesRNzgisbZ9rd+J4SlQq7k+GTJ
+ dKso/HRJaa5Zztxgbwht55NNWaJCevg4ZR1YMUlDi21eV2/3UgfTxKE5n2DaKJq9OzYr
+ 7pzzdh35/PQrrjYNzJerKJwPFQYVqCzjD444fVIfmAxCFoVEX1bLhstj6S+PaTmNmUCm
+ TKDGWGz037f/0o6LodC+qI9Lcb7U74FA1qJm03RHMXxDOE0uTIcXEmCcrEQxdCwjF1Zc
+ s2R4me5kv08wljJMXXlxvoAvZf4KdqjspohsXoxWHzJWG6v5dSm+tO15GMLddKn9fCMg
+ O32w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796397774; x=1797002574;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=nYTCJ6EBPcySkDmQpIXaLebW/UGfiM7mYW1C6bW7k7Y=;
+ b=n3wVzUAng41SfNM5YA9cMVYN/fnSdsE8VO4ZBBaHTyJOT6+vLWE33HAadIY8cLP6Xs
+ ekjyRfMu/Mc7kMZXe9eRYsIjInxU+U/jTUM1D5LC6xRjlQdWOJZBtGIdXgDf0MWPgbdr
+ ubrSAhCBNmK+yfGngPZK5U/InjRqglpq2P+xap7NCNq1xi7Vy833uT+UhQt1T+BZhysr
+ 0BtxkXymWnJKZ4wK4FQi5a6IoxVsTG2A7YakLamiMnHVRiYnMDMYCbhvuiG4fh1JvA2n
+ VxNcK3+2NS6/TopWcL8cxohiNustIdvbpnU9W0oY4JGz0QtleABCSns3w3YJDL5CKhkT
+ ZyzA==
+X-Gm-Message-State: AB4q+uGRnNime7a+XwKvkg1l/y7S+htWDmHh2BqgMblJUZQ0GXV7tBwj
+ gwoGFlj5poKJT7TN46EC9dgAcllWuF+grQ9QcpMsFo/36SF4yVzGHdn4AFE5Hkc9I1Q=
+X-Gm-Gg: AZFdTZdP6DBrVf7xkfEQ5VSKuaovpradqqUi3JtT9nuXBoM1Rx5bcY1U3aJ9fEmuXgu
+ +1wbai/38CvjX2d3UtYsFyrjbJwwG9Lx9LA0Al6/reWApWjRAvpeIfNQvgVowqft0PgzEaHhN4h
+ 0vHWqB6mQg7XKITpi/fyV6uaNlmFt+GOWKjG2e++/wHVAlSb9D+XoUAFD1pd589sfwMpsBUxfhg
+ SPbhadzYb8M81vkZ+xDoKVcp7h2WTP9CxKNUFckDWvgFT+zNQmzUi2fyumypLzujJ2ozOgWPQYJ
+ LrU93LzDd9cI65HRkWecN2NtYeP182itFvajTKI3JSjxhvvfj1PpthSUwNKFx7kQu0NOCWQCoI9
+ qLQUfEu3XYyY9cFgtH5bN6uhToATGfTzCNlbhJgKHqJ0yt+GKW9tJC1BM7/Sc0nHD5W7dY9VY5F
+ c5vYeinC/Ceqm5Cp03Qnk5tROvIG68OU8ggq+DrJRXIrd1oAnnZICQGFt60NvZkqZpVM0dYoncd
+ 29Q0yq9KLiSfdBgb4pFXMNT1wkXYmE6jHl2zFdJP/6I19c+tTNZZlIeI8voQKJW4ct8K/CAoZm9
+ vS9oYr6GAUW71j1usl/W3GgJUitPBnIrZF55VXKCjgZa
+X-Received: by 2002:a5d:5f43:0:b0:4cd:f74a:cc73 with SMTP id
+ ffacd0b85a97d-4d1ec44b2a9mr5037428f8f.45.1796397774265; 
+ Fri, 04 Dec 2026 07:22:54 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d1737db151sm5591654f8f.34.2026.12.04.07.22.53
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 04 Dec 2026 07:22:53 -0800 (PST)
+Message-ID: <2e4903c3-ad6b-4ff7-8019-0d6f84740d10@ursulin.net>
+Date: Fri, 4 Dec 2026 15:22:53 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm: fix drm_master_check_perm bypass
+To: Chia-I Wu <olvaffe@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Emil Velikov <emil.l.velikov@gmail.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org
+References: <20261203-drm-master-v1-1-26b472a3607a@gmail.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261203-drm-master-v1-1-26b472a3607a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,95 +89,182 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/vkms: undeclared DRM_COLOROP_1D_CURVE_GAMMA24 constants
-  break build
-- [Low] drm/vkms: unconditional EXPORT_SYMBOL() for KUnit-only Gamma 2.4
-  LUTs
---
 
-commit b3b9cea1bd79f0143afef4e7f802c85dcba7344f
-Author: Robert Mader <robert.mader@collabora.com>
+On 03/12/2026 18:40, Chia-I Wu wrote:
+> When an unprivileged client races with a privileged orchestrator as
+> shown:
+> 
+>    unprivileged client (A)            privileged orchestrator (B)
+>    -----------------------            ---------------------------
+>    any ioctl:
+>      drm_file_update_pid()
+>        filp->pid = A
+>                                       DRM_IOCTL_SET_MASTER:
+>                                         drm_file_update_pid()
+>                                           filp->pid = B
+>                                           synchronize_rcu() <-- sleeps
+>    any ioctl:
+>      drm_file_update_pid()
+>        filp->pid = A
+>                                         drm_setmaster_ioctl()
+>                                           drm_set_master()
+>                                             was_master = true
+> 
+> the client permanently gains the ability to set/drop master because
+> drm_master_check_perm returns 0.
 
-drm/vkms: Add support for DRM_COLOROP_1D_CURVE_GAMMA24
+Tricky, it took me a while to make sense of the sequence. So the key is 
+update_pid runs before was_master is set, and therefore file->pid can 
+get overwritten by the unprivileged client.
 
-This commit adds lookup tables and colorop handling for the Gamma 2.4
-1D curve and its inverse in VKMS, along with a corresponding KUnit test
-and script entry.
+What I don't understand whether this is a realistic use case which can 
+happen somewhere, or a theoretical race? B is privileged, it has the drm 
+fd open already, but is not the master? What is it then and why it is 
+obtaining master again? It has shared the fd with unprivileged client 
+*before* it decided to become master again?
 
-> diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/v=
-kms_colorop.c
-> index 625a590c6a2fe..db16d7e2a42fe 100644
-> --- a/drivers/gpu/drm/vkms/vkms_colorop.c
-> +++ b/drivers/gpu/drm/vkms/vkms_colorop.c
-> @@ -12,7 +12,9 @@ static const u64 supported_tfs =3D
->  	BIT(DRM_COLOROP_1D_CURVE_SRGB_EOTF) |
->  	BIT(DRM_COLOROP_1D_CURVE_SRGB_INV_EOTF) |
->  	BIT(DRM_COLOROP_1D_CURVE_GAMMA22) |
-> -	BIT(DRM_COLOROP_1D_CURVE_GAMMA22_INV);
-> +	BIT(DRM_COLOROP_1D_CURVE_GAMMA22_INV) |
-> +	BIT(DRM_COLOROP_1D_CURVE_GAMMA24) |
-> +	BIT(DRM_COLOROP_1D_CURVE_GAMMA24_INV);
+> Replace was_master with master_pid and update drm_master_check_perm to
+> check only master_pid instead of was_master+pid. drm_file_update_pid can
+> no longer affect drm_master_check_perm.
+> 
+> drm_file_update_pid used to check was_master without master_mutex. Now
+> that the check is unnecessary, remove it to get rid of the data race.
+> This has a (positive) side effect: /sys/kernel/debug/dri/0/clients
+> always shows the latest pids even for clients that can become masters.
 
-[Severity: High]
-Are DRM_COLOROP_1D_CURVE_GAMMA24 and DRM_COLOROP_1D_CURVE_GAMMA24_INV
-defined in enum drm_colorop_curve_1d_type?
+This I think is fine, I don't think anyone would depend on "sticky" 
+master pid. Even better as you say for some use cases.
 
-Both constants are missing from include/drm/drm_colorop.h, and
-colorop_curve_1d_type_names[] in drivers/gpu/drm/drm_colorop.c has no
-entries for them.  With CONFIG_DRM_VKMS enabled, this breaks compilation
-of vkms_colorop.c and apply_colorop() in vkms_composer.c.
+> 
+> Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
+> Assisted-by: LLM
+> Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+> ---
+>   drivers/gpu/drm/drm_auth.c |  7 ++++---
+>   drivers/gpu/drm/drm_file.c |  9 +--------
+>   include/drm/drm_file.h     | 22 +++++++++++-----------
+>   3 files changed, 16 insertions(+), 22 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_auth.c b/drivers/gpu/drm/drm_auth.c
+> index e5013b870ba06..9fa30b3ff52a4 100644
+> --- a/drivers/gpu/drm/drm_auth.c
+> +++ b/drivers/gpu/drm/drm_auth.c
+> @@ -156,7 +156,8 @@ static void drm_set_master(struct drm_device *dev, struct drm_file *fpriv,
+>   	if (dev->driver->master_set)
+>   		dev->driver->master_set(dev, fpriv, new_master);
+>   
+> -	fpriv->was_master = true;
+> +	if (!fpriv->master_pid)
+> +		fpriv->master_pid = get_pid(task_tgid(current));
+>   }
+>   
+>   static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
+> @@ -232,8 +233,8 @@ static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
+>   static int
+>   drm_master_check_perm(struct drm_device *dev, struct drm_file *file_priv)
+>   {
+> -	if (file_priv->was_master &&
+> -	    rcu_access_pointer(file_priv->pid) == task_tgid(current))
+> +	if (file_priv->master_pid &&
+> +	    file_priv->master_pid == task_tgid(current))
 
-It looks like a prerequisite DRM core patch adding these enum values and
-their property name strings is missing.
+The non-null check could possibly be removed. If master_pid is NULL the 
+condition can never be true because task_tgid(current) is never NULL.
 
-[ ... ]
+On the overall I think the patch works. Just that as I said above, I 
+cannot figure yet out if the race is real ie. how does one get into the 
+situation that it may become real.
 
-> diff --git a/drivers/gpu/drm/vkms/vkms_luts.c b/drivers/gpu/drm/vkms/vkms=
-_luts.c
-> index 5778226fc290f..90a717ced70cd 100644
-> --- a/drivers/gpu/drm/vkms/vkms_luts.c
-> +++ b/drivers/gpu/drm/vkms/vkms_luts.c
+Regards,
 
-[ ... ]
+Tvrtko
 
-> +const struct vkms_color_lut gamma24_eotf =3D {
-> +	.x =3D pow24_x,
-> +	.y =3D pow24_y,
-> +	.lut_length =3D ARRAY_SIZE(pow24_y)
-> +};
-> +EXPORT_SYMBOL(gamma24_eotf);
+>   		return 0;
+>   
+>   	if (!capable(CAP_SYS_ADMIN))
+> diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
+> index ec820686b3021..8e1db4f779926 100644
+> --- a/drivers/gpu/drm/drm_file.c
+> +++ b/drivers/gpu/drm/drm_file.c
+> @@ -271,6 +271,7 @@ void drm_file_free(struct drm_file *file)
+>   	WARN_ON(!list_empty(&file->event_list));
+>   
+>   	put_pid(rcu_access_pointer(file->pid));
+> +	put_pid(file->master_pid);
+>   
+>   	mutex_destroy(&file->client_name_lock);
+>   	kfree(file->client_name);
+> @@ -454,14 +455,6 @@ void drm_file_update_pid(struct drm_file *filp)
+>   	struct drm_device *dev;
+>   	struct pid *pid, *old;
+>   
+> -	/*
+> -	 * Master nodes need to keep the original ownership in order for
+> -	 * drm_master_check_perm to keep working correctly. (See comment in
+> -	 * drm_auth.c.)
+> -	 */
+> -	if (filp->was_master)
+> -		return;
+> -
+>   	pid = task_tgid(current);
+>   
+>   	/*
+> diff --git a/include/drm/drm_file.h b/include/drm/drm_file.h
+> index 6ee70ad65e1fd..a3379c98fb91a 100644
+> --- a/include/drm/drm_file.h
+> +++ b/include/drm/drm_file.h
+> @@ -214,17 +214,6 @@ struct drm_file {
+>   	 */
+>   	bool plane_color_pipeline;
+>   
+> -	/**
+> -	 * @was_master:
+> -	 *
+> -	 * This client has or had, master capability. Protected by struct
+> -	 * &drm_device.master_mutex.
+> -	 *
+> -	 * This is used to ensure that CAP_SYS_ADMIN is not enforced, if the
+> -	 * client is or was master in the past.
+> -	 */
+> -	bool was_master;
+> -
+>   	/**
+>   	 * @is_master:
+>   	 *
+> @@ -276,6 +265,17 @@ struct drm_file {
+>   	/** @master_lookup_lock: Serializes @master. */
+>   	spinlock_t master_lookup_lock;
+>   
+> +	/**
+> +	 * @master_pid:
+> +	 *
+> +	 * Process that first acquired master capability on this file, or
+> +	 * NULL. Protected by struct &drm_device.master_mutex.
+> +	 *
+> +	 * This is to allow the same process to drop or re-acquire master
+> +	 * capability even without CAP_SYS_ADMIN.
+> +	 */
+> +	struct pid *master_pid;
+> +
+>   	/**
+>   	 * @pid: Process that is using this file.
+>   	 *
+> 
+> ---
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+> change-id: 20261203-drm-master-52b01685dfd7
+> 
+> Best regards,
+> --
+> Chia-I Wu <olvaffe@gmail.com>
+> 
 
-[ ... ]
-
-> +const struct vkms_color_lut gamma24_inv_eotf =3D {
-> +	.x =3D pow24_inv_x,
-> +	.y =3D pow24_inv_y,
-> +	.lut_length =3D ARRAY_SIZE(pow24_inv_y)
-> +};
-> +EXPORT_SYMBOL(gamma24_inv_eotf);
-
-[Severity: Low]
-Should gamma24_eotf and gamma24_inv_eotf use EXPORT_SYMBOL_IF_KUNIT()
-instead of EXPORT_SYMBOL()?
-
-vkms_luts.o and vkms_composer.o are linked into the same vkms module, and
-the only external user is vkms_color_test.c, which already imports the
-EXPORTED_FOR_KUNIT_TESTING namespace.  Unconditional EXPORT_SYMBOL()
-exposes these generic unprefixed names in the global symbol table even
-when CONFIG_KUNIT is disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204145427.2216=
-18-1-robert.mader@collabora.com?part=3D4
