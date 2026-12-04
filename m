@@ -2,58 +2,151 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5882606A336
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D231C606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=p6BFKlub
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UBllohE9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jkxxPi1e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 32AB110EC3C;
-	Fri,  4 Dec 2026 17:15:31 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F17F710EC29
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:15:23 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 761541A194C;
- Fri,  4 Dec 2026 17:15:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 4991A603C4;
- Fri,  4 Dec 2026 17:15:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id DB8D511EA0778; Fri, 04 Dec 2026 18:15:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796404521; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=AlW78yUuWIMxndIvpi3S5+dCW7dOTIzIivss4voxAvg=;
- b=p6BFKlub56KlIP+evG7aQuyxJCEzgvqvfCIRL3OLPwOzIw0/x4IAZPC4rAGDsHbdJgPi1b
- xSiwN28Z9qojdymPIpU7JtWl4w8WQXa/F97PegMHVs78/L1JtisiiaCqCWGm1EPqRL+ioE
- up7CKx7CikqZgI1ZH5O6S+YArbsKQYtBEFDQEOY/aBs3/4aPtZC1CaJncBVjoe0XQIzsmi
- KACBtLePmpVOrDz5KRFOJhXri8B1LOFTY/DhCe00OdYT4+TfT8CZRxghqNZ8wo4Oml5qu6
- gOfQyECdcX0SBqLflwPMaiIlDVGkhj6eDBUi86ewDkiQ4qfjQfIiQdRdGiJRIg==
-From: Kory Maincent <kory.maincent@bootlin.com>
-Date: Fri, 04 Dec 2026 18:14:56 +0100
-Subject: [PATCH v3 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD
- panel
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4001010E898;
+	Fri,  4 Dec 2026 17:19:41 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 862A210E066
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:19:29 +0000 (UTC)
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B4EQagR2248821
+ for <dri-devel@lists.freedesktop.org>; Fri, 4 Dec 2026 17:19:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:reply-to:subject:to; s=
+ qcppdkim1; bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=; b=UB
+ llohE9yQFWm40p3MZK+YmXUV4djltYZRXoly3l9NJbMjNL4wv+TVzRf/LkPYY54g
+ JPINM0LDelDTz8dlSZZ6HpnaE0wreDjyDBfB/2HDKi5/jQTgfPpV9eY3llFo0meZ
+ L6UL79bxvJac1GKD4cyhl1wPgi9qsS4VHu26TCv3l6OiPFMy1r0/gSan7EcFdls5
+ 3QcqQJO2ufjIgdL3PgVhKwXNyO1d09q0e6OR152/Vex2SvNF8XTCLsJNCiEVENu5
+ /AVqufH2fWOVF8TPBH/WtEHSY/xaDrVgODVwlPYrFAeI1Y/NtMIu7LZcRI1u1on0
+ /6DundIp8FlK6QmWCHkA==
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com
+ [209.85.160.69])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7q27fa-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 17:19:28 +0000 (GMT)
+Received: by mail-oa1-f69.google.com with SMTP id
+ 586e51a60fabf-451d80641efso1194972fac.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 09:19:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796404768; cv=none;
+ d=google.com; s=arc-20260327;
+ b=D0iYLkdeUuhX0LAXcKqZjdH1QysBL0v3xHU9I/Cnm6wgj3iUEJO9q46V+GlUh3fk2K
+ SgS0u6pR/TSbdke3sdSAODtFEy1GAdLIyZr1HGUp3d2fbcgw7AsSWz2aflH61073rLf+
+ bVxGJQ8P1GeZldIa2mrW3zUd94gYvOzJmtOAPd9PvoJvMNe7G4fkJAi5Nu9SuT3B+Mlm
+ sdGVTrOqVC0uPDureluH8nt5XXoxZ2XdNjBjyM0EUVDSAyUBET1mURJkk2u5nwqpKK7z
+ klOAWMD2tMR/4iZGuDiSijSgyjvlF09XgDPjbzKIncTz9qdIjkunEbggUH0pD+1kHkdI
+ UGBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :reply-to:in-reply-to:references:mime-version:dkim-signature;
+ bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
+ fh=MPyHbRg6W941mraRnWagx4G68rcKGzMT99uRXR56DoQ=;
+ b=KG6pFH5X3e4QIRw57EvvrV0tP3nPPcO9/KqQQUhnruzFmZjVvVP56aR6nOQJk6IWoX
+ +TzgpH942HNjh5JMV+/I8C6iEsnJBQjbKEuwRjw5t1sc2Q/E1/QBctPVxA9kPlFEHtS0
+ bT89RbdME6vdWzd0xLxsTgsOabq2wslIQXh1orULobbB3lBYbR/rVjmX9PQpLZioyn7j
+ yMwvsgz8aD3WMImWEmzGznnH3/Y2r8I72eBErNu/87l9z5zi3gegONMHjOs1Xhyw/ul+
+ cYXpuwK7ZEtMhCucvs2tZS8nrGhrMVuq9F722FPjVlZB1G7+VTrgtOrkyPURHrtpuc/2
+ O0yw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796404768; x=1797009568;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
+ b=jkxxPi1ezooFHZjuaLQo3uzPfDb4yGERFKGfPYe6kwBBQasEFJRaOhKV6SfWiWVhtD
+ w5Gmv84jp/aRj3sQVaq2SV1PQupi4g38OhNFT2wPe+GI1t9b5PP/zmgoB0o1l12REzID
+ jTlQgKXfsWlWn8wNkI9NWaN8iJFW8UPLQYc7bqNvQHa9OhrFXnW//dmUClbXSOaPaxz4
+ MCxD3/DklsOoeahPIYERi+xO/RK98+bVoiEZxd/q5rFxoPP+ekml38GCIUI96G5KTXE9
+ 6s66L0rupkr2B7E/LBMpRg5ckEKWBwODUv6r3JuJqftno8+laFR6GVelpOksdZDwaDjS
+ b3SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796404768; x=1797009568;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
+ b=eZ6POtVWw7rf4lbLZLkt5xLO/UV88y77p7SyKio+EBqM2NBw8QSD2BVdBMjKOY2tSn
+ xwuP0P2n6tF+MX8WwsDO8dq7H36nG+RnnLMhiUDRvAiZ1C+/oBTf4bYwabNEeov9HB6d
+ cNVKwLYNgz5Ev9fS5SNZxSxYGrTz/xDNBLQoST7yqVBbFirjl2hIIdr7oY0552Z9klsV
+ T+qLofJ46locy6oDtNRf25DW7CAB1mqn1Ln0QagYKKFxUtoCX23yKToCzfK5ZmCOD9DO
+ w/EHJO0P+6spKSv443T0QVRSbZHE4Bz/f73revEU6MiTTkqZga+dehZgo47mrDzUVGpR
+ trFA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHBLLSZ50AvPXtuDoM7gHC/HHl67ZHb+y6Wffv7mw86QN1wMjFA3NajfWXQLCWFvmLbog3fREJ99Kk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF1li8VGZLYQXn7YlQP+7JArHdUVvw/Ub7xkjuMEJNvFI2A2ihL
+ Y88MBCEsAgGBFm/b1qQYK6kOYLP/BsDUGAmxJzYBFg0aVvOadoBmYU6g9S33z3sORve+C7g10S4
+ sgMO3ewaeRWWMpR/4ZV+3pnIEjUwFH5agtB34IGo8xH8l6SVkpvv5lXZJGEOE7tWawnwjO3jT52
+ m0seIyMthc34Zajiba9M+2aWFsoPL2k9mrfjDJ7DH3c6DyUg==
+X-Gm-Gg: AZFdTZfNovLzstnaWd6zzuyS9ZzBUlAsGy4kPwO7XJjO798uaPQBBQQnidqqTn4n7le
+ FWfLW8dN3wvnHsVL6nZRmjGxCelhSOYCTw0CP7ZHwmUFNPFp4VJFQrid8g2qeY/HjuDQMxN9iCG
+ QJON3D4iHrwAHb76FO7gFwTd6cYyNFR0JhwWV8D7Z0FYxB+fmlxXuqXN5431JzHF01e6bWoccWu
+ 56z0buklzfQboZGYOtrwA==
+X-Received: by 2002:a05:6870:41d4:b0:4a7:6c8a:f47f with SMTP id
+ 586e51a60fabf-4e3d70ef48emr2425218fac.37.1796404768109; 
+ Fri, 04 Dec 2026 09:19:28 -0800 (PST)
+X-Received: by 2002:a05:6870:41d4:b0:4a7:6c8a:f47f with SMTP id
+ 586e51a60fabf-4e3d70ef48emr2425186fac.37.1796404767609; Fri, 04 Dec 2026
+ 09:19:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-feature_sfto340xc-v3-3-2417aeda6126@bootlin.com>
-References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
-In-Reply-To: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261129011759.1025516-1-vlwwwwww@gmail.com>
+ <20261129090012.183245-1-vlwwwwww@gmail.com>
+In-Reply-To: <20261129090012.183245-1-vlwwwwww@gmail.com>
+From: Rob Clark <rob.clark@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 09:19:15 -0800
+X-Gm-Features: Aa3M54p29f6k-TPXxeN1eRPkgmooSc6tXgdDK0HnFVufOhbxFKbmV0FeD4DgMf0
+Message-ID: <CACSVV02yAxsUe--kSfdbBU=P-X27AzVk4XdHYPGiiCpE9HfjxA@mail.gmail.com>
+Subject: Re: [PATCH v3] drm/msm/gem: defer shared GPU VM teardown until last
+ VMA user
+To: Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2OCBTYWx0ZWRfXxV9cxSPYucRD
+ 0iuY2EHKD7Tphfco+rA6AJLuF0h3iYtzl8KbW0TVy+wTdKc4P7WeOdDqUwD4TioLRpUrq2UtHU+
+ 1N11EOULk0KXdVbC4KHGAGK2Tm3+CKpERyYhMHcUsEIvtdS4wg5sV46lIO6Eb+QBPCymovwVNOT
+ ahf+XamGU0aBYtbnyjRmTqLgjPoB5lHlq4TvRQ3ECAMrpViIk4lRMf/C1tnbFBAdSRK2h7d1YaW
+ 7Vu9+QzEpMXUkP8Y4ms7YGvkNMG+tlMuPeNMPoR5TDS2tKAc66U0EAPfRhViAn77Gf7mVKvuBAq
+ pwgNNKsWlxJ3CLnDt7UByq05MN31JG22WhmvKdVGAsyi7sNVL1WLxfXviXv9tqCMniAYx14wS6G
+ fQN4WiI0W/q4hXoWZsFXPEP8zbRV2SylaSexuZffAQoGTCnxFP9hr65SukbuehyA7L9THkX9LVb
+ Or0nI8ZM6w7tse1oyHg==
+X-Proofpoint-ORIG-GUID: WfeaoYmjbwnh_lQmeaaSjugcmkCMVTzk
+X-Authority-Analysis: v=2.4 cv=HOtWhYtv c=1 sm=1 tr=0 ts=6b12f620 cx=c_pps
+ a=zPxD6eHSjdtQ/OcAcrOFGw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8
+ a=tJUeW0cSnZiTI3YlG8cA:9 a=QEXdDO2ut3YA:10 a=y8BKWJGFn5sdPF1Y92-H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2OCBTYWx0ZWRfX6wSBhR0GYVxi
+ QGRB5N7B8WzvFzFiYtmTKxqyCyjW4zVJ73Ws6oyPRxk2sCrjhZAZE0fEUXhuO2I9g0feIys/TL8
+ zuKaFVw0puq+Ar7hoknuKuHNwLCeOBE=
+X-Proofpoint-GUID: WfeaoYmjbwnh_lQmeaaSjugcmkCMVTzk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 priorityscore=1501 clxscore=1015 phishscore=0 malwarescore=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040068
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,302 +157,192 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: rob.clark@oss.qualcomm.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for Saef Technology Limited SFTO340XC LCD panel.
+On Sun, Nov 29, 2026 at 1:00=E2=80=AFAM Vladimir Bely <vlwwwwww@gmail.com> =
+wrote:
+>
+> On GPUs without per-process pagetables (a2xx-a5xx), every context shares
+> priv->gpu->vm.  When a buffer is shared between two processes (for exampl=
+e,
+> an app and a compositor via dma-buf), closing the handle in one process
+> calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
+> down the single shared GPU VMA while the other process is still rendering
+> with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
+> faults and display corruption.
+>
+> Skip the per-handle teardown in msm_gem_close() when ctx->vm is the share=
+d
+> priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() on=
+ce
+> vma_ref drops to zero =E2=80=94 matching how the shared priv->kms->vm is =
+already
+> handled.  Check has_vma() before waiting on fences or locking priv->gpu->=
+vm
+> so GPUs with per-process pagetables pay no extra cost.
+>
+> After waiting unlocked for fences, re-check both vma_ref and fence
+> signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces(=
+)
+> so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
+> with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
+>
+> Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+> ---
+> Changes in v3:
+> - Use msm_gem_lock()/msm_gem_unlock() directly in has_vma() instead of
+>   guard(gem_lock) so the patch builds on v7.4/drm-misc-next/stable trees
+>   as well as msm-next (reported by kernel test robot and Sashiko AI).
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
----
- drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 232 ++++++++++++++++++++++++++
- 1 file changed, 232 insertions(+)
+guard(gem_lock) should be in linux-next now.. but if you want
+something easier to backport, maybe make this a two-patch series with
+the 2nd patch converting to guard()
 
-diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index a858830c9f520..b090cb2a49725 100644
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@ -45,6 +45,7 @@ struct ili9881c_desc {
- 	const unsigned long mode_flags;
- 	u8 default_address_mode;
- 	unsigned int lanes;
-+	const unsigned int msleep_delay;
- };
- 
- struct ili9881c {
-@@ -460,6 +461,207 @@ static const struct ili9881c_instr k101_im2byl02_init[] = {
- 	ILI9881C_COMMAND_INSTR(0xd3, 0x3f), /* VN0 */
- };
- 
-+static const struct ili9881c_instr sfto340xc_init[] = {
-+	ILI9881C_SWITCH_PAGE_INSTR(3),
-+	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x02, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x03, 0x73),
-+	ILI9881C_COMMAND_INSTR(0x04, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x05, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x06, 0x0A),
-+	ILI9881C_COMMAND_INSTR(0x07, 0x05),
-+	ILI9881C_COMMAND_INSTR(0x08, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x09, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0a, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0D, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0f, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x10, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x11, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x12, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x13, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x14, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x15, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x16, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x17, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x18, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x19, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1E, 0xC0),
-+	ILI9881C_COMMAND_INSTR(0x1F, 0x80),
-+	ILI9881C_COMMAND_INSTR(0x20, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x21, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x23, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x24, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x25, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x27, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x28, 0xB3),
-+	ILI9881C_COMMAND_INSTR(0x29, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x2A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x32, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x34, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x36, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x37, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x3C),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x40, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x41, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x42, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x43, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x44, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x50, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x51, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x52, 0x44),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x54, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x55, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x56, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x57, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x58, 0x45),
-+	ILI9881C_COMMAND_INSTR(0x59, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x5A, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x5B, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x5C, 0xCD),
-+	ILI9881C_COMMAND_INSTR(0x5D, 0xEF),
-+	ILI9881C_COMMAND_INSTR(0x5E, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x5F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x64, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x65, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x66, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x67, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x68, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x69, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x6A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6D, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x70, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x71, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x72, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x73, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x74, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x75, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x76, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x77, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x78, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x79, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x7A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7C, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7D, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7E, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x7F, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x80, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x81, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x82, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x83, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x84, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x85, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x86, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x87, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x88, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x89, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x8A, 0x02),
-+	ILI9881C_SWITCH_PAGE_INSTR(4),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x1a),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x35),
-+	ILI9881C_COMMAND_INSTR(0x8D, 0x1f),
-+	ILI9881C_COMMAND_INSTR(0x87, 0xBA),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x76),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0xD1),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x98),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x24),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x1F),
-+	ILI9881C_COMMAND_INSTR(0xB5, 0x27),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x75),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_SWITCH_PAGE_INSTR(1),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x50),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x4a),
-+	ILI9881C_COMMAND_INSTR(0x55, 0x65),
-+	ILI9881C_COMMAND_INSTR(0x50, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x51, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x20),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x10),
-+	ILI9881C_COMMAND_INSTR(0xA0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xA1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xA2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xA3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xA4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xA5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xA6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xA7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xA8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xA9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xAB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xAC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xAE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xAF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xB0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xB1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xB3, 0x32),
-+	ILI9881C_COMMAND_INSTR(0xC0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xC1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xC2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xC3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xC4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xC5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xC6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xC7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xC8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xC9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xCB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xCC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xCE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xCF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xD0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xD1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xD2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xD3, 0x32),
-+};
-+
- static const struct ili9881c_instr kd050hdfia020_init[] = {
- 	ILI9881C_SWITCH_PAGE_INSTR(3),
- 	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-@@ -2677,6 +2879,9 @@ static int ili9881c_prepare(struct drm_panel *panel)
- 	if (mctx.accum_err)
- 		goto disable_power;
- 
-+	if (ctx->desc->msleep_delay)
-+		msleep(ctx->desc->msleep_delay);
-+
- 	return 0;
- 
- disable_power:
-@@ -2736,6 +2941,23 @@ static const struct drm_display_mode k101_im2byl02_default_mode = {
- 	.height_mm	= 217,
- };
- 
-+static const struct drm_display_mode sfto340xc_default_mode = {
-+	.clock		= 34000,
-+
-+	.hdisplay	= 800,
-+	.hsync_start	= 800 + 10,
-+	.hsync_end	= 800 + 10 + 5,
-+	.htotal		= 800 + 10 + 5 + 10,
-+
-+	.vdisplay	= 800,
-+	.vsync_start	= 800 + 10,
-+	.vsync_end	= 800 + 10 + 5,
-+	.vtotal		= 800 + 10 + 5 + 10,
-+
-+	.width_mm	= 87,
-+	.height_mm	= 87,
-+};
-+
- static const struct drm_display_mode kd050hdfia020_default_mode = {
- 	.clock		= 62000,
- 
-@@ -3060,6 +3282,15 @@ static const struct ili9881c_desc k101_im2byl02_desc = {
- 	.lanes = 4,
- };
- 
-+static const struct ili9881c_desc sfto340xc_desc = {
-+	.init = sfto340xc_init,
-+	.init_length = ARRAY_SIZE(sfto340xc_init),
-+	.mode = &sfto340xc_default_mode,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.msleep_delay = 100,
-+};
-+
- static const struct ili9881c_desc kd050hdfia020_desc = {
- 	.init = kd050hdfia020_init,
- 	.init_length = ARRAY_SIZE(kd050hdfia020_init),
-@@ -3160,6 +3391,7 @@ static const struct of_device_id ili9881c_of_match[] = {
- 	{ .compatible = "bestar,bsd1218-a101kl68", .data = &bsd1218_a101kl68_desc },
- 	{ .compatible = "dcltek,dt300249", .data = &dt300249_desc },
- 	{ .compatible = "feixin,k101-im2byl02", .data = &k101_im2byl02_desc },
-+	{ .compatible = "saef,sfto340xc", .data = &sfto340xc_desc },
- 	{ .compatible = "startek,kd050hdfia020", .data = &kd050hdfia020_desc },
- 	{ .compatible = "tdo,tl050hdv35", .data = &tl050hdv35_desc },
- 	{ .compatible = "wanchanglong,w552946aaa", .data = &w552946aaa_desc },
+> - Fix the commit subject in the Fixes: trailer.
+>
+> Changes in v2:
+> - Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
+>   under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and priv->kms->v=
+m
+>   to close the TOCTOU race with concurrent msm_gem_vma_get() (reported by
+>   Sashiko AI review).
+> - Re-check dma_resv_test_signaled() under the lock and loop if a new fenc=
+e
+>   was added during an ABA vma_get/submit/vma_put cycle.
+>
+>  drivers/gpu/drm/msm/msm_gem.c | 63 ++++++++++++++++++++++++++++++++++-
+>  1 file changed, 62 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.=
+c
+> index 6ee0e7d14..d224082cd 100644
+> --- a/drivers/gpu/drm/msm/msm_gem.c
+> +++ b/drivers/gpu/drm/msm/msm_gem.c
+> @@ -53,8 +53,26 @@ static int msm_gem_open(struct drm_gem_object *obj, st=
+ruct drm_file *file)
+>  static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm=
+ *vm,
+>                             bool close, const char *reason);
+>
+> +static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
+> +{
+> +       struct drm_gpuvm_bo *vm_bo;
+> +       bool found =3D false;
+> +
+> +       msm_gem_lock(obj);
+> +       drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+> +               if (vm_bo->vm =3D=3D vm) {
+> +                       found =3D true;
+> +                       break;
+> +               }
+> +       }
 
--- 
-2.43.0
+At the cost of an extra get/put, this could just use drm_gpuvm_bo_find()
 
+BR,
+-R
+
+> +       msm_gem_unlock(obj);
+> +
+> +       return found;
+> +}
+> +
+>  static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *f=
+ile)
+>  {
+> +       struct msm_drm_private *priv =3D obj->dev->dev_private;
+>         struct msm_context *ctx =3D file->driver_priv;
+>         struct drm_exec exec;
+>
+> @@ -69,6 +87,15 @@ static void msm_gem_close(struct drm_gem_object *obj, =
+struct drm_file *file)
+>         if (!ctx->vm)
+>                 return;
+>
+> +       /*
+> +        * Without per-process pagetables, all contexts share priv->gpu->=
+vm,
+> +        * so tearing down the VMA on handle close would break other user=
+s of
+> +        * an imported/shared buffer.  Leave it to msm_gem_vma_put() once=
+ the
+> +        * last user is gone.
+> +        */
+> +       if (priv->gpu && ctx->vm =3D=3D priv->gpu->vm)
+> +               return;
+> +
+>         /*
+>          * VM_BIND does not depend on implicit teardown of VMAs on handle
+>          * close, but instead on implicit teardown of the VM when the dev=
+ice
+> @@ -105,6 +132,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+>         if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
+>                 return;
+>
+> +       /*
+> +        * Without per-process pagetables, every context maps the object =
+in
+> +        * the shared global GPU VM, see msm_gem_close().  Drop that mapp=
+ing,
+> +        * and the reference it holds on the object, once the last user i=
+s
+> +        * gone.  Check has_vma() first so GPUs with per-process pagetabl=
+es
+> +        * don't wait on fences or lock the global GPU VM.
+> +        */
+> +       if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
+> +               struct drm_exec exec;
+> +
+> +               for (;;) {
+> +                       dma_resv_wait_timeout(obj->resv,
+> +                                             DMA_RESV_USAGE_BOOKKEEP, fa=
+lse,
+> +                                             MAX_SCHEDULE_TIMEOUT);
+> +                       if (atomic_read(&to_msm_bo(obj)->vma_ref))
+> +                               return;
+> +
+> +                       msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm=
+);
+> +                       if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
+> +                               drm_exec_fini(&exec);
+> +                               return;
+> +                       }
+> +                       if (dma_resv_test_signaled(obj->resv,
+> +                                                  DMA_RESV_USAGE_BOOKKEE=
+P)) {
+> +                               put_iova_spaces(obj, priv->gpu->vm, true,
+> +                                               "vma_put");
+> +                               drm_exec_fini(&exec);
+> +                               break;
+> +                       }
+> +                       drm_exec_fini(&exec);
+> +               }
+> +       }
+> +
+>         if (!priv->kms)
+>                 return;
+>
+> @@ -112,7 +172,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+>         struct drm_exec exec;
+>
+>         msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
+> -       put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
+> +       if (!atomic_read(&to_msm_bo(obj)->vma_ref))
+> +               put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
+>         drm_exec_fini(&exec);     /* drop locks */
+>  #endif
+>  }
+>
+> base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+> --
+> 2.43.0
+>
