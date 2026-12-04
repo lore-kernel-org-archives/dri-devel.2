@@ -2,34 +2,34 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9908606A32C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B62D606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=D020uGve
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=uLLUjATd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58CFC10E69A;
-	Fri,  4 Dec 2026 13:12:36 +0000 (UTC)
-Received: from smtpout2.mo540.mail-out.ovh.net
- (smtpout2.mo540.mail-out.ovh.net [51.210.91.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8705910E7CC
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:12:30 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net [79.137.60.36])
- by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW5yc0z45Hp;
- Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net. [127.0.0.1])
- by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.63])
- by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW4zqjz1ykX;
- Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.6])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 04D9F10E82D;
+	Fri,  4 Dec 2026 13:17:09 +0000 (UTC)
+Received: from smtpout8.mo538.mail-out.ovh.net
+ (smtpout8.mo538.mail-out.ovh.net [51.210.91.37])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC899112F51
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:17:02 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net [79.137.60.221])
+ by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsTm4y0Pz61p7;
+ Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net. [127.0.0.1])
+ by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from mta6.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.164.72])
+ by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jgsTm3bqRz6Ly1; Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.0])
  (Authenticated sender: nat@pixelcluster.dev)
- by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E846A9A177B;
- Fri,  4 Dec 2026 13:12:26 +0000 (UTC)
+ by mta6.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 625678E177E; 
+ Fri,  4 Dec 2026 13:16:59 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-114S008092c2954-4730-4e6b-9a21-e46fc43fb544,
+ (GARM-112S006a8e6f40e-8d03-422b-b86a-44da128dbd7b,
  C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
 X-OVh-ClientIp: 141.95.41.139
 From: Natalie Vock <nat@pixelcluster.dev>
@@ -44,29 +44,29 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  linux-kernel@vger.kernel.org,
  Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
- helper
-Date: Fri, 04 Dec 2026 14:12:26 +0100
-Message-ID: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
-In-Reply-To: <20261203202352.4153159-3-matthew.brost@intel.com>
+Subject: Re: [PATCH v6 03/35] drm/ttm: Record sub-optimal page order
+ allocations in ttm_tt
+Date: Fri, 04 Dec 2026 14:16:58 +0100
+Message-ID: <sMHf2OrwT5utLgEBBWQc5Q@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-4-matthew.brost@intel.com>
 References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-3-matthew.brost@intel.com>
+ <20261203202352.4153159-4-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 13563434704198590780
+x-ovh-tracer-id: 13640277372568953148
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGz6sL0E8IvN8pe+gz3Buklfz7vUr+W5KAUacCsKEs3jTWoqXOr2KHBYh0oRseSYPZ1czesvY31ufIf6BsVezssGj1sycGGJoSsSz8WFDkj9ubIS2rWWA82zQ+vvzIFx/fpssEncws/z6aGt15G39nQlxcFKHMMSuLPldCYgniyN4DzbPNKtVS8+jeosq4y3Q6NV064RbEcz/t5P+gkXKF2mlKYJ6m4n1vdGlpvTEIZKei1sNXNO0+6LpSFi0fTDgQroBil54NbufuZzB1UPx5/pwTtK+a7UI/hd0RYmefP/kzcBPIDroHpbI90ffHJwKzqUO1GyhP9mDZAvP90UxseO/kfo/jGCpGH2K3sf1JG82KAuSLNuC47gw+Y4oKaCJtFtVtXz6SFEi1tmrTwxApA4BNnw+O3tSbUdGBAtfTOgFOondqy4TUu3j+rJ64ZCiAq9qZO1jNPIQSrkg1Y5ORrc9l6O2uwfFJ5AfKIPYg0Ki8Run5gkeq0q8aWlhcG8NsBA73USHoCVXs0Ft6yzyRKDmlLQNQDsVwlLe03vbhjuTAvwmsG2ypptoaN1FROrgaSPqJdmsJzkzHskZ3hlIIWdTErvp5Cx2eIUNONd6vAtfMBwtHQqVHF5VNHlGJzFskNVzlsxGxaFF56U4PytSjEaXNVorB8HWtv9fdPxDEJSA
-DKIM-Signature: a=rsa-sha256; bh=H2JEliPioDvK/e1dDoG6khFwDHr0MqUAFXTHSGZ58Rs=; 
+X-VR-SPAMCAUSE: dmFkZTETSJhkvPh3bnEfCmYQnBVDpdqHuLuYhNvn4Or+h/E1kg8Cw7JbmS+2s7CFogAWAIPqKFx+qQAsxKO4sOXz/zbbGPp59DVCKHPKJWh56UzEkErRA2eaiQycZ5R4wV577IVvkh9vj+zifTALsfWSWLiyUkDph1z6+hdVqHyyTGxwrChXMTn4at2QI7pk2rIWm7RTYkE26ujGVX/47H/tPIxAHHuvGJ0g16BzBfnS5TCCAGZVxb78cF9dAPl06dajRlLMZ+6useSck5CgrGtFqoNQrRq4GLOqe+VWifnO7jUzMPtnKxEiQ7/khkJh3Kv424rGJGZxFbeFbi4K5fKA5peTUUE5+ME8KfBU/9wh4L9tMrJGKxPexmmUEV66nT1yuihSU7M6n8NC22894oIui29wkCDZklwuL5AY4dtOYXeWwLbQKXJYGZ6MJeMQIHsQgpiDE4OIoE578BVBJWV9qWaHCCgguD0o9KfLpYf/vsu3N7XgAM+wZwxgIepq8BKE9QkjRm5ufPZf7vuZu6mcMp88MSDTItp3P8w1ntlr0eVmcVmnQZku1wTK3RetPfEw58H70J7krFFrgMwczL7Yk2EWWoKYVEEUnurQte0PUqIMnbX7r6oXKH3xB/T+birsKZPLLJtESJtaay7tLNgnGqRdhP+iTDERn3pEth9kbU1iqQ
+DKIM-Signature: a=rsa-sha256; bh=tzbtQHWdSgp8LA3U6zFxnEn0TpQ7QUGuSvjIEaW+5X8=; 
  c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1796389948; v=1;
- b=D020uGveJHdNvMCZCJXRdO7icRx94k8LmapueiyglhVaPDsWV4iRP978XcMNhBehtk/+HB5h
- SnN8++cGbZ34h91F+ONP5iTezDZDSGALlHc/R1PNIirCROKzTvnuJRYHVT5Fp8hpP6jn2ggdQyg
- vDgreYEvJsSh5jh4KOCOS1sWk2OAtnTdZuQAgDTYq77IPPc6rUTPc2cSoFsROWkuOgFCmaTiEkg
- wpPSKUFR/zGnqBhRsuKI6PnRWPtEVZFSxlaIlhBP+oP96WjgnxyB/g67rVmk2EAQQ08HY3sWzsL
- yxIsTtRnZ7UZdvDObIEvnPWt9KoVkxcuJS9mbznGtcRcQ==
+ s=ovhmo-selector-1; t=1796390220; v=1;
+ b=uLLUjATdmE2EYolqlXN8BzUKzX3CdDNFHop02uVJHdtbnACvlOpZ9zi1gcP8r8YYX9nH/Tw3
+ d4TBnYA2o9eGQ/Z6iCxuU3WM6B42jdnUTU0DU8DVRZfcAx3vCDhOXX5qEXqiGO6h8SrDJrIkSzt
+ 5WRPkGXjVOtX3OA5rtEL1ZW+9V3wqbzyc3otwvU8Z2degwtPl2e79fLPVJZ/h/jQgyd25O0EAAj
+ jNdyyWmPpt3yXZjfWgDARn0iSrvb5jsAR2+4ayguz0fdaBKJUBPPwlTV2Pviwv1BP/WpwneIfI3
+ fwFQtGDFbAdvllnOyjBOHviowQABAO0EvJqblRTlOtrMw==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,39 +86,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> TTM records the allocation order of a multi-order page in page->private at
-> allocation time. For pools that do not use dma_alloc the order is stored
-> directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
-> instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
-> order to walk a populated ttm_tt one chunk at a time, but cannot rely on
-> folio_order(): TTM allocates high-order pages with alloc_pages_node()
-> without __GFP_COMP, so they are not compound and folio_order() always
-> returns 0.
-
-I'm not completely sure why this is needed?
-Is the problem that you don't know the relevant ttm_pool at the
-callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
-why isn't ttm_pool_page_order enough?
-
-Besides, why can't TTM know about the IOVA-based DMA mapping?
-Managing DMA mappings for pool pages sounds like a TTM responsibility,
-is there any reason why the logic needs to be hidden from it inside Xe?
-
-Thanks,
-Natalie
-
+> When __ttm_pool_alloc() fails to allocate a chunk at the device's
+> beneficial order and falls back to a smaller order, the object ends up
+> backed by a sub-optimal set of pages. Nothing currently records this, so
+> a driver has no way to know an object would benefit from being re-backed
+> with beneficial-order pages later.
 >=20
-> Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
-> recorded in page->private. It is only valid for pages from a pool that do=
-es
-> not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
-> device init time, so callers know from their device configuration that th=
-is
-> helper applies. Use it from the existing internal ttm_pool_page_order() to
-> keep a single source of truth.
+> Add TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED to struct ttm_tt page_flags,
+> cleared at the start of every fresh allocation (in both ttm_pool_alloc()
+> and ttm_pool_restore_and_alloc()). Set it in __ttm_pool_alloc() when an
+> allocation at exactly the beneficial order fails before dropping to a
+> lower order.
 >=20
-> v4:
->  - const struct page (Niranjana)
+> Drivers can use this hint to queue the buffer object for later
+> defragmentation.
 >=20
 > Cc: Carlos Santa <carlos.santa@intel.com>
 > Cc: Ryan Neph <ryanneph@google.com>
@@ -134,79 +115,118 @@ is
 > Cc: linux-kernel@vger.kernel.org
 > Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 > Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
 om>
+
+Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
+
 > ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
->  include/drm/ttm/ttm_pool.h     |  2 ++
->  2 files changed, 26 insertions(+), 1 deletion(-)
+>  drivers/gpu/drm/ttm/ttm_pool.c | 13 +++++++++++++
+>  include/drm/ttm/ttm_tt.h       | 24 +++++++++++++++++++++++-
+>  2 files changed, 36 insertions(+), 1 deletion(-)
 >=20
 > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
 l.c
-> index 16fd125d7375..c6fbcdba9bdb 100644
+> index c6fbcdba9bdb..e06bd3cf6855 100644
 > --- a/drivers/gpu/drm/ttm/ttm_pool.c
 > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
-d long num_to_free)
->  	return num_pages;
+> @@ -812,6 +812,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
+ruct ttm_tt *tt,
+>  			    struct ttm_pool_alloc_state *alloc,
+>  			    struct ttm_pool_tt_restore *restore)
+>  {
+> +	const unsigned int beneficial_order =3D ttm_pool_beneficial_order(pool);
+>  	enum ttm_caching page_caching;
+>  	gfp_t gfp_flags =3D GFP_USER;
+>  	pgoff_t caching_divide;
+> @@ -862,6 +863,16 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
+truct ttm_tt *tt,
+>  		/* If that fails, lower the order if possible and retry. */
+>  		if (!p) {
+>  			if (order) {
+> +				/*
+> +				 * Failing to allocate at the device's beneficial
+> +				 * order means we are about to back this object
+> +				 * with a sub-optimal (smaller order) set of
+> +				 * pages. Record it so the driver can later try to
+> +				 * defragment the object back to beneficial order.
+> +				 */
+> +				if (beneficial_order && order =3D=3D beneficial_order)
+> +					tt->page_flags |=3D
+> +						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  				--order;
+>  				page_caching =3D tt->caching;
+>  				allow_pools =3D true;
+> @@ -926,6 +937,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_=
+tt *tt,
+>  	if (WARN_ON(ttm_tt_is_backed_up(tt)))
+>  		return -EINVAL;
+> =20
+> +	tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  	ttm_pool_alloc_state_init(tt, &alloc);
+> =20
+>  	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
+> @@ -958,6 +970,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool,=
+ struct ttm_tt *tt,
+>  	if (!restore) {
+>  		gfp_t gfp =3D GFP_KERNEL | __GFP_NOWARN;
+> =20
+> +		tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  		ttm_pool_alloc_state_init(tt, &alloc);
+>  		if (ctx->gfp_retry_mayfail)
+>  			gfp |=3D __GFP_RETRY_MAYFAIL;
+> diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+> index 406437ad674b..ce7533677d77 100644
+> --- a/include/drm/ttm/ttm_tt.h
+> +++ b/include/drm/ttm/ttm_tt.h
+> @@ -90,6 +90,14 @@ struct ttm_tt {
+>  	 * TTM_TT_FLAG_BACKED_UP: TTM internal only. This is set if the
+>  	 * struct ttm_tt has been (possibly partially) backed up.
+>  	 *
+> +	 * TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED: Set by the TTM pool allocator
+> +	 * when at least one chunk that could have been allocated at the pool's
+> +	 * beneficial order had to fall back to a smaller order. This indicates
+> +	 * that a sub-optimal set of pages was chosen for this object, and can
+> +	 * be used by drivers to queue the buffer object for later
+> +	 * defragmentation. Drivers should access this via the
+> +	 * ttm_tt_is_beneficial_order_failed() helper.
+> +	 *
+>  	 * TTM_TT_FLAG_PRIV_POPULATED: TTM internal only. DO NOT USE. This is
+>  	 * set by TTM after ttm_tt_populate() has successfully returned, and is
+>  	 * then unset when TTM calls ttm_tt_unpopulate().
+> @@ -101,8 +109,9 @@ struct ttm_tt {
+>  #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
+>  #define TTM_TT_FLAG_DECRYPTED		BIT(4)
+>  #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
+> +#define TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED	BIT(6)
+> =20
+> -#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
+> +#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
+>  	uint32_t page_flags;
+>  	/** @num_pages: Number of pages in the page array. */
+>  	uint32_t num_pages;
+> @@ -179,6 +188,19 @@ static inline void ttm_tt_clear_backed_up(struct ttm=
+_tt *tt)
+>  	tt->page_flags &=3D ~TTM_TT_FLAG_BACKED_UP;
 >  }
 > =20
 > +/**
-> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
- page
-> + * @p: The page to query.
+> + * ttm_tt_is_beneficial_order_failed() - Whether the tt is backed at a
+> + * sub-optimal page order
+> + * @tt: The struct ttm_tt.
 > + *
-> + * Return the allocation order that the TTM pool allocator recorded in
-> + * @p->private at allocation time. This only works for pages that were
-> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
-ed by
-> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
-vate.
-> + *
-> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
-> + * pointer and this helper must not be used. Whether a TTM device uses
-> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
-o know
-> + * from their TTM device configuration that their pages are not dma_alloc
-> + * backed before using this helper.
-> + *
-> + * Return: The allocation order of the page.
+> + * Return: true if the pool allocator had to fall back below the pool's
+> + * beneficial order when backing this tt, false otherwise.
 > + */
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> +static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt=
+ *tt)
 > +{
-> +	return p->private;
+> +	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
 > +}
-> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
 > +
->  /* Return the allocation order based for a page */
->  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
-ge *p)
->  {
-> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
-ol *pool, struct page *p)
->  		return dma->vaddr & ~PAGE_MASK;
->  	}
-> =20
-> -	return p->private;
-> +	return ttm_pool_page_order_nodma(p);
->  }
-> =20
->  /*
-> diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-> index bb6347e5b297..429f4f987a19 100644
-> --- a/include/drm/ttm/ttm_pool.h
-> +++ b/include/drm/ttm/ttm_pool.h
-> @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_=
-tt *ttm,
->  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
->  			       const struct ttm_operation_ctx *ctx);
-> =20
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p);
-> +
->  int ttm_pool_mgr_init(void);
->  void ttm_pool_mgr_fini(void);
-> =20
+>  /**
+>   * ttm_tt_create
+>   *
 >=20
 
 
