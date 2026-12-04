@@ -2,60 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF5D606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B58B606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hktCi1SP;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=ebLHnP2D
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDSaEI9B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F04E310FBC7;
-	Tue,  8 Dec 2026 15:43:41 +0000 (UTC)
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FC2410ECDE
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 21:47:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420849;
- bh=ns4sWk0hPqUG2jwLYtiNe9N2E4dyudyG67ZYj8L1ltQ=;
- b=hktCi1SPn+7q0sS1u7P9EWQ+mEXq+mAZ7Laqt+eO7zxcGqZ0sOFwkkGOHYMA8ZrfxpDtYTut+
- Nc1Hjz/3x45UwkfUxoDRcaND+mtr59wN2kEjy46KwtOlKhl+Y+ZW9MJVliEdbxGsOYx4PjDBRGq
- nMwc9cm0YKAKJ8gLpOkZCEQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420849;
- bh=ns4sWk0hPqUG2jwLYtiNe9N2E4dyudyG67ZYj8L1ltQ=;
- b=ebLHnP2DJRJnyuk6Z/EdjmWfcd4wVaVLTtTWrXxgEyAAEGQ0eXOdu1jtyDuhjK0ShzLue361c
- KfgnFM8K7t5tJ79RRJH73vKDA2suzczUcQDB2hQOVONRJoAfcRXCxue9l+lQO7ZgC3W057WF4gB
- a7hcPhPO2pkt3nzaySv1wMQ=
-CFBL-Feedback-ID: 6b1334edb6ab394d097fd9b0:aad22b34ef6d5c547ec309b5e42ac829
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1334edb6ab394d097fd9b0
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 121.127.44.66
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <b891300fa908c4729840c65d413e3802193d32a0.camel@maintainer.cc>
-Subject: Re: [PATCH] drm/nouveau: fix PCI device reference leaks in dispnv04
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Jaeyeong Lee <lee@jaeyeong.cc>, Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- stable@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:47:24 -0500
-In-Reply-To: <20261129060000.274231-1-lee@jaeyeong.cc>
-References: <20261129060000.274231-1-lee@jaeyeong.cc>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48B1A10FBD4;
+	Tue,  8 Dec 2026 15:43:48 +0000 (UTC)
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 102B010E55D
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:28:11 +0000 (UTC)
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4a35a60499eso4163575e9.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 02:28:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796380089; x=1796984889; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aTxV1hNK+rCkU/wH8FY8SWfUMcEQ3ifwPgxwMRAf86s=;
+ b=uDSaEI9B3vtxZV8jv2k4Agdn3Sb13ky23qJpcRPjbL5FUvuRMO4Rj1rQNRuB8waak8
+ MfmNAJp0cnDSLaPPNPhmEAVttA/EU++IlsTEdF0E1eapz0suv3bwi/OjIRPacgrViv2E
+ 6l+E6GaUUE+G+fuRHfAdXwL7/L0GMrLy3eBjkBjYzjc+WYjp8pVz3bzWdJobe1eUdxud
+ 9tk8G3KL+it88uvhm+kzaW23otElik9Z400T1mL+he/66UTBinIQ1bm+4u6g9Kc0HSjQ
+ VaYRl3YXVzCeHfZ7tGkJaBwGQzEBOrkxo0mJgD05q9MRy+VoJBMdfFDlzg8u1J5vcFB6
+ 992g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796380089; x=1796984889;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=aTxV1hNK+rCkU/wH8FY8SWfUMcEQ3ifwPgxwMRAf86s=;
+ b=dAd75BLmuVnsX9okbIgADboB8CRaDjlP6gmBTRQZje8aeYMl0xkSslpJYBblfPfUIA
+ kMR0TJ3cQ0luvQGsy/IeVcg0cr6GVlEToOYyTnNcJbbAtuHElu3F3JF1Vzdmh2NC0zcF
+ zr3glHalV8YXqXAQ+phC7lBQpS5xL186V8z4NQNY7xfb8ZVjT3GadX1a89whNEKSbeKs
+ jpFMu3eXLR2ZTisPzmDnxn+t9zSOTFN108W/PLuSP+s29zPGUHV4YKtJURW8nOQrF/Ic
+ uwIP0Sh1yVidfqy0FdGPkJQt2uKBIQy/IDaQ0qX44+d1HjN8JIh8UDdBv9+wLky6zJda
+ wi/g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGVwBQNX43I+AHaNwGpues4MOD5CedRvzw/k7QJ3bDChbgV0F+10NcVzDrvZ8QqC6n4NwvTcSBade8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/fgf8WZv+AroZm2MpGNmx6cRWhMoYvN2J2R7BmkjlYkIj0136a
+ jnwPKbRMY4h2PbRJ+5w3Iyc+wtTlMPqiYSAF3gBipiAN7NL3uetS4zk=
+X-Gm-Gg: AZFdTZdJvw3eqde/TGtPFnLh+h9aS4XVWMlmYheM3BPSqf6r/cQvzdq54YUaU2Ok+8e
+ /k0TpcGxoMZnW6MDF1ADFPEcbyd2tSCVti+TdDqiFpJWskdyHPvE4gXM3M9X239tc3smTjVJxhb
+ 4OuCQyQUh8xFiHqMt4CSSg8yj3p3pDHtA4CEbptsYZOtDxUfGTCx6deJdL4MBZeLIJRtw+Hwcwh
+ LFQhvKxeJAzNdkb2VR36E16wVwHwfzhU7irr13pyM18wtAz6gnqaiC4Q7i2aBVZPCAAMkHCjL3A
+ EcLdK5zvVvV5Bow99t07DynTFsQy8WU6AsOWlXme1vz18aR6u5ujhEDw2SEhBvd/kbJOud//blH
+ xNGZvk+3r9XMgpRwFe3KTgZYV9RmgKh0ayQRfWRCoOfQPWL3RvI6MLgl8IMAHrrkFT4lbcGmVEV
+ Bj2up7H76cYuwgVwuqG8dJtAt4SchC33wLRtmhLbrhiSS5rgySQygtdH83A4IufNbSr56O5Iclp
+ iq7S+6T3fCZYRb7aP54Os2uxXpqGPyk9HHyj4vyUuI3AGFSmlikMQZO1BDH6ucbmyCfSJ8HdBVv
+ 02LHoRn3DozuyUQR8GC/kgKAokvCixE/HVBvld0XXQAyjU1pbSSq/zlJGyeKTEj3g0gxLz404x8
+ ToJT+6gJmD1e7QMF6
+X-Received: by 2002:a05:600c:c104:b0:4bb:e63a:eb62 with SMTP id
+ 5b1f17b1804b1-4bbeb8f592emr22580325e9.30.1796380089370; 
+ Fri, 04 Dec 2026 02:28:09 -0800 (PST)
+Received: from localhost.localdomain ([151.57.87.193])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbe00df154sm157625515e9.14.2026.12.04.02.28.07
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 04 Dec 2026 02:28:08 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: [RFC PATCH v2 1/3] iommu/rockchip: Report the reserved regions from
+ the devicetree
+Date: Fri,  4 Dec 2026 11:27:51 +0100
+Message-ID: <20261204102757.47697-2-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204102757.47697-1-pavone.lawyer@gmail.com>
+References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,95 +100,86 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NAK unfortunately - Yuho Choi actually sent out an identical patch to
-this one hour before this, sorry about that!
+The driver has no .get_resv_regions callback, so the iommu core ignores
+a reserved-memory node that lists a device in "iommu-addresses". A
+bootloader framebuffer that the VOP still scans out is then not mapped
+in the default domain, and the VOP MMU faults on it.
 
-On Sun, 2026-11-29 at 06:00 +0000, Jaeyeong Lee wrote:
-> pci_get_domain_bus_and_slot() returns a referenced PCI device. The
-> nForce arbitration and clock paths pass that device directly to
-> pci_read_config_dword(), losing the pointer and leaking one reference
-> on every invocation.
->=20
-> Keep the bridge pointer and drop the temporary reference after each
-> configuration-space read.
->=20
-> Fixes: 2fa6d6cdaf283c05 ("drm/nouveau: deprecate
-> pci_get_bus_and_slot()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-> ---
-> =C2=A0drivers/gpu/drm/nouveau/dispnv04/arb.c |=C2=A0 6 ++++--
-> =C2=A0drivers/gpu/drm/nouveau/dispnv04/hw.c=C2=A0 | 13 +++++++++----
-> =C2=A02 files changed, 13 insertions(+), 6 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> index 1d3542d60..15859ec5a 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> @@ -209,11 +209,13 @@ nv04_update_arb(struct drm_device *dev, int
-> VClk, int bpp,
-> =C2=A0	sim_data.two_heads =3D nv_two_heads(dev);
-> =C2=A0	if ((pdev->device & 0xffff) =3D=3D 0x01a0 /*CHIPSET_NFORCE*/ ||
-> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0xffff) =3D=3D 0x01f0 /*CHIPSET=
-_NFORCE2*/) {
-> +		struct pci_dev *bridge;
-> =C2=A0		uint32_t type;
-> =C2=A0		int domain =3D pci_domain_nr(pdev->bus);
-> =C2=A0
-> -
-> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 1),
-> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x7c, &type);
-> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 1);
-> +		pci_read_config_dword(bridge, 0x7c, &type);
-> +		pci_dev_put(bridge);
-> =C2=A0
-> =C2=A0		sim_data.memory_type =3D (type >> 12) & 1;
-> =C2=A0		sim_data.memory_width =3D 64;
-> diff --git a/drivers/gpu/drm/nouveau/dispnv04/hw.c
-> b/drivers/gpu/drm/nouveau/dispnv04/hw.c
-> index 8b376f9c8..4b29b77ba 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv04/hw.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv04/hw.c
-> @@ -223,9 +223,12 @@ nouveau_hw_get_clock(struct drm_device *dev,
-> enum nvbios_pll_type plltype)
-> =C2=A0
-> =C2=A0	if (plltype =3D=3D PLL_MEMORY &&
-> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0x0ff0) =3D=3D CHIPSET_NFORCE) =
-{
-> +		struct pci_dev *bridge;
-> =C2=A0		uint32_t mpllP;
-> -
-> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 3),
-> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x6c, &mpllP);
-> +
-> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 3);
-> +		pci_read_config_dword(bridge, 0x6c, &mpllP);
-> +		pci_dev_put(bridge);
-> =C2=A0		mpllP =3D (mpllP >> 8) & 0xf;
-> =C2=A0		if (!mpllP)
-> =C2=A0			mpllP =3D 4;
-> @@ -234,10 +237,12 @@ nouveau_hw_get_clock(struct drm_device *dev,
-> enum nvbios_pll_type plltype)
-> =C2=A0	} else
-> =C2=A0	if (plltype =3D=3D PLL_MEMORY &&
-> =C2=A0	=C2=A0=C2=A0=C2=A0 (pdev->device & 0xff0) =3D=3D CHIPSET_NFORCE2) =
-{
-> +		struct pci_dev *bridge;
-> =C2=A0		uint32_t clock;
-> =C2=A0
-> -
-> 		pci_read_config_dword(pci_get_domain_bus_and_slot(domain, 0, 5),
-> -				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x4c, &clock);
-> +		bridge =3D pci_get_domain_bus_and_slot(domain, 0, 5);
-> +		pci_read_config_dword(bridge, 0x4c, &clock);
-> +		pci_dev_put(bridge);
-> =C2=A0		return clock / 1000;
-> =C2=A0	}
-> =C2=A0
+Report the regions with of_iommu_get_resv_regions(). It is called
+directly, not through iommu_dma_get_resv_regions(), so that the DRM
+driver can read the regions on 32-bit ARM too.
+
+The IOVA space is 32 bits wide and the page table index would wrap a
+higher address. So drop a direct region that does not fit, with a
+warning, clip a reserved one that crosses 4 GiB and drop one above it.
+Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+---
+ drivers/iommu/rockchip-iommu.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 1fa3110b142ad..2df71a3e62e2e 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -20,6 +20,7 @@
+ #include <linux/mm.h>
+ #include <linux/init.h>
+ #include <linux/of.h>
++#include <linux/of_iommu.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -1198,12 +1199,43 @@ static int rk_iommu_of_xlate(struct device *dev,
+ 	return 0;
+ }
+ 
++static void rk_iommu_get_resv_regions(struct device *dev,
++				      struct list_head *head)
++{
++	struct iommu_resv_region *region, *next;
++	LIST_HEAD(regions);
++	LIST_HEAD(drop);
++
++	of_iommu_get_resv_regions(dev, &regions);
++
++	/* The IOVA is 32 bits wide, see rk_iova_dte_index() */
++	list_for_each_entry_safe(region, next, &regions, list) {
++		if (region->start <= DMA_BIT_MASK(32) &&
++		    region->length - 1 <= DMA_BIT_MASK(32) - region->start)
++			continue;
++
++		if (region->type == IOMMU_RESV_RESERVED &&
++		    region->start <= DMA_BIT_MASK(32)) {
++			region->length = DMA_BIT_MASK(32) - region->start + 1;
++			continue;
++		}
++
++		dev_warn_ratelimited(dev, "ignoring reserved region %pa+%#zx beyond 4 GiB\n",
++				     &region->start, region->length);
++		list_move_tail(&region->list, &drop);
++	}
++
++	iommu_put_resv_regions(dev, &drop);
++	list_splice_tail(&regions, head);
++}
++
+ static const struct iommu_ops rk_iommu_ops = {
+ 	.identity_domain = &rk_identity_domain,
+ 	.domain_alloc_paging = rk_iommu_domain_alloc_paging,
+ 	.probe_device = rk_iommu_probe_device,
+ 	.release_device = rk_iommu_release_device,
+ 	.device_group = generic_single_device_group,
++	.get_resv_regions = rk_iommu_get_resv_regions,
+ 	.of_xlate = rk_iommu_of_xlate,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	= rk_iommu_attach_device,
+-- 
+2.54.0
+
