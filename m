@@ -2,69 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBDC606A330
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1496F606A330
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EB6YnEzq
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YowePsds
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8073010E672;
-	Fri,  4 Dec 2026 11:57:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDB3610E3DF;
- Fri,  4 Dec 2026 11:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796385438; x=1827921438;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=ZlspvSW2E3AwkGdRWJkmuGlQBuy4eRZZCIvGWCInxgI=;
- b=EB6YnEzqOz1rBF0STYLRrKwMOvTVfgARHd2co46/U6N89C8SmkLpENi3
- Eb/qY5bc/wKFjxGovq0IKxDFhr2xcuTF9GJpP1tGSm7wUiWPXJR6Nyzm0
- CmmtFA2QiPuOhSzwOJgkvnXKwE8/9dWl5+iGLjB68p8exbexJ9DFE+ROc
- SNOIR2cHX0LMtgVG2Kt3BrqDOGV5c2EhBCkClFdCYX1bqF0JxYHDmZ++T
- d3yl891Yw51puGWDR3gbdW2AQJg3WyYWNTm+35H1gpXLTKh56bxt+4Qtx
- ijtY7/oo8Lxuu74CuvLqERMuRGj4szdrHKimbDTzyqywuaiO/xNiHNI+h w==;
-X-CSE-ConnectionGUID: uMOt+UxJRSa6h9eH2psIQw==
-X-CSE-MsgGUID: aiCOVY71Tau+HTlUWmqX6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5376379"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5376379"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 03:57:17 -0800
-X-CSE-ConnectionGUID: Gx3937ClR/OusBJjvpnbMA==
-X-CSE-MsgGUID: Ia2u4cr4Tma4w61aBS270g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14256998"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.245.12])
- ([10.245.245.12])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 03:57:15 -0800
-Message-ID: <e2eb7532-e10b-4b39-b7d4-b0a8542d371e@intel.com>
-Date: Fri, 4 Dec 2026 11:57:12 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7DCF410E67F;
+	Fri,  4 Dec 2026 12:00:53 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 7985210E67F
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:00:47 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 47AB314BF;
+ Fri,  4 Dec 2026 04:00:44 -0800 (PST)
+Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id
+ 224053F632; Fri,  4 Dec 2026 04:00:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796385647; bh=+xWzmwsSpCz6RlMSw+cshEkFCXfb9mZDm3Sguk41iu4=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=YowePsdsX9PCf1aj2XUidwvecK2wNLZiB4L+Wq9mxSSRO4Vw0Kwf9WVoIZA9mt+xU
+ fa+vESkVFrX4tMBmepA5JUWrWPIEfBJC7Yy7Hy9B7N4n4a4sJY5EbwA0jDpPAVAILF
+ CqeX/e2fXplucXAIQcLE1uIoOIxN2qwnlm/O94fI=
+Message-ID: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+Date: Fri, 4 Dec 2026 12:00:40 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 28/35] drm/xe: Use IOVA-based DMA mapping for eligible
- tt BOs
-To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-29-matthew.brost@intel.com>
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
+ <20261204102757.47697-4-pavone.lawyer@gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
 Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261203202352.4153159-29-matthew.brost@intel.com>
+In-Reply-To: <20261204102757.47697-4-pavone.lawyer@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,656 +62,340 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03/12/2026 20:23, Matthew Brost wrote:
-> Add support for mapping a ttm_tt's pages using the IOVA-based DMA API
-> (dma_iova_try_alloc()/link()/sync()/unlink()/free()) as an alternative
-> to the scatter-gather list. An IOVA mapping is a single contiguous DMA
-> range, which is cheaper to walk and program than an sg list.
+On 2026-12-04 10:27 am, Francesco Saverio Pavone wrote:
+> The driver attaches the VOPs to its own IOMMU domain. A framebuffer
+> left scanning out by the bootloader has no mapping there, and the VOP
+> faults on it until the first new frame is latched.
 > 
-> Whether the IOVA API can be used depends on the IOMMU mode, so
-> eligibility is decided once per tt at xe_ttm_tt_create() time and
-> recorded in struct xe_ttm_tt::iova_eligible. To keep the scope limited,
-> only device BOs that are neither GGTT-mapped nor pinned
-> (XE_BO_FLAG_PINNED) are eligible: dma-buf imports manage their own
-> mapping, GGTT BOs are mostly pinned kernel BOs, and pinned BOs are not
-> evicted by xe_bo_pci_dev_remove_all(), so their IOVA state could
-> outlive the device's IOMMU group on hot-unplug.
+> Collect the reserved regions of each VOP at bind. Before any VOP is
+> attached, merge overlapping regions, keep the result out of the drm_mm,
+> rounded out to whole IOMMU pages, so that no GEM object gets those
+> addresses, and map the direct ones 1:1 in the DRM domain, with the same
+> rounding as the iommu core.
 > 
-> The IOVA reservation is taken when the tt is DMA mapped and released
-> when it is unmapped, so it never outlives the device. xe_tt_map() calls
-> xe_tt_iova_reserve(), which allocates the range with
-> dma_iova_try_alloc() and sets xe_ttm_tt::use_iova, then
-> xe_tt_map_iova() links the tt pages (one folio at a time) and syncs the
-> IOTLB. xe_tt_unmap_iova() destroys both the mapping and the reservation.
-> If dma_iova_try_alloc() fails, the tt transparently falls back to the sg
-> list, which remains the default. xe_tt_map()/xe_tt_unmap() dispatch
-> between the IOVA and sg backends, and xe_bo_dma_unmap_pinned() learns
-> about the IOVA case.
-> 
-> Consumers that walked the sg list via xe_res_first_sg(xe_bo_sg()),
-> including xe_ggtt_map_bo(), now go through the new xe_res_first_tt()
-> helper, which initializes either an IOVA cursor (xe_res_first_iova()) or
-> an sg cursor depending on the tt's mapping mode.
-> 
-> v4:
->   - Shuffle around dma_iova_try_iova/link/sync/unlink/free to be unplug
->     safe (Auld)
-> v5:
->   - Reword commit message (Sashiko)
->   - Rebase on 3 unrelated fixes flagged by Sashiko
-> 
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> A direct region outside the aperture, or overlapping one with a
+> different prot, is not mapped, with a warning. The mappings stay until
+> the domain is freed, because the driver does not know when the old
+> buffer is read for the last time.
+
+Surely a bootsplash screen should be described by a simple-framebuffer 
+device, and that the standard DRM mechanisms used to take over from that?
+
+If you reach the point of creating private abstractions of entire IOMMU 
+API concepts inside a DRM driver, you should probably stop and think 
+"Why aren't other drivers doing this?"
+
+Thanks,
+Robin.
+
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 > ---
->   drivers/gpu/drm/xe/tests/xe_migrate.c |   6 +-
->   drivers/gpu/drm/xe/xe_bo.c            | 323 ++++++++++++++++++++++++--
->   drivers/gpu/drm/xe/xe_bo.h            |  18 +-
->   drivers/gpu/drm/xe/xe_ggtt.c          |   2 +-
->   drivers/gpu/drm/xe/xe_migrate.c       |  14 +-
->   drivers/gpu/drm/xe/xe_pt.c            |   2 +-
->   6 files changed, 323 insertions(+), 42 deletions(-)
+>   drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 227 ++++++++++++++++++++
+>   drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   6 +
+>   2 files changed, 233 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
-> index eba991e28af0..045629c6d6da 100644
-> --- a/drivers/gpu/drm/xe/tests/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
-> @@ -255,7 +255,7 @@ static void xe_migrate_sanity_test(struct xe_migrate *m, struct kunit *test,
->   	if (xe_bo_is_vram(pt))
->   		xe_res_first(pt->ttm.resource, 0, xe_bo_size(pt), &src_it);
->   	else
-> -		xe_res_first_sg(xe_bo_sg(pt), 0, xe_bo_size(pt), &src_it);
-> +		xe_res_first_tt(pt->ttm.ttm, 0, xe_bo_size(pt), &src_it);
->   
->   	emit_pte(m, bb, NUM_KERNEL_PDE - 1, xe_bo_is_vram(pt), false,
->   		 &src_it, XE_PAGE_SIZE, pt->ttm.resource);
-> @@ -387,12 +387,12 @@ static struct dma_fence *blt_copy(struct xe_tile *tile,
->   	bool dst_is_vram = mem_type_is_vram(dst->mem_type);
->   
->   	if (!src_is_vram)
-> -		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-> +		xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
->   	else
->   		xe_res_first(src, 0, size, &src_it);
->   
->   	if (!dst_is_vram)
-> -		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-> +		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
->   	else
->   		xe_res_first(dst, 0, size, &dst_it);
->   
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 8549a3157716..06922c386c28 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -6,6 +6,8 @@
->   #include "xe_bo.h"
->   
->   #include <linux/dma-buf.h>
-> +#include <linux/dma-mapping.h>
-> +#include <linux/iommu-dma.h>
->   #include <linux/nodemask.h>
->   #include <linux/nospec.h>
->   
-> @@ -17,6 +19,7 @@
->   #include <drm/ttm/ttm_backup.h>
->   #include <drm/ttm/ttm_device.h>
->   #include <drm/ttm/ttm_placement.h>
-> +#include <drm/ttm/ttm_pool.h>
->   #include <drm/ttm/ttm_tt.h>
->   #include <uapi/drm/xe_drm.h>
->   
-> @@ -442,6 +445,40 @@ struct xe_ttm_tt {
->   	struct ttm_tt ttm;
->   	struct sg_table sgt;
->   	struct sg_table *sg;
-> +	/**
-> +	 * @iova: IOVA state describing the single contiguous IOVA mapping of
-> +	 * the tt pages. Only valid when @use_iova is true.
-> +	 */
-> +	struct dma_iova_state iova;
-> +	/**
-> +	 * @iova_eligible: Whether this tt may use the IOVA-based DMA API
-> +	 * instead of a scatter-gather list. A policy decision taken once at tt
-> +	 * creation time and stable for the lifetime of the tt.
-> +	 */
-> +	bool iova_eligible;
-> +	/**
-> +	 * @use_iova: Whether this tt currently holds an IOVA reservation and
-> +	 * is therefore DMA mapped using the IOVA-based DMA API instead of a
-> +	 * scatter-gather list. The reservation is taken when the tt is DMA
-> +	 * mapped and released when it is unmapped, so that it never outlives
-> +	 * the device's IOMMU domain (see xe_bo_pci_dev_remove_all()).
-> +	 */
-> +	bool use_iova;
-> +	/**
-> +	 * @iova_linked: Whether the tt pages are currently linked into the
-> +	 * IOVA mapping. Only meaningful when @use_iova is true.
-> +	 */
-> +	bool iova_linked;
-> +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> +	/**
-> +	 * @iova_dma_pages: Per-order count of DMA-mapped pages this tt
-> +	 * accounted into xe->mem.dma_mapped_pages[] for its IOVA mapping,
-> +	 * recorded at link time so the unlink can apply an exactly matching
-> +	 * decrement without re-walking tt->pages (which TTM may mutate, e.g.
-> +	 * during defrag). Counter ownership stays isolated in xe_bo.c.
-> +	 */
-> +	unsigned long iova_dma_pages[NR_PAGE_ORDERS];
-> +#endif
->   	/** @purgeable: Whether the content of the pages of @ttm is purgeable. */
->   	bool purgeable;
->   };
-> @@ -490,6 +527,52 @@ static void xe_tt_account_dma_pages(struct xe_device *xe,
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> index ba417f7e9e474..95eebd2d3e060 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> @@ -13,6 +13,7 @@
+>   #include <linux/module.h>
+>   #include <linux/of_graph.h>
+>   #include <linux/of_platform.h>
+> +#include <linux/overflow.h>
+>   #include <linux/component.h>
+>   #include <linux/console.h>
+>   #include <linux/iommu.h>
+> @@ -88,6 +89,224 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+>   	iommu_detach_device(private->domain, dev);
 >   }
->   #endif
 >   
-> +/*
-> + * xe_tt_account_iova_add - account one freshly linked IOVA folio
-> + * @xe: the xe device
-> + * @xe_tt: the xe_ttm_tt being mapped
-> + * @order: page order of the linked folio
-> + *
-> + * Add the folio's 2^order pages to xe->mem.dma_mapped_pages[order] and record
-> + * the same amount in @xe_tt so xe_tt_unaccount_iova() can later subtract an
-> + * exactly matching count without re-walking tt->pages.
-> + */
-> +#if IS_ENABLED(CONFIG_DEBUG_FS)
-> +static void xe_tt_account_iova_add(struct xe_device *xe,
-> +				   struct xe_ttm_tt *xe_tt, unsigned int order)
-> +{
-> +	unsigned long chunk = 1UL << order;
+> +struct rockchip_drm_resv {
+> +	struct list_head list;
+> +	u64 start;
+> +	u64 length;
+> +	int prot;
+> +	bool direct;
+> +};
 > +
-> +	xe_tt->iova_dma_pages[order] += chunk;
-> +	atomic_long_add(chunk, &xe->mem.dma_mapped_pages[order]);
+> +/* A merged range, kept out of the drm_mm or mapped 1:1 */
+> +struct rockchip_drm_range {
+> +	struct list_head list;
+> +	struct drm_mm_node node;
+> +	u64 start;
+> +	u64 end;
+> +	int prot;
+> +	bool mapped;
+> +};
+> +
+> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
+> +					      struct device *dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_resv_region *region;
+> +	struct rockchip_drm_resv *resv;
+> +	LIST_HEAD(regions);
+> +
+> +	iommu_get_resv_regions(dev, &regions);
+> +
+> +	list_for_each_entry(region, &regions, list) {
+> +		if (region->type != IOMMU_RESV_DIRECT &&
+> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE &&
+> +		    region->type != IOMMU_RESV_RESERVED)
+> +			continue;
+> +
+> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
+> +		if (!resv) {
+> +			drm_warn(drm_dev, "cannot record the reserved regions of %s\n",
+> +				 dev_name(dev));
+> +			break;
+> +		}
+> +
+> +		resv->start = region->start;
+> +		resv->length = region->length;
+> +		resv->prot = region->prot;
+> +		resv->direct = region->type != IOMMU_RESV_RESERVED;
+> +		list_add_tail(&resv->list, &private->resv_list);
+> +	}
+> +
+> +	iommu_put_resv_regions(dev, &regions);
 > +}
 > +
-> +static void xe_tt_unaccount_iova(struct xe_device *xe,
-> +				 struct xe_ttm_tt *xe_tt)
+> +/*
+> + * The range kept out of the drm_mm is rounded out, so that no partly
+> + * reserved page is handed out. The range mapped for a direct region is
+> + * rounded like iommu_create_device_direct_mappings() does, so that it gets
+> + * the same mapping as in the default domain; it may be empty.
+> + */
+> +static int rockchip_drm_resv_range(const struct rockchip_drm_resv *resv,
+> +				   u64 pgsz, u64 *start, u64 *end,
+> +				   u64 *map_start)
 > +{
-> +	unsigned int order;
+> +	u64 end_excl;
 > +
-> +	for (order = 0; order < NR_PAGE_ORDERS; order++) {
-> +		unsigned long pages = xe_tt->iova_dma_pages[order];
+> +	if (check_add_overflow(resv->start, resv->length, &end_excl))
+> +		return -EOVERFLOW;
 > +
-> +		if (pages) {
-> +			atomic_long_sub(pages, &xe->mem.dma_mapped_pages[order]);
-> +			xe_tt->iova_dma_pages[order] = 0;
+> +	*start = ALIGN_DOWN(resv->start, pgsz);
+> +	*end = ALIGN(end_excl, pgsz);
+> +	if (*end < end_excl)
+> +		return -EOVERFLOW;
+> +	if (*start >= *end)
+> +		return -EINVAL;
+> +
+> +	*map_start = ALIGN(resv->start, pgsz);
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Add [start, end) to a sorted list of disjoint ranges, merging it with the
+> + * ranges of the same prot that it overlaps or touches. An overlap with a
+> + * range of another prot is refused.
+> + */
+> +static int rockchip_drm_add_range(struct list_head *head, u64 start, u64 end,
+> +				  int prot)
+> +{
+> +	struct rockchip_drm_range *range, *tmp, *new;
+> +	struct list_head *pos = head;
+> +
+> +	list_for_each_entry(range, head, list)
+> +		if (range->prot != prot && range->start < end &&
+> +		    start < range->end)
+> +			return -EBUSY;
+> +
+> +	new = kzalloc_obj(*new);
+> +	if (!new)
+> +		return -ENOMEM;
+> +
+> +	list_for_each_entry_safe(range, tmp, head, list) {
+> +		if (range->end < start ||
+> +		    (range->end == start && range->prot != prot)) {
+> +			pos = &range->list;
+> +			continue;
 > +		}
+> +		if (range->start > end ||
+> +		    (range->start == end && range->prot != prot))
+> +			break;
+> +
+> +		start = min(start, range->start);
+> +		end = max(end, range->end);
+> +		list_del(&range->list);
+> +		kfree(range);
+> +	}
+> +
+> +	new->start = start;
+> +	new->end = end;
+> +	new->prot = prot;
+> +	list_add(&new->list, pos);
+> +
+> +	return 0;
+> +}
+> +
+> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
+> +{
+> +	struct rockchip_drm_range *range, *tmp;
+> +
+> +	list_for_each_entry_safe(range, tmp, &private->resv_maps, list) {
+> +		if (range->mapped)
+> +			iommu_unmap(private->domain, range->start,
+> +				    range->end - range->start);
+> +		list_del(&range->list);
+> +		kfree(range);
+> +	}
+> +
+> +	list_for_each_entry_safe(range, tmp, &private->resv_holes, list) {
+> +		if (drm_mm_node_allocated(&range->node))
+> +			drm_mm_remove_node(&range->node);
+> +		list_del(&range->list);
+> +		kfree(range);
 > +	}
 > +}
-> +#else
-> +static void xe_tt_account_iova_add(struct xe_device *xe,
-> +				   struct xe_ttm_tt *xe_tt, unsigned int order)
-> +{
-> +}
-> +
-> +static void xe_tt_unaccount_iova(struct xe_device *xe,
-> +				 struct xe_ttm_tt *xe_tt)
-> +{
-> +}
-> +#endif
-> +
->   static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
->   {
->   	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> @@ -536,28 +619,197 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
->   	}
->   }
->   
-> -struct sg_table *xe_bo_sg(struct xe_bo *bo)
-> +/*
-> + * xe_tt_iova_reserve - Reserve the IOVA range backing a tt's DMA mapping.
-> + *
-> + * The reservation is taken when the tt is DMA mapped rather than when it is
-> + * created, so that it is always released by xe_tt_unmap_iova() while the
-> + * device's IOMMU domain is still alive. A tt whose reservation outlived
-> + * pci device removal would hit a NULL iommu group in dma_iova_free().
-> + *
-> + * Return: true if @xe_tt holds a reservation on return, false if the caller
-> + * should fall back to the scatter-gather path.
-> + */
-> +static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
->   {
-> -	struct ttm_tt *tt = bo->ttm.ttm;
->   	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
->   
-> -	return xe_tt->sg;
-> +	if (xe_tt->use_iova)
-> +		return true;
-> +
-> +	if (!xe_tt->iova_eligible)
-> +		return false;
-> +
-> +	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0,
-> +				(size_t)tt->num_pages << PAGE_SHIFT))
-> +		return false;
-> +
-> +	xe_tt->use_iova = true;
-> +	return true;
-> +}
 > +
 > +/*
-> + * xe_tt_map_iova - DMA map a tt using the IOVA-based DMA API.
-> + *
-> + * Link all of the tt's pages into the IOVA range reserved by
-> + * xe_tt_iova_reserve(), one folio at a time, and sync the IOTLB once at the
-> + * end.
+> + * Keep the reserved regions of the VOPs out of the drm_mm, and map the
+> + * direct ones 1:1, for as long as the domain exists.
 > + */
-> +static int xe_tt_map_iova(struct xe_device *xe, struct ttm_tt *tt)
+> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
 > +{
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +	struct device *dev = xe->drm.dev;
-> +	unsigned long num_pages = tt->num_pages;
-> +	unsigned long i = 0;
-> +	size_t mapped = 0;
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
+> +	u64 pgsz = 1ULL << __ffs(private->domain->pgsize_bitmap);
+> +	struct rockchip_drm_range *range;
+> +	struct rockchip_drm_resv *resv;
+> +	u64 start, end, map_start;
 > +	int ret;
 > +
-> +	if (xe_tt->iova_linked)
-> +		return 0;
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		ret = rockchip_drm_resv_range(resv, pgsz, &start, &end,
+> +					      &map_start);
+> +		if (!ret)
+> +			ret = rockchip_drm_add_range(&private->resv_holes,
+> +						     start, end, 0);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "ignoring reserved region %#llx+%#llx: %d\n",
+> +				 resv->start, resv->length, ret);
+> +			continue;
+> +		}
 > +
-> +	while (i < num_pages) {
-> +		struct page *page = tt->pages[i];
-> +		unsigned int order = ttm_pool_page_order_nodma(page);
-> +		size_t len = PAGE_SIZE << order;
+> +		if (!resv->direct || map_start >= end)
+> +			continue;
 > +
-> +		ret = dma_iova_link(dev, &xe_tt->iova, page_to_phys(page),
-> +				    mapped, len, DMA_BIDIRECTIONAL,
-> +				    DMA_ATTR_SKIP_CPU_SYNC);
+> +		ret = rockchip_drm_add_range(&private->resv_maps, map_start,
+> +					     end, resv->prot);
 > +		if (ret)
-> +			goto err_unlink;
-> +
-> +		xe_tt_account_iova_add(xe, xe_tt, order);
-> +		mapped += len;
-> +		i += 1UL << order;
+> +			drm_warn(drm_dev, "reserved region %#llx+%#llx not mapped: %d\n",
+> +				 resv->start, resv->length, ret);
 > +	}
 > +
-> +	ret = dma_iova_sync(dev, &xe_tt->iova, 0, mapped);
-> +	if (ret)
-> +		goto err_unlink;
+> +	list_for_each_entry(range, &private->resv_holes, list) {
+> +		start = max(range->start, geometry->aperture_start);
+> +		end = min(range->end - 1, geometry->aperture_end);
+> +		if (start > end)
+> +			continue;
 > +
-> +	xe_tt->iova_linked = true;
-> +	return 0;
-> +
-> +err_unlink:
-> +	if (mapped) {
-> +		dma_iova_unlink(dev, &xe_tt->iova, 0, mapped,
-> +				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-> +		xe_tt_unaccount_iova(xe, xe_tt);
-> +	}
-> +	/*
-> +	 * Drop the reservation as well: a failed map leaves no DMA mapping
-> +	 * behind, and the reservation must not outlive the device's IOMMU
-> +	 * domain on a teardown path that never calls xe_tt_unmap().
-> +	 */
-> +	dma_iova_free(dev, &xe_tt->iova);
-> +	xe_tt->use_iova = false;
-> +	return ret;
-> +}
-> +
-> +/*
-> + * xe_tt_unmap_iova - Unlink a tt's pages and release its IOVA reservation.
-> + *
-> + * Both the mapping and the reservation are torn down here so that no IOMMU
-> + * state survives beyond the tt's DMA mapping. The eviction performed by
-> + * xe_bo_pci_dev_remove_all() therefore drains every reservation while the
-> + * device is still bound to its IOMMU domain.
-> + */
-> +static void xe_tt_unmap_iova(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	if (!xe_tt->use_iova)
-> +		return;
-> +
-> +	if (xe_tt->iova_linked) {
-> +		/*
-> +		 * Unmap with attrs 0 (matching the sg unmap path) so that the
-> +		 * CPU copy-back sync is performed for non-coherent or bounced
-> +		 * (SWIOTLB) mappings, even though the link was done with
-> +		 * DMA_ATTR_SKIP_CPU_SYNC.
-> +		 */
-> +		dma_iova_destroy(xe->drm.dev, &xe_tt->iova,
-> +				 dma_iova_size(&xe_tt->iova),
-> +				 DMA_BIDIRECTIONAL, 0);
-> +		xe_tt_unaccount_iova(xe, xe_tt);
-> +		xe_tt->iova_linked = false;
-> +	} else {
-> +		dma_iova_free(xe->drm.dev, &xe_tt->iova);
+> +		range->node.start = start;
+> +		range->node.size = end - start + 1;
+> +		ret = drm_mm_reserve_node(&private->mm, &range->node);
+> +		if (ret)
+> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
+> +				 start, end, ret);
 > +	}
 > +
-> +	xe_tt->use_iova = false;
+> +	list_for_each_entry(range, &private->resv_maps, list) {
+> +		start = range->start;
+> +		end = range->end;
+> +		if (start < geometry->aperture_start ||
+> +		    end - 1 > geometry->aperture_end) {
+> +			drm_warn(drm_dev,
+> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +		if (end - start > SIZE_MAX) {
+> +			drm_warn(drm_dev, "reserved region [%#llx-%#llx] is too large to map\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +
+> +		ret = iommu_map(private->domain, start, start, end - start,
+> +				range->prot, GFP_KERNEL);
+> +		if (ret)
+> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +		else
+> +			range->mapped = true;
+> +	}
 > +}
 > +
-> +/*
-> + * xe_tt_map - DMA map a tt, using IOVA when available and sg otherwise.
-> + */
-> +static int xe_tt_map(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	/*
-> +	 * An already sg-mapped tt keeps its sg mapping: taking an IOVA
-> +	 * reservation here would establish a second, redundant mapping.
-> +	 */
-> +	if (!xe_tt->sg && xe_tt_iova_reserve(xe, tt))
-> +		return xe_tt_map_iova(xe, tt);
-> +
-> +	return xe_tt_map_sg(xe, tt);
-> +}
-> +
-> +/*
-> + * xe_tt_unmap - Undo xe_tt_map().
-> + */
-> +static void xe_tt_unmap(struct xe_device *xe, struct ttm_tt *tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	if (xe_tt->use_iova)
-> +		xe_tt_unmap_iova(xe, tt);
-> +	else
-> +		xe_tt_unmap_sg(xe, tt);
->   }
->   
->   /**
-> - * xe_tt_sg() - Return the DMA scatter-gather table backing a ttm_tt.
-> - * @tt: The ttm_tt to query.
-> + * xe_res_first_tt() - Initialize a resource cursor over a ttm_tt's DMA mapping.
-> + * @tt: The ttm_tt to walk.
-> + * @start: Start of the range, in bytes.
-> + * @size: Size of the range, in bytes.
-> + * @cur: The cursor to initialize.
->    *
-> - * Like xe_bo_sg(), but takes the ttm_tt directly. Used by the defrag copy
-> - * path which needs the old (source) tt's sg table without a backing xe_bo.
-> + * Initialize @cur to walk the DMA addresses backing @tt, transparently
-> + * handling both the IOVA-based mapping (single contiguous range) and the
-> + * scatter-gather list fallback.
-> + */
-> +void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-> +		     struct xe_res_cursor *cur)
-> +{
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +
-> +	if (xe_tt->use_iova)
-> +		xe_res_first_iova(&xe_tt->iova, start, size, cur);
-> +	else
-> +		xe_res_first_sg(xe_tt->sg, start, size, cur);
-> +}
-> +
-> +/**
-> + * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-> + * @bo: the BO to check (must have a valid tt mapping, i.e. !xe_bo_is_vram())
-> + * @len: required contiguous length in bytes
->    *
-> - * Return: The sg table, or NULL if the tt is not currently mapped.
-> + * Returns true if the first @len bytes of the BO are mapped to a contiguous
-> + * DMA address range. An IOVA-mapped tt is a single contiguous range by
-> + * construction, so only the sg fallback has to be walked.
->    */
-> -struct sg_table *xe_tt_sg(struct ttm_tt *tt)
-> +bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
+>   void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>   				  struct device *dev)
 >   {
-> +	struct ttm_tt *tt = bo->ttm.ttm;
->   	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
+> @@ -100,6 +319,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
 >   
-> -	return xe_tt->sg;
-> +	if (xe_tt->use_iova)
-> +		return xe_tt->iova_linked && xe_bo_size(bo) >= len;
+>   	if (!IS_ERR(private->iommu_dev))
+>   		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
 > +
-> +	return drm_prime_get_contiguous_size(xe_tt->sg) >= len;
+> +	if (device_iommu_mapped(dev))
+> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
 >   }
 >   
->   /*
-> @@ -772,6 +1024,30 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
->   		}
->   	}
+>   static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+> @@ -127,6 +349,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+>   		  start, end);
+>   	drm_mm_init(&private->mm, start, end - start + 1);
+>   	mutex_init(&private->mm_lock);
+> +	rockchip_drm_map_resv_regions(drm_dev);
 >   
-> +	/*
-> +	 * Eligible BOs are DMA mapped using the IOVA-based DMA API, which
-> +	 * yields a single contiguous IOVA range instead of a scatter-gather
-> +	 * list. Only evictable device BOs that are not GGTT-mapped qualify:
-> +	 * dma-buf imports manage their own mapping and GGTT bindings are
-> +	 * programmed directly from the sg list.
-> +	 *
-> +	 * Pinned BOs are excluded because they are invisible to the eviction
-> +	 * done by xe_bo_pci_dev_remove_all(): a BO pinned in XE_PL_TT (e.g. a
-> +	 * page table on integrated) keeps its mapping until the BO is
-> +	 * destroyed, which may happen long after the pci device was removed
-> +	 * (an open drm file outliving a hot-unplug). Releasing IOVA state at
-> +	 * that point would dereference a NULL iommu group.
-
-This sounds like pre-existing bug? Whether its IOVA or other api I don't 
-think iommu mappings are meant to survive the pci unplug? I think 
-page-tables not being unmapped was a miss.
-
-Otherwise,
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-
-> +	 *
-> +	 * The IOVA range itself is reserved when the tt is DMA mapped and
-> +	 * released when it is unmapped, so it never outlives the device;
-> +	 * dma_iova_try_alloc() may still fail there, in which case we
-> +	 * transparently fall back to the sg list.
-> +	 */
-> +	xe_tt->iova_eligible = ttm_bo->type != ttm_bo_type_sg &&
-> +		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-> +			       XE_BO_FLAG_PINNED)) &&
-> +		use_dma_iommu(xe->drm.dev);
-> +
->   	return tt;
+>   	return 0;
 >   }
->   
-> @@ -820,7 +1096,7 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
->   	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
+> @@ -138,6 +361,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
+>   	if (!private->domain)
 >   		return;
 >   
-> -	xe_tt_unmap_sg(xe, tt);
-> +	xe_tt_unmap(xe, tt);
->   
->   	ttm_pool_free(&ttm_dev->pool, tt);
->   	xe_ttm_tt_account_subtract(xe, tt);
-> @@ -829,6 +1105,19 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
->   
->   static void xe_ttm_tt_destroy(struct ttm_device *ttm_dev, struct ttm_tt *tt)
->   {
-> +	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> +	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
-> +
-> +	/*
-> +	 * No IOVA state may survive until here: a tt can be destroyed long
-> +	 * after the pci device was removed (e.g. an open drm file outliving a
-> +	 * hot-unplug), at which point the device has no IOMMU domain left and
-> +	 * any dma_iova_*() call would dereference a NULL iommu group. The
-> +	 * reservation is instead released by xe_tt_unmap_iova().
-> +	 */
-> +	xe_assert(xe, !xe_tt->use_iova);
-> +	xe_assert(xe, !xe_tt->iova_linked);
-> +
->   	ttm_tt_fini(tt);
->   	kfree(tt);
+> +	rockchip_drm_unmap_resv_regions(private);
+>   	drm_mm_takedown(&private->mm);
+>   	iommu_domain_free(private->domain);
 >   }
-> @@ -1861,7 +2150,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
->   	/* Bo creation path, moving to system or TT. */
->   	if ((!old_mem && ttm) && !handle_system_ccs) {
->   		if (new_mem->mem_type == XE_PL_TT)
-> -			ret = xe_tt_map_sg(xe, ttm);
-> +			ret = xe_tt_map(xe, ttm);
->   		if (!ret)
->   			ttm_bo_move_null(ttm_bo, new_mem);
->   		goto out;
-> @@ -1901,7 +2190,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
->   		(!ttm && ttm_bo->type == ttm_bo_type_device);
->   
->   	if (new_mem->mem_type == XE_PL_TT) {
-> -		ret = xe_tt_map_sg(xe, ttm);
-> +		ret = xe_tt_map(xe, ttm);
->   		if (ret)
->   			goto out;
->   	}
-> @@ -2091,7 +2380,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
->   		if (IS_VF_CCS_READY(xe))
->   			xe_sriov_vf_ccs_detach_bo(bo);
->   
-> -		xe_tt_unmap_sg(xe, ttm_bo->ttm);
-> +		xe_tt_unmap(xe, ttm_bo->ttm);
+> @@ -170,6 +394,9 @@ static int rockchip_drm_bind(struct device *dev)
 >   	}
 >   
->   	/*
-> @@ -2212,7 +2501,7 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
->   		if (lret)
->   			return lret;
+>   	drm_dev->dev_private = private;
+> +	INIT_LIST_HEAD(&private->resv_list);
+> +	INIT_LIST_HEAD(&private->resv_holes);
+> +	INIT_LIST_HEAD(&private->resv_maps);
 >   
-> -		xe_tt_unmap_sg(xe, bo->ttm);
-> +		xe_tt_unmap(xe, bo->ttm);
->   		ttm_bo_move_null(bo, new_resource);
->   	}
+>   	ret = drmm_mode_config_init(drm_dev);
+>   	if (ret)
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> index 4705dc6b8bd7d..42e0c0de93006 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> @@ -67,12 +67,18 @@ struct rockchip_crtc_state {
+>    * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
+>    * @num_pipe: number of pipes for this device.
+>    * @mm_lock: protect drm_mm on multi-threads.
+> + * @resv_list: reserved regions of the VOPs, as reported by the IOMMU.
+> + * @resv_holes: merged reserved ranges, kept out of @mm.
+> + * @resv_maps: merged direct ranges, mapped 1:1 in @domain.
+>    */
+>   struct rockchip_drm_private {
+>   	struct iommu_domain *domain;
+>   	struct device *iommu_dev;
+>   	struct mutex mm_lock;
+>   	struct drm_mm mm;
+> +	struct list_head resv_list;
+> +	struct list_head resv_holes;
+> +	struct list_head resv_maps;
+>   };
 >   
-> @@ -2647,6 +2936,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
->   					  DMA_BIDIRECTIONAL);
->   			ttm_bo->sg = NULL;
->   			xe_tt->sg = NULL;
-> +		} else if (xe_tt->use_iova) {
-> +			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
->   		} else if (xe_tt->sg) {
->   			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
->   				       &xe_tt->ttm);
-> @@ -4366,7 +4657,7 @@ dma_addr_t __xe_bo_addr(struct xe_bo *bo, u64 offset, size_t page_size)
->   	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
->   		xe_assert(xe, bo->ttm.ttm);
->   
-> -		xe_res_first_sg(xe_bo_sg(bo), page << PAGE_SHIFT,
-> +		xe_res_first_tt(bo->ttm.ttm, page << PAGE_SHIFT,
->   				page_size, &cur);
->   		return xe_res_dma(&cur) + offset;
->   	} else {
-> diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-> index 48298a372e70..871d1aa1425c 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.h
-> +++ b/drivers/gpu/drm/xe/xe_bo.h
-> @@ -573,21 +573,11 @@ void xe_bo_dev_init(struct xe_bo_dev *bo_device);
->   
->   void xe_bo_dev_fini(struct xe_bo_dev *bo_device);
->   
-> -struct sg_table *xe_bo_sg(struct xe_bo *bo);
-> -struct sg_table *xe_tt_sg(struct ttm_tt *tt);
-> +struct xe_res_cursor;
-> +void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-> +		     struct xe_res_cursor *cur);
->   
-> -/**
-> - * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-> - * @bo: the BO to check (must have a valid sg table, i.e. !xe_bo_is_vram())
-> - * @len: required contiguous length in bytes
-> - *
-> - * Returns true if the first @len bytes of the BO are mapped to a contiguous
-> - * DMA address range.
-> - */
-> -static inline bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
-> -{
-> -	return drm_prime_get_contiguous_size(xe_bo_sg(bo)) >= len;
-> -}
-> +bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len);
->   
->   /*
->    * xe_sg_segment_size() - Provides upper limit for sg segment size.
-> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-> index c24b7814c3ab..9c86bd086323 100644
-> --- a/drivers/gpu/drm/xe/xe_ggtt.c
-> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
-> @@ -1012,7 +1012,7 @@ static void xe_ggtt_map_bo(struct xe_ggtt *ggtt, struct xe_ggtt_node *node,
->   	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
->   		xe_assert(xe_bo_device(bo), bo->ttm.ttm);
->   
-> -		for (xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &cur);
-> +		for (xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &cur);
->   		     cur.remaining; xe_res_next(&cur, XE_PAGE_SIZE))
->   			ggtt->pt_ops->ggtt_set_pte(ggtt, end - cur.remaining,
->   						   pte | xe_res_dma(&cur));
-> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-> index 1516985c9387..6f88aa210ec3 100644
-> --- a/drivers/gpu/drm/xe/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/xe_migrate.c
-> @@ -1452,16 +1452,16 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
->   		return ERR_PTR(-EINVAL);
->   
->   	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
-> -		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo), 0, size, &src_it);
-> +		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm, 0, size, &src_it);
->   	else
->   		xe_res_first(src, 0, size, &src_it);
->   	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
-> -		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-> +		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
->   	else
->   		xe_res_first(dst, 0, size, &dst_it);
->   
->   	if (copy_system_ccs)
-> -		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo),
-> +		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm,
->   				xe_bo_ccs_pages_start(src_bo),
->   				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
->   				&ccs_it);
-> @@ -1845,9 +1845,9 @@ int xe_migrate_ccs_rw_copy(struct xe_tile *tile, struct xe_exec_queue *q,
->   
->   	ctx = &xe->sriov.vf.ccs.contexts[read_write];
->   
-> -	xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-> +	xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
->   
-> -	xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
-> +	xe_res_first_tt(src_bo->ttm.ttm, xe_bo_ccs_pages_start(src_bo),
->   			PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
->   			&ccs_it);
->   
-> @@ -2054,7 +2054,7 @@ struct dma_fence *xe_migrate_vram_copy_chunk(struct xe_bo *vram_bo, u64 vram_off
->   	xe_assert(xe, !range_overflows(sysmem_offset, size, (u64)sysmem_bo->ttm.base.size));
->   
->   	xe_res_first(vram, vram_offset, size, &vram_it);
-> -	xe_res_first_sg(xe_bo_sg(sysmem_bo), sysmem_offset, size, &sysmem_it);
-> +	xe_res_first_tt(sysmem_bo->ttm.ttm, sysmem_offset, size, &sysmem_it);
->   
->   	while (size) {
->   		u32 pte_flags = PTE_UPDATE_FLAG_IS_VRAM;
-> @@ -2265,7 +2265,7 @@ struct dma_fence *xe_migrate_clear(struct xe_migrate *m,
->   		clear_only_system_ccs = true;
->   
->   	if (!clear_vram && dst->mem_type != XE_PL_STOLEN)
-> -		xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &src_it);
-> +		xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &src_it);
->   	else
->   		xe_res_first(src, 0, xe_bo_size(bo), &src_it);
->   
-> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-> index 0e0bf428df0f..42b3fb544861 100644
-> --- a/drivers/gpu/drm/xe/xe_pt.c
-> +++ b/drivers/gpu/drm/xe/xe_pt.c
-> @@ -887,7 +887,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
->   			xe_res_first(bo->ttm.resource, xe_vma_bo_offset(vma),
->   				     xe_vma_size(vma), &curs);
->   		else
-> -			xe_res_first_sg(xe_bo_sg(bo), xe_vma_bo_offset(vma),
-> +			xe_res_first_tt(bo->ttm.ttm, xe_vma_bo_offset(vma),
->   					xe_vma_size(vma), &curs);
->   	} else if (!range) {
->   		curs.size = xe_vma_size(vma);
+>   struct rockchip_encoder {
 
