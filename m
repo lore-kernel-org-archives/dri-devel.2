@@ -2,44 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDE0606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB1A606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV8iqo6a
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsjNUvZk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33E2310E1A3;
-	Fri,  4 Dec 2026 06:48:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F111710E1A3
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 06:48:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C9D5E443FD;
- Fri,  4 Dec 2026 06:48:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2B11F00934;
- Fri,  4 Dec 2026 06:48:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796366915;
- bh=18mCg6V7rhfRyLe7GIsrs31cS1lJg6nQLam+lIxG36c=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=AV8iqo6aOLp69SYuFvedCFDLEOusoJH3gNBpvEKL0vzrI58rKc9Fu9PTw3OjocU3M
- dWQVVaV16AuyVSyAG+GXXyI7/2bGMkOJSGLgHQOSzIo/oYBFjpE+KlskWOf/kIdKZ9
- WsNFDYFguaTxC5TmiDKBLNlR/AiZazwnlwHFSxLRxt+GTDuR4LFrx5AxK5aooSheoS
- ZVWgy140ibXHK3Q4KH61/LUCCuve6TOeRWPRMxRkhxQsbcyBZ3rlVDaqi0bxXW1rAT
- qodnRTczN5b7cA8K6jHD9nZWU60IYPdPH/Svv/7q2Z1rlNXaflTBZGVhCPkMcerKUF
- URESgQM+gaJ6w==
-Message-ID: <sashiko-outbox-249247@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: "Francesco Saverio Pavone" <pavone.lawyer@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
-References: <cover.1796334467.git.pavone.lawyer@gmail.com>
- <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:48:35 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F38A112B49;
+	Fri,  4 Dec 2026 06:53:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDC271129CE;
+ Fri,  4 Dec 2026 06:53:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796367210; x=1827903210;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=vkSlctgXOXIsUzmJqJ22DIfeObQ+3yK6RQp4l1aEfhE=;
+ b=hsjNUvZkCn/82vKDQrKp/GQkFSOiQXDO5cAbLl50mcybZQsoyUnRE+fL
+ 844qwD3VPiOm7unex2VR2J5CtGYhCWiPCGD/gXXE4e9a8OGF7NUzNBhet
+ LtuMrx6/yXndHHRX2Q7n71dRRx/lexWjBadX6P6A3AwM1k/pqmKB2j2hi
+ Ta5g7AIC/ZfXaVJjW/P/fvxdJRWxhV+O5dJVhMJKiglfBGIyxLo4ctdvy
+ uTg4mrJLJuwXHWVRPZwg4t8v9GSd0Dc2eI9CVjh2ZTblk2RaJTRuBrEt1
+ G0JcHAKsefiFDDCMS7TCkNcBk8PZd1BKo7v6PFs5yTET1eRb8DyC3FOn4 w==;
+X-CSE-ConnectionGUID: O5x0hKC6QK2g75uE73J+Qw==
+X-CSE-MsgGUID: S2oC9hCfRtexaX2B1mVYkA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5341204"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5341204"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 22:53:29 -0800
+X-CSE-ConnectionGUID: eMdcY8HbQoSlj5prx5n59A==
+X-CSE-MsgGUID: +uUZ4ABfTA6s27+YuyVdfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13917081"
+Received: from varungup-desk.iind.intel.com ([10.190.238.71])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 22:53:27 -0800
+From: Arvind Yadav <arvind.yadav@intel.com>
+To: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, himal.prasad.ghimiray@intel.com
+Subject: [PATCH v2 0/2] Fix invalidated inline DMA mappings in GPUSVM
+Date: Fri,  4 Dec 2026 12:23:16 +0530
+Message-ID: <20261204065318.1785149-1-arvind.yadav@intel.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,71 +63,47 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/rockchip: rockchip_drm_collect_resv_regions() ignores
-  IOMMU_RESV_RESERVED
---
+Invalidation during HMM can leave stale inline DMA state. This skips
+DMA array allocation and makes the mapper use a DMA address as an
+array pointer, causing a KASAN report in the Xe prefetch worker.
 
-commit 7e781ea37d24b597e54bf98cdf417ce94c06861d
-Author: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+  ===================================================================
+  BUG: KASAN: user-memory-access in drm_gpusvm_get_pages+0xe12/0x1380 [drm_gpusvm_helper]
+  Write of size 16 at addr 000000027abfd000 by task kworker/u64:71/693678
+  Workqueue: xe_prefetch_work_queue prefetch_work_func [xe]
 
-drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
 
-This commit collects direct-mapped IOMMU reserved regions from bound VOP
-devices, maps them 1:1 in the DRM IOMMU domain, and reserves their IOVA
-ranges in private->mm.
+Following Matt's suggestion, clear inline DMA state during unmap
+instead of adding another retry after HMM.
 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/dr=
-m/rockchip/rockchip_drm_drv.c
-> index ba417f7e9e474..aed22787c05e2 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> @@ -88,6 +88,121 @@ void rockchip_drm_dma_detach_device(struct drm_device=
- *drm_dev,
+Prepare Xe first by copying inline entries under notifier_lock for
+page-table staging. When an invalidated userptr stages cleared PTEs,
+preserve that state in tile_invalidated at commit.
 
-[ ... ]
+Changes in v2:
+- Clear inline DMA state during unmap instead of retrying after HMM
+  (Matthew Brost).
+- Add the Xe snapshot patch and track cleared PTEs through commit.
+- Update the inline DMA helper's lifetime documentation.
 
-> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
-> +					      struct device *dev)
-> +{
-> +	struct rockchip_drm_private *private =3D drm_dev->dev_private;
-> +	struct iommu_resv_region *region;
-> +	struct rockchip_drm_resv *resv;
-> +	LIST_HEAD(regions);
-> +
-> +	iommu_get_resv_regions(dev, &regions);
-> +
-> +	list_for_each_entry(region, &regions, list) {
-> +		if (region->type !=3D IOMMU_RESV_DIRECT &&
-> +		    region->type !=3D IOMMU_RESV_DIRECT_RELAXABLE)
-> +			continue;
+Arvind Yadav (2):
+  drm/xe: Snapshot inline DMA addresses before staging page tables
+  drm/gpusvm: Clear inline DMA mapping state on unmap
 
-[Severity: Medium]
-Should rockchip_drm_collect_resv_regions() also record IOMMU_RESV_RESERVED
-regions instead of skipping them?
+ drivers/gpu/drm/drm_gpusvm.c     |  5 ++
+ drivers/gpu/drm/xe/xe_pt.c       | 82 ++++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_pt_types.h |  2 +
+ include/drm/drm_gpusvm.h         | 14 +++---
+ 4 files changed, 89 insertions(+), 14 deletions(-)
 
-Commit "iommu/rockchip: Report the reserved regions from the devicetree"
-wires of_iommu_get_resv_regions() into rk_iommu_ops, which emits
-IOMMU_RESV_RESERVED for an iommu-addresses memory-region without a reg
-property.  Dropping those regions leaves them unreserved in private->mm,
-so rockchip_gem_iommu_map() can allocate and map GEM buffer IOVAs inside
-ranges that the IOMMU API contract forbids mapping.
+-- 
+2.43.0
 
-Reserving IOMMU_RESV_RESERVED ranges in private->mm (and removing them on
-teardown) without calling iommu_map() or iommu_unmap() would avoid handing
-out those IOVAs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796334467.gi=
-t.pavone.lawyer@gmail.com?part=3D3
