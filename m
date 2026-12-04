@@ -2,56 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924BC606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:35:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx/enAN5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF72E606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:36:19 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0486F112E4F;
-	Fri,  4 Dec 2026 09:35:47 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 504AA112E37;
- Fri,  4 Dec 2026 09:35:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8EC0D6012A;
- Fri,  4 Dec 2026 09:35:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B3D1F000CE;
- Fri,  4 Dec 2026 09:35:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796376939;
- bh=uV/rGuzvPgVHBznHLjLpLjyVjnjEKKyeoYeRtI5qji8=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=fx/enAN5aSiPycHkBr2op0agtX/6e9H7dLGh2ooUrYLkDnRI+tGh5TkPz/ASF/oQI
- iMzkeMPnuh12jJWiEhBy8XbXT+lHLKF6wUQtOPl737rFCfwPKSog8lfHLzZ7jmak1p
- S9ynFXBIYHbe4ZVWBpVrXIo4XHzGfAzZA5/0nyd6PTwlEVVQHF1honMeoM0DtRdNsB
- MO9dCAUytLHBoh/UkQjN2oRTh8z/aI4AZz1GkGRGoPEwUaa2ESuAe7kZK1WpbLPfAU
- C0W40ohoAUrZCYPDTcTehnez1XwYQuTCztkLvdOmI2OTqFuZlDS4mh+p6UnPkRdBnZ
- 8EOV1m85whxfQ==
-Date: Fri, 4 Dec 2026 10:35:35 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Linus Torvalds <torvalds@linux-foundation.org>,
- Uma Shankar <uma.shankar@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
- maintainership
-Message-ID: <axKJOZiBEbKyIBIO@houat>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48DA2112E3C;
+	Fri,  4 Dec 2026 09:36:14 +0000 (UTC)
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
+ (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+ by gabe.freedesktop.org (Postfix) with ESMTP id F3211112E3C
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:36:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3fMRxyUcAm
+ ed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=; b=F4zSB/i0AzCmRkeJNILUhxQSJC
+ DkhUrj6LHu61fugFDbxtOTUVhDElmcLs6TUE/knPiV/4EBiEmcpEGY4EIQq/1nYP
+ PfjYcaccy2gDwtoTdKRphPev1oGz9j+NPWUnRpVRfG3B00Up/e5uuJbQeSG6pXZl
+ ssC50x8KCa6fzULiA=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+ by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id
+ BLQMCkC2+v+CiRJrxg2LAg--.14895S2; 
+ Fri, 04 Dec 2026 17:36:03 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Bernie Thompson <bernie@plugable.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2 0/2] fbdev: fix udlfb shadow buffer and framebuffer
+ registration
+Date: Fri,  4 Dec 2026 17:35:59 +0800
+Message-Id: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
- protocol="application/pgp-signature"; boundary="57hdj4rumcka3gng"
-Content-Disposition: inline
-In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: BLQMCkC2+v+CiRJrxg2LAg--.14895S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Gw4xpF
+ ZxKay5tr4DGr42vF43CF48tFyrCan7GFyUKFW7tr15tr15ur1jgr1xKryUWFyIkrn7Xr1j
+ 9r1Y9F48GF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+ C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+ 07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+ 15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+ r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
+ 4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
+ Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
+ 0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
+ JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
+ AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5v-e3UUUUU=
+ =
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAADsO
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,98 +67,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series fixes two independent problems in the fbdev paths used by
+the udlfb driver. Both were found while analyzing failures observed on
+a DisplayLink USB adapter; the changes are compile-tested only and no
+hardware testing was performed.
 
---57hdj4rumcka3gng
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
- maintainership
-MIME-Version: 1.0
+Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
+a larger mode while the shadow buffer is disabled or its allocation
+fails. The driver kept the previous, smaller shadow buffer and
+dlfb_render_hline() used it to compare lines of the larger framebuffer.
 
-On Thu, Dec 03, 2026 at 10:40:10PM +0200, Jani Nikula wrote:
-> To break patterns, you have to break patterns.
->=20
-> After 12+ years of drm/i915 maintainership, it's time to move on.
->=20
-> Jani out, Uma in.
+Patch 2 fixes framebuffer registration reporting a failure after the
+framebuffer has already been registered. A failed console takeover is
+not fatal for the framebuffer itself, but drivers treated the error as
+fatal, freed the live fb_info and left a dangling entry in
+registered_fb[]; the next open then dereferenced freed memory.
 
-Thanks a lot for all the work you've been doing over the years, and good
-luck wherever you go next.
+Changes in v2:
+  - Patch 1: publish the new buffers and geometry under
+    dlfb->render_mutex, free the stale shadow buffer directly, and
+    validate damage requests against the installed framebuffer.
+    Patch 2 is unchanged.
 
-And congrats Uma :)
+Based on v7.3.5.
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+YuanZhe Liu (2):
+  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
+  fbdev: fbmem: don't fail registration when fbcon cannot take over
 
-> Fixes: 47f956477dc6 ("MAINTAINERS: Updates for drm/i915")
-> Cc: Linus Torvalds <torvalds@linux-foundation.org>
-> Cc: Uma Shankar <uma.shankar@intel.com>
-> Acked-by: Dave Airlie <airlied@redhat.com>
-> Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
-> Acked-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-> Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Acked-by: Tvrtko Ursulin <tursulin@ursulin.net>
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
->=20
-> ---
->=20
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Hellstr=F6m <thomas.hellstrom@linux.intel.com>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> ---
->  MAINTAINERS | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index eb441f2a371a..941e64018d3b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -13381,8 +13381,8 @@ F:	drivers/mtd/devices/mtd_intel_dg.c
->  F:	include/linux/intel_dg_nvm_aux.h
-> =20
->  INTEL DRM DISPLAY FOR XE AND I915 DRIVERS
-> -M:	Jani Nikula <jani.nikula@linux.intel.com>
->  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
-> +M:	Uma Shankar <uma.shankar@intel.com>
->  L:	intel-gfx@lists.freedesktop.org
->  L:	intel-xe@lists.freedesktop.org
->  S:	Supported
-> @@ -13392,10 +13392,10 @@ F:	drivers/gpu/drm/xe/compat-i915-headers
->  F:	include/drm/intel/
-> =20
->  INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo, Moo=
-restown and derivative)
-> -M:	Jani Nikula <jani.nikula@linux.intel.com>
->  M:	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
->  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
->  M:	Tvrtko Ursulin <tursulin@ursulin.net>
-> +M:	Uma Shankar <uma.shankar@intel.com>
->  L:	intel-gfx@lists.freedesktop.org
->  S:	Supported
->  W:	https://drm.pages.freedesktop.org/intel-docs/
-> --=20
-> 2.47.3
->=20
+ drivers/video/fbdev/core/fbmem.c |  8 +++++-
+ drivers/video/fbdev/udlfb.c      | 45 +++++++++++++++++++++++++-------
+ 2 files changed, 43 insertions(+), 10 deletions(-)
 
---57hdj4rumcka3gng
-Content-Type: application/pgp-signature; name="signature.asc"
+-- 
+2.34.1
 
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxKJXgAKCRAnX84Zoj2+
-dj+NAYCMLoLctjRcMvAPKVwz9nq8fQHgdp8OaKay8OY+8o1+F/072AcqOJesOn7X
-WogeZwsBfi4POGDpCQaim1pYLtlrTlp9Jyy0Duh47oiFLm0iplifB1o82sfx8YSN
-HLbTWmzfLA==
-=gNQQ
------END PGP SIGNATURE-----
-
---57hdj4rumcka3gng--
