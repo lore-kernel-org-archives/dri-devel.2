@@ -2,115 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B88606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:01:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=kjJLpuPF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDED606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:11:05 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77F5C10EB21;
-	Fri,  4 Dec 2026 13:01:23 +0000 (UTC)
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
- [74.125.82.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 93A0B112F58
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:01:17 +0000 (UTC)
-Received: by mail-dy1-f181.google.com with SMTP id
- 5a478bee46e88-3874cf36e63so1189254eec.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 05:01:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ziepe.ca; s=google; t=1796389277; x=1796994077; darn=lists.freedesktop.org; 
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=yd5PEakJaClM1sJLupQknvybx5XemHEAS/Az6KdGVKM=;
- b=kjJLpuPFe6GFhqXUjdipnkjveU2uH5YdLesM35tQXpS/fXB3vB8fGlZ1N2G9l+gZg1
- 8XPlNQ5iA+DuPukFxl6tBe8NEP72TPe9qhek0ZEvHKU1PH7Y2jL/ja2fTdpxKw7oakhm
- pCtD+9vlBz8Hz4K3g2c+YoGng2Gp3+MHKPvzm0wQY7eOzVHOewlPIZ8iQZybN/Cm/fJU
- N77mqH+Uut2BuGO6xEayJuXoLgWJMM0qHxuT6tPWIZ9Rj+oaw58fUuN4hYxkd29y/Was
- Q1RRIq1X3shsaqSSqL3W2UJEphXeRiixtOhmHaBZIOx5DT/VoaKNaKc6MUhwtE1t4Xyq
- lJCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389277; x=1796994077;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :content-type:mime-version:references:message-id:subject:cc:to:from
- :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=yd5PEakJaClM1sJLupQknvybx5XemHEAS/Az6KdGVKM=;
- b=DJY8dpSzQLhjH1baa+6TBO139fUrWQfM3nSwIhR16bVYv1Tz/PQ4Ckd1XF6BTTIQA3
- tbVeXUduqVXSvDo399c4vjfxZCq9pvveEs7GwuSTSVFMWGy5hH3Ov1JuCeQ1VdegJDs6
- tfOwr2yvZovsarrThcnK9MqNPAp6SZeF3zzTDYqoa/oDPTk8QcGO3W+pBkPhy5DuNDUg
- VF/5M1uU1/cBf6Mf/mVO8cK5xDqEfiqN3bnS94SoErRVziQ51cxh9dvmdnMEqp/lz51B
- zcuAnTZqz064Gb07MA5wSRH2tj/nSbC4VCdO1sjUrFprVw/1QVDKIdnbLgW3m6gAD4gF
- yN9g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGds/ncoW2svEnD8NLSflziqsOaxaXIzOp79f3lhG7EcxSAl8Z3je5U5J0MTYUqdCXMd6lJxePnI3g=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/QDdeAP+Phic5MRMFgKmnk3c+8hEg2c6WvXDGLZkzQTjFQ05ct
- SLcXQLOMZDm6lVEa4a+JrTjvFel5dSE1DfXF04+g7/w+SBkMGDCV2PWrpne5Zh3ZEOE=
-X-Gm-Gg: AZFdTZfrUarX8GKtyHCAIilsygVknU1m4SMfoSHZJBVTONoTW923TNRMDq2QsRzoZ/s
- 9eZ8EPsjl+0gqowvuGLqzE8HackwC3aZ5t9vod8beYiydd7jiff3sfIknF55W9uL+jnpnxllkPK
- 5wmJ3KS6HF6BnmTMBVHMh8AjwkZPpHt8PDnksAXcpUvbJblC5y/vcwW5F0bygOGUQH+Np7vb9Cy
- qeWcpsZXBU6vfAiUoYtpMBYBufy7ebaowuHYvRrtIzacuhHQgvFDKSzSeyMujOmKC886tlGJih1
- 4QSW+HycBGEy0DxuoIdiOyPM6TjtQbebZBXhAeZNUMfjvBIz/ESNeK/OnPu776BVMBuUSNXhgtz
- FQzKOKVPTRUSGXM8GFjIQhy8azV37rHpi1QBcpyIHG32pRYIwh8uv3uITbeRR0gkeGhGAD+Ndo0
- gKGo3u7wB+9jEjKWDNkjB8ft9bAauiwqzOQ3WEf9Mrl86AC1coIm9+eIVfsU91XbbuKbnQuOVrT
- OPJqI7iM7iyAzL9ZpnrGhYKAq6BjpB4RZFnlC0PkbnBsVjJSrPHr7DsPlopg3A2GNJON3FaQqFl
- 0zo=
-X-Received: by 2002:a05:7301:1a11:b0:386:9ef2:8e01 with SMTP id
- 5a478bee46e88-38751e585ddmr1912937eec.0.1796389276099; 
- Fri, 04 Dec 2026 05:01:16 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521f1360sm8031675eec.20.2026.12.04.05.01.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:01:15 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
- (envelope-from <jgg@ziepe.ca>) id 1xZSuY-00000009FUI-1gIH;
- Fri, 04 Dec 2026 09:01:14 -0400
-Date: Fri, 4 Dec 2026 09:01:14 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>,
- Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
- treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
- Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261204130114.GI1074888@ziepe.ca>
-References: <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
- <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D51AF10E81A;
+	Fri,  4 Dec 2026 13:11:04 +0000 (UTC)
+Received: from TYPPR03CU001.outbound.protection.outlook.com
+ (mail-japaneastazon11022102.outbound.protection.outlook.com [52.101.126.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 169FF10EBC8
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:11:02 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Njjxk8X2hNc6ugosmS0nSdN1uXNEJ1viUtArrL0fhHu8vJvdhA6xdWch3UP4RxXeXqMB2P2wVFrRAhb/ZbrySafD46FvGxprAcJPUeT7V/tTQuY6jBa3wnjZrTI606iTGb6H/0PDHyaj3uXalgHFb7GrvDQC9QdLJw0Eu+0U0/JcsC+N8ZabhS50DMeSUk4WK7q+6Mcr9mKnHNmtdBI1IobfUxh/5wpT/U7fDX9Xmf7Yt7pld3pCF4Ymbom4rzVHBfhMgAYQ4NNaF3v8KdJXRXislOCPv350s2KH7vAdRizbVv/vMHxwqlNbO6nkk3bQWC50XQWedwNyhnB//Zzs7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZcVtKblGJI4Fo4TYSLwRAtUk1eScJR3AXqO6PwH7iDk=;
+ b=seR6PeCvJEEyA8LlPk8qe8f8zBY9KSzTKpL3w26GYRFe9HNr+FlHhWZHUaNjqS1zA0rhFMhF8RFANlIqH5hNfuIjRg6jHEAKafEABM4ZpjgWNXnRuFZ+IXoTWjvUIaUQ2h6kHChtidNGyJCgYQmW8jxrIRtfNnl4hTwm3HpnEsgr/iD4onIslXY2lparvbWRXuNINqae08ft6EWuskB5ZxCgrFr6ArA5ypcBnKnCUA02EYAOfAWIjIK1fI/mC+o8ernBLu4xlNz34jxGnP22T8BjkK75ngEIrw5tkCDGzjJq5ge4HFDEGtVojTY0tD+Zq1/iWC6h4rz6cu36yoP7pQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=bootlin.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from SI2PR02CA0031.apcprd02.prod.outlook.com (2603:1096:4:195::16)
+ by SEZPR06MB6763.apcprd06.prod.outlook.com (2603:1096:101:180::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
+ 13:10:56 +0000
+Received: from SG2PEPF000B66CE.apcprd03.prod.outlook.com
+ (2603:1096:4:195:cafe::82) by SI2PR02CA0031.outlook.office365.com
+ (2603:1096:4:195::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:10:56 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198)
+ smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG2PEPF000B66CE.mail.protection.outlook.com (10.167.240.21) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:10:54 +0000
+Received: from localhost.localdomain (unknown [172.16.66.33])
+ by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 6575F427EFC0;
+ Fri,  4 Dec 2026 21:10:53 +0800 (CST)
+From: Luo Liu <Luo.Liu@cixtech.com>
+To: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com, wuyi.shen@cixtech.com,
+ cix-kernel-upstream@cixtech.com
+Subject: [PATCH v11 0/5] drm/bridge: trilinear: add the Sky1 DisplayPort
+ transmitter
+Date: Fri,  4 Dec 2026 21:10:48 +0800
+Message-Id: <20261204131053.351956-1-Luo.Liu@cixtech.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CE:EE_|SEZPR06MB6763:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: a2ede998-7a57-446b-4a71-08df5208071e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|42112799006|82310400026|10067099003|56012099006|261022105027099003|261009221227099003|261009223027099003|261009220027099003|261009223327099003|261009221727099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|18002099003|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info: e+Ad0U1yHdeUBzdRljRnxVTLXto7pEuVFwTMFrhAIYpxzmtp7ZQDDajbhmUwII6DLk5YuwuAwpiEMjs2s+zrBq8zACXgvJ0fBG5ljT9mrjBZ1IXMrk1rXlHgysemTR2WVca32bJR8PwuWNDmqEy9wLVu52qe5R3MYZJdVYn3CugXyR900aWw+lBoJi7kt+OmO2WeyVBa9Qs1iwsMNhv5qYLLYLzImuS9ikfWsNq9J8SvFA4hhQyEMC9HTX0Ab2RwRalYA4nIIpVwWy0r+7OlEbAu+Gq2Cu6kkCz0Yb2RHWqIAVjmdCbBXGLWflw/QXMJGn5GJ9To7jN8t0ZyOl2P4a4XobSRhRv1agbexMKq/9VvbOHYvA9OVijab2tK0nxYU3BeQhNb+qUAlAS5CZs9M1gGi1Yhz0+dJqe17cgEGC2LHCJunArfdhnzAnVm7/QgXcmJKtnO7fMxGrTmURHPtgrLg6lIZlkiMJksHtgProJZZmHrXzOyrg7WxWiWfn3NdwEDCeE4y7DrQTNChq1wyImDYWKVO0lN511I3N0pF9N3kB/o9bWD63v3LDsZVSxGk8UqIRRwXgqhTo2s+EcCVERb+W+yVrGGMhwqGQyPESvUPovwK2hUTUCr0tQrPtT69kL5jcrbM1sftEiNywwSwPA7fEVUPeUDjzVJ4NKC0vGQMsVsp3TF8dVt7aHwxPPUh4NRTYDJX2nGhR22Fh1X8w==
+X-Forefront-Antispam-Report: CIP:222.71.101.198; CTRY:CN; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:smtprelay.cixcomputing.com; PTR:ErrorRetry; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(42112799006)(82310400026)(10067099003)(56012099006)(261022105027099003)(261009221227099003)(261009223027099003)(261009220027099003)(261009223327099003)(261009221727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(5023799004)(3023799007);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: je4uhBRFF4ShDVoSvi1HgsKRb8poSxuzwJQ4YnMjS53uw+bZZFaaexmmAYgRwa2QjHqb4VhrI2oyAML6OaANzd/WCg3GuqfqvJU3g1IjPfjQtiwoytk1U8iv5i9IIcvUgYt2DcsNRy6Png/CcyZ3Q0SLjGv27GC7z/bevbBwMMoFWmGzlUJp9VRUOB1BGt7qN0XALrInYlEE7EyC3dbX07S+lQXqonOzWQkXIz9/6btK0KAFR61Z14JpC3RL6gQD2miSBGd0aa0O5+pIz9QD0AZpHP92VHtioDLhRtKmcC6n4twQkb9aAjQxsNlAQ3/CzZcIL3ODcY4Y2uNxvhhfCb1A557MutV384mHVpSMQCbhtYi80pqNRlhsM8Plqrc90iQSrkoQ8u9sObI6Z08VqdPyJJ6UG3xo/w9eub3FTuQJKWR2y6D9xcJrGDdL2p+M
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:10:54.0678 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a2ede998-7a57-446b-4a71-08df5208071e
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811; Ip=[222.71.101.198];
+ Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66CE.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6763
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,22 +99,111 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 11:29:13AM +0100, Christian König wrote:
+Add the Trilinear DisplayPort transmitter as a DRM bridge, with the CIX
+Sky1 platform glue behind a platform data structure.
 
-> In the meantime we had a call with a couple of people and that
-> helped quite a bit to exchange the different views.
+The hardware layer, the DRM bridge and the core state machine live in
+drivers/gpu/drm/bridge/trilinear/, so other SoCs using the same
+transmitter can share them; the platform registers its own dptx_plat_data
+through include/drm/bridge/trilinear_dp.h. The transmitter drives up to
+four lanes at HBR3 and has two SST sources. MST is not implemented and
+stays disabled.
 
-Personally I hope we are close to a breakthrough, everyone has put in
-a lot of effort to understand each position in this last few weeks, so
-thanks to all for that
+The USB-C transmitters and the native DP/eDP transmitter use different
+RCSU video-adapter register offsets and bit layouts, so the binding has
+one compatible for each. The Sky1 devicetree nodes are not included in
+this posting.
 
-Waiting to hear the readout from the call..
+Scope: DPTX hardware, bridge and bindings only. Komeda (the Sky1 display
+controller that feeds these bridges) and the board DTS are separate
+series. Nothing in this posting wires a full display stack.
 
-Jason
+Tested on a Radxa Orion O6 board; the USB-C DisplayPort output works
+with the connector created by drm_bridge_connector_init().
+
+Connector handling in this driver:
+
+  The bridge is meant to be attached with DRM_BRIDGE_ATTACH_NO_CONNECTOR
+  and drm_bridge_connector_init() creates the connector from the bridge
+  operations. The driver implements the bridge side only and never
+  registers a connector of its own. A bridge wired in front of the
+  connector is chained from port@1.
+
+Changes in v11:
+- port@1 is resolved with of_drm_find_and_get_bridge() after the remote
+  endpoint is looked up; an endpoint that names the combo PHY is not a
+  bridge, and the probe defers until a wired bridge registers.
+- The HPD operation is left to a downstream bridge that detects hotplug
+  on its own, so the connector broadcast cannot queue another event and
+  start a loop.
+- A connector probe performs the same AUX check as the hotplug replay,
+  so a sink plugged in before attach is found even when another bridge
+  owns hotplug reporting and the enable callback never reaches the
+  transmitter.
+- Link clock recovery bounds the retry count by the DPCD revision, stops
+  once every lane reports maximum voltage swing, and the power sequences
+  use drm_dp_link_power_up() and drm_dp_link_power_down().
+- The color depth comes from the current EDID data of the sink, not the
+  cached value in the atomic connector state.
+- YCbCr 4:2:0 is only used when every bridge in the chain allows it, as
+  reported by the connector, even if the sink advertises it.
+- atomic_check is skipped when the CRTC is not enabled, so a DPMS-only
+  commit cannot fail for a mode that was already accepted.
+- The aux channel is unregistered on detach even when teardown has
+  already started.
+- The probe error path clears IRQ_DISABLE_UNLAZY.
+
+Luo Liu (5):
+  dt-bindings: display: add CIX Sky1 DisplayPort transmitter
+  drm/bridge: trilinear: add the DPTX hardware layer
+  drm/bridge: trilinear: add the DPTX DRM bridge
+  drm/bridge: trilinear: add the DPTX core and build glue
+  drm/cix: add the Sky1 DisplayPort platform glue
+
+ .../bindings/display/cix,sky1-dp.yaml         |  133 ++
+ MAINTAINERS                                   |   11 +
+ drivers/gpu/drm/Kconfig                       |    1 +
+ drivers/gpu/drm/Makefile                      |    1 +
+ drivers/gpu/drm/bridge/Kconfig                |    2 +
+ drivers/gpu/drm/bridge/Makefile               |    1 +
+ drivers/gpu/drm/bridge/trilinear/Kconfig      |    9 +
+ drivers/gpu/drm/bridge/trilinear/Makefile     |    4 +
+ drivers/gpu/drm/bridge/trilinear/dptx.h       |  114 ++
+ drivers/gpu/drm/bridge/trilinear/dptx_core.c  | 1076 +++++++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_drm.c   |  779 +++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_drm.h   |   17 +
+ drivers/gpu/drm/bridge/trilinear/dptx_hw.c    | 1425 +++++++++++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_hw.h    |  103 ++
+ drivers/gpu/drm/cix/Kconfig                   |    3 +
+ drivers/gpu/drm/cix/Makefile                  |    3 +
+ drivers/gpu/drm/cix/dptx/Kconfig              |   15 +
+ drivers/gpu/drm/cix/dptx/Makefile             |    4 +
+ drivers/gpu/drm/cix/dptx/cix_dptx.c           |  181 +++
+ include/drm/bridge/trilinear_dp.h             |   84 +
+ 20 files changed, 3966 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/Kconfig
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/Makefile
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx.h
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_core.c
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_drm.c
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_drm.h
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_hw.c
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_hw.h
+ create mode 100644 drivers/gpu/drm/cix/Kconfig
+ create mode 100644 drivers/gpu/drm/cix/Makefile
+ create mode 100644 drivers/gpu/drm/cix/dptx/Kconfig
+ create mode 100644 drivers/gpu/drm/cix/dptx/Makefile
+ create mode 100644 drivers/gpu/drm/cix/dptx/cix_dptx.c
+ create mode 100644 include/drm/bridge/trilinear_dp.h
+
+-- 
+2.25.1
+
