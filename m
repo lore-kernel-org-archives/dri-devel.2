@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7CF606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865BF606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 12:07:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUfeywyF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyJdtJ3q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B2E610E6A4;
-	Fri,  4 Dec 2026 12:02:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 115ED10E6A4
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:01:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF87910E797;
+	Fri,  4 Dec 2026 12:06:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BF8E10E797
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:06:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 157A861DFF;
- Fri,  4 Dec 2026 12:01:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9132B1F000CE;
- Fri,  4 Dec 2026 12:01:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id F1CA744788;
+ Fri,  4 Dec 2026 12:06:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49881F000CE;
+ Fri,  4 Dec 2026 12:06:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796385714;
- bh=/J/RDSwjVVr8pxaHgsjz4rMB+wBoxr7o1ujVoE1YspY=;
+ s=k20260515; t=1796386010;
+ bh=HAI4MbylKCbLU1f2Ad8MCjD1MZzMAGjyjdD/+WgeYtM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nUfeywyF2hQtx9SG4wKZFo+X9Mz/5c/01We1ErMDy3NYwGz+wBxes/+rwTQfR51kq
- 4eT5etD9wLNkgcRBiLOILqdMJRvrMNJ+Kbk6ggocxHgoTQ9Xv14Qx9w7NaGTOPXeBB
- CvDEHM4YgKW3lDP75nwcW+Vl6opfyK6yIlbwLQsCJM745sBlwqJ3sXk+3WvDvwRodo
- 354TJiP6N5FRr7/cVkHDZGk+gC0kWJkMdfzh3vQ64/9XTQs9snaCLqCUARCVQbOL//
- mnaw3+ji2Zw34ZFv07Y0++EH0Wq3U/LlaPgksPx51FjUp9unMCoMNr3l6l7ByOk39X
- e4vIQKFuJp1Kg==
-Message-ID: <sashiko-outbox-249745@kernel.org>
+ b=XyJdtJ3qQou7vMgUwKcOGpXE3Hmr9r9+KC8VEiTxWPAeoibUh3sI3PTlC9vYJ2JMu
+ JhoNkLfDv8v3LyPcjEdBDCzKqrdywUeA7O8N0VhZLPWkwl1PgKD1j1O0IAgPFEcswm
+ Rh3b/xJyiYT8eLyYA5yJAIv8V3kfffiHNHenA5Oi+xmdyTsIM6plA4iGhCvB1JWgRD
+ ol3SP98pnbPBA4SrwZA5i7SIqVkrqGrN+VYsivdhaGY6/u4Cl2LNwbgb2SDzpQJRUh
+ HaQftvTmULQ1gJjNBTqzqGPsmUhcOBA0X2ubn5qvxnd50A1kColjvtghrc4eXC6VaZ
+ UQsZfQx858vbg==
+Message-ID: <sashiko-outbox-249755@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 5/5] drm/cix: add the Sky1 DisplayPort platform glue
+Subject: Re: [PATCH v10 2/5] drm/bridge: trilinear: add the DPTX hardware layer
 To: "Luo Liu" <Luo.Liu@cixtech.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204114332.280808-6-Luo.Liu@cixtech.com>
+In-Reply-To: <20261204114332.280808-3-Luo.Liu@cixtech.com>
 References: <20261204114332.280808-1-Luo.Liu@cixtech.com>
- <20261204114332.280808-6-Luo.Liu@cixtech.com>
+ <20261204114332.280808-3-Luo.Liu@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:01:54 +0000
+Date: Fri, 04 Dec 2026 12:06:50 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,143 +59,221 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/bridge: trilinear: unlocked device_link_remove() UAF on
-  dp->dev
-- [Medium] drm/bridge: trilinear: missing dp->released check in
-  dptx_bridge_mode_set()
-- [Low] drm/cix: bridge glue placed in top-level drm/cix/ instead of
-  drm/bridge/
+- [High] drm/bridge: trilinear: dptx_hw_link_vs_emph() returns positive
+  byte count
+- [Medium] drm/bridge: dptx_hw_link_adjust_train() clamps pre-emphasis
+  instead of swing
+- [Medium] drm/bridge: trilinear: missing CR limits in
+  dptx_hw_link_clock_recovery()
+- [Low] drm/bridge: trilinear: duplicate DPCD power helpers in dptx_hw.c
+- [Low] drm/bridge: trilinear: unnecessary single-implementation
+  dptx_hw_ops vtable
 --
 
-commit 1e4145188b36c3532088673583ce49d4b100b5b9
+commit f4828b3f444687387aa09825f7746b0c5c9153bf
 Author: Luo Liu <Luo.Liu@cixtech.com>
 
-drm/cix: add the Sky1 DisplayPort platform glue
+drm/bridge: trilinear: add the DPTX hardware layer
 
-This commit adds the Cix Sky1 platform glue driver that maps the RCSU video
-adapter registers and binds the shared Trilinear DisplayPort bridge driver.
+This commit adds the register, AUX channel, DPCD capability, link training,
+and main stream programming layer for the Trilinear DisplayPort transmitter.
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
-> index 61111d50b1c65..a1808db8b9c8a 100644
-> --- a/drivers/gpu/drm/Kconfig
-> +++ b/drivers/gpu/drm/Kconfig
-> @@ -311,6 +311,7 @@ source "drivers/gpu/drm/aspeed/Kconfig"
->  source "drivers/gpu/drm/ast/Kconfig"
->  source "drivers/gpu/drm/atmel-hlcdc/Kconfig"
->  source "drivers/gpu/drm/bridge/Kconfig"
-> +source "drivers/gpu/drm/cix/Kconfig"
->  source "drivers/gpu/drm/etnaviv/Kconfig"
->  source "drivers/gpu/drm/exynos/Kconfig"
->  source "drivers/gpu/drm/fsl-dcu/Kconfig"
-> diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-> index 2c6bc093a923a..6ed7456bb993a 100644
-> --- a/drivers/gpu/drm/Makefile
-> +++ b/drivers/gpu/drm/Makefile
-> @@ -169,6 +169,7 @@ obj-y			+=3D tests/
->  obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o
->  obj-$(CONFIG_DRM_MIPI_DSI) +=3D drm_mipi_dsi.o
->  obj-y			+=3D arm/
-> +obj-y			+=3D cix/
->  obj-y			+=3D clients/
->  obj-y			+=3D display/
->  obj-$(CONFIG_DRM_TTM)	+=3D ttm/
-
-[Severity: Low]
-Should this bridge platform glue live under drivers/gpu/drm/bridge/ (or
-drivers/gpu/drm/bridge/trilinear/) rather than a new top-level
-drivers/gpu/drm/cix/ directory?
-
-drivers/gpu/drm/cix/ contains no drm_driver, only a single 181-line wrapper
-for the Trilinear bridge driver.  Putting it at the top level exposes
-DRM_CIX_DP outside the Display Interface Bridges menu and adds four extra
-Kconfig/Makefile files, whereas comparable SoC bridge wrappers such as
-drivers/gpu/drm/bridge/th1520-dw-hdmi.c and
-drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-j721e.c sit under
-drivers/gpu/drm/bridge/.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/cix/dptx/cix_dptx.c b/drivers/gpu/drm/cix/dp=
-tx/cix_dptx.c
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.c b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.c
 > new file mode 100644
-> index 0000000000000..e25b3b365d7b8
+> index 0000000000000..bdf24e464b942
 > --- /dev/null
-> +++ b/drivers/gpu/drm/cix/dptx/cix_dptx.c
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.c
 
 [ ... ]
 
-> +static void cix_dptx_remove(struct platform_device *pdev)
+> +static int dptx_hw_link_vs_emph(struct dp_hw *hw, struct phy *phy,
+> +				u8 lane_cnt)
 > +{
-> +	trilinear_dptx_remove(platform_get_drvdata(pdev));
+> +	int ret;
+> +
+> +	ret =3D dptx_hw_phy_vs_emph_set(hw, phy, lane_cnt, hw->train_setting);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return drm_dp_dpcd_write(&hw->aux, DP_TRAINING_LANE0_SET,
+> +				 hw->train_setting, lane_cnt);
 > +}
 
-[Severity: Medium]
-Can cix_dptx_remove() allow dp->dev to be freed while dptx_bridge_detach()
-is still about to pass it to device_link_remove()?
+[Severity: High]
+Does dptx_hw_link_vs_emph() return a positive byte count on success?
 
-CPU0 (bridge detach)              CPU1 (platform device delete)
-dptx_bridge_detach()
-  lock(&dp->lock)
-  consumer =3D dp->link_consumer
-  dp->link_consumer =3D NULL
-  unlock(&dp->lock)
-                                  device_unregister(dp->dev)
-                                    device_del(dp->dev)
-                                      cix_dptx_remove()
-                                        dptx_deinit()
-                                          lock(&dp->lock)
-                                          /* link_consumer =3D=3D NULL */
-                                          unlock(&dp->lock)
-                                      device_links_purge(dp->dev)
-                                    put_device(dp->dev) /* freed */
-  device_link_remove(consumer,
-                     dp->dev)  <-- use-after-free
+drm_dp_dpcd_write() returns the number of bytes written (lane_cnt) rather
+than 0.  Both dptx_hw_link_clock_recovery() and
+dptx_hw_link_channel_equalization() treat any non-zero return as an error,
+so link training aborts on the first clock-recovery iteration, skips
+channel equalization, and fails modeset enable.
 
-trilinear_dptx_probe() stores dp->dev without taking a device reference, and
-dptx_bridge_attach() adds a DL_FLAG_STATELESS link, so removing the supplier
-device does not unbind the consumer first.  Because dptx_bridge_detach()
-clears dp->link_consumer and drops dp->lock before calling
-device_link_remove(), dptx_deinit() returns immediately and device_del()
-purges the link and frees dp->dev before device_link_remove() walks
-supplier->links.consumers.
+Using drm_dp_dpcd_write_data() here returns 0 on a full write and a
+negative error code on failure or a short write.
 
-Calling device_link_remove() while still holding dp->lock in
-dptx_bridge_detach() (matching the dp->lock -> device_links_write_lock
-ordering already used in dptx_bridge_attach()) would serialize link removal
-with dptx_deinit().
+> +
+> +static void dptx_hw_link_adjust_train(struct dp_hw *hw, u8 lane_cnt,
+> +				      const u8 *link_status)
+> +{
+> +	u8 voltage;
+> +	u8 preemphasis;
+> +	u8 pre_level;
+> +	int i;
+> +
+> +	for (i =3D 0; i < lane_cnt; i++) {
+> +		voltage =3D drm_dp_get_adjust_request_voltage(link_status, i);
+> +		preemphasis =3D
+> +			drm_dp_get_adjust_request_pre_emphasis(link_status, i);
+> +		pre_level =3D preemphasis >> DP_TRAIN_PRE_EMPHASIS_SHIFT;
+> +
+> +		if (voltage + pre_level > 3) {
+> +			pre_level =3D 3 - voltage;
+> +			preemphasis =3D pre_level << DP_TRAIN_PRE_EMPHASIS_SHIFT;
+> +		}
 
 [Severity: Medium]
-Can dptx_bridge_mode_set() dereference a freed dp->dev if cix_dptx_remove()
-runs between dp->ops->detect() and reacquiring dp->lock?
+Should this clamp voltage swing instead of pre-emphasis when
+voltage + pre_level > 3?
 
-CPU0 (modeset)                    CPU1 (platform device delete)
-dptx_bridge_mode_set()
-  dp->ops->detect(dp)
-    /* locks, checks released,
-       unlocks */
-                                  device_unregister(dp->dev)
-                                    cix_dptx_remove()
-                                      dptx_deinit()
-                                        dp->released =3D true
-                                        device_link_remove(...)
-                                    put_device(dp->dev) /* freed */
-  guard(mutex)(&dp->lock)
-  /* no dp->released check */
-  dev_dbg(dp->dev, ...)  <-- use-after-free
+Per the DisplayPort specification, when a requested combination exceeds 3,
+the transmitter keeps the requested pre-emphasis and clamps voltage to
+3 - pre_level.  Clamping pre-emphasis instead drops requested pre-emphasis
+during link training and fails DisplayPort compliance tests.
 
-dptx_bridge_mode_set() releases dp->lock when dp->ops->detect() returns and
-does not re-check dp->released after reacquiring it.  Because dp->bridge
-keeps dp alive after dp->dev is freed, dptx_bridge_mode_set() mutates state
-on a released bridge and dereferences freed dp->dev in dev_dbg() when
-dynamic debug is enabled.
+[ ... ]
 
-Checking dp->released and returning -ENODEV immediately after acquiring
-dp->lock in dptx_bridge_mode_set() would close this window.
+> +static int dptx_hw_link_clock_recovery(struct dp_hw *hw, struct phy *phy,
+> +				       u8 lane_cnt)
+> +{
+
+[ ... ]
+
+> +	for (i =3D 0; i < 512; i++) {
+> +		ret =3D dptx_hw_link_vs_emph(hw, phy, lane_cnt);
+> +		if (ret)
+> +			return ret;
+> +
+> +		drm_dp_link_train_clock_recovery_delay(&hw->aux, hw->dpcd);
+> +		ret =3D drm_dp_dpcd_read_link_status(&hw->aux, link_status);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		train_done =3D drm_dp_clock_recovery_ok(link_status, lane_cnt);
+> +		if (train_done)
+> +			break;
+> +
+> +		memcpy(prev, hw->train_setting, lane_cnt);
+> +		dptx_hw_link_adjust_train(hw, lane_cnt, link_status);
+> +
+> +		if (!memcmp(hw->train_setting, prev, lane_cnt))
+> +			tries++;
+> +		else
+> +			tries =3D 0;
+> +
+> +		if (tries =3D=3D DP_MAX_TRAINING_TRIES)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can this 512-iteration clock-recovery loop stall link training for seconds
+on a marginal or oscillating sink?
+
+The loop never stops when DP_TRAIN_MAX_SWING_REACHED is set and does not
+enforce the DP 1.4 10-iteration limit (or a bounded cap such as 80
+iterations for pre-DP 1.4 sinks).
+
+On an oscillating pre-DP 1.4 sink with DP_TRAINING_AUX_RD_INTERVAL =3D=3D 4,
+drm_dp_link_train_clock_recovery_delay() sleeps 16 to 32 ms per iteration,
+turning 512 iterations into an 8 to 16 second stall per training attempt.
+
+[ ... ]
+
+> +static int dptx_hw_dpcd_power_up(struct dp_hw *hw,
+> +				 unsigned int delay_ms)
+> +{
+> +	u8 value;
+> +	int ret;
+> +
+> +	if (hw->dpcd[DP_DPCD_REV] < DP_DPCD_REV_11)
+> +		return 0;
+> +
+> +	ret =3D drm_dp_dpcd_readb(&hw->aux, DP_SET_POWER, &value);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	value =3D (value & ~DP_SET_POWER_MASK) | DP_SET_POWER_D0;
+> +
+> +	ret =3D drm_dp_dpcd_writeb(&hw->aux, DP_SET_POWER, value);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	msleep(delay_ms);
+> +
+> +	return 0;
+> +}
+> +
+> +static int dptx_hw_dpcd_power_down(struct dp_hw *hw, bool hpd)
+> +{
+> +	u8 value;
+> +	int ret;
+> +
+> +	if (!hpd)
+> +		return 0;
+> +
+> +	if (hw->dpcd[DP_DPCD_REV] < DP_DPCD_REV_11)
+> +		return 0;
+> +
+> +	ret =3D drm_dp_dpcd_readb(&hw->aux, DP_SET_POWER, &value);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	value =3D (value & ~DP_SET_POWER_MASK) | DP_SET_POWER_D3;
+> +
+> +	ret =3D drm_dp_dpcd_writeb(&hw->aux, DP_SET_POWER, value);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	usleep_range(200, 205);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can dptx_hw_dpcd_power_up() and dptx_hw_dpcd_power_down() reuse
+drm_dp_link_power_up() and drm_dp_link_power_down()?
+
+Those core helpers already check DP_DPCD_REV_11 and perform the
+DP_SET_POWER read-modify-write, avoiding duplicate DPCD power-state code.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.h b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.h
+> new file mode 100644
+> index 0000000000000..420ef242a4f61
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.h
+
+[ ... ]
+
+> +struct dptx_hw_ops {
+> +	bool (*hpd_state)(struct dp_hw *hw);
+> +	bool (*sink_present)(struct dp_hw *hw);
+> +
+> +	void (*host_enable)(struct dp_hw *hw, bool enable);
+> +	void (*reset)(struct dp_hw *hw, bool assert);
+> +	void (*core_enable)(struct dp_hw *hw, int source_id, bool enable);
+
+[Severity: Low]
+Is the 20-method struct dptx_hw_ops vtable needed?
+
+There is only one implementation (dptx_hw_ops in dptx_hw.c), assigned
+unconditionally in dptx_hw_init().  Declaring direct dptx_hw_*() functions
+in dptx_hw.h would avoid the boilerplate and indirect calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204114332.2808=
-08-1-Luo.Liu@cixtech.com?part=3D5
+08-1-Luo.Liu@cixtech.com?part=3D2
