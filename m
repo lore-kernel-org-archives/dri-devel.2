@@ -2,43 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48236606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:41:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A289606A32D
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS7TsgrE
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X40bWhqG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AAF2F10ECEC;
-	Fri,  4 Dec 2026 23:41:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1B8C10ECEC
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:41:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 67D25429D6;
- Fri,  4 Dec 2026 23:41:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3918D1F0093B;
- Fri,  4 Dec 2026 23:41:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796427664;
- bh=A9sjnsrBIxKuGvXGxYRoBHXhFQ5vnxnpcQmVyJzyR58=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=GS7TsgrEB5PagVsRyyWdbnZJkddlduqp/eRllg3k0WSUN95Y2ojlABeNzHtuvhpcV
- LCLQfAStyOJxo1Daz5QRKXVhdU/NBGVmlFJsl7xY/YhEaaMcS5wbRMzQO8m5lyU/nO
- wUBHi+S73Uw/mCKzv39lZwpECF6tVrYr+cBI2wFc1fHozFub5o01srA1Pzr9+sbh2W
- 0BrHi+D0utamA/DE7pIL5g9y5Rf1XgQyimgVui+LnA5JVMIPDOCT2F1R0zz/NypinI
- oQlIXcADerX4JLzSoBvaoBJtrNhbGnA6I2AZwO6lfS+M0ixBPAcVUfPp5pUBjDt1fZ
- 6+UUinr/dCzMg==
-Message-ID: <sashiko-outbox-250812@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] drm/msm/gem: defer shared GPU VM teardown until
- last VMA user
-To: "Vladimir Bely" <vlwwwwww@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204231058.699120-2-vlwwwwww@gmail.com>
-References: <20261204231058.699120-1-vlwwwwww@gmail.com>
- <20261204231058.699120-2-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 23:41:03 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 847A31131E2;
+	Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9FAAD1131D2
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:33 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93f2373e9b4so176967085a.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796427752; x=1797032552;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
+ b=X40bWhqGUQ2vhTTm50+X6RXTVvibqAgYImZpVnJm/IGizGcmbPdB4eXH6oyf/38ZAl
+ Fces0i736zQDb6OKYPArs/u37gDCg5iz6RLQS2i36BHKeAKz7fY6aZ1W6/A5Gg22STm0
+ M3Vy2OdWUpwKpMkQNTJtgVBnG+PIoLRR0Mff92F+zP8qF2WyFfDX6V6Yr2iQM+1LDuAU
+ DDADPefL1z4NhwOFTc7ceJZPn45tmuEEYTVWQM9gxmq49IVVfZnXQraSjnj2RZUdivUd
+ Soik2tv7wsYaxL3LWimJgK0XxbJ5Oh0+bmemivQQZdTLUbSFmqX6IH6tBl+l3eHmqEJq
+ nSbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796427752; x=1797032552;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
+ b=L6GM4qWyYAgr8eLneQdUcaBhRTQEfmQONgOgNssrd+c3ludltChgVESkIXTEas65QJ
+ d8KcAOGG5wq5+GFpcRBxusB8b4eKdp8BxUUB9oKqkofyBCYrm+nes28ipsGMXsnwGdNZ
+ lOzMa2mKjIfWsRxiYQFk1jM/G3t8mQcmbu+xrsNPmsRg3WcbSXx4KdgUYpDpEy6Pt3ia
+ Ps6unXKzf/QsPG8va9g/iNkMx+dNcxGvJmZtS1dd8UeVHPQaeNax5wMSW3xb8Pxp4L5y
+ g9Lp8JH6MeD1r5untCoW5tbtVN6Zi+322VsRebpBIZHjXIMxvmn/8bo1oRwBg2mZ+zGf
+ n9Hg==
+X-Gm-Message-State: APuU4Z+gkL5VE5aEEAOgg3XsMtJHqQuvyhwDJGTmyMMrGbRc24b+r9LD
+ 0Ak4ygl13boFZN9oH569vrzgS+PHfadc1we5Is0R131oo3hP1XiIB0tlz1jZCqYJr84u1qSus4R
+ 4KfhdLQpyfc4Lyg==
+X-Received: from qknvm2.prod.google.com ([2002:a05:620a:7182:b0:949:5752:bf6d])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id
+ af79cd13be357-94a8268864emr589527985a.5.1796427752202; 
+ Fri, 04 Dec 2026 15:42:32 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:31 -0500
+In-Reply-To: <20261111160814.21326-4-mwen@igalia.com>
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-4-mwen@igalia.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204234231.2131404-1-gildekel@google.com>
+Subject: Re: [PATCH v5 03/15] drm/atomic: only add states of active or
+ transient active colorops
+From: Gil Dekel <gildekel@google.com>
+To: Melissa Wen <mwen@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Sean Paul <sean@poorly.run>, airlied@gmail.com, 
+ simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
+ Xaver Hugl <xaver.hugl@gmail.com>,
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
+ freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
+ John Harrison <John.Harrison@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,175 +88,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/msm: unbounded uninterruptible fence wait in
-  msm_gem_vma_put()
-- [Medium] drm/msm: has_vma() locks obj->resv on per-process pagetable
-  GPUs
-- [Medium] drm/msm: uninterruptible fence wait under modeset lock in
-  msm_gem_vma_put()
-- [Medium] drm/msm: unchecked msm_gem_lock_vm_and_obj() return in
-  msm_gem_vma_put()
-- [Medium] drm/msm/gem: blocking GPU fence wait and VM unmap in
-  msm_gem_vma_put()
-- [Low] drm/msm: stale vma_ref comments only mention kms->vm
---
+Hi Melissa,
 
-commit 04b8493963f48ed195419d586c3d301c918f3f68
-Author: Vladimir Bely <vlwwwwww@gmail.com>
+Checked this against i915/xe (including intel_load_detect's
+drm_atomic_add_affected_planes() call) and it looks good there. A few
+small comments inline.
 
-drm/msm/gem: defer shared GPU VM teardown until last VMA user
+> Only consider affected colorop states those that are part of an active
+> color pipeline or a pipeline that is about to be activated or
+> deactivated in the same atomic commit, i.e., colorop is in the chain of
+> old/new plane color pipeline property. To cover color_pipeline
+> deactivation, remove the condition for plane_state->color_pipeline.
+>
+> Signed-off-by: Melissa Wen <mwen@igalia.com>
 
-This commit skips per-handle VMA teardown in msm_gem_close() when ctx->vm
-is the shared priv->gpu->vm, and instead tears down that mapping in
-msm_gem_vma_put() once vma_ref drops to zero.
+Should this carry a Fixes tag for the earlier commit adding affected
+colorops with affected planes [1]?
 
-> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-> index 6ee0e7d146157..aac5926fbc904 100644
-> --- a/drivers/gpu/drm/msm/msm_gem.c
-> +++ b/drivers/gpu/drm/msm/msm_gem.c
-> @@ -53,8 +53,21 @@ static int msm_gem_open(struct drm_gem_object *obj, st=
-ruct drm_file *file)
->  static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm=
- *vm,
->  			    bool close, const char *reason);
-> =20
-> +static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-> +{
-> +	struct drm_gpuvm_bo *vm_bo;
+> +/*
+> + * This function walks old and new plane state color pipelines and adds all
+> + * colorops in use by @plane to the atomic configuration @state. This is useful
+> + * when an atomic commit needs to check all currently enabled or about to be
+> + * enabled colorop on @plane, e.g. when changing the mode. This also avoids
+> + * including colorop states that are not part of the atomic state.
+
+"avoids including colorop states that are not part of the atomic state"
+reads a bit unclear. Maybe "avoids pulling in colorops from inactive
+pipelines"?
+
+> +	/* Same color pipeline as new; no point walking old. */
+> +	if (new_plane_state->color_pipeline == old_plane_state->color_pipeline)
+> +		return 0;
 > +
-> +	msm_gem_lock(obj);
-> +	vm_bo =3D drm_gpuvm_bo_find(vm, obj);
-> +	drm_gpuvm_bo_put(vm_bo);
-> +	msm_gem_unlock(obj);
-> +
-> +	return !!vm_bo;
-> +}
-
-[Severity: Medium]
-Does has_vma() still acquire obj->resv on GPUs with per-process pagetables?
-
-msm_gpu_init() unconditionally creates priv->gpu->vm for kernel buffers on
-a6xx/a7xx/a8xx as well, so priv->gpu && priv->gpu->vm is always true in
-msm_gem_vma_put().  Every final vma_ref drop therefore takes
-dma_resv_lock(obj->resv) and walks obj->gpuva.list.
-
-For MSM_BO_NO_SHARE buffers, obj->resv aliases the process-wide ctx->vm
-reservation lock used on every submit and VM_BIND ioctl, adding lock
-contention on handle closes that previously took no locks.
-
-[ ... ]
-
-> @@ -105,6 +127,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
->  	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
->  		return;
-> =20
-> +	/*
-> +	 * Without per-process pagetables, every context maps the object in
-> +	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-> +	 * and the reference it holds on the object, once the last user is
-> +	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-> +	 * don't wait on fences or lock the global GPU VM.
-> +	 */
-
-[Severity: Low]
-The comment above msm_gem_vma_get() in msm_gem.c ("Get/put for kms->vm
-VMA") and the kernel-doc for msm_gem_object::vma_ref in msm_gem.h still
-only mention kms->vm, even though vma_ref now also governs priv->gpu->vm
-teardown.
-
-> +	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-> +		struct drm_exec exec;
-> +
-> +		for (;;) {
-> +			dma_resv_wait_timeout(obj->resv,
-> +					      DMA_RESV_USAGE_BOOKKEEP, false,
-> +					      MAX_SCHEDULE_TIMEOUT);
-
-[Severity: Medium]
-Can this uninterruptible fence wait now sleep while drm_modeset_lock is
-held?
-
-If a synchronous atomic commit is interrupted by a signal during
-drm_atomic_helper_wait_for_fences(dev, state, true), the error path runs
-drm_atomic_helper_unprepare_planes() -> msm_framebuffer_cleanup() ->
-msm_gem_vma_put() while still holding drm_modeset_lock.
-
-When the GEM handle was already closed, vma_ref drops to zero and this
-re-enters an uninterruptible wait on the same unsignaled fence, turning a
-signal-aborted commit into an unkillable wait that blocks other modesets
-and VT switches.
-
-> +			if (atomic_read(&to_msm_bo(obj)->vma_ref))
-> +				return;
-> +
-> +			msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-
-[Severity: Medium]
-What happens if msm_gem_lock_vm_and_obj() fails with -ENOMEM here?
-
-drm_exec_lock_obj() can return -ENOMEM without holding either lock when
-allocating exec->objects fails (for instance, during exit_files() of an
-OOM-killed process whose ALLOC_OOM reserves are exhausted).
-
-Ignoring the return value lets put_iova_spaces() unlink and free VMAs from
-the shared priv->gpu->vm without holding obj->resv or the VM lock, risking
-rb-tree and list corruption against concurrent contexts.
-
-> +			if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
-> +				drm_exec_fini(&exec);
-> +				return;
-> +			}
-> +			if (dma_resv_test_signaled(obj->resv,
-> +						   DMA_RESV_USAGE_BOOKKEEP)) {
-> +				put_iova_spaces(obj, priv->gpu->vm, true,
-> +						"vma_put");
-> +				drm_exec_fini(&exec);
-> +				break;
-> +			}
-
-[Severity: Medium]
-Is it safe to block on GPU fences, the global priv->gpu->vm lock, and
-synchronous IOMMU unmap inside msm_gem_vma_put()?
-
-msm_atomic_commit_tail() -> msm_framebuffer_cleanup() runs before
-drm_atomic_helper_commit_cleanup_done(), so an active or hung GPU job on an
-old scanout BO whose handle was already closed stalls subsequent commits in
-stall_checks().
-
-Likewise, delayed_fput() -> msm_gem_dmabuf_release() drains deferred file
-closes serially on a single global work item, so blocking here stalls
-unrelated deferred file releases system-wide.  Deferring shared GPU VMA
-teardown to a worker or fence callback would avoid blocking both paths.
-
-> +			drm_exec_fini(&exec);
-> +		}
+> +	drm_for_each_colorop_in_pipeline(colorop,
+> +					 old_plane_state->color_pipeline) {
+> +		colorop_state = drm_atomic_get_colorop_state(state, colorop);
+> +		if (IS_ERR(colorop_state))
+> +			return PTR_ERR(colorop_state);
 > +	}
 
-[Severity: High]
-Can this unbounded retry loop livelock on a foreign imported dma-buf?
+Small question: on deactivation (P1 -> 0) during a modeset, is there
+still a consumer that needs the old pipeline's colorop states pulled
+here once drivers fall back to committed state?
 
-msm_gem_import() sets obj->resv =3D dmabuf->resv, while each import gets an
-independent vma_ref.  Once vma_ref reaches zero, nothing can raise it
-again, yet another dma-buf holder can keep attaching unsignaled fences to
-dmabuf->resv via DMA_BUF_IOCTL_IMPORT_SYNC_FILE or another GPU context.
+> +#define drm_for_each_colorop_in_pipeline(colorop, pipeline) \
+> +	for ((colorop) = (pipeline); (colorop); (colorop) = (colorop)->next)
 
-When a new fence lands while dma_resv_wait_timeout() sleeps on an earlier
-one, dma_resv_test_signaled() sees the new fence under the lock and loops
-indefinitely in uninterruptible sleep, hanging msm_gem_close() in D state
-or wedging atomic commit_work.
+Worth adding brief kerneldoc here since drivers (i915, vkms, amdgpu)
+will reuse this macro.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204231058.6991=
-20-1-vlwwwwww@gmail.com?part=3D1
+[1] https://lore.kernel.org/dri-devel/20260310113238.3495981-3-chaitanya.kumar.borah@intel.com/
+
+Assisted-by: Gemini
+Assisted-by: Claude:claude-fable-5.2
+
+Thanks,
+Gil
