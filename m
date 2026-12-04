@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31456606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F398B606A336
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HC4W42ZB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu2Ih1Si
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C87810E10A;
-	Fri,  4 Dec 2026 14:18:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B9DE112FB8;
+	Fri,  4 Dec 2026 14:20:00 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D37D610E10A
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 14:18:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DC43112FBF
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 14:19:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E14B761AE1;
- Fri,  4 Dec 2026 14:18:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BAC21F000C2;
- Fri,  4 Dec 2026 14:18:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CE2E661E38;
+ Fri,  4 Dec 2026 14:19:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556FF1F000C2;
+ Fri,  4 Dec 2026 14:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796393906;
- bh=j01tMgwy5xaJAp/ZRoSRZwZQ2GdwDduXxx8Yr7uMKSk=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=HC4W42ZBLyZBBAffJZwXoJiCmrfyfCFuKg3zq4Pk6lx8hm3rKGLR8LZUE4P/aUt9u
- zp2w0uovxbKPdzMHwVSzAg3tHYf4UAuQUcViz1PiNXbPBzoZBOd2IQzYIP1Kwmb1DJ
- nFLOlSwBNwHcrz3wlRKx4Nm0lUAOjkJMzFFZQpzTNsEnKU7cfKuMaEY5cXPs8wYNEf
- ULvhztJvNewzWTsybQI7ErLev+nwH8xHkhEizu93HI7u9Mayre4zC8smcEYmhfxZhh
- MQMbQLf0QaKHoTA9jmslzgnfvhiW/yt8IOs0hHBIa4JdkH1ZPzSIVM1ruQDbcSDsxs
- BR1V/mPmZh1BA==
-Message-ID: <sashiko-outbox-249956@kernel.org>
+ s=k20260515; t=1796393993;
+ bh=PSYb4ZvBAQ01tjpZaaKAFjybh27UqPnAQqHm/MsN1Q4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Lu2Ih1SiGaJotk83w6XwTLF+x/JhDtLBag4jp75q0b/EQhvMTn/g85pYpAePy+CaU
+ TM9jRlJjw64Qv9GxmtTbeXi3aK81ASif8A2WNDP3ftp5HkBHTl9TZ8eqvw6fDoVI88
+ XuuBNUgeOmTOq4QOSpB8LJMeaNGll5HoUc4scnZXL/+zVbrVI5mVvLOSFaPjd0UgUx
+ wC87cCztj7WpW0FF/yYgokcGUm3Txl5PymHFMI0t6DdvHKLNRHn1+MHGL5EAulG+o6
+ dVZRUNPfkUBthls1dPzxPfBTOe2RqSMMVaGRqNVnzGOue793v7McvNZXP5Xo9QZDfp
+ VcGLPcE+rAbow==
+Message-ID: <sashiko-outbox-249957@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 3/4] drm/vkms: Add support for
- DRM_COLOROP_1D_CURVE_GAMMA22
-To: "Robert Mader" <robert.mader@collabora.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204135131.195561-4-robert.mader@collabora.com>
-References: <20261204135131.195561-1-robert.mader@collabora.com>
- <20261204135131.195561-4-robert.mader@collabora.com>
+Subject: Re: [PATCH v11 3/5] drm/bridge: trilinear: add the DPTX DRM bridge
+To: "Luo Liu" <Luo.Liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204131053.351956-4-Luo.Liu@cixtech.com>
+References: <20261204131053.351956-1-Luo.Liu@cixtech.com>
+ <20261204131053.351956-4-Luo.Liu@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:18:26 +0000
+Date: Fri, 04 Dec 2026 14:19:52 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,120 +59,259 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/vkms: u16 sum overflow in vkms_color_test_inv_lut() masks
-  test failures
-- [Medium] drm/vkms: gamma22_inv_eotf uses 4096-entry inv_pow22 LUT
-  instead of 370
-- [Low] drm/vkms: globally export KUnit-only gamma22 LUTs via
-  EXPORT_SYMBOL()
+- [High] drm/bridge: lock inversion and late mode_changed in
+  dptx_bridge_atomic_check()
+- [Medium] drm/bridge: trilinear: dptx_hpd_notify() echo filter bypassed
+  downstream
+- [Medium] drm/bridge: trilinear: unlocked display_info read in
+  dptx_bridge_mode_set()
+- [Low] drm/bridge: trilinear: dptx_bridge_get_modes() skips clearing
+  stale EDID
 --
 
-commit 59d26d74c99ba688971258bafc7bd1586364f0e8
-Author: Robert Mader <robert.mader@collabora.com>
+commit 0fb996722a63499df5034e482ec6a2609d1bce26
+Author: Luo Liu <Luo.Liu@cixtech.com>
 
-drm/vkms: Add support for DRM_COLOROP_1D_CURVE_GAMMA22
+drm/bridge: trilinear: add the DPTX DRM bridge
 
-This commit adds Gamma 2.2 EOTF and inverse EOTF 1D curve colorop support
-to VKMS by defining non-uniform LUTs in vkms_luts.c, wiring them into
-vkms_colorop.c and vkms_composer.c, and adding a KUnit round-trip test.
+This commit adds the DRM bridge layer for the Trilinear DisplayPort
+transmitter, implementing connector detection, EDID and downstream mode
+enumeration, mode validation, atomic check, and atomic enable/disable.
 
-> diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/d=
-rm/vkms/tests/vkms_color_test.c
-> index 409e7a7d6861f..8a1cc8e3f774e 100644
-> --- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> +++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> @@ -151,6 +151,11 @@ static void vkms_color_srgb_inv_srgb(struct kunit *t=
-est)
->  	vkms_color_test_inv_lut(test, &srgb_eotf, &srgb_inv_eotf, 11, 0);
->  }
-> =20
-> +static void vkms_color_gamma22_inv_gamma22(struct kunit *test)
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_drm.c b/drivers/gpu/dr=
+m/bridge/trilinear/dptx_drm.c
+> new file mode 100644
+> index 0000000000000..5372cbf920084
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_drm.c
+
+[ ... ]
+
+> +static enum drm_connector_status dptx_bridge_detect(struct drm_bridge *b=
+ridge,
+> +						    struct drm_connector *connector)
 > +{
-> +	vkms_color_test_inv_lut(test, &gamma22_eotf, &gamma22_inv_eotf, 304, 2);
+> +	struct dptx_dev *dp =3D bridge_to_dp(bridge);
+> +	enum drm_connector_status status;
+> +
+> +	status =3D dp->ops->detect_status(dp);
+> +	WRITE_ONCE(dp->detect_task, current);
+> +
+> +	return status;
 > +}
 > +
+> +static void dptx_hpd_notify(struct dptx_dev *dp,
+> +			    enum drm_connector_status hpd_state)
+> +{
+> +	if (READ_ONCE(dp->detect_task) =3D=3D current) {
+> +		WRITE_ONCE(dp->detect_task, NULL);
+> +		return;
+> +	}
+> +
+> +	if (READ_ONCE(dp->notify_task) =3D=3D current) {
+> +		WRITE_ONCE(dp->notify_task, NULL);
+> +		return;
+> +	}
+> +
+> +	if (!dp->oob_hpd)
+> +		return;
+> +
+> +	guard(mutex)(&dp->lock);
+> +
+> +	if (dp->hpd_stopped ||
+> +	    hpd_state =3D=3D connector_status_unknown)
+> +		return;
+> +
+> +	dp->force_hpd =3D hpd_state;
+> +
+> +	if (!(dp->state & DPTX_STATE_SUSPENDED)) {
+> +		queue_delayed_work(system_freezable_wq, &dp->hpd_event_work, 0);
+> +		if (hpd_state =3D=3D connector_status_connected)
+> +			queue_delayed_work(system_freezable_wq,
+> +					   &dp->hpd_irq_work,
+> +					   msecs_to_jiffies(20));
+> +	}
+> +}
 
 [Severity: Medium]
-Can sum overflow in vkms_color_test_inv_lut() with tolerance_max set to 304?
+Can the echo filter in dptx_hpd_notify() be bypassed when a downstream
+bridge advertises DRM_BRIDGE_OP_DETECT?
 
-drivers/gpu/drm/vkms/tests/vkms_color_test.c:vkms_color_test_inv_lut() {
-	u16 sum =3D 0;
-	u16 count =3D 0;
-	...
-	for (u32 i =3D 0; i <=3D 4095; i++) {
-		...
-		sum +=3D abs((int)x - final);
-		count++;
-	}
+drm_bridge_connector_init() assigns bridge_detect to the last bridge in
+the chain that sets DRM_BRIDGE_OP_DETECT.  When dp->oob_hpd is true and
+a downstream bridge sets DRM_BRIDGE_OP_DETECT, connector probes call
+that bridge's detect() instead of dptx_bridge_detect(), leaving
+dp->detect_task NULL, and drm_bridge_connector_hpd_notify() still
+notifies dp->bridge.  Every read-only probe then overwrites
+dp->force_hpd and queues hpd_event_work (and hpd_irq_work when
+connected).
 
-	KUNIT_EXPECT_LE(test, sum / count, tolerance_avg);
-}
-
-Because sum is a u16, it wraps modulo 65536 once the average error over
-4096 samples reaches 16.  A broken LUT with an average error of 16 to 18
-would wrap sum / count back to 0..2 and falsely pass the average tolerance
-check.  Widening sum to u32 or u64 prevents the wraparound.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/vkms/vkms_luts.c b/drivers/gpu/drm/vkms/vkms=
-_luts.c
-> index 4b766ae7c1254..dcdeae68536f4 100644
-> --- a/drivers/gpu/drm/vkms/vkms_luts.c
-> +++ b/drivers/gpu/drm/vkms/vkms_luts.c
-> @@ -706,3 +706,4947 @@ const struct vkms_color_lut srgb_inv_eotf =3D {
->  	.lut_length =3D ARRAY_SIZE(srgb_inv_y)
->  };
->  EXPORT_SYMBOL(srgb_inv_eotf);
+In addition, commit "drm/bridge: trilinear: add the DPTX core and build
+glue" only omits DRM_BRIDGE_OP_HPD on dp->bridge when the immediate
+dp->next_bridge sets DRM_BRIDGE_OP_DETECT.  With an intermediate
+pass-through bridge (ops =3D=3D 0) ahead of a downstream detect-only bridge,
+dp->bridge remains bridge_hpd: drm_bridge_connector_handle_hpd() clears
+dp->notify_task via drm_bridge_connector_hpd_notify() before calling
+drm_kms_helper_connector_hotplug_event() -> drm_client_dev_hotplug() ->
+drm_bridge_connector_detect_ctx(), which re-enters dptx_hpd_notify() and
+re-queues hpd_event_work with zero delay in an infinite hotplug loop.
 
 [ ... ]
 
-> +const struct vkms_color_lut gamma22_eotf =3D {
-> +	.x =3D pow22_x,
-> +	.y =3D pow22_y,
-> +	.lut_length =3D ARRAY_SIZE(pow22_y)
-> +};
-> +EXPORT_SYMBOL(gamma22_eotf);
+> +static int dptx_bridge_get_modes(struct drm_bridge *bridge,
+> +				 struct drm_connector *connector)
+> +{
+> +	struct dptx_dev *dp =3D bridge_to_dp(bridge);
+> +	const struct drm_edid *edid;
+> +	struct drm_display_mode *mode;
+> +	int ret;
+> +
+> +	scoped_guard(mutex, &dp->lock) {
+> +		if (dp->released ||
+> +		    (dp->state & DPTX_STATE_SUSPENDED) ||
+> +		    !(dp->state & DPTX_STATE_INITIALIZED) ||
+> +		    !(dp->state & DPTX_STATE_CONNECTED))
+> +			return 0;
+> +
+> +		edid =3D drm_edid_read(connector);
+> +	}
+> +
+> +	if (edid) {
+> +		drm_edid_connector_update(connector, edid);
+> +		ret =3D drm_edid_connector_add_modes(connector);
+> +		drm_edid_free(edid);
+> +
+> +		return ret;
+> +	}
+> +
+> +	drm_edid_connector_update(connector, NULL);
 
 [Severity: Low]
-Should gamma22_eotf and gamma22_inv_eotf use EXPORT_SYMBOL_IF_KUNIT()
-instead of EXPORT_SYMBOL()?
+Does this early return leave a stale EDID blob and stale
+connector->display_info fields on the connector?
 
-vkms_luts.o and vkms_composer.o link into vkms.o, so the only external
-user is vkms_color_test.c, which already imports EXPORTED_FOR_KUNIT_TESTING.
-Using EXPORT_SYMBOL_IF_KUNIT() avoids exposing these unprefixed internal
-structs in the global symbol table when CONFIG_KUNIT is disabled.
+When a connector is forced on (DRM_FORCE_ON or DRM_FORCE_ON_DIGITAL)
+after a sink is unplugged, drm_helper_probe_single_connector_modes()
+skips its disconnected EDID-clearing path and calls get_modes()
+directly.  Returning 0 before drm_edid_connector_update(connector, NULL)
+leaves the previous sink's bpc, color_formats, and YCbCr 4:2:0 mode
+masks populated; clearing EDID before returning 0 would match
+drm_bridge_connector_get_modes_edid().
 
 [ ... ]
 
-> +static u16 inv_pow22_x[] =3D {
-
-[ ... ]
-
-> +static_assert(ARRAY_SIZE(inv_pow22_x) =3D=3D ARRAY_SIZE(inv_pow22_y),
-> +	      "pow22_inv x and y must have the same number of entries");
+> +static int dptx_bridge_mode_set(struct dptx_dev *dp,
+> +				struct drm_crtc_state *crtc_state,
+> +				struct drm_connector_state *conn_state)
+> +{
+> +	struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_mode;
+> +	int color_format;
+> +	int link_rate;
+> +	int bw_code;
+> +	int bpc;
+> +	int bpp;
+> +	int ret;
 > +
-> +const struct vkms_color_lut gamma22_inv_eotf =3D {
-> +	.x =3D inv_pow22_x,
-> +	.y =3D inv_pow22_y,
-> +	.lut_length =3D ARRAY_SIZE(inv_pow22_y)
-> +};
+> +	ret =3D dp->ops->detect(dp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	guard(mutex)(&dp->lock);
+> +
+> +	if (dp->released)
+> +		return -ENODEV;
+> +
+> +	ret =3D dptx_pick_config(dp, conn_state, &crtc_state->mode,
+> +			       adjusted_mode, &color_format, &bpc, &bpp);
 
 [Severity: Medium]
-Were inv_pow22_x and inv_pow22_y meant to have 370 entries instead of 4096?
+Is there a data race on connector->display_info between
+dptx_bridge_mode_set() and a concurrent connector probe?
 
-The commit message says the tables use the suggested sizes from
-color-curve-lut.py, which recommends 370 entries for inverse pow 2.2.  The
-mismatch between the inv_pow22 names and the "pow22_inv" static_assert
-message also suggests stale 4096-entry output was pasted here.
+CPU0 (commit_work)                CPU1 (DRM_IOCTL_MODE_GETCONNECTOR)
+------------------                ----------------------------------
+                                  drm_helper_probe_single_connector_modes()
+                                    dptx_bridge_get_modes()
+                                      /* releases dp->lock */
+dptx_bridge_atomic_enable()
+  dptx_bridge_mode_set()
+    lock(&dp->lock)
+                                      drm_edid_connector_update()
+                                        drm_reset_display_info()
+                                          info->color_formats =3D 0;
+                                          memset(&info->hdmi, 0, ...);
+    dptx_pick_config()  <-- data race on connector->display_info
 
-Embedding 4096 entries adds ~37 KiB of redundant static data to vkms.ko
-(mostly repeating identical quantized values across 0xf240..0xffff),
-pushes the table past a 32 KiB L1 data cache, and increases the per-channel
-binary search in apply_non_uniform_lut() from 9 to 12 iterations.
+For a non-blocking atomic commit, drm_mode_atomic_ioctl() drops
+connection_mutex after queuing state->commit_work, so
+dptx_bridge_mode_set() holds only dp->lock while dptx_bridge_get_modes()
+calls drm_edid_connector_update() without dp->lock.  If
+dptx_pick_config() runs during drm_reset_display_info() for a mode that
+needs YCbCr 4:2:0 or 4:2:2, it fails with -EINVAL and
+dptx_bridge_atomic_enable() aborts, leaving the output blank after the
+ioctl already succeeded.  Storing the format, bpc, and bpp computed in
+dptx_bridge_atomic_check() in bridge state would avoid reading
+display_info in atomic_enable.
+
+[ ... ]
+
+> +static int dptx_bridge_atomic_check(struct drm_bridge *bridge,
+> +				    struct drm_bridge_state *bridge_state,
+> +				    struct drm_crtc_state *crtc_state,
+> +				    struct drm_connector_state *conn_state)
+> +{
+
+[ ... ]
+
+> +	if (vsc_supported) {
+> +		const struct drm_connector_state *old_conn_state;
+> +
+> +		old_conn_state =3D
+> +			drm_atomic_get_old_connector_state(bridge_state->base.state,
+> +							   conn_state->connector);
+> +		if (old_conn_state &&
+> +		    old_conn_state->colorspace !=3D conn_state->colorspace) {
+> +			crtc_state->mode_changed =3D true;
+> +
+> +			ret =3D drm_atomic_add_affected_planes(bridge_state->base.state,
+> +							     crtc_state->crtc);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	}
+
+[Severity: High]
+Can calling drm_atomic_add_affected_planes() from
+dptx_bridge_atomic_check() cause an ABBA deadlock with
+encoder->bridge_chain_mutex?
+
+CPU0                              CPU1
+----                              ----
+lock(&encoder->bridge_chain_mutex)
+                                  lock(&plane->mutex)
+lock(&plane->mutex)
+                                  lock(&encoder->bridge_chain_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: drm_atomic_bridge_chain_check() -> dptx_bridge_atomic_check()
+      -> drm_atomic_add_affected_planes() -> drm_atomic_get_plane_state()
+CPU1: drm_atomic_helper_check_modeset() -> drm_atomic_add_affected_planes()
+      -> mode_fixup() -> drm_atomic_bridge_chain_check()
+
+drm_atomic_bridge_chain_check() holds the plain mutex
+encoder->bridge_chain_mutex across dptx_bridge_atomic_check(), whereas
+drm_atomic_add_affected_planes() acquires plane->mutex (a crtc_ww_class
+ww_mutex).  Because encoder->bridge_chain_mutex is not a ww_mutex, CPU1
+cannot back off with -EDEADLK when a colorspace-only atomic commit races
+with a commit holding plane->mutex.
+
+Setting crtc_state->mode_changed here also happens after mode_fixup() in
+drm_atomic_helper_check_modeset() has already skipped copying mode into
+adjusted_mode, so the CRTC's mode_fixup() runs on a stale adjusted_mode.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204135131.1955=
-61-1-robert.mader@collabora.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131053.3519=
+56-1-Luo.Liu@cixtech.com?part=3D3
