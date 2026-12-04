@@ -2,78 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B45606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92C0606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:12:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jyZoq23Z
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=e3TcUMxL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA6FE10E662;
-	Fri,  4 Dec 2026 10:11:50 +0000 (UTC)
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
- [209.85.214.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6CEFB10E662
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:11:45 +0000 (UTC)
-Received: by mail-pl1-f174.google.com with SMTP id
- d9443c01a7336-2f04b676219so5958055ad.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 02:11:45 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29849112DD3;
+	Fri,  4 Dec 2026 10:11:55 +0000 (UTC)
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
+ [209.85.214.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 169CE10E68C
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:11:49 +0000 (UTC)
+Received: by mail-pl1-f170.google.com with SMTP id
+ d9443c01a7336-2f02ee04378so7981595ad.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 02:11:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1796379105; x=1796983905;
+ d=chromium.org; s=google; t=1796379108; x=1796983908;
  darn=lists.freedesktop.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Tk3SFwY8FVSKfTlcpyVRLH7rNluSyiMT93gQ500HJZA=;
- b=jyZoq23Z53+oVPa9qtlK/N0aJ+mJ1+He/FvtG9dIz3E6lR+ufkhct5LP8AryXXbbwb
- lfS5z+ThD5SwEnWmcEEM7Vtyp4Ab/fktpk+Q8SZFZIt0aSw1xObIqJtrjUrHBSxpKdaF
- OdhBzjaF0uUse6NIDlweEX1lfNvmqZiYzmIWo=
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jh3kRrnmfha2dAQxpFZuSN4wV3I/a3bCoGk8CYhqh4U=;
+ b=e3TcUMxLqH++5ejQSe4P9mhkbiNGXzjn4APqvln9owmozFykBMd7o9q/2TFtiwQyOC
+ NU47VUnlv2VmcndiIqY7NHdDhFdzJZDIjwMeRHwymZQMioaLEzJP7h5GgbbGSB6R4Vaw
+ fYNBapkWM9jeMcmW39TtDU6NOVUNWhLaFU1io=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796379105; x=1796983905;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Tk3SFwY8FVSKfTlcpyVRLH7rNluSyiMT93gQ500HJZA=;
- b=Ta2Z1Wv5H50aTHPUPenbCTreYy3IU86RYlwOOFqDEsml4CwyT8KeHpsvm25cj2wg7S
- 1Hkali5sUjZ6o34LNxrrYE4RdvBdNyd4/22waFk2P/L6ncUzqIZcn6XXNyybcBkv5/EC
- o4fFIDtUtQojYh4zMGRAHk1v53OYGm+bJB3JOQPIqd8gruKicm0BmCXuJQRLsm3/p3qg
- Z9WN9Q3QJLy2NwOMvDad/5HC1/fCaGIie/TEaPqZ0ua+Qn3WeG4EbZXj/D5/oscGvwZf
- Vum+pFmDVSzLRZ94e4oElXnivTwlzOQm5dOWgB2GdhwHq0TFM05pcudDT3WyE/94IOHJ
- YEDg==
+ d=1e100.net; s=20260707; t=1796379108; x=1796983908;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=jh3kRrnmfha2dAQxpFZuSN4wV3I/a3bCoGk8CYhqh4U=;
+ b=Sh6M8Fjj/JULdG0BturR7U4dx7DwI7oZuo9qOA+SKAblnh14V/gpfBjkKWJvQBT5Md
+ KuWPNb7gUs5E+j+oeYeEO447ZCmceHEkJQbiyJqQkYWT9I5bBjUIFXFaOtuadY1wAB1O
+ s4YOzu0ht8gBplQoXho/Z7S6vcP9oB+JiguHz+x2yqZeFBTCYLuUh5yXAbK8ZQ0hcOut
+ p53qaWzGqbOiI61g4fnsdFGGYvboyNX+X/lWICo+3WY2j3lVhLtkbTfU8rolez1Dfd8Q
+ 9uPu1DzcHDGJWmdll0OZif3b2dvGx0RoB+TQFhLmEzbURVT6FfBcJHSYRCXyBUSvA3EW
+ 1o2Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErGU1kUvfZ/WmU+5IebMA2I7fg75EkwPBuwMe/SIq6nFofQCvCF+Kd4KkV/DSSPoOYwrJvOWSTNjIJA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/SQjk13/bOHH5kIR4VFz3hw4BRzwGkQAgHFYBquI+pAELDOEyw
- wOBCBW+5VP4ze0iXtYwVbMbkPjH6lSm+EXb6P8snJCWgoASsgUth9nqmfvw9gDjT8w==
-X-Gm-Gg: AZFdTZcVeYeV/4B1wlBZJArliQ60h4xUhLjSAjSvukpnLEgIxRAFXxVhlTHIpgp/JLH
- O7Vlj17+POvoRFrS2V3V2nCo/K/V2Hsg6J3OXDkLVsAPQQwDZOnIn6nt0RQn/jOn4ysf1lo09X5
- JomsTaiTSQDTmCYFo3HodjjmX+7yWV/SSyImE5NAZ1YoiS05wu0snj9OOfe85ejhvE2gdlUtDVm
- /5HoE0k9JKgyyljiaIAhtgNP0LbUJcqjDMj85qu7Chk+42ccj8sGrloDV3lTFaToMK8cAFMIFhe
- 62mnDwvDTZ8QHKNKiS10b5/SfaWSdx7MfzRRDDOJ8GxWiiWvfOvBOb1XHq4w0DZWBIcSQmfqwa8
- uScrT6R1mN9K1gwIImUCw50qfH+L3q14aNc3sQ306LAsMch/2xjpdFIZHABLyA1NMTC/bWp+Edy
- m85ri9t8yPuCkSn6SDvcSqyQVj5RgltrXwa5W/v69xUnPpIyrNkrdvYEuaHl9nT3WkuK72mH1aj
- UACghMFifoXJ4i1AzOIjLCsm7o6kzYb/Q6L4ur2qrPqijdO9p5v5Gr4wJoN9hpU5lr1D3VW+Kry
- FAjtq/s+zBk/O9+hSG0EkQ2NeQ3c/MMfZ5fT+D+PCpgpOW5mkhmujTzlo4dYonfHbF2tXGgJzmk
- fd6yoZnZgyZ/gcFVRsX77CQ==
-X-Received: by 2002:a17:902:d585:b0:2f1:73d2:801 with SMTP id
- d9443c01a7336-2f1ba15d6eemr15175065ad.29.1796379104943; 
- Fri, 04 Dec 2026 02:11:44 -0800 (PST)
+ AL+hErEeoC9mSdV0JyqjT4oNy+aGL/q435x8ckU2XMaYx9RDLIHl/WfN/UeADq9A2OeTuuPrU5C+ZI/Rsxc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9EhPPuyFZn1sTXt+CNjv1+gbQPVe7v5ecWIjFFnPmrYG8BDFZx
+ Zyap/lwydy7xTrCA3rEyag5M7JWdrUR04J6UWgUU6Zgovtqk4HYY4og5EWzVvHUtgA==
+X-Gm-Gg: AZFdTZdId4SjOAxWHwmlMm7xIexaq61uj5TKPXmvAVt1sdAQAb+HhmMHsyV9BTmSIUr
+ Q/H4Sb+AugJ4nZkixhhoEXcP17/KNdxkAt5ER85m3ZNbstWUAkmwiR0ksfg+foiB+iixuJZ1NuP
+ +q2LHQ/NNxWQph2iHBkBrP6OvkqDViBpQPnmbqCkPXqa+lNqIoom6Ztz80KsWTv6/mrdqkl2FtM
+ 1N0VpNMWE856p9VBe8KrN8MuGslruXixrmakqnm6OHI9RVca7oANaqb04x96CGPIHS5SYsZfm0v
+ ggeaeoB2ixP114qWVbrBrVU3v8SC2k3CITFJFBJ7Mh0qVwtKZXAQmJwB3KFP4Wa/dHdJGB3pS/L
+ a0wzPvlmdGE0jpzuaYgLCfk2uyFxa79vR7BjTRPX18L8uyo8icBqIgt2p05A6L0a+o3h6otTeOa
+ t5KJrhmVIT4pUrWPvh2Tj9gIMMoJCPuD1ZYNhgoBzunLKmxjlYgXYYy7GgcFwsW2p8lE+iSwQ+i
+ W6TnmtkXrzB7I3WAyBkzRqyodE43LRe2KvtaTjIzaaOcYs2j4dxd7KNIpsnBucbb/iwHoM/86LK
+ X0MIilEg6Y8C+d/71qzGl+S8QTvbK61uZGcC+gAm/Q6tzp3Zi9fMKr9FomvMjLfg4BiA1Dm+RUx
+ kWMkEoiIjx7yEhQyfDYP5eF5LdrwLjHLJABw/sH14mYFh
+X-Received: by 2002:a17:902:f54e:b0:2f1:7883:53fd with SMTP id
+ d9443c01a7336-2f1ba198d8emr14212115ad.34.1796379108628; 
+ Fri, 04 Dec 2026 02:11:48 -0800 (PST)
 Received: from fshao-cloudtop.c.googlers.com
  (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b791c0e3sm8847665ad.33.2026.12.04.02.11.41
+ d9443c01a7336-2f1b791c0e3sm8847665ad.33.2026.12.04.02.11.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 02:11:44 -0800 (PST)
+ Fri, 04 Dec 2026 02:11:48 -0800 (PST)
 From: Fei Shao <fshao@chromium.org>
-Subject: [PATCH 0/2] drm/bridge: Drop redundant drm_edid_valid() check in
- bridge_connector
-Date: Fri, 04 Dec 2026 18:11:18 +0800
-Message-Id: <20261204-drm-bridge-edid-valid-v1-0-dbce73cc6f00@chromium.org>
+Date: Fri, 04 Dec 2026 18:11:19 +0800
+Subject: [PATCH 1/2] drm/bridge: nxp-ptn3460: Validate EDID and free buffer
+ in edid_read
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMeREmsC/yWMywqDMBBFf0VmbSCG+KC/UlwkmbEdsbZMrBTEf
- 3esmwuHyzkbZBKmDLdiA6GVM79nhaosID3D/CDDqAzOuqZy1huUl4nCqA8ho1nDpGtbn1Ksu9o
- PAdT9CA38+3fv/cX5G0dKyxmDfT8ACYhRJHkAAAA=
-X-Change-ID: 20261204-drm-bridge-edid-valid-074ccb5854fa
+Message-Id: <20261204-drm-bridge-edid-valid-v1-1-dbce73cc6f00@chromium.org>
+References: <20261204-drm-bridge-edid-valid-v1-0-dbce73cc6f00@chromium.org>
+In-Reply-To: <20261204-drm-bridge-edid-valid-v1-0-dbce73cc6f00@chromium.org>
 To: Jani Nikula <jani.nikula@intel.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>
@@ -100,35 +99,36 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_bridge_connector_get_modes_edid() currently re-runs drm_edid_valid()
-on the struct drm_edid returned by drm_bridge_edid_read().
+ptn3460_edid_read() reads raw EDID data from I2C into a temporary buffer
+for drm_edid_alloc(), but it neither frees the buffer nor validates the
+allocated struct drm_edid.
 
-The drm_edid_read() family already filters out invalid extension blocks
-from an HF-EEODB EDID, and rerunning drm_edid_valid() rejects the valid
-filtered EDID, leaving the connector with no modes.
+Free the buffer to prevent a memory leak, and validate the allocated
+struct drm_edid with drm_edid_valid().
 
-Patch 1 fixes nxp-ptn3460, the only bridge driver returning an
-unvalidated EDID from drm_edid_alloc(). It also fixes its temporary EDID
-buffer leak.
-(Note on anx7625: it validates via drm_edid_is_valid(), and another
-patch is converting it to drm_edid_read_custom():
-https://lore.kernel.org/all/20261116023740.2257699-1-anx-upstream@analogixsemi.com.cn/ )
-
-Patch 2 drops the redundant drm_edid_valid() check in
-drm_bridge_connector_get_modes_edid() and documents the validation
-requirement for @edid_read callbacks.
-
+Fixes: d0f1fd3a2900 ("drm/bridge: nxp-ptn3460: switch to ->edid_read callback")
 Signed-off-by: Fei Shao <fshao@chromium.org>
 ---
-Fei Shao (2):
-      drm/bridge: nxp-ptn3460: Validate EDID and free buffer in edid_read
-      drm/display: bridge_connector: Drop redundant drm_edid_valid() check
+ drivers/gpu/drm/bridge/nxp-ptn3460.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/gpu/drm/bridge/nxp-ptn3460.c           | 5 +++++
- drivers/gpu/drm/display/drm_bridge_connector.c | 4 +---
- include/drm/drm_bridge.h                       | 9 +++++----
- 3 files changed, 11 insertions(+), 7 deletions(-)
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261204-drm-bridge-edid-valid-074ccb5854fa
+diff --git a/drivers/gpu/drm/bridge/nxp-ptn3460.c b/drivers/gpu/drm/bridge/nxp-ptn3460.c
+index be6a06130ba9..3a8cc4f19ff2 100644
+--- a/drivers/gpu/drm/bridge/nxp-ptn3460.c
++++ b/drivers/gpu/drm/bridge/nxp-ptn3460.c
+@@ -181,6 +181,11 @@ static const struct drm_edid *ptn3460_edid_read(struct drm_bridge *bridge,
+ 	}
+ 
+ 	drm_edid = drm_edid_alloc(edid, EDID_LENGTH);
++	kfree(edid);
++	if (!drm_edid_valid(drm_edid)) {
++		drm_edid_free(drm_edid);
++		drm_edid = NULL;
++	}
+ 
+ out:
+ 	if (power_off)
+
+-- 
+2.56.1.915.g69d5ec7298-goog
 
