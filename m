@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895BD606A334
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9F0606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B8qZotUI
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IL+VIV3k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 938E710E18A;
-	Fri,  4 Dec 2026 23:42:45 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BA8E710ED01
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:37 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-947a607ec40so158411085a.3
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C20CD1131D4;
+	Fri,  4 Dec 2026 23:42:46 +0000 (UTC)
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 938301131D5
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:40 +0000 (UTC)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-921dd972129so33241056d6.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427757; x=1797032557;
+ d=google.com; s=20260707; t=1796427759; x=1797032559;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
- b=B8qZotUIDqDNa0T3S+iMU127E5vFPG6wEbZLdS7wnU1TJ+Jb2SE1sfnAUubcXjVDIr
- 7fKeovfF/x7yEuRvjbDsVnTnsqvSfl4SOXQtuS5TnzRXxs8URuXIRARD6MeT937R1du0
- +d3ImUa3moUqB+fjdYRyANB9xlNtUXLyNTObQiT2icPFC2uAsdGrCXw+dKZVc+D5XF6M
- +oJlhGzY/QuqF1FmMkUDWgJXILay52bU6K9Y9K0jfkk8d96wSxkhaqIo9c7aGCnQtjzO
- kTMktuON6lAhm2dCIGL7Mm9SpEDVgpT9DwaAp63E70Mz0+bv4CIyK8gfN4m25RmAD1Nd
- QoqQ==
+ :content-type; bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
+ b=IL+VIV3k2QWQQnv5g1mKjr5F8uel0fYFXcPcMIHHYlzTxT0Mk9PWWG8Mvev9LYX0zN
+ mnsdP6vvlABugUItEiv34P7wyPyuGHGnNb6wcH0Jxa5wdeRpqZgE3QKZh2fhuYmHKXv0
+ scR26RQHOphkuO1dlKXv0aXmH614H/fbmZ8JHzYD09cdsjy3PvpTEmUZRFTYJx5lSjG6
+ LHM108L2ERM8WnTayoYZoBV0ULSoU6G3aZpoqwQsHrjEXF+nWHUQVt90RLRZwgq1Cmcm
+ p2zEvYCWRHaWZR8Qm91CyWmH3Jlcl0/9LkdUwvSXNHNv1gI7+E1mS1i1YxHmwV2YEOHB
+ osCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427757; x=1797032557;
+ d=1e100.net; s=20260707; t=1796427759; x=1797032559;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
- b=0iNdS5HuudPiqRtYf0Dd9ODlFsLu4HpogsGRWvj9dHAAse+cYkHrCGQYSiiUHr9+vV
- 9uChGJJmv9CORqq+Yjy+JrL1rOrUre018nbvhZLvTfDRrOcgUJ3OLbqZFb/S4Q5AAPSF
- B7PiAg/1eRdgF6aJ8K3VLw2tV0CiqlWuoqeXcQu7Ut5LkWu0pGze/KRWpWWxmn9rRdIQ
- PP81VcLgAPZHly45Bo/y0PC3bM8aAeX2S3aE7lr85Va1YcipDOAn7ANu38j1SA+HeNrp
- w/1cGYR8lrG/bhp5tkRbx2/DRlnTAwGBFJWxlYOYbv5nv/p92kvXYl3VVmh8dGeVsYEs
- 1erA==
-X-Gm-Message-State: APuU4Z9s18DlJXItlWdcyyf68crb08KdMfqiVX52QmuZf6/i6L9lL7RR
- A63mCyALOYnqG7wzUghbFejM2nCust0gTpMqQGdKhViobkkHv179d55zg+9Ftskk9dz3Nyt9xWB
- A4AdQkNTcSyAwzA==
-X-Received: from qkjb6.prod.google.com ([2002:a05:620a:cc6:b0:94a:58bd:f31a])
+ bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
+ b=GvjUCE/7TuNNpL+q1KNLyKFnJfVFCW0gh0jPBi7Z9rsS9n0vB8OoP9mg79W0cBGJvR
+ U9/veyWBGwAgqOTP0c8+AatMhBGOTKzhAL/+hCdcfM9PHsrrhRGlNAmUCxaX6gIWdP/n
+ GFV57c7Ffp9AO1iri9EJDO3zU2McxD9Cvty5HNrcIPxPUbxVd75ZXZv/zAmX9ZACMIhq
+ 2RZiWPzAMdVMBiLDr/gLnzzlt44hqlNxrOw5sG5oiAp0ubpEGJ5TU4BpPgyzxholTxn2
+ 9NhHdxaNLD8IqIrafSde5C/48s93uMHvF+Hb/buSJanHKbaOsWSwwBwJANBGH2R65Cki
+ Z7Xg==
+X-Gm-Message-State: AB4q+uExYzOWu2kxyzZvrhsYJgMNGyZ2fIiMx8V/4GgS+liI8RzxESyj
+ mN6JzWT5g0WqhOXpop475FEW2YO0+HbHkzJy8CNOmdOsfgDWDk9vMgC0wYe41y6hwhhAgJrdiM0
+ QIHT3+4B2T5dA0g==
+X-Received: from qvbre18.prod.google.com
+ ([2002:a05:6214:5e12:b0:921:26ff:214c])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:6313:10b0:94a:8337:5cb6 with SMTP id
- af79cd13be357-94a83375f31mr437483685a.45.1796427756606; 
- Fri, 04 Dec 2026 15:42:36 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:35 -0500
-In-Reply-To: <20261111160814.21326-9-mwen@igalia.com>
+ 2002:a05:6214:2b82:b0:921:8919:8cd6 with SMTP id
+ 6a1803df08f44-921e244f479mr59608816d6.11.1796427759457; 
+ Fri, 04 Dec 2026 15:42:39 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:38 -0500
+In-Reply-To: <20261111160814.21326-14-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-9-mwen@igalia.com>
+ <20261111160814.21326-14-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234235.2132255-1-gildekel@google.com>
-Subject: Re: [PATCH v5 08/15] drm/atomic: check if an active colorop has a
- blob if its type requires one
+Message-ID: <20261204234238.2132948-1-gildekel@google.com>
+Subject: Re: [PATCH v5 13/15] drm/amd/display: allow individual colorop changes
 From: Gil Dekel <gildekel@google.com>
 To: Melissa Wen <mwen@igalia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
@@ -99,48 +99,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Melissa,
 
-Enforcing DATA != NULL when !bypass makes sense in core (and by code
-inspection looks like it also closes a potential NULL blob->length deref
-on amdgpu, though I have not tested AMD). A few comments inline.
+Caveat: I am not involved with AMD and have not compiled or tested this.
+I read through it because we hit the same committed-state fallback
+pattern on i915, so take these as inspection-only observations that
+might be worth double-checking.
 
-> Clarify this in the documentation and reject the atomic commit if
-> colorop TYPE requires a DATA but set bypass to false and no blob
-> submitted.
+> +	colorop_state = drm_atomic_get_new_colorop_state(state, colorop);
+>  	if (!colorop_state)
+> -		return -EINVAL;
+> +		colorop_state = colorop->state;
+>  
+>  	return __set_colorop_in_tf_1d_curve(dc_plane_state, colorop_state);
 
-Worth briefly noting here that i915 and vkms previously accepted
-BYPASS=0 + DATA=0 as pass-through and will now return -EINVAL
-(including on a deactivating commit that clears DATA while leaving
-BYPASS=0, if this behavior has not changed given the discussion on
-patch 06/15).
+Every other refactored helper in this patch validates colorop->type and
+returns -EINVAL on mismatch, except __set_dm_plane_colorop_degamma(),
+which dropped its previous BIT(curve_1d_type) &
+amdgpu_dm_supported_degam_tfs check without adding an explicit
+`colorop->type != DRM_COLOROP_1D_CURVE` check.
 
-> Fixes: e5719e7f1900 ("drm/colorop: Add 3x4 CTM type")
+Also, since this pattern appears nine times across 05/15 and 13/15 (and
+i915 and vkms need the exact same lookup), would it make sense to pull a
+shared lock-asserting drm_atomic_get_new_or_current_colorop_state()
+helper into this series?
 
-Because this patch edits drm_atomic_colorop_check() introduced in 06/15
-(which has no Fixes tag), it cannot be cherry-picked to stable on its
-own for [1]. Introducing drm_atomic_colorop_check() in this patch first
-(before 06/15), or guarding !blob in drivers for stable, would avoid
-that dependency.
+> +	drm_dbg(dev, "3x4 matrix colorop with ID: %d\n", colorop->base.id);
+> +	blob = colorop_state->data;
+> +	if (blob->length == sizeof(struct drm_color_ctm_3x4)) {
 
-> +	if (new_colorop_state->colorop->data_property &&
-> +	    !new_colorop_state->bypass && !new_colorop_state->data) {
-> +		drm_dbg_atomic(new_colorop_state->colorop->dev,
-> +			       "[COLOROP:%d:%d] enabled without a DATA blob\n",
-> +			       new_colorop_state->colorop->base.id,
-> +			       new_colorop_state->colorop->type);
-> +		return -EINVAL;
-> +	}
-
-Two notes here:
-1. As noted on 06/15, returning -EINVAL here also triggers the caller's
-   "isn't in an active color pipeline." log in drm_atomic_check_only().
-2. __drm_colorop_state_init() initializes bypass = true unconditionally
-   even when DRM_COLOROP_FLAG_ALLOW_BYPASS is not set, so a future DATA
-   colorop without a BYPASS property would not hit this check. No
-   in-tree driver creates one today, so should we either document that
-   limitation or handle it (e.g. in __drm_colorop_state_init() or by
-   checking !colorop->bypass_property here)?
-
-[1] https://lore.kernel.org/dri-devel/20251115000237.3561250-19-alex.hung@amd.com/
+This relies on 08/15 rejecting NULL blobs in drm_atomic_check_only(). A
+defensive `if (!blob) return -EINVAL;` might be worth adding in case a
+direct KUnit caller invokes this without going through core atomic
+check.
 
 Assisted-by: Gemini
 Assisted-by: Claude:claude-fable-5.2
