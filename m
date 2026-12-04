@@ -2,59 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090E7606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235ED606A680
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MM34hpZr
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KRii0xva
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 690F7112F82;
-	Fri,  4 Dec 2026 13:53:10 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D51F7112F82
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:53:04 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796392378; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=e3edZc/B4Aq8HvHh9cJUILuqc/Uw3wPuZB5TfsSGegnOsDwlbcqFWd9KbNIVmzL0FzZRwxYqQU/IAiLm425I0CU+ZYB2GzcGLp2ZPkmCfGpGkvXITVGS7hjo9sAwswRYBSAJuQkwc1bgu2CzmkR++KL2/ll9t0gkE7YILjnUjLE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796392378;
- h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=PfFL/FhxabPGAr+VKiRc0NVNjX7r4i6qRMt5hNB8XhE=; 
- b=W+UYp8EkroPlm18rJtkr9Kibfs//3CTso8pp6mqFli1Ui19qjh7oSBwzSDNy/F8cv9xK9CheLGAYKQ52Feix7hHMalEqAlgK0CzhObc4eJnVM+4pzCDGKSg/2tlebWF7r5tQDtrpKNtuG7aiVQLYi16NoAGvDwcKn2wrt2PmMI0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=robert.mader@collabora.com;
- dmarc=pass header.from=<robert.mader@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=MM34hpZrWJPUFv5nw5p1hTSHPbEqDycMWheDRRNbwGMXA68UvNVvqr61JrdiDamO5PETE8DSd69VVfk0zhmozmEV8o1kZI1oAsWZK/l70856gwno8m+vagHV2k5VsGQBxvk+tstgkeWH0ONXw/v/Hru+TtV5dsOn+BtnTccJ6zA=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=PfFL/FhxabPGAr+VKiRc0NVNjX7r4i6qRMt5hNB8XhE=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179639237798376.92030518237914;
- Fri, 4 Dec 2026 05:52:57 -0800 (PST)
-From: Robert Mader <robert.mader@collabora.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Pekka Paalanen <pekka.paalanen@collabora.com>,
- Harry Wentland <harry.wentland@amd.com>, Melissa Wen <mwen@igalia.com>,
- Sebastian Wick <sebastian.wick@redhat.com>,
- Robert Mader <robert.mader@collabora.com>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Oarora Etimis <oaroraetimis@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Leandro Ribeiro <leandro.ribeiro@collabora.com>,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v1 4/4] drm/vkms: Add support for DRM_COLOROP_1D_CURVE_GAMMA24
-Date: Fri,  4 Dec 2026 14:50:38 +0100
-Message-ID: <20261204135131.195561-5-robert.mader@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204135131.195561-1-robert.mader@collabora.com>
-References: <20261204135131.195561-1-robert.mader@collabora.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37AAA10EBFC;
+	Fri,  4 Dec 2026 13:59:44 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A34BD10E866;
+ Fri,  4 Dec 2026 13:59:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=RHLkLuuUy6RE73oUG3FcYJhnW4dIi+WzGJygsN9zZdE=; t=1796392777; x=2111752777; 
+ b=KRii0xvaggigYd20Riz+ELqUOS3ZavPX6Ysd8/d268uKMFj7XLnQ+v0D+vCHTar9SlaA4lmDDQ9
+ lr+GCwvCmvONKrBJukgDo19BG8ZXWNiMoUK57PbYCWHBKDCp9mZ+trfZhpQyUDu9ldEPbZItjb8k9
+ 37dTCPeu6mbFct/9ARMN25d7X+mMpPPnW+arFA//ElmuppSX5EnEgg06ixbeYFVpceG5ZUzKnER0c
+ IYgRDbXP7ktyPCMuvonzTaDfenUYtK2cnasfYSbDPQTxsTm+0g0eMKlH0lyucQWFo2Cw5ZGCTms7k
+ +RoWMbDlaS29Frlqdw/wVGMMF3qcv6/T0VEw==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xZTp1-000000025rs-2d6d; Fri, 04 Dec 2026 14:59:35 +0100
+Message-ID: <219818d0-d6e3-475d-ad96-9e3da7785e39@igalia.com>
+Date: Fri, 4 Dec 2026 13:59:34 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] drm/sched: Track sched fence scheduled and finished
+ time directly
+To: phasta@kernel.org, dri-devel@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>, amd-gfx@lists.freedesktop.org
+References: <20261203174025.10557-1-tvrtko.ursulin@igalia.com>
+ <d29f5d21e5dc165102678b808f13edd2c6b17420.camel@mailbox.org>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <d29f5d21e5dc165102678b808f13edd2c6b17420.camel@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,1020 +56,381 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-And its inverse, using the pow22 function from the script. The sizes where
-determined to match the max error of the already existing functions,
-rounded to up to the next decimal value.
 
-The Gamma 2.4 EOTF is typically used for SDR video content.
+On 04/12/2026 09:36, Philipp Stanner wrote:
+> On Thu, 2026-12-03 at 17:40 +0000, Tvrtko Ursulin wrote:
+>> Philipp reports the current usage of overwriting the dma-fence timestamp
+>> from the free_job worker is racy and unsafe due missing memory ordering
+>> and especially with drivers which use own unordered submit workqueue for
+>> the scheduler. Consider also that the timestamp field is the union in the
+>> dma-fence object.
+> 
+> I *think* this should de jure be fixed by my series being in misc-
+> fixes:
+> 
+> https://lore.kernel.org/dri-devel/944048822422e000f5af5abbb04797dd3159e763.camel@mailbox.org/
 
-See
-https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/539
-for more context.
+Not quite! :) My fix is on top of yours, applicable even to strongly 
+ordered platforms.
 
-Signed-off-by: Robert Mader <robert.mader@collabora.com>
----
- .../gpu/drm/vkms/scripts/color-curve-lut.py   |  18 +-
- drivers/gpu/drm/vkms/tests/vkms_color_test.c  |   6 +
- drivers/gpu/drm/vkms/vkms_colorop.c           |   4 +-
- drivers/gpu/drm/vkms/vkms_composer.c          |  13 +
- drivers/gpu/drm/vkms/vkms_luts.c              | 854 ++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_luts.h              |   2 +
- 6 files changed, 893 insertions(+), 4 deletions(-)
+> Nevertheless, your patch here is desirable. Do we agree that it should
+> end up in misc-next as a general improvement?
 
-diff --git a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-index 6a1fa804d16f..e2a13cd0f7fe 100644
---- a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-+++ b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-@@ -61,6 +61,8 @@ Function               LUT size   Max error
- ----------------------------------------------
- pow 2.2                270        9.320331e-06
- inverse pow 2.2        370        1.056258e-05
-+pow 2.4                270        9.537672e-06
-+inverse pow 2.4        460        1.071102e-05
- piece-wise sRGB        260        9.298192e-06
- inv piece-wise sRGB    330        1.001394e-05
- PQ                     380        9.159226e-06
-@@ -69,9 +71,10 @@ BT.2020 OETF           270        9.762646e-06
- inv BT.2020 OETF       240        9.924004e-06
- ----------------------------------------------
- 
--Note: inverse pow 2.2 and inverse piece-wise sRGB LUTs stopped improving with
--fewer taps than inverse PQ, but their max_error didn't drop below 10^-5, even
--with very large LUTs. This can be attributed to quantization error.
-+Note: inverse pow 2.2, inverse pow 2.4 and inverse piece-wise sRGB LUTs stopped
-+improving with fewer taps than inverse PQ, but their max_error didn't drop
-+below 10^-5, even with very large LUTs. This can be attributed to quantization
-+error.
- """
- 
- import sys
-@@ -374,6 +377,14 @@ class Functions:
-     def pow22_inv(x):
-         return pow(x, 1.0 / 2.2)
- 
-+    @staticmethod
-+    def pow24(x):
-+        return pow(x, 2.4)
-+
-+    @staticmethod
-+    def pow24_inv(x):
-+        return pow(x, 1.0 / 2.4)
-+
-     @staticmethod
-     def srgb(x):
-         if x <= 0.04045:
-@@ -519,6 +530,7 @@ def main(args):
-     function_table = {
-         "srgb": (Functions.srgb, Functions.srgb_inv),
-         "pow22": (Functions.pow22, Functions.pow22_inv),
-+        "pow24": (Functions.pow24, Functions.pow24_inv),
-         "pq": (Functions.pq, Functions.pq_inv),
-         "bt2020_oetf": (Functions.bt2020_oetf, Functions.bt2020_oetf_inv),
-     }
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-index 8a1cc8e3f774..ee0a5599a1ad 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-@@ -156,6 +156,11 @@ static void vkms_color_gamma22_inv_gamma22(struct kunit *test)
- 	vkms_color_test_inv_lut(test, &gamma22_eotf, &gamma22_inv_eotf, 304, 2);
- }
- 
-+static void vkms_color_gamma24_inv_gamma24(struct kunit *test)
-+{
-+	vkms_color_test_inv_lut(test, &gamma24_eotf, &gamma24_inv_eotf, 389, 3);
-+}
-+
- #define FIXPT_HALF        (DRM_FIXED_ONE >> 1)
- #define FIXPT_QUARTER     (DRM_FIXED_ONE >> 2)
- 
-@@ -407,6 +412,7 @@ static struct kunit_case vkms_color_test_cases[] = {
- 	KUNIT_CASE(vkms_color_test_linear),
- 	KUNIT_CASE(vkms_color_srgb_inv_srgb),
- 	KUNIT_CASE(vkms_color_gamma22_inv_gamma22),
-+	KUNIT_CASE(vkms_color_gamma24_inv_gamma24),
- 	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
- 	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
- 	{}
-diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/vkms_colorop.c
-index 625a590c6a2f..db16d7e2a42f 100644
---- a/drivers/gpu/drm/vkms/vkms_colorop.c
-+++ b/drivers/gpu/drm/vkms/vkms_colorop.c
-@@ -12,7 +12,9 @@ static const u64 supported_tfs =
- 	BIT(DRM_COLOROP_1D_CURVE_SRGB_EOTF) |
- 	BIT(DRM_COLOROP_1D_CURVE_SRGB_INV_EOTF) |
- 	BIT(DRM_COLOROP_1D_CURVE_GAMMA22) |
--	BIT(DRM_COLOROP_1D_CURVE_GAMMA22_INV);
-+	BIT(DRM_COLOROP_1D_CURVE_GAMMA22_INV) |
-+	BIT(DRM_COLOROP_1D_CURVE_GAMMA24) |
-+	BIT(DRM_COLOROP_1D_CURVE_GAMMA24_INV);
- 
- static const u64 supported_fm =
- 	BIT(DRM_COLOROP_FM_YCBCR601_FULL_RGB) |
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 8eaad80ad469..184ca8040f9e 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -277,6 +277,19 @@ static void apply_colorop(struct pixel_argb_s32 *pixel, struct drm_colorop *colo
- 			pixel->b = apply_lut_to_channel_value(&gamma22_inv_eotf, pixel->b,
- 							      LUT_BLUE);
- 			break;
-+		case DRM_COLOROP_1D_CURVE_GAMMA24:
-+			pixel->r = apply_lut_to_channel_value(&gamma24_eotf, pixel->r, LUT_RED);
-+			pixel->g = apply_lut_to_channel_value(&gamma24_eotf, pixel->g, LUT_GREEN);
-+			pixel->b = apply_lut_to_channel_value(&gamma24_eotf, pixel->b, LUT_BLUE);
-+			break;
-+		case DRM_COLOROP_1D_CURVE_GAMMA24_INV:
-+			pixel->r = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->r,
-+							      LUT_RED);
-+			pixel->g = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->g,
-+							      LUT_GREEN);
-+			pixel->b = apply_lut_to_channel_value(&gamma24_inv_eotf, pixel->b,
-+							      LUT_BLUE);
-+			break;
- 		default:
- 			drm_WARN_ONCE(dev, true,
- 				      "unknown colorop 1D curve type %d\n",
-diff --git a/drivers/gpu/drm/vkms/vkms_luts.c b/drivers/gpu/drm/vkms/vkms_luts.c
-index dcdeae68536f..fb7d56c06218 100644
---- a/drivers/gpu/drm/vkms/vkms_luts.c
-+++ b/drivers/gpu/drm/vkms/vkms_luts.c
-@@ -5650,3 +5650,857 @@ const struct vkms_color_lut gamma22_inv_eotf = {
- 	.lut_length = ARRAY_SIZE(inv_pow22_y)
- };
- EXPORT_SYMBOL(gamma22_inv_eotf);
-+
-+static u16 pow24_x[] = {
-+	0x0000, 0x01ff, 0x03ff, 0x05ff, 0x07ff, 0x09ff, 0x0bff, 0x0dff,
-+	0x0fff, 0x11ff, 0x13ff, 0x15ff, 0x17ff, 0x18ff, 0x19ff, 0x1aff,
-+	0x1bff, 0x1cff, 0x1dff, 0x1eff, 0x1fff, 0x20ff, 0x21ff, 0x23ff,
-+	0x24ff, 0x25ff, 0x27ff, 0x28ff, 0x29ff, 0x2aff, 0x2bff, 0x2cff,
-+	0x2dff, 0x2eff, 0x2fff, 0x30ff, 0x31ff, 0x32ff, 0x33ff, 0x34ff,
-+	0x35ff, 0x36ff, 0x37ff, 0x38ff, 0x39ff, 0x3aff, 0x3bff, 0x3cff,
-+	0x3dff, 0x3eff, 0x3fff, 0x40ff, 0x41ff, 0x427f, 0x42ff, 0x43ff,
-+	0x44ff, 0x45ff, 0x46ff, 0x47ff, 0x48ff, 0x49ff, 0x4aff, 0x4bff,
-+	0x4cff, 0x4dff, 0x4eff, 0x4fff, 0x50ff, 0x51ff, 0x52ff, 0x53ff,
-+	0x54ff, 0x55ff, 0x56ff, 0x57ff, 0x58ff, 0x59ff, 0x5a7f, 0x5aff,
-+	0x5bff, 0x5cff, 0x5dff, 0x5eff, 0x5fff, 0x607f, 0x60ff, 0x617f,
-+	0x61ff, 0x62ff, 0x63ff, 0x64ff, 0x65ff, 0x66ff, 0x67ff, 0x68ff,
-+	0x69ff, 0x6aff, 0x6bff, 0x6cff, 0x6dff, 0x6eff, 0x6f7f, 0x6fff,
-+	0x70ff, 0x71ff, 0x72ff, 0x73ff, 0x74ff, 0x75ff, 0x76ff, 0x77ff,
-+	0x78ff, 0x79ff, 0x7aff, 0x7bff, 0x7cff, 0x7dff, 0x7e7f, 0x7eff,
-+	0x7fff, 0x80ff, 0x81ff, 0x82ff, 0x83ff, 0x84ff, 0x85ff, 0x86ff,
-+	0x877f, 0x87ff, 0x88ff, 0x89ff, 0x8aff, 0x8bff, 0x8cff, 0x8d7f,
-+	0x8dff, 0x8eff, 0x8fff, 0x90ff, 0x91ff, 0x92ff, 0x93ff, 0x94ff,
-+	0x95ff, 0x96ff, 0x97ff, 0x98ff, 0x99ff, 0x9aff, 0x9bff, 0x9cff,
-+	0x9dff, 0x9eff, 0x9fff, 0xa0ff, 0xa1ff, 0xa27f, 0xa2ff, 0xa3ff,
-+	0xa47f, 0xa4ff, 0xa5ff, 0xa6ff, 0xa77f, 0xa7ff, 0xa8ff, 0xa9ff,
-+	0xaaff, 0xabff, 0xacff, 0xadff, 0xaeff, 0xaf7f, 0xafff, 0xb07f,
-+	0xb0ff, 0xb17f, 0xb1ff, 0xb27f, 0xb2ff, 0xb3ff, 0xb4ff, 0xb5ff,
-+	0xb6ff, 0xb7ff, 0xb8ff, 0xb9ff, 0xbaff, 0xbbff, 0xbcff, 0xbdff,
-+	0xbe7f, 0xbeff, 0xbfff, 0xc0ff, 0xc1ff, 0xc2ff, 0xc37f, 0xc3ff,
-+	0xc4ff, 0xc5ff, 0xc6ff, 0xc7ff, 0xc8ff, 0xc9ff, 0xcaff, 0xcbff,
-+	0xcc7f, 0xccff, 0xcdff, 0xceff, 0xcfff, 0xd0ff, 0xd1ff, 0xd2ff,
-+	0xd3ff, 0xd4ff, 0xd5ff, 0xd6ff, 0xd77f, 0xd7ff, 0xd87f, 0xd8ff,
-+	0xd97f, 0xd9ff, 0xda7f, 0xdaff, 0xdbff, 0xdcff, 0xddff, 0xdeff,
-+	0xdfff, 0xe0ff, 0xe17f, 0xe1ff, 0xe27f, 0xe2ff, 0xe3ff, 0xe4ff,
-+	0xe5ff, 0xe6ff, 0xe7ff, 0xe87f, 0xe8ff, 0xe9ff, 0xeaff, 0xebff,
-+	0xecff, 0xedff, 0xeeff, 0xefff, 0xf0ff, 0xf1ff, 0xf2ff, 0xf37f,
-+	0xf3ff, 0xf47f, 0xf4ff, 0xf5ff, 0xf6ff, 0xf7ff, 0xf8ff, 0xf9ff,
-+	0xfaff, 0xfbff, 0xfcff, 0xfdff, 0xfeff, 0xffff
-+};
-+
-+static struct drm_color_lut pow24_y[] = {
-+	{ 0x0000, 0x0000, 0x0000, 0 },
-+	{ 0x0001, 0x0001, 0x0001, 0 },
-+	{ 0x0003, 0x0003, 0x0003, 0 },
-+	{ 0x0008, 0x0008, 0x0008, 0 },
-+	{ 0x0010, 0x0010, 0x0010, 0 },
-+	{ 0x001b, 0x001b, 0x001b, 0 },
-+	{ 0x002a, 0x002a, 0x002a, 0 },
-+	{ 0x003d, 0x003d, 0x003d, 0 },
-+	{ 0x0054, 0x0054, 0x0054, 0 },
-+	{ 0x0070, 0x0070, 0x0070, 0 },
-+	{ 0x0090, 0x0090, 0x0090, 0 },
-+	{ 0x00b5, 0x00b5, 0x00b5, 0 },
-+	{ 0x00df, 0x00df, 0x00df, 0 },
-+	{ 0x00f6, 0x00f6, 0x00f6, 0 },
-+	{ 0x010f, 0x010f, 0x010f, 0 },
-+	{ 0x0128, 0x0128, 0x0128, 0 },
-+	{ 0x0143, 0x0143, 0x0143, 0 },
-+	{ 0x0160, 0x0160, 0x0160, 0 },
-+	{ 0x017e, 0x017e, 0x017e, 0 },
-+	{ 0x019d, 0x019d, 0x019d, 0 },
-+	{ 0x01be, 0x01be, 0x01be, 0 },
-+	{ 0x01e0, 0x01e0, 0x01e0, 0 },
-+	{ 0x0203, 0x0203, 0x0203, 0 },
-+	{ 0x024f, 0x024f, 0x024f, 0 },
-+	{ 0x0277, 0x0277, 0x0277, 0 },
-+	{ 0x02a1, 0x02a1, 0x02a1, 0 },
-+	{ 0x02f9, 0x02f9, 0x02f9, 0 },
-+	{ 0x0328, 0x0328, 0x0328, 0 },
-+	{ 0x0358, 0x0358, 0x0358, 0 },
-+	{ 0x038a, 0x038a, 0x038a, 0 },
-+	{ 0x03bd, 0x03bd, 0x03bd, 0 },
-+	{ 0x03f2, 0x03f2, 0x03f2, 0 },
-+	{ 0x0429, 0x0429, 0x0429, 0 },
-+	{ 0x0461, 0x0461, 0x0461, 0 },
-+	{ 0x049b, 0x049b, 0x049b, 0 },
-+	{ 0x04d7, 0x04d7, 0x04d7, 0 },
-+	{ 0x0515, 0x0515, 0x0515, 0 },
-+	{ 0x0554, 0x0554, 0x0554, 0 },
-+	{ 0x0595, 0x0595, 0x0595, 0 },
-+	{ 0x05d8, 0x05d8, 0x05d8, 0 },
-+	{ 0x061d, 0x061d, 0x061d, 0 },
-+	{ 0x0663, 0x0663, 0x0663, 0 },
-+	{ 0x06ab, 0x06ab, 0x06ab, 0 },
-+	{ 0x06f5, 0x06f5, 0x06f5, 0 },
-+	{ 0x0741, 0x0741, 0x0741, 0 },
-+	{ 0x078f, 0x078f, 0x078f, 0 },
-+	{ 0x07df, 0x07df, 0x07df, 0 },
-+	{ 0x0830, 0x0830, 0x0830, 0 },
-+	{ 0x0884, 0x0884, 0x0884, 0 },
-+	{ 0x08d9, 0x08d9, 0x08d9, 0 },
-+	{ 0x0930, 0x0930, 0x0930, 0 },
-+	{ 0x0989, 0x0989, 0x0989, 0 },
-+	{ 0x09e5, 0x09e5, 0x09e5, 0 },
-+	{ 0x0a13, 0x0a13, 0x0a13, 0 },
-+	{ 0x0a42, 0x0a42, 0x0a42, 0 },
-+	{ 0x0aa1, 0x0aa1, 0x0aa1, 0 },
-+	{ 0x0b02, 0x0b02, 0x0b02, 0 },
-+	{ 0x0b65, 0x0b65, 0x0b65, 0 },
-+	{ 0x0bca, 0x0bca, 0x0bca, 0 },
-+	{ 0x0c31, 0x0c31, 0x0c31, 0 },
-+	{ 0x0c9a, 0x0c9a, 0x0c9a, 0 },
-+	{ 0x0d05, 0x0d05, 0x0d05, 0 },
-+	{ 0x0d72, 0x0d72, 0x0d72, 0 },
-+	{ 0x0de1, 0x0de1, 0x0de1, 0 },
-+	{ 0x0e52, 0x0e52, 0x0e52, 0 },
-+	{ 0x0ec6, 0x0ec6, 0x0ec6, 0 },
-+	{ 0x0f3b, 0x0f3b, 0x0f3b, 0 },
-+	{ 0x0fb3, 0x0fb3, 0x0fb3, 0 },
-+	{ 0x102c, 0x102c, 0x102c, 0 },
-+	{ 0x10a8, 0x10a8, 0x10a8, 0 },
-+	{ 0x1126, 0x1126, 0x1126, 0 },
-+	{ 0x11a6, 0x11a6, 0x11a6, 0 },
-+	{ 0x1228, 0x1228, 0x1228, 0 },
-+	{ 0x12ac, 0x12ac, 0x12ac, 0 },
-+	{ 0x1333, 0x1333, 0x1333, 0 },
-+	{ 0x13bc, 0x13bc, 0x13bc, 0 },
-+	{ 0x1446, 0x1446, 0x1446, 0 },
-+	{ 0x14d4, 0x14d4, 0x14d4, 0 },
-+	{ 0x151b, 0x151b, 0x151b, 0 },
-+	{ 0x1563, 0x1563, 0x1563, 0 },
-+	{ 0x15f4, 0x15f4, 0x15f4, 0 },
-+	{ 0x1688, 0x1688, 0x1688, 0 },
-+	{ 0x171e, 0x171e, 0x171e, 0 },
-+	{ 0x17b6, 0x17b6, 0x17b6, 0 },
-+	{ 0x1851, 0x1851, 0x1851, 0 },
-+	{ 0x189f, 0x189f, 0x189f, 0 },
-+	{ 0x18ee, 0x18ee, 0x18ee, 0 },
-+	{ 0x193d, 0x193d, 0x193d, 0 },
-+	{ 0x198d, 0x198d, 0x198d, 0 },
-+	{ 0x1a2e, 0x1a2e, 0x1a2e, 0 },
-+	{ 0x1ad2, 0x1ad2, 0x1ad2, 0 },
-+	{ 0x1b77, 0x1b77, 0x1b77, 0 },
-+	{ 0x1c20, 0x1c20, 0x1c20, 0 },
-+	{ 0x1cca, 0x1cca, 0x1cca, 0 },
-+	{ 0x1d77, 0x1d77, 0x1d77, 0 },
-+	{ 0x1e26, 0x1e26, 0x1e26, 0 },
-+	{ 0x1ed8, 0x1ed8, 0x1ed8, 0 },
-+	{ 0x1f8c, 0x1f8c, 0x1f8c, 0 },
-+	{ 0x2042, 0x2042, 0x2042, 0 },
-+	{ 0x20fb, 0x20fb, 0x20fb, 0 },
-+	{ 0x21b6, 0x21b6, 0x21b6, 0 },
-+	{ 0x2274, 0x2274, 0x2274, 0 },
-+	{ 0x22d3, 0x22d3, 0x22d3, 0 },
-+	{ 0x2334, 0x2334, 0x2334, 0 },
-+	{ 0x23f6, 0x23f6, 0x23f6, 0 },
-+	{ 0x24bb, 0x24bb, 0x24bb, 0 },
-+	{ 0x2582, 0x2582, 0x2582, 0 },
-+	{ 0x264b, 0x264b, 0x264b, 0 },
-+	{ 0x2717, 0x2717, 0x2717, 0 },
-+	{ 0x27e6, 0x27e6, 0x27e6, 0 },
-+	{ 0x28b7, 0x28b7, 0x28b7, 0 },
-+	{ 0x298a, 0x298a, 0x298a, 0 },
-+	{ 0x2a60, 0x2a60, 0x2a60, 0 },
-+	{ 0x2b39, 0x2b39, 0x2b39, 0 },
-+	{ 0x2c14, 0x2c14, 0x2c14, 0 },
-+	{ 0x2cf1, 0x2cf1, 0x2cf1, 0 },
-+	{ 0x2dd1, 0x2dd1, 0x2dd1, 0 },
-+	{ 0x2eb4, 0x2eb4, 0x2eb4, 0 },
-+	{ 0x2f26, 0x2f26, 0x2f26, 0 },
-+	{ 0x2f99, 0x2f99, 0x2f99, 0 },
-+	{ 0x3080, 0x3080, 0x3080, 0 },
-+	{ 0x316a, 0x316a, 0x316a, 0 },
-+	{ 0x3257, 0x3257, 0x3257, 0 },
-+	{ 0x3346, 0x3346, 0x3346, 0 },
-+	{ 0x3438, 0x3438, 0x3438, 0 },
-+	{ 0x352c, 0x352c, 0x352c, 0 },
-+	{ 0x3623, 0x3623, 0x3623, 0 },
-+	{ 0x371d, 0x371d, 0x371d, 0 },
-+	{ 0x379a, 0x379a, 0x379a, 0 },
-+	{ 0x3819, 0x3819, 0x3819, 0 },
-+	{ 0x3917, 0x3917, 0x3917, 0 },
-+	{ 0x3a19, 0x3a19, 0x3a19, 0 },
-+	{ 0x3b1d, 0x3b1d, 0x3b1d, 0 },
-+	{ 0x3c23, 0x3c23, 0x3c23, 0 },
-+	{ 0x3d2d, 0x3d2d, 0x3d2d, 0 },
-+	{ 0x3db2, 0x3db2, 0x3db2, 0 },
-+	{ 0x3e39, 0x3e39, 0x3e39, 0 },
-+	{ 0x3f47, 0x3f47, 0x3f47, 0 },
-+	{ 0x4058, 0x4058, 0x4058, 0 },
-+	{ 0x416c, 0x416c, 0x416c, 0 },
-+	{ 0x4283, 0x4283, 0x4283, 0 },
-+	{ 0x439c, 0x439c, 0x439c, 0 },
-+	{ 0x44b8, 0x44b8, 0x44b8, 0 },
-+	{ 0x45d7, 0x45d7, 0x45d7, 0 },
-+	{ 0x46f8, 0x46f8, 0x46f8, 0 },
-+	{ 0x481c, 0x481c, 0x481c, 0 },
-+	{ 0x4943, 0x4943, 0x4943, 0 },
-+	{ 0x4a6c, 0x4a6c, 0x4a6c, 0 },
-+	{ 0x4b98, 0x4b98, 0x4b98, 0 },
-+	{ 0x4cc7, 0x4cc7, 0x4cc7, 0 },
-+	{ 0x4df9, 0x4df9, 0x4df9, 0 },
-+	{ 0x4f2e, 0x4f2e, 0x4f2e, 0 },
-+	{ 0x5065, 0x5065, 0x5065, 0 },
-+	{ 0x519f, 0x519f, 0x519f, 0 },
-+	{ 0x52dc, 0x52dc, 0x52dc, 0 },
-+	{ 0x541b, 0x541b, 0x541b, 0 },
-+	{ 0x555e, 0x555e, 0x555e, 0 },
-+	{ 0x5600, 0x5600, 0x5600, 0 },
-+	{ 0x56a3, 0x56a3, 0x56a3, 0 },
-+	{ 0x57eb, 0x57eb, 0x57eb, 0 },
-+	{ 0x5890, 0x5890, 0x5890, 0 },
-+	{ 0x5936, 0x5936, 0x5936, 0 },
-+	{ 0x5a83, 0x5a83, 0x5a83, 0 },
-+	{ 0x5bd4, 0x5bd4, 0x5bd4, 0 },
-+	{ 0x5c7d, 0x5c7d, 0x5c7d, 0 },
-+	{ 0x5d27, 0x5d27, 0x5d27, 0 },
-+	{ 0x5e7d, 0x5e7d, 0x5e7d, 0 },
-+	{ 0x5fd6, 0x5fd6, 0x5fd6, 0 },
-+	{ 0x6132, 0x6132, 0x6132, 0 },
-+	{ 0x6290, 0x6290, 0x6290, 0 },
-+	{ 0x63f2, 0x63f2, 0x63f2, 0 },
-+	{ 0x6556, 0x6556, 0x6556, 0 },
-+	{ 0x66be, 0x66be, 0x66be, 0 },
-+	{ 0x6772, 0x6772, 0x6772, 0 },
-+	{ 0x6828, 0x6828, 0x6828, 0 },
-+	{ 0x68de, 0x68de, 0x68de, 0 },
-+	{ 0x6995, 0x6995, 0x6995, 0 },
-+	{ 0x6a4c, 0x6a4c, 0x6a4c, 0 },
-+	{ 0x6b05, 0x6b05, 0x6b05, 0 },
-+	{ 0x6bbe, 0x6bbe, 0x6bbe, 0 },
-+	{ 0x6c78, 0x6c78, 0x6c78, 0 },
-+	{ 0x6ded, 0x6ded, 0x6ded, 0 },
-+	{ 0x6f66, 0x6f66, 0x6f66, 0 },
-+	{ 0x70e2, 0x70e2, 0x70e2, 0 },
-+	{ 0x7260, 0x7260, 0x7260, 0 },
-+	{ 0x73e2, 0x73e2, 0x73e2, 0 },
-+	{ 0x7566, 0x7566, 0x7566, 0 },
-+	{ 0x76ed, 0x76ed, 0x76ed, 0 },
-+	{ 0x7878, 0x7878, 0x7878, 0 },
-+	{ 0x7a05, 0x7a05, 0x7a05, 0 },
-+	{ 0x7b95, 0x7b95, 0x7b95, 0 },
-+	{ 0x7d29, 0x7d29, 0x7d29, 0 },
-+	{ 0x7df3, 0x7df3, 0x7df3, 0 },
-+	{ 0x7ebf, 0x7ebf, 0x7ebf, 0 },
-+	{ 0x8058, 0x8058, 0x8058, 0 },
-+	{ 0x81f4, 0x81f4, 0x81f4, 0 },
-+	{ 0x8393, 0x8393, 0x8393, 0 },
-+	{ 0x8536, 0x8536, 0x8536, 0 },
-+	{ 0x8608, 0x8608, 0x8608, 0 },
-+	{ 0x86db, 0x86db, 0x86db, 0 },
-+	{ 0x8883, 0x8883, 0x8883, 0 },
-+	{ 0x8a2e, 0x8a2e, 0x8a2e, 0 },
-+	{ 0x8bdd, 0x8bdd, 0x8bdd, 0 },
-+	{ 0x8d8e, 0x8d8e, 0x8d8e, 0 },
-+	{ 0x8f42, 0x8f42, 0x8f42, 0 },
-+	{ 0x90fa, 0x90fa, 0x90fa, 0 },
-+	{ 0x92b4, 0x92b4, 0x92b4, 0 },
-+	{ 0x9472, 0x9472, 0x9472, 0 },
-+	{ 0x9552, 0x9552, 0x9552, 0 },
-+	{ 0x9633, 0x9633, 0x9633, 0 },
-+	{ 0x97f6, 0x97f6, 0x97f6, 0 },
-+	{ 0x99bd, 0x99bd, 0x99bd, 0 },
-+	{ 0x9b87, 0x9b87, 0x9b87, 0 },
-+	{ 0x9d54, 0x9d54, 0x9d54, 0 },
-+	{ 0x9f24, 0x9f24, 0x9f24, 0 },
-+	{ 0xa0f7, 0xa0f7, 0xa0f7, 0 },
-+	{ 0xa2cd, 0xa2cd, 0xa2cd, 0 },
-+	{ 0xa4a7, 0xa4a7, 0xa4a7, 0 },
-+	{ 0xa683, 0xa683, 0xa683, 0 },
-+	{ 0xa863, 0xa863, 0xa863, 0 },
-+	{ 0xa954, 0xa954, 0xa954, 0 },
-+	{ 0xaa46, 0xaa46, 0xaa46, 0 },
-+	{ 0xab38, 0xab38, 0xab38, 0 },
-+	{ 0xac2c, 0xac2c, 0xac2c, 0 },
-+	{ 0xad20, 0xad20, 0xad20, 0 },
-+	{ 0xae15, 0xae15, 0xae15, 0 },
-+	{ 0xaf0a, 0xaf0a, 0xaf0a, 0 },
-+	{ 0xb001, 0xb001, 0xb001, 0 },
-+	{ 0xb1f0, 0xb1f0, 0xb1f0, 0 },
-+	{ 0xb3e3, 0xb3e3, 0xb3e3, 0 },
-+	{ 0xb5d8, 0xb5d8, 0xb5d8, 0 },
-+	{ 0xb7d1, 0xb7d1, 0xb7d1, 0 },
-+	{ 0xb9cd, 0xb9cd, 0xb9cd, 0 },
-+	{ 0xbbcd, 0xbbcd, 0xbbcd, 0 },
-+	{ 0xbccd, 0xbccd, 0xbccd, 0 },
-+	{ 0xbdcf, 0xbdcf, 0xbdcf, 0 },
-+	{ 0xbed1, 0xbed1, 0xbed1, 0 },
-+	{ 0xbfd5, 0xbfd5, 0xbfd5, 0 },
-+	{ 0xc1dd, 0xc1dd, 0xc1dd, 0 },
-+	{ 0xc3e9, 0xc3e9, 0xc3e9, 0 },
-+	{ 0xc5f9, 0xc5f9, 0xc5f9, 0 },
-+	{ 0xc80b, 0xc80b, 0xc80b, 0 },
-+	{ 0xca21, 0xca21, 0xca21, 0 },
-+	{ 0xcb2d, 0xcb2d, 0xcb2d, 0 },
-+	{ 0xcc3a, 0xcc3a, 0xcc3a, 0 },
-+	{ 0xce56, 0xce56, 0xce56, 0 },
-+	{ 0xd075, 0xd075, 0xd075, 0 },
-+	{ 0xd298, 0xd298, 0xd298, 0 },
-+	{ 0xd4be, 0xd4be, 0xd4be, 0 },
-+	{ 0xd6e7, 0xd6e7, 0xd6e7, 0 },
-+	{ 0xd913, 0xd913, 0xd913, 0 },
-+	{ 0xdb43, 0xdb43, 0xdb43, 0 },
-+	{ 0xdd76, 0xdd76, 0xdd76, 0 },
-+	{ 0xdfac, 0xdfac, 0xdfac, 0 },
-+	{ 0xe1e6, 0xe1e6, 0xe1e6, 0 },
-+	{ 0xe304, 0xe304, 0xe304, 0 },
-+	{ 0xe423, 0xe423, 0xe423, 0 },
-+	{ 0xe542, 0xe542, 0xe542, 0 },
-+	{ 0xe663, 0xe663, 0xe663, 0 },
-+	{ 0xe8a6, 0xe8a6, 0xe8a6, 0 },
-+	{ 0xeaed, 0xeaed, 0xeaed, 0 },
-+	{ 0xed37, 0xed37, 0xed37, 0 },
-+	{ 0xef84, 0xef84, 0xef84, 0 },
-+	{ 0xf1d5, 0xf1d5, 0xf1d5, 0 },
-+	{ 0xf429, 0xf429, 0xf429, 0 },
-+	{ 0xf680, 0xf680, 0xf680, 0 },
-+	{ 0xf8db, 0xf8db, 0xf8db, 0 },
-+	{ 0xfb39, 0xfb39, 0xfb39, 0 },
-+	{ 0xfd9a, 0xfd9a, 0xfd9a, 0 },
-+	{ 0xffff, 0xffff, 0xffff, 0 }
-+};
-+
-+static_assert(ARRAY_SIZE(pow24_x) == ARRAY_SIZE(pow24_y),
-+	      "pow24 x and y must have the same number of entries");
-+
-+const struct vkms_color_lut gamma24_eotf = {
-+	.x = pow24_x,
-+	.y = pow24_y,
-+	.lut_length = ARRAY_SIZE(pow24_y)
-+};
-+EXPORT_SYMBOL(gamma24_eotf);
-+
-+static u16 pow24_inv_x[] = {
-+	0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
-+	0x0008, 0x0009, 0x000a, 0x000b, 0x000c, 0x000d, 0x000e, 0x000f,
-+	0x0010, 0x0011, 0x0012, 0x0013, 0x0015, 0x0017, 0x0019, 0x001b,
-+	0x001d, 0x001f, 0x0021, 0x0023, 0x0027, 0x002b, 0x002f, 0x0033,
-+	0x0037, 0x003b, 0x003d, 0x003f, 0x0041, 0x0043, 0x0045, 0x0047,
-+	0x0049, 0x004b, 0x004f, 0x0053, 0x0057, 0x005b, 0x005f, 0x0063,
-+	0x0067, 0x006b, 0x006f, 0x0073, 0x0077, 0x007b, 0x007f, 0x0083,
-+	0x0087, 0x008b, 0x008f, 0x0097, 0x009f, 0x00a7, 0x00af, 0x00b7,
-+	0x00bf, 0x00c7, 0x00cf, 0x00d7, 0x00df, 0x00e7, 0x00ef, 0x00f7,
-+	0x00ff, 0x0107, 0x010f, 0x0117, 0x011f, 0x0127, 0x012f, 0x0137,
-+	0x013f, 0x014f, 0x015f, 0x016f, 0x017f, 0x018f, 0x019f, 0x01af,
-+	0x01bf, 0x01cf, 0x01df, 0x01ef, 0x01ff, 0x020f, 0x021f, 0x022f,
-+	0x023f, 0x024f, 0x025f, 0x026f, 0x0277, 0x027f, 0x028f, 0x029f,
-+	0x02af, 0x02bf, 0x02df, 0x02ff, 0x030f, 0x031f, 0x033f, 0x035f,
-+	0x037f, 0x039f, 0x03bf, 0x03df, 0x03ef, 0x03ff, 0x041f, 0x043f,
-+	0x045f, 0x046f, 0x047f, 0x048f, 0x049f, 0x04bf, 0x04df, 0x04ff,
-+	0x051f, 0x053f, 0x055f, 0x057f, 0x059f, 0x05bf, 0x05df, 0x05ff,
-+	0x061f, 0x063f, 0x065f, 0x067f, 0x069f, 0x06bf, 0x06df, 0x06ff,
-+	0x073f, 0x077f, 0x07bf, 0x07ff, 0x083f, 0x087f, 0x08bf, 0x08ff,
-+	0x093f, 0x097f, 0x099f, 0x09bf, 0x09df, 0x09ff, 0x0a3f, 0x0a7f,
-+	0x0abf, 0x0aff, 0x0b3f, 0x0b7f, 0x0bbf, 0x0bff, 0x0c3f, 0x0c7f,
-+	0x0cbf, 0x0cff, 0x0d3f, 0x0d7f, 0x0dbf, 0x0dff, 0x0e3f, 0x0e7f,
-+	0x0ebf, 0x0edf, 0x0eff, 0x0f1f, 0x0f3f, 0x0f7f, 0x0fbf, 0x0fff,
-+	0x103f, 0x107f, 0x10bf, 0x10ff, 0x113f, 0x117f, 0x11ff, 0x127f,
-+	0x12ff, 0x137f, 0x13ff, 0x147f, 0x14bf, 0x14ff, 0x157f, 0x15ff,
-+	0x167f, 0x16bf, 0x16ff, 0x177f, 0x17ff, 0x187f, 0x18ff, 0x193f,
-+	0x197f, 0x19ff, 0x1a7f, 0x1aff, 0x1b7f, 0x1bff, 0x1c7f, 0x1cbf,
-+	0x1cff, 0x1d7f, 0x1dff, 0x1e7f, 0x1eff, 0x1f7f, 0x1fff, 0x207f,
-+	0x20bf, 0x20ff, 0x217f, 0x21ff, 0x227f, 0x22ff, 0x237f, 0x23ff,
-+	0x247f, 0x24ff, 0x253f, 0x255f, 0x257f, 0x25bf, 0x25ff, 0x267f,
-+	0x26ff, 0x277f, 0x27ff, 0x28ff, 0x29ff, 0x2aff, 0x2bff, 0x2cff,
-+	0x2d7f, 0x2dff, 0x2eff, 0x2fff, 0x30ff, 0x317f, 0x31ff, 0x327f,
-+	0x32ff, 0x337f, 0x33ff, 0x34ff, 0x35ff, 0x36ff, 0x37ff, 0x38ff,
-+	0x39ff, 0x3aff, 0x3bff, 0x3cff, 0x3d7f, 0x3dff, 0x3eff, 0x3fff,
-+	0x40ff, 0x41ff, 0x427f, 0x42ff, 0x43ff, 0x44ff, 0x45ff, 0x46ff,
-+	0x47ff, 0x48ff, 0x497f, 0x49ff, 0x4a7f, 0x4aff, 0x4bff, 0x4cff,
-+	0x4dff, 0x4eff, 0x4f7f, 0x4fff, 0x50ff, 0x51ff, 0x52ff, 0x537f,
-+	0x53ff, 0x54ff, 0x55ff, 0x56ff, 0x57ff, 0x58ff, 0x59ff, 0x5aff,
-+	0x5bff, 0x5cff, 0x5dff, 0x5eff, 0x5fff, 0x60ff, 0x61ff, 0x62ff,
-+	0x637f, 0x63ff, 0x647f, 0x64ff, 0x657f, 0x65ff, 0x667f, 0x66ff,
-+	0x677f, 0x67ff, 0x68ff, 0x69ff, 0x6aff, 0x6bff, 0x6cff, 0x6dff,
-+	0x6eff, 0x6fff, 0x70ff, 0x71ff, 0x72ff, 0x73ff, 0x747f, 0x74ff,
-+	0x75ff, 0x767f, 0x76ff, 0x77ff, 0x79ff, 0x7aff, 0x7bff, 0x7cff,
-+	0x7dff, 0x7e7f, 0x7eff, 0x7f7f, 0x7f83, 0x7f87, 0x7f8b, 0x7f8f,
-+	0x7f93, 0x7f97, 0x7f9b, 0x7f9f, 0x7fa3, 0x7fa7, 0x7fab, 0x7faf,
-+	0x7fb3, 0x7fb7, 0x7fbb, 0x7fbf, 0x7fc3, 0x7fc7, 0x7fcb, 0x7fcf,
-+	0x7fd3, 0x7fd7, 0x7fdb, 0x7fdf, 0x7fe3, 0x7fe7, 0x7feb, 0x7fef,
-+	0x7ff3, 0x7ff7, 0x7ffb, 0x7fff, 0x80ff, 0x81ff, 0x83ff, 0x85ff,
-+	0x86ff, 0x87ff, 0x887f, 0x88ff, 0x89ff, 0x8bff, 0x8cff, 0x8dff,
-+	0x8eff, 0x8fff, 0x90ff, 0x91ff, 0x92ff, 0x93ff, 0x95ff, 0x97ff,
-+	0x99ff, 0x9bff, 0x9dff, 0x9fff, 0xa1ff, 0xa2ff, 0xa3ff, 0xa4ff,
-+	0xa5ff, 0xa7ff, 0xa9ff, 0xabff, 0xadff, 0xafff, 0xb1ff, 0xb3ff,
-+	0xb5ff, 0xb7ff, 0xb9ff, 0xbbff, 0xbdff, 0xbfff, 0xc0ff, 0xc1ff,
-+	0xc3ff, 0xc5ff, 0xc7ff, 0xc9ff, 0xcbff, 0xcdff, 0xcfff, 0xd1ff,
-+	0xd3ff, 0xd5ff, 0xd7ff, 0xd9ff, 0xdbff, 0xddff, 0xdfff, 0xe07f,
-+	0xe0ff, 0xe17f, 0xe1ff, 0xe2ff, 0xe3ff, 0xe5ff, 0xe7ff, 0xe9ff,
-+	0xebff, 0xedff, 0xefff, 0xf1ff, 0xf3ff, 0xf5ff, 0xf7ff, 0xf9ff,
-+	0xfbff, 0xfcff, 0xfdff, 0xffff
-+};
-+
-+static struct drm_color_lut pow24_inv_y[] = {
-+	{ 0x0000, 0x0000, 0x0000, 0 },
-+	{ 0x0285, 0x0285, 0x0285, 0 },
-+	{ 0x035d, 0x035d, 0x035d, 0 },
-+	{ 0x03fc, 0x03fc, 0x03fc, 0 },
-+	{ 0x047d, 0x047d, 0x047d, 0 },
-+	{ 0x04ed, 0x04ed, 0x04ed, 0 },
-+	{ 0x0551, 0x0551, 0x0551, 0 },
-+	{ 0x05ab, 0x05ab, 0x05ab, 0 },
-+	{ 0x05fe, 0x05fe, 0x05fe, 0 },
-+	{ 0x064b, 0x064b, 0x064b, 0 },
-+	{ 0x0694, 0x0694, 0x0694, 0 },
-+	{ 0x06d8, 0x06d8, 0x06d8, 0 },
-+	{ 0x0719, 0x0719, 0x0719, 0 },
-+	{ 0x0756, 0x0756, 0x0756, 0 },
-+	{ 0x0791, 0x0791, 0x0791, 0 },
-+	{ 0x07ca, 0x07ca, 0x07ca, 0 },
-+	{ 0x0800, 0x0800, 0x0800, 0 },
-+	{ 0x0834, 0x0834, 0x0834, 0 },
-+	{ 0x0867, 0x0867, 0x0867, 0 },
-+	{ 0x0898, 0x0898, 0x0898, 0 },
-+	{ 0x08f6, 0x08f6, 0x08f6, 0 },
-+	{ 0x094e, 0x094e, 0x094e, 0 },
-+	{ 0x09a3, 0x09a3, 0x09a3, 0 },
-+	{ 0x09f3, 0x09f3, 0x09f3, 0 },
-+	{ 0x0a40, 0x0a40, 0x0a40, 0 },
-+	{ 0x0a8a, 0x0a8a, 0x0a8a, 0 },
-+	{ 0x0ad1, 0x0ad1, 0x0ad1, 0 },
-+	{ 0x0b16, 0x0b16, 0x0b16, 0 },
-+	{ 0x0b99, 0x0b99, 0x0b99, 0 },
-+	{ 0x0c14, 0x0c14, 0x0c14, 0 },
-+	{ 0x0c89, 0x0c89, 0x0c89, 0 },
-+	{ 0x0cf8, 0x0cf8, 0x0cf8, 0 },
-+	{ 0x0d62, 0x0d62, 0x0d62, 0 },
-+	{ 0x0dc7, 0x0dc7, 0x0dc7, 0 },
-+	{ 0x0df9, 0x0df9, 0x0df9, 0 },
-+	{ 0x0e29, 0x0e29, 0x0e29, 0 },
-+	{ 0x0e59, 0x0e59, 0x0e59, 0 },
-+	{ 0x0e87, 0x0e87, 0x0e87, 0 },
-+	{ 0x0eb5, 0x0eb5, 0x0eb5, 0 },
-+	{ 0x0ee2, 0x0ee2, 0x0ee2, 0 },
-+	{ 0x0f0f, 0x0f0f, 0x0f0f, 0 },
-+	{ 0x0f3a, 0x0f3a, 0x0f3a, 0 },
-+	{ 0x0f90, 0x0f90, 0x0f90, 0 },
-+	{ 0x0fe3, 0x0fe3, 0x0fe3, 0 },
-+	{ 0x1033, 0x1033, 0x1033, 0 },
-+	{ 0x1081, 0x1081, 0x1081, 0 },
-+	{ 0x10ce, 0x10ce, 0x10ce, 0 },
-+	{ 0x1118, 0x1118, 0x1118, 0 },
-+	{ 0x1161, 0x1161, 0x1161, 0 },
-+	{ 0x11a8, 0x11a8, 0x11a8, 0 },
-+	{ 0x11ee, 0x11ee, 0x11ee, 0 },
-+	{ 0x1232, 0x1232, 0x1232, 0 },
-+	{ 0x1275, 0x1275, 0x1275, 0 },
-+	{ 0x12b7, 0x12b7, 0x12b7, 0 },
-+	{ 0x12f7, 0x12f7, 0x12f7, 0 },
-+	{ 0x1336, 0x1336, 0x1336, 0 },
-+	{ 0x1374, 0x1374, 0x1374, 0 },
-+	{ 0x13b1, 0x13b1, 0x13b1, 0 },
-+	{ 0x13ed, 0x13ed, 0x13ed, 0 },
-+	{ 0x1462, 0x1462, 0x1462, 0 },
-+	{ 0x14d4, 0x14d4, 0x14d4, 0 },
-+	{ 0x1542, 0x1542, 0x1542, 0 },
-+	{ 0x15ad, 0x15ad, 0x15ad, 0 },
-+	{ 0x1615, 0x1615, 0x1615, 0 },
-+	{ 0x167b, 0x167b, 0x167b, 0 },
-+	{ 0x16de, 0x16de, 0x16de, 0 },
-+	{ 0x173f, 0x173f, 0x173f, 0 },
-+	{ 0x179e, 0x179e, 0x179e, 0 },
-+	{ 0x17fb, 0x17fb, 0x17fb, 0 },
-+	{ 0x1855, 0x1855, 0x1855, 0 },
-+	{ 0x18ae, 0x18ae, 0x18ae, 0 },
-+	{ 0x1906, 0x1906, 0x1906, 0 },
-+	{ 0x195b, 0x195b, 0x195b, 0 },
-+	{ 0x19af, 0x19af, 0x19af, 0 },
-+	{ 0x1a02, 0x1a02, 0x1a02, 0 },
-+	{ 0x1a53, 0x1a53, 0x1a53, 0 },
-+	{ 0x1aa3, 0x1aa3, 0x1aa3, 0 },
-+	{ 0x1af2, 0x1af2, 0x1af2, 0 },
-+	{ 0x1b3f, 0x1b3f, 0x1b3f, 0 },
-+	{ 0x1b8b, 0x1b8b, 0x1b8b, 0 },
-+	{ 0x1bd6, 0x1bd6, 0x1bd6, 0 },
-+	{ 0x1c69, 0x1c69, 0x1c69, 0 },
-+	{ 0x1cf8, 0x1cf8, 0x1cf8, 0 },
-+	{ 0x1d83, 0x1d83, 0x1d83, 0 },
-+	{ 0x1e0a, 0x1e0a, 0x1e0a, 0 },
-+	{ 0x1e8f, 0x1e8f, 0x1e8f, 0 },
-+	{ 0x1f10, 0x1f10, 0x1f10, 0 },
-+	{ 0x1f8e, 0x1f8e, 0x1f8e, 0 },
-+	{ 0x200a, 0x200a, 0x200a, 0 },
-+	{ 0x2083, 0x2083, 0x2083, 0 },
-+	{ 0x20f9, 0x20f9, 0x20f9, 0 },
-+	{ 0x216e, 0x216e, 0x216e, 0 },
-+	{ 0x21e0, 0x21e0, 0x21e0, 0 },
-+	{ 0x2250, 0x2250, 0x2250, 0 },
-+	{ 0x22be, 0x22be, 0x22be, 0 },
-+	{ 0x232b, 0x232b, 0x232b, 0 },
-+	{ 0x2395, 0x2395, 0x2395, 0 },
-+	{ 0x23fe, 0x23fe, 0x23fe, 0 },
-+	{ 0x2465, 0x2465, 0x2465, 0 },
-+	{ 0x24ca, 0x24ca, 0x24ca, 0 },
-+	{ 0x24fd, 0x24fd, 0x24fd, 0 },
-+	{ 0x252e, 0x252e, 0x252e, 0 },
-+	{ 0x2591, 0x2591, 0x2591, 0 },
-+	{ 0x25f2, 0x25f2, 0x25f2, 0 },
-+	{ 0x2652, 0x2652, 0x2652, 0 },
-+	{ 0x26b1, 0x26b1, 0x26b1, 0 },
-+	{ 0x276a, 0x276a, 0x276a, 0 },
-+	{ 0x281f, 0x281f, 0x281f, 0 },
-+	{ 0x2878, 0x2878, 0x2878, 0 },
-+	{ 0x28cf, 0x28cf, 0x28cf, 0 },
-+	{ 0x297c, 0x297c, 0x297c, 0 },
-+	{ 0x2a24, 0x2a24, 0x2a24, 0 },
-+	{ 0x2ac9, 0x2ac9, 0x2ac9, 0 },
-+	{ 0x2b6b, 0x2b6b, 0x2b6b, 0 },
-+	{ 0x2c09, 0x2c09, 0x2c09, 0 },
-+	{ 0x2ca4, 0x2ca4, 0x2ca4, 0 },
-+	{ 0x2cf1, 0x2cf1, 0x2cf1, 0 },
-+	{ 0x2d3c, 0x2d3c, 0x2d3c, 0 },
-+	{ 0x2dd2, 0x2dd2, 0x2dd2, 0 },
-+	{ 0x2e65, 0x2e65, 0x2e65, 0 },
-+	{ 0x2ef5, 0x2ef5, 0x2ef5, 0 },
-+	{ 0x2f3d, 0x2f3d, 0x2f3d, 0 },
-+	{ 0x2f83, 0x2f83, 0x2f83, 0 },
-+	{ 0x2fca, 0x2fca, 0x2fca, 0 },
-+	{ 0x300f, 0x300f, 0x300f, 0 },
-+	{ 0x3099, 0x3099, 0x3099, 0 },
-+	{ 0x3120, 0x3120, 0x3120, 0 },
-+	{ 0x31a6, 0x31a6, 0x31a6, 0 },
-+	{ 0x3229, 0x3229, 0x3229, 0 },
-+	{ 0x32ab, 0x32ab, 0x32ab, 0 },
-+	{ 0x332b, 0x332b, 0x332b, 0 },
-+	{ 0x33a9, 0x33a9, 0x33a9, 0 },
-+	{ 0x3426, 0x3426, 0x3426, 0 },
-+	{ 0x34a0, 0x34a0, 0x34a0, 0 },
-+	{ 0x351a, 0x351a, 0x351a, 0 },
-+	{ 0x3592, 0x3592, 0x3592, 0 },
-+	{ 0x3608, 0x3608, 0x3608, 0 },
-+	{ 0x367d, 0x367d, 0x367d, 0 },
-+	{ 0x36f1, 0x36f1, 0x36f1, 0 },
-+	{ 0x3763, 0x3763, 0x3763, 0 },
-+	{ 0x37d4, 0x37d4, 0x37d4, 0 },
-+	{ 0x3844, 0x3844, 0x3844, 0 },
-+	{ 0x38b3, 0x38b3, 0x38b3, 0 },
-+	{ 0x3920, 0x3920, 0x3920, 0 },
-+	{ 0x39f8, 0x39f8, 0x39f8, 0 },
-+	{ 0x3acb, 0x3acb, 0x3acb, 0 },
-+	{ 0x3b9a, 0x3b9a, 0x3b9a, 0 },
-+	{ 0x3c65, 0x3c65, 0x3c65, 0 },
-+	{ 0x3d2d, 0x3d2d, 0x3d2d, 0 },
-+	{ 0x3df1, 0x3df1, 0x3df1, 0 },
-+	{ 0x3eb2, 0x3eb2, 0x3eb2, 0 },
-+	{ 0x3f6f, 0x3f6f, 0x3f6f, 0 },
-+	{ 0x402a, 0x402a, 0x402a, 0 },
-+	{ 0x40e1, 0x40e1, 0x40e1, 0 },
-+	{ 0x413c, 0x413c, 0x413c, 0 },
-+	{ 0x4196, 0x4196, 0x4196, 0 },
-+	{ 0x41f0, 0x41f0, 0x41f0, 0 },
-+	{ 0x4248, 0x4248, 0x4248, 0 },
-+	{ 0x42f8, 0x42f8, 0x42f8, 0 },
-+	{ 0x43a5, 0x43a5, 0x43a5, 0 },
-+	{ 0x4450, 0x4450, 0x4450, 0 },
-+	{ 0x44f8, 0x44f8, 0x44f8, 0 },
-+	{ 0x459e, 0x459e, 0x459e, 0 },
-+	{ 0x4642, 0x4642, 0x4642, 0 },
-+	{ 0x46e4, 0x46e4, 0x46e4, 0 },
-+	{ 0x4784, 0x4784, 0x4784, 0 },
-+	{ 0x4822, 0x4822, 0x4822, 0 },
-+	{ 0x48be, 0x48be, 0x48be, 0 },
-+	{ 0x4959, 0x4959, 0x4959, 0 },
-+	{ 0x49f1, 0x49f1, 0x49f1, 0 },
-+	{ 0x4a88, 0x4a88, 0x4a88, 0 },
-+	{ 0x4b1d, 0x4b1d, 0x4b1d, 0 },
-+	{ 0x4bb1, 0x4bb1, 0x4bb1, 0 },
-+	{ 0x4c43, 0x4c43, 0x4c43, 0 },
-+	{ 0x4cd4, 0x4cd4, 0x4cd4, 0 },
-+	{ 0x4d63, 0x4d63, 0x4d63, 0 },
-+	{ 0x4df0, 0x4df0, 0x4df0, 0 },
-+	{ 0x4e37, 0x4e37, 0x4e37, 0 },
-+	{ 0x4e7c, 0x4e7c, 0x4e7c, 0 },
-+	{ 0x4ec2, 0x4ec2, 0x4ec2, 0 },
-+	{ 0x4f07, 0x4f07, 0x4f07, 0 },
-+	{ 0x4f91, 0x4f91, 0x4f91, 0 },
-+	{ 0x5019, 0x5019, 0x5019, 0 },
-+	{ 0x50a0, 0x50a0, 0x50a0, 0 },
-+	{ 0x5126, 0x5126, 0x5126, 0 },
-+	{ 0x51ab, 0x51ab, 0x51ab, 0 },
-+	{ 0x522e, 0x522e, 0x522e, 0 },
-+	{ 0x52b0, 0x52b0, 0x52b0, 0 },
-+	{ 0x5332, 0x5332, 0x5332, 0 },
-+	{ 0x53b2, 0x53b2, 0x53b2, 0 },
-+	{ 0x54af, 0x54af, 0x54af, 0 },
-+	{ 0x55a8, 0x55a8, 0x55a8, 0 },
-+	{ 0x569d, 0x569d, 0x569d, 0 },
-+	{ 0x578e, 0x578e, 0x578e, 0 },
-+	{ 0x587c, 0x587c, 0x587c, 0 },
-+	{ 0x5966, 0x5966, 0x5966, 0 },
-+	{ 0x59da, 0x59da, 0x59da, 0 },
-+	{ 0x5a4d, 0x5a4d, 0x5a4d, 0 },
-+	{ 0x5b31, 0x5b31, 0x5b31, 0 },
-+	{ 0x5c12, 0x5c12, 0x5c12, 0 },
-+	{ 0x5cef, 0x5cef, 0x5cef, 0 },
-+	{ 0x5d5d, 0x5d5d, 0x5d5d, 0 },
-+	{ 0x5dca, 0x5dca, 0x5dca, 0 },
-+	{ 0x5ea3, 0x5ea3, 0x5ea3, 0 },
-+	{ 0x5f78, 0x5f78, 0x5f78, 0 },
-+	{ 0x604b, 0x604b, 0x604b, 0 },
-+	{ 0x611b, 0x611b, 0x611b, 0 },
-+	{ 0x6183, 0x6183, 0x6183, 0 },
-+	{ 0x61e9, 0x61e9, 0x61e9, 0 },
-+	{ 0x62b5, 0x62b5, 0x62b5, 0 },
-+	{ 0x637e, 0x637e, 0x637e, 0 },
-+	{ 0x6446, 0x6446, 0x6446, 0 },
-+	{ 0x650b, 0x650b, 0x650b, 0 },
-+	{ 0x65ce, 0x65ce, 0x65ce, 0 },
-+	{ 0x668e, 0x668e, 0x668e, 0 },
-+	{ 0x66ee, 0x66ee, 0x66ee, 0 },
-+	{ 0x674d, 0x674d, 0x674d, 0 },
-+	{ 0x680b, 0x680b, 0x680b, 0 },
-+	{ 0x68c6, 0x68c6, 0x68c6, 0 },
-+	{ 0x697f, 0x697f, 0x697f, 0 },
-+	{ 0x6a37, 0x6a37, 0x6a37, 0 },
-+	{ 0x6aed, 0x6aed, 0x6aed, 0 },
-+	{ 0x6ba1, 0x6ba1, 0x6ba1, 0 },
-+	{ 0x6c53, 0x6c53, 0x6c53, 0 },
-+	{ 0x6cac, 0x6cac, 0x6cac, 0 },
-+	{ 0x6d04, 0x6d04, 0x6d04, 0 },
-+	{ 0x6db4, 0x6db4, 0x6db4, 0 },
-+	{ 0x6e62, 0x6e62, 0x6e62, 0 },
-+	{ 0x6f0e, 0x6f0e, 0x6f0e, 0 },
-+	{ 0x6fb9, 0x6fb9, 0x6fb9, 0 },
-+	{ 0x7063, 0x7063, 0x7063, 0 },
-+	{ 0x710b, 0x710b, 0x710b, 0 },
-+	{ 0x71b2, 0x71b2, 0x71b2, 0 },
-+	{ 0x7257, 0x7257, 0x7257, 0 },
-+	{ 0x72a9, 0x72a9, 0x72a9, 0 },
-+	{ 0x72d2, 0x72d2, 0x72d2, 0 },
-+	{ 0x72fb, 0x72fb, 0x72fb, 0 },
-+	{ 0x734d, 0x734d, 0x734d, 0 },
-+	{ 0x739e, 0x739e, 0x739e, 0 },
-+	{ 0x7440, 0x7440, 0x7440, 0 },
-+	{ 0x74e0, 0x74e0, 0x74e0, 0 },
-+	{ 0x7580, 0x7580, 0x7580, 0 },
-+	{ 0x761e, 0x761e, 0x761e, 0 },
-+	{ 0x7757, 0x7757, 0x7757, 0 },
-+	{ 0x788b, 0x788b, 0x788b, 0 },
-+	{ 0x79bb, 0x79bb, 0x79bb, 0 },
-+	{ 0x7ae7, 0x7ae7, 0x7ae7, 0 },
-+	{ 0x7c0f, 0x7c0f, 0x7c0f, 0 },
-+	{ 0x7ca1, 0x7ca1, 0x7ca1, 0 },
-+	{ 0x7d33, 0x7d33, 0x7d33, 0 },
-+	{ 0x7e54, 0x7e54, 0x7e54, 0 },
-+	{ 0x7f71, 0x7f71, 0x7f71, 0 },
-+	{ 0x808a, 0x808a, 0x808a, 0 },
-+	{ 0x8116, 0x8116, 0x8116, 0 },
-+	{ 0x81a0, 0x81a0, 0x81a0, 0 },
-+	{ 0x822a, 0x822a, 0x822a, 0 },
-+	{ 0x82b3, 0x82b3, 0x82b3, 0 },
-+	{ 0x833c, 0x833c, 0x833c, 0 },
-+	{ 0x83c3, 0x83c3, 0x83c3, 0 },
-+	{ 0x84d0, 0x84d0, 0x84d0, 0 },
-+	{ 0x85da, 0x85da, 0x85da, 0 },
-+	{ 0x86e1, 0x86e1, 0x86e1, 0 },
-+	{ 0x87e5, 0x87e5, 0x87e5, 0 },
-+	{ 0x88e7, 0x88e7, 0x88e7, 0 },
-+	{ 0x89e5, 0x89e5, 0x89e5, 0 },
-+	{ 0x8ae2, 0x8ae2, 0x8ae2, 0 },
-+	{ 0x8bdc, 0x8bdc, 0x8bdc, 0 },
-+	{ 0x8cd3, 0x8cd3, 0x8cd3, 0 },
-+	{ 0x8d4e, 0x8d4e, 0x8d4e, 0 },
-+	{ 0x8dc8, 0x8dc8, 0x8dc8, 0 },
-+	{ 0x8ebb, 0x8ebb, 0x8ebb, 0 },
-+	{ 0x8fac, 0x8fac, 0x8fac, 0 },
-+	{ 0x909a, 0x909a, 0x909a, 0 },
-+	{ 0x9186, 0x9186, 0x9186, 0 },
-+	{ 0x91fc, 0x91fc, 0x91fc, 0 },
-+	{ 0x9270, 0x9270, 0x9270, 0 },
-+	{ 0x9359, 0x9359, 0x9359, 0 },
-+	{ 0x943f, 0x943f, 0x943f, 0 },
-+	{ 0x9523, 0x9523, 0x9523, 0 },
-+	{ 0x9605, 0x9605, 0x9605, 0 },
-+	{ 0x96e6, 0x96e6, 0x96e6, 0 },
-+	{ 0x97c4, 0x97c4, 0x97c4, 0 },
-+	{ 0x9833, 0x9833, 0x9833, 0 },
-+	{ 0x98a1, 0x98a1, 0x98a1, 0 },
-+	{ 0x990f, 0x990f, 0x990f, 0 },
-+	{ 0x997c, 0x997c, 0x997c, 0 },
-+	{ 0x9a56, 0x9a56, 0x9a56, 0 },
-+	{ 0x9b2e, 0x9b2e, 0x9b2e, 0 },
-+	{ 0x9c04, 0x9c04, 0x9c04, 0 },
-+	{ 0x9cd8, 0x9cd8, 0x9cd8, 0 },
-+	{ 0x9d42, 0x9d42, 0x9d42, 0 },
-+	{ 0x9dab, 0x9dab, 0x9dab, 0 },
-+	{ 0x9e7d, 0x9e7d, 0x9e7d, 0 },
-+	{ 0x9f4d, 0x9f4d, 0x9f4d, 0 },
-+	{ 0xa01b, 0xa01b, 0xa01b, 0 },
-+	{ 0xa082, 0xa082, 0xa082, 0 },
-+	{ 0xa0e8, 0xa0e8, 0xa0e8, 0 },
-+	{ 0xa1b4, 0xa1b4, 0xa1b4, 0 },
-+	{ 0xa27e, 0xa27e, 0xa27e, 0 },
-+	{ 0xa347, 0xa347, 0xa347, 0 },
-+	{ 0xa40f, 0xa40f, 0xa40f, 0 },
-+	{ 0xa4d5, 0xa4d5, 0xa4d5, 0 },
-+	{ 0xa59a, 0xa59a, 0xa59a, 0 },
-+	{ 0xa65d, 0xa65d, 0xa65d, 0 },
-+	{ 0xa720, 0xa720, 0xa720, 0 },
-+	{ 0xa7e1, 0xa7e1, 0xa7e1, 0 },
-+	{ 0xa8a1, 0xa8a1, 0xa8a1, 0 },
-+	{ 0xa960, 0xa960, 0xa960, 0 },
-+	{ 0xaa1d, 0xaa1d, 0xaa1d, 0 },
-+	{ 0xaada, 0xaada, 0xaada, 0 },
-+	{ 0xab95, 0xab95, 0xab95, 0 },
-+	{ 0xac4f, 0xac4f, 0xac4f, 0 },
-+	{ 0xacac, 0xacac, 0xacac, 0 },
-+	{ 0xad08, 0xad08, 0xad08, 0 },
-+	{ 0xad65, 0xad65, 0xad65, 0 },
-+	{ 0xadc0, 0xadc0, 0xadc0, 0 },
-+	{ 0xae1c, 0xae1c, 0xae1c, 0 },
-+	{ 0xae77, 0xae77, 0xae77, 0 },
-+	{ 0xaed3, 0xaed3, 0xaed3, 0 },
-+	{ 0xaf2d, 0xaf2d, 0xaf2d, 0 },
-+	{ 0xaf88, 0xaf88, 0xaf88, 0 },
-+	{ 0xafe2, 0xafe2, 0xafe2, 0 },
-+	{ 0xb096, 0xb096, 0xb096, 0 },
-+	{ 0xb149, 0xb149, 0xb149, 0 },
-+	{ 0xb1fb, 0xb1fb, 0xb1fb, 0 },
-+	{ 0xb2ac, 0xb2ac, 0xb2ac, 0 },
-+	{ 0xb35c, 0xb35c, 0xb35c, 0 },
-+	{ 0xb40b, 0xb40b, 0xb40b, 0 },
-+	{ 0xb4b9, 0xb4b9, 0xb4b9, 0 },
-+	{ 0xb566, 0xb566, 0xb566, 0 },
-+	{ 0xb613, 0xb613, 0xb613, 0 },
-+	{ 0xb6be, 0xb6be, 0xb6be, 0 },
-+	{ 0xb769, 0xb769, 0xb769, 0 },
-+	{ 0xb812, 0xb812, 0xb812, 0 },
-+	{ 0xb867, 0xb867, 0xb867, 0 },
-+	{ 0xb8bb, 0xb8bb, 0xb8bb, 0 },
-+	{ 0xb963, 0xb963, 0xb963, 0 },
-+	{ 0xb9b7, 0xb9b7, 0xb9b7, 0 },
-+	{ 0xba0a, 0xba0a, 0xba0a, 0 },
-+	{ 0xbab1, 0xbab1, 0xbab1, 0 },
-+	{ 0xbbfb, 0xbbfb, 0xbbfb, 0 },
-+	{ 0xbc9f, 0xbc9f, 0xbc9f, 0 },
-+	{ 0xbd42, 0xbd42, 0xbd42, 0 },
-+	{ 0xbde5, 0xbde5, 0xbde5, 0 },
-+	{ 0xbe86, 0xbe86, 0xbe86, 0 },
-+	{ 0xbed7, 0xbed7, 0xbed7, 0 },
-+	{ 0xbf27, 0xbf27, 0xbf27, 0 },
-+	{ 0xbf77, 0xbf77, 0xbf77, 0 },
-+	{ 0xbf7a, 0xbf7a, 0xbf7a, 0 },
-+	{ 0xbf7c, 0xbf7c, 0xbf7c, 0 },
-+	{ 0xbf7f, 0xbf7f, 0xbf7f, 0 },
-+	{ 0xbf81, 0xbf81, 0xbf81, 0 },
-+	{ 0xbf84, 0xbf84, 0xbf84, 0 },
-+	{ 0xbf86, 0xbf86, 0xbf86, 0 },
-+	{ 0xbf89, 0xbf89, 0xbf89, 0 },
-+	{ 0xbf8b, 0xbf8b, 0xbf8b, 0 },
-+	{ 0xbf8e, 0xbf8e, 0xbf8e, 0 },
-+	{ 0xbf90, 0xbf90, 0xbf90, 0 },
-+	{ 0xbf93, 0xbf93, 0xbf93, 0 },
-+	{ 0xbf95, 0xbf95, 0xbf95, 0 },
-+	{ 0xbf98, 0xbf98, 0xbf98, 0 },
-+	{ 0xbf9a, 0xbf9a, 0xbf9a, 0 },
-+	{ 0xbf9d, 0xbf9d, 0xbf9d, 0 },
-+	{ 0xbf9f, 0xbf9f, 0xbf9f, 0 },
-+	{ 0xbfa2, 0xbfa2, 0xbfa2, 0 },
-+	{ 0xbfa4, 0xbfa4, 0xbfa4, 0 },
-+	{ 0xbfa7, 0xbfa7, 0xbfa7, 0 },
-+	{ 0xbfa9, 0xbfa9, 0xbfa9, 0 },
-+	{ 0xbfac, 0xbfac, 0xbfac, 0 },
-+	{ 0xbfae, 0xbfae, 0xbfae, 0 },
-+	{ 0xbfb1, 0xbfb1, 0xbfb1, 0 },
-+	{ 0xbfb3, 0xbfb3, 0xbfb3, 0 },
-+	{ 0xbfb6, 0xbfb6, 0xbfb6, 0 },
-+	{ 0xbfb8, 0xbfb8, 0xbfb8, 0 },
-+	{ 0xbfbb, 0xbfbb, 0xbfbb, 0 },
-+	{ 0xbfbd, 0xbfbd, 0xbfbd, 0 },
-+	{ 0xbfc0, 0xbfc0, 0xbfc0, 0 },
-+	{ 0xbfc2, 0xbfc2, 0xbfc2, 0 },
-+	{ 0xbfc5, 0xbfc5, 0xbfc5, 0 },
-+	{ 0xbfc7, 0xbfc7, 0xbfc7, 0 },
-+	{ 0xc067, 0xc067, 0xc067, 0 },
-+	{ 0xc106, 0xc106, 0xc106, 0 },
-+	{ 0xc241, 0xc241, 0xc241, 0 },
-+	{ 0xc37a, 0xc37a, 0xc37a, 0 },
-+	{ 0xc415, 0xc415, 0xc415, 0 },
-+	{ 0xc4af, 0xc4af, 0xc4af, 0 },
-+	{ 0xc4fd, 0xc4fd, 0xc4fd, 0 },
-+	{ 0xc549, 0xc549, 0xc549, 0 },
-+	{ 0xc5e3, 0xc5e3, 0xc5e3, 0 },
-+	{ 0xc713, 0xc713, 0xc713, 0 },
-+	{ 0xc7ab, 0xc7ab, 0xc7ab, 0 },
-+	{ 0xc841, 0xc841, 0xc841, 0 },
-+	{ 0xc8d8, 0xc8d8, 0xc8d8, 0 },
-+	{ 0xc96d, 0xc96d, 0xc96d, 0 },
-+	{ 0xca02, 0xca02, 0xca02, 0 },
-+	{ 0xca96, 0xca96, 0xca96, 0 },
-+	{ 0xcb2a, 0xcb2a, 0xcb2a, 0 },
-+	{ 0xcbbd, 0xcbbd, 0xcbbd, 0 },
-+	{ 0xcce2, 0xcce2, 0xcce2, 0 },
-+	{ 0xce04, 0xce04, 0xce04, 0 },
-+	{ 0xcf24, 0xcf24, 0xcf24, 0 },
-+	{ 0xd042, 0xd042, 0xd042, 0 },
-+	{ 0xd15e, 0xd15e, 0xd15e, 0 },
-+	{ 0xd277, 0xd277, 0xd277, 0 },
-+	{ 0xd38f, 0xd38f, 0xd38f, 0 },
-+	{ 0xd41a, 0xd41a, 0xd41a, 0 },
-+	{ 0xd4a4, 0xd4a4, 0xd4a4, 0 },
-+	{ 0xd52f, 0xd52f, 0xd52f, 0 },
-+	{ 0xd5b8, 0xd5b8, 0xd5b8, 0 },
-+	{ 0xd6ca, 0xd6ca, 0xd6ca, 0 },
-+	{ 0xd7da, 0xd7da, 0xd7da, 0 },
-+	{ 0xd8e8, 0xd8e8, 0xd8e8, 0 },
-+	{ 0xd9f4, 0xd9f4, 0xd9f4, 0 },
-+	{ 0xdafe, 0xdafe, 0xdafe, 0 },
-+	{ 0xdc07, 0xdc07, 0xdc07, 0 },
-+	{ 0xdd0d, 0xdd0d, 0xdd0d, 0 },
-+	{ 0xde13, 0xde13, 0xde13, 0 },
-+	{ 0xdf16, 0xdf16, 0xdf16, 0 },
-+	{ 0xe018, 0xe018, 0xe018, 0 },
-+	{ 0xe118, 0xe118, 0xe118, 0 },
-+	{ 0xe217, 0xe217, 0xe217, 0 },
-+	{ 0xe314, 0xe314, 0xe314, 0 },
-+	{ 0xe392, 0xe392, 0xe392, 0 },
-+	{ 0xe40f, 0xe40f, 0xe40f, 0 },
-+	{ 0xe50a, 0xe50a, 0xe50a, 0 },
-+	{ 0xe602, 0xe602, 0xe602, 0 },
-+	{ 0xe6f9, 0xe6f9, 0xe6f9, 0 },
-+	{ 0xe7ef, 0xe7ef, 0xe7ef, 0 },
-+	{ 0xe8e3, 0xe8e3, 0xe8e3, 0 },
-+	{ 0xe9d6, 0xe9d6, 0xe9d6, 0 },
-+	{ 0xeac7, 0xeac7, 0xeac7, 0 },
-+	{ 0xebb8, 0xebb8, 0xebb8, 0 },
-+	{ 0xeca6, 0xeca6, 0xeca6, 0 },
-+	{ 0xed94, 0xed94, 0xed94, 0 },
-+	{ 0xee80, 0xee80, 0xee80, 0 },
-+	{ 0xef6b, 0xef6b, 0xef6b, 0 },
-+	{ 0xf055, 0xf055, 0xf055, 0 },
-+	{ 0xf13d, 0xf13d, 0xf13d, 0 },
-+	{ 0xf224, 0xf224, 0xf224, 0 },
-+	{ 0xf25e, 0xf25e, 0xf25e, 0 },
-+	{ 0xf297, 0xf297, 0xf297, 0 },
-+	{ 0xf2d1, 0xf2d1, 0xf2d1, 0 },
-+	{ 0xf30a, 0xf30a, 0xf30a, 0 },
-+	{ 0xf37d, 0xf37d, 0xf37d, 0 },
-+	{ 0xf3ef, 0xf3ef, 0xf3ef, 0 },
-+	{ 0xf4d3, 0xf4d3, 0xf4d3, 0 },
-+	{ 0xf5b5, 0xf5b5, 0xf5b5, 0 },
-+	{ 0xf697, 0xf697, 0xf697, 0 },
-+	{ 0xf777, 0xf777, 0xf777, 0 },
-+	{ 0xf856, 0xf856, 0xf856, 0 },
-+	{ 0xf934, 0xf934, 0xf934, 0 },
-+	{ 0xfa11, 0xfa11, 0xfa11, 0 },
-+	{ 0xfaed, 0xfaed, 0xfaed, 0 },
-+	{ 0xfbc8, 0xfbc8, 0xfbc8, 0 },
-+	{ 0xfca2, 0xfca2, 0xfca2, 0 },
-+	{ 0xfd7b, 0xfd7b, 0xfd7b, 0 },
-+	{ 0xfe52, 0xfe52, 0xfe52, 0 },
-+	{ 0xfebe, 0xfebe, 0xfebe, 0 },
-+	{ 0xff29, 0xff29, 0xff29, 0 },
-+	{ 0xffff, 0xffff, 0xffff, 0 }
-+};
-+
-+static_assert(ARRAY_SIZE(pow24_inv_x) == ARRAY_SIZE(pow24_inv_y),
-+	      "pow24_inv x and y must have the same number of entries");
-+
-+const struct vkms_color_lut gamma24_inv_eotf = {
-+	.x = pow24_inv_x,
-+	.y = pow24_inv_y,
-+	.lut_length = ARRAY_SIZE(pow24_inv_y)
-+};
-+EXPORT_SYMBOL(gamma24_inv_eotf);
-diff --git a/drivers/gpu/drm/vkms/vkms_luts.h b/drivers/gpu/drm/vkms/vkms_luts.h
-index 709ce12c8471..698b729e125c 100644
---- a/drivers/gpu/drm/vkms/vkms_luts.h
-+++ b/drivers/gpu/drm/vkms/vkms_luts.h
-@@ -7,5 +7,7 @@ extern const struct vkms_color_lut srgb_eotf;
- extern const struct vkms_color_lut srgb_inv_eotf;
- extern const struct vkms_color_lut gamma22_eotf;
- extern const struct vkms_color_lut gamma22_inv_eotf;
-+extern const struct vkms_color_lut gamma24_eotf;
-+extern const struct vkms_color_lut gamma24_inv_eotf;
- 
- #endif /* _VKMS_LUTS_H_ */
--- 
-2.56.1
+Yes, and I did not tag it as as fix because over accounting currently 
+only affects fdinfo (not so important) and the fair policy (not default 
+yet).
+
+>> On top of these serious issues, there is also a smaller problem where the
+>> said race can cause GPU time overaccounting.
+> 
+> Which race, you mean the unordered worker?
+
+No, the one linked as a reference below ;)
+
+https://lore.kernel.org/dri-devel/20261117094324.8256-1-tvrtko.ursulin@igalia.com/
+
+"""
+Currently the starting timestamp of the next job on the timeline is
+adjusted to the end of a preceding job. This works if the next job has
+been submitted while the preceding job was still executing, but not if it
+was submitted in the window between it finishing and free job work running
+the timestamp adjustment.
+
+This can happen because the run job and free job work items share the same
+ordered workqueue and run job can easily submit the next job before the
+free job gets a chance to run. This over accounting window is present
+especially with single credit schedulers, but not limited too.
+
+Fix it by only adjusting the starting timestamp if it is not already after
+the finish time of the preceding job.
+"""
+
+>> Lets try and solve all issues in one swoop by stopping messing with
+>> dma-fence internals and just track what we want in our own derived fence
+>> object.
+> 
+> We'd have to agree on what purpose this patch should have. Either we
+> backmerge the ordering fixes into misc-next, then this patch here would
+> just be an improvement for better timestamp accuracy, but not a fix of
+> UB.
+> 
+> Or we don't backmerge, this patch is rebased onto misc-next and also
+> fixes the undefined behavior, but independently from misc-fixes.
+> 
+> I think the former is better? Opinions?
+
+I lost you here a bit. Backmerge will happen sooner or later and at that 
+point this patch could go to drm-misc-next and would be solving the 
+remaining race.
+
+Alternative fix, if we wouldn't want to adding tracking inside 
+drm_sched_fence, would have to work in this area of the code:
+
+drm_sched_get_finished_job()
+{
+...
+	if (test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT,
+			     &next->s_fence->scheduled.flags))
+		next->s_fence->scheduled.timestamp =
+		dma_fence_timestamp(&job->s_fence->finished);
+
+Key thing is to guard the assignment with a time_after, at which point 
+we would have to read next->s_fence->scheduled.timestamp, not just 
+overwrite it.
+
+>> We care about fence submit and finish times and by adding a dedicated
+>> lock to manage them we can safely access both and adjust the former
+>> without any races, and without needing to overwrite the internal dma-fence
+>> timestamp field.
+> 
+> How's it determinend whether a timestamp is not yet set to begin with?
+> IOW, what kind of accesses does the lock synchronize?
+
+Not set is zero. Lock protects both read and write of the new 
+drm_sched_fence timestamps.
+
+>> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+>> References: https://lore.kernel.org/dri-devel/20261119131830.2535266-2-phasta@kernel.org/
+>> References: https://lore.kernel.org/dri-devel/20261117094324.8256-1-tvrtko.ursulin@igalia.com/
+>> Cc: Christian König <christian.koenig@amd.com>
+>> Cc: Danilo Krummrich <dakr@kernel.org>
+>> Cc: Matthew Brost <matthew.brost@intel.com>
+>> Cc: Philipp Stanner <phasta@kernel.org>
+>> Cc: amd-gfx@lists.freedesktop.org
+>> ---
+>> v2:
+>>   * Fix kerneldoc copy and paste.
+>>   * Grab timestamps after obtaing locks.
+>>   * Prevent negative job durations on canceled/timedout jobs.
+>>
+>> v3:
+>>   * Do not miss timestamp adjustment when multiple jobs complete.
+>>
+>> v4:
+>>   * Rebase for upstream changes.
+>>   * More consolidate advance timestamp helper with a better kerneldoc.
+>> ---
+>>   drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c    | 15 ++++----
+>>   drivers/gpu/drm/scheduler/sched_entity.c   |  6 ++--
+>>   drivers/gpu/drm/scheduler/sched_fence.c    | 21 +++++++++--
+>>   drivers/gpu/drm/scheduler/sched_internal.h | 41 ++++++++++++++++++++++
+>>   drivers/gpu/drm/scheduler/sched_main.c     | 19 ++--------
+>>   include/drm/gpu_scheduler.h                | 39 ++++++++++++++++++++
+>>   6 files changed, 113 insertions(+), 28 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+>> index 415f23aa08a0..1a6985283acc 100644
+>> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+>> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> 
+> Could or should that be a separate patch? What is the change to amdgpu
+> achieving, exactly?
+
+Removes direct acces to dma-fence bits and timestamp. I don't see that 
+it is worth splitting.
+
+>> @@ -171,21 +171,20 @@ static unsigned int amdgpu_ctx_get_hw_prio(struct amdgpu_ctx *ctx, u32 hw_ip)
+>>   static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
+>>   {
+>>   	struct drm_sched_fence *s_fence;
+>> +	ktime_t start, end;
+>>   
+>>   	if (!fence)
+>>   		return ns_to_ktime(0);
+>>   
+>> -	/* When the fence is not even scheduled it can't have spend time */
+>>   	s_fence = to_drm_sched_fence(fence);
+>> -	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
+>> -		return ns_to_ktime(0);
+>> +	drm_sched_fence_get_times(s_fence, &start, &end);
+>> +
+>> +	/* When the fence is not even scheduled it can't have spend time */
+>> +	if (!start)
+> 
+> Is it common to evaluate a ktime_t like that? The readability IMO
+> decreases because before you at least saw "timestamp is now set, you
+> can read it", whereas now you check whether a time is != 0.
+
+As long as kerneldoc explains the API I think it's fine. I can add a 
+sentence to drm_sched_fence_get_times kerneldoc.
+
+> I currently have another patch that modifies dma_fence_timestamp() like
+> so:
+> 
+> /**
+>   * bla bla
+>   *
+>   * Return: -EAGAIN if there's no timestamp yet.
+>   */
+> int dma_fence_timestamp(struct dma_fence *fence, ktime_t *ts);
+> 
+> 
+> An API like that feels far more robust and intuitive to me.
+
+It will hinge on whether we decide to go with the 
+drm_sched_fence_timestamps or not. If we do, then any further changes to 
+dma_fence_timestamp() are irrelevant for the scheduler and amdgpu.
+
+> Can it make sense to split your accessor function into two,
+> get_start_timestamp() and get_end_timestamp()?
+
+I don't think so. Like it is one lock cycle gets the atomic view.
+
+> 
+>> +		return start;
+>>   
+>>   	/* When it is still running account how much already spend */
+>> -	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+>> -		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+>> -
+>> -	return ktime_sub(s_fence->finished.timestamp,
+>> -			 s_fence->scheduled.timestamp);
+>> +	return ktime_sub(end ?: ktime_get(), start);
+>>   }
+>>   
+>>   static ktime_t amdgpu_ctx_entity_time(struct amdgpu_ctx *ctx,
+>> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+>> index bc5141c85fbc..fd59844cb989 100644
+>> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+>> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+>> @@ -78,8 +78,10 @@ ktime_t drm_sched_entity_stats_job_add_gpu_time(struct drm_sched_job *job)
+>>   	struct drm_sched_fence *s_fence = job->s_fence;
+>>   	ktime_t start, end, duration;
+>>   
+>> -	start = dma_fence_timestamp(&s_fence->scheduled);
+>> -	end = dma_fence_timestamp(&s_fence->finished);
+>> +	drm_sched_fence_get_times(s_fence, &start, &end);
+>> +	if (WARN_ON_ONCE(!start || !end || ktime_after(start, end)))
+> 
+> The WARN is new. Can this now suddenly occur?
+
+It shouldn't unless the logic in drm_sched_fence_advance_start_time() 
+missed some corner case.
+
+>>   void drm_sched_fence_finished(struct drm_sched_fence *fence, int result)
+>>   {
+>> +	unsigned long flags;
+>> +	ktime_t now;
+>> +
+>>   	if (result)
+>>   		dma_fence_set_error(&fence->finished, result);
+>> -	dma_fence_signal(&fence->finished);
+>> +
+>> +	spin_lock_irqsave(&fence->ts_lock, flags);
+>> +	now = ktime_get();
+>> +	fence->finished_ts = now;
+>> +	spin_unlock_irqrestore(&fence->ts_lock, flags);
+> 
+> […]
+> 
+>> +static inline void
+>> +drm_sched_fence_advance_start_time(struct drm_sched_fence *next,
+>> +				   struct drm_sched_fence *prev)
+>> +{
+>> +	spin_lock_irq(&prev->ts_lock);
+>> +	spin_lock_nested(&next->ts_lock, SINGLE_DEPTH_NESTING); /* Timeline order */
+> 
+> What's the deal with the locking functions here? Why do you lock with
+> irqsave above, and here with _irq?
+
+drm_sched_fence_finished has two callers, one is a dma-fence callback, 
+which taints the whole lock to be irq save. One caller is sometimes 
+already irq off, sometimes not (irqsave), while the other we know it's 
+always the worker context (plain irq).
+
+> What's _nested supposed to achieve?
+
+We take the same lock class twice which would upset lockdep without the 
+nested annotation. As this is the only place which does it, and we also 
+have a stable nesting order by the schedule/retire timeline, it is 
+completely fine.
+
+>> +	if (next->start_ts &&
+>> +	    ktime_after(prev->finished_ts, next->start_ts) &&
+>> +	    (!next->finished_ts ||
+>> +	     !ktime_after(prev->finished_ts, next->finished_ts)))
+>> +		next->start_ts = prev->finished_ts;
+> 
+> Hard to read logic. Can that be made more readable with `goto unlock`?
+
+Could do but I am not sure what is more readable. Currently the 
+conditions are explained in the comment above as s consolidated story.
+
+>> +	spin_unlock(&next->ts_lock);
+>> +	spin_unlock_irq(&prev->ts_lock);
+>> +}
+>> +
+> 
+> […]
+> 
+>> +	/**
+>> +	 * @ts_lock: Lock used for @start_ts and @finished_ts.
+> 
+> nit s/used for/protecting
+> 
+>> +	 */
+>> +	spinlock_t			ts_lock;
+>> +
+>> +	/**
+>> +	 * @start_ts: ktime of fence GPU execution start or 0 is not started.
+>> +	 *
+>> +	 * Must be accessed via helpers.
+>> +	 */
+>> +	ktime_t				start_ts;
+>> +
+>> +	/**
+>> +	 * @finished_ts: ktime of fence GPU execution end or 0 if not finished.
+> 
+> GPU execution of whom? ;)
+
+The fence this field sits.
+
+> This gets me thinking. So it's the GPU execution time of a … well, job.
+> Not the fences, but they are supposed to track the execution status of
+> a job.
+> 
+> Now with sched_fence, we have this weird situation that it's an API
+> object, mostly entrenched into amdgpu to do container_of on just one
+> fence and then obtain things like the scheduled status.
+> 
+> Still, struct drm_sched_job annoyingly also contains the job->submit_ts
+> 
+> So I am afraid that our API is about to drift further apart regarding
+> consistency, because the job tracks when it was submitted, but the
+> sched_fence when it was scheduled and when it was finished.
+
+job->submit_ts is only used by the FIFO policy. Wink wink. ;)
+
+> I'm not sure how to set this straight, but if we have so many related
+> timestamps it sounds as if there should be a distinct job_times object
+> for that. But who would access that when and why? That question mostly
+> boils down to amdgpu's desire to obtain these timestamps (why does it
+> even need that, btw? Is that related to your scheduling granularity?
+> drm_sched does the scheduling, so why does amdgpu need *exact*
+> timestamps other than the fence timestamps?)
+> 
+> We also now have the scheduling stats time object, but I guess that's
+> fine since it's distinct and just accumulates job-times. But hence my
+> question, if the scheduler does the scheduling, then why does an
+> external party need the super-duper-exact timestamps?
+
+External parties currently only need it for gputop.
+
+Perhaps if we merge that patch which exports entity runtime we could 
+also extend it to account for the currently running but not finished, 
+and make amdgpu use that. Then drm_sched_fence_get_times() could become 
+internal function. That would be something to brainstorm if it would be 
+possible. I am not sure we should mandate it comes in a package with 
+this though. This one fixes an overaccounting race, that one would 
+potentially simplify amdgpu entity GPU usage tracking and improve it for 
+other drivers too.
+
+>> +	 *
+>> +	 * Must be accessed via helpers.
+>> +	 */
+>> +	ktime_t				finished_ts;
+>> +
+>>   	/**
+>>   	 * @deadline: deadline set on &drm_sched_fence.finished which
+>>   	 * potentially needs to be propagated to &drm_sched_fence.parent
+>> @@ -344,6 +363,26 @@ struct drm_sched_fence {
+>>   
+>>   struct drm_sched_fence *to_drm_sched_fence(struct dma_fence *f);
+>>   
+>> +/**
+>> + * drm_sched_fence_get_times() - Get scheduler fence start and finished times
+>> + * @fence: Scheduler fence
+>> + * @scheduled: Pointer to scheduled time storage
+>> + * @finished: Pointer to finished time storage
+>> + *
+>> + * Obtains scheduler fence scheduled and finished times.
+>> + */
+>> +static inline void
+>> +drm_sched_fence_get_times(struct drm_sched_fence *fence,
+>> +			  ktime_t *scheduled, ktime_t *finished)
+> 
+> Yeah, I think two functions are the right thing really, because then
+> you can return "not yet available".
+
+Both callers need both start and end so why force them to cycle the lock 
+twice. I don't see the point.
+
+Regards,
+
+Tvrtko
+
+> 
+> *if* anyone really needs only the scheduled without the finished time.
+> See my question above.
+> 
+> 
+> P.
 
