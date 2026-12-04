@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B4A606A33A
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750D6606A32D
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cxfuBkqx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jnSun+QS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 985FC112E0E;
-	Fri,  4 Dec 2026 09:20:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9EE90112E10;
+	Fri,  4 Dec 2026 09:20:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E3C1112DFA;
- Fri,  4 Dec 2026 09:20:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B35C112DFF;
+ Fri,  4 Dec 2026 09:20:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796376041; x=1827912041;
+ t=1796376050; x=1827912050;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=IX4RtkewZ5SmvXh/Yua18hiwpQACphbtAkYM3Mh6eC4=;
- b=cxfuBkqxKSH7SrXlVx52VnGKkuraLQulULbCdqZqVy+JczSfgHSsD3iX
- Ax5h/nfHGP6bF+tFATwbtNeJnLwKLran9ceW0G5SjuF8t1MP36orHIZ8u
- RIXcQ+CHrKWuDCjRITq5AInqFVYY4u2Wfq7QTSQaqQEEfRot4tUK5mgzX
- B4P9UNagc1evC9eSbZM7xCafh5V3z4Ky5fCi3vcoiFZ6KG3lx7fquCgzw
- FbA4EhZXFs7SkPJN1XyI6j79/3/c+LdmnXGU1BGQn3WueIiTBls7o5Pn8
- P2KbF7APebgO1HR0b+dmWeZKHrJ3QszLdswH1rfsZL3dpJVpE1bffeWVe A==;
-X-CSE-ConnectionGUID: AXt7ShD6THCapmrBxu9wmg==
-X-CSE-MsgGUID: vnMPujztT4aVycdx2ks3Lg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109046"
+ bh=Zu9Aq6FqcYrm9C90RZZcUNq73b6w+N1gbwhxNQSJmd4=;
+ b=jnSun+QSAA/k9ZJ5IbGzfxIPEQtRGPuV+hAEn9JTZwBbhIPLmlJm4OEl
+ 5eVktV++uSbGM0v39VxUOqYPX1GBD7VkSWWjbZI2YTbD7ehO+IGchPm32
+ uaGFB5XR697wRethuVNQ+F4suMyDh4JLaBBmYQZ1ofjIgy7kD2yykiddD
+ 3/HnmfU17jo+hVPYXv0Bj5NDmVE8a8uyfvfBYkhbJVNeXgW6Xc6wqSJ9o
+ 8iI47ZsWyK9w+RydY8Ey03RfpORPM5OAY0igtts5ZPcxomQaaXUVIz7D/
+ D3UcfB7MOzZCCsG1lRnoXQ6y3pwiXVGTg75fAr6TCivyxQv2WTJgg/S8S Q==;
+X-CSE-ConnectionGUID: cU16/TQ6SXWxRYmH2WOBCw==
+X-CSE-MsgGUID: YLP27oMER6SzrH7gWkbIEg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109070"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="109046"
+   d="scan'208";a="109070"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:34 -0800
-X-CSE-ConnectionGUID: VpyHhWhzR7uyGwZGAjvbOg==
-X-CSE-MsgGUID: gCLuhhvXRfK+/G4R/iiysQ==
+ 04 Dec 2026 01:13:42 -0800
+X-CSE-ConnectionGUID: 8CkkSq1tRHCz0iGbVlIsWQ==
+X-CSE-MsgGUID: 7lqox00zRvKdgZ22vTzoNw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13864165"
+   d="scan'208";a="13864236"
 Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:32 -0800
+ 04 Dec 2026 01:13:40 -0800
 From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
  suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH v5 10/15] drm/i915/dp: Compute the PCON DSC encoder parameters
-Date: Fri,  4 Dec 2026 14:27:41 +0530
-Message-ID: <20261204085746.391918-11-ankit.k.nautiyal@intel.com>
+Subject: [PATCH v5 14/15] drm/i915/dp: Pick the bpc for a PCON DSC stream
+Date: Fri,  4 Dec 2026 14:27:45 +0530
+Message-ID: <20261204085746.391918-15-ankit.k.nautiyal@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
@@ -73,279 +73,121 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the HDMI link needs DSC, the PCON can only get it from a
-compressed DP stream. It decodes that stream and encodes a DSC 1.2
-stream for the HDMI sink, which also converts a DSC 1.1 stream, as
-HDMI 2.1 supports DSC 1.2 and beyond only.
+Currently the bpc for the HDMI link is picked only from the bpcs that fit
+the FRL link uncompressed. No bpc is found for a mode that needs DSC on
+the HDMI link, even though an HDMI 2.1 PCON can decode the DP stream and
+encode DSC 1.2 for the HDMI sink.
 
-The encoder parameters are the slice height and width, and the
-compressed bpp. Since they describe the stream the HDMI sink receives,
-so compute them for the sink format, within the bandwidth of the FRL link.
+If the DP stream is compressed and no bpc fits the HDMI link
+uncompressed, pick the highest bpc the PCON can encode for the HDMI
+link. The PCON can't encode an uncompressed stream, so this is done only
+in the pass that compresses the DP stream, after the uncompressed bpcs
+are tried.
 
-Currently these are derived at enable time from the stream going out of
-the pipe. Instead, derive these during compute config phase and store the
-result in the crtc state.
-
-The enable path now only programs the stored values.
-
-Modes that need DSC on the HDMI link are not selectable yet, so there is
-no change in behavior.
+The mode valid check still prunes such modes. The next change lets them
+through.
 
 Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 196 +++++++++++++-----------
- 1 file changed, 107 insertions(+), 89 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 43 ++++++++++++++++++++++---
+ 1 file changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index ca218481182f..272837cc6efa 100644
+index f2505b707cad..94744ead1a6e 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1232,6 +1232,69 @@ intel_dp_pcon_sink_support_frl(struct intel_dp *intel_dp)
- 		intel_dp_hdmi_sink_max_frl(intel_dp);
+@@ -1302,6 +1302,20 @@ intel_dp_pcon_dsc_enc_compute(struct intel_dp *intel_dp,
+ 	return true;
  }
  
-+static bool intel_dp_pcon_can_encode_dsc(struct intel_dp *intel_dp)
-+{
-+	struct intel_connector *connector = intel_dp->attached_connector;
-+
-+	return intel_dp_is_hdmi_2_1_sink(intel_dp) &&
-+		connector->base.display_info.hdmi.dsc_cap.v_1p2 &&
-+		drm_dp_pcon_enc_is_dsc_1_2(intel_dp->pcon_dsc_dpcd);
-+}
-+
 +/*
-+ * Compute the PCON DSC encoder parameters for the stream sent to the HDMI
-+ * sink, which is in @sink_format. @enc can be NULL to only check feasibility.
++ * Whether the PCON can compress a stream that doesn't fit the HDMI FRL link
++ * uncompressed. The DP stream has to be compressed for that as well.
 + */
 +static bool
-+intel_dp_pcon_dsc_enc_compute(struct intel_dp *intel_dp,
-+			      const struct drm_display_mode *mode, int pixel_clock,
-+			      int bpc, enum intel_output_format sink_format,
-+			      struct intel_pcon_dsc_enc_config *enc)
++intel_dp_hdmi_dsc_possible(struct intel_dp *intel_dp,
++			   const struct drm_display_mode *mode, int pixel_clock,
++			   int bpc, enum intel_output_format sink_format)
 +{
-+	struct intel_connector *connector = intel_dp->attached_connector;
-+	const struct drm_display_info *info = &connector->base.display_info;
-+	int pcon_max_slices = drm_dp_pcon_dsc_max_slices(intel_dp->pcon_dsc_dpcd);
-+	int pcon_max_slice_width = drm_dp_pcon_dsc_max_slice_width(intel_dp->pcon_dsc_dpcd);
-+	int slice_height, num_slices, slice_width, max_link_dsc_bpp, bpp_x16;
-+
-+	if (!intel_dp_pcon_can_encode_dsc(intel_dp))
-+		return false;
-+
-+	slice_height = intel_hdmi_dsc_get_slice_height(mode->vdisplay);
-+	if (!slice_height)
-+		return false;
-+
-+	num_slices = intel_hdmi_dsc_get_num_slices(mode, pixel_clock, sink_format,
-+						   pcon_max_slices, pcon_max_slice_width,
-+						   info->hdmi.dsc_cap.max_slices,
-+						   info->hdmi.dsc_cap.clk_per_slice);
-+	if (!num_slices)
-+		return false;
-+
-+	slice_width = DIV_ROUND_UP(mode->hdisplay, num_slices);
-+
-+	/* The compressed stream has to fit the FRL link */
-+	max_link_dsc_bpp = intel_dp_hdmi_frl_payload_bw(intel_dp) / pixel_clock;
-+	if (!max_link_dsc_bpp)
-+		return false;
-+
-+	bpp_x16 = intel_hdmi_dsc_get_bpp(drm_dp_pcon_dsc_bpp_incr(intel_dp->pcon_dsc_dpcd),
-+					 slice_width, num_slices, sink_format, bpc,
-+					 info->hdmi.dsc_cap.all_bpp,
-+					 info->hdmi.dsc_cap.total_chunk_kbytes * 1024,
-+					 max_link_dsc_bpp);
-+	if (!bpp_x16)
-+		return false;
-+
-+	if (enc) {
-+		enc->slice_height = slice_height;
-+		enc->slice_width = slice_width;
-+		enc->bpp_x16 = bpp_x16;
-+	}
-+
-+	return true;
++	return intel_dp_pcon_sink_support_frl(intel_dp) &&
++		intel_dp_pcon_dsc_enc_compute(intel_dp, mode, pixel_clock, bpc,
++					      sink_format, NULL);
 +}
 +
  static enum drm_mode_status
  intel_dp_hdmi_bw_valid(struct intel_dp *intel_dp,
  		       int target_clock, int bpc,
-@@ -3021,14 +3084,47 @@ bool intel_dp_joiner_needs_dsc(struct intel_display *display,
+@@ -1835,9 +1849,11 @@ bool intel_dp_supports_dsc(struct intel_dp *intel_dp,
  
- static int
- intel_dp_pcon_compute_config(struct intel_dp *intel_dp,
--			     struct intel_crtc_state *crtc_state)
-+			     struct intel_crtc_state *crtc_state,
-+			     bool respect_downstream_limits)
+ static int intel_dp_hdmi_compute_bpc(struct intel_dp *intel_dp,
+ 				     const struct intel_crtc_state *crtc_state,
+-				     int bpc, bool respect_downstream_limits)
++				     int bpc, bool respect_downstream_limits,
++				     bool dsc)
  {
-+	struct intel_display *display = to_intel_display(intel_dp);
-+	const struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
-+	int bpc = crtc_state->pipe_bpp / 3;
-+
- 	if (!intel_dp_is_hdmi_2_1_sink(intel_dp))
- 		return 0;
+ 	int clock = crtc_state->hw.adjusted_mode.crtc_clock;
++	int max_bpc;
  
- 	if (crtc_state->dsc.compression_enable)
- 		crtc_state->pcon_config.dsc_op = INTEL_PCON_DSC_DECODE;
+ 	/*
+ 	 * Current bpc could already be below 8bpc due to
+@@ -1854,6 +1870,8 @@ static int intel_dp_hdmi_compute_bpc(struct intel_dp *intel_dp,
+ 	if (!respect_downstream_limits)
+ 		bpc = 8;
  
-+	if (!respect_downstream_limits || !intel_dp_pcon_sink_support_frl(intel_dp))
-+		return 0;
++	max_bpc = bpc;
 +
-+	if (intel_dp_frl_bw_valid(intel_dp, adjusted_mode->crtc_clock, bpc,
-+				  crtc_state->sink_format, true) == MODE_OK)
-+		return 0;
-+
+ 	for (; bpc >= 8; bpc -= 2) {
+ 		if (intel_hdmi_bpc_possible(crtc_state, bpc,
+ 					    intel_dp_has_hdmi_sink(intel_dp)) &&
+@@ -1862,12 +1880,27 @@ static int intel_dp_hdmi_compute_bpc(struct intel_dp *intel_dp,
+ 			return bpc;
+ 	}
+ 
 +	/*
-+	 * The HDMI link needs DSC. The PCON can only get it from a compressed DP
-+	 * stream.
-+	 *
-+	 * A DSC 1.1 stream has to be converted to DSC 1.2, as HDMI 2.1
-+	 * supports DSC 1.2 and beyond only. The spec has the pass-through for
-+	 * a DSC 1.2a stream, which is not handled yet, so the PCON DSC encoder
-+	 * is used for it as well.
++	 * No bpc fits the HDMI link uncompressed. If the DP stream is compressed
++	 * the PCON may be able to compress the stream for the HDMI link as well.
 +	 */
-+	if (!crtc_state->dsc.compression_enable ||
-+	    !intel_dp_pcon_dsc_enc_compute(intel_dp, adjusted_mode,
-+					   adjusted_mode->crtc_clock, bpc,
-+					   crtc_state->sink_format,
-+					   &crtc_state->pcon_config.dsc_enc)) {
-+		drm_dbg_kms(display->drm,
-+			    "HDMI link needs DSC, but the PCON can't provide it\n");
++	if (!dsc || !respect_downstream_limits)
 +		return -EINVAL;
++
++	for (bpc = max_bpc; bpc >= 8; bpc -= 2) {
++		if (intel_hdmi_bpc_possible(crtc_state, bpc,
++					    intel_dp_has_hdmi_sink(intel_dp)) &&
++		    intel_dp_hdmi_dsc_possible(intel_dp, &crtc_state->hw.adjusted_mode,
++					       clock, bpc, crtc_state->sink_format))
++			return bpc;
 +	}
 +
-+	crtc_state->pcon_config.dsc_op = INTEL_PCON_DSC_DECODE_ENCODE;
-+
- 	return 0;
+ 	return -EINVAL;
  }
  
-@@ -3117,7 +3213,8 @@ intel_dp_compute_link_for_joined_pipes(struct intel_encoder *encoder,
- 			return -EINVAL;
- 	}
- 
--	ret = intel_dp_pcon_compute_config(intel_dp, pipe_config);
-+	ret = intel_dp_pcon_compute_config(intel_dp, pipe_config,
-+					   respect_downstream_limits);
- 	if (ret)
- 		return ret;
- 
-@@ -4540,79 +4637,16 @@ void intel_dp_check_frl_training(struct intel_dp *intel_dp)
- 	}
- }
- 
--static int
--intel_dp_pcon_dsc_enc_slice_height(const struct intel_crtc_state *crtc_state)
--{
--	int vactive = crtc_state->hw.adjusted_mode.vdisplay;
--
--	return intel_hdmi_dsc_get_slice_height(vactive);
--}
--
--static int
--intel_dp_pcon_dsc_enc_slices(struct intel_dp *intel_dp,
--			     const struct intel_crtc_state *crtc_state)
--{
--	struct intel_connector *connector = intel_dp->attached_connector;
--	const struct drm_display_info *info = &connector->base.display_info;
--	int hdmi_throughput = info->hdmi.dsc_cap.clk_per_slice;
--	int hdmi_max_slices = info->hdmi.dsc_cap.max_slices;
--	int pcon_max_slices = drm_dp_pcon_dsc_max_slices(intel_dp->pcon_dsc_dpcd);
--	int pcon_max_slice_width = drm_dp_pcon_dsc_max_slice_width(intel_dp->pcon_dsc_dpcd);
--
--	return intel_hdmi_dsc_get_num_slices(&crtc_state->hw.adjusted_mode,
--					     crtc_state->hw.adjusted_mode.crtc_clock,
--					     crtc_state->output_format,
--					     pcon_max_slices,
--					     pcon_max_slice_width,
--					     hdmi_max_slices, hdmi_throughput);
--}
--
--static int
--intel_dp_pcon_dsc_enc_bpp(struct intel_dp *intel_dp,
--			  const struct intel_crtc_state *crtc_state,
--			  int num_slices, int slice_width)
--{
--	struct intel_connector *connector = intel_dp->attached_connector;
--	const struct drm_display_info *info = &connector->base.display_info;
--	int output_format = crtc_state->output_format;
--	bool hdmi_all_bpp = info->hdmi.dsc_cap.all_bpp;
--	int pcon_fractional_bpp = drm_dp_pcon_dsc_bpp_incr(intel_dp->pcon_dsc_dpcd);
--	int hdmi_max_chunk_bytes =
--		info->hdmi.dsc_cap.total_chunk_kbytes * 1024;
--	int bpc = crtc_state->pipe_bpp / 3;
--
--	return intel_hdmi_dsc_get_bpp(pcon_fractional_bpp, slice_width,
--				      num_slices, output_format, bpc, hdmi_all_bpp,
--				      hdmi_max_chunk_bytes, 0);
--}
--
- void
- intel_dp_pcon_dsc_configure(struct intel_dp *intel_dp,
- 			    const struct intel_crtc_state *crtc_state)
+ static int intel_dp_max_bpp(struct intel_dp *intel_dp,
+ 			    const struct intel_crtc_state *crtc_state,
+-			    bool respect_downstream_limits)
++			    bool respect_downstream_limits, bool dsc)
  {
  	struct intel_display *display = to_intel_display(intel_dp);
--	struct intel_connector *connector = intel_dp->attached_connector;
--	const struct drm_display_info *info;
-+	const struct intel_pcon_dsc_enc_config *enc = &crtc_state->pcon_config.dsc_enc;
- 	u8 pps_param[6];
--	int slice_height;
--	int slice_width;
--	int num_slices;
--	int bits_per_pixel;
- 	int ret;
--	bool hdmi_is_dsc_1_2;
--
--	if (!intel_dp_is_hdmi_2_1_sink(intel_dp))
--		return;
--
--	if (!connector)
--		return;
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+@@ -1882,7 +1915,8 @@ static int intel_dp_max_bpp(struct intel_dp *intel_dp,
+ 		int max_hdmi_bpc;
  
--	info = &connector->base.display_info;
--
--	hdmi_is_dsc_1_2 = info->hdmi.dsc_cap.v_1p2;
--
--	if (!drm_dp_pcon_enc_is_dsc_1_2(intel_dp->pcon_dsc_dpcd) ||
--	    !hdmi_is_dsc_1_2)
-+	if (!intel_dp_pcon_can_encode_dsc(intel_dp))
- 		return;
+ 		max_hdmi_bpc = intel_dp_hdmi_compute_bpc(intel_dp, crtc_state, bpc,
+-							 respect_downstream_limits);
++							 respect_downstream_limits,
++							 dsc);
+ 		if (max_hdmi_bpc < 0)
+ 			return 0;
  
- 	if (crtc_state->pcon_config.dsc_op != INTEL_PCON_DSC_DECODE_ENCODE) {
-@@ -4622,28 +4656,12 @@ intel_dp_pcon_dsc_configure(struct intel_dp *intel_dp,
- 		return;
+@@ -2964,7 +2998,8 @@ intel_dp_compute_config_limits(struct intel_dp *intel_dp,
+ 		limits->pipe.max_bpp = min(crtc_state->max_pipe_bpp, 24);
+ 	} else {
+ 		limits->pipe.max_bpp = intel_dp_max_bpp(intel_dp, crtc_state,
+-							respect_downstream_limits);
++							respect_downstream_limits,
++							dsc);
  	}
  
--	slice_height = intel_dp_pcon_dsc_enc_slice_height(crtc_state);
--	if (!slice_height)
--		return;
--
--	num_slices = intel_dp_pcon_dsc_enc_slices(intel_dp, crtc_state);
--	if (!num_slices)
--		return;
--
--	slice_width = DIV_ROUND_UP(crtc_state->hw.adjusted_mode.hdisplay,
--				   num_slices);
--
--	bits_per_pixel = intel_dp_pcon_dsc_enc_bpp(intel_dp, crtc_state,
--						   num_slices, slice_width);
--	if (!bits_per_pixel)
--		return;
--
--	pps_param[0] = slice_height & 0xFF;
--	pps_param[1] = slice_height >> 8;
--	pps_param[2] = slice_width & 0xFF;
--	pps_param[3] = slice_width >> 8;
--	pps_param[4] = bits_per_pixel & 0xFF;
--	pps_param[5] = (bits_per_pixel >> 8) & 0x3;
-+	pps_param[0] = enc->slice_height & 0xFF;
-+	pps_param[1] = enc->slice_height >> 8;
-+	pps_param[2] = enc->slice_width & 0xFF;
-+	pps_param[3] = enc->slice_width >> 8;
-+	pps_param[4] = enc->bpp_x16 & 0xFF;
-+	pps_param[5] = (enc->bpp_x16 >> 8) & 0x3;
- 
- 	ret = drm_dp_pcon_pps_override_param(&intel_dp->aux, pps_param);
- 	if (ret < 0)
+ 	if (!dsc && intel_dp_in_hdr_mode(conn_state)) {
 -- 
 2.50.1
 
