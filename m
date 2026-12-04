@@ -2,44 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE8C606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756A3606A332
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5K4Mmfz
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=KxSE3G5F
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0CE010E647;
-	Fri,  4 Dec 2026 10:00:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0355D10E647;
- Fri,  4 Dec 2026 10:00:37 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9CB1144EC0;
- Fri,  4 Dec 2026 10:00:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617E51F000C2;
- Fri,  4 Dec 2026 10:00:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796378436;
- bh=ESCuWS8SAOkC5iZbejP3Q6sRBjdjCNpcH9lqwvOQha0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=c5K4MmfzWscv/WVDYNTa3posWQcMTBe1UIzKfdNaYTfC+I9gVua+3TfkWghSWZSTG
- GnRWDLdEH2GwF8UaQ6s4lFncFcEuWAG6VOWSs0i+0zrsJskAvF9szJRfjSzN6PKSqu
- mGOzADYV8dF/FcsWF4YT3SouwIxo15LbWFnMA8xL1EzXNUqj+mDM+ZKWRO5i5+IWoC
- dNIEbZ3zqml92Kk930sKQgEeQ6l+DpvH33GqG2sb9JoxRYkLDWstbo5gNPs61vDb4o
- RqlpqKOug9gqyRseCgl0UUSjigT9j2DPG9naqWiPMbKSYNIpjh5m2qBm9w1Nr5xA8X
- Uqai0S3Ryturg==
-Message-ID: <sashiko-outbox-249560@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 12/15] drm/i915/dp: Store the PCON FRL rate in the
- crtc state
-To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204085746.391918-13-ankit.k.nautiyal@intel.com>
-References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
- <20261204085746.391918-13-ankit.k.nautiyal@intel.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id D279A10E655;
+	Fri,  4 Dec 2026 10:05:44 +0000 (UTC)
+Received: from TY3P286CU002.outbound.protection.outlook.com
+ (mail-japaneastazon11010042.outbound.protection.outlook.com [52.101.229.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F256B10E655
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:05:37 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b8tdSsSOCixJsbwVvp2DUtj0WZP1g1Q1JGnGwsFvVrEZWYPlyZXdz0cz+USDQBsvg4qHLk6zPTrjjOG25Co0+dskccfw3/+sLysrQhAM9ini1T+jwPv+Ei2fPn5ahI0ZwZgKi9Qy0jqvtyP+Nv2JuuYDdMvIaCaTP8vYm6iQdH8W8XKRPmyCu4h1wVEQvg2p4Vcg2ZLUgUwxVd9/fj6jnrrqn7uQh0JrZEmrK2fSrdBIi1lcK6b/SsCcEdOy/yFGJvnCBkd5hi98v1mgXpG3JfSfl2GPf8aBgw+pQE1+VUUxm2+Z8TbcG1zxqjNlPlSAl45Oru0yoaS1f3Kq3XjydA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
+ b=dIT2KkxmoweNJXCNeznwjdhf5bKf21BAm2V1EVA33/4/2kzbuJsI68f+TnxjixIj55+cWk7btaA9WFfRyWSKA1Yxnb3so+epMeR4QeRC3Q7fFjDi6I/RcW+P3G/0zsJ+lZuz0bI2zozTBQ2Mp/2ZnI+ikHla8yWDVLw9qM7gNsekrwlQ/8YGqrcIguhm8FWvLtCXm/g1uoTk92V7juVP15OUNy/YNs4nGw4J2hmvqZLaHYF1d08GZ3LbM4g6ieIIo3odHn5Ura1kCUqAErEQhmTWRUbPfRWE3JjBBX3WYufuXkjR4CTycQtTDvK9md9gSWgoAMsFQ3VUPBiga40nXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
+ b=KxSE3G5FoYa2dCelKmbAWo+CS7nSt2Evxui4jXIC1y2HoJrPhzXRWM0fy3Ub93Elb314pNmf0Ob96WeXJbVdfWbtD2iPuBuraJZrgveEtgdXDz6lD5QV3UD/eRNAY9uyoxEFJxc63tKcthMcEZGOHf9w7os74Ff7ZvVIXyDlK34=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TY4PR01MB13524.jpnprd01.prod.outlook.com (2603:1096:405:1db::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 10:05:32 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 10:05:29 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Prabhakar <prabhakar.csengg@gmail.com>, Geert Uytterhoeven
+ <geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+ <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ Prabhakar <prabhakar.csengg+renesas@gmail.com>, Fabrizio Castro
+ <fabrizio.castro.jz@renesas.com>, Prabhakar Mahadev Lad
+ <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: RE: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
+ parameter selection
+Thread-Topic: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
+ parameter selection
+Thread-Index: AQHda7e5GYMaJfVyzEGcpc65aBFgpbdM1ibg
+Date: Fri, 4 Dec 2026 10:05:29 +0000
+Message-ID: <TYYPR01MB66039B90CDBDAD324AA72170864A2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY4PR01MB13524:EE_
+x-ms-office365-filtering-correlation-id: fabecaac-1d9c-4c90-dc22-08df51ee2037
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|7416014|921020|38070700021|56012099006|261021121427099003|10067099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+x-microsoft-antispam-message-info: 5t7Ie8xVIaISIIKZSWfWs3dsDu1StQjtq+KdvMjK/2d4zNO/5vuCzS4i0+xzBpysbovuP5tam/WUOBg2XGWuTccX0H2HTWAnR9mAhvwPUXA2Ep/p5eNNK2sAa3pfbEnoQVyk1xMcoUJEpO6xbCs3zi3a5dBrvEiRxlYM3Cq7DWp8Eyv4XeG1vKWXlbKuV2F6GRcgK6fNjRgkmsQzhtz3OzrVHxIkb1Me0JhkRTaSzM0BX4vOvpmQMsZhvByOoG/nZhnY9Z8NFKnzeRgnvGJXw/+2all6jix7hmbdLAi+T2Sk8Oiqfb+t37GL195x0AsXzLdBESAt2c1wX/vfFctXEiLrOg6Lw+BQT6NvfxbXHE9mnM9IbYcvwih4J2cRK/zxCWnmrkrkjOj34etK3XIiT3XYoB/NSt8Yp94K1mnaa2EsGHU9BXkZX7OiilZN2DS5/4f0TvdFo9cVtFRqqvT/oTQaVTqj5XK8Fs6wtw75VGlRjhWanIXyIRyMLs0vwtYUKrzGBQaqhWLy+Rn0qMmBCBiBzn1Rrr1cQixanvcKcnUzgRvSHnoep5BEZQaUCSOTCoyf74AV7Vk9BBK9dQtD4IsOMpL5RPSvtSABeMyKmAyuq0XlMDhCW6/O5BQ2vRsmKnXeXE52IwGjPpOXUz3ItFr8Xex6xBjjsXX/Ji+cky3oam0WZQhUP1JH23d6GHMM
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:TYYPR01MB6603.jpnprd01.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(921020)(38070700021)(56012099006)(261021121427099003)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?75cfdtZDjZwRGTdq4xV2V95u+ZGZkfFVSeFxFVSzTaWR9fbzVicW9Pblt2Q4?=
+ =?us-ascii?Q?qjqeQhC/ckR9lnbwnwhivKzozBntpWl2EaJe0K+fDPY5lnx2+le5DQ+nyyVT?=
+ =?us-ascii?Q?IFkgsPK3/IRpf2EtyzRnmLK1ZptkkXjilqWI1mMJmO6z+Yd2/bwKv4mZ2h3h?=
+ =?us-ascii?Q?cGXK0KM6j1EjkqmbP6duPMAbWxDbSQGQhD5hoKHoEGSpDMI9/YeFNXma7Wfc?=
+ =?us-ascii?Q?GUzbNNVhILP06LgC42d8/7GvD8r5dC/fBgypP1B/rfNEWHU3/Bp/G9ckR4di?=
+ =?us-ascii?Q?q0+4ENK42FyQSNxGR3SBNfa1O58fIKjZObRCPo8ow9Zgony3QxT6iMY/Re1V?=
+ =?us-ascii?Q?xh3YgDaZl5mVVvUbN/REzfCCbGX2QO9ROdLcnWRIQ7thYfnXUkHwrdKu3wRa?=
+ =?us-ascii?Q?K3wSncGCpsTzjYSLa95Nr6DMMq9FETIitAyZYKcdbAfYvwFfatOGiZq9toe5?=
+ =?us-ascii?Q?hPwQCnUW9cGdFtS2iIHHG/TnWXzkieOIpTXcxIktvtYT3PYc3Tv6Dw8ut39u?=
+ =?us-ascii?Q?plu80+B1/f5ZfR1mD4QcRuXa/9k4P5tgwxG/a2oZoEfgzlvLdMZ+hIXnIMvS?=
+ =?us-ascii?Q?3kgGZXnvMiNnsKw44AWLiW+/Hn+ZiFvH1bZBASvjk6GgNJe81wYN1Z3fOWsc?=
+ =?us-ascii?Q?pGp6KjHrJSvHF9IAeKnClunf77g5Cy12N6uDB+qP79ViCs7szRKPnSzKr0X1?=
+ =?us-ascii?Q?0U6GfVDjmNemQaNzEBDftVwIvVGOMV5hu/2tmczXUg5ZG0XoYbC5ossdokRU?=
+ =?us-ascii?Q?A+eN8IVMz/NdhoEVAT0wc7O0e9CXhzbdkxbMLtjiMtr42nzzEJ9OB+V0WHV+?=
+ =?us-ascii?Q?Sah/THI+bjDcG+9NVVMIe3WnacFm6qpUYha3NX8ZE8u8gWcN8/wHHgryiQym?=
+ =?us-ascii?Q?LyAnULnT+rBYyh14VQHaNZlYxIUxK0HIsM6zgTnuS4xSuC2b+EmmJOB92vIN?=
+ =?us-ascii?Q?LRjnlzxNXCmldve/iWxvci5pOsfV4I+OtD0fqkKQOhK5YKw0rT+WTYgNCaZd?=
+ =?us-ascii?Q?Pyf/O4vjm2ttT5kUE9xhrzOzdPhyvM0v7Be+yt06a1akdm6OMnIKpH2hawXo?=
+ =?us-ascii?Q?rF9a22CL5ToDRV40L3JPKrr//fbG5OhR4Do1q/sDsqOoUU9ds4x8dJlyRElL?=
+ =?us-ascii?Q?W0YZ5JbA1JA3OC3ulMhrrzUE/IlurpSKJO5O/yVEqtrehw/vgO/BIBSo79Zg?=
+ =?us-ascii?Q?1JlYiA9M9fj+Sw+PXnGzgtYn1aF3ybhdHxQ2oWHnXqFt0ipJN9hPts5bkgC7?=
+ =?us-ascii?Q?LpKKNyqyaoq9YUFNc0GtTa9XSe+kbVE+H93ONNtY3TohDh4ULRfKapVZr9gx?=
+ =?us-ascii?Q?+NbG8FrlV9I1QwHXx9CMHZj3CIF+WaDCtp2oPp2nzqO/LD9DejAxI8YMhJlv?=
+ =?us-ascii?Q?TRE0YHq/eSlVW/trQjeOcqDEd2GPEcEDDGPDkoIOVMm8MTUOUAYl5hp5MYWL?=
+ =?us-ascii?Q?c7Cf6rQ9MiTF9kOx3I2iP+0If9CWbzo7ws0ibGt2fknpFxgFXFr6+cKg1/8b?=
+ =?us-ascii?Q?mCOPs8EStDPgt5WIicmKdxup+naW3pZz7QUBSCW3jIVbcVfaEesULDElnz9f?=
+ =?us-ascii?Q?suWq7Iw3dXZx9eTP6M1E+JOwA4uYAb3BV8g8cjz0r92PnuTLKQL7vj+jR7ZG?=
+ =?us-ascii?Q?pFosrtHQdl+0gUIc/y+o1nEBQ2w9KVSc/UR/y9lb3zMMYsExYTQtm85YzRCd?=
+ =?us-ascii?Q?SVDdVffNk8/8yDSnHDKJts23EVG5CjPPU0kv3DNjlZMal96LmJbhqmyPtuFF?=
+ =?us-ascii?Q?/mn6DgGfdw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:00:36 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fabecaac-1d9c-4c90-dc22-08df51ee2037
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 10:05:29.4400 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 51+J98Nd/AVcCLitZIolzfmUr9vGLKQNkfc+5EJpOuyAXqlpXj1XgMlwGr0JiGuXwECn0yId+fCBrG9VsplmNboBP6DWRzoLC3wgW8OEb3I=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB13524
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,257 +133,105 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/i915/dp: intel_dp_check_frl_training() leaves stale FRL
-  state on failure
-- [Medium] drm/i915/dp: intel_dp_pcon_frl_recover() fails with zero
-  frl_rate_gbps
-- [Medium] drm/i915/dp: HPD pulse races with FRL training on frl state
-  and DPCD
-- [Medium] drm/i915/dp: unlocked read and TOCTOU in
-  intel_dp_pcon_frl_recover()
-- [Medium] drm/i915/dp: intel_dp_pcon_frl_recover() may see zero
-  frl_rate_gbps
---
+Hi,
 
-commit c3d65efbf1eff2d1822dd7d0fa85881a9934f871
-Author: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+> -----Original Message-----
+> From: Prabhakar <prabhakar.csengg@gmail.com>
+> Sent: 03 November 2026 17:21
+> Subject: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL par=
+ameter selection
+>=20
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+>=20
+> Hi all,
+>=20
+> On RZ/V2H(P) and RZ/V2N the DSI HS clock is derived from the pixel clock =
+produced by the CPG PLLDSI
+> and its divider (HS clock =3D pixel clock * bpp / lanes), and the PLL in =
+the DSI block has to reproduce
+> it to within
+> 0.5 Hz. A display mode is usable only if a single set of CPG parameters s=
+atisfies both the CPG and the
+> DSI PLL constraints, but the two were checked one after the other instead=
+ of together:
+>=20
+>  - Mode validation took the CPG parameters with the smallest frequency
+>    error and only then checked the DSI PLL. A divider that lost on CPG
+>    error alone was never tried against the DSI PLL, so modes were
+>    rejected although another divider or PLL setting would have worked.
+>  - The PLLDSI divider's .determine_rate() runs its own search when the
+>    clock is set, so it can pick parameters other than the ones the DSI
+>    driver validated.
+>=20
+> The first two patches add the clock-side support, the last two make the D=
+SI driver use it:
+>=20
+>  1. Let the DSI driver cache the CPG divider parameters it validated,
+>     per PLLDSI instance, and have .determine_rate() reuse them when the
+>     requested rate matches.
+>  2. Add rzv2h_cpg_get_pll_pars_validate(), which offers each candidate
+>     to a callback and returns the first one it accepts.
+>     rzv2h_get_pll_pars() becomes a wrapper passing a NULL validator, so
+>     existing callers are unchanged.
+>  3. Evaluate every divider against the DSI PLL limits, keep the one with
+>     the smallest DSI PLL error and hand it to the CPG using the cache
+>     from patch 1.
+>  4. If no divider gives a usable pair, search again using patch 2 and
+>     take the first CPG candidate that is at most 50 Hz off at the PLLDSI
+>     output and gives a DSI HS clock error below 0.5 Hz. 50 Hz is at most
+>     2 ppm of the 25 MHz minimum PLLDSI output, so the pixel clock error
+>     stays negligible.
+>=20
+> The cache in patch 1 is indexed by PLLDSI instance and shared by all CPG =
+instances, as the DSI driver
+> only knows which instance it targets. If there is a cleaner way to hand t=
+he parameters over to the
+> CPG, I am happy to rework it.
+>=20
+> Testing
+> -------
+> "modetest -c" on [RZ/V2H EVK] (DSI -> ADV7535 -> HDMI, 4 lanes,
+> [monitor]) lists 27 modes instead of 21. No mode is lost, and these are t=
+he newly usable ones:
+>=20
+>   mode        refresh   pixel clock
+>   1920x1080   59.94 Hz  148352 kHz
+>   1280x720    59.94 Hz   74176 kHz
+>   720x480     60.00 Hz   27027 kHz
+>   640x480     60.00 Hz   25200 kHz
+>   640x480     59.94 Hz   25175 kHz
+>   720x400     70.08 Hz   28320 kHz
+>=20
+> Dependencies
+> ------------
+> Based on next-20261102 plus two patches from Tommaso that are not in that=
+ tree:
+>=20
+>   [1] clk: renesas: rzv2h: Forward PLLDSI mux rate requests to the parent
+>   [2] clk: renesas: rzv2h: Report the DSI duty cycle from the LVDS divide=
+r
+>=20
+> [1] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
+ixes-v1-1-
+> 47f23de6bdb1@bp.renesas.com/
+> [2] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
+ixes-v1-2-
+> 47f23de6bdb1@bp.renesas.com/
+>=20
+> Geert, Biju: I would suggest taking everything via renesas-clk with an Ac=
+k from the DRM side, or
+> providing an immutable branch with patches 1-2 for the DRM tree. Please l=
+et me know which you prefer.
 
-drm/i915/dp: Store the PCON FRL rate in the crtc state
+Acked-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-This commit computes the PCON FRL rate in intel_dp_pcon_compute_config(),
-stores it in crtc_state->pcon_config.frl_rate_gbps, and uses it during FRL
-training and recovery.  It also retrains an already-trained FRL link when a
-new stream requires a higher rate and clears frl.trained_rate_gbps on long
-HPD.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 2e92e4898ee6b..da3aeba84c602 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-
-[ ... ]
-
-> @@ -4507,23 +4510,19 @@ intel_dp_pcon_is_frl_trained(struct intel_dp *int=
-el_dp,
->  	return false;
->  }
-> =20
-> -static int intel_dp_pcon_start_frl_training(struct intel_dp *intel_dp)
-> +static int intel_dp_pcon_start_frl_training(struct intel_dp *intel_dp,
-> +					    const struct intel_crtc_state *crtc_state)
->  {
->  	struct intel_display *display =3D to_intel_display(intel_dp);
->  #define TIMEOUT_FRL_READY_MS 500
->  #define TIMEOUT_HDMI_LINK_ACTIVE_MS 1000
-> -	int max_frl_bw, max_pcon_frl_bw, max_edid_frl_bw, ret;
-> +	int max_frl_bw, ret;
->  	u8 max_frl_bw_mask =3D 0, frl_trained_mask;
->  	bool is_active;
-> =20
-> -	max_pcon_frl_bw =3D intel_dp->dfp.pcon_max_frl_bw;
-> -	drm_dbg(display->drm, "PCON max rate =3D %d Gbps\n", max_pcon_frl_bw);
-> -
-> -	max_edid_frl_bw =3D intel_dp_hdmi_sink_max_frl(intel_dp);
-> -	drm_dbg(display->drm, "Sink max rate from EDID =3D %d Gbps\n",
-> -		max_edid_frl_bw);
-> -
-> -	max_frl_bw =3D min(max_edid_frl_bw, max_pcon_frl_bw);
-> +	max_frl_bw =3D crtc_state->pcon_config.frl_rate_gbps;
-> +	drm_dbg(display->drm, "FRL max rate =3D %d Gbps (PCON max rate =3D %d G=
-bps)\n",
-> +		max_frl_bw, intel_dp->dfp.pcon_max_frl_bw);
-> =20
->  	if (max_frl_bw <=3D 0)
->  		return -EINVAL;
-
-[Severity: Medium]
-Can crtc_state->pcon_config.frl_rate_gbps be 0 here for a BIOS-inherited
-state?
-
-pcon_config is not read out from hardware during
-intel_modeset_readout_hw_state(), and intel_dp_initial_fastset_check() does
-not force a full modeset for uncompressed DP-to-HDMI PCON outputs.  Once
-intel_dp_detect() populates the HDMI 2.1 sink caps, an inactive HDMI link
-handled by intel_dp_pcon_frl_recover() passes that inherited crtc_state her=
-e,
-causing intel_dp_pcon_start_frl_training() to return -EINVAL and fall back =
-to
-TMDS mode instead of recovering FRL.
-
-[ ... ]
-
-> @@ -4607,7 +4606,8 @@ int intel_dp_pcon_set_tmds_mode(struct intel_dp *in=
-tel_dp)
->  	return 0;
->  }
-> =20
-> -void intel_dp_check_frl_training(struct intel_dp *intel_dp)
-> +void intel_dp_check_frl_training(struct intel_dp *intel_dp,
-> +				 const struct intel_crtc_state *crtc_state)
->  {
->  	struct intel_display *display =3D to_intel_display(intel_dp);
-> =20
-> @@ -4617,11 +4617,15 @@ void intel_dp_check_frl_training(struct intel_dp =
-*intel_dp)
->  	 * -sink is HDMI2.1
->  	 */
->  	if (!(intel_dp->downstream_ports[2] & DP_PCON_SOURCE_CTL_MODE) ||
-> -	    !intel_dp_is_hdmi_2_1_sink(intel_dp) ||
-> -	    intel_dp->frl.is_trained)
-> +	    !intel_dp_is_hdmi_2_1_sink(intel_dp))
->  		return;
-> =20
-> -	if (intel_dp_pcon_start_frl_training(intel_dp) < 0) {
-> +	/* A link trained at a lower rate than the stream needs has to be retra=
-ined */
-> +	if (intel_dp->frl.is_trained &&
-> +	    intel_dp->frl.trained_rate_gbps >=3D crtc_state->pcon_config.frl_ra=
-te_gbps)
-> +		return;
-> +
-> +	if (intel_dp_pcon_start_frl_training(intel_dp, crtc_state) < 0) {
->  		int ret, mode;
-> =20
->  		drm_dbg(display->drm,
-
-[Severity: Medium]
-Does this leave intel_dp->frl.is_trained and intel_dp->frl.trained_rate_gbps
-stale if retraining to a higher rate fails?
-
-When retraining runs with frl.is_trained already true,
-drm_dp_pcon_frl_prepare() clears DP_PCON_ENABLE_HDMI_LINK and tears down the
-previous FRL link.  If training then fails and intel_dp_check_frl_training()
-switches the PCON to TMDS mode without clearing frl.is_trained and
-frl.trained_rate_gbps, later modesets requesting at most the old rate take
-the early return and stay stuck in TMDS mode, and intel_dp_pcon_frl_recover=
-()
-skips recovery.  Resetting both fields before drm_dp_pcon_frl_prepare() wou=
-ld
-keep software state in sync with hardware.
-
-> @@ -4646,6 +4650,7 @@ int intel_dp_pcon_frl_recover(struct intel_encoder =
-*encoder,
->  {
->  	struct intel_display *display =3D to_intel_display(encoder);
->  	struct intel_dp *intel_dp =3D enc_to_intel_dp(encoder);
-> +	struct intel_crtc *crtc;
->  	u8 pipe_mask;
->  	int ret;
-> =20
-> @@ -4668,7 +4673,10 @@ int intel_dp_pcon_frl_recover(struct intel_encoder=
- *encoder,
->  	if (pipe_mask =3D=3D 0)
->  		return 0;
-> =20
-> -	intel_dp_check_frl_training(intel_dp);
-> +	/* The stream is on the pipe of the connector's CRTC, locked above */
-> +	crtc =3D intel_crtc_for_pipe(display, ffs(pipe_mask) - 1);
-> +
-> +	intel_dp_check_frl_training(intel_dp, to_intel_crtc_state(crtc->base.st=
-ate));
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Can intel_dp_pcon_frl_recover() pass a crtc_state whose
-pcon_config.frl_rate_gbps was computed as 0 before EDID detection?
-
-During intel_display_driver_probe(), intel_initial_commit() runs before
-intel_hpd_init() and intel_dp_set_edid().  Even on a Type-C port where
-intel_ddi_initial_fastset_check() forces a full modeset,
-intel_dp_is_hdmi_2_1_sink() is still false during that commit, leaving
-frl_rate_gbps at 0 while intel_dp_stop_link_train() queues link_check_work.
-Once intel_dp_detect() populates the HDMI 2.1 sink caps,
-intel_dp_pcon_frl_recover() runs with frl_rate_gbps =3D=3D 0, fails with -E=
-INVAL,
-and demotes the link to TMDS mode instead of training FRL.
-
-[Severity: Medium]
-Can intel_dp_pcon_frl_recover() tear down an active TMDS link because
-drm_dp_pcon_hdmi_link_active() is not re-checked after
-intel_dp_get_active_pipes()?
-
-CPU0 (commit worker)                CPU1 (link_check_work)
-intel_atomic_commit_tail()          intel_dp_pcon_frl_recover()
-  ...                                 if (frl.is_trained ||
-                                          drm_dp_pcon_hdmi_link_active())
-                                        /* link not active yet */
-                                      intel_dp_get_active_pipes()
-                                        wait_for_connector_hw_done()
-  intel_dp_check_frl_training()
-    intel_dp_pcon_start_frl_training() /* fails */
-    intel_dp_pcon_set_tmds_mode()
-  /* hw_done signalled */
-                                        /* unblocks, no re-check */
-                                      intel_dp_check_frl_training()
-                                        drm_dp_pcon_frl_prepare()
-                                          <-- tears down active TMDS link
-
-Because intel_dp_get_active_pipes() waits in wait_for_connector_hw_done() f=
-or
-in-flight nonblocking commits, an initial check before that wait is stale by
-the time it returns.  Additionally, when intel_dp_retrain_link() returns
-early on !intel_dp_is_connected(intel_dp) without locking
-mode_config.connection_mutex, intel_dp_pcon_frl_recover() reads
-downstream_ports, dpcd, pcon_dsc_dpcd, and connector->base.display_info
-before acquiring connection_mutex, racing with intel_dp_detect().
-
-[ ... ]
-
-> @@ -7237,6 +7245,7 @@ intel_dp_hpd_pulse(struct intel_digital_port *dig_p=
-ort, bool long_hpd)
->  		 * the next enable.
->  		 */
->  		intel_dp->frl.is_trained =3D false;
-> +		intel_dp->frl.trained_rate_gbps =3D 0;
-> =20
->  		return IRQ_NONE;
->  	}
-
-[Severity: Medium]
-Can concurrent HPD pulses race with FRL retraining on intel_dp->frl and
-DP_PCON_HDMI_LINK_CONFIG_1?
-
-intel_hpd_block() is not called until intel_dp_start_link_train(), after
-intel_dp_check_frl_training(), and i915_digport_work_func() runs
-intel_dp_hpd_pulse() without modeset locks:
-
-CPU0 (modeset)                  CPU1 (i915_digport_work_func)
-intel_dp_check_frl_training()
-  /* is_trained still true */
-  intel_dp_pcon_start_frl_training()
-    drm_dp_pcon_frl_prepare()
-      /* HDMI link inactive */
-    drm_dp_pcon_frl_enable()
-                                intel_dp_hpd_pulse()
-                                  intel_dp_handle_hdmi_link_status_change()
-                                    /* sees is_trained && !is_active */
-                                    clear DP_PCON_ENABLE_HDMI_LINK
-                                      <-- aborts FRL training
-                                    frl.is_trained =3D false
-
-During a rate-upgrade retrain, drm_dp_pcon_frl_prepare() drops the HDMI link
-while frl.is_trained is still true and polls for up to 1.5 s, allowing a
-short HPD to clear DP_PCON_ENABLE_HDMI_LINK mid-training or clobber
-frl.is_trained after training succeeds.  Similarly, a long HPD resets
-frl.is_trained then frl.trained_rate_gbps in reverse order from
-intel_dp_pcon_start_frl_training() with no lock, which can leave is_trained
-true with trained_rate_gbps =3D=3D 0 or lose the disconnect reset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085746.3919=
-18-1-ankit.k.nautiyal@intel.com?part=3D12
+Cheers,
+Biju
