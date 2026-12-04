@@ -2,44 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE7D606A338
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83816606A335
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B54qmV6D
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c6y8R9Ow
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F03D3112E07;
-	Fri,  4 Dec 2026 09:52:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEE4112E07;
- Fri,  4 Dec 2026 09:52:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 14F56432C1;
- Fri,  4 Dec 2026 09:52:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B281F000C2;
- Fri,  4 Dec 2026 09:52:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796377936;
- bh=J8CiacOTCa5bxYB37QgSUDsb4I3TdXyU0zrL4c7Gho8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=B54qmV6DQ9bK46VhxZf9/Y3gcoCesaj6uI0JsW9rO8jvg3vGRHbfO6/ujD58R/TWc
- VlSpnLARwQfiEJHfOn0XhTmoK8EUAGZJptjD5ZanwILvoD4CroOdAfNBS/MvbGP/IU
- M9I4yGwkfpGWdDnhpAV2BvZSdsBJLfkC1ngOXWwBLq2pqorHGBjGX8bDnpTbmmG0EX
- WXTZvJvd+7c7kQup6+t/hsaFBdMQixt0FRvWZi0YF2Y5WAwinzD5y4Og8fw/W57eAv
- 7Ta2d6QZ48CqG1/DeiblEvtAg60zCESzJDXFtoimkkvoy4L9iOtAi1j4FYXp4foeVh
- PFjwRM77Xz9vQ==
-Message-ID: <sashiko-outbox-249544@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/15] drm/i915/dp: Retrain the PCON FRL link from
- the link check work
-To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204085746.391918-12-ankit.k.nautiyal@intel.com>
-References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
- <20261204085746.391918-12-ankit.k.nautiyal@intel.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE82F112E58;
+	Fri,  4 Dec 2026 09:53:03 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011011.outbound.protection.outlook.com
+ [40.93.194.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED56F10E6CD
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:52:56 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dR/yNyepmRwuVx6WVX+/ZtRQtLZhVQF4QmknW+Tt4QXZPYnexrOLk4/FKbEld1CdcTpbyzZjlvN0aKiG0WpI42Q3YKSS++2Mo+TOmlF6acMYUJbNR7WbpzREKziff6Pgtzi5J33Tw653ROpv1lzMgN+HetZvvC7lzSE5OcQwN5/NikkCRSmhOEyHfEH85WoK7ruojpzh5DCq+6DNUKOvovmVr277phbivKyYZHCsIxTaibC+xB38YRcHHj2cHUvYiv5trUx7JFzUHezPMqaHLYmtQtB01MeUvY5HOc+kW+9bJHzaXCAs1ivwxcQBE1XdWtuLOJ0SIH43ujMhA00vzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QaFHL4I8a0RkpJ9nGmj786STb04GEBwxVYNV4qfp7H4=;
+ b=hQj5KAh68tvBrCfcmLg+YEYuvsCRQk/qqZcFbv2+KTZtObV3Sem+xRub/mspqiYM6OYlcOrOx82xOZwzjxDohcWZgG6XlYl//yjhQZ+Rm+m4Kz/mah851rBlqFCPb/+5CTtE7ilHCldQfcgWxhYHkiBX1l7fka/J7r4AazLbTxDdLF/04xhGl4pfdkWSan50jnuFQbZmyqiVs6T5ncNwbPV4horZSyBJ8QVU6wT1NIS4hJtBGjW1obKRIXU8gHsK9ufSHo312Ka3mhtBnZBaNQIwEbAa5SSo1CSvr5eVdvnKO/fD4T56EyfWFuoOpcShla5gW2B1h0Tmm3g+ahnjHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QaFHL4I8a0RkpJ9nGmj786STb04GEBwxVYNV4qfp7H4=;
+ b=c6y8R9OwxvUOz1yPj5OZwNbMkmsHr5LnpanKRJ8K8StIlKjv8r4Nel70YNE1HM4U+//gEZqNEqJCGiORvcAEbhErzLTCfOsJ7ZzEAIMjFntcFOSfRMXD7YlHZJM6f1zL5nG0oCYqB/PwqGptUKz9pkbwGO7foX4C6VgdAU3UqREdBROD2xN6tBKAeMcmUmgxfjAcScxcZCmWbSbDTu0ZA4kzlyoTpsveBLUanORf4oTfBl3F3ECqgx91w4E6XC2AMxN1PR5S3iMYu91IJ0v7Urffsk7EE93iqsDJvOtf9iasAsjHwan/NLaVAz4vyx3UeSH+lPDF9Gr8aZ2F/S85+w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com (2603:10b6:303:186::22)
+ by SAVPR12MB999169.namprd12.prod.outlook.com (2603:10b6:806:4e5::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 4 Dec
+ 2026 09:52:52 +0000
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac]) by MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac%4]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 09:52:52 +0000
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:52:15 +0000
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:52:49 +0900
+Message-Id: <DNBUUEOL0DGA.1L1458F3FII5R@nvidia.com>
+Cc: <dakr@kernel.org>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: Re: [PATCH 1/1] gpu: nova-core: send GPU timeout defaults in GSP_INIT
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+References: <20261117061053.915254-1-alkumar@nvidia.com>
+ <20261117061053.915254-2-alkumar@nvidia.com>
+In-Reply-To: <20261117061053.915254-2-alkumar@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0196.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:385::7) To MW4SPRMB0040.namprd12.prod.outlook.com
+ (2603:10b6:303:186::22)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4SPRMB0040:EE_|SAVPR12MB999169:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d90d980-25ae-4f0f-eff7-08df51ec5cef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|7416014|1800799024|23010399003|10070799003|10067099003|261021121427099003|56012099006|261102123227099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: Z5gLCAq6v0pTdGK19HxF+iZwO35RMrN4qDXESiEUEbKw/qaLj4kXx7n3Dsd5fp6uQLpn/0vEX3hGcqA8H4WkrNZ9NSjWI/7eoa5dCLm0ozVdOqQfwZKIeTkzzdpAmOd6O0gmyi+KFitqrkosCWG8mz+XpiSh9fVquc8Gylb5nznm3PFJEi5Huv5B/NxXalwSOF1MFT5tbyWJRynN97GgaEXUuCV7N52OR7cZTNkO5Y7lxYR1DwUfpgsfFtpUmt9vHxqqJ+4XIVnyd2o9lM+5TH52Ug+sdGCN67I6LgtRiSs+OrLpjrkanulChFjibc20Up8MmEb1T+Kc3DDphZ+e9ERM+hYyFtBSSh+vzqynjhVgvfuBvgd0YDhplEUQJhEr30yuh+TYCB+onC3ovIAQQBjxhPLRz6M5K/5n0bnvILMzOanRGwYJFU2+lOYLBMoioG7amYAEnaGMQ9VmzvxIZ2VcPBtDUcqHKNshvpP87R4nOZNjBm60TWxMtJGLG/YXzartRQMzWMfgVbINMNJyLVBw0NlsZ/LEGcqtXOkTe+8inqz1zk6THz5DJkq7oHEx7+G+1kXq+Jn1JIKHES7OFgjtAz/Wvl0Fw5CmxtOP7h7RZ+0K/bUfIzMv4bbKuGz+c/H63BUDGg16xZNwQzzKu9OJdXKDWw+F3ADihI/gTco=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW4SPRMB0040.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(7416014)(1800799024)(23010399003)(10070799003)(10067099003)(261021121427099003)(56012099006)(261102123227099003)(22082099003)(18002099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WU1PZklUZUxUeGVmeWM4dTVpOTJDNStXdzV4bFR0Sms1SWsxblNJSjZjYlpz?=
+ =?utf-8?B?bHpvUlZiVXQzNTBSaHBlUlkyUE5uU1ZjOWxVZ3VYM3dsRTd5bWxjd3ViVVBP?=
+ =?utf-8?B?ZFcvZi8rWmZCdkN3NHVtVEJNUGs2QklIc2QvOGljTW0xRTIrVklzcW5aMGZx?=
+ =?utf-8?B?TWxPK1AvMUJ1VmlQWjNXK04rUy95UXhkcXRwUEw2cXRkREZLU3dQV3VTR2ZQ?=
+ =?utf-8?B?VStSRjNPblZMYXppWTVSYTlIWmU5V3NDdjErb2M2VCszVC92bWl5Zzk2dFRT?=
+ =?utf-8?B?ZUZrUWFteTZQT2hBMEdmd25aOTVoajBnMzRqbmMxcVFvWW9oVFFrY0ZTL1RS?=
+ =?utf-8?B?NHIyWlJWVEo1aDJIRUI2eW1EdXorUS9yeXc5ek1Va3Q1SzdWdzJOOTlqbXQ3?=
+ =?utf-8?B?YjFnQnpObkwzUGQ1WDVFNlpjWG0vTW9zYlJGV05UUjJGVVdzZE5aNm8yUmY4?=
+ =?utf-8?B?MDBsanJIZFN6eTI4UkJTd1JUV1RVSjVzYVQvYjhQR2txb2Z1TTVOUVB1TXI4?=
+ =?utf-8?B?dWlKMkk0M1FLaDlnY3NLMndEZU9UYW43Q1dHMmlCbWYwcUQ3TUlacjhTaVFQ?=
+ =?utf-8?B?TkR0Y2hKVWVNUkN3SG9tZXBsb0xQbW10NERiMmFSMXNsVlFHUWd3RVZGeU5j?=
+ =?utf-8?B?a0RoQ1lMMEVKb3lIZVFzL0RmTCs5cU5PUGJaKzA0dkJ3b2crbFprU3VFZUVm?=
+ =?utf-8?B?eWh0WllyTitlQkUybHQvTWZudmN1VmxTdGtYL2xSNjRZSjE1SVZ3RUdyZUdQ?=
+ =?utf-8?B?aXRGQ092RWNSdW5mK3B1SnEvazFOdWFEYkNHNTFLL2JCUTNoL3BYSzdUektw?=
+ =?utf-8?B?RnB5RUpneHlSNzNjVS81ZlVJWFBrMVUzWmgwVUpzKzVjalFLN2FReHMxckVY?=
+ =?utf-8?B?b2s1cmRjTGU5ZGw0elo5VzdaZFpQTUg1bVhqb29vZjRGd2xIZ1VSTWFpVllj?=
+ =?utf-8?B?WFFndEhSc2dZTXpjYy9DN0xSWmNOQVIxZWl1Qkdkcm9Nby9UTGMrVEdpWkFm?=
+ =?utf-8?B?UmlhMGdwaHhyUDNiVGwvOWNEakNnNGNsYjByOGI1ZitaZDlBQW9HTU5LOVJ0?=
+ =?utf-8?B?Sm5TTzU2czM2eEczcDJwNXZNMXkxWmhHM3hhd2NuellUelpOQjgySWh1TkNC?=
+ =?utf-8?B?bFJjaUJBbGNEbkhUQndtUW1ZTkJZR0FzYTFaR3FoajF5WitsdzNaQ0hQZzlx?=
+ =?utf-8?B?bmNIS1pzd3JwRXVpUk9ka2dieVNDVmtoNFNpQUh4Z1lIODZZV05icGdOSWt4?=
+ =?utf-8?B?UXUzUjBtME82OHNyaDIwYjl5U2M2N3JVRlJZMlpFUXo4dGRpandHV3dmamxB?=
+ =?utf-8?B?THlnT0lDNStjK3ZSTW5IeXNtT0ttd0xoN1hCUXJsdE5GNjJpY1VYMC9SN3NY?=
+ =?utf-8?B?a0FuSDNzeE91Qy9YeHNxRi9NcGhMVGlmWmVTb254TFpTTmhvMTRRUklQQnJC?=
+ =?utf-8?B?d1hSenk3SkZ0VFRMb0pYQkVaamowWHlpRWZaYms0VnM5Rll3RUpIcWQ3MGw0?=
+ =?utf-8?B?WTdGY2UveGp6ellmckZmZ1ArOHRjRUhvNjY1TVNrVSsxRmZyNEhETDlGdkFB?=
+ =?utf-8?B?OFR5b0IzRW1GbWlJYk1FUk9EMXEzamk5bnY1UTRvMWtrR2pTZGxoWmJkcy80?=
+ =?utf-8?B?MGErOEl2YU1telpGclU4Z29OeVd5M0dOQzRMZnd3L2JTUGppQWowSVVhK0U3?=
+ =?utf-8?B?Mjh1NjZRUG1sWk9ub2hDTzlhUTFicWV4RkdLQkpKOXh5Y0VoTGxCbGRnNTF4?=
+ =?utf-8?B?ZTkwcnJzSG9yaUlzNWZKV0F4dlpHblBqVCtZYjYvWjhaL2l0eXdldXlTYWVV?=
+ =?utf-8?B?Q2ltQzVtSGgxWmlEc1EvYm16UWt0ajFxSkt1TlNSZy9ZTTNRREZpWHBCZjlk?=
+ =?utf-8?B?NWloQVJFUEd5Y3FxeG5iSUJqSFhhaVNlUE5QeFdtR29ZOWdBOFpCNWJKdmJn?=
+ =?utf-8?B?Q0JFS1RqMis0WjBuejVTdWVPUVVqN1Q1YUtrMituOXlCVm5RUHpXZVJweFdu?=
+ =?utf-8?B?dk1NSk5pQVB4V0dLUlhqblhUdmVMVlZ3YklTdXpMalBiaWlQcUNkUlRNWkhQ?=
+ =?utf-8?B?anI1NnlheEhMWmY1WmZVbU1PaE9SNmJZNWxvMVZnNEJNR3FlTk1hOFNaaWZi?=
+ =?utf-8?B?SDdFUVVUTVo2R203OTN5dG8vZkRmV0o1MnpjWXZtQUN0MGpFcFF4SHpGclB1?=
+ =?utf-8?B?cHNoV3ZOTUEwQjkzUUtWb1QrcTMwaDhJdzZySEtZT2RHejlIMktwd2tzNy8r?=
+ =?utf-8?B?UHpxS2pySy9nT3VVb3J2M1hweU5xZTZmOUVLVWhTYjlGdXd4WmNKWTg2WFEv?=
+ =?utf-8?B?YS9pczZSbnVhS2luN1d5NXY4WFlUSnY0VWdvQW1aWTloT0pSZTVJVTJJaWVp?=
+ =?utf-8?Q?uvv5mf2k6i7nKmdBxnFtSn5+bEFf22AiBHP0IifOWuKe+?=
+X-MS-Exchange-AntiSpam-MessageData-1: nIYv4EPYuNh1iw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d90d980-25ae-4f0f-eff7-08df51ec5cef
+X-MS-Exchange-CrossTenant-AuthSource: MW4SPRMB0040.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:52:52.5063 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: B2fUHlzV5QWP/iRQqMB44NbEUJ6K35YPiTZRFVfQuJj3q/UeskgANPVWJSRMf10iC01KfNjQpurbnqAS1gye/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999169
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,213 +146,26 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/i915/dp: TOCTOU race before hw_done in
-  intel_dp_pcon_frl_recover()
-- [Medium] drm/i915/dp: missing connected check and lock in
-  intel_dp_pcon_frl_recover()
-- [Medium] drm/i915/dp: intel_dp_pcon_frl_recover() accesses AUX on
-  suspended display
-- [Medium] drm/i915/dp: race between intel_dp_pcon_frl_recover() and HPD
-  pulse work
-- [Low] drm/i915/dp: redundant -EALREADY check in
-  intel_dp_pcon_frl_recover()
-- [Low] drm/i915/dp: missing Fixes trailer for commit 9488a030ac91
---
-
-commit 1499fb0865199b2ac41ce39175d24f1ae4317106
-Author: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-
-> drm/i915/dp: Retrain the PCON FRL link from the link check work
+On Tue Nov 17, 2026 at 3:10 PM JST, Alok Kumar wrote:
+> GSP firmware requires a nonzero vGPU timeout in GSP_INIT.
 >
-> When the HDMI link of a PCON goes down while the stream is active, the
-> HDMI link status change handler restarts the FRL training, or falls back
-> to TMDS mode, directly from the short pulse handling. That runs without
-> any modeset lock, so it can race with a modeset that trains the link as
-> well, and it has no access to the state of the active stream.
+> Populate the NVKV keys as u32 values:
 >
-> Queue the link check work instead, as it is done for the DP link
-> retraining, and restart the FRL training there, with the modeset locks
-> held and only if a stream is active. The work restarts the training only
-> if the FRL link is not trained and the HDMI link is not active, so it
-> does nothing after a fallback to TMDS mode.
+>   0xA0: vGPU timeout,          1,800,000 us
+>   0xA1: graphics-mode timeout, 4,000,000 us
+>   0xA2: compute-mode timeout,  30,000,000 us
 >
-> This allows to use the state of the active stream for the training in
-> the following changes.
->
-> Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 
-[Severity: Low]
-This fixes a concurrency bug in intel_dp_handle_hdmi_link_status_change().
-Should this include:
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
 
-  Fixes: 9488a030ac91 ("drm/i915: Add support for enabling link status and =
-recovery")
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 272837cc6efa4..2e92e4898ee6b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -4637,6 +4637,42 @@ void intel_dp_check_frl_training(struct intel_dp *=
-intel_dp)
->  	}
->  }
-> =20
-> +/*
-> + * Restart FRL training after the HDMI link went down while the stream is
-> + * active, or fall back to TMDS mode.
-> + */
-> +int intel_dp_pcon_frl_recover(struct intel_encoder *encoder,
-> +			      struct drm_modeset_acquire_ctx *ctx)
-> +{
-> +	struct intel_display *display =3D to_intel_display(encoder);
-> +	struct intel_dp *intel_dp =3D enc_to_intel_dp(encoder);
-> +	u8 pipe_mask;
-> +	int ret;
-> +
-> +	if (!(intel_dp->downstream_ports[2] & DP_PCON_SOURCE_CTL_MODE) ||
-> +	    !intel_dp_is_hdmi_2_1_sink(intel_dp) ||
-> +	    intel_dp->frl.is_trained ||
-> +	    drm_dp_pcon_hdmi_link_active(&intel_dp->aux))
-> +		return 0;
-
-[Severity: Medium]
-Can intel_dp_pcon_frl_recover() race with intel_dp_detect() and attempt FRL
-recovery on a disconnected port?
-
-When the connector is disconnected, intel_dp_retrain_link() returns 0 early
-without taking mode_config.connection_mutex, so intel_dp_link_check() still
-calls intel_dp_pcon_frl_recover().  This early check then reads
-downstream_ports, dpcd, and connector->base.display_info without holding
-connection_mutex, racing with intel_dp_detect().
-
-On disconnect while the CRTC is still active, a long HPD clears
-frl.is_trained while intel_dp_unset_edid() leaves downstream_ports, dpcd,
-and display_info populated.  A pending link_check_work then passes the early
-check, takes connection_mutex and crtc->base.mutex, and either writes TMDS
-fallback DPCD registers to the disconnected port or polls in
-intel_dp_pcon_start_frl_training() for up to 1.5 seconds while holding those
-locks.  Checking intel_dp_is_connected() and locking connection_mutex before
-reading the DPCD state would avoid this.
-
-[Severity: Medium]
-Can drm_dp_pcon_hdmi_link_active() issue DP AUX transfers against suspended
-display hardware on non-TypeC DDI ports?
-
-intel_ddi_init() only sets encoder->suspend_complete (which calls
-intel_encoder_link_check_flush_work()) for TypeC encoders, and
-__intel_display_driver_pm_suspend() does not flush display->wq.unordered.
-Moving FRL recovery from dig_port_work onto encoder->link_check_work allows
-a pending work item to run after display access, IRQs, and power domains are
-suspended.
-
-Because drm_dp_pcon_hdmi_link_active() runs before acquiring
-connection_mutex and checking pipe_mask =3D=3D 0, it performs AUX MMIO and
-runtime PM calls against suspended hardware whenever frl.is_trained is
-false.  Flushing link_check_work for all DDI encoders on suspend and moving
-the AUX read after the active-pipe check would prevent this.
-
-> +
-> +	/* The connection mutex may be held already by the link retraining */
-> +	ret =3D drm_modeset_lock(&display->drm->mode_config.connection_mutex, c=
-tx);
-> +	if (ret && ret !=3D -EALREADY)
-> +		return ret;
-
-[Severity: Low]
-Is the ret !=3D -EALREADY check needed here?  With a non-NULL ctx,
-drm_modeset_lock() already converts -EALREADY to 0 internally in
-modeset_lock(), so this branch is dead code and "if (ret) return ret;"
-matches intel_dp_retrain_link() and intel_dp_get_active_pipes().
-
-> +
-> +	ret =3D intel_dp_get_active_pipes(intel_dp, ctx, &pipe_mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Without an active stream the next enable trains the link */
-> +	if (pipe_mask =3D=3D 0)
-> +		return 0;
-> +
-> +	intel_dp_check_frl_training(intel_dp);
-
-[Severity: Medium]
-Can intel_dp_pcon_frl_recover() tear down a working TMDS fallback link
-because drm_dp_pcon_hdmi_link_active() is checked before
-wait_for_connector_hw_done()?
-
-A non-blocking atomic modeset drops the modeset locks and runs
-intel_atomic_commit_tail() on display->wq.modeset.  If link_check_work runs
-concurrently, intel_dp_pcon_frl_recover() reads frl.is_trained and
-DP_PCON_HDMI_TX_LINK_STATUS before intel_dp_get_active_pipes() waits on
-hw_done, and never re-checks them afterward (unlike intel_dp_retrain_link(),
-which re-checks intel_dp_needs_link_retrain()):
-
-CPU0 (wq.modeset)                 CPU1 (wq.unordered)
-intel_atomic_commit_tail()
-                                  intel_dp_pcon_frl_recover()
-                                    frl.is_trained =3D=3D false
-                                    drm_dp_pcon_hdmi_link_active()
-                                      -> false
-  intel_dp_check_frl_training()
-    intel_dp_pcon_set_tmds_mode()
-  signal hw_done
-                                    intel_dp_get_active_pipes()
-                                      wait_for_connector_hw_done()
-                                    intel_dp_check_frl_training()
-                                      drm_dp_pcon_frl_prepare()
-                                        <-- tears down active TMDS link
-
-When the modeset falls back to TMDS mode, frl.is_trained remains false while
-the HDMI link is active in TMDS mode.  intel_dp_check_frl_training() then
-sees !frl.is_trained and calls drm_dp_pcon_frl_prepare(), disrupting the
-active display and repeating up to 1.5 seconds of FRL polling under
-connection_mutex and crtc->base.mutex; the pre-wait AUX read can also race
-with the in-flight modeset's training.  Re-checking frl.is_trained and
-drm_dp_pcon_hdmi_link_active() after intel_dp_get_active_pipes() would close
-this window.
-
-[Severity: Medium]
-Can intel_dp_pcon_frl_recover() race with HPD pulse handling on
-frl.is_trained and DP_PCON_HDMI_LINK_CONFIG_1?
-
-Previously, FRL recovery ran in dig_port_work, which serialized it against
-intel_dp_hpd_pulse() and intel_dp_handle_hdmi_link_status_change().  In
-encoder->link_check_work, intel_dp_pcon_frl_recover() runs on
-display->wq.unordered without calling intel_hpd_block(encoder) or sharing a
-lock with dig_port_work:
-
-CPU0 (wq.unordered)                 CPU1 (hotplug.dp_wq)
-intel_dp_pcon_frl_recover()
-  ...
-  intel_dp_pcon_start_frl_training()
-    intel_dp_pcon_is_frl_trained()
-      -> true
-                                    intel_dp_hpd_pulse() (long HPD)
-                                      frl.is_trained =3D false
-    frl.is_trained =3D true  <-- overwrites long-HPD reset
-
-Losing the long-HPD reset leaves frl.is_trained set, so the next enable
-skips FRL training even though the HDMI link is down.  A concurrent short
-HPD in intel_dp_handle_hdmi_link_status_change() can also read is_active as
-false before training finishes, then see frl.is_trained =3D=3D true and cle=
-ar
-DP_PCON_ENABLE_HDMI_LINK via an unlocked read-modify-write, tearing down the
-freshly trained link.  Blocking HPD with intel_hpd_block(encoder) around FRL
-recovery would serialize it with dig_port_work.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085746.3919=
-18-1-ankit.k.nautiyal@intel.com?part=3D11
+Thanks, I'll take this as part of the r000 switch series to make sure it
+lands before the switch takes place.
