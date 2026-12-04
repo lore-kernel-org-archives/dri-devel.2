@@ -2,50 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8F3606A697
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 04:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1A5606A682
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 04:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HCrm3VEO
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qVz8DU/O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CB9810E3A4;
-	Fri,  4 Dec 2026 04:16:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 584E110E1E3;
+	Fri,  4 Dec 2026 04:17:08 +0000 (UTC)
 Received: from BL0PR03CU003.outbound.protection.outlook.com
  (mail-eastusazon11012054.outbound.protection.outlook.com [52.101.53.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D892810E1E3
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 04:16:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 668B910E1E3
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 04:17:00 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eETeeVVsi5eW0rIqg8cRg61Nwm1f78hJkB8vHRSzVO5lH1PZU5dSbmgb7Fq+pqedJdDkLlCFO3wgie+SD0J6DgaFSWOYoK/yoySY+x5XA2Usy7YnmWzHj6K4kOv5aqqEozhHVhjgRANJLzHCKn6bdtRtuZXim4K0V0Nu9NSobS9DbLqo8u4wL/lOliEV2NCFsBFPr+vOUlncR+lxwfDgjjZZVKm8vg3tXmKy+eJdC0O9XD+9jm8AanfzFxySGG7H9DqsXUnycm+IV631HmxhpIddFf6CUWXxb75PYTu+I3YD/Fgnh1ASsOlrj21EWoHca+5anSWV8xMeRgsXrIGVfA==
+ b=L2wZJNDMd9zJ2HAx5vEBHar5XzRKxCPmINvG5jbhgQNZtoiE99/dHi1bbCsydFQXzIQRXharuGJ2uSWIGOLAJiJOUlqN7ricQK4fQGaqseXs3Bsys/mbcc7+dES2NKZqdgOgV0nWeXF4kzzx9tVN2SirS9gf+H+E0UgW6K1HYT/yqmDOL6WqX/ZpkUiPUAEzquJ8FeTIUxWo7xSFYSyFGYBP1ZsuGwMhPSibF8PIcxQsydd/hUGHSJ4oD83p700XV0Plv77zvyfdRjc/1x8tt5NDpKxPJ/AY8TtNqDyUooDlMx4f6rkzx4GE1gDyzvnXtppKSIm7xj4K6LmGOXCk9Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PuLrvq0JD/w6mpF8taO8pOGAK7zZa54yhcIdWpmqoaI=;
- b=rROyPdbZ1/WPHBotoYJuw1k4t9H/QzpAOO0xWYu6I78fBLpCO47kEQdD0Gd6JcvY58Yy0V5FXIZRocWFuzxZWsipY7lbKNq/dC4FOgYHNVKpT+hnlMqqP4mAhWIOIVq1bTB1VUKBXoCNHPrwR2uor22ueg9Or8FQ3iaR4V4RorTbcftypUXzV82gVyrXuWt+37aYuMuUME04UhJZ/Nt2DW7RRpf7apDwK4S8GbIXchZdOk6BkPZeumkfjSs++ZLW5jUqRDWRGBhXxYFsmasDyoYsksZk+uxDNCqNEIOrWOEI7w+lUtr09kUuUoEikiX2FbA9fe2WdCnxReRklwEb2g==
+ bh=x75wpKv+bUv5Gd/9TKYNWAV+ErgQKqoW8s4kiqqBZFM=;
+ b=H2+BVAN+Iv69tgNA3YLVDGSLrVR1FXC8h/D2ie0jlFMLf4vFNJTl2anJSYdV4zy9rCkuS79FO0V5txDPex+Pts0AdFN3vb4c2/cuBbvwKuqZBFSMx/fZ0CzJz7Cz/xpW8xzTSSlEVphhiv3POalv39s4uO8zKZowsf8PZDNgs+P3W/EhtMENTWXHrm+RjJtzJ5J8oTZTp+3ujnJuofihj7H9Wyyduk1Y1wNXHfj6mhKy1xzt/rX0NCGojJXkEENbsQNfLh9wzvjDt9Y4QDfpHynh2DkOcUmYfNWOUj5tFsp8Ye0iGpkiFs3m+8wnrP/tfno5cEbFak0yv33MKmi/Kg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PuLrvq0JD/w6mpF8taO8pOGAK7zZa54yhcIdWpmqoaI=;
- b=HCrm3VEOEQjBQlIXpuU3T1zWD+2YUTG4bi3C7SbH8ZZ9C0XhX9qKEiDYW1jagis/a+3MK1Mgd2tCwnX7PG2s7KqsDpvuDAdjDyy3+z+03u5oV9B+f8/tP5dC0Z+qfafgb0Q+fS4NZiEGGgTFmM1FT8GOJgRSsODYCVmUScNbfTgIqpUXYApC0fuxycqXm+5Nzv8jdSZRtMP58M1COjwFlktjYq/UhViQHT2ZfEWzTIVO+ZwwGgz/q2tDffu1kfNKgXF+xUSTX/ZaRNJ7gaM3xXzS/OeEP2Aua3QPEiVPIJ7/Ycdetb83i0jN+XZjtALC/F0WPVeKj8NHQxJTu1Xs1w==
+ bh=x75wpKv+bUv5Gd/9TKYNWAV+ErgQKqoW8s4kiqqBZFM=;
+ b=qVz8DU/Oiok0hFf+L3UAmi/iKFAOFWTLybtUS+Ea8Stqr/DDWymZhU+ht7XHUbFjwnHKtBJJQJKdu9xpi5vO/tOHN47IMZeAQFwQww7HqId8//2zV9MBfeM4ps/kNCo33eUKRG1s/T5Lz13LQgVVyXeZtoxb36kYs9tBUJLxceX7lGi1TLz2zlLzlDEmC5yqQIwebAOaVmFqHCdcgdo1KQfHkDSxJQmdK2mgdOY1rWgMtvaKaUquPHI4mPhjOj4LnxIF+Egg+VylyxtOX0noJjiNhFulMPBs5XyNhcQlacSezRz+Is0iCGvQ4TXk/9zxigbjcq6RYKmZDToqYk+96A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
  by DS7PR12MB6311.namprd12.prod.outlook.com (2603:10b6:8:94::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 04:16:37 +0000
+ 2026 04:16:43 +0000
 Received: from PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
  ([fe80::a550:dbcf:2fcf:463d%6]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 04:16:37 +0000
+ 04:16:43 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Fri, 04 Dec 2026 13:16:27 +0900
-Subject: [PATCH 2/5] gpu: nova-core: gsp: match GSP RPC replies by
- sequence, not just function
+Date: Fri, 04 Dec 2026 13:16:29 +0900
+Subject: [PATCH 4/5] gpu: nova-core: gsp: cmdq: consume elements of unknown
+ NVDM type
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-r000-followups-v1-2-17164ae87e31@nvidia.com>
+Message-Id: <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
 References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
 In-Reply-To: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -58,74 +58,74 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TY4P286CA0123.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:37c::13) To PH7PR12MB6858.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY6P286CA0036.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b7::10) To PH7PR12MB6858.namprd12.prod.outlook.com
  (2603:10b6:510:1b4::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|DS7PR12MB6311:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c26f9b9-9f4c-464e-6999-08df51bd6378
+X-MS-Office365-Filtering-Correlation-Id: 2b2d63dc-2eb8-4e9f-56e3-08df51bd66f4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|10070799003|23010399003|1800799024|366016|11063799006|6133799003|261009223027099003|18002099003|22082099003|260925021911599003|10067099003|260925021311599003|260925022911599003|56012099006|261022105027099003|261021123027099003|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261026121527099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: Etz8G8SwKdSeA+Olq0BrcgtZ0zfyknQE05GJm6xHI3c2gXe5qM1aFT8q7L+amFpcui9CFH9c85b5nTdAN4bOce08vgTfBUXC7OVHy6QqdjqqnWiiwhkqMpEeFmGfL6PV2P5sIcraAmirZgRybvY0nuVZw8iNp/aA1lg0JGN0sNDEJqDO6p6HsvLUu2M7ODeREMZjCtA2ZxWgW2/6NpdIBE4xZqaRsLb3w4ujSd0+AOsL21KZWf0CD56lS1+Ntbms+gHgEbzFP0yGpNS+vF/pQsfXnqmr3bs4cfGb0cTRADjmmA20Cx7tDLdveo+OEa9KKlhOlq7E5Zyjti37JlFZjPMxtKvShqkPQ7ypyEO+HbfCpUq/D2YUkb+Woy4wKdsw4Q0AthhmFK8nxru0tulFwRn8k1ISgo8b0uXr5RZSK9/tDZLyQ2erIB4ASnnuhOCnwitFqvQUQIpGBzM6v2E7EGLa/Kfo21bitGnZp1iHBhZK2Qkci8+a9dW0mbjQGSVd7dntNU8kDfVcR2HiEdn9alrkPPN7NfKWVNIwKKpLPkRyT5sxzVAp4NNJLIHmJg5P0FrfaneBFtJ2son5nIPsSYY1KcemS+0K28yjZwinAnEKysr0BnYfZUbA9Ns6lm9rUMkz/anv8aFAgOWTR3+Hymm8av1fg9YgyL+POoQc9oE=
+ ARA:13230040|376014|7416014|10070799003|23010399003|1800799024|366016|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261022105027099003|261021123027099003|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: 0s2TjkAZgeKXghRiXQcY3kklUzqMzr/vUjpZcdCXJgLLXZrpgeu9x9obdXfqnggoFbspuOOjr8XpAFp6Lf5VhNbffpmCLLvTQyaK3Yvf+6oQFuLhy7BN99X9jEpICNoONSqcxS8RByAUKuwZmdfKlXemgvGy6si+zl/6O7B1uQFbAsCTWDfCf9CaaCybGTeXQu8/gGIsIe4FOBL4/uRWASBUOgIppkNMEeVug3YmZeO14ZNG56SFIvdCO+TCeR8+tlkBHIMxsY3iXL3tLIMwODVD8ZR1ezGCWAJxZ9ZTtoMYjCuEZa+EjH+fp9ID7g/md7TQaBg/64QDoP9vgCUNqIjb4Qv2h+xbBJ38DXhe9rV0RlloGsGEmZ/01t/S945kDRVUWYgj72cgMuSrqRN6k0G6XDQppIlJjvO6eU5S+PTL3phJ1+mw7BoQdNX1YnZcnKQxq9/+M+6l4XITMZRC8lH3B9BT5yyIwe91nZQiNMxTRIPkwLKy8nCc+GrRdibK2zaYF7YKuKeR+kmkViL/ksN3V8nRmZkH1jMZJ9WEyGAzqVLR35v0BURRNJGJDmIiApOrzdu5Mda/Pf+zshH2iI1UrMBECggwbw1kSC9uGHO95Ky8TCxZqZV4v1ZvkUuv7ocL19TvGxBSd2/i9JQKMkeOtB2ADMcIeqKOnnsshwE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB6858.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(1800799024)(366016)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(260925021911599003)(10067099003)(260925021311599003)(260925022911599003)(56012099006)(261022105027099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021121427099003);
+ SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U3hZYnJncUxDREQvc2F3UTFLeFI5Zk5mcDZ0a3F2MHVSazJ2MmtCVDlqanls?=
- =?utf-8?B?SGhUSHA4aEJidzNXOVRVSHYvYTlpU2hPTndXbVBGd3FRMGVRUWlHNkJZUHZp?=
- =?utf-8?B?Rzc2elhEMWxWV1VraHBWMXQ1bVh2MmlWQlcvRmpNY1RIZytYSEhGM0lWdlBx?=
- =?utf-8?B?elA1eGNJeVZoa0UyUG5sSGpaVEtVWXF1dTVDZjBzUGZJVWFIR25OY3lLUXZD?=
- =?utf-8?B?MHRMTlhzYnNCUWhCdytPaVRpTDY4eXRTOG8yMlJtNGRqd1FkM213enlURzVX?=
- =?utf-8?B?M3NVS3pGSHVUNmVxelNORC9BNmNWdkszUndPd2RCSWMwNUh6VE9Kb2N5ajJM?=
- =?utf-8?B?VGJ6ZHhtZWthMXlFL1Y1UXgrQXZkZzN0Lzg2MUorcE93QnF0T2tzL3lXZTFO?=
- =?utf-8?B?VDdtMHh5K2U1VEIzZVFLK202eTR0WmxlQW9VYms1ajF6TVFJZXlMZE9EcWxV?=
- =?utf-8?B?WGRaWG9ZM29CN1Ezalpsa1dKS2psVGZHazI3WmNwRjB6OHRMakRLUm41YlZt?=
- =?utf-8?B?TzU0YW5RbjNDa1M5anRpZHlrNlUyWTh3VTVQbU45aUUyMjdtQ2xtTFdjZmsw?=
- =?utf-8?B?RkdsRWx6UUUxa2h1RW5aODBqQndjcHFGOXRLSENPeWh0UFlNRlZZeWE5TENk?=
- =?utf-8?B?Mi94ZTFZNEl5UWh0K0thNE1PMUtldm5rRTN6SllrR2QyK1N2OHZxVzVYcXk3?=
- =?utf-8?B?Wk9vKzFGUHNjSU9JeEJGL3h3K2R5RU11NWpqNXRFTHZDelovSVJVYlhzSWE3?=
- =?utf-8?B?cmxERnN6Yk1GNkExdFVkajA0ZUg5MktsZUg5NXY3REx2N08xL1BMbkpqY3ZK?=
- =?utf-8?B?SW1OZWk2M3Q0cEdsQUgxbENyZTNrTVJnWGhYTDdJMU1UZVBrZlo3dDZjWHJm?=
- =?utf-8?B?cVQxMkQzVHErSE0zNldxQ0hyV3ZpaytzbmxUcnpVVUNkQmxtellHWU9WaktW?=
- =?utf-8?B?UDIxMkpsS095bHNFMlg5SGZMVkl6VzZ6TEJLeHRYMEc4NTRFM09zMEREQnNJ?=
- =?utf-8?B?NnRaaWJMT05ZNk5pSDV0SnRLQllDREp1SjFZYjZheTVIc3JvcFVnMEpHVC90?=
- =?utf-8?B?ZCtWY3BMTTkwTCs3TWY5S1Nmd2xDaW0xWUl0SEtYZ3l5VURwSCtQOXQ1N3FI?=
- =?utf-8?B?bWVNRDRuUEhOblczdjNocDNlUmdJemszWGo3ank1UWxtb2N0SkdOVm1BZFVI?=
- =?utf-8?B?MXZTNmx0cnNHTGJKZnFSYzRNNkpJUXJneUt6U1llNW9YRDRoR1U5Ti8yRlRz?=
- =?utf-8?B?eE84OG9XeWpTYmp1clVnZUNjN3hrUzFnYjEramNxUkpsaEdWa0YrMThjbjNk?=
- =?utf-8?B?MGNRc01qbTBxYS80UE5PTm1JNWNtbHhCV21PeGRHR3M2aUhuWUFxeHB2YlY4?=
- =?utf-8?B?bUVoejBpODNqVEp3SEd2d3NiTUNNdy9odktraERtNE01QVJqSHVHTUxYaG5X?=
- =?utf-8?B?OTg2b1dUVEx6YlQ4VWdwV3JxYWJBV09UN0EvTVdLR0V5V0Y1Y0p2alpUcklx?=
- =?utf-8?B?UG1RblFhZUxxRjFsMFV5c0wySmlBa3A2R0l0RW4rbzJoTEZaNXJUanBnd2Jt?=
- =?utf-8?B?VEF4ZTJGSWJ6RnMyK2V1SkRxUm1ia2lLeUl4Y0ZDWG53QXBLbmZzc09CbzVS?=
- =?utf-8?B?b1NlQktIb3dSZW0rZno3K0t2alNhRG9RdGZqZ3RqWUw3ME1qYlUzV3VSbjZu?=
- =?utf-8?B?NFMrMFhZN3F1TWNLWVBNWlNvbW95R0pPM1l0Y3EyQmNvK3dWWmtsY1FNS1kv?=
- =?utf-8?B?eXl3T2xYOFJlNHRNdk9ITi9YbGo1ZkNpS0Z1SzJLcTV4THZzVXA4eXR4aW05?=
- =?utf-8?B?UW1VZXI0SE9VcGFMaHJONjFJZ2NtaTI3bnYrMFNheFdObUFxMlB0dzc4YWs4?=
- =?utf-8?B?akU1dmlHcGxLY0RIWGxsZWRMWTZCei9LUHVuYmZFSk00NllsNVlWQU0za3Yz?=
- =?utf-8?B?Tm54UGw1LzJmaHJoc1EvN0s1ckF2L1J2RU1VV0hPb1VBQ2lNdHRDT2VpakND?=
- =?utf-8?B?NGlLRm1nS2ZQVms0T0QvdDRTT3g3Q3J2TldRZnp2RHpERGtJUUFMNnB0ZHd2?=
- =?utf-8?B?aS9GQ0tmTnpHdlZBT25MRVBON1lZQWFHTUVzdGEramZteFBRbU9STENyMFBM?=
- =?utf-8?B?UXRRRlY0UUM5S0I5alBmQXBBWmNpY25HMUF1ZitwMnVhbkRkR09YMHRDVVJi?=
- =?utf-8?B?VWU1ZFVFek44VWJZdDdJYUk2WVhQNEtudjRGdGt3WldMTlJDUHlBbTg1TE1M?=
- =?utf-8?B?Z1NuQlpaeWpLZnhNZHFTRVZMa01MRytJSzVnVDcvc1FxWmYybnE5S3R1YWFx?=
- =?utf-8?B?bGp1a3pVOVhHQThpRmRsdjlGUlFTenpWT25laGttcWxoaG5DcVhPZ3MxVU0r?=
- =?utf-8?Q?6oVHzZJ5rI60TmDA6OCHpH/lVGds2vm9O5+ON/9tDrgea?=
-X-MS-Exchange-AntiSpam-MessageData-1: UI2NbuKPXKRZFg==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?T2tuVHBwakE3UzNwRURUd2xpcU9kTStvbDZMMFhDUHNkNHpFS3E0WFlydnZv?=
+ =?utf-8?B?S1ptcmg2bksrSitOdnluNU03VTJhNmk3dWhGVldsK2JzK0h1OVhIOHMwYzcr?=
+ =?utf-8?B?RkNJQXJKL0NZTXdtYXZJSk9jQUdHZ1RlOGZQTUNCNVUveE1UTXdkSUpLaHAy?=
+ =?utf-8?B?dHFHVllDd2ZTQkM0ck91QWthdTJ6aVo4aVJ1d1dVUkdXUlB4L3VzQjlpaDlq?=
+ =?utf-8?B?MW9kUnpVMExTUnFnWU1OODI1MGV6UGtJbUtKOHA0ZWJ2NFFURklMc3FQWHJi?=
+ =?utf-8?B?WDh3Z08yTkJXVE0wTjVnVzZkTHhqZGNUNHlVQkh5Q1NlVEl4UThyZW12aktP?=
+ =?utf-8?B?bEsrK0RnWUsxdjA2bkU5dlFRRnFpRWgvWVBweXVXdGpJcFU2K0dvYk1NYUd3?=
+ =?utf-8?B?Z1BmK0hNWUh1ejB1cXQvbm00TUprYmJnSzFzSmRqa1o3MkZ4YmhxdnVqUlhn?=
+ =?utf-8?B?MEs5RUtCYTNiWE1QbEQ2RkNZNWY4Q00rNTF0NXY1VlNYSVRxdDFnQkdnWlI2?=
+ =?utf-8?B?SzRCVHhVelAxN205U0xvOHU2eG5nellIZDk4ZXBsOTkwZk9IWnBOdjNSK3Q1?=
+ =?utf-8?B?emc0S3ZCR0ZFeDFaRXY2SjA2TnRMZE1CUmREUW13VHROVTR1UG1YTkNTR2l1?=
+ =?utf-8?B?RDk0Ry9pWXBscXN5VFMyZjJPZ243R1MvZytLMEl6UTAvOGd0U3kxcUNFcUN4?=
+ =?utf-8?B?bHdsQ2tSNzAzYU9JMVFmSnZXMmZmY3gyRzlWZS9ZZDhqcDVKZElobFZrZiti?=
+ =?utf-8?B?YW8xL0o4WXBlYjJXNE11ajVVa0FsVVlQUjlVbmlYUmNEczhhTHU0emJPT1d1?=
+ =?utf-8?B?b0prcWViRXNsb0dZclEwOEpWNDJqb3dHZm5ESUtwODVxMGloQlljcTJGdnR3?=
+ =?utf-8?B?UFNiSWw4L0lwTDZtTU5kQTZXQTNVcFFvNTZQZFNYMTBtUFE2VnhrTTQ5ZkVR?=
+ =?utf-8?B?NVJidVQrcUJYcmhLaVV6SjFuZk9ISGRrTDVjR2hBNEJpR1ZQVDZhN1RmVlhH?=
+ =?utf-8?B?SlVDaDZhZFBSN0JlZlVZVncvUVZNNzgzU0pNVkxlVTNId2xIYlh3OEZXbFpT?=
+ =?utf-8?B?RWtRRE1KNk5La0ZweDlueFdmSkpZMWFaRXgxWFA3RldPRmxMZFhtSUJmZDF4?=
+ =?utf-8?B?YVN3VmczcElwa1FRQ003NXdIZXdVWnM2OTFXVnczQmZ5cUk2dC9nMmtuYVhm?=
+ =?utf-8?B?MzhYNjBISEZqSnV3WnhYa3pFdmNmaGpEdXo3aURZaitOTDZoeWlyeW96d2dx?=
+ =?utf-8?B?M0MraVJ5UzhFNTdOeGhRa0F2WnphK25hb3VrMUszMDhrRGVPS2FRY3ErNDZz?=
+ =?utf-8?B?K0NESVZQYU1oRUVKUTI2MVcyQU5mbUVsdFVOS1g5cnUva0dyd0ttdjVodkV5?=
+ =?utf-8?B?ZCtYZjNFOVFhYXUrUTBGbDFnVG5UdXMxK0k2M2xKcmdFWGNwNVFFNTlGQVBD?=
+ =?utf-8?B?a0tpMENkY3hxbVllUWdWaUdGaC9nbFFtQlloNkRzY3YxV2ZvUDlCZ2NyVGx0?=
+ =?utf-8?B?bEZLVGJMZk1LSWFvbGRZRmx6R2tVclRucm9mazMyRWlEcWhKa2M1ZWU0U3lv?=
+ =?utf-8?B?MDZ0ODBzUlcrWFQrbFhxY3dTWExDQ2RBb3liNEFheG41OFd0VHcrMU5GeUVy?=
+ =?utf-8?B?azJDOHZ4cWNHYnZrNlJIQStVaml2VzVtYU4vSzFSRVpYamluZmR6VERsejUv?=
+ =?utf-8?B?bE9rcVVYTVJpc2s3UDBEaEpOWG5kd1l1MGdTNzFUU3FsVEt6OEI4T05oempP?=
+ =?utf-8?B?czFHQ2V0Ry9HTWIxTEpYZU11b1pCWUhDOER5V0doQi95VGEzTm1iekkwOUZv?=
+ =?utf-8?B?ZDJWTkpHNUFBT0FTRllEcEN5Y2xIcEd2K1FiN21oTnZ6M1hCQUs4bFRsRlFZ?=
+ =?utf-8?B?Q1RBTytLTWRMWHY2eUgzQzZZRG1kbXZIRTMzSXhJa1paSkZxcHNwNlZZYTBz?=
+ =?utf-8?B?SW5jeDN2dUJSK21qb3N3WFVqdXdyelUwNUl6bDZFMDRrTHVibHlpcVpNTjQv?=
+ =?utf-8?B?S1BOdDNpQUNySzZzekZHSUkxbVdONlM2bU5SUk40K25nNHVLQklEUG1FYzV3?=
+ =?utf-8?B?ZVd0TVhXeWxQbk5GanBJckx6QXlEMU94dGI5QTNHOVpkbmxlc0ZDR2lFMlN0?=
+ =?utf-8?B?eFk2ZjdWSWRPeDc2R051Q2JIT1VmNmw3Z0ZnWjE0bDJ2a1dIZTQ4NXNqcjU1?=
+ =?utf-8?B?blBRNGFmUjgvOFJOTlh5S29HY2t6SEZtNGhPRU9LNGVVemRiaDZpcGdqZUx1?=
+ =?utf-8?B?Q0NMcTBXMWwvYW9MYS95aDI5REszS0cwOXNwa2tUSkMzUjlzUVVkTEV5Vy9U?=
+ =?utf-8?B?ODdka2NrekZiN0N1TjIxcENXeUxpMFJxYVZFZG9RVXhaVnpSY0JaT3Jia1Fm?=
+ =?utf-8?Q?ZPb89PqQ47+5VfN7eIuqzBVdEBzbffR8FIJ7S1hePWXnE?=
+X-MS-Exchange-AntiSpam-MessageData-1: kwVT+sHssfbmtg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c26f9b9-9f4c-464e-6999-08df51bd6378
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b2d63dc-2eb8-4e9f-56e3-08df51bd66f4
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:16:37.0542 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:16:42.9966 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jv8ncvPCIu65KhK/SEwNzKQGI2D8IbeQnNdCLsxcIdh2cCDMtEikMLx1m/ru+DTwhJ/ZthB5JXx0hpfmUaQZqQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: aKwme7pWJxspT2620CbEKaR4mfu3ZXEWUnyd1bSABjujiNIKcOlcvj8d9kcEVmkMRHtGSkV+NSKBHTiLRDyszQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6311
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -146,202 +146,123 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: John Hubbard <jhubbard@nvidia.com>
+An element whose framing is valid but whose NVDM type is neither RPC nor
+GMC currently fails the receive with EIO and stays at the head of the
+queue, which stalls it for good.
 
-Since r000, GSP-RM copies a command's RPC sequence number into its
-reply, alongside the function code. r570 was leaving that field at zero,
-meaning nova-core matches a reply on the function code alone and never
-sets the sequence in a command, so a reply to a command that has already
-timed out can satisfy a later command with the same function code.
+Its length is known, so log it and move past it instead, as OpenRM does.
 
-Write the sequence number into every RPC command, and require both the
-function code and the sequence to match before accepting a reply. A
-message with the expected function code and a stale sequence is a late
-reply rather than an event, so it is logged and dropped.
-
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- Documentation/gpu/nova/core/interrupts.rst |  5 +++-
- drivers/gpu/nova-core/gsp/cmdq/rpc.rs      | 46 ++++++++++++++++++++----------
- drivers/gpu/nova-core/gsp/fw.rs            |  8 +++++-
- 3 files changed, 42 insertions(+), 17 deletions(-)
+ Documentation/gpu/nova/core/interrupts.rst |  8 ++++----
+ drivers/gpu/nova-core/gsp/cmdq.rs          | 24 ++++++++++++------------
+ drivers/gpu/nova-core/gsp/fw.rs            |  5 +++++
+ 3 files changed, 21 insertions(+), 16 deletions(-)
 
 diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/gpu/nova/core/interrupts.rst
-index 27fa21f4b10f..a155c0532cfc 100644
+index a155c0532cfc..bb3509f636a3 100644
 --- a/Documentation/gpu/nova/core/interrupts.rst
 +++ b/Documentation/gpu/nova/core/interrupts.rst
-@@ -583,7 +583,10 @@ GMC replies match on command ID and sequence number, and GMC events arriving
+@@ -581,16 +581,16 @@ reply or an unsolicited event:
+ 
+ GMC replies match on command ID and sequence number, and GMC events arriving
  during a wait go to the caller's handler; unclaimed replies and unknown command
- IDs are logged at warning level, and other GMC events are dropped.
+-IDs are logged at warning level, and other GMC events are dropped.
++IDs are logged at warning level, and other GMC events are dropped. Elements of
++unsupported NVDM types are also logged at warning level and dropped.
  
--The RPC sequence number takes no part in the match.
-+A command's reply must carry the RPC sequence number that nova-core wrote into
-+the command, as well as its function code to be considered a reply to that
-+command. An unsolicited event answers no command, so a caller awaiting one
-+matches on the function code alone.
+ A command's reply must carry the RPC sequence number that nova-core wrote into
+ the command, as well as its function code to be considered a reply to that
+ command. An unsolicited event answers no command, so a caller awaiting one
+ matches on the function code alone.
  
- The read pointer advances past every valid element, whether it matched or was
- an event. An element that fails framing or message-header validation, or
-diff --git a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
-index ffe8b950c1d9..fb7397012804 100644
---- a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
-@@ -127,7 +127,7 @@ fn write(&self, dev: &device::Device, seq: u32, dst: &mut GspCommand<'_>) -> Res
-         let (rpc_header, contents) =
-             RpcMessageHeader::from_bytes_mut_prefix(dst.contents.0).ok_or(EIO)?;
-         let (cmd, payload_1) = M::Command::from_bytes_mut_prefix(contents).ok_or(EIO)?;
--        let rpc_header_init = RpcMessageHeader::init(size_in_bytes, M::FUNCTION);
-+        let rpc_header_init = RpcMessageHeader::init(seq, size_in_bytes, M::FUNCTION);
-         // SAFETY: `rpc_header` is a valid reference, and is not touched if the initializer fails.
-         unsafe {
-             pin_init::raw_try_init(core::ptr::from_mut(rpc_header), rpc_header_init)?;
-@@ -278,9 +278,9 @@ pub(crate) fn send_rpc_command<M>(&self, command: M) -> Result<M::Reply>
-         Error: From<<M::Reply as MessageFromGsp>::InitError>,
-     {
-         self.with_inner_locked(|inner| {
--            inner.send_rpc_command(command)?;
-+            let seq = inner.send_rpc_command(command)?;
+-The read pointer advances past every valid element, whether it matched or was
+-an event. An element that fails framing or message-header validation, or
+-carries an unsupported NVDM type, stays at the queue head and every later
++The read pointer advances past every element that passes framing and
++message-header validation; otherwise it stays at the queue head and every later
+ receive fails with ``EIO`` until the device is reset.
  
--            inner.await_rpc_msg()
-+            inner.await_rpc_msg(Some(seq))
-         })
-     }
+ The polling path and the IRQ thread both read the queue under the command-queue
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index f6bede6a77e7..f526558d4d59 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -57,7 +57,10 @@
+         GSP_PAGE_SHIFT,
+         GSP_PAGE_SIZE, //
+     },
+-    mctp::NvdmType,
++    mctp::{
++        NvdmHeader,
++        NvdmType, //
++    },
+     num, //
+ };
  
-@@ -298,12 +298,14 @@ pub(crate) fn send_rpc_command_no_wait<M>(&self, command: M) -> Result
-         M: CommandToGsp<Reply = NoReply>,
-         Error: From<M::InitError>,
-     {
--        self.with_inner_locked(|inner| inner.send_rpc_command(command))
-+        self.with_inner_locked(|inner| inner.send_rpc_command(command).map(|_| ()))
-     }
- 
-     /// Waits for an unsolicited GSP event of type `M`. Events that arrive before it are logged and
-     /// consumed.
-     ///
-+    /// Events answer no command and are matched on function code alone.
-+    ///
-     /// The queue mutex is held for the whole wait, up to [`Self::RECEIVE_TIMEOUT`], so no other
-     /// caller can send a command or consume an event meanwhile.
-     ///
-@@ -319,14 +321,15 @@ pub(crate) fn await_rpc_msg<M: MessageFromGsp>(&self) -> Result<M>
-         // This allows all error types, including `Infallible`, to be used for `M::InitError`.
-         Error: From<M::InitError>,
-     {
--        self.with_inner_locked(|inner| inner.await_rpc_msg())
-+        self.with_inner_locked(|inner| inner.await_rpc_msg(None))
-     }
+@@ -432,6 +435,8 @@ enum GspParsedMessage<'a> {
+     Rpc(rpc::RpcMessage<'a>),
+     /// A [GMC message](gmc::GmcMessage).
+     Gmc(gmc::GmcMessage<'a>),
++    /// A message of a type that the queue does not use.
++    Other(NvdmHeader),
  }
  
- impl CmdqInner<'_> {
--    /// Sends `command` to the GSP.
-+    /// Sends `command` to the GSP, and returns the sequence number of its first element.
-     ///
--    /// The command may be split into multiple messages if it is large.
-+    /// The command may be split into multiple messages if it is large. Each message carries its
-+    /// own sequence number, and GSP-RM copies the one of the first message into its reply.
-     ///
-     /// # Errors
-     ///
-@@ -335,29 +338,29 @@ impl CmdqInner<'_> {
-     ///   written to by its [`CommandToGsp::init_variable_payload`] method.
-     ///
-     /// Error codes returned by the command initializers are propagated as-is.
--    fn send_rpc_command<M>(&mut self, command: M) -> Result
-+    fn send_rpc_command<M>(&mut self, command: M) -> Result<u32>
-     where
-         M: CommandToGsp,
-         Error: From<M::InitError>,
-     {
-         match SplitState::new(command)? {
--            SplitState::Single(command) => self
--                .send_command_element(RpcCommandElement(command))
--                .map(|_| ()),
-+            SplitState::Single(command) => self.send_command_element(RpcCommandElement(command)),
-             SplitState::Split(command, mut continuations) => {
--                self.send_command_element(RpcCommandElement(command))?;
-+                let seq = self.send_command_element(RpcCommandElement(command))?;
- 
-                 while let Some(continuation) = continuations.next() {
-                     self.send_command_element(RpcCommandElement(continuation))?;
-                 }
- 
--                Ok(())
-+                Ok(seq)
-             }
+ impl GspParsedMessage<'_> {
+@@ -440,6 +445,9 @@ fn log(&self, dev: &device::Device) {
+         match self {
+             GspParsedMessage::Rpc(rpc) => rpc.log(dev),
+             GspParsedMessage::Gmc(gmc) => gmc.log(dev),
++            GspParsedMessage::Other(nvdm_header) => {
++                dev_warn!(dev, "GSP receive: ignoring {:?}\n", nvdm_header);
++            }
          }
      }
+ }
+@@ -645,9 +653,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+     /// # Errors
+     ///
+     /// - `ETIMEDOUT` if `timeout` has elapsed before any message becomes available.
+-    /// - `EIO` if a message fails framing validation, or carries an NVDM type that the queue does
+-    ///   not use. In this case, the read pointer does not advance and the queue is stalled. This
+-    ///   is a fatal error.
++    /// - `EIO` if a message fails framing validation. In this case, the read pointer does not
++    ///   advance and the queue is stalled. This is a fatal error.
+     ///
+     /// If an error is returned, then `f` has not been called.
+     ///
+@@ -669,14 +676,7 @@ fn consume_element<R>(
+             Ok(NvdmType::GmcApi) => {
+                 GspParsedMessage::Gmc(gmc::GmcMessage::parse(self.dev, message)?)
+             }
+-            nvdm_type => {
+-                dev_err!(
+-                    &self.dev,
+-                    "GSP receive: unexpected NVDM type {:?}\n",
+-                    nvdm_type
+-                );
+-                return Err(EIO);
+-            }
++            _ => GspParsedMessage::Other(message.header.nvdm_header()),
+         };
  
-     /// Receives a message of type `M`, waiting up to [`Cmdq::RECEIVE_TIMEOUT`] from the call.
-     ///
-+    /// If `expected_seq` is set, then the message must carry that sequence number too.
-+    ///
-     /// Any other message that arrives first is logged as an event and does not extend the
-     /// deadline.
-     ///
-@@ -368,7 +371,7 @@ fn send_rpc_command<M>(&mut self, command: M) -> Result
-     /// - `EIO` if a message fails framing validation.
-     ///
-     /// Error codes returned by [`MessageFromGsp::read`] are propagated as-is.
--    fn await_rpc_msg<M: MessageFromGsp>(&mut self) -> Result<M>
-+    fn await_rpc_msg<M: MessageFromGsp>(&mut self, expected_seq: Option<u32>) -> Result<M>
-     where
-         // This allows all error types, including `Infallible`, to be used for `M::InitError`.
-         Error: From<M::InitError>,
-@@ -382,7 +385,10 @@ fn await_rpc_msg<M: MessageFromGsp>(&mut self) -> Result<M>
-                 }
-             };
-             let function = rpc_message.header.function();
--            if matches!(function, Ok(f) if f == M::FUNCTION) {
-+            let seq = rpc_message.header.sequence();
-+            let func_matches = matches!(function, Ok(f) if f == M::FUNCTION);
-+            let seq_matches = expected_seq.is_none_or(|expected| seq == expected);
-+            if func_matches && seq_matches {
-                 let (cmd, contents_1) =
-                     M::Message::from_bytes_prefix(rpc_message.contents.0).ok_or(EIO)?;
-                 let mut sbuffer = SBufferIter::new_reader([contents_1, rpc_message.contents.1]);
-@@ -399,6 +405,16 @@ fn await_rpc_msg<M: MessageFromGsp>(&mut self) -> Result<M>
-                         }
-                     })
-                     .map(Some)
-+            } else if func_matches {
-+                dev_warn!(
-+                    self.dev,
-+                    "GSP RPC: dropping stale {:?} reply (seq {}, awaiting {:?})\n",
-+                    M::FUNCTION,
-+                    seq,
-+                    expected_seq,
-+                );
-+
-+                Ok(None)
-             } else {
-                 rpc_message.log(self.dev);
- 
+         let res = f(message);
 diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index 4fb150dfba8b..a576fc86708c 100644
+index a576fc86708c..5fd8cff209df 100644
 --- a/drivers/gpu/nova-core/gsp/fw.rs
 +++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -478,13 +478,19 @@ pub(crate) struct RpcMessageHeader {
- impl RpcMessageHeader {
-     /// Creates a new RPC header.
-     ///
-+    /// `sequence` is the sequence number of the message, which GSP-RM copies into its reply.
-     /// `cmd_size` is the size in bytes of the payload. `function` is the RPC function of the
-     /// message.
--    pub(crate) fn init(cmd_size: usize, function: MsgFunction) -> impl Init<Self, Error> {
-+    pub(crate) fn init(
-+        sequence: u32,
-+        cmd_size: usize,
-+        function: MsgFunction,
-+    ) -> impl Init<Self, Error> {
-         let init_inner = try_init!(bindings::rpc_message_header_v {
-             header_version: MsgHeaderVersion::new().into(),
-             signature: bindings::NV_VGPU_MSG_SIGNATURE_VALID,
-             function: function.into(),
-+            sequence,
-             length: size_of::<Self>()
-                 .checked_add(cmd_size)
-                 .ok_or(EOVERFLOW)
+@@ -665,6 +665,11 @@ pub(crate) fn element_count(&self) -> u32 {
+         self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
+     }
+ 
++    /// Returns the NVDM header of the message following this header.
++    pub(crate) fn nvdm_header(&self) -> NvdmHeader {
++        self.nvdm_header
++    }
++
+     /// Returns the NVDM type of the message following this header, or `EINVAL` if it is not a
+     /// known one.
+     pub(crate) fn nvdm_type(&self) -> Result<NvdmType> {
 
 -- 
 2.56.1
