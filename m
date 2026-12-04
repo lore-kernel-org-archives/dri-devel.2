@@ -2,133 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F7B606A338
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 07:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EDF606A333
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 07:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kjUIoS22
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UR+3gfVy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFF8210E0DE;
-	Fri,  4 Dec 2026 07:19:11 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013060.outbound.protection.outlook.com
- [40.107.201.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 577D810E0DE
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 07:19:05 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=joZ/yBWyqDBJgd9mW5Gzynm0S972euY8FyKrELX7eONEnvqyfoaHaCaI7LZFVre0jluZ4MezwkV/IBnTTztPghaeVLSGfSepDAHAJfhQFNlEs1rm8TdXm9SGLR8NX6CeRAFbfIlgLY7nzI+cKjK39/0HzDPGn9o+J1jGzOKOj2oOyorKWQaxnsro5y1yhBtyeO4k/YHVcaAP7QM3JhHAqREOkQfu1EzlcbLs1RLkymHJfc2yJNyf4gob9eWz726YU/PyfOzaF5oFK+VNxUIsb/GuwJ3/UAIb0jF8+oSlR2rlVC98ro4ss58FAEfumTXl+tJwREcHp408TiKu+JBkTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RePqJGS0stm/+Dsy+FrWHf11F3S5papCQ9ctWRtYjp8=;
- b=v4KK8OCrEwFgw+AIxEG0lfBiXVkT4wTU/gFUN9B3A0MKwJi8mwBMl/yR9SWET7mKeFx/13taLCMEOBb11t9Zg4OSVTZMUh12fdVwE9a76Qteb8vhxvIgoGqpU1DR6RkFf1H0yEPFvNC3lzg5aPxb530Ov9P0w2xrWzp1b1r9E4WBwMPLhYNsAqPaqQXjBt53GXgwHHy3MrFMPywp3os74z7NKC6LBBrqYGHMLtEFlWc9VcZ3XnGooPGqxfI+Dj/FTZw9yYxTQoByE3scJXlTjq/IPfTQ8tQCzIuhCQyJwxItw/5wAB1rfx3xbvqA5vnR4765/bp4Y7b1T9GTMvjTlg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RePqJGS0stm/+Dsy+FrWHf11F3S5papCQ9ctWRtYjp8=;
- b=kjUIoS22H2Q7xfvYUePMSrzLEBAi/3+Xb+jJ6aFjlkYUuhbdBKvoZA2hOsVcn2gj3rtOp6xkDWHpPW0+ASpkOvRIErERgiSIw8uSQBl2K1AXuDdrzeF7U40XbEcMpb9/MZP6M7WcsZSFe67wm2a9Wwj0Jr4G4Pp1Hx0tsPBkTgr8fmvwkq7w1x/MGNOkg1Qy2PHGkJWjcQmTHW/7MCvLz49m3iDRNEyNH0xKrynUsYBmrOKaBwnwMeUYdSwCP9A0HBgNtvNVQIryHbK/arMnEgDt8x6oYPHKa3dU0t7Mdsduzp1CFfaFAg5sds2jgv8swXH08fdwMfmWxG0fqB553Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- DS0PR12MB7745.namprd12.prod.outlook.com (2603:10b6:8:13c::8) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Fri, 4 Dec 2026 07:18:57 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 07:18:57 +0000
-From: Eliot Courtney <ecourtney@nvidia.com>
-Date: Fri, 04 Dec 2026 16:18:37 +0900
-Subject: [PATCH] gpu: nova-core: switch NVKV dead_code attributes from
- expect to allow
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-nvkv-build-fix-v1-1-72b42a776511@nvidia.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NwQ6CMBBEf4X0bBNaCg38iuHQ7e5qVUBbICaEf
- 7eKxzeZebOJRDFQEl2xiUhrSGEaM6hTIfzVjReSATMLXepGKW3kuN5XCUt4oOTwljVaAF21zFy
- JPHpGyvFPeO4PTgvcyM9fy78R6bXkp/moCXCJpJ+GIcxdgS06Y6pGo7XggRXXwKjBKV8rQ9Y2j
- FBaL/p9/wCQjBk0vgAAAA==
-X-Change-ID: 20261124-nvkv-build-fix-5d7bb239fff3
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: TYCPR01CA0166.jpnprd01.prod.outlook.com
- (2603:1096:400:2b2::6) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 11762112C05;
+	Fri,  4 Dec 2026 07:19:39 +0000 (UTC)
+X-Greylist: delayed 303 seconds by postgrey-1.36 at gabe;
+ Fri, 04 Dec 2026 07:19:32 UTC
+Received: from mail-m11875.qiye.163.com (mail-m11875.qiye.163.com
+ [115.236.118.75])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1CB05112BC1
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 07:19:31 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 57178cbf4;
+ Fri, 4 Dec 2026 15:14:24 +0800 (GMT+08:00)
+Message-ID: <2e35a072-45ff-4438-a5d9-cd67cf8d1424@rock-chips.com>
+Date: Fri, 4 Dec 2026 15:14:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DS0PR12MB7745:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2f3d0240-b2e4-4830-69e1-08df51d6dc6d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|1800799024|366016|376014|23010399003|11063799006|261009223027099003|13003099007|18002099003|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261026121527099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: capRTOI31EN2HQxLVpe9UpnDsLkuBQnhBIkMmh7D0w2fqaySfW+l5gnV+eLVrPJfuPXFwFnxRCSJ2xkvSxUf9eMV7mlXZ0iSIYJS214L2fBwi0itGg+sJDvYgSvyoC41i3Ha8cVFx1Gl8EZGwqgMgf3eZWw5Vyo++FZk2GGHjligPxsNbvynSST/ckE9N/wU2PK04qs4PjqFV0vGthyY1x7MiECU6oAD3/i+zTxORtMzzwubogw7UNIKcNlH0LpSh34+incS1ZKNG//hpb2qA3F/MIE9z84gbNxu5pFAy7Ay8S/m13ukRFOzZ7GYg+3RX4VbMnzLgf8rn1NB+Efb+cIqS4TMjevLJQeCAll/Yby9xqmxZe6aeMjas4MMB5WkIdVUrwJZHwE9sGVoOpTSFoSKjQy4VfdRCqWCSFuCT5U5CCO5Y+yDqs5uDLtjJG8lmo9uucMuzOP6iBn8lYZbWjZL9Unhi6oAyCaur8JtSRU7+WYtVNV76keeucPiCF/ohIfoiV75HikFzyazAbhcOkV0sXm4GS9/ew+STJFi9DN4lVjCbIHWaalNIqBeLVBCI2Xqbz/h0uy1wxdOSIcyw8Pt5L9D9zE5zbfpiK3bau332Kow/o02/KBqrwdh3xWR2lIBIvBYfMyaSHPHUBthNpGMkNii4IHk2KxEoLILoPU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(23010399003)(11063799006)(261009223027099003)(13003099007)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022113327099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Nmp3UjBKck5QTU1LdzdGZ2svYXYvOGtkVjZkLzZBTXM0SUFyVk1KRHBnVkU0?=
- =?utf-8?B?OFB0RUVWTmZFdTZzWGFPd1lQbGVyYkJuZEFuYmRrL3J5U1FGOUp1U013aDhv?=
- =?utf-8?B?dXlCYTJEWUFuanRuVDM5NWlsVWU3RVNXbFJJb28vQkpENjFIMkFod1F3Q0xY?=
- =?utf-8?B?SXJndy92MWt1TW16WEUrU3B0RlN5aEREekpKdDR4Q2drRmFRV2dobkYvaVRL?=
- =?utf-8?B?ZDR1ZHNxbktpUDI2MW1tVFZUV1ozSThjeXlSbzI4OGsvM21RRjU4YUhjcTR6?=
- =?utf-8?B?dGJRRGFBL0RqdUUydlZjcGdDOUhNVXNYZHBQZkxFaE5lZ09mK0UzaUw1ME5T?=
- =?utf-8?B?RW9SQ0o2WExtK2RYM29CMzFlR0kzMzBNVEV3NWVETHA1c0sxTEhoaHdkWUpv?=
- =?utf-8?B?cVlBb08zL0RCTDZaV09ObkRkS0Iwb1lSRWIzQ1ViOExtRTFUNnNBZVBMVmxn?=
- =?utf-8?B?dkVzb3FUdzZVS3EvaDRLVzZBQng0bHA0TWpJdG96YzB4ZTZTRUpJZDl0NW5F?=
- =?utf-8?B?RjYzaysvdytteWpGWkI4ZWxkTHFxY3JWbWhtVDBVSldPSnlwOEdGODRYK0ZW?=
- =?utf-8?B?LzJzWlFLRk4xeG5WVVo2bVI1WXZHWjl5OHAyM2hFVVl1enJRVGtEQWpsZlN2?=
- =?utf-8?B?Y0J2QXpnVlZyeFlaaGdGVjJFMFBHNjJyWTFnczkvL2ZGQ3dMeDJNanRLUEs0?=
- =?utf-8?B?am1Hczc3MUxuemh0ZXk1OElNUk1QZHArSzVId0lLbVRPdm92ZFdaTUgzaU9C?=
- =?utf-8?B?Qm5mUno3WmM0dy9USVlVemJuSGRaNHFtbTZESURkMWgwSWh3UEtxd0syVlJw?=
- =?utf-8?B?a0poODliQnlpOEIydml4ZmtEUEVvSXlKYitGNTF4QnBycEZHbjJZYitnL2xm?=
- =?utf-8?B?dDV0YlBPL3F0eUF0dnAxaW9UZUw4ekJqckZvMlZQUVN1ekk4eGdBOTg1VVJ0?=
- =?utf-8?B?UU91Qk5kamJ5Zm0zKzgwVC9maHdRcTAzeDhoSXhHZVFIZ2dZZjRZbjhLcWk3?=
- =?utf-8?B?M0w4ZW5XU0VMSjV6aXR0QVUvMlRnTk0vS1ZpNC9ZRVorRERHM3FHSGZzdGVq?=
- =?utf-8?B?Z0xnTDF0UGwzSytLVXpnOVBxV1Jwc0tQQUZIK1ZGdDNZNEtqelFyWHlvc3ZM?=
- =?utf-8?B?UnFtRTVYOHNGYWw5Z3lFczJHZEpCMEZVUnJoeC9QSGZFZEFqcUI5Nm5ZbXdE?=
- =?utf-8?B?T01XditwOXVRRDlFY3dJQ0szY0wrR2doU0xYR2tuZkF6eW1EVGxjYm93WHlG?=
- =?utf-8?B?MTFDTmhQcGdNV3c2aEp3dTBYZ2dhN0hRRS9UVHAzK1JxdGNOcTBDRU00MGhD?=
- =?utf-8?B?VC8weVZuZ1JFNmc0anlWbHJWTDloTnQvSVVOeUQ5dWJSY0cxM2tZMnVZTnFS?=
- =?utf-8?B?amFIYVJ6U1JFWXV2QVRaYlErN211ZVNqTkdtdk10UEtBVk44NitRNGMzdVky?=
- =?utf-8?B?MDU4em1VWk5IRFA4Y1FacXFCVWF0cnlVZHllU1lnRVVsdFJvU1dlU1UweTNm?=
- =?utf-8?B?M2FDTW9Kc2c0TlljSWZrLzhLN0Q5eXhGSVRQNlJkRnV1dHdpbC91ZkVlcWZW?=
- =?utf-8?B?c3VwcjJzdG1jVkl0alc1cE1ncnNrWlBPM0QyZmRydlVCU05aVHJXS3M0WjIy?=
- =?utf-8?B?eDVWbzBVUzlZMkgxRERlQkRDa0lsNmxQUUFFRmJCN3VTRlhyNWcwQjN3UUE1?=
- =?utf-8?B?TzlGVHhDRTJiN0xnNm1OZWtBNlcyd0pHSUQ1dVdRTUVvaTR4YXI2MkFvRkFC?=
- =?utf-8?B?MlFIVTNhcitEdGh5SjJlaFljQkN6Zm5hQTByTmFJbWxmZ2NaR2pTclhubWNx?=
- =?utf-8?B?Rno5V0M2RVZkMzJwOHVxWjBzVFVZblF4SHBvR1lCQjNTTUp6d2p1bmdOVjh5?=
- =?utf-8?B?QmxuMk8xQzNEb1hiSGU1OVRUUGVPdThTOENKV3k3NkZJUEFJM3c3NEptM2c2?=
- =?utf-8?B?VzE3YkxNVmZ3WE1kbDF2b0RQYmZLNmRvQktiVGJKK3g4bE54cXFOZHFyWmNt?=
- =?utf-8?B?aFlIUnRyaktiUllQUlF5UzNLWjZweEtTSDlwZFgraWVCWTlXUzhNWDZCRmFm?=
- =?utf-8?B?bVhwTHpCb3RrYURRTUpET1IwbVp5aXVtbDNMU0U5aEF1NElNVHpUNE1ubnVF?=
- =?utf-8?B?WjcyM1VlOHBRdWxKT3pUV0lRMzVUOEU4bVNNWk93TGVkNEkwY0JLWHF0b0cv?=
- =?utf-8?B?OWxndkxRd1E2SG5WQ1VNckVJS1hSb2RCT3BsVkw5aTBoL3Z2eVMyL0NGRmRZ?=
- =?utf-8?B?U1czanlyWHVjeG9XejQ1Mk8wcWw2aHR3VU8wUjgwZFZaZzhNbW5GQmdSWHVC?=
- =?utf-8?B?MkVOZDhmTjdGanh0bUZmMndRMHFwRVJSZW8yYW5jOENEQldoMEhlODBvTHRR?=
- =?utf-8?Q?7ZdX+7gYgzTqQ/T1fBacnU/5E2mog+caF9WL8gop2PcI+?=
-X-MS-Exchange-AntiSpam-MessageData-1: GjavyE52M7Al7w==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f3d0240-b2e4-4830-69e1-08df51d6dc6d
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:18:57.5297 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1jSgu/EmY4OhJwuQXLMHEXjyrkeiPXhxpP7YkFmuUay7tt7JxXr+hnVci8XsZmFTNqrqLXcqEyXwmWSMnIa+Ug==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7745
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 3/3] drm/rockchip: Map the reserved regions 1:1 in the
+ DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796334467.git.pavone.lawyer@gmail.com>
+ <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa23fe7788003a7kunm3c70811e109fc6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNMVkxISkNCHx8eSBhPHVYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=UR+3gfVySNx35psjeUDrVGYruDrE8ZM65OjJbHoi+i2ybJMDpPexOZtbWlYpWqLV2uvLP08d6IzQ0MaqDvefqUg2aqF2ub0oumV6ZDAKo/b8PieukEM0ZOWEicXpr3uhj85nDbZpGHQ2y4J2JVnsT/iF7EAUHf1B7T/8PC4rIN8=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=2W8CBKpuqV8mqRvdkEb26mzIoWSfvumWSHFhdKsBRAA=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,79 +67,246 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-24.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Once the r000 GSP_INIT command uses the NVKV encoder and decoder outside
-of KUnit tests, rustc before 1.97.0 warns without `CONFIG_KUNIT=y` that
-the `expect(dead_code)` at the top of encode.rs and decode.rs is
-unfulfilled:
+Hi,
 
-    warning: this lint expectation is unfulfilled
-     --> drivers/gpu/nova-core/gsp/nvkv/encode.rs:4:45
+On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
+> The driver allocates its own IOMMU domain and attaches a VOP to it on
+> the first CRTC enable. If the bootloader left a window scanning out of
+> its own framebuffer, that buffer has no mapping in the new domain, and
+> the VOP reads it until the first new frame is latched. On a ROCK 5B+
+> started from EDK2, with the buffer mapped in the default domain only,
+> this shows at the first modeset as
+> 
+>   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
+> 
+> and the two "Enable stall request timed out" lines come back later,
+> when the compositor takes over.
+> 
+> When the devicetree describes the buffer as a reserved region of the
+> VOP ("memory-region" with "iommu-addresses"), the iommu core maps it
+> 1:1 in the default domain. Collect the direct-mapped regions of every
+> VOP when it is bound, then give them the same mapping in the DRM domain
+> before any device is attached, and reserve the range in the drm_mm so
+> that no GEM object is given those addresses.
+> 
+> A region that does not fit in the aperture of the domain is skipped
+> with a warning. The mappings are kept until the domain is freed: the
+> driver does not know when the last read of the old buffer happens.
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 
-    warning: this lint expectation is unfulfilled
-     --> drivers/gpu/nova-core/gsp/nvkv/decode.rs:4:45
+Again, please consider condensing your commit message.
 
-Switch both files from `expect(dead_code)` to `allow(dead_code)`. Once
-GSP_INIT is merged, we can remove the attribute from encode.rs.
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 121 ++++++++++++++++++++
+>  drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   2 +
+>  2 files changed, 123 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> index ba417f7e9e474..aed22787c05e2 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> @@ -88,6 +88,121 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+>  	iommu_detach_device(private->domain, dev);
+>  }
+>  
+> +struct rockchip_drm_resv {
+> +	struct list_head list;
+> +	struct drm_mm_node node;
+> +	int prot;
+> +};
+> +
+> +/*
+> + * Remember the direct-mapped reserved regions of a VOP. The iommu core maps
+> + * them 1:1 in the default domain of the device; rockchip_drm_init_iommu()
+> + * gives them the same mapping in the DRM domain.
+> + */
 
-Reported-by: Timur Tabi <ttabi@nvidia.com>
-Closes: https://lore.kernel.org/all/1f88322ae5c6d879b293b2f2a96a36413dbafef3.camel@nvidia.com/
-Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
----
-This is a prerequisite for [1], which adds the GSP_INIT command and hits
-build errors for rustc before 1.97.0.
+Drop this comment.
 
-This is based on drm-rust-next.
+> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
+> +					      struct device *dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_resv_region *region;
+> +	struct rockchip_drm_resv *resv;
+> +	LIST_HEAD(regions);
+> +
+> +	iommu_get_resv_regions(dev, &regions);
+> +
+> +	list_for_each_entry(region, &regions, list) {
+> +		if (region->type != IOMMU_RESV_DIRECT &&
+> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE)
+> +			continue;
+> +
+> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
+> +		if (!resv)
+> +			break;
+> +
+> +		resv->node.start = region->start;
+> +		resv->node.size = region->length;
 
-[1]: https://lore.kernel.org/all/20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com/
----
- drivers/gpu/nova-core/gsp/nvkv/decode.rs | 4 +++-
- drivers/gpu/nova-core/gsp/nvkv/encode.rs | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+This looks somewhat similar to iommu_create_device_direct_mapping().
+Consider aligning the address range to page_size?
 
-diff --git a/drivers/gpu/nova-core/gsp/nvkv/decode.rs b/drivers/gpu/nova-core/gsp/nvkv/decode.rs
-index 84c0c998b2c9..8445ac96c66c 100644
---- a/drivers/gpu/nova-core/gsp/nvkv/decode.rs
-+++ b/drivers/gpu/nova-core/gsp/nvkv/decode.rs
-@@ -1,7 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
- 
--#![cfg_attr(not(CONFIG_KUNIT = "y"), expect(dead_code))]
-+// TODO: expect() doesn't work here before rustc 1.97.0
-+// https://github.com/rust-lang/rust/pull/154377
-+#![cfg_attr(not(CONFIG_KUNIT = "y"), allow(dead_code))]
- 
- use core::marker::PhantomData;
- 
-diff --git a/drivers/gpu/nova-core/gsp/nvkv/encode.rs b/drivers/gpu/nova-core/gsp/nvkv/encode.rs
-index c6891c0441ff..fa9e0421af79 100644
---- a/drivers/gpu/nova-core/gsp/nvkv/encode.rs
-+++ b/drivers/gpu/nova-core/gsp/nvkv/encode.rs
-@@ -1,7 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
- 
--#![cfg_attr(not(CONFIG_KUNIT = "y"), expect(dead_code))]
-+// TODO: expect() doesn't work here before rustc 1.97.0
-+// https://github.com/rust-lang/rust/pull/154377
-+#![cfg_attr(not(CONFIG_KUNIT = "y"), allow(dead_code))]
- 
- use kernel::prelude::*;
- use zerocopy::Immutable;
+> +		resv->prot = region->prot;
+> +		list_add_tail(&resv->list, &private->resv_list);
+> +	}
+> +
+> +	iommu_put_resv_regions(dev, &regions);
+> +}
+> +
+> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
+> +{
+> +	struct rockchip_drm_resv *resv;
+> +
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		if (!drm_mm_node_allocated(&resv->node))
+> +			continue;
+> +
+> +		iommu_unmap(private->domain, resv->node.start, resv->node.size);
+> +		drm_mm_remove_node(&resv->node);
+> +	}
+> +}
+> +
+> +/*
+> + * Map the reserved regions of the VOPs 1:1 in the DRM domain and keep their
+> + * addresses away from the GEM objects, so that a scanout left running by the
+> + * bootloader keeps working when a VOP is moved over to this domain. The VOP
+> + * reads the old buffer until the first new frame is latched, so the mappings
+> + * stay for as long as the domain does.
+> + */
 
----
-base-commit: d9da44362d77bcbf1f5bfd2ba1c514e776fdb07c
-change-id: 20261124-nvkv-build-fix-5d7bb239fff3
+Drop this comment.
 
-Best regards,
---  
-Eliot Courtney <ecourtney@nvidia.com>
+> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
+> +	unsigned long pgsz = 1UL << __ffs(private->domain->pgsize_bitmap);
+> +	struct rockchip_drm_resv *resv, *other;
+> +	u64 start, end;
+> +	int ret;
+> +
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		/* Same rounding as the direct mappings of the iommu core. */
+> +		start = ALIGN(resv->node.start, pgsz);
+> +		end = ALIGN(resv->node.start + resv->node.size, pgsz);
 
+Oops, it looks like you perform the alignment here, but isn't that 
+too late for your subsequent comparison?
+
+> +		if (start >= end)
+> +			continue;
+> +
+> +		/* Two VOPs may point at the same region. */
+> +		ret = 0;
+> +		list_for_each_entry(other, &private->resv_list, list) {
+> +			if (other == resv)
+> +				break;
+> +			if (drm_mm_node_allocated(&other->node) &&
+> +			    other->node.start == start &&
+> +			    other->node.size == end - start)
+> +				ret = -EEXIST;
+> +		}
+> +		if (ret)
+> +			continue;
+> +
+
+Hmm, this doesn't seem to handle overlapping cases,
+but it's sufficient for now.
+
+> +		if (start < geometry->aperture_start ||
+> +		    end - 1 > geometry->aperture_end) {
+> +			drm_warn(drm_dev,
+> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +
+> +		resv->node.start = start;
+> +		resv->node.size = end - start;
+> +		ret = drm_mm_reserve_node(&private->mm, &resv->node);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +			continue;
+> +		}
+> +
+> +		ret = iommu_map(private->domain, start, start, end - start,
+> +				resv->prot, GFP_KERNEL);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +			drm_mm_remove_node(&resv->node);
+> +		}
+> +	}
+> +}
+> +
+>  void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>  				  struct device *dev)
+>  {
+> @@ -100,6 +215,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>  
+>  	if (!IS_ERR(private->iommu_dev))
+>  		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
+> +
+> +	if (device_iommu_mapped(dev))
+> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
+>  }
+>  
+>  static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+> @@ -127,6 +245,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+>  		  start, end);
+>  	drm_mm_init(&private->mm, start, end - start + 1);
+>  	mutex_init(&private->mm_lock);
+> +	rockchip_drm_map_resv_regions(drm_dev);
+>  
+>  	return 0;
+>  }
+> @@ -138,6 +257,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
+>  	if (!private->domain)
+>  		return;
+>  
+> +	rockchip_drm_unmap_resv_regions(private);
+>  	drm_mm_takedown(&private->mm);
+>  	iommu_domain_free(private->domain);
+>  }
+> @@ -170,6 +290,7 @@ static int rockchip_drm_bind(struct device *dev)
+>  	}
+>  
+>  	drm_dev->dev_private = private;
+> +	INIT_LIST_HEAD(&private->resv_list);
+>  
+>  	ret = drmm_mode_config_init(drm_dev);
+>  	if (ret)
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> index 4705dc6b8bd7d..f107342527c6d 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> @@ -67,12 +67,14 @@ struct rockchip_crtc_state {
+>   * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
+>   * @num_pipe: number of pipes for this device.
+>   * @mm_lock: protect drm_mm on multi-threads.
+> + * @resv_list: reserved regions of the VOPs, mapped 1:1 in @domain.
+>   */
+>  struct rockchip_drm_private {
+>  	struct iommu_domain *domain;
+>  	struct device *iommu_dev;
+>  	struct mutex mm_lock;
+>  	struct drm_mm mm;
+> +	struct list_head resv_list;
+>  };
+>  
+>  struct rockchip_encoder {
+
+-- 
+Best, 
+Chaoyi
