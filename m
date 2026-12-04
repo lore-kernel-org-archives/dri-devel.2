@@ -2,44 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA71606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593B7606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 06:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPZAHyED
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKLO2Gyz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 692B110E18B;
-	Fri,  4 Dec 2026 06:26:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF96910E18B
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 06:26:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF0291127D4;
+	Fri,  4 Dec 2026 06:26:56 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20BC310E198
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 06:26:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7E82443442;
- Fri,  4 Dec 2026 06:26:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207A91F000CE;
- Fri,  4 Dec 2026 06:26:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4B1F860DD1;
+ Fri,  4 Dec 2026 06:26:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77721F000C2;
+ Fri,  4 Dec 2026 06:26:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796365575;
- bh=0EI/4p1gYcWrJh+6UmSWWisRcn6q0Z3D3rG9KGUJfus=;
+ s=k20260515; t=1796365592;
+ bh=NJm09w/M+9pmVmARFAgHOzUIkGa17tLaHVcd9M277II=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LPZAHyED8X+vzTsN6CLrnqr0Vv9ea314acyyACRqo+fhXr+5tRt64eHQv8JF96IwN
- OQ4BXFEqF0HRIqz8eXBR8+3S5UsdQXy+kd1yQ078fEMDIP48O4S7ERk6+68Pyfjb0c
- GzwqLb0gzySltG2sAONna3a+lviGLmqeDP44qLQSZxEsjEe0PRsfAbRtAqyOt7Hg05
- NFqpFLAiFY7x+nWxLkw9Q6wDowl4ihjbz8sXvZBRhty80fwThsZimrASp+WW4RKQ1W
- k607jWnUQ9oshJhuZgcd4zSZK5hySRfZynQzKphTYInqzYTc/pPcNyJbRzrSqTb1lD
- xPcdix+ESmBOQ==
-Message-ID: <sashiko-outbox-249210@kernel.org>
+ b=hKLO2GyzmsmalAw7nVHKiGGRGIM7LZdpmj+kWDQ4/J6h8XlBenJ8Ux6HCc360zVLv
+ Bl0omWwEpqaoJqoTDW8AUquM5I0RNfffyk2P/6R7KqTg9j5B0ox8ieA3mWiVvPiPUU
+ dO/qvf/5ITJidxMjp3HEIkvOmeIQ/YFYwKhJ0OgpMEvAUU2BnWRPSsmhdOOKOgDF8I
+ VFqWCj+go9tXJA2CN89khcBVuU4XKMs0hMVLYMw6OG02pDw6haPmACAwuN7oS5W6xM
+ iK1pGMQuDJzARoF0NdjIoVl2fMdnYiYc9iE0i5PM3NETt+XHxd7h0ff9AVkFH5xNdE
+ ac+q1WKipw6yA==
+Message-ID: <sashiko-outbox-249213@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
+Subject: Re: [PATCH v4] video: backlight: lm3533: Support getting LED
+ sources from DT
 To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev,
- dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
- lee@kernel.org
-In-Reply-To: <20261204060605.20688-4-clamor95@gmail.com>
-References: <20261204060605.20688-1-clamor95@gmail.com>
- <20261204060605.20688-4-clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261204061228.29205-1-clamor95@gmail.com>
+References: <20261204061228.29205-1-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:26:14 +0000
+Date: Fri, 04 Dec 2026 06:26:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,73 +60,87 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
-- [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
-  dependency
+- [High] backlight: lm3533: lm3533_bl_setup() queries led-sources on
+  wrong device
+- [Low] backlight: lm3533: lm3533_bl_setup() prints u32 HVLED index with
+  %d
 --
 
-commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
+commit d4f5b0f01b1e3f893ac282d558f208f8c7f1bc60
 Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-mfd: aat2870: Convert to use OF bindings
+video: backlight: lm3533: Support getting LED sources from DT
 
-This commit converts the AAT2870 MFD core, regulator, and backlight drivers
-to use Device Tree bindings and gpiod helpers, removing platform data
-support and the MFD cell registration table.
+This commit reads the led-sources device tree property in lm3533_bl_setup()
+to configure LM3533_REG_OUTPUT_CONF1 for the backlight control bank.
 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index c7ff8997beb15..889155282b82f 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
->  	select MFD_CORE
->  	depends on I2C=3Dy
->  	depends on GPIOLIB || COMPILE_TEST
-> -	depends on GPIOLIB_LEGACY
->  	help
->  	  If you say yes here you get support for the AAT2870.
->  	  This driver provides common support for accessing the device,
+> diff --git a/drivers/video/backlight/lm3533_bl.c b/drivers/video/backligh=
+t/lm3533_bl.c
+> index fd6e7f4f1f61c..2d9558a4642b9 100644
+> --- a/drivers/video/backlight/lm3533_bl.c
+> +++ b/drivers/video/backlight/lm3533_bl.c
+
+[ ... ]
+
+> @@ -235,7 +237,12 @@ static const struct attribute_group *lm3533_bl_attri=
+bute_groups[] =3D {
+> =20
+>  static int lm3533_bl_setup(struct lm3533_bl *bl)
+>  {
+> +	struct device *dev =3D bl->cb.dev;
+>  	int ctrlbank =3D lm3533_bl_get_ctrlbank_id(bl);
+> +	u32 led_strings[LM3533_HVCTRLBANK_COUNT] =3D { };
+> +	u32 output_cfg_val =3D 0;
+> +	u32 output_cfg_mask =3D 0;
+> +	int num_leds;
+>  	int ret;
+> =20
+>  	ret =3D regmap_assign_bits(bl->regmap, LM3533_REG_CTRLBANK_AB_BCONF,
+> @@ -243,6 +250,42 @@ static int lm3533_bl_setup(struct lm3533_bl *bl)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	/*
+> +	 * If led-sources property is not set then either this Control Bank uses
+> +	 * its default HVLED or is not linked to any HVLED at all.
+> +	 */
+> +	num_leds =3D device_property_count_u32(dev, "led-sources");
+> +	if (num_leds > LM3533_HVCTRLBANK_COUNT)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "number of LED sources %d exceeds maximum %d\n",
+> +				     num_leds, LM3533_HVCTRLBANK_COUNT);
+> +
+> +	if (num_leds < 0)
+> +		num_leds =3D 0;
+
+[Severity: High]
+Can device_property_count_u32() ever find led-sources on bl->cb.dev?
+
+lm3533_bl_probe() sets bl->cb.dev to &bl->bd->dev, the backlight class
+device.  backlight_device_register() only sets dev.parent and leaves
+of_node and fwnode NULL, while the MFD child DT node is attached to
+&pdev->dev.
+
+Because device_property_count_u32() does not consult dev->parent, it always
+returns -EINVAL and the num_leds < 0 check silently turns that into 0, so
+LM3533_REG_OUTPUT_CONF1 is never updated from DT.  dev_err_probe() also
+gets the backlight class device instead of &pdev->dev.
+
+Passing &pdev->dev to lm3533_bl_setup() (or using bl->cb.dev->parent) would
+query the platform device that owns the DT node.
+
+[ ... ]
+
+> +	for (int i =3D 0; i < num_leds; i++) {
+> +		if (led_strings[i] >=3D LM3533_HVCTRLBANK_COUNT)
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "HVLED index exceeds maximum 1: %d\n",
+> +					     led_strings[i]);
 
 [Severity: Low]
-Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
-(or OF || COMPILE_TEST)?
-
-The driver no longer uses the MFD core API after switching to
-devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
-devm_of_platform_populate() compiles to a stub that unconditionally
-returns -ENODEV, causing aat2870_i2c_probe() to always fail.
-
-> diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
-> index 5d43fd1da96e9..f5409dd91efb3 100644
-> --- a/drivers/mfd/aat2870-core.c
-> +++ b/drivers/mfd/aat2870-core.c
-
-[ ... ]
-
-> @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *cli=
-ent)
-
-[ ... ]
-
-> +	ret =3D devm_of_platform_populate(&client->dev);
-> +	if (ret) {
-> +		gpiod_set_value_cansleep(aat2870->en_pin, 0);
-> +		return dev_err_probe(&client->dev, ret, "Failed to populate cells\n");
->  	}
-
-[Severity: Medium]
-Can this populate the root Device Tree node and leak child devices if
-client->dev.of_node is NULL?
-
-Because aat2870_i2c_driver retains .id_table, an I2C client can still bind
-without a Device Tree node (for example via sysfs new_device).  When root
-is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
-and populates top-level DT nodes under &client->dev.
-
-On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
-NULL, leaking any devices populated during probe.  Dropping .id_table or
-returning an error when client->dev.of_node is NULL would prevent this.
+Should this format specifier be %u instead of %d?  led_strings[i] is a u32,
+so an invalid DT value with bit 31 set would be logged as a negative number.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.2068=
-8-1-clamor95@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204061228.2920=
+5-1-clamor95@gmail.com?part=3D1
