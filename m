@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F77F606A32C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AE6606A684
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NQVWUUIs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=idtn5q1R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A8DA112E2B;
-	Fri,  4 Dec 2026 09:21:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 781DA112E23;
+	Fri,  4 Dec 2026 09:21:14 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 72650112E0B;
- Fri,  4 Dec 2026 09:20:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 13DB4112E1B;
+ Fri,  4 Dec 2026 09:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796376046; x=1827912046;
+ t=1796376057; x=1827912057;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Mg58W8jRMT/FzFXNsHTg/4vgh27HW7oOZfwaJm2i99M=;
- b=NQVWUUIsoSMnQPtp9QnEQ1n1tb92IiW9dLld89r/JCTloO9Kl904AiFY
- rDjicVPOIvQSYhj0PUYfPc79Bj9TG4og/CCdc+wqPgqFVzZN3JJx8f6wl
- n5DB3qmiKUO/0m9lnOR+hlNXfN+8AxuSymwuv7A5rwK8B1ZDqKOWTTZGT
- tbGM7NdVtMQf863YMkRdkgqm+llU1uv4JAxwOZgxa8scEd9M+45meNsXH
- xdOsHVSdsiW71/KhV4ZWRz7z0IIQbBVPvxKjzO0pDEJl59GhGjcdfOnlz
- HNgqGlOiujk0ntDEI1Tv1qT0uvmBOv6RUVouBOUHbvQAsvoPWDDLv3gVy g==;
-X-CSE-ConnectionGUID: i04LW4OZRoC2Y4xg703iVA==
-X-CSE-MsgGUID: zL1Jyr2hTXe9JrxZhhHm4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109058"
+ bh=wqmaVLuNvzeR3lkVVrlu+4ftnMPJFWNVCoQi5bu+11Q=;
+ b=idtn5q1RVKM57wz7zaVeRKkvcqO/pR1mU4hJOn6raRGaW0D6aPsUNG1b
+ Ru80tYH1MWGuNZiM1fd3Ud4iL9raHo0MD0HmSHN9qKK5XmrK9TOz5aMyk
+ ZKHyyYK5kW52E851Z0xJ/ZN5qITx9cheAAmaazsVDKVJW7MkNsXe3g0+z
+ ytvIYOcOV7Mwa0HxHvqOrVAKuYjf3bUFwD4Sa7KTdhQeLspkKWeJ3lr/P
+ kXhiLD4tkCV2teGnUCnUhxsfG67jiMPt2xEVmMCBEMJGb93x0mV6IrOXy
+ abQ2YpPi7UpJ52nU3EKPbK6z3nxPFM6DE+ub671nayjVCvMvPHOdawSLt A==;
+X-CSE-ConnectionGUID: b6nBalVGSummF8ei/w3OOw==
+X-CSE-MsgGUID: iwt5JTUfQ1KUH8NRiy9qvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109081"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="109058"
+   d="scan'208";a="109081"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:38 -0800
-X-CSE-ConnectionGUID: 03QF4IIPQbq/jclx3pSgYw==
-X-CSE-MsgGUID: 6Iyk2Rw0SY+hG21rOkJgAQ==
+ 04 Dec 2026 01:13:44 -0800
+X-CSE-ConnectionGUID: 8Oj+T3mSRfW0CIMvROAJgA==
+X-CSE-MsgGUID: SWVZQQ0nTvqKZciEKVFcTA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13864195"
+   d="scan'208";a="13864251"
 Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:36 -0800
+ 04 Dec 2026 01:13:42 -0800
 From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
  suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH v5 12/15] drm/i915/dp: Store the PCON FRL rate in the crtc
- state
-Date: Fri,  4 Dec 2026 14:27:43 +0530
-Message-ID: <20261204085746.391918-13-ankit.k.nautiyal@intel.com>
+Subject: [PATCH v5 15/15] drm/i915/dp: Allow PCON DSC modes through the FRL bw
+ check
+Date: Fri,  4 Dec 2026 14:27:46 +0530
+Message-ID: <20261204085746.391918-16-ankit.k.nautiyal@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
@@ -74,210 +74,69 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the FRL training derives the max rate to train the HDMI link
-from the capabilities of the PCON and the HDMI sink, regardless of the
-stream that is going to be sent.
+Currently the FRL bandwidth check rejects every mode whose uncompressed
+bandwidth exceeds the FRL rate, even though an HDMI 2.1 PCON can decode
+the DP stream and encode DSC 1.2 for the HDMI sink. High bandwidth modes
+(e.g. 4k120, 8k60) get pruned for such PCONs, although the PCON and the
+sink can carry them. The previous change lets the bpc selection use the
+DSC encoder of the PCON, but the mode valid check still prunes such
+modes.
 
-Compute the FRL rate together with the PCON DSC operation, store it in
-the crtc state and train the link at that rate. For now this is still
-the lower of the PCON and sink max rates, so there is no change in
-behavior. The upcoming changes will make the rate depend on the stream.
+Accept such a mode in the mode valid check if the HDMI link can carry it
+compressed, and the DP stream can be compressed too: the PCON can't
+encode an uncompressed stream. This is the same check that the bpc
+selection uses, so a mode that is listed can also be configured.
 
-A link that is already trained is kept only if it was trained at least
-at the rate the new stream needs, otherwise train it again.
+The DP spec defines the decoding and re-encoding only for a DSC v1.1
+source, and the pass-through for a DSC v1.2a (or higher) one. The
+pass-through is not handled here, so a DSC 1.2a stream is re-encoded as
+well for now.
 
-Also reset the trained rate when the sink is gone on a long HPD, now
-that it is used to decide if the link has to be retrained.
+Tested with a BizLink USB-C to DP80 cable (PCON) and an HDMI 2.1 panel
+
+This takes care of the FIXME in the FRL bandwidth check.
 
 Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/g4x_dp.c         |  2 +-
- .../drm/i915/display/intel_crtc_state_dump.c  |  5 ++-
- drivers/gpu/drm/i915/display/intel_ddi.c      |  4 +-
- .../drm/i915/display/intel_display_types.h    |  2 +
- drivers/gpu/drm/i915/display/intel_dp.c       | 39 ++++++++++++-------
- drivers/gpu/drm/i915/display/intel_dp.h       |  3 +-
- 6 files changed, 34 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/g4x_dp.c b/drivers/gpu/drm/i915/display/g4x_dp.c
-index b867443ff227..f8ac6d51f6ff 100644
---- a/drivers/gpu/drm/i915/display/g4x_dp.c
-+++ b/drivers/gpu/drm/i915/display/g4x_dp.c
-@@ -709,7 +709,7 @@ static void intel_enable_dp(struct intel_atomic_state *state,
- 
- 	intel_dp_set_power(intel_dp, DP_SET_POWER_D0);
- 	intel_dp_configure_protocol_converter(intel_dp, pipe_config);
--	intel_dp_check_frl_training(intel_dp);
-+	intel_dp_check_frl_training(intel_dp, pipe_config);
- 	intel_dp_pcon_dsc_configure(intel_dp, pipe_config);
- 	intel_dp_start_link_train(state, intel_dp, pipe_config);
- 	intel_dp_stop_link_train(intel_dp, pipe_config);
-diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-index 4e9ff59a8d5c..967123a11833 100644
---- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-+++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-@@ -249,8 +249,9 @@ void intel_crtc_state_dump(const struct intel_crtc_state *pipe_config,
- 			   str_enabled_disabled(pipe_config->fec_enable),
- 			   str_enabled_disabled(pipe_config->enhanced_framing));
- 
--		drm_printf(&p, "pcon: dsc op %s\n",
--			   pcon_dsc_op_str[pipe_config->pcon_config.dsc_op]);
-+		drm_printf(&p, "pcon: dsc op %s, frl rate: %d Gbps\n",
-+			   pcon_dsc_op_str[pipe_config->pcon_config.dsc_op],
-+			   pipe_config->pcon_config.frl_rate_gbps);
- 		if (pipe_config->pcon_config.dsc_op == INTEL_PCON_DSC_DECODE_ENCODE)
- 			drm_printf(&p,
- 				   "pcon dsc encoder: slice height: %u, slice width: %u, bpp_x16: %u\n",
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-index e21c237b39f4..f8357574710c 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -2714,7 +2714,7 @@ static void mtl_ddi_pre_enable_dp(struct intel_atomic_state *state,
- 	 */
- 	intel_dp_sink_set_fec_ready(intel_dp, crtc_state, true);
- 
--	intel_dp_check_frl_training(intel_dp);
-+	intel_dp_check_frl_training(intel_dp, crtc_state);
- 	intel_dp_pcon_dsc_configure(intel_dp, crtc_state);
- 
- 	/*
-@@ -2876,7 +2876,7 @@ static void tgl_ddi_pre_enable_dp(struct intel_atomic_state *state,
- 	 */
- 	intel_dp_sink_set_fec_ready(intel_dp, crtc_state, true);
- 
--	intel_dp_check_frl_training(intel_dp);
-+	intel_dp_check_frl_training(intel_dp, crtc_state);
- 	intel_dp_pcon_dsc_configure(intel_dp, crtc_state);
- 
- 	/*
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index 0103ac569727..e937c249ca9b 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -1395,6 +1395,8 @@ struct intel_crtc_state {
- 		enum intel_pcon_dsc_op dsc_op;
- 		/* Only valid for INTEL_PCON_DSC_DECODE_ENCODE */
- 		struct intel_pcon_dsc_enc_config dsc_enc;
-+		/* Max FRL rate in Gbps to train the HDMI link at, 0 if no FRL */
-+		int frl_rate_gbps;
- 	} pcon_config;
- 
- 	/* DP tunnel used for BW allocation. */
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 2e92e4898ee6..da3aeba84c60 100644
+index 94744ead1a6e..be40a882e90d 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -3094,6 +3094,9 @@ intel_dp_pcon_compute_config(struct intel_dp *intel_dp,
- 	if (!intel_dp_is_hdmi_2_1_sink(intel_dp))
- 		return 0;
+@@ -1225,7 +1225,6 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
+ 	/* check for MAX FRL BW for both PCON and HDMI2.1 sink */
+ 	max_frl_bw = intel_dp_hdmi_frl_payload_bw(intel_dp, false);
  
-+	crtc_state->pcon_config.frl_rate_gbps =
-+		min(intel_dp->dfp.pcon_max_frl_bw, intel_dp_hdmi_sink_max_frl(intel_dp));
+-	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support DSC */
+ 	if (target_bw > max_frl_bw)
+ 		return MODE_CLOCK_HIGH;
+ 
+@@ -1339,12 +1338,22 @@ intel_dp_mode_valid_downstream(struct intel_connector *connector,
+ {
+ 	struct intel_dp *intel_dp = intel_attached_dp(connector);
+ 	int bpc = 8; /* Assume 8bpc for the DP++/HDMI/DVI TMDS/FRL bw check */
++	enum drm_mode_status status;
+ 
+ 	if (intel_dp->dfp.max_dotclock &&
+ 	    target_clock > intel_dp->dfp.max_dotclock)
+ 		return MODE_CLOCK_HIGH;
+ 
+-	return intel_dp_hdmi_bw_valid(intel_dp, target_clock, bpc, sink_format, true);
++	status = intel_dp_hdmi_bw_valid(intel_dp, target_clock, bpc, sink_format, true);
++	if (status != MODE_CLOCK_HIGH)
++		return status;
 +
- 	if (crtc_state->dsc.compression_enable)
- 		crtc_state->pcon_config.dsc_op = INTEL_PCON_DSC_DECODE;
- 
-@@ -4507,23 +4510,19 @@ intel_dp_pcon_is_frl_trained(struct intel_dp *intel_dp,
- 	return false;
++	/* The PCON may be able to compress the stream for the HDMI link */
++	if (intel_dp_has_dsc(connector) &&
++	    intel_dp_hdmi_dsc_possible(intel_dp, mode, target_clock, bpc, sink_format))
++		return MODE_OK;
++
++	return status;
  }
  
--static int intel_dp_pcon_start_frl_training(struct intel_dp *intel_dp)
-+static int intel_dp_pcon_start_frl_training(struct intel_dp *intel_dp,
-+					    const struct intel_crtc_state *crtc_state)
- {
- 	struct intel_display *display = to_intel_display(intel_dp);
- #define TIMEOUT_FRL_READY_MS 500
- #define TIMEOUT_HDMI_LINK_ACTIVE_MS 1000
--	int max_frl_bw, max_pcon_frl_bw, max_edid_frl_bw, ret;
-+	int max_frl_bw, ret;
- 	u8 max_frl_bw_mask = 0, frl_trained_mask;
- 	bool is_active;
- 
--	max_pcon_frl_bw = intel_dp->dfp.pcon_max_frl_bw;
--	drm_dbg(display->drm, "PCON max rate = %d Gbps\n", max_pcon_frl_bw);
--
--	max_edid_frl_bw = intel_dp_hdmi_sink_max_frl(intel_dp);
--	drm_dbg(display->drm, "Sink max rate from EDID = %d Gbps\n",
--		max_edid_frl_bw);
--
--	max_frl_bw = min(max_edid_frl_bw, max_pcon_frl_bw);
-+	max_frl_bw = crtc_state->pcon_config.frl_rate_gbps;
-+	drm_dbg(display->drm, "FRL max rate = %d Gbps (PCON max rate = %d Gbps)\n",
-+		max_frl_bw, intel_dp->dfp.pcon_max_frl_bw);
- 
- 	if (max_frl_bw <= 0)
- 		return -EINVAL;
-@@ -4607,7 +4606,8 @@ int intel_dp_pcon_set_tmds_mode(struct intel_dp *intel_dp)
- 	return 0;
- }
- 
--void intel_dp_check_frl_training(struct intel_dp *intel_dp)
-+void intel_dp_check_frl_training(struct intel_dp *intel_dp,
-+				 const struct intel_crtc_state *crtc_state)
- {
- 	struct intel_display *display = to_intel_display(intel_dp);
- 
-@@ -4617,11 +4617,15 @@ void intel_dp_check_frl_training(struct intel_dp *intel_dp)
- 	 * -sink is HDMI2.1
- 	 */
- 	if (!(intel_dp->downstream_ports[2] & DP_PCON_SOURCE_CTL_MODE) ||
--	    !intel_dp_is_hdmi_2_1_sink(intel_dp) ||
--	    intel_dp->frl.is_trained)
-+	    !intel_dp_is_hdmi_2_1_sink(intel_dp))
- 		return;
- 
--	if (intel_dp_pcon_start_frl_training(intel_dp) < 0) {
-+	/* A link trained at a lower rate than the stream needs has to be retrained */
-+	if (intel_dp->frl.is_trained &&
-+	    intel_dp->frl.trained_rate_gbps >= crtc_state->pcon_config.frl_rate_gbps)
-+		return;
-+
-+	if (intel_dp_pcon_start_frl_training(intel_dp, crtc_state) < 0) {
- 		int ret, mode;
- 
- 		drm_dbg(display->drm,
-@@ -4646,6 +4650,7 @@ int intel_dp_pcon_frl_recover(struct intel_encoder *encoder,
- {
- 	struct intel_display *display = to_intel_display(encoder);
- 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-+	struct intel_crtc *crtc;
- 	u8 pipe_mask;
- 	int ret;
- 
-@@ -4668,7 +4673,10 @@ int intel_dp_pcon_frl_recover(struct intel_encoder *encoder,
- 	if (pipe_mask == 0)
- 		return 0;
- 
--	intel_dp_check_frl_training(intel_dp);
-+	/* The stream is on the pipe of the connector's CRTC, locked above */
-+	crtc = intel_crtc_for_pipe(display, ffs(pipe_mask) - 1);
-+
-+	intel_dp_check_frl_training(intel_dp, to_intel_crtc_state(crtc->base.state));
- 
- 	return 0;
- }
-@@ -7237,6 +7245,7 @@ intel_dp_hpd_pulse(struct intel_digital_port *dig_port, bool long_hpd)
- 		 * the next enable.
- 		 */
- 		intel_dp->frl.is_trained = false;
-+		intel_dp->frl.trained_rate_gbps = 0;
- 
- 		return IRQ_NONE;
- 	}
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-index 070f6229cc39..83954c2c28e6 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp.h
-@@ -187,7 +187,8 @@ bool intel_dp_initial_fastset_check(struct intel_encoder *encoder,
- void intel_dp_sync_state(struct intel_encoder *encoder,
- 			 const struct intel_crtc_state *crtc_state);
- 
--void intel_dp_check_frl_training(struct intel_dp *intel_dp);
-+void intel_dp_check_frl_training(struct intel_dp *intel_dp,
-+				 const struct intel_crtc_state *crtc_state);
- int intel_dp_pcon_frl_recover(struct intel_encoder *encoder,
- 			      struct drm_modeset_acquire_ctx *ctx);
- void intel_dp_pcon_dsc_configure(struct intel_dp *intel_dp,
+ static enum drm_mode_status
 -- 
 2.50.1
 
