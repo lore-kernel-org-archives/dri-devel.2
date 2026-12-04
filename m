@@ -2,105 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEE7606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28C8606A688
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cU2JbGhw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TETUSlv5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C927E1130DC;
-	Fri,  4 Dec 2026 17:49:39 +0000 (UTC)
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
- [209.85.128.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A97E1112FCF
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:49:33 +0000 (UTC)
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bb5b33e2ffso49755e9.1
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 09:49:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796406572; cv=none;
- d=google.com; s=arc-20260327;
- b=racYsTtfZnLA1m8JbFWp9OyrxvSg3c0dx6EQphfpDfAJzYK+/wYiBl7ZYCbUXeeZMt
- sG5czG5/IJY9vY65/gfguUL3yc2Arv9aDMr4QzffhB+6AoMpNGnrf92E5Rm2XbXODOiR
- 2liMqmSbPV7x1Y0TJvodOOBPBV2BFu1htmgFjeDSrvQoSH6mz2mq9o0MBKw7oLQqLM9H
- B0Cv5GUIQoofUYeZzpaggYyaKxbQ+/r7fQrxsexTQ8hv9+jnRA0y+O163xIyY1CgOZeb
- vHqTY3HqYpZFzu6mrKsAgVa0PhEobl7a3RO0YSPy2mrZdod7chT6R0/VKN+8u0ubc78D
- VS1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=XCRu0nXI8SqPuYr9H93x4ZR+OjBi6mqohdApUnOCowo=;
- fh=8DYP68Klcx9+fDi7p3oc/Qkby3dUrYe5WrDCQtNWhtE=;
- b=pKXTB9tECZHraMqANKlCQwu8E/+BrKh2R7nlS85bx2un1OMAdYTkRIM4zS/wDuk1Et
- bA2FOBRvbkmByF2nEUZ0U1Ph0880lwHuYgxP7qgy4e/OJuZslhjirSn/TUS9rJ8c/djM
- xp0WTFyVeCfkq+C4Auq5y37VotuNobMiMKmimvF0spMMPjRusVC2xr111XAOYbcRKU7O
- vtQYzdzfKwSXfVuL4DzauZJxGu7kxsT/YbV5tga8tldH/Lu63NTGYv4k3weylOXfm+l5
- qJ7Oy0KMyJ44Yt89spYCJB/v4wHscvhktemDPlsbIilqA3/5OoKhDGiHwYuNflQqaaFu
- 47cw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796406572; x=1797011372;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=XCRu0nXI8SqPuYr9H93x4ZR+OjBi6mqohdApUnOCowo=;
- b=cU2JbGhwFcLtoDiwBiXMRCqWhCLGhiuFKeqSOnOT7SJFp6aplJCayZq6rKY8FftYOq
- VbwArxDEDXTkv7BPDS5sGUAbjf1s1PFpOd34v07d+sfH8n9eWF9Mh8COsXn9+KtYqPL8
- bLetgNvL2ET3tnAI2mJJC9P+XNd+XQjvxKw/rwQrW8dS74qMWCKya/Hihx6KYK4fk5u3
- yLfoWzSjFfXR1P1wwAdWaZTH+4SrgatHT8w75K2MZn0hkggbXCG2FfZ/IDJ49an6KXb0
- d4f41d09Ey2ndVm81IRz8l0Xh+knQpDcdmrRSDGtXhJc+6ucUQWX4Ei6Q5trSyohXeZo
- gYyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796406572; x=1797011372;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XCRu0nXI8SqPuYr9H93x4ZR+OjBi6mqohdApUnOCowo=;
- b=o4Fvb7uEUQ/HJel8e2ne3TzOh63gLIBLDMiDMEZLqpjQH/JT019vh7Y1CRvYRgbl+i
- 6FDuBhgke3CFKagrU/eXrZyQDreIUHwonxP9ScmxHARNScWyBjvq4mZ2kHbPv08JLgRJ
- +xaCM1tMke5lwFtEvnZGvd7nuth6lo81IGnqP5OmO6aHE079+Oclk8Ngkv/jgS8qdw4V
- qTlM4KnPtieJN9Ktz/BbYXD9K3eqLpCKSrvzfC1ygJiJVDFfL6VnMiua/C6fFxaRSUnZ
- nmNFnIuqR4hMkSF7oqXAYl71sZyR2NUZSOZuTBt2t0X08DdIQXIFIQXjqWCaj1GfW3Vp
- sRXw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGQScM337I7Dvri/fHtZMMTO5qKHyYJu6RUssdqZM0f3y4mckmXYmvLsdcMQxIhpNUB0knuMsA/mPc=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z87yJbt94f+qHR9IzKB/NcCBLL6xZ+xBmQcI5er2ZO9VuNhsBDu
- WP48pxg+7WuU9jb7hC13fq4NNMTsL8FbG4Pc2O9aPIyILyQmLvp5pWMH9m3T8N0AF3iKskDM6uE
- xiS60YOHPbXrm5bT9dnV4MeQ7eENWjcupGlYxtwxh
-X-Gm-Gg: AZFdTZdA/TRhisXB7kG6w+H76W5n7G69BJRNhwGScIViKX85WkIyw65a1ijShteqpMZ
- uLA4QjQEfbr5DaHsR223Yb0OQP7lYHdm9XVIX+T3nDi63r9Vrt/cTpnpZkYxuiMI2S3WMBILXBC
- KlNXg6axuGPL3kQfHqjT4w5VoG9CL4vVQtQLZLP/K3VW/Q4HTDQn+2EE7bGpINq83wR23d9A8t0
- 6+7hZdlpVLPDFc6IPgjTd6iiuGTQH5FBQGPe7wuuBA9GIIBxnsJsAt+SVnlY0ou+lgTx5W7ztr4
- VZvQYuekq6A+OfOgDJFjqnNZcvbQqUCpRAXkIInVBVfoST5YqRVQN2H8JoaWdDGa0/5sjIZWvoR
- RnMKdBItr6vIm/wEY5Uuvl7cvDrybtTJ0bn3StbOJvFwgDhSbH2jeJXq6p8O7sfQxzl1m3JVx3J
- rws4ZwTA5OXS5YLw==
-X-Received: by 2002:a05:600c:56ca:b0:4a1:fb0b:1c9c with SMTP id
- 5b1f17b1804b1-4bbf108d33amr52105e9.10.1796406571657; Fri, 04 Dec 2026
- 09:49:31 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
- <20261201-feat-udmabuf-huge-pfnmap-v3-3-144cc7a48f09@linux.dev>
-In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-3-144cc7a48f09@linux.dev>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Fri, 4 Dec 2026 09:49:19 -0800
-X-Gm-Features: Aa3M54oC24xvby_64ZhLriKOADafRpMPkrBTO3C0oOodL6DPGGJjjUnl0zp6pgY
-Message-ID: <CABdmKX3RoRrL25TLedNf-y6J3kVrSm6ppho1_t0zPSGGzx98hQ@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] selftests/udmabuf: test mapping a huge page backed
- udmabuf
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Philip Yang <Philip.Yang@amd.com>, linux-media@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Natalie Vock <nat@pixelcluster.dev>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 16A4F10E18F;
+	Fri,  4 Dec 2026 17:52:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97D7D10E18F
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:52:11 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5991D45CDA;
+ Fri,  4 Dec 2026 17:52:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33F771F0093B;
+ Fri,  4 Dec 2026 17:52:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796406731;
+ bh=4cR421nUTKkFTVIgPbtCclL23kl4yfhFBlE76D+x6KQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=TETUSlv51O09Cl93rhBEwqLarlsYV714Jqp7X19Hm0WLrkeo23hax0Z+jloBsMeG9
+ ZzeEkGXojOGSWtYE/EG274i4pmiPygRvXk5cxfibCkS77o9rzcwZ1sQl9PffxxPQtt
+ pgC9Upo3z+0hP8wFTREDkiKVDs8EmoVIpkf7BkJsrtkNz2Al1BJ7AEBuGOfI22VD9A
+ nzdQTi2lMTYQ4+5n3H51azLByAg0WZEgHxwI/c+tEI3SEnXLSE2Sp14VX8/UGFYfBZ
+ oMvQ6K4sISVnOU9yHXSh4LSYZnuce8LuR+zir3rQE0pEn4nGgbN30WnXNUmPK0/wHp
+ eIiDoC6Ulmriw==
+Message-ID: <sashiko-outbox-250351@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] accel/rocket: Wait for read fences in
+ rocket_ioctl_prep_bo()
+To: "Sidong Yang" <sidong.yang@furiosa.ai>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261204174009.274509-4-sidong.yang@furiosa.ai>
+References: <20261204174009.274509-1-sidong.yang@furiosa.ai>
+ <20261204174009.274509-4-sidong.yang@furiosa.ai>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 17:52:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,34 +49,57 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, Dec 1, 2026 at 9:16=E2=80=AFAM Qiliang Yuan <qiliang.yuan@linux.dev=
-> wrote:
->
-> udmabuf maps the ranges of a buffer that are backed by huge pages with
-> PMDs, provided the mapping covers whole PMDs at an aligned address.
->
-> The existing tests of huge page backed buffers only map a few pages, so
-> they never get a PMD mapping or check what is read through one.
->
-> Map a udmabuf of 8 huge pages, sized from hpage_pmd_size and the hugetlb
-> page size so that it also fits 16 KiB and 64 KiB base pages, and read
-> back what was written to the memfd, with a different pattern in each
-> huge page: through a mapping of the whole buffer, which must be PMD
-> aligned for a 64-bit task when THP support is built in, through a
-> mapping at an unaligned offset, from a forked child that inherits the
-> mapping of the whole buffer, through a buffer that starts one page into
-> the memfd so that only PTEs can map it, and next to a mapped PMD after
-> THP was disabled for the mapping with MADV_NOHUGEPAGE.
->
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] accel/rocket: Fixes trailer cites wrong commit for
+  rocket_ioctl_prep_bo()
+--
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+commit a970bdabf5bfb0b280ea79229cdb58bc77903830
+Author: Sidong Yang <sidong.yang@furiosa.ai>
+
+> accel/rocket: Wait for read fences in rocket_ioctl_prep_bo()
+>
+> DRM_IOCTL_ROCKET_PREP_BO begins CPU ownership of a BO and has no
+> read/write direction flag: userspace calls it before reading an output
+> buffer as well as before overwriting an input buffer for reuse.
+>
+> Since commit 4d8cb7be620e ("accel/rocket: publish read fences for input
+> buffers"), in-flight jobs attach DMA_RESV_USAGE_READ fences to their
+> input BOs. Waiting only for DMA_RESV_USAGE_WRITE therefore returns
+> immediately while an NPU job is still reading the buffer.
+>
+> Wait for DMA_RESV_USAGE_READ so PREP_BO waits for both write and read
+> fences before transferring ownership back to the CPU.
+>
+> Fixes: 4d8cb7be620e ("accel/rocket: publish read fences for input buffers=
+")
+> Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
+
+[Severity: Low]
+Should the Fixes tag cite 525ad89dd904 ("accel/rocket: Add IOCTLs for
+synchronizing memory accesses") instead?
+
+Commit 4d8cb7be620e ("accel/rocket: publish read fences for input buffers")
+only added read fences in rocket_job.c and did not introduce the bug in
+rocket_ioctl_prep_bo().  The DMA_RESV_USAGE_WRITE wait in
+rocket_ioctl_prep_bo() was introduced by 525ad89dd904 ("accel/rocket: Add
+IOCTLs for synchronizing memory accesses"), and already missed read fences
+such as those attached by a foreign PRIME importer reading an exported BO.
+
+  Fixes: 525ad89dd904 ("accel/rocket: Add IOCTLs for synchronizing memory a=
+ccesses")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204174009.2745=
+09-1-sidong.yang@furiosa.ai?part=3D3
