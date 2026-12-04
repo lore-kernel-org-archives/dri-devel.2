@@ -2,103 +2,137 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EC4606A33F
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 16:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3969A606A337
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 16:33:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqr3szuV
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2966610E66C;
-	Fri,  4 Dec 2026 16:32:18 +0000 (UTC)
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com
- [209.85.161.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E62410E7D0
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 16:32:12 +0000 (UTC)
-Received: by mail-oo1-f51.google.com with SMTP id
- 006d021491bc7-71ae8568d90so41302eaf.2
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 08:32:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796401931; cv=none;
- d=google.com; s=arc-20260327;
- b=WzmqzWihjBfiCp0FFguuon2myO1yfoO1h/v+xBUGb61QozvtKL+8ktY0YMyQgNfcIv
- 414r95HCbSzPawpFqcjagaglg8IhvD9ZtSmO/v+Of/8tURg3I+Rr0SzDVqg+T+N9oT+t
- gxZIDu0lbKIFItXgqsfuT5OTAmAw6+4YlsRD8lKJI/gi+T+36xrp/j1hDGCs0ZZMhiuQ
- PXeCjPs2X+2uNL7tmTMq9OU3P+5SD0PEig6TNYhdeDt8CnDa6W1Gvf9C5aMoA0lugvQ4
- RATVkKas9hGZlGt08Z5DtOG/jH80Io7d25TLNQHI+NFG2TcRe8ZZa0Ck7L3PVWXVq2Fl
- oF6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=xIAKUDxe82HPV6+ZC7n17E9bPdSdwEzXh+FWVkBQo5I=;
- fh=B+wX+bAOZ/zG2gQ4CNHBvdUpizn83hMhpqEn+ZULNYE=;
- b=bFkOYCnMCPNss8SNNzUaXmR0VOLQovE8muL1HgdY2P1RM3GyMPjL2MdZWA9VL493mn
- hOj9IaorJAJUJzShs0SdelXN75vY3a8Rb9iHkvF/1+FgugdyJVj4VhKUstSrovzBoF7K
- 8G7XVUrpawf6GS70EKEaDSwNhjxFszM/RjN4//IxUypkbYEEFvFH6f14biC8oRwwuvAx
- E8hkkgExzEx49V/uq+3zOuTzbSLtHGEOwxIoO/NdekUS1bor2Zzmnsie+PtqYR+K5mzO
- 7uFN4blHUQ5X/Gy3uHVdMJGid6qaoNBjBQsqN+aAvkWEWiwpgFvuPnpilp2imnMGzqTE
- ZoiA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796401931; x=1797006731; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=xIAKUDxe82HPV6+ZC7n17E9bPdSdwEzXh+FWVkBQo5I=;
- b=zqr3szuVqcoMBe/o+B8ysQM/wjtWaYGJYAhRki/6MU5DOgJNHWM7dyaseIseXGXoAg
- SxkCnl9oQJnovUJCl8k5GdnZV4ufPo4735l5bX0DdIN36Y1dWry9nGVV4MPp2DoGVz80
- LC2Et65jUtpmOmgoGBz7BRcrZOjQM+64nO9P3fm8AQotzrLrOkFVQWJqj7wgwIcrlZBp
- mauetbUTxci4tfmI4hQh+EoJL10Yihj4UquE5wkmXmaKYcfqloc4XT77nGDI90tQjTi3
- Jt5WnTdeaCx3eAe6wwp4PiTmuziHpE7DL6jvpCr8Klgr/dmqFR5UyIiITyCB4cfkwDC0
- yLJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796401931; x=1797006731;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=xIAKUDxe82HPV6+ZC7n17E9bPdSdwEzXh+FWVkBQo5I=;
- b=hA3+D8tFpPoJGKSXNVuyO5GOVCFFqSTKFzhGngwvd7JUqCvIK666R661/tOfd6NPCK
- CF/Vn680CkShmmcbViSwlkPydvMM9dx1F3TMFl9UsWv7l6UnDIiivIjjBvy9N+YzvdRM
- pPleCHNPMQoy0u1ZOA8r9TDpwayHjNeal0evTvP1OLOT7CI/J3gU3i506IT9wjGwYhyo
- G4bNAAKd/XytoaCn1LjRk1PD6taSi6p9noNHQehYLANGfW9SFWeCCRYs0TruBBbbXLHG
- a54V9xyDB7yVBCS7uWCTU8wEYVibJWPwGpZWOH/w9wAl9ruXJe23KAYydNs+d1tJ3p/w
- LqZg==
-X-Forwarded-Encrypted: i=1;
- AL+hErESUu6FRa8bROx5Xczu7pZR2s48gxtsMQ9SZrG0M2Q+5cpUSzN2TPBhjspKopynbORU3WGmLVN+Ins=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9FRsgB72x+V4iaWrrUeq8eUq0aTHCaWLs63af6DTMxUMTJ3OFW
- kStG2V3bw6vPVIftb5W/3T4DCu72Un4SNWQn2RXrD9MVPgNRrx8v8RjqJsozChDAtNL+dkjtAgS
- Woe84HNzMyBsBJ7xkyX2BW4myT1wlNaN98w==
-X-Gm-Gg: AZFdTZcoHhw6hyFW/g17jzFdBncVAKFDjB1jyXnPPGkl8lbwL+AN8LA5ONeat+bzeic
- 3LQIssTdmcrP8kl9TtLJErDJgF3ZwvDRPqh2rV2Yre1qWVvfPxqbvW3jKY+gM/wBg0DCmnnRkkk
- b9jDFKggCazQdZJoR/Nq0UrJyV68+iPMfVgEEqUK8lNMGHqW3iXLfLIE2K7prThMQDWlnVjWwJ2
- AUOHXqd3cSQCJqV7k3kUwLbGcT2JBXLMwGFETjIELmeJY6gbb6cLn/esLIIr11ti4rMkqxuW88s
- Lrvmpwu50bOvmOnxIv18y2Z7ORFk5LFAEF1jS2JdphZUlRjFnpYoVc98ZS5Pr7AKOSRR5BnrXpc
- 9AOIaUBYC5/1Q+KhjZCmD2eNuRLlPdYl1qM/qYxzA+E9vr7j0o8k6brIZ8KnmChb8OuaHWYVzrK
- Cfz/azwYhWUAVs89LglbS2i48s1rqG0T2lOA0AVS6csvOZUkmC7euY6Vv4gqM=
-X-Received: by 2002:a4a:e5d1:0:b0:71a:e311:e842 with SMTP id
- 006d021491bc7-71bf1f045e1mr2732908eaf.1.1796401931164; Fri, 04 Dec 2026
- 08:32:11 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9722710EC34;
+	Fri,  4 Dec 2026 16:32:59 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011024.outbound.protection.outlook.com [52.101.52.24])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6469210EC25
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 16:32:53 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BKulboVZesX1yVtO2UKLU0yfLSOU49KLepowOIlKskb4JqIhEIGwYlsDQuOEoO6p30gBkocRODyZvil43IIKRzwp7P5TXgpaxWBpKqGUiDvItF8BhZ9KCbu0N35EmJCrbnhy6omoDwyFs0BdMZNo/fkhGkIr9yWlDTMS6MQ0mwuz7DmyXyMnruIzl3U6B7UGBbKooExIojPzPzWxM0DxtXmK046lLMqrl39703PzU8M+ct2qQjjFhBxynnTZa9xXppNAaD2kFvSBuyyUyO9oyBZHnTTtwoVULp78pmmdVwfDYSyh0u/G82dGA8Xpp7brXrbtNFHVzIO3+qmtO8aRnA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=Cz46KeA8XET7RszWCZc5oXwVj50rh5rggTqXtK9SEnjVQvCi75V3t7KShmy/I8FLsBGuP2Tzh/UOxwaG9F9uS42xbKO3QrNnzpzu64JphWU3+0XQB7ziuZqv3dEOTSs4cl4LKvUguAu2h0LR0j7YUHhkMVGv86yeK5JWJAbeDSeowl+x2QES+USL6AiFOJM0l1gTV5TBU87uxDHuxyJsZQyrxfhJ5Kc+HVCaBGfSZpi6KSmpxdNJ/USb5pRANqFG3XC395Mr0HjVnfdeOJy2zOsEtffup5M7Zzsy8qkbld/TEVf4IlQ0zfwg9YIqj+eEKPApC0Z+34K44CTONfizYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=VMq6E29E9jpppaTeVyrEDxnmPGz2a6Q5H3UeXZMRPFnhANAGxTEzHsgV6G5BYEwblg+in+eYOZtzf7D9aKk1p7LjlBr7nkTBbBmIUlB/0Ts1FNlGs19tpI6mdTwOw+/2Roj3QSAsbDjWIiHZ+QzFJqF5xoFrpIkRTbNHRyTpEP+Zwyd7oGA/GDs3HkoVkvFwxNFNrFQsfzoStnJ07kWe20eOiWLOziqG1mHRtjLVWTz8cKrZEEciidSPXKmEoytY3gBnLv2+xWqbOvANXv58Ev0MLpAoZRgxqMUaIbOz2Ya/DiqxDEeD/h2Q8AJpUBOSTJ8yYbG4CDycDxILLOIP9g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by IA1PR12MB6212.namprd12.prod.outlook.com (2603:10b6:208:3e4::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 16:32:48 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:32:47 +0000
+Message-ID: <acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+Date: Fri, 4 Dec 2026 11:32:41 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine table
+To: Alok Kumar <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com,
+ apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com,
+ cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ linux-kernel@vger.kernel.org, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Language: en-US
+From: Simon Song <xinmengs@nvidia.com>
+In-Reply-To: <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MN0PR03CA0017.namprd03.prod.outlook.com
+ (2603:10b6:208:52f::11) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113150226.1123441-1-David.Francis@amd.com>
- <bd8a53b4-c35a-43ae-b279-2d998df42256@igalia.com>
- <CHAPR12MB99924740C50D3C5F02809A4ED6EF7C2@CHAPR12MB999247.namprd12.prod.outlook.com>
- <CHAPR12MB99924780EBEFFD3EE8F93CA2C4EF4D2@CHAPR12MB999247.namprd12.prod.outlook.com>
- <CADnq5_PCwFGgvya0JWfTjuNRFP-f+g27RYM6FXsXKDuZO-nvhQ@mail.gmail.com>
- <CHAPR12MB9992470DE20E58E24D90360629EF4A2@CHAPR12MB999247.namprd12.prod.outlook.com>
-In-Reply-To: <CHAPR12MB9992470DE20E58E24D90360629EF4A2@CHAPR12MB999247.namprd12.prod.outlook.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Fri, 4 Dec 2026 11:31:59 -0500
-X-Gm-Features: Aa3M54rRKidJy8dSTOUuN67hjrWraYPOawcp36oHMSOsfvrv3dBNw1ypskGIa-c
-Message-ID: <CADnq5_NMx7D0mnoYLi+owuSYvPkfYFHJ-=8580kO4HV5MtwXEg@mail.gmail.com>
-Subject: Re: [PATCH v4] drm/gem: Fix and enable CHANGE_HANDLE
-To: "Francis, David" <David.Francis@amd.com>, Dave Airlie <airlied@linux.ie>, 
- Dave Airlie <airlied@gmail.com>
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, 
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
- "Koenig, Christian" <Christian.Koenig@amd.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6212:EE_
+X-MS-Office365-Filtering-Correlation-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|366016|7416014|23010399003|3023799007|4143699003|18002099003|22082099003|11063799006|56012099006|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261021135927099003|261009223027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: WzgCyPjFljbnHNuY6P132/Mao65TI2k3LuHkhSY/K1J4YiSAlscASjNf2YT/3c6KASo874i9iz8F2uHCTkftlOcB11hqqi0IKN9YOkn0hzRkwtDb0xrtJTevm8K0XEtokHcQsWpfjYcwvDO1SL8y/PVl4wBd99zV2wMxrl6simwxekKKzjX4XifWq3FG6GaYxUMcoXzZZCG+zxuaXFmxxSF/OkuIXgiKgkyqAypDt33UhDie8kyCfzIBOKxcrtnKZBY9p0wDvfxiaQY/3VBhV0+SSVmiyqEY9WtxrvULAusT395jm2cYAnSghTbzWHNsh+FaGnoLFQM1N8o/kGuteXJ0zZI/dEFihmJRLCA3YaQWKel/zf3Pv/DRVczRIzXccMOGJNCnzMCWj/gvSRrkhYVpuNMt/87SfwvyLAVMDnfKH9msoK5lBvyvQymutNNXkgboEC9oyCKDTyvoXigmCfk2cebjmLh1L7r8upjolEty0/mfzHBtuXnJsdDiLQto6AXY/L+gWv0kJZexw/J90I2LtleweTruv/L9+/lUHQksZ4eUhmfgdKPXl8Wr3olncKZypPJxKup20pZ3Pddh6DqjIjPIjNqB9GaVkR+J+ltYegqWFdpveKcFbOBWbPvD078mNLsg6YVARc3HFbIks1O82ycWn1GdSHLTe7KqiBE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY5PR12MB6549.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(366016)(7416014)(23010399003)(3023799007)(4143699003)(18002099003)(22082099003)(11063799006)(56012099006)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261009223027099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VU9OL2wxQzN2djYvZ1k4a3lNd3R3SmxOaFBwSEtabk12OXdSbFkvVHVQUStP?=
+ =?utf-8?B?c0RrZlVETkhCK205cURMaFhCVFZqMXNhWWl1WTBZN2hOaTNGbE0vNVRONUdQ?=
+ =?utf-8?B?N0xYcmF6NjAvT3NHSnpEVk9MOC9BRmNYTWh4YytxN3h1TGRYQXJmRnpRY0Jh?=
+ =?utf-8?B?VXpEZmljYm4xMmJnM04vd1V1M09TSWJ0RVd4YzVLTDAxaVVLYndDY3FlYU0z?=
+ =?utf-8?B?WTNuVHZEQ240b3FDSzBRbWdkcXZYZlEzQWFZcWpzZzh6b1hKRm5MUUtQYVgx?=
+ =?utf-8?B?Mk0vZ3BmSFRqV3BVcFhqVUdOMWlHWUQxQ2J5TjBzYVFwQVJXd2ZUL1dOV0Ix?=
+ =?utf-8?B?THJmekdSWjNYYm5qQ0o2anRXOWJqczByMDdoRmZKRlllN3hERHdBWHY2Ym1J?=
+ =?utf-8?B?cUNUbXRWZjRHZzBGRzB5TEliWitsTGk3aklRaUtTMVh3eWpEcUNUOFBnZ1cx?=
+ =?utf-8?B?QUgveTQ1WUpXYmxRQ3daREszSS80MUZtOHNHeFdyQnpFQnUxT0psRmdIVjZI?=
+ =?utf-8?B?cWpzQlhrL05VR3VFMC9GdzRhaElhVXBqVnJBVzNZaUVlQ0J0cHlaaXhGakVX?=
+ =?utf-8?B?QUdjUExPUDVKWHp6aG9LdXFZVEZSdHV0UCszcVZxQlFMbmdHRU5LbDRRUU1O?=
+ =?utf-8?B?bFY3dTJnK0ZpazkzZlNEZjhnMmJTdnlNc0VtZWcwWlhCdVY4a0tVS2VqbjE0?=
+ =?utf-8?B?WVJhVTQ0RDdraDROazV2SUlIdW5nRmYzQk51TXZHSHBrZjU2WTluRnhCUlo1?=
+ =?utf-8?B?d1hUNFR5ZlN6OE9RQUpYMW9kcEFGcERWU3lXTktNOXNrY2FMVVNVVHYzNmtu?=
+ =?utf-8?B?M2dIeVpHd2FvcDZ1dllWamJqbEZIS2hCYWRBbXhkZ2UvWndwemwwMWJLUlY3?=
+ =?utf-8?B?d1hmMG1UQ1dhYXB1ZXpMMlMralV4VUZUMEw4R0wxY3VjVjlyM2xsR2NmSW9z?=
+ =?utf-8?B?TmNiTVkyOXpNenhpR2xpdTVNc2J3RURPRXdTVmxRYlZDbDA1ZmJkeGtBYWNO?=
+ =?utf-8?B?Wk1seFQydmViWlJCY0hrZVF2WElVMjRUbzZKQ25RWEtuNGVZRGJkVG9vV24x?=
+ =?utf-8?B?bURhL2VlWHo2T0tLM2U4WG1TR2srOTJDU2Z4SkVscEhRaGFsTlN4dmwxajBW?=
+ =?utf-8?B?OHpoVGplenpMV0ZMZ3cyM0Jla3lZNGU4VHZHWW41eEdqQlBMay91bEFRelNJ?=
+ =?utf-8?B?TGV5a3ZUVi9aeEdnWTFzNysya1MwckdyL1hBYVRWdmdIUGxiZDBLTnd6YzJp?=
+ =?utf-8?B?SlFXUzhjQXpRczFXazdpdFY3RkwrWDlsejN1MjB2VXpuaEpNMlJEaVJ3SjBQ?=
+ =?utf-8?B?bkZTblR5NnUvRkxya2dSK2h0Tzg4UTVha2xCZTZPTzNYWEltY0Jvb3ozeXFF?=
+ =?utf-8?B?UnVmZ2F0Uk03bEhjNE5QTWRxT0xYdlJNVDUvYW1lZ1puVFJtR0ltQ29VSWhQ?=
+ =?utf-8?B?aHRTRUtZUkttbUp6eXlUZ29YQ2o1OXpaL1N2N21CYmVlRE5hbGpYQjkrV3k4?=
+ =?utf-8?B?ZTV2L0p3eXZ4Y2NqUXNyaStUOFVHVXEycFRFMmRRR2s0dVdzNllHTHFnWGdD?=
+ =?utf-8?B?MlpRMHc3VGZDMXVuNjZYTVJFVGJZaU5GdGtkUzRiN3VhcjRUNzIrVEhxKy8v?=
+ =?utf-8?B?S2RnRDJDYU1mWThON29YTVRvcjVyQ1J5Zk1teVV2Q1lBMUIxbHJ2b2cxOXRQ?=
+ =?utf-8?B?c0puUWtpUmtsOUhKMlJEU08rMDQwa1JHY3RkeW1VOHJmQ3dRTXppTlArVXAz?=
+ =?utf-8?B?MXFLa2I5K1Y0cXRxbGRHaXMwVjBKL1ZJc1ZYbytzQ1N3em11bC9sQUQzVWdJ?=
+ =?utf-8?B?c2xiak9PZEdmVlJyWENNcnRpaGZsQ3VlTGM3T21sK29iNHFRZkZ2ZURFRXND?=
+ =?utf-8?B?dGZ5V25qTmNpYVRVRy9RWkJ1YVZXRjNqbDJ5Z0lOM0RiNVFJVHNHYnZFdXJE?=
+ =?utf-8?B?YjRubXJxZTNKZXNEaUhRdFNKMWJqZDJINUQ3TmpWRWVsYU9Ra1NXRXV1Q255?=
+ =?utf-8?B?WU9ITjlZRWRRcjRIWXBQditWVm9Hc0MzS3ZhRExzZEJzRTlWcStzNnNxbkVO?=
+ =?utf-8?B?MlBVc0pFcXRaTThCMEpjV1paMkNLbzJJUU1RU01FSmRENWNseHB5UFdkeGtu?=
+ =?utf-8?B?aG5jWmFuWjRLMUtHMWhnTU1jOGVjc0tzenZNaUxlNEZRTEc3V3hWQUtHMFZR?=
+ =?utf-8?B?ZXJvNjhTbXQ1KysrOXZhbGR6eHVocjN3OEozOFprMmJKNU9NYlJiZzI2bDhz?=
+ =?utf-8?B?QmkyNTQ3ajlOcUd5N1F2QzFUNnFQdTUrMzhNOVJ5ZmRvblUybmdXSWJrekQ1?=
+ =?utf-8?B?RFJRaEZWOE8zL1FCOWtxN21oKzYwbnBLd1l3NGRPNmQyYmhsQll5dz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:32:47.2934 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZiEMzZDcdJozL+lpwmJMife6XmPGCSHH/5i67V4yjh30LS9gcdR7fykcvxxPs2j2Jefr45/iYvaFHgsbf64StA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6212
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,248 +144,133 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 10:24=E2=80=AFAM Francis, David <David.Francis@amd.c=
-om> wrote:
->
-> >Were you wanting to merge this through the AMD tree or drm-misc?
->
-> I was planning to use the AMD tree
+On 12/2/2026 3:28 AM, Alok Kumar wrote:
+[...]
+>  // Decode:
+>  
+> +const MAX_FIFO_ENGINES: usize = 256;
+> +
+> +/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
+> +const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
+> +
+> +/// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+> +///
+> +/// # Invariants
+> +///
+> +/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+> +#[derive(Copy, Clone)]
+> +pub(crate) struct FifoEngineList {
+> +    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> +    count: usize,
+> +}
 
-@Dave Airlie, @Simona Vetter any objections or would you prefer this
-went in via drm-misc?
+with MAX_FIFO_ENGINES increased to 256, and FifoEngineList implemented with Copy, it could overflow the stack,
+could we consider moving this to heap, similar to what's done in openRM?
 
-Thanks,
+something like this:
 
-Alex
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -331,19 +331,21 @@
+ /// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+ ///
+-/// # Invariants
+-///
+-/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+-#[derive(Copy, Clone)]
++/// The IDs are kept on the heap, so that the list can be moved without copying them.
+ pub(crate) struct FifoEngineList {
+-    gmc_ids: [u32; MAX_FIFO_ENGINES],
+-    count: usize,
++    gmc_ids: KVec<u32>,
+ }
 
->
-> David
->
-> ________________________________________
-> From: Alex Deucher <alexdeucher@gmail.com>
-> Sent: Thursday, December 3, 2026 4:57 PM
-> To: Francis, David
-> Cc: Tvrtko Ursulin; dri-devel@lists.freedesktop.org; Koenig, Christian; S=
-imona Vetter
-> Subject: Re: [PATCH v4] drm/gem: Fix and enable CHANGE_HANDLE
->
-> On Tue, Dec 1, 2026 at 10:11=E2=80=AFAM Francis, David <David.Francis@amd=
-.com> wrote:
-> >
-> > IGT tests for this are now merged; these changes pass those tests. If n=
-o objections are raised to these changes, I will merge them.
-> >
->
-> Were you wanting to merge this through the AMD tree or drm-misc?
->
-> Alex
->
->
-> > David Francis
-> >
-> > ________________________________________
-> > From: Francis, David <David.Francis@amd.com>
-> > Sent: Monday, November 16, 2026 9:30 AM
-> > To: Tvrtko Ursulin; dri-devel@lists.freedesktop.org
-> > Cc: Koenig, Christian; Simona Vetter
-> > Subject: Re: [PATCH v4] drm/gem: Fix and enable CHANGE_HANDLE
-> >
-> > >>        if (ret < 0) {
-> > >>                spin_unlock(&file_priv->table_lock);
-> > >> +             idr_preload_end();
-> > >> +             ret =3D -EBUSY;
-> > >
-> > >I think this should be:
-> > >
-> > >if (ret =3D=3D -ENOSPC)
-> > >        ret =3D -EBUSY;
-> > >
-> > >So -ENOMEM is passed on. With that:
-> > >
-> > >Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> > >
-> > >Regards,
-> > >
-> > >Tvrtko
-> >
-> > Thank you. Will still hold off on merge until IGT tests are merged.
-> >
-> > David
-> >
-> > ________________________________________
-> > From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> > Sent: Monday, November 16, 2026 5:15 AM
-> > To: Francis, David; dri-devel@lists.freedesktop.org
-> > Cc: Koenig, Christian; Simona Vetter
-> > Subject: Re: [PATCH v4] drm/gem: Fix and enable CHANGE_HANDLE
-> >
-> >
-> > On 13/11/2026 15:02, David Francis wrote:
-> > > Make the following changes to CHANGE_HANDLE
-> > > - reject new_handle =3D old_handle with -EINVAL
-> > > - idr_preload before idr_alloc
-> > > - reject new_handle =3D 0 with -EINVAL
-> > > and re-enable it.
-> > >
-> > > These changes are prerequisities for the enabling of this ioctl, whic=
-h was
-> > > disabled over security concerns and the lack of IGT tests.
-> > >
-> > > For a summary of the saga so far, see
-> > > https://lists.freedesktop.org/archives/dri-devel/2026-June/571890.htm=
-l
-> > >
-> > > I hope these changes leave the ioctl in a spot where it is safe to
-> > > re-enable. There are now igt tests covering all corner case behaviour
-> > > and race conditions between change_handle and itself, create, free,
-> > > import, and export.
-> > >
-> > > The new_handle =3D 0 and new_handle =3D old_handle corner cases
-> > > are now -EINVAL as recommended; these are covered in the igt tests.
-> > >
-> > > idr_preload is now correctly called before idr_alloc.
-> > >
-> > > And the new handle being taken is now EBUSY instead of ENOENT.
-> > >
-> > > With these changes the TODO can be removed and the ioctl can be
-> > > re-enabled.
-> > >
-> > > Accompanying IGT patch on igt-dev (currently at v4) is
-> > > tests/intel: Add edge case and race condition tests for GEM_CHANGE_HA=
-NDLE
-> > >
-> > > v2: new_handle =3D old_handle is EINVAL
-> > > v3: More detailed commit message and some cleanup
-> > > v4: New handle taken is now EBUSY instead of ENOSPC
-> > >
-> > > cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> > > cc: Christian Koenig <christian.koenig@amd.com>
-> > > cc: Simona Vetter <simona.vetter@ffwll.ch>
-> > > Signed-off-by: David Francis <David.Francis@amd.com>
-> > > ---
-> > >   drivers/gpu/drm/drm_gem.c   | 33 ++++++++++++---------------------
-> > >   drivers/gpu/drm/drm_ioctl.c |  3 +--
-> > >   2 files changed, 13 insertions(+), 23 deletions(-)
-> > >
-> > > diff --git a/drivers/gpu/drm/drm_gem.c b/drivers/gpu/drm/drm_gem.c
-> > > index 6a86bd2a0343..0c64170f7d61 100644
-> > > --- a/drivers/gpu/drm/drm_gem.c
-> > > +++ b/drivers/gpu/drm/drm_gem.c
-> > > @@ -1018,44 +1018,33 @@ drm_gem_open_ioctl(struct drm_device *dev, vo=
-id *data,
-> > >       return ret;
-> > >   }
-> > >
-> > > -/*
-> > > - * This ioctl is disabled for security reasons but also it failed
-> > > - * to follow process in terms of adding testing in igt and verifying
-> > > - * all the corner cases which made fixing security bugs in it even
-> > > - * harder than necessary.
-> > > - *
-> > > - * To re-enable this ioctl
-> > > - * 1. land working IGT tests in igt-gpu-tools that cover
-> > > - *    all corner cases and race conditions.
-> > > - * 2. handle idr_preload
-> > > - * 3. handle =3D=3D 0
-> > > - * 4. handle =3D=3D new_handle semantics definition.
-> > > - */
-> > >   int drm_gem_change_handle_ioctl(struct drm_device *dev, void *data,
-> > >                               struct drm_file *file_priv)
-> > >   {
-> > >       struct drm_gem_change_handle *args =3D data;
-> > >       struct drm_gem_object *obj;
-> > > -     int new_handle, ret;
-> > > +     int ret;
-> > > +     u32 new_handle;
-> > >
-> > >       if (!drm_core_check_feature(dev, DRIVER_GEM))
-> > >               return -EOPNOTSUPP;
-> > >
-> > > -     /* idr_alloc() limitation. */
-> > > -     if (args->new_handle > INT_MAX)
-> > > -             return -EINVAL;
-> > >       new_handle =3D args->new_handle;
-> > >
-> > > -     if (args->handle =3D=3D new_handle)
-> > > -             return 0;
-> > > +     if (new_handle =3D=3D 0 || new_handle > INT_MAX ||
-> > > +         args->handle =3D=3D new_handle)
-> > > +             return -EINVAL;
-> > >
-> > >       mutex_lock(&file_priv->prime.lock);
-> > > +     idr_preload(GFP_KERNEL);
-> > >       spin_lock(&file_priv->table_lock);
-> > > -     ret =3D idr_alloc(&file_priv->object_idr, NULL, new_handle, new=
-_handle + 1,
-> > > -                     GFP_NOWAIT);
-> > > +     ret =3D idr_alloc(&file_priv->object_idr, NULL, new_handle,
-> > > +                     new_handle + 1, GFP_NOWAIT);
-> > >
-> > >       if (ret < 0) {
-> > >               spin_unlock(&file_priv->table_lock);
-> > > +             idr_preload_end();
-> > > +             ret =3D -EBUSY;
-> >
-> > I think this should be:
-> >
-> > if (ret =3D=3D -ENOSPC)
-> >         ret =3D -EBUSY;
-> >
-> > So -ENOMEM is passed on. With that:
-> >
-> > Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> >
-> > Regards,
-> >
-> > Tvrtko
-> >
-> > >               goto out_unlock;
-> > >       }
-> > >
-> > > @@ -1063,10 +1052,12 @@ int drm_gem_change_handle_ioctl(struct drm_de=
-vice *dev, void *data,
-> > >       if (IS_ERR_OR_NULL(obj)) {
-> > >               idr_remove(&file_priv->object_idr, new_handle);
-> > >               spin_unlock(&file_priv->table_lock);
-> > > +             idr_preload_end();
-> > >               ret =3D -ENOENT;
-> > >               goto out_unlock;
-> > >       }
-> > >       spin_unlock(&file_priv->table_lock);
-> > > +     idr_preload_end();
-> > >
-> > >       if (obj->dma_buf) {
-> > >               ret =3D drm_prime_add_buf_handle(&file_priv->prime, obj=
-->dma_buf,
-> > > diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.=
-c
-> > > index e2df4becce62..ff193155129e 100644
-> > > --- a/drivers/gpu/drm/drm_ioctl.c
-> > > +++ b/drivers/gpu/drm/drm_ioctl.c
-> > > @@ -660,8 +660,7 @@ static const struct drm_ioctl_desc drm_ioctls[] =
-=3D {
-> > >       DRM_IOCTL_DEF(DRM_IOCTL_GEM_CLOSE, drm_gem_close_ioctl, DRM_REN=
-DER_ALLOW),
-> > >       DRM_IOCTL_DEF(DRM_IOCTL_GEM_FLINK, drm_gem_flink_ioctl, DRM_AUT=
-H),
-> > >       DRM_IOCTL_DEF(DRM_IOCTL_GEM_OPEN, drm_gem_open_ioctl, DRM_AUTH)=
-,
-> > > -     /* see drm_gem.c:drm_gem_change_handle_ioctl for why this is in=
-valid */
-> > > -     DRM_IOCTL_DEF(DRM_IOCTL_GEM_CHANGE_HANDLE, drm_invalid_op, DRM_=
-RENDER_ALLOW),
-> > > +     DRM_IOCTL_DEF(DRM_IOCTL_GEM_CHANGE_HANDLE, drm_gem_change_handl=
-e_ioctl, DRM_RENDER_ALLOW),
-> > >
-> > >       DRM_IOCTL_DEF(DRM_IOCTL_MODE_GETRESOURCES, drm_mode_getresource=
-s, 0),
-> > >
-> >
+ impl FifoEngineList {
+     pub(crate) fn gmc_ids(&self) -> &[u32] {
+-        // PANIC: The type invariant bounds `count` by the array capacity.
+-        &self.gmc_ids[..self.count]
++        &self.gmc_ids
++    }
++
++    /// Returns a copy of the list.
++    pub(crate) fn try_clone(&self) -> Result<Self> {
++        let mut gmc_ids = KVec::with_capacity(self.gmc_ids.len(), GFP_KERNEL)?;
++        gmc_ids.extend_from_slice(&self.gmc_ids, GFP_KERNEL)?;
++        Ok(Self { gmc_ids })
+     }
+ }
+@@ -450,12 +452,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        // INVARIANT: The list starts empty and appends at most one ID per supported input slot.
+-        let mut fifo_engine_list = FifoEngineList {
+-            gmc_ids: [0; MAX_FIFO_ENGINES],
+-            count: 0,
+-        };
++    pub(crate) fn fifo_engine_list(&self) -> Result<FifoEngineList> {
++        let mut gmc_ids = KVec::new();
+         for (&gmc_id, &flags) in self
+             .fifo_engine_gmc_ids
+             .iter()
+@@ -463,13 +461,10 @@
+             if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
+-                // PANIC: At most one slot is filled per input, and the input has at most
+-                // MAX_FIFO_ENGINES entries, so the next retained ID always fits.
+-                fifo_engine_list.gmc_ids[fifo_engine_list.count] = gmc_id;
+-                fifo_engine_list.count += 1;
++                gmc_ids.push(gmc_id, GFP_KERNEL)?;
+             }
+         }
+-        fifo_engine_list
++        Ok(FifoEngineList { gmc_ids })
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -70,8 +70,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        self.fifo_engine_list
++    pub(crate) fn fifo_engine_list(&self) -> &FifoEngineList {
++        &self.fifo_engine_list
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -172,7 +172,7 @@
+-            fifo_engine_list: reply.fifo_engine_list(),
++            fifo_engine_list: reply.fifo_engine_list()?,
+
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -164,10 +164,10 @@
+-    ) -> impl PinInit<Self> + use<'gpu> {
+-        let fifo_engine_list = info.fifo_engine_list();
++    ) -> Result<impl PinInit<Self> + use<'gpu>> {
++        let fifo_engine_list = info.fifo_engine_list().try_clone()?;
+         let vmmu_segment_size = info.vmmu_segment_size;
+-        pin_init!(Self {
++        Ok(pin_init!(Self {
+@@ -180,7 +180,7 @@
+                 fifo_engine_list,
+             }),
+-        })
++        }))
+
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -634,7 +634,7 @@
+                             &gsp_resources.boot_result.static_info,
+                             TOTAL_CHANNELS,
+-                        ),
++                        )?,
+                         GFP_KERNEL,
+                                      
