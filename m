@@ -2,53 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1237606A32C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A51B606A32D
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EStMJyc
+	dkim=pass (1024-bit key) header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=cMT3K5Y5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56C3910E6EA;
-	Fri,  4 Dec 2026 11:03:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 594C9112ECE
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 11:03:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DECE343536;
- Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6752A1F000C2;
- Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1796382195;
- bh=9c1W+RSML4nHVS+yR0QFOKzW0PeksFHDZAY5A4f6cuE=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=0EStMJyczuvhHgGYYM67KzMAAocFwxy2T3k/wGKy8nXM5dxMsWCDUXe/mP/JFy1Dj
- PqeAhW4EqvWG4KCibJituOOVd/SailV15BzGq4qLWh87nj20X6mX6fHx75f3xbyo56
- xk+ymYzGf1FuORBUmdz2bH3bgJxGLV6oLLB8hGwg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, patches@lists.linux.dev,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Zack Rusin <zack.rusin@broadcom.com>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, dri-devel@lists.freedesktop.org
-Subject: [PATCH 6.18 349/703] drm/vblank: timer: Do not block within critical
- section
-Date: Fri,  4 Dec 2026 19:04:08 +0900
-Message-ID: <20261204100637.076058539@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
-References: <20261204100627.522266145@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9B31112ED9;
+	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A5F4112ED9
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 11:06:48 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-48e20ed3b9dso767318f8f.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 03:06:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ffwll.ch; s=google; t=1796382407; x=1796987207; darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
+ b=cMT3K5Y5G91fskX+3mJTB3IsrGJT2BqTaNW4IYfJnhSSNqip04X7QwX3TdOmfXGKsk
+ IjIjchiShKTJdvJRtyfdN7bUXolCCgViO3Qda9B3lta/BETWfRD4+oAtNtLKKUy5mRD3
+ BVvx0Q8bHsqeq/GOEBIRbEWi/xY3ojDk487K8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796382407; x=1796987207;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
+ b=YY4Et2ZwrwE2IptNZ6TgrGLKbO8KS68jxBIxnFrEQ/10XyCgaG6XDi+Ri+vdRPtH/P
+ 6RM9HlmvgdEI8rsTXIurA3+pWCUCqgD9lpcin8qF0iUqKdWpzLosk2RUPgq/GeFQ8Sh5
+ oFvk+oxbMIZlI5mNuBlUe0QhJ93Zk4eprUJfbZ1O897SPgU6/0g7lUgwaOJJ+cywhs4k
+ AAVih1ofwS3Kh5remc2x+LjTvKQqXkQYeSqBrQbsuEOgqZvZiLRz6mEd6meLbkV0rgkF
+ ct3DUP9UhuvsU7+waaCP22tkOMvaWkWks/JJ6b1wlP45Eq1qHpFbcJLx0SgV+AtyWEdZ
+ Uojw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF+f7FMI4WdWnDGWhPx6WUjUF/BOz6l6EAS/7GonnJu+K3FZ5AVXfvbjtRML/Rd1PRc9aS0Iexb9es=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+URxu+ZpAXt9n7B4NOvnUMd160XNZKtGpXgDZ2ISRrHuVcEAda
+ 6+u6Jh9RW7IyIKnpyXxW90svGTiRI4nnqwdND2nIgZXMTy3yF1+7QaRMrcFFCyHI+6Q=
+X-Gm-Gg: AZFdTZcKFCrwUBzJ7iEbIQy+XGyQ3pR6d+eCkhN9n4Ydy+9paGuzZuU3dGxdJfDWkiR
+ 47dUkYHZKPuoLjGC4aCrrQ9TPCbBdPOc1ssBIbthg3jW6tNWuYY4mbrD1ijPhhN0rlpNWB25wQi
+ rNtkq1JXnv69B9omRRmWEm+X4hDWOIpPhXy5vFSyVjC/ARM/5HhgRYEg2y3UthS78zyMLFK67+4
+ eJnArNNNV7WPx4X6iZJugo/bqQ7WaliMwFCDZ2C/8W4ZLOmJZOdSkznQBvLIdNQCH7CX0hPlkSw
+ YONtFd3txPL8Tak6TwtM5LnQY4CxEzXVjBi93VNBz7lYMn+fmqFLaYpDvqf7hp0+Q7nJssd4yEN
+ rvQF2rpbBymdYyl/R7JA3adgVHxSgtPbI8O6aTM2c1ju8jPpj+LLyirpIXdbzO4JEL0VAg2fRiX
+ i/ufwjkWtO2+r88yRy+bZNo9IhGTrwkB23gPYhRE/44A8zVQu4xfripbEoJZABshnxrB6lPrVDT
+ ODI2MdnoMnpAjFOAwut7yxMPQYSyOiWpyx32vut6oCa7n0pgzNKthICTVpifiGwmFYTk8dGZ7qO
+ 821M08O51Glh/VczhvbP2MYjPBuOjjF902L2Yjc=
+X-Received: by 2002:a05:600c:470a:b0:4bb:aa4f:c027 with SMTP id
+ 5b1f17b1804b1-4bbeb603179mr33919285e9.0.1796382407177; 
+ Fri, 04 Dec 2026 03:06:47 -0800 (PST)
+Received: from phenom.ffwll.local ([2a02:168:57f4:0:5485:d4b2:c087:b497])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbea29f9fesm43087835e9.10.2026.12.04.03.06.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 03:06:46 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:06:44 +0100
+From: Simona Vetter <simona.vetter@ffwll.ch>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Subject: Re: [PATCH 2/2] CREDITS: Add Jani Nikula
+Message-ID: <axKexJFvaK6OG7Zl@phenom.ffwll.local>
+Mail-Followup-To: Jani Nikula <jani.nikula@intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Dave Airlie <airlied@redhat.com>
+References: <20261203204011.28738-1-jani.nikula@intel.com>
+ <20261203204011.28738-2-jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203204011.28738-2-jani.nikula@intel.com>
+X-Operating-System: Linux phenom 7.3.3+deb14-amd64 
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,134 +90,57 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 03, 2026 at 10:40:11PM +0200, Jani Nikula wrote:
+> As I move on from drm/i915 and Intel display maintainership, it's a good
+> time to add myself to CREDITS.
+> 
+> Cc: Dave Airlie <airlied@redhat.com>
+> Cc: Simona Vetter <simona.vetter@ffwll.ch>
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 
-------------------
+Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+Thanks a lot for all the work and care you poured into this, really
+appreciated working together with you over the past more than a decade!
 
-commit f02d1f70d361c42d09569e51612d6be5ffceb7d6 upstream.
+And all the best for your next endeavour, wherever that may lead you!
 
-Remove try-to-cancel loop from drm_crtc_vblank_start_timer() to avoid
-a possible livelock while spinning within the loop. Hold interval_lock
-when starting and forwarding the vblank timer's hrtimer to avoid
-forwarding an already queued timer.
+Cheers, Sima
 
-The vblank helper drm_vblank_disable_and_save() and the vblank IRQ
-handler hold the spin lock vblank_time_lock at some point. This can
-result in a deadlock if the vblank timer's disable code in
-drm_crtc_vblank_cancel_timer() calls hrtimer_cancel() directly: the
-helper waits for the timer function to complete and the timer function
-waits for the helper to release vblank_time_lock.
+> ---
+>  CREDITS | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/CREDITS b/CREDITS
+> index 226a71e45edc..dd5a1028cda8 100644
+> --- a/CREDITS
+> +++ b/CREDITS
+> @@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
+>  S: Reston, Virginia 20191
+>  S: USA
+>  
+> +N: Jani Nikula
+> +E: jani@nikula.dev
+> +D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
+> +D: drm/i915 and Intel display maintainer 2014-2026
+> +D: drm-misc maintainer 2016-2017
+> +S: Finland
+> +
+>  N: Sekhar Nori
+>  E: nori.sekhar@gmail.com
+>  D: Maintainer of Texas Instruments DaVinci machine support, contributor
+> -- 
+> 2.47.3
+> 
 
-drm_crtc_vblank_cancel_timer() works around this problem by calling
-hrtimer_try_to_cancel() instead. For re-enabling the vblank timer,
-drm_crtc_vblank_start_timer() currently waits for the vblank timer
-to stop. It runs into the same locking problem while waiting for the
-timer function to complete.
-
-Resolve the locking problem by removing hrtimer_try_to_cancel() from
-drm_crtc_vblank_start_timer(). Hold interval_lock while starting or
-forwarding the hrtimer. Without holding interval_lock,
-drm_crtc_vblank_start_timer() could set an interval and start the
-hrtimer; while a concurrent timer function forwards the timer with the
-old interval. This can corrupt the ordering of the hrtimer's internal
-queue. Holding the lock prevents this from happening.
-
-When starting the vblank timer, it is still possible that an already
-running timer sends out a vblank event at the previous vblank interval.
-This is merely an inconsistency and not critical.
-
-Closes: https://lore.kernel.org/dri-devel/20260914111129.300691F00898@smtp.kernel.org/
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Fixes: 74afeb812850 ("drm/vblank: Add vblank timer")
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Javier Martinez Canillas <javierm@redhat.com>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.19+
-Link: https://patch.msgid.link/20261110084710.503870-2-tzimmermann@suse.de
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/drm_vblank.c |   34 ++++++++++++----------------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
-
---- a/drivers/gpu/drm/drm_vblank.c
-+++ b/drivers/gpu/drm/drm_vblank.c
-@@ -2185,19 +2185,18 @@ static enum hrtimer_restart drm_vblank_t
- 	struct drm_crtc *crtc = vtimer->crtc;
- 	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
- 	struct drm_device *dev = crtc->dev;
--	unsigned long flags;
--	ktime_t interval;
--	u64 ret_overrun;
-+	u64 ret_overrun = 1;
- 	bool succ;
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	interval = vtimer->interval;
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		ktime_t interval = vtimer->interval;
- 
--	if (!interval)
--		return HRTIMER_NORESTART;
-+		if (!interval || hrtimer_is_queued(timer))
-+			return HRTIMER_NORESTART;
-+
-+		ret_overrun = hrtimer_forward_now(timer, interval);
-+	}
- 
--	ret_overrun = hrtimer_forward_now(&vtimer->timer, interval);
- 	if (ret_overrun != 1)
- 		drm_dbg_vbl(dev, "vblank timer overrun\n");
- 
-@@ -2226,7 +2225,6 @@ int drm_crtc_vblank_start_timer(struct d
- {
- 	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
- 	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
--	unsigned long flags;
- 
- 	if (!vtimer->crtc) {
- 		/*
-@@ -2236,22 +2234,14 @@ int drm_crtc_vblank_start_timer(struct d
- 		spin_lock_init(&vtimer->interval_lock);
- 		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
- 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
--	} else {
--		/*
--		 * Timer should not be active. If it is, wait for the
--		 * previous cancel operations to finish.
--		 */
--		while (hrtimer_active(&vtimer->timer))
--			hrtimer_try_to_cancel(&vtimer->timer);
- 	}
- 
- 	drm_calc_timestamping_constants(crtc, &crtc->mode);
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	vtimer->interval = ns_to_ktime(vblank->framedur_ns);
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
--
--	hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		vtimer->interval = ns_to_ktime(vblank->framedur_ns);
-+		hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	}
- 
- 	return 0;
- }
-
-
+-- 
+Simona Vetter
+Software Engineer
+http://blog.ffwll.ch
