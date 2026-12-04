@@ -2,71 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3860B606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324B4606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=jZklcyvK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFJGCJ6a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9CFF010E853;
-	Fri,  4 Dec 2026 13:39:29 +0000 (UTC)
-Received: from smtpout9.mo539.mail-out.ovh.net
- (smtpout9.mo539.mail-out.ovh.net [51.210.91.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F189A10E853
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:39:22 +0000 (UTC)
-Received: from director4.derp.mail-out.ovh.net
- (director4.derp.mail-out.ovh.net [79.137.60.37])
- by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jgszX4hD0z465f;
- Fri,  4 Dec 2026 13:39:20 +0000 (UTC)
-Received: from director4.derp.mail-out.ovh.net
- (director4.derp.mail-out.ovh.net. [127.0.0.1])
- by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:39:20 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.230])
- by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jgszX3xrtz1xx6; Fri,  4 Dec 2026 13:39:20 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.3])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id CA33B9A1A8C;
- Fri,  4 Dec 2026 13:39:19 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-114S008b1899610-6431-4a39-9db1-d2e93cebde13,
- C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v6 04/35] drm/ttm: Introduce ttm_pool_alloc_iter for
- __ttm_pool_alloc()
-Date: Fri, 04 Dec 2026 14:39:19 +0100
-Message-ID: <PHvoYfH5RmO1pJSdg2Sx6g@pixelcluster.dev>
-In-Reply-To: <20261203202352.4153159-5-matthew.brost@intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-5-matthew.brost@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A162210E6EC;
+	Fri,  4 Dec 2026 13:48:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D3C710E6EC
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:48:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 33A89622D0;
+ Fri,  4 Dec 2026 13:48:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D981F000CE;
+ Fri,  4 Dec 2026 13:48:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796392085;
+ bh=KFiEQz4dosUixoFBu39XfJNoZmIHYLw1Ua9t5v4UJUs=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=SFJGCJ6aDwkOfJyemtXg51kZ9Y/nuzs+kaGsxSx9pXhXBGBlVW2C34Zn5aqa1zasR
+ 12R6IikXCq9GzVbCqkr1jDHoPbADFbRuruqrBL/xFy6CunQNs85/aaQ30P5079G5xx
+ nUnvWNU0PFArdUVhatlp2lZJu+7AJ64GlEMVBp6aIM17mS7LiC+oYXJJhu6hpzbpT3
+ ufskqkGW5RQM4lrQChx/9oEW5BJNsEz/uZn7j2eNEoruIWs0UyoiKUDVdqU9/5+ULa
+ dRX90lI2nig7+rn44WgVniyNmk3GhREfnsbMd/2i1WYBleCcIcxe7wUTaseFKwxfZz
+ TPHB98osrvpJw==
+Message-ID: <sashiko-outbox-249896@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/5] drm/bridge: trilinear: add the DPTX hardware layer
+To: "Luo Liu" <Luo.Liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204131053.351956-3-Luo.Liu@cixtech.com>
+References: <20261204131053.351956-1-Luo.Liu@cixtech.com>
+ <20261204131053.351956-3-Luo.Liu@cixtech.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 14017453842198585660
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTE+5qt0Gx0CMjEYqE/iuwa5jDu9ByvMj6syKSS8L7TJF/QZAJFJQ/HEHBech8nutlfrJ975x0bvyAyIlmxNmHgzFv+hMtJblI43xsAGnIAckMB8tNBBo2mcWmK/WrHDaNtKzy7i9x6ZpCI4eQTiPLR0JJkjT49t+tUiRe848CC3l3jSAjaenvFjLgfEjMLzSxTZ6uzGL6qBdM9i8bYAE204Uhwuni+rKsN8N3A0e46VQuH4jicyQyyHwIRzVNCQ2yARH8aJNhAaJARy7fwXezl0e6F1jDeYq6hFKM2S3kxSDPeMsDOWEbSM6mDD1+QqQvvXCITEU3aa8//+Q17IokmxVWBnj1BM89idmHSWIBnepKX/9mLPqhafseco0ZznvVnfZVnc28EYcsQWkvx1kNwtWdQCZ77aSS+VBEGUzKffs6loxMghtvKxdcWrx7rxJiaAWe+1Iif2h4Td2EkfS3eRWmBPSJDgRcmUoTXNJaSGAM8X8h9+Od6jso4m4WKcsTDBOVx71IXpzIYbY7zZPdq8qcfodEJaEQvCLm2p805drTpYyE7Rdf+kK62q/dLFmcK1tFx8cE7sxWLLzA4gAcoRrZIb7wcrFifzOPbumBMJKHFKBB/byVuHJI1EURLAGxxACcL/rKuwY9sdRyTrX3WlCYc4fbk1VrFEgN4T3oCRCA
-DKIM-Signature: a=rsa-sha256; bh=Qmj3TZLXhNY4tah2DjgRWuKxS8Hr/qqdTiszS2kJH+k=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1796391561; v=1;
- b=jZklcyvKA04VeXKDdWW4gtUbWUheo9uw0PgAoQ4Wev72hVX0v3ipoB0qAwLFufLGRPt8eSwo
- H0CKwSyT+VD4Bn13PKW707ZXNF04fUsOPEehtvQMQ/z3w+Yy6+L446iiTawrRO1EF7Zv9YEiDj2
- TrPOgPPUCoFHfolB0Pq9f7b0sIKLyqjBOQqs0ULsyaZphgXYYU/52qbr7Evm2s2CR0kbgzcejYI
- IhomhUzIGX0G5GHfRKgUGt0cV1zdpsBYCZBSdZppvhPdCnsETCui/0GGzg+Am0ZrZ9j4BCXrnGg
- CZ+B9grl0rshwaYZ9eHQ0pN0O3Xk0FbMo3BapdbOYMpHQ==
+Date: Fri, 04 Dec 2026 13:48:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,290 +49,133 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> __ttm_pool_alloc() walks the page orders in a single loop whose body is
-> about to grow several defragmentation phases (reusing old pages, a move
-> budget, out-of-lock preallocation and fault injection). Left inline these
-> interleave into one deeply nested block of gotos and combinatorial
-> conditionals that is hard to follow and extend.
->=20
-> Factor the loop's working state into a struct ttm_pool_alloc_iter and
-> pull the per-order page acquisition and order-fallback into small phase
-> helpers, so the main loop reads as a short sequence of named steps. This
-> is a pure refactor with no functional change; subsequent patches extend
-> the iterator with their defrag phases rather than nesting more logic into
-> the loop.
->=20
-> v4:
->  - Drop restore field from iterator (Niranjana)
-> v5:
->  - Drop kernel style comment (Sashiko)
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
-om>
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 157 ++++++++++++++++++++++-----------
->  1 file changed, 104 insertions(+), 53 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index e06bd3cf6855..a053d78191f6 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -807,18 +807,100 @@ static unsigned int ttm_pool_alloc_find_order(unsi=
-gned int highest,
->  	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
->  }
-> =20
-> +/*
-> + * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc()=
- loop
-> + *
-> + * Bundles the immutable inputs and the mutable per-order state that the
-> + * allocation phase helpers share, so the main loop reads as a short seq=
-uence
-> + * of named phases rather than one deeply nested block.
-> + */
-> +struct ttm_pool_alloc_iter {
-> +	/* Immutable for the duration of the allocation. */
-> +	struct ttm_pool *pool;
-> +	struct ttm_tt *tt;
-> +	const struct ttm_operation_ctx *ctx;
-> +	struct ttm_pool_alloc_state *alloc;
-> +	unsigned int beneficial_order;
-> +	gfp_t gfp_flags;
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/bridge: trilinear: dptx_hw_link_clock_recovery() skips max
+  vswing
+- [Low] drm/bridge: trilinear: unnecessary single-implementation
+  dptx_hw_ops vtable
+- [Low] drm/bridge: trilinear: dptx_hw_stream_misc() omits BT.709 bit in
+  MISC0
+--
+
+commit 3a1226e38ee04edc4132811d9716694adb22dd13
+Author: Luo Liu <Luo.Liu@cixtech.com>
+
+drm/bridge: trilinear: add the DPTX hardware layer
+
+This commit adds the register and PHY programming layer for the Trilinear
+DisplayPort transmitter, including AUX transfers, DPCD capability parsing,
+link training, and per-stream video and VSC SDP setup.
+
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.c b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.c
+> new file mode 100644
+> index 0000000000000..d16d4b68a6cdd
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.c
+
+[ ... ]
+
+> +	for (i =3D 0; i < max_tries; i++) {
+> +		ret =3D dptx_hw_link_vs_emph(hw, phy, lane_cnt);
+> +		if (ret)
+> +			return ret;
 > +
-> +	/* Mutated as the loop walks the orders. */
-> +	unsigned int order;
-> +	enum ttm_caching page_caching;
-> +	bool allow_pools;
-> +	struct page *p;
-
-Bit nitpicky, but I'd leave the struct page out of the iterator.
-Its value is temporary for an iteration, and each iteration overwrites
-the value with a new page.
-
-Then ttm_pool_iter_acquire_page returns the page directly, which we can use=
- to
-make the control flow a bit clearer.
-
-> +};
+> +		drm_dp_link_train_clock_recovery_delay(&hw->aux, hw->dpcd);
+> +		ret =3D drm_dp_dpcd_read_link_status(&hw->aux, link_status);
+> +		if (ret < 0)
+> +			return ret;
 > +
-> +/*
-> + * Acquire a single page for the current order, leaving it in @it->p (NU=
-LL on
-> + * failure). Tries a same-order pool page, then a fresh system allocatio=
-n.
-> + */
-> +static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+> +		train_done =3D drm_dp_clock_recovery_ok(link_status, lane_cnt);
+> +		if (train_done)
+> +			break;
+> +
+> +		memcpy(prev, hw->train_setting, lane_cnt);
+> +		dptx_hw_link_adjust_train(hw, lane_cnt, link_status);
+> +
+> +		if (dptx_hw_link_max_vswing_reached(hw->train_setting, lane_cnt))
+> +			break;
 
-static struct page *ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *=
-it)
+[Severity: High]
+Does dptx_hw_link_clock_recovery() abort before voltage swing level 3 is
+ever applied?
 
+When the sink requests level 3 on all active lanes,
+dptx_hw_link_adjust_train() sets DP_TRAIN_MAX_SWING_REACHED in
+hw->train_setting and the check breaks out before the next iteration's
+dptx_hw_link_vs_emph() programs it to the PHY and DPCD.
+
+Any link needing maximum voltage swing will therefore fail clock recovery
+with -EIO and either fail training or downshift unnecessarily.  Checking
+prev (or checking hw->train_setting before dptx_hw_link_adjust_train())
+would test level 3 before stopping.
+
+[ ... ]
+
+> +static void dptx_hw_stream_misc(struct dp_hw *hw, unsigned int stream_id,
+> +				enum dp_pixelformat format, u8 bpc,
+> +				bool vsc)
 > +{
-> +	struct ttm_pool_type *pt;
-
-	struct page *p;
+> +	u8 override_bpc;
+> +	u8 override =3D 0;
+> +	u8 misc1 =3D 0;
+> +	u8 misc0;
 > +
-> +	/* First, try to allocate a page from a pool if one exists. */
-> +	it->p =3D NULL;
-> +	pt =3D ttm_pool_select_type(it->pool, it->page_caching, it->order);
-> +	if (!it->p && pt && it->allow_pools)
-> +		it->p =3D ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
+> +	switch (format) {
+> +	case DP_PIXELFORMAT_YUV444:
+> +		misc0 =3D DPTX_STREAM_MISC0_COMP_FORMAT_YCRCB_444;
+> +		break;
+> +	case DP_PIXELFORMAT_YUV422:
+> +		misc0 =3D DPTX_STREAM_MISC0_COMP_FORMAT_YCRCB_422;
+> +		break;
 
-	if (pt && it->allow_pools) {
-		p =3D ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
-		if (p)
-			return p;
-	}
+[Severity: Low]
+Should dptx_hw_stream_misc() set MISC0 bit 4 (BT.709) for YCbCr formats
+when VSC SDP is not used?
 
-> +
-> +	/*
-> +	 * If that fails or previously failed, allocate from system. Note that
-> +	 * this also disallows additional pool allocations using write-back
-> +	 * cached pools of the same order.
-> +	 */
-> +	if (!it->p) {
-> +		it->page_caching =3D ttm_cached;
-> +		it->allow_pools =3D false;
-> +		it->p =3D ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
-> +					    it->ctx->beneficial_reclaim_backoff);
-> +	}
+DPTX_STREAM_MISC0_COMP_FORMAT_YCRCB_422 (5 << 1) leaves bit 4 cleared, so
+YCbCr 4:2:2 with DRM_MODE_COLORIMETRY_DEFAULT signals BT.601 in MSA MISC0.
+That contradicts dptx_hw_vsc_colorimetry(), which treats unspecified YCbCr
+as BT.709 for VSC SDP, causing a colorimetry mismatch on YCbCr 4:2:2 modes.
 
-	it->page_caching =3D ttm_cached;
-	it->allow_pools =3D false;
-	return ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
-				    it->ctx->beneficial_reclaim_backoff);
+Passing colorspace into dptx_hw_stream_misc() and setting BIT(4) for BT.709
+would keep MISC0 consistent with the VSC SDP path.
 
-Natalie
+[ ... ]
 
-> +}
-> +
-> +/*
-> + * The current order could not be satisfied. Lower it and retry, recordi=
-ng a
-> + * sub-optimal backing (so the driver can later re-defrag) when we drop =
-below
-> + * the beneficial order.
-> + *
-> + * Returns 0 to retry the (lowered) order, or a negative errno.
-> + */
-> +static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> +{
-> +	if (!it->order)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * Failing to allocate at the device's beneficial order means we are
-> +	 * about to back this object with a sub-optimal (smaller order) set of
-> +	 * pages. Record it so the driver can later try to defragment the object
-> +	 * back to beneficial order.
-> +	 */
-> +	if (it->beneficial_order && it->order =3D=3D it->beneficial_order)
-> +		it->tt->page_flags |=3D TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> +
-> +	it->order--;
-> +	it->page_caching =3D it->tt->caching;
-> +	it->allow_pools =3D true;
-> +
-> +	return 0;
-> +}
-> +
->  static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
->  			    const struct ttm_operation_ctx *ctx,
->  			    struct ttm_pool_alloc_state *alloc,
->  			    struct ttm_pool_tt_restore *restore)
->  {
-> -	const unsigned int beneficial_order =3D ttm_pool_beneficial_order(pool);
-> -	enum ttm_caching page_caching;
-> +	struct ttm_pool_alloc_iter it =3D {
-> +		.pool =3D pool,
-> +		.tt =3D tt,
-> +		.ctx =3D ctx,
-> +		.alloc =3D alloc,
-> +		.beneficial_order =3D ttm_pool_beneficial_order(pool),
-> +		.page_caching =3D tt->caching,
-> +		.allow_pools =3D true,
-> +	};
->  	gfp_t gfp_flags =3D GFP_USER;
->  	pgoff_t caching_divide;
-> -	unsigned int order;
-> -	bool allow_pools;
-> -	struct page *p;
->  	int r;
-> =20
->  	WARN_ON(!alloc->remaining_pages || ttm_tt_is_populated(tt));
-> @@ -835,59 +917,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, =
-struct ttm_tt *tt,
->  	else
->  		gfp_flags |=3D GFP_HIGHUSER;
-> =20
-> -	page_caching =3D tt->caching;
-> -	allow_pools =3D true;
-> -	for (order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-> -	     alloc->remaining_pages;
-> -	     order =3D ttm_pool_alloc_find_order(order, alloc)) {
-> -		struct ttm_pool_type *pt;
-> -
-> -		/* First, try to allocate a page from a pool if one exists. */
-> -		p =3D NULL;
-> -		pt =3D ttm_pool_select_type(pool, page_caching, order);
-> -		if (pt && allow_pools)
-> -			p =3D ttm_pool_type_take(pt, ttm_pool_nid(pool));
-> +	it.gfp_flags =3D gfp_flags;
-> =20
-> -		/*
-> -		 * If that fails or previously failed, allocate from system.
-> -		 * Note that this also disallows additional pool allocations using
-> -		 * write-back cached pools of the same order. Consider removing
-> -		 * that behaviour.
-> -		 */
-> -		if (!p) {
-> -			page_caching =3D ttm_cached;
-> -			allow_pools =3D false;
-> -			p =3D ttm_pool_alloc_page(pool, gfp_flags, order,
-> -						ctx->beneficial_reclaim_backoff);
-> -		}
-> -		/* If that fails, lower the order if possible and retry. */
-> -		if (!p) {
-> -			if (order) {
-> -				/*
-> -				 * Failing to allocate at the device's beneficial
-> -				 * order means we are about to back this object
-> -				 * with a sub-optimal (smaller order) set of
-> -				 * pages. Record it so the driver can later try to
-> -				 * defragment the object back to beneficial order.
-> -				 */
-> -				if (beneficial_order && order =3D=3D beneficial_order)
-> -					tt->page_flags |=3D
-> -						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> -				--order;
-> -				page_caching =3D tt->caching;
-> -				allow_pools =3D true;
-> -				continue;
-> -			}
-> -			r =3D -ENOMEM;
-> -			goto error_free_all;
-> +	for (it.order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-> +	     alloc->remaining_pages;
-> +	     it.order =3D ttm_pool_alloc_find_order(it.order, alloc)) {
-> +		/* Acquire a page (pool / system) for this order. */
-> +		ttm_pool_iter_acquire_page(&it);
-> +		if (!it.p) {
-> +			r =3D ttm_pool_iter_lower_order(&it);
-> +			if (r)
-> +				goto error_free_all;
-> +			continue;
->  		}
-> -		r =3D ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
-> -					    restore);
-> +
-> +		r =3D ttm_pool_page_allocated(pool, it.order, it.p,
-> +					    it.page_caching, alloc, restore);
->  		if (r)
->  			goto error_free_page;
-> =20
->  		if (ttm_pool_restore_valid(restore)) {
-> -			r =3D ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
-> +			r =3D ttm_pool_restore_commit(restore, tt->backup, ctx,
-> +						    alloc);
->  			if (r)
->  				goto error_free_all;
->  		}
-> @@ -903,7 +954,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
-ruct ttm_tt *tt,
->  	return 0;
-> =20
->  error_free_page:
-> -	ttm_pool_free_page(pool, page_caching, order, p, false);
-> +	ttm_pool_free_page(pool, it.page_caching, it.order, it.p, false);
-> =20
->  error_free_all:
->  	if (tt->restore)
->=20
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.h b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.h
+> new file mode 100644
+> index 0000000000000..420ef242a4f61
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.h
 
+[ ... ]
 
+> +struct dptx_hw_ops {
+> +	bool (*hpd_state)(struct dp_hw *hw);
+> +	bool (*sink_present)(struct dp_hw *hw);
 
+[Severity: Low]
+This isn't a bug, but is the 20-callback struct dptx_hw_ops indirection
+needed?
 
+There is only a single implementation (dptx_hw_ops in dptx_hw.c,
+unconditionally assigned in dptx_hw_init()) and struct dp_hw is already
+exposed in dptx_hw.h.  Declaring direct dptx_hw_*() functions in dptx_hw.h
+would avoid the boilerplate and indirect-call overhead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131053.3519=
+56-1-Luo.Liu@cixtech.com?part=3D2
