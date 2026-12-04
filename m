@@ -2,83 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A51B606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A4A606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=cMT3K5Y5
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UhHH6NkB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A9B31112ED9;
-	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2A5F4112ED9
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 11:06:48 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-48e20ed3b9dso767318f8f.2
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 03:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ffwll.ch; s=google; t=1796382407; x=1796987207; darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:mail-followup-to:message-id:subject:cc:to:from:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
- b=cMT3K5Y5G91fskX+3mJTB3IsrGJT2BqTaNW4IYfJnhSSNqip04X7QwX3TdOmfXGKsk
- IjIjchiShKTJdvJRtyfdN7bUXolCCgViO3Qda9B3lta/BETWfRD4+oAtNtLKKUy5mRD3
- BVvx0Q8bHsqeq/GOEBIRbEWi/xY3ojDk487K8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796382407; x=1796987207;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
- b=YY4Et2ZwrwE2IptNZ6TgrGLKbO8KS68jxBIxnFrEQ/10XyCgaG6XDi+Ri+vdRPtH/P
- 6RM9HlmvgdEI8rsTXIurA3+pWCUCqgD9lpcin8qF0iUqKdWpzLosk2RUPgq/GeFQ8Sh5
- oFvk+oxbMIZlI5mNuBlUe0QhJ93Zk4eprUJfbZ1O897SPgU6/0g7lUgwaOJJ+cywhs4k
- AAVih1ofwS3Kh5remc2x+LjTvKQqXkQYeSqBrQbsuEOgqZvZiLRz6mEd6meLbkV0rgkF
- ct3DUP9UhuvsU7+waaCP22tkOMvaWkWks/JJ6b1wlP45Eq1qHpFbcJLx0SgV+AtyWEdZ
- Uojw==
-X-Forwarded-Encrypted: i=1;
- AL+hErF+f7FMI4WdWnDGWhPx6WUjUF/BOz6l6EAS/7GonnJu+K3FZ5AVXfvbjtRML/Rd1PRc9aS0Iexb9es=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+URxu+ZpAXt9n7B4NOvnUMd160XNZKtGpXgDZ2ISRrHuVcEAda
- 6+u6Jh9RW7IyIKnpyXxW90svGTiRI4nnqwdND2nIgZXMTy3yF1+7QaRMrcFFCyHI+6Q=
-X-Gm-Gg: AZFdTZcKFCrwUBzJ7iEbIQy+XGyQ3pR6d+eCkhN9n4Ydy+9paGuzZuU3dGxdJfDWkiR
- 47dUkYHZKPuoLjGC4aCrrQ9TPCbBdPOc1ssBIbthg3jW6tNWuYY4mbrD1ijPhhN0rlpNWB25wQi
- rNtkq1JXnv69B9omRRmWEm+X4hDWOIpPhXy5vFSyVjC/ARM/5HhgRYEg2y3UthS78zyMLFK67+4
- eJnArNNNV7WPx4X6iZJugo/bqQ7WaliMwFCDZ2C/8W4ZLOmJZOdSkznQBvLIdNQCH7CX0hPlkSw
- YONtFd3txPL8Tak6TwtM5LnQY4CxEzXVjBi93VNBz7lYMn+fmqFLaYpDvqf7hp0+Q7nJssd4yEN
- rvQF2rpbBymdYyl/R7JA3adgVHxSgtPbI8O6aTM2c1ju8jPpj+LLyirpIXdbzO4JEL0VAg2fRiX
- i/ufwjkWtO2+r88yRy+bZNo9IhGTrwkB23gPYhRE/44A8zVQu4xfripbEoJZABshnxrB6lPrVDT
- ODI2MdnoMnpAjFOAwut7yxMPQYSyOiWpyx32vut6oCa7n0pgzNKthICTVpifiGwmFYTk8dGZ7qO
- 821M08O51Glh/VczhvbP2MYjPBuOjjF902L2Yjc=
-X-Received: by 2002:a05:600c:470a:b0:4bb:aa4f:c027 with SMTP id
- 5b1f17b1804b1-4bbeb603179mr33919285e9.0.1796382407177; 
- Fri, 04 Dec 2026 03:06:47 -0800 (PST)
-Received: from phenom.ffwll.local ([2a02:168:57f4:0:5485:d4b2:c087:b497])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea29f9fesm43087835e9.10.2026.12.04.03.06.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 03:06:46 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:06:44 +0100
-From: Simona Vetter <simona.vetter@ffwll.ch>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Subject: Re: [PATCH 2/2] CREDITS: Add Jani Nikula
-Message-ID: <axKexJFvaK6OG7Zl@phenom.ffwll.local>
-Mail-Followup-To: Jani Nikula <jani.nikula@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Dave Airlie <airlied@redhat.com>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
- <20261203204011.28738-2-jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4B2B210E4B2;
+	Fri,  4 Dec 2026 11:07:59 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE614112ED0
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 11:07:52 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 03B3EC026D7;
+ Fri,  4 Dec 2026 11:08:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 25F16603C4;
+ Fri,  4 Dec 2026 11:07:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 450F711EA18F3; Fri, 04 Dec 2026 12:07:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796382464; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding; bh=S5UvHN/j0C0rQhFmgUXtnoUoSM+OOsxiGHrq/FphHkg=;
+ b=UhHH6NkBFycjTYCyvNoNlVG76O+QbvQLkeldvPGTS5mPDCN4E0kEh9Cj365IvjAqhje94q
+ xPz+ca6JCOEsMh1uoG9Nb0PIV96Z5LLDhUQfI4ITnK38mobIPKppxYrstvGEwHOJCJ/EN4
+ w+k8zRRaQPhtLUqgjoI55VEk2VCEYFU4dy1UofbXILAMPTqBOtCF8gpLlcKbYMNIdENZZ5
+ OvX0flWt7V4epXofc/hT3eMCDvJ4qPkq/NsH60ONMdS2gdjwABn66XbaRKa8tNYmjr9lg9
+ 3AH0A93IBsPtO/iNFdCplFGr/JFiiOD+K5jekzK9Pq3rpE5AlNyfK/JEgVn+1g==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Date: Fri, 04 Dec 2026 12:07:36 +0100
+Subject: [PATCH] drm/probe-helper: reschedule output poll immediately if a
+ delayed event is pending
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Operating-System: Linux phenom 7.3.3+deb14-amd64 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-drm-output-poll-10s-fix-v1-1-46fa0816517b@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDswScRKr1K6qDraEWtCJikF8
+ e6Ndfk9eP8GylFY4VZtEPkjKn4tMJcK+tdznRhlKAZLtjGWahziG31OIScMflnQkOIoX+S6JR4
+ 75xxdobxD5DL/y/fHac3dzH06crDvP42rDJR7AAAA
+X-Change-ID: 20261204-drm-output-poll-10s-fix-e480efb33307
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Daniel Stone <daniels@collabora.com>, 
+ Marius Vlad <marius.vlad@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,57 +64,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:40:11PM +0200, Jani Nikula wrote:
-> As I move on from drm/i915 and Intel display maintainership, it's a good
-> time to add myself to CREDITS.
-> 
-> Cc: Dave Airlie <airlied@redhat.com>
-> Cc: Simona Vetter <simona.vetter@ffwll.ch>
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Before commit 9499d3bc41a2 ("drm: Send per-connector hotplug events"),
+output_poll_execute() used to always send connector hotplug events when
+mode_config.delayed_event == true (which was good), without taking
+mode_config.mutex (which was bad).
 
-Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+Since that commit, it always takes mode_config.mutex before checking
+mode_config.delayed_event (which is good, because delayed event needs to be
+read-and-updated) but at the cost of having to reschedule when the lock
+cannot be taken.
 
-Thanks a lot for all the work and care you poured into this, really
-appreciated working together with you over the past more than a decade!
+So now a delayed event could be missed for up to DRM_OUTPUT_POLL_PERIOD,
+i.e. 10 seconds. This happens frequently (10~20% of the cases in my tests)
+when writing the 'status' sysfs attribute, as in:
 
-And all the best for your next endeavour, wherever that may lead you!
+  echo on  >/sys/class/drm/card*/status
+  #or
+  echo off >/sys/class/drm/card*/status
 
-Cheers, Sima
+This is because:
 
-> ---
->  CREDITS | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/CREDITS b/CREDITS
-> index 226a71e45edc..dd5a1028cda8 100644
-> --- a/CREDITS
-> +++ b/CREDITS
-> @@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
->  S: Reston, Virginia 20191
->  S: USA
->  
-> +N: Jani Nikula
-> +E: jani@nikula.dev
-> +D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-> +D: drm/i915 and Intel display maintainer 2014-2026
-> +D: drm-misc maintainer 2016-2017
-> +S: Finland
-> +
->  N: Sekhar Nori
->  E: nori.sekhar@gmail.com
->  D: Maintainer of Texas Instruments DaVinci machine support, contributor
-> -- 
-> 2.47.3
-> 
+  CPU0                                   CPU1
 
--- 
-Simona Vetter
-Software Engineer
-http://blog.ffwll.ch
+  status_store() in drm_sysfs.c:
+   * takes mode_config.mutex
+   * calls connector->funcs->fill_modes()
+   .   -> drm_helper_probe_single_connector_modes()
+   .      -> dev->mode_config.delayed_event = true
+   .      -> mod_delayed_work() // with zero delay
+   .                    `-> wakes -----> output_poll_execute()
+   .                                     -> tries taking mode_config.mutex
+   * releases mode_config.mutex
+
+The CPU1 code sometimes runs before mode_config.mutex is released, and in
+that case output_poll_execute() reschedules 10 seconds later. When this
+happens, a display or panel will react exactly 10 seconds later.
+
+Avoid the 10 seconds delay by rescheduling almost immediately when a
+delayed event is known to be present, so it will be picked up very soon.
+
+Fixes: 9499d3bc41a2 ("drm: Send per-connector hotplug events")
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+---
+ drivers/gpu/drm/drm_probe_helper.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
+index 856b40fdaac4..fb93ae6f70e9 100644
+--- a/drivers/gpu/drm/drm_probe_helper.c
++++ b/drivers/gpu/drm/drm_probe_helper.c
+@@ -797,7 +797,13 @@ static void output_poll_execute(struct work_struct *work)
+ 	}
+ 
+ 	if (!mutex_trylock(&dev->mode_config.mutex)) {
+-		schedule_delayed_work(delayed_work, DRM_OUTPUT_POLL_PERIOD);
++		/*
++		 * Cannot get the lock: reschedule after the default
++		 * interval, or "very soon" if a delayed event is pending
++		 */
++		schedule_delayed_work(delayed_work,
++				      dev->mode_config.delayed_event ?
++				      msecs_to_jiffies(10) : DRM_OUTPUT_POLL_PERIOD);
+ 		return;
+ 	}
+ 
+
+---
+base-commit: ae720e1e682846a3c23ba572d96a38f46709bef0
+change-id: 20261204-drm-output-poll-10s-fix-e480efb33307
+
+Best regards,
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
