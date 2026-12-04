@@ -2,92 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D91E606A333
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8F5606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D4QEVvb6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPYCU7Z6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E45FD10FC31;
-	Tue,  8 Dec 2026 15:44:18 +0000 (UTC)
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
- [209.85.221.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39DD710EA1A
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:38:18 +0000 (UTC)
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-490d59c3edaso2163473f8f.1
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:38:18 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C36010FC32;
+	Tue,  8 Dec 2026 15:44:19 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 54B8610E304
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:11:04 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-492690dd5daso1089601f8f.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:11:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650696;
- x=1797255496; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=h8lSiLXtXZ1pZqJZBadUPNSQr+zfDoCDjw/Y8Qu2swI=;
- b=D4QEVvb6LwYICofTm7OpaEFO+bBNXTRPOnnBe2wxQEF0NC4w1Tc9bZdOk41JI9MfVf
- g7r3mvGDLNFGJnaaLuRyfMFeAWdC1pM6ad3cJcvx24uikVNXVtxwRiDevS0vbtyTh0LZ
- 1CR+c2dYN41HkP2UOzpmYf9KfRHAJjWvdfw321m2kk6gnwHBan10M/c72/rEUKgWglbL
- tfKmP59pzktUQV1UuAqIj63Ax5hrivOYkNlt/UxX2d+xVa/LFeJl7jqwcfcU7LhHNse1
- iqHEnyzFJpwfeL+PiWXRIOLm8VaU4fpy0FJYPqAUuNQXtdX4e2pwOLqpc+v2Vdo187LW
- d3PA==
+ d=gmail.com; s=20260707; t=1796425862; x=1797030662; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ib9K51/2qrxf7Q4yv7l8DJayg6DdXjkDFPpX4w4dvb8=;
+ b=lPYCU7Z6L5HmR5IM+gPv24w/D2jpKwcj8lvAfUJcR885bhX7FSFvPov4I5T6akSGJh
+ j2BhP6Q6hAptXJ6IHlpTQqc4sSzl0tvMvOcjw7wB/GEiGQaswE4tGLuxPEDA03g+dVaV
+ zTWKuLXJgmUN6YP/uff7GR72k0sEyQ4tvQjDvOqxpCtJxj9TH+Fj2hID34/IpCoq2sil
+ x0sdkJqxJBxbDWHF7EkJHoahuSJlTnl1lr3TEWalTu+oqHQot03CaBDFPKuIvKLz62Ta
+ 4+QujRiLBA1NvGuWrA+whNjK7uTehk+OXOMnkMvYBGBTYNfCcNNHIhU6NhYRau3S3ONf
+ jjEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796650696; x=1797255496;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=h8lSiLXtXZ1pZqJZBadUPNSQr+zfDoCDjw/Y8Qu2swI=;
- b=H7FRRW7nZjNx/W3VBv6DhoWuIpAX1KMqoJn6oIs+JHmKhT1m4Xdjwa4HQnvYe8I8SU
- Ymz6RSWznE+EHNXq/kOznO25RDbFRbjn5x4fu3G2eWFy+PALM2rBp47FGZGhTult4GBq
- 1J/GGRmdjez3naAFVfVLv3e7tEQZstN5aW34DMGbK3/6X/iJE0ZcEGdwJbxkCayVnf68
- qYhTvo9ak1vUSD1Doz1U75VnicCgJKjb0xsUWkhVFAoUZ+OWhXVgUH5DQsHTJRRQVUOQ
- zT9anBwun91rzF1bTUsbyIfGRi8xApBd0NE1r2u5+9dpb5OdY33CZsdwGq0iIEN07who
- e/dQ==
+ d=1e100.net; s=20260707; t=1796425862; x=1797030662;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ib9K51/2qrxf7Q4yv7l8DJayg6DdXjkDFPpX4w4dvb8=;
+ b=gomf5IYnWcv6BbYi4+CRBsE6gda92BDbrbgFrN0vjrzPadEHxJOvpU8iElli2bV1AX
+ BqAjTnzNv4dE4j1FXlZYq3Bsy9a4BQcmsopXpLdFzVb4HVIug8yAUc06G9H+KxvHKGLb
+ vreiiyywjfQNPMBkMeAF9bDV4FNQoqbzE6QXhEDyRTP/teJAzWBbFKcz7ZQB4M2HKj6W
+ 6vyR08oMyF71NxKFid111/EgVJ3XzZ08AhVSht75urH8aKCYDXNcaxIJvhZLC7+nO8gE
+ qMCWWP3cXkzCsorCuCtWymssrxSiPcdqi+CYeOSGk/j6WTjo4SNeOpc70l7bhkWGtHHx
+ 1ujg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEkparGp+j8gwjzWwzQgNbjDCHowW2xB5O0EEx1Y0QgjALu1/SgM9mVsWmokTpEYGNUfYw/d/Y3Ldg=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEniBs5ADOdPs2JA+v3ECjNBYtRY1bUT/3NqbwV840QTzSkkep2
- 4ASlXhLuQz0+g2WsEisXGeSW+Nw1Kbuep5NVZusGzQMoM+Vw28S0eUFzjk2IhbdVnf0=
-X-Gm-Gg: AZFdTZcDvw4OxYE9vs3SGeVEvaA9b1Xh5N9U7bAhVNle9qUpMA7EbpPy/7FZxF+pHd0
- LVrnKPkD+F3OkfRSc5DrdLUwxJ9f/8ftNdT3S22a90jooCgiNW46ecUF6x1CAeXz5BNYdmzSgR+
- ur9+GZrOeTqJ0kyZCYIMJLqF1A9lXbXh7HlGKTrXMDp5EG/ehwdnHqE8jbck7WlIXthvkHhcDHO
- IzL4EzOhYY1uTvEb/vaccC36B6zUSGDPZAQtB9pckFuVTs7f89eEs6XrzRbK9SICKHh9oo9+QZu
- YttDqmkZDsaUFcKlhasdj46d8cl3c6kr2pkT4SF2lrBZGdy2wyCbMjV5HDSECtsoDKuYBwW0yXz
- xhnwZE8OMfG7SZ8WWT6WB1dMSMP/G3A4EgJ2tXkRYTOuF0DaJX5Bl0fPH1nGvquRlnKc7Gg6C0W
- nx57duIBTBLjRPZCBQ7brE/RmrieZOQcHlE7nznkcujhxydikJo1YAEsiWEypoFo9/i60d5j7/f
- lq2wg4lEWQWF1bbF84UhqadL4LXFvCI2dLLuV776ZgLAnXq7GLHGUOK4t08Ue38YBko/PBLx9EY
- IPho09EYxnXPxFUuP6Yq1dtYdP9PD0M=
-X-Received: by 2002:adf:ea41:0:b0:491:e477:6820 with SMTP id
- ffacd0b85a97d-4d1eb5ed0f4mr16519162f8f.20.1796650696617; 
- Mon, 07 Dec 2026 05:38:16 -0800 (PST)
-Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.14
+ AL+hErGA3eVDybMaz7mi+ou41ydPNqATI+iqYKEL1B/XQlKi6eR8mQL7vfmAB2b7QB411fA2GL/Gwnuh6ZU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE0Ljysuvtilz+uKMb6Tdiot69k+9ZD84wo8/L8pnO2QJi+q1Yd
+ LuRare7Euee5BYhrjz5g9cBa+dEa3zCYHawmtQ0UxgK6YoN8eFkLA3Jl
+X-Gm-Gg: AZFdTZeCicfOXj0bmOpMqrfraEVuRFuOWy0CB/d/hUHSxeNKFr8zMqegQoFQKD021Ki
+ SHy1Bu7qRdg2GkIToel1JJn3NQi8J0tBQE7oZwt2MwDNpOxQfEtm46VEuL8C0jBtNJYfzAVldy+
+ EBTKPbm3FhOC9e9yVQ7pXqH3JgLT3W6omM3xcn5r7HKR5DDhnWK1JPrpRljtK/ffPgoqjf0lSt0
+ i6/aFXcuck2cqJUys1gYrpDVF73pyE+MQPEtyCvAx2bEpSgN1z295v1AQHywQ+bGFwkmo+tMIis
+ yW+diL8buQyH9f0Zai9ZrrVIwTDbsQw3b1RLRdaXBpwPsLKhNQozsTEFfoq4vPMLtbz1czffrbp
+ cRjEuiRCo5p4njTTiH/Vxc1rLbX2RV9g5eBz+KeWq/l3KbEndRp5vbLHeVHGm7y9QgXqx/75fkU
+ 1fD7c2ubbd8ISOglqpsgY67kbMIWu2vsDyCfmLRDziwZtQnPYzFla8aGm4yd3sVHQFZNjJWNWSF
+ m78pZ0EKATrxcLhmGfl3Wac19TMqx/Dbb8eVyvbUgD8unE2kVRri7uoqtkSeO8Pf1SmYVw4CrlO
+ LAPBPsPKPa5s1XFyiMNbHS59UqTIpZLdQlagz//KRbXVMI1uAP+NcSu4HcFDmVtgKFD18OR0cK5
+ 1
+X-Received: by 2002:a5d:5888:0:b0:4ad:d65:aaf9 with SMTP id
+ ffacd0b85a97d-4d1ecde3293mr6458783f8f.56.1796425862407; 
+ Fri, 04 Dec 2026 15:11:02 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
+ [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d17302b0c9sm7707857f8f.28.2026.12.04.15.10.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 05:38:16 -0800 (PST)
-From: Matt Fleming <matt@readmodwrite.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>,
- Andrey Konovalov <andreyknvl@gmail.com>,
- Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>,
- Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>,
- Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org,
- kernel-team@cloudflare.com
-Subject: [PATCH v5 03/10] mm/kmemleak: use stack_depot_fetch_into() for leak
- reports
-Date: Mon,  7 Dec 2026 13:38:00 +0000
-Message-ID: <20261207133807.3175503-4-matt@readmodwrite.com>
+ Fri, 04 Dec 2026 15:11:01 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] drm/msm/gem: defer shared GPU VM teardown until last
+ VMA user
+Date: Sat,  5 Dec 2026 02:10:56 +0300
+Message-ID: <20261204231058.699120-1-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
-References: <20261207133807.3175503-1-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -103,49 +90,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,
+	HK_RANDOM_FROM,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Caleb Kan <ckan@cloudflare.com>
+On GPUs without per-process pagetables (a2xx-a5xx), all contexts share
+priv->gpu->vm, so tearing down the GPU VMA in msm_gem_close() breaks
+other users of a shared/imported buffer.
 
-kmemleak stores allocation backtraces as persistent stack depot handles.
-With compressed frames, stack_depot_fetch() cannot return a pointer
-to unsigned long stack-record entries, so leak reports would omit the
-saved backtrace.
+Patch 1 defers the shared priv->gpu->vm teardown to msm_gem_vma_put()
+using explicit msm_gem_lock()/msm_gem_unlock() so it backports cleanly
+to stable kernels.  Patch 2 converts has_vma() to guard(gem_lock) on
+msm-next.
 
-Use stack_depot_fetch_into() with a MAX_TRACE-sized local array before
-formatting the report. MAX_TRACE matches the save-side limit, so every
-valid kmemleak trace fits without truncation. Preserve frame order and the
-existing report format.
+Changes in v4 (addressing Rob Clark's review):
+- Patch 1: use drm_gpuvm_bo_find()/drm_gpuvm_bo_put() in has_vma()
+  instead of open-coding the drm_gem_for_each_gpuvm_bo() loop.
+- Patch 2: add follow-up patch converting has_vma() to guard(gem_lock)
+  so Patch 1 stays easy to backport to stable trees.
 
-Signed-off-by: Caleb Kan <ckan@cloudflare.com>
-[mfleming: reworded for compressed frames]
-Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
----
- mm/kmemleak.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v3:
+- Use msm_gem_lock()/msm_gem_unlock() in has_vma() instead of
+  guard(gem_lock) so the fix builds on v7.4/stable trees as well.
+- Fix the commit subject in the Fixes: trailer.
 
-diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-index 20c0eb41c873..61ff4a10ce11 100644
---- a/mm/kmemleak.c
-+++ b/mm/kmemleak.c
-@@ -378,10 +378,10 @@ static void __print_unreferenced(struct seq_file *seq,
- 				 bool hex_dump)
- {
- 	int i;
--	unsigned long *entries;
-+	unsigned long entries[MAX_TRACE];
- 	unsigned int nr_entries;
- 
--	nr_entries = stack_depot_fetch(object->trace_handle, &entries);
-+	nr_entries = stack_depot_fetch_into(object->trace_handle, entries, ARRAY_SIZE(entries));
- 	warn_or_seq_printf(seq, "unreferenced object%s 0x%08lx (size %zu):\n",
- 			   __object_type_str(object),
- 			   object->pointer, object->size);
+Changes in v2:
+- Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
+  under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and
+  priv->kms->vm.
+- Re-check dma_resv_test_signaled() under the lock and loop on an ABA
+  vma_get/submit/vma_put cycle.
+
+Link: https://lore.kernel.org/linux-arm-msm/20261129090012.183245-1-vlwwwwww@gmail.com/ [v3]
+
+Vladimir Bely (2):
+  drm/msm/gem: defer shared GPU VM teardown until last VMA user
+  drm/msm/gem: use guard(gem_lock) in has_vma()
+
+ drivers/gpu/drm/msm/msm_gem.c | 58 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 57 insertions(+), 1 deletion(-)
+
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
 2.43.0
 
