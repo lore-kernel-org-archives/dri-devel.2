@@ -2,48 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6B5606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:45:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8511B606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRGpsVV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am6OQl0j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6187F1130AC;
-	Fri,  4 Dec 2026 17:45:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F5AE1130AC
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:45:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F104810EB8B;
+	Fri,  4 Dec 2026 17:45:46 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 89E511130CA
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:45:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BEC6F61406;
- Fri,  4 Dec 2026 17:45:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47231F0093B;
- Fri,  4 Dec 2026 17:45:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 35E35405CD;
+ Fri,  4 Dec 2026 17:45:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DDF1F00936;
+ Fri,  4 Dec 2026 17:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796406315;
- bh=gE+eiW7miPUaE/VN672cVOznyDXp1y0HkR4/quM21yg=;
+ s=k20260515; t=1796406340;
+ bh=aQt5abgyH8WNnDVUlusZCDqKTF9fIIRMqDOH5nNhUV8=;
  h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=NzRGpsVV1w9Oj1myHOh+xxQzLD99nWTKo1myoHh2DPUFRWpjX5Zg6Tqy1hR446pHt
- BvmofMSDkpmuu24yrAq6NCtIWeMLdeXvd2l2+E4DdQvCg9FqvaHB7zNgql07Mgvxrw
- JjLurBuAwOMZEew4699pNS2uC50Fh3ScnNpuQcwx7YWrZFudJDQKXVXppWBM7cNvwT
- 7zjllqlpxcQ5/dyXNcGODGyU9E8LPLwFADMGyV748GAHGTyYhUOgHLp4q6FdxuLHUe
- hoYItl3YJ92kM6MXpv5hOOmZwd+xcvIaG40K9z70froYKc5s/S2n8Et86C0TEOtkZf
- YVdxczwt27vcg==
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:45:11 +0100
-Message-Id: <DNC4W2KYFG3Z.88YJ1SFR43S2@kernel.org>
-Subject: Re: [PATCH] rust: gpu: buddy: tie allocations to the allocator
- lifetime
-Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-To: <acourbot@nvidia.com>, <aliceryhl@google.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <lossin@kernel.org>, <gary@garyguo.net>,
- <ecourtney@nvidia.com>, <jhubbard@nvidia.com>, <matthew.auld@intel.com>,
- <arunpravin.paneerselvam@amd.com>, <joelagnelf@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
+ b=Am6OQl0jcH8AXDE0g9PM4SwBppPspKh9FaRGmcqtZL0O1z96LZd6zlG5i7MzZ8kDK
+ ReCc2iVj33KHSo+KGNkWk3ZAcBLrL2C7C7475G/rtbVhDJOVk9WA6q+X1NK1sTXfND
+ 9UXElm3AP52fXwZR1Fn185GwJmYeP5vdS1XzuLqEG6VchkqW/VJc+Rmu3M2Ki/+m71
+ iPl7uOG0lfCDveUt7sFMw/AXnqLBlBvtiDkvZzMFLPiIkCjQdRsF5UjsYDZqPMEJqN
+ ER5cN8NiQVyIOPXBCUje4o6DZsWkQCDgzVM1StPUqE1p1/qGC7XP4YbDWAb71V4vwx
+ xKMxXcJTJYYlw==
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-References: <20261126221108.3768637-1-dakr@kernel.org>
-In-Reply-To: <20261126221108.3768637-1-dakr@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:45:30 +0100
+Message-Id: <DNC4WB7EUNA0.NHDQS5U5LL9N@kernel.org>
+Subject: Re: [PATCH v6 14/34] gpu: nova-core: mm: add SharedGpuMm
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,15 +74,22 @@ X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Nov 26, 2026 at 11:11 PM CET, Danilo Krummrich wrote:
-> Let the allocator's lifetime constrain the lifetime of its allocations,
-> rather than having allocations keep the allocator alive through
-> reference counting.
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
+> +#[pin_data]
+> +pub(crate) struct SharedGpuMm<'gpu>
+> +where
+> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
+ains covariant.
+> +    exists<'res>: 'gpu,
+> +{
+> +    #[pin]
+> +    #[uses('res: invariant)]
+> +    inner: Mutex<GpuMm<'res>>,
+> +}
 
-While this is accurate (and I hate to have it backwards), after doing some
-investigation, there can be a real implementation cost of adding this lifet=
-ime.
+As mentioned previously this will eventually violated DMA fence rules.
 
-Given that this is self-contained though, I think it is better to keep it a=
-s-is;
-the practical benefits are minor.
+Rebasing on latest drm-rust-next, this shouldn't be needed anymore, as I ad=
+ded
+more granular locking to the inner fields of GpuMm.
