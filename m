@@ -2,56 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4945606A32F
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032A1606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=131F4hZN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owNHFUM3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8518112E26;
-	Fri,  4 Dec 2026 09:21:19 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 407F0112E04
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
- Reply-To:Content-ID:Content-Description;
- bh=1W+JD2HIJ6pQh3Hw/OLun3O/1KSqJTCuYRpjEBg2wSI=; t=1796376072; x=1797585672; 
- b=131F4hZNW0Ui7sb4xYx9XN/JV768MPVhYAl59iH+YtoRYmGYPWrK8DWnER/xVgJzUgSvWy5mXMi
- MlqKSmdz0lwahNcq3EoRmSjRj9Kd/wYiXVXsywBCxh7zZKUngcVC1+7P6YgoL7fQDeiQXdgySDdR6
- oqD5eQtKugs9XxjQogniQr2b22QH1oszf4kzkkipau6uxtO93ouxBg8e9ZvayCXqhGAxt2acOXDvV
- iQREnJWo83kqNow8QMKsp/O0XkBq0iIJKSlSrFbYm4CpdDeCJE65XR9OiIw6PtjxsCwt0YqoN+cP8
- HT+Fhz3htPiJTavlqnHua1ta2K340kqAuS+w==;
-Date: Fri, 4 Dec 2026 10:20:52 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov
- <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
- <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, "Christoph Niedermaier"
- <cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, "Tomi Valkeinen"
- <tomi.valkeinen@ideasonboard.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <devicetree@vger.kernel.org>, <kernel@dh-electronics.com>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>
-Subject: Re: [PATCH v2 2/2] ARM: dts: st: stm32mp15xx-dhsom: fix bridge
- reset polarity
-Message-ID: <20261204102052.4378de32@kemnade.info>
-In-Reply-To: <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
-References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
- <20261125-tc3-reset-v2-2-32eefcaf1460@kemnade.info>
- <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4FF7D112E2F;
+	Fri,  4 Dec 2026 09:22:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C480112E04
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:22:41 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4940E436D5;
+ Fri,  4 Dec 2026 09:22:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD5B1F000C2;
+ Fri,  4 Dec 2026 09:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796376161;
+ bh=t8XM+gTjmN94L7+2rojJlCOvkfqOEWdRLdQZ23pUgck=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=owNHFUM3J5Fggkd8o8pZO1yEkJ8sNmGA6XS8QxZuSSOhxBepHnA8nsi5JeD/elrse
+ /xjIezhcKVVRP13R+KaLwJxTZCIt9CnGaTCWLPQH2X823NaYeokBqW/AkSiR02rwPZ
+ isEuXkqPS6+0uv5x/4WNCgc5VSkaBz1fRBayMfFrHIiAu4vtJE946t4QtC+4UlwNqU
+ dKXPJswsoGqoidrmRw+XB2j3X4z/m7yIItTyCDJyL8828Su7hllGsQoMaCi+GaW+oJ
+ sq1rrbYFuZ0v9ZtNPtJLkoPJ+cTS3U+HfEQ+ZVLvZ+w3FUgba+sspmNhSBAnHPbhYb
+ 48qjuf7fMQI8A==
+Message-ID: <sashiko-outbox-249497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] fbdev: udlfb: drop stale shadow buffer when the
+ framebuffer grows
+To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261204090457.7130-2-25031212351@stu.xidian.edu.cn>
+References: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
+ <20261204090457.7130-2-25031212351@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:22:40 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,69 +49,102 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, 4 Dec 2026 09:15:42 +0100
-Alexandre TORGUE <alexandre.torgue@foss.st.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] fbdev: udlfb: unsynchronized backing_buffer clear races with
+  render_hline()
+- [Medium] fbdev: udlfb: dlfb_deferred_vfree() on OOM path leaks or pins
+  shadow buffer
+--
 
-> Hi Andreas
-> 
-> On 11/25/26 12:37, Andreas Kemnade wrote:
-> > Reset is active low. It is apparently set to active high to work around
-> > a driver bug but not to indicate an additional inverter in the signal
-> > path. Correcly describe the hardware.
-> > 
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> > ---
-> >   arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi | 2 +-
-> >   1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
-> > index 518c269a1dba1..6342a6e757c12 100644
-> > --- a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
-> > +++ b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
-> > @@ -35,7 +35,7 @@ &dsi {
-> >   	bridge@0 {
-> >   		compatible = "toshiba,tc358762";
-> >   		reg = <0>;
-> > -		reset-gpios = <&attiny 0 GPIO_ACTIVE_HIGH>;
-> > +		reset-gpios = <&attiny 0 GPIO_ACTIVE_LOW>;
-> >   		vddc-supply = <&attiny>;
-> >   		status = "okay";
-> >   
-> >   
-> 
-> What are the changes since v1 ? As Sashiko mentions, it looks like a fix.
-> 
-This patch is unchanged.
+commit 8f1d574fcc8d77dc56b4c4144bf3b2dcaee63c24
+Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-The issues Sashiko had with v1 went away by changes in Patch 1,
-Patch 1 causes the gpio framework to fixup broken hw descriptions
-so the bridge driver can use it correctly.
+fbdev: udlfb: drop stale shadow buffer when the framebuffer grows
 
-If Patch 2 is applied without patch 1, things will break. If there
-is another user of the hardware description with a correctly
-behaving driver, it will fix things.
+This commit drops dlfb->backing_buffer via dlfb_deferred_vfree() and clears
+it to NULL in dlfb_realloc_framebuffer() when a new shadow buffer is not
+allocated.
 
-So Patch 2 should rather go into v7.6 or through the same branch as
-v1.
+> diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
+> index 8b7b4bdac4fbf..917bcef4bb695 100644
+> --- a/drivers/video/fbdev/udlfb.c
+> +++ b/drivers/video/fbdev/udlfb.c
+> @@ -1248,10 +1248,18 @@ static int dlfb_realloc_framebuffer(struct dlfb_d=
+ata *dlfb, struct fb_info *info
+>  		 */
+>  		if (shadow)
+>  			new_back =3D vzalloc(new_len);
+> -		if (!new_back)
+> +		if (!new_back) {
+>  			dev_info(info->dev,
+>  				 "No shadow/backing buffer allocated\n");
+> -		else {
+> +			/*
+> +			 * The old shadow buffer is smaller than the new
+> +			 * framebuffer and can no longer be used for comparing.
+> +			 */
+> +			if (dlfb->backing_buffer) {
+> +				dlfb_deferred_vfree(dlfb, dlfb->backing_buffer);
+> +				dlfb->backing_buffer =3D NULL;
+> +			}
 
-Fixes tag would be:
-Fixes: 77a5fde00b9a8 ("ARM: dts: stm32: Add DT overlays for DH STM32MP13xx/STM32MP15xx DHSOM")
+[Severity: High]
+Can clearing dlfb->backing_buffer without holding dlfb->render_mutex race
+with dlfb_render_hline() and cause a NULL pointer dereference?
 
-Arguments pro Fixes tag:
-- from a point of view of a hardware description provider, it is
-  an important fix
+dlfb_realloc_framebuffer() runs without dlfb->render_mutex, while
+dlfb_damage_work() -> dlfb_handle_damage() -> dlfb_render_hline() runs
+under dlfb->render_mutex without info->lock.  dlfb_render_hline() reads
+dlfb->backing_buffer twice without caching it:
 
-Contra Fixes:
-- does not fix a practical problem using the linux kernel.
+CPU0                            CPU1
+fb_set_var()
+  dlfb_ops_set_par()
+    dlfb_realloc_framebuffer()
+                                dlfb_damage_work()
+                                  dlfb_handle_damage()
+                                    mutex_lock(&dlfb->render_mutex)
+                                    dlfb_render_hline()
+                                      if (dlfb->backing_buffer)
+      dlfb->backing_buffer =3D NULL
+                                      back_start =3D dlfb->backing_buffer
+                                                   + byte_offset
+                                      dlfb_trim_hline(back_start, ...)
+                                        <-- NULL+offset dereference
 
-Regards,
-Andreas
+There is also an out-of-bounds window before dlfb->backing_buffer is
+updated: fb_set_var() publishes the larger info->var and
+dlfb_realloc_framebuffer() updates info->fix.smem_len before sleeping in
+vzalloc(), so concurrent rendering can still index past the smaller buffer.
+
+Updating the buffer pointers under dlfb->render_mutex (nested inside
+info->lock, matching dlfb_ops_set_par()) would close both races.
+
+[Severity: Medium]
+Can calling dlfb_deferred_vfree() here leak the old dlfb->backing_buffer
+under memory pressure?
+
+dlfb_deferred_vfree() allocates a tracking struct with kmalloc_obj() and
+returns silently on failure.  When !new_back is reached because vzalloc()
+failed under memory pressure, kmalloc_obj() can fail too, permanently
+leaking the old shadow buffer once dlfb->backing_buffer is cleared.
+
+Even when kmalloc_obj() succeeds, deferring vfree() keeps the unused
+shadow buffer pinned until device teardown.  Unlike info->screen_buffer,
+dlfb->backing_buffer is driver-internal, so synchronizing the swap with
+dlfb->render_mutex allows freeing it directly with vfree() after unlocking.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204090457.7130=
+-1-25031212351@stu.xidian.edu.cn?part=3D1
