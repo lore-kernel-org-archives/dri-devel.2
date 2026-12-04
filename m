@@ -2,91 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1250606A687
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 18:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5833B606C70D
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 18:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4KxcFVt
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1gJueQhP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2515310EC42;
-	Fri,  4 Dec 2026 18:01:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9DDD1130F1
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2CF2C62C8A;
- Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66EB1F00A17;
- Fri,  4 Dec 2026 18:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796407266;
- bh=/jtJ2CbTUU0dVA2/VzuO4NEsj7OA503FL/8hHSTNXgA=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=U4KxcFVthr/Mv2x7H8FzyL/p5r89XEgJpNGnO+9yTbE98BUGEqwNXmHnpLCxtkNXj
- ShPmt8zQ4C+D7MueUo+XblLa1heYAFgNJJSaZOTcONM1/klVE/VZyRQQuYvrnQTEBt
- bOFm1GqRkutyA2PkCZBY6UaY8aOpGLWUndiNvuifes9e6sEI7T7XD2QUD68pDI8gZU
- Y1L0p61YGVXBG3AiugkPooq4MheqHbFNgrTUY76HelcEC4ZUiNL+OkJ/Up8CllnrBt
- tVZr6siBaPEpOPhGk0SzaXp+uiUi9353oPIfoJC9ufF1Kyq/OIUinZtmzSbETA3qe9
- XqaMWiTKinBKQ==
-Date: Fri, 4 Dec 2026 18:00:53 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
- Alex Deucher <alexander.deucher@amd.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Alistair Popple <apopple@nvidia.com>, Aric Cyr <Aric.Cyr@amd.com>,
- Arnd Bergmann <arnd@arndb.de>, Badal Nilawar <badal.nilawar@intel.com>,
- Bob Zhou <Bob.Zhou@amd.com>, Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Christoph Berliner <caberliner@gmail.com>,
- Conor Dooley <conor.dooley@microchip.com>,
- Daniel Charles <daniel.charles@intel.com>,
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- Davey Hughes <davidralphhughes@gmail.com>,
- David Rosca <david.rosca@amd.com>,
- Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
- Hugo Sales <hugo@hsal.es>, Ivan Lipski <ivan.lipski@amd.com>,
- James Lin <pinglei.lin@amd.com>, Jason Gunthorpe <jgg@nvidia.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jia Wang <wangjia@ultrarisc.com>,
- Jing Zhou <Jing.Zhou@amd.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Jouni =?iso-8859-1?Q?H=F6gander?= <jouni.hogander@intel.com>,
- Karthik Poosa <karthik.poosa@intel.com>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <dev@lankhorst.se>,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Matt Roper <matthew.d.roper@intel.com>,
- "Michael J. Ruhl" <michael.j.ruhl@intel.com>,
- Michal Wajdeczko <michal.wajdeczko@intel.com>,
- Mika Kahola <mika.kahola@intel.com>, Mina Almasry <almasrymina@google.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Osama Abdelkader <osama.abdelkader@gmail.com>,
- Piotr =?iso-8859-1?Q?Pi=F3rkowski?= <piotr.piorkowski@intel.com>,
- Raag Jadav <raag.jadav@intel.com>, Ray Wu <ray.wu@amd.com>,
- Riana Tauro <riana.tauro@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
- Stefan Ghetu <stefan.ghetu@nxp.com>,
- Stuart Summers <stuart.summers@intel.com>,
- Tejas Upadhyay <tejas.upadhyay@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
- Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
- Wayne Lin <Wayne.Lin@amd.com>, Zongyao Bai <zongyao.bai@intel.com>
-Subject: Re: linux-next: manual merge of the drm tree with the drm-fixes tree
-Message-ID: <0507f219-5236-4f59-8c69-00b53c376def@sirena.org.uk>
-References: <axLeo2bwFDarD6Wd@sirena.org.uk>
- <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C897110EC5E;
+	Fri,  4 Dec 2026 18:05:48 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3179310E16B
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 18:05:42 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 8C44F1A195C;
+ Fri,  4 Dec 2026 18:05:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6239F603C4;
+ Fri,  4 Dec 2026 18:05:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 6516511EA1830; Fri, 04 Dec 2026 19:05:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796407535; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=5140Ew8jUrncCWfAjP3mvPoO+8Uy+f959UX8Y4z9Sfk=;
+ b=1gJueQhP+V1gIlOcBkGGH+I+uNjuFcTuOKRffNdcAN0Eek3nspkGkTbAGMpjVayejTJm0J
+ 2s2mLbF3QyMerpSaa+YEhAggKVrZCGw+MKU0RCrMjfbNKnM0XCtTRs3rjyGOMwqY1XaedM
+ PclTpkHxyl2fDhrnZ2TmWCETmWkN8f6DgY9qR1XrnhHZ0W+KCoE91I9Yb+VwTSiJ9elJrQ
+ BbUu7N34NwmA/QXU1a9f1dhIvmt9FcnH7Ux8K5HYsUyidotvnEv+a8KMOnEG1umHZwnV2c
+ ApsOrWP+oXbGSG5qv923h+hhISHtUozvXac/a83T6hIOQtba9t7JhXqEuX4oJw==
+Message-ID: <b65860c0-321a-4834-a0a4-9054f061120c@bootlin.com>
+Date: Fri, 4 Dec 2026 19:05:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="DLbWYOSEbC6zdps6"
-Content-Disposition: inline
-In-Reply-To: <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
-X-Cookie: Function reject.
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v3 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
+ <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
+ <sashiko-outbox-250316@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-250316@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,59 +59,98 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---DLbWYOSEbC6zdps6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-On Fri, Dec 04, 2026 at 06:34:48PM +0100, Paolo Abeni wrote:
-> On 12/4/26 16:39, Mark Brown wrote:
+On 12/4/26 18:28, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/panel: ilitek-ili9881c: ili9881c_dsi_probe() attaches with
+>    0 lanes
+> - [Low] drm/panel: ilitek-ili9881c: missing newlines in
+>    ili9881c_dsi_probe() logs
+> --
+> 
+> commit e899140e568f50f7b97bce08c9f86acfc451c3c2
+> Author: Kory Maincent <kory.maincent@bootlin.com>
+> 
+> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+> 
+> This commit adds support for two-lane configuration in the ILI9881c panel
+> driver and reads the lane count from the remote DSI endpoint when the panel
+> descriptor omits it.
+> 
+>> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> index 0854c4cf7ebd7..a858830c9f520 100644
+>> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> 
+> [ ... ]
+> 
+>> @@ -3012,13 +3024,22 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+>>   	if (ret)
+>>   		return ret;
+>>   
+>> -	ret = devm_drm_panel_add(&dsi->dev, &ctx->panel);
+>> -	if (ret)
+>> -		return ret;
+>> -
+>>   	dsi->mode_flags = ctx->desc->mode_flags;
+>>   	dsi->format = MIPI_DSI_FMT_RGB888;
+>>   	dsi->lanes = ctx->desc->lanes;
+>> +	if (!dsi->lanes) {
+>> +		ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
+>> +		if (ret < 0)
+>> +			dev_info(&dsi->dev, "No lanes number described");
+>> +		else if (ret != 2 && ret != 4)
+>> +			dev_warn(&dsi->dev, "Wrong lanes number");
+> 
+> [Severity: Low]
+> Both dev_info() and dev_warn() strings are missing a trailing '\n', unlike
+> the other log messages in this driver.
 
-> >    e825028ae19d6 ("drm/xe/sa: allow callers to specify interruptible suballocator waits")
-> >    d271007c14df6 ("drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()")
-> >    69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
-> >    f61b65abc9f41 ("dt-bindings: vendor-prefixes: Add shenrongda")
-> >    c4466d2c3e776 ("net: devmem: unmap dma_buf synchronously on queue uninstall")
-> >    ede1618064a9b ("net: devmem: detach TX bindings on NETDEV_UNREGISTER")
+Oops indeed.
 
-> I'm likely missing something relevant, but I don't understand
-> how the 'net' commits fit in the conflict?!? they don't touch
-> any of the conflicting paths.
+>> +		else
+>> +			dsi->lanes = ret;
+>> +	}
+>> +
+>> +	ret = devm_drm_panel_add(&dsi->dev, &ctx->panel);
+>> +	if (ret)
+>> +		return ret;
+>>   
+>>   	return devm_mipi_dsi_attach(&dsi->dev, dsi);
+>>   }
+> 
+> [Severity: High]
+> Can this call devm_mipi_dsi_attach() with dsi->lanes set to 0?
+>
+> When ctx->desc->lanes is 0 and the remote endpoint omits data-lanes or
+> specifies an unsupported count such as 3, ili9881c_dsi_probe() logs a
+> message and falls through without setting dsi->lanes or returning an error.
+> 
+> DSI host drivers assume device->lanes >= 1: vc4_dsi_host_attach() divides
+> by dsi->lanes directly, causing a divide-by-zero oops during attach, and
+> dw_mipi_dsi_get_minimum_lbcc() indexes minimum_lbccs[dsi->lanes - 1],
+> causing an out-of-bounds read.
+> 
+> Also, drm_of_get_data_lanes_count_remote() returns -EINVAL for out-of-range
+> counts as well as missing properties, so the ret < 0 branch misreports
+> invalid lane counts as missing.  Returning an error on both failure
+> branches, as jadard_dsi_probe() does, avoids attaching with zero lanes.
 
-The nature, extent and frequency of DRM conflicts are such that I do not
-put extensive effort into narrowing the set of commits that are actually
-trigger the conflict.  There are some geniuine cross tree issues kicking
-around due to 77e0b2d2f4f3 (treewide: Rename
-dma_buf_(un)map_attachment() to dma_buf_(un)map_sgt()) that were
-previously reported which are probably what's pulled in net files, I was
-doing a bit of scripting for the commit lists.
+I can't do that, because this will broke panel like the kd050hdfia020 
+which have no lanes number described in the descriptor and maybe no 
+data-lanes devicetree parameter.
 
-The DRM people are working on some workflow improvements which should
-make this whole situation and these reports a lot better but they're not
-deployed yet, they'll mean that the issues due to the cherry picking and
-I expect most of the other DRM vs DRM conflicts are dealt with as DRM
-internal things so everything becomes normal for -next.
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
---DLbWYOSEbC6zdps6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS/9QACgkQJNaLcl1U
-h9ASQAf/WH7UW01A7F4lsqxD31KDioDsRGcG8HcZt9mTdghzUKc+DIthAme3X04i
-GDXbsyJaWHfh0qeDpEp0i8osixaUwcNnWJK0tCDndDZP0PWFHVT9bUXF+XJmUSHW
-/kDRRvpcTtuoXyq6bAzyeHZjJnEPlg42uPAL/MxM5CqK862Hhn1F7nEJqcFdSX2g
-bde+JIbkMtu9OcL4WHyReHemargyakw+Z74MahNBzilSq3X+vsuo8l4P6B1ICEWo
-UxnC+7ekT85iUT/7wWnuVHxGPWTp2o3HEVu4jMBudArOBhQoMWHbaIcpw8A1QPaH
-1On72svxbHejTOof8paHSUfRUu6OMQ==
-=3TAY
------END PGP SIGNATURE-----
-
---DLbWYOSEbC6zdps6--
