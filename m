@@ -2,84 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD59606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72712606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtFr0e1u
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FGquRL3J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67D7E10FBC4;
-	Tue,  8 Dec 2026 15:43:45 +0000 (UTC)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
- [209.85.221.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 25F5D10ECFF
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:11:09 +0000 (UTC)
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4a7b8abe209so984858f8f.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:11:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796425867; x=1797030667; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=17087cS6JwT7XkD2S/naCCIP6L6/tSUCFjPJ+HZsHAg=;
- b=XtFr0e1u1oV9MiUkekmFohRjHPsQjABDWyJXAJ3Gz/bIeupjBlwxEDJw2isfG5aqPo
- 8j94hvvnwT3pfICRIyvifkBMLt6dv+qBVgpRS2M+eU1KW7ULGjXGzkhXAYsSZsdWN+KT
- +vLU7P7QFc4YDh67lszE6rOdzh/FGFP/+4hVE06Mpf+Lb1xz/7xMrmpafzlahzJok7M5
- jXlg+2Of56JzbPLptK/wO5wHqFOzRqBHn6xs7ki927g8VO+s+rpeRCd1tgND1hXq0usq
- nTtx4fiy2yWeGFZ4eGHeMqB3cLl+7ikGHTkuCedpbrKI6iNQqwMxSafOzYz11VPxCEjS
- EvHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796425867; x=1797030667;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=17087cS6JwT7XkD2S/naCCIP6L6/tSUCFjPJ+HZsHAg=;
- b=d07AyIt3+e2fANvG2xwMbiHPYsS0hCwXalyKr4fgrRsrztTuFygnuVC8KGox6E2qfE
- nNndEDprSGC6pAJ0ghiFBYz8grYmT1B9v0Vrjws+1ty1kveQkQXKCYV2K+CfbwKJf5Vf
- vYQw3H6MTqqeRP8yv2lkFOKvW+K8JTVAfh+kpkdChSIAqSa3ctbg9I6U7NuMOqSdrzCD
- 2ek8tsh51HBRhjwDg00x4+qEZJ9jr3Iz8vwpLXx+F5FW8GQXL4QHv/lHQWoIzd8Gt2sW
- gGpqhwpyhSfmYP1edObNmNshrgUQOzPF9TKfbsdpRpQrg5c3AW/NbJcCktBRKvuFYrse
- t+iA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFxVj+uQQy3kelRlyFJGULNPh0b6ZYIVxLueEFQMEYRMa/Ynpex2lWMRTW9pjflG2R3mPUdRxd+PhM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEJjhunjNokvEohTkD/fFh7CRbe+/g/xZMWOz3/r+UbP41dYaPE
- vNc2dDwOfk6YNaRy4WYOBnUgkC0eRFVIlMHGfVbkE9yJavCnoD9BF2mH
-X-Gm-Gg: AZFdTZea1pSACu2VPAjYOaiR3xF3TIByIY1iAns5yu4Xc9GyAsV2WLZklt3mC8r7v3M
- F27H6FMj1vnhcOxttRcKpNxDm5zG6affZqVzBJ2D9UUMKapTAgYLsSpdCscfcBK83x4f6BcFIac
- J+odipee260+uL2VTpaA2Jvn5WodhldjMLMq2RaI0/h2HJGTYxX+N06/D91Qk4nc/p+VdqR65Df
- +GgEM73A+bH5fk1OmVzkQmxGzcxIfmpyBFvxF6SJc/tNRpnWmGp9Mi7Rq5RYGwVGctOGVNNZ65A
- UwaMIt7s1NAKlYgBP2GHF6CH71U78+5qCDpXHiDkqYg+wrwxBFcJslPBNXbD/t7hoqRgd/HNAWX
- xhIJg3AF81E61JtVPm1sb/FrC0RH7ZBw/ViiFvepImnui8uoVshhfwvOaGDFDg/Pqub0ZR2OrEw
- 5+ct65OCRvNhAin3q1c610hImeAmPxRYiOHeyTeOGYPhZrYY5u2FkjdK+LXZjP32it8fnud8AEB
- i544qsYGXCP25Nej0RthQBC43JWf0KDh2+007PvEo2ufbCjsun3HYdSkByW8LrQPBt3xUA0xZuE
- sBwydi8xRS8vXDHLNksOiAmVMejGJAf/K9Ad34wb7b0pvOBDlhbSlRgoZG2V4sc2xHQC7FQ8Pm8
- =
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id
- ffacd0b85a97d-4d1ea4b3bafmr6740097f8f.43.1796425867515; 
- Fri, 04 Dec 2026 15:11:07 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
- [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17302b0c9sm7707857f8f.28.2026.12.04.15.11.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 15:11:06 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] drm/msm/gem: use guard(gem_lock) in has_vma()
-Date: Sat,  5 Dec 2026 02:10:58 +0300
-Message-ID: <20261204231058.699120-3-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204231058.699120-1-vlwwwwww@gmail.com>
-References: <20261204231058.699120-1-vlwwwwww@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24EC510FBD7;
+	Tue,  8 Dec 2026 15:43:46 +0000 (UTC)
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
+ [45.254.49.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8033410E6EC
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 13:31:32 +0000 (UTC)
+Received: from user.localdomain (unknown [223.80.110.101])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e4d91;
+ Fri, 4 Dec 2026 21:31:28 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: zhenyuw.linux@gmail.com
+Cc: zhi.wang.linux@gmail.com, jani.nikula@linux.intel.com,
+ joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ ping.a.gao@intel.com, intel-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ matthew.auld@intel.com, thomas.hellstrom@linux.intel.com
+Subject: [PATCH 2/2] drm/i915/selftests: Fix potential instance ID leak
+Date: Fri,  4 Dec 2026 21:31:12 +0800
+Message-Id: <20261204133112.1953285-3-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
+References: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24140b26003a2kunm2a13d2ba44894
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0oYVh9KThhCTRgYGU1DHVYeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+ Y+
+DKIM-Signature: a=rsa-sha256;
+ b=FGquRL3Jl4RBxctmaNIjswBHTSKuORVdIWX5KrBOx70gfPwKIssvvqn+bQw/JqgRdmx6nlHUhnRCkdYNC4US5vIwMQGTqopX6F7v+srD49pWm8ZGUdQxUZkN5F7I6v+zZxsY+GMYUtvozSnWOhnA++Ar8Z7cQPcBh5nFz8kgPck=;
+ c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1; 
+ bh=JbvKBVvXmC+fqfZazh2JtNjU6ue3bk0Yw+FqCA+nLTs=;
+ h=date:mime-version:subject:message-id:from;
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,41 +56,75 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert has_vma() from explicit msm_gem_lock()/msm_gem_unlock() to
-guard(gem_lock)(obj) to match the rest of msm_gem.c while keeping the
-preceding fix easy to backport to stable trees without guard(gem_lock).
+mock_region_create() reserves an ID before creating the memory region.
+Early construction failures do not call the release callback, leaking
+that ID. Later memtest failures do call release, so unconditionally
+freeing the ID again in the caller would double-free it.
 
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+Keep ID ownership in the caller during construction and transfer it to
+the normal release callback only after successful creation.
+
+This issue was found by our static analysis tool under development.
+
+Fixes: d148738923fd ("drm/i915/ttm Initialize the ttm device and memory managers")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/gpu/drm/msm/msm_gem.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/selftests/mock_region.c | 22 ++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index aac5926fb..06b8bc44b 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -57,10 +57,10 @@ static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
- {
- 	struct drm_gpuvm_bo *vm_bo;
+diff --git a/drivers/gpu/drm/i915/selftests/mock_region.c b/drivers/gpu/drm/i915/selftests/mock_region.c
+index 6324eb32d4dd..debc1ba29d40 100644
+--- a/drivers/gpu/drm/i915/selftests/mock_region.c
++++ b/drivers/gpu/drm/i915/selftests/mock_region.c
+@@ -102,6 +102,13 @@ static const struct intel_memory_region_ops mock_region_ops = {
+ 	.init_object = mock_object_init,
+ };
  
--	msm_gem_lock(obj);
-+	guard(gem_lock)(obj);
++/* Construction failures must leave the instance ID with the caller. */
++static const struct intel_memory_region_ops mock_region_create_ops = {
++	.init = intel_region_ttm_init,
++	.release = intel_region_ttm_fini,
++	.init_object = mock_object_init,
++};
 +
- 	vm_bo = drm_gpuvm_bo_find(vm, obj);
- 	drm_gpuvm_bo_put(vm_bo);
--	msm_gem_unlock(obj);
+ struct intel_memory_region *
+ mock_region_create(struct drm_i915_private *i915,
+ 		   resource_size_t start,
+@@ -110,6 +117,7 @@ mock_region_create(struct drm_i915_private *i915,
+ 		   resource_size_t io_start,
+ 		   resource_size_t io_size)
+ {
++	struct intel_memory_region *mem;
+ 	int instance = ida_alloc_max(&i915->selftest.mock_region_instances,
+ 				     TTM_NUM_MEM_TYPES - TTM_PL_PRIV - 1,
+ 				     GFP_KERNEL);
+@@ -117,8 +125,14 @@ mock_region_create(struct drm_i915_private *i915,
+ 	if (instance < 0)
+ 		return ERR_PTR(instance);
  
- 	return !!vm_bo;
+-	return intel_memory_region_create(i915, start, size, min_page_size,
+-					  io_start, io_size,
+-					  INTEL_MEMORY_MOCK, instance,
+-					  &mock_region_ops);
++	mem = intel_memory_region_create(i915, start, size, min_page_size,
++					 io_start, io_size,
++					 INTEL_MEMORY_MOCK, instance,
++					 &mock_region_create_ops);
++	if (IS_ERR(mem))
++		ida_free(&i915->selftest.mock_region_instances, instance);
++	else
++		mem->ops = &mock_region_ops;
++
++	return mem;
  }
 -- 
-2.43.0
+2.34.1
 
