@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E31606A697
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A20606A322
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLs81ZQt
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTGNM0PO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3A4310EC29;
-	Fri,  4 Dec 2026 17:26:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F30B10EC47;
+	Fri,  4 Dec 2026 17:28:33 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2FAE10EC47
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:25:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1E5C10EC43
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:28:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4774A40C38;
- Fri,  4 Dec 2026 17:25:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024A41F0093B;
- Fri,  4 Dec 2026 17:25:53 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A1AED441BF;
+ Fri,  4 Dec 2026 17:28:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8791F00936;
+ Fri,  4 Dec 2026 17:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796405154;
- bh=hLbBMCMZcuCgpMT0yZAlNdFPQXTB5x/nBEKaVFIhguA=;
+ s=k20260515; t=1796405306;
+ bh=M7mF8u/ogPj2FgbiM1/gAnmtY5wUjmWhwHaalSk47Nk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=RLs81ZQtjlo373HDQ2iYReRA62Dftl7CErPK365G1EXZsNg2bXeA9DymKNoe2QWHv
- zRZgYe9RRgczRVObhmQu+yCB+j0XoWqP9uHLxsKRP5Roey0qGD8HHJEexP3sAhWLX2
- /A47astl9IjMaikpR7hzPx5+LUcRkOXVi2LfZEuQVC2FA6RjfYiioRT7LQT+Ho+lXx
- I3FH1uB7IXCVU8uu9S2GzuYrhENHwEYqGFjQ/DA7ku7skoA96URn7BUW/JINRCSwjv
- 2EEp5XysITYwCk80t6vSIbGTkxDvkxnaTlDAwgnexluQrUA71p61GUk9KkQD+ND47u
- MMH5rzpkkVJqw==
-Message-ID: <sashiko-outbox-250310@kernel.org>
+ b=dTGNM0PO5pA0SSM4hZ3ppAmEQ1o0/exQ+j3xNv8zD56crmckbSSUG4n2RWqp2geun
+ 9sYdCYeGz/qTHjPXMW/34u8eJRQpjWKTcDxLel9A5OYpkav17qEhE2UJqhVXYE0S95
+ x81fS8Y7XE5Ut/jpMe0ZDQ6tiKqOo3drYSfOVwivVuLQFU7jVmXVEGZnMvrjjQ3KLQ
+ HlctDZaaHEd2V0SZoaEPNgWDBvrGBSZsyFgehGDDMErwUjuODaTMgBC7smW3+KeXE4
+ azsK97LGCVC/nBWBkwHmDcVM1jEXJCrSnDG42RmETL3Ef6jzbE5OZ+wAaYZp3zSEuM
+ ysLa/sT5Th33w==
+Message-ID: <sashiko-outbox-250316@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC
- LCD panel
+Subject: Re: [PATCH v3 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
 To: "Kory Maincent" <kory.maincent@bootlin.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-feature_sfto340xc-v3-3-2417aeda6126@bootlin.com>
+In-Reply-To: <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
 References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
- <20261204-feature_sfto340xc-v3-3-2417aeda6126@bootlin.com>
+ <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:25:53 +0000
+Date: Fri, 04 Dec 2026 17:28:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,90 +62,81 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/panel: ilitek-ili9881c: sfto340xc_desc allows zero-lane DSI
-  attach
-- [Low] drm/panel: ilitek-ili9881c: ambiguous msleep_delay name and
-  sparse commit log
+- [High] drm/panel: ilitek-ili9881c: ili9881c_dsi_probe() attaches with
+  0 lanes
+- [Low] drm/panel: ilitek-ili9881c: missing newlines in
+  ili9881c_dsi_probe() logs
 --
 
-commit 4b933e45a7a7d06f22ea905fd9c78d336f5a6ba9
+commit e899140e568f50f7b97bce08c9f86acfc451c3c2
 Author: Kory Maincent <kory.maincent@bootlin.com>
 
-drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD panel
+drm/panel: ilitek-ili9881c: Add support for two-lane configuration
 
-This commit adds support for the Saef Technology Limited SFTO340XC LCD
-panel to the Ilitek ILI9881C driver, including a new optional post-display-=
-on
-delay field in struct ili9881c_desc.
+This commit adds support for two-lane configuration in the ILI9881c panel
+driver and reads the lane count from the remote DSI endpoint when the panel
+descriptor omits it.
 
 > diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/=
 drm/panel/panel-ilitek-ili9881c.c
-> index a858830c9f520..b090cb2a49725 100644
+> index 0854c4cf7ebd7..a858830c9f520 100644
 > --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
 > +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> @@ -45,6 +45,7 @@ struct ili9881c_desc {
->  	const unsigned long mode_flags;
->  	u8 default_address_mode;
->  	unsigned int lanes;
-> +	const unsigned int msleep_delay;
->  };
-
-[Severity: Low]
-This isn't a bug, but msleep_delay names the helper rather than the
-transition or unit, while ili9881c_prepare() already has several other
-delays; something like post_display_on_delay_ms would be clearer.
-
-The commit message also omits this new delay field and does not explain why
-the SFTO340XC panel needs a 100 ms delay after MIPI_DCS_SET_DISPLAY_ON.
 
 [ ... ]
 
-> @@ -3060,6 +3282,15 @@ static const struct ili9881c_desc k101_im2byl02_de=
-sc =3D {
->  	.lanes =3D 4,
->  };
+> @@ -3012,13 +3024,22 @@ static int ili9881c_dsi_probe(struct mipi_dsi_dev=
+ice *dsi)
+>  	if (ret)
+>  		return ret;
 > =20
-> +static const struct ili9881c_desc sfto340xc_desc =3D {
-> +	.init =3D sfto340xc_init,
-> +	.init_length =3D ARRAY_SIZE(sfto340xc_init),
-> +	.mode =3D &sfto340xc_default_mode,
-> +	.mode_flags =3D MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-> +		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-> +	.msleep_delay =3D 100,
-> +};
+> -	ret =3D devm_drm_panel_add(&dsi->dev, &ctx->panel);
+> -	if (ret)
+> -		return ret;
+> -
+>  	dsi->mode_flags =3D ctx->desc->mode_flags;
+>  	dsi->format =3D MIPI_DSI_FMT_RGB888;
+>  	dsi->lanes =3D ctx->desc->lanes;
+> +	if (!dsi->lanes) {
+> +		ret =3D drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2,=
+ 4);
+> +		if (ret < 0)
+> +			dev_info(&dsi->dev, "No lanes number described");
+> +		else if (ret !=3D 2 && ret !=3D 4)
+> +			dev_warn(&dsi->dev, "Wrong lanes number");
+
+[Severity: Low]
+Both dev_info() and dev_warn() strings are missing a trailing '\n', unlike
+the other log messages in this driver.
+
+> +		else
+> +			dsi->lanes =3D ret;
+> +	}
+> +
+> +	ret =3D devm_drm_panel_add(&dsi->dev, &ctx->panel);
+> +	if (ret)
+> +		return ret;
+> =20
+>  	return devm_mipi_dsi_attach(&dsi->dev, dsi);
+>  }
 
 [Severity: High]
-Can leaving .lanes unset in sfto340xc_desc cause a zero-lane DSI attach?
+Can this call devm_mipi_dsi_attach() with dsi->lanes set to 0?
 
-When a DT node follows the ilitek,ili9881c.yaml binding and omits port or
-remote data-lanes, drm_of_get_data_lanes_count_remote() returns an error,
-but ili9881c_dsi_probe() only logs a message and still attaches the device
-with dsi->lanes =3D=3D 0:
+When ctx->desc->lanes is 0 and the remote endpoint omits data-lanes or
+specifies an unsupported count such as 3, ili9881c_dsi_probe() logs a
+message and falls through without setting dsi->lanes or returning an error.
 
-drivers/gpu/drm/panel/panel-ilitek-ili9881c.c:ili9881c_dsi_probe() {
-	...
-	dsi->lanes =3D ctx->desc->lanes;
-	if (!dsi->lanes) {
-		ret =3D drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
-		if (ret < 0)
-			dev_info(&dsi->dev, "No lanes number described");
-		else if (ret !=3D 2 && ret !=3D 4)
-			dev_warn(&dsi->dev, "Wrong lanes number");
-		else
-			dsi->lanes =3D ret;
-	}
-	...
-	return devm_mipi_dsi_attach(&dsi->dev, dsi);
-}
+DSI host drivers assume device->lanes >=3D 1: vc4_dsi_host_attach() divides
+by dsi->lanes directly, causing a divide-by-zero oops during attach, and
+dw_mipi_dsi_get_minimum_lbcc() indexes minimum_lbccs[dsi->lanes - 1],
+causing an out-of-bounds read.
 
-mipi_dsi_attach() does not reject zero lanes, so DSI hosts such as
-vc4_dsi_host_attach() immediately divide by zero (24 / dsi->lanes) during
-attach.
-
-Should sfto340xc_desc set .lanes explicitly, or should ili9881c_dsi_probe()
-return an error (or fall back to a valid default) when a 2- or 4-lane count
-cannot be obtained?
+Also, drm_of_get_data_lanes_count_remote() returns -EINVAL for out-of-range
+counts as well as missing properties, so the ret < 0 branch misreports
+invalid lane counts as missing.  Returning an error on both failure
+branches, as jadard_dsi_probe() does, avoids attaching with zero lanes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-feature_sf=
-to340xc-v3-0-2417aeda6126@bootlin.com?part=3D3
+to340xc-v3-0-2417aeda6126@bootlin.com?part=3D2
