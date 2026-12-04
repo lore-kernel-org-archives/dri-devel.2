@@ -2,44 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A7B606A32D
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3CA606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXvB+tBG
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QHH1jVmw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5ED07112E69;
-	Fri,  4 Dec 2026 09:53:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78576112E24;
- Fri,  4 Dec 2026 09:52:57 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 60AC141316;
- Fri,  4 Dec 2026 09:52:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EBB1F00931;
- Fri,  4 Dec 2026 09:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796377977;
- bh=1whJdWu6puk25b4/pPyiGBJ2+2vmE0fXVl1YXT6jAag=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=TXvB+tBGzP/sJJUNE3o48R5dNNsMt8RY1LiBDpNDIO6CUmMsT2Rl16gzuFCd4Qsv3
- NxtHaIP1QGqpfnibF07RSXVpkd/CymQrPfz/idQCFnGP+iQsVv/2+11nNHV1fjRdsT
- XHc1KkKG+LCOc+gjKqHN7tfa1JpvlGEbmI7sjhqYKQI9Ri5uHbpU9vjNAfV3/V1Ma6
- xZUbHSfIPs8vBryW4nGHXOrIrD3ibsG/dSMlsyalDV4sEd1sEJG632gfwQ5ufDWldq
- +JMg0KZD1CxK7Oo3sL9qMu9AdmbKryvHdrUtLyTTnumBvDP87FiIz865WHzFcpwl6f
- r2Gom6YHc/yeA==
-Message-ID: <sashiko-outbox-249546@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/15] drm/i915/dp: Compute the PCON DSC encoder
- parameters
-To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261204085746.391918-11-ankit.k.nautiyal@intel.com>
-References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
- <20261204085746.391918-11-ankit.k.nautiyal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:52:56 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1502D112E80;
+	Fri,  4 Dec 2026 09:53:09 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012068.outbound.protection.outlook.com [52.101.48.68])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CAA26112E34;
+ Fri,  4 Dec 2026 09:52:59 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ayAhPFxRVvQHcyidMAfNVY/sB6HPP1JQi2hyCgIXOsis/S/Bzb3KGK65lG6BcUOO9x26+0uyM2MxM/76vmYB4kjn8vPNDuWM1blTV3yD/gKc599RivEH+UbTVuabpfQPKhn5tQi6/phd6ZO7QoBta8/3JN4kV7fDpHg4rHlpwC59GdDw9CpTp5a2gNa6wHJRkIreEB6EFPTrW57kRU9r9lKpsaJxUYHaZTLp4XIiI2oy6X7zyXdVNk7SLG7DnkYadCd13zHCOHFATeGorrgcRT+A3MXOzREaG11j4NpzfTUW89f2sIDYEJPLUhS5tGKksQTwE9yLKa1X2abh1n0mFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sru2dn0mf1xHIyJkDKu7WJl7AdWvj3z6XyzIsxH5PXU=;
+ b=vzOXGdt9q0Z1TTcTNBZxowDiJFL8Ykr7gfiQIFTMV3OojBwvE/fhym+IyE0sTRFjZMZ8xAnJsXLwz3X3mejzPtPapAoQV9xeIhID+Wl5R+f9JLIhOGmAGv8U2Ig1bdG4ZsAOSTnvqfI40f+smEJVIPECK87zGrlMFqGM68AEr2vnpMC4RgytMrXx/C74Oi9s/CaHtwue5gqR9Ip2raWj+43JEJcX1e4hFg0cKn6sjgt6rD05iz5FY3c+rLe1O57KcOnS47ZvOkJ5mbFjDnAnGOlzctUZ7xQjXG0YgBOXUXtCgSng5SlHIXAa4CC2ZA7LCCeI5bOJeF/ypW7PhgNxgA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sru2dn0mf1xHIyJkDKu7WJl7AdWvj3z6XyzIsxH5PXU=;
+ b=QHH1jVmwnlvi9A4Xml1yRmqm9WSYx4dW6nCZMeenhsgRhl8i8bg29ZBQOGS7OTF6FyuHChT1VXpxhJ6ZnaO0nLi1wLVNsFNj8AktquNIbiJysnJi96i5Xz7i7O3PjO724JHBKmI0aulgkgWmfsDyDOsvsBb3gIy5vd0ZgSpPwe0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SJ1PR12MB6364.namprd12.prod.outlook.com (2603:10b6:a03:452::6)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 09:52:53 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:52:53 +0000
+Message-ID: <c965af38-e5db-407e-8fbb-c55fa9f0898d@amd.com>
+Date: Fri, 4 Dec 2026 10:52:48 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] drm/amdgpu: make amdgpu_vm_update_funcs commit return
+ void
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Zihao Mu <zmu@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ kernel-dev@igalia.com
+References: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
+ <20261203-amdgpu_vm_update_funcs_cleanup-v1-1-bc9e80055e41@igalia.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261203-amdgpu_vm_update_funcs_cleanup-v1-1-bc9e80055e41@igalia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YT4PR01CA0058.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:111::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ1PR12MB6364:EE_
+X-MS-Office365-Filtering-Correlation-Id: 78beaa4a-f821-4944-bdea-08df51ec5d4b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|1800799024|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: MgKYT+Zmy1fXyEBObKxqHq8U5KVTJl64KASAmxV445NM51+RydlQT61vizOZIVGhgxOjN8MnqxWpDylDVnldifEsbiYVV4rvM8YgUvPaGpV9vq/ZxHcScXBoWsqlpSvbuqhAYynEAojlcaeCvThqIJ8lAdr0LtDGPKUe6hhtFvMKSYN2TpYMGdyoZ5OiBEjB1i+AUNIUSjVbZ4veGSv3B+in+oqASz78/DhzFziNIAxrOBSpaohV2fvQ2zgG47ZzGjjrhd/rS7SKXjg3WtxUTQJppYaV6IUxwBTYwW46i6RP5eV135fl+PTDnHNgTkss2C/jpwbF0tI6Jn+MzU7outqVgET4Jldo/2Ua4Gg33JAoAUG2gfLAPA9EflbglU3es6AqW1cYUpIf+LBQmKw+wyyfN8YqMqbKpuyq/WigH3D6P4JHYjCKS1sXdqZbieN91U8kHbJ43BlEnMFHDXCNQ+KyAHyFiaPyraVBBUkPqoLEhLITwO83OSloNjRgEvLDo26nUHzMx1RPrPszoRJ32Wqi80supcIBmRUzbGiw6GybiLCRZwCtQunrT87bfrpIbwr8LK4zeGq9L4m+VmbN6BFztoFPr9fGYMiF4CeD04mmLXMJYd1kiddpZiCpsYyxqPcm3irTydhNlvcO+Iql5XojRaqPAofGTuFgmEMK2E0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261021123027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZFZtSWlJUDRiN2ljdDZGamtIUjJ5NWgxMk9HaitWMjR5MHFpZTlwdlBid0Ir?=
+ =?utf-8?B?UXk3RXFkOGtnOFczTlg5WGxaUjByWHI3UHh1TVBoWG1GeGRLR3NLZGNZR2w3?=
+ =?utf-8?B?NExsd1pPSFRXMDY5NUNGbWRDMEQ5aU8yeVY3dTJqVWtFaUpsL0ZxNzJsT2lP?=
+ =?utf-8?B?R2NyLytZVUdEcXJRN0cyaHdNVlFCMkpQSUxsM01DUzllMUIxMGFETFZKbzEx?=
+ =?utf-8?B?b2NsZDdPbFplTEd3YjFZWDNvTzNYVm1hR0pJd3ZWd3pWMzh6K0E0ckNzdk53?=
+ =?utf-8?B?MzcwWUV3Z2N4bkJpcmJ6NTA4aGo4YmxNR3Z0Q0daQ2pjYW1yVFlvMXpTQzlx?=
+ =?utf-8?B?YUtucVZLd1MvVEl6WWpkZEhvMmhGWDFLekpqU3NjVzVKZGVvZzE2RDd3a09u?=
+ =?utf-8?B?OWJLWlJ5clFKOGZTWGEwQm8wUm5VcTRGR2EwSTg3bjc2SW1LSjdUYmlhVlRF?=
+ =?utf-8?B?eW5CbWpSdUdaQUdoSUVQa3crWHd1YUd2M2FaWVladzZKeXZFU05hNUIwT3ZB?=
+ =?utf-8?B?OU9wSExBbXM3dDB0R014UzNkVTVrdDhLZzdTMStiMWNCamcreTc4ak9TSWFj?=
+ =?utf-8?B?SzkyeGMvSUE4R1NIem42LzJKM1VMSzhzZXhLRHA2R09ybTNmMEtqWG1VcEQx?=
+ =?utf-8?B?elBmWFdrazlxVFlHZC91NURpRDd4dW1tZ3RxYk5iV2w0VWtyME9OaFdKSDdl?=
+ =?utf-8?B?dFE1TVhxZE1sQklmdUJKVDYzY1RtRm5XMzArOTgrVTg2SmdONEZ6VkxzZTgr?=
+ =?utf-8?B?SHh5VE5LeUxQcURKcS8vUU1NZHl5WUZUVWZjUGF4MjZFdDBhUXZHWWNKd2xl?=
+ =?utf-8?B?MldoSk4zY1JKd0pQTjZ5TkE3ekZiaTNoYXRhdTQzYzNFZ1FQOHpDdjY4OXp3?=
+ =?utf-8?B?Nmx2ZW5VR3Nwb2dJZGprUTNERHF5WFZXZEZKLzBjMm84aGJ0MmJKRzh1YzhE?=
+ =?utf-8?B?bWZzVElaVzBRTEQ5U3ZneDJldnpIalFZZUhmc2cvRGNhaDlSZ2FlbTNWL3My?=
+ =?utf-8?B?Q0dURVhmc2krd2xlazFiNWxzQnFoMnd0YjlqMVFSZE8xZTlVbFk1bkw2ZVB5?=
+ =?utf-8?B?aVJpMWVaZURERjh4aVlpMyttVzB3VXV5NFV0dXEzeVZjNHNHRjNPOG9IRWdY?=
+ =?utf-8?B?SDNJR1pJcmE4dTdESzZGS2dWdFpEd0x5d2RucHZoMFd2Ryt5YW5wMlZVdWlq?=
+ =?utf-8?B?NGhtWkZucEdNZkFOTXJpZ1lPbFBZNldnMGlNM0piYmtJRWNZakNxRmxTaEVu?=
+ =?utf-8?B?L2hoWjdzOTh6Vy9sOXRJKzZtQnhiZEpldWpMek14OUNCUlpRU0xxV1ZzLzRY?=
+ =?utf-8?B?a2lmVTB4VVRpY1JxaHU1bkZmRzhub2V0UDRjbVRpZ3FpblpMcForejJxVExJ?=
+ =?utf-8?B?SktZbXpnNm9CRnNyemRQZjRjUndhNENCTFNBRHBLNDRrczZ0NzYvNFE5SzVa?=
+ =?utf-8?B?aHVaUE5GblF0ekUwOWl0QndWbmphM0xQZy9EMmxyd2ZDK2RiT0hNVUJoWjJi?=
+ =?utf-8?B?c3VCNnJlVjd4dloxeEtmL2xRTUxKZXBRMnhWSDhFd0VMNEFpK3VWM2czR3Bv?=
+ =?utf-8?B?dHhraUs3Wm1OZWFCSEVHVk5LdkFBVlovUHZjeEpkQ0FGODVNV3BJUEo2QkE4?=
+ =?utf-8?B?UUpIbU5tUnkzVmhSb1hkc1hRM3ppQ1FmTjh5ejlBNUNIRUhDdDU2Z2RDN0pY?=
+ =?utf-8?B?WjB4TFFmNTRIR0YxUTFEL3kxSmthOFlWSlNwUzMrM1pyUTdTRHVCUkpYanF3?=
+ =?utf-8?B?SnAzdXdhWTdBUGtOemp6V0tWUG4zYUZOWEk4NFgvai82Zm9WOE1mOFlnOW5T?=
+ =?utf-8?B?a2puNU9HdW9JRHB4ZWcwTW83RDdGR3d3ODh1SUE0eHhqOTZQenIyRTRnRkNO?=
+ =?utf-8?B?aDBRSThmY3BZcVBKSnE5TzlpU05ZQndsVTdOdEhlZ0RvV1paeExJNWIvS2xx?=
+ =?utf-8?B?dnhqZm1STHZ0TmtyWUtvU2xrVDlEaDFiTXkrTGowOUNTaGNKRVRMdDZha2JC?=
+ =?utf-8?B?d2JqKzNiazhsSEJkWFJVK0FjeGNmaHZoN1I5S1lyMU5rV2JBSC9ZK3VhQnFz?=
+ =?utf-8?B?NGJVMG83aGtnell4NDZQNUI0ZXVWelpZVktRL2F3YXRLajl0QmF2TkZzSmJB?=
+ =?utf-8?B?aG9leVYwMmhqU2pzMXprR2xFTjB6ZEJ6RTFRVE56YU4rclpxb1VuMVp5TXRn?=
+ =?utf-8?B?M1Z6WnFWSW1MMVk2SzZrL1pURWF3TXpwYzkvOFZJUGFiZmQzekZjR1hFN1NF?=
+ =?utf-8?B?SDRFTTdxQUVQdjRhWDA4WmZ0a2xjRmxGdUFnazJ1d1QxY1dCZUhmcXJ2U2hq?=
+ =?utf-8?B?ZGpacjhnVXFlcnNrUzVlMEZPRTF0TUtncjd3eVY4VE5BcFlYWG5yQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 78beaa4a-f821-4944-bdea-08df51ec5d4b
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:52:53.1449 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8rXBPZ9yz9ULLoQj87kBRqTplv/jmmkx/8oaomSti/vdKsgkP5C8mkd7rc9bDoDR
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6364
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,133 +133,150 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/dp: missing PCON and sink DSC capability checks in
-  compute
---
+On 12/3/26 22:41, Thadeu Lima de Souza Cascardo wrote:
+> As both SDMA and CPU implementations always return 0, they can as well
+> just return void.
+> 
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 
-commit 436e850e3ddf87d0b01bc7a145ea30594fd044f0
-Author: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 
-drm/i915/dp: Compute the PCON DSC encoder parameters
-
-This commit moves computation of the PCON DSC encoder slice height, slice
-width, and compressed bpp from enable time to compute config, storing the
-parameters in the crtc state for intel_dp_pcon_dsc_configure() to program.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index ca218481182fd..272837cc6efa4 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -1232,6 +1232,69 @@ intel_dp_pcon_sink_support_frl(struct intel_dp *in=
-tel_dp)
->  		intel_dp_hdmi_sink_max_frl(intel_dp);
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++------
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  8 +++-----
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  4 ++--
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  2 +-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 11 +++--------
+>  5 files changed, 11 insertions(+), 22 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> index 19177ff37ac8..f8f28cd99e15 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -1073,9 +1073,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+>  			goto error;
+>  	}
+>  
+> -	r = vm->update_funcs->commit(&params, &vm->last_update);
+> -	if (r)
+> -		goto error;
+> +	vm->update_funcs->commit(&params, &vm->last_update);
+>  
+>  	if (flush_tlb_needed)
+>  		atomic64_inc(&vm->tlb_seq);
+> @@ -1286,9 +1284,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>  		start = tmp;
+>  	}
+>  
+> -	r = vm->update_funcs->commit(&params, fence);
+> -	if (r)
+> -		goto error_free;
+> +	vm->update_funcs->commit(&params, fence);
+>  
+>  	if (params.needs_flush) {
+>  		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> index d03b9bbe20c7..ec715bcaa0f2 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> @@ -117,8 +117,8 @@ static int amdgpu_vm_cpu_update(struct amdgpu_vm_update_params *p,
+>   *
+>   * Make sure that the hardware sees the page table updates.
+>   */
+> -static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+> -				struct dma_fence **fence)
+> +static void amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+> +				 struct dma_fence **fence)
+>  {
+>  	struct amdgpu_device *adev = p->adev;
+>  
+> @@ -128,12 +128,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+>  	mb();
+>  	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
+>  	if (!down_read_trylock(&adev->reset_domain->sem))
+> -		return 0;
+> +		return;
+>  
+>  	amdgpu_device_flush_hdp(adev, NULL);
+>  	up_read(&adev->reset_domain->sem);
+> -
+> -	return 0;
 >  }
-> =20
-> +static bool intel_dp_pcon_can_encode_dsc(struct intel_dp *intel_dp)
-> +{
-> +	struct intel_connector *connector =3D intel_dp->attached_connector;
-> +
-> +	return intel_dp_is_hdmi_2_1_sink(intel_dp) &&
-> +		connector->base.display_info.hdmi.dsc_cap.v_1p2 &&
-> +		drm_dp_pcon_enc_is_dsc_1_2(intel_dp->pcon_dsc_dpcd);
-> +}
-> +
-> +/*
-> + * Compute the PCON DSC encoder parameters for the stream sent to the HD=
-MI
-> + * sink, which is in @sink_format. @enc can be NULL to only check feasib=
-ility.
-> + */
-> +static bool
-> +intel_dp_pcon_dsc_enc_compute(struct intel_dp *intel_dp,
-> +			      const struct drm_display_mode *mode, int pixel_clock,
-> +			      int bpc, enum intel_output_format sink_format,
-> +			      struct intel_pcon_dsc_enc_config *enc)
-> +{
-> +	struct intel_connector *connector =3D intel_dp->attached_connector;
-> +	const struct drm_display_info *info =3D &connector->base.display_info;
-> +	int pcon_max_slices =3D drm_dp_pcon_dsc_max_slices(intel_dp->pcon_dsc_d=
-pcd);
-> +	int pcon_max_slice_width =3D drm_dp_pcon_dsc_max_slice_width(intel_dp->=
-pcon_dsc_dpcd);
-> +	int slice_height, num_slices, slice_width, max_link_dsc_bpp, bpp_x16;
-> +
-> +	if (!intel_dp_pcon_can_encode_dsc(intel_dp))
-> +		return false;
-> +
-> +	slice_height =3D intel_hdmi_dsc_get_slice_height(mode->vdisplay);
-> +	if (!slice_height)
-> +		return false;
-> +
-> +	num_slices =3D intel_hdmi_dsc_get_num_slices(mode, pixel_clock, sink_fo=
-rmat,
-> +						   pcon_max_slices, pcon_max_slice_width,
-> +						   info->hdmi.dsc_cap.max_slices,
-> +						   info->hdmi.dsc_cap.clk_per_slice);
-> +	if (!num_slices)
-> +		return false;
-> +
-> +	slice_width =3D DIV_ROUND_UP(mode->hdisplay, num_slices);
-> +
-> +	/* The compressed stream has to fit the FRL link */
-> +	max_link_dsc_bpp =3D intel_dp_hdmi_frl_payload_bw(intel_dp) / pixel_clo=
-ck;
-> +	if (!max_link_dsc_bpp)
-> +		return false;
-> +
-> +	bpp_x16 =3D intel_hdmi_dsc_get_bpp(drm_dp_pcon_dsc_bpp_incr(intel_dp->p=
-con_dsc_dpcd),
-> +					 slice_width, num_slices, sink_format, bpc,
-> +					 info->hdmi.dsc_cap.all_bpp,
-> +					 info->hdmi.dsc_cap.total_chunk_kbytes * 1024,
-> +					 max_link_dsc_bpp);
-> +	if (!bpp_x16)
-> +		return false;
-> +
-> +	if (enc) {
-> +		enc->slice_height =3D slice_height;
-> +		enc->slice_width =3D slice_width;
-> +		enc->bpp_x16 =3D bpp_x16;
-> +	}
-> +
-> +	return true;
-> +}
+>  
+>  const struct amdgpu_vm_update_funcs amdgpu_vm_cpu_funcs = {
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> index 8ebb0b033291..0b7cc3a1701e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> @@ -111,8 +111,8 @@ struct amdgpu_vm_update_funcs {
+>  	int (*update)(struct amdgpu_vm_update_params *p,
+>  		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
+>  		      unsigned count, uint32_t incr, uint64_t flags);
+> -	int (*commit)(struct amdgpu_vm_update_params *p,
+> -		      struct dma_fence **fence);
+> +	void (*commit)(struct amdgpu_vm_update_params *p,
+> +		       struct dma_fence **fence);
+>  };
+>  
+>  int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> index 8f1e0bc7d65a..0eed53863604 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> @@ -431,7 +431,7 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>  	if (r)
+>  		goto exit;
+>  
+> -	r = vm->update_funcs->commit(&params, &vm->last_update);
+> +	vm->update_funcs->commit(&params, &vm->last_update);
+>  exit:
+>  	drm_dev_exit(idx);
+>  	return r;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> index d3a5e8487419..9b417bf3ea88 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> @@ -101,11 +101,9 @@ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
+>   * @p: see amdgpu_vm_update_params definition
+>   * @fence: resulting fence
+>   *
+> - * Returns:
+> - * Negativ errno, 0 for success.
+>   */
+> -static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+> -				 struct dma_fence **fence)
+> +static void amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+> +				  struct dma_fence **fence)
+>  {
+>  	struct amdgpu_ib *ib = p->job->ibs;
+>  	struct amdgpu_ring *ring;
+> @@ -143,7 +141,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+>  		swap(*fence, f);
+>  	}
+>  	dma_fence_put(f);
+> -	return 0;
+>  }
+>  
+>  /**
+> @@ -246,9 +243,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
+>  		ndw -= p->job->ibs->length_dw;
+>  
+>  		if (ndw < 32) {
+> -			r = amdgpu_vm_sdma_commit(p, NULL);
+> -			if (r)
+> -				return r;
+> +			amdgpu_vm_sdma_commit(p, NULL);
+>  
+>  			r = amdgpu_vm_sdma_alloc_job(p, count,
+>  						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
+> 
 
-[Severity: Medium]
-Should intel_dp_pcon_can_encode_dsc() and intel_dp_pcon_dsc_enc_compute()
-validate the PCON and HDMI sink DSC capabilities before accepting a mode?
-
-intel_dp_pcon_can_encode_dsc() checks only the DSC 1.2 version flags and
-skips DP_PCON_DSC_ENCODER_SUPPORTED and DP_PCON_DSC_PPS_ENC_OVERRIDE in
-DP_PCON_DSC_ENCODER, even though intel_dp_pcon_dsc_configure()
-unconditionally writes PPS override parameters.
-
-intel_dp_pcon_dsc_enc_compute() also skips validating sink_format against
-info->hdmi.dsc_cap.native_420 (for INTEL_OUTPUT_FORMAT_YCBCR420) and
-DP_PCON_DSC_ENC_COLOR_FMT_CAP.
-
-Similarly, bpc is not checked against info->hdmi.dsc_cap.bpc_supported
-(which drm_parse_dsc_info() defaults to 8 bpc independently of
-uncompressed deep-color support) or DP_PCON_DSC_ENC_COLOR_DEPTH_CAP.
-
-On a PCON or HDMI 2.1 sink whose DSC capabilities are narrower than its
-uncompressed ones (for example, 10 bpc uncompressed but only 8 bpc with
-DSC), intel_dp_pcon_compute_config() will accept the mode and program
-unsupported parameters, causing blank or corrupted display output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204085746.3919=
-18-1-ankit.k.nautiyal@intel.com?part=3D10
