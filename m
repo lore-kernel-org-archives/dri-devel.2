@@ -2,53 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82515606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1E5606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c+Vdd3Nk
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DVxm1/q8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB82E112E89;
-	Fri,  4 Dec 2026 10:38:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 18EB2112E1D
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:38:52 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id ABDAE43F1C;
- Fri,  4 Dec 2026 10:38:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 361761F000CE;
- Fri,  4 Dec 2026 10:38:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1796380731;
- bh=5srfnz6kTz8sE3IujHtbkbMZqZZkgmX94/t145+4dSo=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=c+Vdd3Nk+VO2SR4DjgCbbWeGaYBT6Vb9w0K8vWpXdtZDDWkuGklauEk24+BhmaUYA
- Im593rTJRuNGuTpcEeLKfa1zprTmM620scLuocoz0JUiDXZaJXL/WSbbefCfm8eW4j
- OYpkn1PSk6w2pmWGriiIHB5td7ZCREObRZ3d4dpU=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, patches@lists.linux.dev,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Zack Rusin <zack.rusin@broadcom.com>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, dri-devel@lists.freedesktop.org
-Subject: [PATCH 7.3 360/742] drm/vblank: timer: Do not block within critical
- section
-Date: Fri,  4 Dec 2026 19:03:44 +0900
-Message-ID: <20261204100644.642942634@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED33810E6DD;
+	Fri,  4 Dec 2026 10:39:01 +0000 (UTC)
+Received: from mail-m128202.netease.com (mail-m128202.netease.com
+ [103.209.128.202])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 399AF112E89
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 10:38:53 +0000 (UTC)
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 572009955;
+ Fri, 4 Dec 2026 18:38:49 +0800 (GMT+08:00)
+Message-ID: <2659a99c-5b56-4f52-802b-fcec8f4b07a4@rock-chips.com>
+Date: Fri, 4 Dec 2026 18:38:49 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v8 19/20] drm/bridge: analogix_dp: Handle HPD notification
+ from downstream bridge
+To: sashiko-reviews@lists.linux.dev, Heiko Stuebner <heiko@sntech.de>
+Cc: dri-devel@lists.freedesktop.org
+References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+ <20261130115152.1797928-20-damon.ding@rock-chips.com>
+ <sashiko-outbox-241045@kernel.org>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-241045@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa240a2a06a03a8kunme983847ca69ca
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHx5PVkNLShkeGB5PGR0fQ1YVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+ 5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=DVxm1/q8xR1h+Aw8ORhgcf+VnyM8GvoQaB13d9LuXQ16eQ21z4I3kAoCGZCTo5rL37HRlWXva0vSyr6ZvZNR2weZ3DMk7gNVkll8+TOk4iAiHtINxFcYHwmt7g0FdMBZ9bX3EWAY8ETT77DBF6GRhDMo7EMrlQrDyW6E6Ie4KWA=;
+ c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
+ bh=xz6318xo3TiY0XlVoTq99kqMnqee2a0ii0k315gGRC0=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,134 +55,229 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On 11/30/2026 8:21 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] drm/bridge: analogix_dp: stale detect status and redundant AUX
+>    probes
+> - [Medium] drm/bridge: analogix_dp: ignored wait_us in
+>    analogix_dpaux_wait_hpd_asserted()
+> - [Medium] drm/bridge: analogix_dp: bypassed HPD check in
+>    analogix_dp_detect_hpd()
+> --
+> 
+> commit 23ae2fa9f54b40e12639b8192ac7730ca3b660f6
+> Author: Damon Ding <damon.ding@rock-chips.com>
+> 
+> drm/bridge: analogix_dp: Handle HPD notification from downstream bridge
+> 
+> This commit adds an HPD notify mode for pipelines where hotplug events come
+> from a downstream bridge, muting native HPD interrupts and probing the sink
+> over the AUX channel on HPD notifications.
+> 
+> Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
+> 
+>> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+>> index e156fe9682582..04e9dc20fe86c 100644
+>> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+>> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> 
+> [ ... ]
+> 
+>> @@ -86,10 +86,29 @@ static void analogix_dp_init_dp(struct analogix_dp_device *dp)
+>>   	analogix_dp_init_aux(dp);
+>>   }
+>>   
+>> +static bool analogix_dp_probe_sink(struct analogix_dp_device *dp)
+>> +{
+>> +	u8 dpcd_rev = 0;
+>> +	int ret;
+>> +
+>> +	ret = pm_runtime_resume_and_get(dp->dev);
+>> +	if (ret)
+>> +		return false;
+>> +
+>> +	ret = drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &dpcd_rev);
+>> +
+>> +	pm_runtime_put_autosuspend(dp->dev);
+>> +
+>> +	return ret == 1 && dpcd_rev != 0;
+>> +}
+>> +
+>>   static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
+>>   {
+>>   	int timeout_loop = 0;
+>>   
+>> +	if (dp->hpd_notify_mode)
+>> +		return 0;
+>> +
+>>   	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
+>>   		if (analogix_dp_get_plug_in_status(dp) == 0)
+>>   			return 0;
+>> @@ -931,6 +950,10 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+>>   	struct analogix_dp_device *dp = to_dp(bridge);
+>>   	enum drm_connector_status status = connector_status_disconnected;
+>>   
+>> +	if (dp->hpd_notify_mode)
+>> +		return dp->connection_notified ? connector_status_connected :
+>> +						 connector_status_disconnected;
+>> +
+>>   	if (dp->force_connected_mode)
+>>   		return connector_status_connected;
+> 
+> [ ... ]
+> 
+>> @@ -1287,6 +1326,17 @@ static void analogix_dp_bridge_atomic_post_disable(struct drm_bridge *bridge,
+>>   		DRM_ERROR("Failed to enable psr (%d)\n", ret);
+>>   }
+>>   
+>> +static void analogix_dp_bridge_notify(struct drm_bridge *bridge, struct drm_connector *connector,
+>> +				      enum drm_connector_status status)
+>> +{
+>> +	struct analogix_dp_device *dp = to_dp(bridge);
+>> +
+>> +	if (!dp->hpd_notify_mode)
+>> +		return;
+>> +
+>> +	dp->connection_notified = analogix_dp_probe_sink(dp);
+>> +}
+> 
+> [Severity: High]
+> Does probing the sink in analogix_dp_bridge_notify() instead of
+> analogix_dp_bridge_detect() cause drm_bridge_connector_detect_ctx() to
+> return the stale pre-probe status?
+> 
+> drivers/gpu/drm/display/drm_bridge_connector.c:drm_bridge_connector_detect_ctx() {
+> 	if (detect) {
+> 		status = detect->funcs->detect(detect, connector);
+> 		...
+> 		drm_bridge_connector_hpd_notify(connector, status);
+> 	}
+> 	...
+> 	return status;
+> }
+> 
+> drm_bridge_connector_detect_ctx() calls .detect() first, notifies the bridge
+> chain with that result, and returns the pre-notify status. During initial
+> driver bind or system resume, before a downstream HPD event runs,
+> analogix_dp_bridge_detect() returns connector_status_disconnected even when
+> analogix_dp_bridge_notify() immediately probes the connected sink at the end
+> of the same detect call, leaving the display without modes because
+> DRM_CONNECTOR_POLL_HPD does not re-poll.
+> 
 
-------------------
+The stale status only exists between the driver bind and the first
+downstream HPD event. On the tested RK3576 IOTEST board, the
+downstream bridge reports the initial connected state 0.4 ms after
+the bind, while the first userspace .detect() call comes 622 ms
+later and reads the already updated cached state.
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+> Because drm_bridge_connector_detect_ctx() always invokes
+> drm_bridge_connector_hpd_notify(), every detection cycle also triggers
+> analogix_dp_probe_sink() again. On a cable unplug or a detect call with no
+> sink attached, analogix_dp_bridge_notify() ignores status ==
+> connector_status_disconnected and analogix_dp_detect_hpd() returns 0, so
+> drm_dp_dpcd_readb() performs all 32 AUX retries against a disconnected sink,
+> stalling for ~650 ms and logging 32 dev_err("AUX CH cmd reply timeout!\n")
+> messages per probe.
+> 
 
-commit f02d1f70d361c42d09569e51612d6be5ffceb7d6 upstream.
+Will fix in v9. .hpd_notify() will trust the downstream bridge for
+the removal events and update the cached state directly, so no AUX
+probe runs against an absent sink. For the connected events, the
+probe is skipped when the cached state already reports the sink as
+connected, which also covers the call replayed by the detect path.
 
-Remove try-to-cancel loop from drm_crtc_vblank_start_timer() to avoid
-a possible livelock while spinning within the loop. Hold interval_lock
-when starting and forwarding the vblank timer's hrtimer to avoid
-forwarding an already queued timer.
+> In addition, drm_bridge_connector_handle_hpd() drops dev->mode_config.mutex
+> before calling drm_bridge_connector_hpd_notify(), so a concurrent detect
+> call can read the old dp->connection_notified value while
+> analogix_dp_probe_sink() is still in flight. Finally, the commit message
+> still states that the probe result is refreshed by both the notify and the
+> detect paths.
 
-The vblank helper drm_vblank_disable_and_save() and the vblank IRQ
-handler hold the spin lock vblank_time_lock at some point. This can
-result in a deadlock if the vblank timer's disable code in
-drm_crtc_vblank_cancel_timer() calls hrtimer_cancel() directly: the
-helper waits for the timer function to complete and the timer function
-waits for the helper to release vblank_time_lock.
+The race window is only a few microseconds between the cached-state
+read in .detect() and the notification replayed by the detect path,
+so it needs a physical hotplug event to land exactly there. I have
+never seen it reproduce on the board, and it is basically
+impossible to hit in practice.
 
-drm_crtc_vblank_cancel_timer() works around this problem by calling
-hrtimer_try_to_cancel() instead. For re-enabling the vblank timer,
-drm_crtc_vblank_start_timer() currently waits for the vblank timer
-to stop. It runs into the same locking problem while waiting for the
-timer function to complete.
+> 
+> [ ... ]
+> 
+>> @@ -1450,7 +1501,12 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+>>   	if (dp->force_hpd)
+>>   		return 0;
+>>   
+>> -	pm_runtime_get_sync(dp->dev);
+>> +	if (dp->hpd_notify_mode)
+>> +		return analogix_dp_probe_sink(dp) ? 0 : -ETIMEDOUT;
+> 
+> [Severity: Medium]
+> Does analogix_dpaux_wait_hpd_asserted() ignore wait_us in hpd_notify_mode?
+> drm_dp_aux.wait_hpd_asserted is expected to wait up to wait_us microseconds
+> for the sink to come up without logging timeout errors, whereas a single
+> analogix_dp_probe_sink() call fails immediately with -ETIMEDOUT and logs 32
+> AUX timeout errors if the sink is still powering up.
+> 
 
-Resolve the locking problem by removing hrtimer_try_to_cancel() from
-drm_crtc_vblank_start_timer(). Hold interval_lock while starting or
-forwarding the hrtimer. Without holding interval_lock,
-drm_crtc_vblank_start_timer() could set an interval and start the
-hrtimer; while a concurrent timer function forwards the timer with the
-old interval. This can corrupt the ordering of the hrtimer's internal
-queue. Holding the lock prevents this from happening.
+Will fix in v9. The special case is dropped, and
+analogix_dpaux_wait_hpd_asserted() polls
+analogix_dp_get_plug_in_status() again. The cached state is refreshed
+by the notify path, so wait_us is honored without any AUX transfer or
+timeout messages.
 
-When starting the vblank timer, it is still possible that an already
-running timer sends out a vblank event at the previous vblank interval.
-This is merely an inconsistency and not critical.
+>> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+>> index af5e5a8ec88d6..125f4fecbaa28 100644
+>> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+>> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+> 
+> [ ... ]
+> 
+>> @@ -533,16 +533,15 @@ int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp)
+>>   {
+>>   	u32 reg;
+>>   
+>> -	if (dp->hpd_gpiod) {
+>> -		if (gpiod_get_value(dp->hpd_gpiod))
+>> -			return 0;
+>> -	} else {
+>> -		reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+>> -		if (reg & HPD_STATUS)
+>> -			return 0;
+>> -	}
+>> +	if (dp->hpd_gpiod)
+>> +		return gpiod_get_value(dp->hpd_gpiod) ? 0 : -EINVAL;
+>> +
+>> +	if (dp->hpd_notify_mode)
+>> +		return dp->connection_notified ? 0 : -EINVAL;
+> 
+> [Severity: Medium]
+> Is this dp->hpd_notify_mode check reachable when analogix_dp_detect_hpd()
+> returns 0 unconditionally at the top of the function? Every caller of
+> analogix_dp_get_plug_in_status() (analogix_dp_detect_hpd(),
+> analogix_dpaux_wait_hpd_asserted(), and analogix_dp_irq_thread()) is
+> bypassed or disabled in hpd_notify_mode, which also causes
+> analogix_dp_set_bridge() to get 0 from analogix_dp_detect_hpd() and proceed
+> with link training in analogix_dp_commit() even when dp->connection_notified
+> is false.
+> 
 
-Closes: https://lore.kernel.org/dri-devel/20260914111129.300691F00898@smtp.kernel.org/
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Fixes: 74afeb812850 ("drm/vblank: Add vblank timer")
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Javier Martinez Canillas <javierm@redhat.com>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.19+
-Link: https://patch.msgid.link/20261110084710.503870-2-tzimmermann@suse.de
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/drm_vblank.c |   34 ++++++++++++----------------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
+The skip in analogix_dp_detect_hpd() is intentional:
+analogix_dp_probe_sink() transfers over AUX and
+analogix_dpaux_transfer() calls analogix_dp_detect_hpd() first, so
+checking the cached state there would block the probe itself. The
+branch in analogix_dp_get_plug_in_status() becomes reachable again
+through analogix_dpaux_wait_hpd_asserted() in v9.
 
---- a/drivers/gpu/drm/drm_vblank.c
-+++ b/drivers/gpu/drm/drm_vblank.c
-@@ -2179,19 +2179,18 @@ static enum hrtimer_restart drm_vblank_t
- 	struct drm_crtc *crtc = vtimer->crtc;
- 	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
- 	struct drm_device *dev = crtc->dev;
--	unsigned long flags;
--	ktime_t interval;
--	u64 ret_overrun;
-+	u64 ret_overrun = 1;
- 	bool succ;
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	interval = vtimer->interval;
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		ktime_t interval = vtimer->interval;
- 
--	if (!interval)
--		return HRTIMER_NORESTART;
-+		if (!interval || hrtimer_is_queued(timer))
-+			return HRTIMER_NORESTART;
-+
-+		ret_overrun = hrtimer_forward_now(timer, interval);
-+	}
- 
--	ret_overrun = hrtimer_forward_now(&vtimer->timer, interval);
- 	if (ret_overrun != 1)
- 		drm_dbg_vbl(dev, "vblank timer overrun\n");
- 
-@@ -2220,7 +2219,6 @@ int drm_crtc_vblank_start_timer(struct d
- {
- 	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
- 	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
--	unsigned long flags;
- 
- 	if (!vtimer->crtc) {
- 		/*
-@@ -2230,22 +2228,14 @@ int drm_crtc_vblank_start_timer(struct d
- 		spin_lock_init(&vtimer->interval_lock);
- 		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
- 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
--	} else {
--		/*
--		 * Timer should not be active. If it is, wait for the
--		 * previous cancel operations to finish.
--		 */
--		while (hrtimer_active(&vtimer->timer))
--			hrtimer_try_to_cancel(&vtimer->timer);
- 	}
- 
- 	drm_calc_timestamping_constants(crtc, &crtc->mode);
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	vtimer->interval = ns_to_ktime(vblank->framedur_ns);
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
--
--	hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		vtimer->interval = ns_to_ktime(vblank->framedur_ns);
-+		hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	}
- 
- 	return 0;
- }
+For analogix_dp_set_bridge(), an absent sink fails the link training
+anyway, so the error is reported through the training failure.
 
-
+Best regards,
+Damon
