@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4761606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11234606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=H5p/C61I
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=PH3gjQu2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5DEBC1130D9;
-	Fri,  4 Dec 2026 17:40:39 +0000 (UTC)
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
- [209.85.216.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3059D1130D9
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:33 +0000 (UTC)
-Received: by mail-pj1-f48.google.com with SMTP id
- 98e67ed59e1d1-3b532dfb874so857533a91.3
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 09:40:33 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 650A51130D4;
+	Fri,  4 Dec 2026 17:40:42 +0000 (UTC)
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
+ [209.85.210.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 461B31130DA
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:35 +0000 (UTC)
+Received: by mail-pf1-f174.google.com with SMTP id
+ d2e1a72fcca58-8b68e59ab33so916305b3a.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 09:40:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=furiosa.ai; s=google; t=1796406032; x=1797010832; darn=lists.freedesktop.org;
+ d=furiosa.ai; s=google; t=1796406035; x=1797010835; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Rfmyun7YDA3cp3oLOvS63YzGW7WbIR0UYnU0V34ung4=;
- b=H5p/C61IulbeaBbdoFPaTL0b+V/gxYipE7hQ93yixVJ5aXNnXsN+7QI8YHYF/kqKYM
- oO7pNdz8mE+z9DYwWlR6fIWDL61gyyTxz8aOVPugAziIkfMgVo8l9nPWWKsyfPkMKdDN
- +PQAyK2jfQvsVXw/Mti4xrgv2MKA9MdcgM8YU=
+ bh=tpqdnSuB+znhrxcoUMf2zcADv34Ykf58TmOPlqIPuWk=;
+ b=PH3gjQu2HMPghm2EFtPQM/4qANnq2atkFA4CqHt3F18PwYPSnunys8fEJKYu/k6p16
+ +CxzMdcVCrkcRVEIvi7alMmK2yfe8s78cl9g3YrCwugPni6XoYa61gCSi2kguL92xp/C
+ VaMikwSKmFdWcvC38kxTMpTWYum26QfSSbE+Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796406032; x=1797010832;
+ d=1e100.net; s=20260707; t=1796406035; x=1797010835;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Rfmyun7YDA3cp3oLOvS63YzGW7WbIR0UYnU0V34ung4=;
- b=mSKVNWrKpfzi5mtgXD+ZMrFYfCLuHpgoinLYgl2miJJno81JC1amWzeXsxfOzO2qn4
- e+2UA1qpuGk+62hWr7aCBKXUuckHWMXsez433VoTIRJuvXoEVtKLBuehNclRBdEK+hsr
- LEqY+ULK/3tDjREOTMkLaQzwvmwYbGRFapCRnag2Bb66sJc8LcszM+Npej5DlIrWoG3o
- Zf1AHnOckT/z8TgTBS5aau79UwVGxYRwSd1Gv666PXDPdmtQBbOdiN7JSsCrDORATfEb
- Tz9x+CutAIrcqGfexAfj5DPChRZCIGiQojMtO0Pcs+Br7rP0y/tt7GDMMQyi1B2y5yxb
- huvQ==
+ bh=tpqdnSuB+znhrxcoUMf2zcADv34Ykf58TmOPlqIPuWk=;
+ b=GPwft/3Y/7yl7RxBa2VsIzECWg8xgR0nWDreVl2qR20URBaIjrtX52+0V3bIwq7O5x
+ EJIn5KcZwFNWbnePR2NczlHAedL0OfxCFPslGFdsn0ydPY/ppAFfTtDDXhjPfaDp7kXo
+ 9EW3Y+v73lvzgnVgLYo4cpKHei0iketgLEhdzLzxRL7wUrWaQVw6HOl+FtsAURSqx75I
+ gU8xjcGVMDyqWGDTgTl4VxbGWRPhFOmrf0X2VJp8DL/HmB5FTjrBKWoW8ER5q82CT6bK
+ Md+ZcjGWdWHISITFhylOec4goP+LIAw8gJpzbyDb4HXnnnk0D/vQIG23nE6XEGH3vyZz
+ VP4Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErEoS6VfjXZuqOWqj8sKPDQrkJFsg9LNswq1eHYpKcDL3RUe4GxWiBJT6ohMeatOttLnz+YyLD5+so0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uED/Txi2W4wn5UFvzjBFxJzlhBY3GglMSdpWdClTa/El15FC/lB
- 6tRldmTYBwHnMa0uzGj9v4BQT+nGlycIWX/E0XA7T2qQFUQQUkZYgD+36TLntsMAAwI=
-X-Gm-Gg: AZFdTZftqSby+60SgyVC5ozxp6eC8NAp8jfVa7QRJ4OZW1Fy7EO7Sq4VC/YGN83IIag
- GfNZmN4JblceEN++hWLPJNK+sdER7yS/V3r9U9hw4xHf42EYxbTY6Z17GZlF266JvJH+lkmBXL5
- 0EOB0ffdUMIepAO8jmOAXBWBsQhq9KuH6Zr7XTD4/K8alNRj2W/vFdP/UvYpt3FrEEijGuEkrEa
- Bk1/TPpsLGr1YZgqpngr7OWBEyCxOQrK0Z1DqZVPULBII+UBZKLjdSom/lCKlQn3ZI+1oYSiwn5
- yfARa6gzgylYzVpavi8wZi6gA/x+VBqJWvVScXC4OjUegtXXVpMOHDMjHku9+fu7A2XFNRSOwIW
- iSb0NytzbEbslevO3ti73t0hO57eW6ziM/w6lXtpuuxJD+5rU84s1hZjir4zgd2Dg25fRpqBfGP
- YWgzxEL+B2RqKsfvYJNZ/YskEAS457y7M28sZZ3rRrxIYuZI6PSryDyRgKRJFBdGcydhh0oWJ/R
- a5otX14INAfc6jpSItxeYrJnBmpDMyym3wAafIqOKjwrj2CFPbui500xlwJlM213ONDY6vCC0Tw
- H2rLicVZAk/8JigZ8z7cp6iONorkwTYflqbHv9Z+mR4tfuNlabVEtNSQgvugy3IwgtyxBXRrNPX
- heGt5AUhz3aLBa2ASFbs0GwIRlH3baTSInw==
-X-Received: by 2002:a17:90b:224e:b0:3ac:6fcf:91d2 with SMTP id
- 98e67ed59e1d1-3b5e063ee1amr2398872a91.19.1796406032419; 
- Fri, 04 Dec 2026 09:40:32 -0800 (PST)
+ AL+hErGPq1ugun+nHLn5HNJ5X6QOqEM19eaZ3U4kQBZQjCU6VFlldNsx8k8/okgr0e+qAhGadCSn4SDTm9k=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9SMerXTRZqMlfqHlijTQX2I4Rj4C4TQdzmYp5iPCv5EmwweDRP
+ nfjVnKxn/eNwpU7RKvSs2PzVlZBHXWIgk6EUWkreQWkV8rEad/wW+vlWHUXdzN7PT0w=
+X-Gm-Gg: AZFdTZduLvI+FC6MQ6+qEV9zIIyRV3TEVdJeBOErm3xtAO/PmM3dUaus6y+cY4SPafh
+ uwZIpDyfsGWPPY1ZLzlUwRl4XTa+p3wHJVIfdvKJcjxrEPWVTi4FbNoPGMkMCpvzZEMnWgkwCQ0
+ 8Tb/vgZxqJXBXb3D8JoYb+3QlUZ2qubAyhmtueWuwp6VKSt8w2GQnexILQ1os2RgAqaW57h2qyJ
+ IpBp1f1LI+fe4MtklW68HdV1RcvhJf+rPD/RkwbMcREVBbYyugzd+xl4k1bmOneaV1b7VJjVgb4
+ wWUodU90IPbuITNjvqSzpy+H4FNGUeSvuaMd7MhvQMmTIccJhWhEgmU9Xb4/0kqM0ZTbmoc8NqQ
+ ntavVzb3Pdbz/WTZoJjT3JK+5O6qeXa2ZSmvfe0/IlnbtooIVZhZG1gUVW3yNp7a4lZ2VxCYYkW
+ 4bzDBG9zqRKTc8CJDLBV0QI6kD3FDQol5yurdlklS5GX4KiS3v63j2z0K5GmWTvglIaDv0FLOBp
+ I0hnuqOuYkb6mEB/TxKr2RG4QosoLsxuHJRbwLVSi+ly29IkZxwyOSkWeQBriYzgSHnFSulQ750
+ iBrgsaP1Qe2dWbvCbtnr//+Dq0D15o9yMDZelS+9C7Nth1kQsNK40UT9CzB1ppDeNfT2Acplpo2
+ Rh2vK+MsY0Q6J
+X-Received: by 2002:a05:6a00:3020:b0:8a0:2cfd:87cb with SMTP id
+ d2e1a72fcca58-8de2da10397mr2765416b3a.43.1796406034737; 
+ Fri, 04 Dec 2026 09:40:34 -0800 (PST)
 Received: from rock-5b-plus ([61.83.209.48]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.30
+ d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 09:40:32 -0800 (PST)
+ Fri, 04 Dec 2026 09:40:34 -0800 (PST)
 From: Sidong Yang <sidong.yang@furiosa.ai>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Oded Gabbay <ogabbay@kernel.org>
@@ -65,10 +65,10 @@ Cc: Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
  Haoming Gao <Naixumogu@whut.edu.cn>, Hu Xinyao <huxinyao@kylinsec.com.cn>,
  dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] accel/rocket: Skip CPU cache sync when prep_bo wait
- fails
-Date: Sat,  5 Dec 2026 02:40:08 +0900
-Message-ID: <20261204174009.274509-3-sidong.yang@furiosa.ai>
+Subject: [PATCH v2 3/3] accel/rocket: Wait for read fences in
+ rocket_ioctl_prep_bo()
+Date: Sat,  5 Dec 2026 02:40:09 +0900
+Message-ID: <20261204174009.274509-4-sidong.yang@furiosa.ai>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204174009.274509-1-sidong.yang@furiosa.ai>
 References: <20261204174009.274509-1-sidong.yang@furiosa.ai>
@@ -94,41 +94,37 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rocket_ioctl_prep_bo() calls dma_sync_sgtable_for_cpu() unconditionally,
-even when dma_resv_wait_timeout() fails with -ETIMEDOUT, -EBUSY, or
--ERESTARTSYS.
+DRM_IOCTL_ROCKET_PREP_BO begins CPU ownership of a BO and has no
+read/write direction flag: userspace calls it before reading an output
+buffer as well as before overwriting an input buffer for reuse.
 
-When the wait fails, the job may still be running and the device still
-owns the buffer, so it must not be synced for CPU access. The caller
-gets an error and cannot use the buffer anyway.
+Since commit 4d8cb7be620e ("accel/rocket: publish read fences for input
+buffers"), in-flight jobs attach DMA_RESV_USAGE_READ fences to their
+input BOs. Waiting only for DMA_RESV_USAGE_WRITE therefore returns
+immediately while an NPU job is still reading the buffer.
 
-Only sync the buffer for CPU access when the wait succeeds.
+Wait for DMA_RESV_USAGE_READ so PREP_BO waits for both write and read
+fences before transferring ownership back to the CPU.
 
-Fixes: 525ad89dd904 ("accel/rocket: Add IOCTLs for synchronizing memory accesses")
+Fixes: 4d8cb7be620e ("accel/rocket: publish read fences for input buffers")
 Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
 ---
- drivers/accel/rocket/rocket_gem.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/accel/rocket/rocket_gem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index c50b685bf6df..2fdf9cf6548b 100644
+index 2fdf9cf6548b..586b7230872d 100644
 --- a/drivers/accel/rocket/rocket_gem.c
 +++ b/drivers/accel/rocket/rocket_gem.c
-@@ -167,9 +167,11 @@ int rocket_ioctl_prep_bo(struct drm_device *dev, void *data, struct drm_file *fi
+@@ -161,7 +161,7 @@ int rocket_ioctl_prep_bo(struct drm_device *dev, void *data, struct drm_file *fi
+ 	if (!gem_obj)
+ 		return -ENOENT;
+ 
+-	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_WRITE, true, timeout);
++	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_READ, true, timeout);
+ 	if (!ret)
+ 		ret = timeout ? -ETIMEDOUT : -EBUSY;
  	else if (ret > 0)
- 		ret = 0;
- 
--	shmem_obj = &to_rocket_bo(gem_obj)->base;
--
--	dma_sync_sgtable_for_cpu(dev->dev, shmem_obj->sgt, DMA_BIDIRECTIONAL);
-+	if (!ret) {
-+		shmem_obj = &to_rocket_bo(gem_obj)->base;
-+		dma_sync_sgtable_for_cpu(dev->dev, shmem_obj->sgt,
-+					 DMA_BIDIRECTIONAL);
-+	}
- 
- 	drm_gem_object_put(gem_obj);
- 
 -- 
 2.53.0
 
