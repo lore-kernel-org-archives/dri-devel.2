@@ -2,63 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A437606A69A
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F93606A685
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 15E6210FC49;
-	Tue,  8 Dec 2026 15:44:33 +0000 (UTC)
-X-Greylist: delayed 348 seconds by postgrey-1.36 at gabe;
- Tue, 08 Dec 2026 07:04:09 UTC
-Received: from smtp.cecloud.com (sg-smtp01.cecloud.com [13.251.65.157])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 17B2510F560;
- Tue,  8 Dec 2026 07:04:09 +0000 (UTC)
-Received: from smtp.cecloud.com (unknown [103.166.174.66])
- by smtp.cecloud.com (Postfix) with ESMTP id BE1E9177;
- Tue,  8 Dec 2026 14:58:19 +0800 (CST)
-Received: from localhost (localhost [127.0.0.1])
- by smtp.cecloud.com (Postfix) with ESMTP id 6D095900116;
- Tue,  8 Dec 2026 14:58:15 +0800 (CST)
-X-MAIL-GRAY: 0
-X-MAIL-DELIVERY: 1
-X-SKE-CHECKED: 1
-X-ABS-CHECKED: 1
-X-ANTISPAM-LEVEL: 2
-Received: from desktop-eliebag (unknown [39.156.73.11])
- by smtp.cecloud.com (postfix) whith ESMTP id
- P849909T281471161332080S1796713093097443_; 
- Tue, 08 Dec 2026 14:58:13 +0800 (CST)
-X-IP-DOMAINF: 1
-X-RL-SENDER: pengli01@cestc.cn
-X-SENDER: pengli01@cestc.cn
-X-LOGIN-NAME: pengli01@cestc.cn
-X-FST-TO: austin.zheng@amd.com
-X-RCPT-COUNT: 12
-X-LOCAL-RCPT-COUNT: 1
-X-MUTI-DOMAIN-COUNT: 0
-X-SENDER-IP: 39.156.73.11
-X-ATTACHMENT-NUM: 0
-X-UNIQUE-TAG: <1316a6d05040a57ad180dd550de9f77e>
-X-System-Flag: 0
-Date: Tue, 8 Dec 2026 14:58:12 +0800
-From: "Li Peng" <pengli01@cestc.cn>
-To: austin.zheng <austin.zheng@amd.com>, jun.lei <jun.lei@amd.com>, 
- harry.wentland <harry.wentland@amd.com>, sunpeng.li <sunpeng.li@amd.com>, 
- alexander.deucher <alexander.deucher@amd.com>, 
- christian.koenig <christian.koenig@amd.com>, airlied <airlied@gmail.com>, 
- simona <simona@ffwll.ch>
-Cc: siqueira <siqueira@igalia.com>, amd-gfx <amd-gfx@lists.freedesktop.org>, 
- dri-devel <dri-devel@lists.freedesktop.org>, pengli01 <pengli01@cestc.cn>
-Subject: [PATCH] drm/amd/display: Drop unneeded semicolons
-X-Priority: 3
-X-GUID: 626E0B4E-69E3-4CFB-BE0A-0540A81B48CA
-X-Has-Attach: no
-X-Mailer: Foxmail 7.2.25.600[cn]
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13A9710FC45;
+	Tue,  8 Dec 2026 15:44:29 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30DB210E4BC
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:10:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=33
+ 5AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=; b=M32XW1lRvgXjU3TUhP
+ MmZCZGNg0DDWERkj+jPkRTmmiPIgzvDBjAqctyjVtnV0Pmn0ibLvgLZPjOiI7459
+ QUYjgm5QZJ4O1OHFP2GCFS8Zhng/OS0snzAhI0J/tdVN/gfB20gPnD09cgyFPWVc
+ zOjvRVi+N3YOoX1OQiiRKvh5A=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id
+ _____wCX82tpgxJrGOEJMg--.34081S2; 
+ Fri, 04 Dec 2026 17:10:01 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: stable@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/omap: dsi: check IS_ERR() on syscon_node_to_regmap() in
+ dsi_probe()
+Date: Fri,  4 Dec 2026 17:09:58 +0800
+Message-ID: <20261204090959.1768328-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Message-ID: <202612081458123176402@cestc.cn>
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wCX82tpgxJrGOEJMg--.34081S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7urW8tr1xGw1kKry3CFyrtFb_yoW8GrWrpr
+ WqkayUur1qyr4fKrySqasIya40yw17GFWS9F9rJwn7uFn8Jw15Wr13Wa4YqFZ5trWkGF4a
+ yFsrAFWkXFyxZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jDa93UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QlaqmsSg2nS6AAA39
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,56 +56,49 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MIME_BASE64_TEXT,SPF_HELO_NONE,SPF_PASS,
-	TVD_SPACE_RATIO autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RHJvcCB1bm5lZWRlZCBzZW1pY29sb25zLgoKU2lnbmVkLW9mZi1ieTogTGkgUGVuZyA8cGVuZ2xp
-MDFAY2VzdGMuY24+Ci0tLQogLi4uL2RtbDIxL3NyYy9kbWwyX2NvcmUvZG1sMl9jb3JlX2RjbjZf
-ZnVuY3NfbW9kZV9zdXBwb3J0LmMgICB8IDQgKystLQogZHJpdmVycy9ncHUvZHJtL2FtZC9kaXNw
-bGF5L2RtdWIvc3JjL2RtdWJfZGNuNjAuYyAgICAgICAgICAgICB8IDIgKy0KIDIgZmlsZXMgY2hh
-bmdlZCwgMyBpbnNlcnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2RyaXZl
-cnMvZ3B1L2RybS9hbWQvZGlzcGxheS9kYy9kbWwyXzAvZG1sMjEvc3JjL2RtbDJfY29yZS9kbWwy
-X2NvcmVfZGNuNl9mdW5jc19tb2RlX3N1cHBvcnQuYyBiL2RyaXZlcnMvZ3B1L2RybS9hbWQvZGlz
-cGxheS9kYy9kbWwyXzAvZG1sMjEvc3JjL2RtbDJfY29yZS9kbWwyX2NvcmVfZGNuNl9mdW5jc19t
-b2RlX3N1cHBvcnQuYwppbmRleCA3MWQxNGZiOGM4MzAuLjVkZDIyMDAzZjE2NSAxMDA2NDQKLS0t
-IGEvZHJpdmVycy9ncHUvZHJtL2FtZC9kaXNwbGF5L2RjL2RtbDJfMC9kbWwyMS9zcmMvZG1sMl9j
-b3JlL2RtbDJfY29yZV9kY242X2Z1bmNzX21vZGVfc3VwcG9ydC5jCisrKyBiL2RyaXZlcnMvZ3B1
-L2RybS9hbWQvZGlzcGxheS9kYy9kbWwyXzAvZG1sMjEvc3JjL2RtbDJfY29yZS9kbWwyX2NvcmVf
-ZGNuNl9mdW5jc19tb2RlX3N1cHBvcnQuYwpAQCAtMzI4LDcgKzMyOCw3IEBAIHZvaWQgZGNuNl9t
-c19jYWxjdWxhdGVfd3JpdGViYWNrX2JhbmR3aWR0aCgKICAgICAgICAgICAgICAgIH0KICAgICAg
-ICB9CiAKLSAgICAgICBETUxfTE9HX0RFQlVHXzJEX0FSUkFZX0RPVUJMRShvdXRwdXRzLT5Xcml0
-ZUJhbmR3aWR0aCwgZGlzcGxheV9jZmctPm51bV9wbGFuZXMsIERNTDJfTUFYX1dSSVRFQkFDSyk7
-OworICAgICAgIERNTF9MT0dfREVCVUdfMkRfQVJSQVlfRE9VQkxFKG91dHB1dHMtPldyaXRlQmFu
-ZHdpZHRoLCBkaXNwbGF5X2NmZy0+bnVtX3BsYW5lcywgRE1MMl9NQVhfV1JJVEVCQUNLKTsKICAg
-ICAgICBETUxfTE9HX0ZVTkNfRVhJVCgpOwogfQogCkBAIC00MjU1LDcgKzQyNTUsNyBAQCBlbnVt
-IGRtbDJfc3RhdHVzIGRtbDJfY29yZV9kY242X2Z1bmNzX3ZhbGlkYXRlX3NvbHV0aW9uKHN0cnVj
-dCBkbWwyX2NvcmVfaW5zdGFuYwogICAgICAgIGVudW0gZG1sMl9zdGF0dXMgc3RhdHVzID0gRE1M
-Ml9TVEFUVVNfT0s7CiAgICAgICAgc3RydWN0IGRtbDJfY29yZV9jYWxjdWxhdGVfbXNfY29udGV4
-dCAqY2FsY19tc19jdHggPSAmY29yZS0+c2NyYXRjaC5tb2RlX3N1cHBvcnRfbG9jYWxzLmNhbGNf
-bXNfY3R4OwogICAgICAgIHN0cnVjdCBkbWwyX2NhbGN1bGF0ZV9tY2FjaGVfYWxsb2NhdGlvbl9p
-bl9vdXQgKmNhbGNfbWNhY2hlX2FsbG9jYXRpb25fcGFyYW1zID0KLSAgICAgICAgICAgICAgICAg
-ICAgICAgJmNvcmUtPnNjcmF0Y2gubW9kZV9zdXBwb3J0X2xvY2Fscy5jYWxjX21jYWNoZV9hbGxv
-Y2F0aW9uX3BhcmFtczs7CisgICAgICAgICAgICAgICAgICAgICAgICZjb3JlLT5zY3JhdGNoLm1v
-ZGVfc3VwcG9ydF9sb2NhbHMuY2FsY19tY2FjaGVfYWxsb2NhdGlvbl9wYXJhbXM7CiAgICAgICAg
-c3RydWN0IGRtbDJfY29yZV9pbnRlcm5hbF9kaXNwbGF5X21vZGVfbGliICptb2RlX2xpYiA9ICZj
-b3JlLT5jbGVhbl9tZV91cC5tb2RlX2xpYjsKICAgICAgICB1bnNpZ25lZCBpbnQgaTsKIApkaWZm
-IC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL2FtZC9kaXNwbGF5L2RtdWIvc3JjL2RtdWJfZGNuNjAu
-YyBiL2RyaXZlcnMvZ3B1L2RybS9hbWQvZGlzcGxheS9kbXViL3NyYy9kbXViX2RjbjYwLmMKaW5k
-ZXggOGMzY2M1MWMwN2EzLi5iZTY2NmJkNjUxZDggMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvZ3B1L2Ry
-bS9hbWQvZGlzcGxheS9kbXViL3NyYy9kbXViX2RjbjYwLmMKKysrIGIvZHJpdmVycy9ncHUvZHJt
-L2FtZC9kaXNwbGF5L2RtdWIvc3JjL2RtdWJfZGNuNjAuYwpAQCAtMTAxLDcgKzEwMSw3IEBAIHZv
-aWQgZG11Yl9kY242MF9yZXNldChzdHJ1Y3QgZG11Yl9zcnYgKmRtdWIpCiAgICAgICAgY29uc3Qg
-dWludDMyX3QgdGltZW91dF91cyA9IDEgKiAxMDAwICogMTAwMDsgLy8xcwogICAgICAgIGNvbnN0
-IHVpbnQzMl90IHBvbGxfZGVsYXlfdXMgPSAxOyAvLzF1cwogICAgICAgIHVpbnQzMl90IGkgPSAw
-OwotICAgICAgIHVpbnQzMl90IGVuYWJsZWQsIGluX3Jlc2V0LCBzY3JhdGNoLCBwd2FpdF9tb2Rl
-LCBvdXRzdGFuZGluZ19yZXE7OworICAgICAgIHVpbnQzMl90IGVuYWJsZWQsIGluX3Jlc2V0LCBz
-Y3JhdGNoLCBwd2FpdF9tb2RlLCBvdXRzdGFuZGluZ19yZXE7CiAKICAgICAgICBSRUdfR0VUKERN
-Q1VCX0NOVEwsCiAgICAgICAgICAgICAgICAgICAgICAgIERNQ1VCX0VOQUJMRSwgJmVuYWJsZWQp
-OwotLSAKMi41My4wCgo=
+dsi_probe() stores the return value of syscon_node_to_regmap(np) into
+dsi->syscon without checking IS_ERR(). If syscon_node_to_regmap() fails
+(for example with -EPROBE_DEFER or -ENOMEM), probe succeeds with an
+ERR_PTR stored in dsi->syscon.
 
+When the DSI pads are later enabled, dsi_omap4_mux_pads() and
+dsi_omap5_mux_pads() pass dsi->syscon directly to regmap_update_bits(),
+dereferencing the ERR_PTR and crashing the kernel.
 
+Check IS_ERR(dsi->syscon) and return PTR_ERR(dsi->syscon) on failure.
+
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: 9e1305d0d1fd ("drm: omapdrm: dsi: Handle pin muxing internally")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/omapdrm/dss/dsi.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/gpu/drm/omapdrm/dss/dsi.c b/drivers/gpu/drm/omapdrm/dss/dsi.c
+index 838b34ea7..8ffe66620 100644
+--- a/drivers/gpu/drm/omapdrm/dss/dsi.c
++++ b/drivers/gpu/drm/omapdrm/dss/dsi.c
+@@ -4981,6 +4981,8 @@ static int dsi_probe(struct platform_device *pdev)
+ 
+ 		dsi->syscon = syscon_node_to_regmap(np);
+ 		of_node_put(np);
++		if (IS_ERR(dsi->syscon))
++			return PTR_ERR(dsi->syscon);
+ 	}
+ 
+ 	/* DSI VCs initialization */
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
