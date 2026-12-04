@@ -2,62 +2,177 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A84606A68C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADE1606A332
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:10:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LgyZ5Q5+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF24F112DB2;
-	Fri,  4 Dec 2026 09:05:19 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id 81DA5112D84
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:05:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 11473112DC5;
+	Fri,  4 Dec 2026 09:10:22 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61CC610E4BC;
+ Fri,  4 Dec 2026 09:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzg
- eyr5eWRjI=; b=ZR6jczv2Ksy/4pH5ZUdDYJWk+ju3EP+1oFE/jbKmjUiKOLq6mC
- Chy26IX2s1pglruv4vobdOBVAO8Py/xB+Xkg622NzyPSh+U/yiwN68/Dwe6ltIAj
- v8PAuvjD/5lgivM/wJ1G1SCMf0DKs36d7HAUZzlCSiE6yo6neWr3ter5s=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
- by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id
- BrQMCkC22gA6ghJrL9OKAg--.4871S4; 
- Fri, 04 Dec 2026 17:05:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 2/2] fbdev: fbmem: don't fail registration when fbcon cannot
- take over
-Date: Fri,  4 Dec 2026 17:04:57 +0800
-Message-Id: <20261204090457.7130-3-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
-References: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796375411; x=1827911411;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=MV80Yv3bpsj3LLWgc+Ny1cTXR9WMXhCWD6hsMfeIqcM=;
+ b=LgyZ5Q5+q5OBgad+jRE2pwE40agqk5GbTR47Z5O5XoO83NPl6A8zrODL
+ +CX7bojTPKddN0GSgWUx3dThl7mLpB9Dm1F/GqHPfuu2YJJ8d9nCty1r0
+ lQ0PiV2uCdDFUpDAk/A7bgIcfWqkTdfwSB9mbgJyEpmbVKsVTLaxU+J+A
+ YltN2ygt7Lgedu9U9uy039V8BooovEIDRLoUShm5iEMyvaUezjnzClQg7
+ IwZrA6J7G0UG+iKalwU6WPEW5hp3SYTUs6WAilBoS6ulaM9WMe5Q/EnqV
+ kH7igQDwo9aRtegvM0gqOdcDIQiibR9JrFVjRDpBXm7Ru5DoN1WawT3jU Q==;
+X-CSE-ConnectionGUID: oqvE5bRtSOmJ17urEgKj3g==
+X-CSE-MsgGUID: YZGnfD70SXKgxLBLVQLy6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5458135"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5458135"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:10:10 -0800
+X-CSE-ConnectionGUID: jKt/hKQ6Q6mZNBhG/JVmSA==
+X-CSE-MsgGUID: KFWzOwOeS9yLoJs+vsqslQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14233632"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:10:09 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 01:10:09 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 01:10:09 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.39) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 01:10:07 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=arWcvFgtAyTYFBGujgoubxgHpdBknAV9bewXCa4ogB+W6cr/9+dKHppFYT5zPXi5TisjDIs8APG1iWDheOrrq9PsNYBVUCnk8ksMIsW5nqEq+C26MBH1easFq6HHI63ll0BdX23QvVHpIa6dcYNv9jA/IIcinm+pEvz/v9PNxQrL2NoZYY9erNNrVjRcyhvTlxh2BB3xTsaGg5uuuSLo5o08uV3k6wCAQmU4xA1oOU9N+eLH1MMoKNYPCE/+yeMF7X/tZ0RjNDEvqaeTnffa16yofWQWkfSjIpmqReChQv+0PfDiAQrVfW2j8rcO+0shL7hMJFCnw9ZjvL/LhagEdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n7o5aIvXXuEesQqbvWmBKpUIoOmmtWBEH76GltkFLPo=;
+ b=wlV/c4rfldIJw2DlhK4Zjwbi4Ggx0OV24in8BdLESNZh5vu7sAomOkNNG0EGYRGits0iA6lWxFNFU/fMPpXZh5VIC9VZWU3nRamwl+tlrHIsjgZSNTavLHYgZto1fQSdqSrEV9W+kBjzT2FqRWk8GXjF0GelMR848Bc9SvrJHE5p1bAH8xvQ5lHG7PzB2I40QXqFFF5lLPWtlxaiIph4uiDEuj/jK4HKGHFUEDs57Sq+EgmejAHx9drlF4csWP3kdwWdtcWSLv+Hww4w3XT0TAHyhgS8hIik4PszZbsRGk/ZIQLwbNAzsOYpWa3XsQJU52y6pKUpIIL14Q8HIwXsdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by PH7PR11MB6332.namprd11.prod.outlook.com (2603:10b6:510:1fc::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 09:10:03 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:10:03 +0000
+Date: Fri, 4 Dec 2026 01:09:58 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+CC: Jason Gunthorpe <jgg@ziepe.ca>, Alistair Popple <apopple@nvidia.com>,
+ "Dave Airlie" <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ "Simona Vetter" <simona.vetter@ffwll.ch>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian
+ <kevin.tian@intel.com>, "Xu Yilun" <yilun.xu@linux.intel.com>, Karl
+ Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
+ Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher
+ <alexander.deucher@amd.com>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ <amd-gfx@lists.freedesktop.org>, <linux-media@vger.kernel.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-rdma@vger.kernel.org>,
+ <iommu@lists.linux.dev>, Keith Busch <kbusch@kernel.org>, Jens Axboe
+ <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
+ <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, Mina Almasry <almasrymina@google.com>,
+ <netdev@vger.kernel.org>, Alexey Kardashevskiy <aik@amd.com>,
+ <zhipingz@meta.com>, <treding@nvidia.com>, <jhubbard@nvidia.com>,
+ <chaitanyak@nvidia.com>, Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
+References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+ <20261202132810.GE351887@ziepe.ca>
+ <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
+X-ClientProxiedBy: PH7P223CA0002.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:338::28) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BrQMCkC22gA6ghJrL9OKAg--.4871S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy8Xw1UXFWfXF4kGr45KFg_yoW8Cw1fpF
- s8Ka45KrZ8tr4Uuw4Uua1I9F95C3Z7WrWF9FW7t3W5Zrs8XrW09rWUJa4UGa45Ar1xAry0
- qF4UJw48uFW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUQCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
- 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
- CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
- 6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
- AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
- x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI4
- 02YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GFWl42xK
- 82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGw
- C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48J
- MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMI
- IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E
- 87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUVjjgUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAAAsN
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB6332:EE_
+X-MS-Office365-Filtering-Correlation-Id: be14624a-514a-43b8-848b-08df51e661b8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|376014|1800799024|23010399003|366016|22082099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|10067099003|261026140227099003|261102130727099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: cnOJL0FQp+Vy3hkgkLxF2fEVuldnwFrVrS/pXvYY3u5TcX8hvR9P/1quHWIWdzxNtcQgSKGwYXngKPDPSKfYyonYRtZ8F09hDlkK8gUKbD7K4mvDp725IgLfUOaDegXCDzh93vO95iK4mp9iB9+n5N+lvpDz5oKEMLoJJZ7doW+7bs8d1m/ULYEzPKDGV3ak8VGggDZcbuIEByqGanvKU2F9gXhEps3nfxPZ1469IfQ5u0BHzFDRiYoSKa9Cj78z42t7czJlzmPEOvQ5nFcVttsaMwZBuGfhj4XevPch+sK8hdzpOEPzTst4gxvqD0J+NFSEcgtei13uegTET+Em9aIOjM1M/YoNM3cpjLeW7ba4+RzOOUOPNFJZwA8EANcCK5mc6w+jLno7p+WOaV7mfOS53zC2RbOw7xtGNf5Lm9FLiAgcqcOomW5EnqITV6U8rYvi3baBB+Nx+nAu8s4Lt62rORCdcecE4JsQkEq/+1K2KCykNdiIeWKyeQQpA1Y2yUumHQbnaCoJ/5LkE/ZCzfcjfxbMUwsCJgfsH1txGeMsHRoCTw4VAHBYJz0wqhQBW21JV2iNXDHZ3DzDsFaiBmxjhWrceuHXg55uOpb5RQCxvAGWp7bqK2eCcTAGKG56hDQ3v/ygP7ZYNyvEM+4yqIUDhl/CfJ6bTy5lNjNPZTs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(10067099003)(261026140227099003)(261102130727099003)(18002099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?C18EbJMtuK9SCZzaJzesLVVHJjhoux1q1m5w2RkcC8HoBtN8sD3PyR0hJO?=
+ =?iso-8859-1?Q?YlmbEij0S3SYvWwodFZ4S5HC8WIBdHgRc0+V4dGMkqeYDN6pnrjHZrVvPv?=
+ =?iso-8859-1?Q?qJyPjHUdI3cFMeKljDLvp+zM/DbKU9wua8VdKuCNno1zLwtk6NXKcHP5P+?=
+ =?iso-8859-1?Q?KQpPganh40J8GjS0F7sv79Sb2gDt4J+oufjZwE4sa9yvMpju7bZqH37CZj?=
+ =?iso-8859-1?Q?2NKT2L4w4IlW0kEbuyqbRfXp5QOff4zB+CCcEoOZSlG3XpLE01f+y7Emxh?=
+ =?iso-8859-1?Q?X2L6cTnjKARmFycdCGjeicOv4TFtay5IJWmj8jVjqU9RRij1NwwkWqX7Ma?=
+ =?iso-8859-1?Q?3H2n4R+HnPGucWbGK5nN6gb94lP1RT5OmmRpKAvwwRW7tF4VUKG7I7zFNE?=
+ =?iso-8859-1?Q?tOFTtXLIR9bkUvSmcG1CgrNL0P5/HGEithwmSAT/NRe+bHWkM1mg+zKciz?=
+ =?iso-8859-1?Q?OMu59y9P/93JuDUkLOeblv2C3QyuNhQoXD6jusvyPDj0tyNbjG3KV/nGAk?=
+ =?iso-8859-1?Q?pZmYmKHa/IJQ0Upzwpk8I2pdcb+omsTm4CP/xWAMhMuAyfAZAqTjhYgthw?=
+ =?iso-8859-1?Q?JaxVmzsapDvHNBWFyTVfHPlXHn3ovlOQpo+AHkoyP6J2Ou2iC0UI8FK/K0?=
+ =?iso-8859-1?Q?EMWXO82OfjyN22VcBRzJH+kfGJF7jWiDIrjQspZfms5OcvnPhzxvKKzLah?=
+ =?iso-8859-1?Q?uNlUErUS1RVhDxl7WhNC6XoSISxwfZOHnY2yYFcSBscIJUtFK3KcmC/bR6?=
+ =?iso-8859-1?Q?gXkT6Xild6+6j2h0SQK3wL6OiaPOF6IgbOv50sdr+oYR5Ftszo7ERwpik7?=
+ =?iso-8859-1?Q?x1rZojX6KH53XBa783+bitDABf57h5nVTdgv64hp1dzjq68L1uQmHnSiI9?=
+ =?iso-8859-1?Q?7PXQVtpYqt/EkrkL4eUQ2gQA4+rbimB2QrtfCqmPmlE8QU6uBPCNRO8V/v?=
+ =?iso-8859-1?Q?+khAbqhWG2TOdGCz/fRCWhAj3C+Pxuk9s8h3iFY/cZt1PBOtY55Q6fRHpD?=
+ =?iso-8859-1?Q?gsG7HUgQGpdyvBmTIk2x81RoRXhrT001bcH1pJH9/OQxZXBfxkMa8CjDIw?=
+ =?iso-8859-1?Q?ItaR2G0sYaGAU4gwdPw3b6yHmj32UB/a41iwdsMmO1I69qwIrCBhG22Stl?=
+ =?iso-8859-1?Q?mDwu76/GfxyGEFQTcUp1KgQge+ztD38nSGEV4O62VvQ/ucccvpFz5iP1fw?=
+ =?iso-8859-1?Q?viYcbkLJatVhNpBDaZPA6b629ls+dtIjOdAOIKJURlcRZxuXwjnUq/+rw9?=
+ =?iso-8859-1?Q?MME7d3UxHo4mOC3+zKiNmxkDuoNnvpiqWpA+PDuAqdqyrAzKg9sw5S++50?=
+ =?iso-8859-1?Q?+/sTANmwPgMnj8NJLtJJWb74DxSb8RlPmXP32aRGXe5D/vFUPr/E09PVWz?=
+ =?iso-8859-1?Q?94WyXBBcYzFFt9QX7YVPjEvT9vR++TPtqVrXCDccOjLzWCNPacwbSRrBh1?=
+ =?iso-8859-1?Q?EvI1yEtBD8weAxr2Mj5P2lciI9rAZFLyDQAkkzL9lUhzEseGvdKLnN1aao?=
+ =?iso-8859-1?Q?wom7uuqfCYZ8GofMR6puBGThJQnErbvpVyOWqQuXDHiKKJr6pka1samouu?=
+ =?iso-8859-1?Q?++pz8l0qpSbw2YDOCOSB+qYdTGA6F358PZrpoQBD3O3iyhoB3vvZV2M2U0?=
+ =?iso-8859-1?Q?VWP/NLOrY6DDz+fSMs10I9kh5ctXXvxguuwRmYxTrN4bdabiZqLYhw4ZDV?=
+ =?iso-8859-1?Q?gYHLirkVotyTmBy2DDmERZ60QD9VZO0VC4NPuFA1aAE8xWAqK0zLd/6CQv?=
+ =?iso-8859-1?Q?8Q/YjTgj4QZGLLiY5AhPTVFmPh+By3bkdWDnKXIsnIEjv2C3kuAXit7Ow2?=
+ =?iso-8859-1?Q?VkrKpqAQBnm8QMYrKodKFoDklGLsDzU=3D?=
+X-Exchange-RoutingPolicyChecked: NfprGyJwoTgprVuL4ZtM0DSqjyu5RGh/mYmZxxuesFfhecUeYmg7dCvqAP2jeOElVsNzf9nVGG/5d0R6lB0zGe5rPBPsCV8wbO2Y12nfWqnf9XryTZ1/dAJJQLjpfqa9HQA/O6nZgvunmKjL2+IBmjMBMFuhdtx3bJjctC3tMtBCiVd66149fEkcdlS1kg/QzoLRha1CEczuXE2VZzYUoXRzKq5CP9PBdbiZEJok+H9V+tZ5SDaN3bO9GAI/TQXYwGeTYw5U9D8dEaazbZsFJrpDZU+wbPrKalVkaTt4fQkqVQ/cwh+92V/E6xSGD12+kC9vRROB3Y4+mT+3fv4vgw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: be14624a-514a-43b8-848b-08df51e661b8
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:10:03.6004 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: S2XubI26wqszU8knd7ZYG1HFRSNllJjl8ohBnQNzyO5knzCV+RrS4mvgHsmbUlCpql/qlR+4F31DMkIzfNjc0Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6332
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,58 +184,64 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-do_register_framebuffer() installs the framebuffer in registered_fb[],
-sets its reference count and registers it with fbcon. It then returns
-the result of fbcon_fb_registered() to the caller, so a failed console
-takeover is reported as a registration failure even though the
-framebuffer itself is fully registered.
+On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
+> On 12/2/26 14:28, Jason Gunthorpe wrote:
+> > On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
+> > 
+> >> So what I'm hearing is that the exporter should be unmapping as a defense
+> >> against bad importers. I can definitely understand why that might be useful,
+> >> especially as some kind of debug thing, but I don't think we should be basing
+> >> the whole API design around the concept we can't trust importer to implement the
+> >> contract correctly. Especially as that defense might not actually exist in a lot
+> >> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
+> >> trust the importer got things right.
+> > 
+> > +1
+> > 
+> >> I also sense there might be a deeper belief that the mapping of a resource
+> >> (ie. the IOVA) is something owned by the resource rather than the user of that
+> >> resource. 
+> > 
+> > Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
+> > API is owned by its bound driver. In the kernel it is *never* owned by
+> > the memory object being mapped by it.
+> 
+> Yeah I think that pretty much nailed the disagreement.
+> 
+> IOMMU was invented in the first place because both HW as well as it's SW driver is not trustworthy.
+> 
+> So for system memory the IOVA should be owned by the core memory management and not the SW driver who wants to use it.
+> 
+> The same is true for P2P mappings where the exporter who provides the backing store should handle the lifetime of the IOVA for an importer.
+> 
+> Letting the importer manage the lifetime is like putting the fox in charge of the henhouse and IOMMU pretty much looses its purpose.
+> 
 
-A driver can reject fbcon's internal fb_open() call, which makes the
-takeover fail. The driver then frees the fb_info because it was told
-that registration failed, leaving a dangling entry in registered_fb[]
-and triggering the reference-count warning in framebuffer_release().
+Yes, but that isn't how it works when exporting hands off a physical
+address. For example, this is how scale-up fabrics operate unless you
+want translation on fabric ingress, a TLB miss, and network
+backpressure, none of which is desirable.
 
-Console takeover is auxiliary. Report success once the framebuffer is
-registered and leave the console unbound if the takeover failed.
+In the case of a physical address, the exporter literally cannot revoke
+it unless the importer behaves according to our cross-driver contract.
 
-Fixes: 97b67986f145 ("fbcon: call fbcon_fb_(un)registered directly")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/video/fbdev/core/fbmem.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Given that, I'm really unsure what this entire thread has devolved
+into - I don't have solution but I will say: 
 
-diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index c8aa163b0ecf..2f6d6be673b4 100644
---- a/drivers/video/fbdev/core/fbmem.c
-+++ b/drivers/video/fbdev/core/fbmem.c
-@@ -535,7 +535,13 @@ static int do_register_framebuffer(struct fb_info *fb_info)
- 	}
- #endif
- 
--	return fbcon_fb_registered(fb_info);
-+	/*
-+	 * The framebuffer is registered now. A failed console takeover
-+	 * is not a registration failure; reporting it would make drivers
-+	 * free a live fb_info and leave registered_fb[] dangling.
-+	 */
-+	fbcon_fb_registered(fb_info);
-+	return 0;
- }
- 
- static void unbind_console(struct fb_info *fb_info)
--- 
-2.34.1
+The repeated "I'll nack this" responses, are beyond disappointing and,
+in my opinion, not how a reasonable maintainer should behave.
 
+Matt
+
+> Christian.
+> 
+> > 
+> > Jason
+> 
