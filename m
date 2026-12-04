@@ -2,65 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDAD60A382A
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 21:40:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0C960A5BD0
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 21:40:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGGQWyUs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceS9cBFt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B2B11131AD;
-	Fri,  4 Dec 2026 21:40:28 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B945710E5CC;
- Fri,  4 Dec 2026 21:40:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D098E10E8C0;
+	Fri,  4 Dec 2026 21:40:32 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A94A710EC9C;
+ Fri,  4 Dec 2026 21:40:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6090046420;
- Fri,  4 Dec 2026 21:40:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE311F0182E;
- Fri,  4 Dec 2026 21:40:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D282261EE8;
+ Fri,  4 Dec 2026 21:40:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F121F00A12;
+ Fri,  4 Dec 2026 21:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796420421;
- bh=WFjPyMCp2/Kvn3/wvEkvaDrclOoZWdN9rv8UqI1OXgs=;
+ s=k20260515; t=1796420425;
+ bh=SerV2p1uZUec8JU+Kb5gHKalkcu7E6oyVUpKA0ATIX0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=FGGQWyUsGHyz2DojoaRBvbwm0T+oTj/3PgwoCMHTlrltEG2B+aDmuAa9kr3VQ30o+
- GAPofDHHd3Fbj+Ri4Q6LYKqIJsHfcjzamAxBW7348KHrMzKuOw7VoJtkybsmE7EYrv
- yH93cSxdCF+iAxl33aD9nLy9zwECWcaIiv/mJTRYMTWUCd2Fkfu1boYxNP5iXlC0QD
- I9sPxovkW0EYbCxACgDrhKoeaIUbwkBmp3BQTLGPp+YXHxKDzKuutNCtKWc8mXhzEG
- ZPIiapqakbjVwz+B7oX1aVrhabB/QrnouuV5ElP5R4l4J2L7E/f5eUABHcnEfwFk9t
- cQzjLXyXov3vA==
+ b=ceS9cBFteHc3jk6Yr4Rpm0RHcxi5ELHNwML4a/SAdwRpUujwnz2Vys+4kAkiXN1cM
+ VT8yv66C9cUsLuLdqQ84Eq4NE5M9dQvqxWCHeKjs+rNTvrqLrTXqFc+YDX32xSUOvn
+ Y7iN7LmE6DV3YGITO0bt39fFem7REYof8/EDfN5yn4LAPFQb+DCHVcHBH7wVcPymUk
+ 0Y91HE8GMU3RU9mzZX0gk9xujqAHCl82yBFWSfbjHA6G/qefrzujqqaTChC4ivYgJq
+ Z2YNelunObRQpsXncI+65sL7tAUbYv+2n2tQwrCUqHWv5rsg+Jzt6bMn+LBX4lCCuQ
+ hi6/HQ0LsLrSw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
+ Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
  Dmitry Baryshkov <lumag@kernel.org>,
  Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
  Marijn Suijten <marijn.suijten@somainline.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Krishna Manikandan <quic_mkrishn@quicinc.com>,
- Luca Weiss <luca.weiss@fairphone.com>,
- Del Regno <angelogioacchino.delregno@somainline.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Mahadevan <quic_mahap@quicinc.com>,
- Richard Acayan <mailingradian@gmail.com>,
- Danila Tikhonov <danila@mainlining.org>, Robert Foss <rfoss@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Demeter Barna <me@fromdisposition.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/4] arm: qcom: display/msm: Require DSI graph
- endpoint
-Date: Fri,  4 Dec 2026 15:39:45 -0600
-Message-ID: <179642032060.1328189.11929368975575331367.b4-ty@b4>
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+Subject: Re: (subset) [PATCH 0/5] SM8350 GPU: memory bandwidth vote and speed
+ bins
+Date: Fri,  4 Dec 2026 15:39:48 -0600
+Message-ID: <179642032011.1328189.16604047526040007146.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com>
-References: <20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com>
+In-Reply-To: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
+References: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -84,28 +72,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 14 Nov 2026 18:54:35 +0100, Krzysztof Kozlowski wrote:
-> The DTS can be applied as is. After that, the bindings can go independently.
+On Thu, 05 Nov 2026 13:29:59 +0000, Demeter Barna wrote:
+> Two things are missing for the SM8350 GPU in mainline.
 > 
-> Changes in v4:
-> - Add new patch #3 for msm8996pro-scorpio.
-> - Link to v3: https://patch.msgid.link/20261112-display-msm-of-graph-v3-0-7fd0c06ec6df@oss.qualcomm.com
+> First, the GPU never votes for DDR bandwidth (patch 1). This fix stands
+> alone and can be taken on its own.
 > 
-> Changes in v3:
-> - Add missing mdss_dsi0 to apq8016 (patch #1)
-> - Adjust commit msg (no probe failure) of patch #2
-> - Link to v2: https://patch.msgid.link/20261111-display-msm-of-graph-v2-0-fdf8fd97f49d@oss.qualcomm.com
+> Second, the GPU speed bins are not read, so every part runs up to
+> 840 MHz: parts validated only up to 738 MHz run above their rating, and
+> parts that support 900 MHz never get it (patches 2-5).
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] arm64: dts: qcom: msm8916: Disable disconnected DSI
-      commit: 05104f99c3ecb41913102933e2a55713584a8d16
-[2/4] arm64: dts: qcom: msm8996-oneplus: Disable disconnected DSI
-      commit: 9288b06c250d5448e75bedc7f95adba6a4f5a02c
-[3/4] arm64: dts: qcom: msm8996pro-scorpio: Disable disconnected DSI
-      commit: c4664db4b7129f2652f7ca03e49f42439a6a8dbe
+[1/5] arm64: dts: qcom: sm8350: Vote the GPU memory bandwidth
+      commit: 048a28a68999048482bb6834b61112592c472bfb
 
 Best regards,
 -- 
