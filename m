@@ -2,79 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F63606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DB8606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mn3EM+Fn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAaFWg+5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A960A10FBA6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD57010FBA8;
 	Tue,  8 Dec 2026 15:43:17 +0000 (UTC)
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
- [74.125.82.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8728510E05E
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 06:42:11 +0000 (UTC)
-Received: by mail-dy1-f178.google.com with SMTP id
- 5a478bee46e88-3866a784546so2343028eec.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 22:42:11 -0800 (PST)
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FD7B10E7C2
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 11:34:12 +0000 (UTC)
+Received: by mail-oo2-f2.google.com with SMTP id
+ 46e09a7af769-849c2965b9eso295379a34.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 03:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796452931; x=1797057731; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796384051; x=1796988851; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
- b=mn3EM+FnEEMFkmvBMaXdcdNQHV/WnyBf/ANJlA7KtuGs/LyqR+wjUn77Wmx0TPpZkU
- iDZ9ER58y1xIBnzPMsr3VBhTntcRC7/38chDehxgRtEZoDfdoY7kUGOIUypeMoL5TWWf
- ywt5+POKKDugP/1Z6r1nocE97p1lr7UIlsQrsagpOYF26hkUKbEL706aWzHu+6dGOmTf
- qXvl2S0dbdiMvYF7NOOZcDSd8vups9fEJsapo+59eeRi9ijvkyoSzcEEsWKSuNnMPb4b
- wkLRypytgD7nPibBeZTzLPy0XccpqUbpc98EkyBsWf8gqyYT7LLvU/QURg1KKA7D/fIQ
- chwg==
+ bh=+7glOZ0zLYIMnCZAObc0ag89dZNgFfouVZnezYuJbEQ=;
+ b=GAaFWg+5I6vhXnw5t0eDTQAeo/wzzECZxZ2GDdiUwU1kdfsOZ3cL8vvV3zE8zZ7a/X
+ npCVp4NeraM2Y6FWEqHJqaUAGWKJH/Pm5wSs2h2qda/rk4fOzEDQCR/1RqRkBTVPtQCZ
+ wiTy3F53x/gZDInvE34pgfc194bhvAlnJOnePvnL4q4lBI25Hc6lp0aedB60jEgfo/6c
+ N/cp0GprXAH2x8iO+NIhuKXGSE9rrieMhgro7hTrn95T3c+1TnNIoVo1gWdA+XGv0J7n
+ sjEjBEUUxVWbn3NpuCsLaSgdKN33PjySBCkCzfY1MlMaOmQqpYPs/Z+s9IqIVGq2lpOu
+ P6zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796452931; x=1797057731;
+ d=1e100.net; s=20260707; t=1796384051; x=1796988851;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
- b=SXJl7+O3HDMfqR1aPsuYubNhu9DUOUoNM7NJdGNYC5u+6lHySexYNDjMihyyFmKg3P
- MG+39FzPykdliNrs8togWeUs16OFbi+LnYIFnpaqZuiiS3ZXWQd1qQmTyA/XwAvYDW41
- +LFmeS51Rw4OS0L88sbqWI1Zm2yUyk9IkxomXrWhnNKl1/b2HTFZ/8H1NV/HqqNT39Yj
- 379AT8+sBbls++aPphDf1VAY8cN/xHeIbLNtnGgSAbSB6Um+0kBI9i9RAiVIoF2wW8Xy
- yzmyouPBJaoM58z7s8MT9eXCl3aX6ZKx2mBW+cPROlOxaCFjxwjMxxlJEw8YKlxJL812
- qqfw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHiuAH6uGLrspHBBBh+j64d9dVTO9CUfS2Q7X3Eg7q4/zVHb/iTnmHKuGpP958aPX6Bvpw4+i8kZNk=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEdHl6IFdzLNbklMZfvLpW6BzU7+mdn7rqW99WHUEEcq8ynQXza
- I40Ij9O5EElSsJDd/cgKSNaGnVNBQxoqxRSdP/hr9SEB00SLKfcbtMcm
-X-Gm-Gg: AZFdTZfGJy7XA9IZJmvqjMBqAunF6OU5YUS84adT0c0szfJjSu3WrdIHtJcHHWf/UZJ
- abs2oG3ev/E1Mcmtnw6copy0elW7xiisTeJW6UUO0aA0neQCQF9pTKO7CdsTCPSMTl4HkxEB8Rp
- qQqyI44ZShj8MD/azp3XvDYh2HEb5czqagXsd886U4PU0yMqqDlqvvzG83FcW31ML9lHxDWitcl
- pCdSKp7JEW6JXS0KgBAGdka5YsTja+bRyj5m8kqeie7UI1swoO6ScGDGmsp70pgT5ISApZchwqp
- oLPf4ws6ItE8JiaPeYqisLaKRPkIAvGXNN4F82GtwRZ0Zjn3sJkgRotH65VmtAFFbW1lEprfTYP
- HignO+N5xA0uHeGMKGWxd3wuhr1cJo4CivhXkCh6+FQuQN7EFqIVhujmCCaX4GScciniYZXYfMZ
- vIVbJU6YNKEQHAnl9Gjfhlddn1Mq1MyC2Jmo8UGv2YxB0rqkAoOub1Ys3cfDljGQ0D4a16Vun/E
- 30ZtkOdj5jQGE0l9vnQHdIy7f3kQA1BtNciLKUuEmZztK9311bpTcyDVneTu0zoxthsNc5/Hfqk
- XagothuDN5p32wsbIdcZtn48h8oHkLFB32npx1dXTJ6ttahUVdYWhXgXTpa91ddmjZA=
-X-Received: by 2002:a05:7301:1a:b0:386:959c:11ac with SMTP id
- 5a478bee46e88-387520b1bb3mr4295271eec.6.1796452930635; 
- Fri, 04 Dec 2026 22:42:10 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+ bh=+7glOZ0zLYIMnCZAObc0ag89dZNgFfouVZnezYuJbEQ=;
+ b=hdKUoiOjk9GZLBRbDgaHDQ1/Fs5i0mW2rOwHbF/gvs0ygCWifPK4oNz52MJvSrw+VC
+ mDlfgUe0nLYuD3KiV7Xp9ORgWODsiCnyPn5kgGWae4ZX45u5RPZ4X0vxyNWUQTMR4TN9
+ dBmf3wTtOSewTqOCooSNbTx4SSsvb7dhauCMTX7lsYHRw2b3ntp+d/9/9yo17SKXBJQe
+ VsNvuW+AssW13bU8OTNSrNCMxFQQAGJRwMsNfqhaQQpEpxRnw5yMpSuNir2bMD993IhH
+ dstZIf6ASRe2g03KkwD3v8rzUAYMDhp9ZwzMubh6RnOgcEJzu4OO8BVuQ6PDagVGcdY6
+ 6Edw==
+X-Gm-Message-State: APuU4Z92Dudfe6sHCkm9WuKZcEzgQRzzCnKImqoJeR3L32LDoMM8U+UF
+ 71LoZ0zZGLNk1BoEfYYgbXEL6CLuTCu4PYYd8UHYizuvxJKYDlRocNCN
+X-Gm-Gg: AZFdTZf1XBqbH0xYQGiEywn6tZEEVufubnV3DsWxpXI9e6IsoSSIFze4iOT09iHIOeC
+ huetkg3TVMrX1yOxZl3ROvFhsBhz/2W1i1hlK1VJjGumaGB3lyCX2MAdCkxkRT+ZhYxE4FCmxsw
+ sm331r+wg39deKah2xiptw5PYxPtKJu9BI5qByj9gwJkqhMQFpRcM71f5lwktm/k43fjebyQdtI
+ 5hcA9/svMiu/y06zuB+WqTB27V7+VtGl4z0gpaEViuNz+FOJ/R5q0PXjBlDp33BRgd2YTqbEXoH
+ g3sReG0nl+I2L9NxDzgBS+anh22BmL9JWqRcnzpiZU1LGZx7katRfS4TleL380t22sN0caGrAJv
+ zARF/3DMcDYWGOSvL+jDOTNx8+4sV8OTUfoORy3sBGypjhC4Xd0DZeNd4P5F1ORmFemas2D2/w1
+ nRBcIVB3cT2djuxnMmK5Yho8RdNknP03RVHD/L4gcZQq0XRfwVDS/AyJu1nsTqK0RYa0OB9FZ8Z
+ 4Y+CQkJL8GglpOmc3BhIvSWV4Ny8X93Q/wSyGb0oyyRtwyhjorh1EJ8cf4WBA9h+8V31+qJFIVd
+ kZHstkW6J4D9zwUXVqebVL6NCltQukPL7Pl3+MHWT8GcdA==
+X-Received: by 2002:a05:6830:2303:b0:862:ca2e:91a6 with SMTP id
+ 46e09a7af769-863f89caf14mr1835596a34.19.1796384051076; 
+ Fri, 04 Dec 2026 03:34:11 -0800 (PST)
+Received: from AERO17.orionisli.com ([2604:a00:101:c:216:3eff:fe2e:ad51])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521bb368sm21651355eec.10.2026.12.04.22.42.10
+ 46e09a7af769-863f8312e24sm1928955a34.17.2026.12.04.03.34.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:42:10 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Matthew Brost <matthew.brost@intel.com>,
+ Fri, 04 Dec 2026 03:34:10 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Lyude Paul <lyude@redhat.com>, Lyude Paul <lyude.paul@maintainer.cc>,
+ Danilo Krummrich <dakr@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
- Honglei Huang <honghuan@amd.com>, dri-devel@lists.freedesktop.org,
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] drm/gpusvm: reject device pages not owned by the caller
-Date: Fri,  4 Dec 2026 22:42:01 -0800
-Message-Id: <20261205064202.2527445-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+Subject: [PATCH v2] drm/nouveau/intr: do not unmask hardware interrupts while
+ unarmed
+Date: Fri,  4 Dec 2026 19:33:58 +0800
+Message-ID: <20261204113358.191974-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -98,83 +94,81 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_gpusvm_dma_map_pages() treats every device private and device
-coherent page returned by hmm_range_fault() as populated from a
-drm_pagemap. It calls drm_pagemap_page_to_dpagemap(), which reads
-zone_device_data as a struct drm_pagemap_zdd and dereferences
-zdd->devmem_allocation->dpagemap.
+During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+iterates through legacy subdevices and calls nvkm_intr_subdev_add(),
+which calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
 
-That assumption does not hold for foreign pages. hmm_range_fault()
-filters non-present device private entries by owner. But a present
-device coherent page is reported as valid regardless of owner. A
-coherent VRAM page migrated by amdkfd SVM holds a struct svm_range_bo
-in zone_device_data, not a drm_pagemap_zdd. When such a page reaches
-drm_gpusvm_dma_map_pages() through drm_gpusvm_get_pages(), for
-example from the Xe userptr path which sets allow_mixed,
-drm_pagemap_page_to_dpagemap() misreads the object type and follows a
-bogus dpagemap pointer into drm_pagemap_get() and
-dpagemap->ops->device_map().
+nvkm_intr_allow_locked() directly writes to the hardware interrupt
+allow registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask
+the subdevice's interrupt in hardware, and nvkm_inth_allow() then
+restores CPU interrupts via spin_unlock_irqrestore().
 
-Compare page_pgmap(page)->owner against
-ctx->device_private_page_owner before interpreting zone_device_data.
-Fail with -EOPNOTSUPP on mismatch, the same error already used for
-unsupported page mixes. Device private pages keep working unchanged
-since hmm_range_fault() already filters them by that owner.
+However, at this point, device->intr.armed is still false because arming
+is performed only at the end of nvkm_intr_rearm(). On platforms where
+the GPU interrupt is level-triggered and directly wired to an interrupt
+controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
+assertion immediately triggers the top-level interrupt handler
+nvkm_intr().
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+In nvkm_intr(), because device->intr.armed is false, the handler bails
+out early and returns IRQ_NONE without reading or clearing the interrupt:
 
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+    spin_lock(&device->intr.lock);
+    if (!device->intr.armed)
+        goto done_unlock;
+
+Because the level-triggered line remains continuously asserted, this
+causes an immediate interrupt storm, leading the kernel to disable
+the IRQ line with "nobody cared":
+
+    irq 142: nobody cared (try booting with the "irqpoll" option)
+    handlers:
+    [<...>] nvkm_intr [nouveau]
+    Disabling IRQ #142
+
+Fix this by only writing to the hardware allow/block registers in
+nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+device->intr.armed is true. While unarmed, only the software interest
+mask (intr->mask) is updated, and nvkm_intr_rearm() will later program
+and unmask the accumulated mask under spin_lock_irq() when arming the
+device.
+
+Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and explicit interfaces")
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
+Changes in v2:
+- Drop the nvkm_intr_unarm_locked() call from the !device->intr.armed
+  path in nvkm_intr() to avoid BAR0 MMIO accesses while suspended in
+  D3 and racing with nvkm_intr_dtor().
+- Drop setting ret = IRQ_HANDLED in the unhandled-interrupt storm
+  mitigation path so spurious IRQ detection still works on GPUs
+  without intr->func->block (such as nv04_mc_intr).
+- Add Fixes tag for commit 3ebd64aa3c4f.
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-    
-    RFC: rejecting foreign device coherent pages is one option. Mapping them
-    as plain system memory may be what you want instead. This needs a system
-    with both an amdkfd coherent memory device and an Xe device, which I do
-    not have.
+ drivers/gpu/drm/nouveau/nvkm/core/intr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- drivers/gpu/drm/drm_gpusvm.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index de2fa2684e84..a5fcf4de5549 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -1614,8 +1614,20 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
- 		order = drm_gpusvm_hmm_pfn_to_order(pfns[i], i, npages);
- 		if (is_device_private_page(page) ||
- 		    is_device_coherent_page(page)) {
--			struct drm_pagemap_zdd *__zdd =
--				drm_pagemap_page_zone_device_data(page);
-+			struct drm_pagemap_zdd *__zdd;
-+
-+			/*
-+			 * hmm_range_fault() reports present device coherent
-+			 * pages of any owner. Only pages of our owner come
-+			 * from a drm_pagemap and carry a drm_pagemap_zdd.
-+			 */
-+			if (page_pgmap(page)->owner !=
-+			    ctx->device_private_page_owner) {
-+				err = -EOPNOTSUPP;
-+				goto err_unmap;
-+			}
-+
-+			__zdd = drm_pagemap_page_zone_device_data(page);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+index f31aca949e..ff9f1c36f1 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+@@ -91,7 +91,7 @@ static void
+ nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] |= mask;
+-	if (intr->func->allow) {
++	if (intr->subdev->device->intr.armed && intr->func->allow) {
+ 		if (intr->func->reset)
+ 			intr->func->reset(intr, leaf, mask);
+ 		intr->func->allow(intr, leaf, mask);
+@@ -120,7 +120,7 @@ static void
+ nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] &= ~mask;
+-	if (intr->func->block)
++	if (intr->subdev->device->intr.armed && intr->func->block)
+ 		intr->func->block(intr, leaf, mask);
+ }
  
- 			if (!ctx->allow_mixed &&
- 			    zdd != __zdd && i > 0) {
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.25.1
-
+2.56.1
