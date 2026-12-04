@@ -2,160 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CAB606A322
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ED8606A680
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 17:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G//VpUWP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bQHLfUve
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEE4C1130EC;
-	Fri,  4 Dec 2026 17:36:46 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 17301112F9D;
- Fri,  4 Dec 2026 17:36:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84F1B10EC3E;
+	Fri,  4 Dec 2026 17:38:00 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A2E610EC3E
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 17:37:54 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bb6860f867so65625e9.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 09:37:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796405872; cv=none;
+ d=google.com; s=arc-20260327;
+ b=bLkixQ8yYGxyzdO/XC4YLhPyJQFuscjEB7cgj0xirkUPN4u1oEDr8uD54llyVEDOjl
+ k8MuD9/ThtHa5iiLVJyXlbqdz+xyHdP13zLo8I+Xtevltw6sgCM4rwv+zuRaJL4qqGIP
+ qSSPd3Hh/eAgiyzJOcPpzFZLLMLqDKmCB+n2cgOwAy13KLR5/oX3XPUCFHvlVxPyJ9q0
+ PfR2slyY3JJrX9Gym/b4bb3CB/e5TVVajFSc3oJ85j5KKEotbc20IMoJ60DP2P9ky+Gx
+ 5uI42uAgyiLXEjjRa9dESt/Ax4aXBrrG1ruccK6YYVKYV32i6aRu2ZJRPuQKAM9vIget
+ uVKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+ fh=3Dvj1baNc0beyR4T2ZrAn6Mj5ACWd01dT4gZIHpOG0A=;
+ b=mhmBNiKTzN5fKvRgvXIU0EA3vetx4hjvXCPXhZmcA5x03Pl5gfE77Ql74PAEDpEQpa
+ PEypkZkazAONp36OUfZN6COaHw1aahG7aVPIfeI5O0cA2+v8LUS5NJr2FpvCCOT9k4SI
+ KZCL5CbJP6AbEpkw75Ifgn2wEwqZQlu5SCZSgyP07napDvQ8i6wiZRDsDNoax860uLQI
+ 5SIylI9bbr0VkbjUtlIFMH5GZCF0ucXojAWnhxiM0TbFV54UYK1H68yuCQa2zK4g7Gzt
+ 97AHJoMMTTTAT3/y+Ec4GAkAb2uXoz0V6tdsmCZL6w/OUIhT34T8i/XF5LiaQpDY7hkr
+ oz9Q==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796405800; x=1827941800;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=tqJoo6mMLyNj1Wx0BzjcZMHTzs3PQsW67O4KIyvcGfw=;
- b=G//VpUWPgbMusO4tBna30bXWa54+n+1jDnaq6dMD00EBAC2z32C/HNvG
- /Tflz2VObDdFVQXg8VGbWck6vQkc6hajOXzcCpTOIl5ic69cf+D9hEbTs
- SLE2bxC89ixh4TTkUqPLqyUljWHaW37PHhgHepAgCNlxUU/Ef1E/ur/44
- +ixcCHRKriyb3zu5jnmxG21bNrrEv+SocXZ9QmbdM8JZOSC++CL5QL+I/
- 4iAIOJSCGwIHoXY68xClfHwydIpFFYwAC4ALcrlDXEhWf0bFaahVhACcX
- gvjSo22kswuHDqOzf0TgiI9ozvigiAzGJ+9GJgE9WHDafNuYyrzCxEfBS g==;
-X-CSE-ConnectionGUID: w+yr5WwbT329LAQ0uM+Zvw==
-X-CSE-MsgGUID: 9Va5L7jGSW2SOIa75jZmxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5316852"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5316852"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:36:40 -0800
-X-CSE-ConnectionGUID: wkThbjLRQ++SjSEDezkqSQ==
-X-CSE-MsgGUID: h/7v6EUgRdur35rZACh7LA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5604375"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:36:39 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 09:36:38 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.58) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Jlfppmq80aOwcyhWFwcmfiDvaCfnyT3/bf4qKoZO+f+Tlsy6FK8hxlwuhvZ/xnjEnOcBgFev8veh8t2iAViWugLLwc8kdXPUBGmHpoAC2QcHa69XDC0dMIXriK27WOHvt4YmPgazhLlIeCJtF4qwEMMkglsE3P8s4xRpP2jrJIpv8LWuIaTQzgS2MNQEQtCenljiOi1LfyXbvR/L93DslKyD4GQQTOOjaR+GqP9K3Os+5pYS2GflqcsXtrT6AjEWsGWZRSgXuyMNp0cRjj5n6euEJPO8kvsUKGuYABn0UMcfxCW7vR/Uin6qd6YRKUC/6bkxD9B28xrtrieo06qQtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2jXD7mGWOMVaF276U4B2fcWp5jGalesY9oNPd1HSQuY=;
- b=KRg0Qbus8IpY9OsZOczios5B/ea3ZxzS9A/n6cKv24M06oxcAUjJHrc1a7KcdNcUayfB9rRrgEAOTJuRe8nEZMXWU1hddn84SCzTAzj6MfQdyPPJHGg20Q2TM00Qqr36AdcugstGJl6sddcdX4ZAFY/OHNggsi0fD5F4Ubf5OMLGnKAFXX2/4YmWEkJG1y0vZFs1eG2B2soQ063Qw6rxwvJ/IE7+hcvw11d0rL3JNbaBGt4eVoX1VgjgIWphNNZGogKh/X5SUHCpZRElRn2KpXksmq+Vuz2Wk7xQgkVRg2Cp97NOuMJuyaVid0U4sTSsQ8VSbb3AWfFbJHIsJYatGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by PH7PR11MB8525.namprd11.prod.outlook.com (2603:10b6:510:304::20)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 17:36:35 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 17:36:35 +0000
-Date: Fri, 4 Dec 2026 09:36:31 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Natalie Vock <nat@pixelcluster.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>, "Arun
- Pravin" <arunpravin.paneerselvam@amd.com>, Matthew Auld
- <matthew.auld@intel.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, "Niranjana
- Vishwanathapura" <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
- helper
-Message-ID: <axL6H4s5WBi4f8NB@gsse-cloud1.jf.intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-3-matthew.brost@intel.com>
- <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
-X-ClientProxiedBy: PH8P221CA0011.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:2d8::26) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ d=google.com; s=20260707; t=1796405872; x=1797010672;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+ b=bQHLfUveYI/U4EirYwdm+8cq3vkdDdzTfZJpSi6UMhFT9HVe/P+XM221XEGOfqysW1
+ wmO0+97FCM0ax6A0CQqqH4ScjJivISpybUkBZOrBNOuV+Ujh6YRBBj9wm3hVEm3tXoP1
+ msK5f/RZVt1B2pLUGQNRAtZ8Y0Gd3NYtfgvZDkcsuKoQ19C/plkvhfuzv1dXBpNGfEJK
+ Ap0CjISV0fFTzwwZvDXpTqb1TQDqSfs5eh0QgKTY+ZzAulpi9RSDRBpmdxViOfh6EO5A
+ 0dVQFyBD/IAaYBRV86gkOr2s0exd66xcd9imX8AjndlaOFPycfBpydQzLid8zhRKSy61
+ BK3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796405872; x=1797010672;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+ b=VF2PkK6or9qDA1NdQmgANOb4jvJFlXTEFQxsB/j8Z2mBx6TDHBzHoFqqqcGveNkm+Z
+ iFzJuCP+YwDgsQfBDtDF2xumUJ+zxJexUruruvnc2mGXxFhl5LX1GP3wLZgu6mKMg/OJ
+ y4l6bGXTlDoghgD1kxMaj4TiVeiGE7vy+1XxtBpEgqxczF901mRgtqv1QYvHQ24dRUzT
+ ND5Szil98caQoNCEpAB9q1CgWmp7AjYL+8Likwi4rYbwMbvDmvCzNVpOMzm7U1WtpwCG
+ 5YpO63bykp1+oREAzThSB+BxSqYpEje9bohhDHQOMqrA4OIpPehpdE0/IXUjzYQjZwVb
+ 513w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHhI1kG/2MpTzVlf2Lfq2+fiyzn25+yaWyOECylWukDV568evl2kLeX/Xh7gmLTog553UepkPTohas=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/1xEVqsYfBK5XNDWJ/MLEozpoz1XR6hg/Cgo5YRJkFc+CPXpJg
+ emtfASpB8+q2qRmwfVZk5Iyrze6dX1ut6PpWBS1ekNIEbLezRGF05xhED+3ICyu4yzh4eA6Ey39
+ KnQSVWUeYk2R8yDUevLT/jYZ8QNNUgKXEGgR2aI8C
+X-Gm-Gg: AZFdTZdOCWpbkg2922NlvcXJTa2ZGd+17IZEZWS7IQbydFSSDop2osq8G6j0NGjlgEH
+ d0S/bb+qWTZV1jBxjENDBHm4XgZYmJluc3AVHGEXsVyA1cq6GrRYsbAqyDOoZCY0Rw7Ei7gkqx+
+ LCaefJLtwfMgWDwjEn7xbTXxGsj3OjB/PGXQTz5Z1gdtfCkeYftdULRpfXycfu0nC3GdBalvdnb
+ asKtezbEQjYNGov3bx5b2Efd8b4OeGyhX3NF2kAd9FQY7u/3Wx/sdNqAYbWXRUn80u7s9d6LYLt
+ Yu2HaIdr6Tx/s6rVrpivvvH/46zDp9Y9OsaK+lKaKIPnqQ7ZfJ4WNNbFtN7uKRJHg28sxyQWq/K
+ X5MiiY3vsAs4m9SHwDNp7FQbLj1ATYlI0+wl1cC7l9UH47v+bdI+xL4CKaq5jL6AHooEbdw==
+X-Received: by 2002:a05:600c:214e:b0:4a1:eb02:37c with SMTP id
+ 5b1f17b1804b1-4bbf1093384mr36425e9.6.1796405871973; Fri, 04 Dec 2026 09:37:51
+ -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB8525:EE_
-X-MS-Office365-Filtering-Correlation-Id: dede7848-d30f-4bcf-c3be-08df522d248d
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|56012099006|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261102130727099003|10067099003|261009221227099003|261009220027099003|261009221727099003|261009223327099003|261009223027099003|11063799006|4143699003|5023799004|6133799003;
-X-Microsoft-Antispam-Message-Info: nk+yJtooWDEdiRwx22AetIhRiZL/Y0DqfK4jZbp8hWDfE5l5X3TQKzyR94z4xtJPFL1FGYI+SQhKl8ZzpPCeKKZH0f/7AEUVFlun6wfmZezOFapynjiiyPeLghoLW5W5EoqWhWeyKheLdMjSDwNnpJQx56sRD/6wUV6g4OxCh6WUweCc2zi/7QamJrqYstofbm4RS8Qdy+IFKlYfpTsUrVloyeNroJ6j8gGVspHghGNeYd+kHrs+fWYX0EEkeJw0vSdGba8ZbOLHnXx1/JHO1fzdJrCYOodH1vl6DDVMx6hWhyqBDHvGl27UMg25xP5E1VWag1qOYUEG3tYR2BPzMY2uDE+aDOHvrpZWLRrWWjr3vw54MpzQZ3WEVWdCbgM0+ed2F4eDIFPh32ldVI2XZQTh7XptgTMoTq1yUkZ9bT0zGYgWI3/imx/n1AvhNUS0p7iCG4b9DNUXQak4a01Rc4GtLubL5nQE2WPg9xiCTYIK5E56g/l4SQ1wargRAPHasLZUBrh48j1LNROOd0HynOaTYjCKJqQxmGTqwtfs+Fk2/bPLGZo+2j84zp6N4W0jT0fhnOPP3fBdsFn5wOfuNIlUJGlEeBjhJxcSy/vCiw2zy/AzGxU2LRERKveoUFSdAQnLDsMmcQYu3huISQARmCd0O4lgyZsvhW9E9PgHxZ8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102130727099003)(10067099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009223027099003)(11063799006)(4143699003)(5023799004)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fLc6Fm2ub4vD378edDah3DhzA535GJZsxbI4b/Rq1bc4sWMzkHUL4/XAXn?=
- =?iso-8859-1?Q?1cvWhHneVajztGitjA/1T1NjcEt8PaezignMpnzfu/rtaQFhGXu4tJLgre?=
- =?iso-8859-1?Q?ncJybVIG516s5bKd3rDF3mGNvnnEnEunmUpgnqZNN+OFjTwNFil8dg6uI/?=
- =?iso-8859-1?Q?CfvSkBXxDnmLkwV1WJUOgfLcPr4sT5dVsQt5iDfc+ygu7MOmcuEdG83ty7?=
- =?iso-8859-1?Q?abrG9bP2/+EEdDlqJbmVF8JAASPVNVWQKw1ZgXifWdZcnV8iI1/Z6Ol+Jw?=
- =?iso-8859-1?Q?SPrJ2E0cKhkqFuR3cYiqZd3Be2cy75vxHF4nIxPMTZUcm/AYUV95PRdj+P?=
- =?iso-8859-1?Q?LX+5EdcPxEfnDdmF6tshDM6zL7yWG4d5j2kyV+qtfBfZfCdK6gHO1+G0xz?=
- =?iso-8859-1?Q?wX9Qx8BbLvPmJyVCG858z2Nhe5lf0IWIMevnFHbIupLIha9aTrxMoD/OCW?=
- =?iso-8859-1?Q?ThuRXxwZI0h2ZvWof9QHmNSMn/JbBPR2LYdXAvXIe7CNYzKvQvJobpBXbR?=
- =?iso-8859-1?Q?LRgit56TNTd2iWSHn7xV4lkVQfsGhiMf+nu06hXXmMbnEp1CHnEqzKK8LA?=
- =?iso-8859-1?Q?jzr0+emKJ52nT/+jB54tvlbs1zBc+f1Y8sno3S+BtuiKJSFAlkoo3g4mJE?=
- =?iso-8859-1?Q?ucQt2INueNo+zoqE/Qbz+rZ+klaCqiZJCAcs67ZmOZyoB8A8gRjryu16Pk?=
- =?iso-8859-1?Q?NMjygVfm0xxuLDOEOb6DQPiuCxt/a8mRtTLSQAkqPuDEvghu6z6VaUvFeH?=
- =?iso-8859-1?Q?CNvyHZ9Mr63t/ndEVVqU9lWw40Obpqraey0H1EgKt8/0PhtreVDtNR6J/s?=
- =?iso-8859-1?Q?9WYoathVXMvltPKzZLRbaHMagHD2Fx8Jb5HIDse0ll4qaSCtQ5b+Rhoi1y?=
- =?iso-8859-1?Q?e7Cy3379/k4orJvjaBrPVDk4R5tnMVwvcw9mr7wEVF2unwpuldljxC9ET7?=
- =?iso-8859-1?Q?CA65bQqJeU9VmglludVh90dmPfP8DKlJiA4+plVG9UqfdCbwTR9gjzSr2v?=
- =?iso-8859-1?Q?IwdO6bRzJEm5I3Pv0zVpQ6+eX8+dUm9qQ8ha8k8RFHQqth2kIOUS3nNjYn?=
- =?iso-8859-1?Q?CvvDxksOzUbHaFqjCd3qBu80VyQ+5lgWK5ImZJLv6x8/rRp3F6ZZuzPj8M?=
- =?iso-8859-1?Q?f04kz5daKUay1h9kLXEMmkurE+rDYvUBtw/6iigSA2azSASE6Wd4CU+Qp9?=
- =?iso-8859-1?Q?rh43d188FbTlJOEyjEb7JHre7q9Ozf/CFE1giovCIfww0bFW1ZwhxfRxHu?=
- =?iso-8859-1?Q?iNt0Zl2sfg7QVYL//7DgFwtt1pNF187JR1MIG3NersqQ9oXBcpJ8+z+AsT?=
- =?iso-8859-1?Q?vefTJWBTy7BtX+s/hcu49nYgwu6O2FDDwKMqLHsdLG3aztOFIUiF+7xRpY?=
- =?iso-8859-1?Q?F/HSSRhYkP98cYSOU+8gS+o8WWbzqbcV5aQldSok5MXs3dURqhtTr8vL1v?=
- =?iso-8859-1?Q?Dar6t/Km+SGTIW7dT3Ad8T/pxYLG7y/6+JGJ/guWrvQ9aGN0fCM/JP0a8+?=
- =?iso-8859-1?Q?3ikBU99LhfGWZ81NLbFxHRtm+lsFIaS7ziXgVKzu/1D3JWCOQ3A6KYZngW?=
- =?iso-8859-1?Q?oDS/tqn1kNtIfI2MiRQVdu6gByTYxmP9waOfyNZUEbAriLmdeaP6UjxK6o?=
- =?iso-8859-1?Q?Vomup1nmrdjdtyoiUhV3edETuQv4lOS2sqqziPkTmFhJOs69BhUUNXHTy6?=
- =?iso-8859-1?Q?QI2iGrK9wrnehMTTCMYUR1QAYjH3QCnrHJpw/wzg1jQcKg1FY9YyCCkF2s?=
- =?iso-8859-1?Q?sPXOGVgHbhhuhyOyyRxG6HFAEIv5D2YsTz45XcbP717OgGlQrPGPRr9K4u?=
- =?iso-8859-1?Q?q2Ohv12Ou4h0zNTeGJZJ3BTtbfuv8FE=3D?=
-X-Exchange-RoutingPolicyChecked: BZUZeG17lUcb1G0TBxm2fZykHoh+vOhStSkDeYdrBnaRKeixDEGgb8+MRdCJNKqzij74Ka+CiHp1K5KU1hrHwjpifVk9x0IGTJzPLel2FugPH/f2JON45iXN8TdMRSqtSpI2hEK5rw3QyVE7tB/8nENJX3MPDrW30G62QtTNX7m8Yo+8LSCip9FiTI2pVMqXtR/lXRjcie1eW5wwEjOjc1TGOlxRpoScAZpzqlM9cLw54/jlbDGnbxFmur148w0x5BDBFulSYrnS1JrfUdMWefXR9l6zfMpP0xI6udvMmCYLUjqUPjhwGDs1L+6aVGn6Dva3WfqPLIZPS6cfop4wnA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: dede7848-d30f-4bcf-c3be-08df522d248d
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:36:35.1903 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qUm2LPsaRjXRF+AvkF5uHbk560UQOYG33O0htDVGglAq3qh2vjIR/ws77iwiM4MPoBFIcvWqhEnINpnnJKDuCA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8525
-X-OriginatorOrg: intel.com
+References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
+ <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
+In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
+From: "T.J. Mercier" <tjmercier@google.com>
+Date: Fri, 4 Dec 2026 09:37:40 -0800
+X-Gm-Features: Aa3M54rW6Wkj9awabJLrJNoWuV0idq6c3P_N2gvv_WQk9gXGHdkFaQZotn0RGos
+Message-ID: <CABdmKX1wU79BVY8+YUYY2rJMwitxUzqtnLLdGzT0MNWSk33_dw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/3] udmabuf: map huge page backed ranges with PMDs
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>, 
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Philip Yang <Philip.Yang@amd.com>, linux-media@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Natalie Vock <nat@pixelcluster.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,164 +110,196 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 02:12:26PM +0100, Natalie Vock wrote:
-> On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> > TTM records the allocation order of a multi-order page in page->private at
-> > allocation time. For pools that do not use dma_alloc the order is stored
-> > directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
-> > instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
-> > order to walk a populated ttm_tt one chunk at a time, but cannot rely on
-> > folio_order(): TTM allocates high-order pages with alloc_pages_node()
-> > without __GFP_COMP, so they are not compound and folio_order() always
-> > returns 0.
-> 
-> I'm not completely sure why this is needed?
-> Is the problem that you don't know the relevant ttm_pool at the
-> callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
-> why isn't ttm_pool_page_order enough?
-> 
+On Tue, Dec 1, 2026 at 9:16=E2=80=AFAM Qiliang Yuan <qiliang.yuan@linux.dev=
+> wrote:
+>
+> QEMU and crosvm hand guest memory to the host renderer and display as
+> udmabufs for virtio-gpu blob resources. The guest memory is a memfd that
+> is often backed by 2 MiB huge pages, and the host process mmap()s the
+> dma-buf to access it with the CPU.
+>
+> udmabuf maps every page with its own PTE: the first fault inserts a PFN
+> for each 4 KiB page of the whole VMA. Mapping and touching 4 GiB this way
+> takes over 200 ms and a million PTEs, although the memory behind it is
+> 2048 huge pages.
+>
+> Add a ->huge_fault() handler that maps a PMD-sized range with one PMD whe=
+n
+> it is backed by an aligned run of contiguous PFNs, and falls back to PTEs
+> otherwise. Limit the pre-mapping on a fault to the PMD-sized range of the
+> fault, so that it stays within one page table and never covers a range th=
+at
+> is mapped with a PMD. Buffers backed by 4 KiB pages now take a fault for
+> each PMD-sized range rather than one for the whole VMA, about 1.5 us each=
+,
+> or under 1 ms per GiB. The THP settings in sysfs don't apply to VM_PFNMAP
+> mappings, so only MADV_NOHUGEPAGE and PR_SET_THP_DISABLE stop the PMD
+> mappings.
+>
+> This depends on the series "mm: fix races between huge and non-huge
+> faults in PFN mappings", which keeps a PTE fault that races with a PMD
+> fault on the same range, after THP was disabled, from hitting a
+> VM_BUG_ON or failing with VM_FAULT_OOM.
+>
+> Mapping a udmabuf over a memfd filled with data and reading a byte of
+> each 4 KiB page through the mapping, base and patched kernels alternating
+> over 6 rounds of 5 runs (7 runs for shmem 4K), median of the per-round
+> medians and range in parentheses; nothp marks a task with
+> PR_SET_THP_DISABLE set:
+>
+>   backing         size         before (ms)         after (ms)   change
+>   hugetlb         256M    12.7 (12.6-13.9)      0.9 (0.9-0.9)     -93%
+>   hugetlb           1G    50.5 (50.5-50.9)      3.7 (3.6-3.7)     -93%
+>   hugetlb           4G       201 (201-202)   13.8 (13.5-13.9)     -93%
+>   hugetlb           8G       402 (402-403)   26.8 (26.3-27.0)     -93%
+>   shmem THP         1G    50.6 (50.6-50.8)      3.7 (3.6-3.7)     -93%
+>   shmem THP         4G       201 (199-203)   13.7 (13.3-13.8)     -93%
+>   shmem 4K          1G    50.5 (50.0-50.6)   51.4 (51.2-52.1)      +2%
+>   shmem 4K nothp    1G    50.5 (50.2-50.7)   51.4 (51.1-51.5)      +2%
+>   shmem 4K          4G       202 (201-202)      204 (204-205)      +1%
+>
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+>  drivers/dma-buf/udmabuf.c | 73 +++++++++++++++++++++++++++++++++++++++++=
+++----
+>  1 file changed, 68 insertions(+), 5 deletions(-)
+>
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index 018937435356e..dd98d5a1b69fc 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -44,12 +44,67 @@ struct udmabuf {
+>         struct miscdevice *device;
+>  };
+>
+> +#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
 
-Xe doesn't set TTM_ALLOCATION_POOL_USE_DMA_ALLOC and doesn't (easily)
-have access to the TTM pool at the call site, so add a new helper to
-derive the order from a page.
+I think you can switch both guards to CONFIG_ARCH_SUPPORTS_PMD_PFNMAP
+and drop the if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP)) below.
+(That's also what the DRM helper does in drm_gem_shmem_helper.c.)
 
-Eventually, we should switch to using compound pages (i.e., folios), and
-this entire helper can go away. I floated a patch for that, but
-Christian said there might be historical reasons why this didn't
-work with KVM, if I recall correctly. Neither of us had time to
-investigate whether that's true, but for what it's worth, compound pages
-worked just fine in TTM/Xe.
+> +/*
+> + * Return whether the PMD-sized range of @vma at @addr is backed by one =
+aligned
+> + * run of contiguous PFNs, which can then be mapped with a single PMD.
+> + */
+> +static bool udmabuf_pmd_mappable(struct vm_area_struct *vma, unsigned lo=
+ng addr,
+> +                                unsigned long *pfn)
+> +{
+> +       struct udmabuf *ubuf =3D vma->vm_private_data;
+> +       const pgoff_t nr =3D PMD_SIZE >> PAGE_SHIFT;
+> +       unsigned long first;
+> +       pgoff_t pgoff, i;
+> +
+> +       if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP))
+> +               return false;
+> +
+> +       if (!IS_ALIGNED(addr, PMD_SIZE) || addr < vma->vm_start ||
+> +           vma->vm_end - addr < PMD_SIZE)
+> +               return false;
+> +
+> +       pgoff =3D vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
 
-> Besides, why can't TTM know about the IOVA-based DMA mapping?
-> Managing DMA mappings for pool pages sounds like a TTM responsibility,
-> is there any reason why the logic needs to be hidden from it inside Xe?
-> 
+You can use linear_page_index(vma, addr) here and below in udmabuf_vm_fault=
+().
 
-Ok, this is a bit of a can of worms. Let me give you some background.
+> +       if (pgoff >=3D ubuf->pagecount || ubuf->pagecount - pgoff < nr)
+> +               return false;
+> +
+> +       first =3D page_to_pfn(ubuf->pages[pgoff]);
+> +       if (!IS_ALIGNED(first, nr))
+> +               return false;
+> +
+> +       for (i =3D 1; i < nr; i++) {
+> +               if (page_to_pfn(ubuf->pages[pgoff + i]) !=3D first + i)
+> +                       return false;
+> +       }
+> +
+> +       *pfn =3D first;
+> +       return true;
+> +}
+> +
+> +/*
+> + * The THP settings in /sys/kernel/mm/transparent_hugepage/ don't apply =
+to
+> + * VM_PFNMAP mappings, so this is called even when THP is set to "never"=
+.
+> + * Only MADV_NOHUGEPAGE or PR_SET_THP_DISABLE keep it from being called.
+> + */
+> +static vm_fault_t udmabuf_vm_huge_fault(struct vm_fault *vmf,
+> +                                       unsigned int order)
+> +{
+> +       unsigned long pfn;
+> +
+> +       if (order !=3D PMD_ORDER ||
+> +           !udmabuf_pmd_mappable(vmf->vma, vmf->address & PMD_MASK, &pfn=
+))
+> +               return VM_FAULT_FALLBACK;
+> +
+> +       return vmf_insert_pfn_pmd(vmf, pfn, vmf->flags & FAULT_FLAG_WRITE=
+);
+> +}
+> +#endif
+> +
+>  static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
+>  {
+>         struct vm_area_struct *vma =3D vmf->vma;
+>         struct udmabuf *ubuf =3D vma->vm_private_data;
+>         pgoff_t pgoff =3D vmf->pgoff;
+> -       unsigned long addr, pfn;
+> +       unsigned long addr, end, pfn;
+>         vm_fault_t ret;
+>
+>         if (pgoff >=3D ubuf->pagecount)
+> @@ -61,11 +116,16 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *=
+vmf)
+>         if (ret & VM_FAULT_ERROR)
+>                 return ret;
+>
+> -       /* pre fault */
+> -       pgoff =3D vma->vm_pgoff;
+> -       addr =3D vma->vm_start;
+> +       /*
+> +        * Pre-fault the rest of the PMD-sized range of the fault. Stayin=
+g
+> +        * within its page table keeps the walk off the ranges that
+> +        * udmabuf_vm_huge_fault() maps with a PMD.
+> +        */
+> +       addr =3D max(vma->vm_start, vmf->address & PMD_MASK);
+> +       end =3D pmd_addr_end(vmf->address, vma->vm_end);
+> +       pgoff =3D vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
 
-When Xe had the PoC from Faith, by the time she handed it over to me and
-a few others, the DMA mapping was already implemented inside Xe. I was
-blissfully unaware that TTM could perform the DMA mapping itself. I only
-realized that TTM had DMA-mapping support once I started working on this
-series.
+I saw your reply to sashiko. Kind of too bad we can't use
+pte_table_clamped_end(vmf->address, vma->vm_end) (commit 169169e26ab4)
+here yet since drm-misc-next is based on 7.4-rc2 and doesn't have it
+yet. I guess we have to wait on Lorenzo's series anyway.
 
-I also noticed that TTM performs DMA mapping in about the worst possible
-way for performance: it calls dma_map_page() on each individual page,
-and each call issues an IOMMU sync. Compare that to SG-based DMA mapping
-or IOVA-based DMA mapping, where all IOMMU page tables are programmed
-first and then a single IOMMU sync is issued. iirc when I switched
-GPUSVM to use dma_iova_* vs. dma_map_page for 512 4k pages, I got
-something like a 100x speedup.
-
-I'm not going to switch Xe over to TTM-based DMA mapping and knowingly
-regress performance.
-
-Maybe we can look at making TTM's DMA-mapping implementation less
-terrible in a follow-up, but that would require reworking multiple
-drivers and is, in my opinion, out of scope for this series.
-
-Matt
-
-> Thanks,
-> Natalie
-> 
-> > 
-> > Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
-> > recorded in page->private. It is only valid for pages from a pool that does
-> > not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
-> > device init time, so callers know from their device configuration that this
-> > helper applies. Use it from the existing internal ttm_pool_page_order() to
-> > keep a single source of truth.
-> > 
-> > v4:
-> >  - const struct page (Niranjana)
-> > 
-> > Cc: Carlos Santa <carlos.santa@intel.com>
-> > Cc: Ryan Neph <ryanneph@google.com>
-> > Cc: Natalie Vock <nat@pixelcluster.dev>
-> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> > Cc: Matthew Auld <matthew.auld@intel.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-> > Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-> > ---
-> >  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
-> >  include/drm/ttm/ttm_pool.h     |  2 ++
-> >  2 files changed, 26 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> > index 16fd125d7375..c6fbcdba9bdb 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> > @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigned long num_to_free)
-> >  	return num_pages;
-> >  }
-> >  
-> > +/**
-> > + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM page
-> > + * @p: The page to query.
-> > + *
-> > + * Return the allocation order that the TTM pool allocator recorded in
-> > + * @p->private at allocation time. This only works for pages that were
-> > + * allocated from a pool which does *not* use dma_alloc (i.e. pages backed by
-> > + * alloc_pages_node()), where TTM stores the order directly in page->private.
-> > + *
-> > + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
-> > + * pointer and this helper must not be used. Whether a TTM device uses
-> > + * dma_alloc is fixed at ttm device init time, so callers are expected to know
-> > + * from their TTM device configuration that their pages are not dma_alloc
-> > + * backed before using this helper.
-> > + *
-> > + * Return: The allocation order of the page.
-> > + */
-> > +unsigned int ttm_pool_page_order_nodma(const struct page *p)
-> > +{
-> > +	return p->private;
-> > +}
-> > +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
-> > +
-> >  /* Return the allocation order based for a page */
-> >  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
-> >  {
-> > @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
-> >  		return dma->vaddr & ~PAGE_MASK;
-> >  	}
-> >  
-> > -	return p->private;
-> > +	return ttm_pool_page_order_nodma(p);
-> >  }
-> >  
-> >  /*
-> > diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-> > index bb6347e5b297..429f4f987a19 100644
-> > --- a/include/drm/ttm/ttm_pool.h
-> > +++ b/include/drm/ttm/ttm_pool.h
-> > @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *ttm,
-> >  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  			       const struct ttm_operation_ctx *ctx);
-> >  
-> > +unsigned int ttm_pool_page_order_nodma(const struct page *p);
-> > +
-> >  int ttm_pool_mgr_init(void);
-> >  void ttm_pool_mgr_fini(void);
-> >  
-> > 
-> 
-> 
-> 
-> 
+> -       for (; addr < vma->vm_end; pgoff++, addr +=3D PAGE_SIZE) {
+> +       for (; addr < end; pgoff++, addr +=3D PAGE_SIZE) {
+>                 if (addr =3D=3D vmf->address)
+>                         continue;
+>
+> @@ -89,6 +149,9 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vm=
+f)
+>
+>  static const struct vm_operations_struct udmabuf_vm_ops =3D {
+>         .fault =3D udmabuf_vm_fault,
+> +#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
+> +       .huge_fault =3D udmabuf_vm_huge_fault,
+> +#endif
+>  };
+>
+>  static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+>
+> --
+> 2.43.0
+>
