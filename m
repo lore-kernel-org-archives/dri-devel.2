@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9F0606A32C
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ACA606A32C
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IL+VIV3k
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=blkYEr7V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C20CD1131D4;
-	Fri,  4 Dec 2026 23:42:46 +0000 (UTC)
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 938301131D5
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:40 +0000 (UTC)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-921dd972129so33241056d6.3
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:40 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5A66D1131E3;
+	Fri,  4 Dec 2026 23:42:50 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DBC441131D5
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:34 +0000 (UTC)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-94a75bc3ba8so225786185a.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427759; x=1797032559;
+ d=google.com; s=20260707; t=1796427754; x=1797032554;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
- b=IL+VIV3k2QWQQnv5g1mKjr5F8uel0fYFXcPcMIHHYlzTxT0Mk9PWWG8Mvev9LYX0zN
- mnsdP6vvlABugUItEiv34P7wyPyuGHGnNb6wcH0Jxa5wdeRpqZgE3QKZh2fhuYmHKXv0
- scR26RQHOphkuO1dlKXv0aXmH614H/fbmZ8JHzYD09cdsjy3PvpTEmUZRFTYJx5lSjG6
- LHM108L2ERM8WnTayoYZoBV0ULSoU6G3aZpoqwQsHrjEXF+nWHUQVt90RLRZwgq1Cmcm
- p2zEvYCWRHaWZR8Qm91CyWmH3Jlcl0/9LkdUwvSXNHNv1gI7+E1mS1i1YxHmwV2YEOHB
- osCg==
+ :content-type; bh=UpMPfQzmVHcC9OX0S+yi9hDhiK2ykWfpVWlcCF6mWyE=;
+ b=blkYEr7Vk1o8ZU8S7XeEe+zicTMu7aYGjb33fOArpi7RRJIIrL28gYJ6o3LLu+DPQ4
+ mIkFx+Sup1TDuNqZPlI3YlHsZvdd1tMMXyulLIhP+Tbaod2PbLJNQYQM+XED/6rYC7l3
+ Ypb2IFhjqsWZOqvI4WNagh9GA2rM4taWLIOvaYDTc0X1GaYwfkve7LcNmzek902RzSq8
+ /RgsOhH1ZPaGUg/mqtGwbaUdfrMpFJk67zAjtwmxbStbGVwkzdKCff93QIufqGuh6wWs
+ hIQlLCmLelC5pMJLnm+ntQn2bWgInfkN1RKrS/DfMEAzZMRE79axTqYn7Gf1DxbY4ehO
+ 2jqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427759; x=1797032559;
+ d=1e100.net; s=20260707; t=1796427754; x=1797032554;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
- b=GvjUCE/7TuNNpL+q1KNLyKFnJfVFCW0gh0jPBi7Z9rsS9n0vB8OoP9mg79W0cBGJvR
- U9/veyWBGwAgqOTP0c8+AatMhBGOTKzhAL/+hCdcfM9PHsrrhRGlNAmUCxaX6gIWdP/n
- GFV57c7Ffp9AO1iri9EJDO3zU2McxD9Cvty5HNrcIPxPUbxVd75ZXZv/zAmX9ZACMIhq
- 2RZiWPzAMdVMBiLDr/gLnzzlt44hqlNxrOw5sG5oiAp0ubpEGJ5TU4BpPgyzxholTxn2
- 9NhHdxaNLD8IqIrafSde5C/48s93uMHvF+Hb/buSJanHKbaOsWSwwBwJANBGH2R65Cki
- Z7Xg==
-X-Gm-Message-State: AB4q+uExYzOWu2kxyzZvrhsYJgMNGyZ2fIiMx8V/4GgS+liI8RzxESyj
- mN6JzWT5g0WqhOXpop475FEW2YO0+HbHkzJy8CNOmdOsfgDWDk9vMgC0wYe41y6hwhhAgJrdiM0
- QIHT3+4B2T5dA0g==
-X-Received: from qvbre18.prod.google.com
- ([2002:a05:6214:5e12:b0:921:26ff:214c])
+ bh=UpMPfQzmVHcC9OX0S+yi9hDhiK2ykWfpVWlcCF6mWyE=;
+ b=IiK2RX/DYIANvR1I/7GCFaR4Ad23TCUcJ0/m96vCoTg2pXY0bcstXpqMdbT4CiZAtI
+ cMgkFKTsqg0Slu/x/vHwCO1evhBX6NJrb/7hXkBPoJKDByAoMN9o/DnqbIOWQPur774t
+ v9lOk1LGoUwk5h+CS7UjAvQEs8NGqGLI4a4Ecd6mHjaJ3U82KYQEEHBud3hiV/FIYUyw
+ 8x4YFQVstDSudrQ+am//e1YRxJO5JoKnk18d3kwk4vBQwFdMeS4qcI7kHOEhvzXQdPlY
+ xAgeiDRaMP3yTgnnDbJaEDDOOTFx16xtjC+M+tVlQlFcCHrvVPvjI6M5mI5CSiuSLdw1
+ wwlg==
+X-Gm-Message-State: APuU4Z+SgVd6wOdNqo/Dwy9mCtc2EWnqLsnxxHRkuJWMC7N/gKrVcOs5
+ HpvqRhy/FGvjP4BgRTji9AQc8Rhc6kXxFPv/+VWwWRgtVkl98olleCYlOqmUw7oGAduGQiD1Zsm
+ IXh6jyjtN77LV7Q==
+X-Received: from qknto7.prod.google.com ([2002:a05:620a:4c87:b0:949:4c6b:168d])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:2b82:b0:921:8919:8cd6 with SMTP id
- 6a1803df08f44-921e244f479mr59608816d6.11.1796427759457; 
- Fri, 04 Dec 2026 15:42:39 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:38 -0500
-In-Reply-To: <20261111160814.21326-14-mwen@igalia.com>
+ 2002:a05:620a:1794:b0:93f:2bca:2cd8 with SMTP id
+ af79cd13be357-94a82dda07bmr586346185a.57.1796427753703; 
+ Fri, 04 Dec 2026 15:42:33 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:32 -0500
+In-Reply-To: <20261111160814.21326-7-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-14-mwen@igalia.com>
+ <20261111160814.21326-7-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234238.2132948-1-gildekel@google.com>
-Subject: Re: [PATCH v5 13/15] drm/amd/display: allow individual colorop changes
+Message-ID: <20261204234232.2131698-1-gildekel@google.com>
+Subject: Re: [PATCH v5 06/15] drm/atomic: reject colorop update from inactive
+ color pipeline
 From: Gil Dekel <gildekel@google.com>
 To: Melissa Wen <mwen@igalia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
@@ -99,37 +99,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Melissa,
 
-Caveat: I am not involved with AMD and have not compiled or tested this.
-I read through it because we hit the same committed-state fallback
-pattern on i915, so take these as inspection-only observations that
-might be worth double-checking.
+Checked this against i915/xe and userspace behavior. Main question
+inline is whether rejecting idempotent no-op writes on inactive colorops
+is actually intended by the uAPI contract, plus a couple of smaller
+items.
 
-> +	colorop_state = drm_atomic_get_new_colorop_state(state, colorop);
->  	if (!colorop_state)
-> -		return -EINVAL;
-> +		colorop_state = colorop->state;
->  
->  	return __set_colorop_in_tf_1d_curve(dc_plane_state, colorop_state);
+> A colorop can only be changed while it is part of an active color
+> pipeline, or in the same commit that activates or deactivates that
+> pipeline. Enforce this contract by checking that the colorop belongs to
+> the color pipeline of a plane in its current, new or old state, and
+> rejecting the state change otherwise.
 
-Every other refactored helper in this patch validates colorop->type and
-returns -EINVAL on mismatch, except __set_dm_plane_colorop_degamma(),
-which dropped its previous BIT(curve_1d_type) &
-amdgpu_dm_supported_degam_tfs check without adding an explicit
-`colorop->type != DRM_COLOROP_1D_CURVE` check.
+Unlike patch 08/15, this patch does not update DOC: overview in
+drm_colorop.c. Documenting the active/transitioning-only update rule,
+the -EINVAL behavior, and inactive-state persistence there would make
+the uAPI contract clear to userspace.
 
-Also, since this pattern appears nine times across 05/15 and 13/15 (and
-i915 and vkms need the exact same lookup), would it make sense to pull a
-shared lock-asserting drm_atomic_get_new_or_current_colorop_state()
-helper into this series?
+> +	/* No changes in the plane state. Check current-committed plane state */
+> +	if (!new_plane_state) {
+> +		drm_for_each_colorop_in_pipeline(colorop, plane->state->color_pipeline)
+> +			if (colorop == new_colorop_state->colorop)
+> +				return 0;
+> +		return -EINVAL;
+> +	}
 
-> +	drm_dbg(dev, "3x4 matrix colorop with ID: %d\n", colorop->base.id);
-> +	blob = colorop_state->data;
-> +	if (blob->length == sizeof(struct drm_color_ctm_3x4)) {
+drm_atomic_get_colorop_state() already holds plane->mutex, so reading
+plane->state here is safe; adding
+drm_modeset_lock_assert_held(&plane->mutex) would make that invariant
+explicit.
 
-This relies on 08/15 rejecting NULL blobs in drm_atomic_check_only(). A
-defensive `if (!blob) return -EINVAL;` might be worth adding in case a
-direct KUnit caller invokes this without going through core atomic
-check.
+> +	/* Same color pipeline as new; no point walking old. Colorop isn't active */
+> +	if (new_plane_state->color_pipeline == old_plane_state->color_pipeline)
+> +		return -EINVAL;
+
+Because drm_atomic_set_property() calls drm_atomic_get_colorop_state()
+before checking whether the property value changed, even an idempotent
+no-op write (e.g. BYPASS=1 when already 1, DATA=0 when already 0) adds
+the colorop to state->colorops[] and fails the entire commit here (and
+in the !new_plane_state branch above) with -EINVAL.
+
+The commit message and contract forbid changing properties of an
+inactive colorop, and drm_atomic_uapi.c already treats unchanged writes
+as no-ops (!replaced). Unless the uAPI contract explicitly forbids even
+mentioning an inactive colorop in a commit, shouldn't unchanged/no-op
+writes keep succeeding rather than failing the commit?
+
+> +	for_each_new_colorop_in_state(state, colorop, new_colorop_state, i) {
+> +		ret = drm_atomic_colorop_check(new_colorop_state);
+> +		if (ret) {
+> +			drm_dbg_atomic(dev, "[COLOROP:%d:%d] isn't in an active color pipeline.\n",
+> +				       colorop->base.id, colorop->type);
+> +			return ret;
+> +		}
+> +	}
+
+Once patch 08/15 adds the missing-DATA check inside
+drm_atomic_colorop_check(), failing that check prints both "enabled
+without a DATA blob" and the false "isn't in an active color pipeline."
+message here. Moving the inactive-pipeline log into
+drm_atomic_colorop_check() and logging "[COLOROP:%d:%d] atomic core
+check failed" here would match the plane/crtc/connector checks below.
+
+(Side note on IGT: tests/kms_colorop_helper.c:279 still calls mutative
+igt_colorop_try_prop_enum() for KMS_COLOROP_FIXED_MATRIX instead of
+igt_colorop_has_prop_enum_value(), which looks like it will hit -EINVAL
+here during YUV subtest probing. Happy to send a 1-line fix on igt-dev.)
 
 Assisted-by: Gemini
 Assisted-by: Claude:claude-fable-5.2
