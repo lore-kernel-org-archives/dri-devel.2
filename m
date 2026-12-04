@@ -2,59 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AE6606A684
-	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4945606A32F
+	for <dri-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=idtn5q1R
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=131F4hZN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 781DA112E23;
-	Fri,  4 Dec 2026 09:21:14 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13DB4112E1B;
- Fri,  4 Dec 2026 09:20:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796376057; x=1827912057;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=wqmaVLuNvzeR3lkVVrlu+4ftnMPJFWNVCoQi5bu+11Q=;
- b=idtn5q1RVKM57wz7zaVeRKkvcqO/pR1mU4hJOn6raRGaW0D6aPsUNG1b
- Ru80tYH1MWGuNZiM1fd3Ud4iL9raHo0MD0HmSHN9qKK5XmrK9TOz5aMyk
- ZKHyyYK5kW52E851Z0xJ/ZN5qITx9cheAAmaazsVDKVJW7MkNsXe3g0+z
- ytvIYOcOV7Mwa0HxHvqOrVAKuYjf3bUFwD4Sa7KTdhQeLspkKWeJ3lr/P
- kXhiLD4tkCV2teGnUCnUhxsfG67jiMPt2xEVmMCBEMJGb93x0mV6IrOXy
- abQ2YpPi7UpJ52nU3EKPbK6z3nxPFM6DE+ub671nayjVCvMvPHOdawSLt A==;
-X-CSE-ConnectionGUID: b6nBalVGSummF8ei/w3OOw==
-X-CSE-MsgGUID: iwt5JTUfQ1KUH8NRiy9qvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109081"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="109081"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:44 -0800
-X-CSE-ConnectionGUID: 8Oj+T3mSRfW0CIMvROAJgA==
-X-CSE-MsgGUID: SWVZQQ0nTvqKZciEKVFcTA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13864251"
-Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:42 -0800
-From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
- suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH v5 15/15] drm/i915/dp: Allow PCON DSC modes through the FRL bw
- check
-Date: Fri,  4 Dec 2026 14:27:46 +0530
-Message-ID: <20261204085746.391918-16-ankit.k.nautiyal@intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
-References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E8518112E26;
+	Fri,  4 Dec 2026 09:21:19 +0000 (UTC)
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 407F0112E04
+ for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 09:21:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+ Reply-To:Content-ID:Content-Description;
+ bh=1W+JD2HIJ6pQh3Hw/OLun3O/1KSqJTCuYRpjEBg2wSI=; t=1796376072; x=1797585672; 
+ b=131F4hZNW0Ui7sb4xYx9XN/JV768MPVhYAl59iH+YtoRYmGYPWrK8DWnER/xVgJzUgSvWy5mXMi
+ MlqKSmdz0lwahNcq3EoRmSjRj9Kd/wYiXVXsywBCxh7zZKUngcVC1+7P6YgoL7fQDeiQXdgySDdR6
+ oqD5eQtKugs9XxjQogniQr2b22QH1oszf4kzkkipau6uxtO93ouxBg8e9ZvayCXqhGAxt2acOXDvV
+ iQREnJWo83kqNow8QMKsp/O0XkBq0iIJKSlSrFbYm4CpdDeCJE65XR9OiIw6PtjxsCwt0YqoN+cP8
+ HT+Fhz3htPiJTavlqnHua1ta2K340kqAuS+w==;
+Date: Fri, 4 Dec 2026 10:20:52 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov
+ <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, "Christoph Niedermaier"
+ <cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, "Tomi Valkeinen"
+ <tomi.valkeinen@ideasonboard.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <kernel@dh-electronics.com>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH v2 2/2] ARM: dts: st: stm32mp15xx-dhsom: fix bridge
+ reset polarity
+Message-ID: <20261204102052.4378de32@kemnade.info>
+In-Reply-To: <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+ <20261125-tc3-reset-v2-2-32eefcaf1460@kemnade.info>
+ <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,77 +63,68 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the FRL bandwidth check rejects every mode whose uncompressed
-bandwidth exceeds the FRL rate, even though an HDMI 2.1 PCON can decode
-the DP stream and encode DSC 1.2 for the HDMI sink. High bandwidth modes
-(e.g. 4k120, 8k60) get pruned for such PCONs, although the PCON and the
-sink can carry them. The previous change lets the bpc selection use the
-DSC encoder of the PCON, but the mode valid check still prunes such
-modes.
+On Fri, 4 Dec 2026 09:15:42 +0100
+Alexandre TORGUE <alexandre.torgue@foss.st.com> wrote:
 
-Accept such a mode in the mode valid check if the HDMI link can carry it
-compressed, and the DP stream can be compressed too: the PCON can't
-encode an uncompressed stream. This is the same check that the bpc
-selection uses, so a mode that is listed can also be configured.
+> Hi Andreas
+> 
+> On 11/25/26 12:37, Andreas Kemnade wrote:
+> > Reset is active low. It is apparently set to active high to work around
+> > a driver bug but not to indicate an additional inverter in the signal
+> > path. Correcly describe the hardware.
+> > 
+> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> > ---
+> >   arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi | 2 +-
+> >   1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > index 518c269a1dba1..6342a6e757c12 100644
+> > --- a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > +++ b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > @@ -35,7 +35,7 @@ &dsi {
+> >   	bridge@0 {
+> >   		compatible = "toshiba,tc358762";
+> >   		reg = <0>;
+> > -		reset-gpios = <&attiny 0 GPIO_ACTIVE_HIGH>;
+> > +		reset-gpios = <&attiny 0 GPIO_ACTIVE_LOW>;
+> >   		vddc-supply = <&attiny>;
+> >   		status = "okay";
+> >   
+> >   
+> 
+> What are the changes since v1 ? As Sashiko mentions, it looks like a fix.
+> 
+This patch is unchanged.
 
-The DP spec defines the decoding and re-encoding only for a DSC v1.1
-source, and the pass-through for a DSC v1.2a (or higher) one. The
-pass-through is not handled here, so a DSC 1.2a stream is re-encoded as
-well for now.
+The issues Sashiko had with v1 went away by changes in Patch 1,
+Patch 1 causes the gpio framework to fixup broken hw descriptions
+so the bridge driver can use it correctly.
 
-Tested with a BizLink USB-C to DP80 cable (PCON) and an HDMI 2.1 panel
+If Patch 2 is applied without patch 1, things will break. If there
+is another user of the hardware description with a correctly
+behaving driver, it will fix things.
 
-This takes care of the FIXME in the FRL bandwidth check.
+So Patch 2 should rather go into v7.6 or through the same branch as
+v1.
 
-Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
----
- drivers/gpu/drm/i915/display/intel_dp.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Fixes tag would be:
+Fixes: 77a5fde00b9a8 ("ARM: dts: stm32: Add DT overlays for DH STM32MP13xx/STM32MP15xx DHSOM")
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 94744ead1a6e..be40a882e90d 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1225,7 +1225,6 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
- 	/* check for MAX FRL BW for both PCON and HDMI2.1 sink */
- 	max_frl_bw = intel_dp_hdmi_frl_payload_bw(intel_dp, false);
- 
--	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support DSC */
- 	if (target_bw > max_frl_bw)
- 		return MODE_CLOCK_HIGH;
- 
-@@ -1339,12 +1338,22 @@ intel_dp_mode_valid_downstream(struct intel_connector *connector,
- {
- 	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	int bpc = 8; /* Assume 8bpc for the DP++/HDMI/DVI TMDS/FRL bw check */
-+	enum drm_mode_status status;
- 
- 	if (intel_dp->dfp.max_dotclock &&
- 	    target_clock > intel_dp->dfp.max_dotclock)
- 		return MODE_CLOCK_HIGH;
- 
--	return intel_dp_hdmi_bw_valid(intel_dp, target_clock, bpc, sink_format, true);
-+	status = intel_dp_hdmi_bw_valid(intel_dp, target_clock, bpc, sink_format, true);
-+	if (status != MODE_CLOCK_HIGH)
-+		return status;
-+
-+	/* The PCON may be able to compress the stream for the HDMI link */
-+	if (intel_dp_has_dsc(connector) &&
-+	    intel_dp_hdmi_dsc_possible(intel_dp, mode, target_clock, bpc, sink_format))
-+		return MODE_OK;
-+
-+	return status;
- }
- 
- static enum drm_mode_status
--- 
-2.50.1
+Arguments pro Fixes tag:
+- from a point of view of a hardware description provider, it is
+  an important fix
 
+Contra Fixes:
+- does not fix a practical problem using the linux kernel.
+
+Regards,
+Andreas
