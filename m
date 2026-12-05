@@ -2,77 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78923606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F63606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOUsiPjo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mn3EM+Fn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D2F0510FBAB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A960A10FBA6;
 	Tue,  8 Dec 2026 15:43:17 +0000 (UTC)
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com
- [74.125.231.74])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3946E10F06F
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 08:43:14 +0000 (UTC)
-Received: by mail-oa2-f10.google.com with SMTP id
- 586e51a60fabf-4c0ac0ab3baso706613fac.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 00:43:14 -0800 (PST)
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
+ [74.125.82.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8728510E05E
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 06:42:11 +0000 (UTC)
+Received: by mail-dy1-f178.google.com with SMTP id
+ 5a478bee46e88-3866a784546so2343028eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 22:42:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796632993; x=1797237793; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796452931; x=1797057731; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=YdeZINLDJ1ULpWDuiHRUmRO0KemTwtcIfHInVNC7Am8=;
- b=dOUsiPjoZiYu5dw6GNisPPFFWR5oW/UvB2F12F0F971w5Iah3M6IttWTRunIK5pALz
- nnc9GFM8ZGwyPdKvx6Cwqn8M83Kcnvp1e1g5LZby6tN9g477EKcxcEDbpq7IxJeyjV+l
- 78KdrTWl2ZNY6FI3Kbp1FtVHdgYPSGYeAwU4yukrhSx9DO171OiW9mPFi7vGxzQeLWe0
- Eo75sPyXAHCT+MwuZFXqdF+lGgNLy76WW0pRsOhEWwIB2q9a4hzGAvXbvdkPTUM1k1Jb
- BJU2PjQ2qfQhL7GrLfioSbDH27HnYneQWm8nh71WVRaQ0fL4budsVCWv6qMyKJtsRLMY
- tQCA==
+ bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
+ b=mn3EM+FnEEMFkmvBMaXdcdNQHV/WnyBf/ANJlA7KtuGs/LyqR+wjUn77Wmx0TPpZkU
+ iDZ9ER58y1xIBnzPMsr3VBhTntcRC7/38chDehxgRtEZoDfdoY7kUGOIUypeMoL5TWWf
+ ywt5+POKKDugP/1Z6r1nocE97p1lr7UIlsQrsagpOYF26hkUKbEL706aWzHu+6dGOmTf
+ qXvl2S0dbdiMvYF7NOOZcDSd8vups9fEJsapo+59eeRi9ijvkyoSzcEEsWKSuNnMPb4b
+ wkLRypytgD7nPibBeZTzLPy0XccpqUbpc98EkyBsWf8gqyYT7LLvU/QURg1KKA7D/fIQ
+ chwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796632993; x=1797237793;
+ d=1e100.net; s=20260707; t=1796452931; x=1797057731;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YdeZINLDJ1ULpWDuiHRUmRO0KemTwtcIfHInVNC7Am8=;
- b=KTMid/NvA28NVKbYZrm6lQZcPVY2hhjlIxA8nakNO6DhEWn6F9rTf68jL8vs8jyNui
- uXXBcIJJbeR5na3IHCJ/Joqn5WARwIBRr2HEtRJDx0qac6fvLcrsCtZeinMr3KKt6G0K
- rZcWDcvppyoIlNE6MMERTnwSoFl9vhTddTFXehc3SKsVxiuNa5KiydRfnEFKWuQlFmpL
- 9Ax3E7X16xqfm33/qylfx8GIyg5VUTIInkFe988/gvBpJKQQIb3rR781F9vHg0FKv+1Y
- ZddfRINV0og1H1Gj9qcWkuw/eB7C9g1YCZQAt0El5w7jaIxepRClVfq5aUUHvs9kHAn+
- lQtg==
+ bh=ic+PYiKpZYr13U2Xu75p/0Pvt9AZU3b87ZXr5iZzyU0=;
+ b=SXJl7+O3HDMfqR1aPsuYubNhu9DUOUoNM7NJdGNYC5u+6lHySexYNDjMihyyFmKg3P
+ MG+39FzPykdliNrs8togWeUs16OFbi+LnYIFnpaqZuiiS3ZXWQd1qQmTyA/XwAvYDW41
+ +LFmeS51Rw4OS0L88sbqWI1Zm2yUyk9IkxomXrWhnNKl1/b2HTFZ/8H1NV/HqqNT39Yj
+ 379AT8+sBbls++aPphDf1VAY8cN/xHeIbLNtnGgSAbSB6Um+0kBI9i9RAiVIoF2wW8Xy
+ yzmyouPBJaoM58z7s8MT9eXCl3aX6ZKx2mBW+cPROlOxaCFjxwjMxxlJEw8YKlxJL812
+ qqfw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEA1PZB3O6WmhgNYCTalv6di8QsU02vC2sPIDM99kBri1RYpgu8sPgo53H14xGp/TJ6/9kTjvo29OM=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF7HNLP2WICu9XGMXZuZiWybv2YYnqXHy4lK7LtanEM/P8NgkuO
- zR8lLnQTtg8jNkhCKoCCGZHPy3I8a9v/g+XW1rJJx2Zk0ItjBA0oAiWL
-X-Gm-Gg: AZFdTZciMTRF0dNWxbf2nRVBzAwdLCGW0Mip2JSUnnSCYip6Y97cisV4QgnwQy/T2XS
- 7pqIhffsw4gWA4trN+rv0WXzq+uqj0gSfwgpY8B8EpqhvDXRvQ555WDlViWYrJ2fv4y9PNRd7EW
- t1Oq1qKTV/lLD8oDpbkKCLyoQmPzZdXVRCrMKY1oHJmU89cK8FVDr9e7TZf5xVTgjqexk0Z0yb1
- 4n2TWJ6rJ6phD63gXj5N0C/L75unjCGkvRRVJXFm8gdGY+dY9MrGfuL6IW9cLwFb6raWkzJ7ZoZ
- OOXrDdOo5f5af3Oi8BrLuTtrCzWWizDphERRZF5t744VZNwGiCFs8kvwWcoL0/Awa2N0T55L5/u
- paPnzsyjNY7LaQ2IQbOJ9bMoVk+sZHlZ2fP+pgQ/6MQJsoan2nIt4Hx8yLNES+5ZqfE8lp/canr
- UBOle2P+0uYqknpZ0xG9WPBV3Og6IdnjJHHVKYr8Rlbgzmb2lyGWsCZvtTY10eYJybQeoQUAFBy
- muLXR4ZNUmj/F4rtkzKoyThCw6KzJUduQyxRZdJ3ErD1taGHAB99eusmdA6sj5E68dHXmVwZFNw
- 0IAzoZmS2vgQ4Uv4GQQMNeN/ZMZUBOKGNyVCdAEpi69ZnA==
-X-Received: by 2002:a05:6870:2247:b0:48f:e0e5:a1ea with SMTP id
- 586e51a60fabf-4e3d7bc3696mr7935605fac.47.1796632993189; 
- Mon, 07 Dec 2026 00:43:13 -0800 (PST)
-Received: from AERO17 ([2604:a00:101:c:216:3eff:fe2e:ad51])
+ AL+hErHiuAH6uGLrspHBBBh+j64d9dVTO9CUfS2Q7X3Eg7q4/zVHb/iTnmHKuGpP958aPX6Bvpw4+i8kZNk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEdHl6IFdzLNbklMZfvLpW6BzU7+mdn7rqW99WHUEEcq8ynQXza
+ I40Ij9O5EElSsJDd/cgKSNaGnVNBQxoqxRSdP/hr9SEB00SLKfcbtMcm
+X-Gm-Gg: AZFdTZfGJy7XA9IZJmvqjMBqAunF6OU5YUS84adT0c0szfJjSu3WrdIHtJcHHWf/UZJ
+ abs2oG3ev/E1Mcmtnw6copy0elW7xiisTeJW6UUO0aA0neQCQF9pTKO7CdsTCPSMTl4HkxEB8Rp
+ qQqyI44ZShj8MD/azp3XvDYh2HEb5czqagXsd886U4PU0yMqqDlqvvzG83FcW31ML9lHxDWitcl
+ pCdSKp7JEW6JXS0KgBAGdka5YsTja+bRyj5m8kqeie7UI1swoO6ScGDGmsp70pgT5ISApZchwqp
+ oLPf4ws6ItE8JiaPeYqisLaKRPkIAvGXNN4F82GtwRZ0Zjn3sJkgRotH65VmtAFFbW1lEprfTYP
+ HignO+N5xA0uHeGMKGWxd3wuhr1cJo4CivhXkCh6+FQuQN7EFqIVhujmCCaX4GScciniYZXYfMZ
+ vIVbJU6YNKEQHAnl9Gjfhlddn1Mq1MyC2Jmo8UGv2YxB0rqkAoOub1Ys3cfDljGQ0D4a16Vun/E
+ 30ZtkOdj5jQGE0l9vnQHdIy7f3kQA1BtNciLKUuEmZztK9311bpTcyDVneTu0zoxthsNc5/Hfqk
+ XagothuDN5p32wsbIdcZtn48h8oHkLFB32npx1dXTJ6ttahUVdYWhXgXTpa91ddmjZA=
+X-Received: by 2002:a05:7301:1a:b0:386:959c:11ac with SMTP id
+ 5a478bee46e88-387520b1bb3mr4295271eec.6.1796452930635; 
+ Fri, 04 Dec 2026 22:42:10 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4e3c0c702dcsm7434387fac.13.2026.12.07.00.43.07
+ 5a478bee46e88-387521bb368sm21651355eec.10.2026.12.04.22.42.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 00:43:12 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>,
- Lyude Paul <lyude@redhat.com>, Lyude Paul <lyude.paul@maintainer.cc>,
+ Fri, 04 Dec 2026 22:42:10 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Matthew Brost <matthew.brost@intel.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Aaron Kling <webgeek1234@gmail.com>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/nouveau/clk/gp10b: synchronize initial pstate on clock
- init
-Date: Mon,  7 Dec 2026 16:43:02 +0800
-Message-ID: <20261207084302.72706-1-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+ Honglei Huang <honghuan@amd.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] drm/gpusvm: reject device pages not owned by the caller
+Date: Fri,  4 Dec 2026 22:42:01 -0800
+Message-Id: <20261205064202.2527445-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -96,44 +98,83 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In gp10b_clk_init(), the GPU clock is initially programmed to the
-highest performance state base->func->nr_pstates - 1, matching the
-BPMP firmware default.
+drm_gpusvm_dma_map_pages() treats every device private and device
+coherent page returned by hmm_range_fault() as populated from a
+drm_pagemap. It calls drm_pagemap_page_to_dpagemap(), which reads
+zone_device_data as a struct drm_pagemap_zdd and dereferences
+zdd->devmem_allocation->dpagemap.
 
-Because gp10b_clk provides a custom .init callback, nvkm_clk_init()
-returns early before setting clk->pstate = -1. Since gp10b_clk_new()
-zero-initializes struct gp10b_clk via kzalloc_obj(), base->pstate is
-left at 0 instead of matching the programmed state.
+That assumption does not hold for foreign pages. hmm_range_fault()
+filters non-present device private entries by owner. But a present
+device coherent page is reported as valid regardless of owner. A
+coherent VRAM page migrated by amdkfd SVM holds a struct svm_range_bo
+in zone_device_data, not a drm_pagemap_zdd. When such a page reaches
+drm_gpusvm_dma_map_pages() through drm_gpusvm_get_pages(), for
+example from the Xe userptr path which sets allow_mixed,
+drm_pagemap_page_to_dpagemap() misreads the object type and follows a
+bogus dpagemap pointer into drm_pagemap_get() and
+dpagemap->ops->device_map().
 
-When gk20a_devfreq_init() initializes devfreq shortly after, an idle
-GPU requests the lowest performance state, pstate index 0, through
-gk20a_devfreq_target() and nvkm_clk_ustate(). In nvkm_pstate_work(),
-pstate != clk->pstate evaluates to 0 != 0, so nvkm_pstate_prog() is
-not called and the GPU clock remains at 1300.5 MHz instead of dropping
-to 114.75 MHz on Tegra186.
+Compare page_pgmap(page)->owner against
+ctx->device_private_page_owner before interpreting zone_device_data.
+Fail with -EOPNOTSUPP on mismatch, the same error already used for
+unsupported page mixes. Device private pages keep working unchanged
+since hmm_range_fault() already filters them by that owner.
 
-Set base->pstate to base->func->nr_pstates - 1 upon successful initial
-clock programming so software state matches the hardware clock and the
-first downclocking transition takes effect.
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-Fixes: d5603737e7ec ("drm/nouveau: Support reclocking on gp10b")
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-index 7fa8beb951..1e26b1f962 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-@@ -23,6 +23,7 @@ gp10b_clk_init(struct nvkm_clk *base)
- 		nvkm_error(subdev, "cannot initialize clock\n");
- 		return ret;
- 	}
-+	base->pstate = base->func->nr_pstates - 1;
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+    
+    RFC: rejecting foreign device coherent pages is one option. Mapping them
+    as plain system memory may be what you want instead. This needs a system
+    with both an amdkfd coherent memory device and an Xe device, which I do
+    not have.
+
+ drivers/gpu/drm/drm_gpusvm.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
+index de2fa2684e84..a5fcf4de5549 100644
+--- a/drivers/gpu/drm/drm_gpusvm.c
++++ b/drivers/gpu/drm/drm_gpusvm.c
+@@ -1614,8 +1614,20 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 		order = drm_gpusvm_hmm_pfn_to_order(pfns[i], i, npages);
+ 		if (is_device_private_page(page) ||
+ 		    is_device_coherent_page(page)) {
+-			struct drm_pagemap_zdd *__zdd =
+-				drm_pagemap_page_zone_device_data(page);
++			struct drm_pagemap_zdd *__zdd;
++
++			/*
++			 * hmm_range_fault() reports present device coherent
++			 * pages of any owner. Only pages of our owner come
++			 * from a drm_pagemap and carry a drm_pagemap_zdd.
++			 */
++			if (page_pgmap(page)->owner !=
++			    ctx->device_private_page_owner) {
++				err = -EOPNOTSUPP;
++				goto err_unmap;
++			}
++
++			__zdd = drm_pagemap_page_zone_device_data(page);
  
- 	ret = gk20a_devfreq_init(base, &clk->devfreq);
- 	if (ret)
+ 			if (!ctx->allow_mixed &&
+ 			    zdd != __zdd && i > 0) {
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.56.1
+2.25.1
 
