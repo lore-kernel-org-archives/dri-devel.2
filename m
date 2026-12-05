@@ -2,43 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491A1606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 12:16:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D214606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 12:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=LB70Gp9K
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ld60aqQE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C5F210E058;
-	Sat,  5 Dec 2026 12:16:19 +0000 (UTC)
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F008C10E058
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 12:16:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
- Reply-To:Content-ID:Content-Description;
- bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=; t=1796472972; x=1797682572; 
- b=LB70Gp9KQrRRmuSGPdZq3V+CqMyeK6NQWEIBscVxFkrUniAziuxBwVoQwjwG/C2QaiYDrDRL/MN
- B+otTg0uHWY2AFHX7TtwowSMzqp+E6qzQZMTJc1lgPWfmWlHMfBGKaJ5jhC6ahQGwl3NQa7AYtO7E
- kLNGiQ2W70uSS1nNq7fNwKPmMSiBRD6Q3i1Xu3bC6YCuUngalY6Y8TNlconof4p7XhckNHrL93NGR
- 6hsPPvV1KVw12RibencS1XvTta0JXBSrcCtd9KyJKWXjROD/aN/6kj0OE+XmseZGr7JNkhsosIfPe
- zoxuAhDwyyDpA2NMB3q589ekUQyLo2d9h2Lw==;
-Date: Sat, 5 Dec 2026 13:16:01 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
-Message-ID: <20261205131601.37d78f97@kemnade.info>
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3619B10E181;
+	Sat,  5 Dec 2026 12:33:44 +0000 (UTC)
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EB4E010E181
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 12:33:37 +0000 (UTC)
+Received: by mail-wm1-f70.google.com with SMTP id
+ 5b1f17b1804b1-4bba5f21b85so11327965e9.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 04:33:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796474016; x=1797078816;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
+ b=ld60aqQEwC4G5EFFw+V42tr7shrIfq8JkP3ybur/OVpuQ8YNUpyiFaRlRj8U/w0Udt
+ j8KULZ2C3Fj5OmT1xPn3pN92Az4awufMCtLQo4FIgVoYvSJoabSTX3bzeCb9Ofj4d7El
+ qTFXTkip+yiAlJAnUz5zWAyI4D8qUmAAZDwfVAY9n3Vbgko7A5qcmzVziitaOZm4+P3v
+ YzA+7kW0YTt6x9j4g3nzFqE7d4z4BCElLKh8rwba6EQtYGT6zV0urGzBkR1Jqn/T0azl
+ lHEE1q6YEaL0NM+bobMTTlYzMEDcoTUm2T6Y93RoZvN4beXQMiFVhQbZ5eUmag9hgh7L
+ InuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796474016; x=1797078816;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=BkzxFOyuKjvF/LoqMvGkr6W81rXsGkv8WMrxWiju37g=;
+ b=1RAIDso+JDQm9pJ4wOxr2DvVHlwWyWuytTP0/IIQD/Pa2WJUiyljWj7kffFvWxprSN
+ 8Nv0XX3KysctoelnSJ7ukxYZI2QtCei5fEK6SRziZ2xmoo6rDYuL7Vl42/7U0aCKxTSN
+ dOKKvkL7V7yfI8bjCtCG5oP658MpnVurhJhN05m9WewXh5T+WDJyyP8Pcy6j4SpUHLmr
+ h6DnsuYRFQGRcY16842Pb2msBWYy7FlBV51YTbKLgNm8g11JrGQtGc1W9CL7gnC7lsz6
+ fBNud8vDBhgGSSWlsDhmr5T93pLDTEqHa/UwKl8HjYzF0wPuyz0QD2sbGdd3RqmV/U84
+ 71hg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFr0sMK2fmasoWbSz+R9cuYsDhrOr/lF11cpjYIOU2Xbg4Zj/O+sTANIJ/KG18yENfP154kfYUkmQE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z91l0M3F8WFbw/fAMSURo38RZvRqSC4SX/H1crixhY649OtHpw7
+ YCRSdR27q7PizYZSfVzemtWhgMpO0qMvTTM7WPSlBs8qlo3165ubW0MhQkZFKfS/wwC6IUvGmYz
+ AXQYo+72DjbEXl2yKnA==
+X-Received: from wmbf9.prod.google.com ([2002:a05:600c:5949:b0:4bb:609a:3944])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id
+ 5b1f17b1804b1-4bbeb8bb2ebmr101343315e9.14.1796474015899; 
+ Sat, 05 Dec 2026 04:33:35 -0800 (PST)
+Date: Sat,  5 Dec 2026 12:33:34 +0000
+In-Reply-To: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261117-tyr-remap-2mb-v1-0-2a8efd4c8180@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261205123335.312569-1-aliceryhl@google.com>
+Subject: Re: [PATCH 0/4] drm/tyr: fix partial 2MB block unmaps on GPUVM remap
+From: Alice Ryhl <aliceryhl@google.com>
+To: Sami Tolvanen <samitolvanen@google.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ "=?UTF-8?q?Thomas=20Hellstr=C3=B6m?=" <thomas.hellstrom@linux.intel.com>,
+ Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ "=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?=" <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ "=?UTF-8?q?Onur=20=C3=96zkan?=" <work@onurozkan.dev>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,69 +89,36 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat,  5 Dec 2026 01:51:12 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+On Tue, 17 Nov 2026 19:32:17 +0000, Alice Ryhl wrote:
+> Tyr configures its ARM64 LPAE page tables with 4KB and 2MB block sizes,
+> but arm-lpae rejects unmapping part of a 2MB block. As a result, a
+> partial unmap or overlapping remap that splits a 2MB block in
+> GpuVmData::sm_step_remap() fails in __arm_lpae_unmap().
+>
+> This series ports the remap fix and supporting accessors from tyr-dev
+> onto drm-rust-next, along with a defensive bounds check in pt_unmap():
+>
+> 1. Add the GpuVa::data_ref() accessor.
+> 2. Add the IoPageTable::iova_to_phys() accessor.
+> 3. Expand sub-block unmaps in sm_step_remap() to 2MB boundaries when
+>    the swept head/tail fragment is physically contiguous, widen the AS
+>    lock over the expanded range, rebuild the surviving fragments, and
+>    take the preallocated GPUVAs before mutating page tables.
+> 4. Check the remaining-length subtraction in pt_unmap() against
+>    underflow.
+>
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 
-> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-> converter and 11-bit brightness control over I2C, used for the panel
-> backlight of the Nexphone (QCM6490).
-> 
-A general word to the process here:
-My devicetree has something like this:
+Applied to drm-rust-next. Thanks!
 
-&i2c1 {
-        pinctrl-names = "default","sleep";
-        pinctrl-0 = <&pinctrl_i2c1>;
-        pinctrl-1 = <&pinctrl_i2c1_sleep>;
-        clock-frequency = <100000>;
-        status = "okay";
+I folded in Danilo's suggestion to rename GpuVa::data_ref() to GpuVa::data() on apply.
 
-        /* backlight aw99703 at 0x36 */
-};
-
-The idea is to describe the hardware as good as possible, as well as indicating
-a source of possible testes and helpers. I buy the device after having the
-impression that I could do what I want to do with it. Then I put together things
-and am happy if they compile and basically work. Then I replace drivers with
-cleaner ones.
-
-I am wondering if the process can be more automated to that comments like that
-would lead to being automatically added in driver submissions.
-
-> As suggested on v1, this version adds the AW99703 to the existing aw99706
-> driver instead of adding a new one. The two chips share the programming
-> model but have different register maps, so the driver is first converted
-> to per-chip data. Following the binding review, the AW99703 binding uses
-> the standard led-sources and led-max-microamp properties, and the
-> AW99706 binding gains led-max-microamp as well, with the vendor
-> awinic,iled-max-microamp property deprecated but still read.
-> 
-> Patch 3 is a fix for the existing driver: the chip ID was read before
-> HWEN was asserted.
-> 
-> Andreas, your Kobo Clara 2e series [1] adds a separate aw99703 driver
-> and binding for the same chip. Hopefully we can settle  on 1 driver,
-> please test this driver and let me know if it works for you, or you
-> have any other ideas.
-> 
-I added the led-sources property and tested:
-
-Issues found:
-- After booting I found that backlight in sysfs is set to 1023, but
-  backlight is off. After a suspend resume
-  cycle, backlight is on. Test was done from a minimal initramfs system without
-  any userspace controlling the backlight
-  Expected behaviour: brightness value in sysfs matches the hardware
-  state and is the same before and after suspend.
-- hwen/regulator stays on even when backlight is off 
-  (can be solved after this series is in with a bit more thought)
-
-Regards,
-Andreas
+Alice
