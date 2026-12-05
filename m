@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFFC606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 15:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CF7606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 15:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVkq+8PA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yx4eXXwv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F300910E878;
-	Sat,  5 Dec 2026 15:37:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 055B610E878
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 15:37:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2AA9910E8B4;
+	Sat,  5 Dec 2026 15:38:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B17810E8B4
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 15:38:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F2B38601EB;
- Sat,  5 Dec 2026 15:37:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908711F0092B;
- Sat,  5 Dec 2026 15:37:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 717B443EA2;
+ Sat,  5 Dec 2026 15:38:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF0A1F0092B;
+ Sat,  5 Dec 2026 15:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796485028;
- bh=i/XQHAFVSK81rxe33pvBYbHyECoC5i0+uL3pZ9TMRB4=;
+ s=k20260515; t=1796485115;
+ bh=B4vmNNV26nKA4qowxE7o/ZHEKx0H+ermUqWkEyxXsKg=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=PVkq+8PAmXptH91fBIQ+GtXp9QN5CV+gTDoa2Tst95Js1xo1XRFYHdbT16o/K5U0i
- G3G8qcvvtb3vfmkUV/5ZOLInpovQAc6a5Ok/Qy+PgB3M3yLKouHZoa2NW1zZgIY51D
- hK81JskezZqD0N1gj3qpp3e4wS8m9zQZ22B9mmI+D3bLRfEZ4dVaLANn8XoG9on3C9
- wYDlUAGniW9d61cdb0HYT3CFiPyixANgPKpFKTVe2DT0AWqqvLK5yCJ7Qqr85TZcLN
- rEf9LsEC9uwtPuR9ufEAft5GrdsYVwv/BdCskIElrSvp4seeP2kKfQuas96cAJ8jdB
- 1ccPPJ4ssRXeQ==
-Message-ID: <sashiko-outbox-251704@kernel.org>
+ b=Yx4eXXwvHqBIPFayVE3wchsm8ceV98GP8XpFNwxF+h4glSyvseQ/CV09qEFV0LYss
+ 8YebK67wO0x7RiWiPEHhcTkotVyvTgGrsqrFDd+/9131X9VQLiQ5gA6v998uakzkuT
+ O6YqTqIfnHCHjvyLAmCwEhybftgHSOlMiHhCQN4EoTla/wsGkF+XXP+JAFiOQ0XhBZ
+ Ndnb+qupqMbN1BrXXGoNI3sTvuyfMp84tBK8XmrK39TjAzajUUr2Ft8850ane0WvvN
+ DK+a4FZNgLjZC9hqSRzh1fWq0H+s5f31F7CyXMVl9F+lRzilXD3sJlucfKkCyQ1zIV
+ tPamL2xI955uQ==
+Message-ID: <sashiko-outbox-251705@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] udmabuf: map huge page backed ranges with PMDs
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261205-feat-udmabuf-huge-pfnmap-v4-2-c1e1a1d22e27@linux.dev>
-References: <20261205-feat-udmabuf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev>
- <20261205-feat-udmabuf-huge-pfnmap-v4-2-c1e1a1d22e27@linux.dev>
+Subject: Re: [PATCH v2 1/2] drm/v3d: Remove V3D 3.3 and 4.1 support
+To: =?utf-8?b?TWHDrXJhIENhbmFs?= <mcanal@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261205-v3d-remove-33-41-v2-1-b87873c45c88@igalia.com>
+References: <20261205-v3d-remove-33-41-v2-0-b87873c45c88@igalia.com>
+ <20261205-v3d-remove-33-41-v2-1-b87873c45c88@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 15:37:07 +0000
+Date: Sat, 05 Dec 2026 15:38:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,119 +59,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] udmabuf: race between udmabuf_vm_huge_fault() and
-  udmabuf_vm_fault()
-- [Low] udmabuf: unsigned wraparound in udmabuf_vm_fault() skips
-  pre-faulting
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/v3d: V3D_MISCCFG_OVRTMUOUT exposed on V3D 4.2 in
+  v3d_v3d_debugfs_ident()
 --
 
-commit 39a38238540cdafe30119c4f3ab3970a3e452b5b
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+commit 65147bf2622012333ff6969f7b4c3c0a5972f6fd
+Author: Ma=C3=ADra Canal <mcanal@igalia.com>
 
-udmabuf: map huge page backed ranges with PMDs
+drm/v3d: Remove V3D 3.3 and 4.1 support
 
-This commit adds a ->huge_fault() handler to udmabuf to map aligned,
-contiguous PMD-sized PFN ranges with PMDs, and limits pre-faulting in
-udmabuf_vm_fault() to the faulting PMD range.
+This commit drops support for V3D 3.3 (BCM7268) and V3D 4.1 (BCM7278),
+removing their device tree compatibles along with V3D 3.x/4.1-specific
+registers, reset paths, and performance counter handling.
 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index 018937435356e..60b16f8cd266f 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-
-[ ... ]
-
-> +static vm_fault_t udmabuf_vm_huge_fault(struct vm_fault *vmf,
-> +					unsigned int order)
-> +{
-> +	unsigned long pfn;
-> +
-> +	if (order !=3D PMD_ORDER ||
-> +	    !udmabuf_pmd_mappable(vmf->vma, vmf->address & PMD_MASK, &pfn))
-> +		return VM_FAULT_FALLBACK;
-> +
-> +	return vmf_insert_pfn_pmd(vmf, pfn, vmf->flags & FAULT_FLAG_WRITE);
-> +}
-> +#endif
-
-[Severity: High]
-Can udmabuf_vm_huge_fault() race with udmabuf_vm_fault() on the same PMD
-entry in this tree?
-
-The prerequisite mm series ("mm: fix races between huge and non-huge faults
-in PFN mappings") is not present in this tree, and udmabuf does not
-serialize huge faults against PTE faults.  create_huge_pmd() calls
-udmabuf_vm_huge_fault() under FAULT_FLAG_VMA_LOCK without calling
-vmf_can_call_fault(), while prctl_set_thp_disable() only takes
-mmap_write_lock without vma_start_write():
-
-CPU0                                CPU1
-handle_mm_fault() [VMA read lock]
-  create_huge_pmd()
-    udmabuf_vm_huge_fault()
-      udmabuf_pmd_mappable()
-                                    prctl_set_thp_disable()
-                                      set MMF_DISABLE_THP_COMPLETELY
-                                    handle_mm_fault()
-                                      udmabuf_vm_fault()
-      vmf_insert_pfn_pmd()
-        insert_pmd() [installs PMD]
-                                        vmf_insert_pfn()
-                                          walk_to_pmd()  <-- VM_BUG_ON
-
-If udmabuf_vm_huge_fault() installs the huge PMD first, udmabuf_vm_fault()
--> insert_pfn() -> walk_to_pmd() hits VM_BUG_ON(pmd_trans_huge(*pmd)) when
-CONFIG_DEBUG_VM is enabled, or __pte_offset_map() returns NULL and
-insert_pfn() returns a spurious VM_FAULT_OOM when CONFIG_DEBUG_VM is
-disabled.
-
-If udmabuf_vm_fault() installs a PTE page table first during a write fault,
-insert_pmd() sees !pmd_none(*pmd) without checking pmd_trans_huge(*pmd),
-triggers WARN_ON_ONCE(!is_huge_zero_pmd(*pmd)), and returns VM_FAULT_NOPAGE
-instead of VM_FAULT_FALLBACK.
-
-Merging this patch ahead of the prerequisite mm series exposes these
-crashes and warnings unless the mm fixes land first or udmabuf serializes
-huge and PTE faults.
+> diff --git a/drivers/gpu/drm/v3d/v3d_debugfs.c b/drivers/gpu/drm/v3d/v3d_=
+debugfs.c
+> index 634cc796ba232..938622c730d04 100644
+> --- a/drivers/gpu/drm/v3d/v3d_debugfs.c
+> +++ b/drivers/gpu/drm/v3d/v3d_debugfs.c
 
 [ ... ]
 
-> @@ -61,11 +113,17 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *=
-vmf)
->  	if (ret & VM_FAULT_ERROR)
->  		return ret;
-> =20
-> -	/* pre fault */
-> -	pgoff =3D vma->vm_pgoff;
-> -	addr =3D vma->vm_start;
-> +	/*
-> +	 * Pre-fault the rest of the PMD-sized range of the fault. Staying
-> +	 * within its page table keeps the walk off the ranges that
-> +	 * udmabuf_vm_huge_fault() maps with a PMD.
-> +	 */
-> +	addr =3D vmf->address & PMD_MASK;
-> +	end =3D min(vma->vm_end, addr + PMD_SIZE);
-> +	addr =3D max(vma->vm_start, addr);
-> +	pgoff =3D linear_page_index(vma, addr);
-> =20
-> -	for (; addr < vma->vm_end; pgoff++, addr +=3D PAGE_SIZE) {
-> +	for (; addr < end; pgoff++, addr +=3D PAGE_SIZE) {
+> @@ -210,8 +194,6 @@ static int v3d_v3d_debugfs_ident(struct seq_file *m, =
+void *unused)
+>  		if (v3d->ver <=3D V3D_GEN_42) {
+>  			seq_printf(m, "  BCG int:      %d\n",
+>  				   (ident2 & V3D_IDENT2_BCG_INT) !=3D 0);
+> -		}
+> -		if (v3d->ver < V3D_GEN_41) {
+>  			seq_printf(m, "  Override TMU: %d\n",
+>  				   (misccfg & V3D_MISCCFG_OVRTMUOUT) !=3D 0);
+>  		}
 
 [Severity: Low]
-Can addr + PMD_SIZE wrap around to 0 when the faulting address is in the
-topmost PMD slot?
+Should the Override TMU printout and V3D_MISCCFG_OVRTMUOUT be removed
+instead of being folded into the V3D 4.2 path?
 
-On architectures where user TASK_SIZE extends into the final PMD window
-(such as 64-bit s390 with TASK_SIZE_MAX =3D -PAGE_SIZE or 32-bit PA-RISC),
-a fault in [PMD_MASK, TASK_SIZE) sets addr to PMD_MASK, so addr + PMD_SIZE
-overflows to 0.  end then evaluates to 0 and the pre-fault loop runs zero
-iterations, silently skipping pre-faulting for that PMD range.
+Commit a7dde1b7a5c9 ("drm/v3d: Don't try to set OVRTMUOUT on V3D 4.x.")
+notes that OVRTMUOUT was removed in V3D 4.x, and this patch itself drops
+the V3D_CTL_MISCCFG write from v3d_init_core().
 
-Using end =3D addr + min(vma->vm_end - addr, PMD_SIZE) avoids the wraparoun=
-d.
+Keeping this printout under v3d->ver <=3D V3D_GEN_42 causes v3d_ident in
+debugfs to report bit 0 of V3D_CTL_MISCCFG as Override TMU on V3D 4.2,
+and the "Only V3D 4.x" comment added on V3D_MISCCFG_OVRTMUOUT in
+v3d_regs.h contradicts that history.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-feat-udmab=
-uf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-v3d-remove=
+-33-41-v2-0-b87873c45c88@igalia.com?part=3D1
