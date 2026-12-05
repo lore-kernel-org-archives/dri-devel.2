@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978D5606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 08:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7034606A32F
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 08:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYkOg3zm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nAvSbBDt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD00910E079;
-	Sat,  5 Dec 2026 08:44:20 +0000 (UTC)
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6DEDB10E079
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 08:44:14 +0000 (UTC)
-Received: by mail-dl1-f46.google.com with SMTP id
- a92af1059eb24-1b5d5df1f13so1784050c88.0
- for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 00:44:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460253; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 64A1110E0CD;
+	Sat,  5 Dec 2026 08:47:04 +0000 (UTC)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
+ [74.125.82.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C2A110E0CD
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 08:46:58 +0000 (UTC)
+Received: by mail-dy1-f173.google.com with SMTP id
+ 5a478bee46e88-386c71feeeaso2208176eec.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 00:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796460417; cv=none;
  d=google.com; s=arc-20260327;
- b=sYjZEXQuQ1oQsjelqE70Xh/wkSQuzdwYCIvn7KjhOex+6UaOKkuAjpw81qsGSFj4+3
- 2dmQxtjTN299WP3vlZpGwkA3ZhWoiZhqvTmgsJTRhytAlH2RYcWTE2zNDB3fRk2Yoq4i
- 4kwWcO3yQMPirvU2okQ/eu3YUKeUODnOKIqX9e+92o4Efb34xkC5FAM4je97nDegk1uW
- qjLaAtbrNJdb9E3XqF/75c7kg07ywQXVBKT6oohn0viqY9l1ZR90qWdRNQdrcAtg+dvk
- sCi07xP1epmQ8+IGBb7qHhxGtDInGVlX68aFQToRIelp2X3i1wgJ9AfRYnXEhrXdqJ+E
- RO+w==
+ b=jVnu94v09NdcDq3FkyK/+nVuVHEQgVe1IHz4miYf0+w9zRwwpL1+w9Tl6H5ExqCigP
+ GXO1NL2ae0biycG+0I5TzdtXqakGUaLw1YtlWIGm7JvBdIxA27TgUL1v5tEIZsobv51Y
+ s9F+kXhZpI9zzBinoZ6trXXhd00k8lKkyKxMVJaI3PlmpdFcpDKWk2CMsX9FyAnuTEtC
+ qea8EltOZDekyA/+ww9mOgjTCZNbePrLC/wGdlURaiCWOZVIVrrDllU5zLMgnjj3tVN/
+ sGDUQK5o1aD1hNwSlxitNC/dSKJweiiGbNVpN8FmRsbR8jv463J4Kv2wqwE7hu2xKuwh
+ kq3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
- fh=Xc22MDgQKjlXhGV9wdpk31BfH+H2uETuDemV+7xwHBs=;
- b=WVnT7pAD50N4R5YY98hgf5/g/8xGI//eyomfaKzhqUkIQ3wzcmRwSop/rY/RFwtJVV
- rEAzNRWiWGRYCykqCGDsP+H3gAedyTvdd0dFORaILr8sF6SNZsJLu5O8PYB+Z0FJ7VwY
- THLOd6rV8upe0QuQVlBqLwbR3bbjbM4yaxJ+LANEhNLL71s6/qrU5c5Tlg6R3IisCPZE
- 2+0YzIm9mjt6evjutd92X3EMjavEsBlwmrRyaCwsCQngRMgy1hH8wKNPDw6Ne7Dujnc5
- HWgw9t9M2mGo1XGTWRlejttWiQ9Tvs67ZwUjm7Q1kkslrzrHBr9jQ0nRNsEysvf7XNEm
- s3LA==; darn=lists.freedesktop.org
+ bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+ fh=Wdc6kVdabN2V8yl/2VhIbnt3X2kGyPixJgGTeZC8XoQ=;
+ b=mZ97WdPYUEYfHNEZH2FBTnterQ+Bmgq3HlMXdHlLuAkILQ61f6OLcq1KX1VkU1xI0q
+ rsN7LMP+Xup1WAsfLOt8bwN1gvbW8TgEn9p5EsVA91rWPBuYMVad4aiIYH+I011SpAbL
+ gtbi0ZOHeZ7tb3T20WHzd0JjNmKjArKAzHYE/PADBKndKII1ELwo/4TQiI7DJuYWaiFd
+ tcjTQFt+8ARk8HVBf8o/wcOBuNfGuyKsP1Aan1YFmG9XIX+eP5Ouz1Cr6fQykolApuKN
+ vHPGv9uNT0lsvAQCEi/YNdKmRwb3VTOhtKgApZ6Iig46skduJwy7vMtdTGlEenGEqwN1
+ kIJw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796460253; x=1797065053; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796460417; x=1797065217; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
- b=gYkOg3zmHIXhleOmHqINMg6aIv79UcWCKuIA2v3VOKcqu8580BM1PgOfc+IUi5TPtv
- TyAXcy+qfbQ/LVOKnsrNijjCtjAXFIaiob/+7IZCXkxlcdA7YEoWdnDyKHfVERftDvW4
- lPNxbzwDVkRFn225hlIMZCOx21TFyVwbiTDCgZaqN7mXAGjmEca3sc7OYDKy451v/Eu4
- aP5ZtMoYXEuXXhjdh+mTb9sQt77IEMBvXJu6R0mJgmge4BRzPka/zpRf3WnLW9FfEuoN
- vBdk6gYXjB6tg2GVhv7yWD3ELocZsxs/EooDd0+0SAgJ8Cd2mzVv0d1WRp1/zqMHYFd+
- 8ZyQ==
+ bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+ b=nAvSbBDtBFzLyH/EZ9JkS/fSgx72c98lvhTKNiNFW46Ni7TKYjcsEkfBFsksQwaJdd
+ vp4K5ItuvUIW5nbMyAzowq4ubsg+rv7qso0MKPJZkmZ/Jxs3r3AlQH34pMn0VvunjafJ
+ XWhEbin+WIjdMIz7gzVI64vmLI/05wkIQvGV7HyR2+Ot7v/ESB06xe3BOSPqE6H0+WDM
+ OGS0V/BBSbk9x4GQ7UmN4ZPVAE7RNyr2AB+4my0NIl5EgCnhgGg6RvYtX9IHOV44xtKl
+ B94rWpTVVlgf5Sy7LRH4R1qP4u0W/09UurbnvD+U93aY2Tv5UM5hKRuJBbSrOPlDSLgL
+ jSqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796460253; x=1797065053;
+ d=1e100.net; s=20260707; t=1796460417; x=1797065217;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
- b=xQ7kFBATDazDv02fOeAhAuK3QmZ7N/MypxvkzTDyZ2s3cdPs16JWClNyEZRwLGCRlQ
- F6vsXQ34zLN0V8KwPqOknTsPX8Ih6rUmAxsA5is/yQ0MZrS7CXN+QGIbpry4OZQb7cOr
- iHG+DD1d+rp0UbnzPqugbt/8zM2r9pzby9VJB0RkznHdeGUNUQQlIKry9Yj4iK3m7lFw
- Zs0/Yzd6v28RLhaftUgknBFSVBmjBySKQFdJY7x25D6mm4obV3vf4fv+BMOQJR8zNBV9
- 5yop3R+UiVjIgW/68K/CLPBk3JGkojAHeTwHVXut4OyLSUPbKVHt+jdnR09HgOfLV9R+
- xetA==
+ bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+ b=iVQW+wdWVaqZwuyCIs7cQ6phNBua5Het6ABct6Zu8ClOQI30q8tHVJ4bFTEm+7w8Cw
+ 3t4Z1S/D+5SPSYl9SLlYeXzVgLyHZLfaBeqyYKc5L0INHlIBpQOkkZH60pW0dGh5bBaE
+ /MpTQ2pYi8oBZZ4p1DgvgEbIAsqRZavkOTMhZSQaC1SAaSQdH6g3dmG61rjGn3IHpLHm
+ aI1On9Wto45i+JhMoFJf7fHipl06lBV9tUz0Q6r4VvzNgq4Rx53E5h+Ssz/J0cE2kdaa
+ qa+SZRUfOZUcRLItJaEDxKCSfja2PisbPz4ywwPxgf9WdAFGFEJ/PNN41xyPvpJEPaU4
+ WfVA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG2TGFoaKMSYUyU5Jm2dVSKABiWs88aIRtWWSFtaWb/d3MS0hY2VczOznH/zZ/y9rNl1G8RRJJKu34=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHL4RecRerOWKMAntJ57/teJRQ1E9TVNoVQqWvR4HJ5BsqIYKO+
- /I+VBNTW5eLOb+FiDCURJecMI/E+hghhm/twJZpWNW++VmfFsPcbIjGs7vCv5b+OlkSP375BBAm
- byJtIvtMFTuWGxhVuZjiufphj4dbMS7XpRQ==
-X-Gm-Gg: AZFdTZcEuPtlbSYr/pMuuIhyX+4ny3JQW2PzxU4tUCqvAxRKny//4l/Jo6q04RRRdiN
- I/VySEBRchFRWVgBgHrU29Vw9Rcezt87Iv/Vi55Xwgx+3x8Iei7o8EX//5MgXOD41f8F8SuUC71
- gHtt5HJnj345ItKMbxIEP5e0W6DQOThLSw5OmpzPaGAu7Tzh9GwticsWrbQg3tKJxug8qrKzBGm
- Scyf7kHtx7nixnKo47gFdGJkBPl9FeIts4ASKYWxwI5mooTOr8OzMY0/FgLPLdJgLIs3Kt23slb
- mWYJs8ekrOq9YTbbxP2T6ZpU0bUv/fkO6pnHSYOpcgJQAafRNQxMtPtDJ0gOz8PGudA2oTP8CNQ
- y8vxJQylc4+b6Oqb6kLoIDczx3szGVYnrceuxCzI0T8MS61TXqGGkU2QCsASe5J7n+SxEMvTTWf
- Ia4QIkkQjsTwtfykmI6RWYiJxz9DPsqw==
-X-Received: by 2002:a05:7301:10c7:b0:387:4c27:ccf4 with SMTP id
- 5a478bee46e88-38751fe211cmr6070567eec.4.1796460253322; Sat, 05 Dec 2026
- 00:44:13 -0800 (PST)
+ AL+hErHRVEfpCNPidvkdTZr00yuCd2vWE2rwIvQ85vQdNQtQCReYaTxhBo936+jsy3zY3qp5NPbk6jV8nqI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEGln7lyPq60nHNSEzPVNFcswoCO1qk8ZLtu05VY+r1tNKcolg/
+ AY20qVmivqtLWGBLGLG3KeIFoo1hPRccgVh533tKui8YA74Ya9WpuuZWbOrT969nSp8FCVTen58
+ MsyFyVjfJBdLa7mtZpbyYjqn1wd0On7Q=
+X-Gm-Gg: AZFdTZfU2jS1MCzAFbdgvyIqB/cn9/0Ew9ESQKyTl9xuC8CoITF2tG3eB15vlVdVaBo
+ wI+b5AU2p00ApWadnVL0M1z2mxd1O4ExpqUpQcE5xyxZkkimFZ/+dx+2hiqwbeVkOgOViW9nkRi
+ 7yw4BPQSPDh06w/Zdu/lL/QiHofs9mJMylkmjkRlfz1e7OPk8or7017mFwNvuRyPRylLMal2gx+
+ N7ZlYbCQ4GKvHPA7pL1dPf8KCcIA5Fo92nL9KHF6LGSG3tZ23nLKN98KoNDAAxfYN9W7hMFFU63
+ MCwBbspC5gzmhCpMIf048fsiNtOlwxWtjDbUtZX60b0rwkKboIq/Hbe8PK3nTF5pdbTZmxvsw0x
+ a3s71U5oxe78Its0pJAEwXNvVnyKgZqGgWzrCecIhB0AoWDd5dpdE70qyh8jLPmAs2HIQnzGi/V
+ rjCZQoN8dT4/K44MOYTyjQfYyBR/chbvwB1dOZkzCutz8Regjkrqo=
+X-Received: by 2002:a05:693c:831a:b0:383:b90a:3535 with SMTP id
+ 5a478bee46e88-387521b3227mr4437025eec.24.1796460417211; Sat, 05 Dec 2026
+ 00:46:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261204060605.20688-1-clamor95@gmail.com>
- <20261204060605.20688-5-clamor95@gmail.com>
- <sashiko-outbox-249205@kernel.org>
-In-Reply-To: <sashiko-outbox-249205@kernel.org>
+ <20261204060605.20688-4-clamor95@gmail.com>
+ <sashiko-outbox-249210@kernel.org>
+In-Reply-To: <sashiko-outbox-249210@kernel.org>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sat, 5 Dec 2026 10:44:02 +0200
-X-Gm-Features: Aa3M54obz-GemfAjNUW0ccutuA1bCu_vYYLX1NLNIYqntBYy7rEpCjB_QKe2-CM
-Message-ID: <CAPVz0n2noF_zfce5VEF3iDcQEZkP=cxCSGSi+1TgdgsH_GCaUQ@mail.gmail.com>
-Subject: Re: [PATCH v8 4/4] mfd: aat2870: Add support for VIN and IN-LDO power
- supplies
+Date: Sat, 5 Dec 2026 10:46:45 +0200
+X-Gm-Features: Aa3M54pvENreVrBrLdkaycmcU5BJIPRyPRb8HVSM8shBuZ4ITC6qaSkgErojhfw
+Message-ID: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
+Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
 To: lee@kernel.org
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
  mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
@@ -111,78 +111,87 @@ X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:19=
+=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:26=
  <sashiko-bot@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mfd: aat2870: combines MFD and regulator supply changes in one
->   commit
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
+> - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
+>   dependency
 > --
 >
-> commit 2458ac83db273f6f53662923eee50f2fd8a3f3f6
+> commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
 > Author: Svyatoslav Ryhel <clamor95@gmail.com>
 >
-> mfd: aat2870: Add support for VIN and IN-LDO power supplies
+> mfd: aat2870: Convert to use OF bindings
 >
-> This commit enables the vin supply in the AAT2870 MFD core driver and
-> wires up the in-ldo supply for the AAT2870 LDO regulators.
+> This commit converts the AAT2870 MFD core, regulator, and backlight drive=
+rs
+> to use Device Tree bindings and gpiod helpers, removing platform data
+> support and the MFD cell registration table.
+>
+> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> > index c7ff8997beb15..889155282b82f 100644
+> > --- a/drivers/mfd/Kconfig
+> > +++ b/drivers/mfd/Kconfig
+> > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
+> >       select MFD_CORE
+> >       depends on I2C=3Dy
+> >       depends on GPIOLIB || COMPILE_TEST
+> > -     depends on GPIOLIB_LEGACY
+> >       help
+> >         If you say yes here you get support for the AAT2870.
+> >         This driver provides common support for accessing the device,
+>
+> [Severity: Low]
+> Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
+> (or OF || COMPILE_TEST)?
+>
+> The driver no longer uses the MFD core API after switching to
+> devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
+> devm_of_platform_populate() compiles to a stub that unconditionally
+> returns -ENODEV, causing aat2870_i2c_probe() to always fail.
 >
 > > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
-> > index f5409dd91efb3..9017960ee73b1 100644
+> > index 5d43fd1da96e9..f5409dd91efb3 100644
 > > --- a/drivers/mfd/aat2870-core.c
 > > +++ b/drivers/mfd/aat2870-core.c
 >
 > [ ... ]
 >
-> > @@ -307,6 +308,10 @@ static int aat2870_i2c_probe(struct i2c_client *cl=
-ient)
-> >
-> >       aat2870->reg_cache =3D aat2870_regs;
-> >
-> > +     ret =3D devm_regulator_get_enable(&client->dev, "vin");
-> > +     if (ret)
-> > +             return dev_err_probe(&client->dev, ret, "Failed to enable=
- regulator\n");
-> > +
-> >       aat2870->en_pin =3D devm_gpiod_get_optional(&client->dev, "enable=
-",
-> >                                                 GPIOD_OUT_HIGH);
-> >       if (IS_ERR(aat2870->en_pin))
-> > diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/=
-aat2870-regulator.c
-> > index c2d67f99498e5..aea9a5526a110 100644
-> > --- a/drivers/regulator/aat2870-regulator.c
-> > +++ b/drivers/regulator/aat2870-regulator.c
-> > @@ -105,6 +105,7 @@ static const unsigned int aat2870_ldo_voltages[] =
-=3D {
-> >  #define AAT2870_LDO(ids, match, vsel, vmask) {               \
-> >       .name =3D #ids,                                   \
-> >       .of_match =3D (match),                            \
-> > +     .supply_name =3D "in-ldo",                        \
-> >       .id =3D AAT2870_ID_##ids,                         \
-> >       .n_voltages =3D ARRAY_SIZE(aat2870_ldo_voltages), \
-> >       .volt_table =3D aat2870_ldo_voltages,             \
+> > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *c=
+lient)
 >
-> [Severity: Low]
-> As reported by Lee Jones on v7 [1], should this commit be split into
-> separate MFD and regulator patches?
+> [ ... ]
 >
-> The vin-supply lookup in aat2870_i2c_probe() and the in-ldo .supply_name
-> entry in AAT2870_LDO have no build or functional dependency on each
-> other.
+> > +     ret =3D devm_of_platform_populate(&client->dev);
+> > +     if (ret) {
+> > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
+> > +             return dev_err_probe(&client->dev, ret, "Failed to popula=
+te cells\n");
+> >       }
 >
-> Even though the regulator hunk depends on commit "mfd: aat2870: Convert
-> to use OF bindings", splitting them lets the MFD and regulator
-> maintainers review and take the changes independently.
+> [Severity: Medium]
+> Can this populate the root Device Tree node and leak child devices if
+> client->dev.of_node is NULL?
 >
-> [1] https://lore.kernel.org/r/20261126124719.GJ38590@joneslee-macbookpro.=
-roam.internal
+> Because aat2870_i2c_driver retains .id_table, an I2C client can still bin=
+d
+> without a Device Tree node (for example via sysfs new_device).  When root
+> is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
+> and populates top-level DT nodes under &client->dev.
+>
+> On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
+> NULL, leaking any devices populated during probe.  Dropping .id_table or
+> returning an error when client->dev.of_node is NULL would prevent this.
 >
 
-As I have answered in v7 this patch cannot be applied cleanly without
-patch 3 of this series. So there is no point in splitting it into 2.
+Should I drop .id_table? Since this driver was set for removal due to
+lack of in-kernel users I see no benefit in keeping .id_table. The new
+device using this driver (LG Optimus 2X P990) I am going to upstream
+relies on device tree.
 
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.20=
-688-1-clamor95@gmail.com?part=3D4
+688-1-clamor95@gmail.com?part=3D3
