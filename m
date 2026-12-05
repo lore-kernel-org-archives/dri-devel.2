@@ -2,42 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ADC606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 14:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCB3606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 14:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPgo9yS5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyRaCfnH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E282410E02A;
-	Sat,  5 Dec 2026 14:31:29 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F287C10E02A
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 14:31:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F08E610E75D;
+	Sat,  5 Dec 2026 14:50:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AE5E410E75D
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 14:50:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F235660AA6;
- Sat,  5 Dec 2026 14:31:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996671F0092B;
- Sat,  5 Dec 2026 14:31:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5415E4440A;
+ Sat,  5 Dec 2026 14:50:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC31E1F0092B;
+ Sat,  5 Dec 2026 14:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796481081;
- bh=etvcsKmsZTnj3f/qhRnzDQw1AeAgOk4cbrzQXVQBZhM=;
+ s=k20260515; t=1796482211;
+ bh=OzFDBWeBQ967fPEIGVFgqBvENwigXB9MhhEgk6dQjJ0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=IPgo9yS5kPgWSQwyCpI21WVFuRK66X/SguePAXZGRr4xonmwg4N+gNeI+t2i13jkC
- X6n156bE4x1Sqfxc1V4ZzbRUR3LBBZvW4QdA3jg2TsUrtIzcsdiXdOb+W9MHPPdTrN
- IFJhD7Q7flrmYgC2hRrIBZrj4R2XV3hrpEGkc1jtAsTlCc0SQmyrQp8g11O19agcys
- wE3zCCC/SkbhDAvUuKBUBjWED8DWWuUjhDYlz8EGmsLYZwFr2G4XS+TrLZvNnvQWdS
- 5sPqKgQqA7U5oOtXcxmOxFW1rw6q7KFOfRSHpjQtLNkbnxH67vkkzqaR8kJWI0/Kum
- PVHGVxP0GVtNA==
-Message-ID: <sashiko-outbox-251630@kernel.org>
+ b=fyRaCfnHvEnM1Tu055blO0yN6e/dqUmuCjYPReZLG+6FafNBqYU75w/8dh0rr/urm
+ myEXauAGAIJBk2vWwTYowOLRaHzVj8/T+jdF+HWDIjaHR6V6Z75juOvqFeXazriS/8
+ SZddqcjmUqKzvaBwq/nvvock1Dqoj0fnyh1Sfrs8M6C+cEurkIJ6/16ORSvqkPmu4l
+ 5wZWZcRxatfb8OJZgWtkGXq2zqvTW6OqqGdptuPJdu5rOCfi5Lv3XZmnSmk06to6Ek
+ fKIYx4rRHkZZq38PdsSDfviyYChKNH2b0bsDTV3LhPxRSz4uHlwBYGT11KMqmH8Tn6
+ vOUY98YWH2kGw==
+Message-ID: <sashiko-outbox-251657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/fb-helper: Keep blanked outputs off across restore
- and hotplug
-To: "Anush Veeranala" <j@gnu.org>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <875wx7rfwp.fsf@gnu.org>
-References: <875wx7rfwp.fsf@gnu.org>
+Subject: Re: [PATCH v5 1/2] gpu: nova-core: publish typed SR-IOV PF APIs
+To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: "Zhi Wang" <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com,
+ yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com,
+ airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ zhiwang@kernel.org, boqun@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org,
+ "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
+ "Lorenzo Stoakes" <ljs@kernel.org>
+In-Reply-To: <20261204144900.286240-2-xinmengs@nvidia.com>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-2-xinmengs@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 14:31:21 +0000
+Date: Sat, 05 Dec 2026 14:50:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,89 +73,104 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/fb-helper: drm_fb_helper_dpms() latches dpms_mode despite
-  -EBUSY failure
-- [Medium] drm/fb-helper: forced restore leaves dpms_mode stale across
-  delayed hotplug
+- [Medium] gpu: nova-core: sriov_enable() enables VFs when vGPU is
+  disabled
+- [Low] gpu: nova-core: unnecessary pin_data and existential lifetime on
+  NovaCoreVfApi
 --
 
-commit 5438bb76521b1ee953b8205afd87e275ec4f45c5
-Author: Anush Veeranala <j@gnu.org>
+commit 173e704bc431988bf97e2a84f11723ac19f1a271
+Author: Zhi Wang <zhiw@nvidia.com>
 
-drm/fb-helper: Keep blanked outputs off across restore and hotplug
+gpu: nova-core: publish typed SR-IOV PF APIs
 
-This commit caches the last DPMS blank mode in struct drm_fb_helper and uses
-drm_client_modeset_dpms() on unforced atomic restores so blanked outputs st=
-ay
-off across drm_lastclose() and hotplug events.
+This commit registers NovaCoreVfApi as typed SR-IOV PF data during probe,
+implements the sriov_enable() and sriov_disable() callbacks, and exposes a
+VF-side handle and instance guard for managing vGPU instances.
 
-> diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm=
-/clients/drm_fbdev_helper.c
-> index 415764ee086a8..592b1f23cee63 100644
-> --- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-> +++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-> @@ -105,6 +105,17 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct d=
-rm_fb_helper *fb_helper,
->  		 * racing here, see drm_fb_helper_set_par().
->  		 */
->  		ret =3D drm_client_modeset_commit_locked(&fb_helper->client);
-> +	} else if (fb_helper->dpms_mode !=3D DRM_MODE_DPMS_ON &&
-> +		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
-> +		/*
-> +		 * Keep blanked outputs off. Forced restores still light them:
-> +		 * fbcon forces one when switching back to text mode and then
-> +		 * unblanks, and sysrq forces one to show the console. Legacy
-> +		 * DPMS doesn't commit the configuration, so legacy drivers
-> +		 * keep committing it with the outputs on.
-> +		 */
-> +		ret =3D drm_client_modeset_dpms(&fb_helper->client,
-> +					      fb_helper->dpms_mode);
->  	} else {
->  		ret =3D drm_client_modeset_commit(&fb_helper->client);
->  	}
-
-[Severity: Medium]
-Should the forced restore branch reset fb_helper->dpms_mode to
-DRM_MODE_DPMS_ON on success?
-
-If the console is blanked and fb_helper->delayed_hotplug was set while a DRM
-master was active, a SysRq-v forced restore lights the outputs via
-drm_client_modeset_commit_locked() and then immediately runs
-drm_fb_helper_hotplug_event() -> drm_fb_helper_set_par().
-
-That calls __drm_fb_helper_restore_fbdev_mode_unlocked() with force unset,
-so the stale fb_helper->dpms_mode commits the CRTCs back off before SysRq-v
-finishes, defeating the emergency restore.
+> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driv=
+er.rs
+> index bea1b1b0844c9..34c35b5e648fc 100644
+> --- a/drivers/gpu/nova-core/driver.rs
+> +++ b/drivers/gpu/nova-core/driver.rs
 
 [ ... ]
 
-> @@ -146,6 +158,7 @@ static void drm_fb_helper_dpms(struct fb_info *info, =
-int dpms_mode)
->  	struct drm_fb_helper *fb_helper =3D info->par;
-> =20
->  	mutex_lock(&fb_helper->lock);
-> +	fb_helper->dpms_mode =3D dpms_mode;
->  	drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
->  	mutex_unlock(&fb_helper->lock);
->  }
+> @@ -154,4 +169,21 @@ fn probe<'bound>(
+>              },
+>          })
+>      }
+> +
+> +    fn sriov_enable<'a>(
+> +        _dev: &'a pci::Device<Core<'_>>,
+> +        _this: Pin<&Self::Data<'a>>,
+> +        token: pci::SriovEnable<'a>,
+> +    ) -> Result<pci::SriovEnabled<'a>> {
+> +        token.enable_all()
+> +    }
 
 [Severity: Medium]
-Can drm_fb_helper_dpms() latch fb_helper->dpms_mode even when
-drm_client_modeset_dpms() fails with -EBUSY?
+Can sriov_enable() enable hardware VFs on a PF that booted with vGPU
+disabled?
 
-If userspace issues FBIOBLANK while a compositor holds DRM master in
-KD_GRAPHICS, drm_client_modeset_dpms() returns -EBUSY without changing the
-display.  fbcon_fb_blanked() ignores the notification in KD_GRAPHICS, so
-par->blank_state stays FB_BLANK_UNBLANK while fb_helper->dpms_mode is stale.
+probe() unconditionally installs _vf_registration even when
+VgpuState::Disabled leaves gpu.vgpu_manager() as None (for example on
+non-vGPU architectures or when FSP disables vGPU), so SriovEnable::enable()
+sees a non-null registration pointer and calls pci_enable_sriov().
 
-When the compositor exits to KD_TEXT, fbcon_unblank() clears console_blanked
-and skips fb_blank(info, FB_BLANK_UNBLANK) because par->blank_state is
-already unblanked.  drm_lastclose() then runs an unforced restore and turns
-all CRTCs off on a console that keypresses cannot wake.
+Writing to sriov_numvfs then creates PCIe VFs on a GPU whose GSP firmware
+booted in bare-metal mode without SR-IOV mode or WPR2 VF partitions, leaving
+unconfigured VFs that NovaCoreVfApi::handle() rejects with ENODEV.
 
-Updating fb_helper->dpms_mode only when drm_client_modeset_dpms() returns 0
-would avoid latching a failed blank request.
+Should sriov_enable() check _this.gpu.vgpu_manager().is_some() and return
+Err(ENODEV) when vGPU is disabled?
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/vgpu_api.rs b/drivers/gpu/nova-co=
+re/vgpu/vgpu_api.rs
+> index b263e96098a80..1064e461cd269 100644
+> --- a/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+> +++ b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+
+[ ... ]
+
+> @@ -51,27 +52,38 @@ fn from(vgpu_properties: &VgpuProperties) -> Self {
+>  }
+> =20
+>  /// PF-owned operations available while a VF driver is bound.
+> -pub struct NovaCoreVfApi<'gpu> {
+> +#[pin_data]
+> +pub struct NovaCoreVfApi<'gpu>
+> +where
+> +    // The GPU resources are invariant in their lifetime, which outlives=
+ this API borrow.
+> +    exists<'gpu_resources>: 'gpu,
+> +{
+>      pdev: &'gpu pci::Device<device::Bound>,
+> -    cmdq: &'gpu Cmdq<'gpu>,
+> -    vgpu: Option<&'gpu VgpuManager<'gpu>>,
+> +    #[uses('gpu_resources: invariant)]
+> +    cmdq: &'gpu Cmdq<'gpu_resources>,
+> +    #[uses('gpu_resources: invariant)]
+> +    vgpu: Option<&'gpu VgpuManager<'gpu_resources>>,
+>      total_vfs: Option<NonZero<u16>>,
+>  }
+
+[Severity: Low]
+Does NovaCoreVfApi need #[pin_data] and exists<'gpu_resources>: 'gpu?
+
+Both Cmdq and VgpuManager already hide their internal invariant lifetimes
+behind their own existential clauses so they remain covariant, and Gpu itse=
+lf
+is covariant as relied on by NovaCoreApi::new().  The comment claiming the
+borrowed GPU resources are invariant is therefore inaccurate.
+
+Because any T implements PinInit<T, Infallible>, NovaCoreVfApi can remain a
+plain struct returned directly from NovaCoreVfApi::new(), avoiding the
+with_vgpu() and with_project_ref() closures and letting open_instance() take
+&self like close_instance(), reset_instance(), and is_available().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/875wx7rfwp.fsf@gnu.=
-org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144900.2862=
+40-1-xinmengs@nvidia.com?part=3D1
