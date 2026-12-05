@@ -2,44 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C78E606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 01:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA800606A32D
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 01:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwLbk+M2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adCNyHmG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7E3111322C;
-	Sat,  5 Dec 2026 01:12:01 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4BB4411322F
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 01:11:55 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BFD90601C7;
- Sat,  5 Dec 2026 01:11:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3EF1F00936;
- Sat,  5 Dec 2026 01:11:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796433114;
- bh=wuPHimdXWJHOO3bn9eBZyAGj8BO/x2t9QTovBkWBDVs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XwLbk+M2gbmOUdLJXbMQz1zu+N1BF+d3WSe0pj16TSzr33Eq0a/JZ1OawzA/DJ0an
- 6zUipmpea8C01r8Kcktxci9HTREPtm0gd68gZ06ihu4Y44fuaj9v71zqVHQCNlRksP
- bFYbf0xITvVMroOQL7m1YmnS4N9aMrIyxKgQmJMY/b5HWSrSYHdM1SGwdzyxNeZRyo
- JsgAXE5HTGqLXGDPGc7YkQgFeHgwhjT+KOfbTv+HDtmbLctV66kCfE/rCT2/udaAmS
- sUpc0/jaXK7mhbevtBrtpH7zxw+l1EmOfAooGSrOjombKVOwRuiMvWxMBUeUckut3S
- TqDplTfmwPmGQ==
-Message-ID: <sashiko-outbox-250886@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] backlight: aw99706: Add AW99703 support
-To: "Luka Panio" <lukapanio@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- lee@kernel.org
-In-Reply-To: <20261205005118.884885-7-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
- <20261205005118.884885-7-lukapanio@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:11:53 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C54710E567;
+	Sat,  5 Dec 2026 01:12:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C34B10E567;
+ Sat,  5 Dec 2026 01:12:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796433166; x=1827969166;
+ h=from:date:to:cc:subject:in-reply-to:message-id:
+ references:mime-version;
+ bh=bwGw+7WhOA9gpUXjdxp4M0hkWnm3Zgac2AnmAn1qGtA=;
+ b=adCNyHmGaBKTCWio1NTermV24tlTvAKi2AqQtpxMPRZwnzz2eV0AvDQC
+ jq1RgPXfoXRXeVGk12/dyZbFjzEpv2u5ZC44kaghSBKjSxEdIUl3sNKEn
+ 9fPCgQXmr4hx781eyqDyoq/ZO5QSJolAVYXhhHKxOvY9frxx5ZaYwIYtI
+ 8TH5LTMlD9alvibo+oBT03xZbz9W/2YOQcKFG12KPas4tMA1fHvZheZ3x
+ l86EfzH2Vj4nXACR8KfP4lZdh6cvmc5Lw0o9iMXArVrmycP6B11ypO5Wz
+ 7nB/FIYn3MUgZ4f3W1u9mFqaXACFUt3KFR6LYRjNgraKbiLvdtOz2YOIR A==;
+X-CSE-ConnectionGUID: yApu3a6YRs2xw2LimPj75w==
+X-CSE-MsgGUID: BpI0yrNLRb6l1+U4h5tyrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5363492"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5363492"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 17:12:46 -0800
+X-CSE-ConnectionGUID: qKh2fYN1TmOXofU4d5SBWg==
+X-CSE-MsgGUID: 7rWZaEWXQrGtHQtwwtVOMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14106925"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.47])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 17:12:44 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Sat, 5 Dec 2026 03:12:41 +0200 (EET)
+To: sashiko-reviews@lists.linux.dev
+cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2 14/16] PCI: Add iterators for devices and resources
+ in bus windows
+In-Reply-To: <sashiko-outbox-250875@kernel.org>
+Message-ID: <bf375588-f087-a7e8-8fec-c56a39412701@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+ <20261205003957.3304-15-ilpo.jarvinen@linux.intel.com>
+ <sashiko-outbox-250875@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="8323328-755488157-1796433161=:1171"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,97 +67,106 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] backlight: aw99706: skip hwen_delay_us in aw99706_probe()
-  without enable-gpios
-- [Medium] backlight: aw99706: missing hwen_delay_us in
-  aw99706_hw_init() on resume
-- [Medium] backlight: aw99706: aw->bl_enable desynced when enable-gpios
-  is omitted
---
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-commit 33423fef0e8fe321782e20dbb975455055809999
-Author: Luka Panio <lukapanio@gmail.com>
+--8323328-755488157-1796433161=:1171
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-backlight: aw99706: Add AW99703 support
+On Sat, 5 Dec 2026, sashiko-bot@kernel.org wrote:
 
-This commit adds support for the Awinic AW99703 3-channel WLED backlight
-driver to the aw99706 driver, including optional vin regulator and enable
-GPIO handling, a label property, and an HWEN startup delay.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] PCI: break inside pci_bus_for_each_window_resource() only exits
+>   inner loop
+> --
+>=20
+> commit 73da7b0150edfd796b5aa15f8d77912a014f57a3
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> PCI: Add iterators for devices and resources in bus windows
+>=20
+> This commit adds pci_bus_for_each_window_dev() and
+> pci_bus_for_each_window_resource() to iterate over devices on a bus (and
+> below its transparent bridges) and their resources that reside directly i=
+n
+> a given bus window.
+>=20
+> > diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> > index 77efa4c5c960e..9d0cbe6c89917 100644
+> > --- a/drivers/pci/pci.h
+> > +++ b/drivers/pci/pci.h
+>=20
+> [ ... ]
+>=20
+> > @@ -546,6 +547,27 @@ bool pci_bus_clip_resource(struct pci_dev *dev, in=
+t idx);
+> >  void pci_walk_bus_locked(struct pci_bus *top,
+> >  =09=09=09 int (*cb)(struct pci_dev *, void *),
+> >  =09=09=09 void *userdata);
+> > +struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
+> > +=09=09=09=09=09struct pci_dev *dev);
+> > +
+> > +/*
+> > + * Iterate over the devices whose resources may reside directly in the
+> > + * windows of @bus: the devices on @bus and, recursively, the devices
+> > + * below its transparent bridges. A transparent bridge also forwards
+> > + * accesses outside of its own windows.
+> > + */
+> > +#define pci_bus_for_each_window_dev(bus, dev)=09=09=09=09\
+> > +=09for (dev =3D pci_bus_next_window_dev(bus, NULL); dev;=09=09\
+> > +=09     dev =3D pci_bus_next_window_dev(bus, dev))
+> > +
+> > +/*
+> > + * Iterate over the resources of the devices of
+> > + * pci_bus_for_each_window_dev() that reside directly in window @win.
+> > + */
+> > +#define pci_bus_for_each_window_resource(bus, win, dev, res)=09=09\
+> > +=09pci_bus_for_each_window_dev(bus, dev)=09=09=09=09\
+> > +=09=09pci_dev_for_each_resource(dev, res)=09=09=09\
+> > +=09=09=09for_each_if((res)->parent =3D=3D (win))
+>=20
+> [Severity: Low]
+> Will a break statement inside pci_bus_for_each_window_resource() only exi=
+t
+> the inner pci_dev_for_each_resource() loop?
+>=20
+> Because this macro nests two separate for loops, break only stops scannin=
+g
+> the current device's resources while the outer
+> pci_bus_for_each_window_dev() loop silently continues to the remaining
+> devices, executing the loop body again and overwriting dev and res.
+>=20
+> Backing the iterator with a single-loop helper that finds the next matchi=
+ng
+> resource, or documenting that break is unsupported, would avoid this trap=
+=2E
 
-> diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/=
-aw99706.c
-> index 5e0f8ccd3c88e..f898df0d4ed15 100644
-> --- a/drivers/video/backlight/aw99706.c
-> +++ b/drivers/video/backlight/aw99706.c
+I'm aware of this but these loops generally don't want to use break.=20
+There is not really an use case for looking up a single child resource=20
+for a bridge window. This is not a problem with the current loops and I=20
+don't foresee it becoming a realistic problem.
 
-[ ... ]
+Converting these tidy loops into next based iteration is nowhere near
+as elegant as this.
 
-> @@ -456,12 +611,19 @@ static int aw99706_probe(struct i2c_client *client)
-> =20
->  	aw99706_dt_parse(aw, &props);
-> =20
-> -	aw->hwen_gpio =3D devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
-> +	ret =3D devm_regulator_get_enable_optional(dev, "vin");
-> +	if (ret < 0 && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "Failed to enable vin supply\n");
-> +
-> +	aw->hwen_gpio =3D devm_gpiod_get_optional(aw->dev, "enable",
-> +						GPIOD_OUT_LOW);
->  	if (IS_ERR(aw->hwen_gpio))
->  		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
->  				     "Failed to get enable gpio\n");
+C's syntax is lacking here so the macro cannot mark the inner loops=20
+transparent to a break statement (e.g. using a compiler attribute), which=
+=20
+would fulfill the natural expectation by the looks of the macro.
 
-[Severity: Medium]
-Can aw->bl_enable get out of sync with the hardware when enable-gpios is
-omitted?
-
-Without an enable GPIO, probe neither resets the chip nor reads
-chip->en_reg, so aw->bl_enable stays false even if the bootloader left the
-backlight enabled.  A later aw99706_update_brightness(aw, 0) when blanking
-the backlight then skips aw99706_bl_enable(aw, false), leaving the boost
-converter active.  Initializing aw->bl_enable from chip->en_reg or issuing
-a software reset when no enable GPIO is present would keep the cached state
-aligned.
-
-> =20
->  	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
-> +	if (aw->hwen_gpio && aw->chip->hwen_delay_us)
-> +		fsleep(aw->chip->hwen_delay_us);
-> =20
->  	ret =3D aw99706_chip_id_read(aw);
-
-[Severity: Medium]
-Should the hwen_delay_us wait also run when vin-supply powers the chip
-without enable-gpios?
-
-When HWEN is tied high to VIN and enable-gpios is omitted,
-devm_regulator_get_enable_optional() enables the supply but aw->hwen_gpio
-is NULL, so fsleep() is skipped.  aw99706_chip_id_read() then accesses the
-chip before the 3.5 ms startup window completes, which can NACK over I2C
-and fail probe with -ENODEV.
-
-[Severity: Medium]
-Does aw99706_hw_init() also need to wait aw->chip->hwen_delay_us after
-asserting aw->hwen_gpio?
-
-aw99706_resume() calls aw99706_hw_init() directly, which drives
-aw->hwen_gpio high and immediately issues I2C writes for aw->init_tbl[].
-If HWEN dropped low during suspend or hibernation, skipping the 3.5 ms
-startup delay on AW99703 can cause those transfers to fail and leave the
-backlight uninitialized after resume.
+If somebody wants, I can add a comment.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205005118.8848=
-85-1-lukapanio@gmail.com?part=3D6
+ i.
+
+--8323328-755488157-1796433161=:1171--
