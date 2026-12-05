@@ -2,78 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E5C606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 04:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C69606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 04:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=qo92B5T+
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E164010E51F;
-	Sat,  5 Dec 2026 04:20:50 +0000 (UTC)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DBB7410E4BE
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 04:20:43 +0000 (UTC)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b487f44ee0so1093372a91.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 20:20:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=furiosa.ai; s=google; t=1796444443; x=1797049243; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ocoK+31qdN9SEaFDJGZ5gh7yDO+b6ZSvxqW3Y0WGvEo=;
- b=qo92B5T+npiaSCS+eDsqwEeTKPrzAL37khqULK1JqjbYX+uYLXQeqN5Kqp+MkY4Quf
- +tp6itOFDkibnR6VfVO8QajiS8lMulDwGhDqJrCQHOWHB19xVz/kkzDLy6CRR6KUVfgB
- XmQ5XaoZRZGA+Egi1hjGTwsP+ZcqzHt7a6Bbs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796444443; x=1797049243;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ocoK+31qdN9SEaFDJGZ5gh7yDO+b6ZSvxqW3Y0WGvEo=;
- b=ltE0VNsv/9K4VHzeae6Fb/jKnQIX3SAD1LZP9WnbO0Gr00YSFnAdDvgsHAfj/OfwOJ
- 5ngfbY8kra4Xg9jFLd+9zMcQ1xTV5OB3115v/0RMnKw50rHI3kKwjcezliEKWf8qk4Yt
- 77olGq0CBpmmfBRSE4feFAHYLr/f1jqVu36c8p1M19m5RYQ7Gn2kXMtnsMownZzJjTbB
- e6hvdUsujY8l5ktKC0YpbhDN0//o+B6tNoyovsM7dEoSo4c+X8tMcrH6NmdT50Z4sq7F
- FfXIaY+getx4Gb6AE5qpjRPEmm4II1hdqmTaQdTk2c8jFJDEo/Biv82HtUF9TBEEfcpM
- TbxQ==
-X-Gm-Message-State: AB4q+uHb4L5xdqt6gS0Wd3KcDkSjZycx8M3xtmfHqf6ReLQ8hwSSOHYW
- aVNXVyhwcZ+uDZnMXoQdyvC85opXqe4RSQ9tL5tdVrKYIbV38dniI3S0TqZey/9wR80=
-X-Gm-Gg: AZFdTZdJzT0yDN2H+HFCh4l3SVY2PNpta/BqC5M+2vZcPXPivTKKQWczFwVnPvIlmQV
- f26FnZIs9wAK4QYMHLIXmy1r09/riAhlQFAE1uGqqVr5enI+M1Sb408ZrIfHAgEyMpDBV8iDAZP
- r3ExOmzeNow1WBGsM2Ei+pf7I9F2DeNl+at2rM/9bx4o99VKdJQNXqEairB4HZxg5CcZ5mwAz4V
- 0wsCyyFnavNC6hv4vO/jGequJr7n4yYEqnUnYkFgDfX6qIyp263oaXqcYeocrANsp93VTHj2gzN
- x1ZtOibNIddcFOb0fbzT6yA/KbwBCXI8TN2KO0FxdE9lwm96tpszAV3sW8U0JmXLE0at4qcNrlx
- fqtYwLnttVcKDLl94OJR3It8w3tcaW5YGRDJ7WZzNpPWB7EusL7NhBAiPveAD9wkCqijAMjEXKY
- 3zmOxZ4LJtqlecSy778NQAQ7o6uYZNCF3caQjEHYqbo61tBZbIBbB9KjB9pQW09NhkvvjJB2Yg8
- TTSLjq1pcA2FsEefcXkW95AWqa9A2TKTqZ4eCcWkuCMZKnEa15iIILoQHhxJdq3AcYegzZe7bMi
- hsaK3/aD4RHrSbsEuTD1k1t4Uphvu4/ueLmHP7DiPfhknTirbaKHVaq7nm5xlFKPEF+LD18rpe+
- OzmA+V7m2gpKfJjPxFro112DmcFKH+NiWqA==
-X-Received: by 2002:a17:90b:5190:b0:3b4:1982:45b4 with SMTP id
- 98e67ed59e1d1-3b5e06a450amr3501570a91.57.1796444443328; 
- Fri, 04 Dec 2026 20:20:43 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c7843c25sm12385061a91.1.2026.12.04.20.20.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 20:20:43 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Philipp Stanner <phasta@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Subject: Re: [PATCH v2 06/10] drm/sched: Disallow initializing entities with
- un-initialized schedulers
-Date: Sat,  5 Dec 2026 13:20:34 +0900
-Message-ID: <20261205042034.344594-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203140128.6813-7-tvrtko.ursulin@igalia.com>
-References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
- <20261203140128.6813-7-tvrtko.ursulin@igalia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A1A710E287;
+	Sat,  5 Dec 2026 04:40:40 +0000 (UTC)
+Received: from mail-m16023652254.xmail.ntesmail.com
+ (mail-m16023652254.xmail.ntesmail.com [160.236.52.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C1DB10E51E
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 04:40:33 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 6fd05f4da;
+ Sat, 5 Dec 2026 12:40:28 +0800 (GMT+08:00)
+Message-ID: <6c9cea64-a491-48ca-84da-ad4db2fb0833@rock-chips.com>
+Date: Sat, 5 Dec 2026 12:40:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+ <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+ <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
+ <axOLv-dNDUzEM3Ps@venus>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <axOLv-dNDUzEM3Ps@venus>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa24480e9a903a7kunm6289fd472129b5
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx9JVk1LT0xOQkxJHUNOHlYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+ 5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=ZKuIupGfnZ5ieDMygn5EvCc/qcbxaNNm0haXKX0eSXlfs9d21lkA+hu7Jw0W2XixDEHjYUzosA/vID00Mk6a+dHDf6/7V7PSs4f+TmNsMD7yqpG7o9jT0nEwrKYNi4D/5Hwk1zFCiOYvraVBybO6LQtWOlYpa1L6Ktp2eX00D7c=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,26 +69,111 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:01:24PM +0000, Tvrtko Ursulin wrote:
-> I do not *think* any of the drivers relies on this inverted initialization
-> order but it needs more eyes for sure.
+Hi Sebastian,
 
-accel/rocket can hit this while it probes: rocket_probe() increments
-num_cores before drm_sched_init() runs for that core, and
-rocket_job_open() lists num_cores schedulers. An open() in that window
-succeeds today and returns -EINVAL with this patch.
+On 12/5/2026 12:06 PM, Sebastian Reichel wrote:
+> Hi,
+> 
+> On Sat, Dec 05, 2026 at 10:19:07AM +0800, Chaoyi Chen wrote:
+>> Hi,
+>>
+>> On 12/5/2026 1:14 AM, Robin Murphy wrote:
+>>> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+>>>> Hi Robin,
+>>>>
+>>>> On 2026-12-04 12:00, Robin Murphy wrote:
+>>>>> If you reach the point of creating private abstractions of entire
+>>>>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>>>>> think "Why aren't other drivers doing this?"
+>>>>
+>>>> Thank you. That was blunt, and it was right. I went and looked: no
+>>>> driver outside drivers/iommu walks the reserved regions the way my
+>>>> patch does.
+>>>
+>>> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
+>>>
+>>>> I am withdrawing the series.
+>>>>
+>>>> The driver already does the standard takeover. I think the real gap
+>>>> is smaller: the VOP2 is not stopped before it is attached to the
+>>>> IOMMU domain, while the older VOP driver resets itself first. I will
+>>>> look at that instead, and only send something if it removes the
+>>>> faults on my board.
+>>>
+>>> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
+>>>
+>>> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
+>>>
+>>
+>> Yes, this depends largely on what we are trying to achieve. 
+>>
+>> If we merely want to eliminate the IOMMU warnings, then resetting the
+>> hardware before attach, or stopping the DMA, would easily accomplish that.
+>>
+>> But if we want the display to remain completely continuous throughout the
+>> entire boot process and to transition smoothly from IOMMU disabled to
+>> IOMMU enabled, then it may require more effort.
+>>
+>> I saw some interesting examples:
+>>
+>> - Exynos uses a default domain. 
+>> - Msm mdp4/mdp5 disable display before attaching IOMMU.
+>> - i915 wraps the reserved region as a GEM object (DRM framebuffer)
+>>   and displays it.
+>>
+>> If we adopt an i915-style takeover, perhaps we need to do the following:
+>>
+>> {
+>>   rockchip_gem_alloc_object() /* alloc object */
+>>   drm_mm_reserve_node() /* optional? reserve old iova */
+>>   iommu_map_sgtable() /* map old iova to new GEM */
+>>   /* copy old fb data to new GEM */
+>> }
+>>
+>> /* Now iova is in private domain */
+>>
+>> rockchip_drm_dma_attach_device() /* IOMMU take over! */
+>>
+>> /* after userspace take over */
+>> {
+>>   iommu_unmap();
+>>   drm_mm_remove_node();
+>>   drm_gem_object_put();
+>> }
+>>
+>> This looks more like something done in the DRM world. 
+>> Robin, what do you think of this? Thank you.
+> 
+> FYI there is some ongoing work for generic DRM helpers regarding DRM
+> state readout from prior boot stages (I haven't found the time to
+> look at this closer myself, so not sure how much they help with the
+> IOMMU specifically):
+> 
+> https://lore.kernel.org/dri-devel/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org/
+> 
 
-I reproduced it on a ROCK 5B+ by polling open() while the module loads,
-with only this patch's check backported to a 7.2 kernel.
+Yes, I noticed this series earlier, but I think its benefit for the
+IOMMU is limited.
 
-This is for rocket to fix. I'll send a patch.
+It is intended to establish the initial state by reading hardware
+registers. In my view, this can help us maintain resources such as
+clocks and power domains during the boot process, and without needing
+to repeatedly perform enable and similar operations on the PHY.
 
-Thanks,
-Sidong
+And once the IOMMU operations described above are justified, the two
+could perhaps be combined in some way.
+
+> Greetings,
+> 
+> -- Sebastian
+
+-- 
+Best, 
+Chaoyi
