@@ -2,48 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C783606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D006606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ukr.net header.i=@ukr.net header.a=rsa-sha256 header.s=ffe header.b=ReqcZ84i
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=0KRCl3LX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A2E0410E76E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF60510FB9C;
 	Tue,  8 Dec 2026 15:43:16 +0000 (UTC)
-X-Greylist: delayed 365 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 22:28:32 UTC
-Received: from frv71.fwdcdn.com (frv71.fwdcdn.com [212.42.77.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5901310E245
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 22:28:32 +0000 (UTC)
-Received: from [10.10.102.72] (helo=frv158.fwdcdn.com)
- by frv71.fwdcdn.com with ESMTP ID 6g8yE6-EVOLuma8gf
- for dri-devel@lists.freedesktop.org; Sat, 05 Dec 2026 00:24:27 +0200
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
- d=ukr.net; s=ffe;
- h=Content-Type:MIME-Version:Message-Id:To:Subject:From:Date
- :Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID
- :Content-Description:Resent-Date:Resent-From:Resent-Sender
- :Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References
- :List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post
- :List-Owner:List-Archive;
- bh=1Z2E6yG0C015FBv3KqYbb6vwQLqsxPglf3rNioLL7WU=;
- b=ReqcZ84iHq4YU4r8WYQXxig/7r9pmeSQECuZxQKFSlhJBB14Vwf8w2VeUS9Gxp
- OhKakQGP2j4WSHpwOybdBKJRza9DUEASCYk7mD3h04MLRuEe7rooEEkc9SP+Gd67
- FLQ+4P0ifVkm4jxOjJRDkMoXQOshMLVEm3O/k96EKlQl0=;
-Authentication-Results: IP=109.86.87.67; mail.from=ken20001@ukr.net; dkim=pass;
- header.d=ukr.net
-Received: from [109.86.87.67] (helo=patch.eml)
- by frv158.fwdcdn.com with ESMTPSA ID 6g8yE6-EVOLuma8gf;
- Sat, 05 Dec 2026 00:22:25 +0200
-Date: Sat, 05 Dec 2026 00:19:56 +0200
-From: Your Name <ken20001@ukr.net>
-To: dri-devel@lists.freedesktop.org
-Cc: hansg@kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/panel-orientation-quirks: Add quirk for Lenovo Tablet 10
-Content-Type: text/plain; charset=UTF-8
-Authentication-Result: IP=109.86.87.67; mail.from=ken20001@ukr.net; dkim=pass;
- header.d=ukr.net
-Message-Id: <auto.1796422945.625278000.jfv9rcex@ukr.net>
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
+X-Greylist: delayed 1363 seconds by postgrey-1.36 at gabe;
+ Sat, 05 Dec 2026 15:13:47 UTC
+Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B53F110E0BE
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 15:13:47 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=Ubxs3QCk06CjWQ0wPUVYzljx8W5MGPzReteclOU6Jb8=; 
+ c=simple/simple; d=mieulab.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796483625; v=1; x=1797088425;
+ b=0KRCl3LXCAgtto8a0DqIKvjNAMWsUbEVTnhxQcx3IgBQPYi7Mg+K4RFJMZZbcrxiFFHUHfIf
+ oi8LeJTVqmZIueGGEdaYuZi9rTJ709+VjizMEWwD4/FVuyySLjK0I3r5SsP9B4De4lpvzZ0i+Ma
+ tb6odYAOwjrdBfKX5GDjRWpYObY8hOLp6S1J/dTryCyByfb4g4/m+XOULrZpEt8Gmv1GaNT3z4w
+ jeBgnpiXtjp3sVYK40v2SGwq+HicBDn2JGTQGya1XxJDeZJ7I+B8ZvbQSOo104iWOOznU8xRGtz
+ kqdzO7cGLBlI4JPEZiXZUPDxhtXLZ4x/kCHzvhJ4WQ1LQ==
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 9d7478db39c02602;
+ Sat, 05 Dec 2026 15:13:45 +0000
+X-Mizu-Trace-ID: 9d7478db39c02602
+X-Migadu-Flow: FLOW_OUT
+From: Zinan Zhou <zinan@mieulab.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Zinan Zhou <zinan@mieulab.com>, Ronald Claveau <linux-kernel-dev@aliel.fr>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: [RFC PATCH v2 0/3] drm/meson: add HDMI support for GXLX2
+Date: Sun,  6 Dec 2026 00:13:14 +0900
+Message-ID: <20261205151317.4017910-1-zinan@mieulab.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,49 +63,39 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The Lenovo Tablet 10 (model 20L4S07G1M) has a portrait-mounted 1200x1920
-MIPI-DSI panel (DSI-1) which is mounted rotated 90 degrees counter-clockwise.
+Hi Neil and Ronald,
 
-Adding video=DSI-1:panel_orientation=right_side_up fixes the display
-orientation in Plymouth, GDM, and GNOME desktop (including accelerometer
-alignment when detached from the keyboard dock).
+Following Neil's rebase request, I ported the July GXLX2 HDMI RFC to
+Ronald's v6 HDMI TX PHY series [1]. GXLX2 (S905L3) combines a GXL-like
+display pipeline with a directly mapped HDMI controller and TOP block.
 
-Add a panel orientation quirk entry for this device so it works out of
-the box without needing manual kernel parameters.
+Changes since the July RFC [2]:
+- Describe the GXLX2 HHI PHY provider alongside the HDMI TX binding.
+- Move the PHY rate table and provider matching into the dedicated PHY
+  and HHI drivers. Keep the DRM changes focused on controller access.
 
-Hardware DMI modalias:
-dmi:bvnLENOVO:bvrN29ET49W(1.29):bd09/11/2020:br1.29:efr1.22:svnLENOVO:pn20L4S07G1M:pvrLenovoTablet10:rvnLENOVO:rn20L4S07G1M:rvrNotDefined:cvnLENOVO:ct32:cvrNone:skuLENOVO_MT_20L4LenovoTablet10:pfaLenovoTablet10:
+I built and booted this stack on a FiberHome HG680-LC with a local board
+DT. The binding and board DTB checks passed. The HDMI console worked at
+1080p60. XFCE worked at 1080p75 and at 2560x1440 at both 59.95 and
+74.97 Hz. The latter mode has a 304.250 MHz pixel clock and exercises
+the GXLX2-specific 297 MHz PHY table entry. At 1440p59.95 I also heard
+both channels over HDMI with 48 kHz, 16-bit ALSA playback. 4K output
+remains unverified on this stack.
 
-Signed-off-by: Yevhen Kovhar <ken20001@ukr.net>
----
- drivers/gpu/drm/drm_panel_orientation_quirks.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+To reproduce the tested stack, start at linux-next commit
+6d582d78fad9d828e575ca0cdcff8ea47a77220b, apply Ronald's v6 [1] and
+the independent DW-HDMI regmap range fix [3], then apply this series.
 
-diff --git a/drivers/gpu/drm/drm_panel_orientation_quirks.c b/drivers/gpu/drm/drm_panel_orientation_quirks.c
-index 1234567890ab..abcdef123456 100644
---- a/drivers/gpu/drm/drm_panel_orientation_quirks.c
-+++ b/drivers/gpu/drm/drm_panel_orientation_quirks.c
-@@ -260,6 +260,12 @@ static const struct dmi_system_id orientation_data[] = {
- 		},
- 		.driver_data = (void *)&lcd1200x1920_rightside_up,
- 	}, {	/* Lenovo Tablet 10 */
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "LenovoTablet10"),
-+		},
-+		.driver_data = (void *)&lcd1200x1920_rightside_up,
-+	}, {	/* Lenovo IdeaPad Duet 3 10IGL5 */
- 		.matches = {
- 			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "LENOVO"),
- 			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "IdeaPad Duet 3 10IGL5"),
--- 
-2.47.0
+[1] https://lore.kernel.org/all/20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr/
+[2] https://lore.kernel.org/all/20260718111527.119231-1-zinan@mieulab.com/
+[3] https://lore.kernel.org/all/20260718090710.70534-1-zinan@mieulab.com/
+
+Thanks,
+Zinan
