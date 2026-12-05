@@ -2,55 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE630606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 14:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19191606A330
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 15:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CItQOtS2
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JMAOXWpA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0589610E7A0;
-	Sat,  5 Dec 2026 14:50:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2729710E7A0
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 14:50:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 72D706146C;
- Sat,  5 Dec 2026 14:50:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5F41F00A07;
- Sat,  5 Dec 2026 14:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796482213;
- bh=e+ChDQ25wMJyJNEVFyJFiDDn6Liv41NxyhsJAuKkhTg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CItQOtS2NGooAvRGoJgwwkSgWLYyMi552eAu1Cw51pv14raJe2C6GLnpzPplR0tPG
- qk46+0BzquK5jpqK8o1QK4eZi18MLSNF2HiygQM2O9pGTL6H0ueeuPwwv6MYRaurfT
- z5AZ/VzW79e/7DcL1HZ7Y5YEcvsareMLfC0F2ukjMFuVO7M4iGmXXprMgwiIdZjsa5
- mmbaT1ih7N3yBpHIfaE29Y/ZuXb6+oLkr5TeL03NtXTGvZPGnBvFmPbeKhoucgZ3+y
- vaQGpJiac5q+F3NQkOSZgGbbOEyketktM2t8BJcD4jgrYMxxe9ROeCfjMRYlZ7iNyw
- QQFWgu5IVOMMg==
-Message-ID: <sashiko-outbox-251658@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com,
- kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
- kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
- R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- "Lorenzo Stoakes" <ljs@kernel.org>
-In-Reply-To: <20261204144900.286240-3-xinmengs@nvidia.com>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
- <20261204144900.286240-3-xinmengs@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 14:50:11 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6F6A910E0BE;
+	Sat,  5 Dec 2026 15:16:23 +0000 (UTC)
+Received: from mta1.migadu.com (out-178.mta1.migadu.com [95.215.58.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D27910E8B4
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 15:16:17 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=zqjelodzrvDRvU+DLRFHeSBq1EsWJv2prZ5PQrXS5pc=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796483775; v=1; x=1797088575;
+ b=JMAOXWpAbyc4H5rlwHkRXk2q+KZry9VavrVtVp3/1IMIYtWv8OhQvsWQNMck3rALpO4pD7Uo
+ WkfwzBmldxfrY4NKLM9sFcr3aj9hpkPBBeVkmK3JzyXGf/JJvgCabd1O1sxNo3hHm8QKPOxk1WE
+ l9w+PRnHuzsl7K04xDOqFmao=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id e726e42cd1ef8c6c;
+ Sat, 05 Dec 2026 15:16:15 +0000
+X-Mizu-Trace-ID: e726e42cd1ef8c6c
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v4 0/3] udmabuf: speed up mmap() of huge page backed
+ buffers
+Date: Sat, 05 Dec 2026 10:16:06 -0500
+Message-Id: <20261205-feat-udmabuf-huge-pfnmap-v4-0-c1e1a1d22e27@linux.dev>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIALYqFGsC/33PSwrCMBAG4KtI1kaSSWxSV95DXKR52IB90DahU
+ np304JYBLv8h5lvZibU287bHl0OE+ps9L1v6hT48YB0qeqHxd6kjIBARilQ7KwacDCVKoLDZUg
+ Nrasr1WIGZwkCDBHCojTedtb5caVv95RL3w9N91o3RbpUPyj8RyPFBBtdKCllzomG69PXYTwZG
+ 9GCRthCbAeCBKUTuZOEOs2yX4h9ISA7b0aWIMq51kJx6Ui+heZ5fgMeZjtJUgEAAA==
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
+Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
+ Natalie Vock <nat@pixelcluster.dev>
+X-Mailer: b4 0.13.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,217 +59,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] vfio/nova-vgpu: drop() tears down vGPU before DMA-BUF
-  revocation and disable
-- [Medium] vfio/nova-vgpu: zero-sized BAR1 retains non-zero PCI and
-  region flags
-- [Medium] vfio/nova-vgpu: write() updates fb_bar_reg before
-  core_write() succeeds
-- [Medium] vfio/nova-vgpu: race on reset_error in NovaVgpuOps::ioctl()
---
+QEMU and crosvm export virtio-gpu blob resources from guest memory as
+udmabufs, which the host renderer and display mmap(). The guest memory is
+often backed by 2 MiB huge pages, yet udmabuf maps it 4 KiB at a time:
+mapping and touching a 4 GiB buffer inserts a million PTEs and takes over
+200 ms.
 
-commit 21acf5012ea5af1ae03f8ee86a48cf46eb6adc1e
-Author: Danilo Krummrich <dakr@kernel.org>
+Patch 1 has mmap() of a dma-buf align large mappings to PMD boundaries,
+which any exporter mapping contiguous memory with PMDs needs, such as the
+proposed VFIO dma-buf mmap() [1]. Patch 2 maps the huge page backed
+ranges of a udmabuf with PMDs, which cuts the time to map and touch it
+by 93% for hugetlb and shmem THP backed buffers and adds under 1 ms
+per GiB for 4 KiB backed ones. It depends on Lorenzo's series in mm/core
+[2]. Patch 3 adds selftests.
 
-vfio/nova-vgpu: add the Rust VFIO variant driver
+[1] https://lore.kernel.org/r/20260527102319.100128-1-mattev@meta.com
+[2] https://lore.kernel.org/r/20261117-huge-pfnmap-fault-races-v2-0-276007e73bcb@kernel.org
 
-This commit adds a Rust VFIO PCI variant driver for NVIDIA vGPU VFs that
-manages vGPU instances through nova-core, enforces the assigned BAR1
-aperture, and resets the active vGPU instance on PCI reset.
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V3 -> V4:
+- 2/3: Bound the pre-fault range with PMD_SIZE rather than
+  pmd_addr_end(), which doesn't clamp it when the PMD is folded
+  (Sashiko review).
+- 2/3: Guard the PMD code with CONFIG_ARCH_SUPPORTS_PMD_PFNMAP and use
+  linear_page_index() (T.J. Mercier).
+- 3/3: Add Reviewed-by (T.J. Mercier).
 
-> diff --git a/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs b/drivers/vfio/pci/n=
-ova-vgpu/nova_vgpu.rs
-> new file mode 100644
-> index 0000000000000..21d3ad70c84ef
-> --- /dev/null
-> +++ b/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
-> @@ -0,0 +1,522 @@
+V2 -> V3:
+- 1/3: Add Reviewed-by (T.J. Mercier).
+- 2/3: Pre-fault only the PMD-sized range of the fault in all cases and
+  drop the THP check before it (T.J. Mercier).
+- 2/3: Say in the commit message that it depends on Lorenzo's series and
+  that 4 KiB backed buffers now take a fault per PMD-sized range, with
+  numbers for them under PR_SET_THP_DISABLE (T.J. Mercier).
+- 2/3: Comment that the THP sysfs settings don't apply to the mapping
+  (T.J. Mercier).
+- 3/3: Size the buffer from hpage_pmd_size and Hugepagesize, use 8 huge
+  pages, and test a buffer at a one page offset and a fault next to a
+  PMD after THP was disabled (T.J. Mercier).
 
-[ ... ]
+V1 -> V2:
+- 1/3: Add Reviewed-by (Christian König).
+- 2/3: Pre-fault only the faulting PMD range when the VMA can't have
+  PMDs, so that disabling THP after a PMD was mapped no longer has
+  vmf_insert_pfn() walk into that PMD (Sashiko review).
+- 3/3: Give each huge page its own data pattern, skip the alignment
+  check for 32-bit tasks and read the inherited mapping in the forked
+  child (Sashiko review).
 
-> +impl Drop for NovaVgpuOpenData<'_, '_> {
-> +    fn drop(&mut self) {
-> +        let mut state =3D self.registration.lock_instance();
-> +        state.active =3D false;
-> +        drop(self.instance.take());
-> +    }
-> +}
+v3: https://lore.kernel.org/r/20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev
+v2: https://lore.kernel.org/r/20261123-feat-udmabuf-huge-pfnmap-v2-0-3254f801fc36@linux.dev
+v1: https://lore.kernel.org/r/20261122-feat-udmabuf-huge-pfnmap-v1-0-dcba888940c2@linux.dev
 
-[Severity: High]
-Does dropping self.instance here tear down the vGPU and free its VRAM slot
-while exported BAR1 DMA-BUFs and VF bus mastering are still active?
+---
+Qiliang Yuan (3):
+      dma-buf: align large mappings to PMD boundaries
+      udmabuf: map huge page backed ranges with PMDs
+      selftests/udmabuf: test mapping a huge page backed udmabuf
 
-In rust/kernel/vfio/pci.rs:close_device_cb(), OpenData is dropped before
-vfio_pci_core_close_device() runs:
+ drivers/dma-buf/dma-buf.c                         |   1 +
+ drivers/dma-buf/udmabuf.c                         |  71 ++++++++-
+ tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
+ 3 files changed, 237 insertions(+), 6 deletions(-)
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261121-feat-udmabuf-huge-pfnmap-3258272d077e
 
-rust/kernel/vfio/pci.rs:close_device_cb() {
-    let dev =3D unsafe { Device::<T>::from_raw_vfio(vdev) };
-    unsafe { dev.close() };
-    unsafe { bindings::vfio_pci_core_close_device(vdev) };
-}
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Because dmabuf_len() enables VFIO_DEVICE_FEATURE_DMA_BUF and exported
-DMA-BUFs only pin the device registration, userspace can close the last VFIO
-fd while a peer P2P importer still has BAR1 mapped.
-
-InstanceRegistry::destroy_instance() then scrubs guest VRAM and returns
-VgpuVramSlot to the shared PF pool before vfio_pci_dma_buf_cleanup() revokes
-peer mappings or vfio_pci_core_disable() clears bus mastering, risking
-cross-tenant VRAM corruption or disclosure if another VF allocates the slot.
-
-[ ... ]
-
-> +    fn ioctl<'res>(
-> +        dev: &vfio::pci::Device<Self, Ioctl>,
-> +        rd: &NovaVgpuRegData<'res>,
-> +        open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        cmd: u32,
-> +        arg: usize,
-> +    ) -> Result<isize> {
-> +        // The core checks ioeventfd bounds against the physical BAR and=
- writes
-> +        // without calling write(), bypassing the vGPU's bar1_limit() ch=
-eck.
-> +        // Checking a copy here could race with the core's later copy fr=
-om userspace.
-> +        // On rejection, QEMU falls back to its userspace eventfd handle=
-r, whose
-> +        // writes pass through write() and bar1_limit().
-> +        if cmd =3D=3D vfio::DEVICE_IOEVENTFD && open_data.instance.is_so=
-me() {
-> +            return Err(ENOTTY);
-> +        }
-> +        let result =3D dev.core_ioctl(cmd, arg)?;
-> +        if cmd =3D=3D vfio::DEVICE_RESET {
-> +            if let Some(error) =3D rd.state.lock().reset_error {
-> +                return Err(error);
-> +            }
-> +        }
-> +        Ok(result)
-> +    }
-
-[Severity: Medium]
-Can reading rd.state.lock().reset_error after dev.core_ioctl() returns race
-with a concurrent PCI reset and misattribute or clobber the reset error?
-
-vfio_pci_ioctl_reset() releases pci_dev_lock() and vdev->memory_lock before
-returning to ioctl().  In that gap, another VFIO_DEVICE_RESET, a
-config-space FLR write, or a host sysfs reset can enter reset_prepare() and
-overwrite the single shared state.reset_error field:
-
-CPU0                              CPU1
-NovaVgpuOps::ioctl(DEVICE_RESET)
-  dev.core_ioctl()
-    vfio_pci_ioctl_reset()
-      reset_prepare()
-        reset_error =3D ETIMEDOUT
-      pci_dev_unlock()
-      up_write(memory_lock)
-                                  pci_reset_function()
-                                    reset_prepare()
-                                      vgpu.api.reset() -> EBUSY
-                                      reset_error =3D EBUSY
-  rd.state.lock().reset_error <-- returns EBUSY, losing ETIMEDOUT
-
-Because InstanceRegistry::reset_instance() latches the first failure and
-returns EBUSY on subsequent calls, a racing reset overwrites the real
-firmware error with EBUSY.  Similarly, if CPU0's reset succeeded and CPU1's
-reset fails in the gap, CPU0 can return CPU1's failure for its own reset.
-
-[ ... ]
-
-> +                    if let (Some(size), Some(fb_bar)) =3D (open_data.bar=
-1_size()?, rd.fb_bar) {
-> +                        let reg =3D rd.state.lock().fb_bar_reg & !size.w=
-rapping_sub(1);
-> +                        // Byte 0 holds only the flag bits, which the co=
-re has filled in.
-> +                        overrides.apply(
-> +                            u64::from(bindings::PCI_BASE_ADDRESS_0) + 4 =
-* u64::from(fb_bar) + 1,
-> +                            &reg.to_le_bytes()[1..],
-> +                        )?;
-> +                    }
-
-[Severity: Medium]
-When bar1_size() returns Some(0) for a vGPU with bar1_length =3D=3D 0 on a =
-VF
-with a non-zero physical BAR1, does skipping byte 0 leave non-zero PCI BAR
-attribute flags in config space?
-
-dev.core_read() runs vfio_bar_fixup(), which populates byte 0 with the
-physical BAR's type and prefetchable flags.  Applying the override starting
-at byte 1 leaves those flags set alongside an all-zero size mask instead of
-0x0 for an unimplemented BAR, breaking standard PCI BAR sizing.
-
-NovaVgpuOps::get_region_info() has the same mismatch when size =3D=3D 0: it=
- sets
-info.size to 0 without clearing the READ/WRITE/MMAP flags populated by
-vfio_pci_ioctl_get_region_info(), violating the convention that zero-sized
-BAR regions report flags =3D=3D 0.
-
-[ ... ]
-
-> +    fn write<'res>(
-> +        dev: &vfio::pci::Device<Self, Write>,
-> +        rd: &NovaVgpuRegData<'res>,
-> +        open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        buf: UserSlice,
-> +        position: &mut Position<'_>,
-> +    ) -> Result<isize> {
-> +        let mut reader =3D buf.reader();
-> +        if let Some(fb_bar) =3D rd.fb_bar {
-> +            if position.region_index() =3D=3D vfio::pci::CONFIG_REGION_I=
-NDEX {
-> +                let mut written =3D [0; 8];
-> +                let range =3D peek_write(
-> +                    &reader,
-> +                    position.region_offset(),
-> +                    u64::from(bindings::PCI_BASE_ADDRESS_0) + 4 * u64::f=
-rom(fb_bar),
-> +                    &mut written,
-> +                )?;
-> +                if !range.is_empty() {
-> +                    let mut state =3D rd.state.lock();
-> +                    let mut reg =3D state.fb_bar_reg.to_le_bytes();
-> +                    reg[range.clone()].copy_from_slice(&written[range]);
-> +                    state.fb_bar_reg =3D u64::from_le_bytes(reg);
-> +                }
-> +            }
-> +        }
-> +        if let Some(limit) =3D open_data.bar1_limit(reader.len(), positi=
-on)? {
-> +            reader.truncate(limit);
-> +        }
-> +        dev.core_write(&reader, position)
-> +    }
-
-[Severity: Medium]
-Can a failed config-space write corrupt state.fb_bar_reg because it is
-updated before dev.core_write() runs?
-
-If a write overlapping BAR1 extends past pdev->cfg_size,
-vfio_pci_config_rw_single() rejects it with -EFAULT without modifying
-vconfig, but state.fb_bar_reg has already been overwritten and subsequent
-BAR1 reads will return values from the failed write.
-
-In addition, if position.region_offset() + reader.len() overflows u64,
-peek_write() returns EOVERFLOW instead of letting core_write() return
-EFAULT.  Deferring the state.fb_bar_reg update until after dev.core_write()
-succeeds (clamped to the returned byte count) would avoid both problems.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144900.2862=
-40-1-xinmengs@nvidia.com?part=3D2
