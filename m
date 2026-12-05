@@ -2,46 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBBC606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HSxCQ43d
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B814606A335
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:40 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6340510FBEE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D875A10FBEF;
 	Tue,  8 Dec 2026 15:43:55 +0000 (UTC)
-X-Greylist: delayed 312 seconds by postgrey-1.36 at gabe;
- Sat, 05 Dec 2026 02:23:32 UTC
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FD0B10E097
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 02:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kh
- TcOaW3mVrksg6kqn9/Z3+BY/1TpTFzsIP9raWn0gY=; b=HSxCQ43doQLboYxwQd
- vEDy+L2yB1xbfL00RM5kAqF5Bod9GKDYcGQSTIiuNQe1VoYCEfBwiLAtwiWIVylO
- 5C8B51RijPyWjsZVN9aHqdwRwRtyUaMd+dfn/+HUSYKzBxI/g2o7V7zRgClUCwF5
- LBh23N5SbF41DWOyz3iswLY3M=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
- by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wC3LqIGdRNrF+XIMA--.455S2;
- Sat, 05 Dec 2026 10:20:55 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Sandy Huang <hjc@rock-chips.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/rockchip: avoid division by zero in the scaler factor
- helpers
-Date: Sat,  5 Dec 2026 10:20:53 +0800
-Message-ID: <20261205022053.19-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
+ (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 930ED10E1BD
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 09:55:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+ Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YE81rVaWzP
+ Ccxt8crYUI2wqvf/RnZvbBHuKTa92JQjo=; b=pCBadRmJbjxdc0XfiXJB4yl1fj
+ EVZIRJsRLF75WRE6rkqBNnLaPF9/GOjlty/F7NoYV3gpyFryhzaqrWVxhzPgCOs0
+ +g7X6tki37jYNu7uZ5xrl77orsG9i2s9UyudcRLFISnxSqsSAKPPhF1SMgcpZJ3D
+ Fj0KbNDDms/GrxzA4=
+Received: from q.localdomain (unknown [113.200.174.40])
+ by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id
+ BLQMCkDWFPp_3xNrTheTAg--.19645S2; 
+ Sat, 05 Dec 2026 17:55:17 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+ Cheng Wen <wencheng@xidian.edu.cn>,
+ XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] fbdev: kyro: Release framebuffer state from the destroy
+ callback
+Date: Sat,  5 Dec 2026 17:55:10 +0800
+Message-Id: <20261205095510.114307-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wC3LqIGdRNrF+XIMA--.455S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWxZF1fXr4rGry8Jw15twb_yoW8CrWrpw
- s7CrWYyrWqkFWjvwsrXwn3ZrW5C3Z2kayakFnrAwnIgF1IqwsFgFW3Ka4FgrsIqF129F45
- ArZ0q34DCF42yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zMWlvbUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Qf9PGsTdQfL1AAA3+
+X-CM-TRANSID: BLQMCkDWFPp_3xNrTheTAg--.19645S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr15XF1fJF4fGw45Jw47urg_yoW8AFW5pF
+ s5KayYyFZrtr4UCa1DCa1xXF1Fyan3ZrW5CFW7Kw1S9r45ZrW09Fy8GFyj9Fn3ArWkZF42
+ qFWYyw1xWayUurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+ A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+ jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+ C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+ 07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
+ 17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+ r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
+ 026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+ JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+ v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+ j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+ W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8JfQtUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQABsn
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,62 +66,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-scl_cal_scale2() is called unconditionally on the non-ext VOP path
-(including when src == dst) and scl_cal_scale() on the scale-up/-down
-path, both dividing by (dst - 1) where dst is the plane destination
-size.  Two reachable cases hit a zero divisor:
+An open framebuffer file keeps a reference to fb_info after the device
+is unregistered. kyrofb_remove() nevertheless calls framebuffer_release()
+immediately after unregister_framebuffer(). When a file is still open,
+framebuffer_release() warns and returns without freeing the allocation.
+The final put_fb_info() cannot free it either because fb_destroy is unset.
 
- - dst == 1 is a legal one-pixel destination, so (dst - 1) is 0.  This
-   is the extreme down-scale; saturate to 0xffff, the maximum 16-bit
-   factor, like vop2_scale_factor() does for dst < 2.
+Set fb_destroy to framebuffer_release() and let the framebuffer core
+release the allocation after the final reference is dropped. Keep direct
+release in the probe error paths, before the framebuffer is registered.
 
- - scl_cal_scale2() also runs when src == dst.  The original formula then
-   evaluates to 1 << 12, the fixed-point 1.0 factor for this register
-   (scl_vop_cal_scale() uses 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT as the
-   no-scale default).  Return that value explicitly so a 1x1 plane no
-   longer computes 0 / 0.
-
-Note the VOP2 driver encodes 1:1 differently (scale factor 0 together
-with a separate SCALE_NONE mode register), so its "return 0" for
-src == dst is not the value to use here; the non-ext VOP has no such mode
-register and represents 1:1 with 1 << 12.
-
-Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/video/fbdev/kyro/fbdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-index f04c973..785d28b 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
-@@ -355,11 +355,17 @@ enum vop_pol {
+diff --git a/drivers/video/fbdev/kyro/fbdev.c b/drivers/video/fbdev/kyro/fbdev.c
+index 94d6af54e6c461d7ca0183e0a22f37c17f0167ca..3729bdae2a6a5b74d7ce34e302793d2a4377c34d 100644
+--- a/drivers/video/fbdev/kyro/fbdev.c
++++ b/drivers/video/fbdev/kyro/fbdev.c
+@@ -687,6 +687,7 @@ static const struct fb_ops kyrofb_ops = {
+ 	.fb_set_par	= kyrofb_set_par,
+ 	.fb_setcolreg	= kyrofb_setcolreg,
+ 	.fb_ioctl	= kyrofb_ioctl,
++	.fb_destroy	= framebuffer_release,
+ };
  
- static inline uint16_t scl_cal_scale(int src, int dst, int shift)
- {
-+	if (dst < 2)
-+		return 0xffff;
- 	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
+ static int kyrofb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -802,7 +803,6 @@ static void kyrofb_remove(struct pci_dev *pdev)
+ 	arch_phys_wc_del(par->wc_cookie);
+ 
+ 	unregister_framebuffer(info);
+-	framebuffer_release(info);
  }
  
- static inline uint16_t scl_cal_scale2(int src, int dst)
- {
-+	if (src == dst)
-+		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
-+	if (dst < 2)
-+		return 0xffff;
- 	return ((src - 1) << 12) / (dst - 1);
- }
- 
+ static int __init kyrofb_init(void)
 -- 
-2.53.0
+2.34.1
 
