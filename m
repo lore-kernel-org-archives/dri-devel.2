@@ -2,47 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AC9606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 21:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEDD606A333
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 22:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb9QCbbz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lorof88Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E44BA10E1AC;
-	Sat,  5 Dec 2026 21:55:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9C82D10E1AC;
- Sat,  5 Dec 2026 21:55:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C47010E2BA;
+	Sat,  5 Dec 2026 22:00:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE51110E1DF;
+ Sat,  5 Dec 2026 21:59:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8AC4660A4D;
- Sat,  5 Dec 2026 21:55:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB95D1F00936;
- Sat,  5 Dec 2026 21:55:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8667E437FF;
+ Sat,  5 Dec 2026 21:59:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F9DA1F0092B;
+ Sat,  5 Dec 2026 21:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796507749;
- bh=zX3cKYcRM3IaTop7nRYKWiqpYtsAGXDHxYYLQ+/HUWY=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=Tb9QCbbzFYE70o2OD2HRPfvbPLLZShD4dRx9O+fnWZEhBMoI7ae1+3P5TzqanKlA+
- aU6ZTExK9mMWHQ5rN5Edqon2FzfiVxp0GzwoB3Fm97FrQSY7bo8FbqteN7kmcktkfr
- bLU8/I9w+LFpDAlHW2TXYEtnUd5kNz2f9ZaQd7SEEQ/mj0ctM3L2F/VxLdRvTlggSF
- aZFqzjbMcJYS9Pb9H/GzQViNtgJAqzvLxRTVs8nr4H7K3n1rsaBPb28Ovy7kd0Yq2F
- EfblPGcg1+vpG+bONOpOcSRPAQ6UAD+8TJ1NmBnuGMhtLZ93rm0pzLLLdsmxRhf3RP
- 5oBtHRGN1xoug==
+ s=k20260515; t=1796507998;
+ bh=uCx/kUneJSQeUjQx+Yn64O5s+N3I6MjuOPDEf1z9t4g=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=Lorof88ZK7TmcPBBcH2ACu1uDlb02S+O5xg+LiN3EpfnspLhnAZ8+PJxTPHihh/EU
+ 097ElM2Caxwus+5Smqvi11UAvyUY4l2tY+9eupDSUvu9qUxH6YBgLIp24Xr2PuVEhN
+ 7fLy4pdpxtWAjaXsNUuXYkEuEl9PobHI/SKdMA+vHadNQVDk/0vyr5ksw0K/x4Mu6c
+ pIl8hc3WXSXdVmN+vZAcyOsUKDHjQvBTWlmxYVaC435OmEL6it0sc4SPQG/P0aHbjk
+ HUkcf76P2cWKmgLiAtUu9x7mkaWQjNe56xC2srxaNQ3UyXexnndI0e1A6eqLX4qfH+
+ 2HRUp4Vl2tGsQ==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: lyude@redhat.com, dakr@kernel.org, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, airlied@gmail.com, simona@ffwll.ch,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
+Date: Sat,  5 Dec 2026 22:59:54 +0100
+Message-ID: <20261205215954.23582-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107001330.403365-1-W_Armin@gmx.de>
+References: <20261107001330.403365-1-W_Armin@gmx.de>
+X-Patch-Reply: applied
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 22:55:46 +0100
-Message-Id: <DND4UH9CTGQ7.2D2OXLOYJCI9O@kernel.org>
-Subject: Re: [PATCH v2] drm/nouveau/therm: mask the update bit when reading
- back the fan PWM duty
-Cc: "Lyude Paul" <lyude@redhat.com>, "Martin Roukala"
- <martin.roukala@mupuf.org>, <dri-devel@lists.freedesktop.org>,
- <nouveau@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <stable@vger.kernel.org>
-To: "Alex" <xnderv@yandex.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261029130012.21738-1-xnderv@yandex.com>
-In-Reply-To: <20261029130012.21738-1-xnderv@yandex.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,60 +55,25 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Oct 29, 2026 at 2:00 PM CET, Alex wrote:
-> Fixes: cb9fa62671ac ("drm/nv50/pm: add support for pwm fan control")
-> Fixes: bc79202f4c8f ("nvd0/therm: implement more appropriate pwm fan cont=
-rol functions")
+On Sat,  7 Nov 2026 01:13:05 +0100, Armin Wolf wrote:
+> [PATCH] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
 
-<snip>
+Applied, thanks!
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c b/drivers/=
-gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-> index 684aff7..f56e763 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
-> @@ -74,7 +74,11 @@ gf119_fan_pwm_get(struct nvkm_therm *therm, int line, =
-u32 *divs, u32 *duty)
->  	else if (indx < 2) {
->  		if (nvkm_rd32(device, 0x00d610 + (line * 0x04)) & 0x00000040) {
->  			*divs =3D nvkm_rd32(device, 0x00e114 + (indx * 8));
-> -			*duty =3D nvkm_rd32(device, 0x00e118 + (indx * 8));
-> +			/*
-> +			 * Bit 31 is the update trigger set by pwm_set();
-> +			 * it can still read back as set after a write.
-> +			 */
-> +			*duty =3D nvkm_rd32(device, 0x00e118 + (indx * 8)) & 0x7fffffff;
->  			return 0;
->  		}
->  	} else if (indx =3D=3D 2) {
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c b/drivers/g=
-pu/drm/nouveau/nvkm/subdev/therm/nv50.c
-> index 9cf16a7..9272256 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
-> @@ -72,7 +72,11 @@ nv50_fan_pwm_get(struct nvkm_therm *therm, int line, u=
-32 *divs, u32 *duty)
-> =20
->  	if (nvkm_rd32(device, ctrl) & (1 << line)) {
->  		*divs =3D nvkm_rd32(device, 0x00e114 + (id * 8));
-> -		*duty =3D nvkm_rd32(device, 0x00e118 + (id * 8));
-> +		/*
-> +		 * Bit 31 is the update trigger set by pwm_set();
-> +		 * it can still read back as set after a write.
-> +		 */
-> +		*duty =3D nvkm_rd32(device, 0x00e118 + (id * 8)) & 0x7fffffff;
->  		return 0;
->  	}
+  Branch: drm-misc-fixes
+  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
 
-Those should be two separate patches, can you please split this one up and
-resend?
+[1/1] drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
+      commit: f3c74d724c1f
 
-Thanks,
-Danilo
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for Linus's tree and should land in the next -rc release.
