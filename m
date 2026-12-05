@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4326C606A32C
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E44606A334
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRkIK0fq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YslovSa0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A79C2113208;
-	Sat,  5 Dec 2026 00:42:28 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB3F5113208;
- Sat,  5 Dec 2026 00:42:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B632B11320F;
+	Sat,  5 Dec 2026 00:42:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 40F1410E805;
+ Sat,  5 Dec 2026 00:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431343; x=1827967343;
+ t=1796431305; x=1827967305;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=eO7XcBVhP8DLIzBhluRk458M8GlOOGTrXET0cA4+hGU=;
- b=SRkIK0fq+SHV1UnkFXI/Ss5j5cBF24PWxJQ87+OrFQGlqQ2LNemEkFMW
- HWnX9gY9afLOSq8VQ841YVW789RTEMqvcSSlRRrXImQhl+F0bT/AVOXEN
- 5NpAWN5q+sS2yMgSYj7LjHAUD7MuTyT5duWpXydrJ1/HtPZ2EczIkn+78
- ffcs4c/hJzVU4IUmzvf1q7Hwwah+PwEWZ9fbi+vO7D4NZ347a76ZwyBj/
- Ly7tSxYWZ8Tmz2cuV0EtYE0W7vyKXBY5+MXKXkb30yL9YWrgnI4MYxXo8
- H+1jl6MNmYlviiUFQ/PyKZXrsN3l9uEfNsYP8k/I9kbVKDtUx82LVv2Uj Q==;
-X-CSE-ConnectionGUID: r7juewAzRg2tyzkGZnrWQQ==
-X-CSE-MsgGUID: mKbIUITTQCa4nU2hok7jsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308049"
+ bh=cbmp9zyuBEicoorafvCUTCB+R0hJF5oUJk7lCfTEImE=;
+ b=YslovSa0M5utbibnMC65eXE8gYUpQ/m+v3gWXHOdVKlZwGwOAeUAObCB
+ Py8DTgwCGOrqEYW2QiZn4lvD8M1aDhfcvPA9IghT2tiYSMtAhdiF/dfzu
+ 7Bu6yqiGtRgbtOb5Ed6EzFABSEbwGY40OnM0K51BgethtFE3r2bugE+nV
+ W9nXOlwg3v0VeG0atro6bzRCe60fH7U1/eEzGbw8EJE+zks4JslBT0SE3
+ noGyaZVjMqMHG8g4vp4qPm+JCq7AvWypcNyWx04wqssV/dXPB3u9LhWuA
+ Yzz8VBy7Qij+PnlpGcgmt5P/ySaywS7ga7UpgWjVctbKTXpS3v+IUZTm5 Q==;
+X-CSE-ConnectionGUID: YVBOhWKhT0Sgs8LYe0UH/g==
+X-CSE-MsgGUID: mNDyYhNhSgy4wo6scgo63w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308289"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5308049"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:22 -0800
-X-CSE-ConnectionGUID: PrguTQJNT2S26aY6CCSYaA==
-X-CSE-MsgGUID: PlS+z9zaQtaGX2YghHJbNg==
+   d="scan'208";a="5308289"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:41:44 -0800
+X-CSE-ConnectionGUID: Q03ui3yoTuiZCZ8m+3jixg==
+X-CSE-MsgGUID: zz+aD9BbSi2vELiBvOcXWg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14412212"
+   d="scan'208";a="14464546"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.47])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:15 -0800
+ 04 Dec 2026 16:41:38 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -61,10 +61,9 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 10/16] resource: Rename next_resource() and
- for_each_resource()
-Date: Sat,  5 Dec 2026 02:39:45 +0200
-Message-ID: <20261205003957.3304-11-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 07/16] resource: Add release_leaf_resource()
+Date: Sat,  5 Dec 2026 02:39:42 +0200
+Message-ID: <20261205003957.3304-8-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -91,102 +90,64 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The names of next_resource() and for_each_resource() do not tell that
-they traverse the resource tree. for_each_resource() is also already
-used by drbd for its own resources, which prevents making the macro
-available outside of resource.c under that name.
+release_resource() releases a resource together with its descendants.
+The descendants remain attached to the released resource and keep their
+addresses, so when the resource is placed elsewhere afterwards, the
+descendants may end up outside of their parent.
 
-Rename next_resource() to resource_tree_next() and for_each_resource()
-to resource_tree_for_each().
-
-No functional changes.
+Add release_leaf_resource() that does not release a resource that has
+children. Check for the children under resource_lock so that no child
+can be added in between.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- kernel/resource.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ include/linux/ioport.h |  1 +
+ kernel/resource.c      | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
 
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f7930b3dfd0a..f38800fb957d 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -244,6 +244,7 @@ extern struct resource soft_reserve_resource;
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
++int release_leaf_resource(struct resource *old);
+ void release_child_resources(struct resource *new);
+ extern void reserve_region_with_split(struct resource *root,
+ 			     resource_size_t start, resource_size_t end,
 diff --git a/kernel/resource.c b/kernel/resource.c
-index 9761aae4f4f8..fff69b044a6d 100644
+index 68843852f342..2ea3fddf8769 100644
 --- a/kernel/resource.c
 +++ b/kernel/resource.c
-@@ -66,8 +66,8 @@ static DEFINE_RWLOCK(resource_lock);
-  * traversal.  If @p is a descendant of @subtree_root, only traverse
-  * the subtree under @subtree_root.
-  */
--static struct resource *next_resource(struct resource *p, bool skip_children,
--				      struct resource *subtree_root)
-+static struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+					   struct resource *subtree_root)
+@@ -326,6 +326,26 @@ int release_resource(struct resource *old)
+ 
+ EXPORT_SYMBOL(release_resource);
+ 
++/**
++ * release_leaf_resource - release a resource that has no children
++ * @old: resource pointer
++ *
++ * Unlike release_resource(), do not release @old if it has children as
++ * they would remain attached to @old with their addresses.
++ *
++ * Return: 0 on success, -EBUSY if @old has children, or -EINVAL if @old is
++ * not in a resource tree.
++ */
++int release_leaf_resource(struct resource *old)
++{
++	guard(write_lock)(&resource_lock);
++
++	if (old->child)
++		return -EBUSY;
++
++	return __release_resource(old, false);
++}
++
+ static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
  {
- 	if (!skip_children && p->child)
- 		return p->child;
-@@ -86,9 +86,9 @@ static struct resource *next_resource(struct resource *p, bool skip_children,
-  * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-  * And it is referenced to avoid unused variable warning.
-  */
--#define for_each_resource(_root, _p, _skip_children) \
-+#define resource_tree_for_each(_root, _p, _skip_children)			\
- 	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
--	     __p && _p; _p = next_resource(_p, _skip_children, __root))
-+	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
- 
- #ifdef CONFIG_PROC_FS
- 
-@@ -102,7 +102,7 @@ static void *r_start(struct seq_file *m, loff_t *pos)
- 	loff_t l = *pos;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(root, p, false) {
-+	resource_tree_for_each(root, p, false) {
- 		if (l-- == 0)
- 			break;
- 	}
-@@ -116,7 +116,7 @@ static void *r_next(struct seq_file *m, void *v, loff_t *pos)
- 
- 	(*pos)++;
- 
--	return (void *)next_resource(p, false, NULL);
-+	return (void *)resource_tree_next(p, false, NULL);
- }
- 
- static void r_stop(struct seq_file *m, void *v)
-@@ -388,7 +388,7 @@ static int find_next_res(struct resource *parent, resource_size_t start,
- 
- 	read_lock(&resource_lock);
- 
--	for_each_resource(parent, p, skip_children) {
-+	resource_tree_for_each(parent, p, skip_children) {
- 		/* If we passed the resource we are looking for, stop */
- 		if (p->start > end) {
- 			p = NULL;
-@@ -654,7 +654,7 @@ static int __region_intersects(struct resource *parent, resource_size_t start,
- 		 * |-- "System RAM" --||-- "CXL Window 0a" --|
- 		 */
- 		covered = false;
--		for_each_resource(p, dp, false) {
-+		resource_tree_for_each(p, dp, false) {
- 			if (!resource_overlaps(dp, &res))
- 				continue;
- 			if (is_type_match(dp, flags, desc)) {
-@@ -1869,7 +1869,7 @@ int iomem_map_sanity_check(resource_size_t addr, unsigned long size)
- 	int err = 0;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(&iomem_resource, p, false) {
-+	resource_tree_for_each(&iomem_resource, p, false) {
- 		/*
- 		 * We can probably skip the resources without
- 		 * IORESOURCE_IO attribute?
-@@ -1918,7 +1918,7 @@ bool resource_is_exclusive(struct resource *root, u64 addr, resource_size_t size
- 	struct resource *p;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(root, p, skip_children) {
-+	resource_tree_for_each(root, p, skip_children) {
- 		if (p->start >= addr + size)
- 			break;
- 		if (p->end < addr) {
+ 	return (p->flags & flags) == flags && (desc == IORES_DESC_NONE || desc == p->desc);
 -- 
 2.47.3
 
