@@ -2,87 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F552606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD20C606A32D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUNeFomx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bx1rU3Ba
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BEAAD10FC4E;
-	Tue,  8 Dec 2026 15:44:36 +0000 (UTC)
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
- [209.85.214.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA86910E9BD
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 05:10:42 +0000 (UTC)
-Received: by mail-pl1-f171.google.com with SMTP id
- d9443c01a7336-2f0426a65e0so24070175ad.3
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 21:10:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 83A0910FC4B;
+	Tue,  8 Dec 2026 15:44:37 +0000 (UTC)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
+ [74.125.82.179])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2AFB10E079
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 08:31:03 +0000 (UTC)
+Received: by mail-dy1-f179.google.com with SMTP id
+ 5a478bee46e88-38431138772so2454049eec.1
+ for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 00:31:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796706642; x=1797311442; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9vipCrf2cmKY1ve6oW0H7p+zazsHh3C8R5JcObEKSgo=;
- b=gUNeFomxZOAsNnQclcrNBl8h3ancZ/8/G8NSEo6CvGGJLZkmNRboWYHWiTnNix5+tI
- rp2pLOiS2hv/RnIa2mrWJknqfFa5yJvAc6zYuXPYxIevjmV8A5erYUK4WoPLPUX9yGC4
- 59ztvbbPf0mPbHYfVRzcw4V/INoSPkthqFg/7zQzNPQk5yL7iovLdqjYFurqNWCpy3CW
- XIS/RA6xnOP8UxRIRrbv2BgNIbTYFaZWfVbD/TxsH0AE9ZYw7pPJ0NCtmnrs4qhcdBvU
- Hn6tT81VFz750dEvOMNL1DPKxn4WbGWcVrN6R8p4fIs4I8VFMx9QH2UwvD8DMnvKCfki
- f7oQ==
+ d=gmail.com; s=20260707; t=1796459463; x=1797064263; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=b7NS5VjWHBGqszmq1yLLDbVRIEpdd9nMEt4Sq6/h+nE=;
+ b=Bx1rU3Ba5Kqf84vRDv4ZXTBM/iCXQFVB4QOSjMvHVJyMojcN/vsELCVEOVF8xVemXR
+ ZRbWd/GKSXyvRgyji2f96D7H/0MiyIJYVopbD4MUg9oE8Ovp3DfYKSXSx3lT+gA1Cv3c
+ 1QGrlJLLD2BF5KgcBxDYmlZvL2N74Fd4W1fRdZUN84av1avd4ACkWlHVmpQdBFS1lSDg
+ HmkczsHY4eue2HmqlY+hITJeS+03ZT7jGU9oL+RR9ds0u1jaVzAfgRCPIE5uhPOeSO9V
+ PaBi8bFbH0hUrfSzHNm1J+1XiObNeNPLWyoxnCFkglKQQYiTWD7rR8/2E9ji7wNKqP9O
+ fpzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796706642; x=1797311442;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9vipCrf2cmKY1ve6oW0H7p+zazsHh3C8R5JcObEKSgo=;
- b=qz4tNk29WjPg4wRo6jWVeeA5ILTxhA78Wp9enPQrZnFwtwIUESYA62X/4zkhFPulzO
- OfVBW2IMx6HcX3EYvIJvwHr5ftWM8okjKI0oXM6EOHacA0yRvoVhYcQOtHFnnza0YEgL
- oQFl1BDd5BRaYZ7McdZNpdIstN4JcGd5BWAKWwKdpAEqEWwBaC/wkD2gsT9CYwDt5Oea
- DJvjM9HHJ13BGg8U5UDmhHN6ilIoVunBxi64fqPWhXnGAn37FfZnj+GZO8LvMCZIp1CJ
- PLxrIp//y6FAugq8yqw3GoRgmQktF3/PSrxeVfYBta8BvtPSTqQGYJlA7upE8JCFqg0X
- TLaw==
+ d=1e100.net; s=20260707; t=1796459463; x=1797064263;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=b7NS5VjWHBGqszmq1yLLDbVRIEpdd9nMEt4Sq6/h+nE=;
+ b=KuyhcV7QGuq8pfaMB1rSjm8aZQYJ5Blv0kkPZhpCbrvo0uh+LDtHa54pDre+kFuwzV
+ O+GWl3iUuHW80Pzl78ay3j3SG6+XKsBv4VBuElIyp3UC5v+xPYRU+g5lviwDz+iKNvdP
+ nI2GrhPzGT/70IP5/WCWK9a6WjT3l6Cilyb35UWWpPXCNdeQyEs5wfl5NIcK8NRogfFE
+ aMW1IsA4kuHNJzBcZbt9EcYIYQEXOVJ/S5WlsXcpmrrakWdJtWRZ0ls6hliP1JQtoyHy
+ cWtJLu6WmGnE4KE0H4c8+dzT3V5bIN4zkn4FSLRHUr0Ot99jF2uKnHNz177/IuJD10nY
+ 9oiA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFZWdAtd14QnhW+J1B+QUBEys0utJ18qg0aGHqE0iZ/fFqqypDSTKElQqcA1khftLC+LBlBl+zyo5E=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEWvO2aj2FiMT4QGSg7bfox2XXtAtIhZF1PT/XkrAeNTeAP2VfW
- itHcill8T5CsMg8BTdeB28o8oRjp1IxuS0L5qrYxtLaiQQnk5AbM95Y=
-X-Gm-Gg: AZFdTZeR9MN4z0XXkeZt6iZK0pfArsW/yUG0cEl+DxVQ5nnXCG5WoEvk/uEk6acbM40
- Fxr7OpiUpRKDWyAiV125ygHmCtK5N+TyODPnHNYN7nFrW/C9uG/1MhDjNO7oukaOT2j3AteXYzd
- x/6fsyXJFaiG18rAqMGXly54Cxl9l1TNZqXNXq63Ii3uCmQCfHqunlutYMSAOt8M9kmiosa7jqm
- EVitPrgr55sSQvDUzstlO2bfWSdYJATraXUpHxpuALkVesnFyaig5qxFybizmGZ9eiqo4CS7joe
- kyr/NBfKMTMJRhNqx2x0g0ELfeYieKusNf6piGWt+w44ABnJ0HqiU+qq14JhJXLEtiqi2CYwfxy
- cjLmMn4E/716/eJlf6TxJGJXRa5tUVTa7tOuwscNDvBgKSrvbDRlg0rllG6qrmTGFGAdimuv0rI
- +Uj3L4X6SkU9JJaRA3zfuBtWUomjp9htOzUICOT6ysvLFs3pOUBrd+yfLcWG80tVzsrFEhMfQjK
- p3BUYUrWjaQ26fkm6bc+wfbPOvhDJFBjJO1/dMCj6gwUdPX5luE3IZu6wlDI6DUERUc9dbbBwQH
- IB9itpUzAH5AbKClcIgu/ZiKowMnQILMF+j1JTAKVulFI6n8iuOFRMBNvq/blDhJoX0s
-X-Received: by 2002:a17:902:e74d:b0:2f2:93e:717c with SMTP id
- d9443c01a7336-2f2093e7427mr83307005ad.4.1796706642224; 
- Mon, 07 Dec 2026 21:10:42 -0800 (PST)
-Received: from localhost.localdomain
- ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+ AL+hErEYMc21DbU5YKcw2xpZn3cx2h4WuPfRG0BOb+f71T7EsaBYC/VR8LhMxXvpqoGQD2YrwzAbHV8tJco=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/36FPRHNBh6cjtk1ISlvU2+FWk+03iyTBcGcatUdS4SAU6yngo
+ qumEIo6/acYZFhPiez4VW2LT52iGrhV9rjFRIbsTuJIUrqIWVnhsV66u
+X-Gm-Gg: AZFdTZcQRKKhlUqSEXKdp6oW2V66YIVu/nOGExmliAZsP/Fyc5e5VDIMNEQavYphbW1
+ pxt9/tFzI/PGaPMDJGTy71ORVOWHmj8eaDKOxE/3J+r/YIBhidYvIui8MOklPlzU8KB1M9Xfd+h
+ 4fvxQF5wFBywKbPQpaKW/RfYTQLlKFaNSDYPlqZVuYDzFL0CL/7u3cxZDvhqL1ny4SQfSCxOkP4
+ eXU8ciM3gDKJGJA4uBrnRJYA9pQcoYunWu5a4hSUv+qd/ghJ01IKMjx+MBMxJFlZRXzu4yqtakD
+ oKOW5isBNyjU1t89QT0W6tQUgaE+yCwKwcoEeLMtUq0Ly8tqPWw1Uv7SB5y3Y+Hw5pPiRO5O4PN
+ bwujeGKwZJyEFAn5JPoSSiSSYxN3EWw1H7QQ4iBprzu5/HfFNV+c7zAqRWHsEcR6PgjufI47s40
+ 8P5vZKP94R2NXd91wB+87VmZJhDfn2FbXBu9WUpc+D1EnNcqW+XzFzZ2uPcs72dlGHsPhR5SxLV
+ LnhjfMKkeOSblRki/0odC8vfZ9J7JQJm83khaM+yjifosqCIHFjbZhF3XiszgC3J7hqsqQ2HVf/
+ zv3lNVzFHnSz7v6DuC10B2GCJWwmV9jJQOocsmOh2WhpzSCmAzQbP1sUThRtP+Bsstw=
+X-Received: by 2002:a05:693c:884f:b0:386:de41:be4e with SMTP id
+ 5a478bee46e88-387521de421mr4299802eec.27.1796459462653; 
+ Sat, 05 Dec 2026 00:31:02 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b78f9e55sm60152075ad.12.2026.12.07.21.10.39
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Mon, 07 Dec 2026 21:10:41 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
- Luigi Santivetti <luigi.santivetti@imgtec.com>
-Cc: imagination@lists.freedesktop.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- Xuanzhe Yu <xuanzheyu6@gmail.com>, Yige Jiang <yigejiang86@gmail.com>,
- stable@vger.kernel.org
-Subject: [PATCH 1/2] drm/imagination: Destroy free list FW object on creation
- failure
-Date: Tue,  8 Dec 2026 13:10:28 +0800
-Message-ID: <20261208051029.17964-2-yigejiang86@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261208051029.17964-1-yigejiang86@gmail.com>
-References: <20261208051029.17964-1-yigejiang86@gmail.com>
+ 5a478bee46e88-3875220c35asm16840767eec.22.2026.12.05.00.31.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 05 Dec 2026 00:31:02 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>,
+ Oded Gabbay <ogabbay@kernel.org>
+Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>, stable@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/habanalabs: Fix timestamp record release on reset
+Date: Sat,  5 Dec 2026 00:30:56 -0800
+Message-Id: <20261205083056.2602922-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,53 +92,107 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pvr_free_list_create() creates the firmware free list structure with
-free_list_create_fw_structure() and then grows the free list to its
-initial size. If pvr_free_list_grow() fails, the error path requests a
-firmware cleanup of the structure and frees the free list, but never
-destroys the FW object.
+On reset, wake_pending_user_interrupt_threads() releases the pending
+timestamp registrations. For each record, under ts_list_lock, it unlinks
+the record, puts its timestamp buffer and then puts its CQ buffer. This
+has three problems:
 
-The FW object, its backing GEM object and its FW heap allocation are
-leaked. The object also stays on the device's list of FW objects with
-init_priv pointing to the freed free list: pvr_fw_hard_reset() later
-passes that pointer to free_list_fw_init(), which reads the freed
-structure and takes its mutex, and pvr_fw_fini() warns that the list is
-not empty.
+ - The record is part of the kernel buffer of the timestamp buffer. If
+   that put drops the last reference, the buffer is freed, and reading
+   pend->ts_reg_info.cq_cb for the next put is a use-after-free.
+ - The last put frees the buffer with vfree(), which may sleep, while the
+   spinlock is held with interrupts off. The interrupt handler path
+   defers these puts to a workqueue for this reason.
+ - ts_reg_info.in_use stays set. A compute reset can leave the process
+   running. If it then registers the same timestamp offset again,
+   unregister_timestamp_node() sees in_use, unlinks the record a second
+   time and puts both buffers again.
 
-pvr_free_list_grow() fails for some arguments that the earlier checks
-accept, not only under memory pressure. For instance, an
-initial_num_pages of 0 passes free_list_create_kernel_structure() when
-grow_num_pages is non-zero, and pvr_gem_object_create() then fails with
--EINVAL.
+Under the lock, save the two buffer pointers, unlink the record and
+clear in_use. Then drop the lock and put the references. The pointers
+are saved first because the first put may free the record.
+unregister_timestamp_node() also clears in_use and unlinks the record
+under the lock before putting the references.
 
-Call free_list_destroy_fw_structure() on that path, as
-pvr_free_list_release() does. This is the free list counterpart of
-commit 804817b9b4fb ("drm/imagination: Destroy the common FW object when
-HWRT data setup fails").
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-This was found by an LLM-assisted static analysis tool under
-development. It was not reproduced, as no PowerVR hardware was
-available; the change was only compile-tested.
-
-Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT create and destroy ioctls")
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: 1157b5d6b3b0 ("accel/habanalabs: optimize timestamp registration handler")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_free_list.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
-index faf5e586d8dc..76c1ad72545f 100644
---- a/drivers/gpu/drm/imagination/pvr_free_list.c
-+++ b/drivers/gpu/drm/imagination/pvr_free_list.c
-@@ -453,6 +453,7 @@ err_fw_struct_cleanup:
- 	WARN_ON(pvr_fw_structure_cleanup(free_list->pvr_dev,
- 					 ROGUE_FWIF_CLEANUP_FREELIST,
- 					 free_list->fw_obj, 0));
-+	free_list_destroy_fw_structure(free_list);
+Notes:
+    Changes in v2:
+    - Rewrote the comment and the changelog. v1 said the code does what
+      unregister_timestamp_node() does, which is only partly true (Sashiko).
+      No code change apart from the comment.
+    
+    v1: https://lore.kernel.org/all/20261205063651.2523441-1-praneethb2002@gmail.com/
+    
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. The v2 changes were made with Claude Opus 5.5 after it checked the
+    Sashiko review against the source. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+    
+    The kernel-doc of hl_mmap_mem_buf_put() says it "Shall be called from an
+    interrupt context", but its release may sleep, as the comment above
+    handle_registration_node() in irq.c says. It may be meant to say "not".
+    This patch does not change that comment.
+
+ .../habanalabs/common/command_submission.c    | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index 8a3febc2089e..e823d3553e68 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -1098,6 +1098,8 @@ static void
+ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
+ {
+ 	struct hl_user_pending_interrupt *pend, *temp;
++	struct hl_mmap_mem_buf *buf;
++	struct hl_cb *cq_cb;
+ 	unsigned long flags;
  
- err_free_fw_id:
- 	xa_erase(&free_list->pvr_dev->free_list_ids, free_list->fw_id);
+ 	spin_lock_irqsave(&interrupt->wait_list_lock, flags);
+@@ -1108,10 +1110,23 @@ wake_pending_user_interrupt_threads(struct hl_user_interrupt *interrupt)
+ 	spin_unlock_irqrestore(&interrupt->wait_list_lock, flags);
+ 
+ 	spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+-	list_for_each_entry_safe(pend, temp, &interrupt->ts_list_head, list_node) {
++	while (!list_empty(&interrupt->ts_list_head)) {
++		pend = list_first_entry(&interrupt->ts_list_head,
++					struct hl_user_pending_interrupt, list_node);
++		buf = pend->ts_reg_info.buf;
++		cq_cb = pend->ts_reg_info.cq_cb;
+ 		list_del(&pend->list_node);
+-		hl_mmap_mem_buf_put(pend->ts_reg_info.buf);
+-		hl_cb_put(pend->ts_reg_info.cq_cb);
++		pend->ts_reg_info.in_use = false;
++		spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
++
++		/*
++		 * Put the references without the lock: the release may
++		 * sleep, and it may free the buffer that holds pend.
++		 */
++		hl_mmap_mem_buf_put(buf);
++		hl_cb_put(cq_cb);
++
++		spin_lock_irqsave(&interrupt->ts_list_lock, flags);
+ 	}
+ 	spin_unlock_irqrestore(&interrupt->ts_list_lock, flags);
+ }
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.50.1 (Apple Git-155)
+2.25.1
 
