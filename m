@@ -2,90 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47BCC606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD18A606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ONuk0HgM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHvQR7F/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83D1210FBFE;
-	Tue,  8 Dec 2026 15:44:02 +0000 (UTC)
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com
- [209.85.219.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC40F10E541
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 14:42:06 +0000 (UTC)
-Received: by mail-qv1-f42.google.com with SMTP id
- 6a1803df08f44-92125687442so20763966d6.2
- for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 06:42:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34C6B10FC0E;
+	Tue,  8 Dec 2026 15:44:03 +0000 (UTC)
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com
+ [209.85.215.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9AC3210E1DD
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 10:01:05 +0000 (UTC)
+Received: by mail-pg1-f175.google.com with SMTP id
+ 41be03b00d2f7-cdebab6fdb3so853229a12.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 02:01:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796481725; x=1797086525;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=iWAX0Cw7ULx4ddpW0Wq5ynezdbhVyktgb14R2qSZHPA=;
- b=ONuk0HgM4cziHihijHJFr4OEtPhClaubI4YJZyIjhGXzlHAKUyZ5JMKJhSWkxEQQF8
- JNWvrT1anaNSHOng4Lg6F6pYULjGEikQZ6/FIdBsCVmf559Go48oOcAmE7vn9IdvuuzX
- 0iZNPp2qfJEfkjroOPCOefMSM+g0EFwFZ9E7QKXBvoWQVuou7gjxHYCEGwBjLzloKwwJ
- j+3dqZ8UfQhQm1QoDDmey5wJLHN1n6cT3c77iAb6gUFJxg/LoLm7jDZk589IKSayuxvV
- GcR0Ugpj8FtcyCAXzO4tqFP73q9uqkoJJckH1zZPvFKrQ06KMBFH4xIP33WWDPXN94Zp
- gxWA==
+ d=gmail.com; s=20260707; t=1796464865; x=1797069665; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=rs0tJWl6bNTivD+SP7oaXfm6j9BCMCmdYMiqPUh/mT4=;
+ b=oHvQR7F/Jea31Lg/rIdLWfmoUbEyXoOqSHH7lcNGI5VIMVze4sPTlmkd6O0Y6s0nIw
+ K0ckQFkODS6IQEtie5RBmyS2IuDYh7FpanVb7Y0xbOw2Gj4nwucueCavTpRUSnIb+VWD
+ DORDOTh/J/iH/STKzPCMiX9O0iI2va31/n/OHG9ZLyAf4jzoVVF9WG1iHY/4Wka0N5ma
+ n+HzOjinJ+e9FgNYdHRJzPo7nlvNX0csRERVUavrP1gPyK9Cgv9BX45h8hIUtiOxYFcy
+ PfRqgWcG1wTO3tEN/wM8neH/3Q1hWhQUKVYMaqJFuFLRy90fqJ5N0NFHhE3wAJilklLM
+ 9F/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796481725; x=1797086525;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iWAX0Cw7ULx4ddpW0Wq5ynezdbhVyktgb14R2qSZHPA=;
- b=pCFX68VRJXUXfedR0p3wBpi37vcwOi17mppA7qUFMmYOufSEoETshZwg8P+I8jIfO4
- /4//L2B1G6n4ygTLxGjaE20apPlJyOq/yI0/x7fp3h21b8QtKc1yOnU5L7EsJkx5B12J
- NcVL20nq1Rej2N2LXU/7WwdFcdsGsu7fKYuOIiC4g2fDrM7IRe68zyHdvB4nUGqeO0Q/
- p2XjYgay2E/SSFjggS1Wxh+1V9ap9fraQZhkh0Kd1M9v+tFAyImc0HiKt+5pJkTHOfC2
- u1x2x2FQEIurXpy7EdGKtQ/0b+j3lOcl5ct1KlvSrL8AohRivD/nNon+31Gs8XJkNYvb
- VV8Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErH7+KGcj8zIK93vRXuwiSAJ29hnpPHXolpVmiPO3Td4F4wwjte9WI09mymiMr10BX1WEFN3nXaVeME=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEPK4c1vD8ME2DYVgRVk39Bv0XRppyZyg+Az2/nn/+22QJpzh/c
- yc1J9nwxpFOWRKvk1ukJp+N+i49NElnz0K32v9N9W86FpBoRfaecDAMKp/wlwOkNuTg=
-X-Gm-Gg: AZFdTZeAq+OTToBRjDRE1GNapbFjtxXWwnTT/h1RN5i4idR4puGXZ4Qx9MS1y4EYZSk
- 7TOE3MS/ZLJLGid1VbcPOHWtGEFePzqtucjszmKNcgnECp5RAbY3cLZ/i3e69FKxb4OouwDvLv/
- Fy/4jpuxU2f6Xvu9YSkq+06BwJf2CqPBHhog9xpzSP7IbVObSWV6CPPQ9SpGS8Hmm+mzGGleWvD
- 56CwHSG2xv2gs6aiFxuUu+RZYKj0uypb5zzBPdUqEmrHAmS3G2lwjlsd8kqwxHwj1AHsqBQGur8
- VQb35XxIqgT+po0x0qn/QUizvAYqs2yExnBf9kKlDdnxTW5x5B9SPGwfyWLMRdKZGmJa2bc17+p
- fHuuvzATNqYWTCYnoR5IVV7pVOZOB8+5Jo/Et5j36kJO6MJfU6rcN2BtdzD8Lvw/AJoJmq+Tq0q
- pmsz0FJT9pE6HscbJnWFLq4/MZUd8L/rS15EguGv3dsYyDo2udIVVxMhvJouKbvcouBQyAUg2wM
- WrdYHeGhuI8MNWIx4eHWWCZtLMIGt+96b8Bub9QqQnZeL9fELymlig9QU/QrnoybqGkGy4vsUiM
- WKuvsQ==
-X-Received: by 2002:ad4:5c44:0:b0:921:39bc:92a0 with SMTP id
- 6a1803df08f44-921e23b9c15mr81552856d6.5.1796481725402; 
- Sat, 05 Dec 2026 06:42:05 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::4])
+ d=1e100.net; s=20260707; t=1796464865; x=1797069665;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rs0tJWl6bNTivD+SP7oaXfm6j9BCMCmdYMiqPUh/mT4=;
+ b=T6wtIAUVMMbrGJD/uhDBWkV8zH6awZPxYShoD8dVN+tT+t7fWn9zSkTghjyVNJozRh
+ DX3pFXSosngoFOyM1RbMh0fiLGaE0Wmefg2sMvlQfL+0ZLopvGFTGo0ZqBepjnreHVd2
+ jwkkqP51UakFrCpVjzT0fkQxsLcF37m6ex204gMF0nhmiBUf+fWUNnHR33W/mXRTOI6S
+ 6PgLYtTmxT0m+fY+sEMPltGdPA1i5qyEkmm2zKwmJgOGekYdsRFtyJtuCirbdiMQcn2K
+ PRP3+BMnlYTuxM1de5hc+bTDtXlX6uo+Wx9nSJE4BxQRPPyGp7EB9MFIOVEjby1q7ASO
+ 3GuQ==
+X-Gm-Message-State: APuU4Z9U4Im70HomwVrc4K4GRNPABpQTdqOz/Rz46xolIUd17l3MQbt9
+ g3ywACcGYDknLYOqOr+cZ/4JfY8+PjSCSJWSFzJsa2b3dqpM3EAfanK7
+X-Gm-Gg: AZFdTZexBdfawzYnMDC6Lt4wMCVbF8QsKZKjfOSFUYa0pcFhClO+jzMgTDYa+cGcGkU
+ bmslcud/FmCvstgfnu18mfPbRvcBz/iE1nfZjFBueUM59AO458FWPM4MbdEVPIXqdHSBDoCTL8e
+ qANIpG4nUhrU2cGzbohwOQbNPY8ZZ5OXiLoSISXOWgzfkjreYCOc3N2yUDHpZSVcoB4GkmOINGt
+ 7mqfO5kZnNHb/qLwgejIiVKwlFkBVPtdFsz8azWjLfWByd3/XPQZw/h/wlNHVO1hmCRHlMY6gki
+ SnGGAoJ0Pakbc1dR25xw4oDe5zkd4X9j3xRkYztm+0KS704qkfvMnvbog62E/Zl8SezXjZkhY63
+ R8bNnZ0v7b30wi9/r6O+SDfERwCYvlaAem+ReOtdqPf9DUZYVj0ueP8pYZUrpdLJdvtfAGLoP0R
+ Py/jRZTi4L0FFGKnFb1/6EKG6McKWixtvN5/8QJHgXRBtFrtbv4mojIkGf3BrGwJtEkaokZ4MPM
+ 8PTppRmJlAmEQXlBrc4RiqHkrJQZ1m4KxlUzVtXEelYtTrmFPr5qdB9vV1MjgdVhV+VGqCXl0yR
+ LW6DyU/8h5M2Xrf83xtO0ZKHlfFsZK1l8cUDxSyOSfih
+X-Received: by 2002:a05:6a21:e01b:b0:414:1abc:6ead with SMTP id
+ adf61e73a8af0-4156291eb14mr3866674637.74.1796464864902; 
+ Sat, 05 Dec 2026 02:01:04 -0800 (PST)
+Received: from dell (80.107.232.153.ap.dti.ne.jp. [153.232.107.80])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-921e04e2de8sm47436766d6.3.2026.12.05.06.42.04
+ 41be03b00d2f7-ce12355f3f4sm2823548a12.7.2026.12.05.02.01.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 06:42:05 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Burke Cates <burke.cates@gmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Sat,  5 Dec 2026 09:41:57 -0500
-Message-ID: <20261205144157.25843-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+ Sat, 05 Dec 2026 02:01:04 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>, Koby Elbaz <elbaz.koby@gmail.com>,
+ Oded Gabbay <ogabbay@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] accel/habanalabs: fix double-free in vm_ctx_init_with_ranges()
+Date: Sat,  5 Dec 2026 18:00:58 +0800
+Message-ID: <20261205100058.1569600-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:16 +0000
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,26 +82,65 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
-> A Tested-by would help if you find the time.
+vm_ctx_init_with_ranges() allocates all HL_VA_RANGE_TYPE_MAX entries of
+ctx->va_range[]. When !hdev->pmmu_huge_range (Goya and Gaudi), it frees
+ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] and aliases it to
+ctx->va_range[HL_VA_RANGE_TYPE_HOST].
 
-I am now carrying this 9-line patch on top of v7.4-rc5 on the Dell XPS
-13 9345 (X1E80100) as my daily kernel. Normal boots, external DP
-modesets, and hot-unplug/replug cycles work without regression, but the
-organic disp_cc_mdss_dptx1_link_clk -16 failure is intermittent and has
-not reproduced yet on the patched kernel, so the !power_on path has not
-been exercised yet.
+If va_range_init() subsequently fails for HL_VA_RANGE_TYPE_DRAM (for
+example due to -ENOMEM in add_va_block_locked() during hl_device_open()
+context creation, or -EFAULT), cleanup jumps to clear_host_huge_va_range
+and falls through to free_va_range:, where the loop calls kfree() on
+every slot in ctx->va_range[], freeing the HL_VA_RANGE_TYPE_HOST object
+twice:
 
-No Tested-by yet on the failure path, and please do not hold anything
-waiting on me; I will follow up with a Tested-by once ctrl_link -16
-hits organically and survives post_disable.
+  BUG: KASAN: double-free in hl_vm_ctx_init
+  Call Trace:
+   kfree
+   hl_vm_ctx_init
 
-Thanks,
-Liviu
+If ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] aliases
+ctx->va_range[HL_VA_RANGE_TYPE_HOST], clear it to NULL before the
+free_va_range loop. Checking pointer equality rather than
+!hdev->pmmu_huge_range avoids leaking the separately allocated
+HL_VA_RANGE_TYPE_HOST_HUGE entry on earlier hl_mmu_ctx_init() or
+HL_VA_RANGE_TYPE_HOST failures before aliasing occurs.
+
+Fixes: 64a7e2955d9a ("habanalabs: split the host MMU properties")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Compiled drivers/accel/habanalabs/common/memory.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN
+QEMU guest via hl_vm_ctx_init() with !hdev->pmmu_huge_range and a
+failing DRAM va_range_init(): before this fix, KASAN reports a
+double-free in hl_vm_ctx_init(); after this fix, 10/10 iterations
+unwind cleanly with 0 KASAN, BUG, or WARNING diagnostics.
+
+ drivers/accel/habanalabs/common/memory.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/accel/habanalabs/common/memory.c b/drivers/accel/habanalabs/common/memory.c
+index 2f76776b4..d90c8bbfb 100644
+--- a/drivers/accel/habanalabs/common/memory.c
++++ b/drivers/accel/habanalabs/common/memory.c
+@@ -2686,6 +2686,9 @@ mmu_ctx_fini:
+ 	mutex_destroy(&ctx->mem_hash_lock);
+ 	hl_mmu_ctx_fini(ctx);
+ free_va_range:
++	if (ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] ==
++	    ctx->va_range[HL_VA_RANGE_TYPE_HOST])
++		ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] = NULL;
+ 	for (i = 0 ; i < HL_VA_RANGE_TYPE_MAX ; i++)
+ 		kfree(ctx->va_range[i]);
+ 
+-- 
+2.53.0
