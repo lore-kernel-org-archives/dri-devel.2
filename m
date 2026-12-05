@@ -2,64 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA49606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C31606A68C
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIh/9L/E
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goRLi4Hz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 749F510E182;
-	Sat,  5 Dec 2026 00:09:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 34E8910ED22
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 00:09:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 51B1D61359;
- Sat,  5 Dec 2026 00:09:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46671F0092B;
- Sat,  5 Dec 2026 00:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796429356;
- bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=dIh/9L/EUMvHeAncLZokYxre0Py2OWDS8p1Vhn2Ccjo1rdKy84M1znz1adftnmgdn
- WsgvywfeSJPVM4F5rTxNtpLB1sPy2DwkobCyBPuJUb6d9LVc20R9vZOh46GrZbTYMh
- 0UFeBq/0EAJh2PHBRmMe3yxlhML5PjaAWMSq16hLRwPb60AI2n6XzE9P0WJ8mwr3r0
- 6/dpKIKctfuBz5lpyI7pPZdHuGATkVuScQ+yaOM7S1EXdtoXnajCqu+2byxoTpdw6c
- Xf2+Op8sMDP+zmTnAhYv1kwo2xlIeRsYC4SnDR1wR3gXg/mMoIIXLzgxxqC1Qzcrvj
- QnBD70BScsp9g==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0B08B10ED27;
+	Sat,  5 Dec 2026 00:15:23 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011039.outbound.protection.outlook.com [52.101.52.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F035110ED22;
+ Sat,  5 Dec 2026 00:15:16 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IKeYjgtktgHGvW5LhQdrcO9fRZ8nqDy2ztpjrV7gJSWhkl1sYy584nfm0lfKue/mmqN2koAcVXlDN3liWA5qsNlEEh6vf9n5KkRLyjN6gagCPOjm7WiEqcMa6V8Qt5CcpUoE/7WGIEogcwMCyGs4SYv4ZktGM6GuJzGSbz2B+Q5lLK/++o34IBUGM05YYm51cDa3C6PNOzZW4ybKfCQV31JbFnxuCbLxXXj4Z5Df2dtUzhdKPDvodq8QLjjsprLVZerEYsGyu7HJduJIigJ6WX8bw6BwVZJvJdhaHTeZcTbZrOG86AaXea+0wARTW3pPaIVQR7+pfXm6TJ6XhM0wxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MQBhNN9DZBLMT3xz8iW28m2DlLzNv6K4TmhT3pmFMfI=;
+ b=OKu9ebxnM5U/CtXOFNR3BBKPk0id1fIb8/pABNxJleFAmZj506e9BO6AVZGaBWd0tbiflts8Cxnv5g7ij3PlYbWuSyT+0MvycEZBy0kTUjfdk0sRj43HXS3OJzfH7nfJNbfwAzRtluLVSDTlo7b9B2U8hxhA9EV0TFGsnCbFrBtJs3z0TljmN85HmpKA7EkGaViSMmQAIaARepSfu0NBfUWhyXFOwAxvztvgpy4l03YC/k3Eye2x4KA79KdgykddVL2KwwfZrw/67NLtYPTJ08VangGrf0/OQYOaw+F2qNmxu2JTzGqGPIIQU0gieQEfd5qqlB9VM/edF2nt1pIrbQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MQBhNN9DZBLMT3xz8iW28m2DlLzNv6K4TmhT3pmFMfI=;
+ b=goRLi4HzWhdi0tHVWf4HCVTwE9LgAExA1WmhuEBvcJbAjR7StIa9EqjseiJ9RvMR7HDpYVmlvHQRjWXE1mvn7gAPXYzhvtMO5ZFKi9fJHZvKgg2YbwXiZzv86OURwUqQERf5fMDPxU1Y2Q5u9Az4QonOmvGkRZDUXq4QoZt7l9g=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PHXPR12MB999256.namprd12.prod.outlook.com
+ (2603:10b6:510:3ca::15) by SJ1PR12MB6244.namprd12.prod.outlook.com
+ (2603:10b6:a03:455::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Sat, 5 Dec
+ 2026 00:15:12 +0000
+Received: from PHXPR12MB999256.namprd12.prod.outlook.com
+ ([fe80::9cc3:e12c:d992:4ce4]) by PHXPR12MB999256.namprd12.prod.outlook.com
+ ([fe80::9cc3:e12c:d992:4ce4%5]) with mapi id 15.21.0688.009; Sat, 5 Dec 2026
+ 00:15:12 +0000
+Message-ID: <690f48af-35f3-4de5-b68f-3a3f2df090a9@amd.com>
+Date: Fri, 4 Dec 2026 19:15:09 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] drm/amdgpu: unmap exported NPA ranges even if the
+ importer is gone
+To: bobmcd@tuta.io, Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Felix Kuehling <felix.kuehling@amd.com>,
+ Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+References: <20261203-fix-u5-amdgpu-ualink-alias-gencount-v2-0-28b6d8de7c91@tuta.io>
+ <20261203-fix-u5-amdgpu-ualink-alias-gencount-v2-1-28b6d8de7c91@tuta.io>
+Content-Language: en-CA
+From: Mukul Joshi <mukul.joshi@amd.com>
+In-Reply-To: <20261203-fix-u5-amdgpu-ualink-alias-gencount-v2-1-28b6d8de7c91@tuta.io>
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 01:09:05 +0100
-Message-Id: <DNCD20ALVCNJ.154U4LAFILO72@kernel.org>
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
- <mhonap@nvidia.com>
-To: "Alex Williamson" <alex@shazbot.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
- <20261204144900.286240-3-xinmengs@nvidia.com>
- <20261204161200.59447621@shazbot.org>
- <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
- <20261204163753.4b4a9df8@shazbot.org>
-In-Reply-To: <20261204163753.4b4a9df8@shazbot.org>
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0043.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fe::25) To PHXPR12MB999256.namprd12.prod.outlook.com
+ (2603:10b6:510:3ca::15)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PHXPR12MB999256:EE_|SJ1PR12MB6244:EE_
+X-MS-Office365-Filtering-Correlation-Id: b79d8bc2-0acb-48a7-8227-08df5264d44a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|22082099003|56012099006|261102123227099003|261026140227099003|10067099003|261022105027099003|261021123027099003|261102130727099003|261021121427099003|261028144727099003|261026121527099003|261009223027099003|18002099003|5023799004|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: 5MAov4EHLlSW7VAH2a5XKoh7yuko3VHLgQs3l+uZZEFRmHKUcJomCjNp7hV8Kp1N0cY/BOHIzlVFo4qCXPz89GdXQQX/j+BUuZS4NpxaXcQzfrgyjxNGk5bKj4CjA33Cn89HcdZjxAUWBb2PQ30d+mHXVZ2SYmwet5Za8rhZk8ir8srIwQ7QaqHkVHHi3+aZ4cSKDmoSg5iL654No56SgWpRIN0mu7ZotexaFJPFaNMMo42OsEYH7kgZ2eQx8jAYVhRkrt/2v3WwZ8/wvlSOaMIfL2qA+7pCsh7ueQtmh6ErTyi+leA/CDSSvia+TPceHU/sxvT07tFROpA+uHDhch5QreL6WzeNllCgFYTQDqdvWd9tC6Zs46meDQpRbdnwinsn0UszgjDmbavpx86f44mVFJcGW92zrZpe79r1rJ65v6YX0SObX+7Bmt0D3HR7o9y3LZYCy8BA3SvRoGc7yIVXChBFupdJmPS8L97322JDZp9DkPfYSJEadOMEE+G/2nVkFdfKxeXX3g9fgP3pWTLK8gkoJn2/1o9z2Q+5JG1+gqIwjAyA7KbuOkclFv/JNn6fLOVLuSkXa49PDlaPssRdlcpxbSyVI2jceFsnrF6khhmBZMsGn/dZkhTjn0bLSoAW2/StRYfaEhFH20WokzLvQBmBX5+9grJg6hDKLzo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PHXPR12MB999256.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(10067099003)(261022105027099003)(261021123027099003)(261102130727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261009223027099003)(18002099003)(5023799004)(4143699003)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UEs1S1E0YTFIbU1hSDBLZXFmcTdnSHUrZi9DWXVBRmRNdGNxakNYeU5HZHdo?=
+ =?utf-8?B?c09wTGRJY1p3TTY0blR6OHN4RW12eUgyQkE2a3ZHZmVNUlRoN0YyWVJwbjE0?=
+ =?utf-8?B?OWlVTFNMVjRIeTBiTGJBZVVXamRnM0RDZ2hSVUJPSkl1MzRXUjF0L2FESXdQ?=
+ =?utf-8?B?WlV1ZTJtakxVakhjeFRvL0JsNGhtaENrczd6Mi9vNnU1N29Pc3A3dUFGNFVS?=
+ =?utf-8?B?dFNWaVMxQmxzdW82ZTZ6clU1MVM0ZzQ4cVFOR21zdHA4K2ZORVNJMXRJbGVE?=
+ =?utf-8?B?akZ5UkVacFJQdEZnL1NJRGQ4dHlMYUJ2djdwWDlteERWeHBBdU1lUDgraDNt?=
+ =?utf-8?B?c1NVYXJwRVhNTUNMUXYzOWFWRFBiRTNtVkYyTlBDMExXUjZMbmtkcnA1NUh1?=
+ =?utf-8?B?bEtFcUtINFlCaTV6WUZMRVBVQ0VWM1BUT0lkdzBiTmIxSHQ0akFDdFFIMFJi?=
+ =?utf-8?B?eVErRzA5SmF2Y3dldG5CdTdBb3RDeEkzTENZUWFwTGovVTVpelRyNktVQlB0?=
+ =?utf-8?B?dEJUOVY5dW0vaEFqOGgraUdxWUVtUkFjRnRQSnYyek1rcWZaUkNWN2NPb3lr?=
+ =?utf-8?B?ZGRaL0JRWlpITTFMK0tRUGhEQVViNXdwa0s4NHJ1QkE5M29Cem1GeURZY2FY?=
+ =?utf-8?B?NVBDWk5vd0Q1NE5zSzEzUCtyM3hOZ3N2RTVQWEp4am9vUEtvaTQ2YjIvYldv?=
+ =?utf-8?B?Z1VxQlMyTDcrdWZ2dU5GU1lxWmh1RjZBUUtYZTRxRU4vNlJzamJCaGI5MG9O?=
+ =?utf-8?B?Z1VDaE1BQ0gvajkvZzg4QWk0eS9mWkJucFF6cC9sQndraDBqWlBvN0FBaTJh?=
+ =?utf-8?B?VHorRVQvVjdnbHNlR1huVDZiTWE5bWJKRU1WM21pbUpJanZKM1Q1ZUpZZFpQ?=
+ =?utf-8?B?Q2ZDb1RZY1ROMmFUNzg1WEoyOFZEbDFjR2xpVTU5OGhqZkVNeWdIZUNtRHdO?=
+ =?utf-8?B?cno5ZWdMT0NJaGVCQXhBYS9EWlJ6eUhUb0t1MkovZGhRYjM4YXE4Y0JuN1Rr?=
+ =?utf-8?B?NUNhSUNsVE9mUmg1cUFPNDl2bHBTVHY2VnJJRUVUZTlFS0pCTFViVmR1dGYr?=
+ =?utf-8?B?RFd5aW5PWmFONVEwTjF6UEoyMnVjZVNUOExsRTJoZE1ONlZ3U1VVbmw5dndT?=
+ =?utf-8?B?WUIreHRURThNbFdIUXBSRlZ1eVJ0MFlhSnRFeEltWUdFSXRicGpWeUFXK243?=
+ =?utf-8?B?M0xUcHBtK0tXUzZBS3hkdERURzRBby85QVhGRUl3akpwZ3pZZ3I1NGN3eGh0?=
+ =?utf-8?B?MzB2dE9Bam5qRXVMcTEvNHlxZnpQMXdrZEZ1NjUrWmNVeGQwT0JGV1hHeWsv?=
+ =?utf-8?B?emFDbVlQR0dRREt6VXYwc2E3RHhLdDcrajY3aDMxWHB4TlJyeG5LekVUVWRM?=
+ =?utf-8?B?WHd3UXZDbldCZ0l5M0hSalA2ZkUrUnp1bU9MT3VSdEhNRlBmQVROck9IdUtE?=
+ =?utf-8?B?NE5HN29sbDRtU1FnRERWWUl6V2MwekorbVlaWCt0M0ptazJZekFMS3pTQWRk?=
+ =?utf-8?B?OENDSFlTUEdRTUY1UmhnTUROcGhpS3c0UG52S3cxUjhydkdnOFFsdGs5d2N0?=
+ =?utf-8?B?Z25vWjRqVWNSMlVhRmE0UEhmRThIVHAyVlpJTnFHSE80NUNZSlhleXdRRDhu?=
+ =?utf-8?B?alovTnQwU0Jic0FPNi9IUjlNbHZsYVN6cDM3L2Y2SkpsMkpjVEpUU0Q3enRS?=
+ =?utf-8?B?UGZHVFp0bGxkZUtYSGkyc1JIdm1hMi95ejEwSFhSWFcybmZMQUpxZlZja0Rj?=
+ =?utf-8?B?clc5bVB2cDJxRjd5UFdoeDhkZXpUSjdtc2c1L3VBcG12TVdzQU50blV6ZTJk?=
+ =?utf-8?B?aURIVHU2YVR3NEV5TmNZWnkwalM4ZDZaQkJxT2RVL1dCdU9tSVJkbkxtR3Zp?=
+ =?utf-8?B?RW5USkZneHQwVlZJTEZ2YUJSd3FOUmx5bGpKT2RqMUQ4RXNiMjJqaHM3TEVU?=
+ =?utf-8?B?QXVPZ0lzZGNaY1BjTWR5NHlJdlc3UlhRNnhtblBFczEwL1BVWG9HdFZweUJF?=
+ =?utf-8?B?UXh4eTZ4MzNhVVozckxQeHZlWUhJNXlwdDZpY3h1d2tSY01nVzFsamdKdGdw?=
+ =?utf-8?B?ZmVzWFRJaVQzTVU1TzRiRWpPWHBsaVBTVGRTOXBwZnFoWW8yN1llUTBtV3hZ?=
+ =?utf-8?B?TjFSU0lPS2c5Wi9BaVRMNEZlb0dvYUhFUFdsN3JoQm8vOXpiWWZ0T3VNZndK?=
+ =?utf-8?B?czZlUDFnZnViUnlDWHpzWUd6cWVyQ01MWi9YTlBaOVEwQUVFWUQzZ0JRa2ND?=
+ =?utf-8?B?MU9GRDlaKzQwRDl6TTJKTGhocWFhNHJFeHpKK2ZzenNpZWdHOFRLTk5rdHNw?=
+ =?utf-8?B?TlMzbGlPazUvSUg3OERtNmNRNTRLeC9RNGp3cTYrMmZETmFFSTFNUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b79d8bc2-0acb-48a7-8227-08df5264d44a
+X-MS-Exchange-CrossTenant-AuthSource: PHXPR12MB999256.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 00:15:12.2553 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dgeV1U4NFYA9ohj+0MH3785qHAi6qKfhpep38J99O91qyN78IbMh0AriZRmLZUhDjYRElQ/ddPIGoIaYWzr5CA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6244
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,97 +134,167 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 5, 2026 at 12:37 AM CET, Alex Williamson wrote:
-> On Sat, 05 Dec 2026 00:28:56 +0100
-> "Danilo Krummrich" <dakr@kernel.org> wrote:
+
+On 12/2/2026 3:23 PM, bob via B4 Relay wrote:
+> [Some people who received this message don't often get email from devnull+bobmcd.tuta.io@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
->> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
->> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
->> > acceptable requirement. =20
->>=20
->> This requirement does not come from the driver, but from the VFIO Rust c=
-ore
->> code. It is an existing build system limitation that exists for all subs=
-ystems
->> that have Rust code in the kernel.
+> From: bob <bobmcd@tuta.io>
 >
-> Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
-> that depends on VFIO_PCI_CORE=3Dy, allowing NOVA_VGPU_VFIO_PCI to depend
-> on that and moving the requirement into Rust space?  Thanks,
+> amdgpu_ualink_exp_cleanup_worker() revokes an exported BO in this order:
+> copy the importer bitmap, set PTE.X, send TLB shootdowns, unmap the NPA
+> range(s) from the local NPA VM in amdgpu_ualink_unmap_all_npa_addr(),
+> unpin and unreference the BO, and free the NPA VA range(s) of every
+> importer in the copied bitmap with amdgpu_ualink_free_all_npa_va().
+>
+> The unmap is skipped for importers whose connection is no longer ready,
+> for instance because the link dropped or the remote reconnected under a
+> new generation after the revoke, or because its TLB shootdown failed:
+> amdgpu_ualink_send_tlb_shootdown() clears their bits in
+> exp_xa_node->importers_bitmap, which amdgpu_ualink_unmap_all_npa_addr()
+> walks, and the latter also skips any importer that fails the connection
+> check itself. Nothing unmaps those ranges later:
+> amdgpu_ualink_revoke_exported_memory() already removed the importer
+> entries from exp_handles_list, so a connection reset no longer finds
+> them in amdgpu_ualink_cleanup_exp_xa_entries(). The BO is freed and its
+> VRAM can be reused while the NPA VM still holds valid PTEs pointing at
+> it. In Source-Alias mode this happens whenever no importer passes the
+> checks, because the shared range is unmapped at most once.
+>
+> The NPA VM is local to this device, so unmapping it does not depend on
+> the remote. Pass amdgpu_ualink_unmap_all_npa_addr() the caller's copy of
+> the bitmap, the same one used to free the VA ranges, and unmap every
+> range in it: once per importer in Source-Ident mode, once for the shared
+> range in Source-Alias mode. Importers that are not ready still get their
+> bit cleared. A connection reset that ran before the cleanup worker has already
+> cleared its importer's bit, unmapped and freed that range under a
+> reference that keeps the cleanup worker from running, so no range is
+> unmapped after its VA was freed. The other caller,
+> amdgpu_ualink_teardown_exp_xa_node(), passes the bitmap it frees the
+> VA ranges with.
+>
+> Reported by the Sashiko AI review on v1 of the generation count fix.
+> This patch was drafted with the help of an AI coding assistant (Claude
+> Opus 5.5) from manual review of the code. It has been compile-tested
+> with W=1 on x86_64 allmodconfig. It has not been runtime-tested: it
+> needs UALink hardware and several nodes.
 
-I think something like this would be needed if you prefer a separate Kconfi=
-g for
-this.
+Good catch.
 
-diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
-index b9d6e1c22aed..3b8a647d8ba4 100644
---- a/drivers/vfio/Kconfig
-+++ b/drivers/vfio/Kconfig
-@@ -14,6 +14,14 @@ menuconfig VFIO
-          If you don't know what to do here, say N.
+If the patch description was generated with AI, please ask it to
+generate a less verbose commit message.
 
- if VFIO
-+
-+config RUST_VFIO_ABSTRACTIONS
-+       bool "Rust VFIO abstractions"
-+       depends on RUST && VFIO=3Dy
-+       help
-+         This enables the Rust abstractions for the VFIO API, used by Rust
-+         drivers that expose devices to userspace through VFIO.
-+
- config VFIO_DEVICE_CDEV
-        bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
-        depends on IOMMUFD && !SPAPR_TCE_IOMMU
-diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
-index dd9b755262a4..02d7c1eebf98 100644
---- a/drivers/vfio/pci/Kconfig
-+++ b/drivers/vfio/pci/Kconfig
-@@ -7,6 +7,13 @@ config VFIO_PCI_CORE
-        select VFIO_VIRQFD
-        select IRQ_BYPASS_MANAGER
+> Fixes: 8ad8d0cdb4c3 ("drm/amdgpu: Cleanup exported UALink handles")
+> Signed-off-by: bob <bobmcd@tuta.io>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 26 ++++++++++++++++++--------
+>  1 file changed, 18 insertions(+), 8 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+> index d025b4183b29..f23dfed0c92e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+> @@ -2746,7 +2746,8 @@ static void amdgpu_ualink_send_tlb_shootdown(struct amdgpu_device *adev,
+>   * only in Source Identification mode.
+>   */
+>  static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+> -                               struct amdgpu_ualink_exp_xa_node *exp_xa_node)
+> +                               struct amdgpu_ualink_exp_xa_node *exp_xa_node,
+> +                               const unsigned long *importers_bitmap)
+Since you're touching this function, please also fix the comment above
+it: it is used in both addressing modes, not only Source Identification.
+>  {
+>         struct amdgpu_vm *vm = &adev->ualink.npa_vm;
+>         u32 addr_mode = adev->ualink.info->vpod.addr_mode;
+> @@ -2755,6 +2756,7 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+>         struct dma_fence *fence = NULL;
+>         struct drm_exec exec;
+>         u64 npa_addr, size;
+> +       bool unmapped = false;
+This is not needed. We have to unmap the NPA address only once in
+Source-Aliasing mode.
+So unmap it once and then just break out of the for loop.
+So the break for Source-Aliasing mode can stay as is.
+>         u32 remote_acc_id;
+>         int r;
+>
+> @@ -2767,7 +2769,7 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+>                 return;
+>         }
+>
+> -       for_each_set_bit(remote_acc_id, exp_xa_node->importers_bitmap,
+> +       for_each_set_bit(remote_acc_id, importers_bitmap,
+>                          AMDGPU_UALINK_ACCEL_MAX) {
+>                 if (addr_mode == AMDGPU_UALINK_ADDR_MODE_SOURCE_ALIAS)
+>                         imp_entry = &exp_xa_node->importer_entries[0];
+> @@ -2776,11 +2778,18 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+>                 npa_addr = imp_entry->npa_addr;
+>
+>                 if (!amdgpu_ualink_check_conn_ready(adev, remote_acc_id,
+> -                                       imp_entry->generation_count)) {
+> +                                       imp_entry->generation_count))
+>                         clear_bit(remote_acc_id,
+>                                   exp_xa_node->importers_bitmap);
+> +
+> +               /* Unmap even if the importer's connection is gone, and walk
+> +                * the caller's copy of the bitmap since the TLB shootdown has
+> +                * already cleared the bits of such importers: the NPA VM is
+> +                * local, and the BO and the NPA VA range(s) of every importer
+> +                * in that copy are freed right after this.
+> +                */
+> +               if (addr_mode == AMDGPU_UALINK_ADDR_MODE_SOURCE_ALIAS && unmapped)
+>                         continue;
+> -               }
+Again, this is not needed. Only the continue after
+amdgpu_ualink_check_conn_ready() needs to be removed;
 
-+config RUST_VFIO_PCI_ABSTRACTIONS
-+       bool "Rust VFIO PCI abstractions"
-+       depends on RUST_VFIO_ABSTRACTIONS && VFIO_PCI_CORE=3Dy
-+       help
-+         This enables the Rust abstractions for writing VFIO PCI variant
-+         drivers using the VFIO PCI core API.
-+
- config VFIO_PCI_INTX
-        def_bool y if !S390
-        depends on VFIO_PCI_CORE
-diff --git a/drivers/vfio/pci/nova-vgpu/Kconfig b/drivers/vfio/pci/nova-vgp=
-u/Kconfig
-index 29fad96340ce..ec1ab3528f69 100644
---- a/drivers/vfio/pci/nova-vgpu/Kconfig
-+++ b/drivers/vfio/pci/nova-vgpu/Kconfig
-@@ -1,8 +1,8 @@
- # SPDX-License-Identifier: GPL-2.0-only
- config NOVA_VGPU_VFIO_PCI
-        tristate "VFIO support for the NVIDIA vGPU"
-        depends on NOVA_CORE && PCI_IOV && RUST
--       depends on VFIO_PCI_CORE=3Dy
-+       depends on RUST_VFIO_PCI_ABSTRACTIONS
-        help
-          This option enables VFIO (Virtual Function I/O) support for
-          NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 061e22fb09cf..6cb471b386b4 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -147,7 +147,7 @@
- pub mod uaccess;
- #[cfg(CONFIG_USB =3D "y")]
- pub mod usb;
--#[cfg(CONFIG_VFIO =3D "y")]
-+#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
- pub mod vfio;
- pub mod workqueue;
- pub mod xarray;
+>
+>                 dev_dbg(adev->dev,
+>                         "UNMAP-NPA: Unmapping NPA:%llx, handle:%llx:%llx remote:%u pte:0x%llx\n",
+> @@ -2798,8 +2807,7 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+>                                 npa_addr, exp_xa_node->handle.handle_hi,
+>                                 exp_xa_node->handle.handle_lo, remote_acc_id);
+>
+> -               if (addr_mode == AMDGPU_UALINK_ADDR_MODE_SOURCE_ALIAS)
+> -                       break;
+> +               unmapped = true;
+
+This is also not needed as mentioned above.
+
+Regards,
+
+Mukul
+
+>         }
+>
+>         r = amdgpu_vm_update_pdes(adev, vm, false);
+> @@ -2915,7 +2923,8 @@ static void amdgpu_ualink_exp_cleanup_worker(struct work_struct *work)
+>         amdgpu_ualink_send_tlb_shootdown(adev, exp_xa_node);
+>
+>         /* Unmap all NPA addresses for this BO from NPA VM */
+> -       amdgpu_ualink_unmap_all_npa_addr(adev, exp_xa_node);
+> +       amdgpu_ualink_unmap_all_npa_addr(adev, exp_xa_node,
+> +                                        orig_importers_bitmap);
+>
+>         dev_dbg(adev->dev, "EXP-CLEANUP: handle:%llx:%llx Unpin BO, pin_count:%u, importers:%u\n",
+>                 handle.handle_hi, handle.handle_lo, bo->tbo.pin_count,
+> @@ -4243,7 +4252,8 @@ static void amdgpu_ualink_teardown_exp_xa_node(struct amdgpu_device *adev,
+>                 AMDGPU_UALINK_ACCEL_MAX, importers_bitmap);
+>
+>         if (!bitmap_empty(importers_bitmap, AMDGPU_UALINK_ACCEL_MAX)) {
+> -               amdgpu_ualink_unmap_all_npa_addr(adev, exp_xa_node);
+> +               amdgpu_ualink_unmap_all_npa_addr(adev, exp_xa_node,
+> +                                                importers_bitmap);
+>
+>                 /* Unlink importers and unpin the BO once per importer. */
+>                 if (likely(!amdgpu_bo_reserve(bo, true))) {
+>
+> --
+> 2.56.1
