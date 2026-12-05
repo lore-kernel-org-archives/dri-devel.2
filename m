@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D772606A335
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876D5606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 00:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R++vD2Tr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YjsGdl3G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19C1310ED26;
-	Sat,  5 Dec 2026 00:42:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E50CF10E805;
- Sat,  5 Dec 2026 00:41:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE420113202;
+	Sat,  5 Dec 2026 00:42:16 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 79458113200;
+ Sat,  5 Dec 2026 00:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431319; x=1827967319;
+ t=1796431330; x=1827967330;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=YWmOtWEFMI4HIQquAre9HbRSpF2aBPnM87OJuRtFLfo=;
- b=R++vD2TrhiU6ie3nJGrkI2D8Iusn+LsWhMakhJMtuFQEiVCRIRlXznr2
- XUDDET56V2yfVOFJIRuHuZsM9iOSeXbwjxXHbQZTFHaveogpDFpScp7jS
- 89lB8uOTnH6gO3hRxG57RZUgt9OvVWN8h16TZhRagHZlwdOPgho6IDjcc
- N4InamyxSrLuVcCUBChA6z9Wg+6TVAWgPKvmkdXNSS0fNRzzTkYMDMiXm
- 68EdycdWfko3PKH9sJOc5KW903dAx1Znki4+VkTSQ+UzJWnoZubv7qh7c
- CXWBWa9Rd/1Rzzxh+rqOy342dIOYXC503HsojQEKLFTwhy9c60ylxB0Ib w==;
-X-CSE-ConnectionGUID: fkkHiK+YQ3yK+EFU0smHEw==
-X-CSE-MsgGUID: el9JFdNuT8O7B6U46a2cFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308318"
+ bh=AgTyWKyyP1oH8x4aSrM88lwflLTeqtzuDG+bYY05jFg=;
+ b=YjsGdl3GF6kGGdpNUNp8nnUpiCEKAi1k4zvIhSUhm2M13dEevAjsCGO9
+ FdIOK6Jac3a7IjYOyKGLMJizWsaHlhA0LCUP5ASOOF1Il4iiAhkkUNe5z
+ BerbKrui/lbpFUlnCc0/xrjl9IGHnQXlHfVOOnnWJlX6YgR8rbrhRATLU
+ Cs3EY9TwlqoNv6OQ2DkMc1Qe9h6MGkUUBf/QtgEto1daK4lhfkS3Diiw4
+ VBcEPhQmyM/74X4xREpOMY0cZPdd460EQPQZQ+BQ1gkJ0pdKJHkbrmcuf
+ PMK6SEx028OeOF0tqbXm2fjIr+vqM2rYnQuL0+XLR8bki9GS6yrk8c3Kt g==;
+X-CSE-ConnectionGUID: lzkgTyUeR06Z8znt/mIuPQ==
+X-CSE-MsgGUID: B8fRYZJkRrKFMurgqZ5PhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308015"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5308318"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:41:57 -0800
-X-CSE-ConnectionGUID: q44X1KPYS9+EUgm+gUVSBw==
-X-CSE-MsgGUID: O4MUs8wGQbC1Xv2S7Pa3Rw==
+   d="scan'208";a="5308015"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:10 -0800
+X-CSE-ConnectionGUID: uaGTojRJQiWLm3rMrVPofw==
+X-CSE-MsgGUID: Ty4kNOgSRQm5GsvdOvyJoA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14464551"
+   d="scan'208";a="14412148"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.47])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:41:50 -0800
+ 04 Dec 2026 16:42:02 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -59,11 +59,13 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 08/16] resource, kunit: Add test for release_leaf_resource()
-Date: Sat,  5 Dec 2026 02:39:43 +0200
-Message-ID: <20261205003957.3304-9-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 09/16] PCI: Do not release resources with children in
+ pci_release_resource()
+Date: Sat,  5 Dec 2026 02:39:44 +0200
+Message-ID: <20261205003957.3304-10-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -90,90 +92,90 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_leaf_resource() must not release a resource that has children,
-and must leave the resource tree untouched when it refuses to release.
+pci_release_resource() releases the resource using release_resource()
+which detaches the resource from the resource tree together with its
+descendants. The descendants remain attached to the released resource
+and keep their addresses. Once the resource is assigned elsewhere, the
+descendants may end up outside of their parent, corrupting the resource
+tree.
 
-Add a test that checks the -EBUSY case with a child, the release once the
-child is gone, and the -EINVAL case for a resource that is not in a tree.
-Export release_leaf_resource() for the test when it is built as a module.
+None of the callers wants that. pbus_reassign_bridge_resources() only
+releases bridge windows that have no children. The BAR resize rollback
+releases the children before releasing the resource itself. The BARs
+released before BAR resize, however, are released even if they contain
+regions requested by a driver, and the resize may then move such a BAR
+from underneath those regions.
+
+Use release_leaf_resource() in pci_release_resource() to return -EBUSY
+if the resource has children. Remove a BAR that cannot be released from
+the saved resources so that the BAR resize rollback leaves it alone, and
+fail BAR resize if it is the resized BAR.
+
+pbus_reassign_bridge_resources() checks for children without holding
+resource_lock, so a child may still appear before the release. Remove
+such a bridge window from the saved resources too so that the rollback
+does not release the resources underneath it.
+
+As the release can now fail, log both outcomes.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- kernel/resource.c       |  3 +++
- kernel/resource_kunit.c | 28 ++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
+ drivers/pci/setup-bus.c | 10 ++++++++--
+ drivers/pci/setup-res.c | 12 ++++++++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 2ea3fddf8769..9761aae4f4f8 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -10,6 +10,8 @@
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index cf062a9ac9a9..033f5fab7cc0 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2330,7 +2330,8 @@ static int pbus_reassign_bridge_resources(struct pci_bus *bus, struct resource *
+ 			if (ret)
+ 				return ret;
  
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+-			pci_release_resource(bridge, i);
++			if (pci_release_resource(bridge, i))
++				pci_dev_res_remove_from_list(saved, res);
+ 		} else {
+ 			const char *res_name = pci_resource_name(bridge, i);
  
-+#include <kunit/visibility.h>
-+
- #include <linux/export.h>
- #include <linux/errno.h>
- #include <linux/ioport.h>
-@@ -345,6 +347,7 @@ int release_leaf_resource(struct resource *old)
+@@ -2412,7 +2413,12 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 				goto restore;
+ 			continue;
+ 		}
+-		pci_release_resource(pdev, i);
++		ret = pci_release_resource(pdev, i);
++		if (ret) {
++			pci_dev_res_remove_from_list(&saved, r);
++			if (i == resno)
++				goto restore;
++		}
+ 	}
  
- 	return __release_resource(old, false);
- }
-+EXPORT_SYMBOL_IF_KUNIT(release_leaf_resource);
+ 	ret = pci_rebar_set_size(pdev, resno, size);
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 376f09630a4a..1317d645a178 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -472,11 +472,15 @@ int pci_release_resource(struct pci_dev *dev, int resno)
+ 	if (!res->parent)
+ 		return 0;
  
- static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
- {
-diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
-index c8e49f757efa..d24d5e83b734 100644
---- a/kernel/resource_kunit.c
-+++ b/kernel/resource_kunit.c
-@@ -307,11 +307,38 @@ static void resource_test_release_not_in_tree(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
- }
- 
-+static void resource_test_release_leaf(struct kunit *test)
-+{
-+	struct resource root = DEFINE_RES_MEM_NAMED(0, SZ_64K, "test root");
-+	struct resource res = DEFINE_RES_MEM_NAMED(0x1000, 0x1000, "test res");
-+	struct resource child = DEFINE_RES_MEM_NAMED(0x1100, 0x100, "test child");
+-	pci_info(dev, "%s %pR: releasing\n", res_name, res);
+-
+-	ret = release_resource(res);
+-	if (ret)
++	ret = release_leaf_resource(res);
++	if (ret) {
++		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
++			 res_name, res);
+ 		return ret;
++	}
 +
-+	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EINVAL);
++	pci_info(dev, "%s %pR: released\n", res_name, res);
 +
-+	KUNIT_ASSERT_EQ(test, request_resource(&root, &res), 0);
-+	KUNIT_ASSERT_EQ(test, request_resource(&res, &child), 0);
-+
-+	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EBUSY);
-+	KUNIT_EXPECT_PTR_EQ(test, root.child, &res);
-+	KUNIT_EXPECT_PTR_EQ(test, res.parent, &root);
-+	KUNIT_EXPECT_PTR_EQ(test, res.child, &child);
-+	KUNIT_EXPECT_PTR_EQ(test, child.parent, &res);
-+
-+	KUNIT_EXPECT_EQ(test, release_leaf_resource(&child), 0);
-+	KUNIT_EXPECT_NULL(test, child.parent);
-+	KUNIT_EXPECT_NULL(test, res.child);
-+
-+	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), 0);
-+	KUNIT_EXPECT_NULL(test, res.parent);
-+	KUNIT_EXPECT_NULL(test, root.child);
-+}
-+
- static struct kunit_case resource_test_cases[] = {
- 	KUNIT_CASE(resource_test_union),
- 	KUNIT_CASE(resource_test_intersection),
- 	KUNIT_CASE(resource_test_region_intersects),
- 	KUNIT_CASE(resource_test_release_not_in_tree),
-+	KUNIT_CASE(resource_test_release_leaf),
- 	{}
- };
- 
-@@ -321,5 +348,6 @@ static struct kunit_suite resource_test_suite = {
- };
- kunit_test_suite(resource_test_suite);
- 
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
- MODULE_DESCRIPTION("I/O Port & Memory Resource manager unit tests");
- MODULE_LICENSE("GPL");
+ 	res->end = resource_size(res) - 1;
+ 	res->start = 0;
+ 	res->flags |= IORESOURCE_UNSET;
 -- 
 2.47.3
 
