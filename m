@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB87606A330
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985AC606A332
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJXwRbjL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Fi9dpG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB5C910E30F;
-	Sat,  5 Dec 2026 23:44:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F027910E419;
+	Sat,  5 Dec 2026 23:44:58 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3290210E30F
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 13EA110E3F7
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 23:44:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 15BE24024F;
+ by sea.source.kernel.org (Postfix) with ESMTP id CA00645303;
  Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1796514288;
- b=izQiAAoAHYbu9HYdOzTKrWBEyAnp9jivQEFlYFMsjEjXBZaD7DmmJBKCddB2MmBMXqK/
- 85JgiFGI/m0BOGbYkHos47ZKIzKqN5TEA6KvwkuH09nlS3Bp98V4DEEj3Wa1SLlRhEYvA
- GHXk43vgXXC9dVJHxJSYqmlDNlnCWnWMTSv+DqtRMFUqAOYuRVXBAt8SpKMlEr5BAnmZo
- +lDl4ndYG7tU9F4xy2xUnyKJ7ZUZ10P0Z9tlPRHx5dAni1EHJsag/gCv5LgViAOzARub3
- FmxPBWpv0FxjY/lcKOV0ZbVaMW6zFSmrJ8loxq6Dzo500JFklkQAUfYh2at77Sdr/tg==
+ b=L0UvmydSiGHUbGb8yKQIdvxvrW9EhcIreToXUtHwRZ7KnfRmBXI9S0VpZMSfF1XpM8GA
+ k2upj/rMq4+7gQEUPyqLA7WTknNQtGgJfZL4HQCQzWa2FhJNc4H0PSR8RAw4W59TB95N3
+ Z+3XG9UxzGcGSwz3GYNgqoi+AVcbTG0sMU5cD6Nn/Dw+wmP/jgZFeizY9l8GZUV/4yN7+
+ XRrsM18WbbTWGINHqurXrk7pereJcX+4/5ILIPvZ1sH4U4agS6N/nV63zgTk1Ku0QkUvF
+ VN0BVXgrMQozN3ROzLYZnpOKSf04NayiXOV8HzK6fjoZEOf/7qdxpLn7O/XeJA83TrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1796514288;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=ckF8DTVDWCYSXipYvXkBPHznDBVPxONXGmy03wVtL0k=;
- b=fzIZWz7KoTiFzne5IY+lgEpbf8DyzQ249oNivJ+8Njqp1lRM7oQ1jrFcRtb6YdnvtdJp
- 9pViNP+qDq5KKVQwHVJvm9KYerlKviOZZYCsTxJhlwkbDrzovN+gHNqStH0r2HdWH+E5y
- fMpSoVzUFE9pBSNlkbUigM3rXwI7qFWrnSCb3GZKf4n65pjA+lsoscxRJ0RJJI3p3ZNcZ
- 2lMCD/5ef6Tg8wo4cCOIAd06jG87CyPZ1Ufa5r1xj/D4aEmFUoEVe5yJta7xjVC0jaY4V
- VsHo+QSBdvXbhxOHo25PDV/tX2B6fP2El6/9Jm8/aIB4w/4wl8piAxix/X00Vm4rMow==
+ bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
+ b=1tI2Gi32xnmU3KxJI5zfrG6DVIQDrITtFWovPPqaRsSHKXDmOMvkIQvuPeul1Gq49e09
+ r4rbWmm2HJ6MKXhfJf1vxiDdGzgsrfx4IUIQJl5rXqM9EmJEj4FWreaLjtI5AUlqrB26F
+ hXUl77YD1pcM6yPgoV5hb/888OQGtkca5i5sgUzejR4nCzlLjt/kJVqMCoIzzXOHZWSP0
+ LPpxrhjzGPF0ZxQh5h7vmcm3zIcrJuFMHxVgDOBSVIsosbv9ba3hRyixYi5elpCu/GEln
+ 1xPO/dLBNn+sjJfQV7pe/o5vThnIMlnEJENmP3czdYn7xLdx6y9xCkjE6PuWBhPlqtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 32EB01F00A07;
+ by smtp.kernel.org (Postfix) with ESMTPS id 856FF1F00A12;
  Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796514287;
- bh=ckF8DTVDWCYSXipYvXkBPHznDBVPxONXGmy03wVtL0k=;
+ s=k20260515; t=1796514288;
+ bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=VJXwRbjLhy4n+wdl9bF4hansb7Nj07nyheGi5H9El/Hb5Ya7k5hySFqxdCeTBpnJB
- hr56qR86N4w/SQp7cXs4Av7ECTpkM9uohqfm+HT4A2xrZd0ybUAjMt4CaxoIC9FR9l
- O+mPSHK3Mdntx06ZeXP9hlIl+NFNtuHbzNpwR0t+gk+EuOAc7ec6iz8oa5u3toVN1X
- HmQJdZrYghRopsPMpK8UJOwa1ZwUO1aBMTh6NoTmUjjNL8jtTe3Z2BgQclYVibTPHN
- 0Ps8wpsuFujdHo0eL9ydSFgWkjFY0UPKaV8HJ6JXc6UmUBJxusDOaL68S9JQAOm/LG
- lwIsmJpF2tWdw==
+ b=M0Fi9dpGb4ccJRaUsAHmFeVNrmyGpo0DT8PJrF5US+p3QpwW9FFvfJ5fxem3NwG0G
+ Zf6v4iL+NRSEn0MWetLDJSsoV36Dgbc2r0xQzsunrMlxdX9RV8UCTWuALgdbCpOfba
+ ehpREcQ0g2r02En4kNwHC8J97oN0ErOsNvSzoaDkwIvLyMM/9uE0mTqU5jAqLb55wI
+ xmYpwtMu533t4BqrohbaApnImy1GH1coolVyGzVGly/cKI7y87ud25IEElU5hn1met
+ QBU5HLjLQ0uGIFMLxxT7XWzEL6WDJvMV5fcjISR2xyJUEZ0gKr1v1gNmqlsJxOI80V
+ eDjpZk6L2DgpA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id AFBED504EF;
- Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 0DDCE5050D;
+ Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Date: Sun, 06 Dec 2026 00:44:25 +0100
-Subject: [PATCH v2 1/4] drm/bridge: analogix_dp: deassert DP_PHY_PD on
- power-on for exynos
+Date: Sun, 06 Dec 2026 00:44:27 +0100
+Subject: [PATCH v2 3/4] drm/panel-edp: put panel delays in lexical order
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-1-390b739ce0db@a-marquet.fr>
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
 References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -89,11 +88,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
  Alexandre Marquet <tb@a-marquet.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=4232;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=6380;
  i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=bD7m+8/88W0ylJMwSYgBfk9AUDi1B73KFNs1iIkHE/M=;
- b=poE+k34f9vAPaUhJtP/DacYymZo2j/lS3of223Wfr8t5cLERzLP+ftp/xmixYcYpxAFVNsOsv
- 5g7uPQAkBBrAulKBPPTFwCzoMOeT1VrrrKhklTF0uylLjtry5dWb9a8
+ bh=cdSt4ibq2fHqbO0GFqTM41oWcNalUlMnHfAR352dBe4=;
+ b=YYZC9ocXSgtn4155OM6KxYm1rQ5ebP938q90fvMSV6BN/BWZFT+J3E/yad86ah9iOXtkrB05F
+ 0ogUL9CJFGYAwY9erE6tbFxeETT2s14uKulEpkj1JAe2/erB3N/WxkS
 X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
  pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
 X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with auth_id=1334
@@ -120,138 +119,241 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexandre Marquet <tb@a-marquet.fr>
 
-On exynos platforms at least, calling
-analogix_dp_set_analog_power_down() to power on (with enable=false)
-AUX_BLOCK or CH[0-3] currently produces no effect, unless the function
-is first called to power on everything (by setting block to POWER_ALL or
-ANALOG_TOTAL). The reason for this is that DP_PHY_PD being asserted
-(which is its default state) renders every other register bit
-ineffective.
-
-This is particularly an issue for DP AUX channel initialization, that
-tends to happen before anything else (e.g., to request EDID), and thus,
-before anything has any chance to request a power on of the whole analog
-section of the chip.
-
-This commit allows analogix_dp_set_analog_power_down() to power on any
-block, by deasserting DP_PHY_PD if needed. Care is also taken to release
-the bandgap power-down bit DP_INC_BG, as appropriate, on power-on.
+No functional change. Ordering is actually pseudo-lexical, as numbers
+are compared as a whole (to get 1-2-10-20 rather than 1-10-2-20).
 
 Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c | 84 +++++++++++++----------
- 1 file changed, 46 insertions(+), 38 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 136 +++++++++++++++++++-------------------
+ 1 file changed, 68 insertions(+), 68 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index c1344a3f013ab..894be581a3902 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -245,6 +245,47 @@ void analogix_dp_set_pll_power_down(struct analogix_dp_device *dp, bool enable)
- 	writel(reg, dp->reg_base + pd_addr);
- }
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index fe2c1ce998475..9aab41dbc304e 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -1741,31 +1741,52 @@ static const struct of_device_id platform_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, platform_of_match);
  
-+static void analogix_dp_set_aux_ch_power_down(struct analogix_dp_device *dp,
-+					      u32 mask,
-+					      bool enable)
-+{
-+	u32 reg;
-+	u32 phy_pd_addr = ANALOGIX_DP_PHY_PD;
-+
-+	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-+		phy_pd_addr = ANALOGIX_DP_PD;
-+
-+	reg = readl(dp->reg_base + phy_pd_addr);
-+	if (enable) {
-+		reg |= mask;
-+	} else {
-+		if (dp->plat_data && (dp->plat_data->dev_type == EXYNOS_DP)) {
-+			/* Make sure to release the bandgap power-down bit */
-+			if (reg & DP_INC_BG) {
-+				reg |= AUX_PD | CH0_PD | CH1_PD | CH2_PD | CH3_PD;
-+				writel(reg, dp->reg_base + phy_pd_addr);
-+				usleep_range(10, 15);
-+				reg &= ~DP_INC_BG;
-+				writel(reg, dp->reg_base + phy_pd_addr);
-+				usleep_range(10, 15);
-+			}
-+
-+			/* On exynos, register AUX_PD and CH[0-3]_PD have no
-+			 * effect if DP_PHY_PD is asserted. So, when powering
-+			 * any of them up, we need to deassert DP_PHY_PD first.
-+			 */
-+			if (reg & DP_PHY_PD) {
-+				reg |= AUX_PD | CH0_PD | CH1_PD | CH2_PD | CH3_PD;
-+				reg &= ~DP_PHY_PD;
-+			}
-+		}
-+
-+		reg &= ~mask;
-+	}
-+
-+	writel(reg, dp->reg_base + phy_pd_addr);
-+}
-+
- void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
- 				       enum analog_power_block block,
- 				       bool enable)
-@@ -263,52 +304,19 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
- 		else
- 			mask = AUX_PD;
+-static const struct panel_delay delay_200_500_p2e80 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
++	.hpd_absent = 50,
+ 	.unprepare = 500,
+-	.prepare_to_enable = 80,
++	.enable = 200,
++	.disable = 200,
++	.powered_on_to_enable = 335,
+ };
  
--		reg = readl(dp->reg_base + phy_pd_addr);
--		if (enable)
--			reg |= mask;
--		else
--			reg &= ~mask;
--		writel(reg, dp->reg_base + phy_pd_addr);
-+		analogix_dp_set_aux_ch_power_down(dp, mask, enable);
- 		break;
- 	case CH0_BLOCK:
--		mask = CH0_PD;
--		reg = readl(dp->reg_base + phy_pd_addr);
+-static const struct panel_delay delay_200_500_e50_p2e80 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e50 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
+ 	.enable = 50,
+-	.prepare_to_enable = 80,
+ };
+ 
+-static const struct panel_delay delay_200_500_p2e100 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e50_d50 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
+-	.prepare_to_enable = 100,
++	.enable = 50,
++	.disable = 50,
+ };
+ 
+-static const struct panel_delay delay_200_500_p2e200 = {
+-	.hpd_absent = 200,
++static const struct panel_delay delay_80_500_e80_p2e200 = {
++	.hpd_absent = 80,
+ 	.unprepare = 500,
++	.enable = 80,
+ 	.prepare_to_enable = 200,
+ };
+ 
++static const struct panel_delay delay_100_500_e200 = {
++	.hpd_absent = 100,
++	.unprepare = 500,
++	.enable = 200,
++};
++
++static const struct panel_delay delay_200_150_e50 = {
++	.hpd_absent = 200,
++	.unprepare = 150,
++	.enable = 50,
++};
++
++static const struct panel_delay delay_200_150_e200 = {
++	.hpd_absent = 200,
++	.unprepare = 150,
++	.enable = 200,
++};
++
+ static const struct panel_delay delay_200_500_e50 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+@@ -1780,63 +1801,59 @@ static const struct panel_delay delay_200_500_e50_d50_p2e200 = {
+ 	.prepare_to_enable = 200,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80 = {
++static const struct panel_delay delay_200_500_e50_d100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
++	.enable = 50,
++	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80_d50 = {
++static const struct panel_delay delay_200_500_e50_p2e80 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
+-	.disable = 50,
++	.enable = 50,
++	.prepare_to_enable = 80,
+ };
+ 
+-static const struct panel_delay delay_80_500_e50 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_e50_po2e200 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 50,
++	.powered_on_to_enable = 200,
+ };
+ 
+-static const struct panel_delay delay_80_500_e80_p2e200 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 80,
+-	.prepare_to_enable = 200,
++	.enable = 50,
++	.powered_on_to_enable = 200,
++	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e80_pu100 = {
++static const struct panel_delay delay_200_500_e80 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 80,
+-	.pre_unprepare = 100,
+-};
 -
--		if (enable)
--			reg |= mask;
--		else
--			reg &= ~mask;
--		writel(reg, dp->reg_base + phy_pd_addr);
-+		analogix_dp_set_aux_ch_power_down(dp, CH0_PD, enable);
- 		break;
- 	case CH1_BLOCK:
--		mask = CH1_PD;
--		reg = readl(dp->reg_base + phy_pd_addr);
+-static const struct panel_delay delay_100_500_e200 = {
+-	.hpd_absent = 100,
+-	.unprepare = 500,
+-	.enable = 200,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200 = {
++static const struct panel_delay delay_200_500_e80_d50 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
++	.enable = 80,
++	.disable = 50,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200_d100 = {
++static const struct panel_delay delay_200_500_e80_pu100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
+-	.disable = 100,
++	.enable = 80,
++	.pre_unprepare = 100,
+ };
+ 
+-static const struct panel_delay delay_200_500_e200_d200 = {
++static const struct panel_delay delay_200_500_e200 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+ 	.enable = 200,
+-	.disable = 200,
+ };
+ 
+ static const struct panel_delay delay_200_500_e200_d10 = {
+@@ -1853,31 +1870,18 @@ static const struct panel_delay delay_200_500_e200_d50 = {
+ 	.disable = 50,
+ };
+ 
+-static const struct panel_delay delay_200_150_e200 = {
+-	.hpd_absent = 200,
+-	.unprepare = 150,
+-	.enable = 200,
+-};
 -
--		if (enable)
--			reg |= mask;
--		else
--			reg &= ~mask;
--		writel(reg, dp->reg_base + phy_pd_addr);
-+		analogix_dp_set_aux_ch_power_down(dp, CH1_PD, enable);
- 		break;
- 	case CH2_BLOCK:
--		mask = CH2_PD;
--		reg = readl(dp->reg_base + phy_pd_addr);
+-static const struct panel_delay delay_200_500_e50_po2e200 = {
+-	.hpd_absent = 200,
+-	.unprepare = 500,
+-	.enable = 50,
+-	.powered_on_to_enable = 200,
+-};
 -
--		if (enable)
--			reg |= mask;
--		else
--			reg &= ~mask;
--		writel(reg, dp->reg_base + phy_pd_addr);
-+		analogix_dp_set_aux_ch_power_down(dp, CH2_PD, enable);
- 		break;
- 	case CH3_BLOCK:
--		mask = CH3_PD;
--		reg = readl(dp->reg_base + phy_pd_addr);
--
--		if (enable)
--			reg |= mask;
--		else
--			reg &= ~mask;
--		writel(reg, dp->reg_base + phy_pd_addr);
-+		analogix_dp_set_aux_ch_power_down(dp, CH3_PD, enable);
- 		break;
- 	case ANALOG_TOTAL:
- 		/*
+-static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
++static const struct panel_delay delay_200_500_e200_d100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.powered_on_to_enable = 200,
++	.enable = 200,
+ 	.disable = 100,
+ };
+ 
+-static const struct panel_delay delay_200_150_e50 = {
++static const struct panel_delay delay_200_500_e200_d200 = {
+ 	.hpd_absent = 200,
+-	.unprepare = 150,
+-	.enable = 50,
++	.unprepare = 500,
++	.enable = 200,
++	.disable = 200,
+ };
+ 
+ static const struct panel_delay delay_200_500_e250 = {
+@@ -1886,26 +1890,22 @@ static const struct panel_delay delay_200_500_e250 = {
+ 	.enable = 250,
+ };
+ 
+-static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
+-	.hpd_absent = 50,
++static const struct panel_delay delay_200_500_p2e80 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 200,
+-	.disable = 200,
+-	.powered_on_to_enable = 335,
++	.prepare_to_enable = 80,
+ };
+ 
+-static const struct panel_delay delay_200_500_e50_d100 = {
++static const struct panel_delay delay_200_500_p2e100 = {
+ 	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.disable = 100,
++	.prepare_to_enable = 100,
+ };
+ 
+-static const struct panel_delay delay_80_500_e50_d50 = {
+-	.hpd_absent = 80,
++static const struct panel_delay delay_200_500_p2e200 = {
++	.hpd_absent = 200,
+ 	.unprepare = 500,
+-	.enable = 50,
+-	.disable = 50,
++	.prepare_to_enable = 200,
+ };
+ 
+ #define EDP_PANEL_ENTRY(vend_chr_0, vend_chr_1, vend_chr_2, product_id, _delay, _name) \
 
 -- 
 2.43.0
