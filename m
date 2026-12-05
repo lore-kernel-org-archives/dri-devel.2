@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD27606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F62606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wtg2vAtZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCsBs+4Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6895F10E48F;
-	Sat,  5 Dec 2026 23:44:59 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C0FF10E419
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1CBE210E525;
+	Sat,  5 Dec 2026 23:45:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA43210E48F
  for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 23:44:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0170D4537F;
- Sat,  5 Dec 2026 23:44:49 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id BAB59611D4;
+ Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1796514288;
- b=w75YQzNzECy/04VO5boifsr2Hvjqxib3yo5QzBBqvVcF8owzkPCEZBclffJhBNH/NzGa
- 8aaDzjdxAS64IqACL+Y9tg3FIkk8ZdM0FdJ6SSFdYd4g9onYGuwNfTNcRrhIc0Oqh32pn
- fnOerZSakZ7f2/ftPHOzcVGmrarxHZlRR/3ol/52IUVpUTpYfJfBSPLoa5xI+j06p+vc6
- Inb8vZLdafe/Gspdf62XKcXpOJPuh+9nSq8bOdhiWNjAzJQiXQb/+obiHVQM5ad927HQI
- bwUENFC+IoYWy07RuubGayJ5Rn9+jRjUuuYNzt/hDtTuM4dau5zgf9Q1uu5lS2G85qw==
+ b=rneVFYDz+ToqjID6IMl+LWI0k87T7boir/svkHQurU5P4Yvpf83ShhpEuuE2B9MqLKK8
+ Gxwt5KP73EY9afcC1O8h/WOl8ADq3Bx/72ZNhue7rR3GQPRUS0yKhnvl4hKh4CiyvRDrM
+ EpDcxN/xceJ2IhRspR3IsYI9MrSw2QZ3dhUTAQg59Kv0g1txjjUooqQpPRqleHJB1JKAl
+ 1EAvYF511PGurFnhW05+dHfPRLMm/97d+cHrUXMX3pT/FXUpz3Tu6mDpw3eXm+x4PWI9H
+ sV2U7N2pHVV8Um9t/oy6qanTjkYYOWjxkTudvCtv/UZtrscsOJCeJo68HqfQYg8fB1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1796514288;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=npHzybl4zGWi+dIOLCvnxztDc8XShQWyBWV4E+RCli4=;
- b=FflHRQ1s3zCKC9wwp1D7QPz9DQukvdVrpNi/DDRaoLxUkdHZIVEKxfQrXWFUKXNKqo9q
- vUZ0RWCdVRws/RfuaLC9E+m5tz0J3/2F8bA263pVAen9jqnKR6HYg/zNai1trKuV2/MbV
- BtAbJYhQgOkvI+R2KI0BxOE06xIA6jWtWLiudsyUR0NWNK/jPzqsCzCx3yJCQX2ZN855i
- nFztXXevaVWS380M+/9S5EBHeKhmi1/e8YyZQPKDxcFeYYz9qZRzpfTUjKLlYAy8nhjcJ
- HcEMrWiYLp2E4ktMd8aGpz4bFw7qMwuPOnF8cf2eBj48nh+x78IvuLjYFJXiuH2cAhg==
+ bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
+ b=VXNS7JnCzVzoV5NUXaKgXBLUGarSteAUgrG1f9FLGiznB5XeYpjm1DYU+p970vw3Zhyq
+ kcyShx7Ue8HArI3lT/jE9YBe4Q0hefpdvbU66Y5C4+DJ5inyzVUYfoGbJv53UWABikEgE
+ 9vBBqSZN7dRF2dZojyUOhM2bsh79yFFPt390rvTg0dWDorlyEvGiaak6ZO34deuJxtpRR
+ TAqq2z/9hBbgjcgzyFOip9kYBlnIfJtjfcVFSZEkI4saAf8ZabaAKoIYIW9mNVHn6BrE0
+ dqYggdliipq0BMbVVregc9OoBzHiwo6TyyrUXx8r2HWybSIqlYgmBfEJy75VNAwYX4Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B00481F00A13;
+ by smtp.kernel.org (Postfix) with ESMTPS id 5C62D1F00A10;
  Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796514288;
- bh=npHzybl4zGWi+dIOLCvnxztDc8XShQWyBWV4E+RCli4=;
+ bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Wtg2vAtZLP4gKv+z0W3Sa+6XwFzb3tfTz9K9moP1ImQf/FU01bW6i0+58gr464m8f
- gL4B1YXgJLK0zE/SO4uVQg+DNYrpdhi/liZM/lSr0t3k7Kv9GaQEPk18xnGY7VZAY0
- 4iLPdgN1n2RgwhnFLFfdR0wUEjW2aTFsTnwGvXMB85YqrqZ54xdIROgzfXkhp9TRP5
- 7HQ/L7ZjmOZobym60jwcYJsrfyuCZQSKgH8H8JKs1q7mLokXbnbB/z9CzUBFkv+fSy
- RITBqe4RmWS86Rg3JZZgErAIMbVinP2UH3klQizdRwzr8bgVJFoidhLnMMmE08gTq0
- 9e5zkdKqNCrcw==
+ b=jCsBs+4QsJz8BPzVVf611m0/p5sgpbXwokgc0CRmOkt6BUb5aXYkOiYWkv1zeftjl
+ uoVyruj6AbLZG+lzeyMiSNQ2sYdrbzhAmRWhclYw9acL4dk6w5B32M577BBE4zdBbX
+ yt5xUYjfz2i6fP9u9J0Ww7Zr6tSMP7YNcxtrHZLMPvmpSZE1fknpDs2/N4U5+QNf9I
+ 79IIcFqhtcLd5vggp+b5eopGnI3eDhhKRKfEDASIcH1CAYf0xv3tjqSFaYPdCeCw5K
+ O9MpMp34RvzUYhSRAGXEvheqDVEBDfxcaZyGj+ZVeF7rJy4AhBCJ/JycvfMm1Fyw5F
+ 19etk2nGOm6fA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 37DC450511;
- Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id D91CF50509;
+ Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
 From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Date: Sun, 06 Dec 2026 00:44:28 +0100
-Subject: [PATCH v2 4/4] drm/panel-edp: Add SEC LTL101DL02-002 panel
+Date: Sun, 06 Dec 2026 00:44:26 +0100
+Subject: [PATCH v2 2/4] drm/exynos: exynos_dp: change poweron/off to
+ encoder enable/disable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-4-390b739ce0db@a-marquet.fr>
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr>
 References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -86,13 +87,14 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Lukas Timmermann <linux@timmermann.space>, 
  Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
  Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
- Alexandre Marquet <tb@a-marquet.fr>
+ Alexandre Marquet <tb@a-marquet.fr>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=2092;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3404;
  i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=nbzd+h+D38+/Ukqu1E04TLGxH4FDZlpz3jf35F2/KIY=;
- b=YviGzJNa3TZOrBm3zUaS+XdmUyE7XDVeZdI7W81ESU1lbdp+swoKnNrOKdUXjtC/5mU6B1umd
- /WKapv0lYOFAe9Q5PBhm0gUi6oDSLwaAwUjeVGv+hUTsnlr4OQlkec5
+ bh=0Z+R+nkOPc/CAhriP1wyNpnQD4IUHKLcZnhLfampdNk=;
+ b=GfCxS2xwXlDOzs/Uc0SUl9f6rGlGn1yF2gMoTOT5G6dUU65og2STBhwFf/frj9J9xILuxwNYW
+ T1cQBFBhqi/C9MQG900LEG0eQb6hKetNkrew/4248mmSdaoNWUIG9sn
 X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
  pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
 X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with auth_id=1334
@@ -119,58 +121,97 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexandre Marquet <tb@a-marquet.fr>
 
-Add an entry for the eDP SEC LTL101DL02-002 panel used in
-google-manta.
+Current functions exynos_dp_poweron()/exynos_dp_poweroff(), that
+supposedly powers on/off the device, actually only enable the encoder
+clock. This causes issues where poweron() calls fail silently in
+analogix_dp_probe(), leading in some cases to a state where the encoder
+is never enabled but the rest of the driver assumes that it is.
 
-Delays were matched from the code of the downstream kernel that shipped
-with the device, which waits:
- - at least 500ms before toggling the power-on GPIO: matched to
-   .unprepare.
- - 200ms after toggling the power-on GPIO: matched to .hpd_absent.
- - 97ms before toggling the backlight power-on GPIO: matched to .enable.
-
-Raw EDID dump:
-
-00 ff ff ff ff ff ff 00 4c a3 0f 9c 00 00 00 00
-05 0e 01 03 80 21 19 78 0a 87 fe 98 57 51 8c 27
-21 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-01 01 01 01 01 01 14 69 00 a0 a0 40 2e 60 30 20
-36 00 1e d6 10 00 00 19 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9e
+This commit fixes the issue by moving the code enabling/disabling
+encoder clocks from the analogix DP bridge platform data, to the DRM
+encoder funcs struct (exynos_dp_encoder_helper_funcs).
 
 Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- drivers/gpu/drm/panel/panel-edp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/exynos/exynos_dp.c | 40 +++++++++++++-------------------------
+ 1 file changed, 13 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index 9aab41dbc304e..66bef06f2c5e3 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -1850,6 +1850,12 @@ static const struct panel_delay delay_200_500_e80_pu100 = {
- 	.pre_unprepare = 100,
+diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
+index 4db7400c8a232..e6c43bd0018ea 100644
+--- a/drivers/gpu/drm/exynos/exynos_dp.c
++++ b/drivers/gpu/drm/exynos/exynos_dp.c
+@@ -43,39 +43,27 @@ struct exynos_dp_device {
+ 	struct analogix_dp_plat_data plat_data;
  };
  
-+static const struct panel_delay delay_200_500_e97 = {
-+	.hpd_absent = 200,
-+	.unprepare = 500,
-+	.enable = 97,
-+};
-+
- static const struct panel_delay delay_200_500_e200 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
-@@ -2185,6 +2191,8 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('L', 'G', 'D', 0x0779, &delay_200_500_e200_d200, "LP129WT332166"),
- 	EDP_PANEL_ENTRY('L', 'G', 'D', 0x07fe, &delay_200_500_e200_d200, "LP116WHA-SPB1"),
+-static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
+-				bool enable)
+-{
+-	struct exynos_dp_device *dp = to_dp(plat_data);
+-	struct drm_encoder *encoder = &dp->encoder;
+-
+-	if (!encoder->crtc)
+-		return -EPERM;
+-
+-	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
+-
+-	return 0;
+-}
+-
+-static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
++static void exynos_dp_mode_set(struct drm_encoder *encoder,
++			       struct drm_display_mode *mode,
++			       struct drm_display_mode *adjusted_mode)
+ {
+-	return exynos_dp_crtc_clock_enable(plat_data, true);
+ }
  
-+	EDP_PANEL_ENTRY('S', 'E', 'C', 0x9c0f, &delay_200_500_e97, "LTL101DL02-002"),
-+
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1511, &delay_200_500_e50, "LQ140M1JW48"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1523, &delay_80_500_e50, "LQ140M1JW46"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x153a, &delay_200_500_e50, "LQ140T1JH01"),
+-static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
++static void exynos_dp_crtc_clock_enable(struct drm_encoder *encoder,
++					bool enable)
+ {
+-	return exynos_dp_crtc_clock_enable(plat_data, false);
++	if (encoder->crtc)
++		exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
+ }
+ 
+-static void exynos_dp_mode_set(struct drm_encoder *encoder,
+-			       struct drm_display_mode *mode,
+-			       struct drm_display_mode *adjusted_mode)
++static void exynos_dp_enable(struct drm_encoder *encoder)
+ {
++	exynos_dp_crtc_clock_enable(encoder, true);
+ }
+ 
+-static void exynos_dp_nop(struct drm_encoder *encoder)
++static void exynos_dp_disable(struct drm_encoder *encoder)
+ {
+-	/* do nothing */
++	exynos_dp_crtc_clock_enable(encoder, false);
+ }
+ 
+ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+@@ -84,8 +72,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+ 
+ static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
+ 	.mode_set = exynos_dp_mode_set,
+-	.enable = exynos_dp_nop,
+-	.disable = exynos_dp_nop,
++	.enable = exynos_dp_enable,
++	.disable = exynos_dp_disable,
+ };
+ 
+ static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
+@@ -170,8 +158,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
+ 
+ 	/* The remote port can be either a panel or a bridge */
+ 	dp->plat_data.dev_type = EXYNOS_DP;
+-	dp->plat_data.power_on = exynos_dp_poweron;
+-	dp->plat_data.power_off = exynos_dp_poweroff;
+ 	dp->plat_data.ops = &exynos_dp_ops;
+ 
+ 	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
 
 -- 
 2.43.0
