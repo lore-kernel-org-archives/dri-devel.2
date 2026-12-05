@@ -2,42 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8516C606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 07:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978D5606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 08:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGNaVoyP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYkOg3zm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB4F110E0F7;
-	Sat,  5 Dec 2026 07:31:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 868E310E0F7
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 07:31:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3CD07453E6;
- Sat,  5 Dec 2026 07:31:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB861F0092B;
- Sat,  5 Dec 2026 07:31:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796455896;
- bh=9eajC8hNHBeQeLVkyn5+XNtLRz/Zu3sr+oeFXFdzPig=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FGNaVoyPuNBDITzyQwtz5DKVYtFQupPVPsAOslhKgfDhW1yqe87nSKe+CJDd8/dy4
- lrqLZ4vr0k6V2aK10wuymUgXFwuOok71UwSqDPenVLyzs3mHY0OiYy5gOlbKkUa/wG
- yh0DB81cfw+Ssp3R+irSL6zPrKMMPjexDi3XxmqFFL2rO+0pUby25xottznDc9Ykjk
- o7+BGhEqvjLMV8i0isZWbc+gjOtjoX6zkTvHUgSyZ99dwbsxvK5mnJohYpwklTwAql
- XPs6ht48nGIOYxJfxCdtQhP3uz6Qx5qC8oqMINQaeZGQnm6cefemQZ3BU/ErFJDgHd
- XFCKL7AZYBHmA==
-Message-ID: <sashiko-outbox-251222@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/7] accel/rocket: Move open files off a core at unbind
-To: "Arun Iyengar" <aiyengar1990@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261205-rocket-fixes-v3-7-e5032fa408a3@gmail.com>
-References: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
- <20261205-rocket-fixes-v3-7-e5032fa408a3@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD00910E079;
+	Sat,  5 Dec 2026 08:44:20 +0000 (UTC)
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6DEDB10E079
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 08:44:14 +0000 (UTC)
+Received: by mail-dl1-f46.google.com with SMTP id
+ a92af1059eb24-1b5d5df1f13so1784050c88.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 00:44:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796460253; cv=none;
+ d=google.com; s=arc-20260327;
+ b=sYjZEXQuQ1oQsjelqE70Xh/wkSQuzdwYCIvn7KjhOex+6UaOKkuAjpw81qsGSFj4+3
+ 2dmQxtjTN299WP3vlZpGwkA3ZhWoiZhqvTmgsJTRhytAlH2RYcWTE2zNDB3fRk2Yoq4i
+ 4kwWcO3yQMPirvU2okQ/eu3YUKeUODnOKIqX9e+92o4Efb34xkC5FAM4je97nDegk1uW
+ qjLaAtbrNJdb9E3XqF/75c7kg07ywQXVBKT6oohn0viqY9l1ZR90qWdRNQdrcAtg+dvk
+ sCi07xP1epmQ8+IGBb7qHhxGtDInGVlX68aFQToRIelp2X3i1wgJ9AfRYnXEhrXdqJ+E
+ RO+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+ fh=Xc22MDgQKjlXhGV9wdpk31BfH+H2uETuDemV+7xwHBs=;
+ b=WVnT7pAD50N4R5YY98hgf5/g/8xGI//eyomfaKzhqUkIQ3wzcmRwSop/rY/RFwtJVV
+ rEAzNRWiWGRYCykqCGDsP+H3gAedyTvdd0dFORaILr8sF6SNZsJLu5O8PYB+Z0FJ7VwY
+ THLOd6rV8upe0QuQVlBqLwbR3bbjbM4yaxJ+LANEhNLL71s6/qrU5c5Tlg6R3IisCPZE
+ 2+0YzIm9mjt6evjutd92X3EMjavEsBlwmrRyaCwsCQngRMgy1hH8wKNPDw6Ne7Dujnc5
+ HWgw9t9M2mGo1XGTWRlejttWiQ9Tvs67ZwUjm7Q1kkslrzrHBr9jQ0nRNsEysvf7XNEm
+ s3LA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796460253; x=1797065053; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+ b=gYkOg3zmHIXhleOmHqINMg6aIv79UcWCKuIA2v3VOKcqu8580BM1PgOfc+IUi5TPtv
+ TyAXcy+qfbQ/LVOKnsrNijjCtjAXFIaiob/+7IZCXkxlcdA7YEoWdnDyKHfVERftDvW4
+ lPNxbzwDVkRFn225hlIMZCOx21TFyVwbiTDCgZaqN7mXAGjmEca3sc7OYDKy451v/Eu4
+ aP5ZtMoYXEuXXhjdh+mTb9sQt77IEMBvXJu6R0mJgmge4BRzPka/zpRf3WnLW9FfEuoN
+ vBdk6gYXjB6tg2GVhv7yWD3ELocZsxs/EooDd0+0SAgJ8Cd2mzVv0d1WRp1/zqMHYFd+
+ 8ZyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796460253; x=1797065053;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+ b=xQ7kFBATDazDv02fOeAhAuK3QmZ7N/MypxvkzTDyZ2s3cdPs16JWClNyEZRwLGCRlQ
+ F6vsXQ34zLN0V8KwPqOknTsPX8Ih6rUmAxsA5is/yQ0MZrS7CXN+QGIbpry4OZQb7cOr
+ iHG+DD1d+rp0UbnzPqugbt/8zM2r9pzby9VJB0RkznHdeGUNUQQlIKry9Yj4iK3m7lFw
+ Zs0/Yzd6v28RLhaftUgknBFSVBmjBySKQFdJY7x25D6mm4obV3vf4fv+BMOQJR8zNBV9
+ 5yop3R+UiVjIgW/68K/CLPBk3JGkojAHeTwHVXut4OyLSUPbKVHt+jdnR09HgOfLV9R+
+ xetA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG2TGFoaKMSYUyU5Jm2dVSKABiWs88aIRtWWSFtaWb/d3MS0hY2VczOznH/zZ/y9rNl1G8RRJJKu34=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHL4RecRerOWKMAntJ57/teJRQ1E9TVNoVQqWvR4HJ5BsqIYKO+
+ /I+VBNTW5eLOb+FiDCURJecMI/E+hghhm/twJZpWNW++VmfFsPcbIjGs7vCv5b+OlkSP375BBAm
+ byJtIvtMFTuWGxhVuZjiufphj4dbMS7XpRQ==
+X-Gm-Gg: AZFdTZcEuPtlbSYr/pMuuIhyX+4ny3JQW2PzxU4tUCqvAxRKny//4l/Jo6q04RRRdiN
+ I/VySEBRchFRWVgBgHrU29Vw9Rcezt87Iv/Vi55Xwgx+3x8Iei7o8EX//5MgXOD41f8F8SuUC71
+ gHtt5HJnj345ItKMbxIEP5e0W6DQOThLSw5OmpzPaGAu7Tzh9GwticsWrbQg3tKJxug8qrKzBGm
+ Scyf7kHtx7nixnKo47gFdGJkBPl9FeIts4ASKYWxwI5mooTOr8OzMY0/FgLPLdJgLIs3Kt23slb
+ mWYJs8ekrOq9YTbbxP2T6ZpU0bUv/fkO6pnHSYOpcgJQAafRNQxMtPtDJ0gOz8PGudA2oTP8CNQ
+ y8vxJQylc4+b6Oqb6kLoIDczx3szGVYnrceuxCzI0T8MS61TXqGGkU2QCsASe5J7n+SxEMvTTWf
+ Ia4QIkkQjsTwtfykmI6RWYiJxz9DPsqw==
+X-Received: by 2002:a05:7301:10c7:b0:387:4c27:ccf4 with SMTP id
+ 5a478bee46e88-38751fe211cmr6070567eec.4.1796460253322; Sat, 05 Dec 2026
+ 00:44:13 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261204060605.20688-1-clamor95@gmail.com>
+ <20261204060605.20688-5-clamor95@gmail.com>
+ <sashiko-outbox-249205@kernel.org>
+In-Reply-To: <sashiko-outbox-249205@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sat, 5 Dec 2026 10:44:02 +0200
+X-Gm-Features: Aa3M54obz-GemfAjNUW0ccutuA1bCu_vYYLX1NLNIYqntBYy7rEpCjB_QKe2-CM
+Message-ID: <CAPVz0n2noF_zfce5VEF3iDcQEZkP=cxCSGSi+1TgdgsH_GCaUQ@mail.gmail.com>
+Subject: Re: [PATCH v8 4/4] mfd: aat2870: Add support for VIN and IN-LDO power
+ supplies
+To: lee@kernel.org
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:31:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,185 +103,86 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] accel/rocket: race in rocket_job_entity_init() exposes unready
-  probing cores
-- [High] accel/rocket: UAF in drm_sched_entity_kill_jobs_work() on
-  killed entities
-- [Medium] accel/rocket: rocket_job_reinit_entities() stalls all files
-  under sched_lock
---
+=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:19=
+ <sashiko-bot@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mfd: aat2870: combines MFD and regulator supply changes in one
+>   commit
+> --
+>
+> commit 2458ac83db273f6f53662923eee50f2fd8a3f3f6
+> Author: Svyatoslav Ryhel <clamor95@gmail.com>
+>
+> mfd: aat2870: Add support for VIN and IN-LDO power supplies
+>
+> This commit enables the vin supply in the AAT2870 MFD core driver and
+> wires up the in-ldo supply for the AAT2870 LDO regulators.
+>
+> > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> > index f5409dd91efb3..9017960ee73b1 100644
+> > --- a/drivers/mfd/aat2870-core.c
+> > +++ b/drivers/mfd/aat2870-core.c
+>
+> [ ... ]
+>
+> > @@ -307,6 +308,10 @@ static int aat2870_i2c_probe(struct i2c_client *cl=
+ient)
+> >
+> >       aat2870->reg_cache =3D aat2870_regs;
+> >
+> > +     ret =3D devm_regulator_get_enable(&client->dev, "vin");
+> > +     if (ret)
+> > +             return dev_err_probe(&client->dev, ret, "Failed to enable=
+ regulator\n");
+> > +
+> >       aat2870->en_pin =3D devm_gpiod_get_optional(&client->dev, "enable=
+",
+> >                                                 GPIOD_OUT_HIGH);
+> >       if (IS_ERR(aat2870->en_pin))
+> > diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/=
+aat2870-regulator.c
+> > index c2d67f99498e5..aea9a5526a110 100644
+> > --- a/drivers/regulator/aat2870-regulator.c
+> > +++ b/drivers/regulator/aat2870-regulator.c
+> > @@ -105,6 +105,7 @@ static const unsigned int aat2870_ldo_voltages[] =
+=3D {
+> >  #define AAT2870_LDO(ids, match, vsel, vmask) {               \
+> >       .name =3D #ids,                                   \
+> >       .of_match =3D (match),                            \
+> > +     .supply_name =3D "in-ldo",                        \
+> >       .id =3D AAT2870_ID_##ids,                         \
+> >       .n_voltages =3D ARRAY_SIZE(aat2870_ldo_voltages), \
+> >       .volt_table =3D aat2870_ldo_voltages,             \
+>
+> [Severity: Low]
+> As reported by Lee Jones on v7 [1], should this commit be split into
+> separate MFD and regulator patches?
+>
+> The vin-supply lookup in aat2870_i2c_probe() and the in-ldo .supply_name
+> entry in AAT2870_LDO have no build or functional dependency on each
+> other.
+>
+> Even though the regulator hunk depends on commit "mfd: aat2870: Convert
+> to use OF bindings", splitting them lets the MFD and regulator
+> maintainers review and take the changes independently.
+>
+> [1] https://lore.kernel.org/r/20261126124719.GJ38590@joneslee-macbookpro.=
+roam.internal
+>
 
-commit 37e3f5c25d668bb6f35862e014c225d955407863
-Author: Arun Iyengar <aiyengar1990@gmail.com>
+As I have answered in v7 this patch cannot be applied cleanly without
+patch 3 of this series. So there is no point in splitting it into 2.
 
-accel/rocket: Move open files off a core at unbind
-
-This commit tracks open files on rdev->files and rebuilds their DRM schedul=
-er
-entities on core bind and unbind so entities do not stay on a freed run que=
-ue.
-It also switches rdev->cores and rdev->sched_lock to drmm_* allocations so
-files closed after the last core unbinds can still access them.
-
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 53f0751d7a1ec..7ad593984d3aa 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-
-[ ... ]
-
-> @@ -520,6 +525,62 @@ static irqreturn_t rocket_job_irq_handler(int irq, v=
-oid *data)
->  	return IRQ_WAKE_THREAD;
->  }
-> =20
-> +/* Build the entity on the cores that are up. Called with sched_lock hel=
-d. */
-> +static int rocket_job_entity_init(struct rocket_file_priv *rocket_priv)
-> +{
-> +	struct rocket_device *rdev =3D rocket_priv->rdev;
-> +	unsigned int core, n =3D 0;
-> +	int ret;
-> +
-> +	for (core =3D 0; core < rdev->max_cores; core++) {
-> +		struct rocket_core *c =3D &rdev->cores[core];
-> +
-> +		if (!READ_ONCE(c->removing) && drm_sched_wqueue_ready(&c->sched))
-> +			rocket_priv->scheds[n++] =3D &c->sched;
-> +	}
-
-[Severity: High]
-Can rocket_job_entity_init() expose a probing core before rocket_core_init()
-has finished setting up runtime PM and hardware state?
-
-rocket_open() drops rocket_cores_lock before calling rocket_job_open(), whi=
-le
-rocket_probe() runs rocket_core_init() without holding rdev->sched_lock.
-Because rocket_job_init() calls drm_sched_init() before pm_runtime_enable(),
-pm_runtime_resume_and_get(), and the VERSION register reads, a concurrently
-opened file can pick up the half-initialized core:
-
-CPU0 (rocket_probe)             CPU1 (rocket_open)
-rocket_core_init()
-  rocket_job_init()
-    drm_sched_init()
-      sched->ready =3D true
-                                rocket_job_open()
-                                  rocket_job_entity_init()
-                                    adds probing core to scheds
-                                rocket_job_run()
-                                  pm_runtime_resume_and_get() <-- -EACCES
-  pm_runtime_enable()
-
-In addition, core->removing and sched->ready are written with plain stores =
-in
-rocket_job_init() and drm_sched_init() and read via drm_sched_wqueue_ready()
-with no shared lock or release/acquire ordering.  On weakly ordered ARM64
-(RK3588), drm_sched_entity_init() can observe sched->ready before
-sched->sched_rq is visible, leaving entity->rq NULL or uninitialized and
-risking a NULL pointer dereference in drm_sched_job_arm().
-
-Marking a core schedulable under rdev->sched_lock only after
-rocket_core_init() finishes runtime PM and hardware initialization would
-close both races.
-
-[ ... ]
-
-> +void rocket_job_reinit_entities(struct rocket_device *rdev)
-> +{
-> +	struct rocket_file_priv *rocket_priv;
-> +
-> +	guard(mutex)(&rdev->sched_lock);
-> +
-> +	list_for_each_entry(rocket_priv, &rdev->files, node) {
-> +		guard(mutex)(&rocket_priv->entity_lock);
-> +
-> +		if (rocket_priv->closed)
-> +			continue;
-> +
-> +		if (rocket_priv->num_scheds) {
-> +			drm_sched_entity_destroy(&rocket_priv->sched_entity);
-> +			rocket_priv->num_scheds =3D 0;
-> +
-> +			/* Close waits only for last_job_fence: no second job on the NPU */
-> +			if (rocket_priv->last_job_fence)
-> +				dma_fence_wait(rocket_priv->last_job_fence, false);
-> +		}
-
-[Severity: High]
-Can asynchronous killed-job cleanup in drm_sched_entity_kill_jobs_work()
-use-after-free rdev->cores and rdev after the last core unbinds and the file
-closes?
-
-When drm_sched_entity_flush() returns early with jobs still queued (for
-example on SIGKILL in rocket_job_reinit_entities(), or after its 1-second
-timeout in rocket_job_close()), drm_sched_entity_fini() calls
-drm_sched_entity_kill(), which schedules drm_sched_entity_kill_jobs_work() =
-on
-system_wq.  Neither rocket_job_reinit_entities(), rocket_job_close(), nor
-drm_sched_fini() waits for that work because last_job_fence is only updated
-in rocket_job_run() and never covers killed queued jobs, and queued jobs do
-not hold a drm_dev_get() or module reference:
-
-CPU0 (unbind / close)             kworker (system_wq)
-rocket_job_close()
-  drm_sched_entity_destroy()
-    drm_sched_entity_flush()
-      /* times out or SIGKILL */
-    drm_sched_entity_kill()
-      schedule_work(&job->work)
-  dma_fence_wait(last_job_fence)
-drm_release() -> drm_dev_put()
-  drm_managed_release()
-    kfree(rdev->cores)
-    kfree(rdev)
-                                  drm_sched_entity_kill_jobs_work()
-                                    job->sched->ops->free_job(job)
-                                      <-- use-after-free
-
-Separately, if a core bind or partial unbind task receives SIGKILL while
-rocket_job_reinit_entities() is in wait_event_killable() inside
-drm_sched_entity_flush(), drm_sched_entity_fini() kills queued jobs belongi=
-ng
-to unrelated healthy clients with -ESRCH.
-
-> +
-> +		rocket_job_entity_init(rocket_priv);
-> +	}
-> +}
-
-[Severity: Medium]
-Does holding rdev->sched_lock across drm_sched_entity_destroy() and
-uninterruptible dma_fence_wait() for every open file cause unnecessary glob=
-al
-stalls on core bind and partial unbind?
-
-rocket_job_reinit_entities() drains and rebuilds every file's entity
-sequentially under rdev->sched_lock (and rocket_cores_lock) even on core
-bind, where no run queue is being freed, and for entities running on healthy
-cores during a single-core unbind.  While rdev->sched_lock is held,
-concurrent rocket_job_push() callers block on it while already holding their
-BO dma_resv locks, starving healthy NPU cores and stalling other dma_resv
-lockers as well as rocket_open() and rocket_job_close().
-
-Calling drm_sched_entity_modify_sched() under rdev->sched_lock would update
-entity->sched_list in place on bind and for entities on healthy cores during
-partial unbind, reserving drm_sched_entity_destroy() only for entities
-assigned to the removing core (or when no cores remain).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-rocket-fix=
-es-v3-0-e5032fa408a3@gmail.com?part=3D7
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.20=
+688-1-clamor95@gmail.com?part=3D4
