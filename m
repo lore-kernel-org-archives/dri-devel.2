@@ -2,97 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7034606A32F
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 08:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496C0606A322
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 09:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nAvSbBDt
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GR/2gYgP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 64A1110E0CD;
-	Sat,  5 Dec 2026 08:47:04 +0000 (UTC)
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
- [74.125.82.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C2A110E0CD
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 08:46:58 +0000 (UTC)
-Received: by mail-dy1-f173.google.com with SMTP id
- 5a478bee46e88-386c71feeeaso2208176eec.0
- for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 00:46:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460417; cv=none;
- d=google.com; s=arc-20260327;
- b=jVnu94v09NdcDq3FkyK/+nVuVHEQgVe1IHz4miYf0+w9zRwwpL1+w9Tl6H5ExqCigP
- GXO1NL2ae0biycG+0I5TzdtXqakGUaLw1YtlWIGm7JvBdIxA27TgUL1v5tEIZsobv51Y
- s9F+kXhZpI9zzBinoZ6trXXhd00k8lKkyKxMVJaI3PlmpdFcpDKWk2CMsX9FyAnuTEtC
- qea8EltOZDekyA/+ww9mOgjTCZNbePrLC/wGdlURaiCWOZVIVrrDllU5zLMgnjj3tVN/
- sGDUQK5o1aD1hNwSlxitNC/dSKJweiiGbNVpN8FmRsbR8jv463J4Kv2wqwE7hu2xKuwh
- kq3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
- fh=Wdc6kVdabN2V8yl/2VhIbnt3X2kGyPixJgGTeZC8XoQ=;
- b=mZ97WdPYUEYfHNEZH2FBTnterQ+Bmgq3HlMXdHlLuAkILQ61f6OLcq1KX1VkU1xI0q
- rsN7LMP+Xup1WAsfLOt8bwN1gvbW8TgEn9p5EsVA91rWPBuYMVad4aiIYH+I011SpAbL
- gtbi0ZOHeZ7tb3T20WHzd0JjNmKjArKAzHYE/PADBKndKII1ELwo/4TQiI7DJuYWaiFd
- tcjTQFt+8ARk8HVBf8o/wcOBuNfGuyKsP1Aan1YFmG9XIX+eP5Ouz1Cr6fQykolApuKN
- vHPGv9uNT0lsvAQCEi/YNdKmRwb3VTOhtKgApZ6Iig46skduJwy7vMtdTGlEenGEqwN1
- kIJw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796460417; x=1797065217; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
- b=nAvSbBDtBFzLyH/EZ9JkS/fSgx72c98lvhTKNiNFW46Ni7TKYjcsEkfBFsksQwaJdd
- vp4K5ItuvUIW5nbMyAzowq4ubsg+rv7qso0MKPJZkmZ/Jxs3r3AlQH34pMn0VvunjafJ
- XWhEbin+WIjdMIz7gzVI64vmLI/05wkIQvGV7HyR2+Ot7v/ESB06xe3BOSPqE6H0+WDM
- OGS0V/BBSbk9x4GQ7UmN4ZPVAE7RNyr2AB+4my0NIl5EgCnhgGg6RvYtX9IHOV44xtKl
- B94rWpTVVlgf5Sy7LRH4R1qP4u0W/09UurbnvD+U93aY2Tv5UM5hKRuJBbSrOPlDSLgL
- jSqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796460417; x=1797065217;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
- b=iVQW+wdWVaqZwuyCIs7cQ6phNBua5Het6ABct6Zu8ClOQI30q8tHVJ4bFTEm+7w8Cw
- 3t4Z1S/D+5SPSYl9SLlYeXzVgLyHZLfaBeqyYKc5L0INHlIBpQOkkZH60pW0dGh5bBaE
- /MpTQ2pYi8oBZZ4p1DgvgEbIAsqRZavkOTMhZSQaC1SAaSQdH6g3dmG61rjGn3IHpLHm
- aI1On9Wto45i+JhMoFJf7fHipl06lBV9tUz0Q6r4VvzNgq4Rx53E5h+Ssz/J0cE2kdaa
- qa+SZRUfOZUcRLItJaEDxKCSfja2PisbPz4ywwPxgf9WdAFGFEJ/PNN41xyPvpJEPaU4
- WfVA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHRVEfpCNPidvkdTZr00yuCd2vWE2rwIvQ85vQdNQtQCReYaTxhBo936+jsy3zY3qp5NPbk6jV8nqI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEGln7lyPq60nHNSEzPVNFcswoCO1qk8ZLtu05VY+r1tNKcolg/
- AY20qVmivqtLWGBLGLG3KeIFoo1hPRccgVh533tKui8YA74Ya9WpuuZWbOrT969nSp8FCVTen58
- MsyFyVjfJBdLa7mtZpbyYjqn1wd0On7Q=
-X-Gm-Gg: AZFdTZfU2jS1MCzAFbdgvyIqB/cn9/0Ew9ESQKyTl9xuC8CoITF2tG3eB15vlVdVaBo
- wI+b5AU2p00ApWadnVL0M1z2mxd1O4ExpqUpQcE5xyxZkkimFZ/+dx+2hiqwbeVkOgOViW9nkRi
- 7yw4BPQSPDh06w/Zdu/lL/QiHofs9mJMylkmjkRlfz1e7OPk8or7017mFwNvuRyPRylLMal2gx+
- N7ZlYbCQ4GKvHPA7pL1dPf8KCcIA5Fo92nL9KHF6LGSG3tZ23nLKN98KoNDAAxfYN9W7hMFFU63
- MCwBbspC5gzmhCpMIf048fsiNtOlwxWtjDbUtZX60b0rwkKboIq/Hbe8PK3nTF5pdbTZmxvsw0x
- a3s71U5oxe78Its0pJAEwXNvVnyKgZqGgWzrCecIhB0AoWDd5dpdE70qyh8jLPmAs2HIQnzGi/V
- rjCZQoN8dT4/K44MOYTyjQfYyBR/chbvwB1dOZkzCutz8Regjkrqo=
-X-Received: by 2002:a05:693c:831a:b0:383:b90a:3535 with SMTP id
- 5a478bee46e88-387521b3227mr4437025eec.24.1796460417211; Sat, 05 Dec 2026
- 00:46:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5825510E248;
+	Sat,  5 Dec 2026 09:16:23 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA82610E248
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 09:16:16 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6825441333;
+ Sat,  5 Dec 2026 09:16:16 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796462176;
+ b=h1LAsuC3jNyCNrLGo9NNb3AdVd3Ft9hTvqWBx633FJaCpjkiSIh8iQ24oVxKkYGYR+1V
+ yMsgc76PaFrjOC3H8l2uY8yZvRziAc2p7O1pp8JlmaXdVs5EUBr4FTcufs8MLvoYYAcTo
+ lb5TMfdCUSF/ldOV72wGb0A70LgO/5ywvhRsBkIEDwlRf4eFj+2m1w20GsB7v2iOcLTxw
+ ee6myiYjSZ92uIWNmJA3San8d0CZGs/S4Hd96HzOsgf8b51W2U6yBTClDikwRfPj5XzuX
+ SbpxnT+OFI4k/RAZExHMzIItwymfFVAJo4RaLcwN5MOlbVPLhw/GSy77HoYVCEcoYsw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796462176;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=60qHeoRCUbYWWGvh7ow8DiXx1cTMRiYYzsYLPYj71dg=;
+ b=fg0KoJE4fZYUdE8GprCZcikx1v+eWeaN42b1AwZv9V6TuNqf7mg2Kc+vCrYSs3pzeACA
+ Xv5VH7Cr70uOD4ugHYZcKZI976i7InrOqWhyhjTlPnb+rB0ZX9zPngdoaDj7RsrMPvN19
+ EX+fRFePPFw7YVx7M4jXYYf+eGPKcA04jgnRmSTBjDgM3zPepr3s1PT/ztI1Y6Xkj2kwF
+ 1brOhjU08d/3uwtigXXl7LDOAGCyLfswhiSlQnlL7ivmh5OnGp1LkY2qz7NXIdPXGltlI
+ J3ccz4AzVyvMsDhJGiJmTVUQnUD3FY52UmpQhHXUtJyNvjBfKnpHzOHY+dUcivlkY4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 9029B1F00A12;
+ Sat,  5 Dec 2026 09:16:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796462176;
+ bh=60qHeoRCUbYWWGvh7ow8DiXx1cTMRiYYzsYLPYj71dg=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=GR/2gYgP5Mwh1nEq9FpjUS33HtwwvhLWvIFBkmu1hKcASFOSDHEkLxCUB4p6QVwyL
+ /JAGsQ4uEZyHRiTmPM/ra2Aky+5i5e9wKUroendarvprc6djph5Ggp+qsbyH4hDh3P
+ 5ql43vsS9R6u10wc3quaRfys+cx+ynl+hF+32qZXn2RRA6Javkqdua7kpPJLfHLy/g
+ /HjL3YpoAu2xRmWyVyeFDQNuq1F06hXdU7ZVgQedldr/N632z+c7WFnLlm/tkzX4zp
+ 9+bppYlvTM6O3KaLcEsLydMj41wKzUSUvIr3lM8J8lGXUYjJtJ1DTLApxvSyYkrAEt
+ MTsTMd5F8zurg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 2198C50252;
+ Sat,  5 Dec 2026 09:16:15 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 17:16:09 +0800
+Subject: [PATCH 2/2] drm/tests: Add a gray2 partial-byte regression test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204060605.20688-1-clamor95@gmail.com>
- <20261204060605.20688-4-clamor95@gmail.com>
- <sashiko-outbox-249210@kernel.org>
-In-Reply-To: <sashiko-outbox-249210@kernel.org>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sat, 5 Dec 2026 10:46:45 +0200
-X-Gm-Features: Aa3M54pvENreVrBrLdkaycmcU5BJIPRyPRb8HVSM8shBuZ4ITC6qaSkgErojhfw
-Message-ID: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
-Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
-To: lee@kernel.org
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-patch-drm-format-helper-gray2-v1-2-af4f170ed511@gmail.com>
+References: <20261205-patch-drm-format-helper-gray2-v1-0-af4f170ed511@gmail.com>
+In-Reply-To: <20261205-patch-drm-format-helper-gray2-v1-0-af4f170ed511@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, 
+ Marcus Folkesson <marcus.folkesson@gmail.com>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796462173; l=4240;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=bh0P7IgRCjlsQx3zqYfQSS0LsfUWNFrAyNU2rrzXGcI=;
+ b=vYNqicu3mWs4+0ncsZIGNKLwHR6X2YqACRE+5xDiNP1qIDoNZPFPQH8/ceQ8j5EdmsZcm/Q5N
+ k4FLdzTP1RMAKjveciOobmIeyuDIsSgscuVq9aBXQOinKMw+eCru6i9
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,95 +95,130 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: pavee.zheng@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:26=
- <sashiko-bot@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
-> - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
->   dependency
-> --
->
-> commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
-> Author: Svyatoslav Ryhel <clamor95@gmail.com>
->
-> mfd: aat2870: Convert to use OF bindings
->
-> This commit converts the AAT2870 MFD core, regulator, and backlight drive=
-rs
-> to use Device Tree bindings and gpiod helpers, removing platform data
-> support and the MFD cell registration table.
->
-> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> > index c7ff8997beb15..889155282b82f 100644
-> > --- a/drivers/mfd/Kconfig
-> > +++ b/drivers/mfd/Kconfig
-> > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
-> >       select MFD_CORE
-> >       depends on I2C=3Dy
-> >       depends on GPIOLIB || COMPILE_TEST
-> > -     depends on GPIOLIB_LEGACY
-> >       help
-> >         If you say yes here you get support for the AAT2870.
-> >         This driver provides common support for accessing the device,
->
-> [Severity: Low]
-> Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
-> (or OF || COMPILE_TEST)?
->
-> The driver no longer uses the MFD core API after switching to
-> devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
-> devm_of_platform_populate() compiles to a stub that unconditionally
-> returns -ENODEV, causing aat2870_i2c_probe() to always fail.
->
-> > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
-> > index 5d43fd1da96e9..f5409dd91efb3 100644
-> > --- a/drivers/mfd/aat2870-core.c
-> > +++ b/drivers/mfd/aat2870-core.c
->
-> [ ... ]
->
-> > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *c=
-lient)
->
-> [ ... ]
->
-> > +     ret =3D devm_of_platform_populate(&client->dev);
-> > +     if (ret) {
-> > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
-> > +             return dev_err_probe(&client->dev, ret, "Failed to popula=
-te cells\n");
-> >       }
->
-> [Severity: Medium]
-> Can this populate the root Device Tree node and leak child devices if
-> client->dev.of_node is NULL?
->
-> Because aat2870_i2c_driver retains .id_table, an I2C client can still bin=
-d
-> without a Device Tree node (for example via sysfs new_device).  When root
-> is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
-> and populates top-level DT nodes under &client->dev.
->
-> On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
-> NULL, leaking any devices populated during probe.  Dropping .id_table or
-> returning an error when client->dev.of_node is NULL would prevent this.
->
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-Should I drop .id_table? Since this driver was set for removal due to
-lack of in-kernel users I see no benefit in keeping .id_table. The new
-device using this driver (LG Optimus 2X P990) I am going to upstream
-relies on device tree.
+Add KUnit coverage for drm_fb_xrgb8888_to_gray2() for tails of one
+to three pixels, including scanlines shorter than one packed byte.
+Check the pixel order and verify that unused high bits are cleared
+in a buffer prefilled with 0xff.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.20=
-688-1-clamor95@gmail.com?part=3D3
+Cover the default pitch and a padded destination pitch with a clipped
+color source. The expected bytes check BT.601 conversion with nonzero
+X bytes, and include the row padding. Check a trailing guard byte to
+catch writes past the destination rows.
+
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+ drivers/gpu/drm/tests/drm_format_helper_test.c | 78 ++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+
+diff --git a/drivers/gpu/drm/tests/drm_format_helper_test.c b/drivers/gpu/drm/tests/drm_format_helper_test.c
+index 981dada8f3a8..043b66d5e8f1 100644
+--- a/drivers/gpu/drm/tests/drm_format_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_format_helper_test.c
+@@ -1118,6 +1118,83 @@ static void drm_test_fb_xrgb8888_to_mono(struct kunit *test)
+ 	KUNIT_EXPECT_MEMEQ(test, buf, result->expected, dst_size);
+ }
+ 
++struct convert_gray2_case {
++	const char *name;
++	struct drm_rect clip;
++	unsigned int dst_pitch;
++	u8 expected[8];
++};
++
++static const struct convert_gray2_case convert_gray2_cases[] = {
++	{
++		.name = "five_pixels",
++		.clip = DRM_RECT_INIT(0, 0, 5, 2),
++		.expected = { 0xe4, 0x03, 0x1b, 0x02 },
++	},
++	{
++		.name = "six_pixels",
++		.clip = DRM_RECT_INIT(0, 0, 6, 2),
++		.expected = { 0xe4, 0x07, 0x1b, 0x0e },
++	},
++	{
++		.name = "seven_pixels_clipped_with_padding",
++		.clip = DRM_RECT_INIT(1, 1, 7, 2),
++		.dst_pitch = 4,
++		.expected = {
++			0x86, 0x07, 0xff, 0xff,
++			0xc9, 0x36, 0xff, 0xff,
++		},
++	},
++	{
++		.name = "three_pixels",
++		.clip = DRM_RECT_INIT(2, 0, 3, 2),
++		.expected = { 0x3e, 0x21 },
++	},
++};
++
++KUNIT_ARRAY_PARAM_DESC(convert_gray2, convert_gray2_cases, name);
++
++static void drm_test_fb_xrgb8888_to_gray2(struct kunit *test)
++{
++	static const u32 xrgb8888_src[] = {
++		0x11000000, 0x22555555, 0x33aaaaaa, 0x44ffffff,
++		0x55ffffff, 0x66555555, 0x77aaaaaa, 0x88ffffff,
++
++		0x99ffffff, 0xaaaaaaaa, 0xbb555555, 0xcc000000,
++		0xddaaaaaa, 0xeeffffff, 0xff555555, 0x12000000,
++
++		0x21000000, 0x32ff0000, 0x4300ff00, 0x540000ff,
++		0x65ffff00, 0x7600ffff, 0x87ff00ff, 0x98ffffff,
++	};
++	const struct convert_gray2_case *params = test->param_value;
++	const unsigned int *dst_pitch = params->dst_pitch ? &params->dst_pitch : NULL;
++	struct drm_framebuffer fb = {
++		.format = drm_format_info(DRM_FORMAT_XRGB8888),
++		.pitches = { 8 * sizeof(xrgb8888_src[0]) },
++	};
++	struct iosys_map dst, src;
++	size_t dst_size;
++	__le32 *xrgb8888;
++	u8 *buf;
++
++	dst_size = conversion_buf_size(DRM_FORMAT_R2, params->dst_pitch, &params->clip, 0);
++	KUNIT_ASSERT_GT(test, dst_size, 0);
++	KUNIT_ASSERT_LE(test, dst_size, sizeof(params->expected));
++
++	buf = kunit_kmalloc(test, dst_size + 1, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, buf);
++	memset(buf, 0xff, dst_size + 1);
++	iosys_map_set_vaddr(&dst, buf);
++
++	xrgb8888 = cpubuf_to_le32(test, xrgb8888_src, ARRAY_SIZE(xrgb8888_src));
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, xrgb8888);
++	iosys_map_set_vaddr(&src, xrgb8888);
++
++	drm_fb_xrgb8888_to_gray2(&dst, dst_pitch, &src, &fb, &params->clip, &fmtcnv_state);
++	KUNIT_EXPECT_MEMEQ(test, buf, params->expected, dst_size);
++	KUNIT_EXPECT_EQ(test, buf[dst_size], 0xff);
++}
++
+ static void drm_test_fb_swab(struct kunit *test)
+ {
+ 	const struct convert_xrgb8888_case *params = test->param_value;
+@@ -1720,6 +1797,7 @@ static struct kunit_case drm_format_helper_test_cases[] = {
+ 	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_xrgb2101010, convert_xrgb8888_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_argb2101010, convert_xrgb8888_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_mono, convert_xrgb8888_gen_params),
++	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_gray2, convert_gray2_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_fb_swab, convert_xrgb8888_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_xbgr8888, convert_xrgb8888_gen_params),
+ 	KUNIT_CASE_PARAM(drm_test_fb_xrgb8888_to_abgr8888, convert_xrgb8888_gen_params),
+
+-- 
+Git-157)
+
+
