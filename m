@@ -2,73 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2D7606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB87606A330
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFlwXe9k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJXwRbjL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD25D10E2C1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB5C910E30F;
 	Sat,  5 Dec 2026 23:44:53 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A73810E2C1
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3290210E30F
  for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CE93640965;
- Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 15BE24024F;
+ Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796514287;
- b=c5etz7njOCwW9euFFVocBHM9aCJztSMGfggVmtM+MVNvydxTWKny4KuzJe1fGzTfaA4M
- Fm/9c5idx8HSG8xdKBfm4Ziro9yXKjnwsjTSrQ+6sYgbUWvbq9+cAKCHFD+8dfjfW8UXc
- V9amFmjKSkooqykQMjo4w0HmJJVKfWtKMiLxHB74tlmxzDAijI78rm8dt+BdOH4F/VHnh
- KeheupKOdK5GwkU8NKoyqVTfJdka9+FsQV0k4Axt2gNuqPA1xAxBF//8Gf2icE+cCEQez
- uOvQFw31QZsRsNQ+l2nac8+rMxyr/DlbQ1r4MUiQyUu1biI6LfAOFBZMfFed2P/f3GA==
+ t=1796514288;
+ b=izQiAAoAHYbu9HYdOzTKrWBEyAnp9jivQEFlYFMsjEjXBZaD7DmmJBKCddB2MmBMXqK/
+ 85JgiFGI/m0BOGbYkHos47ZKIzKqN5TEA6KvwkuH09nlS3Bp98V4DEEj3Wa1SLlRhEYvA
+ GHXk43vgXXC9dVJHxJSYqmlDNlnCWnWMTSv+DqtRMFUqAOYuRVXBAt8SpKMlEr5BAnmZo
+ +lDl4ndYG7tU9F4xy2xUnyKJ7ZUZ10P0Z9tlPRHx5dAni1EHJsag/gCv5LgViAOzARub3
+ FmxPBWpv0FxjY/lcKOV0ZbVaMW6zFSmrJ8loxq6Dzo500JFklkQAUfYh2at77Sdr/tg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796514287;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
- b=GMOGUEaKiReWkqAKTK+cthGjwB0AMWH/niZyOeAlSCkDaoksUfC9rhiNQdEmI8BFAWW3
- 9XDuGF2DDVkqpdkWik8WLouDKKXQNULZGtiOH8z3mNDz7+7D/FDNiEtWursdxxHJ4rD8j
- avo6hZmtDKb9+r2BS7Yab6JNfzO7dfOnVY6s+v5ejsVoxsMSonDkKYNkZBmwN+GaEo25r
- f0p2dIneBXqLNR04Xv8DsQI2Gogc2Iyns+K4+xf7hOFSXTc251etiuywkOdpIqIG5TST2
- qmL1bJqv72FqFevfMC8GP68KmQF0jo+B+Gz9e7mKAYPl5qA+iOcQ8VET4R6O6OVV/JQ==
+ c=relaxed/relaxed; t=1796514288;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=ckF8DTVDWCYSXipYvXkBPHznDBVPxONXGmy03wVtL0k=;
+ b=fzIZWz7KoTiFzne5IY+lgEpbf8DyzQ249oNivJ+8Njqp1lRM7oQ1jrFcRtb6YdnvtdJp
+ 9pViNP+qDq5KKVQwHVJvm9KYerlKviOZZYCsTxJhlwkbDrzovN+gHNqStH0r2HdWH+E5y
+ fMpSoVzUFE9pBSNlkbUigM3rXwI7qFWrnSCb3GZKf4n65pjA+lsoscxRJ0RJJI3p3ZNcZ
+ 2lMCD/5ef6Tg8wo4cCOIAd06jG87CyPZ1Ufa5r1xj/D4aEmFUoEVe5yJta7xjVC0jaY4V
+ VsHo+QSBdvXbhxOHo25PDV/tX2B6fP2El6/9Jm8/aIB4w/4wl8piAxix/X00Vm4rMow==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 087AF1F00936;
+ by smtp.kernel.org (Postfix) with ESMTPS id 32EB01F00A07;
  Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796514287;
- bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=SFlwXe9kNb0kg3b/FyIdcgZq8l7QIdGhiA0PN1aKf9/vfgBhtq0U66ehGIKHNAmgD
- S+xsTIF4d6oHtGuRTuQMfEyQbJQSX3FTN/OAQvxH2UssL3/ryPg+MX3wXaKh/4uLxw
- go7zXQBt6Vs1m/xoLUR+om5W/Ibf9Xu2gFZsVxqe2p4R6wMQw2kHP3ZZutW/vP8cP4
- i4965as/2Hz/Sh3lYfS8x9aqWucXW0BDeDxiGvWzPlIDoEYhQTU6NpGPlLohK4bhyu
- +NBnJpAdiRdl5e0bYc8aau3MXB3K0HTG6cJEP7AO+4eZEwlD0QrK+f4dtbAJB00oLX
- n+wBUmdnQak8w==
+ bh=ckF8DTVDWCYSXipYvXkBPHznDBVPxONXGmy03wVtL0k=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=VJXwRbjLhy4n+wdl9bF4hansb7Nj07nyheGi5H9El/Hb5Ya7k5hySFqxdCeTBpnJB
+ hr56qR86N4w/SQp7cXs4Av7ECTpkM9uohqfm+HT4A2xrZd0ybUAjMt4CaxoIC9FR9l
+ O+mPSHK3Mdntx06ZeXP9hlIl+NFNtuHbzNpwR0t+gk+EuOAc7ec6iz8oa5u3toVN1X
+ HmQJdZrYghRopsPMpK8UJOwa1ZwUO1aBMTh6NoTmUjjNL8jtTe3Z2BgQclYVibTPHN
+ 0Ps8wpsuFujdHo0eL9ydSFgWkjFY0UPKaV8HJ6JXc6UmUBJxusDOaL68S9JQAOm/LG
+ lwIsmJpF2tWdw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 587CC50505;
+ by lkml.kernel.org (Postfix) with ESMTP id AFBED504EF;
  Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
 From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Subject: [PATCH v2 0/4] DRM Google Nexus 10 display support
-Date: Sun, 06 Dec 2026 00:44:24 +0100
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
+Date: Sun, 06 Dec 2026 00:44:25 +0100
+Subject: [PATCH v2 1/4] drm/bridge: analogix_dp: deassert DP_PHY_PD on
+ power-on for exynos
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANihFGsC/32NSw6CMBQAr0K69pl+RNSV9zAs+nmVmlC0H4Ih3
- N2CcetyksnMTCIGh5FcqpkEHF10gy/AdxXRnfR3BGcKE075kVEuwIQeehc1eJwS9NInCTJPKkd
- oVK2oNWdJxYmUwDOgddMWv7Vfjlk9UKe1uBqdi2kI7+0+stX7jZp/o5EBBSEPtRba1oKZqyxCe
- GVMextIuyzLBz4XDIXZAAAA
-X-Change-ID: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-1-390b739ce0db@a-marquet.fr>
+References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
+In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
@@ -90,18 +87,18 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Lukas Timmermann <linux@timmermann.space>, 
  Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
  Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
- Alexandre Marquet <tb@a-marquet.fr>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
+ Alexandre Marquet <tb@a-marquet.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3280;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=4232;
  i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=+ke+DSmnAtJkPa5efhciC6JxLVWkxsZilovEyOAN6LQ=;
- b=+/I1efluoiQ+ix7AnMlui1bKPDUDhB7jMAMltXdNl2qT/e4KarzV1l8oHdGItnQV3eO9db2Gl
- WTgY17pPgR9AO5APJlIySJmIR9ooNn8SIUtJHPxjDWnaHa2DsrHgIzg
+ bh=bD7m+8/88W0ylJMwSYgBfk9AUDi1B73KFNs1iIkHE/M=;
+ b=poE+k34f9vAPaUhJtP/DacYymZo2j/lS3of223Wfr8t5cLERzLP+ftp/xmixYcYpxAFVNsOsv
+ 5g7uPQAkBBrAulKBPPTFwCzoMOeT1VrrrKhklTF0uylLjtry5dWb9a8
 X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
  pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
 X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with auth_id=1334
 X-Original-From: Alexandre Marquet <tb@a-marquet.fr>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,81 +118,142 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series proposes to add an entry in panel_edp for the panel used in
-the Google Nexus 10, as well as two modifications in analogix_dp and
-exynos_dp, which allow to effectively enable the use of DP AUX channel
-on the platform.
+From: Alexandre Marquet <tb@a-marquet.fr>
+
+On exynos platforms at least, calling
+analogix_dp_set_analog_power_down() to power on (with enable=false)
+AUX_BLOCK or CH[0-3] currently produces no effect, unless the function
+is first called to power on everything (by setting block to POWER_ALL or
+ANALOG_TOTAL). The reason for this is that DP_PHY_PD being asserted
+(which is its default state) renders every other register bit
+ineffective.
+
+This is particularly an issue for DP AUX channel initialization, that
+tends to happen before anything else (e.g., to request EDID), and thus,
+before anything has any chance to request a power on of the whole analog
+section of the chip.
+
+This commit allows analogix_dp_set_analog_power_down() to power on any
+block, by deasserting DP_PHY_PD if needed. Care is also taken to release
+the bandgap power-down bit DP_INC_BG, as appropriate, on power-on.
 
 Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
 ---
-This is v2 of the series submitted on 2026-10-27 [2], containing only
-the DRM patches (analogix_dp, exynos_dp, panel_edp) that were separated
-from the original display support series [1].
+ drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c | 84 +++++++++++++----------
+ 1 file changed, 46 insertions(+), 38 deletions(-)
 
-Changes in v2:
-- PATCH 1/4: Release DP_INC_BG if needed, and make sure not to change
-  the current behaviour of analogix_dp_set_analog_power_down() when
-  called with ANALOG_TOTAL.
-- PATCH 2/4: Fix typos in commit message, better description of the
-  changes.
-- PATCH 3/4 (new): put the various panel_delay in panel_edp in lexical
-  order
-- PATCH 4/4 (was 3/3 in v1): - Fix typo in the commit message.
-			     - Add and use a new panel_delay
-			       delay_200_500_e97.
-			     - Document the source and reasoning for the
-			       display timings in the commit message
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+index c1344a3f013ab..894be581a3902 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+@@ -245,6 +245,47 @@ void analogix_dp_set_pll_power_down(struct analogix_dp_device *dp, bool enable)
+ 	writel(reg, dp->reg_base + pd_addr);
+ }
+ 
++static void analogix_dp_set_aux_ch_power_down(struct analogix_dp_device *dp,
++					      u32 mask,
++					      bool enable)
++{
++	u32 reg;
++	u32 phy_pd_addr = ANALOGIX_DP_PHY_PD;
++
++	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++		phy_pd_addr = ANALOGIX_DP_PD;
++
++	reg = readl(dp->reg_base + phy_pd_addr);
++	if (enable) {
++		reg |= mask;
++	} else {
++		if (dp->plat_data && (dp->plat_data->dev_type == EXYNOS_DP)) {
++			/* Make sure to release the bandgap power-down bit */
++			if (reg & DP_INC_BG) {
++				reg |= AUX_PD | CH0_PD | CH1_PD | CH2_PD | CH3_PD;
++				writel(reg, dp->reg_base + phy_pd_addr);
++				usleep_range(10, 15);
++				reg &= ~DP_INC_BG;
++				writel(reg, dp->reg_base + phy_pd_addr);
++				usleep_range(10, 15);
++			}
++
++			/* On exynos, register AUX_PD and CH[0-3]_PD have no
++			 * effect if DP_PHY_PD is asserted. So, when powering
++			 * any of them up, we need to deassert DP_PHY_PD first.
++			 */
++			if (reg & DP_PHY_PD) {
++				reg |= AUX_PD | CH0_PD | CH1_PD | CH2_PD | CH3_PD;
++				reg &= ~DP_PHY_PD;
++			}
++		}
++
++		reg &= ~mask;
++	}
++
++	writel(reg, dp->reg_base + phy_pd_addr);
++}
++
+ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
+ 				       enum analog_power_block block,
+ 				       bool enable)
+@@ -263,52 +304,19 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
+ 		else
+ 			mask = AUX_PD;
+ 
+-		reg = readl(dp->reg_base + phy_pd_addr);
+-		if (enable)
+-			reg |= mask;
+-		else
+-			reg &= ~mask;
+-		writel(reg, dp->reg_base + phy_pd_addr);
++		analogix_dp_set_aux_ch_power_down(dp, mask, enable);
+ 		break;
+ 	case CH0_BLOCK:
+-		mask = CH0_PD;
+-		reg = readl(dp->reg_base + phy_pd_addr);
+-
+-		if (enable)
+-			reg |= mask;
+-		else
+-			reg &= ~mask;
+-		writel(reg, dp->reg_base + phy_pd_addr);
++		analogix_dp_set_aux_ch_power_down(dp, CH0_PD, enable);
+ 		break;
+ 	case CH1_BLOCK:
+-		mask = CH1_PD;
+-		reg = readl(dp->reg_base + phy_pd_addr);
+-
+-		if (enable)
+-			reg |= mask;
+-		else
+-			reg &= ~mask;
+-		writel(reg, dp->reg_base + phy_pd_addr);
++		analogix_dp_set_aux_ch_power_down(dp, CH1_PD, enable);
+ 		break;
+ 	case CH2_BLOCK:
+-		mask = CH2_PD;
+-		reg = readl(dp->reg_base + phy_pd_addr);
+-
+-		if (enable)
+-			reg |= mask;
+-		else
+-			reg &= ~mask;
+-		writel(reg, dp->reg_base + phy_pd_addr);
++		analogix_dp_set_aux_ch_power_down(dp, CH2_PD, enable);
+ 		break;
+ 	case CH3_BLOCK:
+-		mask = CH3_PD;
+-		reg = readl(dp->reg_base + phy_pd_addr);
+-
+-		if (enable)
+-			reg |= mask;
+-		else
+-			reg &= ~mask;
+-		writel(reg, dp->reg_base + phy_pd_addr);
++		analogix_dp_set_aux_ch_power_down(dp, CH3_PD, enable);
+ 		break;
+ 	case ANALOG_TOTAL:
+ 		/*
 
-Please note that a functionally equivalent (and better described)
-version of PATCH 2/4 can be found in [3].
-
-[1] https://lore.kernel.org/all/20260423-manta-display-v1-0-196f80c5673a@timmermann.space/
-[2] https://patch.msgid.link/20261027-drm-misc-next-manta-auxbus-v1-0-3a45c3cf531d@a-marquet.fr
-[3] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
-
-To: Andrzej Hajda <andrzej.hajda@intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Robert Foss <rfoss@kernel.org>
-To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
-To: Jonas Karlman <jonas@kwiboo.se>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Jingoo Han <jingoohan1@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>
-To: Seung-Woo Kim <sw0312.kim@samsung.com>
-To: Kyungmin Park <kyungmin.park@samsung.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-To: Peter Griffin <peter.griffin@linaro.org>
-To: Alim Akhtar <alim.akhtar@samsung.com>
-To: Douglas Anderson <dianders@chromium.org>
-To: Jessica Zhang <jesszhan0024@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-samsung-soc@vger.kernel.org
-
----
-Alexandre Marquet (4):
-      drm/bridge: analogix_dp: deassert DP_PHY_PD on power-on for exynos
-      drm/exynos: exynos_dp: change poweron/off to encoder enable/disable
-      drm/panel-edp: put panel delays in lexical order
-      drm/panel-edp: Add SEC LTL101DL02-002 panel
-
- drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c |  84 +++++++------
- drivers/gpu/drm/exynos/exynos_dp.c                |  40 ++-----
- drivers/gpu/drm/panel/panel-edp.c                 | 138 ++++++++++++----------
- 3 files changed, 132 insertions(+), 130 deletions(-)
----
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
-change-id: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
-
-Best regards,
---  
-Alexandre Marquet <tb@a-marquet.fr>
+-- 
+2.43.0
 
 
