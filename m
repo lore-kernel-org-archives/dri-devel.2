@@ -2,211 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9516606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F4B606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=proofpoint header.b=TE1ARFox;
-	dkim=temperror header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=selector2 header.b=XPjD9abr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZyxqT/CV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A81B210FB9B;
-	Tue,  8 Dec 2026 15:43:16 +0000 (UTC)
-X-Greylist: delayed 1437 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 12:15:15 UTC
-Received: from mx0a-0014ca01.pphosted.com (mx0b-0014ca01.pphosted.com
- [208.86.201.193])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A27DB10E686
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 12:15:15 +0000 (UTC)
-Received: from pps.filterd (m0042333.ppops.net [127.0.0.1])
- by mx0b-0014ca01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B4BHCHH2550320; Fri, 4 Dec 2026 03:50:45 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cadence.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=proofpoint;
- bh=485nm+iu/qCJlZEN9j71p1/Od9UPj/89WUHsWFbUQss=; b=TE1ARFoxLqLD
- GRKxuOziJQgkOUUJnWfADqK8ueyAKVhOC0PsPfykgisJ5WYerLxYqW3aHMzBQagQ
- 5IdnKAVMvsmFZT0aKuWCdSATnbWrzlYAgg/5u5OS/rf0JhiSFHKd/1+Vj352pumm
- +XPdHufEXj5Whfl0LNp2ZTB2VJHcdYfUPONG/VYuhjrJj6Y8SpZnbWJPk2kQ34Lv
- /cVcNqAtVQpajYzhYXdZf0gxokqvxG8GIExDj8GF/kOQbftktQ5rJFjw47TEDjQc
- hwLkaAFaiSzqWrPJrIUpnwO8St5QAtF/BlbaeUgn1YhS7WcrOU3xyuxTPr1r5TH6
- AmMYnAYu6w==
-Received: from ch4pr04cu002.outbound.protection.outlook.com
- (mail-northcentralusazon11013005.outbound.protection.outlook.com
- [40.107.201.5])
- by mx0b-0014ca01.pphosted.com (PPS) with ESMTPS id 4jbq7vjcth-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Fri, 04 Dec 2026 03:50:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DygHXe8ZfUh4IpylsaM7f0c+YUQm0HgYxcrk22SN8/bCFuG/dWaU9XpWHJDf2LrGR0Fq5Yxmm9EmhAQGckyHOT4q3+O3ijy7aGd39oj91GRVG8lrX7DQeMF8dgZLrRvlnZ1hc508vLQ7/K2/g2dmxfvGg6p1oCyOydAJseNRi5GpP5NoLjvKg340pam486HPaM/k8bIJE7t+CtO0QfZlsHIS2x5+5RAqqKpaB94sJmyZjGXdEW3a3LB4sKjtpK4wvSczMi/cQztKfANllpz6LG+8q36UNf9oCIvYurvBpdZpIlQMv59d+DhTEQ7H6VkJ8eDP65c/CjACi6ASsXxLxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=485nm+iu/qCJlZEN9j71p1/Od9UPj/89WUHsWFbUQss=;
- b=cMlZ8cwmT2C/xQEQVjErKKeebPxZdxjVBg0By1NwVR5mGIfyON/9FDUHS2kh8ubrvl0PEI/7js9pMPFd5UUCENIEQWHlEtdWfx3ZReHkcpAcElim534xSJnVUwMCX/rzsBVjA9X7uMUYcA7mTCDUtQyyvkc42jtrydsBj8vuXx0hvfCYI/ars+IdgDTz4johFL+oL7LUjb5J3WozMsuinJAkUtfwLvJ/tUG6JLlYdf5rgEQJYS2+M8y6aZHGMQYvI6ZH+9Lef3OlUyR43KNXEuo7ID+xBPiUr84wtXmufvRhLhb0upoaWpj4cVuMpZW7EDOqElTANvGiGI/8n1O5UA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=cadence.com; dmarc=pass action=none header.from=cadence.com;
- dkim=pass header.d=cadence.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cadence.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=485nm+iu/qCJlZEN9j71p1/Od9UPj/89WUHsWFbUQss=;
- b=XPjD9abrE9JKDOF/ALjZ6Ibk+hjcRxEqWuh1nkakt6yl52GVMEFJ64Ok64PKhXxUbszR9PX4SejuBY2d3xFmIwlOs6xxlDHWI1q8ekJW+iGwqoHly+kfAUXRCQ5N9kCJHJWkcZmSiARfBcfy6iDRHvfee6jEC3FmpvCXhZw4Hq7CUZ0eZ9HOQ7HcHIoM0CqblyXJiocKQ8tPJiRsWfctIsfmmN6666NNYJgIBUVo8VY7D1q1ZXCafRej4OcJfWHBruQy++1JHyh8LwPFocNoV30+gyAh6FVn8mMYuctxNVupyJkSbhkAWOXM8W66cIN+AXxyh5jWNV3pOCXTkvIGXQ==
-Received: from DS0PR07MB11686.namprd07.prod.outlook.com (2603:10b6:8:28e::5)
- by IA4PR07MB11457.namprd07.prod.outlook.com (2603:10b6:208:557::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 11:50:42 +0000
-Received: from DS0PR07MB11686.namprd07.prod.outlook.com
- ([fe80::1b48:3f69:7c6a:413e]) by DS0PR07MB11686.namprd07.prod.outlook.com
- ([fe80::1b48:3f69:7c6a:413e%4]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 11:50:41 +0000
-From: Swapnil Kashinath Jakhade <sjakhade@cadence.com>
-To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
- Vignesh Raghavendra <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>, Neil
- Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>
-CC: "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>, Chintan
- Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?utf-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>, Tawfik Bayouk
- <tawfik.bayouk@mobileye.com>, Vladimir Kondratiev
- <vladimir.kondratiev@mobileye.com>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
- <devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linux-phy@lists.infradead.org"
- <linux-phy@lists.infradead.org>,
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>, Milind Parab
- <mparab@cadence.com>
-Subject: RE: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register
- address
-Thread-Topic: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register
- address
-Thread-Index: AQHdgm80+XpkJHeSU0yn30ORFHlwhbdMua9g
-Date: Fri, 4 Dec 2026 11:50:41 +0000
-Message-ID: <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-6-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-6-0b493387347b@bootlin.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-dg-rorf: true
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cadence.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS0PR07MB11686:EE_|IA4PR07MB11457:EE_
-x-ms-office365-filtering-correlation-id: bc0998cb-0d62-445d-1283-08df51fcd2b9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|7416014|376014|18002099003|22082099003|921020|261026140227099003|38070700021|10067099003|56012099006|261028144727099003|261022075727099003|261026121527099003|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261009223027099003|4143699003|11063799006|6133799003;
-x-microsoft-antispam-message-info: U9xomr9akAx08gerUqhmKAJcKn3DFTbevUw/RPvaajEM4kQBsJGHh8/i+ckGTVgQ11CQs6wNBK7+DehuhdwsFteHfxKm2bbVh6AL5+B7X18k8idA8nYlZYPVfcrm+Iq4mtjvNzrF+9JvSlOPdk0UhOmlt4f0QZwv1YXE+U4a+26jWYoqb8VTOdzipTiI5efQ+kY938FFSc1NAahtCX1Rknj4Z/TrQAWCbURRW3LJZ3bjP5JZqdLiyC9wr2V3G48fsMHW94ZzIuLB7w6mKFJgYUkvVeQ6sJvm5ajjViVZYFOBnipGgpzPLZDHxrporNgF2mCvGs5uddtYqLHq1CCNu83+XpJlH5L/Gs4JnOdI6GsklyEtvcZmnngxn4sAfOKuwAk0z3KqddxzHB12ggTrKGbQxzab990ra48Fqus83wxXSR99OOQAe+r0Ytyn+vYg9fqOro00P9TJ+uPoiFUpf3iqFZTM6oTsRmUQnNILocikBqaO2hqWl/qqNKtzoK+wYjCP67LeKARp3D6Rh/lBT8CNhWpMIp8lw2oKAohqXkB7lvP3AcG9kxLcfw96FPUBxNV+nIrHuOSyqzejGysrINcpUjDwU0kkgdxJoRz5rFGjY7XxZDZEQIU6kF6X/tvAphsB+A2/G2+utyqYBOwHzNDTcp5/Yu4E9UslyX9TXzL60BIbC0/asrepsEhakUw3mKklFs7SaCIO+DAhegP7B9amzVryB2n3k5oYvfmkfNOrBZbkdRJylMQ/1RbF6Wzo
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR07MB11686.namprd07.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(18002099003)(22082099003)(921020)(261026140227099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?ZHNzZWUwaUtaV210Q2JrRXR4UDRzdHlaN2JzRWNzZTBGVWpVaHFNQzRaZHJx?=
- =?utf-8?B?TDhjalNtMllXZTFiQzQ4VzdodnVkdTFHb0ZNM2hFd3RNTHFBZ0VYNWpKc21x?=
- =?utf-8?B?VmpWRUZJcndIWi9lMnFlZ3gzY0FBZ05xMHA4TllSOEVuUjlVaTRoMTdJai9F?=
- =?utf-8?B?emtkZlEyKzczVkpRYjFveklxaklubmV1RHpXZm8vMzFBSTlvclR1N3dBL1Vn?=
- =?utf-8?B?R3R0ZEJ4R2loTWdlanduTzlIZnc4TXRxT2JKV051c0k3RHo1QVdyRHMrVW9Y?=
- =?utf-8?B?VGJCaFZuZ3hlanlvTzVlRjY1RVF2cCtqSXVMYkMra29JNTBiekJIRjJzMWlW?=
- =?utf-8?B?RkgzSXd3WW8xWjg2cnJHbXAvMFNIUDhkcEM3YzhrRzYwU1ppa1Z1L1ZpWWNS?=
- =?utf-8?B?U3NyNGM2SnprTURLV0U3bzQ4YzZRZ0dmUDI0bWtWYTFhRVBpd0FBUktmYVM3?=
- =?utf-8?B?OW9FM2lpOXVMT244emwwR3p6STd3R1RhRE9ha3RMd2RiU1pKUXJ3YXBHektD?=
- =?utf-8?B?dC82OFJ5Z3FHcjJqMllzeUFEbHpMZUQ4clY2cEJvZG53RFpWdUlRcmtGYndk?=
- =?utf-8?B?QnRwV21OZXJmcUVWallBbmcwQ0h2ZnFmcnhRcGxxY3RNYUhnMk1SOGV6TFJx?=
- =?utf-8?B?OHBxRHd2eXlHVVJ5T0hQTXA0T1hYb25sSXlBeVgyaGFITHZYWXd4dXcvSk56?=
- =?utf-8?B?OTRJR3BPeGdZeWVidTIzWk5zT2huM0VhbUVGZHNSQTlsWEl3TlpOL1VESmlk?=
- =?utf-8?B?Q3l4aWRMNHA4UGNNTHliTlkzSk4xdDdFQWI1RHVXUmNQcnBSMEYySjVCQUlV?=
- =?utf-8?B?V1FwaWF5R0F3QjdKME54NmRqL3FFVnVMSHF3MlNYU2N4NENHdnFQVFh4SkQz?=
- =?utf-8?B?ZnVWWDdOblNmSHpYSVlJb0gyREhBSlQ4M2g2OWF1a1VOSUN6Uko4cnpsRXE0?=
- =?utf-8?B?UkNtWW5DbUFJZ3EzUGFnTjlVVzlZazk2M1dMRk5KejN4M05mTzRQSThzbE1I?=
- =?utf-8?B?bEJjOHpCVEh3aDBrMTJQMm1YYVJuN0xWb3lWOXkwRTNVMU81Vk1QTS9uMDhi?=
- =?utf-8?B?NWJ0UC9QK1VVNkNDK0FPaCtKdmdjY29RLzFQUWRCRTBHc2VJa05pdENKT0h2?=
- =?utf-8?B?N0RRWmU3bWhWYWxjSnJEbnppVGtNQmFTRENzaUlTaUtxcVMzQUZ1SWFNcTBn?=
- =?utf-8?B?aW1jT0pRd0lCWUtBK0drUjdIRlIwbGZoOEp2cGJEMzgxT2JCbERhcUpRK2pt?=
- =?utf-8?B?T09sZXBIVy9IcUxJNFFTMTBNdFBCY0thSzhFaXpjVmpoZzhUZWlHY3VYcktC?=
- =?utf-8?B?M3hEMGZ2TzVBOE5zYnRCYUl5RkxtSVJnYWJmSndIOXluUDdZUk8vUHA1dklY?=
- =?utf-8?B?UE9XZmZXQ1dGckdCdWx6OGN6S2tmTWFvcDk4TU9Tb1JsUzF0QU1YVlVmV3V6?=
- =?utf-8?B?WHo0TUtPTXBCdE1TMnA2OGNjTEpTZEI1MjhEOHgwTXFHUEUwS2UwZ1ZWODFw?=
- =?utf-8?B?TTA4NkIrcjQwcnBoZEVsYWVhS2MxRGhzSnlDeHBmdjI2T0xMVWdlaDUwcExu?=
- =?utf-8?B?Um8xSU0zME12SkFOZVpSYzZmREtmZzRXR2NzRHZrQ09XRCtIK2dUUmdrNDAx?=
- =?utf-8?B?Zm1SNVYwSjZQU1pRUzJnQXhSZTJoVVZ3ZjJkL1BXUE9tVEdKbUtpYVF3dDdj?=
- =?utf-8?B?R1VRVkxPOUNGbzJtcGRIRHM2YWROZ3VBVnJoZ1dDYjJ1dUVLRzF6R0JYcW43?=
- =?utf-8?B?cEI1U3RDM2lRKzJOSzZrdkIyMDlHREt6bE1VV1NNL1IyQmZmNXdjT0cwUGc3?=
- =?utf-8?B?aklCdjlWRGt3OXpCc3phZlBFR0lPL2czRVoxZEZyS2V2SmV4UTV2VzJGR0l2?=
- =?utf-8?B?ZWRjcHdDaGJFQjVnUW5LQkloalo2ZjNQMS9aVi9OdVZoRGlHdlRjV2xtZzRI?=
- =?utf-8?B?UFBNNHA3NXptZTJDd0psUStKZ2U5L3VzY05MVStrdzd1aXljSk4vYjBtb0M0?=
- =?utf-8?B?dDFaMHJ0dTE0ellyajZRRmY0T1FiQk9oME1taU1hTXQ0MVBQZERic2RaL1Rq?=
- =?utf-8?B?QTMxVUcyWkhoOFNFRldLY3ZrdzBaMCtXOW40UkgrNEZDNHl4SnU4bnFiOVVu?=
- =?utf-8?B?SFNZVkhZVTc4TUViRUlySVJyMUhJWGE0S01lazRjSHA0YlNMb2dud1NZVHAx?=
- =?utf-8?B?akdzWmsvVXJMT0MwNVg4OWs5cnlqT3dQS3A0Z2xRcDNkdzA1RHVRSTVLSVhw?=
- =?utf-8?B?aHg4RFNvK2lNOUdlREkwWDNxVXhra3Y2dEoyTWREYWNYOTh0cEV4U25aVUlO?=
- =?utf-8?B?ZWNkZUVDdW1WYU91VUdEUWcxaUFjakc3V0F0VjJKRStSY0FtdDN6dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6304A10FBB0;
+	Tue,  8 Dec 2026 15:43:22 +0000 (UTC)
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
+ [209.85.221.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 760E4113224
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 00:51:39 +0000 (UTC)
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4b52fcb410dso1786563f8f.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 16:51:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796431898; x=1797036698; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=MGwwbOT7YTrh6MJNaWOzVU8UCnkZNq6P3AHqrzXOneY=;
+ b=ZyxqT/CVDxc0PmFY7v7LtNcpdsDkzwVkWn0jzr6n1+RU7AKrB8+gpu+pWxyAecCsc7
+ /2GtNMTvExTUHBUJx9irfaQTLfqhVlgpbfSCTbOSnBS7KEgUktnfgWNo7YnyK42PwRdP
+ PCo3PxMpayPLeJPVbCqz6dfq0bkicgJK9Eq2YdTwgDyBNQBwubNsTl06ZHKI7iOZTESh
+ yhkmTJhYiUIXE3CqrsXjB5rZSA29UD0rQB6bmkxq5aG+FDnpWD6++ARfsGRzwFuzUF4K
+ HsFCsF62/15J2YV+HxOhEQrJprAKOfIrtakY8QE65CnKaNKmch9worKw1BSbDjQcN9rE
+ ON1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796431898; x=1797036698;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=MGwwbOT7YTrh6MJNaWOzVU8UCnkZNq6P3AHqrzXOneY=;
+ b=g8m4BpYIDjNJg7kez/dPObcCl5mVrgGz9Rviq+Y+cXoyUy1DaGMC/O83HGnJVnLIRM
+ hWFEJcdX77W6xmRieVG++yVjnTLl9dRzHrCUWd9SJoIE200+bArcmnwndOcnxZeunA02
+ uD1neOc4IK1IkZgNb7YVQAQ0n/d3PDn3htnc233Un7pz6XznXYAAxPBvn+GVvObQnraR
+ n5SdOIflgu3bsFgzCs+9gTKi8h5nhkqFpIxmZv7eUpR7mLFNSeUuLWUwBSkdQmpHjuXY
+ 9UGGnT0FmpfzmZ/9xFD5RciEJrc3aWWAkHIPMose7KXsZo8B7FnuzGA9J5CrqCSeJkc+
+ DXuA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEccRtfCkBfDdm78kmnT1s7jbL+ftJoxShsKf1dFW+KkGKoiScHH9E6tw4a/QRAeHZ+pQn6dD1zSA0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFI4So1WXprm0SJU3k3eZzBrjN4A9007ILXnifqd3MvJ8DklsGL
+ Ng7pUYGOmdsM0xXPSQGGKQ4yJXAdWGWE2uvbvEMFzNoFZhyjNTK78yK+
+X-Gm-Gg: AZFdTZe2gV4apoJ1JxCPpSDyCf6tswP0iRMmZrvYxtphw5P025rClANU8FPR4kORk4s
+ 2oiDdLOsjuZk3S31kZ+GFZ2jWTLU8lHVW8sUYnf+K0UZ0hZsh05Oipb1O6Kv3K99dVOdBMiS1IX
+ PyywChaN1wKQdNW/dhi2ZwY7nNYhUmz+KloyP2vUv/I+tW3a9/fQs9SFSkc/+iAARa0tzxfbmKX
+ nzmKermO0r9auDhC7re/7Hktc+H9y86nzxudUjgAaJCyksQT7r983y2HRWagRxL070znz9fmYth
+ Mzt0MWsX/isW+JkL5HQSl+sKF+hvWLAREDsxShrxjJzwyZplP1GBL35u/mBxJBpK5kcqbt3zOKR
+ Rknzjfeq+oLguhDb5EHq/IYjOiCC23EOitjuQcElJcrd33QetdYXsF9umQtCjOXL9iKrwygkkMH
+ +HvGZFHYgiNhS3mM+axzAQDZrnfQVj3Ai5MzveVQT6ytLWF0QscABVhz/4fZtFbQi0pIUdJdo2E
+ 64Sd3mxjs1q1eL+vxbsoDZ6M4mCEoNTeV34sGylTj45qGBGkzbRDW/5/BW6B+P9ftoo8g68uUf6
+ 2r+TU3oBXaftIH5obUuP7ce+fDq6mGiLu8KEN+7aM6N7gaKqOQi2AIbGg5zG4BK887Rj6fx+9jv
+ SCfryYaAb/9WWQlEtB5sJs14xth7e7do2TKZMUJlVBULW/7qWgdrfuFHvtOgrunWzVYoJmWTpm9
+ d+BJ4=
+X-Received: by 2002:a05:6000:144f:b0:492:aff5:da4d with SMTP id
+ ffacd0b85a97d-4cf48b3d190mr15042937f8f.7.1796431897698; 
+ Fri, 04 Dec 2026 16:51:37 -0800 (PST)
+Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 16:51:37 -0800 (PST)
+From: Luka Panio <lukapanio@gmail.com>
+To: lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com
+Cc: pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, andreas@kemnade.info,
+ dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Luka Panio <lukapanio@gmail.com>
+Subject: [PATCH v2 4/6] backlight: aw99706: Introduce per-chip data
+Date: Sat,  5 Dec 2026 01:51:16 +0100
+Message-ID: <20261205005118.884885-5-lukapanio@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: IS8Ee4UPh/qFsFsKS5osNNB6AZXu+/4ojb70e9NApmU8YEu4tkJ5oGdWx7bKxQL0l37MNa2Xx+jydYMoDgAmENppqm6FIRP2M+J5zvMWp1VQqEvu9DwvljZQC0j46e1T60LCStQhj9wYyTcFMoibbg8q5t9rAwy2PdMDsuvEJxE/LzD6JpADB30pjPKCoWPQ8ERh5JOpTgNOiJeQCINPtTvTG36mHDScqWpnybj+0/Fn2NJzunbj2IYyJkONIvf8/qoAGeV/UKM2Rtp2eZN5qEoUBi5n/K5RzHsrrjr7kMDvHXnPCp/A/rfK5tG/3r5Wzrjdt8WCbJWgchRYKDmwSw==
-X-OriginatorOrg: cadence.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR07MB11686.namprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc0998cb-0d62-445d-1283-08df51fcd2b9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 11:50:41.8332 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: d36035c5-6ce6-4662-a3dc-e762e61ae4c9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: rFdQLnpf4wppmlSvNZuTvHhzUxDZMLJjbBjDIioGr58I4veoBZD/890GUW+TOdIRPtsLxzyNaXzag4HoDiJZZceKPwNjHhwoNOgsiqpM06M=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR07MB11457
-X-Authority-Analysis: v=2.4 cv=Vte2kO2n c=1 sm=1 tr=0 ts=6b12a914 cx=c_pps
- a=RM5EPw/H4l4S9ahloXzS7w==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=Zpq2whiEiuAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=W8fx6O4W8wtO2w6lYej3:22 a=tuMieXAyK57eGGFK7xkD:22 a=P-IC7800AAAA:8
- a=sozttTNsAAAA:8 a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=KKAkSRfTAAAA:8
- a=P1BnusSwAAAA:8 a=pGLkceISAAAA:8 a=Br2UW1UjAAAA:8 a=JvO64EORAAAA:8
- a=JfrnYn6hAAAA:8 a=e5mUnYsNAAAA:8 a=8lwiPiskH3H4erhxRKsA:9 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22 a=cvBusfyB2V15izCimMoJ:22 a=D0XLA9XvdZm18NrgonBM:22
- a=WmXOPjafLNExVIMTj843:22 a=Qz6KxWHdQ2_aS5WpiCfK:22 a=1CNFftbPRP8L7MoqJWF3:22
- a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-GUID: GJd0P7mvy6aEAGsVRSpdD1uU42GETWs3
-X-Proofpoint-ORIG-GUID: GJd0P7mvy6aEAGsVRSpdD1uU42GETWs3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NyBTYWx0ZWRfX3upMuAoMmfRk
- 61n47qz89yO/jlbG9gAJG0xhw9YuHES9sbPwra/Pu5KgtLA3UXoUXsgIc4oMfGxXkdQeTaj7fuf
- WuaBoLJYINL0hBeB6ERU1ic8Z5jmM9yC0SIvf5ZYB0MEduseuQaL3n4ERR37+Zca806XdWyk5Eg
- geY1bTaa99xZW6YFL0jqiG1ptvwSrGrV3XDlDGoy/nG8reO1OtXJ6ef6PDGihrWqvfXVRUPyz0q
- xXOebY1f9M4uXE5kc55heku1khhaKDx26ls1AQCrp+Ll/l2cKv4U7oYzaLPPir/zhIFCtDR0xGH
- r5r1T7bWAjf7+s9aoECWuV7n5U+9pL2hImruZ+pSKX+NQ3+BVxP3cDktArsaUslNNTVQR5RXdAH
- v7mPOt8gQOKuOofBI7RDiYtxe3VKA533u2fdAdIUdzUG93GeMymYGfVv7Actm7xELwT/A61K1zb
- 3PCzIgN91Cz8h8X/gwQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NyBTYWx0ZWRfX7okK6tm5lSiC
- np73Qlss8c60Q/6rIWKH8YVlHUULCpQlKUn5t+YiG352YmClFk40nq+XyAT8Iwb1GG0820zlAyA
- XZkxy5ySINCiHJt3k/ZLzrT3cMZ5e/9w95SLkLTaQFp4JKhkfi0T
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_check_notspam policy=outbound_check
- score=0 malwarescore=0 suspectscore=0 spamscore=0 priorityscore=1501
- adultscore=0 bulkscore=0 clxscore=1011 impostorscore=0 phishscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040047
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -220,73 +95,394 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQmVuamFtaW4sDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQmVu
-amFtaW4gUm9iaW4gPGJlbmphbWluLnJvYmluQGJvb3RsaW4uY29tPg0KPiBTZW50OiBXZWRuZXNk
-YXksIERlY2VtYmVyIDIsIDIwMjYgODozOSBQTQ0KPiBUbzogTmlzaGFudGggTWVub24gPG5tQHRp
-LmNvbT47IFZpZ25lc2ggUmFnaGF2ZW5kcmEgPHZpZ25lc2hyQHRpLmNvbT47DQo+IFRlcm8gS3Jp
-c3RvIDxrcmlzdG9Aa2VybmVsLm9yZz47IFJvYiBIZXJyaW5nIDxyb2JoQGtlcm5lbC5vcmc+OyBL
-cnp5c3p0b2YNCj4gS296bG93c2tpIDxrcnprK2R0QGtlcm5lbC5vcmc+OyBDb25vciBEb29sZXkg
-PGNvbm9yK2R0QGtlcm5lbC5vcmc+Ow0KPiBTaWRkaGFydGggVmFkYXBhbGxpIDxzLXZhZGFwYWxs
-aUB0aS5jb20+OyBBbmRyZXcgRGF2aXMgPGFmZEB0aS5jb20+OyBBbmRyemVqDQo+IEhhamRhIDxh
-bmRyemVqLmhhamRhQGludGVsLmNvbT47IE5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0Bs
-aW5hcm8ub3JnPjsNCj4gUm9iZXJ0IEZvc3MgPHJmb3NzQGtlcm5lbC5vcmc+OyBMYXVyZW50IFBp
-bmNoYXJ0DQo+IDxMYXVyZW50LnBpbmNoYXJ0QGlkZWFzb25ib2FyZC5jb20+OyBKb25hcyBLYXJs
-bWFuIDxqb25hc0Brd2lib28uc2U+Ow0KPiBKZXJuZWogU2tyYWJlYyA8amVybmVqLnNrcmFiZWNA
-Z21haWwuY29tPjsgTHVjYSBDZXJlc29saQ0KPiA8bHVjYS5jZXJlc29saUBib290bGluLmNvbT47
-IE1hYXJ0ZW4gTGFua2hvcnN0DQo+IDxtYWFydGVuLmxhbmtob3JzdEBsaW51eC5pbnRlbC5jb20+
-OyBNYXhpbWUgUmlwYXJkIDxtcmlwYXJkQGtlcm5lbC5vcmc+Ow0KPiBUaG9tYXMgWmltbWVybWFu
-biA8dHppbW1lcm1hbm5Ac3VzZS5kZT47IERhdmlkIEFpcmxpZQ0KPiA8YWlybGllZEBnbWFpbC5j
-b20+OyBTaW1vbmEgVmV0dGVyIDxzaW1vbmFAZmZ3bGwuY2g+OyBWaW5vZCBLb3VsDQo+IDx2a291
-bEBrZXJuZWwub3JnPjsgTWFuaXZhbm5hbiBTYWRoYXNpdmFtIDxtYW5pQGtlcm5lbC5vcmc+OyBT
-d2FwbmlsDQo+IEthc2hpbmF0aCBKYWtoYWRlIDxzamFraGFkZUBjYWRlbmNlLmNvbT47IFl1dGkg
-QW1vbmthcg0KPiA8eWFtb25rYXJAY2FkZW5jZS5jb20+OyBQaGlsaXBwIFphYmVsIDxwLnphYmVs
-QHBlbmd1dHJvbml4LmRlPg0KPiBDYzogdGhvbWFzLnBldGF6em9uaUBib290bGluLmNvbTsgQ2hp
-bnRhbiBWYW5rYXIgPGMtdmFua2FyQHRpLmNvbT47IEFiaGFzaA0KPiBLdW1hciBKaGEgPGEta3Vt
-YXIyQHRpLmNvbT47IFRob21hcyBSaWNoYXJkDQo+IDx0aG9tYXMucmljaGFyZEBib290bGluLmNv
-bT47IEdyZWdvcnkgQ0xFTUVOVA0KPiA8Z3JlZ29yeS5jbGVtZW50QGJvb3RsaW4uY29tPjsgVGjD
-qW8gTGVicnVuIDx0aGVvLmxlYnJ1bkBib290bGluLmNvbT47DQo+IFRhd2ZpayBCYXlvdWsgPHRh
-d2Zpay5iYXlvdWtAbW9iaWxleWUuY29tPjsgVmxhZGltaXIgS29uZHJhdGlldg0KPiA8dmxhZGlt
-aXIua29uZHJhdGlldkBtb2JpbGV5ZS5jb20+OyBsaW51eC1hcm0ta2VybmVsQGxpc3RzLmluZnJh
-ZGVhZC5vcmc7DQo+IGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnOyBsaW51eC1rZXJuZWxAdmdl
-ci5rZXJuZWwub3JnOyBkcmktDQo+IGRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgbGludXgt
-cGh5QGxpc3RzLmluZnJhZGVhZC5vcmc7IEJlbmphbWluIFJvYmluDQo+IDxiZW5qYW1pbi5yb2Jp
-bkBib290bGluLmNvbT47IERtaXRyeSBHdXptYW4NCj4gPERtaXRyeS5HdXptYW5AbW9iaWxleWUu
-Y29tPjsgc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiBTdWJqZWN0OiBbUEFUQ0ggdjIgMDYvMjJd
-IHBoeTogdG9ycmVudDogZml4IGBSWF9ESUFHX05RU1RfQ1RSTGAgcmVnaXN0ZXINCj4gYWRkcmVz
-cw0KPiANCj4gRVhURVJOQUwgTUFJTA0KPiANCj4gDQo+IEZyb206IERtaXRyeSBHdXptYW4gPERt
-aXRyeS5HdXptYW5AbW9iaWxleWUuY29tPg0KPiANCj4gVGhlIGFkZHJlc3Mgb2YgcmVnaXN0ZXIg
-YFJYX0RJQUdfTlFTVF9DVFJMYCBpcyBkZWZpbmVkIGFzIDB4MDFFNS4NCj4gQWNjb3JkaW5nIHRv
-IHRoZSBkYXRhc2hlZXQsIHRoZSBjb3JyZWN0IGFkZHJlc3MgaXMgMHgwMUU2Lg0KPiANCj4gRml4
-IHRoZSByZWdpc3RlciBhZGRyZXNzIHZhbHVlIGJ5IHJlcGxhY2luZyBgMHgwMUU1YCB3aXRoIGAw
-eDAxRTZgLg0KPiANCg0KQ291bGQgeW91IHBsZWFzZSBjbGFyaWZ5IHdoaWNoIGRhdGFzaGVldCBp
-cyBiZWluZyByZWZlcmVuY2VkIGhlcmU/IFRoZSBlYXJsaWVyIHJlZ2lzdGVyDQpvZmZzZXQgaXMg
-Y29ycmVjdCAoYXMgcGVyIGNkbl9zZDA4MDFfdDE2ZmZjX3BtYXNwZWNfcjEzMF92MC4yNC5wZGYp
-IGZvciB0aGUgVG9ycmVudCAoU0QwODAxKQ0KUEhZIGltcGxlbWVudGVkIG9uIHRoZSBUMTZGRkMg
-cHJvY2VzcyBub2RlLg0KUmVnaXN0ZXIgb2Zmc2V0cyBtYXkgZGlmZmVyIHNsaWdodGx5IGFjcm9z
-cyBpbXBsZW1lbnRhdGlvbnMgYmFzZWQgb24gZGlmZmVyZW50IHByb2Nlc3Mgbm9kZXMsDQpzbywg
-dGhpcyBtYXkgbmVlZCBhIHByb3BlciBoYW5kbGluZy4NCg0KVGhhbmtzICYgcmVnYXJkcywNClN3
-YXBuaWwNCg0KPiBGaXhlczogNmJjZjNjYjMwMDM3ICgicGh5OiBjYWRlbmNlLXRvcnJlbnQ6IEFk
-ZCBzdXBwb3J0IGZvciBQSFkgbXVsdGlsaW5rDQo+IGNvbmZpZ3VyYXRpb24iKQ0KPiBDYzogc3Rh
-YmxlQHZnZXIua2VybmVsLm9yZw0KPiBTaWduZWQtb2ZmLWJ5OiBEbWl0cnkgR3V6bWFuIDxEbWl0
-cnkuR3V6bWFuQG1vYmlsZXllLmNvbT4NCj4gW0JlbmphbWluOiBDb21taXQgbWVzc2FnZSByZWZv
-cm11bGF0ZWRdDQo+IFNpZ25lZC1vZmYtYnk6IEJlbmphbWluIFJvYmluIDxiZW5qYW1pbi5yb2Jp
-bkBib290bGluLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL3BoeS9jYWRlbmNlL3BoeS1jYWRlbmNl
-LXRvcnJlbnQuYyB8IDIgKy0NCj4gIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBk
-ZWxldGlvbigtKQ0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNh
-ZGVuY2UtdG9ycmVudC5jDQo+IGIvZHJpdmVycy9waHkvY2FkZW5jZS9waHktY2FkZW5jZS10b3Jy
-ZW50LmMNCj4gaW5kZXggNDJkNjAxMDJjMGY4Li45YjNhZTczYzRkNzggMTAwNjQ0DQo+IC0tLSBh
-L2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jDQo+ICsrKyBiL2RyaXZl
-cnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jDQo+IEBAIC0yMTcsNyArMjE3LDcg
-QEANCj4gICNkZWZpbmUgUlhfRElBR19ERkVfQU1QX1RVTkVfMgkJMHgwMUUyVQ0KPiAgI2RlZmlu
-ZSBSWF9ESUFHX0RGRV9BTVBfVFVORV8zCQkweDAxRTNVDQo+ICAjZGVmaW5lIFJYX0RJQUdfUkVF
-X0RBQ19DVFJMCQkweDAxRTRVDQo+IC0jZGVmaW5lIFJYX0RJQUdfTlFTVF9DVFJMCQkweDAxRTVV
-DQo+ICsjZGVmaW5lIFJYX0RJQUdfTlFTVF9DVFJMCQkweDAxRTZVDQo+ICAjZGVmaW5lIFJYX0RJ
-QUdfU0lHREVUX1RVTkUJCTB4MDFFOFUNCj4gICNkZWZpbmUgUlhfRElBR19QSV9SQVRFCQkJMHgw
-MUY0VQ0KPiAgI2RlZmluZSBSWF9ESUFHX1BJX0NBUAkJCTB4MDFGNVUNCj4gDQo+IC0tDQo+IDIu
-NTYuMQ0KDQo=
+Move the chip specific details (register map, DT properties, chip ID,
+brightness and enable register layout, maximum brightness) into a chip
+data structure selected by the match tables. This prepares the driver
+to support other Awinic backlight controllers with a different register
+layout.
+
+Signed-off-by: Luka Panio <lukapanio@gmail.com>
+---
+ drivers/video/backlight/aw99706.c | 205 ++++++++++++++++++++----------
+ 1 file changed, 140 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
+index c6b0d0122ad6..db12ee1c979d 100644
+--- a/drivers/video/backlight/aw99706.c
++++ b/drivers/video/backlight/aw99706.c
+@@ -10,7 +10,6 @@
+  */
+ 
+ #include <linux/backlight.h>
+-#include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+@@ -36,10 +35,8 @@
+ 
+ #define AW99706_CFG3_REG			0x03
+ #define AW99706_CFG4_REG			0x04
+-#define AW99706_BRT_MSB_MASK			GENMASK(3, 0)
+ 
+ #define AW99706_CFG5_REG			0x05
+-#define AW99706_BRT_LSB_MASK			GENMASK(7, 0)
+ 
+ #define AW99706_CFG6_REG			0x06
+ #define AW99706_RAMP_CTL_MASK			GENMASK(7, 6)
+@@ -83,6 +80,9 @@ struct aw99706_dt_prop {
+ 	int (*lookup)(const struct aw99706_dt_prop *prop, u32 dt_val, u8 *val);
+ 	const u32 * const lookup_tbl;
+ 	u8 tbl_size;
++	u32 min;
++	u32 max;
++	u32 step;
+ 	u8 reg;
+ 	u8 mask;
+ 	u32 def_val;
+@@ -109,56 +109,63 @@ static int aw99706_dt_property_lookup(const struct aw99706_dt_prop *prop,
+ 	return i == prop->tbl_size ? -EINVAL : 0;
+ }
+ 
+-#define MIN_ILED_MAX	5000
+-#define MAX_ILED_MAX	50000
+-#define STEP_ILED_MAX	500
+-
+-static int
+-aw99706_dt_property_iled_max_convert(const struct aw99706_dt_prop *prop,
++static int aw99706_dt_property_range(const struct aw99706_dt_prop *prop,
+ 				     u32 dt_val, u8 *val)
+ {
+-	if (dt_val > MAX_ILED_MAX || dt_val < MIN_ILED_MAX)
++	if (dt_val > prop->max || dt_val < prop->min)
+ 		return -EINVAL;
+ 
+-	if ((dt_val - MIN_ILED_MAX) % STEP_ILED_MAX)
++	if ((dt_val - prop->min) % prop->step)
+ 		return -EINVAL;
+ 
+-	*val = (dt_val - MIN_ILED_MAX) / STEP_ILED_MAX;
++	*val = (dt_val - prop->min) / prop->step;
+ 
+ 	return 0;
+ }
+ 
+ static const struct aw99706_dt_prop aw99706_dt_props[] = {
+ 	{
+-		"awinic,dim-mode", aw99706_dt_property_lookup,
+-		NULL, 0,
+-		AW99706_CFG0_REG, AW99706_DIM_MODE_MASK, 1,
++		.name = "awinic,dim-mode",
++		.lookup = aw99706_dt_property_lookup,
++		.reg = AW99706_CFG0_REG, .mask = AW99706_DIM_MODE_MASK,
++		.def_val = 1,
+ 	},
+ 	{
+-		"awinic,sw-freq-hz", aw99706_dt_property_lookup,
+-		aw99706_sw_freq_tbl, ARRAY_SIZE(aw99706_sw_freq_tbl),
+-		AW99706_CFG1_REG, AW99706_SW_FREQ_MASK, 750000,
++		.name = "awinic,sw-freq-hz",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_sw_freq_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_sw_freq_tbl),
++		.reg = AW99706_CFG1_REG, .mask = AW99706_SW_FREQ_MASK,
++		.def_val = 750000,
+ 	},
+ 	{
+-		"awinic,sw-ilmt-microamp", aw99706_dt_property_lookup,
+-		aw99706_sw_ilmt_tbl, ARRAY_SIZE(aw99706_sw_ilmt_tbl),
+-		AW99706_CFG1_REG, AW99706_SW_ILMT_MASK, 3000000,
++		.name = "awinic,sw-ilmt-microamp",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_sw_ilmt_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_sw_ilmt_tbl),
++		.reg = AW99706_CFG1_REG, .mask = AW99706_SW_ILMT_MASK,
++		.def_val = 3000000,
+ 	},
+ 	{
+-		"awinic,iled-max-microamp", aw99706_dt_property_iled_max_convert,
+-		NULL, 0,
+-		AW99706_CFG2_REG, AW99706_ILED_MAX_MASK, 20000,
+-
++		.name = "awinic,iled-max-microamp",
++		.lookup = aw99706_dt_property_range,
++		.min = 5000, .max = 50000, .step = 500,
++		.reg = AW99706_CFG2_REG, .mask = AW99706_ILED_MAX_MASK,
++		.def_val = 20000,
+ 	},
+ 	{
+-		"awinic,uvlo-thres-microvolt", aw99706_dt_property_lookup,
+-		aw99706_ulvo_thres_tbl, ARRAY_SIZE(aw99706_ulvo_thres_tbl),
+-		AW99706_CFG2_REG, AW99706_UVLOSEL_MASK, 2200000,
++		.name = "awinic,uvlo-thres-microvolt",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_ulvo_thres_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_ulvo_thres_tbl),
++		.reg = AW99706_CFG2_REG, .mask = AW99706_UVLOSEL_MASK,
++		.def_val = 2200000,
+ 	},
+ 	{
+-		"awinic,ramp-ctl", aw99706_dt_property_lookup,
+-		NULL, 0,
+-		AW99706_CFG6_REG, AW99706_RAMP_CTL_MASK, 2,
++		.name = "awinic,ramp-ctl",
++		.lookup = aw99706_dt_property_lookup,
++		.reg = AW99706_CFG6_REG, .mask = AW99706_RAMP_CTL_MASK,
++		.def_val = 2,
+ 	}
+ };
+ 
+@@ -168,13 +175,34 @@ struct reg_init_data {
+ 	u8 val;
+ };
+ 
++#define AW99706_MAX_INIT_REGS	8
++
++struct aw99706_chip_data {
++	const char *bl_name;
++	const struct regmap_config *regmap_config;
++	const struct aw99706_dt_prop *dt_props;
++	u8 num_dt_props;
++	u8 id_reg;
++	u8 id;
++	u32 max_brightness;
++	u8 brt_msb_reg;
++	u8 brt_lsb_reg;
++	u8 brt_lsb_bits;
++	bool brt_lsb_first;
++	u8 en_reg;
++	u8 en_mask;
++	u8 en_val;
++};
++
+ struct aw99706_device {
+ 	struct i2c_client *client;
+ 	struct device *dev;
++	const struct aw99706_chip_data *chip;
+ 	struct regmap *regmap;
+ 	struct backlight_device *bl_dev;
+ 	struct gpio_desc *hwen_gpio;
+-	struct reg_init_data init_tbl[ARRAY_SIZE(aw99706_dt_props)];
++	struct reg_init_data init_tbl[AW99706_MAX_INIT_REGS];
++	unsigned int num_init;
+ 	bool bl_enable;
+ };
+ 
+@@ -239,16 +267,29 @@ static inline int aw99706_i2c_update_bits(struct aw99706_device *aw, u8 reg,
+ 	return regmap_update_bits(aw->regmap, reg, mask, val);
+ }
+ 
++static void aw99706_add_init(struct aw99706_device *aw, u8 reg, u8 mask,
++			     u8 val)
++{
++	if (WARN_ON(aw->num_init >= ARRAY_SIZE(aw->init_tbl)))
++		return;
++
++	aw->init_tbl[aw->num_init].reg = reg;
++	aw->init_tbl[aw->num_init].mask = mask;
++	aw->init_tbl[aw->num_init].val = val;
++	aw->num_init++;
++}
++
+ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 			     struct backlight_properties *bl_props)
+ {
++	const struct aw99706_chip_data *chip = aw->chip;
+ 	const struct aw99706_dt_prop *prop;
+-	u32 dt_val;
++	u32 dt_val, max_brt, brt;
+ 	int ret, i;
+ 	u8 val;
+ 
+-	for (i = 0; i < ARRAY_SIZE(aw99706_dt_props); i++) {
+-		prop = &aw99706_dt_props[i];
++	for (i = 0; i < chip->num_dt_props; i++) {
++		prop = &chip->dt_props[i];
+ 		ret = device_property_read_u32(aw->dev, prop->name, &dt_val);
+ 		if (ret < 0)
+ 			dt_val = prop->def_val;
+@@ -260,23 +301,23 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 			prop->lookup(prop, prop->def_val, &val);
+ 		}
+ 
+-		aw->init_tbl[i].reg = prop->reg;
+-		aw->init_tbl[i].mask = prop->mask;
+-		aw->init_tbl[i].val = val << __ffs(prop->mask);
++		aw99706_add_init(aw, prop->reg, prop->mask,
++				 val << __ffs(prop->mask));
+ 	}
+ 
+-	bl_props->brightness = AW99706_MAX_BRT_LVL >> 1;
+-	bl_props->max_brightness = AW99706_MAX_BRT_LVL;
+-	device_property_read_u32(aw->dev, "default-brightness",
+-				 &bl_props->brightness);
+-	device_property_read_u32(aw->dev, "max-brightness",
+-				 &bl_props->max_brightness);
++	brt = chip->max_brightness >> 1;
++	max_brt = chip->max_brightness;
++	device_property_read_u32(aw->dev, "default-brightness", &brt);
++	device_property_read_u32(aw->dev, "max-brightness", &max_brt);
++
++	if (max_brt > chip->max_brightness)
++		max_brt = chip->max_brightness;
+ 
+-	if (bl_props->max_brightness > AW99706_MAX_BRT_LVL)
+-		bl_props->max_brightness = AW99706_MAX_BRT_LVL;
++	if (brt > max_brt)
++		brt = max_brt;
+ 
+-	if (bl_props->brightness > bl_props->max_brightness)
+-		bl_props->brightness = bl_props->max_brightness;
++	bl_props->brightness = brt;
++	bl_props->max_brightness = max_brt;
+ }
+ 
+ static int aw99706_hw_init(struct aw99706_device *aw)
+@@ -285,7 +326,7 @@ static int aw99706_hw_init(struct aw99706_device *aw)
+ 
+ 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
+ 
+-	for (i = 0; i < ARRAY_SIZE(aw->init_tbl); i++) {
++	for (i = 0; i < aw->num_init; i++) {
+ 		ret = aw99706_i2c_update_bits(aw, aw->init_tbl[i].reg,
+ 					      aw->init_tbl[i].mask,
+ 					      aw->init_tbl[i].val);
+@@ -300,30 +341,45 @@ static int aw99706_hw_init(struct aw99706_device *aw)
+ 
+ static int aw99706_bl_enable(struct aw99706_device *aw, bool en)
+ {
++	const struct aw99706_chip_data *chip = aw->chip;
+ 	int ret;
+-	u8 val;
+ 
+-	val = FIELD_PREP(AW99706_BACKLIGHT_EN_MASK, en);
+-	ret = aw99706_i2c_update_bits(aw, AW99706_CFGD_REG,
+-				      AW99706_BACKLIGHT_EN_MASK, val);
++	ret = aw99706_i2c_update_bits(aw, chip->en_reg, chip->en_mask,
++				      en ? chip->en_val : 0);
+ 	if (ret)
+ 		dev_err(aw->dev, "Failed to enable backlight!\n");
+ 
+ 	return ret;
+ }
+ 
+-static int aw99706_update_brightness(struct aw99706_device *aw, u32 brt_lvl)
++static int aw99706_write_brightness(struct aw99706_device *aw, u32 brt_lvl)
+ {
+-	bool bl_enable_now = !!brt_lvl;
++	const struct aw99706_chip_data *chip = aw->chip;
++	u8 lsb = brt_lvl & GENMASK(chip->brt_lsb_bits - 1, 0);
++	u8 msb = brt_lvl >> chip->brt_lsb_bits;
+ 	int ret;
+ 
+-	ret = aw99706_i2c_write(aw, AW99706_CFG4_REG,
+-				(brt_lvl >> 8) & AW99706_BRT_MSB_MASK);
++	if (chip->brt_lsb_first) {
++		ret = aw99706_i2c_write(aw, chip->brt_lsb_reg, lsb);
++		if (ret < 0)
++			return ret;
++
++		return aw99706_i2c_write(aw, chip->brt_msb_reg, msb);
++	}
++
++	ret = aw99706_i2c_write(aw, chip->brt_msb_reg, msb);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = aw99706_i2c_write(aw, AW99706_CFG5_REG,
+-				brt_lvl & AW99706_BRT_LSB_MASK);
++	return aw99706_i2c_write(aw, chip->brt_lsb_reg, lsb);
++}
++
++static int aw99706_update_brightness(struct aw99706_device *aw, u32 brt_lvl)
++{
++	bool bl_enable_now = !!brt_lvl;
++	int ret;
++
++	ret = aw99706_write_brightness(aw, brt_lvl);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -361,7 +417,7 @@ static int aw99706_chip_id_read(struct aw99706_device *aw)
+ 	int ret;
+ 	unsigned int val;
+ 
+-	ret = aw99706_i2c_read(aw, AW99706_CHIPID_REG, &val);
++	ret = aw99706_i2c_read(aw, aw->chip->id_reg, &val);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -382,9 +438,12 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw->client = client;
+ 	aw->dev = dev;
++	aw->chip = i2c_get_match_data(client);
++	if (!aw->chip)
++		return -ENODEV;
+ 	i2c_set_clientdata(client, aw);
+ 
+-	aw->regmap = devm_regmap_init_i2c(client, &aw99706_regmap_config);
++	aw->regmap = devm_regmap_init_i2c(client, aw->chip->regmap_config);
+ 	if (IS_ERR(aw->regmap))
+ 		return dev_err_probe(dev, PTR_ERR(aw->regmap),
+ 				     "Failed to init regmap\n");
+@@ -399,7 +458,7 @@ static int aw99706_probe(struct i2c_client *client)
+ 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
+ 
+ 	ret = aw99706_chip_id_read(aw);
+-	if (ret != AW99706_ID) {
++	if (ret != aw->chip->id) {
+ 		ret = dev_err_probe(dev, -ENODEV, "Unknown chip id 0x%02x\n",
+ 				    ret);
+ 		goto err_power_off;
+@@ -414,7 +473,7 @@ static int aw99706_probe(struct i2c_client *client)
+ 	props.type = BACKLIGHT_RAW;
+ 	props.scale = BACKLIGHT_SCALE_LINEAR;
+ 
+-	bl_dev = devm_backlight_device_register(dev, "aw99706-backlight", dev,
++	bl_dev = devm_backlight_device_register(dev, aw->chip->bl_name, dev,
+ 						aw, &aw99706_bl_ops, &props);
+ 	if (IS_ERR(bl_dev)) {
+ 		ret = dev_err_probe(dev, PTR_ERR(bl_dev),
+@@ -458,14 +517,30 @@ static int aw99706_resume(struct device *dev)
+ 
+ static DEFINE_SIMPLE_DEV_PM_OPS(aw99706_pm_ops, aw99706_suspend, aw99706_resume);
+ 
++static const struct aw99706_chip_data aw99706_chip = {
++	.bl_name = "aw99706-backlight",
++	.regmap_config = &aw99706_regmap_config,
++	.dt_props = aw99706_dt_props,
++	.num_dt_props = ARRAY_SIZE(aw99706_dt_props),
++	.id_reg = AW99706_CHIPID_REG,
++	.id = AW99706_ID,
++	.max_brightness = AW99706_MAX_BRT_LVL,
++	.brt_msb_reg = AW99706_CFG4_REG,
++	.brt_lsb_reg = AW99706_CFG5_REG,
++	.brt_lsb_bits = 8,
++	.en_reg = AW99706_CFGD_REG,
++	.en_mask = AW99706_BACKLIGHT_EN_MASK,
++	.en_val = AW99706_BACKLIGHT_EN_MASK,
++};
++
+ static const struct i2c_device_id aw99706_ids[] = {
+-	{ .name = "aw99706" },
++	{ .name = "aw99706", .driver_data = (kernel_ulong_t)&aw99706_chip },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, aw99706_ids);
+ 
+ static const struct of_device_id aw99706_match_table[] = {
+-	{ .compatible = "awinic,aw99706", },
++	{ .compatible = "awinic,aw99706", .data = &aw99706_chip },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, aw99706_match_table);
+-- 
+2.55.0
+
