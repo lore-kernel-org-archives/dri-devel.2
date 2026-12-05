@@ -2,75 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13181606A322
-	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 06:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC647606A69A
+	for <dri-devel@archiver.kernel.org>; Sat,  5 Dec 2026 06:51:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2FqGreX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvdppGR6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 747FB10E3CC;
-	Sat,  5 Dec 2026 06:34:57 +0000 (UTC)
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com
- [209.85.167.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D04A810E5D4
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 06:34:51 +0000 (UTC)
-Received: by mail-oi1-f180.google.com with SMTP id
- 5614622812f47-57e47de950fso1048971b6e.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 22:34:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796452491; x=1797057291; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=6H8QeE4poUZLuHEMeWgkk18/vB9KXOI5GWZWZplw89M=;
- b=A2FqGreXuB6qeeDdIce6rbxVqKfzX8CbSJYCOxStu1zaG2XlzepUf4AxT5mu4KDyDF
- z1JSYqNlxISvNylLJdRPnEE3PtpdMgB7dRKKGXYMQaZxGHBw5VuOblv6t7fK2OFzR4jV
- vc3FkJkYmVZUS5EZYy41pwXEmw8rfRooi7y4cEdQfapylxSpEVVKAjM0BJ8yynCWN/kC
- RrHQGtztsoxGDbPprt/9SAvfYbBXIMwT9YawAxoB3OwSxqqoO7X1GI90gKPWl5+pnul1
- eTtcHBdBUCfqZRfCyltUsJ8nrojrMju5d6i9q7iNB14Kf33rKGtw+eRENW3C3XW0JYm+
- pE/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796452491; x=1797057291;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=6H8QeE4poUZLuHEMeWgkk18/vB9KXOI5GWZWZplw89M=;
- b=qzuZ08Gav2Yu5Qn83ciwHkwAFJm7HqrTD635wdr2y8dPp85VkJ8q7+FqSd+x08Mcde
- hS+q+Z5eN3KQWbSJ2ftV65KNv4qXin9dQWQ2cIiHL2eqi5XlQwpMkngXdSZeLselL5AT
- 1byVMSSa9qZoPygNshPPuLNC8dPb2b8Y23LscjN+GO5AVpM//LRV3VpiWH3mmy/pR5JO
- 2NkS7gLOVLHaelsMFjZaWfMWOAvy8DiliNV9HgfSfYB4WSRiXMaXVkoGMD/EKAdGZuAI
- Z6af5IxE/zpa14QGw8iN8hZXsNrkpyNR+nB6a5HPMM/prw9jop2aFT4FoiZOj2NHKgml
- vyfw==
-X-Gm-Message-State: APuU4Z8XVeOWGFZ+E+y/IheX/YIWRsrHnXbPs13SwyoIA6RfElQr/eCN
- 2BZA8noDNcWLd0NhbFaWNm7/P6/ukdBiDZ9YT5CAajR9J/RyBikNjat7
-X-Gm-Gg: AZFdTZdFgNVNoQIL2ld1AfXnYL1c/tP1krWqkrkB2ANksN1FS4cjDvjUeLjcX2lLm72
- Sawaf2oGpOBgaICkttjA+tyvJnWIEGp3+zt5lIdP7gLx2jCWhuTRxuRhhOWQtOcA13o8a9E2BXJ
- VxezH1e4hKG8eBm8sdkZDl2Sy3NxCmnggVFmH0ihO+xK9P3W0KLA++2TvfUA8nvbfH0bvo+oaJO
- 3rjo4fWj18tCtsDyfrJs8IJ/kXWwKHY8drKJBqgj/I6TXOx629Z9iVFp8B585ydZAclut+Qn8Gd
- I5HRed2+Bi6CI5X1LZ6a+W0frePtzglpQ0TdT9qouvrueeDp8ucQYL/LCoucsfT6GJQECrtojJs
- pNPOBuELAeeL6VUhydaoycmI436BAgkW31o23jXiZiIlU1mzrVj7aQuuSqvpDSfyzue65bP0Whx
- mFJJyEGoKngje3VNPIA1Un44ALn4MWFTLGkjay+zXHNiLpt+o6g8mYA7/pU/suU6V+6UDs+BFJh
- A7T/poJKPNRNRQH8nDbldxf68R4kDlHp7ZM47k0pzkT5qrg7okKr38Bs43qtjKpI2T3XcJfbwUm
- t36Ce8WpBd4I50QY0gOIlTSIotktoXgzd4kGxkcn7q3WLXS78Qjt+bYXA1yWZckjx0/cDwUNa1r
- jnq7r8TAgFA==
-X-Received: by 2002:a05:6808:221a:b0:572:f8ec:532d with SMTP id
- 5614622812f47-57f2073cdf9mr3956892b6e.23.1796452490993; 
- Fri, 04 Dec 2026 22:34:50 -0800 (PST)
-Received: from localhost.localdomain ([72.12.197.23])
- by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57f1f4316d6sm3281075b6e.2.2026.12.04.22.34.50
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 04 Dec 2026 22:34:50 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: igt-dev@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	tipreaditya@gmail.com
-Subject: [RFC PATCH i-g-t] tests/kms_virtio_damage: Check rotating dumb buffer
- scanout
-Date: Sat,  5 Dec 2026 01:34:46 -0500
-Message-ID: <20261205063446.57227-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id DD52110E5D4;
+	Sat,  5 Dec 2026 06:51:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D80D10E5DB
+ for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 06:51:08 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 30DE345DEB;
+ Sat,  5 Dec 2026 06:51:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796453468;
+ b=YdkAqieRhCZSSVc0Sfccw31bC0i/phMFFf+9N26m8HadMz0FKji5zsM21E0TfrSBW1Q9
+ tHaniA6nfEpWu2N0Gh4+hJhonWj9JH9v/ytUEs8JzvXcAMrg8/s30lqo5TqV969ep7V3j
+ kC6GVox91jiDAmfL4YCtsbqZVsYncRYGEiBIRpSj0K3WIanp2BEWRlA2a6SPdGeqrAxBd
+ 6cDzsYgJ3OZefA/zIn8xrjTgPzUhK8qabO8gVzcN8FPfHnoc6JVqeCn7ILxZqBf9Cnu2r
+ TxJ+N6ncSDrBgINyk8czbnUl+ji5BNdJXdaQANxaimRk6trwslJ01tPdviLxtx6Xb4w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796453468;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=rJumSuMMY0syzt5or6Ovb1UPaUp1EAggpVUMpcanAwc=;
+ b=J2QPRJcxtXHCz+CSQfIDYUPt0k3hnQMpDRBPDit75jcuCw/qAg2rRSOfYJpMSLG32BPD
+ vDZb/vT0KYaEj1+Jw/457x6xSHwWbO7wLMbxyQwYtcDnV8fYywB4Vh60GB2x4Ibnnmhaf
+ WwPWs57GH1nyWiZiCH+LRxbwuXyK4J0Nql3JOXNR0//uVkKJhDtMVEnm0MTL95M4iyQ1M
+ dq8H36+Ti18y2uK/QG57RgSBQkK5rfcykjdpUOjwJe249/EKRVhqYpj+Wfk7mo20YaS6V
+ eAPBrU3gPEjCZTAurBC3l+FC2Fa46DEp9Myuqn/ljtjUOHUda7diPUWrvvhgVfkULfQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id E8ADB1F00A12;
+ Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796453468;
+ bh=rJumSuMMY0syzt5or6Ovb1UPaUp1EAggpVUMpcanAwc=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=fvdppGR6sgqrrIC6gzI3vZoo9KE5pCkaMmgUN/9uuGMr6RbkPMm7up9tisGcc8o6D
+ J1QL/qMSLIfyKkvQdT79mzqdH83H1jzHrgFUaPgq3r2Qe7+G0ioFgs/M/TfLIbfuFK
+ umWDfSrnIsg1Ph42bd0dJlFF3SN+04kCDGJKiUoIvITej+MeQWQioQJt5vpuPUIcAI
+ ChjAWM9t1Tx2q/FF+38DI92vqeakSjThZiA9dXtaTTWDSZjG+CVZ4WfKCjQf5oRqZF
+ Wc69j3F3KGeJmyhExAKZJj+/iMQAx3B0qy+l2PXSUExYOIGKXJkAxi80iXPzwMgd/S
+ OaIvuFZVWDoGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 741D4501D9;
+ Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 06:51:08 +0000
+Subject: [PATCH v3 4/7] accel/rocket: Serialise core probe and removal
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-rocket-fixes-v3-4-e5032fa408a3@gmail.com>
+References: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
+In-Reply-To: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453465; l=4067;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=Dz0yfsou6PyN5/7iDpu87UlwZy/uUZ/e89dP7/PCwZE=;
+ b=i+BgF1dLPUr+dXPqWrJhR7B6BppggfXYVxFCy+R45MdyG+uJq3xwjhBxIcq30hVSz5kg5qRkt
+ A34CGXMK3QXDgVNartdld7pSYis8+42jAr3LiA38cfGdcHHYvpHrIqQ
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,204 +98,144 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When damage clips describe changes relative to the previous frame,
-drivers that upload each dumb buffer independently must also account
-for damage since that buffer was last displayed.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Test two- and three-buffer rotation with linear XRGB8888 dumb buffers
-and atomic page flips. Paint the complete scene into the selected guest
-buffer on each frame. Leave the damage blob unset for the initial
-modeset and submit only the latest damage clip on subsequent flips.
-Check the host scanout to catch stale pixels in the device's copy.
+Igor Paunovic posted the slot part in "accel/rocket: keep core slots
+stable across unbind and rebind" [1].
 
-Pass a bidirectional file descriptor to the test through
-IGT_VIRTIO_DAMAGE_CAPTURE_FD. The test sends one line per frame in the
-form IGT_VIRTIO_DAMAGE <frame> <width> <height>. The host-side verifier
-replies with a single '+' byte after checking the scanout against the
-expected image. Both subtests skip if no verifier is configured.
+rocket_probe() takes slot num_cores, and rocket_remove() leaves the
+slot's .dev set. Rebinding any core but the last probed one overwrites
+a bound core's slot, and find_core_for_dev() then matches the stale
+slot. rocket_open() uses cores[0].dev, which may be unbound. Two
+unbinds through sysfs can run at once and race on num_cores.
 
-OpenAI Codex assisted with test design, implementation, and validation.
+Take the first free slot, clear it at removal, open on a bound core,
+and serialise the three under a mutex.
 
-Signed-off-by: Aditya Tipre <tipreaditya@gmail.com>
-
+Link: https://lore.kernel.org/all/20260922080114.44662-5-royalnet026@gmail.com/ [1]
+Fixes: ed98261b4168 ("accel/rocket: Add a new driver for Rockchip's NPU")
+Cc: stable@vger.kernel.org
+Cc: Igor Paunovic <royalnet026@gmail.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-diff --git a/tests/kms_virtio_damage.c b/tests/kms_virtio_damage.c
-new file mode 100644
-index 0000000..8140491
---- /dev/null
-+++ b/tests/kms_virtio_damage.c
-@@ -0,0 +1,153 @@
-+// SPDX-License-Identifier: MIT
+ drivers/accel/rocket/rocket_drv.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index e45b3c22b31e..bf8d118b932e 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -10,6 +10,7 @@
+ #include <linux/clk.h>
+ #include <linux/err.h>
+ #include <linux/iommu.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -26,6 +27,8 @@
+ static struct platform_device *drm_dev;
+ static struct rocket_device *rdev;
+ static void *rdev_group;
++/* Serialises core probe, removal and the use of a core's .dev in open */
++static DEFINE_MUTEX(rocket_cores_lock);
+ 
+ static void
+ rocket_vm_destroy(struct kref *kref)
+@@ -83,6 +86,7 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
+ {
+ 	struct rocket_device *rdev = to_rocket_device(dev);
+ 	struct rocket_file_priv *rocket_priv;
++	unsigned int core;
+ 	int ret;
+ 
+ 	if (!try_module_get(THIS_MODULE))
+@@ -95,7 +99,17 @@ rocket_open(struct drm_device *dev, struct drm_file *file)
+ 	}
+ 
+ 	rocket_priv->rdev = rdev;
+-	rocket_priv->vm = rocket_vm_create(rdev->cores[0].dev);
++	rocket_priv->vm = ERR_PTR(-ENODEV);
 +
-+#include "igt.h"
-+#include "igt_kms.h"
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <poll.h>
-+
-+#define FRAME_COUNT 10
-+#define TILE_SIZE 32
-+#define MAX_BUFFERS 3
-+
-+static void check_scanout(int fd, int frame, int width, int height)
-+{
-+	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-+	char result;
-+	int ret;
-+
-+	/* The host captures the presented scanout before the next commit. */
-+	igt_assert(dprintf(fd, "IGT_VIRTIO_DAMAGE %d %d %d\n",
-+			   frame, width, height) > 0);
-+	do {
-+		ret = poll(&pfd, 1, 10000);
-+	} while (ret < 0 && errno == EINTR);
-+	igt_assert_f(ret == 1 && (pfd.revents & POLLIN),
-+		     "No scanout verification for frame %d\n", frame);
-+	igt_assert_eq(read(fd, &result, 1), 1);
-+	igt_assert_f(result == '+', "Host scanout mismatch on frame %d\n", frame);
-+}
-+
-+static void paint_scene(struct igt_fb *fb, void *map, int frame)
-+{
-+	memset(map, 0, fb->strides[0] * (size_t)fb->height);
-+
-+	for (int i = 1; i <= frame; i++) {
-+		int x = TILE_SIZE * i;
-+		uint32_t color = (i * 0x123457u) & 0xffffff;
-+
-+		for (int y = TILE_SIZE; y < 2 * TILE_SIZE; y++) {
-+			uint32_t *row = map + (size_t)y * fb->strides[0];
-+
-+			for (int col = x; col < x + TILE_SIZE; col++)
-+				row[col] = color;
++	scoped_guard(mutex, &rocket_cores_lock) {
++		for (core = 0; core < rdev->max_cores; core++) {
++			if (rdev->cores[core].dev) {
++				rocket_priv->vm = rocket_vm_create(rdev->cores[core].dev);
++				break;
++			}
 +		}
 +	}
-+}
 +
-+static void test_rotating_buffers(int drm_fd, igt_display_t *display,
-+				  int capture_fd, unsigned int count)
-+{
-+	struct igt_fb fb[MAX_BUFFERS];
-+	void *map[MAX_BUFFERS];
-+	igt_output_t *output;
-+	igt_crtc_t *crtc;
-+	igt_plane_t *primary = NULL;
-+	drmModeModeInfo *mode = NULL;
-+	uint32_t flags;
+ 	if (IS_ERR(rocket_priv->vm)) {
+ 		ret = PTR_ERR(rocket_priv->vm);
+ 		goto err_free;
+@@ -195,11 +209,14 @@ static int rocket_core_hw_index(struct device *dev)
+ static int rocket_probe(struct platform_device *pdev)
+ {
+ 	int index = rocket_core_hw_index(&pdev->dev);
++	unsigned int core;
+ 	int ret;
+ 
+ 	if (index < 0)
+ 		return index;
+ 
++	guard(mutex)(&rocket_cores_lock);
 +
-+	for_each_crtc_with_valid_output(display, crtc, output) {
-+		primary = igt_crtc_get_plane_type(crtc, DRM_PLANE_TYPE_PRIMARY);
-+		if (!igt_plane_has_prop(primary, IGT_PLANE_FB_DAMAGE_CLIPS))
-+			continue;
-+		mode = igt_output_get_mode(output);
-+		if (mode->hdisplay < FRAME_COUNT * TILE_SIZE ||
-+		    mode->vdisplay < 2 * TILE_SIZE) {
-+			mode = NULL;
-+			continue;
-+		}
-+		igt_output_set_crtc(output, crtc);
-+		break;
-+	}
-+	igt_require_f(mode, "No suitable output with FB_DAMAGE_CLIPS\n");
+ 	if (rdev == NULL) {
+ 		/* First core probing, initialize DRM device. */
+ 		rdev_group = devres_open_group(&drm_dev->dev, NULL, GFP_KERNEL);
+@@ -217,7 +234,12 @@ static int rocket_probe(struct platform_device *pdev)
+ 		devres_close_group(&drm_dev->dev, rdev_group);
+ 	}
+ 
+-	unsigned int core = rdev->num_cores;
++	/* Cores can unbind and rebind in any order */
++	for (core = 0; core < rdev->max_cores; core++)
++		if (!rdev->cores[core].dev)
++			break;
++	if (WARN_ON(core == rdev->max_cores))
++		return -EBUSY;
+ 
+ 	dev_set_drvdata(&pdev->dev, rdev);
+ 
+@@ -229,6 +251,7 @@ static int rocket_probe(struct platform_device *pdev)
+ 
+ 	ret = rocket_core_init(&rdev->cores[core]);
+ 	if (ret) {
++		rdev->cores[core].dev = NULL;
+ 		rdev->num_cores--;
+ 
+ 		if (rdev->num_cores == 0) {
+@@ -246,12 +269,16 @@ static int find_core_for_dev(struct device *dev);
+ static void rocket_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+-	int core = find_core_for_dev(dev);
++	int core;
 +
-+	for (unsigned int i = 0; i < count; i++) {
-+		igt_create_fb(drm_fd, mode->hdisplay, mode->vdisplay,
-+			      DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR, &fb[i]);
-+		igt_assert(fb[i].is_dumb);
-+		map[i] = igt_fb_map_buffer(drm_fd, &fb[i]);
-+	}
-+
-+	for (int frame = 0; frame < FRAME_COUNT; frame++) {
-+		unsigned int slot = frame % count;
-+		struct drm_mode_rect clip = {
-+			.x1 = TILE_SIZE * frame,
-+			.y1 = TILE_SIZE,
-+			.x2 = TILE_SIZE * (frame + 1),
-+			.y2 = 2 * TILE_SIZE,
-+		};
-+
-+		/* Damage is relative to the previous frame, not this buffer. */
-+		paint_scene(&fb[slot], map[slot], frame);
-+		igt_plane_set_fb(primary, &fb[slot]);
-+		igt_plane_replace_prop_blob(primary, IGT_PLANE_FB_DAMAGE_CLIPS,
-+					    frame ? &clip : NULL,
-+					    frame ? sizeof(clip) : 0);
-+		flags = frame ? DRM_MODE_PAGE_FLIP_EVENT : DRM_MODE_ATOMIC_ALLOW_MODESET;
-+		igt_display_commit_atomic(display, flags, NULL);
-+		if (frame)
-+			kmstest_wait_for_pageflip(drm_fd);
-+		check_scanout(capture_fd, frame, mode->hdisplay, mode->vdisplay);
-+	}
-+
-+	igt_plane_replace_prop_blob(primary, IGT_PLANE_FB_DAMAGE_CLIPS, NULL, 0);
-+	igt_plane_set_fb(primary, NULL);
-+	igt_output_set_crtc(output, NULL);
-+	igt_display_commit2(display, COMMIT_ATOMIC);
-+	for (unsigned int i = 0; i < count; i++) {
-+		igt_fb_unmap_buffer(&fb[i], map[i]);
-+		igt_remove_fb(drm_fd, &fb[i]);
-+	}
-+}
-+
-+IGT_TEST_DESCRIPTION("Verify host scanout contents with rotating virtio-gpu dumb buffers");
-+
-+int igt_main()
-+{
-+	igt_display_t display;
-+	int drm_fd, capture_fd;
-+
-+	igt_fixture() {
-+		const char *value = getenv("IGT_VIRTIO_DAMAGE_CAPTURE_FD");
-+		char *end;
-+		long fd;
-+
-+		igt_require_f(value, "Requires a host scanout verifier\n");
-+		errno = 0;
-+		fd = strtol(value, &end, 10);
-+		igt_assert_f(!errno && end != value && !*end && fd >= 3 &&
-+			     fd <= INT_MAX && fcntl((int)fd, F_GETFD) >= 0,
-+			     "Invalid IGT_VIRTIO_DAMAGE_CAPTURE_FD\n");
-+		capture_fd = fd;
-+		drm_fd = drm_open_driver_master(DRIVER_VIRTIO);
-+		kmstest_set_vt_graphics_mode();
-+		igt_display_require(&display, drm_fd);
-+		igt_require(display.is_atomic);
-+		igt_display_require_output(&display);
-+	}
-+
-+	igt_describe("Verify that two rotating dumb buffers display all prior damage.");
-+	igt_subtest("two-buffers")
-+		test_rotating_buffers(drm_fd, &display, capture_fd, 2);
-+
-+	igt_describe("Verify that three rotating dumb buffers display all prior damage.");
-+	igt_subtest("three-buffers")
-+		test_rotating_buffers(drm_fd, &display, capture_fd, 3);
-+
-+	igt_fixture() {
-+		igt_display_fini(&display);
-+		close(drm_fd);
-+	}
-+}
-diff --git a/tests/meson.build b/tests/meson.build
-index 806320a..c146b30 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -69,6 +69,7 @@ test_progs = [
- 	'kms_universal_plane',
- 	'kms_vblank',
- 	'kms_vrr',
-+	'kms_virtio_damage',
- 	'kms_writeback',
- 	'meta_test',
- 	'prime_vgem',
++	guard(mutex)(&rocket_cores_lock);
+ 
++	core = find_core_for_dev(dev);
+ 	if (core < 0)
+ 		return;
+ 
+ 	rocket_core_fini(&rdev->cores[core]);
++	rdev->cores[core].dev = NULL;
+ 	rdev->num_cores--;
+ 
+ 	if (rdev->num_cores == 0) {
+
+-- 
+2.55.0
+
+
