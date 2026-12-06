@@ -2,97 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94871606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76125606A321
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:12:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdKQ4TeD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4F2A10E3E7;
-	Sun,  6 Dec 2026 17:11:35 +0000 (UTC)
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com
- [209.85.222.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CC6D10E3CA
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 17:11:34 +0000 (UTC)
-Received: by mail-ua1-f52.google.com with SMTP id
- a1e0cc1a2514c-996eeadfbeaso1466623241.3
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 09:11:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796577093; x=1797181893;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
- b=0v3zuiUqDi7FVwKpgnT2a4gCWLCAitEhtggznb457Qj7TcqBGSBcYb8/Vl8WUUa+SY
- Lo5NM6bMwkP3ucOGkZgmHzzQwHN1TWbcKqst6HjhQtVsQKTNKRMCjznDG1ngQJ9kwdew
- GVCyvFfpM1rlYdlrcrVgeX8NUk6KkK8AdUt9hNDpotnz+niehij8/PbYbb34UwKY1Mji
- Be6lgjpTVPXgy3PuAWAGe9d8qUnvw1YO8fuDhsUGX6aRZAikgMQQdW7ypgYm9EwIDjRw
- gp5bctFLZWK4sitknn+TJpP9alppOkrnr86CCPJo4ETS9ezcypdq0KNRXbD1b0pW+epH
- 8jBQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFl1+fVsBxWr8eZ9Eb8qTON6M0vVlbzUxkkfuSUTYCgQcXg/Dc4dm3QKlY9FNEvoOja0Nq6I11EuA4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGtI0k12C063SvhpHkkBdp4p2csEYzGuRei4p7dzIx89Roesk8D
- uw4aFAY11iLE6b8A+R7GZf+/LKRCFBy5vpRaw6ZVzw52ZgYku3qMMQ3yxkk5y7UB
-X-Gm-Gg: AZFdTZeBtKi8J5XyWRhTaDX0K1F0izj06IdVFtzTMjxLpnl5/cmQJm/86Sc94YX3JrB
- Qr9NhadgcnSkGph5NzjrxLGlOUfbE0+nQMatwKOrC4AEaWm/V7/4bsv8E+1pRGTnXk/I45eu8xP
- +dOe9MFdvEX8tgQDpc7Jz0Z0lNbuLJ1X6tr5js4d3j/zTnoMAzopNNR2wf8rEPA2BYMXYRLV2S/
- Gah9ZGO8l0FtQd0VMYxhMXiLHPvHT8WkeQLc2zrc9dPAb2OJ8sTBJ38wwSqOfGbCZEui1C1xmpo
- F0862xKvMlGcDM5mPDCAAf5qrCqsOmxejiyY7S2TGO6/W+iOC2QaeyqUQ7dtqu4eQoPIJmnTyo/
- KYVKG+ojwMRbkESD4iZ7pTIUeqJHmoTJ36f512so2xzRmkfRtrrmfIOfy6tfUjLvQmOoMz7x7Qf
- wCjetkL/lQtQcG+ewMfaZImqFi6A9tnY2mq4XEZph/fsLfy1c0zskEYTIz0efurXHH/b1kktF5m
- +pq844e+mh6ABtaw70b166bH+Wdo4G0GBEIO8S3X6qTzCDUrm08ee/PEXlN387JhdWbP14iNztB
- HN9nlX57jIkuVLRzDLn7uwgEnbt+b4ugyG4p5SdZhIJniDZNDVXKtN0/MXljdJjhMA==
-X-Received: by 2002:a05:6102:5794:b0:7bc:dd88:add with SMTP id
- ada2fe7eead31-7daec7a54a2mr7200715137.14.1796577093189; 
- Sun, 06 Dec 2026 09:11:33 -0800 (PST)
-Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com.
- [209.85.217.48]) by smtp.gmail.com with ESMTPSA id
- ada2fe7eead31-7dae97498c9sm4430157137.7.2026.12.06.09.11.33
- for <dri-devel@lists.freedesktop.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 06 Dec 2026 09:11:33 -0800 (PST)
-Received: by mail-vs1-f48.google.com with SMTP id
- ada2fe7eead31-7d2bf046d7fso1428228137.3
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 09:11:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1;
- AL+hErHYVkCIbC0XSceJ20bFaFDXGlPFV+ZSdxb3PzNsIw1OS3xW3Bu88YdwetK09n3faIbGiM8Kjxaqp5k=@lists.freedesktop.org
-X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
- 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
- 09:03:16 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 18:03:04 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
-To: Alistair Popple <apopple@nvidia.com>
-Cc: Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, 
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- kvm@vger.kernel.org, iommu@lists.linux.dev, 
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>,
- jhubbard@nvidia.com, Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id E569B10E142;
+	Sun,  6 Dec 2026 17:11:59 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0282610E142
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 17:11:54 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B12A84013D;
+ Sun,  6 Dec 2026 17:11:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 823771F0092B;
+ Sun,  6 Dec 2026 17:11:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796577113;
+ bh=ZZfm8OUO2SaskPDu756Fi7Eg5YZ3Ogcucd3nmiEHAWQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fdKQ4TeDvFL42jEJHGJk5qVl3teVqdB6bNBnXxyhXW21GxBHlckx/prUXOIy+juTA
+ mQ/gPs73Yw1ISRu5WyIaVfehB0BdY2XTDdzTkWXzFawoPs3+YkfzWbgA53WlF8S/Hu
+ CPgoJXpjXDW3tLGUM/tyh8Y0Qw7VQCf5yftrOznqNVhOymryyU+l8+rznEyDz+te/N
+ GyaoMMrGw/FZ48QF0DpiJvrC/ewZouA1YdaCIIwXFP0XzBARiFHB0inPoLG8AdJt9r
+ lVMKCNX5ws8oF5oaUswV7rXW/GIvwXpsklLa92iFACpWZ0m6wSj9JR4z6sGB8U3Nb3
+ WZJJvyZ1/KHRA==
+Message-ID: <sashiko-outbox-252609@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] drm/nouveau/dispnv50: read back hardware mode
+ timings on probe
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206164116.172555-3-muniquefeitoz4@gmail.com>
+References: <20261206160245.108965-1-muniquefeitoz4@gmail.com>
+ <20261206164116.172555-1-muniquefeitoz4@gmail.com>
+ <20261206164116.172555-3-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 17:11:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,82 +50,227 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Alistair,
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] drm/nouveau: non-modeset commits skip
+  HEAD_SET_HEAD_USAGE_BOUNDS on Volta-Ada
+- [Medium] drm/nouveau: nv50_display_read_hw_or_state() leaks nvif_outp
+  on mode error
+- [Medium] drm/nouveau: nv50_head_read_hw_mode() clamps DP or.bpc to 6
+  before DPCD probe
+- [Medium] drm/nouveau: nv50_head_read_hw_mode() leaves sync polarity
+  and or.depth zero
+- [Medium] drm/nouveau: gf119_head_state() ignores CLK_25 and CLK_28
+  pixel clock modes
+- [Medium] drm/nouveau: nv50_head_read_hw_mode() clamps DP bpc to 6 on
+  unprobed link
+- [Low] drm/nouveau: nv50_head_read_hw_mode() drops odd line from
+  interlaced vtotal
+- [Low] drm/nouveau: nv50_head_read_hw_mode() allows vblank underflow in
+  blankus
+--
 
-On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
-> Currently the sg_table is used by dma-buf exporters to describe the
-> range of physical addresses to map to the DMA API. This is then passed
-> directly back to importers.
->
-> This is problematic for a number of reasons. It exposes exporter side
-> information to importers and doesn't have the capability to describe
-> memory that isn't backed by struct page which is what MMIO such as PCI
-> BAR needs.
->
-> Add the dma-shared-buf as a library to handle this. A new type to
-> replace the exporter's sg_table, struct dma_shared_buf, is added
-> to describe a range of physical regions for mapping by the library.
-> dma_shared_buf_map() can then be used to map this for a particular
-> device.
->
-> The mapping function handles either direct P2P mappings using the PCI
-> peer-to-peer core if a p2pdma provider is listed, or system memory
-> otherwise. This allows dma-buf exporters to use common logic to
-> create mappings instead of open-coding it which is hard to get right,
-> especially for P2P cases with complex routing and IOMMU requirements.
->
-> This is kept in a file of its own as none of it depends on a DMA-buf and
-> it could be a library elsewhere.
->
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+commit eb2e979d22a00f799cac0606f8d37a44e5101911
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-Thanks for your patch!
+drm/nouveau/dispnv50: read back hardware mode timings on probe
 
-> +/**
-> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
-> + *                        space
-> + * @size: Sum of the range lengths
-> + * @nr_ranges: Number of entries in @ranges
-> + * @priv: For the owner of the list, which is whoever called
-> + *        dma_shared_buf_map() or built the list itself
-> + * @state: IOVA state when the list was linked into a single IOVA
-> + * @attrs: The DMA attributes the list was mapped with
-> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
-> + * @ranges: The DMA addresses covering the memory in order. For a mapped
-> + *          dma_shared_buf that is one entry per range of it, or a single
-> + *          entry when it was linked into one IOVA.
-> + *
-> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
-> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
-> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
-> + */
-> +struct dma_addr_list {
-> +       size_t size;
-> +       unsigned int nr_ranges;
-> +       void *priv;
-> +       struct dma_iova_state state;
-> +       unsigned long attrs;
-> +       bool bus_addr;
-> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
-> +};
+This commit reads back the active hardware head timings via
+nvif_head_state() when inheriting firmware display outputs in
+nv50_display_read_hw_or_state(), installs the reconstructed mode blob on
+the CRTC state, and initializes vblank and timestamping constants.
 
-Please keep nr_ranges and bus_addr together, to reduce holes.
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
+uveau/dispnv50/disp.c
+> index 98a5188f65234..cd7cc3b8d3eb1 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
 
-Gr{oetje,eeting}s,
+[ ... ]
 
-                        Geert
+> @@ -2696,6 +2697,93 @@ nv50_display_fini(struct drm_device *dev, bool run=
+time, bool suspend)
+>  		cancel_work_sync(&drm->hpd_work);
+>  }
+> =20
+> +static int
+> +nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *arm=
+h,
+> +		       struct drm_connector *conn, struct drm_encoder *encoder)
+> +{
+> +	struct drm_display_mode mode =3D { };
+> +	struct nvif_head_state hw;
+> +	u32 vtotal, vdisplay;
+> +	u32 hsync_start, hsync_end, vsync_start, vsync_end;
+> +	u64 clock, frame_size;
+> +	int ret;
+> +
+> +	ret =3D nvif_head_state(&nv50_head(crtc)->base.head, &hw);
+> +	if (ret)
+> +		return ret;
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+[Severity: Medium]
+Can nvif_head_state() return a zero or stale hw.hz on GF119 through GP10x
+GPUs when firmware boots in a fixed-clock mode?
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+gf119_head_state() reads only HEAD_SET_PIXEL_CLOCK_FREQUENCY (0x640450 +
+hoff) and ignores HEAD_SET_PIXEL_CLOCK_CONFIGURATION (0x640454 + hoff)
+MODE bits for CLK_25 and CLK_28.  When VBIOS uses CLK_25 or CLK_28, hw.hz
+is either 0 (causing nv50_head_read_hw_mode() to fail with -EINVAL) or a
+stale frequency that produces wrong vblank timestamping constants.
+
+[ ... ]
+
+> +	if (!hw.htotal || !vtotal || !hw.hz ||
+> +	    hw.hblanks <=3D hw.hblanke || hw.vblanks <=3D hw.vblanke ||
+> +	    hw.hblanks >=3D hw.htotal || hw.vblanks >=3D vtotal ||
+> +	    hw.hblanke + 1 >=3D hw.htotal || hw.vblanke + 1 >=3D vtotal)
+> +		return -EINVAL;
+
+[Severity: Low]
+Can a 1-line vertical blanking interval pass this check and underflow
+m->v.blankus in nv50_head_atomic_check_mode()?
+
+When hw.vblanke is 0 and hw.vblanks is vtotal - 1, vtotal - vdisplay is 1,
+so (m->v.active - mode->crtc_vdisplay - 2) in nv50_head_atomic_check_mode()
+underflows u32 and stores a corrupted m->v.blankus.  On NV50 through GF10x
+GPUs, a later DPMS off/on cycle flushes that value into
+HEAD_SET_RASTER_VERT_BLANK_DMI via head507d_mode().
+
+Rejecting vtotal - vdisplay < 2 here, or clamping blankus to 0 in
+nv50_head_atomic_check_mode(), would prevent the underflow.
+
+[ ... ]
+
+> +	if (hw.interlaced) {
+> +		mode.vdisplay =3D vdisplay * 2;
+> +		mode.vsync_start =3D vsync_start * 2;
+> +		mode.vsync_end =3D vsync_end * 2;
+> +		mode.vtotal =3D vtotal * 2;
+> +		mode.flags |=3D DRM_MODE_FLAG_INTERLACE;
+
+[Severity: Low]
+Should mode.vtotal be hw.vtotal here instead of vtotal * 2?
+
+nv50_head_atomic_check_mode() encodes interlaced raster height as
+(crtc_vtotal * 2) + 1, so vtotal * 2 drops the odd scanline from standard
+interlaced modes (for example 1124 instead of 1125 for 1080i), breaking
+drm_mode_equal() against CEA/EDID modes.  Using hw.vtotal keeps the odd
+height while drm_mode_set_crtcinfo() still halves crtc_vtotal to vtotal.
+
+[ ... ]
+
+> +	drm_mode_copy(&armh->state.adjusted_mode, &mode);
+> +	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
+
+[Severity: Medium]
+Does leaving sync polarity unread in mode.flags and armh->or.depth at 0
+clobber hardware output settings on later commits?
+
+Because nv50_head_atomic_check_mode() derives armh->or.nhsync and
+armh->or.nvsync from mode.flags, both stay 0 along with armh->or.depth.
+A DPMS off/on cycle reusing the inherited mode will program positive sync
+polarities even on panels requiring negative sync, and enabling CRTC CRC
+capture via debugfs sets asyh->set.or in nv50_crc_atomic_check_head() and
+flushes the zeroed polarities and depth directly to
+HEAD_SET_CONTROL_OUTPUT_RESOURCE in head907d_or().
+
+[ ... ]
+
+> +	armh->or.bpc =3D conn->display_info.bpc ?: 8;
+
+[Severity: Medium]
+Does reading conn->display_info.bpc and running
+nv50_outp_atomic_fix_depth() during probe leave DisplayPort outputs at
+6 bpc and race with HPD work?
+
+Before nouveau_dp_probe_dpcd() has run, nv_encoder->dp.link_nr and
+dp.link_bw are 0, so nv50_outp_atomic_fix_depth() drops armh->or.bpc from
+8 to 6.  On a subsequent non-modeset 24-bpp plane attach,
+nv50_outp_atomic_check() does not reload asyh->or.bpc, so
+nv50_head_atomic_check_dither() enables 6-bpc dithering on 8/10-bpc
+DisplayPort panels.
+
+Also, nouveau_display_init() enables HPD and IRQ events via
+nvif_event_allow() before nv50_display_read_hw_state(), while
+nouveau_display_hpd_work() updates conn->display_info and
+dp.{link_nr, link_bw} under dev->mode_config.mutex, which is not held
+here.
+
+> +	nv50_outp_atomic_fix_depth(encoder, &armh->state);
+
+[Severity: Medium]
+Will calling nv50_outp_atomic_fix_depth() before DPCD probing clamp
+armh->or.bpc to 6 for every inherited DisplayPort output?
+
+During nv50_display_init(), nv_encoder->dp.link_nr and dp.link_bw are both
+0, so max_rate is 0 and the loop reduces armh->or.bpc to 6.  On a later
+DPMS off/on cycle that keeps the inherited mode (mode_changed and
+connectors_changed remain false), nv50_outp_atomic_check() skips reloading
+asyh->or.bpc, causing nv50_sor_atomic_enable() to train the DP link at
+6 bpc and program 18-bit depth (BPP_18_444).
+
+> +	armh->set.mask =3D 0;
+> +	armh->state.mode_changed =3D false;
+
+[Severity: High]
+Can non-modeset commits on an inherited CRTC now push OLUT or cursor
+methods without HEAD_SET_HEAD_USAGE_BOUNDS ever being programmed on Volta
+through Ada GPUs?
+
+Unlike Blackwell's coreca7d_init(), corec37d_init() and corec57d_init() do
+not program HEAD_SET_HEAD_USAGE_BOUNDS at init and leave
+core->assign_windows =3D true; those bounds are only pushed in
+headc37d_mode() and headc57d_mode().  With mode_blob installed and
+mode_changed cleared, the first non-modeset commit assigns windows via
+headc37d_static_wndw_map(), which changes asyh->wndw.owned from 0, sets
+check_lut =3D true in nv50_head_atomic_check(), and on headc57d
+unconditionally sets asyh->set.olut =3D true while asyh->set.mode stays
+false.
+
+nv50_head_flush_set_wndw() then pushes OLUT (or cursor) methods while
+HEAD_SET_HEAD_USAGE_BOUNDS still holds whatever firmware left, which
+causes NVDisplay core channel exceptions and notifier timeouts if firmware
+left OLUT or cursor usage disabled.  Programming HEAD_SET_HEAD_USAGE_BOUNDS
+in corec37d_init() and corec57d_init() as in coreca7d_init() would avoid
+this.
+
+[ ... ]
+
+> @@ -2758,11 +2846,17 @@ nv50_display_read_hw_or_state(struct drm_device *=
+dev, struct nv50_disp *disp,
+>  	if (drm_WARN_ON(dev, !found_conn))
+>  		return;
+> =20
+> +	if (!armh->state.active) {
+> +		ret =3D nv50_head_read_hw_mode(crtc, armh, conn, &outp->base.base);
+> +		if (ret)
+> +			return;
+> +		armh->state.active =3D true;
+> +		armh->state.enable =3D true;
+> +		pm_runtime_get_noresume(dev->dev);
+> +	}
+
+[Severity: Medium]
+Does this early return leak the output path and IOR acquired earlier by
+nvif_outp_inherit_*()?
+
+Because conn->state->crtc remains NULL on failure,
+nv50_disp_outp_atomic_check_clr() will never disable the encoder or call
+nvif_outp_release(&outp->outp).  The IOR stays pinned in NVKM and marked
+assigned in GSP-RM, which can exhaust SORs for other outputs or make later
+unconditional acquires such as nv50_msto_atomic_enable() fail with -EBUSY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206164116.1725=
+55-1-muniquefeitoz4@gmail.com?part=3D2
