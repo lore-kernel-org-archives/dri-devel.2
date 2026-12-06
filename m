@@ -2,42 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F03A606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED679606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=KpUoXgeO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eAPo0ZB1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B1EA310FC23;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A22EA10FC22;
 	Tue,  8 Dec 2026 15:44:14 +0000 (UTC)
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7826D10E2D0
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 13:55:59 +0000 (UTC)
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <j@gnu.org>)
- id 1xZqEz-0005oj-8j; Sat, 05 Dec 2026 08:55:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
- s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
- references; bh=/wc3k19K9svCFlx1pbji2PD3pPfLSS94MoA4Dt7n990=; b=KpUoXgeOvkRQlE
- iuzmttveQiQWBAbyHLIKo/6HIUPdb0oVYjaJYpfsQ0rIkJIYtVPPy8qbduLWslLgTqnGGDAvl4H7o
- K8tu0Oes8AFnFalJgbw1fKO//OHv3H+UDA0mOoIEamA4L7OfioOj0KO17kM0KdKFk9PXy7KTMQEWW
- k0RRp3TM0Q14E87Kiz+nbmjG8Z53nrmPeItfQbFrZNyK+31SNkKkc9PubbbWP5rElBtWm5KRgbuyc
- tPpH7uguJev7nzmxZOG40Tq8p/ihxu7CiJxD+vjS+EZwHHHh4rWViZ7XnYbPh2yZtbjpfKJVlmO0C
- WRACaFcXjRxEUG7QvbSw==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/fb-helper: Keep blanked outputs off across restore and
- hotplug
-Date: Sat, 05 Dec 2026 19:25:02 +0530
-Message-ID: <875wx7rfwp.fsf@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
+ [209.85.216.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1819B10E093
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 09:40:30 +0000 (UTC)
+Received: by mail-pj1-f49.google.com with SMTP id
+ 98e67ed59e1d1-3b626b43b0cso58574a91.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 01:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796550029; x=1797154829; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ts4FgVTp6OBZ/mq4vnGeSltO6cF6qQ5yBhft1sm8oUs=;
+ b=eAPo0ZB15L+ibvt4dzzEEK5OAlZ4LpJIP7BFAZtlhVRIzortG1xRzOOsVGXs3G0LiF
+ 2CTtDucV+uhqQPN8PFso/q+uBepcuulnqNvZxca/bvkpFxBfC2wHYB9bOr/81Dwe/NWy
+ 1sm2qyCRFbKm9mTBlqYFnMZ4b3+VedA2xK15XfOBvSt7N22WOWw176bE+zgKKQ2tuRAi
+ 2Ca64TPPKjfy/+pBwgrasAeKLUzjy78i3Uz6TBJ3SdZrPZAibeC1meGskqfhSfSpU2PU
+ wX3j1ln2sJr8PvV5uoD5D7743v7zed/yywIgsW/GjNd6c9laFCOdk+8cJ+17kCUoMccK
+ adIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796550029; x=1797154829;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Ts4FgVTp6OBZ/mq4vnGeSltO6cF6qQ5yBhft1sm8oUs=;
+ b=jX4rhTgirX8LKvWZse4UlQg6ZYwz9xX2tGRP1ni6kC4fK2mYVRde3CVZDGp5UYxloy
+ bgWJzqGwBcnF/46sWye6LlKD9xa5WhCte7QBAmDBeeIUZzQ+WCS9DMK9RqSTzCz9NlyP
+ iKm4OZOqOcxIiCJIOT77KCkJyFOGgedW8doc+NywLgkcZnT8dOID10NKetoIkpj13o08
+ hmnjVw7pJRBMhCIOH59C4rXElGtmhI3vR4yS0nKSZ8WYRZ8pLwWkErDRu9S1uBatCzXy
+ IASaFggOcQrzvMGBsxyTEvC4AT8ztsy0GsR60P2Bxt5ikAd0EFPcmZxyXe3JLN+o/R/U
+ N//Q==
+X-Gm-Message-State: AB4q+uH9icPq2CZox6sP4t8SWzaOF+5c2oyblVx/hVi3LnjrzrW31d3w
+ /AS+goTY0T66Z5k6goGMEIq6HHFl59KTXwsx/eYMspPOLCa3gyIz5E04t4iS6x2IuXg=
+X-Gm-Gg: AZFdTZfojgAcefjNNHNcMOLJPA/weBAwC2d/dVe3dGBPzJAlpZdtIEvsjxdQ4oWWNP9
+ 0tdtRNH3Ek66Fq2+nYvp9NbXC83igH5vSFR9PcFuLYwJhycvwdbz7+SfMz/bwsrdAzpzFLEbJ54
+ RRskOAHTldE+2dMdv5AnWBJj0iQQN9mn4/a6lj1Jp2tqwvxpbfwmvOtgG6cpYmVnyVN6BnA/G6b
+ 2cg5w1zZU1HDNoT6BtWRGqvcTpI1zpfdozGSamA8L+9+DEpqpxP0RB3IwupNutN2vcRAbTFjaNh
+ mjw1KyD60IP0imygW8fy7sD1clbg1JO0615FiDEnlSKOmXFgNxhNO4Be5u4vHG8wskJVEsCQ7ZB
+ qyK+SCbmbrWTWBRx5f1MhyPd2xcRoMQjbyBwg3W0gsubbDLlWaaL7LpipLQLKpHXjf37enXZTTe
+ Hq5yYzKy2nyUqHEqR7ioWHDN5fveIKrPMnLHwPbxgju3v0nwwZ56ijkrpAm6lygVV9hue+Zp7YE
+ lPsqENcQTg59tf3PfrqtFiwalAVEt+M/hxE0v1zVmPXejkzsWshYMcQC1RgQ/1flQ/6mYZACKWW
+ C77JaRygdRx2h5hUAIjsng5rRA==
+X-Received: by 2002:a17:90b:4c04:b0:3b3:c107:8458 with SMTP id
+ 98e67ed59e1d1-3b612406271mr7505354a91.5.1796550029514; 
+ Sun, 06 Dec 2026 01:40:29 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5ddc73566sm12046152a91.17.2026.12.06.01.40.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 01:40:29 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Philipp Stanner <phasta@kernel.org>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/sched: Preserve entity->rq when no schedulers are ready
+Date: Sun,  6 Dec 2026 17:40:23 +0800
+Message-ID: <20261206094023.852192-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -50,157 +87,88 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When fbcon blanks the console, drm_fb_helper_blank() commits the fbdev
-client's modeset with the CRTCs inactive. Two events commit that
-modeset again with the CRTCs active: a restore, which drm_lastclose()
-runs when the device's last user closes it, and a hotplug event, which
-ends in one. fbcon isn't told and still counts the console as blanked,
-so it doesn't blank it again, and consoleblank's timer, which runs only
-while the console is unblanked, doesn't restart. The display stays on
-until a key is pressed.
+Commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
+initialization and checks") removed the !entity->rq checks from
+drm_sched_entity_kill(), drm_sched_entity_flush(), and
+drm_sched_job_init() under the assumption that entity->rq can never be
+NULL once an entity is initialized.
 
-Opening and closing the DRM device, as fwupd does to read the screen
-size, or plugging in a display is enough. On a laptop serving headless
-with its lid closed, the internal panel then stays lit indefinitely.
+However, when a multi-scheduler entity calls
+drm_sched_entity_select_rq() and all schedulers in entity->sched_list
+have !sched->ready (for example when amdgpu marks rings not ready
+during reset or teardown), drm_sched_pick_best() returns NULL and
+drm_sched_entity_select_rq() overwrites entity->rq with NULL.
+Immediately afterwards, drm_sched_job_arm() dereferences
+entity->rq->sched unconditionally, and drm_sched_entity_push_job(),
+drm_sched_entity_kill(), drm_sched_entity_flush(), and
+drm_sched_entity_wakeup() likewise assume entity->rq is non-NULL.
 
-Remember the DPMS mode of the last blank request in the fb helper, and
-have unforced restores on atomic drivers commit in that mode through
-drm_client_modeset_dpms(), so the outputs of a blanked fbdev stay off
-until it is unblanked. A hotplug's restore isn't forced, so this covers
-hotplugs too. Forced restores still light the outputs: fbcon forces
-one when switching back to text mode and unblanks right after, an
-unblank that can't commit while the previous DRM master, such as Xorg,
-still holds the device, and sysrq forces one to show the console.
+Keep the existing entity->rq (and entity->sched_list) when
+drm_sched_pick_best() returns NULL, matching single-scheduler entities
+and preserving the entity->rq != NULL invariant. Also drop the stale
+-ENOENT warning from the drm_sched_job_init() kernel-doc comment left
+behind by commit 2df5efb45425.
 
-Legacy drivers keep committing with the outputs on, since their DPMS
-only sets the connectors' DPMS property and wouldn't apply a
-configuration that a hotplug changed.
-
-Claude Code (Claude Opus 5.5) found the cause and wrote this patch and
-its description, in a session I started to find out why a blanked
-laptop panel stayed lit.
-
-Fixes: bbb1e52402b2 ("drm/fb-helper: atomic restore_fbdev_mode()..")
-Signed-off-by: Anush Veeranala <j@gnu.org>
+Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
+ drivers/gpu/drm/scheduler/sched_entity.c | 16 +++++++++-------
+ drivers/gpu/drm/scheduler/sched_main.c   |  5 -----
+ 2 files changed, 9 insertions(+), 12 deletions(-)
 
-Notes:
-    I tested this on drm-misc-next at b5a1ab58fb65 in QEMU 10.0.13 with
-    its qxl display, consoleblank=6, and PREEMPT, PROVE_LOCKING and
-    DEBUG_ATOMIC_SLEEP on. A program running as init read each CRTC's
-    active from debugfs's atomic state, and the console's blank with
-    TIOCL_BLANKEDSCREEN, after each step. Writing "on" to a connector's
-    status in sysfs stood in for plugging in a display.
-    
-      outputs after                                       before   after
-      the console blanked                                 off      off
-      the device's last user closed it                    on       off
-      a display was plugged in                            on       off
-      an unblank, as a keypress does                      on       on
-      a switch to KD_GRAPHICS and back to KD_TEXT with
-      the device held, as Xorg exits, then its close      on       on
-      another display was plugged in, blanked again       on       off
-    
-    "Off" means every CRTC's active was 0, "on" that every enabled CRTC's
-    was 1. The console counted itself blanked in every row but the unblank
-    and the switch back to text mode, before and after. After each
-    unblank, the CRTCs of the displays plugged in while blanked were on as
-    well. The kernel logged no warnings. Not tested: legacy (non-atomic)
-    drivers, which this leaves unchanged, and real hardware.
-    
-    To reproduce from a serial console or SSH, as a keypress on the
-    console unblanks it, once the console has blanked:
-    
-      grep active= /sys/kernel/debug/dri/0/state   # active=0
-      : <> /dev/dri/card0                          # open and close it
-      grep active= /sys/kernel/debug/dri/0/state   # active=1
-    
-    Claude Code also wrote the program I tested with.
-
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 16 +++++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     | 11 +++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 415764ee0..592b1f23c 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -105,6 +105,17 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
- 		 * racing here, see drm_fb_helper_set_par().
- 		 */
- 		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	} else if (fb_helper->dpms_mode != DRM_MODE_DPMS_ON &&
-+		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
-+		/*
-+		 * Keep blanked outputs off. Forced restores still light them:
-+		 * fbcon forces one when switching back to text mode and then
-+		 * unblanks, and sysrq forces one to show the console. Legacy
-+		 * DPMS doesn't commit the configuration, so legacy drivers
-+		 * keep committing it with the outputs on.
-+		 */
-+		ret = drm_client_modeset_dpms(&fb_helper->client,
-+					      fb_helper->dpms_mode);
- 	} else {
- 		ret = drm_client_modeset_commit(&fb_helper->client);
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index 03e68b410..2fc6802e7 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -595,14 +595,16 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
  	}
-@@ -130,7 +141,8 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
-  *
-  * This helper should be called from fbdev emulation's &drm_client_funcs.restore
-  * callback. It ensures that the user isn't greeted with a black screen when the
-- * userspace compositor releases the display device.
-+ * userspace compositor releases the display device. If fbdev is blanked, the
-+ * outputs stay off unless @force is set.
-  *
-  * Returns:
-  * 0 on success, or a negative errno code otherwise.
-@@ -146,6 +158,7 @@ static void drm_fb_helper_dpms(struct fb_info *info, int dpms_mode)
- 	struct drm_fb_helper *fb_helper = info->par;
  
- 	mutex_lock(&fb_helper->lock);
-+	fb_helper->dpms_mode = dpms_mode;
- 	drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
- 	mutex_unlock(&fb_helper->lock);
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+-	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+-	if (rq != entity->rq) {
+-		drm_sched_rq_remove_entity(entity->rq, entity);
+-		entity->rq = rq;
+-	}
++	if (sched) {
++		rq = sched->sched_rq[entity->rq_priority];
++		if (rq != entity->rq) {
++			drm_sched_rq_remove_entity(entity->rq, entity);
++			entity->rq = rq;
++		}
+ 
+-	if (entity->num_sched_list == 1)
+-		entity->sched_list = NULL;
++		if (entity->num_sched_list == 1)
++			entity->sched_list = NULL;
++	}
+ 
+ 	spin_unlock(&entity->lock);
  }
-@@ -372,6 +385,7 @@ void drm_fb_helper_prepare(struct drm_device *dev, struct drm_fb_helper *helper,
- 	helper->funcs = funcs;
- 	helper->dev = dev;
- 	helper->preferred_bpp = preferred_bpp;
-+	helper->dpms_mode = DRM_MODE_DPMS_ON;
- }
- EXPORT_SYMBOL(drm_fb_helper_prepare);
- 
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 7575aaf34..3b02c336d 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -187,6 +187,17 @@ struct drm_fb_helper {
- 	 */
- 	bool deferred_setup;
- 
-+	/**
-+	 * @dpms_mode:
-+	 *
-+	 * DPMS mode of the last blank request. Unless forced, restores on
-+	 * atomic drivers keep the outputs in this mode, as nothing tells
-+	 * fbcon that a restore turned them on.
-+	 *
-+	 * Protected by @lock.
-+	 */
-+	int dpms_mode;
-+
- 	/**
- 	 * @preferred_bpp:
- 	 *
-
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 1a40a3549..b990a49df 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -584,11 +584,6 @@ EXPORT_SYMBOL(drm_sched_resubmit_jobs);
+  * of struct drm_sched_job. Take a look at that struct's documentation to see
+  * who sets which struct member with what lifetime.
+  *
+- * WARNING: amdgpu abuses &drm_sched.ready to signal when the hardware
+- * has died, which can mean that there's no valid runqueue for a @entity.
+- * This function returns -ENOENT in this case (which probably should be -EIO as
+- * a more meanigful return value).
+- *
+  * Returns 0 for success, negative error code otherwise.
+  */
+ int drm_sched_job_init(struct drm_sched_job *job,
 -- 
-2.47.3
+2.56.1
 
