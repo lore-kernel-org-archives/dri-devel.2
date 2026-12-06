@@ -2,89 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D1D606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFBA606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpLOKeed
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YyhXRzCS;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wm7IFhpH;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YyhXRzCS;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wm7IFhpH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D3FA10FBBC;
-	Tue,  8 Dec 2026 15:43:28 +0000 (UTC)
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B22D10E224
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 02:56:08 +0000 (UTC)
-Received: by mail-dl1-f49.google.com with SMTP id
- a92af1059eb24-170135e43c7so3628265c88.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 18:56:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796439367; x=1797044167; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
- b=wpLOKeedpFQzo6Yn5xqzN9Kv5pHrUiC63voQXsYTT7WJXKTRsOVCPMDVsfOhxWPyWh
- yrnDLw6/V/wIrw9gGrQwl/hEV5GG/B5+2m+PBW9E89EmwujtXVsJepc5cQr1yGlrBFe5
- 1qij2EiZye9EEGY/cZKdTn/e1s8wHj3XWw62chcIyiSMb7aA/1zJh81gtzSSNBx9hOMl
- yNi7PfCYw5tSOslC/sRJnfengZd9i8Pm2Rgu9M0hERTHOPTf5oxgm7EXfWLEn9U9hBZ5
- AFQjprsN88hfQRxyGWfYQzUXghvuxI6eFeXaH6swTGYFD3FG9wZYqvC4l9cDj0hUVxol
- 8AXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796439367; x=1797044167;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
- b=Oe673A8urfW8Sk+SqQ77jBc6UXvZPpMMsVPk0j924eBDJqJ7Gjja4chiihSAPrj/Qg
- GthIBLQRLkTkE38Q5fgWfa+VWeGH8hwZIp11pcBecIpq9fkLQt3ihWVWHX6btXr+JjPJ
- XbLQexeyJIS3MhfBKx3gbgPSPekht51OnUVdIBg1y972v70VObn9nEQ7nkoLulWjbmWj
- 05NJxRi375/IPqp9QEGSjCbTHHQRRWUHvy2eJjQbr3w7piLldneVM/nEszYcURw4v9Zx
- aKH8QUZp4LldF7l4VX/n9yrdDQ3ir6mo9tfY2POuBTdISh5a7LhcwreAoFLxlTeP5M01
- dmmQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErEccVG44txhz+iprkN8AtvTmYNDzVNuwqdqPXH9K3wFjdLN0LfCpx9Bq13ZORmw4Vg0mXEj2mBExxY=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8N1F69NJ1LlfSE62nqWO7kn7cP2L386dZ6mQKPv+WgLNzTfhUX
- gEtQUerTDRmwUfGivPqOxmxrSd1E5IRi6DoZiTmwZ7Ng2W/rXShelfA8vxwMPrsDlZZb
-X-Gm-Gg: AZFdTZeZzkBpe+tZ7555pRD9lPlNyqvr4b1XnjTjM9sBJU56dNYeLfiL17zi1uWmbXZ
- XzOMiPF4D7SWiM9J2L/t2KECnYdNcE9FJM/e/GFf+7tT3tpMMlQQxW8DD7cFcGmkqxItPi1UTgA
- yiMWCReSNP5tZaAotfxT4PiJ+VUets2VyWbHsQUK1/y9pAMaoRRZMaYtkxGunxtZyLhB2hhUCyj
- SmLnA3NymfrNELlwimgFq7kXm6ZLYb2RSWvwD0cxT0FuQH2xMTxtqd6iU9uT2PJmU5CXrc4Nwb+
- Pqlh1dkD0mS3gq/Ym6OpINKh3kMfkxwrrSZKGQJ+o40Ln0Piw+QRRga1U0d430ZqFik0VVLirTy
- snsdEZnbWVQ13jPVnQwf429zJWonOF9if/dfmPxist0k4BAel8KdtIejWbQ/iDNB2lWzAgIhjz2
- 4Go3UsLoD6qYX1Zkueon+8xl9hitVVcjLpHLNY8lqXUgzZ6b4K7lXKWJ/xJ8F3F5wSesySsfaoy
- EHy2oa4KM4AO9OTP1vhf3OORf++4hBBJr0dgoSca8SbxaC9POREJnIxPas6nr/m/b2uTptskF0R
- qnTvGYB4qeuGDqeP6qbZ0E6ROt5FYBCo0fQ7Q9XZ+H6C8vxuz0UbSTVIRxlrMPCsmTzb
-X-Received: by 2002:a05:693c:820a:b0:387:48ee:da5 with SMTP id
- 5a478bee46e88-38752173a51mr4152791eec.34.1796439367186; 
- Fri, 04 Dec 2026 18:56:07 -0800 (PST)
-Received: from cachyos-x8664 ([179.182.114.114])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218bd23sm13276390eec.8.2026.12.04.18.56.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 18:56:06 -0800 (PST)
-From: Rogerio Lucas <rogeriolucas@gmail.com>
-To: Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Christian Koenig <christian.koenig@amd.com>,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Rogerio Lucas <rogeriolucas@gmail.com>, Huang Rui <ray.huang@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Alex Deucher <alexander.deucher@amd.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 65FCC10FBB6;
+	Tue,  8 Dec 2026 15:43:23 +0000 (UTC)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE57A10E218
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 13:13:04 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 78DAD1F45A;
+ Sun,  6 Dec 2026 13:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796562783; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
+ b=YyhXRzCSoRj9CIFmelG4w2sWgSnpMeTE9xOH6W7KivSq+AxbWCdcw7U+eAHDhp5JW2rkkZ
+ cIpDJJfS6Y/y/a1Xc1VUJ1c0aMZfi7cO1qrWZ9U4SNct/qXPT6GHLaIsH/u9Q1oDmOwvd5
+ Pol9hQDh0WEMiIrVsoEhXXFEH6n653g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796562783;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
+ b=Wm7IFhpHWR0VJkUtGd2KYzVpI2UATKZtW4sIeyfjEBY4wz+Wl0CFMhhQ5V5DmWVPHAralm
+ xqfANF4uWopF9gDQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796562783; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
+ b=YyhXRzCSoRj9CIFmelG4w2sWgSnpMeTE9xOH6W7KivSq+AxbWCdcw7U+eAHDhp5JW2rkkZ
+ cIpDJJfS6Y/y/a1Xc1VUJ1c0aMZfi7cO1qrWZ9U4SNct/qXPT6GHLaIsH/u9Q1oDmOwvd5
+ Pol9hQDh0WEMiIrVsoEhXXFEH6n653g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796562783;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
+ bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
+ b=Wm7IFhpHWR0VJkUtGd2KYzVpI2UATKZtW4sIeyfjEBY4wz+Wl0CFMhhQ5V5DmWVPHAralm
+ xqfANF4uWopF9gDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 235EB1352B;
+ Sun,  6 Dec 2026 13:13:03 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id KcbcOl5fFWuseAAAD6G6ig
+ (envelope-from <chrubis@suse.cz>); Sun, 06 Dec 2026 13:13:03 +0000
+From: Cyril Hrubis <chrubis@suse.cz>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org
+Cc: lars.rask@axis.com, Cyril Hrubis <metan@ucw.cz>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-Date: Fri,  4 Dec 2026 23:44:57 -0300
-Message-ID: <20261205024457.1581691-2-rogeriolucas@gmail.com>
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Marcus Folkesson <marcus.folkesson@gmail.com>,
+ Iker Pedrosa <ikerpedrosam@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v1 0/2] Add support for Sitronix ST75256 LCD panels
+Date: Sun,  6 Dec 2026 14:13:13 +0100
+Message-ID: <20261206131330.1754178-1-chrubis@suse.cz>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205024457.1581691-1-rogeriolucas@gmail.com>
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Spam-Level: 
+X-Spamd-Result: default: False [-10.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; SUSPICIOUS_RECIPS(1.50)[];
+ NEURAL_HAM_LONG(-1.00)[-1.000]; MID_CONTAINS_FROM(1.00)[];
+ R_MISSING_CHARSET(0.50)[]; NEURAL_HAM_SHORT(-0.20)[-1.000];
+ MIME_GOOD(-0.10)[text/plain]; ARC_NA(0.00)[];
+ RCVD_VIA_SMTP_AUTH(0.00)[];
+ FREEMAIL_CC(0.00)[axis.com,ucw.cz,linux.intel.com,kernel.org,suse.de,gmail.com,ffwll.ch,redhat.com,vger.kernel.org];
+ TO_MATCH_ENVRCPT_ALL(0.00)[]; RCPT_COUNT_TWELVE(0.00)[16];
+ MIME_TRACE(0.00)[0:+];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+ TAGGED_RCPT(0.00)[dt]; RCVD_TLS_ALL(0.00)[];
+ RCVD_COUNT_TWO(0.00)[2]; FROM_HAS_DN(0.00)[];
+ FROM_EQ_ENVFROM(0.00)[]; TO_DN_SOME(0.00)[];
+ DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.30
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -97,68 +109,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+From: Cyril Hrubis <metan@ucw.cz>
 
-With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-beneficial order no longer fails fast when compaction cannot form a
-block. It enters direct reclaim and the reclaim/compaction retry loops,
-for every chunk of every new BO.
+Adds driver and bindings for Sitronix ST75256 LCD panels over SPI.
 
-amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-system memory. On a Radeon 610M with fragmented memory, the compositor
-enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-cursor and window switching stall. Seen on distribution kernels, with
-kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-gnome-shell cgroup spending up to 514 ms of each second stalled on
-memory with its main thread running in reclaim and compaction rather
-than blocked.
+Cyril Hrubis (2):
+  dt-bindings: display: sitronix,st75256: Add DT schema
+  drm/sitronix: Add driver for Sitronix ST75256 LCD panels
 
-With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-with the TTM flags took 12 ms at the median and up to 321 ms with this
-commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-page in 128 attempts.
+ .../bindings/display/sitronix,st75256.yaml    | 113 +++
+ MAINTAINERS                                   |   7 +
+ drivers/gpu/drm/sitronix/Kconfig              |  15 +
+ drivers/gpu/drm/sitronix/Makefile             |   1 +
+ drivers/gpu/drm/sitronix/st75256.c            | 879 ++++++++++++++++++
+ 5 files changed, 1015 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/sitronix,st75256.yaml
+ create mode 100644 drivers/gpu/drm/sitronix/st75256.c
 
-Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-Cc: stable@vger.kernel.org # v7.3+
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Christian Koenig <christian.koenig@amd.com>
-Cc: Huang Rui <ray.huang@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org
-Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
----
- drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1bf37023..48a7d5b6 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
- 	if (order && beneficial_order && order != beneficial_order)
- 		gfp_flags &= ~__GFP_RECLAIM;
- 
--	if (beneficial_order && order == beneficial_order) {
--		gfp_flags &= ~__GFP_NORETRY;
--		gfp_flags |= __GFP_RETRY_MAYFAIL;
--	}
--
- 	if (!ttm_pool_uses_dma_alloc(pool)) {
- 		p = alloc_pages_node(pool->nid, gfp_flags, order);
- 		if (p) {
 -- 
-2.56.1
+2.51.0
 
