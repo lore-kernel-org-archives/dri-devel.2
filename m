@@ -2,65 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6296D606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC8A606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjX2Rl00
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVrst5Jq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B720510E43F;
-	Sun,  6 Dec 2026 21:56:58 +0000 (UTC)
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
- [74.125.82.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 159BE10E34E
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 21:56:52 +0000 (UTC)
-Received: by mail-dy1-f173.google.com with SMTP id
- 5a478bee46e88-33bf40b0c8bso6025764eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 13:56:52 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C456E10E418;
+	Sun,  6 Dec 2026 21:57:01 +0000 (UTC)
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 491B110E437
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 21:56:55 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-3282db206d3so2486163eec.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 13:56:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796594211; x=1797199011; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796594214; x=1797199014; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VcffigGUFP6/fenyWneqMMzd8JSdquggP/h2mbKRAGI=;
- b=BjX2Rl00HRR3sjPcmSWqLKZhS1XjVRfvVuvTb6UW/bPHKfMiEvUd9SCu3cXtXLqKaP
- mZlmh/Dzo41lNDazXFfRkJ44YVvZ/KYWfWSSYLQb6UqPHBEUmBrI5bIGvZD4gGfXLB/R
- W23B5GUJd8MUur8xsIogW1k2GaHYw6Cj/Xp5SwFbJepbVR1cIdPjXsFoPFYQOY4GEuCU
- H4w89obYKq5hvUbnNpX/yGghwXtA6IpOXLDK13HSnL1KHqHWjGN55YZ0G0XGjXL7qLBC
- XM/N8IGJneqmcQxj1H1uN+VquoG1YPHXoliAUiKTQt/Ma845U+2HNhoBf2cK4PViUpTX
- +X6w==
+ bh=O4nI01g3cJHLrG9AH5iSWCL7tYQ33O4TpCANg4bxx1E=;
+ b=FVrst5JqBb2C9T94HkBMR4F/suMDmHjV9BGIIS8TvyFFijupKkkLyVHpAavbxsFmhX
+ NYk9JFw0j7xIIo2YiqIWesC+kdJXxbDJI6b20NfhEMm1zhQ9gKl88zilcv9O4oRBTakd
+ p3SKc7zzWwcvabNtaYwYAjQDZ8m8kE62DWJqzcjzP/u0XpgREOpCStp4EwQP9Bo+84l2
+ 8q2l3RhlURk7yomvSeI61Y9FE/PAjhcNwuReLwcbd84rprLB+Clf/5+6c1RpwFySqQYf
+ VVnIO7If24Kd1zY4HKXzQDRrmgI1I4rcAGuPXPCokZvJc89lAQRg0PsJzlGqQG9iWAdI
+ iiEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796594211; x=1797199011;
+ d=1e100.net; s=20260707; t=1796594214; x=1797199014;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=VcffigGUFP6/fenyWneqMMzd8JSdquggP/h2mbKRAGI=;
- b=a+DH4SE4AaT3P1ffepeFTH8oWHgyHE1yzrjXOkDVhHq6dW7azxJEgxYYZx8qiFF7Gl
- dFkX8mofOEUmSBCkpRpAHZrwtfYy42ewckH2wzqyOd0cieHQrOoT4Je4AqC9vIyB7rOM
- WYmwpjZ51kCyYG6bM0o9e4WtBtl8PdnaxtTFicKmd9jyLcEGykosITbGn88/mDkSAgCp
- mdUqpEYCnpEJfH6Qlp1BTdtnPy/ADzkJXQUp40Y8JgzI2y7jnAIzfuVi+6w7bOJ3f/oD
- NnFfPwUnCJZW5OEiYZn+mciCgKYFD4q/d5jNnsC4AYURcJhYyY0+zZZGC6LN8AAvZbmq
- upHw==
+ bh=O4nI01g3cJHLrG9AH5iSWCL7tYQ33O4TpCANg4bxx1E=;
+ b=q+mSRUxKsC+v5gpMHasR9L4POVukVhbcOPFutUyAStM+FdIMMFm76rW5V/fS0C28ca
+ eweQ5T8Ag0uKGgDw3NKI7qMeD1zr840gl8KUJHckfJro03qtU/CNxV/0ZKpcFC2rPddA
+ GPUYgLY0UYsI84b21WU1MyRzRXi0mk7iPxg9YALwF92wGAD0CY+z/G1OuhHwU7TTL25k
+ Rx/Sw+tRJpApC+EHj1OctiS0G/NtdCf5bH5L2C7QMKhrS5jG6xa4w/M7AvCZmvqgXBKq
+ DqQ7TbHEnF0TPDxZMCPqIIlxzbAntm6cFEGKf1OcUoPPy61Sv4uVcn9SJSddCV3wyGKQ
+ Y71A==
 X-Forwarded-Encrypted: i=1;
- AL+hErGJtZYkC7rIMoHn/dH9EFgZfwyyralDx4OlG6Fg5yY5dXNUBFDStPLd1JJeuVQR1Zen7Hpq9sJDyg4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFXK70DpkETXRxE0WqHlJUf27DMtNb3eYf/fdM9RqrlLQmHBkPI
- w0jQdLMB/jUxVrHaqHyI0QYNJ/ttdSv9snKVogYOKEDKi4AJhaGK00Ub
-X-Gm-Gg: AZFdTZdEyIxX0BNGrojXqeBCCgpTxP/4HyMXwVwfB7f4vVA+si3Hy40C934jzQXW0nb
- SvSM6qb+2evFPevjhPsiR4q+XqJvI+f3ijzJfQt/UG3VUxmAyCoQQJ/LBxi7z+Y0u1BjP6gi+7G
- XCPjOzKzqqqFwvXBJILnU10NVHXtM+XmTWA3q2CR0jS+SUmdAN0cuipJnXIrB9vcm+pZsJPPy2Y
- raLAeRtkCrbBXWOqfRwSF532KVOXsXaYtJeLPZORbW1PawuO3ZbtdXEjD0xPSbGZQkXK7UMCotg
- sjAV3fyGP+5/rTwhuhmzHn3z+JW66gN5ZKPJ/+zrH2JB+VkYZ73ZTKzanTIiR4Ycb0jAL+p/OJE
- AwOhXY9cdNjFzysaXKNjblqFFw0UDv1MOQvKYN8zT+kvER31xkybfdHZ1yD7F8wtIF4tqPjFFy+
- t67SaPm2SEaIUovOvtr5WMljyBUVjj5cXBZvCYWMeL+V/wZIJx/rtW9HMh526LsdHa7WVE6IfWz
- W2RSylroEvadnWKgSLeNyof90dEGaOHFYlISQmRo49AteZz3vMPMlb6SmqCpxQOl2LGIy6OB/82
- zFpTk3yh0GZM3N39SXdHzTK1MpW/dpgaOfybcw==
-X-Received: by 2002:a05:7301:4307:b0:386:da66:671f with SMTP id
- 5a478bee46e88-38752153c05mr8582579eec.28.1796594211195; 
- Sun, 06 Dec 2026 13:56:51 -0800 (PST)
+ AL+hErFk5Ddgf7Ng2ixOFPIqUpdFfpS/DExxSjJA3QKVBZieNuEyRhi5nEAqPoUXLFffvSYZ8WxE6H2M1SM=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGOJxkGNzJv4w5EQvcuIPe4pR3UsoCvtm1rCLle2y4y0SPaeXAl
+ RuL8NFAWJm/trlTNFirgQnJmnCYJpzu88tu8zGH4Z4bex0nBeJXoWg7W
+X-Gm-Gg: AZFdTZeFxAz3x71i2AzpoVTY0oh8HkvHe/bKehGMjYg6mJGQx1ypiB4Ukg7owGDIXuo
+ IhKr4ztKuVaeOLosSKkympSaMSex9UEapCMCec2traICqaoSXY+Giw5dkQfGtVzZ+Io1zLZdLzT
+ iDmTPYmI5kDbvlx3DO/Zqb1+Qxauul0sfO8TCDyDMHWsE6alrdmzwj+lZxkvJaWQx3MW8TgU1kr
+ 7kKDrOm3FI+wggrLRIFk5ziMspkpTwId6a/gng7OQCxlREhotlrj1nISV6sm0yIA0d2qe10fYvU
+ 2t8a2BnL5Nn7yjuk+Zx96uUVqkfbNEKlLur/Agv2wo2SokOG08rwlKpXsxKbQgR9rbhSG4HSbeS
+ PNOgZja+AZwa0PoULQV9f2ZAUxutvbwhYqmOgeCNnrxVwXCXf6BzaOqNpqVErL+MOigCT1OKCqd
+ mWclQI97+NJzAdUTisIHCGvxUNTBz3MVsM0IkZijosTumxHNeNMSQQozJHsziUHQ6ciUDovucgj
+ R6JYWywX2uZJLiBWb2g8DthQkp7W616A/n5/fkm3GHiFktO429zNXcmM2vhDcrZPjYqW5RqekLP
+ 4hwVlzF6QpxLHiNQkPlbXTvccNSSU87BjoOb1g==
+X-Received: by 2002:a05:7301:6f88:b0:385:cf42:9b9b with SMTP id
+ 5a478bee46e88-387520dbabamr10031580eec.8.1796594214131; 
+ Sun, 06 Dec 2026 13:56:54 -0800 (PST)
 Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521c102esm35642045eec.13.2026.12.06.13.56.48
+ 5a478bee46e88-387521c102esm35642045eec.13.2026.12.06.13.56.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 13:56:50 -0800 (PST)
+ Sun, 06 Dec 2026 13:56:53 -0800 (PST)
 From: Munique Feitoza <muniquefeitoz4@gmail.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -69,13 +69,14 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v8 0/2] drm/nouveau/dispnv50: read back inherited firmware
- head mode timings
-Date: Sun,  6 Dec 2026 18:56:43 -0300
-Message-ID: <20261206215645.7569-1-muniquefeitoz4@gmail.com>
+Subject: [PATCH v8 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for
+ head timing readback
+Date: Sun,  6 Dec 2026 18:56:44 -0300
+Message-ID: <20261206215645.7569-2-muniquefeitoz4@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206205322.6106-1-muniquefeitoz4@gmail.com>
+In-Reply-To: <20261206215645.7569-1-muniquefeitoz4@gmail.com>
 References: <20261206205322.6106-1-muniquefeitoz4@gmail.com>
+ <20261206215645.7569-1-muniquefeitoz4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -90,48 +91,916 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Changes in v8:
-- Split lightweight nvkm_head_func.timing() callbacks so vblank scanoutpos avoids extra BAR0 reads and 64-bit divisions in hardirq.
-- Read pre-GF119 sync polarities from DAC/SOR/PIOR state and expose them via nvif_outp_inherit().
-- Peek output inheritance before acquiring the IOR and roll back mode_blob on acquire failure.
-- Preserve cloned head encoder/connector masks using |=.
+Add NVIF_HEAD_V0_STATE and nvif_head_state() to expose the hardware head
+timings and pixel clock already read by nvkm_head_func.state() to the
+DRM client layer, together with the scanout structure (interlaced or
+progressive), the sync polarities and the output pixel depth.
 
-Munique Feitoza (2):
-  drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing
-    readback
-  drm/nouveau/dispnv50: read back hardware mode timings on probe
+To make the readout usable without regressing runtime paths:
+- split out a lightweight nvkm_head_func.timing() callback for
+  nvkm_uhead_mthd_scanoutpos() so vblank hardirq only performs the
+  existing raster timing BAR0 reads without extra clock/OR reads or
+  64-bit divisions;
+- widen nvkm_head_state.hz to 64 bits for Blackwell's 35-bit pixel
+  clock, read the upper bits and ADJ1000DIV1001 in gb202_head_state(),
+  and use div_u64() on it in nv50.c so 32-bit builds still link;
+- apply ADJ1000DIV1001 only to custom pixel clocks in nv50, gf119 and
+  gv100 head state, computing the clock and depth_valid in local
+  variables before single stores so concurrent readers cannot race;
+- decode the pixel clock MODE field (CLK_25/CLK_28/CLK_CUSTOM) on nv50
+  and gf119, reporting 0 Hz for a head without a raster so that
+  nv50_disp_super_2_1() keeps skipping PLL programming for it;
+- read the interlaced state on all chips, and all valid PIXEL_DEPTH
+  encodings and sync polarities on gf119 and later;
+- expose sync polarities from pre-GF119 DAC/SOR/PIOR state and add a
+  peek mode to nvif_outp_inherit_*() so callers can validate head state
+  before acquiring the IOR;
+- drop the spurious WARN_ON(1) on valid PIXEL_DEPTH encodings that can
+  be seen when reading back firmware state.
 
- drivers/gpu/drm/nouveau/dispnv50/corec37d.c   |  16 +-
- drivers/gpu/drm/nouveau/dispnv50/corec57d.c   |  17 +-
- drivers/gpu/drm/nouveau/dispnv50/disp.c       | 240 ++++++++++++++++--
- drivers/gpu/drm/nouveau/dispnv50/head.c       |   2 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h       |   2 +
- drivers/gpu/drm/nouveau/include/nvif/head.h   |  18 ++
- drivers/gpu/drm/nouveau/include/nvif/if0012.h |   4 +
- drivers/gpu/drm/nouveau/include/nvif/if0013.h |  22 ++
- drivers/gpu/drm/nouveau/include/nvif/outp.h   |  19 +-
- drivers/gpu/drm/nouveau/nvif/head.c           |  29 +++
- drivers/gpu/drm/nouveau/nvif/outp.c           |  36 ++-
- .../gpu/drm/nouveau/nvkm/engine/disp/g94.c    |   3 +
- .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  |  78 +++++-
- .../gpu/drm/nouveau/nvkm/engine/disp/gf119.c  |  71 +++++-
- .../gpu/drm/nouveau/nvkm/engine/disp/gv100.c  |  69 ++++-
- .../gpu/drm/nouveau/nvkm/engine/disp/head.h   |  35 ++-
- .../gpu/drm/nouveau/nvkm/engine/disp/ior.h    |   3 +
- .../gpu/drm/nouveau/nvkm/engine/disp/nv50.c   |  43 +++-
- .../gpu/drm/nouveau/nvkm/engine/disp/tu102.c  |   1 +
- .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  |  35 ++-
- .../gpu/drm/nouveau/nvkm/engine/disp/uoutp.c  |  13 +-
- 21 files changed, 662 insertions(+), 94 deletions(-)
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+ drivers/gpu/drm/nouveau/include/nvif/head.h   | 18 +++++
+ drivers/gpu/drm/nouveau/include/nvif/if0012.h |  4 +
+ drivers/gpu/drm/nouveau/include/nvif/if0013.h | 22 ++++++
+ drivers/gpu/drm/nouveau/include/nvif/outp.h   | 19 ++++-
+ drivers/gpu/drm/nouveau/nvif/head.c           | 29 +++++++
+ drivers/gpu/drm/nouveau/nvif/outp.c           | 36 +++++----
+ .../gpu/drm/nouveau/nvkm/engine/disp/g94.c    |  3 +
+ .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  | 78 +++++++++++++++----
+ .../gpu/drm/nouveau/nvkm/engine/disp/gf119.c  | 71 ++++++++++++++---
+ .../gpu/drm/nouveau/nvkm/engine/disp/gv100.c  | 69 +++++++++++++---
+ .../gpu/drm/nouveau/nvkm/engine/disp/head.h   | 35 ++++++++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/ior.h    |  3 +
+ .../gpu/drm/nouveau/nvkm/engine/disp/nv50.c   | 43 ++++++++--
+ .../gpu/drm/nouveau/nvkm/engine/disp/tu102.c  |  1 +
+ .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  | 35 ++++++++-
+ .../gpu/drm/nouveau/nvkm/engine/disp/uoutp.c  | 13 +++-
+ 16 files changed, 415 insertions(+), 64 deletions(-)
 
+diff --git a/drivers/gpu/drm/nouveau/include/nvif/head.h b/drivers/gpu/drm/nouveau/include/nvif/head.h
+index 3ec36999e9560d..321571bcb9a699 100644
+--- a/drivers/gpu/drm/nouveau/include/nvif/head.h
++++ b/drivers/gpu/drm/nouveau/include/nvif/head.h
+@@ -18,6 +18,24 @@ nvif_head_id(struct nvif_head *head)
+ 	return head->object.handle;
+ }
+ 
++struct nvif_head_state {
++	u64 hz;
++	u16 htotal;
++	u16 hsynce;
++	u16 hblanke;
++	u16 hblanks;
++	u16 vtotal;
++	u16 vsynce;
++	u16 vblanke;
++	u16 vblanks;
++	bool interlaced;
++	bool sync_valid;
++	bool nhsync;
++	bool nvsync;
++	u8 depth;
++};
++
++int nvif_head_state(struct nvif_head *head, struct nvif_head_state *state);
+ int nvif_head_vblank_event_ctor(struct nvif_head *, const char *name, nvif_event_func, bool wait,
+ 				struct nvif_event *);
+ #endif
+diff --git a/drivers/gpu/drm/nouveau/include/nvif/if0012.h b/drivers/gpu/drm/nouveau/include/nvif/if0012.h
+index bde9bfae8d11f4..ea223581e503ae 100644
+--- a/drivers/gpu/drm/nouveau/include/nvif/if0012.h
++++ b/drivers/gpu/drm/nouveau/include/nvif/if0012.h
+@@ -129,6 +129,10 @@ union nvif_outp_inherit_args {
+ 		__u8 or;
+ 		__u8 link;
+ 		__u8 head;
++		__u8 peek;
++		__u8 sync_valid;
++		__u8 nhsync;
++		__u8 nvsync;
+ 		union {
+ 			struct {
+ 				// TODO: Figure out padding, and whether we even want this field
+diff --git a/drivers/gpu/drm/nouveau/include/nvif/if0013.h b/drivers/gpu/drm/nouveau/include/nvif/if0013.h
+index 6756c7467ae4ef..9f9628efe5ff14 100644
+--- a/drivers/gpu/drm/nouveau/include/nvif/if0013.h
++++ b/drivers/gpu/drm/nouveau/include/nvif/if0013.h
+@@ -16,6 +16,7 @@ union nvif_head_event_args {
+ };
+ 
+ #define NVIF_HEAD_V0_SCANOUTPOS 0x00
++#define NVIF_HEAD_V0_STATE      0x01
+ 
+ union nvif_head_scanoutpos_args {
+ 	struct nvif_head_scanoutpos_v0 {
+@@ -32,4 +33,25 @@ union nvif_head_scanoutpos_args {
+ 		__u16 hline;
+ 	} v0;
+ };
++
++union nvif_head_state_args {
++	struct nvif_head_state_v0 {
++		__u8  version;
++		__u8  interlaced;
++		__u8  sync_valid;
++		__u8  nhsync;
++		__u8  nvsync;
++		__u8  depth;
++		__u8  pad06[2];
++		__u64 hz;
++		__u16 htotal;
++		__u16 hsynce;
++		__u16 hblanke;
++		__u16 hblanks;
++		__u16 vtotal;
++		__u16 vsynce;
++		__u16 vblanke;
++		__u16 vblanks;
++	} v0;
++};
+ #endif
+diff --git a/drivers/gpu/drm/nouveau/include/nvif/outp.h b/drivers/gpu/drm/nouveau/include/nvif/outp.h
+index bc122a5ba7df78..201ff1666f0bb0 100644
+--- a/drivers/gpu/drm/nouveau/include/nvif/outp.h
++++ b/drivers/gpu/drm/nouveau/include/nvif/outp.h
+@@ -71,10 +71,21 @@ int nvif_outp_load_detect(struct nvif_outp *, u32 loadval);
+ int nvif_outp_acquire_dac(struct nvif_outp *);
+ int nvif_outp_acquire_sor(struct nvif_outp *, bool hda);
+ int nvif_outp_acquire_pior(struct nvif_outp *);
+-int nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, u8 *proto_out);
+-int nvif_outp_inherit_lvds(struct nvif_outp *outp, u8 *proto_out);
+-int nvif_outp_inherit_tmds(struct nvif_outp *outp, u8 *proto_out);
+-int nvif_outp_inherit_dp(struct nvif_outp *outp, u8 *proto_out);
++struct nvif_outp_inherit_info {
++	u8 proto;
++	bool sync_valid;
++	bool nhsync;
++	bool nvsync;
++};
++
++int nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, bool peek,
++			      struct nvif_outp_inherit_info *info);
++int nvif_outp_inherit_lvds(struct nvif_outp *outp, bool peek,
++			   struct nvif_outp_inherit_info *info);
++int nvif_outp_inherit_tmds(struct nvif_outp *outp, bool peek,
++			   struct nvif_outp_inherit_info *info);
++int nvif_outp_inherit_dp(struct nvif_outp *outp, bool peek,
++			 struct nvif_outp_inherit_info *info);
+ 
+ void nvif_outp_release(struct nvif_outp *);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nvif/head.c b/drivers/gpu/drm/nouveau/nvif/head.c
+index f00e01d232db43..14d019849139b5 100644
+--- a/drivers/gpu/drm/nouveau/nvif/head.c
++++ b/drivers/gpu/drm/nouveau/nvif/head.c
+@@ -26,6 +26,35 @@
+ #include <nvif/class.h>
+ #include <nvif/if0013.h>
+ 
++int
++nvif_head_state(struct nvif_head *head, struct nvif_head_state *state)
++{
++	struct nvif_head_state_v0 args;
++	int ret;
++
++	args.version = 0;
++
++	ret = nvif_object_mthd(&head->object, NVIF_HEAD_V0_STATE, &args, sizeof(args));
++	if (ret)
++		return ret;
++
++	state->hz      = args.hz;
++	state->htotal  = args.htotal;
++	state->hsynce  = args.hsynce;
++	state->hblanke = args.hblanke;
++	state->hblanks = args.hblanks;
++	state->vtotal  = args.vtotal;
++	state->vsynce  = args.vsynce;
++	state->vblanke = args.vblanke;
++	state->vblanks = args.vblanks;
++	state->interlaced = args.interlaced;
++	state->sync_valid = args.sync_valid;
++	state->nhsync = args.nhsync;
++	state->nvsync = args.nvsync;
++	state->depth = args.depth;
++	return 0;
++}
++
+ int
+ nvif_head_vblank_event_ctor(struct nvif_head *head, const char *name, nvif_event_func func,
+ 			    bool wait, struct nvif_event *event)
+diff --git a/drivers/gpu/drm/nouveau/nvif/outp.c b/drivers/gpu/drm/nouveau/nvif/outp.c
+index 8cf4775a0a1eb5..cb1ae72e1ceeb6 100644
+--- a/drivers/gpu/drm/nouveau/nvif/outp.c
++++ b/drivers/gpu/drm/nouveau/nvif/outp.c
+@@ -352,54 +352,63 @@ nvif_outp_acquire_dac(struct nvif_outp *outp)
+ 
+ static int
+ nvif_outp_inherit(struct nvif_outp *outp,
+-		  u8 proto,
++		  u8 proto, bool peek,
+ 		  struct nvif_outp_inherit_v0 *args,
+-		  u8 *proto_out)
++		  struct nvif_outp_inherit_info *info)
+ {
+ 	int ret;
+ 
+ 	args->version = 0;
+ 	args->proto = proto;
++	args->peek = peek;
+ 
+ 	ret = nvif_mthd(&outp->object, NVIF_OUTP_V0_INHERIT, args, sizeof(*args));
+ 	if (ret)
+ 		return ret;
+ 
+-	outp->or.id = args->or;
+-	outp->or.link = args->link;
+-	*proto_out = args->proto;
++	if (!peek) {
++		outp->or.id = args->or;
++		outp->or.link = args->link;
++	}
++	info->proto = args->proto;
++	info->sync_valid = args->sync_valid;
++	info->nhsync = args->nhsync;
++	info->nvsync = args->nvsync;
+ 	return 0;
+ }
+ 
+ int
+-nvif_outp_inherit_lvds(struct nvif_outp *outp, u8 *proto_out)
++nvif_outp_inherit_lvds(struct nvif_outp *outp, bool peek,
++		       struct nvif_outp_inherit_info *info)
+ {
+ 	struct nvif_outp_inherit_v0 args;
+ 	int ret;
+ 
+-	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_LVDS, &args, proto_out);
++	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_LVDS, peek, &args, info);
+ 	NVIF_ERRON(ret && ret != -ENODEV, &outp->object, "[INHERIT proto:LVDS] ret:%d", ret);
+ 	return ret ?: args.head;
+ }
+ 
+ int
+-nvif_outp_inherit_tmds(struct nvif_outp *outp, u8 *proto_out)
++nvif_outp_inherit_tmds(struct nvif_outp *outp, bool peek,
++		       struct nvif_outp_inherit_info *info)
+ {
+ 	struct nvif_outp_inherit_v0 args;
+ 	int ret;
+ 
+-	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_TMDS, &args, proto_out);
++	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_TMDS, peek, &args, info);
+ 	NVIF_ERRON(ret && ret != -ENODEV, &outp->object, "[INHERIT proto:TMDS] ret:%d", ret);
+ 	return ret ?: args.head;
+ }
+ 
+ int
+-nvif_outp_inherit_dp(struct nvif_outp *outp, u8 *proto_out)
++nvif_outp_inherit_dp(struct nvif_outp *outp, bool peek,
++		     struct nvif_outp_inherit_info *info)
+ {
+ 	struct nvif_outp_inherit_v0 args;
+ 	int ret;
+ 
+-	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_DP, &args, proto_out);
++	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_DP, peek, &args, info);
+ 	NVIF_ERRON(ret && ret != -ENODEV, &outp->object, "[INHERIT proto:DP] ret:%d", ret);
+ 
+ 	// TODO: Get current link info
+@@ -408,12 +417,13 @@ nvif_outp_inherit_dp(struct nvif_outp *outp, u8 *proto_out)
+ }
+ 
+ int
+-nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, u8 *proto_out)
++nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, bool peek,
++			  struct nvif_outp_inherit_info *info)
+ {
+ 	struct nvif_outp_inherit_v0 args;
+ 	int ret;
+ 
+-	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_RGB_CRT, &args, proto_out);
++	ret = nvif_outp_inherit(outp, NVIF_OUTP_INHERIT_V0_RGB_CRT, peek, &args, info);
+ 	NVIF_ERRON(ret && ret != -ENODEV, &outp->object, "[INHERIT proto:RGB_CRT] ret:%d", ret);
+ 	return ret ?: args.head;
+ }
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/g94.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/g94.c
+index 843a2661ce9d8e..f04e0d71353243 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/g94.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/g94.c
+@@ -285,6 +285,9 @@ g94_sor_state(struct nvkm_ior *sor, struct nvkm_ior_state *state)
+ 	}
+ 
+ 	state->head = ctrl & 0x00000003;
++	state->sync_valid = true;
++	state->nhsync = !!(ctrl & BIT(12));
++	state->nvsync = !!(ctrl & BIT(13));
+ 	nv50_pior_depth(sor, state, ctrl);
+ }
+ 
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+index d0360610f9fad3..305d3c19f09263 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+@@ -88,7 +88,7 @@ gb202_sor_hdmi_gcp(struct nvkm_ior *sor, int head, bool enable)
+  * heads 0x800 apart (see NVCA7D_HEAD_SET_*(a) in clca7d.h).
+  */
+ static void
+-gb202_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++gb202_head_timing(struct nvkm_head *head, struct nvkm_head_state *state)
+ {
+ 	struct nvkm_device *device = head->disp->engine.subdev.device;
+ 	const u32 hoff = (state == &head->arm) * 0x8000 + head->id * 0x800;
+@@ -106,21 +106,70 @@ gb202_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
+ 	data = nvkm_rd32(device, 0x682070 + hoff);
+ 	state->vblanks = (data & 0xffff0000) >> 16;
+ 	state->hblanks = (data & 0x0000ffff);
+-	/* Bit 31 is ADJ1000DIV1001, not a HERTZ bit. We don't have enough bits
+-	 * to add the full clock in hz on Blackwell (35 bits), but state->hz
+-	 * is unused and obsolete under GSP so this is fine.
+-	 */
+-	state->hz = nvkm_rd32(device, 0x68200c + hoff) & 0x7fffffff;
++}
++
++static void
++gb202_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++{
++	struct nvkm_device *device = head->disp->engine.subdev.device;
++	const u32 hoff = (state == &head->arm) * 0x8000 + head->id * 0x800;
++	u32 data, lo, hi;
++	u64 hz;
++
++	gb202_head_timing(head, state);
++	state->interlaced = (nvkm_rd32(device, 0x682008 + hoff) & 0x3) == 1;
++	lo = nvkm_rd32(device, 0x68200c + hoff);
++	hi = nvkm_rd32(device, 0x6820c0 + hoff);
++	hz = (u64)(hi & 0xf) << 31 | (lo & 0x7fffffff);
++	if (lo & BIT(31))
++		hz = DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
++	state->hz = hz;
+ 
+ 	data = nvkm_rd32(device, 0x682004 + hoff);
+-	switch ((data & 0x000000f0) >> 4) {
+-	case 5: state->or.depth = 30; break;
+-	case 4: state->or.depth = 24; break;
+-	case 1: state->or.depth = 18; break;
+-	default:
+-		state->or.depth = 18;
+-		WARN_ON(1);
+-		break;
++	state->or.sync_valid = true;
++	state->or.nhsync = !!(data & 0x00000004);
++	state->or.nvsync = !!(data & 0x00000008);
++	{
++		bool depth_valid = true;
++
++		switch ((data & 0x000000f0) >> 4) {
++		case 10:
++			state->or.depth = 18;
++			break;
++		case 9:
++			state->or.depth = 16;
++			break;
++		case 8:
++			state->or.depth = 48;
++			break;
++		case 7:
++			state->or.depth = 36;
++			break;
++		case 6:
++			state->or.depth = 32;
++			break;
++		case 5:
++			state->or.depth = 30;
++			break;
++		case 4:
++		case 3:
++			state->or.depth = 24;
++			break;
++		case 2:
++			state->or.depth = 20;
++			break;
++		case 1:
++			state->or.depth = 18;
++			break;
++		case 0:
++			state->or.depth = 16;
++			break;
++		default:
++			state->or.depth = 18;
++			depth_valid = false;
++			break;
++		}
++		state->or.depth_valid = depth_valid;
+ 	}
+ }
+ 
+@@ -160,6 +209,7 @@ gb202_disp_intr(struct nvkm_inth *inth)
+ 
+ static const struct nvkm_head_func
+ gb202_gsp_head = {
++	.timing = gb202_head_timing,
+ 	.state = gb202_head_state,
+ 	.rgpos = gv100_head_rgpos,
+ 	.vblank_get = gb202_head_vblank_get,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
+index 83a1323600ae78..f90238d72f3997 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
+@@ -420,7 +420,7 @@ gf119_head_rgclk(struct nvkm_head *head, int div)
+ }
+ 
+ static void
+-gf119_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++gf119_head_timing(struct nvkm_head *head, struct nvkm_head_state *state)
+ {
+ 	struct nvkm_device *device = head->disp->engine.subdev.device;
+ 	const u32 hoff = (state == &head->asy) * 0x20000 + head->id * 0x300;
+@@ -438,23 +438,72 @@ gf119_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
+ 	data = nvkm_rd32(device, 0x640420 + hoff);
+ 	state->vblanks = (data & 0xffff0000) >> 16;
+ 	state->hblanks = (data & 0x0000ffff);
+-	state->hz = nvkm_rd32(device, 0x640450 + hoff);
++}
++
++static void
++gf119_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++{
++	struct nvkm_device *device = head->disp->engine.subdev.device;
++	const u32 hoff = (state == &head->asy) * 0x20000 + head->id * 0x300;
++	u32 data, mode;
++	u64 hz;
++
++	gf119_head_timing(head, state);
++	state->interlaced = (nvkm_rd32(device, 0x640408 + hoff) & 0x1) == 1;
++	data = nvkm_rd32(device, 0x640454 + hoff);
++	mode = (data & 0x00300000) >> 20;
++	data = nvkm_rd32(device, 0x640450 + hoff);
++	hz = data & 0x7fffffff;
++	if (data & BIT(31))
++		hz = DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
++	state->hz = nvkm_head_clk_hz(state, mode, hz);
+ 
+ 	data = nvkm_rd32(device, 0x640404 + hoff);
+-	switch ((data & 0x000003c0) >> 6) {
+-	case 6: state->or.depth = 30; break;
+-	case 5: state->or.depth = 24; break;
+-	case 2: state->or.depth = 18; break;
+-	case 0: state->or.depth = 18; break; /*XXX: "default" */
+-	default:
+-		state->or.depth = 18;
+-		WARN_ON(1);
+-		break;
++	state->or.sync_valid = true;
++	state->or.nhsync = !!(data & 0x00000008);
++	state->or.nvsync = !!(data & 0x00000010);
++	{
++		bool depth_valid = true;
++
++		switch ((data & 0x000003c0) >> 6) {
++		case 9:
++			state->or.depth = 48;
++			break;
++		case 8:
++			state->or.depth = 36;
++			break;
++		case 7:
++			state->or.depth = 32;
++			break;
++		case 6:
++			state->or.depth = 30;
++			break;
++		case 5:
++		case 4:
++			state->or.depth = 24;
++			break;
++		case 3:
++			state->or.depth = 20;
++			break;
++		case 2:
++			state->or.depth = 18;
++			break;
++		case 1:
++			state->or.depth = 16;
++			break;
++		case 0: /* PIXEL_DEPTH_DEFAULT */
++		default:
++			state->or.depth = 18;
++			depth_valid = false;
++			break;
++		}
++		state->or.depth_valid = depth_valid;
+ 	}
+ }
+ 
+ static const struct nvkm_head_func
+ gf119_head = {
++	.timing = gf119_head_timing,
+ 	.state = gf119_head_state,
+ 	.rgpos = nv50_head_rgpos,
+ 	.rgclk = gf119_head_rgclk,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
+index 0608266188d3ea..cea2f9f0ceeb28 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c
+@@ -264,7 +264,7 @@ gv100_head_rgpos(struct nvkm_head *head, u16 *hline, u16 *vline)
+ }
+ 
+ void
+-gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++gv100_head_timing(struct nvkm_head *head, struct nvkm_head_state *state)
+ {
+ 	struct nvkm_device *device = head->disp->engine.subdev.device;
+ 	const u32 hoff = (state == &head->arm) * 0x8000 + head->id * 0x400;
+@@ -282,22 +282,71 @@ gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
+ 	data = nvkm_rd32(device, 0x682070 + hoff);
+ 	state->vblanks = (data & 0xffff0000) >> 16;
+ 	state->hblanks = (data & 0x0000ffff);
+-	state->hz = nvkm_rd32(device, 0x68200c + hoff);
++}
++
++void
++gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++{
++	struct nvkm_device *device = head->disp->engine.subdev.device;
++	const u32 hoff = (state == &head->arm) * 0x8000 + head->id * 0x400;
++	u32 data;
++
++	gv100_head_timing(head, state);
++	state->interlaced = (nvkm_rd32(device, 0x682008 + hoff) & 0x3) == 1;
++	data = nvkm_rd32(device, 0x68200c + hoff);
++	{
++		u64 hz = data & 0x7fffffff;
++
++		if (data & BIT(31))
++			hz = DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
++		state->hz = hz;
++	}
+ 
+ 	data = nvkm_rd32(device, 0x682004 + hoff);
+-	switch ((data & 0x000000f0) >> 4) {
+-	case 5: state->or.depth = 30; break;
+-	case 4: state->or.depth = 24; break;
+-	case 1: state->or.depth = 18; break;
+-	default:
+-		state->or.depth = 18;
+-		WARN_ON(1);
+-		break;
++	state->or.sync_valid = true;
++	state->or.nhsync = !!(data & 0x00000004);
++	state->or.nvsync = !!(data & 0x00000008);
++	{
++		bool depth_valid = true;
++
++		switch ((data & 0x000000f0) >> 4) {
++		case 8:
++			state->or.depth = 48;
++			break;
++		case 7:
++			state->or.depth = 36;
++			break;
++		case 6:
++			state->or.depth = 32;
++			break;
++		case 5:
++			state->or.depth = 30;
++			break;
++		case 4:
++		case 3:
++			state->or.depth = 24;
++			break;
++		case 2:
++			state->or.depth = 20;
++			break;
++		case 1:
++			state->or.depth = 18;
++			break;
++		case 0:
++			state->or.depth = 16;
++			break;
++		default:
++			state->or.depth = 18;
++			depth_valid = false;
++			break;
++		}
++		state->or.depth_valid = depth_valid;
+ 	}
+ }
+ 
+ static const struct nvkm_head_func
+ gv100_head = {
++	.timing = gv100_head_timing,
+ 	.state = gv100_head_state,
+ 	.rgpos = gv100_head_rgpos,
+ 	.rgclk = gf119_head_rgclk,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
+index 5976498da90947..99be98ff54ef2d 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/head.h
+@@ -20,11 +20,18 @@ struct nvkm_head {
+ 		u16 vsynce;
+ 		u16 vblanke;
+ 		u16 vblanks;
+-		u32 hz;
++		u64 hz;
++		bool interlaced;
+ 
+-		/* Prior to GF119, these are set by the OR. */
++		/* Prior to GF119, these are set by the OR and are not read
++		 * back by head->func->state(); they are left zeroed.
++		 */
+ 		struct {
+ 			u8 depth;
++			bool depth_valid;
++			bool sync_valid;
++			bool nhsync;
++			bool nvsync;
+ 		} or;
+ 	} arm, asy;
+ 
+@@ -36,6 +43,7 @@ void nvkm_head_del(struct nvkm_head **);
+ struct nvkm_head *nvkm_head_find(struct nvkm_disp *, int id);
+ 
+ struct nvkm_head_func {
++	void (*timing)(struct nvkm_head *head, struct nvkm_head_state *state);
+ 	void (*state)(struct nvkm_head *, struct nvkm_head_state *);
+ 	void (*rgpos)(struct nvkm_head *, u16 *hline, u16 *vline);
+ 	void (*rgclk)(struct nvkm_head *, int div);
+@@ -43,6 +51,28 @@ struct nvkm_head_func {
+ 	void (*vblank_put)(struct nvkm_head *);
+ };
+ 
++/* The pixel clock MODE field selects CLK_25 (0), CLK_28 (1) or CLK_CUSTOM (2).
++ * The fixed VGA presets make the FREQUENCY field meaningless.  A head without
++ * a raster (htotal or vtotal of zero) is inactive, so report 0 Hz for it
++ * rather than a preset, as nv50_disp_super_2_1() relies on that.
++ * Must be called after htotal and vtotal have been read into @state.
++ * @custom_hz is the decoded FREQUENCY field, used for CLK_CUSTOM.
++ */
++static inline u64
++nvkm_head_clk_hz(const struct nvkm_head_state *state, u32 mode, u64 custom_hz)
++{
++	const bool active = state->htotal && state->vtotal;
++
++	switch (mode) {
++	case 0:
++		return active ? 25175000 : 0;
++	case 1:
++		return active ? 28322000 : 0;
++	default:
++		return custom_hz;
++	}
++}
++
+ int nv50_head_cnt(struct nvkm_disp *, unsigned long *);
+ int nv50_head_new(struct nvkm_disp *, int id);
+ void nv50_head_rgpos(struct nvkm_head *, u16 *, u16 *);
+@@ -53,6 +83,7 @@ void gf119_head_rgclk(struct nvkm_head *, int);
+ 
+ int gv100_head_cnt(struct nvkm_disp *, unsigned long *);
+ int gv100_head_new(struct nvkm_disp *, int id);
++void gv100_head_timing(struct nvkm_head *head, struct nvkm_head_state *state);
+ void gv100_head_state(struct nvkm_head *head, struct nvkm_head_state *state);
+ void gv100_head_rgpos(struct nvkm_head *head, u16 *hline, u16 *vline);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
+index 5d682a774f2dd3..8fa54f82763ba4 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
+@@ -33,6 +33,9 @@ struct nvkm_ior {
+ 		} proto:3;
+ 		unsigned link:2;
+ 		unsigned head:8;
++		bool sync_valid:1;
++		bool nhsync:1;
++		bool nvsync:1;
+ 	} arm, asy;
+ 
+ 	/* Armed DP state. */
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+index 03a5f88a4b993c..db33a06d4485f2 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+@@ -132,6 +132,9 @@ nv50_pior_state(struct nvkm_ior *pior, struct nvkm_ior_state *state)
+ 	}
+ 
+ 	state->head = ctrl & 0x00000003;
++	state->sync_valid = true;
++	state->nhsync = !!(ctrl & BIT(12));
++	state->nvsync = !!(ctrl & BIT(13));
+ 	nv50_pior_depth(pior, state, ctrl);
+ }
+ 
+@@ -246,6 +249,9 @@ nv50_sor_state(struct nvkm_ior *sor, struct nvkm_ior_state *state)
+ 	}
+ 
+ 	state->head = ctrl & 0x00000003;
++	state->sync_valid = true;
++	state->nhsync = !!(ctrl & BIT(12));
++	state->nvsync = !!(ctrl & BIT(13));
+ }
+ 
+ static const struct nvkm_ior_func
+@@ -342,6 +348,13 @@ nv50_dac_state(struct nvkm_ior *dac, struct nvkm_ior_state *state)
+ 	}
+ 
+ 	state->head = ctrl & 0x00000003;
++	{
++		u32 pol = nvkm_rd32(device, 0x610bdc + coff);
++
++		state->sync_valid = true;
++		state->nhsync = !!(pol & BIT(0));
++		state->nvsync = !!(pol & BIT(1));
++	}
+ }
+ 
+ static const struct nvkm_ior_func
+@@ -403,7 +416,7 @@ nv50_head_rgpos(struct nvkm_head *head, u16 *hline, u16 *vline)
+ }
+ 
+ static void
+-nv50_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++nv50_head_timing(struct nvkm_head *head, struct nvkm_head_state *state)
+ {
+ 	struct nvkm_device *device = head->disp->engine.subdev.device;
+ 	const u32 hoff = head->id * 0x540 + (state == &head->arm) * 4;
+@@ -421,11 +434,29 @@ nv50_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
+ 	data = nvkm_rd32(device, 0x610b00 + hoff);
+ 	state->vsynce = (data & 0xffff0000) >> 16;
+ 	state->hsynce = (data & 0x0000ffff);
+-	state->hz = (nvkm_rd32(device, 0x610ad0 + hoff) & 0x003fffff) * 1000;
++}
++
++static void
++nv50_head_state(struct nvkm_head *head, struct nvkm_head_state *state)
++{
++	struct nvkm_device *device = head->disp->engine.subdev.device;
++	const u32 hoff = head->id * 0x540 + (state == &head->arm) * 4;
++	u32 data;
++	u64 hz;
++
++	nv50_head_timing(head, state);
++	data = nvkm_rd32(device, 0x610a48 + hoff);
++	state->interlaced = ((data >> 1) & 0x3) == 1;
++	data = nvkm_rd32(device, 0x610ad0 + hoff);
++	hz = (u64)(data & 0x003fffff) * 1000;
++	if (data & BIT(24))
++		hz = DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
++	state->hz = nvkm_head_clk_hz(state, (data & 0x00c00000) >> 22, hz);
+ }
+ 
+ static const struct nvkm_head_func
+ nv50_head = {
++	.timing = nv50_head_timing,
+ 	.state = nv50_head_state,
+ 	.rgpos = nv50_head_rgpos,
+ 	.rgclk = nv50_head_rgclk,
+@@ -1146,7 +1177,7 @@ nv50_disp_super_3_0(struct nvkm_disp *disp, struct nvkm_head *head)
+ 		return;
+ 
+ 	/* Execute OnInt3 IED script. */
+-	nv50_disp_super_ied_on(head, ior, 1, head->asy.hz / 1000);
++	nv50_disp_super_ied_on(head, ior, 1, div_u64(head->asy.hz, 1000));
+ 
+ 	/* OR-specific handling. */
+ 	if (ior->func->war_3)
+@@ -1157,7 +1188,7 @@ static void
+ nv50_disp_super_2_2_dp(struct nvkm_head *head, struct nvkm_ior *ior)
+ {
+ 	struct nvkm_subdev *subdev = &head->disp->engine.subdev;
+-	const u32      khz = head->asy.hz / 1000;
++	const u32      khz = div_u64(head->asy.hz, 1000);
+ 	const u32 linkKBps = ior->dp.bw * 27000;
+ 	const u32   symbol = 100000;
+ 	int bestTU = 0, bestVTUi = 0, bestVTUf = 0, bestVTUa = 0;
+@@ -1262,7 +1293,7 @@ nv50_disp_super_2_2_dp(struct nvkm_head *head, struct nvkm_ior *ior)
+ void
+ nv50_disp_super_2_2(struct nvkm_disp *disp, struct nvkm_head *head)
+ {
+-	const u32 khz = head->asy.hz / 1000;
++	const u32 khz = div_u64(head->asy.hz, 1000);
+ 	struct nvkm_outp *outp;
+ 	struct nvkm_ior *ior;
+ 
+@@ -1308,7 +1339,7 @@ void
+ nv50_disp_super_2_1(struct nvkm_disp *disp, struct nvkm_head *head)
+ {
+ 	struct nvkm_devinit *devinit = disp->engine.subdev.device->devinit;
+-	const u32 khz = head->asy.hz / 1000;
++	const u32 khz = div_u64(head->asy.hz, 1000);
+ 	HEAD_DBG(head, "supervisor 2.1 - %d khz", khz);
+ 	if (khz)
+ 		nvkm_devinit_pll_set(devinit, PLL_VPLL0 + head->id, khz);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/tu102.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/tu102.c
+index f6c163072ff666..a661b18088a61f 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/tu102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/tu102.c
+@@ -142,6 +142,7 @@ tu102_head_vblank_get(struct nvkm_head *head)
+ 
+ const struct nvkm_head_func
+ tu102_gsp_head = {
++	.timing = gv100_head_timing,
+ 	.state = gv100_head_state,
+ 	.rgpos = gv100_head_rgpos,
+ 	.vblank_get = tu102_head_vblank_get,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
+index f072cec1604028..c4f501cce10a16 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
+@@ -50,7 +50,10 @@ nvkm_uhead_mthd_scanoutpos(struct nvkm_head *head, void *argv, u32 argc)
+ 	if (argc != sizeof(args->v0) || args->v0.version != 0)
+ 		return -ENOSYS;
+ 
+-	head->func->state(head, &head->arm);
++	if (head->func->timing)
++		head->func->timing(head, &head->arm);
++	else
++		head->func->state(head, &head->arm);
+ 	args->v0.vtotal  = head->arm.vtotal;
+ 	args->v0.vblanks = head->arm.vblanks;
+ 	args->v0.vblanke = head->arm.vblanke;
+@@ -71,6 +74,35 @@ nvkm_uhead_mthd_scanoutpos(struct nvkm_head *head, void *argv, u32 argc)
+ 	return 0;
+ }
+ 
++static int
++nvkm_uhead_mthd_state(struct nvkm_head *head, void *argv, u32 argc)
++{
++	union nvif_head_state_args *args = argv;
++
++	if (argc != sizeof(args->v0) || args->v0.version != 0)
++		return -ENOSYS;
++
++	if (!head->func->state)
++		return -EOPNOTSUPP;
++
++	head->func->state(head, &head->arm);
++	args->v0.hz      = head->arm.hz;
++	args->v0.htotal  = head->arm.htotal;
++	args->v0.hsynce  = head->arm.hsynce;
++	args->v0.hblanke = head->arm.hblanke;
++	args->v0.hblanks = head->arm.hblanks;
++	args->v0.vtotal  = head->arm.vtotal;
++	args->v0.vsynce  = head->arm.vsynce;
++	args->v0.vblanke = head->arm.vblanke;
++	args->v0.vblanks = head->arm.vblanks;
++	args->v0.interlaced = head->arm.interlaced;
++	args->v0.sync_valid = head->arm.or.sync_valid;
++	args->v0.nhsync = head->arm.or.nhsync;
++	args->v0.nvsync = head->arm.or.nvsync;
++	args->v0.depth = head->arm.or.depth_valid ? head->arm.or.depth : 0;
++	return 0;
++}
++
+ static int
+ nvkm_uhead_mthd(struct nvkm_object *object, u32 mthd, void *argv, u32 argc)
+ {
+@@ -78,6 +110,7 @@ nvkm_uhead_mthd(struct nvkm_object *object, u32 mthd, void *argv, u32 argc)
+ 
+ 	switch (mthd) {
+ 	case NVIF_HEAD_V0_SCANOUTPOS: return nvkm_uhead_mthd_scanoutpos(head, argv, argc);
++	case NVIF_HEAD_V0_STATE:      return nvkm_uhead_mthd_state(head, argv, argc);
+ 	default:
+ 		return -EINVAL;
+ 	}
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
+index 9887b3898505b0..1ca15390b0717d 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
+@@ -423,14 +423,21 @@ nvkm_uoutp_mthd_inherit(struct nvkm_outp *outp, void *argv, u32 argc)
+ 		return -EBUSY;
+ 	}
+ 
+-	/* Mark the outp acquired by userspace now that we've confirmed it's already active */
+-	OUTP_TRACE(outp, "inherit %02x |= %02x %p", outp->acquired, NVKM_OUTP_USER, ior);
+-	nvkm_outp_acquire_ior(outp, NVKM_OUTP_USER, ior);
++	if (!args->v0.peek) {
++		/* Mark the outp acquired by userspace now that we've confirmed
++		 * it's already active.
++		 */
++		OUTP_TRACE(outp, "inherit %02x |= %02x %p", outp->acquired, NVKM_OUTP_USER, ior);
++		nvkm_outp_acquire_ior(outp, NVKM_OUTP_USER, ior);
++	}
+ 
+ 	args->v0.or = ior->id;
+ 	args->v0.link = ior->arm.link;
+ 	args->v0.head = ffs(ior->arm.head) - 1;
+ 	args->v0.proto = ior->arm.proto_evo;
++	args->v0.sync_valid = ior->arm.sync_valid;
++	args->v0.nhsync = ior->arm.nhsync;
++	args->v0.nvsync = ior->arm.nvsync;
+ 
+ 	return ret;
+ }
 -- 
 2.56.1
 
