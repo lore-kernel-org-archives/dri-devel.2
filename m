@@ -2,64 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C97D606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A442606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=TdHyIM6n;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=pS+blj4b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBDGjx8Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1AC4210FBBB;
-	Tue,  8 Dec 2026 15:43:28 +0000 (UTC)
-X-Greylist: delayed 381 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 21:15:47 UTC
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44917113181
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 21:15:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796418946;
- bh=gmllMwLkebNtk7MCZiwrLUWzscmVm5V9FgAHQY3PgBA=;
- b=TdHyIM6n6natea8Y2fr/Xo8KMlcTK0D8Yf6dzWLh6UBEfmNuwsvip/LhfHJ7xvgH2hK8J6ul4
- H840lK5QI/EczEBAUljggUByBR8Zxn5spinJddPbJBhRYTtbPDxgxKD8miJKYP/B+aMijpDXxau
- S00Yq92+w/dZci7LD49RI1w=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796418946;
- bh=gmllMwLkebNtk7MCZiwrLUWzscmVm5V9FgAHQY3PgBA=;
- b=pS+blj4bSy/+gaOeJT4vYGLxsf/JTR0LRh+EETHOU1BMtV3l5Yyck+G0PhOM2FIfs0Sm+LHum
- tTPV7KZUpz4cE4OMTEvPCfr66v0dsWoijx7admkdLk2SEAajQ7AWengKoN/hMsy4KCbgt+Vhfn8
- Dtu94F68eqdAtkSvFLXa0gg=
-CFBL-Feedback-ID: 6b132c02760d62debcb2c0bf:d679d64096fe4fb814bcf053234fc269
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b132c02760d62debcb2c0bf
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 121.127.44.73
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <08be16e64db43a44f20fb5ce2bf727787257727c.camel@maintainer.cc>
-Subject: Re: [PATCH v2] drm/nouveau/intr: do not unmask hardware interrupts
- while unarmed
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Pufan Jin <cyan2254650260@gmail.com>, Danilo Krummrich
- <dakr@kernel.org>,  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann	
- <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter	
- <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:09:21 -0500
-In-Reply-To: <20261204113358.191974-1-cyan2254650260@gmail.com>
-References: <20261204113358.191974-1-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2D6710FBBF;
+	Tue,  8 Dec 2026 15:43:33 +0000 (UTC)
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0F0110E35E
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 15:49:16 +0000 (UTC)
+Received: by mail-dl1-f41.google.com with SMTP id
+ a92af1059eb24-1b5d5f9938cso2702740c88.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 07:49:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796572156; x=1797176956; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
+ b=LBDGjx8YZXslrhbOLF6qYuNOGOHjiCsTJUs1x5ExXzcLY1ilHpc0+zH+pY+EGjesEs
+ /DQvKrGMNr/R2d9XAb2OTQbcvbfNWFj/UMoU0ASYCHKH/8gpMNTbRUrWFgBqIr6e4RY5
+ mSqRIvpG6j4YV9oHzFmMEkuY+ScqAqx61XPxr2HpFJJh8ZKije2bOlCmZ5JlCx/k658B
+ eZqyIhwtPY5x99klWCxanAFyRxk2u06aYNphn8/kXhHDvwxqjH/rybpwEsSiEPmsTRUM
+ /1z8NuemK66qU3Nzwlu8InBfWitNhB4Ukg8c0Iomvz2DJ1aDlk0uZQhMgddRIQV9TxLV
+ +IKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796572156; x=1797176956;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
+ b=U8dwUjPU0qTwR3VozNIdh3jaApOxsCU2nmWbtWo/Mpf8HBNajOmU9djXwBwLBfRvcz
+ A7/lelGPEGpeFQ9ODmmQnxyhZEU0FzVMkDBj09O+kfp6h1zthcMoLE9++d7EW1foAD0A
+ 0/u7guih1CFArFbIr+pWDWFfgaUq3TNadn1YcBBz9o1REILZLm3adbgViJYoK/H4gF9Y
+ 7C6F6KKgJGfdIFvvfRNoRAEbphDA29BVIWJXQAKxAKq1OdCL60cCPprpaaoZCo51pjSl
+ ScSLoioMr9Aocs0C1aqkotNNvnh6V58YyiisAq8q+yMwFVL4Rc5ZOCdEeK7k4wvNxdDt
+ sI0A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHw1vjhqP2U01UBA8diI7txKrR2C9cUEd4S0W2Ds0OPk3qsTcqTiuHa81GXJZwchWeKyukcG4PPOTI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/nP9+MNwX+ietIz877F/UHuBKv6/O6+qRbo5bt5w34ij/WyrNR
+ fBBy3w4n2y1CDvnhiqzvP+t1n6k56QdP+uxM3qt1HYPTiY2vPj71mTue
+X-Gm-Gg: AZFdTZehYTr3YCdOJEervGAbFA3KC7NPqGvrHISsySFhGfElq0uiiMNO0wtIkzC+M9G
+ Pht2D8uhF9zrWYM7ND+DFPx5NuB3QQbsukwcVjoJHkfFJ52aShLyf/aElvIGUfQ6RGUeduWPX9u
+ G3j59garKv5JQ12YcN6ITgtyJc5ZBmzDrYd3VoRqKCkGDHG7zg3y7JDVVeDpVcDUkll6GeKTSrX
+ OC9QTDrRU4Ht+kLP59S74Yt1X9OzYnYFGh6ZCo0wzlFDu2xwigThQ9n8//vXGsyBqpUI9LB0l65
+ 3UK7ZtvxI5gR/SltQqLuV7Kbega7/Yw8KDDHYoOGTOEcBVzIeNpMyNEaAfzGscCCBQH3ih/ILJ2
+ FJuwNLJppYoPlXioB1HCAC3v4L12k62Cs4Tnep9fLZkDlXF9ryGMLFouC+Z32jKqiblaYnwOpx8
+ 7sRCB4RT87MOgAwqjhvH10LcWUTozFuZYWJM4f4O/1iLOAT6qYAPe07zyuOuXVdM2RZTAscLcHB
+ sq6D9mCu8v5ILpCPTa45fxka3o0KNpbAC57eg4R9FENnxMLze8jjN8w0afHorLldRsEGTP7WiSY
+ Fc5a2Z/8fxXlrQp+2oEkqU7iIr3TK5Bc9xdkzDQeQOupQmBBYxKbxw==
+X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id
+ a92af1059eb24-1b5d71035b9mr7310937c88.10.1796572155876; 
+ Sun, 06 Dec 2026 07:49:15 -0800 (PST)
+Received: from localhost.localdomain ([106.213.86.251])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d6487115sm25674480c88.15.2026.12.06.07.49.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 07:49:15 -0800 (PST)
+From: himanshu bakshi <himanshu.bakshi478@gmail.com>
+To: andy@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: dennylin0707@gmail.com, cenzhang@linux.microsoft.com,
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-staging@lists.linux.dev,
+ Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Subject: [PATCH] staging: fbtft: remove macro trailing semicolon
+Date: Sun,  6 Dec 2026 21:18:59 +0530
+Message-ID: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -73,100 +86,85 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
 
-Thanks for sending out a V2 with the additional fixes, I reverted the
-V1 from the drm-misc-fixes branch and will push this one in a moment.
+Remove trailing semicolons from macros and address checkpatch warning.
 
-On Fri, 2026-12-04 at 19:33 +0800, Pufan Jin wrote:
-> During device initialization in nvkm_device_init(), nvkm_intr_rearm()
-> iterates through legacy subdevices and calls nvkm_intr_subdev_add(),
-> which calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
->=20
-> nvkm_intr_allow_locked() directly writes to the hardware interrupt
-> allow registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask
-> the subdevice's interrupt in hardware, and nvkm_inth_allow() then
-> restores CPU interrupts via spin_unlock_irqrestore().
->=20
-> However, at this point, device->intr.armed is still false because
-> arming
-> is performed only at the end of nvkm_intr_rearm(). On platforms where
-> the GPU interrupt is level-triggered and directly wired to an
-> interrupt
-> controller (such as Tegra GP10B using GIC SPI 70), any pending
-> interrupt
-> assertion immediately triggers the top-level interrupt handler
-> nvkm_intr().
->=20
-> In nvkm_intr(), because device->intr.armed is false, the handler
-> bails
-> out early and returns IRQ_NONE without reading or clearing the
-> interrupt:
->=20
-> =C2=A0=C2=A0=C2=A0 spin_lock(&device->intr.lock);
-> =C2=A0=C2=A0=C2=A0 if (!device->intr.armed)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto done_unlock;
->=20
-> Because the level-triggered line remains continuously asserted, this
-> causes an immediate interrupt storm, leading the kernel to disable
-> the IRQ line with "nobody cared":
->=20
-> =C2=A0=C2=A0=C2=A0 irq 142: nobody cared (try booting with the "irqpoll" =
-option)
-> =C2=A0=C2=A0=C2=A0 handlers:
-> =C2=A0=C2=A0=C2=A0 [<...>] nvkm_intr [nouveau]
-> =C2=A0=C2=A0=C2=A0 Disabling IRQ #142
->=20
-> Fix this by only writing to the hardware allow/block registers in
-> nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
-> device->intr.armed is true. While unarmed, only the software interest
-> mask (intr->mask) is updated, and nvkm_intr_rearm() will later
-> program
-> and unmask the accumulated mask under spin_lock_irq() when arming the
-> device.
->=20
-> Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and
-> explicit interfaces")
-> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-> ---
-> Changes in v2:
-> - Drop the nvkm_intr_unarm_locked() call from the !device->intr.armed
-> =C2=A0 path in nvkm_intr() to avoid BAR0 MMIO accesses while suspended in
-> =C2=A0 D3 and racing with nvkm_intr_dtor().
-> - Drop setting ret =3D IRQ_HANDLED in the unhandled-interrupt storm
-> =C2=A0 mitigation path so spurious IRQ detection still works on GPUs
-> =C2=A0 without intr->func->block (such as nv04_mc_intr).
-> - Add Fixes tag for commit 3ebd64aa3c4f.
->=20
-> =C2=A0drivers/gpu/drm/nouveau/nvkm/core/intr.c | 4 ++--
-> =C2=A01 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-> b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-> index f31aca949e..ff9f1c36f1 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-> @@ -91,7 +91,7 @@ static void
-> =C2=A0nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
-> =C2=A0{
-> =C2=A0	intr->mask[leaf] |=3D mask;
-> -	if (intr->func->allow) {
-> +	if (intr->subdev->device->intr.armed && intr->func->allow) {
-> =C2=A0		if (intr->func->reset)
-> =C2=A0			intr->func->reset(intr, leaf, mask);
-> =C2=A0		intr->func->allow(intr, leaf, mask);
-> @@ -120,7 +120,7 @@ static void
-> =C2=A0nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
-> =C2=A0{
-> =C2=A0	intr->mask[leaf] &=3D ~mask;
-> -	if (intr->func->block)
-> +	if (intr->subdev->device->intr.armed && intr->func->block)
-> =C2=A0		intr->func->block(intr, leaf, mask);
-> =C2=A0}
-> =C2=A0
+Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+---
+Testing:
+- Compile tested only
+---
+ drivers/staging/fbtft/fbtft.h | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
+index 40a7567df1eb..dceadf052d64 100644
+--- a/drivers/staging/fbtft/fbtft.h
++++ b/drivers/staging/fbtft/fbtft.h
+@@ -277,7 +277,7 @@ static const struct of_device_id dt_ids[] = {					\
+ 	{ .compatible = _compatible },						\
+ 	{},									\
+ };										\
+-MODULE_DEVICE_TABLE(of, dt_ids);
++MODULE_DEVICE_TABLE(of, dt_ids)
+ 
+ #define FBTFT_SPI_DRIVER(_name, _compatible, _display, _spi_ids)		\
+ 										\
+@@ -301,7 +301,7 @@ static struct spi_driver fbtft_driver_spi_driver = {				\
+ 	.id_table = _spi_ids,							\
+ 	.probe = fbtft_driver_probe_spi,					\
+ 	.remove = fbtft_driver_remove_spi,					\
+-};
++}
+ 
+ #define FBTFT_REGISTER_DRIVER(_name, _compatible, _display)                \
+ 									   \
+@@ -317,9 +317,9 @@ static void fbtft_driver_remove_pdev(struct platform_device *pdev)	   \
+ 	fbtft_remove_common(&pdev->dev, info);                             \
+ }                                                                          \
+ 									   \
+-FBTFT_DT_TABLE(_compatible)						   \
++FBTFT_DT_TABLE(_compatible);						   \
+ 									   \
+-FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL)			   \
++FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL);			   \
+ 									   \
+ static struct platform_driver fbtft_driver_platform_driver = {             \
+ 	.driver = {                                                        \
+@@ -351,11 +351,11 @@ static void __exit fbtft_driver_module_exit(void)                          \
+ }                                                                          \
+ 									   \
+ module_init(fbtft_driver_module_init);                                     \
+-module_exit(fbtft_driver_module_exit);
++module_exit(fbtft_driver_module_exit)
+ 
+ #define FBTFT_REGISTER_SPI_DRIVER(_name, _comp_vend, _comp_dev, _display)	\
+ 										\
+-FBTFT_DT_TABLE(_comp_vend "," _comp_dev)					\
++FBTFT_DT_TABLE(_comp_vend "," _comp_dev);					\
+ 										\
+ static const struct spi_device_id spi_ids[] = {					\
+ 	{ .name = _comp_dev },							\
+@@ -363,9 +363,9 @@ static const struct spi_device_id spi_ids[] = {					\
+ };										\
+ MODULE_DEVICE_TABLE(spi, spi_ids);						\
+ 										\
+-FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids)		\
++FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
+ 										\
+-module_spi_driver(fbtft_driver_spi_driver);
++module_spi_driver(fbtft_driver_spi_driver)
+ 
+ /* Debug macros */
+ 
+-- 
+2.56.1
+
