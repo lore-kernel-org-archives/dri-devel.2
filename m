@@ -2,61 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3EE606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 16:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA0B606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 16:12:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CApLJn8P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 68F7C10E9AE;
-	Sun,  6 Dec 2026 16:08:16 +0000 (UTC)
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net
- (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
- by gabe.freedesktop.org (Postfix) with ESMTP id E737910E9AE
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:08:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
- Message-Id:In-Reply-To:References:MIME-Version:
- Content-Transfer-Encoding; bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzg
- eyr5eWRjI=; b=TFYbmktIgwjDwB1WN18l6qn5AmLCubpk02VOgN+lKh0eDKc9xj
- 4ixbwhN2bbKZKe73ZlbelecX+OJz9HjJeMEx2JSqUjp0AmHXIMyQOzDPjPEJW4iw
- dUnndibfHweLofe7zfSGJojoQktHMrhI20aJwwweeQnF4cBE1BQ38Fym4=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
- by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id
- BLQMCkAW3ZNhiBVrZFEAAA--.323S2; 
- Mon, 07 Dec 2026 00:08:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 2/2] fbdev: fbmem: don't fail registration when fbcon
- cannot take over
-Date: Mon,  7 Dec 2026 00:08:01 +0800
-Message-Id: <20261206160801.17630-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
-References: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: BLQMCkAW3ZNhiBVrZFEAAA--.323S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy8Xw1UXFWfXF4kGr45KFg_yoW8Cw1fpF
- s8Ka45KrZ8tr4Uuw4Uua1I9F95C3Z7WrWF9FW7t3W5Zrs8XrW09rWUJa4UGa45Ar1xAry0
- qF4UJw48uFW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
- A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
- jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
- A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
- 0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
- Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
- FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42
- xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
- GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
- 8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
- MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
- 8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUI-txUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8IHwAAs7
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7757F10E25E;
+	Sun,  6 Dec 2026 16:12:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 11DCB10E25E
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:11:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id E2E0760137;
+ Sun,  6 Dec 2026 16:11:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FFE1F0092B;
+ Sun,  6 Dec 2026 16:11:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796573514;
+ bh=TmpX6iI5y0s59OVs1Eix2sy+K4JH1cxeVNRPCm+4wkQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=CApLJn8Pg+/NvtX7IwEazK3iZEJItqVDNV3tZnWdxPNW05TAgGVAqF42jLIi6ksnr
+ MqnLqHIi7+5pz7fJ7nRjvDedN1xe0hn69wv6cDmqAFzC76uJlkKfE6aLMUncfu2agw
+ CaBfqsih6/To/0CdGqwfNhTsg4ZYZC0yVC8e/h+4qfTvrGZlVxdJaYKJfDphe2pHj+
+ SYDUAB+Au/jbTXUU4AgBZ9LRvzasP8bNIGH3M4iXGcH6UxRPcL7WH2D/NwJ7HQN092
+ /SS80J9pFqMrkbYEFys3z726LN0a8nJGw9ygcjDKhD1cEGGRlx/LKQ8NNTyq8YxhLW
+ zn3TErB0RynQw==
+Message-ID: <sashiko-outbox-252520@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] drm/nouveau: add KUnit tests for gt215_pll_calc()
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206160217.108624-3-muniquefeitoz4@gmail.com>
+References: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
+ <20261206160217.108624-1-muniquefeitoz4@gmail.com>
+ <20261206160217.108624-3-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 16:11:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,59 +49,86 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-do_register_framebuffer() installs the framebuffer in registered_fb[],
-sets its reference count and registers it with fbcon. It then returns
-the result of fbcon_fb_registered() to the caller, so a failed console
-takeover is reported as a registration failure even though the
-framebuffer itself is fully registered.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/nouveau: nvkm_pll_test_gt215_fractional() never tests fN
+  >=3D refclk / 2
+- [Low] drm/nouveau: DRM_NOUVEAU_KUNIT_TEST Kconfig help text omits nvkm
+  PLL tests
+--
 
-A driver can reject fbcon's internal fb_open() call, which makes the
-takeover fail. The driver then frees the fb_info because it was told
-that registration failed, leaving a dangling entry in registered_fb[]
-and triggering the reference-count warning in framebuffer_release().
+commit 12c94bc956f852ba188a8cb030e013721eaa2611
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-Console takeover is auxiliary. Report success once the framebuffer is
-registered and leave the console unbound if the takeover failed.
+drm/nouveau: add KUnit tests for gt215_pll_calc()
 
-Fixes: 97b67986f145 ("fbcon: call fbcon_fb_(un)registered directly")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/video/fbdev/core/fbmem.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+This commit exports gt215_pll_calc() for KUnit testing and adds a KUnit
+test suite covering integer mode, fractional mode, and post-divider P
+clamping.
 
-diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index c8aa163b0ecf..2f6d6be673b4 100644
---- a/drivers/video/fbdev/core/fbmem.c
-+++ b/drivers/video/fbdev/core/fbmem.c
-@@ -535,7 +535,13 @@ static int do_register_framebuffer(struct fb_info *fb_info)
- 	}
- #endif
- 
--	return fbcon_fb_registered(fb_info);
-+	/*
-+	 * The framebuffer is registered now. A failed console takeover
-+	 * is not a registration failure; reporting it would make drivers
-+	 * free a live fb_info and leave registered_fb[] dangling.
-+	 */
-+	fbcon_fb_registered(fb_info);
-+	return 0;
- }
- 
- static void unbind_console(struct fb_info *fb_info)
--- 
-2.34.1
+> diff --git a/drivers/gpu/drm/nouveau/tests/Makefile b/drivers/gpu/drm/nou=
+veau/tests/Makefile
+> index a22e8e3a0df12..9041a9222a261 100644
+> --- a/drivers/gpu/drm/nouveau/tests/Makefile
+> +++ b/drivers/gpu/drm/nouveau/tests/Makefile
+> @@ -6,3 +6,4 @@ ccflags-y +=3D -I $(src)/../nvkm
+>  ccflags-y +=3D -I $(src)/..
+> =20
+>  obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) +=3D nv50_head_test.o
+> +obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) +=3D nvkm_pll_test.o
 
+[Severity: Low]
+Should the DRM_NOUVEAU_KUNIT_TEST help text in
+drivers/gpu/drm/nouveau/Kconfig also be updated?  It currently states
+that the option covers dispnv50 head mode and view calculations, omitting
+the nvkm PLL tests added here.
+
+> diff --git a/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c b/drivers/gpu/=
+drm/nouveau/tests/nvkm_pll_test.c
+> new file mode 100644
+> index 0000000000000..0ada49b819be1
+> --- /dev/null
+> +++ b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
+
+[ ... ]
+
+> +static void nvkm_pll_test_gt215_fractional(struct kunit *test)
+> +{
+> +	struct nvbios_pll info =3D make_gf108_vpll();
+> +
+> +	/* Exact integer multiple (remainder =3D=3D 0) */
+> +	check_fractional_freq(test, &info, 106500);
+> +	/* Non-zero remainder below refclk / 2 */
+> +	check_fractional_freq(test, &info, 100000);
+> +	/* Non-zero remainder at/above refclk / 2 */
+> +	check_fractional_freq(test, &info, 107000);
+> +}
+
+[Severity: Medium]
+Does 107000 kHz actually exercise the fN >=3D refclk / 2 branch in
+gt215_pll_calc()?
+
+With make_gf108_vpll(), refclk and vco1.max_inputfreq are both 27000, so
+gt215_pll_calc() starts at lM =3D (27000 + 27000) / 27000 =3D 2 and returns
+on M =3D 2.  For 107000 kHz, *P is 9, giving tmp =3D 107000 * 9 * 2 =3D 192=
+6000
+and remainder fN =3D 9000, which is still below refclk / 2 (13500).
+
+As a result, all three fractional cases take the fN < info->refclk / 2
+branch, leaving the non-decrementing N path untested.  Using a frequency
+in [107250, 108000), such as 107500 kHz (remainder 18000), would cover
+the fN >=3D refclk / 2 branch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206160217.1086=
+24-1-muniquefeitoz4@gmail.com?part=3D2
