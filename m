@@ -2,104 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EF2606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD359606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZ8Padgl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvGidOeF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D323010E2BD;
-	Sun,  6 Dec 2026 08:34:41 +0000 (UTC)
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com
- [209.85.128.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8BF710E2BD
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:34:35 +0000 (UTC)
-Received: by mail-yw1-f172.google.com with SMTP id
- 00721157ae682-8b4fb5d96b3so31469077b3.1
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:34:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796546074; cv=none;
- d=google.com; s=arc-20260327;
- b=cZ9FolXNp7QqFreYYHFzC5BixIJSpFgD4iRph3aGPG5zW43KFRah2wcNekvxqZtbZL
- leeZFgK3ZSH7VlDjaJ49+cnYuuOtcRCsRzsf2sBmKNCdPxHugbuRWt0Io1wmsSaW7xFK
- chnndwernWPxbLIhBTP2neArT/rfvotU5jJ0trycrpu9qWj/grxGVumh1g7WwUEFn8ZV
- nLzEFiSbWF5LJ1FvclTGlp/GiVVhpebKN+WhNJS1Fsa0JbrZ0SzdTH0FUemtbwyIB3Pu
- /GEI+O0HIY1LDztzsLxrNpSYHGej9kU+/XKMWMKgr0ATHQ3LVMO7b2mN86j4oo6bycpu
- dY/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
- fh=REpYfrf5LpNkvyklF+LxleDAtTW9X8yC0bfd8d/C/M0=;
- b=MalgrR3d6RM/lPIkdgeoi4swAGYrDi9bIDVpjs3kUgmZ7CRs8O8xUluQQN8TaRfvSF
- eTaFJuYlEocJfF1YzDvgXLBxF2mgrDx8jG2bVwx2haKLOgapA0NsYDlSWmmatCiEzlbo
- D9EH+K27FBrnnjuvhrNN9bPv/gUUErfdtxtt2XK0mBRoTsAxdU0fC42vbrPUI1JGFCGv
- LVf5p/PcSm9Hd7VhMo3qpizc0PO5rZ+u1/rqkWyWqfR6EL1oitrm5tovD7yN7zDFxYXw
- CJx8Oyukae/5dqN7E6wYvEYxLsjUk8U/2CUR82jqXbFIEDCCvIrR9i9lUVJz/aCLdFIu
- xM3A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796546074; x=1797150874; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
- b=tZ8Padglawz3VnmNKQCGFdvv36pUAlQVX91IebvVIcxi9pGrJ7KzgCuYeL49RErI4F
- MFqIwyIJhwS4+5G6e7AwtSsB9LNnpS+1lA16R/iMzSmLBtdPZ6E3VBv90GDzMW8Tk/X3
- 3Gz5rOqHAJ3vDsMGhr8IhjW0MF3Q8YsgCNbBxoL/d6jpA2srahnd7tAlp/z9PTr0+e9T
- De4hLySQ6YB3Z2092H+IcKtpCh1zmkJ+NIUHLkELJYeLmb3Zpoijy5IGOrZV1rVKF8ps
- bsm3R8zc3pyGYvGHLDXzJ+yXIvo6e9INAeGPjTuvzSuEGT8gU6u/t7v0G+DWMeodRhTg
- RnnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796546074; x=1797150874;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yK1eIhqjzQdTqboc0oZCC9ym7fRLIWgULkkZd7uFblQ=;
- b=UjhfJgMKLtVkf4Gf8nVVEP0MhEjR7wu8Ejbcs1vdcu8IVWNPcpJ28Vo8QCKnc3Ut2E
- IaLsJ1BbtVXCwIpGvWx7DltNBV15Ss8xrNh7jpkQ1N9zrhkS3PqzDspVvTRgAU7TCus9
- xocET/BPZ/IrE4mSfWJMeEdrJ7wYG2BJ+RRbwi/f2jkzOaha3Bu063/W69+ToOaHzGTR
- mkKVMeYf0U2R04I0besNSMe/oQKkLN+NgsotQ1OfgN71cUD8q3tWItqYXsB7eeEx7oE9
- 6Ocf9Zi38vYRwXsnGvGhiOyl0yoCNwSygOp6X3g58cQ++VWjaOfdfc8tW8e5fZCKgRLi
- zPEw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFmWLT7lFeKAJ5juw9tmI0RnA3VcfRSDcjm0qAt0pT6nW/VPohm5R4mcnnwd5XiRUQK3TwLXkYgLro=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEsG85UE6cMYZwA98sBSPVG2u76x2AJZgeSiUHNQg2bayiUjWL1
- ninMeJPC8Xz2HfHuzNvCjVRjmb8dLD5a6kusDQ58A46CJKXZ2xJU4Ta0IWOaXatKOV4s2QfPUfL
- d85YjzjxQE+GAI9trUNArJ7Ku5xOliGU=
-X-Gm-Gg: AZFdTZcQ/WBKDavmqjbIGSFJWRHLaWowImswVSHgqzv89orfJZFFZsDUy47QwN2FWBL
- v+/Jden42i1qvBT9REQpKGdCdWCNkSFZXJcip5wCTteCGB+qNvRnQNti6n+NH9rKplFGj6HWiJD
- u0pPoy8E8nCesVqapJVbU2x0XoHoQ14f34jA+lhmnNYsec6cO3gHraZ8ym4iFeT59WxIGkfHRp5
- yjagkyPwVf0ZmKfL9ZVMTBNRDbKXgvseUhYjxnnPZAFYEnovIS+Fg6AvJPTuOt4hpw3hOL6CKx/
- bqJi4G4E4NlWLJ0XvGaB+LfxK0F4iUOEpCj05JzwHpJcSHi4W80rGNgzLar29+EXmOzrCpdrSqz
- 4f6DlpGFN/nkcr2OeQHirrWZDBhw4VigQe5uz4Jm5gww27/zcAWjDI1A6DBlN
-X-Received: by 2002:a05:690c:9d:b0:8b4:c1ef:e027 with SMTP id
- 00721157ae682-8b5f5d02d27mr45762857b3.9.1796546074576; Sun, 06 Dec 2026
- 00:34:34 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261202100555.3122236-1-gye976@gmail.com>
- <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
- <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
- <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
- <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
-In-Reply-To: <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 6 Dec 2026 17:34:23 +0900
-X-Gm-Features: Aa3M54pYZoKLSuyaZ_jgfLG1TFS6837Yg9lJ7V2arGFo1U3EGSOY7-NAaC-Ujbg
-Message-ID: <CAKbEznuUBefS+dB5ZjaDMZYTm+YGz405TX36vDGY5wBtvo1CtA@mail.gmail.com>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: phasta@kernel.org
-Cc: Tvrtko Ursulin <tursulin@ursulin.net>, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Oded Gabbay <ogabbay@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2979210E8B8;
+	Sun,  6 Dec 2026 08:35:18 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 555AC10E8B8
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:35:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 7453D60E48;
+ Sun,  6 Dec 2026 08:35:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128D11F0092B;
+ Sun,  6 Dec 2026 08:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796546111;
+ bh=BKcFzIRg1f+/yXsoNmJBe57QuHIpGA35uepgG3XLWlY=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=EvGidOeFXSrzyYEq3PckmM7WPcoA+GI5TsWgZHaxFiwDrn0rXgIyIfaz3xfgzt7i6
+ JEA+MzqqoGStP0GXQ9vqkBWhaLzYrDbarjTup+rrrpAsvz0vhgyidpbpTfQJWb3FRp
+ G/sHrlw7Af2AFr+Kh0fnwsCgtkok5+5Gbz1NR93gXWkC6l1KWfz7Yknl+uYVWE3w9P
+ ldXd4xxTcAWI3Lk9iUT3x2+2UuLZiX9GLAhQQsKmNssa6kRGd5tNQTvEjxrtWdcviB
+ Ey57xmVU2MZb/XUDbjfISepquRE6XlGXV5AV5PbDpnHuOsWqmAccvj8GFNZ+SvRFvN
+ bUlybs777mYiQ==
+Message-ID: <sashiko-outbox-252285@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/4] drm/ms91xx: Add atomic modesetting and USB
+ framebuffer transfers
+To: "Ho Jie Feng" <hjf3108@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206081017.109737-4-hjf3108@gmail.com>
+References: <20261206081017.109737-1-hjf3108@gmail.com>
+ <20261206081017.109737-4-hjf3108@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 08:35:10 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,152 +48,278 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Philipp, Tvrtko,
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] drm/ms91xx: URB use-after-free between ms91xx_stop_io() and
+  disconnect
+- [Medium] drm/ms91xx: ignored state allocation error in
+  ms91xx_usb_probe()
+- [Medium] drm/ms91xx: ignore_damage_clips set on fb change defeats
+  damage tracking
+- [Medium] drm/ms91xx: ms91xx_usb_suspend() skips ms91xx_stop_io() on
+  error
+- [Medium] drm/ms91xx: failed-frame damage dropped from second hardware
+  buffer
+- [Medium] drm/ms91xx: needs_reset can stay latched across skipped reset
+  or resume
+- [Medium] drm/ms91xx: order-5 kmalloc() without fallback in
+  ms91xx_alloc_urbs()
+- [Medium] drm/ms91xx: ms91xx_get_mode() fails to reject 3D and
+  doublescan mode flags
+--
 
+commit 3bc60db76a0752d937436a334344071e5d085c39
+Author: Ho Jie Feng <hjf3108@gmail.com>
 
-Before answering inline, here is how I see the problem. Please correct
-me where I'm wrong.
+drm/ms91xx: Add atomic modesetting and USB framebuffer transfers
 
-In short: the entity-to-scheduler step has drm_sched_pick_best(),
-and I think the job-to-entity step needs the same kind of selection.
+This commit adds atomic modesetting, USB driver lifecycle hooks, and bulk
+URB framebuffer streaming in UYVY format for MS91xx display adapters.
 
-1. Why this need is new
+> diff --git a/drivers/gpu/drm/ms91xx/ms91xx_drv.c b/drivers/gpu/drm/ms91xx=
+/ms91xx_drv.c
+> new file mode 100644
+> index 0000000000000..f19698fc9bf14
+> --- /dev/null
+> +++ b/drivers/gpu/drm/ms91xx/ms91xx_drv.c
+> @@ -0,0 +1,497 @@
 
-- GPUs so far: the hardware spreads the workload of one job over its
-  cores, or firmware assigns the jobs. So the software abstraction
-  could be as simple as one FIFO per client (the entity) feeding one
-  scheduler.
+[ ... ]
 
-- NPUs like rocket: there are N cores and nothing in front of them
-  that distributes jobs. One job runs on one core. So software has to
-  spread the jobs of one client over the N cores, and one FIFO can't
-  do that.
+> +static int ms91xx_usb_suspend(struct usb_interface *interface,
+> +			      pm_message_t message)
+> +{
+> +	struct ms91xx_device *ms91xx =3D usb_get_intfdata(interface);
+> +	int ret;
+> +
+> +	ret =3D drm_mode_config_helper_suspend(&ms91xx->drm);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ms91xx_stop_io(ms91xx);
+> +	return 0;
+> +}
 
-2. What follows from an entity being a FIFO
+[Severity: Medium]
+Can this early return leave active bulk URBs queued across system sleep?
 
-The jobs of one entity run one after the other. For example, 3
-independent jobs in one entity still run one at a time, even with 3
-idle cores.
+During system sleep transitions, usb_suspend_both() ignores errors returned
+by driver->suspend() and suspends the device anyway.  If
+drm_mode_config_helper_suspend() fails (for example with -ENOMEM while
+duplicating state), skipping ms91xx_stop_io() leaves in-flight URBs
+submitted.  Calling ms91xx_stop_io() unconditionally before returning would
+avoid that.
 
--> One entity per core is needed, because jobs that should run in
-   parallel must be in different entities.
+[ ... ]
 
--> Each job then needs an entity picked for it. pick_best() can't do
-   this: it attaches an entity to a scheduler, and putting a job into
-   an entity happens before that.
+> +static const struct ms91xx_mode *
+> +ms91xx_get_mode(struct ms91xx_device *ms91xx,
+> +		const struct drm_display_mode *mode)
+> +{
+> +	unsigned int i;
+> +	int width =3D mode->hdisplay;
+> +	int height =3D mode->vdisplay;
+> +	int hz =3D drm_mode_vrefresh(mode);
+> +
+> +	for (i =3D 0; i < ms91xx->num_custom_modes; i++) {
+> +		const struct ms91xx_mode *custom_mode =3D
+> +			&ms91xx->custom_modes[i].mode;
+> +
+> +		if ((ms91xx->custom_modes[i].display_mode.flags ^ mode->flags) &
+> +		    DRM_MODE_FLAG_INTERLACE)
+> +			continue;
+> +
+> +		if (custom_mode->width =3D=3D width &&
+> +		    custom_mode->height =3D=3D height &&
+> +		    custom_mode->hz =3D=3D hz)
+> +			return custom_mode;
+> +	}
+> +
+> +	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
+> +		return NULL;
 
--> The entity-to-scheduler mapping can then be fixed 1:1. Once the jobs
-   are spread over the entities, what runs in parallel is decided, and
-   nothing is left to pick.
+[Severity: Medium]
+Should ms91xx_get_mode() reject DRM_MODE_FLAG_3D_MASK and
+DRM_MODE_FLAG_DBLSCAN?
 
-Tvrtko, you suggested giving all schedulers to all entities and letting
-drm_sched_pick_best() spread them.
-The above is why I kept them fixed instead.
+drm_mode_validate_flag() only runs during connector probing, not on
+userspace atomic or SETCRTC modesets.  If userspace supplies a mode with
+DRM_MODE_FLAG_3D_FRAME_PACKING, drm_atomic_helper_check_plane_state()
+expands the plane height to vdisplay + vtotal via drm_mode_get_hv_timing(),
+while ms91xx_crtc_atomic_enable() programs the adapter for ms_mode->height
+and ms91xx_fb_send_rect() streams more rows than the hardware expects.
 
+[ ... ]
 
+> +	/*
+> +	 * A mode set does change how the device interprets the framebuffer
+> +	 * so ask for a full plane update for the first frame after one.
+> +	 */
+> +	new_plane_state->ignore_damage_clips =3D
+> +		old_plane_state->fb !=3D new_plane_state->fb ||
+> +		(crtc_state && drm_atomic_crtc_needs_modeset(crtc_state));
 
-On Thu, Dec 3, 2026 at 6:09=E2=80=AFPM Philipp Stanner <phasta@mailbox.org>=
- wrote:
+[Severity: Medium]
+Does checking old_plane_state->fb !=3D new_plane_state->fb defeat
+FB_DAMAGE_CLIPS on every page flip?
 
-> On Thu, 2026-12-03 at 13:12 +0900, Gyeyoung Baek wrote:
-> > > > In general, the problem with why a single entity does not work real=
-ly is
-> > > > that drm_sched_entity_select_rq() has this artificial coupling
-> > > > preventing run queue / scheduler changes while there are queued or
-> > > > active jobs in the entity. In the ideal world it should work.
-> > >
-> > > Scratch this, I got confused due context switching. One entity should=
-n't
-> > > execute in parallel to itself is fundamental.
-> >
-> > Yes. So an entity alone can't run jobs that don't depend on each other
-> > concurrently on the cores of hardware like rocket.
-> >
-> > I think drm_sched needs a new queue object, separate from the entity,
-> > that orders jobs only by their dependencies:
-> >
-> > - An entity orders its jobs in two ways:
-> >   1. the dependency fences of each job
-> >   2. the order in which the jobs were queued
->
-> I don't think that's a formally correct description. jobs within an
-> entity are always ordered as FIFO, hence point 2 from your list.
->
-> Dependency fences merely determine which entity is runnable.
+Double- and triple-buffered compositors swap framebuffers on every frame,
+so this sets ignore_damage_clips and forces a full-screen UYVY conversion
+and bulk transfer (around 4 MiB at 1080p) on every update.  Because ms91xx
+uploads to a single per-CRTC target in the adapter rather than per-buffer
+backing storage, only !old_plane_state->fb and modesets need to ignore
+damage clips.
 
-Right, I was wrong. The dependency fences only decide whether the head
-job can go, and the order is FIFO only. The summary above starts from
+[ ... ]
+
+> +		/*
+> +		 * The device double buffers, so we need to send the update
+> +		 * rects of the last two frames.
+> +		 */
+> +		ms91xx_merge_rects(&rect, &current_rect, &ms91xx->update_rect);
+> +		drm_rect_intersect(&rect, &src);
+> +		if (ms91xx_fb_send_rect(new_plane_state->fb,
+> +				       &shadow_plane_state->data[0],
+> +				       &shadow_plane_state->fmtcnv_state,
+> +				       &rect, &src)) {
+> +			/* In case of error, merge the rects to update later */
+> +			ms91xx->update_rect =3D rect;
+> +		} else {
+> +			ms91xx->update_rect =3D current_rect;
+> +		}
+
+[Severity: Medium]
+Does overwriting ms91xx->update_rect with current_rect after a recovery
+transfer leave one of the adapter's double buffers stale?
+
+If ms91xx_fb_send_rect() fails before submitting URBs (for instance with
+-ENOMEM in drm_format_conv_state_reserve()), neither hardware buffer gets
+that frame's damage and rect is saved in ms91xx->update_rect.  The next
+successful transfer sends the merged rect to only one hardware buffer, and
+overwriting ms91xx->update_rect with current_rect drops the failed frame's
+region from the second buffer, causing stale pixels or flicker until it is
+redrawn.
+
+[ ... ]
+
+> +	drm_mode_config_reset(dev);
+
+[Severity: Medium]
+Can ms91xx_usb_probe() leave plane->state, crtc->state, or
+connector->state NULL if initial state allocation fails?
+
+drm_mode_config_reset() discards -ENOMEM errors from atomic_create_state(),
+so probe continues into drm_dev_register() and drm_client_setup(), which
+will hit a NULL pointer dereference when duplicating atomic state.  Calling
+drm_mode_config_create_initial_state() and checking its return value avoids
 this.
 
-> >
-> > - The problem is 2. Because of it, a job waits for the job queued befor=
-e
-> >   it even without a dependency, so rocket had to work around it with on=
-e
-> >   entity per core.
->
-> Can you elaborate a bit more how your hardware works. So what other
-> drivers call their ring, for you consists of multiple cores, and each
-> core can process 1 job in parallel?
+[ ... ]
 
-To be exact, there is one ring (drm_gpu_scheduler) per core.
-A core runs one job at a time, and the cores run in parallel.
-No hardware or firmware in front of the cores distributes jobs.
+> diff --git a/drivers/gpu/drm/ms91xx/ms91xx_transfer.c b/drivers/gpu/drm/m=
+s91xx/ms91xx_transfer.c
+> new file mode 100644
+> index 0000000000000..06a28e3ef5e90
+> --- /dev/null
+> +++ b/drivers/gpu/drm/ms91xx/ms91xx_transfer.c
+> @@ -0,0 +1,257 @@
 
-> If my description above is correct, then it would seem that having one
-> entity per core is the right thing to do. Or do they then not match the
-> user(space) queues?
+[ ... ]
 
-Agreed, one entity per core is right.
+> +static void ms91xx_reset(struct ms91xx_device *ms91xx, int error)
+> +{
+> +	if (atomic_xchg(&ms91xx->needs_reset, 1))
+> +		return;
+> +
+> +	drm_err(&ms91xx->drm, "USB transfer failed: %d, resetting adapter\n",
+> +		error);
+> +	usb_queue_reset_device(ms91xx->intf);
+> +}
 
-They don't match the userspace queues 1:1. rocket has no queue object;
-one fd is one submission path. That leaves two ways to spread the jobs
-over the entities:
+[Severity: Medium]
+Can ms91xx->needs_reset stay latched at 1 and permanently wedge transfers?
 
-1. Expose one queue per core to userspace, and userspace picks a queue
-for each job.
-2. Userspace submits to one path, and the kernel spreads the jobs.
+needs_reset is only cleared in ms91xx_alloc_urbs() during probe, relying on
+usb_queue_reset_device() to unbind and re-probe the interface.  However, if
+the device is suspended or usb_lock_device_for_reset() times out,
+__usb_queue_reset_device() returns without resetting the device; likewise,
+a reset across system sleep invokes .reset_resume (ms91xx_usb_resume())
+without clearing needs_reset.  Once latched without a re-probe, every later
+ms91xx_get_next_urb() returns -EIO until the adapter is replugged.
 
-The problem with 1 is that userspace can't know which core is idle. The
-cores are shared by several processes, and only the kernel sees all of
-the load.
+[ ... ]
 
-So I think 2 is the right abstraction: userspace only submits jobs, and
-the kernel decides which core runs them. The patch I sent does this.
+> +void ms91xx_stop_io(struct ms91xx_device *ms91xx)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < MS91XX_NUM_URBS; i++)
+> +		usb_kill_urb(ms91xx->transfers[i].urb);
+> +}
+> +
+> +void ms91xx_free_urbs(struct ms91xx_device *ms91xx)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i =3D 0; i < MS91XX_NUM_URBS; i++) {
+> +		usb_kill_urb(ms91xx->transfers[i].urb);
+> +		usb_free_urb(ms91xx->transfers[i].urb);
+> +		ms91xx->transfers[i].urb =3D NULL;
+> +	}
+> +}
 
-> > - 1 can express 2: if each job depends on the previous one, we get 2.
-> >   So an interface that orders jobs by 1 alone is the more general one.
-> >
-> > I also think drm_sched should provide this, as other multi-core
-> > accelerators need the same (e.g. the thames driver). I only did it in
-> > rocket to start small.
-> >
-> > Please let me know if I got anything wrong so far. Otherwise I'll send
-> > an RFC.
->
-> drm_sched is unfortunately not a very stable code base, so if we can
-> avoid a big rework completely re-conceptualizing the concept of an
-> entity, that would be kind of nice :(
+[Severity: High]
+Can ms91xx_stop_io() race with ms91xx_free_urbs() during USB disconnect and
+cause a use-after-free on struct urb?
 
-Agreed, I don't want to touch entities or run-queues.
-What I have in mind now is a small layer on top of entities,
-which holds one entity per core and picks one for each job.
+drm_dev_unplug() only waits for drm_dev_enter()/drm_dev_exit() sections,
+and neither ms91xx_stop_io() nor its CRTC callers
+ms91xx_crtc_atomic_enable() and ms91xx_crtc_atomic_disable() use
+drm_dev_enter().  A concurrent atomic commit can acquire the modeset locks
+after drm_atomic_helper_shutdown() drops them:
 
-To sum up:
-the patch I sent implements the job-to-entity selection inside rocket.
-Other N-core hardware with nothing distributing jobs
-needs the same logic, so I think it is better placed in drm_sched.
+CPU0                              CPU1
+ms91xx_usb_disconnect()
+  drm_dev_unplug(dev)
+  drm_atomic_helper_shutdown(dev)
+                                  ms91xx_crtc_atomic_disable()
+                                    ms91xx_stop_io(ms91xx)
+  ms91xx_free_urbs(ms91xx)
+    usb_free_urb(urb)
+                                      usb_kill_urb(urb)  <-- use-after-free
+    transfers[i].urb =3D NULL
 
-If nothing above is wrong, I'll send an RFC in this direction.
+Guarding ms91xx_stop_io() (or the CRTC enable/disable callbacks) with
+drm_dev_enter()/drm_dev_exit() ensures drm_dev_unplug() drains URB users
+before ms91xx_free_urbs() frees them.
+
+[ ... ]
+
+> +		buf =3D kmalloc(MS91XX_URB_BUF_SIZE, GFP_KERNEL);
+> +		if (!buf)
+> +			goto err_free_urbs;
+
+[Severity: Medium]
+Can allocating eight 128 KiB contiguous URB buffers with kmalloc() fail or
+stall probe on fragmented systems?
+
+On 4 KiB-page systems, 128 KiB is an order-5 allocation, above
+PAGE_ALLOC_COSTLY_ORDER (order 3).  Because usb_reset_device() re-probes
+the interface under memalloc_noio_save(), error recovery repeats all eight
+order-5 allocations under GFP_NOIO with no fallback to smaller buffers or
+scatter-gather, even though ms91xx_fb_send_rect() only needs room for one
+header plus one scanline.
 
 --=20
-Thanks,
-Gyeyoung
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206081017.1097=
+37-1-hjf3108@gmail.com?part=3D3
