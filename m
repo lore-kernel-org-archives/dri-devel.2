@@ -2,44 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A0D606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 22:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB25F606A321
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 22:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpLRFc0g
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTvGCvMu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C80410E437;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABE5210EA84;
 	Sun,  6 Dec 2026 22:15:50 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A6DF510E204
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0F5610E437
  for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 22:15:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9C65260245;
- Sun,  6 Dec 2026 22:15:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421321F0092B;
+ by tor.source.kernel.org (Postfix) with ESMTP id 2AB25605DC;
+ Sun,  6 Dec 2026 22:15:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54611F0092B;
  Sun,  6 Dec 2026 22:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796595343;
- bh=ClfpCGYv5VZ8RkGqpYr1OP6Ub6DaUsaADK3oR1o2cTY=;
+ bh=1gHZBk2ccJO4dxzGIrXk7C/UIMhqX5rJtOsliTKUZPk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UpLRFc0gTWeBYzRrgL9lkii4hNcQ/rb4NSpiC5QJ3nyu/qvtzyaiabrABhT090s1m
- YblaWKFEYk/+ezn1JP7ln0zDcwDN7c67cgtzBHIelr3QQAKNEbSDLgAt2Rif3g8n8u
- iVI4Uhm+iqrnFM9Hq87EYs58CXZVv3mWfFRn6+UlYlzz7vddtFZLW2ZLAe0Di8EEMS
- Rdcvv8GhnCgOB72V602uYKsWSFDHol8jXJeXFakIJus1tchUtAkbm97PXBF8HzGuKO
- 8YplCjM8trl1wQywrLY7Uu3N4cGcjFNvNbGe2VSKDDR7mZNwONcAYhQnrkWL+O8WvQ
- ViKh5S8YaEggg==
-Message-ID: <sashiko-outbox-252950@kernel.org>
+ b=FTvGCvMuUjA93jjyjeNXyoE/pdJ3AXT7hniOnqUXNuyOu29lA49PjDgSRYeYYJcbr
+ zo+KYkCBN7KVNjY4b8XBWhnXjFDUWkQelqOGqY+5YOMEBZsc0iEkKXpfgjbMKxlvuu
+ S4wyBSSTkBwVdhMeYVfnsvqG/1gfijon9wTzpve3YBb28QZrZMjsM25DIpOltrCdBi
+ ZDDziFj4wAfB9TjkwzoPcXH+RkL3BNq16xU1LSW9Ybzw2iIsLO1NpY5eUNrzUoYPuS
+ TLJnmZbHmZ90ZLf9QRsgiqTGeCzG586JJe5rWNKejSFx6/txHBef6xc5HIr3HFh4Bo
+ 64E2Tpq8ArJWw==
+Message-ID: <sashiko-outbox-252951@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
- for head timing readback
-To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
+Subject: Re: [PATCH v3] drm/fb-helper: Keep blanked outputs off across
+ restore, hotplug and pan
+To: "Anush Veeranala" <j@gnu.org>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206215645.7569-2-muniquefeitoz4@gmail.com>
-References: <20261206205322.6106-1-muniquefeitoz4@gmail.com>
- <20261206215645.7569-1-muniquefeitoz4@gmail.com>
- <20261206215645.7569-2-muniquefeitoz4@gmail.com>
+In-Reply-To: <877bhm3wyi.fsf@gnu.org>
+References: <877bhm3wyi.fsf@gnu.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 22:15:42 +0000
+Date: Sun, 06 Dec 2026 22:15:43 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,127 +60,115 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/nouveau: unupdated nvif_outp_inherit_*() callers break
-  compilation
-- [Medium] drm/nouveau: peek in nvkm_uoutp_mthd_inherit() leaks GSP-RM
-  assigned_sors
+- [Medium] drm/fb-helper: pan_display_atomic() skips atomic check when
+  blanked
+- [Low] drm/fb-helper: hotplug restore inherits sticky
+  FB_ACTIVATE_KD_TEXT flag
 --
 
-commit d2192a08d44e3fb6dd56a21d9029ec09a4f3b360
-Author: Munique Feitoza <muniquefeitoz4@gmail.com>
+commit c4d38e1dd5147815a7e22c57038068141ba26ca7
+Author: Anush Veeranala <j@gnu.org>
 
-drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+drm/fb-helper: Keep blanked outputs off across restore, hotplug and pan
 
-This commit adds NVIF_HEAD_V0_STATE and nvif_head_state() to expose
-hardware head timings, pixel clock, sync polarities, and pixel depth to
-the DRM layer.  It also adds a peek mode and sync polarities to
-nvif_outp_inherit_*().
+This patch tracks the last DPMS mode in struct drm_fb_helper so unforced
+restores and hotplugs on atomic drivers keep blanked outputs off via
+drm_client_modeset_dpms(), while pans skip their commit until unblank. Forc=
+ed
+restores still light the outputs and reset dpms_mode to DRM_MODE_DPMS_ON.
 
-> diff --git a/drivers/gpu/drm/nouveau/include/nvif/outp.h b/drivers/gpu/dr=
-m/nouveau/include/nvif/outp.h
-> index bc122a5ba7df7..201ff1666f0bb 100644
-> --- a/drivers/gpu/drm/nouveau/include/nvif/outp.h
-> +++ b/drivers/gpu/drm/nouveau/include/nvif/outp.h
-> @@ -71,10 +71,21 @@ int nvif_outp_load_detect(struct nvif_outp *, u32 loa=
-dval);
->  int nvif_outp_acquire_dac(struct nvif_outp *);
->  int nvif_outp_acquire_sor(struct nvif_outp *, bool hda);
->  int nvif_outp_acquire_pior(struct nvif_outp *);
-> -int nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, u8 *proto_out);
-> -int nvif_outp_inherit_lvds(struct nvif_outp *outp, u8 *proto_out);
-> -int nvif_outp_inherit_tmds(struct nvif_outp *outp, u8 *proto_out);
-> -int nvif_outp_inherit_dp(struct nvif_outp *outp, u8 *proto_out);
-> +struct nvif_outp_inherit_info {
-> +	u8 proto;
-> +	bool sync_valid;
-> +	bool nhsync;
-> +	bool nvsync;
-> +};
-> +
-> +int nvif_outp_inherit_rgb_crt(struct nvif_outp *outp, bool peek,
-> +			      struct nvif_outp_inherit_info *info);
-> +int nvif_outp_inherit_lvds(struct nvif_outp *outp, bool peek,
-> +			   struct nvif_outp_inherit_info *info);
-> +int nvif_outp_inherit_tmds(struct nvif_outp *outp, bool peek,
-> +			   struct nvif_outp_inherit_info *info);
-> +int nvif_outp_inherit_dp(struct nvif_outp *outp, bool peek,
-> +			 struct nvif_outp_inherit_info *info);
-> =20
->  void nvif_outp_release(struct nvif_outp *);
+> diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm=
+/clients/drm_fbdev_helper.c
+> index 415764ee086a8..51ed7da977445 100644
+> --- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
+> +++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
+> @@ -105,6 +105,22 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct d=
+rm_fb_helper *fb_helper,
+>  		 * racing here, see drm_fb_helper_set_par().
+>  		 */
+>  		ret =3D drm_client_modeset_commit_locked(&fb_helper->client);
+> +		/*
+> +		 * Forced restores light the outputs, blanked or not: fbcon
+> +		 * forces one when switching back to text mode and then
+> +		 * unblanks, and sysrq forces one to show the console. Later
+> +		 * restores, such as the delayed hotplug's below, keep them on.
+> +		 */
+> +		fb_helper->dpms_mode =3D DRM_MODE_DPMS_ON;
+> +	} else if (fb_helper->dpms_mode !=3D DRM_MODE_DPMS_ON &&
+> +		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
+> +		/*
+> +		 * Keep blanked outputs off. Legacy DPMS doesn't commit the
+> +		 * configuration, so legacy drivers keep committing it with the
+> +		 * outputs on.
+> +		 */
+> +		ret =3D drm_client_modeset_dpms(&fb_helper->client,
+> +					      fb_helper->dpms_mode);
+>  	} else {
+>  		ret =3D drm_client_modeset_commit(&fb_helper->client);
+>  	}
 
-[Severity: High]
-Does changing the signatures of nvif_outp_inherit_rgb_crt(),
-nvif_outp_inherit_lvds(), nvif_outp_inherit_tmds(), and
-nvif_outp_inherit_dp() here without updating their callers in
-nv50_display_read_hw_or_state() break compilation?
+[Severity: Low]
+Can a hotplug event while blanked still take the force branch here and turn
+the outputs back on?
 
-In drivers/gpu/drm/nouveau/dispnv50/disp.c, all four call sites still pass
-the old two-argument signature, breaking standalone builds and git bisect.
-Commit "drm/nouveau/dispnv50: read back hardware mode timings on probe"
-updates them later in the series, but they should be updated here.
+drm_fb_helper_hotplug_event() calls drm_fb_helper_set_par(), which reads
+force from info->var.activate & FB_ACTIVATE_KD_TEXT. That flag is only
+cleared by update_screen() -> fbcon_switch(), which fbcon_unblank() skips
+when fbcon_is_active() is false (e.g. while info->state is suspended).
+
+If the VT switches to KD_GRAPHICS before fbcon_resumed() runs,
+FB_ACTIVATE_KD_TEXT stays set in info->var.activate, so a later hotplug whi=
+le
+blanked lights the outputs and resets dpms_mode to DRM_MODE_DPMS_ON.
+
+Calling __drm_fb_helper_restore_fbdev_mode_unlocked(fb_helper, false)
+directly from drm_fb_helper_hotplug_event() (or clearing FB_ACTIVATE_KD_TEXT
+once consumed) would keep hotplug restores unforced.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c b/drivers/g=
-pu/drm/nouveau/nvkm/engine/disp/uoutp.c
-> index 9887b3898505b..1ca15390b0717 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
-> @@ -423,14 +423,21 @@ nvkm_uoutp_mthd_inherit(struct nvkm_outp *outp, voi=
-d *argv, u32 argc)
->  		return -EBUSY;
->  	}
+> @@ -1251,7 +1276,14 @@ static int pan_display_atomic(struct fb_var_screen=
+info *var,
+>  	dy =3D var->yoffset - info->var.yoffset;
+>  	pan_set(fb_helper, dx, dy);
 > =20
-> -	/* Mark the outp acquired by userspace now that we've confirmed it's al=
-ready active */
-> -	OUTP_TRACE(outp, "inherit %02x |=3D %02x %p", outp->acquired, NVKM_OUTP=
-_USER, ior);
-> -	nvkm_outp_acquire_ior(outp, NVKM_OUTP_USER, ior);
-> +	if (!args->v0.peek) {
-> +		/* Mark the outp acquired by userspace now that we've confirmed
-> +		 * it's already active.
-> +		 */
-> +		OUTP_TRACE(outp, "inherit %02x |=3D %02x %p", outp->acquired, NVKM_OUT=
-P_USER, ior);
-> +		nvkm_outp_acquire_ior(outp, NVKM_OUTP_USER, ior);
-> +	}
-> =20
->  	args->v0.or =3D ior->id;
->  	args->v0.link =3D ior->arm.link;
->  	args->v0.head =3D ffs(ior->arm.head) - 1;
->  	args->v0.proto =3D ior->arm.proto_evo;
-> +	args->v0.sync_valid =3D ior->arm.sync_valid;
-> +	args->v0.nhsync =3D ior->arm.nhsync;
-> +	args->v0.nvsync =3D ior->arm.nvsync;
-> =20
->  	return ret;
->  }
+> -	ret =3D drm_client_modeset_commit_locked(&fb_helper->client);
+> +	/*
+> +	 * Keep blanked outputs off: the next commit, such as the one that
+> +	 * unblanks them, applies the new offsets.
+> +	 */
+> +	if (fb_helper->dpms_mode =3D=3D DRM_MODE_DPMS_ON)
+> +		ret =3D drm_client_modeset_commit_locked(&fb_helper->client);
+> +	else
+> +		ret =3D 0;
+>  	if (!ret) {
+>  		info->var.xoffset =3D var->xoffset;
+>  		info->var.yoffset =3D var->yoffset;
 
 [Severity: Medium]
-Can calling nvkm_uoutp_mthd_inherit() with args->v0.peek set leak a bit in
-disp->rm.assigned_sors on GSP-RM GPUs?
+Can skipping atomic validation here latch invalid offsets in client.modesets
+and prevent the display from unblanking?
 
-Earlier in nvkm_uoutp_mthd_inherit(), outp->func->inherit(outp) runs
-unconditionally.  On GSP-RM GPUs, r535_outp_inherit() marks the SOR as
-assigned before returning:
+On a mixed-resolution multi-head setup, __drm_fb_helper_find_sizes() sets
+xres_virtual/yres_virtual to the largest display and xres/yres to the
+smallest, so fb_pan_display() accepts offsets that push the larger CRTC past
+the framebuffer bounds.
 
-drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c:r535_outp_inherit() {
-    ...
-			ior->arm.proto_evo =3D proto;
-			ior->arm.head =3D BIT(head->id);
-			disp->rm.assigned_sors |=3D BIT(ior->id);
-			return ior;
-    ...
-}
+Previously, drm_client_modeset_commit_locked() failed in
+drm_atomic_plane_check() with -ENOSPC and rolled back pan_set(). With
+ret =3D 0 when blanked, those out-of-bounds mode_set->{x,y} values stay sto=
+red.
 
-When peek is true and the caller declines to acquire the output, outp->ior
-remains NULL so r535_outp_release() never runs to clear that bit.  Future
-r535_outp_acquire() calls pass disp->rm.assigned_sors as sorExcludeMask,
-permanently excluding that SOR from modeset assignments.
+Later commits on fb_helper->client, including unblanking via
+drm_fb_helper_dpms() (which ignores commit errors) and restores, then fail
+with -ENOSPC, leaving all outputs stuck off until a hotplug reprobes the
+modesets or offsets are panned back in range.
 
-Setting disp->rm.assigned_sors only when acquiring the IOR rather than in
-r535_outp_inherit() would avoid leaking it on peek or failed inherits.
+Calling drm_client_modeset_check(&fb_helper->client) in the else branch wou=
+ld
+validate the new offsets without lighting the outputs and preserve the
+pan_set() rollback.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206215645.7569=
--1-muniquefeitoz4@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/877bhm3wyi.fsf@gnu.=
+org?part=3D1
