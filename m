@@ -2,102 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFBA606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED2C606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YyhXRzCS;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wm7IFhpH;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=YyhXRzCS;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wm7IFhpH
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QOTjVMQ/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 65FCC10FBB6;
-	Tue,  8 Dec 2026 15:43:23 +0000 (UTC)
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE57A10E218
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 13:13:04 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 78DAD1F45A;
- Sun,  6 Dec 2026 13:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796562783; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
- b=YyhXRzCSoRj9CIFmelG4w2sWgSnpMeTE9xOH6W7KivSq+AxbWCdcw7U+eAHDhp5JW2rkkZ
- cIpDJJfS6Y/y/a1Xc1VUJ1c0aMZfi7cO1qrWZ9U4SNct/qXPT6GHLaIsH/u9Q1oDmOwvd5
- Pol9hQDh0WEMiIrVsoEhXXFEH6n653g=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796562783;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
- b=Wm7IFhpHWR0VJkUtGd2KYzVpI2UATKZtW4sIeyfjEBY4wz+Wl0CFMhhQ5V5DmWVPHAralm
- xqfANF4uWopF9gDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796562783; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
- b=YyhXRzCSoRj9CIFmelG4w2sWgSnpMeTE9xOH6W7KivSq+AxbWCdcw7U+eAHDhp5JW2rkkZ
- cIpDJJfS6Y/y/a1Xc1VUJ1c0aMZfi7cO1qrWZ9U4SNct/qXPT6GHLaIsH/u9Q1oDmOwvd5
- Pol9hQDh0WEMiIrVsoEhXXFEH6n653g=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796562783;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=OFC/1zS2N4ji4AYFvk3QNDYObUMQz22EEpXirtIklEE=;
- b=Wm7IFhpHWR0VJkUtGd2KYzVpI2UATKZtW4sIeyfjEBY4wz+Wl0CFMhhQ5V5DmWVPHAralm
- xqfANF4uWopF9gDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 235EB1352B;
- Sun,  6 Dec 2026 13:13:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id KcbcOl5fFWuseAAAD6G6ig
- (envelope-from <chrubis@suse.cz>); Sun, 06 Dec 2026 13:13:03 +0000
-From: Cyril Hrubis <chrubis@suse.cz>
-To: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org
-Cc: lars.rask@axis.com, Cyril Hrubis <metan@ucw.cz>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Marcus Folkesson <marcus.folkesson@gmail.com>,
- Iker Pedrosa <ikerpedrosam@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v1 0/2] Add support for Sitronix ST75256 LCD panels
-Date: Sun,  6 Dec 2026 14:13:13 +0100
-Message-ID: <20261206131330.1754178-1-chrubis@suse.cz>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 246BE10FBBD;
+	Tue,  8 Dec 2026 15:43:29 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27E0510E316
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 05:30:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=np
+ EuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=; b=QOTjVMQ/uGz7VD7qXk
+ OGwfjG1dqaP17ggWo9rfrCK1yRIasmg3sUOuZGWbYtoEZF8bAGsFi5HLMK+MABoY
+ NeLuQ0TAEwMfmW+hDYK6/YwnqqKp8IQAytJL/t+NW2EfIhr3qreYoHr+V43BGE/h
+ cQKdzjzjgBJ+woluX9h3Y3IHg=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
+ _____wD3nx7w8hRritHTMg--.61012S2; 
+ Sun, 06 Dec 2026 13:30:25 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev,
+ stable@vger.kernel.org, Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v3] drm/sun4i: reject zero-sized layer
+Date: Sun,  6 Dec 2026 13:30:23 +0800
+Message-ID: <20261206053023.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205023430.19-1-shxzhaosr@163.com>
+References: <20261205023430.19-1-shxzhaosr@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Level: 
-X-Spamd-Result: default: False [-10.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; SUSPICIOUS_RECIPS(1.50)[];
- NEURAL_HAM_LONG(-1.00)[-1.000]; MID_CONTAINS_FROM(1.00)[];
- R_MISSING_CHARSET(0.50)[]; NEURAL_HAM_SHORT(-0.20)[-1.000];
- MIME_GOOD(-0.10)[text/plain]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[];
- FREEMAIL_CC(0.00)[axis.com,ucw.cz,linux.intel.com,kernel.org,suse.de,gmail.com,ffwll.ch,redhat.com,vger.kernel.org];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; RCPT_COUNT_TWELVE(0.00)[16];
- MIME_TRACE(0.00)[0:+];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
- TAGGED_RCPT(0.00)[dt]; RCVD_TLS_ALL(0.00)[];
- RCVD_COUNT_TWO(0.00)[2]; FROM_HAS_DN(0.00)[];
- FROM_EQ_ENVFROM(0.00)[]; TO_DN_SOME(0.00)[];
- DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
- FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.30
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
+X-CM-TRANSID: _____wD3nx7w8hRritHTMg--.61012S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJrW3GFg_yoW8Ar4kpr
+ Z3CFyF9F1kJF1Ygrs7Aa4jqrn8Ga18Wrn7G34DAFs3Jrn8tFyFgryUKa43Kry5GrZ3Jw47
+ tw1UCr98KasIkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi7GYPUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hHYF2sU8vFo8gAA3W
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,30 +54,56 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cyril Hrubis <metan@ucw.cz>
+sun4i_frontend_update_coord(), reached through the frontend path, computes
+the scaler factors as
 
-Adds driver and bindings for Sitronix ST75256 LCD panels over SPI.
+	(luma_width << 16) / state->crtc_w
+	(luma_height << 16) / state->crtc_h
 
-Cyril Hrubis (2):
-  dt-bindings: display: sitronix,st75256: Add DT schema
-  drm/sitronix: Add driver for Sitronix ST75256 LCD panels
+state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
+DRM core only bounds them from above, and nothing in the sun4i backend
+rejects zero, so a commit with a zero destination size divides by zero.
 
- .../bindings/display/sitronix,st75256.yaml    | 113 +++
- MAINTAINERS                                   |   7 +
- drivers/gpu/drm/sitronix/Kconfig              |  15 +
- drivers/gpu/drm/sitronix/Makefile             |   1 +
- drivers/gpu/drm/sitronix/st75256.c            | 879 ++++++++++++++++++
- 5 files changed, 1015 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/sitronix,st75256.yaml
- create mode 100644 drivers/gpu/drm/sitronix/st75256.c
+Reject zero-sized layers in sun4i_backend_plane_is_supported().
 
+Fixes: 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check for the frontend")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Point the Fixes tag at 96180dde23b7, which wired the frontend into the
+   atomic check path and made sun4i_frontend_update_coord() reachable from
+   an atomic commit, instead of dd0421f47505, which only added the
+   frontend driver.  Suggested by Sashiko.
+
+ drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
+index f01ab79..0b6505d 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_backend.c
++++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
+@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
+ static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
+ 					     bool *uses_frontend)
+ {
++	/*
++	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
++	 * core does not reject a zero destination size.
++	 */
++	if (!state->crtc_w || !state->crtc_h)
++		return false;
++
+ 	if (sun4i_backend_plane_uses_frontend(state)) {
+ 		*uses_frontend = true;
+ 		return true;
 -- 
-2.51.0
+2.53.0
 
