@@ -2,137 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99B7606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 10:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C8B606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 10:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i/NYEfAm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eRPNYCxD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykekj8OP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4172910E8AB;
-	Sun,  6 Dec 2026 10:32:10 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA15610E842
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 10:31:58 +0000 (UTC)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B6ALNhg1937483
- for <dri-devel@lists.freedesktop.org>; Sun, 6 Dec 2026 10:31:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=RD/eTJN7pW/gno8yumPbDrqD
- lCAO8eFvlrtr/9fFW50=; b=i/NYEfAmaSM2FDE9SwND5a3VpAruqMBbyTJDa4pC
- /KM9TB3FRYPo3s2/rjLCt+TewBKTetZxiZq8TsANBAP5NLN2Pg5fKifJwMH+BJC/
- tIT6z/hr2a+llFYl9SuHiXEjxodA4NdBpCNQHOQ4y5th0BzHcQx5EYBUxm83mNVF
- AdpdQO88kmdUAfCF6aXOqi/Hy9XkQlgW93W0kvvEkhylRHg/4kFszPJT8yoQxHyg
- BGVrtjyNv6+owxlcqeVLPbccKdP95/bJu5U9Y0bbexJyNR0P0/V0a12JaohwrIGy
- T8eC2ObK2UtHZF0RiED/zNLk/IE9oyu9cKbM4DvnX3oljQ==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr38tm-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 10:31:57 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-94a934be4c7so89053685a.2
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 02:31:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F50A10E03A;
+	Sun,  6 Dec 2026 10:37:10 +0000 (UTC)
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
+ [209.85.210.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8577810E03A
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 10:37:04 +0000 (UTC)
+Received: by mail-pf1-f176.google.com with SMTP id
+ d2e1a72fcca58-8b67f25e6e1so1147010b3a.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 02:37:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796553116; x=1797157916;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=RD/eTJN7pW/gno8yumPbDrqDlCAO8eFvlrtr/9fFW50=;
- b=eRPNYCxD051vyTf+fbiLOM0l37lybZphzBSKlC2WoaEGFvSisjjwQKfCZmAyhhH76c
- FA4xQHQJUgJz1J53BaP40vK9JN4TyaOFHw/eMXyhnbYnH/eSiiKyFWxvbEjji3SzfvpQ
- 0sekc+z1RlP+jLbEYi5+XdbIJ5U9kJyPC7yHUGe79GBClHlfHYpUjyBdgnHJax/pavcX
- SmijMzPYM6IKeYbdH0R91lMn5wc1nggvF7KgwC2C6QdkT9hb8wPtJhj+EWy87C7MUL+v
- KRk8iEC/9AmW4TuZXlm3AlH1fIkRqCFgKw95pbwp3w4by45iqf53B3LAOarNhfBTwOBd
- HE4g==
+ d=gmail.com; s=20260707; t=1796553424; x=1797158224; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=SN0oZ3CBr+N0AbH5aD/a9lkS63+bHkjyVL0wkvm5lPQ=;
+ b=ykekj8OPlPK8YOR/nPY85Cw05PaqE4TbQiMd2HxF3cWGjglpdDf4/IUIWyAqAALGCa
+ RBUsttY2dJzk274TwKZKUKLx+m0RMIsqVBPGKEhOBFhz25EV5H8axI0lgDUWOHB5Kdz3
+ P4xQ+UmMqezcOXcYOjqJayd5KbmZZpq7f0y0OxNpnJwhcSdP6Wuh7qoN7mhQ0lMckZTl
+ I2NJzCV2VUYCYFvXI4/YyIFFfYhYXPwsQNhaILrPRDeMNpQDvQgEK7e5RcBbbBxP5XpO
+ LWPgL908CSnNCcR61u1rYhnseMzzgRFLcppCq/aaZPkgm3Vu6IOY3ioOs7Zlf1Zi61M6
+ gl3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796553116; x=1797157916;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=RD/eTJN7pW/gno8yumPbDrqDlCAO8eFvlrtr/9fFW50=;
- b=OZXDVetl0ZIb51MAAJhS5NTM7QJNO9eHY6NbOX9Jn8N48GXSDxYpqMy95oM/SzJ3Sy
- 9L8ZXcKas5kBuHbu5T0ZLIKXSUjmmjeHed+onjKejeXy1HFBW9Mk4GDPtq992DDbhNfP
- LF+Boi8guSBEySiODy+1AMcBySR1kq7P411gY2Dedij1/QheC0UUIkBSINOzBWL/PPdp
- HUH9CFDpl6gZUbvMXdxUxobLXiXcw+gJMpy0IqAO6R5D49+t2IUPLenhyG5rMMCoYTIC
- t32kRdkKxQdHz+LmwxjPOjPJsaNBtz86oNeQmoQC1qvpMygP2QoEO6LBvfqAGVkcqNxI
- vkCQ==
+ d=1e100.net; s=20260707; t=1796553424; x=1797158224;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=SN0oZ3CBr+N0AbH5aD/a9lkS63+bHkjyVL0wkvm5lPQ=;
+ b=XPLT+KVK7KLLQHtyOH2voguK8YDyRYvC55GytTFHKICsztvF61k2/gRsLI0LnVBe2Y
+ jLBniI48TBaikzy8+imCDO8u34QRDrzDzOKsnGMNRgb4Uj9OGLv4iN+mRp3DhQ0CqHbO
+ jQeFBSk6N+Y/ch2tS2SuSQrXk+2d7fprpVGk5GXFXiIkaJuplGsbMW0KPevdfkpgZDwi
+ ZS2UIw6HKt+Qs6lJqxdgApi0qzZz9OlICFszGzdhBtF71djVB2om5O/fK41zFEaG+H1q
+ 6o+k0K4fAfEAQM+tIPhA07q1PU4VqssTulFDlwCw0q85I9UheFDUn7Dq4ENG3dwxJddp
+ mBZw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHi6wwrlURcOeqymOUAaJMEP8U/5m57ScG2HQWY1SKa4tdZGB8Jpq+cPSttiVKnrkgC8LRaTtxNFrM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9n+2dSZTN0K02fjpsyjG350iYUAxQGbN+wBL9Ok6UF0QLD80bu
- d6eBKNQIRtV+UUZmVEOUFuKJpymKQ4QaJ2wdIY+El/aZQABJZwSUeB6xwdi/U+R7g2n5TAwnhcH
- OCvhLmH4hGGVBo/mTgkmKa893DOXSMU8zSjZlkhOQPrZc7Vb+guRQaNLyzz2ZR4Ar+MWZ7lw=
-X-Gm-Gg: AZFdTZcUBjau+7vQmCxYHaXjuLgLEyL5b3egblmBetqV4CCzUaIb55XQNOExpVvAjWj
- EFqvlxK2hXHtF7Mz4thEz5eyJt73xs07nJLXiFWE2a6UHLfASTPRzKOwHxeRxQKLrPOnbAJDjfI
- KC9MbFYHY8rwzcvY0HtPeXf390JXnz3vwK8Bh7VGjy6xyrBGFjD8i35lgYmrzGj+t4ZSxxmRDpC
- /ShOXAi5yupijJiKzLezua+PXypwVM/dazcDaBPpZHWowXGcyMRPfu7BXEL93nkXfcZhxRGDA/b
- qg+qcfXvndQoPgqK/QHPwk3ks+47rSPL4ui8KXCcetHi2zL3VX/VtbiPgd0yVf+Gn7MGb+frC+B
- XM9xjXVtQRwkp1uO95zg4ou5zYWamyAfwAca+AKnQ7LLWbXsqOmkrcpxEh6SlI0hdvdfL65a5pD
- KbAQWBiFMKU7Og9EJfGmRjF/xM4Y5u4GsytNi7rCAngKyZ4A+LuCkvuLyoEzZ+
-X-Received: by 2002:a05:620a:3944:b0:949:7427:5e7c with SMTP id
- af79cd13be357-94a82e1811bmr1053819085a.81.1796553116051; 
- Sun, 06 Dec 2026 02:31:56 -0800 (PST)
-X-Received: by 2002:a05:620a:3944:b0:949:7427:5e7c with SMTP id
- af79cd13be357-94a82e1811bmr1053815485a.81.1796553115548; 
- Sun, 06 Dec 2026 02:31:55 -0800 (PST)
-Received: from umbar.lan
- (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
- [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+ AL+hErHzEzPFE4Y5mALVkYQhIzpdAR9LVp6vPuEIL92ulcHnt0jAQA9S3X9XhicdbTLHj7S6byc3yxwf2ME=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEF4Pz5H6nmD4zoctzHGz6TEXqyEImkuw/1zqwdEqGfj0hDYrBi
+ 6b4QOO2ulMlqE1Cksa9ENJP+G0AsSa/jBBjiqhXsAwIrP7ww9Vnzd1C2
+X-Gm-Gg: AZFdTZeiHZ6/SXtaNFxl7vtELMkG5ZNbhdBGnX/Q+J/uYZlFTB2EhFEnOmtnYEYeeu9
+ N6g3IQqxoo3Tc2UPoAf1xlyD0/jfAoCm2IVl611FP6qOrPa9SS1hUJW/kOJUrWZ1J+/Q2fqEfkc
+ EL7fNIGy89BAJPo21uGSXJ8K0Ib9GZL8dBxzXDKQGIZou0IJagK9kzB+frfEgY5OytrJ8bOrrbl
+ fhsOKc4TJgUZwi9PIzaFLz6/Gzel5tUnqUTmKLcPoUxol3Jcrlr610j6mY0zkTS/jG77XLGXJqd
+ E4arA2wNNU9Qtqn9HStNFzD1/p7vBRxQsEBjEe/BhHPmIzOYCnt2Zh0yrF5nQ001L302fXq0q/Y
+ xIbppp0c/uAUHKL9H9St4a7FSg9CKlhyBWO4qSh6KwB9agLMzaNMUn4mrWRaBWk1kA3QNn2WPLC
+ 31Peapgb+QXGoxdEBJSAhrCqhMKiMBhoHZczMbf8k1cfSpRrrsQaeD5yCO0ey2MuZ6xZ3XC5VXK
+ PJv5Aw1CAUmWTqi5LL03P4yO3hSvxfym6VR6FnHtusosqYjNX3Zgm2RDR4iYZJ0lL7MtihE9pDE
+ RDsajXlx8eefjGUY1R3B4c0YmCiiByi9NMnwlx6a8cKC
+X-Received: by 2002:a17:90a:e7d0:b0:3aa:548f:eb77 with SMTP id
+ 98e67ed59e1d1-3b5e06a674bmr6826723a91.56.1796553423888; 
+ Sun, 06 Dec 2026 02:37:03 -0800 (PST)
+Received: from [192.168.1.100] ([161.81.242.236])
  by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3b0037ffb49sm26402411fa.40.2026.12.06.02.31.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 02:31:54 -0800 (PST)
-Date: Sun, 6 Dec 2026 12:31:52 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-Subject: Re: [PATCH] drm/msm/snapshot: Do not keep an error pointer as the
- atomic state
-Message-ID: <3wsstsz2kct3c3s23ndfumwfimtrhev7un44amnnk4gktnjlcd@hlkbbanvi7c4>
-References: <20261127093052.1338722-1-a.s.protopopov@gmail.com>
+ 98e67ed59e1d1-3b5c7d47c4fsm18176802a91.8.2026.12.06.02.36.59
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 06 Dec 2026 02:37:03 -0800 (PST)
+Message-ID: <d647f921-dc9e-485a-bcee-bde0fd2fa72c@gmail.com>
+Date: Sun, 6 Dec 2026 18:36:58 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127093052.1338722-1-a.s.protopopov@gmail.com>
-X-Proofpoint-ORIG-GUID: V1gpQpWenngT3WWOXLZPR6f591hThdam
-X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b15399d cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=bSuD58uzutuf4MaA:21 a=xqWC_Br6kY4A:10
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=9zHriXUgrAVd39IroYcA:9 a=CjuIK1q_8ugA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNCBTYWx0ZWRfX+INCGWmDijW1
- QhvgPzwBZJFHZn3JjhvTwMWf8grUO8jVuXciA0GURRjIniSU1doQhoI7XY6b/o9QB7Ee3njrsgw
- pewrAuhK1ogrN9NyzBdFhDrQOx11rgwuw9ocKE2fDM+EC1lrRUQ3D+zKYs/gSYjthcI8mT/9KuV
- qF8fp5Ydi9jo39KR6WRvf9Xjexgk6Hl2tatHjzUA7f9qFL73SWFXCpaCUCUijRZjGRx3hkxzAvv
- oE7GI5M77hTs7cYBHDepyyCoEUbb+kIbDnAMm6KqBJVeZXPKBPIKU01dEdiOaBPAIwKuWh3GKTu
- VMPhZJaOcb+r4fQfjJr3ew5gGeqmNzZWw2iqWDRWAPhUde5hQ47do8CVgHhhbD+z2ROQGXc74pM
- X6P5QxFdlk/gD3PfwQOK07APmM7/pTJqxaqifluZq2mZvINFcuUZgA10KQePOI3skyQKq0ZL2vS
- XXirWwt4YDKKJ4PIl6A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNCBTYWx0ZWRfX6VuhS6gXHuKz
- UktV6pCv3r6uGlY+DVcRPLyI74ZbLAyLJQc7SsmbTvQAYeFJ9IpK+i8Geg3UEZ24X9G/jUfQFt5
- c/ee7iUwFbEorWsy24pv29cpeUjJhTk=
-X-Proofpoint-GUID: V1gpQpWenngT3WWOXLZPR6f591hThdam
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
- spamscore=0 bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060034
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panel: summit: Reject out-of-range max brightness
+ values
+To: Janne Grunau <j@jannau.net>, Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Thorsten Blum <blum@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <lumag@kernel.org>, Neal Gompa <neal@gompa.dev>,
+ dri-devel@lists.freedesktop.org, asahi@lists.linux.dev
+References: <20261127131258.682952-2-blum@kernel.org>
+ <7fb2fe74-bcc7-45f6-9457-bf440b91ad19@linaro.org>
+ <20261203105433.GA6047@robin.jannau.net>
+Content-Language: en-US
+From: Nick Chan <towinchenmi@gmail.com>
+In-Reply-To: <20261203105433.GA6047@robin.jannau.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -144,37 +96,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:30:50AM +0000, Anton Protopopov wrote:
-> The drm_atomic_helper_duplicate_state() function returns ERR_PTR(-ENOMEM)
-> when it fails to allocate.  msm_disp_capture_atomic_state() stores the
-> result in the disp_state->atomic_state variable without a check.
-> Later msm_disp_state_print() passes it to drm_atomic_print_new_state()
-> and msm_disp_state_free() to drm_atomic_commit_put(). Both dereference
-> the error pointer.
-> 
-> Store the state only if the call succeeds. The snapshot then has no
-> atomic state, which both users already handle.
-> 
-> Fixes: 98659487b845 ("drm/msm: add support to take dpu snapshot")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> ---
-> 
-> (Just accidentally bumped into this, while working on BPF stuff...)
-> 
->  drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Janne Grunau 於 2026/12/3 下午6:54 寫道:
+> On Thu, Dec 03, 2026 at 11:31:54AM +0100, Neil Armstrong wrote:
+>> On 11/27/26 14:12, Thorsten Blum wrote:
+>>> device_property_read_u32() reads the "max-brightness" property directly
+>>> into the signed int max_brightness field. Therefore, values above
+>>> INT_MAX are interpreted as negative.
+>>>
+>>> Read the property into a temporary u32 and validate it before assigning
+>>> it to the signed max_brightness field.
+>>>
+>>> Values above INT_MAX now cause probe to fail with -EINVAL instead of
+>>> registering a backlight with a negative maximum brightness.
+>>>
+>>> Fixes: 40115947b59f ("drm: panel: Add a panel driver for the Summit display")
+>>> Signed-off-by: Thorsten Blum <blum@kernel.org>
+>>> ---
+>>> Found by code inspection and compile-tested only.
+>>>
+>>>   drivers/gpu/drm/panel/panel-summit.c | 9 ++++++++-
+>>>   1 file changed, 8 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/panel/panel-summit.c b/drivers/gpu/drm/panel/panel-summit.c
+>>> index 84435be52424..2d6fb9e08ddb 100644
+>>> --- a/drivers/gpu/drm/panel/panel-summit.c
+>>> +++ b/drivers/gpu/drm/panel/panel-summit.c
+>>> @@ -1,6 +1,7 @@
+>>>   // SPDX-License-Identifier: GPL-2.0-only
+>>>   
+>>>   #include <linux/backlight.h>
+>>> +#include <linux/limits.h>
+>>>   #include <linux/property.h>
+>>>   #include <drm/drm_device.h>
+>>>   #include <drm/drm_mipi_dsi.h>
+>>> @@ -67,6 +68,7 @@ static int summit_probe(struct mipi_dsi_device *dsi)
+>>>   	struct backlight_properties props = { 0 };
+>>>   	struct device *dev = &dsi->dev;
+>>>   	struct summit_data *s_data;
+>>> +	u32 max_brightness;
+>>>   	int ret;
+>>>   
+>>>   	s_data = devm_drm_panel_alloc(dev, struct summit_data, panel,
+>>> @@ -78,9 +80,14 @@ static int summit_probe(struct mipi_dsi_device *dsi)
+>>>   	mipi_dsi_set_drvdata(dsi, s_data);
+>>>   	s_data->dsi = dsi;
+>>>   
+>>> -	ret = device_property_read_u32(dev, "max-brightness", &props.max_brightness);
+>>> +	ret = device_property_read_u32(dev, "max-brightness", &max_brightness);
+>>>   	if (ret)
+>>>   		return ret;
+>>> +
+>>> +	if (max_brightness > INT_MAX)
+>>> +		return dev_err_probe(dev, -EINVAL, "Invalid maximum brightness: %u\n",
+>>> +				     max_brightness);
+>>> +	props.max_brightness = max_brightness;
+>>>   	props.type = BACKLIGHT_RAW;
+>>>   
+>>>   	s_data->bl = devm_backlight_device_register(dev, dev_name(dev),
+>> It's pity the property bindings doesn't provide a maximum value...
+> The only two users have a "max-brightness" of 255. It's extremely
+> unlikely that there will be additional devices with this panel.
+> So we could add this to the dt-bindings an use the much narrower bound
+> in the driver.
 
+The "max-brightness" for this property is unlikely to exceed 2047. A brightness of 2047
+is seen on summit panels of some iPhone displays.
 
--- 
-With best wishes
-Dmitry
+I expect AI-assisted patches for such hardware to start flowing in, given the general
+activity and other patches already on the list
+
+Best Regards,
+Nick Chan
+
+>
+> Janne
