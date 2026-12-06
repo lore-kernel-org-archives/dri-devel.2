@@ -2,63 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0172606A333
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8A3606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=Ndwrhvr/;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=M1IgDbNO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbXnfmnL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1040410FBEB;
-	Tue,  8 Dec 2026 15:43:55 +0000 (UTC)
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A75F10EC9B
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 21:51:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796421066;
- bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
- b=Ndwrhvr/dzjzwmnY7N+oCx82hkw9n/fRvdcaG5hPaIhBhF58V7nozXhItlu5zpp71ezZKD9CK
- LRoIHeztKGftA96tWFXZrJnw86xAAJk/KLnnbol4td+6vmJO7fH9JarKnb7HyPqRlxZFMwAo/bb
- kuy/YclJFki/pK+vVgFJslc=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796421066;
- bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
- b=M1IgDbNOzdONRH277SmwGptRMIvjusMQyHfB5m/wSrVNhX09nEt8toDmGaeP4BcBEaorvqjeK
- cM8CQ/HRTd7bBNkP6uTLZd867AEejqzLgze4bDN5xGbyp8cXtN1BV/kjLbZAwaG5eJpkXFyvozP
- f3xi+sGa8Z+gwXs+RHt4qFU=
-CFBL-Feedback-ID: 6b1335c773a2af1dac97f6c1:0bc0fe2524a1ad6e145617189a78540f
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1335c773a2af1dac97f6c1
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc>
-Subject: Re: [PATCH] drm/nouveau: handle nouveau_hw_get_clock() return value
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: =?UTF-8?Q?=D0=9C=D0=B0=D1=80=D0=BA_=D0=91=D1=83=D0=BB=D0=B0=D1=82?=
- =?UTF-8?Q?=D0=BE=D0=B2?= <ms.bulatov7@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Maarten Lankhorst	
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7537A10FC09;
+	Tue,  8 Dec 2026 15:44:00 +0000 (UTC)
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
+ [209.85.210.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9B4810E979
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 14:03:18 +0000 (UTC)
+Received: by mail-pf1-f176.google.com with SMTP id
+ d2e1a72fcca58-8a07b5f2795so164731b3a.2
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 06:03:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796565798; x=1797170598; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+L5cwe5zuQzYp3CQKYOb/odTV8d0xbJ58brTROge0iM=;
+ b=rbXnfmnLcCYkzFEWZ0Aaqd+iq6geqYKk6FfUKxRF/msH09KCd3h/rhyeBBVQvmrEmd
+ Fs6zBarTeEBGvM98E507BRQ1m62akDtNtY5Ik7fSaY9oPnShedLNIi3tXnp2Uazy30c4
+ 6J/WZCUhLJBRnxNAvAc3em2P5w5K87+d42IMi5WIJdcjhP/ys561yNZc8/Tj4jwzix8M
+ Zfzr7nCiM/JbWT7U6JFDSEw1pHHjJiL/oeMhc2u0Kd5pQNn3yYOL23Lh3BS10ECzSdHg
+ zpUW8VldRezY6w0NjVvD+E2//dhD1iANN9S9LFJ+ardeCTH1knXJCgUePAgP3LurOeWV
+ vHuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796565798; x=1797170598;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+L5cwe5zuQzYp3CQKYOb/odTV8d0xbJ58brTROge0iM=;
+ b=0Vz4kTqJgqroFfipvKzLDyra1KqXhpLLbI77sV+vzz5DxWa4dPUhfDOz/VQ+m0doPO
+ 5Z9rro+Ey9c9qRpuKiT3jGJ+q4y2mIxgQW5qtGt6+vKbYsWuSJlECi5c/G8VJqlNc1FM
+ 633RXgoqLZmUZeBSnbnCJu2WmveQP8Rhrf8RU9cB+//vsWyVJoQDbd3VcbYcHuvOn+Xb
+ VnCNt9iX1XFC/1ZcQ0Znl1dCjE2SAJvkv4M5IPWRna9lMm12y7yeHRIZi5rIHjvPHtul
+ KZEiSlTJZn1peYzRfdUtVpa3tRvqSaEuBzckNOgObKvaeerOX8hnUwutjwuutFCiR4l2
+ eOOg==
+X-Gm-Message-State: APuU4Z+qwVmAZqG91tGK3yBUxP6VS3JoqIfH+9WaQbl0chxxk33ediGS
+ FWOWr4yvQ2wY6BbPYrdQuvJ+TBlss4LJqLv98mqkXcr1FP6uazo4Rblph1zeIZZyaN0=
+X-Gm-Gg: AZFdTZeM9uj3tWJufIocOEDOwq0OYTmCWgHor6GImfqF6/k1Ln2LjSQwP7hwB6PCRHD
+ Wlfzkv40yuEcH+LtAjzfF7Db8Z0/HzGQ4aJk2PlaugO/859kMqTDT2uzA+4GdhmXFDCroNwT5Qx
+ 4KYB9lDZVjWU2MLEP+T7HUlvh/WPM1chJyLrjbpZ7Io6ybf6bQCPgJ0Lqzh1R6Ae0sQBHRY1c88
+ g3bOmLbpAffEAaPGLT5pxOFjrU+9Bvk/JCncXHU7gUQEvbY73dUTxl74Tj0h78zO7+ntTUH9a1Q
+ WG+cq9LBPi6gHspUf3tATozyep8/Nl99Rm+kG8MTfUUvZZjPXabbP3qOAt+RJXa4+hwDiXEyVld
+ 5YLCj/kny7QWXVGINokFdFEVGMMfrlc6y0WeY7BpgO9zyh/TQjxCwxl5coTJz5WKrJr/a84ib/S
+ Z+gCtKTXlKNvazE/29NK8eGO3LI/AdpeEOKvz11XNeNy1COFkRDY+An19rJTfp0x2e6GJ3tVP0r
+ fMId58PzxdB+I0thDvlxasb6zA56Y8s/qpjmZXBogOHaB1LpJs1U1aPjxV1cK+kY6ykVS73csPv
+ dkPSp29cNLqJ5e/Ox6/X7+MibE/UMGoj4Sr9jf+k+xSzQKc=
+X-Received: by 2002:a05:6a00:2e9b:b0:8b1:a8cd:2495 with SMTP id
+ d2e1a72fcca58-8df5b191815mr7552925b3a.2.1796565798254; 
+ Sun, 06 Dec 2026 06:03:18 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8de0f10994asm4352349b3a.7.2026.12.06.06.03.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 06:03:17 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Philipp Stanner <phasta@kernel.org>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Ben Skeggs	 <bskeggs@redhat.com>, Dave
- Airlie <airlied@redhat.com>, 	dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:51:01 -0500
-In-Reply-To: <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
-References: <20260514174008.4515-1-ms.bulatov7@gmail.com>
- <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/sched: Preserve entity->rq when no schedulers are ready
+Date: Sun,  6 Dec 2026 22:03:11 +0800
+Message-ID: <20261206140311.1028513-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -72,73 +88,113 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry about the delay btw! I spent pretty much all of November moving
-into a new house so I'm only just catching up with the huge patch queue
-for nouveau. Will review this in one moment
+Commit 6d602e031103 ("drm/sched: move calling
+drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
+drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
+Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
+initialization and checks") also removed the !entity->rq checks from
+drm_sched_entity_kill(), drm_sched_entity_flush(), and
+drm_sched_job_init() under the assumption that entity->rq can never be
+NULL once an entity is initialized.
 
-On Wed, 2026-11-25 at 15:46 +0300, =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=
-=BB=D0=B0=D1=82=D0=BE=D0=B2 wrote:
-> Hi,
-> Gentle ping on this patch. Please let me know if any changes or
-> further
-> information are needed.
-> Thanks,
-> Mark.
->=20
->=20
-> On Thu, 14 May 2026 at 20:41, Bulatov Mark <ms.bulatov7@gmail.com>
-> wrote:
-> >=20
-> > From: Mark Bulatov <ms.bulatov7@gmail.com>
-> >=20
-> > In the nv04_update_arb() function, MClk and NVClk are passed to
-> > nv04_calc_arb() or nv10_calc_arb(), where they are used as
-> > divisors.
-> > MClk and NVClk are calculated using nouveau_hw_get_clock(), which,
-> > via
-> > nouveau_hw_pllvals_to_clk(), can return 0, resulting in division by
-> > 0.
-> >=20
-> > The result of nouveau_hw_get_pllvals() in the
-> > nouveau_hw_get_clock()
-> > function can also return -ENOENT, which is not checked anywhere.
-> >=20
-> > Fix all this by adding a check.
-> >=20
-> > Found by Linux Verification Center (linuxtesting.org) with SVACE.
-> >=20
-> > Fixes: 6ee738610f41 ("drm/nouveau: Add DRM driver for NVIDIA GPUs")
-> > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
-> > ---
-> > =C2=A0drivers/gpu/drm/nouveau/dispnv04/arb.c | 3 +++
-> > =C2=A01 file changed, 3 insertions(+)
-> >=20
-> > diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > index 1d3542d6006b..2f59b8739fc1 100644
-> > --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
-> > @@ -202,6 +202,9 @@ nv04_update_arb(struct drm_device *dev, int
-> > VClk, int bpp,
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t cfg1 =3D nvif_rd32(=
-device, NV04_PFB_CFG1);
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct pci_dev *pdev =3D to_=
-pci_dev(dev->dev);
-> >=20
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (MClk <=3D 0 || NVClk <=3D 0)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 return;
-> > +
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.pclk_khz =3D VClk;
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.mclk_khz =3D MClk;
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.nvclk_khz =3D NVClk=
-;
-> > --
-> > 2.39.5
-> >=20
+However, when drm_sched_entity_select_rq() is called and all
+schedulers in entity->sched_list have !sched->ready (for example when
+amdgpu marks rings not ready during reset or teardown),
+drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
+overwrites entity->rq with NULL. Immediately afterwards,
+drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
+drm_sched_entity_push_job(), drm_sched_entity_kill(),
+drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
+entity->rq is non-NULL.
+
+When drm_sched_pick_best() returns NULL, select entity->rq->sched if it
+is still in entity->sched_list with a valid sched_rq, or otherwise fall
+back to the first entry in entity->sched_list with a non-NULL sched_rq
+(handling drm_sched_entity_modify_sched()). Passing that scheduler
+through the normal run-queue update path preserves entity->rq != NULL
+while also handling priority changes and num_sched_list == 1 cleanup
+consistently.
+
+Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
+Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+Changes in v3:
+- Assign sched = entity->rq->sched when the current scheduler is still
+  in entity->sched_list (with non-NULL sched_rq) so FIFO/RR priority
+  run-queue updates and num_sched_list == 1 sched_list cleanup still run.
+- Fall back to the first entry in entity->sched_list with a non-NULL
+  sched_rq (rather than only sched_list[0]), and guard entity->rq before
+  drm_sched_rq_remove_entity().
+
+Changes in v2:
+- Handle the case where entity->rq->sched is no longer in
+  entity->sched_list after drm_sched_entity_modify_sched().
+- Add Fixes: 6d602e031103 ("drm/sched: move calling
+  drm_sched_entity_select_rq") for older stable trees.
+- Drop the drm_sched_job_init() kernel-doc removal so the fix
+  backports cleanly to stable kernels that still return -ENOENT.
+
+ drivers/gpu/drm/scheduler/sched_entity.c | 36 ++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index 03e68b410..f3e1d01f9 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -595,14 +595,38 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 	}
+ 
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+-	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+-	if (rq != entity->rq) {
+-		drm_sched_rq_remove_entity(entity->rq, entity);
+-		entity->rq = rq;
++	if (!sched) {
++		struct drm_gpu_scheduler *fallback = NULL;
++		unsigned int i;
++
++		for (i = 0; i < entity->num_sched_list; ++i) {
++			struct drm_gpu_scheduler *s = entity->sched_list[i];
++
++			if (!s || !s->sched_rq)
++				continue;
++			if (entity->rq && s == entity->rq->sched) {
++				sched = s;
++				break;
++			}
++			if (!fallback)
++				fallback = s;
++		}
++
++		if (!sched)
++			sched = fallback;
+ 	}
+ 
+-	if (entity->num_sched_list == 1)
+-		entity->sched_list = NULL;
++	if (sched) {
++		rq = sched->sched_rq[entity->rq_priority];
++		if (rq != entity->rq) {
++			if (entity->rq)
++				drm_sched_rq_remove_entity(entity->rq, entity);
++			entity->rq = rq;
++		}
++
++		if (entity->num_sched_list == 1)
++			entity->sched_list = NULL;
++	}
+ 
+ 	spin_unlock(&entity->lock);
+ }
+-- 
+2.56.1
+
