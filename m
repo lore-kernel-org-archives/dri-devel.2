@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE92606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C29606A332
 	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 11:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhTnhmfU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZEvnvfN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4360D10E031;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46A1110E928;
 	Sun,  6 Dec 2026 11:17:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C619810E928
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C60F610E031
  for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 65E594126C;
+ by sea.source.kernel.org (Postfix) with ESMTP id 9042541853;
  Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1796555837;
- b=w3XoQ2klA5kOt2KEqsqkSgCJpadFfv6Wr2j62U/9ut/azX401XF3wUWv2zvtwIPc45Pj
- 4l7HS/J+MVsDClbIqThaT9sZmE9TmWWlPrSgcSyuw1qD5R/SEkI58zKevgPN1SC/inDOK
- U64wxKwbStX2OOYxsBzlSMv0KCTcV6w4WRCKNrE3F4HX1Akpo2Zn89kLVoHRTNcckPKbb
- ouUfl1uDcWSbfNzbKwSOuMDduLiSh2Xvw2aUKywnnDgZm6ecYTQF9GJ8dfsVaaCQSBtca
- KrsbdBHgOnZFN9mIYyRap12eZkBZqH6Mvc093/C6BTVdRiboe5VkStqmw6q4ISlfS/g==
+ b=QV1mt4n6gzarVzS2zKgO/fqKtCG7jde3i0zUYyjzzz7PfnXeZIM8/CtDoJzL+wBzoptE
+ erikUfXoxBGEGRGS/ZqalF0SqFygU+Gei5bPw7Kz1X4jVuXfhLwIpaRJszGtzLVc9A0yp
+ 0BZYz0tst9pICdgB7X0UtlNDc/bihpzvU+UBnzKnwkezYDcMIyAnxDzXgzdBxm1kkkXco
+ BcxgHZDWO1FieRf/UCzQiLzwPxN/FXfelcBbzdIvCb0vo/LWXvCurkS0ectK71lyBB2VA
+ ieFvQkM5fJkXUkIxjRygKoLDh07bb38PorXhgxqPMuvyNK3AmjjIR/6G3iZ4M4l620w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1796555837;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=On5rxcpaaLSIRUy6+zzl+jqEWZ333IhRtBhvkXA/bnY=;
- b=R2aL2ujmBiGJ35NDObYfjrhRyO7PJBbAmSuMdtwSc0xefTRMgPq1pGtrkpAKHc9R9MPC
- hOxkZv3istIHAkBXT93msuUf0L3xWqY5LldeEC8BAloMQvqKxS0WjQOgHkNS9aHEVzhrm
- MRkV6xB5fly6DCr9+hd0weEzHWhXYKWxnqOObzcgGrbO3d+ecrj3NRcLrr9LEF8YboXk8
- z+cBggBYvcXS6QkGcfjYZJkJ9TPEGO5HrQPJKC13BKf8wiBOyOejmLjzUA7n/8mj1w0cm
- cu41ugEJxy2YBLOOLZFaRcfz9BnY1tXn9obwIFPrC68j2M2fma3kN1cKou59cYBDAHQ==
+ bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
+ b=jHfnHF+y3OrPpk/71eAw7fYG/sshaaj/1WfjGpiSzE9YBZ12pyMyXoTJkNVBFUeawDg6
+ Gcp+Ju4mQb7e3zVH3NFuzo2wKuhgrLiTW9NsDxyfZlu3HqGn2lb6t2a2NK8pIN7zXteZe
+ wf34ipmaoaQ3umCzpNvJlYr8qvcyuF6/CFdlTZvpauuLfVS3jhD4Tw8+xDIRoNIQepqMa
+ VcFhimdUnpHZmKID/z6PtTD7vZjdUKtGIF7Fkb8XO8jOqMejHlDzeLL0cJbI3QhKaehRo
+ RSBr7B9Bi+8eOU0ZbzADX41byXB8fZ+jI2iR4KlRzNBsbePSJtMu8GD/RDZ8K2khIMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id AC6AB1F00A07;
+ by smtp.kernel.org (Postfix) with ESMTPS id D62FC1F00A10;
  Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796555837;
- bh=On5rxcpaaLSIRUy6+zzl+jqEWZ333IhRtBhvkXA/bnY=;
+ bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=hhTnhmfUWO3RJvF4/iK8tgqkO9XpWlnMLR11V1b1gOcnye0mn1waFo8KPuZUbUxMz
- B1shuZnNX/yUSzhDqrRS4oKGDU7VlBwm460fXTA5h+6WiQeXrv2vRqEBtztQ5Olpla
- pPhObsnTbNQfyLC2SfG+vMc/vhCoEekdaikBGFOMJmGJUczMvu0v81UyQ8ampAnZ75
- oq1yZh286MXE9+FmCvYbcpfqR1TU4+QFtoU4zfYWMgVhquKRs/et2/yfhGlW5+V6sy
- vnzfydBpURd9T9ktXMj6HVL5/ySO488dd/OCes1E4AWn4vilX+buXFZDda7ge3vGdm
- KaGQh/GB7pr0Q==
+ b=PZEvnvfNbmfrtmgJF+l7vnL0/NfiwO7YvMkfStfCECevFv0XoYoxgIKnklIe4SVUJ
+ kOYVhAglmOe5TypCRlGAxANO0GoBLamsoKO6w69EY3twnm2oL8ZbXMZ5DFk118x3dJ
+ eA+ojlarnaUzZ7tDg+Jw8A3gHzlI9F1joKYBbz6l9+ybq0VD1wErHoK55Fn7YVOiHN
+ /X1gCZMrBNkSGEHB8p8qW6dlp++he/JBFhKjExiZT6MU3lhENr0KA/2LnZmLm4WJoK
+ I5OGD+Qf8vFTmCjvXlTaAIp4XWRLFO2P1NxWgBK7n2aK1woVWZh30IFe0g1IOaAfRY
+ Nou3BHa69T0qw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 34EF250740;
+ by lkml.kernel.org (Postfix) with ESMTP id 5E5C350744;
  Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 From: Chiyuki Akatsuki via B4 Relay
  <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Sun, 06 Dec 2026 19:17:11 +0800
-Subject: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+Date: Sun, 06 Dec 2026 19:17:12 +0800
+Subject: [PATCH 3/3] arm64: dts: rockchip: Add VOP and LCDC pinctrl to RK3308
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org>
+Message-Id: <20261206-b4-rk3308-vop-v1-3-f686c327e0e7@sakurapi.org>
 References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
 In-Reply-To: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
 To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
@@ -77,21 +77,21 @@ Cc: Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2715;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3750;
  i=thesnowfield@sakurapi.org; h=from:subject:message-id;
- bh=7WocWWs+QDsgufxjT/TN6+zRLkZlhHCpKH0+zN8NLL8=;
- b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ45bEirSuW7UbtU22pdYt9RZCTFYLJUxJ37
- bfpC6eXkAeJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVEOAAKCRD9EFkXzkin
- QlYCEAC3Gc8oe1sZki/IjYUfJHEAIUDOImC4O4M4imHxdziUkGgchUkTyqYPucb3BHNKI7epMVc
- LTJaQWJaqeLMT7B2oiB40mHS+vPAOcI8TucplguiKxPz+oLd2XN30/DuFZAj3wPdvXqWysgKohv
- XdWzlkQGewsmNQMBLAZc8zj2IOxER+jY87JC5+j9tbi1yow6LjFb638HHwglWVvxeHH38mUKIZY
- 7wj5r+TVQgXRHfVXuZIE0JBsAhMXMqZx/2rQreJRCPHJFVojvog3hx9dLIXRYocmSOPcbMDQyc2
- 2O82D51+U37WI1CED1x/4yCHtGBbGZAd4SXLp89YuJeZoFx4WyttaBD1J1+25GBhi/qJSXk7VA3
- hztCd3tJTzI6d+UHpiH174SF9erSiVe98p3fvBYeHJlSIt3iZmOVL9X8bwimNUo5Z7dzbzpYV0F
- F/IOj3eOiVewAlFGHAnQmkWBQD1XIiymKd55PesnZ9IT/7L6EdQre1jGFZ0NCuZz3TH5+tm/DwP
- IOVOkbsbwjrzAN9q4obXCKNM3wYcuYIZnvrv3qKGjVUeCq9u9x9RjbY4jj1BcKJ+uGTGMT2L631
- dlP6IHg6NKlgmNLm/797GJH/vNStcC3Hi1n1AR1Jgo2CkaDQki+PcJr+pXxo7oVr/oWHTe9wjmW
- cgff8Gp/YmfN/Gw==
+ bh=Z5dX/e8HQHEJItTeFEhDHVjpAd4S+pfQN1pXfdVG4qw=;
+ b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ5TGvBmHxuQa75voZjBEznzMn09F3o/sAtB
+ ULZnqV6Q4aJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVEOQAKCRD9EFkXzkin
+ QjSlD/0ed3tSK2p0hHyLtZg8SQI00GwTtP82q6kKG1v189JuhZbtrJS3QBq800WV+h+7TWkBMBY
+ QKdG6wLOqHaaXhGnut+rrb+vhlStQ3ImxAIvJ+vVtQFp+FVB3L1JqRhswdIjdndcqwaBCCo3Mqi
+ Am3r5Kntk2Ch3ZFWm7XKXEV2ro3U/8IqDGrJVRmcX8EpvV0HUEkVyAJkVY+CasCgI0HMW+aya0Y
+ aSZUx/I+4rxe6CvT5szwG5Q4RXHD857/W3Wue7YqOKetYzxUJj2RywWSMEMlNDEkKITY35T7fT4
+ Nx4nAdn3nF5K5+VNB5glWhRYgPPBDKP7MU/MY9007WGWfCZfb5OZDggcbKrh4LP3///pEH6B740
+ OA3M2zkn/YKcDKYmoC6/wc7OCvra23a2SEmR3F5ZJeC576D0v5aA0LE9SdPrBWOmHXKwMatGztW
+ u5tB4+ovFkji2vaP50AGY4N/PeYD018eDR8/DOh4goMtVy3IFJMhHo6ZQ4hae2k9nIx603NnE/a
+ OSCPXvdI8lBsiv30J575jdibOAD4iEU0j0m+uw7aXQuVUt7ny6tkUPY0wzswPg7f4EsQXQsPJpM
+ JUdE1cSYxeZ9qwku2mvMuJY6s3pAWgkuAr6L8uVjt+B6QT8y8bYYaDG8RiT6Bj2qRTR+Z2PJzwc
+ gTPiiUgAhMRhFbg==
 X-Developer-Key: i=thesnowfield@sakurapi.org; a=openpgp;
  fpr=CC4057AB72E45B7123AC537BFD105917CE48A742
 X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/default with
@@ -119,76 +119,143 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 
-Add VOP support for the Rockchip RK3308 SoC:
-- Internal RGB LCDC output interface.
-- WIN0 (primary, with scaling) and WIN1 (cursor) planes.
-- Max output resolution of 1280x800.
+Add the display-subsystem, VOP controller, and LCDC RGB pinmux
+configurations to the RK3308 SoC device tree.
 
 Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
 Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
 Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 ---
- drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3308.dtsi | 102 +++++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-index 72301e0a3..ebafdae4d 100644
---- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-@@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = {
- 	.max_output = { 1280, 1280 },
- };
+diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+index 31c25de2d..f4607f86b 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+@@ -142,6 +142,12 @@
+ 		interrupt-affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
+ 	};
  
-+static const struct vop_output rk3308_output = {
-+	.rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0),
-+	.rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1),
-+	.rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2),
-+};
++	display_subsystem: display-subsystem {
++		compatible = "rockchip,display-subsystem";
++		ports = <&vop_out>;
++		status = "disabled";
++	};
 +
-+static const struct vop_common rk3308_common = {
-+	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
-+	.cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0),
-+	.dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14),
-+	.dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8),
-+	.dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7),
-+	.dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6),
-+	.dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2),
-+	.dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5),
-+	.gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0),
-+	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-+};
+ 	mac_clkin: external-mac-clock {
+ 		compatible = "fixed-clock";
+ 		clock-frequency = <50000000>;
+@@ -607,6 +613,20 @@
+ 		#dma-cells = <1>;
+ 	};
+ 
++	vop: vop@ff2e0000 {
++		compatible = "rockchip,rk3308-vop";
++		reg = <0x0 0xff2e0000 0x0 0x200>;
++		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&cru ACLK_VOP>, <&cru DCLK_VOP>, <&cru HCLK_VOP>;
++		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
++		resets = <&cru SRST_VOP_A>, <&cru SRST_VOP_H>, <&cru SRST_VOP_D>;
++		reset-names = "axi", "ahb", "dclk";
++		status = "disabled";
 +
-+static const struct vop_win_data rk3308_vop_win_data[] = {
-+	{ .base = 0x00, .phy = &px30_win0_data,
-+	  .type = DRM_PLANE_TYPE_PRIMARY },
-+	{ .base = 0x00, .phy = &px30_win1_data,
-+	  .type = DRM_PLANE_TYPE_CURSOR },
-+};
++		vop_out: port {
++		};
++	};
 +
-+static const struct vop_data rk3308_vop = {
-+	.version = VOP_VERSION(2, 7),
-+	.feature = VOP_FEATURE_INTERNAL_RGB,
-+	.intr = &px30_intr,
-+	.common = &rk3308_common,
-+	.modeset = &px30_modeset,
-+	.output = &rk3308_output,
-+	.win = rk3308_vop_win_data,
-+	.win_size = ARRAY_SIZE(rk3308_vop_win_data),
-+	.max_output = { 1280, 800 },
-+};
+ 	/*
+ 	 * - can be clock producer or consumer
+ 	 * - up to 8 capture channels and 2 playback channels
+@@ -1448,6 +1468,88 @@
+ 			};
+ 		};
+ 
++		lcdc {
++			lcdc_ctl: lcdc-ctl {
++				rockchip,pins =
++					/* dclk */
++					<1 RK_PA0 1 &pcfg_pull_none_12ma>,
++					/* hsync */
++					<1 RK_PA1 1 &pcfg_pull_none>,
++					/* vsync */
++					<1 RK_PA2 1 &pcfg_pull_none>,
++					/* den */
++					<1 RK_PA3 1 &pcfg_pull_none>,
++					/* d0 */
++					<1 RK_PA4 1 &pcfg_pull_none>,
++					/* d1 */
++					<1 RK_PA5 1 &pcfg_pull_none>,
++					/* d2 */
++					<1 RK_PA6 1 &pcfg_pull_none>,
++					/* d3 */
++					<1 RK_PA7 1 &pcfg_pull_none>,
++					/* d4 */
++					<1 RK_PB0 1 &pcfg_pull_none>,
++					/* d5 */
++					<1 RK_PB1 1 &pcfg_pull_none>,
++					/* d6 */
++					<1 RK_PB2 1 &pcfg_pull_none>,
++					/* d7 */
++					<1 RK_PB3 1 &pcfg_pull_none>,
++					/* d8 */
++					<1 RK_PB4 1 &pcfg_pull_none>,
++					/* d9 */
++					<1 RK_PB5 1 &pcfg_pull_none>,
++					/* d10 */
++					<1 RK_PB6 1 &pcfg_pull_none>,
++					/* d11 */
++					<1 RK_PB7 1 &pcfg_pull_none>,
++					/* d12 */
++					<1 RK_PC0 1 &pcfg_pull_none>,
++					/* d13 */
++					<1 RK_PC1 1 &pcfg_pull_none>,
++					/* d14 */
++					<1 RK_PC2 1 &pcfg_pull_none>,
++					/* d15 */
++					<1 RK_PC3 1 &pcfg_pull_none>,
++					/* d16 */
++					<1 RK_PC4 1 &pcfg_pull_none>,
++					/* d17 */
++					<1 RK_PC5 1 &pcfg_pull_none>;
++			};
 +
- static const struct vop_common rv1126_common = {
- 	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
- 	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-@@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
- 	  .data = &rk3188_vop },
- 	{ .compatible = "rockchip,rk3288-vop",
- 	  .data = &rk3288_vop },
-+	{ .compatible = "rockchip,rk3308-vop",
-+	  .data = &rk3308_vop },
- 	{ .compatible = "rockchip,rk3368-vop",
- 	  .data = &rk3368_vop },
- 	{ .compatible = "rockchip,rk3366-vop",
++			lcdc_rgb888_m0: lcdc-rgb888-m0 {
++				rockchip,pins =
++					/* d18 */
++					<1 RK_PC6 6 &pcfg_pull_none>,
++					/* d19 */
++					<1 RK_PC7 6 &pcfg_pull_none>,
++					/* d20 */
++					<2 RK_PB1 3 &pcfg_pull_none>,
++					/* d21 */
++					<2 RK_PB2 3 &pcfg_pull_none>,
++					/* d22 */
++					<2 RK_PB7 3 &pcfg_pull_none>,
++					/* d23 */
++					<2 RK_PC0 3 &pcfg_pull_none>;
++			};
++
++			lcdc_rgb888_m1: lcdc-rgb888-m1 {
++				rockchip,pins =
++					/* d18 */
++					<3 RK_PA6 3 &pcfg_pull_none>,
++					/* d19 */
++					<3 RK_PA7 3 &pcfg_pull_none>,
++					/* d20 */
++					<3 RK_PB0 3 &pcfg_pull_none>,
++					/* d21 */
++					<3 RK_PB1 3 &pcfg_pull_none>,
++					/* d22 */
++					<3 RK_PB2 4 &pcfg_pull_none>,
++					/* d23 */
++					<3 RK_PB3 4 &pcfg_pull_none>;
++			};
++		};
++
+ 		pdm_m0 {
+ 			pdm_m0_clk: pdm-m0-clk {
+ 				rockchip,pins =
 
 -- 
 2.47.3
