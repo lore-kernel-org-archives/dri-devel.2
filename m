@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046F3606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AAD606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpmkkdkR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqT3aznf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 318B310E174;
-	Sun,  6 Dec 2026 08:20:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DCB9D10E174
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:20:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA4D510E334;
+	Sun,  6 Dec 2026 08:29:05 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B517E10E334
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:28:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9185E415CA;
- Sun,  6 Dec 2026 08:20:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DF321F0092B;
- Sun,  6 Dec 2026 08:20:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A8A9A6011D;
+ Sun,  6 Dec 2026 08:28:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0CA1F0092B;
+ Sun,  6 Dec 2026 08:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796545222;
- bh=4/eY87ydN+ltsfK71o6+/XkdTnAQRtxjbBtbmjtGM78=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=kpmkkdkRjyLgrzkSGrVHyT3gCjIm6UXlAc0o9f04alfPaUasoDbcaTsb+i7NbhKav
- nrbI4pZqNzKngCdd75ruXqLcQMvL2tyMAKFBsW7An7IhMHpogFU5qe7Xvr3BFKkBSF
- wtYuYGVZ6PYfQZYo978FPa8Qw0AFEBbrxhFAHGhr/LyhoAGy57MRH5PkWUCVUAQ/Uf
- ILmPN3g5t0/urpl+zzGgKko6SAbs3v89luDGBs5BtOxlFudalAH5PYbRSRhfTT4If+
- 6xeE558uxbwleU17ojv43/kALJLxLd8G6dFO48qMpM6oFPCEkU1FblHgoy/aljT6lF
- xdRxWEktCk++A==
-Message-ID: <sashiko-outbox-252274@kernel.org>
+ s=k20260515; t=1796545738;
+ bh=AWqEyGTcYutQExdoIASgPRM9IWKASjK0ef2IBD46uTY=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=RqT3aznfrC2jxWEN62UMjY/7gDvsZBbuklor+OFRMVvU0yCugi7+ZUdK9ER+nRKyf
+ lrZBkkzVIK8yTEzvsmmyFuVOlvjHxGvMdC47lRjcfw8hD0tZ7mrclhh092euY8NPg9
+ NYYpfjzLOF0SRLFgig9kWKIb/CgtVT9u/y41z7s2NtfGPGta9ftizQbFmxeXAAajmX
+ KwxRQkq/eXU8l2VCjAO0Wv9z/QtUqEx215x3iJyq6ifrK7vjuGj6e+IKITKnV/4rEc
+ SShZxFM+AtxNhoCDuHRmBYziq/y9+vXZJWj5MInET66eNmee4UBg46qMYSw9FpjvA2
+ D13JMlAiossTQ==
+Message-ID: <sashiko-outbox-252278@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] accel/rocket: Move open files off a core at unbind
-To: "Arun Iyengar" <aiyengar1990@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261206-rocket-fixes-v4-7-75a6279bce98@gmail.com>
-References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
- <20261206-rocket-fixes-v4-7-75a6279bce98@gmail.com>
+Subject: Re: [PATCH v4 2/4] drm/ms91xx: Add register access and connector
+ support
+To: "Ho Jie Feng" <hjf3108@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206081017.109737-3-hjf3108@gmail.com>
+References: <20261206081017.109737-1-hjf3108@gmail.com>
+ <20261206081017.109737-3-hjf3108@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 08:20:22 +0000
+Date: Sun, 06 Dec 2026 08:28:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,87 +58,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] accel/rocket: rocket_job_reinit_entities() sleeps under
-  global sched_lock
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/ms91xx: unbounded EDID block offset and u16 wrap in
+  ms91xx_read_edid()
+- [Medium] drm/ms91xx: multiple preferred modes set in
+  ms91xx_connector_get_modes()
+- [Medium] drm/ms91xx: ms91xx_detect() and get_modes() mishandle
+  hot-unplug -ENODEV
+- [Low] drm/ms91xx: unknown port forced to CVBS modes in
+  ms91xx_connector_get_modes()
 --
 
-commit 80055d1e435e7ef6547f6c5393acea9de712db2d
-Author: Arun Iyengar <aiyengar1990@gmail.com>
+commit 74ab82cfff653568856d8c1875b9d2fabc003897
+Author: Ho Jie Feng <hjf3108@gmail.com>
 
-accel/rocket: Move open files off a core at unbind
+drm/ms91xx: Add register access and connector support
 
-This commit tracks open files on a list under rdev->sched_lock and rebuilds
-or updates their scheduler entities when an NPU core is bound or unbound.
-It also moves rdev->sched_lock and rdev->cores to DRM-managed allocations
-so they stay valid until the DRM device is released.
+This commit adds HID register and flash access, custom firmware timing
+decoding, and DRM connector/encoder mode enumeration for MacroSilicon
+MS912x/MS913x USB display adapters.
 
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 53f0751d7a1ec..c57bbbfe55d2e 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
+> diff --git a/drivers/gpu/drm/ms91xx/ms91xx_connector.c b/drivers/gpu/drm/=
+ms91xx/ms91xx_connector.c
+> new file mode 100644
+> index 0000000000000..8e0d50c813be7
+> --- /dev/null
+> +++ b/drivers/gpu/drm/ms91xx/ms91xx_connector.c
+> @@ -0,0 +1,253 @@
 
 [ ... ]
 
-> +/*
-> + * Move every open file's entity onto the cores that are up. An entity o=
-n a
-> + * removing core is rebuilt, as drm_sched_fini() frees its run queue: the
-> + * flush in drm_sched_entity_destroy() runs its queued jobs, which fail.
-> + */
-> +void rocket_job_reinit_entities(struct rocket_device *rdev)
+> +static int ms91xx_read_edid(void *data, u8 *buf, unsigned int block, siz=
+e_t len)
 > +{
-> +	struct rocket_file_priv *rocket_priv;
+> +	struct ms91xx_device *ms91xx =3D data;
+> +	int offset =3D block * EDID_LENGTH;
+> +	unsigned int i;
+> +	int ret;
 > +
-> +	guard(mutex)(&rdev->sched_lock);
+> +	for (i =3D 0; i < len; i++) {
+> +		u16 address =3D MS91XX_REG_EDID_BASE + offset + i;
 > +
-> +	list_for_each_entry(rocket_priv, &rdev->files, node) {
-> +		struct drm_sched_entity *entity =3D &rocket_priv->sched_entity;
-> +
-> +		guard(mutex)(&rocket_priv->entity_lock);
-> +
-> +		if (rocket_priv->closed)
-> +			continue;
-> +
-> +		if (rocket_priv->num_scheds && !rocket_job_on_removing_core(entity)) {
-> +			rocket_priv->num_scheds =3D rocket_job_up_scheds(rocket_priv);
-> +			drm_sched_entity_modify_sched(entity, rocket_priv->scheds,
-> +						      rocket_priv->num_scheds);
-> +			continue;
-> +		}
-> +
-> +		if (rocket_priv->num_scheds) {
-> +			drm_sched_entity_destroy(entity);
-> +			rocket_priv->num_scheds =3D 0;
-> +
-> +			/* No second job of the file on the NPU */
-> +			if (rocket_priv->last_job_fence)
-> +				dma_fence_wait(rocket_priv->last_job_fence, false);
-> +		}
-> +
-> +		rocket_job_entity_init(rocket_priv);
+> +		ret =3D ms91xx_read_byte(ms91xx, address);
+> +		if (ret < 0)
+> +			return ret;
+> +		buf[i] =3D ret;
 > +	}
+> +	return 0;
 > +}
 
 [Severity: Medium]
-Can holding the global rdev->sched_lock across the rdev->files loop stall
-job submissions on healthy cores?
+Can address overflow the EDID register window or wrap around u16 here?
 
-While rdev->sched_lock is held, rocket_job_reinit_entities() acquires each
-file's entity_lock and can sleep in drm_sched_entity_destroy() and
-dma_fence_wait().  A concurrent rocket_job_close() holds entity_lock while
-draining queued jobs on healthy cores.
+_drm_do_get_edid() can pass block indices up to 255 from a display's EDID
+extension count.  With MS91XX_REG_EDID_BASE at 0xc000, higher blocks read
+past the EDID window into unrelated registers such as
+MS91XX_REG_MODE_SEQUENCE_2 (0xc620), and at block >=3D 128 the u16 address
+wraps into low registers 0x0000..0x3fff.
 
-On core unbind, drm_sched_entity_destroy() also waits for BO or dma-buf
-dependency fences before rocket_job_run() can fail queued jobs with -ENODEV.
+Because ms91xx_read_edid() still returns 0, edid_block_read() retries each
+invalid block four times, causing a long KMS stall while
+drm_helper_probe_single_connector_modes() holds mode_config.mutex and
+connection_mutex.  Bounds-checking block or offset + len and returning an
+error like -ERANGE would prevent this.
 
-Every concurrent rocket_job_push() on remaining healthy cores already holds
-BO reservation locks from drm_gem_lock_reservations() when it blocks on
-rdev->sched_lock.  Serializing submissions per file, or moving sleeping
-entity teardown out of rdev->sched_lock, would keep healthy cores unblocked.
+[ ... ]
+
+> +static int ms91xx_connector_get_modes(struct drm_connector *connector)
+> +{
+> +	struct ms91xx_device *ms91xx =3D to_ms91xx(connector->dev);
+> +	const struct drm_edid *edid;
+> +	int ret =3D ms91xx_add_custom_mode(connector);
+> +
+> +	if (ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_CVBS ||
+> +	    ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_CVBS_SVIDEO ||
+> +	    ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_UNKNOWN)
+> +		return ret + ms91xx_add_cvbs_svideo_modes(connector);
+
+[Severity: Low]
+Should MS91XX_VIDEO_PORT_UNKNOWN fall through to EDID probing instead of
+being grouped with CVBS?
+
+If reading MS91XX_REG_VIDEO_PORT fails or returns an unrecognized value,
+hardcoding CVBS modes here skips drm_edid_read_custom(), which prevents
+EDID reads, EDID overrides, and DRM core's no-EDID fallback modes.
+
+> +
+> +	if (ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_YPBPR)
+> +		return ret + ms91xx_add_ypbpr_modes(connector);
+> +
+> +	edid =3D drm_edid_read_custom(connector, ms91xx_read_edid, ms91xx);
+> +	if (!edid) {
+> +		drm_edid_connector_update(connector, NULL);
+> +		return ret;
+> +	}
+> +
+> +	if (drm_edid_connector_update(connector, edid) >=3D 0)
+> +		ret +=3D drm_edid_connector_add_modes(connector);
+> +	drm_edid_free(edid);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can this leave multiple DRM_MODE_TYPE_PREFERRED modes on the connector?
+
+ms91xx_read_custom_timing() marks custom_modes[0] as preferred, and
+ms91xx_connector_get_modes() adds it before calling either
+ms91xx_add_cea_modes() (which marks its first mode preferred using a local
+count) or drm_edid_connector_add_modes().  With two preferred modes,
+drm_mode_compare() breaks ties by pixel area, so a larger CEA or EDID mode
+can sort ahead of the firmware custom mode; EDID preferred-mode quirks can
+also strip DRM_MODE_TYPE_PREFERRED from the custom mode.
+
+> +
+> +static enum drm_connector_status ms91xx_detect(struct drm_connector *con=
+nector,
+> +					       bool force)
+> +{
+> +	struct ms91xx_device *ms91xx =3D to_ms91xx(connector->dev);
+> +	int status =3D ms91xx_read_byte(ms91xx, MS91XX_REG_DISPLAY_STATUS);
+> +
+> +	if (status < 0)
+> +		return connector_status_unknown;
+> +
+> +	return status =3D=3D 1 ? connector_status_connected :
+> +			     connector_status_disconnected;
+> +}
+
+[Severity: Medium]
+Should ms91xx_detect() return connector_status_disconnected when the device
+is unplugged (-ENODEV)?
+
+Mapping -ENODEV to connector_status_unknown causes output_poll_execute() to
+revert the status back to old_status and suppress disconnect hotplug events.
+It also causes drm_helper_probe_single_connector_modes() to skip mode
+pruning and call ms91xx_connector_get_modes(), which lacks a
+drm_dev_enter() check and continues adding custom or CEA modes (or lets DRM
+core synthesize 1024x768 fallback modes) for a removed device.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-rocket-fix=
-es-v4-0-75a6279bce98@gmail.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206081017.1097=
+37-1-hjf3108@gmail.com?part=3D2
