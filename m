@@ -2,68 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BC2606A699
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3083F606A69E
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0jUKyDH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROHptjMs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33A2410E425;
-	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3252910E9AB;
+	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14B3510EA0F
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0404C10E9AB
  for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 20:24:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F259E44DDF;
+ by sea.source.kernel.org (Postfix) with ESMTP id E015143987;
  Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1796588678;
- b=WhGIZyTBa9W4NNQ0ZYNX+rknckunIaPCM5tlJ6KRPgfq9Ys848gm9Gw64Cz44exVhhqt
- aUk+DyGkvE1glZ+6g63q03Q4a+8MYdzuH9peGpITcTnlMWwmimn5EGb6Ngua4x649DLz3
- ZIdcZteqIIElz2FOLoBsOwwJjWN0zaBnAb+zO9I7kXuLpsbMVmUvxtEbYiu/C6tI4FSiP
- nGaZ2vFlUS1amumsoOnKab2H6YCalQPowtZFSU+tku4NMmE915HgvrwgjI6TH+b0oz4Ku
- Ta2k5Q0ogk2pCHdCJUUgwP24OENjA78G/UchCHSNEJKyNSLqd1OAT1DwFZL29FbHXdw==
+ b=hkjc0pKxqEW5i/SLnZasMx4TJaEzK4IVKn40uLrL2bb3YJf/RaXP0D4ZumrabISzhFoq
+ LfD52Wpzw7+AXuICQPyhXvsA+9EaBbjl1F8Q/ZyG1MLmMUViDeaddAKVw36OsDHemONKM
+ FXj/kho/4STlLgSLj829XPZ7PvjyzkDRO+XUMLZP3+q3ViR/u/IkTf5EXgRVI5F30MFEL
+ MDr0eGXhyrInh1w+PDqext0tjVDDGMKEwULgRC6NKzPE9/8GpqwqZ1Q1EEeoRCh1ruQtf
+ nrB7QJ5yJ+19qVzsBXjkMRwPWFHbcG1SECpBXRjQ8EK9f42av7M02098SQnLg/ebw5w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1796588678;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=BMvbJOOJDXrMjja5J6BBJtfGfDGS7+KvEGhTVf/63bw=;
- b=Ah7Y4S1w4GHz/sJ12frUHj2ypjsNEKbU8VIhXteX7s12Y+0gYy4ZnwTEoyi/KtwKWA/V
- mDTwaAFcoJpp1CYmJoFO0zq7kxKObd0NdHMmV3A4RrhaY8luAtVygYCcVrFp2wc9kWvLo
- K30LG/bfFp1KLQ3GXnDC77ZIQV/uAObG1/AZryxEgS3wVEpMxNphhY613wJ2s2Fig6Vux
- L6A69Oz629qZPg2lnpejWIn3YtIC3/tH8ZSr0geD7eVJNQlLDiabLLHLVXwNECiqnRjeO
- jGNrEfWZpG5IhTC7vg/UjD1qVPBzUgqaMicmAMr3WjgIiAJWRzEXQTRjeX7e3hdbbBg==
+ bh=sffK4KZgOXwZBHx6nmbRwhcejN9+2agzBtRw3kBScNY=;
+ b=nyM2+/fmB2nQny5dqPtTYqniREQASLiWSl/r93ept7KAPScOjNqyUQJ9U8s7xC8u9me6
+ urPSfK+7pMqQMgpFvFX4hWRr3YFE6S+l4c6hpe7QLVbnAGZ5ETS23d3PV5sZaFwldkqIW
+ gWsnQXt/Xnu7Cpykp9t3r8JUO57D/62IosyuiKl8s9mUwc0TWFo3nelYifHEsrhV1lo3j
+ 8xIzlVLlhhVZo3bYTQUcXndTtCqDz56wncMgAKXVwSRD6nuRFjSsHFTLvaT0Z+xEvfVzN
+ j/E07wbyuTQT2AvWhv+KYZD7P3zw338PLh9QkO1X2OT/zvE14FK50bxAhkZX4kgPuUg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 4559D1F00A10;
+ by smtp.kernel.org (Postfix) with ESMTPS id 1AAA71F00A07;
  Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796588678;
- bh=BMvbJOOJDXrMjja5J6BBJtfGfDGS7+KvEGhTVf/63bw=;
+ bh=sffK4KZgOXwZBHx6nmbRwhcejN9+2agzBtRw3kBScNY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=h0jUKyDHOfE+tGmg/99CTBwcuY7kKHhWh7Ykh4uzCtClHU5JZr9VwBQJ4sJ8lHWCL
- aj+0kLb8Yp/WYh7n5C9+MyjwFdVOLAjgEGHVWcywkj/rH6EALzeU0FoTxzANTxRzT+
- ca522mBpEtPv1e0dFVMw6kJelEpNW9jkA/xJeY65DMtRQZ5xwK6IYZ511mk4gIAfjN
- 78yhVcipASnAkY8ujOtC5wZXEE+16dK0PqaW4gtp6IFBWfubeTB47IBBSbMgEuOKOw
- lFRRV9zLo7Fhh6Sdz97EjBiHPThcPE/w9Q6kpjJvD2ncmLIFfRmYePYlBb/5M0aCFC
- aQrTOI7heI90A==
+ b=ROHptjMsB05m1L8dk4bS0hSDErCa52+gtSimZVk9mCaTEdOf8O48TyPaDv135C69i
+ rdwsiQQ7vpmmkFo257ZsoT5ogsIR9x0DgXKz2fsElu3OnpEgu6p6MBqAgaPPVNRunX
+ 6Ueym8v9d6mZSGpeVvogWywBGoT4pthnt4R7q4kK/aHxmR7Wx8igw0cQhzsZ3UBulR
+ 3za9sVpFoH95ZMNk+keh6XOGa1Vs2noI6OLSNeZYqHtdhs2ks4JL332phdTDhlD972
+ KyVtv8kC/67OVeNGj9NiPWimt5mQFBsZT8MAATUlPxTNTQ/v8JcgVUKM1MMVq/rgPe
+ k+aDY4Av9tyvQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C9C9050917;
+ by lkml.kernel.org (Postfix) with ESMTP id 9E3B750914;
  Sun,  6 Dec 2026 20:24:37 +0000 (UTC)
 From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?=
  <devnull+me.dawidwrobel.com@kernel.org>
-Date: Sun, 06 Dec 2026 21:24:14 +0100
-Subject: [PATCH v4 2/3] dt-bindings: arm: qcom: add the Xiaomi Mi Pad 5 Pro 5G
+Date: Sun, 06 Dec 2026 21:24:13 +0100
+Subject: [PATCH v4 1/3] dt-bindings: display: panel: novatek,nt36523: add
+ the Mi Pad 5 Pro 5G panel
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-sm8250-xiaomi-enuma-v4-2-1128494edd0e@dawidwrobel.com>
+Message-Id: <20261206-sm8250-xiaomi-enuma-v4-1-1128494edd0e@dawidwrobel.com>
 References: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
 In-Reply-To: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
 To: Bjorn Andersson <andersson@kernel.org>
@@ -80,13 +81,13 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=967; i=me@dawidwrobel.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1225; i=me@dawidwrobel.com;
  h=from:subject:message-id;
- bh=C8nOzdktGc+QOV6KIjH5WmD+j+KJrT916aV86bNGbe8=;
- b=kA0DAAoWynV8R6nV7u0ByyZiAGsVxITIPu3gkrS4SqAt+JX0HRYBEhvcSpybZqZXU62R3FV4B
- 4h1BAAWCgAdFiEELmZSvDpT6ffu6PtXynV8R6nV7u0FAmsVxIQACgkQynV8R6nV7u3rdgEAxR8E
- 0T3yGZXL7LP1RuvxFWN7YMCgpwpkMK6i8ZoxQVoBAPuAAVEjq/2jiDevcCxHkXOqMSOpHwq75Zq
- CuIRF+pEJ
+ bh=Ey/jhIR5yOsA1qck4RWHlD0dxU1yOjKgKa2nbGW9qWE=;
+ b=kA0DAAoWynV8R6nV7u0ByyZiAGsVxITI6JNTmCJatWdEj+8O3jIvglj44qNupKGTZsQ/WTl01
+ Yh1BAAWCgAdFiEELmZSvDpT6ffu6PtXynV8R6nV7u0FAmsVxIQACgkQynV8R6nV7u1fbQD/dhAy
+ VuZYw2oYU6niAMGzleyNKP8AceGfYr8KsVOcu0QA/1pLRDyJgZn++Pnyxm62UsPkJfRtVEvJzm0
+ S9n/ApbEB
 X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
  fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
 X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
@@ -114,32 +115,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dawid Wróbel <me@dawidwrobel.com>
 
-The Mi Pad 5 Pro 5G (enuma) is the modem-equipped variant of the Mi Pad
-5 Pro (elish) and shares its board design, so it falls back to the elish
-compatible.
+The Xiaomi Mi Pad 5 Pro 5G (enuma) ships the same CSOT panel as the Mi
+Pad 5 Pro (elish), so it falls back to the elish compatible. Give it a
+device-specific one in front, so a later difference does not need a
+device tree change.
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 23d12e07e20f..872c5b49816f 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1200,6 +1200,11 @@ properties:
-           - const: xiaomi,elish
-           - const: qcom,sm8250
- 
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+index b9300a1f2646..2f3f34d08f29 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+@@ -22,6 +22,10 @@ properties:
+               - xiaomi,elish-boe-nt36523
+               - xiaomi,elish-csot-nt36523
+           - const: novatek,nt36523
 +      - items:
-+          - const: xiaomi,enuma
-+          - const: xiaomi,elish
-+          - const: qcom,sm8250
-+
++          - const: xiaomi,enuma-csot-nt36523
++          - const: xiaomi,elish-csot-nt36523
++          - const: novatek,nt36523
        - items:
            - enum:
-               - microsoft,surface-duo2
+               - lenovo,j606f-boe-nt36523w
 
 -- 
 2.56.1
