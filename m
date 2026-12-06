@@ -2,98 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E15606A693
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF88606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=givKqam4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fMAG6lk+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B66910EA46;
-	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69DAE10EA46
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 20:24:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6374D609E1;
- Sun,  6 Dec 2026 20:24:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796588679;
- b=TTqWaf9LYDRtdKC4QaeSE8hidVMlYpvqk696KBZ27F4veX77XTylEeAqmud6G6Ef5jzI
- j9LbrudGnra9jjdkzJB1hCzRr4en2trdvUAH0S6cWIxm1+CADDRiMu7mBXPtNxJtf4l/U
- ZioNQIyAF4Qf31lHdj2QIlxmXftSHkHcpxTM+SCxFuHnKg++u4a1HFe2NwgXthk1mXo9P
- V7/eaNb7uwuHqv6u0MAKYNiPX6OIHgKOF7JWUSBcTtCvqo0TzEiDLPQhD0+n7heyrScNR
- 1V5xl9ZAuKWJKUYs7XZIr5lukiTN4WNNhrI45HP7htvMSEnATKm+XF43gZ+eDOJbojw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796588679;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=vrjGl6huAkUoi6kpRBA6GihwH8SABHo8ML7qhwumytE=;
- b=mszRIqTBJhhoULx7MbtuPGDtf55R1RsYa2j/xgSISCvMErvTnDIKqItOchw9IhMJCKpa
- v2QNyyHeczf9gNi3IjkgQ9L+lL+H66qZP+mVbTeuLNCoKA4nn35bf5v/CTD7uLLU898CM
- SqutiFU0Ji/nWEXlmtldaPs9/7c1tU8n1gSgGlJG/q+pAPw3a3kEyhv+cyma50VtZmFOw
- BuVIhRq5EYVpQm6pPvXP3k+Z1rXd5zroS8D/uuiOxtHfsUoewyKMnjK2XyxWrbbqx5WCR
- KxHRM+Cn85zirQdHPAZd3kfXl8Ho1xEJ7sFIILBPfsZcxvEa6SJBA2GuWAPVwn2t1pA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 724C71F0093B;
- Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796588679;
- bh=vrjGl6huAkUoi6kpRBA6GihwH8SABHo8ML7qhwumytE=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=givKqam4/hJW1tbUTSRDay4fxgsaKWUqkFmnz65vOsAB7HcEtdhMCzrLTCg/lJYud
- /rZ4zZT0PHY1hyp8U9lEj4K3K4nBxqF9xOTGcH79bUphiiMdj4P9B4cQC6msENObCU
- U72+EXjqBkUSCrnt+rZ9F+JCnnvnkseLWvhskY8fu/JnK81/tSgIKTcT7CxNokTgRa
- 1HCESseEcs6mCPF2JGveVyWNmvzALhS2Yxw0YL5l2lT0A4TitDvK1jIKHnxcuLwdsc
- nT73+duNk7XlBkpJHwr31I+If0sNW5nCmsWRIJ1mzaiEGZa21PSzU9VV26PrdZ8fkX
- ZhRMTtmFbr0AA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 00D045091B;
- Sun,  6 Dec 2026 20:24:38 +0000 (UTC)
-From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?=
- <devnull+me.dawidwrobel.com@kernel.org>
-Date: Sun, 06 Dec 2026 21:24:15 +0100
-Subject: [PATCH v4 3/3] arm64: dts: qcom: sm8250: add device tree for the
- Xiaomi Mi Pad 5 Pro 5G
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2692C10EA2C;
+	Sun,  6 Dec 2026 20:34:49 +0000 (UTC)
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com
+ [74.125.82.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7FABF10EA52
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 20:34:42 +0000 (UTC)
+Received: by mail-dy1-f174.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so802812eec.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 12:34:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796589282; x=1797194082; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=90hDCSWEbdK/LRFDkM/0ya0MycujUn0nRPVTabgKr2g=;
+ b=fMAG6lk+p956dJp5A72xOnr+Tx5ud2P1Zh/sbNE01SAyL5zx/oL688vuSVxAzbJesj
+ 5qF04trDTkIu1Jdg1LsqJZo7FaTrzW0i8DlbxdI/3XdeC67eMTE59AUrNEzqjorb7XYn
+ ufFdqiO0WowxB17IP25XBq2m+o0h5qiQB62bWr/mrz7iYnUjWxrPh0DoFLbg2dROegzW
+ Ieo5Wnx+LRvOYzO0q9tLK2CURKL2GofsG0tXnpRtdoqpApCmz9ZA8wKLf/1j5iAePnIG
+ NwQ6T8my//11XZnxdKcrgOkywLb8UjyLmlWQD4vL+h81Jrie+Jxk/OsUAQxt6V9fdNLh
+ r0dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796589282; x=1797194082;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=90hDCSWEbdK/LRFDkM/0ya0MycujUn0nRPVTabgKr2g=;
+ b=W7i4KwsiBFefdBJTZ8x8hABoCPdF0/3/Z8NR8lS4ZOqMQdT9RHuS8bnpetU9CVR57g
+ 30THCKPPR+RfVrn0T/zeJDcWxQrok2U+Tdd1G+9TtlNoE8A4q8rDIPikxxT4lHGpEeSO
+ hQwdVkxY4qvmJIpO32Q9Qh2rMLEprW5iljKTipTqjQ8JaY4wIVE1tAxfzKDZanaxk1Rw
+ dvNspMj7Ta3IDjop+u2MXPnB4hYYzVHV2YSIR+bRyurHyzukqoWgjBTHwNDqtESqXwWM
+ bGsOZ86p+Idk9B8WiQZXilj178xyGulu4jyWlVfsKfkP4DPJfMICdims7b190UUSwdiV
+ R0HA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFD/l7zUsEVUYbq2nnAew9b5hFyp2FkDG2xQBXXEPo8XE4HakDSXCpwmuYl6559ihTxOMTv14rxi98=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH3veL3L6f/xQAvrnyAv1d+rs+Y04RDdhS0/q1m4jqn9CxS37Hn
+ +njeDGYAcWgcyq+pDAJ1WX8fR+q3C7rSKCO9UTl2w4O4pZaHNdag+NSK
+X-Gm-Gg: AZFdTZcMi2mNSUMLzjd1XK1tqaUh6GTKmpSGaGVVgFANVXH4t96YpgpY16swihMizCK
+ vemtTduvhZk5Xflfef+73IGdyd0uY6avlosJfFS3rkKaShw+fICHoD3onLKPgrt+kI13JuCvQq9
+ oWPC9baFxDPEkf+t2L1O0UQcvOz9yAjDOyrHwErJtJb5zOy0aXshJhGLdWhFmcdpI1a2bwVRkaV
+ sk2+u/3CSt8Jkea6DXTmleNE275KaN2dn2v686neAf2aVxUHXISJELCkh6o7p82hLkFetY7I2fs
+ OrLwhd0FlNbtuMtjRTDVBnbfYdyYcyVdjJWo5aGFTXHctWUHlhwBuoDKGoc+Qme1zftziVkA2Sy
+ kvWXXwe+teTvu3jKR3sVkV81EhuL60ElsjyzXn3Kq37cuU8y8btngh178e1PEnfdLVCyuJ3eg2Y
+ lV/9M7ZaOGQ+cJhiIIrOOqbRuXSp96BhUlZpC+UlLyxSh+IhT4Lz27VKzxxozOe6/34HvKjZJSX
+ iO27F9NDXh+SHh08U0hIi/o76FTso7x+sqvY48oTKTQdWUunsgq/SVG2ih6JWmNfjWDHwxaVogj
+ uKbwPVaXb+GT//OVuXFof+hPR027lb0GZM59Xw==
+X-Received: by 2002:a05:7300:cc98:b0:358:3426:d601 with SMTP id
+ 5a478bee46e88-3875200e910mr9065382eec.2.1796589281609; 
+ Sun, 06 Dec 2026 12:34:41 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38752211137sm35698185eec.23.2026.12.06.12.34.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 12:34:41 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH] drm/nouveau/dispnv50: support premultiplied alpha cursor
+ blending
+Date: Sun,  6 Dec 2026 17:34:30 -0300
+Message-ID: <20261206203430.3754-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-sm8250-xiaomi-enuma-v4-3-1128494edd0e@dawidwrobel.com>
-References: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
-In-Reply-To: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2931; i=me@dawidwrobel.com;
- h=from:subject:message-id;
- bh=4GtBcQF6Xqdh10lsWnb9QD8Acr7bt/LploCyhDCyBkg=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWSLHmlxuBEtISvV+U7q2QWBu+fDjP7ubpljZJSv+UU8P
- ytg5p7FHaUsDGJcDLJiiix6aUF7rIJffn/34nc4zBxWJpAhDFycAjARnyyG/4mHqsx9Tcx2HfL4
- kJjKsnvyztNJT3/U3Snh6V5sfNfhzASGf2bb7O90zuh779BqxWTcUcaptUtw1mR+cRbJBS75P0X
- z2AE=
-X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
- fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
-X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
- auth_id=901
-X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,97 +86,194 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: me@dawidwrobel.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dawid Wróbel <me@dawidwrobel.com>
+Hook up DRM_MODE_BLEND_PREMULTI alongside DRM_MODE_BLEND_COVERAGE on
+dispnv50 cursor planes across NV50, G82, GF119, GK104, GV100+ and
+GB202+ heads.
 
-The Mi Pad 5 Pro 5G (enuma, 2021) is the modem-equipped variant of the
-Mi Pad 5 Pro. The board is otherwise the elish design, so describe it as
-the common device tree plus its own board ID, panel compatible and WiFi
-board data variant.
+Also fix GV100+ (headc37d_curs_set) and GB202+ (headca7d_curs_set),
+which previously hard-coded K1 (premultiplied) cursor color factor
+selection even though only DRM_MODE_BLEND_COVERAGE was advertised.
 
-Unlike elish, this model shipped with a single display variant, so there
-is one device tree rather than a per-panel pair.
-
-The WiFi node in the common device tree gains a label, so this board can
-override its calibration variant.
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |  1 +
- .../boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi  |  2 +-
- arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts   | 27 ++++++++++++++++++++++
- 3 files changed, 29 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/dispnv50/atom.h     |  1 +
+ drivers/gpu/drm/nouveau/dispnv50/curs507a.c | 15 +++++++++++++--
+ drivers/gpu/drm/nouveau/dispnv50/head507d.c |  5 ++++-
+ drivers/gpu/drm/nouveau/dispnv50/head827d.c |  5 ++++-
+ drivers/gpu/drm/nouveau/dispnv50/head907d.c |  5 ++++-
+ drivers/gpu/drm/nouveau/dispnv50/head917d.c |  5 ++++-
+ drivers/gpu/drm/nouveau/dispnv50/headc37d.c |  7 +++++--
+ drivers/gpu/drm/nouveau/dispnv50/headca7d.c |  7 +++++--
+ 8 files changed, 40 insertions(+), 10 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 9072da5c3848..ba0cb2ee58e4 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -477,6 +477,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-sony-xperia-edo-pdx203.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-sony-xperia-edo-pdx206.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-xiaomi-elish-boe.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-xiaomi-elish-csot.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-xiaomi-enuma.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-xiaomi-pipa.dtb
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/atom.h b/drivers/gpu/drm/nouveau/dispnv50/atom.h
+index c34a42ea9ac470..130f74be5ac24a 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/atom.h
++++ b/drivers/gpu/drm/nouveau/dispnv50/atom.h
+@@ -86,6 +86,7 @@ struct nv50_head_atom {
+ 		u64 offset:40;
+ 		u8  layout:2;
+ 		u8  format:8;
++		bool premulti:1;
+ 	} curs;
  
- sm8350-hdk-display-card-dtbs	:= sm8350-hdk.dtb sm8350-hdk-display-card.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
-index 945127dacc82..77821fca8873 100644
---- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
-@@ -817,7 +817,7 @@ &pcie0_phy {
+ 	struct {
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/curs507a.c b/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
+index 5f2ff40388e7f6..bc388b93b45e35 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
+@@ -151,6 +151,17 @@ curs507a_acquire(struct nv50_wndw *wndw, struct nv50_wndw_atom *asyw,
+ 		return ret;
+ 	}
+ 
++	switch (asyw->state.pixel_blend_mode) {
++	case DRM_MODE_BLEND_PREMULTI:
++		asyh->curs.premulti = true;
++		break;
++	case DRM_MODE_BLEND_COVERAGE:
++		asyh->curs.premulti = false;
++		break;
++	default:
++		return -EINVAL;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -165,8 +176,8 @@ curs507a_wndw = {
+ 	.acquire = curs507a_acquire,
+ 	.release = curs507a_release,
+ 	.prepare = curs507a_prepare,
+-	// TODO: Cursors also support premulti, but we haven't hooked it up anywhere yet.
+-	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
++	.blend_modes = BIT(DRM_MODE_BLEND_PREMULTI) |
++		       BIT(DRM_MODE_BLEND_COVERAGE),
  };
  
- &pcieport0 {
--	wifi@0 {
-+	wifi_0: wifi@0 {
- 		compatible = "pci17cb,1101";
- 		reg = <0x10000 0x0 0x0 0x0 0x0>;
+ int
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/head507d.c b/drivers/gpu/drm/nouveau/dispnv50/head507d.c
+index 7fa1e0279d7df3..2e005eb8571d4e 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/head507d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/head507d.c
+@@ -152,7 +152,10 @@ head507d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
+ 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
+ 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
+-		  NVDEF(NV507D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND) |
++		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
++			asyh->curs.premulti ?
++			NV507D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
++			NV507D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND) |
+ 		  NVDEF(NV507D, HEAD_SET_CONTROL_CURSOR, SUB_OWNER, NONE),
  
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts
-new file mode 100644
-index 000000000000..45bcc0438138
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts
-@@ -0,0 +1,27 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2025-2026 Dawid Wróbel <me@dawidwrobel.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sm8250-xiaomi-elish-common.dtsi"
-+
-+/ {
-+	model = "Xiaomi Mi Pad 5 Pro 5G";
-+	compatible = "xiaomi,enuma", "xiaomi,elish", "qcom,sm8250";
-+
-+	/* Platform type differs from elish; msm-id is inherited unchanged. */
-+	qcom,board-id = <0x2e 0>;
-+};
-+
-+&display_panel {
-+	compatible = "xiaomi,enuma-csot-nt36523", "xiaomi,elish-csot-nt36523",
-+		     "novatek,nt36523";
-+
-+	status = "okay";
-+};
-+
-+&wifi_0 {
-+	qcom,calibration-variant = "Xiaomi_Pad_5Pro_5G";
-+};
-
+ 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/head827d.c b/drivers/gpu/drm/nouveau/dispnv50/head827d.c
+index 1545d576fe9c69..482f46b2cd7d45 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/head827d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/head827d.c
+@@ -61,7 +61,10 @@ head827d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
+ 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
+ 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
+-		  NVDEF(NV827D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND) |
++		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
++			asyh->curs.premulti ?
++			NV827D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
++			NV827D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND) |
+ 		  NVDEF(NV827D, HEAD_SET_CONTROL_CURSOR, SUB_OWNER, NONE),
+ 
+ 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/head907d.c b/drivers/gpu/drm/nouveau/dispnv50/head907d.c
+index 6c9e0438e55c35..52be00ed6fc67b 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/head907d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/head907d.c
+@@ -184,7 +184,10 @@ head907d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
+ 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
+ 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
+-		  NVDEF(NV907D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND),
++		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
++			asyh->curs.premulti ?
++			NV907D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
++			NV907D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND),
+ 
+ 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/head917d.c b/drivers/gpu/drm/nouveau/dispnv50/head917d.c
+index 2d9aee0505100d..3fc917dab5241e 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/head917d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/head917d.c
+@@ -91,7 +91,10 @@ head917d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
+ 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
+ 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
+-		  NVDEF(NV917D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND),
++		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
++			asyh->curs.premulti ?
++			NV917D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
++			NV917D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND),
+ 
+ 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
+ 
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/headc37d.c b/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
+index 2bcb3790fc10b0..0020c2df4e665c 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
+@@ -123,6 +123,9 @@ int
+ headc37d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ {
+ 	struct nvif_push *push = &nv50_disp(head->base.base.dev)->core->chan.push;
++	const u32 factor = asyh->curs.premulti ?
++		NVC37D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1 :
++		NVC37D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1_TIMES_SRC;
+ 	const int i = head->base.index;
+ 	int ret;
+ 
+@@ -139,8 +142,8 @@ headc37d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 
+ 				HEAD_SET_CONTROL_CURSOR_COMPOSITION(i),
+ 		  NVVAL(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, K1, 0xff) |
+-		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
+-								     K1) |
++		  NVVAL(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
++			factor) |
+ 		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, VIEWPORT_COLOR_FACTOR_SELECT,
+ 								     NEG_K1_TIMES_SRC) |
+ 		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, MODE, BLEND));
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/headca7d.c b/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
+index 678cbc78ca9f07..c99ec5609699f6 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
+@@ -134,6 +134,9 @@ headca7d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 	struct nvif_push *push = &head->disp->core->chan.push;
+ 	const u32 curs_hi = upper_32_bits(asyh->curs.offset);
+ 	const u32 curs_lo = lower_32_bits(asyh->curs.offset);
++	const u32 factor = asyh->curs.premulti ?
++		NVCA7D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1 :
++		NVCA7D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1_TIMES_SRC;
+ 	const int i = head->base.index;
+ 	int ret;
+ 
+@@ -157,8 +160,8 @@ headca7d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
+ 
+ 				HEAD_SET_CONTROL_CURSOR_COMPOSITION(i),
+ 		  NVVAL(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, K1, 0xff) |
+-		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
+-								     K1) |
++		  NVVAL(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
++			factor) |
+ 		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, VIEWPORT_COLOR_FACTOR_SELECT,
+ 								     NEG_K1_TIMES_SRC) |
+ 		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, MODE, BLEND));
 -- 
 2.56.1
-
 
