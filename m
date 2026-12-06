@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B33606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CFF606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaBTPMY/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKWoj6CG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F21A510E447;
-	Sun,  6 Dec 2026 21:12:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C57110E447
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 21:12:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F62710EA61;
+	Sun,  6 Dec 2026 21:17:38 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0521A10EA61
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 21:17:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BBF4943E42;
- Sun,  6 Dec 2026 21:12:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5E61F0092B;
- Sun,  6 Dec 2026 21:12:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 041E0601B7;
+ Sun,  6 Dec 2026 21:17:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4A71F0092B;
+ Sun,  6 Dec 2026 21:17:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796591540;
- bh=EX4jNMRAyiH/9i6sD4MsNxZYB9DR/zHQrZ4wGzQsij0=;
+ s=k20260515; t=1796591849;
+ bh=v+p94Nh3NlnIzTxpC7vR7pXue1I/jaC1JEySleDMVvw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gaBTPMY/XB1Ll5+w6RLUSfjB8Y5daVks3TSNzENCZOMgnvLMMGiFa1OoIn+sKopsE
- WwsfbgS61hjLIaH9bOdTVZu34zuV4cytHOVGsHRfEYuMc0YOCvIiHQt2GJ+fw2zhEK
- uNmqQkQYhX0+Ovz9AMpE/FSr4HK+WiJ6Cl2JXKythOibKGq7RtJJejOJhT2LgpdAwz
- DfKI/741HTC51I3IpfTWQBcLxLmY6RuP85tdYiRAAWX2LQa6Jq7CtA9sPJd9X89t0f
- J4FOu0sQuhP9L5w7pPIYJk49+TZ9mHOqv5IFeXHG9goFoDfFQB0bbei+389nnDBbDq
- VeGfYa4sPwj5w==
-Message-ID: <sashiko-outbox-252861@kernel.org>
+ b=DKWoj6CGxekiYvJRmpc/9wluiNj1Mm79xuDYa2k1oe1O8VgDuPf4oCl0dtb6wreM9
+ a+4q20DVcz4b3JMn4Ex9EmOXWXLnYq6JMgK+siHnQVJPY5wdsARfwpHuEiP0/81YLe
+ KxSZI17aBPuYBtyQT9eCYkWrLddJrrRnL2qh12pITDYJHWEe+7O4lSMNZC8yTXRkJf
+ shyG2AuqQ4vnkxATGGh065EMuMnsRWIMK3K/MqlukPaHcmNAxDdhleHgAFqssd2ULb
+ KHIvv5CLATOWZagZY7vO4e2Xxr2Pi2aPbNCsdsV8axFH1Bz2k3wMxVfilYARHVoTuU
+ wDIcEqRlbr5GQ==
+Message-ID: <sashiko-outbox-252863@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
- for head timing readback
+Subject: Re: [PATCH v7 2/2] drm/nouveau/dispnv50: read back hardware mode
+ timings on probe
 To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206205322.6106-2-muniquefeitoz4@gmail.com>
+In-Reply-To: <20261206205322.6106-3-muniquefeitoz4@gmail.com>
 References: <20261206201457.19052-1-muniquefeitoz4@gmail.com>
  <20261206205322.6106-1-muniquefeitoz4@gmail.com>
- <20261206205322.6106-2-muniquefeitoz4@gmail.com>
+ <20261206205322.6106-3-muniquefeitoz4@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 21:12:20 +0000
+Date: Sun, 06 Dec 2026 21:17:25 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,66 +60,109 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/nouveau: extra BAR0 reads in head->func->state() on vblank
-  hardirq
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/nouveau: nv50_display_read_hw_or_state() leaks IOR on
+  mode readback error
+- [Medium] drm/nouveau: nv50_head_read_hw_mode() defaults pre-GF119 sync
+  to positive
 --
 
-commit 562dcc791223cf94d6b7df1d746ddc817f844c92
+commit 93bfbe85fe264453fd4db1781cdca399245f13bc
 Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+drm/nouveau/dispnv50: read back hardware mode timings on probe
 
-This commit adds the NVIF_HEAD_V0_STATE method and nvif_head_state() to
-expose armed head timings, pixel clock, interlaced state, sync polarities,
-and output depth from nvkm_head_func.state(), and updates the NV50 through
-GB202 head state readback callbacks to populate those fields.
+This commit reconstructs the CRTC mode, head atom state, timestamping
+constants, and vblank state from hardware during probe for firmware-active
+outputs, and programs HEAD_SET_HEAD_USAGE_BOUNDS at core init on Volta
+through Ada.
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/g=
-pu/drm/nouveau/nvkm/engine/disp/gb202.c
-> index d0360610f9fad..530d79d05f9b4 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
+uveau/dispnv50/disp.c
+> index 98a5188f65234..4dd09335a3827 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
 
 [ ... ]
 
-> @@ -106,21 +107,59 @@ gb202_head_state(struct nvkm_head *head, struct nvk=
-m_head_state *state)
->  	data =3D nvkm_rd32(device, 0x682070 + hoff);
->  	state->vblanks =3D (data & 0xffff0000) >> 16;
->  	state->hblanks =3D (data & 0x0000ffff);
-> -	/* Bit 31 is ADJ1000DIV1001, not a HERTZ bit. We don't have enough bits
-> -	 * to add the full clock in hz on Blackwell (35 bits), but state->hz
-> -	 * is unused and obsolete under GSP so this is fine.
-> -	 */
-> -	state->hz =3D nvkm_rd32(device, 0x68200c + hoff) & 0x7fffffff;
-> +	state->interlaced =3D (nvkm_rd32(device, 0x682008 + hoff) & 0x3) =3D=3D=
- 1;
-> +	lo =3D nvkm_rd32(device, 0x68200c + hoff);
-> +	hi =3D nvkm_rd32(device, 0x6820c0 + hoff);
-> +	hz =3D (u64)(hi & 0xf) << 31 | (lo & 0x7fffffff);
-> +	if (lo & BIT(31))
-> +		hz =3D DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
-> +	state->hz =3D hz;
+> +static int
+> +nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *arm=
+h)
+> +{
 
-[Severity: Low]
-Should the extra BAR0 reads and 64-bit division in head->func->state() be
-kept out of the vblank scanoutpos path?
+[ ... ]
 
-nvkm_uhead_mthd_scanoutpos() calls head->func->state(head, &head->arm) on
-every vblank interrupt (nvkm_intr() -> ... -> drm_handle_vblank() ->
-nouveau_display_scanoutpos_head()) and only uses the six raster timing
-fields, discarding interlaced, hz, sync polarities, and depth.
+> +	if (hw.sync_valid) {
+> +		mode.flags |=3D hw.nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYN=
+C;
+> +		mode.flags |=3D hw.nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYN=
+C;
+> +	}
+> +	mode.clock =3D clock;
+> +	mode.type =3D DRM_MODE_TYPE_DRIVER;
+> +	drm_mode_set_name(&mode);
+> +	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBL=
+E);
+> +
+> +	ret =3D drm_atomic_set_mode_for_crtc(&armh->state, &mode);
+> +	if (ret)
+> +		return ret;
+> +
+> +	drm_mode_copy(&armh->state.adjusted_mode, &mode);
+> +	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
 
-Across nv50_head_state(), gf119_head_state(), gv100_head_state(), and
-gb202_head_state(), this adds 1 to 2 uncached BAR0 reads plus a 64-bit
-division on fractional refresh-rate modes while device->intr.lock is held
-and GPU interrupts are unarmed, increasing hardirq latency on every vblank.
+[Severity: Medium]
+On pre-GF119 GPUs, does leaving mode.flags without sync polarity bits
+silently default the inherited mode to positive sync?
 
-Splitting out a lightweight raster-timing helper for
-nvkm_uhead_mthd_scanoutpos() would avoid this overhead in hardirq context.
+nv50_head_state() never populates sync polarities (they live in OR
+registers rather than head registers), so hw.sync_valid is false.
+nv50_head_atomic_check_mode() then derives armh->or.nhsync and
+armh->or.nvsync from mode->flags, setting both to 0.
+
+On a subsequent DPMS off/on cycle before a full modeset, sor507d_ctrl(),
+dac507d_ctrl(), and pior507d_ctrl() will program positive sync to
+hardware even if firmware configured negative sync, risking sync loss or
+corrupted output.
+
+[ ... ]
+
+> @@ -2758,11 +2885,24 @@ nv50_display_read_hw_or_state(struct drm_device *=
+dev, struct nv50_disp *disp,
+>  	if (drm_WARN_ON(dev, !found_conn))
+>  		return;
+> =20
+> +	if (!armh->state.active) {
+> +		ret =3D nv50_head_read_hw_mode(crtc, armh);
+> +		if (ret) {
+> +			/* Do not call nvif_outp_release() here: other active
+> +			 * heads/IORs may not have been inherited yet and DPCD
+> +			 * has not been probed yet.
+> +			 */
+> +			drm_warn(dev, "Failed to read back hw mode for %s: %d\n",
+> +				 crtc->name, ret);
+> +			return;
+> +		}
+> +		armh->state.active =3D true;
+> +		armh->state.enable =3D true;
+> +		pm_runtime_get_noresume(dev->dev);
+> +	}
+
+[Severity: Medium]
+Does returning early here leak the IOR acquired by nvif_outp_inherit_*()?
+
+Because armh->state.active, outp->crtc, and conn->state->crtc remain
+unset on failure, DRM treats the CRTC and connector as inactive and will
+never run an atomic disable to call nvif_outp_release().
+
+The IOR then stays pinned in NVKM (and reserved in disp->rm.assigned_sors
+on GSP-RM), blocking other outputs from allocating it and causing later
+nvif_outp_acquire_sor() calls such as DP MST enable to fail with -EBUSY.
+
+Validating the head mode before inheriting the output, or rolling back
+the acquisition safely, would keep NVKM and DRM in sync.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206205322.6106=
--1-muniquefeitoz4@gmail.com?part=3D1
+-1-muniquefeitoz4@gmail.com?part=3D2
