@@ -2,44 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5406606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:05:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWYK/k3p
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94871606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 17:11:36 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 10F9010E3BF;
-	Sun,  6 Dec 2026 17:05:21 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D76CB10E3BF
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 17:05:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 962A943E67;
- Sun,  6 Dec 2026 17:05:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66E851F0092B;
- Sun,  6 Dec 2026 17:05:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796576714;
- bh=C90W4dI81jieRTV2yC+MRR+igcJh4uhF9Grpmlf0V6M=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=VWYK/k3p8qxxQpcD5/Nh87LR1ga1QpuBK4xiXcKTSbZd1SqSniUcf4QuiaVqMPo9j
- FTlTMDMJ737S98qeLbauyAq4+YpjivguS1DFYkQPCvEFq8rWQOJfNP1YkiPC7rEbPL
- RMyxIKXB2rutD58esGEyh/Ncm81cLLjZLD0eDnsJXcorFjIu4sO1UhbQk42GHyWM/L
- kU4aI2nvM3M/35iFVxY3mIGyIu2trc1lxAow7Rg9t/u9liewIJvD/0sYr3dAXzkU4r
- JOPlRJsy4rOKCZY2OjnEbmwaJYDqwWBk1UvkMLagn52spvKxFxWtvBni/fIxZCUbbv
- 9tQtK07xIDWNg==
-Message-ID: <sashiko-outbox-252603@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
- for head timing readback
-To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206164116.172555-2-muniquefeitoz4@gmail.com>
-References: <20261206160245.108965-1-muniquefeitoz4@gmail.com>
- <20261206164116.172555-1-muniquefeitoz4@gmail.com>
- <20261206164116.172555-2-muniquefeitoz4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:05:13 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4F2A10E3E7;
+	Sun,  6 Dec 2026 17:11:35 +0000 (UTC)
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com
+ [209.85.222.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3CC6D10E3CA
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 17:11:34 +0000 (UTC)
+Received: by mail-ua1-f52.google.com with SMTP id
+ a1e0cc1a2514c-996eeadfbeaso1466623241.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 09:11:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796577093; x=1797181893;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
+ b=0v3zuiUqDi7FVwKpgnT2a4gCWLCAitEhtggznb457Qj7TcqBGSBcYb8/Vl8WUUa+SY
+ Lo5NM6bMwkP3ucOGkZgmHzzQwHN1TWbcKqst6HjhQtVsQKTNKRMCjznDG1ngQJ9kwdew
+ GVCyvFfpM1rlYdlrcrVgeX8NUk6KkK8AdUt9hNDpotnz+niehij8/PbYbb34UwKY1Mji
+ Be6lgjpTVPXgy3PuAWAGe9d8qUnvw1YO8fuDhsUGX6aRZAikgMQQdW7ypgYm9EwIDjRw
+ gp5bctFLZWK4sitknn+TJpP9alppOkrnr86CCPJo4ETS9ezcypdq0KNRXbD1b0pW+epH
+ 8jBQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFl1+fVsBxWr8eZ9Eb8qTON6M0vVlbzUxkkfuSUTYCgQcXg/Dc4dm3QKlY9FNEvoOja0Nq6I11EuA4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGtI0k12C063SvhpHkkBdp4p2csEYzGuRei4p7dzIx89Roesk8D
+ uw4aFAY11iLE6b8A+R7GZf+/LKRCFBy5vpRaw6ZVzw52ZgYku3qMMQ3yxkk5y7UB
+X-Gm-Gg: AZFdTZeBtKi8J5XyWRhTaDX0K1F0izj06IdVFtzTMjxLpnl5/cmQJm/86Sc94YX3JrB
+ Qr9NhadgcnSkGph5NzjrxLGlOUfbE0+nQMatwKOrC4AEaWm/V7/4bsv8E+1pRGTnXk/I45eu8xP
+ +dOe9MFdvEX8tgQDpc7Jz0Z0lNbuLJ1X6tr5js4d3j/zTnoMAzopNNR2wf8rEPA2BYMXYRLV2S/
+ Gah9ZGO8l0FtQd0VMYxhMXiLHPvHT8WkeQLc2zrc9dPAb2OJ8sTBJ38wwSqOfGbCZEui1C1xmpo
+ F0862xKvMlGcDM5mPDCAAf5qrCqsOmxejiyY7S2TGO6/W+iOC2QaeyqUQ7dtqu4eQoPIJmnTyo/
+ KYVKG+ojwMRbkESD4iZ7pTIUeqJHmoTJ36f512so2xzRmkfRtrrmfIOfy6tfUjLvQmOoMz7x7Qf
+ wCjetkL/lQtQcG+ewMfaZImqFi6A9tnY2mq4XEZph/fsLfy1c0zskEYTIz0efurXHH/b1kktF5m
+ +pq844e+mh6ABtaw70b166bH+Wdo4G0GBEIO8S3X6qTzCDUrm08ee/PEXlN387JhdWbP14iNztB
+ HN9nlX57jIkuVLRzDLn7uwgEnbt+b4ugyG4p5SdZhIJniDZNDVXKtN0/MXljdJjhMA==
+X-Received: by 2002:a05:6102:5794:b0:7bc:dd88:add with SMTP id
+ ada2fe7eead31-7daec7a54a2mr7200715137.14.1796577093189; 
+ Sun, 06 Dec 2026 09:11:33 -0800 (PST)
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com.
+ [209.85.217.48]) by smtp.gmail.com with ESMTPSA id
+ ada2fe7eead31-7dae97498c9sm4430157137.7.2026.12.06.09.11.33
+ for <dri-devel@lists.freedesktop.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 06 Dec 2026 09:11:33 -0800 (PST)
+Received: by mail-vs1-f48.google.com with SMTP id
+ ada2fe7eead31-7d2bf046d7fso1428228137.3
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 09:11:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErHYVkCIbC0XSceJ20bFaFDXGlPFV+ZSdxb3PzNsIw1OS3xW3Bu88YdwetK09n3faIbGiM8Kjxaqp5k=@lists.freedesktop.org
+X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
+ 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
+ 09:03:16 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 18:03:04 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
+Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alex Williamson <alex@shazbot.org>, 
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ kvm@vger.kernel.org, iommu@lists.linux.dev, 
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
+ Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>,
+ jhubbard@nvidia.com, Karl Mehltretter <kmehltretter@gmail.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,132 +103,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/nouveau/disp: gf119_head_state() ignores pixel clock MODE
-  presets
-- [Medium] drm/nouveau: nv50_head_state() decodes zeroed clock reg as
-  25.175 MHz
-- [Medium] drm/nouveau: gf119_head_state() ignores
-  PIXEL_CLOCK_CONFIGURATION_MODE
-- [Low] drm/nouveau/nvif: commit message omits several head readout
-  changes
---
+Hi Alistair,
 
-commit 92b898d2dde7309089f113a746c0fe27e301abb6
-Author: Munique Feitoza <muniquefeitoz4@gmail.com>
-
-> drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
 >
-> Add NVIF_HEAD_V0_STATE and nvif_head_state() to expose the hardware head
-> timings and pixel clock already read by nvkm_head_func.state() to the
-> DRM client layer.
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
 >
-> Widen nvkm_head_state.hz to 64 bits for Blackwell+ clocks, mask and
-> apply the ADJ1000DIV1001 bit in gf119_head_state()/gv100_head_state(),
-> and drop the spurious WARN_ON(1) on valid non-18/24/30-bit PIXEL_DEPTH
-> encodings during firmware readout.
+> Add the dma-shared-buf as a library to handle this. A new type to
+> replace the exporter's sg_table, struct dma_shared_buf, is added
+> to describe a range of physical regions for mapping by the library.
+> dma_shared_buf_map() can then be used to map this for a particular
+> device.
 >
-> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+> The mapping function handles either direct P2P mappings using the PCI
+> peer-to-peer core if a p2pdma provider is listed, or system memory
+> otherwise. This allows dma-buf exporters to use common logic to
+> create mappings instead of open-coding it which is hard to get right,
+> especially for P2P cases with complex routing and IOMMU requirements.
+>
+> This is kept in a file of its own as none of it depends on a DMA-buf and
+> it could be a library elsewhere.
+>
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
 
-[Severity: Low]
-This isn't a bug, but the commit message omits interlaced readout across
-nv50, gf119, gv100, and gb202 (and struct nvif_head_state), CLK_25/CLK_28
-and ADJ1000DIV1001 decoding in nv50_head_state(), and reading the upper 4
-clock bits from 0x6820c0 plus ADJ1000DIV1001 in gb202_head_state().
+Thanks for your patch!
 
-[ ... ]
+> +/**
+> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
+> + *                        space
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @priv: For the owner of the list, which is whoever called
+> + *        dma_shared_buf_map() or built the list itself
+> + * @state: IOVA state when the list was linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
+> + * @ranges: The DMA addresses covering the memory in order. For a mapped
+> + *          dma_shared_buf that is one entry per range of it, or a single
+> + *          entry when it was linked into one IOVA.
+> + *
+> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
+> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
+> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
+> + */
+> +struct dma_addr_list {
+> +       size_t size;
+> +       unsigned int nr_ranges;
+> +       void *priv;
+> +       struct dma_iova_state state;
+> +       unsigned long attrs;
+> +       bool bus_addr;
+> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
+> +};
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c b/drivers/g=
-pu/drm/nouveau/nvkm/engine/disp/gf119.c
-> index 83a1323600ae7..a0c6332e06d20 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
-> @@ -438,7 +438,15 @@ gf119_head_state(struct nvkm_head *head, struct nvkm=
-_head_state *state)
->  	data =3D nvkm_rd32(device, 0x640420 + hoff);
->  	state->vblanks =3D (data & 0xffff0000) >> 16;
->  	state->hblanks =3D (data & 0x0000ffff);
-> -	state->hz =3D nvkm_rd32(device, 0x640450 + hoff);
-> +	state->interlaced =3D (nvkm_rd32(device, 0x640408 + hoff) & 0x1) =3D=3D=
- 1;
-> +	data =3D nvkm_rd32(device, 0x640450 + hoff);
-> +	{
-> +		u64 hz =3D data & 0x7fffffff;
-> +
-> +		if (data & BIT(31))
-> +			hz =3D DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
-> +		state->hz =3D hz;
-> +	}
+Please keep nr_ranges and bus_addr together, to reduce holes.
 
-[Severity: Medium]
-Should gf119_head_state() also check
-NV907D_HEAD_SET_PIXEL_CLOCK_CONFIGURATION (0x640454 + hoff) bits 21:20 for
-the CLK_25 and CLK_28 presets, like nv50_head_state() does?
+Gr{oetje,eeting}s,
 
-On GF119 through GP10x, hardware ignores HEAD_SET_PIXEL_CLOCK_FREQUENCY when
-MODE is CLK_25 (0) or CLK_28 (1) rather than CLK_CUSTOM (2).  When VBIOS or
-UEFI leaves a head in a VGA preset mode, reading only 0x640450 + hoff
-returns 0 Hz or a stale clock, breaking firmware mode readback.
+                        Geert
 
-When adding MODE decoding here, it should also avoid returning 25175000 Hz
-when !state->htotal || !state->vtotal so the if (khz) guard in
-nv50_disp_super_2_1() stays intact.
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gp=
-u/drm/nouveau/nvkm/engine/disp/nv50.c
-> index 03a5f88a4b993..f7abf9e366d00 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-> @@ -421,7 +424,21 @@ nv50_head_state(struct nvkm_head *head, struct nvkm_=
-head_state *state)
->  	data =3D nvkm_rd32(device, 0x610b00 + hoff);
->  	state->vsynce =3D (data & 0xffff0000) >> 16;
->  	state->hsynce =3D (data & 0x0000ffff);
-> -	state->hz =3D (nvkm_rd32(device, 0x610ad0 + hoff) & 0x003fffff) * 1000;
-> +	data =3D nvkm_rd32(device, 0x610ad0 + hoff);
-> +	switch ((data & 0x00c00000) >> 22) {
-> +	case 0:
-> +		hz =3D 25175000;
-> +		break;
-> +	case 1:
-> +		hz =3D 28322000;
-> +		break;
-> +	default:
-> +		hz =3D (u64)(data & 0x003fffff) * 1000;
-> +		break;
-> +	}
-> +	if (data & BIT(24))
-> +		hz =3D DIV_ROUND_CLOSEST_ULL(hz * 1000, 1001);
-> +	state->hz =3D hz;
->  }
-
-[Severity: Medium]
-Can this decode a zeroed 0x610ad0 register on an unconfigured or reset head
-as 25175000 Hz instead of 0?
-
-When detaching an active firmware head against a zeroed assembly state
-cache, NV50 raises supervisor 2.1 and nv50_disp_super_2_1() relies on
-head->asy.hz being 0 (from commit b98e3f5c9e42 ("drm/nv50/disp: synchronise
-display right after init")) to skip nvkm_devinit_pll_set().
-
-Returning 25175000 Hz for case 0 defeats that if (khz) guard, spuriously
-reprogramming PLL_VPLL0 + head->id during teardown, and makes
-nvif_head_state() report 25.175 MHz on an inactive head.  Zeroing state->hz
-when !state->htotal || !state->vtotal would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206164116.1725=
-55-1-muniquefeitoz4@gmail.com?part=3D1
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
