@@ -2,42 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AAD606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC343606A335
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqT3aznf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BhQtwoth
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA4D510E334;
-	Sun,  6 Dec 2026 08:29:05 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B517E10E334
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:28:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A8A9A6011D;
- Sun,  6 Dec 2026 08:28:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0CA1F0092B;
- Sun,  6 Dec 2026 08:28:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796545738;
- bh=AWqEyGTcYutQExdoIASgPRM9IWKASjK0ef2IBD46uTY=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RqT3aznfrC2jxWEN62UMjY/7gDvsZBbuklor+OFRMVvU0yCugi7+ZUdK9ER+nRKyf
- lrZBkkzVIK8yTEzvsmmyFuVOlvjHxGvMdC47lRjcfw8hD0tZ7mrclhh092euY8NPg9
- NYYpfjzLOF0SRLFgig9kWKIb/CgtVT9u/y41z7s2NtfGPGta9ftizQbFmxeXAAajmX
- KwxRQkq/eXU8l2VCjAO0Wv9z/QtUqEx215x3iJyq6ifrK7vjuGj6e+IKITKnV/4rEc
- SShZxFM+AtxNhoCDuHRmBYziq/y9+vXZJWj5MInET66eNmee4UBg46qMYSw9FpjvA2
- D13JMlAiossTQ==
-Message-ID: <sashiko-outbox-252278@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] drm/ms91xx: Add register access and connector
- support
-To: "Ho Jie Feng" <hjf3108@gmail.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206081017.109737-3-hjf3108@gmail.com>
-References: <20261206081017.109737-1-hjf3108@gmail.com>
- <20261206081017.109737-3-hjf3108@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 08:28:57 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A35710E379;
+	Sun,  6 Dec 2026 08:31:49 +0000 (UTC)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
+ [74.125.82.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6905110E8B8
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:31:42 +0000 (UTC)
+Received: by mail-dy1-f173.google.com with SMTP id
+ 5a478bee46e88-38747f42472so3818363eec.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:31:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796545902; x=1797150702; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Jcz01ibZ4/PPxBgIgynbDMQZlpbrDPnsP6Cez7K3Gec=;
+ b=BhQtwothOA9XvRs7QnwyVN7bPamDbIrS5URTwHl/Vdnx5BX2DzujPZLrWKeWDmdDKh
+ LlTZ1ljA1/tKyUwMpuJxZdjRhrBsZL1blpJqedkn+LdempK4tmIJ2nBTTcUF+C0erfY6
+ igWmWWantEI95EU+9yE0xL9f+dDyhdFntE3pFdXpZNtsJF6vITd1G7sl9On0bkr1bFx0
+ TacH8qQ7vPMPAunr5ZueBQ3ji/7qOZXMWCTMyw+Yn4z5KtXGpLpvznJGCEPgRpjRIsYN
+ A3bqECrfiJPmBa3fj4smhXglm0nIqiqXX67fGsv3Y947UXFN06n3b3Q6qXrcbMNcVdQ6
+ xb+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796545902; x=1797150702;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Jcz01ibZ4/PPxBgIgynbDMQZlpbrDPnsP6Cez7K3Gec=;
+ b=MQAjTJMtYmxhQ0A8Y6DmRWZI3iQihb75Jb9uvUNeCunm+4SUb/KOfgh/XIBtBw7it9
+ /lv5un/dvSvAh6arUns9Pvc4rq+ofv9DO7rJroQL6fHqKjHz/zDAaj4Q2muYjwX9n9V4
+ BdQzlrMpCiCXdqRkHaPfvKJzahIRgjncc4b3swx1SFNtAk6ljcTp+DO5fYqZzo6paRP4
+ UzIeulptB/bmx3+AX7JqOqyAuj4CGhqd6mMWZVBhIH575eqYxkB9+ZoGEiVhH3nBNw2n
+ sd4EKoqR8cXFbcQv+CXBeThuqTueXQHx+8ojNOXtk2ww1vF/RwatU5IMVZudQp0X6KVM
+ 6fPQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHUoneH73gWG06dPt/n0SSt6M5M6Mj+e0auZPKyDojWE8LgUgHG/iYteXq8Rj8SAfkXWKi6ltA/bXY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEqbNENicbBUE4FoWYZ6T4LD433tFG6T4lh1DYr7/ToCVQHU83a
+ GlWfBH/iOCC2lYJMYRhzBg/MGQlcTG9rA5Sxre8Eu+MOtEVpEVVS0csb
+X-Gm-Gg: AZFdTZdQegz43Aq+KcM/dvPZV9OsY4vZe8VHAmfJ62EuI/v6WvpgcC5vr6x4Ta0WFCi
+ mGCySYTl1HUoN9RxzwjEMgpqlzSHvFy7JQC6DS4V4+SrQYlWrp8TimNA7Ls/OFNWSSdwyuGWNtw
+ Px/UQEBySzIiyngeHkwbHXGJgHLZnAa0E4muIbuKh1a8Jf9LbGfxYUn31QYWAmTKobKko7aQZO0
+ 6hgw/22SqemBkVBeQju3ZIgybfVPwVdSl2MbJgymlbddN+SUz+PYGfa9NV7dbfDcOk9DNu/Y66Z
+ Cyz9OAzy3Vfi156GxxzcHWH6+bd9SJVdfmU9Qod7DUXQ8AYLef2BpxIugZ2YCqCBFEcp3U3PRgS
+ 03uJs88YHgv4Vn7/iUsuMFMPpO6jL5eVsroFB9AH5oLtOzfxzzHuMEdA1IQzNiGvUvNTCAEp36p
+ XTUdBiZR6Uear3XqxwHBRuN1lJslwFQALeIWJ7dotTzZcs9Hiq30o5aOFDibzNZ59YvcQ+DhVtS
+ +gmj0uQNDWl+Smmuj4VyZSxM7jrJXBVjHzxgaE7bmSeVPaNK6rrcngXcMVXhawn8pxCh6bsYHOF
+ cX78443a1dbDzVIyvPbiNnz9DmtFvQLzr3v/gRc66xpG3r/SB4kDRD1YF7U=
+X-Received: by 2002:a05:7300:ce8f:b0:384:df31:6a07 with SMTP id
+ 5a478bee46e88-387521d41a6mr7175685eec.30.1796545901514; 
+ Sun, 06 Dec 2026 00:31:41 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-3875226fa94sm26304932eec.29.2026.12.06.00.31.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 00:31:41 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH v2 0/2] drm/nouveau/dispnv50: read back inherited firmware
+ head mode timings
+Date: Sun,  6 Dec 2026 05:31:32 -0300
+Message-ID: <20261206083134.6503-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
+References: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,155 +89,33 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/ms91xx: unbounded EDID block offset and u16 wrap in
-  ms91xx_read_edid()
-- [Medium] drm/ms91xx: multiple preferred modes set in
-  ms91xx_connector_get_modes()
-- [Medium] drm/ms91xx: ms91xx_detect() and get_modes() mishandle
-  hot-unplug -ENODEV
-- [Low] drm/ms91xx: unknown port forced to CVBS modes in
-  ms91xx_connector_get_modes()
---
+Instead of guarding against crtc_clock == 0 in
+nv50_disp_atomic_commit_tail() (v1), v2 reads back the actual hardware
+head timings and pixel clock via a new NVIF_HEAD_V0_STATE method during
+probe so inherited firmware heads start with valid mode and vblank
+state (tested on GF108).
 
-commit 74ab82cfff653568856d8c1875b9d2fabc003897
-Author: Ho Jie Feng <hjf3108@gmail.com>
+Munique Feitoza (2):
+  drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing
+    readback
+  drm/nouveau/dispnv50: read back hardware mode timings on probe
 
-drm/ms91xx: Add register access and connector support
+ drivers/gpu/drm/nouveau/dispnv50/disp.c       | 45 +++++++++++++++++++
+ drivers/gpu/drm/nouveau/include/nvif/head.h   | 13 ++++++
+ drivers/gpu/drm/nouveau/include/nvif/if0013.h | 17 +++++++
+ drivers/gpu/drm/nouveau/nvif/head.c           | 24 ++++++++++
+ .../gpu/drm/nouveau/nvkm/engine/disp/uhead.c  | 25 +++++++++++
+ 5 files changed, 124 insertions(+)
 
-This commit adds HID register and flash access, custom firmware timing
-decoding, and DRM connector/encoder mode enumeration for MacroSilicon
-MS912x/MS913x USB display adapters.
+-- 
+2.56.1
 
-> diff --git a/drivers/gpu/drm/ms91xx/ms91xx_connector.c b/drivers/gpu/drm/=
-ms91xx/ms91xx_connector.c
-> new file mode 100644
-> index 0000000000000..8e0d50c813be7
-> --- /dev/null
-> +++ b/drivers/gpu/drm/ms91xx/ms91xx_connector.c
-> @@ -0,0 +1,253 @@
-
-[ ... ]
-
-> +static int ms91xx_read_edid(void *data, u8 *buf, unsigned int block, siz=
-e_t len)
-> +{
-> +	struct ms91xx_device *ms91xx =3D data;
-> +	int offset =3D block * EDID_LENGTH;
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < len; i++) {
-> +		u16 address =3D MS91XX_REG_EDID_BASE + offset + i;
-> +
-> +		ret =3D ms91xx_read_byte(ms91xx, address);
-> +		if (ret < 0)
-> +			return ret;
-> +		buf[i] =3D ret;
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can address overflow the EDID register window or wrap around u16 here?
-
-_drm_do_get_edid() can pass block indices up to 255 from a display's EDID
-extension count.  With MS91XX_REG_EDID_BASE at 0xc000, higher blocks read
-past the EDID window into unrelated registers such as
-MS91XX_REG_MODE_SEQUENCE_2 (0xc620), and at block >=3D 128 the u16 address
-wraps into low registers 0x0000..0x3fff.
-
-Because ms91xx_read_edid() still returns 0, edid_block_read() retries each
-invalid block four times, causing a long KMS stall while
-drm_helper_probe_single_connector_modes() holds mode_config.mutex and
-connection_mutex.  Bounds-checking block or offset + len and returning an
-error like -ERANGE would prevent this.
-
-[ ... ]
-
-> +static int ms91xx_connector_get_modes(struct drm_connector *connector)
-> +{
-> +	struct ms91xx_device *ms91xx =3D to_ms91xx(connector->dev);
-> +	const struct drm_edid *edid;
-> +	int ret =3D ms91xx_add_custom_mode(connector);
-> +
-> +	if (ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_CVBS ||
-> +	    ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_CVBS_SVIDEO ||
-> +	    ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_UNKNOWN)
-> +		return ret + ms91xx_add_cvbs_svideo_modes(connector);
-
-[Severity: Low]
-Should MS91XX_VIDEO_PORT_UNKNOWN fall through to EDID probing instead of
-being grouped with CVBS?
-
-If reading MS91XX_REG_VIDEO_PORT fails or returns an unrecognized value,
-hardcoding CVBS modes here skips drm_edid_read_custom(), which prevents
-EDID reads, EDID overrides, and DRM core's no-EDID fallback modes.
-
-> +
-> +	if (ms91xx->port_type =3D=3D MS91XX_VIDEO_PORT_YPBPR)
-> +		return ret + ms91xx_add_ypbpr_modes(connector);
-> +
-> +	edid =3D drm_edid_read_custom(connector, ms91xx_read_edid, ms91xx);
-> +	if (!edid) {
-> +		drm_edid_connector_update(connector, NULL);
-> +		return ret;
-> +	}
-> +
-> +	if (drm_edid_connector_update(connector, edid) >=3D 0)
-> +		ret +=3D drm_edid_connector_add_modes(connector);
-> +	drm_edid_free(edid);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can this leave multiple DRM_MODE_TYPE_PREFERRED modes on the connector?
-
-ms91xx_read_custom_timing() marks custom_modes[0] as preferred, and
-ms91xx_connector_get_modes() adds it before calling either
-ms91xx_add_cea_modes() (which marks its first mode preferred using a local
-count) or drm_edid_connector_add_modes().  With two preferred modes,
-drm_mode_compare() breaks ties by pixel area, so a larger CEA or EDID mode
-can sort ahead of the firmware custom mode; EDID preferred-mode quirks can
-also strip DRM_MODE_TYPE_PREFERRED from the custom mode.
-
-> +
-> +static enum drm_connector_status ms91xx_detect(struct drm_connector *con=
-nector,
-> +					       bool force)
-> +{
-> +	struct ms91xx_device *ms91xx =3D to_ms91xx(connector->dev);
-> +	int status =3D ms91xx_read_byte(ms91xx, MS91XX_REG_DISPLAY_STATUS);
-> +
-> +	if (status < 0)
-> +		return connector_status_unknown;
-> +
-> +	return status =3D=3D 1 ? connector_status_connected :
-> +			     connector_status_disconnected;
-> +}
-
-[Severity: Medium]
-Should ms91xx_detect() return connector_status_disconnected when the device
-is unplugged (-ENODEV)?
-
-Mapping -ENODEV to connector_status_unknown causes output_poll_execute() to
-revert the status back to old_status and suppress disconnect hotplug events.
-It also causes drm_helper_probe_single_connector_modes() to skip mode
-pruning and call ms91xx_connector_get_modes(), which lacks a
-drm_dev_enter() check and continues adding custom or CEA modes (or lets DRM
-core synthesize 1024x768 fallback modes) for a removed device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206081017.1097=
-37-1-hjf3108@gmail.com?part=3D2
