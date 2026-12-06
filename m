@@ -2,86 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11DA606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 05:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E35A5606A322
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 07:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=THoQTrEL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoZLse7A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27E9F10E1EF;
-	Sun,  6 Dec 2026 05:24:18 +0000 (UTC)
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
- [209.85.214.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E40F810E547
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 05:24:11 +0000 (UTC)
-Received: by mail-pl1-f175.google.com with SMTP id
- d9443c01a7336-2f0426a65e0so13146755ad.3
- for <dri-devel@lists.freedesktop.org>; Sat, 05 Dec 2026 21:24:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796534651; x=1797139451; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FfOr+kaW5PzC7JYVC8uXM7qHNY7zaldClTZDH1b5iQI=;
- b=THoQTrELu+xFqIa7gN/YrLEMdSkLYW6eeV3AHPtC7+adKwP3epqWfvDPnbKKja9fXC
- nT2yGkbAMw3HaaPMr1tdgytYRyrlJEWHb79Lmen2Cvu33Bdh3VMqZzizJmUI5m6sHUxc
- wun/gUNtXzcRfZyfbzbWDWs6XqhnQv2grCqBGYb2pg12gvU/0W1eFTN84uCcB5ffsEER
- JRl2vNV4/toSUACl9lIyQ0B4sf+z77o7Ln4s1WQO2O0C6AqlpDdui7qoGr6P4sQ1JsQf
- 6SyvQ6mmSeytwx0jNYJoMqcI2d+KVOvlk1ensOemS3e3POS5dhSse7P+4D5gnxVe6N1F
- zrKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796534651; x=1797139451;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FfOr+kaW5PzC7JYVC8uXM7qHNY7zaldClTZDH1b5iQI=;
- b=grWcoCrZbuQ+Z7guRP2ORpnKIPHFuhdnPXYLAOW9LuJ9WlJ8K0HXw60l84mlHf2KDf
- 3bPElJhReinWc1Zo10hIQQkzwPu3pstr8YjRnInTfKWABxBpTEVeGDVFpXqAVVX0wKJG
- x9We1OQDAgluGL+JLTYKYjTn29iT6hkzoyspchf5p+f3qoA5p1NRJ/3P4hju5l9Ku1sj
- bzbITE060KMRFZTfK54ylgnTa03pOVokyG5AlRr44Ho6oNVj2ymrooI9EYOIE4JLfmjy
- YzRjvnizDRf8FGaVKmTRr9109tX88uAjQaeJOHhZjK6QFf+8ltcVmLabVmXmyuVnsw4X
- hmuw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFf8+jWNVChkU27r8ms+FoSxoSuDHsevaFiXBblMwski2MNBBQ0zOaMtFQK7Gk/oRbCTGMFHfdOXJQ=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9YpiouWtKoV9BYaM6mEH4t29FIjGWn/sr86XwocJGYEJsaM7rg
- vne+kZAKeJqKPunMjUr7GemJy+tAhXeJL8Z+Zzez156DvrbG2hOEN/X/qjCfyRaz
-X-Gm-Gg: AZFdTZf+q/pOc2jWiXWRel+A90OlWUXq/h0/ljy2hASN7LWHctIBXb3E/+6dw2tPkv9
- rHpuLjljPZwCNPjZuypAel+9cHrbhWClrGVzQxtoZPWU5t7/AoWVRYp9DSQ9TrioIb1rZhF/wTv
- 5PGyyO0uQeRrNMFzqoBC6XBrDW13+Y1mTBi7/0tr+KjjmH0yMhiNuyESc3S6dqN7N+Slwnxq6zI
- DTSMaPu90r0x6n9zZPxokY2h662P/DO8imB9REYRMGJKkO0iCEUY07cffhWNJcATiSNiulXE/34
- nlJ4R0ltZi6F3pd5yF9BUJA5gd6/Zl1ufnfBN9tcssXPSc7ei/yESLS0vuMW/gQhYNxlY2hdBsf
- qiaAtb3zXmBks0TSzoxw383B85/ByHDfolhx4tvkbJ5ZqLWHMJGkggfn43rkeZgqF3RQgLMY1m+
- KLyIL0mN0CFykodAaZv7AlIrOLwpOAhA9533C40sSJw3fvTBC+UOznMK85p/ee8fsHjRbTtYXkG
- I+TEOyw3izJrLebnqOy6IYVWK51nIEwEX1qdEUm1iU3Wykux5a4mbdCnaY3JeNMrgCVTSA1lkzI
- 90VkD8lsghJnM2jF4QnkxtfpxEaStdzCZgSbHX699RR0ffJgpFNlUMd0iaIootI216HSCDxVMCa
- HsnY90Am0VNsbLyTtT6m/q5xwmmJ3S2DRHsxyE2uZlWAJMPmYCNiDBCSnR/ArEZX/ydWtluMbMh
- Zn
-X-Received: by 2002:a17:903:3503:b0:2ef:fb5c:36d8 with SMTP id
- d9443c01a7336-2f1ba101666mr56527895ad.29.1796534651348; 
- Sat, 05 Dec 2026 21:24:11 -0800 (PST)
-Received: from NB150512.ADVANTECH.CORP
- (2001-b011-6c00-3d99-5949-ff2c-3381-93b7.dynamic-ip6.hinet.net.
- [2001:b011:6c00:3d99:5949:ff2c:3381:93b7])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b7941759sm33497645ad.51.2026.12.05.21.24.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 21:24:11 -0800 (PST)
-From: Hsieh Hung-En <hungen3108@gmail.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, dianders@chromium.org,
- akoskovich@pm.me, luca.weiss@fairphone.com
-Cc: dmitry.baryshkov@oss.qualcomm.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
- simona@ffwll.ch, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Hsieh Hung-En <hungen3108@gmail.com>
-Subject: [PATCH v2 3/3] drm/panel: raydium-rm69220: Use mipi_dsi_*_multi() in
- prepare()
-Date: Sun,  6 Dec 2026 13:23:55 +0800
-Message-ID: <20261206052355.259501-4-hungen3108@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206052355.259501-1-hungen3108@gmail.com>
-References: <20261206052355.259501-1-hungen3108@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30EBA10E089;
+	Sun,  6 Dec 2026 07:17:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 69F7B10E1F7
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 07:17:14 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E269C44D84;
+ Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796541433;
+ b=L/EXLwkY23udM5//vXballdL4UpJwedwtLRKsZlKbVsarMlI/0EukWQ/qWIGbbDo+I4g
+ HHbdpy3jfB8sawWxh2Ox0hL4e5Eq2Eyts1vrN8HmGMgEnfE8tbCRzYjjmpORxSYegiR+f
+ tM6bTQpFkLstEjfIiKHfovsV/gN10TiPJzTpXYMAC68xyyDVWB2y6U17Nv7tSMyWhoFTS
+ PpwJNhBxmdWJWYYu8rjxyCEyPMbd1l6xPgKpIaGk9zZrtsE2CeD7+Pl6HbuEJzP/EtyMq
+ 3KC4zMRDbNDfAl3dHANWEAHAKWnSAkdsNo18AxD1+g+2ior0YbkQ2n+8DpQtBR6yLpA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796541433;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=vCCHpTUlPxBMNzaG53eYGpzao6h9N5SM9zK7Jqea6yY=;
+ b=jhKfjKoq4AAbS5Li2gID5dVeVzawTvr1tWQv+zGJM6iW9ynFf+hpYfjNDNHdnv8tG7BG
+ uePpwyXjV7R3nAaOvcxYFHLUwBiPascUpr5le6p8h0OvdCcRs8y7uf55n5w0xzsBTC2oM
+ ZKdfeVQ/eG/lu5Wre/Ao5snxnBrs7ZKqYRAsw6GTMPtKNR7da2tXoEjLL5+GPUBwSAAXz
+ zxvorYFhLadyAV03e3CF5QfVLBq0xYw5I6rOxX/mqvrKNlTqexpg1eU7DC6G7OE0M2h1K
+ tFsTQLiM5uPW5C8W9dvAfunUWy6JuQf1NxeHxxrqHHIW/1XZBSWYkh8DvmHpH84BBug==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2F4001F0093B;
+ Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796541433;
+ bh=vCCHpTUlPxBMNzaG53eYGpzao6h9N5SM9zK7Jqea6yY=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=RoZLse7Axa3j0/Q/tgtJl+ewjghzXWRGrF50IwtYPsG8BYzTxmTPHrUxiQhpC1J92
+ krTbmL9eTH/DM98Q1L1tDeO1kdo769LYT/LGNMgbN5cr1CYGI2CIcBfOmZFoUhKpHF
+ EIrPUbxCwHMyQTc4DtS+3uBEqOGJA9On99I4Xg2HejbKatdgK3JHvL/rE4W5/PmTeo
+ NAlDF0aiQngt/2DGRqWA7FMCipJbYK41g5CFGe2jT5roVuk4ksHQqpB+9peI+sRsq1
+ hKhkqHCDomfzdxhOHi5/8fd42HT67xqsWuYiV36qxRTff1VA2Da9/aGWGjH7DzErBd
+ JQKQfldZlZtPA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id AC2BC50673;
+ Sun,  6 Dec 2026 07:17:12 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 07:17:12 +0000
+Subject: [PATCH v4 1/7] accel/rocket: Wait for in-flight jobs before
+ releasing the file's BOs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-rocket-fixes-v4-1-75a6279bce98@gmail.com>
+References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
+In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541431; l=4350;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=07JXZ/cy+e+iRvAD+PE+JQTiNLquCoQA+XBKupZaLmk=;
+ b=kWzmfjFgO7CNJ+LNPS85rTN6D97a7gMQI53dgDI/kFzYnLqTte1FspOkzDJcSd2c2rRdeatML
+ LrBsesNOhDfD6FuhfNUGjmVZp2scrgJ3v9A6Qjhh1LntXcbc1E+leJ+
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,74 +99,149 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the deprecated mipi_dsi_picture_parameter_set() call in
-raydium_rm69220_prepare() with mipi_dsi_picture_parameter_set_multi(),
-as suggested in Documentation/gpu/todo.rst. Also convert the subsequent
-mipi_dsi_compression_mode() and msleep(28) calls to
-mipi_dsi_compression_mode_multi() and mipi_dsi_msleep() so the whole
-DSC setup sequence shares one mipi_dsi_multi_context and a single
-error check.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The _multi() helpers log transfer errors automatically, removing the
-need for the manual dev_err() calls. As before, the 28ms delay is
-skipped on failure. The command sequence and error cleanup path are
-unchanged.
+drm_release() drops the GEM handles before calling postclose, where the
+scheduler entity is torn down. Jobs already on the NPU can use any BO of
+the file by address, not only the ones they list, so a killed process
+gets its BOs unmapped under a running job. The job then times out.
 
-Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
+Tear the entity down from the release fop instead, and wait there for
+the last job of the file that reached the NPU.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-raydium-rm69220.c | 21 +++++++------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+ drivers/accel/rocket/rocket_drv.c | 24 ++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h |  2 ++
+ drivers/accel/rocket/rocket_job.c | 10 ++++++++++
+ drivers/accel/rocket/rocket_job.h |  3 +++
+ 4 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-raydium-rm69220.c b/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-index 3030f8b89760..9ea621d6fb92 100644
---- a/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-+++ b/drivers/gpu/drm/panel/panel-raydium-rm69220.c
-@@ -218,6 +218,7 @@ static int raydium_rm69220_off(struct raydium_rm69220 *ctx)
- static int raydium_rm69220_prepare(struct drm_panel *panel)
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index e62a20edeca7..e45b3c22b31e 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -3,6 +3,7 @@
+ 
+ #include <drm/drm_accel.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_file.h>
+ #include <drm/drm_gem.h>
+ #include <drm/drm_ioctl.h>
+ #include <drm/rocket_accel.h>
+@@ -122,7 +123,6 @@ rocket_postclose(struct drm_device *dev, struct drm_file *file)
  {
- 	struct raydium_rm69220 *ctx = to_raydium_rm69220(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
- 	struct device *dev = &ctx->dsi->dev;
- 	struct drm_dsc_picture_parameter_set pps;
- 	int ret;
-@@ -237,22 +238,14 @@ static int raydium_rm69220_prepare(struct drm_panel *panel)
+ 	struct rocket_file_priv *rocket_priv = file->driver_priv;
+ 
+-	rocket_job_close(rocket_priv);
+ 	rocket_vm_put(rocket_priv->vm);
+ 	kfree(rocket_priv);
+ 	module_put(THIS_MODULE);
+@@ -138,7 +138,27 @@ static const struct drm_ioctl_desc rocket_drm_driver_ioctls[] = {
+ 	ROCKET_IOCTL(FINI_BO, fini_bo),
+ };
+ 
+-DEFINE_DRM_ACCEL_FOPS(rocket_accel_driver_fops);
++static int rocket_release(struct inode *inode, struct file *filp)
++{
++	struct drm_file *file = filp->private_data;
++
++	rocket_job_close(file->driver_priv);
++
++	return drm_release(inode, filp);
++}
++
++static const struct file_operations rocket_accel_driver_fops = {
++	.owner		= THIS_MODULE,
++	.open		= accel_open,
++	.release	= rocket_release,
++	.unlocked_ioctl	= drm_ioctl,
++	.compat_ioctl	= drm_compat_ioctl,
++	.poll		= drm_poll,
++	.read		= drm_read,
++	.llseek		= noop_llseek,
++	.mmap		= drm_gem_mmap,
++	.fop_flags	= FOP_UNSIGNED_OFFSET,
++};
+ 
+ /*
+  * Rocket driver version:
+diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
+index 7069ececffc4..f7a77ea98467 100644
+--- a/drivers/accel/rocket/rocket_drv.h
++++ b/drivers/accel/rocket/rocket_drv.h
+@@ -26,6 +26,8 @@ struct rocket_file_priv {
+ 
+ 	struct drm_gpu_scheduler **scheds;
+ 	struct drm_sched_entity sched_entity;
++
++	struct dma_fence *last_job_fence;
+ };
+ 
+ struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 454d465a39e3..3fcf1d4ee85f 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -358,6 +358,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
+ 		rocket_job_hw_submit(core, job);
  	}
  
- 	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
-+	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-+	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
-+	mipi_dsi_msleep(&dsi_ctx, 28);
++	dma_fence_put(job->file_priv->last_job_fence);
++	job->file_priv->last_job_fence = dma_fence_get(job->inference_done_fence);
++
+ 	return fence;
  
--	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
--	if (ret < 0) {
--		dev_err(dev, "failed to transmit PPS: %d\n", ret);
--		goto err;
--	}
--
--	ret = mipi_dsi_compression_mode(ctx->dsi, true);
--	if (ret < 0) {
--		dev_err(dev, "failed to enable compression mode: %d\n", ret);
--		goto err;
--	}
-+	if (!dsi_ctx.accum_err)
-+		return 0;
+ err_put_pm:
+@@ -585,6 +588,12 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
  
--	msleep(28);
--
--	return 0;
-+	ret = dsi_ctx.accum_err;
+ 	drm_sched_entity_destroy(entity);
++
++	if (rocket_priv->last_job_fence) {
++		dma_fence_wait(rocket_priv->last_job_fence, false);
++		dma_fence_put(rocket_priv->last_job_fence);
++	}
++
+ 	kfree(rocket_priv->scheds);
+ }
  
- err:
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+@@ -615,6 +624,7 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
+ 	kref_init(&rjob->refcount);
+ 
+ 	rjob->rdev = rdev;
++	rjob->file_priv = file_priv;
+ 	rjob->vm = rocket_vm_get(file_priv);
+ 
+ 	ret = drm_sched_job_init(&rjob->base,
+diff --git a/drivers/accel/rocket/rocket_job.h b/drivers/accel/rocket/rocket_job.h
+index 9373c3d0273b..27db6f861250 100644
+--- a/drivers/accel/rocket/rocket_job.h
++++ b/drivers/accel/rocket/rocket_job.h
+@@ -20,6 +20,9 @@ struct rocket_job {
+ 
+ 	struct rocket_device *rdev;
+ 
++	/* Not valid after rocket_job_close() */
++	struct rocket_file_priv *file_priv;
++
+ 	struct drm_gem_object **in_bos;
+ 	struct drm_gem_object **out_bos;
+ 
+
 -- 
-2.43.0
+2.55.0
+
 
