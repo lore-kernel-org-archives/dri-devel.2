@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC69606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 19:45:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060C0606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 19:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sfv7U8Z6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPy3l+3B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D0D8E10E9DC;
-	Sun,  6 Dec 2026 19:45:23 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BE9D10E90D
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 19:45:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6BD9810E9FF;
+	Sun,  6 Dec 2026 19:48:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1232510EA37
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 19:48:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1744642002;
- Sun,  6 Dec 2026 19:45:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1161F0092B;
- Sun,  6 Dec 2026 19:45:16 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 680DE6014B;
+ Sun,  6 Dec 2026 19:48:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1214D1F00A07;
+ Sun,  6 Dec 2026 19:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796586317;
- bh=+GI/VZOwLXbd2gGGTO7YDGwsQn2tIL43OfUZh1ZZfjQ=;
+ s=k20260515; t=1796586493;
+ bh=6C2BiGP8mUF8vLWRR/PtRXZMSZepidhmKRAWmEtTTWs=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Sfv7U8Z6IntV0rgfYp3b/CzR/kP/gCgmRPkS8KURyIwLDgNo/c3rviK5TOkX2ai7b
- spYLxlJEc3+hlNqTG6Eg1lx0LTyHH/U0qExXhVi5w5onBrTfHvlGL4IqgarKabp3V4
- FyruztE1c+YYTFc4bK1rzhyBst2YptC7tijrvWYeqkVliyQECn2ivwyuj4Jb7YqvXC
- v364VOAqcKOsw6z3KC1PUoRZl1A+fZLBUr1257209U7HJOc3fzSKR2cUHdOv2mPyQR
- hEps9+0wsa8CcOL/tYDe84qMxfsaqjMI1UKKJOqQb/uir5zpNt4LEFHRT0bvuLraKv
- Ri6T5JGx4yxmg==
-Message-ID: <sashiko-outbox-252805@kernel.org>
+ b=nPy3l+3BZP+Wt7MKSCWC/eBVgFibKMt1m9uwxVxaNWFZd+dt/R7zBcOX/Yq5OUtls
+ JwlSzG8XgNI/I0kfMpi0wZSGdOsx2sR8VoGI0wCiR+sOvxcz8xwg46FnZs51DFoibl
+ 4VxGT82cfWQ67U3/Fz94OI/vJ+yscbUE7udLsfVuhfb5mZACjgtl31uSu0txdAYnIN
+ NhTKojYu6TKKqVDo2FJL2lrvC2Zd+yxr/xyqjSydAeMotNKl+3gAtrgYs3H1k61yuS
+ pcnLy+CpteD00ENK+473Ad7Qr5FZG2Y+A3/YKm707ibqK2U4k/yqn7u6cKKrQknxFZ
+ dqd5ZPSKOSrnA==
+Message-ID: <sashiko-outbox-252809@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] drm/msm/dp: allow AUX reset when internal HPD is
- not used
+Subject: Re: [PATCH v4 4/4] drm/msm/dp: reset and recalibrate AUX on
+ hardware DP_AUX_ERR_TOUT
 To: "Robert Ijtsma" <robertijtsma@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206-drm-msm-dp-aux-resume-v4-3-d5de744e8e45@gmail.com>
+In-Reply-To: <20261206-drm-msm-dp-aux-resume-v4-4-d5de744e8e45@gmail.com>
 References: <20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com>
- <20261206-drm-msm-dp-aux-resume-v4-3-d5de744e8e45@gmail.com>
+ <20261206-drm-msm-dp-aux-resume-v4-4-d5de744e8e45@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:45:16 +0000
+Date: Sun, 06 Dec 2026 19:48:12 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,70 +59,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/msm/dp: data race on enable_xfers in
-  msm_dp_aux_should_reset()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/msm/dp: unclocked PHY write via phy_calibrate() on
+  DP_AUX_ERR_TOUT
+- [Low] drm/msm/dp: duplicate DP_AUX_ERR_TOUT handling in
+  msm_dp_aux_transfer()
 --
 
-commit 13efad4384655a20eeb9bfd1f8eb14c917eac3f0
+commit 7709156e8830cc9c73fb10b311af8d7797fbcd2c
 Author: Robert Ijtsma <robertijtsma@gmail.com>
 
-drm/msm/dp: allow AUX reset when internal HPD is not used
+drm/msm/dp: reset and recalibrate AUX on hardware DP_AUX_ERR_TOUT
 
-This commit adds msm_dp_aux_should_reset() so msm_dp_aux_transfer() can
-still reset the AUX controller after a failed transfer on eDP panels and
-DP ports using external HPD bridges, falling back to aux->enable_xfers
-when internal HPD_CTRL is disabled.
+This commit converts hardware DP_AUX_ERR_TOUT completions in
+msm_dp_aux_transfer() to -ETIMEDOUT before the ret < 0 check so that
+they trigger retry accounting, periodic phy_calibrate(), and
+msm_dp_aux_reset().
 
 > diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_=
 aux.c
-> index f16717fb328c0..5ef67b93173bc 100644
+> index 5ef67b93173bc..bf27f87c1c6b9 100644
 > --- a/drivers/gpu/drm/msm/dp/dp_aux.c
 > +++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-> @@ -118,6 +118,17 @@ static void msm_dp_aux_disable(struct msm_dp_aux_pri=
-vate *aux)
->  	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reftimer);
->  }
+> @@ -426,6 +426,9 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux =
+*msm_dp_aux,
+>  	}
 > =20
-> +static bool msm_dp_aux_should_reset(struct msm_dp_aux_private *aux)
-> +{
-> +	if (aux->is_edp)
-> +		return true;
+>  	ret =3D msm_dp_aux_cmd_fifo_tx(aux, msg);
+> +	if (ret >=3D 0 && aux->aux_error_num =3D=3D DP_AUX_ERR_TOUT)
+> +		ret =3D -ETIMEDOUT;
 > +
-> +	if (msm_dp_read_aux(aux, REG_DP_DP_HPD_CTRL) & DP_DP_HPD_CTRL_HPD_EN)
-> +		return msm_dp_aux_is_link_connected(&aux->msm_dp_aux);
-> +
-> +	return aux->enable_xfers;
-> +}
+>  	if (ret < 0) {
+>  		if (aux->native) {
+>  			aux->retry_cnt++;
+
+[Severity: High]
+Can routing DP_AUX_ERR_TOUT into the ret < 0 branch call
+phy_calibrate(aux->phy) while the DP PHY is exited?
+
+When a connected external DP display is disabled (for example via DPMS
+off), msm_dp_display_unprepare() calls msm_dp_display_host_phy_exit()
+while leaving aux->enable_xfers set.
+
+A later native DPCD access, such as a short-pulse HPD IRQ via
+msm_dp_irq_hpd_handle(), resumes only the DP host in
+msm_dp_pm_runtime_resume() without re-initializing the PHY.  The AUX
+transfer then hits DP_AUX_ERR_TOUT and calls phy_calibrate() on retry 5.
+
+Neither phy_calibrate() nor qmp_combo_dp_calibrate() /
+qmp_usbc_dp_calibrate() checks if the PHY is initialized before writing
+QSERDES_DP_PHY_AUX_CFG1.  That unclocked MMIO write with clocks and
+regulators off and resets asserted can cause a bus hang or SError panic.
+
+Guarding calibration against an exited PHY in the QMP PHY drivers, or
+disabling AUX transfers while the PHY is exited, would avoid this.
 
 [Severity: Low]
-Is this plain read of aux->enable_xfers a data race against
-msm_dp_aux_enable_xfers()?
+Does converting DP_AUX_ERR_TOUT to -ETIMEDOUT here leave the
+case DP_AUX_ERR_TOUT arm in the else branch unreachable?
 
-msm_dp_aux_transfer() already returns -ENXIO earlier if aux->enable_xfers
-is false, so msm_dp_aux_should_reset() can only see false if an external
-HPD unplug updates it while msm_dp_aux_cmd_fifo_tx() is in flight:
-
-CPU0                              CPU1
-msm_dp_aux_transfer()
-  mutex_lock(&aux->mutex)
-  /* aux->enable_xfers is true */
-  msm_dp_aux_cmd_fifo_tx()
-                                  msm_dp_bridge_hpd_notify()
-                                    ...
-                                    msm_dp_hpd_unplug_handle()
-                                      mutex_lock(&dp->plugged_lock)
-                                      msm_dp_aux_enable_xfers(..., false)
-                                        aux->enable_xfers =3D false;
-  msm_dp_aux_should_reset()
-    return aux->enable_xfers;  <-- data race
-
-The two paths hold different locks (aux->mutex vs dp->plugged_lock), so
-this is an unmarked data race that KCSAN will flag.  Using READ_ONCE()
-and WRITE_ONCE() on aux->enable_xfers in msm_dp_aux_should_reset(),
-msm_dp_aux_transfer(), and msm_dp_aux_enable_xfers() would avoid it.
+Moving the if (ret >=3D 0) switch (aux->aux_error_num) block ahead of
+if (ret < 0) would handle DP_AUX_ERR_TOUT in one place without dead code
+while keeping exhaustive -Wswitch coverage.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-drm-msm-dp=
--aux-resume-v4-0-d5de744e8e45@gmail.com?part=3D3
+-aux-resume-v4-0-d5de744e8e45@gmail.com?part=3D4
