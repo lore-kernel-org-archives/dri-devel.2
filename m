@@ -2,43 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9BE606A6AA
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 11:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D11606A326
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 11:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxGw65iX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLCJTS5o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9633A10E972;
-	Sun,  6 Dec 2026 11:36:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7084F10E95F
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 11:36:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F1F3310E3A7;
+	Sun,  6 Dec 2026 11:45:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 302BC10E16D
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 11:45:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B57E460172;
- Sun,  6 Dec 2026 11:36:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9571F0093B;
- Sun,  6 Dec 2026 11:36:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E4F6F40864;
+ Sun,  6 Dec 2026 11:45:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63B71F0092B;
+ Sun,  6 Dec 2026 11:45:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796556996;
- bh=IOfeYnHWmAMRULOHlI1YKi8UnU51i2YNvbhyX8rzIxk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=AxGw65iXHxepNvmJrw/+Q6Whqc6LC9teeOd4LRPC27o2s5rfYMZrUz25CwNdjDkiC
- yHlLjs8q4SJf43oOl3beoTpO30mqGKxwaFQRZnWL92MqzpFnEeJ0rk4/JC2KuPy4dZ
- 5D3tXzeusEcIFSCRN61WuPr9iz8uNeJf62HLYkWzAilmnEntVBogrtTdJD6kwyDciU
- 0IG+evn1I/jQdXo5mnZcCYTV/XAuff+1CM8NO5+4cm6KdjZI+CwTfIKrlPwla0+8Lf
- g7d4mN9j/Ajs0tDHWENtZNQDRL5CFAIO1H6K3eQ9Ph52UzHhaBLnb3yDYwcsSXkhqY
- 30d7xquH4Vsxw==
-Message-ID: <sashiko-outbox-252379@kernel.org>
+ s=k20260515; t=1796557501;
+ bh=1NorFOfQ4+NyfhdPfW8XJkGELDSfB5R3xDSaIArhy18=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=gLCJTS5o/mxGn3bOxNg2H7XBzR7G8bZjllgfSKswHUfucPxnuIpGlcnnGnCNu9TmW
+ UAeBzRjhGTs9FC93G/rSalETWnT7UxC30FDxgJ+gUGktdDLOK/ZVzqa3+VQ017LG89
+ eCPZNAHpfObMahLlPLAYjzxp9FIlJfmt5gGQB+fKLYWOuN91d8+FQ1j9BVbQBr7RTv
+ dKBtgOKw7ApCzC+hB2bjBVZbp9YT1kxkJ9AvnvxHWSJx2PgNMDXb68IZoRMVzkv83C
+ BUkSDS+DfMbptte0zCS7+CmAWrDojAGEMcyX/Se68mINfe8xn07BUoKmBeyGQdY9Np
+ iKSh3nJ9hjQig==
+Message-ID: <sashiko-outbox-252384@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/nouveau/hwmon: hide pwm1_enable and make pwm1
- read-only when fan mode is unavailable
-To: "Jakub Ludera" <jakub_ludera@tuta.io>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261206-fix-gp100-hwmon-pwm-v1-2-62f07d557329@tuta.io>
-References: <20261206-fix-gp100-hwmon-pwm-v1-0-62f07d557329@tuta.io>
- <20261206-fix-gp100-hwmon-pwm-v1-2-62f07d557329@tuta.io>
+Subject: Re: [PATCH v2] drm/sched: Preserve entity->rq when no schedulers
+ are ready
+To: "Li Sheng" <wirsbf@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206112958.929358-1-wirsbf@gmail.com>
+References: <20261206112958.929358-1-wirsbf@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 11:36:35 +0000
+Date: Sun, 06 Dec 2026 11:45:01 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,78 +57,85 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/nouveau/hwmon: mode < 0 check disables manual fan control
-  without sensor
-- [Low] drm/nouveau/hwmon: commit message misidentifies -1 as
-  NVKM_THERM_CTRL_NONE
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/sched: drm_sched_entity_select_rq() leaves sched NULL on
+  in_list match
 --
 
-commit 5198c67892d35e5d7cfb778a95fd76fe4a05dfa6
-Author: Jakub Ludera <jakub_ludera@tuta.io>
+commit 12d307fa49b22b337add7264710f12a2091c4891
+Author: Li Sheng <wirsbf@gmail.com>
 
-drm/nouveau/hwmon: hide pwm1_enable and make pwm1 read-only when fan mode i=
-s unavailable
+drm/sched: Preserve entity->rq when no schedulers are ready
 
-This commit checks NVKM_THERM_ATTR_FAN_MODE in nouveau_pwm_is_visible()
-and hides pwm1_enable while making pwm1 read-only when the returned mode
-is negative.
+This commit updates drm_sched_entity_select_rq() so that when
+drm_sched_pick_best() returns NULL, entity->rq is preserved if its
+scheduler is still in entity->sched_list, or otherwise switched to
+entity->sched_list[0] instead of being overwritten with NULL.
 
-> When fan management is controlled by the GPU's VBIOS/PREOS PMU
-> firmware, nvkm_therm_fan_mode() rejects software mode changes and
-> leaves NVKM_THERM_ATTR_FAN_MODE at -1 (NVKM_THERM_CTRL_NONE).
-
-[Severity: Low]
-Is this description accurate?
-
-In enum nvkm_therm_fan_mode, NVKM_THERM_CTRL_NONE is 0, while -1 is the
-undefined initial value set in nvkm_therm_ctor().  nvkm_therm_fan_mode()
-also permits NVKM_THERM_CTRL_NONE under PMU control, rejecting only
-NVKM_THERM_CTRL_MANUAL and NVKM_THERM_CTRL_AUTO.
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/no=
-uveau/nouveau_hwmon.c
-> index 726397ab035d2..264b1f028d47f 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-> @@ -297,15 +297,19 @@ nouveau_pwm_is_visible(const void *data, u32 attr, =
-int channel)
->  {
->  	struct nouveau_drm *drm =3D nouveau_drm((struct drm_device *)data);
->  	struct nvkm_therm *therm =3D nvxx_therm(drm);
-> +	int mode;
-> =20
->  	if (!therm || !therm->attr_get || !therm->fan_get ||
->  	    therm->fan_get(therm) < 0)
->  		return 0;
-> =20
-> +	mode =3D therm->attr_get(therm, NVKM_THERM_ATTR_FAN_MODE);
-> +
->  	switch (attr) {
->  	case hwmon_pwm_enable:
-> +		return mode < 0 ? 0 : 0644;
->  	case hwmon_pwm_input:
-> -		return 0644;
-> +		return mode < 0 ? 0444 : 0644;
->  	default:
->  		return 0;
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/s=
+cheduler/sched_entity.c
+> index 03e68b4102d50..de9e1e75fbb80 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -595,14 +595,33 @@ void drm_sched_entity_select_rq(struct drm_sched_en=
+tity *entity)
 >  	}
+> =20
+>  	sched =3D drm_sched_pick_best(entity->sched_list, entity->num_sched_lis=
+t);
+> -	rq =3D sched ? sched->sched_rq[entity->rq_priority] : NULL;
+> -	if (rq !=3D entity->rq) {
+> -		drm_sched_rq_remove_entity(entity->rq, entity);
+> -		entity->rq =3D rq;
+> +	if (!sched) {
+> +		bool in_list =3D false;
+> +		unsigned int i;
+> +
+> +		for (i =3D 0; i < entity->num_sched_list; ++i) {
+> +			if (entity->rq &&
+> +			    entity->sched_list[i] =3D=3D entity->rq->sched) {
+> +				in_list =3D true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!in_list && entity->num_sched_list &&
+> +		    entity->sched_list[0] && entity->sched_list[0]->sched_rq)
+> +			sched =3D entity->sched_list[0];
+>  	}
+> =20
+> -	if (entity->num_sched_list =3D=3D 1)
+> -		entity->sched_list =3D NULL;
+> +	if (sched) {
+> +		rq =3D sched->sched_rq[entity->rq_priority];
+> +		if (rq !=3D entity->rq) {
+> +			drm_sched_rq_remove_entity(entity->rq, entity);
+> +			entity->rq =3D rq;
+> +		}
+> +
+> +		if (entity->num_sched_list =3D=3D 1)
+> +			entity->sched_list =3D NULL;
+> +	}
 
-[Severity: High]
-Can checking mode < 0 disable manual fan control on non-PMU GPUs without
-a working internal thermal sensor?
+[Severity: Medium]
+When in_list is true, does leaving sched as NULL skip updating
+entity->rq after a priority change?
 
-nvkm_therm_oneinit() only tries NVKM_THERM_CTRL_AUTO and ignores errors,
-and nvkm_therm_fan_mode() rejects it when therm->func->temp_get() < 0
-(such as on uncalibrated NV4x boards).  That leaves therm->mode at -1
-even when nvkm_pmu_fan_controlled() is false and manual mode works.
+Under FIFO and RR policies, drm_sched_entity_set_priority() only updates
+entity->rq_priority and relies on drm_sched_entity_select_rq() to move
+entity->rq.  If amdgpu_ctx_set_entity_priority() runs while all
+schedulers are not ready, entity->rq stays on the stale run-queue.
 
-On those GPUs, this regression hides pwm1_enable and makes pwm1
-read-only, permanently disabling manual fan control.  Checking
-nvkm_pmu_fan_controlled() directly, or falling back to
-NVKM_THERM_CTRL_NONE in nvkm_therm_oneinit(), would avoid this.
+Skipping the if (sched) block also leaves entity->sched_list non-NULL
+when entity->num_sched_list =3D=3D 1, such as after vcn_v3_0_limit_sched().
+Later idle submissions then miss the !entity->sched_list fast path and
+repeat un-ratelimited DRM_WARN() messages in drm_sched_pick_best().
+
+Assigning sched =3D entity->rq->sched on an in_list match (when sched_rq
+is non-NULL) would handle both the priority run-queue update and the
+single-scheduler cleanup consistently.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-fix-gp100-=
-hwmon-pwm-v1-0-62f07d557329@tuta.io?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206112958.9293=
+58-1-wirsbf@gmail.com?part=3D1
