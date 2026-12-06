@@ -2,80 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3945F606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D13606A321
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roX+YAup
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRFEPUrs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45F2710E8D1;
-	Sun,  6 Dec 2026 08:03:29 +0000 (UTC)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02B6A10E201
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:03:22 +0000 (UTC)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2f11330e550so13991065ad.0
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:03:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7AA7B10E05F;
+	Sun,  6 Dec 2026 08:08:08 +0000 (UTC)
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com
+ [209.85.160.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B714010E05F
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:08:01 +0000 (UTC)
+Received: by mail-oa1-f45.google.com with SMTP id
+ 586e51a60fabf-4d113bb814eso1989491fac.0
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:08:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796544481; cv=none;
+ d=google.com; s=arc-20260327;
+ b=LYuspjDIExU81XhQ+t/JLdmz2eotUASKx13U/JIaSi1DGqNuxiGXcAeZ7PcCTVlH/8
+ cAX4Zif0AFzpGgxW/oX+oD+GzHDurOVNcAAEDxhXoSFI363+mOjgdUqahRaiTxEiypKH
+ LnozpFmnwMhh1hMYToMZ5BHK1nNgC4WwAVprVLccWTfKORrXy3lalYzNUvkrJ8Nt0C0a
+ BCEGMClgXRn3m7Gokq1pzD8KFAMSajNrpix4pLWImKMP+5UbA/OqIpQy4735Pj9Nrrl9
+ wQG6I1bpoNRZDlCCXweuO4Tyigo/VI8tNI83Y0NaVeM1I0lliRUJiRMggTgmN53faGPD
+ 4VwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :dkim-signature;
+ bh=p9y1+EpF95Sqt8uyDjCZLtb7Ybx+pO0rFiFQeJW0WSI=;
+ fh=rdVGboUKQTe2PQPC07+N7izNoR5Mh+KRwIz2BQB2NMY=;
+ b=D+L/ENb7yZPkE0OIgy92qd8xNGww4lfOQ8n887Zo9HFrVwxqZ/iYOVbjpY33Z6AtAa
+ Ztd0vYdOVzi/9vX9OufM35l+M/kW9g5Wq6sqHmQhvCNc/V3SVQ9Sg3Bx4OQiUesjHX6b
+ bzEkMUqsD5kl+56OdYRPXo52Ctv+o+5FOTjVRTlODYryihLQglAk8ve2uFszcygVY8Ht
+ 37c8XMtHPn2hb1XMZLQKl4JDZmgBd5aEUy5ub7d0wQk+MEn7EI9PJQyeFIGZX0gOc4Va
+ hZsFwYvX+85HyOCSOrBlm47Wo959ReeuJFbSnn9RxqTRzzAHmqEVs5qiCafXhOAcxw9q
+ 8AXA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796544201; x=1797149001; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZhJSsPUnju4fdH1lDmwLFWeHxhD+2uURmCMZnidfn0g=;
- b=roX+YAupjLQD2nnE428vWuKt1S5xJT45M2rT0ST/MeHUIX92fGUIQVbysYUj4fIRQw
- WDXabAbl/r03Cg17In+zbzCf5rbUPRaO6m4IAIGeRVvE4aEPuDgitzPRT+OxFGkkZ99o
- AtyjoiMMtknlUx0TGyv1sa1ilLRT4bhRuc5h5AfMDjULvYCrXclo9wmRmhzmt7I3szZu
- PVA8hGM339W49b7YK5K6H5iVtSHI25WcccO6x0wyZsqCqr5Gk5WZo1Aee/ndDP8E7SUB
- lK8ANsPDGcybd0gdNCyBbza6SY0HtffW2orztlXkwxcdZKUK5ec/15hkn+LE7fS1vmoI
- OCHQ==
+ d=gmail.com; s=20260707; t=1796544481; x=1797149281; darn=lists.freedesktop.org;
+ h=content-type:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=p9y1+EpF95Sqt8uyDjCZLtb7Ybx+pO0rFiFQeJW0WSI=;
+ b=xRFEPUrsphvm6/OPqWW+DEeG4eU7d/BNzBJ02ZYpIl3cxDHzL1+2bFXE+IUaBXcdVy
+ tADxO58k5t6eu1DQa2iP7qPPwsXdxaFyU468APQ/5PlLrLSC80SzTbG6dc5WDnx+qtNU
+ twej3ES8hlhmOAA8+ahXwQV19F3F069LvAfteETJK5PBEE8SG7udNlOM1ZQXpwUtk+FH
+ dySv67+SRXiXkCjV/qb5JCl9EXU5uevfRGWBvxmFoPdphIrF6yJ/mujB9cmipv5MIORO
+ Lqf7i+xTdo5nlrIxzH7Or95KNx14Iluiycn1jSPfn3tPa3jdPRAPfYWJosUYr8plsT2i
+ IlKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796544201; x=1797149001;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZhJSsPUnju4fdH1lDmwLFWeHxhD+2uURmCMZnidfn0g=;
- b=XUBimGeFEgPJ060ynC3jpnXo0M7VnxqGcXpcDxZhRXaLUC4C66/dYBivg2zkEPqem1
- G1bTVlNsAXLbhSUb4MpVfsBT+Ao5NDLs+w2tJBBqYkSigAIk67l3W+1Odi7Btga9jT7B
- WGMBJi5qR/d+00rkP7KCTQSBbxQdg2V1w5l/bLexeC1ZzJKr4EtRyxSOzv/AnxEeq641
- 3aYV/0obrRq63bF8DzwQdMC5W2T+mXD+TNtyDqSYh2oHYtEG17F4fSyYxzz+kwJg+IXC
- x13F56Kmc8qV02InjQkYeqvxJ+cDCJ+V9S6u7Teh6lOQaTpDjMLY3lEPmr0NNCYfBSVR
- vPsg==
-X-Gm-Message-State: AB4q+uFwukwClZvUup7QekPs2UGRq+Jn5Lxip7hHxCDH4yWjKgOi3uoV
- EOH2CgtWoJJXagc3zt4D141XgC8TqgTEQzNB3aFjcOjB+b2mITbOgRq4ILROyqNligQ=
-X-Gm-Gg: AZFdTZc3/PuaxbV14uXoiWgmMjPT9qB2Mzf42610E8ZvFNWSAMBtKzaIZ/XhVK406xS
- vxKngDgov9sxmADLEyY55EgA4Vz1O2yQv8U9+MLYFK+sX3tSFQl8MKkRPMETVN18Wmjaxi27SnP
- DXqkus0JJNjbDGWrd+hsjHxW/d2qGfmeg5igZmOuFjg7n+bzkBIaqKle8Nl/Y2J1A3vLtVI00Nx
- SWnSwfkpnHrLSovxHC+2vtkcdwKUh7Ii3spM7tSSM1HeCJsCNdg5LY5a2FJyJtEruJGXdaR/IVU
- Ydn0SmCEldotjvLs+5Jduc948DuA+MlG2WVnVniiV0cOq7nLl8Fx6nvQQ2FkN87qIFKuIPb475K
- Y2KVCLhvF6TU6IfgwfKYvn/dO1RyxFAwDnCTyBJM4cB80LALJiSk7Q4IjXNNC0ikTu9zIFS86r7
- NLaFo11rQiYQdKwVD/2aV2Ox6JvT+co+tBGQ6w8BaEsjA75YDECyuNGcQ9b7yW2zNsj6MXY4WNO
- Qn9poRV8l/lqGGPguRgG8en2cQuIWqrDN2PAMP3RDT4WzP6qFc/jm1sNRWfSPH5/Qg2/MkQIyw8
- hsLzBdjwbOvfmdyOlwDzQeWo7Nux6yZRY0fhOKOZU1xirLawIdah6cyU094pyFSlXwnFZ7/MXOk
- wXy2vwj99KZcm+7+1WxCTY7G79vZi027ZQ5PVHzSW
-X-Received: by 2002:a17:90a:d607:b0:3b4:1220:36fa with SMTP id
- 98e67ed59e1d1-3b5e0567aa6mr6882337a91.5.1796544201448; 
- Sun, 06 Dec 2026 00:03:21 -0800 (PST)
-Received: from hostname.tail4fb79.ts.net
- ([2401:7400:c804:b668:a144:150d:733a:5ba2])
- by smtp.googlemail.com with ESMTPSA id
- d2e1a72fcca58-8e0c77eab9esm723684b3a.11.2026.12.06.00.03.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 00:03:20 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/4] drm/ms91xx: Add Kconfig and Makefile integration
-Date: Sun,  6 Dec 2026 16:02:26 +0800
-Message-ID: <20261206080229.102629-5-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261206080229.102629-1-hjf3108@gmail.com>
-References: <20261206080229.102629-1-hjf3108@gmail.com>
+ d=1e100.net; s=20260707; t=1796544481; x=1797149281;
+ h=content-type:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=p9y1+EpF95Sqt8uyDjCZLtb7Ybx+pO0rFiFQeJW0WSI=;
+ b=GFVZ2vX4QBINLf0Db9lxw9dm89C2XM17H8K/er4ZVdtoOHAdk7MGsm1oqSKD9xTp2V
+ tBXemOc3n8kLDhnUSRjUnnNeou/NxN0JoJtiMwItDnxt5oM4lPA5QsymlS2lrUBoqVIS
+ XDy7qkYPa65AsJcidqYPhMNS7howfw4rML2brgXi3PWVEIvguQTvdMgFNfTwJu1+8jy3
+ 6LnRgcMB7bU+CycZfBnSwZnfX3PX+LPZpK7mCXQK/lS2iF9bJ5wp/SV3SyNwMSBrT8Gj
+ GE+PBT+MYDLtGkmGLIPza/475DdMzKA3vyqHOhYdM0EPWB+4vZH1HnGqZFoT4R0Fa6z2
+ /ymQ==
+X-Gm-Message-State: AB4q+uHV/+K4pSYHUKBBysGzAj+L3DbRo0+S5LTFTZPo0zYxQpSvwCvz
+ mY86vlWioptEwVNNaysKfJm38zGdlIzdouJSTR7Zfj3CAtCS8niEKzUbdddv83IY3/B5/h8kXGg
+ YuLQ9qscnG/mDGyHkRUqCU9lEeoMAExYndcw8oRo=
+X-Gm-Gg: AZFdTZe4QbPjwixFuBB4W3PcLUWUZQ8XRDhApSMikNUmn0B3nhhbEbW81XywDYR+Cya
+ KCQ5P/uoMM2kSqQx9Zsb7uBa/iSjaQbe9QpC9IUPNF7HL+mKV7ZX641ODv9wyDAWqb9ax3Mp5K/
+ qYBC4+jj9jR/izkeGgXwNkeWW3vVeBpgeKzvBd6rsvx2kzIX3XHza+1tpBeZXdg5N0WlWCe833H
+ U1J2rahIQT013DJnkFS+d8zWpq4V9BRIDFBPipiFrcHXNlnQl/Ar0W5OnfUGtqOcUCP7JkQV7qS
+ Qr2EOScLGnrNYELxNdIj8OUPdV00rhZAT82lCq5RIT5Fnma+vd42A7qkKCzQ9F8PfPW6fvx6P8f
+ Fw/eVrZP7K+wybWFbgioL6K0dP+ncb3oHPAaTYJrUX4sRQSYeS9V7wdscI3eiHVMegLv6yECN5s
+ h1gWz/Z2b3Z6HhROy7wb6gJ8aGSp4RQLP1SXnkp4zOVR0txcV8JBIY
+X-Received: by 2002:a05:6870:b013:b0:490:d828:a7e5 with SMTP id
+ 586e51a60fabf-4e0e18d43bamr6767708fac.30.1796544480730; Sun, 06 Dec 2026
+ 00:08:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261206080229.102629-1-hjf3108@gmail.com>
+In-Reply-To: <20261206080229.102629-1-hjf3108@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 6 Dec 2026 16:07:24 +0800
+X-Gm-Features: Aa3M54ohSVDMisgca_2H3ae562TIKW5VM2uu-ockuYMQp8q2rz3iHczAQryu2-g
+Message-ID: <CABOQOSVJ=gmiSNMsAR_-BLTcd1OC7M96oQ6vtJCYBJ6H8=LQdw@mail.gmail.com>
+Subject: Re: [PATCH v3 0/4] drm: Add MacroSilicon MS912x/MS913x USB display
+ support
+To: dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,103 +96,86 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose the MS91xx USB display driver in the DRM build and register its maintainer.
+Ignore this version, I picked the wrong patch for 1/3, so additional
+things meant for another patch were inside.
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
----
- MAINTAINERS                     |  7 +++++++
- drivers/gpu/drm/Kconfig         |  1 +
- drivers/gpu/drm/Makefile        |  1 +
- drivers/gpu/drm/ms91xx/Kconfig  | 13 +++++++++++++
- drivers/gpu/drm/ms91xx/Makefile |  9 +++++++++
- 5 files changed, 31 insertions(+)
- create mode 100644 drivers/gpu/drm/ms91xx/Kconfig
- create mode 100644 drivers/gpu/drm/ms91xx/Makefile
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a3fa154e2718..8ee5e7dd4f2c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16076,6 +16076,13 @@ F:	drivers/net/wireless/virtual/mac80211_hwsim*.[ch]
- F:	include/net/mac80211.h
- F:	net/mac80211/
- 
-+MACROSILICON MS91XX DRM DRIVER
-+M:	Ho Jie Feng <hjf3108@gmail.com>
-+L:	dri-devel@lists.freedesktop.org
-+S:	Maintained
-+T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-+F:	drivers/gpu/drm/ms91xx/
-+
- MAILBOX API
- M:	Jassi Brar <jassisinghbrar@gmail.com>
- L:	linux-kernel@vger.kernel.org
-diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
-index 61111d50b1c6..93d73c7b90ce 100644
---- a/drivers/gpu/drm/Kconfig
-+++ b/drivers/gpu/drm/Kconfig
-@@ -330,6 +330,7 @@ source "drivers/gpu/drm/mcde/Kconfig"
- source "drivers/gpu/drm/mediatek/Kconfig"
- source "drivers/gpu/drm/meson/Kconfig"
- source "drivers/gpu/drm/mgag200/Kconfig"
-+source "drivers/gpu/drm/ms91xx/Kconfig"
- source "drivers/gpu/drm/msm/Kconfig"
- source "drivers/gpu/drm/mxsfb/Kconfig"
- source "drivers/gpu/drm/nouveau/Kconfig"
-diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-index 2c6bc093a923..cf83e3104d06 100644
---- a/drivers/gpu/drm/Makefile
-+++ b/drivers/gpu/drm/Makefile
-@@ -180,6 +180,7 @@ obj-$(CONFIG_DRM_I915)	+= i915/
- obj-$(CONFIG_DRM_XE)	+= xe/
- obj-$(CONFIG_DRM_KMB_DISPLAY)  += kmb/
- obj-$(CONFIG_DRM_MGAG200) += mgag200/
-+obj-$(CONFIG_DRM_MS91XX) += ms91xx/
- obj-$(CONFIG_DRM_V3D)  += v3d/
- obj-$(CONFIG_DRM_VC4)  += vc4/
- obj-$(CONFIG_DRM_VMWGFX)+= vmwgfx/
-diff --git a/drivers/gpu/drm/ms91xx/Kconfig b/drivers/gpu/drm/ms91xx/Kconfig
-new file mode 100644
-index 000000000000..526aaa2ee550
---- /dev/null
-+++ b/drivers/gpu/drm/ms91xx/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config DRM_MS91XX
-+	tristate "MacroSilicon MS912x/MS913x USB display adapters"
-+	depends on DRM && USB && MMU
-+	select DRM_CLIENT_SELECTION
-+	select DRM_GEM_SHMEM_HELPER
-+	select DRM_KMS_HELPER
-+	help
-+	  This is a KMS driver for MacroSilicon MS912x/MS913x USB display
-+	  adapters with VGA or HDMI outputs.
-+
-+	  If M is selected the module will be called ms91xx.
-diff --git a/drivers/gpu/drm/ms91xx/Makefile b/drivers/gpu/drm/ms91xx/Makefile
-new file mode 100644
-index 000000000000..98dac2602c13
---- /dev/null
-+++ b/drivers/gpu/drm/ms91xx/Makefile
-@@ -0,0 +1,9 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+ms91xx-y := \
-+	ms91xx_registers.o \
-+	ms91xx_connector.o \
-+	ms91xx_transfer.o \
-+	ms91xx_drv.o
-+
-+obj-$(CONFIG_DRM_MS91XX) := ms91xx.o
--- 
-2.55.0
-
+On Sun, 6 Dec 2026 at 16:02, Ho Jie Feng <hjf3108@gmail.com> wrote:
+>
+> From: Jie Feng <hjf3108@gmail.com>
+>
+> This series adds a DRM/KMS driver for MacroSilicon MS912x/MS913x
+> USB display adapters. These chips are commonly found in low-cost
+> USB to HDMI/VGA adapters.
+>
+> Chip support:
+> - MS9120 to MS9125 (USB 2)
+> - MS9132 and MS9133 (USB 3)
+>
+> The four patches add:
+>   1. XRGB8888-to-UYVY conversion helper.
+>   2. Register access and connector support.
+>   3. Atomic modesetting and USB framebuffer transfers.
+>   4. Kconfig, Makefile and MAINTAINERS integration.
+>
+> The custom-timing support is based on MacroSilicon's GPLv2 Linux
+> driver.
+>
+> Tested on USB to composite, VGA and HDMI adapters, covering both
+> USB 2 and USB 3 devices.
+>
+> Changelog v3:
+> - Replace the USB transfer worker and vmalloc frame buffers
+>   with eight URBs that send the frame in whole-row chunks using the
+>   DRM XRGB8888-to-UYVY helper. Send the frame trailer in its own URB.
+> - Clip damage to the visible source and use scanout-relative offsets.
+> - Align updates to whole UYVY pixel pairs.
+> - Let DRM core provide fallback modes when neither EDID nor firmware
+>   timings supply a mode.
+>
+> v2: https://patchwork.kernel.org/series/1201949/
+>
+> Changelog v2:
+> - Reject custom timings with odd active widths for packed UYVY output.
+> - Mark only one timing as preferred
+> - Keep rects for UYVY conversion even width
+>
+> Ho Jie Feng (4):
+>   drm/format-helper: Add XRGB8888 to UYVY conversion
+>   drm/ms91xx: Add register access and connector support
+>   drm/ms91xx: Add atomic modesetting and USB framebuffer transfers
+>   drm/ms91xx: Add Kconfig and Makefile integration
+>
+>  MAINTAINERS                               |   7 +
+>  drivers/gpu/drm/Kconfig                   |   1 +
+>  drivers/gpu/drm/Makefile                  |   1 +
+>  drivers/gpu/drm/drm_format_helper.c       | 102 +++--
+>  drivers/gpu/drm/drm_format_internal.h     |  19 +
+>  drivers/gpu/drm/ms91xx/Kconfig            |  13 +
+>  drivers/gpu/drm/ms91xx/Makefile           |   9 +
+>  drivers/gpu/drm/ms91xx/ms91xx.h           | 210 +++++++++
+>  drivers/gpu/drm/ms91xx/ms91xx_connector.c | 253 +++++++++++
+>  drivers/gpu/drm/ms91xx/ms91xx_drv.c       | 497 ++++++++++++++++++++++
+>  drivers/gpu/drm/ms91xx/ms91xx_registers.c | 393 +++++++++++++++++
+>  drivers/gpu/drm/ms91xx/ms91xx_transfer.c  | 257 +++++++++++
+>  include/drm/drm_format_helper.h           |   4 +
+>  13 files changed, 1740 insertions(+), 26 deletions(-)
+>  create mode 100644 drivers/gpu/drm/ms91xx/Kconfig
+>  create mode 100644 drivers/gpu/drm/ms91xx/Makefile
+>  create mode 100644 drivers/gpu/drm/ms91xx/ms91xx.h
+>  create mode 100644 drivers/gpu/drm/ms91xx/ms91xx_connector.c
+>  create mode 100644 drivers/gpu/drm/ms91xx/ms91xx_drv.c
+>  create mode 100644 drivers/gpu/drm/ms91xx/ms91xx_registers.c
+>  create mode 100644 drivers/gpu/drm/ms91xx/ms91xx_transfer.c
+>
+>
+> base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+> --
+> 2.55.0
+>
