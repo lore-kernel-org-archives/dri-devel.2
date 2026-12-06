@@ -2,80 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF88606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FFE606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 20:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fMAG6lk+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bANgy0fM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2692C10EA2C;
-	Sun,  6 Dec 2026 20:34:49 +0000 (UTC)
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com
- [74.125.82.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FABF10EA52
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 20:34:42 +0000 (UTC)
-Received: by mail-dy1-f174.google.com with SMTP id
- 5a478bee46e88-385c497bf94so802812eec.1
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 12:34:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796589282; x=1797194082; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=90hDCSWEbdK/LRFDkM/0ya0MycujUn0nRPVTabgKr2g=;
- b=fMAG6lk+p956dJp5A72xOnr+Tx5ud2P1Zh/sbNE01SAyL5zx/oL688vuSVxAzbJesj
- 5qF04trDTkIu1Jdg1LsqJZo7FaTrzW0i8DlbxdI/3XdeC67eMTE59AUrNEzqjorb7XYn
- ufFdqiO0WowxB17IP25XBq2m+o0h5qiQB62bWr/mrz7iYnUjWxrPh0DoFLbg2dROegzW
- Ieo5Wnx+LRvOYzO0q9tLK2CURKL2GofsG0tXnpRtdoqpApCmz9ZA8wKLf/1j5iAePnIG
- NwQ6T8my//11XZnxdKcrgOkywLb8UjyLmlWQD4vL+h81Jrie+Jxk/OsUAQxt6V9fdNLh
- r0dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796589282; x=1797194082;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=90hDCSWEbdK/LRFDkM/0ya0MycujUn0nRPVTabgKr2g=;
- b=W7i4KwsiBFefdBJTZ8x8hABoCPdF0/3/Z8NR8lS4ZOqMQdT9RHuS8bnpetU9CVR57g
- 30THCKPPR+RfVrn0T/zeJDcWxQrok2U+Tdd1G+9TtlNoE8A4q8rDIPikxxT4lHGpEeSO
- hQwdVkxY4qvmJIpO32Q9Qh2rMLEprW5iljKTipTqjQ8JaY4wIVE1tAxfzKDZanaxk1Rw
- dvNspMj7Ta3IDjop+u2MXPnB4hYYzVHV2YSIR+bRyurHyzukqoWgjBTHwNDqtESqXwWM
- bGsOZ86p+Idk9B8WiQZXilj178xyGulu4jyWlVfsKfkP4DPJfMICdims7b190UUSwdiV
- R0HA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFD/l7zUsEVUYbq2nnAew9b5hFyp2FkDG2xQBXXEPo8XE4HakDSXCpwmuYl6559ihTxOMTv14rxi98=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH3veL3L6f/xQAvrnyAv1d+rs+Y04RDdhS0/q1m4jqn9CxS37Hn
- +njeDGYAcWgcyq+pDAJ1WX8fR+q3C7rSKCO9UTl2w4O4pZaHNdag+NSK
-X-Gm-Gg: AZFdTZcMi2mNSUMLzjd1XK1tqaUh6GTKmpSGaGVVgFANVXH4t96YpgpY16swihMizCK
- vemtTduvhZk5Xflfef+73IGdyd0uY6avlosJfFS3rkKaShw+fICHoD3onLKPgrt+kI13JuCvQq9
- oWPC9baFxDPEkf+t2L1O0UQcvOz9yAjDOyrHwErJtJb5zOy0aXshJhGLdWhFmcdpI1a2bwVRkaV
- sk2+u/3CSt8Jkea6DXTmleNE275KaN2dn2v686neAf2aVxUHXISJELCkh6o7p82hLkFetY7I2fs
- OrLwhd0FlNbtuMtjRTDVBnbfYdyYcyVdjJWo5aGFTXHctWUHlhwBuoDKGoc+Qme1zftziVkA2Sy
- kvWXXwe+teTvu3jKR3sVkV81EhuL60ElsjyzXn3Kq37cuU8y8btngh178e1PEnfdLVCyuJ3eg2Y
- lV/9M7ZaOGQ+cJhiIIrOOqbRuXSp96BhUlZpC+UlLyxSh+IhT4Lz27VKzxxozOe6/34HvKjZJSX
- iO27F9NDXh+SHh08U0hIi/o76FTso7x+sqvY48oTKTQdWUunsgq/SVG2ih6JWmNfjWDHwxaVogj
- uKbwPVaXb+GT//OVuXFof+hPR027lb0GZM59Xw==
-X-Received: by 2002:a05:7300:cc98:b0:358:3426:d601 with SMTP id
- 5a478bee46e88-3875200e910mr9065382eec.2.1796589281609; 
- Sun, 06 Dec 2026 12:34:41 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38752211137sm35698185eec.23.2026.12.06.12.34.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 12:34:41 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH] drm/nouveau/dispnv50: support premultiplied alpha cursor
- blending
-Date: Sun,  6 Dec 2026 17:34:30 -0300
-Message-ID: <20261206203430.3754-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id B02E210EA52;
+	Sun,  6 Dec 2026 20:35:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 48B8410EA52
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 20:35:43 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E93004398B;
+ Sun,  6 Dec 2026 20:35:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA5931F0093B;
+ Sun,  6 Dec 2026 20:35:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796589342;
+ bh=5OdyZPbMltr6635/pB8dNJOeGPqiT5s1VkV3+Ogf4fY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=bANgy0fML+hPvBCAKrawxF/aYLF1uTTomijOMK6jj2ei2qqrjmcKvY6bGezLDrPXv
+ 8Z3CGCLkbx3RmKCzvl5hYLbeYNxSOK+4bq2vRJtUPZnlkkUBJUlMbaRKMYmeZLM7Sq
+ Ro42FAzLwldgdfTqsjQY4SyYAu5FreNIVgtNI3kedHYJ3IvI3zBlRFPcptsRfYztnb
+ ZxnqJpzsUuELFOW1Us7rTijgdumxLNrbu00hb//nbBuiytZ884HB+VuPjtPVvta0Xt
+ 9C6+YIm044Ag6A1P3U+ah6RzaZ1pHtpCdBGpNLcLCZGNY8KvhcFAhF9mq21LNAPbcp
+ eLuIxy6y3CJ6w==
+Message-ID: <sashiko-outbox-252839@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
+ for head timing readback
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206201457.19052-2-muniquefeitoz4@gmail.com>
+References: <20261206180008.3847-1-muniquefeitoz4@gmail.com>
+ <20261206201457.19052-1-muniquefeitoz4@gmail.com>
+ <20261206201457.19052-2-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 20:35:42 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,194 +50,152 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hook up DRM_MODE_BLEND_PREMULTI alongside DRM_MODE_BLEND_COVERAGE on
-dispnv50 cursor planes across NV50, G82, GF119, GK104, GV100+ and
-GB202+ heads.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/nouveau: gv100_head_state()/gb202_head_state() omit
+  PIXEL_DEPTH cases
+- [Low] drm/nouveau: transient depth_valid=3Dtrue write races on shared
+  head->arm
+--
 
-Also fix GV100+ (headc37d_curs_set) and GB202+ (headca7d_curs_set),
-which previously hard-coded K1 (premultiplied) cursor color factor
-selection even though only DRM_MODE_BLEND_COVERAGE was advertised.
+commit 88f569234d8c722df4ddbdfc2c9d27a17d2e0aa0
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- drivers/gpu/drm/nouveau/dispnv50/atom.h     |  1 +
- drivers/gpu/drm/nouveau/dispnv50/curs507a.c | 15 +++++++++++++--
- drivers/gpu/drm/nouveau/dispnv50/head507d.c |  5 ++++-
- drivers/gpu/drm/nouveau/dispnv50/head827d.c |  5 ++++-
- drivers/gpu/drm/nouveau/dispnv50/head907d.c |  5 ++++-
- drivers/gpu/drm/nouveau/dispnv50/head917d.c |  5 ++++-
- drivers/gpu/drm/nouveau/dispnv50/headc37d.c |  7 +++++--
- drivers/gpu/drm/nouveau/dispnv50/headca7d.c |  7 +++++--
- 8 files changed, 40 insertions(+), 10 deletions(-)
+drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/atom.h b/drivers/gpu/drm/nouveau/dispnv50/atom.h
-index c34a42ea9ac470..130f74be5ac24a 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/atom.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/atom.h
-@@ -86,6 +86,7 @@ struct nv50_head_atom {
- 		u64 offset:40;
- 		u8  layout:2;
- 		u8  format:8;
-+		bool premulti:1;
- 	} curs;
- 
- 	struct {
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/curs507a.c b/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
-index 5f2ff40388e7f6..bc388b93b45e35 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/curs507a.c
-@@ -151,6 +151,17 @@ curs507a_acquire(struct nv50_wndw *wndw, struct nv50_wndw_atom *asyw,
- 		return ret;
- 	}
- 
-+	switch (asyw->state.pixel_blend_mode) {
-+	case DRM_MODE_BLEND_PREMULTI:
-+		asyh->curs.premulti = true;
-+		break;
-+	case DRM_MODE_BLEND_COVERAGE:
-+		asyh->curs.premulti = false;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
- 	return 0;
- }
- 
-@@ -165,8 +176,8 @@ curs507a_wndw = {
- 	.acquire = curs507a_acquire,
- 	.release = curs507a_release,
- 	.prepare = curs507a_prepare,
--	// TODO: Cursors also support premulti, but we haven't hooked it up anywhere yet.
--	.blend_modes = BIT(DRM_MODE_BLEND_COVERAGE),
-+	.blend_modes = BIT(DRM_MODE_BLEND_PREMULTI) |
-+		       BIT(DRM_MODE_BLEND_COVERAGE),
- };
- 
- int
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head507d.c b/drivers/gpu/drm/nouveau/dispnv50/head507d.c
-index 7fa1e0279d7df3..2e005eb8571d4e 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head507d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head507d.c
-@@ -152,7 +152,10 @@ head507d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
- 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
- 		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
--		  NVDEF(NV507D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND) |
-+		  NVVAL(NV507D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
-+			asyh->curs.premulti ?
-+			NV507D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
-+			NV507D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND) |
- 		  NVDEF(NV507D, HEAD_SET_CONTROL_CURSOR, SUB_OWNER, NONE),
- 
- 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head827d.c b/drivers/gpu/drm/nouveau/dispnv50/head827d.c
-index 1545d576fe9c69..482f46b2cd7d45 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head827d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head827d.c
-@@ -61,7 +61,10 @@ head827d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
- 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
- 		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
--		  NVDEF(NV827D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND) |
-+		  NVVAL(NV827D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
-+			asyh->curs.premulti ?
-+			NV827D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
-+			NV827D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND) |
- 		  NVDEF(NV827D, HEAD_SET_CONTROL_CURSOR, SUB_OWNER, NONE),
- 
- 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head907d.c b/drivers/gpu/drm/nouveau/dispnv50/head907d.c
-index 6c9e0438e55c35..52be00ed6fc67b 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head907d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head907d.c
-@@ -184,7 +184,10 @@ head907d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
- 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
- 		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
--		  NVDEF(NV907D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND),
-+		  NVVAL(NV907D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
-+			asyh->curs.premulti ?
-+			NV907D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
-+			NV907D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND),
- 
- 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head917d.c b/drivers/gpu/drm/nouveau/dispnv50/head917d.c
-index 2d9aee0505100d..3fc917dab5241e 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head917d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head917d.c
-@@ -91,7 +91,10 @@ head917d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, SIZE, asyh->curs.layout) |
- 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_X, 0) |
- 		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, HOT_SPOT_Y, 0) |
--		  NVDEF(NV917D, HEAD_SET_CONTROL_CURSOR, COMPOSITION, ALPHA_BLEND),
-+		  NVVAL(NV917D, HEAD_SET_CONTROL_CURSOR, COMPOSITION,
-+			asyh->curs.premulti ?
-+			NV917D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_PREMULT_ALPHA_BLEND :
-+			NV917D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_ALPHA_BLEND),
- 
- 				HEAD_SET_OFFSET_CURSOR(i), asyh->curs.offset >> 8);
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/headc37d.c b/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
-index 2bcb3790fc10b0..0020c2df4e665c 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/headc37d.c
-@@ -123,6 +123,9 @@ int
- headc37d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct nvif_push *push = &nv50_disp(head->base.base.dev)->core->chan.push;
-+	const u32 factor = asyh->curs.premulti ?
-+		NVC37D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1 :
-+		NVC37D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1_TIMES_SRC;
- 	const int i = head->base.index;
- 	int ret;
- 
-@@ -139,8 +142,8 @@ headc37d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 
- 				HEAD_SET_CONTROL_CURSOR_COMPOSITION(i),
- 		  NVVAL(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, K1, 0xff) |
--		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
--								     K1) |
-+		  NVVAL(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
-+			factor) |
- 		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, VIEWPORT_COLOR_FACTOR_SELECT,
- 								     NEG_K1_TIMES_SRC) |
- 		  NVDEF(NVC37D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, MODE, BLEND));
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/headca7d.c b/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
-index 678cbc78ca9f07..c99ec5609699f6 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/headca7d.c
-@@ -134,6 +134,9 @@ headca7d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 	struct nvif_push *push = &head->disp->core->chan.push;
- 	const u32 curs_hi = upper_32_bits(asyh->curs.offset);
- 	const u32 curs_lo = lower_32_bits(asyh->curs.offset);
-+	const u32 factor = asyh->curs.premulti ?
-+		NVCA7D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1 :
-+		NVCA7D_HEAD_SET_CONTROL_CURSOR_COMPOSITION_CURSOR_COLOR_FACTOR_SELECT_K1_TIMES_SRC;
- 	const int i = head->base.index;
- 	int ret;
- 
-@@ -157,8 +160,8 @@ headca7d_curs_set(struct nv50_head *head, struct nv50_head_atom *asyh)
- 
- 				HEAD_SET_CONTROL_CURSOR_COMPOSITION(i),
- 		  NVVAL(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, K1, 0xff) |
--		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
--								     K1) |
-+		  NVVAL(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, CURSOR_COLOR_FACTOR_SELECT,
-+			factor) |
- 		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, VIEWPORT_COLOR_FACTOR_SELECT,
- 								     NEG_K1_TIMES_SRC) |
- 		  NVDEF(NVCA7D, HEAD_SET_CONTROL_CURSOR_COMPOSITION, MODE, BLEND));
--- 
-2.56.1
+This commit adds the NVIF_HEAD_V0_STATE method and nvif_head_state() to
+expose hardware head timings, pixel clock, scanout structure, sync
+polarities, and output pixel depth from nvkm_head_func.state() to the
+DRM layer.
 
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/g=
+pu/drm/nouveau/nvkm/engine/disp/gb202.c
+> index d0360610f9fad..75a1f97ca990f 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+
+[ ... ]
+
+> @@ -106,20 +107,39 @@ gb202_head_state(struct nvkm_head *head, struct nvk=
+m_head_state *state)
+
+[ ... ]
+
+>  	data =3D nvkm_rd32(device, 0x682004 + hoff);
+> +	state->or.sync_valid =3D true;
+> +	state->or.nhsync =3D !!(data & 0x00000004);
+> +	state->or.nvsync =3D !!(data & 0x00000008);
+> +	state->or.depth_valid =3D true;
+>  	switch ((data & 0x000000f0) >> 4) {
+> -	case 5: state->or.depth =3D 30; break;
+> -	case 4: state->or.depth =3D 24; break;
+> -	case 1: state->or.depth =3D 18; break;
+> +	case 5:
+> +		state->or.depth =3D 30;
+> +		break;
+> +	case 4:
+> +	case 3:
+> +		state->or.depth =3D 24;
+> +		break;
+> +	case 2:
+> +		state->or.depth =3D 20;
+> +		break;
+> +	case 1:
+> +		state->or.depth =3D 18;
+> +		break;
+> +	case 0:
+> +		state->or.depth =3D 16;
+> +		break;
+>  	default:
+>  		state->or.depth =3D 18;
+> -		WARN_ON(1);
+> +		state->or.depth_valid =3D false;
+>  		break;
+>  	}
+>  }
+
+[Severity: Medium]
+Should gb202_head_state() and gv100_head_state() also decode the pixel
+depth encodings above 5?
+
+While gf119_head_state() decodes all encodings through 48 bpp, both
+gv100_head_state() and gb202_head_state() stop at case 5 (30 bpp).
+The class headers clc37d.h and clc57d.h define 6 (32 bpp), 7 (36 bpp),
+and 8 (48 bpp), and clca7d.h adds 9 (16 bpp) and 10 (18 bpp).
+
+When firmware scans out a mode using one of those encodings, such as
+12 bpc (36 bpp), the switch falls into default and leaves depth_valid
+false and depth at 18.  nvif_head_state() then reports depth 0 (unknown)
+instead of the active depth, and non-GSP supervisor code in
+nv50_disp_super_2_2_dp() computes DP link parameters with 18 bpp.
+
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c b/drivers/g=
+pu/drm/nouveau/nvkm/engine/disp/gf119.c
+> index 83a1323600ae7..ab83901495e3b 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gf119.c
+
+[ ... ]
+
+> @@ -438,17 +439,50 @@ gf119_head_state(struct nvkm_head *head, struct nvk=
+m_head_state *state)
+
+[ ... ]
+
+>  	data =3D nvkm_rd32(device, 0x640404 + hoff);
+> +	state->or.sync_valid =3D true;
+> +	state->or.nhsync =3D !!(data & 0x00000008);
+> +	state->or.nvsync =3D !!(data & 0x00000010);
+> +	state->or.depth_valid =3D true;
+>  	switch ((data & 0x000003c0) >> 6) {
+
+[ ... ]
+
+> +	case 0: /* PIXEL_DEPTH_DEFAULT */
+>  	default:
+>  		state->or.depth =3D 18;
+> -		WARN_ON(1);
+> +		state->or.depth_valid =3D false;
+>  		break;
+>  	}
+>  }
+
+[Severity: Low]
+Can writing state->or.depth_valid twice here cause a KCSAN data race on
+head->arm?
+
+On non-GSP GF119..GP10x and GV100 GPUs, nvkm_uhead_mthd_scanoutpos()
+(under dev->vblank_time_lock) and nv50_disp_super_1() (on disp->super.wq
+under disp->super.mutex) can call head->func->state(head, &head->arm)
+concurrently.  On a head using pixel depth 0 (for example, an LVDS
+panel), both CPUs toggle head->arm.or.depth_valid between true and
+false:
+
+CPU0                                  CPU1
+nvkm_uhead_mthd_scanoutpos()          nv50_disp_super_1()
+  gf119_head_state(head, &head->arm)    gf119_head_state(head, &head->arm)
+    state->or.depth_valid =3D true;
+    state->or.depth_valid =3D false;
+                                          state->or.depth_valid =3D true;
+                                          <-- data race
+                                          state->or.depth_valid =3D false;
+
+No runtime path currently reads head->arm.or.depth_valid, so this only
+produces a KCSAN splat, not functional corruption.  Computing
+depth_valid in a local variable and writing it once, as done for
+state->hz, avoids the race here as well as in gv100_head_state() and
+gb202_head_state().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206201457.1905=
+2-1-muniquefeitoz4@gmail.com?part=3D1
