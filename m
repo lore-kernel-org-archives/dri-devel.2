@@ -2,84 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290C3606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC42606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDNR7EVR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgUXEsFZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 702E310E8CF;
-	Sun,  6 Dec 2026 08:32:06 +0000 (UTC)
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
- [74.125.82.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81B2B10E8C5
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:31:59 +0000 (UTC)
-Received: by mail-dy1-f175.google.com with SMTP id
- 5a478bee46e88-3869f03af6aso2866753eec.1
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:31:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796545919; x=1797150719; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=aADMYOo+KGHRU0GFjR4bkeK6/VG+tDxbLGlQFctDY8Y=;
- b=kDNR7EVRU/WyGwiAK0G/IJk2O76QXnW70N1bZXX7S5YBHcOyRBqmHRVWUmlK+fdwG5
- 7FYNVuE0rYrGcl1GYwEpw8Y+os4RqtfPrJXgpqljbMdvMMp9JF6S2TLjBVOhYBTLWlyG
- vUpobr9yxh6gHG5hzKfcWFNF3SNN9ENktsiN5ney8I/vCVguXe5ZUM496TRr7QIz61Az
- Ujjv8vo/4847GYLUQVw6W0iG9TNf6N54u7B9e1tgYyzu5nqvVL9cs7V1GpVc1eHy0Z6T
- nKpkcySc1hBu/RQq34g7k6IVv4JXJh1SYGtmDGNRgh1wWGtnBRO6gfQqO/m1k/y95/MP
- d02A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796545919; x=1797150719;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=aADMYOo+KGHRU0GFjR4bkeK6/VG+tDxbLGlQFctDY8Y=;
- b=K7rpCbXT68R0hafrbKTvF0cBCoHNGZBMc0JKJDeVhnaVPMPAEsVQEcHTDqXLTGKJGK
- gKia6CSDntN1cxZIuCgF3P/F/Nqd6AcUD/5qSC97Es/q0Ryye/Y+QOpx2aFY1I98Kljf
- E34m10LwhM6zYmw7Ol4nyGXQUGKEdjDNKm0zaT5gUKEwv81G3s61WZF4lkjPbJwwJdBE
- sHoEDplG25l4amMmqKVPDY31N/PYNxSPYsd+CTwLjuu9xHINrOrqQTUKSfiqTAa0uC7c
- 1vS+vdv7sA4frnDDBVFDmUseJepfRHDGcr6O4DSGBppnTL5OqyMU8FP+k1mE6xv9nxHC
- pteQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHPCAK8CVjbf22jotPeMSlIr+WQk6iAhL0MqyR7UzIJaCy1+Samsi1VrP2BSPz+pDK86V7WDhsAAE4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFu9qswfVr1AorvQJly9APfPbz6Q0ByIHon1sZdVvxnHy+FwRND
- RcEW5PJFSWr23/Qki4cjMl5PkYpgyofiVrHmKCU4Q8oFHF5DpdcJoFn1
-X-Gm-Gg: AZFdTZf6kanYKhhPRxk+bZhQ4l3n39nQmdIbyCxUS9FfifsZDcSJlMd3Eu7eEyb+7w8
- 5PM12xD/av+iQztVd8FSaFdFR6D2vhh2+4aCA82JDWBQGThDysZjUhlGp543nlRyQRcPc+/YNtT
- FkjS5D83cnCvw2X3+k/XTFIrVTzqPPI4UVuXhI0JlB5j8kYpQAwzz3Dp1NkWtVsulbh3c71dtE/
- kkEEdvLfO9Y4Kl5wnDxnoN4rPHsgeimudLyyf/gXT7Azqk30zY0HOc60V6/Kn8Qydk6mPM3LSiO
- mdx+JH5kKXirdm9TgxZwDZ/7QsIsUhGDCf/z2YMPJKr/b8cxDBJ8wlWBQf5wugdNKKuPN3Sihkw
- hNxm0eu87OAhEmfm9QCGrjrnx6qFtqmPZ17YHu0IU/QJ058RLcFrNncwEn3ybrRbXLRM1Js1bDz
- 0EwWKrHEtbdr9y3LR7LpV0pwWocrHhCZpykI5wra6RkgMGRtDqxKbnPNYGvHJ6Ky23Qhns4vDub
- eq7D9JufEDhdWiuZQEeE5OcnHteZu/uJY/qhVj3RwTkASW/EHZwJhfIBKTt5oKZxReCPU7+jUTe
- PNbbuiZvGtFTxmuBYWPWQTGlrcu9XAGNKKWjxA==
-X-Received: by 2002:a05:7300:d516:b0:385:2ea8:aac7 with SMTP id
- 5a478bee46e88-38742dd6f90mr14928980eec.23.1796545918659; 
- Sun, 06 Dec 2026 00:31:58 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875226fa94sm26304932eec.29.2026.12.06.00.31.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 00:31:58 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v2 2/2] drm/nouveau/dispnv50: read back hardware mode timings
- on probe
-Date: Sun,  6 Dec 2026 05:31:34 -0300
-Message-ID: <20261206083134.6503-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206083134.6503-1-muniquefeitoz4@gmail.com>
-References: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
- <20261206083134.6503-1-muniquefeitoz4@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25D9B10E2AF;
+	Sun,  6 Dec 2026 08:32:28 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A32D410E2AF
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:32:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2848560E48;
+ Sun,  6 Dec 2026 08:32:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37881F0093B;
+ Sun,  6 Dec 2026 08:32:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796545940;
+ bh=XD1S+PBBytz23qf+idun6LMxdIVSZn0HJ6NNTwMsGKQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=KgUXEsFZrqQzsxcA5qblEniCL9K1+f1H7weZzTim8Dj0khy+5iD7vPDu9/DZzVVLB
+ lTEyl/LFyoOQwudshxMbCSjOXGgwfzfoU6zabubQXSa+2+6gFgulZZyiuAgxKhr+y0
+ gRcTSfycO5WNV0ZTdEaPmgShZLbFQQn+7CwTQSJ8+bsdHdxsNfzCbIHO579+gB+mGa
+ 9E7buELZZ+/2cWgdRodLFc0ng2jmnRIZZ+GAeQykSVHD/X+vPaoN54uFDsbKAOuYPG
+ EJiBRakqbYT3xYzh8/OykS7OqT4zFMIuMmLH3gY2z53p4XTJon18l1BCsiAgEWUWey
+ FHyWwVsd/jZcA==
+Message-ID: <sashiko-outbox-252282@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/4] drm/ms91xx: Add Kconfig and Makefile integration
+To: "Ho Jie Feng" <hjf3108@gmail.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206081017.109737-5-hjf3108@gmail.com>
+References: <20261206081017.109737-1-hjf3108@gmail.com>
+ <20261206081017.109737-5-hjf3108@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 08:32:20 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,96 +47,132 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-When inheriting an active firmware display output in
-nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
-adjusted_mode from the hardware head timings via nvif_head_state(),
-initialize timestamping constants, and enable vblank state.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/ms91xx: unguarded ms91xx_stop_io() races with
+  ms91xx_free_urbs()
+- [Medium] drm/ms91xx: permanent needs_reset wedge when queued USB reset
+  is skipped
+- [Low] drm/ms91xx: 16-bit address wraparound in ms91xx_read_edid()
+- [Low] drm/ms91xx: devm_mutex_init() destroys ctrl_lock before poll
+  teardown
+--
 
-This prevents non-modeset atomic commits (such as
-drm_mode_gamma_set_ioctl() from plymouthd) before the first modeset
-from seeing adjusted_mode.crtc_clock == 0 and triggering dotclock = 0
-errors, drm_vblank.c warnings, and vblank refcount mismatches.
+commit bf761b33975e3d3abcd32add39a97c77449ac585
+Author: Ho Jie Feng <hjf3108@gmail.com>
 
-Tested on NVIDIA GF108 (Fermi, dispnv50).
+drm/ms91xx: Add Kconfig and Makefile integration
 
-Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 45 +++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+This commit wires the MacroSilicon MS91xx USB display driver into the
+DRM Kconfig and Makefile and adds a MAINTAINERS entry.
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index e91130f93db670..671a77166abdd5 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -2685,6 +2685,50 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
- 		cancel_work_sync(&drm->hpd_work);
- }
- 
-+static void
-+nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh)
-+{
-+	struct drm_display_mode *mode = &armh->state.mode;
-+	struct nvif_head_state hw;
-+	u16 hsync_start, hsync_end, vsync_start, vsync_end;
-+	int ret;
-+
-+	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
-+	if (ret)
-+		return;
-+
-+	if (!hw.htotal || !hw.vtotal || !hw.hz ||
-+	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
-+	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= hw.vtotal)
-+		return;
-+
-+	hsync_start = hw.htotal - hw.hblanke - 1;
-+	hsync_end = hsync_start + hw.hsynce + 1;
-+	vsync_start = hw.vtotal - hw.vblanke - 1;
-+	vsync_end = vsync_start + hw.vsynce + 1;
-+
-+	if (hsync_end > hw.htotal || vsync_end > hw.vtotal)
-+		return;
-+
-+	mode->hdisplay = hw.hblanks - hw.hblanke;
-+	mode->hsync_start = hsync_start;
-+	mode->hsync_end = hsync_end;
-+	mode->htotal = hw.htotal;
-+
-+	mode->vdisplay = hw.vblanks - hw.vblanke;
-+	mode->vsync_start = vsync_start;
-+	mode->vsync_end = vsync_end;
-+	mode->vtotal = hw.vtotal;
-+
-+	mode->clock = DIV_ROUND_CLOSEST(hw.hz, 1000);
-+	mode->type = DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(mode);
-+	drm_mode_set_crtcinfo(mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
-+	drm_mode_copy(&armh->state.adjusted_mode, mode);
-+	drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
-+	drm_crtc_vblank_on(crtc);
-+}
-+
- static inline void
- nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 			      struct nouveau_encoder *outp)
-@@ -2751,6 +2795,7 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	armh->state.connector_mask = drm_connector_mask(conn);
- 	armh->state.active = true;
- 	armh->state.enable = true;
-+	nv50_head_read_hw_mode(crtc, armh);
- 	pm_runtime_get_noresume(dev->dev);
- 
- 	outp->crtc = crtc;
--- 
-2.56.1
+> diff --git a/drivers/gpu/drm/ms91xx/Makefile b/drivers/gpu/drm/ms91xx/Mak=
+efile
+> new file mode 100644
+> index 0000000000000..98dac2602c135
+> --- /dev/null
+> +++ b/drivers/gpu/drm/ms91xx/Makefile
+> @@ -0,0 +1,9 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +ms91xx-y :=3D \
+> +	ms91xx_registers.o \
+> +	ms91xx_connector.o \
 
+[Severity: Low]
+Can ms91xx_read_edid() in ms91xx_connector.c wrap the 16-bit register
+address when reading extended EDID blocks?
+
+_drm_do_get_edid() can pass block indices up to 255, and
+ms91xx_read_edid() computes u16 address =3D MS91XX_REG_EDID_BASE +
+block * EDID_LENGTH + i with no bounds check.  With MS91XX_REG_EDID_BASE
+at 0xc000 and EDID_LENGTH at 128, block >=3D 128 wraps past 0xffff to
+0x0000 and reads unrelated low device registers as EDID data instead of
+returning an error.  Should ms91xx_read_edid() check the range before
+the loop?
+
+> +	ms91xx_transfer.o \
+
+[Severity: Medium]
+Can ms91xx->needs_reset in ms91xx_transfer.c permanently disable display
+updates if the queued USB reset is skipped?
+
+ms91xx_reset() sets needs_reset to 1 and calls usb_queue_reset_device(),
+relying on unbind and rebind to clear needs_reset in ms91xx_usb_probe().
+However, __usb_queue_reset_device() silently skips usb_reset_device()
+when usb_lock_device_for_reset() fails with -EBUSY or -EHOSTUNREACH:
+
+drivers/usb/core/message.c:__usb_queue_reset_device() {
+    ...
+	rc =3D usb_lock_device_for_reset(udev, iface);
+	if (rc >=3D 0) {
+		usb_reset_device(udev);
+		usb_unlock_device(udev);
+	}
+    ...
+}
+
+If a bulk transfer error or timeout happens while ms91xx_usb_suspend()
+holds the USB device lock waiting in drm_mode_config_helper_suspend(),
+the queued reset is dropped without unbinding the driver.  On resume,
+ms91xx_usb_resume() does not clear or re-queue needs_reset, so every
+later ms91xx_get_next_urb() returns -EIO until the adapter is physically
+replugged.
+
+> +	ms91xx_drv.o
+
+[Severity: High]
+Can ms91xx_stop_io() race with ms91xx_free_urbs() on USB disconnect and
+trigger a use-after-free on struct urb?
+
+drm_ioctl_kernel() only checks drm_dev_is_unplugged() without entering
+drm_dev_enter(), so drm_dev_unplug() does not wait for an in-flight
+DRM_IOCTL_MODE_ATOMIC or DRM_IOCTL_MODE_SETCRTC call.  Neither
+ms91xx_crtc_atomic_enable() nor ms91xx_crtc_atomic_disable() in
+ms91xx_drv.c guards ms91xx_stop_io() with drm_dev_enter():
+
+CPU0 (modeset ioctl)                 CPU1 (USB disconnect)
+drm_ioctl_kernel()
+  drm_dev_is_unplugged() =3D=3D false
+                                     ms91xx_usb_disconnect()
+                                       drm_dev_unplug()
+                                       drm_atomic_helper_shutdown()
+  drm_atomic_commit()
+    ms91xx_crtc_atomic_enable()
+      ms91xx_stop_io()
+                                       ms91xx_free_urbs()
+                                         usb_free_urb(transfers[i].urb)
+        usb_kill_urb(urb)  <-- use-after-free
+
+Once drm_atomic_helper_shutdown() releases the modeset locks, the
+in-flight commit can run ms91xx_stop_io() while ms91xx_free_urbs() frees
+transfers[i].urb.  Guarding the CRTC atomic enable and disable callbacks
+with drm_dev_enter() and drm_dev_exit() would ensure drm_dev_unplug()
+drains them before ms91xx_free_urbs() runs.
+
+[Severity: Low]
+Can devm_mutex_init() in ms91xx_usb_probe() destroy ms91xx->ctrl_lock
+before drmm_kms_helper_poll_init() tears down output_poll_work?
+
+devm_mutex_init() is registered on interface->dev after
+devm_drm_dev_alloc(), so on a drm_dev_register() failure devres LIFO
+unwinding calls mutex_destroy(&ms91xx->ctrl_lock) before
+devm_drm_dev_init_release() runs drm_kms_helper_poll_fini().  Under
+CONFIG_DEBUG_MUTEXES, output_poll_work can run ms91xx_detect() ->
+ms91xx_read_byte() and lock ctrl_lock after it is destroyed.  Using
+drmm_mutex_init(&ms91xx->drm, &ms91xx->ctrl_lock) would ensure poll
+teardown finishes first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206081017.1097=
+37-1-hjf3108@gmail.com?part=3D4
