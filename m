@@ -2,136 +2,144 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5531F606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 10:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6C0606A336
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 10:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QUvSyh07;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QTrnz3dJ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ooRYNT3v;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gLjGrLjH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0A9610E19F;
-	Sun,  6 Dec 2026 10:18:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 81CCF10E0EE;
+	Sun,  6 Dec 2026 10:25:37 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 402DE10E434
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 10:18:39 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F60410E212
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 10:25:26 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B66aFfV4079890
- for <dri-devel@lists.freedesktop.org>; Sun, 6 Dec 2026 10:18:38 GMT
+ 6B6ALTpG4151568
+ for <dri-devel@lists.freedesktop.org>; Sun, 6 Dec 2026 10:25:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=q2rjH0/FZNh+LnP0n7DLX4yD
- TJC2HMlOJ1Q/fptrOqM=; b=QUvSyh070mxVZj3D+clJfkNTqcNSz8NezyYGJfL8
- AfwpOOeQAglYZvNC4E2NFvDskunTvuhCZDJNb4CJoDwnAbS4w14tXLIOD48YgISd
- aZ8EfTYppWvD1SFBv6GSXqO2MkyXgXV3OKwtNaXeNDFoBH08gl4BgQznnlTjpPC5
- AsaMveJEHkE0Wq7kP8a14ancvgcx5UFshP7fJ0tUPYNSiv7sbj4Cqhcel1bKfEmm
- AabcLFxVEu1Q12dQAnVYgszH8NXcFMwoHH6hML9OGRxzu373X+Sm/HnLV9J8gdOf
- PgzhRydM8ewbhO3XxY7iGTl4k/qnb8Rf7UyF7/10v+IB+g==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpc3am8-1
+ :references:subject:to; s=qcppdkim1; bh=O7Tf34fw7TsOgdGgNfoHIlcp
+ k6+RFWUpQwvCzpasv8I=; b=ooRYNT3vmOmtx5mskXGPTecD4cb0iHUTX5kRm6rZ
+ PkcvYMvba6hvhiLVanAD9D3QWaD5Is48ivJ+dXGTbGeFaYs7koDc4xBb5qu70dKc
+ qpFzjELgK5Bfoo/6FjyFF4qEvbpbX9x/eB7XISWSrXqV0k1/xBYz5qeR48w3Q90m
+ MRuYoTyWdXXLNC0WVholmPDZmz2St8dO7N2CXevBbqKHLkK+gzg+qKTFhDE+3ovH
+ Izbm3sBhDlfhetf/t2v8etSinNi6oGqueyN6xIXdNiTiA59tjwHeA0ioRI8o6oAK
+ 8v+DDowzSdTugSMOLsrhZFLhhWaBKVtwzXqS6LQiTSEvoQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjtkb2a-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 10:18:38 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-94a37bdbae0so341866885a.0
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 02:18:38 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 10:25:25 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-93f20addba1so379298585a.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 02:25:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796552317; x=1797157117;
+ d=oss.qualcomm.com; s=google; t=1796552723; x=1797157523;
  darn=lists.freedesktop.org; 
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=q2rjH0/FZNh+LnP0n7DLX4yDTJC2HMlOJ1Q/fptrOqM=;
- b=QTrnz3dJp4/ZKnX5lJx770v7SZLhN5E+Ff0po21GqsEURH8q93CKakW3SELlzg9M4v
- nu0EO2a+kYKe+6Gm72kNR5pc04QlihkWcDrDi2OH408pgeHxiwWBEiOmOJC35bftt8LD
- /g8KjoI8tGh/60uNQYDEwodSuVOSKQ3O9yuKr0os8aRvyzAK3qU98nTvQkt0FqzjGfT2
- /w0SkNXWG7QPyjUb9H7c/LwsvFGEDfYu+2qMbOOLbvxTiOuu/Br2rKkmgRqmTsNfHqaM
- TexHe2cFzlqqAP/XtUgTX9fYC1VpdpMc45dZLUdw1GKrRvzCZKj6Nukwd57rTojT96ce
- 5qFQ==
+ bh=O7Tf34fw7TsOgdGgNfoHIlcpk6+RFWUpQwvCzpasv8I=;
+ b=gLjGrLjHRPCdi7B7fwetWK+AF4oVT/DgKfp/F2PhiCsadXFrTs9nubNZ4VBGvQX5pv
+ 6nvXe56M1HGxkBoqEhIBV6VIN1kmrenZzsekW0M78wARipQpMLIIEvj0awXVOa9aSkgY
+ Z2VJpkDdTce6C+/yUPachHzRPQebaHbiobOKh+K3wpnNdw7u4RI+fBba1cT28Z05YsBx
+ dJ3Z+isld57gUt7393Xs6BJY7W3G9YtdGy9l6q67iYu4yqBNNtUJ6AvPSZmsDJ02/L0e
+ UH3wwsQz1J/VdSTvnvytW0X2OKmVcgx3x/0JNvejxNw1Wq9jsH/hUWg/2KDCvysjtn8L
+ HkBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796552317; x=1797157117;
+ d=1e100.net; s=20260707; t=1796552723; x=1797157523;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=q2rjH0/FZNh+LnP0n7DLX4yDTJC2HMlOJ1Q/fptrOqM=;
- b=nEi4tonHNhY9FDKl59Xp4LT3aOEbAjziKYfaRspy5viyoj2Uh0vcsn5cMPbAxyW2cD
- kmybmkdekRwB5tBDKa69Ke+lA3Cv6BjB3tgV0vtqSyH4eXlYkLl5nV6DfN+i6nUENa8a
- BAsURY0m4t3G1G8UxJYrQE/q56e60phAfWOAYW7HX5jJeEFAD2XlW7k5SV2Ooqc0s2Lq
- jsvbAiTDp6Ezzm/3EWcCx5TkUb/SA9CNPYKExo6FUJWBwprPduF9b57/bPkHkjEwjjoP
- /UjdyuQa2lTf70oYciiD3GkPRagYwGWMd86my3eSqowFUmoKJEVxVkoPfY3VaU69+5z8
- NKKg==
+ bh=O7Tf34fw7TsOgdGgNfoHIlcpk6+RFWUpQwvCzpasv8I=;
+ b=X8aimsaRqf4lrVyn3Nf5fOF1KE67sPZ0I+u4M7I+/TOt17N4Zl8udpA9fZPRFTPBm0
+ uOKZhNP9RCUpvT4xvokj2KfFsrtBWuaBSY1P6r5WrssWpM8fh7rSK7pVSOzkhUwzDoA1
+ pOlnZnnWKYSWHwvORdVZjR6QWVHl/qWGwcNdp9qHB/kX8lv0EmZ+JA5nk6QqlmHA8pvs
+ IaNS4XQcWUSFTk90YB0Eha/9dUOPdB49DXzY+o8iygrpYJfHv4qSlIosxX2o7NPMA/QD
+ +TlzPklQ/IjPtbECYZuT4F2tkRm0wsEPiVSJmntJVhomeuAH8NKxxDRpHatQjqjDjkL9
+ EJvQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFUqVz1OxPTMvboR4xscgg6hqQ3yAM/TVUfWvKEY1zFUeCdv3p9wMCeNydzebKd2FnqnurRhpxciZE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/rVnAsFp+22mo25MrlsCD0OOt5qCJ58vUqlHrw3EOYsn+wpiX1
- KHBHHQCgstAywTVci3c5hbb2Lu5Qw++mw7yE3aOHB+AX7DjIsiuAuSy14wfW/P42oboqxvKMYEi
- gEmT9o3MG9cRSddwJrQkvlqcC6rkqNP5yF6GfSKkbOCksycoT8nHqzpdEp3u0NnG2k9ZMFns=
-X-Gm-Gg: AZFdTZfL7HKoBfgOA1CC4GRPRVx6E8PYFuLrMfcqGZnL6IDjYg+u2tCcxWTwJZB4gbd
- fA/q87Ht+/186mAwszZJW9Ai13gVgagbwV97TJRuQ4xtGQSOS/qL7tj6K4FVKqrKsJEc1Lw3XQ5
- e9YSjOQSJ/Fj9lhiX6Qp1rH1f2bKrsi+MdRxkF26WXZU06KvTQxfHr8nBKtFe9QXFEKWJP2+0Fp
- FbBSqLzq2ISojKtfmPXk2Acl9OZEQE1Cg+joFCbs+Uf7vwd+0PfT+O6c+TFjLcOxp8wX+rNxawx
- v1RlFLm6phzk5hHsW2Ivfm2FjHw6D4MZjGCyzKy3hzb/GQJKDyRvwcCwokoBVsx7Yje2vHwoBrW
- E/gwl2EfWNteIn1dCg7qLCZUBDD0h3zUaNMusNBjQHOMurvaNACPHz4dWXnALRJMAM++qlqlfM7
- lr84A849QbjWORbmaoJvzCPxw3sxWKf9KCIY9wIj0T0voyfszxovZAnck8zmAl
-X-Received: by 2002:a05:620a:404b:b0:949:5c62:e774 with SMTP id
- af79cd13be357-94a827e2a6fmr1099822485a.24.1796552317588; 
- Sun, 06 Dec 2026 02:18:37 -0800 (PST)
-X-Received: by 2002:a05:620a:404b:b0:949:5c62:e774 with SMTP id
- af79cd13be357-94a827e2a6fmr1099820585a.24.1796552317125; 
- Sun, 06 Dec 2026 02:18:37 -0800 (PST)
+ AL+hErHXqrlU1ogs5ItL+lbdNuQufB+rRq7UhC6a2fm7/nwPXoHZilz8TsYtSMwbckQmCeueMuX5+ErNnu8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/4L40uEP1/OGrp386lRMVb4ZoWRaOXRghi6XgozqxO3012cYA4
+ j1h6/6gjz6HNnd41Nt4wtyruKKc1D73ILEwTW+wYnAOZGjZd9FJDe6HFfx305E1KMANxEfJXmVw
+ YIb/KY877Lj+CCWACCZg36SCe2WqiHLwajwjK1hW1riVbiQ+gQ/K0hmihW3wluQyU0cbHHVUrsZ
+ dT1Xw=
+X-Gm-Gg: AZFdTZf4W+fwfdtbIuyhlO6k5lE5A2Pse7xQ9Hd6vzl+cLqJI3FXt97gn4MvCFUbn4s
+ abvqgWJQ7vtb9UJ2qZ6zjx08H36YQ6/h45p8FMKcGnAWaP8HckOJsn0/dIUdNI+rdzjL1r3wkpG
+ 7n5HvxDko6Hl0xBhZXiIhNOYKysIlcvSGfqva7Ckk0Z99WPDrLRCBLju1a2/BSSGsA9TWWCD/QD
+ ZTIJ75BgBFsQcuAilik1hNuP/rZ4KFaNMckzeQvsXmTIdDb3BG6V5JhJr8BjlZUFPraeuJA3c8O
+ /zZbjRNA/XwFvPEg7+OWkaG0cO2XyykRXxKB6F9+y7/lIPysKZJWJRfMW2xp3tbsf2qk2RqgdVo
+ yF+PsPXPk2o0K/0bIXjCrS0QCLdNvU1U+h6asRB+HkjDnSusa5gcl0gW4iHn0yPRIEFueHYwKbN
+ EKeQLoCeQN8UuIBYZGPQWGFg4vsjpcrfuKUaglgXjsDVIfqtltS77yYFv3wndu
+X-Received: by 2002:a05:620a:4405:b0:949:7759:7fa7 with SMTP id
+ af79cd13be357-94a82ddad0emr1142041485a.59.1796552723417; 
+ Sun, 06 Dec 2026 02:25:23 -0800 (PST)
+X-Received: by 2002:a05:620a:4405:b0:949:7759:7fa7 with SMTP id
+ af79cd13be357-94a82ddad0emr1142038785a.59.1796552722955; 
+ Sun, 06 Dec 2026 02:25:22 -0800 (PST)
 Received: from umbar.lan
  (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
  [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
  by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3b01e08ec4dsm7944401fa.26.2026.12.06.02.18.35
+ 2adb3069b0e04-5c3913ab16asm1099610e87.28.2026.12.06.02.25.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 02:18:35 -0800 (PST)
-Date: Sun, 6 Dec 2026 12:18:34 +0200
+ Sun, 06 Dec 2026 02:25:21 -0800 (PST)
+Date: Sun, 6 Dec 2026 12:25:19 +0200
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
+To: Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Abhinav Kumar <abhinav.kumar@linux.dev>,
  Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
  Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-Subject: Re: [PATCH] drm/msm: serialize cross-CRTC SSPP reassignment to fix
- underrun
-Message-ID: <olmmymskjsi6cvbkxqdrhap4oyz7cae7mnq6ivsm4dkixtiiqp@4ro4bbzoacxa>
-References: <20261201-underrun-fix-v1-1-23af33abd2d7@oss.qualcomm.com>
+ Stephan Gerhold <stephan@gerhold.net>,
+ Michael Srba <Michael.Srba@seznam.cz>, dri-devel@lists.freedesktop.org,
+ linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/5] drm/msm/dsi: implement transfer_batch using
+ multi-packet CMD DMA
+Message-ID: <3ygu7u2zgjay2srj7o672umfa5fvrdjg4uipnfzl7clfntw3qh@ssa644f3pmhv>
+References: <20261129130026.581466-1-vlwwwwww@gmail.com>
+ <20261129130026.581466-3-vlwwwwww@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-underrun-fix-v1-1-23af33abd2d7@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX744cvaC+aIvx
- D8Td0hja5fVDyl92rsYNFpzoJUO2KNxOFmmPAuF0Wl6UfhySdp8uL+8a6O6gVkjFIYPm1jt3k3E
- 8WIQQ7nRtt5SuEEaNOaOYiksUbLdddc=
-X-Proofpoint-ORIG-GUID: j9VE72ArQoOIPQAFnm1zp_NLzr5KgRRa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX+nkEG7qeqjzt
- a8jA7FC11sAwhuP4tu4ANmARIzBs+Ei8hJO7/BWVBGdo+90HmYN5+mKWufkFp64iIMWkhXgLHfh
- rAlNpsyGX/VrjzL0fCWvRsCRUw6JchTrpCVtkK18plqbw55vFnoUIVVlfZa4wNkxq4j71G+i//7
- VqKoiLwMx49EBvqbmxzJ5uCrjghnjDZjFhERs7NFlO3Ibx8xv0m5oi2qmY5SzLbkgcPNN3rGCjY
- HDJW9l4BETkdhNAqOw/s5aFMVT5Z3zbFOnjycxz8Lf/CQRuVOLuHE0BSa2LULlsuQVDi2uYmwQ+
- RRVgP1CZMCspPHr2c2gUubTv4Tju5ulqXD2OcSmeoxO19NIpX7UUTatENUhV6HR61/BVRyxyeDk
- yFc1svFuGW23kPtRSXLLhovX2foeEVk0kE6QXHofz7xkrToJbFOTXaoHEp7sL/hd4S9KhYaRo1R
- Gv/Rn16p3L7D0X0znQw==
-X-Proofpoint-GUID: j9VE72ArQoOIPQAFnm1zp_NLzr5KgRRa
-X-Authority-Analysis: v=2.4 cv=BI8mP1QG c=1 sm=1 tr=0 ts=6b15367e cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+In-Reply-To: <20261129130026.581466-3-vlwwwwww@gmail.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNCBTYWx0ZWRfX1Z/kRsPNNeJv
+ itsYuD9a0MqSmI4EsyL6Ft9Qtnd4AhqGhkWN6cT5GNNZXcwAajsKKndA5iwqQ9BT42ecIeJzSAz
+ A/DMlE++ozfpLD8gYk21PridlNMZxr3x5YNmEXSmdVSp/HhBSaP5HOdzC4OXXMO3a4JVuBW6Mrm
+ hmGfDL0QAGQUfue/byl1Qij7QY85NDFTSwn9fgxxYie9fkRGzuZvCuIiSU87LfhR0f93hZARcWi
+ Ie1ntfHUxx7VqxhU9nnHxhFwQM96Lvv6VECpuj9BsS32PdtE3yZag0RuQ0g4LZu9LEQ9Sv9TWW8
+ UowvUkkT3fBB8woksWVH3DOtx5zaVRd17Cl8T/UrCxBgcRy3x+dzXW+rzMFJFAD0a0rfPTKqjOD
+ QjRWuFNQ2nPQ+xl01fhHcu2vw+F6Ho2BsYoIqxG8v6HuB9VIqwJtfkL0QuM9d3eVb6I5E7VEVEV
+ OsuHI+ytKDcmFgE9EiA==
+X-Proofpoint-GUID: 0tDcYrS2KAPXYVlrpPFVHNWNeYSOlYdf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNCBTYWx0ZWRfX1FcQklUZn8iV
+ eJMfNpCpStU5LMLox3Buz8JitYyNc8Whqt1URBzeyWtBhYmqsR2Qo958/JLYI42TJj3xu2fKYj2
+ QBTy2fcOsWwsuBk0X1c+9R0vihJcvqI=
+X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b153815 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=1Rqv2cqeJ1aL2pPvLRcA:9
- a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=hD7W4M4gMzzrtrCYOTgA:9 a=CjuIK1q_8ugA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-ORIG-GUID: 0tDcYrS2KAPXYVlrpPFVHNWNeYSOlYdf
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_02,2026-12-03_04,2025-10-01_01
+ definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060033
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060034
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -143,43 +151,43 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 04:29:02PM +0530, Nabige Aala wrote:
-> SSPPs are shared hardware resources. When a virtual plane moves its SSPP
-> from one CRTC to another, the reassigning commit can take the async
-> (legacy cursor) path. On that path, hw_done and flip_done are signalled
-> before the hardware is actually programmed. The destination CRTC's next
-> commit then calls wait_flush(), which only guards its own CRTC mask and
-> is blind to the in-flight reassignment on the source CRTC. Both commits
-> end up racing to program the same SSPP, causing an underrun.
+On Sun, Nov 29, 2026 at 04:00:23PM +0300, Vladimir Bely wrote:
+> The MSM DSI command DMA engine natively supports chaining multiple
+> packets in a single DMA buffer by setting BIT(7) ("Last packet") only on
+> the final packet of the transfer.  Previously, each mipi_dsi_msg was
+> dispatched as its own DMA transfer, meaning every command in video mode
+> paid a full dsi_wait4video_eng_busy() cycle (~33 ms at 60 Hz) on DSI 6G
+> controllers without hardware DMA scheduling.
 > 
-> The standard per-CRTC locking cannot catch this because the two commits
-> operate on different CRTC masks, so the cross-CRTC handoff is invisible
-> to wait_flush().
+> For panels whose brightness updates require multiple DCS commands (such
+> as Samsung S6E88A0 AMOLED panels sending test-key, AOR, ELVSS, gamma,
+> latch, and test-key-off = 6 commands, 80 bytes total), a single
+> brightness change took ~200-230 ms (~4.5 updates/sec).
 > 
-> Fix this with two cooperating mechanisms:
+> Implement struct mipi_dsi_host_ops.transfer_batch() by packing
+> contiguous write-only messages that share the same LPM flag into a
+> single CMD DMA buffer (splitting cleanly if a chunk exceeds the BLLP or
+> TX buffer limit, and falling back to single-message transfer for reads
+> or empty messages).  Tested on Samsung Galaxy A3 (SM-A300F, MSM8916,
+> DSI 6G v1.3): backlight updates drop from ~200 ms to ~35 ms (~6x faster)
+> with all 6 commands sent atomically in a single VBLANK.
 > 
-> 1. Veto async when SSPP ownership changes: compare sspp_to_crtc_id[]
->    between old and new global state in a new can_do_async() hook. If any
->    SSPP has moved to a different CRTC, force the commit onto the
->    synchronous path so hw_done only fires after hardware is fully
->    programmed.
+> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+> ---
+>  drivers/gpu/drm/msm/dsi/dsi.h         |   4 +
+>  drivers/gpu/drm/msm/dsi/dsi_host.c    | 187 +++++++++++++++++++++++---
+>  drivers/gpu/drm/msm/dsi/dsi_manager.c |  40 ++++++
+>  3 files changed, 214 insertions(+), 17 deletions(-)
 > 
-> 2. Cross-CRTC barrier in prepare_commit: snapshot the drm_crtc_commit
->    handle for each affected CRTC into dpu_global_state->pending_commits[]
->    at commit setup time. On the next commit, drm_crtc_commit_wait() on
->    those handles blocks hardware programming until the prior
->    SSPP-reassigning commit has truly completed, regardless of which CRTCs
->    are involved.
 
-I think Sashiko correctly flagged issues with this patch, please take a
-look.
+Acked-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
 
 -- 
