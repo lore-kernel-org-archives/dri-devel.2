@@ -2,43 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E0E606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 03:26:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ED3606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 04:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjqUwzNV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUDODQ6t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE6ED10E0C7;
-	Sun,  6 Dec 2026 03:26:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D8FE410E0D0;
+	Sun,  6 Dec 2026 04:03:31 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2E5310E0C7
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 03:26:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E060A10E03E;
+ Sun,  6 Dec 2026 04:03:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 64849430A8;
- Sun,  6 Dec 2026 03:26:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1215A1F0093B;
- Sun,  6 Dec 2026 03:26:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 61C3142B00;
+ Sun,  6 Dec 2026 04:03:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288511F0092B;
+ Sun,  6 Dec 2026 04:03:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796527575;
- bh=wstxzyyAc7Xva441VsAIkGPGPSPelHyDZPZNcwYqP24=;
+ s=k20260515; t=1796529804;
+ bh=WCPQjgAZeNcCmNnoByzEozDG9W33FALoXkdw25E42oY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QjqUwzNV9BDx4794dctTZbMiLXR7PVgSHul5nrTy7NRTV9LwHzMgf6SiWGlsckWfs
- B6wEh6rShd0yGOffPHkEJLEK1fG95QcmoGrb4nxyE3MXu2Pn+Xh14HVpdx6MuOHH9z
- UbvOnswN6QKd+KeV6AjDca4+8v8N636MB6gqsit7ENUBiS7ByhlAo/E3CO8uT0wGs4
- U0Cyp7XHl16/W0PZsgyEzYKcFbQiUlBtUdBGqqRk0YhJOH67NS8JwfbuY8BLv4JPvG
- c4vo/3t99Keb+R/CezOBRE4mjNfUR/DxI4V0+ToM3ZqBA53VEtDATkVtAWnmxoBv8C
- 3knOnde5taZ9g==
-Message-ID: <sashiko-outbox-252125@kernel.org>
+ b=ZUDODQ6tEQRwXfRD0tN2pdsttujQrxiSZpe3bZquCoLWgodX0N0Lab6QWACoWsnJF
+ bmYbiCjla+btWv8Fyo2ZGKmXgVA8LSfbb+jYQrFG/aGkE8U/GSk6GD0GPSM1gH6Mce
+ KombWkkoSolvTKar5TC8wLxErAOeEENfZQ7BYE3hTY+tC0SSuyNJXupQceS+ycd546
+ pFeH0OcqzTp6ka5SQTTHyOm8xIbSeLtL0Od8A/zZ9ypWuCmY/nSNdOrmy2BmlTfll/
+ SJg2YLrYHMeATIcNW4Pn7Fr5RrQ8D56CKoSUY10sH2lzqWKK0Z5bfkbninHD29caHh
+ J9DixDH6qd1sw==
+Message-ID: <sashiko-outbox-252137@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] drm/rockchip: lvds: Add RK3128 support
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <matemolnar88@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
-References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
- <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+Subject: Re: [PATCH] drm/xe: Lock BO in xe_bo_dma_unmap_pinned()
+To: "Li Sheng" <wirsbf@gmail.com>, intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206034613.558542-1-wirsbf@gmail.com>
+References: <20261206034613.558542-1-wirsbf@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:26:14 +0000
+Date: Sun, 06 Dec 2026 04:03:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,93 +51,67 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/rockchip: Inno D-PHY left uncycled across RK3128 LVDS
-  disable/enable
-- [Low] drm/rockchip: unbalanced pm_runtime_put() on rk3128 LVDS enable
-  error
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/xe: stale xe_oa_quiesce_gt() comment and omitted caller in
+  commit log
 --
 
-commit 167c38fbb5c46d1d5b1e6afa49ade12ee926ef77
-Author: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+commit ea3e3665aedf57056b31951b4e309f08ebe463ae
+Author: Li Sheng <wirsbf@gmail.com>
 
-drm/rockchip: lvds: Add RK3128 support
+drm/xe: Lock BO in xe_bo_dma_unmap_pinned()
 
-This commit adds RK3126/RK3128 LVDS transmitter support to the Rockchip
-LVDS driver, configuring GRF_LVDS_CON0 in new encoder enable/disable
-callbacks and factoring D-PHY initialization out of px30_lvds_probe() into
-a shared helper.
+This commit acquires the BO reservation lock in xe_bo_dma_unmap_pinned()
+before reading ttm_bo->ttm and unmapping its scatter-gather table.
 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/r=
-ockchip/rockchip_lvds.c
-> index 231258974639a..a187e1caf3238 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
-> @@ -422,6 +422,43 @@ struct drm_encoder_helper_funcs px30_lvds_encoder_he=
-lper_funcs =3D {
-[ ... ]
-> +static void rk3128_lvds_encoder_enable(struct drm_encoder *encoder)
-> +{
-> +	struct rockchip_lvds *lvds =3D encoder_to_lvds(encoder);
-> +	int ret;
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index c89b39b503fe1..febfda24163db 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -1878,7 +1878,10 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
+>  int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+>  {
+>  	struct ttm_buffer_object *ttm_bo =3D &bo->ttm;
+> -	struct ttm_tt *tt =3D ttm_bo->ttm;
+> +	struct ttm_tt *tt;
 > +
-> +	ret =3D pm_runtime_resume_and_get(lvds->dev);
-> +	if (ret < 0) {
-> +		DRM_DEV_ERROR(lvds->dev, "failed to get pm runtime: %d\n", ret);
-> +		return;
-> +	}
+> +	xe_bo_lock(bo, false);
+> +	tt =3D ttm_bo->ttm;
+> =20
+>  	if (tt) {
+>  		struct xe_ttm_tt *xe_tt =3D container_of(tt, typeof(*xe_tt), ttm);
 
 [Severity: Low]
-Can this early return cause an unbalanced pm_runtime_put() in
-rk3128_lvds_encoder_disable()?
+Should this patch also update the comment in xe_oa_quiesce_gt()?
 
-Because drm_encoder_helper_funcs.enable is void, DRM still treats the
-encoder as enabled if pm_runtime_resume_and_get() fails (for example,
-via the dphy supplier in RK3128_PD_VIO).  The later disable then calls
-pm_runtime_put(lvds->dev), underflowing the runtime PM usage count.
+drivers/gpu/drm/xe/xe_oa.c:xe_oa_quiesce_gt() {
+	...
+		/*
+		 * The OA buffer stays pinned until the stream fd is released, an mmap ma=
+y still
+		 * hold a reference on it. Drop its DMA mapping now: the fd may be releas=
+ed, and
+		 * the BO unpinned, while xe_bo_pinned_fini() DMA-unmaps it without the B=
+O lock.
+		 */
+		xe_bo_dma_unmap_pinned(stream->oa_buffer.bo);
+	...
+}
 
-Tracking whether runtime PM was acquired on struct rockchip_lvds before
-calling pm_runtime_put() would avoid the imbalance.
+Once xe_bo_dma_unmap_pinned() takes xe_bo_lock(), xe_bo_pinned_fini() no
+longer DMA-unmaps the BO without the BO lock, which makes that comment
+stale and makes the early call worth re-evaluating or re-documenting.
 
-> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
-> +		     RK3128_LVDS_P2S_EN(1) | RK3128_LVDS_MODE_EN(1) |
-> +		     RK3128_LVDS_MSBSEL(1) | RK3128_LVDS_FORMAT(lvds->format));
-> +}
-> +
-> +static void rk3128_lvds_encoder_disable(struct drm_encoder *encoder)
-> +{
-> +	struct rockchip_lvds *lvds =3D encoder_to_lvds(encoder);
-> +
-> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
-> +		     RK3128_LVDS_P2S_EN(0) | RK3128_LVDS_MODE_EN(0));
-> +	pm_runtime_put(lvds->dev);
-> +}
-
-[Severity: High]
-Does leaving lvds->dphy uncycled across disable and enable break LVDS
-output after system suspend/resume?
-
-rockchip_lvds_dphy_init() calls phy_power_on(lvds->dphy) once at probe
-time, while rk3128_lvds_encoder_disable() and rk3128_lvds_encoder_enable()
-never call phy_power_off() or phy_power_on().  During system suspend,
-RK3128_PD_VIO is powered off and the Inno D-PHY loses its register state.
-
-Because inno_dsidphy_driver has no suspend/resume callbacks and
-rockchip_drm_sys_resume() relies on drm_mode_config_helper_resume() to
-re-enable the encoder, the D-PHY is never reinitialized on resume.
-It also keeps its PLL, clocks, and RK3128_PD_VIO active during DPMS off.
-
-Cycling phy_power_off()/phy_power_on() in disable/enable (while ensuring
-rockchip_lvds_unbind() does not disable an already-disabled encoder) would
-restore D-PHY state on resume and allow it to power down when blanked.
+The commit message also omits xe_oa_quiesce_gt() when listing the callers
+of xe_bo_dma_unmap_pinned().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-rk3128-lvd=
-s-v1-0-09543f8e1e9f@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206034613.5585=
+42-1-wirsbf@gmail.com?part=3D1
