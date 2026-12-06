@@ -2,87 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F10C606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85492606A32D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fISHlCKb
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yhCdo6pd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4FB4910FBCC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B97D910FBCF;
 	Tue,  8 Dec 2026 15:43:42 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C45D113227
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 00:51:31 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso10490895e9.2
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 16:51:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796431889; x=1797036689; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=0buDACAwFKs1enLXmCk6BOLtqHzil033Ys3VHq/xbU0=;
- b=fISHlCKbUBOtWvrGBpVZcjJJbFIrYQ5d+laGyN19jTVj7rvLEydYZHP5KwgwA64l5s
- BmKO42Ovlw8rCbxkaZDqFAC31IewCeZROkhZ92IaugDLZkWbsnbZQO6lcKTJdu17HQJc
- ftKNybV5yg0rHFj/i4xUwAA1Vsyo26dNv6FU9Dv8RoeMrgtQTh8WwUItcRiAx5LW+dJe
- 5NXglwYoTmZe6zgjPI/LIMKru6WyvKSasUFrNSIwg2emz4BM965XmkF26HotNfi5BJR1
- +kA+4Y0CKogXZgKrPPc8+LMqeWKX+ydZl+t5m8+6qIc4Vzv1a9MRrMsd5sC75xShYcRW
- pwuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796431889; x=1797036689;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0buDACAwFKs1enLXmCk6BOLtqHzil033Ys3VHq/xbU0=;
- b=qr4LlvxpEeRKVU+OHxGhNjJq9sUir3ZetHtom0mQrhL0Oi00eBpNuOu6SswMIlCPqq
- sWmqjRmuJMkbOax2Uds2R8KC5Q3mAsduchKVffPDHDD+oDHFHPqsd3aDtrl3JuJMLbq0
- fbG4c8nOK8E50OcfbkCIi8GV2g2RqsQhw9rEM9j9++K3W71vADYTUpY+3b+e9vVcVbG2
- F6moNlTpZHklMQW7l8/1I/jQgcBNMC8pjH67r8zHMwYwI401hE6xXmHj3+ckTc04+n8W
- 4MGMrjX/SdRG//Z3QSeMchKI5LxWB2z+/7zAUbPR9yedqo6C26MgRXsZigU1Z8L3jpGz
- hefw==
-X-Forwarded-Encrypted: i=1;
- AL+hErH1fdwK4zdpUZxAO5wWFxYatBLsyP5UNFdIGUIF9cIeBFZ3tfMa4+rdrEM74WoKqntO8/gvKErUCYg=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/vNJc7CFQZkIqrR1g7hWHy8oZo0azviUDnmWX53FF7I2xTL20u
- 8Hgu/HVLF+0ACEC63JrSqf3mo0oYGpRBWqJqvr5JS8ydYSKN68BHMDq0
-X-Gm-Gg: AZFdTZf23X+x7Vj+kCvZPVXs0/9BHfzrYoq+40yP7V5/cC7t3Qb6DNsTxIhZ29PnshM
- iGY0EAMCsfO90ncg4Q4w/VI4RI5hLLg2xiPdykYiQM6dgDLuf+DmEPcZSG+QtmiSrZMQej2K85y
- ObvQMr6abjWL3JlTVFqvNWtpzzlKB48uWWjZDqHZpsK6d1zSUm80RLrIAt7tvVZS47uHrD/8fUm
- iQfuUbjjrG5BkJGIv3prTk/6XPslN4FO7add3Nf6+1ALjtaPwMYKSQxwhe5cgfOgRGUEulgFffI
- ZSFuVckJ0HdtZQBWbUKXx3BzKDBBu1SzS/030MXuB3kOz1b7ul0v+BBOjHUijVJi9QViTYmzu47
- /GFbaACw2C61Za4qJx05RSs18DNhJrvrGLt+Yvzlbk64IKiaVz9ae9madyVLPcinfH38pONUR8O
- 06NEweCxNKNWXMmZAlcY/aDhOX4r5jbKJFpyrczN38RCVwixKw/F+hYlXkylEGqDrFsEA4ZBymQ
- tYlLbMNi2EABvkE46nnkoxhalow1RixFGbM7MhCKNvlGUlQqWPDaDIrzTg678h9MGcfqIqMDAYQ
- aCzfzYklijDIIra9ocVk4wcLoAwtyEjJtIACcrJKE2CpESUFLMpe4SlYllu4wfJvmksM6vHiCDL
- tZxt43NFNnscendjBayzeKWwLh9XgDiIOwWVSHTIxoajtv71WEwZorCmmhiRYf0JH63Zac3bgtB
- dq/WY=
-X-Received: by 2002:a05:600c:4714:b0:4bb:d8fc:22f9 with SMTP id
- 5b1f17b1804b1-4bbeb877146mr68792755e9.8.1796431889328; 
- Fri, 04 Dec 2026 16:51:29 -0800 (PST)
-Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 16:51:28 -0800 (PST)
-From: Luka Panio <lukapanio@gmail.com>
-To: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com
-Cc: pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, andreas@kemnade.info,
- dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
- devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Luka Panio <lukapanio@gmail.com>
-Subject: [PATCH v2 1/6] dt-bindings: leds: backlight: aw99706: Use standard
- led-max-microamp
-Date: Sat,  5 Dec 2026 01:51:13 +0100
-Message-ID: <20261205005118.884885-2-lukapanio@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
+Received: from mail.w13.tutanota.de (mail.w13.tutanota.de [185.205.69.213])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7B44F10E9AE
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:06:40 +0000 (UTC)
+Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
+ by mail.w13.tutanota.de (Postfix) with ESMTP id 328FB1B3DD63F
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:56:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796572605; 
+ s=s1; d=tuta.io;
+ h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:References:Sender:Feedback-ID;
+ bh=nOETyDEGdVOAx9wtGjz+8YF2MfPZJPRkg+aXmSv9QHE=;
+ b=yhCdo6pd544pNqiBqN1J3DjpCrg4oA8hADm5DxWXPXccv/l5H1gMI9t/HXg/Y7dO
+ ARngWVavaX8nL1GvYpx/4iYR21/mQyWxNasUEWiKDsuZYx8sk1hU2uxgG83snvr2fZZ
+ GPSssvv29AInyZkZL1rZ2KNU46xQBjelVOhpMr4brSlqOuKTzsI4XOt1NFWFQTOmqv8
+ KnJoSZRRwzLAvKWPy95r8bz8IULv51j1JzZnv5S26n9Zz1n56NN0YKsEulMxAB5o8cR
+ YC4f0n5qp9gdd8iFjz6MqPtM56nTvy+o9oVw5JphQqWPEch7WTmxFOuj7fbimIZqtk8
+ UzML+wgNjw==
+Date: Sun, 6 Dec 2026 16:56:45 +0100 (CET)
+From: jakub_ludera@tuta.io
+To: Sashiko Reviews <sashiko-reviews@lists.linux.dev>
+Cc: Dri Devel <dri-devel@lists.freedesktop.org>
+Message-ID: <P8B3Xx6--F-9@tuta.io>
+In-Reply-To: <P8B2xWZ--F-9@tuta.io>
+References: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
+ <20261206-fix-gp100-hwmon-pwm-v2-1-701cd99b3585@tuta.io>
+ <sashiko-outbox-252496@kernel.org> <P8B2dwL--7-9@tuta.io>
+ <P8B2xWZ--F-9@tuta.io>
+Subject: Re: [PATCH v2 1/3] drm/nouveau/therm: guard fanboost against PMU
+ control and split gv100_therm
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Feedback-ID: 018c141f50a8b3397113e834a0906b94deaa2c94198f99b0cab13b25f735f5f2cfd390f3e14aa858f30071a891fe6b0d33c13e573f746ad8a177df8974fe63400d:01a2e5ce129657b251f8e4c48ea3ec6443195d22117617d53e385b3c416c452a1e53442ff7f54ebe4c777ccfbd433367af:tutamail
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -95,56 +54,11 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace awinic,iled-max-microamp with generic led-max-microamp.
-awinic,iled-max-microamp is kep as deprecated for existing device trees.
-
-Signed-off-by: Luka Panio <lukapanio@gmail.com>
----
- .../bindings/leds/backlight/awinic,aw99706.yaml        | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-index 60eae50ff742..0690e0e0de65 100644
---- a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-+++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-@@ -45,12 +45,20 @@ properties:
-     enum: [ 1500000, 2000000, 2500000, 3000000 ]
-     default: 3000000
- 
-+  led-max-microamp:
-+    description: Maximum LED current setting in uA.
-+    minimum: 5000
-+    maximum: 50000
-+    multipleOf: 500
-+    default: 20000
-+
-   awinic,iled-max-microamp:
-     description: Maximum LED current setting in uA.
-     minimum: 5000
-     maximum: 50000
-     multipleOf: 500
-     default: 20000
-+    deprecated: true
- 
-   awinic,uvlo-thres-microvolt:
-     description: UVLO(Under Voltage Lock Out) in uV.
-@@ -93,7 +101,7 @@ examples:
-             awinic,sw-freq-hz = <750000>;
-             awinic,sw-ilmt-microamp = <3000000>;
-             awinic,uvlo-thres-microvolt = <2200000>;
--            awinic,iled-max-microamp = <20000>;
-+            led-max-microamp = <20000>;
-             awinic,ramp-ctl = <2>;
-         };
-     };
--- 
-2.55.0
+I notice there is some more hits from the Sashiko bot, i will no longer be dedicating today's time to these patches as a new RCE reportedly surfaced for Valve's Source 1 that i would like to investigate.
 
