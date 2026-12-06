@@ -2,82 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692C7606A326
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA7F606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OoQprz1+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyzMDQoP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA99E10E73D;
-	Sun,  6 Dec 2026 08:51:07 +0000 (UTC)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A2B310E2DB
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:51:01 +0000 (UTC)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-387486ad5abso3871814eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 00:51:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796547061; x=1797151861; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=esaepCumoB9ApicWO//R0waopYTDgQb4t7zGOw3j7bI=;
- b=OoQprz1+FVIJmY55qA/thdq7uiaMBsPTQFwHheJbbsnhJleH95VhhkP8AfQ8W+P8ol
- cGalrGB+7YwXaoI/11DRDcNk7q3ZgdP+C0V25MHGNNHzHMDVBBien3LHyFiDV40P4INP
- RJ0oUPzl9RejxAgQnUyaXbgFV8S6/iC0hSZv3Utp9hgU+y9ndQrAW94fEQp6UMUS+Mzg
- aa7A1UX1zyH0BlvJUYnj8dfKDF4dWyVx9SgBr2HebcyO1OQ0HiTZJTCNjJOLDtlG/j4N
- k4IU+2X3JoXcFJemvAAiTOuEb9K06pqq/IUQmG0kroqM9qZJRNYlpDPe2SACTHZTevd5
- Ju2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796547061; x=1797151861;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=esaepCumoB9ApicWO//R0waopYTDgQb4t7zGOw3j7bI=;
- b=FCvi3jWwSK9lNJWqggr8wkSGsaBLBzTh8h2LUiJBY8+8+BCu07zLAJRQuSrcu9oZWZ
- l2fKFmzUjPz9eOv+6H5+T7UFXXsdSaqwJims5T7p2j5oZQKVCLzAwe9wPMYFBAlQJ8mn
- 0nginuFPSVMY8UDOqsxXPrVZAOCmXJ3MT4bCxX7gpnjp7r1NJkng9kc3YJ9l/d64KCOJ
- Ac8+7ZlbfKCz7HDOMh5MLDLVANCmfsrLR+/eECDNaJuOa4XCGnh9gHahm2gL2JQPUOGS
- NOeqB/Gtj+oDNeA6C8+bEtkcWGdDLTbA19WYo9fN3KCzyyBrTk8ueNNcTnMlSFay7gnp
- 5Jrw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFsh6codPT/Cv1b8wR4z5AA/Oill0u+XZmRO0JA2b2O/ulzzIA66Jxe1NeQz4Klz+cE2M6yr1ct95c=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGQAMUIoklUf+0TuXEKODqenWwVfke8WvcRgIYK4mTQK6HbxwgN
- huKnmaYyUwTBVpM266glOkqP/Xf/VhCnEcn1g2qwta5cZC+rYItz23Bs
-X-Gm-Gg: AZFdTZe2/B/TZiuEmlSBMThMHhxK0tBPUGmjzoAA9ANo9GQMpWGQhHOC0ciuc1g9H9r
- qu7rXHkL3pUoWyFsxyVcKosKxkpV9/DVKHvVddD1B234+9963+UTKgFvi1Hwme2ZSJ+/VYUGNlC
- l+jcJKLQ6K6MbNGAFHyjRjq4mF9MMwuIuhb4jGz6e6i9fUpnCWoUzC5bTktbenNgy/qo6m9hk50
- IpJqX6kI9QGJH2IFWfjzFLade+U73+3j94VmSTTBPVu7vwZKC3FuNSDSk1Srq33xEDnYfr8kfIC
- oE8POXLqzq/AJhl42II5dc6noLoWGlcS4DS0oSz6biAOBvEbuIf1zqairXsiIRwBndFbY+v2QBN
- FPSo9QisJySKtrf7RedB+qb6pgkx7L/w2Py+S1jLba9RMEl6yb65UIonsO04U2oiAgn6hWLu+vw
- B/aQMpbPPjqoz9ZVamMJ0/2TY1toS3cXIihIcYqJGvBmFl3TO+23DUebTdvoLkfPSkUKeZVtDca
- hsGb9DlIGKK9UljJgzcowdFlSE+UbUIwy3XyqP3MifoegROubPiIdpDAaYw3FrjSdyp7dk8KEj4
- BWMqEFi5E6p1gtM5tbrfNmu4jX6x/qCxHRQVu2eHL7JbLfxLs2JeUS31/PI=
-X-Received: by 2002:a05:7300:fe45:b0:387:58bf:9f7f with SMTP id
- 5a478bee46e88-38758bfa0f9mr5621644eec.35.1796547060428; 
- Sun, 06 Dec 2026 00:51:00 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38752211137sm29570328eec.23.2026.12.06.00.50.57
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 00:51:00 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, nouveau@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, kunit-dev@googlegroups.com,
- linux-kernel@vger.kernel.org, Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH 2/2] drm/nouveau: add KUnit tests for gt215_pll_calc()
-Date: Sun,  6 Dec 2026 05:50:43 -0300
-Message-ID: <20261206085043.76059-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
-References: <20261206085043.76059-1-muniquefeitoz4@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A2D010E2DB;
+	Sun,  6 Dec 2026 08:53:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FAC810E2DB
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 08:53:36 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1A456402F9;
+ Sun,  6 Dec 2026 08:53:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33851F0093B;
+ Sun,  6 Dec 2026 08:53:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796547216;
+ bh=pKyD8ZG6FjmZ47MdM8rkTmAM1JstC9+QkZ24yxKBdB4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=RyzMDQoPEQyEq1z2jAVmnOvF2Bdj8X7VKBt5yC7nbfViF1+2HClcoFk1F7O42ocb4
+ RsNEl4kcgPU1FxT+mA2SyrHl9CBc0a+oRuSvBxNbw+tfPtLfqqWPYmmHRgdUIX4c7R
+ Azpt/Xir9OqyLKcu9DELsSujudLHXNy3zXFY+cLVvWiEqDPehTC83c2XFDz6DAMk5X
+ BLoSmEQ1mHh1Vf1Xp+QjD5wWzkvKs2GAcvM/8+qG20WnNWp4e7UlAbIY5hXlkJSAoC
+ TNrtRgE9u/sCmKKnAhcyqWwmnhJ3zJdzN3LGRt4Zkf+W2mx+QlAYVx6zK+7SPV1zXa
+ ByXDepJrVP7mQ==
+Message-ID: <sashiko-outbox-252299@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
+ for head timing readback
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206083134.6503-2-muniquefeitoz4@gmail.com>
+References: <20261205172532.6461-1-muniquefeitoz4@gmail.com>
+ <20261206083134.6503-1-muniquefeitoz4@gmail.com>
+ <20261206083134.6503-2-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 08:53:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,161 +50,188 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Export gt215_pll_calc() for KUnit testing and add unit tests covering
-integer mode, fractional mode, and post-divider P clamping.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/nouveau: 32-bit hz in NVIF_HEAD_V0_STATE truncates 35-bit
+  GB20x pixel clocks
+- [Medium] drm/nouveau: nvkm_uhead_mthd_state() leaks unmasked
+  ADJ1000DIV1001 bit into hz
+- [Medium] drm/nouveau: nvkm_uhead_mthd_state() triggers WARN_ON on
+  valid PIXEL_DEPTH
+- [Low] drm/nouveau: unlocked head->arm access in
+  nvkm_uhead_mthd_state()
+--
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- .../drm/nouveau/nvkm/subdev/clk/pllgt215.c    |  2 +
- drivers/gpu/drm/nouveau/tests/Makefile        |  3 +-
- drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 99 +++++++++++++++++++
- 3 files changed, 103 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
+commit e5531904317b6dc97d82a06286a52ba8457c1f53
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-index c6fccd600db4d0..b236d50d627ffc 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/pllgt215.c
-@@ -23,6 +23,7 @@
-  */
- #include "pll.h"
- 
-+#include <kunit/visibility.h>
- #include <subdev/bios.h>
- #include <subdev/bios/pll.h>
- 
-@@ -85,3 +86,4 @@ gt215_pll_calc(struct nvkm_subdev *subdev, struct nvbios_pll *info,
- 
- 	return info->refclk * *pN / *pM / *P;
- }
-+EXPORT_SYMBOL_IF_KUNIT(gt215_pll_calc);
-diff --git a/drivers/gpu/drm/nouveau/tests/Makefile b/drivers/gpu/drm/nouveau/tests/Makefile
-index e9e16933295a6a..d050e70fde61ad 100644
---- a/drivers/gpu/drm/nouveau/tests/Makefile
-+++ b/drivers/gpu/drm/nouveau/tests/Makefile
-@@ -6,6 +6,7 @@ ccflags-y += -I $(src)/../nvkm
- ccflags-y += -I $(src)/..
- 
- nouveau-kunit-tests-y := \
--	nv50_head_test.o
-+	nv50_head_test.o \
-+	nvkm_pll_test.o
- 
- obj-$(CONFIG_DRM_NOUVEAU_KUNIT_TEST) += nouveau-kunit-tests.o
-diff --git a/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
-new file mode 100644
-index 00000000000000..72ea1831deef6f
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
-@@ -0,0 +1,99 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <kunit/test.h>
-+
-+#include <subdev/bios.h>
-+#include <subdev/bios/pll.h>
-+#include <subdev/clk/pll.h>
-+
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-+
-+static struct nvbios_pll make_gf108_vpll(void)
-+{
-+	return (struct nvbios_pll) {
-+		.refclk = 27000,
-+		.min_p = 1,
-+		.max_p = 16,
-+		.vco1 = {
-+			.min_freq = 400000,
-+			.max_freq = 1000000,
-+			.min_inputfreq = 1000,
-+			.max_inputfreq = 27000,
-+			.min_m = 1,
-+			.max_m = 14,
-+			.min_n = 8,
-+			.max_n = 255,
-+		},
-+	};
-+}
-+
-+static void nvkm_pll_test_gt215_integer(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, M = 0, P = 0;
-+	int ret;
-+
-+	ret = gt215_pll_calc(NULL, &info, 148500, &N, NULL, &M, &P);
-+
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_GE(test, P, (int)info.min_p);
-+	KUNIT_EXPECT_LE(test, P, (int)info.max_p);
-+	KUNIT_EXPECT_GE(test, M, (int)info.vco1.min_m);
-+	KUNIT_EXPECT_LE(test, M, (int)info.vco1.max_m);
-+	KUNIT_EXPECT_GE(test, N, (int)info.vco1.min_n);
-+	KUNIT_EXPECT_LE(test, N, (int)info.vco1.max_n);
-+	KUNIT_EXPECT_EQ(test, ret, (int)(info.refclk * N / M / P));
-+	/* 148500 kHz from 27000 kHz refclk: exact match with N=66, M=2, P=6 */
-+	KUNIT_EXPECT_EQ(test, ret, 148500);
-+}
-+
-+static void nvkm_pll_test_gt215_fractional(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, fN = 0, M = 0, P = 0;
-+	int ret;
-+
-+	ret = gt215_pll_calc(NULL, &info, 106500, &N, &fN, &M, &P);
-+
-+	KUNIT_EXPECT_EQ(test, ret, 106500);
-+	KUNIT_EXPECT_GE(test, P, (int)info.min_p);
-+	KUNIT_EXPECT_LE(test, P, (int)info.max_p);
-+	KUNIT_EXPECT_GE(test, M, (int)info.vco1.min_m);
-+	KUNIT_EXPECT_LE(test, M, (int)info.vco1.max_m);
-+	KUNIT_EXPECT_GE(test, N, (int)info.vco1.min_n);
-+	KUNIT_EXPECT_LE(test, N, (int)info.vco1.max_n);
-+}
-+
-+static void nvkm_pll_test_gt215_p_clamping(struct kunit *test)
-+{
-+	struct nvbios_pll info = make_gf108_vpll();
-+	int N = 0, M = 0, P = 0;
-+	int ret;
-+
-+	/* High frequency forces P down to min_p (1) */
-+	ret = gt215_pll_calc(NULL, &info, 1200000, &N, NULL, &M, &P);
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, P, (int)info.min_p);
-+
-+	/* Low frequency forces P up to max_p (16) */
-+	ret = gt215_pll_calc(NULL, &info, 25175, &N, NULL, &M, &P);
-+	KUNIT_EXPECT_GT(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, P, (int)info.max_p);
-+}
-+
-+static struct kunit_case nvkm_pll_test_cases[] = {
-+	KUNIT_CASE(nvkm_pll_test_gt215_integer),
-+	KUNIT_CASE(nvkm_pll_test_gt215_fractional),
-+	KUNIT_CASE(nvkm_pll_test_gt215_p_clamping),
-+	{ }
-+};
-+
-+static struct kunit_suite nvkm_pll_test_suite = {
-+	.name = "nouveau-nvkm-pll",
-+	.test_cases = nvkm_pll_test_cases,
-+};
-+
-+kunit_test_suite(nvkm_pll_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for Nouveau nvkm PLL helpers");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
+drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
 
+This commit adds the NVIF_HEAD_V0_STATE method and nvif_head_state() helper
+to expose hardware head timings and pixel clock from nvkm_head_func.state()
+to the DRM client layer.
+
+> diff --git a/drivers/gpu/drm/nouveau/include/nvif/head.h b/drivers/gpu/dr=
+m/nouveau/include/nvif/head.h
+> index 3ec36999e9560..699ac6f6c316b 100644
+> --- a/drivers/gpu/drm/nouveau/include/nvif/head.h
+> +++ b/drivers/gpu/drm/nouveau/include/nvif/head.h
+> @@ -18,6 +18,19 @@ nvif_head_id(struct nvif_head *head)
+>  	return head->object.handle;
+>  }
+> =20
+> +struct nvif_head_state {
+> +	u32 hz;
+
+[Severity: Medium]
+Can a 32-bit hz field here and in struct nvif_head_state_v0 truncate
+Blackwell (GB20x) pixel clocks?
+
+On Blackwell, headca7d_mode() programs 35-bit pixel clocks using
+NVCA7D_HEAD_SET_PIXEL_CLOCK_FREQUENCY_HI for bits 34:31, while
+gb202_head_state() only reads the low 31 bits:
+
+drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c:gb202_head_state() {
+	...
+	/* Bit 31 is ADJ1000DIV1001, not a HERTZ bit. We don't have enough bits
+	 * to add the full clock in hz on Blackwell (35 bits), but state->hz
+	 * is unused and obsolete under GSP so this is fine.
+	 */
+	state->hz =3D nvkm_rd32(device, 0x68200c + hoff) & 0x7fffffff;
+	...
+}
+
+Exposing head->arm.hz through NVIF_HEAD_V0_STATE invalidates that assumptio=
+n:
+any active GB20x mode at or above 2^31 Hz (~2.147 GHz) will read back a
+truncated clock, corrupting mode->clock and vblank timestamping constants.
+Widening hz to 64 bits in nvkm_head_state, nvif_head_state, and
+nvif_head_state_v0 and reading the high register in gb202_head_state() would
+avoid locking the interface to 32 bits.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c b/drivers/g=
+pu/drm/nouveau/nvkm/engine/disp/uhead.c
+> index f072cec160402..4181713fabb6f 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uhead.c
+> @@ -71,6 +71,30 @@ nvkm_uhead_mthd_scanoutpos(struct nvkm_head *head, voi=
+d *argv, u32 argc)
+>  	return 0;
+>  }
+> =20
+> +static int
+> +nvkm_uhead_mthd_state(struct nvkm_head *head, void *argv, u32 argc)
+> +{
+> +	union nvif_head_state_args *args =3D argv;
+> +
+> +	if (argc !=3D sizeof(args->v0) || args->v0.version !=3D 0)
+> +		return -ENOSYS;
+> +
+> +	if (!head->func->state)
+> +		return -EOPNOTSUPP;
+> +
+> +	head->func->state(head, &head->arm);
+
+[Severity: Medium]
+Can calling head->func->state() on an untouched firmware-configured head
+trigger a spurious WARN_ON(1) during probe?
+
+nvkm_uhead_mthd_state() ignores head->arm.or.depth, but gf119_head_state(),
+gv100_head_state(), and gb202_head_state() all decode PIXEL_DEPTH and hit
+WARN_ON(1) in their default branch for valid hardware encodings outside
+18/24/30-bit 4:4:4:
+
+drivers/gpu/drm/nouveau/nvkm/engine/disp/gv100.c:gv100_head_state() {
+	...
+	data =3D nvkm_rd32(device, 0x682004 + hoff);
+	switch ((data & 0x000000f0) >> 4) {
+	case 5: state->or.depth =3D 30; break;
+	case 4: state->or.depth =3D 24; break;
+	case 1: state->or.depth =3D 18; break;
+	default:
+		state->or.depth =3D 18;
+		WARN_ON(1);
+		break;
+	}
+	...
+}
+
+When UEFI GOP or VBIOS boots with a valid 4:2:2 or 36/48-bit 4:4:4 mode
+(for example on a 4K60 HDMI 2.0 TV), reading back head state at probe time
+will emit a kernel warning splat or panic under panic_on_warn.
+
+> +	args->v0.hz      =3D head->arm.hz;
+
+[Severity: Medium]
+Does head->arm.hz leak the unmasked ADJ1000DIV1001 bit into args->v0.hz on
+GF119 through AD10x GPUs?
+
+In HEAD_SET_PIXEL_CLOCK_FREQUENCY (cl907d.h and clc37d.h), bits 30:0 hold
+HERTZ and bit 31 is the ADJ1000DIV1001 flag, but gf119_head_state() and
+gv100_head_state() read the raw 32-bit register directly into state->hz
+without masking bit 31 or applying the 1000/1001 adjustment.
+
+If firmware configures a 1000/1001-adjusted mode such as 59.94 Hz before
+nouveau loads, nvif_head_state() returns a clock inflated by 2,147,483,648 =
+Hz,
+which corrupts mode->clock and vblank timestamping constants in callers like
+nv50_head_read_hw_mode().
+
+> +	args->v0.htotal  =3D head->arm.htotal;
+> +	args->v0.hsynce  =3D head->arm.hsynce;
+> +	args->v0.hblanke =3D head->arm.hblanke;
+> +	args->v0.hblanks =3D head->arm.hblanks;
+> +	args->v0.vtotal  =3D head->arm.vtotal;
+> +	args->v0.vsynce  =3D head->arm.vsynce;
+> +	args->v0.vblanke =3D head->arm.vblanke;
+> +	args->v0.vblanks =3D head->arm.vblanks;
+
+[Severity: Low]
+Can nvkm_uhead_mthd_state() race with nvkm_uhead_mthd_scanoutpos() on the
+shared head->arm struct?
+
+In commit "drm/nouveau/dispnv50: read back hardware mode timings on probe",
+nv50_display_read_hw_state() loops over all non-MST encoders without skippi=
+ng
+an already-inherited head.  If firmware boots in clone mode with two ORs on
+the same head and drm.vblankoffdelay=3D0, the first encoder enables the vbl=
+ank
+IRQ before the second calls nvif_head_state():
+
+nv50_display_read_hw_state()
+  nv50_head_read_hw_mode() [encoder 1]
+    drm_crtc_vblank_on()          /* enables vblank IRQ if vblankoffdelay=
+=3D0 */
+  nv50_head_read_hw_mode() [encoder 2, same head]
+    nvif_head_state()
+      nvkm_uhead_mthd_state()
+        head->func->state(head, &head->arm)
+        <hardirq>
+          nv50_head_vblank_handler()
+            ...
+              nvkm_uhead_mthd_scanoutpos()
+                head->func->state(head, &head->arm)  <-- data race
+
+Neither path shares a lock, so both concurrently overwrite and read head->a=
+rm
+(a KCSAN data race, and unsafe if nvif_head_state() is called during active
+vblanks or modesets).  Passing an explicit armed/assembly flag to
+head->func->state() would let callers use a stack-local struct nvkm_head_st=
+ate
+instead of mutating head->arm.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206083134.6503=
+-1-muniquefeitoz4@gmail.com?part=3D1
