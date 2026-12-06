@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89359606A31F
-	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 07:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F310606A31F
+	for <dri-devel@archiver.kernel.org>; Sun,  6 Dec 2026 07:43:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+awcA0M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+I7+H9i
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B55D410E009;
-	Sun,  6 Dec 2026 07:41:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C35F010E084;
+	Sun,  6 Dec 2026 07:42:55 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E41D310E009
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 07:41:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6327F10E084
+ for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 07:42:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 104F360141;
- Sun,  6 Dec 2026 07:41:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07AD1F0092B;
- Sun,  6 Dec 2026 07:41:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A1D3F60DE1;
+ Sun,  6 Dec 2026 07:42:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DEB1F00A10;
+ Sun,  6 Dec 2026 07:42:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796542863;
- bh=mZexuRq6QWF5z77ZkQFVzHZ3xi4dQ9qdB5Kuw1BYNZs=;
+ s=k20260515; t=1796542968;
+ bh=gL5prIuh8+N6ujR62Q/rG19SyMYEIWgEdZSibu7kEO4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=C+awcA0MV8u13YIdAzBkjLyPNWTixFa9UEDw5MvGdzX+ulkpntGopxj8KZOE2ZNiB
- bIyQ62akqjHJ66P8vqV/Ud3ND+qzXv0MZO2zBd9A40ML66jU4BdxMUESmjQMTHcKJ2
- wXrAbC6bvpbCcPCg7ui14p5+qzuXA5R3AyknYmGOLkPw9okKSpfnvpJm2XB4mGvWag
- 2N6V2azjuCUegx/SDPrUJHIY1DliQ8uJ0HYlAYFg6ZaPnn+CU0cz4AGymPExydcv72
- f1xvCuSwEDu1M6aJqpA+bPzc6CVa0iQXMfn+4/CLMiVNG1FggPWMVhXWoKd8i2lNV5
- CwRGgqRiLcd2A==
-Message-ID: <sashiko-outbox-252255@kernel.org>
+ b=O+I7+H9i3mfnK/xltQ40DiYH1hQ1inropdtPGwVjreffDPpGxd6KHxJzH9wfC/BDJ
+ zI1LO84Gc/44jy+0kURbB7n+AMpZIUXoPZ9mj3CXgzCGR1WMVeDhRfXuvZeJI0sbvE
+ m+3wPyZIwDY3SU4BXxIiLPNMsOy4OaFyIBq57ZxXSJNsxr0aD6HISphcHrD7hdQOY5
+ 72EXnCzkhQRUweOzzoDDjDf+St0nOmOE3KTWuqMce3IflsaFuMgBPO+35LiH4waaDD
+ 2D3eahE/dpRTdp1z48ytrGkAfSEL3r/ZFJ050lio9/qupRA7ZhUrQ2Irl/tRzTbZ5Y
+ mmsbY4BQvxPLg==
+Message-ID: <sashiko-outbox-252256@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/7] accel/rocket: Reset the core at unbind
+Subject: Re: [PATCH v4 4/7] accel/rocket: Serialise core probe and removal
 To: "Arun Iyengar" <aiyengar1990@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, media-ci@linuxtv.org
-In-Reply-To: <20261206-rocket-fixes-v4-5-75a6279bce98@gmail.com>
+In-Reply-To: <20261206-rocket-fixes-v4-4-75a6279bce98@gmail.com>
 References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
- <20261206-rocket-fixes-v4-5-75a6279bce98@gmail.com>
+ <20261206-rocket-fixes-v4-4-75a6279bce98@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 07:41:03 +0000
+Date: Sun, 06 Dec 2026 07:42:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,130 +58,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] accel/rocket: rocket_job_fini() calls rocket_core_reset()
-  without RPM ref
-- [Medium] accel/rocket: rocket_job_timedout() NO_HANG races with
-  drm_sched_fini()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/rocket: devm_request_threaded_irq() outlives core slot
+  and rdev->cores
 --
 
-commit 370f6efb177fdda3477d63fbe322d2349ae0184c
+commit 54867f95a258b72cc2f95c965d1a7ae51bc6960f
 Author: Arun Iyengar <aiyengar1990@gmail.com>
 
-accel/rocket: Reset the core at unbind
+accel/rocket: Serialise core probe and removal
 
-This commit marks the core as removing during rocket_job_fini(), runs
-rocket_reset_work() before calling drm_sched_fini(), rejects new jobs in
-rocket_job_run(), and returns DRM_GPU_SCHED_STAT_NO_HANG from
-rocket_job_timedout() once removal has started.
+This commit serialises core probe, removal, and open under a mutex,
+clears core slots on removal, and picks the first free slot on probe
+and a bound core on open.
 
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index d83306eaeb864..b44101800f854 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
+Link: https://lore.kernel.org/all/20260922080114.44662-5-royalnet026@gmail.=
+com/ [1]
 
-[ ... ]
-
-> @@ -453,6 +456,10 @@ static enum drm_gpu_sched_stat rocket_job_timedout(s=
-truct drm_sched_job *sched_j
->  	struct rocket_device *rdev =3D job->rdev;
->  	struct rocket_core *core =3D sched_to_core(rdev, sched_job->sched);
-> =20
-> +	/* The reset work queued by rocket_job_fini() resets the core */
-> +	if (READ_ONCE(core->removing))
-> +		return DRM_GPU_SCHED_STAT_NO_HANG;
-> +
->  	dev_err(core->dev, "NPU job timed out");
-> =20
->  	atomic_set(&core->reset.pending, 1);
-
-[Severity: Medium]
-Can returning DRM_GPU_SCHED_STAT_NO_HANG here race with drm_sched_fini()
-and leave sched->work_tdr armed on core->reset.wq after it is destroyed?
-
-rocket_job_fini() runs rocket_reset_work(), which calls drm_sched_start().
-That restarts submit_wq and re-arms work_tdr while jobs remain on
-pending_list.
-
-If work_tdr fires before work_free_job drains pending_list,
-drm_sched_job_timedout() calls drm_sched_run_free_queue(), whose
-pause_submit check is not serialized with drm_sched_wqueue_stop():
-
-CPU0 (reset.wq / work_tdr)         CPU1 (rocket_job_fini)
-drm_sched_job_timedout()
-  rocket_job_timedout()
-    -> DRM_GPU_SCHED_STAT_NO_HANG
-  drm_sched_run_free_queue()
-    !drm_sched_is_stopped()
-                                   drm_sched_fini()
-                                     drm_sched_wqueue_stop()
-                                       pause_submit =3D true
-                                       cancel_work_sync(work_free_job)
-    queue_work(..., work_free_job)
-                                     cancel_delayed_work_sync(work_tdr)
-                                     destroy_workqueue(submit_wq)
-                                       drm_sched_free_job_work()
-                                         drm_sched_start_timeout()
-                                   destroy_workqueue(core->reset.wq)
-delayed_work_timer_fn()
-  queue_work(core->reset.wq, ...)  <-- use-after-free
-
-When drm_sched_wqueue_start() queues work_run_job before work_free_job
-while credit_count is 0, a second job can be on pending_list, so the
-stray work_free_job re-arms work_tdr after cancel_delayed_work_sync() has
-already returned.  When the timer later fires, it accesses the destroyed
-core->reset.wq.
-
-With .cancel_job added in commit "accel/rocket: Free the jobs left at
-scheduler teardown", drm_sched_cancel_remaining_jobs() also races with
-the stray work_free_job and double frees the rocket_job.
-
-Skipping drm_sched_start() in rocket_reset() when core->removing is set
-avoids restarting submit_wq and work_tdr during unbind.
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
+ket_drv.c
+> index e45b3c22b31e6..ccaedb004d195 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
 
 [ ... ]
 
-> @@ -553,6 +562,14 @@ int rocket_job_init(struct rocket_core *core)
-> =20
->  void rocket_job_fini(struct rocket_core *core)
+> @@ -246,12 +271,16 @@ static int find_core_for_dev(struct device *dev);
+>  static void rocket_remove(struct platform_device *pdev)
 >  {
-> +	/*
-> +	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
-> +	 * timeout queue, after any running timeout; that cancels pending jobs.
-> +	 */
-> +	WRITE_ONCE(core->removing, true);
-> +	queue_work(core->reset.wq, &core->reset.work);
-> +	flush_work(&core->reset.work);
+>  	struct device *dev =3D &pdev->dev;
+> -	int core =3D find_core_for_dev(dev);
+> +	int core;
 > +
->  	drm_sched_fini(&core->sched);
+> +	guard(mutex)(&rocket_cores_lock);
 > =20
->  	cancel_work_sync(&core->reset.work);
+> +	core =3D find_core_for_dev(dev);
+>  	if (core < 0)
+>  		return;
+> =20
+>  	rocket_core_fini(&rdev->cores[core]);
+> +	WRITE_ONCE(rdev->cores[core].dev, NULL);
+>  	rdev->num_cores--;
+> =20
+>  	if (rdev->num_cores =3D=3D 0) {
 
 [Severity: Medium]
-Does flushing rocket_reset_work() here call rocket_core_reset() without
-holding a runtime PM reference?
+Can the shared IRQ handler registered by rocket_job_init() run after
+core->dev is cleared or rdev->cores is freed?
 
-In rocket_reset(), pm_runtime_get_if_active() is dropped right after
-clearing interrupts rather than held across rocket_core_reset(), and
-rocket_core_reset() still runs when pm_runtime_get_if_active() returns 0
-and no job is in flight.
+rocket_job_init() registers its IRQF_SHARED handler via
+devm_request_threaded_irq() with core (&rdev->cores[core]) as dev_id,
+binding the IRQ lifetime to &pdev->dev.
 
-On an idle unbind, __device_release_driver() calls pm_runtime_put_sync()
-before device_remove(), so core->dev is already runtime-suspended or has
-its autosuspend timer armed when rocket_job_fini() runs.
+Neither rocket_core_fini() nor rocket_job_fini() frees the IRQ, so
+free_irq() only runs later in device_unbind_cleanup() ->
+devres_release_all() after rocket_remove() (or a failed rocket_probe())
+returns and releases rocket_cores_lock:
 
-rocket_core_reset() then toggles the AXI/AHB soft resets while the clocks
-and power domain are off, or concurrently with rockchip_pd_power()
-running rockchip_pmu_set_idle_request(), risking a PMU idle handshake
-timeout or power-domain power-off failure.
+CPU0                              CPU1
+rocket_remove()
+  rocket_core_fini(core)
+  WRITE_ONCE(core->dev, NULL)
+  /* unlocks rocket_cores_lock */
+                                  rocket_probe()
+                                    /* reuses slot for new core */
+                                  <shared IRQ>
+                                    rocket_job_irq_handler(..., core)
+                                      <-- races with reused slot
+device_unbind_cleanup()
+  devres_release_all()
+    free_irq()
 
-This breaks the runtime PM invariant from commit 36161ff0c00f
-("accel/rocket: let the core suspend after a reset").  Holding the
-pm_runtime_get_if_active() reference across rocket_core_reset() and
-skipping the reset when already suspended would avoid both.
+In that window, rocket_job_handle_irq() also dereferences a NULL
+core->dev in pm_runtime_mark_last_busy().  On last-core removal, freeing
+rdev->cores via devres_release_group() before free_irq() runs causes a
+use-after-free on a shared IRQ or in __free_irq() under CONFIG_DEBUG_SHIRQ.
+
+Freeing the IRQ in rocket_job_fini() with devm_free_irq() (or switching
+to request_threaded_irq() and free_irq()) would ensure the handler cannot
+outlive the core slot.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-rocket-fix=
-es-v4-0-75a6279bce98@gmail.com?part=3D5
+es-v4-0-75a6279bce98@gmail.com?part=3D4
