@@ -2,44 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE5F606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF9C606A31F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 00:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxmFPguo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFF3JTOl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B28C310E45F;
-	Mon,  7 Dec 2026 00:37:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 003E310E473;
+	Mon,  7 Dec 2026 00:40:47 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 794E810E45F
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 00:37:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47AF210E473
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 00:40:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5D9A444069;
- Mon,  7 Dec 2026 00:37:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBE71F00936;
- Mon,  7 Dec 2026 00:37:29 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 11086440FD;
+ Mon,  7 Dec 2026 00:40:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B241F00936;
+ Mon,  7 Dec 2026 00:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796603849;
- bh=if5PahtE5ci17M6sgJmBCRXdaEKAv1bT5qkucvt6ojQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ZxmFPguovfd59kNwV/zqCKbTQ0/Pfu+J71bgbRIdBTjNSfHEb4Bl3MdmKItHt4899
- AwxKHWKs4UqjZtapt1GoBAplaRWpEAVnfseNYj5MZleTHXdWwDQ+P6rsTaCmBR10B6
- FM2RXRyfIgoeophrX9EaDYlXKe3rCmdqN4wZleUHbK9BJWud/E4kLdF1DG4yinreOF
- GDWd/zAniWQeBjGSnNkPmjHdIC/mTm7s2HlvKtUzBReZpP6U4qkowh9AZ9FSxAclei
- x7+RtirVg60u7QJ6fr8Up5Es11LNmklxEk/WDkwprZxWAPaF2VjDKCExF4sHRyFoK0
- LDPMsXIan16Cg==
-Message-ID: <sashiko-outbox-253070@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
- for head timing readback
-To: "Munique Feitoza" <muniquefeitoz4@gmail.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207001617.7384-2-muniquefeitoz4@gmail.com>
-References: <20261206223828.18686-1-muniquefeitoz4@gmail.com>
- <20261207001617.7384-1-muniquefeitoz4@gmail.com>
- <20261207001617.7384-2-muniquefeitoz4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 00:37:28 +0000
+ s=k20260515; t=1796604041;
+ bh=TsVjNVuDQY6vbdBfoIu+4lmUfNImWqs1Sju6Z6En/zY=;
+ h=Subject:From:To:Cc:In-Reply-To:References:Date;
+ b=IFF3JTOlcmMDYc+dk8T4prA8qSbly2TfGT8nGwlf8FwfYO7muqRRkn54x/XaYbuTh
+ 3TWHoH570bR5uIWNCzX1WkbPX8rzkY8qsdixBgjd6w6FPEqZ4bLJGl7SY7CWATbgUX
+ UBzJ8DutmEzIgh0Cex23tEPYORm3xvqWdgTlS1t+YpvenEWMz6LXSH86kMN/s/CKwD
+ K8GAJLZCnxdZtXjZMq4axWYlxjjoXGbYjXjbHh39hrQrs4QrNUfLwnFg87A7gQqI8d
+ Ojl5YcklnBR39agVKaV0mqHASy3mx9TJQLk31URgkaq3TZKOgwjgaSWsi2LbRm8Cjn
+ 29dLh3r34dqtA==
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] gpu: host1x: skip trace payloads after mapping failure
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Slavin Liu <bolin.liu@seu.edu.cn>
+Cc: thierry.reding@kernel.org, mperttunen@nvidia.com, airlied@gmail.com, 
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
+References: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
+Date: Mon, 07 Dec 2026 01:40:37 +0100
+Message-Id: <179660403798.311732.12403904361130460762.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xuMO+G3s6gdO8VAYTA4z0w2nTpklFYBdonX6+wOa99U=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFgCHHLsz6G2xdApgO8g/vbAjeVDRV2M6dEByf
+ 2t0Ib8N5PmJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxYAhwAKCRDdI6zXfz6z
+ oQPDD/sHfTiNolj4IWvvHuvIfG4cTCjXc1zI2uFzsDrIse1NbygCmtAQWX5x7TX4LG55DZcl4mj
+ wNkjY/nmGxetUyTkQ6xmXU4Z4d7wQ3+gw94j64qkulmzDNl/OZf5o7O5DmgxPQ8wjzIjM0lRQxn
+ s/RUvkDSxk0Zw886f73Ibz4LrRO4+VpxZyRi2+XulIpFXuo9kc7ZqOrfQ/2uzI9UHMamKeosr81
+ vkukHSuJIUp+ENw9FGx1nY3wAiXKEHDvmQFj9lcZwpk0jSpEth5scU8uOWMvxIQWYjQCcdvDXB0
+ sdiYHe2XnIQBD4CjFZY6fg/M8gnCvEPTyd7MsXTGLin6hmyX1hn/aoqfYjp8luC1ENBNBubLH8k
+ zpdKYEEP+xyrTbLxwGRfcWLaSk9YC0bucT21oZXVNlWMaRuOfS2UltUVh5s+wMHHcslVrK+yUqt
+ n2rEgJ3fQUcspzBAYPzvVP29zEGT2tvfC42+qvrepmfbd5RpC3vDi3+VvQKE8KpwLZByxKM2Dlx
+ AMjFgX+d5RrO/lcysdr/6W77orOxcnYIfS417Z+qvZkn5krve46pNFJnCsApEskb8+hMK0Rph9c
+ OQ5pdoYtXAIibnqz7/eFzWqKpHHWiFLlklwCQSpg271+SsRlLGiA+tdYbNbimnusU86bqJmTNm9
+ 4BHtaNIHhXuZEzw==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,77 +68,40 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/nouveau/disp: duplicated PIXEL_DEPTH decoding across head
-  and IOR state
---
+> Command tracing maps the original buffer independently of job pinning.
+> An ERR_PTR mapping is non-NULL but is not readable. Skip payload capture
+> and unmapping when this diagnostic mapping fails.
+> 
+> Detected by static analysis and reviewed with AI-assisted source auditing.
+> 
+> Fixes: 3f257bc63c0d ("drm/tegra: gem: Do not return NULL in tegra_bo_mmap()")
+> Assisted-by: LLM
+> Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
+>
+> diff --git a/drivers/gpu/host1x/hw/channel_hw.c b/drivers/gpu/host1x/hw/channel_hw.c
+> index a8251ec0810c..19949c99c427 100644
+> --- a/drivers/gpu/host1x/hw/channel_hw.c
+> +++ b/drivers/gpu/host1x/hw/channel_hw.c
+> @@ -28,7 +28,7 @@ static void trace_write_gather(struct host1x_cdma *cdma, struct host1x_bo *bo,
+>  	if (host1x_debug_trace_cmdbuf)
+>  		mem = host1x_bo_mmap(bo);
+>  
+> -	if (mem) {
+> +	if (!IS_ERR_OR_NULL(mem)) {
 
-commit 70b0caeadd55d27b1ce4178b6c06f99d356dc27b
-Author: Munique Feitoza <muniquefeitoz4@gmail.com>
+Like with your other patch, host1x_bo_mmap() never returns NULL as far
+as I can tell, and the commit in the Fixes: tag explicitly removed that
+possibility, so this should probably just be !IS_ERR(mem).
 
-drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+Thierry
 
-This commit adds the NVIF_HEAD_V0_STATE method and nvif_head_state() to
-expose head timings, pixel clock, interlaced state, sync polarities, and
-pixel depth to the DRM layer, along with a peek mode for
-nvif_outp_inherit_*() and a lightweight nvkm_head_func.timing() callback.
+-- 
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gp=
-u/drm/nouveau/nvkm/engine/disp/nv50.c
-> index 03a5f88a4b993..0625f2c17f5e8 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-> @@ -90,6 +90,24 @@ nv50_pior_power(struct nvkm_ior *pior, bool normal, bo=
-ol pu, bool data, bool vsy
->  	nv50_pior_power_wait(device, poff);
->  }
-> =20
-> +u8
-> +nv50_ior_depth(u32 ctrl)
-> +{
-> +	switch ((ctrl & 0x000f0000) >> 16) {
-> +	case 1: return 16;
-> +	case 2: return 18;
-> +	case 3: return 20;
-> +	case 4:
-> +	case 5: return 24;
-> +	case 6: return 30;
-> +	case 7: return 32;
-> +	case 8: return 36;
-> +	case 9: return 48;
-> +	default:
-> +		return 0;
-> +	}
-> +}
-> +
->  void
->  nv50_pior_depth(struct nvkm_ior *ior, struct nvkm_ior_state *state, u32 =
-ctrl)
->  {
-
-[Severity: Low]
-Could this pixel depth decoding be shared instead of duplicated across
-four files?
-
-gf119_head_state() repeats this 1..9 to 16..48 bpp switch,
-gv100_head_state() repeats the same sequence shifted by 1 (0..8), and
-gb202_head_state() repeats gv100_head_state() with cases 9 and 10 added.
-
-Extracting a small shared helper or lookup table in head.h, similar to
-nvkm_head_clk_hz(), would avoid the repeated switch boilerplate and keep
-the mappings in sync across generations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207001617.7384=
--1-muniquefeitoz4@gmail.com?part=3D1
