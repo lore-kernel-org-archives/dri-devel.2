@@ -2,138 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93FD606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D1606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JimAC5mv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=am+eLI8C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6YyzRdV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 022AC10F0A5;
-	Mon,  7 Dec 2026 09:04:20 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 896AF10F0A5
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 09:04:08 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B791PWf4066785
- for <dri-devel@lists.freedesktop.org>; Mon, 7 Dec 2026 09:04:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=; b=JimAC5mvZssZBp9I
- YRnr7BwUYY+uDyFS0wB/m5ulvhQfocPCEXjx22lZ4mPXvCAbJao65Yg2RVGfF0vU
- MtqpRfZP8icje9fbacFofjzQ1EhAir3ZyO3LHmBAaJsi9tkh/bs+MUFQxbinJif3
- XPNq1Z+2OntsDh3KxSK4JM8ruD4D5SSHOmGBSMjnV6vzO+MTCmE682J9xHY5mJCA
- JG5EKyYOeya/kQUuvZPkGbCrCqH32L5eR8EICck0GuLuieICPFCBtObO/OFpKhSg
- vHxjfbLZfMWu4K6idJ2bqaBWnReo9FWr3xh5CvBgvojXiaDnPNQ23tn7d2iy+prC
- lggBQw==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8g0cd-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 09:04:07 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-55b9c41fc3cso5983501cf.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 01:04:07 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B81D110F0C9;
+	Mon,  7 Dec 2026 09:05:39 +0000 (UTC)
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
+ [209.85.221.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF36210F0B7
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 09:05:33 +0000 (UTC)
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso3148911f8f.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 01:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796634246; x=1797239046;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=;
- b=am+eLI8CHbtNPzz+e2Cj5RF36rvOYc/lrYrPopavwWZIqYfqtR6oBjUjXa9BxoZJPM
- bKsP3/IwsPCy2ej5MPmUEKAGlTMTdcXtDSs2epAPAnTJpA5+UBnwiPzJ0xHpnNFfhdvp
- zh3EIX53XeJE647b0sI0qSdPcsMvwKFHQFafqnkerF5P7lCf1V2l1nGDBBtlqlwKCT9l
- Cemc50XfOViNQHCPD2s/VERn2NAXzO9MyQBiBa0vN39sqd/6bPQqycURg21xNYfqthcD
- 8LX+0/gCudzCzvnZmUcc8/WzuaQwWKwZz1d/msG9ZmYgA3LrVph//4pWVwMiZZpbSUhn
- TnKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796634246; x=1797239046;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796634332; x=1797239132; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=;
- b=pcKHZGvKKRyvLaKmWj0KyIf4y8Y4kGyTCswtOhQ+56CZFJ31Pz6GkgPR6vzd/K+0aB
- 1pVKULeqP85DQviRxFhTn2j0dhqhbRB7hctdH7//WP1v3JMaTkAOxHUyZEDV+3v+oAEO
- gWRsgDRxQ9ec8xW0+AknNPhxb03FVWCCQ5y6l2vTQMIT0sHaraARZVhGbICkRcDX17C0
- K/CG6YXEbglz/95bl2SxaGW0LDfNVK1HBPSWoBAv0BUfryFNlCKxMv1CpZtJ/8LOzffs
- A/J+0SWD/tWqijJLWjGTv3TJxna0A5XkMra2tLfP2QCvzYZt/Vy8FYrm1NWp30UFl3et
- ZC4A==
-X-Forwarded-Encrypted: i=1;
- AL+hErFu1R04cFE24zsEqBSoCxpOhBgZaicxY5wUUQKNVNn5bDFd7zOv13Sqxm9b8NL2uCn/kG+vm577IyU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+WgLc4xiU5kkMmGOtXoJMENieNxG4CnxqeD8PvVIUScz3rsqrL
- I9XU0QtV0On9m1JSD8rvfA4aBzjujeIoP5OK1pyxW2fdkoQckQu8Hpv58RU88y+wblXtgAvYDcg
- S0AbUCTEE/RTmbI9inK+BgG9It9YXV+qgkV8JKuOhd0D0qcOTJ2t3Kx1Un1b+ib9zT2+I36c=
-X-Gm-Gg: AZFdTZfW20uHmKXdWfsqef6Ct5Z7/R6/SpNaBt4a8HJ2RZv9PQFQTtbGP2BBdng+B8f
- KNdgVs9FvZCnMgplprVUddJtSWaKbicfG06AP1HqDHXS/K2lnG8U6ii5DiobEsxg3vMd8U+N6fD
- b3bO0haSR5safVp+vXv2+viK9XeSntlmdbgg3wLujBUxkdZcRAXq7Kz8HG4lmzPwE5jwGCwN83W
- LiyNTx3I/KXBOi+GDQ3AEHP59/e3J9GkSCvbALDfz1Mm5+8t739QNLePOuYYVqgiVNMyT+5lrn/
- 26e1OqECZUZkIqGHts4DRmL+Y/tR05HZilFUfEkRxqLtTHCBcDONOPL90AXy4C0uayeQEXjR3lN
- ONsAYiXINyIkczhnEqMtJhIF772POqgnHk1nI2uVVaO/I41tYoM6YJqLw6iYgVEa4OZhp5A==
-X-Received: by 2002:a05:622a:7614:b0:55c:2657:9cb8 with SMTP id
- d75a77b69052e-55e46508cdfmr115428281cf.5.1796634246582; 
- Mon, 07 Dec 2026 01:04:06 -0800 (PST)
-X-Received: by 2002:a05:622a:7614:b0:55c:2657:9cb8 with SMTP id
- d75a77b69052e-55e46508cdfmr115427971cf.5.1796634246168; 
- Mon, 07 Dec 2026 01:04:06 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c525b64bf15sm407322366b.75.2026.12.07.01.04.03
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 01:04:05 -0800 (PST)
-Message-ID: <20b83406-51b6-4c83-b3ea-325c6aca0f81@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 10:04:02 +0100
+ bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
+ b=N6YyzRdVUFO6e0QlTjmH0J8B47OEOh5q3w49rZ5YS0z2yOskKA2Ky7d82lITH205/v
+ w67ZQWPo1HYQsK3C0DZKWfTqu4BS5riVZUtmcJkYygoc9FNhNQWHi8f2V5hUpImV/YQt
+ NDIPkiqBBv+BX6VuxSQlwn+cIQJRiqPk+arIAsm8Z8Ti8cOEeRMym2u1ZAG8dzlNHxxy
+ GcMINE38w3eA+l3VgBVvM42HviDfoOlB0dAkcn6HvcCDFf0No7Iox37b32OQHmZW5UB7
+ 5I5rgZnmUUuPOtm8Wv8KF3koYVVgysTlQenq6FZsMG7CCkZduF5h2xcUuws23hDWzmyw
+ YkNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796634332; x=1797239132;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
+ b=tgSfpV329BM2hx22Ian8vCMcY4i4jqPegEX0YqxYpnjplTEfM8u5HYt1/AHmz7ASKp
+ F6wzbYKg5GSyljV6VoTqNNv+tRl22gn4+0bqiRNDd0EqzVRzWIS+ZFiKoMggoS2EokNK
+ tLvu068InAfbei0Mp3ZggTogZOGzAoobw1ZuGhpoyfLqzLDDUaPmSddtsotBZTXeJYuN
+ kb05guRCOCilmwMco7GXv/CFc9j4f6q/75JSmCUYAIlVzR3R9ScDaIYefKU8NTjUpQ9k
+ 0HD5SuvFjKCTzvThGqGG2NClEe/eLdKbEtNFMof9PAIJs4Fphgg9PQfWqW1Nhi0Ap/tF
+ V2Tg==
+X-Gm-Message-State: AB4q+uGqW2JbwyGAtXF+wLuzDt8kW2jg/8t1nAcyjd08qcIe5ra1TCie
+ L7B/LjUqcT11b2oa+kuIQRLvQM9sMCrYZCo1HTlI3ma8gfj2KUMjO8mu
+X-Gm-Gg: AZFdTZeLNf8yxVLM5NCDzcU1rZNPdkyMdZQjAafuW+8G1AJRKBgvtZXWb2Qk6JIQSaS
+ pL9PKegJpNSX5uA/a357jQj8hUDFVXYC2YmMOyVS9/iAWQ3Vfy87rNs+hSaMmXRH05Tbh0e3ld7
+ 4byKHhIawNYBFn/Y+90x00xg0ATsV/jHcjR5VX3zh/UiREn5YByHPIFf+v3YKwtrhhHd7NZHcz6
+ PCJRKm5le3obIhBtuqHW8GLc7yK2u2kJ1Gs1FMZ9FuHoLwVJQihJsaC7VkYSl+A5yZHgMcxI079
+ d9WBkcEuK1+aDNmt6iTnJEg1aAsgRkm8dSQw6dn1+NE7qgiFVLHJITomP+By/Gq+ey/Aas8Y2s9
+ VrlgZ7TBHrblKGzQ6BbTAvgDb/RXQBrUAvv5gF1R2Fwgj74MT3KBJ/IwiN9T+jRwxqQW9YZ1XNA
+ I3QCimqN4NW8sFHkUmbEHZLOl8BAvTyB6+zIJFM+mBawQHYyZ6PgGgbY0FCVkko8PvrHXrnzmfv
+ d3LDAUVasQFosD4JM2YQPOaFlBjgnDzS4mPZ9iNj5uWhDFsil9k7ZzpttvWz7Rm9zAUmOXIATh0
+ zyOJsM/vr+OJBwJQ3sxJ0jJUUwyxkPM=
+X-Received: by 2002:a05:6000:d1:b0:4ad:d65:ab13 with SMTP id
+ ffacd0b85a97d-4d1ecced5ccmr14786386f8f.51.1796634332141; 
+ Mon, 07 Dec 2026 01:05:32 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d16e0b0c9bsm23367053f8f.3.2026.12.07.01.05.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 01:05:31 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ =?UTF-8?q?Ma=C3=ADra=20Canal?= <mairacanal@riseup.net>,
+ =?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+Date: Mon,  7 Dec 2026 10:05:21 +0100
+Message-ID: <20261207090522.12675-1-oaroraetimis@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207084914.8120-1-oaroraetimis@gmail.com>
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] drm/msm: Add an helper to trigger recovery
-To: Anna Maniscalco <anna.maniscalco2000@gmail.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261205-preemption_aware_hangcheck-v4-0-1df0153b07c2@gmail.com>
- <20261205-preemption_aware_hangcheck-v4-1-1df0153b07c2@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205-preemption_aware_hangcheck-v4-1-1df0153b07c2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX7vwE/jWtazcg
- 4u1TJpVpEAsvJvVXBMM6tFnaVONxtj06jxI5Yw/Qh80oFZEI7+UZ8AgOmKBHqqAu7iyBItg7ZMH
- ME6otwmZ1WsNUkoPtSTCKf3fGSLg7BM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX3iPay/8OgZWh
- 8cK/LpipGg+EgwEpiwacrdRDyMRLGh4IRpL0X/X9C+GCRhZiMt2fQ7cMNEe683wbHMfK22ditqi
- gLVCHiN+kyMapMhCs0rXySzhXEMGTbHUxsXBqP4Q4ocBjHf6LutrUAn8GX23ha/XWBk6yON21xB
- oVuvXZcWxzVesKb54K+e0uPsMiq/mVqLLq+2Dz3bRvVgVAVlHDYAlmqm4WBmnFbaICRC1unVoPD
- rfUstvQT2ZooqxVr3ReJicuQSX+M9mpEoLs0etkuHlumz2Ky6R1TFspLox5mDQilnbrBS082goC
- psmMeJ9y7FDULjRiJ65ScX7PLoFZHL3DoKnGl0GImdn5c7ZY6fcFFAQ5SVLFmnoDtCDKK34l6yx
- vQCbWDEUzUuc6Xq9W0omff9C7DkSM1e4CCRIy/xRDZKE6g6sochRnbAIiRXdfEsU4jl1K8lLoHy
- uxtuGQaPzcl+TX1y42A==
-X-Proofpoint-GUID: jph8Qg9EVMujRO8bpqxXSXWFgWN-bGjz
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b167687 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=sl4EHQDnAjwbOHLJTqEA:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-ORIG-GUID: jph8Qg9EVMujRO8bpqxXSXWFgWN-bGjz
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,18 +89,69 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 5:01 PM, Anna Maniscalco wrote:
-> Move the code to reset the timer and queue recovery to an helper to make
-> a subsequent change cleaner.
-> ---
+block_y * block_pitch can exceed INT_MAX and make the offset negative,
+which reads in front of the buffer. Use size_t for the block pitch and
+the offset.
 
-No s-o-b?
+Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+v2: drop the redundant casts.
 
-Konrad
+ drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 6f3ade34fad4..5a1b7c6100a7 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -32,7 +32,7 @@
+  * With this function, the caller just have to extract the correct pixel from the block.
+  */
+ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+-				 int plane_index, int *offset, int *rem_x, int *rem_y)
++				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+ {
+ 	struct drm_framebuffer *fb = frame_info->fb;
+ 	const struct drm_format_info *format = frame_info->fb->format;
+@@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+ 
+ 	int block_x = x / drm_format_info_block_width(format, plane_index);
+ 	int block_y = y / drm_format_info_block_height(format, plane_index);
+-	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+-										  plane_index);
++	size_t block_pitch = (size_t)fb->pitches[plane_index] *
++			     drm_format_info_block_height(format, plane_index);
+ 	*rem_x = x % drm_format_info_block_width(format, plane_index);
+ 	*rem_y = y % drm_format_info_block_height(format, plane_index);
+ 	*offset = fb->offsets[plane_index] +
+@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+ 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+ 			       int *rem_y)
+ {
+-	int offset;
++	size_t offset;
+ 
+ 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+ 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+ static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+ 				   int x, int y, int plane_index, u8 **addr)
+ {
+-	int offset, rem_x, rem_y;
++	size_t offset;
++	int rem_x, rem_y;
+ 
+ 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+ 					      plane_index) != 1,
+-- 
+2.56.1
+
