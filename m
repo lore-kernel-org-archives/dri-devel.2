@@ -2,46 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCD7606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E278606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lvy15kY2
+	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=t3O5fu8Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 334A410FBD0;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AFE9E10FBD1;
 	Tue,  8 Dec 2026 15:43:43 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B71A10E290
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 02:20:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8a
- 45zh7XmdAGN8kxSZaXqYo7fTZofEUV5ikr5XoOSYM=; b=lvy15kY2ilZ2P55HaJ
- Xom+Nw+WzUmpuSrs+2J+2qFA13f337KO3r1UCZxQX7QD8+QQKI+KBsYfdUmDzlV2
- 48W5UE/XAag+WfO4038T9cjGKgRntlfJDRvTj/plIsWEA1ct7Em2cMolaQuE9ooe
- FMh+CH+MvAWJTQTScGBMhWTl4=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
- by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
- _____wAX9RA4dBNrukrfMQ--.21455S2; 
- Sat, 05 Dec 2026 10:17:29 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Inki Dae <inki.dae@samsung.com>
-Cc: Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Krzysztof Kozlowski <krzk@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-samsung-soc@vger.kernel.org, stable@vger.kernel.org,
- Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/exynos: reject zero-sized plane destination
-Date: Sat,  5 Dec 2026 10:17:27 +0800
-Message-ID: <20261205021727.24-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8A3310E321
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 09:28:15 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so23707755e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 01:28:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796635694; x=1797240494;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=XNR9HVoY4qzcFaE45CIJcnpnMlj13vSafXQNupvMS8c=;
+ b=t3O5fu8YAXj6W9jrUubvpPrfoDGGDMotDYwXkmLr3l8zaGFlTkqyiQSpVQ6kWLdGSb
+ nEz/W2IFsymHHOs9flRh4D8Y0Nbpt571gSK2uGPEUlEsWQIpyYVJVFSd+7uvSckTCEYN
+ W/MzByV4Jq5ZtcKQ4TBoUOi/TH9UlXAOrUdlXEFPYTMIabcONjabx5WjuYct7RI6mZ9U
+ CgDzq9Z/XOo3h9K7lB69YeZPkgVAPSpXOZ5A/nhhjvrK6REboUOrmGPZPFyvrXqL7G2f
+ JYlU1lRUEock2QaafRbjBzAHj6/gAoAQlVlF3wvLAXcG4AbXG99U6ErZ4YIr0C8x1/lq
+ XMig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796635694; x=1797240494;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XNR9HVoY4qzcFaE45CIJcnpnMlj13vSafXQNupvMS8c=;
+ b=jHFo6vtDbjhgV2mn2haaak35TjQgaLGQaI48xopIcm+S/zGmurtXdrlKiDFl+rogtH
+ aE6si34cdN4w6AmlHGnx2k0ckkxfoS0EcC2scj92kkIEvXfin3jJKYhEouZwKdpJVT6G
+ AYAVV4PnReAh0WhcJby1GAG5GKoQdYZjNPt99rYoQOpJIoZ1asXcPr7sRPCmq3X25LyW
+ oooIGpdUII0DLr4UswN8UG6qkly9x7dw9jVGjUdcTKYAZOMEk2lqzg6HTjqYAQm6K9yc
+ +touXhb9QZVjBe+FbPcybqpv2aG0RzSO6t7P+0Nr3FpUv8psCea6sXCy/B8g4Qrbj9wn
+ iqlA==
+X-Gm-Message-State: APuU4Z8redVtsD7W0OMv9lmP1VAyLudavZSUWtNE6Ik88QbfY1Jv9K5e
+ K8rjQukd+6qUxJW9solK723CtSV4VtpXlmH5RaoIFBaOYF5IkL5elSZHkMwe5Yx7fww=
+X-Gm-Gg: AZFdTZdsMxRHrnvqXl9YjCGsMki5TectZCr3xIkYyQWRQ21BuTm3ZKco/MZt6sBT1Sh
+ Ag18rIRCWtZ65Pl2Hepg7jGqrP0YA5+ccW9dYG19YwlbmlHsp/UcCfUxsrBZrCFMyP2l7FgObmP
+ ulxsAJ3vZlJbqo+ypQap/cX1VxcNuE0KVPnRZAmqXRD5aLw31wIJh6wQgK9Iu4LIlFe0YbyN0AQ
+ 2D8mOtvy0B5y7g/U2QA3P5tRRntnfCdGqXbw8hdWJaIoyUObk3P+ClTsvy75S7fw18O9+w8v1g4
+ KApgEGVc0TK+1ZIDpxZAj2ixMLDZDIyye0MQkhlDoUQayPBiKsqD7ZmfcN5WoonecJyjOVy7GdC
+ EgdM9/nhA17ygN20GqeCVoq0L4s0yRWXofYq3KQ5zjKFk3UJiLU/J4+C3DG+w95ZDTsmW6VYPC0
+ tN64kEsbgSv8i3B8C/0s81u52W9J2rskNiaBvQUca/x3vtWctg0nsPWVS9Df7wweu7WRfzwmf6n
+ vPUDMUuUR81W9pg89GBucMsQl5wX/lRsjBOLgb/WNAbtJXRKzWmKDTW49xXtR0GfQZT2o8QTUKr
+ 3wHP3QckDEl3ksCiSSeSQhOQVgzM5+ltpgtUVtPSmKNOK2hhN5ET3LVQMG4YcpfSZvl9JtkUvFJ
+ zTXM8yi3mXyEmIbNynPrFFkumpP1o3KI=
+X-Received: by 2002:a05:600c:3ba6:b0:4bb:7bee:5496 with SMTP id
+ 5b1f17b1804b1-4bbeb8997ffmr242823345e9.13.1796635693797; 
+ Mon, 07 Dec 2026 01:28:13 -0800 (PST)
+Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net.
+ [83.150.40.162]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d172e41e27sm21632310f8f.21.2026.12.07.01.28.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 01:28:13 -0800 (PST)
+From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ Frank Obergfell <frank.obergfell@bytesatwork.ch>
+Subject: [PATCH v2 1/2] dt-bindings: display: panel: Add youritech ET050WV05
+ 5" LVDS Panel
+Date: Mon,  7 Dec 2026 10:27:55 +0100
+Message-ID: <20261207092756.415080-2-frank.obergfell@bytesatwork.ch>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207092756.415080-1-frank.obergfell@bytesatwork.ch>
+References: <Message-ID-deines-v1-0/2-Cover-Letters>
+ <20261207092756.415080-1-frank.obergfell@bytesatwork.ch>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wAX9RA4dBNrukrfMQ--.21455S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFW5JryrWrWxKryDCw43Awb_yoW8XF1fpF
- 47CFyayrW5Z3y7JayIya12yrWfWaySkF92gFWfCrZaqFn8try3A34ktF9rCay5JrWxGw12
- yr1DA3sxGryUCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR189JUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hnKCWsTdDm5sAAA3I
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,51 +95,47 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-exynos_plane_mode_set() computes the scaling ratio as
+Add the compatible string for the Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel.
 
-	exynos_state->h_ratio = (src_w << 16) / crtc_w;
-	exynos_state->v_ratio = (src_h << 16) / crtc_h;
-
-crtc_w/crtc_h are taken directly from the userspace atomic plane state.
-drm_atomic_plane_check() only bounds them from above (against INT_MAX),
-never rejects zero, so a DRM atomic commit with CRTC_W or CRTC_H set to 0
-reaches this division and raises a divide error.  The check runs before
-exynos_drm_plane_check_size() as well.
-
-Reject a zero destination size in exynos_plane_atomic_check().
-
-Fixes: 3cabaf7ea704 ("drm/exynos: add ratio calculation")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Signed-off-by: Frank Obergfell <frank.obergfell@bytesatwork.ch>
 ---
- drivers/gpu/drm/exynos/exynos_drm_plane.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../devicetree/bindings/display/panel/panel-simple.yaml         | 2 ++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml          | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_plane.c b/drivers/gpu/drm/exynos/exynos_drm_plane.c
-index 020e8c9..285ce08 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_plane.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_plane.c
-@@ -238,6 +238,13 @@ static int exynos_plane_atomic_check(struct drm_plane *plane,
- 	if (!new_plane_state->crtc || !new_plane_state->fb)
- 		return 0;
+diff --git a/Documentation/devicetree/bindings/display/panel/panel-simple.yaml b/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
+index 11d4a8275ecd..c3ba098486c5 100644
+--- a/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
++++ b/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
+@@ -389,6 +389,8 @@ properties:
+       - winstar,wf35ltiacd
+         # Yes Optoelectronics YTC700TLAG-05-201C 7" TFT LCD panel
+       - yes-optoelectronics,ytc700tlag-05-201c
++        # Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel
++      - youritech,et050wv05
  
-+	/*
-+	 * A zero destination width/height divides by zero in
-+	 * exynos_plane_mode_set(); the DRM core only bounds these from above.
-+	 */
-+	if (!new_plane_state->crtc_w || !new_plane_state->crtc_h)
-+		return -EINVAL;
-+
- 	/* translate state into exynos_state */
- 	exynos_plane_mode_set(exynos_state);
- 
+ if:
+   not:
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index a75a0130c4c7..d241b4d4e3bc 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -2007,6 +2007,8 @@ patternProperties:
+     description: YSH & ATIL
+   "^yones-toptech,.*":
+     description: Yones Toptech Co., Ltd.
++  "^youritech,.*":
++    description: Shenzhen Youritech Co., Ltd.
+   "^youyeetoo,.*":
+     description: Hong Kong Cybodev Tech Limited (youyeetoo)
+   "^ys,.*":
 -- 
-2.53.0
+2.47.3
 
