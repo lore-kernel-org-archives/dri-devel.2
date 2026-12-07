@@ -2,21 +2,21 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69447606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6392606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:37 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9079E10F41A;
-	Mon,  7 Dec 2026 15:42:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F8E610F423;
+	Mon,  7 Dec 2026 15:42:35 +0000 (UTC)
 Received: from exchange.fintech.ru (exchange.fintech.ru [195.54.195.159])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C966810E477
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:42:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3191D10E477
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:42:34 +0000 (UTC)
 Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
  (195.54.195.169) with Microsoft SMTP Server (TLS) id 14.3.498.0; Mon, 7 Dec
- 2026 18:42:31 +0300
+ 2026 18:42:32 +0300
 Received: from localhost (10.0.253.153) by Ex16-01.fintech.ru (10.0.10.18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Mon, 7 Dec 2026
- 18:42:31 +0300
+ 18:42:32 +0300
 From: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
  <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
@@ -33,10 +33,10 @@ CC: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
  <linux-arm-kernel@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
  <linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>, "Nikita
  Zhandarovich" <n.zhandarovich@fintech.ru>
-Subject: [PATCH v3 1/4] drm/bridge: analogix_dp: Check runtime resume before
- accessing hardware
-Date: Mon, 7 Dec 2026 18:42:21 +0300
-Message-ID: <20261207154227.574409-2-n.zhandarovich@fintech.ru>
+Subject: [PATCH v3 2/4] drm/rockchip: analogix_dp: Disable pclk if setting eDP
+ mode fails
+Date: Mon, 7 Dec 2026 18:42:22 +0300
+Message-ID: <20261207154227.574409-3-n.zhandarovich@fintech.ru>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
 References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
@@ -64,72 +64,52 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check runtime resume before continuing with the bridge's initialization
-or accessing AUX registers. A failed resume may leave the controller
-clock disabled.
+The eDP-mode register write via rockchip_grf_field_write() call can
+fail after pclk has been enabled. To prevent this, disable pclk before
+returning that error so the platform power_on callback, in turn,
+releases the clock reference it acquired on failure.
 
-Therefore, use pm_runtime_resume_and_get() so that an error return
-does not retain a runtime-PM usage reference.
-
-Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
-Fixes: 8fb6c44fe846 ("drm/bridge: analogix_dp: Grab runtime PM reference for DP-AUX")
-Fixes: c8f0b7cb01ea ("drm/bridge: analogix_dp: Add support for &drm_dp_aux.wait_hpd_asserted()")
+Fixes: 729f8eefdcad ("drm/rockchip: analogix_dp: Add support for RK3588")
 Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 Tested-by: Damon Ding <damon.ding@rock-chips.com>
 Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
 ---
-v1 -> v2: no code changes since v1.
+v1 -> v2: Use goto label to avoid repeating calls to
+clk_disable_unprepare() per Damon Ding's <damon.ding@rock-chips.com>
+suggestion.
 
-v2 -> v3: no code changes since v2.
+v2 -> v3: no code changes.
 
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 6df6963740d2..9d77c1d54a6d 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -19,6 +19,7 @@
- #include <linux/of.h>
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
+diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+index 3a80600eece1..8b24918cea64 100644
+--- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+@@ -140,14 +140,19 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
+ 	ret = rockchip_dp_pre_init(dp);
+ 	if (ret < 0) {
+ 		DRM_DEV_ERROR(dp->dev, "failed to dp pre init %d\n", ret);
+-		clk_disable_unprepare(dp->pclk);
+-		return ret;
++		goto err_disable_pclk;
+ 	}
  
- #include <drm/bridge/analogix_dp.h>
- #include <drm/display/drm_dp_aux_bus.h>
-@@ -994,7 +995,9 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
- {
- 	int ret;
+ 	ret = rockchip_grf_field_write(dp->grf, &dp->data->edp_mode, 1);
+-	if (ret != 0)
++	if (ret != 0) {
+ 		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
++		goto err_disable_pclk;
++	}
  
--	pm_runtime_get_sync(dp->dev);
-+	ret = pm_runtime_resume_and_get(dp->dev);
-+	if (ret)
-+		return ret;
++	return 0;
++
++err_disable_pclk:
++	clk_disable_unprepare(dp->pclk);
+ 	return ret;
+ }
  
- 	ret = analogix_dp_init_analog_func(dp);
- 	if (ret)
-@@ -1360,7 +1363,9 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
- 	struct analogix_dp_device *dp = to_dp(aux);
- 	int ret;
- 
--	pm_runtime_get_sync(dp->dev);
-+	ret = pm_runtime_resume_and_get(dp->dev);
-+	if (ret)
-+		return ret;
- 
- 	ret = analogix_dp_detect_hpd(dp);
- 	if (ret)
-@@ -1383,7 +1388,9 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
- 	if (dp->force_hpd)
- 		return 0;
- 
--	pm_runtime_get_sync(dp->dev);
-+	ret = pm_runtime_resume_and_get(dp->dev);
-+	if (ret)
-+		return ret;
- 
- 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
- 				 wait_us / 100, wait_us);
 -- 
 2.43.0
 
