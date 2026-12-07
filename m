@@ -2,141 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD4B606A32D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:41:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LI2eHCVt
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333DD606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A644F10F418;
-	Mon,  7 Dec 2026 15:40:54 +0000 (UTC)
-Received: from CWXP265CU008.outbound.protection.outlook.com
- (mail-ukwestazon11020122.outbound.protection.outlook.com [52.101.195.122])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A482210F418
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:40:47 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yWK34X1bKDjesizpF066j3YbB5OpmmoR/hbKJM/PXUldWbcP2RhR8elAMPe1J0b5+LFrxcdVeJxqC08JcL0im1c+C8ABnPzkzx2hQNYL3kIcblP3f+dz/4MTX9QNWpuLL05BzclOg40PJKaWn+yT+c9H2V/HOG0au4PCJUQMsJOdFkAljhb80v4hfrKYYPoWxKKOSpcaK8ILijuo3589GuKJqNLHyR8hjf4EdbWUye53NZvBeN/dDaqE2mTNsfX4SOlkK933gCgJpVtKJYW0xhqQEsnMAAKBuTaEnSThzPpnTqwb2bSAsGCtXmMIrQGq3QoF5/gYnMaGZ70qEK5NOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4n67MfhmLtnrfXvnoTgfyG1zG6AofBgGA9mrxGAEYXs=;
- b=wAV4gNLmXaSC+fcAaNUZtv8iUVgqeIBnliQr9oTBfFUTmi6mP5Yeu9NOKZRt2QTPJWO4nNPLAvDOYFAgVmTepIugH/kUSCixiXA/QQ+wh4yQ1CbFV/SLzacnTYeuEFqc5fHOYZv8jTYLB7FARuRBZUkhQpTHoy2DYF0QhSKP3onaToEO7gGW+9BDMb/gGCWLwOoZuHOs1rWQrNw9TQDXMv9b+8vqbwe43PqcYiIs2VUeP0GjfPkAnnAqkVgyrHqBrjKYrX+Nu4OF6pc2szP7yXPw7Oj9XLhY+EhoVG/UcyY2h2W/JbqpYjGyTEc3SUAS9TH9C465Mjp7ZWCWsxosPw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4n67MfhmLtnrfXvnoTgfyG1zG6AofBgGA9mrxGAEYXs=;
- b=LI2eHCVteKcSizBH8PPjgHQvyEaW3B+YpFua38xU1Dvqe8TZGNitEsI/hj4HhPLn47qsSeZkJf1vGrfs+uEm4B34HAH6EW71XctEnHJFFsKE4Nfwe6MhUDzWc1nT0OSJdfOUUafvDv14HU53I3z/O1Kro6PPcsJC5+xHPdOWm+U=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO2P265MB3547.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1b5::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:40:43 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:40:43 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 15:40:41 +0000
-Message-Id: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
-From: "Gary Guo" <gary@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-X-Mailer: aerc 0.22.0
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
- <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
- <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
-In-Reply-To: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
-X-ClientProxiedBy: LO4P123CA0540.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:319::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8AD8B10E477;
+	Mon,  7 Dec 2026 15:42:34 +0000 (UTC)
+Received: from exchange.fintech.ru (exchange.fintech.ru [195.54.195.159])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6350F10E477
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:42:33 +0000 (UTC)
+Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
+ (195.54.195.169) with Microsoft SMTP Server (TLS) id 14.3.498.0; Mon, 7 Dec
+ 2026 18:42:30 +0300
+Received: from localhost (10.0.253.153) by Ex16-01.fintech.ru (10.0.10.18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Mon, 7 Dec 2026
+ 18:42:29 +0300
+From: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+To: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
+CC: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Damon Ding <damon.ding@rock-chips.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sandy Huang
+ <hjc@rock-chips.com>, =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, <linux-rockchip@lists.infradead.org>, 
+ <linux-arm-kernel@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>
+Subject: [PATCH v3 0/4] drm: analogix_dp: Handle runtime resume failures
+Date: Mon, 7 Dec 2026 18:42:20 +0300
+Message-ID: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB3547:EE_
-X-MS-Office365-Filtering-Correlation-Id: 26c86577-5e70-4b0a-9c63-08df547873f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|10070799003|376014|7416014|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: tSxf0DejPj+flkbk0fCsHUkJ5MxKftwstav6s7kIhfbDyLo/5CpeYB1YoLj/u0w0GnGDlrJEIU8zCy6HZPUUnSZvJMp9jkWtjsClQOXp2VtFgiC75OaJ3soTmljWowPwo5erRRoz3aFZlJOZWRagIrOwKTx6cY/PbgNBR61yKS6PbynPtKIeeI3iNrpmfj1G9k/gsY9PudLXjwUWEdludMgoO2UPklG+XRCJVZlXlYOXdMgscNK6EsZjr2dZtYWNwfi8Ld7IOnPMsuSta3kZewfj4DrNp6B8LyYSYlPVN6XbBOfpySbU5XlrV/9ZyCT1OMwU9fskjQsrPj+hIE4xIjBYD/jSfltaJDZZDxVxlIaN/PSF4fSU3CdJWG2yGs9D2cIeeMdII+EAwH+oVIvYaugxoTcBnQAptA33lAEEN3/folmRSDUwq/A+adrYskAlDlfT3QS+PywHVu2zA7Pvt8u9Xuko82Ez8hcj0bR2VfsqfS5AwNT3+pO7MOvt6RRlM29HbnFDudD6EGLk5wj4S+FK1kkpAoiKiAwq6iYQ1sh0s6vYJMESdOg/eVFUzPbm2JCZTBfy0tP/gAsaPypvK1MTmjVr5wG29/CDVAKm7oVG7m7YdQhTVPxRYZRFTZxBjZrBG7VuK0NifInQfQsBeb+R7YFt6Lwv/VqCSGEgJA0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(4143699003)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OWZMNm5pU3g4OTFoS3UxbzhEOUVJSnQwODVSWVJ6NndTK0EvL2sxVGVaK3dM?=
- =?utf-8?B?d1BybDQzN05LWmgvdlFVRWtrTUJIZTNSdHdOZi8yL2dqU2xtOVZGR1VNcFpI?=
- =?utf-8?B?clFjVzF4UHJJOFJNR1ZORWdLNzMyN1hZZDI5dkRzclk4NDY2Q3VpeE9Kb2kx?=
- =?utf-8?B?Y1F3TjZNVURHK2dJQ1NYeEtUS1crWWYreUhOWFdsQUxTa0tRYUFqR0VJeWhi?=
- =?utf-8?B?Q2N0MitpK0xaUEhobjhsRUgwbHp3dytZMmkyOGRWNVBzZTZNM29DRk45Qzl0?=
- =?utf-8?B?dWdTL0haQmlibXQ2VEhNTll2ZmZweE5hOGIxSnFiekRSS2dCYzRhM2dqd25D?=
- =?utf-8?B?eFE4SDlBQ2NmRzdKS1RldW5vemNMMTQ3VnlwQVV2VU9VeXpWVDAvVnhkd29Q?=
- =?utf-8?B?MGg2MnEvZWxlcHNVT2NTb2dyV0pwTGZmWkRybGFlU0F1NXdQQ3pMSU91WUtL?=
- =?utf-8?B?aG9rNmxhbnJtUnFrK2E2U3JIRjdtRStzSHdWOUVNWjNiQmg5THJDd2luR0c3?=
- =?utf-8?B?YkZ2OXk1Nm5MT3Urc1FDQ2xxMzE0YTVuUDc0QUZBT0djTW92cm52L0JDcXEr?=
- =?utf-8?B?dFZPamZnQWMvUVJEU0JMV3NzanQzUUt3N2IxUXBINmZScTRCdUNTOE5nZkhm?=
- =?utf-8?B?d3JrdXNUUkJBM29INkI1bEVQVFR4VG53cTR1NVVuOWZnUUtHTHhMNUxpcEFF?=
- =?utf-8?B?aS8wQ2VkZVJFN3FXZS8zWmhXRUNPUEhENllTd3ZRK1RhdFc3YzNUNWFYUENK?=
- =?utf-8?B?b0xYcGxhcnNPVXBsWkNYM29TLzJqT282RGl5NkQxNFhBNkVUTGkwZ0RQdnVY?=
- =?utf-8?B?c3N1Uk1na2lLU3UrcVpuOWRib1dCN1N2YndaOU9kc0VPaWhsZVYwRGxMaS9i?=
- =?utf-8?B?cnpMcGZ3N0NWMjNRaTZUc1hXV0pKMkNIKzhseFNDaXJQMmxhRm5rQ1p0TU92?=
- =?utf-8?B?c21jM0lNMVVGcXh5dGVYOXhJalRnbWM0T1ZzaklXeUJtMzd1d1EzVHdIMFVK?=
- =?utf-8?B?Mkltb0hxVWl1TDB5cWRpVWNCbWhlbk1xTnIwYjNOcmRLVFg1OWkxd09jZ3V0?=
- =?utf-8?B?SnZWc2E0ME1ScWRtRlNZNjBKNmhsdTRsS1doTzBPNlkrdE1WaFZ1TnN4cGxO?=
- =?utf-8?B?Y0V0aEZQekkzK2JTMU41VUxTbFI1WEdxelJId0ZlZWlqUnRoUEM1VmNuSTR6?=
- =?utf-8?B?Nm14SmpzeDRyL2ZGR0pjcnVSck9YOEZFUWhaOHh6Q0JtNk8rc21ESDd1TnIr?=
- =?utf-8?B?Z09pTnZ4dFVxeEZUV3hBUG9pQ2xSRFpIYmlVU2xEak93WkRuQXZGVEVxLzd0?=
- =?utf-8?B?b2ZIelZ4VmRXZGFOeXV4bWIxMHE5ZklGZjBCTmtFaEovQTk3SnFlR1pBdll5?=
- =?utf-8?B?Q0ExZXIxQzloU29sNEFudmxWTlRtWU9lMXM2VDNvZWhIdVRmb3hGd2xiQnlX?=
- =?utf-8?B?NGZBVFdpVzNsVy85cVNUSW42UVZKaEtsYXVxSlJCVWlCK2hHS3BEVXlvUlQ0?=
- =?utf-8?B?RG5qZkE2R0dubWRuUjczTGg4OHE3K2VkbVVHcEtiUWRZRUdCOTdGMHV2Tndo?=
- =?utf-8?B?bE8vdkJPTXkvc205YnlaZXh5RlZNLzhKZDdLdjB2NHlsOGZXZlU5SEZLcFpL?=
- =?utf-8?B?aTZaeGlST3gwem41YkdheWdnVmR5TmRmRkp3SEN4ZVlxRnhBTHZNaWZkUDlt?=
- =?utf-8?B?YkpGL2RFbEpqYTkwV3RIVXBQRkhhOGtJTFZGZ3Iwb3FiMXh2R2pCR3JZekFv?=
- =?utf-8?B?VWJjMVZseDFVbkpMSktIUmFtWWp0Ky9Ec2xJN3A5anFUQnhuOXNqWUtqOGQ0?=
- =?utf-8?B?d0NBVFRoLzBEWnQzUWVuWmZmS1VieWZDdVF3VEJ2aXljOGdOR2dUVnlhSUZ5?=
- =?utf-8?B?VytQQ2Q1ODJmekNzWUJXcWFnN1JZUjNHYU91d1FERnM4WHI3eTlDYzZUTDhZ?=
- =?utf-8?B?NnBwMlovd1I5SnhVdkdmcFAvVGYwOC8yd2NiWjZlMm4zWFI2MEw2Y0Y0VWRQ?=
- =?utf-8?B?dTY2b0hWRlpWSGtaV0owRzJFcXFIcXJub3NhcDNHOEpFcjArQW52VVladUlu?=
- =?utf-8?B?Vlg4aTBTVkJmd2ZQTkdkVE1VMWNSTk1RRGpxZzdCak1PdFRsY1NJRmRvWU5t?=
- =?utf-8?B?M0Fnd3pGL2J6SnJTTkZuc2VPVzljeFlZa3N6UC8wWno2NFFiemlYU2gzRXdW?=
- =?utf-8?B?cmpMeUhNSHdXdkp3bU0vTExodmtxM1p1WUQ3RzIrbVJvMXN3MGtVQVJqVjBm?=
- =?utf-8?B?RHNJRHg3K3FON2NDZWpjSjZIT2xzdkErMDBRT29iMkdZNE5tSTk1Zmc1WXNC?=
- =?utf-8?B?TVpBN0czMVRhMERSZFA4YlI1V1c2MG91YkErTGRzQUNTd0NwWFV0Zz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 26c86577-5e70-4b0a-9c63-08df547873f3
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:40:43.0608 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lgXENtvFQY6aiuPazl7onYM4umO7poSSbWWbqLkDr4TXfDNiJ4ed0+O2dbksUWVmNmmUzmE+8rdsib7QoC/aHw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB3547
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Ex16-02.fintech.ru (10.0.10.19) To Ex16-01.fintech.ru
+ (10.0.10.18)
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -148,118 +53,85 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
-> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
->> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
->>> +/// The registration of a VFIO PCI variant device.
->>> +///
->>> +/// Owns both the VFIO device reference and the registration data, tyi=
-ng
->>> +/// resource lifetimes to the PCI binding scope `'a`. The device is re=
-gistered
->>> +/// on construction and unregistered when the `Registration` is droppe=
-d.
->>> +pub struct Registration<'a, T: Operations> {
->>> +    dev: ARef<Device<T>>,
->>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->
-> This should just be T::RegistrationData<'a> and Registration should be
-> #[pin_data].
->
->>> +impl<'a, T: Operations> Registration<'a, T> {
->>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its=
- callback data.
->>> +    ///
->>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not =
-manage DMA ownership, or if
->>> +    /// it provides an SR-IOV configuration callback, which this abstr=
-action does not support.
->>> +    ///
->>> +    /// # Safety
->>> +    ///
->>> +    /// The returned `Registration` must be stored in the bus device p=
-rivate data of the driver
->>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped =
-while that driver is being
->>> +    /// unbound from `pdev`, or when its probe fails.
->>> +    pub unsafe fn new(
->>> +        pdev: &'a pci::Device<device::Core<'_>>,
->>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->
-> This could also be a generic error E.
->
->>> +    ) -> Result<Self> {
->
-> This should return impl PinInit<Self, Error> where Error: From<E>.
->
->>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_con=
-figure() {
->>> +            return Err(EINVAL);
->>> +        }
->>> +
->>> +        let dev =3D Device::<T>::new(pdev)?;
->>> +
->>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin=
-_init(reg_data, GFP_KERNEL)?;
->>
->> Eh, why does this need to be boxed? Actually, why do we need to allocate
->> separately at all? Couldn't `Device` just hold the registration data by =
-itself
->> instead of having to hold a pointer?
->
-> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do =
-access
-> T::RegistrationData via Registration (see below),
+This series addresses the unchecked return from phy_power_on() in
+analogix_dp_resume(). The driver currently continues controller
+initialization and reports a successful resume even if PHY power-on
+fails. Patch 4 checks platform power-on and PHY setup errors and returns
+them after unwinding the resources acquired by the resume attempt.
 
-If it's part of the device we could also access it via the device.
+Propagating these errors safely requires two preparatory fixes. The
+bridge setup and AUX paths currently ignore runtime-resume failures and
+may still access hardware after a failed resume. Patch 1 checks resume
+in those paths and avoids retaining a PM usage reference when it fails.
 
-> plus the registration data's
-> lifetime is better represented by Registration having explicit ownership.
+On Rockchip, the platform power_on() callback leaves pclk enabled if
+setting eDP mode fails. Patch 2 fixes this partial rollback, allowing
+patch 4 to return a platform power-on error without invoking power_off()
+after an unsuccessful power_on().
 
-True, but we also don't have unpublishing methods so the `Device` will alwa=
-ys
-have a reference to the registration data, so whether having a dangling
-reference in the `Device` or having already-dropped-data in `Device` doesn'=
-t
-look like a big difference to me.
+At Damon Ding's suggestion [11], patch 3 changes the platform power_off()
+callback to return void. The core ignores its return value, and the
+Rockchip implementation always returns zero. Its existing error logging
+and clock cleanup are preserved.
 
-The only mechanism that prevents `DeviceBase::open` from touching
-`RegistrationData` is the assumption(?) that it won't be called after
-unregistration?
+Patch 4 depends on patches 1 through 3. Patches 3 and 4 also depend on
+the Exynos pipe-clock conversion posted by Alexandre Marquet [1]
+(used in the development of this series, now v2 in [10]), or Marek
+Szyprowski's alternative [2]. Both move the pipe clock to encoder
+enable/disable and remove the platform power callbacks. Neither Exynos
+patch is included in this four-patch series; only one of the two
+alternatives is required.
 
-Best,
-Gary
+Important note on related work: patch 1 overlaps with the analog-init
+cleanups [3][4] and may require include-block adjustments when combined
+with [5][6]. The bridge-detect PM fix [7] is complementary to this
+series. Also, patch 4 builds on Pengpeng Hou's earlier proposal [8] and
+addresses the platform power-on and unbalanced-clock-cleanup concern
+raised in its review [9].
 
->
->>> +    /// Prepare the variant driver's state for a PCI reset.
->>> +    pub fn reset_prepare(&self) {
->>> +        T::reset_prepare(&self.reg_data);
->>> +    }
->>> +
->>> +    /// Complete the variant driver's state update after a PCI reset.
->>> +    pub fn reset_done(&self) -> Result {
->>> +        T::reset_done(&self.reg_data)
->>> +    }
->>> +
->>> +    /// Signal the VFIO error interrupt and return the PCI recovery re=
-sult.
->>> +    pub fn error_detected(&self) -> pci::ErsResult {
->>> +        // SAFETY: This owner keeps the initialized VFIO core device a=
-live.
->>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detect=
-ed(self.dev.as_raw()) };
->>> +        // The VFIO PCI core only returns results `pci::ErsResult` rep=
-resents.
->>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::Non=
-e)
->>> +    }
->>> +}
+AI assistance: Codex was used to analyse the error paths, help draft the
+changes and commit messages, and prepare this cover letter.
 
+[1] https://lore.kernel.org/all/20261027-drm-misc-next-manta-auxbus-v1-2-3a45c3cf531d@a-marquet.fr/
+[2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+[3] https://lore.kernel.org/all/20261120083302.3719465-1-m.szyprowski@samsung.com/
+[4] https://lore.kernel.org/all/20261111094845.1673-1-laixiangwu@cmss.chinamobile.com/
+[5] https://lore.kernel.org/all/20261113082305.541652-1-damon.ding@rock-chips.com/
+[6] https://lore.kernel.org/all/20261111164243.77775-2-blum@kernel.org/
+[7] https://lore.kernel.org/all/20261119103742.1161858-1-m.szyprowski@samsung.com/
+[8] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
+[9] https://lore.kernel.org/all/20260828092624.9054B1F000E9@smtp.kernel.org/
+[10] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
+[11] https://lore.kernel.org/all/ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com/
+
+v1 -> v2: Use a better Fixes: tag in patch 3. Also, use goto-based error
+pathing instead in patch 2 to avoid repeating calls.
+
+v2 -> v3: Add patch 3 to make the platform power_off() callback return
+void, as requested by Damon Ding. Renumber the previous patch 3 as
+patch 4 and update the dependency descriptions and references to
+Marquet's Exynos conversion. No code changes to the existing patches.
+
+Nikita Zhandarovich (4):
+  drm/bridge: analogix_dp: Check runtime resume before accessing
+    hardware
+  drm/rockchip: analogix_dp: Disable pclk if setting eDP mode fails
+  drm/bridge: analogix_dp: Make the platform power_off callback return
+    void
+  drm/bridge: analogix_dp: Propagate errors from runtime resume
+
+ .../drm/bridge/analogix/analogix_dp_core.c    | 36 +++++++++++++++----
+ .../gpu/drm/rockchip/analogix_dp-rockchip.c   | 15 ++++----
+ include/drm/bridge/analogix_dp.h              |  2 +-
+ 3 files changed, 39 insertions(+), 14 deletions(-)
+
+-- 
+2.43.0
 
