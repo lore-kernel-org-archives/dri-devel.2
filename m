@@ -2,53 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89904606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24255606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY6f+hjp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E6F1210E609;
-	Mon,  7 Dec 2026 18:28:07 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id A198010E609
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:28:01 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
- Mon,  7 Dec 2026 10:27:58 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
- Mon,  7 Dec 2026 10:27:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
- WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
- Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
-Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
-Date: Mon, 7 Dec 2026 18:27:52 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
- steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 850F010E619;
+	Mon,  7 Dec 2026 18:28:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA2C310E619
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:28:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id CA192620A9;
+ Mon,  7 Dec 2026 18:28:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714FF1F00936;
+ Mon,  7 Dec 2026 18:28:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796668127;
+ bh=eqQ0gvtLgEIo6YgQJgkeKUt84Bv3N6KFo1ZDKtIk6K8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=aY6f+hjpYBH/JeDZWyO9raOU0v6O0fldYMyudJ7G/XM8KCe65t0earrsMXYwgun+N
+ hk9vcFDkorrtxoRMRv5vZ9Vr3cNk5ilxmdC4QLvDB4iZRCWHTgERiqGcrFWqEATx8c
+ vapWzrvjFI+y+pMqv+EpTnjnYiP/aL1D2U+JyeSiO6D4T9QpzZSQbQiFv42Q7zSlr5
+ La1q3eJIeWLQ4BdfpiiVSysm8UfVwAcdFppnU5vDabXeXrghA/FEwHn3FoxcBDzx92
+ s//t4GfsollRnW79WRlcS0+6sCq/w+oh+W5zmSpNqEt8jzh5bDt+0/hnDi8j8rYByY
+ TrJF2p0PWde2Q==
+Message-ID: <sashiko-outbox-254730@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
+ for head timing readback
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261207170313.11255-2-muniquefeitoz4@gmail.com>
+References: <20261207010725.4103-1-muniquefeitoz4@gmail.com>
+ <20261207170313.11255-1-muniquefeitoz4@gmail.com>
+ <20261207170313.11255-2-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:28:47 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,184 +50,178 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> that returns both the physical address and the length of the maximal
-> physically contiguous mapping starting at a given IOVA, bounded by a
-> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> traverse large IOVA ranges by actual mapping granularity instead of
-> fixed PAGE_SIZE steps.
-> 
-> The core IOMMU layer accumulates across entries for drivers that only
-> report single-entry lengths, so callers always get the maximal
-> contiguous range from a single call.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/nouveau: nv50_disp_super_2_2() unconditionally sets
+  tmds.high_speed
+- [Medium] drm/nouveau: pre-GF119 OR state maps BPP_24_422 to 24 bpp
+  like BPP_24_444
+- [Low] drm/nouveau: commit message omits supervisor 2.2 DP and TMDS
+  changes
+- [Low] drm/nouveau: brittle GSP check and undocumented
+  nvif_outp_inherit fields
+--
 
-I can't say I'm much of a fan of churning all the drivers with a fiddly 
-interface which only helps one very specific usage, which most of those 
-drivers will never do anyway...
+commit 9a10d7a84e6f08861c82f151890b0cb7d0432adf
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-We already have the pgtable_walk interface in io-pgtable, so why not 
-just generalise that up to the IOMMU API level, and have VFIO accumulate 
-physical ranges with its own callback? Pagetable traversal in general 
-has plenty of potential use-cases - in principle even the exiting 
-read_and_clear_dirty op, except in that case the callback also has to be 
-provided by the pagetable format itself. Plus if you want to make an 
-efficiency argument around reducing the number of IOMMU API calls, then 
-surely having the ability to accumulate multiple physical ranges within 
-a single walk call, without having to restart walking each time, and 
-then make just one combined unmap at the end, is the ultimate?
+> drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+>
+> Add NVIF_HEAD_V0_STATE and nvif_head_state() to expose the hardware head
+> timings and pixel clock already read by nvkm_head_func.state() to the
+> DRM client layer, together with the scanout structure (interlaced or
+> progressive), the sync polarities and the output pixel depth.
+>
+> To make the readout usable without regressing runtime paths:
+> - split out a lightweight nvkm_head_func.timing() callback for
+>   nvkm_uhead_mthd_scanoutpos() so vblank hardirq only performs the
+>   existing raster timing BAR0 reads without extra clock/OR reads or
+>   64-bit divisions;
+> - widen nvkm_head_state.hz to 64 bits for Blackwell's 35-bit pixel
+>   clock, read the upper bits and ADJ1000DIV1001 in gb202_head_state(),
+>   and use div_u64() on it in nv50.c so 32-bit builds still link;
+> - apply ADJ1000DIV1001 only to custom pixel clocks in nv50, gf119 and
+>   gv100 head state, computing the clock and depth_valid in local
+>   variables before single stores so concurrent readers cannot race;
+> - decode the pixel clock MODE field (CLK_25/CLK_28/CLK_CUSTOM) on nv50
+>   and gf119, reporting 0 Hz for a head without a raster so that
+>   nv50_disp_super_2_1() keeps skipping PLL programming for it;
+> - read the interlaced state on all chips, and all valid PIXEL_DEPTH
+>   encodings and sync polarities on gf119 and later;
+> - expose sync polarities from pre-GF119 DAC/SOR/PIOR state and add a
+>   peek mode to nvif_outp_inherit_*() so callers can validate head state
+>   before acquiring the IOR;
+> - drop the spurious WARN_ON(1) on valid PIXEL_DEPTH encodings that can
+>   be seen when reading back firmware state.
+>
+> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-It would be an op that drivers could optionally implement _instead_ of 
-iova_to_phys (since a generic iova_to_phys implementation based on it 
-would obviously be trivial), so initially you'd only need to bother with 
-the VFIO-relevant drivers, but I could see a complete conversion of all 
-the other "embedded" drivers being of some potential benefit to 
-iommu-dma too.
+[Severity: Low]
+Should the commit message also describe the two supervisor 2.2 changes in
+nv50.c?
 
-Thanks,
-Robin.
+nv50_disp_super_2_2_dp() adds an early return when !ior->dp.nr || !ior->dp.=
+bw,
+and nv50_disp_super_2_2() now updates ior->tmds.high_speed before calling
+ior->func->clock(ior).  Neither behavioral change nor its rationale is
+mentioned in the changelog.
 
-> Key design decisions per review feedback:
-> - New callback takes an inclusive last_iova endpoint parameter
-> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
->    preserves the legacy 0-on-failure semantic
-> - generic_pt walker stops at physical discontiguity (like unmap)
-> - phys includes intra-granule offset; length measured from iova
-> - iommufd uses batch_add_pfn_num() with u32 segment clamping
-> - cond_resched() in the core accumulation loop
-> - Zero-length from a backend is treated as a driver bug (fail closed)
-> 
-> Patches 01-05: Core API, io-pgtable backends, generic_pt
-> Patches 06-23: Per-driver implementations (18 drivers)
-> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
-> Patches 29-33: Remove deprecated wrappers and old ops members
-> 
-> Changes from v3:
-> - API now takes last_iova endpoint (per JGG review)
-> - Core accumulates across entries for non-iommupt drivers
-> - generic_pt walk restructured to stop at discontiguity
-> - phys carries intra-granule offset; length accounts for alignment
-> - Added iommu_iova_range_len() helper for safe inclusive range calc
-> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
-> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
-> - iommufd reader normalizes PA by page_offset after translation
-> - VFIO replay paths converted (no more open-coded merge loops)
-> - iopt_get_phys() converted to single-call
-> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
-> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
-> - KUnit tests added (unaligned/discontig/clamp/unmapped)
-> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
-> - generic_pt scan bounded by last_iova (endpoint early-stop)
-> - BCM2712 top-level leaf no longer triggers false assertion
-> - Legacy ops fallback in first commit for bisectability
-> - commit messages updated to match actual implementation
-> 
-> Changes from v2:
-> - generic_pt accumulates contiguous entries (per JGG)
-> - vfio/iommufd split into independent patches
-> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
-> - Old iova_to_phys removal patches appended (29-32)
-> 
-> Changes from v1:
-> - Error return changed from 0 to PHYS_ADDR_MAX
-> - Invalid domain detection via ops (not domain->type)
-> - iommu_iova_to_phys() becomes thin wrapper
-> - generic_pt uses log2_to_int()
-> - One patch per driver
-> 
-> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
-> - KUnit iommufd_iova_to_phys_length: 4/4 pass
-> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
-> - iommufd_fail_nth: 8/8 pass (fault injection active)
-> - dmesg WARNING/BUG from IOMMU: 0
-> - lockdep violations (PROVE_LOCKING=y): 0
-> - checkpatch --strict: 0 errors, 0 warnings
-> 
-> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
-> 
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> 
-> Guanghui Feng (33):
->    iommu: introduce iova_to_phys_length in iommu_domain_ops
->    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
->    iommu/generic_pt: implement iova_to_phys_length
->    iommu/arm-smmu-v3: implement iova_to_phys_length
->    iommu/arm-smmu: implement iova_to_phys_length
->    iommu/qcom_iommu: implement iova_to_phys_length
->    iommu/apple-dart: implement iova_to_phys_length
->    iommu/ipmmu-vmsa: implement iova_to_phys_length
->    iommu/mtk_iommu: implement iova_to_phys_length
->    iommu/exynos: implement iova_to_phys_length
->    iommu/fsl_pamu: implement iova_to_phys_length
->    iommu/msm: implement iova_to_phys_length
->    iommu/mtk_v1: implement iova_to_phys_length
->    iommu/omap: implement iova_to_phys_length
->    iommu/rockchip: implement iova_to_phys_length
->    iommu/s390: implement iova_to_phys_length
->    iommu/sprd: implement iova_to_phys_length
->    iommu/sun50i: implement iova_to_phys_length
->    iommu/tegra-smmu: implement iova_to_phys_length
->    iommu/virtio: implement iova_to_phys_length
->    iommu/vsi-iommu: implement iova_to_phys_length
->    vfio: use iova_to_phys_length for efficient unmap and replay
->    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
->    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
->    drm/panfrost: switch to iova_to_phys_length
->    drm/panthor: switch to iova_to_phys_length
->    iommu/io-pgtable: selftests switch to iova_to_phys_length
->    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
->    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-> 
->   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
->   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
->   drivers/iommu/apple-dart.c                    |  24 +-
->   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
->   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
->   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
->   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
->   drivers/iommu/exynos-iommu.c                  |  27 +-
->   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
->   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
->   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
->   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
->   drivers/iommu/io-pgtable-arm.c                |  26 +-
->   drivers/iommu/io-pgtable-dart.c               |  25 +-
->   drivers/iommu/iommu.c                         | 128 ++++++++-
->   drivers/iommu/iommufd/Kconfig                 |  13 +
->   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
->   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
->   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
->   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
->   drivers/iommu/msm_iommu.c                     |  33 ++-
->   drivers/iommu/mtk_iommu.c                     |  26 +-
->   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
->   drivers/iommu/omap-iommu.c                    |  44 +++-
->   drivers/iommu/rockchip-iommu.c                |  19 +-
->   drivers/iommu/s390-iommu.c                    |  31 ++-
->   drivers/iommu/sprd-iommu.c                    |  27 +-
->   drivers/iommu/sun50i-iommu.c                  |  26 +-
->   drivers/iommu/tegra-smmu.c                    |  22 +-
->   drivers/iommu/virtio-iommu.c                  |  19 +-
->   drivers/iommu/vsi-iommu.c                     |  26 +-
->   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
->   include/linux/generic_pt/iommu.h              |  13 +-
->   include/linux/io-pgtable.h                    |  16 +-
->   include/linux/iommu.h                         |  58 ++++-
->   35 files changed, 1218 insertions(+), 298 deletions(-)
-> 
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+[ ... ]
 
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gp=
+u/drm/nouveau/nvkm/engine/disp/nv50.c
+> index 03a5f88a4b993..eb3e7162e3c30 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+
+[ ... ]
+
+> @@ -246,6 +250,10 @@ nv50_sor_state(struct nvkm_ior *sor, struct nvkm_ior=
+_state *state)
+>  	}
+> =20
+>  	state->head =3D ctrl & 0x00000003;
+> +	state->sync_valid =3D true;
+> +	state->nhsync =3D !!(ctrl & BIT(12));
+> +	state->nvsync =3D !!(ctrl & BIT(13));
+> +	state->depth =3D nvkm_disp_pixel_depth((ctrl & 0x000f0000) >> 16);
+>  }
+
+[Severity: Medium]
+Can nv50_sor_state() (and likewise nv50_pior_state() and g94_sor_state())
+misclassify BPP_24_422 as BPP_24_444 on pre-GF119 GPUs?
+
+nvkm_disp_pixel_depth() returns 24 for both encoding 4 (BPP_24_422) and
+encoding 5 (BPP_24_444), and returns 0 for both PIXEL_DEPTH_DEFAULT and
+reserved encodings.  Unlike gf119_head_state(), gv100_head_state(), and
+gb202_head_state(), pre-GF119 OR state does not clear depth for BPP_24_422
+and struct nvif_outp_inherit_v0 has no depth_valid flag.
+
+If firmware leaves a pre-GF119 TMDS SOR or PIOR active in BPP_24_422,
+callers such as commit "drm/nouveau/dispnv50: read back hardware mode
+timings on probe" will treat the reported depth of 24 as 8 bpc RGB 4:4:4
+and program BPP_24_444 into the core channel until a full modeset.
+
+[ ... ]
+
+> @@ -1299,6 +1335,8 @@ nv50_disp_super_2_2(struct nvkm_disp *disp, struct =
+nvkm_head *head)
+>  		nv50_disp_super_2_2_dp(head, ior);
+> =20
+>  	/* OR-specific handling. */
+> +	if (ior->type =3D=3D SOR && ior->asy.proto =3D=3D TMDS)
+> +		ior->tmds.high_speed =3D khz > 340000;
+>  	ior->func->clock(ior);
+>  	if (ior->func->war_2)
+>  		ior->func->war_2(ior);
+
+[Severity: Medium]
+Does setting ior->tmds.high_speed unconditionally here break Dual-Link DVI
+and pre-GM200 TMDS modes above 340 MHz?
+
+Previously ior->tmds.high_speed was only set in gm200_sor_hdmi_scdc() on
+GM200+ HDMI outputs with SCDC.  Dual-Link DVI (ior->asy.link =3D=3D 3) spli=
+ts
+the pixel clock across two 1/10-ratio links and never uses HDMI 2.0 1/40
+clocking, and GF119 through GM107 have no SCDC support.
+
+With a custom or overclocked Dual-Link DVI mode above 340 MHz (or a
+pre-GM200 GPU driven above 340 MHz via nouveau.hdmimhz), gf119_sor_clock()
+and ga102_sor_clock() will program the HDMI 2.0 1/40 speed (0x14) and
+div2 =3D 1, breaking display output.  Gating this on ior->asy.link !=3D 3 a=
+nd
+ior->func->hdmi && ior->func->hdmi->scdc would avoid misprogramming those
+outputs.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c b/drivers/g=
+pu/drm/nouveau/nvkm/engine/disp/uoutp.c
+> index 9887b3898505b..93514eb4544fa 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c
+
+[ ... ]
+
+> @@ -423,14 +423,23 @@ nvkm_uoutp_mthd_inherit(struct nvkm_outp *outp, voi=
+d *argv, u32 argc)
+
+[ ... ]
+
+>  	args->v0.or =3D ior->id;
+>  	args->v0.link =3D ior->arm.link;
+>  	args->v0.head =3D ffs(ior->arm.head) - 1;
+>  	args->v0.proto =3D ior->arm.proto_evo;
+> +	args->v0.sync_valid =3D ior->arm.sync_valid;
+> +	args->v0.nhsync =3D ior->arm.nhsync;
+> +	args->v0.nvsync =3D ior->arm.nvsync;
+> +	args->v0.depth =3D ior->arm.depth;
+> +	args->v0.gsp =3D outp->func->inherit !=3D nvkm_outp_inherit;
+> =20
+>  	return ret;
+>  }
+
+[Severity: Low]
+Would checking !!outp->disp->rm.client.gsp be cleaner than comparing
+outp->func->inherit !=3D nvkm_outp_inherit?
+
+Other disp code (nvkm_outp_new_() and nvkm_uconn_uevent()) checks
+disp->rm.client.gsp directly for GSP-RM mode, which will not break if a
+future non-GSP backend overrides .inherit.
+
+Also, the commit message does not mention the new depth and gsp fields
+added to struct nvif_outp_inherit_v0 and struct nvif_outp_inherit_info.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207170313.1125=
+5-1-muniquefeitoz4@gmail.com?part=3D1
