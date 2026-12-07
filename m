@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A84D606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95B5606A334
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ao0mLYe/
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YoHJnXoM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5EB7510FC1F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C59210FC20;
 	Tue,  8 Dec 2026 15:44:14 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 27BDB10E9FE
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:38:20 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-48e3b22e971so1637117f8f.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:38:20 -0800 (PST)
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com
+ [209.85.221.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 63E5D10EA1A
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:38:23 +0000 (UTC)
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4a32576da88so2025662f8f.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:38:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650698;
- x=1797255498; darn=lists.freedesktop.org; 
+ d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650702;
+ x=1797255502; darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
- b=ao0mLYe/O1gn+8mkyPfeZZahcvV/u37BjFjnXGkrpNlDdXm4jCQyGVW+3zOfWiGxCk
- EZVA6i43RV2UsLBim7lwoWdcW5ckpSmYy6GQHvPo7FW7KUSyRCA2ogpsbMj9nXNeXQlj
- 8UrY5MYWMzhz7GMT8eF4/YDpmT1KilF6CjT23slGqIQVjeU/IKLCB5hFwQ5weZYdCghd
- tEL0hHDwCekyfd8Hw4wS3Py9zLpIiF7SLPxUz6jmPePw9AQDkniZwFxKE8BYUyjHGZjx
- urquEOpppwSbtQfLm36KaPnZNd4UNOJvGQez/pNVNpu+hnURhGNjX3vav0uDrKEhS2wz
- w1eg==
+ bh=nqlZj+bJfbNJD9GD4NLzAvezgoX9quxXJYD7s7YNK3I=;
+ b=YoHJnXoM6A5uXZ7FkmSOEqbzi7SpvcRnZT8bZuC83XIWY/JxH0fP5zcVHbtoV/iCnh
+ sglaSUzp+jtMNFHCH2tYOhOC8OwgBTpHx78k4exlwP51A9nergFxQI8tmnC5mh0kkp5J
+ dUZ3hbUKbsHlXQWuM7W/6A2Mf7f9cMAI5G7QqmHkS2UAYmylm6yjvf4ayCWBMo1/9vJV
+ mWWGMXC90mV1MS/m2dbUYOvM+tib3CnGVMnKVduvhMnLK7rGc+dKNbibRUap6LkxNE29
+ vnV9N4hqCZ8Hcr8uEzTh6ONP393+lsL2VEdJOzdTYmH0HSzyERebfzGp4MY7fahfr5SS
+ UfDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796650698; x=1797255498;
+ d=1e100.net; s=20260707; t=1796650702; x=1797255502;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
- b=QYrap98CtRrRfgPUcOH02KD0obc3OW+Fw/OYYXXg0Ll6RACI7ZFp6dYhy1CvfadX/k
- BNkg7ZA+hLdQ+uMuWouHugBahyTI2NS8M1Wgq57oBt0HFS3jxbTRpjTDHBiHrr63Q1iN
- lPfhL1PUp5O6BBxGpzy7NBAjpiieYdB9w6FLkWtqIGZa724ERvj11+Up21iUzvEBe3hO
- m0Favn+ovGr07BnLI/YGfCrx0FgLN8p34TSv8PQ10CQOPqZLtMul9cqUqw1Ql+sBVxrP
- jyLrfl6L1bbEn/W+//nRoBifPhPdBaYyEikN/HXR4q0Tb0zo0JYnTaPZ3Dux3L1phVUa
- JXXA==
+ bh=nqlZj+bJfbNJD9GD4NLzAvezgoX9quxXJYD7s7YNK3I=;
+ b=whQ0eN7D6xBOGdPT+lsEymzzE6q29H/FC7N94hyctAB7x8aSGRxzIPVVuN/84jPGdD
+ tEzjx5/rgLvj87is4iJKBFHAOkAAyky+8+ida4uTTMp4gcp+8Cd6ReGN4TD8GZddHKYz
+ c1UlZr5Mh+M+UP0dhjwQ/hZf0e2AQcfUrEhjpuHsm9nB8+v137tfEN7M4SWW28G+JFLF
+ PrJuDxPjxQFMRUrldYY4qa1dio3XhyVKpgcjAzA9i/m4fT2sR+j2GmjEwn0BpLurhQJa
+ aqjASnioqWezXK9CCXoKQqEF7vQWmtDcO4PoAy8kS+6F40G6CtSSB/k7G0eYcjg/qs+F
+ vlkQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEPnDrmbkBLdbnVgUHbBu/+ujJTonri8k415RehH02R/UAOtEbGuFcvI8qxJr/GnJr/jbKttlTYruA=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/qBYEDguG1HqqbxM6Y3ZUv7kY0Vb0rJD3/CVR+z5BKKvD35wei
- AZETR4nZuOltxvrGHlVB516IRV3QKPU1/QzgLmyMoypyMexOyMdSY5lLYD4f9RVSbDU=
-X-Gm-Gg: AZFdTZePHFzl/chcrwVl5/qBmoDCxu9RSfqc1R6kCGTsH1Z01p0+NPCI5fmQSK+MkNP
- aGK+/UEH+yZFTSxEvNITD9jQONZEz+9kp0GaySmbVpdNvz1uFc9sHETiB/uQreX86+E1+fQIvZL
- 2y6ZQ2Tg2YUA5uTOIiAIZE1HFO230mzeqUfBaYcGMBQEn0GK2vz2bF8bExSfGz4HIUrIj9nSjFT
- 1+f9fnY47uN1IsBabRbbHrGcivMa0RMyEUzRYmdxNBfSCU2tKaOMcpyuPQafdG7+YvJjffYXrjn
- GX7LXfM5DR98hjKZ8eFGAhkGDt3tx6b52z2373YmpYGx83rUt5pa/bVMn6inl3khvKH9DRrEjKI
- I49eE/YVpNlA4HSKXoVRCYgpsfmLtniLUDb7L7+X4biJItwtsQk8f6HX18yhdGfXTxRe8J9/MnP
- xJ3AT6D9pPfe94k75JjJ4Jk5AWKtA/E79k0uxBT+Fl6kGoQlA4zLMD0osGciU2ucry0nKKGVZJN
- hL2SMxyTc43Uq12Nl0oN6s7oDQ0d15XO0dZxn+il4GwGH559hvGfAmkXlRFoUz1hXVBbO9+SQSC
- 63egeDI5mprHIWJeEHc0hQ1YPI/aC6gC0T7mLHT9i8n/KHb1IYQG
-X-Received: by 2002:a05:600c:628b:b0:4bb:8711:fee8 with SMTP id
- 5b1f17b1804b1-4bbeb8d43f9mr206640005e9.20.1796650698414; 
- Mon, 07 Dec 2026 05:38:18 -0800 (PST)
+ AL+hErE3C+JyLsJaNVgfwhF9MKo2V5D9/2FUl3fX7emR/NoUvtFxUmqpeckCQIIzbNayOokk1gEREklh+rQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE0Y3adxhT0vipiBlIOCYeQb9QeqrZWG5xcn90A9pnM/Z4pNbWj
+ B37Atti08dsKn4qh4Og6fd5ix5A0/tPQ1mm73OMtAnvUwZbWs6OsfjvjBkFvjBhybag=
+X-Gm-Gg: AZFdTZfiFnoyHfhTsI9Lhsa0LHhPvqwjXe/mwK6xb59+sQKuL6E/CCZM6xOhf4hAMrV
+ Ebxb0Ysniq91t0t5LNr7BBBDWQy8pCRxI0Mi9+jQ96nAq899+nIupkBYf1i19R537hPGqxUJiG6
+ W2x0UrZy3eDf464vcCY4nXUFKvnwTHEnz5bjLQFd85UZPq5ciuaBxLZtmhhNd0s6t0IPlw63T1S
+ AYLrh1t+3mSD+4/TinZUx8O2xW542sdOJSW1pn/NbNeKCP4AdSI5lWwqO9bCEr+snw9vaVk4Fch
+ 6Dt5P7wMcQHA3tKTlcViPaqZk/Fc0wL6e5p+5bIS2ERy8E/BaCMoivC/6VIa3IITPbANVLEN4/k
+ 2KX6ow+Nw2E0zU4sAU/U/qzLrdoBKpSBAYcv7xfFpTTP4T7G+yMsjB405p/gJktowdeyyuhKOIZ
+ j3DZxowjMGwzLEwjLYWjmEmBZYPDpBatIZDrMde2TRoSlzNrmpZoSstZUS5rcZcV+W8Nun4hgvr
+ V86XQqQriNNg5u24X1n5sm14maN6ijaRjdpsJpr1mg47ejZnmx1ocsnMRvXxa6l0GQSjArDQpIq
+ bPm+FA3SniJPRnVGRxUIbBcJ6TH9DDc=
+X-Received: by 2002:a05:6000:2886:b0:4a8:dbbd:69ab with SMTP id
+ ffacd0b85a97d-4d1e851dad2mr21183275f8f.27.1796650701780; 
+ Mon, 07 Dec 2026 05:38:21 -0800 (PST)
 Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.16
+ ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 05:38:17 -0800 (PST)
+ Mon, 07 Dec 2026 05:38:21 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>
 Cc: Alexander Potapenko <glider@google.com>,
@@ -81,10 +81,10 @@ Cc: Alexander Potapenko <glider@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org,
  kernel-team@cloudflare.com
-Subject: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin
- reports
-Date: Mon,  7 Dec 2026 13:38:01 +0000
-Message-ID: <20261207133807.3175503-5-matt@readmodwrite.com>
+Subject: [PATCH v5 06/10] drm/locking: print deadlock backtraces with
+ stack_depot_snprint()
+Date: Mon,  7 Dec 2026 13:38:03 +0000
+Message-ID: <20261207133807.3175503-7-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
 References: <20261207133807.3175503-1-matt@readmodwrite.com>
@@ -112,131 +112,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Caleb Kan <ckan@cloudflare.com>
 
-KMSAN stores ordinary origin stacks and synthetic alloca and chain origins
-in stack depot and retains the resulting persistent handles. Once a later
-patch stores compressed frames, these handles can refer to records whose
-frames must be decompressed before use, while kmsan_print_origin() still
-relies on the pointer-returning stack_depot_fetch() API.
+When a modeset lock acquisition returns -EDEADLK, DRM saves the call chain
+and prints it if the caller later attempts another lock or drops its locks
+without first calling drm_modeset_backoff(). This diagnostic currently
+fetches the saved stack through stack_depot_fetch().
 
-Use one KMSAN_STACK_DEPTH array to materialize each origin and chained
-stack in turn. Preserve the chain's head and next-origin handles before
-reusing the array for the chained stack. The array covers both the regular
-save limit and the smaller synthetic records.
-
-Pass the scratch array into a common origin-printing helper. Keep local
-storage for standalone kmsan_print_origin() calls, but let kmsan_report()
-reuse its existing stack_entries array after printing the report stack.
-With x86-64 Clang 19, the regular nested report path uses 752 bytes, below
-its 768-byte size before this conversion.
-
-lib/stackdepot.c is uninstrumented, so stack_depot_fetch_into() unpoisons
-the successfully copied range before returning it to KMSAN. Remove the
-now-redundant explicit unpoisoning of chained entries. Origin depth and
-use-after-free metadata remain in the handle's extra bits and are
+Later patches compress the frames of persistent stack depot records and
+remove stack_depot_fetch(), which cannot return a pointer to them.
+Use stack_depot_snprint() to format the stack. Keep the PAGE_SIZE
+buffer and leave the warning text, existing indentation, and backtrace
 unchanged.
-
-Update test_stackdepot_roundtrip() to use caller-owned storage while
-retaining its frame-count and kmsan_check_memory() checks. This verifies
-that the copy-out API returns initialized entries to instrumented callers.
 
 Signed-off-by: Caleb Kan <ckan@cloudflare.com>
 [mfleming: reworded for compressed frames]
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 ---
- mm/kmsan/kmsan_test.c |  4 ++--
- mm/kmsan/report.c     | 28 ++++++++++++++++------------
- 2 files changed, 18 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/drm_modeset_lock.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/mm/kmsan/kmsan_test.c b/mm/kmsan/kmsan_test.c
-index 31f47cc4dab4..7c04e4b21873 100644
---- a/mm/kmsan/kmsan_test.c
-+++ b/mm/kmsan/kmsan_test.c
-@@ -669,7 +669,7 @@ static void test_long_origin_chain(struct kunit *test)
-  */
- static void test_stackdepot_roundtrip(struct kunit *test)
+diff --git a/drivers/gpu/drm/drm_modeset_lock.c b/drivers/gpu/drm/drm_modeset_lock.c
+index c8efa89c69da..43316687f7f8 100644
+--- a/drivers/gpu/drm/drm_modeset_lock.c
++++ b/drivers/gpu/drm/drm_modeset_lock.c
+@@ -94,16 +94,13 @@ static noinline depot_stack_handle_t __drm_stack_depot_save(void)
+ static void __drm_stack_depot_print(depot_stack_handle_t stack_depot)
  {
--	unsigned long src_entries[16], *dst_entries;
-+	unsigned long src_entries[16], dst_entries[16];
- 	unsigned int src_nentries, dst_nentries;
- 	EXPECTATION_NO_REPORT(expect);
- 	depot_stack_handle_t handle;
-@@ -680,7 +680,7 @@ static void test_stackdepot_roundtrip(struct kunit *test)
- 		stack_trace_save(src_entries, ARRAY_SIZE(src_entries), 1);
- 	handle = stack_depot_save(src_entries, src_nentries, GFP_KERNEL);
- 	stack_depot_print(handle);
--	dst_nentries = stack_depot_fetch(handle, &dst_entries);
-+	dst_nentries = stack_depot_fetch_into(handle, dst_entries, ARRAY_SIZE(dst_entries));
- 	KUNIT_EXPECT_TRUE(test, src_nentries == dst_nentries);
+ 	struct drm_printer p = drm_dbg_printer(NULL, DRM_UT_KMS, "drm_modeset_lock");
+-	unsigned long *entries;
+-	unsigned int nr_entries;
+ 	char *buf;
  
- 	kmsan_check_memory((void *)dst_entries,
-diff --git a/mm/kmsan/report.c b/mm/kmsan/report.c
-index d6853ce08954..0770658ba932 100644
---- a/mm/kmsan/report.c
-+++ b/mm/kmsan/report.c
-@@ -83,9 +83,9 @@ static char *pretty_descr(char *descr)
- 	return report_local_descr;
- }
- 
--void kmsan_print_origin(depot_stack_handle_t origin)
-+static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
-+					unsigned long *entries)
- {
--	unsigned long *entries = NULL, *chained_entries = NULL;
- 	unsigned int nr_entries, chained_nr_entries, skipnr;
- 	void *pc1 = NULL, *pc2 = NULL;
- 	depot_stack_handle_t head;
-@@ -97,7 +97,8 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 	buf = kzalloc(PAGE_SIZE, GFP_NOWAIT | __GFP_NOWARN);
+ 	if (!buf)
  		return;
  
- 	while (true) {
--		nr_entries = stack_depot_fetch(origin, &entries);
-+		nr_entries =
-+			stack_depot_fetch_into(origin, entries, KMSAN_STACK_DEPTH);
- 		depth = kmsan_depth_from_eb(stack_depot_get_extra_bits(origin));
- 		magic = nr_entries ? entries[0] : 0;
- 		if ((nr_entries == 4) && (magic == KMSAN_ALLOCA_MAGIC_ORIGIN)) {
-@@ -123,14 +124,10 @@ void kmsan_print_origin(depot_stack_handle_t origin)
- 			origin = entries[2];
- 			pr_err("Uninit was stored to memory at:\n");
- 			chained_nr_entries =
--				stack_depot_fetch(head, &chained_entries);
--			kmsan_internal_unpoison_memory(
--				chained_entries,
--				chained_nr_entries * sizeof(*chained_entries),
--				/*checked*/ false);
--			skipnr = get_stack_skipnr(chained_entries,
--						  chained_nr_entries);
--			stack_trace_print(chained_entries + skipnr,
-+				stack_depot_fetch_into(head, entries,
-+						       KMSAN_STACK_DEPTH);
-+			skipnr = get_stack_skipnr(entries, chained_nr_entries);
-+			stack_trace_print(entries + skipnr,
- 					  chained_nr_entries - skipnr, 0);
- 			pr_err("\n");
- 			continue;
-@@ -147,6 +144,13 @@ void kmsan_print_origin(depot_stack_handle_t origin)
- 	}
- }
+-	nr_entries = stack_depot_fetch(stack_depot, &entries);
+-	stack_trace_snprint(buf, PAGE_SIZE, entries, nr_entries, 2);
++	stack_depot_snprint(stack_depot, buf, PAGE_SIZE, 2);
  
-+void kmsan_print_origin(depot_stack_handle_t origin)
-+{
-+	unsigned long entries[KMSAN_STACK_DEPTH];
-+
-+	kmsan_print_origin_with_buf(origin, entries);
-+}
-+
- void kmsan_report(depot_stack_handle_t origin, void *address, int size,
- 		  int off_first, int off_last, const void __user *user_addr,
- 		  enum kmsan_bug_reason reason)
-@@ -193,7 +197,7 @@ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
- 			  0);
- 	pr_err("\n");
+ 	drm_printf(&p, "attempting to lock a contended lock without backoff:\n%s", buf);
  
--	kmsan_print_origin(origin);
-+	kmsan_print_origin_with_buf(origin, stack_entries);
- 
- 	if (size) {
- 		pr_err("\n");
 -- 
 2.43.0
 
