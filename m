@@ -2,43 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5068606A326
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DD9606A333
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM3xI6ji
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fO1Gh/aJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1DB4D10F486;
-	Mon,  7 Dec 2026 16:27:08 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C41A110F47F
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7B1D741211;
- Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4870A1F00936;
- Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796660821;
- bh=0+MDG5K/bt3J7uOlc9KXwZ4/xVz+6lHJR+xmdGtGf/s=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=NM3xI6jiwM4LtJIu1e8qX5ihV9oXqfp/q+/T89orAnPhn08gl412JpTpucUFVSj4u
- mAFkQh8dx5hhwBDyhEkCFNWKY7wV2dYoGg8+MbajbFlsiEN6U8wR0EmZsZ7G3oNNqu
- 4mtv6N2aooA4RokBlz675JRKZT0EmjPzsZoiIa2Svc7dpyLpLv9V42DUIflvQdX109
- eKpbpbzMUnqL/DN6h1dy67ojppgz8bseOE5xSAaslDqknYFf8QmGL+ld0Sjw5Cp/9E
- cwZr6zvcn/NRdWBgqbgW8mvrhNugApOTco3UEqsaTkpj1UTOz1yIAt+s0oWkJ6/tj2
- g/xzsyhA5MzaA==
-Message-ID: <sashiko-outbox-254469@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 14/33] iommu/msm: implement iova_to_phys_length
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 045F510E4E2;
+	Mon,  7 Dec 2026 16:27:20 +0000 (UTC)
+X-Greylist: delayed 393 seconds by postgrey-1.36 at gabe;
+ Mon, 07 Dec 2026 16:27:13 UTC
+Received: from sender6-op-o13.zoho.com (sender6-op-o13.zoho.com
+ [165.173.180.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE8CD10F48A
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 16:27:13 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660825; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=gDxmZHkG3liM+fAvOQJc84MJrw7jHS/A6JKoD6H6txW2v27PEx12Jbl9zAGSAB5trKM/vWV4yiJ2o410vUjdNbQOdGHTDBgNzXr9bbIfLewA/t1obXWIXAw2lp646HMjWfee6OEiEjh/Pyo8YM84w6eEBUYXFU8Zl9PH3/mAdfY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796660825;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=LYAkBVwwrj4a5YQk0JPvksTjBJIZW+qWi87t41QQ50o=; 
+ b=RtHvlguNZ/1A5BaD52fkwrAc8n2nkGc8tNm/ZSJI70MfUnEwv83lSdmgFyoaUEb/DicYG6BXISsPDKAqo7D4FZ3llyxJFv9AezAF/0xs/aYcKSt+upEKbEEyyiL94B6j+Me+oALThZe1CJOA2XZFXdAMr4199i7W8xy804mJkG0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
+ dmarc=pass header.from=<adrian.larumbe@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=fO1Gh/aJzO5Z1Dy3zDr/NKWcI/7CdZ17kUQc0iUVm+gj+8nbgvQBDOsroczPLFyd8eAiwVcWC6wAamdkGVYRTef6MpWe8BXL4IF10b45aXR0lZOZrUlzfXqO9RvCfKDbmMP5bEUZtwZ+WNn9YjKwGMtMXEJCA6bB2ArMQ0gc4RE=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=LYAkBVwwrj4a5YQk0JPvksTjBJIZW+qWi87t41QQ50o=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796660824403921.6732371487268;
+ Mon, 7 Dec 2026 08:27:04 -0800 (PST)
+Date: Mon, 7 Dec 2026 16:27:00 +0000
+From: Adrian Larumbe <adrian.larumbe@collabora.com>
+To: Haoming Gao <Naixumogu@whut.edu.cn>
+Cc: boris.brezillon@collabora.com, Steven Price <steven.price@arm.com>, 
+ Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/panthor: Fix overflow in fdinfo engine time conversion
+Message-ID: <axbeSpToSyJpd6Xb@sobremesa>
+References: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:27:00 +0000
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.651.51
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,73 +64,61 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/msm: 32-bit overflow/truncation in
-  msm_iommu_iova_to_phys_length()
---
+Reviewed-by: Adrián Larumbe <adrian.larumbe@collabora.com>
 
-commit f861e609047b692a36f35d888facb049eeb4a9d9
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+On 21.11.2026 23:27, Haoming Gao wrote:
+> The timestamp counter accumulates GPU ticks per DRM client. Multiplying
+> that counter by NSEC_PER_SEC in u64 can overflow before the division by
+> the timer frequency, even when the result in nanoseconds fits in u64.
+> 
+> On an RK3588 with a 24 MHz timer, drm-engine-panthor dropped from
+> 768569012750 ns to 422647638 ns between two reads of the same client's
+> fdinfo. The GPU cycle counter continued to advance.
+> 
+> Use mul_u64_u64_div_u64_roundup() to preserve the full product and keep
+> the existing rounding. The helper was checked against a 128-bit
+> reference on the board, including at the first wrap boundary.
+> 
+> Fixes: e16635d88fa0 ("drm/panthor: add DRM fdinfo support")
+> Signed-off-by: Haoming Gao <Naixumogu@whut.edu.cn>
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index dc8d0191aef4..39b827a9b9cc 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -8,6 +8,7 @@
+>  #endif
+>  
+>  #include <linux/list.h>
+> +#include <linux/math64.h>
+>  #include <linux/module.h>
+>  #include <linux/of_platform.h>
+>  #include <linux/pagemap.h>
+> @@ -1708,8 +1709,8 @@ static void panthor_gpu_show_fdinfo(struct panthor_device *ptdev,
+>  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_TIMESTAMP) {
+>  #ifdef CONFIG_ARM_ARCH_TIMER
+>  		drm_printf(p, "drm-engine-panthor:\t%llu ns\n",
+> -			   DIV_ROUND_UP_ULL((pfile->stats.time * NSEC_PER_SEC),
+> -					    arch_timer_get_cntfrq()));
+> +			   mul_u64_u64_div_u64_roundup(pfile->stats.time, NSEC_PER_SEC,
+> +						       arch_timer_get_cntfrq()));
+>  #endif
+>  	}
+>  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_CYCLES)
+> 
+> base-commit: 878c885830ef004a32e8974c4d1ae14e2ea30c5a
+> -- 
+> 2.43.0
 
-iommu/msm: implement iova_to_phys_length
-
-This commit replaces msm_iommu_iova_to_phys() with
-msm_iommu_iova_to_phys_length() to report the contiguous length within the
-current supersection or 4K page clamped to last_iova, returning
-PHYS_ADDR_MAX on translation failure.
-
-> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-> index d79d5ff2a5517..abe9d4b6dbc70 100644
-> --- a/drivers/iommu/msm_iommu.c
-> +++ b/drivers/iommu/msm_iommu.c
-
-[ ... ]
-
-> @@ -558,13 +563,23 @@ static phys_addr_t msm_iommu_iova_to_phys(struct io=
-mmu_domain *domain,
->  	par =3D GET_PAR(iommu->base, master->num);
-> =20
->  	/* We are dealing with a supersection */
-> -	if (GET_NOFAULT_SS(iommu->base, master->num))
-> +	if (GET_NOFAULT_SS(iommu->base, master->num)) {
->  		ret =3D (par & 0xFF000000) | (va & 0x00FFFFFF);
-> -	else	/* Upper 20 bits from PAR, lower 12 from VA */
-> +		if (mapped_length)
-> +			*mapped_length =3D min_t(size_t,
-> +					 SZ_16M - (va & (SZ_16M - 1)),
-> +					 last_iova - va + 1);
-> +	} else {
-> +		/* Upper 20 bits from PAR, lower 12 from VA */
->  		ret =3D (par & 0xFFFFF000) | (va & 0x00000FFF);
-> +		if (mapped_length)
-> +			*mapped_length =3D min_t(size_t,
-> +					 SZ_4K - (va & (SZ_4K - 1)),
-> +					 last_iova - va + 1);
-> +	}
-
-[Severity: Medium]
-Can last_iova - va + 1 overflow or truncate to 0 in size_t here?
-
-MSM_IOMMU only builds on 32-bit ARM where size_t is 32 bits, while the
-domain aperture spans 0 to 0xFFFFFFFF.  For a full-aperture lookup
-(va =3D 0, last_iova =3D 0xFFFFFFFF), last_iova - va + 1 wraps or truncates
-to 0 in min_t(size_t, ...), setting *mapped_length to 0.
-
-iommu_iova_to_phys_length() then hits WARN_ON_ONCE(!len) and fails the
-valid translation with PHYS_ADDR_MAX.  iommu_iova_range_len(va, last_iova)
-avoids this by saturating the inclusive range length at SIZE_MAX.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D14
+Adrian Larumbe
