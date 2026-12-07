@@ -2,83 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7207A606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 07:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563FC606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 07:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fy0eWv3f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2382Snd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D0A0610E24D;
-	Mon,  7 Dec 2026 07:12:41 +0000 (UTC)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACFC310E24D
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 07:12:35 +0000 (UTC)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b421e8d111so1827945a91.3
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 23:12:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796627555; x=1797232355; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EziDOwaria52+MyKp/hLaSwOIAcMEoHNKDxMe8QY6GA=;
- b=fy0eWv3f/wqk7uYW8yzmIAOHOBqeJXO+9tkblS0eSD6GUJu2mritjBNcOGF8JW8yE8
- 3UPYh29wIksDkEt19MZVqugMt4VIhUN/a2Hbl0ihXQ+EUTD8cGciLJqRZwlErkbOdWyk
- VnUxNQNDV2pTwp829Ke2oUeupn6rrQ9yVmiWI2Skqa7jsMbXpwBGUqrigqKeY4b5ssDp
- 0aO9ZHFjmnt0A36acYWacwtsQ8f/qHlL1V48noCF5PVtbc4gnmLRavJ2OHFBIKk5TAdq
- 2ddNwdSNHnKILI7rRaCgR7qwliNeXHX8dCUoLEj5N6HFEKISWWNQhgUgLVrP+tyNpifR
- JVCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796627555; x=1797232355;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=EziDOwaria52+MyKp/hLaSwOIAcMEoHNKDxMe8QY6GA=;
- b=a1bhX7xTs834Yu4QdkzjQOEEOLHMO1aZPxczkhuHteaviXEHJuBqvn75slecEnnx/0
- M1jq+MIJZiPkjntxneyNX8XQl9tHFF8B3rEdLIgo9P6jj3RyLMYdNxC/uKbNcVHNFwrI
- nayMP2S/O2RTv2MBM3CgHI6voUgv+SRoJ0hA8mw33bI99uVtOf2OWMtuU6JeZYVvCZce
- hQP2qQA319kdIyrrl5uu9MeB0lnxbe6Iu8cNV5EgVv4z/6426WTW3cvuC8Kyp4QhJMAk
- I9dkfl0xl5BcSLcwRI0lAvCr631Lssz9sORg5NlKZc00A3NenziOADzRpO0AaF9tKtdj
- VYhA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEYGSr9686i7jGOIcGUkNKauEUarQTUj2lGrHBQxROSmt4KU5ePMl5LMBKkZboG/IbcQ6HlqDNdjzI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH4LQS43YUpvlO/xnOSYfitmgU+MqyMdx/FR3eLyOep26zROW4E
- C+p7lNKOYs6gQVQKhHXD7LtyQV8WYkMi9AuG6QAvR2ZEO8HofRwknl/6
-X-Gm-Gg: AZFdTZed8l2NQXwynykloyvG62QTDT0hswQKc2BgXZ3kxmsXuVHIHMsqraTt2DYD+6w
- JyH9ZudSMHEqRX9wxpGAYi5kNy1kuqQlPS5WROeoq6n5SlDlmHdN4knckH0gB1Cv0EWudRGqWsO
- nZct2pIJ5qVsSi7inMkZGdFchKdAgww6iyfksVuYfitQXAXxAwjGmL8p5mpuGdN3WywbDQd4V1j
- LeL3XIeCS/YjcQ9LL280d+eEC03HCPrb2yL2BY8tEVSJk0iCO93xzX8el/uZddcqRjV4DdM+Xr7
- +3WBpbP07qPr1ooyFn6WODNqDZ4cZ6AmWYdyqFnB1RkFO52J76SAECNREYO/Wr3LBnoWCt0fUOw
- sfNb4G5iGl0une8zdCY4oRaPjZUWILcdW6v82JznIUtc07bg4BvaHRJLo1zh/DpvL9Yhe5DH4mL
- juLRZdvbKZQDxP9vZMtcEUPt1qTfhjTai9fTZDU3enebxbI+kjTvciYcXX0zAoHtadeqSJIJOj4
- 4LA3fSs22EG33y3UYcVpdnLQYy62jTp7pDpjgEobIDpb+oqzAeT+N+ZF/OE6LUrNqqA6A4SrO3G
- fChsVgpvpDh9x6aUzvvrUzqOpR++VhLOK2sK31wod2BVg3Qa6bUFnD6VP0FwiQlWGCJulV7DGnY
- wi57foIjVf9+bPy+Ixe4Fo8DcMKYAbtsqqZobRUF2hFlAzmk=
-X-Received: by 2002:a17:90b:4c4d:b0:3b3:b373:6a6a with SMTP id
- 98e67ed59e1d1-3b5e067af16mr8757830a91.28.1796627555096; 
- Sun, 06 Dec 2026 23:12:35 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5ddb881bfsm15433460a91.1.2026.12.06.23.12.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 23:12:34 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sam Ravnborg <sam@ravnborg.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/bridge: lt9611uxc: enable IRQ only after probe finishes
-Date: Mon,  7 Dec 2026 15:12:27 +0800
-Message-Id: <20261207071227.2606341-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB82810E9B3;
+	Mon,  7 Dec 2026 07:14:14 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1CC1C10E9B3
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 07:14:09 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A71B743849;
+ Mon,  7 Dec 2026 07:14:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1151F0093B;
+ Mon,  7 Dec 2026 07:14:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796627648;
+ bh=nOqr+PZW4uKkRSfPKrzfae40nZm5fGFavNl9TZmnZyg=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=d2382SndAAWTdW7VGZmRhYwwkNByQiFUimJ0SMC9iM6Rd9fK0dZEgUP2JyYCcPUck
+ nQRRhKb/HyD3qZrryLOrUpSHgwvLfNlvRpIxO/wMGrCOWhf1zDHPKpBcEmiUN2oBHQ
+ xSU1j5aQaHMpAUcR+GYfWww584T16Yk9d3fXraEMZ/+r4ptCD2jnn4uj1TnxfvwUBi
+ 2L+0zfHVNBfW5ZPp97ds6jqh/HmUKl5BKKDli1FFP//cW3FLI+SBFiL6Ojd8yfbMhB
+ JZoL9/0CaW50v52axBdu2lT3Xai+499SNKeXo1SHJy2ZofD9JzzlaiDEd70AUd6FgI
+ MC06hFqspaEaA==
+Message-ID: <sashiko-outbox-253459@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/virtio: release vbuf->objs on control queue
+ submission failure
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261207065318.514-3-luob87709@gmail.com>
+References: <20261207065318.514-1-luob87709@gmail.com>
+ <20261207065318.514-3-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 07:14:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,97 +50,72 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-lt9611uxc_probe() requests and auto-enables client->irq before calling
-drm_bridge_add() and attaching the DSI host(s).  Since bridge->hpd_mutex
-is only initialized in drm_bridge_add(), an early interrupt can schedule
-lt9611uxc_hpd_work() and hit an uninitialized mutex in
-drm_bridge_hpd_notify(), or run while DSI attach is still in progress or
-failing.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/virtio: missing Fixes trailer for commit a46991b334f6
+--
 
-Request the IRQ with IRQF_NO_AUTOEN and enable it at the end of
-lt9611uxc_probe() once bridge registration and DSI attach succeed.  If
-probe fails earlier, err_remove_bridge frees the disabled IRQ cleanly.
+commit 47fda7044f0a37b55cf4727dda04e875433bfea2
+Author: Bin Luo <luob87709@gmail.com>
 
-Because the IRQ is falling-edge triggered and some interrupt controllers
-drop edges while masked, split the status read/clear logic into
-lt9611uxc_process_irq() and call it once after enable_irq().  This
-drains any HPD or EDID event latched in 0xb022 during probe and updates
-cached edid_read/hdmi_connected; both paths serialize under
-lt9611uxc_lock() and only clear 0xb022 when non-zero.
+> drm/virtio: release vbuf->objs on control queue submission failure
+>
+> Callers of virtio_gpu_queue_ctrl_buffer() and
+> virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
+> vbuf->objs transfer ownership of that reference array to the submission
+> path and do not free vbuf->objs on error.
+>
+> When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails or
+> vgdev->vqs_released is set during device unplug, it unlocks the
+> reservation objects (if fenced) and calls free_vbuf(), but never calls
+> virtio_gpu_array_put_free(vbuf->objs).  Similarly, when vmalloc_to_sgt()
+> fails in virtio_gpu_queue_fenced_ctrl_buffer(), both vbuf and vbuf->objs
+> are leaked.
+>
+> Under concurrent userspace submissions (such as
+> DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
+> vbuf->objs pins the GEM objects past device removal and triggers:
+>
+>   Memory manager not clean during takedown.
+>   WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
+>   Call Trace:
+>    drm_managed_release+0x155/0x450
+>    drm_dev_put.part.0+0x94/0xe0
+>    virtio_dev_remove+0xbf/0x1f0
+>
+> Fix this by saving vbuf->objs before freeing vbuf and releasing it with
+> virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
+> all three error paths, and freeing vbuf in the !sgt error path.
+>
+> Found and reproduced on v7.4-rc4 in QEMU KVM under concurrent
+> DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
+> (46/46 cycles triggered drm_mm_takedown() before the fix; 0/119 cycles
+> after).
+>
+> Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
+> Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocati=
+ons.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-Fixes: 0cbbd5b1a012 ("drm: bridge: add support for lontium LT9611UXC bridge")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Compile-tested with W=1 on x86_64, arm64, and drm-misc-fixes.  No
-physical LT9611UXC hardware is available; tested in x86_64 QEMU (KASAN +
-DEBUG_MUTEXES + lockdep) using real drm_bridge and genirq core with
-simulated ocm_lock and 0xb022/0xb023 registers (unpatched triggers
-DEBUG_LOCKS_WARN_ON on hpd_mutex; patched passes replaying/non-replaying
-edge models, concurrent IRQ races, probe unwinds, and late
-drm_bridge_hpd_enable() where detect() reads 0xb023 and wait_for_edid()
-uses cached edid_read).
-Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
+[Severity: Low]
+The vgdev->vqs_released abort path in virtio_gpu_queue_ctrl_sgs() was
+introduced separately without releasing vbuf->objs.  Should this also
+include:
 
- drivers/gpu/drm/bridge/lontium-lt9611uxc.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+  Fixes: a46991b334f6 ("drm/virtio: abort virtqueue wait on device removal =
+to avoid hung task")
 
-diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-index b3bb7f2cebb3b..ffd23be9a0bee 100644
---- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-@@ -132,9 +132,8 @@ static void lt9611uxc_unlock(struct lt9611uxc *lt9611uxc)
- 	mutex_unlock(&lt9611uxc->ocm_lock);
- }
- 
--static irqreturn_t lt9611uxc_irq_thread_handler(int irq, void *dev_id)
-+static void lt9611uxc_process_irq(struct lt9611uxc *lt9611uxc)
- {
--	struct lt9611uxc *lt9611uxc = dev_id;
- 	unsigned int irq_status = 0;
- 	unsigned int hpd_status = 0;
- 
-@@ -156,6 +155,11 @@ static irqreturn_t lt9611uxc_irq_thread_handler(int irq, void *dev_id)
- 	}
- 
- 	lt9611uxc_unlock(lt9611uxc);
-+}
-+
-+static irqreturn_t lt9611uxc_irq_thread_handler(int irq, void *dev_id)
-+{
-+	lt9611uxc_process_irq(dev_id);
- 
- 	return IRQ_HANDLED;
- }
-@@ -827,7 +831,8 @@ static int lt9611uxc_probe(struct i2c_client *client)
- 
- 	ret = request_threaded_irq(client->irq, NULL,
- 				   lt9611uxc_irq_thread_handler,
--				   IRQF_ONESHOT, "lt9611uxc", lt9611uxc);
-+				   IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+				   "lt9611uxc", lt9611uxc);
- 	if (ret) {
- 		dev_err(dev, "failed to request irq\n");
- 		goto err_disable_regulators;
-@@ -865,6 +870,9 @@ static int lt9611uxc_probe(struct i2c_client *client)
- 		}
- 	}
- 
-+	enable_irq(client->irq);
-+	lt9611uxc_process_irq(lt9611uxc);
-+
- 	return 0;
- 
- err_remove_bridge:
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207065318.514-=
+1-luob87709@gmail.com?part=3D2
