@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37713606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6502B606A32D
 	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=snhnM5TF
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BSkPhS8H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9985510F2B4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B447310F2B5;
 	Mon,  7 Dec 2026 12:03:05 +0000 (UTC)
-Received: from out30-130.freemail.mail.aliyun.com
- (out30-130.freemail.mail.aliyun.com [115.124.30.130])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 600F810F2A8
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:56 +0000 (UTC)
+Received: from out30-118.freemail.mail.aliyun.com
+ (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3243D10E861
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644973; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=09fkPmBNXfkr4+WjijLSDx0dTZMftbOgDkcLXoiTPSw=;
- b=snhnM5TFW558muhsa4LG626Lw+ZEdEjQFZqqFHs3bqvbUJ7AGLs8WgfRpvLLD86AWo16NIIzETDAv9LY0Uxq66Bm/A/d0yVcm0znYC48uljyS+TdEsMCt/IAqqGviOUDeCE3j9F+A6IoU5CMOL3uOAV4pxtXGG1ill75dbzp0Vw=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R171e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033065142238;
+ t=1796644977; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=F+8NpdVUsOxXQ2cc0EJb2fP/frDfCU3PIkdEG5XfWxM=;
+ b=BSkPhS8HyiJRBjEFRx0H8plNdsGrBHbJEwLRLpW9aCe5amJwgDdUE6f8ackDIHw7GpWzuPNFfxXHFMswlGYddH0ssdaplG7pTYNYODln//Ir2m22fKFBxRQZIpPHUyNmSp4S6EZNzd0XE0VdZnEXmzBNamXITsXZXyJp/PfZ5KM=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R431e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpuAG_1796644668; 
+ TI=SMTPD_---0XGVpuEM_1796644672; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpuAG_1796644668 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:49 +0800
+ fp:SMTPD_---0XGVpuEM_1796644672 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:53 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,9 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 17/33] iommu/rockchip: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:35 +0800
-Message-ID: <20261207115651.989223-18-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 21/33] iommu/tegra-smmu: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:39 +0800
+Message-ID: <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,7 +68,7 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement iova_to_phys_length for Rockchip IOMMU driver, returning the
+Implement iova_to_phys_length for Tegra SMMU IOMMU driver, returning the
 contiguous length from @iova within the current mapping entry.
 
 The reported length is measured from @iova to the end of the page,
@@ -77,54 +77,58 @@ PHYS_ADDR_MAX instead of 0.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/rockchip-iommu.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ drivers/iommu/tegra-smmu.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1fa3110b142a..8ec74350c23f 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -659,12 +659,14 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 	return ret;
+diff --git a/drivers/iommu/tegra-smmu.c b/drivers/iommu/tegra-smmu.c
+index c7e407d74157..8c0a73bb5dec 100644
+--- a/drivers/iommu/tegra-smmu.c
++++ b/drivers/iommu/tegra-smmu.c
+@@ -803,21 +803,33 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
+ 	return size;
  }
  
--static phys_addr_t rk_iommu_iova_to_phys(struct iommu_domain *domain,
--					 dma_addr_t iova)
-+static phys_addr_t rk_iommu_iova_to_phys_length(struct iommu_domain *domain,
-+						 dma_addr_t iova,
-+						 dma_addr_t last_iova,
-+						 size_t *mapped_length)
+-static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
+-					   dma_addr_t iova)
++static phys_addr_t tegra_smmu_iova_to_phys_length(struct iommu_domain *domain,
++						  dma_addr_t iova,
++						  dma_addr_t last_iova,
++						  size_t *mapped_length)
  {
- 	struct rk_iommu_domain *rk_domain = to_rk_domain(domain);
- 	unsigned long flags;
--	phys_addr_t pt_phys, phys = 0;
-+	phys_addr_t pt_phys, phys = PHYS_ADDR_MAX;
- 	u32 dte, pte;
- 	u32 *page_table;
+ 	struct tegra_smmu_as *as = to_smmu_as(domain);
+ 	unsigned long pfn;
++	unsigned long offset = SMMU_OFFSET_IN_PAGE(iova);
+ 	dma_addr_t pte_dma;
+ 	u32 *pte;
  
-@@ -681,6 +683,15 @@ static phys_addr_t rk_iommu_iova_to_phys(struct iommu_domain *domain,
- 		goto out;
+ 	pte = tegra_smmu_pte_lookup(as, iova, &pte_dma);
+ 	if (!pte || !*pte)
+-		return 0;
++		return PHYS_ADDR_MAX;
  
- 	phys = rk_domain->rk_ops->pt_address(pte) + rk_iova_page_offset(iova);
-+
+ 	pfn = *pte & as->smmu->pfn_mask;
+ 
+-	return SMMU_PFN_PHYS(pfn) + SMMU_OFFSET_IN_PAGE(iova);
 +	/*
 +	 * The reported length is measured from @iova to the end of the
 +	 * page, clamped to @last_iova.
 +	 */
 +	if (mapped_length)
 +		*mapped_length = min_t(size_t,
-+				       SPAGE_SIZE - rk_iova_page_offset(iova),
++				       SZ_4K - offset,
 +				       last_iova - iova + 1);
- out:
- 	spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
++
++	return SMMU_PFN_PHYS(pfn) + offset;
+ }
  
-@@ -1209,7 +1220,7 @@ static const struct iommu_ops rk_iommu_ops = {
- 		.attach_dev	= rk_iommu_attach_device,
- 		.map_pages	= rk_iommu_map,
- 		.unmap_pages	= rk_iommu_unmap,
--		.iova_to_phys	= rk_iommu_iova_to_phys,
-+		.iova_to_phys_length	= rk_iommu_iova_to_phys_length,
- 		.free		= rk_iommu_domain_free,
+ static struct tegra_smmu *tegra_smmu_find(struct device_node *np)
+@@ -1007,7 +1019,7 @@ static const struct iommu_ops tegra_smmu_ops = {
+ 		.attach_dev	= tegra_smmu_attach_dev,
+ 		.map_pages	= tegra_smmu_map,
+ 		.unmap_pages	= tegra_smmu_unmap,
+-		.iova_to_phys	= tegra_smmu_iova_to_phys,
++		.iova_to_phys_length	= tegra_smmu_iova_to_phys_length,
+ 		.free		= tegra_smmu_domain_free,
  	}
  };
 -- 
