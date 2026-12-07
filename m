@@ -2,20 +2,20 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE88D606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC5F606A690
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=P9ZtZ+bZ
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=idXx7Jsf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 98D3910F229;
-	Mon,  7 Dec 2026 11:01:44 +0000 (UTC)
-Received: from mail-m128219.netease.com (mail-m128219.netease.com
- [103.209.128.219])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9561710F1E7
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3BA6310F20F;
+	Mon,  7 Dec 2026 11:01:48 +0000 (UTC)
+Received: from mail-m60111.netease.com (mail-m60111.netease.com
+ [210.79.60.111])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 72DE610F1F6
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:37 +0000 (UTC)
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70006ebee;
- Mon, 7 Dec 2026 19:01:30 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70006f724;
+ Mon, 7 Dec 2026 19:01:33 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -37,26 +37,26 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
  Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 01/21] drm/bridge: Select VIDEOMODE_HELPERS for
- DRM_OF_DISPLAY_MODE_BRIDGE
-Date: Mon,  7 Dec 2026 19:00:52 +0800
-Message-Id: <20261207110112.2487420-2-damon.ding@rock-chips.com>
+Subject: [PATCH v9 04/21] drm/bridge: analogix_dp: Restrict forced connected
+ status to panel endpoints
+Date: Mon,  7 Dec 2026 19:00:55 +0800
+Message-Id: <20261207110112.2487420-5-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502a774003a8kunm797fa635245eb3
+X-HM-Tid: 0aa2502a867203a8kunm797fa635245eda
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQh8eVktKTksYHkpNTxoZGFYVFA
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0MaVkMeGEsZTRoYTkkYHVYVFA
  kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
  pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=P9ZtZ+bZtDE2EWfEjHGS6WPEMCCMP5sKxgLXAZHZKUBpC5G6HzI22LEwR69GEAAj9/U2Z8CO+84bg2e611nQ13Iq3PNvstXX655MBMU3PS/o12o2PtS3LZ5tzn4oJHnNnQES2l4ZLzxUH/T+JYd6iH5GsgV+TIMJH2G4/Wk/cZk=;
+ b=idXx7JsfOOPYVMxe163suX55g44mNNs+yIXp7d8YIN5cgxF8aQNv8e5xTMVgRcRQRax0Lfd95hCMZkfZ54Wg2PzBenl9Y3qCaZf/T/9Tp4+dmnZwZf4qEbh856tKSMKfXlKLCtVfFEPjW0Jdlp+ibYW/vebaYZiEm8+LRUiruF8=;
  c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=phcf8fYSjH1q86JncCt43uZFuwI97rYCrLRi4cGb0JI=;
+ bh=/HDoSEqw7kzsKiEBQb61q/hx3vKyif892+r2TEuPvYg=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,39 +77,128 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The of-display-mode-bridge driver calls of_get_drm_display_mode(),
-which is provided when VIDEOMODE_HELPERS is selected. So far the
-dependency has been satisfied by the users selecting VIDEOMODE_HELPERS
-themselves (e.g. the Exynos and i.MX DRM drivers), which breaks as soon
-as a user does not, resulting in undefined references to the
-of_get_drm_display_mode() at link time.
+Limit the forced connected status so that it only applies when the
+bridge chain ends with a panel and no downstream bridge supports
+DRM_BRIDGE_OP_DETECT, which is tracked by the new
+&analogix_dp_device.force_connected_mode. For all the other cases,
+rely on analogix_dp_detect_hpd() to report the accurate hotplug
+state.
 
-Select VIDEOMODE_HELPERS from DRM_OF_DISPLAY_MODE_BRIDGE, so that the
-dependency is always satisfied.
+Background for the special handling:
+- If the chain ends with a DP connector bridge, the connector relies
+  on Analogix DP to perform detection. We must avoid hardcoding
+  connected status here.
+- For intermediate bridges such as PS8625 / PTN3460 without detect
+  support [1], historically the bridge connector defaults to
+  connected via drm_helper_probe_detect() when no per-bridge detect
+  callback exists.
 
-Fixes: ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver out of imx directory for multi-platform use")
+[1] https://lore.kernel.org/all/4939d55e-b560-4235-8295-adf8e48d9b74@samsung.com/
+
+Reported-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://lore.kernel.org/all/5209243.oAaWjsssbx@diego/
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v9:
-- Add Fixes tag. (Sashiko)
----
- drivers/gpu/drm/bridge/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v3:
+- Add missing drm_bridge_put() after drm_bridge_chain_get_last_bridge()
+  to fix a reference count leak. (Sashiko)
+- Report panel endpoints as always connected from
+  analogix_dp_get_plug_in_status() via newly added
+  &analogix_dp_device.force_connected_mode.
 
-diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-index c7da6b02d7b6..f717523014e8 100644
---- a/drivers/gpu/drm/bridge/Kconfig
-+++ b/drivers/gpu/drm/bridge/Kconfig
-@@ -266,6 +266,7 @@ config DRM_NXP_PTN3460
- config DRM_OF_DISPLAY_MODE_BRIDGE
- 	tristate
- 	depends on DRM_BRIDGE && OF
-+	select VIDEOMODE_HELPERS
- 	help
- 	  This is a DRM bridge implementation that uses of_get_drm_display_mode
- 	  to acquire display mode.
+Changes in v4:
+- Add Tested-by tag.
+
+Changes in v5:
+- Move the force_connected_mode check from
+  analogix_dp_get_plug_in_status() to analogix_dp_bridge_detect(), as
+  the hardware status reader is also used by the force HPD fallback
+  and the AUX HPD waiting paths. (Sashiko)
+- Hold a runtime PM reference in analogix_dp_bridge_detect(), since
+  analogix_dp_detect_hpd() may access the registers while the device
+  is runtime suspended. (Sashiko)
+
+Changes in v6:
+- Add Tested-by tag.
+
+Changes in v7:
+- Move the runtime PM reference handling in analogix_dp_bridge_detect()
+  to a separate patch.
+---
+ .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++++++++++++-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  1 +
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index af7fc5afb8ec..46d4dd9d7cd7 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -905,7 +905,7 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	struct analogix_dp_device *dp = to_dp(bridge);
+ 	enum drm_connector_status status = connector_status_disconnected;
+ 
+-	if (dp->bridge.next_bridge)
++	if (dp->force_connected_mode)
+ 		return connector_status_connected;
+ 
+ 	if (!analogix_dp_detect_hpd(dp))
+@@ -914,6 +914,24 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	return status;
+ }
+ 
++static bool analogix_dp_bridge_force_connected(struct analogix_dp_device *dp)
++{
++	struct drm_bridge *last_bridge;
++	bool force_connected = false;
++
++	drm_for_each_bridge_in_chain_from(dp->bridge.next_bridge, bridge) {
++		if (bridge->ops & DRM_BRIDGE_OP_DETECT)
++			return false;
++	}
++
++	last_bridge = drm_bridge_chain_get_last_bridge(dp->encoder);
++	if (last_bridge)
++		force_connected = drm_bridge_is_panel(last_bridge);
++	drm_bridge_put(last_bridge);
++
++	return force_connected;
++}
++
+ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 				     struct drm_encoder *encoder,
+ 				     enum drm_bridge_attach_flags flags)
+@@ -933,6 +951,15 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 			dev_err(dp->dev, "failed to attach following panel or bridge (%d)\n", ret);
+ 			return ret;
+ 		}
++
++		/*
++		 * Only assume connected when the bridge chain ends with a panel.
++		 * Panel bridges lack a detect callback and historically rely on
++		 * this shortcut. For other next bridge types (e.g., DP connector
++		 * bridges), fall back to analogix_dp_detect_hpd() to report
++		 * accurate hotplug state.
++		 */
++		dp->force_connected_mode = analogix_dp_bridge_force_connected(dp);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index 4560597604ad..64aaba67e669 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -170,6 +170,7 @@ struct analogix_dp_device {
+ 	bool			force_hpd;
+ 	bool			fast_train_enable;
+ 	bool			psr_supported;
++	bool			force_connected_mode;
+ 
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 
 -- 
 2.34.1
 
