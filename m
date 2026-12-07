@@ -2,135 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1428606A690
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75976606A31F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qAHMSqix
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AYdRCtnL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 233C710EFD6;
-	Mon,  7 Dec 2026 05:36:44 +0000 (UTC)
-Received: from CH1PR05CU001.outbound.protection.outlook.com
- (mail-northcentralusazon11010058.outbound.protection.outlook.com
- [52.101.193.58])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A94A10EFD6;
- Mon,  7 Dec 2026 05:36:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9D5C710E30B;
+	Mon,  7 Dec 2026 05:48:20 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012023.outbound.protection.outlook.com [40.107.209.23])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FC9710E02C;
+ Mon,  7 Dec 2026 05:48:15 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QDsYQX8XbMw5bdxllneQcjJaj+c30Oah7W/vWGuuopJErTvNF48iSBBMe4UID3umfhKOW0mYz4I7i3gbLqk4kF0lyCqfjDh1OGxfa4geZf+XUfbTVDjUik3iI9dxe6EX/PNXw+LNEisVUp5Pn03s8ShhpMz45wN0CV4hsV6kRPGps/+/0HJcl1QXlcvh9IUB3P1gje0LcmyTSQL2cgWUIueCE5xNjKp7pO5ZDt0z56TiJgZaUddRTfYgkSdQk5yRkgGkcyYT+lD/vesexVorOU4XpIrRY0b/PQ0WvyNwZ64y6dMI9Jballj5+tAVsfQgkSoegS195KBUno6t1bhLHw==
+ b=s9zGEQpTrQPVlEBNe4zuypYrdHRuUh8JJE7wr8TsUfSOjyT1xiPftSnhRZQ7auQMnPxZf9HavgSiEkYHBCoYzq0mLBLOs+Weh8O3zy4KAax6mHGUVmjvjFbBuHTbQwshsT8oN8vQEM4c1T8UvIhcHkuiqOIGcPqNT8ad1WLryYXsZnLliFlEpSh4irNyUqnnYyaf8LmlVI02ZxeCMobz4HW9IzwcU4VYe6uJXKd5LJp/2O1VbzjjC+TK27afr9AeFkEOsnO9qVR2NnvZSs9qJyaWpXaz1MRCT2nzpSQvX0or8iQWiHU2BCTaXRFPnN2rIWim7lqdt+N2t1p5rRmkcQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/dJDMSofzYhdyTtuchQHyYDx47s5JoF5RVNyfQ8z6x8=;
- b=c/tWM1INX3ZpYqyn0yW+qj5sN0mEMsCufXYhF6xEAc9uBI/OA7efSYnP6UgCjZ9ZFDStVFenA3jPuMEGfvwwzj9WIHo1bDx4dPMBAuX7Z8R5lcKcQGU7Fd46CM9HN8uiXUG3WDBTk2jZ1viPL5seCk6GhOgDye6mxfQjBoCfTGHxAp5e7DAksGGlyxSoKRcFBaipCCzo+tOqJQewPunLJttX6yEw3kYgZVJNQe0Q/hO8IQxvCWoTt/Ql14M/EdN5FQsIjvrtQaJmSjNonZKxw2hClsUNIdUb07fBaLz2xxOGa00/WMCZBCAOA+iRZhWwLCvKpatSN5OUKNRCCK7Rlg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=5EfRi0bsZFaOdBw8dD9N5F8jxI6HXl7pVsqs92s7blo=;
+ b=tTpuaYO5w0n/fqpAsUwHwimCKx/kAPgBxvZQ6kzB8+ciOXrf+rrcgKJFSiNLzDQ5Fe0y01cqMqhFutq3+KfV3V6+eQJ7KpDEZmGxhH9N0UOA4LmxT3MQOtbz79AbLcfQqlx0LLYq2XfJs6KcqObbGuNJz1B7ZaQVFgzVU1BUFm0oezgWGSUNDT8ksYR9pvqBlbGQSnuXKD5r3emtIBNQ5H0lcDmgEtHfJn8rwWxc5jDNrEtwnqpNAMoHmMR28QeUtXv8kphU0/P0zKvMXgZglhuX63sKHbleomibIhatZ9ZEayhVoT3vIKfYsh3X7K37J0uk9GHyZpdIZwnPZfG2Lg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmx.de smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/dJDMSofzYhdyTtuchQHyYDx47s5JoF5RVNyfQ8z6x8=;
- b=qAHMSqixldDrgcpU0X8AsY1kuN6eCxwXQ7gg/kaIZjI92B0QRrujjKYRaGdizUM8OiRFMOg60Za1mFwQC5CXmlVYTPAkf1HurUqkwApQx6Wt6dqLnQaLLM+iQPSgFQ0DCFSrNTpejj75Vu7v9hbgUXmrH8sigXQRD6pPrybRaO5+FVfsRygrLTHe51zodUjrro44V3EDQ+4qxXmYLpf7FrPE2WP5VYiURgeh8ATuveegf4TpFq+orep7ir5JrU/z8t2EB0ugCzSCdyBiosaiANfQkuZJTJouPLtw75fe/yNr/028CbAj5XZTf1S00z8g18S7mrYF7XhoOhns47ttWw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH0PR12MB5606.namprd12.prod.outlook.com (2603:10b6:510:141::16)
- by SA3PR12MB7880.namprd12.prod.outlook.com (2603:10b6:806:305::18)
+ bh=5EfRi0bsZFaOdBw8dD9N5F8jxI6HXl7pVsqs92s7blo=;
+ b=AYdRCtnLXX+NZKdJs04NQJ6wE8XO5UMfA5Uq44Jsfv/vI6Fyne2KXPXcmU7cIUb/wHs/91etdSzXJeqCK2ZRydYcIW12WAm4PQ1C+AO3aPi+8iWCDhWXh0a+v9/5WqdAef69jZY/oFHXM6/V/P+kZS7v+4li8U+QNgpfwctHsRw=
+Received: from BN9P222CA0025.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::30)
+ by MN2PR12MB4078.namprd12.prod.outlook.com (2603:10b6:208:1de::18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:36:33 +0000
-Received: from PH0PR12MB5606.namprd12.prod.outlook.com
- ([fe80::2ac1:c264:1493:a057]) by PH0PR12MB5606.namprd12.prod.outlook.com
- ([fe80::2ac1:c264:1493:a057%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 05:36:32 +0000
-Message-ID: <c82e3ff1-a0f9-4138-bd9d-c532d94d5b7b@nvidia.com>
-Date: Sun, 6 Dec 2026 21:36:30 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boot: ignore events that are not
- load-and-execute
-To: Eliot Courtney <ecourtney@nvidia.com>,
- Alexandre Courbot <acourbot@nvidia.com>, Danilo Krummrich <dakr@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Benno Lossin <lossin@kernel.org>,
- Gary Guo <gary@garyguo.net>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org,
- dri-devel <dri-devel-bounces@lists.freedesktop.org>
-References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
- <20261204-r000-followups-v1-5-17164ae87e31@nvidia.com>
- <DNE94DDQMTCC.AN7CTITP65WM@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <DNE94DDQMTCC.AN7CTITP65WM@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BYAPR05CA0016.namprd05.prod.outlook.com
- (2603:10b6:a03:74::26) To PH0PR12MB5606.namprd12.prod.outlook.com
- (2603:10b6:510:141::16)
+ 2026 05:48:10 +0000
+Received: from BN3PEPF00022BBF.namprd04.prod.outlook.com
+ (2603:10b6:408:10c:cafe::35) by BN9P222CA0025.outlook.office365.com
+ (2603:10b6:408:10c::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 05:48:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BBF.mail.protection.outlook.com (10.167.248.121) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:48:10 +0000
+Received: from pyuan-Chachani-VN.amd.com (10.180.168.240) by
+ satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 23:48:08 -0600
+From: Perry Yuan <perry.yuan@amd.com>
+To: <Christian.Koenig@amd.com>, <natalie.vock@gmx.de>,
+ <dri-devel@lists.freedesktop.org>, <Alexander.Deucher@amd.com>
+CC: <amd-gfx@lists.freedesktop.org>, <Yifan1.Zhang@amd.com>,
+ <perry.yuan@amd.com>
+Subject: [PATCH v2] drm/ttm: Narrow the eviction lock scope when adding move
+ fences
+Date: Mon, 7 Dec 2026 13:47:54 +0800
+Message-ID: <20261207054754.3372883-1-perry.yuan@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR12MB5606:EE_|SA3PR12MB7880:EE_
-X-MS-Office365-Filtering-Correlation-Id: d68593c2-adc3-4335-3ff9-08df54240d1b
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBF:EE_|MN2PR12MB4078:EE_
+X-MS-Office365-Filtering-Correlation-Id: 82574a52-ad22-43ae-a8c8-08df5425ad35
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|10070799003|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: vjo94M9B7Ml6GngcVosJgBSCn510M8KJjemSSgqthDjBR2ppOxbTibGRDas20WbktRWs9A7DBkYVtuqybcY6Dsogc2fHrVr58F2iHLfmmsEbKMw3AhEhgIoeGqlDWeiFKmN3dJ1AIbruYlECyD/tvJG7q1sopu8BSsgInkz44oy6gF91619vNGB1MSxOPJp44B+D6j7Yl3056WatKdBuDFYvCjK8ucYX0wT+wUvrr5EHE667y7v3Vua/A9E7fPf4ZgI828iCTe7m+oqiaZGHu3UspdkinHMYSEeoynZXMggltdfPYLImBqhsSeED8HMbIIl2E2uUVNxiubjCZWLzIehxVTyQmRD3ZTY4nwDeWmUKqncQ+BFyXc0cINq0Fs7Hg6RYc8YhV6M47NCcksmUpWayzD77uVEDuA33DgODe7MqI9C0VmQHYiYwX040r+BEzPFF+YQOfbc7/6kIMTXGEzo2NTpZotVPWeFzUPtZKnjJ2Exk+UBpLEqEY9eAHe8GwJ6aIa3ZhmwP4JMjF8xFqEqNDINUwMO9bCb72Qdb9ONX7+0FTw4e1qej/mfzs0eBDXpxfuOYiqoZlqmunIA6Idg5Q/S4t8ZIEs+Hj3kSdiUwerIWfuISDX52k1E/Gy8/IRCsN7rsLHgpXmuIYmkH+B6BvkXw7/NqlvTFuwK988I=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR12MB5606.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(10070799003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(4143699003)(6133799003);
+ ARA:13230040|82310400026|1800799024|23010399003|376014|36860700016|11063799006|261009223027099003|261009221227099003|18002099003|10067099003|56012099006|261102123227099003|261102130727099003|261028144727099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: ySk2Fchw2cSuGnXJj2b2FV9t/2MGSyDLP/R46DJJjkJ0Kgk98bgbulLowwbgSDSvUV8vBh56P3zvT4fLKfE7lqtClz987gPcL0ebkS36MkMEpbhMELRnjotE9lxmhMom4k2Yf47MVCzR6wonCgk79d0Ks7uTctKoYWwd3MinHe/ZtJI/blYUSNTs1ZrDyXMQUGfpdBaeBzw2+EwfgvKkNIWiq2n2r8smvDOp1QfWCgyDSGEkzJV71APmEkH+f03z2uCI146LmtJiUeqxVsdlqBR1qH95se5DQUqEQ/0MvUBukFm42KFF3LtVk3+3siwHORlVgdCK4Q9Q87AeyRZnrRFhOPltCsZBPpJQ68Tm4mnrgmrGBvqnsSN9bpwlrrVVwPhhM2Xymoul5/nB+k9ORj9gFLq6gy6gfiNHg00tvISP2KWAlHx4QXLJ7Bz1qgc2s4bwGMBGv3v5kFmntt28O4K+ui1vwYBoUInMEWQYojlDMbEjDVItchKxUFyoUF/4IkhggTGKkkXJp6tuSff0x9LFMl0M4aURIzbwHMJ2qO0anHo3jOeSgXO1XmvSZp3Vyt8Sd8DoFcq36Z/PSy1hotHj/r57I/IDhy2qBVpdj/2nU88BRhTy7phQ4otA5qqcWABSOdrmQwEecS/C7Xveo8rgyk9sP8hryeaC02QGZXBB5fGMTU2MbtcKrz6d21jiu1ExIDcu0U+IfY48f/MxZw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(1800799024)(23010399003)(376014)(36860700016)(11063799006)(261009223027099003)(261009221227099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261102130727099003)(261028144727099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?M2lQNFF2VkpVbWxFSEtGcHJUblp3WXRkeDR5ZUIrb2dzQ2FZeDBJT1plSmxE?=
- =?utf-8?B?M3A1MytNeEM5ZE5HK2F0VDBHdCtmT2Z0bG1NMkpWQ1Y2ZG5RamxjOUdrVXVl?=
- =?utf-8?B?UWtuaDA3RlRvYk1vRFNXMEJ3TGZWWEtoTEZkTEtpMFFleWVSWkl5OGN1N0tK?=
- =?utf-8?B?bmZUbk9ILzdmbUljR243VXc2bmhZY010NCtPRisvbHRCaFlwaytGdU4wT3Fk?=
- =?utf-8?B?SXZtc2pqSWlSUHRYQ3dmc0tOUzMvOExYOVBjZlRXWjh2RXFDU2t5c0R5cVl2?=
- =?utf-8?B?QzN4MGQvcGxldk9IMjR1VE5GcUd2ajZrK0VFMm1PdXdCUVZuelA5Q1FnZm5w?=
- =?utf-8?B?NHNZZjlvK3FWMEs1cVhkeU1kQmtLeVNXaDlPNldsYzN0dm9FKzBCT1IvSTEx?=
- =?utf-8?B?Rk1tdUFSMS9HcVlxVlpleDhJUkN6cWtUNWZjbG9HUXphNGZDOGZzejBmeXNh?=
- =?utf-8?B?dmluTGVodkVxR3BKenlBd2JqanRLMlduc1NvZ0JpR0xKSjRZb0FZdzBuM0R4?=
- =?utf-8?B?VlhZQkl6MDdwdTBrWmthUWFneEs3NGNvZjcvN3IxMEIvcnl4MDhNYkloVEox?=
- =?utf-8?B?d2tOeG5MNUp4dGZQamtQbS9JY0pqYkwzdEVwQmxoMU1yRVh4cHRaaURIb2dt?=
- =?utf-8?B?TTFxSmNVMk5OM3FkRlJjQTF6RGIxNXBxVVRtV3YydDdWNWNyOEh6d2VUbHkx?=
- =?utf-8?B?ZmprcUhwWUd1RzNqOElkREtVUVlZY04rK3hTdTlSbUgzM3IwS0Vmd3FlLzNN?=
- =?utf-8?B?SVFRVTBCcnVvNm4xclNrdzArUldFSURhUGZLZDJDNWpicmVQaWNka0JScVVl?=
- =?utf-8?B?WmVQVFVOeloyZ0xTakt6YU1NcVM2L0RPK1BPWXEzTjVvRk5LWTc5a21sYTJS?=
- =?utf-8?B?V3BZY05JSGlTNVhib0twRVBsd0c3Zm8wSWtxTmJheFpDUloxUS9WdzFkZU85?=
- =?utf-8?B?MVR1QWQ4SGRYNGR6YnMyeSt0aXJxamhJdDNkYkRUdi9WTU4zcGM2ckE4djg0?=
- =?utf-8?B?VTVIQ2N3bngrR001OTFGM1ZlNjM4SHhBckRaWVVtM3B6K1VCbXdYdy9oVXpu?=
- =?utf-8?B?RTBac1g5QXIzK0dZY0tXTTNad2RDRkV3MTMraUFKcnNxY09TS1NZUHMwSlJh?=
- =?utf-8?B?eFdxdCtRdlJBd2RjZ3BQVUg2UXlJVWpqQ2xqRDVWMklITmJkaGVwcVVkdGxk?=
- =?utf-8?B?OXkwdHVtQVRnUlFBV01Cbkh6RTRkL3ZUMVN6VkhVMzZ3OTZwV1prems5dHBj?=
- =?utf-8?B?UmlWNUpYVnJ6c2xwYnYxZ0ZKOXJwWWJ1WXZoNlNCN2xOaHU4MTEwSmhadXg2?=
- =?utf-8?B?R0VKbWkvSDhmbk1XM0h4eFNsL3hDVTRDbG5pRW5xamphb3FHRmF1M3doK0x2?=
- =?utf-8?B?MVArM3RiaFFER1ZMZmczc1N4Zmh1V1JPQmF6WFdrcGplbEtzS3QyMFplNmwr?=
- =?utf-8?B?dk45SEc0U0E2Y2krNTFSYjRsRTA5Ni9na2hqckZDRHAyVHQvRVVqQ3NrVksv?=
- =?utf-8?B?RjFqQWF5OTIwbEdUVlFvODhLS1E5ak1kcEdhOGN2c0FKLzVjZ2RFeHhhdHpw?=
- =?utf-8?B?Q1dqM1E0RUFDbTdsNFlBSWtwU2N1ZHc3MHVUbHRXKzc0ckV0SlBjT3JUazRz?=
- =?utf-8?B?Z2JCREoyZ0ZVQm5TNHl2WnF3RGRUUGFjUVpWdWJralRkYkpoay84cVU5UmNq?=
- =?utf-8?B?K21Nejd4WWR2cXM2YjZ5bHNYWDFrNDN2TlNQNEx5R0JTZ2VkeitydmY5Rnd3?=
- =?utf-8?B?TExjWkN2VlRGNVVGZjN6YkV0QUFnL1BRbkg1QXAxWWFTZVZYREdqYTlxdDVt?=
- =?utf-8?B?Y21YaGg5TFlIZTVQNWVUL1JSTTZwWFQ5OVp5eEo1Z2h4T0ZxZ3NmNTU4Q1o1?=
- =?utf-8?B?UVNFUC82SUJEUmkzbjRSRzY2WFMza1IzS0ZvUE5KRzZjVzdMSEZpdDAwbEpO?=
- =?utf-8?B?N0FNZnBsRStUVjlvbnRqaGJQK3l0WDZCMEtPWmFKUDBpNloreWhyMlRGcDFo?=
- =?utf-8?B?ZDd4UGJxaHEvR1BjT1VSSC9NcGhnb1FtK0owb2FxRDdxUmxMamhpRWhSUE9Y?=
- =?utf-8?B?KzZXOXkraWFFV1NzeTBZNnQ3UGVvQ3hwa0hXQ0Z6dCtWeXRLTmRjR1ZmUHhQ?=
- =?utf-8?B?aHhhOEVtcTkrSjFQL1lTOWlycjlmRGt1bEx6WkFmdTdoUXRuV0FPMDdJYXFH?=
- =?utf-8?B?VUlBYmU4THI1UDNZcXd4bFZvZUVSVGRVK2Fhdk5ZTmI5TkU4WkJhdG1vTWYx?=
- =?utf-8?B?Wms4ajMzdXBYd3ZRNkQzZWNFK1lnWFpROWZNQVJDNktuNjZndmhtUDNZVnpZ?=
- =?utf-8?B?d2ovblErQVZ0VkxBeGFaMGNQaWNQYlBKTW41cVFqa0djMGlBTnhkZXVwcUd6?=
- =?utf-8?Q?6NQGFRwImPD0zVps=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d68593c2-adc3-4335-3ff9-08df54240d1b
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB5606.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:36:32.7490 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +whHQ3Roi7kG2M86e/Nb6xFTR5dGDXuPug76kDBOA9+KGELbMd7p5KXCOdShm6sRC19+QYjF5+AI8/3jD3dWWg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7880
+X-MS-Exchange-AntiSpam-MessageData-0: pHguM53034oPw4MmLdFjUUL4Q8OY5E/MvZPvtfS8Kj6z5C8FeniDShCyneS9JtxxBEc+LBmZGGaxUNWrUO+djetBIoQUA4Qm9EIIvSs9DCwWRaQ/owfTo90fSSqds5PvYRkiwfPEMo3znz0xF7XenNoHFbk/7WvoT1ZLgO3sNEF5/Ba0REue4ljIspbZWERNlzfHmUvHeNrjTdoOXNivTC/SD/kh8xbK6OMIg8EggGkhkiZlF+MmxxWe1ziU66V4iSR3/SnqIEEHSAT5nDxXql2dF372RW1zZq5jCSZEYnbLH9Qwx9bIdMd96Dp62XTv1L1z72Mio4kPLUL359URCK/wR4fJZXQaR52L+Ld6bmlpF8fuXvO7Tz4Q6Axl6KQwrzQGFgvOzl01zFfn92PtcdauEE+ElF2Tn3rLM7SPSyypfU3FYPXj0AwDUaapm/VC
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:48:10.5969 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 82574a52-ad22-43ae-a8c8-08df5425ad35
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBF.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4078
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -142,64 +105,72 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/6/26 9:29 PM, Eliot Courtney wrote:
-> On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
->> Every GMC event received while waiting for the GSP_INIT reply currently
->> goes to the load-and-execute dispatcher, which rejects anything else
->> with EINVAL. An unrelated event thus fails the boot, where OpenRM
->> carries on.
->>
->> Rename the dispatcher to try_handle_load_exec_event() and return None on
->> unrelated events so boot() logs and ignores them instead. A failing
->> load-and-execute handler remains fatal, as it leaves the GSP halted.
->>
->> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->> ---
->>   drivers/gpu/nova-core/gsp/boot.rs      |  6 +++++-
->>   drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  2 +-
->>   drivers/gpu/nova-core/gsp/load_exec.rs | 20 +++++++++-----------
->>   3 files changed, 15 insertions(+), 13 deletions(-)
->>
->> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gsp/boot.rs
->> index 763dbe1f8fdb..1f5a6682b768 100644
->> --- a/drivers/gpu/nova-core/gsp/boot.rs
->> +++ b/drivers/gpu/nova-core/gsp/boot.rs
->> @@ -92,7 +92,11 @@ pub(crate) fn boot(
->>           let static_info = self
->>               .cmdq
->>               .send_gmc_command(GspInit::new(pdev, chipset, ctx.vgpu.state())?, |event| {
->> -                ctx.handle_load_exec_event(libos_dma_address, bootloader_app_version, event)
->> +                ctx.try_handle_load_exec_event(libos_dma_address, bootloader_app_version, event)
->> +                    .unwrap_or_else(|| {
->> +                        event.log(dev);
->> +                        Ok(())
->> +                    })
-> 
-> What if we just call event.log() in `await_gmc_reply` before calling
-> `on_event`? Then we don't need to handle this here, we don't need to
-> widen visibility of `log` and we don't need to make
-> `handle_load_exec_event` return Option (just have it return Ok(()) for
-> unrelated events). Because `log` only logs for weird/error states like
-> unmatched response / unknown id. If we can maintain the invariant that
-> it's ok to call `log` on correct messages and that it won't print
-> anything in that case, then I think it's simpler this way.
+The resource manager's eviction_lock protects its eviction_fences array.
+Since commit ddf055b80a54 ("drm/ttm: rework pipelined eviction fence
+handling"), ttm_bo_add_pipelined_eviction_fences() also holds
+eviction_lock while dma_resv_add_fence() scans the BO's reservation list
+for an entry to replace. That list is protected by the reservation lock,
+not by the manager lock.
 
-So it's really acting more like
+v2:
+- drop the dma_fence_is_signaled() skip to avoid hiding bugs (Christian)
 
-     event.maybe_log(dev);
+Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+---
+ drivers/gpu/drm/ttm/ttm_bo.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-? I don't have a strong opinion about code structure, but I don't think
-we want code that seems to say "log this", and have it not log anything.
-
-thanks,
+diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
+index ef56c18ded1b..a4607bd7ee8c 100644
+--- a/drivers/gpu/drm/ttm/ttm_bo.c
++++ b/drivers/gpu/drm/ttm/ttm_bo.c
+@@ -909,15 +909,16 @@ void ttm_bo_unpin(struct ttm_buffer_object *bo)
+ EXPORT_SYMBOL(ttm_bo_unpin);
+ 
+ /*
+- * Add the pipelined eviction fencesto the BO as kernel dependency and reserve new
+- * fence slots.
++ * Add the pipelined eviction fences to the BO as kernel dependencies and
++ * reserve new fence slots.
+  */
+ static int ttm_bo_add_pipelined_eviction_fences(struct ttm_buffer_object *bo,
+ 						struct ttm_resource_manager *man,
+ 						bool no_wait_gpu)
+ {
++	struct dma_fence *fences[TTM_NUM_MOVE_FENCES];
+ 	struct dma_fence *fence;
+-	int i;
++	int i, count = 0;
+ 
+ 	spin_lock(&man->eviction_lock);
+ 	for (i = 0; i < TTM_NUM_MOVE_FENCES; i++) {
+@@ -931,11 +932,17 @@ static int ttm_bo_add_pipelined_eviction_fences(struct ttm_buffer_object *bo,
+ 				return -EBUSY;
+ 			}
+ 		} else {
+-			dma_resv_add_fence(bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
++			/* The manager may replace this fence once we drop the lock. */
++			fences[count++] = dma_fence_get(fence);
+ 		}
+ 	}
+ 	spin_unlock(&man->eviction_lock);
+ 
++	for (i = 0; i < count; i++) {
++		dma_resv_add_fence(bo->base.resv, fences[i], DMA_RESV_USAGE_KERNEL);
++		dma_fence_put(fences[i]);
++	}
++
+ 	/* TODO: this call should be removed. */
+ 	return dma_resv_reserve_fences(bo->base.resv, 1);
+ }
 -- 
-John Hubbard
+2.34.1
 
