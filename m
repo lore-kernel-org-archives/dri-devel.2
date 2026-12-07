@@ -2,78 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4490A606A692
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA06606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNNYXoV1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RZ3LbygO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCFF510FC3B;
-	Tue,  8 Dec 2026 15:44:24 +0000 (UTC)
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
- [209.85.128.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96A4710E628
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 10:46:51 +0000 (UTC)
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bb666304fdso6527025e9.0
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 02:46:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F51A10FC3C;
+	Tue,  8 Dec 2026 15:44:25 +0000 (UTC)
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com
+ [209.85.219.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D68310EE6B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 04:12:55 +0000 (UTC)
+Received: by mail-qv1-f51.google.com with SMTP id
+ 6a1803df08f44-92123971d1bso27776506d6.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 20:12:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796616774; cv=none;
+ d=google.com; s=arc-20260327;
+ b=QCRkJgJBXdAUDyauVl38Hdrwm+RP3neUUYATXcrErGjvLD/hRoPq+XsKBZvX8PYRTA
+ DJ0jQdQ6M6X3jvhWvV62/zdd6GUDfsd3QvLd1BMVi/TPeZwaIs3fNyHD9CoNRyKJEHP5
+ 06IeV687EdUM3fKT0UaQY2n/56VQEzIsiVdITQNWUYSaOjYv1P6mNwX0h8T+HKkjQK4d
+ stPb/7GBz5QdE83HylEX4QJZsjj/J/Zp5PL6CWlZ0EtgxtPGoMnkYRWCvJIwrOAV3/Lf
+ pXm8h/YY+NVnsB/Mq8J05F9yb9Gb75fYJ6tiYNSZg9TD9MvuP0j+C0CPlXAIpC5u8oJR
+ 0JAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ fh=eAhDWwzJzJEx267LBD7gDyOelbmWCr9XPFKbGSt9VvU=;
+ b=qPZfxbEGZrl7qM0ulUUaDb/4QxXFEwZJ3VFsX7EiFkI/yxOJ7z6LrZZ2dWo3LKVIPm
+ yoyOBRA76M7+oKMZ3EpkswKU4ezzrxZsUDRQgn9ffuTtApXipAsh7UpLvveu4PC5wBjX
+ mScIjjJzyFW+2WTHQlt0/6LfIw3cbkpeydCsBKjLcURkPIedpIiDD2HMO1R3egrDpd9B
+ 9K5+lpJxsikIyeZgFRy0skrR/kNGGV9VM8aMQWBZObQBsuZeR3jKkwUqMwFc9xtieFpl
+ IdrwAFTXDIUfZNrwobwh+EFGZLa1P8ESGlvcJPgAFuyeNDUTApj5KG+QPC4wKrO7syXO
+ kDWw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796726810; x=1797331610; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=LAB6X2Xqc+K+rIWYu3QRXnQ4czN+zPV/dxpDRPAau1c=;
- b=SNNYXoV1hkiIidDEpQIQzsZLK+oDcojdQdC7/cI654uM3dQA1BW1Z9Xq2hWTmMbNgR
- 1624J/XMFSTIp45K9g5FOCWgT1ywaUNOAbrbPg4xKpIntIsCp5Ix8LlmQ0auJTbGWzX0
- 4mOrW03ptaQeeYtY4+YprPpJXUOQlaB7Po8AwYEL37gI0j8v3ip4ZcqfRPcbVyAMV+2K
- VR+l10CSsN6O/N6Vc1Ovc5/02Kx8sRRazXqaDkh2ArpZQ8YXpIt1gRmUSQQ4KExzDhsh
- oWAKk7WUsCQXmMcZn0LFTD0tUMDlJfFMclTpI739RBZ6r6k+powCXs+F3DpMI1KaC2uv
- 8HPQ==
+ d=gmail.com; s=20260707; t=1796616774; x=1797221574; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ b=RZ3LbygOPP/a5RJTV+OCiNs32l6Pgv27ISdZ3z7QfksF0/8iyAnGrNXAt/8PVa0jn9
+ fVrimNoK9yiTdXEu99QxiUXXx7UthTgbTlIiMk8B37CHK1TzdzLSPP7D9FWcMtWupYtH
+ +tIFE0qjMkB9Hq6nGEWTZz8IxvGG/B7rFC5LarS+4Xd00xZEu/uHZNtW6BZh9hnqOLFe
+ baygQFKCkbKYlJ6p4XSESPoSWgBOmc8NSXRl5Ayh7QBCx8xLfDZL1uvJkE2A+oQA9K3z
+ KWkIlkh/PY9tg/PPHmesAmbHUOLaEOKiOs4pVG21stE/XHPAAkcv5gwcRZwPvXiqJth0
+ Mp5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796726810; x=1797331610;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=LAB6X2Xqc+K+rIWYu3QRXnQ4czN+zPV/dxpDRPAau1c=;
- b=WgXJ1G1pnGrKlc3t28jrgWF4gSQQiD8vIdC5QEk3xmLoAZ6SpZaF/Ube80+89pkA2S
- T9Nv3sy94sNgV+yqU6rAjvtSYILPMUEDjJ2ZYNcV+2iXkpk8BTX0VrIHcigVsxwQJ2s/
- i8wgK/8NBsIrMwp/aVL7YFYX8cGI7kATTKDFrC1wR49KylsLmESb9nKXcXIV6xiyJxPx
- Jzxib1as4/AiZQ467X6KQ6iNYlBlwg1KF0kqOs5wDUlsSW+2L2w9cxOqJpBQHdxtyZlh
- Oh/MJancEzpvp6YzgWHEHoECrIeuSkdQzxkmQgilW9/MUWLdPU/dzDJWxtekbsiPdHnk
- 3b3g==
+ d=1e100.net; s=20260707; t=1796616774; x=1797221574;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ b=2Qz4FuX0adxNeQH9h6r6CGSfw6Z0Ud5G4hJziUTzU77jeksx2dBjSWS/RNkF2UrFiG
+ yXprL8+84N+W/fH0H9+j+4q03CL/YnW/E6PJXBdHvw7MI0Mj/L16T3lmS+BY18KXQyjR
+ PhxdsMDar3hvRbQ4Yg2MX7u59fxve0O9SBJbHqiSrmXysf9zHI3sstv5ny4dSS+uD0AJ
+ SSLKmUYrmo0ALzDECMQjkYWkk0qKBBU+KN3HLN/VxUm+h+AokpO2O8QXh0o3yTfpIu6y
+ F7Vs5m58HqM0fsVVWqHkW+AxgJNx3u1+pqUSu35QjOuAQFMhl91dH9CnVw4tfPOcusN/
+ ahNA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGDlJ1MEy5oOfT2zBA81MrTMWd/G0RVSvRy0bU4JWo7cWMRKhFPZlYDwjGIo/SW/2iX7EMMKqnOneI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/N/r6HYMAMVWjzXpKPeowgwCUy1fYbNaHs2pnaJgffhYrRBFwM
- YazEzAsRoXJl2VN4RGcPsFJwcM7lB3koNuYxOJeD1mRgoQuYk4Wcv7uY
-X-Gm-Gg: AZFdTZc9zfRC4rpCzDDDzlv3PitLT6Eea5gwc5NfO0sg7bA+8X6lOZNe87uhtGf5O6x
- Qu3MB4p9kbVdn1H9aOoasTUSM++UCPiEgUn3guOjtB5bp7R0WvbXhb/V9xaBfFYkbE1SrtTXZUU
- uQT1DAtN9dQDO3tZPH/g60SUvD/G8OtvArnmMcvb+1K8AVoJ/2+IEwrk5RQY3YzXrYXGgYKUYd1
- 7u0I5Q1c61PV/2J5iwPzds6qaA3+PxaBJmp14O09i76Ncu5d9YOiTNLPb3h+tY2V3gw8vGPonoj
- vNDB7WzYXmdnDkVSd0/NmSJCYcGjVCZtx3dLQJG9Gmym6qQntL0qheqZKJUHYgJDtC1H8ipTGZM
- rgMt8ZVo0iPYuiuY3WqqWn+QsmMN/H3NK2mFYxTYMgubBw9peOeuiFgFmRcXfkxmDDr0qrWcLbc
- NHDnnrY75qpiFtx7niyJbr4Gy+2cMbdvA5Ay4o+0Fb/vXy2B5qGEB5tkvGVd+Pl6/7WIpzIQO+6
- H8lLwWPdBM4PBmapORWJlZH1XisjFe2ZTQaPQWzXO7ie7fMv/SXcxjn5Nf1PnwrmhimaZXojpYG
- hi9QKGoQcrW5QXjIk0DEQmQYRQ==
-X-Received: by 2002:a05:600c:4688:b0:49e:65f2:db64 with SMTP id
- 5b1f17b1804b1-4bc06bae1cdmr46091305e9.5.1796726809844; 
- Tue, 08 Dec 2026 02:46:49 -0800 (PST)
-Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc07c55014sm44269725e9.2.2026.12.08.02.46.49
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 02:46:49 -0800 (PST)
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Zhi Wang <zhiw@nvidia.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: [PATCH] drm/nouveau: fix a memory leak in r535_gsp_rpc_push()
-Date: Tue,  8 Dec 2026 11:46:37 +0100
-Message-ID: <20261208104637.792243-1-andrey.misyrov@gmail.com>
-X-Mailer: git-send-email 2.43.7
+ AL+hErFee6JMgquVaVzzBqtYJgYaMeyPVS7KpP8iVLSd/e8FLjN70SmgcKuhxkHYaJTfzofTsy7vok7kPXQ=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFHtOFuShRqcj059z/Yv0fF2xYIqQUMh75fF8AtjNv9eDYwZitC
+ xbVKIj1IAHnaDxYzab5ukdDd97PLX9yUemWJu6Smf7D5KFOBsOkLQlKI7WLTZvtjrvXuc6d3JSf
+ qZywROXbS4MMPlbf11o+ws2Cb2GTcGvk=
+X-Gm-Gg: AZFdTZfZCPUCtmYMfc7uR9FMkl4ovVExWKhD4KpomIsipfv7Ygq9wDXagP/YYxHx8MR
+ +DwYYH9yDQyET7QcCqQKfSzWlEKXH+goQ/49SmZHGBG662aQdCkY4+YB6XAh7/OCbKoHklwmxkH
+ 3H9t/IiERivNhlZ8PATQMC3jGm21ERb/qEwee/icXdY01T6P5gqNbe07DeQyE8B96gkr6ZzdjF9
+ Rtjyum4TWFRni5oxLE4uPqO7fJOvryHRm0TqMeyAJv0uNrp9dt6GSaMdsuwKnWxlt45qXZO5dM4
+ Z41UWwTdmejQMGizFdy3v1ltuipBqQRuW3Sl3K9GNoEcIsG1VqOe9ni6/pbDL6x+X9lO/ccoFFs
+ N/WOQoLpSsgMLpJ0iI8tE45dLLC2sN+GZhTkPegLdkA+bxK6oLYj51bsyf+MvmA1J+/5gu0lm9g
+ iMZR5phPxW7OBC9HHihKIB/VNk
+X-Received: by 2002:ad4:4eea:0:b0:91e:ef31:77c3 with SMTP id
+ 6a1803df08f44-921e2465327mr145241106d6.31.1796616774257; Sun, 06 Dec 2026
+ 20:12:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260813112634.11455-1-weber.aulendorf@gmail.com>
+ <20260813112634.11455-3-weber.aulendorf@gmail.com>
+ <481e5381-d9de-4bab-9995-a43637782b06@amd.com>
+In-Reply-To: <481e5381-d9de-4bab-9995-a43637782b06@amd.com>
+From: David Weber <weber.aulendorf@gmail.com>
+Date: Mon, 7 Dec 2026 05:12:41 +0100
+X-Gm-Features: Aa3M54pMv1U0BVWF8Qium9vDIFucbm6EXjolWJAPmUHZvHoeJjnCfpUr6d1R5eI
+Message-ID: <CAGhvhaN30xKvLyViXP-iaNVSGvoJ5myXkRdbmgQOkw-9JG2a8w@mail.gmail.com>
+Subject: Re: [PATCH 2/2] drm/amd/display: Avoid modeset for ABM changes
+To: "Chen, Chen-Yu" <Chen-Yu.Chen@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com, 
+ alexander.deucher@amd.com, christian.koenig@amd.com, 
+ Hugo Sales <hugo@hsal.es>, Alex Hung <alex.hung@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,76 +104,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 9802f0a63b64 ("drm/nouveau: fix a use-after-free in
-r535_gsp_rpc_push()") every fragment of a large RPC is sent as a copy,
-and the caller's message is freed only if the reply is not an error.
+Hi Chenyu,
 
-The message is leaked if a fragment cannot be allocated or sent, or if
-the reply is an error. No caller frees it: r535_gsp_cmdq_push() frees
-the message it is given on both success and error, so callers treat a
-pushed RPC as consumed.
+sorry for the late reply. Sounds good to me. I don't see a  problem in
+dropping stable. Tell me if there is anything I can help with.
 
-kmemleak reports it when the first fragment cannot be allocated:
+Cheers,
+David
 
-  unreferenced object 0xffff888141940000 (size 163840):
-    comm "insmod", pid 4806, jiffies 4294989688
-    backtrace (crc f2232866):
-      kmemleak_alloc+0x61/0xd0
-      ___kmalloc_large_node+0xc0/0x130
-      __kmalloc_large_node_noprof+0x25/0x90
-      ...
-      __kvmalloc_node_noprof+0x54/0x210
-      r535_gsp_rpc_get+0x4b/0x260 [nouveau]
-      0xffffffffa78de195
-      do_one_initcall+0x116/0x6b0
-      do_init_module+0x266/0x810
-
-Free the caller's message on every exit of the large RPC path.
-
-Fixes: 9802f0a63b64 ("drm/nouveau: fix a use-after-free in r535_gsp_rpc_push()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
----
-Found while reviewing a 6.12.y backport of 9802f0a63b64.
-
-I do not have an NVIDIA GPU with GSP, so I tested it with a small test
-module that calls r535_gsp_rpc_push() of the loaded nouveau on a fake
-GSP in memory (the unnamed frame above is its init function). Tested
-on a 6.12.88 debug kernel with KASAN and kmemleak. Without this patch
-the message leaks in all five error cases; with it, the message is
-freed once in every case and KASAN reports nothing.
-
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
-index 3ca3de8..733e382 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/rpc.c
-@@ -685,13 +685,13 @@ r535_gsp_rpc_push(struct nvkm_gsp *gsp, void *payload,
- 		/* Wait for reply. */
- 		repv = r535_gsp_rpc_handle_reply(gsp, fn, policy, payload_size +
- 						 sizeof(*rpc));
--		if (!IS_ERR(repv))
--			kvfree(msg);
- 	} else {
- 		repv = r535_gsp_rpc_send(gsp, payload, policy, gsp_rpc_len);
- 	}
- 
- done:
-+	if (payload_size > max_payload_size)
-+		kvfree(msg);
- 	mutex_unlock(&gsp->cmdq.mutex);
- 	return repv;
- }
--- 
-2.43.7
-
+Am Mo., 16. Nov. 2026 um 11:07 Uhr schrieb Chen, Chen-Yu <Chen-Yu.Chen@amd.com>:
+>
+> Hi David,
+>
+> Sorry this sat for so long. Hugo's series [1] carries the same change
+> as its 2/5, together with a patch that commits panel_power_savings
+> writes from the kernel, and it's going through our promotion testing
+> this week, so it might be easiest to land it there. I've asked Hugo to
+> credit you.
+>
+> Without the forced modeset, an ABM change goes through the fast update
+> while the panel may still be in PSR, and on DCN 2.1 that hangs DMUB.
+> Hugo's other series [2] takes the panel out of self-refresh first, so
+> this change has to land after it. For the same reason I'd keep it out
+> of stable: the PSR events that series uses only exist since
+> 3c108046e1d6.
+>
+> [1] https://lore.kernel.org/r/20261113-abm-sysfs-commit-v2-0-5808d17a7e89@hsal.es
+> [2] https://lore.kernel.org/r/20261113-amdgpu-psr-abm-update-next-v2-0-27ce790856ea@hsal.es
+>
+> Regards,
+> Chenyu
