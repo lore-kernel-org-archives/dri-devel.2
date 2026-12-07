@@ -2,86 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E2B606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63419606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=QxXs/oMa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUzYybln
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4476410F2AD;
-	Mon,  7 Dec 2026 12:17:14 +0000 (UTC)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
- [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1357B10F2AD
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:17:08 +0000 (UTC)
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-490c3ae81d3so1912878f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 04:17:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ursulin.net; s=google; t=1796645826; x=1797250626; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kq3wH7Qs0/JRAFV8Gt5QVGYLHcgq/85NXE/cUALl1aA=;
- b=QxXs/oMaouuHA+wt8ukk6CQ1pFwgpu3KxEMHR3IrrZswN7YS8NcY3cp5+FTwafa1/R
- DG8axVNSu8GxaPLe2SUNwBjQtv+CdLMlYDfe082C+ZrpLCXbwlr+zvPUP1axOtvutgt5
- +4LbbEym4lmVJH9OCDOye6PRw2XGh8mPny7L9RAvIQobACutN0nd66DGG304mg39l+CK
- 826Y8VtQ2CtegqUoaAGdk2Sw2voDvLDd4L+Zd/F5/F6pq+MaPeAAlgFn7ic6NxTxUYGD
- lI9iJ6TjSjoq2vAkd9r/HvQlOnrf5weuvI8Di260hnyaiXeUcTl4T3iA2R6eMBhonu0p
- kFVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796645826; x=1797250626;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=kq3wH7Qs0/JRAFV8Gt5QVGYLHcgq/85NXE/cUALl1aA=;
- b=k8ijSrFmz5VfHpBC+NLnlF9EiwbI/gyM7Z513rLTyX+q3YIBuyy6KHmsuMJjfxqX1J
- jeUEiQuasM1gTVCoQBgvZ7QZqqwmocoKlggT/zbd4jYHjcmMVZQGaX9SvQ7jG1sh1arf
- jv5Zo4H1q4UD+NDpUyVTDZ8IvwEBOJ5H3u0FpPgxgtpXT5FQpNLMcmQvirXsidAdUvKc
- Bj13HNvsp4mna/+Yj5yj9CaHX96BChhyCB/RgRXRRBQnsQ3IKpsThIPkUhDfrpNM9DIf
- AtMxS68xiliAq7D/VqIt+kjkkKTrSZ889wvSYZNe9/qckDqFNnSUNVSRHWmhfEpPco8C
- yh2Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErFbhatjYu458/Lbirv2UFjCisNY3SdQgpQ2VBl8cE4EpfhsRC9e3AOoZJzi0B3uB79tZnVlWdTig3s=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEk+fUPCf4TK46XlmrhQNwT3csKE5moyl0z+aXPCAAIZkwkj87h
- TjNoHdW97Pgjx3d3BUdwo60JVySfX3jlHe3n8EW97U9vetwWdJ3/G4mGj4MJ3JyZdpQ=
-X-Gm-Gg: AZFdTZdKYoPODb/BkbkEk3mp9otPZ/G7Abf0QiI7wsidMnIpbr/D/2igD2JDWNcSkLQ
- XQWJJWkVI3F8lRCMtQ5c61bZcZMtUSWt/eRPEQ4Jmz53WRcX6P3X5Tnf1sOr57i4AlxBXGr0Vxc
- PeRmv91ctXkry4C0fJpW3fXfxR5TGUKBB0JOQN0YLnsmJphFbPKLAJ3kWUbOcOcrtff31mn+2AY
- iolkPULAN7O7yTWhoR+MQPQz6Jz3THSi9z+VYZVMSbsfIQu3ptc6Bbs6MU7H19MHIr2vUtqnXcw
- JBuD6Z46kdV+xyLg1SprbDNMvHer/xGeXE4Qeq7gMEzruaIhAzhVh4Tazy807pSiuI5m42z/13r
- 1Cys6/G6Zyh7lKnMFqVwJcEHWIh0j/nhCxKUVsws/9EDyx3R9o25twGVtsyvCrP96fYO6DA912Q
- wvD1Mxoem2w3rW2yvLfA9EMk8Omt3smpMKe4JopaEg/GcV8pyAjowO7p0ywOT3Easx3U8gIdtMz
- Vdw26Xyhq7/FNDIF4ejmoPTkcRrM940epZySGQVdGXQYs7PwY8eT6KqmPqIQukG6whaHSofWsGA
- JnSuHn2DoSF1O5VSH2i9dr51MAbBd2P3C0hh3MzXE3tM
-X-Received: by 2002:a05:6000:2c13:b0:494:bf39:21a5 with SMTP id
- ffacd0b85a97d-4d1e8611ea0mr19229807f8f.10.1796645826108; 
- Mon, 07 Dec 2026 04:17:06 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8ab8sm23467347f8f.20.2026.12.07.04.17.05
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 04:17:05 -0800 (PST)
-Message-ID: <ebdef45c-63d6-4666-b53c-429eabd12ba8@ursulin.net>
-Date: Mon, 7 Dec 2026 12:17:04 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm: fix drm_master_check_perm bypass
-To: Chia-I Wu <olvaffe@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Emil Velikov <emil.l.velikov@gmail.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-References: <20261203-drm-master-v1-1-26b472a3607a@gmail.com>
- <2e4903c3-ad6b-4ff7-8019-0d6f84740d10@ursulin.net>
- <CAPaKu7T_ZNexAkt+9QgqgMZ_6S-1sGyeSH6_rE-CfK7zYFQ7Gg@mail.gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <CAPaKu7T_ZNexAkt+9QgqgMZ_6S-1sGyeSH6_rE-CfK7zYFQ7Gg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD2BC10F2D6;
+	Mon,  7 Dec 2026 12:19:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4881B10F2D6
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:19:40 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F0FED40EF9;
+ Mon,  7 Dec 2026 12:19:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD2701F00936;
+ Mon,  7 Dec 2026 12:19:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796645979;
+ bh=02L0iZSwW9anw0blonma/wPexWKDd/7NSQ6E9FR3zpA=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=hUzYyblnvQLkOc9O67d4meipK9eTxlheLu7iRFv6tfGeh5EEXEHu8SYVKbAhGPtm/
+ NxyDew2kvPx+G5kk7/mWOoxyXfZDuvs2BZaQ+2CCSSnJoHnPj7017JRhWkhxPB2Xh/
+ D3z9Uzohy1mw/D5VaSMrYJWgaQp8hsWm6n9ScaH+09GOkVruhPtXuMzXwJ0/b3CUlj
+ jyA+h3kBTDrqWkP+bjeSBJfPu3ta1chmBXPeSHMFwJsqhBszFfxGl6xNJ153BmYQXX
+ M+gqDiIU+8pIAapJSH02+nUTp1iTCOEvgQTDjpyXarOAOD11XVlNybbrmFkLSsXmnL
+ Zk09q8AiLhKFw==
+Message-ID: <sashiko-outbox-253999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 01/33] iommu: introduce iova_to_phys_length in
+ iommu_domain_ops
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-2-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-2-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:19:38 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,220 +50,174 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] iommu: iommu_iova_to_phys_length() re-walks ranges at every
+  discontiguity
+- [Medium] iommu: iommu_iova_range_len() gated by CONFIG_IOMMU_API
+  breaks build
+- [Low] iommu: undocumented sleep/atomic context rules for
+  iova_to_phys_length API
+--
 
-On 04/12/2026 19:31, Chia-I Wu wrote:
-> On Fri, Dec 4, 2026 at 7:22 AM Tvrtko Ursulin <tursulin@ursulin.net> wrote:
->>
->>
->> On 03/12/2026 18:40, Chia-I Wu wrote:
->>> When an unprivileged client races with a privileged orchestrator as
->>> shown:
->>>
->>>     unprivileged client (A)            privileged orchestrator (B)
->>>     -----------------------            ---------------------------
->>>     any ioctl:
->>>       drm_file_update_pid()
->>>         filp->pid = A
->>>                                        DRM_IOCTL_SET_MASTER:
->>>                                          drm_file_update_pid()
->>>                                            filp->pid = B
->>>                                            synchronize_rcu() <-- sleeps
->>>     any ioctl:
->>>       drm_file_update_pid()
->>>         filp->pid = A
->>>                                          drm_setmaster_ioctl()
->>>                                            drm_set_master()
->>>                                              was_master = true
->>>
->>> the client permanently gains the ability to set/drop master because
->>> drm_master_check_perm returns 0.
->>
->> Tricky, it took me a while to make sense of the sequence. So the key is
->> update_pid runs before was_master is set, and therefore file->pid can
->> get overwritten by the unprivileged client.
->>
->> What I don't understand whether this is a realistic use case which can
->> happen somewhere, or a theoretical race? B is privileged, it has the drm
->> fd open already, but is not the master? What is it then and why it is
->> obtaining master again? It has shared the fd with unprivileged client
->> *before* it decided to become master again?
-> B is typically systemd-logind. It opens the primary node for each
-> compositor, and sets/drops masters on behalf of the compositors as the
-> user VT switches.
-> 
-> Assume an active graphical session in VT1 (current drm master) and a
-> background text session in VT2. Any unprivileged process of the same
-> user can ask logind to take over the text session, open the primary
-> node (not drm master), and issue ioctls in a loop. As soon as the user
-> switches to VT2, the race happens almost 100% of the time.
+commit ed5b2748d58bc3e6c60deba878a5a790fcb5f2ca
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-Is client A VT1 or VT2 in this flow? If it is A then was_master == true 
-so cannot be. Does the race require more than one struct file? Or in 
-other words, are multiple struct files how systemd-logind works? Ie. 
-doesn't share the same primary node fd with all compositors, but has 
-separate ones?
+iommu: introduce iova_to_phys_length in iommu_domain_ops
 
-But in any case, as I obviously don't know well enough how modern 
-systemd-logind does all it's fd sharing and master hand-off business, I 
-think what would be good to expand the description from the commit 
-message. Well both expand and reword from the generic orchestrator 
-wording to concrete components and concrete sequence of actions, with 
-interim states, which lead to the race. Then it would be easier to 
-understand impact and also easier to review.
+This commit adds the iova_to_phys_length callback to struct
+iommu_domain_ops, introduces iommu_iova_to_phys_length() and
+iommu_iova_range_len(), and updates iommu_iova_to_phys() to use the new
+callback when available.
 
->>> Replace was_master with master_pid and update drm_master_check_perm to
->>> check only master_pid instead of was_master+pid. drm_file_update_pid can
->>> no longer affect drm_master_check_perm.
->>>
->>> drm_file_update_pid used to check was_master without master_mutex. Now
->>> that the check is unnecessary, remove it to get rid of the data race.
->>> This has a (positive) side effect: /sys/kernel/debug/dri/0/clients
->>> always shows the latest pids even for clients that can become masters.
->>
->> This I think is fine, I don't think anyone would depend on "sticky"
->> master pid. Even better as you say for some use cases.
->>
->>>
->>> Fixes: 1c7a387ffef8 ("drm: Update file owner during use")
->>> Assisted-by: LLM
->>> Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
->>> ---
->>>    drivers/gpu/drm/drm_auth.c |  7 ++++---
->>>    drivers/gpu/drm/drm_file.c |  9 +--------
->>>    include/drm/drm_file.h     | 22 +++++++++++-----------
->>>    3 files changed, 16 insertions(+), 22 deletions(-)
->>>
->>> diff --git a/drivers/gpu/drm/drm_auth.c b/drivers/gpu/drm/drm_auth.c
->>> index e5013b870ba06..9fa30b3ff52a4 100644
->>> --- a/drivers/gpu/drm/drm_auth.c
->>> +++ b/drivers/gpu/drm/drm_auth.c
->>> @@ -156,7 +156,8 @@ static void drm_set_master(struct drm_device *dev, struct drm_file *fpriv,
->>>        if (dev->driver->master_set)
->>>                dev->driver->master_set(dev, fpriv, new_master);
->>>
->>> -     fpriv->was_master = true;
->>> +     if (!fpriv->master_pid)
->>> +             fpriv->master_pid = get_pid(task_tgid(current));
->>>    }
->>>
->>>    static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
->>> @@ -232,8 +233,8 @@ static int drm_new_set_master(struct drm_device *dev, struct drm_file *fpriv)
->>>    static int
->>>    drm_master_check_perm(struct drm_device *dev, struct drm_file *file_priv)
->>>    {
->>> -     if (file_priv->was_master &&
->>> -         rcu_access_pointer(file_priv->pid) == task_tgid(current))
->>> +     if (file_priv->master_pid &&
->>> +         file_priv->master_pid == task_tgid(current))
->>
->> The non-null check could possibly be removed. If master_pid is NULL the
->> condition can never be true because task_tgid(current) is never NULL.
-> I can send v2 to drop the NULL check if you want.
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fcd..1d3570a773284 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
 
-Probably yes, just to avoid someone wondering in the future why an 
-always true check is there. Would it be worth adding a short comment 
-once it's removed? Along the lines of "either is current master or there 
-is no current master".
+[ ... ]
 
-Regards,
+> +	while (len < range_len) {
+> +		phys_addr_t next_phys;
+> +		size_t next_len =3D 0;
+> +		dma_addr_t next_iova =3D iova + len;
+> +
+> +		if (domain->ops->iova_to_phys_length) {
+> +			next_phys =3D domain->ops->iova_to_phys_length(domain,
+> +								     next_iova,
+> +								     last_iova,
+> +								     &next_len);
+> +			if (next_phys =3D=3D PHYS_ADDR_MAX)
+> +				break;
+> +		} else {
+> +			next_phys =3D domain->ops->iova_to_phys(domain,
+> +							     next_iova);
+> +			if (!next_phys)
+> +				break;
+> +			next_len =3D PAGE_SIZE;
+> +		}
+> +
+> +		if (phys > PHYS_ADDR_MAX - len || next_phys !=3D phys + len)
+> +			break;
 
-Tvrtko
+[Severity: Medium]
+Does this loop cause internally-accumulating drivers to walk every
+contiguous segment twice?
 
->> On the overall I think the patch works. Just that as I said above, I
->> cannot figure yet out if the race is real ie. how does one get into the
->> situation that it may become real.
->>
->> Regards,
->>
->> Tvrtko
->>
->>>                return 0;
->>>
->>>        if (!capable(CAP_SYS_ADMIN))
->>> diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
->>> index ec820686b3021..8e1db4f779926 100644
->>> --- a/drivers/gpu/drm/drm_file.c
->>> +++ b/drivers/gpu/drm/drm_file.c
->>> @@ -271,6 +271,7 @@ void drm_file_free(struct drm_file *file)
->>>        WARN_ON(!list_empty(&file->event_list));
->>>
->>>        put_pid(rcu_access_pointer(file->pid));
->>> +     put_pid(file->master_pid);
->>>
->>>        mutex_destroy(&file->client_name_lock);
->>>        kfree(file->client_name);
->>> @@ -454,14 +455,6 @@ void drm_file_update_pid(struct drm_file *filp)
->>>        struct drm_device *dev;
->>>        struct pid *pid, *old;
->>>
->>> -     /*
->>> -      * Master nodes need to keep the original ownership in order for
->>> -      * drm_master_check_perm to keep working correctly. (See comment in
->>> -      * drm_auth.c.)
->>> -      */
->>> -     if (filp->was_master)
->>> -             return;
->>> -
->>>        pid = task_tgid(current);
->>>
->>>        /*
->>> diff --git a/include/drm/drm_file.h b/include/drm/drm_file.h
->>> index 6ee70ad65e1fd..a3379c98fb91a 100644
->>> --- a/include/drm/drm_file.h
->>> +++ b/include/drm/drm_file.h
->>> @@ -214,17 +214,6 @@ struct drm_file {
->>>         */
->>>        bool plane_color_pipeline;
->>>
->>> -     /**
->>> -      * @was_master:
->>> -      *
->>> -      * This client has or had, master capability. Protected by struct
->>> -      * &drm_device.master_mutex.
->>> -      *
->>> -      * This is used to ensure that CAP_SYS_ADMIN is not enforced, if the
->>> -      * client is or was master in the past.
->>> -      */
->>> -     bool was_master;
->>> -
->>>        /**
->>>         * @is_master:
->>>         *
->>> @@ -276,6 +265,17 @@ struct drm_file {
->>>        /** @master_lookup_lock: Serializes @master. */
->>>        spinlock_t master_lookup_lock;
->>>
->>> +     /**
->>> +      * @master_pid:
->>> +      *
->>> +      * Process that first acquired master capability on this file, or
->>> +      * NULL. Protected by struct &drm_device.master_mutex.
->>> +      *
->>> +      * This is to allow the same process to drop or re-acquire master
->>> +      * capability even without CAP_SYS_ADMIN.
->>> +      */
->>> +     struct pid *master_pid;
->>> +
->>>        /**
->>>         * @pid: Process that is using this file.
->>>         *
->>>
->>> ---
->>> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
->>> change-id: 20261203-drm-master-52b01685dfd7
->>>
->>> Best regards,
->>> --
->>> Chia-I Wu <olvaffe@gmail.com>
->>>
->>
+Because iommu_iova_to_phys_length() cannot tell whether the driver
+callback already stopped at a physical discontiguity or only hit an entry
+or table boundary, it calls domain->ops->iova_to_phys_length() again with
+the full remaining last_iova and a non-NULL &next_len.  A backend that
+accumulates internally, such as generic_pt, then walks the entire next
+contiguous segment only for the next_phys !=3D phys + len check to discard
+both next_phys and next_len.
 
+When a caller like vfio_unmap_unpin() or batch_from_domain() advances to
+next_iova on its next iteration, that same segment is walked a second
+time, doubling page-table walk work on fragmented mappings.  Could the
+callback indicate whether it hit a discontiguity versus an entry or table
+boundary, or could the core distinguish accumulating callbacks from
+single-entry ones?
+
+> +		if (WARN_ON_ONCE(!next_len))
+> +			break;
+> +
+> +		len +=3D min(next_len, range_len - len);
+> +
+> +		cond_resched();
+> +	}
+> +
+> +	*mapped_length =3D min(len, range_len);
+> +	return phys;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_iova_to_phys_length);
+> +
+> +phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t i=
+ova)
+> +{
+> +	phys_addr_t phys;
+> +
+> +	if (domain->type =3D=3D IOMMU_DOMAIN_IDENTITY)
+> +		return iova;
+> +	if (domain->ops->iova_to_phys_length) {
+> +		phys =3D domain->ops->iova_to_phys_length(domain, iova, iova, NULL);
+> +		return (phys =3D=3D PHYS_ADDR_MAX) ? 0 : phys;
+> +	}
+
+[Severity: Low]
+Should iommu_iova_to_phys_length() document its sleepable context
+requirement and call might_sleep_if(mapped_length) on entry?
+
+Because cond_resched() only runs when the loop merges multiple entries,
+an atomic caller on an identity domain or single-entry range will miss
+CONFIG_DEBUG_ATOMIC_SLEEP checks until multi-entry accumulation runs.
+
+On the driver side, iommu_iova_to_phys() invokes
+ops->iova_to_phys_length() from atomic DMA sync paths such as
+iommu_dma_sync_single_for_cpu(), so the @iova_to_phys_length kernel-doc
+in include/linux/iommu.h should also note that driver callbacks must not
+sleep when mapped_length is NULL.
+
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a365..1cc4b6a905fb1 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+
+[ ... ]
+
+> @@ -959,6 +980,26 @@ extern ssize_t iommu_map_sg(struct iommu_domain *dom=
+ain, unsigned long iova,
+>  			    struct scatterlist *sg, unsigned int nents,
+>  			    int prot, gfp_t gfp);
+>  extern phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_a=
+ddr_t iova);
+> +extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
+> +					     dma_addr_t iova,
+> +					     dma_addr_t last_iova,
+> +					     size_t *mapped_length);
+> +
+> +/**
+> + * iommu_iova_range_len() - Compute the length of an inclusive IOVA range
+> + * @iova: First IOVA of the range
+> + * @last_iova: Last IOVA (inclusive), must be >=3D @iova
+> + *
+> + * Returns the number of bytes in [iova, last_iova], saturating at SIZE_=
+MAX
+> + * to avoid wraparound when the range spans the entire address space.
+> + */
+> +static inline size_t iommu_iova_range_len(dma_addr_t iova, dma_addr_t la=
+st_iova)
+> +{
+> +	dma_addr_t distance =3D last_iova - iova;
+> +
+> +	return distance >=3D (dma_addr_t)SIZE_MAX ? SIZE_MAX : (size_t)(distanc=
+e + 1);
+> +}
+
+[Severity: Medium]
+Does defining iommu_iova_range_len() inside #ifdef CONFIG_IOMMU_API break
+builds with CONFIG_IOMMU_IO_PGTABLE_LPAE=3Dy and CONFIG_IOMMU_API=3Dn?
+
+CONFIG_IOMMU_IO_PGTABLE_LPAE (selected by DRM_PANFROST, DRM_PANTHOR, and
+DRM_TYR) compiles drivers/iommu/io-pgtable-arm.c without selecting
+CONFIG_IOMMU_API.  Once commit "iommu/io-pgtable-arm: add
+iova_to_phys_length in io_pgtable_ops" calls iommu_iova_range_len() from
+arm_lpae_iova_to_phys_length(), those configurations fail to build with
+an implicit function declaration.
+
+Since iommu_iova_range_len() is a self-contained arithmetic helper,
+moving it outside #ifdef CONFIG_IOMMU_API avoids the build failure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D1
