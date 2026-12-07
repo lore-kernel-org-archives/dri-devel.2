@@ -2,91 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D668606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5225606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkQfzutI
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B548F10FC4D;
-	Tue,  8 Dec 2026 15:44:33 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29F3910E89E
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 15:32:39 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4b467581b98so8835855e9.0
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 07:32:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796398357; x=1797003157; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
- b=EkQfzutIHMOLUu75ZgpjBOYoVVU/i4pNFPixvPcjMFMi78vjwSDuZkTe8ZrwpsmfBG
- O6yRcMQlPVZVWmyVpjFcSPXjZU/rQ93Btkkkz/Ew/qXqzLFYdqFiFX3aRMJt9dy+QW0W
- v6kkh+t8kznjB8dJLQTsujenfLAei0aLAZaM5iFc3t3cSHBcZzyz/8M6Ke0KMMkGUxhF
- avdYofEaIiv/4v3whowpLopW5WLWk9YRJlIIoIs8wAHQsI/EP8QvOG7SY1O+5eXZc+L1
- gSB1zOSX6mYGY4V9b4FXZDE+sTZjUanxPHHJL1dPcYc8d0p6mWFCeLskzaSWzCcAR2xp
- Mohg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796398357; x=1797003157;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
- b=qSkGoG8TOwc0lQu0GsAWtRsfmFNcoGYr+sZp/la6A7Jb8p0AVgHw1sFJKZ4hG/pmub
- tOncHT5GJDaNHFyy+ii9JmF5XOdcgtUA4UYl24mro0G9sfngeqYE9QSNYkTlnaxkOetO
- T6Wv3ygkzdb5dUmBlBsjbF6brP5v6zFskVQJLY6xJahtTl3ivTqCT6lSolBfPLASB4Gq
- 67tzfs9guD+9GPbHY5OiwjWUuEXSACq3I3tr9dvMecRQYsm4SQCd4Di+x/MG8RUc6hJT
- OcNz1TAWwVEisXLdmmfT+HMOX/J6TNCNDMa0JNGN9DDOR6jINiE4FgVqvBHgQK02+a34
- PLxQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErG4YpkTuTHsmF/i2LogyeeosOiVF1tCjvs6bmErZY7rC3ocKzVbGFQBgUF6wn8lwXfn0XgQbdsBv4E=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/8NlFD14yhzHkjMzNpdJwAEuybWNwh75zPs1Tjeo+j0P6sB7BB
- fjQLjmdrXlJkAyzEa78cSKxzZHYnXe0GksgjhX4jMnLB1o7aonw2LvU=
-X-Gm-Gg: AZFdTZcyIFWYGRzRCec8vfjt9DDsctHQekFHPpNB1jLW5UCN/JtRdh5ZglbS810A5qL
- YGs0OuFQjk34F91kHPEBRLqKI9xqO6naJLDZzeDCKc+Wn2FaYs/+Mj7Vp/p50M0+dF1AfreyhQt
- em2J7gSiM+3L8O2Eui7iq88XltDQo+/BmgCgKhVrnd5C8FFS7YanPWwHbkl83YrJdk87NfoOSgq
- +OMUZnRp5lCtLFPPExq2O480PN3TZPXPVkmlfUeN1N74ZLwCOwCbeMyMWUaPtYVwXcibEOVShfy
- g6zfXl4iR9lJvUiGxqX5bF1fT+6aA9P88OyHDA9pDCIShKzxu7CRqm8oliTudQf14TKVFs5JAWf
- y33tuyJ20IfLSxR8nSZ0bzb/52vNCh+G8H52gDLhWOjflH5DR9F/lvpSzX0gpujoVb9HFeo/x1+
- +YvSfL31NLg7KkVWD6VTGWtBVO97etiG7B+VS3q183xgEULWIDEoe5YrdUEWeSZSBoE4Cy3k2sp
- CdNdwgl29uLkubgdZSvDhiPU80lZ+KsoqCXw5hU+8+tNwI9OvclsBtYQvwss92RRWVkm3ad6/ZK
- ZLjB8EnuQt3O8o4zU3TnKZ1iKB5necpXCXbQ83YIGF5jV6YipDjblfIe7kwPMfKEK4RYbLwAuYJ
- Q2SsyQWoR9jZWiXyb
-X-Received: by 2002:a05:600c:4595:b0:4bb:6a5a:783d with SMTP id
- 5b1f17b1804b1-4bbeb8e9c5emr42962115e9.18.1796398357232; 
- Fri, 04 Dec 2026 07:32:37 -0800 (PST)
-Received: from localhost.localdomain ([151.57.49.230])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea2acc6esm65722055e9.14.2026.12.04.07.32.34
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 04 Dec 2026 07:32:36 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id A82B710FC42;
+	Tue,  8 Dec 2026 15:44:34 +0000 (UTC)
+X-Greylist: delayed 906 seconds by postgrey-1.36 at gabe;
+ Mon, 07 Dec 2026 01:37:49 UTC
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
+ [165.173.180.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DB9D10EB07;
+ Mon,  7 Dec 2026 01:37:49 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796606557; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=WubWxiw5gVTziyn7Hv3wfg6XDRD5GogsiutYROhz/zUudfTscH7a1wkYpH6srkXNouBSSqpCzFvzZiiJGuWeU2dVGjGZj3l91cQTd9Z3rZP7WypiMkaNS5NrOycgZi4zCU69TStH9r2T0g0I+qbMRdrnI+toYkSnMiTFVG1uaFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796606557;
+ h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; 
+ b=d4slp0rYKt0ITDWJ+6yViIHpV+dM4855UbmR3owB4oFaP1tLjhlZN6NPVQzDyzS6ZriTRU3EKBQh4sN4G02oR8xTHDDOzJMSa0mUZww4PKmtlUJ2mlwFwy2VKwAORPAaqjzq/Uj7HrXqEwrjuVnZ9YjJYmUGibtV+TF8eOLcVgE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=yiyuzhou.io;
+ spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+ dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256;
+ b=YDsnXz4UVevOo3euAzyyF45s057ft8fex7l0MPlzLqedNe9VWrHuEIrQVG4IQqmj5yE40MPXMq66wXXuo+ljhh63XHV78zarHzjY16UDpCTfx0mqcnRWQxNFKbncpUNUAcT7w+Lz8gNxzunny83/I92NhnqNyCPFvAiiSeQC8JQ=;
+ c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1;
+ bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796606555654368.3514030312725;
+ Sun, 6 Dec 2026 17:22:35 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yiyu Zhou <yiyu@yiyuzhou.io>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-Date: Fri,  4 Dec 2026 16:32:26 +0100
-Message-ID: <20261204153227.7794-1-pavone.lawyer@gmail.com>
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Sunil Goutham <sgoutham@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Ratheesh Kannoth <rkannoth@marvell.com>,
+ Geetha sowjanya <gakula@marvell.com>,
+ Subbaraya Sundeep <sbhatta@marvell.com>, Alex Austin <alex.austin@amd.com>,
+ Andy Moreton <andy.moreton@amd.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Francesco Dolcini <francesco@dolcini.it>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Nilesh Javali <njavali@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, "Theodore Ts'o" <tytso@mit.edu>,
+ Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>,
+ Anna Schumaker <anna@kernel.org>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Kees Cook <kees@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-net-drivers@amd.com, linux-wireless@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-ext4@vger.kernel.org,
+ linux-nfs@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] treewide: fix typo "accomodate"
+Date: Sun,  6 Dec 2026 17:22:24 -0800
+Message-ID: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -99,31 +95,312 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Robin,
+Correct "accomodate", "accomodated" and "accomodation" to their proper
+spellings. scripts/spelling.txt already lists this typo for checkpatch.
 
-On 2026-12-04 12:00, Robin Murphy wrote:
-> If you reach the point of creating private abstractions of entire
-> IOMMU API concepts inside a DRM driver, you should probably stop and
-> think "Why aren't other drivers doing this?"
+All changes are in comments. The copy of include/uapi/linux/elf.h under
+tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+maintainers sync it separately.
+Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+---
+ arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+ drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+ drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+ drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+ drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+ drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+ drivers/scsi/atp870u.c                                | 2 +-
+ drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+ fs/jbd2/transaction.c                                 | 2 +-
+ fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+ include/linux/i2c-atr.h                               | 2 +-
+ include/linux/time64.h                                | 2 +-
+ include/uapi/linux/elf.h                              | 2 +-
+ lib/rcuref.c                                          | 2 +-
+ 18 files changed, 22 insertions(+), 22 deletions(-)
 
-Thank you. That was blunt, and it was right. I went and looked: no
-driver outside drivers/iommu walks the reserved regions the way my
-patch does.
+diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+index ab2a80e59011..dac0ce89b4af 100644
+--- a/arch/powerpc/mm/book3s64/hash_native.c
++++ b/arch/powerpc/mm/book3s64/hash_native.c
+@@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+ 	 * We need 14 to 65 bits of va for a tlibe of 4K page
+ 	 * With vpn we ignore the lower VPN_SHIFT bits already.
+ 	 * And top two bits are already ignored because we can
+-	 * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
++	 * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+ 	 * of 12.
+ 	 */
+ 	va = vpn << VPN_SHIFT;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+index f8ad4688c58f..a196f37b549a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+@@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+  * Ensure that the VCPU BO has a 32-bit GPU address,
+  * or return an error code when that isn't possible.
+  *
+- * To accomodate that, we put GART to the LOW address range
++ * To accommodate that, we put GART to the LOW address range
+  * and reserve some GART pages where we map the VCPU BO,
+  * so that it gets a 32-bit address.
+  *
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+index 72fc28feefb2..ff2da754ff40 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+@@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+ 	cw4.region.top = cw4.region.base + mail_fb->size;
+ 
+ 	/**
+-	 * Doubled the mailbox region to accomodate inbox and outbox.
++	 * Doubled the mailbox region to accommodate inbox and outbox.
+ 	 * Note: Currently, currently total mailbox size is 16KB. It is split
+ 	 * equally into 8KB between inbox and outbox. If this config is
+ 	 * changed, then uncached base address configuration of outbox1
+diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+index 54880e5d5256..6cd95f87ca3f 100644
+--- a/drivers/gpu/drm/tegra/hdmi.c
++++ b/drivers/gpu/drm/tegra/hdmi.c
+@@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+ 
+ 	/*
+ 	 * Tegra30 and later use a slightly modified version of the register
+-	 * layout to accomodate for changes related to supporting HDA as the
++	 * layout to accommodate for changes related to supporting HDA as the
+ 	 * audio input source for HDMI. The source select field has moved to
+ 	 * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+ 	 * per block fields remain in the AUDIO_CNTRL0 register.
+diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+index 3ffa672ca29f..8e5a7756f8ab 100644
+--- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
++++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+@@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+ {
+ 	struct pgcache *pgcache = NULL;
+ 
+-	/* Check if request can be accomodated in previous allocated page.
++	/* Check if request can be accommodated in previous allocated page.
+ 	 * But in XDP mode only one buffer per page is permitted.
+ 	 */
+ 	if (!rbdr->is_xdp && nic->rb_page &&
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+index fa4ea1258d29..3ff613f6d3c9 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+@@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+ 	/* If programmable channels are present then configure
+ 	 * channels such that all channel numbers are contiguous
+ 	 * leaving no holes. This way the new CPT channels can be
+-	 * accomodated. The order of channel numbers assigned is
++	 * accommodated. The order of channel numbers assigned is
+ 	 * LBK, SDP, CGX and CPT. Also the base channel number
+ 	 * of a block must be multiple of number of channels
+ 	 * of the block.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+index 199723d5ec94..5505bb0a8c72 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+@@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+ 		return 0;
+ 	}
+ 
+-	/* Get free SCHQ count and check if request can be accomodated */
++	/* Get free SCHQ count and check if request can be accommodated */
+ 	if (hw->cap.nix_fixed_txschq_mapping) {
+ 		nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+ 		schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+@@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+ 	mutex_lock(&rvu->rsrc_lock);
+ 
+ 	/* Check if request is valid as per HW capabilities
+-	 * and can be accomodated.
++	 * and can be accommodated.
+ 	 */
+ 	for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+ 		rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+index 7fadd0e1329c..0124d1ea09f0 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+@@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in hprio zone then
+ 	 *      search range: ref_entry to end.
+ 	 * - If reference entry is in hprio zone and if
+-	 *   request can be accomodated in non-hprio zone then
++	 *   request can be accommodated in non-hprio zone then
+ 	 *      search range: 'start of middle zone' to 'end'
+ 	 * - else search in reverse, so that less number of hprio
+ 	 *   zone entries are allocated.
+@@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in lprio zone then
+ 	 *      search range: 0 to ref_entry.
+ 	 * - If reference entry is in lprio zone and if
+-	 *   request can be accomodated in middle zone then
++	 *   request can be accommodated in middle zone then
+ 	 *      search range: 'hprio_end' to 'lprio_start'
+ 	 */
+ 
+@@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+ 	hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+ 	fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+ 
+-	/* Check if request can be accomodated in the middle zone */
++	/* Check if request can be accommodated in the middle zone */
+ 	if (fcnt > req->count) {
+ 		start = mcam->hprio_end;
+ 		end = mcam->lprio_start;
+diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+index b81b0aa460d2..0d91f4f36298 100644
+--- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
++++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+@@ -6861,7 +6861,7 @@
+ /***********************************/
+ /* MC_CMD_CLP
+  * Perform a CLP related operation, see SF-110495-PS for details of CLP
+- * processing. This command has been extended to accomodate the requirements of
++ * processing. This command has been extended to accommodate the requirements of
+  * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+  * SF-120509-TC and SF-117282-PS.
+  */
+diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+index ecbe864b0797..061ee3e2a8ca 100644
+--- a/drivers/net/wireless/marvell/mwifiex/pcie.c
++++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+@@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+  * are filled with payload length and payload type. Then this payload
+  * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+  * Download ready interrupt to FW is deffered if Tx ring is not full and
+- * additional payload can be accomodated.
++ * additional payload can be accommodated.
+  * Caller must ensure tx_param parameter to this function is not NULL.
+  */
+ static int
+diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+index c608d22ad2c6..ed00d3625467 100644
+--- a/drivers/scsi/atp870u.c
++++ b/drivers/scsi/atp870u.c
+@@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
+ 			}
+ 	while (1) {
+ 	/*
+-	 * The funny division into multiple delays is to accomodate
++	 * The funny division into multiple delays is to accommodate
+ 	 * arches like ARM where udelay() multiplies its argument by
+ 	 * a large number to initialize a loop counter.  To avoid
+ 	 * overflow, the maximum supported udelay is 2000 microseconds.
+diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+index 88bae1166a24..62e85531a3ce 100644
+--- a/drivers/scsi/qla2xxx/qla_iocb.c
++++ b/drivers/scsi/qla2xxx/qla_iocb.c
+@@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+@@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 85d84d909f78..505a65ac3970 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+  * Note: because j_state_lock may be dropped depending on the return
+  * value, we need to fake out sparse so ti doesn't complain about a
+  * locking imbalance.  Callers of add_transaction_credits will need to
+- * make a similar accomodation.
++ * make a similar accommodation.
+  */
+ static int add_transaction_credits(journal_t *journal, int blocks,
+ 				   int rsv_blocks)
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c289737366f..f3b76c1f87ef 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+  * I.e., kerberos is not supported to the DSes, so no pricipals.
+  *
+  * That means that one common function will suffice, but when
+- * principals are added, this should be split to accomodate
++ * principals are added, this should be split to accommodate
+  * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
+  */
+ static int
+diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+index b52a7b9ec536..3f4d5dca5394 100644
+--- a/include/linux/i2c-atr.h
++++ b/include/linux/i2c-atr.h
+@@ -24,7 +24,7 @@ struct i2c_atr;
+  * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+  *                    Mappings will only be added or removed as a result of
+  *                    devices being added or removed from a child bus.
+- *                    The ATR pool will have to be big enough to accomodate all
++ *                    The ATR pool will have to be big enough to accommodate all
+  *                    devices expected to be added to the child buses.
+  * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
+  */
+diff --git a/include/linux/time64.h b/include/linux/time64.h
+index 9934331c7b86..49f8f25e4644 100644
+--- a/include/linux/time64.h
++++ b/include/linux/time64.h
+@@ -36,7 +36,7 @@ struct itimerspec64 {
+  * Limits for settimeofday():
+  *
+  * To prevent setting the time close to the wraparound point time setting
+- * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
++ * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+  * should be really sufficient, which means the cutoff is 2232. At that
+  * point the cutoff is just a small part of the larger problem.
+  */
+diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+index ee30dcd80901..91995dbd3ad3 100644
+--- a/include/uapi/linux/elf.h
++++ b/include/uapi/linux/elf.h
+@@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+ #define NT_AUXV		6
+ /*
+  * Note to userspace developers: size of NT_SIGINFO note may increase
+- * in the future to accomodate more fields, don't assume it is fixed!
++ * in the future to accommodate more fields, don't assume it is fixed!
+  */
+ #define NN_SIGINFO      "CORE"
+ #define NT_SIGINFO      0x53494749
+diff --git a/lib/rcuref.c b/lib/rcuref.c
+index 5bd726b71e39..6e7aa8dea2c3 100644
+--- a/lib/rcuref.c
++++ b/lib/rcuref.c
+@@ -147,7 +147,7 @@
+  * All reference count increment/decrement operations are unconditional and
+  * only verified after the fact. This optimizes for the good case and takes
+  * the occasional race vs. a dead or already saturated refcount into
+- * account. The saturation and dead zones are large enough to accomodate
++ * account. The saturation and dead zones are large enough to accommodate
+  * for that.
+  *
+  * Memory ordering
+-- 
+2.56.1
 
-I am withdrawing the series.
-
-The driver already does the standard takeover. I think the real gap
-is smaller: the VOP2 is not stopped before it is attached to the
-IOMMU domain, while the older VOP driver resets itself first. I will
-look at that instead, and only send something if it removes the
-faults on my board.
-
-Thanks,
-Francesco
