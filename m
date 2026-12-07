@@ -2,52 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DBB606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A84D606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=XUEGoLTq
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ao0mLYe/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ADD8B10FC1D;
-	Tue,  8 Dec 2026 15:44:13 +0000 (UTC)
-X-Greylist: delayed 602 seconds by postgrey-1.36 at gabe;
- Mon, 07 Dec 2026 15:12:27 UTC
-Received: from mta-65-226.siemens.flowmailer.net
- (mta-65-226.siemens.flowmailer.net [185.136.65.226])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9804610ECCA
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:12:27 +0000 (UTC)
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id
- 2026120715022380161257070002071d
- for <dri-devel@lists.freedesktop.org>;
- Mon, 07 Dec 2026 16:02:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=alessandro.zini@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=kdsKdOFTKSqX2C5MHBF0gsfYJeTXWfE++3kCjQ5C7XE=;
- b=XUEGoLTqJ4JmSvCgJmpRKHQUSaT7z1Crkg/e3Bdk1wxm804fH3bYpuuXTQK98MP0h7aRKX
- CfcFNmhCBpEozc//vPNJ6RZetemsJRF2Dh4ciyPWozWP0FfqgwBHie4ZAjsKcO8CSCLW91vu
- vqwp5D5pPiciiVUEw2oJ8In2ux/JGv4bXDShmMrDmYlOL0XjPdiEQAUX3nXkigmOlNMsujiK
- mc3jsglodc1N4MhlT61X6nhcAK1n8aYGauoIbpsBUo3yXkZsvRnMctnGXXbWZcopIDGMgmlx
- FHhEnEj9HIhyeSU7IkmkmWEE2hGZPnGoPTwg/dpLaPcEZPgSky3aXmPw==;
-From: Alessandro Zini <alessandro.zini@siemens.com>
-To: neil.armstrong@linaro.org, jesszhan0024@gmail.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, thierry.reding@gmail.com,
- sam@ravnborg.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, Wang Yang <yang.wang-wy@siemens.com>,
- Alessandro Zini <alessandro.zini@siemens.com>
-Subject: [PATCH v3 3/3] drm/panel: simple: Add support for Goworld TFM19048B
- panel
-Date: Mon,  7 Dec 2026 16:02:06 +0100
-Message-ID: <20261207150206.561354-4-alessandro.zini@siemens.com>
-In-Reply-To: <20261207150206.561354-1-alessandro.zini@siemens.com>
-References: <20261207150206.561354-1-alessandro.zini@siemens.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EB7510FC1F;
+	Tue,  8 Dec 2026 15:44:14 +0000 (UTC)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27BDB10E9FE
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:38:20 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-48e3b22e971so1637117f8f.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:38:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650698;
+ x=1797255498; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
+ b=ao0mLYe/O1gn+8mkyPfeZZahcvV/u37BjFjnXGkrpNlDdXm4jCQyGVW+3zOfWiGxCk
+ EZVA6i43RV2UsLBim7lwoWdcW5ckpSmYy6GQHvPo7FW7KUSyRCA2ogpsbMj9nXNeXQlj
+ 8UrY5MYWMzhz7GMT8eF4/YDpmT1KilF6CjT23slGqIQVjeU/IKLCB5hFwQ5weZYdCghd
+ tEL0hHDwCekyfd8Hw4wS3Py9zLpIiF7SLPxUz6jmPePw9AQDkniZwFxKE8BYUyjHGZjx
+ urquEOpppwSbtQfLm36KaPnZNd4UNOJvGQez/pNVNpu+hnURhGNjX3vav0uDrKEhS2wz
+ w1eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796650698; x=1797255498;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
+ b=QYrap98CtRrRfgPUcOH02KD0obc3OW+Fw/OYYXXg0Ll6RACI7ZFp6dYhy1CvfadX/k
+ BNkg7ZA+hLdQ+uMuWouHugBahyTI2NS8M1Wgq57oBt0HFS3jxbTRpjTDHBiHrr63Q1iN
+ lPfhL1PUp5O6BBxGpzy7NBAjpiieYdB9w6FLkWtqIGZa724ERvj11+Up21iUzvEBe3hO
+ m0Favn+ovGr07BnLI/YGfCrx0FgLN8p34TSv8PQ10CQOPqZLtMul9cqUqw1Ql+sBVxrP
+ jyLrfl6L1bbEn/W+//nRoBifPhPdBaYyEikN/HXR4q0Tb0zo0JYnTaPZ3Dux3L1phVUa
+ JXXA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEPnDrmbkBLdbnVgUHbBu/+ujJTonri8k415RehH02R/UAOtEbGuFcvI8qxJr/GnJr/jbKttlTYruA=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/qBYEDguG1HqqbxM6Y3ZUv7kY0Vb0rJD3/CVR+z5BKKvD35wei
+ AZETR4nZuOltxvrGHlVB516IRV3QKPU1/QzgLmyMoypyMexOyMdSY5lLYD4f9RVSbDU=
+X-Gm-Gg: AZFdTZePHFzl/chcrwVl5/qBmoDCxu9RSfqc1R6kCGTsH1Z01p0+NPCI5fmQSK+MkNP
+ aGK+/UEH+yZFTSxEvNITD9jQONZEz+9kp0GaySmbVpdNvz1uFc9sHETiB/uQreX86+E1+fQIvZL
+ 2y6ZQ2Tg2YUA5uTOIiAIZE1HFO230mzeqUfBaYcGMBQEn0GK2vz2bF8bExSfGz4HIUrIj9nSjFT
+ 1+f9fnY47uN1IsBabRbbHrGcivMa0RMyEUzRYmdxNBfSCU2tKaOMcpyuPQafdG7+YvJjffYXrjn
+ GX7LXfM5DR98hjKZ8eFGAhkGDt3tx6b52z2373YmpYGx83rUt5pa/bVMn6inl3khvKH9DRrEjKI
+ I49eE/YVpNlA4HSKXoVRCYgpsfmLtniLUDb7L7+X4biJItwtsQk8f6HX18yhdGfXTxRe8J9/MnP
+ xJ3AT6D9pPfe94k75JjJ4Jk5AWKtA/E79k0uxBT+Fl6kGoQlA4zLMD0osGciU2ucry0nKKGVZJN
+ hL2SMxyTc43Uq12Nl0oN6s7oDQ0d15XO0dZxn+il4GwGH559hvGfAmkXlRFoUz1hXVBbO9+SQSC
+ 63egeDI5mprHIWJeEHc0hQ1YPI/aC6gC0T7mLHT9i8n/KHb1IYQG
+X-Received: by 2002:a05:600c:628b:b0:4bb:8711:fee8 with SMTP id
+ 5b1f17b1804b1-4bbeb8d43f9mr206640005e9.20.1796650698414; 
+ Mon, 07 Dec 2026 05:38:18 -0800 (PST)
+Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 05:38:17 -0800 (PST)
+From: Matt Fleming <matt@readmodwrite.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>
+Cc: Alexander Potapenko <glider@google.com>,
+ Andrey Konovalov <andreyknvl@gmail.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ David Rientjes <rientjes@google.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>,
+ Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org,
+ kernel-team@cloudflare.com
+Subject: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin
+ reports
+Date: Mon,  7 Dec 2026 13:38:01 +0000
+Message-ID: <20261207133807.3175503-5-matt@readmodwrite.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1327013:519-21489:flowmailer
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:16 +0000
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,88 +103,140 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wang Yang <yang.wang-wy@siemens.com>
+From: Caleb Kan <ckan@cloudflare.com>
 
-Add display timing and panel descriptor for the Goworld TFM19048B LCD
-panel.
-Register the panel in the of_device_id table with the compatible string
-"goworld,tfm19048b".
+KMSAN stores ordinary origin stacks and synthetic alloca and chain origins
+in stack depot and retains the resulting persistent handles. Once a later
+patch stores compressed frames, these handles can refer to records whose
+frames must be decompressed before use, while kmsan_print_origin() still
+relies on the pointer-returning stack_depot_fetch() API.
 
-The module is also known as TFM16701A and TFM17839B, earlier revisions
-with the same timing, interface and outline, so the compatible uses the
-module number and not ILI6150H6, the driver IC of revision A.
+Use one KMSAN_STACK_DEPTH array to materialize each origin and chained
+stack in turn. Preserve the chain's head and next-origin handles before
+reusing the array for the chained stack. The array covers both the regular
+save limit and the smaller synthetic records.
 
-The back porches subtract the sync pulse, which the datasheet counts in
-them: the default mode is 1344 x 635 instead of 1345 x 638, the same
-totals as the in-tree startek,kd070hdfld092 and avic,tm070ddh03.
+Pass the scratch array into a common origin-printing helper. Keep local
+storage for standalone kmsan_print_origin() calls, but let kmsan_report()
+reuse its existing stack_entries array after printing the report stack.
+With x86-64 Clang 19, the regular nested report path uses 752 bytes, below
+its 768-byte size before this conversion.
 
-.size is the active area, 154.2 x 85.9 mm.
+lib/stackdepot.c is uninstrumented, so stack_depot_fetch_into() unpoisons
+the successfully copied range before returning it to KMSAN. Remove the
+now-redundant explicit unpoisoning of chained entries. Origin depth and
+use-after-free metadata remain in the handle's extra bits and are
+unchanged.
 
-Signed-off-by: Wang Yang <yang.wang-wy@siemens.com>
-[alessandro: module number as compatible, DE flag, datasheet values]
-Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
+Update test_stackdepot_roundtrip() to use caller-owned storage while
+retaining its frame-count and kmsan_check_memory() checks. This verifies
+that the copy-out API returns initialized entries to instrumented callers.
+
+Signed-off-by: Caleb Kan <ckan@cloudflare.com>
+[mfleming: reworded for compressed frames]
+Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 ---
- drivers/gpu/drm/panel/panel-simple.c | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ mm/kmsan/kmsan_test.c |  4 ++--
+ mm/kmsan/report.c     | 28 ++++++++++++++++------------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index fe93f59c1d8ee..f6f637a85e91d 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -2525,6 +2525,36 @@ static const struct panel_desc giantplus_gpm940b0 = {
- 	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE,
- };
+diff --git a/mm/kmsan/kmsan_test.c b/mm/kmsan/kmsan_test.c
+index 31f47cc4dab4..7c04e4b21873 100644
+--- a/mm/kmsan/kmsan_test.c
++++ b/mm/kmsan/kmsan_test.c
+@@ -669,7 +669,7 @@ static void test_long_origin_chain(struct kunit *test)
+  */
+ static void test_stackdepot_roundtrip(struct kunit *test)
+ {
+-	unsigned long src_entries[16], *dst_entries;
++	unsigned long src_entries[16], dst_entries[16];
+ 	unsigned int src_nentries, dst_nentries;
+ 	EXPECTATION_NO_REPORT(expect);
+ 	depot_stack_handle_t handle;
+@@ -680,7 +680,7 @@ static void test_stackdepot_roundtrip(struct kunit *test)
+ 		stack_trace_save(src_entries, ARRAY_SIZE(src_entries), 1);
+ 	handle = stack_depot_save(src_entries, src_nentries, GFP_KERNEL);
+ 	stack_depot_print(handle);
+-	dst_nentries = stack_depot_fetch(handle, &dst_entries);
++	dst_nentries = stack_depot_fetch_into(handle, dst_entries, ARRAY_SIZE(dst_entries));
+ 	KUNIT_EXPECT_TRUE(test, src_nentries == dst_nentries);
  
-+static const struct display_timing goworld_tfm19048b_timing = {
-+	.pixelclock = { 44900000, 51200000, 63000000 },
-+	.hactive = { 1024, 1024, 1024 },
-+	.hfront_porch = { 16, 160, 216 },
-+	.hback_porch = { 20, 159, 159 },
-+	.hsync_len = { 1, 1, 140 },
-+	.vactive = { 600, 600, 600 },
-+	.vfront_porch = { 1, 12, 127 },
-+	.vback_porch = { 3, 20, 22 },
-+	.vsync_len = { 1, 3, 20 },
-+	.flags = DISPLAY_FLAGS_DE_HIGH,
-+};
+ 	kmsan_check_memory((void *)dst_entries,
+diff --git a/mm/kmsan/report.c b/mm/kmsan/report.c
+index d6853ce08954..0770658ba932 100644
+--- a/mm/kmsan/report.c
++++ b/mm/kmsan/report.c
+@@ -83,9 +83,9 @@ static char *pretty_descr(char *descr)
+ 	return report_local_descr;
+ }
+ 
+-void kmsan_print_origin(depot_stack_handle_t origin)
++static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
++					unsigned long *entries)
+ {
+-	unsigned long *entries = NULL, *chained_entries = NULL;
+ 	unsigned int nr_entries, chained_nr_entries, skipnr;
+ 	void *pc1 = NULL, *pc2 = NULL;
+ 	depot_stack_handle_t head;
+@@ -97,7 +97,8 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 		return;
+ 
+ 	while (true) {
+-		nr_entries = stack_depot_fetch(origin, &entries);
++		nr_entries =
++			stack_depot_fetch_into(origin, entries, KMSAN_STACK_DEPTH);
+ 		depth = kmsan_depth_from_eb(stack_depot_get_extra_bits(origin));
+ 		magic = nr_entries ? entries[0] : 0;
+ 		if ((nr_entries == 4) && (magic == KMSAN_ALLOCA_MAGIC_ORIGIN)) {
+@@ -123,14 +124,10 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 			origin = entries[2];
+ 			pr_err("Uninit was stored to memory at:\n");
+ 			chained_nr_entries =
+-				stack_depot_fetch(head, &chained_entries);
+-			kmsan_internal_unpoison_memory(
+-				chained_entries,
+-				chained_nr_entries * sizeof(*chained_entries),
+-				/*checked*/ false);
+-			skipnr = get_stack_skipnr(chained_entries,
+-						  chained_nr_entries);
+-			stack_trace_print(chained_entries + skipnr,
++				stack_depot_fetch_into(head, entries,
++						       KMSAN_STACK_DEPTH);
++			skipnr = get_stack_skipnr(entries, chained_nr_entries);
++			stack_trace_print(entries + skipnr,
+ 					  chained_nr_entries - skipnr, 0);
+ 			pr_err("\n");
+ 			continue;
+@@ -147,6 +144,13 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 	}
+ }
+ 
++void kmsan_print_origin(depot_stack_handle_t origin)
++{
++	unsigned long entries[KMSAN_STACK_DEPTH];
 +
-+static const struct panel_desc goworld_tfm19048b = {
-+	.timings = &goworld_tfm19048b_timing,
-+	.num_timings = 1,
-+	.bpc = 8,
-+	.size = {
-+		.width = 154,
-+		.height = 86,
-+	},
-+	.delay = {
-+		.enable = 25,
-+		.disable = 25,
-+	},
-+	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
-+	.bus_flags = DRM_BUS_FLAG_DE_HIGH,
-+	.connector_type = DRM_MODE_CONNECTOR_LVDS,
-+};
++	kmsan_print_origin_with_buf(origin, entries);
++}
 +
- static const struct display_timing hannstar_hsd070pww1_timing = {
- 	.pixelclock = { 64300000, 71100000, 82000000 },
- 	.hactive = { 1280, 1280, 1280 },
-@@ -5903,6 +5933,9 @@ static const struct of_device_id platform_of_match[] = {
- 	}, {
- 		.compatible = "giantplus,gpm940b0",
- 		.data = &giantplus_gpm940b0,
-+	}, {
-+		.compatible = "goworld,tfm19048b",
-+		.data = &goworld_tfm19048b,
- 	}, {
- 		.compatible = "hannstar,hsd070pww1",
- 		.data = &hannstar_hsd070pww1,
+ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 		  int off_first, int off_last, const void __user *user_addr,
+ 		  enum kmsan_bug_reason reason)
+@@ -193,7 +197,7 @@ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 			  0);
+ 	pr_err("\n");
+ 
+-	kmsan_print_origin(origin);
++	kmsan_print_origin_with_buf(origin, stack_entries);
+ 
+ 	if (size) {
+ 		pr_err("\n");
 -- 
-2.56.1
+2.43.0
 
