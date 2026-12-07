@@ -2,43 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE60606A324
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17AF606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNQeucmi
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VHDF9Ymi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7199B10E5EC;
-	Mon,  7 Dec 2026 11:23:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E2C810E3EA
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:23:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 96A3F611B9;
- Mon,  7 Dec 2026 11:23:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3C11F00936;
- Mon,  7 Dec 2026 11:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796642624;
- bh=Ln5p/WFIpPZf53W/iSQMlOOs0sHkW19zNDtZdeosAvA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HNQeucmitGI2fkH6XejUawqNn87OWwJGY+LjVGAWfzNxPf9AxmxJ3dpgRAXBHZpaw
- Ev5RB2yrPryB2rC7IxZLUmc8pk7WDjvm5JuSfZP3Uy1tuQy7F1v8uQ9SCuk541SOxu
- t3xQa9nH7He2rkjLQmTMN7UjmT6F0IZYi49WefS8UxYOy43FeOvVFCY1Twq8iRLZ0K
- 2ztwBzu58c8MGdfoWi/p4A+7bISY/q0PG6ygPhwBeMQ0bsi/2ODwOo9kfM21SRk7B7
- I0qEWxIVw88ux+Z2Ow8Nz0bV5I9mcaLPYViJvSfSkk1+nUqOHbVe9yri4DA9tI2i2g
- 34NZyeO9JhTWA==
-Message-ID: <sashiko-outbox-253894@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 03/21] drm/bridge: analogix_dp: Use
- bridge->next_bridge instead of plat_data field
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207110112.2487420-4-damon.ding@rock-chips.com>
-References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
- <20261207110112.2487420-4-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:23:43 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1608D10F249;
+	Mon,  7 Dec 2026 11:24:54 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46C0410E3EA
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:24:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796642685;
+ bh=EwbY01wasUgbiX17IBAD3dOjyiwOas77sT4Xx1AF6+s=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=VHDF9YmiGq71xRNnG70Bmg7jZB96sOQwSUh0tLVhHr+i53hPmzPdOZb3O1aGQLFEj
+ V2V3EJwyZ3Ks+XJM2hX/edxp+B2HirBFjtbYkWqIJwLqUwZlywbIgcqjrYnqDNYP7Q
+ KYb25+N6+X8Oh0gNWAo00f/sydTkthefCcDzW620knsqc00qQI2k2efCPW0DM8Bf+E
+ T+J5xH5V10Pb/5qt+DSO3SwY/Z3ZqLupKpSdXe/UQiX41wh45FtHq2AKb95fhKIlWN
+ ZwEY8Mq4r7v+gblTkIXUODHqhoO3WVTAk6xFTUUwKHoO6jg0TbWkR25Hao2w7rsRSz
+ G8P4oi89Sax/Q==
+Received: from fedora-25.home (unknown [100.64.0.11])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: bbrezillon)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 5C2F717E050B;
+ Mon, 07 Dec 2026 12:24:45 +0100 (CET)
+Date: Mon, 7 Dec 2026 12:24:38 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Dominik Maier <dmnk@google.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ dri-devel@lists.freedesktop.org, dmnk+artist@google.com, Akash Goel
+ <akash.goel@arm.com>
+Subject: Re: [PATCH] drm/panthor: Check DMA scatterlist for huge page unmap
+ alignment
+Message-ID: <20261207122438.3a862f6e@fedora-25.home>
+In-Reply-To: <20261203092925.566bbb67@fedora1.home>
+References: <20261203020418.3571762-1-dmnk@google.com>
+ <20261203092925.566bbb67@fedora1.home>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,145 +58,188 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/bridge: analogix_dp: leak and ERR_PTR in
-  bridge->next_bridge on reprobe
-- [Low] drm/bridge: analogix_dp: unused video/of_display_timing.h
-  include
---
++Akash
 
-commit 10d36dcde7773d0e88aadbcc474f1113f845ebe8
-Author: Damon Ding <damon.ding@rock-chips.com>
+Hi Dominik,
 
-drm/bridge: analogix_dp: Use bridge->next_bridge instead of plat_data field
+On Thu, 3 Dec 2026 09:29:25 +0100
+Boris Brezillon <boris.brezillon@collabora.com> wrote:
 
-This commit drops plat_data->next_bridge in favor of dp->bridge.next_bridge
-and moves the Exynos display-timings bridge creation into
-analogix_dp_aux_done_probing().
+> On Thu,  3 Dec 2026 02:04:18 +0000
+> Dominik Maier <dmnk@google.com> wrote:
+> 
+> > panthor_gpu_init() sets the maximum DMA segment size to UINT_MAX, so
+> > contiguous base pages coalesce into 2 MiB scatterlist segments mapped
+> > with block PTEs. However, iova_mapped_as_huge_page() only checks the
+> > backing folio size, which stays at PAGE_SIZE and is NULL on imported
+> > DMA-BUF objects.
+> > 
+> > Splitting such a mapping skips 2 MiB alignment and causes io-pgtable to
+> > reject the partial block unmap while drm_gpuvm still unlinks the VMAs.
+> > This leaves freed physical pages mapped read-write in the GPU page
+> > tables after the buffer object is closed, and dereferences NULL on
+> > imported buffers.
+> > 
+> > Check the pre-split VMA range and walk bo->dmap.sgt in
+> > iova_mapped_as_huge_page() to test whether the 2 MiB region is backed by
+> > an aligned DMA segment.
+> > 
+> > Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Dominik Maier <dmnk@google.com>
+> > ---
+> > Found with an AI-assisted code review tool (ARTIST) and verified in an
+> > ARM64 QEMU guest by splitting a coalesced 2 MiB shmem mapping.
+> 
+> Uh sorry. We do have a fix for that here [1], it just never got pushed
+> to drm-misc-fixes :-(.
 
-Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
+After a quick chat with Akash, it appears that my assumption regarding
+how the buddy allocator would have us covered for smaller pages was
+wrong. Yes, for any given shmem allocation with no interference from the
+outside world, contiguous folio entries on a shmem-file would normally
+not be physically contiguous. But an attacker might be able to make that
+happen by allocating a large amount of small pages, and then carefully
+releasing them at the right time.
 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
-/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index 1d2733e5eea40..f658c6d55393c 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+Here's the sequence Akash shared that would take advantage of this
+loophole (I don't have a reproducer to share yet):
+    
+- attacker allocates 512 4k pages which happen to be backed by the
+  same physically contiguous region, which is also 2M aligned
+- attacker releases the page at the bottom of the physically
+  contiguous 2M section (likely at index page 1 in the block given
+  how the buddy alloctor splits things up). Let's call this page
+  X. How the attacker figures out which section to the allocation
+  to release is TBD, but I guess page_alloc() is predictable on an
+  idle system
+- shmem calls alloc_pages() for page index 0
+- kernel returns page X from the order0 free list
+- page X + 1 is freed by the attacker
+- shmem calls alloc_pages() for page index 1
+- kernel returns page X + 1 from the order0 free list
+- page X + 2 is freed by the attacker
+- shmem calls alloc_pages() for page index 2
+- kernel returns page X + 2 from the order0 free list
+....
+- page X + 511 is freed by the attacker
+- shmem calls alloc_pages() page index 511
+- kernel returns page X + 511 from the order0 free list
 
-[ ... ]
+TL;DR The problem seems to be existing even after [1] is applied. The
+question is, do we want to keep the current fast-path for shmem-backed
+GEMs (see below for a solution that does that), or do we take the hit
+and walk the SGT unconditionally. Long term, I really hope we'll have
+a way to extract the kind of PT entry out of a virtual address without
+having to walk the SGT, but I'm not sure I want to change the iopgtable
+code to support this, especially if we plan to fork the implementation
+to support stage1 MMUs anyway. So maybe the best option for now is to
+go for Dominik's solution.
 
-> @@ -32,6 +33,8 @@
->  #include <drm/drm_print.h>
->  #include <drm/drm_probe_helper.h>
-> =20
-> +#include <video/of_display_timing.h>
-> +
->  #include "analogix_dp_core.h"
->  #include "analogix_dp_reg.h"
+Steve, Akash, any opinion?
 
-[Severity: Low]
-Is <video/of_display_timing.h> still needed here?  After switching to
-of_get_child_by_name() and devm_drm_of_display_mode_bridge(), nothing in
-analogix_dp_core.c uses it.
+Regards,
 
-[ ... ]
+Boris
 
-> @@ -1635,37 +1638,40 @@ struct drm_dp_aux *analogix_dp_get_aux(struct ana=
-logix_dp_device *dp)
->  }
->  EXPORT_SYMBOL_GPL(analogix_dp_get_aux);
-> =20
-> -static void analogix_dp_put_bridge(void *data)
-> -{
-> -	drm_bridge_put(data);
-> -}
-> -
->  static int analogix_dp_aux_done_probing(struct drm_dp_aux *aux)
->  {
->  	struct analogix_dp_device *dp =3D to_dp(aux);
->  	struct analogix_dp_plat_data *plat_data =3D dp->plat_data;
-> +	struct drm_bridge *bridge =3D &dp->bridge, *next_bridge;
-> +	struct device_node *timings_np;
->  	int port =3D plat_data->dev_type =3D=3D EXYNOS_DP ? 0 : 1;
-> -	int ret;
-> +
-> +	if (plat_data->dev_type =3D=3D EXYNOS_DP) {
-> +		timings_np =3D of_get_child_by_name(dp->dev->of_node, "display-timings=
-");
-> +		of_node_put(timings_np);
-> +		if (timings_np) {
-> +			next_bridge =3D devm_drm_of_display_mode_bridge(dp->dev,
-> +								      dp->dev->of_node,
-> +								      DRM_MODE_CONNECTOR_eDP);
-> +			if (IS_ERR(next_bridge))
-> +				return PTR_ERR(next_bridge);
-> +			bridge->next_bridge =3D drm_bridge_get(next_bridge);
-> +
-> +			return component_add(dp->dev, plat_data->ops);
-> +		}
-> +	}
-> =20
->  	/*
->  	 * If of_drm_get_bridge_by_endpoint() returns -ENODEV, there may be no
->  	 * valid panel or bridge nodes. The driver should go on for the
->  	 * driver-free bridge or the DP mode applications.
->  	 */
-> -	plat_data->next_bridge =3D of_drm_get_bridge_by_endpoint(dp->dev->of_no=
-de,
-> -							       port, 0);
-> -	if (IS_ERR(plat_data->next_bridge)) {
-> -		if (PTR_ERR(plat_data->next_bridge) =3D=3D -ENODEV)
-> -			plat_data->next_bridge =3D NULL;
-> +	bridge->next_bridge =3D of_drm_get_bridge_by_endpoint(dp->dev->of_node,=
- port, 0);
-> +	if (IS_ERR(bridge->next_bridge)) {
-> +		if (PTR_ERR(bridge->next_bridge) =3D=3D -ENODEV)
-> +			bridge->next_bridge =3D NULL;
->  		else
-> -			return PTR_ERR(plat_data->next_bridge);
-> -	}
-> -
-> -	if (plat_data->next_bridge) {
-> -		ret =3D devm_add_action_or_reset(dp->dev, analogix_dp_put_bridge,
-> -					       plat_data->next_bridge);
-> -		if (ret)
-> -			return ret;
-> +			return PTR_ERR(bridge->next_bridge);
->  	}
-> =20
->  	return component_add(dp->dev, plat_data->ops);
+[1]https://lore.kernel.org/dri-devel/20260924-panthor-fix-partial-unmap-v2-0-59a68a1f9e14@collabora.com/
 
-[Severity: Medium]
-Can this leak a drm_bridge reference or leave an ERR_PTR in
-bridge->next_bridge?
-
-If component_add() fails in dp_aux_ep_probe(), only the child aux
-endpoint fails while dp->dev stays bound, so __drm_bridge_free() does
-not run.  A retry or panel rebind then overwrites bridge->next_bridge
-without putting the old reference, leaking it.
-
-Overwriting bridge->next_bridge while dp->dev is bound also races
-without synchronization with analogix_dp_bridge_detect().
-
-In addition, assigning of_drm_get_bridge_by_endpoint() directly into
-bridge->next_bridge leaves an ERR_PTR there on non-ENODEV errors.  Since
-analogix_dp_bridge_attach() only checks for non-NULL, it passes that
-ERR_PTR to drm_bridge_attach(), crashing on bridge->container.
-
-Assigning into the local next_bridge first and calling
-drm_bridge_clear_and_put(&bridge->next_bridge) before overwriting or on
-component_add() failure would avoid the leak and ERR_PTR.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207110112.2487=
-420-1-damon.ding@rock-chips.com?part=3D3
+--->8---
+diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+index 0e2ba526e57a..0ca11d59bc71 100644
+--- a/drivers/gpu/drm/panthor/panthor_mmu.c
++++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+@@ -2298,6 +2298,9 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+ {
+        struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
+        u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
++       struct sg_table *sgt = bo->dmap.sgt;
++       struct scatterlist *sgl;
++       unsigned int count;
+        pgoff_t bo_offset;
+ 
+        /* If the 2M section being tested is crossing the mapping boundary
+@@ -2309,33 +2312,11 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+ 
+        bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
+ 
+-       if (drm_gem_is_imported(&bo->base)) {
+-               struct sg_table *sgt = bo->dmap.sgt;
+-               struct scatterlist *sgl;
+-               unsigned int count;
+-
+-               /* If this is an imported BO, we have to walk the SGT and
+-                * check the dma address/size alignment to determine if it's
+-                * a huge map or not.
+-                */
+-               for_each_sgtable_dma_sg(sgt, sgl, count) {
+-                       size_t len = sg_dma_len(sgl);
+-                       dma_addr_t daddr;
+-
+-                       if (len <= bo_offset) {
+-                               bo_offset -= len;
+-                               continue;
+-                       }
+-
+-                       len -= bo_offset;
+-                       daddr = sg_dma_address(sgl) + bo_offset;
+-
+-                       return IS_ALIGNED(daddr, SZ_2M) &&
+-                              len >= SZ_2M;
+-               }
+-
+-               return false;
+-       } else {
++       /* There are few simple checks we can do to confirm the presence/absence
++        * of a PMD entry if the BO is shmem backed. If those simple checks
++        * couldn't discriminate a PMD/PTE, we go for an SGT walk.
++        */
++       if (!drm_gem_is_imported(&bo->base)) {
+                struct panthor_vma *vma = container_of(mapping, struct panthor_vma, base);
+                bool is_sparse = vma->flags & DRM_PANTHOR_VM_BIND_OP_MAP_SPARSE;
+                const struct page *pg;
+@@ -2357,8 +2338,34 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
+                        return false;
+ 
+                pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
+-               return folio_size(page_folio(pg)) >= SZ_2M;
++
++               /* If the folio is at least as large as a block, we know it's
++                * mapped as a block.
++                */
++               if (folio_size(page_folio(pg)) >= SZ_2M)
++                       return true;
+        }
++
++       /* In the slow path, we have to walk the SGT and check the dma
++        * address/size alignment to determine if it's a huge map or not.
++        */
++       for_each_sgtable_dma_sg(sgt, sgl, count) {
++               size_t len = sg_dma_len(sgl);
++               dma_addr_t daddr;
++
++               if (len <= bo_offset) {
++                       bo_offset -= len;
++                       continue;
++               }
++
++               len -= bo_offset;
++               daddr = sg_dma_address(sgl) + bo_offset;
++
++               return IS_ALIGNED(daddr, SZ_2M) &&
++                      len >= SZ_2M;
++       }
++
++       return false;
+ }
+ 
+ static void
