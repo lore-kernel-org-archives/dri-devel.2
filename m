@@ -2,44 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD08606A335
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B33E606A31C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDZQ3WOu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHPHJezC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A50AC10E496;
-	Mon,  7 Dec 2026 20:24:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D826010E622
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:24:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B100C10EA11;
+	Mon,  7 Dec 2026 20:27:33 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 90D8F10F688
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:27:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8AB4E40A06;
- Mon,  7 Dec 2026 20:24:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534E71F0093B;
- Mon,  7 Dec 2026 20:24:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B9A5960A9B;
+ Mon,  7 Dec 2026 20:27:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 873CD1F0093B;
+ Mon,  7 Dec 2026 20:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796675044;
- bh=P3cfeFv/Vw8OvhB+Tvk1xtqVoLwShkYC4VvICr3thOY=;
+ s=k20260515; t=1796675245;
+ bh=rUvOWw2A2sltlBk1CqeKQ9AW4PbkxOVFfShS4K5AmO0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gDZQ3WOuQWFCEHkgIGzKFXKHuzeaYW1YC9Z2ILAvKgM1wmapT1uRif9nQgw0lTEqc
- 9RlBbxQmGO5059l5o7T5w8mFXRVWKYVPODqknXot6I6cR/rpE1oP2r1DEhp18AapO7
- mPHkEvV/hnvpG/uCn3Gluqh48lG2End3f7CxZVoTlvKbveGA5tWW2gTA5nUxfRtyq9
- RbX98ps7argW7FhTge/lxiX+gPqnxAEeveSuFHkLO9kt6SowJC9TH736/R6UnkbrJx
- eV082F9pHFU0fkV40eP0QuNoQeksSF8a8qRXU6ZxtmlU9KAxIxYrWcu584c+nTx5TY
- pol54hUxlx0oA==
-Message-ID: <sashiko-outbox-255009@kernel.org>
+ b=DHPHJezCx+1lQb6iCKfoOixqJvRZ0OOw7QDZeNDmhyMqffYsPWPx3cnl/X7n05BZ8
+ 9PvkjW2r4NmRy0CMbBLX3qUABIixT6tCBIqB6an+axtTLrZczjlKXiPXfVjw/wMbJa
+ +E6TlNT3ypTyoWRduEIUn6XeMpwin92aCWfEEPbhTpmcoZOYNoTeUsTSWhRGTL/UHG
+ TPrjVDIDa7WlfVacGb77B4CRKnllfErAFjJMJHAvoXC3olmhN5b1yYLeKJ2zwYVUMD
+ wKYcfIaXnqB2xISh0/MZ/uvAGfzM4bh6EpN5LTlSl0rtoeGF2MVy2D11LGXbM/LWct
+ d2mDtKlsUTqsQ==
+Message-ID: <sashiko-outbox-255015@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 26/33] iommufd/selftest: add kunit tests for
- iommu_iova_to_phys_length
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH v7 09/34] gpu: nova-core: mm: retain BAR1 reservations
+ after unmap failure
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
+ joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
+ kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <73b6cbab5dcbbf1173e7302bb441287d89b694f3.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <73b6cbab5dcbbf1173e7302bb441287d89b694f3.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:24:03 +0000
+Date: Mon, 07 Dec 2026 20:27:23 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,148 +63,115 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] iommufd/selftest: iova_to_phys_length KUnit tests misplaced in
-  selftest.c
-- [Low] iommufd/selftest: unowned hardcoded PA corrupts
-  IOMMU_DEBUG_PAGEALLOC counts
-- [Low] iommufd/selftest: inaccurate WARN_ON comment in
-  mock_hw_queue_init_phys()
+- [Low] gpu: nova-core: MustUnmapGuard::drop() logs misleading warning
+  on failed unmap
+- [Low] gpu: nova-core: missing Fixes tag for Vmm::unmap_pages()
+  VA-aliasing fix
 --
 
-commit 2d5eccf60c603e824c27dee6dc570a78fa04ef6c
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 7348f8bee9987f3fb770ac570aa8ae684276e53c
+Author: Zhi Wang <zhiw@nvidia.com>
 
-iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
-
-This commit adds KUnit tests for iommu_iova_to_phys_length() in
-drivers/iommu/iommufd/selftest.c behind a new
-IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST Kconfig option, and updates a comment in
-mock_hw_queue_init_phys().
-
-> diff --git a/drivers/iommu/iommufd/Kconfig b/drivers/iommu/iommufd/Kconfig
-> index 6c3bea83631b5..c8283067ce488 100644
-> --- a/drivers/iommu/iommufd/Kconfig
-> +++ b/drivers/iommu/iommufd/Kconfig
-> @@ -60,4 +60,17 @@ config IOMMUFD_TEST
->  	help
->  	  This is dangerous, do not enable unless running
->  	  tools/testing/selftests/iommu
-> +
-> +config IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
-> +	bool "IOMMUFD iova_to_phys_length KUnit tests"
-> +	depends on IOMMUFD_TEST
-> +	depends on KUNIT=3Dy
-> +	default n
-> +	help
-> +	  Enable KUnit tests for the iova_to_phys_length API using the
-> +	  IOMMUFD mock domain, covering unaligned iova, truncation at a
-> +	  physical discontiguity, clamping to last_iova and unmapped iova.
-> +	  Requires KUNIT to be built-in.
-> +
-> +	  If unsure, say N.
->  endif
+> gpu: nova-core: mm: retain BAR1 reservations after unmap failure
+>
+> Vmm::unmap_pages currently returns a virtual address range to its pool
+> even when PTE invalidation or its TLB flush fails. Hardware can still
+> use that mapping, so reusing the range can alias a live mapping.
+>
+> Borrow MappedRange during unmap and release its VA reservation only
+> after invalidation succeeds. Disarm its drop guard at that point and
+> reject a second unmap of a range whose guard is already disarmed.
+>
+> Keep BarUserAccess's mapped state until unmap succeeds, and update its
+> callers to pass a borrowed range. A failed unmap leaves the VA reserved;
+> callers must retain the backing storage while hardware may still access
+> it.
+>
+> Extend the MM self-test to unmap an old range after its virtual address
+> has been reused. Require the stale token to fail without invalidating
+> the new mapping.
+>
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 
 [Severity: Low]
-Should these tests live in drivers/iommu/generic_pt/kunit_iommu_pt.h
-under CONFIG_IOMMU_PT_KUNIT_TEST instead of drivers/iommu/iommufd/selftest.=
-c?
+This fixes a VA-aliasing bug in Vmm::unmap_pages() and keeps
+BarUserAccess's mapped state until unmap succeeds.  Should this include:
 
-None of the four test cases exercise IOMMUFD paths; they only map, query,
-and unmap a generic_pt mock domain.  Making IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
-a bool with depends on KUNIT=3Dy and default n prevents KUNIT_ALL_TESTS,
-kunit.py --alltests, and KUNIT=3Dm builds from running them.
-
-Extending IOMMU_PT_KUNIT_TEST instead would test iommu_iova_to_phys_length()
-across all enabled generic_pt formats (not just mock) and integrate with
-standard KUnit tooling without tying the tests to CONFIG_IOMMUFD_TEST.
-
-> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/sel=
-ftest.c
-> index 7182759996d02..62191fdc61684 100644
-> --- a/drivers/iommu/iommufd/selftest.c
-> +++ b/drivers/iommu/iommufd/selftest.c
-> @@ -743,7 +743,7 @@ static int mock_hw_queue_init_phys(struct iommufd_hw_=
-queue *hw_queue, u32 index,
-> =20
->  	/*
->  	 * Test to catch a kernel bug if the core converted the physical address
-> -	 * incorrectly. Let mock_domain_iova_to_phys() WARN_ON if it fails.
-> +	 * incorrectly. Let iommu_iova_to_phys() WARN_ON if it fails.
->  	 */
->  	if (base_addr_pa !=3D iommu_iova_to_phys(&mock_viommu->s2_parent->domai=
-n,
->  					       hw_queue->base_addr)) {
-
-[Severity: Low]
-Is this updated comment accurate?  Neither iommu_iova_to_phys() nor its
-generic_pt backend emits a WARN_ON() on translation failure; they return
-0 or PHYS_ADDR_MAX silently.  This unrelated comment change is also not
-mentioned in the commit message.
+  Fixes: 4e4182282d4e ("gpu: nova-core: mm: Add multi-page mapping API to V=
+MM")
+  Fixes: 159427b21352 ("gpu: nova-core: mm: Add BAR1 user interface")
 
 [ ... ]
 
-> @@ -2270,3 +2270,182 @@ void iommufd_test_exit(void)
+> diff --git a/drivers/gpu/nova-core/mm/vmm.rs b/drivers/gpu/nova-core/mm/v=
+mm.rs
+> index 51b500a272339..49b1e5db14984 100644
+> --- a/drivers/gpu/nova-core/mm/vmm.rs
+> +++ b/drivers/gpu/nova-core/mm/vmm.rs
+> @@ -324,23 +324,25 @@ pub(crate) fn map_pages(
+>      }
+> =20
+>      /// Unmap all pages in a [`MappedRange`] with a single TLB flush.
+> -    pub(crate) fn unmap_pages(&mut self, mm: &mut GpuMm<'_>, range: Mapp=
+edRange) -> Result {
+> -        let result =3D self
+> -            .pt_map
+> -            .invalidate_ptes(mm, range.vfn_start, range.num_pages);
+> +    ///
+> +    /// A failed invalidation retains the VA reservation. The caller mus=
+t keep
+> +    /// the mapped storage alive while hardware may still access it.
+> +    pub(crate) fn unmap_pages(&mut self, mm: &mut GpuMm<'_>, range: &Map=
+pedRange) -> Result {
+> +        if !range._drop_guard.armed.get() {
+> +            return Err(EINVAL);
+> +        }
+> +        self.pt_map
+> +            .invalidate_ptes(mm, range.vfn_start, range.num_pages)?;
+> =20
+>          // TODO: Internal page table pages (PDE, PTE pages) are still ke=
+pt around.
+>          // This is by design as repeated maps/unmaps will be fast. As a =
+future TODO,
+>          // we can add a reclaimer here to reclaim if VRAM is short. For =
+now, the PT
+>          // pages are dropped once the `Vmm` is dropped.
+> =20
+> -        // Free the VA range regardless of PTE invalidation success, so =
+that the VA
+> -        // range is recovered even on failure (PTEs may be stale, but th=
+at is better
+> -        // than leaking both PTEs and VA range).
+>          self.free_vfn(range.vfn_start);
+> =20
+>          // Unmap complete, safe to drop `MappedRange`.
+>          range._drop_guard.disarm();
+> -        result
+> +        Ok(())
+>      }
 >  }
-> =20
->  MODULE_IMPORT_NS("GENERIC_PT_IOMMU");
-> +
-> +#ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
-> +#include <kunit/test.h>
-> +
-> +#define IOVA_TO_PHYS_LENGTH_IOVA	MOCK_APERTURE_START
-> +#define IOVA_TO_PHYS_LENGTH_PA		((phys_addr_t)0x10000000ULL)
-
-[ ... ]
-
-> +static void iova_to_phys_length_discontig_test(struct kunit *test)
-> +{
-> +	struct iova_to_phys_length_priv *priv =3D test->priv;
-> +	struct iommu_domain *domain =3D &priv->mock->domain;
-> +	dma_addr_t iova =3D IOVA_TO_PHYS_LENGTH_IOVA;
-> +	size_t len =3D 0;
-> +	phys_addr_t phys;
-> +
-> +	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
-> +					IOVA_TO_PHYS_LENGTH_PA, PAGE_SIZE,
-> +					IOMMU_READ | IOMMU_WRITE,
-> +					GFP_KERNEL),
-> +			0);
-> +	/* Leave a granule sized gap in the physical addresses. */
-> +	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova + PAGE_SIZE,
-> +					IOVA_TO_PHYS_LENGTH_PA +
-> +						PAGE_SIZE + MOCK_PAGE_SIZE,
-> +					PAGE_SIZE, IOMMU_READ | IOMMU_WRITE,
-> +					GFP_KERNEL),
-> +			0);
 
 [Severity: Low]
-Can mapping the hardcoded physical address IOVA_TO_PHYS_LENGTH_PA
-(0x10000000ULL) corrupt IOMMU_DEBUG_PAGEALLOC refcounts on live RAM pages?
+Should MustUnmapGuard::drop() in drivers/gpu/nova-core/mm/vmm.rs also be
+updated to match the new warning in BarUserAccess::drop()?
 
-iommu_map() calls iommu_map_nosync() -> iommu_debug_map(), which
-increments the page_ext refcount for online RAM pages in that range when
-iommu.debug_pagealloc=3D1 is enabled.  If the real owner frees those pages
-while mapped, __iommu_debug_check_unmapped() fires a spurious WARN_ON().
-
-In addition, if the second iommu_map() in iova_to_phys_length_discontig_tes=
-t()
-fails, KUNIT_ASSERT_EQ() aborts before iommu_unmap() runs, and
-iova_to_phys_length_test_exit() destroys the domain directly via
-mock_domain_free(), permanently leaking the first mapping's debug refcount.
-
-Allocating backing pages owned by the test and registering an unmap
-cleanup with kunit_add_action_or_reset() would avoid both issues.
+Returning early on invalidate_ptes() failure now leaves range._drop_guard
+armed even though unmap_pages() was called.  When that MappedRange is
+dropped, MustUnmapGuard::drop() still logs "MappedRange dropped without
+calling unmap_pages()", which is misleading right after a failed
+BarUserAccess::release().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D26
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D9
