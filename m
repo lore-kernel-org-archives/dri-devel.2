@@ -2,43 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA913606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:06:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E330606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:12:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9dWgW9x
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N+uSX65j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFE1E10E5E9;
-	Mon,  7 Dec 2026 17:06:34 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B135210E5E9
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:06:28 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 96A6B43723;
- Mon,  7 Dec 2026 17:06:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6D11F00A11;
- Mon,  7 Dec 2026 17:06:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796663188;
- bh=EI7F/TI+TDrjzLmO9VPzx9DADepa3A1tOKyK7T8ewmM=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=a9dWgW9x0x5kGHFyVN1JmtiLaAVgI5sui9mreuqUHGFjJ8jJ4oJOHwixwYccI1eo0
- weSBr+QwC2ov3rhARwQw6YlaMiy+imMXNusM2+lXWgTdl0vTxTDMFopS/XRRCzPPH6
- 9JIPfbHWzLIVvx0TTm1Wln2pewlImE/HQGRmYnZbDlN5XyL3T3OexN6narMWebtm4V
- AYbviH5v/hAT+rY4u8zZKcPQTX5hy7RAmOvJ/V4dZ8BVefrrWlGdDfCEor5ofh33Wz
- X3XQPIFReEAR60OfXrEWwWxpsFst7ytYxxMh64PtqqGEx2Ea39P0cTuQQS0jo0Jj+/
- BcB+m6yb2ULlQ==
-Message-ID: <sashiko-outbox-254546@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-To: "Nikita Zhandarovich" <n.zhandarovich@fintech.ru>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
-References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
- <20261207154227.574409-4-n.zhandarovich@fintech.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:06:28 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0B6B210F4D8;
+	Mon,  7 Dec 2026 17:12:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E165A10E196
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:12:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796663537; x=1828199537;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=QpJg+jhaBtx+A6NIdAzwZXFLVuzfxBzmnJRF/446Mio=;
+ b=N+uSX65jpKd/lh3ETJ/hNE8Bev+ONw0pbHwfZOX3BoJ8OmkBc02VX+mw
+ efhLNwg+JXkmVZRD1XyaraAaj2otqHS8D0ZfkhETEPMhun7YbaZalU9Jw
+ U/Wuk75jWcKRrEwF3laGi9WuKqzbPeHScx11PWn2fNXlpLECk9+LpCU+X
+ R3y4i58m9mUvcSPfV3CsxomZMR9sX9ifxTHntKTHuDtnvQYmVUZcMtPBx
+ Sh0IMEOI/506iOI9G/4pGvqmA6ev1t/AjqdwVe+g7yotWDOxDcIuA9VUz
+ 13smq+ov33dPv4+ASX/QTXkbabeL2oTIaot6/kRQETmueadUQWmug0VzN Q==;
+X-CSE-ConnectionGUID: nX0EI40zSPq23bkRbRx8xQ==
+X-CSE-MsgGUID: 1gx1JMUQSXuGDQrFAlDhMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491324"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5491324"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 09:10:29 -0800
+X-CSE-ConnectionGUID: 4Qbh2HxRRgWMLZMf7jlQkA==
+X-CSE-MsgGUID: LgSJP7RdTcafa78KzzQ2Dg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14961234"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.251])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 09:10:26 -0800
+Date: Mon, 7 Dec 2026 19:10:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: himanshu bakshi <himanshu.bakshi478@gmail.com>
+Cc: andy@kernel.org, gregkh@linuxfoundation.org, dennylin0707@gmail.com,
+ cenzhang@linux.microsoft.com, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: fbtft: remove macro trailing semicolon
+Message-ID: <axbogG0ak8Mwgtga@ashevche-desk.local>
+References: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,59 +67,22 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/bridge: analogix_dp: power_off void change breaks exynos_dp
-  build
---
+On Sun, Dec 06, 2026 at 09:18:59PM +0530, himanshu bakshi wrote:
+> 
+> Remove trailing semicolons from macros and address checkpatch warning.
 
-commit 7fa6f7140e6e078c74e73ed2499ac3f0ae8fe5cf
-Author: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-drm/bridge: analogix_dp: Make the platform power_off callback return void
+-- 
+With Best Regards,
+Andy Shevchenko
 
-This commit changes struct analogix_dp_plat_data.power_off and
-rockchip_dp_powerdown() to return void since the Analogix DP core ignores
-the callback's return value.
 
-Link: https://lore.kernel.org/all/ef8e2289-4118-4437-9822-d5d141021cc9@rock=
--chips.com/
-
-[ ... ]
-
-> diff --git a/include/drm/bridge/analogix_dp.h b/include/drm/bridge/analog=
-ix_dp.h
-> index 6033137b651e8..1ddc51d76b163 100644
-> --- a/include/drm/bridge/analogix_dp.h
-> +++ b/include/drm/bridge/analogix_dp.h
-> @@ -41,7 +41,7 @@ struct analogix_dp_plat_data {
->  	const struct component_ops *ops;
-> =20
->  	int (*power_on)(struct analogix_dp_plat_data *);
-> -	int (*power_off)(struct analogix_dp_plat_data *);
-> +	void (*power_off)(struct analogix_dp_plat_data *);
->  };
-
-[Severity: High]
-Does this break the build when CONFIG_DRM_EXYNOS_DP is enabled?
-
-In drivers/gpu/drm/exynos/exynos_dp.c, exynos_dp_poweroff() still returns
-int and exynos_dp_probe() assigns it to dp->plat_data.power_off, failing
-with an incompatible function pointer type error.
-
-Updating exynos_dp_poweroff() here as well would keep the build and git
-bisect working without waiting on the external Exynos series.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207154227.5744=
-09-1-n.zhandarovich@fintech.ru?part=3D3
