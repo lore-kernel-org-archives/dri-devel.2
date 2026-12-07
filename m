@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369D6606A336
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379E8606A322
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WP2s9P67
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Xb6DOpVo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BD6310F2B8;
-	Mon,  7 Dec 2026 12:03:06 +0000 (UTC)
-Received: from out30-110.freemail.mail.aliyun.com
- (out30-110.freemail.mail.aliyun.com [115.124.30.110])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9C2610F29A
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7917010F2BA;
+	Mon,  7 Dec 2026 12:03:14 +0000 (UTC)
+Received: from out30-124.freemail.mail.aliyun.com
+ (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B76710E861
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644974; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=rjl2UTK4FuKW0nZBUWy5/TGszGflIeJKREh4WAiATZY=;
- b=WP2s9P67QpIKhwh83Z0NNj4RNgE7rvisG4DFK+LyRZMOJXd2qEeVIqJuoZFBXJpgPTyp2HjuWWLAQVzKmtU95s45ZGe2NG4mvpLpDTvpoCt1dWTq/2h6xRg6rOScZ+MQFMN4K/AXecAZQ7V1BtpcM6gpfrP2z7XM3/MJp/y3ySQ=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R121e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
+ t=1796644968; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=n42ysjli5lMlIvo1KYcS2Z1VNKm+a6opgrUGBCSTyXo=;
+ b=Xb6DOpVoCHeCbOHJRM8OVh/a632MoUaTmMia2VylPzAWthGpO5eF0ls4/SC5XEpRhuCW+MDlL7j82dHVtqjcQBgLnkS5uUZcSdjoUxXlC3R0YoRJyzdQwV4EaH5zDH6t9HwjuPPfd0H3boU1jyL64wYNhI1z6wVcPgTNFIKC4Vc=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R891e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpuBi_1796644669; 
+ TI=SMTPD_---0XGVpu1v_1796644661; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpuBi_1796644669 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:50 +0800
+ fp:SMTPD_---0XGVpu1v_1796644661 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:42 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,9 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 18/33] iommu/s390: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:36 +0800
-Message-ID: <20261207115651.989223-19-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 10/33] iommu/ipmmu-vmsa: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:28 +0800
+Message-ID: <20261207115651.989223-11-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,85 +68,53 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement iova_to_phys_length for s390 IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Migrate IPMMU-VMSA to implement iova_to_phys_length, passing through
+mapped_length from io-pgtable.
 
-The reported length is measured from @iova to the end of the page,
-clamped to @last_iova, and a failed translation returns
-PHYS_ADDR_MAX instead of 0.
+Adapt to the new callback signature that takes the range end
+@last_iova: the length reported by the io-pgtable layer is measured
+from @iova to the end of the entry, clamped to @last_iova, and a
+failed translation now returns PHYS_ADDR_MAX instead of 0.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/s390-iommu.c | 31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ drivers/iommu/ipmmu-vmsa.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/s390-iommu.c b/drivers/iommu/s390-iommu.c
-index a280ad4f63b7..2cc41e1faa0a 100644
---- a/drivers/iommu/s390-iommu.c
-+++ b/drivers/iommu/s390-iommu.c
-@@ -986,22 +986,24 @@ static unsigned long *get_rto_from_iova(struct s390_domain *domain,
- 	}
+diff --git a/drivers/iommu/ipmmu-vmsa.c b/drivers/iommu/ipmmu-vmsa.c
+index f32dceb32237..aa130a1d80ee 100644
+--- a/drivers/iommu/ipmmu-vmsa.c
++++ b/drivers/iommu/ipmmu-vmsa.c
+@@ -699,14 +699,17 @@ static void ipmmu_iotlb_sync(struct iommu_domain *io_domain,
+ 	ipmmu_flush_iotlb_all(io_domain);
  }
  
--static phys_addr_t s390_iommu_iova_to_phys(struct iommu_domain *domain,
--					   dma_addr_t iova)
-+static phys_addr_t s390_iommu_iova_to_phys_length(struct iommu_domain *domain,
-+						  dma_addr_t iova,
-+						  dma_addr_t last_iova,
-+						  size_t *mapped_length)
+-static phys_addr_t ipmmu_iova_to_phys(struct iommu_domain *io_domain,
+-				      dma_addr_t iova)
++static phys_addr_t ipmmu_iova_to_phys_length(struct iommu_domain *io_domain,
++					      dma_addr_t iova,
++					      dma_addr_t last_iova,
++					      size_t *mapped_length)
  {
- 	struct s390_domain *s390_domain = to_s390_domain(domain);
- 	unsigned long *rto, *sto, *pto;
- 	unsigned long ste, pte, rte;
- 	unsigned int rtx, sx, px;
--	phys_addr_t phys = 0;
-+	phys_addr_t phys = PHYS_ADDR_MAX;
+ 	struct ipmmu_vmsa_domain *domain = to_vmsa_domain(io_domain);
  
- 	if (iova < domain->geometry.aperture_start ||
- 	    iova > domain->geometry.aperture_end)
--		return 0;
-+		return PHYS_ADDR_MAX;
+ 	/* TODO: Is locking needed ? */
  
- 	rto = get_rto_from_iova(s390_domain, iova);
- 	if (!rto)
--		return 0;
-+		return PHYS_ADDR_MAX;
+-	return domain->iop->iova_to_phys(domain->iop, iova);
++	return domain->iop->iova_to_phys_length(domain->iop, iova, last_iova,
++						 mapped_length);
+ }
  
- 	rtx = calc_rtx(iova);
- 	sx = calc_sx(iova);
-@@ -1014,8 +1016,21 @@ static phys_addr_t s390_iommu_iova_to_phys(struct iommu_domain *domain,
- 		if (reg_entry_isvalid(ste)) {
- 			pto = get_st_pto(ste);
- 			pte = READ_ONCE(pto[px]);
--			if (pt_entry_isvalid(pte))
--				phys = pte & ZPCI_PTE_ADDR_MASK;
-+			if (pt_entry_isvalid(pte)) {
-+				phys = (pte & ZPCI_PTE_ADDR_MASK) |
-+				       (iova & ~ZPCI_PTE_ADDR_MASK);
-+
-+				/*
-+				 * The reported length is measured from
-+				 * @iova to the end of the page, clamped
-+				 * to @last_iova.
-+				 */
-+				if (mapped_length)
-+					*mapped_length = min_t(size_t,
-+							 SZ_4K -
-+							 (iova & (SZ_4K - 1)),
-+							 last_iova - iova + 1);
-+			}
- 		}
+ static int ipmmu_init_platform_device(struct device *dev,
+@@ -892,7 +895,7 @@ static const struct iommu_ops ipmmu_ops = {
+ 		.unmap_pages	= ipmmu_unmap,
+ 		.flush_iotlb_all = ipmmu_flush_iotlb_all,
+ 		.iotlb_sync	= ipmmu_iotlb_sync,
+-		.iova_to_phys	= ipmmu_iova_to_phys,
++		.iova_to_phys_length = ipmmu_iova_to_phys_length,
+ 		.free		= ipmmu_domain_free,
  	}
- 
-@@ -1183,7 +1198,7 @@ static struct iommu_domain blocking_domain = {
- 		.flush_iotlb_all = s390_iommu_flush_iotlb_all, \
- 		.iotlb_sync      = s390_iommu_iotlb_sync, \
- 		.iotlb_sync_map  = s390_iommu_iotlb_sync_map, \
--		.iova_to_phys	= s390_iommu_iova_to_phys, \
-+		.iova_to_phys_length	= s390_iommu_iova_to_phys_length, \
- 		.free		= s390_domain_free, \
- 	}
- 
+ };
 -- 
 2.43.7
 
