@@ -2,32 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644E7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD419606A321
 	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KDuye3l3
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TLLqxS9/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B9F3210E587;
-	Mon,  7 Dec 2026 12:02:45 +0000 (UTC)
-X-Greylist: delayed 303 seconds by postgrey-1.36 at gabe;
- Mon, 07 Dec 2026 12:02:39 UTC
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C74F10F294;
+	Mon,  7 Dec 2026 12:02:46 +0000 (UTC)
 Received: from out30-113.freemail.mail.aliyun.com
  (out30-113.freemail.mail.aliyun.com [115.124.30.113])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABE1810E861
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C18CB10F294
  for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644956; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=TtgnK0oWYhqnep+ROG02B7V7r2NoZXjQlwp6mXdkCrs=;
- b=KDuye3l3rhSxXK2dc/NoSFlY8ZpqGDWOo8wcg/RDA8pFWmZwM2EQttYg04zAgI8hdzgBqXjL5J+li2covYsRmfT+YD3v/1fGFqqerQG8igiwyJfvDTBMR/g0WvhK7HinFXMLrp5afT/36OfTtBeC156/aZBl6mrTElWFU5cR1Ec=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R111e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033045144198;
+ t=1796644957; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=n6pUdrDx2lyLOyzcxm7RSLehvXOQrnyCBw1lEVS5xsc=;
+ b=TLLqxS9/7NTsoPQ+n4dNNvF3ajsgPhuTAo43Zw7G3pIb+VGcnDH2oNprZA4MigZiryYG/TWXnjK/cBJRlQBCYPCYxOvSJnCvZTm7QEtafUu0eflmlnItdk6mfhtxQWCruoWT9iU8ZshNsXJllGP7t4R3naPgkYBVS3cJ14mtUMI=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R181e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVptLa_1796644611; 
+ TI=SMTPD_---0XGVptwt_1796644653; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVptLa_1796644611 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:31 +0800
+ fp:SMTPD_---0XGVptwt_1796644653 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:33 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -41,13 +39,14 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Date: Mon,  7 Dec 2026 19:56:18 +0800
-Message-ID: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 02/33] iommu/io-pgtable-arm: add iova_to_phys_length in
+ io_pgtable_ops
+Date: Mon,  7 Dec 2026 19:56:20 +0800
+Message-ID: <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -70,151 +69,127 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-that returns both the physical address and the length of the maximal
-physically contiguous mapping starting at a given IOVA, bounded by a
-caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-traverse large IOVA ranges by actual mapping granularity instead of
-fixed PAGE_SIZE steps.
+Add the iova_to_phys_length callback to struct io_pgtable_ops alongside
+the existing iova_to_phys. The new callback translates the range
+starting at @iova and ending at @last_iova (inclusive) and reports the
+mapped length through @mapped_length, with the same semantics as
+iommu_domain_ops::iova_to_phys_length.
 
-The core IOMMU layer accumulates across entries for drivers that only
-report single-entry lengths, so callers always get the maximal
-contiguous range from a single call.
+Implement it in the ARM LPAE backend: the page table walk resolves the
+level of the entry translating @iova and returns the block size of that
+level as the mapping granularity. The reported length is measured from
+@iova, including any offset of @iova within the block, to the end of the
+block, clamped to @last_iova. Only a single entry is reported, the IOMMU
+core code continues to accumulate on top of that.
 
-Key design decisions per review feedback:
-- New callback takes an inclusive last_iova endpoint parameter
-- Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
-  preserves the legacy 0-on-failure semantic
-- generic_pt walker stops at physical discontiguity (like unmap)
-- phys includes intra-granule offset; length measured from iova
-- iommufd uses batch_add_pfn_num() with u32 segment clamping
-- cond_resched() in the core accumulation loop
-- Zero-length from a backend is treated as a driver bug (fail closed)
-
-Patches 01-05: Core API, io-pgtable backends, generic_pt
-Patches 06-23: Per-driver implementations (18 drivers)
-Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
-Patches 29-33: Remove deprecated wrappers and old ops members
-
-Changes from v3:
-- API now takes last_iova endpoint (per JGG review)
-- Core accumulates across entries for non-iommupt drivers
-- generic_pt walk restructured to stop at discontiguity
-- phys carries intra-granule offset; length accounts for alignment
-- Added iommu_iova_range_len() helper for safe inclusive range calc
-- Zero-length backend response fails closed (no PAGE_SIZE fallback)
-- iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
-- iommufd reader normalizes PA by page_offset after translation
-- VFIO replay paths converted (no more open-coded merge loops)
-- iopt_get_phys() converted to single-call
-- arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
-- mtk_iommu_v1 checks F_DESC_VALID before PA extraction
-- KUnit tests added (unaligned/discontig/clamp/unmapped)
-- IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
-- generic_pt scan bounded by last_iova (endpoint early-stop)
-- BCM2712 top-level leaf no longer triggers false assertion
-- Legacy ops fallback in first commit for bisectability
-- commit messages updated to match actual implementation
-
-Changes from v2:
-- generic_pt accumulates contiguous entries (per JGG)
-- vfio/iommufd split into independent patches
-- iommufd selftest, io-pgtable selftests, panfrost/panthor added
-- Old iova_to_phys removal patches appended (29-32)
-
-Changes from v1:
-- Error return changed from 0 to PHYS_ADDR_MAX
-- Invalid domain detection via ops (not domain->type)
-- iommu_iova_to_phys() becomes thin wrapper
-- generic_pt uses log2_to_int()
-- One patch per driver
-
-Test results (7.4.0-rc5+, x86_64, Intel VT-d):
-- KUnit iommufd_iova_to_phys_length: 4/4 pass
-- iommufd selftest: 246/246 pass (241 pass, 5 skip)
-- iommufd_fail_nth: 8/8 pass (fault injection active)
-- dmesg WARNING/BUG from IOMMU: 0
-- lockdep violations (PROVE_LOCKING=y): 0
-- checkpatch --strict: 0 errors, 0 warnings
-
-Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+Failure to resolve a translation now returns PHYS_ADDR_MAX. The old
+arm_lpae_iova_to_phys is kept as a thin wrapper that calls the new
+function without a length request and converts PHYS_ADDR_MAX back to 0,
+preserving the historical return convention.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/io-pgtable-arm.c | 33 +++++++++++++++++++++++++++++----
+ include/linux/io-pgtable.h     | 13 +++++++++++++
+ 2 files changed, 42 insertions(+), 4 deletions(-)
 
-Guanghui Feng (33):
-  iommu: introduce iova_to_phys_length in iommu_domain_ops
-  iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
-  iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
-  iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
-  iommu/generic_pt: implement iova_to_phys_length
-  iommu/arm-smmu-v3: implement iova_to_phys_length
-  iommu/arm-smmu: implement iova_to_phys_length
-  iommu/qcom_iommu: implement iova_to_phys_length
-  iommu/apple-dart: implement iova_to_phys_length
-  iommu/ipmmu-vmsa: implement iova_to_phys_length
-  iommu/mtk_iommu: implement iova_to_phys_length
-  iommu/exynos: implement iova_to_phys_length
-  iommu/fsl_pamu: implement iova_to_phys_length
-  iommu/msm: implement iova_to_phys_length
-  iommu/mtk_v1: implement iova_to_phys_length
-  iommu/omap: implement iova_to_phys_length
-  iommu/rockchip: implement iova_to_phys_length
-  iommu/s390: implement iova_to_phys_length
-  iommu/sprd: implement iova_to_phys_length
-  iommu/sun50i: implement iova_to_phys_length
-  iommu/tegra-smmu: implement iova_to_phys_length
-  iommu/virtio: implement iova_to_phys_length
-  iommu/vsi-iommu: implement iova_to_phys_length
-  vfio: use iova_to_phys_length for efficient unmap and replay
-  iommufd: use iova_to_phys_length for efficient unmap and phys lookup
-  iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
-  drm/panfrost: switch to iova_to_phys_length
-  drm/panthor: switch to iova_to_phys_length
-  iommu/io-pgtable: selftests switch to iova_to_phys_length
-  iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
-  iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
-  iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
-  iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-
- drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
- drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
- drivers/iommu/apple-dart.c                    |  24 +-
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
- .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
- drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
- drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
- drivers/iommu/exynos-iommu.c                  |  27 +-
- drivers/iommu/fsl_pamu_domain.c               |  30 ++-
- drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
- drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
- drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
- drivers/iommu/io-pgtable-arm.c                |  26 +-
- drivers/iommu/io-pgtable-dart.c               |  25 +-
- drivers/iommu/iommu.c                         | 128 ++++++++-
- drivers/iommu/iommufd/Kconfig                 |  13 +
- drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
- drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
- drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
- drivers/iommu/ipmmu-vmsa.c                    |  11 +-
- drivers/iommu/msm_iommu.c                     |  33 ++-
- drivers/iommu/mtk_iommu.c                     |  26 +-
- drivers/iommu/mtk_iommu_v1.c                  |  23 +-
- drivers/iommu/omap-iommu.c                    |  44 +++-
- drivers/iommu/rockchip-iommu.c                |  19 +-
- drivers/iommu/s390-iommu.c                    |  31 ++-
- drivers/iommu/sprd-iommu.c                    |  27 +-
- drivers/iommu/sun50i-iommu.c                  |  26 +-
- drivers/iommu/tegra-smmu.c                    |  22 +-
- drivers/iommu/virtio-iommu.c                  |  19 +-
- drivers/iommu/vsi-iommu.c                     |  26 +-
- drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
- include/linux/generic_pt/iommu.h              |  13 +-
- include/linux/io-pgtable.h                    |  16 +-
- include/linux/iommu.h                         |  58 ++++-
- 35 files changed, 1218 insertions(+), 298 deletions(-)
-
-
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
+index 476c0e25631a..efad2c873644 100644
+--- a/drivers/iommu/io-pgtable-arm.c
++++ b/drivers/iommu/io-pgtable-arm.c
+@@ -765,8 +765,10 @@ static int visit_iova_to_phys(struct io_pgtable_walk_data *walk_data, int lvl,
+ 	return 0;
+ }
+ 
+-static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
+-					 unsigned long iova)
++static phys_addr_t arm_lpae_iova_to_phys_length(struct io_pgtable_ops *ops,
++						dma_addr_t iova,
++						dma_addr_t last_iova,
++						size_t *mapped_length)
+ {
+ 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
+ 	struct iova_to_phys_data d;
+@@ -776,16 +778,38 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
+ 		.addr = iova,
+ 		.end = iova + 1,
+ 	};
++	size_t block_size;
+ 	int ret;
+ 
+ 	ret = __arm_lpae_iopte_walk(data, &walk_data, data->pgd, data->start_level);
+ 	if (ret)
+-		return 0;
++		return PHYS_ADDR_MAX;
++
++	/*
++	 * The walk stops at the level of the entry translating @iova, its
++	 * block size is the mapping granularity. Only a single entry is
++	 * reported, the IOMMU core code continues to accumulate on top of
++	 * that.
++	 */
++	block_size = ARM_LPAE_BLOCK_SIZE(d.lvl, data);
++	if (mapped_length) {
++		size_t len = block_size - (iova & (block_size - 1));
++
++		*mapped_length = min(len, iommu_iova_range_len(iova, last_iova));
++	}
+ 
+-	iova &= (ARM_LPAE_BLOCK_SIZE(d.lvl, data) - 1);
++	iova &= (block_size - 1);
+ 	return iopte_to_paddr(d.pte, data) | iova;
+ }
+ 
++static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
++					 unsigned long iova)
++{
++	phys_addr_t phys = arm_lpae_iova_to_phys_length(ops, iova, iova, NULL);
++
++	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
++}
++
+ static int visit_pgtable_walk(struct io_pgtable_walk_data *walk_data, int lvl,
+ 			      arm_lpae_iopte *ptep, size_t size)
+ {
+@@ -982,6 +1006,7 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
+ 		.map_pages	= arm_lpae_map_pages,
+ 		.unmap_pages	= arm_lpae_unmap_pages,
+ 		.iova_to_phys	= arm_lpae_iova_to_phys,
++		.iova_to_phys_length = arm_lpae_iova_to_phys_length,
+ 		.read_and_clear_dirty = arm_lpae_read_and_clear_dirty,
+ 		.pgtable_walk	= arm_lpae_pgtable_walk,
+ 	};
+diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
+index e19872e37e06..91eb3868d2d5 100644
+--- a/include/linux/io-pgtable.h
++++ b/include/linux/io-pgtable.h
+@@ -203,6 +203,16 @@ struct arm_lpae_io_pgtable_walk_data {
+  * @map_pages:    Map a physically contiguous range of pages of the same size.
+  * @unmap_pages:  Unmap a range of virtually contiguous pages of the same size.
+  * @iova_to_phys: Translate iova to physical address.
++ * @iova_to_phys_length: Translate the iova range starting at @iova and ending
++ *			at @last_iova (inclusive) to a physical address, and
++ *			optionally report the mapped length. Returns the physical
++ *			address corresponding to @iova, including any offset of
++ *			@iova within its mapping granularity, or PHYS_ADDR_MAX if
++ *			the translation fails. When @mapped_length is non-NULL it
++ *			is set to the number of bytes starting at @iova that map
++ *			physically contiguously, up to the first physical
++ *			discontiguity or @last_iova, whichever comes first. When
++ *			@mapped_length is NULL only a single entry is translated.
+  * @pgtable_walk: (optional) Perform a page table walk for a given iova.
+  * @read_and_clear_dirty: Record dirty info per IOVA. If an IOVA is dirty,
+  *			  clear its dirty state from the PTE unless the
+@@ -220,6 +230,9 @@ struct io_pgtable_ops {
+ 			      struct iommu_iotlb_gather *gather);
+ 	phys_addr_t (*iova_to_phys)(struct io_pgtable_ops *ops,
+ 				    unsigned long iova);
++	phys_addr_t (*iova_to_phys_length)(struct io_pgtable_ops *ops,
++					   dma_addr_t iova, dma_addr_t last_iova,
++					   size_t *mapped_length);
+ 	int (*pgtable_walk)(struct io_pgtable_ops *ops, unsigned long iova, void *wd);
+ 	int (*read_and_clear_dirty)(struct io_pgtable_ops *ops,
+ 				    unsigned long iova, size_t size,
 -- 
 2.43.7
 
