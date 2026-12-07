@@ -2,54 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74678606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0BE606A31C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy5eLw+y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9hX78Ia
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E16A910F619;
-	Mon,  7 Dec 2026 19:51:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 228B310E044;
+	Mon,  7 Dec 2026 19:53:21 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 71C4C10F619
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:51:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E78E10E044
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:53:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3788C44E2F;
- Mon,  7 Dec 2026 19:51:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CC91F00936;
- Mon,  7 Dec 2026 19:51:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CD1F74497E;
+ Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982731F00A04;
+ Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796673072;
- bh=+IoJGGDvs6cnBzeHtD2lPY/9zhFO8bCJkq0xmlSdH00=;
+ s=k20260515; t=1796673194;
+ bh=kgxbMZ2blxn0+m3ffsYDD7BPk9kdYfyXAwCE7Dtrwms=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=oy5eLw+yCJeKH88wccoetQux+EBJwqJmT86Kv8RVBRlMJziWsK+9xYLIOQQCwPe/l
- K4dD1cINBbNkhvQ9XiOBRgE35i+zjFdHT3Xbp2vatSMy1lSGIsecVUp176UemmPUpG
- /ebib5Lo3Q5ZM5qu6qDfOBINNapni6BD3ILUmw9PF7Ohn1iAVk5r8GHYJkXqPdhOHw
- t4AepMh8X/MaBkqKK2Go+zNqSDkeiUeUfGd8T/l+VFGSzP3HUEuxlfr+DM5DKxLvM5
- gjmu9n1za0YaM/fows7D0+ZoMmEYmHRmFTkL872vhMR+baEI3sV/5ZrYGISBB+3urs
- TXOdJ1YMApmgw==
-Message-ID: <sashiko-outbox-254941@kernel.org>
+ b=E9hX78Iab1gX2rQbzRe4GFnwDPYX6jwY1aCAYgvV43A1++cfY5mzeCLJ8aCLY7qyz
+ mUliPXuqjQZ44gCYiBdKqKh4UBQGmbzKqksW+tg9kqupEvUXnJ+qoh+A7ErJACQcnC
+ J82QUWjXUf3/3NfIyDArstLxi+GJtYPZ4Wbm1uenH0s7pc/0WICLtWv3IEZ/K1q+/V
+ r9CZXLeMxzh6EuOTKo39pBcMpvx3lrbxuL3kVJVO20S04PuOKLQYf5qWU7vSpZNSNK
+ 0eFqNYnEHkJ08WjR/e6QZ8E248LRHkMsgyWdngIHcA040XK7oQemoJKW+a0GzbFpoU
+ X/8wVhDDpUGIw==
+Message-ID: <sashiko-outbox-254943@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/34] gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
- joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
- kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
+Subject: Re: [PATCH v4 24/33] vfio: use iova_to_phys_length for efficient
+ unmap and replay
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:51:09 +0000
+Date: Mon, 07 Dec 2026 19:53:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,46 +60,128 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: bypass bindings alias in
-  LibosParams::vgpu_wpr_heap_size()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] vfio/type1: redundant walk and scan on generic_pt via
+  iova_to_phys_length()
+- [Medium] vfio/type1: 4KB stride amplification in vfio_unmap_unpin()
+  and replay
+- [Low] vfio/type1: duplicated iommu_iova_to_phys_length() clamping
+  boilerplate
 --
 
-commit 1ea9eb4843c0812d7d5a3d96fe9de527a8cc0fac
-Author: Zhi Wang <zhiw@nvidia.com>
+commit 7cf31d13d6d756b985eee7e233c759d8ce101798
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
+vfio: use iova_to_phys_length for efficient unmap and replay
 
-This commit adds the 48-VM vGPU WPR2 heap size binding and selects it in
-LibosParams::vgpu_wpr_heap_size() when more than 32 VFs are configured,
-keeping the default size for 2 through 32 VFs.
+This commit replaces the per-page iommu_iova_to_phys() merging loops in
+vfio_unmap_unpin() and vfio_iommu_replay() with
+iommu_iova_to_phys_length().
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index 39cbb740b8af4..fa2600b0ebeb8 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -145,8 +145,11 @@ pub(crate) fn from_chipset(chipset: Chipset) -> &'st=
-atic LibosParams {
->      }
+> diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_ty=
+pe1.c
+> index f7addfbe1aab4..454465d2bac14 100644
+> --- a/drivers/vfio/vfio_iommu_type1.c
+> +++ b/drivers/vfio/vfio_iommu_type1.c
+> @@ -1181,26 +1181,36 @@ static long vfio_unmap_unpin(struct vfio_iommu *i=
+ommu, struct vfio_dma *dma,
 > =20
->      /// Returns the WPR heap size to reserve when vGPU is enabled.
-> -    pub(crate) fn vgpu_wpr_heap_size() -> u64 {
-> -        u64::from(bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT)
-> +    pub(crate) fn vgpu_wpr_heap_size(total_vfs: u16) -> u64 {
-> +        u64::from(match total_vfs {
-> +            2..=3D32 =3D> bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT,
-> +            _ =3D> r000_00::GSP_FW_HEAP_SIZE_VGPU_48VMS,
-> +        })
->      }
+>  	iommu_iotlb_gather_init(&iotlb_gather);
+>  	while (pos < dma->size) {
+> -		size_t unmapped, len;
+> -		phys_addr_t phys, next;
+> +		size_t unmapped, len =3D 0;
+> +		phys_addr_t phys;
+>  		dma_addr_t iova =3D dma->iova + pos;
+> =20
+> -		phys =3D iommu_iova_to_phys(domain->domain, iova);
+> -		if (WARN_ON(!phys)) {
+> -			pos +=3D PAGE_SIZE;
+> -			continue;
+> -		}
+> -
+>  		/*
+>  		 * To optimize for fewer iommu_unmap() calls, each of which
+>  		 * may require hardware cache flushing, try to find the
+> -		 * largest contiguous physical memory chunk to unmap.
+> +		 * largest contiguous physical memory chunk to unmap.  The
+> +		 * core reports both the physical address and the length of
+> +		 * the largest physically contiguous chunk starting at iova,
+> +		 * bounded by the end of the dma range, in a single page
+> +		 * table walk, so there is no need to open code the merging
+> +		 * of following pages here.
+>  		 */
+> -		for (len =3D PAGE_SIZE; pos + len < dma->size; len +=3D PAGE_SIZE) {
+> -			next =3D iommu_iova_to_phys(domain->domain, iova + len);
+> -			if (next !=3D phys + len)
+> -				break;
+> +		phys =3D iommu_iova_to_phys_length(domain->domain, iova,
+> +						 dma->iova + dma->size - 1,
+> +						 &len);
+
+[Severity: Medium]
+Does this trigger a redundant page-table walk and leaf scan at every
+physical discontiguity on generic_pt IOMMUs?
+
+On generic_pt drivers (such as Intel VT-d and AMD IOMMU), the first call
+into __do_iova_to_phys_length() already scans sibling leaf PTEs and stops
+at the first physical discontiguity.  Back in iommu_iova_to_phys_length(),
+the loop cannot distinguish that from a leaf-table boundary, so while
+len < range_len it calls domain->ops->iova_to_phys_length() again with a
+non-NULL &next_len.
+
+That second walk scans all contiguous leaf PTEs of the next chunk (up to
+512 entries) only for iommu_iova_to_phys_length() to see
+next_phys !=3D phys + len and discard both results, after which the next
+VFIO iteration repeats the same walk and scan.  On fragmented 4KB
+mappings, vfio_unmap_unpin() and vfio_iommu_replay() still do two walks
+per page while doubling leaf PTE loads.
+
+[Severity: Medium]
+Can delegating the stride to iommu_iova_to_phys_length() cause a
+performance regression when the IOMMU page size is smaller than the host
+PAGE_SIZE?
+
+VFIO pins and maps at host PAGE_SIZE granularity even when
+vfio_update_pgsize_bitmap() accepts sub-PAGE_SIZE IOMMU pages, so the old
+loop stepped by PAGE_SIZE and needed one lookup per host page.
+iommu_iova_to_phys_length() advances by the driver's single-entry length
+instead, which is 4KB for arm_lpae_iova_to_phys_length() on 4KB-granule
+tables and hardcoded to SZ_4K in arm_smmu_iova_to_phys_length() for
+hardware ATOS translations.
+
+On a 64KB host kernel (CONFIG_ARM64_64K_PAGES), each 64KB host page now
+triggers 16 page-table walks (or 16 hardware ATOS MMIO translations,
+spinlock acquisitions, and runtime PM refcount cycles on arm-smmu)
+instead of one.
+
+> +		if (WARN_ON_ONCE(phys =3D=3D PHYS_ADDR_MAX)) {
+> +			/* Skip the failed page and keep cleaning the rest. */
+> +			pos +=3D PAGE_SIZE;
+> +			continue;
+>  		}
+> +		/*
+> +		 * Keep the unmap length page aligned, as VFIO requires,
+> +		 * and never let a bogus length make the loop spin.
+> +		 */
+> +		if (WARN_ON_ONCE(!len || len < PAGE_SIZE))
+> +			len =3D PAGE_SIZE;
+> +		else
+> +			len &=3D PAGE_MASK;
 
 [Severity: Low]
-Should this use bindings::GSP_FW_HEAP_SIZE_VGPU_48VMS instead of referencing
-r000_00 directly?  gsp/fw.rs aliases r000_00 as bindings so that firmware
-version updates only need to change that single import, and the arm right
-above uses bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT.
+Could this lookup and length-clamping logic be extracted into a small
+static helper?
+
+The same pattern is repeated in both loops of vfio_iommu_replay().  All
+three copies have a redundant zero check (!len || len < PAGE_SIZE is
+equivalent to len < PAGE_SIZE for unsigned size_t, and
+iommu_iova_to_phys_length() already warns and returns PHYS_ADDR_MAX on a
+zero length), and the two copies in vfio_iommu_replay() have already
+drifted by omitting WARN_ON_ONCE() when clamping a bogus sub-PAGE_SIZE
+length.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D24
