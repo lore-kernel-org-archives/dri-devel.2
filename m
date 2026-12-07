@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C39D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83C1606A31D
 	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bKtyI8PA
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mrqptnUQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26FEA10F2C1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4482B10F2C2;
 	Mon,  7 Dec 2026 12:03:33 +0000 (UTC)
-Received: from out30-132.freemail.mail.aliyun.com
- (out30-132.freemail.mail.aliyun.com [115.124.30.132])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 43A5D10F297
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:53 +0000 (UTC)
+Received: from out30-112.freemail.mail.aliyun.com
+ (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1764110F29A
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644971; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=AJDQK4N4ley8YgTGEvftObxjYGjDeNm4sH7zdrfl2Ns=;
- b=bKtyI8PAMX0XQ7Xs0EhDkxxlG3/+9vLyY4TbL2L93EVliy8VXbVZe0xec+BsGz5OrUjcuZZpjaCfXH0XIPwe4UgO2D1tYGxBpWgbkujrmB0Nje9u1ZTBZCZ4A7c+Zg8cwarYkh+0i1sQ967Mc+uKwtx3/0Sa8tULIDLWR/NKHnw=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R851e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
+ t=1796644968; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=nXAXW2x0iKu+wlZIoY2eLa12ikXhvmuYcBIVClb/iUc=;
+ b=mrqptnUQz57Pib3OS0crVIJGbMTTgjUgHugXPLHxTs/P1d2mXPaDWypFRKBcbIGBlRJ6ZTUpSiEBzCqv6d9b9hSOj6E2Fr8JvxWIKRLfhcv+qllLj1yk8BGWp+ub0GTn30r8ogCljZkl30bAmIDePgVe8X3yeuipWevV8Ij1qhs=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R661e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpu5J_1796644664; 
+ TI=SMTPD_---0XGVpu2s_1796644662; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpu5J_1796644664 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:45 +0800
+ fp:SMTPD_---0XGVpu2s_1796644662 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:43 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,9 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 13/33] iommu/fsl_pamu: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:31 +0800
-Message-ID: <20261207115651.989223-14-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 11/33] iommu/mtk_iommu: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:29 +0800
+Message-ID: <20261207115651.989223-12-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,68 +68,71 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement iova_to_phys_length for FSL PAMU IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Migrate MediaTek IOMMU to implement iova_to_phys_length, passing
+through mapped_length from io-pgtable.
 
-The single PAACE mapping window performs an identity translation, so
-the bytes starting at @iova are physically contiguous, report the
-remaining bytes of the window, clamped to @last_iova, and a failed
-translation returns PHYS_ADDR_MAX instead of 0.
+Adapt to the new callback signature that takes the range end
+@last_iova: the length reported by the io-pgtable layer is measured
+from @iova to the end of the entry, clamped to @last_iova, and a
+failed translation now returns PHYS_ADDR_MAX instead of 0. The
+4GB-mode remap fixup is skipped for failed translations, the
+PHYS_ADDR_MAX failure marker must not pass through the remap base
+check.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/fsl_pamu_domain.c | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ drivers/iommu/mtk_iommu.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/iommu/fsl_pamu_domain.c b/drivers/iommu/fsl_pamu_domain.c
-index 9664ef9840d2..70b6765167cb 100644
---- a/drivers/iommu/fsl_pamu_domain.c
-+++ b/drivers/iommu/fsl_pamu_domain.c
-@@ -169,12 +169,34 @@ static void attach_device(struct fsl_dma_domain *dma_domain, int liodn, struct d
- 	spin_unlock_irqrestore(&device_domain_lock, flags);
+diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
+index e3d471701c2f..6f5a71bd18eb 100644
+--- a/drivers/iommu/mtk_iommu.c
++++ b/drivers/iommu/mtk_iommu.c
+@@ -858,17 +858,33 @@ static int mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
+ 	return 0;
  }
  
--static phys_addr_t fsl_pamu_iova_to_phys(struct iommu_domain *domain,
--					 dma_addr_t iova)
-+static phys_addr_t fsl_pamu_iova_to_phys_length(struct iommu_domain *domain,
-+					   dma_addr_t iova,
-+					   dma_addr_t last_iova,
-+					   size_t *mapped_length)
+-static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
+-					  dma_addr_t iova)
++static phys_addr_t mtk_iommu_iova_to_phys_length(struct iommu_domain *domain,
++					  dma_addr_t iova,
++					  dma_addr_t last_iova,
++					  size_t *mapped_length)
  {
- 	if (iova < domain->geometry.aperture_start ||
- 	    iova > domain->geometry.aperture_end)
--		return 0;
+ 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+ 	phys_addr_t pa;
+ 
+-	pa = dom->iop->iova_to_phys(dom->iop, iova);
++	pa = dom->iop->iova_to_phys_length(dom->iop, iova, last_iova,
++					    mapped_length);
++	if (pa == PHYS_ADDR_MAX)
 +		return PHYS_ADDR_MAX;
 +
-+	/*
-+	 * PAMU configures exactly one Primary PAACE entry per LIODN with the
-+	 * Multi-Window (MW) bit cleared and ATM = PAACE_ATM_WINDOW_XLATE,
-+	 * WBAL/TWBAL = 0. That is, every LIODN is backed by a single hardware
-+	 * mapping window of fixed size (1ULL << 36, i.e. 64GB, see
-+	 * pamu_config_ppaace()) performing an identity translation. The driver
-+	 * does not split this window into SPAACE sub-windows, so the entire
-+	 * aperture is one PAACE "PTE" entry. The mapping is an identity
-+	 * mapping, so the bytes starting at @iova are physically contiguous,
-+	 * report the remaining bytes of the window, clamped to @last_iova.
-+	 */
-+	if (mapped_length) {
-+		u64 remain = min_t(u64,
-+				   domain->geometry.aperture_end - iova + 1,
-+				   last_iova - iova + 1);
-+
-+		*mapped_length = (size_t)min_t(u64, remain, (u64)SIZE_MAX);
+ 	if (IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT) &&
+ 	    dom->bank->parent_data->enable_4GB &&
+-	    pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE)
++	    pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE) {
++		/*
++		 * The 4GB-mode remap clears bit 32, which acts as a uniform
++		 * shift only while the whole reported run stays inside the
++		 * bit-32 window [BIT(32), BIT(33)). Clamp @mapped_length so it
++		 * never claims contiguity past BIT(33), where the shift would
++		 * no longer map the tail of the run correctly.
++		 */
++		if (mapped_length && pa + *mapped_length > BIT_ULL(33))
++			*mapped_length = BIT_ULL(33) - pa;
+ 		pa &= ~BIT_ULL(32);
 +	}
-+
- 	return iova;
- }
  
-@@ -435,7 +457,7 @@ static const struct iommu_ops fsl_pamu_ops = {
- 	.device_group   = fsl_pamu_device_group,
- 	.default_domain_ops = &(const struct iommu_domain_ops) {
- 		.attach_dev	= fsl_pamu_attach_device,
--		.iova_to_phys	= fsl_pamu_iova_to_phys,
-+		.iova_to_phys_length	= fsl_pamu_iova_to_phys_length,
- 		.free		= fsl_pamu_domain_free,
+ 	return pa;
+ }
+@@ -1070,7 +1086,7 @@ static const struct iommu_ops mtk_iommu_ops = {
+ 		.flush_iotlb_all = mtk_iommu_flush_iotlb_all,
+ 		.iotlb_sync	= mtk_iommu_iotlb_sync,
+ 		.iotlb_sync_map	= mtk_iommu_sync_map,
+-		.iova_to_phys	= mtk_iommu_iova_to_phys,
++		.iova_to_phys_length = mtk_iommu_iova_to_phys_length,
+ 		.free		= mtk_iommu_domain_free,
  	}
  };
 -- 
