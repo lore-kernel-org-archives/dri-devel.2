@@ -2,73 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F5A607189B
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F209A606D6FA
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 16:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l1CGFmD7
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=N0k3hTNj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9490C10F471;
-	Mon,  7 Dec 2026 16:11:55 +0000 (UTC)
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
- [209.85.128.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 609C610F467
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 16:11:48 +0000 (UTC)
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bb6886d30aso33790565e9.3
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 08:11:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 519EF10F474;
+	Mon,  7 Dec 2026 16:11:59 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9507E10F467
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 16:11:53 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bb72b44a97so26365705e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 08:11:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796659907; x=1797264707;
+ d=baylibre.com; s=google; t=1796659912; x=1797264712;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jaPguDpiNCL1U1v50aE44ZgRp4eO/T7wDRHipU49Of4=;
- b=l1CGFmD7wXXSLN2V/U0HZjqznVlVSPV3cWGZcX/A6FjFEUsIjlFGwul2rTwvGsRoEo
- VfFO5mau6aAAt9CbRgrtSt9X3NsxSdVMvhGDV0SUfjReHvarLkb4GYVRyemmcPjCjqT6
- nuQzOuMmJb2ZA+Y5VtSiTzo9fSO8o8qweEB0WR/45NxLX4gcgMM1BQJhxjpDPhuHdhvt
- +ZWB+gLNVZkQTa/NCPKhSd2fg/T0y124sELlHaYyKI6O02P8SZNUFXlXcoaCiTOrJtbs
- GA1WxjdXAxBhsYhqxGHCJIE2aZUddplpv0T3x8u0xOrDBeCWBnoDNHLUdXl35ACc9fpl
- qH1w==
+ bh=hMtp67ak0oT0eOlxOYA5GgXLIzZlUj2xT5K7ve/rmv0=;
+ b=N0k3hTNjaqhYullTmgp3XywiGyfh3t4F24Wjci5ImRS+9c1loiZUylEsNnbqKY016q
+ 1MIwaXVNq0sol42hO5WoX4Xo56LqbbRlabNQACcwv0IYnVrFm6FHzzrnKFm5pKisYsfw
+ cDmTrmiAwLRNXF1c45i1Qp8GJnlHchjpFoAyeuNLMrF3mm7C13cGMqE73VMSg93mpsY3
+ 2yOJjnEoAi0+IqzM/f3GWIn7m4jz5v6I2FCfuTb4ShrKL883vgVws5+eSbKS73m+4nlC
+ ihlpyUX4ncIkSpJMphhdt9NKfBv+4SY98eTW2WljbbUGbBoSgq+fAO51zyjBQTZgWYPH
+ qH1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796659907; x=1797264707;
+ d=1e100.net; s=20260707; t=1796659912; x=1797264712;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=jaPguDpiNCL1U1v50aE44ZgRp4eO/T7wDRHipU49Of4=;
- b=s7SvGSutu7ZAcwz+VC8TWhYs3HTbC57KKREArnvp0KzJLo++F95/5SA3Wx7aHUj4E3
- DgNbemWCKBunw1DUv/rvpiTOgMPuUAw+oFVv5h+q2RdxYeaqdG1YKQi+E+3v1wAtMj1I
- 3cRDy7tsLBpKHtklM8SOOaTl27NWEajrfDyPQ7F30IUMCOSjS8bZjCsSsEvTPJ2R0Frr
- FycO1aSGIXP3GsLZ4xng7mhMsf3qDpe1I1XWCkGB/r0OS9Ejwn94vaRW/hjILLLHXB/I
- GvN7lNNeWfxu0Jggxlg3itN8Bc46FPh5csLHsyED2TURBERyw8OJKLRG9w8jWgyyYWEa
- KTnA==
-X-Gm-Message-State: APuU4Z8tuTPgpuUvMOgh38ZhbbhyzL0Q8iZtTajM2iCoyOYJr31PCQkU
- Fj1HZNZD04a7IYJPo2vnIkdWP1D4Sbx9eeUY0mByVJfe/IB2/Mzij3kZ37Is/+ng4Gk=
-X-Gm-Gg: AZFdTZdyvkggYaQ/0yeKJY/Xj/FBLqThIYIgU4y7ypxe7eiv0SW2g4EpCR/zNquccly
- 9xmGW03ko+B9VIzPtMgYxjwdeTqtoAdzhf63Qx5fAEPj3NVoKDlGtWEbxWHBRozL9WQMnfBlMOU
- az9hcUzkJDzix8RHf/pNfijn7XRokX1+6IhOtc7KrfpSJ33RPSlV128CaGgJ0jiIH6IY5rDPoBy
- ZVE3VCIPN0NpGnL70luzT40Uv4DJY9fQME0B3o6d6CNwsakpfkHe+eDG/36/PFhTakQ0zAgwJCL
- LU3hTuBxsSDzQi2NQJDGpLCK+BsFCJVPFZ+N7O4NSPO/u/2zmxlSs4lgklCjqvREi1HxRJYoZJy
- EMVZDt5HlzYLth5Bx+rFZWOFyWNolg6tdOWhiEHbP1aOYkGK4xpBoXqi5VLw+dQKvWJRZNAuDsZ
- UHThxn1CXsJ4sPw4AeXsxfHz4rMFoHKe4CJDzVmOgk/I8NPhD7BfdA5b+fdBD1L+pCX1RqZLKsL
- wfz6oWUD2M7ipeuG8BurPe9A0Kz/AOnzhuihMVES6EtFbndthS6KRmwmCE2h1r+bhzGormJ4Aey
- 8o+BQYiQyLGQ0Oa7ae+f2zE7okhdoEfqHYBAZ1sv+HUT9v3xJJ8=
-X-Received: by 2002:a05:600c:1da5:b0:4a6:4d6b:a840 with SMTP id
- 5b1f17b1804b1-4bbeb8c8ccdmr249198485e9.31.1796659906707; 
- Mon, 07 Dec 2026 08:11:46 -0800 (PST)
+ bh=hMtp67ak0oT0eOlxOYA5GgXLIzZlUj2xT5K7ve/rmv0=;
+ b=wswKRg4RYfXKrB2dEey3h9l72Phrw1rzPbe6MgW0HEQx89oX4XpY6lKlAmc0HrGmpG
+ 0EW4cTKiOSc6q3udHSPjYurRZ5hV6q7mBOnthLOAu4NE9uTAuwSHESjJUJZAsSbmGRPb
+ 6mhrGRzvbqNEvkgPR/T/8xEquX3Nvi9fm32hfpcU4eEhyiKECOqJbqdwGYKu2Zb9/64u
+ WNJM2mFMVErFDDt8gCRrishUoEht5AiPdPVOM4an5OUwXLMQT3thMZlK9qFgW5WYBYQt
+ 3ECQNLIBb7yzz+D95fgvD5CdxEAwXbiPco2pqjqfohFtvkkPWmKDTsURYPqr5fFxlaI2
+ H9VQ==
+X-Gm-Message-State: APuU4Z98SlIEJZSbNDaAnrprAGsF4epwQY7Cc8Q4bwFvg0odD3PnuH2Q
+ TW8RqQay5GYocIdU+TeKarOWgjOZS/++eQmGa58yyTtzEMnAliA8/rdyXL4sUsH6pgo=
+X-Gm-Gg: AZFdTZdqF/YCD0bO0mD7Q4mUZF3547E53lQXDnS2U37jQ4CD7Y7Yu7opwxgkOAOIC23
+ 5Hn0v0kQzyYoy5JiJHAfeq6J04iIXOGbRno8jwLQJ1mhS2uIwdSHyJOaADHPvZCl6xFCStX8aKF
+ RdKWy4mvQcSnLtOgVaxiD3tMt1nuueVgMkPu6LOSoKpIZueYKVikFA36RLNWJheyPPl8FjuL0ZI
+ 5QD6cvbiy3di6J83OG6q42uqdu7zhh/pdIcoNRJzQ+7vPkopzV9e12Rcv5YdtwGvb9wmr3dYTUl
+ dkfwv04vz3UwfXWUMK+ROdaOMjHASWo0Vqpy1FYNDNzqAS1+qaPpNdyziy0xNU6JzAosi6Oi1Dt
+ ND/UFyLE9Fe4dyH4CHDnj3VXUNePdCbtIynkE61U2hu7XKNnV4dYvIJ9sJbTgMjY/Bn9O++uJU3
+ x97dne21vbtFkVD7Iq0ilPrcpzAoYeRIv6HwsYt9scFXofHrGk3CBDrJtoSEq2PKof5kGlylc86
+ yVpFxuwya6W5A44ZMS3bUuGLkupT53JNsscdPaSEsd1huBYsmEj+M9pOQDx2VpVdld8Bv+lC1Qo
+ lJjs+xknuMDWZPu1SLohrMyWNEGiq8hzCmT9mwumHP427Zlzj37wRizc1Fw2jgfRNtP1w/3W
+X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id
+ 5b1f17b1804b1-4bbeb8bd512mr219739155e9.6.1796659911968; 
+ Mon, 07 Dec 2026 08:11:51 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.45
+ 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 08:11:46 -0800 (PST)
+ Mon, 07 Dec 2026 08:11:51 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Mon, 07 Dec 2026 17:10:46 +0100
-Subject: [PATCH v5 02/11] drm/meson: isolate primary plane scaler setup
+Date: Mon, 07 Dec 2026 17:10:51 +0100
+Subject: [PATCH v5 07/11] drm/meson: serialize OSD state updates with the IRQ
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-meson-g12a-osd2-v5-2-b51b88720aa7@baylibre.com>
+Message-Id: <20261207-meson-g12a-osd2-v5-7-b51b88720aa7@baylibre.com>
 References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -86,11 +86,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=9183;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=4427;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=5mJTCyt7a7zUInjelcIt1/g/nTgq70x+dyQ3Jv5UMqk=;
- b=tywa7EBRhlheBj6tBTZD1vTnANpuiVsl9ul/GCm8ZWtzwWK2akAUMjAXWcn1OlXHS7lbzhQ6J
- LolJGbha5ycCC2iTtS2MRaKwZbIM1I62tHGQvABBacl5MmpqMFFLMwE
+ bh=MdpSt5kOvYF6Dvs0Dwvt3jSzzEgpBD0pCKQ7vdiwEqA=;
+ b=g6nB/XyTY8mM5t3xG29mR56KLxb0I4B7IujYC2+1PAVNfSe6Uy+tka3saB3LlvwTJF3MzD6lr
+ 9751tkwTMCyDx1sIbgRKGSl7U853tKC/FZnCxBb4HfmEa/KYSQ0ZUG4
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -112,275 +112,122 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Separate the OSD1 scaler from format, buffer and geometry handling so
-another RGB plane can reuse scanout setup without changing the primary
-scaler state.
+Use event_lock when the IRQ consumes the cached OSD state and when atomic
+flush publishes the commit flags, matching the lock held by plane update.
 
-Keep the primary blender dimensions based on crtc_w and crtc_h,
-including the existing height division for interlaced modes.
+Clear the cached enable state under the same lock before disabling the
+primary hardware. This prevents the IRQ from programming it during
+teardown and prepares the shared state handling for a second OSD.
 
+Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_plane.c | 224 +++++++++++++++++++-----------------
- 1 file changed, 119 insertions(+), 105 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c  | 13 +++++++++++++
+ drivers/gpu/drm/meson/meson_plane.c |  9 ++++++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 7f57e9377b26..6ea21b143d60 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -149,6 +149,118 @@ static u32 meson_g12a_afbcd_line_stride(struct meson_drm *priv)
- 	return ((line_stride + 1) >> 1) << 1;
+diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+index 71efaa58c183..70acb034b812 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.c
++++ b/drivers/gpu/drm/meson/meson_crtc.c
+@@ -168,13 +168,16 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].enabled = false;
+ 	priv->viu.osd[0].commit = false;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	priv->viu.vd1_enabled = false;
+ 	priv->viu.vd1_commit = false;
+@@ -193,11 +196,13 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].enabled = false;
+ 	priv->viu.osd[0].commit = false;
+ 
+@@ -208,6 +213,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+ 			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
+ 			    priv->io_base + _REG(VPP_MISC));
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	if (crtc->state->event && !crtc->state->active) {
+ 		spin_lock_irq(&crtc->dev->event_lock);
+@@ -239,9 +245,12 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].commit = true;
+ 	priv->viu.vd1_commit = true;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  }
  
-+static void meson_plane_setup_scaler(struct meson_drm *priv,
-+				     struct drm_plane_state *new_state,
-+				     struct drm_rect *dest)
-+{
-+	int vsc_ini_rcv_num, vsc_ini_rpt_p0_num;
-+	int vsc_bot_rcv_num, vsc_bot_rpt_p0_num;
-+	int hsc_ini_rcv_num, hsc_ini_rpt_p0_num;
-+	int hf_phase_step, vf_phase_step;
-+	int src_w, src_h, dst_w, dst_h;
-+	int bot_ini_phase;
-+	int hf_bank_len;
-+	int vf_bank_len;
-+
-+	/* Default scaler parameters */
-+	vsc_bot_rcv_num = 0;
-+	vsc_bot_rpt_p0_num = 0;
-+	hf_bank_len = 4;
-+	vf_bank_len = 4;
-+
-+	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
-+		vsc_bot_rcv_num = 6;
-+		vsc_bot_rpt_p0_num = 2;
-+	}
-+
-+	hsc_ini_rcv_num = hf_bank_len;
-+	vsc_ini_rcv_num = vf_bank_len;
-+	hsc_ini_rpt_p0_num = (hf_bank_len / 2) - 1;
-+	vsc_ini_rpt_p0_num = (vf_bank_len / 2) - 1;
-+
-+	src_w = fixed16_to_int(new_state->src_w);
-+	src_h = fixed16_to_int(new_state->src_h);
-+	dst_w = new_state->crtc_w;
-+	dst_h = new_state->crtc_h;
-+
-+	/*
-+	 * When the output is interlaced, the OSD must switch between
-+	 * each field using the INTERLACE_SEL_ODD (0) of VIU_OSD1_BLK0_CFG_W0
-+	 * at each vsync.
-+	 * But the vertical scaler can provide such funtionnality if
-+	 * is configured for 2:1 scaling with interlace options enabled.
-+	 */
-+	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
-+		dest->y1 /= 2;
-+		dest->y2 /= 2;
-+		dst_h /= 2;
-+	}
-+
-+	hf_phase_step = ((src_w << 18) / dst_w) << 6;
-+	vf_phase_step = (src_h << 20) / dst_h;
-+
-+	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
-+		bot_ini_phase = ((vf_phase_step / 2) >> 4);
-+	else
-+		bot_ini_phase = 0;
-+
-+	vf_phase_step = (vf_phase_step << 4);
-+
-+	/* In interlaced mode, scaler is always active */
-+	if (src_h != dst_h || src_w != dst_w) {
-+		priv->viu.osd_sc_i_wh_m1 = SCI_WH_M1_W(src_w - 1) |
-+					   SCI_WH_M1_H(src_h - 1);
-+		priv->viu.osd_sc_o_h_start_end = SCO_HV_START(dest->x1) |
-+						 SCO_HV_END(dest->x2 - 1);
-+		priv->viu.osd_sc_o_v_start_end = SCO_HV_START(dest->y1) |
-+						 SCO_HV_END(dest->y2 - 1);
-+		/* Enable OSD Scaler */
-+		priv->viu.osd_sc_ctrl0 = SC_CTRL0_PATH_EN | SC_CTRL0_SEL_OSD1;
-+	} else {
-+		priv->viu.osd_sc_i_wh_m1 = 0;
-+		priv->viu.osd_sc_o_h_start_end = 0;
-+		priv->viu.osd_sc_o_v_start_end = 0;
-+		priv->viu.osd_sc_ctrl0 = 0;
-+	}
-+
-+	/* In interlaced mode, vertical scaler is always active */
-+	if (src_h != dst_h) {
-+		priv->viu.osd_sc_v_ctrl0 =
-+					VSC_BANK_LEN(vf_bank_len) |
-+					VSC_TOP_INI_RCV_NUM(vsc_ini_rcv_num) |
-+					VSC_TOP_RPT_L0_NUM(vsc_ini_rpt_p0_num) |
-+					VSC_VERTICAL_SCALER_EN;
-+
-+		if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
-+			priv->viu.osd_sc_v_ctrl0 |=
-+					VSC_BOT_INI_RCV_NUM(vsc_bot_rcv_num) |
-+					VSC_BOT_RPT_L0_NUM(vsc_bot_rpt_p0_num) |
-+					VSC_PROG_INTERLACE;
-+
-+		priv->viu.osd_sc_v_phase_step = SC_PHASE_STEP(vf_phase_step);
-+		priv->viu.osd_sc_v_ini_phase = VSC_INI_PHASE_BOT(bot_ini_phase);
-+	} else {
-+		priv->viu.osd_sc_v_ctrl0 = 0;
-+		priv->viu.osd_sc_v_phase_step = 0;
-+		priv->viu.osd_sc_v_ini_phase = 0;
-+	}
-+
-+	/* Horizontal scaler is only used if width does not match */
-+	if (src_w != dst_w) {
-+		priv->viu.osd_sc_h_ctrl0 =
-+					HSC_BANK_LENGTH(hf_bank_len) |
-+					HSC_INI_RCV_NUM0(hsc_ini_rcv_num) |
-+					HSC_RPT_P0_NUM0(hsc_ini_rpt_p0_num) |
-+					HSC_HORIZ_SCALER_EN;
-+		priv->viu.osd_sc_h_phase_step = SC_PHASE_STEP(hf_phase_step);
-+		priv->viu.osd_sc_h_ini_phase = 0;
-+	} else {
-+		priv->viu.osd_sc_h_ctrl0 = 0;
-+		priv->viu.osd_sc_h_phase_step = 0;
-+		priv->viu.osd_sc_h_ini_phase = 0;
-+	}
-+}
-+
- static void meson_plane_atomic_update(struct drm_plane *plane,
- 				      struct drm_atomic_commit *state)
- {
-@@ -160,14 +272,6 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	struct drm_framebuffer *fb = new_state->fb;
- 	struct drm_gem_dma_object *gem;
+ static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
+@@ -333,6 +342,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
  	unsigned long flags;
--	int vsc_ini_rcv_num, vsc_ini_rpt_p0_num;
--	int vsc_bot_rcv_num, vsc_bot_rpt_p0_num;
--	int hsc_ini_rcv_num, hsc_ini_rpt_p0_num;
--	int hf_phase_step, vf_phase_step;
--	int src_w, src_h, dst_w, dst_h;
--	int bot_ini_phase;
--	int hf_bank_len;
--	int vf_bank_len;
- 	u8 canvas_id_osd1;
  
- 	/*
-@@ -259,103 +363,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 		/* Use the pixel's alpha */
- 		priv->viu.osd1_ctrl_stat2 &= ~OSD_REPLACE_EN;
- 
--	/* Default scaler parameters */
--	vsc_bot_rcv_num = 0;
--	vsc_bot_rpt_p0_num = 0;
--	hf_bank_len = 4;
--	vf_bank_len = 4;
--
--	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
--		vsc_bot_rcv_num = 6;
--		vsc_bot_rpt_p0_num = 2;
--	}
--
--	hsc_ini_rcv_num = hf_bank_len;
--	vsc_ini_rcv_num = vf_bank_len;
--	hsc_ini_rpt_p0_num = (hf_bank_len / 2) - 1;
--	vsc_ini_rpt_p0_num = (vf_bank_len / 2) - 1;
--
--	src_w = fixed16_to_int(new_state->src_w);
--	src_h = fixed16_to_int(new_state->src_h);
--	dst_w = new_state->crtc_w;
--	dst_h = new_state->crtc_h;
--
--	/*
--	 * When the output is interlaced, the OSD must switch between
--	 * each field using the INTERLACE_SEL_ODD (0) of VIU_OSD1_BLK0_CFG_W0
--	 * at each vsync.
--	 * But the vertical scaler can provide such funtionnality if
--	 * is configured for 2:1 scaling with interlace options enabled.
--	 */
--	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
--		dest.y1 /= 2;
--		dest.y2 /= 2;
--		dst_h /= 2;
--	}
--
--	hf_phase_step = ((src_w << 18) / dst_w) << 6;
--	vf_phase_step = (src_h << 20) / dst_h;
--
--	if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
--		bot_ini_phase = ((vf_phase_step / 2) >> 4);
--	else
--		bot_ini_phase = 0;
--
--	vf_phase_step = (vf_phase_step << 4);
--
--	/* In interlaced mode, scaler is always active */
--	if (src_h != dst_h || src_w != dst_w) {
--		priv->viu.osd_sc_i_wh_m1 = SCI_WH_M1_W(src_w - 1) |
--					   SCI_WH_M1_H(src_h - 1);
--		priv->viu.osd_sc_o_h_start_end = SCO_HV_START(dest.x1) |
--						 SCO_HV_END(dest.x2 - 1);
--		priv->viu.osd_sc_o_v_start_end = SCO_HV_START(dest.y1) |
--						 SCO_HV_END(dest.y2 - 1);
--		/* Enable OSD Scaler */
--		priv->viu.osd_sc_ctrl0 = SC_CTRL0_PATH_EN | SC_CTRL0_SEL_OSD1;
--	} else {
--		priv->viu.osd_sc_i_wh_m1 = 0;
--		priv->viu.osd_sc_o_h_start_end = 0;
--		priv->viu.osd_sc_o_v_start_end = 0;
--		priv->viu.osd_sc_ctrl0 = 0;
--	}
--
--	/* In interlaced mode, vertical scaler is always active */
--	if (src_h != dst_h) {
--		priv->viu.osd_sc_v_ctrl0 =
--					VSC_BANK_LEN(vf_bank_len) |
--					VSC_TOP_INI_RCV_NUM(vsc_ini_rcv_num) |
--					VSC_TOP_RPT_L0_NUM(vsc_ini_rpt_p0_num) |
--					VSC_VERTICAL_SCALER_EN;
--
--		if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
--			priv->viu.osd_sc_v_ctrl0 |=
--					VSC_BOT_INI_RCV_NUM(vsc_bot_rcv_num) |
--					VSC_BOT_RPT_L0_NUM(vsc_bot_rpt_p0_num) |
--					VSC_PROG_INTERLACE;
--
--		priv->viu.osd_sc_v_phase_step = SC_PHASE_STEP(vf_phase_step);
--		priv->viu.osd_sc_v_ini_phase = VSC_INI_PHASE_BOT(bot_ini_phase);
--	} else {
--		priv->viu.osd_sc_v_ctrl0 = 0;
--		priv->viu.osd_sc_v_phase_step = 0;
--		priv->viu.osd_sc_v_ini_phase = 0;
--	}
--
--	/* Horizontal scaler is only used if width does not match */
--	if (src_w != dst_w) {
--		priv->viu.osd_sc_h_ctrl0 =
--					HSC_BANK_LENGTH(hf_bank_len) |
--					HSC_INI_RCV_NUM0(hsc_ini_rcv_num) |
--					HSC_RPT_P0_NUM0(hsc_ini_rpt_p0_num) |
--					HSC_HORIZ_SCALER_EN;
--		priv->viu.osd_sc_h_phase_step = SC_PHASE_STEP(hf_phase_step);
--		priv->viu.osd_sc_h_ini_phase = 0;
--	} else {
--		priv->viu.osd_sc_h_ctrl0 = 0;
--		priv->viu.osd_sc_h_phase_step = 0;
--		priv->viu.osd_sc_h_ini_phase = 0;
--	}
-+	meson_plane_setup_scaler(priv, new_state, &dest);
- 
- 	/*
- 	 * The format of these registers is (x2 << 16 | x1),
-@@ -372,6 +380,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
- 	priv->viu.osd1_blk0_cfg[4] = ((dest.y2 - 1) << 16) | dest.y1;
- 
- 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
-+		int dst_w = new_state->crtc_w;
-+		int dst_h = new_state->crtc_h;
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
 +
-+		if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
-+			dst_h /= 2;
+ 	/* Update the OSD registers */
+ 	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
+ 		meson_crtc_flush_osd(priv, 0);
+@@ -393,6 +404,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 		priv->viu.osd[0].commit = false;
+ 	}
+ 
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
 +
- 		priv->viu.osd_blend_din0_scope_h = ((dest.x2 - 1) << 16) | dest.x1;
- 		priv->viu.osd_blend_din0_scope_v = ((dest.y2 - 1) << 16) | dest.y1;
- 		priv->viu.osb_blend0_size = dst_h << 16 | dst_w;
+ 	/* Update the VD1 registers */
+ 	if (priv->viu.vd1_enabled && priv->viu.vd1_commit) {
+ 
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index 85490a03d707..ffefe5ee1ecf 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -427,6 +427,12 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ {
+ 	struct meson_plane *meson_plane = to_meson_plane(plane);
+ 	struct meson_drm *priv = meson_plane->priv;
++	unsigned long flags;
++
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
++	meson_plane->enabled = false;
++	priv->viu.osd[meson_plane->index].enabled = false;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	if (priv->afbcd.ops) {
+ 		priv->afbcd.ops->reset(priv);
+@@ -440,9 +446,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ 	else
+ 		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
+ 				    priv->io_base + _REG(VPP_MISC));
+-
+-	meson_plane->enabled = false;
+-	priv->viu.osd[meson_plane->index].enabled = false;
+ }
+ 
+ static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
 
 -- 
 2.34.1
