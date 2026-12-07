@@ -2,89 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665A1606A686
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2902606A335
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=grhCM2nC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D223B10F403;
-	Mon,  7 Dec 2026 15:32:35 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2E0A10F403
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:32:29 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-498f5fa5103so2271955f8f.2
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 07:32:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796657547; x=1797262347;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
- b=grhCM2nC/cy3vSi1uoQCaEVccXw+9CIbRrnt+GMa45zPUE3uIu2A517fdJpK0T5+dV
- 8Qo2/AVCghWw3SATHoO4kDkoEdaPtlneyzdb0APVK1/gT+FKCOHlhtY5EHww8xPStQM/
- iMlfJ0q8kigaTY5zVZZWE28JtMVsJvHLjkeus=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796657547; x=1797262347;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
- b=HHOQbej2pZaFzGE93SZ5ij6d50bZlru3hIuTRDJOI++iiAWTInLZQm3Xn9sntrdTV5
- Da+rwQbnHkxd9Nfzjau1F3jxcYE2DdF/9KNL9x31jfEeP49x0wKDCkc66Pna8sKz3FNa
- 2R8Ml5AfGINU68U6zaRrn3QHMw5hTufQQOJnE8Kdq3KA6He2tWXf52V9PDr0+gJM03VF
- hib5gud8a2JYRqVGk8qSUjSdBuTusu5gtQAeh6CK6732xycYOuHXatElFbx1ko6GG9tl
- eraVxoz/siSSKm61aCkQPzJ5VFa8fbzW70vOqAIGDjAVt8xEUuDrVO7dzx1IxXPy+iHR
- Z5VQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHa7pTcicRSEKSpKQG1X1Zprm2VpVZ2WWJDs19/CYzo5kz/95S6vhk8L2CMghr0oDDzkTT1vRDSWKI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8npngUTEQ7bogJ/orwZDYUjncEq+jxNb8myTW4zr9x4NKUyJ5t
- 7Xdwc8oRnJbHyGGEGVdbZLPRJfB+vHwrQkY4nIRt/r8JIk2aIrapuliBXbjjqZTEvrU=
-X-Gm-Gg: AZFdTZd1WvdOkGktujhhFb6RAIMeP0vbHv1nQqy00TLonhV04f3T4Ls73yx9uyQSVxA
- SyjrJUGgj2e4eJeRc0HHX09sIiXotGX+eXPDFZzeAuDvFiqRFobVhBWI254vYVvcfIambHgJ0SZ
- wCmSckQqOe0R+EtPComlFByViB+hPKtNFDLMgCXrUhvMA0sShMkZBO+0PAE6PvXQQY1PPYcNNU7
- kifhSEW8AOkL/R0F4P+tXGYbke5/mY4uSDIo7L9V7bEz0tX8ZSk2kpvt9DqJpkfpX370iQN8UD1
- TFb6p4yMs0fJE8BP/iLNgJTrvS5kMdb/XVCJ/18uyneYY5WVMoYPax3ETRSF7uLjKQjmPTtpDL8
- PCF9WCbOeGp6f3nlzBxVBTAghuPQ00o8nBcQsBbT79UzRRih7yKIZGcw8g/QKq9SQxq+waj+Pxc
- RT4Gj+Q84oDyS9OxMCQHumQp+1r5pUmYrBnfoOGs34fVNWt/gFIov+0rfrVxJ7EsMei1pebFUmB
- vXiGRZxON8EH69+s23P1n4OPXlvgqwzaTqwibBT2XmrAe4P5xgkjAXA2KfKBqZ3EYap75kvUOZZ
- rX1na6cevRX35/cXNaOjX/ww5xmu46fh8fGtRXcQfTjzNXAbjP/nPyo11OJhm9QAJHvHKmi1HOe
- g/JgclrhGrLZ5DdP5M4lquL6FeT+iO5z1gyBW7a4DtAFqV01APBGW9tIWnBH5gnpXTsqabwq7Bt
- MZVYmbu8CpRIExE84IKjVkeARGcw==
-X-Received: by 2002:a05:600c:670e:b0:4bb:c507:3d74 with SMTP id
- 5b1f17b1804b1-4bbeb8fd385mr205298995e9.30.1796657547243; 
- Mon, 07 Dec 2026 07:32:27 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
- (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ace7csm22898006f8f.14.2026.12.07.07.32.25
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 07:32:26 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Yannick Fertre <yannick.fertre@foss.st.com>,
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
- Philippe Cornu <philippe.cornu@foss.st.com>
-Cc: linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
- linux-kernel@vger.kernel.org,
- Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- David Airlie <airlied@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org,
- linux-stm32@st-md-mailman.stormreply.com
-Subject: [RFC PATCH] drm/stm: ltdc: disable the LTDC left enabled by the
- bootloader
-Date: Mon,  7 Dec 2026 16:32:13 +0100
-Message-ID: <20261207153223.1582744-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FC3C10F40B;
+	Mon,  7 Dec 2026 15:33:34 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A178210F40B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:33:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6294143B6C;
+ Mon,  7 Dec 2026 15:33:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99CC11F00936;
+ Mon,  7 Dec 2026 15:33:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796657607;
+ bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=ko7Xb3oCmcEBYqoqjCGf2D6SL9XZNKHA+geEWkc6Ucy9/RDnwipwZnD53ax91Giid
+ h7S+BTn4WM/YUICmEptiHCCYQwp1hDawF7ssPzHg32USMVDCQS8PqRtDuIrFZ5N27g
+ eSSNxFrH+BuVBa+eiydb7e0zXusQLXvXz0OLU3Aol8Ba48PXUbtfG0Phg6w+2p7byj
+ GEzLtGeJtdLc6Y25g2zihh2lL9NKYy19v97hbxXt2uJKy5EslRdrVQJZoiCBZ9hVD7
+ MX9wvBBtd4MaFGapRrdLTUH/1s4HpKuM6eHWJgKDbfvaxiHLg/S1NAVDWXGSnYRLJY
+ KMs+73+aPjVZQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:33:17 +0100
+Message-Id: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+In-Reply-To: <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,153 +69,97 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing the firmware framebuffer releases the LTDC clocks. If the
-bootloader left the LTDC enabled, they are gated while it is still
-fetching the framebuffer, which may hang the system, as seen on the
-Engicam MicroGEA-STM32MP257D-RMM.
+On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>> +/// The registration of a VFIO PCI variant device.
+>> +///
+>> +/// Owns both the VFIO device reference and the registration data, tyin=
+g
+>> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
+istered
+>> +/// on construction and unregistered when the `Registration` is dropped=
+.
+>> +pub struct Registration<'a, T: Operations> {
+>> +    dev: ARef<Device<T>>,
+>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
 
-Disable the LTDC before removing the firmware framebuffer and give
-it time to stop, as gating the clocks right after disabling it is
-not safe either.
+This should just be T::RegistrationData<'a> and Registration should be
+#[pin_data].
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>> +impl<'a, T: Operations> Registration<'a, T> {
+>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its =
+callback data.
+>> +    ///
+>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not m=
+anage DMA ownership, or if
+>> +    /// it provides an SR-IOV configuration callback, which this abstra=
+ction does not support.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The returned `Registration` must be stored in the bus device pr=
+ivate data of the driver
+>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped w=
+hile that driver is being
+>> +    /// unbound from `pdev`, or when its probe fails.
+>> +    pub unsafe fn new(
+>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
 
----
-Tested on the Engicam MicroGEA-STM32MP257D-RMM with the display left
-on by U-Boot. Without the patch the board hung in 4 of about 780 cold
-boots, with the patch in none of 639.
+This could also be a generic error E.
 
-I do not know why gating the clocks of a running LTDC hangs this
-board, hence the RFC. The ST downstream tree keeps the LTDC clocks
-enabled across the removal of the firmware framebuffer instead. Would
-you rather have that approach in mainline?
+>> +    ) -> Result<Self> {
 
- drivers/gpu/drm/stm/drv.c  |  4 +++
- drivers/gpu/drm/stm/ltdc.c | 62 ++++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/stm/ltdc.h |  3 ++
- 3 files changed, 69 insertions(+)
+This should return impl PinInit<Self, Error> where Error: From<E>.
 
-diff --git a/drivers/gpu/drm/stm/drv.c b/drivers/gpu/drm/stm/drv.c
-index 0967b9b3451d..97a65e978a9b 100644
---- a/drivers/gpu/drm/stm/drv.c
-+++ b/drivers/gpu/drm/stm/drv.c
-@@ -190,6 +190,10 @@ static int stm_drm_platform_probe(struct platform_device *pdev)
- 
- 	DRM_DEBUG("%s\n", __func__);
- 
-+	ret = ltdc_stop(pdev);
-+	if (ret)
-+		return ret;
-+
- 	ret = aperture_remove_all_conflicting_devices(drv_driver.name);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
-index 5311e0b3e8dc..c6b1c59a7c5e 100644
---- a/drivers/gpu/drm/stm/ltdc.c
-+++ b/drivers/gpu/drm/stm/ltdc.c
-@@ -12,6 +12,7 @@
- #include <linux/component.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
-+#include <linux/io.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -1921,6 +1922,67 @@ int ltdc_resume(struct drm_device *ddev)
- 	return ret;
- }
- 
-+/*
-+ * The clocks of an LTDC left enabled by the bootloader must not be gated while
-+ * it is fetching the framebuffer, so disable it before they are released.
-+ */
-+int ltdc_stop(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk *pixel_clk, *bus_clk;
-+	struct resource *res;
-+	void __iomem *regs;
-+	int ret;
-+	u32 gcr;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	pixel_clk = clk_get(dev, "lcd");
-+	if (IS_ERR(pixel_clk))
-+		return PTR_ERR(pixel_clk);
-+
-+	bus_clk = clk_get_optional(dev, "bus");
-+	if (IS_ERR(bus_clk)) {
-+		ret = PTR_ERR(bus_clk);
-+		goto put_pixel_clk;
-+	}
-+
-+	ret = clk_prepare_enable(pixel_clk);
-+	if (ret)
-+		goto put_bus_clk;
-+
-+	ret = clk_prepare_enable(bus_clk);
-+	if (ret)
-+		goto disable_pixel_clk;
-+
-+	regs = ioremap(res->start, resource_size(res));
-+	if (!regs) {
-+		ret = -ENOMEM;
-+		goto disable_bus_clk;
-+	}
-+
-+	gcr = readl(regs + LTDC_GCR);
-+	if (gcr & GCR_LTDCEN) {
-+		writel(gcr & ~GCR_LTDCEN, regs + LTDC_GCR);
-+		/* Let the LTDC stop before its clocks can be gated */
-+		usleep_range(5000, 6000);
-+	}
-+
-+	iounmap(regs);
-+disable_bus_clk:
-+	clk_disable_unprepare(bus_clk);
-+disable_pixel_clk:
-+	clk_disable_unprepare(pixel_clk);
-+put_bus_clk:
-+	clk_put(bus_clk);
-+put_pixel_clk:
-+	clk_put(pixel_clk);
-+
-+	return ret;
-+}
-+
- int ltdc_load(struct drm_device *ddev)
- {
- 	struct platform_device *pdev = to_platform_device(ddev->dev);
-diff --git a/drivers/gpu/drm/stm/ltdc.h b/drivers/gpu/drm/stm/ltdc.h
-index 452352e645d7..d319fc054372 100644
---- a/drivers/gpu/drm/stm/ltdc.h
-+++ b/drivers/gpu/drm/stm/ltdc.h
-@@ -63,6 +63,9 @@ struct ltdc_device {
- 	bool crc_active;
- };
- 
-+struct platform_device;
-+
-+int ltdc_stop(struct platform_device *pdev);
- int ltdc_load(struct drm_device *ddev);
- void ltdc_unload(struct drm_device *ddev);
- void ltdc_suspend(struct drm_device *ddev);
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-branch: drm-stm-ltdc-stop
+>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_conf=
+igure() {
+>> +            return Err(EINVAL);
+>> +        }
+>> +
+>> +        let dev =3D Device::<T>::new(pdev)?;
+>> +
+>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_=
+init(reg_data, GFP_KERNEL)?;
+>
+> Eh, why does this need to be boxed? Actually, why do we need to allocate
+> separately at all? Couldn't `Device` just hold the registration data by i=
+tself
+> instead of having to hold a pointer?
 
--- 
-2.43.0
+Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do ac=
+cess
+T::RegistrationData via Registration (see below), plus the registration dat=
+a's
+lifetime is better represented by Registration having explicit ownership.
 
+>> +    /// Prepare the variant driver's state for a PCI reset.
+>> +    pub fn reset_prepare(&self) {
+>> +        T::reset_prepare(&self.reg_data);
+>> +    }
+>> +
+>> +    /// Complete the variant driver's state update after a PCI reset.
+>> +    pub fn reset_done(&self) -> Result {
+>> +        T::reset_done(&self.reg_data)
+>> +    }
+>> +
+>> +    /// Signal the VFIO error interrupt and return the PCI recovery res=
+ult.
+>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>> +        // SAFETY: This owner keeps the initialized VFIO core device al=
+ive.
+>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detecte=
+d(self.dev.as_raw()) };
+>> +        // The VFIO PCI core only returns results `pci::ErsResult` repr=
+esents.
+>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None=
+)
+>> +    }
+>> +}
