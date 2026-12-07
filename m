@@ -2,82 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452B3606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 01:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB4D606A31F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 01:17:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGfxWuIW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHrappjs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A24510EAA4;
-	Mon,  7 Dec 2026 01:07:44 +0000 (UTC)
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
- [74.125.82.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5A8310EAA3
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 01:07:36 +0000 (UTC)
-Received: by mail-dy1-f181.google.com with SMTP id
- 5a478bee46e88-3874cf36e63so4251996eec.0
- for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 17:07:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796605656; x=1797210456; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZPsumwLZ0CB55/lywMjj7BDWNGHaAfpZ/C83Kjcx+mg=;
- b=uGfxWuIWSSo9EE/A4HfnfWNSytZRAAEYun54Re16IvO/V7BDnAXPJ+OJaI/EMaOup1
- NlnNERrN+xyU8bICKSoR2LmxfmJTndbgYrVSWrT4YnLQFY3B5q2e1d1EaxHVlaxo8gRa
- FPTdcCPkFUf9lVN0eNU3CpWgDAWGnhAXnxLWaqDRisCqLJOYPbUWK/wQ2D/yl6Ef26+Z
- sa2RoAbgYHqlYAt/CCdJJLkQm4KmCCR3XTqVN5TYR74/gBJyL3dq9Y1pIxgy/bXt9Sl6
- Y9MCILc2HHOGiLqB+Y4OeTxM86NGFFwFt5VPPtlyBt47xJycvAncrCkY338JRp+XR8kc
- vcug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796605656; x=1797210456;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZPsumwLZ0CB55/lywMjj7BDWNGHaAfpZ/C83Kjcx+mg=;
- b=Dcm2+BFHOtJSFam71wBbcHot2EdzpyQNf8ZQ0HwTMyd2xHz8uckpl4IBnnSex4W2su
- QvsVvRdj0sYAksG55oEXYspTrsceuIyzjiwxL9ekgBy5WUMltxcxRmDSAitSFrWt9pkK
- NLlt3GUC+JKjbSMwxzTKZqMR5uD9I5itNNeN3lw6qdtSkln2H/WCMCQGhCWFk2DP89gU
- siiEDfqhX+FK+ZbNB9Zqc2/o753o6NxmD4n46AdO74+HCUAz3Wv55kVW6/H2TfOlCtFA
- 1weW7NOGV5SAQdYc6uzhF5Zv+/YLdNi5k+iQgrD8ZxUHDV9TZfmlerwanxGuU9mk4Vc3
- IoAg==
-X-Forwarded-Encrypted: i=1;
- AL+hErG9XPw8murhc3UIXHbIo99LThkaLdCIWFpYL+SPtJXUAie6O2bqi9uUsHCjfslGbt12IuiYj0GF3pY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEh1fqo2f7gau2ToQCI+RoaPEgdKGgt+ik43vUdKqgm+LXDbiWv
- Yka9n7JRkIjx1PNf08HFEwoBS1dfoSS1m9gYUrjg9m9JwWCBCMBb1ON/
-X-Gm-Gg: AZFdTZdzPRrcCbojs6AppSa22bwdyJUURH4t2UGkcior4HSXBtDp92XyBX0WdretbMJ
- iE0sST3CBDdZbXCRzY006NexNENTqcXmpdwKw2HXT+PFnGq+PbootfsjsxaJghs/6VHGZZDr9wN
- X4SuUbku6i3O48u6uW7eFoRiX0djbkHkRfRCLCWi3WrPt8Zk3+8YItvcBJInMWElL8lRBbsiwyd
- yaT8MsEH488E5S/qyUB2Iod9JRc29DbBIjlKqrznsS62z9XF6jThwiJo0VNPIvOxG7ZUNgAzyYP
- BA+bJOwV+X/MeqhgYKc7EfUR/khpcLiQsPOGY0FXdRyNwtyqmtwz+Jmc7b59o6SdDf0bykQa6Qd
- dH8TIcV5+Rj3KbU6kZIUW7ZgwCEtrRkexyPBq2s/CfPcThSkgD12/08GwcFp3dS4MIk46pty/n6
- v6Ga7wXxrDAO69Lqz4u6ZgZR7xftVOlNID/omUibyeMHrR0r2iC/LmSDjoukB6Kafdf1HMGEdw8
- tszbTgiCyoVokFHOXRhtuG8YxFmdaoKWn4dt93nF0e3H12Vbmj4spHLZPxO5UN3NAcH7M/yP3t9
- VJyvKVGayG6b/Vr3N0icCYkAKFvf3w6M2HwsZQ==
-X-Received: by 2002:a05:7301:5156:b0:386:d0f0:5f75 with SMTP id
- 5a478bee46e88-387520ee706mr9661061eec.6.1796605655532; 
- Sun, 06 Dec 2026 17:07:35 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38751f0f658sm40990618eec.0.2026.12.06.17.07.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 17:07:35 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: Danilo Krummrich <dakr@kernel.org>, Lyude Paul <lyude@redhat.com>,
- Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH v11 2/2] drm/nouveau/dispnv50: read back hardware mode timings
- on probe
-Date: Sun,  6 Dec 2026 22:07:25 -0300
-Message-ID: <20261207010725.4103-3-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207010725.4103-1-muniquefeitoz4@gmail.com>
-References: <20261207001617.7384-1-muniquefeitoz4@gmail.com>
- <20261207010725.4103-1-muniquefeitoz4@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3C9CF10EB1B;
+	Mon,  7 Dec 2026 01:17:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 970F410EB1B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 01:17:46 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 319EE417F2;
+ Mon,  7 Dec 2026 01:17:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA7E1F0093B;
+ Mon,  7 Dec 2026 01:17:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796606266;
+ bh=brI/vgXkJlHQ1FOKgVFHCvMabZYkU8mKczM321M5IFo=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GHrappjsK0tTsMY5a/p5PmD6iMNWrkG9cMNQW9OWoUTi6AW6oP12lSBmGI1Szn3c+
+ YvJ1m/uOIXGBJ8K4luJ2Zwmo+4Xe7Kf1t5P1XtfVZNw2bnqrxm2p77gdOB1BQRWUCp
+ 29io5bgfaVpeCp/YNNIVUaZ+LtyZCDnD/WH2fF3VAZ16TXK0uNhHr/JHaOL2/eBxwR
+ orp8FXVtDav3w9qgdUKPm0QNui6YzkVJ5LbtFR4kkJzw2icIbYxRCi7zmeKUGBsSmD
+ dlPW4HuNNJ3i9VZdw/8v/9Odyd90kAX9Cijb3HYfl6xJ8+It52w9qRjYtX1LTC3xB4
+ 3DLOuNW/0sSSA==
+Message-ID: <sashiko-outbox-253085@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/3] drm/nouveau: only apply DSM side effects to
+ bound devices
+To: "Dave Airlie" <airlied@redhat.com>, "Lyude Paul" <lyude@redhat.com>,
+ "Danilo
+ Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev
+In-Reply-To: <20261207-nova-nouveau-gsp-v5-1-44e7c28a72a5@redhat.com>
+References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
+ <20261207-nova-nouveau-gsp-v5-1-44e7c28a72a5@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 01:17:45 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,470 +51,254 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-When inheriting an active firmware display output in
-nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
-adjusted_mode from the head state reported by nvif_head_state(),
-install mode_blob via drm_atomic_set_mode_for_crtc(), initialize the
-timestamping constants and enable vblank handling. A commit that does
-not modeset and runs before the first modeset therefore no longer sees
-a zero dotclock.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/nouveau: nouveau_unregister_dsm_handler() clobbers foreign
+  handler
+- [High] drm/nouveau: runtime PM NULL deref and D3cold race in
+  nouveau_drm_probe()
+- [Medium] drm/nouveau: TOCTOU mismatch on parent->bridge_d3 between
+  init and probe
+- [Medium] drm/nouveau: nouveau_drm_remove() fails to revert
+  pci_d3cold_disable()
+- [Medium] drm/nouveau: vga_switcheroo handler not released on last
+  device unbind
+- [Medium] drm/nouveau: unconditional pci_d3cold_disable() expands ACPI
+  DSM quirk
+- [Medium] drm/nouveau: race in nouveau_register_dsm_handler() leaves
+  handler NULL
+--
 
-Fill in the private head atom the way nv50_head_atomic_check() would for
-a modeset (raster timings, view, sync polarities when reported by the
-head, OR depth and bpc), so that later commits that don't modeset don't
-push zeroed state to the hardware. The depth is taken from the head
-itself rather than from the connector, whose display_info and DP link
-parameters are not valid yet this early in probe. Interlaced rasters
-and the fixed VGA clocks are handled, and the readout is validated so
-that the timestamping constants and the vertical blanking duration
-cannot overflow.
+commit 961f5711d034cd9474e0118ab582e468f0c8544c
+Author: Dave Airlie <airlied@redhat.com>
 
-If the readout fails, warn and leave the CRTC inactive instead of
-enabling it without a mode blob. Skip the readout when
-armh->state.active is already set on cloned firmware heads.
+drm/nouveau: only apply DSM side effects to bound devices
 
-Also program HEAD_SET_HEAD_USAGE_BOUNDS for all active heads at init on
-Volta through Ada, as is already done on Blackwell. It was only pushed
-as part of a modeset, but with an inherited mode the first commit can
-use the cursor or the output LUT without one.
+This commit moves the D3cold disable workaround and vga_switcheroo
+handler registration out of module init into nouveau_drm_probe(), while
+keeping DSM detection at module init.
 
-Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for reading IOR state")
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- drivers/gpu/drm/nouveau/dispnv50/corec37d.c |  16 +-
- drivers/gpu/drm/nouveau/dispnv50/corec57d.c |  17 +-
- drivers/gpu/drm/nouveau/dispnv50/disp.c     | 266 +++++++++++++++++---
- drivers/gpu/drm/nouveau/dispnv50/head.c     |   2 +-
- drivers/gpu/drm/nouveau/dispnv50/head.h     |   2 +
- 5 files changed, 272 insertions(+), 31 deletions(-)
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_acpi.c b/drivers/gpu/drm/nou=
+veau/nouveau_acpi.c
+> index 9e6906490db59..a42d54a61fa8b 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_acpi.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_acpi.c
+> @@ -225,12 +225,10 @@ static void nouveau_dsm_pci_probe(struct pci_dev *p=
+dev, acpi_handle *dhandle_out
+> =20
+>  	*has_pr3 =3D false;
+>  	parent_pdev =3D pci_upstream_bridge(pdev);
+> -	if (parent_pdev) {
+> -		if (parent_pdev->bridge_d3)
+> -			*has_pr3 =3D pci_pr3_present(parent_pdev);
+> -		else
+> -			pci_d3cold_disable(pdev);
+> -	}
+> +	if (parent_pdev && parent_pdev->bridge_d3)
+> +		*has_pr3 =3D pci_pr3_present(parent_pdev);
+> +
+> +	/* D3cold is kept disabled for bound devices in nouveau_drm_probe(). */
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-index 83eec2f091f02e..80f6f694f9a293 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-@@ -128,10 +128,13 @@ static int
- corec37d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC37D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -153,6 +156,17 @@ corec37d_init(struct nv50_core *core)
- 			  NVDEF(NVC37D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_LUT, USAGE_1025) |
-+			  NVDEF(NVC37D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-index 39be576eadcb79..e56f31af2a62ea 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec57d.c
-@@ -31,10 +31,13 @@ static int
- corec57d_init(struct nv50_core *core)
- {
- 	struct nvif_push *push = &core->chan.push;
-+	const unsigned long head_mask = core->disp->disp->head_mask;
- 	const u32 windows = 8; /*XXX*/
-+	const u32 heads = hweight_long(head_mask);
- 	int ret, i;
- 
--	if ((ret = PUSH_WAIT(push, 2 + windows * 5)))
-+	ret = PUSH_WAIT(push, 2 + windows * 5 + heads * 2);
-+	if (ret)
- 		return ret;
- 
- 	PUSH_MTHD(push, NVC57D, SET_CONTEXT_DMA_NOTIFIER, core->chan.sync.handle);
-@@ -55,6 +58,18 @@ corec57d_init(struct nv50_core *core)
- 			  NVDEF(NVC57D, WINDOW_SET_WINDOW_USAGE_BOUNDS, UPSCALING_ALLOWED, FALSE));
- 	}
- 
-+	/* Head usage bounds must be in place before anything that uses the
-+	 * cursor or output LUT is pushed, which can happen from a commit that
-+	 * doesn't modeset (eg. on a head inherited from firmware).
-+	 */
-+	for_each_set_bit(i, &head_mask, sizeof(head_mask) * 8) {
-+		PUSH_MTHD(push, NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS(i),
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, CURSOR, USAGE_W256_H256) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OLUT_ALLOWED, TRUE) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, OUTPUT_SCALER_TAPS, TAPS_2) |
-+			  NVDEF(NVC57D, HEAD_SET_HEAD_USAGE_BOUNDS, UPSCALING_ALLOWED, TRUE));
-+	}
-+
- 	core->assign_windows = true;
- 	return PUSH_KICK(push);
- }
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 5a8dbd5c73317b..f83a66971fedc2 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -38,6 +38,7 @@
- #include <drm/display/drm_scdc_helper.h>
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_eld.h>
- #include <drm/drm_fixed.h>
-@@ -2685,45 +2686,196 @@ nv50_display_fini(struct drm_device *dev, bool runtime, bool suspend)
- 		cancel_work_sync(&drm->hpd_work);
- }
- 
--static inline void
--nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
--			      struct nouveau_encoder *outp)
-+static int
-+nv50_head_or_depth(u8 depth, u8 *bpc, u8 *or_depth)
- {
--	struct drm_crtc *crtc;
--	struct drm_connector_list_iter conn_iter;
--	struct drm_connector *conn;
--	struct nv50_head_atom *armh;
--	const u32 encoder_mask = drm_encoder_mask(&outp->base.base);
--	bool found_conn = false, found_head = false;
--	struct nvif_outp_inherit_info info;
--	u8 proto;
--	int head_idx;
-+	switch (depth) {
-+	case 30:
-+		*bpc = 10;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_30_444;
-+		return 0;
-+	case 24:
-+		*bpc = 8;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_24_444;
-+		return 0;
-+	case 18:
-+		*bpc = 6;
-+		*or_depth = NV907D_HEAD_SET_CONTROL_OUTPUT_RESOURCE_PIXEL_DEPTH_BPP_18_444;
-+		return 0;
-+	case 0:
-+		*bpc = 8;
-+		*or_depth = 0;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int
-+nv50_head_read_hw_mode(struct drm_crtc *crtc, struct nv50_head_atom *armh,
-+		       const struct nvif_outp_inherit_info *info, bool is_pior,
-+		       u32 max_clock)
-+{
-+	struct drm_display_mode mode = { };
-+	struct nvif_head_state hw;
-+	u32 vtotal, vdisplay;
-+	u32 hsync_start, hsync_end, vsync_start, vsync_end;
-+	u64 clock, mode_clock, frame_size, blank_px;
-+	u8 bpc, or_depth;
- 	int ret;
- 
-+	ret = nvif_head_state(&nv50_head(crtc)->base.head, &hw);
-+	if (ret)
-+		return ret;
-+
-+	/* Interlaced rasters are programmed as (2 * field vtotal) + 1 lines,
-+	 * with all other vertical values in field units.
-+	 */
-+	if (hw.interlaced) {
-+		if (hw.vtotal <= 1 || !(hw.vtotal & 1))
-+			return -EINVAL;
-+		vtotal = (hw.vtotal - 1) / 2;
-+	} else {
-+		vtotal = hw.vtotal;
-+	}
-+
-+	if (!hw.htotal || !vtotal || !hw.hz ||
-+	    hw.hblanks <= hw.hblanke || hw.vblanks <= hw.vblanke ||
-+	    hw.hblanks >= hw.htotal || hw.vblanks >= vtotal ||
-+	    hw.hblanke + 1 >= hw.htotal || hw.vblanke + 1 >= vtotal)
-+		return -EINVAL;
-+
-+	vdisplay = hw.vblanks - hw.vblanke;
-+
-+	/* nv50_head_atomic_check_mode() needs at least two lines of vertical
-+	 * blanking to compute a non-negative blanking duration.
-+	 */
-+	if (vtotal < vdisplay + 2)
-+		return -EINVAL;
-+
-+	hsync_start = hw.htotal - hw.hblanke - 1;
-+	hsync_end = hsync_start + hw.hsynce + 1;
-+	vsync_start = vtotal - hw.vblanke - 1;
-+	vsync_end = vsync_start + hw.vsynce + 1;
-+
-+	if (hsync_end > hw.htotal || vsync_end > vtotal)
-+		return -EINVAL;
-+
-+	/* drm_calc_timestamping_constants() uses signed 32-bit arithmetic,
-+	 * nv50_head_atomic_check_mode() computes u32 blankus before narrowing
-+	 * to u16 m->v.blankus, and GF119+ HERTZ is a 31-bit field.
-+	 * PIOR runs the head at 2x the display pixel clock.
-+	 */
-+	clock = DIV_ROUND_CLOSEST_ULL(hw.hz, 1000);
-+	mode_clock = is_pior ? DIV_ROUND_CLOSEST_ULL(hw.hz, 2000) : clock;
-+	frame_size = (u64)hw.htotal * vtotal;
-+	blank_px = (u64)(vtotal - vdisplay - 2) * hw.htotal;
-+	if (!clock || !mode_clock || clock > max_clock ||
-+	    frame_size > INT_MAX ||
-+	    div_u64(frame_size * 1000000ULL, mode_clock) > INT_MAX ||
-+	    blank_px > U32_MAX / 1000 ||
-+	    div_u64(blank_px * 1000ULL, clock) > U16_MAX)
-+		return -EINVAL;
-+
-+	/* Take the output depth from what the head or OR is actually scanning
-+	 * out rather than from the connector, whose display_info and DP link
-+	 * parameters are not yet valid this early in probe.
-+	 */
-+	ret = nv50_head_or_depth(hw.depth ?: info->depth, &bpc, &or_depth);
-+	if (ret)
-+		return ret;
-+
-+	mode.hdisplay = hw.hblanks - hw.hblanke;
-+	mode.hsync_start = hsync_start;
-+	mode.hsync_end = hsync_end;
-+	mode.htotal = hw.htotal;
-+
-+	if (hw.interlaced) {
-+		mode.vdisplay = vdisplay * 2;
-+		mode.vsync_start = vsync_start * 2;
-+		mode.vsync_end = vsync_end * 2;
-+		mode.vtotal = hw.vtotal;
-+		mode.flags |= DRM_MODE_FLAG_INTERLACE;
-+	} else {
-+		mode.vdisplay = vdisplay;
-+		mode.vsync_start = vsync_start;
-+		mode.vsync_end = vsync_end;
-+		mode.vtotal = vtotal;
-+	}
-+
-+	if (hw.sync_valid) {
-+		mode.flags |= hw.nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYNC;
-+		mode.flags |= hw.nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYNC;
-+	} else if (info->sync_valid) {
-+		mode.flags |= info->nhsync ? DRM_MODE_FLAG_NHSYNC : DRM_MODE_FLAG_PHSYNC;
-+		mode.flags |= info->nvsync ? DRM_MODE_FLAG_NVSYNC : DRM_MODE_FLAG_PVSYNC;
-+	}
-+	mode.clock = mode_clock;
-+	mode.type = DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(&mode);
-+	drm_mode_set_crtcinfo(&mode, CRTC_INTERLACE_HALVE_V | CRTC_STEREO_DOUBLE);
-+
-+	ret = drm_atomic_set_mode_for_crtc(&armh->state, &mode);
-+	if (ret)
-+		return ret;
-+
-+	drm_mode_copy(&armh->state.adjusted_mode, &mode);
-+	if (is_pior)
-+		armh->state.adjusted_mode.clock = clock;
-+	nv50_head_atomic_check_mode(nv50_head(crtc), armh);
-+
-+	armh->view.iW = mode.hdisplay;
-+	armh->view.iH = mode.vdisplay;
-+	armh->view.oW = mode.hdisplay;
-+	armh->view.oH = mode.vdisplay;
-+
-+	armh->or.bpc = bpc;
-+	armh->or.depth = or_depth;
-+
-+	armh->set.mask = 0;
-+	armh->set.view = nv50_head(crtc)->func->view != NULL;
-+	armh->set.mode = true;
-+	armh->set.or = nv50_head(crtc)->func->or != NULL;
-+	armh->state.mode_changed = false;
-+	return 0;
-+}
-+
-+static int
-+nv50_outp_inherit(struct drm_device *dev, struct nouveau_encoder *outp,
-+		  bool peek, struct nvif_outp_inherit_info *info)
-+{
- 	switch (outp->dcb->type) {
- 	case DCB_OUTPUT_TMDS:
--		ret = nvif_outp_inherit_tmds(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_tmds(&outp->outp, peek, info);
- 	case DCB_OUTPUT_DP:
--		ret = nvif_outp_inherit_dp(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_dp(&outp->outp, peek, info);
- 	case DCB_OUTPUT_LVDS:
--		ret = nvif_outp_inherit_lvds(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_lvds(&outp->outp, peek, info);
- 	case DCB_OUTPUT_ANALOG:
--		ret = nvif_outp_inherit_rgb_crt(&outp->outp, false, &info);
--		proto = info.proto;
--		break;
-+		return nvif_outp_inherit_rgb_crt(&outp->outp, peek, info);
- 	default:
- 		drm_dbg_kms(dev, "Readback for %s not implemented yet, skipping\n",
- 			    outp->base.base.name);
- 		drm_WARN_ON(dev, true);
--		return;
-+		return -ENODEV;
- 	}
-+}
-+
-+static inline void
-+nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
-+			      struct nouveau_encoder *outp)
-+{
-+	struct drm_crtc *crtc;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_connector *conn;
-+	struct nv50_head_atom *armh;
-+	struct nvif_outp_inherit_info info = { };
-+	const u32 encoder_mask = drm_encoder_mask(&outp->base.base);
-+	bool found_conn = false, found_head = false;
-+	int head_idx;
-+	int ret;
- 
-+	ret = nv50_outp_inherit(dev, outp, true, &info);
- 	if (ret < 0)
- 		return;
- 
-@@ -2740,6 +2892,12 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	if (drm_WARN_ON(dev, !found_head))
- 		return;
- 
-+	/* Nouveau exposes self-only possible_clones, so skip inheriting a
-+	 * second firmware-cloned output onto an already-active CRTC.
-+	 */
-+	if (armh->state.active)
-+		return;
-+
- 	/* Figure out which connector is being used by this encoder */
- 	drm_connector_list_iter_begin(dev, &conn_iter);
- 	nouveau_for_each_non_mst_connector_iter(conn, &conn_iter) {
-@@ -2752,14 +2910,66 @@ nv50_display_read_hw_or_state(struct drm_device *dev, struct nv50_disp *disp,
- 	if (drm_WARN_ON(dev, !found_conn))
- 		return;
- 
--	armh->state.encoder_mask = encoder_mask;
--	armh->state.connector_mask = drm_connector_mask(conn);
-+	ret = nv50_head_read_hw_mode(crtc, armh, &info,
-+				     outp->outp.info.type == NVIF_OUTP_PIOR,
-+				     disp->disp->object.oclass >= GB202_DISP ?
-+				     INT_MAX : INT_MAX / 1000);
-+	if (ret) {
-+		drm_warn(dev, "Failed to read back hw mode for %s: %d\n",
-+			 crtc->name, ret);
-+		return;
-+	}
-+
-+	ret = nv50_outp_inherit(dev, outp, false, &info);
-+	if (ret < 0) {
-+		WARN_ON(drm_atomic_set_mode_for_crtc(&armh->state, NULL));
-+		armh->set.mask = 0;
-+		return;
-+	}
-+
- 	armh->state.active = true;
- 	armh->state.enable = true;
- 	pm_runtime_get_noresume(dev->dev);
-+	drm_calc_timestamping_constants(crtc, &armh->state.adjusted_mode);
-+	drm_crtc_vblank_on(crtc);
-+
-+	armh->state.encoder_mask |= encoder_mask;
-+	armh->state.connector_mask |= drm_connector_mask(conn);
- 
- 	outp->crtc = crtc;
--	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, proto) | BIT(crtc->index);
-+	outp->ctrl = NVVAL(NV507D, SOR_SET_CONTROL, PROTOCOL, info.proto) | BIT(crtc->index);
-+
-+	/* Seed the core channel assembly state with the inherited head and OR
-+	 * configuration so the first non-modeset atomic commit (e.g. fbcon or
-+	 * plymouthd) does not flush reset/zeroed raster timings to hardware.
-+	 */
-+	mutex_lock(&disp->mutex);
-+	nv50_head_flush_set(nv50_head(crtc), armh);
-+	armh->set.mask = 0;
-+	switch (outp->outp.info.type) {
-+	case NVIF_OUTP_SOR:
-+		if (disp->core->func->sor)
-+			disp->core->func->sor->ctrl(disp->core, outp->outp.or.id,
-+						    outp->ctrl, armh);
-+		if (nv50_head(crtc)->func->display_id)
-+			nv50_head(crtc)->func->display_id(nv50_head(crtc),
-+							  BIT(outp->outp.id));
-+		break;
-+	case NVIF_OUTP_DAC:
-+		if (disp->core->func->dac)
-+			disp->core->func->dac->ctrl(disp->core, outp->outp.or.id,
-+						    outp->ctrl, armh);
-+		break;
-+	case NVIF_OUTP_PIOR:
-+		if (disp->core->func->pior)
-+			disp->core->func->pior->ctrl(disp->core, outp->outp.or.id,
-+						     outp->ctrl, armh);
-+		break;
-+	default:
-+		break;
-+	}
-+	PUSH_KICK(&disp->core->chan.push);
-+	mutex_unlock(&disp->mutex);
- 
- 	drm_connector_get(conn);
- 	conn->state->crtc = crtc;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.c b/drivers/gpu/drm/nouveau/dispnv50/head.c
-index 6a3a93de0cbfe7..265cd3784442a1 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.c
-@@ -279,7 +279,7 @@ nv50_head_atomic_check_lut(struct nv50_head *head,
- 	return 0;
- }
- 
--static void
-+void
- nv50_head_atomic_check_mode(struct nv50_head *head, struct nv50_head_atom *asyh)
- {
- 	struct drm_display_mode *mode = &asyh->state.adjusted_mode;
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/head.h b/drivers/gpu/drm/nouveau/dispnv50/head.h
-index 8bd2fcb1eff5eb..dcee8931db2b81 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/head.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/head.h
-@@ -26,6 +26,8 @@ void nv50_head_flush_set(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_set_wndw(struct nv50_head *head, struct nv50_head_atom *asyh);
- void nv50_head_flush_clr(struct nv50_head *head,
- 			 struct nv50_head_atom *asyh, bool flush);
-+void nv50_head_atomic_check_mode(struct nv50_head *head,
-+				 struct nv50_head_atom *asyh);
- 
- struct nv50_head_func {
- 	int (*view)(struct nv50_head *, struct nv50_head_atom *);
--- 
-2.56.1
+[Severity: Medium]
+Can optimus_skip_dsm and pdev->no_d3cold diverge now that
+parent_pdev->bridge_d3 is sampled separately at module init and at probe?
 
+parent_pdev->bridge_d3 can change via pci_bridge_d3_update() when sysfs
+d3cold_allowed is toggled on the GPU or a sibling function between
+nouveau_drm_init() and nouveau_drm_probe().  If bridge_d3 flips from
+false to true in that window, optimus_skip_dsm stays false while probe
+skips pci_d3cold_disable(pdev).
+
+That allows both Optimus _DSM and bridge _PR3/D3cold to run together,
+which commit 279cf3f23870 ("drm/nouveau/acpi: use DSM if bridge does not
+support D3cold") was meant to prevent.  If it flips from true to false,
+optimus_skip_dsm stays true while probe permanently sets pdev->no_d3cold,
+preventing power-off via either path.
+
+[ ... ]
+
+> @@ -315,22 +311,22 @@ static bool nouveau_dsm_detect(void)
+>  		pr_info("VGA switcheroo: detected DSM switching method %s handle\n",
+>  			acpi_method_name);
+>  		nouveau_dsm_priv.dsm_detected =3D true;
+> -		ret =3D true;
+>  	}
+> -
+> -
+> -	return ret;
+>  }
+> =20
+>  void nouveau_register_dsm_handler(void)
+>  {
+> -	bool r;
+> +	static atomic_t registered;
+> =20
+> -	r =3D nouveau_dsm_detect();
+> -	if (!r)
+> +	/* Called from the first successfully bound device: nouveau must not
+> +	 * claim the vga_switcheroo handler slot while it owns none, e.g.
+> +	 * when all of its GPUs were left to another driver.
+> +	 */
+> +	if (atomic_xchg(&registered, 1))
+>  		return;
+> =20
+> -	vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
+> +	if (nouveau_dsm_priv.optimus_detected || nouveau_dsm_priv.dsm_detected)
+> +		vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
+>  }
+
+[Severity: High]
+Does nouveau_unregister_dsm_handler() now clobber another driver's
+vga_switcheroo handler on module unload?
+
+nouveau_drm_exit() calls nouveau_unregister_dsm_handler(), which still
+checks only nouveau_dsm_priv.optimus_detected ||
+nouveau_dsm_priv.dsm_detected and calls
+vga_switcheroo_unregister_handler() unconditionally.
+
+Because registered is local to nouveau_register_dsm_handler() and the
+return value of vga_switcheroo_register_handler() is discarded, unloading
+nouveau after binding zero devices (or after a failed registration)
+clears vgasr_priv.handler owned by another driver such as nova-core.
+
+That can cause a NULL pointer dereference in
+vga_switcheroo_runtime_suspend() or vga_switcheroo_power_switch() for the
+other driver.  Tracking registration in module state only when
+vga_switcheroo_register_handler() returns 0 would prevent this.
+
+[Severity: Medium]
+Should the vga_switcheroo handler be released when the last device
+unbinds rather than only at module exit?
+
+registered is a one-way flag and nouveau_drm_remove() never unregisters
+the handler.  If all GPUs are unbound from nouveau via sysfs while the
+module stays loaded (or when built-in), nouveau keeps occupying the
+global handler slot with zero bound devices, causing another driver's
+vga_switcheroo_register_handler() call to fail with -EINVAL.
+
+Counting active bound devices instead of using a one-way flag would allow
+releasing the handler on last unbind and re-registering on rebind.
+
+[Severity: Medium]
+Can atomic_xchg(&registered, 1) let a concurrent probe finish and
+runtime-suspend while vgasr_priv.handler is still NULL?
+
+On a dual-NVIDIA v1 DSM system under async probe or concurrent sysfs
+bind, two devices can enter nouveau_register_dsm_handler() at once:
+
+CPU0                                  CPU1
+nouveau_register_dsm_handler()
+  atomic_xchg(&registered, 1) =3D=3D 0
+  vga_switcheroo_register_handler()
+    mutex_lock(&vgasr_mutex) ...
+                                      nouveau_register_dsm_handler()
+                                        atomic_xchg(&registered, 1) =3D=3D 1
+                                        return;
+                                      /* probe finishes, runtime suspend */
+                                      vga_switcheroo_runtime_suspend()
+                                        mutex_lock(&vgasr_mutex)
+                                        vgasr_priv.handler->switchto
+                                          <-- NULL pointer dereference
+
+vga_switcheroo_runtime_suspend() and vga_switcheroo_power_switch()
+dereference vgasr_priv.handler without checking for NULL.  Serializing
+registration with a mutex instead of atomic_xchg() would ensure
+vgasr_priv.handler is populated before any caller returns.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouv=
+eau/nouveau_drm.c
+> index 5e1336615cf6d..14fe9b00ecca5 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> @@ -914,6 +915,13 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
+>  	drm_client_setup(drm->dev, format);
+> =20
+>  	quirk_broken_nv_runpm(pdev);
+> +
+> +	/* Keep D3cold disabled if the upstream bridge never enters D3 itself. =
+*/
+> +	parent =3D pci_upstream_bridge(pdev);
+> +	if (parent && !parent->bridge_d3)
+> +		pci_d3cold_disable(pdev);
+
+[Severity: Medium]
+Should pci_d3cold_disable(pdev) stay restricted to x86 ACPI
+CONFIG_VGA_SWITCHEROO Optimus systems rather than running unconditionally
+for every PCI device?
+
+Previously it lived inside nouveau_acpi.c (CONFIG_X86 && CONFIG_ACPI &&
+CONFIG_VGA_SWITCHEROO) to keep bridge _PR3 D3cold from clashing with the
+Optimus _DSM path.  Calling it unconditionally here caps the device to
+D3hot in acpi_pci_choose_state() on non-x86 ACPI platforms or builds
+without CONFIG_VGA_SWITCHEROO.
+
+It also permanently latches pdev->no_d3cold on non-Optimus systems when
+parent->bridge_d3 is only transiently false at probe time due to a
+sibling function on the same bridge, preventing pci_bridge_d3_update()
+from re-enabling bridge_d3 later.
+
+[Severity: Medium]
+Does nouveau_drm_remove() need to call pci_d3cold_enable(pdev) if probe
+disabled D3cold?
+
+pci_device_remove() does not clear pdev->no_d3cold, and
+nouveau_drm_remove() restores pdev->pm_cap from drm->old_pm_cap but does
+not undo pci_d3cold_disable(pdev).  If a GPU is bound to nouveau and
+later unbound to hand off to vfio-pci or nova-core, pdev->no_d3cold
+remains stuck true for the next driver.
+
+Recording whether nouveau transitioned pdev->no_d3cold from false to true
+and calling pci_d3cold_enable(pdev) on remove would avoid leaking the
+workaround without overriding pre-existing PCI quirks.
+
+> +
+> +	nouveau_register_dsm_handler();
+>  	return 0;
+
+[Severity: High]
+Can runtime autosuspend run before pci_d3cold_disable(pdev) and
+nouveau_register_dsm_handler() execute here?
+
+Inside nouveau_drm_device_init(), nouveau_vga_init() installs
+vga_switcheroo_runtime_suspend() on v1 DSM systems, and
+pm_runtime_allow() followed by pm_runtime_put() arms autosuspend on pm_wq
+before drm_dev_register() and drm_client_setup() run:
+
+nouveau_drm_probe()                     pm_wq
+  nouveau_drm_device_init()
+    nouveau_vga_init()
+      vga_switcheroo_init_domain_pm_ops()
+    pm_runtime_allow()
+    pm_runtime_put()
+  drm_client_setup()
+                                        vga_switcheroo_runtime_suspend()
+                                          vgasr_priv.handler->switchto
+                                            <-- NULL pointer dereference
+  pci_d3cold_disable(pdev)
+  nouveau_register_dsm_handler()
+
+If autosuspend fires during drm_dev_register() or drm_client_setup() (or
+after userspace lowers autosuspend_delay_ms), v1 DSM laptops hit a NULL
+pointer dereference on vgasr_priv.handler in
+vga_switcheroo_runtime_suspend() or vga_switcheroo_power_switch().
+
+On devices with !parent->bridge_d3, nouveau_pmops_runtime_suspend() can
+also enter PCI_D3cold prematurely and race on the struct pci_dev bitfield
+word shared by pdev->ignore_hotplug and pdev->no_d3cold.  Running both
+steps before runtime PM is enabled would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nova-nouve=
+au-gsp-v5-0-44e7c28a72a5@redhat.com?part=3D1
