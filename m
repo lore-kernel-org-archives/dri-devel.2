@@ -2,21 +2,21 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6392606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99B9606A332
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:39 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F8E610F423;
-	Mon,  7 Dec 2026 15:42:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D19710F419;
+	Mon,  7 Dec 2026 15:42:39 +0000 (UTC)
 Received: from exchange.fintech.ru (exchange.fintech.ru [195.54.195.159])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3191D10E477
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8EAB710F419
  for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:42:34 +0000 (UTC)
 Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
  (195.54.195.169) with Microsoft SMTP Server (TLS) id 14.3.498.0; Mon, 7 Dec
- 2026 18:42:32 +0300
+ 2026 18:42:33 +0300
 Received: from localhost (10.0.253.153) by Ex16-01.fintech.ru (10.0.10.18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Mon, 7 Dec 2026
- 18:42:32 +0300
+ 18:42:33 +0300
 From: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
  <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
@@ -33,10 +33,10 @@ CC: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
  <linux-arm-kernel@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
  <linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>, "Nikita
  Zhandarovich" <n.zhandarovich@fintech.ru>
-Subject: [PATCH v3 2/4] drm/rockchip: analogix_dp: Disable pclk if setting eDP
- mode fails
-Date: Mon, 7 Dec 2026 18:42:22 +0300
-Message-ID: <20261207154227.574409-3-n.zhandarovich@fintech.ru>
+Subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off
+ callback return void
+Date: Mon, 7 Dec 2026 18:42:23 +0300
+Message-ID: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
 References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
@@ -64,52 +64,64 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The eDP-mode register write via rockchip_grf_field_write() call can
-fail after pclk has been enabled. To prevent this, disable pclk before
-returning that error so the platform power_on callback, in turn,
-releases the clock reference it acquired on failure.
+The Analogix DP core ignores the platform power_off callback's return
+value, and the Rockchip implementation always returns zero.
 
-Fixes: 729f8eefdcad ("drm/rockchip: analogix_dp: Add support for RK3588")
+Change the callback type and rockchip_dp_powerdown() to return void.
+Keep the existing register-write error logging and clock cleanup.
+
+Suggested-by: Damon Ding <damon.ding@rock-chips.com>
+Link: https://lore.kernel.org/all/ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com/
 Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
 ---
-v1 -> v2: Use goto label to avoid repeating calls to
-clk_disable_unprepare() per Damon Ding's <damon.ding@rock-chips.com>
-suggestion.
+New in v3, added at Damon Ding's request.
 
-v2 -> v3: no code changes.
+Requires Alexandre Marquet's Exynos pipe-clock conversion [1] or
+Marek Szyprowski's alternative [2], which removes the Exynos platform
+power callbacks.
 
- drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+[1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
+[2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+
+ drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 4 +---
+ include/drm/bridge/analogix_dp.h                | 2 +-
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-index 3a80600eece1..8b24918cea64 100644
+index 8b24918cea64..d02701f5be73 100644
 --- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
 +++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-@@ -140,14 +140,19 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
- 	ret = rockchip_dp_pre_init(dp);
- 	if (ret < 0) {
- 		DRM_DEV_ERROR(dp->dev, "failed to dp pre init %d\n", ret);
--		clk_disable_unprepare(dp->pclk);
--		return ret;
-+		goto err_disable_pclk;
- 	}
- 
- 	ret = rockchip_grf_field_write(dp->grf, &dp->data->edp_mode, 1);
--	if (ret != 0)
-+	if (ret != 0) {
- 		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
-+		goto err_disable_pclk;
-+	}
- 
-+	return 0;
-+
-+err_disable_pclk:
-+	clk_disable_unprepare(dp->pclk);
+@@ -156,7 +156,7 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
  	return ret;
  }
  
+-static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
++static void rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
+ {
+ 	struct rockchip_dp_device *dp = pdata_encoder_to_dp(plat_data);
+ 	int ret;
+@@ -166,8 +166,6 @@ static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
+ 		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
+ 
+ 	clk_disable_unprepare(dp->pclk);
+-
+-	return 0;
+ }
+ 
+ static bool
+diff --git a/include/drm/bridge/analogix_dp.h b/include/drm/bridge/analogix_dp.h
+index 6033137b651e..1ddc51d76b16 100644
+--- a/include/drm/bridge/analogix_dp.h
++++ b/include/drm/bridge/analogix_dp.h
+@@ -41,7 +41,7 @@ struct analogix_dp_plat_data {
+ 	const struct component_ops *ops;
+ 
+ 	int (*power_on)(struct analogix_dp_plat_data *);
+-	int (*power_off)(struct analogix_dp_plat_data *);
++	void (*power_off)(struct analogix_dp_plat_data *);
+ };
+ 
+ int analogix_dp_resume(struct analogix_dp_device *dp);
 -- 
 2.43.0
 
