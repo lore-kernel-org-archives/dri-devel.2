@@ -2,98 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75976606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B57606A334
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AYdRCtnL
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r84XXWDF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D5C710E30B;
-	Mon,  7 Dec 2026 05:48:20 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012023.outbound.protection.outlook.com [40.107.209.23])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4FC9710E02C;
- Mon,  7 Dec 2026 05:48:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D381E10E8EC;
+	Mon,  7 Dec 2026 05:48:47 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011041.outbound.protection.outlook.com [52.101.52.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D036510E8EC;
+ Mon,  7 Dec 2026 05:48:41 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s9zGEQpTrQPVlEBNe4zuypYrdHRuUh8JJE7wr8TsUfSOjyT1xiPftSnhRZQ7auQMnPxZf9HavgSiEkYHBCoYzq0mLBLOs+Weh8O3zy4KAax6mHGUVmjvjFbBuHTbQwshsT8oN8vQEM4c1T8UvIhcHkuiqOIGcPqNT8ad1WLryYXsZnLliFlEpSh4irNyUqnnYyaf8LmlVI02ZxeCMobz4HW9IzwcU4VYe6uJXKd5LJp/2O1VbzjjC+TK27afr9AeFkEOsnO9qVR2NnvZSs9qJyaWpXaz1MRCT2nzpSQvX0or8iQWiHU2BCTaXRFPnN2rIWim7lqdt+N2t1p5rRmkcQ==
+ b=PAaOJ7Ckz0xq/NyUS5T3UPcppKkoL3NI86VRDwxNzmNX4wr6a0R0WvL0TN+a8x5AtlW48j6GgQ6ya3zVNVbS6d984jY2X+oEit2JFi4jgNA+MWqalfm9NY6wgocwNaRvFSvcPVPKl/ognd7pbzymhm+w6XrXkszm2J3atRxByYA7Z4ei9W/HfK/zG53qHIdsRGfO1CbSBB5UbDZSdOEG1vhkAkKmu8O8EWdDKLCWSaUhqNQ79ledrT/Efo0yUljV/cfRl7EU6MK40EeCcf6dgpyJj6Ky71AhjutnD7GlT/kR7CBUj2lfuSbLlV8u6O+SnEBRHAGsAPSn/arJKbVoaA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5EfRi0bsZFaOdBw8dD9N5F8jxI6HXl7pVsqs92s7blo=;
- b=tTpuaYO5w0n/fqpAsUwHwimCKx/kAPgBxvZQ6kzB8+ciOXrf+rrcgKJFSiNLzDQ5Fe0y01cqMqhFutq3+KfV3V6+eQJ7KpDEZmGxhH9N0UOA4LmxT3MQOtbz79AbLcfQqlx0LLYq2XfJs6KcqObbGuNJz1B7ZaQVFgzVU1BUFm0oezgWGSUNDT8ksYR9pvqBlbGQSnuXKD5r3emtIBNQ5H0lcDmgEtHfJn8rwWxc5jDNrEtwnqpNAMoHmMR28QeUtXv8kphU0/P0zKvMXgZglhuX63sKHbleomibIhatZ9ZEayhVoT3vIKfYsh3X7K37J0uk9GHyZpdIZwnPZfG2Lg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmx.de smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ bh=O9dnsPhL+MUNUEBo+Aa5qQHkovKeJ/4NiJOOJB8NWlI=;
+ b=nHauRCZgsyI1X1YNK7e6iuissrAVqikOAyGA8NSleVksS2+738oeiUFMX46elHQwMXO2XaKXelS6hvM3xHMDKWJlIxylIhwlpmpO2mZUA+i31VVT/ILZ3ui31HI99rDPI0F1dfvAu7ptY42Rdcwyc0sxzEKahVc6/taPjL0qyuEV70AUN/DOszbnCoSgVVaGjXadhfR+pbPieNMX7FO9JfLm7YFJSz1++XX5GljxLpSnW2MkpP7nOKIcZdBEH75KldmtQm8Zs+IIxX6exj1+L50tvjtLbECd0uiQDh9NWpJ4j+mfpPCdHQptRxFWFEe98ORLOk3xyORFZEwK84Gasw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5EfRi0bsZFaOdBw8dD9N5F8jxI6HXl7pVsqs92s7blo=;
- b=AYdRCtnLXX+NZKdJs04NQJ6wE8XO5UMfA5Uq44Jsfv/vI6Fyne2KXPXcmU7cIUb/wHs/91etdSzXJeqCK2ZRydYcIW12WAm4PQ1C+AO3aPi+8iWCDhWXh0a+v9/5WqdAef69jZY/oFHXM6/V/P+kZS7v+4li8U+QNgpfwctHsRw=
-Received: from BN9P222CA0025.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::30)
- by MN2PR12MB4078.namprd12.prod.outlook.com (2603:10b6:208:1de::18)
+ bh=O9dnsPhL+MUNUEBo+Aa5qQHkovKeJ/4NiJOOJB8NWlI=;
+ b=r84XXWDFBpxr8+da6Ac8C+sOudbjimS6InHu/lEoTZRkGpqCEDUIPWbceSE/k7GS31fV6DLGxhQ7LhJrQL30tdSkZ3OnlHjDuf6hROJ3v6vvtJiCiDmE2YhGlk4EPWzC0JqiMQh66klz6kZl4Bg9Ti5mCpLw0yE7OBbR5twU5CcnuyQ8G6yqoW8M4iyceKzyYbtw5y4F4hjYRCYgvediJ1elbH2ONSxF5ZCaNPDmui/qYnPYjwK0mYS1TZZxy6gG8vB84ZuSvpCZ8kOw8YqjYyI3k0kZXSW6+Ee9BpLpntr12slnMh6U0wpyrjmVRMQofVCwlpW5/tfCxBIv4UtdTA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH0PR12MB5606.namprd12.prod.outlook.com (2603:10b6:510:141::16)
+ by LV2PR12MB5871.namprd12.prod.outlook.com (2603:10b6:408:174::13)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:48:10 +0000
-Received: from BN3PEPF00022BBF.namprd04.prod.outlook.com
- (2603:10b6:408:10c:cafe::35) by BN9P222CA0025.outlook.office365.com
- (2603:10b6:408:10c::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 05:48:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN3PEPF00022BBF.mail.protection.outlook.com (10.167.248.121) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:48:10 +0000
-Received: from pyuan-Chachani-VN.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 23:48:08 -0600
-From: Perry Yuan <perry.yuan@amd.com>
-To: <Christian.Koenig@amd.com>, <natalie.vock@gmx.de>,
- <dri-devel@lists.freedesktop.org>, <Alexander.Deucher@amd.com>
-CC: <amd-gfx@lists.freedesktop.org>, <Yifan1.Zhang@amd.com>,
- <perry.yuan@amd.com>
-Subject: [PATCH v2] drm/ttm: Narrow the eviction lock scope when adding move
- fences
-Date: Mon, 7 Dec 2026 13:47:54 +0800
-Message-ID: <20261207054754.3372883-1-perry.yuan@amd.com>
-X-Mailer: git-send-email 2.34.1
+ 2026 05:48:37 +0000
+Received: from PH0PR12MB5606.namprd12.prod.outlook.com
+ ([fe80::2ac1:c264:1493:a057]) by PH0PR12MB5606.namprd12.prod.outlook.com
+ ([fe80::2ac1:c264:1493:a057%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 05:48:37 +0000
+Message-ID: <286ba5e4-6358-44b6-92a7-63f08bbf8184@nvidia.com>
+Date: Sun, 6 Dec 2026 21:48:35 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/3] nova-core: only bind to GPUs when explicitly
+ requested
+To: airlied@redhat.com, Lyude Paul <lyude@redhat.com>,
+ Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev
+References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
+ <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0272.namprd03.prod.outlook.com
+ (2603:10b6:303:b5::7) To PH0PR12MB5606.namprd12.prod.outlook.com
+ (2603:10b6:510:141::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBF:EE_|MN2PR12MB4078:EE_
-X-MS-Office365-Filtering-Correlation-Id: 82574a52-ad22-43ae-a8c8-08df5425ad35
+X-MS-TrafficTypeDiagnostic: PH0PR12MB5606:EE_|LV2PR12MB5871:EE_
+X-MS-Office365-Filtering-Correlation-Id: 938a9d5d-9118-44fe-98bb-08df5425bd29
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|1800799024|23010399003|376014|36860700016|11063799006|261009223027099003|261009221227099003|18002099003|10067099003|56012099006|261102123227099003|261102130727099003|261028144727099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: ySk2Fchw2cSuGnXJj2b2FV9t/2MGSyDLP/R46DJJjkJ0Kgk98bgbulLowwbgSDSvUV8vBh56P3zvT4fLKfE7lqtClz987gPcL0ebkS36MkMEpbhMELRnjotE9lxmhMom4k2Yf47MVCzR6wonCgk79d0Ks7uTctKoYWwd3MinHe/ZtJI/blYUSNTs1ZrDyXMQUGfpdBaeBzw2+EwfgvKkNIWiq2n2r8smvDOp1QfWCgyDSGEkzJV71APmEkH+f03z2uCI146LmtJiUeqxVsdlqBR1qH95se5DQUqEQ/0MvUBukFm42KFF3LtVk3+3siwHORlVgdCK4Q9Q87AeyRZnrRFhOPltCsZBPpJQ68Tm4mnrgmrGBvqnsSN9bpwlrrVVwPhhM2Xymoul5/nB+k9ORj9gFLq6gy6gfiNHg00tvISP2KWAlHx4QXLJ7Bz1qgc2s4bwGMBGv3v5kFmntt28O4K+ui1vwYBoUInMEWQYojlDMbEjDVItchKxUFyoUF/4IkhggTGKkkXJp6tuSff0x9LFMl0M4aURIzbwHMJ2qO0anHo3jOeSgXO1XmvSZp3Vyt8Sd8DoFcq36Z/PSy1hotHj/r57I/IDhy2qBVpdj/2nU88BRhTy7phQ4otA5qqcWABSOdrmQwEecS/C7Xveo8rgyk9sP8hryeaC02QGZXBB5fGMTU2MbtcKrz6d21jiu1ExIDcu0U+IfY48f/MxZw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(1800799024)(23010399003)(376014)(36860700016)(11063799006)(261009223027099003)(261009221227099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261102130727099003)(261028144727099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003);
+ ARA:13230040|376014|10070799003|366016|23010399003|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|56012099006|261102123227099003|261022105027099003|261022113327099003|261021121427099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 729AFldVRvWWTvP8O55qGFl4xMqsYJwNu7b405eKvpyj3qJjnYqYn4NOI6t3zfoVJvhBP5x20d1FNROUhoIUH18FJVSVs/a8JM4XnvLwouHgxXDTmDfEMpU3Z4BdRGWbM2pVcw0vsBnpjjTdybcByiO7yOt05f5V3woPuDel8b7N/qLqhI4Eaf8qqGYXZmU8BUKN8zsvYIo30bqG6ZzJHuHv6OwDPD+sye4nv7xA44Ju1VyN4mhRLiEzn4caOLnd8C85eMqChEBP2BTkrmRHqZfVU7M1L/QGPAe1NOCppqHTQiOFZ42XCxNLsixn0JEskdf0SRrrdB32FNXaxRO2ven9NqDli+krfDffcoA5smMTlRIQe5GdlSr9CGT26Nk6P3A1rOSKrwkBwlsZ0ANqGZFszEdvMEjaLLZF40NcA+WDh60liGVcGLD2hquIng39B1p+s5gsVhVDuv8K5LGK025Ff7kr+GMn7JZSP7KkGu7tWhuKm45FqkCmer+9TjHJM3hq1TjPP12YG3p0HmK9a/bffYlORUS3FIHecedbRc2n6Hl+ZiXxs/vDs9H1QOp0OpaqY9ZzdMnpQ/M6UV8/yBnOaPu+QKuZC1SHMqxxkSLxhZ78yiA4WWufVQIfcwOlkFlViRPCvATQdseapdkCEH4DggcHgiIks2e1ks+gSZI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR12MB5606.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(10070799003)(366016)(23010399003)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022105027099003)(261022113327099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: pHguM53034oPw4MmLdFjUUL4Q8OY5E/MvZPvtfS8Kj6z5C8FeniDShCyneS9JtxxBEc+LBmZGGaxUNWrUO+djetBIoQUA4Qm9EIIvSs9DCwWRaQ/owfTo90fSSqds5PvYRkiwfPEMo3znz0xF7XenNoHFbk/7WvoT1ZLgO3sNEF5/Ba0REue4ljIspbZWERNlzfHmUvHeNrjTdoOXNivTC/SD/kh8xbK6OMIg8EggGkhkiZlF+MmxxWe1ziU66V4iSR3/SnqIEEHSAT5nDxXql2dF372RW1zZq5jCSZEYnbLH9Qwx9bIdMd96Dp62XTv1L1z72Mio4kPLUL359URCK/wR4fJZXQaR52L+Ld6bmlpF8fuXvO7Tz4Q6Axl6KQwrzQGFgvOzl01zFfn92PtcdauEE+ElF2Tn3rLM7SPSyypfU3FYPXj0AwDUaapm/VC
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:48:10.5969 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 82574a52-ad22-43ae-a8c8-08df5425ad35
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBF.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4078
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RGRiSDZZaTZBbTJNREJUd1QzV3ZqcEdFanp2dHZGSks1aG4yRm5pOGpPK1RO?=
+ =?utf-8?B?MVJWNGE4S1pxWmRMdGcrV3FhUlU5Q2JNNFBVaU9BVm4yQ3BaVnJURzdqdkgw?=
+ =?utf-8?B?dnZYakdTaG1vZDZ6UHc1bTZCMFdJYlZnZVV2TDJGbjU5VEFGMnAwbjUzdmFi?=
+ =?utf-8?B?UE40UlhrQ2N1a01pUktLTDhTSVRMSUJpQjl2YStzSno5cUV5aCszaE1BKzdL?=
+ =?utf-8?B?Y2R0SDh0UzE2TWxDUHk4ZkJhWXBQYmt4Z0tHUzhySnhOMVJhc2srMjhMbnZs?=
+ =?utf-8?B?SDQ2TmVlZ3M4NnJNV2d2WGhjSVNtMXd3MWQydHdKMk9OYlJmT2NhVXFwZHZE?=
+ =?utf-8?B?Q2VoaTVyY1MvUEt4b1ljd1RQRlR0THZmQnNZYUlydGlsS2RTNkUxWll5YjNj?=
+ =?utf-8?B?RDdYVDRPT3RYVXJiWUNuS2NtVnNaREl0d01CeDlrMzZUNnVXbTExNlU2eDU2?=
+ =?utf-8?B?Z2s0QTYyYzBCM05jejR1dTZtaTN5NFIzT29UZjBTRzlmRWEzTEpVb3VGRjU1?=
+ =?utf-8?B?OTVJKzl4UUhlQ0hsVWQ5TUJNUGxPSzdRVTlpaVEyczBxanhTM1dGbUcybkhr?=
+ =?utf-8?B?MHVDNDBuUHVYQmd5ZjFzaFdYcEhXdCtJMjdoaUJxZCszemtCUUZhcUh1bTRs?=
+ =?utf-8?B?L2tlOXZhaHBnV1ozckFnUHkybENaRHc0RVJFRDZpbFJIcFVEZFlmQkJWcFFw?=
+ =?utf-8?B?WG1LZnVZd1lCcllFb3VESFVEZjRuK0Zrek51ay9KWmwwcVQ3L3ZaLzQwVnd1?=
+ =?utf-8?B?b2NNRzVvQmt1cUhlQkh4eDE2MmNvWGFqWTZhLzJJQ0t3LytPbVJSNis4cUV3?=
+ =?utf-8?B?UWtUa1I0REk3SGhNb1ZJYSs5bkk1Y0RkbjV6NGhieExsQThXQitTWUttUjFa?=
+ =?utf-8?B?ZGIxbUtiK01LZUJGMW5VR1E4bGtVeEVUNW4rUmY2amMrUyt4WTZ4UksyaGdm?=
+ =?utf-8?B?SVNMSWFSb25Qam5zaEM1T011RFJvZE11U280OFBmalNvRWFmTUp1d0o0K1l4?=
+ =?utf-8?B?NS94QXFQSU5tQXRsNHRBSjc3N0p0OExybFF4NFBuMERVWllQZEgvVkFvbDRS?=
+ =?utf-8?B?VTFhYnFYL01QakViUy9ybEc0elQxUnNUNzg0TG5QQkUwUEs1bXJ2YVdrcnd1?=
+ =?utf-8?B?UjNkTVR3MGt3TERRM0oyTmxUWGVZMmJJR0xLVDhYWXdUV3VHOXNFMExHWnUw?=
+ =?utf-8?B?bVR2emFvRVBYMmFDYWNWR1VFSWRSQ1dCR0ZiTnJDV1RUQ2hsRWdvM01sWElY?=
+ =?utf-8?B?K2kxR0h4SzQ4TXdJcEtFaEE2YkZlczFuVktnV3JPdGFRQ0V0MnlpNHZGNjBw?=
+ =?utf-8?B?V1dFMWpTYWZGdmQ5RUlOaUZpbjlVbUU5VS9GZUhOSXIzWDlMV0hpRjJIVzNJ?=
+ =?utf-8?B?MWJSb1FhbDF2NGV4KzlVKzFiZC9tbkFyWDgwVVR2am1VZE9QSGQ5UnNJOG1r?=
+ =?utf-8?B?NGY3TnZTWFBTdjRUeXdwMk85Z2ZJdUJ4emxvZURBRCtXV1RwL1JvZFZXWEgx?=
+ =?utf-8?B?cjJtUGVURys2ME44TjVUcmFjVDZITUR5VXpCWmZZMGdZOTdsalVNREF0WlN3?=
+ =?utf-8?B?V1JJRmQyWUVCWGp6eC9vK2RvZmY2ZzlWWVR2bW9ORU9BSHV4bG8rOHBTSXFw?=
+ =?utf-8?B?TU5YZTRYMFh1QmVTYjhZUmttWk1Cd3c4TWhQUXNEcmdEMThzQ3JRcFJCMFJR?=
+ =?utf-8?B?MVFHSFdSbENhWDZqdjRGb1ZHaEh3RWhSR21qeTdVRjJqQlZHR1lxS0ExTklp?=
+ =?utf-8?B?YkpFbjdwZTA5NnIrejMybmJuOHdsNWZaNld3NitRaVQwbUNSL3crTDJjc25J?=
+ =?utf-8?B?NTRKR3h0dGM0VkllcmZzN1Ftc2hhSktudENRb2Zva1RDSVBHUGN3OHoyVWFt?=
+ =?utf-8?B?VzJIK2VSUXAwdmo0U0lJYmR5ZTFYQ3pGd1pXd21zVHdTSTdYY091S3FjcVFx?=
+ =?utf-8?B?TEZraGljc29udG92RzFLQlYvbStQMC8rU0ZmTkIrd0hSNDJya1Nib05hakdU?=
+ =?utf-8?B?dDBpazRaS3pGa290MlN5UTlQaVJ6TEJQbTlMNnhPQ25vUmh3R21PSFF6am9J?=
+ =?utf-8?B?Sm5jTGJtTnRUYWpKWDEwdzN3YjBLUHNpamdyaWpYUEN0cTNocEFlYnNHMWxx?=
+ =?utf-8?B?Tm1tRHBrRENKdFFCZVVmQVp0M2pCT3VKUHUzUDdLSStSbVZUSVUyaGpGQlhF?=
+ =?utf-8?B?dTg5cWorUVRxMC9BWVF2WWEyK1NOTS92YXNYeFREVXJFeUNvZUNKNkpSaVlC?=
+ =?utf-8?B?bXcyNGFNZ05uK0VCanVseVZ1dEZzS2VIdW5ZMHVJakh0bm5GV3dHdXBVaEZK?=
+ =?utf-8?B?OVhpbUkrMVoyUnVPenBEVy9RTjJnRnZzQ3NwZU5aempOWWFDQXFHdk9oWVdF?=
+ =?utf-8?Q?tSvbBTVrdKc7wVV8=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 938a9d5d-9118-44fe-98bb-08df5425bd29
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB5606.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:48:37.5116 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iixmzdM//jqKhvfGRTTJKN1qKZtHNL9/cypXMsb3TN1z4x9UFyv2DGocUn6pR63c0IcxplHAJ7KTwrjcNMD+2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5871
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,72 +134,138 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The resource manager's eviction_lock protects its eviction_fences array.
-Since commit ddf055b80a54 ("drm/ttm: rework pipelined eviction fence
-handling"), ttm_bo_add_pipelined_eviction_fences() also holds
-eviction_lock while dma_resv_add_fence() scans the BO's reservation list
-for an entry to replace. That list is protected by the reservation lock,
-not by the manager lock.
+On 12/6/26 4:56 PM, Dave Airlie via B4 Relay wrote:
+> From: Dave Airlie <airlied@redhat.com>
+> 
+> nova-core currently binds to every NVIDIA GPU it supports
+> (GSP-capable, Turing and later GPUs), competing with nouveau for the
+> same devices.
 
-v2:
-- drop the dma_fence_is_signaled() skip to avoid hiding bugs (Christian)
+I do appreciate your fixing up this situation!
 
-Signed-off-by: Perry Yuan <perry.yuan@amd.com>
----
- drivers/gpu/drm/ttm/ttm_bo.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+> 
+> Add a bind_gsp module parameter, defaulting to true unless nouveau is
+> built and configured to claim GSP-capable GPUs itself
+> (DRM_NOUVEAU_BIND_GSP, default Y). Unless binding is allowed, probe()
+> rejects the GPU with -ENODEV and leaves the device to other drivers,
+> such as nouveau. The PCI driver still registers, so module autoloading
+> via modalias keeps working when binding is disabled.
+> 
+> Configurations that do not build nouveau are unaffected: nova-core
+> binds automatically, as it is the only NVIDIA driver.
+> 
+> As nova-core is work in progress, the default (with nouveau built) is
+> to not bind at all. Developers can make nova-core the default NVIDIA
+> driver with nouveau's DRM_NOUVEAU_BIND_GSP=N, or boot with
+> nova-core.bind_gsp=1 on the kernel command line.
 
-diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
-index ef56c18ded1b..a4607bd7ee8c 100644
---- a/drivers/gpu/drm/ttm/ttm_bo.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo.c
-@@ -909,15 +909,16 @@ void ttm_bo_unpin(struct ttm_buffer_object *bo)
- EXPORT_SYMBOL(ttm_bo_unpin);
- 
- /*
-- * Add the pipelined eviction fencesto the BO as kernel dependency and reserve new
-- * fence slots.
-+ * Add the pipelined eviction fences to the BO as kernel dependencies and
-+ * reserve new fence slots.
-  */
- static int ttm_bo_add_pipelined_eviction_fences(struct ttm_buffer_object *bo,
- 						struct ttm_resource_manager *man,
- 						bool no_wait_gpu)
- {
-+	struct dma_fence *fences[TTM_NUM_MOVE_FENCES];
- 	struct dma_fence *fence;
--	int i;
-+	int i, count = 0;
- 
- 	spin_lock(&man->eviction_lock);
- 	for (i = 0; i < TTM_NUM_MOVE_FENCES; i++) {
-@@ -931,11 +932,17 @@ static int ttm_bo_add_pipelined_eviction_fences(struct ttm_buffer_object *bo,
- 				return -EBUSY;
- 			}
- 		} else {
--			dma_resv_add_fence(bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
-+			/* The manager may replace this fence once we drop the lock. */
-+			fences[count++] = dma_fence_get(fence);
- 		}
- 	}
- 	spin_unlock(&man->eviction_lock);
- 
-+	for (i = 0; i < count; i++) {
-+		dma_resv_add_fence(bo->base.resv, fences[i], DMA_RESV_USAGE_KERNEL);
-+		dma_fence_put(fences[i]);
-+	}
-+
- 	/* TODO: this call should be removed. */
- 	return dma_resv_reserve_fences(bo->base.resv, 1);
- }
+
+I should have mentioned in v4 that we really have no business trying
+to override the users' wishes. If a barking mad distro wants to override
+"default to n", that is their prerogative. It's even crazier to have
+one's own kernel running code that tries to outwit what you configure...
+
+And now, we have ended up with a worse situation because in order to
+make nova-core bind by default, we must first locate a Nouveau option
+(!) and set it to "n".
+
+Also, the commit message (and the bind_gsp parameter description) say
+that nova-core.bind_gsp=1 alone switches the driver, but we actually
+have to set two boot args, right?
+
+     nouveau.bind_gsp=0 nova-core.bind_gsp=1
+
+(or the reverse when switching back to nouveau).
+
+Can we please go back to the old days (v4 of this series, to be exact),
+and let NOVA_CORE_BIND_GSP default to "n", with "depends on NOVA_CORE &&
+DRM_NOUVEAU" and the nova-core default set to:
+
+     !cfg!(CONFIG_DRM_NOUVEAU) || cfg!(CONFIG_NOVA_CORE_BIND_GSP)
+
+so that nova-only builds keep binding?
+
+thanks,
 -- 
-2.34.1
+John Hubbard
+
+> 
+> Signed-off-by: Dave Airlie <airlied@redhat.com>
+> ---
+>   drivers/gpu/nova-core/driver.rs    |  4 ++++
+>   drivers/gpu/nova-core/nova_core.rs | 22 ++++++++++++++++++++++
+>   2 files changed, 26 insertions(+)
+> 
+> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+> index bea1b1b0844c..89f53944597c 100644
+> --- a/drivers/gpu/nova-core/driver.rs
+> +++ b/drivers/gpu/nova-core/driver.rs
+> @@ -106,6 +106,10 @@ fn probe<'bound>(
+>           dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
+>   
+>           try_pin_init!(NovaCore {
+> +            _: {
+> +                crate::NovaCoreModule::check_bind_allowed(pdev)?;
+> +            },
+> +
+>               _: {
+>                   pdev.enable_device_mem()?;
+>                   pdev.set_master();
+> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+> index 84f777844592..f5481112d49e 100644
+> --- a/drivers/gpu/nova-core/nova_core.rs
+> +++ b/drivers/gpu/nova-core/nova_core.rs
+> @@ -4,6 +4,7 @@
+>   
+>   use kernel::{
+>       device,
+> +    device::Core,
+>       driver::Registration,
+>       pci,
+>       prelude::*,
+> @@ -68,6 +69,23 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
+>       }
+>   }
+>   
+> +impl NovaCoreModule {
+> +    /// Check whether nova-core is allowed to bind to GPUs.
+> +    ///
+> +    /// Binding is allowed by default unless nouveau is built and configured
+> +    /// to claim GSP-capable GPUs itself (DRM_NOUVEAU_BIND_GSP, default Y);
+> +    /// the `bind_gsp` module parameter can override this in both directions.
+> +    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
+> +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<Core<'_>>) -> Result {
+> +        if crate::module_parameters::bind_gsp.value() {
+> +            return Ok(());
+> +        }
+> +
+> +        dev_info!(pdev, "Not binding to GPU; (bind_gsp=0)\n");
+> +        Err(ENODEV)
+> +    }
+> +}
+> +
+>   impl InPlaceModule for NovaCoreModule {
+>       fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+>           try_pin_init!(Self {
+> @@ -97,6 +115,10 @@ fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+>               default: false,
+>               description: "Keep the GSP-RM log buffers in debugfs after their GPU is unbound",
+>           },
+> +        bind_gsp: bool {
+> +            default: !cfg!(CONFIG_DRM_NOUVEAU) || !cfg!(CONFIG_DRM_NOUVEAU_BIND_GSP),
+> +            description: "Bind to GSP-capable GPUs, making nova-core the default NVIDIA driver",
+> +        },
+>       },
+>   }
+>   
+> 
+
 
