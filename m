@@ -2,77 +2,131 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD91E606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 13:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C959606A33E
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 13:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbdtMll2
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A6YrebXA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 239D310E59C;
-	Mon,  7 Dec 2026 13:35:10 +0000 (UTC)
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
- [209.85.214.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD26710E9FE
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:35:03 +0000 (UTC)
-Received: by mail-pl1-f174.google.com with SMTP id
- d9443c01a7336-2f04fab527eso30153835ad.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:35:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796650503; x=1797255303; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=jSpTKKLMz/9/a7tObBskb76YEpArNixWrJQ51XgU+6o=;
- b=QbdtMll2oDV1luQMWy22PBet5baC8boKPvDEX9ZaGyNa5dpjWY1s0mNpu4yJEDsFWe
- w2vKM26kLDy0tD9DSaEm2nL9qMd3c7kfpfrHhwUOaPOIoSz2gOZ0T8Fx5XqKQc5VzNgY
- FlHX0o9dCis12xuVwkkm7/sUjAputWeJwPELoNQAFxtjDA4CUoPoVnozapX+uEa22LGQ
- WYzb7dA8PE0jiYWT98bp08obTI39XbDJlrTXabcBqENjyynCQ9ecyqnCM+IQJTRzqXD9
- mIpT3iGxwGWQovyvrGNWAu4bdUhaMM2YOCnls1MlwdVz1HWE8K7gKy8PVe2DBDks4DyP
- v0ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796650503; x=1797255303;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jSpTKKLMz/9/a7tObBskb76YEpArNixWrJQ51XgU+6o=;
- b=VF+FBmBu8Bl0MJVJbjZMwFNxT2tuSETATMX77M8WZPV4SiLgh/ZdMFZlpM6vChPKim
- QhJ281UjaLSiEMLlEO2+XGTxE3ftlEmO3JRH8mvot1yHz0q1qiHX0w+A1Ai5RMuJV1Jy
- AB9AVAjsrXdEtMlPLIzLHSjTg8DHg7fuqCrSJspz+DJE+om7yMsrZs/pTSK15PZGx08a
- XbM3BVCyswT1eIrFHiQsUHv2CxpLQk9Uj5QKPsbnMosJFYgxmutMV10kiP7chp20aiLA
- R9TWb8sjtbVG5EzDM8p9sXZyTP1d1ADxrvDA2O2zch+TQd/Nhz60nCv0v06XOjImkjbZ
- IyKQ==
-X-Gm-Message-State: AB4q+uHmyQ9pgpXpoSUS0EG3w1YU9Ks4WHCJ2bJYNlDsrqS1zqzG39kD
- gvnUk/a3ZT2ynHhkMZsbawCtHx9EUqDJB2b03kYsTch1TzL+aDc1JGvk
-X-Gm-Gg: AZFdTZcMoDMO8CeuziltAHkbnJ/FvIpxLv8jURfCuBvve2q9Ac9YYspMczfF0PjEVah
- gTl1RigGS8EsD3Z6HhbI/O60usnSXE1Sprbq6qR0a0Tl1mckuOzYjfrroNFpdmcNM6hAIvEnIgb
- +PgQDosttCmvQtgODLLOXlgEU+g1GvYaV4DNXQPCgSEYr46/l9I/y+JK2janQuzOJBi2I+O+MH3
- eDZdGFYfUGtuPSkCQfWACMn17QbjVgXX24AhYu0qzlXcyAPfRFlj2u96ihGsDLWEOaZTftPWgWA
- xNit8YQtaDy6iR26DT7J6WIjdTs5HwGKE1la0aLguOpwgnpCB+mH1xZODfMKOoSW81GgClG6Vpr
- Q3Yze111Hqy+JQorL5/869BbJ9FdDqGhgJAGZ3UjCkxFc0lWjr8HY8wkxt0y1oxRW78COhlRipn
- nFZNOxUALImHy2EikfsMmJn9ANsRmawUkp5+bIqBrdWghSVUQ0yFDGFgDG5KautG7c/hU5NfY7g
- UWZNuuG9D2nWF3NyryKmFO4QvlTQ80CYEZN74FSHMnUPgBOPi5qp3+ZJDo+B0bYnG8TzIkoOf39
- nRYpqbYUHObIW6r8yWu1uOM3wOpF79LAbBzXGfQ=
-X-Received: by 2002:a17:903:b8b:b0:2ed:fd82:e905 with SMTP id
- d9443c01a7336-2f1ba16eb86mr107951575ad.31.1796650503203; 
- Mon, 07 Dec 2026 05:35:03 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.65])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b791c0f1sm51307335ad.30.2026.12.07.05.35.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 05:35:02 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: dri-devel@lists.freedesktop.org, jerrysteve1101@gmail.com,
- sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v5 RESEND] drm/bridge: analogix_dp: use
- devm_phy_optional_get() for the DP PHY
-Date: Mon,  7 Dec 2026 21:34:58 +0800
-Message-ID: <20261207133458.440966-1-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-252168@kernel.org>
-References: <sashiko-outbox-252168@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D7DD410E501;
+	Mon,  7 Dec 2026 13:38:03 +0000 (UTC)
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11010008.outbound.protection.outlook.com [52.101.56.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5FA6310E9FE
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 13:37:58 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nB0lmGRGT4Ai1JbB1wvN0VgAXzsWpo+BkuoRROG7L9DDrcoiczwXL01eB1IBrCuVgqMmkQs8g9saJAN+m7JvbpqS3TNZcVzg76o+q9TpniWazHNgndwV9WY8TUIH0NOuRwBDAnch+FL3XSDuc+KWoxkLcoscJHP+KfEfwBAGzeS/xo9xV+twMbVWC1nDcBTW89cN3RMuR6bE1kPLSUOzz5xL93JTu2krYJWL4l/jsGWL36rP2XOA0G9nWwxPyePqcyN0PoR/KhRu9F9RE82I0rqWqflNAR9OLIC9Ie8XxJ26hfBIc4VeD9x+8AgYyNnbNY2CCx1t/aqJIGsAAVzLNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=42waLCYcH31p3nK2TXqGhocVWDg3Rmv8eKGwsUr8WlM=;
+ b=HZqBVnfyo7EgictC6vVivE2Jn2OvzwpU7yIpU1nWAAaLPpXn3uM+qzxuwWq2drff93ixbaZ1PodvnhPthyvUENprAdm2HaAh6wr3pqlOI9c4x6FGz2ddyK9SuXriz62/ipnyu+h9WHp0v3PcfojGvTZbS7/srYzBh0qfuGvFRiruBQh7s3mMuipx2cLoZqfXrl6PNoTJTKrnXkpJWid7q4HR9raikmuT/grLVkYaFFX3qkrB9S0dMrIrA3yDzIGGK4Ga5Qtfx4kU9fQz7UeswpXtF5MwMxO68IYsoD/hLVBC8jqD4FLmAMSLO9EJiEV5z44bB0QVRnx+o77hmeNsnA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=42waLCYcH31p3nK2TXqGhocVWDg3Rmv8eKGwsUr8WlM=;
+ b=A6YrebXA/0p7739ULa2xxwZNQL27tSJdPfqN4zMFrbVdEDt1ZsYvD4JIuPLvrVYOMlMJtABPJ/m0ixOjj1R3p5jhAzU0GGIqEeg/l+b1dh52cCaClkEEx0JxgUBMTfRf9VDLV9Nfp4ObQQqRacZGysmLDMP3od988l3MR48tses9ro8BzepAM968YWqz4WAqWC46BdNuaS/8+XkuXWEjwEOg4wiM4NZQgQvOt22krOfp4IiqFp376MdlqXQj6/uTIMeAFNVR7j26FZdhDiOkOH9dlrwVwcOtEMvR45DhckJRB6eHGv+78uOkKU0b02lO/yRC+J4IC2M0rETtd3LDsQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ DSVPR12MB999174.namprd12.prod.outlook.com (2603:10b6:8:389::5) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Mon, 7 Dec 2026 13:37:53 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 13:37:53 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Mon, 07 Dec 2026 22:33:11 +0900
+Subject: [PATCH] gpu: nova-core: gsp: cmdq: check that MCTP message fits in
+ the read area
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-cmdq-fix-v1-1-31a2e012c97b@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3eTclELdtMwK3TTj1BRLi0TzFAMjYyWg8oKiVKAw2KjoWAi/uDQ
+ pKzW5BKRfqbYWAKHZDnRsAAAA
+X-Change-ID: 20261207-cmdq-fix-f3ed98a7d023
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: JK2P305CA0012.IDNP305.PROD.OUTLOOK.COM
+ (2603:1096:180:12::17) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DSVPR12MB999174:EE_
+X-MS-Office365-Filtering-Correlation-Id: e35430fd-74a2-4164-8ff2-08df54674aee
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|10070799003|23010399003|10067099003|56012099006|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: DqWMTyqpz1QUNUyATCHdru3H7V9ICu9jgYYD+BfCVqshMvlXw2wXtdKGdtaFiMKm2umGIzwQRu5jClH/6TKFyzJbLYC+NhmkZ1sAMkQpV2y6ByeJyJ0fQ2Th1mP0m5t9rNfUTc8YlGT1PsEcgNI0eSE4xl4BziAQY921xrtFhtudCNRKCs7ELQ0+YkB2E54pTOzaUZ+FrzPyB3Jh+XAsEvKVf/Ya3GA3KvMKu+LCN5PSAY4RRwteh3WhnQtdG61j9V3Bnn9DaSVMjh+dOtHUZmfDXgaHMoJiJTCmerQSidiUymC7x7Vee/rDS+OlmDM/00QMxhA8LunzNbAfm/40OdMM2QEAItRHxpK0tFSU5DgUBUrmftx2YirqBlWMpQDPZtEWcBW/N1r9CTHboOTOTcZksEBPz1oWN9MuZ3JrfHySFarcRER47j8+Dmsve3ErVawtbWhvgRolGTm7eu8KoSJbVRDmoCDQVG9g7kWeGNpgjfNu8c/anYecOItzSBy/ediU65PhRQmgUv9JROlZ2pQKWQchbkZRIeiriESP+T6OOeLuCGxsOxHoqCtWs9GUlCfgYaxCZsCIY3C0oNcdXD1qVCFNdWhvO3HfHkIj/BMIh84NaIevxIKieU5z4Gi8tVN4bgMGx7CyHOciJI3fR8YMJXW0EbXBzQsq//6kpxs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?enE2dzdGeWFwVmVGRlVpTmlzQlN5aEdIbUFoU1JYbGV1SWRRd1hZQjExaHF0?=
+ =?utf-8?B?eUlQRFc3WUxWdHVXUC91cjNJZFdTUTd0NTVKSWtmOTE5cUF4S1BPTldtdm56?=
+ =?utf-8?B?NTdOeXlmenZxSi9TNWlQTW9MeU9hT1RUQ1pyZHFOaW14Z1RHVEVRNElQTW96?=
+ =?utf-8?B?RTBGcmo1amxOdEdJYkZ0aWIxbklBNHVua2FKUUd5aHBjaDg5UkRUeDhFcW5Z?=
+ =?utf-8?B?ZGFFS3V5dHNCV3I2UkpiKys1b0FBcjNaVEF0cjZEWVpjOXNoamNLbXEwbTNW?=
+ =?utf-8?B?Q3JlRFkxMHoyY1VVL1F3bkxiWVFYcUg5dldGTXZ2ZCtRTEZ3SHFNWFAxM3Bx?=
+ =?utf-8?B?NEI3TUQ1SU5Yc002RWxySzRxV2JzT2RLWEkyNmQ4TlU4QVZaYmRrSHBtdmgv?=
+ =?utf-8?B?dUdRcTNya0NEbTRGMmNxTFBIVjd5OWtab0MrOGNiYzZUL0ovK2trOTE2WEZI?=
+ =?utf-8?B?Z214RXI0cCtVTENZZlpiRmlFZnZnQzd0S0ExM3pPRXRld2JJT28wMDVLSE1T?=
+ =?utf-8?B?R3pJY0hHcmk1ck81ZVFza0duUjFnWnBqSjJYaVJGRkE1TWJKOElSdjgvRDdS?=
+ =?utf-8?B?Mzl2ZE1Jb0hOY2FxT0ZPVkQ4UkdaRFZTYzFxZjFvVmQrUExQWVdUaENpSHZ6?=
+ =?utf-8?B?QWw3OGZGSTJKY1hLWnNkdkF0czREWjRmMXFPdnpFeGdKYW5sUTdEMVBLaDg1?=
+ =?utf-8?B?a1B6cWc5blA0UU41TUh2anVYWEFpWXlHTVZ1NzZqN1NNQXR4c2VFTDVuaXVw?=
+ =?utf-8?B?NGdhTmRUYld5c1dKczZZTmF3eTlYQnBJTllIUFlCMnJHYzBFUHFxM2ZGT0p0?=
+ =?utf-8?B?SE9SOUV6S2s3Q1BMRndOYlMzellEZE0wT25JdXlCaFd4OEZXQ2dSbGx5V0NY?=
+ =?utf-8?B?SUtxeE1QT2UwQXhZdGg4bmV0Y0tnZXV2YWcrWkh0bWtnSTlmQ1NZZzdRS09J?=
+ =?utf-8?B?RU5qN3o4VUx5UDM2bWZ1RGlNeFNBMEg3Tk9NSTNBdEROSzMzYnV4YzFMcGtB?=
+ =?utf-8?B?VGxxRWlnWkcrcXZlOTI0TlYzdHlqOE1qZDNUT2xtRHpCWWpMeU8zTUFrRXFm?=
+ =?utf-8?B?ZHdNaVFKTGdiT29Jc2pKVFA5R3pwYUpzdkpod2NZQ2YrVmZzdm5CQTFXaVF2?=
+ =?utf-8?B?RUgydUpQKzcxdWowTk5EZUd1K2hDL2tuclBScEdsRTkvL3llVkhHd1E2MVVs?=
+ =?utf-8?B?VU94eHlMWC9ZVUlNNCs4enlwY0RaSEI0Y2pKSFVLVlBjVjZQSU96N1dOME50?=
+ =?utf-8?B?Qi93WHBwc1F4WDZGMG9IVjE0UWVXcGR2ZEY0MFJ3N1NEY1pPWDZmcnZHMTJC?=
+ =?utf-8?B?Q1NBK2dYaDg2aFE1aFlrS2gxTDV4MmRNTjJDczdOQnZVMnY2MmZITTY3OUNz?=
+ =?utf-8?B?M0xsbkgwbUgxaXhtWWlPZTJBMzJ1OFRZSTlaa3VUSHoxSlVkYTA3U1ptaTgw?=
+ =?utf-8?B?cmhISDFUaEJyYmcrVWJQVFpPYncwSHRiWkl0UzBYTlphN3RtZTdKWCtSaGtm?=
+ =?utf-8?B?YkoxR0RSZ0ZHY28zZ2pNcXZYK0RmS0VMdmd6S0l5clE0ZWFsSFBZR0ZLTTRi?=
+ =?utf-8?B?akx2Y3lUY3ZXekNRSFBvU2M4K3JPYWVKSjkvYVVwYjZHYWg4MnFKcGxQKzlr?=
+ =?utf-8?B?dlJBWDJzUkZMcnNZWkFCdjJVc0RBelhmUGNWRW9HMVljT0p5bzYwQyt0Visr?=
+ =?utf-8?B?MEk3Uy83ZHFZTytYeFRRMG5Telg1aTVsQ1pHYzBCZXhsZVJUUDNyYWg0RlpP?=
+ =?utf-8?B?dDVCcEtJM3hzV2FOYUMzTkR1Vm0vcHRURExFaUxvWERlRkFhMHVnTlcwU1Bv?=
+ =?utf-8?B?TlIxUGFZTFIveW83QmVic2srSGRkUHVHS2FNVGtNc3Zia0tBQ0dzdHpCQ1Vw?=
+ =?utf-8?B?TU9zL2VrUm8xNW03aWoyWlJMSU1yNmYwNDZXM0NJK2ltbjBCOHQ4dXgxaGpq?=
+ =?utf-8?B?MUlhTUVIclc2NGk5YVdXUUh6QzZkZXVtTFNoZTEzaU4yaFhPS2VJSjVBS0dl?=
+ =?utf-8?B?Z29QcHc5V0RjNCt1ZzVockdnd1FPM2VLRVFBQThOUFFtUGdoVzQ4OHFTMTlN?=
+ =?utf-8?B?ekhNd1kwWEdxTzd0d0p0eFFTUWgxczl6SUlNMk4rbG9hVVlST3VWcmlzZmtq?=
+ =?utf-8?B?ZEY3dzVEWUwzYjdSM1gxMHhKYWUrMGk2L005STJUZW1SVFlWWE9uMDIyanB5?=
+ =?utf-8?B?eEhhS09QVnBpTHI3aS9PMlRZNmM3OGRueENGT2d5OGJXVTJYamVrUGVFNThj?=
+ =?utf-8?B?ejhkbTFrWEQrNFkxRnBtcVVQZE9yd0ZNNjhuWE1EL2lwYXQ1ZGhTQTF4Z3Y3?=
+ =?utf-8?B?ZGVDMzF6aGFIT21LM1dLNHkwTmhrbzJVSDlZVi8yMGl3eDhTSVl0RWhQYUZH?=
+ =?utf-8?Q?rQ/94JLfRQG7gDjYmc/6pMf6jNBFNe5YJxCJkUqbgWOyg?=
+X-MS-Exchange-AntiSpam-MessageData-1: RrsKMcIS0C6/Aw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e35430fd-74a2-4164-8ff2-08df54674aee
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:37:52.9885 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M9d+fy6exTfkrUXReIgP8v8/eeeT5T38jfph+KBqj11RHfxafm8h2etpxq61S2xrAwdrnGyProvIx3gazEiQtQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999174
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,41 +138,84 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sashiko,
+Currently, `wait_for_msg()` only checks that `header.message_len()` fits
+in the read area, not `header.element_len()` (the declared MCTP payload
+length). If `element_len()` is larger than the slots available to read,
+`consume_element()` advances `cpu_read_ptr` past the GSP write pointer.
 
-thanks for the review.
+So, check that `header.element_len()` fits in the read area and return
+`EIO` if it doesn't.
 
-> Is this comment and the commit message accurate in stating that only
-> RK3399 uses the built-in PHY and that the other supported Rockchip
-> variants describe a separate PHY?
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+Check that the MCTP message's declared length actually fits in the read
+area from GSP. If it doesn't (something is wrong), also advancing the
+read ptr past the write pointer is not good.
 
-It is. Note that commit 2ebbeea89df4 ("drm/rockchip: analogix_dp: Add
-support for RK3568") only adds driver-side support (the chip data and
-the optional avdd-0v9/avdd-1v8 supplies); it does not add the RK3568
-eDP node to DT. The DT node comes with the eDP PHY series:
+This is based on drm-rust-next with [1] and [2] applied.
 
-https://lore.kernel.org/linux-rockchip/20261114083339.600986-4-damon.ding@rock-chips.com/
+[1]: https://lore.kernel.org/all/20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com/
+[2]: https://lore.kernel.org/all/20261204-r000-followups-v1-0-17164ae87e31@nvidia.com/
+---
+ drivers/gpu/nova-core/gsp/cmdq.rs | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-and it describes the separate Naneng eDP PHY:
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index f526558d4d59..fb84f4fd8953 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -626,6 +626,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+         }
+         .map(|(slice_1, slice_2)| (slice_1.as_flattened(), slice_2.as_flattened()))?;
+ 
++        let avail_bytes = slice_1.len() + slice_2.len();
++
+         // Extract the `QueueElementHeader`.
+         let (header, slice_1) = QueueElementHeader::ref_from_prefix(slice_1).map_err(|_| EIO)?;
+ 
+@@ -633,14 +635,21 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
+             dev_err!(&self.dev, "GSP receive: bad queue element header\n");
+         })?;
+ 
++        // Check that the declared MCTP payload length actually fits in the
++        // slots available to read. Otherwise advancing the read pointer by
++        // `header.element_count()` could move it past the GSP write pointer.
++        if header.element_len() > avail_bytes {
++            dev_err!(
++                &self.dev,
++                "GSP receive: read area ({} bytes) shorter than element ({} bytes)\n",
++                avail_bytes,
++                header.element_len(),
++            );
++            return Err(EIO);
++        }
++
+         // Cut the message slices down to the length that the queue element header declares.
+-        let contents =
+-            trim_message_slice((slice_1, slice_2), header.message_len()).inspect_err(|_| {
+-                dev_err!(
+-                    &self.dev,
+-                    "GSP receive: read area shorter than the message\n"
+-                );
+-            })?;
++        let contents = trim_message_slice((slice_1, slice_2), header.message_len())?;
+ 
+         Ok(GspMessage { header, contents })
+     }
 
-	edp: edp@fe0c0000 {
-		...
-		phys = <&edp_phy>;
-		phy-names = "dp";
-		...
-	};
+---
+base-commit: 874b607ce661dd086197c851cbb81f75fb16c4c3
+change-id: 20261207-cmdq-fix-f3ed98a7d023
 
-So RK3568 is not another variant using a built-in PHY: it uses the
-separate PHY exactly like RK3288, RK3576 and RK3588. RK3399 therefore
-remains the only supported Rockchip variant whose eDP node has no
-separate PHY, and the comment and commit message stay correct.
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
-Thanks,
-Jun
