@@ -2,44 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69721606A31C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5843C606A32F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:45:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlxYz/GU
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=acDvAaRF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5AD010F6C9;
-	Mon,  7 Dec 2026 21:44:07 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4BF3B10F6B4
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:44:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 731D8612A0;
- Mon,  7 Dec 2026 21:44:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC6A1F0093B;
- Mon,  7 Dec 2026 21:44:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796679840;
- bh=21osHmgM7NxPWNDbR2RDGUTPQ7OwTzUJnzdZzW8y8Yg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=TlxYz/GUF6f84vGXB7W5eyFgUV73vBLWoEhqYBnTct6QWfO19rpn78puYZNTQMCZS
- /qUwIUzXscwB/tXIV3wkzIIOJTmBYijRsZtwmPuu+8hllA3Uhtyh5J/vnMVsSGGBbG
- x+tPHCasdLyXdBS0uhitpWJUinCpOscdBneQ2SXXWena+HlQ85nuTEeq1c6HnTy7Fh
- OJTP3ZCvwbwuLaMjqMiF+81I5LNlANDVB68muir6QDZV9CuZLXxrz5vYEm3i2S1mx1
- NQWTB1/PWrYnctG1IZgnge1+0XA4R0/YBEZYTBeid1joaIfe2cuXnBearUMtivVPD0
- dga6RBogIK7zw==
-Message-ID: <sashiko-outbox-255200@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 33/33] iommu: remove iova_to_phys from domain_ops and
- io_pgtable_ops
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-34-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-34-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:43:59 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id B0B3610F6B9;
+	Mon,  7 Dec 2026 21:45:22 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010023.outbound.protection.outlook.com [52.101.61.23])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D80A510F6B4;
+ Mon,  7 Dec 2026 21:45:15 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c6H/N1sUyQM7lZ/5q/WkLT1ImzFYCms1uMYo3DiZTiWHNbq6BfwJw4dTi0/rtZyFWGL6xlGMBmu4H70QP+UwFzW5A/+MIE73nWfrr9Q7A60jHRWGjYKZe8aG20ijssFdpp//KOKxlOrYINoMhFDhIsHkK6JNpalQ4Vsy4gKO17z8qbzlfrPfXq+s3uQzL7jEIrmqwdh3D7Bd00OPoEjLyLuDpZw584vqTfdVyetjoaTwTAN4zNXcT+trDN/jkjZgZizwD9DT2QUUuZQqaGWx0WaXrkHmDTKQhIFKeoe/5lEvFrUEueblBg2Gz9rsxROEaAY9/t/neQB2GkRRU5BGGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/JiNhGkQLwWQzTrRM00YrGxtl6q+J1ZrwTQovKOv0qE=;
+ b=HRhOAYC/6Kt0LguE/zezPf1SOZV18NwtEOW3BAZ8Jwx7Gu3Hhuf3gJX/Hk6MCZNNqt4BI5tToYj9CwIAZbK6CBHaKGtR4yFgl15WyfBkOY+LZwpNZP0oX/h8yVz2rRTmuFDDQjr3YX6SJXRbNxM/QdCK8DSQLXHnlZW6I7HLfR3vaGqyzeBbT8/TaNLLGuKrJ83Omkqj5v0ZzqmbORatUmjkYRPgwhUvEneKtrasqUy3yCsUXnCDUCDqb1Jfo5tONWpIQe1X3HmNTeTaFWD2LPMM8fsyMg/Dx1uy4d4R9h4frD2cleyAIglgHcmHGiQ0XvBaws+wCtIK7d9/hZ+vcA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/JiNhGkQLwWQzTrRM00YrGxtl6q+J1ZrwTQovKOv0qE=;
+ b=acDvAaRFgrVSY84KqbSEfha5quxQYjOzmq5Xnvp8nlx+mkMkZcoK+nEacxx/0eya51cIWt8YR3PUgXzM35Xs7QaDmYsXeaCkaYSEn2ybZlfhNXb2gfonYCPTDo0YK3GG/ef0FFKWTUt3EkPS3JF0WUNg5rnV4t5Pea9og7DaPZU=
+Received: from PH7PR03CA0001.namprd03.prod.outlook.com (2603:10b6:510:339::26)
+ by DS0PR12MB9398.namprd12.prod.outlook.com (2603:10b6:8:1b3::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:45:09 +0000
+Received: from SJ1PEPF000026CA.namprd04.prod.outlook.com
+ (2603:10b6:510:339:cafe::5b) by PH7PR03CA0001.outlook.office365.com
+ (2603:10b6:510:339::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 21:45:09 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ SJ1PEPF000026CA.mail.protection.outlook.com (10.167.244.107) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 21:45:09 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 15:45:06 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 15:45:06 -0600
+Received: from box-0 (10.180.168.240) by satlexmb07.amd.com (10.181.42.216)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Mon, 7 Dec 2026 15:45:06 -0600
+Date: Mon, 7 Dec 2026 16:45:04 -0500
+From: Ivan Lipski <ivan.lipski@amd.com>
+To: Julian Braha <julianbraha@gmail.com>
+CC: <harry.wentland@amd.com>, <sunpeng.li@amd.com>, <siqueira@igalia.com>,
+ <alexander.deucher@amd.com>, <christian.koenig@amd.com>, <airlied@gmail.com>, 
+ <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>,
+ <amd-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH] drm/amd/display: cleanup dead link_hwss_hpo_frl.c
+Message-ID: <axco4KMnTBy5gnHd@box-0>
+References: <20261204231327.2982965-1-julianbraha@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261204231327.2982965-1-julianbraha@gmail.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000026CA:EE_|DS0PR12MB9398:EE_
+X-MS-Office365-Filtering-Correlation-Id: 78e332e0-ac6e-4d05-189e-08df54ab5d81
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|18002099003|22082099003|10067099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261022115727099003|261022105027099003|261021123027099003|261022075727099003|261022113327099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: Bc9/bt5bFFOiurUZC2Zzo6+kiKOsGep/Yr6HdQkLL8/7WKGwPqKStz21BBr0zIHK/xlf1Eswai8xcVS8/vuwDWP42n3vEW7e9mIwTIhaU47dLNywzUdD2VprIZwV+BfsoH7tMrabF/IBztZZs4Lj9Z2VPV2lygVO+NLI5KW7QviRL8vEcSemSrnrkWxsq+P9dqRS+8OAtBicYolBy0BDi/ZMTOFWDDQ5cFsVpXZ43igfmr8ytjpiAo8+etrt2o/uQMMJcs+KBnELRHquNNEcLriaqS9kobf5DZ8ChNFegEDwidbV8K8BCM0dEWgwBTV+KfovWp/CNv5zMYnUuZIjXSZPZvQyAmsCOsR3cm+p5CUA/St0bCyQWeXu/HuannWmk/WQrenuqQC3Wg5injj/cHOmjvxwF9IOpNq2jZuPmZ9S8SqDJs49V3uOSRuKG/fI7XjehL9FAkJlC6Ywt/TsEZRlH3HqrsBeFwzg5rZgcc1g6AOb9dnyDOBpdRzZIgqOlYm1gXRpA4WAuGxTHgVRRe6NWAJVj+dbIhZMB+g8XWt2oXbPrIyeqLuDvKCvKLwFAfOf56gnMdoJYwtzl40SS11fyaA1ytnsK15uoPZgYGML411G75OmRvB7YplUWjo60kE5QGSYWhL71oa87wPGZvEPmzKtmEvFNC69HmNkditKpzW3C8FHZewvDQ3DTQPT//Tqr8kvsOZ5XKWxSyhbRw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261022115727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261022113327099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: zsRfOhRoJvqjHeGqcaS3xH9xjJdR1mLZP79Xrw6hdW2xtWsAWEI58lcKylFjmZWSvWdoqqZA7j1/7poeZAe7oVEqYFL8fRySIFKLJONJf4QMUOqBn2ZuKeDvKOpNVya6NjQ3R52o9R+U/muajt1kvUJy8rcsXJAE5ff2rqFOdpCnDx1rR8wdQdN+aWuY3Xb0Y5COH6zB8fsF8UIMQYtCHggHc5pnnqa+2nWd2MC5uA016ZQdgcdjV6JpWMmjiEVhc/qXA9VkTRrqbWD8kiDjCsoQmDMEA385i/egC7XqwDf1ba2ATuvMrmRW9IHOa2a8GrW6pflCZEEEXoebwGQMoVbip4kQNHs7/dBoIc0qaPEr9XKTUUbm6R0h9ugMYoG5RPTHNtXyIrBf0+SxsPJKt+olDlMjspfcH+PNomeKFtwbgiQvMPoQOwfe6pueAHtf
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:45:09.4060 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 78e332e0-ac6e-4d05-189e-08df54ab5d81
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026CA.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9398
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,122 +111,107 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu: 32-bit size_t truncation in generic_pt
-  iova_to_phys_length()
---
-
-commit eac7c3c66e751d399c0a08a8e6a513d87e8d34f4
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-
-iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-
-This commit removes the deprecated iova_to_phys callback from struct
-iommu_domain_ops and struct io_pgtable_ops, drops the legacy fallback
-path in iommu_iova_to_phys_length(), and removes the per-format
-DOMAIN_NS(iova_to_phys) wrapper from generic_pt.
-
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index 1d3570a773284..2f2a8b39c5902 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-
-[ ... ]
-
-> @@ -2609,37 +2610,22 @@ phys_addr_t iommu_iova_to_phys_length(struct iomm=
-u_domain *domain,
->  		return iova;
->  	}
-> =20
-> -	if (domain->ops->iova_to_phys_length) {
-> -		size_t raw_len =3D 0;
+On Fri, Dec 04, 2026 at 11:13:27PM +0000, Julian Braha wrote:
+> The link_hwss_hpo_frl.c file in drivers/gpu/drm/amd/display/dc/link/ has
+> always been dead code, since it was created with:
+> commit fd2492667680 ("drm/amd/display: move link_hwss to link folder and
+> break down to files").
+> 
+> Commit bc33f5e5f05b ("drm/amd/display: create accessories, hwss and
+> protocols sub folders in link") deleted the header link_hwss_hpo_frl.h but
+> seemed to miss this link_hwss_hpo_frl.c file, when creating hwss/. 
+> 
+> Later, commit cbb8e2044b9e ("drm/amd/display: Add DC link support for
+> FRL") created a copy of link_hwss_hpo_frl.c in hwss/ which is not dead.
+> 
+> drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c is not referenced
+> by any Makefile, and is not included as a header.
+> 
+> Let's clean up this dead code.
+> 
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+> ---
+>  .../amd/display/dc/link/link_hwss_hpo_frl.c   | 62 -------------------
+>  1 file changed, 62 deletions(-)
+>  delete mode 100644 drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
+> 
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c b/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
+> deleted file mode 100644
+> index 4b5eccd994c4..000000000000
+> --- a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
+> +++ /dev/null
+> @@ -1,62 +0,0 @@
+> -/*
+> - * Copyright 2022 Advanced Micro Devices, Inc.
+> - *
+> - * Permission is hereby granted, free of charge, to any person obtaining a
+> - * copy of this software and associated documentation files (the "Software"),
+> - * to deal in the Software without restriction, including without limitation
+> - * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+> - * and/or sell copies of the Software, and to permit persons to whom the
+> - * Software is furnished to do so, subject to the following conditions:
+> - *
+> - * The above copyright notice and this permission notice shall be included in
+> - * all copies or substantial portions of the Software.
+> - *
+> - * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> - * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> - * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+> - * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
+> - * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+> - * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+> - * OTHER DEALINGS IN THE SOFTWARE.
+> - *
+> - * Authors: AMD
+> - *
+> - */
+> -#include "link_hwss_hpo_frl.h"
+> -#include "core_types.h"
+> -#include "virtual/virtual_link_hwss.h"
 > -
-> -		phys =3D domain->ops->iova_to_phys_length(domain, iova,
-> -							last_iova,
-> -							mapped_length ? &raw_len :
-> -								NULL);
-> -		if (phys =3D=3D PHYS_ADDR_MAX)
-> -			return PHYS_ADDR_MAX;
-> -		if (!mapped_length)
-> -			return phys;
-> -		/*
-> -		 * Commit the length only after success: the callback may
-> -		 * have written a non-zero length before failing, the
-> -		 * public interface guarantees *mapped_length is 0 on
-> -		 * failure.
-> -		 */
-> -		len =3D raw_len;
-> -	} else if (domain->ops->iova_to_phys) {
-> -		/* Legacy drivers can only translate a single entry */
-> -		phys =3D domain->ops->iova_to_phys(domain, iova);
-> -		if (!phys)
-> -			return PHYS_ADDR_MAX;
-> -		len =3D PAGE_SIZE;
-> -		if (mapped_length)
-> -			*mapped_length =3D len;
-> -		else
-> -			return phys;
-> -	} else {
-> +	if (!domain->ops->iova_to_phys_length)
->  		return PHYS_ADDR_MAX;
-> -	}
-> +
-> +	phys =3D domain->ops->iova_to_phys_length(domain, iova, last_iova,
-> +						mapped_length ? &raw_len : NULL);
-> +	if (phys =3D=3D PHYS_ADDR_MAX)
-> +		return PHYS_ADDR_MAX;
-> +	if (!mapped_length)
-> +		return phys;
-> +	/*
-> +	 * Commit the length only after success: the callback may
-> +	 * have written a non-zero length before failing, the
-> +	 * public interface guarantees *mapped_length is 0 on
-> +	 * failure.
-> +	 */
-> +	len =3D raw_len;
-> =20
->  	if (WARN_ON_ONCE(!len))
->  		return PHYS_ADDR_MAX;
-
-[Severity: Medium]
-Can DOMAIN_NS(iova_to_phys_length)() truncate a 4 GiB contiguous mapping
-to 0 on 32-bit kernels?
-
-On 32-bit kernels using a generic_pt format with a 64-bit pt_vaddr_t
-(such as vtdss, x86_64, amdv1, or bcm2712), a 4 GiB physically
-contiguous mapping starting at iova 0 advances data.seg_end to
-0x100000000ULL:
-
-drivers/iommu/generic_pt/iommu_pt.h:DOMAIN_NS(iova_to_phys_length)() {
-	...
-	if (mapped_length) {
-		size_t maxlen =3D iommu_iova_range_len(iova, last_iova);
-
-		*mapped_length =3D min_t(size_t, (size_t)(data.seg_end - iova),
-				       maxlen);
-	}
-	...
-}
-
-Casting (data.seg_end - iova) to 32-bit size_t before clamping truncates
-0x100000000ULL to 0.  iommu_iova_to_phys_length() then hits
-WARN_ON_ONCE(!len) and returns PHYS_ADDR_MAX, causing vfio_unmap_unpin()
-to skip the first page, leaving a stale DMA mapping and leaking memory.
-
-Comparing in pt_vaddr_t via min_t(pt_vaddr_t, data.seg_end - iova,
-maxlen) would preserve the saturation to maxlen.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D33
+> -static void setup_hpo_frl_stream_attribute(struct pipe_ctx *pipe_ctx)
+> -{
+> -	struct hpo_frl_stream_encoder *stream_enc = pipe_ctx->stream_res.hpo_frl_stream_enc;
+> -	struct dc_stream_state *stream = pipe_ctx->stream;
+> -	struct pipe_ctx *odm_pipe;
+> -	int odm_combine_num_segments = 1;
+> -
+> -	/* get number of ODM combine input segments */
+> -	for (odm_pipe = pipe_ctx->next_odm_pipe; odm_pipe; odm_pipe = odm_pipe->next_odm_pipe)
+> -		odm_combine_num_segments++;
+> -
+> -	stream_enc->funcs->hdmi_frl_set_stream_attribute(
+> -			stream_enc,
+> -			&stream->timing,
+> -			&stream->link->frl_link_settings.borrow_params,
+> -			odm_combine_num_segments);
+> -}
+> -
+> -static const struct link_hwss hpo_frl_link_hwss = {
+> -	.setup_stream_encoder = virtual_setup_stream_encoder,
+> -	.reset_stream_encoder = virtual_reset_stream_encoder,
+> -	.setup_stream_attribute = setup_hpo_frl_stream_attribute,
+> -};
+> -
+> -bool can_use_hpo_frl_link_hwss(const struct dc_link *link,
+> -		const struct link_resource *link_res)
+> -{
+> -	return link_res->hpo_frl_link_enc != NULL;
+> -}
+> -
+> -const struct link_hwss *get_hpo_frl_link_hwss(void)
+> -{
+> -	return &hpo_frl_link_hwss;
+> -}
+> -- 
+> 2.56.1
+> 
