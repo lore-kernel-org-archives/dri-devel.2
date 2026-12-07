@@ -2,20 +2,20 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B4560A2608
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB3D606A689
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XLmUD8Fb
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=kDJBmOcW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5719110F22E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C241F10F234;
 	Mon,  7 Dec 2026 11:01:59 +0000 (UTC)
-Received: from mail-m128125.netease.com (mail-m128125.netease.com
- [103.209.128.125])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 99B6410F22E
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:49 +0000 (UTC)
+Received: from mail-m16023652176.xmail.ntesmail.com
+ (mail-m16023652176.xmail.ntesmail.com [160.236.52.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 09D9C10E80E
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:41 +0000 (UTC)
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 70006f031;
- Mon, 7 Dec 2026 19:01:45 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 70006eed6;
+ Mon, 7 Dec 2026 19:01:37 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -36,27 +36,27 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 13/21] drm/bridge: analogix_dp: Skip native HPD interrupt
- ops for GPIO HPD
-Date: Mon,  7 Dec 2026 19:01:04 +0800
-Message-Id: <20261207110112.2487420-14-damon.ding@rock-chips.com>
+ Damon Ding <damon.ding@rock-chips.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v9 07/21] drm/bridge: analogix_dp: Check all negative return
+ values for &analogix_dp_device.irq
+Date: Mon,  7 Dec 2026 19:00:58 +0800
+Message-Id: <20261207110112.2487420-8-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502ab58b03a8kunm797fa635245f2c
+X-HM-Tid: 0aa2502a960803a8kunm797fa635245ef1
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTU0ZVk5PTUseTEIaSUlPS1YVFA
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9IVkseTh9JSU5IS0pCQ1YVFA
  kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
  pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=XLmUD8Fb3Z8FI0F0B2BVnJ38+CRd0oL/aysA5UbtWA+mdX904Ku3dLigR3kQuic0HpSkiNVvKgT5Xr8sUUhpt4mYvt+2YfR5sLJX/SYwFLbbxcCy+H25E4SN1VbkENkSYpsEV2az6z5mGsfVH5bn7YPTYFewY0twEW/rt4e7IVU=;
+ b=kDJBmOcWNQAZSnUMLuB6Wl/7zOVevYRMQ5AisnyUVVD6Rddd53vAUf45W4gFXMaJDuOjZJpPBLeio00xLtuaRGwmqD3F3inMj/JcHRzLYpvG6t8cJ1DcmQJXQLITsgiyjxYJt/9hbaksOI+LqFzZcxbg/o9BrwNNyVTXRub3eOs=;
  c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=a2vsnJaOT2jFPuNhX+TIeq413D8xy3nuSm7tB3KC3tk=;
+ bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,74 +77,64 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GPIO HPD does not rely on DP controller internal native HPD interrupts.
-Skip native HPD register manipulations to avoid irrelevant operations.
+Currently only -ENXIO is checked for dp->irq from gpiod_to_irq(),
+which ignores other possible error codes like -EPROBE_DEFER, -ENOENT.
 
-Move the hpd_gpiod guard to its caller so the helper operates purely on
-the given bitmask, and mute all native HPD interrupts for GPIO mode.
+Check for any negative value instead, and propagate the actual error
+code rather than hardcoding -ENODEV.
 
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/20260804083307.84ECA1F000E9@smtp.kernel.org/
 Tested-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v2:
-- Adapt to the newly added IRQF_ONESHOT related commit and expand the
-  commit msg.
-
-Changes in v3:
-- Reorganize the branch layout for hpd_gpiod check.
-- Simplify the commit msg.
-
 Changes in v4:
 - Add Tested-by tag.
+
+Changes in v5:
+- Change the type of &analogix_dp_device.irq from unsigned int to int
+  to fix the dead dp->irq < 0 check, which broke the probe deferral
+  for the HPD GPIO. (Sashiko)
 
 Changes in v6:
 - Add Tested-by tag.
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 +-
- drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c  | 7 ++++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 4 ++--
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index f2ffa30e335f..af855f33cf6f 100644
+index 3ab1cf6b51d1..749d63e55d2a 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -720,7 +720,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- 	bool hpd_detected;
+@@ -1514,9 +1514,9 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 		irq_flags = IRQF_NO_AUTOEN;
+ 	}
  
- 	irq_type = analogix_dp_get_irq_type(dp);
--	if (irq_type)
-+	if (!dp->hpd_gpiod && irq_type)
- 		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
+-	if (dp->irq == -ENXIO) {
++	if (dp->irq < 0) {
+ 		dev_err(&pdev->dev, "failed to get irq\n");
+-		return ERR_PTR(-ENODEV);
++		return ERR_PTR(dp->irq);
+ 	}
  
- 	if (!dp->hpd_gpiod && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index 3b7847c2581a..2faeaa835397 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -193,6 +193,11 @@ void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
- 	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_2);
- 	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_3);
+ 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index dc189f0b7a19..cc3466304531 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -159,7 +159,7 @@ struct analogix_dp_device {
+ 	struct drm_bridge	bridge;
+ 	struct drm_dp_aux	aux;
+ 	struct clk		*clock;
+-	unsigned int		irq;
++	int			irq;
+ 	void __iomem		*reg_base;
  
-+	if (dp->hpd_gpiod) {
-+		analogix_dp_mute_hpd_interrupt(dp, HPD_IRQ_ALL);
-+		return;
-+	}
-+
- 	/*
- 	 * Either HOTPLUG_CHG interrupt or PLUG + HPD_LOST interrupt
- 	 * pair can be used to implement hotplug detection.
-@@ -415,7 +420,7 @@ void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq
- {
- 	u32 reg;
- 
--	if (dp->hpd_gpiod || !irq_type)
-+	if (!irq_type)
- 		return;
- 
- 	reg = analogix_dp_irq_type_to_common_int_sta4(irq_type);
+ 	struct video_info	video_info;
 -- 
 2.34.1
 
