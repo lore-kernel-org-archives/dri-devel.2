@@ -2,43 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CA7606A33C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90A9606A322
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTRCABzt
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SBLZCmvm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E9FB610F335;
-	Mon,  7 Dec 2026 12:48:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE38C10F335
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9556F41F33;
- Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672B81F0093B;
- Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796647690;
- bh=FQ47YZ0CKbqf4UDUvL0bE6NK2GIxtWCMRTUiCZLd8UE=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=MTRCABzt8fVtfE/ecshLwT8zCPk7JweSHe4aGx7KjAlQI7datiGGmznXQo/umTdoD
- E77SJn3vLKGZBeWEiRkTKzIDBBd8qcD48lUL1xsODE/BQ2K0st6GtrTjgaKedVEpAJ
- /OKQGvAesC89TPaQ6Kd610qT3iaYkaLaiqnivOjynfrab47ObmFwWyme0HoTuXI+nO
- 67vreh1o+wFWZAKw6BJ55GZuyXUZy1E5VIhdbm6JJd/0U2bbPfCtHKeCXHqZAgaKpy
- toSy8FPT19p+PdTYVt0FxaJ0ZCxRpqu68xVwjoAD8Ld6LRgy3/rliKymjXz20H/FUv
- /BK+NuQtL0Evg==
-Message-ID: <sashiko-outbox-254050@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 18/21] drm/bridge: analogix_dp: Declare
- DRM_BRIDGE_OP_HPD for hotplug reporting
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207110112.2487420-19-damon.ding@rock-chips.com>
-References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
- <20261207110112.2487420-19-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:48:09 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2020910F33B;
+	Mon,  7 Dec 2026 12:49:15 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4314710F33B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=6sgqBPqfqsbihuCUZXhzVG648XgtJ3hUO7kgYZWrvmE=; t=1796647748; x=2112007748; 
+ b=SBLZCmvm6VS15QoyfKWYnTg+hfASQHXCNzpXUyCO7L+YP8qNftfi1qVTsVFxORX/czvc6EDing4
+ AX4VGMzYMweIhqlAj4xhFF2RgL8mgnRezX9yUo75bw4AxVLnYBeHD15X/2ketj+oSeNo/O7J6Kgs9
+ Zm3hVkrQPalhIltleFzU2OFmSjx1rY1HjiQaoosusHDjm+PQzqkCHU86RdMBH576fHIrTI96LINRv
+ Q3Xxbc6ZcVkRhMal8mc0dSmNPxPMKop/ZkMT52A4uRCcJkCrXYKGQzn9sXPdefSbYTawE/h9ObG0n
+ 81sN/nQQKLkgBnWx6WQn/zXqxXKpzq6PX2Eg==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xaY9N-000000032Oo-1orD; Mon, 07 Dec 2026 13:49:01 +0100
+Message-ID: <dec331d0-b893-4be8-acdb-a80abf72ba0c@igalia.com>
+Date: Mon, 7 Dec 2026 12:49:00 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] drm/sched: Preserve entity->rq when no schedulers are
+ ready
+To: Li Sheng <wirsbf@gmail.com>, Philipp Stanner <phasta@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261207112959.1981265-1-wirsbf@gmail.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261207112959.1981265-1-wirsbf@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,171 +57,132 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/bridge: analogix_dp: empty hpd_disable() leaves IRQ active
-  on suspend
-- [Medium] drm/bridge: analogix_dp: no-op hpd_enable()/hpd_disable()
-  keep IRQ/PM active
-- [Low] drm/bridge: analogix_dp: race writing bridge->ops in
-  analogix_dp_bind()
---
 
-commit 0b5786929a727ea1b52959d56b9b47381c82a458
-Author: Damon Ding <damon.ding@rock-chips.com>
+On 07/12/2026 11:29, Li Sheng wrote:
+> Commit 6d602e031103 ("drm/sched: move calling
+> drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
+> drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
+> Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
+> initialization and checks") also removed the !entity->rq checks from
+> drm_sched_entity_kill(), drm_sched_entity_flush(), and
+> drm_sched_job_init() under the assumption that entity->rq can never be
+> NULL once an entity is initialized.
+> 
+> However, when drm_sched_entity_select_rq() is called and all
+> schedulers in entity->sched_list have !sched->ready (for example when
+> amdgpu marks rings not ready during reset or teardown),
+> drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
+> overwrites entity->rq with NULL. Immediately afterwards,
+> drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
+> drm_sched_entity_push_job(), drm_sched_entity_kill(),
+> drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
+> entity->rq is non-NULL.
+> 
+> Keep the existing entity->rq (and entity->sched_list) when
+> drm_sched_pick_best() returns NULL, preserving the entity->rq != NULL
+> invariant and ensuring that a pending single-scheduler switch via
+> drm_sched_entity_modify_sched() can still take effect once the target
+> scheduler becomes ready.
+> 
+> Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
+> Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+> Changes in v4:
+> - Simplify drm_sched_entity_select_rq() as suggested by Tvrtko: drop the
+>    fallback loop and only update entity->rq and clear entity->sched_list
+>    when rq is non-NULL.
+> 
+> Changes in v3:
+> - Guard drm_sched_rq_remove_entity() against a NULL entity->rq and scan
+>    all entries in entity->sched_list for a valid fallback.
+> 
+> Changes in v2:
+> - Add Fixes: 6d602e031103 ("drm/sched: move calling
+>    drm_sched_entity_select_rq") for older stable trees.
+> - Drop the drm_sched_job_init() kernel-doc removal so the fix
+>    backports cleanly to stable kernels that still return -ENOENT.
+> 
+>   drivers/gpu/drm/scheduler/sched_entity.c | 14 ++++++++------
+>   1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+> index 03e68b410..326f6a4cd 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -596,13 +596,15 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+>   
+>   	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+>   	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+> -	if (rq != entity->rq) {
+> -		drm_sched_rq_remove_entity(entity->rq, entity);
+> -		entity->rq = rq;
+> -	}
+> +	if (rq) {
+> +		if (rq != entity->rq) {
+> +			drm_sched_rq_remove_entity(entity->rq, entity);
+> +			entity->rq = rq;
+> +		}
+>   
+> -	if (entity->num_sched_list == 1)
+> -		entity->sched_list = NULL;
+> +		if (entity->num_sched_list == 1)
+> +			entity->sched_list = NULL;
+> +	}
+>   
+>   	spin_unlock(&entity->lock);
+>   }
 
-drm/bridge: analogix_dp: Declare DRM_BRIDGE_OP_HPD for hotplug reporting
+I think this is fine.
 
-This commit advertises DRM_BRIDGE_OP_HPD on platforms that support
-hotplug detection, adds hpd_enable and hpd_disable bridge callbacks, and
-reports hotplug events via drm_bridge_hpd_notify() from the IRQ thread.
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
-/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index 6db2bb97ad1ca..a9112c6884413 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+Sashiko has a complaint but I don't think it is a realistic one. It said 
+this:
 
-[ ... ]
-
-> @@ -1284,6 +1286,14 @@ static void analogix_dp_bridge_atomic_post_disable=
-(struct drm_bridge *bridge,
->  		DRM_ERROR("Failed to enable psr (%d)\n", ret);
->  }
-> =20
-> +static void analogix_dp_bridge_hpd_enable(struct drm_bridge *bridge)
-> +{
-> +}
-> +
-> +static void analogix_dp_bridge_hpd_disable(struct drm_bridge *bridge)
-> +{
-> +}
-> +
-
-[Severity: High]
-Can leaving analogix_dp_bridge_hpd_disable() as a no-op cause unclocked
-MMIO accesses from analogix_dp_irq_thread() during system suspend and
-resume on RK3588 and RK3576?
-
-On platforms using native HPD, analogix_dp_bind() keeps dp->irq enabled
-and holds a runtime PM reference across the entire bind lifetime.  During
-system suspend, rockchip_drm_sys_suspend() calls
-drm_mode_config_helper_suspend() -> analogix_dp_bridge_hpd_disable(),
-which does nothing, and rockchip_dp_pm_ops then runs
-pm_runtime_force_suspend() while device IRQs are still enabled:
-
-CPU0 (system suspend)               CPU1 (dp->irq thread)
-drm_mode_config_helper_suspend()
-  analogix_dp_bridge_hpd_disable()
-    /* no-op: IRQ & PM ref kept */
-pm_runtime_force_suspend()
-  pm_runtime_disable()
-  analogix_dp_suspend()
-    /* PHY off, clocks gated */
-  /* usage_count > 1: stays
-     RPM_ACTIVE */
-                                    analogix_dp_irq_thread()
-                                      pm_runtime_resume_and_get() -> 0
-                                      analogix_dp_get_irq_type()
-                                        readl(dp->reg_base + ...)
-                                          <-- unclocked MMIO access
-
-Because analogix_dp_bind() still holds its runtime PM reference
-(usage_count > 1), pm_runtime_force_suspend() skips
-pm_runtime_set_suspended() and leaves both runtime_status and last_status
-as RPM_ACTIVE.  When dp->irq fires before suspend_device_irqs() or on
-resume before pm_runtime_force_resume(), rpm_resume() sees disable_depth
-> 0 with both statuses still RPM_ACTIVE and returns 1, so
-pm_runtime_resume_and_get() returns 0 without resuming the hardware.
-analogix_dp_irq_thread() then reads and writes dp->reg_base while clocks
-and the PHY are off, which can cause a bus hang or SError.
-
-In addition, HPD interrupts arriving on resume before
-drm_kms_helper_poll_enable() run while bridge->hpd_cb is NULL and are
-silently dropped now that DRM_BRIDGE_OP_HPD disables connector polling.
-If pm_runtime_resume_and_get() does fail while the level-triggered
-IRQF_ONESHOT line is asserted, returning IRQ_HANDLED without clearing the
-interrupt status can also trigger an interrupt storm.
-
-Moving enable_irq()/disable_irq() and the native-HPD runtime PM get/put
-into analogix_dp_bridge_hpd_enable() and analogix_dp_bridge_hpd_disable()
-would synchronize the IRQ and release the PM reference before suspend.
-
-[ ... ]
-
-> @@ -1296,6 +1306,8 @@ static const struct drm_bridge_funcs analogix_dp_br=
-idge_funcs =3D {
->  	.attach =3D analogix_dp_bridge_attach,
->  	.edid_read =3D analogix_dp_bridge_edid_read,
->  	.detect =3D analogix_dp_bridge_detect,
-> +	.hpd_enable =3D analogix_dp_bridge_hpd_enable,
-> +	.hpd_disable =3D analogix_dp_bridge_hpd_disable,
->  };
-
+"""
 [Severity: Medium]
-Do these empty callbacks violate the drm_bridge_funcs.hpd_disable
-contract and keep the controller runtime-active when HPD is never enabled
-on this bridge?
+Can keeping the existing entity->rq here leave it pointing to a scheduler
+that is no longer in entity->sched_list after 
+drm_sched_entity_modify_sched()?
 
-drm_bridge_funcs.hpd_disable requires the bridge to stop calling
-drm_bridge_hpd_notify() once it returns, yet dp->irq remains enabled.
-When booted with drm_kms_helper.poll=3D0 (or when a downstream bridge
-declares both DRM_BRIDGE_OP_DETECT and DRM_BRIDGE_OP_HPD), DRM never
-calls drm_bridge_hpd_enable() on this bridge, yet analogix_dp_bind()
-still holds the native-HPD runtime PM reference and keeps dp->irq, the
-PHY, and clocks active indefinitely.
+drm_sched_entity_modify_sched() replaces entity->sched_list without updating
+entity->rq, relying on drm_sched_entity_select_rq() to migrate the entity.
+In amdgpu, vcn_v4_0_limit_sched() uses this to restrict AV1 jobs to VCN0 on
+dual-instance GPUs.
 
-drm_bridge_hpd_enable() and drm_bridge_hpd_disable() already NULL-check
-these callbacks as optional, so managing dp->irq and the native-HPD
-runtime PM reference here would both satisfy the contract and avoid
-unnecessary power draw.
+If entity->rq was on VCN1 and VCN0 has !sched->ready (for example after a
+failed ring test or via amdgpu_debugfs_vcn_sched_mask_set()), entity->rq
+stays on VCN1 and drm_sched_job_arm() dispatches the AV1 job to VCN1 
+hardware
+that does not support it, risking GPU hangs or misexecution.
 
-[ ... ]
+When drm_sched_pick_best() returns NULL and entity->rq->sched is no 
+longer in
+entity->sched_list, moving entity->rq to
+entity->sched_list[0]->sched_rq[entity->rq_priority] (when sched_rq is
+non-NULL, matching drm_sched_entity_init()) would preserve both invariants.
+"""
 
-> @@ -1613,7 +1625,6 @@ int analogix_dp_bind(struct analogix_dp_device *dp,=
- struct drm_device *drm_dev)
->  		return ret;
->  	}
-> =20
-> -	bridge->ops =3D DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_DETECT;
->  	bridge->of_node =3D dp->dev->of_node;
->  	bridge->type =3D DRM_MODE_CONNECTOR_eDP;
->  	ret =3D devm_drm_bridge_add(dp->dev, &dp->bridge);
-> @@ -1626,6 +1637,10 @@ int analogix_dp_bind(struct analogix_dp_device *dp=
-, struct drm_device *drm_dev)
->  		goto err_unregister_aux;
->  	}
-> =20
-> +	bridge->ops =3D DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_DETECT;
-> +	if (analogix_dp_supports_hpd(dp))
-> +		bridge->ops |=3D DRM_BRIDGE_OP_HPD;
-> +
+AFAIU this would be about an in-progress hang/reset on VCN0 as userspace 
+is submitting an AV1 job to the entity which was previously "bound" to 
+VCN1. Which then would hang. But as the "limit sched" mechanism appears 
+a one way street to me, meaning entity which once used AV1 can never use 
+VCN1 again, I think that means entities either use only AV1 or don't use 
+AV1 at all. Hence an entity which is about to use AV1 I don't think was 
+ever bound to VCN1.
 
-[Severity: Low]
-Does populating bridge->ops after devm_drm_bridge_add() introduce a data
-race with /sys/kernel/debug/dri/bridges?
+Regards,
 
-devm_drm_bridge_add() publishes &dp->bridge on the global bridge_list
-with bridge->ops set to 0.  analogix_dp_bind() then mutates bridge->ops
-with two plain unlocked stores while a concurrent reader of
-/sys/kernel/debug/dri/bridges calls allbridges_show() ->
-drm_bridge_debugfs_show_bridge() under bridge_lock and performs multiple
-plain reads of bridge->ops.
+Tvrtko
 
-This is a KCSAN data race that can print inconsistent ops output in
-debugfs, and if drm_bridge_attach() fails, the bridge remains registered
-on bridge_list with bridge->ops left at 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207110112.2487=
-420-1-damon.ding@rock-chips.com?part=3D18
