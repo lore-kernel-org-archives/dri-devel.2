@@ -2,59 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12536606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BE3606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=josMcs9B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtNN/O9x
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B76610E6BD;
-	Mon,  7 Dec 2026 10:35:19 +0000 (UTC)
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61FAD10E6BD
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 10:35:13 +0000 (UTC)
-Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net
- [178.82.167.143])
- by mail11.truemail.it (Postfix) with ESMTPA id 0ABCF1FC02;
- Mon,  7 Dec 2026 11:35:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
- s=default; t=1796639710;
- bh=0Kt0SOLkNyfISf7Istdv3oqV7QN8uVXzD8qIZE5sofQ=; h=From:To:Subject;
- b=josMcs9BYKsG0SY1kTuDap+JibOE5yRlch7tJEnshsxskB/QZBsCQoEVjQIPb/YDg
- RgvbMXKrYz7NC2PofKeyQMzS9JiHwyPBZwtDyLBE8heIma24OnqKXpc3U07nFAC+Io
- o/DdTm1wXKzke6yt87+HgEcdeqrxdxKpHgPnqaHrU3OEMf4SVwhud3z3QDf+5qa6VU
- ex/zv548FCWBWoEiLUe6HF9K6EJUw718e1OyhLcmTNUqDska3yyLxlyvju8s7OapkV
- lV6xyAvUUgLvzZrXx1DYhcIfdDrkgUYMWYcuWmPUy2IoJMKXW/RMSMk9oTpHjPuvE8
- szbqCq9iOhkjw==
-Date: Mon, 7 Dec 2026 11:35:06 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Jonas Karlman <jonas@kwiboo.se>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Francesco Dolcini <francesco.dolcini@toradex.com>,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] drm/bridge: Add THine THC63LVD827 LVDS encoder
-Message-ID: <20261207103506.GA185934@francesco-nb>
-References: <20261005095006.20290-1-francesco@dolcini.it>
- <20261005095006.20290-3-francesco@dolcini.it>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261005095006.20290-3-francesco@dolcini.it>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 623E610E4CA;
+	Mon,  7 Dec 2026 10:52:21 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C610310E4CA
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 10:52:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id A3D2D60CF1;
+ Mon,  7 Dec 2026 10:52:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F591F00936;
+ Mon,  7 Dec 2026 10:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796640734;
+ bh=kqC704lr7Zp0e1oRTsThmggA8eO0U9e4w+uhWh3sZz8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=KtNN/O9x0Rqaq+lHRd7mRPDkgcOWTDlsjwRxkZfeMslyD/ZcPhrXVAmiovfLioucb
+ BDFd8AWQsgenvk38bZe1PQj186k3tDF/BTcpXrftMFA4ebZoYS/H26ANqZoIKRtGjA
+ dtN9YxlfQs38KZxEHZoeXPn0PvaKyzLYkIVhCSbXNG3Vwcyd4tC8YntJpDtk1kvO5B
+ epcw5jsyD4KovuL1KkY/zjVlVaijuC+x6vrWoK/QrniAGyrHGXHMaRih0Sod12LhQp
+ H3ST0Wdak5QJ9aa1TuGxNCcHhUSR57IZ3G7id6lDrhZotxINUYL98NBIrD/NUQk8tP
+ B5iIred3smeRg==
+Message-ID: <sashiko-outbox-253827@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8] drm/bridge: dw-hdmi-qp: serialize HDMI audio
+ callbacks with PHY enable/disable
+To: "Frank Zhang" <rmxpzlb@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261207102634.179537-1-rmxpzlb@gmail.com>
+References: <20261207102634.179537-1-rmxpzlb@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 10:52:13 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,27 +48,69 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/bridge: dw-hdmi-qp: hdmi->mutex destroyed before ALSA codec
+  unbind
+--
 
-On Mon, Oct 05, 2026 at 11:50:02AM +0200, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> Add THC63LVD827 DPI to LVDS bridge driver. The driver supports
-> configuring the LVDS data mapping. As of now only single link LVDS is
-> supported, dual link support can be added if/when needed.
+commit f4265bd3460da89855f6d18c1774bf7bbe1e4b4b
+Author: Frank Zhang <rmxpzlb@gmail.com>
 
-This is in the list since a couple of month, any chance someone can have
-a look? The binding was acked by the DT maintainers.
+drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disa=
+ble
 
-How can I help moving this forward?
+This patch uses hdmi->mutex and hdmi->tmds_char_rate to serialize HDMI
+audio and audio infoframe callbacks with PHY enable and disable in
+dw_hdmi_qp_bridge_atomic_enable() and dw_hdmi_qp_bridge_atomic_disable().
 
-Francesco
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/d=
+rm/bridge/synopsys/dw-hdmi-qp.c
+> index 9842209288369..926032298efd4 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
 
+[ ... ]
+
+> @@ -262,6 +265,7 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge =
+*bridge,
+>  {
+>  	struct dw_hdmi_qp *hdmi =3D dw_hdmi_qp_from_bridge(bridge);
+> =20
+> +	guard(mutex)(&hdmi->mutex);
+>  	if (!hdmi->tmds_char_rate)
+>  		return -EOPNOTSUPP;
+
+[Severity: Low]
+Can hdmi->mutex be used after mutex_destroy() here (and in the other HDMI
+audio and audio infoframe callbacks) during driver unbind?
+
+dw_hdmi_qp_bind() allocates struct dw_hdmi_qp with devm_drm_bridge_alloc(),
+but initializes hdmi->mutex with devm_mutex_init().  That ties
+mutex_destroy() to component unbind rather than the bridge kref lifetime.
+
+In rockchip_drm_unbind(), component_unbind_all() destroys hdmi->mutex
+before drm_dev_put() runs drm_connector_cleanup(), which is where
+connector->hdmi_audio.codec_pdev is unregistered.
+
+If userspace still holds /dev/dri/card* open during unbind, the ALSA HDMI
+PCM device stays registered and can still invoke these callbacks after
+mutex_destroy() has run, triggering DEBUG_LOCKS_WARN_ON warnings under
+CONFIG_DEBUG_MUTEXES.
+
+Initializing hdmi->mutex with mutex_init() and destroying it in a
+drm_bridge_funcs.destroy callback would match the bridge object lifetime.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207102634.1795=
+37-1-rmxpzlb@gmail.com?part=3D1
