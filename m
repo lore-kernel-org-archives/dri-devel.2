@@ -2,54 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC48606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 23:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD31606A32F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 23:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVBJMHK2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F212510E158;
-	Mon,  7 Dec 2026 23:40:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21AF210EA9E
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 23:40:13 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B3E146138B;
- Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1811F00936;
- Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796686811;
- bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=VCAKSUzrAs2W0lobdqibOmvOrx6BC+xTZcUQeJGt+KfMbhNVOE8PxFlP4LMOzj2QN
- mheLKe0lDhb9x+gcpYxY6nioB7aSDkc2MgDUdLxor0IAryjrXwTXBkGSIRtd/unZpq
- woDV+rN0izoPQfI6s5BU+LIZ9oClQM4WD4uXUwkfmGimHhE3CyxrJpylVZm3+EJWDF
- iwe+fS5APs8ZoBq9ChBgjBN2mJMr1XPXm87rrDqMgIKK+bACXIsgtV1YqXUku8H/d6
- cTlNPBF2kPVQB19sPeTl/wdftsa7JeGv1pl8u/V6OKZ2Bqh9XA3hMuz3ShZ8YmJm0s
- SkhaPyl9ydEPQ==
-Message-ID: <sashiko-outbox-255402@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 22/34] gpu: nova-core: vgpu: add instance create/destroy
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
- joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
- kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:40:09 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 81DC010EAD5;
+	Mon,  7 Dec 2026 23:54:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 59F6510EAB3;
+ Mon,  7 Dec 2026 23:54:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796687668; x=1828223668;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=1wuvxJmQI6IKmc7xBQ2O9Eb0yu7URfOQ2pEfbKbKPPI=;
+ b=WVBJMHK2SMHjtS/lQsI9zyDUKyP1vHtpD32m7C5wLkz4+CVo7si0shvg
+ pEmZOPt93ziwDaJpqUmWW2IeXocxWSL+Tam5NoDp9JushzrU8X7MKenOw
+ 7/UOVt1ukURUqFG2bxpeyy5nqBL0Jwuvg6q84GWrJhLMJcshYKO5NiAU1
+ qrntzgbHtyhk3nUZbF/Rp1GmhaRzaG+CEPLMwDwncOizJiUCWU72QTfNh
+ Iao1dTs7fB41klHKhpZMoGsyP7CGaGnMWbXfPXhnztNhr2gMbBK7dV3kt
+ PaowQJ8wSCel66oXWxjcti2zxDoXP4t9RX35W4hEoAUy2REWEo8i15NCT g==;
+X-CSE-ConnectionGUID: 0USHaAeiQAGmCEw9jB/ESg==
+X-CSE-MsgGUID: 1drnY7LpSqGnwwuIH94Ttg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5523148"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5523148"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 15:54:28 -0800
+X-CSE-ConnectionGUID: x4O98ydlQCGqdste5q+sAA==
+X-CSE-MsgGUID: Z7znYN9QReW7V636NdK48w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15107206"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 15:54:27 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:54:27 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 15:54:27 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.7) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:54:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=o0a566DKP3EHsZ8ioClxYt+6zacX++zZXqVM2xDE5gXojxPDiFgMQPondxjzU0M1rd1q0kOt/nw0qjBrPCePHwUYwgjV6MA2xWBiN8lgRCZDtW1SKvYepz0H+3QEo2sCdVq+fmziofsErIwRUdmVYrhVnb1Sr1mgQu3qzMRVLEZPVIiBfGU0+A/PyGgPPBbNWjT0vhDtuAaU++Q05KyfGxxvta178ZP9wJLP7ck8lrrEZER1QuGDHbJtme1lcU6bXh/3nDeKxttdI6bUkb2J+22YtIJBPSgrB5hwfTIRKYTv8WD3hnsKIGEevqQoVQ4fvXrt2f2g/ounru5l4gmDuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8YEI9uAezOjsNPIhV2HL+en1vr2Gj2PdKMZSQbuJxMk=;
+ b=PO5U9RQv14DLgGMknZL1AtnijMOa9rwRVT+tH+fDhiRrMlhqY5Kj4jQzAw/uBzmfKkC22To52q6uP5OfHRkbVgJVoLpNSsiVlaEXEtEgOXgzO65sQcEb0Mn+1SLl99RBBX55liIv15YIOD5blq4w10nrdBYluG/LGgwJIcgmwcKuGNqXdYd8M7sXW0jmo/ARK0Rh+M3dVvkXQiZRxrt7qAVFIt9be1TVWIM0rChkgCt9fJGxTs3GYHSQNI8g5YcXWMep+VOiwkTFXCXTZv6jDyMyOJDVCBnTw6DSPTRP/HOb4IfeYJrF0/7o5UU1T3a13gNzHeitGIZULvbRZcnaPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by FT1PR11MB981990.namprd11.prod.outlook.com (2603:10b6:170:36::16)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 23:54:24 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 23:54:24 +0000
+Date: Mon, 7 Dec 2026 15:54:21 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+CC: Rogerio Lucas <rogeriolucas@gmail.com>, Natalie Vock
+ <nat@pixelcluster.dev>, Arun Pravin <arunpravin.paneerselvam@amd.com>, "Huang
+ Rui" <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, Alex Deucher
+ <alexander.deucher@amd.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, <dri-devel@lists.freedesktop.org>,
+ <amd-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ <regressions@lists.linux.dev>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
+Message-ID: <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
+References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+ <20261205024457.1581691-2-rogeriolucas@gmail.com>
+ <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+X-ClientProxiedBy: MW4PR03CA0114.namprd03.prod.outlook.com
+ (2603:10b6:303:b7::29) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|FT1PR11MB981990:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75fddbb9-2bbd-4809-1b6a-08df54bd6b6f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|4143699003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261021121427099003|261021123027099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Pr5/gKtgNw7acJb7kEYZGN5p8Untx4LnfnShwbGYcDu/uuWcyNvPVNObexCaYqJbFNrbzv7hBJJL0/Tz8WyHICRHRwMGIW7e+SHPHf6+n2ZKiatIvPQ9i1BFmGcaU/N2b8NFlWnNTrwYGJxpxyKQrX99CbaMxh9iG5hVKUxhogxFZBZiquQYcbqEhvUSCKXwRy45smUJJPAfGxP15/MT29G02JxNJfwixMI3lV4ZO6NrNkNtjINokWJ1o3vtBeFoaiQt8bb84aLXcGBVvsf04Hbq1f1gVEAb511UYCn3XQh27wLdPYu6cNQfuclQ5rbVJaph0E+YvbYysIdobwvtHfbF5Wy0bCrpjxqfI9t4S3WK52pqO9DGobv44Zlk1PrnpupH48/Pj5+38JHqgszUi3dCWgzCqIOzj32NmnvSBJteaodVqwJyShpirDg/DIenAQZlO5m+tOnDe3ZTIukXcAl/chwGz0q//gaw5lDkvt3ZowH55kD9CLgO655PzCkJ+A/nkqPEVfFkMh6uH4yX5WhoMMfcGZeyPUDG7a7kSjkiOtaODEo57pWqEvPyXJjL99SOsN7owA18Ubwa8OV+bnUzrWQpeUhPUyudgIuvOVijX6vNqfpduf9I5t6bAlrN
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fIkUg0I8sWp7tNUPmfuwjDVWsJ/Qf+JUWR9aQThpHsBc0XfYOANuYdr1TZ?=
+ =?iso-8859-1?Q?LRNI5DfZGBk19WrYsLjmzm6HANT/JSgEiE3yaToE6BsZ2FM+YE4aEFGonL?=
+ =?iso-8859-1?Q?VBXPhkqHJ9TWVrUrLs88KvZtTwnCXhe8LdWNCVr/6FJ739Nf7vhSm1SeMk?=
+ =?iso-8859-1?Q?OE1J3N/5o3plhPHppOXW7/yf+uouwoJu2c+vBET0Bix8V+XcbZA8aRz1Wg?=
+ =?iso-8859-1?Q?yIWj8fKEW1xH5t/MNtzqWaXKRQO1Umr8IcFxlsO64KyxBu+DZivQ4UT3wl?=
+ =?iso-8859-1?Q?EFEAqAXpObKTQ5ID5CzSWSyuBfgsbpk5H8zlwkHMTLfmwO0oSbbWp93zuu?=
+ =?iso-8859-1?Q?FAkA+uUYF6cUrK89GoxVhaDc29SKdbRVyF6e3j1pPRkD/3Zm/GAEwhOlCT?=
+ =?iso-8859-1?Q?bL4JIgNByVPvEcBaNxVfXS5NZ1mYA8F3uPs5t4kTAJkZ8SBYffzy1jh85u?=
+ =?iso-8859-1?Q?o42JwdRVf/OrktxKtxub2Z9YcKB+1BYdyUUQpr9JF84b4jnEKCaxTKGidL?=
+ =?iso-8859-1?Q?+P0H/cRamFMsNCwC1f5gROljD7qDWvqM/nwh7pwNuyiFeJSdXnnb1sbmMC?=
+ =?iso-8859-1?Q?9WDERmVrG/Jv+0QmsJ4/C4WnenyNGwi6oXQgs5m1Wp8BctYOpWvhctMsAv?=
+ =?iso-8859-1?Q?G74OD0Sol93IR4D0ElpY3iqBJh6lj7R83HQoRk8E7fRuwEg3ax8I398Hba?=
+ =?iso-8859-1?Q?fWq1YBi4NNjEOfZb0y/X2IphXuFGUFH9P9Vvm4y2PNWh1oRXKx7gG4ulGZ?=
+ =?iso-8859-1?Q?+oREDBi5zXSlhCAvsCb49mWdG3sDX8pC3t1V+I6oA+Z0aovOwaY4XG6oxb?=
+ =?iso-8859-1?Q?Fvdsy4cxujihgstaK9nqf7p1UBFhuxVt3YFJMj1yWfnCQtUjlBOmJWZPo0?=
+ =?iso-8859-1?Q?lEff+2MBQxNdx7A352MF8Mzh3xxkoCZel5f3tLHfpVDC1FZa1FQtTaeqfg?=
+ =?iso-8859-1?Q?7xvZJZV0/gV3FLjnuzOga1Y3AVcwjnNJWV2axMQdfPYE3TdQm++B1y/4G/?=
+ =?iso-8859-1?Q?Yqr8Ll/OGCER+jR2jXJDl3xeJvvwuiayRGXmEDhocm0Hv+fizvhwU998PM?=
+ =?iso-8859-1?Q?NZikTCjqaAsqo1cS6/IVMxD0hFxLOJeHOgn+1L3+So+FztiAD/vdInOevN?=
+ =?iso-8859-1?Q?Cofgl2C3N34XiIpnLupWidFxhIfAFZ9U/kMI61ePqaGKncvzJ5z8cu8PQ5?=
+ =?iso-8859-1?Q?nJfQ451zJ5o2iXPX6L47oLS/SZ1P7QNYCyPS9cxbr1hQvhCUNIiQlZSbfK?=
+ =?iso-8859-1?Q?8YC7r7/pWfKVhhzSWvezA2j5wpp0KTzhHOjiwxVeCon86jaNi8pd9t7AA+?=
+ =?iso-8859-1?Q?XxzWZwruVDLBaHocaUeZA3yVpaFhCQ3Rv4vqKOwmWlEvrvquLz65E/gn5k?=
+ =?iso-8859-1?Q?y8tzkw/aC9NUUvdsmX7D84qBmtniIvOklA37d0/lXH/Z5DMo5Zhc9xkbEQ?=
+ =?iso-8859-1?Q?duYBFr3oE55mv4QZ1aFyGeT85tu/f2m/Wt3Ho2K/dybLUfukLjoFyMA3y+?=
+ =?iso-8859-1?Q?PaxmzGimKPm2G53KYIFjOCO830lKpT973GBSFwtJcOnl9Svjxms559AUQp?=
+ =?iso-8859-1?Q?/fm5XIIecUiSlc8J3EqA23v2RnFPvuRCV1Bvnk09NKilO+7XIKx8nSykl8?=
+ =?iso-8859-1?Q?9FSrvcPV94X+N19LhlPhlOWotxPeng57VQr+WpGkEM7XzJUlq5l+gyRtBA?=
+ =?iso-8859-1?Q?spViBITKpKbECbmZAg+IjPn7ehgNgzjf94Ei2m+PFB5bTl6oSF4te1M86z?=
+ =?iso-8859-1?Q?Y7xZq0+blOXTdZLGWmA24QlMxqprveK0oqHxjIgTt5HACUejUo5NdCEtRl?=
+ =?iso-8859-1?Q?BKdOaRp8SQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: ivsNhiDcMf0siV/SbBBL9Ud4HA7AlIcNttIQNgZL3xHzAmIT5DOh0zi12h8wl8JvPRyTA3ojXlZja9KZxHMlhnHJ0jYs9oMFHzc8NH8ynn8l0G0swbqrraEMI1hyP69d4f9RM9QU937Jyke1ErhLAFx/6+kgk3pbRg0Hd/hn9PYbo9iSGfxnbd3/9v57IrRWYzRHsPwPhsc1fLTLYW/P0RQEeSxXV64W7JBw6ianDJr4qKEBy4b/LqdpnKGOJQlaAvQ4Nbn4CVEBv5SrsLfuvpKow1/jm2yeanbdAuv4dE22p0OfT9zIjWmbEvDOFzXqPAYTI2MgDJsZWu//VdD6Cw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75fddbb9-2bbd-4809-1b6a-08df54bd6b6f
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 23:54:24.2259 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dc0tEW/au/ui6dS5cr1vUEvCEidaNgaNC7MP5M9QLuw/QDSVf/tDm+6cjiPigbm5/gSVDVw/WaN5+6S0vPuMEw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB981990
+X-OriginatorOrg: intel.com
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,117 +164,94 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpu: nova-core: vgpu: VRAM pool retained on failed
-  create_instance()
-- [Low] nova-core: unnecessary SharedGpuMm wrapper around Gpu::mm
---
+On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian König wrote:
+> On 12/5/26 03:44, Rogerio Lucas wrote:
+> > This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+> > 
+> > With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
+> > beneficial order no longer fails fast when compaction cannot form a
+> > block. It enters direct reclaim and the reclaim/compaction retry loops,
+> > for every chunk of every new BO.
+> > 
+> > amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
+> > system memory. On a Radeon 610M with fragmented memory, the compositor
+> > enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
+> > cursor and window switching stall. Seen on distribution kernels, with
+> > kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
+> > 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
+> > gnome-shell cgroup spending up to 514 ms of each second stalled on
+> > memory with its main thread running in reclaim and compaction rather
+> > than blocked.
+> > 
+> > With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
+> > with the TTM flags took 12 ms at the median and up to 321 ms with this
+> > commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
+> > directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
+> > page in 128 attempts.
+> 
+> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
+> 
 
-commit 3e7281c7984339ccc3269267225b243db257af34
-Author: Zhi Wang <zhiw@nvidia.com>
+I will say we have seen this on some Googlebook products based on Intel
+devices, which is the entire motivation behind this large TTM/Xe series
+[1]. This series should provide all the necessary TTM hooks for AMDGPU
+to implement a defragmenter similar to Xe's, which I highly recommend.
+Doing so allows reclaim to be moved entirely out of the foreground path
+(i.e., page flips will not be missed due to reclaim activity). In the
+background, memory that is not ideally placed can then be iteratively
+shuffled around, with reclaim entered in a way that avoids impacting
+page-flip deadlines.
 
-gpu: nova-core: vgpu: add instance create/destroy
+With that, I don't think a revert here is the right solution.
 
-This commit adds vGPU instance creation and destruction, pairing a
-pinned VRAM slot pool with an instance registry that reserves channel
-IDs and VRAM slots while keeping the pool cached after the last instance
-is removed. It also wraps Gpu::mm in SharedGpuMm so VgpuManager can
-allocate VRAM pools through it.
+Matt
 
-> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-> index 87a88ada9e9fd..ec8c4581007c3 100644
-> --- a/drivers/gpu/nova-core/gpu.rs
-> +++ b/drivers/gpu/nova-core/gpu.rs
+[1] https://patchwork.freedesktop.org/series/180217/ 
 
-[ ... ]
-
-> @@ -405,7 +406,8 @@ pub(crate) struct Gpu<'gpu> {
->      ///
->      /// Must be kept declared *before* `gsp_resources`, so that its comp=
-onents are dropped while
->      /// the GSP is still operational.
-> -    mm: GpuMm<'gpu>,
-> +    #[pin]
-> +    mm: SharedGpuMm<'gpu>,
->      /// BAR1 user interface for CPU access to GPU virtual memory.
->      #[pin]
->      bar_user: BarUser<'gpu>,
-
-[Severity: Low]
-As reported by Danilo Krummrich on v6 [1], is wrapping Gpu::mm in
-SharedGpuMm needed here?
-
-In GpuMm, buddy and tlb are already internally synchronized and accessed
-through &self; only pramin requires &mut self, and its mutable state
-(window_range and the hardware window base register) does not carry 'gpu.
-Synchronizing Pramin internally would keep GpuMm covariant and shareable
-as &GpuMm, avoiding the coarse outer SharedGpuMm mutex that serializes
-VgpuInstancePool::new() buddy allocations with other GpuMm users.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
-re/vgpu/instance.rs
-> new file mode 100644
-> index 0000000000000..06a952676cf99
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
-
-[ ... ]
-
-> +        if replace {
-> +            // Release the old reservation only after all its borrowers =
-are gone.
-> +            self.pool =3D None;
-> +            self.pool =3D
-> +                Some(vgpu.mm.with_locked(|mm| {
-> +                    KBox::pin_init(VgpuInstancePool::new(mm, layout), GF=
-P_KERNEL)
-> +                })?);
-> +        }
-> +        self.pool
-> +            .as_mut()
-> +            .ok_or(EIO)?
-> +            .as_mut()
-> +            .with_project(|this| this.registry.create_instance(vgpu, inf=
-o))
-> +    }
-
-[Severity: Medium]
-Can VgpuInstances::create_instance() leave a newly allocated
-VgpuVramSlotPool pinned in self.pool when creating the first instance
-fails?
-
-When replace is true, self.pool is cleared and assigned the new pool
-before registry.create_instance() runs. If allocate_instance() then fails
-(for example with EINVAL when max_instance > total_channels, or ENOSPC in
-chid_pool.reserve_ids()), the error propagates without clearing self.pool,
-pinning the full-layout VramBlock indefinitely with zero active instances
-and having already evicted any previously cached pool.
-
-Also, InstanceRegistry::create_instance() calls
-self.instances.reserve(1, GFP_KERNEL) before allocate_instance() checks
-duplicate GFID/DBDF, max_instance, and channels_per_instance, so rejected
-calls can over-allocate capacity or return ENOMEM instead of EEXIST,
-ENOSPC, or EINVAL.
-
-Validating channels_per_instance before replacing the pool, keeping the
-new pool in a local variable until registry.create_instance() succeeds,
-and running the pure checks before reserve() would avoid both issues.
-
-[1] https://lore.kernel.org/r/DNCD8960M1ZK.P9ZOHXOW58O6@kernel.org
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D22
+> Regards,
+> Christian.
+> 
+> > 
+> > Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
+> > Cc: stable@vger.kernel.org # v7.3+
+> > Cc: Matthew Brost <matthew.brost@intel.com>
+> > Cc: Christian Koenig <christian.koenig@amd.com>
+> > Cc: Huang Rui <ray.huang@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > Cc: Alex Deucher <alexander.deucher@amd.com>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: amd-gfx@lists.freedesktop.org
+> > Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
+> > ---
+> >  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
+> >  1 file changed, 5 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > index 1bf37023..48a7d5b6 100644
+> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+> >         if (order && beneficial_order && order != beneficial_order)
+> >                 gfp_flags &= ~__GFP_RECLAIM;
+> > 
+> > -       if (beneficial_order && order == beneficial_order) {
+> > -               gfp_flags &= ~__GFP_NORETRY;
+> > -               gfp_flags |= __GFP_RETRY_MAYFAIL;
+> > -       }
+> > -
+> >         if (!ttm_pool_uses_dma_alloc(pool)) {
+> >                 p = alloc_pages_node(pool->nid, gfp_flags, order);
+> >                 if (p) {
+> > --
+> > 2.56.1
+> > 
+> 
