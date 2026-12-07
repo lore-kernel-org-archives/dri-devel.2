@@ -2,43 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653D7606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD46606A321
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgx9jZlF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhoRnq5A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BFEA510F4EC;
-	Mon,  7 Dec 2026 17:22:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F86810F4F3
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:22:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3731310E07B;
+	Mon,  7 Dec 2026 17:30:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D3C2E10E07B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:30:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 53D6E605F4;
- Mon,  7 Dec 2026 17:22:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3371F00936;
- Mon,  7 Dec 2026 17:22:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 865DF41FCA;
+ Mon,  7 Dec 2026 17:30:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4A41F00A04;
+ Mon,  7 Dec 2026 17:29:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796664125;
- bh=jNSZ2iS1Pgn1V+57372NQolDGesku9iPUfuAPkJ7NJU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Qgx9jZlF0KPgKDAWXNIxHk578fy9gi8dtbmvleBg4165sUU3haHVKiHWVeqrK9N78
- fuuJ9zOXKaw1eNv70vfVlT4vzDy4TJoq99hO7fjInCinwXapkz6TB5pla7CbOZTwGz
- GGwTgbV4+Cw3LPGuo7kBtCLwoWCNC8gFVNsuoTnuALmOnylNxoXKx3ivjqo7wZElte
- WiMsUiEjOh8ux5x1YKgh0peLdoDqBzdi2QYy2FHGOpIIdxF7nG8EpsftjRJ2q0Z0+Z
- qZL0giBYKYDRIWo/fHHbl+TLoDT7+RV6cPVgvgpLtPaEai6EBhOjFaGOm4b+6zwbzp
- /YUAzgF96T6DQ==
-Message-ID: <sashiko-outbox-254593@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] drm/bridge: analogix_dp: Propagate errors from
- runtime resume
-To: "Nikita Zhandarovich" <n.zhandarovich@fintech.ru>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207154227.574409-5-n.zhandarovich@fintech.ru>
-References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
- <20261207154227.574409-5-n.zhandarovich@fintech.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:22:04 +0000
+ s=k20260515; t=1796664604;
+ bh=JTpf+e3N8RX59saSU4iPS91NygK5eKe5OCUGLlFWAMQ=;
+ h=From:To:Cc:In-Reply-To:References:Subject:Date;
+ b=JhoRnq5A0UazOt+trIyYI0ZaxaIzRSpgNvL6H1KdZH+MyZnyWhz9P/89iniKRydM/
+ 6dlrJWWqgw7MSm54DcLOSMJmzyg9pYwPH5829NiQ3Y+T3he5EiWTt4xubRdDWyYiYu
+ WtWrFARQquxi7PmAB2U3hraSgiskFi5a4DhXnUe5Rw2gpXH0rwoIrVEXRCMgYMc8gT
+ cLCEPaDuMW3FUnng0iof8jn4AryoM9ZqMy0IbTr4cZTfZPsA2pE6qmEoXbrLY9904R
+ T4FyRFTOc5mVU1fVqBqMtlWrxvKBeg1KO6jYcqCL8c1FN3hGDcmpqY5rI14/d09zpD
+ TgulfXJlrxV3g==
+From: Mark Brown <broonie@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Xin Ji <xji@analogixsemi.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Riccardo Mereu <r.mereu.kernel@arduino.cc>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+Subject: Re: (subset) [PATCH 0/6] arm64: qcom: Arduino UNO Q: DisplayPort
+ audio playback
+Message-Id: <179665163293.222727.694134321355181882.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:53:52 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=fDyBGCNG0X4UiVVzrEx//bc7DTXru4Tdh0fUdX5KIA0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF3oq29ScxC6x+XXB32zW9a++lJyyNkLko7if5YaH1m
+ +mNJ4MFOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRo9cY/qe+NZf6uTWCVfdR
+ xrz3yy5ffjXPVqDjc+ma9t+n7M5wBd9nZFh3xDZ994F6wXc1jT9vuQtkdPyu7f9RmLx+3vbov9k
+ imxkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,69 +75,55 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/bridge: analogix_dp: power_on() error check breaks Exynos
-  DP AUX
---
+On Tue, 01 Dec 2026 14:12:03 +0100, Riccardo Mereu wrote:
+> arm64: qcom: Arduino UNO Q: DisplayPort audio playback
+> 
+> The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
+> through an ANX7625 bridge. The bridge takes audio on an I2S input wired
+> to the LPASS Secondary MI2S interface. This series adds DP audio
+> playback on top of the sound card support for the board that is already
+> in linux-next.
+> 
+> [...]
 
-commit 944b5b26b483aedf3bfcd8023548c832dd676090
-Author: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Applied to
 
-drm/bridge: analogix_dp: Propagate errors from runtime resume
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-This commit checks the return values of dp->plat_data->power_on(),
-phy_set_mode(), and phy_power_on() in analogix_dp_resume(), unwinding the
-platform power callback and controller clock on failure before returning
-the error.
+Thanks!
 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
-/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index 9d77c1d54a6d2..3326b51aaeb51 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device =
-*dp)
->  		return ret;
->  	}
-> =20
-> -	if (dp->plat_data->power_on)
-> -		dp->plat_data->power_on(dp->plat_data);
-> +	if (dp->plat_data->power_on) {
-> +		ret =3D dp->plat_data->power_on(dp->plat_data);
-> +		if (ret)
-> +			goto err_disable_clk;
-> +	}
+[1/6] ASoC: qcom: common: setup fe dais before be dais
+      https://git.kernel.org/broonie/sound/c/ead74c6ae651
+[2/6] ASoC: codecs: pm4125: add compander channels to the RX channel table
+      https://git.kernel.org/broonie/sound/c/48c6e14ddc33
+[3/6] ASoC: qcom: sm8250: support 32-bit MI2S slots
+      https://git.kernel.org/broonie/sound/c/a31ce44872ab
 
-[Severity: High]
-Does propagating errors from dp->plat_data->power_on() break Exynos DP
-AUX operations in this tree?
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-In drivers/gpu/drm/exynos/exynos_dp.c, exynos_dp_poweron() calls
-exynos_dp_crtc_clock_enable(), which returns -EPERM when encoder->crtc
-is NULL.  That is the normal state during exynos_dp_probe() ->
-analogix_dp_finish_probe() -> devm_of_dp_aux_populate_bus().
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Aborting analogix_dp_resume() skips PHY and controller initialization.
-With commit "drm/bridge: analogix_dp: Check runtime resume before
-accessing hardware", analogix_dpaux_transfer() then propagates -EPERM
-and breaks AUX bus population and pre-modeset EDID reads.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-Because the dependency on the external Exynos pipe-clock conversion is
-only noted below the "---" separator, keeping the Fixes: tags in the
-commit message also creates a silent regression trap for stable
-backports that lack that prerequisite.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207154227.5744=
-09-1-n.zhandarovich@fintech.ru?part=3D4
+Thanks,
+Mark
+
