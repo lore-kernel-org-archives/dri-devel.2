@@ -2,105 +2,108 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64EB606A32D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20FC606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=IodW0DdT;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yPSOSnHM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBZjqyOF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 273C510F63B;
-	Mon,  7 Dec 2026 19:27:53 +0000 (UTC)
-X-Greylist: delayed 491 seconds by postgrey-1.36 at gabe;
- Mon, 07 Dec 2026 19:27:41 UTC
-Received: from fout-a2-smtp.messagingengine.com
- (fout-a2-smtp.messagingengine.com [103.168.172.145])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E41610F63B
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:27:41 +0000 (UTC)
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
- by mailfout.phl.internal (Postfix) with ESMTP id 03FBBEC0324
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:19:30 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 14:19:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
- cc:cc:content-transfer-encoding:content-type:date:date:from:from
- :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
- :to; s=fm1; t=1796671169; x=1796757569; bh=oXfHY/guxD/zuVOvGcUgW
- MAx/EN8Ik28El8FdfazHrM=; b=IodW0DdTXjdtxFGKjIld1Uy/cKDoPikXSWbNI
- NKZR1e97EW55tSsIf1GO26doYeDOnex8OAzDdCB2jr2A9xO1T/iiWOLbWre834vq
- XSARaBrMEPN2Qa+CtdfyM6BrXm4aIk68CBr4y27XaO+OF87Ey2Ouq6k1IXOYwwL9
- vobrAtjuCdrvLmLCKPzsDktBoR6zGTrDmIuiDuy3wqvx1UB/iaVKD6FN0j/4/ChA
- BVGhLL49gKRQ541rzz5POYzk6rVTigQj/5khIkqJ1IiSrLcFJQf/dIauXWqkE0LK
- tkDaAOXbp/dZjqPZKdHV5364ud+oSGqIUVDQJRUZxhiQNi31g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:date:date:feedback-id:feedback-id:from:from
- :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
- :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
- 1796671169; x=1796757569; bh=oXfHY/guxD/zuVOvGcUgWMAx/EN8Ik28El8
- FdfazHrM=; b=yPSOSnHMnuNhHoj3bUpVqDXlinekEG5gEmA5F5EhLv6fyro14l1
- 3MOfgS25BuEBdPrH6ybORfB5Aul69BP7KK1UIkohHmZdNlbPwKBwAp1RZRza2Oqa
- K5m2smycn/8mggj6LzSJUiIOhZu9regaQtJ2iovAsCudJl9nGlcYQaB/tEC25/ro
- b8kWEGXV1KQOngsEhbTL5a5PaFZ/TAz7KH1i28JzdPsxScw3ci0AY+ZV5/cPxDoU
- 7au6fCbF0tMAjkabo2oTnFtgGxJF8VW3+rIrqmAvZokw9DW0RH44PrXaIUyrVZxc
- nMdgFEuOAunbrNvxkW0OJxhW6RRhDf4nxfg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796671169; d=fastmail.com;
- mf=PGJhcmFudEBmYXN0bWFpbC5jb20+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm1:rsa-sha256:G42KsHZlTFddqhDFdIeseVK1gIhP5f642dQiw4RnFFzLIkR
- 0ntc9rsL/phZLO3hOyh63x2KClfLYeeUe4dSsH3v747xpRYY06kOOxdyHaNoTaaa
- i3K+OJV+qYgcLzOjYRfGTHKugyYI2+/Xhv2d1/8JgpJdSBwYqWKLp6xvIGUywBcM
- 3Z7r6qbtLzBDPYurGqUtDMTT2YeAhd6zQKrPBcpIwKiW7ULuH1SKWqNUUFtd8oGu
- 9ssAX+aROnPjQ0GW8F5KbDdvZOStSpDiUa4qvsul5eZWqARPFjsruzdkuUyoMhFx
- 1t8FQu7v0DRj41ChD1Ob4NWwkd6p1e1fBM1uDKw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=9;
- hn=cc,content-transfer-encoding,date,feedback-id,from,
- message-id,mime-version,subject,to;
-Message-Instance: m=1;
- h=sha256:I8Ikk6SvitGNicKXCqVXDLCYMG1g+OKZWI7VXr2XE50=:JCnGLu+QiEwbPggbRW8PZeEeCOSnYW2oE+cuVjjtqME=;
-X-ME-Sender: <xms:wQYXayO1AzztYqSJ1kLkiqaqWIDbIoq4Z1ngAzar7uDW0RF_awCP0w>
- <xme:wQYXa_MXDptgRfxuUWtmlV4sGjwBwLeF530FuYEQQvH2Xgz1dvm6IL2b4SyWuEq86
- XxoMD8jIOPnn-jrKEUvOPC21ZfFw30uO-g1yMyfK0HxmXVQXek6Cq3B>
-X-ME-Received: <xmr:wQYXaynI1nNqux2OMqiCjwZTmRWNrxz5bPgVRvl9laEVoV2rUrNy73c>
-X-ME-Proxy-Cause: dmFkZTFsmmFERqwydoFKDnadamuZp7VQfRpvxM+x85MlFICvp6TNnwuc+ZTMNbYa/21DJA
- Pf4GyBpd+p/jhFcIoruQDnD/x/rdceQrTNd/SwjyJ+oKrmqu2jx3qUpMB0Vh1XXAh5HBWv
- w9ItXS1HyMCzHysVnI7Mukn0tnD9Mu2RhBrWLrYJndiF6TplvIUtPN/a1F2EnhoCOUleT9
- LULoaAa/W03PCcrR8Nfu0mS5k5qtSdiyIRjYgfy87iKWO5EnHZKVgiKjlyFk2GpS1ow2fj
- 6Gj0XkUT4i6UPYOhr9W3uBxDSlHIFiEhvC74Asnk9oau86KCHCld8itRaYOFe5w9LegqMk
- 3aAFfSk/0+LZEhn8jmdbZfkRR0FtZ3sUCSHijgO4imSj7wLRiebo9Fni7PbstLdH6uvrom
- ACddLd8KEswUVvMGNWUanFQhi/xBHEgi0ei+0K8zlWG22o1YApCWj0Ta6jizWKNX4mdjTL
- ax/loNAUmekwn5zG3a6p0J11iDVwlGRs3IdvwJqK1H8VWwC1P85dg+K4TZMOL0t56SnDa6
- R3xcMYd5rutBz5WMlVqerlAMUsfuDvfilRyhAKyZzKgKCczUx+k573WMLu6wfO3LvBdVSN
- FXHrbbyLf1Fn//N+pEI7N1UY2qTie9gHzfjov4KOOUXkn3vI5tOxltedaXSg
-X-ME-Proxy: <xmx:wQYXa1vi-FSvkMPBXJlksMDD2My0uHLJ2hu7qftBxCPM46Dme4Uvcw>
- <xmx:wQYXa9o9BS9M2UNhM-5l_AKpkauWdUkkWAehO5afFAgiW4JnzHq5Eg>
- <xmx:wQYXa7ec9oi-Js0bBMyk_0OeG66LhaPu5Q5aYqEPgzjyPhoXh27bSg>
- <xmx:wQYXa1ld0tSt1mQEZeB3ZbAAintWRFbYGzLKF2G-2vPinMmGwlA__g>
- <xmx:wQYXayRnfvaKD5o7TwrK-V-yDyRfMUqXogZDzm7XR2zZ1v6zLRrx3hPT>
-Feedback-ID: i9dce4b48:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:19:27 -0500 (EST)
-From: Baran Tuna <barant@fastmail.com>
-To: Austin Zheng <austin.zheng@amd.com>, Jun Lei <jun.lei@amd.com>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amd/display: Report USR retraining support correctly in
- DML2
-Date: Mon,  7 Dec 2026 22:19:23 +0300
-Message-ID: <407032eaa3e64e86a518eaa1c5b6b0b6c474e8e6.1796670858.git.barant@fastmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2207310F666;
+	Mon,  7 Dec 2026 19:28:42 +0000 (UTC)
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
+ [74.125.82.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A986110F655
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:28:35 +0000 (UTC)
+Received: by mail-dy1-f182.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so3034053eec.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 11:28:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671715; cv=none;
+ d=google.com; s=arc-20260327;
+ b=EPsAGEgqNBIeBOmvztyk97mH4xRx8hg+Gqoq7sI8wSmoAJMHkBKTorEZhZyO70ks1a
+ az5WjFwbeUBqdKlzNwSfXr32j38vWSYJpmdbNzAjjeiARiQqS3WRV+6WcJs0TVl1PYYI
+ fOXOl6aNYoupDo8v9DdzuT3OqLW5M8KIksOBM+gwWN6Tm5qw2DZEgpV3ug+TGIwq1V7n
+ MO+MGL+uCtdX4HWwpmiaYXCoNBFJplRHWYfoLqtWFyhtYRWhBGnn+UA3jwZfw6SpUr3W
+ T+YkSsMq1GEXdYD/dh2lCXiv3bkbjFpoBAoBvEmJJuUSv5/Zbke3kGuCXHj3bxRWeDtM
+ xB8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+ fh=d+OKTqAAsoxUOmaTMr4n9NN40F3eG+6Kl60LwZkvVzg=;
+ b=L+QT4H2SD6NLEqiPhzJutn7De/Nk4qlJoCC7qSihvn77HbqqQdT74bDa3VJMDbbu0z
+ SvbTwPtGa8e5qtbvpwo4A7v9x30x6sDJWVpvZ5ruegn5F4OB+u6cZR5n8Daf7IgwUUuE
+ 02BdsVfu1k0HX/ZAR/tI3vYoqFTLlg8kaOp3i7PIDo43OdffGRMqudPcp2xoiYkdBYfl
+ L+QA8ACJDxAXPtHC7nmi0/wFKkESPM+kHc834KouPbyLzZ46Xke1afR0N/uI+H+qmxMB
+ S7wjwX3SAru1LUckNdfnuganvS7NhTa/CQJNTAAeIsl1uww3cAm/3IoAuRbZzPgRmfwb
+ U2ag==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796671715; x=1797276515; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+ b=aBZjqyOFPrIXGdd0tl0c4KBHAgq4jC/UQfZ3kpLEva2F/Sa7Gim9gHGIO1NAUb4hR2
+ r7i7W62lKeh+srM+0A6wyEgrpz53SbDRmyMegpO8yUdmkAX96M3PxHNbp1+GFOtQi3MX
+ Odk7Hz1edDcUEvFGWCJEiUCxFhRk1V7n5ZmaseJsLiWDlMs3FaPb8AB2TeMXfji1rFAz
+ 17AU03iCCuDguTEbmPYXzjeWvYZtjXfycXJyrHS6ao2qdLiY5L9/GM4cUqXB70+id2ZL
+ 0AYHaASrmTnhBHyOFryL7EWneLDsu6RJxRuyrDF6ISZavfw2wP4eYi5y1/lL+Jjeuoci
+ JBtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796671715; x=1797276515;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+ b=pxPTthbNDfBGGvBE/jJxHQdWzBE+8NDyF/SKZHpm+eqnvwA7VVtNBt2ro6hYXPzjyY
+ vMKNG4nHe4C5qvYYIbX2PUWxs/naU/bh2IRlrvannoDz0H8PdGL5prDNHWuN8XEwfSXw
+ YhDUwem5kARyrEnmdyPPtr9m5bczj1HUqAThQFpIveMi41KGI7UUA2mr76zoFp9swD2r
+ bUtuR46gWkwbsqUXvpLTL8SWFIGDDvDrsOALrZ/bsRcHC9Moz9ca9YvV/6iAliy6dYWZ
+ l60huIaVKw9SGjUv0retIzcrWxqVkwhyASwj3dXBtSwJeolDTSIVkGHjx/zHNi4T/0Dm
+ yNQQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF8nL53c9zdtHAGw2XeW1y9Pqz8adngL06pZ1yFDLuINDrf8Z6S1jSUQtG5oBiGRAWbbcqxN+pw5qY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF4yZyedQS35e3nv4zXRSKZllTqNcVsyqklgBU4lFV2wJH5ZDxF
+ UwwsdQ4s9kfZtk/MYozWv2jf7O+yygvpxYsaG8S0vTx//IRi4TlZ/UQy5YrWlIHPGDGpBVPRqT5
+ rKB6osIx+co1HDhKD74dpavVRxYWJXeg=
+X-Gm-Gg: AZFdTZchFxcvOjeLoy20ikJQwzKsxZ0LGRLdaT6wOlJbmAOSy4g9kKrW0ntRx0xPihB
+ peY0Fu2DHdzv6BtG3vs9BZpbrIv9Gh8FFC7WbdzHv44RbpzOCVyG7DI1M6jVTXVneBLmFfATOTr
+ m+vI5MHR8Pz7Y5NpjsC6dFhj2la1ImeL91P5L0HEK39pvRvhzShgte039fRKErFSbsQclSrTiGz
+ YHMX0v8aZUK1XgBZMEVBo7eNTSuo3Xw8PLJ33KSQvNxZ25H1xLefkqEztRUie7GYlVn/XmAHD1g
+ KPjbSbHRx1X8lFfHMUyVrI6qHUCOiLuUcRopBIvpxSP2Lp2U26yomiyZ99yKqDhUK+wymBAa8Zw
+ MWmYkPdwIfW7NY0/XyQkxbkCmVjA0sWiRVZ9u526Qc5IWO445mcn84zSiTliRUYUOR43Y+7E1aI
+ sDg0VWuHc0QP8ZmjIxCkech7u9aanqCg==
+X-Received: by 2002:a05:693c:41d7:20b0:387:6345:48b0 with SMTP id
+ 5a478bee46e88-38763454b30mr9211878eec.31.1796671714865; Mon, 07 Dec 2026
+ 11:28:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-11-clamor95@gmail.com>
+ <20261203134100.GA2375065-robh@kernel.org>
+In-Reply-To: <20261203134100.GA2375065-robh@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Mon, 7 Dec 2026 21:28:23 +0200
+X-Gm-Features: Aa3M54oH3fIYhwj6L7lWfC2fFT1hosy9F1XrpDrAdTnGpSM1RypASyAK6HEwR60
+Message-ID: <CAPVz0n0VNW-ovCRB6=iZjDjC7HJLvEqnRiM0Y7cNQV22__vKYA@mail.gmail.com>
+Subject: Re: [PATCH v9 10/13] dt-bindings: display: tegra: Document
+ nvidia,contiguous-rgb-pins property
+To: Rob Herring <robh@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,43 +115,61 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dml_print_mode_support() tests the address of USRRetrainingSupport[j].
-The address is always non-NULL, so the diagnostic reports "Supported"
-even when USR retraining is required and the support flag is clear.
+=D1=87=D1=82, 3 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:41=
+ Rob Herring <robh@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> On Mon, Nov 30, 2026 at 01:41:51PM +0200, Svyatoslav Ryhel wrote:
+> > Document nvidia,contiguous-rgb-pins, which describes the type of panel
+> > wiring used for RGB.
+> >
+> > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > ---
+> >  .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
+> >  1 file changed, 12 insertions(+)
+> >
+> > diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,teg=
+ra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra=
+20-dc.yaml
+> > index 69be95afd5627..4d14fae3d606a 100644
+> > --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc=
+.yaml
+> > +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc=
+.yaml
+> > @@ -127,6 +127,18 @@ allOf:
+> >                $ref: /schemas/types.yaml#/definitions/phandle
+> >                description: phandle of a display panel
+> >
+> > +            nvidia,contiguous-rgb-pins:
+> > +              type: boolean
+> > +              description: |
+> > +                Type of panel wiring used on the board.
+> > +
+> > +                Default is MSB, which corresponds to:
+> > +                LD[23:0] =3D {R[1:0], G[1:0], B[1:0],
+> > +                            R[7:2], G[7:2], B[7:2]}
+> > +
+> > +                If the property is set, corresponds to LSB:
+> > +                LD[23:0] =3D {R[7:0], G[7:0], B[7:0]}
+>
+> My default position on this kind of property is every display controller
+> needs to describe the format of the pins, so we don't need any more
+> vendor specific properties and need a common set of properties to
+> describe it. Maybe this one is unique enough. Maybe not. We probably
+> need either a mapping that could define any component bit on any pin or
+> a property with values that encode specific formats (much like pixel
+> formats).
+>
 
-Read the flag directly, as the mode validation code already does, so
-the diagnostic reports "NOT Supported" in that case.
+Hm, this seems to be used in some parallel bridges, but does not have
+a particular standard, unless I am missing smth. If you have any ideas
+how to describe this configuration, let me know.
 
-Found by Coccinelle using scripts/coccinelle/misc/test_addr.cocci.
-
-Signed-off-by: Baran Tuna <barant@fastmail.com>
----
- drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-index a8519f547dce..74cb65687a50 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
-@@ -412,7 +412,7 @@ void dml_print_mode_support(struct display_mode_lib_st *mode_lib, dml_uint_t j)
- 	dml_print("DML: MODE SUPPORT:     Host VM or Immediate Flip Supported        : %s\n", ((mode_lib->ms.cache_display_cfg.plane.HostVMEnable == false && !mode_lib->scratch.dml_core_mode_support_locals.ImmediateFlipRequiredFinal) || mode_lib->ms.support.ImmediateFlipSupportedForState[j]) ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT:     dram clock change support                  : %s\n", mode_lib->scratch.dml_core_mode_support_locals.dram_clock_change_support == true ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT:     f_clock change support                     : %s\n", mode_lib->scratch.dml_core_mode_support_locals.f_clock_change_support == true ? "Supported" : "NOT Supported");
--	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || &mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
-+	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
- 	dml_print("DML: MODE SUPPORT: ===============================================\n");
- }
- 
-
-base-commit: 13781efe819fdb9a5f5b786f7711214566dde6f0
--- 
-2.56.1
-
+> Rob
