@@ -2,54 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD37606A336
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70845606A330
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0Z2g4uw
+	dkim=pass (1024-bit key) header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=WsQ4rSY/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D54710F58D;
-	Mon,  7 Dec 2026 18:14:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5622610F58E
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 33F5F414C9;
- Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78201F00A04;
- Mon,  7 Dec 2026 18:14:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796667287;
- bh=iXZCe+ld+0CbJ/w1Zv/ICSntMciIjt2ENkRRuJYyBMs=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=j0Z2g4uwRgGRZ9PNc4vQoEQrttdlKUSY5SCWFNkvNqQIIua4suNIfbCRySWRpewav
- Cm4GVz9e1Chd/URMqmpO4fDfym6LPU7wAlnLCZlTWP8qRUmZ5QCx6T0L2Tl7HubJXV
- YCJLECCLD4oTx65T69ROCGn2uKdBdOZ9S1iPBQPn+EOVhMgAFFSXjNCh65M7+FgbON
- jnwoW9OG+Yw7aijMf5MC4GZvCxcb6jWuxK0/t3bPt/OR+BYGK8BTSzFZcCHo+30nLv
- qiebVhUBBYyqaTfC3EzgdYKLRw4wuOsYOOFPr4dz9stg/mkD9H2ypm3mBqX/Xsr8+N
- c7vnLZgu9fTFw==
-Date: Mon, 7 Dec 2026 12:14:45 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vladimir Zapolskiy <vz@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Ritesh Kumar <quic_riteshk@quicinc.com>, devicetree@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Simona Vetter <simona@ffwll.ch>, Bjorn Andersson <andersson@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v2 01/10] dt-bindings: display: panel: novatek,nt36672e:
- Describe the reset GPIO as active low
-Message-ID: <179666728490.1609417.13144325663920474309.robh@kernel.org>
-References: <20261126134508.320700-1-vz@kernel.org>
- <20261126134508.320700-2-vz@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7E4010F58E;
+	Mon,  7 Dec 2026 18:15:01 +0000 (UTC)
+Received: from forward104d.mail.yandex.net (forward104d.mail.yandex.net
+ [51.250.60.164])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 466D510F58E;
+ Mon,  7 Dec 2026 18:14:55 +0000 (UTC)
+Received: from mail-nwsmtp-smtp-production-main-27
+ (mail-nwsmtp-smtp-production-main-27.yp-c.yandex.net)
+ by forward104d.mail.yandex.net (postfix) with ESMTPS id C47D2C0020;
+ Mon, 07 Dec 2026 21:14:52 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-27 with ESMTPSA id
+ fEVX6A1Xba60-Qphokl5T; Mon, 07 Dec 2026 21:14:52 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.com; s=mail;
+ t=1796667292; bh=ZvSjwaz5xfmDCS2JWn5gar2FPE5mTZ+W9+Bkzrw/W4M=;
+ h=Message-ID:Date:Cc:Subject:To:From;
+ b=WsQ4rSY/ipIJUxQdrIcVYtg+POMK8Kgqo5tMs7GDoGMnCIUfqCvhEoAOeSbdUIFxg
+ LjWeNrZjr4MdZbY+cQ1TWP87UjKLbtbDQk/VQP6vPwz6RfZQpD5s7AKnFpArXZ5jK5
+ cGZrKavZny/gkzex/sZWT9LykWwu94acwkTiwtjQ=
+Authentication-Results: mail-nwsmtp-smtp-production-main-27;
+ dkim=pass header.i=@yandex.com
+From: Alex <xnderv@yandex.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Martin Roukala <martin.roukala@mupuf.org>, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Alex <xnderv@yandex.com>, stable@vger.kernel.org
+Subject: [PATCH v3 1/2] drm/nouveau/therm/nv50: mask update bit in fan PWM
+ duty readback
+Date: Mon,  7 Dec 2026 21:14:37 +0300
+Message-ID: <20261207181439.45501-1-xnderv@yandex.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126134508.320700-2-vz@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,26 +53,73 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+nv50_fan_pwm_set() writes the fan duty cycle to 0xe118 with bit 31 set.
+Normally the bit reads back clear, but when the register is read back
+shortly after such a write it can still be set, and nv50_fan_pwm_get()
+returns it as part of the duty cycle.  nvkm_fanpwm_get() then takes
+divs = max(divs, duty), so divs becomes 0x8000xxxx too, and duty * 100
+wraps around in u32 (0x80000000 * 100 == 0 mod 2^32): the fan speed
+reads as 0%.  nvkm_fan_update() uses that as the current speed and
+steps up from it, so it writes 3% to the fan and then ramps it back by
+3% per bump period.
 
-On Thu, 26 Nov 2026 15:44:59 +0200, Vladimir Zapolskiy wrote:
-> The RESET_N pin of Novatec NT36672E panels is an active low signal, and
-> panel-common.yaml expects active low reset GPIOs to be described as such,
-> however the example in the binding describes the reset GPIO as active
-> high, which does not match the panel hardware, but matches the inverted
-> reset signal polarity overlooked in the panel device driver.
-> 
-> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
-> ---
->  .../devicetree/bindings/display/panel/novatek,nt36672e.yaml     | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+Mask bit 31 when reading the duty cycle back.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Fixes: cb9fa62671ac ("drm/nv50/pm: add support for pwm fan control")
+Cc: stable@vger.kernel.org
+Acked-by: Martin Roukala <martin.roukala@mupuf.org>
+Signed-off-by: Alex <xnderv@yandex.com>
+---
+v3: split into one patch per file, as Danilo asked; the sentence on the
+AI assistance moved from the commit message to these notes; code
+unchanged.  Martin's Acked-by was given on the combined patch and is
+kept on both halves.
+v2: https://lore.kernel.org/nouveau/20261029130012.21738-1-xnderv@yandex.com/
+v1: https://lore.kernel.org/all/20261025101640.49779-1-xnderv@yandex.com/
+
+Found with the help of an AI assistant (Claude); reviewed and tested by me.
+
+How it was found: the reads that hit this come from the two therm timers.
+nvkm_therm_alarm() (the 1 s poll) and nvkm_fan_alarm() (the bump alarm)
+both call nvkm_fan_update(), which reads the duty cycle before it writes
+a new one. When the two alarms fire within microseconds of each other,
+the second one reads 0xe118 right after the first one wrote it. On a
+GeForce GTX 560 Ti (GF114, nv50 PWM path) a bpftrace probe on
+nv50_fan_pwm_get() saw 7 of 239 reads in two minutes come 7-25 us after
+the other timer's write with bit 31 still set (e.g. 0x800001e1 with divs
+0x21c), each followed by a drop to 3%.
+
+Testing: same workload and probe with the fix, no such reads in 155 and
+no fan drops.
+
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
+index 9cf16a7..9272256 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/nv50.c
+@@ -72,7 +72,11 @@ nv50_fan_pwm_get(struct nvkm_therm *therm, int line, u32 *divs, u32 *duty)
+ 
+ 	if (nvkm_rd32(device, ctrl) & (1 << line)) {
+ 		*divs = nvkm_rd32(device, 0x00e114 + (id * 8));
+-		*duty = nvkm_rd32(device, 0x00e118 + (id * 8));
++		/*
++		 * Bit 31 is the update trigger set by pwm_set();
++		 * it can still read back as set after a write.
++		 */
++		*duty = nvkm_rd32(device, 0x00e118 + (id * 8)) & 0x7fffffff;
+ 		return 0;
+ 	}
+ 
+-- 
+2.53.0
 
