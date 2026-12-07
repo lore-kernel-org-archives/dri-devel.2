@@ -2,57 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D595D606A32D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83664606A6A7
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPofdwx/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUTl/du3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 435A810EA90;
-	Mon,  7 Dec 2026 14:48:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7116F10EA90;
- Mon,  7 Dec 2026 14:48:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796654899; x=1828190899;
- h=from:to:cc:subject:date:message-id:mime-version;
- bh=r+IZxgMULEPrFO6twEPBPUtZGsV3oesNVSrXYV4ipnM=;
- b=jPofdwx/CTJ07VGUl4uxfIsuO2GQHp7DqxWUphfBcTZXJVxF8uDY4eMh
- 5RPK3Vpqx+ZSRqkThtUz8U+tkRmn/u60IjOYGDxUIVO396Hb3RLQ+3xg4
- NUvH0sYiFYxzE5S/ZgIZ1Fu/Gq4IuJhdW4zNYT/dE4nPnBXhxz10YB8Tz
- B7azMbkIo87KXVMIKr3GhyLRPmdWNiVUGUDudwLXBNCNm4itxwOKUWN7y
- 3gSFEUtJ75BfdNCX/X4iaqsBTCplUFFzXE0YFwwVYWw2nvZMkaNAReru8
- CTJ4cyx72d3wyf1ENOD+3PP4vR/FfofxhQzVKrjR6dxWP/Yi4o1JemJbW w==;
-X-CSE-ConnectionGUID: HoglsE5SSFyF3j/nAYDd4g==
-X-CSE-MsgGUID: nJ6X4z5nRtGcTlXZICSZug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5484819"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5484819"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:48:18 -0800
-X-CSE-ConnectionGUID: E7gWYyrqTsWg5RBlvr5msw==
-X-CSE-MsgGUID: PpDaVQsdRTq3IuGK3gP/9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14513783"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.40])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:48:15 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- Nathan Chancellor <nathan@kernel.org>, linux-kbuild@vger.kernel.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: kconfig transitional symbol woes
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Date: Mon, 07 Dec 2026 16:48:12 +0200
-Message-ID: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id DD34810E33A;
+	Mon,  7 Dec 2026 14:55:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A55E510E33A
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:55:46 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6BF9A436A9;
+ Mon,  7 Dec 2026 14:55:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18B11F00A13;
+ Mon,  7 Dec 2026 14:55:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796655346;
+ bh=PZANtnRFKp1CGFdj56/YtcXp5TkOywnNEYdKz7Evr00=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=bUTl/du3lBoamHMgb6jn7DnElCdWeAR2zPyYHnkybPjRfYX6s1Qg943zkssWHRB1o
+ 15MXWpjPoH0JBKSTbyg57UVAJ4tvniyFTPfPjHhRv6gLZ/BejMHJU8FHtkH5KubFZv
+ nbFyxGgTXTVsXVo+vQoxWKp1q5W1cXnw9hEMEgy9srpkyJIFive0U9UHfJ0PLom8TY
+ MajOiDOPAXyE6DfcpRShF7o+0Q1lY+P4B9yC4U2Z4UA4vcFzvyhKb2PsL1CvndgJpv
+ qNVEqLu4vR9VpH5R5eYiGf1tf9lMMBoyTPaU2k8rCnYYsk4y3amEbFkU1pynYOIXCN
+ KJ9ly5G7j2q7w==
+Date: Mon, 7 Dec 2026 08:55:44 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Helge Deller <deller@gmx.de>, Kevin Hilman <khilman@baylibre.com>,
+ Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>,
+ kernel@pyra-handheld.com, Maxime Ripard <mripard@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Peter Ujfalusi <peter.ujfalusi@gmail.com>,
+ Roger Quadros <rogerq@kernel.org>, Mark Brown <broonie@kernel.org>,
+ Andreas Kemnade <andreas@kemnade.info>, linux-gpio@vger.kernel.org,
+ Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Thomas Zimmermann <tzimmermann@suse.de>,
+ linux-arm-kernel@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Daniel Thompson <danielt@kernel.org>, linux-fbdev@vger.kernel.org,
+ linux-sound@vger.kernel.org, linux-pwm@vger.kernel.org,
+ letux-kernel@openphoenux.org, Takashi Iwai <tiwai@suse.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Linus Walleij <linus.walleij@linaro.org>, devicetree@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Russell King <linux@armlinux.org.uk>, Conor Dooley <conor+dt@kernel.org>,
+ Jarkko Nikula <jarkko.nikula@bitmer.com>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+ linux-leds@vger.kernel.org, linux-omap@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH v2 01/20] dt-bindings: gpio: twl4030: Document REGEN GPIO
+Message-ID: <179665534373.4056047.4108367585040750676.robh@kernel.org>
+References: <cover.1795505160.git.hns@goldelico.com>
+ <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,40 +76,38 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-I'm trying to use the "transitional" kconfig symbols, seems like a
-useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
-and drivers/gpu/drm/xe/Kconfig.
+On Tue, 24 Nov 2026 08:25:41 +0100, H. Nikolaus Schaller wrote:
+> Document the optional ti,use-regen property for the TWL4030 GPIO
+> controller. It exposes the REGEN power-management output through the
+> GPIO controller so that device tree consumers can control it using a
+> GPIO specifier.
+> 
+> The property is opt-in to preserve the existing GPIO numbering for
+> systems that do not use REGEN as a GPIO.
+> 
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+> ---
+> 
+> Notes:
+>     Changes against V1:
+>     - Replaces the former REGEN regulator binding following Mark Brown's
+>       recommendation to model the control signal as a GPIO and
+>       Krzysztof Kozlowski's binding review.
+>     - Expand the binding commit message to explain why REGEN exposure is
+>       opt-in and how consumers use it.
+>     - Commit-message review assisted by ChatGPT.
+> 
+>  Documentation/devicetree/bindings/gpio/ti,twl4030-gpio.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
 
-Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
-block, and that is in turn included from drivers/video/Kconfig inside an
-"if HAS_IOMEM" block.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-It took me a while to realize those if clauses were the cause for the
-"error: transitional symbols can only have help sections"
-messages. Apparently they effectively turn into dependencies for the
-transitional symbols which you can't have. The error messages weren't
-really helpful at all, but I figured it out.
-
-The bigger problem is that I'd have to move the relevant kconfig symbols
-somewhere pretty detached from the driver Kconfig files to not have the
-dependency. It's ugly, and I fear they'll also be forgotten there.
-
-Is there a way to ignore the dependencies for transitional symbols that
-are not immediately in the kconfig description itself? I think we'd want
-to use the feature all over the place in the drm subsystem, but as it
-is, this requires a separate "Kconfig.transitional" dumping ground
-Kconfig files included somewhere high up or similar.
-
-BR,
-Jani.
-
--- 
-Jani Nikula, Intel
