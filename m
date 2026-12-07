@@ -2,43 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E7E606A31C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8509B606A31C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knk2bwQr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRjsodBQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BF8F10E43A;
-	Mon,  7 Dec 2026 19:38:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E208A10E83B;
+	Mon,  7 Dec 2026 19:39:11 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 355C010E43A
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:38:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 786DD10E83B
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:39:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E1AB343ACB;
- Mon,  7 Dec 2026 19:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54D11F00A11;
- Mon,  7 Dec 2026 19:38:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 46F37432B6;
+ Mon,  7 Dec 2026 19:39:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0FA1F00936;
+ Mon,  7 Dec 2026 19:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796672280;
- bh=d2l0ZIkVIPRqjCembngO2VdJadrSPuA36yttqiNCG5I=;
+ s=k20260515; t=1796672345;
+ bh=qvc6spWc07jCE61EYZHmYZULX8uGL0iozy7xTOxFHV4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Knk2bwQr+mdyEaqLMvsh11GJnQw0n6BhD41kDoNPs5QgA/htbThdFI0e06oTOW39j
- dBVnxIrbyR0+vJ2Q1QLYePKfvoxKznGFI23vKgu4DLMYns79h24rZrV52wwvmA8y/l
- aY5ior2VbP4NXwVwGk1Iw12YwZXHZpYTIUaalf2pj62+YlM7IPSllDqqfCWx5vDnZv
- hDMMUsU0Zusk8Tm3SGfWqL2H/1la92dncxeTVY0zr3vs69zcFiLTZTgBbJRrAakj39
- YpmJndfpVYBkyWHhgqSeqV7Rjxz1BjAR+JgnNjUS70ETlPloFUzHwPexTTpclDFSTc
- ZxLsWQfmlbzhg==
-Message-ID: <sashiko-outbox-254904@kernel.org>
+ b=KRjsodBQ60CNRwkEmGjjBRTODCIcUvfntl7DsfJ0F5fJGuHvYL/HJsiCesQoZFjDu
+ prS7Le0vpSauy0Pt8dI4Ro8nuFE78agbGHN+7KNdGDjUO5PxIGXr875csMTE1k2wFR
+ UXf55oGomAkpqhqgH0zyXkkaRXxXF9+DSZx+DkObpRLK9Tmc1YIYwr3jUDD7Hj5Ykp
+ YXcFGobFCim6EzixbBNACdnoSzcbVH4j9/5DvMmzJl+QIOYPIK2l6zQ2nh+2qY1NYm
+ 6hgeadBjez+sK2MYYm/UIKptNAvOmVisdM1eKwplCuUhxCQCJ79mrCqmJRNhJ2bZIM
+ JtPvD5GXQncGg==
+Message-ID: <sashiko-outbox-254907@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 23/33] iommu/vsi-iommu: implement iova_to_phys_length
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-24-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-24-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH v7 06/34] gpu: nova-core: vgpu: initialize runtime
+ parameters after GSP boot
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
+ joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
+ kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <e74008f0d4e2bbec594e5a55f0fc5c93face69d4.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <e74008f0d4e2bbec594e5a55f0fc5c93face69d4.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:38:00 +0000
+Date: Mon, 07 Dec 2026 19:39:02 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,63 +73,72 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] iommu/vsi-iommu: vsi_iommu_iova_to_phys_length() open-codes
-  range length
+- [High] gpu: nova-core: inverted pin-init lifetimes on Gpu::vgpu break
+  build
 --
 
-commit 635be539448d9409594272326979ff08fefdcb3d
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 40a2d43c56046be5269f705eb0db7813b9fc089a
+Author: Zhi Wang <zhiw@nvidia.com>
 
-iommu/vsi-iommu: implement iova_to_phys_length
+gpu: nova-core: vgpu: initialize runtime parameters after GSP boot
 
-This commit replaces vsi_iommu_iova_to_phys() with
-vsi_iommu_iova_to_phys_length(), returning PHYS_ADDR_MAX on lookup failure
-and reporting the remaining mapped length within the 4 KiB page clamped to
-last_iova.
+This commit adds a VgpuManager field to Gpu and initializes it after a
+vGPU-enabled GSP boot with the channel ID pool, FIFO engine list, VMMU
+segment size, and total channel count.
 
-> diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
-> index f0963e0406c7e..f6cf47eda4655 100644
-> --- a/drivers/iommu/vsi-iommu.c
-> +++ b/drivers/iommu/vsi-iommu.c
-
+> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+> index 4dd843dae01d1..ae16b0eb424b9 100644
+> --- a/drivers/gpu/nova-core/gpu.rs
+> +++ b/drivers/gpu/nova-core/gpu.rs
 [ ... ]
-
-> @@ -310,10 +314,22 @@ static phys_addr_t vsi_iommu_iova_to_phys(struct io=
-mmu_domain *domain,
->  	if (!vsi_pte_is_page_valid(pte))
->  		goto unlock;
-> =20
-> -	phys =3D vsi_pte_page_address(pte) + vsi_iova_page_offset(iova);
-> +	phys =3D vsi_pte_page_address(pte) + offset;
-> +	found =3D true;
-> =20
->  unlock:
->  	spin_unlock_irqrestore(&vsi_domain->lock, flags);
-> +	if (!found)
-> +		return PHYS_ADDR_MAX;
+> @@ -388,6 +391,8 @@ unsafe fn new(
+>  #[pin_data]
+>  pub(crate) struct Gpu<'gpu> {
+>      pub(crate) spec: Spec,
+> +    #[uses('gsp_resources)]
+> +    vgpu: Option<VgpuManager<'chid_pool>>,
+>      /// GSP event interrupt registration, and the enable of its subtree.
+>      ///
+>      /// Must be kept declared *before* `gsp_resources`, so that the hand=
+ler is unregistered, and
+[ ... ]
+> @@ -596,6 +601,20 @@ pub(crate) fn new<'a>(
+>                      bar1,
+>                  )
+>              },
 > +
-> +	/*
-> +	 * The reported length is measured from @iova to the end of the
-> +	 * page, clamped to @last_iova.
-> +	 */
-> +	if (mapped_length)
-> +		*mapped_length =3D min_t(size_t, SPAGE_SIZE - offset,
-> +				       last_iova - iova + 1);
+> +            vgpu: {
+> +                let info =3D &gsp_resources.get_ref().boot_result.static=
+_info;
+> +                match gsp_resources.vgpu_state {
+> +                    VgpuState::Disabled =3D> None,
+> +                    VgpuState::Enabled { .. } =3D> Some(VgpuManager::new(
+> +                        chid_pool.get_ref(),
+> +                        info.fifo_engine_list(),
+> +                        info.vmmu_segment_size,
+> +                        cv!(TOTAL_CHANNELS.get()),
+> +                    )),
+> +                }
+> +            },
+> +
+>          })
+>      }
 
-[Severity: Low]
-Can last_iova - iova + 1 wrap to 0 or truncate in min_t(size_t, ...)?
+[Severity: High]
+Does Gpu::vgpu invert its pin-init lifetimes and break the build here?
 
-On a full-address-space query [0, ~(dma_addr_t)0], last_iova - iova + 1
-wraps to 0, and on 32-bit size_t builds with 64-bit dma_addr_t a 2^32-byte
-range truncates to 0.  Returning a zero mapped_length makes
-iommu_iova_to_phys_length() hit WARN_ON_ONCE(!len) and fail the valid
-translation with PHYS_ADDR_MAX.
+In struct Gpu, gsp_resources is declared before chid_pool, so pin_data
+provides 'chid_pool: 'gsp_resources, not 'gsp_resources: 'chid_pool.
+VgpuManager::new() unifies chid_pool.get_ref() and info.fifo_engine_list()
+under one lifetime, so Option<VgpuManager<'chid_pool>> fails to compile.
 
-Commit "iommu: introduce iova_to_phys_length in iommu_domain_ops" added
-iommu_iova_range_len() to compute this length with saturation; using
-min_t(size_t, SPAGE_SIZE - offset, iommu_iova_range_len(iova, last_iova))
-avoids the wraparound and truncation.
+Swapping the lifetimes to #[uses('chid_pool)] and
+Option<VgpuManager<'gsp_resources>>, matching _gsp_subtree, fixes this.
+
+A later patch in this series, commit "gpu: nova-core: vgpu: add instance
+create/destroy", rewrites Gpu::vgpu and resolves the build error, but
+leaving this unfixed breaks compilation and git bisect until then.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D23
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D6
