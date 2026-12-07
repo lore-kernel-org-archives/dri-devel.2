@@ -2,55 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743D2606A699
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9554606A689
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqww2+Fw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DCD0B10F557;
-	Mon,  7 Dec 2026 20:40:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 151F610E092;
+	Mon,  7 Dec 2026 20:54:01 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 55FCD10F557
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:40:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F337510E092;
+ Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0D01942392;
- Mon,  7 Dec 2026 20:40:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7936C1F00936;
- Mon,  7 Dec 2026 20:40:26 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 948BF402CD;
+ Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3D31F0093B;
+ Mon,  7 Dec 2026 20:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796676028;
- bh=N9jFDFv/yb+0aCZXOqvmfWm0vShwd0d14enAygxgt0E=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Oqww2+FwT3NdXqDoOiIM955elmkoWiUlT5BJtHWhOOBRjEyESmh9jPxwZU3fiO17N
- 3qIwGDyDL9eMjCHLlDjADhmkd6uXdV3KJflRBIyeVo0IIBaKlBAtnK7ss4GNkdmGpn
- 9PVTcEe79RHqAvKQBeplyXexYzur4rIgWc4XcNlFnh2Ml5d/5Ii66VoiBLVBcSbljP
- mlMLWeQzixzmig5RQYwKGyc7R8ujtZcXN8t/6uoPQ7cIKI3mT/hmEpq+ESgV1L9Q6O
- dnPMeU9Sp512VSHiHitZeyc7Db78opJgp7FF8rl0lpmPwgfYU54XsZC9X6I3XdRqIz
- c4ob1J51qvn1w==
-Message-ID: <sashiko-outbox-255047@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/34] gpu: nova-core: mm: borrow BarUser for
- temporary BAR1 access
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
- joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
- kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <53752d867c9cc1a18b624569807ebd91ab38e10c.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <53752d867c9cc1a18b624569807ebd91ab38e10c.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:40:26 +0000
+ s=k20260515; t=1796676834;
+ bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=OlbLcMOMDfIYoW6lx7hUFGewI1wTSusLXfHVW0XbtjCsUrCxnJWNfJ1vUOy0hFSZW
+ l41T+cy3/OTX6jRC3otZyAOdn2x1TrFsGldwchP8rjQEWydkoDJgFi20HHlBDwK+qS
+ xDGIFI1yuRzuClIeIefmulN2OeL7UmREaEnYBlbdhCoaaAIBLVPX+o54ZSWGxGKJfb
+ WiqnesrEI5k6tWHexnDvlzqvdiKaJXecjIawnOWDEO44fNg1Ca2Pqy+Qf9zAlHCC13
+ vgiWqjWFQWycVBO8IyUmpJB08VPUB7kylDI3gOtPnao0OgP3fBv7/0nJEXBFmYCQAA
+ vAB1NUQ9QMJ3w==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the drm-msm tree
+Date: Mon,  7 Dec 2026 15:53:51 -0500
+Message-ID: <20261207205351.925398-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axbbCNgsoaf8zFof@sirena.org.uk>
+References: <axbbCNgsoaf8zFof@sirena.org.uk>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,51 +57,52 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpu: nova-core: commit message describes already-merged
-  BarUser changes
---
+On Mon, Dec 07, 2026 at 04:12:56PM +0000, Mark Brown wrote:
+>  	ret = drm_mode_config_create_initial_state(ddev);
+>  	if (ret)
+> -		goto err_msm_uninit;
+> +		goto err_destroy_event_threads;
 
-commit b33912cabdb2969cd56a9b1bbe83ebf643201dce
-Author: Zhi Wang <zhiw@nvidia.com>
+This leaves the irq installed. We're past msm_irq_install() here, and
+since cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
+msm_drm_init() no longer calls msm_drm_kms_uninit() when this fails.
 
-> gpu: nova-core: mm: borrow BarUser for temporary BAR1 access
->
-> Temporary BAR1 access needs a borrow of the GPU-owned BarUser. Store
-> BarUser inline in Gpu and borrow it in BarUserAccess, avoiding a separate
-> allocation and reference counting for these accesses. Update the existing
-> self-test entry points to accept the borrowed interface.
->
-> No functional change is intended.
->
-> Cc: Alistair Popple <apopple@nvidia.com>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+I think it needs this on top (compile tested only), and the same when
+drm-msm gets merged into drm:
 
-[Severity: Medium]
-Does the commit message match the actual changes in this patch?
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Storing BarUser inline in Gpu, borrowing it in BarUserAccess, and updating
-the self-tests to take &BarUser were already merged in 224618807575 ("gpu:
-nova-core: remove unnecessary Arc around BarUser") and 05e647ea4069 ("gpu:
-nova-core: mm: get rid of Arc<BarUser> in BarUserAccess").
+diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+index 9fa770db7a480..d2e6b97e423df 100644
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -329,12 +329,16 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
+ 
+ 	ret = drm_mode_config_create_initial_state(ddev);
+ 	if (ret)
+-		goto err_destroy_event_threads;
++		goto err_uninstall_irq;
+ 
+ 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_handler);
+ 
+ 	return 0;
+ 
++err_uninstall_irq:
++	pm_runtime_get_sync(dev);
++	msm_irq_uninstall(ddev);
++	pm_runtime_put_sync(dev);
+ err_destroy_event_threads:
+ 	msm_drm_kms_destroy_event_threads(kms);
+ 	msm_disp_snapshot_destroy(ddev);
 
-The diff only replaces &this.bar_user with this.bar_user.as_ref().get_ref()
-in Gpu::run_selftests() and narrows bar_user::run_self_test() from
-pub(crate) to pub(super).  Should this patch be dropped as a rebase remnant,
-or rewritten to describe these two cleanups?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D10
+-- 
+Thanks,
+Sasha
