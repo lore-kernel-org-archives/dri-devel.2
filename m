@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E5A606A326
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FB9606A31F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rP4ik4AU
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tsPL5JD9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4BCFA10F2A6;
-	Mon,  7 Dec 2026 12:02:50 +0000 (UTC)
-Received: from out30-99.freemail.mail.aliyun.com
- (out30-99.freemail.mail.aliyun.com [115.124.30.99])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3711F10F2A0
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 348B810F299;
+	Mon,  7 Dec 2026 12:02:55 +0000 (UTC)
+Received: from out30-97.freemail.mail.aliyun.com
+ (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E438010F297
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644962; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=W6MRJp9MbeW2K4FpjjKZu4V/4B3S2ZGal7an0x9/bjo=;
- b=rP4ik4AUfSbfSYSQv+X+eFEua2v85C1/ZyWAghrtKq8c3GCQXJcpxoxgMblqkGhWJxZjaSmE1DZKz8gUUqh66gU5lFcX6Bvin3UhivAHsuD5Ou/1TEPv8U06adIdBqOvWi2wyMXyNyO1cGxlAzkQdNHpIQbBVMd6X3D6JgIbChA=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R111e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
+ t=1796644957; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=2d+ulzjgu4ykjBhj2JbEXIbutyW/5fVZJHg8XWqNoOA=;
+ b=tsPL5JD9UdNDN4gjWkUN5DgGU1tlgA5/QCBONOyyrfTASBlVqQIK0BDpuR6cKfy2ZR0xMoKXL/LPgND7XwFVl1q/g5vvmEUg1qrGjL8l2LEfva8Dh/SJgWSrHfclp405RE2J/wj/eb7bZF7Wrnekhd+aqwk2Ovu6xyWLCn1rrhA=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R741e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037033178;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVptzY_1796644656; 
+ TI=SMTPD_---0XGVptvZ_1796644652; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVptzY_1796644656 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:36 +0800
+ fp:SMTPD_---0XGVptvZ_1796644652 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:32 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,10 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 05/33] iommu/generic_pt: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:23 +0800
-Message-ID: <20261207115651.989223-6-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 01/33] iommu: introduce iova_to_phys_length in
+ iommu_domain_ops
+Date: Mon,  7 Dec 2026 19:56:19 +0800
+Message-ID: <20261207115651.989223-2-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,280 +69,336 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend the Generic Page Table framework to implement
-iova_to_phys_length. The new API matches the struct iommu_domain_ops
-callback: it translates the range starting at @iova and ending at
-@last_iova (inclusive) and returns both the physical address and the
-length of the physically contiguous mapping.
+Add the iova_to_phys_length callback to struct iommu_domain_ops
+alongside the existing iova_to_phys. The new callback translates the
+range starting at @iova and ending at @last_iova (inclusive) and
+returns both the physical address and the length of the physically
+contiguous mapping in a single page table walk:
 
-The walk is now like unmap: it keeps walking entries and stops walking
-when it hits a physical address discontiguity, the stop point defines
-the result length. Consecutive entries at the same level with the same
-size and a physically contiguous output address are merged, with sizes
-computed through log2_to_int(). The returned physical address is
-adjusted with the offset of @iova within its mapping granularity and
-the length is measured from @iova, clamped to @last_iova. When
-@mapped_length is NULL the accumulation is skipped and only a single
-entry is translated.
+- The returned physical address corresponds to @iova, including any
+  offset of @iova within its mapping granularity, or PHYS_ADDR_MAX if
+  there is no translation.
+- When @mapped_length is non-NULL it is set to the number of bytes
+  starting at @iova that map physically contiguously, up to the first
+  physical discontiguity or @last_iova, whichever comes first. When
+  @mapped_length is NULL the accumulation is skipped and only a single
+  entry is translated.
+- Drivers that cannot accumulate internally may report the length of
+  only the entry translating @iova, the core code continues to
+  accumulate on top of that.
 
-Translation failure now returns PHYS_ADDR_MAX instead of 0,
-implementing the "PHYS_ADDR_MAX would be a better error code" vision
-noted by commit 41cdc2a3d41b ("iommupt: Return zero for invalid
-iova_to_phys() ranges"). The old iova_to_phys() is kept as a thin
-wrapper around the new implementation that converts PHYS_ADDR_MAX back
-to 0 to preserve its historical external behavior.
+Add the iommu_iova_range_len() helper that computes the length of an
+inclusive [@iova, @last_iova] range, saturating at SIZE_MAX so that a
+range spanning the whole address space cannot wrap around to 0 on
+32 bit where size_t is narrower than dma_addr_t.
 
-Update the IOMMU_PT_DOMAIN_OPS macro to set .iova_to_phys_length.
+Add the iommu_iova_to_phys_length() core function that:
+- Checks ops->iova_to_phys_length first (preferred path) and falls
+  back to ops->iova_to_phys with a PAGE_SIZE length for unmigrated
+  drivers, so all the non-iommupt paths get the accumulation for free.
+- Accumulates across entries in the core until a physical
+  discontiguity or @last_iova is reached, so a caller of this function
+  always gets a maximal contiguous physical range as efficiently as
+  possible.
+- Returns a non-zero length for identity domains, the whole requested
+  range is inherently contiguous.
+- Determines validity of the domain through the domain ops instead of
+  special-casing the domain type.
+- Calls cond_resched() in the accumulation loop to prevent soft lockup
+  or scheduler warnings when scanning large IOVA ranges. All callers
+  (vfio holding iommu->lock mutex, iommufd holding pages->mutex) are
+  in sleepable context, so cond_resched() is safe.
 
-Also convert the iommufd selftest iommufd_test_md_check_pa() from the
-direct ops->iova_to_phys call to iommu_iova_to_phys() in this commit to
-maintain bisectability: after IOMMU_PT_DOMAIN_OPS flips to
-.iova_to_phys_length, ops->iova_to_phys becomes NULL for mock domains.
+A zero mapped_length from a driver is a bug: it cannot make forward
+progress, so iommu_iova_to_phys_length() emits WARN_ON_ONCE() and
+fails the translation, returning PHYS_ADDR_MAX with *mapped_length
+left at the 0 it was cleared to on entry. Guessing a PAGE_SIZE step
+instead would silently report a contiguity the driver never claimed.
+Non-zero lengths smaller than PAGE_SIZE are legitimate for
+non-aligned iova (e.g. iova at the last byte of a 4K page).
 
-The length of the inclusive [@iova, @last_iova] range is computed
-through the core iommu_iova_range_len() helper, which saturates at
-SIZE_MAX so that a range spanning the whole address space cannot wrap
-around to 0, and the same-level scan stops as soon as the accumulated
-segment already covers @last_iova, since no further entry can extend
-the reported length.
+iommu_iova_to_phys() is rewritten as a direct exported function that
+checks identity domain and ops->iova_to_phys_length without going
+through the full iommu_iova_to_phys_length() path, avoiding
+unnecessary overhead on the DMA sync hot path while converting
+PHYS_ADDR_MAX back to 0 to preserve the historical return convention.
+
+On failure, *mapped_length is always set to 0 so that the output
+parameter is defined on all paths.
+
+This enables callers like VFIO to efficiently traverse the IOVA space
+by the actual mapping granularity instead of fixed PAGE_SIZE steps.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/generic_pt/iommu_pt.h | 148 +++++++++++++++++++++++-----
- drivers/iommu/iommufd/selftest.c    |   2 +-
- include/linux/generic_pt/iommu.h    |  11 ++-
- 3 files changed, 133 insertions(+), 28 deletions(-)
+ drivers/iommu/iommu.c | 155 ++++++++++++++++++++++++++++++++++++++++--
+ include/linux/iommu.h |  55 +++++++++++++++
+ 2 files changed, 205 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/iommu/generic_pt/iommu_pt.h b/drivers/iommu/generic_pt/iommu_pt.h
-index 837d835e4fad..ebc51da45688 100644
---- a/drivers/iommu/generic_pt/iommu_pt.h
-+++ b/drivers/iommu/generic_pt/iommu_pt.h
-@@ -180,57 +180,159 @@ static inline unsigned int compute_best_pgsize(struct pt_state *pts,
- 				      pts->range->va, pts->range->last_va, oa);
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index b486b8bbd1fc..1d3570a77328 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -2544,15 +2544,160 @@ void iommu_detach_group(struct iommu_domain *domain, struct iommu_group *group)
  }
+ EXPORT_SYMBOL_GPL(iommu_detach_group);
  
--static __always_inline int __do_iova_to_phys(struct pt_range *range, void *arg,
--					     unsigned int level,
--					     struct pt_table_p *table,
--					     pt_level_fn_t descend_fn)
-+struct iova_to_phys_length_data {
-+	pt_oaddr_t phys;
-+	pt_vaddr_t seg_end;
-+	pt_vaddr_t last_va;
-+	bool want_length;
-+};
-+
-+static __always_inline int __do_iova_to_phys_length(struct pt_range *range,
-+						    void *arg,
-+						    unsigned int level,
-+						    struct pt_table_p *table,
-+						    pt_level_fn_t descend_fn)
- {
- 	struct pt_state pts = pt_init(range, level, table);
--	pt_oaddr_t *res = arg;
-+	struct iova_to_phys_length_data *data = arg;
-+	unsigned int entry_lg2sz;
-+	pt_vaddr_t entry_sz;
-+	pt_vaddr_t seg_start;
-+	pt_oaddr_t expected_oa;
- 
- 	switch (pt_load_single_entry(&pts)) {
--	case PT_ENTRY_EMPTY:
--		return -ENOENT;
-+	case PT_ENTRY_OA:
-+		break;
- 	case PT_ENTRY_TABLE:
- 		return pt_descend(&pts, arg, descend_fn);
--	case PT_ENTRY_OA:
--		*res = pt_entry_oa_exact(&pts);
-+	default:
-+		return -ENOENT;
-+	}
-+
-+	data->phys = pt_entry_oa_exact(&pts);
-+
-+	/*
-+	 * Without a length request only this entry is translated, skip
-+	 * the accumulation scan entirely.
-+	 */
-+	if (!data->want_length)
- 		return 0;
-+
-+	entry_lg2sz = pt_entry_oa_lg2sz(&pts);
-+	entry_sz = log2_to_int(entry_lg2sz);
-+	seg_start = log2_set_mod(range->va, 0, entry_lg2sz);
-+	data->seg_end = seg_start + entry_sz;
-+
-+	/*
-+	 * Scan the remaining entries at this level. The walk may be
-+	 * at the top level for formats that support top-level leaf
-+	 * entries (e.g. BCM2712's 4MB leaf at level 1). The number
-+	 * of items in the table is used as the scan upper bound.
-+	 */
-+	pts.end_index = log2_to_int_t(unsigned int, pt_num_items_lg2(&pts));
-+	expected_oa = pt_entry_oa(&pts) + entry_sz;
-+	pt_next_entry(&pts);
-+
-+	while (pts.index < pts.end_index && data->seg_end <= data->last_va) {
-+		pt_load_entry(&pts);
-+		if (pts.type != PT_ENTRY_OA)
-+			break;
-+		if (pt_entry_oa_lg2sz(&pts) != entry_lg2sz)
-+			break;
-+		if (pt_entry_oa(&pts) != expected_oa)
-+			break;
-+		data->seg_end += entry_sz;
-+		expected_oa += entry_sz;
-+		pt_next_entry(&pts);
- 	}
--	return -ENOENT;
-+
-+	return 0;
- }
--PT_MAKE_LEVELS(__iova_to_phys, __do_iova_to_phys);
-+
-+PT_MAKE_LEVELS(__iova_to_phys_length, __do_iova_to_phys_length);
- 
- /**
-- * iova_to_phys() - Return the output address for the given IOVA
-+ * iova_to_phys_length() - Translate an IOVA returning phys and length
-  * @domain: Table to query
-  * @iova: IO virtual address to query
-+ * @last_iova: Last IO virtual address to translate (inclusive)
-+ * @mapped_length: Output for the contiguous mapped length in bytes
-  *
-- * Determine the output address from the given IOVA. @iova may have any
-- * alignment, the returned physical will be adjusted with any sub page offset.
-+ * Walk the IOMMU page table to translate @iova to a physical address while
-+ * also returning the length of the physically contiguous mapping through
-+ * @mapped_length. The walk is like unmap: it keeps walking entries and stops
-+ * walking when it hits a physical address discontiguity, the stop point
-+ * defines the result length.
+-phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova)
++/**
++ * iommu_iova_to_phys_length - Translate an IOVA range to a physical address
++ * @domain: IOMMU domain to query
++ * @iova: IO virtual address to translate
++ * @last_iova: Last IO virtual address of the range to translate (inclusive).
++ *             Must be >= @iova; violating this is a caller bug and triggers
++ *             WARN_ON_ONCE().
++ * @mapped_length: Output parameter for the contiguously mapped length.
++ *                 May be %NULL to request translation without length
++ *                 accumulation.
 + *
-+ * @iova may have any alignment, the returned physical address is adjusted
-+ * with any sub page offset, and the length is measured from @iova to the end
-+ * of the contiguous segment, clamped to @last_iova. When @mapped_length is
-+ * NULL the accumulation is skipped and only a single entry is translated.
-  *
-  * Context: The caller must hold a read range lock that includes @iova.
-  *
-- * Return: 0 if there is no translation for the given iova.
-+ * Return: The physical address, or PHYS_ADDR_MAX if there is no translation
-+ * for the given iova.
-  */
--phys_addr_t DOMAIN_NS(iova_to_phys)(struct iommu_domain *domain,
--				    dma_addr_t iova)
-+phys_addr_t DOMAIN_NS(iova_to_phys_length)(struct iommu_domain *domain,
-+					   dma_addr_t iova,
-+					   dma_addr_t last_iova,
-+					   size_t *mapped_length)
++ * Translate @iova within @domain and return the physical address it maps to,
++ * including any offset of @iova within its mapping granularity, together with
++ * the length of the physically contiguous mapping starting at @iova.
++ *
++ * When @mapped_length is non-NULL it is set to the number of bytes starting
++ * at @iova that map physically contiguously, up to the first physical
++ * discontiguity or @last_iova, whichever comes first. Callers stepping
++ * through the IOVA space by the returned length will visit every mapping
++ * exactly once, using the actual mapping granularity instead of fixed
++ * PAGE_SIZE steps. When @mapped_length is NULL the accumulation is skipped
++ * and only a single entry is translated.
++ *
++ * Drivers that cannot accumulate internally may report the length of only
++ * the entry translating @iova, this function continues to accumulate across
++ * entries on top of that, so the result is always a maximal contiguous
++ * physical range. For identity mappings the full requested range is
++ * inherently contiguous.
++ *
++ * Validity of the domain is determined through the domain ops, a domain
++ * without translation ops is simply untranslated.
++ *
++ * Return: The physical address corresponding to @iova, or PHYS_ADDR_MAX if
++ * the translation fails. On failure, @mapped_length is set to 0 and
++ * PHYS_ADDR_MAX is returned.
++ *
++ * Implementations must return a non-zero @mapped_length on success; a zero
++ * length is treated as a driver bug and the translation is failed.
++ */
++phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
++				      dma_addr_t iova, dma_addr_t last_iova,
++				      size_t *mapped_length)
  {
- 	struct pt_iommu *iommu_table =
- 		container_of(domain, struct pt_iommu, domain);
-+	struct iova_to_phys_length_data data = {
-+		.want_length = mapped_length,
-+		.last_va = last_iova,
-+	};
- 	struct pt_range range;
--	pt_oaddr_t res;
- 	int ret;
- 
+-	if (domain->type == IOMMU_DOMAIN_IDENTITY)
++	size_t range_len, len;
++	phys_addr_t phys;
++
++	if (mapped_length)
++		*mapped_length = 0;
++
 +	if (WARN_ON_ONCE(iova > last_iova))
 +		return PHYS_ADDR_MAX;
 +
- 	ret = make_range(common_from_iommu(iommu_table), &range, iova, 1);
 +	/*
-+	 * 41cdc2a3d41b ("iommupt: Return zero for invalid iova_to_phys()
-+	 * ranges") noted "PHYS_ADDR_MAX would be a better error code".
-+	 * The length returning API implements exactly that.
++	 * size_t can be narrower than dma_addr_t on 32 bit, the helper
++	 * clamps the length of the inclusive range to SIZE_MAX so that a
++	 * full 2^32 range does not compute as 0.
 +	 */
- 	if (ret)
--		return 0;
-+		return PHYS_ADDR_MAX;
- 
--	ret = pt_walk_range(&range, __iova_to_phys, &res);
--	/* PHYS_ADDR_MAX would be a better error code */
-+	ret = pt_walk_range(&range, __iova_to_phys_length, &data);
- 	if (ret)
--		return 0;
--	return res;
-+		return PHYS_ADDR_MAX;
++	range_len = iommu_iova_range_len(iova, last_iova);
 +
-+	if (mapped_length) {
-+		size_t maxlen = iommu_iova_range_len(iova, last_iova);
-+
-+		*mapped_length = min_t(size_t, (size_t)(data.seg_end - iova),
-+				       maxlen);
++	if (domain->type == IOMMU_DOMAIN_IDENTITY) {
++		if (mapped_length)
++			*mapped_length = range_len;
+ 		return iova;
 +	}
-+	return data.phys;
+ 
+-	if (domain->type == IOMMU_DOMAIN_BLOCKED)
+-		return 0;
++	if (domain->ops->iova_to_phys_length) {
++		size_t raw_len = 0;
++
++		phys = domain->ops->iova_to_phys_length(domain, iova,
++							last_iova,
++							mapped_length ? &raw_len :
++								NULL);
++		if (phys == PHYS_ADDR_MAX)
++			return PHYS_ADDR_MAX;
++		if (!mapped_length)
++			return phys;
++		/*
++		 * Commit the length only after success: the callback may
++		 * have written a non-zero length before failing, the
++		 * public interface guarantees *mapped_length is 0 on
++		 * failure.
++		 */
++		len = raw_len;
++	} else if (domain->ops->iova_to_phys) {
++		/* Legacy drivers can only translate a single entry */
++		phys = domain->ops->iova_to_phys(domain, iova);
++		if (!phys)
++			return PHYS_ADDR_MAX;
++		len = PAGE_SIZE;
++		if (mapped_length)
++			*mapped_length = len;
++		else
++			return phys;
++	} else {
++		return PHYS_ADDR_MAX;
++	}
+ 
+-	return domain->ops->iova_to_phys(domain, iova);
++	if (WARN_ON_ONCE(!len))
++		return PHYS_ADDR_MAX;
++
++	/*
++	 * Keep extending the range while the physical addresses stay
++	 * contiguous, so that the caller gets a maximal contiguous physical
++	 * range as efficiently as possible.
++	 */
++	while (len < range_len) {
++		phys_addr_t next_phys;
++		size_t next_len = 0;
++		dma_addr_t next_iova = iova + len;
++
++		if (domain->ops->iova_to_phys_length) {
++			next_phys = domain->ops->iova_to_phys_length(domain,
++								     next_iova,
++								     last_iova,
++								     &next_len);
++			if (next_phys == PHYS_ADDR_MAX)
++				break;
++		} else {
++			next_phys = domain->ops->iova_to_phys(domain,
++							     next_iova);
++			if (!next_phys)
++				break;
++			next_len = PAGE_SIZE;
++		}
++
++		if (phys > PHYS_ADDR_MAX - len || next_phys != phys + len)
++			break;
++
++		if (WARN_ON_ONCE(!next_len))
++			break;
++
++		len += min(next_len, range_len - len);
++
++		cond_resched();
++	}
++
++	*mapped_length = min(len, range_len);
++	return phys;
 +}
-+EXPORT_SYMBOL_NS_GPL(DOMAIN_NS(iova_to_phys_length), "GENERIC_PT_IOMMU");
++EXPORT_SYMBOL_GPL(iommu_iova_to_phys_length);
++
++phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova)
++{
++	phys_addr_t phys;
++
++	if (domain->type == IOMMU_DOMAIN_IDENTITY)
++		return iova;
++	if (domain->ops->iova_to_phys_length) {
++		phys = domain->ops->iova_to_phys_length(domain, iova, iova, NULL);
++		return (phys == PHYS_ADDR_MAX) ? 0 : phys;
++	}
++	if (domain->ops->iova_to_phys)
++		return domain->ops->iova_to_phys(domain, iova);
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(iommu_iova_to_phys);
+ 
+diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+index ef5043752a36..1cc4b6a905fb 100644
+--- a/include/linux/iommu.h
++++ b/include/linux/iommu.h
+@@ -12,6 +12,7 @@
+ #include <linux/types.h>
+ #include <linux/errno.h>
+ #include <linux/err.h>
++#include <linux/limits.h>
+ #include <linux/of.h>
+ #include <linux/iova_bitmap.h>
+ #include <uapi/linux/iommufd.h>
+@@ -778,6 +779,22 @@ struct iommu_ops {
+  *                         op for the remainder. The driver data structure must
+  *                         be defined in include/uapi/linux/iommufd.h
+  * @iova_to_phys: translate iova to physical address
++ * @iova_to_phys_length: translate the iova range starting at @iova and ending
++ *                       at @last_iova (inclusive) to a physical address, and
++ *                       optionally report the contiguously mapped length.
++ *                       Returns the physical address corresponding to @iova,
++ *                       including any offset of @iova within its mapping
++ *                       granularity, or PHYS_ADDR_MAX if the translation
++ *                       fails. When @mapped_length is non-NULL it is set to
++ *                       the number of bytes starting at @iova that map
++ *                       physically contiguously, up to the first physical
++ *                       discontiguity or @last_iova, whichever comes first.
++ *                       When @mapped_length is NULL the accumulation is
++ *                       skipped and only a single entry is translated.
++ *                       Drivers that cannot accumulate internally may report
++ *                       the length of only the entry translating @iova, the
++ *                       IOMMU core code continues to accumulate on top of
++ *                       that.
+  * @enforce_cache_coherency: Prevent any kind of DMA from bypassing IOMMU_CACHE,
+  *                           including no-snoop TLPs on PCIe or other platform
+  *                           specific mechanisms.
+@@ -807,6 +824,10 @@ struct iommu_domain_ops {
+ 
+ 	phys_addr_t (*iova_to_phys)(struct iommu_domain *domain,
+ 				    dma_addr_t iova);
++	phys_addr_t (*iova_to_phys_length)(struct iommu_domain *domain,
++					   dma_addr_t iova,
++					   dma_addr_t last_iova,
++					   size_t *mapped_length);
+ 
+ 	bool (*enforce_cache_coherency)(struct iommu_domain *domain);
+ 	int (*set_pgtable_quirks)(struct iommu_domain *domain,
+@@ -959,6 +980,26 @@ extern ssize_t iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
+ 			    struct scatterlist *sg, unsigned int nents,
+ 			    int prot, gfp_t gfp);
+ extern phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova);
++extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
++					     dma_addr_t iova,
++					     dma_addr_t last_iova,
++					     size_t *mapped_length);
 +
 +/**
-+ * iova_to_phys() - Return the output address for the given IOVA
-+ * @domain: Table to query
-+ * @iova: IO virtual address to query
++ * iommu_iova_range_len() - Compute the length of an inclusive IOVA range
++ * @iova: First IOVA of the range
++ * @last_iova: Last IOVA (inclusive), must be >= @iova
 + *
-+ * Determine the output address from the given IOVA. @iova may have any
-+ * alignment, the returned physical will be adjusted with any sub page offset.
-+ *
-+ * Context: The caller must hold a read range lock that includes @iova.
-+ *
-+ * Return: 0 if there is no translation for the given iova.
++ * Returns the number of bytes in [iova, last_iova], saturating at SIZE_MAX
++ * to avoid wraparound when the range spans the entire address space.
 + */
-+phys_addr_t DOMAIN_NS(iova_to_phys)(struct iommu_domain *domain,
-+				    dma_addr_t iova)
++static inline size_t iommu_iova_range_len(dma_addr_t iova, dma_addr_t last_iova)
 +{
-+	phys_addr_t phys = DOMAIN_NS(iova_to_phys_length)(domain, iova, iova,
-+							  NULL);
++	dma_addr_t distance = last_iova - iova;
 +
-+	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
++	return distance >= (dma_addr_t)SIZE_MAX ? SIZE_MAX : (size_t)(distance + 1);
++}
++
+ extern void iommu_set_fault_handler(struct iommu_domain *domain,
+ 			iommu_fault_handler_t handler, void *token);
+ 
+@@ -1312,6 +1353,20 @@ static inline phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_ad
+ 	return 0;
  }
- EXPORT_SYMBOL_NS_GPL(DOMAIN_NS(iova_to_phys), "GENERIC_PT_IOMMU");
  
-diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
-index 25387969ab75..7182759996d0 100644
---- a/drivers/iommu/iommufd/selftest.c
-+++ b/drivers/iommu/iommufd/selftest.c
-@@ -1222,7 +1222,7 @@ static int iommufd_test_md_check_pa(struct iommufd_ucmd *ucmd,
- 		pfn = page_to_pfn(pages[0]);
- 		put_page(pages[0]);
- 
--		io_phys = mock->domain.ops->iova_to_phys(&mock->domain, iova);
-+		io_phys = iommu_iova_to_phys(&mock->domain, iova);
- 		if (io_phys !=
- 		    pfn * PAGE_SIZE + ((uintptr_t)uptr % PAGE_SIZE)) {
- 			rc = -EINVAL;
-diff --git a/include/linux/generic_pt/iommu.h b/include/linux/generic_pt/iommu.h
-index 13ebb72a67de..d6ae494670e2 100644
---- a/include/linux/generic_pt/iommu.h
-+++ b/include/linux/generic_pt/iommu.h
-@@ -251,6 +251,9 @@ struct pt_iommu_cfg {
- #define IOMMU_PROTOTYPES(fmt)                                                  \
- 	phys_addr_t pt_iommu_##fmt##_iova_to_phys(struct iommu_domain *domain, \
- 						  dma_addr_t iova);            \
-+	phys_addr_t pt_iommu_##fmt##_iova_to_phys_length(                       \
-+		struct iommu_domain *domain, dma_addr_t iova,                 \
-+		dma_addr_t last_iova, size_t *mapped_length);                \
- 	int pt_iommu_##fmt##_read_and_clear_dirty(                             \
- 		struct iommu_domain *domain, unsigned long iova, size_t size,  \
- 		unsigned long flags, struct iommu_dirty_bitmap *dirty);        \
-@@ -267,11 +270,11 @@ struct pt_iommu_cfg {
- 	IOMMU_PROTOTYPES(fmt)
- 
- /*
-- * A driver uses IOMMU_PT_DOMAIN_OPS to populate the iommu_domain_ops for the
-- * iommu_pt
-+ * A driver uses IOMMU_PT_DOMAIN_OPS to populate the iommu_domain_ops for
-+ * the iommu_pt
-  */
--#define IOMMU_PT_DOMAIN_OPS(fmt)                        \
--	.iova_to_phys = &pt_iommu_##fmt##_iova_to_phys
-+#define IOMMU_PT_DOMAIN_OPS(fmt)                                          \
-+	.iova_to_phys_length = &pt_iommu_##fmt##_iova_to_phys_length
- #define IOMMU_PT_DIRTY_OPS(fmt) \
- 	.read_and_clear_dirty = &pt_iommu_##fmt##_read_and_clear_dirty
- 
++/*
++ * Note: iommu_iova_to_phys() returns 0 on failure (legacy);
++ * iommu_iova_to_phys_length() returns PHYS_ADDR_MAX (new API).
++ */
++
++static inline phys_addr_t
++iommu_iova_to_phys_length(struct iommu_domain *domain, dma_addr_t iova,
++			  dma_addr_t last_iova, size_t *mapped_length)
++{
++	if (mapped_length)
++		*mapped_length = 0;
++	return PHYS_ADDR_MAX;
++}
++
+ static inline void iommu_set_fault_handler(struct iommu_domain *domain,
+ 				iommu_fault_handler_t handler, void *token)
+ {
 -- 
 2.43.7
 
