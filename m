@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F339B606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4BE606A32F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZt2kJfE
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAaFWjRg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5F26210E491;
-	Mon,  7 Dec 2026 09:23:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6EA5B10E491
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 09:23:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2AF69450EB;
- Mon,  7 Dec 2026 09:23:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07981F00936;
- Mon,  7 Dec 2026 09:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796635425;
- bh=hyxY6nmdN2ycJZdbyqhLFvJpI9fItYuDpAw24HjINHc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=kZt2kJfEn0BURh/pOfPFQ0S8pipXZqBYWHNb2MgVnqvSMoE0I1ePe3PPjg4DJeaNP
- WB4kyPrIJc0wHtrFUmKhtjcNo8jCO/MVelOQJIlsjTBZog67Op2AbW3y6nwLEIsLXU
- AOYJDSWbuwUN7OOn/W0LsOZILSxlknmY24YZlp09kr1/9AhKsgamebgREfwKUzjCjs
- OOfb18fpZqTWvH0p1gFDGoN/kk+LQjjTIaYnqXUwSu79VSgu3yxngfN2NoiIFjXB/T
- eBLGEGEwPOgVBqQ0DjYXG4xkfrZSCPvsefIsvWl3/Uaaoa13KRDm0iBzFGT1ktBNE/
- hEEIpFcHTiOjA==
-Message-ID: <sashiko-outbox-253687@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/6] drm/imagination: Fix size of FW header members
-To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207-b4-commonize-fw-segment-loading-v4-2-54f2b4e114f2@imgtec.com>
-References: <20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com>
- <20261207-b4-commonize-fw-segment-loading-v4-2-54f2b4e114f2@imgtec.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:23:44 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 300CB10F11F;
+	Mon,  7 Dec 2026 09:30:30 +0000 (UTC)
+Received: from mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27B8510E4AD
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 09:30:23 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=so/DOnNx0ToX4otxrOtXMpoO0fOoSRQzhdkUcfyKsaA=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796635822; v=1; x=1797240622;
+ b=EAaFWjRg+csS1J12HezJ91e41+wUezmJTZ2ogMDj9Nw/gbCP8X8o9e8zMMU91kZrf/ywHoax
+ 94WO3gp+oYGDBHQAEDdDAnsC3vYfnT09EKeDfalJZD5I8PLNtN6KkD2EByyZjbGZK0pA6jluCpm
+ KPTral6Nrw8n3F3Vf+J71Uhw=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 34db76eb0ebc4b43;
+ Mon, 07 Dec 2026 09:30:21 +0000
+X-Mizu-Trace-ID: 34db76eb0ebc4b43
+X-Migadu-Flow: FLOW_OUT
+From: Mengmeng Zhao <mengmeng.zhao@linux.dev>
+To: sashiko-bot@kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-ext4@vger.kernel.org,
+ media-ci@linuxtv.org, nj.shetty@samsung.com, nvdimm@lists.linux.dev,
+ sashiko-reviews@lists.linux.dev, tytso@mit.edu
+Subject: [RFC PATCH v4 09/13] iomap: don't fallback to buffered io for dma-buf
+ iterator
+Date: Mon,  7 Dec 2026 17:30:12 +0800
+Message-ID: <20261207093012.186688-1-mengmeng.zhao@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-243800@kernel.org>
+References: <sashiko-outbox-243800@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,72 +50,92 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] drm/imagination: missing Fixes trailer for FW header enum size
-  fix
-- [Low] drm/imagination: unrelated PVR_GPU_ID_* macros in FW header size
-  fix
---
+From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-commit 8c37319a0c2773bd3043f18d47b577d8e0df9b18
-Author: Alexandru Dadu <alexandru.dadu@imgtec.com>
+-ENOTBLK tells the file system to retry the write as buffered I/O.
+A dma-buf iterator has no pages, so it can't fallback. Return the
+real error instead.
 
-> drm/imagination: Fix size of FW header members
->
-> Don't use enum types directly in the FW header structures, since these are
-> not guaranteed to be the required 32-bits.
->
-> Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-> Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+-ENOTBLK from the file system's iomap_iter_next_fn callback becomes
+-EOPNOTSUPP if nothing was transferred, while a partial transfer still
+returns its progress.
 
-[Severity: Low]
-This looks like a bug fix for the firmware layout entry fields.  Should
-this include:
+Only files with a dma-buf I/O tag reach these branches.
+XFS and ext4 add the tag in the last two patches.
 
-  Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware lo=
-ading")
+V2: remove mapping -EBUSY to -EAGAIN under dma-buf, which will trigger
+ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned.
+(sashiko review)
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.h b/drivers/gpu/drm/=
-imagination/pvr_fw_info.h
-> index c3639440610eb..10c5abc840f8a 100644
-> --- a/drivers/gpu/drm/imagination/pvr_fw_info.h
-> +++ b/drivers/gpu/drm/imagination/pvr_fw_info.h
-> @@ -17,6 +17,12 @@
->  /* Maximum number of entries in firmware layout table. */
->  #define PVR_FW_INFO_MAX_NUM_ENTRIES 8
-> =20
-> +#define PVR_GPU_ID_FORMAT "%u.%u.%u.%u"
-> +#define PVR_GPU_ID_ARG_B 48
-> +#define PVR_GPU_ID_ARG_V 32
-> +#define PVR_GPU_ID_ARG_N 16
-> +#define PVR_GPU_ID_ARG_C 0
-> +
->  enum pvr_fw_section_id {
->  	META_CODE =3D 0,
->  	META_PRIVATE_DATA,
+Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+---
+ Documentation/filesystems/iomap/operations.rst |  4 ++++
+ fs/iomap/direct-io.c                           | 12 +++++++++---
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-[Severity: Low]
-Are these PVR_GPU_ID_* macros meant to be in this commit?  They are
-unrelated to fixing the enum sizes in struct pvr_fw_layout_entry, are not
-mentioned in the commit message, and have no users until commit
-"drm/imagination: Save metadata from firmware".
+diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
+index a5784dee0850..8870ebfcffcb 100644
+--- a/Documentation/filesystems/iomap/operations.rst
++++ b/Documentation/filesystems/iomap/operations.rst
+@@ -519,6 +519,10 @@ Return Values
+    cache before issuing the I/O to storage.
+    The ``begin`` or ``end`` functions may also return
+    this value.
++   A dma-buf iterator cannot fall back to buffered I/O: a page invalidation
++   failure is returned as is, and ``-ENOTBLK`` from the filesystem's
++   ``iomap_iter_next_fn`` callback becomes ``-EOPNOTSUPP`` when nothing was
++   transferred, or a short I/O if some data was already transferred.
+ 
+  * ``-EIOCBQUEUED``: The asynchronous direct I/O request has been
+    queued and will be completed separately.
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index 1cd907204501..a8848b597081 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -717,8 +717,11 @@ static int iomap_dio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+  * the correct total number of bytes transferred; this is essential for
+  * completing partial requests asynchronously.
+  *
+- * Returns -ENOTBLK In case of a page invalidation invalidation failure for
+- * writes.  The callers needs to fall back to buffered I/O in this case.
++ * Returns -ENOTBLK in case of a page invalidation failure for writes, and
++ * the caller needs to fall back to buffered I/O.  A dma-buf iterator cannot
++ * use that fallback: the invalidation error is returned as is, and a
++ * filesystem -ENOTBLK becomes -EOPNOTSUPP if nothing was transferred, or a
++ * short I/O if some data was already transferred.
+  */
+ struct iomap_dio *
+ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -832,7 +835,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 					 * the caller tries again.
+ 					 */
+ 					ret = -EAGAIN;
+-				} else {
++				} else if (!iov_iter_is_dmabuf_map(iter)) {
+ 					/* fall back to buffered write */
+ 					ret = -ENOTBLK;
+ 				}
+@@ -879,6 +882,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	if (ret == -ENOTBLK) {
+ 		wait_for_completion = true;
+ 		ret = 0;
++		/* a partial transfer is still reported as a short I/O */
++		if (!dio->size && iov_iter_is_dmabuf_map(iter))
++			ret = -EOPNOTSUPP;
+ 	}
+ 	if (ret < 0)
+ 		iomap_dio_set_error(dio, ret);
+-- 
+2.43.0
 
-In addition, drivers/gpu/drm/imagination/pvr_device.h already unpacks the
-same 48/32/16/0 bit layout in packed_bvnc_to_pvr_gpu_id().  Consider
-moving these macros to commit "drm/imagination: Save metadata from
-firmware" or reusing packed_bvnc_to_pvr_gpu_id() instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-commoni=
-ze-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com?part=3D2
