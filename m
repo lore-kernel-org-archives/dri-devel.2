@@ -2,50 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E135606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4285606A31D
 	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=opr6ltqm
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=VEfStjBi;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=IUYgkPp3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9AC810FC58;
-	Tue,  8 Dec 2026 15:44:44 +0000 (UTC)
-X-Greylist: delayed 393 seconds by postgrey-1.36 at gabe;
- Tue, 08 Dec 2026 10:07:24 UTC
-Received: from mail-proxy25234.mail.163.com (mail-proxy25234.mail.163.com
- [103.129.252.34])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EC88F10E497;
- Tue,  8 Dec 2026 10:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MT
- RLJEetZOx6skZCnKs5oHkTIPmK0bEDPlCpUtQmurg=; b=opr6ltqmvRUslHSkYN
- 1IQOZbqqfqJ3+VwpTVo7VSMSpXP3QNHZpCyWwReZd08x4/dRJ0yBkeker2xEIyL/
- OS0B7zWVSWtGFZsMfmEJktFDG5UTNbt/Q+XB7kQsmj+Soq8bntrFah0RktW1Emwz
- f7QyR+ruPShrlWjq3LjCetEYA=
-Received: from localhost.localdomain (unknown [])
- by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
- _____wDnz+qh1BdrmhoROQ--.58792S2; 
- Tue, 08 Dec 2026 17:57:55 +0800 (CST)
-From: GuangFei Luo <luogf2025@163.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, GuangFei Luo <luogf2025@163.com>
-Subject: [PATCH] drm/i915: fix slab UAF when unloading the module
-Date: Tue,  8 Dec 2026 17:57:37 +0800
-Message-Id: <20261208095737.1872-1-luogf2025@163.com>
-X-Mailer: git-send-email 2.37.3.windows.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F02B10FC51;
+	Tue,  8 Dec 2026 15:44:40 +0000 (UTC)
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 43DB410F6A8
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:37:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796679469;
+ bh=vmlC7mn0bTTz2xxvx641TB4p9DVPKeCHHsuQLs7W48Y=;
+ b=VEfStjBin7Rr4Zs7Qdu3Y8idUUuAMdZmfiyKWEmBOj3syOf6zlB/rr0LFqnV3bTHfG+s09OTT
+ DKrx1Y2wKD6FofpI2hL883mQ7c1d/gxsAznmeF6UpMn54VWaT07hKrcrrGXa/JIqLZ2l42vCDD9
+ I/gz6tDiyuEpk4MkJG9LW5Y=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796679469;
+ bh=vmlC7mn0bTTz2xxvx641TB4p9DVPKeCHHsuQLs7W48Y=;
+ b=IUYgkPp3FSqYU0Bmql6qqLckRVHT0vQS53NTkA+XVt+H5uhBZi5ssqnkX9s6upgDFheaAVzEx
+ lREP03eNIjFImTYWeHk3d0nJwFG0nGm+moEYdB8pl2URMx5JWhxV//0WdS/zHOX6+ibwpofFMiU
+ c0lNiq/wOxKmkd3CNmF5Sh0=
+CFBL-Feedback-ID: 6b17272c5043de12b999935e:3336a008df49b835d44ea2a549e317a0
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b17272c5043de12b999935e
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.73
+X-Forward-Email-Version: 2.19.48
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <612b423898fa80b869266fc40531352bb4d0df47.camel@maintainer.cc>
+Subject: Re: [PATCH v5 0/2] drm/nouveau: add initial KUnit test suite
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Munique Feitoza <muniquefeitoz4@gmail.com>, Danilo Krummrich
+ <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 16:37:47 -0500
+In-Reply-To: <20261206180058.4148-1-muniquefeitoz4@gmail.com>
+References: <20261206164205.172896-1-muniquefeitoz4@gmail.com>
+ <20261206180058.4148-1-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnz+qh1BdrmhoROQ--.58792S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyfur1kJw45CFWDGw48WFg_yoW8AF48p3
- 93W3W5tr4kJr1xK3yfAa1jgr1rCanxta15WasF9343ur45G3yqyFWDAFyYqayrCrs3AFnF
- v3sxK3srGw1DJrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piPEf5UUUUU=
-X-CM-SenderInfo: poxrwwisqskqqrwthudrp/xtbC9gP9l2sX1KO4dwAA3b
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:16 +0000
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,52 +70,41 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i915_vma_free() releases the vma with kfree_rcu(), so the release is
-deferred to an RCU callback.  i915_vma_module_exit() destroys the cache
-the vma was allocated from without waiting for those callbacks, so a
-pending callback can still free a vma into a cache which no longer
-exists.
+How exactly were these patches written, was an LLM used? And how was
+this tested?
 
-kmem_cache_destroy() does not cover this: it only waits for kvfree_rcu()
-objects and, under CONFIG_SLUB_RCU_DEBUG, for SLAB_TYPESAFE_BY_RCU
-slabs.  slab_vmas is neither, so the rcu_barrier() in
-kmem_cache_destroy() is never reached for it.
-
-The device release path does not reliably cover this either:
-i915_gem_drain_freed_objects() only calls rcu_barrier() while
-i915->mm.free_count is non-zero, so the grace period is not waited for
-when no object happens to be on the deferred free list.
-
-Wait for the pending RCU callbacks before destroying the cache.
-
-Fixes: 4cd3c5bdf167 ("i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period")
-Signed-off-by: GuangFei Luo <luogf2025@163.com>
----
-diff --git a/drivers/gpu/drm/i915/i915_vma.c b/drivers/gpu/drm/i915/i915_vma.c
-index cbaab48..eb67ce2 100644
---- a/drivers/gpu/drm/i915/i915_vma.c
-+++ b/drivers/gpu/drm/i915/i915_vma.c
-@@ -2309,6 +2309,14 @@ void i915_vma_make_purgeable(struct i915_vma *vma)
- 
- void i915_vma_module_exit(void)
- {
-+	/*
-+	 * i915_vma_free() releases the vma from an RCU callback, which may
-+	 * still be pending when we get here.  kmem_cache_destroy() only knows
-+	 * about kvfree_rcu() and about SLAB_TYPESAFE_BY_RCU slabs, so it would
-+	 * free the cache while the callback still has to release the vma into
-+	 * it.  Wait for the pending callbacks to complete first.
-+	 */
-+	rcu_barrier();
- 	kmem_cache_destroy(slab_vmas);
- }
- 
-
+On Sun, 2026-12-06 at 15:00 -0300, Munique Feitoza wrote:
+> Changes in v5:
+> - Move the nouveau_nv50_head_kunit module naming in tests/Makefile
+> into patch 1/2.
+>=20
+> Munique Feitoza (2):
+> =C2=A0 drm/nouveau: add KUnit tests for dispnv50 head helpers
+> =C2=A0 drm/nouveau: add KUnit tests for gt215_pll_calc()
+>=20
+> =C2=A0drivers/gpu/drm/nouveau/Kbuild=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
+> =C2=A0drivers/gpu/drm/nouveau/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 11 +
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/head.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0=C2=A0 7 +-
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/head.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 10 +
+> =C2=A0.../drm/nouveau/nvkm/subdev/clk/pllgt215.c=C2=A0=C2=A0=C2=A0 |=C2=
+=A0=C2=A0 2 +
+> =C2=A0drivers/gpu/drm/nouveau/tests/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 |=C2=A0 12 +
+> =C2=A0.../gpu/drm/nouveau/tests/nv50_head_test.c=C2=A0=C2=A0=C2=A0 | 260
+> ++++++++++++++++++
+> =C2=A0drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c | 124 +++++++++
+> =C2=A08 files changed, 425 insertions(+), 2 deletions(-)
+> =C2=A0create mode 100644 drivers/gpu/drm/nouveau/tests/Makefile
+> =C2=A0create mode 100644 drivers/gpu/drm/nouveau/tests/nv50_head_test.c
+> =C2=A0create mode 100644 drivers/gpu/drm/nouveau/tests/nvkm_pll_test.c
