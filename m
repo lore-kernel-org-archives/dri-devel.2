@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83C1606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D68606A31F
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mrqptnUQ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=QNmQsu+P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4482B10F2C2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5BD8410F2C3;
 	Mon,  7 Dec 2026 12:03:33 +0000 (UTC)
-Received: from out30-112.freemail.mail.aliyun.com
- (out30-112.freemail.mail.aliyun.com [115.124.30.112])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1764110F29A
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:49 +0000 (UTC)
+Received: from out30-98.freemail.mail.aliyun.com
+ (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0D9210F29A
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644968; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=nXAXW2x0iKu+wlZIoY2eLa12ikXhvmuYcBIVClb/iUc=;
- b=mrqptnUQz57Pib3OS0crVIJGbMTTgjUgHugXPLHxTs/P1d2mXPaDWypFRKBcbIGBlRJ6ZTUpSiEBzCqv6d9b9hSOj6E2Fr8JvxWIKRLfhcv+qllLj1yk8BGWp+ub0GTn30r8ogCljZkl30bAmIDePgVe8X3yeuipWevV8Ij1qhs=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R661e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
+ t=1796644988; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=8ftz9AzdNJx5aX7YCS4swwlDDBEwKvdpAE/nCu2k+zA=;
+ b=QNmQsu+PSULkDvOLaxhozgUlFjEZNrit0DowQ9wiHWRUU20fQUvhqbn+XDhH24Le8v+DraX8rqb3K0Di/J+zDWYpavOr80CbyZuLk8z/e/kOxQOFtwMDdOkNmiTlxjgG1DyQW4mrTh2HQF5FCdIh3znBSaj4MacL9D2DiYXaLgI=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R101e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037026112;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpu2s_1796644662; 
+ TI=SMTPD_---0XGVpuNT_1796644682; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpu2s_1796644662 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:43 +0800
+ fp:SMTPD_---0XGVpuNT_1796644682 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:58:03 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,10 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 11/33] iommu/mtk_iommu: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:29 +0800
-Message-ID: <20261207115651.989223-12-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 31/33] iommu/io-pgtable-arm-v7s: remove deprecated
+ iova_to_phys wrapper
+Date: Mon,  7 Dec 2026 19:56:49 +0800
+Message-ID: <20261207115651.989223-32-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,73 +69,43 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Migrate MediaTek IOMMU to implement iova_to_phys_length, passing
-through mapped_length from io-pgtable.
-
-Adapt to the new callback signature that takes the range end
-@last_iova: the length reported by the io-pgtable layer is measured
-from @iova to the end of the entry, clamped to @last_iova, and a
-failed translation now returns PHYS_ADDR_MAX instead of 0. The
-4GB-mode remap fixup is skipped for failed translations, the
-PHYS_ADDR_MAX failure marker must not pass through the remap base
-check.
+Remove the iova_to_phys wrapper function and .iova_to_phys assignment
+from ARM v7s io-pgtable, as all callers now use iova_to_phys_length.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/mtk_iommu.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ drivers/iommu/io-pgtable-arm-v7s.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index e3d471701c2f..6f5a71bd18eb 100644
---- a/drivers/iommu/mtk_iommu.c
-+++ b/drivers/iommu/mtk_iommu.c
-@@ -858,17 +858,33 @@ static int mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
- 	return 0;
+diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
+index 00f3c8f957ad..6cd31997ac58 100644
+--- a/drivers/iommu/io-pgtable-arm-v7s.c
++++ b/drivers/iommu/io-pgtable-arm-v7s.c
+@@ -679,14 +679,6 @@ static phys_addr_t arm_v7s_iova_to_phys_length(struct io_pgtable_ops *ops,
+ 	return iopte_to_paddr(pte, lvl, &data->iop.cfg) | (iova & ~mask);
  }
  
--static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
--					  dma_addr_t iova)
-+static phys_addr_t mtk_iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					  dma_addr_t iova,
-+					  dma_addr_t last_iova,
-+					  size_t *mapped_length)
+-static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
+-					unsigned long iova)
+-{
+-	phys_addr_t phys = arm_v7s_iova_to_phys_length(ops, iova, iova, NULL);
+-
+-	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+-}
+-
+ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 						void *cookie)
  {
- 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
- 	phys_addr_t pa;
+@@ -736,8 +728,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 	data->iop.ops = (struct io_pgtable_ops) {
+ 		.map_pages	= arm_v7s_map_pages,
+ 		.unmap_pages	= arm_v7s_unmap_pages,
+-		.iova_to_phys	= arm_v7s_iova_to_phys,
+-		.iova_to_phys_length = arm_v7s_iova_to_phys_length,
++		.iova_to_phys_length	= arm_v7s_iova_to_phys_length,
+ 	};
  
--	pa = dom->iop->iova_to_phys(dom->iop, iova);
-+	pa = dom->iop->iova_to_phys_length(dom->iop, iova, last_iova,
-+					    mapped_length);
-+	if (pa == PHYS_ADDR_MAX)
-+		return PHYS_ADDR_MAX;
-+
- 	if (IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT) &&
- 	    dom->bank->parent_data->enable_4GB &&
--	    pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE)
-+	    pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE) {
-+		/*
-+		 * The 4GB-mode remap clears bit 32, which acts as a uniform
-+		 * shift only while the whole reported run stays inside the
-+		 * bit-32 window [BIT(32), BIT(33)). Clamp @mapped_length so it
-+		 * never claims contiguity past BIT(33), where the shift would
-+		 * no longer map the tail of the run correctly.
-+		 */
-+		if (mapped_length && pa + *mapped_length > BIT_ULL(33))
-+			*mapped_length = BIT_ULL(33) - pa;
- 		pa &= ~BIT_ULL(32);
-+	}
- 
- 	return pa;
- }
-@@ -1070,7 +1086,7 @@ static const struct iommu_ops mtk_iommu_ops = {
- 		.flush_iotlb_all = mtk_iommu_flush_iotlb_all,
- 		.iotlb_sync	= mtk_iommu_iotlb_sync,
- 		.iotlb_sync_map	= mtk_iommu_sync_map,
--		.iova_to_phys	= mtk_iommu_iova_to_phys,
-+		.iova_to_phys_length = mtk_iommu_iova_to_phys_length,
- 		.free		= mtk_iommu_domain_free,
- 	}
- };
+ 	/* We have to do this early for __arm_v7s_alloc_table to work... */
 -- 
 2.43.7
 
