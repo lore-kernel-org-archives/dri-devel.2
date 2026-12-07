@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777BD606A321
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA43606A321
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Cud4vL8K
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xLBZW/4K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8760410F2BB;
-	Mon,  7 Dec 2026 12:03:14 +0000 (UTC)
-Received: from out30-111.freemail.mail.aliyun.com
- (out30-111.freemail.mail.aliyun.com [115.124.30.111])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C90E10F2B9
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:03:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 119E110F2BD;
+	Mon,  7 Dec 2026 12:03:15 +0000 (UTC)
+Received: from out30-132.freemail.mail.aliyun.com
+ (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 60FF210F2AE
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:03:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644983; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=wzQ+VUelLyBFaAX9YGRRYY5fmMKENmIFKBwO3CWK6p4=;
- b=Cud4vL8KoLJOCID7bdac2p5UivNyhFlwRVKcUw7xDJ71hNKOxNpUS0IaXnuHi+LRiCDihsiBEZIhNFX+ngiWqVQiyA0gvbV5ktcm9pCjEtGzAPpNnDWnsR5GtA1cfthb8t6iHWV3qvCnIjZeo8CJm506Jqq+XRISlLSOAlUyGuY=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R211e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033071064103;
+ t=1796644982; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=sd1tP2JDIsoqQQJQLC0OSjgAOQ0EVUa9/V43IiSD0cU=;
+ b=xLBZW/4K3bJxJIWKk/Q5NEgxL87VWzmOCKyoWg1q7kcCGllzVwFsrUUGrJu1hkp3HrjrzxwTgCXacaf2bw9DFrqfyes6TnWNEDEB5Vvx9glWFY4lhkSMbmr9GVvxTVlni6q2NOoY5gZBu5YoZkdZfxqgIp7Gd3/tCHBq8sivSog=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R141e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033045144198;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpuIA_1796644676; 
+ TI=SMTPD_---0XGVpuJ8_1796644677; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpuIA_1796644676 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:57 +0800
+ fp:SMTPD_---0XGVpuJ8_1796644677 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:58 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,10 +39,10 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 25/33] iommufd: use iova_to_phys_length for efficient unmap
- and phys lookup
-Date: Mon,  7 Dec 2026 19:56:43 +0800
-Message-ID: <20261207115651.989223-26-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 26/33] iommufd/selftest: add kunit tests for
+ iommu_iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:44 +0800
+Message-ID: <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -69,496 +69,257 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rework batch_from_domain() and raw_pages_from_domain() to use
-iommu_iova_to_phys_length(), so each page table walk resolves both the
-physical address and the length of the physically contiguous span in a
-single call, instead of walking the page tables once per PAGE_SIZE.
+Add kunit tests to the iommupt selftest to cover various scenarios of
+the new iommu_iova_to_phys_length() interface: an unaligned iova
+translates with the intra-granule offset applied to the physical address
+and the length counted from the unaligned iova, the contiguous length is
+truncated at the first physical discontiguity, is clamped to last_iova
+when the mapping is contiguous beyond the requested range, and an
+unmapped iova returns PHYS_ADDR_MAX with mapped_length reset to 0.
 
-The core code now returns the largest physically contiguous length
-together with the translation, so the callers do not open code any
-merging of following pages: each while-loop iteration issues exactly one
-iommu_iova_to_phys_length() call bounded by the requested index range,
-then adds the whole contiguous span of pfns to the batch via
-batch_add_pfn_num(), splitting the span into u32-sized segments as the
-npfns counter in the batch is a u32.
+The tests create a mock iommu domain through mock_domain_alloc_pgtable()
+and map the test ranges with iommu_map(), so the mock generic_pt page
+table drives the domain ops implementation.
 
-The query is issued on the iova the index actually maps to, which is
-unaligned only for the first page of an area that starts in the middle
-of a CPU page; the returned physical address carries that same sub page
-offset and is normalized down to the CPU page base before the pfns are
-consumed. The end point of the query is
-iopt_area_index_to_iova_last(area, last_index), the real end of the
-requested index range within the area and the same helper the unmap
-path uses, so a returned span can never run past the area. The span is
-then rounded up to whole CPU pages and clamped to the remaining pages
-of the requested range, keeping the index-based stepping identical to
-the previous per-page loop.
+The iommufd_test_md_check_pa() conversion from ops->iova_to_phys to
+iommu_iova_to_phys() was already done in the generic_pt commit for
+bisectability.
 
-If the domain cannot translate an iova, PHYS_ADDR_MAX is now returned
-and propagated as -ENOENT instead of silently breaking out of the loop:
-batch_from_domain(), batch_from_domain_continue() and
-raw_pages_from_domain() return the error, and their callers in
-pfn_reader_fill_span(), iopt_area_unpin_domain() and
-iopt_pages_fill_from_domain() abort the operation, so a translation
-failure can no longer leave a partially filled batch behind or make
-iopt_area_unpin_domain() loop forever. iopt_area_unpin_domain() still
-unmaps and unpins whatever the batch has already read before giving
-up, so no pin is leaked.
-
-iopt_pages_fill_xarray() previously discarded the return value of
-iopt_pages_fill_from_domain() and went on to publish the (partially
-filled) cur_pages into the pinned_pfns xarray even when a translation
-had failed. It now checks the return and bails out to the existing
-out_clean_xa path, which unfills the spans already written and returns
-the error, so a domain read failure can no longer leave stale entries
-behind in the xarray.
-
-The old code silently filled the batch with garbage pfns in this
-situation; userspace pin and page reading paths now see -ENOENT if a
-mapping is unexpectedly lost, which is an intentional hardening.
-
-iopt_get_phys(), the SW IOPT lookup used by the no-IOMMU IOAS_GET_PHYS
-path, open coded the same per-page contiguity merging to report the
-physically contiguous length starting at an iova. Convert it to a single
-iommu_iova_to_phys_length() call bounded by both the end of the area and
-the caller supplied maximum length. The core measures the length from
-the (possibly unaligned) iova to the end of the contiguous segment and
-clamps it to the requested last_iova, matching the previous
-"PAGE_SIZE - offset_in_page(iova)" first chunk plus the per-page
-extension, and the result is still capped by max_length. A translation
-failure now returns -ENOENT to the ioctl instead of reporting a bogus
-zero physical address.
-
-This replaces the old "This is pretty slow, it would be nice to get the
-page size back from the driver" comment, as the page size - and the
-whole contiguous span - now comes back from the core in one walk.
+Add a separate IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config that depends on
+IOMMUFD_TEST and on KUNIT=y, so the kunit symbols are always available at
+link time while IOMMUFD_TEST itself no longer drags in KUNIT and the fault
+injection based selftests stay usable without it. The kunit code is
+compiled under #ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST, which
+excludes it when KUNIT is built as a module. The unmapped test preloads
+mapped_length with SIZE_MAX so that it actually proves the core resets the
+output parameter to 0 on failure instead of passing on a stale zero. Guard
+test_exit against NULL priv to prevent a crash if test_init fails partway
+through.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/iommufd/io_pagetable.c |  51 +++---
- drivers/iommu/iommufd/pages.c        | 242 ++++++++++++++++++++++-----
- 2 files changed, 218 insertions(+), 75 deletions(-)
+ drivers/iommu/iommufd/Kconfig    |  13 +++
+ drivers/iommu/iommufd/selftest.c | 181 ++++++++++++++++++++++++++++++-
+ 2 files changed, 193 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/iommufd/io_pagetable.c b/drivers/iommu/iommufd/io_pagetable.c
-index 5ac736cf5bb5..1688d8572665 100644
---- a/drivers/iommu/iommufd/io_pagetable.c
-+++ b/drivers/iommu/iommufd/io_pagetable.c
-@@ -869,8 +869,9 @@ int iopt_get_phys(struct io_pagetable *iopt, unsigned long iova, u64 *paddr,
- 	struct iopt_area *area;
- 	struct iopt_pages *pages;
- 	u64 max_length = *length;
--	u64 tmp_length = 0;
--	u64 tmp_paddr = 0;
-+	u64 last_iova;
-+	phys_addr_t phys;
-+	size_t len = 0;
- 	int rc = 0;
+diff --git a/drivers/iommu/iommufd/Kconfig b/drivers/iommu/iommufd/Kconfig
+index 6c3bea83631b..c8283067ce48 100644
+--- a/drivers/iommu/iommufd/Kconfig
++++ b/drivers/iommu/iommufd/Kconfig
+@@ -60,4 +60,17 @@ config IOMMUFD_TEST
+ 	help
+ 	  This is dangerous, do not enable unless running
+ 	  tools/testing/selftests/iommu
++
++config IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
++	bool "IOMMUFD iova_to_phys_length KUnit tests"
++	depends on IOMMUFD_TEST
++	depends on KUNIT=y
++	default n
++	help
++	  Enable KUnit tests for the iova_to_phys_length API using the
++	  IOMMUFD mock domain, covering unaligned iova, truncation at a
++	  physical discontiguity, clamping to last_iova and unmapped iova.
++	  Requires KUNIT to be built-in.
++
++	  If unsure, say N.
+ endif
+diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+index 7182759996d0..62191fdc6168 100644
+--- a/drivers/iommu/iommufd/selftest.c
++++ b/drivers/iommu/iommufd/selftest.c
+@@ -743,7 +743,7 @@ static int mock_hw_queue_init_phys(struct iommufd_hw_queue *hw_queue, u32 index,
  
- 	if (!max_length)
-@@ -896,40 +897,28 @@ int iopt_get_phys(struct io_pagetable *iopt, unsigned long iova, u64 *paddr,
- 		goto unlock_pages;
- 	}
- 
--	*paddr = iommu_iova_to_phys(area->storage_domain, iova);
--	tmp_length = min_t(u64, PAGE_SIZE - offset_in_page(iova),
--			   iopt_area_last_iova(area) - iova + 1);
--	tmp_paddr = *paddr;
  	/*
--	 * Return the physically contiguous length, capped by the caller
--	 * supplied range length.
-+	 * Bound the query by both the end of the area and the caller supplied
-+	 * maximum length, then let the core return the physical address and
-+	 * the length of the physically contiguous segment starting at iova in
-+	 * a single page table walk, instead of merging the following pages
-+	 * with repeated per-page translations. iova may be unaligned, the
-+	 * returned length is measured from iova to the end of the contiguous
-+	 * segment and already clamped to last_iova.
+ 	 * Test to catch a kernel bug if the core converted the physical address
+-	 * incorrectly. Let mock_domain_iova_to_phys() WARN_ON if it fails.
++	 * incorrectly. Let iommu_iova_to_phys() WARN_ON if it fails.
  	 */
--	while (iova < iopt_area_last_iova(area)) {
--		unsigned long next_iova;
--		u64 next_paddr;
--
--		if (tmp_length >= max_length)
--			break;
--
--		if (check_add_overflow(iova, PAGE_SIZE, &next_iova))
--			break;
--
--		if (next_iova > iopt_area_last_iova(area))
--			break;
--
--		next_paddr = iommu_iova_to_phys(area->storage_domain, next_iova);
--
--		if (!next_paddr || next_paddr != tmp_paddr + PAGE_SIZE)
--			break;
-+	if (check_add_overflow(iova, max_length - 1, &last_iova))
-+		last_iova = U64_MAX;
-+	last_iova = min_t(u64, last_iova, iopt_area_last_iova(area));
+ 	if (base_addr_pa != iommu_iova_to_phys(&mock_viommu->s2_parent->domain,
+ 					       hw_queue->base_addr)) {
+@@ -2270,3 +2270,182 @@ void iommufd_test_exit(void)
+ }
  
--		iova = next_iova;
--		tmp_paddr += PAGE_SIZE;
--		tmp_length += PAGE_SIZE;
-+	phys = iommu_iova_to_phys_length(area->storage_domain, iova, last_iova,
-+					 &len);
-+	if (phys == PHYS_ADDR_MAX) {
-+		rc = -ENOENT;
-+		goto unlock_pages;
- 	}
- 
--	if (tmp_length > max_length)
--		tmp_length = max_length;
--	*length = tmp_length;
-+	*paddr = phys;
-+	*length = min_t(u64, len, max_length);
- 
- unlock_pages:
- 	mutex_unlock(&pages->mutex);
-diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-index fcdbde007a9a..54802f7b794e 100644
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -403,69 +403,185 @@ static bool batch_add_pfn(struct pfn_batch *batch, unsigned long pfn)
-  * Fill the batch with pfns from the domain. When the batch is full, or it
-  * reaches last_index, the function will return. The caller should use
-  * batch->total_pfns to determine the starting point for the next iteration.
-+ *
-+ * Returns 0 on success or -ENOENT if the domain cannot translate an iova.
-  */
--static void batch_from_domain(struct pfn_batch *batch,
--			      struct iommu_domain *domain,
--			      struct iopt_area *area, unsigned long start_index,
--			      unsigned long last_index)
-+static int batch_from_domain(struct pfn_batch *batch,
-+			     struct iommu_domain *domain,
-+			     struct iopt_area *area,
-+			     unsigned long start_index,
-+			     unsigned long last_index)
- {
- 	unsigned int page_offset = 0;
- 	unsigned long iova;
-+	dma_addr_t last_iova;
- 	phys_addr_t phys;
- 
- 	iova = iopt_area_index_to_iova(area, start_index);
-+	/*
-+	 * The end point of every query is the real end of the requested
-+	 * index range within the area, computed with the same helper the
-+	 * unmap path uses, so a reported span can never run past the area.
-+	 */
-+	last_iova = iopt_area_index_to_iova_last(area, last_index);
- 	if (start_index == iopt_area_index(area))
- 		page_offset = area->page_offset;
- 	while (start_index <= last_index) {
-+		unsigned long remaining = last_index - start_index + 1;
-+		unsigned long npages, i;
-+		size_t len = 0;
+ MODULE_IMPORT_NS("GENERIC_PT_IOMMU");
 +
- 		/*
--		 * This is pretty slow, it would be nice to get the page size
--		 * back from the driver, or have the driver directly fill the
--		 * batch.
-+		 * Resolve the physical address together with the length of
-+		 * the physically contiguous mapping in a single page table
-+		 * walk, so the whole contiguous span of pfns can be added to
-+		 * the batch at once. Query the actual iova within the area,
-+		 * the returned physical address carries the offset of the
-+		 * iova within its CPU page, which is normalized below.
- 		 */
--		phys = iommu_iova_to_phys(domain, iova) - page_offset;
--		if (!batch_add_pfn(batch, PHYS_PFN(phys)))
--			return;
--		iova += PAGE_SIZE - page_offset;
-+		phys = iommu_iova_to_phys_length(domain, iova,
-+						 last_iova, &len);
-+		if (WARN_ON_ONCE(phys == PHYS_ADDR_MAX))
-+			return -ENOENT;
++#ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
++#include <kunit/test.h>
 +
-+		/*
-+		 * The first page of the area may be partially covered, its
-+		 * iova starts at an offset within the CPU page and the
-+		 * physical address carries the same offset. Normalize it to
-+		 * the CPU page base, the skipped bytes belong to the same
-+		 * pinned CPU page so extend the length to be measured from
-+		 * the page base.
-+		 */
-+		if (page_offset) {
-+			phys -= page_offset;
-+			len += page_offset;
-+		}
++#define IOVA_TO_PHYS_LENGTH_IOVA	MOCK_APERTURE_START
++#define IOVA_TO_PHYS_LENGTH_PA		((phys_addr_t)0x10000000ULL)
 +
-+		/*
-+		 * Consume the CPU pages covered by the contiguous span,
-+		 * which always starts at a CPU page base after the
-+		 * normalization above. Round up as a span shorter than one
-+		 * CPU page can happen when the IOMMU mapping granularity is
-+		 * smaller than the CPU page size, still advance by one page
-+		 * as the page translating the iova is fully covered by the
-+		 * area. Clamp the span to the requested index range.
-+		 */
-+		npages = min_t(unsigned long, DIV_ROUND_UP(len, PAGE_SIZE),
-+			       remaining);
-+		if (!npages)
-+			npages = 1;
++struct iova_to_phys_length_priv {
++	struct mock_iommu_domain *mock;
++};
 +
-+		/*
-+		 * The npfns counter in the batch is a u32, add the span in
-+		 * segments when it is too large. When the batch is full the
-+		 * caller will come back with a new batch.
-+		 */
-+		for (i = 0; i < npages;) {
-+			u32 nr = min_t(unsigned long, npages - i, MAX_NPFNS);
++static int iova_to_phys_length_test_init(struct kunit *test)
++{
++	struct iommu_hwpt_selftest cfg = {
++		.pagetable_type = MOCK_IOMMUPT_DEFAULT,
++	};
++	struct iova_to_phys_length_priv *priv;
 +
-+			if (!batch_add_pfn_num(batch, PHYS_PFN(phys) + i, nr,
-+					       BATCH_CPU_MEMORY))
-+				return 0;
-+			i += nr;
-+		}
++	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
 +
-+		start_index += npages;
-+		iova += npages * PAGE_SIZE - page_offset;
- 		page_offset = 0;
--		start_index++;
- 	}
++	priv->mock = mock_domain_alloc_pgtable(NULL, &cfg, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->mock);
++
++	test->priv = priv;
 +	return 0;
- }
- 
--static struct page **raw_pages_from_domain(struct iommu_domain *domain,
--					   struct iopt_area *area,
--					   unsigned long start_index,
--					   unsigned long last_index,
--					   struct page **out_pages)
-+static int raw_pages_from_domain(struct iommu_domain *domain,
-+				 struct iopt_area *area,
-+				 unsigned long start_index,
-+				 unsigned long last_index,
-+				 struct page **out_pages)
- {
- 	unsigned int page_offset = 0;
- 	unsigned long iova;
-+	dma_addr_t last_iova;
- 	phys_addr_t phys;
- 
- 	iova = iopt_area_index_to_iova(area, start_index);
-+	/*
-+	 * The end point of every query is the real end of the requested
-+	 * index range within the area, computed with the same helper the
-+	 * unmap path uses, so a reported span can never run past the area.
-+	 */
-+	last_iova = iopt_area_index_to_iova_last(area, last_index);
- 	if (start_index == iopt_area_index(area))
- 		page_offset = area->page_offset;
- 	while (start_index <= last_index) {
--		phys = iommu_iova_to_phys(domain, iova) - page_offset;
--		*(out_pages++) = pfn_to_page(PHYS_PFN(phys));
--		iova += PAGE_SIZE - page_offset;
-+		unsigned long remaining = last_index - start_index + 1;
-+		unsigned long npages, i;
-+		size_t len = 0;
++}
 +
-+		/*
-+		 * Resolve the physical address together with the length of
-+		 * the physically contiguous mapping in a single page table
-+		 * walk, so multiple struct page pointers can be filled per
-+		 * walk when the IOMMU maps contiguous physical memory.
-+		 * Query the actual iova within the area, the returned
-+		 * physical address carries the offset of the iova within its
-+		 * CPU page, which is normalized below.
-+		 */
-+		phys = iommu_iova_to_phys_length(domain, iova,
-+						 last_iova, &len);
-+		if (WARN_ON_ONCE(phys == PHYS_ADDR_MAX))
-+			return -ENOENT;
++static void iova_to_phys_length_test_exit(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
 +
-+		/*
-+		 * The first page of the area may be partially covered, its
-+		 * iova starts at an offset within the CPU page and the
-+		 * physical address carries the same offset. Normalize it to
-+		 * the CPU page base, the skipped bytes belong to the same
-+		 * pinned CPU page so extend the length to be measured from
-+		 * the page base.
-+		 */
-+		if (page_offset) {
-+			phys -= page_offset;
-+			len += page_offset;
-+		}
++	if (!priv)
++		return;
 +
-+		/*
-+		 * Consume the CPU pages covered by the contiguous span,
-+		 * which always starts at a CPU page base after the
-+		 * normalization above. Round up as a span shorter than one
-+		 * CPU page can happen when the IOMMU mapping granularity is
-+		 * smaller than the CPU page size, still advance by one page
-+		 * as the page translating the iova is fully covered by the
-+		 * area. Clamp the span to the requested index range.
-+		 */
-+		npages = min_t(unsigned long, DIV_ROUND_UP(len, PAGE_SIZE),
-+			       remaining);
-+		if (!npages)
-+			npages = 1;
++	mock_domain_free(&priv->mock->domain);
++}
 +
-+		for (i = 0; i < npages; i++)
-+			*(out_pages++) = pfn_to_page(PHYS_PFN(phys) + i);
++/*
++ * An unaligned iova still translates, the physical address carries the
++ * intra-granule offset and the length counts from the unaligned iova to
++ * the end of the contiguous segment. Passing NULL as mapped_length skips
++ * the accumulation and only translates the single entry.
++ */
++static void iova_to_phys_length_unaligned_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t unaligned = iova + MOCK_PAGE_SIZE / 2;
++	dma_addr_t last = iova + 2 * PAGE_SIZE - 1;
++	size_t len = 0;
++	phys_addr_t phys;
 +
-+		start_index += npages;
-+		iova += npages * PAGE_SIZE - page_offset;
- 		page_offset = 0;
--		start_index++;
- 	}
--	return out_pages;
-+	return 0;
- }
- 
- /* Continues reading a domain until we reach a discontinuity in the pfns. */
--static void batch_from_domain_continue(struct pfn_batch *batch,
--				       struct iommu_domain *domain,
--				       struct iopt_area *area,
--				       unsigned long start_index,
--				       unsigned long last_index)
-+static int batch_from_domain_continue(struct pfn_batch *batch,
-+				      struct iommu_domain *domain,
-+				      struct iopt_area *area,
-+				      unsigned long start_index,
-+				      unsigned long last_index)
- {
- 	unsigned int array_size = batch->array_size;
-+	int rc;
- 
- 	batch->array_size = batch->end;
--	batch_from_domain(batch, domain, area, start_index, last_index);
-+	rc = batch_from_domain(batch, domain, area, start_index, last_index);
- 	batch->array_size = array_size;
-+	return rc;
- }
- 
- /*
-@@ -1211,10 +1327,10 @@ static int pfn_reader_fill_span(struct pfn_reader *pfns)
- 			return -EINVAL;
- 
- 		/* The storage_domain cannot change without the pages mutex */
--		batch_from_domain(
--			&pfns->batch, area->storage_domain, area, start_index,
--			min(iopt_area_last_index(area), span->last_used));
--		return 0;
-+		return batch_from_domain(&pfns->batch, area->storage_domain,
-+					 area, start_index,
-+					 min(iopt_area_last_index(area),
-+					     span->last_used));
- 	}
- 
- 	user = &pfns->user;
-@@ -1694,8 +1810,10 @@ iopt_area_unpin_domain(struct pfn_batch *batch, struct iopt_area *area,
- 		       unsigned long *unmapped_end_index,
- 		       unsigned long real_last_index)
- {
-+	unsigned long batch_last_index;
-+	int rc = 0;
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA,
++					2 * PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
 +
- 	while (start_index <= last_index) {
--		unsigned long batch_last_index;
- 
- 		if (*unmapped_end_index <= last_index) {
- 			unsigned long start =
-@@ -1706,9 +1824,11 @@ iopt_area_unpin_domain(struct pfn_batch *batch, struct iopt_area *area,
- 				WARN_ON(*unmapped_end_index -
- 						batch->total_pfns !=
- 					start_index);
--			batch_from_domain(batch, domain, area, start,
--					  last_index);
-+			rc = batch_from_domain(batch, domain, area, start,
-+					       last_index);
- 			batch_last_index = start_index + batch->total_pfns - 1;
-+			if (WARN_ON(rc))
-+				break;
- 		} else {
- 			batch_last_index = last_index;
- 		}
-@@ -1726,10 +1846,13 @@ iopt_area_unpin_domain(struct pfn_batch *batch, struct iopt_area *area,
- 		 * batch.
- 		 */
- 		if (batch_last_index == last_index &&
--		    last_index != real_last_index)
--			batch_from_domain_continue(batch, domain, area,
--						   last_index + 1,
--						   real_last_index);
-+		    last_index != real_last_index) {
-+			rc = batch_from_domain_continue(batch, domain, area,
-+							last_index + 1,
-+							real_last_index);
-+			if (WARN_ON(rc))
-+				break;
-+		}
- 
- 		if (*unmapped_end_index <= batch_last_index) {
- 			iopt_area_unmap_domain_range(
-@@ -1746,6 +1869,29 @@ iopt_area_unpin_domain(struct pfn_batch *batch, struct iopt_area *area,
- 		batch_clear_carry(batch,
- 				  *unmapped_end_index - batch_last_index - 1);
- 	}
++	phys = iommu_iova_to_phys_length(domain, unaligned, last, &len);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + MOCK_PAGE_SIZE / 2);
++	KUNIT_EXPECT_EQ(test, len, 2 * PAGE_SIZE - MOCK_PAGE_SIZE / 2);
 +
-+	/*
-+	 * A translation failure breaks out of the loop with pfns the batch
-+	 * has already read. Flush them through the same unmap/unpin/carry
-+	 * sequence a regular iteration would have run, so neither a mapping
-+	 * nor a pin is left behind for those pages. Any residual carry is
-+	 * left for the caller's remaining spans, as usual.
-+	 */
-+	if (rc) {
-+		if (*unmapped_end_index <= batch_last_index) {
-+			iopt_area_unmap_domain_range(area, domain,
-+						     *unmapped_end_index,
-+						     start_index +
-+						     batch->total_pfns - 1);
-+			*unmapped_end_index = start_index + batch->total_pfns;
-+		}
++	phys = iommu_iova_to_phys_length(domain, unaligned, last, NULL);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + MOCK_PAGE_SIZE / 2);
 +
-+		/* unpin must follow unmap */
-+		batch_unpin(batch, pages, 0,
-+			    batch_last_index - start_index + 1);
-+		batch_clear_carry(batch,
-+				  *unmapped_end_index - batch_last_index - 1);
-+	}
- }
- 
- static void __iopt_area_unfill_domain(struct iopt_area *area,
-@@ -2139,6 +2285,8 @@ static int iopt_pages_fill_from_domain(struct iopt_pages *pages,
- 				       unsigned long last_index,
- 				       struct page **out_pages)
- {
-+	int rc;
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 2 * PAGE_SIZE),
++			2 * PAGE_SIZE);
++}
 +
- 	while (start_index != last_index + 1) {
- 		unsigned long domain_last;
- 		struct iopt_area *area;
-@@ -2148,9 +2296,12 @@ static int iopt_pages_fill_from_domain(struct iopt_pages *pages,
- 			return -EINVAL;
- 
- 		domain_last = min(iopt_area_last_index(area), last_index);
--		out_pages = raw_pages_from_domain(area->storage_domain, area,
--						  start_index, domain_last,
--						  out_pages);
-+		rc = raw_pages_from_domain(area->storage_domain, area,
-+					   start_index, domain_last,
-+					   out_pages);
-+		if (rc)
-+			return rc;
-+		out_pages += domain_last - start_index + 1;
- 		start_index = domain_last + 1;
- 	}
- 	return 0;
-@@ -2221,8 +2372,11 @@ int iopt_pages_fill_xarray(struct iopt_pages *pages, unsigned long start_index,
- 
- 		if (span.is_used == 2) {
- 			cur_pages = out_pages + (span.start_used - start_index);
--			iopt_pages_fill_from_domain(pages, span.start_used,
--						    span.last_used, cur_pages);
-+			rc = iopt_pages_fill_from_domain(pages, span.start_used,
-+							 span.last_used,
-+							 cur_pages);
-+			if (rc)
-+				goto out_clean_xa;
- 			rc = pages_to_xarray(&pages->pinned_pfns,
- 					     span.start_used, span.last_used,
- 					     cur_pages);
++/*
++ * The contiguous length stops at the first physical discontiguity, and
++ * the next query resumes on the far side of the discontinuity.
++ */
++static void iova_to_phys_length_discontig_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	size_t len = 0;
++	phys_addr_t phys;
++
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA, PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++	/* Leave a granule sized gap in the physical addresses. */
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova + PAGE_SIZE,
++					IOVA_TO_PHYS_LENGTH_PA +
++						PAGE_SIZE + MOCK_PAGE_SIZE,
++					PAGE_SIZE, IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++
++	phys = iommu_iova_to_phys_length(domain, iova,
++					 iova + 2 * PAGE_SIZE - 1, &len);
++	KUNIT_EXPECT_EQ(test, phys, IOVA_TO_PHYS_LENGTH_PA);
++	KUNIT_EXPECT_EQ(test, len, PAGE_SIZE);
++
++	phys = iommu_iova_to_phys_length(domain, iova + PAGE_SIZE,
++					 iova + 2 * PAGE_SIZE - 1, &len);
++	KUNIT_EXPECT_EQ(test, phys,
++			IOVA_TO_PHYS_LENGTH_PA + PAGE_SIZE + MOCK_PAGE_SIZE);
++	KUNIT_EXPECT_EQ(test, len, PAGE_SIZE);
++
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 2 * PAGE_SIZE),
++			2 * PAGE_SIZE);
++}
++
++/*
++ * The contiguous length is clamped to last_iova when the mapping is
++ * physically contiguous beyond the requested range.
++ */
++static void iova_to_phys_length_clamp_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t last = iova + 2 * PAGE_SIZE - 1;
++	size_t len = 0;
++	phys_addr_t phys;
++
++	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
++					IOVA_TO_PHYS_LENGTH_PA,
++					4 * PAGE_SIZE,
++					IOMMU_READ | IOMMU_WRITE,
++					GFP_KERNEL),
++			0);
++
++	phys = iommu_iova_to_phys_length(domain, iova, last, &len);
++	KUNIT_EXPECT_EQ(test, phys, IOVA_TO_PHYS_LENGTH_PA);
++	KUNIT_EXPECT_EQ(test, len, 2 * PAGE_SIZE);
++
++	KUNIT_EXPECT_EQ(test, iommu_unmap(domain, iova, 4 * PAGE_SIZE),
++			4 * PAGE_SIZE);
++}
++
++/*
++ * An iova that the domain cannot translate returns PHYS_ADDR_MAX and resets
++ * mapped_length to 0. Preload it with a non-zero value so the reset is
++ * actually observed.
++ */
++static void iova_to_phys_length_unmapped_test(struct kunit *test)
++{
++	struct iova_to_phys_length_priv *priv = test->priv;
++	struct iommu_domain *domain = &priv->mock->domain;
++	dma_addr_t iova = IOVA_TO_PHYS_LENGTH_IOVA;
++	dma_addr_t last = iova + PAGE_SIZE - 1;
++	size_t len = SIZE_MAX;
++	phys_addr_t phys;
++
++	phys = iommu_iova_to_phys_length(domain, iova, last, &len);
++	KUNIT_EXPECT_EQ(test, phys, PHYS_ADDR_MAX);
++	KUNIT_EXPECT_EQ(test, len, 0);
++}
++
++static struct kunit_case iova_to_phys_length_test_cases[] = {
++	KUNIT_CASE(iova_to_phys_length_unaligned_test),
++	KUNIT_CASE(iova_to_phys_length_discontig_test),
++	KUNIT_CASE(iova_to_phys_length_clamp_test),
++	KUNIT_CASE(iova_to_phys_length_unmapped_test),
++	{}
++};
++
++static struct kunit_suite iova_to_phys_length_test_suite = {
++	.name = "iommufd_iova_to_phys_length",
++	.init = iova_to_phys_length_test_init,
++	.exit = iova_to_phys_length_test_exit,
++	.test_cases = iova_to_phys_length_test_cases,
++};
++
++kunit_test_suite(iova_to_phys_length_test_suite);
++
++#endif /* CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST */
 -- 
 2.43.7
 
