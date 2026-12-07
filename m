@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D993606A321
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CA7606A33C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIcBaedU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTRCABzt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E15910E3EB;
-	Mon,  7 Dec 2026 12:42:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E9FB610F335;
+	Mon,  7 Dec 2026 12:48:16 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D8C910E3EB
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:42:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE38C10F335
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A9E4041B24;
- Mon,  7 Dec 2026 12:42:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6751F0093B;
- Mon,  7 Dec 2026 12:42:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9556F41F33;
+ Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672B81F0093B;
+ Mon,  7 Dec 2026 12:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796647359;
- bh=oHyFwgnp6pIAEEqkF2fyk2hktlyZZ2BBCUV19ZpUvns=;
+ s=k20260515; t=1796647690;
+ bh=FQ47YZ0CKbqf4UDUvL0bE6NK2GIxtWCMRTUiCZLd8UE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dIcBaedU2XvnmW++kv+4TmUbi3Uu0eC+1JmHIf+no0bVk2MTsrLUhdN8oloY0kawq
- mdoc6SYGKllMtPllMGcRNfXnRtZDK7vaFFwJNH/3mdLnkZ8hU7sij8ok8GwRO2E+2W
- FgL7aq0d0Shx1EgCwYr2Jq5j4t4YPpOn9tYQCPp8VahC9fNmmTqJjFA3QBr9Qld3NQ
- rGP2ED0ARGAvrRHZCfiV7eg9cEl5JIQkacRle/ppJMMcUBR5CS0IkxsZg51RxUWtop
- 7+ca3Y4lBiPaReeO8MY2S3wAdDC25SKpde3upwtXBGsEWD4F5vUU5oVLjkQ2rGxnYC
- 111mcwSnKfp1g==
-Message-ID: <sashiko-outbox-254040@kernel.org>
+ b=MTRCABzt8fVtfE/ecshLwT8zCPk7JweSHe4aGx7KjAlQI7datiGGmznXQo/umTdoD
+ E77SJn3vLKGZBeWEiRkTKzIDBBd8qcD48lUL1xsODE/BQ2K0st6GtrTjgaKedVEpAJ
+ /OKQGvAesC89TPaQ6Kd610qT3iaYkaLaiqnivOjynfrab47ObmFwWyme0HoTuXI+nO
+ 67vreh1o+wFWZAKw6BJ55GZuyXUZy1E5VIhdbm6JJd/0U2bbPfCtHKeCXHqZAgaKpy
+ toSy8FPT19p+PdTYVt0FxaJ0ZCxRpqu68xVwjoAD8Ld6LRgy3/rliKymjXz20H/FUv
+ /BK+NuQtL0Evg==
+Message-ID: <sashiko-outbox-254050@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 17/21] drm/bridge: analogix_dp: Manage pm runtime and
- IRQ for native HPD pin detection
+Subject: Re: [PATCH v9 18/21] drm/bridge: analogix_dp: Declare
+ DRM_BRIDGE_OP_HPD for hotplug reporting
 To: "Damon Ding" <damon.ding@rock-chips.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207110112.2487420-18-damon.ding@rock-chips.com>
+In-Reply-To: <20261207110112.2487420-19-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
- <20261207110112.2487420-18-damon.ding@rock-chips.com>
+ <20261207110112.2487420-19-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:42:39 +0000
+Date: Mon, 07 Dec 2026 12:48:09 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,110 +61,159 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/bridge: analogix_dp: bind PM ref skips suspend/PHY teardown
-  on disable
-- [Medium] drm/bridge: analogix_dp: HPD PM/IRQ in bind() instead of
-  hpd_enable()
-- [Medium] drm/bridge: analogix_dp: native HPD IRQ left enabled across
-  system sleep
+- [High] drm/bridge: analogix_dp: empty hpd_disable() leaves IRQ active
+  on suspend
+- [Medium] drm/bridge: analogix_dp: no-op hpd_enable()/hpd_disable()
+  keep IRQ/PM active
+- [Low] drm/bridge: analogix_dp: race writing bridge->ops in
+  analogix_dp_bind()
 --
 
-commit 5c1fa7c32d3a07e8fd4cddf16f59765e9ce482d3
+commit 0b5786929a727ea1b52959d56b9b47381c82a458
 Author: Damon Ding <damon.ding@rock-chips.com>
 
-drm/bridge: analogix_dp: Manage pm runtime and IRQ for native HPD pin detec=
-tion
+drm/bridge: analogix_dp: Declare DRM_BRIDGE_OP_HPD for hotplug reporting
 
-This commit holds a runtime PM reference across analogix_dp_bind() and
-analogix_dp_unbind() on RK3576 and RK3588 platforms using native HPD, and
-limits hotplug IRQ enabling to configurations that support HPD.
+This commit advertises DRM_BRIDGE_OP_HPD on platforms that support
+hotplug detection, adds hpd_enable and hpd_disable bridge callbacks, and
+reports hotplug events via drm_bridge_hpd_notify() from the IRQ thread.
 
 > diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers=
 /gpu/drm/bridge/analogix/analogix_dp_core.c
-> index e89c690984508..6db2bb97ad1ca 100644
+> index 6db2bb97ad1ca..a9112c6884413 100644
 > --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 > +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 
 [ ... ]
 
-> @@ -1599,7 +1626,14 @@ int analogix_dp_bind(struct analogix_dp_device *dp=
+> @@ -1284,6 +1286,14 @@ static void analogix_dp_bridge_atomic_post_disable=
+(struct drm_bridge *bridge,
+>  		DRM_ERROR("Failed to enable psr (%d)\n", ret);
+>  }
+> =20
+> +static void analogix_dp_bridge_hpd_enable(struct drm_bridge *bridge)
+> +{
+> +}
+> +
+> +static void analogix_dp_bridge_hpd_disable(struct drm_bridge *bridge)
+> +{
+> +}
+> +
+
+[Severity: High]
+Can leaving analogix_dp_bridge_hpd_disable() as a no-op cause unclocked
+MMIO accesses from analogix_dp_irq_thread() during system suspend and
+resume on RK3588 and RK3576?
+
+On platforms using native HPD, analogix_dp_bind() keeps dp->irq enabled
+and holds a runtime PM reference across the entire bind lifetime.  During
+system suspend, rockchip_drm_sys_suspend() calls
+drm_mode_config_helper_suspend() -> analogix_dp_bridge_hpd_disable(),
+which does nothing, and rockchip_dp_pm_ops then runs
+pm_runtime_force_suspend() while device IRQs are still enabled:
+
+CPU0 (system suspend)               CPU1 (dp->irq thread)
+drm_mode_config_helper_suspend()
+  analogix_dp_bridge_hpd_disable()
+    /* no-op: IRQ & PM ref kept */
+pm_runtime_force_suspend()
+  pm_runtime_disable()
+  analogix_dp_suspend()
+    /* PHY off, clocks gated */
+  /* usage_count > 1: stays
+     RPM_ACTIVE */
+                                    analogix_dp_irq_thread()
+                                      pm_runtime_resume_and_get() -> 0
+                                      analogix_dp_get_irq_type()
+                                        readl(dp->reg_base + ...)
+                                          <-- unclocked MMIO access
+
+Because analogix_dp_bind() still holds its runtime PM reference
+(usage_count > 1), pm_runtime_force_suspend() skips
+pm_runtime_set_suspended() and leaves both runtime_status and last_status
+as RPM_ACTIVE.  When dp->irq fires before suspend_device_irqs() or on
+resume before pm_runtime_force_resume(), rpm_resume() sees disable_depth
+> 0 with both statuses still RPM_ACTIVE and returns 1, so
+pm_runtime_resume_and_get() returns 0 without resuming the hardware.
+analogix_dp_irq_thread() then reads and writes dp->reg_base while clocks
+and the PHY are off, which can cause a bus hang or SError.
+
+In addition, HPD interrupts arriving on resume before
+drm_kms_helper_poll_enable() run while bridge->hpd_cb is NULL and are
+silently dropped now that DRM_BRIDGE_OP_HPD disables connector polling.
+If pm_runtime_resume_and_get() does fail while the level-triggered
+IRQF_ONESHOT line is asserted, returning IRQ_HANDLED without clearing the
+interrupt status can also trigger an interrupt storm.
+
+Moving enable_irq()/disable_irq() and the native-HPD runtime PM get/put
+into analogix_dp_bridge_hpd_enable() and analogix_dp_bridge_hpd_disable()
+would synchronize the IRQ and release the PM reference before suspend.
+
+[ ... ]
+
+> @@ -1296,6 +1306,8 @@ static const struct drm_bridge_funcs analogix_dp_br=
+idge_funcs =3D {
+>  	.attach =3D analogix_dp_bridge_attach,
+>  	.edid_read =3D analogix_dp_bridge_edid_read,
+>  	.detect =3D analogix_dp_bridge_detect,
+> +	.hpd_enable =3D analogix_dp_bridge_hpd_enable,
+> +	.hpd_disable =3D analogix_dp_bridge_hpd_disable,
+>  };
+
+[Severity: Medium]
+Do these empty callbacks violate the drm_bridge_funcs.hpd_disable
+contract and keep the controller runtime-active when HPD is never enabled
+on this bridge?
+
+drm_bridge_funcs.hpd_disable requires the bridge to stop calling
+drm_bridge_hpd_notify() once it returns, yet dp->irq remains enabled.
+When booted with drm_kms_helper.poll=3D0 (or when a downstream bridge
+declares both DRM_BRIDGE_OP_DETECT and DRM_BRIDGE_OP_HPD), DRM never
+calls drm_bridge_hpd_enable() on this bridge, yet analogix_dp_bind()
+still holds the native-HPD runtime PM reference and keeps dp->irq, the
+PHY, and clocks active indefinitely.
+
+drm_bridge_hpd_enable() and drm_bridge_hpd_disable() already NULL-check
+these callbacks as optional, so managing dp->irq and the native-HPD
+runtime PM reference here would both satisfy the contract and avoid
+unnecessary power draw.
+
+[ ... ]
+
+> @@ -1613,7 +1625,6 @@ int analogix_dp_bind(struct analogix_dp_device *dp,=
+ struct drm_device *drm_dev)
+>  		return ret;
+>  	}
+> =20
+> -	bridge->ops =3D DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_DETECT;
+>  	bridge->of_node =3D dp->dev->of_node;
+>  	bridge->type =3D DRM_MODE_CONNECTOR_eDP;
+>  	ret =3D devm_drm_bridge_add(dp->dev, &dp->bridge);
+> @@ -1626,6 +1637,10 @@ int analogix_dp_bind(struct analogix_dp_device *dp=
 , struct drm_device *drm_dev)
 >  		goto err_unregister_aux;
 >  	}
 > =20
-> -	enable_irq(dp->irq);
-> +	if (analogix_dp_require_pm_for_hpd_irq(dp)) {
-> +		ret =3D pm_runtime_resume_and_get(dp->dev);
-> +		if (ret)
-> +			goto err_unregister_aux;
-> +	}
-
-[Severity: High]
-Does holding a runtime PM reference from bind to unbind break hardware
-teardown and re-initialization across display disable/enable cycles on
-RK3576 and RK3588?
-
-analogix_dp_bridge_disable() writes DP_ALL_PD to ANALOGIX_DP_PD, then
-calls pm_runtime_put_sync() without triggering analogix_dp_suspend() since
-usage_count stays >=3D 1.  A later analogix_dpaux_transfer() on replug skips
-analogix_dp_resume() and runs AUX while ANALOGIX_DP_PD still has DP_ALL_PD.
-
-Because analogix_dp_stop_video() only runs via analogix_dp_resume() ->
-analogix_dp_reset(), video stays enabled across disable and re-training.
-Similarly, phy_power_off(dp->phy) only runs in analogix_dp_suspend(), so
-the HDPTX PHY PLL and TX lanes stay powered on and unreset while idle.
-
-> +
+> +	bridge->ops =3D DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_DETECT;
 > +	if (analogix_dp_supports_hpd(dp))
-> +		enable_irq(dp->irq);
+> +		bridge->ops |=3D DRM_BRIDGE_OP_HPD;
+> +
 
-[Severity: Medium]
-Should the native HPD runtime PM reference and dp->irq be managed in
-drm_bridge_funcs.hpd_enable() and hpd_disable() instead of
-analogix_dp_bind() and analogix_dp_unbind()?
+[Severity: Low]
+Does populating bridge->ops after devm_drm_bridge_add() introduce a data
+race with /sys/kernel/debug/dri/bridges?
 
-If a downstream bridge implements both DRM_BRIDGE_OP_HPD and
-DRM_BRIDGE_OP_DETECT, drm_bridge_connector_init() selects the downstream
-bridge as bridge_hpd and never enables HPD on analogix_dp, leaving dp->irq
-enabled and unused while runtime suspend stays permanently blocked.
+devm_drm_bridge_add() publishes &dp->bridge on the global bridge_list
+with bridge->ops set to 0.  analogix_dp_bind() then mutates bridge->ops
+with two plain unlocked stores while a concurrent reader of
+/sys/kernel/debug/dri/bridges calls allbridges_show() ->
+drm_bridge_debugfs_show_bridge() under bridge_lock and performs multiple
+plain reads of bridge->ops.
 
-Tying PM and IRQ to bind() also leaves dp->irq enabled after
-drm_mode_config_helper_suspend() calls drm_bridge_hpd_disable(), exposing
-unclocked MMIO in analogix_dp_irq_thread() during sleep.  Moving them to
-hpd_enable()/hpd_disable() fixes both without deadlocking the IRQ thread.
-
-[Severity: Medium]
-Can leaving dp->irq enabled across system sleep cause unclocked MMIO
-accesses and an interrupt storm in analogix_dp_irq_thread()?
-
-Because analogix_dp_bind() holds a runtime PM reference, usage_count is at
-least 2 during suspend, so pm_runtime_force_suspend() disables clocks and
-PHY while leaving runtime_status as RPM_ACTIVE.  With disable_depth > 0,
-rpm_resume() then makes pm_runtime_resume_and_get() return 0 immediately.
-
-CPU0 (system resume)              CPU1 (IRQ thread)
-dpm_resume_noirq()
-  resume_device_irqs()
-                                  analogix_dp_irq_thread()
-                                    pm_runtime_resume_and_get() -> 0
-dpm_resume()
-  pm_runtime_force_resume()
-    rockchip_dp_pre_init()
-      reset_control_assert(rst)
-                                    analogix_dp_get_irq_type()
-                                      <-- unclocked / under-reset MMIO
-                                    return IRQ_HANDLED
-                                      <-- level-high IRQ storm
-
-The same unclocked window opens on suspend before suspend_device_irqs().
-Since the RK3588 and RK3576 eDP IRQs are IRQ_TYPE_LEVEL_HIGH with
-IRQF_ONESHOT, failing to clear an asserted line causes it to re-trigger in
-a tight loop.
-
-Disabling dp->irq around pm_runtime_force_suspend() and
-pm_runtime_force_resume() in system sleep callbacks avoids both this race
-and any deadlock with the IRQ thread.
+This is a KCSAN data race that can print inconsistent ops output in
+debugfs, and if drm_bridge_attach() fails, the bridge remains registered
+on bridge_list with bridge->ops left at 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207110112.2487=
-420-1-damon.ding@rock-chips.com?part=3D17
+420-1-damon.ding@rock-chips.com?part=3D18
