@@ -2,44 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19610606A31C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE4C606A680
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Qz9yff
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHHdSQa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E09410F625;
-	Mon,  7 Dec 2026 20:54:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C126E10F69F;
+	Mon,  7 Dec 2026 20:58:27 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10DD410F625
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:54:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D456610E3C4
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:58:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DB35F60CE2;
- Mon,  7 Dec 2026 20:54:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806101F00936;
- Mon,  7 Dec 2026 20:54:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E3FBA62453;
+ Mon,  7 Dec 2026 20:58:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BCC1F00A04;
+ Mon,  7 Dec 2026 20:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796676874;
- bh=gt8bb37AWCDBcLQZDEKe7Xwp0qsbdgKGZ22UV6qeGvE=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=P3Qz9yffp0OvZCbc1jFZEWQQR8vbTXvnllNbtdyOu8jDce/Vzdb2Nvn/rYOJYVYC9
- uLQeob5NbYejxIAylm/IuAoXNV3DKctnoBmsTfrz1RxekZEbT4yy7b9IkVgDZMOXi3
- 1ULwUxNOAW8F0CB5oE9lQA4tciVbT68FciDVEj9GCk62KEq9jM856LgS46D+T6KtYE
- KTPQUDAarvArZiS2lsVuejptUU0YefeaEtgnnbwn9iTGffMDthnY3Z5BzQL8lGjpnI
- zq96STQYCHoUdfTZLPQB072q3idiZGOpAI7MyMfCqyEfxj2Bm95yRqEc+tinYz8hpa
- AOVZF8YL8Mayw==
-Message-ID: <sashiko-outbox-255076@kernel.org>
+ s=k20260515; t=1796677099;
+ bh=qh5YryEIGeJcspJf+yo8rVpdr5i6S5IVIfhBSZhjkzk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=cNHHdSQaamO52BX0484spo1cyvX4U5+7I/aEaqssDanzhQm/2CEDIyZeJNIMObqo9
+ QtIKw8Vz2N3zr5Y1JWv8gzwUXYJbaQBs3G3Px/9em82jZ8hOl+XT1HKbTCnw047xg9
+ eDK6K8+WCNEdvJzGDC0NBn61r/hw9ZSrAqzIPoC4gjcSDbEM7uwFRjlsI4FLTGSbfg
+ rNQC2wppJOYuq9X9uwKbGy0k99k0F3doel97Pfr1Q970Iqxu3XFXILdHo9hi7yEzgM
+ LBwdXt8YSNuKolSsOHz4dsWEPG8n0sDltN4TyiRVq8WSibHzH+shydaWJILxFwXmIP
+ IqBu5yr05v3Rw==
+Message-ID: <sashiko-outbox-255087@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
- for head timing readback
-To: "Munique Feitoza" <muniquefeitoz4@gmail.com>,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207195943.6803-2-muniquefeitoz4@gmail.com>
-References: <20261207185448.18860-1-muniquefeitoz4@gmail.com>
- <20261207195943.6803-1-muniquefeitoz4@gmail.com>
- <20261207195943.6803-2-muniquefeitoz4@gmail.com>
+Subject: Re: [PATCH v7 11/34] gpu: nova-core: mm: add VramBlock
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
+ joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
+ kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:54:34 +0000
+Date: Mon, 07 Dec 2026 20:58:17 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,58 +70,92 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/nouveau: stale ior->tmds.high_speed on dual-link TMDS in
-  nv50_disp_super_2_2()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: VramBlock::new() uses u64::is_multiple_of,
+  breaking MSRV builds
+- [Low] nova-core: missing expect(dead_code) on
+  GpuMm::alloc_vram_range()
 --
 
-commit 1283d403c58e72c4fc0c77bc4369821c6d47bebd
-Author: Munique Feitoza <muniquefeitoz4@gmail.com>
+commit 403415c2e70b85a3789c0b3492fbb34ae520cbb5
+Author: Zhi Wang <zhiw@nvidia.com>
 
-drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
+gpu: nova-core: mm: add VramBlock
 
-This commit adds NVIF_HEAD_V0_STATE and nvif_head_state() to expose
-hardware head timings, pixel clock, scanout mode, sync polarities, and
-pixel depth to the DRM client layer.  It also adds a lightweight timing
-readback callback, a peek mode for nvif_outp_inherit_*(), and Supervisor 2
-handling for inherited modes.
+This commit adds VramBlock and GpuMm::alloc_vram_range() to reserve fixed
+byte ranges from the GPU buddy allocator using a pinned initializer.
 
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gp=
-u/drm/nouveau/nvkm/engine/disp/nv50.c
-> index 03a5f88a4b993..9ab707c9979c9 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
+> index f53886f9ed91e..7183bdf8bbdf0 100644
+> --- a/drivers/gpu/nova-core/mm.rs
+> +++ b/drivers/gpu/nova-core/mm.rs
 
 [ ... ]
 
-> @@ -1299,6 +1349,9 @@ nv50_disp_super_2_2(struct nvkm_disp *disp, struct =
-nvkm_head *head)
->  		nv50_disp_super_2_2_dp(head, ior);
+> @@ -99,6 +101,15 @@ pub(crate) fn new(
+>          })
+>      }
 > =20
->  	/* OR-specific handling. */
-> +	if (ior->type =3D=3D SOR && ior->asy.proto =3D=3D TMDS &&
-> +	    ior->asy.link !=3D 3 && ior->func->hdmi && ior->func->hdmi->scdc)
-> +		ior->tmds.high_speed =3D khz > 340000;
->  	ior->func->clock(ior);
->  	if (ior->func->war_2)
->  		ior->func->war_2(ior);
+> +    /// Creates an initializer for an exact byte range relative to the b=
+uddy allocator's base.
+> +    pub(crate) fn alloc_vram_range(
+> +        &self,
+> +        range: ops::Range<u64>,
+> +        align: Alignment,
+> +    ) -> impl PinInit<vram::VramBlock, Error> {
+> +        vram::VramBlock::new(self.buddy(), range, align)
+> +    }
+
+[Severity: Low]
+Does GpuMm::alloc_vram_range() need #[expect(dead_code)] here?
+
+mm.rs only enables module-wide dead_code suppression when
+CONFIG_NOVA_CORE_SELFTESTS is disabled, so builds with
+CONFIG_NOVA_CORE_SELFTESTS=3Dy and CONFIG_WERROR=3Dy fail until commit
+"gpu: nova-core: vgpu: add VRAM slot pool" adds the first caller.
+
+Adding #[expect(dead_code)] here and dropping it in that later commit
+would keep intermediate commits bisectable.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
+vram.rs
+> new file mode 100644
+> index 0000000000000..70d2eea218174
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/mm/vram.rs
+
+[ ... ]
+
+> +        pin_init::pin_init_scope(move || {
+> +            if range.start > range.end {
+> +                return Err(EINVAL);
+> +            }
+> +            let start =3D base.checked_add(range.start).ok_or(EOVERFLOW)=
+?;
+> +            let end =3D base.checked_add(range.end).ok_or(EOVERFLOW)?;
+> +            if !start.is_multiple_of(u64::from_safe_cast(align.as_usize(=
+))) {
+> +                return Err(EINVAL);
+> +            }
 
 [Severity: Medium]
-Can gating this on ior->asy.link !=3D 3 leave ior->tmds.high_speed stale
-when an SOR switches to dual-link TMDS?
+Does start.is_multiple_of() break builds on Rust 1.85 and 1.86?
 
-Disabling or releasing an SCDC-capable SOR after a >340 MHz HDMI 2.0 mode
-never clears ior->tmds.high_speed (nvkm_uoutp_mthd_hdmi() returns early on
-disable and nvkm_outp_release_or() leaves it untouched).  If that SOR is
-later routed to dual-link DVI-D (link =3D=3D 3), the outer check skips it.
+u64::is_multiple_of() was stabilized in Rust 1.87.0, while
+scripts/min-tool-version.sh sets the minimum rustc version to 1.85.0.
 
-ior->func->clock(ior) then runs with high_speed still set, programming the
-wrong TMDS speed in gf119_sor_clock() or div2 =3D 1 in ga102_sor_clock() and
-breaking the dual-link output.  Moving the link check into the assignment
-(ior->tmds.high_speed =3D ior->asy.link !=3D 3 && khz > 340000;) would fix =
-it.
+rust/kernel/lib.rs enables feature(unsigned_is_multiple_of) for the
+kernel crate, but scripts/Makefile.build omits it from
+rust_allowed_features for driver crates, so CONFIG_NOVA_CORE fails to
+compile on Rust 1.85.x and 1.86.x.
+
+Since align is already a power-of-two Alignment, checking
+start.align_down(align) !=3D start via kernel::ptr::Alignable avoids the
+unstable method.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195943.6803=
--1-muniquefeitoz4@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D11
