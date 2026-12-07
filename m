@@ -2,20 +2,19 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856EF606A6BD
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA39606A324
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KURnHZeM
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZDRh3+w0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C9B8610E80E;
-	Mon,  7 Dec 2026 11:01:58 +0000 (UTC)
-Received: from mail-m16023652147.xmail.ntesmail.com
- (mail-m16023652147.xmail.ntesmail.com [160.236.52.147])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 366AE10F20D
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 571E810F231;
+	Mon,  7 Dec 2026 11:01:59 +0000 (UTC)
+Received: from mail-m81197.netease.com (mail-m81197.netease.com [47.88.81.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A284510F1E7
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:51 +0000 (UTC)
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 700070731;
- Mon, 7 Dec 2026 19:01:43 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 700072425;
+ Mon, 7 Dec 2026 19:01:47 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -37,26 +36,26 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
  Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 11/21] drm/bridge: analogix_dp: Simplify
- analogix_dp_config_interrupt()
-Date: Mon,  7 Dec 2026 19:01:02 +0800
-Message-Id: <20261207110112.2487420-12-damon.ding@rock-chips.com>
+Subject: [PATCH v9 14/21] drm/rockchip: analogix_dp: Unbind bridge when
+ connector init fails
+Date: Mon,  7 Dec 2026 19:01:05 +0800
+Message-Id: <20261207110112.2487420-15-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502aab8603a8kunm797fa635245f1a
+X-HM-Tid: 0aa2502abb9e03a8kunm797fa635245f3c
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSk0fVhlPSExNTkkfGkIfGFYVFA
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSBpIVkwZSkJPQhhNTk5NQlYVFA
  kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
  pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=KURnHZeME75Pi3fljw/W8OccnwhEw1YztLyAJ50UVJDZNjUpwnZ/8usEtQHEC0VxqJyYQ0sXgYHdz/DxuoRe/wDN9xMT5ODs3eKF839HdxoGJZ6pxOxkP2nXkrA1Kg9IvzjMmGaSowwIIvovWgHsNDAy1jvdlwSZJg6sx+Aw78k=;
+ b=ZDRh3+w0dadSqAjUVLGBIqKwLbOveZWA7zRjNfQDny28poNBqH92PT6GSs4fRlYWJltKtiVA6aLETcyGByL3hOXRECtfK1rQovXKipyAnctXSdbpmmwB6bJvsZiO+efyrjA/omC1GLgtgjc3/g6qikXzkZt1CC3Av8VjDbqJE1I=;
  c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=Qk3zpZkOkb4mb9Nw+16SwhwAATgXOcag17udHSrAce4=;
+ bh=8wdlz0LG+mt5/jNeMcYINGDfpLpelVy5XiXlc9r/roo=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,78 +76,40 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Simplify analogix_dp_config_interrupt() by removing the local
-COMMON_INT_MASK and INT_STA_MASK macros, replacing the open-coded
-writel(0) calls for COMMON_INT_MASK_1~3, and leveraging
-analogix_dp_unmute_hpd_interrupt() with the full HPD_IRQ_ALL mask to
-initialize the HPD interrupt state.
+The rockchip_dp_bind() returns without unwinding analogix_dp_bind()
+when drm_bridge_connector_init() fails.  The aux device registered by
+analogix_dp_bind() is then left behind with a dangling drm_dev
+pointer, which could be accessed on later AUX transfers.
 
+Call analogix_dp_unbind() in the error path to release the aux device.
+
+Fixes: 99a49ff5ef7a ("drm/bridge: analogix_dp: Apply drm_bridge_connector helper")
 Tested-by: Heiko Stuebner <heiko@sntech.de>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v3:
-- Replace macro HPD_IRQ with HPD_IRQ_ALL.
-
-Changes in v4:
-- Add Tested-by tag.
-
-Changes in v5:
-- Simplify the commig msg.
-
 Changes in v6:
 - Add Tested-by tag.
----
- .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 25 +++----------------
- 1 file changed, 4 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index 2f76acf61edb..3aea594373e2 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -18,12 +18,6 @@
- #include "analogix_dp_core.h"
- #include "analogix_dp_reg.h"
+Changes in v7:
+- Add Fixes tag.
+---
+ drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+index 635146746b42..39eca3ec7160 100644
+--- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+@@ -419,6 +419,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
+ 	if (IS_ERR(connector)) {
+ 		ret = PTR_ERR(connector);
+ 		dev_err(dp->dev, "Failed to initialize bridge_connector\n");
++		analogix_dp_unbind(dp->adp);
+ 		goto err_cleanup_encoder;
+ 	}
  
--#define COMMON_INT_MASK_1	0
--#define COMMON_INT_MASK_2	0
--#define COMMON_INT_MASK_3	0
--#define COMMON_INT_MASK_4	(HOTPLUG_CHG | HPD_LOST | PLUG)
--#define INT_STA_MASK		INT_HPD
--
- #define HPD_IRQ_ALL		(DP_IRQ_TYPE_HP_CABLE_IN | DP_IRQ_TYPE_HP_CABLE_OUT | \
- 				 DP_IRQ_TYPE_HP_CHANGE | DP_IRQ_TYPE_IRQ_HPD)
- 
-@@ -189,23 +183,12 @@ void analogix_dp_swreset(struct analogix_dp_device *dp)
- 
- void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
- {
--	u32 reg;
--
- 	/* 0: mask, 1: unmask */
--	reg = COMMON_INT_MASK_1;
--	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_1);
--
--	reg = COMMON_INT_MASK_2;
--	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_2);
--
--	reg = COMMON_INT_MASK_3;
--	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_3);
--
--	reg = COMMON_INT_MASK_4;
--	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_4);
-+	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_1);
-+	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_2);
-+	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_3);
- 
--	reg = INT_STA_MASK;
--	writel(reg, dp->reg_base + ANALOGIX_DP_INT_STA_MASK);
-+	analogix_dp_unmute_hpd_interrupt(dp, HPD_IRQ_ALL);
- }
- 
- /*
 -- 
 2.34.1
 
