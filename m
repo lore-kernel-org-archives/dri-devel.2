@@ -2,30 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2160D606A324
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB170606A322
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ybrIWbJs
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sVM7/GYR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A11DD10F2B9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DADD210F2BE;
 	Mon,  7 Dec 2026 12:03:22 +0000 (UTC)
-Received: from out30-112.freemail.mail.aliyun.com
- (out30-112.freemail.mail.aliyun.com [115.124.30.112])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C3F9B10F2A8
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:02:50 +0000 (UTC)
+Received: from out30-100.freemail.mail.aliyun.com
+ (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5176B10F2BA
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:03:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linux.alibaba.com; s=default;
- t=1796644968; h=From:To:Subject:Date:Message-ID:MIME-Version;
- bh=dAtFSdB7YqUcngkMcKkXoUiivAUgIUCu3n52GUBhhRg=;
- b=ybrIWbJsamWKZBlQxPR/meMLXJiJmdtRierv+/EuGaVb7bdolzfLwmtu27wb74OI0cQl2H1QFG13mZm/mTKDHczPuHfgceanyVVsclYwbp3DFIdal/LZJSwp/2d7ipZEDqls/skHx1haMMGVmugtWZJx7dAjQUOnMyOdvqbTdtc=
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R151e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033065142238;
+ t=1796644984; h=From:To:Subject:Date:Message-ID:MIME-Version;
+ bh=tT/iQVc5+wcd2AfEnZpV521MONbTp3t8xajaDPZ9wjQ=;
+ b=sVM7/GYRXEEHMPk91jv0QUJTaR6+AjBmPLi6ln3A7cHfT6DLbX5lVs5CJXLv8m24nTvhi54L1Pgr67w9qp+FG7m0pYdAFMJPJR4lj7N1pC6H2W2Z5dYvi3jea/7lU2B/ewnW/pUiLMUuhwmRAcjni+fncIWfVT3U4TM+IapClrY=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R111e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037009110;
  MF=guanghuifeng@linux.alibaba.com; NM=1; PH=DS; RN=29; SR=0;
- TI=SMTPD_---0XGVpu4a_1796644663; 
+ TI=SMTPD_---0XGVpuJc_1796644678; 
 Received: from
  VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com
- fp:SMTPD_---0XGVpu4a_1796644663 cluster:ay36) by smtp.aliyun-inc.com;
- Mon, 07 Dec 2026 19:57:44 +0800
+ fp:SMTPD_---0XGVpuJc_1796644678 cluster:ay36) by smtp.aliyun-inc.com;
+ Mon, 07 Dec 2026 19:57:59 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
@@ -39,9 +39,9 @@ Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
  shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
  suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
  wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: [PATCH v4 12/33] iommu/exynos: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:30 +0800
-Message-ID: <20261207115651.989223-13-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 27/33] drm/panfrost: switch to iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:45 +0800
+Message-ID: <20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -68,80 +68,34 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement iova_to_phys_length for Exynos IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Migrate panfrost_mmu to use ops->iova_to_phys_length(ops, iova, iova,
+NULL) instead of the deprecated ops->iova_to_phys. Only the translation
+is needed to check whether a heap BO still has a page mapped, so pass
+NULL as mapped_length to skip the length accumulation.
 
-The reported length is measured from @iova to the end of the entry
-that translates it, clamped to @last_iova, so it never exceeds the
-requested range, and a failed translation returns PHYS_ADDR_MAX
-instead of 0.
+The failure indication changed from a zero return to PHYS_ADDR_MAX, the
+condition is updated accordingly.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/exynos-iommu.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/panfrost/panfrost_mmu.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-index 7c337ba96a01..24be962e4c44 100644
---- a/drivers/iommu/exynos-iommu.c
-+++ b/drivers/iommu/exynos-iommu.c
-@@ -1401,13 +1401,15 @@ static size_t exynos_iommu_unmap(struct iommu_domain *iommu_domain,
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+index faa62643caf1..ce159ee3ef75 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
++++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+@@ -519,7 +519,9 @@ void panfrost_mmu_unmap(struct panfrost_gem_mapping *mapping)
  
--static phys_addr_t exynos_iommu_iova_to_phys(struct iommu_domain *iommu_domain,
--					  dma_addr_t iova)
-+static phys_addr_t
-+exynos_iommu_iova_to_phys_length(struct iommu_domain *iommu_domain,
-+				    dma_addr_t iova, dma_addr_t last_iova,
-+				    size_t *mapped_length)
- {
- 	struct exynos_iommu_domain *domain = to_exynos_domain(iommu_domain);
- 	sysmmu_pte_t *entry;
- 	unsigned long flags;
--	phys_addr_t phys = 0;
-+	phys_addr_t phys = PHYS_ADDR_MAX;
- 
- 	spin_lock_irqsave(&domain->pgtablelock, flags);
- 
-@@ -1415,13 +1417,26 @@ static phys_addr_t exynos_iommu_iova_to_phys(struct iommu_domain *iommu_domain,
- 
- 	if (lv1ent_section(entry)) {
- 		phys = section_phys(entry) + section_offs(iova);
-+		if (mapped_length)
-+			*mapped_length = min_t(size_t,
-+					 SECT_SIZE - section_offs(iova),
-+					 last_iova - iova + 1);
- 	} else if (lv1ent_page(entry)) {
- 		entry = page_entry(entry, iova);
- 
--		if (lv2ent_large(entry))
-+		if (lv2ent_large(entry)) {
- 			phys = lpage_phys(entry) + lpage_offs(iova);
--		else if (lv2ent_small(entry))
-+			if (mapped_length)
-+				*mapped_length = min_t(size_t,
-+						 LPAGE_SIZE - lpage_offs(iova),
-+						 last_iova - iova + 1);
-+		} else if (lv2ent_small(entry)) {
- 			phys = spage_phys(entry) + spage_offs(iova);
-+			if (mapped_length)
-+				*mapped_length = min_t(size_t,
-+						 SPAGE_SIZE - spage_offs(iova),
-+						 last_iova - iova + 1);
-+		}
- 	}
- 
- 	spin_unlock_irqrestore(&domain->pgtablelock, flags);
-@@ -1513,7 +1528,7 @@ static const struct iommu_ops exynos_iommu_ops = {
- 		.attach_dev	= exynos_iommu_attach_device,
- 		.map_pages	= exynos_iommu_map,
- 		.unmap_pages	= exynos_iommu_unmap,
--		.iova_to_phys	= exynos_iommu_iova_to_phys,
-+		.iova_to_phys_length = exynos_iommu_iova_to_phys_length,
- 		.free		= exynos_iommu_domain_free,
- 	}
- };
+ 		if (bo->is_heap)
+ 			pgcount = 1;
+-		if (!bo->is_heap || ops->iova_to_phys(ops, iova)) {
++		if (!bo->is_heap ||
++		    ops->iova_to_phys_length(ops, iova, iova,
++					     NULL) != PHYS_ADDR_MAX) {
+ 			unmapped_page = ops->unmap_pages(ops, iova, pgsize, pgcount, NULL);
+ 			WARN_ON(unmapped_page != pgsize * pgcount);
+ 		}
 -- 
 2.43.7
 
