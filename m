@@ -2,20 +2,20 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E92606A6AC
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038DC606A682
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 11:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BWDCBxcm
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=W6cukGNQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F95210F22D;
-	Mon,  7 Dec 2026 11:01:48 +0000 (UTC)
-Received: from mail-m158243.netease.com (mail-m158243.netease.com
- [47.251.158.243])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7EBC710F1E7
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4B1AE10F22A;
+	Mon,  7 Dec 2026 11:01:53 +0000 (UTC)
+Received: from mail-m160236534.xmail.ntesmail.com
+ (mail-m160236534.xmail.ntesmail.com [160.236.53.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27C9610F1F6
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 11:01:42 +0000 (UTC)
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 7000704bf;
- Mon, 7 Dec 2026 19:01:35 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 7000705e5;
+ Mon, 7 Dec 2026 19:01:39 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
  Dmitry Baryshkov <lumag@kernel.org>,
@@ -37,26 +37,26 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
  Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 05/21] drm/bridge: analogix_dp: Take a runtime PM reference
- in bridge detect
-Date: Mon,  7 Dec 2026 19:00:56 +0800
-Message-Id: <20261207110112.2487420-6-damon.ding@rock-chips.com>
+Subject: [PATCH v9 08/21] drm/bridge: analogix_dp: Add IRQF_ONESHOT and
+ simplify IRQ handling
+Date: Mon,  7 Dec 2026 19:00:59 +0800
+Message-Id: <20261207110112.2487420-9-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502a8b7e03a8kunm797fa635245ee1
+X-HM-Tid: 0aa2502a9b6b03a8kunm797fa635245efa
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUMeVkgdSUxDGhpCGE0YHVYVFA
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUgaVh8YTB9JTRkeQhhLGlYVFA
  kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
  pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
- b=BWDCBxcmaNrOXXaKsSzBDM1AwFOm4kSpadM1ggsZj/0wBMwhswjTJi3Em144SwGcg98upCvn5zr9ysyyML3CQo4yVahvbw8AqD3jd2aOioOsQxxy/chfXDiOZnwQVn9r4kQg3nUvvKqjLh/qNaTyfNkZ6QnpeHlNdf/cEIn6c2A=;
+ b=W6cukGNQ36XG/GLy4/YRxP5FCSEuMWt3W68641R51UWoSdqDM/w3sl5LBIrot5ltSNIGxnyZjCqBJ21t1PChP55PCbTQ1GRaHYIJDcY8f2s/ul4FJKvcuPx/lkMZxSk8kNGxl2m+hf0r5SotxydQLXMLJeCL/COHzEvUc364yuY=;
  c=relaxed/relaxed; s=default; d=rock-chips.com; v=1; 
- bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=;
+ bh=AzwGdtpiGWZDkHEEi0BL9aPpn/O36Nw7cfUs3RJ/l2M=;
  h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,48 +77,93 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The analogix_dp_bridge_detect() calls analogix_dp_detect_hpd(), which
-reads the controller registers and may write them for the force HPD
-fallback. The connector is polled and can be queried by userspace at
-any time, so this runs while the device is runtime suspended when the
-display is disabled.
+The threaded IRQ is requested without IRQF_ONESHOT, allowing hardirq to
+preempt the threaded handler. This creates a read-modify-write race on
+HPD interrupt mask registers between the hardirq mute and thread unmute
+operations.
 
-Take a runtime PM reference around the HPD check, and report the
-connector status as unknown when the device cannot be resumed.
+Add IRQF_ONESHOT to keep the IRQ line masked during thread execution,
+which eliminates the race and makes the per-event mute/unmute calls in
+hardirq and thread handlers redundant. Move interrupt status clearing
+to the beginning of the threaded handler, before
+drm_helper_hpd_irq_event(), to avoid losing events that arrive during
+the event handling.
 
-Fixes: 2b77a2918c5d ("drm: bridge: analogix/dp: move hpd detect to connector detect function")
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Fixes: 7b4b7a8db439 ("drm: bridge: analogix/dp: Fix the possible dead lock in bridge disable time")
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v7:
-- Add this patch to take a runtime PM reference in
-  analogix_dp_bridge_detect(), as the register accesses behind it may
-  run while the device is runtime suspended.
+Changes in v3:
+- Split out a separate commit to improve the return value checking for
+  &analogix_dp_device.irq. (Sashiko)
+
+Changes in v4:
+- Add Tested-by tag.
+
+Changes in v6:
+- Add Tested-by tag.
+
+Changes in v8:
+- Add Fixes tag.
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../gpu/drm/bridge/analogix/analogix_dp_core.c  | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 46d4dd9d7cd7..b9f4e5757fc5 100644
+index 749d63e55d2a..ecc10a01cb48 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -908,9 +908,14 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	if (dp->force_connected_mode)
- 		return connector_status_connected;
+@@ -707,10 +707,8 @@ static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
+ 	u32 irq_type;
  
-+	if (pm_runtime_resume_and_get(dp->dev) < 0)
-+		return connector_status_unknown;
-+
- 	if (!analogix_dp_detect_hpd(dp))
- 		status = connector_status_connected;
+ 	irq_type = analogix_dp_get_irq_type(dp);
+-	if (irq_type) {
+-		analogix_dp_mute_hpd_interrupt(dp);
++	if (irq_type)
+ 		ret = IRQ_WAKE_THREAD;
+-	}
  
-+	pm_runtime_put_autosuspend(dp->dev);
+ 	return ret;
+ }
+@@ -721,6 +719,9 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 	u32 irq_type;
+ 
+ 	irq_type = analogix_dp_get_irq_type(dp);
++	if (irq_type)
++		analogix_dp_clear_hotplug_interrupts(dp);
 +
- 	return status;
+ 	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
+ 	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
+ 		dev_dbg(dp->dev, "Detected cable status changed!\n");
+@@ -728,11 +729,6 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 			drm_helper_hpd_irq_event(dp->drm_dev);
+ 	}
+ 
+-	if (irq_type) {
+-		analogix_dp_clear_hotplug_interrupts(dp);
+-		analogix_dp_unmute_hpd_interrupt(dp);
+-	}
+-
+ 	return IRQ_HANDLED;
  }
  
+@@ -1508,10 +1504,11 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 		 * that we can get the current state of the GPIO.
+ 		 */
+ 		dp->irq = gpiod_to_irq(dp->hpd_gpiod);
+-		irq_flags = IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING | IRQF_NO_AUTOEN;
++		irq_flags = IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING | IRQF_NO_AUTOEN |
++			    IRQF_ONESHOT;
+ 	} else {
+ 		dp->irq = platform_get_irq(pdev, 0);
+-		irq_flags = IRQF_NO_AUTOEN;
++		irq_flags = IRQF_NO_AUTOEN | IRQF_ONESHOT;
+ 	}
+ 
+ 	if (dp->irq < 0) {
 -- 
 2.34.1
 
