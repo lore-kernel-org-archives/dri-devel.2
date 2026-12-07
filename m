@@ -2,134 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB9D606A33A
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 04:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BE6606A321
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eyjs3SmJ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e2V2LbLB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D4g2ZRdS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8DBAA10E241;
-	Mon,  7 Dec 2026 04:37:57 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013062.outbound.protection.outlook.com
- [40.107.201.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DBB4910E241;
- Mon,  7 Dec 2026 04:37:50 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YHFNoYSBvcXiYmY7HYpNAqlXb+3Pa8zhreNESCJzZcU5joJs2eVI84D2I7J1pz8z7k1ToHFOgNFreUFQ11g3uCWkU/3vAqHhr3ILHJFf+PJuuIVpLya8xsxhuK9UlsU+VCFnEwpoOfTcSssPLntJiQGItBvw1V5fqTiHop84ESIvHNkibQoDzGRKR6IlMLZJroQ8LcSz6zTq1VzRzYGSvvOw1upSXSj1t9uRpZnuoYgCrEm0cxbYN6Gvy/NCJD+1FaLUDueVbygSge95XJemH7SDA7bQd9c8oY+NKPRBloy1m2m+I9tN0z6231AIqFl3P0sIYhfDwEXJY0HpJ1ynwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RxwmzRKIgBGUKOCRQOsB20Evc+qLDJxkeMnyqDpHpds=;
- b=Ht+xgzBIBVRwwsSK9FZ7JrmVmPgQITrXNxtwW3AJyMy50ZFXcq1Pyr3IETVVFmD2gqIgbXOQfLMW9z8fHpWlioO1a13HS9Ivf6pi37do7wKbxru9rg8WCJnnGv2KOHt+xD9rgpQ2mUsQsZeV6bSBlxLQXqhAdvxeFMWLBtcFCarKuzw8Jz3DhRCt3QFpSCBaK9z9T9dZS1Eti0p591wIjm9YR5ycpFiNhYW+VuGQFNcdpBkPhn4VPvgZFecCkJVhEgYwT623uuLG+s2lj3z/Fx8Au0jl7lI6P8b0r7uxw5Ezv2lro3FujyZwEfRazDJ6t6MW3JsXZil8Ib7zcfZsEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RxwmzRKIgBGUKOCRQOsB20Evc+qLDJxkeMnyqDpHpds=;
- b=eyjs3SmJ/oeXaYtvpO5/VajXwjtyxKFiK32QxEalgbT83y/mqtpyz3FDIIvoAXO2Y9slhBPJt/hIEfyd3vCCCJSOhP0YYG+PVH52cswgnZQEaPeIACs+Cww/9cH2BKWAUet3Mn33hPV3ipsf6fTM1+b414v21HoJgXDrrtVSsBJwYviuRpEs6th/8wR0FaGEJBXjKG/omqCnIH9AZEjPZNz/sK9qg1cVWq0wf2ur+RPqdjd17Aa6h+ATRNGkAR5++CPwaiv9adNW0mzgm0AnqrZNCkCh/+IRWfrj3lc3hGvL6+b/E4JEaGFNVTTmWMXJsk+pPukRrphiwsbAJkPing==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SJ1PR12MB6314.namprd12.prod.outlook.com (2603:10b6:a03:457::9) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 04:37:46 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 04:37:46 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:37:42 +0900
-Message-Id: <DNE80RJCBTWR.2JIED8FLXWGHZ@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
- <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 4/5] gpu: nova-core: gsp: cmdq: consume elements of
- unknown NVDM type
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
- <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
-In-Reply-To: <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0333.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:38e::19) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5684110E607;
+	Mon,  7 Dec 2026 05:00:49 +0000 (UTC)
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC2F910E2ED
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 05:00:37 +0000 (UTC)
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B746RMJ1543499
+ for <dri-devel@lists.freedesktop.org>; Mon, 7 Dec 2026 05:00:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ WfKFVOVi2O1ed4Ch5rzQr4O9YwEpp9y1kmpExF0X+ZY=; b=e2V2LbLBsVrs4v7B
+ oUoj+lJM9onxznbWKZG8SrmzRzBsVKTKkyBHDDyxY1QfsNK0x1oAndGg6cixI4FS
+ A6nqwKhJWsicM0Ujatobmuo144D0tjzbteZiviaI7o7nUAKnLY1YtZ4hN4yuTEBb
+ FghLTlpNbJw27wp7Y8UGwHqBpp5pIHt/8DVa4kZiQBbO5TYEwM2DyX1EY0Kdvd++
+ IqM1NyvQdQoGzWSp4MEma4OfDqISzGjVerf699KH/wmyC3bgZvAHY17ShkW0joNL
+ e4/zhErvLEMKnf3kCEnuQcaod1LmtrguHxB7usta1EoyzG6MGoh+LsNJPrDzdRex
+ PmgYtQ==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
+ [209.85.210.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw8dk7v-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 05:00:37 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id
+ d2e1a72fcca58-8b69d1f2a18so2695644b3a.1
+ for <dri-devel@lists.freedesktop.org>; Sun, 06 Dec 2026 21:00:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796619637; x=1797224437;
+ darn=lists.freedesktop.org; 
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WfKFVOVi2O1ed4Ch5rzQr4O9YwEpp9y1kmpExF0X+ZY=;
+ b=D4g2ZRdSe4XEEDAHpv7k6H6Padet1hxruD54/NE4V+/+0pY2GySjxzkMaQ9p46h2Tv
+ L/nUYOurALefPLR4/FD0dIeLfEUZ4UO1K9nooS25jNWFlsh2VpoE824D0ruA8zAZedXV
+ qtjX58Tpze4+FrLYLfgLUP/waBGnRlws8ltEaVsCHwL8HF04vxcChbWxtWN0tV6+HlRR
+ ohNAo6hppkHJlNgKPi3IK1An6PIbPxs+B0IPWCEdK4zFQL0sdO8K25bYRZ3msq/FymPm
+ V6/ZEma0pIEm32RNdjdHqjXUwAE8ETnKoKtmD9KbJ2d53KnnwXtPGA4PfxhPEWESdQrP
+ Z0vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796619637; x=1797224437;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=WfKFVOVi2O1ed4Ch5rzQr4O9YwEpp9y1kmpExF0X+ZY=;
+ b=f7D2DoFZGMqxIXlCjzpALefqVj/hYkYdiz0bkojJWsTNuVGIDReZZV6GZAAbFSVcU3
+ ilI6XpR/vOtXVCHzbmve7GxfYm+XfWPUZkWSI01iyWrY7wLfZORHeVatt25vdDg5ZJiB
+ Y8JnChYaiW3lUYDtulkwD0vT7pcOjPTGt8plQ5OsuGslJLKMbuiQib3HtqLJxZYw8TUs
+ 9UbOO7/e7xoTfTVTtjiOtgBNVvH3alR6CuCd6JEOeVjLGzBHd8CtWTF13llzXwBeC57/
+ JsghbaAAEGd4HZNoffxto3ai/f+ZFONNPBgsbM3HRNPLt0x09jHuqgV4NzKuF2FAl3Kg
+ WKLw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH61PVRLQ5PSAME0KxDFRQOOM+B8wHQoPVjJKjG5ufu8Px6Sl+84lw3evIr68Wh5/feJPgX+Gx+Lo8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/Z9K8GQLvGjJESbW26DZEn+QTe3yX1wyRfD0roK6gYSaZ2KyUN
+ RFGLR7uQ5L+OY3mZ9CUXS9fqBoPUqIxycxjSKm7BOPkJCSckQNCrfcFNRGJ7MVxoPrjHB6UbczG
+ dgegnUwcewCTGIa3R0maD8siH9bmTOIUTcyNbrvW3m5cF0a/GyhplVQ45YHzdkHUZr0ZbAkg=
+X-Gm-Gg: AZFdTZcg5Sc0QlmHP0VLar6jRSWcWVgc/WioQlojARY8FPsORs30FzYSz+uag1bpD0j
+ c31QzxiO905o3TEPdGC8Fhw1cmVJHiYTUmUOSiZ82SgqpGvv08d4UTNGSPoX6iF+h3XZ69c+Aux
+ WjQVnJzSWxJnbvYLxekTpi0jW7WaF2kjoQvvgSn89UOEuumMrzwgPSdyCuSLV4xl+/P2/eCWQN5
+ yRq6dPnhHrODz0ZZt0+fewqDIzXpIl2IRRomCraneDJVjNfrXEfGPs+sQUzoi2vKIAg5exw3vAv
+ 8cLFIPCXG6UVpdRYOIs1IwKeVMWXFYAgFXLDBSxwt8Rjqg2BGzcetedWKvoETpOcI9JL6VGoHae
+ 3qOV4TAeRI9VqC3FzosU0yIHMPUS2ot2M9Xa+fQydbtjHbUBa+dRpRgIQOcawLnul2LmTN1cYTM
+ W0HEIj4tS56sDNCrZhdb/j2VIvae2w
+X-Received: by 2002:a05:6a00:c8:b0:8df:ec3b:5970 with SMTP id
+ d2e1a72fcca58-8dfec3b5e15mr2408951b3a.3.1796619636619; 
+ Sun, 06 Dec 2026 21:00:36 -0800 (PST)
+X-Received: by 2002:a05:6a00:c8:b0:8df:ec3b:5970 with SMTP id
+ d2e1a72fcca58-8dfec3b5e15mr2408931b3a.3.1796619636100; 
+ Sun, 06 Dec 2026 21:00:36 -0800 (PST)
+Received: from localhost (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8de120fee41sm5174994b3a.12.2026.12.06.21.00.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 21:00:34 -0800 (PST)
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Date: Mon, 07 Dec 2026 06:00:20 +0100
+Subject: [PATCH v2 3/8] drm/msm/hdmi: Split PHY init from power up
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SJ1PR12MB6314:EE_
-X-MS-Office365-Filtering-Correlation-Id: f1ba4cc9-87fd-4be0-744d-08df541bd727
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|10070799003|366016|23010399003|7416014|376014|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022113327099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|10067099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: OS8jrXCiod9hVZbAm3qKa7vgnknXKreBc7hoQTLPwAoACyVkBoJOugohvXens1mlp1En9XIuz89XEKNMmeTWr53hTol78sQlcrl2Uc58wEaltQnIWlQFvQI+y91QL0ud4KFfSsfz9uSG2ihwHXqdEolPCm69JGFcT1pZVpXJMbswjGQtH1HQKpquHQBiigjGRE7wend9B//maa6Ml5VMjaeT1/SALu6TAveBrCPXnO16VsuRiF6fKR4SpNaKjU4NQK7oQJZhuJOewN4z/bqMG3pHTJIPBsaxjCdoMo4O4M47EjxZsjbhLXIjbt8Wi5NlOqJpm+VDWrTO4alSv6SsF0ItHuu7G6qhZ9jsuYDDN+WE9/iPuMZZbK1Ctm5gjdBQMvcsOoylZ8+lftMs4tM0XBwjR+nzX5Mf8bF/tQ4xHfIt33akDI81f7Igfl13niPZyjCIFlyAsFlx8vB0dOratgA05JndkDgTolHfWUtq3mLg6r8/Mz4PWSeqtZaVDtO/uTXtrvLDH6qXuXCreA50mmCI8FGAZkcL62wjiSDIVcZTDXqskq56kXYUzGaJaAsAcqccUsxhgXoLrt78E9VBZFjGiiqcIciPfl4FruVx1qas+f/Fq4BrKHuMKsfZSlU7D6dEpWItGPiHBIfE639CJsTRtw82IkB86bW5ZRZLzQI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(10070799003)(366016)(23010399003)(7416014)(376014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHFFLzRwYjNBWjdvbFZRc3BlZHlOcUFMZ082b0RPRlV1anZnSDR4c01mZm8w?=
- =?utf-8?B?VmlpNkRvWW1jQlNsZlVLZVVDcDUvLytMbXU4WXNlcC9GYTVjR0M5ZHd1cnRu?=
- =?utf-8?B?d0J2UzB6QjVKS0Q2R0NKVkxvelcwVUVQdmNsL04rOHdtZXFZSThXcDRmc2lX?=
- =?utf-8?B?U003YWxjZWZ3cHdKQmRySnMwT2VXeDl2MHZRUW9sa3I5M3BnYzZ0S2tZd1Nn?=
- =?utf-8?B?T2NVc2hnclF4TnQrN21nMytkMERWcWsyMzFtcWRRVnA5VytVS2loZXFJR2x5?=
- =?utf-8?B?bll2L1g5V2pOalFOYlQwQ3pxT1I0VXBDQzU2aytiMFY5OTJzcytiUS9wRlU2?=
- =?utf-8?B?Y1N1YkFaSXdHTjVtTHJKc01OL2IxQkNpczJtUUJmcmJqNnpBM04rODBnR3VF?=
- =?utf-8?B?YzF4dmM5VmVqdmVIVUNPcXEzUVNCaFZXUVduU1JvZWc1RkJrRUloeXJiOHNa?=
- =?utf-8?B?RnJKSVptbmVJS2JOVzNNVmIzSDdRWE5ZK0dwTTMvY3VOdXA4ZGk4ZUZSQ0V1?=
- =?utf-8?B?WkJHNDF3K0paYm1BSUR0MHNta0s5cDQ5TnpmTFZYb2pUZmcxdjB4OHg4NHAz?=
- =?utf-8?B?Z0psMUdrb2xFWkFpMFpyV3RSdExmbVo2a3duNGZPc1dXMFhmUE5EUWxYbGYw?=
- =?utf-8?B?bUJMUUpuQldpNEFNZ0lONXpuNFB6cGRjeUZKb1dEbXpXcG54Q0NxdTdZdkky?=
- =?utf-8?B?SXM5bTRBb01EVWV3VFNSWnpEVSthYk42Mnd1aEIzakF6cXh6andRN0p0TGxU?=
- =?utf-8?B?QTJ0MDJnT2prb1RzdGtWcElEVDBOUnB3TVpoeHRKM1Z3TjZhMUtoUWgva3hF?=
- =?utf-8?B?NHhSWXlxQzBPa3BjRzVERGZaNDRaOHVoS3pQZklOVGJycG01WURhelRPMThD?=
- =?utf-8?B?dVlITzV4MTdqVm00VUNEd2tWaXBtWFNHYjZNWE1aOHNLZGs1RkFqb1hxbVJU?=
- =?utf-8?B?a24vRFBVRFgxeERtY3pTdCttMnc0eFBDSUFHRHB0N1pqeHY2TVJMOWxVNkdR?=
- =?utf-8?B?b013MHpocThMWkFkY2ZrTmlJNTBoMnJ1Y2hJYWdxYk96ZzRpNTQ3L1VoZTly?=
- =?utf-8?B?anB4ZUJ0bVdEc0QvRkZCejhnMGd4cGxQOFRnR1RiYnE0czBkaGhNQ1ZsN2lx?=
- =?utf-8?B?bEk3ZE12eEtuRzdxTjJaTWNUMXphQ3cxNjVkc0poalpBUGN1VnhQME9qNDdK?=
- =?utf-8?B?NndUZ1Z5VUJQL1NLZVBCYnRxOWpjVmdhMmk0L0RqS1BOV3FBVUJmSmlac2Yr?=
- =?utf-8?B?ZkJTZTN3TWhBc2tLODJKSDBIWGdGbktha01UV3U1WFpxbUdqdTRXcmRsZ0V1?=
- =?utf-8?B?UnNSRUg3Mk9vaXZmb0lVTTRsWUdqcnNTMHFJSGRadGVtN05jZ2RoUE1pamFw?=
- =?utf-8?B?UDJ2clY3TTN0aW5GV2QvakNkZW80SnZ4RWZnV2RoZDdheFNkY284T0NkcFJ5?=
- =?utf-8?B?R3A3elVOR2NOZlNjVGRseG9teTNyUDVYS3RFdjdEemk4ejB2SHpDS0doWUJj?=
- =?utf-8?B?M2NxbXRIM1RIVWVCUG9EMEZCdUoxYkdWVlY2Zy91Q3FObFBLeGxJMDQ1OWZ6?=
- =?utf-8?B?M3JrMTFDTVkycjNMalpONm16TkdGRG0wekc4ZXlpVmV6ZWFqUW5YSzR0OXoy?=
- =?utf-8?B?SVM3WktYbGwrWm9VVXhDUzFNR1piV3JQZzhsSGhIaytHR29DWDIycnpib2RK?=
- =?utf-8?B?TGsvM0pxemJzTUdyVWhmeGtSL1dpNmtrZldod1hwblg0SFFqVnN3WlNQWHky?=
- =?utf-8?B?QjdvRVpKZmFVM0doRkxlVlkrdHhZZGxsak11UUhMOUg4dWQzeG9YcEpyMmh5?=
- =?utf-8?B?ektyZ1RjRmJNdXA5WU9SNW05NFd1U2djMG1FMkRqQmZwNkQraFdlUkV0NzMz?=
- =?utf-8?B?ZGFJS2RwNC84RklyL3ZsL1o2RDl3OHJKQ1Bqa0NLeUdybHJXQWJQYjVPWXpZ?=
- =?utf-8?B?S1Q3bS9GRENSRnFMd2ViRk8yVHMyMjYrbW5CcWlDNmJOWk80YlkrNUlEMUtX?=
- =?utf-8?B?SzI0YlcyeGdoNEtMc01RL09SY3JORFA3Y3RUOGpHaVRUSlZjUExXYXczTWRp?=
- =?utf-8?B?TCtpWFZtZmNlZlh1VjRISVhzdmhnaHA4b2FHTEVobHdNZ1loNXk0TXpaOFlU?=
- =?utf-8?B?UTNvelBEWWllNnpDejhUejJaMHRNM2ZjdnAxQUM2UTIvcE5EaFRIWVA1c05L?=
- =?utf-8?B?d0NHbk1Wb3J5OGg0ZytQbENrakhYRTVlc1MzL1V6ZXFmWlYvK081YTJBZDEx?=
- =?utf-8?B?OWhmL1BNUmJqbUxPdndOVE13RTJpNGcxZTJuamhYUm4xNGtXblhwYkN6a2wx?=
- =?utf-8?B?ejRxRzgwMnhqS2xpV2E0a0JpRHBHVlo2RWpTZHJKaTdFSWxTWVBRNWJDOUJx?=
- =?utf-8?Q?OJjyxjplPjvM70hR3qAKJzAMXge+GVTnbkzm0tDkOwWdg?=
-X-MS-Exchange-AntiSpam-MessageData-1: QlPYuSIGQCI6qA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f1ba4cc9-87fd-4be0-744d-08df541bd727
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:37:46.3024 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XnH4BYQaR8uNZEt30kjUsD0WpRIZjAOyMy27R2vtfgBAGcJ/DjkhGNnr7q5y+wFvF8yTdTzaMTOspwdHW6Inkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6314
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6003;
+ i=krzysztof.kozlowski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=uWdb41Pa1CfefGZogLsenGIvtu+J80RDg6l9ABMXN4Y=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrFj1rAX+BEt1v+EFi+klU2CNgQ+aB6CW2u3cLL
+ WWfylo2M+6JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxY9awAKCRDBN2bmhouD
+ 1+/VD/9/mSJHOvmFI3m16lnacY2FrKHROQFcF6Pf0dy2hncqfotsQzrQjbwoXrJffr4fToNdAXA
+ rxYahmN9uoWgRaSguZ5ZWEdalebHlQla6I8GTSY5ligktAqA9ovw44L6LOQhseYrcR22j8XxpzO
+ oNwCwJZz7uu9xBDsnci+0ERxd3k/t27plNU0Xhv6xu0WRjnw7pjZZmSydmwFOTGOCcNsJ8A71Ht
+ 4zZSP6VgG7Fifqy0WSxYOykf1t8W9Ra+IOGRbd+upWAPHUovR1h1Q7aqnWz3iLzyI1dmsmD6oJw
+ V8OJwhozxa1Zx/R56rPvwAG6NCK/JxXju1S47e6WwjHJIEFr4kuPA3AHJtVy1M/cFwnoWAx9fiR
+ n2BolEUpneuchXsqCO49YIZ8AojdZpAYC3+JMzAYpdpf1q/6ro9LYeFH4ystyOv+pZFNbjy4ZrJ
+ R4aE9Kcx5vBC9llyIR0YGcYKgsVh4SpqJbjszMMVUgthAxber+Q3yGXXF1+upQBHM03146wKdcD
+ PeEti0e9qmPudkkPKerm5pPsuX0q6UXlIZZgCujVogyu3LuuxfrBu+w8WsJzLyEHz6WiZkldwAG
+ Kfpn44GRBeDrakmaxjtT8iDew7MaIomub1CZbNUZw5Wxw+pYSPfdTIPCZCiAzrferMAfM9I5dgY
+ mbNrMMRSFLLJs/Q==
+X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp;
+ fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX5aQBXGxSdBoe
+ XCTAfBpbrqnfizj5W9J+9LP1wn/DKcPgw/HO42XhuUElUbQjBPva2PSsvS22v0U2ZxMzwMhK9bJ
+ ZE3ytOX8LxrGjYD1TqEnyk7MQkD6fmQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfXzj18iA5Swvfk
+ CWuODR2bnIPCJUjP3yVjB8rI/I9NP6sFOEaTKjJdEsKh0pTTtmzcYcykAaw2Xt1FTXg73b91c6M
+ jVSmCyJuXJvNXVugx+/2JcawmEAZQgDeYnrhzZ74VN/fpF9tOUyhd3m8hqmecioPffcy+ygvtmZ
+ 5x9KTCVuMfmcOGbfzMa7KMLmoQ9TQC8YHKZHdwfkErKWvj5kM+ex+UOGjaGRR94wk7T//sbHm75
+ ZCrzNYdvrtBplTywcSxCeDhOCXWHUnZBA9lG9cIAet3sbqBDj5ZiviVEjSMwWr3r/tilyK1EbmL
+ AUNQyPmYk3ulzhxoLaxKZop5F3R2iwO5iW3CoEBdlyFCRz6rHRZ2G5a2/uAt/rq+7hrmQANOaGK
+ JRkaeXgtrB5SWM3YG0vxmRn1vnPhG3fKPW9m+lZHEM70wS/pDwA/Gp4tgiBLxteTSfX5uf5DjXk
+ Rrs0nbo3Ia1PYHcI9eA==
+X-Proofpoint-GUID: SAoavsSCB9qhEMZuHE0VnkWQCdNkIUR-
+X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b163d75 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=05d6VaHTnKNHruZ_zX4A:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-ORIG-GUID: SAoavsSCB9qhEMZuHE0VnkWQCdNkIUR-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070011
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,166 +171,192 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
-> An element whose framing is valid but whose NVDM type is neither RPC nor
-> GMC currently fails the receive with EIO and stays at the head of the
-> queue, which stalls it for good.
->
-> Its length is known, so log it and move past it instead, as OpenRM does.
->
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  Documentation/gpu/nova/core/interrupts.rst |  8 ++++----
->  drivers/gpu/nova-core/gsp/cmdq.rs          | 24 ++++++++++++------------
->  drivers/gpu/nova-core/gsp/fw.rs            |  5 +++++
->  3 files changed, 21 insertions(+), 16 deletions(-)
->
-> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/g=
-pu/nova/core/interrupts.rst
-> index a155c0532cfc..bb3509f636a3 100644
-> --- a/Documentation/gpu/nova/core/interrupts.rst
-> +++ b/Documentation/gpu/nova/core/interrupts.rst
-> @@ -581,16 +581,16 @@ reply or an unsolicited event:
-> =20
->  GMC replies match on command ID and sequence number, and GMC events arri=
-ving
->  during a wait go to the caller's handler; unclaimed replies and unknown =
-command
-> -IDs are logged at warning level, and other GMC events are dropped.
-> +IDs are logged at warning level, and other GMC events are dropped. Eleme=
-nts of
-> +unsupported NVDM types are also logged at warning level and dropped.
-> =20
->  A command's reply must carry the RPC sequence number that nova-core wrot=
-e into
->  the command, as well as its function code to be considered a reply to th=
-at
->  command. An unsolicited event answers no command, so a caller awaiting o=
-ne
->  matches on the function code alone.
-> =20
-> -The read pointer advances past every valid element, whether it matched o=
-r was
-> -an event. An element that fails framing or message-header validation, or
-> -carries an unsupported NVDM type, stays at the queue head and every late=
-r
-> +The read pointer advances past every element that passes framing and
-> +message-header validation; otherwise it stays at the queue head and ever=
-y later
->  receive fails with ``EIO`` until the device is reset.
-> =20
->  The polling path and the IRQ thread both read the queue under the comman=
-d-queue
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gs=
-p/cmdq.rs
-> index f6bede6a77e7..f526558d4d59 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-> @@ -57,7 +57,10 @@
->          GSP_PAGE_SHIFT,
->          GSP_PAGE_SIZE, //
->      },
-> -    mctp::NvdmType,
-> +    mctp::{
-> +        NvdmHeader,
-> +        NvdmType, //
-> +    },
->      num, //
->  };
-> =20
-> @@ -432,6 +435,8 @@ enum GspParsedMessage<'a> {
->      Rpc(rpc::RpcMessage<'a>),
->      /// A [GMC message](gmc::GmcMessage).
->      Gmc(gmc::GmcMessage<'a>),
-> +    /// A message of a type that the queue does not use.
-> +    Other(NvdmHeader),
->  }
-> =20
->  impl GspParsedMessage<'_> {
-> @@ -440,6 +445,9 @@ fn log(&self, dev: &device::Device) {
->          match self {
->              GspParsedMessage::Rpc(rpc) =3D> rpc.log(dev),
->              GspParsedMessage::Gmc(gmc) =3D> gmc.log(dev),
-> +            GspParsedMessage::Other(nvdm_header) =3D> {
-> +                dev_warn!(dev, "GSP receive: ignoring {:?}\n", nvdm_head=
-er);
-> +            }
+Future Eliza SoC HDMI PHY and HDMI block require certain clock
+operations, like reparenting pixclok to HDMI PHY PLL, once PHY is
+initialized.  Similarly to what is happening on Qualcomm MSM DSI blocks
+since SM8750.
 
-Actually AFAICT openrm doesn't warn here, it just silently ignores. Here
-we have some un-ratelimited warning, plus the same for unknown GMC and
-RPC messages (see gmc.rs:log). It's expected that future FW versions can
-add new e.g. GMC message types, and the FW stability guarantees should
-mean that additive things like a new MCTP message type, or new GMC
-message kind should not be required to handle for things to still work.
+Rework and split the HDMI msm_hdmi_power_on() into smaller steps:
 
-So I am worried that this means we may end up doing a lot of logspam
-warnings when a newer FW adds some new message (both here, but also in
-the GmcMessage::log fn etc). For now I think it's ok but may be worth
-considering rate limiting, or dropping this to dbg, or something. WDYT?
+1. Leave untouched logic related to runtime PM (power on the domain).
+   This is done only once, guarded by "if (hdmi->power_on) {" condition,
 
-This is a preexisting issue so ok to do in a follow-up.
+2. During every msm_hdmi_bridge_atomic_pre_enable(), initialize the HDMI
+   PHY with new msm_hdmi_phy_init() as it was previously powered down.
+   Currently no-op for all the PHYs,
 
->          }
->      }
->  }
-> @@ -645,9 +653,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspM=
-essage<'_>> {
->      /// # Errors
->      ///
->      /// - `ETIMEDOUT` if `timeout` has elapsed before any message become=
-s available.
-> -    /// - `EIO` if a message fails framing validation, or carries an NVD=
-M type that the queue does
-> -    ///   not use. In this case, the read pointer does not advance and t=
-he queue is stalled. This
-> -    ///   is a fatal error.
-> +    /// - `EIO` if a message fails framing validation. In this case, the=
- read pointer does not
-> +    ///   advance and the queue is stalled. This is a fatal error.
->      ///
->      /// If an error is returned, then `f` has not been called.
->      ///
-> @@ -669,14 +676,7 @@ fn consume_element<R>(
->              Ok(NvdmType::GmcApi) =3D> {
->                  GspParsedMessage::Gmc(gmc::GmcMessage::parse(self.dev, m=
-essage)?)
->              }
-> -            nvdm_type =3D> {
-> -                dev_err!(
-> -                    &self.dev,
-> -                    "GSP receive: unexpected NVDM type {:?}\n",
-> -                    nvdm_type
-> -                );
-> -                return Err(EIO);
-> -            }
-> +            _ =3D> GspParsedMessage::Other(message.header.nvdm_header())=
-,
->          };
-> =20
->          let res =3D f(message);
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index a576fc86708c..5fd8cff209df 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -665,6 +665,11 @@ pub(crate) fn element_count(&self) -> u32 {
->          self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
->      }
-> =20
-> +    /// Returns the NVDM header of the message following this header.
-> +    pub(crate) fn nvdm_header(&self) -> NvdmHeader {
-> +        self.nvdm_header
-> +    }
-> +
+3. Similarly, for every enable prepare and set rate of HDMI pixclock
+   (extp_clk).  This will also reparent the pixclock to HDMI PHY PLL
+   later and should happen after the HDMI PHY is initialized (point 2
+   above).
 
-If we add this, the below `nvdm_type` seems a little redundant since you
-can access through NvdmHeader, plus it's only used once.
+Commit should have no practical impact on existing devices.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ drivers/gpu/drm/msm/hdmi/hdmi.h        |  4 +++
+ drivers/gpu/drm/msm/hdmi/hdmi_bridge.c | 48 ++++++++++++++++++++++++++++------
+ drivers/gpu/drm/msm/hdmi/hdmi_phy.c    | 16 ++++++++++++
+ 3 files changed, 60 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.h b/drivers/gpu/drm/msm/hdmi/hdmi.h
+index 436d4f9fe346..306b988bca72 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi.h
++++ b/drivers/gpu/drm/msm/hdmi/hdmi.h
+@@ -151,6 +151,8 @@ enum hdmi_phy_type {
+ 
+ struct hdmi_phy_cfg {
+ 	enum hdmi_phy_type type;
++	void (*init)(struct hdmi_phy *phy, unsigned long pixclock);
++	void (*deinit)(struct hdmi_phy *phy);
+ 	void (*powerup)(struct hdmi_phy *phy, unsigned long pixclock);
+ 	void (*powerdown)(struct hdmi_phy *phy);
+ 	const char * const *reg_names;
+@@ -186,6 +188,8 @@ static inline u32 hdmi_phy_read(struct hdmi_phy *phy, u32 reg)
+ 
+ int msm_hdmi_phy_resource_enable(struct hdmi_phy *phy);
+ void msm_hdmi_phy_resource_disable(struct hdmi_phy *phy);
++void msm_hdmi_phy_init(struct hdmi_phy *phy, unsigned long pixclock);
++void msm_hdmi_phy_deinit(struct hdmi_phy *phy);
+ void msm_hdmi_phy_powerup(struct hdmi_phy *phy, unsigned long pixclock);
+ void msm_hdmi_phy_powerdown(struct hdmi_phy *phy);
+ void __init msm_hdmi_phy_driver_register(void);
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+index 49587927e8a5..760d4721b201 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+@@ -14,16 +14,20 @@
+ #include "hdmi.h"
+ 
+ static int msm_hdmi_power_on(struct drm_bridge *bridge)
++{
++	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
++	struct hdmi *hdmi = hdmi_bridge->hdmi;
++
++	return pm_runtime_resume_and_get(&hdmi->pdev->dev);
++}
++
++static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
+ {
+ 	struct drm_device *dev = bridge->dev;
+ 	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
+ 	struct hdmi *hdmi = hdmi_bridge->hdmi;
+ 	int ret;
+ 
+-	ret = pm_runtime_resume_and_get(&hdmi->pdev->dev);
+-	if (ret)
+-		return ret;
+-
+ 	if (hdmi->extp_clk) {
+ 		DBG("pixclock: %lu", hdmi->pixclock);
+ 		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
+@@ -33,7 +37,6 @@ static int msm_hdmi_power_on(struct drm_bridge *bridge)
+ 		ret = clk_prepare_enable(hdmi->extp_clk);
+ 		if (ret) {
+ 			DRM_DEV_ERROR(dev->dev, "failed to enable extp clk: %d\n", ret);
+-			pm_runtime_put(&hdmi->pdev->dev);
+ 			return ret;
+ 		}
+ 	}
+@@ -51,10 +54,16 @@ static void power_off(struct drm_bridge *bridge)
+ 	 */
+ 	mdelay(16 + 4);
+ 
++	pm_runtime_put(&hdmi->pdev->dev);
++}
++
++static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
++{
++	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
++	struct hdmi *hdmi = hdmi_bridge->hdmi;
++
+ 	if (hdmi->extp_clk)
+ 		clk_disable_unprepare(hdmi->extp_clk);
+-
+-	pm_runtime_put(&hdmi->pdev->dev);
+ }
+ 
+ #define AVI_IFRAME_LINE_NUMBER 1
+@@ -312,12 +321,33 @@ static void msm_hdmi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+ 
+ 	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+ 
+-	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
++	msm_hdmi_phy_init(phy, hdmi->pixclock);
++	/*
++	 * Re-parent clocks and set rates once phy is properly initialized.
++	 * OTOH, TX DATA on the phy should not be enabled before clocks are
++	 * configured.
++	 */
++	if (msm_hdmi_clk_prepare(bridge))
++		goto err_clk_prepare;
+ 
++	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
+ 	msm_hdmi_set_mode(hdmi, true);
+ 
+ 	if (hdmi->hdcp_ctrl)
+ 		msm_hdmi_hdcp_on(hdmi->hdcp_ctrl);
++
++	return;
++
++err_clk_prepare:
++	msm_hdmi_phy_deinit(phy);
++	mutex_lock(&hdmi->state_mutex);
++
++	if (hdmi->power_on) {
++		power_off(bridge);
++		hdmi->power_on = false;
++		msm_hdmi_phy_resource_disable(phy);
++	}
++	mutex_unlock(&hdmi->state_mutex);
+ }
+ 
+ static void msm_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
+@@ -337,6 +367,8 @@ static void msm_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
+ 	msm_hdmi_set_mode(hdmi, hdmi->hpd_enabled);
+ 
+ 	msm_hdmi_phy_powerdown(phy);
++	msm_hdmi_clk_unprepare(bridge);
++	msm_hdmi_phy_deinit(phy);
+ 
+ 	if (hdmi->power_on) {
+ 		hdmi->power_on = false;
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+index c805724dfda7..9a91151d7e4e 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+@@ -104,6 +104,22 @@ void msm_hdmi_phy_resource_disable(struct hdmi_phy *phy)
+ 	pm_runtime_put_sync(dev);
+ }
+ 
++void msm_hdmi_phy_init(struct hdmi_phy *phy, unsigned long pixclock)
++{
++	if (!phy || !phy->cfg->init)
++		return;
++
++	phy->cfg->init(phy, pixclock);
++}
++
++void msm_hdmi_phy_deinit(struct hdmi_phy *phy)
++{
++	if (!phy || !phy->cfg->deinit)
++		return;
++
++	phy->cfg->deinit(phy);
++}
++
+ void msm_hdmi_phy_powerup(struct hdmi_phy *phy, unsigned long pixclock)
+ {
+ 	if (!phy || !phy->cfg->powerup)
+
+-- 
+2.53.0
+
