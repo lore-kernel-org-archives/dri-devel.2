@@ -2,43 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF52606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE93606A330
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 19:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDh8NW/v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+MrHyV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06F1A10E638;
-	Mon,  7 Dec 2026 18:56:31 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B4E910E638
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:56:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B19C10E499;
+	Mon,  7 Dec 2026 19:02:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 187EC10E499
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 19:02:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 83DAD60D4A;
- Mon,  7 Dec 2026 18:56:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBBD1F0093B;
- Mon,  7 Dec 2026 18:56:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 690B1435F6;
+ Mon,  7 Dec 2026 19:02:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6A41F00936;
+ Mon,  7 Dec 2026 19:02:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796669784;
- bh=2GM3MaKaWauN72PmIr/HiOxNhlaz9jL9ZGohN+XXAmI=;
+ s=k20260515; t=1796670146;
+ bh=dVa92KPqmtkXbZ4WvhGfCWPAPSoyZrWm3vbeAXtenjY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LDh8NW/vUm2/fJwlAIsRxKSU9lMeQ9sHARE0j07Vr3fOOxA0SSF7ocTR5Uz+X+8Ms
- 54fbqkWpGUSSRV3LLn1YHACRnvZZeeyuHmVdz0jqRLkp0GPpMmzq5GKZjcsJxC+k4+
- zhOx6ICcExv8HakAtuyXT7VCIKHkzjYJlQZBZ8QelTPvnaBo5MExug30viITdYbykS
- 0N0TKGcxVuFKPBtAJVJwkBVdB62+Y5zSGD491P9Us9XISAERPhTUTfOt1S6ToeyJ1y
- 4WVnobfD6xjujOOakAmbDACSDqWm3sASc0aMO+PkUt5w6KvIgEUx2GucRhOyJ0ZNF/
- AhpTaojO3uE6Q==
-Message-ID: <sashiko-outbox-254802@kernel.org>
+ b=UB+MrHyVHQ1xXjJzD8Cq4gCpJUeVrqc8GLg4DKLtbB0U+mqW/JHOp53+DS3z64+9M
+ cOYZPRS2Co0fIWYydTvYZNjFU/B3TlZ58sqxNEvmcxTHf9ocRCIbBe6SUuT/mQBIXd
+ jYXBOi2iXSKxpDiVYrm/oHBMU6pm83R1WXuwH+iSAtr1+wcStbGzGz78+Mo/mpNYDS
+ eFeNPA51yTj5+3t9sNA2EjuOff0izHyiruEXJSAeqmjAoUqfr8v/4FdpAEZfSWqAwd
+ 8xwFYffPtigcK+HK9qMoz1NC85kUYmj7u0lTV/pbxwFe7US+9PxIO70T1OjOhcxMUq
+ YLEdJWVqCUt2A==
+Message-ID: <sashiko-outbox-254814@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 21/33] iommu/tegra-smmu: implement iova_to_phys_length
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH v7 01/34] gpu: nova-core: populate VF information in
+ GSP_INIT
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
+ joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
+ kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:56:23 +0000
+Date: Mon, 07 Dec 2026 19:02:24 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,71 +73,45 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] iommu/tegra-smmu: length wraparound in
-  tegra_smmu_iova_to_phys_length()
+- [Low] gpu: nova-core: stale Errors docs on GspInitRequest::new() and
+  GspInit::new()
 --
 
-commit 3afa0624f5ea670306a5b701c4789cf467273113
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit d6ec8b62061b1e3fb013a37f0eb8606e102e28e1
+Author: Zhi Wang <zhiw@nvidia.com>
 
-iommu/tegra-smmu: implement iova_to_phys_length
+gpu: nova-core: populate VF information in GSP_INIT
 
-This commit replaces tegra_smmu_iova_to_phys() with
-tegra_smmu_iova_to_phys_length() to return the mapped contiguous length
-clamped to last_iova and PHYS_ADDR_MAX on translation failure.
+This commit populates the VfInfo section of GspInitRequest from the PCI
+SR-IOV extended capability when vGPU mode is enabled.
 
-> diff --git a/drivers/iommu/tegra-smmu.c b/drivers/iommu/tegra-smmu.c
-> index c7e407d741577..8c0a73bb5dec7 100644
-> --- a/drivers/iommu/tegra-smmu.c
-> +++ b/drivers/iommu/tegra-smmu.c
-> @@ -803,21 +803,33 @@ static size_t tegra_smmu_unmap(struct iommu_domain =
-*domain, unsigned long iova,
->  	return size;
+> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
+core/gsp/fw/commands.rs
+> index 1ed839f0eb155..6cfd6c48eac4b 100644
+> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+
+[ ... ]
+
+> @@ -273,7 +318,7 @@ pub(crate) fn new(
+>              host_arch: HostArch::host().into(),
+>              bus_device_func: u64::from(DomainBusDevice::new(dev)).into(),
+>              regkeys,
+> -            vf_info: None,
+> +            vf_info: Self::build_vf_info(dev, vgpu_state)?,
+>          })
+>      }
 >  }
-> =20
-> -static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
-> -					   dma_addr_t iova)
-> +static phys_addr_t tegra_smmu_iova_to_phys_length(struct iommu_domain *d=
-omain,
-> +						  dma_addr_t iova,
-> +						  dma_addr_t last_iova,
-> +						  size_t *mapped_length)
->  {
->  	struct tegra_smmu_as *as =3D to_smmu_as(domain);
->  	unsigned long pfn;
-> +	unsigned long offset =3D SMMU_OFFSET_IN_PAGE(iova);
->  	dma_addr_t pte_dma;
->  	u32 *pte;
-> =20
->  	pte =3D tegra_smmu_pte_lookup(as, iova, &pte_dma);
->  	if (!pte || !*pte)
-> -		return 0;
-> +		return PHYS_ADDR_MAX;
-> =20
->  	pfn =3D *pte & as->smmu->pfn_mask;
-> =20
-> -	return SMMU_PFN_PHYS(pfn) + SMMU_OFFSET_IN_PAGE(iova);
-> +	/*
-> +	 * The reported length is measured from @iova to the end of the
-> +	 * page, clamped to @last_iova.
-> +	 */
-> +	if (mapped_length)
-> +		*mapped_length =3D min_t(size_t,
-> +				       SZ_4K - offset,
-> +				       last_iova - iova + 1);
 
-[Severity: Medium]
-Can last_iova - iova + 1 wrap or truncate to 0 here?
+[Severity: Low]
+Should the # Errors doc comments on GspInitRequest::new() and its wrapper
+GspInit::new() in drivers/gpu/nova-core/gsp/commands/gmc.rs be updated to
+mention ENODEV and EINVAL?
 
-tegra_smmu_domain_alloc_paging() configures the aperture as [0, 0xffffffff],
-so a full-aperture query with iova =3D 0 and last_iova =3D 0xffffffff produ=
-ces 0
-after the size_t cast on 32-bit Tegra builds.  iommu_iova_to_phys_length()
-then hits WARN_ON_ONCE(!len) and fails the translation with PHYS_ADDR_MAX.
-
-Using iommu_iova_range_len(iova, last_iova) instead of last_iova - iova + 1
-avoids the overflow and truncation.
+Both still document ENOMEM as the only error, while build_vf_info() can now
+return ENODEV if the SR-IOV extended capability is absent or EINVAL if the
+extended config space or VF BARs cannot be decoded.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D21
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D1
