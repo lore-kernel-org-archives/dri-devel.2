@@ -2,60 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F10B606A686
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB81606A339
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdiWZpqm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF9FA10E59A;
-	Mon,  7 Dec 2026 15:25:20 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB48C10E5CD
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:25:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6FC4A40822;
- Mon,  7 Dec 2026 15:25:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9637A1F00936;
- Mon,  7 Dec 2026 15:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796657114;
- bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
- h=Date:Subject:Cc:To:From:References:In-Reply-To;
- b=IYXZ9SiLa8pFTWZLYs6VkcX7SctHLREU7gtr9gzBpZCG6VqmRH/4WqcbQY2BO1+Um
- v47O3IatloOAtCFCG6a2eYX/KLB6DxpF3InNUS+N0tBAoC/ZqNN+4GA9q1wGVNEG3Z
- IyLRtGMOP+GVxJidR+uztCOiBr/8SBvxS0qrtkYZEcd4haHCrRX8NC45a9ViTNozPt
- xhQRktErED7cXuUZ48xzBik7C45Z48QTT1frqgW6mSGTBcWZIFGr3qy4hKCn/2QpZd
- QO+ieoeA4Pskgl5lY5SxGf6zzW8xrTx7EImfHKgQT++YSBPGy3dGCPM6ZdTPJ4zoak
- FM40exHirz1GA==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:25:03 +0100
-Message-Id: <DNELSF4CEQ1J.QYFLGJI7NZE9@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-5-xinmengs@nvidia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2DB7C10EABC;
+	Mon,  7 Dec 2026 15:31:22 +0000 (UTC)
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
+ [209.85.210.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ECDC910EEBE
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 15:31:15 +0000 (UTC)
+Received: by mail-pf1-f170.google.com with SMTP id
+ d2e1a72fcca58-8e32ddf6faaso314457b3a.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 07:31:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796657475; x=1797262275; darn=lists.freedesktop.org;
+ h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=g9cwQDtQIK1niOV0D2viWyVByRbnMXS/KZhDbqaUCnA=;
+ b=YdiWZpqmsxix6XLIdC3M9TT//G+auQjzF+/CQdeNx1PwqJBeldER6lRgqIlNv6CTmD
+ JLFMdW9eJRqmMERRLiWdiryEWDfQANsMA6EFAg3ZNokH4MxjRpLmm03w1uZNyKBqSFYZ
+ Mv1JdxQUmik6SpG4CI8f5RUvJrRIV6J21n316N8Us46gIuI9hVkrxb+lW2zNSQg7JY8i
+ Vto1vIa/SbFphYEmy8FuPOT8+IryBtKThlOBMcpSdF6Njg/J/1gH21jl26lzt5WL7N14
+ NJoTy6rJbmNVBs3BGdeAFlNUDlXjtgWNV9HdMUBAAEPCaAcRbunAAuiw4lUdcNb74UVG
+ 9FTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796657475; x=1797262275;
+ h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=g9cwQDtQIK1niOV0D2viWyVByRbnMXS/KZhDbqaUCnA=;
+ b=jbqcH0hzisqCxzcxuqgTTHcivc0t38pi+l+EKMXtFwMeFZdwvfIMkppxjIIMrrWyWK
+ fAon693UPg76iLKmLK8NiLp9kgRFDuIA2vVPa93NoTRS3GWXaxf+qaWDwfKxibZ7Sz4u
+ Sbcbj6v/aQ/vneTRKcPwO61YMlstkg8cfrtx2LUsZeqA72iq+9tpCoXg5S5VImXQ+IHG
+ U+trRtkn/FWDHKzZFN8NuB/bALM35tR0vRKCYIGNqLVNNPmiCPrR8M2t4qq2GqRGmz43
+ X8iAD2Hh5dQNUz0hvkRNfHUWFzFGK8xepWQACJgdo9KcfQeMDiFuA710Z9bs8Lf8BrjJ
+ UoAg==
+X-Gm-Message-State: APuU4Z+4UzXn4alQDDxDP5uQGn3xjYUhy/e3TFALbamx7IBNhBB6uoFP
+ pK4V+JPeMszDm2YiHbSex2H9TNFbmKMq8fvz55HD526QhOxXRMXsNrje
+X-Gm-Gg: AZFdTZfKwhSpljd62NXZ81Pcsm1sWPjUPw26FX2nC33klp6/x05XFL4YfDCmOJ4b2BX
+ dEi7fwhDORReCNw3gQ9h8Mz/6hwS/0Z10SvRaP+kMRDMBqhhjACOJ7V79/i64CtzgBlNd1anL3u
+ eD//ZtpvLNG3g1BTpjWGBANTbAo5XvCRwaRMX696MSGlOzM3mZzqoVAEjXhtf+PpjqCnzVqlW8p
+ ZnZwSXfVAf+Axp+85RHb9nVm1jjcUNCWlINWWGnO/vxCsoBDqLVY2IK2IRi9vGy6M0jDYXYCpws
+ hECVyAqTu1EUj1ttFFzwCpzd9oXvXQYzAK9VwsGN/oGKVHVkkIowf0eQnGVFU71zQNrG1VmRBWx
+ a3epcvxxHMnv3J6nR4aX4zDVnTdBU+By5KW26ACHD1D6TNqii/NLZYtOT9Xg/vtR9J+GCvOFgWO
+ x9kje5TOpsJMMlt1xA2lkYp5O+WEZk8v5B0pgLAA18fV2lNeW277/S2ICqWYwYyWOc5G/WW05Jw
+ /IAM/4dNa7TxFO1jReAcR0pZQlz7HYCA4r300jVozaHPo5XRoN1kd3q+N+kdWVanmdl0JiYovRj
+ P/rNLuWB/wc/Hb5W1zWpoW/XxiaGjML1yb7xK5w7
+X-Received: by 2002:aa7:88ce:0:b0:8e0:ff80:915c with SMTP id
+ d2e1a72fcca58-8e0ff8097b3mr3493852b3a.50.1796657475305; 
+ Mon, 07 Dec 2026 07:31:15 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8de134963easm6110111b3a.48.2026.12.07.07.31.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 07:31:14 -0800 (PST)
+Subject: [PATCH] drm/tiny: sharp-memory: Handle errors from the optional
+ enable GPIO
+From: Alex Guo <alexguo1023@gmail.com>
+To: Alex Lanzano <lanzano.alex@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 15:31:07 +0000
+Message-ID: <179665746714.1180766.273992870611362194@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,93 +78,58 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 078da469d98a..ae701027b101 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -459,6 +459,19 @@ pub enum ErsResult {
->  }
-> =20
->  impl ErsResult {
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
-> +    #[inline]
-> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
-<Self> {
-> +        match result {
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
-:None),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
-e(Self::CanRecover),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
-(Self::NeedReset),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
-(Self::Disconnect),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
-Self::Recovered),
-> +            _ =3D> None,
-> +        }
-> +    }
-> +
+sharp_memory_probe() gets the optional "enable" GPIO with
+devm_gpiod_get_optional() and only tests the result for NULL. That
+function returns NULL only when the GPIO is absent; other failures, such
+as -EPROBE_DEFER when the GPIO controller has not probed yet, or -EBUSY
+when the line is already claimed, come back as an ERR_PTR.
 
-This should be a separate patch.
+In that case probe carries on and succeeds with an error pointer stored
+in smd->enable_gpio. The pointer passes the truthiness checks in
+sharp_memory_crtc_enable() and sharp_memory_crtc_disable(), and
+gpiod_set_value() then rejects it, so the panel enable line is never
+driven and the display can stay off. The probe is also never deferred.
 
-Also, please just make the function public and document that it should only=
- be
-used from PCI and VFIO core code. Once we have the new build system pub(cra=
-te)
-won't work for this anymore.
+Check the result with IS_ERR() and return the error with dev_err_probe(),
+as the other tiny DRM drivers do for their optional GPIOs (for example
+ili9341).
 
->      fn as_raw(self) -> bindings::pci_ers_result_t {
->          match self {
->              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
-,
-> @@ -813,6 +826,32 @@ pub fn domain_nr(&self) -> u32 {
->          // handle.
->          domain_nr as u32
->      }
-> +
-> +    /// Returns whether the bound driver manages DMA ownership.
-> +    #[inline]
-> +    pub fn driver_has_managed_dma(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `driver_managed_dma` is immutab=
-le while registered.
-> +        unsafe { (*driver).driver_managed_dma }
-> +    }
-> +
-> +    /// Returns whether the bound driver provides an SR-IOV configuratio=
-n callback.
-> +    #[inline]
-> +    pub fn driver_has_sriov_configure(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `sriov_configure` is immutable =
-while registered.
-> +        unsafe { (*driver).sriov_configure }.is_some()
-> +    }
->  }
+Fixes: b8f9f21716fe ("drm/tiny: Add driver for Sharp Memory LCD")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-This should also be a seaparet patch.
+Similar fixes:
+  46120745bb4e drm/tiny: sharp-memory: fix pointer error dereference
+    (same driver, same kind of missing ERR_PTR check in probe)
+  ili9341.c:257/261, ili9163.c, mi0283qt.c, panel-mipi-dbi.c check IS_ERR right
+  after devm_gpiod_get_optional() and use dev_err_probe().
+
+ drivers/gpu/drm/tiny/sharp-memory.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/gpu/drm/tiny/sharp-memory.c b/drivers/gpu/drm/tiny/sharp-memory.c
+index 434e73bd25a5..fea8c4cc735b 100644
+--- a/drivers/gpu/drm/tiny/sharp-memory.c
++++ b/drivers/gpu/drm/tiny/sharp-memory.c
+@@ -552,6 +552,9 @@ static int sharp_memory_probe(struct spi_device *spi)
+ 		return dev_err_probe(dev, ret, "Failed to initialize drm config\n");
+ 
+ 	smd->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_HIGH);
++	if (IS_ERR(smd->enable_gpio))
++		return dev_err_probe(dev, PTR_ERR(smd->enable_gpio),
++				     "Failed to get GPIO 'enable'\n");
+ 	if (!smd->enable_gpio)
+ 		dev_warn(dev, "Enable gpio not defined\n");
+ 
+-- 
+2.43.0
+
