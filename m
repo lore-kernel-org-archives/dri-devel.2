@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ED2606A693
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 17:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B7B606A690
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 18:00:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZDtalCb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSzDbJyB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7010E10F51D;
-	Mon,  7 Dec 2026 17:54:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 28B2710F51D
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:54:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B53EB10E1D8;
+	Mon,  7 Dec 2026 18:00:36 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 075D610E1D8
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:00:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D289440E2B;
- Mon,  7 Dec 2026 17:54:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B23F1F0093B;
- Mon,  7 Dec 2026 17:54:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2392B61FF0
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 18:00:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD7B1F00936;
+ Mon,  7 Dec 2026 18:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796666085;
- bh=GkTptx0MtQdi2P7t1lpAPuQlBwqgEAIV+8kzDsgXtY0=;
+ s=k20260515; t=1796666429;
+ bh=MEG8mRwPqHmPUQkoBW50IRWwWNo5rOekgBirOhwiBow=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fZDtalCbLkyIV60IqikFE6wTm/7+d0amJ4lxviY9jF2+vjJozNwyOrQJNHnkdf/yI
- I9AWoFoAHIJ7dlIgoopl0AL2t/GIX95qz0LBfZsBflFg/Egf7v/rl9qPdzeealO1kk
- 2JNvO9B3quezCr3G8I+n0XTUleum5sWBaFFYEh3P2f2s1Dy1nuHH9hlPt0IfQekUC/
- cHTwhSHnK0/KlGHMGoG/QrKxMHtNqk0yHSAjngXSsa53hZfbEuE7K05Mj4XGbgPhbe
- bpjIkP6zK4UlYkNHGCmQA0PspszAQRj2zBYvgPDadM+dtM5LfJXTqkpN5jCgM8ABYx
- k117gQwaA551Q==
-Message-ID: <sashiko-outbox-254669@kernel.org>
+ b=RSzDbJyB25JRXx/+cEJbdFqudhqbbhCYxGuFgKzvuhJDzyFX5oasIxt/bspWx1NmJ
+ QaknyHUGucCFwMOAtFiwnVibyMKszyCJ7Ec1nPtW0AaHB0BCi59ns9/Jk5oy8yZ52t
+ 3yzwtZG1z7yeG52DV//KE6iUCq2Te2VnntA626+H6SJPZTqPQA9ASIA4SzWm1sstJ6
+ 4hqld4iz0cG5BIVYBTQQWwkISi4DVbCTScZxQ+Kv7J4Q2Ld7tXGDKMbpKHDj4iNtl3
+ ku1y+IHCx0NG5B05hiz7VJOjeNputuMi2QzbTtZ0lal8H4Tma3vjLhvlrVfmYZ+E7g
+ 2EaaPdiXHzSeg==
+Message-ID: <sashiko-outbox-254679@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 18/33] iommu/s390: implement iova_to_phys_length
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-19-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-19-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH HACK 2/2] drm/msm/dp: use UPDATE_SDP flush mode when PSR
+ is enabled
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261207-topic-psr-v1-2-e6381af51d34@oss.qualcomm.com>
+References: <20261207-topic-psr-v1-0-e6381af51d34@oss.qualcomm.com>
+ <20261207-topic-psr-v1-2-e6381af51d34@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:54:45 +0000
+Date: Mon, 07 Dec 2026 18:00:29 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,78 +59,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] iommu/s390: commit message omits sub-page offset fix in
-  translation
-- [Low] iommu/s390: last_iova - iova + 1 wraps in
-  s390_iommu_iova_to_phys_length()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm/dp: missing Fixes trailer for regressing commit
+  21497a463347
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] drm/msm/dp: missing IRQ_HANDLED return for PSR interrupts in
+  msm_dp_ctrl_isr() [1]
 --
 
-commit 44983d33fc7479db53532216932e855599997e11
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 2362dd4fafff2320c7b4d206a99e213c25c2afc1
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> iommu/s390: implement iova_to_phys_length
+> drm/msm/dp: use UPDATE_SDP flush mode when PSR is enabled
 >
-> Implement iova_to_phys_length for s390 IOMMU driver, returning the
-> contiguous length from @iova within the current mapping entry.
+> Commit 21497a463347 ("drm/msm/dp: enable SDP and SDE periph flush update")
+> switched DP >=3D v1.2 controllers to SDE peripheral flush mode. However, =
+PSR
+> SDPs are still triggered via MMSS_DP_SDP_CFG3 (UPDATE_SDP), and no DPU
+> frame kickoff or peripheral flush runs during self-refresh entry. As a
+> result, the sink never sees the PSR enter SDP and stays in
+> DP_PSR_SINK_INACTIVE (0x0), leaving the panel black when the DPU stops.
 >
-> The reported length is measured from @iova to the end of the page,
-> clamped to @last_iova, and a failed translation returns
-> PHYS_ADDR_MAX instead of 0.
+> Switch REG_DP_MAINLINK_CTRL back to DP_MAINLINK_FLUSH_MODE_UPDATE_SDP in
+> msm_dp_ctrl_config_psr() so PSR SDPs flush as expected.
 >
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
 [Severity: Low]
-Should the commit message mention that s390_iommu_iova_to_phys_length()
-now preserves the sub-page offset from iova?
+This fixes a PSR regression on DP >=3D v1.2 controllers.  Should this
+include:
 
-Previously, s390_iommu_iova_to_phys() computed pte & ZPCI_PTE_ADDR_MASK
-and discarded the lower 12 bits of iova.  Adding
-(iova & ~ZPCI_PTE_ADDR_MASK) fixes a pre-existing bug and changes the
-value returned by iommu_iova_to_phys() for unaligned IOVAs on s390.
+  Fixes: 21497a463347 ("drm/msm/dp: enable SDP and SDE periph flush update")
 
-> diff --git a/drivers/iommu/s390-iommu.c b/drivers/iommu/s390-iommu.c
-> index a280ad4f63b72..2cc41e1faa0a1 100644
-> --- a/drivers/iommu/s390-iommu.c
-> +++ b/drivers/iommu/s390-iommu.c
-
-[ ... ]
-
-> @@ -1014,8 +1016,21 @@ static phys_addr_t s390_iommu_iova_to_phys(struct =
-iommu_domain *domain,
->  		if (reg_entry_isvalid(ste)) {
->  			pto =3D get_st_pto(ste);
->  			pte =3D READ_ONCE(pto[px]);
-> -			if (pt_entry_isvalid(pte))
-> -				phys =3D pte & ZPCI_PTE_ADDR_MASK;
-> +			if (pt_entry_isvalid(pte)) {
-> +				phys =3D (pte & ZPCI_PTE_ADDR_MASK) |
-> +				       (iova & ~ZPCI_PTE_ADDR_MASK);
+> diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp=
+_ctrl.c
+> index 8f2cfc5b8b66f..df336d745de0f 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> @@ -1945,6 +1945,15 @@ void msm_dp_ctrl_config_psr(struct msm_dp_ctrl *ms=
+m_dp_ctrl,
+>  	cfg |=3D PSR1_SUPPORTED;
+>  	msm_dp_write_link(ctrl, REG_PSR_CONFIG, cfg);
+> =20
+> +	/*
+> +	 * PSR SDPs are triggered via MMSS_DP_SDP_CFG3 (UPDATE_SDP) without a
+> +	 * DPU frame kickoff during self-refresh entry, so SDE peripheral flush
+> +	 * mode would leave them unflushed on DP >=3D v1.2.
+> +	 */
+> +	cfg =3D msm_dp_read_link(ctrl, REG_DP_MAINLINK_CTRL);
+> +	FIELD_MODIFY(DP_MAINLINK_CTRL_FLUSH_MODE_MASK, &cfg, DP_MAINLINK_FLUSH_=
+MODE_UPDATE_SDP);
+> +	msm_dp_write_link(ctrl, REG_DP_MAINLINK_CTRL, cfg);
 > +
-> +				/*
-> +				 * The reported length is measured from
-> +				 * @iova to the end of the page, clamped
-> +				 * to @last_iova.
-> +				 */
-> +				if (mapped_length)
-> +					*mapped_length =3D min_t(size_t,
-> +							 SZ_4K -
-> +							 (iova & (SZ_4K - 1)),
-> +							 last_iova - iova + 1);
+>  	msm_dp_ctrl_config_psr_interrupt(ctrl);
+>  	msm_dp_ctrl_enable_sdp(ctrl);
 
-[Severity: Low]
-Can last_iova - iova + 1 wrap around to 0 here?
+[Severity: High]
+This problem wasn't introduced by this patch, but now that PSR
+transitions will fire again, does msm_dp_ctrl_isr() return IRQ_NONE
+when servicing a PSR interrupt [1]?
 
-On a ZPCI_TABLE_TYPE_RFX domain, s390_domain_alloc_paging() sets the
-aperture to [0, U64_MAX] via max_tbl_size().  If IOVA 0 is mapped and
-queried with last_iova =3D=3D U64_MAX, last_iova - iova + 1 overflows to 0
-and stores 0 in *mapped_length.
+When msm_dp_ctrl_get_psr_interrupt() returns a non-zero status,
+msm_dp_ctrl_isr() calls complete(&ctrl->psr_op_comp) without setting
+ret to IRQ_HANDLED.
 
-iommu_iova_to_phys_length() then triggers WARN_ON_ONCE(!len) and fails
-the translation with PHYS_ADDR_MAX.  Using
-iommu_iova_range_len(iova, last_iova) avoids the wraparound.
+If no other DP controller interrupt is pending at the same time,
+msm_dp_ctrl_isr() returns IRQ_NONE.  With frequent PSR events, the
+spurious-interrupt detector can disable the DP controller's IRQ line
+and break display output.
+
+[1] https://sashiko.dev/#/bug/linux-50bb7c4e-409d-4205-b4e0-17d041b187cd
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-topic-psr-=
+v1-0-e6381af51d34@oss.qualcomm.com?part=3D2
