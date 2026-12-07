@@ -2,46 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85492606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8B8606A32D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yhCdo6pd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibARIPBs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B97D910FBCF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA13910FBCE;
 	Tue,  8 Dec 2026 15:43:42 +0000 (UTC)
-Received: from mail.w13.tutanota.de (mail.w13.tutanota.de [185.205.69.213])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B44F10E9AE
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:06:40 +0000 (UTC)
-Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
- by mail.w13.tutanota.de (Postfix) with ESMTP id 328FB1B3DD63F
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 16:56:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796572605; 
- s=s1; d=tuta.io;
- h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:References:Sender:Feedback-ID;
- bh=nOETyDEGdVOAx9wtGjz+8YF2MfPZJPRkg+aXmSv9QHE=;
- b=yhCdo6pd544pNqiBqN1J3DjpCrg4oA8hADm5DxWXPXccv/l5H1gMI9t/HXg/Y7dO
- ARngWVavaX8nL1GvYpx/4iYR21/mQyWxNasUEWiKDsuZYx8sk1hU2uxgG83snvr2fZZ
- GPSssvv29AInyZkZL1rZ2KNU46xQBjelVOhpMr4brSlqOuKTzsI4XOt1NFWFQTOmqv8
- KnJoSZRRwzLAvKWPy95r8bz8IULv51j1JzZnv5S26n9Zz1n56NN0YKsEulMxAB5o8cR
- YC4f0n5qp9gdd8iFjz6MqPtM56nTvy+o9oVw5JphQqWPEch7WTmxFOuj7fbimIZqtk8
- UzML+wgNjw==
-Date: Sun, 6 Dec 2026 16:56:45 +0100 (CET)
-From: jakub_ludera@tuta.io
-To: Sashiko Reviews <sashiko-reviews@lists.linux.dev>
-Cc: Dri Devel <dri-devel@lists.freedesktop.org>
-Message-ID: <P8B3Xx6--F-9@tuta.io>
-In-Reply-To: <P8B2xWZ--F-9@tuta.io>
-References: <20261206-fix-gp100-hwmon-pwm-v2-0-701cd99b3585@tuta.io>
- <20261206-fix-gp100-hwmon-pwm-v2-1-701cd99b3585@tuta.io>
- <sashiko-outbox-252496@kernel.org> <P8B2dwL--7-9@tuta.io>
- <P8B2xWZ--F-9@tuta.io>
-Subject: Re: [PATCH v2 1/3] drm/nouveau/therm: guard fanboost against PMU
- control and split gv100_therm
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFFF610F34E
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 12:51:20 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bb6057b333so16210105e9.3
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 04:51:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796647879; x=1797252679; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
+ b=ibARIPBsaQ75VnFTquREkAEwgR/2LO0d+E0ecbKvWiSH6s2eGpCOxxHwtZ8Hr9LEU2
+ 2K2+WetHLiPjNwqKO+kTVPtiL4VWV4DI0lzFnAi6HEHyM+ixeYVdqM1kvR2mInNXdS6V
+ 7Dfx2EWYsLTWZMyHJqAS8u/PFrqSgPZKVQ0PTiHHKlhbPoCW1UOj5monFh+loS78mgSR
+ dXC8IGFAFjWgtVzZB9a2AtANhDRHjkEfoi565/NdSxwd7WCTCmVtCReJG0tGG4jVQpO6
+ J6fDLiaEVimA9qmAK+NLY+hx2bt4Okj+DtF61kFMTjNI9pRu1JHhE60qQJG0o9M47X7N
+ nIlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796647879; x=1797252679;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
+ b=YenKKDpHXWd3RBy+wlyi6LBvFVYAEgFgsitqdFINRM+DYxEkS8X2+gSfenyHHb5Zwi
+ uKXLNXzCMqLMqabl0wgzdrMxwEWgRrr5ebYq+c5KqkdGtBquJMeARDhI6hOt91y6ExQz
+ sGB/v8Pf82zZy1QnbGah+B1D2uAvCYdnfJIYR08kR8PFYgevgzzZ1rxa62QCzJjtDEiD
+ B8TOxHPwLfzygSKebxO9ZNzIngVPHzhVVeQjhxFBbf/36UNLX/TLYzF+OhKKq/vMSnmo
+ Tzi2ihjEfKJ5EyoO/PYQRl0253IIl+ld0xTRAu+tSSqpkdM9/ykz3zDU0gLK08MCnljM
+ SqPg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGhzYXSucevtDNN2rFk1WTPwbonOiUQ9Fjtct6tYkCEbzXzfmtJMnoOpiDAb+v5PIop58uDIzeEUfU=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+dXLJL7CNE0p+bZB73X+/zZcEP4Es0l4jE37o6cLQ/dXeKPxXx
+ 9tMhqWx6vUIHOdxN0zvg+w4jzO5aMQht15HLh8Ag/+6pr2QPq91zAZ0x
+X-Gm-Gg: AZFdTZfLTPnV2pzYDMpKGmdPmDV7bQt0kwWyc25ZNnyM0UmFiqSGgJ1EXj+MbYwqGZu
+ KQRTvHzUUZDOcxJ3IAk9SYg7R9ZhVmXKkQ8sOsrUqnLYZocFLg9F2v4CLxHAZqz4VYfI3bDgoRe
+ 3gNqwCb5fsEshz9ZYDUYFPhj6W6R6NS/foEpBg3+dkjnheflOy8kZKEd/dgZNsxVzCMGCfXYt+C
+ 7PlteUg5q82k1DqjJYWigVkdd38wErb3nR5Oe3IwTLv6Z5I+aQUGKZ1bANs32qXCSRGYiA0vORl
+ CJnz0U9KU8ko1+ks9JCi4fwUdqpykWzAbf6K6u2HhS+Q15RhSu2o+YfcZw1QRLC/fqCh8cw9lIa
+ J9mA1TirrflrdeFcKpOGzwU0tRWFjtNL4+tqyG19qE5g3qznOOWWhII3GDUdEvFJTMps/z8Cxoz
+ Ktl16R7haZIn/2q2YpeZGz7mlMJz8Vz4Thmo8v0TErA700yIoHK7HgB730LkiKl3uhBEP3JXGVL
+ DwJkmhhqlfW2STnDj7k49y+vhnf2Bj9DDUX18nMcEXcbKoX1bN8JvzwocwlKPLKooTUXIO+6VkW
+ mtd1cn/wyVXuTBMhuSc5ykUde7yjkZBrkuXIfOaSO+hT+dli
+X-Received: by 2002:a05:600c:354b:b0:4bb:5345:606b with SMTP id
+ 5b1f17b1804b1-4bbeb8d43eemr206726885e9.31.1796647878933; 
+ Mon, 07 Dec 2026 04:51:18 -0800 (PST)
+Received: from salem.tailf58dcc.ts.net ([86.125.23.23])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4dce37dc3aesm530297f8f.42.2026.12.07.04.51.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 04:51:17 -0800 (PST)
+From: Lorena Tanase <tanaselorena3@gmail.com>
+To: bjorn.andersson@oss.qualcomm.com
+Cc: dmitry.baryshkov@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com,
+ linusw@kernel.org, arnd@arndb.de, luca.weiss@fairphone.com,
+ ebiggers@kernel.org, michal.simek@amd.com, sven@kernel.org,
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev, tomeu@tomeuvizoso.net,
+ frank.li@nxp.com, daniel.baluta@nxp.com,
+ linux-arm-kernel@lists.infradead.org, robh@kernel.org,
+ dri-devel@lists.freedesktop.org, s.hauer@pengutronix.de,
+ kernel@pengutronix.de, festevam@gmail.com,
+ Lorena Tanase <tanaselorena3@gmail.com>
+Subject: [PATCH v2] arm64: defconfig: Enable Arm Ethos-U NPU driver
+Date: Mon,  7 Dec 2026 14:51:06 +0200
+Message-ID: <20261207125106.11928-1-tanaselorena3@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Feedback-ID: 018c141f50a8b3397113e834a0906b94deaa2c94198f99b0cab13b25f735f5f2cfd390f3e14aa858f30071a891fe6b0d33c13e573f746ad8a177df8974fe63400d:01a2e5ce129657b251f8e4c48ea3ec6443195d22117617d53e385b3c416c452a1e53442ff7f54ebe4c777ccfbd433367af:tutamail
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,11 +90,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I notice there is some more hits from the Sashiko bot, i will no longer be dedicating today's time to these patches as a new RCE reportedly surfaced for Valve's Source 1 that i would like to investigate.
+Enable the DRM accel framework and the Arm Ethos-U65/U85 NPU driver
+as a module, used on the NXP FRDM i.MX93 board.
+
+Acked-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+---
+Changes since v1:
+* addressed Tomeu feedback, modified commit message to specify FRDM
+* dropped RFC tag
+* picked-up Tomeu Ack by
+ arch/arm64/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 331ff5827dd6..0565af5624e4 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1089,6 +1089,8 @@ CONFIG_BACKLIGHT_GPIO=m
+ CONFIG_LOGO=y
+ # CONFIG_LOGO_LINUX_MONO is not set
+ # CONFIG_LOGO_LINUX_VGA16 is not set
++CONFIG_DRM_ACCEL=y
++CONFIG_DRM_ACCEL_ARM_ETHOSU=m
+ CONFIG_SOUND=m
+ CONFIG_SND=m
+ CONFIG_SND_ALOOP=m
+-- 
+2.43.0
 
