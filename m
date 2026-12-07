@@ -2,48 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2610C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE5B606A680
 	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:46:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F1yjr2zy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nj/AX32f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27AA110FC25;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 60B5D10FC26;
 	Tue,  8 Dec 2026 15:44:23 +0000 (UTC)
-Received: from mail-proxy25229.mail.163.com (mail-proxy25229.mail.163.com
- [103.129.252.29])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B93110E514
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 09:06:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/E
- Zxq/HopVJuL27LUYy8jNCRHpZg9km23+R5tAwtCgA=; b=F1yjr2zyx9PwdW+Htp
- ePkzWtDVnU8EE5Ss+QKd44PUkDbXS2deq2KE837itIDkUACnSoPO+CQS90owSOTe
- KmK0qZ3mraRh848WnU4evRB4dp0usABFYDK9bK8yib+oYLPptq8jJbGDEjZvkRSQ
- g0dT632f7jimB2SxZUQ/c9OiU=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
- _____wD3P5JDxxdrj6fdNQ--.32499S2; 
- Tue, 08 Dec 2026 17:00:52 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Liviu Dudau <liviu.dudau@arm.com>,
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
+ [209.85.216.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 52FF210E50C
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 10:53:59 +0000 (UTC)
+Received: by mail-pj1-f47.google.com with SMTP id
+ 98e67ed59e1d1-3b43d6c3485so443953a91.1
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 02:53:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796640839; x=1797245639; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=8rYkhBjCebH+Lmml0t152YbouLW2TYpIiKc51kJ1kqg=;
+ b=Nj/AX32fBVz0iFD6073UqQpJJV0q0Hd7xxztffmgpaj0wP2hp/tGNboy7hvuXEgqyW
+ V5sdgeVWMHibIOJRSHyOWT70ko8sfYMm33ldO2RvJNJLbHogQEqZYdKy6/hPsUAgTTRf
+ cjHqwfHfsiU4E1G4AdXuWhl27qw5sLG7h5SQ32+4cMJ+cmv2u9CNqC3xr7p15Vkp2iH+
+ M2TdMgY7+9D2GqjuvGPyedEVWdjlezRpJaCbNSIL13YK3oKU00DDTHpAkuQP7m9wjLHH
+ oZ1w47OwEijfMYxaMNCgnuM4un7C2PauFIvG5gE9gTPn6HcZ8lg0FKDhTpq/01/TjPev
+ 1ceQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796640839; x=1797245639;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=8rYkhBjCebH+Lmml0t152YbouLW2TYpIiKc51kJ1kqg=;
+ b=0scEwox8qTFE9L+Er6CG0bzcNwgjDkJXPgyPAwKDYF7IyHAgc87ELOY7ThltQ4RpkL
+ DNE1dbHyShtDIHAfpw8iRIFbx2Oidv/haN65x4X5jxZGZhn6y0bk0Xjd3Y8VrYNC4Lyk
+ B0Wa/hfOSPIENynUVIK7j/jzRkBzwcDn7uedebydWzkG43KnfAAV/AxmHnoMedZVYaS9
+ yZ++Un/YI+ezB9vd2zPDs0KgDsa1O/g7Y1lMfMEvWrpgbmaPcTPfpWMbeXKcJN6qGEKj
+ 7aCk5jIM6Tw8PcoPQP0NFIoQFIALGPlMqjUfR/GLQqChMR9jbaWThX9jdNiPBFgCQews
+ V0Yw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGeb0x/ZJgi/ZntaWkWj97Uac0BmZw5gsQIwytzuBLAWcJne/8TuLUmTjdfVwyin18eaFvi5k72EAg=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFtGhBGDBYB3xreWTtrDXFCi4JyKIR5gNej53CeqvCOyi69Mu+c
+ itApVAasHwJ4/oRelH19nxsTCbwi7rx1bQXpEgb5Tvz2pZfrI7yGgsOk
+X-Gm-Gg: AZFdTZfVwsLyFfj8iQLQWMH+9peJD6T58TOdj//HihzW02yu8qNd8nPllKqktpjX1fh
+ cjEIWO5oUlgAUzW+8uuy/UqChWyN+0o5g6KRQ+eq+fsnTy5ItUInFFIpgeY9dHYGr1tRm+lPbnS
+ kfxu6AucVrFDfoK4CoKwoymyZnJ77bUsaoEwNNS7q4dG+l0Cn0NHX93Zp4Bnll1wE2GT4ayYuye
+ PjT9qoPl28n3GISd5A68ZqFErVhkHb5TfWG+zELiXWnieumfJmkcFQRPOYBHer6mYOsBYSH7kXk
+ lzLw5eraQnAobwU9XHgHLxWIF83X0KuKfdiFq0sJYLom4YPMhlAihN1X5NNwJaMIN3kZAvvdqAG
+ N/cjWndB3IuNqDNlsB4ajAGY4UTpmmTTSWKXI6dvfr4afRJKcf4W6tJxgtjNNv+9UeOb0cIub53
+ nkNuY1oUGQLWLxb7AuZP5/F2NYsJwxXOinBLrbxzNr8GIwgzPCHYlEANkZRc05nJV9b8++y2ev/
+ cQHBOaYDWfoyHDwVdHJT4BlhDVP7Z5Py8xXOna67McuNwVBedB9HZ6YxB3tzDDkIof7H3OzChHu
+ YAyfu+zWe0K7exGCzGjHJimHjA==
+X-Received: by 2002:a17:90b:3144:b0:3b7:e58d:8cad with SMTP id
+ 98e67ed59e1d1-3b7e58d8d35mr7409941a91.1.1796640838811; 
+ Mon, 07 Dec 2026 02:53:58 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b5c7d5e934sm22045181a91.10.2026.12.07.02.53.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 02:53:58 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, dri-devel@lists.freedesktop.org
+Cc: Philipp Stanner <phasta@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/arm: malidp: free sg_table in
- malidp_check_pages_threshold()
-Date: Tue,  8 Dec 2026 17:00:48 +0800
-Message-ID: <20261208090048.2144311-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/sched: Preserve entity->rq when no schedulers are
+ ready
+Date: Mon,  7 Dec 2026 18:53:53 +0800
+Message-ID: <20261207105353.1950259-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <e0705ab9-0647-4ce0-aad1-843560a65a12@igalia.com>
+References: <20261206112958.929358-1-wirsbf@gmail.com>
+ <e0705ab9-0647-4ce0-aad1-843560a65a12@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3P5JDxxdrj6fdNQ--.32499S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur15AF4xCw45GFyrtw1UKFg_yoW8Wr4rpF
- 43GF90vr40qa48tFWUZ3W0v3W3GayfuF4xKrySkanI9a1rAry7Ca4jka43Kas0yrWfGFWS
- vFnrtrnrWrWqyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBD73UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QSj82sXx0TUjwAA3d
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -56,63 +95,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When dma_obj->sgt is NULL, malidp_check_pages_threshold() obtains a
-fresh scatter-gather table via obj->funcs->get_sg_table()
-(drm_gem_dma_get_sg_table()), which allocates both the struct sg_table
-and its internal scatterlist entries via dma_get_sgtable().
+On Mon, Dec 07, 2026 at 10:13:01AM +0000, Tvrtko Ursulin wrote:
+> For example what if we simply did this instead of the revert:
+>
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+> index fd59844cb989..8bf4a9847b5b 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -630,7 +630,7 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+>                  sched = drm_sched_pick_best(entity->sched_list,
+>                                              entity->num_sched_list);
+>          rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+> -       if (rq != entity->rq) {
+> +       if (rq && rq != entity->rq) {
+>                  drm_sched_rq_remove_entity(entity->rq, entity);
+>                  entity->rq = rq;
+>          }
+>
+> Doesn't that eliminate all the problems with runtime sched.ready games?
 
-However, malidp_check_pages_threshold() only calls kfree(sgt) on both
-its early-return and normal paths, leaking the underlying scatterlist
-table whenever this helper obtains a fresh table for a non-imported DMA
-GEM buffer.
+Hi Tvrtko,
 
-Call sg_free_table(sgt) before kfree(sgt) on both cleanup paths.
+Thanks for the review. That looks much cleaner.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+One small detail: if we skip updating entity->rq when rq is NULL,
+should we also move the num_sched_list == 1 clearing inside the
+if (rq) block?
 
-Fixes: 1f23a56a46b8 ("drm/malidp: Enable MMU prefetch on Mali-DP650")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpu/drm/arm/malidp_planes.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+	if (rq) {
+		if (rq != entity->rq) {
+			drm_sched_rq_remove_entity(entity->rq, entity);
+			entity->rq = rq;
+		}
 
-diff --git a/drivers/gpu/drm/arm/malidp_planes.c b/drivers/gpu/drm/arm/malidp_planes.c
-index 38db3d192..197ed9b60 100644
---- a/drivers/gpu/drm/arm/malidp_planes.c
-+++ b/drivers/gpu/drm/arm/malidp_planes.c
-@@ -343,15 +343,19 @@ static bool malidp_check_pages_threshold(struct malidp_plane_state *ms,
- 
- 		while (sgl) {
- 			if (sgl->length < pgsize) {
--				if (!dma_obj->sgt)
-+				if (!dma_obj->sgt) {
-+					sg_free_table(sgt);
- 					kfree(sgt);
-+				}
- 				return false;
- 			}
- 
- 			sgl = sg_next(sgl);
- 		}
--		if (!dma_obj->sgt)
-+		if (!dma_obj->sgt) {
-+			sg_free_table(sgt);
- 			kfree(sgt);
-+		}
- 	}
- 
- 	return true;
+		if (entity->num_sched_list == 1)
+			entity->sched_list = NULL;
+	}
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+Otherwise, if a driver narrows an entity to a single scheduler via
+drm_sched_entity_modify_sched() (e.g. vcn_v4_0_limit_sched()) while
+that scheduler is temporarily not ready, clearing entity->sched_list
+before the switch succeeds would leave entity->rq stuck on the old
+scheduler permanently.
 
+If this looks good to you, I'll send an updated patch with this
+change.
+
+Regards,
+Li Sheng
