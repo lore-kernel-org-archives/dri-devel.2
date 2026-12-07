@@ -2,69 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83664606A6A7
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1156606A69D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUTl/du3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrd1y0j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD34810E33A;
-	Mon,  7 Dec 2026 14:55:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A55E510E33A
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:55:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 45A2C10F3DF;
+	Mon,  7 Dec 2026 14:56:32 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED93810EFD3
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:56:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6BF9A436A9;
- Mon,  7 Dec 2026 14:55:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18B11F00A13;
- Mon,  7 Dec 2026 14:55:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AF6C660CAD;
+ Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6BB1F00A11;
+ Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796655346;
- bh=PZANtnRFKp1CGFdj56/YtcXp5TkOywnNEYdKz7Evr00=;
+ s=k20260515; t=1796655384;
+ bh=gkaBr7Q8R1yEN7cPrcNeR/Wj4MPl6LtYv+J/36OGbQc=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=bUTl/du3lBoamHMgb6jn7DnElCdWeAR2zPyYHnkybPjRfYX6s1Qg943zkssWHRB1o
- 15MXWpjPoH0JBKSTbyg57UVAJ4tvniyFTPfPjHhRv6gLZ/BejMHJU8FHtkH5KubFZv
- nbFyxGgTXTVsXVo+vQoxWKp1q5W1cXnw9hEMEgy9srpkyJIFive0U9UHfJ0PLom8TY
- MajOiDOPAXyE6DfcpRShF7o+0Q1lY+P4B9yC4U2Z4UA4vcFzvyhKb2PsL1CvndgJpv
- qNVEqLu4vR9VpH5R5eYiGf1tf9lMMBoyTPaU2k8rCnYYsk4y3amEbFkU1pynYOIXCN
- KJ9ly5G7j2q7w==
-Date: Mon, 7 Dec 2026 08:55:44 -0600
+ b=VXrd1y0jSEv3zPGAKKe0OSnvc4QGN191QiF/faRfBMlYpdV8vU4YrkOk4VdzKjd2h
+ 88fj+iJoEDmDDxk0XSZPWqtiiM1AfAVd/3kfHBQf2AloVhSx/nP5evQycXv+EnFX1T
+ C2kWUln3pG5Gjp4dceiFuWwwHcpWi0ZYl4XmdVfN3DRySzGNPTn66lnCivGwK0epkl
+ 3RBwaMgNWed2vglJ1WJmeehiT7ciQixznJNEy5emum04miuNPWfeduvqE8yPVX/SJ/
+ Hw9+YsV+QFWCSJWWCCgCzIu5Fb/X5I8OcqtNHMeFwbYDA6TvXI0M+Y0VT69umt0Efy
+ Jr9zYbGHl3OKQ==
+Date: Mon, 7 Dec 2026 08:56:22 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: Helge Deller <deller@gmx.de>, Kevin Hilman <khilman@baylibre.com>,
- Aaro Koskinen <aaro.koskinen@iki.fi>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>,
- kernel@pyra-handheld.com, Maxime Ripard <mripard@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Peter Ujfalusi <peter.ujfalusi@gmail.com>,
- Roger Quadros <rogerq@kernel.org>, Mark Brown <broonie@kernel.org>,
- Andreas Kemnade <andreas@kemnade.info>, linux-gpio@vger.kernel.org,
- Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Thomas Zimmermann <tzimmermann@suse.de>,
- linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Daniel Thompson <danielt@kernel.org>, linux-fbdev@vger.kernel.org,
- linux-sound@vger.kernel.org, linux-pwm@vger.kernel.org,
- letux-kernel@openphoenux.org, Takashi Iwai <tiwai@suse.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Linus Walleij <linus.walleij@linaro.org>, devicetree@vger.kernel.org,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Russell King <linux@armlinux.org.uk>, Conor Dooley <conor+dt@kernel.org>,
+Cc: linux-leds@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Takashi Iwai <tiwai@suse.com>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Helge Deller <deller@gmx.de>,
  Jarkko Nikula <jarkko.nikula@bitmer.com>,
- Bartosz Golaszewski <brgl@kernel.org>,
+ Roger Quadros <rogerq@kernel.org>, Maxime Ripard <mripard@kernel.org>,
+ Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+ letux-kernel@openphoenux.org, Andreas Kemnade <andreas@kemnade.info>,
+ Aaro Koskinen <aaro.koskinen@iki.fi>, linux-pwm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-omap@vger.kernel.org,
+ kernel@pyra-handheld.com, linux-arm-kernel@lists.infradead.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Linus Walleij <linus.walleij@linaro.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ Daniel Thompson <danielt@kernel.org>, linux-sound@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ David Airlie <airlied@gmail.com>,
  Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
- linux-leds@vger.kernel.org, linux-omap@vger.kernel.org,
- Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 01/20] dt-bindings: gpio: twl4030: Document REGEN GPIO
-Message-ID: <179665534373.4056047.4108367585040750676.robh@kernel.org>
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Simona Vetter <simona@ffwll.ch>, linux-fbdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>,
+ Jingoo Han <jingoohan1@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+ Tony Lindgren <tony@atomide.com>, linux-gpio@vger.kernel.org,
+ Peter Ujfalusi <peter.ujfalusi@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v2 04/20] dt-bindings: sound: pcm1754: Describe PCM1773
+Message-ID: <179665538211.4057124.15037905143912863929.robh@kernel.org>
 References: <cover.1795505160.git.hns@goldelico.com>
- <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
+ <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
+In-Reply-To: <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,29 +83,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 24 Nov 2026 08:25:41 +0100, H. Nikolaus Schaller wrote:
-> Document the optional ti,use-regen property for the TWL4030 GPIO
-> controller. It exposes the REGEN power-management output through the
-> GPIO controller so that device tree consumers can control it using a
-> GPIO specifier.
+On Tue, 24 Nov 2026 08:25:44 +0100, H. Nikolaus Schaller wrote:
+> Extend the PCM1754 device tree binding to describe the related
+> PCM1773 stereo DAC.
 > 
-> The property is opt-in to preserve the existing GPIO numbering for
-> systems that do not use REGEN as a GPIO.
+> Add the ti,pcm1773 compatible string and an optional enable-gpios
+> property for the PCM1773 power-down input. The format-gpios property
+> selects the hardware audio format.
 > 
 > Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 > ---
 > 
 > Notes:
 >     Changes against V1:
->     - Replaces the former REGEN regulator binding following Mark Brown's
->       recommendation to model the control signal as a GPIO and
->       Krzysztof Kozlowski's binding review.
->     - Expand the binding commit message to explain why REGEN exposure is
->       opt-in and how consumers use it.
+>     - The standalone PCM1773 binding from V1 was replaced by an
+>       extension of the existing PCM1754 binding. Address Krzysztof
+>       Kozlowski's request to use current bindings and validate the
+>       schema, as well as the DT validation failures reported by
+>       Rob Herring's bot.
+>     - Add the rationale for the compatible and optional enable GPIO to
+>       the commit message.
 >     - Commit-message review assisted by ChatGPT.
 > 
->  Documentation/devicetree/bindings/gpio/ti,twl4030-gpio.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
+>  .../devicetree/bindings/sound/ti,pcm1754.yaml          | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
