@@ -2,44 +2,134 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87CF606A324
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56696606A332
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 05:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIGYKPEG
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lrpzoYyp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4543910E96D;
-	Mon,  7 Dec 2026 05:26:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E6FFD10EA51
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 05:26:12 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5D46A60E46;
- Mon,  7 Dec 2026 05:26:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50AC1F00936;
- Mon,  7 Dec 2026 05:26:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796621172;
- bh=zAFWt3ejxsvxFTSVZkGukvUYIZeOELtMKXVBubr0Hn0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=HIGYKPEGnxl4ka24hv6GQMF3sil/hJK4Q/8NJC/p774L6ssq5uQH35hKjRlofXCp9
- YCQBQEykKgBs+A2OGh0PE1oGZw4Hf2AF0N8jCDFKMqXp0Z9TdATrbnk11BxFOBLn0g
- 1WX5kx1uiAc0m9D64jVhurq0OL7rhZq0M+nd1E2EU6qtEHPKdxpMkoS1V+xzqm2Fcp
- B2KPXoq61agZk3x6tYRbB8kPehMfVX6mKb5QURW1XStV+4xl8/1Ys+YFACI/MrnLDQ
- NVZL0U4ZZVVZllul9omjXgrJgqso1WK9psSGD4FqL1c1bztFq3eflg050ZHE0XMifk
- lDstNoFONBj7w==
-Message-ID: <sashiko-outbox-253356@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7F87310E9D5;
+	Mon,  7 Dec 2026 05:29:42 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013042.outbound.protection.outlook.com
+ [40.93.196.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ADA6110E9D5;
+ Mon,  7 Dec 2026 05:29:36 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JqQpKkMUpnlwiRqckA5MMRNpYT84C7g9wJQupTOqu5JA2kBCPBSYpJ7WVqwLXc0bjuNFLBe2IftRJ/7z2jLzqYlPxNCC27ZxexzdV0sOhzjphvKjv5g6iyysprVZOH8eKU9QyZDrGhE++QJn6ravB6GIastdFvn5dY6zdADYeTolza9wGuqN1YjQW7G/bXEEnwR8xJ4/FCcI5WXhaVEATc6hLv/DzXApO3GM86ogVEwkjv4dGGyzN8zjj90IiV3e7RMNv4YKvk024yX08Mvr3szIk7zVpeop1rvV4E7hgnmAc2vjghj1IbB7DbT2p/byYIM6pnm6SUJlf/FloPDQVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i0RVpk0YU8HV3rBX6ad79DiKYv3fo8BescszhWCxpZs=;
+ b=jJuJrw7j7XiL8MGKOU9970AVAIPHikmtWokfyDSmSAAD0i9HyHYjGGMP9kR2RLR9U3X4M21k2J2QvmOuap4AmfT1s608aAmhViqMjs5z37ALBvdvj+ETGnZv/WpTVEMi2haj2g9jjRmJv0+V0yQighraKnbigIJ76dzMvGnWCm3zhghWgj20YRXzp38odxomTnRuEXXX0Kksxb/X01dwnW1g2VKt8u58RAQ4IDNXHPT8s/uqnxCL0XCzS7OTtC31pi9OaHwEn4+sTLFRDMtoy7cBxm1lzCkdEkL9AnpsAIN81ae3Agsy3AlUKYhrP0iiuklxCft7KMLPI7UiOkfAtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i0RVpk0YU8HV3rBX6ad79DiKYv3fo8BescszhWCxpZs=;
+ b=lrpzoYypKBs6xWwOkUKwhbVIs3pNZ42xp2Aq29SDxEfAIleIiwSGWY5vM37cwoEDF/T3gVErjCYPfNJNw1MsT/X3/m6sqKLkRDHD1fkWahkvPk9ffyHwPEgWyG04GSHjVx0hehp5UkG7j2//crn0cw+WaV2jjNlljM91tSteg9ZQk7S4PZd6pDneWRVKlgj/hvWHPzoEBwzm6anw5ZmzSy/rqIw/xllCVazu5YSpSsDWTAbEYr42WcJCVpgXtAUkwO4OLAnj74xok7XHkkogLy2BPshka1Ltx/NgXlpuMMeMhRGb0+RqoSXb3fDlliKjW4FVuaZqe1V9fzKU+p14Dg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ DS2PR12MB9637.namprd12.prod.outlook.com (2603:10b6:8:27b::15) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.13; Mon, 7 Dec 2026 05:29:30 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 05:29:30 +0000
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:26:11 +0000
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 14:29:26 +0900
+Message-Id: <DNE94DDQMTCC.AN7CTITP65WM@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boot: ignore events that are
+ not load-and-execute
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
+ <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
+ <20261204-r000-followups-v1-5-17164ae87e31@nvidia.com>
+In-Reply-To: <20261204-r000-followups-v1-5-17164ae87e31@nvidia.com>
+X-ClientProxiedBy: TY4P286CA0078.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:36d::19) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DS2PR12MB9637:EE_
+X-MS-Office365-Filtering-Correlation-Id: 55ae87cd-8c38-4ed1-1054-08df54231140
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|7416014|376014|10070799003|23010399003|10067099003|56012099006|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|22082099003|18002099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: lqi2bHnPWFvMTFk++vPfh86scTSeEbaHvYIZeYnkKNXJtcL1zCcwwTb6NeW/1gcULadtSwUUYxagI/NdZMt8zo+4rHkVBGTmOmUjq/tUzkUKZfGL2Wm0qeXmyorlY0d5ampxoeoloSwE+zYTjEoYhcOWNXQ9NAYXChNTfBXoa94hgmRIOt2WjHre2ELyNb1ERFsG4lfxpk8J/7VhhZIn/9O6EpBcilkrgZ/2db8ZrtX1AFWSXTD1shRt00Upo3QlZEDhDtqSVpT7vl+gmOh6ad6f2LUj9MD34hs60bOVk4d2V8+3YRGQy8kCikjMZ5fJPGeSfaTp9nro7kg8HXVORUESOO03oIlJbPFET+y6fwOixRrdzbTEHrxlcyIQau25ZKvr9QkMG3fiv0QDjoG0S0f0HPUugm27Ooduc7nkxIKP20HOpCE0ZE1aCwvdW9qTGWoTvr8xQCoSLSHecQ6GkvwHM/PnragHm76tBQIRmIFP6qaqkFYUvVXIyOlfdhwPLrAoPKKbcrLXXs8pk0+eDUyPEIljO7HFNriDh7faYwQzKoBQFH9cuka4lPYzno+PIqD7hdrUJkmWeUL4hC92fVuOd77WZ21emFhuP4LmhzdG5a7ZmkbOPHI9RZ8ZlmmRoK1TLk28Xisay2jXU2TJ/skWc7abBlCE7xAx/MaDuVU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB6413.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(7416014)(376014)(10070799003)(23010399003)(10067099003)(56012099006)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2lYcVZTWjBxT2hUUjdxVSsybUtWUDRwSGoxNS9vQ3QrTDRIaEsva0VDbnNa?=
+ =?utf-8?B?Y0E0bnlmdldoVGtsU3J4QkJ1ZFJhcVNDYU0vbEcwaDFmMFlRc0NhN05udHZV?=
+ =?utf-8?B?eUxJTitSRE9ZUTNRR2sxa3dsdVFBRHdVSHZVSzl3aHhRTndUWiswemd3OTh2?=
+ =?utf-8?B?YmJXR2ZxeWRuSGp5Y2QydnB1dWs1dDZ2cm9VVXg4L2hQRlFHZU1EaUkxK1Nl?=
+ =?utf-8?B?WE8va1JzbVgzaHI5V0NzMUhmemwyZDdvaStnS1kwVHVSMVgvMjVSMnVmK2RO?=
+ =?utf-8?B?ZW4za1Z6WC9lbDBDaXBELytGN29hSmZabklMdTBmMTZFNVdlZDJnV2pkN2ZG?=
+ =?utf-8?B?aldQWG4ydDUrRWlvYlhmYlkxQTBlZ0lUTnFQUkg5MHk1d0pTY3UrRHBmNHBo?=
+ =?utf-8?B?cWt3Nlg3NWdtY1NoZWVnK3JGRkoxUlRUQTNDYndtZEVDd2cvOUk5UWxyMzk2?=
+ =?utf-8?B?emZwNTM0c0hxbm1FZVhwazlUSFhIY0JjZml3b3pzbGx2aHcwSW82b3ZyTEJJ?=
+ =?utf-8?B?QmllQUphVlk2SWRUR3UwUnJ5MzNtcVRlaUNyQXdsTzcwcWN5QkppOXlwN2E5?=
+ =?utf-8?B?aTdpM0FHZitoZFNHeUtJV01UeTlLdUgyQml6QVVZeXJwTW1oL2t3dDhBdm9r?=
+ =?utf-8?B?ajc1dk05YVNkaE9Ha3dRZGpHWFJjWDVTNlF1SGJBbkl0SlU4cVlXckx5eUxu?=
+ =?utf-8?B?TEVZNDJHUnY5YVo1aldqQzViUHVFY1l6bUo5aEx3WkM4WUZwZWp0WWcxVThI?=
+ =?utf-8?B?Z1E0Wi8vdWZOdGp4eG0wQUhZbjQyNU5VMi9PZlJjREdDWFFwa2huWHU2QnBz?=
+ =?utf-8?B?cW0ybitzRVk0L2ZQbncxUnZMQzZEZGZxdFZEU2VlVlB1SUI5eVUzS1BJSFVv?=
+ =?utf-8?B?YTFNY2ZrNTgrUUUwMzYreDFkZ1JibTU2RE1McFdpTlRzYUIyWGFCVTVlNWN1?=
+ =?utf-8?B?dWFUWk1mbjU4aWZIVmk1K2pkUzdqWlNSVHlzTWZhOFA1aXNOaEo5MytKVEh5?=
+ =?utf-8?B?YUl3ckxMYktiZkhkWW9rc1FmWWhNMjJHbWRLZTY4Mmg4cnlUWjRnZldqTmta?=
+ =?utf-8?B?T0NsT0Z0SFkyVDV5TTRLU1RxOVFyV1VpeU9RRERtREdzS0FzU3kwM0tSbEx1?=
+ =?utf-8?B?L2hHU0twM2IvUGJDWG5KdUd6YUpRT2lSQU84N3RVM29LMGQzcWNGZ1NIWlBN?=
+ =?utf-8?B?UmFucWx4Y2VuQnJIYnR6SThoaGxPdUdSWnpFUUxoTCtyMFpES3ZHaC9mRFVY?=
+ =?utf-8?B?RVdyaHFLTGcyL3JhbEpuSDNoNGMxL3Y2eU1iUUtvOGhiT1plRHVJeEJ6UW4r?=
+ =?utf-8?B?RzNQcmhLNmxJY2dMdGREZU5jQ3NyRUVJck4rMjk5cCtKRVd4UWdKRFJVYkNE?=
+ =?utf-8?B?UlZvaU9EamNjTzNjcXArS1Q4ZlU2NE5OblBoZDdlazRHR2NrbVdxdkxNcDhH?=
+ =?utf-8?B?R0VZM3d5R2U5OTNDbk1ydFZoR2kvMm9KRUhlcy9VbXFzMHBvQUVWN1NBenVC?=
+ =?utf-8?B?L0djVXVGalRZMlhMT3laRXkzVHRYKzNaMGEzcVpJS1hvNS9vUmhnNGxDUURD?=
+ =?utf-8?B?L1l1aC9icmJoUUdadFZycVlNNXlqSjRLeDgyTzBMVjlTL3dDZHVWcUFRd25S?=
+ =?utf-8?B?SUxreCs0c3hNY3BSQjVLbmJCdFBLTHh3ZC92Vk1BcFpRcU8zYlpGRkJ6b1Jz?=
+ =?utf-8?B?Ujd6MDFvOURDdkJ3bG1RaUhkaXJiZDh0d2QrS0laNXN1dWx0Q0VNeGh4RWJB?=
+ =?utf-8?B?TDNoZDJKZGdxdEZybzh0MHI3TnF0ZWxXSmRMOW50dk95MVFUWUpsM3RmQldV?=
+ =?utf-8?B?UmJJdXI5MDkxRHhMR0NrMjhYODl1ZzFTYzF6VEROQnVwSXllYmIwSkk1ZG5q?=
+ =?utf-8?B?eG11UTBSOUdqSmt5NUpnWG9iY2dLb3hIMXVWNGhSUXdvZGp1UTNmVzJtQ0dL?=
+ =?utf-8?B?aFpzOGFLcFVObmZOY1QvTmF6OWdGaHRad0FVMGRrVGFIcnFBNk5rbXJpTmV3?=
+ =?utf-8?B?b1RHQ2ZjT3BqQ3FvZFZKd2t4bXZLVW1DTDNYMmxlN3Jtc1F3ekNyMmhtNC9k?=
+ =?utf-8?B?Q0ZkSjRnV25ZOGxKdnd2VElGMlNPNkQrcDJXT2RnNmNHYjZGQzBWU0JmaG1O?=
+ =?utf-8?B?RnRLMDNsMjdOOC9jak9hQTJXUVVOL2hQbHZWQ3RGUFZ4d1NaRGlBUHpnYzFl?=
+ =?utf-8?B?VlYzUm11L2VJTk9OeUhDNGt5WmFYV0pTR0l3VUVkWktVMU1qMEs0TzhBeVlG?=
+ =?utf-8?B?K1dXOWRPS3dFZC9NeFRhbHVTOXlReHMxRmVhMGJiaWRrV2Nkb3JlSXBTT0sw?=
+ =?utf-8?B?T29RRVg2TDQ5cDRZN0tDQ1Z2UVVhKzRjR2lzV0R2R1VPN0hTNGQyT1o0cDNP?=
+ =?utf-8?Q?WFcqys+C6VY/83qfLqMEwLNoQ1oh/gU69kq+8YfpRB3Lc?=
+X-MS-Exchange-AntiSpam-MessageData-1: teWRk9Itg10J8w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55ae87cd-8c38-4ed1-1054-08df54231140
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:29:30.2147 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SqGwOJIprbpaRvnbhlCPAdaCfhWQYwDnlt/W4zjhR/5PePuxvr5KQcQEfF8CJzH25I7IKJglIMenBGAEB8fb/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9637
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,312 +140,55 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/msm/hdmi: phy_iface_clk rate conflicts with read-only Eliza
-  divider
-- [Medium] drm/msm/hdmi: mishandled negative dev_pm_opp_get_opp_count()
-  return
-- [Medium] drm/msm/hdmi: unlocked hdmi->power_on read and PHY/clk race
-  in mode check
-- [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
-  false
-- [Medium] drm/msm/hdmi: OPP vote leaked on clk_prepare_enable() failure
-- [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
-  atomic_post_disable()
-- [Low] drm/msm/hdmi: incomplete commit message and mixed DPU1/HDMI
-  changes
-- [Low] drm/msm/hdmi: unused pll field added to struct hdmi_phy
---
-
-commit 7886b0a3eb76d2c7e6a5e1e06ef1bf4a45eae667
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-> drm/msm/hdmi: Add HDMI for Eliza SoC
+On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
+> Every GMC event received while waiting for the GSP_INIT reply currently
+> goes to the load-and-execute dispatcher, which rejects anything else
+> with EINVAL. An unrelated event thus fails the boot, where OpenRM
+> carries on.
 >
-> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
-> additional INTR registers.  The device clocks look different comparing
-> to last variant of HDMI from MSM8998.
+> Rename the dispatcher to try_handle_load_exec_event() and return None on
+> unrelated events so boot() logs and ignores them instead. A failing
+> load-and-execute handler remains fatal, as it leaves the GSP halted.
 >
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/boot.rs      |  6 +++++-
+>  drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  2 +-
+>  drivers/gpu/nova-core/gsp/load_exec.rs | 20 +++++++++-----------
+>  3 files changed, 15 insertions(+), 13 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index 763dbe1f8fdb..1f5a6682b768 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+> @@ -92,7 +92,11 @@ pub(crate) fn boot(
+>          let static_info =3D self
+>              .cmdq
+>              .send_gmc_command(GspInit::new(pdev, chipset, ctx.vgpu.state=
+())?, |event| {
+> -                ctx.handle_load_exec_event(libos_dma_address, bootloader=
+_app_version, event)
+> +                ctx.try_handle_load_exec_event(libos_dma_address, bootlo=
+ader_app_version, event)
+> +                    .unwrap_or_else(|| {
+> +                        event.log(dev);
+> +                        Ok(())
+> +                    })
 
-[Severity: Low]
-This commit message doesn't mention the rework of
-msm_hdmi_bridge_tmds_char_rate_valid() (adding OPP ceiling checks, a
-600 MHz pixel clock cap, power_on gating around clk_round_rate(), and
-+/-1 Hz rate tolerance) or the new pll field in struct hdmi_phy.  It
-also mixes DPU1 catalog/interrupt changes with HDMI TX driver changes,
-which makes the patch harder to bisect and review; splitting the DPU1
-and HDMI parts and documenting the mode-validation changes would help.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.h b/drivers/gpu/drm/msm/hdmi/h=
-dmi.h
-> index 306b988bca727..2fa9bec455b42 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi.h
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi.h
-
-[ ... ]
-
-> @@ -171,6 +174,7 @@ struct hdmi_phy {
->  	struct platform_device *pdev;
->  	void __iomem *mmio;
->  	struct hdmi_phy_cfg *cfg;
-> +	void *pll;
->  	const struct hdmi_phy_funcs *funcs;
->  	struct regulator_bulk_data *regs;
->  	struct clk **clks;
-
-[Severity: Low]
-Is this pll field needed?  Nothing uses it in this commit, and across
-the rest of the series commit "drm/msm/hdmi_phy_eliza: Add support for
-Synopsys-based HDMI phy on Eliza" only assigns phy->pll =3D pll in
-msm_hdmi_pll_eliza_init() without ever reading it.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm=
-/hdmi/hdmi_bridge.c
-> index 655ca0598eea9..e3dae928b9555 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-
-[ ... ]
-
-> @@ -29,18 +41,39 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *br=
-idge)
->  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
->  	int ret;
-> =20
-> +	msm_hdmi_clk_reparent(hdmi);
->  	if (hdmi->extp_clk) {
-> +		/*
-> +		 * Set rate to hdmi->pixclock: PCLK_CLK_SRC and PCLK_CLK
-> +		 * Set rate to hdmi->pixclock/2: INTF_CLK and PCLK_DIV_CLK_SRC
-> +		 * Set rate to hdmi->pixclock: HDMI PHY PLL
-> +		 */
->  		DBG("pixclock: %lu", hdmi->pixclock);
-> =20
->  		ret =3D dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->  		if (ret)
->  			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
-> =20
-> +		ret =3D clk_set_rate(hdmi->pixel_src_clk, hdmi->pixclock);
-> +		if (ret)
-> +			DRM_DEV_ERROR(dev->dev, "failed to set pixel src clk rate: %d\n", ret=
-);
-> +
-> +		ret =3D clk_set_rate(hdmi->phy_iface_clk, hdmi->pixclock / 2);
-> +		if (ret)
-> +			DRM_DEV_ERROR(dev->dev, "failed to set pixel iface clk rate: %d\n", r=
-et);
-
-[Severity: High]
-Can clk_set_rate(hdmi->phy_iface_clk, hdmi->pixclock / 2) actually
-program the divide-by-2 divider on Eliza without clobbering
-pixel_src_clk and the HDMI PHY PLL?
-
-On Eliza, phy_iface is DISP_CC_MDSS_HDMI_INTF_CLK, whose parent
-disp_cc_mdss_hdmi_pclk_div_clk_src is registered read-only with
-CLK_SET_RATE_PARENT:
-
-drivers/clk/qcom/dispcc-eliza.c:disp_cc_mdss_hdmi_pclk_div_clk_src {
-	...
-	.clkr.hw.init =3D &(const struct clk_init_data) {
-		.name =3D "disp_cc_mdss_hdmi_pclk_div_clk_src",
-		.parent_hws =3D (const struct clk_hw*[]) {
-			&disp_cc_mdss_hdmi_pclk_clk_src.clkr.hw,
-		},
-		.num_parents =3D 1,
-		.flags =3D CLK_SET_RATE_PARENT,
-		.ops =3D &clk_regmap_div_ro_ops,
-	},
-};
-
-Because clk_regmap_div_ro_ops has no .set_rate callback,
-divider_ro_determine_rate() propagates (pixclock / 2) * current_div up
-to disp_cc_mdss_hdmi_pclk_clk_src and mdss_hdmi_phy instead of updating
-the divider.  If the divider register is at its reset value of 0
-(div =3D 1), this halves pixel_src_clk, extp_clk, and the PLL rate on
-every modeset; even if pre-set to div =3D 2, odd pixel clock rates are
-truncated and re-program the parent RCG and PLL.
-
->  		ret =3D clk_prepare_enable(hdmi->extp_clk);
->  		if (ret) {
->  			DRM_DEV_ERROR(dev->dev, "failed to enable extp clk: %d\n", ret);
->  			return ret;
->  		}
-> +
-> +		ret =3D clk_prepare_enable(hdmi->phy_iface_clk);
-> +		if (ret) {
-> +			DRM_DEV_ERROR(dev->dev, "failed to enable phy iface clk: %d\n", ret);
-> +			clk_disable_unprepare(hdmi->extp_clk);
-> +			return ret;
-> +		}
->  	}
-
-[Severity: Medium]
-Do these error paths leak the OPP vote acquired by dev_pm_opp_set_rate()
-above?
-
-If clk_prepare_enable() fails for extp_clk or phy_iface_clk,
-msm_hdmi_clk_prepare() returns without calling
-dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL), and its caller
-msm_hdmi_bridge_atomic_pre_enable() unwinds via err_clk_prepare without
-clearing the OPP vote either, leaving the performance-state vote pinned.
-
-> @@ -65,6 +98,7 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *b=
-ridge)
->  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
-> =20
->  	if (hdmi->extp_clk) {
-> +		clk_disable_unprepare(hdmi->phy_iface_clk);
->  		clk_disable_unprepare(hdmi->extp_clk);
->  		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
->  	}
-
-[Severity: Medium]
-Can msm_hdmi_bridge_atomic_post_disable() call clk_disable_unprepare()
-on clocks that were never enabled?
-
-Because atomic_pre_enable returns void, if
-msm_hdmi_bridge_atomic_pre_enable() fails early in
-msm_hdmi_phy_resource_enable(), msm_hdmi_power_on(), or
-msm_hdmi_clk_prepare(), DRM still calls
-msm_hdmi_bridge_atomic_post_disable() on disable.  There,
-msm_hdmi_phy_powerdown(), msm_hdmi_clk_unprepare(), and
-msm_hdmi_phy_deinit() run before the if (hdmi->power_on) guard, causing
-CCF enable/prepare count underflow warnings on phy_iface_clk and
-extp_clk and running PHY teardown while PHY resources are off.
-
-> @@ -467,21 +501,60 @@ static enum drm_mode_status msm_hdmi_bridge_tmds_ch=
-ar_rate_valid(const struct dr
->  	 * mdp4/dtv stuff where pixel clk is assigned to mdp/encoder
->  	 * instead):
->  	 */
-> -	if (kms->funcs->round_pixclk)
-> +	if (kms->funcs->round_pixclk) {
->  		actual =3D kms->funcs->round_pixclk(kms,
->  						  tmds_rate,
->  						  hdmi_bridge->hdmi->encoder);
-> -	else if (hdmi->extp_clk)
-> -		actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> -	else
-> -		actual =3D tmds_rate;
-> +		DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
-> +
-> +		if (actual !=3D tmds_rate)
-> +			return MODE_CLOCK_RANGE;
-> +		return MODE_OK;
-> +	} else if (!dev_pm_opp_get_opp_count(&hdmi->pdev->dev)) {
-> +		if (hdmi->extp_clk)
-> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +		else
-> +			actual =3D tmds_rate;
-> +
-> +		if (actual !=3D tmds_rate)
-> +			return MODE_CLOCK_RANGE;
-> +		return MODE_OK;
-> +	} else {
-> +		struct dev_pm_opp *opp;
-> +		unsigned long pclk_rate =3D tmds_rate;
-> +
-> +		if (mode->clock > 600000)
-> +			return MODE_CLOCK_HIGH;
-> +
-> +		opp =3D dev_pm_opp_find_freq_ceil(&hdmi->pdev->dev, &pclk_rate);
-> +		if (!IS_ERR(opp)) {
-> +			dev_pm_opp_put(opp);
-> +		} else if (PTR_ERR(opp) =3D=3D -ERANGE) {
-> +			/*
-> +			 * An empty table is created by devm_pm_opp_set_clkname() even
-> +			 * if there is none. Thus find_freq_ceil will still return
-> +			 * -ERANGE in such case.
-> +			 */
-> +			return MODE_CLOCK_RANGE;
-> +		} else {
-> +			return MODE_ERROR;
-> +		}
-
-[Severity: Medium]
-Should this check dev_pm_opp_get_opp_count(&hdmi->pdev->dev) <=3D 0
-instead of !dev_pm_opp_get_opp_count(&hdmi->pdev->dev)?
-
-When no OPP table is attached to &hdmi->pdev->dev (for example when
-optional extp_clk is absent and DT has no OPP table),
-dev_pm_opp_get_opp_count() returns -ENODEV.  Negating -ENODEV is false,
-so execution skips the fallback branch and enters the OPP lookup else
-branch, where dev_pm_opp_find_freq_ceil() returns ERR_PTR(-ENODEV) and
-rejects every display mode with MODE_ERROR.  The comment about an empty
-table returning -ERANGE in the else branch is also stale, since a zero
-count is already handled above.
-
-> -	DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
-> +		/*
-> +		 * Don't round rate when pixclock is not properly parented or
-> +		 * PHY block is off, because it would return useless rate.
-> +		 */
-> +		if (hdmi->power_on && hdmi->extp_clk)
-> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +		else
-> +			actual =3D tmds_rate;
-> =20
-> -	if (actual !=3D tmds_rate)
-> -		return MODE_CLOCK_RANGE;
-> +		/* 174499999 Hz for 174500000 Hz is fine */
-> +		if ((actual >=3D tmds_rate - 1) && (actual <=3D tmds_rate + 1))
-> +			return MODE_OK;
-> =20
-> -	return 0;
-> +		return MODE_CLOCK_RANGE;
-> +	}
-
-[Severity: Medium]
-Can reading hdmi->power_on without hdmi->state_mutex race with bridge
-enable and disable?
-
-struct hdmi documents hdmi->state_mutex as protecting hdmi->power_on,
-and non-blocking commit workers run atomic_pre_enable/post_disable
-concurrently with connector mode probing or atomic check:
-
-CPU0 (mode probe / atomic check)      CPU1 (commit work)
-msm_hdmi_bridge_tmds_char_rate_valid  msm_hdmi_bridge_atomic_pre_enable()
-                                        mutex_lock(&hdmi->state_mutex)
-                                        hdmi->power_on =3D true
-                                        mutex_unlock(&hdmi->state_mutex)
-  if (hdmi->power_on && extp_clk)
-    clk_round_rate(extp_clk, ...)     <-- PHY uninit, clk unparented
-                                        msm_hdmi_phy_init()
-                                        msm_hdmi_clk_prepare()
-                                          msm_hdmi_clk_reparent()
-
-Similarly, msm_hdmi_bridge_atomic_post_disable() powers down and
-deinitializes the PHY and unprepares clocks before clearing
-hdmi->power_on, so an unlocked reader can still call clk_round_rate()
-after teardown and spuriously reject valid modes with MODE_CLOCK_RANGE.
-
-[Severity: Medium]
-Does gating clk_round_rate() on hdmi->power_on skip pixel clock
-validation on initial mode probing and initial modesets?
-
-During initial connector probing and initial modeset atomic_check()
-(before atomic_pre_enable() runs), hdmi->power_on is false, so this
-branch forces actual =3D tmds_rate and returns MODE_OK for any rate up to
-the ceiling OPP frequency.  On Eliza, hdmi_eliza_pll_determine_rate()
-enforces a 25 MHz minimum purely in software and
-disp_cc_mdss_hdmi_pclk_clk_src has fractional divider constraints, so
-unsynthesizable modes are accepted while HDMI is off and then fail clock
-setup or get rejected once HDMI is powered on.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-drm-msm-hd=
-mi-eliza-v2-0-844fad3d958d@oss.qualcomm.com?part=3D5
+What if we just call event.log() in `await_gmc_reply` before calling
+`on_event`? Then we don't need to handle this here, we don't need to
+widen visibility of `log` and we don't need to make
+`handle_load_exec_event` return Option (just have it return Ok(()) for
+unrelated events). Because `log` only logs for weird/error states like
+unmatched response / unknown id. If we can maintain the invariant that
+it's ok to call `log` on correct messages and that it won't print
+anything in that case, then I think it's simpler this way.
