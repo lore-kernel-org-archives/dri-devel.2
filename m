@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1BC606A31C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0867606A697
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwPFN0nI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FO0qRY12
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77F2810F688;
-	Mon,  7 Dec 2026 21:16:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1CF9910F69D;
+	Mon,  7 Dec 2026 21:26:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8700610F688
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:16:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C18410F69D
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:26:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3BBFF411F6;
- Mon,  7 Dec 2026 21:16:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047421F00936;
- Mon,  7 Dec 2026 21:16:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B048245465;
+ Mon,  7 Dec 2026 21:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F181F01559;
+ Mon,  7 Dec 2026 21:26:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796678208;
- bh=UPQ3IH3Px2H5iArrhPFe3tj18jjzlBB/rG77UCexYa0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jwPFN0nI01SUa0JJ9wCuoZE0YkQOY38zZnFAVRmINRmup0gdxjOeWkw/sYS0abXU2
- TCsCn+gqnjq72Uh7hIPZGC6O4nrEs52pbV82FaCOxHNh00l4TB/ZOxxMa7k6gTBu/D
- ExUnSdfIxk3ZpuU2cYjyWgiVjEyP5J9g8lmokKk+aMBx4rykdHT8+FfCN4cOs9IO0q
- CcXdL6nu5r9tMym/IGBm2xeo62QvCnsXgVMLy2dJ70sLxuW/CfYyTHTHtQHKqvzEjR
- E1OCq82+2qy2dH5T3Kr+/HUJ30jzY9Wwgw4RdAFJiidqbY2JtOd6NtGPOloQjR683O
- /3MjYcYZE6tig==
-Message-ID: <sashiko-outbox-255142@kernel.org>
+ s=k20260515; t=1796678809;
+ bh=1bXtMqRBzq3pMT/DTlOIStZVFCJVfEobDeP1+bs/lKc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=FO0qRY12G51eWqjOl0yUzL9SAWBfC0VLh/J2hYx7L3xPZWVOf0BW5dDJgoasDeXqK
+ byhtjXHed36jWTRjitOQQjy4GFl/4iQoAmADRg0slZZlAqfZEPgZR7amfRS73tuQau
+ w05Zn2OoaMIVlYhpCLCBBCO/Ne8nRfysej/Ybv+tDBVj6Cmbsfa/U76cFqIIlPaXAu
+ tMY7WIolhPnmLlYaT+MGoqlndF5/eIc71RqBDZWhpcwZM1OcBa4Mxh84SHvb4k9tZY
+ uXi18OCLYfTRHh7jJUscZAyk9zQZ3rLMMX5UyoTQxoUibnGcYvUyFmieumpgagR1nN
+ rbtSxeg9N1FHw==
+Message-ID: <sashiko-outbox-255159@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 31/33] iommu/io-pgtable-arm-v7s: remove deprecated
- iova_to_phys wrapper
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-32-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-32-guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH v14 2/2] drm/nouveau/dispnv50: read back hardware mode
+ timings on probe
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261207195943.6803-3-muniquefeitoz4@gmail.com>
+References: <20261207185448.18860-1-muniquefeitoz4@gmail.com>
+ <20261207195943.6803-1-muniquefeitoz4@gmail.com>
+ <20261207195943.6803-3-muniquefeitoz4@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:16:47 +0000
+Date: Mon, 07 Dec 2026 21:26:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,70 +54,68 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] iommu/arm-v7s: wraparound and truncation in
-  arm_v7s_iova_to_phys_length()
+- [Low] drm/nouveau: commit message omits probe core-channel seeding and
+  NVKM DP/LVDS skip
 --
 
-commit 77ad05034f3a4068258830f5f52d0707fecbd21c
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 6d838261d80c2297c26a352ae014390ea73daff0
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+> drm/nouveau/dispnv50: read back hardware mode timings on probe
+>
+> When inheriting an active firmware display output in
+> nv50_display_read_hw_or_state(), reconstruct the CRTC's mode and
+> adjusted_mode from the head state reported by nvif_head_state(),
+> install mode_blob via drm_atomic_set_mode_for_crtc(), initialize the
+> timestamping constants and enable vblank handling. A commit that does
+> not modeset and runs before the first modeset therefore no longer sees
+> a zero dotclock.
+>
+> Fill in the private head atom the way nv50_head_atomic_check() would for
+> a modeset (raster timings, view, sync polarities when reported by the
+> head, OR depth and bpc), so that later commits that don't modeset don't
+> push zeroed state to the hardware. The depth is taken from the head
+> itself rather than from the connector, whose display_info and DP link
+> parameters are not valid yet this early in probe. Interlaced rasters
+> and the fixed VGA clocks are handled, and the readout is validated so
+> that the timestamping constants and the vertical blanking duration
+> cannot overflow.
+>
+> If the readout fails, warn and leave the CRTC inactive instead of
+> enabling it without a mode blob. Skip the readout when
+> armh->state.active is already set on cloned firmware heads.
+>
+> Also program HEAD_SET_HEAD_USAGE_BOUNDS for all active heads at init on
+> Volta through Ada, as is already done on Blackwell. It was only pushed
+> as part of a modeset, but with an inherited mode the first commit can
+> use the cursor or the output LUT without one.
+>
+> Fixes: 1b477f42285e ("drm/nouveau/kms: Add INHERIT ioctl to nvkm/nvif for=
+ reading IOR state")
+> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-This commit removes the arm_v7s_iova_to_phys() wrapper and its .iova_to_phys
-callback assignment from the ARM v7s io-pgtable ops, leaving
-arm_v7s_iova_to_phys_length() as the sole translation callback.
+[Severity: Low]
+Should the commit message mention two significant changes in
+nv50_display_read_hw_or_state()?
 
-> diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtabl=
-e-arm-v7s.c
-> index 00f3c8f957adf..6cd31997ac589 100644
-> --- a/drivers/iommu/io-pgtable-arm-v7s.c
-> +++ b/drivers/iommu/io-pgtable-arm-v7s.c
+First, bare-metal NVKM (!info.gsp) now skips inheriting DP and LVDS
+outputs, changing the behavior from 1b477f42285e ("drm/nouveau/kms: Add
+INHERIT ioctl to nvkm/nvif for reading IOR state"), without documenting
+the restriction or the Supervisor 1/2/3 rationale.
 
-[ ... ]
-
-> @@ -736,8 +728,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struc=
-t io_pgtable_cfg *cfg,
->  	data->iop.ops =3D (struct io_pgtable_ops) {
->  		.map_pages	=3D arm_v7s_map_pages,
->  		.unmap_pages	=3D arm_v7s_unmap_pages,
-> -		.iova_to_phys	=3D arm_v7s_iova_to_phys,
-> -		.iova_to_phys_length =3D arm_v7s_iova_to_phys_length,
-> +		.iova_to_phys_length	=3D arm_v7s_iova_to_phys_length,
-
-[Severity: Medium]
-Can arm_v7s_iova_to_phys_length() wrap or truncate *mapped_length to 0 on
-large IOVA ranges?
-
-drivers/iommu/io-pgtable-arm-v7s.c:arm_v7s_iova_to_phys_length() {
-    ...
-	if (mapped_length) {
-		size_t entry_size =3D ~mask + 1UL;
-		size_t len =3D entry_size - (iova & ~mask);
-
-		*mapped_length =3D min_t(size_t, len, last_iova - iova + 1);
-	}
-    ...
-}
-
-For a full-address-space query (such as [0, 0xffffffff] on 32-bit
-dma_addr_t, or a 4 GiB range on 32-bit size_t with 64-bit dma_addr_t),
-min_t(size_t, len, last_iova - iova + 1) wraps or truncates to 0.
-
-iommu_iova_to_phys_length() then hits WARN_ON_ONCE(!len) and returns
-PHYS_ADDR_MAX, causing callers like vfio_unmap_unpin() to skip unmapping and
-unpinning the page.
-
-Replacing this with min(len, iommu_iova_range_len(iova, last_iova)), as in
-arm_lpae_iova_to_phys_length(), avoids both wraparound and truncation.
+Second, probe now seeds the core channel assembly state by calling
+nv50_head_flush_set(), OR ctrl()/display_id(), and PUSH_KICK().  The
+message only mentions populating the private head atom so later commits
+do not push zeroed state, omitting this probe-time pushbuffer write.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D31
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195943.6803=
+-1-muniquefeitoz4@gmail.com?part=3D2
