@@ -2,42 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D6E606A321
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3275F606A326
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RECdFZBG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lude8d+n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A57A10E516;
-	Mon,  7 Dec 2026 14:16:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 80EB710E516
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:16:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8B99510F3C2;
+	Mon,  7 Dec 2026 14:17:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E779310EABB
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 14:17:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B5D9E61213;
- Mon,  7 Dec 2026 14:16:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FA231F0093B;
- Mon,  7 Dec 2026 14:16:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BB10F42AFE;
+ Mon,  7 Dec 2026 14:17:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796653023;
+ b=j6LWXMQomfeTDQxr6VjjtJmPwhXsVZvquq4f+0J+YaS0PTmYwIaaSKyKJCEuKXODIdLt
+ NO8GMqa6O+F0ScT5BHeMMt084ionGjB2FeW+anN/P9pKLGiMduUyvKMM37oXJVMtNSp6b
+ FUEYu7m0ZPvg6Kidu/oZWgFtZatemu98LTy5eXKAqyYrP/BdYE9DN6E+rz3rwzK9DKRar
+ DjYmrY49FMRMUOhBifnaFiIWQFbwiQwTes2pAtgPLHA/CkETNXQ/m2EP/hE+4mD1s42nz
+ A01aR0QOlj72ET59hySoWNMifLInQ9M80tkbdKJJ7wQyYR7ksoFYL8icnwRxRSkFvPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796653023;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=z8v2ixCn/mYRkKX+Nq+Gah/XKc9TD6fWkmXa6eDCs0s=;
+ b=U10AGLq5MeDpfbZBPqFGVb13Sd6gNnPy6OepqJEtOp0vsVX/KQJGN7Q3bMHvIMtKONGs
+ OHUOHxABvhJRDI7mOZ4Z3TucTY04YZs7bOzz6NN3w2QXbz0c7HVtNdi+OzkGtNhgseGZQ
+ KuJfDQwPxWkV7HWzEqZwOT8vPCE4jsmnz7yqQXpPx+ZYepEXLIaceJuXAFY0FiZI0c55x
+ yf1rOJwjYC3vtb/vlzoyxjUp4XvMLpWrX6HF9I8Jin1A3JKQ+2aK1J9EkcsyvbnSRtoU9
+ oX4cEr9LQkS2w0rQKqjzUg5+9E8IlEkQJ+RGoP7d9Qg7JurGY4gE3OKBx7e5bSf4nUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id F3B031F0093B;
+ Mon,  7 Dec 2026 14:17:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796653009;
- bh=E9VsyNLlhp/RZlFYzkCPjxKKaA/vDxwF3CEoYCFM03U=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=RECdFZBG6lJEei7ndXd3upvEd/7inJTj+fyYZ7f4Phpcoa/dNeGLcPdXI0RZVIjPQ
- BG9NPeu93MTvqUJiIckWh6kYL6B4pSWKpcH/E4yoK0wWeQgCvEhs15w+DhR4tpUrHs
- AFdoqAF2BUyJAh7b75vMZ0TwZ3ANsxKdie5YTQz54Fx2GSftnaLXuFnpIIZsvJjEZp
- unb/P+AiuqBv5HQOVJeN8veDk0T1zMrsVqpcKJrc8pqS85bJMGeFoKWTGli6kD/ZqR
- oVqRg9c6X26yNcaw1ZuTXTNTuLZwLatCmoeNEn9eFikLelho5B2QU086enBq3RK1Hu
- xRWSKCSBCnbfA==
-Message-ID: <sashiko-outbox-254222@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rust: drm: gem: validate the object type when looking
- up a handle
-To: "Shengqiang Zeng" <poilandgginchi@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
-References: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:16:48 +0000
+ s=k20260515; t=1796653023;
+ bh=z8v2ixCn/mYRkKX+Nq+Gah/XKc9TD6fWkmXa6eDCs0s=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=Lude8d+n5hFJRyrZ6ocZM+GSLrefWJjicM1FVLU/oKOETW7WUkitfr+62/S4fLvBH
+ XhyEQARjHMNqFHFEQYJRrYcMOIliEcUoT5h02FaAPmfqAEM46dcbHPMLRP7Ismoxe4
+ zRrK0PAHxniV0hlKq2ljzNpJnvfrCSYK9uBzIcwrU7kmIGAdouqyEeEMUp5nMbXy7k
+ JltW3/KcYwCQ4g8CDfI3mS43MUhDrqoxLt7cTalmMQzcb9fcFvJ8D5NbZyzMxtRMMa
+ oZ16oHYr+wZ02UO48584owbe0qm80C1aCW1UsE2hZyPJXvxGWDMnsiVu4Sginj7Fso
+ ylVeoM54nyj0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 8308A50D66;
+ Mon,  7 Dec 2026 14:17:02 +0000 (UTC)
+From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?=
+ <devnull+me.dawidwrobel.com@kernel.org>
+Subject: [PATCH v5 0/3] arm64: dts: qcom: add the Xiaomi Mi Pad 5 Pro 5G
+Date: Mon, 07 Dec 2026 15:16:55 +0100
+Message-Id: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NsU7DMBCA4Vexbs6hs2O750y8R9UhiS/UEkmQD
+ WlRlXdH7UAHLNZ/+P4bFMlJCnTqBlm2VNK6QKdco2A898ubYIrQKTBkPB1awjKzcYTX1K9zQlm
+ +5h6FDzyZkdjqFhoFH1mmdH2ox1Oj4JzK55q/H5NN3+v/3qaRUKKPPA0heM+vsb+keMnrIO8v4
+ zrDXd3MU2KydckgYYiRLPtJa+fqUvuUAnFdapGQdOCxHabgbF+X7K+kDfm6ZJFQa8M2WImR5K+
+ 07/sPGFFlH5oBAAA=
+X-Change-ID: 20260730-sm8250-xiaomi-enuma-e878f2c08413
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3594; i=me@dawidwrobel.com;
+ h=from:subject:message-id;
+ bh=tCb1thbejZFd3DjXOZMhMCsEzCXMMzolfA3kjIthsac=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWSL7b+rxCu72u6GmFZ38O/5OcZMhdwpL6avmt86VezJD
+ 01z4Y9zO0pZGMS4GGTFFFn00oL2WAW//P7uxe9wmDmsTCBDGLg4BWAiL1QZ/ruUONz7ne+4dhvf
+ MYnfV7dqPlmY+G3tjPLf+w1TqkQbyv8y/I++vybPfl1xUEblb/+7p+/usBTL/Lgl+8O9DPv13gL
+ GH9kB
+X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
+ fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
+X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
+ auth_id=901
+X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,172 +109,92 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: me@dawidwrobel.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] rust: drm: gem: lookup_handle() check masks broken shmem
-  ALLOC_OPS
-- [Low] rust: drm: gem: missing #[inline] on is_valid_object() helpers
-- [Low] rust: drm: gem: duplicated is_valid_object() body in gem and
-  shmem
-- [Low] rust: drm: gem: Fixes trailer cites c284d3e42338 instead of
-  80df573af9ef
---
+The Mi Pad 5 Pro 5G (enuma, 2021) is the modem-equipped variant of the
+Mi Pad 5 Pro (elish). The two boards share a design, so this describes
+enuma as sm8250-xiaomi-elish-common.dtsi plus the three things that
+differ: the board ID the bootloader matches on, the panel compatible and
+the WiFi board data variant.
 
-commit d5a5c3380ccdc394e3aa70bd1d203ff1129a331c
-Author: Shengqiang Zeng <poilandgginchi@gmail.com>
+Unlike elish, enuma shipped with a single display variant, so there is
+one device tree rather than a per-panel pair. The vendor device trees
+key the touch configuration to a display maker, and enuma declares a
+single entry against elish's three:
 
-> rust: drm: gem: validate the object type when looking up a handle
->
-> The GEM handle table belongs to a drm_file and can contain objects
-> allocated by the C helpers as well as Rust objects. The shmem allocation
-> operations expose drm_gem_shmem_dumb_create() and
-> drm_gem_shmem_prime_import_sg_table(), which can create plain C shmem
-> objects. Looking up such a handle and converting it to the driver's Rust
-> object type interprets memory beyond the C allocation as Rust fields.
->
-> Check the free callback before converting a lookup result to Self, and
-> release the lookup reference if the object belongs to another
-> implementation. Require both sealed IntoGEMObject implementations to
-> provide this check and document the pointer validity requirement.
->
-> The existing driver type constraints identify the Rust object type once
-> the C helper objects have been excluded. Tyr currently has no caller of
-> lookup_handle(), so this addresses soundness of the abstraction.
->
-> Fixes: c284d3e42338 ("rust: drm: gem: Add GEM object abstraction")
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+  https://github.com/MiCode/kernel_devicetree/blob/elish-r-oss/qcom/enuma-sm8250.dtsi#L309
+  https://github.com/MiCode/kernel_devicetree/blob/elish-r-oss/qcom/elish-sm8250.dtsi#L294
 
-[Severity: Low]
-Should the Fixes tag cite 80df573af9ef ("rust: drm: gem: shmem: Add DRM
-shmem helper abstraction") instead of c284d3e42338 ("rust: drm: gem: Add
-GEM object abstraction")?
+The panel itself is the same part elish uses: both trees pull in the
+same dsi-panel-k81-42-02-0a-video.dtsi, so the new
+xiaomi,enuma-csot-nt36523 compatible falls back to
+xiaomi,elish-csot-nt36523, leaving room to handle any difference that
+turns up later without requiring a device tree change.
 
-Commit c284d3e42338 only added rust/kernel/drm/gem/mod.rs with all
-ALLOC_OPS callbacks set to None, so C helpers could not insert plain C
-GEM objects into a drm_file handle table.  The shmem callbacks were
-introduced by 80df573af9ef.
+The WiFi board data is already upstream in ath11k-firmware as
+bus=pci,qmi-chip-id=0,qmi-board-id=255,variant=Xiaomi_Pad_5Pro_5G
+(QCA6390 hw2.0 board-2.bin, commit 235d09a5e111).
 
-> diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-> index 85657a39e1464..1749d080fef9f 100644
-> --- a/rust/kernel/drm/gem/mod.rs
-> +++ b/rust/kernel/drm/gem/mod.rs
+Tested on the device: the panel and WiFi come up and perform as expected
+under postmarketOS.
 
-[ ... ]
+The fingerprint sensor, PCIe2/modem and touchscreen this board also
+provides are left out here; they depend on bindings that are not
+upstream yet and will follow separately.
 
-> @@ -168,6 +181,20 @@ unsafe fn from_raw<'a>(self_ptr: *mut bindings::drm_=
-gem_object) -> &'a Self {
->          // function
->          unsafe { &*crate::container_of!(Opaque::cast_from(self_ptr), Obj=
-ect<T, Ctx>, obj) }
->      }
-> +
-> +    unsafe fn is_valid_object(obj: *mut bindings::drm_gem_object) -> boo=
-l {
-> +        // SAFETY: The caller guarantees that the object and its functio=
-n table are valid.
-> +        let funcs =3D unsafe { (*obj).funcs.as_ref() };
-> +
-> +        funcs.is_some_and(|funcs| {
-> +            funcs.free.is_some_and(|free| {
-> +                core::ptr::fn_addr_eq(
-> +                    free,
-> +                    Self::free_callback as unsafe extern "C" fn(*mut bin=
-dings::drm_gem_object),
-> +                )
-> +            })
-> +        })
-> +    }
->  }
+Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
+---
+Changes in v5:
+- Moved xiaomi,enuma into the elish board compatible enum, adapting to
+  commit 2f7fbbe5931b ("dt-bindings: arm: qcom: Document Xiaomi elish
+  panel variants") (Jianhua Lu); accepted compatibles are unchanged, so
+  keeping Krzysztof's Ack
+- Link to v4: https://lore.kernel.org/r/20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com
 
-[Severity: Low]
-This isn't a bug, but per the kernel Rust guidelines small functions in
-kernel crate abstractions should be marked #[inline].  Both new
-is_valid_object() implementations (here and in
-rust/kernel/drm/gem/shmem.rs) omit #[inline].
+Changes in v4:
+- Rebased onto the current qcom/for-next to resolve conflicts with the
+  elish panel-variant binding; no functional changes.
+- Picked up Dmitry's Reviewed-by on the device tree patch.
+- Link to v3: https://lore.kernel.org/r/20260908-sm8250-xiaomi-enuma-v3-0-0198c3bf954a@dawidwrobel.com
 
-[ ... ]
+Changes in v3:
+- Picked up Konrad's Reviewed-by, given on the v1 patch.
+- Follow convention and separate status = "okay" with a newline (Konrad
+  Dybcio)
+- Keep the copyright date range current (Konrad Dybcio)
+- Link to v2: https://lore.kernel.org/r/20260804-sm8250-xiaomi-enuma-v2-0-9dd0486f1155@dawidwrobel.com
 
-> @@ -207,12 +237,20 @@ fn lookup_handle<D, F>(file: &drm::File<F>, handle:=
- u32) -> Result<ARef<Self>>
->              return Err(ENOENT);
->          }
-> =20
-> +        // SAFETY: The lookup reference keeps the object and its immutab=
-le function table alive.
-> +        if !unsafe { Self::is_valid_object(ptr) } {
-> +            // SAFETY: `drm_gem_object_lookup()` returned an owned refer=
-ence.
-> +            unsafe { bindings::drm_gem_object_put(ptr) };
-> +            return Err(EINVAL);
-> +        }
+Changes in v2:
+- Dropped the "label the WiFi node" patch, folded into device tree patch
+  (Krzysztof Kozlowski)
+- Link to v1: https://lore.kernel.org/r/20260730-sm8250-xiaomi-enuma-v1-0-ed6d8fb99668@dawidwrobel.com
 
-[Severity: Medium]
-Does filtering bare C objects in lookup_handle() mask the root cause in
-shmem::Object::ALLOC_OPS and leave a broken UAPI contract?
+---
+Dawid Wróbel (3):
+      dt-bindings: display: panel: novatek,nt36523: add the Mi Pad 5 Pro 5G panel
+      dt-bindings: arm: qcom: add the Xiaomi Mi Pad 5 Pro 5G
+      arm64: dts: qcom: sm8250: add device tree for the Xiaomi Mi Pad 5 Pro 5G
 
-In rust/kernel/drm/gem/shmem.rs, Object::ALLOC_OPS wires
-gem_prime_import_sg_table and dumb_create to C shmem helpers while leaving
-gem_create_object as None.  Because gem_create_object is NULL,
-__drm_gem_shmem_create() allocates bare C drm_gem_shmem_object instances.
+ Documentation/devicetree/bindings/arm/qcom.yaml    |  3 ++-
+ .../bindings/display/panel/novatek,nt36523.yaml    |  4 ++++
+ arch/arm64/boot/dts/qcom/Makefile                  |  1 +
+ .../boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi  |  2 +-
+ arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts   | 27 ++++++++++++++++++++++
+ 5 files changed, 35 insertions(+), 2 deletions(-)
+---
+base-commit: 1745cacf888d9be5893e00692bbca6259cc46fca
+change-id: 20260730-sm8250-xiaomi-enuma-e878f2c08413
 
-With this check, DRM_IOCTL_PRIME_FD_TO_HANDLE (for foreign dma-bufs) and
-DRM_IOCTL_MODE_CREATE_DUMB still succeed and return handles that fail with
-EINVAL when passed to driver ioctls using lookup_handle(), while also
-bypassing DriverObject::open() and DriverObject::close().
+Best regards,
+-- 
+Dawid Wróbel <me@dawidwrobel.com>
 
-Setting dumb_create and gem_prime_import_sg_table to None in
-shmem::Object::ALLOC_OPS until Rust-wrapped allocation is supported would
-reject those ioctls at creation or import time instead of handing out
-unusable handles, and would avoid needing is_valid_object().
 
-[ ... ]
-
-> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-> index 24cb5343e0db9..e6d85874550f6 100644
-> --- a/rust/kernel/drm/gem/shmem.rs
-> +++ b/rust/kernel/drm/gem/shmem.rs
-> @@ -380,6 +380,20 @@ unsafe fn from_raw<'a>(obj: *mut bindings::drm_gem_o=
-bject) -> &'a Self {
->              &*container_of!(obj, Self, obj)
->          }
->      }
-> +
-> +    unsafe fn is_valid_object(obj: *mut bindings::drm_gem_object) -> boo=
-l {
-> +        // SAFETY: The caller guarantees that the object and its functio=
-n table are valid.
-> +        let funcs =3D unsafe { (*obj).funcs.as_ref() };
-> +
-> +        funcs.is_some_and(|funcs| {
-> +            funcs.free.is_some_and(|free| {
-> +                core::ptr::fn_addr_eq(
-> +                    free,
-> +                    Self::free_callback as unsafe extern "C" fn(*mut bin=
-dings::drm_gem_object),
-> +                )
-> +            })
-> +        })
-> +    }
->  }
-
-[Severity: Low]
-Can this duplicated is_valid_object() body be factored out?
-
-This implementation is identical to Object::is_valid_object() in
-rust/kernel/drm/gem/mod.rs.  Moving the unsafe (*obj).funcs check into a
-single crate-private helper in gem/mod.rs (taking the expected free
-callback) would avoid duplicating both the unsafe block and the check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-emailbox-r=
-eview-0006-v1-1-71ac62a864d7@gmail.com?part=3D1
