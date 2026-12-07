@@ -2,45 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E370F606A31F
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 01:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40867606A33E
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 01:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QODAKbKl
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Wk9C2+TD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50D4710EA8F;
-	Mon,  7 Dec 2026 01:18:49 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4038B10EA8F
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 01:18:43 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 291E842E48;
- Mon,  7 Dec 2026 01:18:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C2E1F00936;
- Mon,  7 Dec 2026 01:18:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796606323;
- bh=p0cq1IOJDTTPAAFhkJr7M0N0E72DRbRtYLvsjewlu9I=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QODAKbKlJ1VSh5OSEWtZEthTI3N6C2DDKg8ReDZwMmkFq+vQZGLMC64DVKPCgLn1y
- js81om6irE2TQAu/851pe5O3fTnRZiTIo13IoRDsR+rOADnUUDzVpmsO9h3CrrlQaL
- azf5veidQwMmKM8zoOhuLSkEOhLghmnTglCBGE7OHnfDbMyVDMXb33YghNetO/EEij
- bWWFvXUM/Em9tf20OwzNV5BZnMXlpxMLqFL/ydVq5REZNGz8OmOcJVsLolpjYSTLCi
- TkhhvcXtCU+QnlnnyEfGYmmXC1MegNN8NEkPgMopu5kWZee8I+seK6TWezERSOXMOu
- q8CbOiT1FFKbQ==
-Message-ID: <sashiko-outbox-253086@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/3] drm/nouveau: leave GSP-capable GPUs to nova-core
- when requested
-To: "Dave Airlie" <airlied@redhat.com>, "Lyude Paul" <lyude@redhat.com>,
- "Danilo
- Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev
-In-Reply-To: <20261207-nova-nouveau-gsp-v5-2-44e7c28a72a5@redhat.com>
-References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
- <20261207-nova-nouveau-gsp-v5-2-44e7c28a72a5@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 01:18:42 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC44410EAA9;
+	Mon,  7 Dec 2026 01:20:17 +0000 (UTC)
+Received: from mail-m10195.netease.com (mail-m10195.netease.com
+ [154.81.10.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A6FA310EAA9
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 01:20:11 +0000 (UTC)
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 6fe948dd1;
+ Mon, 7 Dec 2026 09:20:07 +0800 (GMT+08:00)
+Message-ID: <2e9ed775-293e-4b65-98ee-5b7b1634cc95@rock-chips.com>
+Date: Mon, 7 Dec 2026 09:20:04 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] drm/rockchip: lvds: Add RK3128 support
+To: matemolnar88@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24e1633dc03a7kunm4690fa0b41a389
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSU1OVktDHktLSx5MHRgdSlYVFA
+ kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+ pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+ b=Wk9C2+TDDrQAHBHeWCi46DhtPF6VYwnWNToUFxI9ML3jenlxTnGE0AL04jLIXRXuOYK9eo44oKSelYgTrYMrGeqwv00ibl7yeeq7Nh070nRzKbomaPcDT0IkmTuYsuTB2zaBxq/cIO9f0RsUu/H3HXB+gBCh4NI2/0BpuxQ9shQ=;
+ s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
+ bh=38ZYj8Wyja/UFHgtJeD1C9Od7iFMPlWeyVfq2J5vX9I=;
+ h=date:mime-version:subject:message-id:from;
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,155 +62,168 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/nouveau: unbalanced vga_switcheroo_unregister_handler()
-  when no GPUs bind
-- [Low] drm/nouveau: Kconfig single-boot override omits
-  nova-core.bind_gsp=3D0
-- [Low] drm/nouveau: nvkm_device_ctor() may leave BAR0 big-endian on
-  bind_gsp=3D0
---
+Hi, 
 
-commit c29fbe7c4e0214ae6a35ac0258c8c93147a6f06a
-Author: Dave Airlie <airlied@redhat.com>
+On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
+> From: Molnár Máté <matemolnar88@gmail.com>
+> 
+> The RK3126/RK3128 LVDS transmitter works like the PX30 one: the
+> serializer is part of the shared MIPI/LVDS Inno D-PHY, and the LVDS
+> mode, P2S, MSB select and data format bits live in GRF_LVDS_CON0. There
+> is only one VOP, so there is no source select. The register layout comes
+> from the Rockchip 4.4 BSP rk3126_lvds_enable().
+> 
+> Move the D-PHY setup out of px30_lvds_probe() into a helper and use it
+> as the RK3128 probe function.
+> 
+> Tested on a Denver TAQ-10162 tablet (RK3126, 1024x600 LVDS panel).
+> 
+> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_lvds.c | 73 +++++++++++++++++++++++++++-----
+>  drivers/gpu/drm/rockchip/rockchip_lvds.h |  6 +++
+>  2 files changed, 69 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> index 231258974..a187e1caf 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> @@ -422,6 +422,43 @@ struct drm_encoder_helper_funcs px30_lvds_encoder_helper_funcs = {
+>  	.atomic_check = rockchip_lvds_encoder_atomic_check,
+>  };
+>  
+> +/*
+> + * RK3126/RK3128: the LVDS serializer sits in the shared MIPI/LVDS Inno D-PHY
+> + * and its mode bits are in GRF_LVDS_CON0. There is a single VOP, so there is
+> + * no source select.
+> + */
 
-drm/nouveau: leave GSP-capable GPUs to nova-core when requested
+Drop this comment.
 
-This commit adds the DRM_NOUVEAU_BIND_GSP Kconfig option and bind_gsp
-module parameter so nouveau can reject GSP-capable (Turing and later)
-PCI GPUs during nvkm_device_ctor() and clean up partially constructed
-device state for handoff to another driver.
-
-> diff --git a/drivers/gpu/drm/nouveau/Kconfig b/drivers/gpu/drm/nouveau/Kc=
-onfig
-> index 3b5757aed9c84..e47587b68871f 100644
-> --- a/drivers/gpu/drm/nouveau/Kconfig
-> +++ b/drivers/gpu/drm/nouveau/Kconfig
-> @@ -120,3 +120,23 @@ config DRM_NOUVEAU_SIL164
->  	help
->  	  Support for sil164 and similar single-link (or dual-link
->  	  when used in pairs) TMDS transmitters.
+> +static void rk3128_lvds_encoder_enable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds = encoder_to_lvds(encoder);
+> +	int ret;
 > +
-> +config DRM_NOUVEAU_BIND_GSP
-> +	bool "Make nouveau the default driver for GSP-capable GPUs"
-> +	depends on DRM_NOUVEAU && NOVA_CORE
-> +	default y
-> +	help
-> +	  Make nouveau bind to all NVIDIA GPUs by default, as it always
-> +	  has.
-> +
-> +	  If another NVIDIA driver, such as nova-core, should claim the
-> +	  GSP-capable (Turing and later) GPUs instead, say N here; nouveau
-> +	  then leaves those GPUs alone and continues to bind to pre-Turing
-> +	  GPUs itself. For a single boot, nouveau.bind_gsp=3D1 makes nouveau
-> +	  claim them again.
-
-[Severity: Low]
-Is nouveau.bind_gsp=3D1 alone enough to make nouveau claim GSP-capable GPUs
-for a single boot when CONFIG_DRM_NOUVEAU_BIND_GSP=3Dn?
-
-With commit "nova-core: only bind to GPUs when explicitly requested",
-nova-core's bind_gsp defaults to true when CONFIG_DRM_NOUVEAU_BIND_GSP=3Dn.
-Passing only nouveau.bind_gsp=3D1 leaves both drivers trying to bind, racing
-as modules or letting built-in nova-core win when DRM_NOUVEAU=3Dm.
-
-Should the help text also mention passing nova-core.bind_gsp=3D0?
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouv=
-eau/nouveau_drm.c
-> index 14fe9b00ecca5..14e9c32234c10 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-
-[ ... ]
-
-> @@ -882,7 +889,8 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
->  	/* We need to check that the chipset is supported before booting
->  	 * fbdev off the hardware, as there's no way to put it back.
->  	 */
-> -	ret =3D nvkm_device_pci_new(pdev, nouveau_config, nouveau_debug, &devic=
-e);
-> +	ret =3D nvkm_device_pci_new(pdev, nouveau_config, nouveau_debug,
-> +				  nouveau_bind_gsp, &device);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Can returning early here with bind_gsp=3D0 cause an unbalanced
-vga_switcheroo_unregister_handler() when the nouveau module is unloaded?
-
-nouveau_drm_init() calls nouveau_dsm_detect(), which scans all NVIDIA PCI
-display devices and sets nouveau_dsm_priv.optimus_detected or
-dsm_detected.  When bind_gsp=3D0 rejects every GPU before
-nouveau_register_dsm_handler() runs, nouveau_drm_exit() still calls
-nouveau_unregister_dsm_handler(), which only checks those detection flags.
-
-Because vga_switcheroo_unregister_handler() clears the global handler
-without checking ownership, unloading nouveau disables vga_switcheroo
-for another driver (such as amdgpu ATPX or apple-gmux).  Tracking
-registration success in nouveau_dsm_priv would avoid the unpaired call.
-
-Separately, because nouveau_dsm_detect() populates global nouveau_dsm_priv
-across all NVIDIA display devices, a mixed system with a rejected Turing+
-Optimus GPU and a bound pre-Turing GPU can retain the rejected GPU's
-dhandle and evaluate its _DSM powerdown during runtime suspend.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c b/drivers/=
-gpu/drm/nouveau/nvkm/engine/device/base.c
-> index a2ed8c4fe52a0..9d8e82781a257 100644
-> --- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-
-[ ... ]
-
-> @@ -3381,6 +3404,21 @@ nvkm_device_ctor(const struct nvkm_device_func *fu=
-nc,
->  		goto done;
->  	}
-> =20
-> +	/* Unless nouveau is the default NVIDIA driver, leave GSP-capable
-> +	 * (Turing and later) PCI GPUs to other drivers, such as nova-core.
-> +	 * Older GPUs are always bound.
-> +	 *
-> +	 * Reject before subdevs are constructed, as that would already load
-> +	 * GSP firmware for GPUs that are not going to be used.
-> +	 */
-> +	if (device->func->pci && device->card_type >=3D TU100 &&
-> +	    !device->func->pci(device)->bind_gsp) {
-> +		nvdev_info(device, "leaving GSP-capable GPU to other drivers "
-> +			   "(bind_gsp=3D0)\n");
-> +		ret =3D -ENODEV;
-> +		goto done;
+> +	ret = pm_runtime_resume_and_get(lvds->dev);
+> +	if (ret < 0) {
+> +		DRM_DEV_ERROR(lvds->dev, "failed to get pm runtime: %d\n", ret);
+> +		return;
 > +	}
+> +
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(1) | RK3128_LVDS_MODE_EN(1) |
+> +		     RK3128_LVDS_MSBSEL(1) | RK3128_LVDS_FORMAT(lvds->format));
+> +}
+> +
+> +static void rk3128_lvds_encoder_disable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds = encoder_to_lvds(encoder);
+> +
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(0) | RK3128_LVDS_MODE_EN(0));
+> +	pm_runtime_put(lvds->dev);
+> +}
+> +
+> +static const
+> +struct drm_encoder_helper_funcs rk3128_lvds_encoder_helper_funcs = {
+> +	.enable = rk3128_lvds_encoder_enable,
+> +	.disable = rk3128_lvds_encoder_disable,
+> +	.atomic_check = rockchip_lvds_encoder_atomic_check,
+> +};
+> +
+>  static int rk3288_lvds_probe(struct platform_device *pdev,
+>  			     struct rockchip_lvds *lvds)
+>  {
+> @@ -456,19 +493,11 @@ static int rk3288_lvds_probe(struct platform_device *pdev,
+>  	return 0;
+>  }
+>  
+> -static int px30_lvds_probe(struct platform_device *pdev,
+> -			   struct rockchip_lvds *lvds)
+> +static int rockchip_lvds_dphy_init(struct platform_device *pdev,
+> +				   struct rockchip_lvds *lvds)
+>  {
+>  	int ret;
+>  
+> -	/* MSB */
+> -	ret =  regmap_update_bits(lvds->grf, PX30_LVDS_GRF_PD_VO_CON1,
+> -				  PX30_LVDS_MSBSEL(1),
+> -				  PX30_LVDS_MSBSEL(1));
+> -	if (ret)
+> -		return ret;
+> -
+> -	/* PHY */
+>  	lvds->dphy = devm_phy_get(&pdev->dev, "dphy");
+>  	if (IS_ERR(lvds->dphy))
+>  		return PTR_ERR(lvds->dphy);
+> @@ -484,6 +513,26 @@ static int px30_lvds_probe(struct platform_device *pdev,
+>  	return phy_power_on(lvds->dphy);
+>  }
+>  
+> +static int px30_lvds_probe(struct platform_device *pdev,
+> +			   struct rockchip_lvds *lvds)
+> +{
+> +	int ret;
+> +
+> +	/* MSB */
+> +	ret =  regmap_update_bits(lvds->grf, PX30_LVDS_GRF_PD_VO_CON1,
+> +				  PX30_LVDS_MSBSEL(1),
+> +				  PX30_LVDS_MSBSEL(1));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return rockchip_lvds_dphy_init(pdev, lvds);
+> +}
+> +
+> +static const struct rockchip_lvds_soc_data rk3128_lvds_data = {
+> +	.probe = rockchip_lvds_dphy_init,
+> +	.helper_funcs = &rk3128_lvds_encoder_helper_funcs,
+> +};
+> +
+>  static const struct rockchip_lvds_soc_data rk3288_lvds_data = {
+>  	.probe = rk3288_lvds_probe,
+>  	.helper_funcs = &rk3288_lvds_encoder_helper_funcs,
+> @@ -495,6 +544,10 @@ static const struct rockchip_lvds_soc_data px30_lvds_data = {
+>  };
+>  
+>  static const struct of_device_id rockchip_lvds_dt_ids[] = {
+> +	{
+> +		.compatible = "rockchip,rk3128-lvds",
+> +		.data = &rk3128_lvds_data
+> +	},
+>  	{
+>  		.compatible = "rockchip,rk3288-lvds",
+>  		.data = &rk3288_lvds_data
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.h b/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> index 2d92447d8..1a2d639cb 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> @@ -109,6 +109,12 @@
+>  #define LVDS_VESA_18				2
+>  #define LVDS_JEIDA_18				3
+>  
+> +#define RK3128_GRF_LVDS_CON0			0x150
+> +#define   RK3128_LVDS_P2S_EN(val)		FIELD_PREP_WM16(BIT(9), (val))
+> +#define   RK3128_LVDS_MODE_EN(val)		FIELD_PREP_WM16(BIT(6), (val))
+> +#define   RK3128_LVDS_MSBSEL(val)		FIELD_PREP_WM16(BIT(3), (val))
+> +#define   RK3128_LVDS_FORMAT(val)		FIELD_PREP_WM16(GENMASK(2, 1), (val))
+> +
+>  #define PX30_LVDS_GRF_PD_VO_CON0		0x434
+>  #define   PX30_LVDS_TIE_CLKS(val)		FIELD_PREP_WM16(BIT(8), (val))
+>  #define   PX30_LVDS_INVERT_CLKS(val)		FIELD_PREP_WM16(BIT(9), (val))
+> 
 
-[Severity: Low]
-Can rejecting a GPU here on a big-endian host leave its BAR0 MMIO in
-big-endian mode for the next driver?
+-- 
+Best, 
+Chaoyi
 
-Earlier in nvkm_device_ctor(), nvkm_device_endianness() writes 0x01000001
-to NV_PMC_BOOT_1 on CONFIG_CPU_BIG_ENDIAN hosts, and nvkm_device_dtor()
-unmaps device->pri without restoring little-endian mode.  Although
-NOVA_CORE needs !CPU_BIG_ENDIAN, bind_gsp=3D0 is still usable for vfio-pci.
-
-If Turing+ hardware honors the NV_PMC_BOOT_1 switch, a subsequent driver
-or passthrough guest that does not reset the GPU or check NV_PMC_BOOT_1
-would read byte-swapped registers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nova-nouve=
-au-gsp-v5-0-44e7c28a72a5@redhat.com?part=3D2
