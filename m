@@ -2,96 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09E5606A31C
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE9D606A31C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:52:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PYWVWIR7
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=b3xn9H7Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5576210F634;
-	Mon,  7 Dec 2026 21:51:55 +0000 (UTC)
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com
- [209.85.208.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B6E110F6D2
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:51:49 +0000 (UTC)
-Received: by mail-ed1-f43.google.com with SMTP id
- 4fb4d7f45d1cf-6b87a1a2babso549203a12.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 13:51:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 32C4F10F644;
+	Mon,  7 Dec 2026 21:52:09 +0000 (UTC)
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com
+ [209.85.208.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1998B10F644
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 21:52:03 +0000 (UTC)
+Received: by mail-ed1-f41.google.com with SMTP id
+ 4fb4d7f45d1cf-6b8c60e0d39so4801432a12.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 13:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=chromium.org; s=google; t=1796680307; x=1797285107;
+ d=chromium.org; s=google; t=1796680321; x=1797285121;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=3u7JXD3spocRjrJ9mMcyMTRlTvfl2LaAb17kRZXzFGo=;
- b=PYWVWIR7LyzqP95A1ujIXuUZ8yX3AudJuCprGXDVCpR4XsbjjiWgCLGjRKhG+pR9GA
- e1dToqWHYAXz8Rx53XNaiG2cfVyxYRYDbQy5dZRxnIq7MK1masHLxTbV176UDNWDchV3
- quluA91vSaNzBLfAYG0XzKK3oYE2UCfqPsA8Y=
+ bh=XZa+vEPWQfVzSwQmrivH7eZ22ZAsHfqYsEtHXo2Tu30=;
+ b=b3xn9H7ZLgnTcoomz8MyumkUuuRbYH1j1zJNwepxF1FojtbNCAiukpXGtjYEgbJB76
+ xbBn7IBcQnjNO9RjNe+rCE51qR0b0IFqochC+fngFlEG43HniixePqnw88x1V7TLuGGu
+ +PZoWPl4BM/tYqX+bkFn0iik0FDnMdyoW1NMk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796680307; x=1797285107;
+ d=1e100.net; s=20260707; t=1796680321; x=1797285121;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=3u7JXD3spocRjrJ9mMcyMTRlTvfl2LaAb17kRZXzFGo=;
- b=cTxSquPTNdSqvky3AvWKFDn1KhQJPTbmSnW5gaBnxYouHLTl0W7qwmuA/54zC4h8l8
- DmOf90uDcry7+SdJiEkwWIs4twL/mMDbICmvfYlFjJyZgVJS5zXVAxRLJb4imvEPz7bp
- Sb5e1PWEmyyM47KBOWYaHUyCcckzHwcKAA/gfT3zkoi69WAGfd0wHWKUonGg231bFi83
- 3aFBhmRP/I48dpCu8DVHM57HbBciOYnqtdSOEavWxq93eBUbZc0zY3PDeR6r4aYDwPM5
- fUAVvtzOi6zipYrkwTDgpVQy1JhTYTYtsX1OU2r39/ZEEroCnWaT2Q1Q58YejXL7K5R3
- lsoA==
+ bh=XZa+vEPWQfVzSwQmrivH7eZ22ZAsHfqYsEtHXo2Tu30=;
+ b=RPEedeg7vOtByFtJsa0eoq2bS91wi6Wtj79KziGUEC7O43XUBgtxHT/kMNGD5Rs9EJ
+ Kuk0jYlqA6UTOFbRst8HAKulbv9hPm8gzYi7QrzaK4SRWk1xkwwVw+3XZZ6hiaq+U4RJ
+ V8ASQ6YxeyxsoimDpAUkYoLUT90uBkMIMueUbHJenMXBJu9Bagbl3tXSTYSNWFmv3rF4
+ 9UuO+syVxLmIJHfvoIwqo0q3AhujiaYtxisROd9SaWFcOTplnmYkUK8vC/zwKa1b2Ocd
+ +E4QGOO6yftY2dGtFBkSX8T5q7Z8pzYqnJt8oIjd7w3D0HIH0CNHzswByCebpA3LX3UG
+ e7Ug==
 X-Forwarded-Encrypted: i=1;
- AL+hErH6JWsw5Wgm5XozRYPME95l/7a7/g8vPsiNm0E1knpZGmpBdqa1AIee+ubmwJ1xqZs/GzD58y0a/8c=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+ZGk4/+1euZ2OSKFdL2N25qhnvfBAU96pfSp5nlthtuM2xWzOs
- ReZ9BVQL8J18LMZEccbZiso/tmEljGeFLu7EvKccdqnCgOswtUwy36dN3iD9+YlC9CjMbhtKiLf
- AbwnBWQ==
-X-Gm-Gg: AZFdTZdLiDMtNgyY8JhBkC+One0b4ArB7RR0/+2Gp/0xmuR7morfVB5gkbf+8wk1G+m
- lRNYg/2iUnpjOMANDMqKlms9CMbJLIOWqsC1rSQPgpx5KyPu/J/ax9cqc0u9yLlyZplXxXkaFyS
- jOBKFNMOoph9KlQGswek16C7ajZL9GcR9Qhd+3q2bo9ZPAOmsoucXD4YQJUifAi2ll6dcbSQXTz
- D925lX7cLrnBeRAwX5Iu3RFFRvmvwTO2gvNwtaf6a1Nwlnitor1Ja1NsYQmxomZ5uQ/ZtwPDrPw
- dhsfHphxOGLTLIcOnH2H+OdTFP3xWEbPdIGZlUewh4B2eZx/4jYrMwEerq1lU6C3BmevvytvxWW
- W/1hUJUuTvIKAya9NskiI7dMiCj741WPIng3pr+KEJOXZLF9vI2WCYEeb38yv+JzuFKKT5YAk/r
- /6/0OU90wzp8m6TmifwkqcBV3dbgcdJlQ2PPzSLhfFImnaS1xQZa5RfT68nHLOkG35VBZ92QPvj
- Bn20lf+IGA4jZNXcVYUb9ILlajzN+Jd6YJKejfP7HzgdW7Q8R9CvwKxABjlf0rT4Cg1TJ74sDxB
- FEqZaBNghO5DfTiwyLb5k5hI0w+pLRLRq0kV1OHU7OrbdUvBjs3U4ywNb2FFuqMfa8+e
-X-Received: by 2002:a17:906:d54a:b0:c51:45a:1a5a with SMTP id
- a640c23a62f3a-c5576228ab1mr62378666b.0.1796680307003; 
- Mon, 07 Dec 2026 13:51:47 -0800 (PST)
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com.
- [209.85.221.42]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c525b380300sm463069566b.23.2026.12.07.13.51.45
+ AL+hErFdXdb6D0bmnxjwMiu4OVgqurHz65sCngGp3Tq+uxt2utOqLIomQrbx+V6l9pRaYJw87a//44zWqI8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHuRG1wRGwvoVGDFCxVNVMCSU/jJIV8EOIUSe8V0wbtvYoHAEoF
+ Vh7snWBFuHxma+xHN9RQ5lEpvpvTuWwQAhjcUFggLV+PoWc1EIDDu00cVqqOJAwdgeqE3pDstVt
+ DCDARrg==
+X-Gm-Gg: AZFdTZeEcSNgU7DyTVjSoIEFV3Mu3Pp1SQJB/2PScPWzJVXqAFRW3T857vuctU/+MQz
+ igeROZYqgyiPfdtlIY3iHYYhjRxRd1+mv6a2JzJ0tXQnJ/Q12ofRcPCLsf/oVJrYciw+0THEVM8
+ dxWXvK1JY0s6guRnH19JC523kVzxd1Shj89Ifd2eqk85wKNxpwuxvhzLeyWyBv/PCm3BvG38jff
+ qRJGLbE4yO+FxasLoxPMvXlPWwCr/awCKLJyyUKwxPMItwk4cppLMb+0nv3SPRQ9uCb2zrwKAv7
+ gi8ar01sxD5l3ZHY6rY6G5fYsPBHJ0gKzif9fdH/2PzfpXvLoc1Q2kj8VzyM1f0jH4lRRtpHJUC
+ Fwfp8namDtekbOLRA7yx4tOMqUGnfEq92HmSbMM20x+OrYv/TX8jvvTM2xO9An0w7bSecgHlWNn
+ +no33OXv/2Q2VwuZmtvGydEQkNKQDcobYb9MEG9mf8+joTXQcJmB5L/NVLFdWZNiJ+xjao0ZeTm
+ i/flMy1waG6fX9JF4M6qWvgAy2AZSlXlYFXceOGQWzBSn5wQqs8gneWBBH6rhenHAqLX+pcgMu8
+ pHvCoUjsl6wc6UEbt6NdcT8OvHfNjhYWycwvqu4IOeAXWVfZ1Kl2JNaOvah6+xjoUK0=
+X-Received: by 2002:a05:6402:c749:b0:6bc:772e:d2b1 with SMTP id
+ 4fb4d7f45d1cf-6bcc0d6bc67mr7115390a12.18.1796680321315; 
+ Mon, 07 Dec 2026 13:52:01 -0800 (PST)
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com.
+ [209.85.221.48]) by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6bcbbeb4a07sm3141806a12.1.2026.12.07.13.51.59
  for <dri-devel@lists.freedesktop.org>
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 13:51:45 -0800 (PST)
-Received: by mail-wr1-f42.google.com with SMTP id
- ffacd0b85a97d-4c3f0acc1easo224458f8f.0
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 13:51:45 -0800 (PST)
+ Mon, 07 Dec 2026 13:52:00 -0800 (PST)
+Received: by mail-wr1-f48.google.com with SMTP id
+ ffacd0b85a97d-48e09aa5264so2407733f8f.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 13:51:59 -0800 (PST)
 X-Forwarded-Encrypted: i=1;
- AL+hErEhyMi3xktQ502i4lfjonJVHt/LRahsEkoa4FbJfFOhd4TDYeq32j9O6Gh3hwFLIWCQUaEuI4+Lzpw=@lists.freedesktop.org
-X-Received: by 2002:a05:6000:45c1:b0:4a6:4ac6:d94f with SMTP id
- ffacd0b85a97d-4dd7c9a2d73mr890014f8f.19.1796680304661; Mon, 07 Dec 2026
- 13:51:44 -0800 (PST)
+ AL+hErH8eFUg2ytahlTMuTwkcREPdVe7ri0VcGdNvaXHzQOKqF3r3UAnOGkWpZ9R15+VFF2JXq2GJYUv9ss=@lists.freedesktop.org
+X-Received: by 2002:a05:6000:29d6:b0:4a6:5a2a:f5a3 with SMTP id
+ ffacd0b85a97d-4d1e2b07835mr16096540f8f.3.1796680318696; Mon, 07 Dec 2026
+ 13:51:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <tencent_C15FAC4A92FAE82277C8765D29277E408C07@qq.com>
-In-Reply-To: <tencent_C15FAC4A92FAE82277C8765D29277E408C07@qq.com>
+References: <20261130124711.75164-1-hppiscas@163.com>
+ <CAD=FV=Wr4nT5Md8Tz_DSCwJRB7cK7XDr0937ivDDxBvMWdK3Tw@mail.gmail.com>
+In-Reply-To: <CAD=FV=Wr4nT5Md8Tz_DSCwJRB7cK7XDr0937ivDDxBvMWdK3Tw@mail.gmail.com>
 From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 7 Dec 2026 13:51:33 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=UPzChLatM7-H1mdK=vuaHrcA621wWNQpH4ZTJ7at5tYQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pi_L7ACsZMjKHCFySGXPgmhwyIyvIUK7GNn-eDIHdLdvDssIwsSBOJHlU
-Message-ID: <CAD=FV=UPzChLatM7-H1mdK=vuaHrcA621wWNQpH4ZTJ7at5tYQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/bridge: ti-sn65dsi86: fail PWM probe if runtime PM
- setup fails
-To: Jiawen Liu <1298662399@qq.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Robert Foss <rfoss@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+Date: Mon, 7 Dec 2026 13:51:47 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=W55FV6iPdTmY5unTpmki3VToLcNqcDsEZPi0zE43KF6A@mail.gmail.com>
+X-Gm-Features: Aa3M54qUU-g1O8mi2J-FsEK_eK_oqaDNYJVyTsMKKXT3FZLEFP-q6M_6RLuCLUE
+Message-ID: <CAD=FV=W55FV6iPdTmY5unTpmki3VToLcNqcDsEZPi0zE43KF6A@mail.gmail.com>
+Subject: Re: [PATCH] drm/bridge: parade-ps8640: select REGMAP_I2C
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: neil.armstrong@linaro.org, lumag@kernel.org, rfoss@kernel.org, 
+ Laurent.pinchart@ideasonboard.com, jernej.skrabec@gmail.com, 
+ luca.ceresoli@bootlin.com, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
@@ -115,24 +109,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Sun, Nov 29, 2026 at 5:44=E2=80=AFAM Jiawen Liu <1298662399@qq.com> wrot=
-e:
+On Mon, Nov 30, 2026 at 2:19=E2=80=AFPM Doug Anderson <dianders@chromium.or=
+g> wrote:
 >
-> ti_sn_pwm_probe() ignored a failure from devm_pm_runtime_enable(). The
-> helper rolls runtime PM back when action registration fails, but the
-> probe could then successfully register the PWM chip. A later PWM apply
-> operation would be unable to resume the auxiliary device.
+> Hi,
 >
-> Propagate the runtime PM setup error before registering the PWM chip.
+> On Mon, Nov 30, 2026 at 4:47=E2=80=AFAM Pengpeng Hou <hppiscas@163.com> w=
+rote:
+> >
+> > parade-ps8640.c initializes an I2C regmap using
+> > devm_regmap_init_i2c(), but DRM_PARADE_PS8640 does not select
+> > REGMAP_I2C. The driver can therefore be enabled without the required
+> > register-transport implementation and fail to build.
+> >
+> > Select REGMAP_I2C so the backend is enabled at the linkage level
+> > required by this consumer, rather than relying on another driver to
+> > pull it in.
+> >
+> > The issue was found by our static-analysis tool and manually reviewed.
+> >
+> > Fixes: 692d8db0a5ca ("drm/bridge: parade-ps8640: Use regmap APIs")
+> > Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> > ---
+> > AI assistance: gpt 5 (patch preparation and review).
+> >
+> >  drivers/gpu/drm/bridge/Kconfig | 1 +
+> >  1 file changed, 1 insertion(+)
 >
-> Fixes: eb3f7cbee294 ("drm/bridge: ti-sn65dsi86: Associate PWM device to a=
-uxiliary device")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
-> ---
->  drivers/gpu/drm/bridge/ti-sn65dsi86.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+> Reviewed-by: Douglas Anderson <dianders@chromium.org>
+>
+> Unless something else comes up (or someone else feels like landing it
+> sooner), I'll plan to apply this to drm-misc-next next week. This
+> doesn't feel important enough to land in drm-misc-fixes.
 
 Pushed to drm-misc-next:
 
-[1/1] drm/bridge: ti-sn65dsi86: fail PWM probe if runtime PM setup fails
-      commit: ad2031a12d3e6027c5bd1c1cd7804ec48822e10c
+[1/1] drm/bridge: parade-ps8640: select REGMAP_I2C
+      commit: 992dbbb0ad85ccc1e86df6d9e34955c93e65b367
