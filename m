@@ -2,51 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9554606A689
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19610606A31C
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 20:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Qz9yff
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 151F610E092;
-	Mon,  7 Dec 2026 20:54:01 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F337510E092;
- Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E09410F625;
+	Mon,  7 Dec 2026 20:54:42 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10DD410F625
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 20:54:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 948BF402CD;
- Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3D31F0093B;
- Mon,  7 Dec 2026 20:53:53 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DB35F60CE2;
+ Mon,  7 Dec 2026 20:54:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806101F00936;
+ Mon,  7 Dec 2026 20:54:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796676834;
- bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=OlbLcMOMDfIYoW6lx7hUFGewI1wTSusLXfHVW0XbtjCsUrCxnJWNfJ1vUOy0hFSZW
- l41T+cy3/OTX6jRC3otZyAOdn2x1TrFsGldwchP8rjQEWydkoDJgFi20HHlBDwK+qS
- xDGIFI1yuRzuClIeIefmulN2OeL7UmREaEnYBlbdhCoaaAIBLVPX+o54ZSWGxGKJfb
- WiqnesrEI5k6tWHexnDvlzqvdiKaJXecjIawnOWDEO44fNg1Ca2Pqy+Qf9zAlHCC13
- vgiWqjWFQWycVBO8IyUmpJB08VPUB7kylDI3gOtPnao0OgP3fBv7/0nJEXBFmYCQAA
- vAB1NUQ9QMJ3w==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the drm-msm tree
-Date: Mon,  7 Dec 2026 15:53:51 -0500
-Message-ID: <20261207205351.925398-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axbbCNgsoaf8zFof@sirena.org.uk>
-References: <axbbCNgsoaf8zFof@sirena.org.uk>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+ s=k20260515; t=1796676874;
+ bh=gt8bb37AWCDBcLQZDEKe7Xwp0qsbdgKGZ22UV6qeGvE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=P3Qz9yffp0OvZCbc1jFZEWQQR8vbTXvnllNbtdyOu8jDce/Vzdb2Nvn/rYOJYVYC9
+ uLQeob5NbYejxIAylm/IuAoXNV3DKctnoBmsTfrz1RxekZEbT4yy7b9IkVgDZMOXi3
+ 1ULwUxNOAW8F0CB5oE9lQA4tciVbT68FciDVEj9GCk62KEq9jM856LgS46D+T6KtYE
+ KTPQUDAarvArZiS2lsVuejptUU0YefeaEtgnnbwn9iTGffMDthnY3Z5BzQL8lGjpnI
+ zq96STQYCHoUdfTZLPQB072q3idiZGOpAI7MyMfCqyEfxj2Bm95yRqEc+tinYz8hpa
+ AOVZF8YL8Mayw==
+Message-ID: <sashiko-outbox-255076@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 1/2] drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method
+ for head timing readback
+To: "Munique Feitoza" <muniquefeitoz4@gmail.com>,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261207195943.6803-2-muniquefeitoz4@gmail.com>
+References: <20261207185448.18860-1-muniquefeitoz4@gmail.com>
+ <20261207195943.6803-1-muniquefeitoz4@gmail.com>
+ <20261207195943.6803-2-muniquefeitoz4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:54:34 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,52 +50,68 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 04:12:56PM +0000, Mark Brown wrote:
->  	ret = drm_mode_config_create_initial_state(ddev);
->  	if (ret)
-> -		goto err_msm_uninit;
-> +		goto err_destroy_event_threads;
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/nouveau: stale ior->tmds.high_speed on dual-link TMDS in
+  nv50_disp_super_2_2()
+--
 
-This leaves the irq installed. We're past msm_irq_install() here, and
-since cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
-msm_drm_init() no longer calls msm_drm_kms_uninit() when this fails.
+commit 1283d403c58e72c4fc0c77bc4369821c6d47bebd
+Author: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-I think it needs this on top (compile tested only), and the same when
-drm-msm gets merged into drm:
+drm/nouveau/nvif: add NVIF_HEAD_V0_STATE method for head timing readback
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This commit adds NVIF_HEAD_V0_STATE and nvif_head_state() to expose
+hardware head timings, pixel clock, scanout mode, sync polarities, and
+pixel depth to the DRM client layer.  It also adds a lightweight timing
+readback callback, a peek mode for nvif_outp_inherit_*(), and Supervisor 2
+handling for inherited modes.
 
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index 9fa770db7a480..d2e6b97e423df 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -329,12 +329,16 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
- 
- 	ret = drm_mode_config_create_initial_state(ddev);
- 	if (ret)
--		goto err_destroy_event_threads;
-+		goto err_uninstall_irq;
- 
- 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_handler);
- 
- 	return 0;
- 
-+err_uninstall_irq:
-+	pm_runtime_get_sync(dev);
-+	msm_irq_uninstall(ddev);
-+	pm_runtime_put_sync(dev);
- err_destroy_event_threads:
- 	msm_drm_kms_destroy_event_threads(kms);
- 	msm_disp_snapshot_destroy(ddev);
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c b/drivers/gp=
+u/drm/nouveau/nvkm/engine/disp/nv50.c
+> index 03a5f88a4b993..9ab707c9979c9 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
 
--- 
-Thanks,
-Sasha
+[ ... ]
+
+> @@ -1299,6 +1349,9 @@ nv50_disp_super_2_2(struct nvkm_disp *disp, struct =
+nvkm_head *head)
+>  		nv50_disp_super_2_2_dp(head, ior);
+> =20
+>  	/* OR-specific handling. */
+> +	if (ior->type =3D=3D SOR && ior->asy.proto =3D=3D TMDS &&
+> +	    ior->asy.link !=3D 3 && ior->func->hdmi && ior->func->hdmi->scdc)
+> +		ior->tmds.high_speed =3D khz > 340000;
+>  	ior->func->clock(ior);
+>  	if (ior->func->war_2)
+>  		ior->func->war_2(ior);
+
+[Severity: Medium]
+Can gating this on ior->asy.link !=3D 3 leave ior->tmds.high_speed stale
+when an SOR switches to dual-link TMDS?
+
+Disabling or releasing an SCDC-capable SOR after a >340 MHz HDMI 2.0 mode
+never clears ior->tmds.high_speed (nvkm_uoutp_mthd_hdmi() returns early on
+disable and nvkm_outp_release_or() leaves it untouched).  If that SOR is
+later routed to dual-link DVI-D (link =3D=3D 3), the outer check skips it.
+
+ior->func->clock(ior) then runs with high_speed still set, programming the
+wrong TMDS speed in gf119_sor_clock() or div2 =3D 1 in ga102_sor_clock() and
+breaking the dual-link output.  Moving the link check into the assignment
+(ior->tmds.high_speed =3D ior->asy.link !=3D 3 && khz > 340000;) would fix =
+it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207195943.6803=
+-1-muniquefeitoz4@gmail.com?part=3D1
