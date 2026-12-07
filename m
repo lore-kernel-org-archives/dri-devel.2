@@ -2,132 +2,133 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607F9606A31D
-	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 08:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F92606A31D
+	for <dri-devel@archiver.kernel.org>; Mon,  7 Dec 2026 08:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mmaMErKP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ErGJcgq7
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HZirtcz+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i0k+9wTc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7CA810E433;
-	Mon,  7 Dec 2026 08:40:19 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B1DB610E433
- for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 08:40:07 +0000 (UTC)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42A9910F087;
+	Mon,  7 Dec 2026 08:48:14 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20C3310F06F
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 08:48:03 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B76jsmk3756895
- for <dri-devel@lists.freedesktop.org>; Mon, 7 Dec 2026 08:40:07 GMT
+ 6B76k2hX904350
+ for <dri-devel@lists.freedesktop.org>; Mon, 7 Dec 2026 08:48:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=; b=mmaMErKPnGKVWRyR
- uX7tUyObi1hckd+H8gtGOMH9NrLYvKbWxkBSjNAGVLI8yyzEnOzPNFrWO8K9DJB4
- uYQkPGI3A1raWBTmI/Lhk6dwjjRxrYZWHkTJpNJpFr0xt5na9c6RgL9IiQh2Z/SU
- wXmtBggCtpj2aVYBnMJrJYUxHCEcl8+MNvZY5Wte6Pa/3piU6XB/pCEseFzKQQPC
- 0ScHQw/FwkqZ5PK5KddTdxPmaa4q2XzYCH7Q17d58MtmdT/5W+qHirLvEY1ZFkTg
- wqRvcyPksAqGz9kj7+6XTOn9JIT9YCu+43pltFserYBktvch/Of81lFF8LLBU+Rv
- Lu3PYQ==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
- [209.85.210.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh6hsv-1
+ XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=; b=HZirtcz+b1o4cjWr
+ m2RPE6PVcbIKEnpAjKXRJf9x/e4GMHWZS35F7hzmBAlruhdwJcR0udaDQVMAJHl/
+ Yf6Ng14pEp8AGWJHAqTNY1RPMklJR20qEndwmrnz/u/ppoDUpcJGePgTDTrQ7lb4
+ LRzm7hLh+p+WQF19VhSks6DafcxZfm2nCeNGueqC9fP1726D+YcRKL3v6lMQKXQe
+ 2XYJ5akqC8yAAYX/iDNJxjBY1/EI1zHYZBkdoR1caIWnG/auGUnnJzbPquN7emAa
+ 44UQIpAzmImVmxvmxGcNky7tuPG9ma0nwkhVT/VbvRHKU6awAfpM7TUi/Dg/1j4g
+ cFrI0A==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvxmqm-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 08:40:07 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id
- d2e1a72fcca58-8b97460a133so2232667b3a.3
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 00:40:06 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 08:48:01 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id
+ 98e67ed59e1d1-3b7f8421792so556615a91.2
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 00:48:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796632806; x=1797237606;
+ d=oss.qualcomm.com; s=google; t=1796633281; x=1797238081;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=;
- b=ErGJcgq7pC+dxo3kPYPuNt8hihUOgG0HrFTCwTlkgP6vPf6vuNolFd+uieicisml/x
- wkNSn5MUuSJNQP/C4KV0X5uAZcWIJ67Leq8SHklTPYGV5q6hgWeLEr7naH/yQNVcyxIa
- oj8hB5kLWgKdF5xzKAAeZf+CaEqILxhlCf2L/GGR6u9GModK4lv3sX8BuAgYqWrsQ2On
- dB2J1TYv5UGUwydjQbCKvqS9RHINnL9IxxwKnDQPDdfVi4sZcefa6YmENrZfP53vgK4w
- XUsVqcQRq/H485CwdUnPrLdE3Q5iHovD+K6LZgueTe0gnVHNlp87/1OAeHmsgISXjzIy
- 1hIQ==
+ bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
+ b=i0k+9wTcUxDTJx2iZWK4hB68r1koMxzoulYWf0aCl+Wtp51N66bf8KHY7JmaJnHJgR
+ Zq2pX2CtDgSdkK81NUAmcJMI8FCQz0UnAaaQ9zLXhgvmIcKUFMG6YasfmyS9TXDBb7t2
+ xHM4XblnmvdOdwNwhfd+pZJJPATnWiu8zou+cRcXq+fsDU+hle+SY72DyilGotBAu88L
+ JCF66nsoaZx6ZgSEiWYE5m9Les0GCdSnfTWuFLtQmyuBxxjSj1qL9cAyaMKMV2Vvc7Az
+ XkMwC5vxm0T9+7Rz+gJq3uEiEsUglGckUkV7Y+co79Y7yxRiDr8Ed6J4mHWBcAblCLsp
+ p2CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796632806; x=1797237606;
+ d=1e100.net; s=20260707; t=1796633281; x=1797238081;
  h=content-transfer-encoding:content-type:in-reply-to:content-language
  :from:references:cc:to:subject:user-agent:mime-version:date
  :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=;
- b=gZReOxPHyU/dYp2gstbEqSIxK5zY6ArEytOILMRxIUuh7HFemnjA1RSbaTZP1ctmIM
- cdpi7splFu1L621h5SzrTz1BBd9R0BNMFI4V2eF4ZJZVE26ejnu0yUZttiTeLt1zi4q9
- a0P68Q+wB5vExo2X34TjIgQCDfz/qS8MKUlkVgad+zXP+h8qtwSXvi95Xzx+r9uH82Bc
- 6nt0WYXQzwtXtLUF5MO1HGYjNWPYd6cSGoKtQhjfb/83iAVZSD6l3iMcfE4AqctOJ5vH
- AYfqetsBDpgTuxDfbSnXyrypAqolvjJgpJEnyT+QZByEayh/3Bze7deGMDMs/4W50TXo
- 8n3g==
-X-Gm-Message-State: APuU4Z/pptJqVeZCz7fS3uacmxxwHQG3WyXH4Ri1NoQaBzh9NDhbvr4p
- fl0XhSg0Tr1kB9c/rGDil3GAJ4S0QXr/Avp4CrCMCyoD3VSzIQDr2vLroFGu2MjAROLENhxfJqG
- +HtALvQH9LWAZX/SXib9oepGYIvLgfC5ZngpOtJ1eAYoGyLJH9ytxEHIoQNsBsDHKw6wgkzU=
-X-Gm-Gg: AZFdTZeix4cyvHbg4lBmLYBOP+ndWo7zxNkzlvkk2rI2Egz1J/Cc35sG6WGTevtVob7
- b0vKMOEneRXDac+O5BkdwLnyza8QeNzSU+35vnE5oqsw4M4Fb4mrePppOZGppHtMXKkNiYYaW4x
- 6ZPoYB3ZaeEZMkK40HA46wU2aGuDzbvmlFHL02cIG7+xnH/p5KWmLY+Ct5+R7s1/ZWWMql25EuL
- tUCCj1us6DzrNuDDJLF5XdMOayddPd8XqcIekJlcO6qtjhnYfX69cyY5NugxzkIZLeP5MAVePWg
- /fgLUyRhXMn7Pmm4dyJjFqM5Zd9pBHgPf4VpLs+9aB1dhc+z82drxcpcqZ4LrUaVJ/hL5BxTJZ4
- Ds2tpM4KFCZsqwF+VDIO8q16bYYnt99WSCB6UIjf9bztB8LiJU1V1PkCyLgwjEY1K/Fnc00rggI
- ozTwZmrIdcFZ7H+pIU6IO/vdveCiZyv70vkQ==
-X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id
- d2e1a72fcca58-8de2e3dc402mr7752601b3a.48.1796632806255; 
- Mon, 07 Dec 2026 00:40:06 -0800 (PST)
-X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id
- d2e1a72fcca58-8de2e3dc402mr7752573b3a.48.1796632805701; 
- Mon, 07 Dec 2026 00:40:05 -0800 (PST)
+ bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
+ b=gUIL3x5ySnTfSeVFJ9Qwr1wORNoQRAzJwIsI8y8QgXlHL1Xrf+zxL9Pcp0pLi0n7JW
+ +IvlDxxqBld8zAuahaC7Uib9C+si8Kl9zS0koo73wQA3wNjLbsKYFx9b37gTbHW1vUR1
+ dGwZIW4U0+f0t3E42277t0FvLlakLSxgOfEgyXgY9x/OgvGj4wWo8F5DkSwD4chG3Z84
+ w1aBDgeDIBhd3Hw426p88dmpBVSI0fxLbCy4NAYrU5UaxKKnSzc85Vi7U3WAW7/KAJn6
+ B+xHeuypeJrECinC3AeMSDraTYod9l+vnZtsUzuRn1PAeYx5GAGMs5TCXgv9grIIHaYo
+ VKsQ==
+X-Gm-Message-State: AB4q+uEtjap7NCTVuFeJzJQV+ybM5pWtaoRH8p+pUnrio4FIc1Y6v1KV
+ 49YOVnBbUe5LHb9m4UGx4pcIIn+e5RiF4Iwh93AD7njkZ5d4ZMCjGyE6VwoBrauFgjC2XeDeHsb
+ YRHHzcf48sUXYPzDkL3b92gloN2IOqrqDqOUiglMBumP4NhAra43/0aOBPqbiMhR5310nnIo=
+X-Gm-Gg: AZFdTZekqzpPgJqABCpRjq92qBNUxLKMMIGuDJIW3T17O3xH0Q7y9LbpL+LsgALCDpS
+ kqLYFMve7hR5sBjzau5Z/K2bERNZCfhgFvxhSeetOV1wjVa6vNhDX6CxTCehrXFLv4rUw+rhF4j
+ 1suPQoMtXIK5GdwMWPLF9TFMGI4wmWYCnA4e4+jWaWeoTiN8fZLPbL3csSF0vX8jRFSkgKGLShK
+ LC4pUI7zCTL6RcSHEBpaAoka7+j33HQrzFaV9Oc+f8RO1AgbS3u6i8C1khJWEm6A6KYno1MqY/U
+ NtQbIfcrpuzQ8/RM0ta6v8HSUqmrJiY44I7Tyk+jx/FHhC4ig7ZnacrMNiroPFTgRAdadPdHkSu
+ 6yjTiHucqBFFe1G02QYwUa7U76BdB3iTb596bGf9bB19EZMmrtQgVMonbIPpoAJkxalA3pZ/rav
+ 4doIRPCrdCNQvICo7xiMnSWtiS1YvoXnfulA==
+X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id
+ 98e67ed59e1d1-3b5e0537a12mr8402737a91.1.1796633280858; 
+ Mon, 07 Dec 2026 00:48:00 -0800 (PST)
+X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id
+ 98e67ed59e1d1-3b5e0537a12mr8402723a91.1.1796633280404; 
+ Mon, 07 Dec 2026 00:48:00 -0800 (PST)
 Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th.
  [171.5.52.41]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e1c8744120sm1169647b3a.28.2026.12.07.00.40.02
+ d2e1a72fcca58-8e1341ef1d2sm1738085b3a.8.2026.12.07.00.47.56
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 00:40:05 -0800 (PST)
-Message-ID: <aac4cd33-3cb7-499f-bf50-1f2f989d48db@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 09:40:00 +0100
+ Mon, 07 Dec 2026 00:48:00 -0800 (PST)
+Message-ID: <81493247-8102-49fd-8e55-91a8d78cfec2@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 09:47:54 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/8] drm/msm/hdmi: Split PHY init from power up
+Subject: Re: [PATCH v2 4/8] drm/msm/hdmi: Add support for PM OPP table
 To: sashiko-reviews@lists.linux.dev
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
 References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253352@kernel.org>
+ <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
+ <sashiko-outbox-253340@kernel.org>
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <sashiko-outbox-253352@kernel.org>
+In-Reply-To: <sashiko-outbox-253340@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX9Jwo8+jjP92c
- F79ECYp8SKnGjuN1rYXnKSYJOWY/+nE/7pdHERHL5jcBSfCilAwaNug3MnjTbcv5M0FUERnpKbU
- Yoy47Kx/SSlxJeIiTL/tiOVFlgJsrS2a+p/5OJwNvNWpKb9FTpk0oaOEbT/QBKl+TnjEE3vZ9hr
- NyX9Lc6rk3ZzBK5aK1Zkt8vYmVE0l8lBjtEZNhU+uNdKyR2AR+bpN7vGB8lBQWJiT7muckpRbYy
- D8DZOSTj7ArK3GuP+2ZAwLFf9LDCaTT1i97X6bfFeZou1tMZd9NmL1DsolvEACfv/NSNcRhbKIj
- vNZXCRDU9Y8cq2FNMs65hOkUd/vgzwKlNzDi7YZWcL3uUqaPhqOQBhs+03Xm9MDOK74tPBKq/xX
- vkD4MZ8n2pdAiBw76IOzKmymHFZhD40xG8gMVm4PPXqKoWAD9DrczcpdJBSYPrBMUnX4hcAvD/l
- xIKoBl0KRDABppTvCvQ==
-X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b1670e7 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+X-Proofpoint-GUID: lAwcQDANi26GXAc79PYXtt_Mvy9C-Fm2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX7jTfzGlH44IZ
+ 9YR5Ua4AjjSQvksik31ghDmZY+FaNJkDb7TJD7M2Ci5s9c1L3cr0T2usyJRWBEU4+/NZgHmcO0r
+ 2U+MGh5H8FZa9Y4dyPuBo0U74qvgLhpm7JNq5gINaYDTws0z9BT9bh8wY9Urs6/6aFSp/uCGqCB
+ roWYhdgaSIvlwn/wYLQghQMcy5haazyNPRM7HWsobZnFpQ66wP1mVefnOiEKN0BYftKDwQrz6yL
+ aIZ0cUT4QT1+xN85TRDOBt3CaQh/9RxkaokEeXKvfF4BbWMzkVv/b+8cK5VFSKA4Pv05aLcXeYq
+ SNlUR65pxpBMsXCBUr6QN5V4PVnlwWBxvcXjEWndUFNVIsE72lxxOSfIPHzeQf5XFWhR1NDrvUr
+ l+QvQj5i8YrDeJj5nLu6cmxD742wdGzA7bE//pI0CfUoEWZaaPmXwbW3c/Upe5nl+oURaIx2Tuv
+ pUraAN2FnXytecwv9tw==
+X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b1672c1 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bdjvBMNitCbdsxW9qTIA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: GqI0_4WxQPaoG8oph8gqxk0VZC57qeg2
-X-Proofpoint-GUID: GqI0_4WxQPaoG8oph8gqxk0VZC57qeg2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfXz3hYKh01gHbm
- cnGfwGnKJGNR7CVjRg1XEuMPP2/sQPHsmwiE14rPg0sSJrsJK3OEaLdjM2ZBydNI2+ZzwGLfrEz
- oovI7cz7jIuj3cjwFilxeOgTsvtUHG4=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=CSO7eA40MHfkX17a4eQA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: lAwcQDANi26GXAc79PYXtt_Mvy9C-Fm2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX1qwGaE8NL4Yw
+ g+FUzeBAKslhlmw2kVC3hiKf9N/1wjngS6njBAiUTbWtqxVXKyzKLmullq6p+z/EGgblRlycIw/
+ 7yxNGdu1Pd+83tgPAPti/s3EiVsty28=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070024
+ impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070024
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,174 +147,96 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07/12/2026 06:25, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On 07/12/2026 06:18, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Medium] drm/msm/hdmi: unbalanced clk and PHY deinit in
+> - [Medium] drm/msm/hdmi: leak OPP vote on error in
+>   msm_hdmi_clk_prepare()
+> - [Medium] drm/msm/hdmi: ignored dev_pm_opp_set_rate() error in
+>   msm_hdmi_clk_prepare()
+> - [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
 >   atomic_post_disable()
-> - [Medium] drm/msm/hdmi: incomplete audio teardown and power_off() order
->   on clk error
-> - [Medium] drm/msm/hdmi: err_clk_prepare skips audio cleanup and
->   busy-waits 20ms
-> - [Medium] drm/msm/hdmi: unlocked PHY/clk setup and error path race with
->   HPD
 > --
 > 
-> commit 86892c34f188ad6af13ebd5d7874064d19bec8f3
+> commit 9449dbb5b148ba1908675275afe1569fadbaf3aa
 > Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > 
-> drm/msm/hdmi: Split PHY init from power up
+> drm/msm/hdmi: Add support for PM OPP table
 > 
-> This commit separates runtime PM power-on from extp_clk preparation in
-> the MSM HDMI bridge driver and adds init/deinit callbacks to struct
-> hdmi_phy_cfg so PHY initialization can run before configuring pixel
-> clocks.
+> This commit wires up PM OPP table support for the MSM HDMI driver using
+> the "extp" clock, replacing clk_set_rate() with dev_pm_opp_set_rate() in
+> msm_hdmi_clk_prepare() and dropping the OPP vote in
+> msm_hdmi_clk_unprepare().
 > 
 >> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> index 49587927e8a56..760d4721b2015 100644
+>> index 760d4721b2015..655ca0598eea9 100644
 >> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
 >> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
 > 
 > [ ... ]
 > 
->> @@ -312,12 +321,33 @@ static void msm_hdmi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+>> @@ -30,9 +31,10 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
 >>  
->>  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->>  
->> -	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
->> +	msm_hdmi_phy_init(phy, hdmi->pixclock);
->> +	/*
->> +	 * Re-parent clocks and set rates once phy is properly initialized.
->> +	 * OTOH, TX DATA on the phy should not be enabled before clocks are
->> +	 * configured.
->> +	 */
->> +	if (msm_hdmi_clk_prepare(bridge))
->> +		goto err_clk_prepare;
+>>  	if (hdmi->extp_clk) {
+>>  		DBG("pixclock: %lu", hdmi->pixclock);
+>> -		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
+>> +
+>> +		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
+>>  		if (ret)
+>> -			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
+>> +			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
 > 
 > [Severity: Medium]
-> Can msm_hdmi_phy_init() and msm_hdmi_clk_prepare() race with
-> msm_hdmi_hpd_enable() now that they run outside hdmi->state_mutex?
+> Should msm_hdmi_clk_prepare() return ret here instead of falling through
+> when dev_pm_opp_set_rate() fails?
 > 
-> Previously, clk_set_rate() and clk_prepare_enable() on hdmi->extp_clk
-> ran inside msm_hdmi_power_on() under hdmi->state_mutex.  In a
-> nonblocking atomic modeset commit, msm_hdmi_bridge_atomic_pre_enable()
-> executes in commit_work without modeset locks, while
-> drm_helper_probe_single_connector_modes() -> msm_hdmi_hpd_enable() can
-> run concurrently:
+> If OPP lookup or required-opps scaling fails, ret is overwritten by
+> clk_prepare_enable() and msm_hdmi_bridge_atomic_pre_enable() proceeds to
+> power up the HDMI PHY and enable HDMI TX without the required domain
+> voltage corner or pixel clock rate.
+> 
 
-Well, same was before - powerup() was called outside of lock, after
-turning on the clocks, thus the exact same scenario could happen.
+No, that's not a fatal error.
 
-Logic is, I presume, that HPD should not come before power up. Same
-here. No changes. I will re-order the code to match old style...
-
-> 
-> CPU0                                    CPU1
-> msm_hdmi_bridge_atomic_pre_enable()
->   mutex_lock(&hdmi->state_mutex)
->   hdmi->power_on = true
->   mutex_unlock(&hdmi->state_mutex)
->   msm_hdmi_phy_init(phy, ...)
->                                         msm_hdmi_hpd_enable()
->                                           mutex_lock(&hdmi->state_mutex)
->   msm_hdmi_clk_prepare(bridge)
->                                           msm_hdmi_phy_reset(hdmi)
->                                             <-- PHY/PLL reset mid-setup
-> 
-> Because msm_hdmi_hpd_enable() asserts the PHY and PLL software reset for
-> 100 ms, this can corrupt PHY/PLL configuration during bring-up.
-> 
-> Similarly, if msm_hdmi_hpd_disable() runs in this unlocked window before
-> msm_hdmi_clk_prepare() fails, it observes hdmi->power_on == true and
-> leaves REG_HDMI_CTRL enabled; err_clk_prepare then clears hdmi->power_on
-> and drops runtime PM without calling msm_hdmi_set_mode(hdmi,
-> hdmi->hpd_enabled), leaving REG_HDMI_CTRL enabled.
-> 
->> +	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
->>  	msm_hdmi_set_mode(hdmi, true);
 >>  
->>  	if (hdmi->hdcp_ctrl)
->>  		msm_hdmi_hdcp_on(hdmi->hdcp_ctrl);
->> +
->> +	return;
->> +
->> +err_clk_prepare:
->> +	msm_hdmi_phy_deinit(phy);
->> +	mutex_lock(&hdmi->state_mutex);
->> +
->> +	if (hdmi->power_on) {
->> +		power_off(bridge);
->> +		hdmi->power_on = false;
->> +		msm_hdmi_phy_resource_disable(phy);
->> +	}
->> +	mutex_unlock(&hdmi->state_mutex);
->>  }
+>>  		ret = clk_prepare_enable(hdmi->extp_clk);
+>>  		if (ret) {
 > 
 > [Severity: Medium]
-> Does err_clk_prepare leave HDMI audio enabled and call power_off()
-> before clearing hdmi->power_on?
+> Does the error path for clk_prepare_enable() leak the OPP vote set by
+> dev_pm_opp_set_rate()?
 > 
-> msm_hdmi_audio_update(hdmi) was already called earlier while
-> hdmi->power_on was true, enabling the audio engine and audio FIFO
-> interrupts.  Clearing hdmi->power_on = false here without calling
-> msm_hdmi_audio_update(hdmi) also causes the subsequent
-> msm_hdmi_bridge_atomic_post_disable() to skip audio teardown.
+> When clk_prepare_enable() fails, msm_hdmi_clk_prepare() returns without
+> calling dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL), and the
+> err_clk_prepare path in msm_hdmi_bridge_atomic_pre_enable() does not call
+> msm_hdmi_clk_unprepare().
 > 
-> Calling power_off(bridge) before setting hdmi->power_on = false also
-> leaves hdmi->power_on true while runtime PM is dropped, letting
-> concurrent ALSA callbacks access powered-off registers.  Clearing
-> hdmi->power_on and calling msm_hdmi_audio_update(hdmi) before
-> power_off(bridge) would match msm_hdmi_bridge_atomic_post_disable()
-> after 0499f0576e44 ("drm/msm/hdmi_bridge: Correct poweroff/audio cleanup
-> order in post_disable").
-> 
-> [Severity: Medium]
-> Is calling power_off(bridge) here necessary when neither
-> msm_hdmi_phy_powerup() nor msm_hdmi_set_mode(hdmi, true) has run?
-> 
-> power_off() executes a 20 ms mdelay(16 + 4) busy-wait intended to wait
-> for a final vblank before calling pm_runtime_put().  Before this patch,
-> an extp_clk enable failure called pm_runtime_put() directly without
-> busy-waiting under hdmi->state_mutex or enabling HDMI audio.
+> Because HPD holds a runtime PM reference (and genpd restores cached
+> performance states on runtime resume anyway), the shared domain rail stays
+> pinned at an elevated voltage corner while HDMI is off.
 
 ack
 
 > 
-> [ ... ]
-> 
->> @@ -337,6 +367,8 @@ static void msm_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
->>  	msm_hdmi_set_mode(hdmi, hdmi->hpd_enabled);
+>> @@ -62,8 +64,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
+>>  	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
+>>  	struct hdmi *hdmi = hdmi_bridge->hdmi;
 >>  
->>  	msm_hdmi_phy_powerdown(phy);
->> +	msm_hdmi_clk_unprepare(bridge);
->> +	msm_hdmi_phy_deinit(phy);
->>  
->>  	if (hdmi->power_on) {
->>  		hdmi->power_on = false;
+>> -	if (hdmi->extp_clk)
+>> +	if (hdmi->extp_clk) {
+>>  		clk_disable_unprepare(hdmi->extp_clk);
+>> +		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
+>> +	}
+>>  }
 > 
 > [Severity: Medium]
-> Can msm_hdmi_clk_unprepare() and msm_hdmi_phy_deinit() run unbalanced
-> here when msm_hdmi_bridge_atomic_pre_enable() failed earlier?
+> Can this trigger an unbalanced clk_disable_unprepare() on hdmi->extp_clk?
 > 
-> Since atomic_pre_enable returns void, DRM core still calls
-> msm_hdmi_bridge_atomic_post_disable() on teardown even if
-> msm_hdmi_bridge_atomic_pre_enable() aborted in
-> msm_hdmi_phy_resource_enable(), msm_hdmi_power_on(), or
-> msm_hdmi_clk_prepare().  In those cases hdmi->power_on is false,
-> hdmi->extp_clk was never enabled, and PHY resources are already disabled
-> (with err_clk_prepare having already called msm_hdmi_phy_deinit()).
-> 
-> Running these calls outside if (hdmi->power_on) underflows
-> hdmi->extp_clk with clk_disable_unprepare() warnings and invokes
-> msm_hdmi_phy_deinit() on an unpowered PHY.  Moving
-> msm_hdmi_phy_powerdown(), msm_hdmi_clk_unprepare(), and
-> msm_hdmi_phy_deinit() inside if (hdmi->power_on) would keep teardown
-> balanced.
-
-pre-existing issue, actually
-
+> msm_hdmi_bridge_atomic_post_disable() calls msm_hdmi_clk_unprepare()
+> outside its if (hdmi->power_on) check:
 > 
 
+Pre-existing issue
 
 Best regards,
 Krzysztof
