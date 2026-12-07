@@ -2,52 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7D1606A333
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1CD606A336
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=SUhmhVBJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEiUgtlg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BBDDB10FBF5;
-	Tue,  8 Dec 2026 15:44:04 +0000 (UTC)
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F3DB310E8B4
- for <dri-devel@lists.freedesktop.org>; Sat,  5 Dec 2026 15:14:08 +0000 (UTC)
-X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=PnmeG8LkZbt5908+ZjQkZaRtLl6ykonhnebdk6FlyuA=; 
- c=simple/simple; d=mieulab.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796483646; v=1; x=1797088446;
- b=SUhmhVBJLt2g+4yrLcVnviAsGF4xXGjiHzQISgS1WMCIkzjpvLbUoH+UzZyOIEjLVBZ8u6dy
- R8DkilauQAgvDkqFRXvVNhVviMkH9czo5dwuHwhHpx8FJLViBCGxQ6EvvqITebdcXyfqnjPb48R
- DMt89VeuzNPqN+yozZChigHWTjOi5zWtqTaLpyYfOtKk/gMugW4+Zy4PnMe3MUUUV9/F6i6Cf46
- r1I01fP0LjMe+NisxUQPVPDvAFrUhb4dxCZA3++eqLj2GUE9dmUPwoioap5vLeFaD+tc4bQzXsk
- xHYcaxiU+/ZwRiUYN3zAJGYA5uDNdFxZE+9+nIj7DLMew==
-X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 7760e81f6771e227;
- Sat, 05 Dec 2026 15:14:05 +0000
-X-Mizu-Trace-ID: 7760e81f6771e227
-X-Migadu-Flow: FLOW_OUT
-From: Zinan Zhou <zinan@mieulab.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Zinan Zhou <zinan@mieulab.com>, Ronald Claveau <linux-kernel-dev@aliel.fr>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C76F10FBF7;
+	Tue,  8 Dec 2026 15:44:05 +0000 (UTC)
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com
+ [209.85.210.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1AA810F4EC
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 17:19:11 +0000 (UTC)
+Received: by mail-pf1-f175.google.com with SMTP id
+ d2e1a72fcca58-8b612fd74e1so1533272b3a.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 09:19:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796663951; x=1797268751; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=/BKa7G9U7NBH8EYTzpeLXRm+fZiwMEIkUquNNd0e7oU=;
+ b=nEiUgtlgrmLtIAYGeYFLDHBgXM9ZgWFgtjHVsL6MaJfQ5V5tfzBxWeS/wpTvMmHPAM
+ bUVy61PCLQQx5f9kLFBH/v+WWr+zEdJ+fiVOJYzcH+VyJo6T4ugc0sjhcKjU79VERN1r
+ NgLsH+4advY717uruxNECIbSyVZ4LxctapjXJ+TQ1m7cGZcMaY1IbtwrnWnEh5uq0uUv
+ TK7dTc3ZLArcnguS9LP1TcjQQVMhIjFaXWs0uXHTveRnfy+8KU6baOrJyD2MGlDGCRFE
+ HEQlDyKiNtVzmVby399X6JL8ml9y+JcpJrEdANjk5yA5ExUFnK4nVt0TCMxszOZnemIE
+ ORbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796663951; x=1797268751;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/BKa7G9U7NBH8EYTzpeLXRm+fZiwMEIkUquNNd0e7oU=;
+ b=dlqRre9AQmyw+POA8qTzY+V0u2j9rfwISt0CDUO24IzUpu1sGUARSA2g3BZjuq6tNT
+ Y4pCHbZuEuxDNY48Iu5UdwFpEOaRrAoIzRQiXAslmc1EP2LQIwMb1E5nCi0MBO6SkSYm
+ 3yXm6oOr4B2TDLGXeSB5lCZOlCukecYJHF3Vy1dhsUBKBhTSOHxOOsdJTNNtRi4IpPzT
+ AOzo9qui4po/RHf8xz31JKYT1s196b96fbhtUlae4PsXvF42fQiEdYaRxT5taf+xGhaM
+ TiebtRUPwrgdaedNwsBDNjtPY/jExSwXYGvLiEmA7+M1+reo2v9IMlR2x+rFuAuDqe/X
+ D9Nw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErES9Tiid5qo9GwwP3D0F5zCXgwyd9MDjo02OHHfuCBC9a3yol4N5crqoDgm7eDzCagywN15pasU/7s=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+Zipn8+222NbgHtOSQiv/foCY49ilyozOHue6VrhszU1opOwVV
+ NIfrSp3Lq8FHVCIT2yp9NlF8dkGcDG2AR8vdQT8oRDaRet9gdWs1GPBqdeLg0ZQsMbA=
+X-Gm-Gg: AZFdTZfNej9W8SFEtNjlXYdDvH9fTTPdbfaHwRqlWR6bcmI3YH3EI90EIvWmu4b/bhu
+ SctJ5IZa0rBPkJl9dNIoh+naZ5y939+AbOo/F1Tsb7YbA12cE+imNHdaKes7M15nSuHuTmxGISo
+ NNr3kwkkN94S7hoVXqWHYNNht2R2zyw08kEz5jrdEpHZTCtiJkjvGAWm/f8H8U5rPgQkmcn6ZPP
+ R0UavHwYVHJug0dysnugO6856OtOEacZ5FNbdQwkmrnZhOm8GFf3gW0HXc1xlJ+CVAYLkxbnt55
+ o7UkBzDyMECM7qMxhbFhYiiEceSeNW+jwexktgrzLQg/Xf4B32GCB7gT6it6/kyRPljNlD6GvnD
+ XNxsZ3PyAOczmjDlWhSwT8cY39+TlOPRLLAcxjo2A7RSZVvVw2Cr0urBLYMKCWTaqIUsX30D7PL
+ 4GFnKatYB+8Vpnx4TevbE3ykWQYh7pEi7azvZ5Juc2kcwjJ1CfLzRF8HjzbLDDYb4xz2az1xDjJ
+ cghR0qsMCf+2H5Dqbu1zUnQafxM8DbPS7Ecu0qGjxOOPWL75hrGx4aQUEWVvs9NyLGK7CWOBUuQ
+ xqhU0NnCtxet1vE0WnbiATZQH+OpBlMUY1HSmT8fdbMzcAVcDKIkk00VlcsaGVFv7mjqySrobUS
+ Pq2vqTggOtGOOSVgqamIetfoWzAtEku1vobyGyXlFGfesdznZMCZRbq201dgs6572
+X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id
+ d2e1a72fcca58-8de2e3dc402mr8909182b3a.48.1796663951207; 
+ Mon, 07 Dec 2026 09:19:11 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com
+ (2001-b011-2005-592e-19d3-d0b1-8e30-d4e5.dynamic-ip6.hinet.net.
+ [2001:b011:2005:592e:19d3:d0b1:8e30:d4e5])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8e03a36398esm3382231b3a.40.2026.12.07.09.19.07
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 09:19:10 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: [RFC PATCH v2 2/3] phy: amlogic: meson-hdmi-tx: add GXLX2 PHY data
-Date: Sun,  6 Dec 2026 00:13:16 +0900
-Message-ID: <20261205151317.4017910-3-zinan@mieulab.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205151317.4017910-1-zinan@mieulab.com>
-References: <20261205151317.4017910-1-zinan@mieulab.com>
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: linux-pm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] drm/rockchip: cdn-dp: Fix runtime PM usage counter leak
+Date: Tue,  8 Dec 2026 01:18:25 +0800
+Message-Id: <20261207171826.59058-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -63,138 +93,40 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The HG680-LC vendor kernel uses GXL PHY settings on GXLX2 except for
-CNTL0 in the 297 MHz rate bucket. Add the corresponding table and select
-it for the GXLX2 HHI auxiliary device and the legacy DRM PHY lookup.
+pm_runtime_get_sync() increments the usage counter even when it fails,
+and the error path here does not drop it. Use pm_runtime_resume_and_get()
+instead, which leaves the counter unchanged on failure.
 
-On the HG680-LC, 2560x1440 at 74.97 Hz produced a visible desktop at
-a 304.250 MHz pixel clock, exercising the GXLX2-specific table entry.
-Video and stereo HDMI audio also worked at 1440p59.95 (241.5 MHz).
-
-Assisted-by: Codex:gpt-5.6-sol
-Assisted-by: Codex:gpt-6
-Signed-off-by: Zinan Zhou <zinan@mieulab.com>
+Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
- drivers/phy/amlogic/Kconfig                |    2 +-
- drivers/phy/amlogic/phy-meson-hdmi-tx.c    |   26 ++++++++++++++++++++++++++
- drivers/soc/amlogic/Kconfig                |    2 +-
- drivers/soc/amlogic/meson-gx-hhi-sysctrl.c |    1 +
- include/linux/phy/phy-meson-hdmi-tx.h      |    1 +
- 5 files changed, 30 insertions(+), 2 deletions(-)
+Found with a Coccinelle script that checks runtime PM get/put balance on
+error paths. The patch was prepared with the help of an AI coding
+assistant (Claude).
 
-diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
-index d6f781812b4b671b6147b94e6c551ae1b652a02f..656afc81d739e7f46a598eded9adb99ae48e12f2 100644
---- a/drivers/phy/amlogic/Kconfig
-+++ b/drivers/phy/amlogic/Kconfig
-@@ -12,7 +12,7 @@ config PHY_MESON_HDMI_TX
- 	select MFD_SYSCON
- 	help
- 	  Enable this to support the HDMI TX PHYs found in Meson8,
--	  Meson8b, Meson8m2, GXBB, GXL, GXM and G12A SoCs.
-+	  Meson8b, Meson8m2, GXBB, GXL, GXLX2, GXM and G12A SoCs.
- 	  If unsure, say N.
+ drivers/gpu/drm/rockchip/cdn-dp-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/rockchip/cdn-dp-core.c b/drivers/gpu/drm/rockchip/cdn-dp-core.c
+index 335177aacdef8..6fbd2fca16533 100644
+--- a/drivers/gpu/drm/rockchip/cdn-dp-core.c
++++ b/drivers/gpu/drm/rockchip/cdn-dp-core.c
+@@ -107,7 +107,7 @@ static int cdn_dp_clk_enable(struct cdn_dp_device *dp)
+ 		goto err_core_clk;
+ 	}
  
- config PHY_MESON8B_USB2
-diff --git a/drivers/phy/amlogic/phy-meson-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-index 66bf841411fd2783002899178c9fea10699b5879..2ac21cdd80be04671a82a79fc449e19506d8af93 100644
---- a/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-+++ b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-@@ -104,6 +104,18 @@ static const struct meson_hdmi_phy_rate gxl_rates[] = {
- 	{ 15900000,  0x33604142, 0x0016315b },
- };
- 
-+/* GXLX2 */
-+static const struct meson_hdmi_phy_rate gxlx2_rates[] = {
-+	/* 5.94Gbps, 3.7125Gbps */
-+	{ 371250000, 0x333d3282, 0x2136315b },
-+	/* 2.97Gbps */
-+	{ 297000000, 0x33353382, 0x2036315b },
-+	/* 1.485Gbps */
-+	{ 148500000, 0x33303362, 0x2016315b },
-+	/* 742.5Mbps, down to 159Mbps */
-+	{ 15900000,  0x33604142, 0x0016315b },
-+};
-+
- /* G12A */
- static const struct meson_hdmi_phy_rate g12a_rates[] = {
- 	/* 5.94Gbps, 3.7125Gbps */
-@@ -146,6 +158,17 @@ static const struct meson_hdmi_phy_data gxl_data = {
- 		    PHY_CNTL1_FIFO_WR_EN,
- };
- 
-+static const struct meson_hdmi_phy_data gxlx2_data = {
-+	.rates = gxlx2_rates,
-+	.num_rates = ARRAY_SIZE(gxlx2_rates),
-+	.max_rate  = 600000000, /* HDMI 2.0 */
-+	.has_cntl3 = true,
-+	.cntl0_init = 0x0,
-+	.cntl1_init = PHY_CNTL1_INIT,
-+	.cntl1_en = PHY_CNTL1_CLOCK_EN | PHY_CNTL1_FIFO_EN |
-+		    PHY_CNTL1_FIFO_WR_EN,
-+};
-+
- static const struct meson_hdmi_phy_data g12a_data = {
- 	.rates = g12a_rates,
- 	.num_rates = ARRAY_SIZE(g12a_rates),
-@@ -323,6 +346,7 @@ struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
- 	static const struct meson_hdmi_phy_data *const soc_data[] = {
- 		[MESON_HDMI_PHY_GXBB] = &gxbb_data,
- 		[MESON_HDMI_PHY_GXL]  = &gxl_data,
-+		[MESON_HDMI_PHY_GXLX2] = &gxlx2_data,
- 		[MESON_HDMI_PHY_G12A] = &g12a_data,
- 	};
- 
-@@ -362,6 +386,8 @@ static int meson_hdmi_phy_aux_probe(struct auxiliary_device *auxdev,
- static const struct auxiliary_device_id meson_hdmi_phy_aux_id_table[] = {
- 	{ .name = "meson_gx_hhi_sysctrl.gxbb-hdmi-phy", .driver_data = (kernel_ulong_t)&gxbb_data },
- 	{ .name = "meson_gx_hhi_sysctrl.gxl-hdmi-phy",  .driver_data = (kernel_ulong_t)&gxl_data },
-+	{ .name = "meson_gx_hhi_sysctrl.gxlx2-hdmi-phy",
-+	  .driver_data = (kernel_ulong_t)&gxlx2_data },
- 	{ .name = "meson_gx_hhi_sysctrl.g12a-hdmi-phy", .driver_data = (kernel_ulong_t)&g12a_data },
- 	{ /* sentinel */ }
- };
-diff --git a/drivers/soc/amlogic/Kconfig b/drivers/soc/amlogic/Kconfig
-index c0d05d92078be0734363523f684c2fd7676c0478..f8ef445a9e2b797884a8f4885d4bc0db9cb8d2a5 100644
---- a/drivers/soc/amlogic/Kconfig
-+++ b/drivers/soc/amlogic/Kconfig
-@@ -45,7 +45,7 @@ config MESON_GX_HHI_SYSCTRL
- 	select GENERIC_PHY
- 	help
- 	  Say yes to enable the HHI system controller driver for
--	  Amlogic Meson GXBB, GXL, GXM and G12 SoCs. It registers
-+	  Amlogic Meson GXBB, GXL, GXLX2, GXM and G12 SoCs. It registers
- 	  the system controller as the provider of the internal
- 	  HDMI TX PHY.
- 
-diff --git a/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c b/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c
-index d4ef41e422a27e7b35aca9d4b69eab6f13f99a0d..f7bf7df0e773a15e6cd1b677ec1f931cd2ca5c0a 100644
---- a/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c
-+++ b/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c
-@@ -39,6 +39,7 @@ static int meson_gx_hhi_sysctrl_probe(struct platform_device *pdev)
- static const struct of_device_id meson_gx_hhi_sysctrl_of_match[] = {
- 	{ .compatible = "amlogic,meson-gxbb-hhi-sysctrl", .data = "gxbb-hdmi-phy" },
- 	{ .compatible = "amlogic,meson-gxl-hhi-sysctrl",  .data = "gxl-hdmi-phy" },
-+	{ .compatible = "amlogic,meson-gxlx2-hhi-sysctrl", .data = "gxlx2-hdmi-phy" },
- 	{ .compatible = "amlogic,meson-g12a-hhi-sysctrl", .data = "g12a-hdmi-phy" },
- 	{ /* sentinel */ }
- };
-diff --git a/include/linux/phy/phy-meson-hdmi-tx.h b/include/linux/phy/phy-meson-hdmi-tx.h
-index fe76a5f7efdb29e39abf63356d40d6f6ede55da1..ea3d2461224a94e30bac67e910765c0765f011f6 100644
---- a/include/linux/phy/phy-meson-hdmi-tx.h
-+++ b/include/linux/phy/phy-meson-hdmi-tx.h
-@@ -9,6 +9,7 @@ enum meson_hdmi_phy_soc {
- 	MESON_HDMI_PHY_GXBB,
- 	MESON_HDMI_PHY_GXL,	/* GXL and GXM */
- 	MESON_HDMI_PHY_G12A,
-+	MESON_HDMI_PHY_GXLX2,
- };
- 
- /* DEPRECATED: compat for DTs without "phys" on the HDMI TX node */
+-	ret = pm_runtime_get_sync(dp->dev);
++	ret = pm_runtime_resume_and_get(dp->dev);
+ 	if (ret < 0) {
+ 		DRM_DEV_ERROR(dp->dev, "cannot get pm runtime %d\n", ret);
+ 		goto err_pm_runtime_get;
+-- 
+2.34.1
 
