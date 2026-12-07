@@ -2,86 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE169606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F033A606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTDEv6zj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOfr4FxW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BDE510FBC9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30C8F10FBCA;
 	Tue,  8 Dec 2026 15:43:42 +0000 (UTC)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
- [209.85.221.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1388B10ED04
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 23:11:07 +0000 (UTC)
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-492fcbfaa88so908059f8f.3
- for <dri-devel@lists.freedesktop.org>; Fri, 04 Dec 2026 15:11:07 -0800 (PST)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
+ [74.125.82.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 947F810F163
+ for <dri-devel@lists.freedesktop.org>; Mon,  7 Dec 2026 10:19:33 +0000 (UTC)
+Received: by mail-dy1-f173.google.com with SMTP id
+ 5a478bee46e88-33c10faf6easo436893eec.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 02:19:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796425865; x=1797030665; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796638773; x=1797243573; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ti5jXHhgcMUfDFget8qpzo6hdaxER6DZ39hX9J8tyc4=;
- b=PTDEv6zjnjTQUNvbrUHXgVibs4A1+0Xxb5Ni9qZKMMeZJvDz0c0jh9kwk2rMVSXwt5
- jteuPU1fi05J32O7uMB7xH+6pqnUOLxMOBZMvGExuxg/xhuGqt7+YMu4knbQofnRxGu1
- HdBwvlZH0BZHDJt0FkAGXd50qWBw76feI3nlN6yAvtXFpPQzyfYuFFqh53RzBrr+W8VK
- 8BKr7aCr2gdRYHMLudeuMtEGyPDruj58iLEBFSRfFdvj8fNvymvg9rE/2fa9AP2nrWhC
- wMUfTR+Y5Z2QU0Wad7NBm2sIU0JNwIOa6pKmKEPGpolqRpVb5gisSAj5YQQG+L3pU1v0
- BpXg==
+ bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
+ b=TOfr4FxW4bXrOSMe04xu0FwgAM4/e3cNGFIiHk9VIO1SXntJ61R8ycy5+H7hvpgDsz
+ 8sit0lMiZRCO6JgGR3tVbNNgCGVQ8AY0ho6Y3YGgkwzShyoQDco5sWFsOFQFv07SrY74
+ +CqvI0E+b/NshMr45OH+J3/6rgLq6d47Z1rdXut8hCsGoLgr9JB/JACZ0VIziHZi4DZY
+ GuYHL4RA9tZMtt9MBcLt551bbVHsKmRKv7gJvR1M33xpM2+DEqx+eREYhEgMNA2U2WFJ
+ S5AellwdNka1XVzqCKl4tQGyyMsQO6v9KsNz2e+uyLItGNfnQObNSYn/fZ1yNwKou4zb
+ YGfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796425865; x=1797030665;
+ d=1e100.net; s=20260707; t=1796638773; x=1797243573;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ti5jXHhgcMUfDFget8qpzo6hdaxER6DZ39hX9J8tyc4=;
- b=OEj24Mez4464se3CQldwumLVqo8OrzLGtqusjJFzkX8h0zs0ELukxp0ernInEyzafl
- xzGwW9kqo3nP53QtmmVXZGghJbEQ9p3z+M24p9MFeApLqRUEwQsF/lhht8mZxSQdK4Ip
- kYQ8MRVXSqWq4NTiGF6J1fuwXjH1lkOWHVvCZ/pYmVNO/DfH2eG7Oh7B3SwCZ4aQgNt2
- NGrw14MEuY3uk2+d01zRElEJrmDs7yO8vKJjyvBtHLP2YxW4uaDYazWcom9w0HEe5Neo
- 62afssWZl5N6pbQn5cEKGcCDP+zk8wkMtO7OTgmMvTqGtgi+D1j19baYQl8DxBBIhB02
- hAVA==
+ bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
+ b=eJb+ixLB8YDEpFF3H4MruRcobsXiCtYT3W2cIK/yyU0NveeODt/FDLlabrnXztqie5
+ 7lH6EbvM/8Rs40RGM2TAzLdC62KV4M355anO0hicgQn7tMuJgfLWvuqxkxHbSCtpONAv
+ veSr2qJrHPm2m+29pBCtkDHkmMrAYaCZkX17pYKEbWZGpVa90Ap2e0USHMHAstBN7f1Q
+ jdhRnRaP83UMkMc89Xknj60lGQMZafRkvawRpzZsO1I8r5JcrsWaG5BXIrBtuRwYQGZa
+ nNM7e1GhTBmIXFsFoJJbU1LjvHUqjR31xJlmE2hAdOA46j7D+X4me2B5n4Eh/JmC8zv+
+ zDIg==
 X-Forwarded-Encrypted: i=1;
- AL+hErERSNmKLiKcrcL6mu426ZzSC/hdGwyC2WZz0SBvxthXq4UQiI6LbiZVD82rNqxeDGSgBz0JFm6kJG0=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFnbQaU9WPvavUfLipLXoN5S0OdCZJD3CeO5tJeR8yvNslHFArp
- hT7H6S3uX2EEqj/KRgetzuUvEl5ii4jnTBG6UuIhlTUTPdNdUB1xeO/E
-X-Gm-Gg: AZFdTZcwa7zlHbvoyPRafrx4b0tu97eFJRL7kefbQ8OkCoyySfKXL1I43fvz1yOf9zX
- eLoruqXR6l1queiTWgcyJCwY6rTtsOmQJPz94so1+1W1L8xUYk482MAQaUgL20KWF0dvpg9H6PW
- ICIn0QTyNPl+LKWqP2+1lF7KeuiKgCccBMh11QrtysYuogxArZW/0RyTzTAgfke6xRfhBMyLJyy
- czp6hgtfXBrDIjdFaPqxgLJCOAVKDMHKhs1gOc9K9B7B/WUHYjIl+zVxACRQxMtCaWk+CBeo5oK
- 9VaZkGUIhvS7MjND3wQQYigf70gP5dEGCM41nHvHu6DdK38ZV80Ov+lzuzRiixKkKTizt6PBOQ0
- p6WOUV1txWSMAZg8NadsCI7NPSZ9fbZF5T1prPRzmZi7dwsF5oloHVeJ5p8KQ48Ie/T1fjCQ1HD
- PPgW9hqSWeij5wMcVMzVe8vYxj3TqO1rNIlfhx1pyMXrpM086sFx9QqIzUPMmjMG8Jd9MeQ4fTw
- r1h5i1DpUNsGnZF0Q/mYeDuDUOF9MHxOKVKb+i4DRncMRxQudq+r+FyoV29bag/vNxeCS4VCKC6
- XlB3U1rxAHFXyf/Hhk8/8XMh/6AazuWhJxj3EqHI9a++aE4dRAzNGkmzH25///Sw7649oy4CC8g
- AU9yADtN1s/qY7Tp99b7+
-X-Received: by 2002:a5d:594a:0:b0:4a3:d77e:4659 with SMTP id
- ffacd0b85a97d-4d1e2b0795amr4536410f8f.6.1796425865408; 
- Fri, 04 Dec 2026 15:11:05 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de.
- [188.245.103.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17302b0c9sm7707857f8f.28.2026.12.04.15.11.02
+ AL+hErGAMi6pymNLUjJn4Y8GYbmN6oArI/0w6Vndnq4h3lk92pnUT7lmeQo9KgZr/3lcyhDKe1ulngeyL9E=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z93hKUH5qf77FhPGVNsj9NmK8P11SQQQvpafPwszTx65PMXwR4x
+ wBtdK+6gHhmr7WNuqARvFGEfNotuSTxDUFk6ND5oHU1zkrZKFXDBbvlJ
+X-Gm-Gg: AZFdTZdrIN0uL2B4nNwIW1GdI8vODlvioVqqIwVK8Ib0sCDb/GGE3scH9YLbLxi8R+m
+ TEi8z4oNtr26XOdMZKlbOzkLxh7nDddKynCkWXo/6MNPNi1jyqPGIANJJywXHQTQAj0T9qqYgvA
+ oLVdQwxN7+JpNQpzXd4UFDI135/jndSm7qj4Hwigy0P/TfLEHJYmy0EnakE/AQ1J2NQLJCa4sTu
+ v0Z31UeDUeAZ91iMTlB2yqpV3bOegykk/BRfBHp5d/o4Opt43IyRCUiB5ge/21zB1UZVx4h/Dun
+ geN1G9X4M6AZdr1sWDf8bMnx9miiC6faIVZKpQe2UgCzyZxhRb4tQyIgjnkIx6SiWfcM6H9eiET
+ 4d0Sr5J20p5WPyxsiLpGwfG3mzWu87eOGDczpN7U4vWgw0CHuJ7KcJPHNPTyKTZVQX7FDPNsMA6
+ w4E3XNFEryf7cYu2Ut5TxyWeO5sqNd8nU5s114snFau9Bb/Z2YMXRO8RpoNEnEQhkzYxiKKaSmX
+ WPW7tSOA1Yn9m32trOtgWc3rifBNRFITZuon27ULffohPS3A2pkh9Ki42zshevLh4GOnJ0T/GIh
+ +hLXPS/foREGOhe6EMUbBbqT6TvlD//wTBkUIQLw/P3UG1YALcxST6ZUCKmUba/BJ6l9cIbCzWQ
+ OA3PRql9IHZyUB1KeIggb4JMY/bid7B0czID1IAb1VP/3KFiUBp4+HcDZtpMFuYybgG29rFZVdM
+ WRPE/PWCyC9gwMKYVsFv0qK12s+4+3B8E+NbqQIHYdtUAje/E74dAMdOMzsjLca4SHYD84xhZjg
+ T82Y50aJT7cbbzUKIittUlr
+X-Received: by 2002:a05:7300:4718:b0:36d:5fbc:8c8d with SMTP id
+ 5a478bee46e88-38760710baamr11040160eec.2.1796638772691; 
+ Mon, 07 Dec 2026 02:19:32 -0800 (PST)
+Received: from cachyos-aura ([2409:40f3:1440:6287:3548:2f5:38c6:3cfb])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-387521bb842sm39615587eec.15.2026.12.07.02.19.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 15:11:04 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 1/2] drm/msm/gem: defer shared GPU VM teardown until last
- VMA user
-Date: Sat,  5 Dec 2026 02:10:57 +0300
-Message-ID: <20261204231058.699120-2-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204231058.699120-1-vlwwwwww@gmail.com>
-References: <20261204231058.699120-1-vlwwwwww@gmail.com>
+ Mon, 07 Dec 2026 02:19:32 -0800 (PST)
+From: Navon John Lukose <navonjohnlukose@gmail.com>
+To: ukw2d <kromerx@gmail.com>,
+ =?UTF-8?q?Tales=20A=2E=20Mendon=C3=A7a?= <talesam@gmail.com>
+Cc: Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+ jani.nikula@intel.com, julia.filipchuk@intel.com, stuart.summers@intel.com,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
+Date: Mon,  7 Dec 2026 15:49:20 +0530
+Message-ID: <20261207101920.1266774-1-navonjohnlukose@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
+References: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,133 +95,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,
-	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GPUs without per-process pagetables (a2xx-a5xx), every context shares
-priv->gpu->vm.  When a buffer is shared between two processes (for example,
-an app and a compositor via dma-buf), closing the handle in one process
-calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
-down the single shared GPU VMA while the other process is still rendering
-with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
-faults and display corruption.
+Hi Vlad,
 
-Skip the per-handle teardown in msm_gem_close() when ctx->vm is the shared
-priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() once
-vma_ref drops to zero -- matching how the shared priv->kms->vm is already
-handled.  Check has_vma() before waiting on fences or locking priv->gpu->vm
-so GPUs with per-process pagetables pay no extra cost.
+That variant is already posted as a follow-up to d5b0bf3f37f1:
 
-After waiting unlocked for fences, re-check both vma_ref and fence
-signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces()
-so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
-with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
+https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
 
-Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- drivers/gpu/drm/msm/msm_gem.c | 58 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 57 insertions(+), 1 deletion(-)
+It adds XE_BO_FLAG_FORCE_WC next to NEEDS_UC for the workaround buffers,
+so the CPU mapping is write-combined while the GGTT side stays uncached.
+On Tales's 7d51 it took resume from 2.43-2.97 s to 0.39-0.40 s, and he
+gave it his Reviewed-by and Tested-by. No maintainer has replied yet and
+Intel CI has not run on it.
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d14..aac5926fb 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -53,8 +53,21 @@ static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
- static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- 			    bool close, const char *reason);
- 
-+static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-+{
-+	struct drm_gpuvm_bo *vm_bo;
-+
-+	msm_gem_lock(obj);
-+	vm_bo = drm_gpuvm_bo_find(vm, obj);
-+	drm_gpuvm_bo_put(vm_bo);
-+	msm_gem_unlock(obj);
-+
-+	return !!vm_bo;
-+}
-+
- static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- {
-+	struct msm_drm_private *priv = obj->dev->dev_private;
- 	struct msm_context *ctx = file->driver_priv;
- 	struct drm_exec exec;
- 
-@@ -69,6 +82,15 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (!ctx->vm)
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, all contexts share priv->gpu->vm,
-+	 * so tearing down the VMA on handle close would break other users of
-+	 * an imported/shared buffer.  Leave it to msm_gem_vma_put() once the
-+	 * last user is gone.
-+	 */
-+	if (priv->gpu && ctx->vm == priv->gpu->vm)
-+		return;
-+
- 	/*
- 	 * VM_BIND does not depend on implicit teardown of VMAs on handle
- 	 * close, but instead on implicit teardown of the VM when the device
-@@ -105,6 +127,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, every context maps the object in
-+	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-+	 * and the reference it holds on the object, once the last user is
-+	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-+	 * don't wait on fences or lock the global GPU VM.
-+	 */
-+	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-+		struct drm_exec exec;
-+
-+		for (;;) {
-+			dma_resv_wait_timeout(obj->resv,
-+					      DMA_RESV_USAGE_BOOKKEEP, false,
-+					      MAX_SCHEDULE_TIMEOUT);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref))
-+				return;
-+
-+			msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
-+				drm_exec_fini(&exec);
-+				return;
-+			}
-+			if (dma_resv_test_signaled(obj->resv,
-+						   DMA_RESV_USAGE_BOOKKEEP)) {
-+				put_iova_spaces(obj, priv->gpu->vm, true,
-+						"vma_put");
-+				drm_exec_fini(&exec);
-+				break;
-+			}
-+			drm_exec_fini(&exec);
-+		}
-+	}
-+
- 	if (!priv->kms)
- 		return;
- 
-@@ -112,7 +167,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	struct drm_exec exec;
- 
- 	msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
--	put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
-+	if (!atomic_read(&to_msm_bo(obj)->vma_ref))
-+		put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
- 	drm_exec_fini(&exec);     /* drop locks */
- #endif
- }
--- 
-2.43.0
+It applies to 7.3.y (I carry it on 7.3.5). If it brings your resume back
+to ~0.3 s, a Tested-by on that thread would help.
 
+#regzbot monitor: https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
+#regzbot fix: drm/xe: Map Wa_22016122933 buffers WC on the CPU side
+
+Thanks,
+Navon
