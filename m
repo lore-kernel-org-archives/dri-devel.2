@@ -2,57 +2,118 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0423606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09329606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aXgB9T4f
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uHPRRPl2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5813910F7E0;
-	Tue,  8 Dec 2026 07:32:09 +0000 (UTC)
-Received: from mail-m1602365364.xmail.ntesmail.com
- (mail-m1602365364.xmail.ntesmail.com [160.236.53.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95C5610E385
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 07:32:02 +0000 (UTC)
-Received: from [127.0.0.1] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 701fb99ea;
- Tue, 8 Dec 2026 15:31:58 +0800 (GMT+08:00)
-Message-ID: <ce6277c7-4fca-4ce9-b768-9873fbdcf6f9@rock-chips.com>
-Date: Tue, 8 Dec 2026 15:31:56 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67D4510E26F;
+	Tue,  8 Dec 2026 07:35:09 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 382F910F7B0
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 07:35:02 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bb70074ab2so32854715e9.0
+ for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 23:35:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796715300; x=1797320100; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=oiXt16l/zZ13p9UV+DIQdiS7Kdp79SCze1ggV9buo0c=;
+ b=uHPRRPl2XNATopA5rGBs6XxGJmFW4zjUXylb5B5lErs7gPZEpkiLQlu/hvD5DpqVA6
+ ENIj9CcCU9DfPCnxydFsDodMe1KB4+QfdSKK7eoA1R1/OnGFyNzzC/QdohLPpRD+xJZ3
+ 6nz7X31x7nt5C8HHQrm/RTmd6NfdxQpOH5WTKdY+hUZLvyzV5/RePZbkzHt4Mf5+fisS
+ NCZC9OEn1khwa1Cd1+rjII9+p3lmX+lKYY7eMVBIUerRhGJ5ohOY6yQHNNAROo9nPuZO
+ 0Pw6YBryqsKU3S7rsqyyJKCQBKHNOS0YWlt0hVZwQ2ff5NpJoNCphogKOl3zmN2i9a99
+ onnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796715300; x=1797320100;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=oiXt16l/zZ13p9UV+DIQdiS7Kdp79SCze1ggV9buo0c=;
+ b=hc2yex5EL6th1pXOUyRa6CBK2qGVEGWw/tPqhT5yPlLK2KS3hbI6G7fC9SIz+jXktm
+ 56b3WWuyTRl/432JmnwACbteQYaLIC+rAtHPVLuNik0sbRUikI7rTNsUC0G30RW6D/WR
+ wBpb4ne9rU+OAadKpVSdBQ4odBe15YlnmFpUA0uJhTnTdPKm0tSKONapsyT3S8mLIKj0
+ DmUDdMx5o+xKK0/ij2PAf9+m8rjrM53WAm+TFKHQ2q6gfW1PxRQsr15rG0HoZYXAZgIK
+ CJgKKZKrbEeOQ87rdXLNLQblfMqZoXNNAjFM3ww4A4pv9QXGHkiVsn6wm9svx3BhDosK
+ YIJw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHNEvQ1+AXFPHvJ9enO2Sl9xzrCtkFyjzfBh17iwgPixT/LGCb30+SFGytdon/VZxhVl+GBgoxXEUc=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9c21Ox/1zHe07GYxun6FQSZN0SuR35SJtPhKZukl/3/8x+IsV1
+ gIw5GWyo3EwmO6H8xsye4aMXLgWil6IuXnoxq51aMfnh+U+GQce0M1XxUxMqp94E9P0=
+X-Gm-Gg: AZFdTZc69uHpNuz5J+qdSKsc9A1PjTrxeVwIdCZJcfhx8NQhaPTkUDwXmohR/OHwrgb
+ j8zMT0a1YOH/+MibvWng8M/QmWD8Hoo8kBaTuoyZG1FFKBd2r3D73VrEM3RJ6CTmlFhvZtAws8j
+ YjE0ep4Mj/iXYSHERgdtih0UX5FM4JSn3SPD5AwglzUsqmZTZwNPl7tjLixTjctj/nIJ20pEVze
+ Iwr3d4Ag4kjQHUpRmlRI5295PpATuuPuEPSCxrwwWXyHcO6dYLUPLThYI+9P8m7UOV461nuF7oI
+ JFi5nCrmi+aDb3OVmzlB2YcFDIb0sPp2xCUN7bXROk9YEhQUfyYr0hcSjFMEMWQO0lKaBN7UCQ0
+ cx0wRuHEJ7vIG5As8liX3B/1oCNBm68zm4I+Xs2hed248yC1D47+/4ekB43dDBGG9EKze+yYG3W
+ TTBS+7qqPdRJgOWCKX9Z1iK/5NiCqOjUCw2IE/ASDREf9wVQprNQXU8PGKLdN0qLtmkPfeqGMTR
+ ebc+Tf2O2tq/HQEXSNA7zKk864QshS9j+ziOJ/rZNGfHA6remp1wTvVwsYcl2RCaEzAy9aBn2vw
+ 8jVTHCKqx/AwX6MmedI+xG1x0vArs1hzG5QZVkaB+jlPJMAkjg9xPH4x/yqzcexzQrbzvjBfo/X
+ kDBDm+qhUpSh8ULHbZaYmbMkTafpC
+X-Received: by 2002:a05:600c:c4a7:b0:4bc:8f7:5e4c with SMTP id
+ 5b1f17b1804b1-4bc08f75f2bmr18192775e9.16.1796715300493; 
+ Mon, 07 Dec 2026 23:35:00 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:921e:cf14:d44a:cdf7?
+ ([2a01:e0a:106d:1080:921e:cf14:d44a:cdf7])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc078c209asm40567875e9.1.2026.12.07.23.34.59
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Dec 2026 23:35:00 -0800 (PST)
+Message-ID: <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+Date: Tue, 8 Dec 2026 08:34:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>, Tim Surber <me@timsurber.de>,
- dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev
-References: <20261207213828.842285-1-me@timsurber.de>
- <sashiko-outbox-255253@kernel.org>
- <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
- <69b6fc54-e5c2-43e4-a8d3-13d4862cf563@rock-chips.com>
- <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
- <403385d4-317e-45ac-b785-9799845b4ba4@rock-chips.com>
- <CAGXv+5FnL8HXNSmUSws6Lzzy0nMV8kj2Vs3yZ3EAh=ScmizCuQ@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAGXv+5FnL8HXNSmUSws6Lzzy0nMV8kj2Vs3yZ3EAh=ScmizCuQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25491006d03a7kunmf42d8cf25c15c0
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGR8eVk9OGEweSUpLGkJLH1YVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
- 5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=aXgB9T4f5on2GqXeBi0PWQM+lkI7IE+oasYSWN+vIcDnyr/42nWGI3kEPhWtQjaSwXlRwOQykvTCRAgQQoNFTvtTPkrsalyJNLnc1g9aqjVLp68lYIFep7t/LWwC1Fukl1eFNVzk8gqzvh76XQxbzQgFE9SElBDSUzGo+7Ut1gc=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=wpFue8C73c/6PujKYxvXQf82KH6rfjH3Smspeq0Ow94=;
- h=date:mime-version:subject:message-id:from;
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 00/10] drm/panel: novatek-nt36672e: Add SM8450 HDK
+ display card
+To: Vladimir Zapolskiy <vz@kernel.org>, Jessica Zhang
+ <jesszhan0024@gmail.com>, Ritesh Kumar <quic_riteshk@quicinc.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
+ linux-arm-msm@vger.kernel.org
+References: <20261126134508.320700-1-vz@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261126134508.320700-1-vz@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,284 +124,72 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/2026 3:19 PM, Chen-Yu Tsai wrote:
-> Hi,
+On 11/26/26 14:44, Vladimir Zapolskiy wrote:
+> The series extends the NT36672E binding and driver to support the panel
+> module, and adds a device tree overlay for the SM8450 HDK display card.
 > 
-> On Tue, Dec 8, 2026 at 3:54 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>
->> Hi Chen-Yu,
->>
->> On 12/8/2026 2:41 PM, Chen-Yu Tsai wrote:
->>> On Tue, Dec 8, 2026 at 3:18 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>>>
->>>> Hi,
->>>>
->>>> On 12/8/2026 11:25 AM, Chen-Yu Tsai wrote:
->>>>> On Tue, Dec 8, 2026 at 7:12 AM <sashiko-bot@kernel.org> wrote:
->>>>>>
->>>>>> Thank you for your contribution! Sashiko AI review found 2 potential
->>>>>> issues to consider:
->>>>>> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
->>>>>>   zaps
->>>>>> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
->>>>>>   AXI master
->>>>>> --
->>>>>>
->>>>>> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
->>>>>> Author: Tim Surber <me@timsurber.de>
->>>>>>
->>>>>> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
->>>>>>
->>>>>> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_device()
->>>>>> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
->>>>>>
->>>>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>>>> index 76d151b8bc52b..539181570127f 100644
->>>>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>>>> @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
->>>>>>>
->>>>>>>  static void vop2_disable(struct vop2 *vop2)
->>>>>>>  {
->>>>>>> -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>>>> -
->>>>>>>       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
->>>>>>>
->>>>>>> +     /* Resetting with the IOMMU still attached can hang the SoC */
->>>>>>> +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>>>
->>>>>> [Severity: High]
->>>>>> Does detaching from private->domain still leave the IOMMU active during the
->>>>>> AXI reset for PRIME buffers?
->>>>>
->>>>> So I think the bigger questions are:
->>>>>
->>>>> - Does the AXI reset also reset the IOMMU?
->>>>
->>>> Yes, it will.
->>>
->>> Bummer.
->>>
->>>>>
->>>>> - Do we need to keep the dynamic IOMMU attach/detach for vop2?
->>>>>
->>>>> AFAIK the dynamic attach and detach was added at the time for vop because
->>>>> the IOMMUs lacked control of the shared clocks (and power domains). That
->>>>> is not true for vop2, so perhaps we could just drop the code around it?
->>>>>
->>>>
->>>> Could you please provide more background information?
->>>
->>> My understanding is that when VOP MMU was added initially on RK3288 in
->>> v3.19, it lacked associated clocks. The clocks were later added in v4.18.
->>> Meanwhile, the VOP driver was added in v3.19 and DT enabled in v4.0.
->>>
->>> For the IOMMU to work correctly its clocks need to be enabled for any
->>> IOMMU maintenance operations. There is also a large comment above
->>> rockchip_drm_dma_attach_device() in vop_enable():
->>>
->>> /*
->>>  * Slave iommu shares power, irq and clock with vop.  It was associated
->>>  * automatically with this master device via common driver code.
->>>  * Now that we have enabled the clock we attach it to the shared drm
->>>  * mapping.
->>>  */
->>>
->>> OOTH, when vop2 was added, all the IOMMUs had clocks described. Only
->>> catch was RK356x on which the IOMMU initially was missing its power
->>> domain, but that caused a hang and was fixed, and the fix was backported.
->>> So I think vop2 doesn't really need dynamic attach/detach. But the AXI
->>> reset complicates things.
->>>
->>>>> And all the IOMMU clocks for vop platforms missing were added in v4.18 in
->>>>> 2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
->>>>> helpers in the Rockchip DRM driver very complicated if not impractical.
->>>>>
->>>>
->>>> Could you be more specific? Does this imply that the private domain
->>>> should be removed?
->>>
->>> The recent rework of 32-bit ARM DMA API [1] should allow the driver to
->>> just attach all vops to the same domain (probably the one on the first
->>> vop), instead of using a private domain. Then the standard dma alloc
->>> API could be used, instead of the custom allocator and iova mapping it
->>> currently has. In short, the driver could switch to GEM DMA helpers
->>> and drop a lot of custom code. (It's probably doable now, following
->>> the pattern of the exynos driver, but the API rework makes it simpler.)
->>>
->>> But if the driver needs to manage the clocks around IOMMU operations,
->>> it just gets messy. I haven't really mapped out what a workaround would
->>> look like yet.
->>>
->>>
->>> ChenYu
->>>
->>> [1] https://lore.kernel.org/all/20261118-b4-arm32-iommu-dma-cookie-v4-0-0c5561288e22@nvidia.com/
->>>
->>
->> Thank you very much for sharing this information. We've actually been
->> running into some issues with the private domain recently as well[2].
->> Once we're able to migrate to the default domain, I think the problem
->> will be resolved. :)
+> The display card for the Qualcomm SM8450 HDK board carries an LCD panel
+> module based on the Novatek NT36672E display driver IC. Unlike the panel
+> module, which is supported by the NT36672E panel driver on the QCM6490
+> IDP board, the display card panel is connected over 3 MIPI C-PHY lanes,
+> has a resolution of 1080x2400, and it runs at 144Hz with Display Stream
+> Compression, therefore a new panel configuration sequence is needed.
 > 
-> The following is from my coding agent, which I had already asked it to
-> dig into refactoring the rockchip drm driver. I believe what it drafted
-> makes sense, but I have not verified all the code paths.
+> The initialization sequence, the display timings and the DSC parameters
+> of the display card panel are taken from the Qualcomm display device
+> tree source for the panel:
 > 
+>    https://git.codelinaro.org/clo/la/platform/vendor/opensource/display-devicetree
+>    tag DISPLAY.LA.6.0.r12-02500-WAIPIO.QSSI17.0
+>    display/dsi-panel-nt36672e-fhd-plus-144hz-video-cphy.dtsi
 > 
-> Right — with a default domain, once rockchip-iommu implements
-> .get_resv_regions, the IOMMU core handles reserved-memory / direct
-> regions automatically without the DRM driver having to duplicate any
-> of that logic.
+> The integrated touchscreen controller of the display card is not
+> described, since there is no binding or driver support for it yet.
 > 
-> Note though that moving to the default domain won't by itself solve the
-> RK3588 axi_rst issue in this thread. Since SRST_A_VOP resets vop_mmu as
-> well, pulsing axi_rst while vop_mmu is still runtime-active can still
-> race with concurrent DMA unmaps / rk_iommu_zap_iova() on the default
-> domain (just like the PRIME race Sashiko pointed out), and on a quick
-> disable->enable modeset where vop_mmu's async runtime suspend hasn't
-> completed yet, vop_mmu could also be left unprogrammed after the reset.
-
-Yes, what the agent said is basically correct. Since VOP and MMU are
-both active at this point, it is also easy to skip the AXI reset.
-
-In other words, this scenario does not actually involve a reset. 
-And I think you are more concerned about what should be done if a reset occurs.
-
+> Changes from v1 to v2:
+> - updated the dt example instead of adding reset-gpios documentation,
+>    and the GPIO polarity is now corrected by added gpiolib-of quirk,
+> - moved allOf to the end of the binding (Krzysztof),
+> - reworded the C-PHY link description in the overlay commit (Konrad),
+> - rebased on next-20261125, and collected the gained tags.
 > 
->> Btw can we also make multiple devices get the same default domain on arm64
->> or other platforms?
+> Link to v1:
+> - https://lore.kernel.org/all/20261028095151.1682096-1-vz@kernel.org/
 > 
-> Yes, (assuming you mean across multiple devices on different IOMMUs,)
-> there are two ways to do this:
+> Vladimir Zapolskiy (10):
+>    dt-bindings: display: panel: novatek,nt36672e: Describe the reset GPIO as active low
+>    dt-bindings: display: panel: novatek,nt36672e: Add bias enable GPIO
+>    drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
+>    drm/panel: novatek-nt36672e: Make the AVDD and AVEE supplies optional
+>    drm/panel: novatek-nt36672e: Support the bias enable GPIO
+>    drm/panel: novatek-nt36672e: Verify the number of D-PHY data lanes
+>    drm/panel: novatek-nt36672e: Add support of the C-PHY panel module
+>    arm64: dts: qcom: sm8450-hdk: Add display card overlay
+>    arm64: dts: qcom: qcm6490-idp: Fix the panel reset GPIO polarity
+>    arm64: dts: qcom: qcm6490-idp: Describe the panel bias enable GPIO
 > 
-> 1. In the DRM driver (like drivers/gpu/drm/exynos/exynos_drm_dma.c does):
->    keep the core-owned default domain on the first IOMMU-backed VOP via
->    iommu_get_domain_for_dev(dev0), set drm_dev_set_dma_dev(drm, dev0)
->    for allocations, and attach any remaining VOPs to that same domain
->    with iommu_attach_device(domain, devN) (detaching on unbind).
-> 
->    (me) This part I have verified as I am working on the exynos driver
->         on and off to convert it to GEM DMA helpers.)
-> 
->    This already works on arm64 (CONFIG_IOMMU_DMA) today without touching
->    rockchip-iommu, and will work the same way on arm32 once Mikko's
->    series [1] lands. The one caveat for [2] on dual-VOP SoCs (RK3288,
->    PX30, RK3399) is that iommu_attach_device() won't automatically merge
->    devN's reserved regions into dev0's default domain. (Single-VOP /
->    VOP2 SoCs only have one vop_mmu, so they don't hit this.)
-> 
->    (me) In the exynos driver it currently has a separate code path for
->         detaching the 32-bit ARM IOMMU domain, but after it is detached
->         it works the same. You can check drm_iommu_attach_device() in
->         drivers/gpu/drm/exynos/exynos_drm_dma.c
-> 
-> 2. In the IOMMU driver (like mtk_iommu or tegra-smmu):
->    have .device_group return the same iommu_group for the VOPs that
->    should share an address space. Then the IOMMU core gives them one
->    shared default domain automatically and merges reserved regions from
->    all devices in the group.
-> 
->    On Rockchip that's a bit more involved because vopb_mmu and vopl_mmu
->    are separate rk_iommu platform devices rather than one shared IOMMU
->    instance, and on arm32 multi-device IOMMU groups also depend on [1]
->    before they work with CONFIG_ARM_DMA_USE_IOMMU.
-> 
->    (me) I think for older chips with one IOMMU per VOP, this would be
->         a bit more ugly, since you would need to track multiple IOMMU
->         instances in the IOMMU driver to be able to put them in the
->         same group.
-> 
-> (One small behavioral difference to keep in mind either way: with
-> default domains, booting with iommu.passthrough=1 puts the VOP on the
-> identity domain and falls back to contiguous DMA allocations, whereas a
-> private paging domain keeps translating.)
-> 
-> 
-> (me)
-> If you meant multiple devices on the same IOMMU, I believe using
-> generic_single_device_group(), which rockchip-iommu already does, gives you
-> that.
-> 
-> Hope this helps.
->
-
-That's very insightful. Thank you!
-
-> 
-> ChenYu
-> 
-> 
->> [2]: https://lore.kernel.org/all/20261204102757.47697-4-pavone.lawyer@gmail.com/
->>
->>>>>
->>>>> Thanks
->>>>> ChenYu
->>>>>
->>>>>> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->dev
->>>>>> to group->default_domain via __iommu_group_set_core_domain().  Because
->>>>>> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
->>>>>> vop_mmu to group->default_domain and calls rk_iommu_enable().
->>>>>>
->>>>>> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->dev,
->>>>>> so PRIME dma-buf import and teardown map and unmap on group->default_domain
->>>>>> without holding vop2->vop2_lock:
->>>>>>
->>>>>> CPU0                             CPU1
->>>>>> vop2_disable()
->>>>>>   rockchip_drm_dma_detach_device()
->>>>>>     iommu_detach_device()
->>>>>>       rk_iommu_attach_device()
->>>>>>         rk_iommu_enable()
->>>>>>   vop2_reset_assert_deassert()
->>>>>>     reset_control_assert()
->>>>>>                                  rockchip_gem_free_object()
->>>>>>                                    drm_prime_gem_destroy()
->>>>>>                                      dma_unmap_sgtable()
->>>>>>                                        rk_iommu_zap_iova()  <-- SoC hang
->>>>>>     reset_control_deassert()
->>>>>>
->>>>>> When a compositor frees PRIME-imported buffers while the display is
->>>>>> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
->>>>>> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
->>>>>> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
->>>>>>
->>>>>> [Severity: Medium]
->>>>>> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
->>>>>> reads if standby times out?
->>>>>>
->>>>>> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
->>>>>> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which commit
->>>>>> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
->>>>>> used axi_rst to recover from), vop2_disable() still runs with aclk enabled.
->>>>>>
->>>>>> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
->>>>>> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases stall
->>>>>> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
->>>>>> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
->>>>>>
->>>>>> --
->>>>>> Sashiko AI review · https://sashiko.dev/#/patchset/20261207213828.842285-1-me@timsurber.de?part=1
->>>>>
->>>>
->>>> --
->>>> Best,
->>>> Chaoyi
->>>
->>
->> --
->> Best,
->> Chaoyi
+>   .../display/panel/novatek,nt36672e.yaml       |  40 +-
+>   arch/arm64/boot/dts/qcom/Makefile             |   4 +
+>   arch/arm64/boot/dts/qcom/qcm6490-idp.dts      |  19 +-
+>   .../dts/qcom/sm8450-hdk-display-card.dtso     | 144 +++++
+>   drivers/gpio/gpiolib-of.c                     |   9 +
+>   drivers/gpu/drm/panel/Kconfig                 |   8 +-
+>   .../gpu/drm/panel/panel-novatek-nt36672e.c    | 604 +++++++++++++++++-
+>   7 files changed, 772 insertions(+), 56 deletions(-)
+>   create mode 100644 arch/arm64/boot/dts/qcom/sm8450-hdk-display-card.dtso
 > 
 
--- 
-Best, 
-Chaoyi
+I can pick patches 2,4,5,6,7 and leave patches 1&3 for the gpio tree and
+the reste for Bjorn.
+
+Neil
