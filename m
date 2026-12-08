@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231D5606A68A
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 05:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A70606A69A
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 05:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FobsuYTd
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lEHiP2z0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A02E10E50A;
-	Tue,  8 Dec 2026 05:07:09 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012002.outbound.protection.outlook.com
- [40.107.200.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B78010E50A
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 05:07:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE2C510E970;
+	Tue,  8 Dec 2026 05:16:17 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011032.outbound.protection.outlook.com [52.101.57.32])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 350D410E054
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 05:16:11 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cN2hxlSiS0lQ6pqqIFp7pUae78KCT+GdMnYWq1WVqmDzJUcOsH7F1m1023OOq8pHKKOKMomvJuicT+Uuv/B9NVICdxchLMs2ZzrVsS1hR1MbTutj5ibunj5xf9Ml+o4N52nsCVGH4Nj93IudqyJx6D7iLt5ugH3bMropYxhRs7AMwjaHLH3Pu9FCZp4vasY7wSsmHmXZxve8++Ms/pjjw3YxrmdlD81wgV7HtE30FT8/Cf1aCmR0EV4+1uTd/+cUW6UQmBpaPM4AGHXS2w4/H9U7WuEf4xbLK5d0atkv0miQM9NKAkEmnJ9x/1YDJrA0dNp/rOpoQw8Y45jK5iGwjw==
+ b=ODZ1/2Lqy/xD3SY8oXZ9enB/InzKBF4WvzawHEoV3IcYl0feQuc+cr64ZUJfW4maQFtbcl5l6D6eBUSViNZBQKBVOlw2R4hwo+Vunl2dBs3dRyvdFBPvC70BCnYiHZaf020WJfht7Ia61Zet2nFYF2Pad7dm5G9mw+YvNyK0ZlEC4NzE0xrLwlhNEp3876OgAU5JYu8p6x4S9vFZppe5TVEkTPExXECunG446CfENNrlqhTQBTByJQBoHDPJA8BBYbM3ZeSXxoBhKyo/LtdcAQiZBnao0R0gN/Vb/0rCWWf5DWU+W/3NO4Cv+jdTenmoxPbM4ZMiCJcRVXy8c/68oQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QVKpNJxetqpi6pNKYZXni9EBTawFhh2WfX+g+7uRwz8=;
- b=kEIcYFwJGp6uFyvBk2reYnPTKoRZ7fK/RxNVE+EFQq6BqckrU1lD3y/WcS7wayIDfQsq5z6UWO3SaWLPb3Wd7nepwfxcj9uBcbgYvA+nRjyEeLH5wg2dVsKLTZ+zbmqmqxbhyy3744fOQ0RC368NpylSCjSNs2asw/RUvtRjrK4sS2kLREjAxlcmz1EMzEB5cwNiCAuE+3xF7y8SuKwhMpBV09ae+nB3jWNurFREXjMecA9eENZzB/gjZIF35qXVc5Xk8IWp2kN3W8xY0gU5FU6zJqhHZULiINy9fVzovyNnEGTrep2NE9N37fbfmTCA9g9kVW/EjYcGa3q2SM+G3A==
+ bh=V9+ASqtRs5URN5urHJ0Eoi4/2k9mI64y2wp9ANhncho=;
+ b=ftAASM+bV+oJ9CiDgdXFIp2KG+9MGsVEEsGEssfVNYGZjInX0GNd/AVE+f6u85QhHesAQQs0FAv5CIcq6pnF0z+10yYP/0+nM++iPBDAPpPEVEy8JOHUdPtcImh7t+GIHbmJkR1Tei3SPXtHOQ56meYzOtow8wwn3hjPIHQ9sd8clzv4Nvfuydxg8k0orWoigjfwBs7ac3vxqYz3tOL7IEewrBA1qldA7xwujGGbQqrafrIiLTvTlq9iN1V7Ih8ZVHPyjOBBOzsQDVQ6Kgw9KijQpsiLORayz7dbN1r2Rcu9x80RX6BHgZ4BJBd+/yG0aLp33iELgvCA+s0z/HLfgw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QVKpNJxetqpi6pNKYZXni9EBTawFhh2WfX+g+7uRwz8=;
- b=FobsuYTdvQqhvcosoHE/ErxDww05WFNZWuAtKTSBA69wD3e8rDF4JGJaOkfzShJAEvdA0RVXybXsSwf+ZFq24pGAYhnCa8ohwDHjCVKwg16qHEPW3fxwNjMPbGwn4DCYdbupNNox5jJZuhoDjNlqmqlUMYrcFs6evnjvIJiltCz/4WtmoKg5Ed0nxrvaLZqH9kcZzG9S7vlDgOr3h+TmOTkxihGYt5RwhF7FCVbpOgMuXR00Sy9VkK3nbduy5Qm551R1lcyuwrIM72P4AY84kRh4QaRSFPPNBDRs0Skuf5R8wITZ4mqiHPz3xyghrMqGspj+MynISGAQBvvWRAXmFQ==
+ bh=V9+ASqtRs5URN5urHJ0Eoi4/2k9mI64y2wp9ANhncho=;
+ b=lEHiP2z0JAaAjn7FCOaWJ85mrdcluo7BKEUbyOt2ckDKyUR8o1ZPK1qiCEjROG+A/1Hhp8xSu6/hjhtEg4T/vpfX4W2Mc7RNJ5ZU+dN32Bk1hVD3p6SdbS3LqeTmmVckWtAsTu+20aKFOS7IsLGwVtt3t12DMf3fp72IocoVEmXPR0YlBST4Zay6UjRLNuyU2BhC/xgIfh0tfxsiohZ6PzdvcKblgZd4uDdCcbfimyW3mkqeIXCGvBVuEN6YK+FV7CG2sbGHanBGPG0fFSD1J/yE3X35FzwMfi5caSNehzxaTCbzcW7NMH7AMf19jILClDZrcyp4ecYc7S30t8iw7Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by CH1PPF931B95D07.namprd12.prod.outlook.com
- (2603:10b6:61f:fc00::619) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 8 Dec
- 2026 05:06:55 +0000
+ by DS0PR12MB999312.namprd12.prod.outlook.com (2603:10b6:8:42c::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 05:16:04 +0000
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 05:06:55 +0000
+ 05:15:58 +0000
 From: Mikko Perttunen <mperttunen@nvidia.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
@@ -54,84 +53,84 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
  Svyatoslav Ryhel <clamor95@gmail.com>
-Subject: Re: [PATCH v9 06/13] drm/tegra: dc: Add elements required by Tegra
- MIPI DBI
-Date: Tue, 08 Dec 2026 14:06:51 +0900
-Message-ID: <cGctDGiPQ5m2uM1d2ZwaSQ@nvidia.com>
-In-Reply-To: <20261130114155.72920-7-clamor95@gmail.com>
+Subject: Re: [PATCH v9 11/13] drm/tegra: rgb: Parameterize configuration based
+ on bus flags and DT property
+Date: Tue, 08 Dec 2026 14:15:53 +0900
+Message-ID: <aOoe_WevR6m2kIEhWhS3sg@nvidia.com>
+In-Reply-To: <20261130114155.72920-12-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-7-clamor95@gmail.com>
+ <20261130114155.72920-12-clamor95@gmail.com>
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: OS3P301CA0032.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:604:21e::10) To SJ2PR12MB9161.namprd12.prod.outlook.com
+X-ClientProxiedBy: OS3P286CA0030.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:1f4::13) To SJ2PR12MB9161.namprd12.prod.outlook.com
  (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|CH1PPF931B95D07:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80a5352d-12ba-4441-eb60-08df54e913ec
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS0PR12MB999312:EE_
+X-MS-Office365-Filtering-Correlation-Id: c4697354-6d93-4f62-7025-08df54ea5795
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|10070799003|23010399003|376014|1800799024|7416014|921020|56012099006|10067099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: ctgkvXnNPYnFDp9YO0Fu5IxqpwCD4Im8ATUb59Eexvjh3HyvfMT6IavmZF7A40jjCljbz47O/v+K7meACpjemlVLB3CKwfDimbZOu6pHR+1StLEaWysTroE26GsI4dNhB9sW1hllpbbQlCirEIQrh9yre43kBSGi5MOXGFL/iMJ7SxOmlvHVXrko/M34237tFExqjOY2xaNLf0F+6NiDUg08sE1ZC1dEsZN+D/acv3I5hH+19zc605Nhn/406R8uUECk217T67DJQkMIMqdk4ORhwEPrdLRTKGdlBBe8Y/k9S3QQoExDtviEfkIZfLXtW0J9z++vhR+DKUnFD7O1XA3bz3gjzuwsC5WstLbccGWz1N+FzX+7DN1tg9/S88/6EdwWFrOWiWY3G7pSIWn03AgWMyytAN0JbG1e+pKXfTF3hSV+FpovZYFRNHRxuKLn3GkDSFV8OXMHttVMpnx4+cgUxzyJjehfnhjikOagv9QMVnmzXVH0u8BWxJZ/i5UojPI5rt8ww+pNyG0xe2OJPNnnxcZRy5QJUvwVRvYihqBbj35wibUu6nt7+L11anK+yB7x7zY8d9Ee1xo0RZbwa3B83eI8TzR8T8+JwXNxUW2MZElqUoPtlGRWC/q6GTCovIrLaUBmuAzt3CKR1iqPffULOThPSz2vmeoJ9DoA1P8Hz5lIQR3DvyxXY1Ju/pnM7zNZW43lcYwCXWa3Ils1og==
+ ARA:13230040|10070799003|376014|366016|1800799024|7416014|23010399003|4143699003|11063799006|6133799003|261009223027099003|3023799007|921020|22082099003|18002099003|56012099006|261022075727099003|261021121427099003|261021123027099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: tN3sLOPeypXJ50WQndT7uUe1E/T2UQagmjsXR24so3VN7nAIzuksa42yvrtxiR+r/M+YBEwrxjwC38GE85y6LLZClt2dDKJaGkMZADE1X2xzVTY+axLkgrK4L9zWhcXyjj3mJEor7JH1/tg6oa5V+COOmV5DGaKRSMVCFZ7wfMPaNx3bvkxEfrivKst7cBQgkJMU01XNwhVv/Xn9V/V/mT9WFuVM3+Ud4wPUw4atubfu0Hh/ByXps0T8KlLwZ2Pdy4GNh/qv4A6kQ7ZxO4z9kht0bnRNz1pDT5+hDnflmd9qnECEypgwoNQdDTu6rJTg2Htt8NiTrec5M42RC0A9xKlJZvmobdvhkVcfcv7ozho5dpMDKKgES9KCNNi1BpqhgxuVLGwxnns9RrFiETzpX+EDS5zPRNnh7lXJzYd3DoUHbFdpM/4JS+cGhGmtepAx4hElTCW9vRKPuBVy8s1UAwJ0bip1BUfqkxvMXbd5T2ke0Q+Azv5rPoDUb6mQffyRB3MKC/1D5kS2iY9XPQBlOWQzaUYws/Ym4YGMFCfaNngC9xPAcV/fwgbABQM9fvg24zRHs4J9gnLoTR+a7f5PNx1+RGiPyrn+4PFIWCC/Qwng2RT+DwFBpy5jBIYYWueH9MvyeHf9npJ1Cv7M5S5SsL7Xzsl11lwDil0Yf7qHWhxTXz5K+VkU1ylbH+5Uom3HZKcEhJqRoAkxKxQlPyotcg==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(10070799003)(23010399003)(376014)(1800799024)(7416014)(921020)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);
+ SFS:(13230040)(10070799003)(376014)(366016)(1800799024)(7416014)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(921020)(22082099003)(18002099003)(56012099006)(261022075727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NEROb2lrZmQwQnJnY1ZRTnZBbHd3SDAyQWU2ZzBtUDZWR2dKRHRudk5rYmRl?=
- =?utf-8?B?Z2Y5cEt5UzhtQXAyR1o5WW1ycHY3OFNmWEVoVkNxbk8wZVNhTnZ2Q1h2R1g0?=
- =?utf-8?B?NDMvN2w3aE9ZTXRMTzA3U3B4TTNkWGhnZjZkV25tbnYzbGdlTlVPNjNUVlg3?=
- =?utf-8?B?MklHbzVMM3hKSnpoUHBpaWM1ckxoai9RUDdia1JwakgycURnSGlSTEpPdi9U?=
- =?utf-8?B?d05TcjRNczYwSkxsL0RKN0FERWZQMWN3RGl2UlU0aFdweHR3eUd2ZDY3UlJV?=
- =?utf-8?B?eWhpeVczREhVTnQwbWMyQnR4UStVYVVTeFFsSHRXSkliWmhxYTU1M2VPL0pI?=
- =?utf-8?B?VUNrRTNDWHZrZis1dkhCdFpDS3AzeFZYK0xscEk5cmFLaUdzWmhhQ1cxT0FV?=
- =?utf-8?B?VFhTR3JySmdGU3VscG5kaHZCVkpWckJkbkMvbjhjOGg1MkdRZkhRN0lKNDkr?=
- =?utf-8?B?czlKMGltZC9FaEwxaTNQYUNTcUp2SmhGdzlQYy92SFMvZVZGVGYybFM4SXor?=
- =?utf-8?B?N2QxYmFLS2NRV2laSlJWSEU5KzdSSC9zVy9jSnJYemJOc3lNcG4ybnJnSmZV?=
- =?utf-8?B?MEFybVN0dWtZNXluWUJwOHM0bHVsWVRZNVM0ZU5yMU1ENjBiNGpiSW9wREww?=
- =?utf-8?B?U2duaVlFTjR1SDAxd0RCMEUzY0YyUmtwWTB0bTU0b0pZb3VLSDFGWXBUOTRC?=
- =?utf-8?B?cDhoS3A5czJpbjltRjNwNFBDcUZzbkdSd1ZyU1VNblBURDlGSnA4MGlyUUpO?=
- =?utf-8?B?Q1U0T2RqblRHQnJZR0Q1RmJBTlRFcnpzV29XUDRSaHlTcUVHNmJucUpTV0Zr?=
- =?utf-8?B?clJWOHhpdjBCMFk5NlhFbVBuWDRxMFVQV04vendjWk1NOEl3cjdDckNUWnY1?=
- =?utf-8?B?RFNYcVVKUElmaWJ5SWI4djNzZitFdWhQZFdxWmFncDBoK1N2dTN5ODJ3M2J4?=
- =?utf-8?B?RlNJRGNCZGp2d1VKbG5wYVVMYmxBWFFuVnNIQldEc1krSG9xdDRlOUhJYTN6?=
- =?utf-8?B?Q2FxWHFmVHhpTmJNaDY5dHJMY0ZhV25jclF4cmtpVmo5NWJwSGtOVkFpUmUr?=
- =?utf-8?B?YkY4V0U5WTZwcXBxL01na2RucER4ZU1zaGloWFFOOW1KZjU5RWpqeGMySzh6?=
- =?utf-8?B?VHlpQjFNT3lBeWUxUFJEV1V0azdlVEdsc3VuMXFzbzk0ZzZhWjJCa01wWEdD?=
- =?utf-8?B?MnkrdUNyZVkrT1VFYzAzMi9MeXd5bFFmRGxGMUU4K3RTZXlLY25uYjhDZTVU?=
- =?utf-8?B?c3Zrd0ZBT0E5eHFQVzJLVGpNNlBJNExscXBJc21KamM5TU9HdWxNUDhOTmR6?=
- =?utf-8?B?QW9VRXJFNVBKNXlrNFh1aXR2RzA5dDkzRWhjaVNDeGdOek1XdXhUdDgxVjV0?=
- =?utf-8?B?N2U4Rlc5dGFYK1hJU0xmeGNaNiswaXBkbTBIZFg4bitTQ1R6VHFyZS96WFZS?=
- =?utf-8?B?TzlwYzQxbVo3TXg4Ymd0TnNaazFxVlVCZ2krdW5sVDgrUWx1b24rTnFZOTVO?=
- =?utf-8?B?VmNiU0ZNYkFRbW1YNWxBWnlOUVpoNWIvL3V1YTZ2VVpQN2N3ZDhxY0xnRi9D?=
- =?utf-8?B?dmR6dnd4K3lONW9RWSsyUkJuSlBPV2U1c2haYVFtaFlzVTN0SDk1T1JzOUZl?=
- =?utf-8?B?blNMeFNJdDJNUEV6bDAyYTJMMGl6YTQ5bkdJSEpSMmpPY2FlL3dHUXE1WTc3?=
- =?utf-8?B?c1U1TFlKdS9ISzZMTVdFZHFpb29LcHRXK1dQV3l5eGQ1dUhVVFF4cFRpVmh3?=
- =?utf-8?B?UUtWMlN5RkluZStGRFlCV2hSYVFDSTRxY1YxSFhsRjBUTWRlaXFIVk94WkRy?=
- =?utf-8?B?M3VybElwaUp6WGcvKzAvR3BxL2JjQ0J4ZmU1RzNkbHZTS2hRdlN1ZUVSSXUv?=
- =?utf-8?B?ZkdqYjVuYVhiSUdDd01zN2NRTVAyeVYwWHZ2Y2U0dWFTQTk5Y2FYNDYxSEM0?=
- =?utf-8?B?VE96bitXZmU3NzltcTlYMlYxR0hjaHFvZmNRQVVzOXFSSDhrQUxwR0lkVWpy?=
- =?utf-8?B?UUJyRU42TUd6YzFBQ1lKa0pMckRNWC8wR1dNcnoraWFiUmQvS3J1Z1pLMkpJ?=
- =?utf-8?B?dk5XQ1FTcVpLTjRQRzdDSEYvZTUxNm5rVVJEUkg5Um5hNXFRN0hCV2ZZaWxJ?=
- =?utf-8?B?NW45S0lQT3dWcUtMV3crN2dPYXFsaHVzN2Z6eUlLYno3d0pFejZrbnd1OXQw?=
- =?utf-8?B?WGxTeS9vVVArY2ZQS09OQWpndlpYY2twSDhicERwaDU5NURBVCs4VkxXSXpw?=
- =?utf-8?B?WitxdGtSUm95N045YnFzT296cGwrcENKYlYveFlCOG5ITEhkbmt4NDNxT3ht?=
- =?utf-8?B?c0p0M1k2RERSY2FLTXp3Mjhya0RqOWgxZytPNys2V2JwZHhqbUQ1ZENFY0Iv?=
- =?utf-8?Q?yZfzfhtYwvTKuVznmDGW9rgoFEUyHmAzsksT+GrAUHJ04?=
-X-MS-Exchange-AntiSpam-MessageData-1: zyC0M/d+z1klOw==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cVkxdXBEZFVUTFFCYWpEcndBanNTZ2FaeHQ2aXBwc3AyRWZ3ck9QMWJTN3FP?=
+ =?utf-8?B?TGNycGhXSWdvU0JlZnFzQm1tMy9WdHo4S0UvREZQN01pTmQ4VEFtc2srZ24y?=
+ =?utf-8?B?NGRPZVRzQWkreHh3UlFUY3FPQnlJd3hhWTZ2aDJMMTJZYXFiZ2FoUUJRd0tU?=
+ =?utf-8?B?cXl2VmxiOUp3cWREMjFvWHRueUJnd3lkYmozd242V3N2cE5IR3hwYytUSFJF?=
+ =?utf-8?B?UmR1Rk9WRUV0cW51WStwQzRXU0tjSGZvVEdLczhaYU04RWhiNDFoY1ZQV05Q?=
+ =?utf-8?B?VG44WFc2VEE1MnhTY0UxTnBlQXlveEp2UVpYQU1ERVRaK2s1MzVCZjl4eEll?=
+ =?utf-8?B?L1lRWUZqdFBiZFhvZ2hSWlE2MTkwc1BlNkw0NHVNUVlaZHY3Mnpid0hzc2cw?=
+ =?utf-8?B?QjJxOE5yY3dSNmdvZFZsRFNJS1FUWkJGblhXM1FBbWYvRHEzWjNmY29TZ1Ri?=
+ =?utf-8?B?bUZzUUVoVXVYa0VhK2VyNjRvWWc4QjNGSWpKT1BBSVExMXBDQ3FVK0YreHhD?=
+ =?utf-8?B?bG40eVFaMTI4RmlmRkNLdUp5TzdBVmprejlOVWo4Z3RIN21mUHpBakF1RzBx?=
+ =?utf-8?B?dFFlVy9EZk12ajE0ZDVVNzAveGNIaVR0Vi9sM0hOYStMQ2Q2aTc0L3lzS1Nt?=
+ =?utf-8?B?ZVJIN1JTYUhHaktsTDJYVmZQbXREYkpneG1tVmw0L1VyeVJ2OWF0RExoREFz?=
+ =?utf-8?B?YkxYUDZxUkp5OTR0d1dxckdiTDJXeU9EZDNiblppNW90ODZUamlvTDdFNzZE?=
+ =?utf-8?B?ck8vZE1Sd3NVMWZDSFUyRjh1b2VBcE1XeS9Majl3MHJvTVZjT3BkYVlRaEE2?=
+ =?utf-8?B?VUR3VGhWZlBBK25jaU5VVThER3RHeXdaNllxbmpHWi84Kzh3ZUdKSFlZSUxS?=
+ =?utf-8?B?YUFGbFRpV25Gb1JnK3ZQWFE5bXU5L0NjajloWnlrRDRYcldHTUo1RWd3eHZM?=
+ =?utf-8?B?b3NQMFJzRnNFU1RLTjdnQVZlaE9GQ0cwanF5Kzcvd0hiR09pc2R6K3hyOU1S?=
+ =?utf-8?B?TDFySzZ2N0xTQllPb2crVDA4WjQvR2ZsRG1tSmc3d2x4MFptcjM0Y2dudXdQ?=
+ =?utf-8?B?emlrUnFzNDBuVG80cjFnZHA0QXVicE45cllaaFVPbndLQ2NmUkw4N0dHSEVN?=
+ =?utf-8?B?Wmg0MW0xeXdPS1lFV0k4eGtGQ0xuZERwVEZZNWNHYXhLeFd5anoyT0J5WUcy?=
+ =?utf-8?B?cVRVSkZ1Ry9hT25NUnE3UkRoQlJZcjJhTjN4a2VGelV1VC93Zm5CaWNhSnp3?=
+ =?utf-8?B?cFhna0VaMS9meU9vQjA0UnBPSUNQcWtjOFN1ellCTzdoLysvOGl1OUdSTlJN?=
+ =?utf-8?B?OG91VXcxODNpNEZnTld0NDkwemxOb0F2NVA0YzBOSTlzMUZnd25menlNVTc0?=
+ =?utf-8?B?MlBYUjJhMmJxQloydm5FL0pObjBrek43eWlOYzNiU3JwdEl0NmRGMkQrOUpw?=
+ =?utf-8?B?dE8yMVpOYVJ6dUxuMGh2SEU3UmwzSGMxbDkvSy9NQkNaN2Y4Z1MvZm0xOHov?=
+ =?utf-8?B?K3E0bnU2TWsrREg3RG1jU2xMdGdpSTg0UXNkU3gzeE1SNkpMRVRPT3BVMytT?=
+ =?utf-8?B?N2ZWRnovbXl6VXJnWjIzdVUyT0ptVHJ1Z1V6NUlkdGdYWGdyR2RYMXNpRGd0?=
+ =?utf-8?B?eXFCZE4vVkVwS0RZZ3kydWpTdVdKbWRTd2pMbEdLanU1QWhuWXBxVU1XU01s?=
+ =?utf-8?B?MmVTWU9vQm93M1ovYjBnQkdUSWFjQk9DVVNUZDhKa0grcXg4dHJuYzhiZkFq?=
+ =?utf-8?B?SmVQL1Z1bmNKWTRrUmk2Qy9KaGpuRllNUUdLS0llNVZUODZzSVRCOTlBOSti?=
+ =?utf-8?B?ajdoWDQxWW1tMEVXaHM4UXhQK1Q1cUZ4T25QeXVtMnlURTVveUpDck5GUjg2?=
+ =?utf-8?B?SkUzUURVRWdNODF2a3c1N21rcUhxRFlHMktySThSN3lXUU9EZk5XcWcyaXdt?=
+ =?utf-8?B?cSsyaEVDOWg3KzA3dzhWa0lQbnpkUWdNSHIxeW1lOWM0andtOVFkUkV2OVpJ?=
+ =?utf-8?B?VTZwVjVSU284UEk5TnBzY0dMNGJZQlJ1clg3VWFCVXdGU0pTLzk2Y2habERV?=
+ =?utf-8?B?blpyZ1VoaE8xaEZnV2RqSWFXRzRIVzA4NG5hbVhjNk9qV3ZHUVQrcm0ycWtQ?=
+ =?utf-8?B?L2prOS8vNXY1RWN4QVI4RU9rckJpOEM1R1djNzg0MVErVlZ3dDVJTHpyVElu?=
+ =?utf-8?B?RXBjQkg2cEdXcVJ2VkNXZElnc1dIZ2ZRQUsvOVdZVldWdzhBNmNpVlZlTTdF?=
+ =?utf-8?B?RjhMODBBZzlrZEpZUnRmU1U0dEZYOG1lQ1lFUDg1ZW83VG9KQytGSVUrYXdw?=
+ =?utf-8?B?Q1J3RUlwbWd5S200dytXdFY4Y2VJdzZicFlLV3U4MTdGY1NBalhUNDRPUGh4?=
+ =?utf-8?Q?wrHhWDxT7oTHIebwOra/M9vjQRM4VV3fmnT7adzBX6VwM?=
+X-MS-Exchange-AntiSpam-MessageData-1: ORVUFnM2EPEFKw==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80a5352d-12ba-4441-eb60-08df54e913ec
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4697354-6d93-4f62-7025-08df54ea5795
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 05:06:55.1806 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 05:15:58.0506 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jEGhNACP3ZeqWgBb7eHyGyK3OZlfrINFgaIDP7XmYeX4V7qJ4nTM+pbmFeNFQlGPAh/KgPMJrO7Ry/NJkj1vFg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF931B95D07
+X-MS-Exchange-CrossTenant-UserPrincipalName: pErf0BQZXzp/Uss6QNmVLKc7eljHH6yzXY+Mgkehel1ZzD30mNWIr6jYaVplLt78rR1yVhpwH0Qo4KW+5qajdg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999312
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -151,190 +150,133 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Monday, November 30, 2026 8:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> Add DC register definitions with additional fields in preparation for
-> adding the 8-bit CPU interface (MIPI DBI). Perform some cleanups and
-> alignments within the scope of this change.
+> Parameterize configuration based on bus flags passed from the bridge or
+> panel. The supported flags now include pixel clock polarity and display
+> enable (DE) polarity. In addition, the panel wiring type is adjustable
+> via a Device Tree property.
 >=20
 > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 > ---
->  drivers/gpu/drm/tegra/dc.h | 126 +++++++++++++++++++++++++++++++++----
->  1 file changed, 115 insertions(+), 11 deletions(-)
+>  drivers/gpu/drm/tegra/rgb.c | 43 +++++++++++++++++++++++++++++++++----
+>  1 file changed, 39 insertions(+), 4 deletions(-)
 >=20
-> diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
-> index 0cb0515968b35..9ff57969dd59b 100644
-> --- a/drivers/gpu/drm/tegra/dc.h
-> +++ b/drivers/gpu/drm/tegra/dc.h
-> @@ -272,14 +272,82 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
->  #define  DC_COM_CRC_CONTROL_WAIT (1 << 1)
->  #define  DC_COM_CRC_CONTROL_ENABLE (1 << 0)
->  #define DC_COM_CRC_CHECKSUM			0x301
-> -#define DC_COM_PIN_OUTPUT_ENABLE(x) (0x302 + (x))
-> -#define DC_COM_PIN_OUTPUT_POLARITY(x) (0x306 + (x))
-> -#define LVS_OUTPUT_POLARITY_LOW (1 << 28)
-> -#define LHS_OUTPUT_POLARITY_LOW (1 << 30)
-> -#define DC_COM_PIN_OUTPUT_DATA(x) (0x30a + (x))
-> -#define DC_COM_PIN_INPUT_ENABLE(x) (0x30e + (x))
-> -#define DC_COM_PIN_INPUT_DATA(x) (0x312 + (x))
-> -#define DC_COM_PIN_OUTPUT_SELECT(x) (0x314 + (x))
+> diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+> index d48d498068ac8..c311f4e2c44bb 100644
+> --- a/drivers/gpu/drm/tegra/rgb.c
+> +++ b/drivers/gpu/drm/tegra/rgb.c
+> @@ -5,6 +5,7 @@
+>   */
+> =20
+>  #include <linux/clk.h>
+> +#include <linux/media-bus-format.h>
+>  #include <linux/of.h>
+> =20
+>  #include <drm/drm_atomic_helper.h>
+> @@ -24,6 +25,8 @@ struct tegra_rgb {
+>  	struct clk *pll_d2_out0;
+>  	struct clk *clk_parent;
+>  	struct clk *clk;
 > +
-> +#define DC_COM_PIN_OUTPUT_ENABLE(x)		(0x302 + (x))
-> +#define DC_COM_PIN_OUTPUT_POLARITY(x)		(0x306 + (x))
-> +#define LVS_OUTPUT_POLARITY_LOW			BIT(28)
-> +#define LHS_OUTPUT_POLARITY_LOW			BIT(30)
-> +#define DC_COM_PIN_OUTPUT_DATA(x)		(0x30a + (x))
-> +#define DC_COM_PIN_INPUT_ENABLE(x)		(0x30e + (x))
-> +#define PIN_REGISTER_INDEX(pin)			((pin) / 16)
-> +#define PIN_SHIFT(pin)				(((pin) % 16) * 2)
-> +#define PIN_POS(pin)				BIT(PIN_SHIFT(pin))
-> +/* Pin unmask is 1 bit above position of the pin in the OUTPUT_DATA regi=
-ster */
-> +#define PIN_POS_UNMASK(pin)			BIT(PIN_SHIFT(pin) + 1)
+> +	bool has_contiguous_rgb_pins;
+>  };
+> =20
+>  static inline struct tegra_rgb *to_rgb(struct tegra_output *output)
+> @@ -106,6 +109,7 @@ static void tegra_rgb_encoder_enable(struct drm_encod=
+er *encoder,
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+>  	struct tegra_rgb *rgb =3D to_rgb(output);
+>  	struct drm_connector_state *conn_state;
+> +	struct drm_bridge_state *bridge_state;
+>  	struct drm_crtc_state *crtc_state;
+>  	struct drm_connector *connector;
+>  	struct drm_display_mode *mode;
+> @@ -117,12 +121,20 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
+oder *encoder,
+>  	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+>  	mode =3D &crtc_state->adjusted_mode;
+> =20
+> +	/* Get but flags from the bridge state. */
+> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge)=
+;
+> +	if (bridge_state)
+> +		bus_flags =3D bridge_state->input_bus_cfg.flags;
+> +	else
+> +		bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> +			    DRM_BUS_FLAG_DE_HIGH;
 
-I'd name these PIN_BIT (or PIN_VALUE_BIT) and PIN_UNMASK_BIT. POS sounds=20
-like it could refer to the shift as well. Calling them _BIT will be=20
-analogous to the BIT macro.
+As Sashiko noted, the SAMPLE_POSEDGE flag needs to be OR'ed to the=20
+bus_flags also if bridge_state is not NULL but does not specify any=20
+PIXDATA_SAMPLE_* flag.
 
-With that,
+It might be better to do this in tegra_rgb_encoder_atomic_check?
 
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+tegra_dbi_atomic_check also has a similar issue where it only applies=20
+default FLAG_PHSYNC and FLAG_PVSYNC if the input bus flags have no flags=20
+set at all - i.e. a case where some flags are set but the HSYNC/VSYNC=20
+flags are not set doesn't get any default.
 
 > +
-> +#define DC_COM_PIN_INPUT_DATA(x)		(0x312 + (x))
+>  	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
+> =20
+>  	value =3D DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
+>  	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
+> =20
+> -	/* configure H- and V-sync signal polarities */
+> +	/* configure H- and V-sync and pixel clock signal polarities */
+>  	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+> =20
+>  	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+> @@ -135,11 +147,31 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
+oder *encoder,
+>  	else
+>  		value &=3D ~LVS_OUTPUT_POLARITY_LOW;
+> =20
+> +	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
+> +		value |=3D PIN_POS(PIN_LSC0);
+> +	else
+> +		value &=3D ~PIN_POS(PIN_LSC0);
 > +
-> +/*
-> + * DC_COM_PIN_OUTPUT_SELECT(x) is a set of 7 registers that allow select=
-ing
-> + * one of 7 functions for each pin using 3 bits. Clearing all bits sets
-> + * the pin to its primary function, while setting them to 1 configures i=
-t
-> + * as a GPIO output. Other functions are unique to each pin. For details=
-,
-> + * check "23.7.17 DC_COM_PIN_OUTPUT_SELECT0_0" in the Tegra30 TRM.
-> + */
-> +#define DC_COM_PIN_OUTPUT_SELECT(x)		(0x314 + (x))
-> +#define PIN_OUTPUT_SELECT_MASK(x)		(0x7 << (x))
-> +#define PIN_OUTPUT_SELECT_PRIM(x)		(0 << (x))
-> +#define PIN_OUTPUT_SELECT_OUT(x)		(1 << (x))
-> +#define PIN_OUTPUT_SELECT_F2(x)			(2 << (x))
-> +#define PIN_OUTPUT_SELECT_F3(x)			(3 << (x))
-> +#define PIN_OUTPUT_SELECT_F4(x)			(4 << (x))
-> +#define PIN_OUTPUT_SELECT_F5(x)			(5 << (x))
-> +#define PIN_OUTPUT_SELECT_F6(x)			(6 << (x))
-> +#define PIN_OUTPUT_SELECT_F7(x)			(7 << (x))
+>  	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
+> =20
+> -	/* XXX: parameterize? */
+> -	value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
+> -		DISP_ORDER_RED_BLUE;
+> +	/* configure DE signal polarities */
+> +	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
 > +
-> +#define PIN_SELECT_REGISTER_INDEX(pin)		((pin) / 8)
-> +#define PIN_SELECT_SHIFT(pin)			(((pin) % 8) * 4)
+> +	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
+> +		value |=3D PIN_POS(PIN_LSPI);
+> +	else
+> +		value &=3D ~PIN_POS(PIN_LSPI);
 > +
-> +#define PIN_LD0					0
-> +#define PIN_LD1					1
-> +#define PIN_LD2					2
-> +#define PIN_LD3					3
-> +#define PIN_LD4					4
-> +#define PIN_LD5					5
-> +#define PIN_LD6					6
-> +#define PIN_LD7					7
-> +#define PIN_LD8					8
-> +#define PIN_LD9					9
-> +#define PIN_LD10				10
-> +#define PIN_LD11				11
-> +#define PIN_LD12				12
-> +#define PIN_LD13				13
-> +#define PIN_LD14				14
-> +#define PIN_LD15				15
-> +#define PIN_LD16				16
-> +#define PIN_LD17				17
-> +#define PIN_LPW0				24
-> +#define PIN_LPW1				25
-> +#define PIN_LPW2				26
-> +#define PIN_LSC0				28
-> +#define PIN_LSC1				29
-> +#define PIN_LVS					30
-> +#define PIN_LHS					31
-> +#define PIN_LHP0				32
-> +#define PIN_LHP1				33
-> +#define PIN_LHP2				34
-> +#define PIN_LVP0				36
-> +#define PIN_LVP1				37
-> +#define PIN_LM0					40
-> +#define PIN_LM1					41
-> +#define PIN_LDI					42
-> +#define PIN_LPP					43
-> +#define PIN_LSCK				48
-> +#define PIN_LSDA				49
-> +#define PIN_LCSN				50
-> +#define PIN_LDC					51
-> +#define PIN_LSPI				52
-> +#define PIN_LSDI				53
-> =20
->  #define DC_COM_PIN_MISC_CONTROL			0x31b
->  #define DC_COM_PIN_PM0_CONTROL			0x31c
-> @@ -303,9 +371,15 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
->  #define  UNDERFLOW_REPORT_ENABLE (1 << 0)
-> =20
->  #define DC_DISP_DISP_SIGNAL_OPTIONS0		0x400
-> -#define H_PULSE0_ENABLE (1 <<  8)
-> -#define H_PULSE1_ENABLE (1 << 10)
-> -#define H_PULSE2_ENABLE (1 << 12)
-> +#define H_PULSE0_ENABLE				BIT(8)
-> +#define H_PULSE1_ENABLE				BIT(10)
-> +#define H_PULSE2_ENABLE				BIT(12)
-> +#define V_PULSE0_ENABLE				BIT(16)
-> +#define V_PULSE1_ENABLE				BIT(18)
-> +#define V_PULSE2_ENABLE				BIT(19)
-> +#define V_PULSE3_ENABLE				BIT(20)
-> +#define M0_ENABLE				BIT(24)
-> +#define M1_ENABLE				BIT(26)
-> =20
->  #define DC_DISP_DISP_SIGNAL_OPTIONS1		0x401
-> =20
-> @@ -456,6 +530,22 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
->  #define DC_DISP_SHIFT_CLOCK_OPTIONS		0x431
->  #define  SC1_H_QUALIFIER_NONE	(1 << 16)
->  #define  SC0_H_QUALIFIER_NONE	(1 <<  0)
-> +#define  SC0_H_QUALIFIER(x)			(((x) & 0x7) <<  0)
-> +#define  SC1_H_QUALIFIER(x)			(((x) & 0x7) << 16)
-> +#define  SC_H_QUALIFIER_DISABLE			0
-> +#define  SC_H_QUALIFIER_NONE			1
-> +#define  SC_H_QUALIFIER_HACTIVE			2
-> +#define  SC_H_QUALIFIER_EXT_HACTIVE		3
-> +#define  SC_H_QUALIFIER_HPULSE			4
-> +#define  SC_H_QUALIFIER_EXT_HPULSE		5
-> +#define  SC0_V_QUALIFIER(x)			(((x) & 0x7) <<  3)
-> +#define  SC1_V_QUALIFIER(x)			(((x) & 0x7) <<  19)
-> +#define  SC_V_QUALIFIER_NONE			0
-> +#define  SC_V_QUALIFIER_RSVD			1
-> +#define  SC_V_QUALIFIER_VACTIVE			2
-> +#define  SC_V_QUALIFIER_EXT_VACTIVE		3
-> +#define  SC_V_QUALIFIER_VPULSE			4
-> +#define  SC_V_QUALIFIER_EXT_VPULSE		5
-> =20
->  #define DC_DISP_DATA_ENABLE_OPTIONS		0x432
->  #define DE_SELECT_ACTIVE_BLANK  (0 << 0)
-> @@ -493,6 +583,20 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
->  #define DC_DISP_CURSOR_POSITION_NS		0x441
-> =20
->  #define DC_DISP_INIT_SEQ_CONTROL		0x442
-> +#define SEND_INIT_SEQUENCE			BIT(0)
-> +#define INIT_SEQUENCE_MODE_SPI			BIT(1)
-> +#define INIT_SEQUENCE_MODE_PLCD			0
-> +#define INIT_SEQ_DC_SIGNAL_SHIFT		4
-> +#define INIT_SEQ_DC_SIGNAL_MASK			(0x7 << INIT_SEQ_DC_SIGNAL_SHIFT)
-> +#define NO_DC_SIGNAL				0
-> +#define DC_SIGNAL_VSYNC				1
-> +#define DC_SIGNAL_VPULSE0			2
-> +#define DC_SIGNAL_VPULSE1			3
-> +#define DC_SIGNAL_VPULSE2			4
-> +#define DC_SIGNAL_VPULSE3			5
-> +#define INIT_SEQ_DC_CONTROL_SHIFT		7
-> +#define FRAME_INIT_SEQ_CYCLES_SHIFT		8
+> +	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
 > +
->  #define DC_DISP_SPI_INIT_SEQ_DATA_A		0x443
->  #define DC_DISP_SPI_INIT_SEQ_DATA_B		0x444
->  #define DC_DISP_SPI_INIT_SEQ_DATA_C		0x445
+> +	/* configure DATA order and alignment */
+> +	value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
+> +
+> +	if (rgb->has_contiguous_rgb_pins)
+> +		value |=3D DISP_ALIGNMENT_LSB;
+> +	else
+> +		value &=3D ~DISP_ALIGNMENT_LSB;
+> +
+>  	tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
+> =20
+>  	tegra_dc_commit(rgb->dc);
+> @@ -287,6 +319,9 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
+>  		}
+>  	}
+> =20
+> +	if (of_property_read_bool(np, "nvidia,contiguous-rgb-pins"))
+> +		rgb->has_contiguous_rgb_pins =3D true;
+> +
+>  	dc->rgb =3D &rgb->output;
+> =20
+>  	return 0;
 > --=20
 > 2.53.0
 >=20
 >=20
+
 
 
 
