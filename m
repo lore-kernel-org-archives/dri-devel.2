@@ -2,100 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C46606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:44:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098B5606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=lZs7IkuD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KY6w3f4Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A53210E569;
-	Tue,  8 Dec 2026 19:44:19 +0000 (UTC)
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com
- [209.85.219.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B4CD310E569
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 19:44:13 +0000 (UTC)
-Received: by mail-qv1-f44.google.com with SMTP id
- 6a1803df08f44-9213fddb596so2335626d6.2
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:44:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ziepe.ca; s=google; t=1796759052; x=1797363852; darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
- b=lZs7IkuDFqjrt1pE4I7Im+lg1HYrei9VTQw0m54z6e5Ax6jnZMYroImwU0A1Q8aE2p
- xuCrtuQmPojJLiDtHbRolCP1ACyU7xxTtCc+YBaLtGBOFU6mnsyyuDgYKp0ZebNqVMtF
- Yjfbc2G0FW1y8bMM89Pz+dC31KbT/TTM2i6VA9gQR9cVMRUGnrn7fhY5uS3LIGIIRsI1
- T7EFczeQDjy9uJFeZBAdw+eRLAFM7hQ+UCv/x5PQt776RbC7SGetga5ltutOcWwhHH3I
- 92pbGRJb3SbHZoqB2DMCcgJperrLKnaw+/hazGNlc3BO+U4B9GcntWEPD1isSRSTuiXE
- fzEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796759052; x=1797363852;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
- b=IY8+hFkALyDBjB4q5ZcJzYsthk3fzxeHOstDCT69L6BdsW5jl0OevoPwP1waJjyyZo
- HWrOFjdRKpozxMNhij0qsPg9b8nHG6+Sqd24agrqpmCBnP9APlUD4zgZl2ZM2qhiRtyE
- gV9F8KIBNTFriIKbsr8pNOG4fLTAhaHVnIzXiWYPP6iUj0JPzgfoLQTsLBX3twlXJGk2
- hM7PEOR+OeAbrDXRoZAw81zXd9Mh5y3QvxFvYBUaTxxWEaK7DqIiyIucU9Od5TnOXv2j
- 5ImLnxGkldS/WSD3IV5qOeQfT1IUx1POP/jrYYIOqnclcKI7ly5AQ9e+YNOdegJJ8gco
- o8NQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErH0sc6fCqTJLEv2vDlycbGz3tDlhsTYoZFMgKCSzCPRvdhFGNH6UaPoeFUp5fYj6n8v0kfThKvPN4A=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFqp6V/NRoc4ydWL1+BlUbV9Y5dVs+We1bOTlBkK4VTWMpJz2Lv
- VTyDmospGXugL0Iq65DApt8CiyYiEaH7QZ5TWz/xWM8zvvZPMsya5ACXnh7llSsXn0Y=
-X-Gm-Gg: AZFdTZeaPcI6fv8SSEU0rlt6wLF4r1IZ7dEfMpEmM9wyXH5oLcbuWJah8Gjia//39c0
- pnqelCu/7ZN6e1/mbFDb62vjlf0RtQOXc8/cfKw9PrUBnyRImWHVToiL1VnOU18KYMWMsp40kTm
- lXhw6nT5c6Cbn1w/v5w4phdhowztSWv8j6oK19m090zMhsxOtEFkwecyLzleV1Y9env2J9AdZV/
- j3FnrO2KJWDliLHFgxtbT0oqvzi+KLk6ixw065gAz1CGM8XIXMkERxKctxnY/GgaKJNH/Zv5g5z
- mZG7vojFUeq1Ke9/1HF/l1aJpndftaFPRHoRa6YmVMoFLI1p2xvaSYhoasuidhQ7C/2O1KmuYd0
- AVGH3YD/xWu2mCndyA6Vo3Kh8Ii1vapb1XpW+rp3vDkWVOhu4AmbVVMPShw1k/J+260minrIvIj
- WwUtorovRaqgmOejf2sxifEkwM0vt5jW1noEVwFzYtgSenOL+gmoNejuGzws/xK+jUzVyczJj9T
- uKOGz9xyY7SnjQG4FSuRumJ73Ibi02t0jArcwPL7BlQ5zhOFVEipc50AzoGUMG7pLlYua5c1EA/
- U/uEYTqWeBxaRWS9ixrwoW/4S/NXrI0YzWfxDYlAg1Dren8vyrDMNxy1K+jsG0bFC4uwYVzJnrI
- b1l5Hgxsj
-X-Received: by 2002:a05:6214:3186:b0:921:d4c4:9e6b with SMTP id
- 6a1803df08f44-923c36e16d5mr2594936d6.58.1796759052561; 
- Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from ziepe.ca
- (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net.
- [142.68.97.81]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-923c318bc62sm2269136d6.40.2026.12.08.11.44.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
- (envelope-from <jgg@ziepe.ca>) id 1xb16h-00000004fJ2-1Kag;
- Tue, 08 Dec 2026 15:44:11 -0400
-Date: Tue, 8 Dec 2026 15:44:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
- adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
- shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
- suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org,
- xlpang@linux.alibaba.com, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208194411.GZ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 75B0310E7C1;
+	Tue,  8 Dec 2026 19:51:38 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 054C910E7C1
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 19:51:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B36704379C;
+ Tue,  8 Dec 2026 19:51:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07D41F00936;
+ Tue,  8 Dec 2026 19:51:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796759491;
+ bh=uZyP5PMIoi2nYJT2rtHcC8+P5/beJvxXunlFxfL3uC0=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=KY6w3f4QHrSN3NQM57JW8oN9omggr3EgUxVYyGD/Ih/7JOEZTx9iZ1BkRMscETjT8
+ 6MzdG46rdGObZsnEIhyrXiVdFQbH+eJcwjikR5f+sKRCH110TXYErNjGplEYhbhirr
+ 8DZIpAsRngJAgrP/ml60pa0KK57LavooOTasmfM2xa2hEXWcjHxgUEG/Ql8NkmIEJE
+ Tr9tmxD1cVIB+HlB2X0VEFNGHuHvYTGDRqq3HB/zsE3AVaFUojSG38vFsyWLhoX7cZ
+ AeyIDQtsXZT1iVEOtOuYIzqiGG4KF4Cdqr1M4vovxbcAsg/LXVCUGWkxpJb9SxcmOm
+ Pe90ZyN9mi/hg==
+Date: Tue, 8 Dec 2026 19:51:26 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
+Subject: Re: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
+ vfio_pci_core_do_io_rw()
+Message-ID: <20261208195126.53254ac8@jic23-hlaptop>
+In-Reply-To: <20261206123843.1727988-8-mhonap@nvidia.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+ <20261206123843.1727988-8-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,44 +56,220 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
+On Sun, 6 Dec 2026 18:08:41 +0530
+<mhonap@nvidia.com> wrote:
 
-> There's a further idea I had in mind but didn't mention, but chatting with
-> Mostafa earlier apparently he's been thinking about too, is that for
-> iommu_dma_unmap() and probably various other "do the thing for every PA we
-> want to unmap" cases we'd rather not have an extra walk at all, if only we
-> could give this same "walk" callback to iommu_unmap() itself, to call for
-> each PTE as it's removed. Plus that starts to look quite attractive for all
-> those partial-unmap-failure handling cases to be able to inherently know
-> that they have definitely done the thing for whatever was unmapped, and not
-> done it for what wasn't...
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio-cxl will exclude the HDM decoder registers of a CXL device from
+> writes only, in a BAR that can also hold the MSI-X table.
+> 
+> Take a list of struct vfio_pci_excluded_range, sorted by start, in
+> place of the single range. Each entry says whether reads, writes or
+> both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
+> the stack; VGA and nvgrace-gpu pass NULL.
+> 
+> No functional change.
+Same thing about blank lines.
 
-So Fred was working on this:
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
 
-https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
+See below.  This needs series need restructuring. Look to avoid churn
+where at all possible. Currently you modify the same code 3 times.
 
-Should we try and focus on that instead?
+> ---
+>  drivers/vfio/pci/vfio_pci_rdwr.c | 71 +++++++++++++++++++++-----------
+>  include/linux/vfio_pci_core.h    | 11 ++++-
+>  2 files changed, 58 insertions(+), 24 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+> index b5d54b818b29..66616dfbe63e 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -172,40 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct vfio_pci_core_device *vdev,
+>  	return done;
+>  }
+>  
+> +static int vfio_pci_fill_reads(char __user *buf, size_t len)
+> +{
+> +	u8 val = 0xFF;
+> +	size_t i;
+> +
+> +	for (i = 0; i < len; i++)
 
-Guanghui, I forget your motivation, does Fred's approach help you too?
+	for (size_t i = 0; i < len; i++)
 
-I think the API design here is a useful one to offer from the core
+now acceptable in kernel and cleans this up a touch.
 
-+extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					     dma_addr_t iova,
-+					     dma_addr_t last_iova,
-+					     size_t *mapped_length);
+> +		if (copy_to_user(buf + i, &val, 1))
+> +			return -EFAULT;
+> +
+> +	return 0;
+> +}
+> +
+>  /*
+>   * Read or write from an __iomem region (MMIO or I/O port) with an optional
+> - * excluded range which is inaccessible.  The excluded range drops writes and
+> - * fills reads with -1.  This is intended for handling MSI-X vector tables and
+> - * leftover space for ROM BARs.
+> + * list of excluded ranges, sorted by start and not overlapping.  A range
+> + * excluded from the access drops writes and fills reads with -1.  This is
+> + * intended for handling MSI-X vector tables and leftover space for ROM BARs.
+>   */
+>  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+>  			       void __iomem *io, char __user *buf,
+>  			       loff_t off, size_t count,
+> -			       const struct range *excluded, bool iswrite,
+> +			       struct list_head *excluded, bool iswrite,
+>  			       enum vfio_pci_io_width max_width)
+>  {
+> +	u32 flag = iswrite ? VFIO_PCI_EXCLUDE_WRITE : VFIO_PCI_EXCLUDE_READ;
+> +	struct vfio_pci_excluded_range *x;
+>  	u64 pos = off, end = off + count;
+>  	ssize_t ret;
+>  	size_t len;
+>  
+> -	if (excluded && excluded->start < end && excluded->end >= pos) {
+> -		if (pos < excluded->start) {
+> -			len = excluded->start - pos;
+> -			ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf, pos,
+> -						  len, iswrite, max_width);
+> +	if (!excluded)
+> +		return __vfio_pci_do_io_rw(vdev, test_mem, io, buf, off, count,
+> +					   iswrite, max_width);
+Rethink the patch break up.  It is very hard to follow the way you have
+it here. I think too much effort has been made to break it into steps
+and it just results in churn.  Maybe a series that does:
 
-But with Fred's version you wouldn't need this.
+1) Introduce the range list, but assume for now only one element, pull that out
+for the inner code - fail if more than one.
+2) Jump directly to the end goal of list handling - so that's all the functional
+   changes currently spread over various patches.
 
-The upside here compared to Fred's series is that it is much easier to
-retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-helper that uses existing drivers.
 
-Jason
+Why is this path needed?  If nothing in the list we still hit the final
+
+	if (pos < end) {
+		ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf + pos - off,
+					  pos, end - pos, iswrite, max_width);
+		if (ret < 0)
+			return ret;
+	}
+
+which does the same as this.
+
+
+
+
+> +
+> +	list_for_each_entry(x, excluded, entry) {
+> +		if (!(x->flags & flag) || x->range.end < pos)
+> +			continue;
+> +		if (x->range.start >= end)
+> +			break;
+> +
+> +		if (pos < x->range.start) {
+> +			len = x->range.start - pos;
+> +			ret = __vfio_pci_do_io_rw(vdev, test_mem, io,
+> +						  buf + pos - off, pos, len,
+> +						  iswrite, max_width);
+>  			if (ret < 0)
+>  				return ret;
+>  			pos += len;
+>  		}
+>  
+> -		len = min(end, excluded->end + 1) - pos;
+> +		len = min(end, x->range.end + 1) - pos;
+>  		if (!iswrite) {
+> -			u8 val = 0xFF;
+> -			size_t i;
+> -
+> -			for (i = 0; i < len; i++)
+> -				if (copy_to_user(buf + pos - off + i, &val, 1))
+> -					return -EFAULT;
+> +			ret = vfio_pci_fill_reads(buf + pos - off, len);
+> +			if (ret)
+> +				return ret;
+>  		}
+>  		pos += len;
+>  	}
+> @@ -227,7 +248,10 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  	struct pci_dev *pdev = vdev->pdev;
+>  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+>  	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+> -	struct range x, *excluded = NULL;
+> +	struct vfio_pci_excluded_range x = {
+> +		.flags = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE,
+> +	};
+> +	LIST_HEAD(excluded);
+>  	resource_size_t end;
+>  	void __iomem *io;
+>  	struct resource *res = &vdev->pdev->resource[bar];
+> @@ -263,8 +287,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  		if (!io)
+>  			return -ENOMEM;
+>  		if (rom_start < end) {
+> -			x = DEFINE_RANGE(rom_start, end - 1);
+> -			excluded = &x;
+> +			x.range = DEFINE_RANGE(rom_start, end - 1);
+> +			list_add(&x.entry, &excluded);
+>  		}
+>  
+>  		/*
+> @@ -285,13 +309,14 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  	}
+>  
+>  	if (bar == vdev->msix_bar) {
+> -		x = DEFINE_RANGE(vdev->msix_offset,
+> -				 vdev->msix_offset + vdev->msix_size - 1);
+> -		excluded = &x;
+> +		x.range = DEFINE_RANGE(vdev->msix_offset,
+> +				       vdev->msix_offset + vdev->msix_size - 1);
+> +		if (list_empty(&excluded))
+> +			list_add(&x.entry, &excluded);
+>  	}
+>  
+>  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
+> -				      count, excluded, iswrite, max_width);
+> +				      count, &excluded, iswrite, max_width);
+>  
+>  	if (done >= 0)
+>  		*ppos += done;
+> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+> index d311534b185d..c13d3e5ef6b1 100644
+> --- a/include/linux/vfio_pci_core.h
+> +++ b/include/linux/vfio_pci_core.h
+> @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
+>  	struct list_head	dmabufs;
+>  };
+>  
+> +#define VFIO_PCI_EXCLUDE_READ	BIT(0)
+> +#define VFIO_PCI_EXCLUDE_WRITE	BIT(1)
+> +
+> +struct vfio_pci_excluded_range {
+> +	struct list_head	entry;
+> +	struct range		range;
+> +	u32			flags;
+> +};
+> +
+>  enum vfio_pci_io_width {
+>  	VFIO_PCI_IO_WIDTH_1 = 1,
+>  	VFIO_PCI_IO_WIDTH_2 = 2,
+> @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
+>  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+>  			       void __iomem *io, char __user *buf,
+>  			       loff_t off, size_t count,
+> -			       const struct range *excluded, bool iswrite,
+> +			       struct list_head *excluded, bool iswrite,
+>  			       enum vfio_pci_io_width max_width);
+>  bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
+>  bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
+
