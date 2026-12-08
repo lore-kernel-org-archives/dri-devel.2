@@ -2,20 +2,20 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24189606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3BB606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=K6IiNyJw
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=jFzOqW5c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B22310FBFD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF1E810FC19;
 	Tue,  8 Dec 2026 15:44:12 +0000 (UTC)
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
- [45.254.49.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDB4C10F8F8
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 10:18:51 +0000 (UTC)
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com
+ [101.71.155.101])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 37F2710FA97
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:29:22 +0000 (UTC)
 Received: from localhost.localdomain (unknown [120.234.36.158])
- by smtp.qiye.163.com (Hmail) with ESMTP id 7026d10f0;
- Tue, 8 Dec 2026 18:18:48 +0800 (GMT+08:00)
+ by smtp.qiye.163.com (Hmail) with ESMTP id 702b42d8e;
+ Tue, 8 Dec 2026 21:29:18 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Srinivas Kandagatla <srini@kernel.org>,
  Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
@@ -23,26 +23,26 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Johan Hovold <johan@kernel.org>, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 3/4] misc: fastrpc: exclude mapped buffers from inline overlap
- calculation
-Date: Tue,  8 Dec 2026 18:16:40 +0800
-Message-ID: <20261208101641.11732-4-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v2 2/4] misc: fastrpc: prevent 64-bit overflow in
+ fastrpc_get_payload_size()
+Date: Tue,  8 Dec 2026 21:29:05 +0800
+Message-ID: <20261208132907.25686-3-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
+In-Reply-To: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25529bec903a1kunmb286684215b78a
+X-HM-Tid: 0aa255d8267f03a1kunmcb9b92161162
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0IfVkJJTBoYHUpPGEtDSVYeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
- Y+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGR9IVh9OH08dSEhOTk1NQ1YeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlPS0hVSktJQk
+ NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
- b=K6IiNyJwdFpXv9LZ7Jajpe6BbnTvXoQhdj49MCH2x9Yp+kwpZmsfvZZ5+WKYdwmKt3Q7VRzeBdfVhcslwnSqKZlGyMbyMdq1+Rn9fxI00p1jNRBVzd8Ik9ldEQpq3kmYi4kTuJcVT9ncYvIVIy3tfy/IRXdRplyEMeL7HuKa210=;
- c=relaxed/relaxed; s=default; d=mail2.sysu.edu.cn; v=1; 
- bh=o8EqNj6tMpMwZpFAIjMNEMaIg2TSdjaLGY98dBkqWwM=;
+ b=jFzOqW5cVBR6kUsUShqDjHD+P2EkGOIHSqP2jXKiR7tiOBFVqql4uCXxlAwuCrZSEJB0gt4JHYMRidIlVHLMYifjSFMyOdVUKttyaZNKZKlfRUkqoMmtBglmh66mhFyEZ/eSaKD2p96miimOHSh6srXaWyIjgwfeUZr662+W01c=;
+ s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1; 
+ bh=3Tn7GWxkTN8MFiO+GYLQvVTM04yUEdpbBJy6ZECVPvs=;
  h=date:mime-version:subject:message-id:from;
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -64,118 +64,158 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fastrpc_get_buff_overlaps() merges user address ranges across all
-invoke arguments without distinguishing dma-buf-backed ("mapped",
-fd != 0 && fd != -1) arguments from inline arguments. However,
-fastrpc_get_payload_size() only reserves payload space for inline
-arguments because mapped arguments are not copied into the invoke
-payload buffer.
+fastrpc_get_buff_overlaps() computes end = ptr + length without
+checking for u64 wraparound, and fastrpc_get_payload_size() accumulates
+inline invoke argument lengths and FASTRPC_ALIGN padding in a u64
+without overflow checks. Crafted inline arguments in
+FASTRPC_IOCTL_INVOKE can wrap pkt_size to a small value (smaller than
+metalen), causing fastrpc_get_args() to allocate an undersized payload
+buffer and underflow rlen = pkt_size - metalen. The subsequent
+rlen < mlen check is bypassed, leading to an out-of-bounds kernel write
+in copy_from_user() on the input path or an out-of-bounds kernel read
+in copy_to_user() on the output path.
 
-When an inline argument overlaps a mapped argument's user virtual
-address range, the mapped argument inflates olaps[oix].offset without
-contributing any bytes to the payload buffer. fastrpc_get_args() then
-computes rpra[i].buf.pv = args - olaps[oix].offset before
-ctx->buf->virt and performs an out-of-bounds kernel write via
-copy_from_user() (or out-of-bounds read in fastrpc_put_args()).
+In addition, fastrpc_get_args() stored mlen in a signed int, subtracted
+alignment padding from rlen without checking rlen first, and jumped to
+bail with err == 0 when rlen < mlen.
 
-Skip mapped and zero-length arguments when computing inline overlap
-offsets in fastrpc_get_buff_overlaps(), while retaining all raix
-entries for iteration. Also verify inline copy spans remain within the
-allocated invoke payload buffer in fastrpc_get_args() and
-fastrpc_put_args().
+Reject ptr + length overflow in fastrpc_get_buff_overlaps(), use
+overflow-checked arithmetic in fastrpc_get_payload_size() returning 0
+on overflow, reject pkt_size < metalen in fastrpc_get_args(), widen
+mlen to u64, and return -EINVAL if remaining payload space is
+insufficient.
 
 Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/misc/fastrpc.c | 41 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 37 insertions(+), 4 deletions(-)
+ drivers/misc/fastrpc.c | 48 ++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 39 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 61adce8..0b57c46 100644
+index fb25cb0..61adce8 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -665,17 +665,27 @@ static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
+@@ -23,6 +23,7 @@
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <uapi/misc/fastrpc.h>
+ #include <linux/of_reserved_mem.h>
++#include <linux/overflow.h>
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/bitops.h>
+@@ -658,14 +659,17 @@ static int olaps_cmp(const void *a, const void *b)
+ 	return st == 0 ? ed : st;
+ }
+ 
+-static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
++static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
+ {
+ 	u64 max_end = 0;
  	int i;
  
  	for (i = 0; i < ctx->nbufs; ++i) {
-+		ctx->olaps[i].raix = i;
-+		if ((ctx->args[i].fd != 0 && ctx->args[i].fd != -1) ||
-+		    !ctx->args[i].length)
-+			continue;
-+
  		ctx->olaps[i].start = ctx->args[i].ptr;
- 		if (check_add_overflow(ctx->olaps[i].start,
- 				       ctx->args[i].length,
- 				       &ctx->olaps[i].end))
- 			return -EINVAL;
--		ctx->olaps[i].raix = i;
+-		ctx->olaps[i].end = ctx->olaps[i].start + ctx->args[i].length;
++		if (check_add_overflow(ctx->olaps[i].start,
++				       ctx->args[i].length,
++				       &ctx->olaps[i].end))
++			return -EINVAL;
+ 		ctx->olaps[i].raix = i;
  	}
  
- 	sort(ctx->olaps, ctx->nbufs, sizeof(*ctx->olaps), olaps_cmp, NULL);
- 
- 	for (i = 0; i < ctx->nbufs; ++i) {
-+		int raix = ctx->olaps[i].raix;
-+
-+		if ((ctx->args[raix].fd != 0 && ctx->args[raix].fd != -1) ||
-+		    !ctx->args[raix].length)
-+			continue;
-+
- 		/* Falling inside previous range */
- 		if (ctx->olaps[i].start < max_end) {
- 			ctx->olaps[i].mstart = max_end;
-@@ -1198,7 +1208,18 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 				goto bail;
- 			}
- 
-+			if (ctx->olaps[oix].offset >
-+			    args - ((uintptr_t)ctx->buf->virt + metalen)) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
- 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
-+			if (len > (uintptr_t)ctx->buf->virt + pkt_size -
-+				  (uintptr_t)rpra[i].buf.pv) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
- 			pages[i].addr = ctx->buf->dma_addr -
- 					ctx->olaps[oix].offset +
- 					(pkt_size - rlen);
-@@ -1260,17 +1281,29 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
- 
- 	for (i = inbufs; i < ctx->nbufs; ++i) {
- 		if (!ctx->maps[i]) {
--			void *src = (void *)(uintptr_t)rpra[i].buf.pv;
-+			uintptr_t src = (uintptr_t)rpra[i].buf.pv;
- 			void *dst = (void *)(uintptr_t)ctx->args[i].ptr;
- 			u64 len = rpra[i].buf.len;
-+			uintptr_t buf_start = (uintptr_t)ctx->buf->virt;
-+			uintptr_t buf_end = buf_start + ctx->buf->size;
-+
-+			if (!len)
-+				continue;
-+
-+			if (src < buf_start || src > buf_end ||
-+			    len > buf_end - src) {
-+				ret = -EINVAL;
-+				goto cleanup_fdlist;
-+			}
- 
- 			if (!kernel) {
--				if (copy_to_user((void __user *)dst, src, len)) {
-+				if (copy_to_user((void __user *)dst,
-+						 (void *)src, len)) {
- 					ret = -EFAULT;
- 					goto cleanup_fdlist;
- 				}
- 			} else {
--				memcpy(dst, src, len);
-+				memcpy(dst, (void *)src, len);
- 			}
+@@ -692,6 +696,8 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
+ 			max_end = ctx->olaps[i].end;
  		}
  	}
++
++	return 0;
+ }
+ 
+ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
+@@ -726,7 +732,13 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
+ 			return ERR_PTR(-ENOMEM);
+ 		}
+ 		ctx->args = args;
+-		fastrpc_get_buff_overlaps(ctx);
++		ret = fastrpc_get_buff_overlaps(ctx);
++		if (ret) {
++			kfree(ctx->olaps);
++			kfree(ctx->maps);
++			kfree(ctx);
++			return ERR_PTR(ret);
++		}
+ 	}
+ 
+ 	/* Released in fastrpc_context_put() */
+@@ -1034,13 +1046,21 @@ static u64 fastrpc_get_payload_size(struct fastrpc_invoke_ctx *ctx, int metalen)
+ 	size = ALIGN(metalen, FASTRPC_ALIGN);
+ 	for (oix = 0; oix < ctx->nbufs; oix++) {
+ 		int i = ctx->olaps[oix].raix;
++		u64 mlen;
+ 
+ 		if (ctx->args[i].fd == 0 || ctx->args[i].fd == -1) {
+-
+-			if (ctx->olaps[oix].offset == 0)
++			if (ctx->olaps[oix].offset == 0) {
++				if (size > U64_MAX - (FASTRPC_ALIGN - 1))
++					return 0;
+ 				size = ALIGN(size, FASTRPC_ALIGN);
++			}
++
++			if (check_sub_overflow(ctx->olaps[oix].mend,
++					       ctx->olaps[oix].mstart, &mlen))
++				return 0;
+ 
+-			size += (ctx->olaps[oix].mend - ctx->olaps[oix].mstart);
++			if (check_add_overflow(size, mlen, &size))
++				return 0;
+ 		}
+ 	}
+ 
+@@ -1098,6 +1118,8 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 	inbufs = REMOTE_SCALARS_INBUFS(ctx->sc);
+ 	metalen = fastrpc_get_meta_size(ctx);
+ 	pkt_size = fastrpc_get_payload_size(ctx, metalen);
++	if (pkt_size < metalen)
++		return -EINVAL;
+ 
+ 	err = fastrpc_create_maps(ctx);
+ 	if (err)
+@@ -1125,7 +1147,7 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 	ctx->rpra = rpra;
+ 
+ 	for (oix = 0; oix < ctx->nbufs; ++oix) {
+-		int mlen;
++		u64 mlen;
+ 
+ 		i = ctx->olaps[oix].raix;
+ 		len = ctx->args[i].length;
+@@ -1159,14 +1181,22 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 		} else {
+ 
+ 			if (ctx->olaps[oix].offset == 0) {
+-				rlen -= ALIGN(args, FASTRPC_ALIGN) - args;
++				u64 pad = ALIGN(args, FASTRPC_ALIGN) - args;
++
++				if (rlen < pad) {
++					err = -EINVAL;
++					goto bail;
++				}
++				rlen -= pad;
+ 				args = ALIGN(args, FASTRPC_ALIGN);
+ 			}
+ 
+ 			mlen = ctx->olaps[oix].mend - ctx->olaps[oix].mstart;
+ 
+-			if (rlen < mlen)
++			if (rlen < mlen) {
++				err = -EINVAL;
+ 				goto bail;
++			}
+ 
+ 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
+ 			pages[i].addr = ctx->buf->dma_addr -
 -- 
 2.34.1
 
