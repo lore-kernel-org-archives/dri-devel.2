@@ -2,136 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650AB606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D26606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 05:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=g+decrr/
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=MJNpiLxQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ASyHob01
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD95810E134;
-	Tue,  8 Dec 2026 04:59:00 +0000 (UTC)
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11013051.outbound.protection.outlook.com
- [40.93.201.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2862410E134
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 04:58:54 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O89SgtGo5tU9OEjgT+4nsuysiXFE6EcQT3nN/adaVxp7fRPMrnZbDMwwvDeIRGlJ1OPavWgdk7EYIuJMJj8sVoMnFY41YyLWjjD70kIdARv9TjDk1fw2G4QN6Bsrs9OrEv09R6oMUqKdI1ppDLc7p8eEqyjJCijX1R/iNcbWVlWYf+xWcstHHkuOL34lJi9WEXBvvTFX8DmissiYBMk9wSSybuf7k2jtTrXXFWfChW1VY0fgeybY+J1sXjTc7Xa2u/odIfyGaB6XceWIDqxIC9plRI2EynkFcwRuM+ytF5eUsymW5LgM+bo7BYB30nADA8iG8p6dLjbyby7jqpRXYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8sFBcEv5+rK+orGbjvwQOPL2tXEcbJbxf4vqm9E1kD8=;
- b=e3LQkniOzyo6PF0+JL1b0v8YBHpxUjL8jnR8qPs2tztYwGnSGLepfv5W1F7SdObZLI2Fad1qAwQXEfG825/v/b3WgG+83uXIAb/ImXxNj6ePbGqJVAdQ+KYcnxTQ80PYDz4nxV4bbnU3F9zBHMD3mGtWm+Mg+I4GlaXVW1broIZH4gk/sa4fO96CnFUu9pBMscvX0638KnI8+Rj9H+YtWv6njiIdyQq76mqkZnzNZS5CViwEEqYeojoe1TkJjqbSCNy0NPQ5vbacqHD9YtxqUb8NBaQeZGJS7D7+zqYehzPJKjdvk4kOrmmSUqrOrTgR+WGdeYUmk11p1oodPfyWWw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8sFBcEv5+rK+orGbjvwQOPL2tXEcbJbxf4vqm9E1kD8=;
- b=g+decrr/Mski7WO3ZUHYhQyzLstolWqYQQhiTFNGIhTmSk03hZQIEG+xqxA+elDP5bt0HtkF3GdR/PyHoHekYnjCKgz+cHUOnLlZ2HYEwGdovZRgQmmLp0I28HA3+D7T8xfxfMn4a9slcIPctRC7fV4lUieb1MT6KKnvcWgGRMHkBMiEloqT/dwANssrnJJ3fwGMiK+bun56DAII+RkiBntpUz44uSpd32ZzRTEo25D67pvlbiuVcVd8eNVLCS8rLh2xMjdUEmnubFfqEp/gcbzVEwH7ouXdGb8aPDJZpEWHxVkxo9zkx8q8O/M1XQowV4f+BBSrn7EJCQmGiZbfsA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by MW4PR12MB6921.namprd12.prod.outlook.com (2603:10b6:303:208::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 04:58:49 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 04:58:49 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Subject: Re: [PATCH v9 04/13] drm/panel: panel-lg-lh400wv3: Convert to use
- MIPI DBI bus
-Date: Tue, 08 Dec 2026 13:58:45 +0900
-Message-ID: <JwzqBEBRSRiyHUaU5aJ4sg@nvidia.com>
-In-Reply-To: <20261130114155.72920-5-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-5-clamor95@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: OSTP286CA0035.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:224::20) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F178F10E583;
+	Tue,  8 Dec 2026 05:02:48 +0000 (UTC)
+Received: from fhigh-b8-smtp.messagingengine.com
+ (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 55C7810E396
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 05:02:37 +0000 (UTC)
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id 9A3AB7A01C5
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 00:02:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 00:02:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+ cc:cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to; s=fm3; t=1796706155;
+ x=1796792555; bh=wR0RfB6RizNpOby3VUCL/FSFYSVYh6MkrJlF9Doj9Rw=; b=
+ MJNpiLxQSpdGuYVyIYd+NYAdoF0w9x3JpkuhG/3V0VwKIfXD9z26NFjCA2UPEHGQ
+ 43HItxwcwtMReySGZSEnpylj8TokI3jISKp921tUlubDlra6PQewkrp4iB4Ftwxk
+ IS93PwGQMa57bparVYQKLhwUcZprU5VX+UviiS6p4hw0kMikbjTuNrIlNB69US6F
+ /QL6DNoSoQV16+VJ/cH12PL5lZHuvj0bF2ak6zwZCrwu/Obt9mVKvLGofGcivnRO
+ hGo2Fh0quuH5M84zkL6KeBTR8D880d0enrXjwjnA8BYbM8t8And3T+b2GRnqENkL
+ ZbkVHDldNlfCRSCjOfFWsw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:in-reply-to:message-id:mime-version
+ :references:reply-to:subject:subject:to:to:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796706155; x=
+ 1796792555; bh=wR0RfB6RizNpOby3VUCL/FSFYSVYh6MkrJlF9Doj9Rw=; b=A
+ SyHob01oggoKyyCuEuI+113/iTp1JzubJp3737c81763OWzdKPIGRq3KTcXkoyYS
+ Ny2JPrxtVHV2WmV+sSrrV348QPL3jTCB408+tqeDTvC8ORw79JAakAVOEioDMCe2
+ SEpB3lT8KQeVC3LvFrRVXzcBQQwoLC97ODyftsTezwc3RVIQlxM6usrvrM3uoyl8
+ 3QRebEdhUKuXy9esyiA3e/nH0nObtondQzN6BnTwnXKCrHHZ29oT3UIuA01tfczY
+ TSEXGr9rqA5oqeBvqcZGsVChqfxtvtuiBpwSRx75mEG/aBbhAyj4y6ko2VcUOf36
+ yoxw1nV9KFBrbsZX3aXUw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796706155; d=shazbot.org;
+ mf=PGFsZXhAc2hhemJvdC5vcmc+;
+ rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
+ s=fm3:rsa-sha256:IplzciGF6v6XGTCafhXgXOKsxTQmO1kHtruzaUVkuhXM2Cw
+ byJghVCt1q/cAW5ipFmFoBKRImQgXhQUAmxXctWir8VC1c0iwp3aB4AUagahRYtg
+ cb1S0h92ZHTutwplKQrcLWS32klRQ0Np/w3uBu53Hn0Si1RUiGpt+jSnWYrgx6vd
+ sjdyZ+vZmx+sHuIS7w5MTpJhNLMRFCczhEiwvYVkA/w7qNiXwAxsY3xq1/B025+u
+ +6JhlyhfvWYRHvBnQRhaP8uBudJDvpdUgX6te58s4uqSiC1bwObi5ydso20BKDvs
+ +xyvzUgLuTERrZivb+4RGa5hON+qQ9OZAfmKKww==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=12;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1;
+ h=sha256:h07Huvld/orwRYHDaLgPI4Fx67G2zzAU+hqHwoG2P24=:DecqPGIDNAm4yTbDG0lHPaMEbKIjXRQZ8hmpRbKvCFY=;
+X-ME-Sender: <xms:a48XawVEQB6msXApWw_lVeXKWP_xGi_CBSz0v1FmfIAzRjK6eSW1RA>
+ <xme:a48Xa8tFFNRKYvK_zDqBQdLgjQZzzp41owD4Ip2crFuYGaxIhGmNfPx8kpUy1scQ4
+ GZMiTvl5GnPGzpL6HrXLj-RW1m2jUWQg7C-p4ufbqmDNIAXQWuEhA>
+X-ME-Received: <xmr:a48Xaz4nE66ndrYd6yGTa9rA7PuKD8c21vJ5YGAzZve2j6kvXwv6IjXHGcaSEw>
+X-ME-Proxy-Cause: dmFkZTFjbMbKId/No/2ajUrc7qlqjhaJUdjK5yPS4OfHyygJZJ8JVKhC36YO1Tj/JitJgw
+ ON6hcVzxnsI3iw4N1x2MDTV584/XPaAwcVLlmatnKinJjpZLcb/OKdWr3GLYAYl8DJjBUd
+ 2cdNeeAXiZgt+ZnL47RjVyInwn8/34yhqmzumqZAk/NpOeTH8tmkyO7DLfmq9+dkfBXOh9
+ AjDHQT+xA7dKUIqPEyTEMiS1e9JB71zH22zg0fd6Ayx2YvoySO9BseWL5B/3ty3OgeAy55
+ 0uKqgNp9cP9KQLBOrnlT3SVrfjnVNI/uxj8V7/xTLdemJ8T4jiRzURaRWCiAqQfc2ZA7rz
+ 4KgS6/QEVE7zl6C+sAq8YT/HoqMuwY9hBkyYVjGa6iPDDkgnym9AxhyDDFiOkNkTfApThi
+ v8S+fj0X8sPiHALo8Ixh1DfEYB9/1XuLRz4l2cOBRRjrB1S9QBE8ofPt8tqZV9KE/uBKE/
+ ZuUmSMGENn4z1f5FYDaaS8vrjEEfX5S/ZnETTWvSKOSw+7vDbMbWWNkeS40qVUEYLcifaA
+ KTeaxC33su19VwMIppTqurz0hnebZ5y5B8xC2LeNyceiHbgkYNok4k9wF0V9MRH7Pg82wd
+ +PvOWBFpjS04D6dxTCv0Jbb0DK9LbyQ20n6/1ynD8t0QdFSrKBphQZQuYKYA
+X-ME-Proxy: <xmx:a48Xa_Tn-5bprRgKz59tHTL8eImQyIoAyqQFoxliPlTnDvUXkUi8aQ>
+ <xmx:a48Xa2sch4WRUpphTZQVcQyVgxX-DEOOTtx5-FeiPr-Ud2z-JFhMPA>
+ <xmx:a48Xax_bIKBiAVXYLY5ojxau1x86p3ka3wRmIHZ3Lcq7sitQVI9h4Q>
+ <xmx:a48Xa_wwWS4HP60fHp2ES1jCSlNjOecnosNruloauMtXZN7vRRVd1w>
+ <xmx:a48Xaxh1-Psdb-oW46N8hprGV2jc7eiR6c5ne7wBILykbmCRk6DL6o6h>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 00:02:34 -0500 (EST)
+Date: Mon, 7 Dec 2026 22:02:32 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
+ vfio_pci_core_do_io_rw()
+Message-ID: <20261207220232.10fd380c@shazbot.org>
+In-Reply-To: <20261206123843.1727988-8-mhonap@nvidia.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+ <20261206123843.1727988-8-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MW4PR12MB6921:EE_
-X-MS-Office365-Filtering-Correlation-Id: d99fe616-6e7b-4c4f-e3fb-08df54e7f284
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|10070799003|23010399003|366016|7416014|376014|18002099003|22082099003|921020|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022113327099003|261021123027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: l2MNUoUtX5UtRfGQezyZCroXaBa2AWQ884rLHRm2p+4C9AVZn01uVWbpuZZ+qf41rvfFuwif/+oYPT/3W2cL9qZhA6W4JVppt1I4iyscPwDG3hBKlYNYWqFtRBm3XhHk4lTmEss37fsDs93aQjlDzGdImW/ETUUMScD3oyC3/n0e0m81YLJn+reGadPPwbywBgvj7wP5sqcMg4jZxqKR1+J9veJZGTa81zpt4Wpc5eSWBidbQPGXLsTahmg2AZat/WaicYz0fMeG7AZudawKWuLhiAXSS/e6YLeSn1wr4wzLHdqVVz0eFa1DvNUrYaScnrmFf3EwXwBDupkZYp+9U/Rbl/PyNg9rAVvcNdUEHdcgEAX8I8sQ5jXiGczx611ACZDTFMPOayifCDKdIA9gl0BMJARCQPO5DRHSSM051Ojwzmya+FxW7OSOsZaS+A9JXUtHD/LXp/RHAL1u82v/XnvW9XyUTHbBs0Q1Mm4nIsXmIJuZKRAaQDbWQmPgXWsUdHPoHuiEVb/MPdFrnyudFYyz1nAI1Nje8atyOf/7tc0quLKWgHgS/LrEBoatJRB7TueNU5liDb/imEnoCstHhwMf3yFuTtIQpu6P0F4GF3ZW/iRS1PGYcYADkD2UP5kmXWCrRt/vakmz6YQ157tJzIYdv0jJr8AJ99SVyMFujMxjv08J9xz6TBrWFRqpQmg9LvfFr5sqLRTwao7EuGbvbg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RnBjalovam11QitBMmZvbTRWN1NURjhNaU1Lb2VKQnI0Ti9pK3pveVptK3Nr?=
- =?utf-8?B?WXZYVHQ2eDdjVkdpVDRDNkNWRVdvUTJ5QlN4S3Y1c2xubk4vZTdiaks5WC84?=
- =?utf-8?B?UHRxTG1jVEg2b2NOcDlPMlFQdUd2WE1rS2hYckw4Vk9hcTFGVTlIZnIrWmFn?=
- =?utf-8?B?Y3R1N0UveGljV2ExcEk4NFVjOTNnNUpDcmcwbnV2MlRKa2lNUVNlRXc1NFdj?=
- =?utf-8?B?aFJLcEVPNVlrd25SOHQ1M01MZWNxRTdZc1E3ZGt0YzFqSUkreTJYY1BQTitN?=
- =?utf-8?B?Y3UwL1YzanN3V203QmYyZ1dSWVA5cDZoUnl4Wjc3ODlqd2VzZGx5UmgvSUVr?=
- =?utf-8?B?ZnJpM21RRlpiTXY1K1MrcWVDOXdMQnFvK0RCRkZYR2Y4MGVTVDhyQThBZEpQ?=
- =?utf-8?B?TGdqVnEzU2NtMFl6Smd0ek5iaXhQT1pWV2J5UTNwYTBhM0h6Qjh0bnBSS0VX?=
- =?utf-8?B?QnFYa0ZMSW9uL2tIWmRSWHF3TGlvSjQwQ2R4SG1rZWFIYkxXSUl0dXdPTTh6?=
- =?utf-8?B?Y2hMdkwrRFd4RjJYMzZWOGxxQUNhNHJscHdMZENBelRJUTVMZEJmVmpQL1Ja?=
- =?utf-8?B?blp6ZHNoeXhEOUJ4NHhXaG9lRDN5TkVqZDZnTlVnbXkyZzFZWDBTZ3BrQnF3?=
- =?utf-8?B?ZngxRVNrM1dSTG8ydW9hSkRhbkdRNGpHTjNaL2ZTS3AxdTcvWDN4QW9KSFE5?=
- =?utf-8?B?bklwK2l1VTZNeThObXdncVFsbVVwTUljUkFXbDBWb3Y4bjJKcWh5S3BpWU14?=
- =?utf-8?B?TXJ4UlpORDdXWXVaYmY4THNLV1h2YllKUUk3QUczMGhMU01oalZlUTFEc0FW?=
- =?utf-8?B?QlNVcElBVW9aM2M2cW1RWFk1dXBuMUEvSmNXWkVJQjFoRzZqeDRVYlpKL2M0?=
- =?utf-8?B?WlVXaEpBNnFYV0pja2FCam1IVHhTeWlFZVlrZHNOQ3pya1dGcmJtUW9FNm9N?=
- =?utf-8?B?SWxudHRYc3VHandxUUJLSmFmWTRSZzVKQlJLSFBRZkhVTHFhcXVYSlVDR3Bz?=
- =?utf-8?B?elUyR2c5VnBWcjZ5S1U2ZUdxcm9LU3RuUHZzd3I2aE5QNFVUdHhBcW5ramU2?=
- =?utf-8?B?aExBV09iOCttdE9WV2JQaFRkNEVEL1o1R2tuclVCaGxOenRySWsyZ2tHaE9J?=
- =?utf-8?B?cE1ydWlBOTFwbCs2VnFXVFQzYkZIdnBSeGdpaW1zYyszMEtoYnhCdEJFRVJa?=
- =?utf-8?B?R2xrZ0hOZGhSK043bzZKN1Q2eWFtS3lsS2t4eGpEZlJta09mdmQ4WE1WaS96?=
- =?utf-8?B?MmxMVVZjTzBDNjNMak83T3dPKzcwK1BEdHQrTTA3YmdjVFdMZlVwbmZWWHhw?=
- =?utf-8?B?NFpoMCt2SGdoc0JXWnladXd6SVBXaGZtUVpIRzJTaGYwL0ZORVBpeGVHL0E5?=
- =?utf-8?B?NDJuNzZpc0p4ZzdyUzB2bk4wYzJjc3RWWlRxK2YyZkNoOTlicTJjTzlKYlRk?=
- =?utf-8?B?UVYyQUpBLzRPMTc5NkFlZGd3cmdXWWc0cFZKU1JZUmh1OWxjTXdrcTJvVU5q?=
- =?utf-8?B?ZEFqYjIySHRBNVRpNXlGdDdHUFg5NCtqdnVWQlhjRkk1c045TXNDM1N4dytw?=
- =?utf-8?B?d2JoWDBmM3hiaXJvQ3RHQzQwV0VYR2t6T2hCaDBidjlUY3NyL3ZJUW5nL29V?=
- =?utf-8?B?N0dqeUtUa1FjMTV4Z0JDb2kzTm13UHJNRkU5QWIxOC8vbWZ4dW4yTW84TlU5?=
- =?utf-8?B?aUI1MXUyYkExL0grcU5iZzlsdithSDRjS01pTHJ6QkIrUGs5OEJhUk5SV282?=
- =?utf-8?B?S0RGalNXdFdIRmZIVzg3Z3QvRVhsQ2pQT2Z3Q1BHOURUL08rM0RoRUdoc1JJ?=
- =?utf-8?B?bTYzemJyVi80QUx2aElBS2ZwMGZValNxOU1FRjRPTGF0dmJvQ1pET2N2YUJq?=
- =?utf-8?B?Y3pHZ29xcUx5SEVGWVJScHRUdmdNUHJzWVNWa2w5d1NXaTdJT09MeU95Umwv?=
- =?utf-8?B?cGJwVk9rdlNVb0NVeXB3N01tZUhsTGJmTGZ0YmJyaWF5WHdqRUJ1S0lETG9a?=
- =?utf-8?B?a1NYTzZmSnpCQmRISUNVREN6aEE2SldBMEMzNC9qbmprbUYyaExFdlQyMW93?=
- =?utf-8?B?VGNseFdkOUR1OGJDbXo5ejY5WllBWVNBZ1JwOUZJMitkcy9EWlJsbUpnU1Jy?=
- =?utf-8?B?dVJjWFQzL1pyckxiRGJyMXpUaUhXQkFGVFpIUkM2MlV2UzFPbzdKMDI1akJX?=
- =?utf-8?B?QVZlY002V2xoY2FRMEphZjF2UTBhNmlzOFFQODAyV3cvQXZCaGdXd1FBMUp5?=
- =?utf-8?B?VS8wc1VPNjZ2MHRYNmxoTG1hTTh0SU5aRlpCVG1Xb09WUVlRQy9IaGh5RTJH?=
- =?utf-8?B?dnFSZDNGcUVacHl6Q2dROVplcmFzWVdHZXN2YXMzN0lSdjA5Z1NSWE03T3Fa?=
- =?utf-8?Q?dCTwqVyeAOTAVBc/CVLo1+5MDFM6djx59w5bQ3mKps3qy?=
-X-MS-Exchange-AntiSpam-MessageData-1: isaohaJ752YFIQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d99fe616-6e7b-4c4f-e3fb-08df54e7f284
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:58:49.5151 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ePUSPozJFiL2bOnQshQPx749N41usy6CWOnEkPc10M4a7sSyXlPZj18FYmckpcICWq014IRGrFQRVNkT8Udf9w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6921
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -143,164 +114,193 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Monday, November 30, 2026 8:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> Switch from a generic platform driver to a dedicated MIPI DBI Type B
-> driver.
->=20
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+On Sun, 6 Dec 2026 18:08:41 +0530
+<mhonap@nvidia.com> wrote:
+
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio-cxl will exclude the HDM decoder registers of a CXL device from
+> writes only, in a BAR that can also hold the MSI-X table.
+> 
+> Take a list of struct vfio_pci_excluded_range, sorted by start, in
+> place of the single range. Each entry says whether reads, writes or
+> both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
+> the stack; VGA and nvgrace-gpu pass NULL.
+> 
+> No functional change.
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > ---
->  drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 34 ++++++++++-------------
->  1 file changed, 15 insertions(+), 19 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/=
-panel/panel-lg-lh400wv3.c
-> index 557bcb6f2ca70..6fe9654a7c3e8 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-> @@ -6,16 +6,14 @@
->  #include <linux/gpio/consumer.h>
->  #include <linux/media-bus-format.h>
->  #include <linux/module.h>
-> -#include <linux/of_platform.h>
-> -#include <linux/platform_device.h>
-> -#include <linux/property.h>
-> +#include <linux/of.h>
->  #include <linux/regulator/consumer.h>
-> =20
->  #include <video/mipi_display.h>
-> =20
->  #include <drm/drm_mipi_dbi.h>
-> +#include <drm/drm_mipi_dbi_bus.h>
->  #include <drm/drm_modes.h>
-> -#include <drm/drm_of.h>
->  #include <drm/drm_panel.h>
->  #include <drm/drm_probe_helper.h>
-> =20
-> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data lg_lh400wv3_sup=
-plies[] =3D {
-> =20
->  struct lg_lh400wv3 {
->  	struct drm_panel panel;
-> -	struct mipi_dbi *dbi;
-> +	struct mipi_dbi_device *dbidev;
-> =20
->  	struct regulator_bulk_data *supplies;
->  	struct gpio_desc *reset_gpio;
-> @@ -40,9 +38,10 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struc=
-t drm_panel *panel)
->  ({ \
->  	const u8 d[] =3D { seq }; \
->  	struct drm_panel *panel =3D &(priv)->panel; \
-> +	struct mipi_dbi_device *dbidev =3D (priv)->dbidev; \
->  	struct device *dev =3D panel->dev; \
->  	int ret; \
-> -	ret =3D mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); =
-\
-> +	ret =3D mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d))=
-; \
->  	if (ret) \
->  		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret,=
- cmd); \
->  	ret; \
-> @@ -54,10 +53,6 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel=
-)
->  	struct device *dev =3D panel->dev;
->  	int ret;
-> =20
-> -	priv->dbi =3D dev_get_drvdata(dev->parent);
-> -	if (!priv->dbi)
-> -		return -ENODEV;
-> -
->  	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-> =20
->  	ret =3D regulator_bulk_enable(ARRAY_SIZE(lg_lh400wv3_supplies), priv->s=
-upplies);
-> @@ -73,7 +68,7 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
->  	usleep_range(10000, 11000);
-> =20
->  	return 0;
-> -};
-> +}
-> =20
->  static int lg_lh400wv3_enable(struct drm_panel *panel)
->  {
-> @@ -129,7 +124,7 @@ static int lg_lh400wv3_disable(struct drm_panel *pane=
-l)
->  	usleep_range(10000, 11000);
-> =20
->  	return 0;
-> -};
-> +}
-> =20
->  static int lg_lh400wv3_unprepare(struct drm_panel *panel)
->  {
-> @@ -182,9 +177,9 @@ static const struct drm_panel_funcs lg_lh400wv3_panel=
-_funcs =3D {
->  	.get_modes =3D lg_lh400wv3_get_modes,
->  };
-> =20
-> -static int lg_lh400wv3_probe(struct platform_device *pdev)
-> +static int lg_lh400wv3_probe(struct mipi_dbi_device *dbidev)
->  {
-> -	struct device *dev =3D &pdev->dev;
-> +	struct device *dev =3D &dbidev->dev;
->  	struct lg_lh400wv3 *priv;
->  	int ret;
-> =20
-> @@ -203,6 +198,9 @@ static int lg_lh400wv3_probe(struct platform_device *=
-pdev)
->  		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
->  				     "Failed to get reset gpio\n");
-> =20
-> +	priv->dbidev =3D dbidev;
-> +	mipi_dbi_set_drvdata(dbidev, priv);
-> +
->  	ret =3D drm_panel_of_backlight(&priv->panel);
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-> @@ -211,9 +209,7 @@ static int lg_lh400wv3_probe(struct platform_device *=
-pdev)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to add panel\n");
-> =20
-> -	platform_set_drvdata(pdev, priv);
-> -
-> -	return 0;
-> +	return devm_mipi_dbi_attach(dev, dbidev);
+>  drivers/vfio/pci/vfio_pci_rdwr.c | 71 +++++++++++++++++++++-----------
+>  include/linux/vfio_pci_core.h    | 11 ++++-
+>  2 files changed, 58 insertions(+), 24 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+> index b5d54b818b29..66616dfbe63e 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -172,40 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct vfio_pci_core_device *vdev,
+>  	return done;
 >  }
-> =20
->  static const struct of_device_id lg_lh400wv3_of_match[] =3D {
-> @@ -222,14 +218,14 @@ static const struct of_device_id lg_lh400wv3_of_mat=
-ch[] =3D {
+>  
+> +static int vfio_pci_fill_reads(char __user *buf, size_t len)
+> +{
+> +	u8 val = 0xFF;
+> +	size_t i;
+> +
+> +	for (i = 0; i < len; i++)
+> +		if (copy_to_user(buf + i, &val, 1))
+> +			return -EFAULT;
+> +
+> +	return 0;
+> +}
+> +
+>  /*
+>   * Read or write from an __iomem region (MMIO or I/O port) with an optional
+> - * excluded range which is inaccessible.  The excluded range drops writes and
+> - * fills reads with -1.  This is intended for handling MSI-X vector tables and
+> - * leftover space for ROM BARs.
+> + * list of excluded ranges, sorted by start and not overlapping.  A range
+> + * excluded from the access drops writes and fills reads with -1.  This is
+> + * intended for handling MSI-X vector tables and leftover space for ROM BARs.
+>   */
+>  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+>  			       void __iomem *io, char __user *buf,
+>  			       loff_t off, size_t count,
+> -			       const struct range *excluded, bool iswrite,
+> +			       struct list_head *excluded, bool iswrite,
+>  			       enum vfio_pci_io_width max_width)
+>  {
+> +	u32 flag = iswrite ? VFIO_PCI_EXCLUDE_WRITE : VFIO_PCI_EXCLUDE_READ;
+> +	struct vfio_pci_excluded_range *x;
+>  	u64 pos = off, end = off + count;
+>  	ssize_t ret;
+>  	size_t len;
+>  
+> -	if (excluded && excluded->start < end && excluded->end >= pos) {
+> -		if (pos < excluded->start) {
+> -			len = excluded->start - pos;
+> -			ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf, pos,
+> -						  len, iswrite, max_width);
+> +	if (!excluded)
+> +		return __vfio_pci_do_io_rw(vdev, test_mem, io, buf, off, count,
+> +					   iswrite, max_width);
+> +
+> +	list_for_each_entry(x, excluded, entry) {
+> +		if (!(x->flags & flag) || x->range.end < pos)
+> +			continue;
+> +		if (x->range.start >= end)
+> +			break;
+> +
+> +		if (pos < x->range.start) {
+> +			len = x->range.start - pos;
+> +			ret = __vfio_pci_do_io_rw(vdev, test_mem, io,
+> +						  buf + pos - off, pos, len,
+> +						  iswrite, max_width);
+>  			if (ret < 0)
+>  				return ret;
+>  			pos += len;
+>  		}
+>  
+> -		len = min(end, excluded->end + 1) - pos;
+> +		len = min(end, x->range.end + 1) - pos;
+>  		if (!iswrite) {
+> -			u8 val = 0xFF;
+> -			size_t i;
+> -
+> -			for (i = 0; i < len; i++)
+> -				if (copy_to_user(buf + pos - off + i, &val, 1))
+> -					return -EFAULT;
+> +			ret = vfio_pci_fill_reads(buf + pos - off, len);
+> +			if (ret)
+> +				return ret;
+>  		}
+>  		pos += len;
+>  	}
+> @@ -227,7 +248,10 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  	struct pci_dev *pdev = vdev->pdev;
+>  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+>  	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+> -	struct range x, *excluded = NULL;
+> +	struct vfio_pci_excluded_range x = {
+> +		.flags = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE,
+> +	};
+> +	LIST_HEAD(excluded);
+>  	resource_size_t end;
+>  	void __iomem *io;
+>  	struct resource *res = &vdev->pdev->resource[bar];
+> @@ -263,8 +287,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  		if (!io)
+>  			return -ENOMEM;
+>  		if (rom_start < end) {
+> -			x = DEFINE_RANGE(rom_start, end - 1);
+> -			excluded = &x;
+> +			x.range = DEFINE_RANGE(rom_start, end - 1);
+> +			list_add(&x.entry, &excluded);
+>  		}
+>  
+>  		/*
+> @@ -285,13 +309,14 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  	}
+>  
+>  	if (bar == vdev->msix_bar) {
+> -		x = DEFINE_RANGE(vdev->msix_offset,
+> -				 vdev->msix_offset + vdev->msix_size - 1);
+> -		excluded = &x;
+> +		x.range = DEFINE_RANGE(vdev->msix_offset,
+> +				       vdev->msix_offset + vdev->msix_size - 1);
+> +		if (list_empty(&excluded))
+> +			list_add(&x.entry, &excluded);
+
+I get that we only have one excluded range on the stack here, but the
+MSI-X range cannot live in the ROM BAR and a comment to that effect is
+more clear than the list_empty() test.  This is short lived anyway,
+clearer for history.  Thanks,
+
+Alex
+
+>  	}
+>  
+>  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
+> -				      count, excluded, iswrite, max_width);
+> +				      count, &excluded, iswrite, max_width);
+>  
+>  	if (done >= 0)
+>  		*ppos += done;
+> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+> index d311534b185d..c13d3e5ef6b1 100644
+> --- a/include/linux/vfio_pci_core.h
+> +++ b/include/linux/vfio_pci_core.h
+> @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
+>  	struct list_head	dmabufs;
 >  };
->  MODULE_DEVICE_TABLE(of, lg_lh400wv3_of_match);
-> =20
-> -static struct platform_driver lg_lh400wv3_driver =3D {
-> +static struct mipi_dbi_driver lg_lh400wv3_driver =3D {
->  	.driver =3D {
->  		.name =3D "panel-lg-lh400wv3",
->  		.of_match_table =3D lg_lh400wv3_of_match,
->  	},
->  	.probe =3D lg_lh400wv3_probe,
->  };
-> -module_platform_driver(lg_lh400wv3_driver);
-> +module_mipi_dbi_driver(lg_lh400wv3_driver);
-> =20
->  MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
->  MODULE_DESCRIPTION("LG LH400WV3-SD04 MIPI DBI Type B panel driver");
-> --=20
-> 2.53.0
->=20
->=20
-
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-
-
+>  
+> +#define VFIO_PCI_EXCLUDE_READ	BIT(0)
+> +#define VFIO_PCI_EXCLUDE_WRITE	BIT(1)
+> +
+> +struct vfio_pci_excluded_range {
+> +	struct list_head	entry;
+> +	struct range		range;
+> +	u32			flags;
+> +};
+> +
+>  enum vfio_pci_io_width {
+>  	VFIO_PCI_IO_WIDTH_1 = 1,
+>  	VFIO_PCI_IO_WIDTH_2 = 2,
+> @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
+>  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+>  			       void __iomem *io, char __user *buf,
+>  			       loff_t off, size_t count,
+> -			       const struct range *excluded, bool iswrite,
+> +			       struct list_head *excluded, bool iswrite,
+>  			       enum vfio_pci_io_width max_width);
+>  bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
+>  bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
 
