@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB6B606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 06:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2D8606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 06:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gWkwRg4o
+	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=MW7URZ+N;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NOrjAu+1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A5C610E0A4;
-	Tue,  8 Dec 2026 06:18:25 +0000 (UTC)
-Received: from mail-m12868.netease.com (mail-m12868.netease.com
- [103.209.128.68])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10B6810EAB1
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 06:18:18 +0000 (UTC)
-Received: from [127.0.0.1] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 701c78467;
- Tue, 8 Dec 2026 14:18:15 +0800 (GMT+08:00)
-Message-ID: <69b6fc54-e5c2-43e4-a8d3-13d4862cf563@rock-chips.com>
-Date: Tue, 8 Dec 2026 14:18:12 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id B662910E2B9;
+	Tue,  8 Dec 2026 06:28:06 +0000 (UTC)
+X-Greylist: delayed 377 seconds by postgrey-1.36 at gabe;
+ Tue, 08 Dec 2026 06:27:54 UTC
+Received: from e234-50.smtp-out.ap-northeast-1.amazonses.com
+ (e234-50.smtp-out.ap-northeast-1.amazonses.com [23.251.234.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91CBA10E2B9;
+ Tue,  8 Dec 2026 06:27:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+ d=seaslug.moe; t=1796710895;
+ h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+ bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
+ b=MW7URZ+NNXPJiyyK/h9amrMVp0mtvsBOdaG68XugeL6MqLwpi85VX/2PmBBY2ZIS
+ 4mxTb7tjAyF4aKdabdf3Z0IxuE7gaO/ARcp5a5xMaSWQvSYBbWIBFHUItgqbnIig81D
+ hGo+t2G1wcttIZlcVpWFi3veJQEeKdAno9BtyGLM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796710895;
+ h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+ bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
+ b=NOrjAu+18NUGnwRuaKSju08jj/JwtJEdVR/xbMuWuffEykBWpovznbSBgVPKRB+K
+ pDM2P1DxT/gkmI22RXX33SjhPzAIhv4AWrYoQEalKB3UpeCP7R4tkw2UO8RmvpOkSs+
+ PHn0QNuM3/0395cZMuE/NzPPELoMzEHZRnCwMZ6k=
+In-Reply-To: <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+References: <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+ marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/msm/dpu: start only the master INTF timing engine
+ for C-PHY dual-DSI
+Message-ID: <010601a254508f78-fd031936-b165-4b2a-ad35-7163b036d753-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 06:21:35 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>, Tim Surber <me@timsurber.de>,
- dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev
-References: <20261207213828.842285-1-me@timsurber.de>
- <sashiko-outbox-255253@kernel.org>
- <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2544d806b03a7kunm556def7f5ace4c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQkJCVh0dT0xJGh9KHx0eQlYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
- pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
- b=gWkwRg4odUQyGRAEghckbaWf1MsVmxIRkrBbrkwqQ6GUsWfWBc6OAJ+E9Z6HPHnfbpFOagPpCAB2zqAUcqEvD9bcRKzFR3LICBlYLG3rYs0ZUmqj198fNgXN9DLpDnDCiBtaKqXeaLQGxvKYZiNc+7du4fS3SJlVxwPUA9Y2+DM=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=ZanfjZPxNhve7oNz6AKyRH90VJP+R9V/F3ShFx64NUw=;
- h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.50
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,127 +59,325 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The DPU starts one INTF timing engine per physical encoder in
+dpu_encoder_kickoff(). For a bonded dual-DSI display that gives the
+slave INTF a start of its own, although the two INTFs are driven as a
+single split display: dpu_encoder_helper_split_config() already programs
+the split-display registers, and the commit is confirmed through the
+master's vblank only, since dpu_encoder_phys_vid_wait_for_commit_done()
+returns early for the slave. The downstream implementation enables the
+timing engine on the master only.
 
-On 12/8/2026 11:25 AM, Chen-Yu Tsai wrote:
-> On Tue, Dec 8, 2026 at 7:12 AM <sashiko-bot@kernel.org> wrote:
->>
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issues to consider:
->> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
->>   zaps
->> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
->>   AXI master
->> --
->>
->> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
->> Author: Tim Surber <me@timsurber.de>
->>
->> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
->>
->> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_device()
->> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
->>
->>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>> index 76d151b8bc52b..539181570127f 100644
->>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>> @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
->>>
->>>  static void vop2_disable(struct vop2 *vop2)
->>>  {
->>> -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>> -
->>>       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
->>>
->>> +     /* Resetting with the IOMMU still attached can hang the SoC */
->>> +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>
->> [Severity: High]
->> Does detaching from private->domain still leave the IOMMU active during the
->> AXI reset for PRIME buffers?
-> 
-> So I think the bigger questions are:
-> 
-> - Does the AXI reset also reset the IOMMU?
+On C-PHY this difference matters. There =
+is no forwarded clock lane: each
+receiver recovers its clock from its own =
+data stream, so the two links
+share no receiver-side timebase and the phase=
+ between them is set by
+when each stream starts. Starting both engines =
+independently leaves that
+phase to chance on every start. On the panel used=
+ here the symptom is
+one half vertically blurred while still live and the =
+other stuck on a
+stale frame, consistent with a phase error between the two=
+ links.
 
-Yes, it will.
+Enable the timing engine on the master only, and only for a C-PHY =
+bonded
+dual-DSI display in video mode, the configuration where the problem =
+was
+observed and the only one that could be tested here: no D-PHY dual-DSI
+hardware was available. D-PHY dual-DSI and the single-link case keep
+starting both engines as before.
 
-> 
-> - Do we need to keep the dynamic IOMMU attach/detach for vop2?
-> 
-> AFAIK the dynamic attach and detach was added at the time for vop because
-> the IOMMUs lacked control of the shared clocks (and power domains). That
-> is not true for vop2, so perhaps we could just drop the code around it?
-> 
+Tested on a Lenovo TB-9707F (SM8250) with=
+ a Novatek NT36523 C-PHY bonded
+dual-DSI panel in video mode: both halves =
+render correctly, the CRTC
+reports two 800x2560 mixers and a rising frame =
+count, dmesg shows no DPU
+errors, and the trace shows a single INTF =
+timing-engine enable per
+cycle, on the master. The slave half keeps =
+rendering although its timing
+engine is never enabled. The intermittent =
+corruption that motivated this
+change did not reproduce during the test =
+window.
 
-Could you please provide more background information?
+Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/b=
+lob/lineage-24.0/techpack/display/msm/sde/sde_encoder_phys_vid.=
+c#L1179-L1190
+Signed-off-by: Jiekai He <i@seaslug.moe>
+---
+Changes in v3:
+- Drop what was unnecessary: the INTF_REG_SPLIT_LINK write, the
+  split_link_en carrier and the command-mode clearing. That register
+  belongs to the DSI split-link topology (one controller driving two
+  sublinks, remapped INTF_MUX), not to a two-INTF bonded display, and a
+  build without the write renders correctly on the same panel.
+- Keep the change scoped to C-PHY bonded dual-DSI instead of applying it
+  to every bonded dual-DSI encoder, because no D-PHY dual-DSI hardware is
+  available to test. This is a limit of what was verified, not a claim
+  that D-PHY does not need it.
+- Read the C-PHY mode through a dpu_encoder =
+accessor. struct
+  dpu_encoder_virt is private to dpu_encoder.c, so =
+dereferencing it from
+  dpu_encoder_phys_vid.c does not build.
+- Report what was measured on this revision instead of what was measured
+  with an earlier one.
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c   |=
+ 11 +++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  4 ++++
+ .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  | 19 ++++++++++++++++++-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
+ drivers/gpu/drm/msm/dsi/dsi.c                 |  5 +++++
+ drivers/gpu/drm/msm/dsi/dsi.h                 |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_host.c            |  7 +++++++
+ drivers/gpu/drm/msm/msm_drv.h                 |  5 +++++
+ 8 files changed, 52 insertions(+), 1 deletion(-)
 
-> And all the IOMMU clocks for vop platforms missing were added in v4.18 in
-> 2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
-> helpers in the Rockchip DRM driver very complicated if not impractical.
-> 
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dp=
+u1/dpu_encoder.c
+index 1f20695f8..9d78afd00 100644
+--- =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/dis=
+p/dpu1/dpu_encoder.c
+@@ -291,6 +291,17 @@ bool dpu_encoder_is_widebus_enabl=
+ed(const struct drm_encoder *drm_enc)
+ 	return false;
+ }
+=20
++/**
++ * dpu_encoder_is_cphy - return true if the encoder drives a C-PHY DSI =
+link
++ * @drm_enc:    Pointer to previously created drm encoder structure
++ */
++bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc)
++{
++	const struct dpu_encoder_virt *dpu_enc =3D to_dpu_encoder_virt(drm_enc);
++
++	return dpu_enc->disp_info.is_cphy;
++}
++
+ /**
+  * =
+dpu_encoder_is_dsc_enabled - indicate whether dsc is enabled
+  *				for the encoder.
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+index 4942097e7..e172dba7c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+@@ -28,6 +28,7 @@
+  * @h_tile_instance:    Controller instance used per =
+tile. Number of elements is
+  *                      based on =
+num_of_h_tiles
+  * @is_cmd_mode		Boolean to indicate if the CMD mode is =
+requested
++ * @is_cphy:		Whether the DSI link is C-PHY (one timing-engine =
+start)
+  * @vsync_source:	Source of the TE signal for DSI CMD devices
+  */
+ struct msm_display_info {
+@@ -35,6 +36,7 @@ struct msm_display_info {
+ 	uint32_t num_of_h_tiles;
+ 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPL=
+AY];
+ 	bool is_cmd_mode;
++	bool is_cphy;
+ 	enum dpu_vsync_source =
+vsync_source;
+ };
+=20
+@@ -72,6 +74,8 @@ int dpu_encoder_get_vsync_count(str=
+uct drm_encoder *drm_enc);
+=20
+ bool dpu_encoder_is_widebus_enabled(const =
+struct drm_encoder *drm_enc);
+=20
++bool dpu_encoder_is_cphy(const struct =
+drm_encoder *drm_enc);
++
+ bool dpu_encoder_is_dsc_enabled(const struct =
+drm_encoder *drm_enc);
+=20
+ int dpu_encoder_get_crc_values_cnt(const struct=
+ drm_encoder *drm_enc);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index ba810f26e..e60ccde85 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
+c
+@@ -254,6 +254,21 @@ static void programmable_fetch_config(struct =
+dpu_encoder_phys *phys_enc,
+ 	spin_unlock_irqrestore(phys_enc->enc_spinlock=
+, lock_flags);
+ }
+=20
++/*
++ * On C-PHY the two links share a frequency but =
+not a phase: each receiver
++ * recovers its clock from its own stream, so =
+the phase between the two
++ * links is set by when each stream starts. Only=
+ the master may start its
++ * INTF timing engine then; the slave keeps the =
+split-display programming
++ * and derives its timing from the master.
++ */
++static bool dpu_encoder_phys_vid_single_start(
++		struct dpu_encoder_phys =
+*phys_enc)
++{
++	return phys_enc->split_role !=3D ENC_ROLE_SOLO &&
++	       dpu_encoder_is_cphy(phys_enc->parent) &&
++	       =
+phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO;
++}
++
+ static void =
+dpu_encoder_phys_vid_setup_timing_engine(
+ 		struct dpu_encoder_phys =
+*phys_enc)
+ {
+@@ -662,7 +677,9 @@ static void dpu_encoder_phys_vid_handle_p=
+ost_kickoff(
+ 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent)=
+,
+ 				    phys_enc->hw_intf->idx - INTF_0);
+ 		spin_lock_irqsave(phys_enc-=
+>enc_spinlock, lock_flags);
+-		phys_enc->hw_intf->ops.=
+enable_timing(phys_enc->hw_intf, 1);
++		if (!dpu_encoder_phys_vid_single_st=
+art(phys_enc) ||
++		    dpu_encoder_phys_vid_is_master(phys_enc))
++			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
+ 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+ 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
+ 	}
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/d=
+pu_kms.c
+index da3556eb6..f47c0a748 100644
+--- a/drivers/gpu/drm/msm/disp/d=
+pu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(struct drm_device =
+*dev,
+ 			info.h_tile_instance[info.num_of_h_tiles++] =3D other;
+=20
+ 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
++		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
+=20
+ 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
+ 		if (rc) {
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 3c9f01ed6..4b82f13bb 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -12,6 +12,11 @@ bool =
+msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
+ 	return !(host_flags & =
+MIPI_DSI_MODE_VIDEO);
+ }
+=20
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
++{
++	return msm_dsi_host_is_cphy(msm_dsi->host);
++}
++
+ struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
+ {
+ 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..ce993faf1 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -123,6 +123,7 @@ void =
+msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
+ void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
+ struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host =
+*host);
+ bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
+=20
+ /* dsi phy */
+ struct msm_dsi_phy;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..c4f2937a8 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_=
+host.c
+@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct =
+msm_dsi_host *msm_host,
+ 	       msm_host->cfg_hnd->minor >=3D minor);
+ }
+=20
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
++{
++	struct msm_dsi_host *msm_host =3D to_msm_dsi_host(host);
++
++	return msm_host->cphy_mode;
++}
++
+ bool msm_dsi_host_is_wide_bus_enabled(s=
+truct mipi_dsi_host *host)
+ {
+ 	struct msm_dsi_host *msm_host =3D =
+to_msm_dsi_host(host);
+diff --git a/drivers/gpu/drm/msm/msm_drv.h =
+b/drivers/gpu/drm/msm/msm_drv.h
+index eb4bbae85..257b73402 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state=
+, struct msm_dsi *msm_dsi
+ bool msm_dsi_is_cmd_mode(struct msm_dsi =
+*msm_dsi);
+ bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
+ bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
+ bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
+ struct drm_dsc_config =
+*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
+ const char =
+*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
+@@ -331,6 +332,10 @@ =
+static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+ }
++static inline bool msm_dsi_is_cphy(struct msm_dsi =
+*msm_dsi)
++{
++	return false;
++}
+ static inline bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+--=20
+2.47.3
 
-Could you be more specific? Does this imply that the private domain
-should be removed?
 
-> 
-> Thanks
-> ChenYu
-> 
->> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->dev
->> to group->default_domain via __iommu_group_set_core_domain().  Because
->> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
->> vop_mmu to group->default_domain and calls rk_iommu_enable().
->>
->> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->dev,
->> so PRIME dma-buf import and teardown map and unmap on group->default_domain
->> without holding vop2->vop2_lock:
->>
->> CPU0                             CPU1
->> vop2_disable()
->>   rockchip_drm_dma_detach_device()
->>     iommu_detach_device()
->>       rk_iommu_attach_device()
->>         rk_iommu_enable()
->>   vop2_reset_assert_deassert()
->>     reset_control_assert()
->>                                  rockchip_gem_free_object()
->>                                    drm_prime_gem_destroy()
->>                                      dma_unmap_sgtable()
->>                                        rk_iommu_zap_iova()  <-- SoC hang
->>     reset_control_deassert()
->>
->> When a compositor frees PRIME-imported buffers while the display is
->> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
->> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
->> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
->>
->> [Severity: Medium]
->> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
->> reads if standby times out?
->>
->> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
->> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which commit
->> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
->> used axi_rst to recover from), vop2_disable() still runs with aclk enabled.
->>
->> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
->> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases stall
->> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
->> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
->>
->> --
->> Sashiko AI review · https://sashiko.dev/#/patchset/20261207213828.842285-1-me@timsurber.de?part=1
-> 
-
--- 
-Best, 
-Chaoyi
