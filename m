@@ -2,57 +2,115 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4D0606A333
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6807606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=15EGwJde
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISG4m4H/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 86B2110FB7D;
-	Tue,  8 Dec 2026 15:23:15 +0000 (UTC)
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 910A410E750
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:23:06 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id DE5D3C08C98;
- Tue,  8 Dec 2026 15:23:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 3AF7960259;
- Tue,  8 Dec 2026 15:23:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4A88B11EA0861; Tue, 08 Dec 2026 16:23:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796743384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=o9CAq/CZsg3iI433meVVHzSo2EJSUJufnHpfjrA4zjs=;
- b=15EGwJdeRG032UcttxFWjj6ZibtUoeqRgEfC7btLLSiL0n2V6OXUHJWN+IL9F1nxs4OapC
- GVUEB1/xX5NWtZRBf7W9PgBHcUqyQgz6ea5igaHzJ235F9282HMVOIupOTdK9AUh8Klnf3
- Yq5LBQP9GVSSJkKANv1SeLNZ1LLt6cdYMTDJtBP1OCCDjof73AUnIHMfi/oVncE0UUbSWb
- eHbLr/chKZsaSg+oql/tmESydzWsUgXwmEgOKB21OoMu6lxoqw9CHRIVoUbAYbpJTuK00N
- eOFKGT2rM508MPfbWj7il5ZTgAP0+VRLzcGSVuKMSGqBmjxvQZAtdCYe2rhGcQ==
-From: Kory Maincent <kory.maincent@bootlin.com>
-Date: Tue, 08 Dec 2026 16:22:42 +0100
-Subject: [PATCH v4 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD
- panel
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E14510FB84;
+	Tue,  8 Dec 2026 15:28:18 +0000 (UTC)
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com
+ [209.85.167.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA05510FB73
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
+Received: by mail-lf1-f41.google.com with SMTP id
+ 2adb3069b0e04-5c39b7b65c3so224681e87.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 07:20:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796743232; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Jk6DNhi9LgnshL+PxiF0g8DifBErK9Rqn9H1VI4iq4k8iWg8ZmXSHeFUA9PaUJXpdI
+ 10WdyUWrRCP585VS3LLAKNpLE+1eK6vijHgRYwkQS7mN8I0kxGxJFjtJPLWBqs931SIk
+ vytxjMVLAnqV5FZIkKjIFadldpSzqYFITmkSdPayR2L1zmkD6RHPOIDLOeCtyF4ODVDl
+ s4YdKc+rV0HNR5k94t42JIczzvDoCAD4flp3c8Z1N9QNwst14KQTI6iK0BPPBX8zCyTo
+ LbLaHdszlazNGjtX7MQnzWDcIXWMWkr9XTfhovbjq15qcclp/aio3gckHOuWV0rk5UTi
+ ntzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+ fh=P73z44f4U5f7duLC6Cs7lg05k2K4uCkEd4LolExiNVk=;
+ b=Xxt7zkjpH6wDGmlYCQYTlM2owAUagqb9zqer7px2nG24QO/pLKP5NndGgZGPZDGXqj
+ sfOxyZ8gZ7cd9VyBXrUNtIkDwtk209iOiN9qjyNsz6tTvWA0saFFBVWQVIcb5EXa8snh
+ Tpsmv1oIBCPwo6dIEsYmZnScDYCbOkbeDWMfPKcenx9NewfbbC5aH4ncMV5MLizvHfTa
+ JRT6oY5Tgzzmb+aa7uWox6NC51CqruE5ta2+/Kbe/8hhsPTAy6kYnxN/yjYAaOPyG/Jy
+ ui9y6obWKxYySs5bh5e/yHjF3+feFyvWvvV6h6VaTQ9u2jny2gL+LO+DRQTDUdSG6b+O
+ pNEg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796743232; x=1797348032; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+ b=ISG4m4H/2KIEy5m9j128VmDD/n27ul8z04WFDXLHaVApUZK3iDfbB/mzcCsAs79knE
+ mcVZI5hc8D2nqBKiqcH8FX9HrPSmxwGtJcrTrvpelToNp3mcvtIBZmQ4z/BstQA1DmMr
+ OAs1r71xtPAive3Em8cYGvWaV4ieCDODkHgwbZNh0duPqGVmNc0+D3YIGxQSyrz3vupU
+ /n4U4iJhYI4Na+Hi4sZQc2kJPanRQEL9mEgW7BUXmYcOQcKp19M4pNCNOCBCUdehC4Pz
+ eNMEYaKAo2/fTVaryH3CHT4Et6o4Ua8HjAfSHCOnzURItAyxVioN0csgKXGvJy9Ec15D
+ swYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796743232; x=1797348032;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
+ b=i939NADfh+OURcJFeJsxcTcz7N8jGPpVlZC6AoOC9JJPcF0CWvOsCzqBO2PdJV0Zgi
+ eYUlIqG4lNN9jO23cF+auUdyrBv8o3/HVNtiMGSLyrT5dN+RdRmEQv6H09aY+uVLB8f7
+ KgB2dxWvzFr+LDtZSgIT9oBD/Epw91qTnPI3PXsRUKeaMznvykRd9VC2eowi4Iqtq4gs
+ cMvrQKVazKH9sHZDsJwEZF9Hn9+E0pDN468oj32V0Ybf7lofzqisJm4jEoE75psjKTLq
+ +0pNFOzcD1QcPjigC9ae+6fBwiDVhMHOK3mgmDXbi0Woo+iJwlDGn8I2sMhm9aBKDzPq
+ flHw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFVLB7H5Uk6RTA4NvLBQ+PE1f2WJuhYYPCiJe6N5uEx3XI+1/6Iy47RxkSL60eNtKa797z7Y1qv5RY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGHuMYXnLLI47o+gkW/Ue+A0TEAoq/XDm1PIAdppw0u5VLw0ncH
+ EAPzjT4fLBwNvF4et2Ti+8dn3fB7g4K1Jdbbdg+yEmrREn6oegTuqydcOSDP3/Vw/8FM4zXcjhu
+ LN2sw3yvC5fX086MUkilxCXM0iVz7co4=
+X-Gm-Gg: AZFdTZdx8Dc/cPwdFPqOxz8/BcSDefW6J1Dd3/UDIGfHppJ2MA+2rLP39qd+mdywxSH
+ B/RHjQDWxGVvqWPy84DcKi1hHvg8TkV/nWGERuiwcP/jala9bhHeyyQGlwHuKR1d8wxQTfrCOit
+ TXgHiV5KqcYH9tgarDiJkDIwtmmtkMP2Q9XuchVe8k9nBtDoiqg13KUcMFTlFN2JuoARlAKGstJ
+ 5pNUOy3W+5AsbBX37h46JwtERzQj7Nv+KnOXO0dbkITBO0tQUWguWzsXah99LdUlOpqS9MyJZB7
+ 4+C6Q1b9M9VO3+nZcB+SAZE+o53r6SbDvJ59gbGHDKL+jSoSF/UVN9i1RM3cPKrsZlP+wFrlTu/
+ IFosdpPLY++e5k2AFrblMmcxqNfw7lW2pq7QY7IttrSrKm58JoeK8xyAJruY5+1t2eFiU2xEVOh
+ 5B0m32VzBhC/sVPAUll/GgllgLHIg4Z03vdEjN9tFAtHogd+360z9xiK5PBGUSELk2oDXB/v2Vm
+ cXKR1FGLXnw8mlEgKKlziU318/R2WCYZkVoNbDDqDTjq4989zM7IEmx8iDWVDccGf8usuk=
+X-Received: by 2002:a05:6512:2312:b0:5c3:a067:567e with SMTP id
+ 2adb3069b0e04-5c3a0675909mr2000439e87.5.1796743231849; Tue, 08 Dec 2026
+ 07:20:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-feature_sfto340xc-v4-3-f1d2d843788f@bootlin.com>
-References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
-In-Reply-To: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+ <axQVXbwbR-U8aMIp@yury>
+ <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+ <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+In-Reply-To: <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 8 Dec 2026 16:20:20 +0100
+X-Gm-Features: Aa3M54rhknnmj3nsrO_gsVir_hWBzzOXy7JJPmr5CySkt1GC-pprutsLHdGYy_M
+Message-ID: <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Boming Kong <michaelkongboming@gmail.com>, Yury Norov <ynorov@nvidia.com>, 
+ rust-for-linux@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net, 
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Yury Norov <yury.norov@gmail.com>,
+ Boqun Feng <boqun@kernel.org>, 
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jakub Kicinski <kuba@kernel.org>, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Jens Axboe <axboe@kernel.dk>, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,308 +122,26 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the Saef Technology Limited SFTO340XC LCD panel.
+On Tue, Dec 8, 2026 at 3:19=E2=80=AFPM Alexandre Courbot <acourbot@nvidia.c=
+om> wrote:
+>
+> In practice, we currently have 2 structs with embeddings out of 234
+> bitfields/registers in the code, and zero pure overlaps.
 
-The initialization sequence of this panel requires a delay after
-programming, so add a per-panel delay field and apply it in the
-prepare path.
+Agreed, if those are the numbers, then both should be tagged.
 
-Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
----
-Change in v2:
-- Rename the delay variable.
----
- drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 233 ++++++++++++++++++++++++++
- 1 file changed, 233 insertions(+)
+...unless we know they will not scale like that in the future. Perhaps
+Yury is thinking of other use cases where embedding is very common?
+Still, even then, we could introduce later on a way to allow embedding
+by default within a particular type for those use cases, rather than
+allow it globally for all bitfields.
 
-diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index f0fa2f995bbdc..7e71accd7cbb0 100644
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@ -45,6 +45,7 @@ struct ili9881c_desc {
- 	const unsigned long mode_flags;
- 	u8 default_address_mode;
- 	unsigned int lanes;
-+	const unsigned int post_display_on_delay_ms;
- };
- 
- struct ili9881c {
-@@ -460,6 +461,207 @@ static const struct ili9881c_instr k101_im2byl02_init[] = {
- 	ILI9881C_COMMAND_INSTR(0xd3, 0x3f), /* VN0 */
- };
- 
-+static const struct ili9881c_instr sfto340xc_init[] = {
-+	ILI9881C_SWITCH_PAGE_INSTR(3),
-+	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x02, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x03, 0x73),
-+	ILI9881C_COMMAND_INSTR(0x04, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x05, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x06, 0x0A),
-+	ILI9881C_COMMAND_INSTR(0x07, 0x05),
-+	ILI9881C_COMMAND_INSTR(0x08, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x09, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0a, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0D, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0f, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x10, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x11, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x12, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x13, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x14, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x15, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x16, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x17, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x18, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x19, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1E, 0xC0),
-+	ILI9881C_COMMAND_INSTR(0x1F, 0x80),
-+	ILI9881C_COMMAND_INSTR(0x20, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x21, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x23, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x24, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x25, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x27, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x28, 0xB3),
-+	ILI9881C_COMMAND_INSTR(0x29, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x2A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x32, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x34, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x36, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x37, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x3C),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x40, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x41, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x42, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x43, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x44, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x50, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x51, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x52, 0x44),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x54, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x55, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x56, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x57, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x58, 0x45),
-+	ILI9881C_COMMAND_INSTR(0x59, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x5A, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x5B, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x5C, 0xCD),
-+	ILI9881C_COMMAND_INSTR(0x5D, 0xEF),
-+	ILI9881C_COMMAND_INSTR(0x5E, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x5F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x64, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x65, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x66, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x67, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x68, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x69, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x6A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6D, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x70, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x71, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x72, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x73, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x74, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x75, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x76, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x77, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x78, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x79, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x7A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7C, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7D, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7E, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x7F, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x80, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x81, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x82, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x83, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x84, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x85, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x86, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x87, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x88, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x89, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x8A, 0x02),
-+	ILI9881C_SWITCH_PAGE_INSTR(4),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x1a),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x35),
-+	ILI9881C_COMMAND_INSTR(0x8D, 0x1f),
-+	ILI9881C_COMMAND_INSTR(0x87, 0xBA),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x76),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0xD1),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x98),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x24),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x1F),
-+	ILI9881C_COMMAND_INSTR(0xB5, 0x27),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x75),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_SWITCH_PAGE_INSTR(1),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x50),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x4a),
-+	ILI9881C_COMMAND_INSTR(0x55, 0x65),
-+	ILI9881C_COMMAND_INSTR(0x50, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x51, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x20),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x10),
-+	ILI9881C_COMMAND_INSTR(0xA0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xA1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xA2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xA3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xA4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xA5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xA6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xA7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xA8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xA9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xAB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xAC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xAE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xAF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xB0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xB1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xB3, 0x32),
-+	ILI9881C_COMMAND_INSTR(0xC0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xC1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xC2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xC3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xC4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xC5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xC6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xC7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xC8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xC9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xCB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xCC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xCE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xCF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xD0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xD1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xD2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xD3, 0x32),
-+};
-+
- static const struct ili9881c_instr kd050hdfia020_init[] = {
- 	ILI9881C_SWITCH_PAGE_INSTR(3),
- 	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-@@ -2677,6 +2879,9 @@ static int ili9881c_prepare(struct drm_panel *panel)
- 	if (mctx.accum_err)
- 		goto disable_power;
- 
-+	if (ctx->desc->post_display_on_delay_ms)
-+		msleep(ctx->desc->post_display_on_delay_ms);
-+
- 	return 0;
- 
- disable_power:
-@@ -2736,6 +2941,23 @@ static const struct drm_display_mode k101_im2byl02_default_mode = {
- 	.height_mm	= 217,
- };
- 
-+static const struct drm_display_mode sfto340xc_default_mode = {
-+	.clock		= 34000,
-+
-+	.hdisplay	= 800,
-+	.hsync_start	= 800 + 10,
-+	.hsync_end	= 800 + 10 + 5,
-+	.htotal		= 800 + 10 + 5 + 10,
-+
-+	.vdisplay	= 800,
-+	.vsync_start	= 800 + 10,
-+	.vsync_end	= 800 + 10 + 5,
-+	.vtotal		= 800 + 10 + 5 + 10,
-+
-+	.width_mm	= 87,
-+	.height_mm	= 87,
-+};
-+
- static const struct drm_display_mode kd050hdfia020_default_mode = {
- 	.clock		= 62000,
- 
-@@ -3057,6 +3279,16 @@ static const struct ili9881c_desc k101_im2byl02_desc = {
- 	.lanes = 4,
- };
- 
-+static const struct ili9881c_desc sfto340xc_desc = {
-+	.init = sfto340xc_init,
-+	.init_length = ARRAY_SIZE(sfto340xc_init),
-+	.mode = &sfto340xc_default_mode,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.post_display_on_delay_ms = 100,
-+	.lanes = 4,
-+};
-+
- static const struct ili9881c_desc kd050hdfia020_desc = {
- 	.init = kd050hdfia020_init,
- 	.init_length = ARRAY_SIZE(kd050hdfia020_init),
-@@ -3157,6 +3389,7 @@ static const struct of_device_id ili9881c_of_match[] = {
- 	{ .compatible = "bestar,bsd1218-a101kl68", .data = &bsd1218_a101kl68_desc },
- 	{ .compatible = "dcltek,dt300249", .data = &dt300249_desc },
- 	{ .compatible = "feixin,k101-im2byl02", .data = &k101_im2byl02_desc },
-+	{ .compatible = "saef,sfto340xc", .data = &sfto340xc_desc },
- 	{ .compatible = "startek,kd050hdfia020", .data = &kd050hdfia020_desc },
- 	{ .compatible = "tdo,tl050hdv35", .data = &tl050hdv35_desc },
- 	{ .compatible = "wanchanglong,w552946aaa", .data = &w552946aaa_desc },
-
--- 
-2.43.0
-
+Cheers,
+Miguel
