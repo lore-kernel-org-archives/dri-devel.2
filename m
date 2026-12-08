@@ -2,77 +2,135 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E5E606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159BD606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHmOCE7t
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mH2n9KJ7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C57D10E259;
-	Tue,  8 Dec 2026 04:39:02 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A681010EB25
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 04:38:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796704736; x=1828240736;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=;
- b=NHmOCE7ty7Tnd1YWu4DV6GJmV0O295EfNCUJWZcjNby04l98hh3A96UZ
- ueI9T1kFPbqhJt8p6CILni9wik6M3Aa6JcvXaVRS8hPswv69ZIjIR0owV
- Ck8nm4X/RE1BeXA9yNmYlZxcXz2AJr2p8NlQG1B3JgBBhkLSfo5W9nPTy
- 7FzC6H7gtSxHp2vLYOPM+Osd8vPJx8urZHNn5cjN+rZYcocTkkuQJeQhn
- fl/6mOpPg5gInmL7+VQVAEagF7uAbTTLee05ZVouZ6B652JWAe2qbZjFK
- vchqFxwoJe6WqFEaFaoGjnm3KJ+cht+ge22WrPlBx53sZpKugRin893GD w==;
-X-CSE-ConnectionGUID: mBAJpZm4Q9qWYkW/Mt+Jjw==
-X-CSE-MsgGUID: WAaKvD1rQrWw6ObeRvnFhw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5559634"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5559634"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 20:38:55 -0800
-X-CSE-ConnectionGUID: XZB9vlxUS1ixt08OsrF2bw==
-X-CSE-MsgGUID: Cx5UoxXmSRuJ8N/2vNKzhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14681782"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
- by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:38:50 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xamyT-00000001r89-2F3n;
- Tue, 08 Dec 2026 04:38:45 +0000
-Date: Tue, 8 Dec 2026 12:38:05 +0800
-From: kernel test robot <lkp@intel.com>
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6CBE910E2BF;
+	Tue,  8 Dec 2026 04:58:22 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011037.outbound.protection.outlook.com [52.101.52.37])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 443A210E134
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 04:58:16 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JAzXjXe5p06fq5rOoo9Helnysh4mZgXM9bJlTmJ9tAl+380vvaoM55UkHxZFiJXiPqfxLug8hr0YNEpfsrP4SjqEDrvNjegoRO8bFQA6/H7hNMPFvkK4kjM+kmNpWaA+8UlgzNmQkyqDjnToVQpyPEm0gkJTCMWO2S8g47XQT2RvTI173ZiIYkzfG8hO45XwyP7rLXav1qxM/NzU03A/z+g7JJUwevg8sw7G27lnLVq2jz2SHVej41eeRVpBLiF+VMGbyXW9MRyHl5ZkmCbuQXxte8D0mvsQfg6qO31w6HmCEVx99evzhTedHbKjldCMn3ERQ1U2N1lUIRQIQL2VYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=T7i+unr3W7oYXfTAACe7zqjJzGGFDEcaEio+RzCG4RQ=;
+ b=gK98bVhl+/jK6ZZjCwnN2oIHyveB7Xi7rQoRZa4BTnLu0HkpErqbwgm5OQkXbB6OwWw6/Lell3pA/VpE2xV7xbaUP3MHXaYZjfuS/iCeZqj71LEDnBJYwhP3V+PsLFllkljyhyIb9UYjP+3sPCIAHh+bE6oJ4O990ubGw0SOuII/SXS/CyBjxXAedNnfrP1zjEZBHUvVviOKeXGdtVLqZAOSYOUXsi3/GWU5AxshGiB/hcrjvNd1xUB2czpel0qCNXOSKv5zqE2gIbT0mMYDETmV9v2KhajMxojDLCKO6m3lfTUbTZOn+QV2vi/QMDBA0+LitlvVWY84WC0ohCKY/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=T7i+unr3W7oYXfTAACe7zqjJzGGFDEcaEio+RzCG4RQ=;
+ b=mH2n9KJ7daPVMGzvzUItF/43ZUPhf7yJoHnJH92f2rAUuhBzZGgu9/Z/Aiwb1JBNjD+bUKcdsbPiPnUvTDTFlnESaLinxt4Pacg6cNhoeF4kbbzE4Utmqrxc8+xRMj9Yo6vSjJpKBDVEMNOLPaGe8ueDBgOMFYh7hz0gt311x4zxOonwRa9GdCbjBUE++4a9u7ee7tdiQsci/IDyxWyegeWaphzwFCzgpAw7Lu+hWjrxOMjmbx+Vmvi2/S/8v4pGeQjcns+MNkvYY8gE2mBMYOi0I7aCTTyBALYFVpiESaZp1X3bVkW5yoTGtzflVropHx/g02OSEy0Ty+NFRAjh1A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by MW4PR12MB6921.namprd12.prod.outlook.com (2603:10b6:303:208::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 04:58:09 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 04:58:09 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Damon Ding <damon.ding@rock-chips.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
- Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- lvc-project@linuxtesting.org,
- Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Message-ID: <20261208123022.zmLnogDs-lkp@intel.com>
-References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Subject: Re: [PATCH v9 02/13] drm/panel: panel-hitachi-tx10d07vm0baa: Convert
+ to use MIPI DBI bus
+Date: Tue, 08 Dec 2026 13:58:04 +0900
+Message-ID: <Ry8tt2kWQ2KnlZpyDL0HJw@nvidia.com>
+In-Reply-To: <20261130114155.72920-3-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-3-clamor95@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: OS0P286CA0029.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:9d::16) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MW4PR12MB6921:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40cf6a7f-2046-4e85-ab1f-08df54e7da42
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|10070799003|23010399003|366016|7416014|376014|18002099003|22082099003|921020|10067099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022113327099003|261021123027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: fo6udrerSggwscGlkOhex+mmAStemqCq5lUPVqeY+tcG29soaFEy5axBoAf+d1cnWomU8ExLyvEfPFZutxKxbnlSruSEU1h+0zCeioWFRuTUGwl1V1LNufbplN8PtCjYJOlCUuyXs8EoiT0wm8FAmWoOaqS/yPjDBYzE2i1/wU5JxqLpuztyKEMQLen5kwUMal7IDYkpNpd4B00XRIIBfGrwvBZxlimS5cIuQAq8kELF7BAAi3lTlhHvQxqII6mEX6DM5p1bw03Mg1nRwbj5AB8m5mldlHYY/M4Z/OMUjVdU1r17Bxcw6VzIS2R6WTy/VkbACJIn7/uAUFQbIHLMzrz+ybtotqaB8tszu+510z5nZWBInDsexyz+mIx+pUJeMIohUlPFVV5jaHXB+Ft0Ol71Nw1s2aBfygZYK+cMrUup6lL1nps3XFaAbJF1t0UKJfosTh/8ZfaDbWQsZUghtooj3ApByZ3pJQKxhgrlxNsghvF0jRRpz5exXod7Mh8Pw2rYr5MTq/CRXTmKQ8phEKIJSWuDVCFYJVKzx8SSWlnglkt2ofAcCwgY29gzH17dXAJ3g36RiB6EVbmIfuLDZp+Dli2Fz/dNrJRZaNnVrer04JI1Gxhg5x7tUHcN6CL+IrS+3CFfajcYBN3mjuOhpbLEhc6vwye2OR9+oKkWcuImIZsa8LLWDlPSmmtzGJpieQW5zPDm0bn5rNBC6GMSvw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SJ2PR12MB9161.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RWdSL1U3cFVrTVZMZ3FqWGVQRkMxUG9kNU1XbVZJdlYwM29RdWhCWFYwU3gr?=
+ =?utf-8?B?aVFyb1NLVVFPSnBRR2hRU1BmOHhmY1Q1Nm5obUhuTExVa3J1YVc0bTBzZW9x?=
+ =?utf-8?B?WVZ2MUx3QnN1MGdRa0tXMEtwQWx0Uzhab1hDc3hBWlF5eWcwNHB6S2RmK21B?=
+ =?utf-8?B?WE1pTDZnZ2N6RGkySEJvcmlJNlprcGxhTVdVdlVLeldHNlI2YkxOTFVqQWc3?=
+ =?utf-8?B?bUZEVWZEVXphYkRTUzk0MmFuV05kOXVVTmNJbCt5WDFKYzR5NzlRUW9GUkVI?=
+ =?utf-8?B?OFBQSzJJbnVxR3V2QVY4ZkVrdHh2SEc0NmlwUUoxSjlvVjBuMElzVXVOQkFz?=
+ =?utf-8?B?Y1Faa0lZc0l6bkdYRVpKY1lDUjZaTnVwVndCSy8wTHhoSCtIUG8yQUI3M2li?=
+ =?utf-8?B?OUQzc2Y4MW1yaFg5bzNBNW9ieEl4b0E5a0kvem9Hb1QxbjVwZDdNVXlaL1BW?=
+ =?utf-8?B?aytLVVJDTTZVVll3emRzdFJ2VjZpVnRoNEhOK1JXa0pNb0w2RGtRMlcrN2Q0?=
+ =?utf-8?B?c3dWWWRjbktHY1VJUzhqSUpzYzFIWnh1dmY3U2p6ckU5VmdFb3NWblJiUUlv?=
+ =?utf-8?B?TU11SC90WVVHc2lEd2JQWlo1WjJ0ZjhrMzM2R3g5aWVPbTBjZkFnaURCRG9U?=
+ =?utf-8?B?VXNkSEc2VE1jeTR6REY4SmZyU05CZ1ppQ3MzVFNlSUV6Y2FoT29SMVJJems1?=
+ =?utf-8?B?VzZRNG52YzhJWTA5OEFKTnpnWWpPc2d3N05RbEFiTVZZWFdZWWhNR0lpNEJG?=
+ =?utf-8?B?Y0NKWUowN3l6ZVd3UUIzc3poZFRXdVA1WmVQUjBCN3VVak5PN3hzSXZkS3d2?=
+ =?utf-8?B?UkEzTzI0bDR0L3Q5Y3hXVnJ3Vk5VQUl6a01XTDhFN01EaWltOW96VTNsVXkr?=
+ =?utf-8?B?RHFRZjd6MEgwbU8xUFlseHJ6TE9ZTWdncW5ITkhVeXRtZTJKN0NWd0hFUTh6?=
+ =?utf-8?B?aXhPakZPK0VGYVd1M2UzV0x3MjVUU1cxV1FNbVFJcUZwTi82bWMvKy9GQnNt?=
+ =?utf-8?B?cHVHajNiaHJwb2M3bFY2K0lNNlZsTm0wcC9qKzVSODJGYis4VE5KczMvZE5J?=
+ =?utf-8?B?MjZSeHlQUVEzN2lsMWt3WVFoWU5aZXI0cjNnekh4RHE0SGFhd1JScHM4dFRI?=
+ =?utf-8?B?WEVrK1RjenAxYWczZjdBVmp2UnNTS2oyUThtVkR2NHUrVWk5cElydDhkS1R6?=
+ =?utf-8?B?VnlzV1gveUJPOTJra2UvZVpyZmVUREg4MCtIRHpXQ0pCNVVwVHRSR3BtWklx?=
+ =?utf-8?B?d3QzNzlNVUZtVzdzR1lybXo2bDJCc2V1OWIrNFpkcVpycjAvdS9FanZaR2VX?=
+ =?utf-8?B?am5yR3NrNmJrVjUyWGIyMVozMUFScW80STVra0pBK1Z2d2hKZjR5RllEbk1p?=
+ =?utf-8?B?YzJzNldYMXlpanJCYVFzc2YwQ0FNR3dBZmh0Ylo1bEo2bmNlSndnN2w2UXhz?=
+ =?utf-8?B?VUNGUFZiU1JHRDlzWjlqbkFiYWE1RW1lMDhCbjFqZllvamNobHI1V0xSOC9W?=
+ =?utf-8?B?UUNQdGtsWGVhZjNubDloRmFuWjcyOVlXWWpEemJmbnhmRlNoZDRNWXFSdTNv?=
+ =?utf-8?B?Y2NONlFSTTdmQi9MVlNIN0xNT2VjYTFjQ0xoZHpNV0NYT2VDbkY2VmJhOHph?=
+ =?utf-8?B?L1BOWlJVbU83dVk1b01wV0NMVHNQWGtGamlBeTJXTzVFVGE3bVNMQThyNHFr?=
+ =?utf-8?B?aDd1S2wrSktKM3RvSUZvb2cxd1FydG9qdG9wZzh0VVRhSTF1c09rUVdnVGNn?=
+ =?utf-8?B?bmtSZisvWXI1ajVCRm1rWnI0c2s2VFFVczZNc2ZxYkhOQjgxZmZLeGJBVDdy?=
+ =?utf-8?B?MjBzVnRyMXRJaHJqYUo2NlU2QmR0UDJ0WFIyNXRhcXMvTzBySzhzU204ay9l?=
+ =?utf-8?B?QjV3QWJUaElqZTBtR2NwOG42Z1YraU8xUWJPdkhHT001UTF1dGNHS0N3ZnJM?=
+ =?utf-8?B?MjBYWUVPVkJyb0NjK0IxSEo2UytZSmNNcXV2Y1FnSWRiRFFhaUJEblhzWWhL?=
+ =?utf-8?B?bmU3cFhuc1RUQ2wrSVVKMHA5UUtwZ1VEY1V6OW1FN0xaQ0VlTVNjNnRVTTVV?=
+ =?utf-8?B?a0FHcGtITlhhaUgwVlhqcytBd0sxS3N1Q3Z3VUNWaktDSVlmR1hqVVdVYmhV?=
+ =?utf-8?B?L2Jmd01Gazc2WEtYc3dBejhua3hJY040S2Q2R3FIaFovSDNyZzh5d0FubWNH?=
+ =?utf-8?B?T3FzZjAxbjNkbXBrV25Pd2REaVFlQ1pITkZlSEVBYk8yY2g2WU80UkxiT3NC?=
+ =?utf-8?B?bTFqa0hLd1ZNN3k5aGIxd1kyRjlWdlN3aFhaMk1WYnIwd1JXSDNFUjRNcjZz?=
+ =?utf-8?B?MERzTkdVaVRzRFJBSitDR283U1puRHdaOENBMzNxK3dTT3FzRVRHOGVtSjB6?=
+ =?utf-8?Q?jbhZHC6m0ZuptJHdYuSRP6tvuys1SwFxu7a2XZG8bmMHa?=
+X-MS-Exchange-AntiSpam-MessageData-1: RTcq5oRQ/1qigw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40cf6a7f-2046-4e85-ab1f-08df54e7da42
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:58:09.0132 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9YFyUlMvqK17/GvgVSIL0XnVNFSs/P5Gfa4Ew8RcC0h2+ZzhurpXA2cCMLoTNsLfogM1slCul1JI4H84sMEvRA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6921
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,90 +142,156 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nikita,
+On Monday, November 30, 2026 8:41=E2=80=AFPM Svyatoslav Ryhel wrote:
+> Switch from a generic platform driver to a dedicated MIPI DBI Type B
+> driver.
+>=20
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 32 ++++++++-----------
+>  1 file changed, 14 insertions(+), 18 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/driver=
+s/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> index 83c2af1be9755..8c17132728807 100644
+> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> @@ -6,16 +6,14 @@
+>  #include <linux/gpio/consumer.h>
+>  #include <linux/media-bus-format.h>
+>  #include <linux/module.h>
+> -#include <linux/of_platform.h>
+> -#include <linux/platform_device.h>
+> -#include <linux/property.h>
+> +#include <linux/of.h>
+>  #include <linux/regulator/consumer.h>
+> =20
+>  #include <video/mipi_display.h>
+> =20
+>  #include <drm/drm_mipi_dbi.h>
+> +#include <drm/drm_mipi_dbi_bus.h>
+>  #include <drm/drm_modes.h>
+> -#include <drm/drm_of.h>
+>  #include <drm/drm_panel.h>
+>  #include <drm/drm_probe_helper.h>
+> =20
+> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data hitachi_tx10d07=
+vm0baa_supplies[] =3D {
+> =20
+>  struct hitachi_tx10d07vm0baa {
+>  	struct drm_panel panel;
+> -	struct mipi_dbi *dbi;
+> +	struct mipi_dbi_device *dbidev;
+> =20
+>  	struct regulator_bulk_data *supplies;
+>  	struct gpio_desc *reset_gpio;
+> @@ -40,9 +38,10 @@ static inline struct hitachi_tx10d07vm0baa *to_hitachi=
+_tx10d07vm0baa(struct drm_
+>  ({ \
+>  	const u8 d[] =3D { seq }; \
+>  	struct drm_panel *panel =3D &(priv)->panel; \
+> +	struct mipi_dbi_device *dbidev =3D (priv)->dbidev; \
+>  	struct device *dev =3D panel->dev; \
+>  	int ret; \
+> -	ret =3D mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); =
+\
+> +	ret =3D mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d))=
+; \
+>  	if (ret) \
+>  		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret,=
+ cmd); \
+>  	ret; \
+> @@ -54,10 +53,6 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_pa=
+nel *panel)
+>  	struct device *dev =3D panel->dev;
+>  	int ret;
+> =20
+> -	priv->dbi =3D dev_get_drvdata(dev->parent);
+> -	if (!priv->dbi)
+> -		return -ENODEV;
+> -
+>  	gpiod_set_value_cansleep(priv->reset_gpio, 1);
+> =20
+>  	ret =3D regulator_bulk_enable(ARRAY_SIZE(hitachi_tx10d07vm0baa_supplies=
+), priv->supplies);
+> @@ -73,7 +68,7 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_pan=
+el *panel)
+>  	usleep_range(10000, 11000);
+> =20
+>  	return 0;
+> -};
+> +}
+> =20
+>  static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
+>  {
+> @@ -243,9 +238,9 @@ static const struct drm_panel_funcs hitachi_tx10d07vm=
+0baa_panel_funcs =3D {
+>  	.get_modes =3D hitachi_tx10d07vm0baa_get_modes,
+>  };
+> =20
+> -static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
+> +static int hitachi_tx10d07vm0baa_probe(struct mipi_dbi_device *dbidev)
+>  {
+> -	struct device *dev =3D &pdev->dev;
+> +	struct device *dev =3D &dbidev->dev;
+>  	struct hitachi_tx10d07vm0baa *priv;
+>  	int ret;
+> =20
+> @@ -264,6 +259,9 @@ static int hitachi_tx10d07vm0baa_probe(struct platfor=
+m_device *pdev)
+>  		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
+>  				     "Failed to get reset gpio\n");
+> =20
+> +	priv->dbidev =3D dbidev;
+> +	mipi_dbi_set_drvdata(dbidev, priv);
+> +
+>  	ret =3D drm_panel_of_backlight(&priv->panel);
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to get backlight\n");
+> @@ -272,9 +270,7 @@ static int hitachi_tx10d07vm0baa_probe(struct platfor=
+m_device *pdev)
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to add panel\n");
+> =20
+> -	platform_set_drvdata(pdev, priv);
+> -
+> -	return 0;
+> +	return devm_mipi_dbi_attach(dev, dbidev);
+>  }
+> =20
+>  static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] =3D {
+> @@ -283,14 +279,14 @@ static const struct of_device_id hitachi_tx10d07vm0=
+baa_of_match[] =3D {
+>  };
+>  MODULE_DEVICE_TABLE(of, hitachi_tx10d07vm0baa_of_match);
+> =20
+> -static struct platform_driver hitachi_tx10d07vm0baa_driver =3D {
+> +static struct mipi_dbi_driver hitachi_tx10d07vm0baa_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "panel-hitachi-tx10d07vm0baa",
+>  		.of_match_table =3D hitachi_tx10d07vm0baa_of_match,
+>  	},
+>  	.probe =3D hitachi_tx10d07vm0baa_probe,
+>  };
+> -module_platform_driver(hitachi_tx10d07vm0baa_driver);
+> +module_mipi_dbi_driver(hitachi_tx10d07vm0baa_driver);
+> =20
+>  MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
+>  MODULE_DESCRIPTION("HITACHI TX10D07VM0BAA MIPI DBI Type B panel driver")=
+;
+> --=20
+> 2.53.0
+>=20
+>=20
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc6]
-[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
-patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d9876a4f7139a46cf97b38fb5550bb78c5e82633)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208123022.zmLnogDs-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/gpu/drm/exynos/exynos_dp.c:174:26: error: incompatible function pointer types assigning to 'void (*)(struct analogix_dp_plat_data *)' from 'int (struct analogix_dp_plat_data *)' [-Wincompatible-function-pointer-types]
-     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
-         |                                 ^ ~~~~~~~~~~~~~~~~~~
-   1 error generated.
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 
 
-vim +174 drivers/gpu/drm/exynos/exynos_dp.c
 
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
-df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
-4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
-ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
-37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
-6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
