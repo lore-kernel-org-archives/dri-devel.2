@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27841606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8D3606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqVlXaCh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0W9zMxQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 926C610E684;
-	Tue,  8 Dec 2026 11:33:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8907810E684
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:32:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B150710E69B;
+	Tue,  8 Dec 2026 11:33:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D38510E69B
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:33:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9F3136062A;
- Tue,  8 Dec 2026 11:32:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438541F0092B;
- Tue,  8 Dec 2026 11:32:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1904945522;
+ Tue,  8 Dec 2026 11:33:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCDF51F0092B;
+ Tue,  8 Dec 2026 11:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796729572;
- bh=eB3MTsbs1IP86TW+XJ5V/7iLgMhh2dgmzLD3NgaOO48=;
+ s=k20260515; t=1796729613;
+ bh=FXFYR4RHDw9rfUs+jIKbQH+Q+CEN7yvhq/Js9T/zyIY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bqVlXaChSWvMB5SqJ5SVDN8iIWWKg4V776Du1IHmtyLp19kJRTKvDqwH8mi70SRHE
- jP/x8ohFcFNvP6OswdrHz05QW/JQW9rS2Po4Ra4pOWQBDAOLyZ5ozdvj85myufmA4E
- irYYZoSku+1SjSRMTWbqGlYXxpf4RzTxDJVxj2KHPo5xzKG78VrwKm2yzh6Ztdass3
- ux1l90My2cj4KhzvJJ7iVKj+/hIIooKM+Lx+FTyVlvJ4v72XGwmXUWqT97W4v3L4Tq
- ir7tAHFuwrQENxrci6pSwbdiAVYsuU8OsDntQoLTlRwyK/LF8mTfAS0zfS+a/J9xWo
- FkY9btgmYox6g==
-Message-ID: <sashiko-outbox-256287@kernel.org>
+ b=Z0W9zMxQa5uMQDuMXzimIVDoub385tOoSUMdgeobUOHXREL3r0ebeFDgJ5lH2/Zfu
+ eKQHqamZEusZfhVQTsGvVGiGtxmE0yWzFWn5L1oYgqmMYVc9uJaWHOlBgqYwG2kzB+
+ Vto9feihqX6Qz04oA8D8owY0iUAwseBiAVj4HKLEgLaCTRo6BjxjkxL/ZpIhHvubFr
+ UKWwbzZZcmtRHOda9+WqUT8tqkgoN6TRkSRyXRozgyAw9S08KoWaGB7tvR1bEEHvLI
+ SgbkuOYRHp4XfF9vwV9TU1YHt8Df828QAkRhv80yemKsRJZOmXdnt+yhwyywBtelEw
+ SbVxEdVUcKpQA==
+Message-ID: <sashiko-outbox-256289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 07/31] drm/msm/dp: add support for MST channel slot
- allocation
+Subject: Re: [PATCH v10 09/31] drm/msm/dp: factor out _helper variants of
+ bridge ops accepting a panel
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-7-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-9-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-7-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-9-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:32:51 +0000
+Date: Tue, 08 Dec 2026 11:33:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,69 +62,117 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/msm/dp: msm_dp_ctrl_mst_calculate_rg() omits YUV420 pixel
-  rate halving
+- [Medium] drm/msm/dp: undisclosed move of msm_dp_display_prepare_link()
+  to pre_enable
 --
 
-commit 2edbab0ab5d22cbac76df4b1bfd1df8e3e22d1bd
+commit 90b5d8e01d02a8a99ad593957be3375a226576f7
 Author: Abhinav Kumar <quic_abhinavk@quicinc.com>
 
-drm/msm/dp: add support for MST channel slot allocation
+drm/msm/dp: factor out _helper variants of bridge ops accepting a panel
 
-This commit adds MST rate governor calculation, per-stream timeslot
-programming, and slot setup hooks to the DP controller.
+This commit factors out panel-accepting _helper variants of the DP bridge
+atomic callbacks and exposes msm_dp_display_prepare_link() and
+msm_dp_display_unprepare() for reuse by MST.
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp=
-_ctrl.c
-> index dc89df73abe38..8919e721184e4 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-
-[ ... ]
-
-> @@ -2710,6 +2741,100 @@ static void msm_dp_ctrl_config_msa(struct msm_dp_=
-ctrl_private *ctrl,
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index 0a88df2bc1841..27811304be4b3 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
 
 [ ... ]
 
-> +static void msm_dp_ctrl_mst_calculate_rg(struct msm_dp_ctrl_private *ctr=
-l,
-> +					 struct msm_dp_panel *panel,
-> +					 const struct msm_dp_mst_slot_info *slots,
-> +					 u32 *p_x_int, u32 *p_y_frac_enum)
+> +void msm_dp_display_atomic_pre_enable(struct msm_dp *msm_dp_display,
+> +				      struct drm_atomic_commit *state)
+>  {
+>  	int rc =3D 0;
+>  	struct msm_dp_display_private *dp;
+> =20
+>  	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
+> =20
+> -	rc =3D msm_dp_display_prepare_link(dp);
+> +	rc =3D msm_dp_display_set_mode_helper(msm_dp_display, state,
+> +					    msm_dp_display->bridge->encoder, dp->panel);
+>  	if (rc) {
+> -		DRM_ERROR("DP display prepare failed, rc=3D%d\n", rc);
+> +		DRM_ERROR("Failed to perform a mode set, rc=3D%d\n", rc);
+>  		return;
+>  	}
+> =20
+> -	rc =3D msm_dp_display_enable(dp, dp->panel, NULL);
+> +	rc =3D msm_dp_display_prepare_link(msm_dp_display);
+> +	if (rc)
+> +		DRM_ERROR("DP display prepare failed, rc=3D%d\n", rc);
+> +}
+> +
+> +void msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
+> +				  struct msm_dp_panel *msm_dp_panel,
+> +				  const struct msm_dp_mst_slot_info *slots)
 > +{
-> +	u64 min_slot_cnt, max_slot_cnt;
-> +	u64 raw_target_sc, target_sc_fixp, scale_fixp;
-> +	u64 pclk =3D panel->msm_dp_mode.drm_mode.clock;
-> +	u64 lclk =3D 0;
-> +	u64 lanes =3D ctrl->link->link_params.num_lanes;
-> +	u64 bpp =3D panel->msm_dp_mode.bpp;
-> +	u64 pbn =3D slots[panel->stream_id].pbn;
-> +	u64 numerator, denominator, temp, temp1, scaled_target_sc;
-> +	u32 x_int =3D 0, y_frac_enum =3D 0;
-> +	u64 target_strm_sym, y_frac_enum_fixp;
+> +	int rc =3D 0;
+> +	struct msm_dp_display_private *dp;
 > +
-> +	lclk =3D ctrl->link->link_params.rate;
+> +	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
 > +
-> +	/* min_slot_cnt */
-> +	numerator =3D pclk * bpp * 64 * 1000;
-> +	denominator =3D lclk * lanes * 8 * 1000;
-> +	min_slot_cnt =3D drm_fixp_from_fraction(numerator, denominator);
+> +	rc =3D msm_dp_display_enable(dp, msm_dp_panel, slots);
+>  	if (rc)
+>  		DRM_ERROR("DP display enable failed, rc=3D%d\n", rc);
+> =20
+>  	rc =3D msm_dp_display_post_enable(msm_dp_display);
+>  	if (rc) {
+>  		DRM_ERROR("DP display post enable failed, rc=3D%d\n", rc);
+> -		msm_dp_display_disable(dp, dp->panel);
+> +		msm_dp_display_disable(dp, msm_dp_panel);
+>  	}
+> =20
+>  	drm_dbg_dp(msm_dp_display->drm_dev, "type=3D%d Done\n", msm_dp_display-=
+>connector_type);
+>  }
+> =20
+> -void msm_dp_display_atomic_disable(struct msm_dp *dp)
+> +void msm_dp_display_atomic_enable(struct msm_dp *msm_dp_display,
+> +				  struct drm_atomic_commit *state)
+>  {
+> -	struct msm_dp_display_private *msm_dp_display;
+> +	struct msm_dp_display_private *dp;
+> =20
+> -	msm_dp_display =3D container_of(dp, struct msm_dp_display_private, msm_=
+dp_display);
+> +	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
+> +
+> +	msm_dp_display_enable_helper(msm_dp_display, dp->panel, NULL);
+> +}
 
 [Severity: Medium]
-Should msm_dp_ctrl_mst_calculate_rg() halve pclk when
-panel->msm_dp_mode.out_fmt_is_yuv_420 is set?
+Is the move of msm_dp_display_prepare_link() from
+msm_dp_display_atomic_enable() into msm_dp_display_atomic_pre_enable()
+intentional?
 
-msm_dp_panel_init_panel_info() keeps drm_mode.clock and bpp unhalved for
-YUV420 modes and relies on dp_ctrl helpers to halve the rate, as
-_dp_ctrl_calc_tu(), msm_dp_ctrl_config_msa(), and msm_dp_ctrl_on_stream()
-do.
+The commit message states there is no SST-path behaviour change, but
+atomic_pre_enable() runs before CRTC and DPU encoder enable.  This shifts
+runtime-PM resume, PHY init, link training, and stream preparation ahead
+of encoder enable on all SST DP and eDP paths.
 
-Using the unhalved pclk here overestimates min_slot_cnt by 2x.  That
-programs REG_DP_DP0_RG with a target symbol rate per MTP that mismatches
-the halved pixel clock and MVID, risking MST async FIFO underflow or
-broken video output on YUV420-only modes.
+Because msm_dp_display_atomic_pre_enable() returns void, a link-prepare
+failure no longer prevents msm_dp_display_atomic_enable() from calling
+msm_dp_display_enable_helper().
+
+In addition, msm_edp_bridge_ops shares msm_dp_bridge_atomic_pre_enable()
+without checking self_refresh_active, so eDP PSR exit now invokes
+msm_dp_display_prepare_link() and leaks a runtime-PM reference.
+
+Commit "drm/msm/dp: add link_ready to manage link-level operations" later
+mitigates the error-bailout and PSR exit regressions, while the bring-up
+ordering change remains.
+
+Consider keeping msm_dp_display_prepare_link() in
+msm_dp_display_atomic_enable(), or documenting the move and avoiding the
+intermediate regressions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D7
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D9
