@@ -2,53 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1647D606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1A4606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSN3RQTk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYBHVBF0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 796AB10E7D4;
-	Tue,  8 Dec 2026 19:09:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9FFA910E7EC;
+	Tue,  8 Dec 2026 19:11:36 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A4D810E7D4
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 19:09:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D059B10E809
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 19:11:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 13CA843EC5;
- Tue,  8 Dec 2026 19:09:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5AF1F00A10;
- Tue,  8 Dec 2026 19:09:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A051840D7A;
+ Tue,  8 Dec 2026 19:11:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539E61F0092B;
+ Tue,  8 Dec 2026 19:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796756976;
- bh=5Gm1+JROmsv4e6lFwYmh3hfNzs45cGIZHyEBC6dNwLY=;
+ s=k20260515; t=1796757090;
+ bh=HtDqxHNl/n/JXDG22zLgPqVsCv6Kglq7gnGBLxDa9wc=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=GSN3RQTkXRSGCFkmdenPXIl6037e1GIkWyIysHLIcOgHQlCZ0A8fn+71Ow6q8eLO0
- FMMb7ZHtrGXkFZqWbYVVQoF5ujcmUII3FoymF77M8zeVdoshg6EHsjvj7dMXWUU4iE
- P0XEXViAkLb15K7VDQ0sK2rkSoUkdXsDF91BhrFQNATz3GCm4Y9EMKVHuQTuRNt+Bw
- qMVyVqgptfiM0Y5xz4511Do4afRCRRg2GRVJ4vgG8E2CAAcRmPVTsKaqJTu5A8gRyB
- 1ffN9XM9BKJVSkiNFnrfuER6K/2OiuzncyDVZELab2DM+xD4wL/LgQcwOKs6rWF3JZ
- ABeeP4ddLBgwA==
-Date: Tue, 8 Dec 2026 13:09:33 -0600
+ b=cYBHVBF0PgFew5JKC7N14HBf6sRSWhyBFC+ZTOWDXOYpDsIqzcgiK+ldFgCFE9kQY
+ 3t/Iv8JSZtBbXPhpMAxla8P74EpIOOar184e93MU2uhPT11WiH2/npyIoz64BLi0N8
+ ajL6QJ0pVL9jmF6X+ezqt1dm3+iVNms41sy5QXbFPaChDCd5HXAXCOvq1JHqK5ndtf
+ T77eEs7qLOMgzIMvGdaxvYMV0zgDHJ4zaMpI1UpRNCaf5VsLPTqrZAkqo7CYXHzg6+
+ p1E+UQllx16ECH0fMnVrqedEkiu3v1DWFKTOSQ781DIFnDezmkJ/vRFq1LQTHA1OS1
+ /hQH0dlTsCbAg==
+Date: Tue, 8 Dec 2026 13:11:28 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- devicetree@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>,
- Conor Dooley <conor+dt@kernel.org>, sashiko-reviews@lists.linux.dev,
- linux-kernel@vger.kernel.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>,
- Pierre-Hugues Husson <phh@phh.me>, David Airlie <airlied@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Robert Foss <rfoss@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ linux-kernel@vger.kernel.org, David Airlie <airlied@gmail.com>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Simona Vetter <simona@ffwll.ch>, Conor Dooley <conor+dt@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>,
- dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Subject: Re: [PATCH 2/3] dt-bindings: display: panel: ilitek,ili9881c: Add
- GPD XD panel
-Message-ID: <179675697322.1905297.15109540306313883768.robh@kernel.org>
-References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
- <20261202211233.3024959-3-romain.tisserand@gmail.com>
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: bridge: Add Lontium LT9721
+ HDMI to eDP bridge
+Message-ID: <179675707020.1921315.2633684535413444618.robh@kernel.org>
+References: <20261202235516.10007-1-gianfranco.mariotti94@gmail.com>
+ <20261202235516.10007-2-gianfranco.mariotti94@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202211233.3024959-3-romain.tisserand@gmail.com>
+In-Reply-To: <20261202235516.10007-2-gianfranco.mariotti94@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,16 +71,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 02 Dec 2026 22:12:32 +0100, Romain TISSERAND wrote:
-> The GPD XD handheld has a 5.0" 720x1280 MIPI DSI panel driven by an
-> ILI9881C. The panel module part number is not known; name it after the
-> device, as other handheld panels are.
+On Thu, 03 Dec 2026 00:55:15 +0100, Gianfranco Mariotti wrote:
+> Document the Lontium LT9721 HDMI 1.4 to 1/2/4-lane eDP 1.4 bridge
+> device tree binding, including power supplies, reset GPIO, OF graph
+> input/output endpoints with lane/polarity remapping, and the DP AUX bus.
 > 
-> Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 > ---
->  .../devicetree/bindings/display/panel/ilitek,ili9881c.yaml       | 1 +
->  1 file changed, 1 insertion(+)
+>  .../display/bridge/lontium,lt9721.yaml        | 169 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 176 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/display/bridge/lontium,lt9721.yaml
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
