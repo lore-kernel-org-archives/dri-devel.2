@@ -2,81 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B671606A336
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF261606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi6oTLfr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 678AC10E570;
-	Tue,  8 Dec 2026 16:33:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3CA9E10F968;
+	Tue,  8 Dec 2026 16:33:22 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B8D210E7A2
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:33:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2ADD310F968
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:33:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A10D9622BC;
- Tue,  8 Dec 2026 16:32:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840B81F0092B;
- Tue,  8 Dec 2026 16:32:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A43B46269C;
+ Tue,  8 Dec 2026 16:33:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6101F00936;
+ Tue,  8 Dec 2026 16:33:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796747579;
- bh=4iDv/tbiWRFFmiT57wPeRqQvzP0c13JMubfgLSeyEt0=;
- h=From:To:Cc:Subject:Date;
- b=Xi6oTLfrAW1k55EOLp/4EzJV+oPTy3causbWIQpSlIIBt4OadjmiZM/jyyEQtRFVP
- 3PzWZEuS0Awr9WYlwf/zxa8oW4ScNsl6cEXgRxu6yztsV0Df8mYvn1G8NobVjgocYn
- XjNGxvyc57N/EGFTAIq/IyC7Ag/dpqW/IW72QJwxSosxZBZBj4uVHKHnhFE6zL5hbV
- xfbkhW2lijnH/WODT7Rg2Z4hmWDSbQcVxSgRwJy5Ie5xCB31cft/KRuCqJiEFOOgk1
- HdUgCsolwqSTE67iQIe/4adpmM6VUJ/6A4NTJFEi74rUlWNFPezmLW94YYNUpiO1ot
- WnLniwavyMprg==
+ s=k20260515; t=1796747595;
+ bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=UDk0P2tsWITQEVEpw2E3qvVIwR6XKC0ywfb+zC1gXtJ1MRcuNqt8nZJJBPKSwE5Yo
+ 3b60cnDqAuyASRO4Xdw49sfLL/y8HJ4CA8eSS25OhXlXFzPEHOEmk4bRRkbi1qmhzP
+ j1XI9ovUKbao84tOl0eFJa/dusEI3xOFda7D6Oh44gDIwP5XACTno31XEhk1ci1Adn
+ Zx+YDmYmTeeWpM3cT7SS1TU0oHwkKp3lfzATct9PnwQxAyogjCDgByRzOHnSZ0A97e
+ AHbBjs07DGP+fTu0qewYIJWD/3FTMnRYS3vSHqPGjYX91gon5z/1WLMAgmRERHgCh4
+ IDdi8h/AKvwLA==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Sumit Semwal <sumit.semwal@linaro.org>,
+To: lee@kernel.org, Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+ Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+ Andi Shyti <andi.shyti@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org,
+ Philipp Stanner <phasta@kernel.org>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Akash Asthana <akashast@codeaurora.org>,
+ Roja Rani Yarubandi <rojay@codeaurora.org>, linux-i2c@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
 Cc: linux-kernel@vger.kernel.org,
- =?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clement.legoffic@foss.st.com>,
- =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
- Akash Asthana <akashast@codeaurora.org>,
- Alain Volmat <alain.volmat@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Antti Laakso <antti.laakso@linux.intel.com>,
- Asmaa Mnebhi <asmaa@nvidia.com>,
- Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
- Carlos Munoz <carlos@kenati.com>, Carlos Song <carlos.song@nxp.com>,
- Cedric Madianga <cedric.madianga@gmail.com>,
- Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>,
- Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>,
- Frank Li <Frank.Li@nxp.com>, Gao Pan <pandy.gao@nxp.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev,
- Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
- Johan Hovold <johan@kernel.org>, Khalil Blaiech <kblaiech@nvidia.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
- Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>,
- Roja Rani Yarubandi <rojay@codeaurora.org>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
- Siemens Networks <michael.lawnick.ext@nsn.com>,
- Suneel Garapati <sgarapati@marvell.com>,
- Vadim Pasternak <vadimp@mellanox.com>,
- Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
- drivers
-Date: Tue,  8 Dec 2026 16:31:43 +0000
-Message-ID: <20261208163248.1658285-1-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/9] i2c: qcom-geni: Clear dma_buf pointer after releasing
+ DMA buffer
+Date: Tue,  8 Dec 2026 16:31:45 +0000
+Message-ID: <20261208163248.1658285-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,101 +61,54 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
+
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto next-20261207
- - Drop i2c: omap patch to avoid conflicting with Alexander Sverdlin's earlier submission
- - Rework i2c: sh_mobile to avoid dmaengine_terminate_sync() overhead on normal completions while synchronising timeout/NACK paths
- - Rework i2c: stm32f7 DMA abort to use complete_all() and bounded wait_for_completion_timeout() to close the dual-IRQ thread race
- - Collect Reviewed-by, Acked-by, and Tested-by tags
+ - Rebase onto next-20261207 (no functional change)
 
-Cc: "Christian König" <christian.koenig@amd.com>
-Cc: "Clément Le Goffic" <clement.legoffic@foss.st.com>
-Cc: "Niklas Söderlund" <niklas.soderlund+renesas@ragnatech.se>
-Cc: Akash Asthana <akashast@codeaurora.org>
-Cc: Alain Volmat <alain.volmat@foss.st.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>
-Cc: Asmaa Mnebhi <asmaa@nvidia.com>
-Cc: Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>
-Cc: Carlos Munoz <carlos@kenati.com>
-Cc: Carlos Song <carlos.song@nxp.com>
-Cc: Cedric Madianga <cedric.madianga@gmail.com>
-Cc: Dong Aisheng <aisheng.dong@nxp.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: Elie Morisse <syniurge@gmail.com>
-Cc: Enrico Zanda <e.zanda1@gmail.com>
-Cc: Fabio Estevam <festevam@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Gao Pan <pandy.gao@nxp.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Hans de Goede <hansg@kernel.org>
-Cc: imx@lists.linux.dev
-Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: Khalil Blaiech <kblaiech@nvidia.com>
-Cc: linaro-mm-sig@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
-Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>
-Cc: Piyush Malgujar <pmalgujar@marvell.com>
-Cc: Robert Richter <rric@kernel.org>
-Cc: Roja Rani Yarubandi <rojay@codeaurora.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Shyam Sundar S K <shyam-sundar.s-k@amd.com>
-Cc: Siemens Networks <michael.lawnick.ext@nsn.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>
-Cc: Suneel Garapati <sgarapati@marvell.com>
-Cc: Vadim Pasternak <vadimp@mellanox.com>
-Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
+ drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Lee Jones (9):
-  i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
-    lpi2c_imx_dma_xfer()
-  i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-  i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
-    sh_mobile_xfer()
-  i2c: stm32f7: Prevent duplicate execution of
-    stm32f7_i2c_dma_callback()
-  i2c: stm32f7: Allocate smbus_buf separately for DMA safety
-  i2c: usbio: Validate full reply length in split-read loop
-  i2c: amd-mp2: Synchronise IRQ completion with command timeout
-  i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
-  i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
-    octeon_i2c_set_clock()
-
- drivers/i2c/busses/i2c-amd-mp2-pci.c  | 29 +++++++++++++----
- drivers/i2c/busses/i2c-amd-mp2-plat.c |  5 ---
- drivers/i2c/busses/i2c-amd-mp2.h      |  3 ++
- drivers/i2c/busses/i2c-imx-lpi2c.c    |  4 ++-
- drivers/i2c/busses/i2c-mlxbf.c        |  8 +++++
- drivers/i2c/busses/i2c-octeon-core.c  |  3 +-
- drivers/i2c/busses/i2c-qcom-geni.c    |  2 ++
- drivers/i2c/busses/i2c-sh_mobile.c    | 15 ++++++---
- drivers/i2c/busses/i2c-stm32f7.c      | 46 +++++++++++++++++++++------
- drivers/i2c/busses/i2c-usbio.c        |  4 +--
- 10 files changed, 90 insertions(+), 29 deletions(-)
-
+diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
+index 926bc484ead2..6779719bbefa 100644
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
+@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
