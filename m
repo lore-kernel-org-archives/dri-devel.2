@@ -2,97 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31AF606A338
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505D0606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ucWbidUv
+	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=VaMUYG5M;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=WPPEd0H+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 336A910E9E8;
-	Tue,  8 Dec 2026 07:13:12 +0000 (UTC)
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com
- [185.132.180.163])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 806C310E9E8;
- Tue,  8 Dec 2026 07:13:05 +0000 (UTC)
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
- by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6B86VPNA2538751; Tue, 8 Dec 2026 07:12:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=dk201812; bh=q
- G2mB8GB7cL5ufcMa/53AEaRWzLUvmQvtpoH0vTrnb4=; b=ucWbidUvyIkf3WPS2
- KFCK0jY3hVXOzy2l/MQY31MEy+xXVGUjo7W6t9cc1vjpaWcxsWfffN2A42IYz0S4
- 5vvook/ZKaCK4ZRaTqG29Fb1UaeCVeG4Fmd9nW0AwA4dKwGm2PFWvPdEj4aTg3aE
- bFG6v7G3D9sXO+2uqIALAmyW8Hqgd4RUyjUJ1O9gtDz7uua77nBtk77TYA9XREcN
- JCSRJG9dfXmXgYM4SaGZgxKnHvCjr5BGA7rE3tA6bk5s4MDUp7+2fYDrE4W2Cz4w
- f3nU80dTstI7kitsf1j8vLQRcoFVFILyTH1l2RPzIb/fMmSLh0ktzInM5EYOTa0g
- 2hR0g==
-Received: from hhmail01.hh.imgtec.org
- (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffgfn6-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
- key_exchange=secp384r1); Tue, 08 Dec 2026 07:12:55 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 07:12:51 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Date: Tue, 8 Dec 2026 12:42:20 +0530
-Subject: [PATCH v2 1/2] drm/imagination: Read complete input struct for
- runtime info query
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4A1410EA92;
+	Tue,  8 Dec 2026 07:14:16 +0000 (UTC)
+X-Greylist: delayed 1096 seconds by postgrey-1.36 at gabe;
+ Tue, 08 Dec 2026 07:14:04 UTC
+Received: from e234-54.smtp-out.ap-northeast-1.amazonses.com
+ (e234-54.smtp-out.ap-northeast-1.amazonses.com [23.251.234.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C068910EA92;
+ Tue,  8 Dec 2026 07:14:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+ d=seaslug.moe; t=1796712946;
+ h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+ bh=IHEEvhlHI7yZFQRwR7NJ47raEs5ukCyj7lW9d5JJg8I=;
+ b=VaMUYG5MGgfBdkxtPTbAjBBmHL78/mLrbCCGJ4t/9YnygvMGEleCgGmYSV1ufwyG
+ 54NdVGkEz2qjfIOySFXzMmdD2KxcN85WfpzLpMeB5YxPEr0OCJHMzaKOaWl4b5IfgIL
+ qMZlxYuoO+5Xt245uGwOELIfT5XHghYCud9OuAmw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796712946;
+ h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+ bh=IHEEvhlHI7yZFQRwR7NJ47raEs5ukCyj7lW9d5JJg8I=;
+ b=WPPEd0H+QVv/VK106BqyjMm+cOBHCtUHxZW+pGheHqFrLEF0WG1DMtJ2h58+qqE9
+ ZipCi58xNEF1xlu4aVUNPuubS9zqAkrUZaF1UU0CXf8a/m2FYBgA5yteyuvtYN8sf8v
+ kmV2h6zjNfKtdQia61njj4BvhD0P2m944XNBR84Y=
+In-Reply-To: <010601a254508f78-fd031936-b165-4b2a-ad35-7163b036d753-000000@ap-northeast-1.amazonses.com>
+References: <010601a254508f78-fd031936-b165-4b2a-ad35-7163b036d753-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+ marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v4] drm/msm/dpu: start only the master INTF timing engine
+ for C-PHY dual-DSI
+Message-ID: <010601a2546fda37-79377757-e4fa-4931-ac42-0ddf83c7dbbc-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 06:55:46 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-dev_query_ioctl_fix-v2-1-7a878323c189@imgtec.com>
-References: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
-In-Reply-To: <20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
- <luigi.santivetti@imgtec.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Frank Binns <frank.binns@imgtec.com>, "Matt
- Coster" <opensource@mtcoster.net>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, Brajesh Gupta
- <brajesh.gupta@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1226;
- i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=appCyoj3wpLENiX2yLj+WlekaNtTEKagNIqeyVQ+K8s=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrF63vIkO/DYoMHbwtkjBIE+mnMAOb4FYHQTJJo
- yBIneQyROqJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaxet7wAKCRDQJndZfgLx
- cDCKEACkh4aQHP7gxgc94XDpz1pkwC21414DTbfly7M47FNB+veKEoYSApi7TBriIYWR1ZBnnAj
- fmd7/9tht4NQfmzZQ3W0YN4xq5lxffCeKoc3IhWG26bAHDxsIteYbp29ODaMK6MXDW7xWiXvk2W
- E5VhFoeBB4FrT8F3xVLIupASyecxjwrd81O5NLFUnx0N8xXpPCrcyr6Gl2cjp3jJ6WYXRQEZqLU
- QuO9FujrdhP7BNNgxyKhfncd18fjyktXuEIQaJ5CNUGUejZCP5huSUtmx9VaJ/F3yyOykLHldUh
- KQ1tgsuaw+wvH3SCqGIUeX1bs6MqPFND1YaE5rMkg/82YkusOgZc4Y8dYfJXHlw797sP40pByc7
- bwW+eTPAe2H0InGs/ilpQuiHpO6VexyFEXngUd1cmmckOGB+Z8XQLkWl/nnDBGPJ98PQNMIcGqP
- F+IrLTV6aXE4OPLZ8I7CKtpROqNoS+5vqqOL7uWfRhAZWocQACvRBXsmAb/tRJEaxmkB/ZzDdKm
- WqWvnwr0RAtUZwCp8yE3x7MUOqCMcw5derPNPtJnhn2UYa7qgT1HCfW4/8jJKSInowVI7gU/CHw
- +tqoKyVT7ViPcCw7be7FzflwBYio3b0M3v0k0NkqlNXf+aPmW+sgdvpykbkjBhPNYyJcO3jGsbq
- ljfD1O2BWHJkVqw==
-X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
- fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Proofpoint-GUID: 5GwkYTxKTHG6KcjTfkgOqBWQ1_C6SvoE
-X-Proofpoint-ORIG-GUID: 5GwkYTxKTHG6KcjTfkgOqBWQ1_C6SvoE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfXwXtFg1CkbX4P
- XfyAlt9ySlT7HtTVnKsee1QjQwh4YpUarxqLt6mVoE6uDcf5Prrr3QY+BmbogMExHKyLvysTUv0
- KAA2cWZImfrbBLKJ04EZu0ZeZR7JTFVVfI4wFyRupog+3ZnQ9/ysprLaocxmMzETWAPpwEFqmoJ
- jrkvnj3Manpr6x6zdu6994U9mWXqNM+eDlrycKvDlDVn5rdc+2YXv9/nmwYNwMCMy450hie3sp0
- Rmw9Ta1JV7NRDRSuIeRXZNz6xlFpbnYgD6ur6MwFo41o1aaeX/C8a0a8aExU8B7yKjXR2a0Gacy
- WBm/2sYSB9s0LJtwjsG0yFu+jflk49wV3QW7d8gJkx4MtIe5Irin8Plz49i1JTP6l8QeyEgXq+m
- DZ5eIqRiO5cHrKnCxPXE2M8q/t+3X4C4KrD8W8zSc0VfhYxtVjRn8Kin6uenY99mnvxzouFZTe6
- 6EHgYYNXcydoX11ASpA==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b17adf7 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=UomxNyvIUvY7Kk8kaWEA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX5IvFmFkkqEIr
- StyVtvAMnj/bHrrsTMljz6o4oDRHrUMwvca1PLriSefugEwGkGzCbAaf0DQT9Uia4l0YQgr217n
- JLR70wFM3XW+T7OLPKw/sHvo9LpZcrk=
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.54
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,36 +59,341 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read complete drm_pvr_dev_query_runtime_info input struct for
-drm_pvr_dev_query IOCTL dev_query to allow validation of padding field.
+The DPU starts one INTF timing engine per physical encoder in
+dpu_encoder_kickoff(). For a bonded dual-DSI display that gives the
+slave INTF a start of its own, although the two INTFs are driven as one
+split display: dpu_encoder_helper_split_config() already programs the
+split-display registers, and only the master reports vblank - slave
+encoders do not enable the vblank IRQ - so the frame is confirmed
+through the master. The downstream implementation enables the timing
+engine on the master only.
 
-Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+On C-PHY this difference matters. There is no =
+forwarded clock lane: each
+receiver recovers its clock from its own data =
+stream, so the two links
+share no receiver-side timebase and the phase =
+between them is set by
+when each stream starts. Starting both engines =
+independently leaves that
+phase to chance on every start. On the panel used=
+ here the symptom is
+one half vertically blurred while still live and the =
+other stuck on a
+stale frame, consistent with a phase error between the two=
+ links.
+
+Enable the timing engine on the master only, and only for a C-PHY =
+bonded
+dual-DSI display in video mode, the configuration where the problem =
+was
+observed and the only one that could be tested here: no D-PHY dual-DSI
+hardware was available. D-PHY dual-DSI and the single-link case keep
+starting both engines as before.
+
+Tested on a Lenovo TB-9707F (SM8250) with=
+ a Novatek NT36523 C-PHY bonded
+dual-DSI panel in video mode: both halves =
+render correctly, the CRTC
+reports two 800x2560 mixers and a rising frame =
+count, dmesg shows no DPU
+errors, and the trace shows a single INTF =
+timing-engine enable per
+cycle, on the master. The slave half keeps =
+rendering although its timing
+engine is never enabled. The intermittent =
+corruption that motivated this
+change did not reproduce during the test =
+window.
+
+Fixes: 5ac178381d26 ("drm/msm/dsi: support CPHY mode for 7nm =
+pll/phy")
+Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/=
+blob/lineage-24.0/techpack/display/msm/sde/sde_encoder_phys_vid.=
+c#L1179-L1190
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v4:
+- Correct the statement about the slave's commit wait. The wait on the
+  flush register has no master check; what is master-only is vblank
+  reporting and the kickoff wait.
+- Add a Fixes tag for the C-PHY support =
+commit, where this configuration
+  became possible. The unconditional =
+enable_timing() call itself goes
+  back to 25fdd5933e4c ("drm/msm: Add =
+SDM845 DPU support"); it is not
+  tagged because that code was not wrong =
+for the hardware it shipped
+  with.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
-index 4e058a6fdd5c..d28301bf8a9d 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.h
-+++ b/drivers/gpu/drm/imagination/pvr_drv.h
-@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
- #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
- 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
- 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
--	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
-+	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
+Changes in v3:
+- Drop what was unnecessary: the INTF_REG_SPLIT_LINK write, the
+  split_link_en carrier and the command-mode clearing. That register
+  belongs to the DSI split-link topology (one controller driving two
+  sublinks, remapped INTF_MUX), not to a two-INTF bonded display, and a
+  build without the write renders correctly on the same panel.
+- Keep the change scoped to C-PHY bonded dual-DSI instead of applying it
+  to every bonded dual-DSI encoder, because no D-PHY dual-DSI hardware is
+  available to test. This is a limit of what was verified, not a claim
+  that D-PHY does not need it.
+- Read the C-PHY mode through a dpu_encoder =
+accessor. struct
+  dpu_encoder_virt is private to dpu_encoder.c, so =
+dereferencing it from
+  dpu_encoder_phys_vid.c does not build.
+- Report what was measured on this revision instead of what was measured
+  with an earlier one.
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c   |=
+ 11 +++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  4 ++++
+ .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  | 19 ++++++++++++++++++-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
+ drivers/gpu/drm/msm/dsi/dsi.c                 |  5 +++++
+ drivers/gpu/drm/msm/dsi/dsi.h                 |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_host.c            |  7 +++++++
+ drivers/gpu/drm/msm/msm_drv.h                 |  5 +++++
+ 8 files changed, 52 insertions(+), 1 deletion(-)
 
--- 
-2.43.0
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dp=
+u1/dpu_encoder.c
+index 1f20695f8..9d78afd00 100644
+--- =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/dis=
+p/dpu1/dpu_encoder.c
+@@ -291,6 +291,17 @@ bool dpu_encoder_is_widebus_enabl=
+ed(const struct drm_encoder *drm_enc)
+ 	return false;
+ }
+=20
++/**
++ * dpu_encoder_is_cphy - return true if the encoder drives a C-PHY DSI =
+link
++ * @drm_enc:    Pointer to previously created drm encoder structure
++ */
++bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc)
++{
++	const struct dpu_encoder_virt *dpu_enc =3D to_dpu_encoder_virt(drm_enc);
++
++	return dpu_enc->disp_info.is_cphy;
++}
++
+ /**
+  * =
+dpu_encoder_is_dsc_enabled - indicate whether dsc is enabled
+  *				for the encoder.
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+index 4942097e7..e172dba7c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+@@ -28,6 +28,7 @@
+  * @h_tile_instance:    Controller instance used per =
+tile. Number of elements is
+  *                      based on =
+num_of_h_tiles
+  * @is_cmd_mode		Boolean to indicate if the CMD mode is =
+requested
++ * @is_cphy:		Whether the DSI link is C-PHY (one timing-engine =
+start)
+  * @vsync_source:	Source of the TE signal for DSI CMD devices
+  */
+ struct msm_display_info {
+@@ -35,6 +36,7 @@ struct msm_display_info {
+ 	uint32_t num_of_h_tiles;
+ 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPL=
+AY];
+ 	bool is_cmd_mode;
++	bool is_cphy;
+ 	enum dpu_vsync_source =
+vsync_source;
+ };
+=20
+@@ -72,6 +74,8 @@ int dpu_encoder_get_vsync_count(str=
+uct drm_encoder *drm_enc);
+=20
+ bool dpu_encoder_is_widebus_enabled(const =
+struct drm_encoder *drm_enc);
+=20
++bool dpu_encoder_is_cphy(const struct =
+drm_encoder *drm_enc);
++
+ bool dpu_encoder_is_dsc_enabled(const struct =
+drm_encoder *drm_enc);
+=20
+ int dpu_encoder_get_crc_values_cnt(const struct=
+ drm_encoder *drm_enc);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index ba810f26e..e60ccde85 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
+c
+@@ -254,6 +254,21 @@ static void programmable_fetch_config(struct =
+dpu_encoder_phys *phys_enc,
+ 	spin_unlock_irqrestore(phys_enc->enc_spinlock=
+, lock_flags);
+ }
+=20
++/*
++ * On C-PHY the two links share a frequency but =
+not a phase: each receiver
++ * recovers its clock from its own stream, so =
+the phase between the two
++ * links is set by when each stream starts. Only=
+ the master may start its
++ * INTF timing engine then; the slave keeps the =
+split-display programming
++ * and derives its timing from the master.
++ */
++static bool dpu_encoder_phys_vid_single_start(
++		struct dpu_encoder_phys =
+*phys_enc)
++{
++	return phys_enc->split_role !=3D ENC_ROLE_SOLO &&
++	       dpu_encoder_is_cphy(phys_enc->parent) &&
++	       =
+phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO;
++}
++
+ static void =
+dpu_encoder_phys_vid_setup_timing_engine(
+ 		struct dpu_encoder_phys =
+*phys_enc)
+ {
+@@ -662,7 +677,9 @@ static void dpu_encoder_phys_vid_handle_p=
+ost_kickoff(
+ 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent)=
+,
+ 				    phys_enc->hw_intf->idx - INTF_0);
+ 		spin_lock_irqsave(phys_enc-=
+>enc_spinlock, lock_flags);
+-		phys_enc->hw_intf->ops.=
+enable_timing(phys_enc->hw_intf, 1);
++		if (!dpu_encoder_phys_vid_single_st=
+art(phys_enc) ||
++		    dpu_encoder_phys_vid_is_master(phys_enc))
++			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
+ 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+ 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
+ 	}
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/d=
+pu_kms.c
+index da3556eb6..f47c0a748 100644
+--- a/drivers/gpu/drm/msm/disp/d=
+pu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(struct drm_device =
+*dev,
+ 			info.h_tile_instance[info.num_of_h_tiles++] =3D other;
+=20
+ 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
++		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
+=20
+ 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
+ 		if (rc) {
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 3c9f01ed6..4b82f13bb 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -12,6 +12,11 @@ bool =
+msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
+ 	return !(host_flags & =
+MIPI_DSI_MODE_VIDEO);
+ }
+=20
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
++{
++	return msm_dsi_host_is_cphy(msm_dsi->host);
++}
++
+ struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
+ {
+ 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..ce993faf1 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -123,6 +123,7 @@ void =
+msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
+ void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
+ struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host =
+*host);
+ bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
+=20
+ /* dsi phy */
+ struct msm_dsi_phy;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..c4f2937a8 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_=
+host.c
+@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct =
+msm_dsi_host *msm_host,
+ 	       msm_host->cfg_hnd->minor >=3D minor);
+ }
+=20
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
++{
++	struct msm_dsi_host *msm_host =3D to_msm_dsi_host(host);
++
++	return msm_host->cphy_mode;
++}
++
+ bool msm_dsi_host_is_wide_bus_enabled(s=
+truct mipi_dsi_host *host)
+ {
+ 	struct msm_dsi_host *msm_host =3D =
+to_msm_dsi_host(host);
+diff --git a/drivers/gpu/drm/msm/msm_drv.h =
+b/drivers/gpu/drm/msm/msm_drv.h
+index eb4bbae85..257b73402 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state=
+, struct msm_dsi *msm_dsi
+ bool msm_dsi_is_cmd_mode(struct msm_dsi =
+*msm_dsi);
+ bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
+ bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
+ bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
+ struct drm_dsc_config =
+*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
+ const char =
+*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
+@@ -331,6 +332,10 @@ =
+static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+ }
++static inline bool msm_dsi_is_cphy(struct msm_dsi =
+*msm_dsi)
++{
++	return false;
++}
+ static inline bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+--=20
+2.47.3
+
 
