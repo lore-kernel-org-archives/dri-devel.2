@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561CA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E339606A334
 	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 12:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B+YuoI/P
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLvusNnf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53C9410F8FE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5085810E706;
 	Tue,  8 Dec 2026 12:42:16 +0000 (UTC)
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
- [209.85.218.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CA8610E511
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 12:41:53 +0000 (UTC)
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c5336a723adso98990866b.2
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 04:41:53 -0800 (PST)
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
+ [209.85.218.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9885F10F8FE
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 12:42:08 +0000 (UTC)
+Received: by mail-ej1-f49.google.com with SMTP id
+ a640c23a62f3a-c526cd606f0so504287566b.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 04:42:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796733712; x=1797338512; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796733727; x=1797338527; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gHiiSrkEhnQSpV9IaTv1vtM7tLYXaaBZHf+tMgfOFbY=;
- b=B+YuoI/P0IdHFVGhFfVa/udLZOXvvOHGag8psmkFXqyA+YL7NJEtjWdtNo5DusJHDU
- 5JDT6wxnVGpKRWX26a+iLa48APju+UHiLeSl/OANFvkfae3adm+5va2D+z7w0lu+6I8X
- wFTP5J/eMdZss0hprlUnigdPq9crJtbXN2rhUVOqk3GWQPRlI6NLSgtJrwJ4QJU4X3rO
- EpTRrfQO/hC56BBGH5cdL3AGwmT0fkRQLcg+Lhz8T8Az/Qntgmcura1kqY2YLvt+rC8Z
- VfZ4h4o4qH3qaUpXdtQt0du218U2am+7NHGAtTFiRTMTRyH8kN1TwO19CqovlqmFGu34
- 0+Cg==
+ bh=1z7RmYK1NjDMEO9+xJDI+w73bgLEkLKZ4jmIOyAvUDw=;
+ b=vLvusNnf+gHU8VHz01G+mUUSVQAUgOTFmkTlwWk5AipaxFnitHAJdhgzY5CZ9PMTjL
+ VMwjaHnpcgi+cJPj43TF/qDJGOyAqqR17vZ6pcJpSxz32f2wjEsh73oy06NPHOrlubt/
+ 7Msr1FTXyxLG+cRhs8ef6ousOel11bH53iIwkdvF/ILHVBkKDoCZAGDYjKA59wXCSp74
+ ChJYJAnX2MzH/8JKldNIpfUCZnui4YGZCKfzyZS/c6+eRr7BpXe6PjrvXObLb+/Fpofo
+ 83YWENI9XA4BtEyYOE6lcp7b5e/zoHI03EBCUHk3l82yEKjf75ck5HvyvK2hHNBtIe3Y
+ qoUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796733712; x=1797338512;
+ d=1e100.net; s=20260707; t=1796733727; x=1797338527;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gHiiSrkEhnQSpV9IaTv1vtM7tLYXaaBZHf+tMgfOFbY=;
- b=dapZ3bCILGQZbha0AjHRxhrtG3vmaxx33KL/Gwf2w/5RdOpgySqCZ9vXR0mmjRpJKY
- qzImnzGJpUaM/XKxhm/+HFMcC64FcTJKsX4rExwo3TJsTo+bldTSf8M74nDFSgz9Sb/i
- 2ZC/5VnBxfRjs1ixJavX5xM2ji2Ta2e6z82Sy+5MuCtZAhd1gC4gww/Wjj9GuP5jPrhF
- 8ucUKlI0YJNX9R20H2Q7LxQ3M+Q3kEzZ6qd4szwJ4eavDXj/tnR2nJq24idm3LqVeaxh
- NoFiD9OLShBdt32iE47g5/7LZopgZ7ZfU6rPvd63DK/YMLR0wd1yGA/5qbMiJHDLnCtv
- yaZA==
-X-Gm-Message-State: APuU4Z9qvTncJgEqEEMkQId8KjmfvK4zm4HQo7YdcwX1S2v5hqapscqH
- CxGRpTtbqkCVaOr74Ut+nmahtRlWsHcmm+fH4J4bJzEq4fdKqv2ozgGg
-X-Gm-Gg: AZFdTZdLRn2IDsBJsH65SNkIrqE6cQ+3gVKLk5xYUxpYnRzhcXY+TF6e8IR0rdaq6TL
- BiIOlOmYZjgH0F1Q1ys1tiSkEULDtmXKyTtPYFuahWo+uqpCNBW37eMbi1MAB4O5mQbnFN1LPaA
- T/ToLezW2vboDiBvFtqFcrRbhCCtqUYRmi7StFOA79eaqoZSNx+WTZ+fWlwGOy+ToHtfCbdljU+
- Y7vI1Ds30hST2rmhIBMBNc2cz+ad2/PRsenshjAe6f6x2X98k7jFE5cV9AWoi9fAsra45SCy3qo
- LcRbm6K0mOusUSpqvRGbndepmQs1a/OMGL6vDVXYDeYlaoPseGiSJSmuDKSew6/9hA3cb9Ft1zx
- SlQNhS2T/m9EbVVZWQ1adsDcv6sYpIitPsqWIGa1OY3kgyhVSwV/k9vpv2B2FxQJ2GhbF9hheXp
- Q9TGX8V+jHwoAQymKfOoFXVanKXBVQmSFZTp1jUOVK8mqK1tZfmZ9p7On0NnHiz9KQ6hkUIb2+A
- hYCzRimUOvy9FJhOwY6NxEVVpWqNz3yXFcTgJLzq8km133jP/Iyfz5AnZ8J3wtFLRoz7djFzP0t
- LItiutwaCvO5RxqUd6q6dLGfN7q57xRCv7ICZYunMIFoGnESBmGzljBqNQjc0twzkdmSHXU6Yvl
- OEZI89bKlmQ==
-X-Received: by 2002:a17:906:3b52:b0:c55:8c17:379f with SMTP id
- a640c23a62f3a-c558c173e0bmr47455266b.2.1796733711585; 
- Tue, 08 Dec 2026 04:41:51 -0800 (PST)
+ bh=1z7RmYK1NjDMEO9+xJDI+w73bgLEkLKZ4jmIOyAvUDw=;
+ b=1lv2xFu4jC03zAa5hKDGb/+xxghgAQrx4Ml3H3CGLzsImw6/6FbPuPDnsGijd3KcoW
+ OnzZYfzFkB6gPkh05cE/IYnWSDDW0ccso5Suqnq7/K1MYlFyknVSZcYxzme45wqKzdKC
+ lw+byFVW5xStQa1MG7pJRnbMzZMdjyKopNT8LGMNNHlp8Z1cZcOSfkHNmCr4T0NrlEwj
+ ajlAFWX+G0LlUgIDHpxF0JT+7yGxeuj26+eexwjyEI9HYltrG65immZskwORe5/2Y/P7
+ 3OwfNcwR59dNUzZ3LHwW9adf3TLjObdHly5mmgubMYBRBnJqzSLQzk6sOasEuA0GT4Pr
+ uf6Q==
+X-Gm-Message-State: APuU4Z9QkWAQxpky3UCHYHWZviiqt7e3mp+DBn/UjBLP/x8pEinzrtem
+ IxbdUXEJSKFpt6O+Us9VFpTdGeyqe+DVcBZ/nIdTixMuQ0rYr/q8mUep
+X-Gm-Gg: AZFdTZdkKR7ZFqOvewgjBDUVbu9Tp1tECcYWLEAUnks3RN4uyp3ybkKFgJwna4E7BNT
+ lm9o+nEAJs6YcxgJYM3rMrCO0cw88i8n6FIegXS6citpojigQj1NYUfw6UGnYRH4ha9rMuBpdJ6
+ tTWsfd9DZRaqyzN6aUrpoMwfzhwD+2DEqNXGApGdruMjTal2Kxm0OEshUMifgtNjmFNDEl7vI3s
+ ZPDgNtrSmdMpDe0fnf3KnFFNRSVo+cjxekWJKQgmCuLMC49E2bNcjZB2aScySPZVeraHfjKHQl3
+ KVgOLyqkWCcDB6eCpm9dkDqTh2TZZonUI1UF1GNrXAD2uOCM0M5knsMHs7hDTphKxkqlff+lbqg
+ Y23CUG06WJM7EDWCNTuPWBLQYBbTgGEGwOZahPn7gQ82KM5DMsUQcKD8wy6OI8QncMrC9XTjlss
+ En3eZxjC1JRMy7d1ZgZhqw70/yb3tPdAfMWaXqE5frMuXozd8PcURUBMoj/QlhBpytPuwtzDYqs
+ eezGOwvXsrbKcdpMQcc0J9UonlQzX8HxjBmOSRh7HzBQtfnMZYZt6UfPHtQF26nEn7Iqg4Dsvao
+ RmnHDkvopLzQXDIA6cdW5MC10x9J3GFaQqhgY7CltpgDHLjN2/P7l0HXbrs+BiYiKuitp5ZNKro
+ 0EBR4noC3fw==
+X-Received: by 2002:a17:906:8305:b0:c52:75bb:c86e with SMTP id
+ a640c23a62f3a-c5275bbd3e9mr547675566b.26.1796733726941; 
+ Tue, 08 Dec 2026 04:42:06 -0800 (PST)
 Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.41.50
+ a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.42.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 04:41:51 -0800 (PST)
+ Tue, 08 Dec 2026 04:42:06 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
@@ -74,10 +74,10 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v10 02/12] drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
- use MIPI DBI bus
-Date: Tue,  8 Dec 2026 14:41:31 +0200
-Message-ID: <20261208124141.181932-3-clamor95@gmail.com>
+Subject: [PATCH v10 11/12] dt-bindings: display: tegra: Document 8-bit CPU
+ parallel interface
+Date: Tue,  8 Dec 2026 14:41:40 +0200
+Message-ID: <20261208124141.181932-12-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208124141.181932-1-clamor95@gmail.com>
 References: <20261208124141.181932-1-clamor95@gmail.com>
@@ -103,130 +103,164 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Switch from a generic platform driver to a dedicated MIPI DBI Type B
-driver.
+Document 8-bit CPU parallel MIPI DBI Type B interface provided by
+Tegra20/30 SoCs display controller.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 32 ++++++++-----------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
+ 2 files changed, 123 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
 
-diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-index 83c2af1be9755..8c17132728807 100644
---- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-+++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-@@ -6,16 +6,14 @@
- #include <linux/gpio/consumer.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
--#include <linux/of_platform.h>
--#include <linux/platform_device.h>
--#include <linux/property.h>
-+#include <linux/of.h>
- #include <linux/regulator/consumer.h>
- 
- #include <video/mipi_display.h>
- 
- #include <drm/drm_mipi_dbi.h>
-+#include <drm/drm_mipi_dbi_bus.h>
- #include <drm/drm_modes.h>
--#include <drm/drm_of.h>
- #include <drm/drm_panel.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -25,7 +23,7 @@ static const struct regulator_bulk_data hitachi_tx10d07vm0baa_supplies[] = {
- 
- struct hitachi_tx10d07vm0baa {
- 	struct drm_panel panel;
--	struct mipi_dbi *dbi;
-+	struct mipi_dbi_device *dbidev;
- 
- 	struct regulator_bulk_data *supplies;
- 	struct gpio_desc *reset_gpio;
-@@ -40,9 +38,10 @@ static inline struct hitachi_tx10d07vm0baa *to_hitachi_tx10d07vm0baa(struct drm_
- ({ \
- 	const u8 d[] = { seq }; \
- 	struct drm_panel *panel = &(priv)->panel; \
-+	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
- 	struct device *dev = panel->dev; \
- 	int ret; \
--	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
-+	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
- 	if (ret) \
- 		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
- 	ret; \
-@@ -54,10 +53,6 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
- 	struct device *dev = panel->dev;
- 	int ret;
- 
--	priv->dbi = dev_get_drvdata(dev->parent);
--	if (!priv->dbi)
--		return -ENODEV;
--
- 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
- 
- 	ret = regulator_bulk_enable(ARRAY_SIZE(hitachi_tx10d07vm0baa_supplies), priv->supplies);
-@@ -73,7 +68,7 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
- 	usleep_range(10000, 11000);
- 
- 	return 0;
--};
-+}
- 
- static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
- {
-@@ -243,9 +238,9 @@ static const struct drm_panel_funcs hitachi_tx10d07vm0baa_panel_funcs = {
- 	.get_modes = hitachi_tx10d07vm0baa_get_modes,
- };
- 
--static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
-+static int hitachi_tx10d07vm0baa_probe(struct mipi_dbi_device *dbidev)
- {
--	struct device *dev = &pdev->dev;
-+	struct device *dev = &dbidev->dev;
- 	struct hitachi_tx10d07vm0baa *priv;
- 	int ret;
- 
-@@ -264,6 +259,9 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
- 				     "Failed to get reset gpio\n");
- 
-+	priv->dbidev = dbidev;
-+	mipi_dbi_set_drvdata(dbidev, priv);
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+new file mode 100644
+index 0000000000000..6a34202f80765
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+@@ -0,0 +1,108 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/tegra/nvidia,tegra20-dbi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	ret = drm_panel_of_backlight(&priv->panel);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-@@ -272,9 +270,7 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add panel\n");
++title: Nvidia Tegra Display Controller based MIPI DBI Type B interface
++
++maintainers:
++  - Svyatoslav Ryhel <clamor95@gmail.com>
++
++description: The display controller in Tegra20/30 SoCs features an
++  8-bit SPI interface that closely resembles the MIPI DBI Type B
++  protocol and is referred to as '8-bit CPU'. Each display controller
++  provides two such interfaces, which can be used to send MIPI DCS
++  commands to initialize and control the panel while image data is
++  transmitted via 16/18/24-line RGB.
++
++properties:
++  nvidia,interface:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Number of DBI interface used, 0 - primary, 1 - secondary. If
++      property is not set, primary will be used.
++    enum: [ 0, 1 ]
++
++  panel:
++    type: object
++    description: Node of supported panel driven by the bridge.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: Video port for RGB input.
++
++        properties:
++          endpoint:
++            $ref: /schemas/graph.yaml#/$defs/endpoint-base
++            unevaluatedProperties: false
++
++            properties:
++              bus-width:
++                enum: [ 16, 18, 24 ]
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Video port for DBI output (panel or connector).
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - panel
++  - ports
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dbi {
++        nvidia,interface = <0>;
++
++        panel {
++            compatible = "hit,tx10d07vm0baa";
++
++            reset-gpios = <&gpio 175 GPIO_ACTIVE_LOW>;
++
++            avci-supply = <&vcc_2v8_lcd>;
++            iovcc-supply = <&iovcc_1v8_lcd>;
++
++            backlight = <&backlight>;
++
++            port {
++                panel_input: endpoint {
++                    remote-endpoint = <&bridge_output>;
++                };
++            };
++        };
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                bridge_input: endpoint {
++                    remote-endpoint = <&dpi_output>;
++                    bus-width = <24>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                bridge_output: endpoint {
++                    remote-endpoint = <&panel_input>;
++                };
++            };
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+index 69be95afd5627..a014bf0dd508d 100644
+--- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+@@ -76,6 +76,9 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     description: A list of phandles of outputs that this display controller can drive.
  
--	platform_set_drvdata(pdev, priv);
--
--	return 0;
-+	return devm_mipi_dbi_attach(dev, dbidev);
- }
++  dbi:
++    $ref: /schemas/display/tegra/nvidia,tegra20-dbi.yaml#
++
+   rgb:
+     type: object
  
- static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
-@@ -283,14 +279,14 @@ static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, hitachi_tx10d07vm0baa_of_match);
+@@ -155,6 +158,18 @@ allOf:
+             - const: wind
+             - const: wint
  
--static struct platform_driver hitachi_tx10d07vm0baa_driver = {
-+static struct mipi_dbi_driver hitachi_tx10d07vm0baa_driver = {
- 	.driver = {
- 		.name = "panel-hitachi-tx10d07vm0baa",
- 		.of_match_table = hitachi_tx10d07vm0baa_of_match,
- 	},
- 	.probe = hitachi_tx10d07vm0baa_probe,
- };
--module_platform_driver(hitachi_tx10d07vm0baa_driver);
-+module_mipi_dbi_driver(hitachi_tx10d07vm0baa_driver);
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - nvidia,tegra114-dc
++              - nvidia,tegra124-dc
++              - nvidia,tegra210-dc
++    then:
++      properties:
++        dbi: false
++
+ additionalProperties: false
  
- MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
- MODULE_DESCRIPTION("HITACHI TX10D07VM0BAA MIPI DBI Type B panel driver");
+ required:
 -- 
 2.53.0
 
