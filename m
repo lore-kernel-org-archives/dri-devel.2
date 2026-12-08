@@ -2,81 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339D0606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99515606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHF6L9jt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q8sJZ1UB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6767610E7BC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7012E10E80F;
 	Tue,  8 Dec 2026 19:21:39 +0000 (UTC)
-Received: from mail-ej2-f8.google.com (mail-ej2-f8.google.com [74.125.228.136])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61D0910FD9D
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 18:38:47 +0000 (UTC)
-Received: by mail-ej2-f8.google.com with SMTP id
- a640c23a62f3a-c5248dd785eso2142866b.0
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 10:38:47 -0800 (PST)
+Received: from mail-ej2-f3.google.com (mail-ej2-f3.google.com [74.125.228.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F32F610E0F6
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 17:33:24 +0000 (UTC)
+Received: by mail-ej2-f3.google.com with SMTP id
+ a640c23a62f3a-c5270391b33so159553266b.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 09:33:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796755125; x=1797359925; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796751203; x=1797356003; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=rWiXt4P4h3ldIixR2EXntobnkCWxeMj0Ftd2ont09N0=;
- b=HHF6L9jtR5yELyndPHUFHGBOjYPLecRJJ9HOpJn8V7foq1A8TmlD7m9/9smfhZDMeF
- FNhlW2+wUE2cOT/Gw80EUVY2FC2kbt7ry8ZNKuie+yv5l2MwCUP9oNOlHOtLsg0MopU4
- SnRdTM4JWxBzXxfSjr8m99FENMCrQ/BqwIFuZTiFoyETI+YZIPQ3vMpArl1K8/XGJ3kP
- EgrZGChAAtoZkXkJMQ2dlqmQEfOM+zU5pdyCWb+qBosITTKCEM/FBASdB4K7p8Ooc2/n
- 7zrQCa11Mfm9cb2LBMce+Tedt0c2hSwKBJZLIMT68lsCV1tl8JqvvT8sGHJ7doSjHSZA
- ZzzQ==
+ bh=snmgAm69KgBNn3Q/wSerWtgjpTIjnarY5eAdtBy6T/A=;
+ b=q8sJZ1UB/YwhU7XYVs+XNGrDIRg/JT0b4gnNd0Wtc+e/SqAJgqwYPy0ibGmm7cLHER
+ iMhL2/D7vAVayrXRb+5flcO49Crq+UV/i/5R6fcyVgP4//Wd8YpBbR2pW5bh0KOJdwQK
+ YIzOhUaomnyv+NxgKslR/5tvR8TAJEozTrkuQbtcrL2RYjcFiMSfqJLc893bmOvsf7Dl
+ Dk1awd1CDTVH56BsqaCmY3Z9tTi+8d3b6LkYymn6aLrTy8PN3sPLkDoWpuk5A+riVd3W
+ oxaZ8lEfOr2gYisC095F5wVofWlg6KdMdBiNUMT4+JljilDyyaaBI6MCLislR0PEqY3p
+ Zmww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796755125; x=1797359925;
+ d=1e100.net; s=20260707; t=1796751203; x=1797356003;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=rWiXt4P4h3ldIixR2EXntobnkCWxeMj0Ftd2ont09N0=;
- b=rrbzasGDvvnf+yXRL058z/EOUE0Hl7LmfujBebdk0jNRhKmDEkBreo0aDyYTkfKeDL
- Ar6rJBVJuQqKYQFSVbBkbSe7m1b9ZfgvpeEjd6zZhTk0rnFo4WrXRTupdiUfv+nU/a+W
- SIXQaluJabHs1ON0/ojuIugbg0+PbIgUj0YeVaHWUMOS7GmOtVHtVnEQDYZ36paM10uO
- 8Hf7dvWuPVccus+YSatyvy9lF6AyEm5YNQLgt5pX7TOv7OgR8hOgaetyh6FLBNvB/4BH
- 5Bx2c87UgcE/bMGwYd+s5nsg02M1Skhcs57EqWn/+OAJHKyCmwPqJyuFBukvfSosZJRv
- xTIA==
+ bh=snmgAm69KgBNn3Q/wSerWtgjpTIjnarY5eAdtBy6T/A=;
+ b=TvK3mcuFq2DrNb4HHyzv7/hvzhxixXILR4nKMELMdRy1MxeHph+ndOhr9pvMnlmtDB
+ YO+3jEtyyHAN9V7v/xaLp87GYugRELarZNnjHLmxnqK+c4Q4Gz6IBZzqWNwI6Dyda6qQ
+ n1dJOm9UJDBlxecSdipdzb+gw/zpEVHnRVFUf25eiZ1BLQGQxeO/QsfWwpQcEKOIDNUW
+ 9SEaAef4lNYCHTOqJrXIjWarMWWpH3MHaLqUZFFIIaZhsD5Gw8UwKJd+MRLOkSugjCTs
+ dJ0yLVEXn0JuPXDVVoRo4cpY0jYTuistoJkzVu9DMV3/QFIOCAUxNmacdNgGlLykKceQ
+ bHYw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFBZBgRnC+VIpv0xgRlULoUVzA0NCl/Pz/ITE9FQ2Ct8SpraKbyyqE4xfBQ3S19yy6Lzg5atmnq4XE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8Z69PHcxcsc1doD8VoaQq8KxcXn0c2R0nsCuTPPVBqv4p3X3ba
- U7FPoY1lnL9jYiLRzBE66L7MAj8LvaMvRsFKirIROviO0KCqbTJIks/X
-X-Gm-Gg: AZFdTZeIIFPto2YHXZKNE8Yt3XGMZPsvh1C980FTx7bVDaoRiE3gaEcrrlTIwPTizSE
- rtr6PuZO9pwP3euPzms823a0gCmsg4UmxFotcCyPhWN/SQNc3ZWqy/LVgQaJ+xFGLUdsf7KnE+r
- C6wCInbZCRW9VcYDe79/vG9QbZNrfHjdtkS16KV5LuoMSKL1bGKJDy4JDAZGPyzLaQf4hFEzXkk
- wx1QK3zIME0bbdZDh7qYedaCK8TKSez0wRBf7c5dmpy3XE3Jb83njFR8arW7u2nsKgd7K8b5NM9
- BJN+y4gZIFZBql6af0GA4Acj9MHE84ZoT3eIfVqmI0XfKiiIL1okwKRLGGv9qN46yctHEoqWt7I
- sKGcxxqFPikgerhwHzR/cq9qf6HFH242fkRvUUMYS2bEuEBS+fVEMwhW4KlCRmtheLoaVqGCYL7
- 9kWav1+WhfM2ZjII+/tM1dIpoxK8KiDTpinoKvvCJvrw2cFX3A0ZA2LYwlQ6sp9A3dU3bHU6NuX
- x6VYl+4xEwOSlJ4QsDW9GnrboTsXreMi06VKDBUXAkgAZWP9xVLyOZBsZCEaryCGZw/NhXaf9eR
- Ce6jwGzT29ATlAQe7OgyhFMKwRANWVhpBqn/l4l8cKBEhQrkOchyiqOJpQMmwQQ9n9aPTQimSRk
- nWoxBHZzXB0xN+v7Jsq6GVaNQaA==
-X-Received: by 2002:a17:906:b791:b0:c55:7e1e:c956 with SMTP id
- a640c23a62f3a-c559648d196mr21700266b.23.1796755125195; 
- Tue, 08 Dec 2026 10:38:45 -0800 (PST)
+ AL+hErEP0Tlb3CO69WYfJnSpIH9iSqM9sZYJjxveJpHflgorlbQDhunJ4vuk0iWRUEmB7BlVTQf5SuPveCI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8khczHHG6XD5DxRD8DbOp/Hq4ygPpT3XWHIc08IgCb+O+fMEIY
+ 0ynWoXwCFqYzY+rqaCVzDg88JLN+Mc6Wm7y2M3+nJM47h0np6gkF213n
+X-Gm-Gg: AZFdTZfhq3o/PW0juHcHpCBVGLGqbn69ghl65SmlKdn5xwOiFvO3E5CjhpoxkCIqKRL
+ rygRH2u5ViwxXA/Il9u/wS01KrQzfiySqE2tftzfPJnjmOkaQH5rwLhjAPGD+Px6jbrkMqSHwkm
+ sPQMrbmF1iwkp4E3OEqQ0L8fI9O4vKJhvsKpxGaXblKYSg9JyZE15dk0O5QqXMhVcse8N3D5HUC
+ y6AefPWItfw2ilgkfw8irYq/5kAXNsgohtVXoP55VIcb/2HCtF3V8OWXJLDSMhX6R9GkJhFQKjN
+ /MuBOkujTGL6x/ocFk+0eDqyP+/zEg9SlHeEnjbhTb2JPbxgrI9MtBPYx8bncx3UsSf+hUgjdnC
+ +tFZfDyCJNn78OZvKM7ftOtAPs8KjEVlDk77T9SFlJYHYNlukZysXb1em3c10sfJR0FFFi1/EK0
+ id0Yfp6rsNmTiO8UOsyHiBh7UKnuzf6+huWH5SoMAtJ/BwVVyemT9BUMhEc/X0zRAR+/3AS6+NI
+ xomILTBmQWz3L/VqVBvNnurcleppVZosq713AA0fJ9u11GGXBOUqp16dFjQD3aJLThDV0FnChbw
+ ieRemOF2kjlvCKYTh7Yo3Xap8XLRVqpkmQfeMrTN+5JhuQdK+W7dRj2LBvMezI4rwf38Sy0gfyF
+ ubjU+3CIojHFbFCtVzox8sb/upg==
+X-Received: by 2002:a17:906:ef0b:b0:c51:e6ed:9e0c with SMTP id
+ a640c23a62f3a-c5595f7b1b8mr24267866b.12.1796751203185; 
+ Tue, 08 Dec 2026 09:33:23 -0800 (PST)
 Received: from zhongyuan-p1.home
  (2a02-a46e-9226-0-9e29-88a5-c0df-31d6.fixed6.kpn.net.
  [2a02:a46e:9226:0:9e29:88a5:c0df:31d6])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597c51eb9sm1182866b.62.2026.12.08.10.38.44
+ a640c23a62f3a-c55924f4586sm19293866b.19.2026.12.08.09.33.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 10:38:44 -0800 (PST)
+ Tue, 08 Dec 2026 09:33:22 -0800 (PST)
 From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-To: xz.ca.cn@gmail.com
-Cc: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] drm/msm/dpu: various dpu resource
- allocation/release mismatch fix
-Date: Tue,  8 Dec 2026 19:36:45 +0100
-Message-ID: <20261208183645.15030-1-zhongyuan026@gmail.com>
+To: beat@softbase.tech
+Cc: abhinav.kumar@linux.dev, airlied@gmail.com,
+ dri-devel@lists.freedesktop.org, federico@izzo.pro,
+ freedreno@lists.freedesktop.org, jesszhan0024@gmail.com,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ lumag@kernel.org, marijn.suijten@somainline.org,
+ robin.clark@oss.qualcomm.com, sean@poorly.run, simona@ffwll.ch
+Subject: Re: [PATCH v2 0/2] drm/msm: fix CTL/LM swap on color management
+ changes
+Date: Tue,  8 Dec 2026 18:33:08 +0100
+Message-ID: <20261208173308.4150270-1-zhongyuan026@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261026-msm-dpu-res-clean-v2-0-3d864435186e@gmail.com>
-References: <20261026-msm-dpu-res-clean-v2-0-3d864435186e@gmail.com>
+In-Reply-To: <20261101122943.8155-1-beat@softbase.tech>
+References: <20261101122943.8155-1-beat@softbase.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -100,35 +101,38 @@ X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 26, 2026 at 05:25:41PM -0300, Xi Zhang wrote:
-> This series fixes various resource de-allocation issues in DPU
-> resource cleanup code. Aim is more reliable mode set, in particular
-> when multiple displays/encoders are connected, to avoid blue screen
-> or snowy dsc displays.
+On Sun, Nov 01, 2026 at 01:26:56PM +0100, Beat M. Liechti wrote:
+> Closing the lid of an X1E laptop under GNOME with an external display
+> attached moves the still active external CRTC to other CTL/LM blocks
+> without a modeset, which ends in SMMU faults and a hung display
+> pipeline.
 
-Hi Xi,
+Hi Beat,
 
-I hit the blue screen case on SM8550 too (Xiaomi 13 Ultra, out-of-tree
-board support: command mode DSI panel with DSC on CTL_0/LM_0/LM_1, DP
-over USB-C on CTL_1/LM_2/LM_3), and tested patches 1-4 and 6 on
-next-20261207. I left out 5/6 because my tree already carries Beat
-Liechti's "drm/msm: fix CTL/LM swap on color management changes" v2,
-which touches the same check.
+I ran into the same bug on SM8550 (Xiaomi 13 Ultra, out-of-tree board
+support: DSI command-mode panel with DSC, plus DP over USB-C) with
+KWin 6.
 
-Reproducer: one compositor commit (KWin) that switches the panel off
-and changes the DP mode, so DP moves onto CTL_0/LM_0/LM_1, then a
-second one that switches the panel back on while changing the DP mode
-again.
+On the first login after boot, the session's first commit disables
+the DSI CRTC and sets GAMMA_LUT/CTM on the DP CRTC. DPU tracepoints
+showed DP being reserved again on the freed LM0/LM1 and CTL0 (it was
+on LM2/CTL1), with no encoder disable or enable. The hardware kept
+scanning out through CTL1 from the login screen's framebuffer, which
+had already been freed. The display SMMU then faulted at the refresh
+rate and the monitor stayed black or showed garbage until the next
+DP modeset.
 
-- Without the series: the monitor turns blue and every frame ends in a
-  vblank timeout (29 to 47 after the first commit, 79 to 95 after the
-  second, in two runs). Patches 1-8 of Dmitry's "drm/msm: fix SMMU
-  fault dumps" v5 alone do not change that.
-- With the series: no vblank timeouts and no DPU errors, both outputs
-  show a picture. 10 DPMS off/on cycles of the panel afterwards: no
-  errors, and the panel image is clean (no DSC corruption).
+With both patches applied on top of v7.4-rc6:
 
-Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DSC, DP
+- first login after boot: 3 out of 3 good, no SMMU faults (6 out of
+  6 bad without the series);
+- switching the colour profile on both outputs, Night Light on and
+  off, DP output off and on, and DPMS off and on 10 times: no faults
+  and no rejected atomic commits.
+
+I'm happy to run the same tests again on v3.
+
+Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DP
 
 Thanks,
 Zhongyuan
