@@ -2,78 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BB7606A33A
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:03:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B2E606A336
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fGYWu8ag;
-	dkim=fail reason="signature verification failed" header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=8IFqXgJp
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 387F610F7B5;
-	Tue,  8 Dec 2026 14:03:02 +0000 (UTC)
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de
- [85.215.255.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF9AE10F7B5
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:02:55 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796738559; cv=none;
- d=strato.com; s=strato-dkim-0002;
- b=i9RCEZPjH/ocFU0BrLWDb4WfRSknjZsJu1oYVJlWoBynooHPLt6HNbhLvZlz/raD6O
- p+E1cLHw2PJlEQU+VZQyUdtXaDKraT02j1JJdnc6+jQs8apt4Q9QJ/SjgLU1V/jNTUac
- psETJCPjR7+lDMVBXoxxR+/uZPGDY8dIFDUfIiFCnG+OohcqaxYG3N9XQr8FFFvF39WD
- JyZrr8CLrHaNKOW1Fnyia59AcW/K2058+f6AEyp64OXDngzEb9wI6a4L55L6Cm2NBRQo
- UyU4Xr7mtoCdgAGw1wIXS6mpOkAQVLyu5zx4W+zNqjn4f8LvJWtpro84UQW3Zc99WUyu
- Bi/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
- s=strato-dkim-0002; d=strato.com;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
- b=hZlMAxBbc2F4DxbarIgdGHGoFO0ZjYtTNJTjygqkKX5kPPUaEyKD6CeYhcnDNpCnp8
- g67NUsLbCTpvXd805C5mY1u6Qdi7eQjL3HbX7Mqahg16k/aEYlVGrG3/S34fQfKahriN
- WaWka14f7WSTRPTAg/aE9vo90IJM9fzEU0N6ZaVp8fXakSdYr3MQn6Yh6DVQRyHyb4v3
- HsnPLK/1HSXCgBJmRvICbIqPeJ/S3qbhfyewIVHS4c5mejZrhdxPz5RRc+DLoDT0N55C
- D0ew2KVrky2KAqHmXtvVlxvh8ohAZl5eBGXiZDDvhz7hNav4m/ZvoNRZibMfGE0pmTGQ
- QHsA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
- s=strato-dkim-0002; d=goldelico.com;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
- b=fGYWu8agc4TI+Ni9jcwG6HdHa7cfmHSmFmM/cEnI30UmAHQKUcVPbz2ls1BjGnV4ss
- /LUJZyDqwgmfZzIjpW9bVhHihnAEF36pEKW+C2g/HpAImlUPKJ/+xuJx+kFHnYs6JGhl
- 4KplQxQ+tRrK5eA+9ZJVw8PkFoiP+oRisMiQQ9bBN7iV1jh0dP6TlqrDSUTQQULB7u41
- xHqT3NM1CO51BPKYdnB2Xx8ibyMGj7IlRGqjZOjrRI14Z/b4pA5x5di+q90EkWqq7UkQ
- LDiu9rTbjeLmfEaVZmlYXhalsyiO3dXZseOI+2lAAX2l1+ggkj4M7j8JWzUbHx3PT03R
- riKw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796738559;
- s=strato-dkim-0003; d=goldelico.com;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
- b=8IFqXgJpgxmgPhbClzwp4+cL6GGYy+Rz/MY5oiz7emnynEClWFmTvv/FBA7nTCX2iE
- Nuf+JTjy1ZT940odtRDg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
-Received: from iMac.fritz.box by smtp.strato.de (RZmta 55.6.3 AUTH)
- with ESMTPSA id Qb56a22B8E2c3O9
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Tue, 8 Dec 2026 15:02:38 +0100 (CET)
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-To: Paul Cercueil <paul@crapouillou.net>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org,
- letux-kernel@openphoenux.org, "H. Nikolaus Schaller" <hns@goldelico.com>
-Subject: [PATCH] drm/ingenic: Initialize connector polling helpers
-Date: Tue,  8 Dec 2026 15:02:37 +0100
-Message-ID: <f3c6133246f6889bb186dec980ff8497d4c79f41.1796738557.git.hns@goldelico.com>
-X-Mailer: git-send-email 2.56.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id D73D910E730;
+	Tue,  8 Dec 2026 14:09:26 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C60910E730
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:09:20 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id BDC061A19CC;
+ Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 7F87860259;
+ Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 2C2DB11EA162F; Tue, 08 Dec 2026 15:09:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796738956; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
+ b=OHWjSNowat/eWJB4CfodKed7of4Xk/fKFOUuOAzYCz4xxcDhulOy0jE5JwL3xPl6ZmBvFB
+ 2IlfUGtxQB+yaO4QTmTkWuoxpDv22fIhB3ItwNvTsNRQQ0DELjawrRZZJditNiiWrlZ1Ml
+ mvTp5gm8MQR6B83nZYRIgCS90zEazLfwhz08SDxZU37sYvczLVNYcVrrOJdzCExA09aYDT
+ FgVxeJ5wED8oYFpNcgBfGbKabo2FDgZB6Lc5XOkHP8dIHaMa7xCGY9ICA9du7DKIbxh1Mw
+ amj8UHWVw3zqEAxbytsXSEpMO06VtPqGZaNIGV3idiVXk3AVobJZ/4LvX1uV9g==
+Message-ID: <53f7775e-0cf7-4352-b3aa-97dad3b694bd@bootlin.com>
+Date: Tue, 8 Dec 2026 15:09:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 00/43] VKMS: Introduce multiple configFS attributes
+To: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com,
+ Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>,
+ Harry Wentland <harry.wentland@amd.com>,
+ Lucas De Marchi <demarchi@kernel.org>,
+ =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Nick Desaulniers <ndesaulniers@google.com>,
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
+ victoria@system76.com, thomas.petazzoni@bootlin.com,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+ =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,60 +74,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DW HDMI bridge reports hotplug changes through the DRM HPD
-helper. Without polling helper initialization, the helper returns
-without updating connector status.
 
-Initialize the polling infrastructure before registering the DRM
-device and clean it up on registration failure and unbind. This
-also enables polling for connectors that explicitly request it.
 
-Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
----
- drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Le 26/11/2026 à 12:28, Louis Chauvet a écrit :
+> VKMS have a wide range of options. The aim of this series is to introduce
+> many configfs attribute so VKMS can be used to test a wide range of
+> configurations.
+> 
+> PATCH 1-3 fix display and locking of the configfs attributes
+> PATCH 4-9 expose human readable strings from drm core
+> PATCH 10 is a fix for the default rotation value
+> PATCH 11 is ABI documentation
+> PATCH 12 introduce reference counting for vkms_config
+> PATCH 13 add a KUnit test for the device lifecycle
+> PATCH 14 added some error checks in plane configuration
+> PATCH 15 cleanup in plane_release
+> PATCH 16-17 change the display in configfs to be more readable
+> PATCH 18,19 plane name
+> PATCH 20,21 plane rotation
+> PATCH 22,23 plane color encoding
+> PATCH 24,25 plane color range
+> PATCH 26,27 plane format
+> PATCH 28 properly use zpos
+> PATCH 29,30 plane zpos
+> PATCH 31 back pointer to connector
+> PATCH 32,33 connector type
+> PATCH 34 preparation in connector initialization
+> PATCH 35,36 connector supported colorspace
+> PATCH 37,38 connector EDID
+> PATCH 39-41 dynamic connectors
+> PATCH 42,43 PATH property
+> 
+> PS: Each pair of config/configfs patch are independant. I could
+> technically create ≈10 different series, but there will be a lot of
+> (trivial) conflicts between them. I will be happy to reordoer, split and
+> partially apply this series to help the review process.
+> 
+> PS2: I am currently cleaning the IGT test series to validate all that,
+> it will be submitted separately.
+> 
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
-diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-index b222e7f50e429..2f82c2f45e8fe 100644
---- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-+++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-@@ -1427,16 +1427,20 @@ static int ingenic_drm_bind(struct device *dev, bool has_components)
- 	if (ret)
- 		goto err_clk_notifier_unregister;
- 
-+	drm_kms_helper_poll_init(drm);
-+
- 	ret = drm_dev_register(drm, 0);
- 	if (ret) {
- 		dev_err(dev, "Failed to register DRM driver\n");
--		goto err_clk_notifier_unregister;
-+		goto err_poll_fini;
- 	}
- 
- 	drm_client_setup(drm, NULL);
- 
- 	return 0;
- 
-+err_poll_fini:
-+	drm_kms_helper_poll_fini(drm);
- err_clk_notifier_unregister:
- 	clk_notifier_unregister(parent_clk, &priv->clock_nb);
- err_devclk_disable:
-@@ -1459,6 +1463,7 @@ static void ingenic_drm_unbind(struct device *dev)
- 	struct ingenic_drm *priv = dev_get_drvdata(dev);
- 	struct clk *parent_clk = clk_get_parent(priv->pix_clk);
- 
-+	drm_kms_helper_poll_fini(&priv->drm);
- 	drm_dev_unregister(&priv->drm);
- 	drm_atomic_helper_shutdown(&priv->drm);
- 
--- 
-2.56.0
+To reduce the size of the series, I applied trivial patches and I will 
+split the series in two for the next iterations: fixing race conditions 
+then introducing new configfs.
 
+Applied:
+Documentation: ABI: vkms: Add current VKMS ABI documentation
+drm/vkms: Reset config->dev when the device creation fails
+drm/vkms: Add error handling in plane config creation
+drm/vkms: Simplify plane_release code
+drm/vkms: Explicitly display plane type
+drm/vkms: Use enabled/disabled instead of 1/0 for debug
+
+Thanks,
+Louis Chauvet
