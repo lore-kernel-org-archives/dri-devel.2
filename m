@@ -2,115 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6807606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B781606A681
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISG4m4H/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX2nBxk1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E14510FB84;
-	Tue,  8 Dec 2026 15:28:18 +0000 (UTC)
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com
- [209.85.167.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA05510FB73
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:20:33 +0000 (UTC)
-Received: by mail-lf1-f41.google.com with SMTP id
- 2adb3069b0e04-5c39b7b65c3so224681e87.3
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 07:20:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796743232; cv=none;
- d=google.com; s=arc-20260327;
- b=Jk6DNhi9LgnshL+PxiF0g8DifBErK9Rqn9H1VI4iq4k8iWg8ZmXSHeFUA9PaUJXpdI
- 10WdyUWrRCP585VS3LLAKNpLE+1eK6vijHgRYwkQS7mN8I0kxGxJFjtJPLWBqs931SIk
- vytxjMVLAnqV5FZIkKjIFadldpSzqYFITmkSdPayR2L1zmkD6RHPOIDLOeCtyF4ODVDl
- s4YdKc+rV0HNR5k94t42JIczzvDoCAD4flp3c8Z1N9QNwst14KQTI6iK0BPPBX8zCyTo
- LbLaHdszlazNGjtX7MQnzWDcIXWMWkr9XTfhovbjq15qcclp/aio3gckHOuWV0rk5UTi
- ntzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
- fh=P73z44f4U5f7duLC6Cs7lg05k2K4uCkEd4LolExiNVk=;
- b=Xxt7zkjpH6wDGmlYCQYTlM2owAUagqb9zqer7px2nG24QO/pLKP5NndGgZGPZDGXqj
- sfOxyZ8gZ7cd9VyBXrUNtIkDwtk209iOiN9qjyNsz6tTvWA0saFFBVWQVIcb5EXa8snh
- Tpsmv1oIBCPwo6dIEsYmZnScDYCbOkbeDWMfPKcenx9NewfbbC5aH4ncMV5MLizvHfTa
- JRT6oY5Tgzzmb+aa7uWox6NC51CqruE5ta2+/Kbe/8hhsPTAy6kYnxN/yjYAaOPyG/Jy
- ui9y6obWKxYySs5bh5e/yHjF3+feFyvWvvV6h6VaTQ9u2jny2gL+LO+DRQTDUdSG6b+O
- pNEg==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796743232; x=1797348032; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
- b=ISG4m4H/2KIEy5m9j128VmDD/n27ul8z04WFDXLHaVApUZK3iDfbB/mzcCsAs79knE
- mcVZI5hc8D2nqBKiqcH8FX9HrPSmxwGtJcrTrvpelToNp3mcvtIBZmQ4z/BstQA1DmMr
- OAs1r71xtPAive3Em8cYGvWaV4ieCDODkHgwbZNh0duPqGVmNc0+D3YIGxQSyrz3vupU
- /n4U4iJhYI4Na+Hi4sZQc2kJPanRQEL9mEgW7BUXmYcOQcKp19M4pNCNOCBCUdehC4Pz
- eNMEYaKAo2/fTVaryH3CHT4Et6o4Ua8HjAfSHCOnzURItAyxVioN0csgKXGvJy9Ec15D
- swYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796743232; x=1797348032;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UIsw8jLJswfrm3zaEABZLE7MPNm2iu579KQzCrZ/yTM=;
- b=i939NADfh+OURcJFeJsxcTcz7N8jGPpVlZC6AoOC9JJPcF0CWvOsCzqBO2PdJV0Zgi
- eYUlIqG4lNN9jO23cF+auUdyrBv8o3/HVNtiMGSLyrT5dN+RdRmEQv6H09aY+uVLB8f7
- KgB2dxWvzFr+LDtZSgIT9oBD/Epw91qTnPI3PXsRUKeaMznvykRd9VC2eowi4Iqtq4gs
- cMvrQKVazKH9sHZDsJwEZF9Hn9+E0pDN468oj32V0Ybf7lofzqisJm4jEoE75psjKTLq
- +0pNFOzcD1QcPjigC9ae+6fBwiDVhMHOK3mgmDXbi0Woo+iJwlDGn8I2sMhm9aBKDzPq
- flHw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFVLB7H5Uk6RTA4NvLBQ+PE1f2WJuhYYPCiJe6N5uEx3XI+1/6Iy47RxkSL60eNtKa797z7Y1qv5RY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGHuMYXnLLI47o+gkW/Ue+A0TEAoq/XDm1PIAdppw0u5VLw0ncH
- EAPzjT4fLBwNvF4et2Ti+8dn3fB7g4K1Jdbbdg+yEmrREn6oegTuqydcOSDP3/Vw/8FM4zXcjhu
- LN2sw3yvC5fX086MUkilxCXM0iVz7co4=
-X-Gm-Gg: AZFdTZdx8Dc/cPwdFPqOxz8/BcSDefW6J1Dd3/UDIGfHppJ2MA+2rLP39qd+mdywxSH
- B/RHjQDWxGVvqWPy84DcKi1hHvg8TkV/nWGERuiwcP/jala9bhHeyyQGlwHuKR1d8wxQTfrCOit
- TXgHiV5KqcYH9tgarDiJkDIwtmmtkMP2Q9XuchVe8k9nBtDoiqg13KUcMFTlFN2JuoARlAKGstJ
- 5pNUOy3W+5AsbBX37h46JwtERzQj7Nv+KnOXO0dbkITBO0tQUWguWzsXah99LdUlOpqS9MyJZB7
- 4+C6Q1b9M9VO3+nZcB+SAZE+o53r6SbDvJ59gbGHDKL+jSoSF/UVN9i1RM3cPKrsZlP+wFrlTu/
- IFosdpPLY++e5k2AFrblMmcxqNfw7lW2pq7QY7IttrSrKm58JoeK8xyAJruY5+1t2eFiU2xEVOh
- 5B0m32VzBhC/sVPAUll/GgllgLHIg4Z03vdEjN9tFAtHogd+360z9xiK5PBGUSELk2oDXB/v2Vm
- cXKR1FGLXnw8mlEgKKlziU318/R2WCYZkVoNbDDqDTjq4989zM7IEmx8iDWVDccGf8usuk=
-X-Received: by 2002:a05:6512:2312:b0:5c3:a067:567e with SMTP id
- 2adb3069b0e04-5c3a0675909mr2000439e87.5.1796743231849; Tue, 08 Dec 2026
- 07:20:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94A0410FB8B;
+	Tue,  8 Dec 2026 15:31:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D434A10E72C;
+ Tue,  8 Dec 2026 15:31:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9F5CE43968;
+ Tue,  8 Dec 2026 15:31:51 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796743911;
+ b=o8b7yEh730rW+RWrX9NA3P6vpJMqUVt5m2NhEokj1mPvzLiFb/UjUukxCVvpqWeJQ38Y
+ jhU4+Tc9OK7E7cNWmeG3gcFcd1K5/Y3XJV6u1WOQa54ioIxcfBxqF0R8bOo9aYVozGZK0
+ SmpOG1UGcldH/rfPp2Y0MgK66H6MJcNUS3/R8N/ElXV3MHh/ds4/9Qsj898DFzm3UwQ1K
+ lFhi0NDyiQ03/eHxVpvpm4AQm8L4ZMvubILAEkCf7R5Z+yuhNN/qQ5PNQfZk1Jir3U/hL
+ +uZ06nX2Lozi/J7/Om0Mqjn72wgjPop37uVqKUO7SgRkHDSprVuhdtFUKPhRw6T1ScQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796743911;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=fpCRdzNFKLDHSHu/v1VZ+3QMJMcrceDXteCVvWQx+BI=;
+ b=llqjgv+zQ/jxCdp/2sB1q4Cjjc/tU32y6AMg/WftnXBv9Iqti9WgnX2RCBabpz9MbSFH
+ y+Y09sptKYKQiIX3wNz0q1tqmOsd4BpYrlvdibPcNs1hrwM19uXBkujAVD7bfeZFUbBRV
+ 8jR4LUChob5YSvsqjY0yZcS2/G4FvMB+oPbP/frwNjnfTGSmRsdo3NalzI9dxHYlACM3H
+ V+XfMwvY3jpH1n3G8coMCUt2lk4IeqQf9ZrjjVRQ98mduwauUcuOv0BA/N8o3/9qJqWfZ
+ Kub83ywJm5lc4Tiwg6KFJnPtGnpcdkp0/cq+vazN9z5fSHLGc/EbHw2vBmeQ1my8McA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0B24B1F00936;
+ Tue,  8 Dec 2026 15:31:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796743911;
+ bh=fpCRdzNFKLDHSHu/v1VZ+3QMJMcrceDXteCVvWQx+BI=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=OX2nBxk1Ej+h8oyHjvByPn/5dlLYQtOx01ovrWdq8zXAA2pPLBVlLxgbap9TFVQjt
+ DOt6iKphSyV7I5k7dR5Gj4fezfga7qJkA2WYuQbwTwYftX5fwVLRrcND+uYKKWK2SY
+ Zx+8pFKkPdgC2XtvymE98tWcsuyEAkAlgQFZNYDglvb107ftjuGBFsR9Q00g8bc+F4
+ WWzkgAeY+fWZ/yfzD+g1Z6O9ZnY9RPpFWlx4FO+f7LD5fTmLJsEZfJiToyTLJHm72I
+ CXCrFhOz8bG4p9OOF7oWxHsLH8wh3y6m4ijOGr8qdvBODu8qYK1Mk3DRX7vQsq2zWn
+ 1VtnkrsNmIOAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 900D1513A0;
+ Tue,  8 Dec 2026 15:31:50 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 16:31:50 +0100
+Subject: [PATCH] drm/msm: propagate deferred probe from GPU regulator lookups
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204034830.117532-1-michaelkongboming@gmail.com>
- <axQVXbwbR-U8aMIp@yury>
- <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
- <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
-In-Reply-To: <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 8 Dec 2026 16:20:20 +0100
-X-Gm-Features: Aa3M54rhknnmj3nsrO_gsVir_hWBzzOXy7JJPmr5CySkt1GC-pprutsLHdGYy_M
-Message-ID: <CANiq72nu9aMzB887LM+vvnVhmtXCUn8NYA2n=TMdTD8_kji=zg@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
- overlap check
-To: Alexandre Courbot <acourbot@nvidia.com>
-Cc: Boming Kong <michaelkongboming@gmail.com>, Yury Norov <ynorov@nvidia.com>, 
- rust-for-linux@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net, 
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Yury Norov <yury.norov@gmail.com>,
- Boqun Feng <boqun@kernel.org>, 
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>,
- =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jakub Kicinski <kuba@kernel.org>, 
- Alex Deucher <alexander.deucher@amd.com>,
- Andrew Morton <akpm@linux-foundation.org>, 
- Jens Axboe <axboe@kernel.dk>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-msm-gpu-defer-v1-1-682b8e922b1a@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwML3dziXN30glLdlNS01CJdSyMzCwvTtBRjEwNzJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaACnEun9xAAAA
+X-Change-ID: 20261208-msm-gpu-defer-926885fd3407
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796743909; l=2147;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=7jdX34RCb6r+V1dyjN+1NmQa0UmrG0XNL/mmCvyknac=;
+ b=oNWnaEqs6Ek2ODN4Nycu+bASR0bVj/2N5aet3rieR8gBmNEiGqS46tlM9VR3gkzhp19g7IDuj
+ k8K9Y2WCRi2CmeKxXLaYW73pcLUeTThSsIJzKsYCV8tQrnfjvN6XdBQ
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,27 +100,76 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: devopenm@proton.me
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026 at 3:19=E2=80=AFPM Alexandre Courbot <acourbot@nvidia.c=
-om> wrote:
->
-> In practice, we currently have 2 structs with embeddings out of 234
-> bitfields/registers in the code, and zero pure overlaps.
+From: Devon Openheim <devopenm@proton.me>
 
-Agreed, if those are the numbers, then both should be tagged.
+msm_gpu_init() treats every regulator lookup failure as "supply not
+described" and clears the pointer. This also hides -EPROBE_DEFER, so a
+GPU whose regulator provider has not probed yet never retries and runs
+without its supplies.
 
-...unless we know they will not scale like that in the future. Perhaps
-Yury is thinking of other use cases where embedding is very common?
-Still, even then, we could introduce later on a way to allow embedding
-by default within a particular type for those use cases, rather than
-allow it globally for all bitfields.
+Look the regulators up with devm_regulator_get_optional(), which returns
+-ENODEV when the supply is genuinely absent, and only clear the pointer
+for that case; propagate any other error. Both supplies are optional in
+the binding. This also avoids the dummy regulator that
+devm_regulator_get() installs for a missing supply.
 
-Cheers,
-Miguel
+On motorola-montana (MSM8937, Adreno 505) neither vdd nor vddcx is
+described in the GPU node: the GPU now probes without dummy regulator
+warnings, and devfreq still scales between 192 MHz and 450 MHz.
+
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ drivers/gpu/drm/msm/msm_gpu.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 831911904..a8b80c6e7 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -956,15 +956,23 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
+ 		gpu->ebi1_clk = NULL;
+ 
+ 	/* Acquire regulators: */
+-	gpu->gpu_reg = devm_regulator_get(&pdev->dev, "vdd");
++	gpu->gpu_reg = devm_regulator_get_optional(&pdev->dev, "vdd");
+ 	DBG("gpu_reg: %p", gpu->gpu_reg);
+-	if (IS_ERR(gpu->gpu_reg))
++	if (IS_ERR(gpu->gpu_reg)) {
++		ret = PTR_ERR(gpu->gpu_reg);
+ 		gpu->gpu_reg = NULL;
++		if (ret != -ENODEV)
++			goto fail;
++	}
+ 
+-	gpu->gpu_cx = devm_regulator_get(&pdev->dev, "vddcx");
++	gpu->gpu_cx = devm_regulator_get_optional(&pdev->dev, "vddcx");
+ 	DBG("gpu_cx: %p", gpu->gpu_cx);
+-	if (IS_ERR(gpu->gpu_cx))
++	if (IS_ERR(gpu->gpu_cx)) {
++		ret = PTR_ERR(gpu->gpu_cx);
+ 		gpu->gpu_cx = NULL;
++		if (ret != -ENODEV)
++			goto fail;
++	}
+ 
+ 	platform_set_drvdata(pdev, &gpu->adreno_smmu);
+ 
+
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261208-msm-gpu-defer-926885fd3407
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+
