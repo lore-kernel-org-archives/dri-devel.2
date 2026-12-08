@@ -2,45 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE15606A330
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0EF606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sts/DPvM
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=4d4Akcp+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C8F710FC00;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B3BF810FC01;
 	Tue,  8 Dec 2026 15:44:07 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6833510E082
- for <dri-devel@lists.freedesktop.org>; Sun,  6 Dec 2026 04:28:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=AN
- Xw4iq0N8WtZeS516phdpRQONSAD5XXnsOoiBITheY=; b=Sts/DPvMvbE8YVkN/u
- StK6mIEzzRKmi8PLhDru/mT6pnjRBW+eClcEut7MY4EuO7E769xDKbxY1eK6Q8TU
- Y2Nks2lqENstDOewNid9lf7yxAZPclrzIwAG3jkjHRIqJJIrluVADO6r7cs9ogd7
- fd05qKjgazUD+yeLnUC5+tUpw=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
- by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
- _____wDnT9hM5BRrBZe6Ng--.39036S2; 
- Sun, 06 Dec 2026 12:27:57 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
- Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/nouveau: reject zero/one-sized overlay destinations
-Date: Sun,  6 Dec 2026 12:27:55 +0800
-Message-ID: <20261206042755.38-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
+ [45.254.49.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA0BE10FA7D
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:29:23 +0000 (UTC)
+Received: from localhost.localdomain (unknown [120.234.36.158])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 702b42dba;
+ Tue, 8 Dec 2026 21:29:20 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Johan Hovold <johan@kernel.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v2 3/4] misc: fastrpc: exclude mapped buffers from inline
+ overlap calculation
+Date: Tue,  8 Dec 2026 21:29:06 +0800
+Message-ID: <20261208132907.25686-4-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnT9hM5BRrBZe6Ng--.39036S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF13uF18ur4rAF45Xw4rGrg_yoW8CF47pa
- 1fGa4a9w45Jr4I9w48AF4YyFW5uanYgF4agry5Cw1Sq34FyF1Yvr4I9w1a9r43Jry7Ww1f
- JFs7tr9xZr1xCa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piQeO7UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Q0samsU5E1+lQAA3b
-X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:14 +0000
+X-HM-Tid: 0aa255d82dd303a1kunmcb9b9216116b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkxKVhhJSUIaS0sZTU8YSFYeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+ Y+
+DKIM-Signature: a=rsa-sha256;
+ b=4d4Akcp+3hGIVhZxb9ExZxLvjJI7hL2HabeHWLMBmdx1V/2xrLK2KA+1C0PXPdn2xPSi4z/P2KHwdYLxxAPkZCdRtwQ/dnKO5qFtHe3CSzzF8cQZZSvprS+JEE24dUQJRjB6PnAPT0lagmOdRJk+q5aZNyScIBcTzS7XgCdSKHs=;
+ s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1; 
+ bh=z6yPOzyWIcKZRrFFECzJpCOTrWuZeueahgkQHQo3pWg=;
+ h=date:mime-version:subject:message-id:from;
+X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,63 +56,131 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pre-nv50 overlay planes compute
+fastrpc_get_buff_overlaps() merges user address ranges across all
+invoke arguments without distinguishing dma-buf-backed ("mapped",
+fd != 0 && fd != -1) arguments from inline arguments. However,
+fastrpc_get_payload_size() only reserves payload space for inline
+arguments because mapped arguments are not copied into the invoke
+payload buffer.
 
-	nv10: NV_PVIDEO_DS_DX = (src_w << 20) / crtc_w;
-	nv04: NV_PVIDEO_STEP_SIZE = ((src_w - 1) << 11) / (crtc_w - 1);
+When an inline argument overlaps a mapped argument's user virtual
+address range, the mapped argument inflates olaps[oix].offset without
+contributing any bytes to the payload buffer. fastrpc_get_args() then
+computes rpra[i].buf.pv = args - olaps[oix].offset before
+ctx->buf->virt and performs an out-of-bounds kernel write via
+copy_from_user() (or out-of-bounds read in fastrpc_put_args()).
 
-crtc_w/crtc_h come from the legacy SETPLANE ioctl.  __setplane_check()
-only bounds crtc_w/crtc_h from above, and verify_scaling() compares with a
-strict '<', so crtc_w == 0 (nv10: 0/0) and crtc_w == 1 (nv04: x/0) reach
-the divisions.
+Skip mapped and zero-length arguments when computing inline overlap
+offsets in fastrpc_get_buff_overlaps(), while retaining all raix
+entries for iteration. Also verify inline copy spans remain within the
+allocated invoke payload buffer in fastrpc_get_args() and
+fastrpc_put_args().
 
-Reject a zero destination size in verify_scaling() and a destination
-smaller than 2 pixels in nv04_update_plane().
-
-Fixes: 515de6b27f96 ("drm/nv10/kms: add plane support for nv10-nv40")
+Fixes: 25e8dfb83cda ("misc: fastrpc: take into account of overlapping buffers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/gpu/drm/nouveau/dispnv04/overlay.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Changes in v2:
+- Update Fixes tag to 25e8dfb83cda ("misc: fastrpc: take into account of
+  overlapping buffers").
+- Compare rpra[i].buf.pv as u64 in fastrpc_put_args() for 32-bit safety.
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv04/overlay.c b/drivers/gpu/drm/nouveau/dispnv04/overlay.c
-index 214d511..6261fa0 100644
---- a/drivers/gpu/drm/nouveau/dispnv04/overlay.c
-+++ b/drivers/gpu/drm/nouveau/dispnv04/overlay.c
-@@ -94,6 +94,11 @@ verify_scaling(const struct drm_framebuffer *fb, uint8_t shift,
-                uint32_t src_x, uint32_t src_y, uint32_t src_w, uint32_t src_h,
-                uint32_t crtc_w, uint32_t crtc_h)
- {
-+	if (!crtc_w || !crtc_h) {
-+		DRM_DEBUG_KMS("Zero-sized destination: %dx%d\n", crtc_w, crtc_h);
-+		return -EINVAL;
-+	}
-+
- 	if (crtc_w < (src_w >> shift) || crtc_h < (src_h >> shift)) {
- 		DRM_DEBUG_KMS("Unsuitable framebuffer scaling: %dx%d -> %dx%d\n",
- 			      src_w, src_h, crtc_w, crtc_h);
-@@ -383,6 +388,12 @@ nv04_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
- 	src_w >>= 16;
- 	src_h >>= 16;
+ drivers/misc/fastrpc.c | 41 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 61adce8..20e005e 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -665,17 +665,27 @@ static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
+ 	int i;
  
-+	if (crtc_w < 2 || crtc_h < 2) {
-+		DRM_DEBUG_KMS("Destination too small for scaling: %dx%d\n",
-+			      crtc_w, crtc_h);
-+		return -EINVAL;
-+	}
+ 	for (i = 0; i < ctx->nbufs; ++i) {
++		ctx->olaps[i].raix = i;
++		if ((ctx->args[i].fd != 0 && ctx->args[i].fd != -1) ||
++		    !ctx->args[i].length)
++			continue;
 +
- 	ret = verify_scaling(fb, 0, src_x, src_y, src_w, src_h, crtc_w, crtc_h);
- 	if (ret)
- 		return ret;
+ 		ctx->olaps[i].start = ctx->args[i].ptr;
+ 		if (check_add_overflow(ctx->olaps[i].start,
+ 				       ctx->args[i].length,
+ 				       &ctx->olaps[i].end))
+ 			return -EINVAL;
+-		ctx->olaps[i].raix = i;
+ 	}
+ 
+ 	sort(ctx->olaps, ctx->nbufs, sizeof(*ctx->olaps), olaps_cmp, NULL);
+ 
+ 	for (i = 0; i < ctx->nbufs; ++i) {
++		int raix = ctx->olaps[i].raix;
++
++		if ((ctx->args[raix].fd != 0 && ctx->args[raix].fd != -1) ||
++		    !ctx->args[raix].length)
++			continue;
++
+ 		/* Falling inside previous range */
+ 		if (ctx->olaps[i].start < max_end) {
+ 			ctx->olaps[i].mstart = max_end;
+@@ -1198,7 +1208,18 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 				goto bail;
+ 			}
+ 
++			if (ctx->olaps[oix].offset >
++			    args - ((uintptr_t)ctx->buf->virt + metalen)) {
++				err = -EINVAL;
++				goto bail;
++			}
++
+ 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
++			if (len > (uintptr_t)ctx->buf->virt + pkt_size -
++				  (uintptr_t)rpra[i].buf.pv) {
++				err = -EINVAL;
++				goto bail;
++			}
+ 			pages[i].addr = ctx->buf->dma_addr -
+ 					ctx->olaps[oix].offset +
+ 					(pkt_size - rlen);
+@@ -1260,17 +1281,29 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
+ 
+ 	for (i = inbufs; i < ctx->nbufs; ++i) {
+ 		if (!ctx->maps[i]) {
+-			void *src = (void *)(uintptr_t)rpra[i].buf.pv;
++			u64 src = rpra[i].buf.pv;
+ 			void *dst = (void *)(uintptr_t)ctx->args[i].ptr;
+ 			u64 len = rpra[i].buf.len;
++			u64 buf_start = (uintptr_t)ctx->buf->virt;
++			u64 buf_end = buf_start + ctx->buf->size;
++
++			if (!len)
++				continue;
++
++			if (src < buf_start || src > buf_end ||
++			    len > buf_end - src) {
++				ret = -EINVAL;
++				goto cleanup_fdlist;
++			}
+ 
+ 			if (!kernel) {
+-				if (copy_to_user((void __user *)dst, src, len)) {
++				if (copy_to_user((void __user *)dst,
++						 (void *)(uintptr_t)src, len)) {
+ 					ret = -EFAULT;
+ 					goto cleanup_fdlist;
+ 				}
+ 			} else {
+-				memcpy(dst, src, len);
++				memcpy(dst, (void *)(uintptr_t)src, len);
+ 			}
+ 		}
+ 	}
 -- 
-2.53.0
+2.34.1
 
