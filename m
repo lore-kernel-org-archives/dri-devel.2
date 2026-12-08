@@ -2,51 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5397606A334
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BB7606A33A
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wVOMpwCZ
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fGYWu8ag;
+	dkim=fail reason="signature verification failed" header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=8IFqXgJp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECEC310FAC7;
-	Tue,  8 Dec 2026 13:59:57 +0000 (UTC)
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8239210FAC7
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:59:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de; 
- s=gloria202408;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:
- References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
- bh=5ZTqpyp51C6StdQ5suKO/EYoZtMvO8jJlQ052Xo+2P0=; b=wVOMpwCZtVzoyYxMuCZ5IHe3yB
- EIZXdjy6fB7byyZJcm3UmMiHc8LmVKcmh+J3sb2ca6TgxE7mb6jM1YreMFFRD33/M5O7nN+e6sa/0
- MeZHQ3VH0YVip4eMihFFl5ci9DWinwKw8D3WTaBT6W2DASA5tR1jqR1NV0ZZb5wvFb6ZHk7yJ4qRC
- PoIJjj8zpO5cEAzQrhq5W6VcyrymvLCgEK2AEfntildqedh+lyeVBY1P1LFE8D4m2rZ5N3DoLvd3U
- 1SttbE/MyFfb63N9FRy/qqlif48DllBwg02OHFn6LPTQyp2g7Vz1ACt8KW7HHwJUUjKvVwqgV5+43
- /HDS9hhw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: tomeu@tomeuvizoso.net, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, robin.murphy@arm.com,
- p.zabel@pengutronix.de, ogabbay@kernel.org, zhangqing@rock-chips.com,
- Jiaxing Hu <gahing@gahingwoo.com>
-Cc: ddrake@baylibre.com, royalnet026@gmail.com, sidong.yang@furiosa.ai,
- ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com,
- sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com,
- shawn.lin@rock-chips.com, finley.xiao@rock-chips.com,
- diederik@cknow-tech.com, alchark@flipper.net, leonard@lausen.nl,
- vlwwwwww@gmail.com, jeff.hugo@oss.qualcomm.com,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- iommu@lists.linux.dev, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v18 3/8] dt-bindings: iommu: rockchip: describe the RK3576
- NPU MMU
-Date: Tue, 08 Dec 2026 14:59:25 +0100
-Message-ID: <aR3EEzopQRWU_vwFSHrqIg@sntech.de>
-In-Reply-To: <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
-References: <cover.1795478392.git.gahing@gahingwoo.com>
- <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 387F610F7B5;
+	Tue,  8 Dec 2026 14:03:02 +0000 (UTC)
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de
+ [85.215.255.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF9AE10F7B5
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:02:55 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796738559; cv=none;
+ d=strato.com; s=strato-dkim-0002;
+ b=i9RCEZPjH/ocFU0BrLWDb4WfRSknjZsJu1oYVJlWoBynooHPLt6HNbhLvZlz/raD6O
+ p+E1cLHw2PJlEQU+VZQyUdtXaDKraT02j1JJdnc6+jQs8apt4Q9QJ/SjgLU1V/jNTUac
+ psETJCPjR7+lDMVBXoxxR+/uZPGDY8dIFDUfIiFCnG+OohcqaxYG3N9XQr8FFFvF39WD
+ JyZrr8CLrHaNKOW1Fnyia59AcW/K2058+f6AEyp64OXDngzEb9wI6a4L55L6Cm2NBRQo
+ UyU4Xr7mtoCdgAGw1wIXS6mpOkAQVLyu5zx4W+zNqjn4f8LvJWtpro84UQW3Zc99WUyu
+ Bi/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
+ s=strato-dkim-0002; d=strato.com;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
+ b=hZlMAxBbc2F4DxbarIgdGHGoFO0ZjYtTNJTjygqkKX5kPPUaEyKD6CeYhcnDNpCnp8
+ g67NUsLbCTpvXd805C5mY1u6Qdi7eQjL3HbX7Mqahg16k/aEYlVGrG3/S34fQfKahriN
+ WaWka14f7WSTRPTAg/aE9vo90IJM9fzEU0N6ZaVp8fXakSdYr3MQn6Yh6DVQRyHyb4v3
+ HsnPLK/1HSXCgBJmRvICbIqPeJ/S3qbhfyewIVHS4c5mejZrhdxPz5RRc+DLoDT0N55C
+ D0ew2KVrky2KAqHmXtvVlxvh8ohAZl5eBGXiZDDvhz7hNav4m/ZvoNRZibMfGE0pmTGQ
+ QHsA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
+ s=strato-dkim-0002; d=goldelico.com;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
+ b=fGYWu8agc4TI+Ni9jcwG6HdHa7cfmHSmFmM/cEnI30UmAHQKUcVPbz2ls1BjGnV4ss
+ /LUJZyDqwgmfZzIjpW9bVhHihnAEF36pEKW+C2g/HpAImlUPKJ/+xuJx+kFHnYs6JGhl
+ 4KplQxQ+tRrK5eA+9ZJVw8PkFoiP+oRisMiQQ9bBN7iV1jh0dP6TlqrDSUTQQULB7u41
+ xHqT3NM1CO51BPKYdnB2Xx8ibyMGj7IlRGqjZOjrRI14Z/b4pA5x5di+q90EkWqq7UkQ
+ LDiu9rTbjeLmfEaVZmlYXhalsyiO3dXZseOI+2lAAX2l1+ggkj4M7j8JWzUbHx3PT03R
+ riKw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796738559;
+ s=strato-dkim-0003; d=goldelico.com;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
+ b=8IFqXgJpgxmgPhbClzwp4+cL6GGYy+Rz/MY5oiz7emnynEClWFmTvv/FBA7nTCX2iE
+ Nuf+JTjy1ZT940odtRDg==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
+Received: from iMac.fritz.box by smtp.strato.de (RZmta 55.6.3 AUTH)
+ with ESMTPSA id Qb56a22B8E2c3O9
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Tue, 8 Dec 2026 15:02:38 +0100 (CET)
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+To: Paul Cercueil <paul@crapouillou.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ letux-kernel@openphoenux.org, "H. Nikolaus Schaller" <hns@goldelico.com>
+Subject: [PATCH] drm/ingenic: Initialize connector polling helpers
+Date: Tue,  8 Dec 2026 15:02:37 +0100
+Message-ID: <f3c6133246f6889bb186dec980ff8497d4c79f41.1796738557.git.hns@goldelico.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,29 +85,60 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Dienstag, 24. November 2026, 01:01:38 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Jiaxing Hu:
-> The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-> clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-> IOMMU reset fails and the NPU does not probe.
->=20
-> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> ---
->  .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
->  1 file changed, 26 insertions(+)
+The DW HDMI bridge reports hotplug changes through the DRM HPD
+helper. Without polling helper initialization, the helper returns
+without updating connector status.
 
-I think you might want to send this separately to the iommu maintainers,
-because I don't think they'll find this one patch easily in the big series.
+Initialize the polling infrastructure before registering the DRM
+device and clean it up on registration failure and unbind. This
+also enables polling for connectors that explicitly request it.
 
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+---
+ drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Heiko
-
+diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
+index b222e7f50e429..2f82c2f45e8fe 100644
+--- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
++++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
+@@ -1427,16 +1427,20 @@ static int ingenic_drm_bind(struct device *dev, bool has_components)
+ 	if (ret)
+ 		goto err_clk_notifier_unregister;
+ 
++	drm_kms_helper_poll_init(drm);
++
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register DRM driver\n");
+-		goto err_clk_notifier_unregister;
++		goto err_poll_fini;
+ 	}
+ 
+ 	drm_client_setup(drm, NULL);
+ 
+ 	return 0;
+ 
++err_poll_fini:
++	drm_kms_helper_poll_fini(drm);
+ err_clk_notifier_unregister:
+ 	clk_notifier_unregister(parent_clk, &priv->clock_nb);
+ err_devclk_disable:
+@@ -1459,6 +1463,7 @@ static void ingenic_drm_unbind(struct device *dev)
+ 	struct ingenic_drm *priv = dev_get_drvdata(dev);
+ 	struct clk *parent_clk = clk_get_parent(priv->pix_clk);
+ 
++	drm_kms_helper_poll_fini(&priv->drm);
+ 	drm_dev_unregister(&priv->drm);
+ 	drm_atomic_helper_shutdown(&priv->drm);
+ 
+-- 
+2.56.0
 
