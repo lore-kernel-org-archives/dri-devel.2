@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DCE606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:21:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F99606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TqBBZJOK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhSDKbNm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7659A10EA67;
-	Tue,  8 Dec 2026 19:21:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D020710EA70;
+	Tue,  8 Dec 2026 19:21:41 +0000 (UTC)
 Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
  [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 36CEF10FAB1
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 18:44:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7B49010E9F1
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 18:44:45 +0000 (UTC)
 Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-48dfc0421d9so152102f8f.1
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 10:44:47 -0800 (PST)
+ ffacd0b85a97d-4aa5833c263so135535f8f.2
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 10:44:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796755485; x=1797360285; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796755484; x=1797360284; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dcuWBEl8R23qKsnW2xMDZtwXcYg+SCAH8bXIFeBnsvQ=;
- b=TqBBZJOK+IA1NODsG+td2+yvkTAq9mms+XztB8ZYBc9PsNrQqO8mMHqHrxmEujhs8d
- QhrDl4IEPkPwQqlFMWH4Ozb46SPYJY24fuG7DZkfH6CT79vYjxp3TorX1Tya7I4WRrAS
- cOY+Dq6B43ekZOqtnpPtqTLzx15ULQHpfBON6ENQ8iHLFHpqBpla4NRVNlE+ndq4TAeY
- 0K2qfpxf5d4P423vIPAZ9a/tu2N3QLqk6wNNvKZWPw7C17kOBegnqDDaTCTHRI6OKPHm
- LEWLHd7zYIstVt1Xw/1T0GXBjllf6z/r3KoZE5DWvt3w/45ok563xkCHvMVHc4hRV2gJ
- XjxQ==
+ bh=77y4TrRWporKU3jKOyawFyuIUEBqoTUqso5+1PUd0nI=;
+ b=QhSDKbNmD6z573GTyaC3IeRpY28k/UDBHq40jySzBJMRCozvbbzoiiak5uj5xPDAiP
+ tnw7gzTfVmFqObAI5FyGvY9q5lBxp2nYesfvDDQIZGnDoHHmB14UzakNURsUXjiuRpyW
+ /bSvkCtDlNQnlkWrQGmkx9ThLlz23V33NEhbe2sNNmCqdw568TerAl/RbMuA5czSv+T8
+ eyaCLyZW2U+LzNWbX00m0mnbxfVyyVCjnAZDwDrHwWvCIutdEKzP+1BRUf1k4NB2rU8F
+ WgwJ6/kCnRSmlEP4L2KtJ4o+XmQ5fJMujrGYF+31xrHmKzTYgXg0PwImL6WpjDP6pqJb
+ j87A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796755485; x=1797360285;
+ d=1e100.net; s=20260707; t=1796755484; x=1797360284;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dcuWBEl8R23qKsnW2xMDZtwXcYg+SCAH8bXIFeBnsvQ=;
- b=naQ46Ii9XJQEeBJV+Qw10nO3Jt69pe+khZvzubkwh2I4dUfD85Vk7bAigUc4ZtPytQ
- i/VunxCJYw+k+P9CIboYOwawPeXOZ49GOJ4rjOridZtkhkvrjEnWMGWKN7bhCSmfeZge
- PbPCJQnFpL0wCsDJ653gZ7rwY/3bmBrnb5XuKh5ndc1yF/Pb72zkdECeSsgkYsSDZgEc
- m7V2ExuogrJVyGfLDspFR8rxTs2j7GHYMrskTrW7Ut6Yu0VOOcY64d/i/2R1SOtY+WLH
- m/7J8OlF+UotJJh/dIJx9nNUf7lyhAQPbonPiOKt9sSMhLE2icTUb3jhJAt1gdYEvOLn
- GFqg==
+ bh=77y4TrRWporKU3jKOyawFyuIUEBqoTUqso5+1PUd0nI=;
+ b=Mo0CT4mJ0BFUx06CQHweqFHpf9EModo2Clr5gsVjXFb5ebtmCwI6ECjjKUhW5cE2si
+ rVJgqZEvh/2a4+kAJnaZnrXtrHiGgN8jJmPnmspICDvK3rhNXDqrzEMEkVkW1oAxwz9j
+ fWMifoybfrzP1rQaFjxX2ysI9oKEwPsPO4ir1NpeAEMMQ9tEXVLqV79kTGWulgm89x78
+ YQJSxhOUc+LvyZzQ15zr2X73y/5hYn8Z4M0oWvLJw7JxctuL2iEe95TS0LzbiVrGmzUq
+ HoPQnO0P915dbU3ubvyw+ddvdZais+DIMgTHGiuuTgI5NoMMXd0SEf7c24OiFbEwydEI
+ Q7Sg==
 X-Forwarded-Encrypted: i=1;
- AL+hErG1wbRPPMXRk+02esMC+SBjJRjDMb3/jpsaRz9xGHQhriNB+AxYanUmjYDva8Eg7c3pILLn5QPVgeA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGo30mCg6VFIJ0KGPjjuFib2SnApGoSM4N7942TVWiVDjxqY7DI
- ItMzh3bI2uNk9HCdwCekk+8zJ2bidOXdKsp4JsCl6H6nUkmN6+D3Inlz
-X-Gm-Gg: AZFdTZchtcxCx1r9nt+UF/PntGTGstKQn/ckOSSTLdsYIyNXsBS2g439JHYklvx1vC/
- dSVzUbtW3tueUf4sngIPULBbmQVdf4jSB30FL/89yodtLhydiAk2I65/CxKHfZHG/tYHpYooQcb
- /y0WxSdzyVVVg9QNJ4Sw3uhRbFbVUqTYVBZZOWtlvyvdjxEjIhpPwkQLLbApXRAMmx6GHmOx5d+
- KUnWHAQCKwgJx/YfFJaLatNs1P6axi4Rffnesl/ltSQbAvTFB1ZtvK6+JhG1dUx67ePbfdPm8AW
- 4QiSrT2/rD5gORKI1zka9pcl8Pd93pMhYFZWO6xr6ET/gESFk9NWxnNjw3CpCHYMBdTvsiGbIdM
- gZ+fJrMjoIRYRviF2xWsRT8xUD6ltZU2y+bfFDfL5NJ8E7PwkC0DhkX6R9emxdguVcMLiFngq4n
- +bvebmUgxPKDZzHlZjUB9c4jdSOeItJ/lu3gPLbWIRcF5JZqe9roQeSllsuXSOuaXeeMrOAZQn4
- F1jQh0gu7EVraorM7Jc7LxBtWPnbEcEJMOfEdLRVHYf2l+JnWJcViPnSNSALNrxVojCEJf4npVh
- 6TBLVywFxH9+wonbr70FWvobnPZlM0qs4I75TMXhXAK75mn2lX7LWEHqEaP/Gqa5yzSH77+QI9Q
- GyTIL/vUoLVPB9ViMcM4Wh1YYBayZN9e/JmeuWD4bsNs=
-X-Received: by 2002:a05:6000:200f:b0:4ae:e824:1fa8 with SMTP id
- ffacd0b85a97d-4e048b6e64emr425455f8f.9.1796755485558; 
- Tue, 08 Dec 2026 10:44:45 -0800 (PST)
+ AL+hErGMjNO7qOiu5V/kzcAK/h2HIFSowegjKzqaPwhfobv/1qdEzouNgolJ4bAtEpkqriMkpCk92toXp1w=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGbVhZfsVzIznwUobszivHOSLfE0wXECusFhuL45IusJYFMra5r
+ iNjzBAEnwHqu1qLiM/Y/MCXM0kvAn1AJywrSXZIpm+YAychOh8/hSxtD
+X-Gm-Gg: AZFdTZc7D9pCqmAA6TfZLdLrl06ZxyfGf5axlAIN38hK7YT9Vb8AzNnNFPxvdx8oVKh
+ xmH085aQS6Y4kH/DqL5WyLXBEEJfo9oWOvRMMbLW+NcmM5NJd4QekwoOSCzVOZSTjQ3YDMjfmD+
+ YTzYb0egVAet/jKz9sczFant3KtBBmNgyJrF+2K0H/wcXqc2Bg/r7quFMU/oYO0GO622+YE2/x1
+ caCTnMT7N3R9rswbgIVWYSUpe8d4sCmbQ6xWW2CIA5CtQf1ihWr7b089c9i/78BShuYMxnwY8De
+ 7tD5bXmlDj7bZqx2Vdr9aFx6OLMTnmd0vQ9KBN6e4uUwbP2zvjc1exg/V64iFwswsbUIvKu6lAk
+ VCOx7VM8ugY3Jxy+sWeOA9QbSRoJAtPjOZZj0Wg7y+1aPM67p8o1/01P321dRZ53HdsHjg3RmAW
+ f9VIMzahbaykkUurryX1+qjGIWhoS0rE8ISvVjy/MyW9eD6FVprITiu/0LriHKkxRdAbKPMUIP4
+ 2xftQNp9K/aaa94nBimhYr3k3p13Cwvl+a73hB6f0FoIdfUxw85jKNVj/e7SOPAIgbRWFs0bIm3
+ QcnEwi5gL9aHFs77h0zbMBbtNZPuMYFpJuxY9yRRThYDLij9J6mq0xgG0toj5GtC26YGXR50WRJ
+ +Hqt29KPwfHzl+MfzQo4Q2AdG3kDpoT32grptxbebwZl8
+X-Received: by 2002:a05:6000:2b8f:b0:4a7:1fca:e52e with SMTP id
+ ffacd0b85a97d-4e04aa15735mr299691f8f.50.1796755483695; 
+ Tue, 08 Dec 2026 10:44:43 -0800 (PST)
 Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net.
  [83.61.65.233]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e0291f1608sm735348f8f.40.2026.12.08.10.44.44
+ ffacd0b85a97d-4e0291f1608sm735348f8f.40.2026.12.08.10.44.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 10:44:45 -0800 (PST)
+ Tue, 08 Dec 2026 10:44:43 -0800 (PST)
 From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?=
  <ramonjesusmiranda@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -73,10 +73,10 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH 2/2] drm/msm: keep the self refresh entry delay at around half
- a second
-Date: Tue,  8 Dec 2026 18:44:38 +0000
-Message-ID: <20261208184438.3580083-3-ramonjesusmiranda@gmail.com>
+Subject: [PATCH 1/2] drm/msm/dpu: add COLOR_ENCODING and COLOR_RANGE plane
+ properties
+Date: Tue,  8 Dec 2026 18:44:37 +0000
+Message-ID: <20261208184438.3580083-2-ramonjesusmiranda@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
 References: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
@@ -105,100 +105,249 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-The self refresh helper enters self refresh after twice the average
-duration of the entry and exit commits. On the eDP PSR path of the Surface
-Pro 11 those take about 40 ms and 2 ms, so the panel goes into PSR some
-90 ms after the last frame (measured: 89, 92 and 94 ms on an idle desktop).
-A video player that misses a frame or two makes the panel bounce in and
-out of PSR: 16 entries in 8 s were seen with a browser presenting 25 fps
-video with gaps of up to 100 ms.
+Planes that can scan out YUV always convert it with the BT.601 limited
+range matrix, whatever the content is, and expose no property to say
+otherwise. HD video is BT.709, so its colours are slightly off when a
+compositor puts a video buffer straight on a plane, and compositors that
+check for COLOR_ENCODING before doing so (to avoid exactly that) never
+use the plane for video.
 
-Feed one more sample per self refresh transition to the helper averages
-(psr_entry_bias_ms, 300 by default, 0 to disable) so that the entry delay
-settles at around half a second.
+Add the standard COLOR_ENCODING (BT.601, BT.709) and COLOR_RANGE (limited,
+full) properties to every plane whose format list has a YUV format, and
+pick the CSC matrix from them. The defaults are BT.601 and limited range,
+so nothing changes for userspace that does not set them.
 
-Tested on the Surface Pro 11: the entry delay measured with ftrace between
-the last commit and drm_self_refresh_helper_entry_work() was 578-622 ms
-with the default (89-94 ms, and 182, 172, 153, 128 ms right after boot,
-without the change). A 10 fps video (100 ms between frames) and a browser
-presenting 25 fps video no longer make the panel enter self refresh.
+The new coefficients are the usual YCbCr to RGB matrices rounded to the
+S4.9 precision of the hardware, computed the same way that reproduces
+the existing BT.601 limited range table.
 
-Not done: no measurement of the power cost of the longer delay on an idle
-desktop, and only eDP PSR on X1E80100 was tested.
+Tested only on X1E80100 (Surface Pro 11, eDP panel).
 
-The problem was found, and this change written, with the help of an AI
-coding assistant (Claude); the submitter reviewed and tested it.
+This change was written with the help of an AI coding assistant
+(Claude); the submitter reviewed and tested it.
 
 Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 ---
- drivers/gpu/drm/msm/msm_atomic.c | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c | 90 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h |  6 ++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c   | 50 +++++++++---
+ 3 files changed, 137 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index c26b0c7acdfa..1593c96d0169 100644
---- a/drivers/gpu/drm/msm/msm_atomic.c
-+++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -5,6 +5,7 @@
-  */
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
+index c7a5f4a0d054..c02084ff5cfb 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
+@@ -608,6 +608,96 @@ const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601L = {
+ 	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
+ };
  
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_601FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00016700,
++		0x00010000, 0xFFFFA800, 0xFFFF4900,
++		0x00010000, 0x0001C580, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_709L = {
++	{
++		/* S15.16 format */
++		0x00012A00, 0x00000000, 0x0001CB00,
++		0x00012A00, 0xFFFFC980, 0xFFFF7780,
++		0x00012A00, 0x00021D00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0xfff0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x10, 0xeb, 0x10, 0xf0, 0x10, 0xf0,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_709FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00019300,
++		0x00010000, 0xFFFFD000, 0xFFFF8800,
++		0x00010000, 0x0001DB00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00016700,
++		0x00010000, 0xFFFFA800, 0xFFFF4900,
++		0x00010000, 0x0001C580, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709L = {
++	{
++		/* S15.16 format */
++		0x00012A00, 0x00000000, 0x0001CB00,
++		0x00012A00, 0xFFFFC980, 0xFFFF7780,
++		0x00012A00, 0x00021D00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0xffc0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x40, 0x3ac, 0x40, 0x3c0, 0x40, 0x3c0,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00019300,
++		0x00010000, 0xFFFFD000, 0xFFFF8800,
++		0x00010000, 0x0001DB00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
+ const struct dpu_csc_cfg dpu_csc10_rgb2yuv_601l = {
+ 	{
+ 		TO_S15D16(0x0083), TO_S15D16(0x0102), TO_S15D16(0x0032),
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
+index 628befc65ce3..042163f9e59f 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
+@@ -29,7 +29,13 @@
+ 	((uint32_t)((MS_TICKS_IN_SEC * XO_CLK_RATE)/(MDP_TICK_COUNT * fps)))
+ 
+ extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_601L;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_601FR;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_709L;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_709FR;
+ extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601L;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601FR;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709L;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709FR;
+ extern const struct dpu_csc_cfg dpu_csc10_rgb2yuv_601l;
+ 
+ /*
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+index bd510be1ddce..6ba87d6dc92e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+@@ -13,7 +13,9 @@
+ #include <drm/drm_atomic.h>
  #include <drm/drm_atomic_uapi.h>
-+#include <drm/drm_self_refresh_helper.h>
- #include <drm/drm_vblank.h>
+ #include <drm/drm_blend.h>
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_damage_helper.h>
++#include <drm/drm_fourcc.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_gem_atomic_helper.h>
  
- #include "msm_atomic_trace.h"
-@@ -211,6 +212,43 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
- 	return drm_atomic_helper_check(dev, state);
+@@ -511,19 +513,30 @@ static void _dpu_plane_setup_pixel_ext(struct dpu_hw_scaler3_cfg *scale_cfg,
  }
  
-+static unsigned int psr_entry_bias_ms = 300;
-+module_param(psr_entry_bias_ms, uint, 0644);
-+MODULE_PARM_DESC(psr_entry_bias_ms,
-+		 "Weight (ms) added to the self refresh entry delay average on each PSR transition (0: off)");
+ static const struct dpu_csc_cfg *_dpu_plane_get_csc(struct dpu_sw_pipe *pipe,
+-						    const struct msm_format *fmt)
++						    const struct msm_format *fmt,
++						    const struct drm_plane_state *state)
+ {
+-	const struct dpu_csc_cfg *csc_ptr;
++	bool csc10, full;
+ 
+ 	if (!MSM_FORMAT_IS_YUV(fmt))
+ 		return NULL;
+ 
+-	if (BIT(DPU_SSPP_CSC_10BIT) & pipe->sspp->cap->features)
+-		csc_ptr = &dpu_csc10_YUV2RGB_601L;
+-	else
+-		csc_ptr = &dpu_csc_YUV2RGB_601L;
++	csc10 = test_bit(DPU_SSPP_CSC_10BIT, &pipe->sspp->cap->features);
++	full = state->color_range == DRM_COLOR_YCBCR_FULL_RANGE;
+ 
+-	return csc_ptr;
++	/* COLOR_ENCODING and COLOR_RANGE default to BT.601 limited range */
++	if (state->color_encoding == DRM_COLOR_YCBCR_BT709) {
++		if (full)
++			return csc10 ? &dpu_csc10_YUV2RGB_709FR :
++				       &dpu_csc_YUV2RGB_709FR;
 +
-+/*
-+ * The self refresh helper enters self refresh after twice the average
-+ * duration of the entry and exit commits. On the eDP PSR path those take
-+ * about 40 ms and 2 ms, so the panel goes into PSR some 90 ms after the last
-+ * frame and any hiccup in a video stream makes it bounce in and out.
-+ * Feed one more sample per transition to the averages so that the delay
-+ * settles at around half a second.
-+ */
-+static void msm_atomic_bias_self_refresh(struct drm_atomic_commit *state)
-+{
-+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
-+	unsigned int bias = READ_ONCE(psr_entry_bias_ms);
-+	unsigned int entering = 0;
-+	struct drm_crtc *crtc;
-+	bool changed = false;
-+	int i;
-+
-+	if (!bias)
-+		return;
-+
-+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
-+		if (old_crtc_state->self_refresh_active == new_crtc_state->self_refresh_active)
-+			continue;
-+		changed = true;
-+		if (new_crtc_state->self_refresh_active)
-+			entering |= BIT(i);
++		return csc10 ? &dpu_csc10_YUV2RGB_709L : &dpu_csc_YUV2RGB_709L;
 +	}
 +
-+	if (changed)
-+		drm_self_refresh_helper_update_avg_times(state, bias, entering);
-+}
++	if (full)
++		return csc10 ? &dpu_csc10_YUV2RGB_601FR : &dpu_csc_YUV2RGB_601FR;
 +
- void msm_atomic_commit_tail(struct drm_atomic_commit *state)
- {
- 	struct drm_device *dev = state->dev;
-@@ -222,6 +260,8 @@ void msm_atomic_commit_tail(struct drm_atomic_commit *state)
++	return csc10 ? &dpu_csc10_YUV2RGB_601L : &dpu_csc_YUV2RGB_601L;
+ }
  
- 	trace_msm_atomic_commit_tail_start(async, crtc_mask);
+ static void _dpu_plane_setup_scaler(struct dpu_sw_pipe *pipe,
+@@ -1400,7 +1413,7 @@ static void dpu_plane_flush_csc(struct dpu_plane *pdpu, struct dpu_sw_pipe *pipe
+ 	if (!pipe->sspp || !pipe->sspp->ops.setup_csc)
+ 		return;
  
-+	msm_atomic_bias_self_refresh(state);
+-	csc_ptr = _dpu_plane_get_csc(pipe, format);
++	csc_ptr = _dpu_plane_get_csc(pipe, format, pdpu->base.state);
+ 	if (!csc_ptr)
+ 		return;
+ 
+@@ -1837,7 +1850,7 @@ static struct drm_plane *dpu_plane_init_common(struct drm_device *dev,
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct dpu_kms *kms = to_dpu_kms(priv->kms);
+ 	uint32_t supported_rotations;
+-	int ret;
++	int ret, i;
+ 
+ 	pdpu = drmm_universal_plane_alloc(dev, struct dpu_plane, base,
+ 				0xff, &dpu_plane_funcs,
+@@ -1872,6 +1885,25 @@ static struct drm_plane *dpu_plane_init_common(struct drm_device *dev,
+ 
+ 	drm_plane_enable_fb_damage_clips(plane);
+ 
++	for (i = 0; i < num_formats; i++) {
++		const struct drm_format_info *info = drm_format_info(format_list[i]);
 +
- 	kms->funcs->enable_commit(kms);
- 
- 	/*
++		if (!info || !info->is_yuv)
++			continue;
++
++		/* the default is what the driver has always programmed */
++		ret = drm_plane_create_color_properties(plane,
++							BIT(DRM_COLOR_YCBCR_BT601) |
++							BIT(DRM_COLOR_YCBCR_BT709),
++							BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
++							BIT(DRM_COLOR_YCBCR_FULL_RANGE),
++							DRM_COLOR_YCBCR_BT601,
++							DRM_COLOR_YCBCR_LIMITED_RANGE);
++		if (ret)
++			DPU_ERROR("failed to install color properties, rc = %d\n", ret);
++		break;
++	}
++
+ 	DPU_DEBUG("%s created for pipe:%u id:%u\n", plane->name,
+ 					pipe, plane->base.id);
+ 	return plane;
 -- 
 2.43.0
 
