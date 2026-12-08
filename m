@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B1E606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B5C606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrQOR7u4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b12VtdvK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 686FE10F9CC;
-	Tue,  8 Dec 2026 11:36:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C8E410F9CC
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:36:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19B4F10F9D0;
+	Tue,  8 Dec 2026 11:37:42 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F07C10E008
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:37:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D37F1620AC;
- Tue,  8 Dec 2026 11:36:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777A81F00A04;
- Tue,  8 Dec 2026 11:36:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BF2BE40ADB;
+ Tue,  8 Dec 2026 11:37:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907CE1F00936;
+ Tue,  8 Dec 2026 11:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796729775;
- bh=+ZIFoQIX2LBKFh2zeRaTQqymh4M6EEmBrY9NOi0hGw4=;
+ s=k20260515; t=1796729855;
+ bh=Br4BMhXOygvox5XT+VMB7adUxX64gqeihqhr0ybMwVM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZrQOR7u4MrJqj1mZAhXZRotk9ogl4hMhvI4LkjoxWO5xfI5GrsQpWqhRStfsfhCmV
- 78KCFuYEzU0exH1HfLwTxzDACcjtZvGSlo2fnu1DhFG3DTN4NdeAO6TP3Qvs4O7/+z
- YuQ1xRZRVWu3mMma8KH5moHM2VhX87ZeienTuoiK2xh6pCF8ML1NaHScFLOuATVh+U
- YZzQtGQidZqmYyMi7G9SYPYay1eoBPpOy96qnU88GcagZYmZNHYzD+tGvwxhg6MHVK
- +Y3Ge5jkc4G7LaiXk6sElOCyTsi4h/WDyqZDJ+HetwZJoYFVLjKh1Vq3v5q5smwj2G
- XeRPE8P3U4AeA==
-Message-ID: <sashiko-outbox-256296@kernel.org>
+ b=b12VtdvKs7h/b3IuAQB8cuwio6onmjc+Fe9ZygGKl30OGkJ6K1EEIQKBDTai0UvaC
+ oQOrnPFYMHFLtUymF3BJm5QE3lXnxauWtuK6v6pZtEGqVJUCE8Trc93TqXHRSIwrcz
+ iqE/owZqtpPkil76qSh1kEjjNaOureQWLHAOkxEfsS2Vc+dHXi9NFiZGxaDzigNx2r
+ ADQn75urLkEWlHLkf1hN9E0y2RnDvi2uZlyoUcjvQ3iglk8ppdM63j3dvkb2y4pvsm
+ GAvOytZQI9wcuRGC3jnqzZzpDzPPi73TAqQ1DCqnQrJQ0yZ6ieNAmU0SUJHdxnxIzP
+ oPvK3HAlThyXA==
+Message-ID: <sashiko-outbox-256303@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 16/31] drm/msm/dpu: add per-stream MST encoders
+Subject: Re: [PATCH v10 13/31] drm/msm/dp: add MST connector creation and
+ topology callbacks
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-16-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-13-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-16-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-13-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:36:15 +0000
+Date: Tue, 08 Dec 2026 11:37:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,175 +53,287 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] drm/msm/dpu: SST and MST stream 0 encoders alias hw_intf
-  without exclusion
-- [Medium] drm/msm/dp: MST panels copy uninitialized hw_revision in
-  msm_dp_mst_attach_encoder()
-- [Medium] drm/msm/dp: per-stream dp_panel devres leak in
-  msm_dp_mst_attach_encoder()
-- [Medium] drm/msm/dpu: MST encoders query SST state for widebus and
-  periph flush
-- [Medium] drm/msm/dpu: _dpu_kms_initialize_displayport() creates MST
-  encoders for eDP
+- [High] drm/msm/dp: msm_dp_mst_atomic_best_encoder() ignores
+  state->duplicated
+- [High] drm/msm/dp: use-after-free of msm_dp_mst after
+  msm_dp_mst_mgr_destroy()
+- [Medium] drm/msm/dp: unlocked full_pbn read in
+  msm_dp_mst_connector_mode_valid()
+- [Medium] drm/msm/dp: async pm_runtime_put_autosuspend() in detect
+  races remove()
+- [Medium] drm/msm/dp: missing unregistered check in
+  msm_dp_mst_connector_detect()
+- [Low] drm/msm/dp: unchecked drm_connector_set_path_property() return
+  value
+- [Low] drm/msm/dp: unbounded mode->clock passed to
+  drm_dp_calc_pbn_mode()
 --
 
-commit 0e59ec517e844f8384f69c2d7b99da2d3ec9acc1
+commit b5c1a020bf0aab33a619b1975c8fa4d1d1fd57e3
 Author: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 
-drm/msm/dpu: add per-stream MST encoders
+drm/msm/dp: add MST connector creation and topology callbacks
 
-This commit creates a DRM_MODE_ENCODER_DPMST encoder for each DP MST
-stream during displayport initialization, wires up MST encoder helper
-callbacks, and attaches each encoder and its per-stream dp_panel via
-msm_dp_mst_attach_encoder().
-
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/dr=
-m/msm/disp/dpu1/dpu_encoder.c
-> index a8dcc8c684eb2..802cb62fc0102 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-> @@ -2742,6 +2742,24 @@ static const struct drm_encoder_helper_funcs dpu_e=
-ncoder_helper_funcs =3D {
->  	.atomic_enable =3D dpu_encoder_virt_atomic_enable,
->  };
-> =20
-> +static void dpu_encoder_mst_atomic_enable(struct drm_encoder *enc,
-> +				      struct drm_atomic_commit *state)
-> +{
-> +	dpu_encoder_virt_atomic_enable(enc, state);
-> +}
-
-[Severity: Medium]
-Does calling dpu_encoder_virt_atomic_enable() for MST encoders query the
-SST panel and connector for widebus and peripheral-flush decisions?
-
-dpu_encoder_is_widebus_enabled() calls msm_dp_wide_bus_available(), which
-checks the SST dp->panel->msm_dp_mode.out_fmt_is_yuv_420, and that flag is
-never cleared on unplug or disable.  If an SST display runs a YUV420-only
-mode, is unplugged, and an MST hub with RGB monitors is then connected,
-the DP controller enables widebus and halves the stream pixel clock while
-DPU INTF leaves INTF_CFG2_DATABUS_WIDEN clear and skips horizontal timing
-halving, breaking MST video output.
-
-Similarly, dpu_encoder_needs_periph_flush() calls
-msm_dp_needs_periph_flush(), which inspects the SST root connector's
-display_info instead of the MST connector, so a YUV420-only mode on an MST
-connector would omit the peripheral flush and misconfigure widebus.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/ms=
-m/disp/dpu1/dpu_kms.c
-> index 554c61597a50e..f8175319c2db2 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-> @@ -707,6 +707,21 @@ static int _dpu_kms_initialize_displayport(struct dr=
-m_device *dev,
->  				return rc;
->  			}
->  		}
-> +
-> +		for (int stream_id =3D 0; stream_cnt > 1 && stream_id < stream_cnt; st=
-ream_id++) {
-> +			info.stream_id =3D stream_id;
-> +			encoder =3D dpu_encoder_init(dev, DRM_MODE_ENCODER_DPMST, &info);
-
-[Severity: High]
-Can the SST encoder and the MST stream 0 encoder be enabled concurrently
-on the same dpu_hw_intf?
-
-Both encoders use the same controller_id and stream_id 0, so
-dpu_encoder_get_intf() returns the exact same dpu_hw_intf and IRQ slots.
-Neither dpu_rm nor atomic_check prevents enabling both on separate CRTCs.
-
-If a compositor enables a new MST connector before disabling a
-disconnected SST connector, the second encoder hits WARN_ON(irq_entry->cb)
-in dpu_core_irq_register_callback() and clobbers the shared INTF timing.
-Disabling either encoder then tears down timing and IRQs for the sibling.
-
-atomic_check should reject concurrent SST and MST activation on the same
-DP controller, or dpu_rm should reserve DPU_HW_BLK_INTF.
-
-[Severity: Medium]
-Should this loop skip eDP controllers?
-
-msm_dp_get_dt_stream_cnt() returns the raw DT pixel clock count without
-checking is_edp, so a multi-stream DP controller with an aux-bus eDP panel
-(as allowed on SA8775P, QCS8300, X1E80100, and Glymur) gets spurious
-DRM_MODE_ENCODER_DPMST encoders and per-stream panels.
-
-_dpu_kms_drm_obj_init() counts those extra encoders in num_encoders,
-inflating max_crtc_count and converting SSPP overlay planes into primary
-planes for unused CRTCs.  Returning 1 from msm_dp_get_dt_stream_cnt() when
-is_edp is set (or gating MST setup on !is_edp) would avoid this.
-
-[ ... ]
+This commit registers the add_connector topology callback with the DRM DP
+MST manager and implements the MST connector operations, including port
+detection, mode validation, dynamic stream encoder assignment, and cleanup.
 
 > diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp=
 /dp_mst_drm.c
-> index 94f1382b09af9..41ac73c38d20b 100644
+> index 1d9d216a29349..94f1382b09af9 100644
 > --- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
 > +++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-> @@ -147,6 +147,26 @@ static int msm_dp_mst_encoder_stream_id(struct msm_d=
-p_mst *mst,
->  	return -1;
->  }
+
+[ ... ]
+
+> @@ -25,6 +35,269 @@ struct msm_dp_mst {
+>  	u32 max_streams;
+>  };
 > =20
-> +int msm_dp_mst_attach_encoder(struct msm_dp *dp_display, unsigned int st=
-ream_id,
-> +			      struct drm_encoder *encoder)
+> +static void dp_mst_connector_destroy(struct drm_connector *connector)
 > +{
-> +	struct msm_dp_mst *mst =3D dp_display->msm_dp_mst;
-> +	struct msm_dp_panel *dp_panel;
+> +	struct msm_dp_mst_connector *mst_conn =3D to_dp_mst_connector(connector=
+);
 > +
-> +	dp_panel =3D msm_dp_display_get_panel(dp_display, stream_id);
+> +	drm_connector_cleanup(connector);
+> +	drm_dp_mst_put_port_malloc(mst_conn->mst_port);
+> +	kfree(mst_conn);
+> +}
+
+[Severity: High]
+Can dp_mst_connector_destroy() use-after-free struct msm_dp_mst during
+driver teardown?
+
+msm_drm_uninit() runs msm_drm_kms_uninit() -> dpu_kms_destroy() ->
+msm_dp_mst_mgr_destroy() before drm_dev_put() executes
+drm_mode_config_cleanup() and flushes dev->mode_config.connector_free_work.
+msm_dp_mst_mgr_destroy() frees mst immediately without waiting for deferred
+connector destruction or external connector references held by open DRM fds.
+
+CPU0                              kworker (connector_free_work)
+msm_drm_uninit()
+  msm_drm_kms_uninit()
+    ...
+      msm_dp_mst_mgr_destroy()
+        drm_dp_mst_topology_mgr_destroy()
+          ... -> drm_connector_put()
+        kfree(mst)
+                                  dp_mst_connector_destroy()
+                                    drm_dp_mst_put_port_malloc()
+                                      port->mgr->dev  <-- use-after-free
+  drm_dev_put()
+    drm_mode_config_cleanup()
+
+Because port->mgr points to &mst->mst_mgr inside the freed msm_dp_mst,
+drm_dp_mst_put_port_malloc() dereferences freed memory, and any callback on
+a still-referenced connector also dereferences the freed mst_conn->dp_mst.
+Tying msm_dp_mst's lifetime to drm_device via drmm or refcounting it from
+each MST connector would prevent this.
+
+[ ... ]
+
+> +/* DP MST Connector OPs */
+> +static int
+> +msm_dp_mst_connector_detect(struct drm_connector *connector,
+> +			    struct drm_modeset_acquire_ctx *ctx,
+> +			    bool force)
+> +{
+> +	struct msm_dp_mst_connector *mst_conn =3D to_dp_mst_connector(connector=
+);
+> +	struct msm_dp_mst *mst =3D mst_conn->dp_mst;
+> +	struct msm_dp *dp_display =3D mst->msm_dp;
+> +	struct device *dev =3D &dp_display->pdev->dev;
+> +	enum drm_connector_status status =3D connector_status_disconnected;
+> +	int ret;
+> +
+> +	if (!dp_display->mst_active)
+> +		return status;
+> +
+> +	ret =3D pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		return status;
 
 [Severity: Medium]
-Will each MST dp_panel permanently retain hw_revision =3D=3D 0 here?
+Should msm_dp_mst_connector_detect() return connector_status_disconnected
+when drm_connector_is_unregistered(connector) is true, before dereferencing
+mst_conn->dp_mst or resuming runtime PM?
 
-msm_dp_display_get_panel() copies dp->panel->hw_revision during KMS init,
-before an external DP controller has ever been runtime-resumed.
-REG_DP_HW_VERSION is only read later in msm_dp_ctrl_reset() from
-msm_dp_display_host_init(), which only updates the SST dp->panel.
+During msm_drm_uninit(), drm_dev_unregister() marks connectors unregistered
+without unplugging the device, so an open DRM master issuing
+DRM_IOCTL_MODE_GETCONNECTOR can still enter msm_dp_mst_connector_detect()
+while KMS and IRQs are being torn down, or after msm_dp_mst_mgr_destroy()
+frees mst (causing a use-after-free on mst->msm_dp).
 
-With hw_revision stuck at 0, msm_dp_panel_update_sdp() silently skips
-writing UPDATE_SDP to MMSS_DP_SDP_CFG3 on DP 1.0/1.1 controllers when
-enabling or disabling VSC SDP on MST streams.
+> +	status =3D drm_dp_mst_detect_port(connector, ctx, &mst->mst_mgr,
+> +					mst_conn->mst_port);
+> +
+> +	pm_runtime_put_autosuspend(dev);
+> +
+> +	return status;
+> +}
 
-> +	if (!dp_panel) {
-> +		drm_err(dp_display->drm_dev,
-> +			"[MST] failed to allocate panel for stream %d\n", stream_id);
-> +		return -ENOMEM;
+[Severity: Medium]
+Can pm_runtime_put_autosuspend() queue an async suspend that races with
+msm_dp_display_remove()?
+
+msm_dp_display_probe() only calls devm_pm_runtime_enable() and never
+configures autosuspend, so pm_runtime_put_autosuspend() queues
+dev->power.work asynchronously onto pm_wq.  During driver removal,
+__device_release_driver() drops its runtime PM reference before
+msm_dp_display_remove(), while devres_release_all() cancels dev->power.work
+only after msm_dp_display_remove() returns.
+
+CPU0                              kworker (pm_wq)
+__device_release_driver()
+  pm_runtime_put_sync(dev)
+  msm_dp_display_remove()
+    msm_dp_display_deinit_sub_modules()
+      msm_dp_aux_put(dp->aux)
+    platform_set_drvdata(pdev, NULL)
+                                  pm_runtime_work()
+                                    msm_dp_pm_runtime_suspend()
+                                      disable_irq(dp->irq) <-- NULL deref
+  device_unbind_cleanup()
+    devres_release_all()
+      pm_runtime_disable()
+
+If pm_runtime_work() runs in that window, msm_dp_pm_runtime_suspend() hits
+a use-after-free on dp->aux or a NULL pointer dereference via drvdata.
+Using pm_runtime_put_sync(dev) here matches the rest of the msm DP driver
+and avoids queuing async work.
+
+[ ... ]
+
+> +static enum drm_mode_status msm_dp_mst_connector_mode_valid(struct drm_c=
+onnector *connector,
+> +							    const struct drm_display_mode *mode)
+> +{
+> +	struct msm_dp_mst_connector *mst_conn;
+> +	struct drm_dp_mst_port *mst_port;
+> +	struct msm_dp *dp_display;
+> +	int required_pbn;
+> +
+> +	if (drm_connector_is_unregistered(connector))
+> +		return MODE_ERROR;
+> +
+> +	mst_conn =3D to_dp_mst_connector(connector);
+> +	mst_port =3D mst_conn->mst_port;
+> +	dp_display =3D mst_conn->dp_mst->msm_dp;
+> +
+> +	/* Use minimum possible bpp (6bpc RGB, 8b10b) to avoid rejecting modes
+> +	 * that would be feasible at the actual link bpp. mode_valid must not
+> +	 * depend on negotiated parameters.
+> +	 */
+> +	required_pbn =3D drm_dp_calc_pbn_mode(mode->clock, (6 * 3) << 4);
+
+[Severity: Low]
+Can mode->clock overflow signed 32-bit multiplication inside
+drm_dp_calc_pbn_mode() when called before msm_dp_display_mode_valid()?
+
+msm does not set a mode_config.funcs->mode_valid clock cap, and DisplayID
+detailed timings can populate mode->clock up to 167,772,160 kHz.  With
+bpp =3D 288, clock * bpp in drm_dp_calc_pbn_mode() overflows INT_MAX above
+7,456,540 kHz and triggers UBSAN signed-integer-overflow; calling
+msm_dp_display_mode_valid() first bounds mode->clock against
+DP_MAX_PIXEL_CLK_KHZ.
+
+> +	if (required_pbn > mst_port->full_pbn) {
+> +		drm_dbg_dp(dp_display->drm_dev, "mode:%s not supported.\n", mode->name=
+);
+> +		return MODE_CLOCK_HIGH;
 > +	}
 > +
-> +	mst->mst_encoders[stream_id].enc =3D encoder;
-> +	mst->mst_encoders[stream_id].stream_id =3D stream_id;
-> +	mst->mst_encoders[stream_id].dp_panel =3D dp_panel;
+> +	return msm_dp_display_mode_valid(dp_display, &connector->display_info, =
+mode);
+> +}
 
 [Severity: Medium]
-Does this leak the per-stream dp_panel allocations across KMS init retries
-or DRM master unbind/rebind?
+Is this read of mst_port->full_pbn missing &mst->mst_mgr.base.lock?
 
-msm_dp_display_get_panel() allocates each panel with devm_kzalloc_obj()
-on the subordinate DP platform device, which outlives DRM master unbind
-and failed KMS init attempts.
+drm_dp_mst_handle_conn_stat() and drm_dp_mst_handle_link_address_port()
+update port->full_pbn under mgr->base.lock.  When connector->force is
+DRM_FORCE_ON or DRM_FORCE_ON_DIGITAL,
+drm_helper_probe_single_connector_modes() skips drm_helper_probe_detect(),
+so mgr->base.lock is not held when mode_valid() runs, causing a data race
+on full_pbn.  Using .mode_valid_ctx and acquiring
+drm_modeset_lock(&mst->mst_mgr.base.lock, ctx) would close this race.
 
-msm_dp_mst_mgr_destroy() frees mst and drops mst_encoders[i].dp_panel
-without releasing those panels, so each retry or rebind leaks one panel
-per stream until the DP platform driver is removed.
+[ ... ]
 
-Allocating them against dp_display->drm_dev or freeing them in
-msm_dp_mst_mgr_destroy() would match the MST manager's lifetime.
+> +static struct drm_encoder *
+> +msm_dp_mst_atomic_best_encoder(struct drm_connector *connector, struct d=
+rm_atomic_commit *state)
+> +{
+> +	struct msm_dp_mst *mst =3D to_dp_mst_connector(connector)->dp_mst;
+> +	struct drm_connector_list_iter conn_iter;
+> +	struct drm_encoder *enc =3D NULL;
+> +	struct drm_connector *iter;
+> +	unsigned long used =3D 0;
+> +	int stream;
+> +
+> +	/*
+> +	 * The core calls this twice per check, and relies on seeing the encoder
+> +	 * change to run steal_encoder(). So decide from the committed encoders
+> +	 * only, never write the connector state, and make the result depend
+> +	 * only on which connectors are enabled in @state.
+> +	 *
+> +	 * A connector that stays enabled keeps its stream.
+> +	 */
+> +	if (connector->state->best_encoder)
+> +		return connector->state->best_encoder;
+
+[Severity: High]
+Can ignoring state->duplicated here cause a NULL pointer dereference in
+steal_encoder() during system resume?
+
+On resume, msm_kms_pm_complete() -> drm_mode_config_helper_resume() ->
+drm_atomic_helper_resume() calls drm_mode_config_reset(), which resets
+every connector->state->crtc and connector->state->best_encoder to NULL,
+and then commits the duplicated pre-suspend state where
+new_connector_state->best_encoder still holds each connector's pre-suspend
+encoder.
+
+Because this function only inspects connector->state->best_encoder, it
+reassigns streams from stream 0 in connector_list order.  If two active MST
+connectors held stream encoders out of connector_list order before suspend,
+returning an encoder held by another connector in the duplicated state
+sends update_connector_routing() into steal_encoder(), which dereferences
+old_connector_state->crtc (NULL after reset).  Even with a single active
+MST connector previously on a non-zero stream, returning stream 0 triggers
+WARN_ON(!crtc && encoder !=3D conn_state->best_encoder) in set_best_encoder=
+()
+and leaves the old encoder bit set in crtc_state->encoder_mask.
+
+When state->duplicated is set, msm_dp_mst_atomic_best_encoder() should
+preserve new_connector_state->best_encoder and reserve the duplicated
+encoders in the first pass.
+
+[ ... ]
+
+> +	mst_conn->mst_port =3D port;
+> +	drm_dp_mst_get_port_malloc(port);
+> +
+> +	drm_object_attach_property(&connector->base,
+> +				   dev->mode_config.path_property, 0);
+> +	drm_connector_set_path_property(connector, pathprop);
+
+[Severity: Low]
+Should the return value of drm_connector_set_path_property() be checked?
+
+It allocates a DRM property blob and can fail with -ENOMEM, leaving the MST
+connector registered without a PATH property.  If an error check is added,
+the port malloc reference should be taken after it succeeds (or released on
+the error path) to avoid leaking port->malloc_kref.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D16
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D13
