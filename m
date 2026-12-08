@@ -2,67 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B2E606A336
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695C4606A692
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OHWjSNow
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eB3e15b/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D73D910E730;
-	Tue,  8 Dec 2026 14:09:26 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C60910E730
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:09:20 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id BDC061A19CC;
- Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 7F87860259;
- Tue,  8 Dec 2026 14:09:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 2C2DB11EA162F; Tue, 08 Dec 2026 15:09:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796738956; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=WmnW/RAx64CZuhm7scdubaJxum3PG2/GCkU+UTarsDI=;
- b=OHWjSNowat/eWJB4CfodKed7of4Xk/fKFOUuOAzYCz4xxcDhulOy0jE5JwL3xPl6ZmBvFB
- 2IlfUGtxQB+yaO4QTmTkWuoxpDv22fIhB3ItwNvTsNRQQ0DELjawrRZZJditNiiWrlZ1Ml
- mvTp5gm8MQR6B83nZYRIgCS90zEazLfwhz08SDxZU37sYvczLVNYcVrrOJdzCExA09aYDT
- FgVxeJ5wED8oYFpNcgBfGbKabo2FDgZB6Lc5XOkHP8dIHaMa7xCGY9ICA9du7DKIbxh1Mw
- amj8UHWVw3zqEAxbytsXSEpMO06VtPqGZaNIGV3idiVXk3AVobJZ/4LvX1uV9g==
-Message-ID: <53f7775e-0cf7-4352-b3aa-97dad3b694bd@bootlin.com>
-Date: Tue, 8 Dec 2026 15:09:06 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id C86DC10FA7D;
+	Tue,  8 Dec 2026 14:11:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B99F10FA8A
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:11:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0C7E245118;
+ Tue,  8 Dec 2026 14:11:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ED371F0092B;
+ Tue,  8 Dec 2026 14:11:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796739072;
+ bh=WyNxLrgR8HTQG2MA86h24rFp/Yh/ld1rByEILXdLX80=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=eB3e15b/iOFOwINlnxjx1oaYJCyuEBQvMjthstXR6VNSKBAWOhES52Pv1b8iLATsF
+ OZnzpFu91nJUdIuSvjHLK2vv3XrfVqszJncl9trE0+onV1IVIh5nuzZ75cdhjN8STS
+ ERzyt+WUNaeBAjTAgtYox5v8DBDiSgvJAcR7JCqS2Xorh6YSFWDXvfDGrtShbQAyj9
+ jRP7LNR5sH2jKRgfETd/12apOyB9Besen7VK1WDNtjgkXM4IcQGhiU9ie2fV5sqGzv
+ LCrX103PdoLVkcWn3wfSIdb7Ks3GmWzOn894WsPeL/uFLaAov5QAxZXsSuTHfWd8/X
+ 5hmbyFCytPfnA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Tue, 08 Dec 2026 15:10:57 +0100
+Subject: [PATCH v4 2/2] rust: impl_flags: add bitwise operations with the
+ underlying type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/43] VKMS: Introduce multiple configFS attributes
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com,
- Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>,
- Harry Wentland <harry.wentland@amd.com>,
- Lucas De Marchi <demarchi@kernel.org>,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
- Randy Dunlap <rdunlap@infradead.org>,
- Nick Desaulniers <ndesaulniers@google.com>,
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com,
- victoria@system76.com, thomas.petazzoni@bootlin.com,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, llvm@lists.linux.dev,
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-impl-flags-additions-v4-2-e4590231cbd4@kernel.org>
+References: <20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org>
+In-Reply-To: <20261208-impl-flags-additions-v4-0-e4590231cbd4@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3125; i=a.hindborg@kernel.org; 
+ h=from:subject:message-id;
+ bh=oW/11c6+5KPv+jKNr/op6eBA30Lw1S8E5ae5LC7eqg4=; 
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGA/1VGwsEV+7SOdVs0vsfPz4HH6fmxFk99M6P
+ 11JfZJkYJqJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxgP9QAKCRD6UCkIqsW9
+ 0PfWEACTxn+WuBxOv6HACa3ElDKTDX8BJYumQ6xr12QoYbWbVC2N7DYNPIZe/EB+ddjdSSBkYrY
+ x1BvbVD7BL47yWnKqj/4WEkwrqR4/bETZ9KP6nwfK4NjErdbggqex5u3x82at2TKCinasBkSPKE
+ JC1Abri9sKh4Vl0XQosLm54o4qf7Yd93mCP3LMtp9S364MHFQMI/6UJeeJozLAk1cwNsaDEFoaN
+ k6aavCt6CTgtcAhBqJHnS+AU1JRvakE5pmCYrxebqmJxH7PSimchQxvxtY59gd4Ia5S/iagyAgB
+ a/GxA8lqndeGMH344NkNYH0ozOFyw6s+3YxbYpIxbkngxMBpHMpEhyNHObtb/GWlR9tyy5tjUAm
+ /mVerhSxBXnXbDiNcOgL03az5EdAo4y9Q1VA5fe4DxlVSj9/mGl6F5aclaesufqOnHR7ZFpNQjb
+ 0RBPviawRcmA2QCmrvrihXZO7b40nnewV3lmugXLbWLQuAv2coJMjRv9QcAQQplWquBKmfVgjLY
+ i0iOmi1lvQd/kbF45HpMZA8PRcmvzjgDHfTLvlvYsZldw1WXU+AjZf7pEmfndez6e0puUL+I7sA
+ WeyFQnQ2ruZsDMQYOmxE8f6Q4xR+LjcsFa9uunaEllv0PDYux0tPVixZs744czNJSpzHehg7pu3
+ 3JwTyIYjyY0lmHQ==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,66 +79,105 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add bitwise or operations between the flag value enum and the underlying
+type, so a flag value can be combined directly into an integer field of a C
+struct.
+
+Rust abstractions that configure a C struct assign to a raw integer field,
+often conditionally and from more than one place. The upcoming
+`block::mq::gen_disk` conversion declares a `Feature` enum with
+`impl_flags!` and folds individual flags into `queue_limits::features`.
+With only the `From` implementation from the previous patch, that reads:
+
+    let mut lim: bindings::queue_limits = pin_init::zeroed();
+
+    if self.rotational {
+        lim.features = Feature::Rotational.into();
+    }
+
+    #[cfg(CONFIG_BLK_DEV_ZONED)]
+    if self.zoned {
+        lim.features |= u32::from(Feature::Zoned);
+    }
+
+    if self.write_cache {
+        lim.features |= u32::from(Feature::WriteCache);
+    }
+
+With this patch:
+
+    let mut lim: bindings::queue_limits = pin_init::zeroed();
+
+    if self.rotational {
+        lim.features = Feature::Rotational.into();
+    }
+
+    #[cfg(CONFIG_BLK_DEV_ZONED)]
+    if self.zoned {
+        lim.features |= Feature::Zoned;
+    }
+
+    if self.write_cache {
+        lim.features |= Feature::WriteCache;
+    }
+
+Note the asymmetry of the first assignment to the rest. The plain
+assignment can be written `Feature::Rotational.into()`, but the compound
+assignments cannot use `.into()`: `u32` implements both `BitOrAssign<u32>`
+and `BitOrAssign<&u32>`, so the target type of `.into()` is ambiguous and
+inference fails with E0283. Without these implementations, every compound
+assignment has to name the underlying type explicitly.
+
+An `as` cast is one way around that, but we try to avoid casts, and unlike
+`u32::from` it would keep compiling silently if the field type were
+widened.
+
+The other option is a container temporary: accumulate into a `Features`
+value using the operators the macro already generates, then assign
+`features.bits()` to the field at the end. This requires a new temporary
+per flag field we want to assign and clutters the code.
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+ rust/kernel/impl_flags.rs | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/rust/kernel/impl_flags.rs b/rust/kernel/impl_flags.rs
+index 016d9908a760..43bfd165ff14 100644
+--- a/rust/kernel/impl_flags.rs
++++ b/rust/kernel/impl_flags.rs
+@@ -309,6 +309,22 @@ fn not(self) -> Self::Output {
+             }
+         }
+ 
++        impl ::core::ops::BitOr<$flag> for $ty {
++            type Output = Self;
++
++            #[inline]
++            fn bitor(self, rhs: $flag) -> Self::Output {
++                self | <$flag as Into<Self>>::into(rhs)
++            }
++        }
++
++        impl ::core::ops::BitOrAssign<$flag> for $ty {
++            #[inline]
++            fn bitor_assign(&mut self, rhs: $flag) {
++                *self = *self | <$flag as Into<Self>>::into(rhs)
++            }
++        }
++
+         impl $flags {
+             /// Returns an empty instance where no flags are set.
+             #[inline]
+
+-- 
+2.54.0
 
 
-Le 26/11/2026 à 12:28, Louis Chauvet a écrit :
-> VKMS have a wide range of options. The aim of this series is to introduce
-> many configfs attribute so VKMS can be used to test a wide range of
-> configurations.
-> 
-> PATCH 1-3 fix display and locking of the configfs attributes
-> PATCH 4-9 expose human readable strings from drm core
-> PATCH 10 is a fix for the default rotation value
-> PATCH 11 is ABI documentation
-> PATCH 12 introduce reference counting for vkms_config
-> PATCH 13 add a KUnit test for the device lifecycle
-> PATCH 14 added some error checks in plane configuration
-> PATCH 15 cleanup in plane_release
-> PATCH 16-17 change the display in configfs to be more readable
-> PATCH 18,19 plane name
-> PATCH 20,21 plane rotation
-> PATCH 22,23 plane color encoding
-> PATCH 24,25 plane color range
-> PATCH 26,27 plane format
-> PATCH 28 properly use zpos
-> PATCH 29,30 plane zpos
-> PATCH 31 back pointer to connector
-> PATCH 32,33 connector type
-> PATCH 34 preparation in connector initialization
-> PATCH 35,36 connector supported colorspace
-> PATCH 37,38 connector EDID
-> PATCH 39-41 dynamic connectors
-> PATCH 42,43 PATH property
-> 
-> PS: Each pair of config/configfs patch are independant. I could
-> technically create ≈10 different series, but there will be a lot of
-> (trivial) conflicts between them. I will be happy to reordoer, split and
-> partially apply this series to help the review process.
-> 
-> PS2: I am currently cleaning the IGT test series to validate all that,
-> it will be submitted separately.
-> 
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-To reduce the size of the series, I applied trivial patches and I will 
-split the series in two for the next iterations: fixing race conditions 
-then introducing new configfs.
-
-Applied:
-Documentation: ABI: vkms: Add current VKMS ABI documentation
-drm/vkms: Reset config->dev when the device creation fails
-drm/vkms: Add error handling in plane config creation
-drm/vkms: Simplify plane_release code
-drm/vkms: Explicitly display plane type
-drm/vkms: Use enabled/disabled instead of 1/0 for debug
-
-Thanks,
-Louis Chauvet
