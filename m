@@ -2,130 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B507D606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:14:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9B9606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ihK7DCGr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IFyOpSL9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKXB7qnc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1799C10E964;
-	Tue,  8 Dec 2026 19:14:07 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7870A10E964
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 19:13:55 +0000 (UTC)
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B8IqPOZ145311
- for <dri-devel@lists.freedesktop.org>; Tue, 8 Dec 2026 19:13:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- eb+uAvOtr65a63RcgQ8NRvCxR0a5fFQchlDrwYgNh48=; b=ihK7DCGrsp2BXMhB
- hVWvhFPoxrW/k3VxpDTININSwdvz1gZ0r4mJ7N43cKFO+VS0uY4NpEGF8moXjZ+J
- yb8zva8L2f+5e88T3ZoQt1pd4rAtEwQnDRHvrpIc/tdM8bxWtqOLJqA5fVRoYay4
- 1bBkBVcsEef8X6THNeE88B7cIzpwwzKewbC+ZIXtWukXrAFbkKdIY0U9/1g71J1X
- tMambjChVXC2L5d+hrJ8MX3MI7YUbGZhVxzl5MF4VVRrrRchGF+PWSpzN50Vq30j
- BP6PYdOa1jXdOPknNMmzu0EHn6q+tZ/cPuWYP0BF7Fy9xtrWq0E+HxO8m8BNbPYs
- eQfBHA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3nanxx-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 19:13:54 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id
- 98e67ed59e1d1-3b41f4ca1bfso135750a91.1
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:13:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FA4610E12E;
+	Tue,  8 Dec 2026 19:21:36 +0000 (UTC)
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com
+ [209.85.167.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4EC3F10FCBB
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:18:25 +0000 (UTC)
+Received: by mail-lf1-f48.google.com with SMTP id
+ 2adb3069b0e04-5bfbc67991cso754851e87.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 08:18:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746703; cv=none;
+ d=google.com; s=arc-20260327;
+ b=ObhMJKhGtO4Rl/gX7CLOlEm+VfkFv2Gu7Z/yXt5lbOu0ttdutpVe8mcPT1KD1KXHBA
+ S5yRs7LP2YGbiWsMZZUGolpXo8/fAs3oj79bOuNCXIK6PyaNRnHfN96Tcamm96z1NChv
+ MVBRgnn7mF4DnocaptG0GZkP41u9iFqnH9OiixbiLHHLxC17CIIrf5mw4MtFB4GXqa9v
+ FMUogcOKRf0rPvK1XEicYmJVN13g446xJCvjVMpiyeC8I2mPZlIGpXL5MueC/t+5lRvh
+ TgJbX0idXCTSZaFaji0xFwnCD0bByz3lp8sR2gRw53sOYtEox/E6ttIN1jnXMaH3196E
+ LLXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :mime-version:dkim-signature;
+ bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ fh=Iz5XZK7QQ/o1r89pytkSy317EKfLlctRPR7hxyEJG7k=;
+ b=HI4vo9TtkamU4KMipUaNGLnhWXbq3VTeSGhS4Ir7ffoiNA/1lCslcuzpufyAk4zDSE
+ AYkR9gHmemzccISsrXynBLcOlZz3voP0W+82PIb0dxJm7F8JiN7Osd8yzA/4aataQjdB
+ ZjkF1PP88GymjEW/FPtoXq9hK3FNtsW4wUxyvXAeG8RBkp6jt4Pusi0dCD5jNcoR+Mrm
+ 4fsdiC2ccU/5baIy/JUHJaDBFdizmXBy6R93eVBBB9fGFjMrjgmDD683hTxxXiDxVqSy
+ drCCKK6fTRKXeQol60jAouh008i0QfwZeL9D4lCkVWxfNvG3xi4W8E8Pl//563A6pKCy
+ zjRQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796757233; x=1797362033;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=eb+uAvOtr65a63RcgQ8NRvCxR0a5fFQchlDrwYgNh48=;
- b=IFyOpSL9wc9OOH4lfQuyYZTSP7+HT//PU4X+9Aw2h53R9a7aSxnngkOvb+wqy4Cz2T
- rbJ1M97RkeF/V2SRdgP2g1xUEBVfOkfbamFGHwBwUkn+C3S+nTRhpwHmX1np7I+0Hr6p
- pc5w2ejap/fuPFsjCmAeRWpn5wUGgDG1NABLUt2Noq7klKyoru3ALMb91+Du2v5bnSG9
- DV/DgiQcv55b+II6n8qJz02UMiuNMbNUurVuo2N56Z9QoFTncbHYq/WZq9AYRQqHW19F
- eHBydcwxA21feZLGoCg4sNKOaoF5D7gEkjI184WPSVDf6f9S+O16QtpV+I6l0cCy1WeX
- RSAw==
+ d=gmail.com; s=20260707; t=1796746703; x=1797351503; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ b=HKXB7qnckmlshO8EjbCFU52Mj8n9vT0jRG6+xCfR2ZSbG7N2WJS83ehxA9CWD9ACh6
+ KNo646PowMRoDr3VJu6GDUCeNN/zZZ+tIUditE+FlS0un7wI7DwlbNvyhuqPdEMRaPe1
+ fnrhozuyjME6HhQLUGfue3sgbwBIk6DC01QpJlaxXFtrVWDkGzAGhbUw89iBl3azAZ40
+ SI00u0JFUgV6ul8/sRWeJ8UxTjR6rLxmZwWJNnnhIrx+iopl9oUOqUPrr4xNQUeGGvpW
+ zmNDBiw5YmWzMyT1jKYkbYGjWpeKqkdTf90/69cQaOTw8cNQuQf0IHaIuTFXmPfZHhg8
+ hruQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796757233; x=1797362033;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=eb+uAvOtr65a63RcgQ8NRvCxR0a5fFQchlDrwYgNh48=;
- b=dbhNNOwOTpf77TIvVWRIU2COf3Gu8VmOwjBR9sMwzjZifdK+3fKC8VesrWw2xRYjO5
- WDN74kV1DaEm4qGUmuBFsirG39qfAR/blmSTQTsEeda6U6I2qkRyDQQXQ1A+tLs+8NHb
- eLZ4Z1/nMO4JeW0ZB5QfJCtR8PP9KKBpmSGGuxwjXTTMo81lf/+B0mVM0YUrEJL7gIQG
- pAQ+wMA1L00MtHT+I0QhvottJQEhIxciB/o5WDXNuvgV2yUMX+54aQpT1CnHTJqHpupy
- dMDoV/oyf8afy/2Rr19Ttcrme/izrW4QfIyv6C0Bp+Va2efl+8mKYFABluvIxpgSOOHQ
- ICpw==
+ d=1e100.net; s=20260707; t=1796746703; x=1797351503;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ b=Woxj9YZP1SDpWSEpU1wSttD5igKbGt+vhvVrCJUerYedPDvL6Bn3dqf3byToUSb1Br
+ SB+M3OTKSSFaN/86AT5xPXpDjRUQiTtx4XtGbkqLlQzBCOTbyMly//678OBArPCnxSko
+ 8lKLpFMx3Wvf3b9tn1BJZBrhhHQ988b4Rcq2tmI9kriS0jZPfja9zzNyI973qz6xV66T
+ 9nXC7bzNPewKaN5OmgaXVfbgx5voyPI5Nuf4wa/pPEU+1dn4GodAhj6r+xFvq7/1C0Lp
+ uOgakk8sDfcVu9JdStpJIGN6+ARWnITYSdcraTMIt7KwiJgNR6HjQjuc7jfGn636xMm9
+ 99CA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEWrWxtepzpzntnDMJMiETH11YkWR1c5+2fXWXWSxq3gwemiBg9PNCafiWKNMEkR4pbRCPcVS47ApQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGpAhpE4NzLHX7i2/wcLmhRRf7zKSCj9X3Y+1yCS+mQrZuMuI+f
- LnJeHtqgNVzFhBts5RedFD+grmG9F8/TEQ43yfhKJQGgUGkre4c83qJGVD4Lq1nWMEiySsBIzqX
- dR4INrXnQCJHdJY96SZOwPUCeMMAGqj+cU63BvbnyfKCTA2/QUftPcLd2vbLBHd7anmI8POA=
-X-Gm-Gg: AZFdTZdXrr+TKOsfRSLIQNZOXcv49VUOgczY8C5u2GJquBg3ays/4tj5GNg9zmveSF/
- ahCT6wmp8m8Axg8EhI8ZUjsW3E8gl9teBgKUMxqJIo9bAWj5Mgi5yVVdrMwSqaNuWs2TQwBwmOA
- sUPlfBAbpOmIIWbAhOWW97uTi9FK/ET8vCfO0zc5QK92HHCABW1Mi5UtfJ/xlU6aT2V7aXprlrc
- CDoLLl3nxOxWgjiCYOM64IK6nLGXBugTMf1CIfJ9W0bcBT7AIP5DkPX9yMaW+LR2rE17KdoimhI
- ljm+gGkgQboxa1WU/mICyLL4x1yEJf5wwLW1/jZ4qx5Bn7CIECK7DoSvV0VOTUT33MzHl7MqBEB
- At64o/AGH3/Z/6z68Vtm8HVKIKmzrP7thZGi4DZ1jlTdWZXgpI+EeuBwjeJbAb4hpMpFFZQM=
-X-Received: by 2002:a17:90b:42:b0:3b1:b66a:c05 with SMTP id
- 98e67ed59e1d1-3b86f370fd4mr514871a91.14.1796757233500; 
- Tue, 08 Dec 2026 11:13:53 -0800 (PST)
-X-Received: by 2002:a17:90b:42:b0:3b1:b66a:c05 with SMTP id
- 98e67ed59e1d1-3b86f370fd4mr514855a91.14.1796757233061; 
- Tue, 08 Dec 2026 11:13:53 -0800 (PST)
-Received: from [192.168.1.12] ([106.222.235.97])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b87163adf3sm158937a91.0.2026.12.08.11.13.50
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 11:13:52 -0800 (PST)
-Message-ID: <09b40fb8-7f2a-4cdc-a4f4-c14beb4cfd4d@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 00:43:49 +0530
+ AL+hErGsfockBEk8/J2tAoGn+cpTCENlYHOPYIJALUJbQJrEZIzRTjotixGGo5dkkFgluN7aTbnWyD7ZUcI=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGVK5bl7XpFsc7dXb1kjoBJZtr2p99G08AmdlNyUatmmWmqccuf
+ horK4Sldery6Itq8bw8viiQREsbIUI9M81WS7X0vPssN89qN7XrIJ9R0Ycht+gsKCxMqxNBKKaM
+ wCFIlb1TlDpnj4PzruAcCR/7GXWP1JEs=
+X-Gm-Gg: AZFdTZeYyxR6LDEHYfviRRDyhyaWqCnqgkS6ptIj+Nyu+9gC4hQ4zu1OG7240moAML/
+ Ec6SlyQNed824yB9w/KGFhoD9YcKXfTs1Esg1BGCUbwQnfrw1kCYugbgxr5B+8LtSMmx/lrhyOs
+ TH4JO2JRxY3pb5Ft/z/bRwYiseBcVOrrMqEXNud9msPkXke6m09vL+3HRj2msQEFAny7lDr/ewd
+ VHgTqYkjFz98ITAPRlpFNBS9Wqd/9AMiisjaJ44Q+ecTGx/mYdkPv4uaGt8WwteCElHiz+hsVqj
+ gDXLEBz3Bvl6xnoZkcWP8ODsam4rbgdX3kxFJo/rlBVIToR/aMDWtNxWMiI2UmdA0Xykq/fuycP
+ hhvwCd+nytXioy1rfJh5ze+h4get6Xes0FLWpn9ydWoXdMj53yMdykPCDyTrTbavn0deVBuUyH/
+ ENIqh5NQBMd2Ql7PVpfh5wojHUu5eTBxxV7IJIM5hZktZrHsYS1BRNhMKOcLxswJg11iCWyQctV
+ vMvQ3m+ZH22xiiaThSw6j2/TubgeJJs1DVozQ==
+X-Received: by 2002:a05:6512:3047:b0:5bf:b90a:62de with SMTP id
+ 2adb3069b0e04-5c385f41d1amr3380956e87.5.1796746701673; Tue, 08 Dec 2026
+ 08:18:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MAINTAINERS: Tweak Adreno GPU file paths
-To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
- open list <linux-kernel@vger.kernel.org>
-References: <20261204191323.96492-1-robin.clark@oss.qualcomm.com>
-Content-Language: en-US
-From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-In-Reply-To: <20261204191323.96492-1-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: VJv-OPIGDZA93bw5XTSF9fs41XlEeQPx
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b1856f2 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=5eIa6mayYxW3xQ4ZecIg8w==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=yTl08c2p5CTR7um7yOQA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2OSBTYWx0ZWRfX+U+4zkcoH2cg
- vc8DUazqz70zVCWCf44AwNsCmsYYqGuF/W/ldUd9dwDuK5qaf+hDW3Nmo7wmEFKOWfLlwgze1s3
- PMGcX3WsXov92ORvnGiYHy59CSI3Khw=
-X-Proofpoint-GUID: VJv-OPIGDZA93bw5XTSF9fs41XlEeQPx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2OSBTYWx0ZWRfX67zvwy4bS1hO
- Jpacw8r2grCvL9MulWgtNpRCkD4jYgPJRaq+pfnPljOsGkyPkMQUOPmJ+qx8r+kV1YOOPCizcXK
- kpFP9lcyTNUaFcIE87Pb/mUqnEefv9ufAZiE3/Mi4hLunMAcPwGtrVqxASSSZvRCmtt1yYt0Kzm
- 997w4IAnBPfW0AvDUWLpjtGFhII11WvspBK7qbKM7P7uXotszEpyMPLYXRK69gKSHpR9YAKbG0E
- L5tSth82G1UL5rTRcDh87SRKjZ321kPy703sMvBYrjknYgSgLlUBGEq5oqZLz3OoROSWM5s5Asj
- c3LUc2st/z0PB/GcV5QIXE2PRb8wKLpD2EXDpL/mCgfIBL+33jD5FLJwz/kB02TqpEo2UImrfcE
- NSOZuX6AL6BsVgKIj1yRlc0VlZOidd0zGqiflfFpzhSAWiJU7/83PuVJXuq62ffvuRDEkHudenq
- CajzpMyD57rMw/uSOuQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080069
+From: Jesus Gonzalez <jesusglezasenjo@gmail.com>
+Date: Tue, 8 Dec 2026 17:17:45 +0100
+X-Gm-Features: Aa3M54rXPFhiOjSJPc0pws5q0HS4QtJrrSZZOnsrVKeKJmUxXi0X8SAoIokQhY4
+Message-ID: <CANvK7tD1_LCtbT0UETa=nbKokSKPj+eDouwpq3=-pRtcTXoMZA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: Neil Zhong <neil.zhong@ugreen.com>, 
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Tue, 08 Dec 2026 19:21:35 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,49 +102,54 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Matt,
 
+This is another reproducer of the problem in this thread, on a
+different platform (Lunar Lake, 32 GiB, Wayland/niri, no video
+playback). Full logs are attached to
+https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9943.
 
-On 12/5/2026 12:43 AM, Rob Clark wrote:
-> In particular, include msm_gem*, msm_fence*, and a couple others that
-> are GPU related.
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Machine: Lenovo Yoga Slim 7 14ILL10, LNL Arc 130V/140V (8086:64a0),
+32 GiB, 8 GiB zram swap, vm.swappiness=3D10. Fedora 45 kernel
+7.3.8-300.fc45, niri 26.04, Firefox 161.0, Mesa 26.2.8.
 
-Reviewed-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Reproducer (fresh boot, idle desktop, Firefox open):
 
--Akhil
+1. drop_caches, then dd ~28 GiB of files until MemFree < 1.5 GiB.
+2. Run an anonymous memory hog (every page touched) until
+   MemAvailable is about 2.7 GiB; keep it alive.
+3. Run "btrfs filesystem du -s /.snapshots/*/snapshot" (28 snapshots,
+   about 110 s).
+4. Stop the hog.
 
-> ---
->  MAINTAINERS | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3091a3e37f47..ef2bdda8f44e 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -8289,9 +8289,14 @@ F:	Documentation/devicetree/bindings/display/msm/gpu.yaml
->  F:	Documentation/devicetree/bindings/display/msm/qcom,adreno-rgmu.yaml
->  F:	Documentation/devicetree/bindings/opp/opp-v2-qcom-adreno.yaml
->  F:	drivers/gpu/drm/msm/adreno/
-> -F:	drivers/gpu/drm/msm/msm_gpu.*
-> -F:	drivers/gpu/drm/msm/msm_gpu_devfreq.*
-> +F:	drivers/gpu/drm/msm/msm_fence.*
-> +F:	drivers/gpu/drm/msm/msm_gem*
-> +F:	drivers/gpu/drm/msm/msm_gpu*
-> +F:	drivers/gpu/drm/msm/msm_perfcntr.*
->  F:	drivers/gpu/drm/msm/msm_ringbuffer.*
-> +F:	drivers/gpu/drm/msm/msm_ringbuffer.*
-> +F:	drivers/gpu/drm/msm/msm_submitqueue.*
-> +F:	drivers/gpu/drm/msm/msm_syncobj.*
->  F:	drivers/gpu/drm/msm/registers/adreno/
->  F:	include/uapi/drm/msm_drm.h
->  
+Steps 1 and 3 alone do not reproduce it. 3 of 3 runs on stock.
 
+A/B, 3 runs each, stock ttm vs ttm_backup_bytes_avail() returning 0.
+Swap-out (~1.9-2.1M pages) and kswapd scan (~8.7-9.6M) are the same
+in both sets.
+
+                              stock             no backup
+  kswapd xe_bo_move           796/708/1067      0/0/0
+  stalls >=3D 100 ms            5/6/6 (17)        1/0/1 (2)
+
+The 2 remaining stalls are the Quickshell bar re-reading its text
+pages from disk, not GPU related. With stock, niri waited 240 ms in
+drm_exec_lock_contended and a Firefox render thread 165 ms in
+drm_exec_lock_obj.
+
+kswapd is woken at order 9 from ttm_pool_alloc_page() by the render
+threads themselves (QSGRenderThread, Firefox Renderer), with only 1-67
+free order-9 blocks in the Normal zone and ~20 GiB available. This
+matches your fragmentation-driven reclaim analysis.
+
+I am willing to test the priority series and the fragmentation series
+(or drm-tip) on this machine.
+
+Jes=C3=BAs
