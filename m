@@ -2,57 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93386606A698
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 06:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706F606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 07:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=V6TBZQLx
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E443210E1E9;
-	Tue,  8 Dec 2026 06:59:20 +0000 (UTC)
-X-Greylist: delayed 303 seconds by postgrey-1.36 at gabe;
- Tue, 08 Dec 2026 06:59:13 UTC
-Received: from mail-m83149.xmail.ntesmail.com (mail-m83149.xmail.ntesmail.com
- [156.224.83.149])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4948410E1E9
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 06:59:13 +0000 (UTC)
-Received: from [127.0.0.1] (unknown [61.154.14.86])
- by smtp.qiye.163.com (Hmail) with ESMTP id 701e01da5;
- Tue, 8 Dec 2026 14:54:06 +0800 (GMT+08:00)
-Message-ID: <403385d4-317e-45ac-b785-9799845b4ba4@rock-chips.com>
-Date: Tue, 8 Dec 2026 14:54:03 +0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92D0B10E453;
+	Tue,  8 Dec 2026 07:04:04 +0000 (UTC)
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD82D10E453
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 07:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=codeconstruct.com.au; s=2022a; t=1796713433;
+ bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
+ h=From:To:Cc:In-Reply-To:References:Subject:Date;
+ b=JHNjzgDkIJax1YThjDoIkw5hdxxuMO05GlNBxAa3rRpEfpEVZxYAkgjA4oJRNLz2c
+ sqGSqnQGiApv1h9LLsmwAjTomor4RxThfYZwJhi3zOTS4lMXmEHU5uG3U/lQUUFEK3
+ EehwnTKhpEr6w1Rm1Ntd3osU/mfnnvoY+HW90tKOaGgB3onZN9SFOYqyYt//ZjDTSi
+ +R8MHNKpiDwoFqGIKIqLDCbhL5qeWe/IiV2mnViUUqVBclwapmwsN1rU0itX08bsQB
+ aV2FVw9K4qtn7ochBkhkBYQ77jAbQeToT/BVxEH1p63MigAPx3B82Xu6vG4kkpioQ/
+ 1A9CUw4/7Yp8Q==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+ by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 56F056062B;
+ Tue,  8 Dec 2026 15:03:48 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Dmitry Ilvokhin <d@ilvokhin.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
+ linux-leds@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-hardening@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, Miguel Ojeda <ojeda@kernel.org>
+In-Reply-To: <cover.1793027261.git.d@ilvokhin.com>
+References: <cover.1793027261.git.d@ilvokhin.com>
+Subject: Re: (subset) [PATCH 00/10] treewide: switch to __nonnull_args() macro
+Message-Id: <179671342830.3873934.8249177906384712025.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:33:48 +1030
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>, Tim Surber <me@timsurber.de>,
- dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev
-References: <20261207213828.842285-1-me@timsurber.de>
- <sashiko-outbox-255253@kernel.org>
- <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
- <69b6fc54-e5c2-43e4-a8d3-13d4862cf563@rock-chips.com>
- <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2546e533903a7kunm1567d5975b703b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGBhPVkgfHRofGEgYT0IeTFYVFA
- kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
- 5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
- b=V6TBZQLxwjxRrcwLO/vwYZAn/XO267v3zpE1fZ6yknAkVuTZcBllujKZZFGTJ/iya5YTHFwj/ZrhX/recE7fhR67Lb9k9GzCBuvGE2I7/SYaVlY+WwOFxtHYwM2qywr/f5a3HH6ak/lTCtTsqaoL+zo+3+zxNdN7NwqNBj4Bsv0=;
- s=default; c=relaxed/relaxed; d=rock-chips.com; v=1; 
- bh=fnS/n3/Ckl6W7MdxXrUA3v8yrDrDX0gqxKpc/SsrdT8=;
- h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,188 +71,27 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chen-Yu,
+On Wed, 28 Oct 2026 08:19:39 +0000, Dmitry Ilvokhin wrote:
+> Commit 22302af28d3f ("cleanup: Annotate guard constructors with
+> nonnull") added the __nonnull_args() macro to wrap the raw compiler
+> attribute, keeping the attribute's quirks in one place rather than
+> open-coded at every call site.
+> 
+> This series replaces the remaining open-coded __attribute__((nonnull))
+> users with __nonnull_args() to standardize nonnull attribute usage
+> across the tree.
+> 
+> [...]
 
-On 12/8/2026 2:41 PM, Chen-Yu Tsai wrote:
-> On Tue, Dec 8, 2026 at 3:18 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>
->> Hi,
->>
->> On 12/8/2026 11:25 AM, Chen-Yu Tsai wrote:
->>> On Tue, Dec 8, 2026 at 7:12 AM <sashiko-bot@kernel.org> wrote:
->>>>
->>>> Thank you for your contribution! Sashiko AI review found 2 potential
->>>> issues to consider:
->>>> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
->>>>   zaps
->>>> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
->>>>   AXI master
->>>> --
->>>>
->>>> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
->>>> Author: Tim Surber <me@timsurber.de>
->>>>
->>>> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
->>>>
->>>> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_device()
->>>> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
->>>>
->>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> index 76d151b8bc52b..539181570127f 100644
->>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
->>>>>
->>>>>  static void vop2_disable(struct vop2 *vop2)
->>>>>  {
->>>>> -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>> -
->>>>>       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
->>>>>
->>>>> +     /* Resetting with the IOMMU still attached can hang the SoC */
->>>>> +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>
->>>> [Severity: High]
->>>> Does detaching from private->domain still leave the IOMMU active during the
->>>> AXI reset for PRIME buffers?
->>>
->>> So I think the bigger questions are:
->>>
->>> - Does the AXI reset also reset the IOMMU?
->>
->> Yes, it will.
-> 
-> Bummer.
-> 
->>>
->>> - Do we need to keep the dynamic IOMMU attach/detach for vop2?
->>>
->>> AFAIK the dynamic attach and detach was added at the time for vop because
->>> the IOMMUs lacked control of the shared clocks (and power domains). That
->>> is not true for vop2, so perhaps we could just drop the code around it?
->>>
->>
->> Could you please provide more background information?
-> 
-> My understanding is that when VOP MMU was added initially on RK3288 in
-> v3.19, it lacked associated clocks. The clocks were later added in v4.18.
-> Meanwhile, the VOP driver was added in v3.19 and DT enabled in v4.0.
-> 
-> For the IOMMU to work correctly its clocks need to be enabled for any
-> IOMMU maintenance operations. There is also a large comment above
-> rockchip_drm_dma_attach_device() in vop_enable():
-> 
-> /*
->  * Slave iommu shares power, irq and clock with vop.  It was associated
->  * automatically with this master device via common driver code.
->  * Now that we have enabled the clock we attach it to the shared drm
->  * mapping.
->  */
-> 
-> OOTH, when vop2 was added, all the IOMMUs had clocks described. Only
-> catch was RK356x on which the IOMMU initially was missing its power
-> domain, but that caused a hang and was fixed, and the fix was backported.
-> So I think vop2 doesn't really need dynamic attach/detach. But the AXI
-> reset complicates things.
-> 
->>> And all the IOMMU clocks for vop platforms missing were added in v4.18 in
->>> 2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
->>> helpers in the Rockchip DRM driver very complicated if not impractical.
->>>
->>
->> Could you be more specific? Does this imply that the private domain
->> should be removed?
-> 
-> The recent rework of 32-bit ARM DMA API [1] should allow the driver to
-> just attach all vops to the same domain (probably the one on the first
-> vop), instead of using a private domain. Then the standard dma alloc
-> API could be used, instead of the custom allocator and iova mapping it
-> currently has. In short, the driver could switch to GEM DMA helpers
-> and drop a lot of custom code. (It's probably doable now, following
-> the pattern of the exynos driver, but the API rework makes it simpler.)
-> 
-> But if the driver needs to manage the clocks around IOMMU operations,
-> it just gets messy. I haven't really mapped out what a workaround would
-> look like yet.
-> 
-> 
-> ChenYu
-> 
-> [1] https://lore.kernel.org/all/20261118-b4-arm32-iommu-dma-cookie-v4-0-0c5561288e22@nvidia.com/
-> 
-
-Thank you very much for sharing this information. We've actually been
-running into some issues with the private domain recently as well[2].
-Once we're able to migrate to the default domain, I think the problem
-will be resolved. :)
-
-Btw can we also make multiple devices get the same default domain on arm64 
-or other platforms?
-
-[2]: https://lore.kernel.org/all/20261204102757.47697-4-pavone.lawyer@gmail.com/
-
->>>
->>> Thanks
->>> ChenYu
->>>
->>>> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->dev
->>>> to group->default_domain via __iommu_group_set_core_domain().  Because
->>>> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
->>>> vop_mmu to group->default_domain and calls rk_iommu_enable().
->>>>
->>>> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->dev,
->>>> so PRIME dma-buf import and teardown map and unmap on group->default_domain
->>>> without holding vop2->vop2_lock:
->>>>
->>>> CPU0                             CPU1
->>>> vop2_disable()
->>>>   rockchip_drm_dma_detach_device()
->>>>     iommu_detach_device()
->>>>       rk_iommu_attach_device()
->>>>         rk_iommu_enable()
->>>>   vop2_reset_assert_deassert()
->>>>     reset_control_assert()
->>>>                                  rockchip_gem_free_object()
->>>>                                    drm_prime_gem_destroy()
->>>>                                      dma_unmap_sgtable()
->>>>                                        rk_iommu_zap_iova()  <-- SoC hang
->>>>     reset_control_deassert()
->>>>
->>>> When a compositor frees PRIME-imported buffers while the display is
->>>> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
->>>> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
->>>> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
->>>>
->>>> [Severity: Medium]
->>>> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
->>>> reads if standby times out?
->>>>
->>>> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
->>>> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which commit
->>>> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
->>>> used axi_rst to recover from), vop2_disable() still runs with aclk enabled.
->>>>
->>>> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
->>>> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases stall
->>>> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
->>>> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
->>>>
->>>> --
->>>> Sashiko AI review · https://sashiko.dev/#/patchset/20261207213828.842285-1-me@timsurber.de?part=1
->>>
->>
->> --
->> Best,
->> Chaoyi
-> 
+Thanks, I've applied this to the BMC tree.
 
 -- 
-Best, 
-Chaoyi
+Andrew Jeffery <andrew@codeconstruct.com.au>
+
