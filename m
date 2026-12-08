@@ -2,97 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AF4606A33E
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 00:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E69A606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 00:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=HeN1XsIG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A63110EAF2;
-	Tue,  8 Dec 2026 00:01:37 +0000 (UTC)
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com
- [209.85.219.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4EC7F10EAF2
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 00:01:31 +0000 (UTC)
-Received: by mail-qv1-f42.google.com with SMTP id
- 6a1803df08f44-9213f004a14so56262646d6.3
- for <dri-devel@lists.freedesktop.org>; Mon, 07 Dec 2026 16:01:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ziepe.ca; s=google; t=1796688090; x=1797292890; darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
- b=HeN1XsIGFUhX5eWWWBKAq81qB4XNYP/yby/U5ZvmJ3hWg8/fle2koiBdYAiKDf3oLC
- gLecoUgWDIFEYqmhxxLw+gY426mKLQpSCKUXICWsPmoG6Xv+A33JUKyPn2bz6x7Yc9rY
- FqijApQIkqkvMlh0pyx2gw+w/Z2Ioz3J5dWFqDhrSz0tsvitJHWOmvbDoh/bJem196dl
- qofEotT0/K29Wi4MxaMb7VXNiSMSrsPlqVN56bCAFD9d3cN1zWQVPGG2w4Z+u4Bvv4xi
- i+9qwVAMxgPfes22WXUxmwpThqkhG42SO7wcLIJyqz+6pZAONd2Wy49EmhFzErgcRNxp
- fncg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796688090; x=1797292890;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
- b=vDQD9C52hGQMvv/aoJhahev0rti8V3POCTLarLgmf6WU6QYSuJiuk/yqvpapwU1SaI
- iYCBVOuFln03Vz7N8lP2PZwL9LsvIjwdhklWQTNbYBlBD3T7k7bHE5S9BXxuZxGtKfva
- ryvMgzwhzPMGJuo1hCS4cr2RR/Z3tr+vUxx+DcFA6AombYovJaXy17rBXwAgU8fODfNJ
- SnmEU9emwoV1DZ1r5cZB7SRvqy17txnl6NCdkun3c5Zzt4B6i5R3B7m3fQXZ9xpEiS7i
- f1FX7axR927eSK4HgyxI4YDwDftiaF4g/ZLjwxNLC1cb/9BP06hQTTsws6AQ0ejuoGmT
- /1iA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEa1hhd8NbfF68Jzu1hpKZHr4HdBUKulsSp0tZNPtGxF2Ajv8dCdnGh9e2aF46SvG5aRzVm1LBwSlU=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8nx9VC74WsmSg6C+UxjKe0lGI+pgSydktpeWBZx5jxNO8QB5or
- /ZddzOfnWUsI9clvEF8o/iVEi+jy9YJkLPsoWncHsCo6QNSIHE9kPtKpDTanX+sj0bk=
-X-Gm-Gg: AZFdTZemqtaCVSPtNks7AGWbP27/LncAObzLrbiD93tGlo1yP98jLH/SvK7iJkWqzPp
- bdoH5Lyy1cMW51StsvMI4jWu+q7goh4pp3VNv3+66A4DTla60c043fIVsRWnEDCj0QkTq+vP3lu
- sgB+ifsLfXqSwAqXGqCq6H2/SMDe2uaCbnXhzrOGmmU7mKnTqs8mH5zISQ1jb00lBxl4ulmt88U
- wEfLHJPhdRh4p/ySN5vTf1pbMddQQ+8QLn/ma5CYVjadRbpmIodnHLp8vyR1uq8d7AjToTG1F8p
- ts32Vyam/5sxGG82gMnJ3TzqI3KW+8KlimACyNOWRG7RUOxJ/yOURjNRVjecmqQFh12viyRLpoS
- rdCp7VZsI9MstAgrwQYmv/eOgEdc2YLn3fN537icNebguZh66pElYzswAqL7MNOQVLJfA4ALZWH
- 62yzoCcsOxyA9Qmvw801JrDB8unIrWq4Ork21OBej1c1Z9FayyJ4rguGCB/oFX+Yg3K4PDd3lba
- fKvEcMfXl4/pNiwnGvZz8mivlgSyxeMyUW+ZsKSdjBtnfD4pZMadpujvmZY860cGcrOWL/lLlQC
- aHnvYpF8fGRqF4TEfXJFm8zFBzVX5byhdJyUGjXRWMwFrQumFtYsp9jaRKelhcJ9jfp8gq5YlwF
- R+L6IfUdN
-X-Received: by 2002:a05:622a:a19:b0:55d:846f:ca79 with SMTP id
- d75a77b69052e-55e38d73324mr190205291cf.55.1796688089859; 
- Mon, 07 Dec 2026 16:01:29 -0800 (PST)
-Received: from ziepe.ca
- (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net.
- [142.68.97.81]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-921e05b6264sm101372636d6.43.2026.12.07.16.01.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 16:01:28 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
- (envelope-from <jgg@ziepe.ca>) id 1xaie7-00000001Zcv-3Q8H;
- Mon, 07 Dec 2026 20:01:27 -0400
-Date: Mon, 7 Dec 2026 20:01:27 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
- adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
- mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
- shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
- suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208000127.GQ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 981E510EB0C;
+	Tue,  8 Dec 2026 00:05:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24B4C10EB0C
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 00:05:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 28CD260CA9;
+ Tue,  8 Dec 2026 00:05:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A741F00A06;
+ Tue,  8 Dec 2026 00:05:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796688317;
+ bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=GDJLF9ijBfQgzgoXNDAayEnalFL7Bc5QzRzqZkcCCzGLLTmBZKKixcdW+9FtnOvhJ
+ Gg/sax6D2AtZZHrI33h5ldX1iPzc6U/z0eYMZdvf1X2c2gNywF/6y71zriCgSW7113
+ fOuYbLoCaFSnS85mP7WSnEBu0lroO4Dml2bEF7qNJFC1lHiTYfexFCAr5KX7U7ThAc
+ J+uWjLOcUf0TfK4d0RQ/3TEhT1asotBpV3UnvnjO6S1BSjeFD2d13jCEor7aykVolZ
+ l4BAlnj6nZAwLQruFsUVRsXXr0PRDvBLDsF+kvhrtSkiAJoRb9lmhMfaF0qUvf8Y4P
+ NKgxsNfXYJglA==
+Message-ID: <sashiko-outbox-255431@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 24/34] gpu: nova-core: vgpu: add GSP plugin
+ communication buffer
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+ gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+ a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+ markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
+ joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
+ smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
+ kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
+ dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:05:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,69 +61,130 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 06:27:52PM +0000, Robin Murphy wrote:
-> On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> > This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> > that returns both the physical address and the length of the maximal
-> > physically contiguous mapping starting at a given IOVA, bounded by a
-> > caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> > traverse large IOVA ranges by actual mapping granularity instead of
-> > fixed PAGE_SIZE steps.
-> > 
-> > The core IOMMU layer accumulates across entries for drivers that only
-> > report single-entry lengths, so callers always get the maximal
-> > contiguous range from a single call.
-> 
-> I can't say I'm much of a fan of churning all the drivers with a fiddly
-> interface which only helps one very specific usage, which most of those
-> drivers will never do anyway...
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] nova-core: CommBufferRegion::initialize() leaves host_info
+  and response stale
+- [Medium] nova-core: CommBufferRegion::new() maps unused 2.5 MiB tail
+  into BAR1
+- [Medium] gpu: nova-core: missing BAR1 posted-write flush in
+  initialize()
+--
 
-IIRC the DMA API had one of these loops too, so I think is it more
-broad that just vfio.
+commit aafed4b165e0959fdbe8a594057a4517978c4e0e
+Author: Zhi Wang <zhiw@nvidia.com>
 
-> We already have the pgtable_walk interface in io-pgtable, so why not just
-> generalise that up to the IOMMU API level, and have VFIO accumulate physical
-> ranges with its own callback?
+gpu: nova-core: vgpu: add GSP plugin communication buffer
 
-I wanted to do this additionally.
+This commit adds CommBuffer and CommBufferRegion to describe and map
+the vGPU GSP plugin communication buffer through BAR1, check the plugin
+boot-ready marker, locate the plugin log regions, and initialize the
+control and response regions.
 
-> reducing the number of IOMMU API calls, then surely having the ability to
-> accumulate multiple physical ranges within a single walk call, without
-> having to restart walking each time, and then make just one combined unmap
-> at the end, is the ultimate?
+> diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/=
+nova-core/vgpu/gsp_plugin_comm.rs
+> new file mode 100644
+> index 0000000000000..5aa98fdaf7b9b
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+> @@ -0,0 +1,247 @@
 
-It is, but it is more tricky since you have to journal the ranges and
-then be able to restart your walk. Or maybe unmap can be done inside
-the walk without disturbing it, or something.
+[ ... ]
 
-Not sure how much benefit it brings, many vfio cases are large page
-and just being able to read the large page alone is already a huge
-optimization.
+> +    /// Map the communication portion of a plugin management heap.
+> +    pub(super) fn new(
+> +        bar_user: &'res BarUser<'res>,
+> +        mm: &'res SharedGpuMm<'res>,
+> +        management_heap: &VramRegion<'pool>,
+> +    ) -> Result<Self> {
+> +        let region =3D management_heap.subregion(0..u64::from_safe_cast(=
+size_of::<CommBuffer>()))?;
+> +
+> +        Ok(Self {
+> +            map: CommMapping::Mapped(BarMapping::new(bar_user, mm, regio=
+n, true)?),
+> +        })
+> +    }
 
-Even if we had a walker I'd still want to offer a better interface for
-getting back the iova with a size since that seems to be a common ask
-and is easy to use.
+[Severity: Medium]
+Does CommBufferRegion::new() need to map the entire 2.52 MiB CommBuffer
+(644 pages) into BAR1?
 
-> obviously be trivial), so initially you'd only need to bother with the
-> VFIO-relevant drivers, but I could see a complete conversion of all the
-> other "embedded" drivers being of some potential benefit to iommu-dma too.
+Only the first three 4 KiB pages (control, response, and message) are
+accessed over BAR1 MMIO; plugin_logs() only slices the physical
+VramRegion, and the remaining 641 pages (including the 2 MiB migration
+buffer) are never touched through BAR1.
 
-You see a use case there for walking?
+Mapping all 644 pages permanently pins ~121 MiB of contiguous BAR1 VA
+across 48 VFs instead of 576 KiB, and amplifies synchronous BAR0 PRAMIN
+page-table walks by ~215x per map and unmap under the SharedGpuMm and
+BarUser::vmm mutexes (~18k BAR0 MMIO ops on map and ~10k on unmap per
+instance).  Mapping only the 12 KiB control, response, and message header
+while keeping the full VramRegion for plugin_logs() and compile-time
+offsets for initialize() would avoid this.
 
-That said, I'm also not keen on seeing all the drivers converted like
-this. It is interesting to look at, and maybe fine, but we should
-start out smaller by adding the new API and then implementing in on
-top of the existing ops, and then optimizing it, possibly only in
-iommupt..
+[ ... ]
 
-Then if we add the walk op the call just becomes implemented that way.
+> +        io_write!(control, .migration_buf_cpu_access_offset, 0);
+> +        io_write!(control, .is_migration_in_progress, 0);
+> +        io_write!(control, .error_buff_cpu_get_idx, 0);
+> +        io_write!(control, .guest_rpc_trace_buff_cpu_get_idx, 0);
+> +        io_write!(control, .attached_vgpu_count, 1);
+> +        io_write!(control, .is_gr_init_done, 0);
+> +
+> +        io_write!(control, .message_type, 0);
+> +        // Replace the boot-ready marker with the initial RPC sequence.
+> +        io_write!(control, .message_seq_num, 0);
+> +        io_write!(response, .message_seq_num_processed, 0);
+> +        io_write!(response, .result_code, 0);
 
-Jason
+[Severity: Medium]
+Can CommBufferRegion::initialize() leave control.host_info,
+response.message_seq_num_received, and the rest of RawResponseRegion with
+uninitialized or stale VRAM contents?
+
+When a vGPU instance is destroyed and a later instance reuses the same
+management heap VRAM slot, nothing zeroes or scrubs mgmt_heap before
+initialize() runs.  Setting attached_vgpu_count to 1 without initializing
+control.host_info, or leaving response.message_seq_num_received and the
+GSP producer/status fields stale, can cause the GSP plugin to fail
+initialization or RPCs if it inspects those fields.
+
+Zeroing the 4 KiB control and response regions before populating the
+control fields would avoid exposing stale state to the plugin.
+
+> +        io_write!(control, .version, fw::VGPU_CPU_GSP_CTRL_BUFF_VERSION);
+> +
+> +        Ok(())
+> +    }
+
+[Severity: Medium]
+Should CommBufferRegion::initialize() flush its posted BAR1 writes before
+publishing control.version and returning?
+
+BAR1 writes are posted asynchronously, and initialize() writes to the
+response page (offset 0x1000) immediately before writing control.version
+on page 0 without any BAR1 readback.  Because the subsequent BAR0 VF
+doorbell in PluginRpc::rpc_call() uses a separate register path and does
+not flush prior BAR1 writes, the GSP plugin can observe stale or partially
+initialized control and response fields.
+
+Commit "gpu: nova-core: vgpu: add instance boot" already performs a BAR1
+readback in clear_plugin_ready() for the same reason.  Adding a BAR1
+readback after the response writes and after writing control.version (and
+similarly before ringing the BAR0 doorbell on submit) would ensure the
+writes reach VRAM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D24
