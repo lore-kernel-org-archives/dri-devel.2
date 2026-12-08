@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BC7606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 13:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B61606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 13:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrnpgwFA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt+WWyQb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CAB510E703;
-	Tue,  8 Dec 2026 13:47:41 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 30E8610E703
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:47:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82CE310E646;
+	Tue,  8 Dec 2026 13:49:28 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 831F910E646;
+ Tue,  8 Dec 2026 13:49:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0150B4193C;
- Tue,  8 Dec 2026 13:47:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C72D11F0092B;
- Tue,  8 Dec 2026 13:47:34 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CF0E66020A;
+ Tue,  8 Dec 2026 13:49:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C43B1F0092B;
+ Tue,  8 Dec 2026 13:49:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796737654;
- bh=gR7nE9qPFhLNTwYJ+uitmhEHrAQJ/e+MDtzyiLAhEz8=;
+ s=k20260515; t=1796737761;
+ bh=YewM6gN2/NdHrUO9xkctwvrmDooxVZmsGzs7STMCdLQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=UrnpgwFAqZwgNSiJWpNCEw4/BxaNBeLRSlCv6TNslvkqadNiV55T+qDb74eIEQCwT
- pYt9kwKLW2ZF2LD82anb6rKo9D3ulGdGYxgRItUb72+awslLgDm9MFhbgT7YAgkQ1y
- BRV3+hUcBLsTa+nR13QUTkKSh3n28/lpdQsda2pflZ/Fd13QiEBocsoPSM7M7gSAv7
- a/GQOD2tqSru125szeKrFna20EjQx++8TyjOoBOWp2y7RT3cGEBMd/eYIoj7ZDP9i+
- Ts5BeSSJ+MpQaIkwVPqJP1Mo6bw6CFJZqphSpckiXNu0/OJHVsuSL9VtcTpAQhXUPJ
- /vDiZS7SsQ74w==
-Message-ID: <sashiko-outbox-256667@kernel.org>
+ b=Bt+WWyQbeVR1xdiES/B5bc9ppk8UX+gRooW5dGKAXwtiXVpNRNAMI+d1NpFqlJP9B
+ lxJxaExjj3lGiLxs0n2pvWLF23Sh+X7kH8Vw1QsBx4jNcaMnyrlhLKoolb36VxoN4k
+ 5nis5gZ79Z37zPfHMsqvlzcf1M1Ay6ctL5UQ73ktzvIlnI83+ucB0NcpCENx9ixUhv
+ RB9fHPjl9otC2VlAy3polVuEPN64ObF3LdgvSDtXaCR1rBY8qm4JM4KcoupI+uI91U
+ 03srZgrTYe+V0WimOobKeUIHFij9q2bgkWq8Gfh7Yj0/EScJfi0D29Nz11odTow+y/
+ iveXN7kNNG3wA==
+Message-ID: <sashiko-outbox-256670@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] misc: fastrpc: exclude mapped buffers from
- inline overlap calculation
-To: "Juntao Hu" <hujt25@mail2.sysu.edu.cn>
+Subject: Re: [PATCH] drm/i915: fix slab UAF when unloading the module
+To: "GuangFei Luo" <luogf2025@163.com>, intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208132907.25686-4-hujt25@mail2.sysu.edu.cn>
-References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
- <20261208132907.25686-4-hujt25@mail2.sysu.edu.cn>
+In-Reply-To: <20261208095737.1872-1-luogf2025@163.com>
+References: <20261208095737.1872-1-luogf2025@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:47:34 +0000
+Date: Tue, 08 Dec 2026 13:49:21 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,90 +51,108 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] misc: fastrpc: fastrpc_put_args() reads DMA rpra fields
-  without READ_ONCE()
-- [Low] misc: fastrpc: fastrpc_put_args() allows reads from DMA metadata
-  header
+- [Medium] drm/i915: redundant rcu_barrier() in i915_vma_module_exit()
+- [Low] drm/i915: invalid Fixes tag and comment contradicting
+  i915_vma_free()
 --
 
-commit 6fee84e54efa22b8435ff8625c0ec34bfc8ae8ca
-Author: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+commit 02bcd065920625e96659390ec2d5d13eaf8b6fbe
+Author: GuangFei Luo <luogf2025@163.com>
 
-misc: fastrpc: exclude mapped buffers from inline overlap calculation
-
-This commit skips mapped and zero-length buffers when computing inline
-buffer overlaps in fastrpc_get_buff_overlaps(), and adds bounds checks
-for inline buffer copies in fastrpc_get_args() and fastrpc_put_args().
-
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index d141235154b29..81880e73fab7b 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-
-[ ... ]
-
-> @@ -1260,17 +1281,29 @@ static int fastrpc_put_args(struct fastrpc_invoke=
-_ctx *ctx,
-> =20
->  	for (i =3D inbufs; i < ctx->nbufs; ++i) {
->  		if (!ctx->maps[i]) {
-> -			void *src =3D (void *)(uintptr_t)rpra[i].buf.pv;
-> +			u64 src =3D rpra[i].buf.pv;
->  			void *dst =3D (void *)(uintptr_t)ctx->args[i].ptr;
->  			u64 len =3D rpra[i].buf.len;
-> +			u64 buf_start =3D (uintptr_t)ctx->buf->virt;
-> +			u64 buf_end =3D buf_start + ctx->buf->size;
+> drm/i915: fix slab UAF when unloading the module
+>
+> i915_vma_free() releases the vma with kfree_rcu(), so the release is
+> deferred to an RCU callback.  i915_vma_module_exit() destroys the cache
+> the vma was allocated from without waiting for those callbacks, so a
+> pending callback can still free a vma into a cache which no longer
+> exists.
+>
+> kmem_cache_destroy() does not cover this: it only waits for kvfree_rcu()
+> objects and, under CONFIG_SLUB_RCU_DEBUG, for SLAB_TYPESAFE_BY_RCU
+> slabs.  slab_vmas is neither, so the rcu_barrier() in
+> kmem_cache_destroy() is never reached for it.
+>
+> The device release path does not reliably cover this either:
+> i915_gem_drain_freed_objects() only calls rcu_barrier() while
+> i915->mm.free_count is non-zero, so the grace period is not waited for
+> when no object happens to be on the deferred free list.
+>
+> Wait for the pending RCU callbacks before destroying the cache.
+>
+> Fixes: 4cd3c5bdf167 ("i915/vma: use kfree_rcu to make sure vma are freed =
+after a rcu grace period")
+> Signed-off-by: GuangFei Luo <luogf2025@163.com>
 
 [Severity: Low]
-Should buf_start exclude the metadata header by adding
-fastrpc_get_meta_size(ctx), matching the lower-bound check in
-fastrpc_get_args()?
+Does the commit message and Fixes tag match this tree?
 
-Setting buf_start to ctx->buf->virt allows a malfunctioning or compromised
-DSP that modifies rpra[i].buf.pv in the shared DMA buffer to point into the
-metadata header and leak kernel virtual pointers (rpra[].buf.pv) and DMA
-addresses (pages[].addr) to userspace via copy_to_user().
+Commit 4cd3c5bdf167 ("i915/vma: use kfree_rcu to make sure vma are freed
+after a rcu grace period") is not an ancestor here, and i915_vma_free()
+still frees VMAs synchronously with kmem_cache_free().  The new comment in
+i915_vma_module_exit() also contradicts i915_vma_free() in the same file.
 
-> +
-> +			if (!len)
-> +				continue;
-> +
-> +			if (src < buf_start || src > buf_end ||
-> +			    len > buf_end - src) {
-> +				ret =3D -EINVAL;
-> +				goto cleanup_fdlist;
-> +			}
+The device release path also does not skip the grace period when
+i915->mm.free_count is zero: i915_driver_release() unconditionally calls
+rcu_barrier() via i915_gem_drain_workqueue() and
+intel_gt_driver_late_release_all().
+
+> diff --git a/drivers/gpu/drm/i915/i915_vma.c b/drivers/gpu/drm/i915/i915_=
+vma.c
+> index 16782d8579a85..90721a951c879 100644
+> --- a/drivers/gpu/drm/i915/i915_vma.c
+> +++ b/drivers/gpu/drm/i915/i915_vma.c
+> @@ -2309,6 +2309,14 @@ void i915_vma_make_purgeable(struct i915_vma *vma)
 > =20
->  			if (!kernel) {
-> -				if (copy_to_user((void __user *)dst, src, len)) {
-> +				if (copy_to_user((void __user *)dst,
-> +						 (void *)(uintptr_t)src, len)) {
->  					ret =3D -EFAULT;
->  					goto cleanup_fdlist;
->  				}
->  			} else {
-> -				memcpy(dst, src, len);
-> +				memcpy(dst, (void *)(uintptr_t)src, len);
->  			}
+>  void i915_vma_module_exit(void)
+>  {
+> +	/*
+> +	 * i915_vma_free() releases the vma from an RCU callback, which may
+> +	 * still be pending when we get here.  kmem_cache_destroy() only knows
+> +	 * about kvfree_rcu() and about SLAB_TYPESAFE_BY_RCU slabs, so it would
+> +	 * free the cache while the callback still has to release the vma into
+> +	 * it.  Wait for the pending callbacks to complete first.
+> +	 */
+> +	rcu_barrier();
+>  	kmem_cache_destroy(slab_vmas);
+>  }
 
 [Severity: Medium]
-Can the compiler reload rpra[i].buf.pv or rpra[i].buf.len after the bounds
-check here, bypassing it via a double-fetch?
+Is this rcu_barrier() needed at all?
 
-ctx->rpra resides in ctx->buf->virt, which remains DMA-mapped to the DSP
-until fastrpc_context_free().  Without READ_ONCE() on src and len, a
-compiler reload racing with a DSP write can pass unchecked values to
-copy_to_user() or memcpy(), causing an out-of-bounds kernel read.
+In include/linux/rcupdate.h, kfree_rcu() and kvfree_rcu() are identical
+aliases expanding to kvfree_rcu_arg_2().  kmem_cache_destroy() already
+calls kvfree_rcu_barrier_on_cache(s) unconditionally before shutting down
+the cache:
+
+mm/slab_common.c:kvfree_rcu_barrier_on_cache() {
+	...
+	if (cache_has_sheaves(s)) {
+		cpus_read_lock();
+		flush_rcu_sheaves_on_cache(s);
+		cpus_read_unlock();
+	}
+
+	rcu_barrier();
+	__kvfree_rcu_barrier();
+}
+
+Even if i915_vma_free() used kfree_rcu(), kmem_cache_destroy() already
+drains pending callbacks for slab_vmas (and a standalone rcu_barrier()
+would not flush RCU sheaves or batched queues on its own).
+
+Adding rcu_barrier() here only forces a duplicate global RCU barrier on
+module unload and documents the wrong slab/RCU contract, so this patch
+can be dropped.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208132907.2568=
-6-1-hujt25@mail2.sysu.edu.cn?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208095737.1872=
+-1-luogf2025@163.com?part=3D1
