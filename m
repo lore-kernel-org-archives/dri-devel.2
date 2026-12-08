@@ -2,95 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83D2606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E5E606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 04:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENVemDvS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHmOCE7t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 305D710EA6B;
-	Tue,  8 Dec 2026 03:55:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9EFB410E944
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 03:55:37 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1CDBE6242C;
- Tue,  8 Dec 2026 03:55:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796702136;
- b=gQmMb6vsVzgkT3a5QEK24NQehPNAGsc0Ri22jEKyU2iO0B/DZ6y1wFepvKWhISWOmOOZ
- gMnxZcm/brjwC8PLuWC3aPlFAPkCLUU7DUmV/2p7qxeURwssHpHeTKrF1RdTMYHHn8bN7
- NvaRDw8W/TFtnrTKG+p69tAjtR5EVYeCdR5+uhdgRWechlE0FtU1FxFB0Pb4ffntKxyMK
- 3195Ifg7wNFZTJJBHC+wgNXvAeMNn/34xAmQ3JUur5NhYtojcSTaHIaFvfq2GDwF8QuVL
- bUf0WRQZvGHJMw6mhnBH2yrjb8b3LTk1kAKfJ6dsPa2+HNhBrQgNX4VFn+xKhqAoVaQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796702136;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=GrfCTEnpbe2HVaSSVZt3Eu+vFqPjopI1oDmaquw1l1c=;
- b=PuNiY61wHSQQa1CggZVqDuzIi1R2mtv9Fz/I697aDr2+uHzQJ/CJse4xgXyEcq5ZGPjp
- mfmWZAp8OHzT+wRdUUayk7YPMvFeFTxHVxN4Ghc/iVOK6OTkw3IO7cTBwcy25vi4aJ4Lq
- u91H1GrsPPM+zeOjifDh0ff9GQIknxrp31870HUH9p1wol4z06AxJ1yDIJyyd3gr1jeV6
- BOI1PbYLe193TvuNpCHJkxi6BrzByT407aItkwVgichbFSUurvLlevM3VxZsxcfYZQC1t
- fvYHWx5CzE2WNrE7812LLtm6VaDPc5WA/04wqk+oE4dShYO+YB8lpWEL+h++puDRK+Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 140351F00A04;
- Tue,  8 Dec 2026 03:55:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796702136;
- bh=GrfCTEnpbe2HVaSSVZt3Eu+vFqPjopI1oDmaquw1l1c=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ENVemDvSrnOhOQD5bdjVZE8NLipUq4peYcf+KZnZCwxb3UyOW7Zm5fhI7ZjlmM86c
- uLRSgBIgw4+3BBnvHr4NEeg5hQ4k6ZwPjlYJ6FveT9B96so4tdNlpui82xjXzs6VyI
- 13lQP1gfFBwoO9C11uJwEl/msJOK+9PNxKkpGGbxibSoxIJtMKUNBYOOWqMojYS7rU
- o/afSVUHEhLCtoFL0kQ9SPY2l3ws8dmpTXEQ8SPQAuVUwysi7jQkynP/M8PcKM0g0H
- 0E/6RpBWMosP8+aHdMfKUu6I13RZdfSpunkV37htirm+ILwcQLWFarScGi9n4Jc5uw
- FAgiEZTg84X8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 968BC51117;
- Tue,  8 Dec 2026 03:55:35 +0000 (UTC)
-From: Chiyuki Akatsuki via B4 Relay
- <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Tue, 08 Dec 2026 11:55:33 +0800
-Subject: [PATCH v2 2/3] drm/rockchip: vop: Add support for RK3308
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C57D10E259;
+	Tue,  8 Dec 2026 04:39:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A681010EB25
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 04:38:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796704736; x=1828240736;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=;
+ b=NHmOCE7ty7Tnd1YWu4DV6GJmV0O295EfNCUJWZcjNby04l98hh3A96UZ
+ ueI9T1kFPbqhJt8p6CILni9wik6M3Aa6JcvXaVRS8hPswv69ZIjIR0owV
+ Ck8nm4X/RE1BeXA9yNmYlZxcXz2AJr2p8NlQG1B3JgBBhkLSfo5W9nPTy
+ 7FzC6H7gtSxHp2vLYOPM+Osd8vPJx8urZHNn5cjN+rZYcocTkkuQJeQhn
+ fl/6mOpPg5gInmL7+VQVAEagF7uAbTTLee05ZVouZ6B652JWAe2qbZjFK
+ vchqFxwoJe6WqFEaFaoGjnm3KJ+cht+ge22WrPlBx53sZpKugRin893GD w==;
+X-CSE-ConnectionGUID: mBAJpZm4Q9qWYkW/Mt+Jjw==
+X-CSE-MsgGUID: WAaKvD1rQrWw6ObeRvnFhw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5559634"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5559634"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 20:38:55 -0800
+X-CSE-ConnectionGUID: XZB9vlxUS1ixt08OsrF2bw==
+X-CSE-MsgGUID: Cx5UoxXmSRuJ8N/2vNKzhw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14681782"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+ by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:38:50 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xamyT-00000001r89-2F3n;
+ Tue, 08 Dec 2026 04:38:45 +0000
+Date: Tue, 8 Dec 2026 12:38:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ lvc-project@linuxtesting.org,
+ Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
+ power_off callback return void
+Message-ID: <20261208123022.zmLnogDs-lkp@intel.com>
+References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-rk3308-vop-v2-2-7697e1ae05c0@sakurapi.org>
-References: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
-In-Reply-To: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Chiyuki Akatsuki <thesnowfield@sakurapi.org>, 
- Yuanpai Zhang <ssp97@sakurapi.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796702133; l=2717;
- i=thesnowfield@sakurapi.org; s=20261208; h=from:subject:message-id;
- bh=nk/YJgDGlZkriVUXU7jSX0QmOgCrI9XWNULxHsNqAns=;
- b=zdlRtPqYAZ4c60D/sVy7Mrmls94Cv0ebjqDtBYADj51Im9KE2OLdavWKCbIlqXIiju+WJOfKi
- g2W6pxf08C9CM3H1o7jmcoPVHHKjp1Fv8oi3kLnbDm79PYc615lI4V4
-X-Developer-Key: i=thesnowfield@sakurapi.org; a=ed25519;
- pk=Dqfco+7n8ei1aHjpgdKFE7199peEjAWgpdn1VbeKKCI=
-X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/20261208
- with auth_id=1787
-X-Original-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,89 +83,91 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: thesnowfield@sakurapi.org
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Hi Nikita,
 
-Add VOP support for the Rockchip RK3308 SoC:
-- Internal RGB LCDC output interface.
-- WIN0 (primary, with scaling) and WIN1 (cursor) planes.
-- Max output resolution of 1920x1080.
+kernel test robot noticed the following build errors:
 
-Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
----
- drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6]
+[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-index 72301e0a3..38fb863be 100644
---- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-@@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = {
- 	.max_output = { 1280, 1280 },
- };
- 
-+static const struct vop_output rk3308_output = {
-+	.rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0),
-+	.rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1),
-+	.rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2),
-+};
-+
-+static const struct vop_common rk3308_common = {
-+	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
-+	.cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0),
-+	.dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14),
-+	.dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8),
-+	.dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7),
-+	.dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6),
-+	.dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2),
-+	.dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5),
-+	.gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0),
-+	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-+};
-+
-+static const struct vop_win_data rk3308_vop_win_data[] = {
-+	{ .base = 0x00, .phy = &px30_win0_data,
-+	  .type = DRM_PLANE_TYPE_PRIMARY },
-+	{ .base = 0x00, .phy = &px30_win1_data,
-+	  .type = DRM_PLANE_TYPE_CURSOR },
-+};
-+
-+static const struct vop_data rk3308_vop = {
-+	.version = VOP_VERSION(2, 7),
-+	.feature = VOP_FEATURE_INTERNAL_RGB,
-+	.intr = &px30_intr,
-+	.common = &rk3308_common,
-+	.modeset = &px30_modeset,
-+	.output = &rk3308_output,
-+	.win = rk3308_vop_win_data,
-+	.win_size = ARRAY_SIZE(rk3308_vop_win_data),
-+	.max_output = { 1920, 1080 },
-+};
-+
- static const struct vop_common rv1126_common = {
- 	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
- 	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-@@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
- 	  .data = &rk3188_vop },
- 	{ .compatible = "rockchip,rk3288-vop",
- 	  .data = &rk3288_vop },
-+	{ .compatible = "rockchip,rk3308-vop",
-+	  .data = &rk3308_vop },
- 	{ .compatible = "rockchip,rk3368-vop",
- 	  .data = &rk3368_vop },
- 	{ .compatible = "rockchip,rk3366-vop",
+url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
+patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d9876a4f7139a46cf97b38fb5550bb78c5e82633)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208123022.zmLnogDs-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/gpu/drm/exynos/exynos_dp.c:174:26: error: incompatible function pointer types assigning to 'void (*)(struct analogix_dp_plat_data *)' from 'int (struct analogix_dp_plat_data *)' [-Wincompatible-function-pointer-types]
+     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
+         |                                 ^ ~~~~~~~~~~~~~~~~~~
+   1 error generated.
+
+
+vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
+df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
+4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
+ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
+37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
+6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
 
 -- 
-2.20.1
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
