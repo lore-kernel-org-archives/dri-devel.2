@@ -2,65 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B93606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71850606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=CwlP3We1;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=cS7eHYtb
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=5qa+0rpV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C7EE610FC72;
-	Tue,  8 Dec 2026 15:44:57 +0000 (UTC)
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97F8110ECD1
- for <dri-devel@lists.freedesktop.org>; Fri,  4 Dec 2026 21:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420911;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=CwlP3We14w93jDU+fTB88ReW9l/NsNMvM5RxtsPdU+MsI3MW0IeKhzq06/gnCDcPlbRtyOdiC
- 7aTVW3ypw9yfuHnW3cMdlYvcPHkthXeM2FN2m4BgkcrEbECJq5O2lkKHItyszmlC4bkvX2cLycH
- m+BcfphcLTtyq4dth47W0iA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420911;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=cS7eHYtbaHfKNIN9dgUAYuOAJf3wi26Xon11TNZiaLs3U0aAeSSb7nUaZ1wD9tFbNXaSLP97Q
- Df2PHyfbWl5ada21RgBz+BC+vxbRxlEyUHjP6tsx3SUdA+s0ke8oXxH1vV4T20VFpjhqNLrN8pg
- OLtuE6iwaR3QOXzq6Csp/Vs=
-CFBL-Feedback-ID: 6b13352dbdf6700a868ff8a1:752b450d98e3391abd1de7e206e2ef49
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b13352dbdf6700a868ff8a1
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
-Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, David Airlie
- <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>, 
- Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>, Maarten
- Lankhorst	 <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>, Simona Vetter
- <simona@ffwll.ch>, Thomas Zimmermann	 <tzimmermann@suse.de>, Uwe
- =?ISO-8859-1?Q?Kleine-K=F6nig?= <ukleinek@debian.org>, 
- linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org, Linux kernel
- regressions list <regressions@lists.linux.dev>
-Date: Fri, 04 Dec 2026 16:48:28 -0500
-In-Reply-To: <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
-References: <20261025213027.842978-1-marex@nabladev.com>
- <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9FBC10FC7C;
+	Tue,  8 Dec 2026 15:45:05 +0000 (UTC)
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
+ [45.254.49.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C324110F8EE
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 10:18:23 +0000 (UTC)
+Received: from localhost.localdomain (unknown [120.234.36.158])
+ by smtp.qiye.163.com (Hmail) with ESMTP id 7026cce70;
+ Tue, 8 Dec 2026 18:18:20 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Johan Hovold <johan@kernel.org>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 1/4] misc: fastrpc: reject zero-size and PAGE_ALIGN-overflow
+ buffer allocations
+Date: Tue,  8 Dec 2026 18:16:38 +0800
+Message-ID: <20261208101641.11732-2-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208101641.11732-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2552950fe03a1kunmb286684215b71c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+ tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTkJDVklDSklCGkMdSkkaTVYeHw
+ 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+ Y+
+DKIM-Signature: a=rsa-sha256;
+ b=5qa+0rpVwRoC18YtbqQv4BDxbd1mz0H76MHPwme+gmGKenhUka8dQk3fwnnvZiFbPvCjjSKwxkSCFKVAQmXoN/OXULwn4v7yeYaMdduBfzfYVWr4+GcsOYIhL9tepW3buoLkGoS8lwH+LbXeh9FJC7sHO/xPDtfKwaOW+BedzHY=;
+ c=relaxed/relaxed; s=default; d=mail2.sysu.edu.cn; v=1; 
+ bh=BU5i0Yao81HyoN5ahXobpJYkU1CgEDLxM8kWGSUnspw=;
+ h=date:mime-version:subject:message-id:from;
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -73,140 +56,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi - did Dave ever pick this up? I'm back so I can look at this if not
+__fastrpc_buf_alloc() passes a user-controlled u64 size straight into
+dma_alloc_coherent() without checking for zero or PAGE_ALIGN()
+wraparound (and on 32-bit builds, truncation to size_t). Callers such
+as fastrpc_req_mmap() (FASTRPC_IOCTL_MMAP) and fastrpc_dmabuf_alloc()
+(FASTRPC_IOCTL_ALLOC_DMA_BUFF) forward unvalidated user sizes directly
+into this path.
 
-On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
-> On 10/25/26 22:30, Marek Vasut wrote:
-> > This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
-> >=20
-> > This breaks shutdown on ThinkPad W510, without the offending commit
-> > the system normally powers off, with the offending commit the
-> > system
-> > ends up spinning indefinitely and the CPU fan goes full throttle on
-> > shutdown.
-> >=20
-> > The behavior was already reported in debian bugtracker multiple
-> > times
-> > for various other computers too, and git bisect lands as this
-> > commit.
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1141969
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1146033
->=20
-> @airlied: given that you recently applied a few nouveau bugfixes,
-> could
-> you maybe pick this one up, too?
->=20
-> I'd even say it's eligible for -fixes, as I'd say this is still a
-> somewhat recent regressions and the fix hence "should be expedited",
-> as
-> Linus said some time ago[1].
->=20
-> And to make it obvious: this will reintroduce warnings during kexec
-> the
-> commit being reverted tried to fix. YMMV, but that seems like the
-> smaller problem.
->=20
-> Ciao, Thorsten
->=20
-> [1]
-> https://lore.kernel.org/all/CAHk-=3Dwis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6=
-SRUwQUBQ@mail.gmail.com/
->=20
-> > I tested the revert with Linux 7.2.12 from debian unstable, not
-> > next
-> > or drm trees, mainly because it was easier with debian test-patches
-> > script on that machine.
-> >=20
-> > Signed-off-by: Marek Vasut <marex@nabladev.com>
-> > ---
-> > Cc: Danilo Krummrich <dakr@kernel.org>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Li Chen <me@linux.beauty>
-> > Cc: Lyude Paul <lyude@redhat.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Ole Carlsen <ole.carlsen@tutamail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: nouveau@lists.freedesktop.org
-> > ---
-> > NOTE: Maybe the revert is not the ideal solution, but it does fix
-> > my
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 problem, and I think being able to shut =
-computer down is a
-> > good
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 functionality to have.
-> > ---
-> > =C2=A0drivers/gpu/drm/nouveau/nouveau_drm.c | 32 ----------------------=
--
-> > ----
-> > =C2=A01 file changed, 32 deletions(-)
-> >=20
-> > diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > index 5e1336615cf6d..36c74f9edaa83 100644
-> > --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
-> > =C2=A0	return ret;
-> > =C2=A0}
-> > =C2=A0
-> > -static void
-> > -nouveau_drm_shutdown(struct pci_dev *pdev)
-> > -{
-> > -	struct nouveau_drm *drm =3D pci_get_drvdata(pdev);
-> > -	int ret;
-> > -
-> > -	if (!drm)
-> > -		return;
-> > -
-> > -	if (drm->dev->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF
-> > ||
-> > -	=C2=A0=C2=A0=C2=A0 drm->dev->switch_power_state =3D=3D
-> > DRM_SWITCH_POWER_DYNAMIC_OFF)
-> > -		return;
-> > -
-> > -	ret =3D nouveau_do_suspend(drm, false);
-> > -	if (ret)
-> > -		NV_ERROR(drm, "shutdown suspend failed with:
-> > %d\n", ret);
-> > -
-> > -	pci_save_state(pdev);
-> > -	pci_disable_device(pdev);
-> > -	pci_set_power_state(pdev, PCI_D3hot);
-> > -	/*
-> > -	 *=C2=A0 This is just to give the pci power transition time to
-> > settle
-> > -	 *=C2=A0 before an immediate kexec jump. it=E2=80=99s mirroring the
-> > existing
-> > -	 *=C2=A0 nouveau_pmops_suspend() behavior, which already does
-> > -	 *=C2=A0 udelay(200) right after pci_set_power_state(...,
-> > pci_d3hot). In
-> > -	 *=C2=A0 ->shutdown() we=E2=80=99re allowed to sleep, so I used
-> > usleep_range()
-> > -	 *=C2=A0 instead of a busy-wait udelay().
-> > -	 */
-> > -	usleep_range(200, 400);
-> > -}
-> > -
-> > =C2=A0static int
-> > =C2=A0nouveau_pmops_freeze(struct device *dev)
-> > =C2=A0{
-> > @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver =3D {
-> > =C2=A0	.id_table =3D nouveau_drm_pci_table,
-> > =C2=A0	.probe =3D nouveau_drm_probe,
-> > =C2=A0	.remove =3D nouveau_drm_remove,
-> > -	.shutdown =3D nouveau_drm_shutdown,
-> > =C2=A0	.driver.pm =3D &nouveau_pm_ops,
-> > =C2=A0};
-> > =C2=A0
+On IOMMU-backed FastRPC devices, dma_alloc_coherent(dev, 0, ...) or a
+size that wraps PAGE_ALIGN() to 0 enters __iommu_dma_alloc_noncontiguous()
+with count == 0, causing __iommu_dma_alloc_pages() to return
+ZERO_SIZE_PTR (0x10) and triggering a deterministic kernel NULL pointer
+dereference in sg_alloc_append_table_from_pages().
+
+Validate that size is non-zero and will not overflow PAGE_ALIGN() or
+size_t in __fastrpc_buf_alloc(), returning -EINVAL otherwise.
+
+Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/misc/fastrpc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index adc6f85..fb25cb0 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -8,6 +8,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-resv.h>
+ #include <linux/idr.h>
++#include <linux/limits.h>
+ #include <linux/list.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
+@@ -480,6 +481,9 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
+ {
+ 	struct fastrpc_buf *buf;
+ 
++	if (!size || size > SIZE_MAX - PAGE_SIZE + 1)
++		return -EINVAL;
++
+ 	buf = kzalloc_obj(*buf);
+ 	if (!buf)
+ 		return -ENOMEM;
+-- 
+2.34.1
+
