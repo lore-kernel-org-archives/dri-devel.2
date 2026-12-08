@@ -2,34 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E1E606A338
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 13:46:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC51606A32F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 13:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kK6kDbEl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Bp12cg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A51010FAA5;
-	Tue,  8 Dec 2026 13:46:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0941B10FAA5
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:45:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33F5F10FAAE;
+	Tue,  8 Dec 2026 13:46:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A15D510FAB3
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:45:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3B25C61FC0;
- Tue,  8 Dec 2026 13:45:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6EC1F0092B;
- Tue,  8 Dec 2026 13:45:51 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8243B416B6;
+ Tue,  8 Dec 2026 13:45:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9AD1F00A06;
+ Tue,  8 Dec 2026 13:45:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796737552;
- bh=HwKlNWVXp1hvNkidn5gI3pWxZyXnUx4dgFCNH1siElY=;
+ s=k20260515; t=1796737556;
+ bh=o4qbXGZoOZ1YclVl2PM72sOYeyuSuJ9rLxFB0Jx3CsM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=kK6kDbElP0tqnloS+bseMxvECRPWG94gvrLY4v+oifcrWRISKfzZYubqHRKG9iRzZ
- jbH6wTF9NEVDmBG/Whl9eVUaN+L26KW2nYtR5FR92pZw4mUl3WfZv1L1+R2Sh1rAqb
- /d39UGS1bBmx48FX/f/13jmvouNocgKy/HwwisHqAzt5H1/8jpV9fG4cQz6NXHnZG6
- X4IzWYsBtH7c1ppoFKCIPL92nLDk2fpPQ2bnGWVgPLU6AjLwAte+M3VGLkRD5q73ov
- 3/Df3CQN/cpiSaLhrkFdU+NVS38YyITGo6ukTyZyquJvqqHIPFcImwvn4RJHyPFeWl
- G93NrdXks7+lg==
-Message-ID: <sashiko-outbox-256656@kernel.org>
+ b=B0Bp12cgJySd2+KvXt16IT/W3NRl8yVGSKAuSmeyxCwhBaldlzUCHASGWL3GHCTSY
+ QpLeA9vn2bUL+bHAHjkrQ2bhTClwxaELMBxFsyfOSpL3Lg0Vd3ahUgo+BV1qmDNVT8
+ YfyqkgW7LA5h+Z3Kb0kKLa+qND41F7llT2MzGtUVxSTWgM1LSHflUsl+GF0Eb6WpsM
+ kOxAJJWx11BeyVQAQPioceWsdV7qCAefCcIS77sTtitp8dFrYSpVp5/RkovvQ9TSCd
+ ErcPLxCihp4reP/ZarYE36rHJiafD6ZBE7Lb2CA3w+SBxWQr6ZPxK5soyYef1g0Fp8
+ Ax24JHKjwb1Dw==
+Message-ID: <sashiko-outbox-256663@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 02/10] stackdepot: add caller-owned stack trace fetching
+Subject: Re: [PATCH v5 09/10] stackdepot: Store compressed frames in stack
+ records
 To: "Matt Fleming" <matt@readmodwrite.com>,
  "Andrew Morton" <akpm@linux-foundation.org>, "Marco
  Elver" <elver@google.com>
@@ -49,14 +50,14 @@ Cc: "Alexander Potapenko" <glider@google.com>,
  Sandoval" <osandov@osandov.com>, "Caleb Kan" <calebkan1106@gmail.com>,
  linux-mm@kvack.org, kasan-dev@googlegroups.com,
  dri-devel@lists.freedesktop.org, kernel-team@cloudflare.com
-In-Reply-To: <20261207133807.3175503-3-matt@readmodwrite.com>
+In-Reply-To: <20261207133807.3175503-10-matt@readmodwrite.com>
 References: <20261207133807.3175503-1-matt@readmodwrite.com>
- <20261207133807.3175503-3-matt@readmodwrite.com>
+ <20261207133807.3175503-10-matt@readmodwrite.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:45:51 +0000
+Date: Tue, 08 Dec 2026 13:45:54 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,46 +79,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] lib/tests: stackdepot_fetch_into_roundtrip() fails when depot is
-  disabled
+- [Low] stackdepot: kunit synthetic frames can collide with IRQ entry
+  text
 --
 
-commit a8f7ca2bfcc6bf3164e4e4f3c0de22e3906ce07f
-Author: Caleb Kan <ckan@cloudflare.com>
+commit fb2073d9f7b37dd218e7d4b27f4e4ed01aca59ef
+Author: Matt Fleming <mfleming@cloudflare.com>
 
-stackdepot: add caller-owned stack trace fetching
+stackdepot: Store compressed frames in stack records
 
-This commit adds stack_depot_fetch_into() to copy a stored stack trace
-into a caller-owned buffer and introduces built-in KUnit tests for it.
+This commit compresses persistent stack depot records on 64-bit kernels by
+storing frames within +/-2 GiB of _stext as signed 32-bit offsets, and adds
+KUnit tests covering the compression logic.
 
 > diff --git a/lib/tests/stackdepot_kunit.c b/lib/tests/stackdepot_kunit.c
-> new file mode 100644
-> index 0000000000000..c82fd5aef9a73
-> --- /dev/null
+> index 70e787e64b3c5..23f55cc42717b 100644
+> --- a/lib/tests/stackdepot_kunit.c
 > +++ b/lib/tests/stackdepot_kunit.c
 
 [ ... ]
 
-> +static void stackdepot_fetch_into_roundtrip(struct kunit *test)
-> +{
-
-[ ... ]
-
-> +	KUNIT_ASSERT_EQ(test, stack_depot_init(), 0);
+> @@ -59,6 +62,124 @@ static void stackdepot_fetch_into_rejects_missing_sta=
+ck(struct kunit *test)
+>  	KUNIT_EXPECT_EQ(test, nr_entries, 0U);
+>  }
+> =20
+> +#ifdef CONFIG_64BIT
+> +#define STACKDEPOT_TEST_COMPRESSED
 > +
-> +	handle =3D stack_depot_save(entries, ARRAY_SIZE(entries), GFP_KERNEL);
-> +	KUNIT_ASSERT_NE(test, handle, (depot_stack_handle_t)0);
+> +/* Return a distinct compressible frame for each @i. */
+> +static unsigned long stackdepot_compressible_frame(unsigned int i)
+> +{
+> +	return (unsigned long)_stext + 0x1000UL * (i + 1);
+> +}
 
 [Severity: Low]
-Does stackdepot_fetch_into_roundtrip() fail spuriously when stack depot is
-disabled?
+Can these synthetic frames past _stext collide with IRQ entry text?
 
-When booted with stack_depot_disable=3Don, stack_depot_init() still returns=
- 0
-because it exits early on stack_depot_disabled, while stack_depot_save()
-returns 0 and trips KUNIT_ASSERT_NE().  Should this test skip via
-kunit_skip() when stack depot is disabled?
+stack_depot_save() unconditionally calls filter_irq_stacks(), which truncat=
+es
+traces at the first frame matching in_irqentry_text().  Because these posit=
+ive
+offsets (including 0x123456 in stackdepot_compression_range()) fall a few M=
+iB
+past _stext, a frame can land in __irqentry_text or __softirqentry_text.
+
+When a non-final frame lands there, as is most likely across the 40-page sp=
+an
+in stackdepot_snprint_matches_stack_trace(), stack_depot_save() silently
+truncates the trace.  That causes layout-dependent KUnit failures and leaves
+trailing elements of fetched[] uninitialized before comparison.
+
+Using negative offsets below _stext (still within the signed 32-bit
+compressible range) would avoid colliding with kernel text sections.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207133807.3175=
-503-1-matt@readmodwrite.com?part=3D2
+503-1-matt@readmodwrite.com?part=3D9
