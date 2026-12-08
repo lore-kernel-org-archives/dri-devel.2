@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D674E606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A77A606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcHV2s0l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXY2NLA/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 40F5810E6AE;
-	Tue,  8 Dec 2026 11:34:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC92A10F9B0;
+	Tue,  8 Dec 2026 11:35:36 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9961A10E6AE
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:34:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F64010F9C8
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:35:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D9D846062A;
- Tue,  8 Dec 2026 11:34:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E41D1F0092B;
- Tue,  8 Dec 2026 11:34:13 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 893FF609E6;
+ Tue,  8 Dec 2026 11:35:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB751F00A04;
+ Tue,  8 Dec 2026 11:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796729653;
- bh=+B2ng0AvDR21oqiRl9KhSunZYZaCW9VY6AyuVBztfAI=;
+ s=k20260515; t=1796729729;
+ bh=54OmJ3bY+3odFzHv0qbiPCDPcRe9UDEniPnuFdea6Sk=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FcHV2s0lD3PbEKjht3NmRIGKitTjWHSPqq6J0y1xSFntZEf93TQYhgIf3Fc3xyrtu
- lsci7EtaQKXn2gk1y27qQgmvZ8FLNHZxCQbTWAk0gn4YE0yWyEsfcI7IS+b81E/XqV
- 9rGWfd9VgEAMtS2pK7bNnEWUsDvqG7yBnXWCxMPoSYmpF4ifpK/ur57BmVhKfkQLyz
- 9yxrA6ptkHnL4KtCZDiNxo3eZbp29VeGYP4QvbPpSRiTnZZGMq2YIovHthLQ0zkUpW
- 8QXbdRNFSOFAL6P5aR/L0nK0dwTBCXzpRpUHci4g/Ode5VtHVFaClYAE1cpaNXlsNG
- LtncPnyMkuLBA==
-Message-ID: <sashiko-outbox-256291@kernel.org>
+ b=VXY2NLA/n/ZS0/B9GmeY5X3Bo4dDzDgzM33IjWOteumnBYnPzItxxyn/y4qp7mkgU
+ HpIP8xJijV1WLd+WCreMDEpMvONwqEIggIYe6uZqDlHhxkKiKno5ragl5JCAHwiLsx
+ g17chVI2qjx/hahj/y6HiGIaNwiYEzJVuq2dXRkWtoYmYHQGNWJHcxDGQfAMGeZyh8
+ JLE30O+2Fpf8G7LmFsTk3r9u1BGD51yc9EY2hZGiwKp8ni7VEl+ignPdy2O8onuuJ5
+ czz8Taa/0r+WqhumfdoUsQ8YeyTw4zIRpGoCCJmrtJQATNU7zg3EUGJHi1ty5uWByi
+ 6QDkjmYJJcIJA==
+Message-ID: <sashiko-outbox-256293@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 19/31] drm/bridge_connector: suppress hotplug for
- IRQ_HPD without status changes
+Subject: Re: [PATCH v10 02/31] drm/msm/dp: add support to send ACT packets
+ for MST
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-19-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-2-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-19-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-2-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:34:13 +0000
+Date: Tue, 08 Dec 2026 11:35:28 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,112 +62,115 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/bridge_connector: unconditional detect() in handle_hpd()
-  breaks bridges
-- [Medium] drm/bridge_connector: IRQ_HPD suppression drops valid hotplug
-  uevents
+- [High] drm/msm/dp: unbounded msleep() in msm_dp_ctrl_mst_send_act()
+- [Medium] drm/msm/dp: race on ctrl->mst_mode and REG_DP_MST_ACT with
+  HPD handling
 --
 
-commit f304eadf9da7957e3eea84b30cee48f1236a9097
-Author: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+commit 4e6564e0eacc513d669950a99303fb25df783e05
+Author: Abhinav Kumar <quic_abhinavk@quicinc.com>
 
-drm/bridge_connector: suppress hotplug for IRQ_HPD without status changes
+drm/msm/dp: add support to send ACT packets for MST
 
-This commit changes drm_bridge_connector_handle_hpd() to notify the bridge
-chain first, re-run the bridge .detect() callback to update
-connector->status, and suppress hotplug uevents for IRQ_HPD when the
-status does not change.
+This commit adds msm_dp_ctrl_mst_send_act() and REG_DP_MST_ACT to trigger
+and verify DP MST ACT packets during stream enable and disable, along with
+mst_mode/mst_active state tracking in dp_ctrl and dp_display.
 
-> diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu=
-/drm/display/drm_bridge_connector.c
-> index c3db2fcc829a1..ae76cc17f407c 100644
-> --- a/drivers/gpu/drm/display/drm_bridge_connector.c
-> +++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-> @@ -160,15 +160,25 @@ static void drm_bridge_connector_handle_hpd(struct =
-drm_bridge_connector *drm_bri
->  					    enum drm_connector_dp_event event)
->  {
->  	struct drm_connector *connector =3D &drm_bridge_connector->base;
-> +	struct drm_bridge *detect =3D drm_bridge_connector->bridge_detect;
->  	struct drm_device *dev =3D connector->dev;
-> +	enum drm_connector_status old_status, new_status;
-> +	bool level_hpd;
-> +	bool changed;
+> diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp=
+_ctrl.c
+> index 185d2dd55feb6..86b6e79913e3c 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+
+[ ... ]
+
+> @@ -244,6 +245,37 @@ static int msm_dp_aux_link_configure(struct drm_dp_a=
+ux *aux,
+>  	return err;
+>  }
 > =20
-> -	mutex_lock(&dev->mode_config.mutex);
-> -	connector->status =3D status;
-> -	mutex_unlock(&dev->mode_config.mutex);
-> +	level_hpd =3D event =3D=3D DRM_CONNECTOR_NO_EXTRA_STATUS;
-> =20
->  	drm_bridge_connector_hpd_notify(connector, status, event);
-> =20
-> -	drm_kms_helper_connector_hotplug_event(connector);
-> +	mutex_lock(&dev->mode_config.mutex);
-> +	old_status =3D connector->status;
-> +	new_status =3D detect ? detect->funcs->detect(detect, connector) : stat=
-us;
-> +	connector->status =3D new_status;
-> +	changed =3D new_status !=3D old_status;
-> +	mutex_unlock(&dev->mode_config.mutex);
+> +int msm_dp_ctrl_mst_send_act(struct msm_dp_ctrl *msm_dp_ctrl,
+> +			     struct msm_dp_panel *panel)
+> +{
+> +	struct msm_dp_ctrl_private *ctrl;
+> +	const struct drm_display_mode *mode;
+> +	u32 frame_time_ms;
+> +
+> +	ctrl =3D container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_c=
+trl);
+> +
+> +	if (!ctrl->mst_mode)
+> +		return 0;
+> +
+> +	mode =3D &panel->msm_dp_mode.drm_mode;
+> +	frame_time_ms =3D DIV_ROUND_UP_ULL((u64)mode->htotal * mode->vtotal,
+> +					 mode->clock) + 1;
+> +
+> +	msm_dp_write_link(ctrl, REG_DP_MST_ACT, 0x1);
+> +	/* make sure ACT signal is performed */
+> +	wmb();
+> +
+> +	msleep(frame_time_ms);
 
 [Severity: High]
-Can calling detect->funcs->detect() unconditionally after
-drm_bridge_connector_hpd_notify() leak runtime PM references in msm_dp and
-break other bridge drivers?
+Can frame_time_ms cause an unbounded uninterruptible sleep in msleep()?
 
-On plug and SST IRQ_HPD, msm_dp_hpd_plug_handle() acquires a runtime PM
-reference and sets dp->plugged =3D true.  msm_dp_bridge_detect() then calls
-pm_runtime_resume_and_get() again and skips pm_runtime_put_sync() when
-priv->plugged is true, leaking a PM reference and blocking runtime suspend.
+Userspace with DRM_MASTER can submit a mode via DRM_IOCTL_MODE_ATOMIC with
+htotal and vtotal up to 65535 and mode->clock as low as 1 kHz (2 kHz on
+wide-bus SoCs), since drm_mode_validate_basic(), dpu_crtc_mode_valid(), and
+clk_rcg2_dp_determine_rate() do not reject these values.
 
-On unplug, msm_dp_bridge_detect() wakes the controller right after
-msm_dp_hpd_unplug_handle() and leaves AUX transfers enabled when phy_deinit
-is false; if a DPCD read fails while priv->plugged is true, it also clears
-priv->plugged so the next unplug returns early and skips teardown.
+With mode->clock =3D 1 kHz, frame_time_ms evaluates to 0xfffe0002, which
+__msecs_to_jiffies() treats as a negative int and converts to
+MAX_JIFFY_OFFSET (and 2 kHz on wide-bus SoCs still sleeps for ~25 days).
+This blocks the atomic commit thread in TASK_UNINTERRUPTIBLE while holding
+DRM modeset locks, wedging the display subsystem and triggering hung-task
+warnings.
 
-Bridges that already detect before drm_bridge_hpd_notify() now run
-.detect() a second time under the device-wide dev->mode_config.mutex,
-stalling KMS operations for up to 1,000 ms in __zynqmp_dp_bridge_detect()
-and up to 200 ms of mdelay(10) busy-waiting in msm_hdmi_bridge_detect().
-
-lt9611uxc_bridge_detect() unconditionally returns
-connector_status_connected when hpd_supported is false, overwriting a
-reported disconnect, and adv7511_detect() can rewrite HPD registers and
-flip status back to disconnected right after adv7511_hpd_work().
-
-Assigning connector->status =3D new_status directly also ignores
-connector->force, overwriting user-forced connector states.
+Since REG_DP_MST_ACT self-clears once hardware sends 4 ACT headers, polling
+it with readl_poll_timeout() and a bounded timeout would avoid arbitrary
+sleeps.
 
 > +
-> +	if (changed || level_hpd)
-> +		drm_kms_helper_connector_hotplug_event(connector);
+> +	/* Hardware clears this bit after sending 4 ACT headers */
+> +	if (msm_dp_read_link(ctrl, REG_DP_MST_ACT)) {
+> +		drm_dbg_dp(ctrl->drm_dev, "MST ACT trigger complete failed\n");
+> +		return -EINVAL;
+> +	}
 
 [Severity: Medium]
-Does gating drm_kms_helper_connector_hotplug_event() on changed alone for
-DRM_CONNECTOR_DP_IRQ_HPD drop valid connected-to-connected hotplug uevents?
+As reported by Dmitry Baryshkov on v7 [1], are ctrl->mst_mode and this
+REG_DP_MST_ACT read serialized against HPD teardown?
 
-When a downstream display on a DP SST branch device is swapped and signals
-DS_PORT_STATUS_CHANGED over IRQ_HPD, msm_dp_irq_hpd_handle() updates the
-EDID and increments connector->epoch_counter, while connector->status stays
-connected.
+DRM atomic commits do not hold dp->plugged_lock, while HPD handling does
+not hold DRM modeset locks.  While msm_dp_ctrl_mst_send_act() sleeps in
+msleep(frame_time_ms), a hot-swap and sink IRQ_HPD can reach
+msm_dp_ctrl_off_link() and gate the mainlink clocks before the read:
 
-Because this handler ignores connector->epoch_counter (unlike
-check_connector_changed()), the uevent is suppressed and userspace is left
-with stale modes.
+CPU0                              CPU1
+msm_dp_ctrl_on_stream()           msm_dp_bridge_hpd_notify()
+  msm_dp_ctrl_mst_send_act()        lock(&dp->plugged_lock)
+    msm_dp_write_link(...)          ...
+    msleep(frame_time_ms)           msm_dp_ctrl_process_phy_test_request()
+                                      msm_dp_ctrl_off_link()
+                                        msm_dp_ctrl_reset()
+                                        ctrl->mst_mode =3D false
+                                        msm_dp_ctrl_link_clk_disable()
+    msm_dp_read_link(...,
+      REG_DP_MST_ACT)  <-- unclocked register read
 
-Other connected-to-connected IRQ_HPD events that require a reprobe, such as
-DP_TEST_LINK_VIDEO_PATTERN compliance requests and link-status transitions
-to DRM_MODE_LINK_STATUS_BAD, are also dropped.
+Reading REG_DP_MST_ACT from link_base while link clocks are disabled can
+hang the SoC bus.
 
-In dp_altmode_configured(), an initial USB-C DP AltMode plug with
-pending_irq_hpd sends DRM_CONNECTOR_DP_IRQ_HPD (making level_hpd false), so
-if an earlier detect already marked the connector connected, the initial
-reprobe uevent is suppressed.
+Separately, msm_dp_display_enable() reads msm_dp_display->mst_active
+without dp->plugged_lock and passes it to msm_dp_ctrl_on_stream(), which
+writes ctrl->mst_mode.  Racing with HPD unplug or plug updating mst_active
+can corrupt ctrl->mst_mode across active streams and mismatch SST vs MST
+configuration and ACT signaling.
 
-Updating connector->status directly without advancing
-connector->epoch_counter on transitions also prevents later
-drm_helper_probe_detect() calls from detecting the change.
+[1] https://lore.kernel.org/r/y446bfbdgsqqwuu3masamj33cvcksp2xdeltvaeojpolg=
+ga3fg@awtfd4bgpy7h
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D19
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D2
