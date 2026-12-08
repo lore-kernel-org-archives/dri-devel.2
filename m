@@ -2,87 +2,138 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBE960A262F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D7606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 14:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX2xlJMu
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c80mi5WC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C28D510E724;
-	Tue,  8 Dec 2026 14:17:57 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4462010FAA7;
- Tue,  8 Dec 2026 14:17:52 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 527756244F;
- Tue,  8 Dec 2026 14:17:51 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796739471;
- b=v4qBanakezsDYJ3oLID5MK65Sdhwp7DSgYPx5gknq3SmOGoQx99k8NKL8oEdND3jsjNg
- CA9sWFpSv+ifVGnHRKS7elAaEPLNrjtm7ahCAb73x4qF8/B8pj93qUAFkL90zESqq9pWz
- QPE62KGTtS9yRGPPe/9bd7NCsRNBGStxP+tmEjVwxdkXcbLPQgOU7csNgDG6ISDhIIpAH
- FLmbu3R0sQfrjqJsrGl4EeWU+lqB/6BoAt6Al8c6duQ+vBHzuCG5IILGdvD2YihmTL/pr
- jFqL7WluHZbY+O1hwv+GYAcm8aCBMTjpu4Zimg1WM8Susywjlq5OG1pm3+HjnjfVY5w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796739471;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=8GqlmeOiaeIjUEZEaOB2KatqrD75JKI5P2k8NqswrUo=;
- b=gVqvwKn6HtD8URQ2jk6lcPEjhmnYjGMIBJCQNtWD3lcO8JyQV0BySc3dsyFOzakBreIu
- hDfXEqR862k3Nnubme6vsdVtdcu5HHSCaxKS4CsOs9HpBf1bU+AO+jC1soJFasznhroed
- NcQwllpv4BQCwA42lFu4+oFa9iwxYTsQyow5X96ACd7t5ae/axKPnt6Qowesv5OyOenSC
- fpYMu72raR9hED0GXUVJ7FhX04BpRO0XuyiDz6y8elo9NYg8JH2O3LX3SeEdoRWyQxf1+
- MF37NBqnCV1ZpsvvSX55dIx+cyJrsIiI1TobvRf6i1XjvmQRk5QsSw5+AlId5qO4szQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 568FF1F00A10;
- Tue,  8 Dec 2026 14:17:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796739471;
- bh=8GqlmeOiaeIjUEZEaOB2KatqrD75JKI5P2k8NqswrUo=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=bX2xlJMuVugRzrPMsvcZlP0wVdLfgi47k0iUKcesO0mylJz3/23vsO0DQ6RMDNoCs
- 7IeNkQOcEA4KCXd5OC3ftCdbqyfG+eby2Pv2ExC+M2o/Z++gPEgf810mhyPV/VhjkV
- 91YbvqnxJfix4gEN98Wh/bjrQaDA9ACXjISeZV7pNEcQi2ae7wunaekMjzbDDP1UqG
- GdcCS0H+4maHi4vGSg2Q5RCI7DH8/7XnsRIoQdyLm3jiCaaC+WZvuT+YZ0Y80ARlma
- eOu4qgPBzB9LMbGpG0JcJPzvBhl7GeBTseeg5dmTBDAPdUsNByroZmyJNSxd/oc1rL
- HkU5wXopG6Zag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C86E45137B;
- Tue,  8 Dec 2026 14:17:49 +0000 (UTC)
-From: Enrico D'Alberton via B4 Relay
- <devnull+enridalberton.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:16:43 +0100
-Subject: [PATCH] drm/nouveau/acr: bounds-check WPR patching and handle errors
+	by gabe.freedesktop.org (Postfix) with ESMTP id 054E310E6DE;
+	Tue,  8 Dec 2026 14:19:44 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010013.outbound.protection.outlook.com [52.101.61.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA3F210E6DE
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 14:19:37 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v0nKEjVyQwUYn+o0jaoa0CMbYAPoVrAWaVGjmtFDOf6htr5lnCVTL5nMqgJjA5xA5Fa1o4DeLNNvQy7uyH6u5MbwHjt9aR+IbkHwOcxcMiMcbbLJS/97w7YVzPRgzwDr9p2FkJGYZygbq7kO8+XYqu6t34z1QfoJcxyortYe4xiwWxtKBvv71A3E1E93yoUx4wYGQHz+ujPHq8t4Gshe3RScleVs+jHEqcRT/dMwUKs3G31KLXa51w577JZZZyQQ6giHda4cJ85/x2kJiwzr9Y8El3GTLtnCeX6H/Gor4nHwOB19+XQ28EDOaojCFyL1Q8Td4I25nVxh1M6uMxO2xQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R/NyxNfs1Y8ejlhjeopbWfpD2V6gvpt/R/cbJMuAEIw=;
+ b=GsrGuNyJn8DZnhboT91clraj1Af9V77fAz1ppUFa7uf7lhTeEIFzPAKweu668aBb/oOC2mTY0WxY3DzvdRxe4Tl3M/Dqypxf1kzoxLXjwvaeu72oQ2/uVO0Bb2RJNu2iaz2lWOtAjVkVXB+ZeQD50NH3qIjIQ+myT3IPgy8FXX/qBufjNtzNyDvaUqOjO6//wb/mEKO3uH0tF8zwJQR4DZMxHI9/tUbdaj+Fsz5IJB7Wak9q5+hrxMamomWipLCn88QAlkiPbcKjR5k8L6jB5fzXW4fOpnx3EnsUcM1lbwrGPbmUGYQfUUzPa7cMD9PkTv6XEshSbX0D7XW/QSacVA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R/NyxNfs1Y8ejlhjeopbWfpD2V6gvpt/R/cbJMuAEIw=;
+ b=c80mi5WCBVVJFq3YCdUgbRimQjZdtCtD88sFH40dlJ8O9czZpYJMG+In/HNUQpy50WYUtksxuG8TJSlXdfzI2QMBPNAVIm0+H8bOAe4DqWcX1iJEDd8s4lSocaq+77Tfge6R14AUg5x4a4eprEVhiL3SifNdvEPvBkr3zj2GWrPX9+R6RqTKhTjdCi4BtYwGE2DAt5JvlqxtiYJvg2nbPrgrvs8LHRYgGiIFh01TUWEYEMek36JF/zrxCNxsM1W17D36sx457cJAOaKxYQc0NWWfD0OuXhFEIV2jQlyiVB7u5VkAr/kColuO5DUrUakVJKK39hjdPsP4wn6cLvvqQQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com (2603:10b6:303:186::22)
+ by CY8PR12MB7707.namprd12.prod.outlook.com (2603:10b6:930:86::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 14:19:33 +0000
+Received: from MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac]) by MW4SPRMB0040.namprd12.prod.outlook.com
+ ([fe80::c804:9fea:ed28:49ac%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:19:31 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 23:19:28 +0900
+Message-Id: <DNFF0QTH8LDF.19U1486HZMO7R@nvidia.com>
+Cc: "Yury Norov" <ynorov@nvidia.com>, <rust-for-linux@vger.kernel.org>,
+ <ojeda@kernel.org>, <gary@garyguo.net>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yury Norov"
+ <yury.norov@gmail.com>, "Boqun Feng" <boqun@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Jakub Kicinski" <kuba@kernel.org>, "Alex
+ Deucher" <alexander.deucher@amd.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Jens Axboe" <axboe@kernel.dk>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Boming Kong" <michaelkongboming@gmail.com>
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+ <axQVXbwbR-U8aMIp@yury>
+ <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+In-Reply-To: <CAPmuOwBgk9Nkvxw=oHfr9zXwzS3NWSNvSM6_5G-Q9Ji6w6D2uQ@mail.gmail.com>
+X-ClientProxiedBy: TYCPR01CA0125.jpnprd01.prod.outlook.com
+ (2603:1096:400:26d::7) To MW4SPRMB0040.namprd12.prod.outlook.com
+ (2603:10b6:303:186::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-fix-acr-wpr-patch-bounds-v1-1-a089c99b189a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MSwqEMAwA0KuErA20UWToVYZZ1DZqNrWk4wfEu
- w/MO8C7sYmpNAxwo8mhTbeCAXwHmNZYFiHNGADZ8ejZvWjWi2IyOqtRjd+00rTtJTfqh+w4Js9
- DL9gBVpNZr3/9/jzPDz/pXuZqAAAA
-X-Change-ID: 20261208-fix-acr-wpr-patch-bounds-34d02ac1243e
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Enrico D'Alberton <enridalberton@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796739469; l=7379;
- i=enridalberton@gmail.com; s=20261208; h=from:subject:message-id;
- bh=S14lzhT2vVeNl6Z3UvIl9kHz7fTjPSrtVLHehoe3VYo=;
- b=/jkf4XFGn2kgSy6AI/LHxg3oVlTX/AvZdvykcVaEEqpOmRZmtwtLJZKTPFARAG9ENfYU0j44v
- bFgA81Fu2z4C1gFuYl2y8uKGfgz7NYNQIrf5FAgFnVZO06JIWPh/w8x
-X-Developer-Key: i=enridalberton@gmail.com; a=ed25519;
- pk=d9YPbtf5e3pEE+UmJG3AC0ESPFIsJ9WlbFkJSYKS9dQ=
-X-Endpoint-Received: by B4 Relay for enridalberton@gmail.com/20261208 with
- auth_id=1798
-X-Original-From: Enrico D'Alberton <enridalberton@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4SPRMB0040:EE_|CY8PR12MB7707:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5302cacf-a453-41e1-ada6-08df553646d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|366016|7416014|10070799003|376014|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003|261022075727099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: qPzP+DE4pSJpa1G8czRhUtDL31KuXEZ7JmjsuAXEusJufh2LmsWKejZLYK3QraXIFxqk4sdx8xr0y86AB40tK1jjUHVxDbSVYOhztwbDDGJ5L08Xb+NeNPqRSWwua4fIhGaGmXjHzHjPWMlLim1F8Oaompwz8CtYg/sX+eGPTJXyxlGGgZWIKhcDahfGW64VJxfl1MyrWblZyGGUiHmejI/hFt5TBO7VU5nk0ciP8NjroVJoE0njvQwclyQN164JpllyiOW+ij1ZgPITwKf7osXCWzG+GbTmWWfxtSVi5djkTfGEl/KMf1is/L6HyMy6J/KXURfnIsM369Tp/joviX+EAoveOVE6aoXFJMA28ovo7G+80/zGF5XKfsOx92GKaWb7I/EaXUaEPbqJ1sHRzS2y0t+qQi+INtpp1EwqLhbEhanFSBM3Q+dkwZmzWQ6go/m5/LdFrZjG8xvJNZQLv5ZPkqmRmuRIKcRbR0/J5SS5khql9jLb/EtDsgADGKfe+g45AgGIZ8Pwl6UCmaPwpyrO2BKcQDFYmmVQUIOqKyAd7nG6DQZBivBYU5ijx5ymj156+6r/Ht/Xr+TmQJf2YM5+yRw0ujFuV83z0ZMZZPukfF9g/XEbdlpiHtPMRjOppDeyrwqhbYKui53FUibgjgDrMU+FJSEcFqibqMOpeJg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW4SPRMB0040.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(10070799003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003)(261022075727099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YTZwTlBlU3pYMTZORGJLdGxSd1RsVTN2WnlHcG8yUG9MZ0E5WHJ0WWVVeXVy?=
+ =?utf-8?B?ejRWaWFpaHlJS0kvelU4d0RodEozdEk4TTFsK1VkeEwvV2hFeDl5NWZZL3Fy?=
+ =?utf-8?B?Rjk4cmIrMzFXYWw4S3oyQUZVcTI1U1lmY3VxaW5QNU12OExSb1ZhWDROZ0p3?=
+ =?utf-8?B?NWhLRTFjSENPU0RzbmtrT3B3OVJDd1dZV3VZYzVoVU5jUlVrTE42RE81YTAv?=
+ =?utf-8?B?S0E0MFZML3A0cU1zL1oyeVZQQVI2TWdtSllBRUNjdHZEN2ZUU3MvRHpYelVh?=
+ =?utf-8?B?MWRaRzlsa2hHc3E5NVV3bjlnL2lsbEU4aW5kdkFpS1ZrVWpiQVlzdjFRNm0w?=
+ =?utf-8?B?aEtLSTJqdUVOelo4alpYRisyZVlNYzdqQUFDUjd1TERxYTNBdXNWK3hmdFgr?=
+ =?utf-8?B?d3ZUWXFSNkVkbWlSYTFPK0F0bkdqcHZNV1RoWTNQZDNhOElBbFdhRUpiNEpr?=
+ =?utf-8?B?WGJnTExEUkdlK2pPVFl6MGZJMkFWeTNOQjlBdmd0cnU0UXZheFk2OWtlMkRw?=
+ =?utf-8?B?Q1RqbUlqRCtkWGdIaW1ObHhLSjMvWGR3SWRmcTdJc2dZRCtpUEVnTysxbGEw?=
+ =?utf-8?B?bU1SMWxiZjJVV3gwTFZxd05WVVpheVhCZ09pdjJ5Sm1lSHloa0IzR2pLWnlI?=
+ =?utf-8?B?bThrNmM0R3BYdW9EbzI0ei9QdnJHNE1EaHBBb3RtaE51eU1EaVduc3hGMVM5?=
+ =?utf-8?B?d3ZXdmhaL0VYVVk1dlZHS011U1lPYm9PS3E0YzlVbzN5TVNSWXRzMmt5ZU1j?=
+ =?utf-8?B?bndoUDcvdlJwQkpkYzBUbFZ6a3c1TDlTYWFtdURWM3l3bzB6K1lVeEQ5Ni9V?=
+ =?utf-8?B?Mjl1Sm1RcWxKeGRIVWNROXorZHJ5RnUwU1phNnVuMDlzdWpJUWpIZmtyQVZR?=
+ =?utf-8?B?ZFRHczk5ZGg3YVdXOEF0Vzd5UVNaazBoVXJrVW1Hc2FQcnBSNDdYWTgvNCs4?=
+ =?utf-8?B?ektobWlocEFCNlkxYXp0SklwbjUwV2hQdEV3UDNqRmR3dWN3V0NCOW01Rmgx?=
+ =?utf-8?B?UmtiR1dPbTRnMkJKRkQ3WHVyaU9ibEtndE41Y2Flc3lhWE5XVjRhcUpkYVl6?=
+ =?utf-8?B?N2t1OGU5ejg2b0NvMDNPMi9XQ2tvSGxlOUFYM2J3RzZxeUo3bXd3amU5cFBT?=
+ =?utf-8?B?UEJRZ29rZXNxMXRoVlZNaEVBWlhsa3lkNms0TXNXWUg5UWJObEJTN05SOVB3?=
+ =?utf-8?B?cDU4VHE5TUdFa25FZ2F0ZXg5Nnl6RU1PN3pWd3lBM09JSnloeXdZdFhadU9U?=
+ =?utf-8?B?OHIwcGVCT3djZmwrQWVpNU1oV1YrRm4rRVBTUytGUjZ2UFFtaGpCNG51SEtq?=
+ =?utf-8?B?Z0h6QVlVOG11aWZ2bW85L2pvUml2c0lXOG9EMWZjSnViaWdLb2ErTGozZy9B?=
+ =?utf-8?B?aUNTSk13K2RzQTZJNEJYbW84Q2s5TFpxOU4vSS9Kc3F2NXQ2Y0svY0lHSmdP?=
+ =?utf-8?B?cDV0Wk90SmxLUE5ScVVxakVDNFF0SnYwTnhNMHYrMzUrbWthQzl6WUNsNW5D?=
+ =?utf-8?B?bDMvSC84OUNmZzBVbitFZ1BldXQzbnFoOTFyZmtQSjNZbVQ0MFoyV3crcG8r?=
+ =?utf-8?B?YnBhMmxHekl5SGM1M0l0WGxuQkVBdThpam5VbmR4TkowZ1J5dS9jZzVYQjFa?=
+ =?utf-8?B?K0pPd0xSdDU3Wk1hUmVwYWxJdDhxMjBYNXl4U2RQbEtmUUpRelFEOTJmaUlH?=
+ =?utf-8?B?Zk5iM0U2V3hPT0o2THlmK2kvMTlmS0dVQzRJNVhsR085c2xVeGN5eEFyYzNH?=
+ =?utf-8?B?MTIyMGZuMGl6VTdOYTJDTEZNM2J3MEVVS0xzb051a1dHYkpCM0kzbXJyek45?=
+ =?utf-8?B?eEllSHFrdXVJL3cxUThpTkJPSkNkVGxhOUgvNlFKYWlBOTQ5UzY4b3hUaDJV?=
+ =?utf-8?B?QjBDQmd3Tis1UHl1TUlOU3FzdCtXaU1vK2d2VjZUaGwydG9XRjU0MUpuSmVw?=
+ =?utf-8?B?Y2I1cGUxZ2JnUE9Zd0w5ZHlUREVJQTFTazd4c1hlYVZWSGQwWEFBYVhhZ2lK?=
+ =?utf-8?B?Y3ZURFEwcmRnSTBFNk05aXFqRkl4bnczU09rSmYyWXJ1S1BHUVFIeGNhQUoy?=
+ =?utf-8?B?T05WOGh0YSs0eHZFdW9GSEg4MmwyUHlDSWF1RnRCRzJ0M1orTzNYVmdPbXIy?=
+ =?utf-8?B?clRlYzU4UkdmVkVJN0VTZ3BwWDVXYzhxeEtuMVNNMWpCaEtDMm1VYzZpV2ts?=
+ =?utf-8?B?VE9RZGtkTUVkYThPM1NWN21FL01ZM0ZlNkN0bjhvU0VveEVoamRLNjkzbmUw?=
+ =?utf-8?B?eWhSbG5ZYkRNbWFDbGlDcWgrM0VYTytNVm01OUN5UG1jQXgyT2JNemdhQk4y?=
+ =?utf-8?B?aFdoNlp0SnJqMHhIZVNBeTFoNnNsQ2UzUlNGNmFtLzNTNjFTL0VjK1A5UDdx?=
+ =?utf-8?Q?MXZ5T8qUY81+Hv8Ss7YTmy5BYto3X+L7ef/49Jf2hjVz+?=
+X-MS-Exchange-AntiSpam-MessageData-1: mvMRiqgER9z/YQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5302cacf-a453-41e1-ada6-08df553646d2
+X-MS-Exchange-CrossTenant-AuthSource: MW4SPRMB0040.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:19:31.5705 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KVHx2mQX90W0vgviSHDcVScxMxb0j7psvVwaqI11AhUbHzuiHX0z/op4Hd+ZwjJ6yAC0+aBbfV+yg0vBA96m6w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7707
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,225 +144,67 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: enridalberton@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Enrico D'Alberton <enridalberton@gmail.com>
+On Sun Dec 6, 2026 at 1:42 PM JST, Boming Kong wrote:
+> (Resend due to html message)
+>> Unfortunately you ignored my comment in v1. Repeating it here.
+>>
+>> This is not overlap, this is embedding, and it should not require any
+>> annotation. If it's overlapping like
+>>
+>>           53:8    table_frame_sys =3D> Pfn;
+>>           32:0    table_frame_vid =3D> Pfn;
+>>
+>> then yes, it may need stricter rules.
+>
+> Sorry for not addressing your comment from the v1 thread. I agree that
+> it is more reasonable to exempt embedding from the check, and will do
+> so in v3.
+>
+> Regarding the choice between #[overlapping] and the #[overlaps: foo,
+> bar, baz] syntax you suggested in v1 thread, I'd prefer to keep the
+> simpler `#[overlapping]` for now. There's no place in the current
+> kernel tree that has real overlapping fields(the one in
+> mm/pagetable/ver2.rs is embedding), so I would keep the syntax simple
+> and extend it when a real need for it appears in future.
+>
+> I will also add documentation in v3 documenting the difference between
+> embedding and overlapping.
+>
+> Alexandre, Gary: please let me know if you disagree with exempting
+> embedding, otherwise I'll send v3 in a few days.
 
-In gm200_acr_wpr_patch(), gp102_acr_wpr_patch(), and ga102_acr_wpr_patch(),
-the WPR header loop reads sequentially from acr->wpr until it encounters
-FALCON_ID_INVALID without checking against nvkm_memory_size(acr->wpr).
-Similarly, hdr.lsb_offset is passed to nvkm_robj() without bounds checking.
+I understand Yury's argument, but I still think that both embedding and
+overlapping should require tagging. The reason for introducing tagging
+is people making mistakes when writing bitfields; embeddings are not
+more protected than overlaps in that respect. Say you want to write:
 
-When VRAM/WPR is uninitialized or corrupted (e.g. fb: 0 MiB with reads
-returning 0), the loop walks past the end of acr->wpr and the mapped
-BAR2 region, triggering an out-of-bounds MMIO read and a kernel page
-fault Oops in ioread32() during gp102_acr_wpr_patch().
+  15:8   high;
+  7:0    low;
 
-Bound both WPR header iteration and LSB header reads to
-nvkm_memory_size(acr->wpr), returning -EINVAL on overflow, and check the
-return values of wpr_build() and wpr_patch() in nvkm_acr_oneinit() so
-it cleanly calls nvkm_done(acr->wpr) and aborts on failure.
+And inadvertently input `0` instead of `8`:
 
-Fixes: 22dcda45a3d1 ("drm/nouveau/acr: implement new subdev to replace "secure boot"")
-Cc: stable@vger.kernel.org
-Signed-off-by: Enrico D'Alberton <enridalberton@gmail.com>
----
-Discovered on an NVIDIA GP108 (GeForce MX150, Xiaomi TM1701) when
-2139cb633d48 ("drm/nouveau/devinit/gf100-: try to avoid double-running
-vbios scripts") left VRAM uninitialized (fb: 0 MiB GDDR5) prior to
-bf57105b00e3, causing gp102_acr_wpr_patch() to walk past the end of
-acr->wpr and trigger a kernel page fault Oops in ioread32().
+  15:0   high;
+  7:0    low;
 
-Testing:
-- Compile-tested and boot-tested on v7.4-rc5 on the same NVIDIA GP108
-  hardware (fb: 2048 MiB GDDR5, nouveau initialized cleanly).
-- Overflow bounds checks across gm200/gp102/ga102 and the error handling
-  path in nvkm_acr_oneinit() are verified by inspection.
-- scripts/checkpatch.pl: 0 errors, 0 warnings.
----
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.c  | 15 ++++++++++++---
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.c | 18 +++++++++++++++---
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.c | 15 ++++++++++++---
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c | 15 ++++++++++++---
- 4 files changed, 51 insertions(+), 12 deletions(-)
+... and you have an unwanted embedding that goes unnoticed.
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.c
-index 7fd967a2554f..efff0627717f 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/base.c
-@@ -301,9 +301,18 @@ nvkm_acr_oneinit(struct nvkm_subdev *subdev)
- 	if (acr->wpr_fw && !acr->wpr_comp)
- 		nvkm_wobj(acr->wpr, 0, acr->wpr_fw->data, acr->wpr_fw->size);
- 
--	if (!acr->wpr_fw || acr->wpr_comp)
--		acr->func->wpr_build(acr, rtos);
--	acr->func->wpr_patch(acr, (s64)acr->wpr_start - acr->wpr_prev);
-+	if (!acr->wpr_fw || acr->wpr_comp) {
-+		ret = acr->func->wpr_build(acr, rtos);
-+		if (ret) {
-+			nvkm_done(acr->wpr);
-+			return ret;
-+		}
-+	}
-+	ret = acr->func->wpr_patch(acr, (s64)acr->wpr_start - acr->wpr_prev);
-+	if (ret) {
-+		nvkm_done(acr->wpr);
-+		return ret;
-+	}
- 
- 	if (acr->wpr_fw && acr->wpr_comp) {
- 		nvkm_kmap(acr->wpr);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.c
-index a9f0090b2310..f10ee8420c9c 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/ga102.c
-@@ -30,20 +30,31 @@ ga102_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 	struct wpr_header_v2 hdr;
- 	struct lsb_header_v2 *lsb;
- 	struct nvkm_acr_lsfw *lsfw;
-+	u64 size = nvkm_memory_size(acr->wpr);
- 	u32 offset = 0;
- 
- 	lsb = kvmalloc_obj(*lsb);
- 	if (!lsb)
- 		return -ENOMEM;
- 
--	do {
-+	while ((u64)offset + sizeof(hdr) <= size) {
- 		nvkm_robj(acr->wpr, offset, &hdr, sizeof(hdr));
- 		wpr_header_v2_dump(&acr->subdev, &hdr);
-+		if (hdr.wpr.falcon_id == WPR_HEADER_V1_FALCON_ID_INVALID) {
-+			kvfree(lsb);
-+			return 0;
-+		}
- 
- 		list_for_each_entry(lsfw, &acr->lsfw, head) {
- 			if (lsfw->id != hdr.wpr.falcon_id)
- 				continue;
- 
-+			if ((u64)hdr.wpr.lsb_offset + sizeof(*lsb) > size) {
-+				nvkm_error(&acr->subdev, "LSB header out of bounds\n");
-+				kvfree(lsb);
-+				return -EINVAL;
-+			}
-+
- 			nvkm_robj(acr->wpr, hdr.wpr.lsb_offset, lsb, sizeof(*lsb));
- 			lsb_header_v2_dump(&acr->subdev, lsb);
- 
-@@ -52,10 +63,11 @@ ga102_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 		}
- 
- 		offset += sizeof(hdr);
--	} while (hdr.wpr.falcon_id != WPR_HEADER_V1_FALCON_ID_INVALID);
-+	}
- 
- 	kvfree(lsb);
--	return 0;
-+	nvkm_error(&acr->subdev, "WPR header missing terminator\n");
-+	return -EINVAL;
- }
- 
- static int
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.c
-index fd78965d841f..43eba659627f 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gm200.c
-@@ -68,16 +68,24 @@ gm200_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 	struct wpr_header hdr;
- 	struct lsb_header lsb;
- 	struct nvkm_acr_lsf *lsfw;
-+	u64 size = nvkm_memory_size(acr->wpr);
- 	u32 offset = 0;
- 
--	do {
-+	while ((u64)offset + sizeof(hdr) <= size) {
- 		nvkm_robj(acr->wpr, offset, &hdr, sizeof(hdr));
- 		wpr_header_dump(subdev, &hdr);
-+		if (hdr.falcon_id == WPR_HEADER_V0_FALCON_ID_INVALID)
-+			return 0;
- 
- 		list_for_each_entry(lsfw, &acr->lsfw, head) {
- 			if (lsfw->id != hdr.falcon_id)
- 				continue;
- 
-+			if ((u64)hdr.lsb_offset + sizeof(lsb) > size) {
-+				nvkm_error(subdev, "LSB header out of bounds\n");
-+				return -EINVAL;
-+			}
-+
- 			nvkm_robj(acr->wpr, hdr.lsb_offset, &lsb, sizeof(lsb));
- 			lsb_header_dump(subdev, &lsb);
- 
-@@ -85,9 +93,10 @@ gm200_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 			break;
- 		}
- 		offset += sizeof(hdr);
--	} while (hdr.falcon_id != WPR_HEADER_V0_FALCON_ID_INVALID);
-+	}
- 
--	return 0;
-+	nvkm_error(subdev, "WPR header missing terminator\n");
-+	return -EINVAL;
- }
- 
- void
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-index 084f28449e52..3b272821d9de 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-@@ -35,16 +35,24 @@ gp102_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 	struct wpr_header_v1 hdr;
- 	struct lsb_header_v1 lsb;
- 	struct nvkm_acr_lsfw *lsfw;
-+	u64 size = nvkm_memory_size(acr->wpr);
- 	u32 offset = 0;
- 
--	do {
-+	while ((u64)offset + sizeof(hdr) <= size) {
- 		nvkm_robj(acr->wpr, offset, &hdr, sizeof(hdr));
- 		wpr_header_v1_dump(&acr->subdev, &hdr);
-+		if (hdr.falcon_id == WPR_HEADER_V1_FALCON_ID_INVALID)
-+			return 0;
- 
- 		list_for_each_entry(lsfw, &acr->lsfw, head) {
- 			if (lsfw->id != hdr.falcon_id)
- 				continue;
- 
-+			if ((u64)hdr.lsb_offset + sizeof(lsb) > size) {
-+				nvkm_error(&acr->subdev, "LSB header out of bounds\n");
-+				return -EINVAL;
-+			}
-+
- 			nvkm_robj(acr->wpr, hdr.lsb_offset, &lsb, sizeof(lsb));
- 			lsb_header_v1_dump(&acr->subdev, &lsb);
- 
-@@ -53,9 +61,10 @@ gp102_acr_wpr_patch(struct nvkm_acr *acr, s64 adjust)
- 		}
- 
- 		offset += sizeof(hdr);
--	} while (hdr.falcon_id != WPR_HEADER_V1_FALCON_ID_INVALID);
-+	}
- 
--	return 0;
-+	nvkm_error(&acr->subdev, "WPR header missing terminator\n");
-+	return -EINVAL;
- }
- 
- int
+There is also the fact that 1-bit fields are very common, and for these
+every overlap is also an embedding, so that's another class of mistakes
+we would not detect.
 
----
-base-commit: c3500c5ef648855b0063e763d3847688fe68711d
-change-id: 20261208-fix-acr-wpr-patch-bounds-34d02ac1243e
+In practice, we currently have 2 structs with embeddings out of 234
+bitfields/registers in the code, and zero pure overlaps. This says that
+embeddings are actually not common, and that if we don't take them into
+account then the proposed `#[overlapping]` tag would have no user in the
+tree.
 
-Best regards,
--- 
-Enrico D'Alberton <enridalberton@gmail.com>
-
-
+So I don't see the benefit of distinguishing between embedding and
+overlap and think we should detect both the same way.
