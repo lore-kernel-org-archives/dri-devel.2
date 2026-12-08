@@ -2,57 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01E4606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CB1606A335
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 03:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfcJxFCD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBejTj25
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2C41910E688;
-	Tue,  8 Dec 2026 03:45:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4747710E688
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 03:45:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49DFF10E332;
+	Tue,  8 Dec 2026 03:47:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7983810E332
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 03:46:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7006B62010;
- Tue,  8 Dec 2026 03:45:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7661F00936;
- Tue,  8 Dec 2026 03:45:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4355B40360;
+ Tue,  8 Dec 2026 03:46:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D261F00936;
+ Tue,  8 Dec 2026 03:46:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796701519;
- bh=1jCG91GIhnS0qJNk9q+WFiRkIjf/y1nOzDhDvBsNpR0=;
+ s=k20260515; t=1796701616;
+ bh=vlKKnF5r/uWg7rxFbWUpEG+xloF4nXmyNX2mWr333lY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=BfcJxFCD6YWHgGTAa8VQ4vRSHVHD0DwAvY7Mo/bevw3m65e4wCKmr4pUNtRSupUtB
- g12qnI3ojQSzhpAPqWTOLnzsC45aQkSvzPVSSedsEhpw4/a8MZBwgH9sdteInm2e1q
- lrs1x0oGKE3uX3ee3wdt9lD6RmqztbLLwmoBRp7qlPLLqLceMBsmIiWwvaIqGNC99c
- eCO3D3cNewJuka4QL0k7la9kLLJoup9Pi+P1aMrU7bWe1EmrI5zWIMpgl+8VTD1Uhh
- qo0Equp1EgzuduH2ZDRtk80CiR1XOlepaehHg5wquK2dSS9kwDisyFNXBTk/YYDrip
- 3RiEcNZuEuI1A==
-Message-ID: <sashiko-outbox-255703@kernel.org>
+ b=iBejTj25qvmmR7lA3SM6KgmGqOPu2R5UYTs3/LMCaO2UV9iYPq106SrH6cph0QgLg
+ hrNZfNfsACCPwcz+TqGXdR2R7TMcDd/1jvm61LpzhnIA3aGnwS9GtI71BpdCn95jiJ
+ 1+Ins58Kp9j7Rsv/jBA5zkgZtREr+WIzPaPHoFY11VlceJmXDYDE1B2w9U41myxNcQ
+ 23RHH6r3SQX4aD2Zc0S+bG8oxsN5ZoAqfSe4JNM6bqLf+ETJzhbhkk6ouch/De7g+U
+ n4mUmZfzrrzm+8nxlcIeDG7BWeZiMS3g42NuodgXBZYpIzVNkLL3WMbOVDGyD1x/N+
+ A1TtuZGc7wHtQ==
+Message-ID: <sashiko-outbox-255706@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 34/34] gpu: nova-core: mm: keep BAR1 self-test page
- tables alive
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com,
- joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com,
- kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com,
- boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
+Subject: Re: [PATCH v2] drm/msm/dpu: share one INTF start event for C-PHY
+ dual-DSI
+To: "Jiekai He" <i@seaslug.moe>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+References: <010601a253503d82-779f5f0a-ad5d-4ce4-a12d-73995854c72b-000000@ap-northeast-1.amazonses.com>
+ <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 03:45:16 +0000
+Date: Tue, 08 Dec 2026 03:46:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,46 +53,122 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nova-core: commit message wrongly claims temporary BarUser in
-  run_self_test()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/msm/dpu: build failure from private dpu_encoder_virt access
+- [Medium] drm/msm/dpu: unverified INTF_REG_SPLIT_LINK writes across DPU
+  5.0+ DSI
 --
 
-commit e476267818fd8958be7f7cd46fe57b76824d5671
-Author: Zhi Wang <zhiw@nvidia.com>
+commit ce268ba4d8b73b1a049cb08fdfc5a4c3bd2bc3fe
+Author: Jiekai He <i@seaslug.moe>
 
-gpu: nova-core: mm: keep BAR1 self-test page tables alive
+drm/msm/dpu: share one INTF start event for C-PHY dual-DSI
 
-This commit changes run_self_test() to lock bar_user.vmm instead of
-allocating a temporary Vmm instance, keeping the installed BAR1 page
-tables owned by the persistent BarUser until GPU teardown.
+This commit programs INTF_REG_SPLIT_LINK to 0x3 on C-PHY bonded dual-DSI
+video-mode links on DPU 5.0+ and skips enabling the slave INTF timing
+engine, while clearing INTF_REG_SPLIT_LINK on other DPU 5.0+ DSI paths.
 
-> The BAR1 self-test creates temporary Vmm and BarUser instances on the
-> live BAR1 page directory. Dropping them releases their page-table pages
-> while parent PDEs still point to those pages.
+Link: https://lists.freedesktop.org/archives/dri-devel/2023-January/388812.=
+html
+
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drive=
+rs/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+> index 2ac517db50fcd..967cf34899fa6 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+> @@ -254,6 +254,23 @@ static void programmable_fetch_config(struct dpu_enc=
+oder_phys *phys_enc,
+>  	spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+>  }
+> =20
+> +static bool dpu_encoder_phys_vid_uses_split_link(
+> +		struct dpu_encoder_phys *phys_enc)
+> +{
+> +	struct dpu_encoder_virt *dpu_enc =3D to_dpu_encoder_virt(phys_enc->pare=
+nt);
+> +
+> +	/*
+> +	 * C-PHY has no forwarded clock, so the two links only share a start
+> +	 * event if the hardware derives the slave's timing from the master.
+> +	 * Only bonded dual-DSI in video mode can use that, and only from
+> +	 * DPU 5.0 where the INTF split-link register exists.
+> +	 */
+> +	return dpu_enc->disp_info.num_of_h_tiles =3D=3D 2 &&
+> +	       dpu_enc->disp_info.is_cphy &&
+> +	       phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO &&
+> +	       phys_enc->dpu_kms->catalog->mdss_ver->core_major_ver >=3D 5;
+> +}
+
+[Severity: High]
+Does this compile when CONFIG_DRM_MSM_DPU is enabled?  Both struct
+dpu_encoder_virt and to_dpu_encoder_virt() are defined privately inside
+dpu_encoder.c, which is compiled as a separate translation unit from
+dpu_encoder_phys_vid.c.
+
+Physical encoders normally query virtual encoder state through helpers in
+dpu_encoder.c (like dpu_encoder_is_widebus_enabled()) declared in
+dpu_encoder.h or dpu_encoder_phys.h, so adding a helper there would fix
+the build and preserve the encapsulation.
 
 [ ... ]
 
-> Use the supplied persistent BarUser for all tests so the installed page
-> tables remain owned until GPU teardown.
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c b/drivers/gpu/dr=
+m/msm/disp/dpu1/dpu_hw_intf.c
+> index ac82b69aedf6b..582c185e97276 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
 
-[Severity: Low]
-Is the commit message accurate in claiming that run_self_test() creates
-a temporary BarUser?
+[ ... ]
 
-Test 4 already uses the supplied bar_user since commit 05e647ea4069
-("gpu: nova-core: mm: get rid of Arc<BarUser> in BarUserAccess"), so
-this patch only replaces the temporary Vmm::new() in Tests 1-3 with
-bar_user.vmm.lock().
+> @@ -240,6 +241,17 @@ static void dpu_hw_intf_setup_timing_engine(struct d=
+pu_hw_intf *intf,
+>  				(BPC8 << 4) |
+>  				(0x21 << 8));
+> =20
+> +	/*
+> +	 * INTF-level split link: let the hardware derive the slave INTF's
+> +	 * timing from the master, so the two links have a single start
+> +	 * event instead of two independent timing-engine enables. Clear
+> +	 * it otherwise so a stale value from splash cannot leak.
+> +	 */
+> +	if (intf->mdss_ver->core_major_ver >=3D 5 &&
+> +	    intf->cap->type =3D=3D INTF_DSI)
+> +		DPU_REG_WRITE(c, INTF_REG_SPLIT_LINK,
+> +			      p->split_link_en ? 0x3 : 0);
+
+[Severity: Medium]
+Does INTF_REG_SPLIT_LINK (offset 0x080) actually control dual-INTF
+master/slave timing synchronization, and is it safe to write on all DPU
+5.0+ DSI interfaces?
+
+In Qualcomm DPU hardware, INTF_REG_SPLIT_LINK is a per-INTF DSI Split-Link
+register that splits one DSI interface into two sublinks and requires
+matching DSI host programming, which drivers/gpu/drm/msm/dsi/ does not
+implement.  Bonded dual-DSI across two INTFs is Split Display.
+
+Mainline already configures Split Display on this enable path via
+dpu_hw_setup_split_pipe() (SPLIT_DISPLAY_EN) and dpu_hw_ctl_intf_cfg_v1()
+(CTL_INTF_MASTER).  Because both are already active on SM8250, writing raw
+0x3 to 0x080 on both INTFs does not prove 0x080 drives the slave timing.
+
+Gating offset 0x080 writes only on core_major_ver >=3D 5 and INTF_DSI also
+writes 0 on every other DPU 5.0-13.0 DSI video and command-mode SoC (via
+dpu_hw_intf_program_intf_cmd_cfg()) without verifying register presence or
+semantics across those generations.
+
+In addition, dpu_encoder_phys_vid_handle_post_kickoff() ties skipping the
+slave enable_timing() call to this C-PHY split-link predicate rather than
+DPU split-display synchronization, and 0x3 has no bitfield definitions.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D34
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/010601a253b3b57c-f5=
+5727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com?part=
+=3D1
