@@ -2,48 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B43606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B30D606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=c512UWer
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNXNtYu2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CF8E10FC8A;
-	Tue,  8 Dec 2026 15:44:59 +0000 (UTC)
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com
- [45.254.49.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C63A210E059
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 13:29:25 +0000 (UTC)
-Received: from localhost.localdomain (unknown [120.234.36.158])
- by smtp.qiye.163.com (Hmail) with ESMTP id 702b44683;
- Tue, 8 Dec 2026 21:29:22 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Johan Hovold <johan@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v2 4/4] misc: fastrpc: validate VMA and bounds for mapped
- invoke args
-Date: Tue,  8 Dec 2026 21:29:07 +0800
-Message-ID: <20261208132907.25686-5-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BADE10FC60;
+	Tue,  8 Dec 2026 15:45:00 +0000 (UTC)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D2EB10F8CC
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 09:56:45 +0000 (UTC)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2ed3df47bc7so13832905ad.0
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 01:56:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796723805; x=1797328605; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=JQRoIxM2MTT0BEHoxkwRvbz8wNqVnafacYgQdDKxJo4=;
+ b=gNXNtYu2pleRNHKqGEdevybFcgp6ndZqPXdo1EI5kWORlI8t+l5nIJiy7jgrVxyIu/
+ kiHEhsAGjKF/blbcSF7QW+BlLo+UFeF8CQlkJjxZtKkYWuR0enb06TnN+z87gxe7gIhC
+ GdlN6HnsUNl7T3w+DB1jNTVyim6meIz4M+wcjf78H/3jlq1TQ3BIA+0xf+nZkGicLP6p
+ TJ3sT/RTnwxLoFeeD+ZueE73TPo/O6QfOFlnQUlaIUSTUUF0ns8Y+dpsv29XFZxP1lMF
+ qDSc4sNPGcd8Pmy44E63hXwPZ9It1hMc/xPXoxOJXefga3GuhKV1bM32ZqxZZHuL2Z3w
+ Z4Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796723805; x=1797328605;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=JQRoIxM2MTT0BEHoxkwRvbz8wNqVnafacYgQdDKxJo4=;
+ b=nOntck952+FlmPMYdFR+AOSxMiBWHc2wxOjNLV7rkXmJqFZj4dXtJjXz2cJ+ZcGAnc
+ 7z81atqgZvzt0tfedyLuSCdRlDeKIa3yfWuIlDLStkaDUHsp36t9jQZL5QOAfvoNZrRD
+ tP2m4UyK9eoAyn+n/G/Df2aWN/L+VsErdwuKC6CB6dKT40+dDWCP9l+6WBYjhAN+MuGb
+ WaSps41T1OjZVjhKx2ciaW9Ao2CTus8/jMCDnQEvmOxMafLSRB2WZhWGKnnztaD16dg3
+ HTpKz8OfqXuQXopZiM1+eYFP54dpqrk4IrP2smgs1tPLez0YaHATRlI8T/rxnFBodxEx
+ yt5w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFs6V+kknxxB8CAudknmpPittl7zrLGKkgVgA4DWVnj9T1u+m063Ir3fInMFF/iRIYV3GY5MYCqYaY=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFli+HrNi7TS00Ntu54D2+RxazVoqkBo9DTALXJ1GikqDXXtmek
+ IO39Wq3ZqWrCRWKT/+nxMhzq4sWHMxN+5z0moVQyDPrGC9soL11PB0wEm2nJil26vV4=
+X-Gm-Gg: AZFdTZeTcU3Sbx0onGDgwy4ugwqAkYGUfL7IB7hVgjfI1RDRmUpCAnTMZjfwMXLKNng
+ Wh1q3RVHFNrC6Ed6VGiKfST0v/zsCgThobPalDTUkbEipLA5sZMxDNIPstil7dzMfzKEZVMCbGU
+ /Hpujfdc9/+Hh72ehFt+UwPTSGdZ/wshQrYUwGntcNHPDnb0QXXy4GtVQ6Zb5A2cLdPRg3qT+Dy
+ blrdkz9q0pL1NtCmPnBB9skD9VXY3B6rhxv+R01KsRH5ueSUkhWOmcUiABprhD2XeSpJ3unkCCO
+ wy+C8xbs6izWRzBxtL7lQcwThxsj54zdodUmo5UHkqcL+Sg+5Zag1YYNuBeo1LhdlMa5NwAIPDF
+ t1Nckfg9BA9rwtKpFItrQsmQp3qfViYBDoyM6IkuVj5VPBCaPy1PWHMun+tghci296asFp66T0K
+ UQQA6/qngWGEb4lAGC60xlzkzdSZYRnrZR+ICkY7LyM6UDb+xB+tqRcNW+CD51D6VGySbCwUZ7u
+ MEB/qu8AU0U7wqZRrpdm7PCK9Lvk0sSS9QctOJwB9Q2Z1AH0JbhBrxd4junQ2e6GCz9csELghTU
+ 0kZEEMZP7FpmKj6s0V6mchbpoQ==
+X-Received: by 2002:a17:902:e751:b0:2ef:da10:beaa with SMTP id
+ d9443c01a7336-2f1e81bfa93mr188537075ad.1.1796723804857; 
+ Tue, 08 Dec 2026 01:56:44 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f1b793fe6dsm66356265ad.44.2026.12.08.01.56.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 01:56:44 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Qiang Yu <yuq825@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ lima@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH v2 2/2] drm/lima: fix integer overflow in error task dump
+Date: Tue,  8 Dec 2026 17:56:33 +0800
+Message-ID: <20261208095633.2973963-3-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208095633.2973963-1-wirsbf@gmail.com>
+References: <20261208085104.2881023-1-wirsbf@gmail.com>
+ <20261208095633.2973963-1-wirsbf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa255d8362b03a1kunmcb9b92161176
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSh1PVkwZSUMaShhJTBoZTVYeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
- Y+
-DKIM-Signature: a=rsa-sha256;
- b=c512UWerE72jgBzERFJdtFCZRNAn/gd+tuaiywjuyINGO+s7aW6IO3Hdu2iqqsPogRmMHyyDbeqKTqJ5R3c4UNOMy6HaLNBgmnPgpOkIHUv6XQrhSLiFi1JJ2ef1PhAHWnRn4xMf4urzgW8GggVgBR400sIqD4dIDlL+WkzLgzw=;
- s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1; 
- bh=witUu2Yy7OrMurfKRPmI/4WKrAn71CllC4nITRo62yc=;
- h=date:mime-version:subject:message-id:from;
 X-Mailman-Approved-At: Tue, 08 Dec 2026 15:43:15 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -56,106 +90,98 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In fastrpc_get_args(), mapped (dma-buf-backed) invoke arguments add
-(ctx->args[i].ptr & PAGE_MASK) - vma->vm_start to
-ctx->maps[i]->dma_addr whenever vma_lookup() finds any VMA containing
-ctx->args[i].ptr.
+lima_sched_build_error_task_list() accumulates the error dump buffer size
+(size, task_size, and mem_size) using u32 arithmetic. With a large total
+BO size and chunk header overhead in submit->bos[], the u32 accumulation
+can wrap around before kvmalloc(), resulting in an undersized allocation
+and a heap buffer overflow during the subsequent memcpy() calls.
 
-vma_lookup() does not reject anonymous VMAs, nor does it check that the
-derived offset plus length stays within the VMA and ctx->maps[i]->size.
-A caller can allocate a small dma-buf, map an unrelated large VMA, and
-pass a pointer deep inside that VMA to add an arbitrary offset to the
-DSP IOVA, causing out-of-bounds DMA or SMMU context faults. Furthermore,
-ctx->args[i].ptr + len - 1 is not checked for u64 overflow, and cached
-lookups via fastrpc_map_lookup() do not re-check len against
-ctx->maps[i]->size.
+Similarly, dev->dump.size += et->size can wrap around u32 when multiple
+large error tasks are saved.
 
-Verify that ptr + len - 1 does not overflow, require non-zero pointers
-to lie within a file-backed VMA without crossing vma->vm_end, and bound
-both the byte offset and length against ctx->maps[i]->size. Keep the
-existing vm_start-relative offset without relying on vma->vm_pgoff or
-requiring vma->vm_file == dmabuf->file so DRM PRIME exporters and
-MAP_PRIVATE mappings remain unaffected.
+Check all u32 size additions with check_add_overflow(), skip saving the
+error task if any addition overflows, and pass __GFP_NOWARN to kvmalloc()
+so >INT_MAX dump sizes fail cleanly without triggering a warning.
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
-Changes in v2:
-- Drop vma->vm_pgoff handling to avoid breaking DRM PRIME fake VMA
-  offsets (drm_gem_prime_mmap()) and MAP_PRIVATE remap_pfn_range()
-  mappings where vm_pgoff stores the physical PFN.
-- Check !vma->vm_file instead of vma->vm_file != ctx->maps[i]->buf->file
-  so dma-buf exporters that replace vma->vm_file continue to work.
-- Compute pg_start/pg_end directly via >> PAGE_SHIFT.
+ drivers/gpu/drm/lima/lima_sched.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
- drivers/misc/fastrpc.c | 41 +++++++++++++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 20e005e..d2ff673 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -1172,20 +1172,41 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lima_sched.c
+index 17c39ff7c..03ab6060c 100644
+--- a/drivers/gpu/drm/lima/lima_sched.c
++++ b/drivers/gpu/drm/lima/lima_sched.c
+@@ -4,6 +4,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/iosys-map.h>
+ #include <linux/kthread.h>
++#include <linux/overflow.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+ #include <linux/pm_runtime.h>
+@@ -281,7 +282,7 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	struct lima_dump_chunk *chunk;
+ 	struct lima_dump_chunk_pid *pid_chunk;
+ 	struct lima_dump_chunk_buffer *buffer_chunk;
+-	u32 size, task_size, mem_size;
++	u32 size, task_size, mem_size, total_size;
+ 	int i;
+ 	struct iosys_map map;
+ 	int ret;
+@@ -304,14 +305,19 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	/* buffer chunks */
+ 	for (i = 0; i < task->num_bos; i++) {
+ 		struct lima_bo *bo = task->bos[i];
++		size_t bo_size = bo->heap_size ? bo->heap_size : lima_bo_size(bo);
  
- 		if (ctx->maps[i]) {
- 			struct vm_area_struct *vma = NULL;
-+			u64 end, offset = 0, page_offset = 0;
+-		size += sizeof(struct lima_dump_chunk);
+-		size += bo->heap_size ? bo->heap_size : lima_bo_size(bo);
++		if (check_add_overflow(size, sizeof(struct lima_dump_chunk), &size) ||
++		    check_add_overflow(size, bo_size, &size))
++			goto err_overflow;
+ 	}
  
--			rpra[i].buf.pv = (u64) ctx->args[i].ptr;
-+			if (check_add_overflow(ctx->args[i].ptr, len - 1, &end)) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
+-	task_size = size + sizeof(struct lima_dump_task);
+-	mem_size = task_size + sizeof(*et);
+-	et = kvmalloc(mem_size, GFP_KERNEL);
++	if (check_add_overflow(size, sizeof(struct lima_dump_task), &task_size) ||
++	    check_add_overflow(task_size, sizeof(*et), &mem_size) ||
++	    check_add_overflow(dev->dump.size, task_size, &total_size))
++		goto err_overflow;
 +
-+			rpra[i].buf.pv = (u64)ctx->args[i].ptr;
- 			pages[i].addr = ctx->maps[i]->dma_addr;
++	et = kvmalloc(mem_size, GFP_KERNEL | __GFP_NOWARN);
+ 	if (!et) {
+ 		dev_err(dev->dev, "fail to alloc task dump buffer of size %x\n",
+ 			mem_size);
+@@ -387,11 +393,16 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
+ 	}
  
--			mmap_read_lock(current->mm);
--			vma = vma_lookup(current->mm, ctx->args[i].ptr);
--			if (vma)
--				pages[i].addr += (ctx->args[i].ptr & PAGE_MASK) -
--						 vma->vm_start;
--			mmap_read_unlock(current->mm);
-+			if (ctx->args[i].ptr) {
-+				mmap_read_lock(current->mm);
-+				vma = vma_lookup(current->mm, ctx->args[i].ptr);
-+				if (!vma || !vma->vm_file ||
-+				    end >= vma->vm_end) {
-+					mmap_read_unlock(current->mm);
-+					err = -EINVAL;
-+					goto bail;
-+				}
-+				offset = ctx->args[i].ptr - vma->vm_start;
-+				page_offset = (ctx->args[i].ptr & PAGE_MASK) -
-+					      vma->vm_start;
-+				mmap_read_unlock(current->mm);
-+			}
-+
-+			if (offset > ctx->maps[i]->size ||
-+			    len > ctx->maps[i]->size - offset) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
-+			pages[i].addr += page_offset;
+ 	list_add(&et->list, &dev->error_task_list);
+-	dev->dump.size += et->size;
++	dev->dump.size = total_size;
+ 	dev->dump.num_tasks++;
  
--			pg_start = (ctx->args[i].ptr & PAGE_MASK) >> PAGE_SHIFT;
--			pg_end = ((ctx->args[i].ptr + len - 1) & PAGE_MASK) >>
--				  PAGE_SHIFT;
-+			pg_start = ctx->args[i].ptr >> PAGE_SHIFT;
-+			pg_end = end >> PAGE_SHIFT;
- 			pages[i].size = (pg_end - pg_start + 1) * PAGE_SIZE;
+ 	dev_info(dev->dev, "save error task state success\n");
++	goto out;
  
- 		} else {
++err_overflow:
++	dev_err(dev->dev,
++		"fail to save task state from %s pid %d: dump size overflow\n",
++		task->pname, task->pid);
+ out:
+ 	mutex_unlock(&dev->error_task_list_lock);
+ }
 -- 
-2.34.1
+2.56.1
 
