@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFF6606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DAF606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:17:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0TDf8MU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NF0YzXTq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2FCC710F915;
-	Tue,  8 Dec 2026 10:09:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFB9F10E497;
+	Tue,  8 Dec 2026 10:17:32 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4CD9B10F900
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 10:08:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A983610E497
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 10:17:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2CDB3608F7;
- Tue,  8 Dec 2026 10:08:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 960251F00936;
- Tue,  8 Dec 2026 10:08:55 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B0F5360E87;
+ Tue,  8 Dec 2026 10:17:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249FC1F0092B;
+ Tue,  8 Dec 2026 10:17:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796724535;
- bh=d/pOW7knZAOz82mpnpWiE25PgL80UyUazJG8l4aiwlc=;
+ s=k20260515; t=1796725045;
+ bh=uxpL9gtEyqcB68cu9VGwsfU6F+hKqX3jFxX/Jm1/WkA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=B0TDf8MU1AN3eYQiSR2sAL4j9smupBBrbLMFieUvcaCw9X3eZ21gG8aAtJOXkdCld
- bmGw2xY2awLlfqoXJ8aHHIB86DVtroiyRZmkHpAcSYMHPNpzc0I7vquSCAPUHhFngA
- B0fz//MEcsnPqqh4lIXff6EBrxugBU8N31SiIMYl4W8utDRcyEP6QVbnye6+tdju3n
- V+Q3tgqRes2QyGHjdUCN8N64xQBvVcU9g9/BGogUUy0imoQhGgVK3gUZm+mdSLP+WR
- ex3ecQNUUTET0RPyj4r7mzGRioiytgYDGZKJ7qkCDouEu6DRn8pOQQf5t5FAPkaf7k
- mUsAszSjd1oxw==
-Message-ID: <sashiko-outbox-256140@kernel.org>
+ b=NF0YzXTq58cm5TK1h9RLc2jxt9DTiud945nVMSkMr2fjZsx57SLbT8itwP3IA7f49
+ Y60u6DSlH8GNsso8LoNOIRECFRtVAAhds5u7cyM9ltQ2L1UXIietf6Zb3Xe78UwLxH
+ dHBJf5vccHwGGi/M3/Y+iap3/+0dx5wVzFjLNLC3bbxGQDSHvIt0VdudQy5ssIgAM2
+ o6sSmY3ucgByYddD1djtNuxddOxLbPQnkAMayvRLDv+hphhRKOWSy7ZrS6LrSoxlCI
+ pOgKj3qrtbsj+XiAolyzKMkg4xOX3cQIewDgIU+WMoGpLp3zmmiQtqDrxCyZSgvcNL
+ LodsrTPC1yb1w==
+Message-ID: <sashiko-outbox-256155@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/6] dt-bindings: gpu: Add CIX Sky1 Mali support
+Subject: Re: [PATCH v4 2/6] drm/panthor: Add optional external reset support
 To: "Cunyuan Liu" <cunyuan.liu@cixtech.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261208095858.1370000-2-cunyuan.liu@cixtech.com>
+In-Reply-To: <20261208094420.1363742-3-cunyuan.liu@cixtech.com>
 References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
- <20261208095858.1370000-2-cunyuan.liu@cixtech.com>
+ <20261208094420.1363742-3-cunyuan.liu@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:08:55 +0000
+Date: Tue, 08 Dec 2026 10:17:24 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,51 +62,59 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: gpu: non-canonical property order in CIX Sky1
-  example
+- [Medium] drm/panthor: reset_control_reset() skipped after probe on PM
+  resume
 --
 
-commit af3fcd2d374ae28c9076fe2c12ea747e7117517d
+commit 82374d38c5294b0bcce8fccc0e439bf813690bb8
 Author: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-dt-bindings: gpu: Add CIX Sky1 Mali support
+drm/panthor: Add optional external reset support
 
-This commit adds the CIX Sky1 Mali CSF GPU compatible, resource
-constraints, and example node to the Arm Mali Valhall CSF DT binding.
+This commit acquires an optional exclusive reset control in
+panthor_device_init() and pulses it in panthor_device_resume() after
+enabling clocks during initial probe.
 
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.y=
-aml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> index 8eccd4338a2b2..a93acc6d91ec8 100644
-> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/p=
+anthor/panthor_device.c
+> index 9687c59de3505..a3a32abec5f74 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.c
+> +++ b/drivers/gpu/drm/panthor/panthor_device.c
 
 [ ... ]
 
-> @@ -196,4 +228,23 @@ examples:
->          power-domains =3D <&gpufreq>;
->      };
+> @@ -511,6 +516,12 @@ int panthor_device_resume(struct device *dev)
+>  	if (ret)
+>  		goto err_disable_stacks_clk;
 > =20
-> +  - |
-> +    #include <dt-bindings/clock/cix,sky1.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
+> +	if (!panthor_device_is_initialized(ptdev)) {
+> +		ret =3D reset_control_reset(ptdev->reset_control);
+> +		if (ret)
+> +			goto err_disable_coregroup_clk;
+> +	}
 > +
-> +    gpu@15010000 {
-> +        compatible =3D "cix,sky1-mali", "arm,mali-valhall-csf";
-> +        reg =3D <0x15010000 0x480000>;
-> +        interrupts =3D <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names =3D "job", "mmu", "gpu";
-> +        clocks =3D <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-> +                 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-> +        clock-names =3D "core", "stacks";
+>  	panthor_devfreq_resume(ptdev);
+> =20
+>  	if (panthor_device_is_initialized(ptdev) &&
 
-[Severity: Low]
-Should clocks and clock-names be placed before interrupts and
-interrupt-names here?  Canonical DT binding property order puts clocks
-before interrupts, matching the preceding mediatek,mt8196-mali example.
+[Severity: Medium]
+Should reset_control_reset() be skipped once the device is initialized?
+
+panthor_device_is_initialized() returns !!ptdev->scheduler, which stays true
+after probe.  Both runtime PM autosuspend and system sleep go through
+panthor_device_suspend() and panthor_device_resume(), powering off the GPU
+power domain without asserting ptdev->reset_control or resetting on resume.
+
+On CIX Sky1, SKY1_GPU_RESET_N is an active-low S0-domain reset in
+drivers/reset/reset-sky1.c with no PM save/restore, and sibling Sky1 drivers
+using the same SCMI power domain and reset controller (such as
+drivers/clk/cix/clk-sky1-audss.c) assert on suspend and deassert on resume.
+
+If power-gating or S3 leaves the GPU needing another reset or re-asserts
+SKY1_GPU_RESET_N, MMIO accesses in panthor_device_resume_hw_components()
+will time out or hang on resume.  Asserting ptdev->reset_control on suspend
+and deasserting or resetting it on every resume would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208094420.1363=
-742-1-cunyuan.liu@cixtech.com?part=3D4
+742-1-cunyuan.liu@cixtech.com?part=3D2
