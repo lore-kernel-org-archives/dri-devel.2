@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585BA606A334
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6835A606A330
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dby9/vX1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZ39RA5d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC89810E5E0;
-	Tue,  8 Dec 2026 11:30:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD15210E5E0
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:30:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C689210E63E;
+	Tue,  8 Dec 2026 11:30:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A2F910E63E
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:30:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D0BA2624FD;
- Tue,  8 Dec 2026 11:30:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763C21F00936;
- Tue,  8 Dec 2026 11:30:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3F82040B1A;
+ Tue,  8 Dec 2026 11:30:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB901F00A11;
+ Tue,  8 Dec 2026 11:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796729417;
- bh=ARazhQI62ilIzsXmQmt8mW2mYkGpActKQvjd0ooRgiQ=;
+ s=k20260515; t=1796729423;
+ bh=poOyOh8bWUqgWjxJv++xjBpD/YH8kUVYWDEpDliSI24=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Dby9/vX1qhyn82xMfYqTORHtZl+9BSiC6R1d+902EHvRkZmtwjTcBwnt1wFs3A1DP
- w9adTokMYG3i62JyX2gX3hcNA2C8ds5p4/2PKe+lD0vtt1MBrpmbhIpHH+xzODaKAG
- Tj8d4u8BNrf81GAdm8Xf3X1pgcg/cuQ549uoyyTNTPeJca7uNIn0NUT18fAzVWiKAz
- WxcqTTTrAmpmCOLUc3drbETUtRNPbzCxSSnoZDwn4eVLLVEH3Oe7DZ/U6PqdhDJmyd
- e2a9esdgjMiISGZGL3s7+pxdyIUSpahtX0yIo9dlLEJHbkmz9T/37X8PmxCXOtsGhW
- sUYsgL6qfhalw==
-Message-ID: <sashiko-outbox-256277@kernel.org>
+ b=lZ39RA5dbVbVuBeHkRf2ZT9D70a0WoWl/p9dkQv/Lo6JukHn+eWMPnI6jqosLrDpe
+ FM+WyZ1O93D/3zHYWYhBJVQqL1t+o/dll1jrmQoQ0T4LPD/gKeRTYwQF8n50A5gJam
+ tbwQadrOQdQTPU6BJy8jP41JcEdK9bYJNIb85zbIF6ljMqyEJTkP6flqDFzWNVIyv3
+ 3tWEcwb78TImrPAZb/5X3VNbcdGBCM0HxyHltxUiYijys0vvuqlff1RvaYGz/BYx5o
+ VckCVvsOiSO3Tob5dHO9uIhttrWZ+hztizRazqloIgAp9InKuVQachEtf656YE7AXZ
+ Jp7zYcZ1mynAw==
+Message-ID: <sashiko-outbox-256279@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 12/31] drm/msm/dp: introduce dp_mst_drm module
+Subject: Re: [PATCH v10 11/31] drm/msm/dp: add msm_dp_display_get_panel() to
+ initialize DP panel
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-12-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-11-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-12-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-11-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:30:17 +0000
+Date: Tue, 08 Dec 2026 11:30:22 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,138 +62,110 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/msm/dp: missing is_edp guard before MST registration
-- [Medium] drm/msm/dpu: stale dpu_kms->dev dereference in
-  dpu_kms_destroy()
-- [Low] drm/msm/dp: untyped void * msm_dp_mst and duplicate MST
-  prototypes
+- [Medium] drm/msm/dp: msm_dp_display_get_panel() copies uninitialized
+  hw_revision
+- [Medium] drm/msm/dp: panel devm leak and widebus desync in
+  msm_dp_display_get_panel()
+- [Low] drm/msm/dp: msm_dp_display_get_panel() returns NULL instead of
+  ERR_PTR
 --
 
-commit 53fbfe57135a81baa242379785a3f14bfe318ef4
-Author: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+commit c33a1a850129d308f48ab936fa11d2718e81ef0d
+Author: Abhinav Kumar <quic_abhinavk@quicinc.com>
 
-drm/msm/dp: introduce dp_mst_drm module
+drm/msm/dp: add msm_dp_display_get_panel() to initialize DP panel
 
-This commit adds the dp_mst_drm module with the core MST topology manager
-data structures and hooks its registration and teardown into DPU KMS
-initialization and destruction.
+This commit adds msm_dp_ctrl_get_stream_cnt() and msm_dp_display_get_panel()
+to validate a stream ID and allocate a per-stream msm_dp_panel initialized
+with private fields from dp_display for DP MST.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/ms=
-m/disp/dpu1/dpu_kms.c
-> index 20bff9f61f4bc..554c61597a50e 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-
-[ ... ]
-
-> @@ -678,6 +691,22 @@ static int _dpu_kms_initialize_displayport(struct dr=
-m_device *dev,
->  			DPU_ERROR("modeset_init failed for DP, rc =3D %d\n", rc);
->  			return rc;
->  		}
-> +
-> +		/*
-> +		 * The DP block may describe more streams than the DPU can drive
-> +		 * (e.g. SC8180X, whose 2nd-stream INTF is shared by DP0/DP1 and
-> +		 * not modelled in the catalog). Only enable what both sides have.
-> +		 */
-> +		stream_cnt =3D min_t(int, msm_dp_get_dt_stream_cnt(priv->kms->dp[i]),
-> +				   dpu_kms_catalog_dp_intf_cnt(dpu_kms->catalog, i));
-> +
-> +		if (stream_cnt > 1) {
-> +			rc =3D msm_dp_mst_register(priv->kms->dp[i], stream_cnt);
-> +			if (rc) {
-> +				DPU_ERROR("dp_mst_init failed for DP, rc =3D %d\n", rc);
-> +				return rc;
-> +			}
-> +		}
->  	}
-
-[Severity: Medium]
-Should this skip MST registration when the DP controller is wired as eDP?
-
-On platforms like sa8775p, x1e80100, and glymur, multi-stream DP controllers
-with multiple pixel clocks and DPU DP INTFs can be configured as eDP via an
-aux-bus child node in DT, which sets is_edp.
-
-Without checking is_edp here or in msm_dp_mst_register(), an eDP controller
-initializes a drm_dp_mst_topology_mgr (with its workqueue and private state
-object) and reports msm_dp_mst_get_max_streams() > 1 even though eDP is
-single-stream only.
-
-[ ... ]
-
-> @@ -913,6 +944,14 @@ static void dpu_kms_destroy(struct msm_kms *kms)
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index e60927d26a756..7d035240b6c3f 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -536,6 +536,34 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_displ=
+ay_private *dp)
+>  	return rc;
+>  }
 > =20
->  	dpu_kms =3D to_dpu_kms(kms);
-> =20
-> +	if (dpu_kms->dev) {
-> +		priv =3D dpu_kms->dev->dev_private;
+> +struct msm_dp_panel *msm_dp_display_get_panel(struct msm_dp *msm_dp_disp=
+lay,
+> +					      enum msm_dp_stream_id stream_id)
+> +{
+> +	struct msm_dp_display_private *dp;
+> +	struct msm_dp_panel *dp_panel;
 > +
-> +		for (i =3D 0; i < ARRAY_SIZE(priv->kms->dp); i++)
-> +			if (priv->kms->dp[i])
-> +				msm_dp_mst_unregister(priv->kms->dp[i]);
+> +	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
+> +
+> +	if (stream_id >=3D msm_dp_ctrl_get_stream_cnt(dp->ctrl)) {
+> +		DRM_ERROR("invalid stream_id %d\n", stream_id);
+> +		return NULL;
 > +	}
 > +
->  	_dpu_kms_hw_destroy(dpu_kms);
+> +	dp_panel =3D msm_dp_panel_get(&dp->msm_dp_display.pdev->dev, dp->aux, d=
+p->link,
+> +				    dp->link_base, dp->mst2link_base, dp->mst3link_base,
+> +				    dp->pixel_base[stream_id]);
 
 [Severity: Medium]
-Can dpu_kms->dev be stale here and cause a use-after-free or NULL pointer
-dereference?
+Does attaching this panel allocation to &dp->msm_dp_display.pdev->dev leak
+memory across DRM unbind or deferred probe?
 
-dpu_kms survives component unbind/rebind via devres, and dpu_kms_destroy()
-leaves dpu_kms->dev set after msm_drm_uninit() clears ddev->dev_private and
-releases ddev.  If a later bind fails in msm_kms_init() (for example in
-msm_atomic_init_pending_timer()), dpu_kms_init() returns before updating it.
+msm_dp_panel_get() allocates struct msm_dp_panel_private with
+devm_kzalloc_obj() and has no matching release helper.  When DRM master init
+fails or unbinds via msm_drm_uninit() -> component_unbind_all(), the DP
+platform device remains probed, so these allocations persist until the DP
+device itself is removed.  Binding them to the DRM device (as
+msm_dp_bridge_init() does) or providing a release helper would match the KMS
+lifetime.
 
-The unwind path then calls dpu_kms_destroy() with dpu_kms->dev pointing to
-the old drm_device, causing a use-after-free read or NULL pointer dereferen=
-ce
-on priv.  Since kms is already passed to dpu_kms_destroy(), iterating kms->=
-dp
-directly and clearing dpu_kms->dev =3D NULL avoids this.
+Separately, allocating new panels independent of dp->panel can desync wideb=
+us
+state between DPU and DP: msm_dp_display_set_mode() derives
+dp->ctrl->wide_bus_en from the MST panel's out_fmt_is_yuv_420, whereas
+msm_dp_wide_bus_available() still checks
+dp->panel->msm_dp_mode.out_fmt_is_yuv_420.
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.h b/drivers/gpu/drm/msm/dp=
-/dp_display.h
-> index 96be45c3dc923..4aa7e71d109c5 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.h
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.h
-> @@ -24,6 +24,8 @@ struct msm_dp {
->  	unsigned int connector_type;
->  	bool is_edp;
-> =20
-> +	void *msm_dp_mst;
 > +
->  	struct msm_dp_audio *msm_dp_audio;
->  	bool psr_supported;
->  };
-> @@ -59,6 +61,9 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_d=
-p_display,
->  int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display);
->  void msm_dp_display_unprepare(struct msm_dp *dp);
-> =20
-> +int msm_dp_get_dt_stream_cnt(struct msm_dp *msm_dp_display);
-> +int msm_dp_mst_register(struct msm_dp *msm_dp_display, unsigned int max_=
-streams);
-> +void msm_dp_mst_unregister(struct msm_dp *msm_dp_display);
->  struct msm_dp_panel *msm_dp_display_get_panel(struct msm_dp *msm_dp_disp=
-lay,
->  					      enum msm_dp_stream_id stream_id);
->  #endif /* _DP_DISPLAY_H_ */
+> +	if (IS_ERR(dp_panel)) {
+> +		DRM_ERROR("failed to initialize panel\n");
+> +		return NULL;
+> +	}
 
 [Severity: Low]
-Can msm_dp_mst be typed as struct msm_dp_mst * with a forward declaration,
-matching struct msm_dp_audio * right below it, to keep compile-time type
-checking?
+Should msm_dp_display_get_panel() return ERR_PTR(-errno) instead of NULL?
 
-Also, the declarations for msm_dp_get_dt_stream_cnt(), msm_dp_mst_register(=
-),
-and msm_dp_mst_unregister() duplicate the ones added in msm_drv.h (which
-dp_display.c already includes and which provides the !CONFIG_DRM_MSM_DP
-stubs).
+All sibling constructors (msm_dp_panel_get(), msm_dp_ctrl_get(),
+msm_dp_aux_get()) return ERR_PTR() on failure.  Returning NULL here discards
+the error code from msm_dp_panel_get() and prevents callers from
+distinguishing an invalid stream_id (-EINVAL) from an allocation failure
+(-ENOMEM).
+
+Also, msm_dp_ctrl_get_stream_cnt() returns signed int for unsigned int
+ctrl->num_pixel_clks despite never returning negative values, creating an
+unnecessary signed/unsigned comparison against stream_id.
+
+> +
+> +	dp_panel->stream_id =3D stream_id;
+> +	dp_panel->hw_revision =3D dp->panel->hw_revision;
+
+[Severity: Medium]
+Can dp->panel->hw_revision still be 0 when msm_dp_display_get_panel() copies
+it?
+
+During KMS init, msm_dp_display_get_panel() runs before the first
+msm_dp_pm_runtime_resume() -> msm_dp_display_host_init() ->
+msm_dp_ctrl_reset(dp->ctrl, dp->panel) reads REG_DP_HW_VERSION.  Because
+msm_dp_ctrl_reset() is the only place that populates panel->hw_revision and
+every caller passes dp->panel, MST panels permanently retain hw_revision =
+=3D=3D 0.
+
+In msm_dp_panel_update_sdp(), the DP_HW_VERSION_1_0 to DP_HW_VERSION_1_2
+range check then evaluates to false, silently skipping the MMSS_DP_SDP_CFG3
+UPDATE_SDP pulse on DP 1.0 and 1.1 controllers when updating VSC SDP.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D12
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D11
