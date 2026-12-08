@@ -2,86 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4279D606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3AD606A687
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LAn5d2Af
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z93Cwwpd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B931710FC91;
-	Tue,  8 Dec 2026 16:03:44 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 792BC10FC91
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:03:38 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58cfeso2881f8f.3
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 08:03:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796745817; x=1797350617;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Ro4pyVWnMcq+9YFrEXlJE61xbTwr6+yKAz12s4MAF34=;
- b=LAn5d2AfPD1GnOusiXIX7TYNG6SgkCEuxJ5o5jaaFCXnIo9bmltdE5K7InqUmRSXRJ
- v+wIvfQQr7/4rg2TxcBWkf54Lu6Yjqvp3l/9HwNBQXswJ6a+ZkZJRrImZPjMIITUEAJ2
- TaadojlzBIn9bSlYGOffXRod/+YXA/FiQoA59swmB2mfNaO4M3X03ZD6hkkkjp/dljty
- siHRXLZvw04mDkXYXXR+Gm0m97EQrFUqFf868SJYyrpvMniNGvWcfPavbhBHg5JrwD6s
- T7LAnDFKXAVhtf4x64Zb7WtDc5CimIQ0hPV2aW2SYqi+P9hEQyakSbcjjTsJiKfOJXm2
- ftOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796745817; x=1797350617;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ro4pyVWnMcq+9YFrEXlJE61xbTwr6+yKAz12s4MAF34=;
- b=YmFAd4+acmuBQ6CInfhb8Msy3l0Mowxcz7dMtNUrlVGgU6QpYN/fsXBkzeOLRpmtD7
- zN55p0Rrg/sTFnGi1vvAL1eEcgHhbFjPgzXEiXbNQTpqT+gIIUeiTcUUVKFxcX2wTssk
- CaFFJDPr0y3tmED8ukB4CjctbHdtJmWiN0VDXqSXHYRpBYsxL6lwugW9l23FjFf1FSut
- K86QCKAeWUcKwKlwRxA9jUugYaP4Hgw9C3Xjv8OXmLUoWDtiC73DKB0tlW1b61IQsei5
- hpM6YmF1KQO4vxfNVoUAgI8wwupOgUOm0irJkbg8rhB1D+AMIUR7rmSv2P8PBNLMkCbR
- FOag==
-X-Forwarded-Encrypted: i=1;
- AL+hErF6ZsUEj8E3OMesxGrlzGGYOc50Ug7vvtao8Sf80a2Fs7dRj6y/NEMR7yaFU1r9RFBThvFmjyMb+dE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHT0zjcNo9LVoGHnXi3aRj7aBnehNLnO1TxpDHZorTJgdGv9I5k
- iOaR5bMkfeKNkcwgEvhKouGt4k/Abd/cCAc8CZFqBi+VzaU1qUwirFn+YsoC0IWr+jg=
-X-Gm-Gg: AZFdTZdRKRXHUg8C3gP29rfVCpDoadvjre6v/ydeo4Sp+CNm56dCGMeAEar5++84bez
- GRdva2tz9MGQ8gnjMiPx4ecH3+7f5QL6y57Muxy40eQMm++uOwkjMk4dmNjO3KKe4iZ9a+vfsw5
- RgcpdAj+3g5sSvwTLNfXSbBVv5dYDOHwx5V1nSGebfh7sa0JXa5jtswsz5jIrlPe2Qug1U/BOoS
- FKBtWU3YPrOlX6i1t2Ht08L4gjdd5r8mTo0XDNHx5tYnujJzgUrV1W2w7Cb+Jw2LPGZUDwytf1v
- ElT/JwSLM0Vg0QIPbp+xABBsR4usl46niWNV7kGu7rbO8O42r/3nCUprb0eP4FsFulqkIUngHsc
- 2c/psDFWDyXingKKiK2L7iAYO9rN2tZf2EL00b9dbiCp7K/iK7EY46vwOoZFwpVfJDl7cb5sSQV
- bjOqwcdzFsaZMHe1RvwijJh/ojx951lyEeg4r3801U9Xin+qV02nZ7qhEi8H3HYmiZLnRogjXxQ
- YWeatZ6i13wXm8wqD2AQwdz4cjjpDCj+WoWy+fGtes9EQ5C0GaV8tp8iaXGcimtojaXpr5W4E9u
- tNAaQQdzCHJF9wf5XVtaxFDP2KZBvjwnDMDxwoinBsz7tfSoYJKy4u1o/scXAnA2twZdNBvssGU
- zG0XNaknCZ09nzj1b7wHDfA==
-X-Received: by 2002:a05:6000:298d:10b0:4ce:5dd8:589b with SMTP id
- ffacd0b85a97d-4d1e2b07873mr21123411f8f.2.1796745816927; 
- Tue, 08 Dec 2026 08:03:36 -0800 (PST)
-Received: from ?IPV6:2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183?
- ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8b6fsm33321346f8f.10.2026.12.08.08.03.35
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 08:03:36 -0800 (PST)
-Message-ID: <35364aa3-0e8b-4318-87dc-77e4251b0e39@baylibre.com>
-Date: Tue, 8 Dec 2026 16:03:35 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C32E10FC92;
+	Tue,  8 Dec 2026 16:04:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C478710FC92
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:04:46 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 94F8643BCA;
+ Tue,  8 Dec 2026 16:04:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 677ED1F0092B;
+ Tue,  8 Dec 2026 16:04:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796745886;
+ bh=8RMbN/dQq3VU8l2nD4ClqDkIrT22MhqpEyj1rJzObG0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Z93CwwpdR45cRtQV9o3enmejDjsAYaBl4nCUeQAv1yjy+njeLNBk6ZMkTrZeZsnd7
+ 9/l+twA2fPvZMKzYXvQogXF+LEW2IWnGl1oHS1uTqnFbov9EaLVlUwAMricQwc3FMn
+ j5cXbLhVPeV6wj45ZL/0CGOhES4k30QNPZZWuM/NTjr6dpumGNUZicgvrumlXLqMG5
+ A+mvwD1F2GT5y3vmYMkoJp2EJdqX8CgK+4a7JSCS0lB7w0Nr4EglUuybNqMyrmVGLR
+ /3IqQMODjAfrNkmJdKQv/3dJ3mfnQZv9L4+wcxkThho1blAAoKPCW5UMm1eeoZkbWc
+ J6HGHqz6+J3rg==
+Message-ID: <sashiko-outbox-256984@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/sti: guard against zero sizes in HQVDP scaling check
+To: "Shirong Zhao" <shxzhaosr@163.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261206031426.18-1-shxzhaosr@163.com>
+References: <20261206031426.18-1-shxzhaosr@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] accel/rocket: Reject zero-sized BOs in
- rocket_ioctl_create_bo()
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>, Tomeu Vizoso
- <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn>
-Content-Language: en-US
-From: Daniel Drake <ddrake@baylibre.com>
-In-Reply-To: <2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 16:04:46 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,47 +49,72 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/2026 06:09, Hu Xinyao wrote:
-> When args->size is 0, rocket_ioctl_create_bo() passes it to
-> drm_gem_shmem_create(), which allocates the GEM object and shmem
-> backing file before failing in drm_gem_create_mmap_offset() ->
-> drm_vma_offset_add() -> drm_mm_insert_node_in_range() with -ENOSPC
-> and tearing the object back down.
-> 
-> Reject zero-sized buffer objects upfront with -EINVAL, matching other
-> DRM and accel drivers such as panfrost and qaic, and avoiding
-> unnecessary object allocation and cleanup.
-> 
-> Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-> Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
-> ---
-> v2:
->   - Fix commit message to describe the actual -ENOSPC failure path in
->     drm_gem_shmem_create() rather than drm_gem_shmem_get_pages_sgt(),
->     and drop Cc: stable as no kernel crash occurs. (Sashiko)
->   - Found during a GLM-5.4-assisted code audit, verified manually
->     against v7.3.6 and mainline, and compile-tested with -Werror.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/sti: 32-bit overflow still divides by zero in
+  sti_hqvdp_check_hw_scaling()
+--
 
+commit d18217fb53c441a40688bc1fa62ecd97f781e3a6
+Author: Shirong Zhao <shxzhaosr@163.com>
 
-Sending this kind of patch as a result of AI "audit" seems like a waste
-of tokens and time. But I appreciate you were at least open about that.
+drm/sti: guard against zero sizes in HQVDP scaling check
 
-Technically AI is correct that there does seem to be a pattern where
-accel drivers reject size=0 with -EINVAL, not -ENOSPC, and that is
-visible to userspace.
+This commit adds zero and minimum-clock guards to
+sti_hqvdp_check_hw_scaling() before dividing by
+max(src_w, dst_w) * mode->clock / 1000 and dst_h.
 
-That would be the more appropriate way of justifying this patch, IMO,
-rather than suggesting you're trying to avoid a teardown path which is
-working just fine.
+> diff --git a/drivers/gpu/drm/sti/sti_hqvdp.c b/drivers/gpu/drm/sti/sti_hq=
+vdp.c
+> index 360d213f2094f..ad07ad06b06e5 100644
+> --- a/drivers/gpu/drm/sti/sti_hqvdp.c
+> +++ b/drivers/gpu/drm/sti/sti_hqvdp.c
+> @@ -741,8 +741,12 @@ static bool sti_hqvdp_check_hw_scaling(struct sti_hq=
+vdp *hqvdp,
+>  	unsigned int inv_zy;
+> =20
+>  	lfw =3D mode->htotal * (clk_get_rate(hqvdp->clk) / 1000000);
+> +	if (!max(src_w, dst_w) || mode->clock < 1000)
+> +		return false;
+>  	lfw /=3D max(src_w, dst_w) * mode->clock / 1000;
 
-Daniel
+[Severity: High]
+Can max(src_w, dst_w) * mode->clock still overflow 32-bit signed int and
+divide lfw by zero?
 
+Because * and / are left-associative and src_w, dst_w, and mode->clock are
+all int, the product is evaluated in 32-bit signed arithmetic before / 1000.
+Any overflow wrapping into (-1000, 1000) yields a zero divisor and still
+triggers a kernel divide-by-zero oops.
+
+sti_hqvdp_atomic_check() calls this helper before checking MAX_WIDTH, and
+drm_atomic_plane_check() allows crtc_w up to INT_MAX.  On a 1080p60 mode
+(148500 kHz), passing crtc_x =3D -0x40000000 and crtc_w =3D 0x40000000 pass=
+es
+both guards, wraps 0x40000000 * 148500 to 0, and divides lfw by zero.
+
+Even within hardware limits (MAX_WIDTH =3D 8191, clocks up to 300 MHz), the
+product can wrap negative and convert to a large unsigned long divisor,
+forcing lfw to 0 and falsely rejecting valid scaling.
+
+The mode->clock < 1000 check is also overly strict: since multiplication
+happens before / 1000, sub-1MHz pixel clocks only produce a zero divisor
+when max(src_w, dst_w) * mode->clock < 1000.
+
+Computing the divisor in 64-bit unsigned arithmetic with
+div_u64(mul_u32_u32(max(src_w, dst_w), mode->clock), 1000), checking it for
+zero, and using div64_u64() alongside validating dimensions first would
+handle both the overflow and all zero-divisor cases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206031426.18-1=
+-shxzhaosr@163.com?part=3D1
