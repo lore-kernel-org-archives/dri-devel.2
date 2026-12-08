@@ -2,45 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821B1606A68B
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02943606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 12:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhS2SJrx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B6Cy08QO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFB5510F9F4;
-	Tue,  8 Dec 2026 11:57:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9211C10FA07
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 62253439D6;
- Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31ED31F00A06;
- Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796731040;
- bh=aaUwWfHqa5w5ZQ9EbZZ3WZpdae93WO66qtTYj9yMS1I=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=OhS2SJrxd4vuXdiG0Oiv1bVQFYx7enIoluKhMMy8Yx+IcqQVSjhezRd82chUxvrBB
- khkqw8TdvgVKwG3P/m2SY0Vg0bVh7bWuSzetWbcSuoT798xcM+7Dv+bZ17R0H5B6up
- aVJF/bzgXzJ8Jo8qsb6/+JzfUiMnjrA4q/4BEJN8R0eMhsNEiKqGAVr7c9CDWCNKI2
- k8WweNwKkkcN/xmlkfbYTR2wyby2efyrdBja7XElbkugbi6bG5ch5/C5VRjrjvvVAL
- 8wH3MX6tR7gVL3WTsuXNV/nQL2RkBI+crXQrv/QOWRlOtDps3wiqmhjqkSwGHlBrme
- vaBEoWaf9bRdQ==
-Message-ID: <sashiko-outbox-256370@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 30/31] drm/msm/dp: suspend and resume the MST
- topology across system sleep
-To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-30-22c4606f51ac@oss.qualcomm.com>
-References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-30-22c4606f51ac@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6931910E5EB;
+	Tue,  8 Dec 2026 12:02:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97A3910E141;
+ Tue,  8 Dec 2026 12:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796731338; x=1828267338;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=mHkvwAndBA9gMFlWZK+LoOzKyNRRkwspFqUzx9uSdeM=;
+ b=B6Cy08QOI8RH90GJlraQg27JsZCs1E+PUBrQxy3NWhW/0dE84kStLRXa
+ lWL4voNZfo7tJu+tJvzPW9P84JJN4wg+s92866lupNIXJiwcO8RGifZu9
+ XopcGxeTLSQfxyAltETRH4gFIq0PgegY3JXY2d+1En3b1Yj4+KsK306BK
+ Vow/4lZsqOnXMF7/ylPbSEorlKrXKtB849noPVQano72bVyem7ryhV1HE
+ rTD/WkuW6bDwrMjMPh9Oxt/Dkrn+/j+wb6EZe8TwPtHVwfZ9hqYawXd16
+ 6FEa6BRhicVNjrf+VJankJpsAhcf9v+JHlwIMKLToYrOCd6t8/rxC60NB g==;
+X-CSE-ConnectionGUID: flGZ1ik8S8qq3tYlfDNIMg==
+X-CSE-MsgGUID: relCLgVGS8ak6cHMCH0WzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5691806"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5691806"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 04:02:17 -0800
+X-CSE-ConnectionGUID: UVxqmRWDQzSjQtxWKUeRxg==
+X-CSE-MsgGUID: ncn74UOHRguwcr0C/nGphQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="6435489"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO [10.245.244.170])
+ ([10.245.244.170])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 04:02:14 -0800
+Message-ID: <1f8d10fa-19d8-4193-912c-c5c1d74b5aa6@intel.com>
+Date: Tue, 8 Dec 2026 12:02:11 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:57:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/20] drm/xe/eudebug: Introduce vm bind and vm bind debug
+ data events
+To: Mika Kuoppala <mika.kuoppala@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: simona.vetter@ffwll.ch, matthew.brost@intel.com,
+ christian.koenig@amd.com, thomas.hellstrom@linux.intel.com,
+ joonas.lahtinen@linux.intel.com, gustavo.sousa@intel.com,
+ jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
+ rodrigo.vivi@intel.com, andrzej.hajda@intel.com, maciej.patelczyk@intel.com,
+ gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
+ dri-devel@lists.freedesktop.org,
+ Christoph Manszewski <christoph.manszewski@intel.com>
+References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
+ <20261109135549.4128280-12-mika.kuoppala@linux.intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261109135549.4128280-12-mika.kuoppala@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,266 +75,812 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/msm/dp: stale mst_active causes NULL deref on suspend after
-  unbind
-- [High] drm/msm/dp: msm_dp_pm_resume() does not reprobe link after MST
-  resume failure
-- [Medium] drm/msm/dp: msm_dp_pm_resume() stalls MST resume while HPD
-  IRQs are disabled
-- [Medium] drm/msm/dp: race with OOB HPD across plugged_lock drop in PM
-  sleep
-- [Medium] drm/msm/dp: lockless dp->plugged check in
-  msm_dp_display_prepare_link()
-- [Low] drm/msm/dp: unused msm_dp_pm_suspend()/msm_dp_pm_resume() if
-  !CONFIG_PM_SLEEP
---
-
-commit f06f32a087a0ef2f7b883a77aed6e0bbde6cccca
-Author: Joonhoe Kim <26rote@gmail.com>
-
-drm/msm/dp: suspend and resume the MST topology across system sleep
-
-This commit adds system sleep PM callbacks to suspend and resume the DP MST
-topology manager and manage the DP PHY across sleep, handling topology resu=
-me
-failures as an unplug with a hotplug event. It also checks whether the link
-is still plugged in msm_dp_display_prepare_link().
-
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index 1e34345d124a7..0993423e2c747 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -732,6 +732,9 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp=
-_display)
->  	if (msm_dp_display->is_edp)
->  		msm_dp_hpd_plug_handle(dp);
-> =20
-> +	if (!msm_dp_display_is_plugged(msm_dp_display))
-> +		return -ENOTCONN;
+On 09/11/2026 13:55, Mika Kuoppala wrote:
+> From: Christoph Manszewski <christoph.manszewski@intel.com>
+> 
+> Add events to track the bind ioctl and associated debug data add and
+> remove operations, as a single bind can involve multiple operations
+> and may fail mid-process.
+> 
+> Add a bind event to signal to the debugger when a bind operation is
+> executed. Further add debug data add and remove operations so the
+> debugger can keep track of regions where they reside. The bind event
+> is important as we will want to include the ufence event later in the
+> series and tie it to this bind.
+> 
+> Only deliver bind+operations to the debugger if the vm bind
+> op execution chain succeeds.
+> 
+> v2: - avoid sending bind if there are no operations (Mika)
+>      - documentation (Christoph, Mika)
+> v3: - use removed field dd for removing
+> v4: - fix potential null deref (Sashiko)
+> v5: - skip non lr vms in discovery (Sashiko)
+> v6: - look up the debugger under a spinlock of its own instead of
+>        eudebug.lock, which the vm bind cannot take under the reservation
+>        once eudebug enable checks for OA streams (lockdep) (Mika)
+> v7: - async disconnect under the debugger lock, wq moved here (Mika)
+> v8: - document the async disconnect window (Sashiko)
+> 
+> Signed-off-by: Christoph Manszewski <christoph.manszewski@intel.com>
+> Co-developed-by: Mika Kuoppala <mika.kuoppala@linux.intel.com>
+> Signed-off-by: Mika Kuoppala <mika.kuoppala@linux.intel.com>
+> ---
+>   Documentation/gpu/xe/xe_eudebug.rst   |   6 +
+>   drivers/gpu/drm/xe/xe_device.c        |   1 +
+>   drivers/gpu/drm/xe/xe_device_types.h  |  11 +
+>   drivers/gpu/drm/xe/xe_eudebug.c       | 344 +++++++++++++++++++++++++-
+>   drivers/gpu/drm/xe/xe_eudebug.h       |   7 +
+>   drivers/gpu/drm/xe/xe_eudebug_types.h |  12 +-
+>   drivers/gpu/drm/xe/xe_vm.c            |   4 +
+>   include/uapi/drm/xe_drm_eudebug.h     |  98 +++++++-
+>   8 files changed, 470 insertions(+), 13 deletions(-)
+> 
+> diff --git a/Documentation/gpu/xe/xe_eudebug.rst b/Documentation/gpu/xe/xe_eudebug.rst
+> index f3152a13e250..71a8441e04cf 100644
+> --- a/Documentation/gpu/xe/xe_eudebug.rst
+> +++ b/Documentation/gpu/xe/xe_eudebug.rst
+> @@ -68,3 +68,9 @@ Resource Event Types
+>   
+>   .. kernel-doc:: include/uapi/drm/xe_drm_eudebug.h
+>      :identifiers: drm_xe_eudebug_event_exec_queue
 > +
->  	/* Serialized by modeset lock or mst_lock. */
->  	if (msm_dp_display->link_ready)
->  		return 0;
-
-[Severity: Medium]
-Can this lockless msm_dp_display_is_plugged() check race with a concurrent
-hot-unplug in msm_dp_hpd_unplug_handle()?
-
-msm_dp_hpd_unplug_handle() disables AUX transfers and exits the PHY under
-dp->plugged_lock before clearing dp->plugged at the end of the function:
-
-CPU0 (atomic commit)              CPU1 (HPD unplug)
-msm_dp_display_prepare_link()     msm_dp_hpd_unplug_handle()
-                                    lock(&dp->plugged_lock)
-                                    msm_dp_aux_enable_xfers(..., false)
-                                    msm_dp_display_host_phy_exit(dp)
-  msm_dp_display_is_plugged()
-    /* still true */
-  msm_dp_display_host_phy_init()
-  msm_dp_ctrl_on_link() -> fail
-  pm_runtime_put_sync()  <-- PHY still initialized
-                                    dp->plugged =3D false
-                                    unlock(&dp->plugged_lock)
-
-When msm_dp_ctrl_on_link() fails because AUX transfers were disabled, the
-error path drops runtime PM while leaving the PHY initialized (or, if unplug
-exits the PHY after prepare_link() skips init, msm_dp_ctrl_on_link() powers
-on an exited PHY).  In addition, msm_dp_display_is_plugged() reads
-dp->plugged with READ_ONCE() while all writers use plain stores under
-dp->plugged_lock, creating a data race on external DP enable paths.
-
-[ ... ]
-
-> @@ -1510,10 +1513,62 @@ static int msm_dp_pm_runtime_resume(struct device=
- *dev)
->  	return 0;
->  }
-> =20
-> +static int msm_dp_pm_suspend(struct device *dev)
+> +.. kernel-doc:: include/uapi/drm/xe_drm_eudebug.h
+> +   :identifiers: drm_xe_eudebug_event_vm_bind
+> +
+> +.. kernel-doc:: include/uapi/drm/xe_drm_eudebug.h
+> +   :identifiers: drm_xe_eudebug_event_vm_bind_op_debug_data
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+> index d11429a69325..6968ae9cc300 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -119,6 +119,7 @@ static int xe_file_open(struct drm_device *dev, struct drm_file *file)
+>   
+>   #if IS_ENABLED(CONFIG_DRM_XE_EUDEBUG)
+>   	init_rwsem(&xef->eudebug.ioctl_lock);
+> +	spin_lock_init(&xef->eudebug.lock);
+>   #endif
+>   
+>   	file->driver_priv = xef;
+> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+> index 6375a74414d3..72747cb6b4f6 100644
+> --- a/drivers/gpu/drm/xe/xe_device_types.h
+> +++ b/drivers/gpu/drm/xe/xe_device_types.h
+> @@ -639,6 +639,9 @@ struct xe_device {
+>   
+>   		/** @eudebug.lock: protects the eudebug state of this device */
+>   		struct mutex lock;
+> +
+> +		/** @eudebug.wq: used for the async session disconnect */
+> +		struct workqueue_struct *wq;
+>   	} eudebug;
+>   #endif
+>   
+> @@ -736,6 +739,14 @@ struct xe_file {
+>   		/** @eudebug.debugger: the debugger connection into this xe_file */
+>   		struct xe_eudebug *debugger;
+>   
+> +		/**
+> +		 * @eudebug.lock: protects @eudebug.debugger. Writers hold
+> +		 * xe->eudebug.lock as well, lookups take only this, so that
+> +		 * they nest inside any lock the caller holds, the vm
+> +		 * reservation of a vm bind included.
+> +		 */
+> +		spinlock_t lock;
+> +
+>   		/**
+>   		 * @eudebug.ioctl_lock: excludes the ioctls that mutate the
+>   		 * eudebug visible resources of this client, so that a writer
+> diff --git a/drivers/gpu/drm/xe/xe_eudebug.c b/drivers/gpu/drm/xe/xe_eudebug.c
+> index 0f8b0452f9ba..c6d08b27042d 100644
+> --- a/drivers/gpu/drm/xe/xe_eudebug.c
+> +++ b/drivers/gpu/drm/xe/xe_eudebug.c
+> @@ -5,6 +5,7 @@
+>   
+>   #include <linux/anon_inodes.h>
+>   #include <linux/cleanup.h>
+> +#include <linux/dma-resv.h>
+>   #include <linux/poll.h>
+>   #include <linux/uaccess.h>
+>   
+> @@ -13,6 +14,7 @@
+>   #include <uapi/drm/xe_drm.h>
+>   
+>   #include "xe_assert.h"
+> +#include "xe_debug_data_types.h"
+>   #include "xe_device.h"
+>   #include "xe_eudebug.h"
+>   #include "xe_eudebug_types.h"
+> @@ -314,7 +316,8 @@ static bool xe_eudebug_detach(struct xe_eudebug *d,
+>   
+>   	if (target) {
+>   		XE_WARN_ON(target->eudebug.debugger != d);
+> -		target->eudebug.debugger = NULL;
+> +		scoped_guard(spinlock, &target->eudebug.lock)
+> +			target->eudebug.debugger = NULL;
+>   
+>   		d->xe->eudebug.attached--;
+>   
+> @@ -340,6 +343,44 @@ static bool xe_eudebug_detach(struct xe_eudebug *d,
+>   		       __disc_err, __func__, __LINE__); \
+>   })
+>   
+> +static void disconnect_work_fn(struct work_struct *work)
 > +{
-> +	struct msm_dp_display_private *dp =3D dev_get_dp_display_private(dev);
-> +	struct msm_dp *msm_dp_display =3D &dp->msm_dp_display;
-> +	bool mst_active;
+> +	struct xe_eudebug *d = container_of(work, typeof(*d), disconnect_work);
+> +	int err;
 > +
-> +	scoped_guard(mutex, &dp->plugged_lock)
-> +		mst_active =3D msm_dp_display->mst_active;
+> +	scoped_guard(mutex, &d->lock)
+> +		err = d->disconnect_err;
 > +
-> +	if (mst_active) {
-> +		msm_dp_mst_suspend(msm_dp_display);
-
-[Severity: High]
-Can msm_dp_pm_suspend() dereference a NULL dp_display->msm_dp_mst if the DRM
-component is unbound while an MST sink is connected?
-
-When msm_dpu or a sibling component is unbound, dpu_kms_destroy() ->
-msm_dp_mst_unregister() -> msm_dp_mst_mgr_destroy() destroys and frees
-msm_dp_mst and sets dp_display->msm_dp_mst =3D NULL without clearing
-mst_active, and msm_dp_display_unbind() clears dp->drm_dev =3D NULL while t=
-he
-msm-dp-display platform device remains bound with msm_dp_pm_ops active.
-
-On the next system suspend, msm_dp_mst_suspend() passes &mst->mst_mgr (NULL)
-to drm_dp_mst_topology_mgr_suspend(), causing a NULL pointer dereference in
-mutex_lock(&mgr->lock).  msm_dp_pm_resume() hits the same NULL dereference =
-in
-msm_dp_mst_resume(), and its error path would also pass a NULL dp->drm_dev =
-to
-drm_kms_helper_hotplug_event().
-
+> +	xe_eudebug_disconnect(d, err);
+> +	xe_eudebug_put(d);
+> +}
 > +
-> +		scoped_guard(mutex, &dp->plugged_lock) {
-> +			if (!drm_WARN_ON(dp->drm_dev, msm_dp_display->link_ready))
-> +				msm_dp_display_host_phy_exit(dp);
+> +/*
+> + * xe_eudebug_detach() takes xe->eudebug.lock, which must not be taken
+> + * under a vm reservation, see @eudebug.lock of struct xe_file. A producer
+> + * that holds one, the vm bind, hands the detach to a worker instead. The
+> + * first error is the one that broke the session, so only that is kept.
+> + *
+> + * Until the worker runs, the session still reads as attached: the
+> + * debugger can read what was queued, and producers can still queue. That
+> + * leaves nothing behind, the debugger discards the session on -ENOTCONN
+> + * anyway.
+> + */
+> +static void xe_eudebug_disconnect_async(struct xe_eudebug *d, int err)
+> +{
+> +	XE_WARN_ON(err >= 0);
+> +
+> +	scoped_guard(mutex, &d->lock) {
+> +		if (d->disconnect_err)
+> +			return;
+> +
+> +		d->disconnect_err = err;
+> +	}
+> +
+> +	kref_get(&d->ref);
+> +	queue_work(d->xe->eudebug.wq, &d->disconnect_work);
+> +}
+> +
+>   static int event_fifo_pending(struct xe_eudebug *d,
+>   			      struct drm_xe_eudebug_event **pending)
+>   {
+> @@ -404,14 +445,13 @@ bool xe_eudebug_is_enabled(struct xe_device *xe)
+>   static struct xe_eudebug *
+>   __xe_eudebug_get(struct xe_file *xef)
+>   {
+> -	struct xe_device *xe = xef->xe;
+>   	struct xe_eudebug *d;
+>   
+> -	mutex_lock(&xe->eudebug.lock);
+> +	spin_lock(&xef->eudebug.lock);
+>   	d = xef->eudebug.debugger;
+>   	if (d && !kref_get_unless_zero(&d->ref))
+>   		d = NULL;
+> -	mutex_unlock(&xe->eudebug.lock);
+> +	spin_unlock(&xef->eudebug.lock);
+>   
+>   	if (d && xe_eudebug_is_detached(d)) {
+>   		xe_eudebug_put(d);
+> @@ -706,7 +746,8 @@ xe_eudebug_prepare_event(struct xe_eudebug *d, u16 type, u64 seqno, u16 flags,
+>   {
+>   	const u16 known_flags =
+>   		DRM_XE_EUDEBUG_EVENT_CREATE |
+> -		DRM_XE_EUDEBUG_EVENT_DESTROY;
+> +		DRM_XE_EUDEBUG_EVENT_DESTROY |
+> +		DRM_XE_EUDEBUG_EVENT_STATE_CHANGE;
+>   	struct drm_xe_eudebug_event *event = d->events.staging;
+>   
+>   	lockdep_assert_held(&d->lock);
+> @@ -1061,6 +1102,252 @@ void xe_eudebug_exec_queue_destroy(struct xe_file *xef, struct xe_exec_queue *q)
+>   	xe_eudebug_put(d);
+>   }
+>   
+> +static int send_vm_bind_event(struct xe_eudebug *d,
+> +			      u64 vm_handle,
+> +			      u32 bind_flags,
+> +			      u32 num_ops, u64 seqno)
+> +{
+> +	struct drm_xe_eudebug_event_vm_bind *e;
+> +	struct drm_xe_eudebug_event *event;
+> +	const u32 sz = sizeof(*e);
+> +	const u32 base_flags = DRM_XE_EUDEBUG_EVENT_STATE_CHANGE;
+> +	int err;
+> +
+> +	mutex_lock(&d->lock);
+> +	event = xe_eudebug_prepare_event(d, DRM_XE_EUDEBUG_EVENT_VM_BIND,
+> +					 seqno, base_flags, sz);
+> +	e = cast_event(e, event);
+> +
+> +	e->vm_handle = vm_handle;
+> +	e->flags = bind_flags;
+> +	e->num_bind_ops = num_ops;
+> +
+> +	err = xe_eudebug_queue_event(d, event);
+> +	mutex_unlock(&d->lock);
+> +
+> +	return err;
+> +}
+> +
+> +static int vm_bind_event(struct xe_eudebug *d,
+> +			 struct xe_vm *vm,
+> +			 u32 flags,
+> +			 u32 num_ops,
+> +			 u64 *seqno)
+> +{
+> +	int h_vm;
+> +
+> +	/*
+> +	 * Stamped at generation, see @events.seqno in xe_eudebug_types.h,
+> +	 * and before the vm lookup: a vm handle still found here is destroyed
+> +	 * with a later seqno than this bind. One already gone drops the bind
+> +	 * with -ENOENT, see xe_eudebug_vm_bind_execute().
+
+I think we can race with vm_destroy event and bind event here, with 
+seqno in order? So you get an event for the destroy and then the event 
+here after, with seqno in-order? Is this expected?
+
+> +	 */
+> +	*seqno = atomic64_inc_return(&d->events.seqno);
+> +
+> +	h_vm = find_handle(d, XE_EUDEBUG_RES_TYPE_VM, vm);
+> +	if (h_vm < 0)
+> +		return h_vm;
+> +
+> +	return send_vm_bind_event(d, h_vm, flags, num_ops, *seqno);
+> +}
+> +
+> +static int vm_bind_op_event(struct xe_eudebug *d,
+> +			    const u32 flags,
+> +			    const u64 bind_ref_seqno,
+> +			    const struct xe_debug_data *debug_data)
+> +{
+> +	struct drm_xe_eudebug_event_vm_bind_op_debug_data *e;
+> +	struct drm_xe_eudebug_event *event;
+> +	const bool pseudo = debug_data->flags & DRM_XE_VM_BIND_DEBUG_DATA_FLAG_PSEUDO;
+> +	/* NUL included, so that the debugger can read the tail as a string */
+> +	const size_t path_sz = pseudo ? 0 : strlen(debug_data->pathname) + 1;
+> +	const u32 sz = round_up(struct_size(e, pathname, path_sz), 8);
+> +	u64 seqno;
+> +	int err;
+> +
+> +	/* A path of the size the bind extension accepts has to fit an event */
+> +	BUILD_BUG_ON(sizeof(*e) +
+> +		     sizeof_field(struct drm_xe_vm_bind_op_ext_debug_data, pathname) >
+> +		     XE_EUDEBUG_EVENT_MAX_SIZE);
+> +
+> +	seqno = atomic64_inc_return(&d->events.seqno);
+> +
+> +	mutex_lock(&d->lock);
+> +	event = xe_eudebug_prepare_event(d, DRM_XE_EUDEBUG_EVENT_VM_BIND_OP_DEBUG_DATA,
+> +					 seqno, flags, sz);
+> +	e = cast_event(e, event);
+> +
+> +	e->vm_bind_ref_seqno = bind_ref_seqno;
+> +	e->addr = debug_data->addr;
+> +	e->range = debug_data->range;
+> +	e->flags = debug_data->flags;
+> +	e->offset = debug_data->offset;
+> +
+> +	/*
+> +	 * The event is sized to the path, and xe_eudebug_prepare_event() has
+> +	 * zeroed it, so the terminator and any alignment padding are there
+> +	 * without writing them.
+> +	 */
+> +	if (pseudo)
+> +		e->pseudopath = debug_data->pseudopath;
+> +	else
+> +		memcpy(e->pathname, debug_data->pathname, path_sz - 1);
+> +
+> +	err = xe_eudebug_queue_event(d, event);
+> +	mutex_unlock(&d->lock);
+> +
+> +	return err;
+> +}
+> +
+> +/*
+> + * The debug data entry a bind op adds or removes, and the event flag for
+> + * it, or NULL if the op is not a debug data op. vm_bind_ioctl_check_args()
+> + * requires the extension, so a debug data op always has its entry here.
+> + * Counting and sending both go through this, so that num_bind_ops always
+> + * matches the op events that follow.
+> + */
+> +static const struct xe_debug_data *bind_op_debug_data(struct xe_vma_op *op,
+> +						      u32 *flags)
+> +{
+> +	if (op->base.op != DRM_GPUVA_OP_DRIVER)
+> +		return NULL;
+> +
+> +	if (op->subop == XE_VMA_SUBOP_ADD_DEBUG_DATA) {
+> +		*flags = DRM_XE_EUDEBUG_EVENT_CREATE;
+> +		return op->modify_debug_data.added;
+> +	}
+> +
+> +	if (op->subop == XE_VMA_SUBOP_REMOVE_DEBUG_DATA) {
+> +		*flags = DRM_XE_EUDEBUG_EVENT_DESTROY;
+> +		return op->modify_debug_data.removed;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +void xe_eudebug_vm_bind_execute(struct xe_vm *vm,
+> +				struct xe_vma_ops *ops)
+> +{
+> +	struct xe_eudebug *d;
+> +	struct xe_vma_op *op;
+> +	u64 bind_seqno = 0;
+> +	u32 num_ops;
+> +	int err;
+> +
+> +	if (!xe_vm_in_fault_mode(vm))
+> +		return;
+> +
+> +	d = xe_eudebug_get(vm->xef);
+> +	if (!d)
+> +		return;
+> +
+> +	num_ops = 0;
+> +	list_for_each_entry(op, &ops->list, link) {
+> +		u32 flags;
+> +
+> +		if (bind_op_debug_data(op, &flags))
+> +			num_ops++;
+> +	}
+> +
+> +	lockdep_assert_held(&vm->lock);
+> +
+> +	if (!num_ops) {
+> +		xe_eudebug_put(d);
+> +		return;
+> +	}
+> +
+> +	err = vm_bind_event(d, vm, 0,
+> +			    num_ops, &bind_seqno);
+> +	if (err)
+> +		goto out_err;
+> +
+> +	list_for_each_entry(op, &ops->list, link) {
+> +		const struct xe_debug_data *dd;
+> +		u32 flags;
+> +
+> +		dd = bind_op_debug_data(op, &flags);
+> +		if (!dd)
+> +			continue;
+> +
+> +		err = vm_bind_op_event(d, flags, bind_seqno, dd);
+> +		if (err)
+> +			goto out_err;
+> +	}
+> +
+> +out_err:
+> +	/*
+> +	 * -ENOENT is vm_bind_event() not finding the vm: a racing
+> +	 * DRM_XE_VM_DESTROY has already removed it and told the debugger, so
+> +	 * there is nothing left to report the bind against.
+> +	 */
+> +	if (err && err != -ENOENT)
+> +		xe_eudebug_disconnect_async(d, err);
+> +
+> +	xe_eudebug_put(d);
+> +}
+> +
+> +static int vm_discover_binds(struct xe_eudebug *d, struct xe_vm *vm,
+> +			     unsigned int *ops_count)
+> +{
+> +	struct xe_debug_data *dd;
+> +	struct list_head *pos;
+> +	unsigned int count;
+> +	u64 ref_seqno;
+> +	int err;
+> +
+> +	/*
+> +	 * Only fault mode vms are announced to the debugger, so only those
+> +	 * have a handle to reference here. Nothing stops a client adding
+> +	 * debug data to another vm, and without this the bind event below
+> +	 * would fail to resolve the vm and take down the whole discovery.
+> +	 * Matches xe_eudebug_vm_bind_execute().
+> +	 */
+> +	if (!xe_vm_in_fault_mode(vm))
+> +		return 0;
+> +
+> +	/*
+> +	 * Walked without vm->debug_data.lock. The caller holds the target's
+> +	 * eudebug.ioctl_lock for write, and everything that adds to or
+
+Perhaps just grab the lock anyway? Just to keep the usage consisent and 
+simple, plus will shut up static analysis tools?
+
+> +	 * removes from this list runs under DRM_XE_VM_BIND, which takes that
+> +	 * same rwsem for read, so the list cannot change under us here.
+> +	 */
+> +	if (list_empty(&vm->debug_data.list))
+> +		return 0;
+> +
+> +	count = 0;
+> +	list_for_each(pos, &vm->debug_data.list)
+> +		count++;
+> +
+> +	ref_seqno = 0;
+> +	err = vm_bind_event(d, vm, 0, count, &ref_seqno);
+> +	if (err) {
+> +		eu_dbg(d, "vm_bind_event error %d\n", err);
+> +		goto out_err;
+> +	}
+> +
+> +	list_for_each_entry(dd, &vm->debug_data.list, link) {
+> +		err = vm_bind_op_event(d, DRM_XE_EUDEBUG_EVENT_CREATE, ref_seqno, dd);
+> +		if (err) {
+> +			eu_dbg(d, "vm_bind_op_event error %d\n", err);
+> +			goto out_err;
 > +		}
 > +	}
 > +
-> +	return pm_runtime_force_suspend(dev);
-> +}
-
-[Severity: Medium]
-Can an out-of-band Type-C hotplug event race across the dp->plugged_lock
-drop here and in msm_dp_pm_resume()?
-
-drm_mode_config_helper_suspend() disables bridge->hpd_cb, but
-drm_bridge_connector_oob_hotplug_event() calls msm_dp_bridge_hpd_notify()
-directly without checking bridge->hpd_cb.  On Type-C platforms using
-qcom_pmic_typec and dp_altmode, neither driver has PM sleep callbacks, and
-runtime PM is still active before pm_runtime_force_suspend():
-
-CPU0 (system suspend)             CPU1 (Type-C OOB HPD)
-msm_dp_pm_suspend()
-  lock(&dp->plugged_lock)
-  mst_active =3D false
-  unlock(&dp->plugged_lock)
-                                  dp_altmode_status_update()
-                                    ...
-                                    msm_dp_hpd_plug_handle()
-                                      msm_dp_display_host_phy_init()
-                                      mst_active =3D true
-  pm_runtime_force_suspend()  <-- MST unsuspended, PHY still active
-
-Dropping dp->plugged_lock across msm_dp_mst_resume() and before
-msm_dp_display_host_phy_exit() in msm_dp_pm_resume() has the same window
-after pm_runtime_force_resume(), allowing a concurrent OOB replug to have i=
-ts
-newly attached sink torn down or its PHY exited while dp->plugged stays tru=
-e.
-
-> +
-> +static int msm_dp_pm_resume(struct device *dev)
-> +{
-> +	struct msm_dp_display_private *dp =3D dev_get_dp_display_private(dev);
-> +	struct msm_dp *msm_dp_display =3D &dp->msm_dp_display;
-> +	bool mst_active;
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_force_resume(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	scoped_guard(mutex, &dp->plugged_lock) {
-> +		mst_active =3D msm_dp_display->mst_active;
-> +		if (mst_active)
-> +			msm_dp_display_host_phy_init(dp);
-> +	}
-> +
-> +	if (!mst_active || msm_dp_mst_resume(msm_dp_display) >=3D 0)
-> +		return 0;
-> +
-> +	drm_dbg_dp(dp->drm_dev, "Failed to resume MST topology\n");
-> +
-> +	msm_dp_hpd_unplug_handle(dp);
-> +
-> +	scoped_guard(mutex, &dp->plugged_lock)
-> +		msm_dp_display_host_phy_exit(dp);
-> +
-> +	drm_kms_helper_hotplug_event(dp->drm_dev);
+> +	*ops_count += count;
 > +
 > +	return 0;
-> +}
-
-[Severity: High]
-If msm_dp_mst_resume() fails while an MST hub or replacement SST monitor is
-still attached, does this teardown leave external displays permanently
-disconnected until physical replug?
-
-In msm/dp, only msm_dp_hpd_plug_handle() runs msm_dp_display_process_hpd_hi=
-gh()
-to read link caps, read SST EDID, and enable MST, and
-drm_bridge_connector_detect_ctx() does not invoke
-drm_bridge_connector_hpd_notify() for DisplayPort connectors with bridge_hpd
-set.  On Type-C platforms (pmic_glink_altmode with drm_aux_hpd_bridge),
-neither driver re-emits a plug event on resume when DP Alt Mode stayed acti=
-ve
-across sleep, and msm_dp_bridge_detect() returns disconnected whenever
-!priv->plugged && !msm_dp_aux_is_link_connected(priv->aux).
-
-On native DP, once drm_kms_helper_poll_enable() re-enables HPD during
-dpm_complete(), msm_dp_bridge_detect() can also race ahead of
-msm_dp_display_irq_thread() and set priv->plugged =3D true without enabling
-MST, causing msm_dp_hpd_plug_handle() to return early and each subsequent
-detect call to leak a runtime PM reference.
-
 > +
->  static const struct dev_pm_ops msm_dp_pm_ops =3D {
->  	SET_RUNTIME_PM_OPS(msm_dp_pm_runtime_suspend, msm_dp_pm_runtime_resume,=
- NULL)
-> -	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
-> -				pm_runtime_force_resume)
-> +	SET_SYSTEM_SLEEP_PM_OPS(msm_dp_pm_suspend, msm_dp_pm_resume)
->  };
-
-[Severity: Low]
-Will msm_dp_pm_suspend() and msm_dp_pm_resume() trigger -Wunused-function
-warnings when CONFIG_PM=3Dy and CONFIG_PM_SLEEP=3Dn?
-
-DRM_MSM depends on PM rather than PM_SLEEP, and SET_SYSTEM_SLEEP_PM_OPS()
-expands to nothing when CONFIG_PM_SLEEP is disabled, breaking the build und=
-er
-CONFIG_WERROR=3Dy.  Using SYSTEM_SLEEP_PM_OPS() alongside RUNTIME_PM_OPS() =
-and
-assigning .pm =3D pm_ptr(&msm_dp_pm_ops) on msm_dp_display_driver fixes the
-build and lets the compiler drop the unused sleep callbacks cleanly.
-
-> diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp=
-/dp_mst_drm.c
-> index a551602a8b728..99516ae6e6456 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-[ ... ]
-> +int msm_dp_mst_resume(struct msm_dp *dp_display)
-> +{
-> +	struct msm_dp_mst *mst =3D dp_display->msm_dp_mst;
+> +out_err:
+> +	/*
+> +	 * The event helpers leave the disconnect to their caller. Do it before
+> +	 * discovery lets the target's ioctls in again, as the other discovery
+> +	 * events do.
+> +	 */
+> +	xe_eudebug_disconnect(d, err);
 > +
-> +	return drm_dp_mst_topology_mgr_resume(&mst->mst_mgr, true);
+> +	return err;
 > +}
+> +
+>   /*
+>    * All the relevant ioctls that manipulate the xe_file resources eudebug
+>    * cares about are gated behind down_read(&xef->eudebug.ioctl_lock). The
+> @@ -1072,7 +1359,7 @@ static int discover_client(struct xe_eudebug *d, struct xe_file *xef)
+>   	struct xe_exec_queue *q;
+>   	struct xe_vm *vm;
+>   	unsigned long i;
+> -	unsigned int vm_count = 0, eq_count = 0;
+> +	unsigned int vm_count = 0, eq_count = 0, ops_count = 0;
+>   	int err = 0;
+>   
+>   	lockdep_assert_held_write(&xef->eudebug.ioctl_lock);
+> @@ -1089,6 +1376,10 @@ static int discover_client(struct xe_eudebug *d, struct xe_file *xef)
+>   		if (err)
+>   			goto out;
+>   		vm_count++;
+> +
+> +		err = vm_discover_binds(d, vm, &ops_count);
+> +		if (err)
+> +			goto out;
+>   	}
+>   
+>   	xa_for_each(&xef->exec_queue.xa, i, q) {
+> @@ -1103,9 +1394,9 @@ static int discover_client(struct xe_eudebug *d, struct xe_file *xef)
+>   	}
+>   
+>   out:
+> -	if (vm_count || eq_count)
+> -		eu_dbg(d, "Discovery found %u vms, %u exec_queues",
+> -		       vm_count, eq_count);
+> +	if (vm_count || eq_count || ops_count)
+> +		eu_dbg(d, "Discovery found %u vms, %u exec_queues, %u bind_ops",
+> +		       vm_count, eq_count, ops_count);
+>   
+>   	eu_dbg(d, "Discovery end for %llu: %d", d->session, err);
+>   
+> @@ -1132,7 +1423,8 @@ static int add_debugger(struct xe_device *xe, struct xe_eudebug *d,
+>   		d->target.xef = xe_file_get(xef);
+>   	d->target.pid = xef->pid;
+>   	kref_get(&d->ref);
+> -	xef->eudebug.debugger = d;
+> +	scoped_guard(spinlock, &xef->eudebug.lock)
+> +		xef->eudebug.debugger = d;
+>   
+>   	xe->eudebug.attached++;
+>   
+> @@ -1204,6 +1496,14 @@ static int xe_eudebug_release(struct inode *inode, struct file *file)
+>   	struct xe_eudebug *d = file->private_data;
+>   	struct drm_device *drm = &d->xe->drm;
+>   
+> +	/*
+> +	 * Let a pending disconnect record the error that broke the session.
+> +	 * One queued after this flush finds the session already detached; it
+> +	 * holds its own reference on d, and the final drm_dev_put() drains
+> +	 * eudebug.wq before eudebug.lock is destroyed or xe is freed.
+> +	 */
+> +	flush_work(&d->disconnect_work);
+> +
+>   	xe_eudebug_disconnect(d, 0);
+>   	xe_eudebug_put(d);
+>   
+> @@ -1433,17 +1733,25 @@ static const struct file_operations fops = {
+>   /*
+>    * Tell lockdep up front where the lock sits, so that a violation is
+>    * reported on the first run rather than once both paths have been seen.
+> - * Reclaim never takes it, so allocating under it is fine.
+> + * It is taken under the vm reservation of a vm bind, and mmap_lock ranks
+> + * above dma_resv, so touching user memory under it is caught. Reclaim
+> + * never takes it, so allocating under it is fine.
+>    */
+>   static void xe_eudebug_lock_prime(struct xe_eudebug *d)
+>   {
+> +	struct dma_resv resv;
+> +
+>   	if (!IS_ENABLED(CONFIG_LOCKDEP))
+>   		return;
+>   
+> +	dma_resv_init(&resv);
+> +	dma_resv_lock(&resv, NULL);
+>   	mutex_lock(&d->lock);
+>   	fs_reclaim_acquire(GFP_KERNEL);
+>   	fs_reclaim_release(GFP_KERNEL);
+>   	mutex_unlock(&d->lock);
+> +	dma_resv_unlock(&resv);
+> +	dma_resv_fini(&resv);
+>   }
+>   
+>   static int
+> @@ -1479,6 +1787,8 @@ xe_eudebug_connect(struct xe_device *xe,
+>   	xe_eudebug_lock_prime(d);
+>   	init_waitqueue_head(&d->events.write_done);
+>   
+> +	INIT_WORK(&d->disconnect_work, disconnect_work_fn);
+> +
+>   	err = xe_eudebug_resources_init(d);
+>   	if (XE_IOCTL_DBG(xe, err)) {
+>   		mutex_destroy(&d->lock);
+> @@ -1655,6 +1965,7 @@ void xe_eudebug_init_early(struct xe_device *xe)
+>   void xe_eudebug_init(struct xe_device *xe)
+>   {
+>   	struct drm_device *dev = &xe->drm;
+> +	struct workqueue_struct *wq;
+>   	int err;
+>   
+>   	/* early init failed */
+> @@ -1666,6 +1977,17 @@ void xe_eudebug_init(struct xe_device *xe)
+>   		goto out_not_supported;
+>   	}
+>   
+> +	wq = alloc_workqueue("xe-eudebug", WQ_UNBOUND, 0);
+> +	if (!wq) {
+> +		err = -ENOMEM;
+> +		goto out_err;
+> +	}
+> +
+> +	err = drmm_add_action_or_reset(dev, __drmm_workqueue_release, wq);
+> +	if (err)
+> +		goto out_err;
+> +	xe->eudebug.wq = wq;
+> +
+>   	err = devm_add_action_or_reset(dev->dev, xe_eudebug_sysfs_fini, xe);
+>   	if (err)
+>   		goto out_err;
+> diff --git a/drivers/gpu/drm/xe/xe_eudebug.h b/drivers/gpu/drm/xe/xe_eudebug.h
+> index ec07c567356d..c85f86322c89 100644
+> --- a/drivers/gpu/drm/xe/xe_eudebug.h
+> +++ b/drivers/gpu/drm/xe/xe_eudebug.h
+> @@ -11,10 +11,14 @@
+>   
+>   struct drm_device;
+>   struct drm_file;
+> +struct xe_debug_data;
+>   struct xe_device;
+>   struct xe_file;
+>   struct xe_vm;
+>   struct xe_exec_queue;
+> +struct xe_vma;
+> +struct xe_vma_ops;
+> +struct xe_user_fence;
+>   struct xe_eudebug;
+>   
+>   #if IS_ENABLED(CONFIG_DRM_XE_EUDEBUG)
+> @@ -53,6 +57,8 @@ void xe_eudebug_vm_destroy(struct xe_file *xef, struct xe_vm *vm);
+>   void xe_eudebug_exec_queue_create(struct xe_file *xef, struct xe_exec_queue *q);
+>   void xe_eudebug_exec_queue_destroy(struct xe_file *xef, struct xe_exec_queue *q);
+>   
+> +void xe_eudebug_vm_bind_execute(struct xe_vm *vm, struct xe_vma_ops *ops);
+> +
+>   #else
+>   
+>   static inline int xe_eudebug_connect_ioctl(struct drm_device *dev,
+> @@ -71,6 +77,7 @@ static inline void xe_eudebug_vm_destroy(struct xe_file *xef, struct xe_vm *vm)
+>   static inline void xe_eudebug_exec_queue_create(struct xe_file *xef, struct xe_exec_queue *q) { }
+>   static inline void xe_eudebug_exec_queue_destroy(struct xe_file *xef, struct xe_exec_queue *q) { }
+>   
+> +static inline void xe_eudebug_vm_bind_execute(struct xe_vm *vm, struct xe_vma_ops *ops) { }
+>   #endif /* CONFIG_DRM_XE_EUDEBUG */
+>   
+>   #endif /* _XE_EUDEBUG_H_ */
+> diff --git a/drivers/gpu/drm/xe/xe_eudebug_types.h b/drivers/gpu/drm/xe/xe_eudebug_types.h
+> index 0cb1b3b678e4..008fa4bdb316 100644
+> --- a/drivers/gpu/drm/xe/xe_eudebug_types.h
+> +++ b/drivers/gpu/drm/xe/xe_eudebug_types.h
+> @@ -12,6 +12,7 @@
+>   #include <linux/rhashtable.h>
+>   #include <linux/sizes.h>
+>   #include <linux/wait.h>
+> +#include <linux/workqueue.h>
+>   #include <linux/xarray.h>
+>   
+>   #include <uapi/drm/xe_drm_eudebug.h>
+> @@ -31,7 +32,7 @@ enum xe_eudebug_cap_state {
+>   	XE_EUDEBUG_CAP_ENABLED,
+>   };
+>   
+> -#define XE_EUDEBUG_MAX_EVENT_TYPE DRM_XE_EUDEBUG_EVENT_EXEC_QUEUE
+> +#define XE_EUDEBUG_MAX_EVENT_TYPE DRM_XE_EUDEBUG_EVENT_VM_BIND_OP_DEBUG_DATA
+>   
+>   /**
+>    * struct xe_eudebug_handle - eudebug resource handle
+> @@ -111,6 +112,15 @@ struct xe_eudebug {
+>   	/** @session: session number for this connection (for logs) */
+>   	u64 session;
+>   
+> +	/**
+> +	 * @disconnect_work: detaches the session for a producer that cannot
+> +	 * take xe->eudebug.lock, see xe_eudebug_disconnect_async()
+> +	 */
+> +	struct work_struct disconnect_work;
+> +
+> +	/** @disconnect_err: error @disconnect_work detaches with, first one wins */
+> +	int disconnect_err;
+> +
+>   	/** @events: kfifo queue of to-be-delivered events */
+>   	struct {
+>   #define XE_EUDEBUG_EVENT_MAX_SIZE SZ_64K
+> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+> index 138ccdf87eb2..86929c6ad3dc 100644
+> --- a/drivers/gpu/drm/xe/xe_vm.c
+> +++ b/drivers/gpu/drm/xe/xe_vm.c
+> @@ -3839,6 +3839,10 @@ static struct dma_fence *vm_bind_ioctl_ops_execute(struct xe_vm *vm,
+>   		xe_vm_set_validation_exec(vm, &exec);
+>   		fence = ops_execute(vm, vops);
+>   		xe_vm_set_validation_exec(vm, NULL);
+> +
+> +		if (!IS_ERR(fence) || PTR_ERR(fence) == -ENODATA)
+> +			xe_eudebug_vm_bind_execute(vm, vops);
+> +
+>   		if (IS_ERR(fence)) {
+>   			if (PTR_ERR(fence) == -ENODATA)
+>   				vm_bind_ioctl_ops_fini(vm, vops, NULL);
+> diff --git a/include/uapi/drm/xe_drm_eudebug.h b/include/uapi/drm/xe_drm_eudebug.h
+> index 12e905441f1d..8d0b424be20d 100644
+> --- a/include/uapi/drm/xe_drm_eudebug.h
+> +++ b/include/uapi/drm/xe_drm_eudebug.h
+> @@ -58,7 +58,8 @@ extern "C" {
+>    * order. Must be zero in the read request.
+>    *
+>    * :c:member:`drm_xe_eudebug_event.flags` will indicate if a resource was
+> - * created or destroyed. Must be zero in the read request.
+> + * created, destroyed, or if its state changed. Must be zero in the read
+> + * request.
+>    *
+>    * %DRM_XE_EUDEBUG_EVENT_NONE and %DRM_XE_EUDEBUG_EVENT_READ are never
+>    * delivered: the first is unused and the second is the request type for
+> @@ -79,11 +80,14 @@ struct drm_xe_eudebug_event {
+>   #define DRM_XE_EUDEBUG_EVENT_READ		1
+>   #define DRM_XE_EUDEBUG_EVENT_VM			2
+>   #define DRM_XE_EUDEBUG_EVENT_EXEC_QUEUE		3
+> +#define DRM_XE_EUDEBUG_EVENT_VM_BIND		4
+> +#define DRM_XE_EUDEBUG_EVENT_VM_BIND_OP_DEBUG_DATA	5
+>   
+>   	/** @flags: Flags */
+>   	__u16 flags;
+>   #define DRM_XE_EUDEBUG_EVENT_CREATE		(1 << 0)
+>   #define DRM_XE_EUDEBUG_EVENT_DESTROY		(1 << 1)
+> +#define DRM_XE_EUDEBUG_EVENT_STATE_CHANGE	(1 << 2)
+>   
+>   	/**
+>   	 * @seqno: Sequence number, for the debugger to construct a timeline.
+> @@ -155,6 +159,98 @@ struct drm_xe_eudebug_event_exec_queue {
+>   	__u64 lrc_handle[] __counted_by(width);
+>   };
+>   
+> +/**
+> + * struct drm_xe_eudebug_event_vm_bind - VM Bind Event
+> + *
+> + * When the client (debuggee) calls the vm_bind_ioctl with the
+> + * DRM_XE_VM_BIND_OP_[ADD|REMOVE]_DEBUG_DATA operation, the following event
+> + * sequence will be created (for the debugger)::
+> + *
+> + *  ┌───────────────────────┐
+> + *  │  EVENT_VM_BIND        ├──────────────────┬─┐
+> + *  └───────────────────────┘                  │ │
+> + *      ┌──────────────────────────────────┐   │ │
+> + *      │ EVENT_VM_BIND_OP_DEBUG_DATA #1   ├───┘ │
+> + *      └──────────────────────────────────┘     │
+> + *                      ...                      │
+> + *      ┌──────────────────────────────────┐     │
+> + *      │ EVENT_VM_BIND_OP_DEBUG_DATA #n   ├─────┘
+> + *      └──────────────────────────────────┘
+> + *
+> + * Discovery replays the debug data a vm already has the same way: one
+> + * VM_BIND for the vm, with @flags zero, followed by an
+> + * EVENT_VM_BIND_OP_DEBUG_DATA with %DRM_XE_EUDEBUG_EVENT_CREATE for each
+> + * entry, as if a single bind had added them all.
+> + *
+> + * All the events below VM_BIND will reference the VM_BIND
+> + * they associate with, by field .vm_bind_ref_seqno.
+> + */
+> +struct drm_xe_eudebug_event_vm_bind {
+> +	/** @base: Base event */
+> +	struct drm_xe_eudebug_event base;
+> +
+> +	/** @vm_handle: VM handle for this bind */
+> +	__u64 vm_handle;
+> +
+> +	/** @flags: Bind specific flags, none are defined yet so always zero */
+> +	__u32 flags;
+> +
+> +	/** @num_bind_ops: How many [ADD|REMOVE]_DEBUG_DATA operations this bind has */
+> +	__u32 num_bind_ops;
+> +};
+> +
+> +/**
+> + * struct drm_xe_eudebug_event_vm_bind_op_debug_data - VM Bind Op Debug Data Event
+> + *
+> + * When the target drm client issues a vm bind, each operation of type
+> + * %DRM_XE_VM_BIND_OP_ADD_DEBUG_DATA or %DRM_XE_VM_BIND_OP_REMOVE_DEBUG_DATA
+> + * will generate an event of this type. For reference see
+> + * :c:type:`drm_xe_vm_bind_op_ext_debug_data`.
+> + */
+> +struct drm_xe_eudebug_event_vm_bind_op_debug_data {
+> +	/** @base: Base event */
+> +	struct drm_xe_eudebug_event base;
+> +
+> +	/** @vm_bind_ref_seqno: Parent :c:member:`drm_xe_eudebug_event_vm_bind.base.seqno` */
+> +	__u64 vm_bind_ref_seqno;
+> +
+> +	/** @addr: Address of the debug data mapping */
+> +	__u64 addr;
+> +
+> +	/** @range: Range of the debug data mapping */
+> +	__u64 range;
+> +
+> +	/** @flags: Debug data flags */
 
-[Severity: Medium]
-Does passing sync =3D true here stall system resume for 50 ms on every MST
-sideband transaction?
+Which flags exactly? I think needs to say.
 
-msm_kms_pm_prepare() -> drm_mode_config_helper_suspend() disables HPD IRQs
-and clears bridge->hpd_cb, and they are not re-enabled until
-msm_kms_pm_complete() -> drm_mode_config_helper_resume() runs after
-msm_dp_pm_resume().  While flush_work(&mgr->work) blocks synchronously insi=
-de
-dpm_resume(), no IRQ_HPD event can wake mgr->tx_waitq, so every sideband
-request in drm_dp_mst_wait_tx_reply() sleeps for the full 50 ms timeout
-before falling back to msm_dp_mst_poll_hpd_irq(), adding hundreds of
-milliseconds of synchronous resume latency per active MST controller.
+> +	__u64 flags;
+> +
+> +	/** @offset: Offset into the debug data file */
+> +	__u64 offset;
+> +
+> +	/** @reserved: Reserved, always zero */
+> +	__u64 reserved;
+> +
+> +	/**
+> +	 * @pseudopath: Pseudopath when
+> +	 * %DRM_XE_VM_BIND_DEBUG_DATA_FLAG_PSEUDO is set in @flags, zero
+> +	 * otherwise
+> +	 */
+> +	__u64 pseudopath;
+> +
+> +	/**
+> +	 * @pathname: Path to the debug data file
+> +	 *
+> +	 * Present only when %DRM_XE_VM_BIND_DEBUG_DATA_FLAG_PSEUDO is not
+> +	 * set in @flags, and covered by
+> +	 * :c:member:`drm_xe_eudebug_event.len` rather than by a fixed size:
+> +	 * the event is as long as the path it carries. The path is NUL
+> +	 * terminated and the terminator is included in @len, which may then
+> +	 * be padded with further zeroes to keep the event size aligned, so
+> +	 * read it as a string rather than taking the whole tail of the
+> +	 * event as the name.
+> +	 */
+> +	char pathname[];
+> +};
+> +
+>   #if defined(__cplusplus)
+>   }
+>   #endif
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D30
