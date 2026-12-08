@@ -2,98 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9F5606A333
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B67606A333
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:07:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ROUI4AKO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ioiQBAzF
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TmpmIMeG;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KWl7X+su
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C61A110F95F;
-	Tue,  8 Dec 2026 11:07:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB0C910F96A;
+	Tue,  8 Dec 2026 11:07:13 +0000 (UTC)
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8FEAF10F95F
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:06:53 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3A34F10F97C
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:07:03 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B88G3wn226171
- for <dri-devel@lists.freedesktop.org>; Tue, 8 Dec 2026 11:06:53 GMT
+ 6B85w5rX1775829
+ for <dri-devel@lists.freedesktop.org>; Tue, 8 Dec 2026 11:07:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- xyOr7GfbglHKTbug82jwpYEaHNbwjKtpApKcBsKcXxQ=; b=ROUI4AKOK4wDleMM
- ioJNbUS4dTWJl/H2U1jJVe5pL5o6kWibhxjKQbKsuJCtl/6P6hsM3pC4apLOmjyc
- qjMn0W2IjxBftwwc6gDT1XqyllI0ZaJlbBC1TIJP2uoDphBFmQXfgbQDRpJaDnfv
- f95QJyL/hl7zQljf/aIi2r0OBttWxdM2kSLL47RQzdieLR8ce1Lwkzn0MJvtar+E
- 2V550kGRBB8xTwxsbi2K0NcBeDaUgWKQVJZgi2KlXB+fmb6BDwTDykAGpSbMd11j
- BOz/wxrrrSAGvp0IFVC5JPp3dY3uZRAjf2QLPg6QPz7sAq+G0+iwu9hPlCsf9V6u
- Q8K8qQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7ygjvf-1
+ 9vTQer4uWDpwTHhiUly5jEPLnVJYFL2JTXvhJv2XkLM=; b=TmpmIMeGQj+ZBHpv
+ as7iLaKF+dV3bmFA2d8flC77XEBsbunBM3xUonNGjsFbgwle2dbdAdKH4oiLxUq5
+ FJZmR48XVz4q5WMLYLbZmnPIDDITRfSDzzEHgapoixXi3d7mUocGsEeruwbqrSkf
+ A4PQIdZA+zoEB3I5csS/6a/KsAE16JPnhT9R0Qy93T7dFUQGR5zY5fOc0TYVnIuQ
+ JPrA+rN0gNpnSbjsq81/pWpeKBE3fCvjojIcrOWQOz+LonBTRODG5XENwfcSkInf
+ 0O9DEvnUiSOdWvxaj0bIIfpY8mG7OlKeEO+/mY3mGfXiccvc4EWSMUBVCdpX1FyJ
+ jxuB3Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hmasxf-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:06:52 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-9495c71055bso154145685a.2
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 03:06:52 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:07:02 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-934963b2bc0so792151785a.3
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 03:07:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796728012; x=1797332812;
+ d=oss.qualcomm.com; s=google; t=1796728022; x=1797332822;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xyOr7GfbglHKTbug82jwpYEaHNbwjKtpApKcBsKcXxQ=;
- b=ioiQBAzFNKF5COVemiSBK5fPNT7pdm2Tp6HKOYEhC4Mn0o/yVPfTozRinH3wEW0AXI
- mjjQHrfdk5mflIGMibijmBJU2LIeV1EhrQL9Uat14awhrb4ZE848qvzNxjnmMh4wsdqH
- MwQq8EwWjQFove/LJDkpyP89MVuV1BhiQFXGYVcUAmzCCJnEAxebWjfk9vkSa1yck0/V
- 0hXGUSaKfpzlOAfKeoqx3rpI5H/0supSvJ1rfF2e/JIrTT8zfpk4VkzIrMkMF7Svk+Q1
- M5sbWXK4eqW+h78F0Rzwwdot+K4ZPPMNElH+BOyTmw9s1ZcsAzCF+xCmGjhASDrnV3eB
- W55w==
+ bh=9vTQer4uWDpwTHhiUly5jEPLnVJYFL2JTXvhJv2XkLM=;
+ b=KWl7X+suIChIVDzzqXOfjvjlUdjBKo5sW2ltlExwQQS87ZCSPoHl9/yA0+nB93m0/+
+ OtuGw5jfaUAlPr5Q2DjX+suK9T1I9Rj5DAOnAr+ieMbobJh8hy9t6lMb6Ro51Ua1loFk
+ tTt9fRV0CyJHeDHjOAYK6iTL/HKp4yekglaY8TKGh4wTGAsytp2mGzAEyZQgcrM9loT8
+ /GQnimZk3ZX7L7WEElyVF/8q50RvAv7kOeTP3x5cdlfX1r6rFrICDF5lNnOIAOhj5aCc
+ kypTJrl/AQoBjbU+Xx9Gkb+X4rUHDMP0U8/ViKLvXOwqM138CRtR99S3ZgOMg4ExPfyM
+ 4k3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796728012; x=1797332812;
+ d=1e100.net; s=20260707; t=1796728022; x=1797332822;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=xyOr7GfbglHKTbug82jwpYEaHNbwjKtpApKcBsKcXxQ=;
- b=DFgDkBXiJd1zsrI/mGQa4pMndekmqK6pU0ulMpob0SEYKX3pnpjHqrG3AIhcw26GtH
- RmdjZOjPeL+Y1jNVZ3gmtAHOse/4AeMsdpdgpj3EHXu8a+myrhoQ3RdsnNSHtZ/aYMRw
- xHNBdFUdVk5zpDW06wh/exURcefecd+g5M32aVJY3eWzGjfipU8WlgedzWO3TxIGNuqn
- BWVjz5U5udtZL1fsru1d6ISfSynfpt5v6inymEP0AYbiU/fNFcSNRserzCefNnihdrQa
- I9qxHLb4ay4eYf+kVEYEyZKLFQht7acPRNJForxPJS6Y0ptP4El2m7z3PBvi1ml2v+Lu
- xiBQ==
+ bh=9vTQer4uWDpwTHhiUly5jEPLnVJYFL2JTXvhJv2XkLM=;
+ b=ec5wHx+5YrHHOhiR+Eu92NdWbFSIQeqUoi5ZObF1MvCqEKgqmd5tZh35D/KK4UX7OS
+ zigF1G5GNqrC7UGGqIzGkECjaZQ698tfBbWKWRXDZX/7UJTXZoCRYQ6VeuIDRNGOWba0
+ Rd/7rcy5kqXOczTTKSt/roumiGi5i/u1vgQV2c2P3C65W0Xhp8VpHRwLq90F/c4fR6w/
+ Uxe8lkvpC2YsqiWkZbHe6OdfTgHWcPPDGq5MVOlULO4ZNWrGu3xsumok6zP+0DcNtrg8
+ bnkCjKy8Jz9Gg1Nugh33/iUDsqJhHPKOspbZBvXuNmnEgSMSddAJFMEndMpfCtXlcWer
+ V5zA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHlcrqyAbjnSJEyvpi4ZSDCFSqwmu9170pBOK5/xdYB0BPCTBtupM4owA4FvpcmT9AbxZxZHqyM2WM=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8stYoBZp5DggzqKOcnVfrSNqM5FYKJJCQfIHlDjOWPPWsSfZ7Y
- dECAyw6lrC7ymCSQ6jL3bIkwRgPOUbxrVygnzz5FLkiU5q6ti/1zQhOHVaUxPBnIJoHz+aJcFsY
- ScosjHbi6bDN8il7ZyJWSsTGVv161EeskzYEFfTlCX5gelJK5cz+9ozi42u7zNtVeRF1SL5I=
-X-Gm-Gg: AZFdTZezZ8c+vK6waZp9CcISham4sADXv+ij6sL1Gddlvi1aXjEQ2DNiv0JV8etGYkJ
- OkkGyWgyfO8bp6a7QRPcbd1hA3uH0w7OCURwRJNzK0KDwUH8IZV9dySNrReOAsTz6J0pXd3K2Ip
- tQSP2HdTEUOGTU6gbaMyXk8soKvwvks9sEOXqWZCVxJPPVPXSFEOvnzKL8QM+sThh9DM5Al9/Vk
- vilvvIZk/69ibZUzX5SkgWo2A2SuCq0Q7AocPpAMEoudm+/bY04WF3eibwRctPjKcIhoZ7pdDod
- h/iICErJUPN3pxeRqECnrlwcJPjc+TB77enj0GghUwiPGDL0tYu7TuvVTuIenJn1TCHHq62qLT2
- G6az4E4ZTXMvJPDRj35xTh2Rx8q+hqG9L4nRetiyE4XnYuBuBlhEBxwOS1GjJnwAVLc16M0wzG1
- LO31GwjdBuJbz1NlgUmBscfcx8Ile7CmVkilkt
-X-Received: by 2002:a05:620a:4721:b0:944:1291:6cd9 with SMTP id
- af79cd13be357-94a82e069c7mr2161178785a.68.1796728011698; 
- Tue, 08 Dec 2026 03:06:51 -0800 (PST)
-X-Received: by 2002:a05:620a:4721:b0:944:1291:6cd9 with SMTP id
- af79cd13be357-94a82e069c7mr2161173085a.68.1796728010988; 
- Tue, 08 Dec 2026 03:06:50 -0800 (PST)
+ AL+hErG6bSwPX/6GG9jjBGEpx2PyS0/lmdm7SmSf0QyZxfBYwoEfvvSVYlhlZv99d7vg8TFxAobrUKGPiKg=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/6XobTcI8f2t44/AC1Hv7AXMb/XyjLCY8VSuGWTxvpb66MjmSy
+ uRRn5nPXyeB7a2cqpPSdtaAhQxqIP/49sBtJfGWEAYu14opiDx/gUzVAkyw1XB/BOhn9SqUbZwD
+ x676M+b6t20aUjm/TZTsBbFcBV9/MdOrCep+6g9tN5YwJVOkjP2AZ1qbAxAvW14IQAGGotdo=
+X-Gm-Gg: AZFdTZfjkURX65gc6Ggy1qLUQlaSaN9c5w/maMxW5nH4b9aMCHyXw8AUZ1PpGH1CETH
+ Wik5VQzH7KptzHJlp750r6W7ZM6vTJbPMdpsBwMcPJw/KI2c81TTMv/Zex4XlOVlXns+UKoer0D
+ /d5+cLuGx9P4sFHYIiBQXHLUH9eoS/Qo9bNNl80p1mQbe1h+YtLOwIVDkGlvUv9QCYvw1CvUxqP
+ xIgeJ5b2Por6GuDTFyObsdjkyoMdEXPzFd4CGXc3lIf4wgROrahOQP2XQGVKOCZ2aM/IsV+dGBc
+ z0OHWLdE68JOpifNCLuNjLoUtxwDnQ+IhhIlQ32U8WBmyJSlmdWOPtkUYigGTmyfimbnGuuP9te
+ PUnHizCBPsyyg+x4hy+qqtfvq1VYyiaHkliu4e8t76JQNqpg04av6DxUCZW0pebB3J/Ti9UrVIn
+ 5n8L43U8ootWBg99SvngqdnLabKiG/g/b2oBRW
+X-Received: by 2002:a05:620a:448a:b0:949:5dea:16b0 with SMTP id
+ af79cd13be357-94a82f56ebamr1958037585a.81.1796728021581; 
+ Tue, 08 Dec 2026 03:07:01 -0800 (PST)
+X-Received: by 2002:a05:620a:448a:b0:949:5dea:16b0 with SMTP id
+ af79cd13be357-94a82f56ebamr1958034185a.81.1796728021063; 
+ Tue, 08 Dec 2026 03:07:01 -0800 (PST)
 Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com.
  [129.46.232.65]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.06.45
+ af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.06.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 03:06:50 -0800 (PST)
+ Tue, 08 Dec 2026 03:07:00 -0800 (PST)
 From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 19:05:37 +0800
-Subject: [PATCH v10 13/31] drm/msm/dp: add MST connector creation and
- topology callbacks
+Date: Tue, 08 Dec 2026 19:05:39 +0800
+Subject: [PATCH v10 15/31] drm/msm/dpu: use stream_id to select MST interfaces
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-msm-dp-mst-v10-13-22c4606f51ac@oss.qualcomm.com>
+Message-Id: <20261208-msm-dp-mst-v10-15-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -107,38 +106,38 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
  Abhinav Kumar <quic_abhinavk@quicinc.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=11337;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=2620;
  i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
- bh=XvAMUHzSONfKiL3uXei2QmoFxC0nND0JO2PbXWYnM3E=;
- b=26/GONB/02Jk6pgpnOXtprzXdl4ijCd4uo/dKYpqs6RqJ2fc10oYXlVJ3cxl/Z1iBVISLqOez
- CH6VxKil3y0CfI2RFAAfrKVPduUq1D0G8MaS9twZpssN84j9EKdBEyQ
+ bh=Y43hR8p32aTVge681JEbVOXrZXVDHDQymb1faoffrnM=;
+ b=TDxc1etHbJuoRAvh827LECtZsOMbD2QZHZ27/IyK5lFUXH2aMQikSSMp4dRcCfGs3BkIY2iC1
+ HX34+ZajIwmADDCxCLYSC5R3QLhCvGFRqvM7Ve4lKO+KSkD8ZOfLAPd
 X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
  pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX8Pp1PFs3XCK5
- YGMSC5FMTkZPWtO+YBIhYd905UN6RwCkEhCVs+hZkwt9Ssgzy1r8TCj19+hTRUiQxGnpHMilU2I
- PFdBO6v5Jla2okx5pEwOP4EU+Mu9fQgxVjYW7c2ixb4qUbkNUAaryryIyVWpd+mwgRFvJkNVt7J
- XPzJvpiSXqktkoEEucJ3CW2Ky5vtOzFJfwuNFOTIre77gFEZOa7C68Zxkai8sGEOJFCyejhIYVX
- bbBq3cyFqC3OrFLwfV8S2um9ycvbqlQymjDpiLD5LxmEc6WzET5UO8ZdRWuDCAY0/oHQvbfVnD+
- 3GfmfbYe1WtlroqKXOGyd96eFXGuNciL2TfNRvTil1JoGb2umtfyKj7PZbjeFXiWcVFj35GwZMk
- nKfPuJYEM9zig8b+AotJcI8qrkRfalenEFVgYkXzR84D09ihvfwUR3CkCsaNrk+iMdu6doyZwYi
- p2BGvKxjBaJ7LluXI+w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX3O8Tch0LtkyA
- tQ8aK+yys2TQBd/D6O6IdE44dt76sVVqdY+zUd6orDJqHGX1U7ot0mPkNcU6ymYyzl1VBzf+E6H
- juwapU3uS3ll9ld7kq71BMazJ/7pGM8=
-X-Proofpoint-GUID: 3Q5eKdXxQH3DjBeu67WrhyeizO60HR5G
-X-Proofpoint-ORIG-GUID: 3Q5eKdXxQH3DjBeu67WrhyeizO60HR5G
-X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b17e4cd cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b17e4d6 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=GJtbOMTFraADIdR_4R4A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=TjNXssC_j7lpFel5tvFf:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=m4XVQ0OAQ8bppu2UB-MA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX+FFExZ41PuJz
+ /cz9SeuDv+N7YUOG77BQtGO+H918R/P+xTVGbywWBFwO46HSHyH4saVd7DnZKYEvqF2pbbIqUgD
+ B/KpzgqXZnK4Ui/zMZhdT7OsT67RDmc=
+X-Proofpoint-GUID: rsPjC8rl-M6l3QAAna5Br4ML7Fu7ZG1K
+X-Proofpoint-ORIG-GUID: rsPjC8rl-M6l3QAAna5Br4ML7Fu7ZG1K
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX4JuFxX+3yj0i
+ PLMWLEXgyEecdeOYCfBfQvA7VeDoPfMZ3t5l/K2eC9fB0ArrvpdHV2+Ugs1hOLpUtMUhxYh5dik
+ vJG+8lFSPzcdglzRBU1/p4ftSCvwX4fYo40r+GdhArbtaGhW4bcgmSxoTxl5XfQd/pspvpeWSah
+ JijZoqMGS78cETPiLfQE/AwgRxVWehOe3k4k0M2wxIBrkzB+SZnOEubYqGPg51pgnvMWdUINoL4
+ 0uvXHEszbiYjIBgDzm4+Ndr9V7+3CU/uMDTAV57c/j0I5OJn3UZ1W1UyBFrjv3JVCWk9MeHEj2G
+ 3zfX2WN8a1zLjh0tN/YlK+R0wZxDyvQ+E7kjFvOVbUsvyJODGF8j60PzQEPOCS+Lv4/zOp+QbAD
+ DfgczQXGHoZ+mX+VqGcsZxm0ypmjORJQK9k1nWFcx4TF/tUMWWsNMTn1L8BxzvRUvYeX7TGxOdt
+ Z1QIJaP2BMcRFLHfFVQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
- adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080037
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -160,348 +159,71 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Register the add_connector topology callback with the DRM MST manager
-to create DRM connectors dynamically for MST ports as they appear.
+For MST, multiple streams can share the same DP controller, making
+(controller_id, intf_type) insufficient to uniquely identify a DPU
+interface.
 
-Each MST port is represented by a DRM connector. The connectors are
-attached to all available MST stream encoders, allowing encoder
-assignment to be determined dynamically rather than being permanently
-associated with a specific stream.
+Add stream_id to msm_display_info and use it to select the matching
+interface for a stream.
 
-This enables MST sink ports to be exposed as DRM connectors.
+For DSI, eDP and SST configurations, stream_id remains zero and
+behavior is unchanged.
 
 Signed-off-by: Abhinav Kumar <quic_abhinavk@quicinc.com>
 Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dp/dp_display.c |   4 +-
- drivers/gpu/drm/msm/dp/dp_mst_drm.c | 274 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 276 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 7 ++++---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h | 4 +++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 62f4e6f22923..7a80695f60f3 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -816,7 +816,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
- 	link_info = &msm_dp_display->panel->link_info;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 5e1c98371181d..a8dcc8c684eb2 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -1437,17 +1437,18 @@ static struct dpu_hw_intf *dpu_encoder_get_intf(const struct dpu_mdss_cfg *catal
+ 		struct dpu_rm *dpu_rm,
+ 		struct msm_display_info *disp_info, int index)
+ {
+-	int i = 0;
++	int i = 0, cnt = 0;
+ 	u32 controller_id = disp_info->h_tile_instance[index];
++	int stream_id = disp_info->stream_id;
  
--	is_yuv_420 = drm_mode_is_420_only(&dp->connector->display_info, mode);
-+	is_yuv_420 = drm_mode_is_420_only(info, mode);
+ 	if (disp_info->intf_type == INTF_WB)
+ 		return NULL;
  
- 	/*
- 	 * YUV 420 is carried over DP by signalling the colorimetry through a
-@@ -833,7 +833,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 	if (mode_pclk_khz > DP_MAX_PIXEL_CLK_KHZ)
- 		return MODE_CLOCK_HIGH;
+ 	for (i = 0; i < catalog->intf_count; i++) {
+ 		if (catalog->intf[i].type == disp_info->intf_type
+-		    && catalog->intf[i].controller_id == controller_id) {
++		    && catalog->intf[i].controller_id == controller_id
++		    && cnt++ == stream_id)
+ 			return dpu_rm_get_intf(dpu_rm, catalog->intf[i].id);
+-		}
+ 	}
  
--	mode_bpp = dp->connector->display_info.bpc * num_components;
-+	mode_bpp = info->bpc * num_components;
- 	if (!mode_bpp)
- 		mode_bpp = default_bpp;
- 
-diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-index 1d9d216a2934..94f1382b09af 100644
---- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-+++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-@@ -7,10 +7,20 @@
- #include <drm/drm_fixed.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/display/drm_dp_mst_helper.h>
-+#include <linux/pm_runtime.h>
- 
- #include "dp_mst_drm.h"
- #include "dp_panel.h"
- 
-+#define to_dp_mst_connector(x) \
-+		container_of((x), struct msm_dp_mst_connector, connector)
-+
-+struct msm_dp_mst_connector {
-+	struct drm_connector connector;
-+	struct drm_dp_mst_port *mst_port;
-+	struct msm_dp_mst *dp_mst;
-+};
-+
- struct msm_dp_mst_encoder {
- 	struct drm_encoder *enc;
- 	int stream_id;
-@@ -25,6 +35,269 @@ struct msm_dp_mst {
- 	u32 max_streams;
+ 	return NULL;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+index 4942097e76137..d277c162c1618 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+@@ -27,7 +27,8 @@
+  * @num_of_h_tiles:     Number of horizontal tiles in case of split interface
+  * @h_tile_instance:    Controller instance used per tile. Number of elements is
+  *                      based on num_of_h_tiles
+- * @is_cmd_mode		Boolean to indicate if the CMD mode is requested
++ * @is_cmd_mode:	Boolean to indicate if the CMD mode is requested
++ * @stream_id:		stream id for which the interface needs to be acquired
+  * @vsync_source:	Source of the TE signal for DSI CMD devices
+  */
+ struct msm_display_info {
+@@ -35,6 +36,7 @@ struct msm_display_info {
+ 	uint32_t num_of_h_tiles;
+ 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPLAY];
+ 	bool is_cmd_mode;
++	int stream_id;
+ 	enum dpu_vsync_source vsync_source;
  };
  
-+static void dp_mst_connector_destroy(struct drm_connector *connector)
-+{
-+	struct msm_dp_mst_connector *mst_conn = to_dp_mst_connector(connector);
-+
-+	drm_connector_cleanup(connector);
-+	drm_dp_mst_put_port_malloc(mst_conn->mst_port);
-+	kfree(mst_conn);
-+}
-+
-+static const struct drm_connector_funcs msm_dp_drm_mst_connector_funcs = {
-+	.atomic_create_state = drm_atomic_helper_connector_create_state,
-+	.destroy = dp_mst_connector_destroy,
-+	.fill_modes = drm_helper_probe_single_connector_modes,
-+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-+};
-+
-+/* DP MST Connector OPs */
-+static int
-+msm_dp_mst_connector_detect(struct drm_connector *connector,
-+			    struct drm_modeset_acquire_ctx *ctx,
-+			    bool force)
-+{
-+	struct msm_dp_mst_connector *mst_conn = to_dp_mst_connector(connector);
-+	struct msm_dp_mst *mst = mst_conn->dp_mst;
-+	struct msm_dp *dp_display = mst->msm_dp;
-+	struct device *dev = &dp_display->pdev->dev;
-+	enum drm_connector_status status = connector_status_disconnected;
-+	int ret;
-+
-+	if (!dp_display->mst_active)
-+		return status;
-+
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		return status;
-+
-+	status = drm_dp_mst_detect_port(connector, ctx, &mst->mst_mgr,
-+					mst_conn->mst_port);
-+
-+	pm_runtime_put_autosuspend(dev);
-+
-+	return status;
-+}
-+
-+static int msm_dp_mst_connector_get_modes(struct drm_connector *connector)
-+{
-+	struct msm_dp_mst_connector *mst_conn = to_dp_mst_connector(connector);
-+	struct msm_dp_mst *mst = mst_conn->dp_mst;
-+	const struct drm_edid *drm_edid;
-+	int rc;
-+
-+	drm_edid = drm_dp_mst_edid_read(connector, &mst->mst_mgr, mst_conn->mst_port);
-+	drm_edid_connector_update(connector, drm_edid);
-+
-+	rc = drm_edid_connector_add_modes(connector);
-+
-+	drm_edid_free(drm_edid);
-+
-+	return rc;
-+}
-+
-+static enum drm_mode_status msm_dp_mst_connector_mode_valid(struct drm_connector *connector,
-+							    const struct drm_display_mode *mode)
-+{
-+	struct msm_dp_mst_connector *mst_conn;
-+	struct drm_dp_mst_port *mst_port;
-+	struct msm_dp *dp_display;
-+	int required_pbn;
-+
-+	if (drm_connector_is_unregistered(connector))
-+		return MODE_ERROR;
-+
-+	mst_conn = to_dp_mst_connector(connector);
-+	mst_port = mst_conn->mst_port;
-+	dp_display = mst_conn->dp_mst->msm_dp;
-+
-+	/* Use minimum possible bpp (6bpc RGB, 8b10b) to avoid rejecting modes
-+	 * that would be feasible at the actual link bpp. mode_valid must not
-+	 * depend on negotiated parameters.
-+	 */
-+	required_pbn = drm_dp_calc_pbn_mode(mode->clock, (6 * 3) << 4);
-+
-+	if (required_pbn > mst_port->full_pbn) {
-+		drm_dbg_dp(dp_display->drm_dev, "mode:%s not supported.\n", mode->name);
-+		return MODE_CLOCK_HIGH;
-+	}
-+
-+	return msm_dp_display_mode_valid(dp_display, &connector->display_info, mode);
-+}
-+
-+static int msm_dp_mst_connector_atomic_check(struct drm_connector *connector,
-+					     struct drm_atomic_commit *state)
-+{
-+	struct msm_dp_mst_connector *mst_conn = to_dp_mst_connector(connector);
-+	struct msm_dp_mst *mst = mst_conn->dp_mst;
-+
-+	return drm_dp_atomic_release_time_slots(state, &mst->mst_mgr, mst_conn->mst_port);
-+}
-+
-+static int msm_dp_mst_encoder_stream_id(struct msm_dp_mst *mst,
-+					struct drm_encoder *enc)
-+{
-+	int i;
-+
-+	for (i = 0; i < mst->max_streams; i++) {
-+		if (mst->mst_encoders[i].enc == enc)
-+			return mst->mst_encoders[i].stream_id;
-+	}
-+	return -1;
-+}
-+
-+/* Whether @conn is an MST connector of @mst that is enabled in @state. */
-+static bool msm_dp_mst_conn_enabled(struct drm_connector *conn,
-+				    struct msm_dp_mst *mst,
-+				    struct drm_atomic_commit *state)
-+{
-+	struct drm_connector_state *conn_state;
-+
-+	if (conn->funcs != &msm_dp_drm_mst_connector_funcs ||
-+	    to_dp_mst_connector(conn)->dp_mst != mst)
-+		return false;
-+
-+	conn_state = drm_atomic_get_new_connector_state(state, conn) ?: conn->state;
-+
-+	return conn_state->crtc;
-+}
-+
-+static struct drm_encoder *
-+msm_dp_mst_atomic_best_encoder(struct drm_connector *connector, struct drm_atomic_commit *state)
-+{
-+	struct msm_dp_mst *mst = to_dp_mst_connector(connector)->dp_mst;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_encoder *enc = NULL;
-+	struct drm_connector *iter;
-+	unsigned long used = 0;
-+	int stream;
-+
-+	/*
-+	 * The core calls this twice per check, and relies on seeing the encoder
-+	 * change to run steal_encoder(). So decide from the committed encoders
-+	 * only, never write the connector state, and make the result depend
-+	 * only on which connectors are enabled in @state.
-+	 *
-+	 * A connector that stays enabled keeps its stream.
-+	 */
-+	if (connector->state->best_encoder)
-+		return connector->state->best_encoder;
-+
-+	/* Reserve the streams kept by the other connectors that stay enabled. */
-+	drm_connector_list_iter_begin(connector->dev, &conn_iter);
-+	drm_for_each_connector_iter(iter, &conn_iter) {
-+		if (!msm_dp_mst_conn_enabled(iter, mst, state) ||
-+		    !iter->state->best_encoder)
-+			continue;
-+
-+		stream = msm_dp_mst_encoder_stream_id(mst, iter->state->best_encoder);
-+		if (stream >= 0)
-+			__set_bit(stream, &used);
-+	}
-+	drm_connector_list_iter_end(&conn_iter);
-+
-+	/*
-+	 * Hand out the remaining streams to the newly enabled connectors in
-+	 * connector list order, lowest stream first, until we reach @connector.
-+	 */
-+	drm_connector_list_iter_begin(connector->dev, &conn_iter);
-+	drm_for_each_connector_iter(iter, &conn_iter) {
-+		if (!msm_dp_mst_conn_enabled(iter, mst, state) ||
-+		    iter->state->best_encoder)
-+			continue;
-+
-+		stream = find_first_zero_bit(&used, mst->max_streams);
-+		if (stream >= mst->max_streams)
-+			break;
-+
-+		if (iter == connector) {
-+			enc = mst->mst_encoders[stream].enc;
-+			break;
-+		}
-+		__set_bit(stream, &used);
-+	}
-+	drm_connector_list_iter_end(&conn_iter);
-+
-+	return enc;
-+}
-+
-+/* DRM MST callbacks */
-+static const struct drm_connector_helper_funcs msm_dp_drm_mst_connector_helper_funcs = {
-+	.get_modes =    msm_dp_mst_connector_get_modes,
-+	.detect_ctx =   msm_dp_mst_connector_detect,
-+	.mode_valid =   msm_dp_mst_connector_mode_valid,
-+	.atomic_best_encoder = msm_dp_mst_atomic_best_encoder,
-+	.atomic_check = msm_dp_mst_connector_atomic_check,
-+};
-+
-+static struct drm_connector *
-+msm_dp_mst_add_connector(struct drm_dp_mst_topology_mgr *mgr,
-+			 struct drm_dp_mst_port *port, const char *pathprop)
-+{
-+	struct msm_dp_mst *mst = container_of(mgr, struct msm_dp_mst, mst_mgr);
-+	struct drm_device *dev = mst->msm_dp->drm_dev;
-+	struct drm_connector_state *conn_state;
-+	struct msm_dp_mst_connector *mst_conn;
-+	struct drm_connector *connector;
-+	int rc, i;
-+
-+	mst_conn = kzalloc_obj(*mst_conn);
-+	if (!mst_conn)
-+		return NULL;
-+
-+	connector = &mst_conn->connector;
-+	rc = drm_connector_dynamic_init(dev, connector,
-+					&msm_dp_drm_mst_connector_funcs,
-+					DRM_MODE_CONNECTOR_DisplayPort, NULL);
-+	if (rc)
-+		goto err_free;
-+
-+	mst_conn->dp_mst = mst;
-+
-+	drm_connector_helper_add(connector, &msm_dp_drm_mst_connector_helper_funcs);
-+
-+	conn_state = connector->funcs->atomic_create_state(connector);
-+	if (IS_ERR(conn_state)) {
-+		rc = PTR_ERR(conn_state);
-+		goto err_connector;
-+	}
-+	connector->state = conn_state;
-+
-+	/* add all encoders as possible encoders */
-+	for (i = 0; i < mst->max_streams; i++) {
-+		rc = drm_connector_attach_encoder(connector, mst->mst_encoders[i].enc);
-+		if (rc) {
-+			drm_err(dev, "[MST] failed to attach encoder:%u to conn:%d rc:%d\n",
-+				mst->mst_encoders[i].enc->base.id,
-+				connector->base.id, rc);
-+			goto err_connector;
-+		}
-+	}
-+
-+	mst_conn->mst_port = port;
-+	drm_dp_mst_get_port_malloc(port);
-+
-+	drm_object_attach_property(&connector->base,
-+				   dev->mode_config.path_property, 0);
-+	drm_connector_set_path_property(connector, pathprop);
-+
-+	drm_dbg_kms(dev, "[MST] add_connector done conn:%d max_streams:%u\n",
-+		    connector->base.id, mst->max_streams);
-+
-+	return connector;
-+
-+err_connector:
-+	drm_connector_cleanup(connector);
-+err_free:
-+	kfree(mst_conn);
-+	return NULL;
-+}
-+
-+static const struct drm_dp_mst_topology_cbs msm_dp_mst_drm_cbs = {
-+	.add_connector = msm_dp_mst_add_connector,
-+};
-+
- int msm_dp_mst_mgr_init(struct msm_dp *dp_display, u32 max_streams, struct drm_dp_aux *drm_aux)
- {
- 	struct drm_device *dev = dp_display->drm_dev;
-@@ -35,6 +308,7 @@ int msm_dp_mst_mgr_init(struct msm_dp *dp_display, u32 max_streams, struct drm_d
- 	if (!mst)
- 		return -ENOMEM;
- 
-+	mst->mst_mgr.cbs = &msm_dp_mst_drm_cbs;
- 	mst->msm_dp = dp_display;
- 	mst->max_streams = max_streams;
- 	mst->dp_aux = drm_aux;
 
 -- 
 2.43.0
