@@ -2,49 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2EF606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF9A606A696
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GrvDc8XZ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UNsWmjZZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B387E890B2;
-	Tue,  8 Dec 2026 15:07:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 052F810FB73;
+	Tue,  8 Dec 2026 15:23:07 +0000 (UTC)
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 24E1C10E527
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:07:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E5E1110E750
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:23:00 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id A80884E41866;
- Tue,  8 Dec 2026 15:07:07 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 689CE4E4185F;
+ Tue,  8 Dec 2026 15:22:59 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 73E6260259;
- Tue,  8 Dec 2026 15:07:07 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3A7DD60259;
+ Tue,  8 Dec 2026 15:22:59 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id AE6E611EA0861; Tue, 08 Dec 2026 16:06:59 +0100 (CET)
+ with ESMTPSA id A228A11EA0861; Tue, 08 Dec 2026 16:22:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796742422; h=from:subject:date:message-id:to:cc:mime-version:
- content-transfer-encoding; bh=gAgXNd8380MU/p/ZXQemXxLUmAPURODFJBJUEg9rMGc=;
- b=GrvDc8XZ1IGOJKrAf49grrMudCQEQhtNa3Sr0hF9R4xX340esmnpiqolbXLJVF1yrbe3K/
- rAt616A4JG9kilRAIse0SCFDvE64eje1gZAjQQaAOmImftMtpzksyZ0wqZsBLDi3SWtmIS
- UEG3NEjrSI2TdSwvu3nV0wQ7IWp3cKpqQc4/TV33XNkET7n5Jy0sOaGE9vQ8r/tfB5NLlM
- adN2T0saCxIjNrPU+EPBcwzNBUcntS9///0ubSdXw/AB8N2u3PWyDB54Ot683bh1OI1NVm
- QWFQ8IRF4rEQqfWyL7T/uMpRxrp+wEH69g7yrLbvA16PB8kD/f5Pg+75McxjOw==
+ t=1796743378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding; bh=afHNj4YTqReB7y+ShCQU9SmEjTYIwiaXooxTbOam8kI=;
+ b=UNsWmjZZJM5p6aRQqaPzHur5xu/swt4dAoLhs3x6ZVVvwX4wHScOL1Q5xkXKNn5UW68zqj
+ KNQKDZS4kR427PU4Os4k7K3LkpeuQIGHvVlfFHg37gL5r5c9kI20D+Jdxhw5xhBVR/2AEw
+ 9+iKQdqLxFOEink+FIrKExkhvHTUnq4zuPsSlQP9dZGVFmknw1Ifz94CBUpKDChQaRlW6W
+ 2+fi3pMU93+EoSD7YDq/tedkdGrwIl3Mm1li5f9Yy23RiwItzwFr1Ypq2rZK9VPYgbekOq
+ 2oHps1Al3VYv2asTJOwAE8ZN6nGfh8uzF+6qdc8ezpVHvgEabCzkn69IlQr6zw==
 From: Kory Maincent <kory.maincent@bootlin.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Cc: Kory Maincent <kory.maincent@bootlin.com>, thomas.petazzoni@bootlin.com,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH] drm: of: Fix drm_of_get_data_lanes_count_remote() return
- value documentation
-Date: Tue,  8 Dec 2026 16:06:56 +0100
-Message-ID: <20261208150657.357452-1-kory.maincent@bootlin.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v4 0/3] Add support for Saef SFTO340XC panel.
+Date: Tue, 08 Dec 2026 16:22:39 +0100
+Message-Id: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMAgGGsC/23O0QrCIBSA4VcJrzP0qNvsqveICDe1CTVD11iMv
+ Xu6CKJ2+R843zkTiiY4E9F+M6FgBhed71Lw7QY1reouBjudGgEBQShIbI3qH8Gco+0942RssIY
+ ahBK1KHmF0t49GOvGxTyeUrcu9j48lxMDzdO3xkm1og0UE2wZYZrWUklZHGrv+6vrdo2/oewN8
+ GUAXzMgG7bUqqAStIV/g32MggJZNVgygNNSmczAzx/zPL8AJHDkszwBAAA=
+X-Change-ID: 20250129-feature_sfto340xc-d2b25a5b5748
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -65,33 +73,61 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Update drm_of_get_data_lanes_count_remote() return value documentation
-to match the drm_of_get_data_lanes_count() return value documentation.
-The drm_of_get_data_lanes_count_remote() is only a wrapper around the
-drm_of_get_data_lanes_count() and therefore returns the same error
-codes.
+Add support for Saef Technology Limited SFTO340XC LCD panel.
+Add alongside the number of lanes configuration in the ili9881c driver
+as the board on my desc use the panel with only two lanes.
 
-Fixes: a8c56e00c608d ("drm/of: add helper to count data-lanes on a remote endpoint")
 Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 ---
- drivers/gpu/drm/drm_of.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v4:
+- Renamed the delay variable
+- Add missing '\n'
+- Link to v3: https://patch.msgid.link/20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com
 
-diff --git a/drivers/gpu/drm/drm_of.c b/drivers/gpu/drm/drm_of.c
-index 411f258d9f916..3f1557b2bd6af 100644
---- a/drivers/gpu/drm/drm_of.c
-+++ b/drivers/gpu/drm/drm_of.c
-@@ -547,8 +547,8 @@ EXPORT_SYMBOL_GPL(drm_of_get_data_lanes_count_ep);
-  *
-  * Return:
-  * * min..max - positive integer count of "data-lanes" elements
-- * * -EINVAL - the "data-lanes" property is unsupported
-- * * -ENODEV - the "data-lanes" property is missing
-+ * * -ENODATA - the property does not have a value.
-+ * * -EINVAL - the "data-lanes" property is missing or invalid
-  */
- int drm_of_get_data_lanes_count_remote(const struct device_node *port,
- 				       int port_reg, int reg,
--- 
-2.43.0
+Changes in v3:
+- Remove the patch trying to fix panel-common binding as it was not the
+  right fix.
+- Read the number of lanes from the data-lanes property of the remote
+- Link to v2: https://lore.kernel.org/r/20250424-feature_sfto340xc-v2-0-ff7da6192df2@bootlin.com
+
+Changes in v2:
+- Add new patch trying to fix panel-common binding.
+- Read the data-lanes parameter from the port endpoint and use
+  drm_of_get_data_lanes_count instead of of_property_read_u32.
+- Link to v1: https://lore.kernel.org/r/20250408-feature_sfto340xc-v1-0-f303d1b9a996@bootlin.com
+
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: luca.ceresoli@bootlin.com
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Kory Maincent (3):
+      dt-bindings: ili9881c: Add Saef SFTO340XC support
+      drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+      drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD panel
+
+ .../bindings/display/panel/ilitek,ili9881c.yaml    |   1 +
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c      | 259 ++++++++++++++++++++-
+ 2 files changed, 256 insertions(+), 4 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20250129-feature_sfto340xc-d2b25a5b5748
+
+Best regards,
+--  
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
