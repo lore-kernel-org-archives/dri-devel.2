@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4E7606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8785E606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:56:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/P01HGq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7ei9iIf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CE2310FDB2;
-	Tue,  8 Dec 2026 19:55:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A06F410FDBC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF9CF10FDC8;
+	Tue,  8 Dec 2026 19:56:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 45E2810FDA2;
  Tue,  8 Dec 2026 19:55:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 20A37612F9;
+ by sea.source.kernel.org (Postfix) with ESMTP id 2115A412E7;
  Tue,  8 Dec 2026 19:55:34 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796759733;
- b=gBXpYiwvOFRNRrzZioZx52Ojbyp85Zu7SD2J+jhzI6pkZ9fGvtK8ahk2xF0GbX0KR9Ru
- 7bmFn4wWtV7crSnf80RBNL5N8ihLcmtGffJxK7UqkRPsOlpssEHyzfxo3T8J+dWFQ+8lf
- 1N/7PIIElB8keRb7qHQf8EO8a87FdXXKUZoliCo7XQH++u9geSghlMVFXKelJcY+yBtaV
- FH8EarbZ1CqXptlop2qVYqQX75CVB8Nn/L5TLGl6kZaRxoQFYb8rQv4givq8RvC4TDmV1
- z/W+NEINbE9vqRywuequLqX7dMSscsX9gkhwqsIGbM78IXdvh/2hIzdlG+L0OZmbm8w==
+ t=1796759734;
+ b=ZKOkZz/wBOKXzRLK/6zhHqZ/Gh4uRXBKYMuqTR+XLtbQIuqCYPOlIroglnNLqxTLCrQp
+ mHRl2jt26Q+JyGpik3fhpCJn1nIN222ypXEEGLpm017saJzORZ+VGNKRjAcCCQxlEwbJT
+ CKqrzc2ZXJqgr38vJyqaTXwFrTiQvbGg9tCzqpmnCXv8ORCTqMyJYGxi/1jpmf/mML5tt
+ PYNOJ6KSD1/NwxbS9KzOjo6wsoMxkPVrdpZhdZHwJKpnMC417hwhryq/rn7QKnOAGemeG
+ lFuBPTzIPfXCrRT91U7Q+D7r1XwG5ilbvTv0slc6nxkRbV5iqmQNjzvYFjUTomH57zg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796759733;
+ c=relaxed/relaxed; t=1796759734;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=4R/q9Jnm5tiboWsdsVs349DCN+yfSQajRaf4627B7RQ=;
- b=CPS3hxmQ6mJcyW+PCXdMlMwbm3c4eQTH7clgR/FG2xQHAvPmQUk/7oD9AYM2V2ObtYf5
- kHiovo/2zpxvaTTdrjzF3bztuUGPeGtMTLsN9a4EGfoA/7+kMgckjCiR1G+n8bhLVkQ+D
- ijKbj0LXrFB8PoJWv434gLZ9UVavsMvj1M3VZ64ceAwcmpaBDSaqj6c5w5V6m77cF+0lR
- UZXW8sbVARe92mr5icg8MF/4qQK4RVEhOZkSiN0cbEnRlsgnl9BC+RBhL35zUIvbNIAQ5
- b3Bt+jjdVx+Prm8taGARxI2BfE3pjWtuVhH0HVX3/ql4hCRdJHg/T9fc8ox9xXKmaNg==
+ bh=1Fyt3JYR4a4pV/uEpOXHgZgyt59LgJq5z6/fdKTmIRE=;
+ b=qg3B7XBuE2g7kVKYEKBcjS1z791ynOcETI1OkdeMOX3u4WVJx8Bn+Khxea2fbjkVwIJ7
+ RBpId6Apat1ZaaedhNc0MegUfMcFBmRZPv5+ygP+HF5YYu4+J4oAQxJpp7tNXJHJpPQb3
+ VUsmTxOXW7jNHfj/QZM/St8q0AmN3yQVSUvJq1czVOoy51w9MMwifS7tQF7zgGKqDbEjm
+ yHJa0GhYg8GP/ATVUURv+jIK5bADqOL9+Mt/Yx+WMaRYIY8qcGTWWyTMoGYOhw/XYzidI
+ KsS9ki1I7xmNmNHoKPDcNGWywyv/ZE12quDSoxjilWj+mhhIJOtt6PHbgAbOUIu/36g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 50F491F00936;
+ by smtp.kernel.org (Postfix) with ESMTPS id 7E4971F00A04;
  Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796759733;
- bh=4R/q9Jnm5tiboWsdsVs349DCN+yfSQajRaf4627B7RQ=;
+ s=k20260515; t=1796759734;
+ bh=1Fyt3JYR4a4pV/uEpOXHgZgyt59LgJq5z6/fdKTmIRE=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=a/P01HGqjnouNyKvV8Jfl5y5uDK/m7v+J8zM2EI/haZDjEvJxHRSZfbt19y+iJ7CT
- jEF6Nu7TsUo5zuj//s9qeJla44OFKsdw/koC2q06yG3T3n19XtYJGKAVaId3IKzG8n
- SZOTSssK3TLqMnhwl2VWfVAJJcpBZ0BqkbxqGcEbdKzuGkVGxsvfujRkZBaLWe25tx
- 81iImESW4ij/A7+5N4cv/AVLH1sHyG05/iRvp42ulFa0PrJjGCpQFYWv1ko10qER79
- vLCUp//W4VCT6U6Ba7txx+vqI+1GiJFWmhM+yUnE9LAQoYwQRpq5foTWhMkf+kki6Y
- 0MXJTNcSFYM1w==
+ b=a7ei9iIfKVAEO3qnSHRoMTQkVOLZTMTT6brTI6PM1VfM18/XCsficTC+jw70A7DB8
+ va40cOCdtoDmgSFO8hClqOsN9Akc7m1CmOGG2KGmh0gVcALk7a7iOyNwlViffGlg5Y
+ lj5xwO5q+4u8qB5YU8ope02enXKRnrSYFdOG4YLxDSPtW18K57NZM462mXybZANqLg
+ n8J03H/T5596A0wQl5y3eRKJYYQX9Ewuv6NDgqnwfz3ZAQAM7N26aWZUhUr6JtZRKe
+ cwHb2JFQRtkeGkrxinOiEVpfhcIbV8w1dhHZkrY3Hv4oeARF+G85nOlJ1bWXV+baUr
+ VR5cmhrGAi6Zg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D085751520;
- Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 0A6C651525;
+ Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
 From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
-Date: Tue, 08 Dec 2026 19:55:24 +0000
-Subject: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf mappings
- of TT BOs
+Date: Tue, 08 Dec 2026 19:55:25 +0000
+Subject: [PATCH 2/2] drm/xe: Return the mapping error from xe_dma_buf_map()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
+Message-Id: <20261208-xe-dmabuf-segsize-v1-2-e2c3d54001b5@bagus.my.id>
 References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
 In-Reply-To: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
 To: Matthew Brost <matthew.brost@intel.com>, 
@@ -71,14 +70,13 @@ To: Matthew Brost <matthew.brost@intel.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>
 Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Bagus Hanindhito <hanindhito@bagus.my.id>
+ linux-kernel@vger.kernel.org, Bagus Hanindhito <hanindhito@bagus.my.id>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=3040;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=1552;
  i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
- bh=IMSVs+X3NFnwTZ33SjDZfuUknQaRqMoKv+K2LCt6h+Y=;
- b=B7NmWRFEDAS0xMYDTnqyg6KqAcXp/snPhfl8shR3KT4S9LwzLbt28nhK0WTVZ5+FhbAwM0/gX
- xnVjesBoJkkDZnPKOKc+OChaJKU+n400JSCKE4ZyNxl+KftZciXuAQs
+ bh=Cv9b7psIspTl9D2rarmp046pG+7yDyF8KBaAmLU1EMo=;
+ b=DNwzcNrGDj16yBIQxKolHuhqGau1i0NtLbEiNj3OrrZv4vI3pRFkhaTeaEQJJ4F954wZ2v5g2
+ HEHYkohQm+oDBxN1QuJfNLewH/tH4rHa10YA0mt6oOfPoIjekJ2ht+w
 X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
  pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
 X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
@@ -106,76 +104,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bagus Hanindhito <hanindhito@bagus.my.id>
 
-xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with
-drm_prime_pages_to_sg(), which merges physically contiguous pages into
-segments of up to UINT_MAX & PAGE_MASK bytes. When the importer is
-behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them
-crosses the importer's DMA segment boundary (4 GiB for PCI devices) and
-adds the padding to the length of the previous segment. With segments
-larger than 2 GiB this overflows the 32-bit sg->length.
+xe_dma_buf_map() returns -EBUSY when dma_map_sgtable() fails. The error
+reaches userspace from DRM_IOCTL_XE_VM_BIND when the BO being bound is
+an imported dma-buf whose attachment gets mapped during validation.
+For VM_BIND, -EBUSY means that a user fence is still busy, and
+userspace drivers retry the ioctl on it: Intel's compute runtime
+retries without limit, so a mapping that cannot succeed leaves the
+process stuck in the retry loop.
 
-Without commit 1c8f6308e557 ("iommu/dma: Catch scatterlist length
-overflows") the length wraps, iommu_map_sg() maps less than the
-allocated IOVA range and the error path frees the IOVA range without
-unmapping it. Every retry of the mapping then logs
-"DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
-that commit the mapping fails with -EINVAL. Either way a second GPU
-cannot import the BO.
-
-This is the overflow that xe_sg_segment_size() already avoids for the
-sg tables of xe's own TT mappings. Build the dma-buf sg table with
-sg_alloc_table_from_pages_segment() and the segment size limit of the
-importing device.
-
-Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation
-mode: an 8 GiB host USM allocation in a Level Zero context spanning both
-GPUs, used from the second GPU, made VM_BIND on that GPU fail. With this
-patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly to
-and from the second GPU, with no DMAR errors.
+Return the error from dma_map_sgtable() instead.
 
 Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
-Cc: stable@vger.kernel.org
 Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
 ---
- drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_dma_buf.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index 90c9b90de..1339b0b48 100644
+index 1339b0b48..da40beb79 100644
 --- a/drivers/gpu/drm/xe/xe_dma_buf.c
 +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+@@ -158,8 +158,9 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+ 			return ERR_PTR(r);
+ 		}
  
- 	switch (bo->ttm.resource->mem_type) {
- 	case XE_PL_TT:
--		sgt = drm_prime_pages_to_sg(obj->dev,
--					    bo->ttm.ttm->pages,
--					    obj->size >> PAGE_SHIFT);
--		if (IS_ERR(sgt))
--			return sgt;
-+		sgt = kmalloc_obj(*sgt);
-+		if (!sgt)
-+			return ERR_PTR(-ENOMEM);
-+
-+		/*
-+		 * Limit the segment size for the importer: iommu_dma_map_sg()
-+		 * pads segments so that none of them crosses the importer's DMA
-+		 * segment boundary, and the padding of a segment close to 4 GiB
-+		 * overflows sg->length. See xe_sg_segment_size().
-+		 */
-+		r = sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
-+						      obj->size >> PAGE_SHIFT, 0,
-+						      obj->size,
-+						      xe_sg_segment_size(attach->dev),
-+						      GFP_KERNEL);
-+		if (r) {
-+			kfree(sgt);
-+			return ERR_PTR(r);
-+		}
+-		if (dma_map_sgtable(attach->dev, sgt, dir,
+-				    DMA_ATTR_SKIP_CPU_SYNC))
++		r = dma_map_sgtable(attach->dev, sgt, dir,
++				    DMA_ATTR_SKIP_CPU_SYNC);
++		if (r)
+ 			goto error_free;
+ 		break;
  
- 		if (dma_map_sgtable(attach->dev, sgt, dir,
- 				    DMA_ATTR_SKIP_CPU_SYNC))
+@@ -181,7 +182,7 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+ error_free:
+ 	sg_free_table(sgt);
+ 	kfree(sgt);
+-	return ERR_PTR(-EBUSY);
++	return ERR_PTR(r);
+ }
+ 
+ static void xe_dma_buf_unmap(struct dma_buf_attachment *attach,
 
 -- 
 2.51.0
