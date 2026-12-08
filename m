@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6729F606A32D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:51:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190ED606A334
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEuvkI8S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtbpIILe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC3D210F9E5;
-	Tue,  8 Dec 2026 11:51:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FDE510E105;
+	Tue,  8 Dec 2026 11:52:00 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C74310F9E6
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:50:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 69C1D10E105
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:51:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F0934402C2;
- Tue,  8 Dec 2026 11:50:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22451F0092B;
- Tue,  8 Dec 2026 11:50:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5336840AAD;
+ Tue,  8 Dec 2026 11:51:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205BC1F00A04;
+ Tue,  8 Dec 2026 11:51:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796730657;
- bh=5AGtCpr1UHvPCFkWw9OjGkK33av18XfpbqXmRCH6fN8=;
+ s=k20260515; t=1796730714;
+ bh=FyASdU07lYH9LlS+Xo5jT1L/cbN+q1rxrRsITCc96qw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nEuvkI8SeCeHWVONxK0bj/cgw1mAzveFFLYo5/bcDtMH4jP7tDfv3aJswVWb9wDan
- +44kjUlQ9fVa4KvPY9XxpoGyldIQRRBEQ6mL0wZz8voxrqWI5ovHxk/QBGxN57LI0P
- CAUDRVVgXHzb5dboVSi5IFT5lva9iawDIhfuhdbzG9xamsWrxUnfMTX2FUj4jvf/m9
- mDTC7jGoHhk1sNusdVLXVpwhKFxVSHasGb5R1KvEh2m5XzlHFDMdaE/bK0LZHqxolP
- ChBuKoiiIXrjDiyW+KCB0QXW4pZAxcdodTbygioKJkbTQ1sSK9YdpNVgybJ9W7iLZv
- VHBbQrP4cHl2g==
-Message-ID: <sashiko-outbox-256332@kernel.org>
+ b=CtbpIILeDCtOo5nm96ZxTTMCuanYhrFX/3jVPmNQIvWjBSjfiwiq4iYfB5yITohC4
+ r5PNT3pb+WE+1vBos3WAHkgbpya/vIFH3iuJLXKaRx41L757730cZXhNORZtZY5SBf
+ f6oeA26R8boTNzGAeu5BSrNsJbXch1tIw6oHlgsYhd1BLdERgRYDQp3GJ+wO4CKefk
+ RnppEFuBM6cM9DWleOdKxR16/pZfu05AbFSpnDfUdDFmgwJwGOnTF2FW8zFfW6ljUs
+ mZOJSQfjfQ3wSVcJV8xbIIfoEhc5f5GApjs6GsGcAuoUFk94RXjF2Vw9Ay/pEpI9HF
+ 5v+eo4Pd1rICQ==
+Message-ID: <sashiko-outbox-256348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 25/31] drm/msm/dp: mark the SST bridge disconnected
- when an MST-capable sink is present
+Subject: Re: [PATCH v10 21/31] drm/msm/dp: add HPD callback for dp MST
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-25-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-21-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-25-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-21-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:50:57 +0000
+Date: Tue, 08 Dec 2026 11:51:53 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,129 +59,269 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/msm/dp: msm_dp_bridge_detect() sets plugged and blocks boot
-  MST enable
-- [Medium] drm/msm/dp: unlocked dp->mst_active check in
-  msm_dp_bridge_detect()
-- [Medium] drm/msm/dp: unsynchronized msm_dp_mst access in
-  msm_dp_bridge_detect()
+- [Medium] drm/msm/dp: UAF/NULL deref in msm_dp_mst_display_hpd_irq() on
+  OOB HPD
+- [Medium] drm/msm/dp: MST IRQ_HPD stalls IRQ thread on
+  mode_config.mutex during probe
+- [Medium] drm/msm/dp: msm_dp_irq_hpd_handle() ignores MST link status
+  and retraining
+- [Medium] drm/msm/dp: IRQ_HPD suppresses hotplug uevent on SST EDID
+  updates
+- [Medium] drm/msm/dp: msm_dp_mst_mgr_destroy() frees mst during active
+  poll_hpd_irq()
+- [Low] drm/msm/dp: dead store to rc in msm_dp_mst_display_hpd_irq()
 --
 
-commit ec7573dc53b59b97d3bc27bb3ebf3d6405b55919
+commit 2854506c521fde4dbadaa3ea987547a98848a929
 Author: Abhinav Kumar <quic_abhinavk@quicinc.com>
 
-drm/msm/dp: mark the SST bridge disconnected when an MST-capable sink is pr=
-esent
+drm/msm/dp: add HPD callback for dp MST
 
-This commit updates msm_dp_bridge_detect() to return
-connector_status_disconnected when the controller supports multiple MST
-streams and the attached sink advertises MST capability in DPCD.
+This commit adds msm_dp_mst_display_hpd_irq() and the .poll_hpd_irq MST
+topology callback, routes MST IRQ_HPD handling to it from
+msm_dp_irq_hpd_handle(), switches native DP IRQ_HPD notifications to
+DRM_CONNECTOR_DP_IRQ_HPD, and synchronizes dp->irq before tearing down the
+MST topology manager.
 
 > diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
 /dp_display.c
-> index e99d18ceff442..cb37ad9684355 100644
+> index 6ad5c398331d3..bed5005e0ff72 100644
 > --- a/drivers/gpu/drm/msm/dp/dp_display.c
 > +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -1067,6 +1067,11 @@ enum drm_connector_status msm_dp_bridge_detect(str=
-uct drm_bridge *bridge,
->  			status =3D connector_status_disconnected;
->  	}
+> @@ -529,6 +529,11 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_displ=
+ay_private *dp)
+>  			dp->msm_dp_display.connector_type,
+>  			dp->link->sink_count);
 > =20
-> +	/* Mark SST connector as disconnected in DP boot-up case */
-> +	if (msm_dp_mst_get_max_streams(&priv->msm_dp_display) > 1 &&
-> +	    drm_dp_read_mst_cap(priv->aux, dpcd) =3D=3D DRM_DP_MST)
-> +		status =3D connector_status_disconnected;
+> +	if (dp->msm_dp_display.mst_active) {
+> +		msm_dp_mst_display_hpd_irq(&dp->msm_dp_display);
+> +		return 0;
+> +	}
 > +
->  end:
->  	/*
->  	 * If we detected the DPRX, leave the controller on so that it doesn't
-
-[Severity: High]
-Does leaving priv->plugged set to true when overriding status to
-connector_status_disconnected block MST activation at boot?
-
-At boot, msm_drm_kms_post_init() -> drm_client_setup() can call
-msm_dp_bridge_detect() before HPD plug handling runs.  Because
-priv->plugged is already set to true earlier in the function, overriding
-status here leaves priv->plugged true while dp->mst_active stays false.
-
-When msm_dp_hpd_plug_handle() subsequently runs, its early check on
-dp->plugged returns 0 and skips msm_dp_display_process_hpd_high() and
-msm_dp_display_mst_enable().  Both SST and MST connectors then remain
-disconnected until a physical unplug and replug.
-
-In addition, skipping the cleanup under end: while dp->mst_active stays
-false causes every later msm_dp_bridge_detect() call to leak another
-pm_runtime_resume_and_get() reference.
-
-Deciding SST disconnection from DP_MSTM_CAP rather than dp->mst_active also
-leaves the SST connector disconnected if msm_dp_display_mst_enable() fails
-and resets dp->mst_active to false.
+>  	/* check for any test request issued by sink */
+>  	rc =3D msm_dp_link_process_request(dp->link);
+>  	if (!rc) {
 
 [Severity: Medium]
-Can the unlocked dp->mst_active check at the top of msm_dp_bridge_detect()
-race with MST enablement in msm_dp_hpd_plug_handle()?
+Does returning early here leave MST links without link-status checks and
+retraining?
 
-All writers of dp->mst_active hold priv->plugged_lock, but
-msm_dp_bridge_detect() reads dp->mst_active before taking
-guard(mutex)(&priv->plugged_lock) and never rechecks it under the lock:
+In SST mode, msm_dp_irq_hpd_handle() calls msm_dp_link_process_request() and
+msm_dp_display_handle_irq_hpd() to trigger link maintenance when
+DP_LINK_STATUS_UPDATED is set.  In MST mode, this early return bypasses that
+path, and msm_dp_mst_display_hpd_irq() reads four ESI bytes (including
+DP_LINK_SERVICE_IRQ_VECTOR_ESI0 in esi[3]) but only handles and acknowledges
+ack[1].
 
-CPU0                              CPU1
-msm_dp_bridge_detect()
-  if (dp->mst_active)  /* false */
-                                  msm_dp_hpd_plug_handle()
-                                    lock(&dp->plugged_lock)
-                                    msm_dp_display_mst_enable()
-                                      dp->mst_active =3D true
-                                      msm_dp_mst_display_set_mgr_state(...)
-                                    unlock(&dp->plugged_lock)
-  lock(&priv->plugged_lock)
-  pm_runtime_resume_and_get()     <-- leaks PM ref while MST is active
-  drm_dp_read_dpcd_caps(...)
+If the MST mainlink loses clock recovery, equalization, or symbol lock and
+asserts IRQ_HPD, the driver ignores and never acknowledges the link service
+IRQ, leaving active MST displays blank until a full modeset or replug.
 
-CPU0 then proceeds after MST is active, leaking a
-pm_runtime_resume_and_get() reference and issuing native AUX transfers
-concurrently with MST topology probing.  If a concurrent disconnect then
-fails a DPCD read and clears priv->plugged, msm_dp_hpd_unplug_handle()
-returns early on !dp->plugged without tearing down the MST manager.
-
-The unlocked read can also observe the transient true value set in
-msm_dp_display_mst_enable() before rollback on error.  Moving the
-dp->mst_active check after guard(mutex)(&priv->plugged_lock) would close
-both races.
+> @@ -1079,10 +1084,10 @@ static irqreturn_t msm_dp_display_irq_thread(int =
+irq, void *dev_id)
+>  		drm_bridge_hpd_notify(dp->msm_dp_display.bridge,
+>  				      connector_status_connected);
+> =20
+> -	/* Send HPD as connected and distinguish it in the notifier */
+>  	if (hpd_isr_status & DP_DP_IRQ_HPD_INT_MASK)
+> -		drm_bridge_hpd_notify(dp->msm_dp_display.bridge,
+> -				      connector_status_connected);
+> +		drm_bridge_hpd_notify_extra(dp->msm_dp_display.bridge,
+> +					    connector_status_connected,
+> +					    DRM_CONNECTOR_DP_IRQ_HPD);
+> =20
+>  	ret =3D IRQ_HANDLED;
+> =20
 
 [Severity: Medium]
-Is the msm_dp_mst_get_max_streams() call in msm_dp_bridge_detect() safe
-against a concurrent driver unbind freeing dp_display->msm_dp_mst?
+Can routing MST short-pulse IRQ_HPD through drm_bridge_hpd_notify_extra()
+stall the DP IRQ thread on dev->mode_config.mutex during MST connector
+probes?
 
-msm_dp_mst_get_max_streams() loads dp_display->msm_dp_mst and dereferences
-mst->max_streams without any lock shared with msm_dp_mst_mgr_destroy().
-Because msm_drm_uninit() calls drm_dev_unregister() rather than
-drm_dev_unplug(), open DRM fds can still issue DRM_IOCTL_MODE_GETCONNECTOR
-during teardown, and msm_dp_mst_unregister() only calls
-synchronize_irq(dp->irq):
+drm_bridge_connector_handle_hpd() unconditionally acquires
+dev->mode_config.mutex after calling msm_dp_bridge_hpd_notify().  Meanwhile,
+drm_helper_probe_single_connector_modes() holds dev->mode_config.mutex acro=
+ss
+drm_dp_mst_detect_port() and drm_dp_mst_edid_read() while issuing multiple
+sequential MST sideband transactions:
 
-CPU0                              CPU1
-drm_mode_getconnector()
-  ...
-  msm_dp_bridge_detect()
-    msm_dp_mst_get_max_streams()
-      mst =3D dp_display->msm_dp_mst
-                                  msm_drm_uninit()
-                                    ...
-                                    msm_dp_mst_unregister()
-                                      synchronize_irq(dp->irq)
-                                      msm_dp_mst_mgr_destroy()
-                                        dp_display->msm_dp_mst =3D NULL
-                                        kfree(mst)
-      mst->max_streams  <-- use-after-free
+CPU0 (connector probe)            CPU1 (msm_dp_display_irq_thread)
+drm_helper_probe_single_connector_modes()
+  mutex_lock(&dev->mode_config.mutex)
+  drm_dp_mst_edid_read()
+    drm_dp_mst_wait_tx_reply()
+      wait_event_timeout(...)
+                                  drm_bridge_hpd_notify_extra(...)
+                                    drm_bridge_connector_handle_hpd()
+                                      msm_dp_mst_display_hpd_irq()
+                                      mutex_lock(&dev->mode_config.mutex)
+                                        <-- blocks until probe finishes
 
-This causes a slab use-after-free on mst->max_streams during KMS teardown.
-Clearing dp_display->msm_dp_mst under dp->plugged_lock before freeing mst,
-or storing max_streams directly in struct msm_dp, would avoid the race.
+Because msm_dp_display_irq_thread() is the sole threaded handler for dp->ir=
+q,
+every subsequent sideband reply during the probe misses interrupt delivery
+and stalls for 50 ms until drm_dp_mst_wait_tx_reply() falls back to
+msm_dp_mst_poll_hpd_irq().  Native DP plug and unplug IRQs are also blocked
+until the probe completes.
+
+[Severity: Medium]
+Does switching native DP IRQ_HPD to DRM_CONNECTOR_DP_IRQ_HPD regress hotplug
+notifications for SST EDID updates?
+
+With commit "drm/bridge_connector: suppress hotplug for IRQ_HPD without
+status changes", DRM_CONNECTOR_DP_IRQ_HPD sets level_hpd =3D false in
+drm_bridge_connector_handle_hpd(), so drm_kms_helper_connector_hotplug_even=
+t()
+is only emitted when connector->status changes.
+
+In SST mode, an IRQ_HPD with DS_PORT_STATUS_CHANGED runs
+msm_dp_display_process_hpd_high(), which updates the EDID and increments
+connector->epoch_counter while connector->status stays
+connector_status_connected (for example, behind an SST DP KVM switch or a
+DP-to-HDMI branch updating its EDID).  Because
+drm_bridge_connector_handle_hpd() does not check connector->epoch_counter,
+the hotplug uevent is suppressed and userspace keeps stale modes until a
+manual reprobe or replug.
+
+> @@ -1318,9 +1323,15 @@ int msm_dp_mst_register(struct msm_dp *msm_dp_disp=
+lay, unsigned int max_streams)
+> =20
+>  void msm_dp_mst_unregister(struct msm_dp *msm_dp_display)
+>  {
+> +	struct msm_dp_display_private *dp;
+> +
+>  	if (!msm_dp_display->msm_dp_mst)
+>  		return;
+> =20
+> +	dp =3D container_of(msm_dp_display, struct msm_dp_display_private, msm_=
+dp_display);
+> +
+> +	/* HPD is disabled by drm_kms_helper_poll_fini() before KMS teardown. */
+> +	synchronize_irq(dp->irq);
+>  	msm_dp_mst_mgr_destroy(msm_dp_display);
+>  }
+
+[Severity: Medium]
+Can msm_dp_mst_unregister() race with an out-of-band Type-C IRQ_HPD and cau=
+se
+a use-after-free or NULL pointer dereference in msm_dp_mst_display_hpd_irq(=
+)?
+
+drm_connector_dp_oob_status() invokes
+drm_bridge_connector_oob_hotplug_event() directly, bypassing
+drm_kms_helper_poll_fini() and synchronize_irq(dp->irq).  Because
+msm_dp_mst_unregister() frees mst and clears dp_display->msm_dp_mst without
+acquiring dp->plugged_lock or clearing mst_active, an in-flight OOB IRQ_HPD
+can still enter msm_dp_mst_display_hpd_irq():
+
+CPU0 (teardown)                   CPU1 (Type-C OOB HPD)
+                                  drm_connector_dp_oob_status()
+                                    drm_bridge_connector_oob_hotplug_event()
+                                      ... -> msm_dp_irq_hpd_handle()
+msm_dp_mst_unregister()
+  synchronize_irq(dp->irq)
+  msm_dp_mst_mgr_destroy()
+    mutex_destroy(&mst->hpd_irq_lock)
+    dp_display->msm_dp_mst =3D NULL
+    kfree(mst)
+                                        if (mst_active)
+                                          msm_dp_mst_display_hpd_irq()
+                                            guard(mutex)(&mst->hpd_irq_lock)
+                                              <-- NULL deref / UAF
+
+Clearing mst_active under dp->plugged_lock before calling
+msm_dp_mst_mgr_destroy() and checking for a NULL mst in
+msm_dp_mst_display_hpd_irq() would serialize teardown against OOB HPD
+callers.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp=
+/dp_mst_drm.c
+> index 94ab0ce4a16bb..7e96339f95879 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
+
+[ ... ]
+
+> @@ -378,6 +382,42 @@ int msm_dp_mst_attach_encoder(struct msm_dp *dp_disp=
+lay, unsigned int stream_id,
+>  	return 0;
+>  }
+> =20
+> +void msm_dp_mst_display_hpd_irq(struct msm_dp *dp_display)
+> +{
+
+[ ... ]
+
+> +		rc =3D drm_dp_mst_hpd_irq_handle_event(&mst->mst_mgr, esi, ack, &handl=
+ed);
+> +		if (esi[1] & DP_CP_IRQ)
+> +			ack[1] |=3D DP_CP_IRQ;
+> +		if (!ack[1])
+> +			break;
+> +
+> +		rc =3D drm_dp_dpcd_write_byte(mst->dp_aux, esi_res, ack[1]);
+
+[Severity: Low]
+Is the rc assignment from drm_dp_mst_hpd_irq_handle_event() dead?  rc is
+never checked before either breaking out of the loop or being overwritten by
+drm_dp_dpcd_write_byte().  Either drop the unused assignment to match other
+DRM drivers, or log negative rc before proceeding to acknowledge ack[1].
+
+[ ... ]
+
+> @@ -570,6 +619,7 @@ void msm_dp_mst_mgr_destroy(struct msm_dp *dp_display)
+>  		return;
+> =20
+>  	drm_dp_mst_topology_mgr_destroy(&mst->mst_mgr);
+> +	mutex_destroy(&mst->hpd_irq_lock);
+>  	mutex_destroy(&mst->mst_lock);
+>  	dp_display->msm_dp_mst =3D NULL;
+>  	kfree(mst);
+
+[Severity: Medium]
+Can msm_dp_mst_mgr_destroy() free mst while an MST connector probe is still
+polling msm_dp_mst_poll_hpd_irq()?
+
+During driver unbind, msm_drm_uninit() calls drm_dev_unregister() rather th=
+an
+drm_dev_unplug(), so a DRM master with an open fd can still probe an MST
+connector via DRM_IOCTL_MODE_GETCONNECTOR while dpu_kms_destroy() runs
+msm_dp_mst_unregister().
+
+Because drm_dp_mst_i2c_xfer() holds mstb->topology_kref,
+drm_dp_mst_topology_mgr_set_mst(mgr, false) drops the refcount to 1 instead
+of 0 and returns without waking mgr->tx_waitq:
+
+CPU0 (driver unbind)              CPU1 (DRM_IOCTL_MODE_GETCONNECTOR)
+                                  drm_dp_mst_edid_read()
+                                    drm_dp_mst_i2c_xfer()  /* holds mstb */
+                                      drm_dp_mst_wait_tx_reply()
+                                        wait_event_timeout(mgr->tx_waitq, .=
+..)
+msm_dp_mst_unregister()
+  synchronize_irq(dp->irq)
+  msm_dp_mst_mgr_destroy()
+    drm_dp_mst_topology_mgr_destroy()
+    dp_display->msm_dp_mst =3D NULL
+    kfree(mst)
+                                        /* 50 ms timeout */
+                                        msm_dp_mst_poll_hpd_irq(mgr)  <-- U=
+AF
+                                          msm_dp_mst_display_hpd_irq(...)
+                                            guard(mutex)(&mst->hpd_irq_lock)
+                                              <-- NULL deref
+
+Within 50 ms, drm_dp_mst_wait_tx_reply() wakes on the freed mgr, calls
+msm_dp_mst_poll_hpd_irq() (use-after-free on mst), and enters
+msm_dp_mst_display_hpd_irq() where dp_display->msm_dp_mst is now NULL.
+Moving msm_dp_mst_mgr_destroy() to DRM-managed cleanup so it runs after open
+fds close would keep mst alive until all MST connectors and sideband
+transactions finish.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D25
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D21
