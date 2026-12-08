@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1083F606A31D
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821B1606A68B
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0NDI5YI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhS2SJrx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73A5C10F9E6;
-	Tue,  8 Dec 2026 11:55:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFB5510F9F4;
+	Tue,  8 Dec 2026 11:57:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3609010F9E6
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:55:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9211C10FA07
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1F8BF43CE8;
- Tue,  8 Dec 2026 11:55:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E47D21F0092B;
- Tue,  8 Dec 2026 11:54:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 62253439D6;
+ Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31ED31F00A06;
+ Tue,  8 Dec 2026 11:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796730900;
- bh=fqf2F0hJvdTCHRtw5huf0wSPFyugo63kDY0XntFpGgU=;
+ s=k20260515; t=1796731040;
+ bh=aaUwWfHqa5w5ZQ9EbZZ3WZpdae93WO66qtTYj9yMS1I=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=R0NDI5YIJqoJm9ljWwjxOiAWI3cM6JF2aIIAwl5PZgGHUWFUHhaPBcQ+gPt2ieAzd
- NTY8clcUn2XkV0ECWXLe5kG5WKKCTGrNykLMHgbGB/DgFwj2+Rcl74l4YT69Uk5ar1
- 1sVBAAh3hWHBhijjx6M9cg7rhYRKHRt1YoHeYARD0l8PnIDww5wP+1SNG8kU7X7vW1
- rQfUvcUsTL3M4umPBrMaMom2FYtNk+qT0OPU7yxz0UxM1afHBGBXLMLmq9/rjJ/t/O
- IjIfEs/Aau538WkizDrKLuKCJjNVOH2CvC9TNGOf+dFuTCIpDBdIv/skKPDeKnSwY9
- 47vB2H8LugBsg==
-Message-ID: <sashiko-outbox-256367@kernel.org>
+ b=OhS2SJrxd4vuXdiG0Oiv1bVQFYx7enIoluKhMMy8Yx+IcqQVSjhezRd82chUxvrBB
+ khkqw8TdvgVKwG3P/m2SY0Vg0bVh7bWuSzetWbcSuoT798xcM+7Dv+bZ17R0H5B6up
+ aVJF/bzgXzJ8Jo8qsb6/+JzfUiMnjrA4q/4BEJN8R0eMhsNEiKqGAVr7c9CDWCNKI2
+ k8WweNwKkkcN/xmlkfbYTR2wyby2efyrdBja7XElbkugbi6bG5ch5/C5VRjrjvvVAL
+ 8wH3MX6tR7gVL3WTsuXNV/nQL2RkBI+crXQrv/QOWRlOtDps3wiqmhjqkSwGHlBrme
+ vaBEoWaf9bRdQ==
+Message-ID: <sashiko-outbox-256370@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 29/31] soc: qcom: pmic-glink-altmode: skip retimer
- reset on DP IRQ
+Subject: Re: [PATCH v10 30/31] drm/msm/dp: suspend and resume the MST
+ topology across system sleep
 To: "Yongxing Mou" <yongxing.mou@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-msm-dp-mst-v10-29-22c4606f51ac@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-30-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
- <20261208-msm-dp-mst-v10-29-22c4606f51ac@oss.qualcomm.com>
+ <20261208-msm-dp-mst-v10-30-22c4606f51ac@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:54:59 +0000
+Date: Tue, 08 Dec 2026 11:57:16 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,114 +60,257 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] soc: qcom: pmic_glink_altmode_enable_dp() races on
-  port->orientation
-- [Medium] soc: qcom: pmic-glink-altmode: retimer cache desyncs and
-  skips chained mux
+- [High] drm/msm/dp: stale mst_active causes NULL deref on suspend after
+  unbind
+- [High] drm/msm/dp: msm_dp_pm_resume() does not reprobe link after MST
+  resume failure
+- [Medium] drm/msm/dp: msm_dp_pm_resume() stalls MST resume while HPD
+  IRQs are disabled
+- [Medium] drm/msm/dp: race with OOB HPD across plugged_lock drop in PM
+  sleep
+- [Medium] drm/msm/dp: lockless dp->plugged check in
+  msm_dp_display_prepare_link()
+- [Low] drm/msm/dp: unused msm_dp_pm_suspend()/msm_dp_pm_resume() if
+  !CONFIG_PM_SLEEP
 --
 
-commit 398839196b033a284d985ee2290a5e8a23e612e3
-Author: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+commit f06f32a087a0ef2f7b883a77aed6e0bbde6cccca
+Author: Joonhoe Kim <26rote@gmail.com>
 
-soc: qcom: pmic-glink-altmode: skip retimer reset on DP IRQ
+drm/msm/dp: suspend and resume the MST topology across system sleep
 
-This commit caches the last DP mode, HPD state, and orientation
-successfully programmed into the Type-C retimer in pmic_glink_altmode,
-and skips calling typec_retimer_set() when a DP HPD IRQ arrives with the
-same state.  The cache is invalidated on non-DP transitions and on
-retimer configuration errors.
+This commit adds system sleep PM callbacks to suspend and resume the DP MST
+topology manager and manage the DP PHY across sleep, handling topology resu=
+me
+failures as an unplug with a hotplug event. It also checks whether the link
+is still plugged in msm_dp_display_prepare_link().
 
-> diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmi=
-c_glink_altmode.c
-> index fa7ff8b929e33..383fa4d49371e 100644
-> --- a/drivers/soc/qcom/pmic_glink_altmode.c
-> +++ b/drivers/soc/qcom/pmic_glink_altmode.c
+> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
+/dp_display.c
+> index 1e34345d124a7..0993423e2c747 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_display.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
+> @@ -732,6 +732,9 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp=
+_display)
+>  	if (msm_dp_display->is_edp)
+>  		msm_dp_hpd_plug_handle(dp);
+> =20
+> +	if (!msm_dp_display_is_plugged(msm_dp_display))
+> +		return -ENOTCONN;
+> +
+>  	/* Serialized by modeset lock or mst_lock. */
+>  	if (msm_dp_display->link_ready)
+>  		return 0;
+
+[Severity: Medium]
+Can this lockless msm_dp_display_is_plugged() check race with a concurrent
+hot-unplug in msm_dp_hpd_unplug_handle()?
+
+msm_dp_hpd_unplug_handle() disables AUX transfers and exits the PHY under
+dp->plugged_lock before clearing dp->plugged at the end of the function:
+
+CPU0 (atomic commit)              CPU1 (HPD unplug)
+msm_dp_display_prepare_link()     msm_dp_hpd_unplug_handle()
+                                    lock(&dp->plugged_lock)
+                                    msm_dp_aux_enable_xfers(..., false)
+                                    msm_dp_display_host_phy_exit(dp)
+  msm_dp_display_is_plugged()
+    /* still true */
+  msm_dp_display_host_phy_init()
+  msm_dp_ctrl_on_link() -> fail
+  pm_runtime_put_sync()  <-- PHY still initialized
+                                    dp->plugged =3D false
+                                    unlock(&dp->plugged_lock)
+
+When msm_dp_ctrl_on_link() fails because AUX transfers were disabled, the
+error path drops runtime PM while leaving the PHY initialized (or, if unplug
+exits the PHY after prepare_link() skips init, msm_dp_ctrl_on_link() powers
+on an exited PHY).  In addition, msm_dp_display_is_plugged() reads
+dp->plugged with READ_ONCE() while all writers use plain stores under
+dp->plugged_lock, creating a data race on external DP enable paths.
 
 [ ... ]
 
-> @@ -200,10 +207,31 @@ static void pmic_glink_altmode_enable_dp(struct pmi=
-c_glink_altmode *altmode,
->  	port->retimer_state.alt =3D &port->dp_alt;
->  	port->retimer_state.data =3D &dp_data;
->  	port->retimer_state.mode =3D TYPEC_MODAL_STATE(mode);
-> +	retimer_state_unchanged =3D port->retimer_dp_valid &&
-> +		port->retimer_dp_mode =3D=3D mode &&
-> +		port->retimer_dp_hpd_state =3D=3D hpd_state &&
-> +		port->retimer_dp_orientation =3D=3D port->orientation;
-> +
-> +	/*
-> +	 * An HPD IRQ is a sink-side DP interrupt, not a Type-C routing change.
-> +	 * Avoid rewriting an already configured retimer while DP link training=
- or
-> +	 * video transmission is in progress. The DRM HPD IRQ notification below
-> +	 * is deliberately still delivered.
-> +	 */
-> +	if (hpd_irq && retimer_state_unchanged)
-> +		return;
-
-[Severity: Medium]
-Can this consumer-side retimer cache go out of sync with UCSI or skip
-chained mux notifications?
-
-The ucsi and altmode auxiliary devices in pmic_glink share connector
-fwnodes, so UCSI altmodes bind to the same typec_retimer.  If UCSI calls
-typec_altmode_set_retimer() with TYPEC_STATE_SAFE, this cache stays
-valid and skips typec_retimer_set() on later HPD IRQs.
-
-Returning early also bypasses retimer->typec_mux forwarding for chained
-PHYs like phy-qcom-qmp-combo, where qmp_combo_typec_mux_set() can defer
-a mode switch while returning 0 (for example when qmp->dp_powered_on is
-set).
-
-Caching the programmed hardware state inside the retimer driver (such as
-ps883x_configure(), matching nb7vpq904m and ptn36502) would avoid
-cross-consumer desync while preserving downstream mux forwarding.
-
+> @@ -1510,10 +1513,62 @@ static int msm_dp_pm_runtime_resume(struct device=
+ *dev)
+>  	return 0;
+>  }
 > =20
->  	ret =3D typec_retimer_set(port->typec_retimer, &port->retimer_state);
-> -	if (ret)
-> +	if (ret) {
-> +		/* A failed write may have left the retimer only partly configured. */
-> +		port->retimer_dp_valid =3D false;
->  		dev_err(altmode->dev, "failed to setup retimer to DP: %d\n", ret);
-> +	} else {
-> +		port->retimer_dp_valid =3D true;
-> +		port->retimer_dp_mode =3D mode;
-> +		port->retimer_dp_hpd_state =3D hpd_state;
-> +		port->retimer_dp_orientation =3D port->orientation;
+> +static int msm_dp_pm_suspend(struct device *dev)
+> +{
+> +	struct msm_dp_display_private *dp =3D dev_get_dp_display_private(dev);
+> +	struct msm_dp *msm_dp_display =3D &dp->msm_dp_display;
+> +	bool mst_active;
+> +
+> +	scoped_guard(mutex, &dp->plugged_lock)
+> +		mst_active =3D msm_dp_display->mst_active;
+> +
+> +	if (mst_active) {
+> +		msm_dp_mst_suspend(msm_dp_display);
+
+[Severity: High]
+Can msm_dp_pm_suspend() dereference a NULL dp_display->msm_dp_mst if the DRM
+component is unbound while an MST sink is connected?
+
+When msm_dpu or a sibling component is unbound, dpu_kms_destroy() ->
+msm_dp_mst_unregister() -> msm_dp_mst_mgr_destroy() destroys and frees
+msm_dp_mst and sets dp_display->msm_dp_mst =3D NULL without clearing
+mst_active, and msm_dp_display_unbind() clears dp->drm_dev =3D NULL while t=
+he
+msm-dp-display platform device remains bound with msm_dp_pm_ops active.
+
+On the next system suspend, msm_dp_mst_suspend() passes &mst->mst_mgr (NULL)
+to drm_dp_mst_topology_mgr_suspend(), causing a NULL pointer dereference in
+mutex_lock(&mgr->lock).  msm_dp_pm_resume() hits the same NULL dereference =
+in
+msm_dp_mst_resume(), and its error path would also pass a NULL dp->drm_dev =
+to
+drm_kms_helper_hotplug_event().
+
+> +
+> +		scoped_guard(mutex, &dp->plugged_lock) {
+> +			if (!drm_WARN_ON(dp->drm_dev, msm_dp_display->link_ready))
+> +				msm_dp_display_host_phy_exit(dp);
+> +		}
 > +	}
+> +
+> +	return pm_runtime_force_suspend(dev);
+> +}
 
 [Severity: Medium]
-Does reading port->orientation directly race with incoming RPMSG
-notifications?
+Can an out-of-band Type-C hotplug event race across the dp->plugged_lock
+drop here and in msm_dp_pm_resume()?
 
-pmic_glink_altmode_worker() passes mode, hpd_state, and hpd_irq by
-value, but pmic_glink_altmode_enable_dp() re-reads port->orientation
-after sleeping in typec_retimer_set() (and earlier in the mux/switch
-calls), while pmic_glink_altmode_sc8280xp_notify() overwrites it:
+drm_mode_config_helper_suspend() disables bridge->hpd_cb, but
+drm_bridge_connector_oob_hotplug_event() calls msm_dp_bridge_hpd_notify()
+directly without checking bridge->hpd_cb.  On Type-C platforms using
+qcom_pmic_typec and dp_altmode, neither driver has PM sleep callbacks, and
+runtime PM is still active before pm_runtime_force_suspend():
 
-CPU0                                CPU1
-pmic_glink_altmode_worker()
-  typec_switch_set(..., O1)
-  pmic_glink_altmode_enable_dp()
-    typec_retimer_set(...) [sleeps]
-                                    pmic_glink_rpmsg_callback()
-                                      pmic_glink_altmode_sc8280xp_notify()
-                                        alt_port->orientation =3D O2
-                                        queue_work(..., &alt_port->work)
-    retimer_dp_orientation =3D O2     <-- caches O2, retimer has O1
+CPU0 (system suspend)             CPU1 (Type-C OOB HPD)
+msm_dp_pm_suspend()
+  lock(&dp->plugged_lock)
+  mst_active =3D false
+  unlock(&dp->plugged_lock)
+                                  dp_altmode_status_update()
+                                    ...
+                                    msm_dp_hpd_plug_handle()
+                                      msm_dp_display_host_phy_init()
+                                      mst_active =3D true
+  pm_runtime_force_suspend()  <-- MST unsuspended, PHY still active
 
-If the second notification is a DP HPD IRQ with the same mode and
-hpd_state, the next worker run sees retimer_dp_orientation =3D=3D O2 and
-skips typec_retimer_set(), leaving the retimer on O1.  The same race can
-also skip typec_retimer_set() between typec_switch_set() and the check.
+Dropping dp->plugged_lock across msm_dp_mst_resume() and before
+msm_dp_display_host_phy_exit() in msm_dp_pm_resume() has the same window
+after pm_runtime_force_resume(), allowing a concurrent OOB replug to have i=
+ts
+newly attached sink torn down or its PHY exited while dp->plugged stays tru=
+e.
 
-Snapshotting orientation in pmic_glink_altmode_worker() and passing it
-by value to both typec_switch_set() and pmic_glink_altmode_enable_dp()
-would keep the cached orientation consistent with what was configured.
+> +
+> +static int msm_dp_pm_resume(struct device *dev)
+> +{
+> +	struct msm_dp_display_private *dp =3D dev_get_dp_display_private(dev);
+> +	struct msm_dp *msm_dp_display =3D &dp->msm_dp_display;
+> +	bool mst_active;
+> +	int ret;
+> +
+> +	ret =3D pm_runtime_force_resume(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	scoped_guard(mutex, &dp->plugged_lock) {
+> +		mst_active =3D msm_dp_display->mst_active;
+> +		if (mst_active)
+> +			msm_dp_display_host_phy_init(dp);
+> +	}
+> +
+> +	if (!mst_active || msm_dp_mst_resume(msm_dp_display) >=3D 0)
+> +		return 0;
+> +
+> +	drm_dbg_dp(dp->drm_dev, "Failed to resume MST topology\n");
+> +
+> +	msm_dp_hpd_unplug_handle(dp);
+> +
+> +	scoped_guard(mutex, &dp->plugged_lock)
+> +		msm_dp_display_host_phy_exit(dp);
+> +
+> +	drm_kms_helper_hotplug_event(dp->drm_dev);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+If msm_dp_mst_resume() fails while an MST hub or replacement SST monitor is
+still attached, does this teardown leave external displays permanently
+disconnected until physical replug?
+
+In msm/dp, only msm_dp_hpd_plug_handle() runs msm_dp_display_process_hpd_hi=
+gh()
+to read link caps, read SST EDID, and enable MST, and
+drm_bridge_connector_detect_ctx() does not invoke
+drm_bridge_connector_hpd_notify() for DisplayPort connectors with bridge_hpd
+set.  On Type-C platforms (pmic_glink_altmode with drm_aux_hpd_bridge),
+neither driver re-emits a plug event on resume when DP Alt Mode stayed acti=
+ve
+across sleep, and msm_dp_bridge_detect() returns disconnected whenever
+!priv->plugged && !msm_dp_aux_is_link_connected(priv->aux).
+
+On native DP, once drm_kms_helper_poll_enable() re-enables HPD during
+dpm_complete(), msm_dp_bridge_detect() can also race ahead of
+msm_dp_display_irq_thread() and set priv->plugged =3D true without enabling
+MST, causing msm_dp_hpd_plug_handle() to return early and each subsequent
+detect call to leak a runtime PM reference.
+
+> +
+>  static const struct dev_pm_ops msm_dp_pm_ops =3D {
+>  	SET_RUNTIME_PM_OPS(msm_dp_pm_runtime_suspend, msm_dp_pm_runtime_resume,=
+ NULL)
+> -	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+> -				pm_runtime_force_resume)
+> +	SET_SYSTEM_SLEEP_PM_OPS(msm_dp_pm_suspend, msm_dp_pm_resume)
+>  };
+
+[Severity: Low]
+Will msm_dp_pm_suspend() and msm_dp_pm_resume() trigger -Wunused-function
+warnings when CONFIG_PM=3Dy and CONFIG_PM_SLEEP=3Dn?
+
+DRM_MSM depends on PM rather than PM_SLEEP, and SET_SYSTEM_SLEEP_PM_OPS()
+expands to nothing when CONFIG_PM_SLEEP is disabled, breaking the build und=
+er
+CONFIG_WERROR=3Dy.  Using SYSTEM_SLEEP_PM_OPS() alongside RUNTIME_PM_OPS() =
+and
+assigning .pm =3D pm_ptr(&msm_dp_pm_ops) on msm_dp_display_driver fixes the
+build and lets the compiler drop the unused sleep callbacks cleanly.
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp=
+/dp_mst_drm.c
+> index a551602a8b728..99516ae6e6456 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
+[ ... ]
+> +int msm_dp_mst_resume(struct msm_dp *dp_display)
+> +{
+> +	struct msm_dp_mst *mst =3D dp_display->msm_dp_mst;
+> +
+> +	return drm_dp_mst_topology_mgr_resume(&mst->mst_mgr, true);
+> +}
+
+[Severity: Medium]
+Does passing sync =3D true here stall system resume for 50 ms on every MST
+sideband transaction?
+
+msm_kms_pm_prepare() -> drm_mode_config_helper_suspend() disables HPD IRQs
+and clears bridge->hpd_cb, and they are not re-enabled until
+msm_kms_pm_complete() -> drm_mode_config_helper_resume() runs after
+msm_dp_pm_resume().  While flush_work(&mgr->work) blocks synchronously insi=
+de
+dpm_resume(), no IRQ_HPD event can wake mgr->tx_waitq, so every sideband
+request in drm_dp_mst_wait_tx_reply() sleeps for the full 50 ms timeout
+before falling back to msm_dp_mst_poll_hpd_irq(), adding hundreds of
+milliseconds of synchronous resume latency per active MST controller.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-msm-dp-mst=
--v10-0-22c4606f51ac@oss.qualcomm.com?part=3D29
+-v10-0-22c4606f51ac@oss.qualcomm.com?part=3D30
