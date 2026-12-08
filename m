@@ -2,88 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D16A606A32F
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 12:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8D3606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 12:43:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/6d/BD9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdMS8suc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE4CC10FA37;
-	Tue,  8 Dec 2026 12:42:22 +0000 (UTC)
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com
- [209.85.218.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7612010E706
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 12:42:07 +0000 (UTC)
-Received: by mail-ej1-f53.google.com with SMTP id
- a640c23a62f3a-c527383d51eso133882566b.0
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 04:42:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796733726; x=1797338526; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=UTWj6XFP9mjOuyS06F5IXi53TyAmQSBkpodGbfD1JWA=;
- b=q/6d/BD9YELqjLRlzYnwfzTd8nfdrSON9oxsGFBuLTHIjJNsgAbDgmaq2nfbitGANc
- R/3Wr0Wq815hV5ctqUCxgjomeTPIQlJ7kDt9tS8eqC/zq1VBJeMi1CAwCSq8Cdhu70Eh
- kIM/7BNhAWAyUq0yh+Qu5Fg5DicWtpsA1WgBWYmMXcZKG8EX73z0L7w512SMMxa26LVj
- 1HX5eueKh1eWcJaj3oNzWK1BN1n6yTgkPw+KkAIT3Bqn4c49jOKy4w8TF+6XXJBFPJ9+
- KGtVygJI2MVOUIJkhYRABsutFSFCtUb62OPPPFR6QmCGdkerPz/V8iBWHnNmvN8ayo9O
- z/pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796733726; x=1797338526;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=UTWj6XFP9mjOuyS06F5IXi53TyAmQSBkpodGbfD1JWA=;
- b=SNPntfuGK3QyoFBUg2as7rj/0dv/DlEPwikXsgnuf6Sl+vixAthSJqcoFRZfu4wUCj
- OzOd41088m4QxqEsH7+JAMcF7LEbx9LEhSn/ZL2gnNDqqDxmwUJFzLo6THq9KOlJ55OT
- nJV/b3NxO8jVpLcBIRCFGus0qq3/rdV03ue/MDETQp7HwBkiiHG4fC7Ld08K0b5gMAR5
- XUwah5Ji9jTGoSEItPih8aMBk0/9gdmeROx9f9i/kicIMoJHZfb/O7uWIEefn2jUiuad
- 3KRp9dnIfg1n6NXPe8Oa3wr4H7sSZFCyIrUuOaAtgWvIwQ5ihaQbE90hhKz4P3yZL6wP
- FBcg==
-X-Gm-Message-State: APuU4Z+3XOELSspXNsgGaiZ8CKbs4uP5Y9qLSdN144pJjobraW04Q6cU
- BhX44VtNGXmlnWYMJxeUR2VTzFuAviCmnJ+zlz0hk3lqFYrPQjB6Fzqf
-X-Gm-Gg: AZFdTZcDZZ3cSjIF/lXyQ8iVGdmlLIjss7t8RANlEZvGAEe4zMZ/h1jLaWV0LotZUjE
- HWAPMBYtdu5qzrN1Mm31LQukPH8oI43djZZNCXcwMHKin/8hTOcXU9iiBiZtah1fBmKmKm+QcXv
- cBKJYzqkMD4T84PcMQRG+qoOYXM0KrKSrQB0QSjU4KKEZ0qRI+Z08dE/LnCmuJEV7yKeWGpnq3U
- QZ395aBl2YvX2YHgDFRFUjvnMp5dJtwdeKGnzLs18goo6t2zxJ6yavpmnZKraE9M9vho/CPj/fT
- ninhTL9/iQQkzzH8/3HF/+0FRYxmQDMvFYMeqvEwGDkCySSoXhjAA3KF20f1j2n8xuMmN+2JP8Y
- prOLcg7fKe2VZ2wSmXRc8oxDTZPo1BPjDjdaTWJEjxr03jpGJUcyVrV1l1+pLkhfXNbor27aa9+
- bUJ781DiXzm96sIQZ1bt/Ftc5lM5ftzZku+2LhwViIyr8hTmTq6IlodVckQ+VNusuNwDLTtPl0t
- fsKIVVc+FO6RIsYdsjLoaoMVOHtAzH5IBz+KjfnPgsRmGK3Rnh3pqUgkey6hAp2sqiabKxo7Cm3
- o7dXgfnj1S/KrF0s5qwsOA5ej34vGtbmb8jE7NGMYt/ZPMFoB93OwuPQRieWkRATBO6GdQW4+kX
- IIqs1Gh8GUQ==
-X-Received: by 2002:a17:907:944e:b0:c51:369a:4263 with SMTP id
- a640c23a62f3a-c5576f7b4f7mr185740766b.10.1796733725413; 
- Tue, 08 Dec 2026 04:42:05 -0800 (PST)
-Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.42.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 04:42:04 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Mikko Perttunen <mperttunen@nvidia.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v10 10/12] drm/tegra: rgb: Parameterize configuration based on
- bus flags
-Date: Tue,  8 Dec 2026 14:41:39 +0200
-Message-ID: <20261208124141.181932-11-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208124141.181932-1-clamor95@gmail.com>
-References: <20261208124141.181932-1-clamor95@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8CAAB10FA4F;
+	Tue,  8 Dec 2026 12:43:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF31E10FA4A
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 12:43:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E613443238;
+ Tue,  8 Dec 2026 12:43:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B501F00936;
+ Tue,  8 Dec 2026 12:43:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796733811;
+ bh=se/OvXPeEOmKKbSZwTP77l9U8PDcn0CBq48y+wt5L2s=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=JdMS8suc1O/UhFSzv4pl6bUPNuf78lKWpGHYPeb2Npr5MORdcMAgvIL0yVKispyib
+ 3se0y2i8nuZK8OvFW/KR26UMreHmR9GVsgAEP15Y31UzAc85Kl2rPfyYi4JIDKSQ27
+ 5BkxudAkE8hsZHRv+UR17oUU4DQARAVNV5s8znIB8UoEI6oHn3FdhDDxQC0Yn5ps9f
+ O0RyvreIWZo7ovjs8BIMI41vYsDBfjenh2DzWpEMv4oK6ZoRBlwwaIFwGNKwb2L6T3
+ gMe9xw3fX7HrO8EBJlYJmY9sviejp3JhQQi+1qvJXx65dB9UM7FUrSv/14aViaam7J
+ UaSq+FY+2aHsA==
+Message-ID: <sashiko-outbox-256492@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/bridge: dw-hdmi: set hdmi->i2c before
+ i2c_add_adapter()
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dri-devel@lists.freedesktop.org
+In-Reply-To: <83CA7BC8-2D34-4958-A67C-04254BF6D85D@stu.pku.edu.cn>
+References: <83CA7BC8-2D34-4958-A67C-04254BF6D85D@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 12:43:31 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,131 +49,104 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Parameterize configuration based on bus flags passed from the bridge or
-panel. The supported flags now include pixel clock polarity and display
-enable (DE) polarity. In addition, add bus-flag state checks and
-fallbacks if the next bridge does not provide any.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/bridge: dw-hdmi: hardirq UAF and NULL deref on I2C add
+  failure
+- [Medium] drm/bridge: dw-hdmi: missing release-acquire ordering
+  publishing hdmi->i2c
+--
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/gpu/drm/tegra/rgb.c | 49 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+commit bf38fa847f3706c2f27f0c783ac6cff1a9c78ae9
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-index d48d498068ac8..c6babfcf640ff 100644
---- a/drivers/gpu/drm/tegra/rgb.c
-+++ b/drivers/gpu/drm/tegra/rgb.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/media-bus-format.h>
- #include <linux/of.h>
- 
- #include <drm/drm_atomic_helper.h>
-@@ -106,6 +107,7 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	struct tegra_output *output = encoder_to_output(encoder);
- 	struct tegra_rgb *rgb = to_rgb(output);
- 	struct drm_connector_state *conn_state;
-+	struct drm_bridge_state *bridge_state;
- 	struct drm_crtc_state *crtc_state;
- 	struct drm_connector *connector;
- 	struct drm_display_mode *mode;
-@@ -117,12 +119,20 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
- 	mode = &crtc_state->adjusted_mode;
- 
-+	/* Get but flags from the bridge state. */
-+	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
-+	if (bridge_state)
-+		bus_flags = bridge_state->input_bus_cfg.flags;
-+	else
-+		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			    DRM_BUS_FLAG_DE_HIGH;
-+
- 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
- 
- 	value = DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
- 	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
- 
--	/* configure H- and V-sync signal polarities */
-+	/* configure H- and V-sync and pixel clock signal polarities */
- 	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
- 
- 	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
-@@ -135,8 +145,23 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	else
- 		value &= ~LVS_OUTPUT_POLARITY_LOW;
- 
-+	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
-+		value |= PIN_VALUE_BIT(PIN_LSC0);
-+	else
-+		value &= ~PIN_VALUE_BIT(PIN_LSC0);
-+
- 	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
- 
-+	/* configure DE signal polarities */
-+	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
-+
-+	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
-+		value |= PIN_VALUE_BIT(PIN_LSPI);
-+	else
-+		value &= ~PIN_VALUE_BIT(PIN_LSPI);
-+
-+	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
-+
- 	/* XXX: parameterize? */
- 	value = DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
- 		DISP_ORDER_RED_BLUE;
-@@ -163,10 +188,13 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *encoder,
- 			       struct drm_connector_state *conn_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
-+	struct drm_atomic_commit *state = conn_state->state;
- 	struct tegra_dc *dc = to_tegra_dc(conn_state->crtc);
- 	unsigned long pclk = crtc_state->mode.clock * 1000;
- 	struct tegra_rgb *rgb = to_rgb(output);
-+	struct drm_bridge_state *bridge_state;
- 	unsigned int div;
-+	u32 bus_flags;
- 	int err;
- 
- 	/*
-@@ -204,6 +232,25 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *encoder,
- 		return err;
- 	}
- 
-+	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
-+
-+	bus_flags = bridge_state->input_bus_cfg.flags;
-+	if (!bus_flags)
-+		/* Set safe default bus flags if bridge does not specify any */
-+		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			    DRM_BUS_FLAG_DE_HIGH;
-+
-+	/* Default to DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE if nothing is set */
-+	if (!(bus_flags & (DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			   DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE)))
-+		bus_flags |= DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
-+
-+	/* Default to DRM_BUS_FLAG_DE_HIGH if nothing is set */
-+	if (!(bus_flags & (DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_DE_LOW)))
-+		bus_flags |= DRM_BUS_FLAG_DE_HIGH;
-+
-+	bridge_state->input_bus_cfg.flags = bus_flags;
-+
- 	return err;
- }
- 
--- 
-2.53.0
+drm/bridge: dw-hdmi: set hdmi->i2c before i2c_add_adapter()
 
+This patch assigns hdmi->i2c before calling i2c_add_adapter() in
+dw_hdmi_i2c_adapter(), and clears hdmi->i2c on the error path if adapter
+registration fails.
+
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c b/drivers/gpu/drm/=
+bridge/synopsys/dw-hdmi.c
+> index d63cd7a9f243b..b2a2829b84a1c 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
+> @@ -526,15 +526,16 @@ static struct i2c_adapter *dw_hdmi_i2c_adapter(stru=
+ct dw_hdmi *hdmi)
+>  	strscpy(adap->name, "DesignWare HDMI", sizeof(adap->name));
+>  	i2c_set_adapdata(adap, hdmi);
+> =20
+> +	hdmi->i2c =3D i2c;
+
+[Severity: Medium]
+Can dw_hdmi_hardirq() observe hdmi->i2c before init_completion(&i2c->cmp)
+is visible on weakly-ordered architectures?
+
+dw_hdmi_probe() registers dw_hdmi_hardirq() with IRQF_SHARED before
+calling dw_hdmi_i2c_adapter().  Moving hdmi->i2c =3D i2c ahead of
+i2c_add_adapter() removes the barriers that previously separated
+init_completion(&i2c->cmp) from publishing the pointer.
+
+If a shared or HPD interrupt runs during probe and dw_hdmi_i2c_irq() reads
+a non-zero HDMI_IH_I2CM_STAT0 (dw_hdmi_i2c_init() only clears and mutes
+bits 0..1, whereas dw_hdmi_i2c_irq() checks all bits), complete(&i2c->cmp)
+can see an uninitialized task_list and oops in hardirq context.  The
+unmarked concurrent store and loads of hdmi->i2c are also a data race.
+
+Publishing with smp_store_release(&hdmi->i2c, i2c) and pairing it with
+smp_load_acquire(&hdmi->i2c) in dw_hdmi_hardirq() (passing the loaded
+pointer to dw_hdmi_i2c_irq()) would order initialization and avoid the
+data race.
+
+> =20
+>  	ret =3D i2c_add_adapter(adap);
+>  	if (ret) {
+>  		dev_warn(hdmi->dev, "cannot add %s I2C adapter\n", adap->name);
+> +		hdmi->i2c =3D NULL;
+>  		devm_kfree(hdmi->dev, i2c);
+>  		return ERR_PTR(ret);
+>  	}
+
+[Severity: Medium]
+Can freeing i2c here without synchronizing against dw_hdmi_hardirq() cause
+a use-after-free or NULL pointer dereference in hardirq context?
+
+i2c_register_adapter() exposes the adapter before device_add() and
+i2c_setup_smbus_alert() can fail, so a concurrent dw_hdmi_i2c_xfer() can
+start a hardware transfer and leave a pending bit in HDMI_IH_I2CM_STAT0
+before i2c_add_adapter() returns an error:
+
+CPU0                            CPU1 (<hardirq>)
+dw_hdmi_i2c_adapter()
+  hdmi->i2c =3D i2c
+  i2c_add_adapter(adap) -> err
+                                dw_hdmi_hardirq()
+                                  if (hdmi->i2c)
+                                    dw_hdmi_i2c_irq(hdmi)
+                                      i2c =3D hdmi->i2c
+  hdmi->i2c =3D NULL
+  devm_kfree(hdmi->dev, i2c)
+                                      i2c->stat =3D stat;  <-- use-after-fr=
+ee
+                                      complete(&i2c->cmp);
+
+In addition, if hdmi->i2c =3D NULL runs between the if (hdmi->i2c) check in
+dw_hdmi_hardirq() and the second load of hdmi->i2c in dw_hdmi_i2c_irq(),
+dw_hdmi_i2c_irq() dereferences NULL.
+
+Clearing hdmi->i2c with WRITE_ONCE(), calling synchronize_irq() before
+devm_kfree(), and passing the single loaded pointer from dw_hdmi_hardirq()
+into dw_hdmi_i2c_irq() would prevent both crashes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/83CA7BC8-2D34-4958-=
+A67C-04254BF6D85D@stu.pku.edu.cn?part=3D1
