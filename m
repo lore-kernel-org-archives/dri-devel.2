@@ -2,98 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EAB606A684
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AB9606A685
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 11:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PIPF88Oj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kAv1BC2e
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fTm1VWfW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GjuNs9NB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B94E910F988;
-	Tue,  8 Dec 2026 11:07:35 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C7E210F986
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:07:24 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by gabe.freedesktop.org (Postfix) with ESMTP id C4FA410F97C;
+	Tue,  8 Dec 2026 11:07:41 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B7FD10F97C
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 11:07:29 +0000 (UTC)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B88G18R226119
- for <dri-devel@lists.freedesktop.org>; Tue, 8 Dec 2026 11:07:23 GMT
+ 6B8A7Nck1189270
+ for <dri-devel@lists.freedesktop.org>; Tue, 8 Dec 2026 11:07:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- qJc9Znn4G8x+Zoi7aNRKBndnFMBRWJ1aN9587mIEFoM=; b=PIPF88OjnwUNGqNF
- Blu7gfBehpdO5QIRXWYPQNQPWh1IYP3xXpX73aVrcWQuzCUhmgkxW7+oAwOem8qe
- zm+VO+LhsrdKMQe6wPS4WZGKLkKnDrsD5h1SEGHiyTuobhG8CxnHTPS6v1u1xEfh
- 3O4xhtFyRsamovt9pJbT+ZNYG9lDFboBZUXQeLufIRKgRlM1tIOSnnTHkh1xygeR
- 8uzgMechPG2XRNNhifK0G1wTUZ8hR8HTz68AbUUm4J3dJ2TzFLu4O1r/9fXxBqV5
- Qt2yDCtYHz3Gn6cGXihewmiCzhAPldfpNOjMd1priQbJ8Y0YxYGJI1RXPCwONSse
- WbVfyg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7ygjys-1
+ xWeeAvzEiI0dYWT4+SCAfXAQrLpXAohPi4IigJ2qBH8=; b=fTm1VWfW94FZNpq7
+ 5aQoN/QBg+1+GRT/Q+iNBdF5Q8JyN1ohkXvtFMyzfpdbsu+cBiRXcRq5cOtLqy1Y
+ NYiEo7XA/6ZmygLN34/pjmjLLV+9oJ78E3+WqIbooiCfFjWKhrnZ1reB1NMpBuLS
+ QyFdhPiQ8NCgLl8Bim5c3s6L4J6w5kmqmAxxXrMk7WUhEUkO6hfDrGPfbHDjMa4n
+ VIKUgz6PlQw5FWN1Kqb5/bkLLewue6/l3LaTB/spoBDIW9+KRrzY4EpThCdDtlKK
+ 95L5+leEhgB/Z4vSuJfMvHTuyXue/4qNjlyMolshuM3Ez7Ar740TXIHJyNWsO4Q7
+ okKwBw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jebea99q3-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:07:23 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94961511b61so734277585a.3
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 03:07:23 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 11:07:29 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-93f5844e383so735693685a.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 03:07:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796728042; x=1797332842;
+ d=oss.qualcomm.com; s=google; t=1796728047; x=1797332847;
  darn=lists.freedesktop.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qJc9Znn4G8x+Zoi7aNRKBndnFMBRWJ1aN9587mIEFoM=;
- b=kAv1BC2ehsCBDpUQZMxn6HeWW3cM4vHDVDzbo6+Xxg0hFIv+WoKduVLgZbinZ9pJnV
- 1kkQ3QyWw0fuEqew/sbshBnLaEoKQhRK5ZDkIfmZG8U3QHvS86ygcEfdoVQv0fYbY8l8
- 01ee5ApJ/+GvLuzYyN3HjNtDhdt4LmvrE0NwfIClaBKZ6siM6KcmdXELTbj+m1TfPI1u
- m1KspYDwwdf+k3Phd5VCAnwXyYBtPJaUROMvtkjPAqoGKlFdvKksZRfr+1RsI5IOBdQ4
- /o+K1MCZ03vuTD9l3YCkWWvKjQmm7K32wTYFXHoblmCm8oMnw4v1o1wsMnqwDKnqn4x4
- 35uA==
+ bh=xWeeAvzEiI0dYWT4+SCAfXAQrLpXAohPi4IigJ2qBH8=;
+ b=GjuNs9NBkKs6pNUmUSID4pFdTXkxGC8C0pPFnZYtvBs/9MdvVUDUtjyN8UwxM6LDUt
+ uby57kgeOJEpC9dCY1lSTsShhWZp7SGWIwXNLCtY6vpNC5R6PHTvobIhY4bJPlw1Ecyb
+ iIki2SMIrO2VX50KQr+9T36X74jbzc9pQymbIUarfdDvSm+H8fkG1Cx32rAlQtUdY4QC
+ Qoj4jMo1tp5gJvF3yCKknIoSeNBC+lMc03GSqdEFFkd/uJRL6i5glWCWQV9kP08q46ih
+ Tbqiwp6cNeNEd825dZOzaSyMnuga5rH+N9k3LBw5wLw5jcLnjSbPyh02rNEfBUsJ4tv+
+ mUGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796728042; x=1797332842;
+ d=1e100.net; s=20260707; t=1796728047; x=1797332847;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=qJc9Znn4G8x+Zoi7aNRKBndnFMBRWJ1aN9587mIEFoM=;
- b=J/39j2zFBugfXBZx6l5tqEZflf2rT782AR/GnIQyCoyWjSK9j5oLUtYkWH6KZza5gd
- 7Ow72/aBRFvkueLKmE8Errmzq29sVn0hWZGsli+TvhdKaCJHnhyWMyJZOlbYVgesH4dI
- MYJ/S8OaSrp6+8Yq6F0DsiEl0jpStZejEiamlYxxhru15EKLHw0N4x2HN4SxTw0PSX4w
- mORC7KM5f/RtfF+bsVeI6Ki4qzXMnEkoCh4dwVkERL6mmPCbIP6+92GNG01Z5oS3PpEB
- QJxU32bhruVklYCnWX+fyfz+7G/xFB4hYWL7KzT4QraOoG0Ic9+Smy/5jg00H/YDGyba
- gljw==
+ bh=xWeeAvzEiI0dYWT4+SCAfXAQrLpXAohPi4IigJ2qBH8=;
+ b=ULyCPnTZa1DnuLkFPcS6dVmENLhDgChol6i5HzIOcLw5dhNZjBJ7yJOedXO7sOvliR
+ a1TnV14CivEEzD2mPVZ2g80roM/lznHWxIte9CwZsv0Gk56Ewcb8h6D8Mcs7Fec7qODo
+ +AbOdWUaq4kqvsdKwlv/OmevQtlyJmh5kpe47Nh3GQ4QeIyFzwGavD8tc3RN2agJ27a0
+ C7lCLRFo7RXQ5WuKqoPBj/IWB1YO9UM37RrgeaxoLlWO7TCzPZYm0YNAbAE9hNI3QtPv
+ /9RBzZW4yXSxkjOlEw07F6R9RefadQRBQIfItWajbgXJdXxAG1UEUcDBAzLT8r61l8wM
+ Gcgw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG9rObZTRBstryCDBk62DakGgmhfyoKH7WrwDuvhx10rzG+VPWo+1YI7ZaZFIeQWNyUntin5wuIJj4=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/ttGifd8Zs0ulV502I7pGXFcCFYGqc8kiMcP+JtuwlnpPnIxgq
- Fza8qQN4rGSXKh9a/LAw+RLA4p6QfpuZzq4jr8Um/HmO4aMKH4cJ8CZYVvO6x1Jr0plpq3mV//O
- e4eOuzJaQzrLJJJSHFSiRPSu1w02CLg+PDu8vgB3U58y9Ock0vXz9jW6+DXzaF9BoUzC8AXg=
-X-Gm-Gg: AZFdTZf0sU3iChns3IUvj09ZEq0OIuNsvJMuSdmztTCtl/XJr0mn5d0YYkJcbCXwG39
- RJg1klrL02TpxO0RNTLs4OgSsEI7eO0SPH7cXiDoo8J6k3ugGzGAZ/SJV6MKraXVs1pM/OrSQFl
- o2N880PX3YRqwismLGT6RFvLZ6dQ9qP13hwcVlidhYFmemAjQBxaNeV0i6ZIKXLrCaNOUjOZzZ0
- HNUSa9VlN9+mq4Ag5mku5YbEaG0W3yqati83q65qa4uQmx8PO1P3LNgJuJT0nj6g3Xlsuqt4zry
- +akFa7Iw+/60Hc3kjS6p8SHhVZTdgNHpUx7gyd18i32/JcFwpsqjB6In52hgHpzvbYT3VL7Hyy2
- zTXKakhU2BW6KWlZqe7b4i1Ei6/yUuKaann+ANvex7NvoDaAnFyHajH4Shz2SFsP/SpNuZtYpaA
- L7R7nlPSnjLMg0iSFczfUgcpUI41iYPJanvkbr
-X-Received: by 2002:a05:620a:4621:b0:949:648c:a5f2 with SMTP id
- af79cd13be357-94a82e068a4mr2035731785a.74.1796728042537; 
- Tue, 08 Dec 2026 03:07:22 -0800 (PST)
-X-Received: by 2002:a05:620a:4621:b0:949:648c:a5f2 with SMTP id
- af79cd13be357-94a82e068a4mr2035728185a.74.1796728042026; 
- Tue, 08 Dec 2026 03:07:22 -0800 (PST)
+ AL+hErHKQ9Iea6dAbIqMrUWdugKsmsYDErfyhNabYvIm+Z3W60YT0ltpOyQmURJq3FRs3AS0AdClNLoVYIY=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z90FE7wTxkd3aBThZ59yN8mBeOhLA2sC2h6yAtE4iwGmEtQMVoZ
+ i0vImDzYvlu/ikyqigJLy/vQOIE7WSLncBwzlTQ19Tby61AjeZ2A4IRRNbfFQw+5CYDKAbCGBZ3
+ HVg1bpjS01YYWZQZbXswlDf3Sh0xobL22n1zpgm7advUVWO7TMcyke48H1UUJrhIJA+ie6jc=
+X-Gm-Gg: AZFdTZfRe0rH4v/+vHdGXx8nLdDw/KW/wTwzg9W+Ub+V+lJWXNLgtFzfGln9Ks9tn+f
+ wVfP5QeYb++O1fdl9tUkP+NCFDlPDJZsscheqnSO/89/pCbqdc64mHHLS4Pe0BNhw+5dUWJUrci
+ WTzL7sevLYhJRAoBD7Db6HCdApYs3Be0vErw+owUPEh/r0q0XNttqQr07zu6lcd0cwlNVJpzgoa
+ nW4Lj9RH0gBAEbrdGOD1M+QVoD9uybCxW/i+erDEIPTnvPP7N2ZuJ2nXcGNUHgieiMZhL9BllCt
+ z6m7VtdcShl+8qRndnF26+aO40r2x/FJALGdJyMx/23BKsmhWuD2xeJdGeOHq9tBfmIVs+FFsBU
+ QfHHVpepl8SiOV56AcuoxG8wJwiqMEiJgDJiayI8PL23bCqgDBpnYxOOZdq/1ioBLAAWkholbla
+ D20gS7uic0SFyNsAJ7VLoh/0haD0t2+1m3d8PJ
+X-Received: by 2002:a05:620a:4104:b0:93e:6a4b:3ea6 with SMTP id
+ af79cd13be357-94a8279b6a6mr2071876985a.24.1796728047315; 
+ Tue, 08 Dec 2026 03:07:27 -0800 (PST)
+X-Received: by 2002:a05:620a:4104:b0:93e:6a4b:3ea6 with SMTP id
+ af79cd13be357-94a8279b6a6mr2071873785a.24.1796728046778; 
+ Tue, 08 Dec 2026 03:07:26 -0800 (PST)
 Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com.
  [129.46.232.65]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.07.17
+ af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.07.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 03:07:21 -0800 (PST)
+ Tue, 08 Dec 2026 03:07:26 -0800 (PST)
 From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 19:05:43 +0800
-Subject: [PATCH v10 19/31] drm/bridge_connector: suppress hotplug for
- IRQ_HPD without status changes
+Date: Tue, 08 Dec 2026 19:05:44 +0800
+Subject: [PATCH v10 20/31] drm/bridge_connector: avoid detect-based HPD
+ notifications for DisplayPort
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-msm-dp-mst-v10-19-22c4606f51ac@oss.qualcomm.com>
+Message-Id: <20261208-msm-dp-mst-v10-20-22c4606f51ac@oss.qualcomm.com>
 References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -106,38 +106,38 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=2989;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=1626;
  i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
- bh=eDLJtH1w6hz1gmXRkIP7n099kzuAoscS45FTpGZN+yE=;
- b=P1Xv9yfhKuUifq/MAJTQH0/MLatDLrvJ41daqFIPfj3OK64iqfYFZvQ238iHANTWfYVhxG3+T
- 3RDwvo56yl0A/4ufIAcgLD8L5myboLoEAkCHajQePaO3VrwxjttMyy4
+ bh=HJBJMFbxmaK84GQc2GjYqTBTu1O4XjsZ+qruyYOvmEQ=;
+ b=SdIKVRkT2VTtXkfiST6yuIO5KjZCGZSRbzTTRn1nUXXYk9wvu9SfOAxICd8CKRoYCmE/oAVFp
+ Qw7ApQdWnTDDE+xPT3vC7fjUXgSXctqDp8sQiM40njHy2sj0IZW2QpL
 X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
  pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX6qZVbakHyi/N
- /bozmlYnJGFyBpnOead9MMRFULfv9kpepTE/UNIsfS/pE0PPPpJJRLcXXqwIDgJExtCs0bCWSA9
- 8U8fPYdsG7ZSnPa8gjCm3wBS+Cm6oClXbIO/uhwqp4e4nEcGSZ/rBq3nnycLzeMIezRsjV0Rc1v
- fLio04CRKiy4LEw0h2GOVwQHsk1991vpvfAOE+YbtYS1+88Pb3KgLDlUGWhlJObqsqfS5A4N8O/
- p31GxvMUAkRC2rlk4xpQjHvS5GRbqX1Q97+r9WkK7vhPCT9g6Tx2Flu+1YUnl+iGAq8/lYJDaJD
- Ag4pLcU6VKX5FUFQwpyJ3owScbYiqbHhr+foZl4t1DlMkpv19AevDiS5BqRcGo5ROE7grpMyVAQ
- gb1Yv47lt0k9j4HKbHy3Lw4wMPflL6WHwjRgyOXnfJj9BVvP/j29pbz/75bQVXKidThEpwYbYpd
- GaZGK3dMcBzCr1eDzeg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX29X6jcv4ocxl
- fbotofVa7rKmoVwsYjO+agPQD5DFLa90sf0VXXZ1IysdutcE0EAksUcIQCYux3OyqZFq/Mtz6Eb
- yMMqvxw+5ifHb74fZVhigqQdV45Jj/g=
-X-Proofpoint-GUID: Z7mv0sDXSgHtmp49QZ_DaBSkL5Wyu-s8
-X-Proofpoint-ORIG-GUID: Z7mv0sDXSgHtmp49QZ_DaBSkL5Wyu-s8
-X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b17e4eb cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX/CYXfE9E6rRZ
+ aR1glNzstCdJuGeMfEyOx4iyQVZkpZqKbYKHteuMoXUuinzp784yQMIJjUJ6DbVC1nLF9hWV67g
+ l9zQDQh/qhn88/FqvysbShh/83TqtoRJa7C5ozgAYSbCxI+De/VEc5Gtfqmyh6Uzs1Qvm0oxQIq
+ XiQHbmN5Y+3u4bJFOd/x7bPXeG8ENEKF9nXDh17pKU46AUqjxLLA0SDwj8ZWlt5iawJlzzIcFA5
+ 8sT4O5SqG4mxZC8Yhk0olWGMkLGxmX/nnXEVxYtbbXmEkEK3FlzE6XLrIwseZuycj69gGOVxfpa
+ o6TiJpy+B1Lmb7O+QgPDEv9egOqvMLoKy0nJgO38MC7M5tswGzjlaB8SuVFJNEXlcE+3ORImgBC
+ nY7qT0Uy9STjsuvCT7jElZiGEHGlBdQrjb9/QkIzAI9GnN/+3qWOSIqJ4Ym0mgBRaeiKFQM/R8A
+ GZ/WF7mkpotFuaUqw2g==
+X-Authority-Analysis: v=2.4 cv=UePE26SN c=1 sm=1 tr=0 ts=6b17e4f1 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=XU51oE-CMt0mn-qX91oA:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=c5AeteMbgwRpADRefSEA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX77xqJCqBWuGZ
+ gXhI680FFBe0vpNh9Lo6F7XjFBt/dHZowKLdS7gG0S7C6OOsdOxLeSHs2Yy8Rfi0CsL4CTnFGpN
+ /jtkA/vxQg1fdT8TBUuU+7s3K9Ui9k0=
+X-Proofpoint-ORIG-GUID: R9JVPoQUL1vr8htWt5W7EcbpqYoAD03o
+X-Proofpoint-GUID: R9JVPoQUL1vr8htWt5W7EcbpqYoAD03o
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
- adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 adultscore=0 spamscore=0 malwarescore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 suspectscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080037
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -159,71 +159,41 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DP IRQ_HPD does not necessarily indicate a display connection change.
-It can also signal link status changes or pending MST messages, which
-need bridge-side handling but do not necessarily require userspace to
-reprobe the connector.
+When MST is active, the SST connector reports disconnected even though
+the physical DP link is still connected. drm_bridge_connector_detect()
+forwards this result to the bridge chain as an HPD notification.
 
-Currently, the HPD handler sends a hotplug event for every notification,
-without distinguishing ordinary HPD from IRQ_HPD. This causes IRQ_HPD
-notifications with no connection change to trigger unnecessary connector
-reprobes.
+On MSM DP, this notification invokes unplug handling and tears down the
+active link and MST topology while the cable is still plugged in.
 
-However, filtering out all IRQ_HPD notifications would also discard
-hotplug events for downstream display connection changes on a DP branch,
-where upstream HPD can remain asserted. The decision therefore needs to
-use the actual connector status after handling the notification, rather
-than the raw HPD status reported by the event.
+For DisplayPort connectors with an HPD source, stop notifying the bridge
+chain from the detect path. Plug, unplug and IRQ_HPD notifications remain
+handled through the existing HPD event path.
 
-Pass the event to the bridge chain first, then call the bridge .detect()
-callback to update connector->status. Fall back to the reported status
-when no .detect() callback is available. For IRQ_HPD, send a hotplug event
-only when the connector status changes, suppressing IRQ-only notifications
-while preserving notifications for downstream connection changes.
-
-Keep hotplug events unconditional for ordinary HPD notifications. An
-earlier detect may already have updated the connection status before
-subsequent plug handling reads the EDID, so a reprobe is still needed.
+Preserve detect-based notifications for other connector types and for
+DisplayPort connectors without an HPD source.
 
 Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index c3db2fcc829a..ae76cc17f407 100644
+index ae76cc17f407..ec2a332cdfdc 100644
 --- a/drivers/gpu/drm/display/drm_bridge_connector.c
 +++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -160,15 +160,25 @@ static void drm_bridge_connector_handle_hpd(struct drm_bridge_connector *drm_bri
- 					    enum drm_connector_dp_event event)
- {
- 	struct drm_connector *connector = &drm_bridge_connector->base;
-+	struct drm_bridge *detect = drm_bridge_connector->bridge_detect;
- 	struct drm_device *dev = connector->dev;
-+	enum drm_connector_status old_status, new_status;
-+	bool level_hpd;
-+	bool changed;
+@@ -315,7 +315,10 @@ static int drm_bridge_connector_detect_ctx(struct drm_connector *connector,
+ 				return ret;
+ 		}
  
--	mutex_lock(&dev->mode_config.mutex);
--	connector->status = status;
--	mutex_unlock(&dev->mode_config.mutex);
-+	level_hpd = event == DRM_CONNECTOR_NO_EXTRA_STATUS;
- 
- 	drm_bridge_connector_hpd_notify(connector, status, event);
- 
--	drm_kms_helper_connector_hotplug_event(connector);
-+	mutex_lock(&dev->mode_config.mutex);
-+	old_status = connector->status;
-+	new_status = detect ? detect->funcs->detect(detect, connector) : status;
-+	connector->status = new_status;
-+	changed = new_status != old_status;
-+	mutex_unlock(&dev->mode_config.mutex);
-+
-+	if (changed || level_hpd)
-+		drm_kms_helper_connector_hotplug_event(connector);
- }
- 
- static void drm_bridge_connector_hpd_cb(void *cb_data,
+-		drm_bridge_connector_hpd_notify(connector, status, DRM_CONNECTOR_NO_EXTRA_STATUS);
++		if (connector->connector_type != DRM_MODE_CONNECTOR_DisplayPort ||
++		    !bridge_connector->bridge_hpd)
++			drm_bridge_connector_hpd_notify(connector, status,
++							DRM_CONNECTOR_NO_EXTRA_STATUS);
+ 	} else {
+ 		switch (connector->connector_type) {
+ 		case DRM_MODE_CONNECTOR_DPI:
 
 -- 
 2.43.0
