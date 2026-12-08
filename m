@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3CD606A334
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2ECF606A31D
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 16:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nddWVuQa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0mKGAmq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47E7010E79A;
-	Tue,  8 Dec 2026 16:00:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E58110FC7F;
+	Tue,  8 Dec 2026 16:00:35 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8019710E79A
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:00:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8834D10FC7F
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 16:00:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BED3161B2A;
- Tue,  8 Dec 2026 16:00:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655521F0092B;
- Tue,  8 Dec 2026 16:00:01 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0B4D161B2A;
+ Tue,  8 Dec 2026 16:00:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66151F0092B;
+ Tue,  8 Dec 2026 16:00:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796745601;
- bh=WlCFop7KNSCXnSuM/RXVvURoUhAxMSl6M5Hbphy6mYc=;
+ s=k20260515; t=1796745627;
+ bh=7tMMHYtec4BmAP2mYV0JnyQCtVg8hORP0s6cCe6/Za4=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nddWVuQangMRz7iaJjoapRsH4mbeYEXFqPCCLKoqppIQLHoa85co3PMd5ik883jFy
- rx+D7CDfCQEyhMZVm5V/bOHAValTbxy8NA/C+e0VJdJ1e51j5iSMzx4ATY8w/5rpv7
- sYHZqLlKxLvCJL8LT5Ak9ctv8EtSU511yguwOTQnZ5QY0D8niSCECX291cqlZLiaNx
- rd1chVGQqtUWY6oiJSKtogO3qCpsNj0yDIkWNmQgNsgjrd+B7owDN2nwWOXW3xoeuA
- tmgy63iimjHAiHnkVzh6VjbE3P8fHIrtNfN2MPd0L/YspKB7NSzYnj4OlHFygJpxnD
- sY+MNoevbb9mQ==
-Message-ID: <sashiko-outbox-256971@kernel.org>
+ b=Y0mKGAmqc/H5aQfl7xytgPJ6esvm3gZ4txnlqljsUElkwJw28IMJpZyUaGmwRc/47
+ Hrm6mZJT4BMka81ad0wP8K0vBkBtr1UEroK0sLROmNznwikoEpjrnWMCrBl9znm6bd
+ NtD1xYsTlZ8m+zdbh278XpCg8s6NEAZ5UO1AXva/P0TYGJAUIZnQRzkdoDJnx85xp2
+ TnPodooekHoJsEePAEQ4/mSFL73hnpN5u2vKcbUqYfOg77dAxh+aFEv5XY4huD6QxW
+ xk+9TpVjOIvhsvv42uYmlAawWbQd28f4Fgy+Cja8zcOjUQfftQ44BhwNBz3FZ7RWUL
+ Ot7x8QxLWbzYw==
+Message-ID: <sashiko-outbox-256972@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/rockchip: avoid division by zero in the scaler
- factor helpers
+Subject: Re: [PATCH] drm/malidp: reject zero-sized source rectangle
 To: "Shirong Zhao" <shxzhaosr@163.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261205022053.19-1-shxzhaosr@163.com>
-References: <20261205022053.19-1-shxzhaosr@163.com>
+In-Reply-To: <20261206031343.60-1-shxzhaosr@163.com>
+References: <20261206031343.60-1-shxzhaosr@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:00:00 +0000
+Date: Tue, 08 Dec 2026 16:00:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,55 +51,89 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/rockchip: missing Fixes trailer for commit introducing
-  scl_cal_scale2()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/malidp: sub-pixel src size bypasses zero check in
+  malidp_de_plane_check()
+- [Low] drm/malidp: wrong Fixes trailer and inverted division
+  description
 --
 
-commit 0b8cd483d78c746232ce4b2dd8fe82f5f21a738c
+commit 43f1d4c23ae7fea7950cba2ba72771e75fa2299e
 Author: Shirong Zhao <shxzhaosr@163.com>
 
-> drm/rockchip: avoid division by zero in the scaler factor helpers
+> drm/malidp: reject zero-sized source rectangle
 >
-> scl_cal_scale2() is called unconditionally on the non-ext VOP path
-> (including when src =3D=3D dst) and scl_cal_scale() on the scale-up/-down
-> path, both dividing by (dst - 1) where dst is the plane destination
-> size.  Two reachable cases hit a zero divisor:
+> malidp_crtc_atomic_check() converts the source size to U32.32 and divides
+> the destination size by it:
 >
->  - dst =3D=3D 1 is a legal one-pixel destination, so (dst - 1) is 0.  This
->    is the extreme down-scale; saturate to 0xffff, the maximum 16-bit
->    factor, like vop2_scale_factor() does for dst < 2.
+>         h_upscale_factor =3D div_u64((u64)pstate->crtc_w << 32, pstate->s=
+rc_w);
+>         v_upscale_factor =3D div_u64((u64)pstate->crtc_h << 32, pstate->s=
+rc_h);
 >
->  - scl_cal_scale2() also runs when src =3D=3D dst.  The original formula =
-then
->    evaluates to 1 << 12, the fixed-point 1.0 factor for this register
->    (scl_vop_cal_scale() uses 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT as the
->    no-scale default).  Return that value explicitly so a 1x1 plane no
->    longer computes 0 / 0.
+> src_w/src_h come straight from the userspace atomic plane state.
+> malidp_de_plane_check() validates crtc_w/crtc_h but not src_w/src_h, and
+> drm_atomic_plane_check() only bounds the source rectangle from above, so a
+> DRM atomic commit with SRC_W or SRC_H set to 0 reaches this division and
+> raises a divide error.
 >
-> Note the VOP2 driver encodes 1:1 differently (scale factor 0 together
-> with a separate SCALE_NONE mode register), so its "return 0" for
-> src =3D=3D dst is not the value to use here; the non-ext VOP has no such =
-mode
-> register and represents 1:1 with 1 << 12.
+> Reject a zero source size in malidp_de_plane_check().
 >
-> Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+> Fixes: ad49f8602fe8 ("drm/arm: Add support for Mali Display Processors")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 
 [Severity: Low]
-This patch also fixes division by zero in scl_cal_scale2(), which was
-added separately from scl_cal_scale().  Should this also include:
+Should the Fixes tag point to 28ce675b7474 ("drm: mali-dp: Add plane
+upscaling support")?  ad49f8602fe8 ("drm/arm: Add support for Mali Display
+Processors") had no scaling division and already rejected zero source sizes.
 
-  Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Also, the description reverses the operands:
+malidp_crtc_atomic_check_scaling() converts the destination size
+(crtc_w/crtc_h) to 32.32 and divides by src_w/src_h.  The new comment
+similarly names malidp_crtc_atomic_check() instead of the scaling helper.
+
+> diff --git a/drivers/gpu/drm/arm/malidp_planes.c b/drivers/gpu/drm/arm/ma=
+lidp_planes.c
+> index 38db3d192773a..8673fa5bc91d9 100644
+> --- a/drivers/gpu/drm/arm/malidp_planes.c
+> +++ b/drivers/gpu/drm/arm/malidp_planes.c
+> @@ -542,6 +542,14 @@ static int malidp_de_plane_check(struct drm_plane *p=
+lane,
+>  	    (new_plane_state->crtc_h < mp->hwdev->min_line_size))
+>  		return -EINVAL;
+> =20
+> +	/*
+> +	 * malidp_crtc_atomic_check() divides crtc_w/crtc_h by src_w/src_h, so a
+> +	 * zero source rectangle would be a divide by zero.  The core only boun=
+ds
+> +	 * src_w/src_h from above.
+> +	 */
+> +	if (!new_plane_state->src_w || !new_plane_state->src_h)
+> +		return -EINVAL;
+
+[Severity: Medium]
+Can sub-pixel src_w/src_h values (1..0xffff) still slip past this check and
+program zero-sized dimensions into the hardware?
+
+src_w and src_h are 16.16 fixed-point values, and malidp_se_check_scaling()
+passes min_scale =3D 0 to drm_atomic_helper_check_plane_state().  When
+1 <=3D src_w <=3D crtc_w, malidp_crtc_atomic_check_scaling() overflows u32
+h_upscale_factor, and src_w >> 16 programs 0 into the layer and scaler size=
+s.
+
+Checking !(new_plane_state->src_w >> 16) || !(new_plane_state->src_h >> 16)
+(or checking against mp->hwdev->min_line_size) prevents both the divide by
+zero and the u32 overflow.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205022053.19-1=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206031343.60-1=
 -shxzhaosr@163.com?part=3D1
