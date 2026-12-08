@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF9A606A696
-	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F110606A33F
+	for <dri-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UNsWmjZZ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MbESjgdZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 052F810FB73;
-	Tue,  8 Dec 2026 15:23:07 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E5E1110E750
- for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:23:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1045C10E751;
+	Tue,  8 Dec 2026 15:23:10 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87C9C10E751
+ for <dri-devel@lists.freedesktop.org>; Tue,  8 Dec 2026 15:23:03 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 689CE4E4185F;
- Tue,  8 Dec 2026 15:22:59 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 173961A19CF;
+ Tue,  8 Dec 2026 15:23:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 3A7DD60259;
- Tue,  8 Dec 2026 15:22:59 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id DE90560259;
+ Tue,  8 Dec 2026 15:23:01 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A228A11EA0861; Tue, 08 Dec 2026 16:22:53 +0100 (CET)
+ with ESMTPSA id 7E50711EA0CBE; Tue, 08 Dec 2026 16:22:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796743378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding; bh=afHNj4YTqReB7y+ShCQU9SmEjTYIwiaXooxTbOam8kI=;
- b=UNsWmjZZJM5p6aRQqaPzHur5xu/swt4dAoLhs3x6ZVVvwX4wHScOL1Q5xkXKNn5UW68zqj
- KNQKDZS4kR427PU4Os4k7K3LkpeuQIGHvVlfFHg37gL5r5c9kI20D+Jdxhw5xhBVR/2AEw
- 9+iKQdqLxFOEink+FIrKExkhvHTUnq4zuPsSlQP9dZGVFmknw1Ifz94CBUpKDChQaRlW6W
- 2+fi3pMU93+EoSD7YDq/tedkdGrwIl3Mm1li5f9Yy23RiwItzwFr1Ypq2rZK9VPYgbekOq
- 2oHps1Al3VYv2asTJOwAE8ZN6nGfh8uzF+6qdc8ezpVHvgEabCzkn69IlQr6zw==
+ t=1796743379; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=7DPv7zPC+e++hx0TAfYCG1411e63Jl4upuUjODXaQJo=;
+ b=MbESjgdZuC9UIgkX5sibxJHzSlK6ff/ozrVDWJhm35hNxD1PUx0J+NlyNGqIoeJDMaDZlC
+ gJiLSBcFbus5VTr1C1NW/Ygc6CyfN1IHKGfkQ74L1GWpQBJGF8pbxapPzKeM5XSDVO/+Y2
+ llsxp6GdSt05ENf8aBcjSPVgtlFDI7c/7vuEwEv7F97R9v+pQAZCayUd5qkVmdpxwcb3Ta
+ Jstp2jgohBNaijhOgBLyw+qEwB9c68xGRN4h0v8hWdcpraYjdy/Z0vna2bqYpRxo5sa8Dd
+ QhHFU+jdESGUodfdmV2UIu1NmlyUM6nINuK+zFYyp0xl35V0RIBZoFB35v+udw==
 From: Kory Maincent <kory.maincent@bootlin.com>
-Subject: [PATCH v4 0/3] Add support for Saef SFTO340XC panel.
-Date: Tue, 08 Dec 2026 16:22:39 +0100
-Message-Id: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+Date: Tue, 08 Dec 2026 16:22:40 +0100
+Subject: [PATCH v4 1/3] dt-bindings: ili9881c: Add Saef SFTO340XC support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAMAgGGsC/23O0QrCIBSA4VcJrzP0qNvsqveICDe1CTVD11iMv
- Xu6CKJ2+R843zkTiiY4E9F+M6FgBhed71Lw7QY1reouBjudGgEBQShIbI3qH8Gco+0942RssIY
- ahBK1KHmF0t49GOvGxTyeUrcu9j48lxMDzdO3xkm1og0UE2wZYZrWUklZHGrv+6vrdo2/oewN8
- GUAXzMgG7bUqqAStIV/g32MggJZNVgygNNSmczAzx/zPL8AJHDkszwBAAA=
-X-Change-ID: 20250129-feature_sfto340xc-d2b25a5b5748
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-feature_sfto340xc-v4-1-f1d2d843788f@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+In-Reply-To: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -73,61 +71,27 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for Saef Technology Limited SFTO340XC LCD panel.
-Add alongside the number of lanes configuration in the ili9881c driver
-as the board on my desc use the panel with only two lanes.
+Document the compatible value for Saef SFTO340XC panels.
 
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 ---
-Changes in v4:
-- Renamed the delay variable
-- Add missing '\n'
-- Link to v3: https://patch.msgid.link/20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com
+ Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v3:
-- Remove the patch trying to fix panel-common binding as it was not the
-  right fix.
-- Read the number of lanes from the data-lanes property of the remote
-- Link to v2: https://lore.kernel.org/r/20250424-feature_sfto340xc-v2-0-ff7da6192df2@bootlin.com
+diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+index 616cf988efa1d..b28a990a4cb88 100644
+--- a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
++++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+@@ -24,6 +24,7 @@ properties:
+           - mingjun,mj070bi30ia2
+           - raspberrypi,dsi-5inch
+           - raspberrypi,dsi-7inch
++          - saef,sfto340xc
+           - startek,kd050hdfia020
+           - tdo,tl050hdv35
+           - waveshare,7.0-dsi-touch-a
 
-Changes in v2:
-- Add new patch trying to fix panel-common binding.
-- Read the data-lanes parameter from the port endpoint and use
-  drm_of_get_data_lanes_count instead of of_property_read_u32.
-- Link to v1: https://lore.kernel.org/r/20250408-feature_sfto340xc-v1-0-f303d1b9a996@bootlin.com
-
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Jessica Zhang <jesszhan0024@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: luca.ceresoli@bootlin.com
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-
----
-Kory Maincent (3):
-      dt-bindings: ili9881c: Add Saef SFTO340XC support
-      drm/panel: ilitek-ili9881c: Add support for two-lane configuration
-      drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD panel
-
- .../bindings/display/panel/ilitek,ili9881c.yaml    |   1 +
- drivers/gpu/drm/panel/panel-ilitek-ili9881c.c      | 259 ++++++++++++++++++++-
- 2 files changed, 256 insertions(+), 4 deletions(-)
----
-base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
-change-id: 20250129-feature_sfto340xc-d2b25a5b5748
-
-Best regards,
---  
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+-- 
+2.43.0
 
