@@ -2,55 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40AE606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 23:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A36E606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 23:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arpVmfv+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1798310E8D5;
-	Wed,  9 Dec 2026 23:16:08 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21D3B10ECFC
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 23:16:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFD0010E765;
+	Wed,  9 Dec 2026 23:21:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D0EF010E765
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6941660E45;
- Wed,  9 Dec 2026 23:16:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE1B1F0092B;
- Wed,  9 Dec 2026 23:16:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 75FE9436FC;
+ Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262431F0092B;
+ Wed,  9 Dec 2026 23:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796858161;
- bh=nLLXzf6U6iq6yE0451VNHbxVNSL3q4u/FUpdqGS5Z6k=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=arpVmfv+QE64mcRjgJwFd5NKzBWlWuV8t7jnzc0zZ6a9GgJWo5xVRI6wUQMm0tgcM
- 7g1E/TvbUNIhjzSuAahbGYcsM7vjWgG8pZAf2REsIAj45SC4khOyvfBr7vP/YjzIEZ
- pTV4o7AC+ufxJNnTOfqnSlkUHhwZvu+4kcguN8ENPOGsw20rXraSCwD0sy+g03k6W5
- l0VTRRhw+Z1G09j094q3oahP1mlb04470/Go0TdSg+q95caZ0mVjZqjnI7TS0+gkeq
- gZEYHOEceBJ5jeK1FchOIIqgmLXnPJpwNa1Jo+0kPvJAkrMSxNEDtnQtwoq9bVSVGe
- HXU+dVDw2XpEw==
-Message-ID: <sashiko-outbox-259860@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] video: aperture: hand off EFI earlycon on
- aperture ackquisition
-To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>,
- "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Javier
- Martinez Canillas" <javierm@redhat.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime
- Ripard" <mripard@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Peter Jones" <pjones@redhat.com>,
- "Helge Deller" <deller@gmx.de>, "Hans
- de Goede" <hansg@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-efi-earlycon-v2-3-9d66cd4e5d4e@yandex-team.ru>
-References: <20261210-efi-earlycon-v2-0-9d66cd4e5d4e@yandex-team.ru>
- <20261210-efi-earlycon-v2-3-9d66cd4e5d4e@yandex-team.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1796858456;
+ bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=oygBm6JaviqTcwLGfkXGOItARpV086/VvbRF1jeQvRrWxjItzy32ou4Rj/Q4YydVf
+ ZWAxZ+FzV5cEe3cWhnVfFf5VczGKA+6K4+KQ8ZF5KZioP7ErU1Q9T0MaMkOzo7inIX
+ Pjgw16eLfM6+5Se966RdMiIlezCWd+m9uCtn8AHR73hUCSyTSc971CJZFk6vA9tOPn
+ UrGVh6nqbJlGf6p1WynQtEPzxPyXuoadnWsV3fJW5peWJcpYWQzLir+oZrgLtkykwq
+ 6Dj760ps0afLmUiB85V4y9T5E2zU/zNBPRUZPelyehpvdFMu4e+4Nz6m2Si1H99CJw
+ fYdWOKIThkAsg==
+Date: Thu, 10 Dec 2026 00:20:52 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clement.legoffic@foss.st.com>, 
+ Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Akash Asthana <akashast@codeaurora.org>, 
+ Alain Volmat <alain.volmat@foss.st.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Antti Laakso <antti.laakso@linux.intel.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
+ Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+ Carlos Munoz <carlos@kenati.com>, 
+ Carlos Song <carlos.song@nxp.com>, Cedric Madianga <cedric.madianga@gmail.com>,
+ Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>, 
+ Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>, 
+ Gao Pan <pandy.gao@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev, 
+ Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+ Johan Hovold <johan@kernel.org>, 
+ Khalil Blaiech <kblaiech@nvidia.com>, linux-arm-kernel@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+ Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>, 
+ Roja Rani Yarubandi <rojay@codeaurora.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Shyam Sundar S K <shyam-sundar.s-k@amd.com>, 
+ Siemens Networks <michael.lawnick.ext@nsn.com>,
+ Suneel Garapati <sgarapati@marvell.com>, 
+ Vadim Pasternak <vadimp@mellanox.com>,
+ Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
+ drivers
+Message-ID: <axniCDnkOnPp2RCj@zenone.zhora.eu>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:15:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,155 +89,36 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] efi: earlycon: CONFIG_EFI_EARLYCON does not select
-  APERTURE_HELPERS
-- [Medium] video: aperture helpers unconditionally unregister EFI
-  earlycon
-- [Medium] video: devm_aperture_acquire_for_platform_device() drops
-  earlycon on defer
---
+Hi Lee,
 
-commit 47f8be1a3372f6c828f6bf651b0eddf2ae6f9e68
-Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
+meanwhile...
 
-video: aperture: hand off EFI earlycon on aperture ackquisition
+> Lee Jones (9):
+>   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+>     lpi2c_imx_dma_xfer()
+>   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
 
-This commit adds an opt-in handoff option to the EFI earlycon so that,
-when used with keep_bootcon, the early console is unregistered once a
-graphics driver acquires a framebuffer aperture or removes conflicting
-devices.
+... I pushed these first two patches to i2c/i2c-fixes while we
+sort out the reviews elsewhere.
 
-> diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/early=
-con.c
-> index 590578f149a6c..77c8acc2d68e8 100644
-> --- a/drivers/firmware/efi/earlycon.c
-> +++ b/drivers/firmware/efi/earlycon.c
-> @@ -14,15 +14,25 @@
-> =20
->  #include <asm/early_ioremap.h>
-> =20
-> -static const struct console *earlycon_console __initdata;
-> +static struct console *earlycon_console;
->  static const struct font_desc *font;
->  static u16 cur_line_y, max_line_y;
->  static u32 efi_x_array[1024];
->  static u32 efi_x, efi_y;
->  static u64 fb_base;
->  static bool fb_wb;
-> +static bool fb_handoff;
->  static void *efi_fb;
-> =20
-> +void efi_earlycon_unregister(void)
-> +{
-> +	if (!earlycon_console || !fb_handoff)
-> +		return;
-> +
-> +	if (console_is_registered(earlycon_console))
-> +		unregister_console(earlycon_console);
-> +}
+Thanks,
+Andi
 
-[Severity: High]
-Should CONFIG_EFI_EARLYCON select APERTURE_HELPERS so
-efi_earlycon_unregister() is called when no firmware framebuffer driver
-is built?
-
-All calls to efi_earlycon_unregister() live in drivers/video/aperture.c,
-which is only compiled under CONFIG_APERTURE_HELPERS.  Native DRM, fbdev,
-and VFIO drivers do not select it, so without a firmware framebuffer
-driver or VGA_CONSOLE the aperture helpers compile to empty stubs.
-
-When that happens, earlycon=3Defifb,handoff silently leaves EFI earlycon
-writing to the firmware framebuffer after a native GPU driver reprograms
-VRAM.  Adding "select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)"
-to config EFI_EARLYCON, matching CONFIG_VGA_CONSOLE, avoids this.
-
-[ ... ]
-
-> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-> index 2b5a1e666e9b2..249b037562103 100644
-> --- a/drivers/video/aperture.c
-> +++ b/drivers/video/aperture.c
-
-[ ... ]
-
-> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct=
- platform_device *pdev,
->  					      resource_size_t base,
->  					      resource_size_t size)
->  {
-> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_pl=
-atform_device);
-> +	int ret;
-> +
-> +	ret =3D devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_p=
-latform_device);
-> +	if (!ret)
-> +		efi_earlycon_unregister();
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can calling efi_earlycon_unregister() here permanently drop EFI earlycon
-if the caller's probe defers or fails?
-
-devm_aperture_acquire() registers devm_aperture_acquire_release() to roll
-back aperture ownership on probe failure, but efi_earlycon_unregister()
-cannot be undone.  For example, simplefb_probe() acquires the aperture
-before simplefb_clocks_get(), which can return -EPROBE_DEFER.
-
-If probe defers or fails, no graphics driver owns the display while EFI
-earlycon is already gone, silently dropping subsequent boot and error
-logs.
-
-> @@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t b=
-ase, resource_size_t size)
->  int aperture_remove_conflicting_devices(resource_size_t base, resource_s=
-ize_t size,
->  					const char *name)
->  {
-> +	efi_earlycon_unregister();
-> +
->  	/*
->  	 * If a driver asked to unregister a platform device registered by
->  	 * sysfb, then can be assumed that this is a driver for a display
-> @@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pc=
-i_dev *pdev, const char *na
->  	resource_size_t base, size;
->  	int bar, ret =3D 0;
-> =20
-> +	efi_earlycon_unregister();
-> +
->  	sysfb_disable(&pdev->dev);
-
-[Severity: Medium]
-Does calling efi_earlycon_unregister() unconditionally tear down EFI
-earlycon when an unrelated secondary GPU probes?
-
-Unlike sysfb_disable(&pdev->dev) and aperture_detach_devices(),
-efi_earlycon_unregister() runs without checking whether pdev owns the EFI
-framebuffer or whether any BAR overlaps fb_base.  The non-PCI helpers
-above likewise ignore their base and size arguments.
-
-On a multi-GPU system, probing a secondary PCI graphics driver will
-prematurely unregister EFI earlycon and drop boot console output before
-the primary display driver takes over.
-
-Passing the claimed range or device to efi_earlycon_unregister() and
-checking overlap with the EFI framebuffer would restrict handoff to
-conflicting apertures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-efi-earlyc=
-on-v2-0-9d66cd4e5d4e@yandex-team.ru?part=3D3
+>   i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+>     sh_mobile_xfer()
+>   i2c: stm32f7: Prevent duplicate execution of
+>     stm32f7_i2c_dma_callback()
+>   i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+>   i2c: usbio: Validate full reply length in split-read loop
+>   i2c: amd-mp2: Synchronise IRQ completion with command timeout
+>   i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+>   i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+>     octeon_i2c_set_clock()
