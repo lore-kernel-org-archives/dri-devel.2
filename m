@@ -2,73 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A75606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDC3606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsM+W5/C
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLJsLiya
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE52B10FFC6;
-	Wed,  9 Dec 2026 07:29:08 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A1A310FFC6
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:29:00 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bc0b273d2dso3468835e9.3
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 23:29:00 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EFBB10FFCD;
+	Wed,  9 Dec 2026 07:29:14 +0000 (UTC)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87BAF10FFCD
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:29:07 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-490d59c3f0aso291627f8f.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 23:29:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796801339; x=1797406139; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796801346; x=1797406146; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=myABQVGEScVMkowDyL/JJrl8P4HPIKG6F91+cGCux9U=;
- b=QsM+W5/CqcLcFmukWP1xhkVM17IG0BQcW9GYJGYCe7qFwrxrZYlR3wovikb8ewME9d
- LZt3QGSSPnneImp8JoyvqD9CLq0img0+XFT8t6nbI2haLs/QIbCe1IG3nxxHeXtV+gW6
- pKocwUdFlUf0/V1KxJTrWWVQwjEsBNsnDvRZ3Gv9Xa9KpCMXAj7AZkN9sUPBXxrYezei
- 9OPIBXflZqaeCEUtJEkY8ub91u8t8ZA/8fOU7iL9/7fIZ82+uj/cBxw11l+077GcqulR
- TTBKcgWLNxluPClgBk5dockLgdSCZDYKZtP9B6JQcMKi0S7pPfBMxhdDehm7PUIq55RN
- 03Fg==
+ bh=OzC+6v7FexK/eLc6YRwPxayblW+FQxhoLUJDvFVqrCw=;
+ b=DLJsLiyaqAU5GeDbSAT3H+pD0VRrLUTMpx4HKK/eixH+H9BsBYGIOGL0WbZJ5Cobh4
+ JgEZWzd7pfA37Rr1MYzxzw87+PQAk4OYyfILQGSRz8rIaNEpZf6tU7kZNnJhIyBu+1HB
+ Y4TDVrFW1m+aKGrJLkr3/5twtiCkhDmYiTaqvyhAB2rhZcLC/kkjDdrhArNi0aqwKOa0
+ T3+jyhnPQy7ogl7SPqcR28IGR6zNW5qtAmGSxdT4TjSGwkDpkbdMjAW3fM5Ayhc0NNOZ
+ syfleRWbykB6s3c6SUglUKGWg5FAuaH8l70JirvpZNP3kFQKahYr/bl2IA4yo6ohdv13
+ 9NdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796801339; x=1797406139;
+ d=1e100.net; s=20260707; t=1796801346; x=1797406146;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=myABQVGEScVMkowDyL/JJrl8P4HPIKG6F91+cGCux9U=;
- b=Fpug9TBNsfauAiBWkiMwnSHQERXwM0m/5Y4/idYotALOFfSmlUG+uVW1BC18rvkhDE
- 4OhTZggYQ5j9yr1obIkqnf0D8Kd6YU/RP3MvYwVX8uIRsBC8ZVwGC5ixxfgjTXAIxpOA
- h3ZJhqo6rqHeg0r28E0nnZ4zFZu2F77CPhPQJiH9wt+ZoGBNs6zc5kMtsWacZHzfmvty
- zrclNMCrBg5SCa2DH+acitFANE68jf//bhQ4YBpC2S8KqkCt8p80iFkW+J0dQscNcetu
- 6tn0lvHEIyycfdZ0EQrjgzIuF+uH/MOkOgDzqwPhksRLuAHBI2OE22QrQYUbj1flPnTR
- nUgg==
-X-Gm-Message-State: APuU4Z/p8qjB3cc24mPPaGxDl2IYzIDXjJlj3LRYdHW1skf1bsvDcLn5
- ak3IBi+hdJ9WSXY/d+h32T0o6ZOa0en7sb5l423Xy7mXQxGPgiWkfAPa
-X-Gm-Gg: AZFdTZetzjw5k8nWRoiQg1XPuSoTOjLkqw649GjOrfigOi7DrWg2AL2HDGRSz9Mcah+
- 6niZIPenl22gidorNRjoIYjFINI4WNkge9CXjANPd2HX/smt1unMXYBRrbx5cECGFecauf0kftF
- YBCLnY6MN1IDy80QfF4gVFe/qo70hgZdYe1RKiiyteY6KvO5AyuWG7brm1h6tq67jCQTgRMEYtX
- j3xGri6mbzs7KBiwOJtbZcfUM4mxJx8um0COiZVw/GLRh2JBRzDU4gF/vvUzFf8m80gNxVjkDvn
- J0krB+5EnMQcZj62QCydSAQUx+uqt8b5rlM/2E07jhTiLLzMyjJBlXQgr/YZFmXXPEkMqtvsNOw
- W1rZvu7wtHWsLN8sPdRK+akRZoaTlP8rBy0dk/+qGOKAKK10V8AFYykzzEPBTrWMWLMI5vHkahG
- t4KL/y3iigL/r1WLaz61Mcza+mGv689n7qIV/o71tK88QfzIz0OXmae1YN0D+jgt9RXZSfq+9yq
- rFCWx3ZroYoSfdeUUp4UJPj2/WS0Vu97Lv4qCZhZOIUwHLy4gjsojQJSgEQO6vBjMAXn103eLmq
- ytqukVYSso8t8ExFidj7egYDUMJ6Co8bJy40W4w=
-X-Received: by 2002:a05:600c:3b86:b0:4a3:5a98:c279 with SMTP id
- 5b1f17b1804b1-4bc0ed408abmr39277375e9.8.1796801338691; 
- Tue, 08 Dec 2026 23:28:58 -0800 (PST)
+ bh=OzC+6v7FexK/eLc6YRwPxayblW+FQxhoLUJDvFVqrCw=;
+ b=kLVlrQo2V5DqDvbT7AOuaRDK2lwUJlXGBbi4CtCcHeFO9dKKsMc9NOjz7//0fcJ/Yd
+ we0Opw6U1LhKnBN3G+EeE0ikW0WSrxr2yRsswMYVJYX6lRQS/HpU5GOhx/hVHo/lHg7X
+ VCbFu/nZaUht+WHCyoUeUEXfVtpvAZDtzl23JZG/lBsD5TSub2z2AU0+76ROZgXK+aJM
+ YzkckTi+KMQIQmlwed6/3A8fGkSQa/wyK+PWuj8Bh0Ev3qFk0vPcYMTkHyDnVl8V1O2K
+ xWq49CAZq2gXZg3wVSyPh/+RMxzfGI+ujypU7AOAKPrcNoejC51dtTcZJ3/lxbjiloCi
+ hRgw==
+X-Gm-Message-State: AB4q+uEVuKXGijUqaA2SkxMFcznh49dVhlLJYrq4ygI6ehYUUyCeKccq
+ jrTpuPjDCylKm+EOWt42h3TzYXCmA4AkDlI+jDzvy2fOG7gCD/EJFSAT
+X-Gm-Gg: AZFdTZfLmtYzr9b7M3x+CBOMtxzr7Htc0gCfkj40ATZlZYh532z1cPTPWyNSG1K/yUJ
+ 6NBtFVL/dmOereHHeQlmCrKl5ymItFzMpy1UFX1R/ZrnqdTlzQtkT0jyiVYQh2XGRXGTgxKpW48
+ z8/2UWvDGWJXdqGJ9lb2T/aJat7hNSgwvq8Byt1LuJwLwMOr4inIuVeVVfYxkyMVYZ1Y/0Gg/gC
+ goNEt4PO4cHkXGQJt7nTtROOHtvtOEo4P6NuXqR8ZqUY1yH0SXD1FLo0Frl2PkAY0GZIJUoh32B
+ daO5865mKQUaWhgI4ZPfnViyazJeEhA+N8eAqB+s5ObrJaht49e608YDoiIELwzfYnR8nzjMeHD
+ PKe35OSR8T6MwMbHnepLvQzVBoEq/KuBuEvFRN6PU6rIhXEjwwqdS2EpLHdVm+uHFXD93bzK/dy
+ 9VBBtGWYDBSupjq0inlLn+O2hAcpTYJ3fd439c5gjsRLjgzi3aGCo28/4dIjiz3oPSG2JzrnASC
+ OI3h0wtUKSVR9GsIOWGAiC7qsQXV9HIGmTlDmA2vj342Ot/EhGwB9s0tF9I8KF3UA10OdGYsK+1
+ vBJF6Dhe3yQKwbphR32a8YIlbeMFY9XM+fSSww==
+X-Received: by 2002:a05:6000:454f:b0:4b7:6dcb:e90c with SMTP id
+ ffacd0b85a97d-4e04b4a34c2mr2124094f8f.17.1796801345719; 
+ Tue, 08 Dec 2026 23:29:05 -0800 (PST)
 Received: from [192.168.66.14] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e029006239sm4104600f8f.33.2026.12.08.23.28.51
+ ffacd0b85a97d-4e029006239sm4104600f8f.33.2026.12.08.23.28.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 23:28:58 -0800 (PST)
+ Tue, 08 Dec 2026 23:29:05 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Wed, 09 Dec 2026 08:28:35 +0100
-Subject: [PATCH RESEND v2 2/4] drm/vkms: precompute the gamma LUT for every
- channel value
+Date: Wed, 09 Dec 2026 08:28:36 +0100
+Subject: [PATCH RESEND v2 3/4] drm/vkms: add a KUnit test for the
+ precomputed LUT table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-lut-v2-2-38e1ed2ce47c@gmail.com>
+Message-Id: <20261209-lut-v2-3-38e1ed2ce47c@gmail.com>
 References: <20261209-lut-v2-0-38e1ed2ce47c@gmail.com>
 In-Reply-To: <20261209-lut-v2-0-38e1ed2ce47c@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -105,202 +105,103 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-apply_lut() interpolates every channel of every pixel: three calls to
-apply_lut_to_channel_value(), each computing a fixed-point LUT index and
-lerping the two neighbouring entries. In virtme-ng with two CPUs, that
-makes kms_plane@pixel-format-source-clamping take 78.9-83.8 s and
-kms_plane@pixel-format 160.1-167.8 s over ten runs.
+build_lut_table() turns a per-pixel interpolation into a table lookup, so
+a wrong entry changes the composed output with no other symptom.
 
-A channel value is a u16, so a channel has only 65536 possible inputs.
-Compute them once per LUT change into three tables of 65536 u16, in one
-allocation of 384 KiB, and let apply_lut() index them by the channel value
-itself; composing a pixel then costs three reads. The two subtests drop to
-4.87-4.90 s and 9.70-9.84 s.
+Compare every entry against apply_lut_to_channel_value() for the same
+channel and value, for a 4-entry uniform LUT whose channels differ and
+for the non-uniform sRGB LUT. The check stops at the first mismatch and
+prints its channel, value and both results.
 
-Entries come from the same apply_lut_to_channel_value(), so the composed
-output stays bit-identical to the per-pixel path.
-
-The tables are built in vkms_composer_worker(), outside the composer lock,
-on a frame with a CRC pending whose blob differs from the one they were
-built from. Holding a reference on that blob keeps its address from being
-recycled, so comparing pointers stays a valid identity test for contents
-that are immutable once published. They are allocated with kvmalloc() in
-vkms_crtc_init() and freed by a device action that also drops the blob
-reference - registered before the workqueue, so the workqueue is destroyed
-first.
-
-When there is no LUT the tables keep their previous contents; apply_lut()
-returns on the NULL y before indexing them.
-
-This patch depends on patch 1: it declares gamma_lut and clears
-lut_length when there is no LUT. Applied alone, this patch does not
-compile, and the rebuild check would build from a NULL y.
+The tables are built with apply_lut_to_channel_value(), so this proves the
+lookup matches the interpolation, not that the LUT arithmetic is right;
+vkms_color_srgb_inv_srgb() covers the latter.
 
 Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vkms/vkms_composer.c | 37 ++++++++++++++++++++++++++++++------
- drivers/gpu/drm/vkms/vkms_composer.h |  3 +++
- drivers/gpu/drm/vkms/vkms_crtc.c     | 24 +++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_drv.h      |  6 ++++++
- 4 files changed, 64 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_color_test.c | 54 ++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index c0c36768ee2e..6ef98984183d 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -198,21 +198,37 @@ VISIBLE_IF_KUNIT u16 apply_lut_to_channel_value(const struct vkms_color_lut *lut
- }
- EXPORT_SYMBOL_IF_KUNIT(apply_lut_to_channel_value);
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+index c3c61037cb71..b2151b92b278 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+@@ -86,6 +86,21 @@ static const struct vkms_color_lut test_linear_lut = {
+ 	.channel_value2index_ratio = 0xf000fll
+ };
  
-+/*
-+ * Precompute the LUT for every 16-bit channel value, so that composing a
-+ * pixel becomes one table lookup instead of an interpolation.
-+ */
-+VISIBLE_IF_KUNIT void build_lut_table(const struct vkms_color_lut *lut, u16 *lut_table)
++/* Channels differ, so a table built with the wrong channel does not match. */
++static struct drm_color_lut test_distinct_array[] = {
++	{ 0x0000, 0x0000, 0x0000, 0 },
++	{ 0x1000, 0x6000, 0xb000, 0 },
++	{ 0x2000, 0x4000, 0x9000, 0 },
++	{ 0xffff, 0xffff, 0xffff, 0 },
++};
++
++static const struct vkms_color_lut test_distinct_lut = {
++	.y = test_distinct_array,
++	.lut_length = ARRAY_SIZE(test_distinct_array),
++	/* drm_fixp_div(drm_int2fixp(lut_length - 1), drm_int2fixp(0xffff)) */
++	.channel_value2index_ratio = 0x30003ll
++};
++
+ static void vkms_color_test_get_uniform_lut_index(struct kunit *test)
+ {
+ 	s64 lut_index;
+@@ -381,6 +396,44 @@ static void vkms_color_ctm_3x4_bt709(struct kunit *test)
+ 	KUNIT_EXPECT_LT(test, out.b, 0x100);
+ }
+ 
++static void vkms_color_test_check_lut_table(struct kunit *test,
++					    const struct vkms_color_lut *lut,
++					    const u16 *table)
 +{
-+	enum lut_channel channel;
 +	int i;
 +
-+	for (channel = LUT_RED; channel < LUT_RESERVED; channel++) {
-+		for (i = 0; i < LUT_TABLE_ENTRIES; i++)
-+			lut_table[channel * LUT_TABLE_ENTRIES + i] =
-+				apply_lut_to_channel_value(lut, i, channel);
++	for (i = 0; i < LUT_RESERVED * LUT_TABLE_ENTRIES; i++) {
++		enum lut_channel channel = i / LUT_TABLE_ENTRIES;
++		u16 value = i % LUT_TABLE_ENTRIES;
++		u16 expected = apply_lut_to_channel_value(lut, value, channel);
++
++		if (table[i] != expected) {
++			KUNIT_FAIL(test, "channel %d, value %#06x: 0x%04x != 0x%04x",
++				   channel, value, table[i], expected);
++			return;
++		}
 +	}
 +}
-+EXPORT_SYMBOL_IF_KUNIT(build_lut_table);
- 
- static void apply_lut(const struct vkms_crtc_state *crtc_state, struct line_buffer *output_buffer)
- {
--	if (!crtc_state->gamma_lut.y)
--		return;
-+	const struct vkms_output *out = drm_crtc_to_vkms_output(crtc_state->base.crtc);
-+	const u16 *table = out->gamma_lut_table;
- 
--	if (!crtc_state->gamma_lut.lut_length)
-+	if (!crtc_state->gamma_lut.y || !crtc_state->gamma_lut.lut_length)
- 		return;
- 
- 	for (size_t x = 0; x < output_buffer->n_pixels; x++) {
- 		struct pixel_argb_u16 *pixel = &output_buffer->pixels[x];
- 
--		pixel->r = apply_lut_to_channel_value(&crtc_state->gamma_lut, pixel->r, LUT_RED);
--		pixel->g = apply_lut_to_channel_value(&crtc_state->gamma_lut, pixel->g, LUT_GREEN);
--		pixel->b = apply_lut_to_channel_value(&crtc_state->gamma_lut, pixel->b, LUT_BLUE);
-+		pixel->r = table[LUT_RED * LUT_TABLE_ENTRIES + pixel->r];
-+		pixel->g = table[LUT_GREEN * LUT_TABLE_ENTRIES + pixel->g];
-+		pixel->b = table[LUT_BLUE * LUT_TABLE_ENTRIES + pixel->b];
- 	}
- }
- 
-@@ -740,6 +756,15 @@ void vkms_composer_worker(struct work_struct *work)
- 	if (!crc_pending)
- 		return;
- 
-+	/* Rebuild only when the LUT differs from the one the table was built from. */
-+	if (gamma_lut != out->gamma_lut_blob) {
-+		if (crtc_state->gamma_lut.lut_length)
-+			build_lut_table(&crtc_state->gamma_lut, out->gamma_lut_table);
 +
-+		drm_property_blob_put(out->gamma_lut_blob);
-+		out->gamma_lut_blob = gamma_lut ? drm_property_blob_get(gamma_lut) : NULL;
-+	}
-+
- 	if (wb_pending)
- 		ret = compose_active_planes(active_wb, crtc_state, &crc32);
- 	else
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.h b/drivers/gpu/drm/vkms/vkms_composer.h
-index fa003af12f85..d959489d1e2b 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.h
-+++ b/drivers/gpu/drm/vkms/vkms_composer.h
-@@ -17,11 +17,14 @@ enum lut_channel {
- 	LUT_RESERVED
- };
- 
-+#define LUT_TABLE_ENTRIES	BIT(16)
-+
- #if IS_ENABLED(CONFIG_KUNIT)
- u16 lerp_u16(u16 a, u16 b, s64 t);
- s64 get_uniform_lut_index(const struct vkms_color_lut *lut, u16 channel_value);
- u16 apply_lut_to_channel_value(const struct vkms_color_lut *lut, u16 channel_value,
- 			       enum lut_channel channel);
-+void build_lut_table(const struct vkms_color_lut *lut, u16 *lut_table);
- void apply_3x4_matrix(struct pixel_argb_s32 *pixel, const struct drm_color_ctm_3x4 *matrix);
- #endif
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index 019d7bc90cdc..ab8ef23d93c4 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -11,6 +11,7 @@
- #include <drm/drm_vblank.h>
- #include <drm/drm_vblank_helper.h>
- 
-+#include "vkms_composer.h"
- #include "vkms_drv.h"
- 
- static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
-@@ -203,6 +204,14 @@ static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
- 	.handle_vblank_timeout = vkms_crtc_handle_vblank_timeout,
- };
- 
-+static void vkms_release_gamma_lut(struct drm_device *dev, void *data)
++static void vkms_color_test_build_lut_table(struct kunit *test)
 +{
-+	struct vkms_output *out = data;
++	const struct vkms_color_lut *luts[] = {
++		&test_distinct_lut,
++		&srgb_eotf,
++	};
++	u16 *table;
++	int l;
 +
-+	kvfree(out->gamma_lut_table);
-+	drm_property_blob_put(out->gamma_lut_blob);
++	table = kunit_kzalloc(test, LUT_RESERVED * LUT_TABLE_ENTRIES * sizeof(*table),
++			      GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, table);
++
++	for (l = 0; l < ARRAY_SIZE(luts); l++) {
++		build_lut_table(luts[l], table);
++		vkms_color_test_check_lut_table(test, luts[l], table);
++	}
 +}
 +
- struct vkms_output *vkms_crtc_init(struct drm_device *dev, struct drm_plane *primary,
- 				   struct drm_plane *cursor)
- {
-@@ -235,6 +244,21 @@ struct vkms_output *vkms_crtc_init(struct drm_device *dev, struct drm_plane *pri
- 	spin_lock_init(&vkms_out->lock);
- 	spin_lock_init(&vkms_out->composer_lock);
- 
-+	/*
-+	 * Allocate before composer_workq: drmm frees in reverse order, so the
-+	 * workqueue (and any running worker) is destroyed before this table is
-+	 * freed.
-+	 */
-+	vkms_out->gamma_lut_table = kvmalloc_array(LUT_RESERVED * LUT_TABLE_ENTRIES,
-+						   sizeof(*vkms_out->gamma_lut_table),
-+						   GFP_KERNEL | __GFP_ZERO);
-+	if (!vkms_out->gamma_lut_table)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = drmm_add_action_or_reset(dev, vkms_release_gamma_lut, vkms_out);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
- 	vkms_out->composer_workq = drmm_alloc_ordered_workqueue(dev, "vkms_composer", 0);
- 	if (IS_ERR(vkms_out->composer_workq))
- 		return ERR_CAST(vkms_out->composer_workq);
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index b7eb7033fb4b..2df905159abd 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -222,6 +222,10 @@ struct vkms_crtc_state {
-  *		      writeback)
-  * @composer_state: Protected by @lock, current state of this VKMS output
-  * @composer_lock: Lock used internally to protect @composer_state members
-+ * @gamma_lut_table: Precomputed gamma LUT indexed by the 16-bit channel value. Allocated
-+ *		     in vkms_crtc_init() and freed with the device.
-+ * @gamma_lut_blob: Blob @gamma_lut_table was built from. Holds a reference so that the
-+ *		    blob cannot be freed and reused at the same address with other contents.
-  */
- struct vkms_output {
- 	struct drm_crtc crtc;
-@@ -234,6 +238,8 @@ struct vkms_output {
- 	struct vkms_crtc_state *composer_state;
- 
- 	spinlock_t composer_lock;
-+	u16 *gamma_lut_table;
-+	struct drm_property_blob *gamma_lut_blob;
+ static struct kunit_case vkms_color_test_cases[] = {
+ 	KUNIT_CASE(vkms_color_test_get_uniform_lut_index),
+ 	KUNIT_CASE(vkms_color_test_lerp),
+@@ -388,6 +441,7 @@ static struct kunit_case vkms_color_test_cases[] = {
+ 	KUNIT_CASE(vkms_color_srgb_inv_srgb),
+ 	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
+ 	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
++	KUNIT_CASE(vkms_color_test_build_lut_table),
+ 	{}
  };
  
- struct vkms_config;
 
 -- 
 2.56.1
