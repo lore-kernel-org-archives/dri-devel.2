@@ -2,211 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2057F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E476C606A687
 	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=lLMoC516
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWbIHw+y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7332B10E23A;
-	Wed,  9 Dec 2026 15:32:08 +0000 (UTC)
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E21BF1123A5
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:31:59 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796830318; mf=PGRlbGxlckBnbXguZGU+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:laG3wBXnLIzxEwJ5UaQ7PFjJhU51
- J6PECwbn1yH87r9m7RdUT4ufZuRepywS5DCaa+//LmJiYxH0BGvqRG622YJn0VIB9bvWghw3zHR
- PIbCVlwIPHOmgWPco65hARbZfNJCDuoxF0c9h7OEvByW8X7VOSVjQXYcsv2AoYO1UYmoCaWQ+R2
- a4VyuyCL+cXjPiSOH2AJkAwGmdnZvXMZuxbTQlKcCg1TInr5H/qqsOfJJKd3CJtbcjKUjr2xHi5
- uy/q/seHj4tSmOh7dVeBGpyHDK+m38ksEd4HmfM04qo2y748S2ZDONBZQp9IRpvYe51UZzGqLxj
- 3jFeEAnRuT8FwA==;
-Message-Instance: m=1; h=sha256: u35HniT0n+t8Pz4xjR5jsmV67KySOR3h9Ts44gHK7EI=:
- 0e2gTiSv867dUt06U3LBiT7Bg1gKDW+re9Wz+8rywC4=, sha512:
- VPmLHN74XIVQmBLYv6F98WU0B3SExx/4QqEF0hMmVdFnCwxVik3IlQ91EKnaLqvsTUVbqckYQk067zHSinyG7g==:
- AZfieRIDQbehVcEizneUVkwI8oL8brRlpsEB46V4aKBIFVRnxc5pJAEakUKrT3Pt21F7N7yKKFNvSSVRqkp1fg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1796830308; x=1797435108; i=deller@gmx.de;
- bh=g8x7W1SIBJusYcutJHlGQPn3P0Gy9fe8tw884Oji2xk=;
- h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
- References:From:In-Reply-To:Content-Type:
- Content-Transfer-Encoding:cc:content-transfer-encoding:
- content-type:date:from:message-id:mime-version:reply-to:subject:
- to;
- b=lLMoC516vpfMmzsT1fnZ4q1aigaOHKgEeALGx+iUVopVVxc7CbnittSnPAiscdLq
- hzByd26v6Ve3RhENCICGOKx/zS2Ac3IzjCFxeu21nK9iJjXKVT5Jn+XeF25ScfmV4
- wKnYm3nv3exISobM48LNDgGPq+gHvmichTNmtQ3NnkkUKlazrZFEbCwB+pTrO4Vlw
- +1WE4xLYG6iKe8CaYRItE8eEII40COItfqzst7r0VwoNlvidIjl/mP0nNijcBYRBT
- Xz7wmcUlbgtYl49dxqgc9va5X/rtccpMn2128kEw0bQdtV4bss5mFUHJ3Lxa5jXx5
- HdEmchiU9YY1v1xoYA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MnJlW-1yKVol30JY-00bpQV; Wed, 09
- Dec 2026 16:31:47 +0100
-Message-ID: <4e183774-6ccc-49b7-85ff-4ead942e2ba3@gmx.de>
-Date: Wed, 9 Dec 2026 16:31:46 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 36A6B10EBE2;
+	Wed,  9 Dec 2026 15:32:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1449810E23A
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:32:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id ECFF7456F0;
+ Wed,  9 Dec 2026 15:32:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0521F00A1A;
+ Wed,  9 Dec 2026 15:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796830322;
+ bh=t+BbduaTKG5lb9GuGekC0PeL4C1MZOuABtVUKYdAAvI=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=nWbIHw+y8UCznctqFYgri3vyg7IovA8cO5MJOV/ZVtZfOpWvxpp/hdmDZJOn3a07p
+ SN92TA7ACBJ1+6CAwu7Nbf0VDzNId6LjakEiOUW1IUkxtjasBmqOcq+RWjImiQO0Cb
+ Sg6QH/dS0mlaf/YxlIsmhtqFTFd3uHeBi3zkCmfynbwL02qFWisUC3+otDqsWuflN9
+ hgXQv2KdJvb13G2uhTDwRLK7g0UKSlSCO1PNVo72rVeugY/ufcqzFsI7z23Wl83jAg
+ 6sqzq3ewTUiQGkZdzYTcCLwLsUCV8pOvuI5xbsWwHURN8tmTuMRRq36FEaiF3pJZNz
+ Dc+NrigHXLqMw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Wed, 09 Dec 2026 16:30:01 +0100
+Subject: [PATCH v23 5/5] rust: Add `OwnableIntoShared` and
+ `OwnableTryFromShared`
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] video: fbdev: Free color map if framebuffer fails to
- register
-To: Haoxiang Li <haoxiang_li2024@163.com>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261127053242.361218-1-haoxiang_li2024@163.com>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <20261127053242.361218-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:5ZvgdYrSifF+xRHXFcyjUlu4sS7FxVBZ0hN0J66fz/ho9JyAQe7
- 6fLAZb+udEPQ9tG4hX3n5f7ahv4XFSOL0tl+RaA7NBDZ0CZphSjXLiBjsgInkCAUPvZSdvl
- ieAGHXAYcUoyHyVkWaJwhdG9KmtrzrFOaz8pHg5nvHY6N5YzJysP6OALYnJMezcgmSWlEnh
- L2hjQVWSae1bA+LihfhCA==
-UI-OutboundReport: notjunk:1;M01:P0:pI5LuLXQczA=;N+LDxHCplGWsxr654b7SWNx0jqf
- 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
- Nq8=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-unique-ref-v23-5-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+In-Reply-To: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+ Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, 
+ Oliver Mangold <oliver.mangold@pm.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12222;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=CJPlVup+wXFlZux+6UF9dHQeiAWMV0kD7Yy4wZ4y724=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQWG7QPODvCY1OEvqOmZHmsw0zHGKSqb+pFx
+ uQ/iNQEzMSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0FgAKCRD6UCkIqsW9
+ 0JbxD/0V6mSjT4HFUiLhqRvuKRo4f4bfDa+275usk9d7o3mYbqp2Nk967Uh5dwmkHheS6//HIZr
+ 0mdZGwm0n3lcvYjGyEdxF70g30S1ImtOLuLjEjxcjk7FArvcIJB3eRoC84NjiamK6Gva/C2+0gq
+ 331xpQqb3UJmugNX8hGjNLE5vObe3RcPYr6BgMZzycnVYA3um178Ngo7banjiPV4g2VKjeV3lql
+ r/3APVhNZsbKRzKM1oruO0OhIN16DFSU9NRoGda+oXsLvXns9Ttnlwn6sUb9u3TA6NeGWtuXtQf
+ bpcsSZj+NAASRNsALVA8ABvJTCTm8hB2k5JF13hNbkiJoZo0GBv4ZlyzFfVimhCS45hMB2uFkvs
+ N2XsAbN8VLmaMVrpewR4uA2VKisjwDxKeDy1yJEgFRb7KtAMPZyyX2+K0dr8Q4+xxQGy387ygpT
+ M0iLO2RxzS0T61TQKwWGVdDuHtc0wMxD1hUZzju0ImQ3tk5atytBDEKg6wZT2SUWGazhNMRAMLR
+ 6mX07WmKMUS/Hsvu6is4O7m9kOWzI1TIkA8DlAh83qAj+RdSdCBNWt58Qoh8QzGnkAUZM4Pc4h1
+ 5oJ/QhV5XnbC8i3Uby4pCBCqrwirBkubnw4PV6HmA0pIxxCmc7MxhlBoGV62mwnoGJk7XR1hGIR
+ C8wYyRymMX0Xd0Q==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -218,26 +109,295 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 06:32, Haoxiang Li wrote:
-> gfb_set_fbinfo() allocates color map via fb_alloc_cmap().
-> If register_framebuffer() fails, the memory should be freed.
-> Add a goto label and call fb_dealloc_cmap() to do so.
->=20
-> Fixes: 2d378b917988 ("sparc64: Add very basic XVR-1000 framebuffer drive=
-r.")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->   drivers/video/fbdev/sunxvr1000.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-applied.
+From: Oliver Mangold <oliver.mangold@pm.me>
 
-Thanks!
-Helge
+Types implementing these traits can safely convert between an `ARef<T>`
+and an `Owned<T>`.
+
+`OwnableIntoShared` provides the infallible conversion from `Owned<T>`
+to `ARef<T>`. `OwnableTryFromShared` provides the fallible conversion
+from `ARef<T>` back to `Owned<T>`, which succeeds only when no `Owned<T>`
+exists for the object and the requirements for creating one are
+satisfied. For a type that does not allow other references to exist
+together with an `Owned<T>`, this means that the `ARef<T>` must be the
+only reference to the object.
+
+The two conversions are provided by separate traits because they have
+different conditions for existing. Some types can never become unique
+again after having been shared, and such types can implement
+`OwnableIntoShared` only.
+
+This is useful for types which generally are accessed through an `ARef`
+but have methods which can only safely be called when the reference is
+unique, like e.g. `block::mq::Request::end_ok()`.
+
+Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+[ Andreas: Fix formatting, update documentation, fix error handling in
+  examples. Split `OwnableRefCounted` into two traits. ]
+Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+ rust/kernel/owned.rs     | 169 ++++++++++++++++++++++++++++++++++++++++++++++-
+ rust/kernel/sync/aref.rs |  18 ++++-
+ rust/kernel/types.rs     |   2 +
+ 3 files changed, 185 insertions(+), 4 deletions(-)
+
+diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
+index bfc52bc7f645..6584ed4c28c3 100644
+--- a/rust/kernel/owned.rs
++++ b/rust/kernel/owned.rs
+@@ -15,7 +15,13 @@
+     ptr::NonNull, //
+ };
+ 
+-use kernel::types::ForeignOwnable;
++use kernel::{
++    sync::aref::ARef,
++    types::{
++        ForeignOwnable,
++        RefCounted, //
++    },
++};
+ 
+ /// Types that specify their own way of performing allocation and destruction. Typically, this trait
+ /// is implemented on types from the C side.
+@@ -28,7 +34,9 @@
+ ///
+ /// Note: The underlying object is not required to provide internal reference counting, because it
+ /// represents a unique, owned reference. If reference counting (on the Rust side) is required,
+-/// [`RefCounted`](crate::types::RefCounted) should be implemented.
++/// [`RefCounted`] should be implemented. [`OwnableIntoShared`] should be implemented if conversion
++/// from unique to shared (reference counted) ownership is needed, and [`OwnableTryFromShared`] if
++/// conversion from shared back to unique ownership is needed.
+ ///
+ /// # Access model
+ ///
+@@ -329,3 +337,160 @@ unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a>
+         unsafe { Pin::new_unchecked(inner) }
+     }
+ }
++
++/// A trait for types that support converting a unique reference [`Owned<Self>`] into a shared
++/// reference [`ARef<Self>`].
++///
++/// The conversion consumes the [`Owned`], so it cannot fail. Implementing this trait does not make
++/// the opposite conversion available. Types that can become unique again after having been shared
++/// can implement [`OwnableTryFromShared`] in addition.
++///
++/// # Examples
++///
++/// A minimal example implementation of [`OwnableIntoShared`], [`OwnableTryFromShared`],
++/// [`Ownable`] and its usage with [`ARef`] and [`Owned`] looks like this:
++///
++/// ```
++/// # #![expect(clippy::disallowed_names)]
++/// # use core::ptr::NonNull;
++/// # use kernel::alloc::{flags, kbox::KBox, AllocError};
++/// # use kernel::sync::aref::{ARef, RefCounted};
++/// # use kernel::sync::atomic::Acquire;
++/// # use kernel::sync::Refcount;
++/// # use kernel::types::{Owned, Ownable, OwnableIntoShared, OwnableTryFromShared};
++/// // An internally refcounted struct for demonstration purposes.
++/// //
++/// // # Invariants
++/// //
++/// // - `refcount` counts the live references to the object, so the object is valid while
++/// //   `refcount` is non-zero.
++/// // - `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
++/// //   `Owned<Foo>` exists, `refcount` is 1 and no `ARef<Foo>` exists.
++/// struct Foo {
++///     refcount: Refcount,
++/// }
++///
++/// impl Foo {
++///     fn new() -> Result<Owned<Self>> {
++///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
++///         // not actually a C-allocated object.
++///         // INVARIANT: We initialize `refcount` to 1, counting the reference held by the
++///         // returned `Owned<Foo>`. No `ARef<Foo>` exists for the new object.
++///         let result = KBox::new(
++///             Foo {
++///                 refcount: Refcount::new(1),
++///             },
++///             flags::GFP_KERNEL,
++///         )?;
++///         let result = KBox::into_non_null(result);
++///         // SAFETY:
++///         //  - We just allocated the `Self`, thus it is valid until the refcount drops to zero.
++///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
++///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
++///         //    sound, and it can be used from any thread that `Foo` can be used from.
++///         //  - The `Foo` is not moved until it is freed in `dec_ref`.
++///         Ok(unsafe { Owned::from_raw(result) })
++///     }
++/// }
++///
++/// // SAFETY: We increment and decrement the refcount each time the respective function is
++/// // called, and only free the `Foo` when the refcount reaches zero.
++/// unsafe impl RefCounted for Foo {
++///     fn inc_ref(&self) {
++///         self.refcount.inc();
++///     }
++///
++///     unsafe fn dec_ref(this: NonNull<Self>) {
++///         // SAFETY: By requirement on calling this function, the refcount is non-zero,
++///         // implying the underlying object is valid.
++///         let refcount = unsafe { &this.as_ref().refcount };
++///         if refcount.dec_and_test() {
++///             // SAFETY: The refcount reached zero, so by requirement on calling this function
++///             // no reference to the object remains and it will no longer be used. We can
++///             // reclaim the allocation by passing ownership back to the [`KBox`], which frees
++///             // the `Foo` when dropped.
++///             drop(unsafe { KBox::from_raw(this.as_ptr()) });
++///         }
++///     }
++/// }
++///
++/// impl OwnableIntoShared for Foo {
++///     fn into_shared(this: Owned<Self>) -> ARef<Self> {
++///         // SAFETY: By the type invariants of `Foo`, an `Owned<Foo>` holds the only reference
++///         // (refcount 1). We consume the `Owned<Foo>` and transfer the reference to the new
++///         // `ARef`.
++///         unsafe { ARef::from_raw(Owned::into_raw(this)) }
++///     }
++/// }
++///
++/// impl OwnableTryFromShared for Foo {
++///     fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>> {
++///         // `this` is a live reference, so the refcount cannot drop below 1, and it can only
++///         // grow through an existing reference. Thus observing 1 means that `this` is the only
++///         // reference to the object. The `Acquire` ordering synchronizes with the release
++///         // decrements of references dropped on other threads.
++///         if this.refcount.as_atomic().load(Acquire) == 1 {
++///             // SAFETY: The `Foo` is valid and `this` holds the only reference to it, so we
++///             // can transfer this last reference to the returned `Owned<Foo>`. No other
++///             // reference to the `Foo` exists, so this is the only `Owned<Foo>` and access
++///             // through it is sound. The `Foo` is not moved until it is freed in `dec_ref`.
++///             // INVARIANT: `refcount` is 1 and we consumed the only `ARef<Foo>`.
++///             Ok(unsafe { Owned::from_raw(ARef::into_raw(this)) })
++///         } else {
++///             Err(this)
++///         }
++///     }
++/// }
++///
++/// impl Ownable for Foo {
++///     unsafe fn release(this: NonNull<Self>) {
++///         // SAFETY: Using `dec_ref()` from [`RefCounted`] to release is okay, as the refcount is
++///         // always 1 for an [`Owned<Foo>`].
++///         unsafe { Foo::dec_ref(this) };
++///     }
++/// }
++///
++/// let foo = Foo::new()?;
++/// let foo = ARef::from(foo);
++/// {
++///     let bar = foo.clone();
++///     assert!(Owned::try_from(bar).is_err());
++/// }
++/// assert!(Owned::try_from(foo).is_ok());
++/// # Ok::<(), Error>(())
++/// ```
++pub trait OwnableIntoShared: RefCounted + Ownable + Sized {
++    /// Converts the [`Owned`] into an [`ARef`].
++    fn into_shared(this: Owned<Self>) -> ARef<Self>;
++}
++
++/// A trait for types that support converting a shared reference [`ARef<Self>`] back into a unique
++/// reference [`Owned<Self>`].
++///
++/// The conversion can only succeed when no [`Owned`] exists for the object, and when the
++/// requirements for creating one are satisfied, so it is fallible. For a type that does not allow
++/// other references to exist together with an [`Owned`], this means that the [`ARef`] must be the
++/// only reference to the object. See the *Access model* section of [`Ownable`].
++///
++/// Not all types that implement [`OwnableIntoShared`] are able to become unique again after having
++/// been shared, so this capability is provided by a separate trait.
++///
++/// # Examples
++///
++/// See the example for [`OwnableIntoShared`].
++pub trait OwnableTryFromShared: RefCounted + Ownable + Sized {
++    /// Checks if the [`ARef`] can be converted to an [`Owned`] and converts it if that is the case.
++    /// Otherwise it returns again an [`ARef`] to the same underlying object.
++    fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>>;
++}
++
++impl<T: OwnableTryFromShared> TryFrom<ARef<T>> for Owned<T> {
++    type Error = ARef<T>;
++    /// Tries to convert the [`ARef`] to an [`Owned`] by calling
++    /// [`try_from_shared()`](OwnableTryFromShared::try_from_shared). In case the conversion is not
++    /// possible, it returns again an [`ARef`] to the same underlying object.
++    #[inline]
++    fn try_from(b: ARef<T>) -> Result<Owned<T>, Self::Error> {
++        T::try_from_shared(b)
++    }
++}
+diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
+index 6bc58aae38ed..7598eed69e35 100644
+--- a/rust/kernel/sync/aref.rs
++++ b/rust/kernel/sync/aref.rs
+@@ -26,7 +26,11 @@
+ 
+ use crate::{
+     prelude::*,
+-    types::ForeignOwnable, //
++    types::{
++        ForeignOwnable,
++        OwnableIntoShared,
++        Owned, //
++    },
+ };
+ 
+ /// Types that are internally reference counted.
+@@ -40,7 +44,10 @@
+ /// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
+ /// internal reference count and provides only shared references. If unique references are required
+ /// [`Ownable`](crate::types::Ownable) should be implemented which allows types to be wrapped in an
+-/// [`Owned<Self>`](crate::types::Owned).
++/// [`Owned<Self>`](crate::types::Owned). Implementing the trait [`OwnableIntoShared`] allows to
++/// convert a unique reference into a shared one (i.e. [`Owned<Self>`](crate::types::Owned) into
++/// [`ARef<Self>`]), and implementing
++/// [`OwnableTryFromShared`](crate::types::OwnableTryFromShared) allows to convert back.
+ ///
+ /// # Safety
+ ///
+@@ -193,6 +200,13 @@ fn from(b: &T) -> Self {
+     }
+ }
+ 
++impl<T: OwnableIntoShared> From<Owned<T>> for ARef<T> {
++    #[inline]
++    fn from(b: Owned<T>) -> Self {
++        T::into_shared(b)
++    }
++}
++
+ impl<T: RefCounted> Drop for ARef<T> {
+     fn drop(&mut self) {
+         // SAFETY: The type invariants guarantee that the `ARef` owns the reference we're about to
+diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
+index f97b8ab6dad5..8905dd1c6c4e 100644
+--- a/rust/kernel/types.rs
++++ b/rust/kernel/types.rs
+@@ -21,6 +21,8 @@
+ pub use crate::{
+     owned::{
+         Ownable,
++        OwnableIntoShared,
++        OwnableTryFromShared,
+         Owned, //
+     },
+     sync::aref::{
+
+-- 
+2.54.0
+
+
