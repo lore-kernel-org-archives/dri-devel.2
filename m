@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32F6606A33A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75A5606A32F
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=gFSyLuQa;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=gFSyLuQa
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=EOHscmmM;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=EOHscmmM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD0B211244B;
-	Wed,  9 Dec 2026 16:17:30 +0000 (UTC)
-Received: from DB3PR0202CU003.outbound.protection.outlook.com
- (mail-northeuropeazon11010050.outbound.protection.outlook.com [52.101.84.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2DF4112443
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:17:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17049112445;
+	Wed,  9 Dec 2026 16:17:38 +0000 (UTC)
+Received: from AS8PR04CU009.outbound.protection.outlook.com
+ (mail-westeuropeazon11011051.outbound.protection.outlook.com [52.101.70.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 47E9D112445
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:17:27 +0000 (UTC)
 ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=tkVZLQmuG/WO8aPmJa8FB0qkXBK4T2MDMWv3UfBQ8dNJldJpin7YuHK0Y8mZCAPJFRnZXnTi0Ifl9IwNevp5ZeCSk/lNWBvLKq6H4iyPjtSDjR+ap5laPZPFhRixcQS4Vrdx9Cudpr9eTthz0kVVGF9rHBulKOHjkhQqxAwku4Uxfq8ee33bfaAVLjXFugY+Vk3F/ALPLAxwbzj8ygXVX9xDk9Cq/i/XT0RBWPDvB/tcwcWUEJQ22RT4+glLWFNLdrwkxLxc339vsp3AcEX7dLkbrD6sXlcgf01woc44YQZc3BzcpqHtjGEe+uSqKABdIZemTKc4em8BES/c1gx2eQ==
+ b=uNeJ06P3Q2FmTUEqKWSquqKE0nzCifD0N9MVggP8lDxDHAgYBP/ejyMqaKG2a72ReWNh+DD5CltYrhcEuV0WuKDjLHZPqHvP6NhTGYHCzsKhfVtUdbwh0ruZ0qkc4S1X4rJH0KmUf+ahhR0tUiDVxMx6Madu9WJDbgd8CsSKwO7r/PgVPn3Sxsoe8Wx/owXtnegnCTC0MtPaPSeoHSSF/D/NWiWEjTq0QXEiG4vIS3BcCxKAlkn8K5SwECtzFuwdAXmO6L9oHa1OqrHYl/rH4Cp0/pxLGzhpbzt1RvJxihFuAVHj17xtOMaV5yhXBbMKPfgowhQFx2s7KPjoMn6WSA==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=34Vl8kcMFr2m8PNWaMSMyNAhdDjF0bh42WrroaK83Ug=;
- b=XY6ig2TvLfcjgN6uQjz5uaA6vC8HQVI3HgzdiAQ8X2Qmy2ellRyukyD81RmKjl9Uz0NHetOXLySob/o734PPx8CcDPx5z+5TdKddB8iFftJNhNkpuyzKDoc0+W9eOMMqgVG3VD/ck1E5NEEe1XGLtpeexRlgHoiwqA7Ca2L7M43m2aKJuummLJRW+vxZH/VUQLiH/7xlkIJN5s+7IZElBw/OAFut78zRaxl9YgrxWoLOpWU2GmPJbh9cfl/ADFko5s9M6WiSVk5zKnuWHTZwo3RGNfE9Au2JCVHaNOyL4CQaXbwGjezNVcdGRc3RD1Ih3+ct7Z9E4p5z1HXnkV5Ffg==
+ bh=wj1K7mSmvGcw+OvOT4U0Cm7e2UW7YuiKDddwSeT4tKU=;
+ b=SSl7JnLto3HRdHVwvQIblwRGOuRiMJsvCch0VhTn9HRDCD5PcLrWTJGqfVBEESgfUnSmJ6XLSGUW8NgE3nJ2Q9cMbiCpykgQYu9T+RWwWn3H9g4+0k2W+KFUe3rmJjBo9c0kIX0GuW1gCFq1cHSSL2rAbQHmB4r5taoEDZOY7/lsjusTbp5gNva7WydMIOzVo8Cr30xnsxr0ZzMcWPQcM04smolWNEZjHDT21RkdlzLz9FVONcJ7mX97msLOH4DACeSjmWi5oDtF0+Bnbo4a+DbN29bZxPHZwi1twvgDWk2KTO0zcZ5pE+UCMGO8THh/ojCTBSzc17eaDaEXCcUiWg==
 ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
@@ -29,18 +29,18 @@ ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  dmarc=[1,1,header.from=arm.com])
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=34Vl8kcMFr2m8PNWaMSMyNAhdDjF0bh42WrroaK83Ug=;
- b=gFSyLuQatVRI0Isdw861Sc25Hdc1/1vYcIy1Htd30xpcmoqDRDFLFo/WuJWI+KJdxiOMdSoPpF7mth+N7K/LmSzy34k4b+CuVaACCrkKZFR2cjQ0ntNz6E7QkCgUwawwAPs4mz9g2tCRs4RprvJ5DPCFUM221wWkCKKk+Sh27Xo=
-Received: from PA7P264CA0151.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:36c::19)
- by AM8PR08MB6563.eurprd08.prod.outlook.com (2603:10a6:20b:315::23)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 16:17:04 +0000
-Received: from MI3PEPF00008485.eurprd02.prod.outlook.com
- (2603:10a6:102:36c:cafe::7f) by PA7P264CA0151.outlook.office365.com
- (2603:10a6:102:36c::19) with Microsoft SMTP Server (version=TLS1_3,
+ bh=wj1K7mSmvGcw+OvOT4U0Cm7e2UW7YuiKDddwSeT4tKU=;
+ b=EOHscmmMaH9T86Y5EXJtfhKp+kA5e9VOqSMnzuwEw2bHImin+7nWEu0lj4hjRlxp6VzycbT83jZ97VLKVu5HwChsB8OW4B9hrfC3BDR97AMKg/isPgon1OwV9cX7zVg17twsUlnQEZmANrvkhzAeZ6q7E8C8qMvVrp0K23U/5H8=
+Received: from DUZP250CA0017.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:5ba::23)
+ by DB4PR08MB7960.eurprd08.prod.outlook.com (2603:10a6:10:38d::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 16:17:17 +0000
+Received: from MA3PEPF00000408.eurprd04.prod.outlook.com
+ (2603:10a6:10:5ba:cafe::9f) by DUZP250CA0017.outlook.office365.com
+ (2603:10a6:10:5ba::23) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 16:17:04 +0000
+ Dec 2026 16:17:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com;
  dkim=pass (signature was verified)
@@ -49,32 +49,32 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF00008485.mail.protection.outlook.com (10.167.240.132) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 16:17:03 +0000
+ MA3PEPF00000408.mail.protection.outlook.com (10.167.241.153) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.3
+ via Frontend Transport; Wed, 9 Dec 2026 16:17:16 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uLh77PBX2ov/auPgekRRWPulNH1xNXNh8DIFJkbGmGXappUWmp3+LMsYABIB9RR64shPSG8ZB4r/85msCzQ4/irQtx02KiXox3nXelN6muwgC7JOCJyu+GE1deE2fGnIoE+jZAZmNFiKkhP3yJUR456++KSv2fvuS4JY5NrmcSVjqKs1letePbHpRE/leHVbmhZGwBVpQdXjuPMP9+isG2IRKhicV1pxRSzD8+3TBeUuB6oXCXaZUMaQQmgQdLTktJLzSeo127jYzs/vtdizolh/lBAEiiMteV6kmv8WAHtfVp5syxcq3MeMAy9bUuW/Ve3NJouXvUlLaI3edrN65Q==
+ b=q6gzSlrczobOjpxkmeLclCUiIUb8PZ60DS68LPzT/KDwwYbcYxq3Kwm5L4YdkfLsqtwx190QWi3XcwYyy47yRjc0D64ukULICX17zoEeN2xJ213FYCHXB42IVrm/Xfq9ku8ZSXgx/qefJBwHYREZv9m7p+GUsUFBtASq8oXzFUNq6nn58XdX6HEFVwskwnaObminrzWcOnomD9aOJlGzoN5Evm29LLKLyz61CJ5+M8jATUOHe6ierTiBYFHnmXhzAwwALqYvSmt8Qk0UaoGT15cAHeUBKFZqb9ZHl2CtObnsNkDcEgxHPDQ4BrvV3Gax9JOmvOR2efkwSLZBm5/9Og==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=34Vl8kcMFr2m8PNWaMSMyNAhdDjF0bh42WrroaK83Ug=;
- b=CQ30fCmscFUE0rVDI8qJHK6sl1+aH/i+F+WiAcEmTm8YSBKruhCnE7jLYdD3UPTngR+kLdqZvzB4vlqAzgEpTPnm8PZbN6zmz5jS5S05PVaUgGkJiOs8WeX4Qw8l5t+TNz2+vgg9/R9ch9Hm0eYzDEdfkGPCyt1FoT2JGB47/Q/CWs14CT2NCgpgXuutfhVjdL/2XjWKlZnhw/CE9+JIr6pWfw55K2fkT+TrH+L3xKNv0dVpVLXKWI3uialGDTm93+kQZrLqIuJN6RLlAn7hO4pUwFzMOrw/4uhkdNglDqqnog6o5TycyO1cDblVeuyha+/f+XXLoecusupOj4uSdQ==
+ bh=wj1K7mSmvGcw+OvOT4U0Cm7e2UW7YuiKDddwSeT4tKU=;
+ b=dEArTFt3BGmLXhcVvqtHr28ViIfgDB19wvuFc57BroakgTh0EjTkJvODIoHJwbm9IR9qAU7+SFjNfw1C11cEwMaIhFHGd77SOe/i/6dIQ7ooo7gg7G1JUdJVQIlcn6EBr0IQq2tCJhFHjAyDIoDEuq4kJwBAADl+Y4h39VLb9qS2W+hPRq0wmQ/WVFy0VhT6nNQqXZDrnj2b+h5vG55QkQ7ttv/zTOD6gGO0H7F/M6r41ruAKnbSJspctd0ApPCjL/8cyHqKHr4A2Qlctfs9yxcoJ2+QA2/Fweg667vKu+EWjg4GQu1UtG+tQUWm1VvIrFv4kYQsl4C8VIhTTMvEMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=34Vl8kcMFr2m8PNWaMSMyNAhdDjF0bh42WrroaK83Ug=;
- b=gFSyLuQatVRI0Isdw861Sc25Hdc1/1vYcIy1Htd30xpcmoqDRDFLFo/WuJWI+KJdxiOMdSoPpF7mth+N7K/LmSzy34k4b+CuVaACCrkKZFR2cjQ0ntNz6E7QkCgUwawwAPs4mz9g2tCRs4RprvJ5DPCFUM221wWkCKKk+Sh27Xo=
+ bh=wj1K7mSmvGcw+OvOT4U0Cm7e2UW7YuiKDddwSeT4tKU=;
+ b=EOHscmmMaH9T86Y5EXJtfhKp+kA5e9VOqSMnzuwEw2bHImin+7nWEu0lj4hjRlxp6VzycbT83jZ97VLKVu5HwChsB8OW4B9hrfC3BDR97AMKg/isPgon1OwV9cX7zVg17twsUlnQEZmANrvkhzAeZ6q7E8C8qMvVrp0K23U/5H8=
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
- (2603:10a6:290:e9::16) by AS8PR08MB9095.eurprd08.prod.outlook.com with HTTP
- via P2P; Wed, 9 Dec 2026 16:16:30 +0000
+ (2603:10a6:290:e9::16) by PAVPR08MB9842.eurprd08.prod.outlook.com with HTTP
+ via P2P; Wed, 9 Dec 2026 16:16:44 +0000
 Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
  ([fe80::be50:76ed:509a:b9f2]) by MIWPR08MB568805.eurprd08.prod.outlook.com
  ([fe80::be50:76ed:509a:b9f2%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 16:16:30 +0000
+ 16:16:44 +0000
 From: Karunika Choo <karunika.choo@arm.com>
 To: dri-devel@lists.freedesktop.org
 Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
@@ -86,61 +86,62 @@ Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v3 12/17] drm/panthor: Synchronize HW component PM transitions
-Date: Wed,  9 Dec 2026 16:15:04 +0000
-Message-ID: <20261209161518.3540772-13-karunika.choo@arm.com>
+Subject: [PATCH v3 16/17] drm/panthor: Prevent missed post-yield cleanup due
+ to reset
+Date: Wed,  9 Dec 2026 16:15:08 +0000
+Message-ID: <20261209161518.3540772-17-karunika.choo@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209161518.3540772-1-karunika.choo@arm.com>
 References: <20261209161518.3540772-1-karunika.choo@arm.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: LO4P123CA0627.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:294::15) To MIWPR08MB568805.eurprd08.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0163.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:312::7) To MIWPR08MB568805.eurprd08.prod.outlook.com
  (2603:10a6:290:e9::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MIWPR08MB568805:EE_|AS8PR08MB9095:EE_|MI3PEPF00008485:EE_|AM8PR08MB6563:EE_
-client-request-id: a785fb55-1ba2-412f-ade5-789321083696
-request-id: 2088ae7f-c03b-4f37-93a8-08df560fc88d
-X-MS-Office365-Filtering-Correlation-Id: 16c40c6f-c633-4a9c-4da8-08df560fdcaa
+X-MS-TrafficTypeDiagnostic: MIWPR08MB568805:EE_|PAVPR08MB9842:EE_|MA3PEPF00000408:EE_|DB4PR08MB7960:EE_
+client-request-id: 74c06022-da09-456a-8674-1ff14cf4c242
+request-id: 10e1163a-3451-4cad-a58d-08df560fd0df
+X-MS-Office365-Filtering-Correlation-Id: 049afae9-ea57-42ed-7953-08df560fe494
 X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
 x-checkrecipientrouted: true
 NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|56012099006|11063799006|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261028144727099003|261026121527099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info-Original: +kNiZgJgklPAkFBNfEpvcP3uXQ44Po0/Cd4bIhpYFpwfUgpdl2Evon6wnmPAgcLF+UW8Q43sEbyH5YwCfPsQqmeFBy/eZ8t2Dc/SUefxAcHuC2UJgrfGBFqwZZGlsj5sZs617UMtbc6D96ht7NRjM3zTLfQ3jG7jzNxvYmx7XhRK77DMZaJQPElVduLssSHjQPAsHbdSZpPWuZFM9YVDobRnGdo685/nTbnyYkz+I73Yhjwl1PPx1z3cB5dqV4IA0TADEGV3yPQZGk7siyONLNZfYrnQTPyzqiAHEduaNio7TKzp6BBd3mZI7XrCsRbB4TaZiC71D6HWm4A+IGozkAnCExu6kIkFUiJ7M3HBuGxKVsxpMQClt4UzGQtMBNI1Xx30yqmcE8HehfzC1TEon0RRsaSqxntTH+fNuAXy/q81L1Q4L8+efM1XqKa2BR4QQhfLr+Xm0RgBZJEz7S4YPof7mRrjor27vcUQpU9/a3NCoKwujH8FEmgR19FqUCjlf9IQlBUZwa78TUCsuALgi4UCz3bmDkGQLI6jiscqxPW6cSAuzvQRyEqmH3dZh5pcaLfjHlRZm1yO2k/D6q9JxexBXEw/vwaVSulc1VmhVQanHGVhPf4qAlqgF+GNrKgDjRzgK3iZgpRJdTa3+Ia0m4dIyV+yFO+eCfHycfFOFXs=
+ ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261026121527099003|261028144727099003|261026140227099003|10067099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info-Original: Aht2EKpazgv2KSE3zMkZ3NwJK2us2DsKO13hJHB58ipWZRVQvaR9Py+q3FeGcdzfvFaxUI+DWohq2Xa4Atq2KWvkmCRLT0T4AUDcQsqeRJSWRNf/XCLV06QqMutJci10q+rY3CHsXStzx/AkNYGiVLBHxTXpBVxUSD9ntCAAgwQo7rH8Yf3dt9llN+X8+GsZzmIRs6sgOoPUJm0NdfXEHXuP3afqqdPu1hqC31pAnkSvE9AMyl72u04/x21Uu6ft127IU8gVU8W0WMfP/on6eGI6JcPfJ6aWSyWBTIgoVsDILrNzAlYyFdyAEpqPT8zZ6AEkOm0w0gQOkomVpmPYzkOkvLsbXqS1cduSjy5mow9xu8xglyWHsOOFVm2S7zSah4ggLzcGnYiQ4RhQUdaMv40Ic2qGEvve6R5k8H63lOXOjeLEkdiaYK5Ef9HIDD3r1qNweYMgyve3EpPSX5Fz7dI9Fww4qkpTLlddcottJ7wkSLpJr+MVkLjkYAhR8uobytaTDLHTc1euiuwJBdubfAdnH30XnALtQhbRSZLUHGdu3yDi/SzdZ2v8agu2pwzq5eVMlumqBCfv+HORF6hXxYgmoCsA9jcUw+9IhKsdLgRYvrNUZdY4lN7QFc3Hz3EMUzmwM0S/T0e31nfqPK/vxn9c1LcaqQZSi5GKP/S+CbU=
 X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
  SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(11063799006)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003);
+ SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261026140227099003)(10067099003)(11063799006)(56012099006)(6133799003);
  DIR:OUT; SFP:1101; 
-X-Exchange-RoutingPolicyChecked: Z2iu5mdiqEr247YhwuThLM3cdQ/42TwXdGxo4Ixxily4hXC6ZkeJyYiJqM5Ys8E3xIJQDOER7CPz5lKNhR3WlGQ5fLkpkUyE/Y6KqsN+pPxvVZXkL/vXlQHTc5Ac9qGBj9cE8LYO6UBrVnscuYCAG6TPsGctAH3QIhpHe0JNvZH+ALh1xLHcFu6pFe6t2aZjZ4KOQtU3jn+oFUsDdmwaD9JYbIQqrbeaYwaRTMkW83ZY7BbA18bH7Akkv5T7+TxfwTGdNdJYuv8rh8y4oS7q5aoNeJR2MrG6RaS7ZSEAuq9B808YThS9rWTg9V0nKVLDrtTAlHMQJ5MJHamcWSNPcg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB9095
+X-Exchange-RoutingPolicyChecked: PuaWdRVBzByQGQU/Ox96PZoNJ7BgltptWv3GajDag/covNxhgZ8shezCq1ImeWjbmn5ElybivJJcybFrnbfBOINsyR1T5cmfaCAA1TLYZqmZRZS5PEbWwVhI9K78m1swMTsczNrrlG0xxb8PaKb/QVoJXj2sZHJeVoH+vT/ULpWiV5Z52LstssY2TkUoVVJhjOf+JaXnYChjRPK0fxf3e/nt/+HVflNEV9eUFenG802fg1q1bqtyeqUXNDnska5D/zT28pJp9cq7zjZbZ4pZkFRZY+wh0xYa4idpX3lrbeoTCdYMSrOHehf0fcg9rf4V7kBk0rv4zQlDLDwmaAZ4gQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR08MB9842
 X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: MI3PEPF00008485.eurprd02.prod.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: MA3PEPF00000408.eurprd04.prod.outlook.com
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 2088ae7f-c03b-4f37-93a8-08df560fc88d
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 10e1163a-3451-4cad-a58d-08df560fd0df
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|376014|14060799003|35042699022|82310400026|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|261026140227099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: fY3ygFS+ldFCza0Vh7r+i1XlAUBHiM/DslqZfn5j1HZkbX3OyqYd94JsZ1zZfiPU8RKhoD1+IL5UDp1d2T7Jt4ZndIN41/U/nX9O1P7W9oSr58X2+srfFCUNSmBqHccC4jqnCJ84p5Jd+FSOUjEpt+MGn/rYIWlexvtTTx2n+ewIde25vDyT6rrGqqkt4/3h1CPup+RCm/rbcpCqvTdbmsf2UKv4z1MUksc77Ffg2TOpWgKo6fxGqoojeBf5GXu+K53cW84OMjROpf4qAtY7lmWQI6CyASaW2S9N1QIRpG+XOBhDlyr2bmMQLK+WLLzNsE57gkPPcqGQnlMBCk2kQGnzjB6ktQ3YgHBPeUFvOEp5s3yBe+vBk+nUJFcIfxyBmXE4Sq/G39k7i8JQm03I+SKveTf5nz2XtdEpISPTrvnXZLeueCMQak2+O+DE1q/SIZYkzirNJc2kYUxd5+tArpEGE+SJJwiHrfbdjDZX1z+RTmVpw4oq67JMm0tNDYneLhIxMtSb69FlxSI/TAimeVGGuZ/qzTeLk53TAKMj/HoyGM+VDQztPROf+Y0A6axkb1mvvEUYK/PSnRFHozaQ+djTqq5hSYgMVoyUERgdJjVWhSGOE3bgtpoSgoUADFcQdn2bt3VLO45a0tkus5sVrGJ2mmBnz4I1QJumcoRdSua8pDUBLFTTkKHHLjItOIP+KfNq/7I8mY1jzLOCDBgBsA==
+ ARA:13230040|23010399003|14060799003|82310400026|1800799024|36860700016|376014|35042699022|11063799006|18002099003|56012099006|6133799003|22082099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|10067099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: EBmWejnjPPyKantahi9YB5uo4bNiQ53SQvGNU+3lCmrLnrvE3HFW7VzUIGqfMxt/I3ZDx1X9rChcRrnzC1rq0YA48lz1GA8wpNz2Wii+FsxENbpOPcdsu8cAVGfQMkvK5kGQzk5fbOTKkpBcrv/IAqPmWkbn2K7M/alQ/e+3+v+PY9vmeuv1zMa+nlZtoGCfTsy+Kg9r6K+OYigNOmI09P0xRutM0tYm5p0L+4MKkqyyKYmpedwPrve28joB+GOBLQZWpW4bQwFeJfOzEDwPQ7/y2fJAPS+INBhcMOrmd7sgs6sqElqWpqYxcWYNwJiz4v2eOlsY3W/5b0mMzkBHgWMV4TwunLOum7DKE/eZ7pUSqf9ajsTqHTRDtK7YxCBXLQPDG8P/7sBMDlG0FdWL7zSXFGCwNbGjwtgvGj3ELCy1ljnHE76EkTanTFF98ihafRP+AAyTui22POoKIB2vv4YpJebuoqEqx3Pscrsw90VbtDaPA5kBdHc0VnE9iPFEtRM5H6FbX9IwC0ehd5adMgo7/i9iMJFamgXa199ZOe41ucAV0D64kZcgaeorDh3vEkhf/+AAQkDcEkmVUocc3QH3GEAmTezQsdKwLnqTnrOIq+BP5Uj7feUXIa1faiFjJbEMVBORxGveTOoFAagTym6pUZvtKsAjMS4VgnoQnoftZ1b+8ippJ94AY9CU/ad7bmDmYRJA1mHZ7RZOd56SYg==
 X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
  PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(14060799003)(35042699022)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(261026140227099003)(261102123227099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(23010399003)(14060799003)(82310400026)(1800799024)(36860700016)(376014)(35042699022)(11063799006)(18002099003)(56012099006)(6133799003)(22082099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: JZRmoATOPnbw3gc7ZfDqIfmRDrYvhZkMKiP4G7j5T/an2DYgIT5lkqpJiZUYprJzb0uEhIuplUpImsxb0tk34mWGzyxPABKxCYAalyhaIImslx2ElheB9FMOVMHSXEyWsBgsxgG4TFcbPQ3xmPmDDKcSXbcAAD0PvKyaNBSDczaVf2UMmgUuYYn6sShiU3EOB0oWi2+238V+RbVPRvBdbN+IxyCa54xaBypY9EAIByR1SwZxgeEQuxfkwbX30pWKFArSfMoQOdUzhlvg4ErZFcTR04pkfa0xbVvqVTpnLIDCeFOMvgD2Efql3NLY2lPtuHBGWAsqrd3/kaQqK9FOOgAKM59txtG0ZezQLnggHA1NKyF4ptrpDCMsXHXx0bm7j8VvOPA83WO0nSQV2hWm0n1thKSuf5QRRUa8Tr9IbbKmimwQ3wBZfyJk34485jFU
+X-MS-Exchange-AntiSpam-MessageData-0: tZu9gLS6WDEutYbePUZmwYZ/sudDI+R/MfhThFxlTFyWUZPNnsFPcadpMi6wCd2WkkXmFBCwPIhh0U6RRHIFN8sA4QJfs7C5NgSfh2/Y4hL/yEGoZV8kn+eMV669TfA7XFxKnCvHnd3ug3mRfaJCEkPqZDkAs91BV/+nqSF/b7XGBk0q4SwMQ9vME0uaQXmH7teC3INxzJkbGzKiQBtrMl03q2pZE6TIRnC6BletjqILThmvTTMTZuqbSgcgZmdosB7NJxFXECYG/RdnlM9eJFvzkTSqw0ocPNw6l5LNG1ZMCcgcyVgLEft7MHEXjcB18jRbxUxkMZXO7cxGsuPjVceUT4j2ZnoLtw+3z4QNVUEj02FVneFP+lPWVGGsqmNdxnahqcNzgNj2gjkTL+Tn9IplMoHnhamJt9bS7rBSIObOHqU4RvCZ4cRdAV1BMmtT
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:17:03.4855 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16c40c6f-c633-4a9c-4da8-08df560fdcaa
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:17:16.7510 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 049afae9-ea57-42ed-7953-08df560fe494
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
  Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008485.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: MA3PEPF00000408.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR08MB6563
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4PR08MB7960
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -160,141 +161,200 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split hardware component suspend/resume from the top-level device PM
-path and protect those transitions with a dedicated mutex and state
-flag.
+GPU resets can generate access-window events that trigger normal
+post-yield cleanup. Firmware can also yield GPU access during reset.
 
-This lets access-window arbitration suspend or resume GPU components
-while runtime PM state remains controlled by the outer PM path.
+Add a RESET_ACTIVE access-window state. Enter this state only from
+GPU_GRANTED. Ignore window-open and window-close events while reset
+is active. Use the hardware window status to check GPU access
+during reset.
+
+After reset, schedule post-yield cleanup if the hardware window
+is closed.
+
+Abort reset preparation when the access window is not GPU_GRANTED.
+Suppress firmware restart errors when GPU access has been lost.
+
+Clear pending PWR_IRQ_RESET_COMPLETED flags on resume to prevent
+blocking future legitimate resets from executing.
 
 Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 ---
- drivers/gpu/drm/panthor/panthor_device.c | 50 +++++++++++++++++++++---
- drivers/gpu/drm/panthor/panthor_device.h |  9 +++++
- 2 files changed, 53 insertions(+), 6 deletions(-)
+v2:
+- Return state transition outcome from panthor_aw_pre_reset to allow
+  reset worker to bail the reset early.
+- Make unplug decision due to reset failure before drm_dev_exit()
+- Make panthor_aw_has_gpu-access check HW window status if in
+  RESET_ACTIVE state to allow waiters to bail during reset if WINDOW was
+  closed.
+- Defensively clear PWR_IRQ_RESET_COMPLETED on resume to prevent state
+  de-sync.
 
-diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
-index 98c0dd3ce7bcb..2ccd8ad6318d1 100644
---- a/drivers/gpu/drm/panthor/panthor_device.c
-+++ b/drivers/gpu/drm/panthor/panthor_device.c
-@@ -179,6 +179,10 @@ int panthor_device_init(struct panthor_device *ptdev)
- 	if (ret)
- 		return ret;
+ drivers/gpu/drm/panthor/panthor_aw.c     | 50 +++++++++++++++++++++++-
+ drivers/gpu/drm/panthor/panthor_aw.h     |  7 ++++
+ drivers/gpu/drm/panthor/panthor_device.c | 13 ++++++
+ drivers/gpu/drm/panthor/panthor_pwr.c    |  7 ++++
+ 4 files changed, 76 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/panthor/panthor_aw.c b/drivers/gpu/drm/panthor/panthor_aw.c
+index 204ac4d4ffd15..7227be300647f 100644
+--- a/drivers/gpu/drm/panthor/panthor_aw.c
++++ b/drivers/gpu/drm/panthor/panthor_aw.c
+@@ -280,6 +280,9 @@ static void panthor_aw_handle_window_closed(struct panthor_aw *aw)
+ 		return;
  
-+	ret = drmm_mutex_init(&ptdev->base, &ptdev->pm.hw_component_lock);
-+	if (ret)
-+		return ret;
-+
- 	ret = drmm_mutex_init(&ptdev->base, &ptdev->pm.mmio_lock);
- 	if (ret)
- 		return ret;
-@@ -293,6 +297,9 @@ int panthor_device_init(struct panthor_device *ptdev)
- 	if (ret)
- 		goto err_unplug_mmu;
+ 	switch (atomic_read(&aw->state)) {
++	case PANTHOR_AW_STATE_RESET_ACTIVE:
++		/* Ignore this WINDOW_CLOSED as part of reset operation. */
++		return;
+ 	case PANTHOR_AW_STATE_GPU_GRANTED:
+ 		panthor_aw_schedule_post_yield_work(aw);
+ 		break;
+@@ -307,6 +310,9 @@ static void panthor_aw_handle_window_opened(struct panthor_aw *aw)
+ 		return;
  
-+	atomic_set(&ptdev->pm.hw_component_state,
-+		   PANTHOR_DEVICE_PM_STATE_ACTIVE);
-+
- 	ret = panthor_sched_init(ptdev);
- 	if (ret)
- 		goto err_unplug_fw;
-@@ -484,21 +491,55 @@ int panthor_device_mmap_io(struct panthor_device *ptdev, struct vm_area_struct *
- 	return 0;
- }
+ 	switch (atomic_read(&aw->state)) {
++	case PANTHOR_AW_STATE_RESET_ACTIVE:
++		/* Ignore this WINDOW_OPENED as part of reset operation. */
++		return;
+ 	case PANTHOR_AW_STATE_GPU_GRANTED:
+ 	case PANTHOR_AW_STATE_SUSPEND_PENDING:
+ 	case PANTHOR_AW_STATE_INIT:
+@@ -393,6 +399,7 @@ static int panthor_aw_request(struct panthor_aw *aw)
+ 		switch (state) {
+ 		case PANTHOR_AW_STATE_GPU_GRANTED:
+ 			return 0;
++		case PANTHOR_AW_STATE_RESET_ACTIVE:
+ 		case PANTHOR_AW_STATE_SUSPEND_PENDING:
+ 			return -EAGAIN;
+ 		case PANTHOR_AW_STATE_INIT:
+@@ -654,5 +661,46 @@ bool panthor_aw_has_gpu_access(struct panthor_device *ptdev)
+ 	if (!ptdev->aw)
+ 		return true;
  
--static int panthor_device_resume_hw_components(struct panthor_device *ptdev)
-+int panthor_device_suspend_hw_components(struct panthor_device *ptdev)
-+{
-+	guard(mutex)(&ptdev->pm.hw_component_lock);
-+
-+	if (atomic_read(&ptdev->pm.hw_component_state) ==
-+	    PANTHOR_DEVICE_PM_STATE_SUSPENDED)
-+		return 0;
-+
-+	if (!pm_runtime_suspended(ptdev->base.dev)) {
-+		panthor_fw_suspend(ptdev);
-+		panthor_mmu_suspend(ptdev);
-+		panthor_gpu_suspend(ptdev);
-+		panthor_pwr_suspend(ptdev);
+-	return (atomic_read(&ptdev->aw->state) == PANTHOR_AW_STATE_GPU_GRANTED);
++	switch (atomic_read(&ptdev->aw->state)) {
++	case PANTHOR_AW_STATE_GPU_GRANTED:
++		return true;
++	case PANTHOR_AW_STATE_RESET_ACTIVE:
++		return panthor_aw_is_open(ptdev->aw);
++	default:
++		break;
 +	}
 +
-+	atomic_set(&ptdev->pm.hw_component_state,
-+		   PANTHOR_DEVICE_PM_STATE_SUSPENDED);
++	return false;
++}
++
++int panthor_aw_pre_reset(struct panthor_device *ptdev)
++{
++	struct panthor_aw *aw = ptdev->aw;
++
++	if (!aw)
++		return 0;
++
++	guard(spinlock_irqsave)(&aw->lock);
++
++	if (!panthor_aw_state_try_set(ptdev->aw, PANTHOR_AW_STATE_GPU_GRANTED,
++				      PANTHOR_AW_STATE_RESET_ACTIVE))
++		return -EAGAIN;
 +
 +	return 0;
 +}
 +
-+int panthor_device_resume_hw_components(struct panthor_device *ptdev)
- {
- 	int ret;
- 
-+	guard(mutex)(&ptdev->pm.hw_component_lock);
++void panthor_aw_post_reset(struct panthor_device *ptdev)
++{
++	struct panthor_aw *aw = ptdev->aw;
 +
-+	if (atomic_read(&ptdev->pm.hw_component_state) ==
-+	    PANTHOR_DEVICE_PM_STATE_ACTIVE)
-+		return 0;
++	if (!aw)
++		return;
 +
- 	panthor_pwr_resume(ptdev);
- 	panthor_gpu_resume(ptdev);
- 	panthor_mmu_resume(ptdev);
- 
- 	ret = panthor_fw_resume(ptdev);
--	if (!ret)
-+	if (!ret) {
-+		atomic_set(&ptdev->pm.hw_component_state,
-+			   PANTHOR_DEVICE_PM_STATE_ACTIVE);
- 		return 0;
-+	}
- 
- 	panthor_mmu_suspend(ptdev);
- 	panthor_gpu_suspend(ptdev);
- 	panthor_pwr_suspend(ptdev);
++	guard(spinlock_irqsave)(&aw->lock);
 +
-+	atomic_set(&ptdev->pm.hw_component_state,
-+		   PANTHOR_DEVICE_PM_STATE_SUSPENDED);
++	panthor_aw_state_try_set(aw, PANTHOR_AW_STATE_RESET_ACTIVE,
++				 PANTHOR_AW_STATE_GPU_GRANTED);
 +
- 	return ret;
++	if (!panthor_aw_is_open(aw))
++		panthor_aw_schedule_post_yield_work(aw);
  }
+diff --git a/drivers/gpu/drm/panthor/panthor_aw.h b/drivers/gpu/drm/panthor/panthor_aw.h
+index 29b32f3d810fd..dde9c8e8742ff 100644
+--- a/drivers/gpu/drm/panthor/panthor_aw.h
++++ b/drivers/gpu/drm/panthor/panthor_aw.h
+@@ -24,6 +24,9 @@ enum panthor_aw_state {
+ 	/** @PANTHOR_AW_STATE_GPU_GRANTED: AW is granted GPU access. */
+ 	PANTHOR_AW_STATE_GPU_GRANTED,
  
-@@ -609,10 +650,7 @@ int panthor_device_suspend(struct device *dev)
- 		 * The end of the reset will happen in the resume path though.
- 		 */
- 		panthor_sched_suspend(ptdev);
--		panthor_fw_suspend(ptdev);
--		panthor_mmu_suspend(ptdev);
--		panthor_gpu_suspend(ptdev);
--		panthor_pwr_suspend(ptdev);
-+		panthor_device_suspend_hw_components(ptdev);
- 		drm_dev_exit(cookie);
- 	}
- 
-diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-index 87c83e9d2bf48..25e43117a9780 100644
---- a/drivers/gpu/drm/panthor/panthor_device.h
-+++ b/drivers/gpu/drm/panthor/panthor_device.h
-@@ -356,6 +356,12 @@ struct panthor_device {
- 
- 		/** @recovery_needed: True when a resume attempt failed. */
- 		atomic_t recovery_needed;
++	/** @PANTHOR_AW_STATE_RESET_ACTIVE: AW is being reset. */
++	PANTHOR_AW_STATE_RESET_ACTIVE,
 +
-+		/** @hw_component_lock: Lock protects HW component PM state transitions */
-+		struct mutex hw_component_lock;
-+
-+		/** @hw_component_state: HW component PM state */
-+		atomic_t hw_component_state;
- 	} pm;
+ 	/** @PANTHOR_AW_STATE_YIELDING: Stopped GPU access, pending close. */
+ 	PANTHOR_AW_STATE_YIELDING,
  
- 	/** @profile_mask: User-set profiling flags for job accounting. */
-@@ -445,6 +451,9 @@ int panthor_device_mmap_io(struct panthor_device *ptdev,
- int panthor_device_resume(struct device *dev);
- int panthor_device_suspend(struct device *dev);
+@@ -47,4 +50,8 @@ int panthor_aw_ensure_gpu_access(struct panthor_device *ptdev);
  
-+int panthor_device_suspend_hw_components(struct panthor_device *ptdev);
-+int panthor_device_resume_hw_components(struct panthor_device *ptdev);
+ bool panthor_aw_has_gpu_access(struct panthor_device *ptdev);
+ 
++int panthor_aw_pre_reset(struct panthor_device *ptdev);
 +
- static inline int panthor_device_resume_and_get(struct panthor_device *ptdev)
- {
- 	int ret = pm_runtime_resume_and_get(ptdev->base.dev);
++void panthor_aw_post_reset(struct panthor_device *ptdev);
++
+ #endif
+diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
+index f8549a1baef80..9257ef02acfd7 100644
+--- a/drivers/gpu/drm/panthor/panthor_device.c
++++ b/drivers/gpu/drm/panthor/panthor_device.c
+@@ -140,14 +140,27 @@ static void panthor_device_reset_work(struct work_struct *work)
+ 		return;
+ 
+ 	panthor_sched_pre_reset(ptdev);
++	if (panthor_aw_pre_reset(ptdev) == -EAGAIN) {
++		atomic_set(&ptdev->reset.pending, 0);
++		panthor_sched_post_reset(ptdev, false);
++		goto out_dev_exit;
++	}
+ 	panthor_fw_pre_reset(ptdev, true);
+ 	panthor_mmu_pre_reset(ptdev);
++
+ 	panthor_hw_soft_reset(ptdev);
++
+ 	panthor_hw_l2_power_on(ptdev);
+ 	panthor_mmu_post_reset(ptdev);
+ 	ret = panthor_fw_post_reset(ptdev);
++	if (ret && !panthor_aw_has_gpu_access(ptdev))
++		ret = 0;
++
++	panthor_aw_post_reset(ptdev);
+ 	atomic_set(&ptdev->reset.pending, 0);
+ 	panthor_sched_post_reset(ptdev, ret != 0);
++
++out_dev_exit:
+ 	drm_dev_exit(cookie);
+ 
+ 	if (ret) {
+diff --git a/drivers/gpu/drm/panthor/panthor_pwr.c b/drivers/gpu/drm/panthor/panthor_pwr.c
+index 66a2c54b070dc..eef400c4bc6fb 100644
+--- a/drivers/gpu/drm/panthor/panthor_pwr.c
++++ b/drivers/gpu/drm/panthor/panthor_pwr.c
+@@ -113,6 +113,9 @@ static int panthor_pwr_reset(struct panthor_device *ptdev, u32 reset_cmd)
+ 		if (reset_pending(ptdev)) {
+ 			drm_WARN(&ptdev->base, 1, "Reset already pending");
+ 		} else {
++			if (!panthor_aw_has_gpu_access(ptdev))
++				return 0;
++
+ 			ptdev->pwr->pending_reqs |= PWR_IRQ_RESET_COMPLETED;
+ 			gpu_write(pwr->irq.iomem, INT_CLEAR, PWR_IRQ_RESET_COMPLETED);
+ 			panthor_pwr_write_command(ptdev, reset_cmd, 0);
+@@ -622,5 +625,9 @@ void panthor_pwr_resume(struct panthor_device *ptdev)
+ 	if (!ptdev->pwr)
+ 		return;
+ 
++	/* clear any pending resets on resume to prevent blocking future resets */
++	scoped_guard(spinlock_irqsave, &ptdev->pwr->reqs_lock)
++		ptdev->pwr->pending_reqs &= ~PWR_IRQ_RESET_COMPLETED;
++
+ 	panthor_irq_resume(&ptdev->pwr->irq);
+ }
 -- 
 2.43.0
 
