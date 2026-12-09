@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FFD606A330
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 06:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DF1606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 06:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP07BowU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHw9wB7N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1188610FF6B;
-	Wed,  9 Dec 2026 06:45:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 07C5210FF28;
+	Wed,  9 Dec 2026 06:48:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AE4010FF6B
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 06:44:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B174110FF99
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 06:48:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8034343869;
- Wed,  9 Dec 2026 06:44:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518241F0092B;
- Wed,  9 Dec 2026 06:44:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8487A41126;
+ Wed,  9 Dec 2026 06:48:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D511F00A04;
+ Wed,  9 Dec 2026 06:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796798698;
- bh=Xfi2AG8kUg/VHwIQtDKU9toL8nAurIuNdVfiloOtdto=;
+ s=k20260515; t=1796798929;
+ bh=Tco7vhbRgFnOZSwlPwKTnhdDpTKFAv8EHoufpPY1ccA=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=NP07BowUiP5nZO8kMCy8yLraU9qlVwfSl6BS0EJWVl3vRPpvkq6C7ni/4rI4DOxyl
- 2bLF0+wD0/e06x2LEoWU/kyrr0OoU6kNCMCQ/2qoni9YS6djlXCTcbKqstJKYZL1Xz
- GfA0fEWaa7JzXSRBYkcvRERMlWnjx6oG5j6Vf95fjVjxazKcxBAy98+0B8udvwPjQ/
- 870HQdH+p1Q4vp6QVFQ8cGcXyjDH0J1rV0tFluQg2OPk1A9cRuYquLogeF+3u4ac/8
- JvDM6tGQWCwFpPdSkK2u6mw19WU2W1waPy0C5D8RIAB74NuSuUU9IaNmklIXJjHSUE
- u1NwsJD+K336w==
-Message-ID: <sashiko-outbox-258157@kernel.org>
+ b=ZHw9wB7Nt8YXMIPHZoqM5vTt/KUsjaoWecaTTwfsRXD25POe4zJzsh3kHWUf4ZASs
+ rxD4EBImz1o1War1D81o9VLRa5BrI2x5MvtOUVHJ3xeRpOs4grexOfPLk3HWrDTeP/
+ /TXSMzSfxtEhSa4/pV+s6jSo9jfjbCUErt4csIvTsUDkxPzWNMO/aFo7RdppeReXfU
+ jrWBKrCOMozzcC9AOhVll9yzpQ12C0zLywB9ZQWQB2ACv90ecDAcAdC3GA3am/yoYT
+ Sda0I8kmVvLyTtYdon19ZYR/SlGKnySD64pXA9LN9NroYOmH/4+H0HX4fAHauQrkzg
+ 2Kj32tkEnJOUQ==
+Message-ID: <sashiko-outbox-258168@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/6] drm/imagination: Release firmware after init
+Subject: Re: [PATCH v5 3/6] drm/imagination: Save metadata from firmware
 To: "Alexandru Dadu" <alexandru.dadu@imgtec.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209-b4-commonize-fw-segment-loading-v5-4-baa12b04ed20@imgtec.com>
+In-Reply-To: <20261209-b4-commonize-fw-segment-loading-v5-3-baa12b04ed20@imgtec.com>
 References: <20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com>
- <20261209-b4-commonize-fw-segment-loading-v5-4-baa12b04ed20@imgtec.com>
+ <20261209-b4-commonize-fw-segment-loading-v5-3-baa12b04ed20@imgtec.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:44:56 +0000
+Date: Wed, 09 Dec 2026 06:48:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,117 +61,132 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/imagination: undefined symbol pvr_exp_fw_support in
+- [High] drm/imagination: undefined pvr_exp_fw_support in
   pvr_fw_load_version()
-- [Medium] drm/imagination: metadata UAF/NULL deref in pvr_fw_info_get()
-  on remove
+- [High] drm/imagination: metadata UAF in pvr_fw_info_get() during
+  pvr_remove()
 --
 
-commit 4eb257d2e0292c1b1f6226d1437c17bbc575f137
-Author: Matt Coster <opensource@mtcoster.net>
+commit 43754f51dd4d7bcae731e4525fa01b679c97c4b1
+Author: Alexandru Dadu <alexandru.dadu@imgtec.com>
 
-drm/imagination: Release firmware after init
+drm/imagination: Save metadata from firmware
 
-This commit stops retaining the struct firmware handle in pvr_dev->fw_dev
-after initialization, passing it through metadata loading and firmware
-processing and releasing it at the end of pvr_device_gpu_init().
+This commit extracts firmware version and section layout metadata from the
+firmware binary into a heap-allocated struct pvr_fw_metadata, moving firmwa=
+re
+header parsing into pvr_fw_info.c.
 
-> diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/i=
-magination/pvr_device.c
-> index 0c4832d2cce1b..aa9a117c0038b 100644
-> --- a/drivers/gpu/drm/imagination/pvr_device.c
-> +++ b/drivers/gpu/drm/imagination/pvr_device.c
+> diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagi=
+nation/pvr_fw.c
+> index cbde54c7291c7..2a5dcd9aeed71 100644
+> --- a/drivers/gpu/drm/imagination/pvr_fw.c
+> +++ b/drivers/gpu/drm/imagination/pvr_fw.c
 
 [ ... ]
 
-> +out_release_firmware:
-> +	if (err)
-> +		pvr_fw_free_metadata_and_device_info(pvr_dev);
-> +
-> +	release_firmware(firmware);
+> @@ -1549,8 +1387,8 @@ pvr_fw_info_get(const struct pvr_device *pvr_dev,
+>  	if (fw_info._padding_4)
+>  		return -EINVAL;
 > =20
-> -	return pvr_fw_init(pvr_dev);
-> +	return err;
->  }
+> -	fw_info.major_version =3D pvr_dev->fw_version.major;
+> -	fw_info.minor_version =3D pvr_dev->fw_version.minor;
+> +	fw_info.major_version =3D pvr_dev->fw_dev.metadata->version.major;
+> +	fw_info.minor_version =3D pvr_dev->fw_dev.metadata->version.minor;
+> =20
+>  	err =3D PVR_UOBJ_SET(args->pointer, args->size, fw_info);
+>  	if (err < 0)
 
-[Severity: Medium]
-Can pvr_fw_info_get() hit a use-after-free or NULL pointer dereference on
-pvr_dev->fw_dev.metadata during device removal?
+[Severity: High]
+Can this dereference a freed or NULL pvr_dev->fw_dev.metadata if
+DRM_IOCTL_PVR_DEV_QUERY races with device removal?
 
-In commit "drm/imagination: Save metadata from firmware", firmware version
-queries moved from inline fields on pvr_dev to the heap-allocated
-pvr_dev->fw_dev.metadata, which is freed in pvr_device_gpu_fini().
-However, pvr_remove() calls pvr_device_fini() before drm_dev_unplug(), so
-concurrent DRM_IOCTL_PVR_DEV_QUERY ioctls can still pass drm_dev_enter()
-while metadata is being torn down:
+CPU0                            CPU1
+pvr_ioctl_dev_query()
+  drm_dev_enter()
+  pvr_fw_info_get()
+    PVR_UOBJ_GET()
+                                pvr_remove()
+                                  pvr_device_fini()
+                                    ...
+                                    kfree(pvr_dev->fw_dev.metadata)
+                                    pvr_dev->fw_dev.metadata =3D NULL
+    metadata->version.major
+      <-- use-after-free
+                                  drm_dev_unplug()
 
-CPU0                                CPU1
-pvr_remove()
-  pvr_device_fini()
-    ...
-    pvr_fw_free_metadata_and_device_info()
-      kfree(fw_dev.metadata)
-                                    pvr_ioctl_dev_query()
-                                      drm_dev_enter()
-                                      pvr_fw_info_get()
-                                        fw_dev.metadata->version
-                                          <-- use-after-free
-      fw_dev.metadata =3D NULL
-  drm_dev_unplug()
+Previously pvr_fw_info_get() read inline fields in struct pvr_device, which
+stayed alive until the final DRM device reference dropped.  Now pvr_remove()
+calls pvr_device_fini() -> pvr_device_gpu_fini() ->
+pvr_fw_free_metadata_and_device_info() before drm_dev_unplug() stops new
+drm_dev_enter() callers and synchronizes active ioctls.
 
-If CPU1 enters after fw_dev.metadata is cleared, it dereferences NULL
-instead, causing a kernel oops.  Freeing the metadata after
-drm_dev_unplug() (or moving drm_dev_unplug() ahead of pvr_device_fini())
-would ensure active ioctl readers have drained first.
+Because PVR_UOBJ_GET() can sleep between drm_dev_enter() and reading
+pvr_dev->fw_dev.metadata, a concurrent unbind can trigger a use-after-free
+(potentially copying freed slab memory to userspace) or a NULL pointer
+dereference.  Managing metadata with drmm or freeing it after
+drm_dev_unplug() would avoid this race.
 
 [ ... ]
 
 > diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/=
 imagination/pvr_fw_info.c
-> index 6a177548594b7..06a9a8b781533 100644
-> --- a/drivers/gpu/drm/imagination/pvr_fw_info.c
+> new file mode 100644
+> index 0000000000000..6a177548594b7
+> --- /dev/null
 > +++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
-> @@ -232,9 +232,9 @@ pvr_fw_info_header_validate(struct pvr_device *pvr_de=
-v,
->  }
-> =20
->  static const struct pvr_fw_metadata *
-> -pvr_fw_load_metadata(struct pvr_device *pvr_dev, size_t *device_info_off=
-set_out)
-> +pvr_fw_load_metadata(struct pvr_device *pvr_dev, const struct firmware *=
-firmware,
-> +		     size_t *device_info_offset_out)
->  {
-> -	const struct firmware *firmware =3D pvr_dev->fw_dev.firmware;
->  	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
 
-[Severity: Medium]
-Is pvr_exp_fw_support missing a definition?
+[ ... ]
 
-Commit "drm/imagination: Save metadata from firmware" added an extern
-declaration for pvr_exp_fw_support in pvr_fw.h and referenced it in
-pvr_fw_load_version() (reached from pvr_fw_load_metadata() ->
-pvr_fw_info_header_validate()), but never defined the symbol anywhere in
-the tree:
+> +static bool
+> +pvr_fw_load_version(struct pvr_device *pvr_dev,
+> +		    const struct pvr_fw_info_header *header,
+> +		    struct pvr_fw_version *version_out)
+> +{
+> +	struct drm_device *drm_dev =3D from_pvr_device(pvr_dev);
+> +	bool invalid =3D false;
+> +
+> +	struct pvr_fw_version version =3D {
+> +		.major =3D header->fw_version_major,
+> +		.minor =3D header->fw_version_minor,
+> +		.build =3D header->fw_version_build,
+> +		.open_source =3D header->flags & PVR_FW_FLAGS_OPEN_SOURCE,
+> +	};
+> +
+> +	if (!version.open_source) {
+> +		drm_err(drm_dev, "Firmware is not open-source compatible (found versio=
+n " PVR_FW_VERSION_FMT ")\n",
+> +			PVR_FW_VERSION_FMT_ARGS(&version));
+> +		invalid =3D true;
+> +	}
+> +
+> +	if (version.major =3D=3D 0 ||
+> +	    (version.major > PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && !pvr_exp_fw_=
+support) ||
+> +	    (version.major !=3D PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && pvr_exp_f=
+w_support)) {
+> +		drm_err(drm_dev, "Firmware version is unsupported (known range is 1..%=
+u inclusive, found "
+> +				 PVR_FW_VERSION_FMT ")\n",
+> +			PVR_FW_MAX_SUPPORTED_MAJOR_VERSION,
+> +			PVR_FW_VERSION_FMT_ARGS(&version));
+> +		invalid =3D true;
+> +	}
 
-drivers/gpu/drm/imagination/pvr_fw_info.c:pvr_fw_load_version() {
-    ...
-	if (version.major =3D=3D 0 ||
-	    (version.major > PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && !pvr_exp_fw_sup=
-port) ||
-	    (version.major !=3D PVR_FW_MAX_SUPPORTED_MAJOR_VERSION && pvr_exp_fw_s=
-upport)) {
-    ...
-}
+[Severity: High]
+As reported by kernel test robot on v1 [1], is pvr_exp_fw_support missing a
+definition?  pvr_fw.h declares extern bool pvr_exp_fw_support, but it is
+never defined anywhere in the tree, causing link or modpost failures whenev=
+er
+CONFIG_DRM_POWERVR is built.
 
-With PVR_FW_MAX_SUPPORTED_MAJOR_VERSION set to 1, the condition simplifies
-to version.major !=3D 1 regardless of pvr_exp_fw_support, so plain -O2
-builds can fold away the load and hide the missing symbol while also
-making pvr_exp_fw_support ineffective.  When dead-load elimination does
-not remove the reference (for example under CONFIG_KCOV or
-CONFIG_GCOV_KERNEL), linking or modpost fails with an undefined symbol
-error for pvr_exp_fw_support.
+In addition, when pvr_exp_fw_support is true, the version.major !=3D
+PVR_FW_MAX_SUPPORTED_MAJOR_VERSION check still rejects every major version
+other than 1 instead of allowing experimental major versions above
+PVR_FW_MAX_SUPPORTED_MAJOR_VERSION.
+
+[1] https://lore.kernel.org/r/20261126130340.K8Rznt4t-lkp@intel.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-commoni=
-ze-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com?part=3D4
+ze-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com?part=3D3
