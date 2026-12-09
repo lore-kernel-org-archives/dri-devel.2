@@ -2,85 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5481B606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 04:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB66F606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 04:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGb7Q67/
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=msC5OLAw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18CB810E450;
-	Wed,  9 Dec 2026 04:02:37 +0000 (UTC)
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com
- [209.85.215.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45C3010E6CB
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 04:02:29 +0000 (UTC)
-Received: by mail-pg1-f169.google.com with SMTP id
- 41be03b00d2f7-cded3aee68bso269068a12.0
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 20:02:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796788949; x=1797393749; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+IIdASkiAYdeOmzZ3CRk5+RioheqykDwbtsBg8fnJkk=;
- b=JGb7Q67/XF8IvZbH1iA9YsfCFhOpDgc7EztNf35W0yIq0+2Wopm7LEPTAbE8BEsPvP
- n6kHz1FvtbyW3/a2ap7qPZTYHXoporcdLO1wOt9Frqb7S1tj9uKS6ENHBXcoOZxNCJaC
- EtEXu5Nmas9fsa6JkVCIc/TNBpjGTv7SfuCEWupTkhDv3LZEaphcjVg9Lnqg+jNNeG8+
- +CnbJWhHXPJG60rYgcfE7xUDlL4d22pN6KpMX0QqPerecBdsM4+43HOnZniiHvesMax3
- PpJ/dZ0AGQVRL8lVq8V1XcJtqLtRHowMRm4nC8DCH91IPXCrvS1b+eadT0pcT+aaGzZH
- TW2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796788949; x=1797393749;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+IIdASkiAYdeOmzZ3CRk5+RioheqykDwbtsBg8fnJkk=;
- b=mLJ1/IhWu/aZorSWunRXQ9vS55oIhaELvGHPn8Om5vFra/tCu6BKxE9ggXWqa7eXiz
- XKg+fvOuPAZjB7g2iI3MXsgBTZPFgHXUwO5ST3cP3YjPjpBbYVfGcI7SkdSirswMFYgK
- wn37/Woctr7xcB5u2SkRwJdK9mHEKYe3XOWsx96DqqUKX06C39ulA+kXVqpBcYehKOSk
- Z1ZVxnmAJKoKCZoPpv8s/AhiQ16/RriSoonP7Zs4JJp7EZOCJ+pAbYc/9VxWREjYa11A
- a9EiJMTAKQG4TviGSTVkiUk/7XgP7E95L3ZGq+P3hdeBTh02ga6eZHoiX8t+qu1S/7+p
- ZkoA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHOc4NYNWZnybtFQ32CS6BNecdXCGB3B9M9wBz9F4m1FduiHEPs80Uap0B3Fb1WobahrPXXtreiWPw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEhhHvCTNTge3UtU4ifBjlIkI9BO1rzAC+28AmJtpaV7OExVaxP
- GtOQCUDZf8+Br3N7XalMH5GENuGew19IhMj98HCDaT9vj1cd9Xp0Vohl
-X-Gm-Gg: AZFdTZcU4sjwmwtGJZow6KvXKNk0b2eZMTLx1oUc/VnFIoh83PG3vCoMwjyHXpjX+VX
- NlKK4ko5ykspfhrYxbSexfaxx1JcEOBLfQdeR6JrJvXiMi2Km5Kiu237UuL7H8HXVj2TVtUTs90
- i/ieN7wFrxXcis8AYy6Hk0/VgFveY5f/8pYBTeO9ztx4l+DWUAPm4aFYiynr1mrvZFhPEYywZFK
- yRKIXSNcPTiBL7AoStehQd3upwzJU1SQCBxfXBGavTjJAeTK/zB0cLPVP9UvKTrdZQsCbI7tvdo
- tbsmev2oVsLpD8K94P5QqOogqKZ5mQkJk0G7hj+IryXt+u9E+gGSp0Wl4hHVkp0xRjZNrd5/A0a
- E7xkSMGpqpKEdp1ccRwQDV5QJjOYMYeAP+Z5Lk3LoU2CAvjX1/lE8RBIGNaXSw4fuwmGGTYrk9A
- TGx6vc9QvPOmlwmKU/gRPKlYQxz/TOUgdDIykeMYLEmEDA0RVgEgF8z6JPkjNIQb1jzuCIndFq6
- +t1bBz3npT0gAS7TVhTpI6FvPcz98fc77WJqRDWwpZzDH+4FTHOIhCSd0SVHK7wIs99/050p8WD
- R3QcxgaS4KfInmpLKl2o9scWvkRzrRFfWvpgstW7WvL1Rz1TjYNlpx4Q1dOCj85xQq1YaUfoBYf
- 6WwSMqLyuBH3nFtwZXkcftdXudu8iYJbdz88WpapQle/upRLaoQnys8mxii3jCrXjiVKZvEjYii
- sWMA==
-X-Received: by 2002:a17:90b:5863:b0:3b1:bd6d:fcc2 with SMTP id
- 98e67ed59e1d1-3b86f3a7f0fmr1182013a91.40.1796788948623; 
- Tue, 08 Dec 2026 20:02:28 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b884cd9fedsm78063a91.16.2026.12.08.20.02.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 20:02:28 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Jiang Liu <gerry@linux.alibaba.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-Subject: [PATCH 2/2] drm/amdgpu: restore the HD audio function after the S3
- suspend abort reset
-Date: Tue,  8 Dec 2026 20:01:58 -0800
-Message-ID: <20261209040158.12894-3-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209040158.12894-1-rosenp@gmail.com>
-References: <20261209040158.12894-1-rosenp@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 68C3210E0E7;
+	Wed,  9 Dec 2026 04:07:03 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 28FFC10E0E7
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 04:06:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yI
+ 8aahQ6ZAEBjX5k5Gx/jATjXzn94nCKEeKbzNcimhs=; b=msC5OLAwlxDaOdjBgt
+ yUNC4VZfLUfj8ve0qs52Y6nW2i1rqE7MKKt4Bw0dh6400byMmKHfUn5AucOcdUzo
+ 1YscG+apZvUeEHTKnAl0sMjlKFHBgTVBzkQ35JqB6HzbnvOzQQFyDdeKr4zzFp0f
+ DtPtOqY2zuGaThw0MZkVWB9vo=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+ by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
+ _____wD3H5PT0xhrV_qdNg--.58374S2; 
+ Wed, 09 Dec 2026 12:06:44 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>
+Cc: linux-rockchip@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org, Shirong Zhao <shxzhaosr@163.com>,
+ Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3] drm/rockchip: vop: avoid divide-by-zero and shift UB in
+ scaler helpers
+Date: Wed,  9 Dec 2026 12:06:41 +0800
+Message-ID: <20261209040642.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3H5PT0xhrV_qdNg--.58374S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GFyfXw4kCr4rAr13CrWUCFg_yoW7CryUp3
+ 95CryYvrWDKF4Ivws7G3W3ZrW5Cwnakay7Krn3twnIvF4Fgr4vyr12g3yYvwsFvr129r43
+ trZ8t34UCF4jy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piwF4PUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RcLSWsY09cL9AAA3w
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,67 +57,145 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On an aborted S3 suspend, soc15_common_resume() resets the ASIC after
-the PCI core has restored the config space of the GPU's HD audio
-function. The reset clears it again: on a Radeon VII the function comes
-back with its command register and BAR0 at zero, every register read
-returns all ones and HDMI/DP audio stays dead until a reboot:
+scl_cal_scale() and scl_cal_scale2() compute fixed-point scale factors
+from userspace-controlled plane sizes without validating them.  Several
+degenerate sizes lead to undefined behaviour.
 
-  snd_hda_intel 0000:0b:00.1: CORB reset timeout#2, CORBRP = 65535
+Divide by zero:
 
-The device link from the audio function to the GPU makes its driver
-resume after ours, so restore its saved state after the reset.
+ - scl_cal_scale2() runs unconditionally on the non-ext VOP path, even
+   for an unscaled plane.  A plane clipped against the CRTC edge can
+   leave a one-pixel destination, so dst_w or dst_h is 1 and the helper
+   divides by (dst - 1).  A 1x1 plane (src == dst == 1) computes 0 / 0.
 
-Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
-Cc: stable@vger.kernel.org # 6.15+
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+ - On the ext scaler path, scl_cal_scale() divides by zero for a plane
+   scaled down to dst == 1.  Both cases need DRM master, but clipping to
+   the screen edge is a normal operation for a compositor.
+
+Negative left shift:
+
+ - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
+   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
+
+ - src == 0 shifts a negative value left in both helpers.  A sub-pixel
+   source width gives src == 0 after the 16.16 conversion, and the chroma
+   width src_w / hsub is 0 when a YUV plane has src_w == 1 and hsub == 2.
+
+Both shifts are undefined behaviour and the truncated result is a
+meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: the
+original formula already evaluates to 0 there.)
+
+Handle the degenerate sizes explicitly:
+
+ - In scl_cal_scale2(), src == dst returns
+   1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT, the fixed-point 1.0 factor for
+   this register.  The original formula produces exactly this value for
+   every src == dst >= 2, so only the 1x1 case changes.  The test must
+   come before the dst < 2 test, or a 1x1 plane would be treated as an
+   overflow instead of a 1:1 scale.
+
+ - dst < 2 returns 0xffff, the largest 16-bit factor, matching
+   vop2_scale_factor().  This is a saturation value, not a real ratio:
+   with a one-pixel destination the factor only affects the position of
+   a single sample.  For dst == 0 the old formula wrapped (0xf000 for
+   src == 2); it now returns 0xffff.  Neither value is meaningful.
+
+ - src < 2 returns 0, which for src == 1 is what the original formula
+   already produced, i.e. every output pixel samples the single source
+   pixel.
+
+The arithmetic now uses u32 and the result is clamped to 0xffff.  For
+valid inputs the clamp changes nothing; it replaces the previous silent
+truncation and is defensive.
+
+The new 0xffff result also reaches vop2_post_config(), which shifts it:
+
+	val = scl_cal_scale2(vdisplay, vsize) << 16;
+
+uint16_t is promoted to int before the shift, so a factor with bit 15
+set shifts into the sign bit, which is undefined behaviour.  This was
+not reachable before: vsize is rounddown(vdisplay * 200 / 200, 2), so
+the quotient used to stay below 0x8000.  With the saturation above,
+vdisplay == 1 gives vsize == 0 and the helper returns 0xffff.  Cast the
+result to u32 before the shift.  The horizontal factor is OR-ed in
+without a shift and needs no cast.
+
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-257975@kernel.org/
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
- drivers/gpu/drm/amd/amdgpu/soc15.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+v3:
+ - Cast the scl_cal_scale2() result to u32 before the << 16 in
+   vop2_post_config().  The new dst < 2 saturation can return 0xffff,
+   which a promoted signed int shifts into the sign bit (Sashiko).
+ - Clamp the factor to 16 bits and mention that it replaces silent
+   truncation.
+v2: https://lore.kernel.org/all/20261209032252.36-1-shxzhaosr@163.com/
+v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
-index 297cda6fc998..c64570a29b11 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc15.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
-@@ -1313,6 +1313,25 @@ static int soc15_common_suspend(struct amdgpu_ip_block *ip_block)
- 	return soc15_common_hw_fini(ip_block);
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.h  | 23 +++++++++++++++++++++--
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c |  2 +-
+ 2 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..679777f 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,12 +355,31 @@ enum vop_pol {
+ 
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
+-	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
++	u32 fac;
++
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
  }
  
-+/*
-+ * The ASIC reset also resets the HD audio function, after the PCI core
-+ * restored its config space for this resume. Its driver resumes after
-+ * ours because of the device link to the GPU, so put the state back
-+ * before it does.
-+ */
-+static void soc15_restore_audio_state(struct amdgpu_device *adev)
-+{
-+	struct pci_dev *pdev = adev->pdev;
-+	struct pci_dev *audio;
-+
-+	audio = pci_get_slot(pdev->bus, PCI_DEVFN(PCI_SLOT(pdev->devfn), 1));
-+	if (!audio)
-+		return;
-+
-+	pci_restore_state(audio);
-+	pci_dev_put(audio);
-+}
-+
- static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+ static inline uint16_t scl_cal_scale2(int src, int dst)
  {
- 	struct amdgpu_device *adev = ip_block->adev;
-@@ -1324,6 +1343,7 @@ static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
- 		if (r) {
- 			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
- 		} else {
-+			soc15_restore_audio_state(adev);
- 			/*
- 			 * amdgpu_device_resume() decided whether to post the
- 			 * card before this reset, and the card had kept power,
+-	return ((src - 1) << 12) / (dst - 1);
++	u32 fac;
++
++	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src - 1) << 12) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index bfb3841..bf5e842 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -1718,7 +1718,7 @@ static void vop2_post_config(struct drm_crtc *crtc, bool force,
+ 	val = vact_st << 16;
+ 	val |= vact_end;
+ 	vop2_vp_write(vp, RK3568_VP_POST_DSP_VACT_INFO, val);
+-	val = scl_cal_scale2(vdisplay, vsize) << 16;
++	val = (u32)scl_cal_scale2(vdisplay, vsize) << 16;
+ 	val |= scl_cal_scale2(hdisplay, hsize);
+ 	vop2_vp_write(vp, RK3568_VP_POST_SCL_FACTOR_YRGB, val);
+ 
 -- 
-2.56.1
+2.53.0
 
