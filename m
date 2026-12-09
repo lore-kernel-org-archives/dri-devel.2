@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B84606A693
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A9C606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZ1zTmAU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 126EE1123DF;
-	Wed,  9 Dec 2026 15:54:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 177B31123DB;
+	Wed,  9 Dec 2026 15:54:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 33D631123EA
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98B5E1123ED
  for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0B70544213;
+ by sea.source.kernel.org (Postfix) with ESMTP id 807B04370B;
  Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796831685;
- b=THVcFba0500m4Nyp/sGwKMm2bYknG1IomeeH1LxnUCV7Wk3njaYBZdmABy8CubDB4ycC
- +JhSlEWfE+ZmulgcFdDO9wrMOMXZbPkQ39U8L/uRAo7u2TdXQlZU2sZtyqjajwM+UB8fx
- NTaNCKIDXWJkpJhrOVow0KAerUo10Mym19t2yZsP3MnygwKV1dXz9XW5Px4HfuA4mzISa
- S7von3L3Gn274UZrNiNbXdaRAActtTgFTIAZW0H7aSWsbEMwEY6MXUZo53evWuOIGa59A
- TgGWTpZuN3jgmDD4L1UbKITUc0MVEJ2FB3EbWJEizCcvEAEqPMfrJqIWy4dOGCfhRgA==
+ t=1796831686;
+ b=lZrzB3m/K6tR61JCfbPzYazrgutFPDcDJ5lnIR7d+wW8c4dD34d8Xuluk7/2DqkF2I/N
+ 2LuYtiiFAVbmYpOD28UieS/mA+Wqr2HyWqlNqJ/8bvJbl3viuntMCK/D8y80OoXvnuT86
+ DbDZ0D/xUBmECNguNVaOGUzuylE9ZE/ES0yhCTcLF0Yram/RkRTdSYmjUiam8zIUb61O/
+ 9vKiEiyOI3KrQwbA5P+EMD+G0pi42o0Mrh+K5KKhW1FNIIxqTeLYXeFUWjb0c1SziMT7x
+ RoRkegHyU8l1tMEIaJyxBdN24rwXkMbXQFHFNhJWg31RrGj0DNuvYmGfkXfAs2ucRCA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796831685;
+ c=relaxed/relaxed; t=1796831686;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=L/4RcetWEDkmqLhaBvLAMKwTgVN9Kw0wax6M2BR2ang=;
- b=vuOQU5JamdhzGQxDeOBWPMjGm1amzv8hMzh4dynW9nq0v1LUZIbh32KGWp3pF36gbCHA
- mlpJTplx4E842YGt0wwtxHP9RZ5iYP9fUSW78I0tqDYk3EzuNA5OvX1ziqi+4bYJfTVx7
- h6dhnUD3NhaZRCmsdFw6aprF1Zc/SP/XGhUFrQYIgs7N06kYTvpczDF7TOdmV9ESDsYng
- RKA8Xh94s2qa18p2EHck4Ict/C2VT93FqZ81vRc8sv+td8F005VO34brRX83fEFKfhPoH
- g71FQZt8/QfcE+ZMGoQgCiXcCBAAGg6dQm96N78RzMNbSooUGH+wS4pSvZLMAKpZ61w==
+ bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
+ b=QD3lgNJcpkJr7hjYuzmZv8wmfK5ttsjIUN0Zz5n+AZfdnZSVEoqecmlEd7GLmpXAWHcy
+ axdGHRWeI+GsNowjKSG0cCNy/Uof1215ivn804bUlW2nsePFEo4TMTz3UrcwYgnF2ItOM
+ YaSXGBh4U5LSsPIsVkus7K3rTV1ldOFQ31MMfKnO8ios91kuSgJHXwJ0NthvVj9j47AG3
+ T7cdHwnHMqjpnGnmDNw9DO4THXtbD5IaiG0e8s7sm73bnB4nJK6VOrjY+AlwnTCN3JCoM
+ DcsYBNFcUzH6+X4KL0egRVxMYSxt1xpx64iq6U2a9YBWi0j6PDg3T4uyHQLPt1LsqCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id A9EFB1F00A04;
+ by smtp.kernel.org (Postfix) with ESMTPS id D7BFF1F00A07;
  Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796831685;
- bh=L/4RcetWEDkmqLhaBvLAMKwTgVN9Kw0wax6M2BR2ang=;
+ s=k20260515; t=1796831686;
+ bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=FZ1zTmAU83H/96hfBL0v3ZRf+afm3H/2wQ1s6H7MGA4eXsTuwvuU1gTltQDZK7fru
- PMXmyW0GkuW9a/NeDHqoY3IzcfKVteB2Fbbm00F7zXWaICdO2SgqBVcXQUrvG3VIVv
- GDvQZVRJUh6CVjLPJhPbK2fxrT3EY0s9UCamUvzPnUiYQTgi0bqhqnAsW32o3xhPD9
- aMwBSRmO7BkfR9Me6+cTdbS+0TEGulYkH5K2sa+ozLqORRfpv+zvdZ5T4jNTeTIPV6
- ph8ViqxWscZdUqZCHjpz6Ij5Yp5v7DnJm6x8/V4+yjaQazLdxpibODtSpIpK6YljSN
- 7M/ub+UF5ziGw==
+ b=XTt+wNL3yVy31QaEG8fZGsNrsrplRKYNuXohsxMihD1d3GeTaVh7Iv+gGpYhZoH20
+ a+hDrj2PZVxwEHYnH4eRXwYGljjGXVtjz4nX/1A8r1kghdqoDDkD3pCdDKmPgt/Fc5
+ AEfucjd2We1VKt9EaoyhXRam9sc4ziX3IrGWTsNUGZh6L97u11EQ4KAdEftI8QwMdx
+ TZWI1BiJB9eOa/7G2sQtnyPYSjZwsKgbBBwhX/iMqOjaSFST8Z8nRSTQOF+LAbIMel
+ zlu/z20EBHfdxbPDwLxsjD8Iv8HnujkCpt/9FuolyOLeRidkXCvlevpg/OsiLSc/6E
+ 0vAPqo7N+xv3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3DD8C51A23;
+ by lkml.kernel.org (Postfix) with ESMTP id 6C4A551A1F;
  Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 16:54:40 +0100
-Subject: [PATCH 1/2] dt-bindings: display: panel: Add Renesas R63350-based
- panels
+Date: Wed, 09 Dec 2026 16:54:41 +0100
+Subject: [PATCH 2/2] drm/panel: Add Renesas R63350 MIPI-DSI panel driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
+Message-Id: <20261209-renesas-r63350-panel-v1-2-7b15fc57c50d@proton.me>
 References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
 In-Reply-To: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -77,11 +76,11 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=3109;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=10696;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=qlRbfg5C5cK73rcGguX9NOW4O1RvtJN/mhGwY+z/c2E=;
- b=Y4TgDeThbgvn6DZs9WVR3SSGqVge0zsQ8bug3lCcBXF7Xri4torKDhjhWzLCtgRLD9Lu9QLTJ
- tCfHZlb17wPCHj2TDjpEZBi27n6z31DZBCFBacNc3Ow582WAwh7CVKc
+ bh=9RcUo43gzROv6f3ZtQAjFhrikS3Dx3DrVBnRmJEyhqA=;
+ b=8dwhAUO5ShgM8Ay7pqsj9hp/eoGMIpJ0i1KVivF4hkiC6VXXpYZpJ60+vgbx5L57qlRgClJlH
+ 5njKTiAhg7nCHXZ80PjZ0aemR2/NdRh6hwQ+o4dIrLd1t8SUsaIM2+t
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -109,112 +108,332 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add a binding for panels based on the Renesas R63350 MIPI-DSI LCD
-DDIC used in 1080p video-mode panels, including the 5.2-inch Tianma
-panel in the Motorola Moto G5S (whose exact Tianma module model
-number is undocumented).
+Add a driver for Renesas R63350-based MIPI-DSI panels, starting
+with the 1080x1920 Tianma panel found in the Motorola Moto G5S
+(motorola,montana-r63350-tianma).
+
+The initialization sequence is based on vendor device tree data
+for this panel. The panel uses four DSI lanes in video burst mode
+with a 1.8V I/O supply (vddio) and positive/negative analog
+supplies (vsp/vsn).
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- .../bindings/display/panel/renesas,r63350.yaml     | 73 ++++++++++++++++++++++
- MAINTAINERS                                        |  5 ++
- 2 files changed, 78 insertions(+)
+ MAINTAINERS                                  |   1 +
+ drivers/gpu/drm/panel/Kconfig                |  13 ++
+ drivers/gpu/drm/panel/Makefile               |   1 +
+ drivers/gpu/drm/panel/panel-renesas-r63350.c | 255 +++++++++++++++++++++++++++
+ 4 files changed, 270 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml b/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
-new file mode 100644
-index 000000000..aedcf3620
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
-@@ -0,0 +1,73 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/panel/renesas,r63350.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Renesas R63350 based MIPI-DSI panels
-+
-+maintainers:
-+  - Devon Openheim <devopenm@proton.me>
-+
-+description:
-+  The Renesas R63350 is a MIPI-DSI LCD DDIC used in 1080p video-mode
-+  panels, including the 5.2-inch Tianma panel in the Motorola Moto G5S
-+  (whose exact Tianma module model number is undocumented).
-+
-+allOf:
-+  - $ref: panel-common.yaml#
-+
-+properties:
-+  compatible:
-+    enum:
-+      - motorola,montana-r63350-tianma
-+
-+  reg:
-+    maxItems: 1
-+
-+  vddio-supply:
-+    description: Regulator for the 1.8V I/O logic supply.
-+
-+  vsp-supply:
-+    description: Regulator for the positive analog supply (AVDD).
-+
-+  vsn-supply:
-+    description: Regulator for the negative analog supply (AVEE).
-+
-+required:
-+  - compatible
-+  - reg
-+  - vddio-supply
-+  - vsp-supply
-+  - vsn-supply
-+  - reset-gpios
-+  - backlight
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    dsi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        panel@0 {
-+            compatible = "motorola,montana-r63350-tianma";
-+            reg = <0>;
-+
-+            vddio-supply = <&vddio_1v8>;
-+            vsp-supply = <&lab>;
-+            vsn-supply = <&ibb>;
-+            reset-gpios = <&tlmm 60 GPIO_ACTIVE_LOW>;
-+            backlight = <&pmi8950_wled>;
-+
-+            port {
-+                panel_in: endpoint {
-+                    remote-endpoint = <&mdss_dsi0_out>;
-+                };
-+            };
-+        };
-+    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82..2c38ad8dc 100644
+index 2c38ad8dc..fb16e80e7 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -8656,6 +8656,11 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/display/panel/raydium,rm69220.yaml
- F:	drivers/gpu/drm/panel/panel-raydium-rm69220.c
+@@ -8660,6 +8660,7 @@ DRM DRIVER FOR RENESAS R63350 PANELS
+ M:	Devon Openheim <devopenm@proton.me>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
++F:	drivers/gpu/drm/panel/panel-renesas-r63350.c
  
-+DRM DRIVER FOR RENESAS R63350 PANELS
-+M:	Devon Openheim <devopenm@proton.me>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
-+
  DRM DRIVER FOR SAMSUNG DB7430 PANELS
  M:	Linus Walleij <linusw@kernel.org>
- S:	Maintained
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 7a520b4d6..78aa9919d 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -903,6 +903,19 @@ config DRM_PANEL_RENESAS_R61307
+ 	  This panel controller can be found in LG Optimus Vu P895 smartphone
+ 	  in combination with LCD panel.
+ 
++config DRM_PANEL_RENESAS_R63350
++	tristate "Renesas R63350 DSI video mode panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	help
++	  Say Y here if you want to enable support for Renesas R63350-based
++	  MIPI-DSI panels, such as the Tianma panel found in the Motorola
++	  Moto G5S (Montana).
++	  The panel has a 1080x1920 resolution and uses 24 bit RGB per
++	  pixel. It uses four DSI lanes in video burst mode with a 1.8V
++	  I/O supply and positive/negative analog supplies.
++
+ config DRM_PANEL_RENESAS_R63419
+ 	tristate "Renesas R63419 dual-DSI video mode panels"
+ 	depends on OF && GPIOLIB
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index da5175909..8679dfa3a 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -87,6 +87,7 @@ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM692E5) += panel-raydium-rm692e5.o
+ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69220) += panel-raydium-rm69220.o
+ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69380) += panel-raydium-rm69380.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R61307) += panel-renesas-r61307.o
++obj-$(CONFIG_DRM_PANEL_RENESAS_R63350) += panel-renesas-r63350.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R63419) += panel-renesas-r63419.o
+ obj-$(CONFIG_DRM_PANEL_RENESAS_R69328) += panel-renesas-r69328.o
+ obj-$(CONFIG_DRM_PANEL_RONBO_RB070D30) += panel-ronbo-rb070d30.o
+diff --git a/drivers/gpu/drm/panel/panel-renesas-r63350.c b/drivers/gpu/drm/panel/panel-renesas-r63350.c
+new file mode 100644
+index 000000000..9e7295730
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-renesas-r63350.c
+@@ -0,0 +1,255 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * DRM driver for Renesas R63350 based MIPI-DSI panels
++ *
++ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
++ *
++ * Based on vendor device tree data.
++ */
++
++#include <linux/delay.h>
++#include <linux/device-id/of.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/property.h>
++#include <linux/regulator/consumer.h>
++
++#include <video/mipi_display.h>
++
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++
++struct r63350_panel_desc {
++	const struct drm_display_mode *mode;
++	unsigned int lanes;
++	enum mipi_dsi_pixel_format format;
++	unsigned long mode_flags;
++	void (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
++};
++
++struct r63350_panel {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	const struct r63350_panel_desc *desc;
++	struct regulator_bulk_data *supplies;
++	struct gpio_desc *reset_gpio;
++};
++
++static const struct regulator_bulk_data r63350_supplies[] = {
++	{ .supply = "vddio" },
++	{ .supply = "vsp" },
++	{ .supply = "vsn" },
++};
++
++static inline struct r63350_panel *to_r63350_panel(struct drm_panel *panel)
++{
++	return container_of_const(panel, struct r63350_panel, panel);
++}
++
++static void r63350_reset(struct r63350_panel *ctx)
++{
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	msleep(20);
++}
++
++static void motorola_montana_tianma_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
++{
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x00);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd6, 0x01);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xc2,
++					 0x31, 0xf7, 0x80, 0x0a, 0x06, 0x00,
++					 0x00, 0x08);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd3,
++					 0x1b, 0x33, 0xbb, 0xbb);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xce,
++					 0x24, 0x40, 0x49, 0x53, 0x59, 0x5e,
++					 0x63, 0x68, 0x6e, 0x74, 0x7e, 0x8a,
++					 0x98, 0xa8, 0xbb, 0xd0, 0xff, 0x04,
++					 0x00, 0x02, 0x02);
++	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x03);
++	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 20);
++	mipi_dsi_dcs_set_display_brightness_multi(dsi_ctx, 0x00cc);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY,
++				     0x2c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
++	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 80);
++}
++
++static int r63350_on(struct r63350_panel *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	ctx->desc->init_sequence(&dsi_ctx);
++
++	return dsi_ctx.accum_err;
++}
++
++static int r63350_off(struct r63350_panel *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 20);
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 80);
++
++	return dsi_ctx.accum_err;
++}
++
++static int r63350_prepare(struct drm_panel *panel)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++	struct device *dev = &ctx->dsi->dev;
++	int ret;
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++	if (ret < 0) {
++		dev_err(dev, "Failed to enable regulators: %d\n", ret);
++		return ret;
++	}
++
++	r63350_reset(ctx);
++
++	ret = r63350_on(ctx);
++	if (ret < 0) {
++		dev_err(dev, "Failed to initialize panel: %d\n", ret);
++		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++		regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int r63350_unprepare(struct drm_panel *panel)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++	struct device *dev = &ctx->dsi->dev;
++	int ret;
++
++	ret = r63350_off(ctx);
++	if (ret < 0)
++		dev_err(dev, "Failed to un-initialize panel: %d\n", ret);
++
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
++
++	return 0;
++}
++
++static const struct drm_display_mode motorola_montana_tianma_mode = {
++	.clock = (1080 + 120 + 20 + 120) * (1920 + 14 + 2 + 8) * 60 / 1000,
++	.hdisplay = 1080,
++	.hsync_start = 1080 + 120,
++	.hsync_end = 1080 + 120 + 20,
++	.htotal = 1080 + 120 + 20 + 120,
++	.vdisplay = 1920,
++	.vsync_start = 1920 + 14,
++	.vsync_end = 1920 + 14 + 2,
++	.vtotal = 1920 + 14 + 2 + 8,
++	.width_mm = 65,
++	.height_mm = 115,
++	.type = DRM_MODE_TYPE_DRIVER,
++};
++
++static int r63350_get_modes(struct drm_panel *panel,
++			    struct drm_connector *connector)
++{
++	struct r63350_panel *ctx = to_r63350_panel(panel);
++
++	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->mode);
++}
++
++static const struct drm_panel_funcs r63350_panel_funcs = {
++	.prepare = r63350_prepare,
++	.unprepare = r63350_unprepare,
++	.get_modes = r63350_get_modes,
++};
++
++static int r63350_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct r63350_panel *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct r63350_panel, panel,
++				   &r63350_panel_funcs,
++				   DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	ctx->desc = device_get_match_data(dev);
++	if (!ctx->desc)
++		return -ENODEV;
++
++	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(r63350_supplies),
++					    r63350_supplies, &ctx->supplies);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to get regulators\n");
++
++	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ctx->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
++				     "Failed to get reset-gpios\n");
++
++	ctx->dsi = dsi;
++
++	dsi->lanes = ctx->desc->lanes;
++	dsi->format = ctx->desc->format;
++	dsi->mode_flags = ctx->desc->mode_flags;
++
++	ctx->panel.prepare_prev_first = true;
++
++	ret = drm_panel_of_backlight(&ctx->panel);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get backlight\n");
++
++	ret = devm_drm_panel_add(dev, &ctx->panel);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to add panel\n");
++
++	return devm_mipi_dsi_attach(dev, dsi);
++}
++
++static const struct r63350_panel_desc motorola_montana_tianma_desc = {
++	.mode = &motorola_montana_tianma_mode,
++	.lanes = 4,
++	.format = MIPI_DSI_FMT_RGB888,
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
++	.init_sequence = motorola_montana_tianma_init_sequence,
++};
++
++static const struct of_device_id r63350_of_match[] = {
++	{
++		.compatible = "motorola,montana-r63350-tianma",
++		.data = &motorola_montana_tianma_desc,
++	},
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, r63350_of_match);
++
++static struct mipi_dsi_driver r63350_driver = {
++	.probe = r63350_probe,
++	.driver = {
++		.name = "panel-renesas-r63350",
++		.of_match_table = r63350_of_match,
++	},
++};
++module_mipi_dsi_driver(r63350_driver);
++
++MODULE_AUTHOR("Devon Openheim <devopenm@proton.me>");
++MODULE_DESCRIPTION("Renesas R63350 MIPI-DSI panel driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
