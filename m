@@ -2,103 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B96606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:24:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1541606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:28:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O00qhNF6
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=KeD61r6w
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A888E112458;
-	Wed,  9 Dec 2026 16:24:01 +0000 (UTC)
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com
- [74.125.224.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 56B18112458
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:23:56 +0000 (UTC)
-Received: by mail-yx1-f52.google.com with SMTP id
- 956f58d0204a3-67db6d4054eso1096973d50.1
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 08:23:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796833435; cv=none;
- d=google.com; s=arc-20260327;
- b=d6LthRCHWTFKDe9Yhta9BpT1+Fa2z5bS5Kz3LBhu4xB47J31YAmmnqSkMH8iktdHWs
- p5r4Rarx9QaromX25iFIJoJIIK6iOanz+GZKxok3dMyGqxAwZF+6ga6qsaYxsaXNjpew
- K8yR3+AWQQQbKDzgCageCbWL0/8Puv7sCKirR3+UpdOTNTT9Qji9/SVO0UDoHmo3Gzzx
- rlu5eliVLFA+6YOgncfawd9JS8551HmSIeZE/b3CmKzRHPZNgdZcHhkVM2vRx2tc7Fzp
- CH6UwM99RilVujmyvZM7AN+zpOuZ0vfErhAvwk2vWWFZyAIi+FD7OSB4ypki9dU2igE+
- UFiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
- fh=znhx+N3SvNkq3zOBeb05LTpJRhu8oan2BGnAUN5Uum0=;
- b=TrwyhJih25+F3pzU9uoNZnO2zFfRcEfyfByevf2G32/2pdeUf3vq9eHmoMZwLanPGj
- 2p9IyroHUUtt7PI1BEje87n/axV3paWnquh6HvDVI20wDDNn+3txxcxWPLfBHfsUtLmA
- D6gLKSPWxmXVn7hiXdveMYfW0q98Tl75e3qnvx2CnSUy4YhUBo0OXZrbo06PxjB9pV4s
- N8d+rgVpSfDomLCblVQ+/EisA0cKWPRtCpqee630LKGDlQrhTtrDZBvqM/JbPaZ3ZySe
- +OlBU+J0GNLPOlorLcK+R3r4eNUs9XcBQY16g4Tqzu6dvicJa4x2vOl7/I3NxBWwgV0w
- PayQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796833435; x=1797438235; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
- b=O00qhNF6O9PzjLdG++tvprlM26eCmLp2qy3xFrWd096UpuuH07LasQ1GOMVJEwpA8F
- Zf/+c2R+zzI6UzuvaLYOu19VIoMdq1LjDEvONQYUhzGkr/0zG2B2sZsLFHJ4behrF2Qw
- WQrhHKlK31WLyS92i++q7j3sigJcQz+X+Kd38HMH1dFkPWfQ8ZRAufMfMzbFj11BbYeF
- uUq5aHpr8aO1avVaSV66N+Fh+7HxO0zVsILZAcrAhJtUUY+/Sugd30Hk8lbjSI1FXGuD
- TJ1KKbsXA31AH0S2DMV0Q9pdgk3UhxGSmgM3+1HLrRFdR6wmD+iXA3eY4A6OGrw1JSpq
- gmQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796833435; x=1797438235;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
- b=F4mWSkKMeIV8kcvrcje1Bl//5MymV9LzB3x8rR2BtuOlBMNpAaw2ToyhhUUeCZ3p3z
- NcrrpOKsZqU2z80qb8Bd+ilD3Xz9RZ2xqIR6CcvMliEIIAzZ2xGQxgkly4cEoTGvE4my
- HG0Li1b4HvxSUS7S/6v6rCGubFnu6drS0jbE0OAqIZUj4wmHKJgUhsXrPRXkspi5N+eI
- lnM2wfY029CEfMXs5n1Ut6LLJzTtpQQRNlDpc5yJF+Au03QvELNV5SinaM6dvD00Qpki
- ZqBSbGGUb0odYa46cNlaQIbln6tmUCH7l8OpNcBc39YYUAaw6yHiQsDLk74kIDSzh4Qf
- GArQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHURqBcHITnyG/OnXeEv4iIdp46c2vQSPu7/SmrBu3fbwmewHEoeL49ENx2BHtEK3rs6lIJptKAFHE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9OzrZG3oVBkH1Y2pBMz1sEHZMAQ+jguX99/REF6pzoPHNdFW1b
- AxuSNwVy/5OwsZodvfmI0fIHd/EfWsdMaBtUmrqZv9CwChnbnIhr6Dzt4bZM0XY+hYkwa3ftL23
- JeEjDA+ImTeoizTqZhkTENMQGAZR0SRc=
-X-Gm-Gg: AZFdTZdp+XWaF0+yiNuou3e5uXj9NDY5h7Msipupbv6c6QO6PSBKieUIpbtnGzqILEZ
- EtBYzfQ22XH+EUxPmlCU9LStXxm4ZAwx4MjP3ZR3qwCiZOHEJa9hlidEXqRkUU+itscOmidMRYK
- m4uYMNKKfxlSppXXnl7oWWqRPnubDGqe+kD6vhmRu6Pley0ufsOWpoJj+IB/GPYbgYV/fDm7ybR
- 8ZmNc1D7WX76PmG/FvWqfpsHIOzPhhnDKdc5hSP8ZSGcq1HmAK/RBTISz+zPTO28Oecr5DbzblI
- AwXDe1TaHM7i9qGX4Hcbf9uDUqZXkbvGkjLM8IhCcNvGpT6JE7KwLYCMB+0TgeaEFml9AjtL96m
- JivNH44wS1YGKTYuw8lxRAUcv9aLwZEUqRyfplN8=
-X-Received: by 2002:a05:690e:a49:b0:67d:ad09:ba96 with SMTP id
- 956f58d0204a3-6802dad8701mr1220341d50.19.1796833434940; Wed, 09 Dec 2026
- 08:23:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D53F11245E;
+	Wed,  9 Dec 2026 16:28:43 +0000 (UTC)
+Received: from CWXP265CU010.outbound.protection.outlook.com
+ (mail-ukwestazon11022142.outbound.protection.outlook.com [52.101.101.142])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D2D3811245E
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:28:36 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MUcgsZRp/HKXs3XW8+vjK1x7ADXmQ7MD5Ea8HjwUTvjlOEUyFQHyHmgTPipAQIm4A2NOM2Czbz/vOwUIUMte84AsnldfLUrsWXXgZjPlTgPKKU2pDJLpnoFHtFvtATxEtjbGWyk1dafVo0B8UxFCxwO66S1uZKsZLL9/3U5y6iVUrFqskDYHsbmukbxxrTu0dK5C7ZRRRXCXz+5PoUh30OeGFrAeJvpoE8V1N/jfhwbLNrf8z7sLNS1F1pVjHsxqwWut0aa7NdhHf4Ag4FspO6tvJ9L/r3+Mfli1BXPyAIdRv+kn3omlVeeUjvQ64qq3nrA1rab8WrXs1yrOfu/MDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=STASZhTLtZTGBvZeRUXHirlqKpejCN8KKzzZNsjIZUc=;
+ b=R125g+1TVN5rOPs0hK2pngCQHThb5Om7bR0p3K8Uw+o9Fv/TmB1dkfph4gHr2J1ycCNoJkwDXV45V70buWWY3Aur68UVyj12fYK05cUr12LTlAmvjuq8LwRad2l8ZazSrmba50VKtp2GRSRy9IGOPU70iXpkqmuvUn7kyxERppeg9Y4r3384y1dYZhfz0euUAi3xROesFc+A6uSYr/T2s/R5IA0iP5YntgAO3lfAYPqPsKau99WT9QihtcBnTGWYczhwERcSpA/lvhhmbUqa4CD9JtN78bkQZl00eJFs2dUEfrOqlkgXvPpbHzFjvGBAGdwigb048xDJ1GLyXwsRSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=STASZhTLtZTGBvZeRUXHirlqKpejCN8KKzzZNsjIZUc=;
+ b=KeD61r6w7HcopqeyN679AA6nYH4lJQxyqzPGrs2AICynIWgR6m9A5FDUbz2mCNCPzWd9Uyvo2CNCbJlWbDk4/B46GrX/7Tk4OhkdyPP7va1pdPAK5mvqn3+befGI0XvfK36qrRxOUugzpMr7yUyTHPCqyrJQmCxv9oVSScRiTcQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO6P265MB6112.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2b0::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 16:28:31 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 16:28:31 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 16:28:30 +0000
+Message-Id: <DNGCE36V04NZ.29G44PT2ROY7X@garyguo.net>
+Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: drm: expose pinned registration data
+From: "Gary Guo" <gary@garyguo.net>
+To: "Danilo Krummrich" <dakr@kernel.org>, <aliceryhl@google.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <daniel.almeida@collabora.com>,
+ <ojeda@kernel.org>, <boqun@kernel.org>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <tmgross@umich.edu>, <tamird@kernel.org>, <acourbot@nvidia.com>,
+ <work@onurozkan.dev>, <alvin.sun@linux.dev>
+X-Mailer: aerc 0.22.0
+References: <20261209161032.1613851-1-dakr@kernel.org>
+In-Reply-To: <20261209161032.1613851-1-dakr@kernel.org>
+X-ClientProxiedBy: LO4P265CA0140.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c4::13) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202100555.3122236-1-gye976@gmail.com>
- <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
- <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net>
- <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
- <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
- <CAKbEznuUBefS+dB5ZjaDMZYTm+YGz405TX36vDGY5wBtvo1CtA@mail.gmail.com>
- <102a2bbe-f55c-4a6a-9ab8-24b9756cc925@ursulin.net>
-In-Reply-To: <102a2bbe-f55c-4a6a-9ab8-24b9756cc925@ursulin.net>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Thu, 10 Dec 2026 01:23:43 +0900
-X-Gm-Features: Aa3M54pUBstzlk8CFn7ujm2Cu1l_WM2SgBGqnDxdF0rRpo5ofKZiyKP5cBJavOc
-Message-ID: <CAKbEzntitHCETT9cnN_if7wmmbO1Xq6TiiBQ+6BHJycBAS==sg@mail.gmail.com>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: phasta@kernel.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- Oded Gabbay <ogabbay@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO6P265MB6112:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8e226d35-6953-4e20-8cc7-08df56117692
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|10070799003|1800799024|376014|7416014|56012099006|18002099003|6133799003|921020|22082099003|261021123027099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: M2F5iuApPKvMVxYuJsU7WyxGNnfAz7BrLnbd4+WqrUJutRO1n8GSbQo0B5JSNSCYzyh3MmEG+xF21IWjKy7urGvPuhGY4+vqkrh9UA/XSn2uqlp63oVdqKSk9ZmcJwu7D92oDma+ng/48zhMtpOOrmFF5nwfxNLWfJdzIRW3L38KEVq2dvf1u/Uu3+61kKeEUyiskYoJMspOovM8WMA/cwEJ29KPPDj21iixzhkJE/M8EaZuVpa4e2DlGr5tqfuYspl0jSfR+D9a3ovRUe9DiBKA1EMMZFoelw8pyFrJ3tSkfQONebO3x4rUUrR5hwhkbcU1rwPfA9aJvPGIORrli/bRvX7lbNe2E/2s0P67GtaI4WYlAzNv4JZOSkNfAkCkOo92kMabQA+5GkJFR7fXE7wZDG7PKNJdb/w1xntkX3SoBsxHEg9i2Xt6l5bxzv1VjYsAlqDfvG1w0Bka5Lq0Gl7BoKpk/Pgmcc8qyQS7ZAKmeJ7sFXl1hXRa6GanSV6TYZ0b5Lb32d5me/HiEiJQOFzLSGT+Ttq4zjZpxJfJV4I0f34kjl96+wa8k6jAhqThpc9mGoUpc0c3+JWYmRP7JbQpVEFpwoT3ktpadh1dD/KemXht1Td/XMV/dQTW0JUc+M2zIyS/Z1eNz7vNa9uzHp4Jf5cghl0KXU+tUOr4rctNt/8jvAkCPaNtAlyWANtwpxGY3Wcwt1wk2HnC8gt2jw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(10070799003)(1800799024)(376014)(7416014)(56012099006)(18002099003)(6133799003)(921020)(22082099003)(261021123027099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L2VNMURudUxzYWNueVBkRENHeHNEcFE4VEJoOXJkazAxTU9BeHhpNWVBVUQz?=
+ =?utf-8?B?ZGFTdXYva1RNRVc1dG0wOUc4dWtjVGV4S0xBZERBM1FpSCs0N0hibW1GT3VP?=
+ =?utf-8?B?Q21uZlhtYXBORFRwaS8yN3JPWndkK3F1V3NFOFVRb3h2UkZQSm5vTnJXbEM5?=
+ =?utf-8?B?UHJCOVBMcnNaVnpzcDZGd0E3ODdaVWVydDB2eVNSVzdpT2ZPRmVyWlY5eGYz?=
+ =?utf-8?B?Q2k5VGxoTGMwd05nUDkvNUhIRkhMYXdGaTdIa3lSSmtZbWowcElVSDA4S09j?=
+ =?utf-8?B?Rms4ajhtVStpWkJRT0ZSZkZ2dEkrWmhBMVExalBZU1lsR0lXdzJ2M3BKd3NT?=
+ =?utf-8?B?ZXJCT3gvc01DRGE5NVlnMEtiSEZSbkVwdWJhOWh6M094YXlhQWI2SWJWcVM4?=
+ =?utf-8?B?cytsK1UwRXVPNWJwN21PdHhaSEpCWjBDTUdERHF1R2ovdDExVjA5UHQ3YU1Q?=
+ =?utf-8?B?ZHRvWFRScGFhT1RiREVYdHBYSG5KS0c1NFBSUVpKM3VSQUFWTGdmVGxuNDIw?=
+ =?utf-8?B?d0h5MWxMQnFiVC95L3gwS2l1WWVSR3VPdEdRUW1BSkk5MHhaczFXREVRK2Vl?=
+ =?utf-8?B?M2k0eUNEd1hFb0F5SnJmZEVzNGRONDgwQ1RXVi9IdS85RmNHK3BqbG1wc0Vu?=
+ =?utf-8?B?STIxNXFrTXg2ZnB4QXl5NlB3RzVtMTUvVTVpNVh2dWNYS09tL3lWVzgySFVV?=
+ =?utf-8?B?TUtDci9acmY3Zk9Kb0xSTER1U3U4bHNlVThiaUdmOGlSNCtuRUhsMmd0Wjl4?=
+ =?utf-8?B?SkprdWRwN3dydG5ZdW1lTmYrREtlaDc5M21zVTQ2YWhVOGppSU1WNU9MUG1q?=
+ =?utf-8?B?aGRpd2dNUWxDaHphdlFRWjRrcFRpRUNrZXJIc1J0dm5mNDFZYlhneFhPME9l?=
+ =?utf-8?B?eTYzS2V1QWU4VDdjRUFYcHppeVdrSGtoK2FpWGE0bVZsaHJmMno0REx6VVVj?=
+ =?utf-8?B?aHJlbUYrSzd6Nzd2UTBtd0poUTh5VHJndjFPSllVa2JaK2xGRkRNakx1bVcv?=
+ =?utf-8?B?RU0yT2NIVy8raGtlamQ5ZHYrR050S3lIQWNiOGYyRFRrdGlzcjhZNG9DVFps?=
+ =?utf-8?B?WlZpZkwvbnlBRmJPVUtzZ01vdWhpL3NubVFzRVY2Y0R3TzVMN05kb2N2WVRF?=
+ =?utf-8?B?Yy9PcHFtRHkwUmYvYzZ1YVI1OHo2UnJMY1VYeklSKzJkTnFYQXp5bEpDd1Aw?=
+ =?utf-8?B?Mlc5VlI4RU4xOG8yMnZLanFDOTAvY1RhdjZwcFMzMWI4ZGx3R1BlQXlYVCs2?=
+ =?utf-8?B?R2gyN3l5T1VzQ2hpY0QvbmN3QmNZcldvN0JLL3ZFL2F3OU1Edy9Pa2tvU2tk?=
+ =?utf-8?B?UmRBdHdZSlhuUXQ4RUxkK2FoeXl2b1FBOHRYcVVLay9WSzY1bjJBNG1ESVhG?=
+ =?utf-8?B?dC9kVkhxQkRjM1FGL1plMk1jVEFPM3BvL2R1c0wyWkRMdFNmME05dGZpSVZD?=
+ =?utf-8?B?OXpLVGZvR3U3SHBHSjhxcS9id3hpejZEN3IwQW1jSEJvMjdWdStrVXpFK1g4?=
+ =?utf-8?B?VlN2NUc4aGNpZjJvdFpESTlDdkxYTEZneTNmRTRWRnN1OTJPck1ub2JsNHBw?=
+ =?utf-8?B?SmtBanE1N2o4cHl3RFgwbDNMVHhIZEg4Y1c4SWxOSXo2YmJhQ1EwR0drN1Fn?=
+ =?utf-8?B?OStNODNMRC9mV0wxc014eENobTI3NW5VWmk5YkNHbENHTzJ5SzBHcjI1Z1o5?=
+ =?utf-8?B?UkhWdDdpVEZhTmVaUGZ5UmxpOS9hNWdOQkNzNEk0ZjZHVld4Y1lGZHBiSW9p?=
+ =?utf-8?B?MTRXV1lYYWhINCtpY0QwN1VudklaNHVVSVMvbW5QdGVMczdCVXVBR3RlRkxP?=
+ =?utf-8?B?OWhrQVU5Tzk2cnUvOEJaV1Qxay9NS0FERUs0TmZDcGRKbVkzWC9CWGtIa1A2?=
+ =?utf-8?B?V0RRWFJ3eXh0WFMrc052ajNJaHdrV2xjN2JXTDBYK1ZOeWplbHBVNHViTGht?=
+ =?utf-8?B?NDhoalJWemUzREdTSVVmM2x5bmd6Mk9tNFkzZ05Gakp0N2dUVG5qaGpLZjhG?=
+ =?utf-8?B?SzdTRWhvN0I5VkJkak9XME9qMnh0ME9xeGt1RFlLQUttaGV1MExaTFlpblgr?=
+ =?utf-8?B?T1FMZURzVitOa0xGWVNmakxvMU1GdERMd1JodDRzc0JiR2IyRGZ1VGI5ZXox?=
+ =?utf-8?B?VUdnczBhd1ZFRWQ4OXk3RnJ1TVh2aTU4TUVxd0xBeUJnWHRtcFhjZk9kY01E?=
+ =?utf-8?B?UE1XT1NQUS9CMzZDWlJCNjhZaUpwUTNzMEhqVnNIajNJRWtaMUFoNlRtTGJQ?=
+ =?utf-8?B?ODg4eFg2RzhaNnNRQnFscUF3d2dGdFRDZmJmbmsyT2tTQ2w1OXM2YndSMytN?=
+ =?utf-8?B?Qm9YejFiQnFqQ28zRjZob0prdzBDaVZTZU50ZGcxODhSVXhSVk0xdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e226d35-6953-4e20-8cc7-08df56117692
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:28:31.5490 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4crKxIAbd40+fQSueLWT5N+KJervrSTEVFAv1shHYO9BTocTIDStInhTimpuPxY33m4m+br7OikSyCIzLPAZ0w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO6P265MB6112
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,167 +134,193 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tvrtko,
-
-Thank you very much for the detailed explanation and the pointers,
-I really appreciate it.
-
-On Mon, Dec 7, 2026 at 11:26 PM Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+On Wed Dec 9, 2026 at 4:10 PM GMT, Danilo Krummrich wrote:
+> DriverFile::open() receives an ordinary shared reference to registration
+> data, so drivers cannot use pin-init's with_project_ref() to project
+> self-referential fields together and preserve their lifetime
+> relationships.
 >
+> Registration structurally pins its data from initialization until the
+> data is dropped. Expose this guarantee by passing Pin<&RegistrationData>
+> through registration_data_with() and DriverFile::open().
 >
-> On 06/12/2026 08:34, Gyeyoung Baek wrote:
-> > Hi Philipp, Tvrtko,
-> >
-> >
-> > Before answering inline, here is how I see the problem. Please correct
-> > me where I'm wrong.
-> >
-> > In short: the entity-to-scheduler step has drm_sched_pick_best(),
-> > and I think the job-to-entity step needs the same kind of selection.
-> >
-> > 1. Why this need is new
-> >
-> > - GPUs so far: the hardware spreads the workload of one job over its
-> >    cores, or firmware assigns the jobs. So the software abstraction
-> >    could be as simple as one FIFO per client (the entity) feeding one
-> >    scheduler.
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+
+I think it might help to add a helper trait to pin-init
+
+    unsafe trait AlwaysPinned {}
+
+and have `#[pin_data]` automatically generate this trait for types that _ca=
+nnot_
+be unpinned (self-referential struct would be one of them).
+
+Then `&T` -> `Pin<&T>` would be a safe operation for these type.
+
+Although, arguably just use `Pin<&T>` is better because you can just use
+.get_ref() to turn it to `&T` (and deref works too).
+
+Best,
+Gary
+
+> ---
+>  drivers/gpu/drm/nova/file.rs |  2 +-
+>  drivers/gpu/drm/tyr/file.rs  |  2 +-
+>  rust/kernel/drm/device.rs    | 18 +++++++++++++-----
+>  rust/kernel/drm/file.rs      |  2 +-
+>  rust/kernel/drm/gem/shmem.rs |  2 +-
+>  rust/kernel/drm/ioctl.rs     |  2 +-
+>  6 files changed, 18 insertions(+), 10 deletions(-)
 >
-> > - NPUs like rocket: there are N cores and nothing in front of them
-> >    that distributes jobs. One job runs on one core. So software has to
-> >    spread the jobs of one client over the N cores, and one FIFO can't
-> >    do that.
+> diff --git a/drivers/gpu/drm/nova/file.rs b/drivers/gpu/drm/nova/file.rs
+> index 8b800f821e2c..ec8c2b4f7559 100644
+> --- a/drivers/gpu/drm/nova/file.rs
+> +++ b/drivers/gpu/drm/nova/file.rs
+> @@ -104,7 +104,7 @@ impl drm::file::DriverFile<'_> for File {
+> =20
+>      fn open(
+>          _device: &NovaDevice<Registered>,
+> -        _reg_data: &DrmRegData<'_>,
+> +        _reg_data: Pin<&DrmRegData<'_>>,
+>      ) -> impl PinInit<Self, Error> {
+>          Ok(Self)
+>      }
+> diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
+> index 78c2147328e1..54a3fc836ee3 100644
+> --- a/drivers/gpu/drm/tyr/file.rs
+> +++ b/drivers/gpu/drm/tyr/file.rs
+> @@ -63,7 +63,7 @@ impl drm::file::DriverFile<'_> for TyrDrmFileData {
+> =20
+>      fn open(
+>          _device: &TyrDrmDevice<Registered>,
+> -        _reg_data: &TyrDrmRegistrationData<'_>,
+> +        _reg_data: Pin<&TyrDrmRegistrationData<'_>>,
+>      ) -> impl PinInit<Self, Error> {
+>          Ok(Self {})
+>      }
+> diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
+> index c460ba3706bf..f23b23292eef 100644
+> --- a/rust/kernel/drm/device.rs
+> +++ b/rust/kernel/drm/device.rs
+> @@ -450,7 +450,7 @@ pub struct RegistrationGuard<'a, T: drm::Driver> {
+>  }
+> =20
+>  impl<T: drm::Driver> Device<T, Registered> {
+> -    /// Returns a reference to the registration data with lifetime short=
+ened from `'static`.
+> +    /// Returns a pinned reference to the registration data with lifetim=
+e shortened from `'static`.
+>      ///
+>      /// # Safety
+>      ///
+> @@ -458,27 +458,35 @@ impl<T: drm::Driver> Device<T, Registered> {
+>      /// it, as that would be unsound for types that are invariant over t=
+heir lifetime parameter
+>      /// (e.g. it must be passed through an HRTB-bounded closure).
+>      #[inline]
+> -    unsafe fn registration_data_unchecked(&self) -> &T::RegistrationData=
+<'_> {
+> +    unsafe fn registration_data_unchecked(&self) -> Pin<&T::Registration=
+Data<'_>> {
+>          // SAFETY:
+>          // - `Registered` guarantees the parent bus device is bound, hen=
+ce the pointer is valid.
+>          // - The pointer cast from `Of<'static>` to `Of<'_>` is layout-c=
+ompatible since lifetimes
+>          //   are erased at runtime.
+>          // - Caller guarantees the reference is only used behind an HRTB=
+, making the lifetime
+>          //   shortening sound regardless of variance.
+> -        unsafe { (*self.registration_data.get()).cast::<_>().as_ref() }
+> +        let data =3D unsafe { (*self.registration_data.get()).cast::<_>(=
+).as_ref() };
+> +
+> +        // SAFETY: `Registration::data` is structurally pinned and remai=
+ns in place until dropped.
+> +        unsafe { Pin::new_unchecked(data) }
+>      }
+> =20
+> -    /// Access the registration data through a closure, with the lifetim=
+e tied to the closure
+> +    /// Access pinned registration data through a closure, with the life=
+time tied to the closure
+>      /// scope.
+>      ///
+>      /// The data is owned by [`Registration`](drm::Registration) and is =
+guaranteed to remain valid
+>      /// as long as the device is registered, since [`Registration`](drm:=
+:Registration)'s `drop`
+>      /// calls `drm_dev_unplug()` which waits for all `drm_dev_enter()` c=
+ritical sections to
+>      /// complete.
+> +    ///
+> +    /// The data is structurally pinned, allowing `with_project_ref` to =
+project self-referential
+> +    /// fields together and preserve their lifetime relationships.
+> +    ///
+> +    /// Callers that only need a shared reference can use [`Pin::get_ref=
+`].
+>      #[inline]
+>      pub fn registration_data_with<R, F>(&self, f: F) -> R
+>      where
+> -        F: for<'a> FnOnce(&'a T::RegistrationData<'a>) -> R,
+> +        F: for<'a> FnOnce(Pin<&'a T::RegistrationData<'a>>) -> R,
+>      {
+>          // SAFETY: `Registered` guarantees the device is registered and =
+the parent bus device is
+>          // bound. The closure's HRTB `for<'a>` prevents the caller from =
+smuggling in references
+> diff --git a/rust/kernel/drm/file.rs b/rust/kernel/drm/file.rs
+> index c77b082a12b5..a780c96b3f4b 100644
+> --- a/rust/kernel/drm/file.rs
+> +++ b/rust/kernel/drm/file.rs
+> @@ -30,7 +30,7 @@ pub trait DriverFile<'a>: Sized + Send + Sync {
+>      /// `reg_data` with lifetime `'a`.
+>      fn open(
+>          device: &drm::Device<Self::Driver, drm::Registered>,
+> -        reg_data: &'a <Self::Driver as drm::Driver>::RegistrationData<'a=
+>,
+> +        reg_data: Pin<&'a <Self::Driver as drm::Driver>::RegistrationDat=
+a<'a>>,
+>      ) -> impl PinInit<Self, Error>;
+>  }
+> =20
+> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+> index 2a07990ef366..a4b5c91366af 100644
+> --- a/rust/kernel/drm/gem/shmem.rs
+> +++ b/rust/kernel/drm/gem/shmem.rs
+> @@ -605,7 +605,7 @@ impl drm::file::DriverFile<'_> for KunitFile {
+> =20
+>          fn open(
+>              _device: &drm::Device<KunitDriver, drm::Registered>,
+> -            _reg_data: &(),
+> +            _reg_data: Pin<&()>,
+>          ) -> impl PinInit<Self, Error> {
+>              Ok(Self)
+>          }
+> diff --git a/rust/kernel/drm/ioctl.rs b/rust/kernel/drm/ioctl.rs
+> index 0ed7dfaac851..627608c68e1f 100644
+> --- a/rust/kernel/drm/ioctl.rs
+> +++ b/rust/kernel/drm/ioctl.rs
+> @@ -198,7 +198,7 @@ macro_rules! declare_drm_ioctls {
+>                              let file =3D unsafe { $crate::drm::File::fro=
+m_raw(raw_file) };
+> =20
+>                              match guard.registration_data_with(|reg_data=
+| {
+> -                                $func(&*guard, reg_data, data, file)
+> +                                $func(&*guard, reg_data.get_ref(), data,=
+ file)
+>                              }) {
+>                                  Err(e) =3D> e.to_errno(),
+>                                  Ok(i) =3D> i.try_into()
 >
-> Some GPU have engines which behave the same. For example video decode
-> engines.
->
-> Different GPUs solve it in different ways but all cases I know the
-> essential part is that there are multiple entities.
-
-Right. "New" was wrong, I take that back.
-
-As far as I understand, the only difference seems to be who decides
-which entity a job goes to:
-- amdgpu, v3d (the ones I looked at): contexts or queues are exposed in
-  the uAPI, so userspace seems to decide.
-- rocket: no queue in the uAPI, so the driver decides for each job.
-
-Adding a queue to the uAPI would also be an option, but uAPI can't be
-removed once added. So starting in the driver, where it can still be
-undone, seemed better to me.
+> base-commit: a4c8dd96fdb1fce27ca86bbf060b4f0706393be4
 
 
-> >
-> > Tvrtko, you suggested giving all schedulers to all entities and letting
-> > drm_sched_pick_best() spread them.
-> > The above is why I kept them fixed instead.
->
-> Right, but I don't think we have any disagreement? I did not mean
-> drm_sched_pick_best will solve all your problems, just that you could
-> use it just as well. Or you think it would interfere with something?
-
-No disagreement. Nothing interferes, and it should work. Why I still kept
-it 1:1 is below.
-
-> Lets see.. and keep in mind I don't know rocket and have no time to dig
-> into it so maybe you could quickly explain what wouldn't work, or work
-> as well, if you gave all cores to all entities?
->
-> Presumably buffer object dma-resv are already tracking the job fences
-> correctly?
-
-Yes, they are.
-
-> For illustration purposes let say you do a stupidest implementation and
-> round-robin the entities.
->
-> In your patch you had jobs P, [B1 | B2 | B3]. I assume B* have a read
-> dependency on P and that is.
->
-> * Job P goes to entity 0. BOs marked as "write". Core 0 picked.
-> * Job B1 goes to entity 1. Read dependency to BOs from P. Core 1 picked.
-> * B2 goes to entity 2, same deps as B1. Core 2 picked.
-> * B3 goes to entity 0, same deps as B1 and B2. Core 0 picked since all
-> three have the same score by now.
-> * Now P is executing, Bs are blocked.
-> * P completes and releases all Bs.
-> * And now all Bs are executable simultaneously on separate entities and
-> separate cores.
->
-> At least with N parallel jobs = N cores it seems to work. Perhaps a
-> problem is that if a client submits more work before the previous one
-> had completed the entity to core assignments are stuck due the DRM
-> scheduler implementation. Keeping in mind you round-robin entities on
-> the rocket side maybe that would cause bubbles. In which case it could
-> indeed be better if you handled entities and core assignments 1:1.
-
-Right. rocket queues several jobs in one submit, and the entities
-can't change cores during that time. So picking the entity without
-looking at the load, like round-robin, causes the bubbles you describe.
-
-To avoid them, the entity of a job has to be picked by load. But then:
-- the core selection of the entity-to-core step moves up to the
-  job-to-entity step,
-- picking again at the entity-to-core step duplicates that selection.
-
-So I fixed the entities to the cores 1:1. This is what I meant by "the
-job-to-entity step needs the same kind of selection" in my previous
-mail.
-
-> For the DRM scheduler addition, I am not sure how that would work. But I
-> would be interested to read your RFC if it is not too much time to
-> sketch one. Probably from the code it would be easiest to figure out
-> what is the idea.
-
-Agreed. I'll show it with a small RFC.
-
-> And as I said above, this submission model is not new. Many years ago I
-> was looking at same and similar submission patterns which were common in
-> media transcoding. I even wrote a workload simulator to evaluate which
-> balancing strategies work best.
->
-> For example synthetic workload descriptors such as:
-> https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/blob/master/benchmarks/wsim/media_mfe4_480p.wsim?ref_type=heads
->
-> Or:
-> https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/blob/master/benchmarks/wsim/frame-split-60fps.wsim?ref_type=heads
->
-> I don't expect you to "grok" the syntax but it is essentially exactly
-> the same problem space of a multi-step computation stream which has to
-> fan out and in between narrower and wider set of GPU engines, from start
-> to completion.
->
-> And then we would load N parallel instances of each such client and see
-> which balancing strategy achieves the highest occupation rate, or
-> highest overall throughput.
-
-I didn't know about this, thank you for telling me. I'll look into wsim.
-
->  From memory, what tended to work the best is to look at the engine
-> busyness. And since we are considering to export
-> drm_sched_entity_get_runtime_ns() for driver usage (including rocket
-> fdinfo!) perhaps that is one thing you could try. So have your 1:1
-> entity to core setup and on each job submission pick the entity with
-> smallest usage. Either total or based on some sliding window period.
-
-Thank you for the suggestion, I'll measure it along with the other
-strategies.
-
-One thing I'd expect: the runtime is updated when a job finishes, while
-rocket queues several jobs in one submit. Those jobs would all see the
-same value, so with the runtime alone they might all end up on one
-entity. It probably needs to be combined with another metric, such as
-the queued load.
-
-I also agree on the measurement tooling from your follow-up. The RFC
-will include the per-core occupancy along with the inference time.
-
---
-Thanks,
-Gyeyoung
