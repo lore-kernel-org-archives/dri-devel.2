@@ -2,110 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0DD606A684
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C030B606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hTI4mwM3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwrBh08
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B414510E10A;
-	Wed,  9 Dec 2026 14:37:41 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 93F7211231A
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:37:35 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4cf418d85bbso702970f8f.2
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 06:37:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796827054; x=1797431854;
- darn=lists.freedesktop.org; 
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
- b=hTI4mwM3SVU9OvLXzt+rn0pqtwqSbBQ4nqQjHYuKNQI9919OvpnBJcX7ikTQxPQlIY
- idlRMANHITM4Rvclx3G0IOQYtbVPYcBTJ29zMdoOVyl74lp81fmwHNC29Un+gvRWvvII
- vxRAP+xVIj3tcRkST1Fl7zjQigJx0ltbZMeBL8nmWK/wGCFsFu2KN/vYJqsDVfDPl5jS
- NqYrB55gdqE+P1mzJdAjlEP6H/DjFNBIXIoKhgoWSLFgkJULb67VsYiWR6hzBw57Id82
- ZeY7NQc+XgweV4vyCQQ+RaRVVoLp9mb4b4KR4vrZyhN5f3dGyKro2mN+2pgEX2MwTvho
- HsVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796827054; x=1797431854;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
- b=ZwRSq1wKVQZeV190yfbDigBPl1jvM0SumobQwdLt6eOHJj1RkqExBnJW/KTN5lZ+85
- l9rwkUVlnsfNdUq3GeFy2r2zO4dTE1plVcw9/DE42nblN3thNv5YMk+IMWJT5UTFoneu
- 0arxkEsCcjQflTNUMrK5NE/3qypwfdnpmXesxlW+/azLO3EEyaI0TeQ9RHl0enBl+hy7
- bNuO7miAmJ7mQEtPPD5xyx6hkf4v9DPv2woH7OM/nxCWB24wClcpRqqmYwh3/9Bx7isG
- zKoSgQ5zYDNUZj80ki30Br9K8zqgrffA0RHB/QdgmfyjRj8ZUND101hxiICU89ja8fkr
- jxCg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHpMp5mH/sEWP6knCooMg1uhzte93p0EFOJdVYv84r8wcApPQVY92+latI1JG+rDruFs8dU9tgfB8Y=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFh+YbuBRkImORUT0yxW4ehZX/Vgv/3sRV4imP5FhpmdM56OKiu
- nZLCvM7DXMNxdPaVRFlC3UAhOioyd0ragqFP3+tPsskDcos89DE4Oi+K8SWlPP+vpVM=
-X-Gm-Gg: AZFdTZcMCoUfU2A5u9RPZm1mUdTPkFoHLCHacyRkGxUeqNPvCyKyKCACVWInVacQVyQ
- UwauDxwpgFWOlFrKK82FeqdSO03Yineu8c5huV5SU8JNUBURIFpzelTkqOiOwfYlKGtZngdmMg1
- mtM3x21MrG4fOYdJFeLCc87EnPPSw2Tkcf67s6qqtVlsOyeAF78kzcGY8iZnq3wAQu25s4lUma2
- zRG4DEnlnTccw+XEUT4XObqSaFo6x2YECVUuCJRkBlrextqO4a14Z3kVPfEtACTq2WHcRkNqnMB
- dJMo4rVMyECw5vcSIuxyDffueO4PY+JVrwR5oRCpJ0TTSkDK1aoFPVw/9IolW/qISgwbaVFSbKm
- FmDZGULgCaaRxqNIkoD6v70mgpF2x3lDEgxXEvcYkkrWkx6B3ojWcpi/YI1Gq5PGt/VxBSBq4gu
- UbvIqzQSXTxv0IbTZRgE7X6zBczVOq7MjB6r2ldj0GlnxesCG6LK/jZ6Ee6Q2NdfL87e0jR87VW
- nt2of0PwUk7ddvTEE10KukEofKFrWTWAUCRfSkuI+Ni7/hrVi+TfGAOGj5GKivM1QEOqKmnSRqR
- iwL2WFT2ISgmMtNNkXCsJPTGav01v1ZT0PwNsQ8+I5b58g1T
-X-Received: by 2002:a5d:5c84:0:b0:4a7:b8ab:df86 with SMTP id
- ffacd0b85a97d-4e04c9b4bcfmr5061938f8f.38.1796827053694; 
- Wed, 09 Dec 2026 06:37:33 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e02a521b70sm7080997f8f.58.2026.12.09.06.37.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 06:37:33 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 309F611230A;
+	Wed,  9 Dec 2026 14:38:18 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A8DF11230A
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:38:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 0C3EF61FCC;
+ Wed,  9 Dec 2026 14:38:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E4B1F00A11;
+ Wed,  9 Dec 2026 14:38:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796827090;
+ bh=UvImmrmzpqOAtpxMf1vKav8WeNT4SrJSe5/iVOYbrqA=;
+ h=Date:Subject:Cc:To:From;
+ b=kiwrBh08a6wvFjlZp3yKt3B+fSQEa9LrXspJ4Rwv4LH43uNGsNG3UOfhOCCw3kxzx
+ VMw0gFv1RxYMwwNdPZ0XjAdrTtjhs4OtNf+UX9aSwsLD5Ace8ozCIdbV8UT+kM97Oq
+ ruXYBU++tUVJYybo2M4DcBvCN3ljFmTZJsx1nE021iFpL7X5P9kwhf1ivKi0flWnG0
+ hEon6c622eiAbHYHRXQuVkcy9aMo2ASJsj6ymilnYs6KYR8FaS2ghV7rPCWz9Ulz7n
+ fBVjycLpn3EWs8bxXXLEQoAE3Tm7rhL0mvo/jdY+ZESh4AGxESvhCA//31YvAo7LBx
+ OWrDQrEfURv/g==
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 15:38:06 +0100
+Message-Id: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+Subject: linux-next: switch to the unified DRM branch
+Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
+ <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
+ <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
+ <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-next@vger.kernel.org>
+To: "Mark Brown" <broonie@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 0/7] Clk improvements
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, 
- linux-clk@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Maurice Hieronymus <mhi@mailbox.org>, Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
-References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
- <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
-Date: Wed, 09 Dec 2026 15:37:32 +0100
-Message-Id: <179682705202.3916230.191731446262150517.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1847; i=jbrunet@baylibre.com; 
- h=from:subject:message-id;
- bh=/uK84nH/wBunmLFWMTCL296BRpwQ3gLPJS0xc3Hg39I=; 
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS6WsmMVx+orbztPjOpA3B1+81HzLZlLZr9ocmxlV6J
- 3R/iwjd6ihlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzk9lZNgkelbwU1TX5IO2
- szabzIzxmLll6QG7iYZZX/fOD5+5WX8BI8NhyYhd1b85hE/NDuJvOLP8rcUtl4C1GxVu5v6apur
- T95UZAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Mime-Version: 1.0
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -117,56 +60,59 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-03 17:15 +0100, Danilo Krummrich wrote:
-> On Tue Oct 13, 2026 at 7:07 PM CEST, Daniel Almeida wrote:
-> > This series contains a few improvements that simplify clock handling for
-> > drivers.
-> >
-> > Patch 1 converts clk.rs to the kernel-vertical style for imports.
-> >
-> > Patch 2 replaces OptionalClk with Clk::get_optional(). There is no struct
-> > optional_clk in C, and Clk already allows a NULL pointer.
-> >
-> > Patch 3 implements the same typestate pattern that has been used
-> > successfully for Regulators. This is needed because otherwise drivers
-> > will be responsible for unpreparing and disabling clocks themselves and
-> > ultimately handling the reference counts on their own. This is
-> > undesirable. The patch automatically encodes this information using the
-> > type system so that no misuse can occur.
-> >
-> > Patch 4 adds guards that prepare and/or enable a clock for the lifetime
-> > of the guard without consuming the Clk, so that a driver can keep a
-> > long-lived Clk<Prepared> and enable it for scoped sections.
-> >
-> > Patch 5 makes things more convenient by offering devres-managed APIs. This
-> > lets drivers set clock parameters once and forget about lifetime
-> > management.
-> >
-> > Patch 6 adds ExclusiveClk<T>, which holds rate exclusivity over a Clk<T>
-> > in any state until it is dropped.
-> >
-> > Patch 7 uses it in pwm-th1520 to lock the clock rate for the lifetime of
-> > the driver data.
-> 
-> Except for the devres one,
-> 
-> Acked-by: Danilo Krummrich <dakr@kernel.org>
-> 
-> Constraining the driver facing types with the Device<Bound> lifetime is fine for
-> me to address in a follow up series.
-> 
+Hi Mark,
 
-Daniel, would you mind resending without devres and pwm change please ?
-I'd prefer to apply the series as whole, with its cover letter.
-Thanks
+The unified DRM branch discussed in [1] is now in place, with drm-rust as t=
+he
+first tree fully covered by it.
 
--- 
-Jerome
+The branch contains drm-fixes, drm-next, the -fixes and -next-fixes branche=
+s of
+drm-misc, drm-rust, drm-intel, drm-xe and drm-amdgpu, and
+drm-rust/for-linux-next. Conflicts between these inputs are resolved on our
+side.
 
+Eventually, it will also cover the other trees' for-linux-next branches, wi=
+th
+each tree retaining its own cutoff for the upcoming merge window, as descri=
+bed
+in [1]. For now, please keep their existing inputs. Their maintainers can a=
+sk to
+remove their separate -next/for-linux-next inputs once they are covered by =
+the
+unified branch.
+
+You may continue to see some of the same conflicts you have been seeing so =
+far
+until the other trees have switched and their separate development inputs h=
+ave
+been removed. Merging the unified branch before the remaining DRM developme=
+nt
+branches should minimize conflicts in the meantime.
+
+Could you please remove drm-rust/for-linux-next and drm/drm-next from linux=
+-next
+and add drm-for-linux-next from the drm-tip repository [2] instead?
+
+Please wait for an ACK from the corresponding DRM maintainers.
+
+Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-fix=
+es.
+If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes branc=
+h
+analogous to drm-tip/drm-for-linux-next, but containing only fixes for the
+current release.
+
+Thanks,
+Danilo
+
+[1] https://lore.kernel.org/dri-devel/DMW50R7OLMBC.2937FMZK59SIH@kernel.org=
+/
+[2] https://gitlab.freedesktop.org/drm/tip.git
