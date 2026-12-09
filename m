@@ -2,48 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D865606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A03606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOr1MWxe
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jY9qf3xr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7581810E3C2;
-	Wed,  9 Dec 2026 08:26:01 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C2FA410E1F0
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:25:55 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6098D44F41;
- Wed,  9 Dec 2026 08:25:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744A81F0092B;
- Wed,  9 Dec 2026 08:25:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796804755;
- bh=lH9HIrf/YNMNJYzejuoPEmfVX8WeYn8/Yid2JODteoc=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=EOr1MWxeikmEkg6OaVOaR9SCF4+SN4dxJ1/gPaUFTx9OiEC0N+qqH+nlGjSQ/QkzL
- l4SrBKnfy5Zp5D7DpO4rf2rZWmahiIK/5fJDS/9Z5nl/iCQNBV8AKjqbIAUhUqNc4A
- Z3tWPkoJze4INpP8wNTL4KkGqRkgppZh2UogjGRM7o06681mpIL2WVBICIzfebzloO
- z+9IuK+MvV31JQEF+pp/SjQ04PFTtO52ZhYEJUdP2QGYrqBSDisb8cT61AP4SrQUTv
- dbs15bF8gstqrZ7FD2ZR/feFtURlbgB0X3gLaG9Ma9OCECANSXEmvVT905jZQfmjvE
- wjyNXwsbVd/LQ==
-Date: Wed, 9 Dec 2026 09:25:51 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alessandro Zini <alessandro.zini@siemens.com>
-Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, maarten.lankhorst@linux.intel.com, 
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
- thierry.reding@gmail.com, sam@ravnborg.org, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, Wang Yang <yang.wang-wy@siemens.com>
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Goworld
-Message-ID: <20261209-pastel-lorikeet-of-tenacity-2fc3ce@quoll>
-References: <20261207150206.561354-1-alessandro.zini@siemens.com>
- <20261207150206.561354-2-alessandro.zini@siemens.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207150206.561354-2-alessandro.zini@siemens.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06D7310E1F0;
+	Wed,  9 Dec 2026 08:26:58 +0000 (UTC)
+X-Greylist: delayed 302 seconds by postgrey-1.36 at gabe;
+ Wed, 09 Dec 2026 08:26:51 UTC
+Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 82ED110E1F0
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:26:51 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=IZCKp/rrTmakbgpQZTG77dbanryDis80G2Qp0ysukNc=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796804809; v=1; x=1797409609;
+ b=jY9qf3xrr1FDy/CJqZkMkup/zTk9+G6fj9ghZp7UFsdAHzaBfVXCy907O2mn961RMbGOPCCw
+ 61h8T/esR3+Y9KfIJrCTRYqpztZLlTjVnHWw+0CtnijpzV3JjdIhR+lWNURYgDEcu1NaaEN4ME6
+ eDgchrfK1ixpUN3D3jQ8/S3w=
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id c09baa6f60403140;
+ Wed, 09 Dec 2026 08:20:38 +0000
+X-Mizu-Trace-ID: c09baa6f60403140
+X-Migadu-Flow: FLOW_OUT
+From: Alvin Sun <alvin.sun@linux.dev>
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+ Danilo Krummrich <dakr@kernel.org>
+Cc: Deborah Brouwer <deborah.brouwer@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rafael J. Wysocki <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Ke Sun <sunke@kylinos.cn>, rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org, driver-core@lists.linux.dev
+Subject: Re: [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
+In-Reply-To: <1103933C-C9A7-48C8-8890-449313716EB5@collabora.com>
+References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
+ <1103933C-C9A7-48C8-8890-449313716EB5@collabora.com>
+Date: Wed, 09 Dec 2026 08:20:38 +0000
+Message-ID: <bdcd1d986e007a67.1796804438@smtp.migadu.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,24 +48,35 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	PP_MIME_FAKE_ASCII_TEXT,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 04:02:04PM +0100, Alessandro Zini wrote:
-> Add the vendor prefix for Shantou Goworld Display Technology Co., Ltd.,
-> the manufacturer of the TFM19048B LVDS panel.
-> 
-> Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+On Mon, 2026-11-23 at 19:25 -0300, Daniel Almeida wrote:
+> Alvin, can we have your thoughts on this [0]?
+>
+> See my reply, which is directly applicable to your patchset [1].
+>
+> — Daniel
+>
+> [0] https://lore.kernel.org/rust-for-linux/084F476A-BD3F-4FAA-B47C-E875B542AA1B@collabora.com/T/#m14abaa8f4cffe0475a8ee9c1387d61c077ff7533
+> [1] https://lore.kernel.org/rust-for-linux/084F476A-BD3F-4FAA-B47C-E875B542AA1B@collabora.com/
+>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Hi Daniel,
+
+I rebased the series onto drm-rust-next and it no longer builds. The DRM file
+private data can't store a Vm anymore: Vm now has a second lifetime, the
+MMU's resource lifetime ('iomem). It is an existential lifetime only
+reachable through with_mmu(), so it can't be named in the pool's element
+type.
+
+Danilo, you said the pool "can (and should) stay in the drm::File private
+data". What did you have in mind?
 
 Best regards,
-Krzysztof
-
+Alvin
