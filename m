@@ -2,74 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1280606A334
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CCF606A335
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jHvjPISd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D9G/lIrc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3768710FFAF;
-	Wed,  9 Dec 2026 07:21:54 +0000 (UTC)
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com
- [209.85.221.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AE8B10FFC6
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:21:48 +0000 (UTC)
-Received: by mail-wr1-f42.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so470918f8f.1
- for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 23:21:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1881810E18B;
+	Wed,  9 Dec 2026 07:28:51 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2D7F010E18B
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:28:45 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4a2000d5fb1so1756095e9.1
+ for <dri-devel@lists.freedesktop.org>; Tue, 08 Dec 2026 23:28:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796800907; x=1797405707; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=CROCkTNrvr9SVl0fcyGZz0CF6h4ZrCTd+OGObZ46h0I=;
- b=jHvjPISdz01V2xgPbmGw3J92NBGOwbraUaCLh/bUwVSrDI8PpCBl9MJz3qCdIFR9c0
- uqzgrDfIX1r349gmriAy3nM907k9mpYJXessFa2UpTFjfw2U9tLiJrqyUbPoFIXYTr2r
- 9KzBFiBakqWBvdhL9EvdEkIp7tUx0hlFmtVViAP12eH1GtrX9HoDx5D5p9GkUqg/6E05
- YDk2Nf177GRJmVkXCU2BpjudNa7gD/jOCS0XMmv9MU46ydSRvgc8U+OQfRVjJ/z4II9P
- f8rBfDVaSz4BguaCYgd/hz49M5WSNFo+Q01sNYIJHNwxl+LCVnoGRaHD2AOeQKvidHjy
- lbcg==
+ d=gmail.com; s=20260707; t=1796801323; x=1797406123; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=9JSyIXdqKSUY2rkXg9Bk63GyhJgpssqCjJct7yGRP/A=;
+ b=D9G/lIrcbDvRD6aLz5XkFedS/JPebL7CRYC8A+suWrLgqHVZU0V8zGGR0DrZqN6l/j
+ qYe8eNCw+FogjJ9twRWf49wRsHZaIH/TpaQoYPGN2iH79baWse5IEBhVMhFONDtkXwVW
+ C1lallc20QhCSle6mfYTXoXl9DvCUKtuM6nq+6keCGObLF0JTOaD5DOy64lpaI9pU3bI
+ vRQK94tQMfL+gQTCEy6j6vG6Dpva9x1dvu59FnD9JhNkAEK65yPd4Hw5v/T/WN1Ig2Lc
+ N4CDp9wPwf00QpUYsN3XjZ/EZfnDzh4pgcEyeLfblpbx6Zlv0wVQKSJi5KutcqQHQQqu
+ MvxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796800907; x=1797405707;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=CROCkTNrvr9SVl0fcyGZz0CF6h4ZrCTd+OGObZ46h0I=;
- b=vilTFoMwcAfd3MefTRXdKCVMN8Gdv5NXhSnVi9ATsP74HYmGe8mAe1SgNnd4H20lkj
- 86bqoN7jEUIzYt1umfNL57xyoiIPsTA/Z2XZJ8o+Ab7Bzti8Sd8M8a7PY/P1RDfyBxBh
- 95oRzfwIntDvdfxNAOcJIVXUfmUdUb+QbNzBlkG/UUdmCj5aKbvdbj5EwU25QLTq/KsJ
- ZDj/GEgQrEu0WNDCS8uTZ4g0xbUqi7pYhxTk/CUGRYrZ5TU4C415NanXYWVQTGkoZvz2
- 3wvOJFhYICDhCGAVWBDWeI4cjr07ZvzASotMytDA0EKoczbMTNhMSTJYCs6d8aI+GI9A
- xN+g==
-X-Gm-Message-State: AB4q+uErYPuC7u2d9eV3r1saKxX1SiJmpR8HnIocmuiPbKluO/HyjToq
- et7bLKeadVWrcPlBWCbMVMd6Y80XfvSAkV70Cz2XjK++2w2DazSCqKm9
-X-Gm-Gg: AZFdTZe3z2/7V+w8Xf8XNHtY3wbLaIKJB9xvB1Qql+IPAOF4jxc99gRAxAGHmQ9T5be
- f2VE6wFHnmSFT7ZcMu5YTIw5AnPUmH/yNrtiOf1iSnoEuHaK1cIJVjIhv5/xRZmwtRir06zqC3Q
- rPwrUGewLSoPqTw2XtGLw5hGhnwWEwDv2ZHCXjdNavQZq7hQGKvoGU3MfAzwYNRf8bvGKQDjigG
- 0uHdoiZoaE58H9mhNGYRUud6nSvpuHtcVTynH+At7a944u7lr/IYlm2uFLNLRa+ex5FmfblwrED
- N/QMJiqTwZoZWcbPKuddqJLycRaUkMRU4GIM2qcViLJ1KE3ZoZDHOXKm5qz/N56mFU09LN1QSzj
- YPQLL6ofA4voAZEJbzzcrFUMXyM8qBBK+4X5JoitzuhFk5xOXqaIHfniIRl4etDTM11GsYIVfgc
- sce6inxl/HUSXGQNv2+TtLvoIFWzVsqX3fSBJW9KWLP7iY906fnfQHm/RxXhBMUxZRHuEA3aUdi
- 7bF5rX/X4oCrq0AvpFPNoT495T5UZNxlBM+TXHu6cF3yRC573EQVRLRg/DPIZNubZJ9kNRB+Tg5
- /6LCg7WvmxBTuFgy6RmlJcBC09c9X2LEsdTT2A==
-X-Received: by 2002:a05:6000:1887:b0:4e0:79db:232d with SMTP id
- ffacd0b85a97d-4e079db2366mr2865654f8f.37.1796800906961; 
- Tue, 08 Dec 2026 23:21:46 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796801323; x=1797406123;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=9JSyIXdqKSUY2rkXg9Bk63GyhJgpssqCjJct7yGRP/A=;
+ b=zDdGF7zfgItAI132JXdZ4QAOGp8rxIz6M+K/HjCK4x1qXmVbzyl5lxwu21SmSEf2Zz
+ 9ITDE+znZEjTvH3NHKw6ilXEGkgPE4rYQ5vGrCVxKkBhZ82Zq5j+nahvUNE/8ldVrgw5
+ PqMIakLDb8zK1M3KQG1AAYW4eNnDpm100Ivx3CZMNJ6+O5b+XZnFkVsN2+TOJaD41Evb
+ qZ39PyFJZRb13x99O+CRE4JzYXd5hHcLlr19iLpYAiKJN5z4GfJT5Nyxcm7v55T1aVaw
+ M2RZdNvJrovU512s1NxSwGsVfbWfbo1xpEkNDp0HjY58xWhdfuQBf7KrJHN9VLkiAVOV
+ EVGA==
+X-Gm-Message-State: APuU4Z+Qqi8mlr+d2j7AaReBqKjfHyePe6Z9zD7pO5XOeFFIASX4JDpZ
+ Ef2SBmYOebvyeYb2SYnUCQm+1eotS0Baj4zdaWFj/oYQaQ7UJjv82yWAfihU18D5tkQ=
+X-Gm-Gg: AZFdTZeqOYivUxLmWFdSPIb+8M02xGQ47ktCrtXeHwqSc7AP0Op0Gr4pBG/Q2Jamlz0
+ uQXaTCGgn+ssAMCa3nTq3IZhZfP9rJEEU0yG5iXnLtdF4b+AHBvQbizQOSlZo82RIJCnEffIFyL
+ s7SluWhD/xjJn8w8ak8MuNU/BYw5Pu4LesXc1y/TgeAGG5ECKfjCtNYkVrG+9gGMpms/gUK0l08
+ rLgC62Wh4qvePvMVsrKVfk7vFeDvrfxYQeOc7W5e6spop/kLSFjELA4/81AFafkPAR12ErPPQ3X
+ HWo0u1H3lsjr+cqUpfNrz46Ygq0Gt3VYWIIRLUeXyQJx37C/2Newltuw+3gC3d3kj1LB3mIx0g4
+ dj2B9g7XKdHFWxbMRY/S3xzN+iDfQsNcaJobXl/PrXU5MpoByIVO0UckMS50t+5bxpsTjpflete
+ tV/TUusjZjjvGLN1XPyl+HmnK2pHHDWX73fzx4FHoZfJuWM2qubYhK8s3p3mPrNnY3HWXaT8+uW
+ JgoWUv2gaQW4VoDn0VIdnuxj4lO2JBk80E+xe6lZrf9tjYYldY5wvG7pdhYAPgpLonYpeV17LwA
+ UrBBvChaPUOQveAhp2lWhcUa1DeZIvfkDJsqy/EQ8AgT4XbXEWWD/ljJpJ8=
+X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id
+ 5b1f17b1804b1-4bc0ecc4d19mr32879335e9.4.1796801323497; 
+ Tue, 08 Dec 2026 23:28:43 -0800 (PST)
 Received: from [192.168.66.14] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e029c81365sm4376523f8f.52.2026.12.08.23.21.40
+ ffacd0b85a97d-4e029006239sm4104600f8f.33.2026.12.08.23.28.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 23:21:46 -0800 (PST)
+ Tue, 08 Dec 2026 23:28:42 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Wed, 09 Dec 2026 08:21:05 +0100
-Subject: [PATCH v2 4/4] drm/ci: drop the kms_plane pixel-format xfails for vkms
+Subject: [PATCH RESEND v2 0/4] drm/vkms: speed up composition with a
+ precomputed gamma LUT
+Date: Wed, 09 Dec 2026 08:28:33 +0100
+Message-Id: <20261209-lut-v2-0-38e1ed2ce47c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-lut-v2-4-2011a8ad0c5f@gmail.com>
-References: <20261209-lut-v2-0-2011a8ad0c5f@gmail.com>
-In-Reply-To: <20261209-lut-v2-0-2011a8ad0c5f@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
  Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Melissa Wen <melissa.srw@gmail.com>, 
@@ -96,43 +94,60 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kms_plane@pixel-format and pixel-format-source-clamping are listed as
-Timeout in vkms-none-fails.txt. With the per-pixel interpolation they take
-160.1-167.8 s and 78.9-83.8 s locally; with the precomputed LUT tables
-they take 9.70-9.84 s and 4.87-4.90 s, so the entries no longer describe
-the driver.
+Four patches: a fix so that a frame uses the gamma LUT of the state
+it is built from, a precomputed table instead of per-pixel
+interpolation, a KUnit test for the table, and the CI xfails that can
+go with it.
 
-This patch depends on patch 2: removing the entries only helps once the
-subtests stop timing out, so a job that takes this patch without patch 2
-fails.
+apply_lut() interpolates every channel of every pixel: 2.36M per frame
+at 1024x768. kms_plane@pixel-format takes 160.1-167.8 s and
+pixel-format-source-clamping 78.9-83.8 s; both are Timeout in
+vkms-none-fails.txt.
 
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+A channel value is a u16, so a channel has 65536 possible outputs.
+Patch 2 computes them once per LUT change into three tables (384 KiB)
+and applies the LUT by indexing them; the output stays bit-identical.
+The subtests take 9.70-9.84 s and 4.87-4.90 s.
+
+Patch 4 must be merged with patch 2, or the subtests still time out.
+
 ---
- drivers/gpu/drm/ci/xfails/vkms-none-fails.txt | 2 --
- 1 file changed, 2 deletions(-)
+Changes in v2:
+- Rebase on drm-misc-next c157bf895df5.
+- LUT_TABLE_ENTRIES uses BIT(16) (Louis Chauvet).
+- Re-ran kms_plane@pixel-format and pixel-format-source-clamping: 3/3
+  SUCCESS each, 9.753-9.903 s and 4.870-4.902 s.
+- Link to v1: https://patch.msgid.link/20261108-lut-v1-0-f762d70ae4cd@gmail.com
 
-diff --git a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-index 029bd4956e85..6ebcc7d89fbd 100644
---- a/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-+++ b/drivers/gpu/drm/ci/xfails/vkms-none-fails.txt
-@@ -16,8 +16,6 @@ kms_flip@flip-vs-panning-vs-hang,Fail
- kms_flip@flip-vs-suspend,Fail
- kms_flip@flip-vs-suspend-interruptible,Fail
- kms_lease@lease-uevent,Fail
--kms_plane@pixel-format-source-clamping,Timeout
--kms_plane@pixel-format,Timeout
- kms_writeback@writeback-check-output,Fail
- kms_writeback@writeback-check-output-XRGB2101010,Fail
- kms_writeback@writeback-fb-id,Fail
+---
+Oarora Etimis (4):
+      drm/vkms: use the gamma LUT of the state being composed
+      drm/vkms: precompute the gamma LUT for every channel value
+      drm/vkms: add a KUnit test for the precomputed LUT table
+      drm/ci: drop the kms_plane pixel-format xfails for vkms
 
+ drivers/gpu/drm/ci/xfails/vkms-none-fails.txt |  2 -
+ drivers/gpu/drm/vkms/tests/vkms_color_test.c  | 54 +++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_composer.c          | 47 ++++++++++++++++++-----
+ drivers/gpu/drm/vkms/vkms_composer.h          |  3 ++
+ drivers/gpu/drm/vkms/vkms_crtc.c              | 24 ++++++++++++
+ drivers/gpu/drm/vkms/vkms_drv.h               |  6 +++
+ 6 files changed, 125 insertions(+), 11 deletions(-)
+---
+base-commit: c157bf895df548f74ff90cc1ae63067ee5acac68
+change-id: 20261108-lut-4fde3dee44ce
+
+Best regards,
+--
+Oarora Etimis <oaroraetimis@gmail.com>
 -- 
-2.56.1
+Oarora Etimis <oaroraetimis@gmail.com>
 
