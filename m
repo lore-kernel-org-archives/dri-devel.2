@@ -2,57 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B0B3606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E697606A32F
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tFktdgs4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzjdXhEl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B9D310EBF9;
-	Wed,  9 Dec 2026 14:09:36 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA8F810EBF9
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:09:30 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 7CEA44E4192C;
- Wed,  9 Dec 2026 14:09:29 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 49774601DE;
- Wed,  9 Dec 2026 14:09:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 383E311ED18BE; Wed, 09 Dec 2026 15:09:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796825364; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=oJ8k6Ofy6t0hIJrM6m897fJ1BSF72myJTLoBHTiMCkg=;
- b=tFktdgs47I+KV2G+jEQzO+pvLagP3DQNWKYSKrlX23/8EbZ7KX23qleRgm20Gb+fIHKL3g
- 2sRRnrN1QmvolrqotBujQdOIAeiLUcM4EQyZjmrYDdyan557ACDfpQXNaFy1zhm+kvvaNk
- Zn5snikEScdD+qRwT55ghZKUmqGpxx0whofmSG4H+UttcLrgTW010WY+l776bhSrpSkbfw
- Q8781nct64bToZr7a5Mq1yaE4r9MqSMAtfIKkAuydF4QvK/37VQ2yl1k8TYL0w1xmj8+hb
- AIkdh7Fh3DhZaIOAqLBU/V4ApDyiZK4zKz5mlfRoEuGvUq2QvpDECd2oKE7L6w==
-Message-ID: <3aa0cf42-6055-4156-ba52-587ce18b326f@bootlin.com>
-Date: Wed, 9 Dec 2026 15:09:19 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id A98721122EB;
+	Wed,  9 Dec 2026 14:19:52 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B7151122EB
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:19:46 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17728so6655145e9.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 06:19:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796825985; x=1797430785; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=rGvQdOOIzhybA+y5B4Q5/bvPPojV8Mfnrh/Y40E16/c=;
+ b=rzjdXhElkXzbBiS7rg/nSi6yXSddJccsREBT0CDR45ISf1JHjm9MybeaJP/116Q7oF
+ SVQWqRjI9y2VK81Sr/ERRDIBQDNrMOiKBzIDfKDXO6Os9xg8qYdjpF365X/Yaxaz20UR
+ aaZxagWeeC2ksyBZ32SNrNZZAwR/ZiJLFzgXVhSf9JX8qUdu/7e7k2aR6EoRnFvpd9nP
+ yHxTbaKGB8msGiO5cm7P49p50gzDw1hjBXwtXdjKp/v1KHDK64mzrfCp0aSZFVWXW0QR
+ B9Z3xyzQxrtBxXp/t5RTBV7uIp36dcucWj4CxDD7Z8+7eVJShCeLhsyjI2I150+wa7o5
+ TOTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796825985; x=1797430785;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rGvQdOOIzhybA+y5B4Q5/bvPPojV8Mfnrh/Y40E16/c=;
+ b=xH2aJk0wpbmtNvVq9xzggbEgHt5H8y5zgAIlXT2wfVSWUv7lxdDqJ1lTq+uilW/v5G
+ F+x0YS17VsH+vG8tuVzY8qGTbg18Sv3X0JYcNXXOwUFB6U1/KXDuci4oIVBXag43LEsc
+ XUzVjH7+sYHMnUKq4lJejNs2dNZifaQCNK4kXmn1/M2emB0ThT6FrYuaXxvD3PtZaOEO
+ hXc335w4JWMpqFC6qIGqqlII8gyh/1jujbxTQP4QFpJdEb0sXT2VLd9yD0g04kj0AGyy
+ 1uNj7pPTHvWcbnGyxVMOqsqrBJt8NvZ7QqylTFPwxBmpaxMgclePUzXtpLSx3L4uQqak
+ KwFw==
+X-Gm-Message-State: APuU4Z+qlrTPVNlmyUUBZMDE6G4xia99GxMmd7Lkzr92LwnNoyFHE4ND
+ C9vIqbQi4tvT38ctKaW1Spss19skqVonJgYCHMtyOhdiNPZAr+w1pzdy
+X-Gm-Gg: AZFdTZchQqUE0iQ4Qh4BguDm8Pfxu9O/mwnXfTnwv7yDp1Bv4oGFDDx071LhFTmPMjl
+ I79MIHq6g0xd4f6s8YMacMjIMnbwueetPokNA7We/mRdJlBP20aiT0GxAC0wLS0cJ2WlU9oxH4T
+ Kn2ufWUQfA/bgOSM958UQ4WttFPzcHBQfFw+rcXNMBxBipgkROIRVi8vmWCBmUuN7Sr/BnS1Mt+
+ PdSgLygdnzE/7Z2w67KQhqm2mKq9gEKGuRtpk6PkDZ1pXIjMWGYQ3HsEGCksOZuCF+8TOeac0Hl
+ Er9hovYPwODQVg9xxa9rH2CxyL1pUealCLX4NhbRrRtIqR4RfBT6KBGOunoAawYpPWKd0Yl/abm
+ CGoqPx/iMoDmXjo3OYruWJJk451Za7gwd/ULbFF8sgHjfPhhwyeZzXU5sLqo1nV+gJl1M6xCspB
+ SR/6GnxTUlABoNqPmXeZimm0+YvpkU3XqXvhU4zhKiiFNMm+UysnQJXc/w2QaYMGWHqv2NhT3PR
+ 6ULGjko6Emw/dgnWIJgwFYJ3N/T2r3Vb0WQy91D3DRFWA51XtBEXKhv+yGpR69BDSiDt8lj90St
+ y0R2jJkTNhCqYWRdhs7xcy/iW+RHoks9TJad
+X-Received: by 2002:a05:600c:4747:b0:4bb:6d61:af7c with SMTP id
+ 5b1f17b1804b1-4bc0ed3e106mr63890095e9.35.1796825984751; 
+ Wed, 09 Dec 2026 06:19:44 -0800 (PST)
+Received: from [10.185.59.198] ([95.179.249.152])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc11d10704sm37833945e9.15.2026.12.09.06.19.38
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 06:19:44 -0800 (PST)
+Message-ID: <a79a3c54-8a35-422e-82f2-38d41267927e@gmail.com>
+Date: Wed, 9 Dec 2026 15:19:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/vkms: init vblank after modeset
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-To: Oarora Etimis <oaroraetimis@gmail.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
+Subject: Re: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Harry Wentland <harry.wentland@amd.com>,
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261209090712.478143-1-oaroraetimis@gmail.com>
- <179682289807.2752957.14542667601623158033.b4-ty@b4>
- <axlY3HIZC25cC6ii@Oarora> <46a087ee-aace-49fe-baa6-f53c6a3d7122@bootlin.com>
+ David Airlie <airlied@gmail.com>, =?UTF-8?Q?Ma=C3=ADra_Canal?=
+ <mairacanal@riseup.net>, =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?=
+ <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
+ <20261207090522.12675-1-oaroraetimis@gmail.com>
+ <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <46a087ee-aace-49fe-baa6-f53c6a3d7122@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Oarora Etimis <oaroraetimis@gmail.com>
+In-Reply-To: <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,67 +94,24 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Louis,
 
+> What kind of screen are you trying to emulate? That is a 32k*16k buffer
+> using argb8888 :)
+> 
+Hehe, nothing that big 🙂 32kx16k is exactly where int runs out (one
+more row and it goes negative), and vkms stops at 8192x8192 anyway.
 
-Le 09/12/2026 à 14:49, Louis Chauvet a écrit :
-> 
-> 
-> Le 09/12/2026 à 14:37, Oarora Etimis a écrit :
->> On Wed, Dec 09, 2026 at 02:28:18PM +0100, Louis Chauvet wrote:
->>>
->>> On Wed, 09 Dec 2026 10:07:11 +0100, Oarora Etimis wrote:
->>>> drm_vblank_init() registers its drmm release before vkms_modeset_init()
->>>> allocates the CRTCs, so the CRTCs are freed before the vblank timer is
->>>> canceled. An in-flight commit can re-enable a CRTC after
->>>> drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
->>>> then runs on freed memory at the final drm_dev_put().
->>>>
->>>> Call drm_vblank_init() after vkms_modeset_init().
->>>>
->>>> [...]
->>>
->>> Applied, thanks!
->>>
->>> [1/1] drm/vkms: init vblank after modeset
->>>        commit: 45fbe4a3df446c5beebba91b5c4cd2c377e8c7ed
->>>
->>> Best regards,
->>> -- 
->>> Louis Chauvet <louis.chauvet@bootlin.com>
->>>
->> Dear Louis
->>
->> Sorry,please hold off on applying this one i found problem, and I'm 
->> working on a v2 ring now
->>
->> I will send it soon
-> 
-> Too late :)
-> 
-> The issue don't break compilation, and kms_plane was green, so that ok.
-> 
-> To avoid this next time, if you find a bug on patch that is already on 
-> the mailing list, please inform as soon as possible.
+It's just type alignment: drm-core keeps pitch and offset as unsigned
+int byte counts, and int is narrower than that -- so size_t.
 
-Ho, sorry, it was reported by Sashiko, but it was not in my inbox... I 
-need to remember to check the mailing list and not only my inbox...
-
-Is it possible to configure something in sashiko to get a copy of the 
-sashiko reviews when I am the maintainer?
-
-> Just send a new series with the proper Fixes tag.
-> 
-> Thanks,
-> Louis Chauvet
-
->> Thank you,
->> Oarora
-> 
-
+No giant screen, promise :)
+May
