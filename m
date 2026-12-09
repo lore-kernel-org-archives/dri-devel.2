@@ -2,54 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5729606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B43606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KA7SLxQR
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Iv2U9DLd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4BA93112285;
-	Wed,  9 Dec 2026 13:28:35 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A50B1112285
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 13:28:28 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 430194E4192C;
- Wed,  9 Dec 2026 13:28:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 1634B601DE;
- Wed,  9 Dec 2026 13:28:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5827C11ED1754; Wed, 09 Dec 2026 14:28:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796822902; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=U25yEiNij0lfuhVglGKeJZXWJpcRypzb0piOWdpKaxQ=;
- b=KA7SLxQR6xqccWAFe4vHXT5Y8Imh92iDq5eld63poVaX1QTb0vyekdE1iRwbi0MFXch9lJ
- 99ACUwg6pI5AkwvT5A2fpLGUebGfBShMZpKff7VMGvweRcYTayoKaWU9tdrk/s6xb8Tezq
- 94Pu6H5U2IYsL9+vFJt+TIiAkHbddVBTUXdM1fwp8MFxRvDId5kovG/8bg0QcJQY5eAg58
- /pzgwb29EhqJZuMM2/iBWkp7OvXLfXKCkyuNQPTkgenY/hPXBccMty6+3XptWKoO8hKFWo
- 1yU2stQysxnfwnp9MK7FbHBTYJ9gcg5+6R+s9Dv8uO0eFg+PSzPoj7YNBj5Scg==
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
- Oarora Etimis <oaroraetimis@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209090712.478143-1-oaroraetimis@gmail.com>
-References: <20261209090712.478143-1-oaroraetimis@gmail.com>
-Subject: Re: [PATCH] drm/vkms: init vblank after modeset
-Message-Id: <179682289807.2752957.14542667601623158033.b4-ty@b4>
-Date: Wed, 09 Dec 2026 14:28:18 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 247601122B1;
+	Wed,  9 Dec 2026 13:30:09 +0000 (UTC)
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 179D511228D
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 13:30:02 +0000 (UTC)
+Received: from submission (posteo.de [185.67.36.169]) 
+ by mout02.posteo.de (Postfix) with ESMTPS id B587C240101
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:29:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+ s=1984.8680eb; t=1796822999;
+ bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
+ h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+ MIME-Version:OpenPGP:From;
+ b=Iv2U9DLdZv01FStAdLF51Sr7/o6ZvHq0CmTlREZSA6ExC3Z/z8mjaLws1WlWdTzDW
+ QyThOuHeEZr0QPd+Iq4Mj6noKVr7Gd9TDCGdCq0e1OV3j9g6N2hUUFUjITrEBqCu+U
+ Y5tlIG8i3o70VsDQOJ9KLHMN6LIGYyJy9jQXNmewCsJXRcFUIOFLpA4MNFOGFJwjTV
+ 9RIJGa+fHskun7HTH8SA8w7DCBtKoSx1AkpjlgwcVzP+22gqlW3EBervR8iVjZWLzY
+ U3wZDjTqmMhiUR+v79ek3z8sTtY6JUR8YEwa7jZ/sad5oW2a5FjMSZ8y5jY+K5p1e2
+ ctQaSsCz3Syeg==
+Received: from customer (localhost [127.0.0.1])
+ by submission (posteo.de) with ESMTPSA id 4jkxXC1qGrz9rxP;
+ Wed,  9 Dec 2026 14:29:47 +0100 (CET)
+Message-ID: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+From: Markus Probst <markus.probst@posteo.de>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Danilo Krummrich
+ <dakr@kernel.org>,  Lorenzo Stoakes	 <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
+ Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl	 <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Lyude Paul	
+ <lyude@redhat.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner	 <brauner@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Dave Ertman	 <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore	 <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro	 <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin	 <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon	 <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,  Krzysztof
+ =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>,  Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
+ Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	 <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,  Dave Jiang
+ <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed
+ <saeedm@nvidia.com>,  Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron
+ <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, 	linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, 	dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, 	linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold	 <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>,
+ Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?=	 <ukleinek@kernel.org>
+Date: Wed, 09 Dec 2026 13:29:57 +0000
+In-Reply-To: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+ <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+ protocol="application/pgp-signature"; boundary="=-i6Ykhd2acSCzNkhN2qnd"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc;
+ preference=encrypt
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,31 +137,115 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 09 Dec 2026 10:07:11 +0100, Oarora Etimis wrote:
-> drm_vblank_init() registers its drmm release before vkms_modeset_init()
-> allocates the CRTCs, so the CRTCs are freed before the vblank timer is
-> canceled. An in-flight commit can re-enable a CRTC after
-> drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
-> then runs on freed memory at the final drm_dev_put().
-> 
-> Call drm_vblank_init() after vkms_modeset_init().
-> 
-> [...]
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Applied, thanks!
+On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
+> Markus Probst <markus.probst@posteo.de> writes:
+>=20
+> > On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+> > > From: Oliver Mangold <oliver.mangold@pm.me>
+> > >=20
+> > > There are types where it may both be reference counted in some cases =
+and
+> > > owned in others. For such types, obtaining an `ARef<T>` from a `&T` m=
+ay be
+> > > unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+> > >=20
+> > > Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef=
+<T>`
+> > > would require) and a marker trait to indicate that the `&T` -> `ARef<=
+T>`
+> > > conversion is sound for the type. A type that implements `Ownable` ma=
+y
+> > > only implement the marker trait if it allows an `ARef<T>` to exist
+> > > together with an `Owned<T>`.
+> > >=20
+> > > - Rename `AlwaysRefCounted` to `RefCounted`.
+> > > - Add a new unsafe trait `AlwaysRefCounted`.
+> > > - Implement the new trait `AlwaysRefCounted` for the newly renamed
+> > >   `RefCounted` implementations. This leaves functionality of existing
+> > >   implementers of `AlwaysRefCounted` intact.
+> > >=20
+> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > > Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+> > > [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+> > >   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, upd=
+ated
+> > >   safety comments. ]
+> > > Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+> > > Acked-by: Danilo Krummrich <dakr@kernel.org>
+> > > Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> > > Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+> >=20
+> > I haven't unterstood yet what use case this has, so I am trusting the
+> > other ACKs here. Maybe a precise example would help?
+>=20
+> There are types that may be both reference counted in some cases and
+> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>=20
+> For instance, in block we want to have both `Owned<Request<_>>` and
+> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+> in this case, so it should not co-exist with the `ARef<_>` kind.
+>=20
+> Before applying this patch, it is always possible to obtain an `ARef<T>`
+> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+> would be possible to obtain an `ARef<Request<_>>` while holding an
+> `Owned<Request<_>>` via the deref on the latter.
+>=20
+> So we split up the trait to allow types that opt in on the `&Foo` ->
+> `ARef<Foo>` conversion, and types that do not. To do this, we rename
+> `AlwaysRefCounted` to `RefCounted` and add a new trait
+> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+> ARef<T>` for the new trait so that only types that implement both the
+> traits get the conversion.
+>=20
+> Does that make sense?
+It does. Thanks!
 
-[1/1] drm/vkms: init vblank after modeset
-      commit: 45fbe4a3df446c5beebba91b5c4cd2c377e8c7ed
+If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
+invariant that the reference count is 1, which allows it to be safely
+mutated.
 
-Best regards,
--- 
-Louis Chauvet <louis.chauvet@bootlin.com>
+- Markus Probst
 
+>=20
+> Best regards,
+> Andreas Hindborg
+>=20
+
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsZV8obFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSxCsP/iLECvUfXH2KJVI+e6AJ
+ClmvYhaTyjO6az3cN9gfOQBn6gFFobrrvWLZmXkd89/f69ORRvp1IWE3McKGWrzc
+bILclsjLd1uhCM0cG6KbclEY4YKpKrxam0LVbaslQA+N1xBh8zWX9kR7TCLAWzGD
+IM0T9lmQu1Ej8/7Dj5pEtPRAi8Nqa3aeBwLYcqc8Fuc8U1YT3UxAW8Y6uRfZvwks
+ds05hVoULtzuuIOdRe+QyC5tQqy+kM1goXZr2GEO6PMXFiPuXOetw6pzWKNgdOIr
+wuv9DbUusRtOoX6xcEucdatipL3qx9+OIeNTh9NZH8Hi45aQLJSiJZS9P6eqwbSd
+GFNXqtc3mGjmw37DmdxO+2Pq8QQhrcqukrLsSgYVaZQvj3yzUqIlzCB93IZNBBNv
+0engMFZ2RxjOPntgCkNuU9hhYr/8xzpzjQ/ATrrbSPcC5klNMD0xN+lWxaIN67dR
+iLKsxfTcT5Ouq9g7ZjrNzuvdyhKGLt+IDihLjFKKgrjkD39jETCU8ZEY4ijMZ8Ph
+X7WEm6ULji1PsNptAPmFnYNFy9UiQe5nIQX4anbNURPX53Ilv/LnCWD3qu+9Pe6b
+L+8LgAVO+pu146mANL13g3ZaH++lJ/ZShT5bhV2Mg+jaISoj9+ZvCJtHXVg2LgyG
+ONYQGHbdv8Z/RmlzsP9HSrKK
+=fDhm
+-----END PGP SIGNATURE-----
+
+--=-i6Ykhd2acSCzNkhN2qnd--
