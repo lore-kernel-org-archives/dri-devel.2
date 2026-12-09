@@ -2,84 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCB6606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F33606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzSi4hFA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m/vzt+4B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D49F10E1F5;
-	Wed,  9 Dec 2026 12:22:33 +0000 (UTC)
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com
- [209.85.222.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D014911224A
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 12:22:27 +0000 (UTC)
-Received: by mail-qk1-f180.google.com with SMTP id
- af79cd13be357-94961b68685so83825185a.3
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 04:22:27 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9FC811224A;
+	Wed,  9 Dec 2026 12:22:40 +0000 (UTC)
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com
+ [209.85.222.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A36A112261
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 12:22:29 +0000 (UTC)
+Received: by mail-qk1-f172.google.com with SMTP id
+ af79cd13be357-94961d90b79so66881285a.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 04:22:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796818947; x=1797423747; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Bd9Z9XynVjbT4NQMX2sdL1H57yqD4tfTrlLx5SPPfIU=;
- b=YzSi4hFAn+4BEGAyjORqMumsOPaeNzrSC+vASVBYEQm1AESj2DKjOkRXq+L94gGJ22
- tfTn9QoBRFL6vI74uc/xF5rIfKDt3XJIB8igTp9mJBnes1CJMLVNvM9mNNLviY12t56l
- cpnyhRFnEqQ9YDe3j3cf+HXA51+P4u19o2EFHvdNHDMcih0acGXXNxhZDhgJGG2TFeFa
- /m2MOykULgbxOcDKM1Elyl7bM87HyhlNvEA+fuohM3TXs33fuziak3wBeZWoIDpa7rND
- g0iHY0/OAq9juRVh0PLo6lxVGSOixoZrxIzC37BOGV5t2AJ+UzHs78MDD3g1lPK1uiCo
- BWnA==
+ d=gmail.com; s=20260707; t=1796818948; x=1797423748; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Vh/wIkuTpU50zdZ7Kbc2xQrDMP1seuhnYGHI84An8dE=;
+ b=m/vzt+4BMqn20fqA6uZJEsEXMhRuyXb0N3IKqMy1TcdrIpTn6/wBQmgntUgv7wQpwK
+ Eum5ApcNmMCs70q3VoVfQkpeSDasqAICtcgXfIsRgZHQjpVwrUabTKwvA6eyEBkqiarf
+ LeKhhsf8yBKkMiLx9i8dvNJRV5mICvff3VuPPHF79o7aERN1LLy1RAWfL2OKz8EEEgtE
+ buxk8Xt+vH3l1SyO4p+yi8Hpr82wR5XziGzJJtqAwNMgObo9hp80/mnwE8eao7i8ne1+
+ vfF7G7AKgllCf+1Zn7/1+AEeAVI9l8I9P+pZBXysDqOPL+omYuZ46zgAe2AzbpNsybWI
+ sMsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796818947; x=1797423747;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Bd9Z9XynVjbT4NQMX2sdL1H57yqD4tfTrlLx5SPPfIU=;
- b=VWX4d+doS+BJf+GFnxnvExD2V/3vtnuHm6gdZBAhJIxzcBLBoLBoLuLUsr0X9lhL0c
- pZjWDh2Yn/ku8tsW9ZWAxEBstR4MhYbcfzX6FoynaE47W3PauDpxQElOPlR1ir42JYPU
- DbMglVXOVyCuC9BEIsQjYnx4EnYeZTQDZW+bGYGxRVaqH7RfMDrGjFPeXVeSYjRGHdAX
- AAlJwDm3ZVBYHH2/lPMlwgQQwIt9h0vEFFFrAT4dHcIxcyF5ZlewL5aLAdoxUu+tpv9x
- QwjniSHkgp3t23zwWJZGlxtovTIvUGYejvMn16jPZIj6agj9xl/MRdWbgXM8+NCgDEQJ
- Lg/g==
+ d=1e100.net; s=20260707; t=1796818948; x=1797423748;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Vh/wIkuTpU50zdZ7Kbc2xQrDMP1seuhnYGHI84An8dE=;
+ b=CXcZ4CMmh57GhBwb/c/tOmw3LFSgR0D1z0czziF0uPwezLOSk7JK9C7d0y0NIkQjgx
+ GKXKGQL66WDdpqLovdB/aMECaMlXMLKT394pYz8VqzZ1/BWmFVJ0wjFZubOWu+7MKDXh
+ z9VXnf0FVpWd9Y2hOCRWsal/sbAtw0ANdXyaCkOJJCyVXYLM6fSxpg5jjyyJt9AuelTN
+ 1PDlEFX0MbvfdtTV0SKxmluTg3CGmyHmZpnyB2q5wOltDPnWaWvgNH8Pz6hzOOGOh23w
+ 7AVkmNdNR5MVjkMiap2FDH/w6J5vdTh5ZA5UL6vvArvAbQVHRfDfWFdDQ+LYkZNl5BrV
+ M4Kg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFogQ7yhSxQ8feA1ZmthTpIYdgK44PFvOFLh3KOEsADNHFJyYEnZa8nd+KdvZ24KQUHYJy8vdvxbqc=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z92xC0bFagwrba8f2YPi6D/Ocf1SoKJFG+gbOFlZcJ2erC2W23G
- 0fdb/5P6UZKD7E/XDdm6aseFVPFvwQze1B+08h34nqBvwdTDxeakhWcX
-X-Gm-Gg: AZFdTZdBFvdsbUB6kLIJcUtosJ0v02Tz9hREgCWew1wTw4c3nFa2LJMXmNiFcb5m9S9
- 9TroyAZX4sgVc96C32y5z8za5CwwqsE2ELXTf0viosTnqr21JKUpPDaTsGyZzAO8ueN2XXjbEBt
- yY3OtjqwhJoio7xFsxjZe+2F6iFo4iihghGeZ4Y8sta6IDaag6r6LYSlJhGYAcn9fXKEfeQ55ME
- tbm+/A7jqjh/YEI600JmqlwaVjjaVjsKVq06dOpRCXFDR/ceRelwkaBoMGEojspySutjSaoak3H
- Kpyosl5LCNUfGDV81eUq0ILeI+cpdXEYmxO2k5W8TKY3cdcCOytSf/s7dp896FJIdRR9e3Ozy0C
- bmJRu6LY7H0zCmDPVsVOi8eZV+bL3nWjjtJPFwxS31GoykzNGVIvQ8abPNoVvkUvlU6R8sXbiUh
- UeJ7NOVYEYd2aI1VAiGy3MVGSngB1TpY88PpOoD7OIFsCgN/9DfoRQJF7WWa52qYAuKcVL/XkeI
- VTHRaVE0hpMhkWyfRdSzSuel1Xga2oOVdjwlQox3xLnccSmJDUFKVhxY3oQjBi53s2L8h5DNhhk
- jQaYm2tqGPZAMBSpUZgjiChXanDXM7W3xK+RKagn27YbRAgev8SJNHLXTHgGiYO1qKFZXLnHtnG
- EOQ81V/Z2KfSWrvoiwIiI8HjMXSl3iZ+i099gd2Ml2bdQMYOfKIz4Pp/ivgsbDrFpWOtx53uHB3
- JLeoqWU6W9J8nruta3FE5GFIpNXf6xCQ1+pVmC5PJsMcNZ1uxHrE/TGWE75bShFDC5kraGtAhlU
- 0W/WRfw8iHJBSgADqWxUWoPzGhQy6YJY1w2WnoAsMughw==
-X-Received: by 2002:a05:620a:3710:b0:93f:22f4:f0cb with SMTP id
- af79cd13be357-94ac2e846c9mr489287785a.43.1796818946530; 
- Wed, 09 Dec 2026 04:22:26 -0800 (PST)
+ AL+hErHeRXzXwIJTyvazL0UBTBr3ZYa6b87K8QS2h7FyWFRQBz0jb+5YtQ2P7DToeBebgXjw8uQUsJGd4vE=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+wMm5szkd/OK3LtkesGArHXMdkiPvYShRpjYu4Cbv08PYL/M5d
+ ibO9t/7agGFT3VKKpNSkWE3tk2HTt0y/hKPfV0zCMGOdGLxmdT1TJoJ5
+X-Gm-Gg: AZFdTZf4ntxTAaq6VjULNqPfUyKP6z98xfvMsO0TGDuF24r2pkCHq5A+YmEkbsjRayI
+ gyii23nzjopLsZ+GC4P7iz1U6J00wRDuirccuIdnqKA1mekOPza1riWPoZmQz+0X6ntciISXUJk
+ 4xGqJALv+RabY5Cf+v4sU/v2ZS7xGNG0JqZDvSSoU2nYfzSyc6LUj0pY+tcRfZsixmz89INRU5N
+ ibxxhYUxycwwY4o9WSIY/FD0stKyvXYNlMQtxpQPTM4Se79nEONnIoXDTpJ2YD0a6k0l3VFz9hC
+ ATTnMPgyVslsmow+59cr52EA7aaNS3371c3bkkZqGJAr1JG0BUOVgdAFxd6wvhNgnaEcNpY4qG3
+ 3GVsklnLXl283eEjYhS+ZQxlenJkrgZ1NxptVQDi8w3wkwkbn0g31E0COtYpO2W9czSlbNQ/oOH
+ FiceWau7zBT6/9AHIJSoc9LV4T/vXcibtmFEGYhF1DxEFYgiYKZYPQ17Zb4YBn7ZZOO/eeMWOjx
+ UAOugHjD7Kf1KJf2IeVJFKCu+yxp5OsW1X8OpsjQJtHBtQC7zixxtuXjGoPtpJfs2vPGilOT7mi
+ TWQAL+Z6R+bX3SMIDVj5r/A/wQItd1Mso9+0B2baSjLaR6+sDhKqqPQ7IO5gZ+ADPSCC16ZarNY
+ o2D6YncfeBe5l9BHq6PaAxM4hjU8GL14/Cd/wWWLrTs/cTFq+I72Ci+TGgWKOAxfQX5Pr5r3E/2
+ s+xeAwN2rxqnXKKYqV7tea9O7xkc59WzY4r5HIB5Bsa24sDIvLNG10qWuS+znLQC1KiInudwbN2
+ hUcQojUDLTZaUr7rZ9XLda++ddFumB5GZY7Q3b298BR1Q==
+X-Received: by 2002:a05:620a:1a1f:b0:949:7fc8:c71a with SMTP id
+ af79cd13be357-94ac2ccbe65mr419924985a.3.1796818947880; 
+ Wed, 09 Dec 2026 04:22:27 -0800 (PST)
 Received: from LRMS.tailf8556c.ts.net
  ([2600:4041:5046:1a00:75fe:a534:bbc2:8c07])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94ac4331d07sm166046285a.6.2026.12.09.04.22.25
+ af79cd13be357-94ac442d3f5sm166606285a.21.2026.12.09.04.22.27
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 09 Dec 2026 04:22:26 -0800 (PST)
+ Wed, 09 Dec 2026 04:22:27 -0800 (PST)
 From: Jesse Casco <jesse.casco@gmail.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/msm/dp: don't fall back to a link that can't carry
- the eDP mode
-Date: Wed,  9 Dec 2026 07:22:25 -0500
-Message-ID: <20261209122225.85723-1-jesse.casco@gmail.com>
+Subject: [PATCH v2] drm/msm/dp: retry eDP link training when no fallback can
+ carry the mode
+Date: Wed,  9 Dec 2026 07:22:26 -0500
+Message-ID: <20261209122226.85817-1-jesse.casco@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <1fac09a5-6f30-480a-a988-930202ad5d17@oss.qualcomm.com>
-References: <20261115000021.78869-1-jesse.casco@gmail.com>
- <1fac09a5-6f30-480a-a988-930202ad5d17@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -94,31 +93,131 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 8:33 AM, Konrad Dybcio wrote:
-> On 11/15/26 1:00 AM, Jesse Casco wrote:
->> +	return (u64)pixel_rate * panel->msm_dp_mode.bpp <=
->> +	       (u64)params->num_lanes * params->rate * 8;
->
-> I take it the 8 here is a BITS_PER_BYTE?
+When link training fails, msm_dp_ctrl_on_link() lowers the link rate or
+lane count and trains again, without checking that the reduced link can
+still carry the current mode.
 
-Yes. After 8b/10b, rate * num_lanes is the payload rate in kB/s, so the
-8 turns it into kbps to compare against pixel clock (kHz) * bpp. v2
-spells it BITS_PER_BYTE.
+On the ASUS Zenbook A16, channel equalization at 4 lanes x HBR2 fails on
+some DPMS wakes. The 2-lane retry trains but can't carry the 2880x1800
+mode (17.03 Gbps needed, 8.64 Gbps available), so the panel stays dark
+while userspace sees the output as on.
 
->> +		 * An eDP panel has one fixed mode.
->
-> I'm not sure this is precisely right.. Dmitry?
+For eDP, check the reduced link against the current mode and its bpp,
+with the formula from msm_dp_display_mode_valid(). Lower rates at this
+lane count only lose bandwidth, and dropping lanes restores the maximum
+rate, so if neither the reduced link nor half its lanes at the maximum
+rate can carry the mode, no later fallback can. Then retry at the
+previous parameters, if they can carry the mode, as i915 does for eDP.
+Other fallbacks, and external DisplayPort, are unchanged.
 
-You're right, it isn't: this very panel has 120 Hz and 60 Hz modes. The
-check only depends on the mode being set, so v2 drops the claim.
+Tested with 100 DPMS off/on cycles. Without this patch, channel
+equalization failed on 6-7% of wakes and each failure left the panel
+dark. With it, 13 of 107 link bring-ups needed a retry; all came up at
+4 lanes x HBR2, 10 after one retry and 3 after two.
 
-Thanks for taking a look!
+Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
+---
+Changes in v2:
+- Spell the 8 as BITS_PER_BYTE and note the units (Konrad)
+- Reword the comment, which wrongly said an eDP panel has one mode
+  (Konrad)
+- Retry the previous link only when it can carry the mode and no later
+  fallback can, so eDP still falls back to fewer lanes when that fits
+- New subject: v2 retries rather than refusing every short fallback
+- Drop the panel->connector NULL check; msm_dp_modeset_init() sets it
+- Debug message: report the parameters being kept
+- Retested on a v7.3.6-based tree: 100 DPMS cycles, no dark wakes
+- Link to v1: https://lore.kernel.org/all/20261115000021.78869-1-jesse.casco@gmail.com/
 
-Jesse
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 37 ++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index abd3dcd..f285e7a 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1587,6 +1587,16 @@ static int msm_dp_ctrl_link_rate_down_shift(struct msm_dp_ctrl_private *ctrl)
+ 	return ret;
+ }
+ 
++static bool msm_dp_ctrl_link_fits_mode(struct msm_dp_panel *panel,
++				       unsigned long pixel_rate,
++				       unsigned int rate,
++				       unsigned int num_lanes)
++{
++	/* After 8b/10b, rate * num_lanes is the payload rate in kB/s */
++	return (u64)pixel_rate * panel->msm_dp_mode.bpp <=
++	       (u64)num_lanes * rate * BITS_PER_BYTE;
++}
++
+ static int msm_dp_ctrl_link_lane_down_shift(struct msm_dp_ctrl_private *ctrl,
+ 					    struct msm_dp_panel *panel)
+ {
+@@ -2383,6 +2393,10 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 	struct msm_dp_ctrl_private *ctrl;
+ 	u32 rate;
+ 	int link_train_max_retries = 5;
++	bool is_edp = panel->connector->connector_type ==
++		      DRM_MODE_CONNECTOR_eDP;
++	struct msm_dp_link_info *params;
++	struct msm_dp_link_info prev_params;
+ 	u32 const phy_cts_pixel_clk_khz = 148500;
+ 	u8 link_status[DP_LINK_STATUS_SIZE];
+ 	unsigned int training_step;
+@@ -2392,6 +2406,7 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 		return -EINVAL;
+ 
+ 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
++	params = &ctrl->link->link_params;
+ 
+ 	rate = panel->link_info.rate;
+ 	pixel_rate = panel->msm_dp_mode.drm_mode.clock;
+@@ -2420,6 +2435,7 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 		return rc;
+ 
+ 	while (--link_train_max_retries) {
++		prev_params = *params;
+ 		training_step = DP_TRAINING_NONE;
+ 		rc = msm_dp_ctrl_setup_main_link(ctrl, panel, &training_step);
+ 		if (rc == 0) {
+@@ -2472,6 +2488,27 @@ int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 			msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
+ 		}
+ 
++		/*
++		 * A reduced link that can't carry the mode may still train, but
++		 * it leaves an eDP panel dark. Lower rates at this lane count
++		 * only lose bandwidth, and dropping lanes restores the maximum
++		 * rate, so if neither can carry the mode, retry the previous
++		 * link when it can.
++		 */
++		if (is_edp &&
++		    msm_dp_ctrl_link_fits_mode(panel, pixel_rate, prev_params.rate,
++					       prev_params.num_lanes) &&
++		    !msm_dp_ctrl_link_fits_mode(panel, pixel_rate, params->rate,
++						params->num_lanes) &&
++		    !msm_dp_ctrl_link_fits_mode(panel, pixel_rate,
++						panel->link_info.rate,
++						params->num_lanes / 2)) {
++			*params = prev_params;
++			drm_dbg_dp(ctrl->drm_dev,
++				   "no fallback can carry the mode, keeping rate=%u num_lanes=%u\n",
++				   params->rate, params->num_lanes);
++		}
++
+ 		rc = msm_dp_ctrl_reinitialize_mainlink(ctrl, panel);
+ 		if (rc) {
+ 			DRM_ERROR("Failed to reinitialize mainlink. rc=%d\n", rc);
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+-- 
+2.56.0
+
