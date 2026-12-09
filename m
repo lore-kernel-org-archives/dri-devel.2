@@ -2,59 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713A3606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F1E606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CYk0B5k0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T7l1JKkd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A91B31121DE;
-	Wed,  9 Dec 2026 11:19:37 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D44F1121D7;
- Wed,  9 Dec 2026 11:19:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B174E1121D0;
+	Wed,  9 Dec 2026 11:19:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4898F1121D0;
+ Wed,  9 Dec 2026 11:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796815169; x=1828351169;
+ t=1796815173; x=1828351173;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=jiOnHTjGRKAp2IgIvqfiUJR8QhCFBxF5fMsJZLB/uIA=;
- b=CYk0B5k0DNTHH7ygvBbivQKVAyhihiRAt6zePMl0KBR42aKtZS9kTuKG
- PgETIyY2Cpq+NCq1cF8gWS7Dp8LmdHUq3m3AVAofQ66+bEhs+ZnL6seCy
- rAHZ0rTconZVKd9uDQ0qjqTL/6w7QTFHTt46L5vO1CRakJg1NXgC+PQ7v
- YGDBhIIqkRacZ5n7F99u6S9jY3JHNilPK36PQrftYlgLQ10+goCW6MvFj
- 6TJJ3TZzFOkXi8qIGIuwG/N23Wr8dSFesp8F84A14gabej+jCM9d6Nold
- MXLGPjuw8Yq+fuwACb6Zy3r2SGPabMl8/+WbNIYVaGiOgJ7ddtcRzkEUo Q==;
-X-CSE-ConnectionGUID: bvGZEeTVQ2CxplRZj6W43w==
-X-CSE-MsgGUID: TN78sivrRBC2cWCYwMLNCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5789258"
+ bh=z6pUjaEbprmXKKg/6PyaCdXgX27wfNeJUHRJK1hoaNE=;
+ b=T7l1JKkdj0rG9bjBIkfI8Bj0kmVZVh8xWEzpGqTmj2DCO+aPmEq3+HVa
+ 9DjtsrNTgAN93ll1DthJA5SlKMZ4L+OxfvNCMKB1MizSZr2D4GR8FN6HX
+ 4nSzHts5jf3CLs9bqSDLRBBnYadFbk0LkiAcOmmTK6snLqUNpgtQSogGJ
+ k6EiLEl0x3QqiixNiKx7kP2hDiwEdMqhxaKGi3LlJngawKmSa8MzX4GIc
+ 0SfwCSIsQlP0Zl2WXc6iQmRIJAD4cYQt22RYejqUspiEYhmP0dMXJxsWG
+ WraTPX0eC7BNtohWzmi5u9HUv8Z6Q4ktRV4JZo8yT1BQlO0K36icFFZdD g==;
+X-CSE-ConnectionGUID: SHWtMnyOTdCW/r+YOV7csw==
+X-CSE-MsgGUID: WVIjkG/CStSQX0o3rOsyIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687711"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5789258"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:19:17 -0800
-X-CSE-ConnectionGUID: wDUv8fIURaubjZNrlCMPKQ==
-X-CSE-MsgGUID: YgNJoGODSlO+EHn3zaZ4dA==
+   d="scan'208";a="5687711"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 03:19:33 -0800
+X-CSE-ConnectionGUID: DXKHSF7oQY6EeEJhOBR4ng==
+X-CSE-MsgGUID: 85sagaBKTn68W9IxWYGpJQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15132350"
+   d="scan'208";a="15054118"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.245.42])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:19:15 -0800
+ 09 Dec 2026 03:19:31 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, jani.nikula@intel.com,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
-Subject: [PATCH 2/9] drm/i915/de: Nuke driver_is_i915()
-Date: Wed,  9 Dec 2026 13:18:53 +0200
-Message-ID: <bbdee1e301afa1ce2a125511fe2238f935397606.1796814624.git.jani.nikula@intel.com>
+Cc: dri-devel@lists.freedesktop.org,
+	jani.nikula@intel.com
+Subject: [PATCH 6/9] drm: Add Kconfig.transitional for transitional Kconfig
+ symbols
+Date: Wed,  9 Dec 2026 13:18:57 +0200
+Message-ID: <ab44dd150ed3bb5c45e19bc55cc1886683b23e9e.1796814624.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796814624.git.jani.nikula@intel.com>
 References: <cover.1796814624.git.jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
@@ -72,89 +72,60 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Transitional Kconfig symbols are useful for migrating configuration
+options. Such symbols can't have dependencies, only type and help.
 
-Now that both i915 and xe use the same mmio funcs for
-TGL+ we can unify the intel_de_init() if-ladders for
-the two drivers and get rid of driver_is_i915().
+Unfortunately, conditional sourcing of a Kconfig file turns into
+dependencies for the symbols contained in the file. With the drm
+subsystem being included from drivers/video/Kconfig within "if
+HAS_IOMEM", and almost everything in drivers/gpu/drm/Kconfig being
+within "if DRM", basically all the drm symbols have dependencies. And
+thus can't be transitional.
 
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+As a workaround, add a Kconfig.transitional file for drm subsystem
+transitional symbols, included unconditionally from
+drivers/video/Kconfig.
+
+It's an empty file for starters, to not conflate the workaround with the
+symbols being added.
+
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_de.c | 49 ++++++++-----------------
- 1 file changed, 15 insertions(+), 34 deletions(-)
+ drivers/gpu/drm/Kconfig.transitional | 6 ++++++
+ drivers/video/Kconfig                | 3 +++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 drivers/gpu/drm/Kconfig.transitional
 
-diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i915/display/intel_de.c
-index 9fec9229c9ae..b05535178690 100644
---- a/drivers/gpu/drm/i915/display/intel_de.c
-+++ b/drivers/gpu/drm/i915/display/intel_de.c
-@@ -594,46 +594,27 @@ static const struct intel_mmio_funcs ptl_mmio_funcs = {
- 	.write = ptl_mmio_write,
- };
+diff --git a/drivers/gpu/drm/Kconfig.transitional b/drivers/gpu/drm/Kconfig.transitional
+new file mode 100644
+index 000000000000..b332010ca4ec
+--- /dev/null
++++ b/drivers/gpu/drm/Kconfig.transitional
+@@ -0,0 +1,6 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++# Kconfig file for storing temporary and transitional drm subsystem Kconfig
++# symbols. Sourced unconditionally from drivers/video/Kconfig, because
++# conditional sourcing turns into dependencies, which transitional symbols can't
++# have.
+diff --git a/drivers/video/Kconfig b/drivers/video/Kconfig
+index a7144d275f54..2272890b09a6 100644
+--- a/drivers/video/Kconfig
++++ b/drivers/video/Kconfig
+@@ -62,6 +62,9 @@ config HDMI
  
--static bool driver_is_i915(void)
--{
--#ifdef I915
--	return true;
--#else
--	return false;
--#endif
--}
--
- void intel_de_init(struct intel_display *display)
- {
- 	display->mmio.regs = intel_parent_mmio_regs(display);
+ endif # HAS_IOMEM
  
- 	spin_lock_init(&display->mmio.lock);
- 
--	/*
--	 * TODO: enable unclaimed register detection
--	 * (ideally without the lock) for xe and get
--	 * rid of driver_is_i915().
--	 */
--	if (driver_is_i915()) {
--		if (DISPLAY_VER(display) >= 12)
--			display->mmio.funcs = &tgl_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 9 ||
--			 display->platform.broadwell || display->platform.haswell)
--			display->mmio.funcs = &hsw_mmio_funcs;
--		else if (display->platform.valleyview || display->platform.cherryview)
--			display->mmio.funcs = &vlv_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 6)
--			display->mmio.funcs = &snb_mmio_funcs;
--		else
--			display->mmio.funcs = &i9xx_mmio_funcs;
--	} else {
--		if (DISPLAY_VER(display) >= 30)
--			display->mmio.funcs = &ptl_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 20)
--			display->mmio.funcs = &lnl_mmio_funcs;
--		else
--			display->mmio.funcs = &tgl_mmio_funcs;
--	}
-+	if (DISPLAY_VER(display) >= 30)
-+		display->mmio.funcs = &ptl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 20)
-+		display->mmio.funcs = &lnl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 12)
-+		display->mmio.funcs = &tgl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 9 ||
-+		 display->platform.broadwell || display->platform.haswell)
-+		display->mmio.funcs = &hsw_mmio_funcs;
-+	else if (display->platform.valleyview || display->platform.cherryview)
-+		display->mmio.funcs = &vlv_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 6)
-+		display->mmio.funcs = &snb_mmio_funcs;
-+	else
-+		display->mmio.funcs = &i9xx_mmio_funcs;
- 
- 	if (display->mmio.funcs->check_for_unclaimed_mmio)
- 		WRITE_ONCE(display->mmio.unclaimed_mmio_check, true);
++# Deliberately outside of if HAS_IOMEM to not generate dependencies
++source "drivers/gpu/drm/Kconfig.transitional"
++
+ config FIRMWARE_EDID
+ 	bool "Enable firmware EDID"
+ 	depends on EFI_GENERIC_STUB || X86
 -- 
 2.47.3
 
