@@ -2,88 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7EE606A334
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD82606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 12:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHdpbd0l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZJAx3xm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DC2811220B;
-	Wed,  9 Dec 2026 12:04:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9DE5611223C;
+	Wed,  9 Dec 2026 12:04:54 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B3FDC112246;
- Wed,  9 Dec 2026 12:04:22 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B208D11223C
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 12:04:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CB08A61860;
- Wed,  9 Dec 2026 12:04:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796817861;
- b=yqLbmNFR7WA0QtujLVKQTwyT2NXDH5X5yhu1JlxdgPIOoN7McpxrUQvtyiqgrUtcfpV7
- wMfgc9B3dCiqAreoZLZtpjoOfqoNOxP5CSlSDuyNuamNcJqxKLhrS8M8LARp/vbiaPKl3
- ngnAeaHtsyc56GWbBec6TV2U9D62K4qoNVZHHgwfcLwaKblUiWPXe0a1uZuHbWr4aQhpt
- vwQbTlwszQ5eBm/UheJVmkDnXgaqnotWhhh7XqZu/dhyMatEo92jEsNf8ZWiAadYyqv7K
- hOSisIvDB+XFgStExSuZInPHSbYN3gnW8DBQYIsbapp78J9sXSY8VI1CFMdaHRe44nw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796817861;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=KXxTPY4eM0qQvCMwdS1tyusJn8CSCdOIwEouwWENox4=;
- b=y7UFtrQpK09EBNMdKlzBl/bq4dGTJQfWv10ARdNE4YyDNOqAHC/6B0pD5OCrbZwDmzZt
- VL6SPdz1FNKWYJVvELn/BsbZtm2LFXAnJEsqdJbQolESV++bT6GK5oz5Ve0H3XkxE4fiI
- q9zGQcnWI8V2p7+LhCejIaInG2AB7rzdTXWrpmTFBp5JMr4TOZB/ICbCLy7g17nuJMyZh
- JLMAzcgkBZtct+u++MdbcJz3gkTPlnZiDM7pvMCSgOYUj2n5OhnqUYBpl9H0b40xhxDNB
- iC1/ehqxVsWlUzsgumyiAy6IQmu+PglgXtToXbtcw24KHak6SUxh2XsFKxk6Jlyve8A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 0768D1F0092B;
- Wed,  9 Dec 2026 12:04:21 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 367B461860;
+ Wed,  9 Dec 2026 12:04:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D851F0092B;
+ Wed,  9 Dec 2026 12:04:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796817861;
- bh=KXxTPY4eM0qQvCMwdS1tyusJn8CSCdOIwEouwWENox4=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=YHdpbd0lEac0SwGXHHKxKSvCQbuH/kQPoweDukDGUkwYnoZtHOwOq08ykZEL29JBk
- T47HkdH/ZVPDVbTDyG8cNP+HjpCdnR9UVHf4kHvKioqSpVRyWvfmbQT7IoKAvSEh8l
- Xz3dTKW94bAHDocOgIjbpsj7kBMp9M6HhytvANp+DpvLmwLjRo/6HJe4+lM/ObJGYe
- FnlSHpdoCUOkhDqbQm/rI7iF250MVAsIcF7SzXnnGG9KcdJjCSFWhrrtYBNMalMDZV
- 0m1qyfeMok+4IcDxcCvRiIovUzS9Nt5kMdE8nQwwYJtlycPPYiVTB8HgGFOIFndTxF
- sqcPAjrMI6j6A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 76AE7518B4;
- Wed,  9 Dec 2026 12:04:20 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 12:04:19 +0000
-Subject: [PATCH] drm/amdgpu: Unreserve the GART BO before freeing it on
- bind failure
+ s=k20260515; t=1796817887;
+ bh=MJ1jucuF9fwzzZT1vOBGTg3jGXxVMIuDu7D1YzJsAEY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=GZJAx3xmXrqj89r+5R2D1Ta7703nawy+bCejhot6GdO8fB+qV3qukUfI4f6196FR4
+ cDkmjBeG4QGHccb4VEGn7kgWxm7qhgj3Qz24xMRmq0hGXTsqp6o87lQ6t+ahEUMlWx
+ v9/YkZYDAnCvV8DAJ0Dg2rtYWhmfrucR/OxH04E6yrrs4d7Qt6X1b2U3AvGXcS04fm
+ qRHbr5hECYEpeAOGvhiBjQO3J3GiUT8W9eorh+Sif47iIi2rBtUu/Gw+U2CZuMfmJ7
+ QEEG/Bhg+siJoQejGM4687tTvshpe8rlOavQOlb96vmhrGRdetA3FbWQ//yGOdqvHj
+ fjGm9Aa2dMf8w==
+Message-ID: <b3b12130-717f-4b35-901f-a634fd6ec888@kernel.org>
+Date: Wed, 9 Dec 2026 13:04:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm: panel-orientation-quirks: Add Chuwi MiniBook X
+To: i@ijd.io, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261209-minibook-x-v2-v2-1-6b7a1a93b69c@ijd.io>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261209-minibook-x-v2-v2-1-6b7a1a93b69c@ijd.io>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMJDGWsC/yXMQQqAIBBA0avIrBNKyrCrRAutySaoRC2C6O5ZL
- d/i/wsCesIADbvA40GBtjWhyBj0k14tchqSQeRCFiJXXC+DdTu32kdeyrrSZW2URAOpcB5HOr9
- b2/0Ou5mxj+8C7vsB3HFjU28AAAA=
-X-Change-ID: 20261209-amdgpu-gart-4675a47b96eb
-To: christian.koenig@amd.com, alexander.deucher@amd.com
-Cc: amd-gfx@lists.freedesktop.org, airlied@gmail.com, 
- Harish.Kasiviswanathan@amd.com, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, simona@ffwll.ch, Felix.Kuehling@amd.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796817859; l=2029;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=k1YAMmyUbZHvleF8DRj+I521mGDZw3Kn0kPqkKa+3Gk=;
- b=yAWLfRflFvDOvD7sEqxAewmaGraj1m85xh3+1GjcTSokp3iKjbrQb6ThzvqcdXtEJLAdDN2Hv
- IWrVmiLb2SZD9IbDZSgaOT3i/PzpV59yqBF4jyPTlwxbDqk9rLG15UG
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,73 +55,82 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: shyckless@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi,
 
-When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
-the code calls amdgpu_gart_table_ram_free() while the BO is still
-reserved:
+On 9-Dec-26 10:15, Ian Dempsey via B4 Relay wrote:
+> From: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
+> 
+> The Chuwi MiniBook X (CWI558) uses a tablet screen which is oriented
+> incorrectly by default. This adds a DMI quirk to rotate the panel into
+> the correct orientation.
+> 
+> The match also covers the MiniBook X U300 (2026), which reports the
+> same DMI product name and uses the same 1200x1920 portrait panel,
+> mounted the same way.
+> 
+> Signed-off-by: Ibrahim Burak Yorulmaz <iburaky.dev@gmail.com>
+> Cc: stable@vger.kernel.org
+> Tested-by: Ian Dempsey <i@ijd.io> # MiniBook X U300
+> Signed-off-by: Ian Dempsey <i@ijd.io>
 
-	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
-	if (ret)
-		amdgpu_gart_table_ram_free(adev);
-	amdgpu_bo_unreserve(bo);
+Thanks, patch looks good to me:
 
-	return 0;
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
-for a reservation that the current task already holds. If the wait is
-interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
-still returns success although adev->gart.bo has been cleared, and
-gmc_v9_0_sw_init() goes on without the GART table.
+Regards,
 
-Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
-the error from amdgpu_ttm_alloc_gart() instead of reporting success.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested on x86_64 (W=1, no new warnings). This path is only
-used when gmc_v9_0 puts the GART table in system memory
-(adev->gmc.real_vram_size == 0), and I don't have such a system to test
-it.
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-index c4c21dbbbdbf..b808e935cab3 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-@@ -200,9 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device *adev)
- 	adev->gart.ptr = page_to_virt(p);
- 	/* Make GART table accessible in VMID0 */
- 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
--	if (ret)
--		amdgpu_gart_table_ram_free(adev);
- 	amdgpu_bo_unreserve(bo);
-+	if (ret) {
-+		amdgpu_gart_table_ram_free(adev);
-+		return ret;
-+	}
- 
- 	return 0;
- 
+Hans
 
 
 
+> ---
+> v2:
+> - Use the drm: panel-orientation-quirks: subject prefix (v1 used
+>   platform/x86:).
+> - Mention that the match also covers the MiniBook X U300, and add a
+>   Tested-by from that model: on 7.3.7 with this patch and no video= or
+>   fbcon= parameters, DSI-1 reports "panel orientation: Right Side Up"
+>   and the console and desktop come up upright.
+> - Add Cc: stable.
+> - Resent on Ibrahim's behalf, with his authorship kept.
+> 
+> v1: https://lore.kernel.org/all/20250708004739.9792-1-iburaky.dev@gmail.com/
+> ---
+>  drivers/gpu/drm/drm_panel_orientation_quirks.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/drm_panel_orientation_quirks.c b/drivers/gpu/drm/drm_panel_orientation_quirks.c
+> index 813a204cd..1b30f6669 100644
+> --- a/drivers/gpu/drm/drm_panel_orientation_quirks.c
+> +++ b/drivers/gpu/drm/drm_panel_orientation_quirks.c
+> @@ -283,6 +283,12 @@ static const struct dmi_system_id orientation_data[] = {
+>  		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Hi10 pro tablet"),
+>  		},
+>  		.driver_data = (void *)&lcd1200x1920_rightside_up,
+> +	}, {	/* Chuwi MiniBook X (CWI558) */
+> +		.matches = {
+> +		  DMI_MATCH(DMI_SYS_VENDOR, "CHUWI"),
+> +		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "MiniBook X"),
+> +		},
+> +		.driver_data = (void *)&lcd1200x1920_rightside_up,
+>  	}, {	/* Dynabook K50 */
+>  		.matches = {
+>  		  DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Dynabook Inc."),
+> 
+> ---
+> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+> change-id: 20261209-minibook-x-v2-39a218b13718
+> 
+> Best regards,
+> --  
+> Ian Dempsey <i@ijd.io>
 
