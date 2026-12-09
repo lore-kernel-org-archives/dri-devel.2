@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A74606A32F
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F47606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L7t9A1s2
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yKn5ETyc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 09FB710E266;
-	Wed,  9 Dec 2026 13:49:54 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C91710E266
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 13:49:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E9C6610E82D;
+	Wed,  9 Dec 2026 14:02:22 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 681AF10EA96
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 14:02:16 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 88CA21A19E8;
- Wed,  9 Dec 2026 13:49:46 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 2D971C08C9F;
+ Wed,  9 Dec 2026 14:02:28 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 5C08D601DE;
- Wed,  9 Dec 2026 13:49:46 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id D5230601DE;
+ Wed,  9 Dec 2026 14:02:13 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id B1D1B11ED183C; Wed, 09 Dec 2026 14:49:38 +0100 (CET)
+ with ESMTPSA id 309EA11ED18BC; Wed, 09 Dec 2026 15:02:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796824181; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796824928; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:content-language:in-reply-to:references;
- bh=1nDpmTcYAGno1IgDZPCPj1Q6QiOjwNrqMS/9U68uc+o=;
- b=L7t9A1s2SCBoO4JS40/tvs4y1EaomUlLx8whfkJ6ydBdaQcAZT9uUZLmzaWOMCC2NKpL7J
- 3gn9V/3AD+wSLFtx3j4EB2G2b2YPK3jlKdR156tmHBr/Sq450ta84Ks8I1hi6Q9XmGLBSh
- FXQbPOG1FD9CQ15caO4dh8j1EhZZPAjFwO8j559QEgdj9yar3XqR/swOisRr5Y6ly7G7E3
- 2xG7Q21i2iSFnb7PBCu1LM/J2lQH3F4x1hty8YrDQU/P0St2gDP3HS7IvWA+2ySolP1WPv
- 3zXkQNJVdf51p5FCMA+4cp3nbAmzyOnpoaFFvQiCFS01gAdWClUpNp35DQmShw==
-Message-ID: <46a087ee-aace-49fe-baa6-f53c6a3d7122@bootlin.com>
-Date: Wed, 9 Dec 2026 14:49:37 +0100
+ bh=QaWIq0dkrEnD9qrMBIlZX4TznQ/eTxRQSOvf7FGhfrY=;
+ b=yKn5ETycEvI/oa8+7fvI3Hg4UNpTAA+VWINvWTd9Zv8X32y1ShSNjmquAGPDYXmcDKMUsG
+ 6OWnDaNYp7VuADDRYlbh69x6hUyyO5FYKXof5VnzdHpj4NKQcwn93Wwg/xmQ7jYyGgCKsX
+ +C80lopyDRz7kVwbEV8gkm8jq94y4v8btffvVSaDm61qeV0GUku/dtYu4F97+UvIBZcQP8
+ zxRGXBVgNx/4GSpwKT9D7x2RHLQreUM8pED14Qu+lJzy/uhNxBesNwA3c3vzTj6hz+XXPF
+ bwt4nxdM3DuaLmDT9ZFNsctkD/EMXpjajqR/qmcnUkcM4q8WH3v7pI7Tcmmm8g==
+Message-ID: <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
+Date: Wed, 9 Dec 2026 15:02:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/vkms: init vblank after modeset
-To: Oarora Etimis <oaroraetimis@gmail.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
+Subject: Re: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+To: Oarora Etimis <oaroraetimis@gmail.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Harry Wentland <harry.wentland@amd.com>,
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261209090712.478143-1-oaroraetimis@gmail.com>
- <179682289807.2752957.14542667601623158033.b4-ty@b4>
- <axlY3HIZC25cC6ii@Oarora>
+ David Airlie <airlied@gmail.com>, =?UTF-8?Q?Ma=C3=ADra_Canal?=
+ <mairacanal@riseup.net>, =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?=
+ <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
+ <20261207090522.12675-1-oaroraetimis@gmail.com>
 From: Louis Chauvet <louis.chauvet@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <axlY3HIZC25cC6ii@Oarora>
+In-Reply-To: <20261207090522.12675-1-oaroraetimis@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -64,56 +63,75 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-Le 09/12/2026 à 14:37, Oarora Etimis a écrit :
-> On Wed, Dec 09, 2026 at 02:28:18PM +0100, Louis Chauvet wrote:
->>
->> On Wed, 09 Dec 2026 10:07:11 +0100, Oarora Etimis wrote:
->>> drm_vblank_init() registers its drmm release before vkms_modeset_init()
->>> allocates the CRTCs, so the CRTCs are freed before the vblank timer is
->>> canceled. An in-flight commit can re-enable a CRTC after
->>> drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
->>> then runs on freed memory at the final drm_dev_put().
->>>
->>> Call drm_vblank_init() after vkms_modeset_init().
->>>
->>> [...]
->>
->> Applied, thanks!
->>
->> [1/1] drm/vkms: init vblank after modeset
->>        commit: 45fbe4a3df446c5beebba91b5c4cd2c377e8c7ed
->>
->> Best regards,
->> -- 
->> Louis Chauvet <louis.chauvet@bootlin.com>
->>
-> Dear Louis
+Le 07/12/2026 à 10:05, Oarora Etimis a écrit :
+> block_y * block_pitch can exceed INT_MAX and make the offset negative,
+> which reads in front of the buffer. Use size_t for the block pitch and
+> the offset.
+
+What kind of screen are you trying to emulate? That is a 32k*16k buffer 
+using argb8888 :)
+
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+
+> Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+> ---
+> v2: drop the redundant casts.
 > 
-> Sorry,please hold off on applying this one i found problem, and I'm working on a v2 ring now
+>   drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
+>   1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> I will send it soon
-
-Too late :)
-
-The issue don't break compilation, and kms_plane was green, so that ok.
-
-To avoid this next time, if you find a bug on patch that is already on 
-the mailing list, please inform as soon as possible.
-
-Just send a new series with the proper Fixes tag.
-
-Thanks,
-Louis Chauvet
-
-> Thank you,
-> Oarora
+> diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+> index 6f3ade34fad4..5a1b7c6100a7 100644
+> --- a/drivers/gpu/drm/vkms/vkms_formats.c
+> +++ b/drivers/gpu/drm/vkms/vkms_formats.c
+> @@ -32,7 +32,7 @@
+>    * With this function, the caller just have to extract the correct pixel from the block.
+>    */
+>   static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+> -				 int plane_index, int *offset, int *rem_x, int *rem_y)
+> +				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+>   {
+>   	struct drm_framebuffer *fb = frame_info->fb;
+>   	const struct drm_format_info *format = frame_info->fb->format;
+> @@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+>   
+>   	int block_x = x / drm_format_info_block_width(format, plane_index);
+>   	int block_y = y / drm_format_info_block_height(format, plane_index);
+> -	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+> -										  plane_index);
+> +	size_t block_pitch = (size_t)fb->pitches[plane_index] *
+> +			     drm_format_info_block_height(format, plane_index);
+>   	*rem_x = x % drm_format_info_block_width(format, plane_index);
+>   	*rem_y = y % drm_format_info_block_height(format, plane_index);
+>   	*offset = fb->offsets[plane_index] +
+> @@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+>   			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+>   			       int *rem_y)
+>   {
+> -	int offset;
+> +	size_t offset;
+>   
+>   	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+>   	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+> @@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+>   static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+>   				   int x, int y, int plane_index, u8 **addr)
+>   {
+> -	int offset, rem_x, rem_y;
+> +	size_t offset;
+> +	int rem_x, rem_y;
+>   
+>   	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+>   					      plane_index) != 1,
 
