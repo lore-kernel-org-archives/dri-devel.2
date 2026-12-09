@@ -2,49 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5924606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE52606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=euItmctJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUJY+AOh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C6151123A0;
-	Wed,  9 Dec 2026 15:51:57 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BBB5E10E32F;
- Wed,  9 Dec 2026 03:29:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hE
- A5NxyNrrT6oqoF2wsjG83U1ghg1mNhWM4FKL69jes=; b=euItmctJLAxT7W/TeD
- NVKylGsr9cCOfhT/SqiyfwnRRdXhrDGrihJqzLBjRmn4tIPyVVfAkj21aa2Owvv5
- AMYMIerjCoQ2KnmT5gQKe1X70OL/PEKt+lQSoH/BNBvfEiJhNGDYw/tsE1ZteosE
- XmddZkxWHTLOow9ANFJ+rqRxE=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
- by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id
- _____wDnq8sJyxhr71+eNA--.10403S2; 
- Wed, 09 Dec 2026 11:29:13 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
- Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/amd/display: Free ILR write buffer on early returns
-Date: Wed,  9 Dec 2026 11:29:13 +0800
-Message-ID: <20261209032913.424-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E1BC1123C1;
+	Wed,  9 Dec 2026 15:51:58 +0000 (UTC)
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
+ [209.85.128.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D53A11223D
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 11:38:12 +0000 (UTC)
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so4390965e9.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 03:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=fUJY+AOh5cs2V5Zecl38qFdemis6T+hEPi3ZiOoD2raivw/S8QqXBIeaqSiJqCLPd7
+ gEULPLEtLLmsSxrqTrikkfwrLJWMW+pOrhYJgXruIOkFchZ9S981Q6Ikz0OTLeg6cllT
+ xfbaGsLSnCWmOo0Awx5YOSmHTWYPGRCdqB5n2stPk5/PMYK3IoPXgicAixRg7AILHGGZ
+ hy96pouusGgtfI3wvY9LYT0Bk97pPuPyKloWBzBhX6igRFApUnlMipJk1N52fsLDiLk1
+ pIKDMwb1pVcsUART1Gj96cAGJAYjrJRzXFMqnU1OWCQeIT14rXgV7zqnZ15PTNM6SkuB
+ hVOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796816290; x=1797421090;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=Ohvq1dbB0o5P52N927JL5QFyL+Cntz8QqY3SQ/MdRPC175hdch36i8miO0Edy4+x9j
+ 0CqtHYYmQ2QTVefrXv7JZr4sWkJh+44vfs0uwappCB/jxL7sVQiDl1Go9HumAGMFVEUP
+ yZdnhK2xEoeJEmmD5scHvtkHkjatJ1r7v4e2Oc/k1gsdDinT0ItgAZFXd2zYXKEiFvh2
+ 50OcY2TbbLjjafUKTXH8mx5DuM7BiBRQ2aOVoFSF2rGz5aPKoECcvXynsJqtUl1+hUaZ
+ QunDC6axBLM+qdvfOf3DrPy76bHL31lHz8+1Cs9eyIUNG/mKZG9uwaz9Ci7UwybRwL4Y
+ w7XA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGpg4bsnmm+ndcjwpfSEmKYYd7muEQZtIKyNCOPgPboWCNoJRt/wfwo+isu8m0kunzhcRvz4R+YX6g=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+kxUSTtqWpIUdZDqZ7nIPXYrVnYucnJL8Mz7B0OiTiYNflKUIz
+ H/NXhgX8dwyozDp073stgg4B0VCC48VGbKz4f2EBdLF/yf/8Vs4tpT2H
+X-Gm-Gg: AZFdTZdWtIwmRYKcoAFVQtqUleWTDBynJ0/i4TtZC6EfTv9WcOKRgo00Hf6mMGmV8EZ
+ ahQyfoozeIMwa2U5sWG9X5lWExkUNx+ckR+TEMmwHxPeJ4mOnp4jAZ3KT5xAubPGOg2HOwn1tf4
+ Tcc5Wao2ZvWD/CC+DXdhT7Kwztd0/ko0d1dMr39+2eleYa5qLBPBHCGAvjJM/zQT8snNNS8HY3x
+ kq5GvTVMP3JVSkQkF4xQkW4Ob+n1fuJTtiVDwqmYz5LVb0YPTPJ+BzrCTfeVud6CGkmXLgprJkg
+ q9D6pnJpzoAL+LqL3rVQ3tK40ct52dqiU36GXLaO2Z7aPMicjMn6n3bqzHKwggehjogS8o50HO+
+ E85oV6lkXBzMCGU0jwjRxHP4L+3CPd7kE703gZ3k1Wq6w6Qre+fG8vKrBjfv7TavLjaOqSMB0Qp
+ dvaFvmUaCGFFic+HC99ms6mc/leZh0HzC+yi6HZmA9KzwK810K4OQFFMUK6mjG4o50FCNyV5zbZ
+ BOr/a+g5baGZ5EyEJHDAx1LnOSqzZRVfy6xRKwsElxzDCl+gjy64ye2oiTTW5QPHMt7fFJsDAeJ
+ d5vWK4sj1Vnk9qVXSW9poshsVu4=
+X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id
+ 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087; 
+ Wed, 09 Dec 2026 03:38:10 -0800 (PST)
+Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 03:38:09 -0800 (PST)
+From: Yuri <urad3010@gmail.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>
+Cc: Arun R Murthy <arun.r.murthy@intel.com>, amd-gfx@lists.freedesktop.org,
+ andrealmeid@igalia.com, aot.lerwin@gmail.com, bbrezillon@kernel.org,
+ chenhuacai@kernel.org, chris@kode54.net, contact@emersion.fr,
+ dave.stevenson@raspberrypi.com, dharma.b@microchip.com,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ gustavo.padovan@collabora.com, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, jeffbai@aosc.io,
+ kernel-list@raspberrypi.com, linux-arm-msm@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-tegra@vger.kernel.org, liviu.dudau@arm.com, lumag@kernel.org,
+ lvjianmin@loongson.cn, manikandan.m@microchip.com, mcanal@igalia.com,
+ mripard@kernel.org, nouveau@lists.freedesktop.org,
+ wayland-devel@lists.freedesktop.org, wuqianhai@loongson.cn,
+ xaver.hugl@kde.org, xry111@xry111.site, zhengxingda@iscas.ac.cn
+Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable,
+ and clear up the "async update" helper confusion
+Date: Wed,  9 Dec 2026 16:36:51 +0500
+Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnq8sJyxhr71+eNA--.10403S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJryrJF47KFyUurWrurWkCrg_yoW8Cw15p3
- 98Gry3Xry7AF12q3s8CF1S9FW8CFykXF17KrWUC34av3W5JF15JFWrKFy3G3y3Wrs2k39x
- AFsIy3y7uF1qyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8Ma8UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0QrVw2sYywprAgAA3W
 X-Mailman-Approved-At: Wed, 09 Dec 2026 15:51:55 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -57,60 +99,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Yi Lu <amatri@whu.edu.cn>
+On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
+> The weird uapi semantics of the atomic async flip support make it
+> really hard for drivers to implement. Try to fix that by filtering
+> out the no-op junk from the commit that userspace likes to put there.
 
-edp_ilr_write() allocates a 40-byte heap buffer (wr_buf) to parse
-userspace input written to the eDP ILR debugfs node. Two subsequent
-early return paths forget to free wr_buf: when reading DPCD fails, and
-when the sink has a DPCD revision below 1.3 or reports a zero link rate
-entry. Writing to the debugfs node on a pre-DP 1.3 panel or when DPCD
-access fails therefore leaks 40 bytes per write.
+Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
+BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
+add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
+with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
+the KWin case from
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
+already disabled overlay/cursor planes into the async commit, i915 rejected
+it, KWin fell back to vsync). Arun pointed me to this series there.
 
-Free wr_buf before returning on both paths.
+Result: tearing works. Async flips from KWin are accepted (1809 async flips
+in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
+every frame fell back to vsync). No problems in normal desktop use.
 
-Found by static analysis and compile-tested with CONFIG_DRM_AMDGPU=m,
-CONFIG_DRM_AMD_DC=y, and CONFIG_DEBUG_FS=y.
+Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
+- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
+  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
+  and has no KUnit test. Did the same rename by hand (no AMD hw here).
+- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
+  drm_atomic.c failed on context only, inserted it unchanged after
+  drm_atomic_get_plane_state().
+The rest applied cleanly, full build without warnings.
 
-Fixes: 70487a99eeff ("drm/amd/display: Add debugfs entry for ILR")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Not caused by this series, but noticed while testing: with VRR enabled
+(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
+flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
+at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-index 36f32ed..4f938af 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-@@ -3879,12 +3879,15 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
- 	}
- 
- 	if (!dm_helpers_dp_read_dpcd(link->ctx, link, DP_SUPPORTED_LINK_RATES,
--		supported_link_rates, sizeof(supported_link_rates)))
-+		supported_link_rates, sizeof(supported_link_rates))) {
-+		kfree(wr_buf);
- 		return -EINVAL;
-+	}
- 
- 	dpcd_rev = link->dpcd_caps.dpcd_rev.raw;
- 	if (dpcd_rev < DP_DPCD_REV_13 ||
- 		(supported_link_rates[entry + 1] == 0 && supported_link_rates[entry] == 0)) {
-+		kfree(wr_buf);
- 		return size;
- 	}
- 
--- 
-2.43.0
-
+Tested-by: Yuri <urad3010@gmail.com>
