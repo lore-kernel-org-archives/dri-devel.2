@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B56606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2691F606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 07:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJIF7HHO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YM6JJ6JB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9DB4210FFD3;
-	Wed,  9 Dec 2026 07:30:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 62D6A10FFD3
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:30:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8040E10E8DB;
+	Wed,  9 Dec 2026 07:35:55 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8531D10E8DB
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 07:35:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3269C44357;
- Wed,  9 Dec 2026 07:30:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0377E1F00936;
- Wed,  9 Dec 2026 07:30:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0809B61EDD;
+ Wed,  9 Dec 2026 07:35:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2FD11F0092B;
+ Wed,  9 Dec 2026 07:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796801434;
- bh=t/ANkDc79ZtmeuUKRZX1wgXMQiJqMOXOXVau7XjoIcc=;
+ s=k20260515; t=1796801748;
+ bh=rGqXCnmfqSQX2SLmLoitq7a05ZzV846NZ+4cKQxnI9k=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=fJIF7HHOndJvs9vAxJAk7AeN7Q17ZprSYBro09VbQHfZJPlna+7812Cli0De1bUXr
- l0DFx49epOQr7/c2FBUmLuo7BVVzUzhB+h9APjdGsNCrl5JX29G/a7giE++QnOLsN6
- S5mEkFz6LHEN8rFySzeF0FSrfnG8sDUg6A1UFeF4xmVUEGs+uIMVfn3eHwCvJZUMDZ
- 67Mj9t2FgJ41hU2+4izfCA4J+PmQL7q9CYVrs5AhTYbKUKAfCfF2J5s/unkbBFvOBD
- 89HPmohENVHd+r5iiv5HquSgOaikv1CerHIlyZGZhcXugP0Htfm7geDgusZDNI75S0
- 1deXI9AhVrltg==
-Message-ID: <sashiko-outbox-258249@kernel.org>
+ b=YM6JJ6JBIGaqF9AE9mPIAoJc/9OdqZYVogiuFI5rphU/UeN0ISukt04Sayx1PM4LL
+ Quq5yp+t89N/ZIlsTyTabo1qHiKuF5gO22Y+V46/Tg4i/qcr6mNqsGdWXBY632fX7e
+ jm28F2928PAre7Ko7PMQj0EnUtw4u9cz9aRvfMa7U4hvsz2RQ9BPwut9sf0T9tjhn4
+ HlsMH3qNsDXHDqhDRdkw1LLQEzxEcZ8X0GezbH/B1Y35Qm1T3Qvi4SaN7GSa0FCfcW
+ e+mSgGiJQtkgR6P7VR49SQYdPStJcBjxszPEwOj8HGDw0QnUDuSVDaJdBUwS/0vbKw
+ 9JBByNX34ARAQ==
+Message-ID: <sashiko-outbox-258257@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] drm/vkms: add a KUnit test for the precomputed
- LUT table
+Subject: Re: [PATCH v2 2/4] drm/vkms: precompute the gamma LUT for every
+ channel value
 To: "Oarora Etimis" <oaroraetimis@gmail.com>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209-lut-v2-3-2011a8ad0c5f@gmail.com>
+In-Reply-To: <20261209-lut-v2-2-2011a8ad0c5f@gmail.com>
 References: <20261209-lut-v2-0-2011a8ad0c5f@gmail.com>
- <20261209-lut-v2-3-2011a8ad0c5f@gmail.com>
+ <20261209-lut-v2-2-2011a8ad0c5f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:30:33 +0000
+Date: Wed, 09 Dec 2026 07:35:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,59 +62,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/vkms: high-order kunit_kzalloc() in
-  vkms_color_test_build_lut_table()
+- [Low] drm/vkms: open-coded drm_property_replace_blob() and kvcalloc()
 --
 
-commit 2ced466bb9338644a96e303747aa49e982b5f37a
+commit d0c5ebf870d959d061c705deff0e3dc06d51bc65
 Author: Oarora Etimis <oaroraetimis@gmail.com>
 
-drm/vkms: add a KUnit test for the precomputed LUT table
+drm/vkms: precompute the gamma LUT for every channel value
 
-This commit adds a KUnit test case verifying that build_lut_table()
-matches apply_lut_to_channel_value() across every channel and input
-value for both a uniform LUT with distinct channels and the non-uniform
-sRGB LUT.
+This commit precomputes a 65536-entry lookup table per color channel in
+vkms_composer_worker() whenever the CRTC gamma LUT blob changes, allowing
+apply_lut() to index the table instead of interpolating each pixel.
 
-> diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/d=
-rm/vkms/tests/vkms_color_test.c
-> index c3c61037cb711..b2151b92b2781 100644
-> --- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> +++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+> diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/=
+vkms_composer.c
+> index c0c36768ee2e9..6ef98984183d0 100644
+> --- a/drivers/gpu/drm/vkms/vkms_composer.c
+> +++ b/drivers/gpu/drm/vkms/vkms_composer.c
 
 [ ... ]
 
-> +static void vkms_color_test_build_lut_table(struct kunit *test)
-> +{
-> +	const struct vkms_color_lut *luts[] =3D {
-> +		&test_distinct_lut,
-> +		&srgb_eotf,
-> +	};
-> +	u16 *table;
-> +	int l;
+> @@ -740,6 +756,15 @@ void vkms_composer_worker(struct work_struct *work)
+>  	if (!crc_pending)
+>  		return;
+> =20
+> +	/* Rebuild only when the LUT differs from the one the table was built f=
+rom. */
+> +	if (gamma_lut !=3D out->gamma_lut_blob) {
+> +		if (crtc_state->gamma_lut.lut_length)
+> +			build_lut_table(&crtc_state->gamma_lut, out->gamma_lut_table);
 > +
-> +	table =3D kunit_kzalloc(test, LUT_RESERVED * LUT_TABLE_ENTRIES * sizeof=
-(*table),
-> +			      GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, table);
+> +		drm_property_blob_put(out->gamma_lut_blob);
+> +		out->gamma_lut_blob =3D gamma_lut ? drm_property_blob_get(gamma_lut) :=
+ NULL;
+> +	}
+> +
 
 [Severity: Low]
-Can this kunit_kzalloc() fail spuriously under memory fragmentation?
+Can this use drm_property_replace_blob(&out->gamma_lut_blob, gamma_lut)
+instead of open-coding the pointer comparison, put, get, and assignment?
+Since drm_property_replace_blob() returns true when the blob changed, this
+simplifies to checking its return value before calling build_lut_table().
 
-LUT_RESERVED * LUT_TABLE_ENTRIES * sizeof(*table) is 384 KiB, and
-kunit_kzalloc() delegates directly to kmalloc_array() with no vmalloc()
-fallback.  On 4 KiB page kernels that becomes an order-7 (512 KiB)
-physically contiguous allocation, well above PAGE_ALLOC_COSTLY_ORDER.
+[ ... ]
 
-Because DRM_VKMS_KUNIT_TEST is tristate and can be loaded on a live
-fragmented system, this can stall in compaction or fail
-KUNIT_ASSERT_NOT_NULL(test, table) even when non-contiguous memory is
-available.
+> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms=
+_crtc.c
+> index 019d7bc90cdcb..ab8ef23d93c40 100644
+> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
+> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
 
-Using kvmalloc_array() (as vkms_crtc_init() does for the same table)
-with kvfree() or a KUnit cleanup action avoids the high-order
-contiguous allocation.
+[ ... ]
+
+> @@ -235,6 +244,21 @@ struct vkms_output *vkms_crtc_init(struct drm_device=
+ *dev, struct drm_plane *pri
+>  	spin_lock_init(&vkms_out->lock);
+>  	spin_lock_init(&vkms_out->composer_lock);
+> =20
+> +	/*
+> +	 * Allocate before composer_workq: drmm frees in reverse order, so the
+> +	 * workqueue (and any running worker) is destroyed before this table is
+> +	 * freed.
+> +	 */
+> +	vkms_out->gamma_lut_table =3D kvmalloc_array(LUT_RESERVED * LUT_TABLE_E=
+NTRIES,
+> +						   sizeof(*vkms_out->gamma_lut_table),
+> +						   GFP_KERNEL | __GFP_ZERO);
+> +	if (!vkms_out->gamma_lut_table)
+> +		return ERR_PTR(-ENOMEM);
+
+[Severity: Low]
+Could this use kvcalloc() instead of kvmalloc_array() with __GFP_ZERO?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-lut-v2-0-2=
-011a8ad0c5f@gmail.com?part=3D3
+011a8ad0c5f@gmail.com?part=3D2
