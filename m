@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4709B606A335
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD7A606A338
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyaY0ZJT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfyIspe9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B940C10EB7E;
-	Wed,  9 Dec 2026 16:36:54 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 40FDD11246D
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:36:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5175E11246F;
+	Wed,  9 Dec 2026 16:37:15 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E01D110E762
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:37:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5682860CDE;
- Wed,  9 Dec 2026 16:36:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA1B51F0092B;
- Wed,  9 Dec 2026 16:36:46 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C744143781;
+ Wed,  9 Dec 2026 16:37:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F75E1F0092B;
+ Wed,  9 Dec 2026 16:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796834207;
- bh=6iH+tL8X4LaZc4fSPT/9qJFI44Y7KB3+ozP4Qop0Rs8=;
+ s=k20260515; t=1796834228;
+ bh=E/1gRxalxg5edY9A/nsAH4kI4rlLrIUq0y5+j/7FDuk=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=IyaY0ZJThi2Txo2ti6fnok5Xk98aNaZjOhC7AbmjNEktcOHC+6d3nfIGM3TMigBM8
- hBzEcjXQeAJdiWUQ1HF0lBJfE/ven6Fe2MKO2MBJpV5elBkt0BxG7hhYN2QO/nrC55
- 1w/m2zm4LClmhfYDe2bzXC0FmtVz7GLuiEBQFj8FpNb1Or/VETrWHprgeN4WlQekJG
- pRZTzaQPL64QZSHAuAblGC8WNICFbLjjr96yxv20SbqTPJlmpnK4PXHCVKJod/uWbZ
- 6H3bd/DuQho6/8JFdCXRkYR1CcvEcLPZShTgF7VW0ggvPvvaEeS3qFS8swsQuQowpQ
- ua2kjRauQ/Y+w==
-Message-ID: <sashiko-outbox-259171@kernel.org>
+ b=dfyIspe9Qh++zGzILOkNgQwa7g0fvVPPRViHWwqXNgOzpPju76T7HEoz9R16n/egp
+ +IwjHZh2HPOL5tSfgjTx9QieU8xoTGgxxFmRMmSUxRpc25b7pQoYEmsgD8FE2PM2uB
+ A8fkrpgAUTeHRIRO8G4PSZpuZ9bTqi6xZ++Suc8cfbyLUrOHDSvwv5DhiN4wUnWJmP
+ VyMoW85tdDncN5Dc+V67hQ5dk8ZOnDSRGNSgQPBXlUa3f4Td0EtSn1gt9lVEsDA84m
+ oT6fdaQzM8gJYwmg/kgGDS0+xFpg/PS7zHjwrgrN919wXoxKk85F7XlGDPr8YpJNT4
+ K3Y3OWf4HfKVQ==
+Message-ID: <sashiko-outbox-259172@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/17] drm/panthor: Add AM_RESOURCE_GROUP support
+Subject: Re: [PATCH v3 11/17] drm/panthor: Add access-window support
 To: "Karunika Choo" <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209161518.3540772-6-karunika.choo@arm.com>
+In-Reply-To: <20261209161518.3540772-12-karunika.choo@arm.com>
 References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-6-karunika.choo@arm.com>
+ <20261209161518.3540772-12-karunika.choo@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:36:46 +0000
+Date: Wed, 09 Dec 2026 16:37:08 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,389 +58,420 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] drm/panthor: unbounded 1-jiffy retry in rg_retry_messages()
-  blocks suspend
-- [Medium] drm/panthor: missing linux/irq.h include in
-  panthor_resource_group.c
-- [Medium] drm/panthor: missing linux/irq.h include in
-  panthor_partition_control.c
-- [Medium] drm/panthor: probe error unwind drains messages after RG
-  teardown
-- [Medium] drm/panthor: unratelimited hardirq logs on guest messages in
-  resource group
-- [Medium] drm/panthor: mod_delayed_work() and 10 us delay starve RG
-  message retries
-- [Medium] drm/panthor: panthor_resource_group_suspend() queues work
-  before power-off
-- [Medium] drm/panthor: late AM_RG_IRQ_CLEAR write can drop AW message
-  IRQs
-- [Medium] drm/panthor: panthor_resource_group_init() silently succeeds
-  with no RG
-- [Medium] drm/panthor: panthor_resource_group_init() succeeds with no
-  resource groups
-- [Low] drm/panthor: resource_group_init() leaks devm memory on absent
-  RG resource
-- [Low] drm/panthor: unchecked devm_kasprintf() in resource_group_init()
+- [Medium] drm/panthor: lost window IRQs from late INT_CLEAR in
+  panthor_aw_irq_raw_hander()
+- [Medium] drm/panthor: zero-delay workqueue busy loop in
+  panthor_aw_msg_retry_work()
+- [Medium] drm/panthor: unhandled INIT and GPU_REQUEST states in
+  __panthor_aw_suspend()
+- [Medium] drm/panthor: panthor_aw_request() times out if access window
+  is already open
+- [Medium] drm/panthor: unbounded retry loop in panthor_aw_request()
+- [Medium] drm/panthor: ignored -ENOSPC in panthor_aw_send_msg()
+- [Medium] drm/panthor: panthor_aw_resume() skips yield completion on
+  request timeout
+- [Low] drm/panthor: unchecked -EOPNOTSUPP resend in
+  panthor_aw_handshake_handle()
+- [Low] drm/panthor: race in panthor_aw_handshake_handle() and unlocked
+  version read
 --
 
-commit 5e0d4ad8905a2ea5dfcd47abf8b0692b4713bcbc
+commit a1bbb8ce7e4d5e312f50a69c25f2898850fb8bfb
 Author: Karunika Choo <karunika.choo@arm.com>
 
-drm/panthor: Add AM_RESOURCE_GROUP support
+drm/panthor: Add access-window support
 
-This commit adds AM_RESOURCE_GROUP probing, MMIO and IRQ handling, per-AW
-messaging, protocol handshake negotiation, and deferred message retry work
-to the Panthor arbitration driver, and hooks resource groups into init,
-teardown, and runtime PM.
+This commit adds the VM-side access-window component for Mali v15 GPUs to
+negotiate the AM protocol version, request and yield GPU access from the
+arbiter, and defer GPU hardware info initialization until GPU access is
+granted.
 
-> diff --git a/drivers/gpu/drm/panthor/arbitration/Makefile b/drivers/gpu/d=
-rm/panthor/arbitration/Makefile
-> index b0b6b2e3edf8d..2d2684321d978 100644
-> --- a/drivers/gpu/drm/panthor/arbitration/Makefile
-> +++ b/drivers/gpu/drm/panthor/arbitration/Makefile
-> @@ -4,7 +4,8 @@
->  obj-$(CONFIG_DRM_PANTHOR_ARBITRATION) +=3D panthor_arbitration.o
->  panthor_arbitration-y :=3D \
->  	panthor_arbitration_drv.o \
-> -	panthor_partition_control.o
-> +	panthor_partition_control.o \
-> +	panthor_resource_group.o
-
-[Severity: Medium]
-Is linux/irq.h also missing from panthor_partition_control.c, introduced in
-commit "drm/panthor: Add AM_PARTITION_CONTROL support"?
-
-partition_control_init() calls irq_get_irq_data() and irqd_get_trigger_type=
-(),
-which are only pulled in transitively on ARM/ARM64 via asm-generic/hardirq.=
-h.
-On x86 and s390 under CONFIG_COMPILE_TEST, this fails to build with implicit
-declaration errors.
-
-> diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h b/=
-drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-> index fc3610aefae29..9612bfc6c4417 100644
-> --- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-> +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-> @@ -9,8 +9,10 @@
-> =20
->  struct device;
->  struct panthor_partition_control;
-> +struct panthor_resource_group;
-> =20
->  #define AM_ARB_MAX_PC_COUNT			1
-> +#define AM_ARB_MAX_RG_COUNT			1
->  #define AM_ARB_MAX_AW_COUNT			16
-
-[Severity: Medium]
-With AM_ARB_MAX_RG_COUNT set to 1, does panthor_resource_group_init() silen=
-tly
-skip binding-compliant DT nodes that expose rg1..rg3 without rg0?
-
-arm,mali-gen5-am-arbitration.yaml allows rg0..rg3 and includes an example n=
-ode
-with only rg1.  Because only index 0 is probed and -ENODEV is ignored, probe
-succeeds with no active resource group and downstream access-window probes
-hang until the 5-second handshake timeout expires with -ETIMEDOUT.
-
-> diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.=
-c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-> index a27d24c3679fa..0e8ffd3c1e6da 100644
-> --- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-> +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-
-[ ... ]
-
-> @@ -81,6 +94,7 @@ static int panthor_arbitration_probe(struct platform_de=
-vice *pdev)
->  	of_platform_depopulate(dev);
-> =20
->  err_term:
-> +	panthor_resource_group_term(adev);
->  	panthor_partition_control_term(adev);
->  	pm_runtime_put_sync_suspend(dev);
-
-[Severity: Medium]
-Can this error path run panthor_resource_group_suspend() on already-termina=
-ted
-resource groups?
-
-panthor_resource_group_term() disables msg_retry_work and suspends IRQs but
-leaves adev->rg[i] populated.  If probe fails after panthor_resource_group_=
-init()
-succeeds (for example in of_platform_populate()), pm_runtime_put_sync_suspe=
-nd()
-runs panthor_arbitration_runtime_suspend() while the device is in
-RPM_SUSPENDING, so rg_drain_pending_messages() still reads AM_RG_IRQ_RAWSTAT
-and dispatches rg_handle_message() on terminated state.  Clearing adev->rg[=
-i]
-on teardown or suspending runtime PM before calling the term helpers would
-avoid this.
-
-> diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c=
- b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
+> diff --git a/drivers/gpu/drm/panthor/panthor_aw.c b/drivers/gpu/drm/panth=
+or/panthor_aw.c
 > new file mode 100644
-> index 0000000000000..e413cfd9e6d25
+> index 0000000000000..67d2bf8f8c7a0
 > --- /dev/null
-> +++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-> @@ -0,0 +1,373 @@
-> +// SPDX-License-Identifier: GPL-2.0 or MIT
-> +/* Copyright 2026 ARM Limited. All rights reserved. */
-> +
-> +#include <linux/interrupt.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/property.h>
-> +#include <linux/workqueue.h>
-
-[Severity: Medium]
-As reported by kernel test robot on v2 [1], is linux/irq.h missing here?
-
-resource_group_init() uses struct irq_data, irq_get_irq_data(), and
-irqd_get_trigger_type(), which fails to compile under CONFIG_COMPILE_TEST on
-architectures like x86 and s390 whose headers do not transitively include
-linux/irq.h.
+> +++ b/drivers/gpu/drm/panthor/panthor_aw.c
+> @@ -0,0 +1,500 @@
 
 [ ... ]
 
-> +static void rg_retry_messages(struct work_struct *work)
+> +static void panthor_aw_msg_retry_work(struct work_struct *work)
 > +{
-> +	struct panthor_resource_group *rg =3D container_of(
-> +		work, struct panthor_resource_group, msg_retry_work.work);
-> +	bool retry =3D false;
+> +	struct panthor_aw *aw =3D
+> +		container_of(work, struct panthor_aw, msg_retry_work);
+> +	struct panthor_am_msg *msg =3D &aw->msg;
 > +	int ret;
 > +
-> +	ret =3D pm_runtime_resume_and_get(rg->dev);
-> +	if (ret) {
-> +		dev_warn(rg->dev, "Failed to resume to retry messages");
-> +		return;
-> +	}
+> +	ret =3D panthor_am_msg_retry(msg);
+> +	if (ret =3D=3D -EINVAL)
+> +		drm_warn(&aw->ptdev->base, "Send FIFO unexpectedly empty");
 > +
-> +	for (u8 aw_id =3D 0; aw_id < AM_ARB_MAX_AW_COUNT; aw_id++) {
-> +		struct panthor_am_msg *msg =3D &rg->aw_data[aw_id].msg;
-> +		int ret;
-> +
-> +		ret =3D panthor_am_msg_retry(msg);
-> +		if (ret =3D=3D -EBUSY || ret =3D=3D -EAGAIN)
-> +			retry =3D true;
-> +
-> +		if (ret =3D=3D -EINVAL)
-> +			dev_warn(rg->dev, "AW%u send FIFO unexpectedly empty", aw_id);
-> +	}
-> +
-> +	if (retry)
-> +		mod_delayed_work(rg->wq, &rg->msg_retry_work,
-> +				 usecs_to_jiffies(AM_RG_RETRY_DELAY_US));
-> +
-> +	pm_runtime_put_autosuspend(rg->dev);
+> +	if (ret =3D=3D -EBUSY || ret =3D=3D -EAGAIN)
+> +		queue_work(aw->wq, &aw->msg_retry_work);
 > +}
 
-[Severity: High]
-Can a single stalled or malicious guest VM keep the GPU powered on
-indefinitely and wake the host at HZ rate via rg_retry_messages()?
+[Severity: Medium]
+Can this spin a kworker at 100% CPU when outgoing messages back up?
 
-If any guest VM leaves its incoming mailbox unread and sends VM_ARB_INIT
-(ack=3D0), rg_send_msg() queues the reply in send_fifo and schedules
-msg_retry_work.  Because rg_retry_messages() has no retry limit, timeout, or
-backoff, it reschedules itself every usecs_to_jiffies(10) (1 jiffy, 1 to
-10 ms) and refreshes runtime PM last_busy on every run.  That is far shorter
-than PANTHOR_PM_AUTOSUSPEND_DELAY_MS (100 ms), so panthor_arbitration and i=
-ts
-parent panthor_system can never autosuspend, keeping GPU clocks and regulat=
-ors
-enabled indefinitely.
+When back-to-back sends occur, such as in panthor_aw_handshake_handle(),
+panthor_am_msg_retry() returns -EBUSY while AM_OUTGOING_MESSAGE_STATUS is
+still set or -EAGAIN when another message remains in send_fifo.  Re-queuing
+a plain work_struct with zero delay continuously acquires msg->lock with
+IRQs disabled and polls MMIO until the arbiter drains the mailbox.
 
-[ ... ]
+Switching msg_retry_work to a delayed_work with a backoff, matching
+rg_retry_messages() in arbitration/panthor_resource_group.c, would avoid
+busy-spinning.
 
+> +
+> +static void panthor_aw_send_msg(struct panthor_aw *aw, u64 message)
+> +{
+> +	struct panthor_device *ptdev =3D aw->ptdev;
+> +	int ret;
+> +
+> +	ret =3D panthor_am_msg_send(&aw->msg, message);
+> +	if (ret =3D=3D -ENOSPC)
+> +		drm_err(&ptdev->base, "Send FIFO is full");
+> +
 > +	if (ret =3D=3D -EBUSY) {
-> +		dev_dbg(rg->dev, "AW%u has pending messages, scheduling retry work", a=
-w_id);
-> +		mod_delayed_work(rg->wq, &rg->msg_retry_work,
-> +				 usecs_to_jiffies(AM_RG_RETRY_DELAY_US));
+> +		drm_dbg(&ptdev->base, "Pending messages, scheduling retry work");
+> +		queue_work(aw->wq, &aw->msg_retry_work);
 > +	}
 > +}
 
 [Severity: Medium]
-Can calling mod_delayed_work() here starve message retries for all 16 access
-windows?
+Should panthor_aw_send_msg() propagate -ENOSPC to its callers instead of
+returning void?
 
-msg_retry_work is shared across all AWs, and usecs_to_jiffies(10) rounds up=
- to
-a full jiffy (1 to 10 ms instead of 10 us).  Unlike queue_delayed_work(),
-mod_delayed_work() cancels an already-armed timer or pulls a queued work it=
-em
-back out of rg->wq and restarts the full 1-jiffy delay.  A single guest VM
-triggering -EBUSY at sub-jiffy intervals can continuously push back the sha=
-red
-timer and starve retries for all other AWs until a >1 jiffy idle gap occurs.
-Using queue_delayed_work() here and in rg_retry_messages() avoids postponing
-an already-scheduled retry.
+If the 4-entry send_fifo fills while the arbiter is slow to drain outgoing
+messages, panthor_am_msg_send() drops the message, but callers like
+panthor_aw_request() and __panthor_aw_suspend() still advance aw->state
+(for example READY -> GPU_REQUEST or GPU_GRANTED -> YIELDING).  That
+desynchronizes aw->state from the arbiter, causing 5-second timeouts and
+leaving the access window open until the arbiter forces it closed.
 
-[ ... ]
-
-> +	default:
-> +		dev_warn(rg->dev, "Invalid message (0x%llx)", message);
-> +		break;
-> +	}
-> +}
-
-[Severity: Medium]
-Should this dev_warn() (along with the dev_err() in rg_send_msg() and the
-dev_warn() in rg_respond_to_handshake()) be ratelimited?
-
-All three run in hardirq context from rg_irq_raw_handler() in response to
-untrusted guest VM messages, unlike the dev_warn_ratelimited() just above i=
-t.
-A guest VM sending unknown message IDs, unsupported versions, or flooding
-VM_ARB_INIT(ack=3D0) to fill the 4-entry send_fifo can flood the host kerne=
-l log
-at interrupt rate and cause hardirq latency spikes or softlockups on slow
-serial consoles.
-
-[ ... ]
-
-> +	message_mask =3D status;
-> +	for_each_set_bit(aw_id, &message_mask, AM_ARB_MAX_AW_COUNT) {
-> +		u64 message =3D panthor_am_msg_read(&rg->aw_data[aw_id].msg);
 > +
-> +		rg_handle_message(rg, aw_id, message);
-> +	}
-> +
-> +	gpu_write(rg->iomem, AM_RG_IRQ_CLEAR, status);
-
-[Severity: Medium]
-Can clearing AM_RG_IRQ_CLEAR after the for_each_set_bit() loop drop a
-follow-up AW message interrupt?
-
-rg_handle_message() synchronously sends replies (such as ARB_VM_INIT with
-ack=3D1), so the peer AW can react and assert a new message before the loop
-finishes:
-
-CPU0                              Peer AW (CPU1 / VM)
-rg_irq_raw_handler()
-  panthor_am_msg_read()
-  rg_handle_message()
-    panthor_am_msg_write(INIT)
-                                  receives ARB_VM_INIT(ack=3D1)
-                                  sends VM_ARB_GPU_REQUEST
-                                    -> re-asserts BIT(aw_id)
-  gpu_write(..., AM_RG_IRQ_CLEAR,
-            status)               <-- clears new IRQ unread
-
-The same post-loop clear happens in rg_drain_pending_messages().  When a
-follow-up VM_ARB_GPU_REQUEST is dropped, GPU access acquisition stalls until
-the 5-second timeout expires.  Clearing BIT(aw_id) immediately after
-panthor_am_msg_read() and before rg_handle_message() avoids this.
-
-[ ... ]
-
-> +int panthor_resource_group_suspend(struct panthor_arbitration *adev)
+> +static void panthor_aw_handshake_handle(struct panthor_aw *aw, u64 messa=
+ge)
 > +{
-> +	for (int i =3D 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-> +		struct panthor_resource_group *rg =3D adev->rg[i];
+> +	struct panthor_device *ptdev =3D aw->ptdev;
+> +	bool acked =3D AM_MSG_ACK_GET(message);
+> +	u8 version =3D AM_MSG_VERSION_GET(message);
+> +	u8 reply_version =3D AM_MSG_CURRENT_VERSION;
+> +	int ret;
 > +
-> +		if (!rg)
-> +			continue;
+> +	ret =3D panthor_am_msg_version_validate(&aw->msg, version, acked,
+> +					      &reply_version);
+> +	if (ret =3D=3D -EOPNOTSUPP)
+> +		drm_warn(&ptdev->base,
+> +			 "Msg protocol version less than minimum supported (%u < %u)",
+> +			 version, AM_MSG_MIN_SUPPORTED_VERSION);
 > +
-> +		rg_irq_suspend(rg);
-> +		rg_drain_pending_messages(rg);
+> +	if (!acked) {
+> +		u64 reply =3D VM_ARB_INIT_MAKE(1, reply_version);
+> +
+> +		panthor_aw_send_msg(aw, reply);
+> +
+> +		guard(spinlock_irqsave)(&aw->lock);
+> +
+> +		/*
+> +		 * If state is GPU_REQUEST, arbiter previously completed
+> +		 * handshake, New INIT could mean that the arbiter was restarted
+> +		 * and we need to resend GPU_REQUEST.
+> +		 */
+> +		if (atomic_read(&aw->state) =3D=3D PANTHOR_AW_STATE_GPU_REQUEST) {
+> +			panthor_aw_send_msg(aw, VM_ARB_GPU_REQUEST);
+> +			return;
+> +		}
 > +	}
 > +
-> +	return 0;
+> +	scoped_guard(spinlock_irqsave, &aw->lock)
+> +		panthor_aw_state_try_set(aw, PANTHOR_AW_STATE_INIT,
+> +					 PANTHOR_AW_STATE_READY);
 > +}
-
-[Severity: Medium]
-Should panthor_resource_group_suspend() return -EBUSY instead of 0 when
-rg_drain_pending_messages() sends a reply or queues retry work?
-
-If VM_ARB_INIT(ack=3D0) is drained here, rg_handle_message() either writes =
-a new
-outgoing reply right before parent panthor_system_suspend() disables clocks
-and cuts the GPU regulator (risking loss of the reply before the AW reads i=
-t),
-or queues msg_retry_work and still returns 0 so the hardware powers off only
-to resume 1 jiffy later.
-
-[ ... ]
-
-> +	rg =3D devm_kzalloc(dev, sizeof(*rg), GFP_KERNEL);
-> +	if (!rg)
-> +		return -ENOMEM;
-> +
-> +	name =3D devm_kasprintf(dev, GFP_KERNEL, "rg%d", i);
-> +	if (!name)
-> +		return -ENOMEM;
-> +
-> +	res =3D platform_get_resource_byname(to_platform_device(dev),
-> +					   IORESOURCE_MEM, name);
-> +	if (!res)
-> +		return -ENODEV;
 
 [Severity: Low]
-Does this leak devm-managed memory for the lifetime of the bound device when
-the named MMIO resource is absent?
+If a restarted arbiter sends ARB_VM_INIT(ack=3D0) with an unsupported versi=
+on
+while aw->state is PANTHOR_AW_STATE_GPU_REQUEST, won't this still resend
+VM_ARB_GPU_REQUEST to the incompatible arbiter?
 
-panthor_resource_group_init() treats -ENODEV as non-fatal and lets probe
-succeed, so devres retains the unused rg (including 16 panthor_am_msg kfifo=
-s)
-and name allocations until device detach.  Formatting the lookup name on the
-stack and checking platform_get_resource_byname() before allocating avoids
-this.
+Because ret =3D=3D -EOPNOTSUPP is ignored, the early return leaves aw->stat=
+e in
+PANTHOR_AW_STATE_GPU_REQUEST so panthor_aw_request() stalls for 5 seconds
+and returns -ETIMEDOUT instead of transitioning to PANTHOR_AW_STATE_READY
+and failing immediately with -EOPNOTSUPP.
+
+Also, panthor_am_msg_version_validate() returns -EOPNOTSUPP when acked is
+true and version > AM_MSG_CURRENT_VERSION, in which case the drm_warn()
+message claiming version < AM_MSG_MIN_SUPPORTED_VERSION is misleading.
+
+[Severity: Low]
+Can panthor_aw_handshake_handle() race with panthor_aw_request() because
+aw->lock is not taken until after panthor_aw_send_msg(aw, reply)?
+
+CPU0 (process)                    CPU1 (<hardirq>)
+panthor_aw_request()              panthor_aw_handshake_handle()
+                                    panthor_am_msg_version_validate(...)
+                                    panthor_aw_send_msg(aw, reply)
+  lock(&aw->lock)
+  state =3D GPU_REQUEST
+  panthor_aw_send_msg(..., REQ)
+  unlock(&aw->lock)
+                                    lock(&aw->lock)
+                                    if (state =3D=3D GPU_REQUEST)
+                                      panthor_aw_send_msg(..., REQ)
+                                        <-- duplicate GPU_REQUEST
+                                    unlock(&aw->lock)
+
+The duplicate VM_ARB_GPU_REQUEST triggers a warning and -EEXIST in
+panthor_arbitration_sched_on_request(), and if panthor_aw_request() runs
+before reply is sent, VM_ARB_GPU_REQUEST is transmitted ahead of
+VM_ARB_INIT(ack=3D1) and dropped as pre-handshake.
+
+Separately, panthor_aw_request() reads aw->msg.version for drm_err() under
+aw->lock without aw->msg.lock, which is a data race with
+panthor_am_msg_version_validate() updating msg->version under msg->lock.
+Acquiring aw->lock at the start of panthor_aw_handshake_handle() and
+reading msg->version under msg->lock would close both races.
 
 [ ... ]
 
-> +	ret =3D devm_request_irq(
-> +		dev, irq, rg_irq_raw_handler, irq_flags | IRQF_SHARED,
-> +		devm_kasprintf(dev, GFP_KERNEL, "panthor-%s-irq", name), rg);
-> +	if (ret)
+> +static irqreturn_t panthor_aw_irq_raw_hander(int irq, void *data)
+> +{
+> +	struct panthor_irq *pirq =3D data;
+> +	struct panthor_device *ptdev =3D pirq->ptdev;
+> +	struct panthor_aw *aw =3D ptdev->aw;
+> +	u32 status;
+> +
+> +	scoped_guard(spinlock_irqsave, &pirq->lock) {
+> +		if (pirq->state !=3D PANTHOR_IRQ_STATE_ACTIVE)
+> +			return IRQ_NONE;
+> +	}
+> +
+> +	status =3D gpu_read(pirq->iomem, INT_STAT);
+> +	if (!status)
+> +		return IRQ_NONE;
+> +
+> +	if (status & WINDOW_IRQ_MESSAGE)
+> +		panthor_aw_handle_message(aw);
+> +
+> +	if (status & WINDOW_IRQ_WINDOW_CLOSED)
+> +		panthor_aw_handle_window_closed(aw);
+> +
+> +	if (status & WINDOW_IRQ_WINDOW_OPENED)
+> +		panthor_aw_handle_window_opened(aw);
+> +
+> +	gpu_write(pirq->iomem, INT_CLEAR, status);
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Can clearing INT_CLEAR after handling WINDOW_IRQ_WINDOW_OPENED and
+WINDOW_IRQ_WINDOW_CLOSED lose newly latched window-transition interrupts?
+
+CPU0 (<hardirq>)                  Hardware / Arbiter
+panthor_aw_irq_raw_hander()
+  status =3D gpu_read(..., INT_STAT)
+  panthor_aw_handle_window_opened()
+    if (!panthor_aw_is_open(aw))
+      return;
+                                  opens window, latches WINDOW_OPENED
+  gpu_write(..., INT_CLEAR, status)
+    <-- clears new WINDOW_OPENED
+
+The same race applies in reverse for WINDOW_IRQ_WINDOW_CLOSED when
+panthor_aw_handle_window_closed() returns early on panthor_aw_is_open().
+Losing the interrupt leaves aw->state out of sync with the hardware window
+state, causing 5-second timeouts in panthor_aw_request() or
+__panthor_aw_suspend() or leaving aw->state in GPU_GRANTED after the
+window closes.
+
+Clearing the window open/close bits in INT_CLEAR before reading
+WINDOW_STATUS would prevent new transitions from being erased.
+
+[ ... ]
+
+> +static int panthor_aw_request(struct panthor_aw *aw)
+> +{
+> +	enum panthor_aw_state state;
+> +	u32 timeout_ms;
+> +	int ret;
+> +
+> +again:
+> +	scoped_guard(spinlock_irqsave, &aw->lock) {
+> +		state =3D atomic_read(&aw->state);
+> +
+> +		switch (state) {
+> +		case PANTHOR_AW_STATE_GPU_GRANTED:
+> +			return 0;
+> +		case PANTHOR_AW_STATE_SUSPEND_PENDING:
+> +			return -EAGAIN;
+> +		case PANTHOR_AW_STATE_INIT:
+> +			panthor_aw_handshake_init(aw);
+> +			timeout_ms =3D PANTHOR_AW_HANDSHAKE_TIMEOUT_MS;
+> +			break;
+> +		case PANTHOR_AW_STATE_READY:
+> +			if (!panthor_am_msg_supported(&aw->msg)) {
+> +				drm_err(&aw->ptdev->base,
+> +					"unsupported protocol version 0x%x. MIN: 0x%x CUR: 0x%x",
+> +					aw->msg.version,
+> +					AM_MSG_MIN_SUPPORTED_VERSION,
+> +					AM_MSG_CURRENT_VERSION);
+> +				return -EOPNOTSUPP;
+> +			}
+> +
+> +			panthor_aw_state_set(aw, PANTHOR_AW_STATE_GPU_REQUEST);
+> +			panthor_aw_send_msg(aw, VM_ARB_GPU_REQUEST);
+> +			fallthrough;
+
+[Severity: Medium]
+What happens here if the access window is already open when
+panthor_aw_init() probes, for instance after a VM reboot or kexec while
+the host arbiter stayed running with this AW granted?
+
+panthor_aw_handle_window_opened() ignores WINDOW_IRQ_WINDOW_OPENED while
+in PANTHOR_AW_STATE_INIT, and panthor_aw_request() never checks
+panthor_aw_is_open(aw) in PANTHOR_AW_STATE_READY.  On the arbiter side,
+panthor_arbitration_sched_on_request() rejects VM_ARB_GPU_REQUEST with
+-EEXIST because this AW is already active, so no WINDOW_OPENED interrupt
+arrives and panthor_aw_request() times out after 5 seconds.
+
+On error unwind, __panthor_aw_suspend() sees PANTHOR_AW_STATE_READY and
+returns without sending VM_ARB_GPU_STOPPED, so subsequent probe attempts
+keep failing the same way.
+
+> +		case PANTHOR_AW_STATE_GPU_REQUEST:
+> +			timeout_ms =3D PANTHOR_AW_GPU_REQUEST_TIMEOUT_MS;
+> +			break;
+> +		case PANTHOR_AW_STATE_YIELDING:
+> +			timeout_ms =3D PANTHOR_AW_STATE_TRANSITION_TIMEOUT_MS;
+> +			break;
+> +		}
+> +
+> +		state =3D atomic_read(&aw->state);
+> +	}
+> +
+> +	ret =3D panthor_aw_wait_cond(aw, atomic_read(&aw->state) !=3D state, ti=
+meout_ms);
+> +	if (ret) {
+> +		scoped_guard(spinlock_irqsave, &aw->lock) {
+> +			switch (atomic_read(&aw->state)) {
+> +			case PANTHOR_AW_STATE_GPU_GRANTED:
+> +				return 0;
+> +			case PANTHOR_AW_STATE_GPU_REQUEST:
+> +				panthor_aw_state_set(aw, PANTHOR_AW_STATE_READY);
+> +				break;
+> +			default:
+> +				break;
+> +			}
+> +		}
+> +
 > +		return ret;
-
-[Severity: Low]
-Is the return value of devm_kasprintf() checked here?
-
-Although __devm_request_threaded_irq() falls back to dev_name(dev) on NULL =
-so
-this will not crash, an allocation failure will fail to propagate -ENOMEM a=
-nd
-silently lose the per-RG IRQ name in /proc/interrupts.
-
-[ ... ]
-
-> +int panthor_resource_group_init(struct panthor_arbitration *adev)
-> +{
-> +	for (int i =3D 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-> +		int ret =3D resource_group_init(adev, i);
-> +
-> +		if (ret =3D=3D -ENODEV)
-> +			continue;
-> +
-> +		if (ret)
-> +			return ret;
 > +	}
 > +
-> +	return 0;
+> +	goto again;
 > +}
 
 [Severity: Medium]
-Should panthor_resource_group_init() fail if no resource group was
-initialized?
+Can this goto again loop indefinitely in uninterruptible sleep if
+WINDOW_CLOSED interrupts repeatedly arrive while in
+PANTHOR_AW_STATE_GPU_REQUEST?
 
-When rg0 is absent from the DT, resource_group_init() returns -ENODEV and t=
-his
-function returns 0 anyway.  panthor_arbitration_probe() then succeeds with =
-all
-adev->rg[] entries NULL and populates child GPU devices, leaving the
-arbitration device non-functional (no IRQ handler or AW messaging) while al=
-so
-retaining the unused devm allocations from resource_group_init().  Tracking
-whether at least one resource group was initialized and returning -ENODEV if
-none was found would fail probe cleanly.
+panthor_aw_handle_window_closed() transitions GPU_REQUEST back to READY,
+waking panthor_aw_wait_cond() with ret =3D=3D 0.  Each jump to again resets
+timeout_ms to a fresh 5 seconds and sends another VM_ARB_GPU_REQUEST with
+no retry cap or overall deadline, which can hang probe or PM resume.
 
-[1] https://lore.kernel.org/r/202611111629.kkrg6syk-lkp@intel.com
+> +
+> +static int __panthor_aw_suspend(struct panthor_aw *aw)
+> +{
+> +	scoped_guard(spinlock_irqsave, &aw->lock) {
+> +		switch (atomic_read(&aw->state)) {
+> +		case PANTHOR_AW_STATE_READY:
+> +			return 0;
+> +		case PANTHOR_AW_STATE_SUSPEND_PENDING:
+> +			return 0;
+> +		case PANTHOR_AW_STATE_GPU_GRANTED:
+> +			panthor_aw_state_set(aw, PANTHOR_AW_STATE_YIELDING);
+> +			panthor_aw_send_msg(aw, VM_ARB_GPU_STOPPED);
+> +			break;
+> +		default:
+> +			break;
+> +		}
+> +	}
+> +
+> +	return panthor_aw_state_wait(aw, PANTHOR_AW_STATE_READY,
+> +				     PANTHOR_AW_STATE_TRANSITION_TIMEOUT_MS);
+> +}
+
+[Severity: Medium]
+Should __panthor_aw_suspend() handle PANTHOR_AW_STATE_INIT and
+PANTHOR_AW_STATE_GPU_REQUEST explicitly instead of falling into
+panthor_aw_state_wait()?
+
+When panthor_aw_init() fails after a handshake timeout in
+PANTHOR_AW_STATE_INIT, panthor_aw_unplug() calls __panthor_aw_suspend()
+and blocks for another 5 seconds waiting for READY even though GPU access
+was never acquired.
+
+If __panthor_aw_suspend() runs in PANTHOR_AW_STATE_GPU_REQUEST, a
+WINDOW_OPENED interrupt during the wait transitions aw->state to
+PANTHOR_AW_STATE_GPU_GRANTED instead of yielding, so suspend times out
+and masks IRQs with the access window left open.
+
+[ ... ]
+
+> +int panthor_aw_resume(struct panthor_device *ptdev)
+> +{
+> +	struct panthor_aw *aw =3D ptdev->aw;
+> +	int ret;
+> +
+> +	if (!aw)
+> +		return 0;
+> +
+> +	panthor_aw_irq_resume(&aw->irq);
+> +	enable_and_queue_work(aw->wq, &aw->msg_retry_work);
+> +
+> +	ret =3D panthor_aw_request(aw);
+> +	if (ret) {
+> +		drm_warn(&ptdev->base, "Timedout waiting for GPU to be granted");
+> +		goto err_out;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_out:
+> +	panthor_aw_irq_suspend(&aw->irq);
+> +	disable_work_sync(&aw->msg_retry_work);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can err_out leave the access window open if a late WINDOW_OPENED arrives
+between panthor_aw_request() timing out and panthor_aw_irq_suspend()?
+
+CPU0 (resume)                     CPU1 (<hardirq>)
+panthor_aw_request()
+  timeout: lock(&aw->lock)
+  state =3D READY
+  unlock(&aw->lock)
+                                  panthor_aw_handle_window_opened()
+                                    state =3D YIELDING
+                                    panthor_aw_send_msg(..., GPU_STOPPED)
+                                      (queued on msg_retry_work)
+panthor_aw_resume() err_out:
+  panthor_aw_irq_suspend()
+  disable_work_sync(msg_retry_work) <-- drops retry before send completes
+
+Unlike panthor_aw_unplug() and panthor_aw_suspend(), err_out skips
+__panthor_aw_suspend(aw), so VM_ARB_GPU_STOPPED may never be sent and the
+window stays open across suspend with aw->state left in YIELDING.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209161518.3540=
-772-1-karunika.choo@arm.com?part=3D5
+772-1-karunika.choo@arm.com?part=3D11
