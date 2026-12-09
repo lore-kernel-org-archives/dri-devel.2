@@ -2,61 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88ED5606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB47606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 18:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNbMzeQH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSMAg61P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBB5210EA56;
-	Wed,  9 Dec 2026 18:42:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5E8410EA56
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 18:42:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796841745; x=1828377745;
- h=message-id:subject:from:to:cc:date:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=pO7bHcdRDEYfXLwd5zQbSX4O54bLo62gZG6ivMPu1ss=;
- b=cNbMzeQH5mRFjgFsh9cyJFw7t6jl5yrAXQXJVncgdhSUHAo7V5c8hx/L
- gDwU6YmrGBrF8xP/QSuLfTcJlTGgWfzsgwug24bVfESZaNSTHegmMS79q
- t0zTIMhjPdlDVEshu5e22uRBnRoeKsduGuRzgeeVyAzjYOjA41VUHooYc
- k64SaH/Y6txvXy3G1KwKOLD1ZsLy1lXJyNBPbIqOvEC4aa4E8QTspoHb9
- uleOdrgjwNnuaIAbXcHbYztPMA4LnSmWPim5BwG8msBrxUW/qh1QmN3gb
- 2+6qnsCvbq5KfbVaRCcVpHs/23iuYOcaIy/oX4C+mkhrtVQvWYVCu3e0s Q==;
-X-CSE-ConnectionGUID: vkKc+sQTSc20xsMs27lUPQ==
-X-CSE-MsgGUID: 6CqJdKujQWuK4IO+KzWmEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5830902"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5830902"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 10:34:23 -0800
-X-CSE-ConnectionGUID: ts876tb2RQOujVxzmTNf0A==
-X-CSE-MsgGUID: KxbD6PU3Q2G6pA8SMNOOFQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15358424"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO [10.245.245.60])
- ([10.245.245.60])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 10:34:21 -0800
-Message-ID: <1ff2b0186ceb1e9bc53fa409666e80d148c90d4b.camel@linux.intel.com>
-Subject: Re: [PATCH] drm/ttm: Cut down overly verbose comments
-From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-To: Natalie Vock <nat@pixelcluster.dev>, Arunpravin Paneer Selvam
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>
-Cc: dri-devel@lists.freedesktop.org
-Date: Wed, 09 Dec 2026 19:34:19 +0100
-In-Reply-To: <20261002195952.18218-1-nat@pixelcluster.dev>
-References: <20261002195952.18218-1-nat@pixelcluster.dev>
-Organization: Intel Sweden AB, Registration Number: 556189-6027
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61DD610EC55;
+	Wed,  9 Dec 2026 18:43:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2CF5610EC55
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 18:43:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9384640F7E;
+ Wed,  9 Dec 2026 18:43:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4509C1F0092B;
+ Wed,  9 Dec 2026 18:43:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796841792;
+ bh=kMokm/yLXbgPl9dFCkDwoDhxfzcbYO738oOOEvkffRU=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=oSMAg61P3jPhNmcJamKOzRw9cnsWnI0Y8hGQXGAZTPzMO8QUgC+1K4HwT+Q0AX2OJ
+ eeTXF7XhMCYkTnPX0/OZ4peWIpHIKNUYoJhB4gIN8eqjHhVTyZcjVlanX7kbkjhX6f
+ XPZs2PeiT4AZL7rWTchPGAfQcMPCLPy7wieLoZUCunyXcKJnJVhq8kZZiavmnE47vd
+ jXmQJkGVKRMJmwNkJmUIyI+TNxzkJvk6/J4JrhW6zya0cLgPxDKLyIVGoxMCHftSSM
+ ePB7pXy2jS/LtVlA0NCQ635LZ/92UWCZLQkBX+KBjur21Pztpun6DRLU+R9eLQvgt3
+ cwzwqZQaalkyw==
+Message-ID: <sashiko-outbox-259376@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 10/12] drm/tidss: Add support for AM62P display
+ subsystem
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-beagley-ai-display-v6-10-191e4892223a@ideasonboard.com>
+References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
+ <20261209-beagley-ai-display-v6-10-191e4892223a@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 18:43:11 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,184 +52,139 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-10-02 at 21:59 +0200, Natalie Vock wrote:
-> There's no need to explain every background detail behind the
-> implementation, and the excessive verbosity makes it almost a bit
-> annoying to read through.
->=20
-> Signed-off-by: Natalie Vock <nat@pixelcluster.dev>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/tidss: UAF and ordering race on drvdata in tidss_remove()
+  vs tidss_bind()
+- [Medium] drm/tidss: unlocked tidss->irq_mask update in
+  tidss_irq_install()
+- [Low] drm/tidss: data race on global dispc_common_regmap across dual
+  DSS instances
+--
 
-Reviewed-by: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+commit 9b5aa58f00e0b9454949dfc6639d8c0b6f6497ec
+Author: Swamil Jain <s-jain1@ti.com>
 
+drm/tidss: Add support for AM62P display subsystem
 
-> ---
->=20
-> I remember that there was some confusion about what the exact cgroup
-> semantics were and how they interacted with TTM, and I think I
-> might've
-> gone this overboard with documenting literally everything in comments
-> as
-> a misguided attempt to remove that confusion.
->=20
-> These comments even ended up sounding almost exactly like LLM slop,
-> down
-> to details like phrasing and excessive use of dashes. That's
-> somewhere
-> between impressive and disheartening if you consider that I actually
-> wrote every word in these comments by hand. Either way, even though
-> it
-> wasn't generated by an LLM this time, the slop should still go.
->=20
-> ---
-> =C2=A0drivers/gpu/drm/ttm/ttm_bo.c | 56 +++++----------------------------=
--
-> --
-> =C2=A01 file changed, 7 insertions(+), 49 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_bo.c
-> b/drivers/gpu/drm/ttm/ttm_bo.c
-> index 53c68e29ebc21..8f1b1981dd43f 100644
-> --- a/drivers/gpu/drm/ttm/ttm_bo.c
-> +++ b/drivers/gpu/drm/ttm/ttm_bo.c
-> @@ -532,14 +532,6 @@ static int ttm_bo_alloc_at_place(struct
-> ttm_buffer_object *bo,
-> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 force_space ?
-> &alloc_state->limit_pool
-> =C2=A0							=C2=A0 : NULL);
-> =C2=A0		if (ret) {
-> -			/*
-> -			 * -EAGAIN means the charge failed, which we
-> treat
-> -			 * like an allocation failure. Therefore,
-> return an
-> -			 * error code indicating the allocation
-> failed -
-> -			 * either -EBUSY if the allocation should be
-> -			 * retried with eviction, or -ENOSPC if
-> there should
-> -			 * be no second attempt.
-> -			 */
-> =C2=A0			if (!alloc_state->in_evict)
-> =C2=A0				alloc_state->may_try_low =3D
-> may_evict;
-> =C2=A0			if (ret =3D=3D -EAGAIN)
-> @@ -549,33 +541,9 @@ static int ttm_bo_alloc_at_place(struct
-> ttm_buffer_object *bo,
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	/*
-> -	 * cgroup protection plays a special role in eviction.
-> -	 * Conceptually, protection of memory via the dmem cgroup
-> controller
-> -	 * entitles the protected cgroup to use a certain amount of
-> memory.
-> -	 * There are two types of protection - the 'low' limit is a
-> -	 * "best-effort" protection, whereas the 'min' limit
-> provides a hard
-> -	 * guarantee that memory within the cgroup's allowance will
-> not be
-> -	 * evicted under any circumstance.
-> -	 *
-> -	 * To faithfully model this concept in TTM, we also need to
-> take cgroup
-> -	 * protection into account when allocating. When allocation
-> in one
-> -	 * place fails, TTM will default to trying other places
-> first before
-> -	 * evicting.
-> -	 * If the allocation is covered by dmem cgroup protection,
-> however,
-> -	 * this prevents the allocation from using the memory it is
-> "entitled"
-> -	 * to. To make sure unprotected allocations cannot push new
-> protected
-> -	 * allocations out of places they are "entitled" to use, we
-> should
-> -	 * evict buffers not covered by any cgroup protection, if
-> this
-> -	 * allocation is covered by cgroup protection.
-> -	 *
-> -	 * Buffers covered by 'min' protection are a special case -
-> the 'min'
-> -	 * limit is a stronger guarantee than 'low', and thus
-> buffers protected
-> -	 * by 'low' but not 'min' should also be considered for
-> eviction.
-> -	 * Buffers protected by 'min' will never be considered for
-> eviction
-> -	 * anyway, so the regular eviction path should be triggered
-> here.
-> -	 * Buffers protected by 'low' but not 'min' will take a
-> special
-> -	 * eviction path that only evicts buffers covered by neither
-> 'low' or
-> -	 * 'min' protections.
-> +	 * If allocation fails and we back off to some other domain,
-> that's technically a kind
-> +	 * of eviction happening, so try harder to evict something
-> if cgroup protections are
-> +	 * supposed to prevent evictions.
-> =C2=A0	 */
-> =C2=A0	if (!alloc_state->in_evict) {
-> =C2=A0		may_evict |=3D dmem_cgroup_below_min(NULL,
-> alloc_state->charge_pool);
-> @@ -634,28 +602,18 @@ static s64 ttm_bo_evict_cb(struct ttm_lru_walk
-> *walk, struct ttm_buffer_object *
-> =C2=A0
-> =C2=A0	/*
-> =C2=A0	 * If may_try_low is not set, then we're trying to evict
-> unprotected
-> -	 * buffers in favor of a protected allocation for
-> charge_pool. Explicitly skip
-> -	 * buffers belonging to the same cgroup here - that cgroup
-> is definitely protected,
-> -	 * even though dmem_cgroup_state_evict_valuable would allow
-> the eviction because a
-> -	 * cgroup is always allowed to evict from itself even if it
-> is protected.
-> +	 * buffers in favor of a protected allocation for
-> charge_pool, so evicting
-> +	 * from charge_pool itself makes no sense.
-> =C2=A0	 */
-> =C2=A0	if (!evict_walk->alloc_state->may_try_low &&
-> =C2=A0			bo->resource->css =3D=3D evict_walk-
-> >alloc_state->charge_pool)
-> =C2=A0		return 0;
-> =C2=A0
-> =C2=A0	limit_pool =3D evict_walk->alloc_state->limit_pool;
-> +
-> =C2=A0	/*
-> =C2=A0	 * If there is no explicit limit pool, find the root of the
-> shared subtree between
-> -	 * evictor and evictee. This is important so that recursive
-> protection rules can
-> -	 * apply properly: Recursive protection distributes cgroup
-> protection afforded
-> -	 * to a parent cgroup but not used explicitly by a child
-> cgroup between all child
-> -	 * cgroups (see docs of effective_protection in
-> mm/page_counter.c). However, when
-> -	 * direct siblings compete for memory, siblings that were
-> explicitly protected
-> -	 * should get prioritized over siblings that weren't. This
-> only happens correctly
-> -	 * when the root of the shared subtree is passed to
-> -	 * dmem_cgroup_state_evict_valuable. Otherwise, the
-> effective-protection
-> -	 * calculation cannot distinguish direct siblings from
-> unrelated subtrees and the
-> -	 * calculated protection ends up wrong.
-> +	 * evictor and evictee so cgroup recursive protection
-> semantics apply properly.
-> =C2=A0	 */
-> =C2=A0	if (!limit_pool) {
-> =C2=A0		ancestor =3D dmem_cgroup_get_common_ancestor(bo-
-> >resource->css,
+This commit adds the "ti,am62p-dss" compatible string to tidss_of_table[],
+reusing dispc_am625_feats to enable the dual DSS instances on TI AM62P.
+
+> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
+dss_drv.c
+> index 01e9ed91e0f71..c94b89ea68181 100644
+> --- a/drivers/gpu/drm/tidss/tidss_drv.c
+> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
+> @@ -321,6 +321,7 @@ static const struct of_device_id tidss_of_table[] =3D=
+ {
+>  	{ .compatible =3D "ti,am625-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62a7-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62l-dss", .data =3D &dispc_am62l_feats, },
+> +	{ .compatible =3D "ti,am62p-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am65x-dss", .data =3D &dispc_am65x_feats, },
+>  	{ .compatible =3D "ti,j721e-dss", .data =3D &dispc_j721e_feats, },
+>  	{ }
+
+[Severity: Medium]
+Can tidss_remove() dereference a freed tidss_device when it races with a
+deferred component bind?
+
+On OLDI-enabled DSS instances, tidss_oldi_probe() calls component_add() ->
+tidss_master_bind() -> tidss_bind(dev, true) under component_mutex without
+holding device_lock(tidss_dev).  Concurrently, tidss_exit() unregisters
+tidss_platform_driver before tidss_oldi_driver, running tidss_remove()
+without component_mutex:
+
+CPU0 (deferred OLDI probe)        CPU1 (rmmod tidss)
+tidss_oldi_probe()
+  component_add()
+    ...
+    tidss_bind(dev, true)
+      devm_drm_dev_alloc()
+      tidss->has_oldi_components =3D true
+      platform_set_drvdata(..., tidss)
+                                  tidss_remove()
+                                    tidss =3D dev_get_drvdata(dev)
+      tidss_modeset_init() fails
+      platform_set_drvdata(..., NULL)
+    devres_release_group()
+      /* frees tidss */
+                                    if (tidss &&
+                                        !tidss->has_oldi_components)
+                                      <-- use-after-free
+
+When tidss_bind() fails (for example with -EPROBE_DEFER),
+try_to_bring_up_aggregate_device() releases the component devres group and
+frees tidss while tidss_remove() still holds the drvdata pointer.
+
+There is also no release/acquire ordering between setting
+tidss->has_oldi_components and platform_set_drvdata(), so on ARM64
+tidss_remove() can see a non-NULL tidss with has_oldi_components still
+false and call tidss_unbind() concurrently with tidss_bind().
+
+[Severity: Medium]
+Can tidss_irq_install() race with tidss_irq_resume() over tidss->irq_mask?
+
+In tidss_bind(dev, true), pm_runtime_enable() runs before
+tidss_irq_install() without holding device_lock(dev).  A concurrent write
+of "on" to the device's power/control sysfs attribute can invoke
+tidss_pm_runtime_resume() -> tidss_irq_resume() while tidss_irq_install()
+is populating tidss->irq_mask:
+
+CPU0 (component bind)         CPU1 (sysfs power/control)
+tidss_bind(dev, true)
+  pm_runtime_enable(dev)
+  ...
+  tidss_irq_install()
+    tidss->irq_mask =3D 0
+                              control_store()
+                                pm_runtime_forbid()
+                                  ...
+                                  tidss_irq_resume()
+                                    lock(&tidss->irq_lock)
+                                    tidss_irq_update()  <-- data race
+                                    unlock(&tidss->irq_lock)
+    tidss->irq_mask |=3D ...
+
+tidss_irq_install() updates tidss->irq_mask without holding tidss->irq_lock
+and never calls tidss_irq_update(), so the DISPC hardware can be left with
+a zero or partial IRQ enable mask while pm_runtime_forbid() keeps the
+device resumed.
+
+[Severity: Low]
+Does enabling two DSS instances on AM62P introduce a data race on the
+global dispc_common_regmap pointer?
+
+AM62P is the first tidss SoC with two concurrent DSS instances (dss0 and
+dss1).  dispc_init() writes the file-scope dispc_common_regmap without
+synchronization while an already-bound sibling instance reads it via REG()
+on every common-register access:
+
+CPU0 (dss0 active)                CPU1 (dss1 probe)
+<hardirq>
+tidss_irq_handler()
+  ...
+  dispc_k3_clear_irqstatus()
+    dispc_read(..., DISPC_IRQSTATUS)
+                                  dispc_init()
+                                    dispc_common_regmap =3D ...
+      -> REG() reads dispc_common_regmap  <-- data race
+
+Both AM62P instances write the same tidss_am65x_common_regs pointer, so
+register offsets are not corrupted, but the concurrent unmarked read and
+write is a data race under strict KCSAN and breaks multi-instance
+isolation.  Indexing dispc->feat->common_regs directly from
+struct dispc_device would eliminate the shared global.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
+-display-v6-0-191e4892223a@ideasonboard.com?part=3D10
