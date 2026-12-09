@@ -2,58 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E686A606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14808606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcfw+gtg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVR8FVTF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 271AF10E0EC;
-	Wed,  9 Dec 2026 22:20:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CD57410E0EC
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 22:20:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 82ECC441DC;
- Wed,  9 Dec 2026 22:20:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CA21F00A12;
- Wed,  9 Dec 2026 22:20:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796854833;
- bh=icRlzJyPBeJRd7u0B2in8x9ekeQ1nWAiMDVZ5Tz2NNc=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=Lcfw+gtgJlYswbd7B9LoSMGZqBTRUgXDiMkiYSQveMRvqsC3U1O1H3mxpOG/2fif4
- W4nEyz4TqoC23MPpINp4svOp23TnHVJN4ZO6Fa74tIbO+pxawqg39jrT8Cgxx3GINn
- y1zHL1xBvsw6JWTHiSzHaObhw4bX6zPa2s2sXzAThSC8Gy0N57DQJhy/lzIDBQySDt
- TR5XJVJNuGtZYIvghuEGeiOtTelbL4XTl1B51OZIjHiQqeZ6E9Q2RB5oKXtJRr3P4G
- RYFNjyDl976eIkZrqMq9nK9j213k/sQGaWY4a5oXKv0+3mYr698ln+11je0N164TqA
- wEWOjyF/nWQ1w==
-Date: Wed, 9 Dec 2026 22:20:27 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Alice Ryhl <aliceryhl@google.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- dri-devel@lists.freedesktop.org, linux-next@vger.kernel.org
-Subject: Re: linux-next: switch to the unified DRM branch
-Message-ID: <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
-References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 65A1C10E810;
+	Wed,  9 Dec 2026 22:28:11 +0000 (UTC)
+Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com
+ [209.85.167.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7291C10ECA9
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 22:28:05 +0000 (UTC)
+Received: by mail-oi1-f172.google.com with SMTP id
+ 5614622812f47-571eb508e5bso148724b6e.0
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 14:28:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796855284; cv=none;
+ d=google.com; s=arc-20260327;
+ b=F6Dxto82dF/jjiy2idyUnEFdfmQ+YBqgtO20tD4RavQEaZg6NlG1nL2rFnjgOqMPrQ
+ WEw9/j707eRPn916JW/HT1EyxNLZJj8VXK9a6nyUqSgbKkhClKK3oKaYLqXRCnEzEIrD
+ Fva4yR/0xUXfBbl5QGUJTDqOXnNY1Ez+mYyYxzBpoY3BvkOM8hBUohew+iF9wFtNTIH2
+ +zOuMSaC+w0QwbMHaYzHfp7Z0EzuJmKjcPADV1MAfJfVoMkiWYxVcl86v8uI5XPixAFc
+ ZXBPvh4JmpBjWovSL5za+nusKjgwM8nACW7VEHFnmxXzvT6lylyIyld7p0yXvX2S5bKE
+ vJIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+ fh=upuMHjBlsEVUaCLRVExFEo5HIC/0pbgPcF9+RarWgeQ=;
+ b=E7dDcCygnX/RUmnfwZlL90FjpJMxWs5wamHr/4UMtaYDaL3F+IhPCtYqAUsazwNUxx
+ /mcYZ0f96tD18VhYPiehX0ILVli2eSG5KA52fxxzMoAQ2AmklxAQeXXHt+peoM83UsC4
+ fcCv7N2dSKzgA23l7MmFIBk2TBgmiYDYpS3tu+eIlC5dhbDm9ig4BW2c/1SxNls4xxwr
+ C5RTOnpLjKx+YffxvbNdtZ9ulYaDZPU+UJbrIyonrbXCl3dR0KbkZFagsGRngBbRRIkX
+ uMgsFSqxWN4qkCy7ZqLp0eIkMAcEoGjzPw7t6hFFh3zic/Kh3IeizdvGT1yWvu9t67NO
+ zLWg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796855284; x=1797460084; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+ b=vVR8FVTF5WQ+Lm2FLP8Jq/D4ucfhTZ9lK/s7R6Bgro++F5bKRXu6M9e1khQSmXjGsK
+ ljdTMH/fUvUMMjicfzRlER4ZO/tDDz1hEEqIyUYEftWSjfCqJKMbcn84wpyIqa/nKzw5
+ ctNcLqBXxSofhk8MhKfRLL9Dysj6JYUvO8FzOI5eRKC9zM3rnoxSL4ADqFJuf5ZoJfBZ
+ 4LBrofTly1fT8J0lIqmKh8D3/3dbXbdsYwAqZFEolzhy1cq3thZylTgP2OWMSlIHhT2t
+ tMVNk0rOFORP2v3AE0Scp1LK7ZiUyWpcFXxHzaPfIvqomPyUc7YqMYZ+MvcFswIfz9yG
+ funA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796855284; x=1797460084;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=xTURENN6bBo7BqCByyE2lrASvmBmZESZgklQhherTjY=;
+ b=BDCiLsJc00LyIMKZz5H09n794LGOW1zHpl8AATvLdw2p5Kx8cgYaBQJXwFsBkrcGNu
+ dMa/NL27Fl4gYKUlbSleHV/dIoOBgZBsgh0jnhuLc29Gqm9sd1IiE1sdUV7kMqB+U6KK
+ X6Tb4fAtAzHiaeuLcyCExaq6rkqi/ErjAnqgMW9QMbRvvPdUYE1h4yv1dACHSpB2OeKp
+ sHzANz7/0X0Q54qgCbXpb2NBxAa0cwnHxAj0OJARA9MqhXU0Kyk8Vz6PuUwEOklyCYR0
+ JmLLxlMNwWphbrlHzh3Qil0yhMPor1Qy5BfwhHKC8fuXYVOtOv9NvpfQyuUFhhfiEVxd
+ fkww==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFBS0hLoSnfACBAt0RvhJDoSCDuUGVEhYBcD0oR7DVEKHABjEd382KnpewdcB5cb/+rfOQIamr0iTo=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8baq/kDgEx+ltr+0O3HDGlevRHtof9ouxlcQOXbtpUgXTixyQ7
+ poCZUklv0UYpsiKYpHmVVG7WujhmAEdQnItlvIMFpHtjkpswxdSmE72qQY725Wh782yCGeBo5n8
+ AesakWH1z98bFfKPzXq5jpih1Y+4rIZ4=
+X-Gm-Gg: AZFdTZezlnkB1YDkl4O+qoL3xzFp9UKY0qoC49R2GVoV0ieRvKpBY7HS34c0XyCDIfV
+ 0xKNWwielA5+CenaBQAsSthnLdYje2EpgRwsMvIommgoX5roTWzaTYUs/1B0gwHbUzy7NkGG/7Q
+ jZ+khlI+zPB2Ws5QFDZk5X++6lGMObtkOFXMX0WKe105lcxJA/vx1FYlYvb55QS5w9WhRMGxaYE
+ 2B1MnYwBiekudBOFuG9y1Ab4GTyAOb2EvXFBOqRrI3LbTvBTCLaDdpn0MASmLLFWF7IZDrSvVGd
+ 1hkIBSKR7ubO47+RFlAURAvfdeA/l6kpY/GlL8+7F3tipcu9wrlmp3bn6d3gLe+M0pmJCd8wbUw
+ rTUmMpserNdje5rmeSTBksQW266BDUVkjwew1ivwMbqEUFBsSUqYXH01+XXp2Ysl+8PxysdRArx
+ R5hryvyvY2dJ5Fq/2Ui1lX2SdgZdFrZmRlk1i+WJGHVdLB5C4rGCtpTiBJp0s=
+X-Received: by 2002:a05:6820:858a:20b0:71a:ee8a:5d26 with SMTP id
+ 006d021491bc7-71c2a7cee3fmr3692906eaf.0.1796855284462; Wed, 09 Dec 2026
+ 14:28:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Qg75EwNI/wpndpUx"
-Content-Disposition: inline
-In-Reply-To: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
-X-Cookie: glibido:
+References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+ <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+In-Reply-To: <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Wed, 9 Dec 2026 17:27:52 -0500
+X-Gm-Features: Aa3M54qbdW_p3JMc3daJZ4_890W_QtrXtxL6DXgsbL7H-jJtPV6CYpfVA7kReIQ
+Message-ID: <CADnq5_NKY7jqVKQCPJgFbko-pguV0yfPqHWH9JJ10Ss9EZHaPA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
+To: Pierre-Eric Pelloux-Prayer <pierre-eric@damsy.net>
+Cc: Matt Turner <mattst88@gmail.com>, Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Le Ma <le.ma@amd.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,75 +109,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thanks!  I've applied patch 2, but please double check the sashiko
+comments on patches 1 and 3.
 
---Qg75EwNI/wpndpUx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Alex
 
-On Wed, Dec 09, 2026 at 03:38:06PM +0100, Danilo Krummrich wrote:
-
-> The unified DRM branch discussed in [1] is now in place, with drm-rust as the
-> first tree fully covered by it.
-
-For want of a name I have followed the name of the git repo and called
-this drm-tip.
-
-> Could you please remove drm-rust/for-linux-next and drm/drm-next from linux-next
-> and add drm-for-linux-next from the drm-tip repository [2] instead?
-
-> Please wait for an ACK from the corresponding DRM maintainers.
-
-I have added the drm-tip tree, but given your comment about acks I've
-left the drm and drm-rust trees for now (hopefully this doesn't go too
-badly).  I have listed you, David and drm-devel as contacts for the
-drm-tip tree.
-
-> Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-fixes.
-> If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes branch
-> analogous to drm-tip/drm-for-linux-next, but containing only fixes for the
-> current release.
-
-While it doesn't typically generate problems with conflicts it seems as
-well to have your fixes branch if you're building one anyway, we should
-definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
-
-Thanks for adding your subsystem tree as a participant of linux-next.  As
-you may know, this is not a judgement of your code.  The purpose of
-linux-next is for integration testing and to lower the impact of
-conflicts between subsystems in the next merge window.
-
-You will need to ensure that the patches/commits in your tree/series have
-been:
-     * submitted under GPL v2 (or later) and include the Contributor's
-        Signed-off-by,
-     * posted to the relevant mailing list,
-     * reviewed by you (or another maintainer of your subsystem tree),
-     * successfully unit tested, and
-     * destined for the current or next Linux merge window.
-
-Basically, this should be just what you would send to Linus (or ask him
-to fetch).  It is allowed to be rebased if you deem it necessary.
-
---Qg75EwNI/wpndpUx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZ1CoACgkQJNaLcl1U
-h9CosQf7BVLICM5heuLMPyUMqaCfeGzDtyXONzuXII6gyJdsSn7ykt/RkHfjnQZL
-KZJlOBg9kkmTRnjjcWESwXixPSAnHm76hyTukiEDxS2TDzT/FKHXBmoZdeKaD8hP
-VRJrLVr7H9T5ZVr4ZZP7rQ7VAOl9FseUdDDoUky9m2R+eQ9d+AQagcEK1jLwHIoO
-856QmlWr264sB5gxFUbC35baByVj+3ZcF0PKYrdNE2YHG4xqExhb1mNlkLfnzJy5
-s2nGIl6ru2P/v1dLAJWg9yiu/DLFRBBTn2H+gOg8QrR/madTVfMGQtlCzy68YRes
-TUfcJrpxkPQERzHSjg2k9IFTxILdjA==
-=6ck3
------END PGP SIGNATURE-----
-
---Qg75EwNI/wpndpUx--
+On Wed, Dec 9, 2026 at 6:32=E2=80=AFAM Pierre-Eric Pelloux-Prayer
+<pierre-eric@damsy.net> wrote:
+>
+> Hi,
+>
+> Le 02/12/2026 =C3=A0 23:34, Matt Turner a =C3=A9crit :
+> > Three small fixes found while working on the amdgpu devcoredump.
+> >
+> > Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+> > dereference for PRT mappings and purged BOs, a wrong offset for
+> > mappings that don't start at the beginning of their BO, no bounds
+> > check of the IB against its mapping, and clobbering abo->kmap.
+> >
+> > Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
+> > as the other VCN versions already do.
+> >
+> > Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
+> > KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+> > queue to recovery.
+>
+> The series is 'Acked-by: Pierre-Eric Pelloux-Prayer
+> <pierre-eric.pelloux-prayer@amd.com'.
+>
+> Thanks!
+>
+> Pierre-Eric
+>
+>
+> >
+> > Signed-off-by: Matt Turner <mattst88@gmail.com>
+> > ---
+> > Matt Turner (3):
+> >        drm/amdgpu: fix IB content read in the devcoredump
+> >        drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+> >        drm/amdgpu: don't unmap legacy queues through MES during reset
+> >
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 +++++++++++++++=
++--------
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
+> >   drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
+> >   drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
+> >   4 files changed, 56 insertions(+), 21 deletions(-)
+> > ---
+> > base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+> > change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+> >
+> > Best regards,
+> > --
+> > Matt Turner <mattst88@gmail.com>
+>
