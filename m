@@ -2,85 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964E0606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4643D606A696
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GBPcbd0r
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=BSrKpf/5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC7FC10FFFC;
-	Wed,  9 Dec 2026 08:28:38 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 37E1A11203E
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 08:28:33 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58c9aso273706f8f.0
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 00:28:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796804912; x=1797409712; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
- b=GBPcbd0rHUURt4G+kTU6lb9JRdwqi2b+/oXw1MxfMPDwFIoBrHSyNyyzcLqd/P4ZlV
- zFhdKgk4Znc/Dbhig/SiCnWWqnkTd80S+N9o6X/CaG1Dh7dH2bVuJXa6zKhTl4bNJ/3R
- wbp8Zk+wNivxzDc+CS5myMIizp8ibeZVRNK7xfGE1/+go4MuhSYtXtOqhPpUUSZW/vLE
- co1xrBPhJYmRSbSBWQooq7uJrejaXT5jfHh8oY0hhxmqWeS9ieJR9e1AltGsIpaI92LH
- 0J0PSTBnc1BJ4ionZTYWRKAGCsXSQVz1KmzcNld5+4ikhPxR+b6Hz6+C6gMf6FzPk0KK
- xWjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796804912; x=1797409712;
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
- b=NGADNsu5eP5sE0t3gSiG8BBkCOKKrTohneamgTE+VKlFJh1x4uoSXLGYp0EGOmN0MQ
- hDatsCpLrx2PiALRvw8aSVuirTE1Oi8kAv9Dl58iqgihzT3tq/9M2qedB2RT3CH4ggRv
- PC6HmMEpK/EIeSQEW86Qbes0H1Z7OtPiVSkEow9CmOE/HH7DAZyngRgEY6RkbHBilXbl
- hgvw9403KzBPtfhdn3NFjeTuQ9MO9wOSEYzzhFpdAjucrJ/HFbXeOF9bCXFNc2EvMMtV
- WfPUxYpoYFHk9AFO+LrM6zD568Iy9wwh6UyUN98hIVPyr1mGFOdm88uLWeC7ZKnnuhAO
- tbew==
-X-Forwarded-Encrypted: i=1;
- AL+hErGSl9YfVa26by+rdp5nrftSrKIjKNSzHrZzD+PVp68LN4tsRWEc7E9CmR2x/85kbZaxpenPEDE0zIE=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/81pwX+PqjyLixKyrqfdXBXn6OIpwLIDOGyB380R6frPQJWkHu
- fV24q2zIHeWsiMdb39o+88T+J+MpftArcAXMG+SgeIL5ZPGXIqPq/VWy0cV1A7pc/zU=
-X-Gm-Gg: AZFdTZdROECyd8ZUoEsJwzBoY2bsItMIh3rnCn1NEqodt5MLb3HqWuUxCaOuJl26eit
- by8FKQsGrXQyszC3+DXEHTAdBoUmv/WRJ+d4rNUvfsMWtP4uUu33AlW2oD6rQXxM33jqlvlqoG2
- x4ZRFCvhKw5C4l25CiItIu99qPxc66uQ0Y2pcyFSkd9FZw2x3fK9YYC8gPAWlAMtFwiULBSHDC2
- znkrHW2SK2ivUJ+P6+3laJaHU0Lhus1MPC/7JDOgXrtlBNOgvupyhNbebrliwfD7kDIaaAnhLmJ
- vwXJ6YZlqVpLfVourKLeihQPPjA5yVSp4WJ51Rl0PkaYRSQGgkg2tcRiBDvni6HJrVqoHoZMURo
- Ct7CSCOOB4rj27DhsvBa8to2U82pFieDwffLz4KHK7ass2w6du52j22TXfC2I3ixC9Kzt+VdJgf
- T0HcZp1QRbSREfybyoWOFPIHeIK4z67Lx9hcsqyI8RYvmCE1uN4PoRsKyRe3BrepFvEbNzNxyBX
- L97wXtViPIcsf/xUafy+Mbg2LtkZXJNv5GCUuR4y/+pTzsm3bTfPkwzC0KTQG4vUk53XHikV3YY
- 3wn+2hCFi8JmD27R4eK2N5yjFvv9iwsNNZQu5u7isShfT24glFY=
-X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id
- 5b1f17b1804b1-4bc0ecc4d19mr35575425e9.4.1796804911512; 
- Wed, 09 Dec 2026 00:28:31 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc0ed6441esm20044785e9.0.2026.12.09.00.28.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 00:28:30 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Zinan Zhou <zinan@mieulab.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
-References: <20260718090710.70534-1-zinan@mieulab.com>
-Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
-Message-Id: <179680491056.738493.7254228410067024072.b4-ty@b4>
-Date: Wed, 09 Dec 2026 09:28:30 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id A44C510FFF9;
+	Wed,  9 Dec 2026 08:30:59 +0000 (UTC)
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
+ [91.207.212.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DF0810FFF9;
+ Wed,  9 Dec 2026 08:30:53 +0000 (UTC)
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+ by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6B95Om8j763027; Wed, 9 Dec 2026 08:30:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=dk201812; bh=0
+ Ikkmaq81DgDOWzTgOEE4Yk07KNqrXfs+xITgamW1Bo=; b=BSrKpf/5qs2WkxIvO
+ MTLWHVisit3ZX42JXX3dze0nEpTJm0O800w7juViTxJTWkFWMxflVFF3aZ0ezZzQ
+ zLga9E657Z6AdpUdrxwH293+1UDtB2o/5kAuYAMK6lbNkH600ilmcRxZwQhyHp3a
+ o4JyG2J8QkZhAwI5XQvsSRWDu6U9XUHrovLNQ4zROa2IclUZ7W59r8jFj5528/C+
+ q0O4V9Mqh3wGfFJHVTiAaOgpnh3fo+o64msR0hyLgHt8a9ubaLUJ5xmfP7uu9Tqy
+ WuNt5eL715CxUTpwHF6WhfGC++siDekMe0LVTnhMINS0XSdm+T5NlaRYGU8uD7zn
+ aKEeA==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff188k-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1); Wed, 09 Dec 2026 08:30:46 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 08:30:45 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Wed, 9 Dec 2026 10:30:25 +0200
+Subject: [PATCH 1/5] drm/imagination: pvr_rogue_fwif_dev_info.h rename to
+ be more generic
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Message-ID: <20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v1-1-29dcdbe2042b@imgtec.com>
+References: <20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v1-0-29dcdbe2042b@imgtec.com>
+In-Reply-To: <20261209-prep-ddkopsrc-2574-drop-remaining-rogue-prefixes-v1-0-29dcdbe2042b@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>, Luigi Santivetti
+ <luigi.santivetti@imgtec.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, Alexandru Dadu <alexandru.dadu@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796805043; l=2307;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=mV0b4hL3vbluANt+sF7HRWB6LTvHGMx8SgT31MRvVHw=;
+ b=w2S3vT24qq43RXaba8JRhLhAkjVRQEt32ZH7ZwCb33k0ilHJ2pmvkuTRbc7yPXiUuq6mrPyjL
+ vRWft8LwX3cBMaRJ2XxrU/6VF7J9mS1dtAD7cYdRo/2tPzWXisTDN79
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b1911b6 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=n8fi8-xExHIqNjMGY7wA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX5go4g3aV5RRa
+ HkIbRjMAce4dUldZHtk8/UlQ/VvhcraHzxZa7BtHf3AsZnmAYbScPTcw10S7y/IJk/+wYqJQxQx
+ sUOyeXPkHJYAgPTom3Po7TvVLv7q1fkxXM6M9EzLko+8oOnX1wACuj3WHoRgIGvrRznFngU6mPg
+ nHX7F3HKNPmdcqPaTCfnPDl7V69BCtEcFnWIEhEQvoMXFrmZVm56eYf7U5JRTohYzUrfLDSbU3c
+ 1L/FvCIjYKcYd2irZn/1srFUrxtffXhXUtKHiiDjYM26yFKkX8L8744Ab72+zFRhnSvH6Rf5wbj
+ M2O94ktEXaebWwCunr9ZbeMocXRRbn7/xFQQ9y0tHNKbRX6XH8ZGwgDUrULUJgWyPt3am7zfzJ1
+ aqHQBq+ud6DtrbQlCvJfY20mQvDMxbgAjBlU6mpo70mdZtR21i5B5PHiGU0vC40u1Ln+eERpcT9
+ 1ck9x0PnMAJqcQVKqYA==
+X-Proofpoint-GUID: LqVhNaExZjLEbiqnHHg_2WCd6wY0SCVd
+X-Proofpoint-ORIG-GUID: LqVhNaExZjLEbiqnHHg_2WCd6wY0SCVd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfXxAGupfu/6usU
+ ApabrPLeSkmuLu1Py0BVRJa2T84bqAt7nkiWRnR8ymsSYsL+BnYbtCOez7ElndjbGeXrXm86mLO
+ W726kArXOwpwpSQHEXM9ECDO3y5/Bso=
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,33 +91,77 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Renaming pvr_rogue_fwif_dev_info.h to pvr_fwif_dev_info.h to prepare
+it for multiple GPU architectures.
 
-On Sat, 18 Jul 2026 18:07:10 +0900, Zinan Zhou wrote:
-> The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
-> register. A regmap traversal can consequently read one byte past the
-> directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
-> from offset 0x8000 as DWC registers. On the older indirect interface, the
-> address is truncated to 16 bits and aliases register zero.
-> 
-> Limit the regmap to 0x7e12, the last register defined by the supported
-> Synopsys HDMI controller. This also keeps register iteration below the
-> Meson TOP register window at offset 0x8000.
-> 
-> [...]
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_device_info.c                       | 2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c                                | 2 +-
+ .../imagination/{pvr_rogue_fwif_dev_info.h => pvr_fwif_dev_info.h}  | 6 +++---
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-fixes)
-
-[1/1] drm/meson: constrain the DW-HDMI regmap range
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079
+diff --git a/drivers/gpu/drm/imagination/pvr_device_info.c b/drivers/gpu/drm/imagination/pvr_device_info.c
+index d3301cde7d11..caac937d0e1a 100644
+--- a/drivers/gpu/drm/imagination/pvr_device_info.c
++++ b/drivers/gpu/drm/imagination/pvr_device_info.c
+@@ -3,7 +3,7 @@
+ 
+ #include "pvr_device.h"
+ #include "pvr_device_info.h"
+-#include "pvr_rogue_fwif_dev_info.h"
++#include "pvr_fwif_dev_info.h"
+ 
+ #include <drm/drm_print.h>
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
+index cbde54c7291c..212b96e043ca 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.c
++++ b/drivers/gpu/drm/imagination/pvr_fw.c
+@@ -9,9 +9,9 @@
+ #include "pvr_fw_info.h"
+ #include "pvr_fw_startstop.h"
+ #include "pvr_fw_trace.h"
++#include "pvr_fwif_dev_info.h"
+ #include "pvr_gem.h"
+ #include "pvr_power.h"
+-#include "pvr_rogue_fwif_dev_info.h"
+ #include "pvr_rogue_heap_config.h"
+ #include "pvr_vm.h"
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_fwif_dev_info.h b/drivers/gpu/drm/imagination/pvr_fwif_dev_info.h
+similarity index 96%
+rename from drivers/gpu/drm/imagination/pvr_rogue_fwif_dev_info.h
+rename to drivers/gpu/drm/imagination/pvr_fwif_dev_info.h
+index 168277bce948..9349eb9c390a 100644
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif_dev_info.h
++++ b/drivers/gpu/drm/imagination/pvr_fwif_dev_info.h
+@@ -1,8 +1,8 @@
+ /* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+ /* Copyright (c) 2023 Imagination Technologies Ltd. */
+ 
+-#ifndef __PVR_ROGUE_FWIF_DEV_INFO_H__
+-#define __PVR_ROGUE_FWIF_DEV_INFO_H__
++#ifndef __PVR_FWIF_DEV_INFO_H__
++#define __PVR_FWIF_DEV_INFO_H__
+ 
+ enum {
+ 	PVR_FW_HAS_BRN_44079 = 0,
+@@ -110,4 +110,4 @@ enum {
+ 	PVR_FW_HAS_FEATURE_MAX
+ };
+ 
+-#endif /* __PVR_ROGUE_FWIF_DEV_INFO_H__ */
++#endif /* __PVR_FWIF_DEV_INFO_H__ */
 
 -- 
-Neil
+2.43.0
 
