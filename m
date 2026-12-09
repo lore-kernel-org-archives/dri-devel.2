@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571B5606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC496606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEgCSWpm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/1b7jwm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A9EF111222C;
-	Wed,  9 Dec 2026 11:35:48 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0276111222D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E0EF9112234;
+	Wed,  9 Dec 2026 11:35:53 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1562411222E;
  Wed,  9 Dec 2026 11:35:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D993F43260;
+ by tor.source.kernel.org (Postfix) with ESMTP id 651F161F01;
  Wed,  9 Dec 2026 11:35:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946991F0092B;
- Wed,  9 Dec 2026 11:35:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCEC1F0092B;
+ Wed,  9 Dec 2026 11:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796816142;
- bh=baUJHOTfHLXCamJS8u3SHwgEHYtWGzl3GCpER+A1oqE=;
+ bh=xzFDuhNzvvBkjUu8qD7OrjxxhUnFKeRj+MdAVgqO2Z0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZEgCSWpmpQnh5QloxYcHLT9xiPmR7IZVzdZWSoE6zVTLUVM1ZBiVKSbEwrLkRm+Fr
- zURqOXddEmyjlFeCRgMWp50MjMV060cjlAi+Cx87qVAx9aefvxba2nflxF7uAjhu5v
- P/uXLJQhlTvFowsl0C07kSJMbAtLL1gRZItS39EfSnfNIjbtPPR+jLcGNxiPvVERV7
- K5M17F0EOqAWev7PQkap8XcPYweGkUW0eoaxQQytOGqQzUYPBbWeEM1Itg9BZGJv6w
- LQtho9w+ehBsbnHPBg+1cXqlfVs6aHuf1Cv4ZK0tCvqhf2pifz+f1pkF4/OYILcp8Q
- j43a4ivZ48NMw==
-Message-ID: <sashiko-outbox-258597@kernel.org>
+ b=W/1b7jwmDdGbn2qEghZBtg8t7VHQ6lSPvoAqtYXK8sOX2JPPJT7pYBUx0r6WM6RfO
+ YCHqBbOhRs3xlmH7bJOd5Mo8AJxWi4wf59MiIcPrgfkdAI3phxfIuUl0PthyqMOBjG
+ E6I/43MosUlMxQ2qvHlCc/LM6q3cWvC5Q4XpsvmjS2UIF7sdLJqitIkRzJuNxFAxzw
+ dSAfaB1CtswVVEuWACmoDNOeW3OC9S/eThRvRoXDCOetiPymaO/Mh+4+6CdgOiAshV
+ UFUuCtZu7LX+WYiwbwxqnr86OnMQ1FQMh9OpZzjebwOMkbf7EGLnxn6mY2NXFP1Qct
+ wQrpViw7VsqXg==
+Message-ID: <sashiko-outbox-258596@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 9/9] drm/i915/display: remove ifdef I915
+Subject: Re: [PATCH 1/9] drm/xe: Enable unclaimed register detection on xe
+ for pre-LNL
 To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <580238e764b1eb864c8277b0a874dc82ad26582a.1796814624.git.jani.nikula@intel.com>
+In-Reply-To: <bb0cd8cbebfeecd6cc3f6db132e14925b4aa917b.1796814624.git.jani.nikula@intel.com>
 References: <cover.1796814624.git.jani.nikula@intel.com>
- <580238e764b1eb864c8277b0a874dc82ad26582a.1796814624.git.jani.nikula@intel.com>
+ <bb0cd8cbebfeecd6cc3f6db132e14925b4aa917b.1796814624.git.jani.nikula@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:35:42 +0000
+Date: Wed, 09 Dec 2026 11:35:41 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,84 +61,84 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/i915/display: RT sleeping spinlock in
-  intel_vblank_section_enter()
-- [Medium] drm/i915/display: unneeded mmio.lock in
-  intel_vblank_section_enter()
+- [Medium] drm/xe: intel_de_init() enables unclaimed MMIO detection on
+  Battlemage (14.01)
+- [Medium] drm/xe: missing display MMIO suspend/resume hooks with
+  unclaimed MMIO enabled
+- [Low] drm/i915/de: intel_de_arm_unclaimed_mmio_detection() hardcodes
+  i915.mmio_debug
 --
 
-commit 9a641090902fe4d2bf00fada4f059885ed0b4b48
-Author: Jani Nikula <jani.nikula@intel.com>
+commit 526cd80a2a05d299a6a2ef69ab1b5ba81358c5ca
+Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 
-drm/i915/display: remove ifdef I915
+drm/xe: Enable unclaimed register detection on xe for pre-LNL
 
-This commit removes the -DI915 build flag along with all #ifdef I915
-conditionals and their !I915 fallback stubs across the display code now that
-it is built into the intel-display.ko module.
+This commit switches xe from i9xx_mmio_funcs to tgl_mmio_funcs in
+intel_de_init() for platforms with display version below 20, enabling
+unclaimed MMIO register detection on pre-LNL hardware.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_vblank.c b/drivers/gpu/dr=
-m/i915/display/intel_vblank.c
-> index 114ff43381b53..4a994396de4cf 100644
-> --- a/drivers/gpu/drm/i915/display/intel_vblank.c
-> +++ b/drivers/gpu/drm/i915/display/intel_vblank.c
-> @@ -286,7 +286,6 @@ static int __intel_get_crtc_scanline(struct intel_crt=
-c *crtc)
->   * all register accesses to the same cacheline to be serialized,
->   * otherwise they may hang.
->   */
-> -#ifdef I915
->  static void intel_vblank_section_enter(struct intel_display *display)
->  	__acquires(display->mmio.lock)
->  {
-> @@ -298,15 +297,6 @@ static void intel_vblank_section_exit(struct intel_d=
-isplay *display)
->  {
->  	spin_unlock(&display->mmio.lock);
->  }
-> -#else
-> -static void intel_vblank_section_enter(struct intel_display *display)
-> -{
-> -}
-> -
-> -static void intel_vblank_section_exit(struct intel_display *display)
-> -{
-> -}
-> -#endif
-
-[Severity: High]
-Can removing #ifdef I915 cause sleeping in atomic context on Xe under
-CONFIG_PREEMPT_RT by acquiring display->mmio.lock with hard IRQs disabled?
-
-Unlike DRM_I915, DRM_INTEL_DISPLAY and DRM_XE do not depend on !PREEMPT_RT.
-display->mmio.lock is a regular spinlock_t (sleeping under PREEMPT_RT),
-while i915_get_crtc_scanoutpos() and intel_get_crtc_scanline() disable hard
-IRQs with local_irq_save() right before calling intel_vblank_section_enter(=
-).
-
-Every vblank timestamp query or scanline readout on Xe with CONFIG_PREEMPT_=
-RT
-will hit a sleeping-in-atomic-context splat and can schedule or deadlock
-under contention.  Gating the locking on platforms that actually require MM=
-IO
-lock serialization would avoid this regression.
+> diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i9=
+15/display/intel_de.c
+> index ed91e70fdabb1..9fec9229c9aea 100644
+> --- a/drivers/gpu/drm/i915/display/intel_de.c
+> +++ b/drivers/gpu/drm/i915/display/intel_de.c
+> @@ -632,7 +632,7 @@ void intel_de_init(struct intel_display *display)
+>  		else if (DISPLAY_VER(display) >=3D 20)
+>  			display->mmio.funcs =3D &lnl_mmio_funcs;
+>  		else
+> -			display->mmio.funcs =3D &i9xx_mmio_funcs;
+> +			display->mmio.funcs =3D &tgl_mmio_funcs;
+>  	}
+> =20
+>  	if (display->mmio.funcs->check_for_unclaimed_mmio)
 
 [Severity: Medium]
-Does unconditionally taking display->mmio.lock in
-intel_vblank_section_enter() introduce unnecessary cross-pipe stalls on Xe?
+Does this fallback also enable unclaimed MMIO detection on Battlemage?
 
-Platforms with DISPLAY_VER >=3D 12 (all Xe platforms) never use
-display->mmio.lock for MMIO serialization in intel_de.c.  Inside this
-device-wide lock, __intel_get_crtc_scanline() can busy-wait for up to 100
-udelay(1) iterations when HAS_DDI(display) is true and PIPEDSL reads 0.
+Battlemage (xe2_hpd_display in gmdid_display_map[]) reports display version
+14.01, so DISPLAY_VER(display) < 20 matches it.  Because Battlemage is only
+supported by xe, it has not run unclaimed MMIO detection on i915.
 
-On multi-display Xe setups, holding display->mmio.lock across that wait can
-stall concurrent pipes past the 100 us VBLANK_EVASION_TIME_US budget during
-vblank evasion, in addition to adding lock contention on every vblank IRQ a=
-nd
-MMIO atomic commit.
+If Battlemage has latent unclaimed display accesses on xe, this will emit
+drm_WARN splats or latch mmio_debug_oneshot and triple display MMIO reads.
+Consider excluding display->platform.battlemage (or DISPLAY_VERx100(display)
+=3D=3D 1401) unless enabling it here is intentional.
+
+[Severity: Medium]
+Should xe also wire up intel_display_driver_mmio_resume_early() and
+intel_display_driver_mmio_suspend_late() when enabling tgl_mmio_funcs?
+
+Unlike i915, xe_display_pm_resume_early(),
+xe_display_pm_runtime_resume_early(), and
+xe_display_pm_runtime_suspend_late() never call these helpers.  If firmware
+leaves FPGA_DBG_RM_NOCLAIM set across suspend or D3cold, nothing clears it.
+
+With mmio_debug =3D=3D 0, the post-resume modeset in intel_atomic_commit_ta=
+il()
+trips intel_de_arm_unclaimed_mmio_detection(), disables unclaimed_mmio_chec=
+k,
+and latches mmio_debug_oneshot =3D true.
+
+Because check_unclaimed_mmio_post() only clears mmio_debug_oneshot on a
+later unclaimed access, a clean driver keeps it latched for the rest of
+uptime, adding two FPGA_DBG reads around every intel_de_read() and
+intel_de_write().  Unclaimed accesses before runtime suspend are also misse=
+d.
+
+[Severity: Low]
+Can intel_de_arm_unclaimed_mmio_detection() avoid hardcoding
+i915.mmio_debug=3D1 now that it is reachable on xe?
+
+When display->params.mmio_debug is 0 and an unclaimed access is detected, it
+logs "Please use i915.mmio_debug=3D1 for more information.", which does not=
+hing
+on xe (where the parameter is xe.mmio_debug=3D1).  Formatting the driver na=
+me
+via display->drm->driver->name would point users to the right parameter.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796814624.gi=
-t.jani.nikula@intel.com?part=3D9
+t.jani.nikula@intel.com?part=3D1
