@@ -2,37 +2,36 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83ED860A380F
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B79360A381B
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=f6j3D0/p
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dPpqCl0B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DA51711249E;
-	Wed,  9 Dec 2026 16:51:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E761D11248A;
+	Wed,  9 Dec 2026 16:51:10 +0000 (UTC)
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
  [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3DC29112486
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:51:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A63A1112496
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:51:03 +0000 (UTC)
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi
  [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id AFACF5B2;
- Wed,  9 Dec 2026 17:48:14 +0100 (CET)
+ by perceval.ideasonboard.com (Postfix) with ESMTPSA id 667E615CD;
+ Wed,  9 Dec 2026 17:48:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1796834895;
- bh=ci5x114IRi8QEiocpWsEhcARvEwPR5Rvg4w9Pr+Y81Y=;
+ s=mail; t=1796834898;
+ bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=f6j3D0/p4uUNGFyB6VDoUA0sK4kSQCFURVGXOPZqSXjyC2Xv8CBj/8mGY55aA36EW
- PHk85x7TwO8ysVSbOEy8dphrQei4GZxElS1bGu9mgSi8rqt93y8ARItWLLvk4fHwBu
- XVB0UYZVcsalQ80H5O4mJmHUGiyPwVqJYRuW6Rqw=
+ b=dPpqCl0Bs/yLec4bnRYldCQmsONMh2lGldzSkI8GrNMVjDSDTpgqXFCDCqSVukDcn
+ nbps9rJsw6DIZJ/rw/JvYR5LwqidkKvTd+f70aE1cjljCRFmjaf6OseRoG+r+jL6eb
+ CA71SZYT47qjxB9EB9vudkU5OOrc8BzmGhIFmeiQ=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:25 +0200
-Subject: [PATCH v6 02/12] drm/tidss: oldi: Skip the bridge lookup for a
- secondary OLDI TX
+Date: Wed, 09 Dec 2026 18:50:27 +0200
+Subject: [PATCH v6 04/12] drm/tidss: oldi: Use of_drm_get_bridge_by_endpoint()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-2-191e4892223a@ideasonboard.com>
+Message-Id: <20261209-beagley-ai-display-v6-4-191e4892223a@ideasonboard.com>
 References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -51,21 +50,21 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2632;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2276;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=ci5x114IRi8QEiocpWsEhcARvEwPR5Rvg4w9Pr+Y81Y=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbr7iJJVMTiOKrHrEI4a1lUgicsbXezNqBQr
- 5napj5+Y3SJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG6wAKCRD6PaqMvJYe
- 9c74D/0bFR5JIK2d/RHQnrJp9Z+8/J98tAIX2Lx+/+fZXhmzrscJFcYOYnf8lVuTkIMT3+aKg5t
- Gg7vlUOMkargYYX8leGmJMMUXH7BS9LQYDuSC6ccWVBVNVosmq+4Sb4RQvxbWpFedS3rbuZS6la
- Tt8rCjOr+e9DvO2ajBVUJhGL1Al/q0tOR4GN2W+1fTniaPu4vXwyQPmVniAeuM5IIClCDIg3SMn
- 3miEDuKY7sgfbJsmA9f8Z0Y2J86YphjC4aia5I07Uqxm8z+1xxHtKPyBjPFkK/Fg/trPoYCkjx2
- viO9cb7nXI9sUT0yTELrgPuG5Yx7puxQISyd7xhGTR2ljusnhc9wlDyQYlibF1D2ZSWLKqGcN6f
- 9Qea8ugYFMwvOB05nPZZZ7QXmTShY2IxlCHr+mhLFerx8z1DW1TlXSrUiPB4gqmQVts3q9RQZ8y
- ED2fPsbiOVHieDJdvavmEq6SkP4x9PbFg4kAs4CbBtSVMGtuptZCnEmKsjlXYiqFVYoiYxkkKjV
- 5RXaX3sMuWl/099rj8njwpxY+Sd1iY3DZIVoFm6ZH0Q+0ZsEqiKOkmnuyPnlC6G3W2daJMzk8Sj
- 76tvkrsSAjkDgR+21WcAB3KBO3DIv47vEXpiLyUbmKit5seuqJXExXE7pwro73+9O96uN6v/imn
- uUw9aOVaSzPZi6w==
+ bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbs/hSxe2eoHu7E1qyZTNwmaCkGLzUqVORce
+ t9Bf24rwWyJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7AAKCRD6PaqMvJYe
+ 9Y1YD/43uVZzqVZnMHfosYGvJB8s7cU4+fqmBC1Ge9aPMUWv+fk/Wuxi6+7C0nybj/81CY1KvHE
+ wbchPjumOnc9r2ioXNQiM49+ZDNeYehu1BP9pfVVBhKcnrlnbXEH0x7tbCf/n928GTbrBB017xd
+ VPVfW8+KFfBSAIe0pfwT2jtiimN0uyRYNJ6L1z8ZB4QbVpPa0mJ18URHLL0ahP7uvKvd8rD9GZn
+ QAHudKYz7a12W1jV+kX7UCHe/zYBrdUyGsddmUyn7NINloJYmkq4v2xxr+b/Bi1XMPNAPVUZel/
+ ASmP10cjb0Tc2++In0EHNo0EUfGM/pCri1aua/K9oTT/FP6CGg4FDlCegXl5gkBjSjkMjWGu/mn
+ JU+uxarnN4vXbo2FSOI5F/5Hentx5BGpJYnVPJyz537Bik+AlMCVV9aZcSSQEsqNXjKuNBOTS00
+ U5f/FuUgGt/GGkNj1srUx9sagxf9YL/Iqt/xYBnJqJAEA/3K7qrHYjno5W/YfDgZJSH9W9mTXJZ
+ Zxzr+MknmJttikjKwLHnpXfhrMuaofHP9LZnHDa47DeLyFIZ9R4A/8ByI0GRDrMSkjMq4Zaa1Ci
+ gzPADhduiw69kGlGO3xPbcPRF1Lv1U+jwofUVYJ7nONjwSs4kVNQLCpGaeyTZhzNCzMPZgIJn11
+ agW3iqlfhAd101Q==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -87,81 +86,70 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tidss_oldi_init_one() looks up the next bridge at the beginning of the
-function. It does that also for the secondary OLDI TX, which is not
-necessary as the result is just discarded.
+devm_drm_of_get_bridge() is deprecated in favor of
+of_drm_get_bridge_by_endpoint().
 
-Move the bridge lookup to happen after checking out the oldi mode, so
-that the look up is only done for the primary OLDI TX.
-
-This also makes the upcoming change to of_drm_get_bridge_by_endpoint()
-a bit cleaner.
+Use of_drm_get_bridge_by_endpoint() and store the next bridge in the
+bridge->next_bridge field instead of OLDI's own tidss_oldi->next_bridge.
+The DRM core puts the bridge->next_bridge reference automatically at
+remove time.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 42 +++++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f767b0c115ac..bcadf9d124fc 100644
+index 2952774f30ba..f5af745d5de8 100644
 --- a/drivers/gpu/drm/tidss/tidss_oldi.c
 +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -507,27 +507,6 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	if (ret)
- 		return ret;
+@@ -25,7 +25,6 @@ struct tidss_oldi {
+ 	struct device		*dev;
  
--	/*
--	 * Now that it's confirmed that OLDI is connected with DSS,
--	 * let's continue getting the OLDI sinks ahead and other OLDI
--	 * properties.
--	 */
--	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
--					OLDI_OUTPUT_PORT, 0);
--	if (IS_ERR(bridge)) {
--		/*
--		 * Either there was no OLDI sink in the devicetree, or
--		 * the OLDI sink has not been added yet. In any case,
--		 * return.
--		 * We don't want to have an OLDI node connected to DSS
--		 * but not to any sink.
--		 */
--		ret = dev_err_probe(tidss->dev, PTR_ERR(bridge),
--				    "no panel/bridge for OLDI%u.\n",
--				    oldi_instance);
--		return ret;
--	}
--
- 	link_type = get_oldi_mode(oldi_tx, &companion_instance);
- 	if (link_type == OLDI_MODE_UNSUPPORTED) {
- 		ret = dev_err_probe(tidss->dev, -EINVAL,
-@@ -567,6 +546,27 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 		return 0;
+ 	struct drm_bridge	bridge;
+-	struct drm_bridge	*next_bridge;
+ 
+ 	enum tidss_oldi_link_type link_type;
+ 	const struct oldi_bus_format *bus_format;
+@@ -71,7 +70,7 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
+ 		return -EINVAL;
  	}
  
-+	/*
-+	 * Now that it's confirmed that OLDI is connected with DSS,
-+	 * let's continue getting the OLDI sinks ahead and other OLDI
-+	 * properties.
-+	 */
-+	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
-+					OLDI_OUTPUT_PORT, 0);
-+	if (IS_ERR(bridge)) {
-+		/*
-+		 * Either there was no OLDI sink in the devicetree, or
-+		 * the OLDI sink has not been added yet. In any case,
-+		 * return.
-+		 * We don't want to have an OLDI node connected to DSS
-+		 * but not to any sink.
-+		 */
-+		ret = dev_err_probe(tidss->dev, PTR_ERR(bridge),
-+				    "no panel/bridge for OLDI%u.\n",
-+				    oldi_instance);
-+		return ret;
-+	}
-+
+-	return drm_bridge_attach(encoder, oldi->next_bridge, bridge, flags);
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
+ }
+ 
+ static int
+@@ -544,8 +543,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	 * let's continue getting the OLDI sinks ahead and other OLDI
+ 	 * properties.
+ 	 */
+-	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
+-					OLDI_OUTPUT_PORT, 0);
++	bridge = of_drm_get_bridge_by_endpoint(oldi_tx, OLDI_OUTPUT_PORT, 0);
+ 	if (IS_ERR(bridge)) {
+ 		/*
+ 		 * Either there was no OLDI sink in the devicetree, or
+@@ -563,16 +561,16 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
  	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
  				     &tidss_oldi_bridge_funcs);
  	if (IS_ERR(oldi)) {
+-		ret = PTR_ERR(oldi);
+-		return ret;
++		drm_bridge_put(bridge);
++		return PTR_ERR(oldi);
+ 	}
+ 
++	oldi->bridge.next_bridge = bridge;
+ 	oldi->parent_vp = parent_vp;
+ 	oldi->oldi_instance = oldi_instance;
+ 	oldi->companion_instance = companion_instance;
+ 	oldi->link_type = link_type;
+ 	oldi->dev = tidss->dev;
+-	oldi->next_bridge = bridge;
+ 
+ 	/*
+ 	 * Only the primary OLDI needs to reference the io-ctrl system
 
 -- 
 2.53.0
