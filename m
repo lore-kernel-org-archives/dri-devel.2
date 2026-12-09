@@ -2,60 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C58F606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 08:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662EF606A330
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 09:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bkWGMQRN
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=D8nCXF+4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3B63B112079;
-	Wed,  9 Dec 2026 08:38:35 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BA19E10E4EF;
- Wed,  9 Dec 2026 08:38:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796805499; x=1828341499;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=s43gVCLfGL7h1fLw9v3l/SjviNe62JhsmAxN2YOM5QY=;
- b=bkWGMQRNaJpZZNUM4XpqdOiDHfsf9FL3qYWoen8ZZKBemyQyxvM4X7Sh
- UmREkt8kmPkKP58M81ugZ2Ck0w71SmdVu/wKOwlefUR2NdFIeEr8PHwJq
- 2mBCSFpA+Wy+fyqlJp7pDJzOx/ttvPEBZSf9xMSRM7e4NV3nPX/hCUWJ4
- nULskxUVl8+JrLz4IpMOG1fi7ikGRPnTFBRVDE8svOHF4F/uDFZkQB9YN
- eEVHCWrkI8+0y9mys3Jt6rQR6twH5W7sWM2bFsAXRBR4AupGQGRfrWH4E
- M90DQp/13h3XZfsbyHP5+3PpK2xOmym0YV5SfaX9I98e0LuoI3gpo/s2e g==;
-X-CSE-ConnectionGUID: GgR2YCC+THuFTsI2hYwbxA==
-X-CSE-MsgGUID: BWMQMVEDRdGO6u2tX+/ZMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5786152"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5786152"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:38:19 -0800
-X-CSE-ConnectionGUID: SHJu+UcKSiar5POemhgiGw==
-X-CSE-MsgGUID: wudlZid0RkWmkfBkv5SU3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15311167"
-Received: from varungup-desk.iind.intel.com ([10.190.238.71])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:38:17 -0800
-From: Arvind Yadav <arvind.yadav@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: matthew.brost@intel.com, himal.prasad.ghimiray@intel.com,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
- tejas.upadhyay@intel.com
-Subject: [PATCH v2 2/3] drm/xe/svm: Fix VMA use-after-free during AUTORESET
-Date: Wed,  9 Dec 2026 14:07:54 +0530
-Message-ID: <20261209083755.3298600-3-arvind.yadav@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209083755.3298600-1-arvind.yadav@intel.com>
-References: <20261209083755.3298600-1-arvind.yadav@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id BCBD0112075;
+	Wed,  9 Dec 2026 09:05:38 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013035.outbound.protection.outlook.com
+ [40.107.201.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5364A10E664;
+ Wed,  9 Dec 2026 09:05:32 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yjBbeJ2caw3deu+OmBWMfIZdgV5g1EEZXVWG30luS1RRImy7ehNAQcU+8V9M5svHUTFq+QsaP3x7o2I7/o1X/dL1q3+EgsmFgZ9ZWo2yg6TafzBaQSX7Hk1xxWCrCrpMUez/NYUETTUy7pzHoT0kY9zjLqr+VaWY3VE/IKOwkZiKMkHAbh9fN3fSt3te/oCia5U0hhzSI61s0LKNYpSi2upKSLsGhJL7b7P5Ks4fm2uTm+BaeaypAU7SR4bx5PhKs/hakQ3DYoNX2GUPFkeuezOLNKXin6RITgmk2Zoei7fFhdLWH4lJ6OXvrrzBamV5obDIf5XMHY+RtI5jPAG53Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0ab6naadn3/aYWulBCc5SjTRzmGKeVR7DgTYrNz+uy4=;
+ b=dL09XWjyCsc60PJTPNmg3H/t5v9gjU+zOk0AVxO9bVTh7OD5bC9lIgJi3MQtQFJUVcUHdNE9r1qhBUPQCgUphw0sTWs6I9k8qQNntANxbnqzHZGoKPoC+sU8D/ll65TBed//44CLAf/lrt1UGXA4cwRKBeUz07v1fe3cnof3UY6dtUktK1iH6AElyk5tTp05ter4QFNHQ9OzlGjN2ZfL6LpFZxkjD31AiiGDOScsjefwLkSpvtwx9YrzEXnmBm32OtYtdairwljHu6YcZ9nlLJOdNUtblwLIRBBck2JMTJpOiL0X1kcr7mtGinomQ/Nep3OWENf0q/zZQAxjg6wWTQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0ab6naadn3/aYWulBCc5SjTRzmGKeVR7DgTYrNz+uy4=;
+ b=D8nCXF+4s5JxnJGbfmJbowltTM9MAe11p54cyDDfg0oxq6jvVnaWp3ESTIMwfE2PdgxWIxkQnNeFypiNvPfjse5aw2Q6Y5N030Y8fOZhjPoqt4eSOLal7EBX96CLcHm55TmOD3bwP8LuhmR1yZiW42PRsmafJYFBS/Umj7Yog+M=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SN7PR12MB8435.namprd12.prod.outlook.com (2603:10b6:806:2e2::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 09:05:24 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 09:05:23 +0000
+Message-ID: <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
+Date: Wed, 9 Dec 2026 10:05:17 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ David Airlie <airlied@gmail.com>,
+ Mika Kuoppala <mika.kuoppala@linux.intel.com>,
+ intel-xe@lists.freedesktop.org, matthew.brost@intel.com,
+ thomas.hellstrom@linux.intel.com, gustavo.sousa@intel.com,
+ jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
+ rodrigo.vivi@intel.com, andrzej.hajda@intel.com, matthew.auld@intel.com,
+ maciej.patelczyk@intel.com, gwan-gyeong.mun@intel.com,
+ michal.wajdeczko@intel.com, dri-devel@lists.freedesktop.org,
+ Simona Vetter <simona@ffwll.ch>,
+ Dominik Grzegorzek <dominik.grzegorzek@intel.com>
+References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
+ <20261109135549.4128280-15-mika.kuoppala@linux.intel.com>
+ <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
+ <179490363459.14567.17741084775869143840@jlahtine-mobl>
+ <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
+ <axgqFgwcrnPY1wmI@phenom.ffwll.local>
+ <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
+ <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0092.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cb::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SN7PR12MB8435:EE_
+X-MS-Office365-Filtering-Correlation-Id: 606d285b-f05f-4cb3-c451-08df55d38ebd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|23010399003|366016|376014|1800799024|4143699003|11063799006|261021121427099003|261009223027099003|3023799007|22082099003|18002099003|261102123227099003|56012099006|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: tj6j/enUOhLr2yHMkil1WPD2O/kAv3qQhUDghyRTxBbbi1ARnhnbB0wjT1JQVTF3MAFmipQlAqlie0jXJmzbI4xTebIHkxxnfRe44XDhPFcCt5X9etNw2cVTDZCm+7HquU8HOB85yUC4X++2mmfs9qPABEOdPxus6t9lytjxGuBgFDcWmteRzR5k65AzV1VVv+FzLvUYbGXlBairwn4gJp2a/xH19d4GP4jKiWtQSLvrjuAaWRdJ10pp2SVbeQuMyEouFu3HA5dhC3cmqPcVAD0MBjBkkvOGmyf/QZmmaJ6NzPmZW6o0BJ8U0rOGmHdimLqUmcTtzUf5QNgbea2WPngbtiwM1Q6FwORUaqWVua46ZtdTqKH4J6ZfT3o2KhlrvIkkhY1mw8OIywctB7M7CyYAxtti8HkqpZ3hrf6WZsgGeEHbbEm6IAKaH9LMsx0DWcZPfAZ8ppnH7ROVoyjA7aNcEf0xS6KtDGzOTdO1TPiAbRYfMRKxBEzH9IP1IMvSAyDq4HAz/TkT+G0RMSDJNWSTgrYmfSil9fD2gr8U38TPQAjL1GTu8ojuL0/CP1By08/bSam3aJ8rR8QQMa/wZcWXCx1FC2my1Z9Ow6EEmgfTsRo0Amji6Uk/gN2KF4YN
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(261021121427099003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d0xGeDJVRmdCU0VrWUtOTXlQcDBrN3I3QXBRcHNUKzE0eUNTY1pva0l5QXdR?=
+ =?utf-8?B?Tld3MW1pK09ONWJ1RnBqQlAraURJOFlDT0xnaDVhZ055NXNnVTAyenFBYnVv?=
+ =?utf-8?B?MTRiUmsrc0dMTEdBY1daNllXNlBKWkJoY1NiL1ExV09WRHFZOUVIczhWVit0?=
+ =?utf-8?B?eXhMOUZXWUlPaHh6QzdqN2x4eUl4V3FtR0UvZFpTTCthbEJ5cWFPa3RyOUlw?=
+ =?utf-8?B?QUdQSUVGMTJUbEEvUnRvelNvNzFUNDJvZkZ6M0ZQN2VpTStuYnJnVmcwbE0x?=
+ =?utf-8?B?Vm9YNnpCQ09vM1JMMVZMVjExaldBdHp6ZnhkaVZDMFdhKzlQZi9KWTNrN0l6?=
+ =?utf-8?B?Q1hObW1hWUNkRHZWZ1A5ZFZyMXJHcnQvdVVpd3YrYWNha0dtUnNoK29nMWdj?=
+ =?utf-8?B?VjluQUs2R0Nma2dXVVRCWWpwcHBvQld2MDNSK3pscDlaYXZHUjAxV0NFUTcv?=
+ =?utf-8?B?ekZFR09KRkZ2Q2dKd1NoTGtSNG9uYUhlUGtxUkZ1a3hYaUJnWVF2RUJTMXkv?=
+ =?utf-8?B?RU9FOG14OW9Ha1orWFRZdXFnUzhUOUovYlUzV2xtQ3ljSzJZYTYzVEEvSTdE?=
+ =?utf-8?B?UVB3U1YwSXFEak1LMVVzdmZqT1ZRZk1CaS9heWgvNjNwb0FhNm9PQXJjMk5J?=
+ =?utf-8?B?OGNDVklObWhIeHVVTFhONkZtMG5JWEVzQ3FUNER5amFZQjlWVVRVa29ZRk5G?=
+ =?utf-8?B?QTVpemxaRVRjancvWGlCVmVMWXl4RWpSLzZuaVFpckJBVW1LMjdUOU0yRjZn?=
+ =?utf-8?B?VzlubmFLODNrclo4M0M0ZVQ0cGhTdnh6Z2haa0p6Sm05MlJGU1hRTWJIV2pR?=
+ =?utf-8?B?OFFxL1NmR1RYOENjcDZTWDQ0bnBMeVFjcXBQZStXakxneE9KcVRRSmxSQUpU?=
+ =?utf-8?B?eFhCQ2xYZk5TajF1YTFNUTRoM09kYlNrUFpxa2NRK0FyUnhzT0xvMFdZM2FP?=
+ =?utf-8?B?K2h3V2tFWGFJMmY3dEw5eTJWcWgxMllLNDJKbm8vcllVM3J6VnZxcVVPSHFl?=
+ =?utf-8?B?UmF0dmFia21zYzlDaEZlNklwZFRzOUNDWGVxS1FTWndOcnFuUEhIY3hQd09T?=
+ =?utf-8?B?ZnhrNVB4MzIweVdVcFBpdHdsdXJjODZUK0Nwb1FDSm5JLzdUZDVaVDJWd3Aw?=
+ =?utf-8?B?OG8wUmxxSnU1YUdSd2dpeHBXQmVsTkRoczBNTngrd1hRSmltaFRnWXFLZUpK?=
+ =?utf-8?B?MHRNeHpiNlFIVnhYU09vZUowUjF2WGFhNDdSSE8yeVB4UkgwZml0alRURWJC?=
+ =?utf-8?B?OGdUNUkvb2c3WCtyZGhKL0Q5dGxySEc4am9hS0pkZUJuSE4wc0d2UmgyelNI?=
+ =?utf-8?B?UTg2Y0xGb0ptRlI2ZTVxNlorRGFhWlZZVXJVdnVWMllLckFzSXpPUC93elRU?=
+ =?utf-8?B?eXE2UUFxZmp0NDF4elpYRG5HbkdpblRZLzJlVE0vUkh0RkVieTF2K3pKdjl6?=
+ =?utf-8?B?a2R1TXR5c1NpeDJWUldzRkNiUVEwSEVFMDRZd2t3VnhnaEoySTZWWm9COWpL?=
+ =?utf-8?B?dnhRK0doeCt0dDNEUXBiYzlSdVR5Yy92R2NZQ094bER2SmVTWHBiMFZUcm1n?=
+ =?utf-8?B?Vk44TU1TRkh5TXAvMWZ4eTJFRXZqSVh0enNKOUUzRU5NbGFuajFaRHI3VGFj?=
+ =?utf-8?B?ODhXZUxhTTdrdjhOVDNGVlVOUjFPdFRCSFJTZ2lVYml3dXBtN0l1bk9PRGhL?=
+ =?utf-8?B?WGF4QjdIbE9yQWJBOUxid0hyQnBGekE0Tk1kWDFiT0Y2L1ZDU2lBdGJ0aFpt?=
+ =?utf-8?B?dTQyWTIrK0hxTmZod3RQZkxjUWdYTGE5RG1BSkZPenBlZkVXMXZHSEtkMitq?=
+ =?utf-8?B?aHlGVVhPOUcwdWk4enYreCt6dXc2S1ltUUpnMzBoQjlhOEdyRkJYUVU3ODFZ?=
+ =?utf-8?B?RmRtWWFKZUpXa0E3d2JNbEpNZjVJQVdZY3dKekZvMy9hczBKMGozZDRkSDcy?=
+ =?utf-8?B?RS96RVVrWlN6OG16ZDEyOXdRcFBYQ29DUGNYUlg2QXFJN2hVMFdoMXZFVE9z?=
+ =?utf-8?B?Wi9rdmJCTjZKV3hKMXg2aE5vcG1qTHNacU5WQzg3dm82VDZvQmZ2RjVyamdj?=
+ =?utf-8?B?bEZoOU4zZ1ovbUpSR2FtUlZ0U0thdUwxWGJXWUFoVEhTSVJWNUFSK1Flengr?=
+ =?utf-8?B?Qnc3Q05NeU1HajRZWWJrUjRZdDJaS2E2ZU5LVVBReFdIaFJQekJSSHBmMzl2?=
+ =?utf-8?B?SHBZTUo3eTdZeHJSOEFjUkxXbzI5QklJdzZySU4xVTZvbUMzVFZNVGUzc3BD?=
+ =?utf-8?B?QzVPdU9YNUg2MmdTOFp6MjQ4aTJaQlEzTDVwRFZvdDFnWXgvVC95OTVmQkY1?=
+ =?utf-8?Q?JAu1Bz3JlM5mfa4Xcc?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 606d285b-f05f-4cb3-c451-08df55d38ebd
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:05:23.4894 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UMZL+/LLbiiTM8xS9MsZcPuRKMbWizV+tCgNpQgwUKvwq2lvgRP8Va3k5rQ68Ndf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8435
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,429 +147,68 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fault service and SVM garbage collection both hold vm->lock for read.
-AUTORESET can replace and free a VMA while a fault worker still uses
-it, causing a use-after-free in __xe_svm_handle_pagefault().
+On 12/8/26 17:37, David Hildenbrand (Arm) wrote:
+> On 12/8/26 17:28, Christian König wrote:
+>> On 12/8/26 17:02, Simona Vetter wrote:
+>>> On Mon, Nov 30, 2026 at 03:26:53PM +0100, Christian König wrote:
+>> ...
+>>>>
+>>>> Yes, I agree as well.
+>>>>
+>>>> The core point is that David Hildebrand just recently restricted the
+>>>> vm_ops->access() rules which also results in more ttm_bo_access()
+>>>> restrictions.
+>>>>
+>>>> The problem is now when you access the buffers from the GPU point of
+>>>> view and using the HW/driver specific security rules instead then you
+>>>> are bypassing all those SW checks again.
+>>>>
+>>>> I clearly see the use case as well why you want to do that, I'm just not
+>>>> sure if core memory management people will also agree.
+>>>>
+>>>> Adding David Hildebrand to comment.
+>>>
+>>> Since it took me a while to dig out what exact discussion this is
+>>> referencing, here's the link:
+>>>
+>>> https://lore.kernel.org/all/20261112-access_shite-v1-5-988a5c470db2@kernel.org/
+>>>
+>>> I haven't dug into the entire thing entirely, but I think as long as
+>>> drivers use the core remote-access helpers we should be fine, no matter
+>>> how/what core-mm changes with the exact access rules. But alternatively
+>>> just resolving the userptr range to the userspace address and letting the
+>>> debugger do the access directly (with a syscall or proc files or whatever)
+>>> should be equivalent.
+>>
+>> The problem I see is what David has fixed is that the core helpers now uses the restrictions from the VMA and not the ones the device sees.
+>>
+>> So for example it can happen that the debugger interface sees something read-only but the device can write to it.
+> 
+> Yeah, but that's usually a setup error.
 
-SVM prefetch can also retain VMA pointers after xe_vm_bind_ioctl()
-downgrades vm->lock, allowing GC to replace those VMAs.
+Unfortunately not, for an acceleration/GPU debugger some of those are actually a perfectly valid use case.
 
-Hold VMA references during fault handling and SVM prefetch. Keep the
-fault reference until error tracing is complete.
+For example shaders and IBs are often made read-only by the application after compiling is done to catch accidentally modifying them. But debuggers still want to poke break points into them.
 
-Replace AUTORESET VMAs instead of changing their attributes in place.
-Under the GC mutex, check that the fault VMA is still current before
-acquiring an SVM range. If it was replaced, look it up again and
-repeat the permission and memory placement checks.
+The same is true for fence, end of pipe events etc... those are read only by the application and written by the HW, but a debugger want to circumvent that to make it look like the HW has finished some processing for example.
 
-The VMA lifetime race was reported as:
+> If your process does not have permissions to write, then the debugger through
+> your process does not have permission to write.
+> 
+> I'm hoping we won't have to hack around that.
 
-  BUG: KASAN: slab-use-after-free in __xe_svm_handle_pagefault+0x297/0x1460 [xe]
-  Read of size 8 at addr ffff88813f879b70 by task kworker/u65:3/3115
-  Workqueue: xe_page_fault_work_queue xe_pagefault_queue_work [xe]
+Agree completely.
 
-Fixes: 941bcc1a4bbf ("drm/xe: Fine grained page fault locking")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Suggested-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
----
- drivers/gpu/drm/xe/xe_pagefault.c |  5 +-
- drivers/gpu/drm/xe/xe_svm.c       | 94 +++++++++++++++++--------------
- drivers/gpu/drm/xe/xe_svm.h       |  4 +-
- drivers/gpu/drm/xe/xe_vm.c        | 76 +++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_vm.h        |  2 +
- drivers/gpu/drm/xe/xe_vm_types.h  | 11 +++-
- 6 files changed, 139 insertions(+), 53 deletions(-)
+We already have uAPI like pidfd_getfd()/mmap() which can be used by a debugger to avoid read-only restrictions applications made to a VMA in a clean and secure way.
 
-diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index fdc20ddfac27..5597f1ca47b9 100644
---- a/drivers/gpu/drm/xe/xe_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -308,7 +308,7 @@ static int xe_pagefault_service(struct xe_pagefault *pf)
- 		goto unlock_vm;
- 	}
- 
--	vma = xe_vm_find_vma_by_addr(vm, xe_pagefault_addr(pf));
-+	vma = xe_vm_get_vma_by_addr(vm, xe_pagefault_addr(pf));
- 	if (!vma) {
- 		err = -EINVAL;
- 		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_VMA_NOT_FOUND);
-@@ -325,7 +325,7 @@ static int xe_pagefault_service(struct xe_pagefault *pf)
- 	atomic = xe_pagefault_access_is_atomic(pf->consumer.access_type);
- 
- 	if (xe_vma_is_cpu_addr_mirror(vma))
--		err = xe_svm_handle_pagefault(vm, vma, pf, gt,
-+		err = xe_svm_handle_pagefault(vm, &vma, pf, gt,
- 					      xe_pagefault_addr(pf), atomic);
- 	else
- 		err = xe_pagefault_handle_vma(gt, vma, pf, atomic);
-@@ -336,6 +336,7 @@ static int xe_pagefault_service(struct xe_pagefault *pf)
- 					xe_pagefault_addr(pf),
- 					xe_pagefault_get_error(pf), err);
- 
-+	xe_vma_put(vma);
- 	up_read(&vm->lock);
- 	xe_vm_put(vm);
- 
-diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index bc6902b5bf57..ca06c692b922 100644
---- a/drivers/gpu/drm/xe/xe_svm.c
-+++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -342,20 +342,6 @@ static int __xe_svm_garbage_collector(struct xe_vm *vm,
- 	return 0;
- }
- 
--static void xe_vma_set_default_attributes(struct xe_vma *vma)
--{
--	struct xe_vma_mem_attr default_attr = {
--		.preferred_loc.devmem_fd = DRM_XE_PREFERRED_LOC_DEFAULT_DEVICE,
--		.preferred_loc.migration_policy = DRM_XE_MIGRATE_ALL_PAGES,
--		.default_pat_index = vma->attr.default_pat_index,
--		.pat_index = vma->attr.default_pat_index,
--		.atomic_access = DRM_XE_ATOMIC_UNDEFINED,
--		.purgeable_state = XE_MADV_PURGEABLE_WILLNEED,
--	};
--
--	xe_vma_mem_attr_copy(&vma->attr, &default_attr);
--}
--
- static int xe_svm_range_set_default_attr(struct xe_vm *vm, u64 start, u64 end)
- {
- 	struct xe_vma *vma;
-@@ -379,8 +365,6 @@ static int xe_svm_range_set_default_attr(struct xe_vm *vm, u64 start, u64 end)
- 	if (has_default_attr) {
- 		start = xe_vma_start(vma);
- 		end = xe_vma_end(vma);
--	} else if (xe_vma_start(vma) == start && xe_vma_end(vma) == end) {
--		xe_vma_set_default_attributes(vma);
- 	}
- 
- 	xe_vm_find_cpu_addr_mirror_vma_range(vm, &start, &end);
-@@ -390,6 +374,7 @@ static int xe_svm_range_set_default_attr(struct xe_vm *vm, u64 start, u64 end)
- 
- 	vm_dbg(&vm->xe->drm, "New VMA start=0x%016llx, vma_end=0x%016llx",  start, end);
- 
-+	/* Replace the VMA so existing readers keep their original attributes. */
- 	err = xe_vm_alloc_cpu_addr_mirror_vma(vm, start, end - start);
- 	if (err) {
- 		drm_warn(&vm->xe->drm, "New VMA MAP failed: %pe\n", ERR_PTR(err));
-@@ -1302,19 +1287,27 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
- 	if (range) {
- 		mutex_unlock(&range->lock);
- 		drm_gpusvm_range_put(&range->base);
--	}
-+		range = NULL;
- 
--	/* Always process UNMAPs first so view SVM ranges is current */
--	err = xe_svm_garbage_collector(vm);
--	if (err) {
--		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_GARBAGE_COLLECTOR);
--		return err;
-+		/* Retry: process UNMAPs queued since the previous attempt. */
-+		err = xe_svm_garbage_collector(vm);
-+		if (err && err != -EAGAIN) {
-+			xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_GARBAGE_COLLECTOR);
-+			return err;
-+		}
-+		err = 0;
- 	}
- 
--	dpagemap = ctx.devmem_only ? xe_tile_local_pagemap(tile) :
--		xe_vma_resolve_pagemap(vma, tile);
--	ctx.device_private_page_owner = xe_svm_private_page_owner(vm, !dpagemap);
--	range = xe_svm_range_find_or_insert(vm, fault_addr, vma, &ctx);
-+	/* Check that GC has not replaced this VMA before acquiring a range. */
-+	scoped_guard(mutex, &vm->svm.garbage_collector.lock) {
-+		if (xe_vm_find_vma_by_addr(vm, fault_addr) != vma)
-+			return -EAGAIN;
-+
-+		dpagemap = ctx.devmem_only ? xe_tile_local_pagemap(tile) :
-+			xe_vma_resolve_pagemap(vma, tile);
-+		ctx.device_private_page_owner = xe_svm_private_page_owner(vm, !dpagemap);
-+		range = xe_svm_range_find_or_insert(vm, fault_addr, vma, &ctx);
-+	}
- 
- 	if (IS_ERR(range)) {
- 		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_RANGE_NOT_FOUND);
-@@ -1459,42 +1452,61 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
- /**
-  * xe_svm_handle_pagefault() - SVM handle page fault
-  * @vm: The VM.
-- * @vma: The CPU address mirror VMA.
-+ * @vmap: Referenced CPU address mirror VMA, replaced on retry.
-  * @pf: Pagefault structure
-  * @gt: The gt upon the fault occurred.
-  * @fault_addr: The GPU fault address.
-  * @atomic: The fault atomic access bit.
-  *
-  * Create GPU bindings for a SVM page fault. Optionally migrate to device
-- * memory.
-+ * memory. Caller holds vm->lock for read and owns the reference in *@vmap,
-+ * which it must drop with xe_vma_put() on return, including on error.
-  *
-  * Return: 0 on success, negative error code on error.
-  */
--int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
-+int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma **vmap,
- 			    struct xe_pagefault *pf, struct xe_gt *gt,
- 			    u64 fault_addr, bool atomic)
- {
-+	struct xe_vma *vma;
-+	bool lookup_vma = false;
- 	int need_vram, ret;
-+
- retry:
-+	ret = xe_svm_garbage_collector(vm);
-+	if (ret && ret != -EAGAIN) {
-+		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_GARBAGE_COLLECTOR);
-+		return ret;
-+	}
-+
-+	/* The inner handler revalidates the VMA before acquiring backing. */
-+	if (lookup_vma || ret == -EAGAIN) {
-+		vma = xe_vm_get_vma_by_addr(vm, fault_addr);
-+		xe_vma_put(*vmap);
-+		*vmap = vma;
-+	}
-+	vma = *vmap;
-+	if (!vma) {
-+		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_VMA_NOT_FOUND);
-+		return -EINVAL;
-+	}
-+
-+	if (xe_vma_read_only(vma) &&
-+	    pf->consumer.access_type != XE_PAGEFAULT_ACCESS_TYPE_READ) {
-+		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_READ_ONLY_VIOLATION);
-+		return -EPERM;
-+	}
-+
- 	need_vram = xe_vma_need_vram_for_atomic(vm->xe, vma, atomic);
- 	if (need_vram < 0) {
- 		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_NEEDS_VRAM_CHECK);
- 		return need_vram;
- 	}
- 
--	ret =  __xe_svm_handle_pagefault(vm, vma, pf, gt, fault_addr,
--					 need_vram ? true : false);
-+	ret = __xe_svm_handle_pagefault(vm, vma, pf, gt, fault_addr, !!need_vram);
- 	if (ret == -EAGAIN) {
--		/*
--		 * Retry once on -EAGAIN to re-lookup the VMA, as the original VMA
--		 * may have been split by xe_svm_range_set_default_attr.
--		 */
--		vma = xe_vm_find_vma_by_addr(vm, fault_addr);
--		if (!vma) {
--			xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_VMA_NOT_FOUND);
--			return -EINVAL;
--		}
--
-+		/* Look up the replacement VMA and retry with its attributes. */
-+		lookup_vma = true;
- 		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_NONE);
- 		goto retry;
- 	}
-diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
-index ffc1cc808102..07b9e44309b9 100644
---- a/drivers/gpu/drm/xe/xe_svm.h
-+++ b/drivers/gpu/drm/xe/xe_svm.h
-@@ -109,7 +109,7 @@ void xe_svm_fini(struct xe_vm *vm);
- 
- void xe_svm_close(struct xe_vm *vm);
- 
--int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
-+int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma **vmap,
- 			    struct xe_pagefault *pf, struct xe_gt *gt,
- 			    u64 fault_addr, bool atomic);
- 
-@@ -317,7 +317,7 @@ void xe_svm_close(struct xe_vm *vm)
- }
- 
- static inline
--int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
-+int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma **vmap,
- 			    struct xe_pagefault *pf, struct xe_gt *gt,
- 			    u64 fault_addr, bool atomic)
- {
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index 132c46142f58..9b4f05e4f162 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -794,10 +794,18 @@ static void xe_vma_svm_prefetch_op_fini(struct xe_vma_op *op)
- {
- 	struct xe_vma *vma;
- 
-+	if (op->base.op != DRM_GPUVA_OP_PREFETCH)
-+		return;
-+
- 	vma = gpuva_to_vma(op->base.prefetch.va);
- 
--	if (op->base.op == DRM_GPUVA_OP_PREFETCH && xe_vma_is_cpu_addr_mirror(vma))
-+	if (xe_vma_is_cpu_addr_mirror(vma))
- 		xe_vma_svm_prefetch_ranges_fini(op);
-+
-+	if (op->flags & XE_VMA_OP_PREFETCH_VMA_REF) {
-+		op->flags &= ~XE_VMA_OP_PREFETCH_VMA_REF;
-+		xe_vma_put(vma);
-+	}
- }
- 
- static void xe_vma_svm_prefetch_ops_fini(struct xe_vma_ops *vops)
-@@ -2424,6 +2432,53 @@ struct xe_vma *xe_vm_find_vma_by_addr(struct xe_vm *vm, u64 page_addr)
- 	return xe_vm_find_overlapping_vma(vm, page_addr, SZ_4K);
- }
- 
-+/**
-+ * xe_vm_get_vma_by_addr() - Find and reference a VMA by its address
-+ * @vm: the xe_vm, vm->lock held
-+ * @page_addr: address to look up
-+ *
-+ * Reference non-mirror VMAs under snap_mutex without waiting for GC.
-+ * For mirror VMAs or a lookup miss, repeat lookup under the GC mutex so an
-+ * intermediate split/merge state cannot be returned to fault service.
-+ *
-+ * Return: Referenced VMA or NULL. Release with xe_vma_put().
-+ */
-+struct xe_vma *xe_vm_get_vma_by_addr(struct xe_vm *vm, u64 page_addr)
-+{
-+	struct drm_gpuva *gpuva;
-+	struct xe_vma *vma;
-+
-+	lockdep_assert_held(&vm->lock);
-+
-+	if (xe_vm_is_closed_or_banned(vm))
-+		return NULL;
-+
-+	xe_assert(vm->xe, page_addr + SZ_4K <= vm->size);
-+
-+	mutex_lock(&vm->snap_mutex);
-+	gpuva = drm_gpuva_find_first(&vm->gpuvm, page_addr, SZ_4K);
-+	vma = gpuva ? gpuva_to_vma(gpuva) : NULL;
-+	if (vma && !xe_vma_is_cpu_addr_mirror(vma)) {
-+		xe_vma_get(vma);
-+		mutex_unlock(&vm->snap_mutex);
-+		return vma;
-+	}
-+	mutex_unlock(&vm->snap_mutex);
-+
-+	/* GC takes snap_mutex: drop it before taking the GC mutex. */
-+	if (IS_ENABLED(CONFIG_DRM_XE_GPUSVM))
-+		mutex_lock(&vm->svm.garbage_collector.lock);
-+
-+	vma = xe_vm_find_vma_by_addr(vm, page_addr);
-+	if (vma)
-+		xe_vma_get(vma);
-+
-+	if (IS_ENABLED(CONFIG_DRM_XE_GPUSVM))
-+		mutex_unlock(&vm->svm.garbage_collector.lock);
-+
-+	return vma;
-+}
-+
- static const u32 region_to_mem_type[] = {
- 	XE_PL_TT,
- 	XE_PL_VRAM0,
-@@ -3104,11 +3159,17 @@ static int vm_bind_ioctl_ops_parse(struct xe_vm *vm, struct drm_gpuva_ops *ops,
- 					return err;
- 			}
- 
--			if (xe_vma_is_cpu_addr_mirror(vma))
-+			if (xe_vma_is_cpu_addr_mirror(vma)) {
-+				/* GC may replace the VMA once vm->lock is downgraded. */
-+				xe_vma_get(vma);
-+				op->flags |= XE_VMA_OP_PREFETCH_VMA_REF;
-+				/* Run SVM cleanup even when no ranges were queued. */
-+				vops->flags |= XE_VMA_OPS_FLAG_HAS_SVM_PREFETCH;
- 				xe_vma_ops_incr_pt_update_ops(vops, op->tile_mask,
- 							      op->prefetch_range.ranges_count);
--			else
-+			} else {
- 				xe_vma_ops_incr_pt_update_ops(vops, op->tile_mask, 1);
-+			}
- 
- 			break;
- 		default:
-@@ -3361,7 +3422,7 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
- 	int err = 0, idx = 0;
- 	bool skip_threads;
- 
--	if (!xe_vma_is_cpu_addr_mirror(vma))
-+	if (!xe_vma_is_cpu_addr_mirror(vma) || !op->prefetch_range.ranges_count)
- 		return 0;
- 
- 	ctx.read_only = xe_vma_read_only(vma);
-@@ -5011,7 +5072,12 @@ static int xe_vm_alloc_vma(struct xe_vm *vm,
- 		if (!is_madvise) {
- 			if (__op->op == DRM_GPUVA_OP_UNMAP) {
- 				vma = gpuva_to_vma(op->base.unmap.va);
--				XE_WARN_ON(!xe_vma_has_default_mem_attrs(vma));
-+				/*
-+				 * AUTORESET GC replaces the VMA without clearing
-+				 * attributes still used by referenced fault readers.
-+				 */
-+				XE_WARN_ON(!xe_vma_has_default_mem_attrs(vma) &&
-+					   !(vma->gpuva.flags & XE_VMA_MADV_AUTORESET));
- 				default_pat = vma->attr.default_pat_index;
- 				vma_flags = vma->gpuva.flags;
- 			}
-diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
-index 74140ef6cf21..1700c4a72fb8 100644
---- a/drivers/gpu/drm/xe/xe_vm.h
-+++ b/drivers/gpu/drm/xe/xe_vm.h
-@@ -186,6 +186,8 @@ static inline bool xe_vma_is_userptr(struct xe_vma *vma)
- 
- struct xe_vma *xe_vm_find_vma_by_addr(struct xe_vm *vm, u64 page_addr);
- 
-+struct xe_vma *xe_vm_get_vma_by_addr(struct xe_vm *vm, u64 page_addr);
-+
- /**
-  * xe_vma_get() - Acquire a VMA reference
-  * @vma: VMA whose lifetime is already protected
-diff --git a/drivers/gpu/drm/xe/xe_vm_types.h b/drivers/gpu/drm/xe/xe_vm_types.h
-index 4df49b803d9e..cd7eddca3838 100644
---- a/drivers/gpu/drm/xe/xe_vm_types.h
-+++ b/drivers/gpu/drm/xe/xe_vm_types.h
-@@ -183,7 +183,8 @@ struct xe_vma {
- 
- 	/**
- 	 * @attr: The attributes of vma which determines the migration policy
--	 * and encoding of the PTEs for this vma.
-+	 * and encoding of the PTEs for this vma. GC replaces CPU address
-+	 * mirror VMAs rather than modifying attributes in place.
- 	 */
- 	struct xe_vma_mem_attr attr;
- };
-@@ -240,8 +241,10 @@ struct xe_vm {
- 		struct {
- 			/**
- 			 * @svm.garbage_collector.lock: Ensures only one thread
--			 * runs the garbage collector at a time. Locking order:
--			 * inside vm->lock, outside range->lock and dma-resv.
-+			 * runs the garbage collector at a time. Also serializes
-+			 * fault VMA lookup and range insertion against GC.
-+			 * Locking order: inside vm->lock, outside range->lock,
-+			 * range_lock, mmap_lock and dma-resv.
- 			 */
- 			struct mutex lock;
- 			/**
-@@ -526,6 +529,8 @@ enum xe_vma_op_flags {
- 	XE_VMA_OP_PREV_COMMITTED	= BIT(1),
- 	/** @XE_VMA_OP_NEXT_COMMITTED: Next VMA operation committed */
- 	XE_VMA_OP_NEXT_COMMITTED	= BIT(2),
-+	/** @XE_VMA_OP_PREFETCH_VMA_REF: SVM prefetch holds a VMA reference */
-+	XE_VMA_OP_PREFETCH_VMA_REF	= BIT(3),
- };
- 
- /** enum xe_vma_subop - VMA sub-operation */
--- 
-2.43.0
+It's just that I've now heard the argument from multiple directions that debugger people don't want to have a pthread dependency and when the HW can write to some resource the debugger should be allowed to do so as well without checking additional limitations. At least for AMD I will systematically push back on that because it just adds hacks.
 
+Regards,
+Christian.
