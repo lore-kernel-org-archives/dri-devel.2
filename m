@@ -2,44 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD8B606A682
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D733606A690
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvKAas4x
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7UJMFL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 20C63112403;
-	Wed,  9 Dec 2026 16:06:26 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5095F112403
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:06:18 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C9DD36254E;
- Wed,  9 Dec 2026 16:06:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704D11F0092B;
- Wed,  9 Dec 2026 16:06:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796832377;
- bh=ThOobuks1z7IH2ZniYGUPx/M4OmfSuFWCPXnORr6iso=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nvKAas4x5XwrB+yDrUMu3nU/mbotPcAT6WNbweyqSMe+AdN8B80X/91ytNX5TP03d
- 7H/0mb2KCWsbmiZfl5F0l57WF07Oq+vktTj/duXY0j+51ibYfyL9hlUekmR7Cxv01x
- z9eIqpJ0BxyEst31Qp6QN8WwRkf3kQ2HtC33Ylp7RcG9ZiqIYk8+A2GBMeSJNcJ3Cu
- 0A3eEihkUl/hgUNjI+tod7lpKESYThbr7S4DuEYer4rEU09oIZ6f95e2qUrdByazav
- BJWqT4J9T+bKYxxXz6Xj+rcS8C0uCEk3GwgXDombR+t/Rn80u+U38giqtJiw1Ig13d
- YHh44PLAFtE9A==
-Message-ID: <sashiko-outbox-259138@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/vkms: stop the composer before the vblank state is
- released
-To: "Oarora Etimis" <oaroraetimis@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209154734.552453-1-oaroraetimis@gmail.com>
-References: <20261209154734.552453-1-oaroraetimis@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C4E0F10EC00;
+	Wed,  9 Dec 2026 16:06:49 +0000 (UTC)
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com
+ [209.85.128.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DD47112408
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:06:42 +0000 (UTC)
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bc0b273d2dso8012815e9.3
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 08:06:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796832401; x=1797437201; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=xeH5fvTGzpBLA+0epe2KTS7fRC4CntcJC8XW6aZOnIc=;
+ b=rR7UJMFLnmRHz+mCIg1BLKhbjaNawpgV9bGxqku2KgirAZxOQGXXYpp4aaall+ufEa
+ V68WtuCEZSL4+fgqEZRU9EOz8DE63DDcjZgnutJDsX4Qy39n7C4jgMSxurUPq30C1qQH
+ ULpeD5RyVzn5zT6lzt+NQd5Yb4c+W5+K2hSX2ULJcV6TbPBztlCw0Y07Xm7IXKJ8OFVB
+ Bd3CL+ZLlmbobIJYFDat/uT7bcpP2XcKVZeWdBk605YR/KzITZ+6yogTt8mkAa/iI6ka
+ 3YeF2zpijITCwuPviIjnBnELYP8jk/e6PzpjcaAIU0W6J1GJwFX9KSoR7Aa1VmkNOt/0
+ 0rnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796832401; x=1797437201;
+ h=content-transfer-encoding:content-disposition:content-type
+ :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=xeH5fvTGzpBLA+0epe2KTS7fRC4CntcJC8XW6aZOnIc=;
+ b=YPS7GYJQ5nP53/Vi80E4f+5EosBbc1fAaqx7LxH3GoDB5pGgPt+baoHtAFPIuO0938
+ sKnyVRIkP2/y9R+QvKVo2hu3AWaI9BmsqijSlkbKzPMnW2PNcr82loxtyKZp2TMBtN/B
+ Fiy5USjHNCNhQmPCesJd6Rw24jw/yOppvu2paVXx2VdlgWmxK/5NqLaLG9Xp9RlCXpiJ
+ IZJeTY++oTSjAGiM2ONoFVw9YZfBrtbT6kVExmIrK7gEXmFHdVN2B5yKZNVN0XWvw7rE
+ MKc6yoMcJ6djpYUydCPjc15xLOZ6g73I135+8A/c5sWSYdpeJia2L7QMGNdbC/Vt2+o5
+ okZA==
+X-Gm-Message-State: APuU4Z8PxWX8Xh9jEnnvQ/6/PgeP2hU6bmtUmv+fMDjfKRq/vx+IU0xT
+ Qwa72T5WjpnG/2tcsr8zZM4yyrIRqiSADaVl+yBhNfEM9v3t7xOLWHHf
+X-Gm-Gg: AZFdTZdtxItzBcxMRDyTLpeklqq839FJOkf/T8/NYTr1yZ9t1TFTuzhgKtaJw+pxbIT
+ 1/OymNaNhT6t8fHfo2Zw9kcXgirfbjKOxdp6rMF2HFvMuELUbstdJNbE45eR3bzl2Z5MBtMfdmU
+ FEKOx0rDUbToErjycAi7cfCdKuKB1nOSupREQO7wp2QJGVkYPDZodyn3opnJsY4WpsmZfxBzIi/
+ w+JGBW5fPxd72OOaKJV+jtBAtIwgyEx1mdxIiLmjejcjDoabZepSd9PAda1zQ9z807djauLbuu0
+ 0+bt3pxP6P/IEl2My9jiirGWuANL8aKQRUiarT1pjK6VeMZMrLH2LC2llZ6SZsNyVBIqve+1X+c
+ lNPxhUgKUYMILBHMf1dJizv7i0fyGnUODAG/rX7Kd24lIIIgyKqW5cbW+QAH7dqDYkelGBzPfMV
+ AQKQoS0hPfIpYOdhoGpDmde3qbXsp5tPaCkGJV09sakc3n/NacoH1pKezMDnk+ilH5zZQg2T9Ln
+ Z0EOpHJ5I0CyXoiKS6WCyw2v2zvx8afSPIJTNINJhCUsJXgcYhVlHqQwhEMmL1Kq4CgemZEZ7do
+ m9eauzmc4B9x813rP77UROlqzJRwNY4=
+X-Received: by 2002:a05:600c:3e12:b0:4a5:e6fd:65e5 with SMTP id
+ 5b1f17b1804b1-4bc0ed65ec2mr59705875e9.31.1796832400875; 
+ Wed, 09 Dec 2026 08:06:40 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e027be5af2sm5655166f8f.18.2026.12.09.08.06.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 08:06:40 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Robert Mader <robert.mader@collabora.com>
+Cc: dri-devel@lists.freedesktop.org,
+ Pekka Paalanen <pekka.paalanen@collabora.com>,
+ Harry Wentland <harry.wentland@amd.com>, Melissa Wen <mwen@igalia.com>,
+ Sebastian Wick <sebastian.wick@redhat.com>,
+ Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Leandro Ribeiro <leandro.ribeiro@collabora.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] drm/vkms: Fix inverse lut naming scheme in script
+Date: Wed,  9 Dec 2026 17:06:31 +0100
+Message-ID: <axl8ccuBS-tHymkQ@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204145427.221618-2-robert.mader@collabora.com>
+References: <20261204145427.221618-1-robert.mader@collabora.com>
+ <20261204145427.221618-2-robert.mader@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:06:17 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,146 +95,103 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/vkms: open fd or commit can re-enable composer after
-  vkms_destroy()
-- [Medium] drm/vkms: writeback cleanup_work races with vkms_destroy()
-  causing UAF
-- [Medium] drm/vkms: deadlock from calling drm_crtc_vblank_put() under
-  out->lock
---
+On Fri, Dec 04, 2026 at 03:53:40PM +0100, Robert Mader wrote:
+> We went with in srgb_inv instead of inv_srgb in commit 3c7c3c12dfc7
+> ("drm/vkms: replace uniform sRGB LUT and its inverse with optimal ones")
+> thus adopt the script to reflect that.
+> 
+> Fixes: e64f6256cd12 ("drm/vkms: add script to create optimized LUTs for color curves")
+> Signed-off-by: Robert Mader <robert.mader@collabora.com>
+> ---
+>  .../gpu/drm/vkms/scripts/color-curve-lut.py   | 22 +++++++++----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
+> index c8f13643bdb7..6a1fa804d16f 100644
+> --- a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
+> +++ b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
+> @@ -371,7 +371,7 @@ class Functions:
+>          return pow(x, 2.2)
+>  
+>      @staticmethod
+> -    def inv_pow22(x):
+> +    def pow22_inv(x):
+>          return pow(x, 1.0 / 2.2)
+>  
+>      @staticmethod
+> @@ -381,7 +381,7 @@ class Functions:
+>          return pow(((x + 0.055) / 1.055), 2.4)
+>  
+>      @staticmethod
+> -    def inv_srgb(x):
+> +    def srgb_inv(x):
+>          if x <= 0.0031308:
+>              return 12.92 * x
+>          return 1.055 * pow(x, (1.0 / 2.4)) - 0.055
+> @@ -397,7 +397,7 @@ class Functions:
+>          return pow(max(aux - c1, 0.0) / (c2 - c3 * aux), m1_inv)
+>  
+>      @staticmethod
+> -    def inv_pq(x):
+> +    def pq_inv(x):
+>          m1 = 0.1593017578125
+>          m2 = 78.84375
+>          c1 = 0.8359375
+> @@ -414,7 +414,7 @@ class Functions:
+>          return a * (pow(x, 0.45)) - (a - 1.0)
+>  
+>      @staticmethod
+> -    def inv_bt2020_oetf(x):
+> +    def bt2020_oetf_inv(x):
+>          a = 1.0993
+>          if x < 0.081:
+>              return x / 4.5
+> @@ -472,7 +472,7 @@ def print_help_and_quit(function_table):
+>      print("Possible function names are:")
+>      for func in function_table.keys():
+>          print(f"  {func}")
+> -        print(f"  inv_{func}")
+> +        print(f"  {func}_inv")
+>      sys.exit(1)
+>  
+>  
+> @@ -491,8 +491,8 @@ def parse_cli_params(args, function_table):
+>          plot = True
+>  
+>      func_str = args[1]
+> -    use_inverse = func_str.startswith("inv_")
+> -    base_func_str = func_str[4:] if use_inverse else func_str
+> +    use_inverse = func_str.endswith("_inv")
+> +    base_func_str = func_str[:-4] if use_inverse else func_str
+>  
+>      func_pair = function_table.get(base_func_str)
+>      if func_pair is None:
+> @@ -517,10 +517,10 @@ def parse_cli_params(args, function_table):
+>  
+>  def main(args):
+>      function_table = {
+> -        "srgb": (Functions.srgb, Functions.inv_srgb),
+> -        "pow22": (Functions.pow22, Functions.inv_pow22),
+> -        "pq": (Functions.pq, Functions.inv_pq),
+> -        "bt2020_oetf": (Functions.bt2020_oetf, Functions.inv_bt2020_oetf),
+> +        "srgb": (Functions.srgb, Functions.srgb_inv),
+> +        "pow22": (Functions.pow22, Functions.pow22_inv),
+> +        "pq": (Functions.pq, Functions.pq_inv),
+> +        "bt2020_oetf": (Functions.bt2020_oetf, Functions.bt2020_oetf_inv),
+>      }
+>  
+>      func_str, func_pair, lut_size, plot = parse_cli_params(args, function_table)
+> -- 
+> 2.56.1
+> 
 
-commit 9599d496e7ff0a37d2120a4b45f62528bd5013ad
-Author: Oarora Etimis <oaroraetimis@gmail.com>
-
-drm/vkms: stop the composer before the vblank state is released
-
-This commit disables the composer for each CRTC in vkms_destroy() before
-devres releases the DRM device, and moves drm_crtc_vblank_put() inside
-out->lock in vkms_set_composer().
-
-> diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/=
-vkms_composer.c
-> index 7a6a7875520ca..85e8ce8153078 100644
-> --- a/drivers/gpu/drm/vkms/vkms_composer.c
-> +++ b/drivers/gpu/drm/vkms/vkms_composer.c
-> @@ -808,10 +808,9 @@ void vkms_set_composer(struct vkms_output *out, bool=
- enabled)
->  	spin_lock_irq(&out->lock);
->  	old_enabled =3D out->composer_enabled;
->  	out->composer_enabled =3D enabled;
-> -	spin_unlock_irq(&out->lock);
-> -
->  	if (old_enabled)
->  		drm_crtc_vblank_put(&out->crtc);
-> +	spin_unlock_irq(&out->lock);
->  }
-
-[Severity: Medium]
-Can calling drm_crtc_vblank_put() while holding out->lock cause a 3-CPU
-deadlock when drm.vblankoffdelay < 0?
-
-With vblank_offdelay < 0, drm_vblank_put() synchronously invokes
-vblank_disable_fn() and acquires dev->vbl_lock.  If a modeset re-enables
-the CRTC while a vblank hrtimer callback is still running, the three CPUs
-lock up with interrupts disabled:
-
-CPU0                     CPU1                      CPU2
-----                     ----                      ----
-lock(&out->lock)
-                         lock(&dev->vbl_lock)
-                                                   <hardirq> hrtimer active
-                         spin on hrtimer_active()
-lock(&dev->vbl_lock)
-                                                   lock(&out->lock)
-
- *** DEADLOCK ***
-
-CPU0: vkms_set_composer() -> drm_crtc_vblank_put() -> vblank_disable_fn()
-CPU1: drm_crtc_vblank_on() -> drm_vblank_enable() ->
-      drm_crtc_vblank_start_timer()
-CPU2: drm_vblank_timer_function() -> vkms_crtc_handle_vblank_timeout()
-
-Separately, under the default drm.vblankoffdelay, this also extends the
-IRQ-off out->lock section across mod_timer() on every writeback job
-cleanup in vkms_wb_cleanup_job().
-
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_=
-drv.c
-> index 28b99511f186e..94e5386fd4512 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-
-[ ... ]
-
-> @@ -261,6 +262,10 @@ void vkms_destroy(struct vkms_config *config)
-> =20
->  	drm_dev_unregister(&config->dev->drm);
->  	drm_atomic_helper_shutdown(&config->dev->drm);
-> +
-> +	drm_for_each_crtc(crtc, &config->dev->drm)
-> +		vkms_set_composer(drm_crtc_to_vkms_output(crtc), false);
-> +
-
-[Severity: High]
-Can an open DRM fd re-enable the composer after this loop, still leaving
-a use-after-free on dev->vblank?
-
-Because vkms_destroy() calls drm_dev_unregister() rather than
-drm_dev_unplug(), drm_dev_is_unplugged() stays false and drm_ioctl_kernel()
-still accepts atomic commits on already-open fds.  An open drm_file holds a
-drm_device reference, so devres_release_group() does not run
-drm_managed_release() until the fd closes.
-
-A writeback atomic commit submitted after the drm_for_each_crtc() loop runs
-vkms_wb_atomic_commit(), which calls vkms_set_composer(output, true) and
-queues a writeback job.  When the fd later closes, drm_managed_release()
-frees dev->vblank first (since commit 45fbe4a3df44 ("drm/vkms: init vblank
-after modeset")) and then calls drm_writeback_connector_cleanup() ->
-vkms_wb_cleanup_job() -> vkms_set_composer(vkms_output, false), invoking
-drm_crtc_vblank_put() on the freed dev->vblank array.
-
->  	devres_release_group(&fdev->dev, NULL);
->  	faux_device_destroy(fdev);
-
-[Severity: Medium]
-Does devres_release_group() still race with queued writeback cleanup_work
-on system_long_wq and cause a use-after-free?
-
-When vkms_composer_worker() finishes a writeback job,
-drm_writeback_signal_completion() signals out_fence and queues
-job->cleanup_work on system_long_wq without taking a drm_device reference.
-Once out_fence signals, userspace can close the fd and trigger
-vkms_destroy(), which never flushes cleanup_work before freeing
-vkms_output and drm_device:
-
-CPU0                              kworker (system_long_wq)
-vkms_destroy()
-  drm_for_each_crtc()
-    vkms_set_composer(..., false)
-  devres_release_group()
-    ... frees vkms_output and drm_device
-                                  cleanup_work()
-                                    drm_writeback_cleanup_job()
-                                      job->connector  <-- use-after-free
-                                      vkms_wb_cleanup_job()
-                                        spin_lock_irq(&out->lock)
-
-Holding out->lock around drm_crtc_vblank_put() does not protect
-cleanup_work before it acquires out->lock, nor after it releases out->lock
-when drm_writeback_cleanup_job() calls drm_framebuffer_put(job->fb) and
-dereferences fb->dev.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209154734.5524=
-53-1-oaroraetimis@gmail.com?part=3D1
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
