@@ -2,26 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3B1606A686
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1D8606A687
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=UNTZpHcZ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=UNTZpHcZ
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ZkqP0mZx;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=ZkqP0mZx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD695112436;
-	Wed,  9 Dec 2026 16:17:00 +0000 (UTC)
-Received: from MRWPR03CU001.outbound.protection.outlook.com
- (mail-francesouthazon11011051.outbound.protection.outlook.com
- [40.107.130.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C490112439
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:16:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8099C112441;
+	Wed,  9 Dec 2026 16:17:08 +0000 (UTC)
+Received: from DB3PR0202CU003.outbound.protection.outlook.com
+ (mail-northeuropeazon11010062.outbound.protection.outlook.com [52.101.84.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B384112418
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:16:57 +0000 (UTC)
 ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=vUBWQFgd7nkSTsEi588yQ5RuZ7LpRdzp8bya+f+qXxFMMweyfd1KMSz9aXTrLuTPU9K+n1xvbzU98ystoCF2+8V56Wlq4fuh14bOevtNja9W84CfwetV1adbzg7hrq8wjVcnypDFfRtRQZaO6Oc2L+bNTQmToHtXdO/o6Y6VCw0+KhT1PlthHOmBerbuT7RXIxhUnfrDF7pvz1R6Z9994tHcklkXQwpACXdQGYVBF57EdTuOdqe7iQOpJ8gKkVksoKA6lqlDm2iMiwmfEm7Z0gkAhK0f4j1Oa04y+qOdgyZk2/xPtbipJTJ4GBnlXLUccqWwvh6yASt5yB778HpLuQ==
+ b=bPTRBQGnh5Mzb43Chd08vBuvnzH7Tk/dLzbYQ1AcJAbJKbA8En/faJdqWcVxHXx/uLjXNtg53LZ8gpdxNW3OQIwVMVUVCqNtYOPt5qgIrrv3b3spM8v8wBCSzSk7ZUAzRiu1ff+CB3qK8ey67UB8LtQHe0gJuaD/xiC+B7gA3PlZom+S0X96QrhiI7RMIHwXp8fCIfOrMaYwzi1QuvhO29q7bZjqdeebGEQf+7JQG3v64YdnDfdX9I6/KyOCPiE4ffVpAVJK4aOulaHrhFjaY7VbiQRhbimyaST8ChxTE0G1m7iGzMTGxHNRWNcz5yrf2xdKIM23F36Riy87lV1p0w==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Nsme8N0C2kzKb+QwvllALavVMjRZBeqdrqoN5myVTkg=;
- b=Z0LwVtgU/ChgCW2O01LLjz6wenBgW+6fyjjqQ3EwYuGm5+8Sk6CUUmpAI/SRRxuOwVLbeZnlmNsPj9GLSfA98zmMoB1BkI+qje2NyBWyl+uJhSF/5dqMhzyCcvtDhpIX56nKohMm/TmiUSpDQRN5A6lXMj4p+/EoEGNXWTdFyoYQ9da08F4ZUtVE3gpEusWyVnF3XS4K2aeT/yZC0Ph8P8kJsAjKW2hl6ak+f3soBLP8qIdgD3ouemKo4C6K4VUlsdewOMmOAzsk3xwKq+Scgv24RS9HZhjBWVywMVU9CI9OIIz+ITpxQGDqlTc75JaDsQM6sx7tcsFvXqyAzY3q4Q==
+ bh=zFc3shLk28Z1PEq1wBzM4nQKFfcSFN3pWONyanmNTQA=;
+ b=wEqnlJWW+mEgNfc2m4ObsaS/QO12mg+TIb+96hMG+pKlENjKVMNae7b0lEG8YX8hzeTCZgC65jKpT7aNmBxy/+z3R9iTSGGa/O+/tUqTYNOx8aNRdvsxcz5WhzcC5GHyA+WMMJGADjIB4x4fa9ahNdkcVKwXzkq6jTYzoiQO9KGTN7cI4RfaX8CoHVGPoUlOmtKXHF5X4pa8JvlQ898lxjQ8kptJvR6+tqseh3Q2MRG8d8JrO41vD2NzhtH7hn6fpcxgv298U2Ukn8RjrjFgNyNplhWkTBiovUo/sNx+v9WN0Mdz8w0FmI9gtLVuiNv2gXeYnmqAixLxOEXJs7dgTg==
 ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
@@ -30,18 +29,18 @@ ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  dmarc=[1,1,header.from=arm.com])
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Nsme8N0C2kzKb+QwvllALavVMjRZBeqdrqoN5myVTkg=;
- b=UNTZpHcZYvG8L59BbC3ITkLGdK4u5waKf3oup6i7HvojLu0OQoAiOWtb3a3m1pJ72C/fZDKEJzhfTaF8nzr5rPrLWU95Jg8LJ6FNSEOzi+ftpWNyIQzX6dAQs8zcfIuPiiVt1yFve8zskr7xlgIJIcsoTRl/R52INpsNyYF6FxQ=
-Received: from AM0PR02CA0192.eurprd02.prod.outlook.com (2603:10a6:20b:28e::29)
- by PA3PPF7FF99CE42.eurprd08.prod.outlook.com (2603:10a6:108:1::12c)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 9 Dec
- 2026 16:16:35 +0000
-Received: from AMS1EPF0000009D.eurprd02.prod.outlook.com
- (2603:10a6:20b:28e:cafe::9e) by AM0PR02CA0192.outlook.office365.com
- (2603:10a6:20b:28e::29) with Microsoft SMTP Server (version=TLS1_3,
+ bh=zFc3shLk28Z1PEq1wBzM4nQKFfcSFN3pWONyanmNTQA=;
+ b=ZkqP0mZxmRTFv322KAkFCqnRf+9LzHEjfYvFYJkh/vf67jgyzdDUyUHwziR52wMkX0G9vba0ndRze8CiLe8ltUMy+fZlKa4mTNtH+2f3bAzRP7XwygZzIByl4GKJ2a+cTkVexnlfDySpymCAgr5OCnQLXFKHVfkulCYli4ThX/A=
+Received: from DUZPR01CA0312.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4ba::8) by DU0PR08MB7994.eurprd08.prod.outlook.com
+ (2603:10a6:10:3e1::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 16:16:47 +0000
+Received: from DB3PEPF0000885B.eurprd02.prod.outlook.com
+ (2603:10a6:10:4ba:cafe::8f) by DUZPR01CA0312.outlook.office365.com
+ (2603:10a6:10:4ba::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 16:16:35 +0000
+ Dec 2026 16:16:47 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com;
  dkim=pass (signature was verified)
@@ -50,32 +49,32 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- AMS1EPF0000009D.mail.protection.outlook.com (10.167.242.74) with Microsoft
+ DB3PEPF0000885B.mail.protection.outlook.com (10.167.242.6) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 16:16:34 +0000
+ via Frontend Transport; Wed, 9 Dec 2026 16:16:47 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NJGuVHJB9WI+W68IgJNlLODiXiyAcCamSSy5KJfhbU/gQ36KaSJgkCXPz2yZ2qGn1B9zVR/Qc0dJ6sd2f7aPByCCLUACO0RZ/dl2J5JYQBOV/NEr3k4xj+BAPhGquKWvB1lEnQEBLaUxrk7HsPv7U+ApsujvFFNs3dgW3rAfb2cJ/QLI5oRXF6yWf3Fv+YNdevTOxEnBGG4cUWXf+UCqaNVtjwh08rNm/xqL6J6VnehGiWvhDb7vC0h9Y8Dnz2uuJeHdYabinHONjJ8winNq/G4sPMalkX7i7fAJ/G3hqedSijHzUVEThQr9yRbO/T5adhjjEhu65Grch+ibE0Iakw==
+ b=OaseunFXktS0VuZu+CY9xTa6pTXC1x9rvG35W7/aYs/WG8P0aRCk4YA9Z/pvJattnvYUiwNrwNcGuCYEjRKAIKfOSWVuwlepvdMqL8Jin2j8p3J9gRmxehiby0JFdfug0R5Z1SI5kvzv1DzeblVuwFPJCuRqIfduD5WOmCVDApbaThxhg4gZz3OvZs98jiCbJ2Rm1d453voumyRloCvQem99Y56mA5Z9RN/MYyCH3EUMsLoX4GR95ATFLGbFxr6cvXVJh1grBcuwpEwxSJnLHosFo9UZnH5ZZ8taSFjVtf273V7RD5qeVQ3/6yX+2Pm0eKodu62QUs1sJJNvCUiKIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Nsme8N0C2kzKb+QwvllALavVMjRZBeqdrqoN5myVTkg=;
- b=mOtzTTR0kwdkvqycNJz/WF7xNFRmre6hhcTIDs1sKPD1CeT4MwEjG2lphPbIROF63ZoqsUhQ+si2ZJzMrJ3QxF7ebGB/A72RvmPxZiCpdIE/TtObkoZOAajnotA8+L338kM0nQB0XwpZjBv4WIX2HEnwr9oxwF4UaeeCAa4qDh9Jh6ESXk2vCv3t9psOFeh7L2cYxJKgelfHgGkN3Lxp8Vow1sf2cHlnyjI9k/Xe0I51ACEseTnS4TiuJ653lwkCz7IU+sTnxDCLROXWE0REQNlQDLsZIJfrE3nDalJfQAuzTqUewlarxFyjfleZfaHF9hoMUJu2ju4/eJd3BnGmog==
+ bh=zFc3shLk28Z1PEq1wBzM4nQKFfcSFN3pWONyanmNTQA=;
+ b=qafim6wuUTtYMlPHUV9AsT1KOzyMS4Yyla7bfTXfm/Ga8rnhq8fZgrs1ld0PVsZTgGayttFp7fHLmP3JZXnBQlUtUz78MJNQQTAUpDku0OLuMeqWroaC0tXTGuRygVc2RIQT9P2tIYGiwrREjVNLX2UwDVltOu3nLjFsPCu/CzefvVwh8X+zmsRISazwOc15UbufOd+EJFI5tR8xheXVk3NTAM7H1b4a8euKeDXNagZzh1jM6/amZ5Kx1rjgtnm4mjnkEztezK3Q4WOKpNfxkcINfw7+0UKFzHJaf/EgVrBUdArJCt/Cdur6e1jv1AHKK6Zu6w3gQKR023B7+hA7Kw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Nsme8N0C2kzKb+QwvllALavVMjRZBeqdrqoN5myVTkg=;
- b=UNTZpHcZYvG8L59BbC3ITkLGdK4u5waKf3oup6i7HvojLu0OQoAiOWtb3a3m1pJ72C/fZDKEJzhfTaF8nzr5rPrLWU95Jg8LJ6FNSEOzi+ftpWNyIQzX6dAQs8zcfIuPiiVt1yFve8zskr7xlgIJIcsoTRl/R52INpsNyYF6FxQ=
+ bh=zFc3shLk28Z1PEq1wBzM4nQKFfcSFN3pWONyanmNTQA=;
+ b=ZkqP0mZxmRTFv322KAkFCqnRf+9LzHEjfYvFYJkh/vf67jgyzdDUyUHwziR52wMkX0G9vba0ndRze8CiLe8ltUMy+fZlKa4mTNtH+2f3bAzRP7XwygZzIByl4GKJ2a+cTkVexnlfDySpymCAgr5OCnQLXFKHVfkulCYli4ThX/A=
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
- (2603:10a6:290:e9::16) by MIWPR08MB349480.eurprd08.prod.outlook.com with HTTP
- via P2P; Wed, 9 Dec 2026 16:16:01 +0000
+ (2603:10a6:290:e9::16) by VE1PR08MB5727.eurprd08.prod.outlook.com with HTTP
+ via P2P; Wed, 9 Dec 2026 16:16:13 +0000
 Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
  ([fe80::be50:76ed:509a:b9f2]) by MIWPR08MB568805.eurprd08.prod.outlook.com
  ([fe80::be50:76ed:509a:b9f2%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 16:16:01 +0000
+ 16:16:13 +0000
 From: Karunika Choo <karunika.choo@arm.com>
 To: dri-devel@lists.freedesktop.org
 Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
@@ -87,61 +86,61 @@ Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v3 06/17] drm/panthor: Add arbitration scheduler
-Date: Wed,  9 Dec 2026 16:14:58 +0000
-Message-ID: <20261209161518.3540772-7-karunika.choo@arm.com>
+Subject: [PATCH v3 08/17] drm/panthor: Add AW assignment tracking
+Date: Wed,  9 Dec 2026 16:15:00 +0000
+Message-ID: <20261209161518.3540772-9-karunika.choo@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209161518.3540772-1-karunika.choo@arm.com>
 References: <20261209161518.3540772-1-karunika.choo@arm.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: LO4P123CA0148.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:188::9) To MIWPR08MB568805.eurprd08.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0161.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c7::8) To MIWPR08MB568805.eurprd08.prod.outlook.com
  (2603:10a6:290:e9::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MIWPR08MB568805:EE_|MIWPR08MB349480:EE_|AMS1EPF0000009D:EE_|PA3PPF7FF99CE42:EE_
-client-request-id: 0267c008-a26c-4421-9185-5931b5d62218
-request-id: 955c3f14-3111-42ff-bb85-08df560fb75f
-X-MS-Office365-Filtering-Correlation-Id: 8e74c90e-5673-40b5-bf83-08df560fcb81
+X-MS-TrafficTypeDiagnostic: MIWPR08MB568805:EE_|VE1PR08MB5727:EE_|DB3PEPF0000885B:EE_|DU0PR08MB7994:EE_
+client-request-id: fb0e3cfd-5c36-4503-9a7b-04acd606678b
+request-id: 37d0aeae-3302-49c1-a423-08df560fbe75
+X-MS-Office365-Filtering-Correlation-Id: f7dc7884-d76b-4398-4fbd-08df560fd2d0
 X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
 x-checkrecipientrouted: true
 NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted: BCL:0;
- ARA:13230040|23010399003|366016|376014|1800799024|5023799004|11063799006|6133799003|261009221227099003|261021121427099003|261021135927099003|3023799007|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261022075727099003|261022113327099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original: f8W4maUYtcZltCZBgxZqZtokt/LzmWVXg67i1zcV9Bvydf9/hoFhuzEfO9YAEZGilUWzXGVBwBThUNlyxbHIWL7sLk2crdVL0eUsVgNGTsZdjdcGzxIf1U7nKLdnmO3HArBw6mVjAYgJhwGZ1avGGMIV9/mHGfqCaZzAWN1HkUod4U3KT5/SFhGTjqDftZT2zhD7jIjaF6PYWK4n77gQlkkj2SLSk/p2KfthCX0iTJbMbq4boXU4FI4M63LNmn5wLR/mwkqU1jcwjpVxQjrNLbTEadUQ7somluJMdChXaE64uvJZUEbjrulQZ0aabDlV2DfMPCtOsNrvwVB8G082pmFua3bmUJ/gx3Yd7v2ASBQgG8t+DI+THjYbzTH1qlGwoBtCznObBOOQnhFERAcAmgTVxHSGcT2JYDpqkXwdmwdAoUPtJn9Q3lFEg+uATL7xEq5AWJIR/DJBSWuDL84NXlWMOtY78Ei/0l5vIM67d7zBM0TTPkWDnDrHad/XukoOTvjTP2RfztPiEFj8FmKDpO7c8y3oPtKXZ2vHMsx3wZiM8Jah5nfVEclHc2+JKXUahUoBP+81QTnSpLPV38b61jFgD1t8rKR1TLMSjx1HlEw=
+ ARA:13230040|1800799024|366016|23010399003|376014|11063799006|56012099006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261021123027099003|10067099003|261022075727099003|261022105027099003|261102123227099003|261021121427099003|261022113327099003|261026140227099003|261026121527099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info-Original: NIvofYOO6oamG07Nq31ig/8363/PWPMjNTw+25vxblGcT5vgKXXsEpRjKUCuvBqwjQmN6/uVrH9AhQenJrHXgffO/XMQFNNxHlIgb+eIeitGDUNbLh5oO8gBOZFqfmNUYPT3tOOVk6ZK14Z2FPE3D8uJO0Q++vEDmqTUjioO8R9q5n1WTmCs5GrIf8xOgZUkXtEQs5orin7FDA25ZIjQm8nubcyMN/KFdP0MtaaWCjROLcllETNuURzOJxxronbKX5Op4GFvLDceZfI1IKcx71/PM88AbQVxRiIFf+E6s8tNfGCo62IRzC5G6Gnm+M8MvGzFiongbDq6KUX76Dm7tvUh5K4RTxkWvqzGBVbeHSknv/7ocw+G2ViNZqj1jdDpOp2ndZXkXsFPGXxtqKQdhdciONrO/7Bs4PiNU2gKkUI1bk/6PEoqa0WAo+ar02DKgml97I2sjFgJ6sD0GER622NLe05EW8/LiDzaUbja9723mbU4XYkVrLjQ7KiWdk9tPHE3QA7oqOYjLty3qe3e/9S59t2/0GGojbre1GloaEQXHnzJYB96LcEkvLz3NP0iGdtDj5vEJw4kd0jAUOv8utm0PT3Drf4IPYevfP/lkh/NqzRMrcfl5aIOsQBff/Gx1/uQO1Jb2zRAkLR3zayfRZJQph62WZ6qUVR1R9568sc=
 X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
  SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(5023799004)(11063799006)(6133799003)(261009221227099003)(261021121427099003)(261021135927099003)(3023799007)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022075727099003)(261022113327099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(56012099006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261021123027099003)(10067099003)(261022075727099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022113327099003)(261026140227099003)(261026121527099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
-X-Exchange-RoutingPolicyChecked: UFwEWAPlpFxNmQemG8JwFRqlhbQ1me2ZQhVHrLyQ/bwpCUCeGT27yZLwEWk/ydyvdATQgry2smcxyKqJsibp4XnDqQvsl0J8v6sN3KpbYJ2kyyY47xztqa+IzFWNkRnY37OnE/01tv/VYlzh1s++W1avmarUar7HgM6gBXSJ4SuonFKrk6WLnjTmRPV66UgJsBu5oym33QPVBYy/JB9SYja9yjX8wHBAY3a6n3EkfIIaCPSe+zeVuxiyUgHIb8hWFioMmI8eYK20xyHt1bWKSv6rtUTmnSY68cP02PZ4ubaeh4U4WsGhQeNtvx0e4vGB48ZkBFs4fJAP8cZb4RmEqg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MIWPR08MB349480
+X-Exchange-RoutingPolicyChecked: juiPuWhtDHQ6ZMvRm6tEud5NdDaSSibzzmysQriyzYfDUWk6JfmcKnFWh9C2cgZovVTe+5p5QBNtYxzzUORLRo6yXSLtLd2B4jIP7Lig+LjKdvxJmB+ofG7s+7MoLlNX17E+HkyrEO/Er06ojZgHHWFm8JH0NPrfRaFXrd7nuKhcZTdr+R3jV4HGPaX0jm4HzJFJPuiH/s3vMddGleRtHGErhj/UBfdIRxulB9hmEGlx1FB9B3qEMY5BcjhGcd1uWxEfHBEZJMVERvvT8D5oklGGPIRTjD6EeT/NNJJJ1MPrhKwJipa0GP1HmiW8ZaEjJUpSiPo9kx5i8vUayTXhhg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5727
 X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: AMS1EPF0000009D.eurprd02.prod.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: DB3PEPF0000885B.eurprd02.prod.outlook.com
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 955c3f14-3111-42ff-bb85-08df560fb75f
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 37d0aeae-3302-49c1-a423-08df560fbe75
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|82310400026|14060799003|36860700016|35042699022|376014|10067099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|56012099006|261021135927099003|261026121527099003|261022113327099003|261021121427099003|261026140227099003|261009221227099003|261009223027099003|22082099003|18002099003|5023799004|11063799006|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: 4UtYNWph4NGfgIQr58dQS6ueTLpQXn841Q5ZABoqtYn9gmKPzmYyPIg/+lRBDA1e47WSeSzeLIBiLOtbdmVATUVvOs5eeob7NH9U98MIhiFHyEMfd75dfNU26PbZIg48LFUQ6uaL/qB9GQ7ErwGnm7z0cHeR3hFNgsN5ruEASVVCnmIsxxtyrrZNyhb9tMhPamY5TSUDsiFsfXGLiZP9sUAFRhdQv9vGvqyYuwCtzazFPBIUfCOaU6ICBUZwrlIRMxz6QlinS56t+yT3PvMqM8+RknzU1Az8f/V2cyQ8orr3/OIP+oCeMB0DteTYa9+mFvphIyJxXQ0UT4LHXMXjLY3w7PKknQjBzCwFFnZbnNhrs4qfd3K4dkwONpashlY+F0+T1F6XsydrkcnFxMVDK+9y5xjf917RWRJ0rgfSzfXsDV3sVe/wIinHuNFhwz6qPbzeQ/LWLazqM79ydXJ+ww8rHzU5BoBJk50GZa7Cck97ZENH+XqykK+1TC93dz+LUsnFNvykCi1zuuml/O/CiqWvUDJa1x3x1rIrMX56rdwzQsXqiQyKrHCGTg/GiKogN23BmdA1kil+Mij6xIvAmVk6y5qZqtM9ZDIMbLuB8XZXKfHg+zd+qaB19LMOe6nWkGw6WscicRddmzBs/2ZGow==
+ ARA:13230040|23010399003|14060799003|82310400026|1800799024|36860700016|376014|35042699022|11063799006|18002099003|56012099006|6133799003|3023799007|22082099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|10067099003|261021121427099003|261102123227099003|261009223027099003|261022113327099003;
+X-Microsoft-Antispam-Message-Info: J54cnu9j8RN9fHrdiFefg8tKK0qTCaCCbvtmvxtMifPd5QINOU4/sWQHR/wTs6SPiah0zG+KJeMkFUdMCn6G7tXPBJg1hWnk9Dl6khYSiWQroN4vf8ynWuYYtjb1WE2DQ7Zvq/gSQeGNtsOX1H/EQOPw6+DtbcPbKbW6p/LdMKChm2AzYnTblP9wbgJkh7r6MGxHYw5RJpazmhbCpZRx303s0Ztuqywth0jGaP/KIHogSsK4I+qZG8p2mwz4HomJKU0ci5m2bQkEf8lIakgZ6drEuEZHaiYoHkwxcgXlgM/7ocBlQLNhs/ci0PnIwmOiT2f+0vRZXnKKGSHS7PdcQ8caJ5DDvbTgyv1zHL6lcdrxVw/kRm9UIwEiQHkiBMp5YpkRGTt8JMeKWN43QmY4p9gMAkDZ8I2T4aK7SHM2CHuk0CCqLImDkIYAeKSxHGIBMvJVJ1lh6SCxVWGAoVlCyAZ9gGAiQ78+alOdGDc0+LA5zFGlnc49zUkErRmjyXNMZzbiJvy657mzzYS0GDoPbub+siVLrZkxWkYF44MZWQT9VtIkV/NWh4AdPQtFUytPprRfziuTvOdmRElIXX0jxh4oeAWfnW9Ic+7HNrjbmvEIFNlApQHANGtWD75ZE27AWuDe0Wa42EvdAwVVMLG98fJPyDNljADdx9/GYp1cIhWwlyC514RiEm4BqOn25IqlDwPV6eyidHcrFCbTVs6ILg==
 X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
  PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(82310400026)(14060799003)(36860700016)(35042699022)(376014)(10067099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(56012099006)(261021135927099003)(261026121527099003)(261022113327099003)(261021121427099003)(261026140227099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(5023799004)(11063799006)(6133799003)(13003099007)(3023799007);
+ SFS:(13230040)(23010399003)(14060799003)(82310400026)(1800799024)(36860700016)(376014)(35042699022)(11063799006)(18002099003)(56012099006)(6133799003)(3023799007)(22082099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022113327099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 2RBeWMnDnPY+HKKeSdPk3njyz2B4S6s+BT/Mv6DPYhIDMx49MPxgEN16/Qu1oZpaEpzPVki9eM91eE/cxtLLmM8OT98sddhKW9DfZKalE/PPkIQExqs0TyUBtp6nagmerL3OKM1JbFDZ96uw+/uwBUYumq0YzeSn7zsXyGeAajfKWvkTNhrJwsW8FwGd3M5M9Kw1HE6YHoVDohgRgb1RP7gFTgnlj/2xL3KxyA+oH9JPMyY1COLnlOjUCHOGTfRq7xEwL5QHNvOC7KiJBcsEbMKXd+OG0etrGaUky4OjOKAjJyN8osGphNxZt2ae1Rem0y0YlhdIbF1b+kc+V6WcWFDpliaq8phrFSDTYjs9NNXxTjETOoHEld2A4xM3VKJ/kteqetQMd8c2C8eWFb73Qc8uMWRuk3XQqtMevJqafpnF+rXWn53pOuMlVQS1ScOg
+X-MS-Exchange-AntiSpam-MessageData-0: DZ/aboFLmZmql3yenUPkwV9Y1+6GiaZS+Zxj+i5j0AxVNJGoLFl8Hkk8CuNbSxjcAIS5MIHCz0EeO6obj3M8kdMRe1MAlAm73KRXN/nDsYQ7Vhix5W3Q9Ru94leJo0nip7biWGpqJm/0vWelZMDnlk8naf41dmdpp8mwn4/GDeKu0hkh8V0rzU8SbsqVZTmVUjhWUsqizZNccZGR6qb6bYsJKgxzxFoVyGz98suL3dxzh3+uxpstBjbrnVYQO0B8xCNtq/bgyLMDgAvrt2cggfoAgBtHDZzpA6F1JcyU8ZKyf1cNx7IazGwYH9Q1+TucqCNAwW9GYcT5CPu50yqwMwypyehqKXTg2hJXx/y9p3Uu1SPQPOElG0BEsmlgGEuFCQagD/5pP+VdfsTrA2KZ25lZJ4XJi3EOgKQrESloQ3ZVzy24/kI8ErEwNKlA19t6
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:16:34.7747 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e74c90e-5673-40b5-bf83-08df560fcb81
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:16:47.0135 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7dc7884-d76b-4398-4fbd-08df560fd2d0
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
  Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF0000009D.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DB3PEPF0000885B.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PPF7FF99CE42
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB7994
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -161,1098 +160,450 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a per-partition scheduler that queues access-window GPU requests and
-grants GPU access to queued windows in turn.
+Track the scheduler assigned to each access window. Parse
+arm,partition-assignments as pairs of an assignment node phandle and a
+global partition-control ID. Read arm,access-window-mask from each
+referenced node to initialize the mapping.
 
-An uncontended access window can retain access after its timeslice
-expires. The scheduler requests a yield when the timeslice has expired
-and another window is waiting and force-closes the active window if it
-does not yield in time.
+Use the AW mapping to route request, idle and stopped events to the
+assigned scheduler. Use the scheduler ID to select the partition for
+grant, stop and close commands.
 
-Use hrtimers for GPU timeslices and stop/close completion deadlines.
-Start stop and close timers after successful command submission.
-
-Retry stop and close commands from workqueue context when submission
-returns -EAGAIN. Use scheduler reset work to recover from other
-command errors and completion timeouts.
+Record requests from unassigned access windows and forward them after
+assignment. Keep schedulers disabled while they have no assigned access
+windows. On non-partitioning GPUs, assign all AWs to PC0 if its
+access-window mask is absent or zero.
 
 Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 ---
+v3:
+- Read arm,access-window-mask from the configuration node referenced by
+  each <phandle partition-control-id> entry in
+  arm,partition-assignments.
+- Fail probe on duplicate or out-of-range partition-control IDs and on
+  errors reading a supplied access-window mask. An omitted mask remains
+  valid.
 v2:
-- Use sched_id instead of looking it up via the aw_id for sched to AW
-  operations.
-- Fix stale timer callback from running on a newer lease generation.
-- Fix following issues raised by sashiko:
-  - Simplify scheduler tear-down path.
-  - Fix timeout value truncation.
-  - Introduce retry path for commands that fail due to possibility of
-    partition commands being rejected due to transient state transition.
-  - Add check for allocation failure from devm_kasprintf
-  - Rollback failed suspend / resume.
-- Link: https://lore.kernel.org/all/20260922210022.394441F00893@smtp.kernel.org/
-v1:
-- Move grant, stop and close operations from workqueues into IRQ-safe
-  paths. Retains work for scheduler recovery.
-- Add closing phase and timer to ensure CLOSE_WINDOW completes in due
-  time, otherwise enter recovery handling.
-- Rename "grant_timeout_us" to "request_timeout" and "yield_timeout_us"
-  to "yield_timeout". Both units are now in milliseconds.
-- Add ABI documentation
+- Assign AWs to pc0 by default if no arm,access-window-mask is 0 or not
+  set.
+- Introduce assignment_lock to protect assignments allowing serialized
+  lookup without the need for READ_ONCE or WRITE_ONCE.
+- Add pending_aw_request_mask to track and replay pending requests
+  arriving before AW assignments are initialized.
 
- .../testing/sysfs-driver-panthor-arbitration  |  18 +
- MAINTAINERS                                   |   1 +
- drivers/gpu/drm/panthor/arbitration/Makefile  |   1 +
- .../panthor/arbitration/panthor_arbitration.h |   9 +
- .../arbitration/panthor_arbitration_drv.c     |  31 +
- .../arbitration/panthor_arbitration_sched.c   | 838 ++++++++++++++++++
- .../arbitration/panthor_arbitration_sched.h   |  38 +
- 7 files changed, 936 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-driver-panthor-arbitration
- create mode 100644 drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
- create mode 100644 drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
+ .../panthor/arbitration/panthor_arbitration.h |  23 ++
+ .../arbitration/panthor_arbitration_drv.c     | 259 +++++++++++++++++-
+ .../arbitration/panthor_arbitration_sched.c   |   2 +
+ .../arbitration/panthor_arbitration_sched.h   |   3 +
+ 4 files changed, 275 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-panthor-arbitration b/Documentation/ABI/testing/sysfs-driver-panthor-arbitration
-new file mode 100644
-index 0000000000000..fbd21270a2412
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-driver-panthor-arbitration
-@@ -0,0 +1,18 @@
-+What:		/sys/module/panthor_arbitration/parameters/request_timeout
-+Date:		September 2026
-+KernelVersion:	7.2.0
-+Contact:	Arm Ltd.
-+Description:
-+		Controls how long, in milliseconds, the arbitration scheduler
-+		allows an access window to keep the GPU before asking it to
-+		yield when another access window is waiting.
-+
-+What:		/sys/module/panthor_arbitration/parameters/yield_timeout
-+Date:		September 2026
-+KernelVersion:	7.2.0
-+Contact:	Arm Ltd.
-+Description:
-+		Controls how long, in milliseconds, the arbitration scheduler
-+		waits for an access window to yield the GPU after a stop request.
-+		If the timeout expires, the scheduler force-closes the access
-+		window.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a3fa154e27188..5bf373fe1309a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2404,6 +2404,7 @@ R:	Chris Diamand <chris.diamand@arm.com>
- L:	dri-devel@lists.freedesktop.org
- S:	Supported
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-+F:	Documentation/ABI/testing/sysfs-driver-panthor-arbitration
- F:	Documentation/devicetree/bindings/gpu/arm,mali-gen5-am*.yaml
- F:	Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
- F:	drivers/gpu/drm/ci/xfails/panthor*
-diff --git a/drivers/gpu/drm/panthor/arbitration/Makefile b/drivers/gpu/drm/panthor/arbitration/Makefile
-index 2d2684321d978..22ed68948fee3 100644
---- a/drivers/gpu/drm/panthor/arbitration/Makefile
-+++ b/drivers/gpu/drm/panthor/arbitration/Makefile
-@@ -4,6 +4,7 @@
- obj-$(CONFIG_DRM_PANTHOR_ARBITRATION) += panthor_arbitration.o
- panthor_arbitration-y := \
- 	panthor_arbitration_drv.o \
-+	panthor_arbitration_sched.o \
- 	panthor_partition_control.o \
- 	panthor_resource_group.o
- 
 diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-index 9612bfc6c4417..8d4c0aab12666 100644
+index 1350a5982a93b..9a6c251d962de 100644
 --- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
 +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-@@ -6,8 +6,10 @@
+@@ -4,9 +4,11 @@
+ #ifndef __PANTHOR_ARBITRATION_H__
+ #define __PANTHOR_ARBITRATION_H__
  
++#include <linux/bits.h>
  #include <linux/ioport.h>
  #include <linux/fwnode.h>
-+#include <linux/types.h>
+ #include <linux/types.h>
++#include <linux/spinlock.h>
  
  struct device;
-+struct panthor_arbitration_sched;
- struct panthor_partition_control;
- struct panthor_resource_group;
- 
-@@ -27,6 +29,13 @@ struct panthor_arbitration {
- 
- 	/** @rg: Pointer array to resource group data */
- 	struct panthor_resource_group *rg[AM_ARB_MAX_RG_COUNT];
+ struct panthor_arbitration_sched;
+@@ -16,6 +18,12 @@ struct panthor_resource_group;
+ #define AM_ARB_MAX_PC_COUNT			1
+ #define AM_ARB_MAX_RG_COUNT			1
+ #define AM_ARB_MAX_AW_COUNT			16
++#define AM_ARB_MAX_AW_MASK			GENMASK(AM_ARB_MAX_AW_COUNT - 1, 0)
 +
-+	/** @sched: Pointer to scheduler data. 1 sched per partition */
-+	struct panthor_arbitration_sched *sched[AM_ARB_MAX_PC_COUNT];
++struct panthor_arbitration_dt_info {
++	/** @default_aw_masks: Default per-partition AW assignments */
++	u32 default_aw_masks[AM_ARB_MAX_PC_COUNT];
++};
+ 
+ /**
+  * struct panthor_arbitration - Arbitration device
+@@ -32,6 +40,21 @@ struct panthor_arbitration {
+ 
+ 	/** @sched: Pointer to scheduler data. 1 sched per partition */
+ 	struct panthor_arbitration_sched *sched[AM_ARB_MAX_PC_COUNT];
++
++	/** @dt_info: Properties parsed from the device tree */
++	struct panthor_arbitration_dt_info dt_info;
++
++	/** @assignment_lock: Protects assignments */
++	spinlock_t assignment_lock;
++
++	/** @aw_sched_map: Tracks assignment of AW to sched instance */
++	s8 aw_sched_map[AM_ARB_MAX_AW_COUNT];
++
++	/**
++	 * @pending_aw_request_mask: Bitmap of unassigned AWs with pending
++	 * requests
++	 */
++	DECLARE_BITMAP(pending_aw_request_mask, AM_ARB_MAX_AW_COUNT);
  };
  
-+int panthor_arbitration_on_grant(struct panthor_arbitration *adev, u8 sched_id, u8 aw_id);
-+int panthor_arbitration_on_stop(struct panthor_arbitration *adev, u8 sched_id);
-+int panthor_arbitration_on_close(struct panthor_arbitration *adev, u8 sched_id);
-+
- #endif
+ /* AW to Arbiter events */
 diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-index 0e8ffd3c1e6da..f26dcdcbc9198 100644
+index 48016d0d88557..737dad522503b 100644
 --- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
 +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-@@ -11,6 +11,7 @@
+@@ -1,11 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0 or MIT
+ /* Copyright 2026 ARM Limited. All rights reserved. */
+ 
++#include <linux/bits.h>
+ #include <linux/module.h>
+ #include <linux/of_device.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/property.h>
+ #include <linux/types.h>
+ #include <linux/of_address.h>
  #include <linux/of.h>
+@@ -17,6 +19,29 @@
  
- #include "panthor_arbitration.h"
-+#include "panthor_arbitration_sched.h"
- #include "panthor_partition_control.h"
- #include "panthor_resource_group.h"
+ #define PANTHOR_PM_AUTOSUSPEND_DELAY_MS 100
  
-@@ -21,6 +22,10 @@ static int panthor_arbitration_runtime_suspend(struct device *dev)
++#define DT_ASSIGNMENTS				"arm,partition-assignments"
++#define DT_ASSIGNED_AW				"arm,access-window-mask"
++
++static int to_assigned_sched_idx(struct panthor_arbitration *adev, u8 aw_id)
++{
++	int idx = -1;
++
++	lockdep_assert_held(&adev->assignment_lock);
++
++	if (aw_id >= AM_ARB_MAX_AW_COUNT) {
++		dev_err(adev->dev, "Invalid AW ID (%u)", aw_id);
++		return -EINVAL;
++	}
++
++	idx = adev->aw_sched_map[aw_id];
++	if (idx < 0 || idx >= AM_ARB_MAX_PC_COUNT || !adev->sched[idx]) {
++		dev_warn_ratelimited(adev->dev, "AW%u not assigned to any sched", aw_id);
++		return -ENOENT;
++	}
++
++	return idx;
++};
++
+ static int panthor_arbitration_runtime_suspend(struct device *dev)
+ {
  	struct panthor_arbitration *adev = dev_get_drvdata(dev);
- 	int ret = 0;
- 
-+	ret = panthor_arbitration_sched_suspend(adev);
-+	if (ret)
-+		return ret;
-+
- 	ret = panthor_resource_group_suspend(adev);
- 	if (ret)
- 		return ret;
-@@ -45,6 +50,26 @@ static int panthor_arbitration_runtime_resume(struct device *dev)
- 	if (ret)
- 		return ret;
- 
-+	ret = panthor_arbitration_sched_resume(adev);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+/* Arbiter to AW events */
-+int panthor_arbitration_on_grant(struct panthor_arbitration *adev, u8 sched_id, u8 aw_id)
-+{
-+	return 0;
-+}
-+
-+int panthor_arbitration_on_stop(struct panthor_arbitration *adev, u8 sched_id)
-+{
-+	return 0;
-+}
-+
-+int panthor_arbitration_on_close(struct panthor_arbitration *adev, u8 sched_id)
-+{
+@@ -57,42 +82,240 @@ static int panthor_arbitration_runtime_resume(struct device *dev)
  	return 0;
  }
  
-@@ -71,6 +96,10 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_disable_pm;
- 
-+	ret = panthor_arbitration_sched_init(adev);
-+	if (ret)
-+		goto err_term;
-+
- 	ret = panthor_partition_control_init(adev);
- 	if (ret)
- 		goto err_term;
-@@ -94,6 +123,7 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
- 	of_platform_depopulate(dev);
- 
- err_term:
-+	panthor_arbitration_sched_term(adev);
- 	panthor_resource_group_term(adev);
- 	panthor_partition_control_term(adev);
- 	pm_runtime_put_sync_suspend(dev);
-@@ -119,6 +149,7 @@ static void panthor_arbitration_remove(struct platform_device *pdev)
- 
- 	pm_runtime_disable(adev->dev);
- 
-+	panthor_arbitration_sched_term(adev);
- 	panthor_partition_control_term(adev);
- 	panthor_resource_group_term(adev);
- 
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
-new file mode 100644
-index 0000000000000..23768739e9ef5
---- /dev/null
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
-@@ -0,0 +1,838 @@
-+// SPDX-License-Identifier: GPL-2.0 or MIT
-+/* Copyright 2026 ARM Limited. All rights reserved. */
-+
-+#include <linux/bits.h>
-+#include <linux/device.h>
-+#include <linux/kfifo.h>
-+#include <linux/moduleparam.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/time.h>
-+#include <linux/types.h>
-+
-+#include "panthor_arbitration.h"
-+#include "panthor_arbitration_sched.h"
-+#include "panthor_resource_group.h"
-+
-+static u32 request_timeout = 1 * MSEC_PER_SEC;
-+static u32 yield_timeout = 1 * MSEC_PER_SEC;
-+
-+module_param(request_timeout, uint, 0644);
-+MODULE_PARM_DESC(request_timeout, "Time the GPU will be granted to the AW in milliseconds.");
-+
-+module_param(yield_timeout, uint, 0644);
-+MODULE_PARM_DESC(yield_timeout, "Time, in milliseconds, within which the AW must yield the GPU.");
-+
-+enum arbitration_sched_phase {
-+	ARB_SCHED_PHASE_IDLE = 0,
-+	ARB_SCHED_PHASE_GRANTING,
-+	ARB_SCHED_PHASE_GRANTED,
-+	ARB_SCHED_PHASE_STOPPING,
-+	ARB_SCHED_PHASE_CLOSING,
-+	ARB_SCHED_PHASE_LOST,
-+};
-+
-+struct panthor_arbitration_timer {
-+	/** @timer: High-resolution timer */
-+	struct hrtimer timer;
-+
-+	/** @epoch: The lease generation for which the timer was triggered */
-+	u32 epoch;
-+};
-+
-+struct panthor_arbitration_work {
-+	/** @work: Work struct */
-+	struct work_struct work;
-+
-+	/** @aw_id: Window for which the work was queued */
-+	u8 aw_id;
-+
-+	/** @epoch: The lease generation for which the work was queued */
-+	u32 epoch;
-+};
-+
-+enum panthor_arbitration_retry_work {
-+	PANTHOR_ARB_WORK_STOP = 0,
-+	PANTHOR_ARB_WORK_CLOSE,
-+	PANTHOR_ARB_WORK_COUNT,
-+};
-+
-+struct panthor_arbitration_sched {
-+	/** @dev: Device pointer */
-+	struct device *dev;
-+
-+	/** @id: Scheduler index. Sched N maps to partition control N */
-+	u8 id;
-+
-+	/** @name: Scheduler name */
-+	char *name;
-+
-+	/** @waitqueue: Event wait queue. Not IRQ safe */
-+	wait_queue_head_t waitqueue;
-+
-+	/** @lock: Protects scheduler state */
-+	spinlock_t lock;
-+
-+	/** @queue: Pending request FIFO */
-+	DECLARE_KFIFO(queue, u8, 16);
-+
-+	/** @queued_mask: Mask of currently queued AWs */
-+	DECLARE_BITMAP(queued_mask, AM_ARB_MAX_AW_COUNT);
-+
-+	/** @active_aw_id: Currently active AW. Can be -1 */
-+	s8 active_aw_id;
-+
-+	/** @phase: Current scheduling phase */
-+	enum arbitration_sched_phase phase;
-+
-+	/** @epoch: Current active lease generation */
-+	u32 epoch;
-+
-+	/** @wq: Scheduler workqueue to dispatch events */
-+	struct workqueue_struct *wq;
-+
-+	/** @reset_work: Work to reset the scheduler */
-+	struct panthor_arbitration_work reset_work;
-+
-+	/** @retry_work: Work to retry an operation */
-+	struct panthor_arbitration_work retry_work;
-+
-+	/** @pending_retry_work: Retry work that is pending */
-+	DECLARE_BITMAP(pending_retry_work, PANTHOR_ARB_WORK_COUNT);
-+
-+	/** @grant_timer: Timer to indicate grant window has lapsed */
-+	struct panthor_arbitration_timer grant_timer;
-+
-+	/** @stop_timer: Timer to indicate yield window has lapsed */
-+	struct panthor_arbitration_timer stop_timer;
-+
-+	/** @close_timer: Timer to indicate close window has lapsed */
-+	struct panthor_arbitration_timer close_timer;
-+
-+	/** @disabled: Scheduler disabled. No further scheduling can happen */
-+	u32 disabled;
-+
-+	/**
-+	 * @grant_previously_expired: Grant period previously expired but was
-+	 * not asked to stop
-+	 */
-+	bool grant_previously_expired;
-+};
-+
-+static int arb_sched_on_stopped_locked(struct panthor_arbitration_sched *sched, u8 aw_id);
-+
-+static inline struct panthor_arbitration *
-+to_adev(struct panthor_arbitration_sched *sched)
++static u32 arbitration_get_sched_aw_mask(struct panthor_arbitration *adev,
++					 u8 sched_id)
 +{
-+	return dev_get_drvdata(sched->dev);
-+}
++	u32 aw_mask = 0;
 +
-+static inline struct panthor_arbitration_work *to_work(struct work_struct *w)
-+{
-+	return container_of(w, struct panthor_arbitration_work, work);
-+}
++	lockdep_assert_held(&adev->assignment_lock);
 +
-+static u32 panthor_arbitration_stop_timeout(struct panthor_arbitration_sched *sched)
-+{
-+	u64 timeout = (u64)READ_ONCE(request_timeout) + READ_ONCE(yield_timeout);
-+
-+	if (timeout > (u64)INT_MAX) {
-+		dev_warn_once(sched->dev, "request/yield timeout too large.");
-+		return INT_MAX;
++	for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++) {
++		if (adev->aw_sched_map[i] == sched_id)
++			aw_mask |= BIT(i);
 +	}
 +
-+	return timeout;
++	return aw_mask;
 +}
 +
-+static bool arb_sched_phase_reached(struct panthor_arbitration_sched *sched,
-+				    enum arbitration_sched_phase phase)
++static int arbitration_dt_parse_assigned_aw(struct panthor_arbitration *adev)
 +{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	return sched->phase == phase;
-+}
-+
-+/* This method is not IRQ safe as it sleeps. */
-+static int arb_sched_wait_phase(struct panthor_arbitration_sched *sched,
-+				enum arbitration_sched_phase phase,
-+				u32 timeout_ms)
-+{
-+	if (!wait_event_timeout(
-+		    sched->waitqueue, arb_sched_phase_reached(sched, phase),
-+		    msecs_to_jiffies(timeout_ms))) {
-+
-+		if (!arb_sched_phase_reached(sched, phase))
-+			return -ETIMEDOUT;
-+	}
-+
-+	return 0;
-+}
-+
-+static void arb_sched_queue_work(struct panthor_arbitration_sched *sched,
-+				 struct panthor_arbitration_work *work)
-+{
-+	lockdep_assert_held(&sched->lock);
-+
-+	work->aw_id = sched->active_aw_id;
-+	work->epoch = sched->epoch;
-+	queue_work(sched->wq, &work->work);
-+}
-+
-+static void arb_sched_queue_retry_work(struct panthor_arbitration_sched *sched,
-+				       enum panthor_arbitration_retry_work work)
-+{
-+	lockdep_assert_held(&sched->lock);
-+
-+	if (!test_and_set_bit(work, sched->pending_retry_work))
-+		arb_sched_queue_work(sched, &sched->retry_work);
-+}
-+
-+static int __arb_sched_stop_locked(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	ret = panthor_arbitration_on_stop(to_adev(sched), sched->id);
-+	if (ret == -EAGAIN) {
-+		arb_sched_queue_retry_work(sched, PANTHOR_ARB_WORK_STOP);
-+	} else if (ret) {
-+		dev_err(sched->dev, "%s: Failed to send yield to AW%u. %d",
-+			sched->name, sched->active_aw_id, ret);
-+
-+		arb_sched_queue_work(sched, &sched->reset_work);
-+	}
-+
-+	return ret;
-+}
-+
-+static void arb_sched_stop_locked(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	ret = __arb_sched_stop_locked(sched);
-+	if (!ret) {
-+		if (sched->phase != ARB_SCHED_PHASE_STOPPING) {
-+			dev_warn(sched->dev, "%s: Stop ACKED when not yielding",
-+				 sched->name);
-+			return;
-+		}
-+
-+		sched->stop_timer.epoch = sched->epoch;
-+		hrtimer_start(&sched->stop_timer.timer,
-+			      ms_to_ktime(yield_timeout), HRTIMER_MODE_REL);
-+	}
-+}
-+
-+static void arb_sched_grant_locked(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	ret = panthor_arbitration_on_grant(to_adev(sched), sched->id, sched->active_aw_id);
-+	if (!ret) {
-+		if (sched->phase != ARB_SCHED_PHASE_GRANTING) {
-+			dev_warn(sched->dev, "%s: Grant ACKED when not granting",
-+				 sched->name);
-+			return;
-+		}
-+
-+		if (sched->disabled) {
-+			sched->phase = ARB_SCHED_PHASE_STOPPING;
-+			arb_sched_stop_locked(sched);
-+		} else {
-+			sched->phase = ARB_SCHED_PHASE_GRANTED;
-+
-+			sched->grant_timer.epoch = sched->epoch;
-+			hrtimer_start(&sched->grant_timer.timer,
-+				      ms_to_ktime(request_timeout),
-+				      HRTIMER_MODE_REL);
-+		}
-+
-+		wake_up_all(&sched->waitqueue);
-+	} else if (ret < 0) {
-+		dev_err(sched->dev, "%s: Failed to grant access to AW%u. %d",
-+			sched->name, sched->active_aw_id, ret);
-+
-+		arb_sched_queue_work(sched, &sched->reset_work);
-+	}
-+}
-+
-+static int __arb_sched_close_locked(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	ret = panthor_arbitration_on_close(to_adev(sched), sched->id);
-+	if (ret == -EAGAIN) {
-+		arb_sched_queue_retry_work(sched, PANTHOR_ARB_WORK_CLOSE);
-+	} else if (ret < 0) {
-+		dev_err(sched->dev, "%s: Failed to close AW%u. %d", sched->name,
-+			sched->active_aw_id, ret);
-+
-+		arb_sched_queue_work(sched, &sched->reset_work);
-+	}
-+
-+	return ret;
-+}
-+
-+static void arb_sched_close_locked(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	ret = __arb_sched_close_locked(sched);
-+	if (!ret) {
-+		sched->close_timer.epoch = sched->epoch;
-+		hrtimer_start(&sched->close_timer.timer,
-+			      ms_to_ktime(yield_timeout), HRTIMER_MODE_REL);
-+	}
-+}
-+
-+static void arb_sched_request_stop_locked(struct panthor_arbitration_sched *sched)
-+{
-+	lockdep_assert_held(&sched->lock);
-+
-+	if (sched->phase != ARB_SCHED_PHASE_GRANTED)
-+		return;
-+
-+	if (sched->active_aw_id < 0)
-+		return;
-+
-+	/*
-+	 * In the event of a single requesting AW, let it continue to
-+	 * lease the GPU until another request comes in.
-+	 */
-+	if (!sched->disabled && kfifo_is_empty(&sched->queue)) {
-+		sched->grant_previously_expired = true;
-+		return;
-+	}
-+
-+	sched->phase = ARB_SCHED_PHASE_STOPPING;
-+	arb_sched_stop_locked(sched);
-+
-+	wake_up_all(&sched->waitqueue);
-+}
-+
-+static void arb_sched_request_stop(struct panthor_arbitration_sched *sched)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	arb_sched_request_stop_locked(sched);
-+}
-+
-+static void arb_sched_force_close_locked(struct panthor_arbitration_sched *sched)
-+{
-+	lockdep_assert_held(&sched->lock);
-+
-+	if (sched->phase == ARB_SCHED_PHASE_IDLE)
-+		return;
-+
-+	if (sched->active_aw_id < 0)
-+		return;
-+
-+	sched->phase = ARB_SCHED_PHASE_LOST;
-+
-+	arb_sched_close_locked(sched);
-+
-+	wake_up_all(&sched->waitqueue);
-+}
-+
-+static int arb_sched_force_close(struct panthor_arbitration_sched *sched)
-+{
-+	scoped_guard(spinlock_irqsave, &sched->lock)
-+		arb_sched_force_close_locked(sched);
-+
-+	return arb_sched_wait_phase(sched, ARB_SCHED_PHASE_IDLE,
-+				    panthor_arbitration_stop_timeout(sched));
-+}
-+
-+static int arb_sched_next_locked(struct panthor_arbitration_sched *sched)
-+{
-+	u8 aw_id;
-+
-+	lockdep_assert_held(&sched->lock);
-+
-+	if (sched->disabled)
-+		return 0;
-+
-+	/* already have a running aw */
-+	if (sched->active_aw_id >= 0)
-+		return 0;
-+
-+	/* nothing to schedule */
-+	if (kfifo_is_empty(&sched->queue))
-+		return 0;
-+
-+	if (!kfifo_get(&sched->queue, &aw_id)) {
-+		dev_warn(sched->dev, "%s: queue unexpectedly empty",
-+				sched->name);
-+		return -EINVAL;
-+	}
-+
-+	clear_bit(aw_id, sched->queued_mask);
-+
-+	sched->active_aw_id = aw_id;
-+	sched->epoch++;
-+	sched->phase = ARB_SCHED_PHASE_GRANTING;
-+
-+	arb_sched_grant_locked(sched);
-+
-+	wake_up_all(&sched->waitqueue);
-+
-+	return 0;
-+}
-+
-+static int arb_sched_next(struct panthor_arbitration_sched *sched)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	return arb_sched_next_locked(sched);
-+}
-+
-+static void arb_sched_reset_work(struct work_struct *work)
-+{
-+	struct panthor_arbitration_work *w = to_work(work);
-+	struct panthor_arbitration_sched *sched =
-+		container_of(w, struct panthor_arbitration_sched, reset_work);
-+
-+	guard(spinlock_irqsave)(&sched->lock);
-+	if (sched->epoch != w->epoch)
-+		return;
-+
-+	if (sched->active_aw_id != w->aw_id)
-+		return;
-+
-+	dev_warn(sched->dev, "%s: scheduler reset. active_aw=%u",
-+			sched->name, sched->active_aw_id);
-+
-+	arb_sched_force_close_locked(sched);
-+}
-+
-+static void arb_sched_retry_work(struct work_struct *work)
-+{
-+	struct panthor_arbitration_work *w = to_work(work);
-+	struct panthor_arbitration_sched *sched =
-+		container_of(w, struct panthor_arbitration_sched, retry_work);
-+	DECLARE_BITMAP(work_tmp, PANTHOR_ARB_WORK_COUNT);
-+
-+	guard(spinlock_irqsave)(&sched->lock);
-+	if (bitmap_empty(sched->pending_retry_work, PANTHOR_ARB_WORK_COUNT))
-+		return;
-+
-+	bitmap_copy(work_tmp, sched->pending_retry_work, PANTHOR_ARB_WORK_COUNT);
-+	bitmap_zero(sched->pending_retry_work, PANTHOR_ARB_WORK_COUNT);
-+
-+	if (sched->epoch != w->epoch || sched->active_aw_id != w->aw_id)
-+		return;
-+
-+	switch (sched->phase) {
-+	case ARB_SCHED_PHASE_STOPPING:
-+		if (test_bit(PANTHOR_ARB_WORK_STOP, work_tmp))
-+			arb_sched_stop_locked(sched);
-+		break;
-+	case ARB_SCHED_PHASE_CLOSING:
-+	case ARB_SCHED_PHASE_LOST:
-+		if (test_bit(PANTHOR_ARB_WORK_CLOSE, work_tmp))
-+			arb_sched_close_locked(sched);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+static enum hrtimer_restart
-+panthor_arbitration_sched_on_stop_timeout(struct hrtimer *timer)
-+{
-+	struct panthor_arbitration_timer *atmr = container_of(
-+		timer, struct panthor_arbitration_timer, timer);
-+	struct panthor_arbitration_sched *sched = container_of(
-+		atmr, struct panthor_arbitration_sched, stop_timer);
-+
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	if (hrtimer_is_queued(timer))
-+		return HRTIMER_NORESTART;
-+
-+	if (sched->epoch != atmr->epoch ||
-+	    sched->phase != ARB_SCHED_PHASE_STOPPING)
-+		return HRTIMER_NORESTART;
-+
-+	dev_warn(sched->dev,
-+		 "%s: AW%d failed to stop in time. Force closing...",
-+		 sched->name, sched->active_aw_id);
-+	arb_sched_force_close_locked(sched);
-+
-+	return HRTIMER_NORESTART;
-+}
-+
-+static enum hrtimer_restart
-+panthor_arbitration_sched_on_grant_timeout(struct hrtimer *timer)
-+{
-+	struct panthor_arbitration_timer *atmr = container_of(
-+		timer, struct panthor_arbitration_timer, timer);
-+	struct panthor_arbitration_sched *sched = container_of(
-+		atmr, struct panthor_arbitration_sched, grant_timer);
-+
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	if (hrtimer_is_queued(timer))
-+		return HRTIMER_NORESTART;
-+
-+	if (sched->epoch != atmr->epoch)
-+		return HRTIMER_NORESTART;
-+
-+	arb_sched_request_stop_locked(sched);
-+
-+	return HRTIMER_NORESTART;
-+}
-+
-+static enum hrtimer_restart
-+panthor_arbitration_sched_on_close_timeout(struct hrtimer *timer)
-+{
-+	struct panthor_arbitration_timer *atmr = container_of(
-+		timer, struct panthor_arbitration_timer, timer);
-+	struct panthor_arbitration_sched *sched = container_of(
-+		atmr, struct panthor_arbitration_sched, close_timer);
-+
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	if (hrtimer_is_queued(timer))
-+		return HRTIMER_NORESTART;
-+
-+	if (sched->epoch != atmr->epoch)
-+		return HRTIMER_NORESTART;
-+
-+	if (sched->phase != ARB_SCHED_PHASE_CLOSING &&
-+	    sched->phase != ARB_SCHED_PHASE_LOST)
-+		return HRTIMER_NORESTART;
-+
-+	dev_warn(sched->dev,
-+		 "%s: AW%d failed to close in time. Resetting scheduler...",
-+		 sched->name, sched->active_aw_id);
-+
-+	arb_sched_queue_work(sched, &sched->reset_work);
-+
-+	return HRTIMER_NORESTART;
-+}
-+
-+int panthor_arbitration_sched_on_request(struct panthor_arbitration_sched *sched, u8 aw_id)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	if (aw_id >= AM_ARB_MAX_AW_COUNT)
-+		return -EINVAL;
-+
-+	if (test_bit(aw_id, sched->queued_mask) ||
-+	    (sched->active_aw_id == aw_id &&
-+	     sched->phase != ARB_SCHED_PHASE_STOPPING)) {
-+		dev_warn(sched->dev, "%s: AW%u already in request queue.",
-+			 sched->name, aw_id);
-+		return -EEXIST;
-+	}
-+
-+	/* Always put onto queue */
-+	if (!kfifo_put(&sched->queue, aw_id)) {
-+		dev_err(sched->dev, "%s: request queue unexpectedly full",
-+			sched->name);
-+		return -ENOSPC;
-+	}
-+	set_bit(aw_id, sched->queued_mask);
-+
-+	/* No active AW, schedule next AW */
-+	if (sched->active_aw_id < 0)
-+		return arb_sched_next_locked(sched);
-+
-+	/*
-+	 * Grant timer for the current AW has previously expired, request it to
-+	 * yield the GPU.
-+	 */
-+	if (sched->grant_previously_expired)
-+		arb_sched_request_stop_locked(sched);
-+
-+	return 0;
-+}
-+
-+int panthor_arbitration_sched_on_idle(struct panthor_arbitration_sched *sched, u8 aw_id)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	if (aw_id >= AM_ARB_MAX_AW_COUNT)
-+		return -EINVAL;
-+
-+	if (sched->active_aw_id != aw_id)
-+		return 0;
-+
-+	if (sched->phase != ARB_SCHED_PHASE_GRANTED &&
-+	    sched->phase != ARB_SCHED_PHASE_STOPPING)
-+		return 0;
-+
-+	sched->phase = ARB_SCHED_PHASE_CLOSING;
-+	arb_sched_close_locked(sched);
-+
-+	return 0;
-+}
-+
-+static int arb_sched_on_stopped_locked(struct panthor_arbitration_sched *sched, u8 aw_id)
-+{
-+	if (aw_id >= AM_ARB_MAX_AW_COUNT)
-+		return -EINVAL;
-+
-+	if (sched->phase == ARB_SCHED_PHASE_IDLE)
-+		return 0;
-+
-+	if (sched->active_aw_id != aw_id)
-+		return 0;
-+
-+	/* retire old lease */
-+	sched->epoch++;
-+
-+	sched->grant_previously_expired = false;
-+	sched->active_aw_id = -1;
-+	sched->phase = ARB_SCHED_PHASE_IDLE;
-+	bitmap_zero(sched->pending_retry_work, PANTHOR_ARB_WORK_COUNT);
-+
-+	wake_up_all(&sched->waitqueue);
-+
-+	return arb_sched_next_locked(sched);
-+}
-+
-+int panthor_arbitration_sched_on_stopped(struct panthor_arbitration_sched *sched, u8 aw_id)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	return arb_sched_on_stopped_locked(sched, aw_id);
-+}
-+
-+static void arbitration_sched_disable_work(struct panthor_arbitration_sched *sched)
-+{
-+	disable_work_sync(&sched->reset_work.work);
-+	disable_work_sync(&sched->retry_work.work);
-+}
-+
-+static void arbitration_sched_cancel(struct panthor_arbitration_sched *sched)
-+{
-+	panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_PM);
-+	arbitration_sched_disable_work(sched);
-+	hrtimer_cancel(&sched->grant_timer.timer);
-+	hrtimer_cancel(&sched->stop_timer.timer);
-+	hrtimer_cancel(&sched->close_timer.timer);
-+}
-+
-+static void arbitration_sched_term(struct panthor_arbitration_sched *sched)
-+{
-+	panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_TERM);
-+
-+	if (!pm_runtime_status_suspended(sched->dev))
-+		WARN_ON(panthor_arbitration_sched_stop(sched));
-+
-+	arbitration_sched_cancel(sched);
-+}
-+
-+static int arbitration_sched_init(struct panthor_arbitration *adev, int i)
-+{
++	struct panthor_arbitration_dt_info *dt_info = &adev->dt_info;
 +	struct device *dev = adev->dev;
-+	struct panthor_arbitration_sched *sched;
++	u32 seen_mask = 0;
++	u8 seen_partitions = 0;
++	int ret;
 +
-+	sched = devm_kzalloc(dev, sizeof(*sched), GFP_KERNEL);
-+	if (!sched)
-+		return -ENOMEM;
++	if (!device_property_present(adev->dev, DT_ASSIGNMENTS))
++		return 0;
 +
-+	sched->name = devm_kasprintf(dev, GFP_KERNEL, "sched%d", i);
-+	if (!sched->name)
-+		return -ENOMEM;
++	for (int i = 0; ; i++) {
++		struct fwnode_handle *config __free(fwnode_handle) = NULL;
++		struct fwnode_reference_args ref;
++		u32 pc_id;
 +
-+	sched->id = i;
-+	sched->dev = dev;
++		ret = fwnode_property_get_reference_args(dev_fwnode(adev->dev),
++							 DT_ASSIGNMENTS, NULL,
++							 1, i, &ref);
 +
-+	sched->wq = devm_alloc_ordered_workqueue(dev, "%s-wq", 0, sched->name);
-+	if (!sched->wq)
-+		return -ENOMEM;
++		if (ret == -ENOENT) {
++			if (i == 0)
++				return dev_err_probe(
++					dev, -EINVAL,
++					"%s requires at least one valid entry",
++					DT_ASSIGNMENTS);
 +
-+	INIT_WORK(&sched->reset_work.work, arb_sched_reset_work);
-+	INIT_WORK(&sched->retry_work.work, arb_sched_retry_work);
++			/* Dense list. If we hit -ENOENT, we assume end of list */
++			break;
++		}
 +
-+	init_waitqueue_head(&sched->waitqueue);
++		if (ret)
++			return ret;
 +
-+	spin_lock_init(&sched->lock);
-+	INIT_KFIFO(sched->queue);
-+	sched->active_aw_id = -1;
-+	sched->phase = ARB_SCHED_PHASE_IDLE;
++		config = ref.fwnode;
 +
-+	hrtimer_setup(&sched->grant_timer.timer,
-+		      panthor_arbitration_sched_on_grant_timeout,
-+		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
-+	hrtimer_setup(&sched->stop_timer.timer,
-+		      panthor_arbitration_sched_on_stop_timeout,
-+		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
-+	hrtimer_setup(&sched->close_timer.timer,
-+		      panthor_arbitration_sched_on_close_timeout,
-+		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
++		if (!config || ref.nargs != 1)
++			return dev_err_probe(dev, -EINVAL, "Malformed %s",
++					     DT_ASSIGNMENTS);
 +
-+	adev->sched[i] = sched;
++		pc_id = ref.args[0];
++		if (pc_id >= AM_ARB_MAX_PC_COUNT)
++			return dev_err_probe(dev, -ERANGE,
++					     "partition %u >= %u not supported",
++					     pc_id, AM_ARB_MAX_PC_COUNT);
++
++		if (BIT(pc_id) & seen_partitions)
++			return dev_err_probe(dev, -EINVAL,
++					     "partition %u already present",
++					     pc_id);
++
++		seen_partitions |= BIT(pc_id);
++
++		if (!fwnode_property_present(ref.fwnode, DT_ASSIGNED_AW))
++			continue;
++
++		ret = fwnode_property_read_u32(ref.fwnode, DT_ASSIGNED_AW,
++					       &dt_info->default_aw_masks[pc_id]);
++		if (ret)
++			return dev_err_probe(dev, ret, "Malformed %s",
++					     DT_ASSIGNED_AW);
++	}
++
++	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
++		u32 aw_mask = dt_info->default_aw_masks[i];
++
++		if (aw_mask & ~GENMASK(AM_ARB_MAX_AW_COUNT - 1, 0))
++			return dev_err_probe(dev, -EINVAL, "%s[%d] entry exceeds max AW count",
++					     DT_ASSIGNED_AW, i);
++
++		if (aw_mask & seen_mask)
++			return dev_err_probe(dev, -EINVAL, "%s entries overlap",
++					     DT_ASSIGNED_AW);
++
++		seen_mask |= aw_mask;
++	}
 +
 +	return 0;
 +}
 +
-+void panthor_arbitration_sched_term(struct panthor_arbitration *adev)
++static int arbitration_dt_parse_properties(struct panthor_arbitration *adev)
 +{
-+	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
-+		struct panthor_arbitration_sched *sched = adev->sched[i];
++	return arbitration_dt_parse_assigned_aw(adev);
++}
 +
-+		if (!sched)
++static int arbitration_sched_try_start(struct panthor_arbitration *adev, u8 sched_id)
++{
++	struct panthor_arbitration_sched *sched;
++	u32 aw_mask;
++
++	if (!adev->sched[sched_id])
++		return -EINVAL;
++
++	sched = adev->sched[sched_id];
++
++	scoped_guard(spinlock_irqsave, &adev->assignment_lock)
++		aw_mask = arbitration_get_sched_aw_mask(adev, sched_id);
++
++	if (aw_mask)
++		panthor_arbitration_sched_disable_clear(sched, ARB_SCHED_DISABLE_RESOURCE);
++	else
++		panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_RESOURCE);
++
++	return panthor_arbitration_sched_start(sched);
++}
++
++static void arbitration_retry_pending_requests(struct panthor_arbitration *adev, u32 mask)
++{
++	unsigned long aw_mask = mask;
++	u8 aw_id;
++
++	for_each_set_bit(aw_id, &aw_mask, AM_ARB_MAX_AW_COUNT) {
++		int ret;
++
++		if (!test_and_clear_bit(aw_id, adev->pending_aw_request_mask))
 +			continue;
 +
-+		arbitration_sched_term(sched);
++		ret = panthor_arbitration_on_request(adev, aw_id);
++		if (ret && ret != -EEXIST)
++			set_bit(aw_id, adev->pending_aw_request_mask);
 +	}
 +}
 +
-+int panthor_arbitration_sched_init(struct panthor_arbitration *adev)
++static int arbitration_resource_init(struct panthor_arbitration *adev)
 +{
++	struct panthor_arbitration_dt_info *dt_info = &adev->dt_info;
++
++	/*
++	 * If arm,access-window-mask is not defined or set to 0, assign AWs to
++	 * PC0 by default.
++	 */
++	if (!dt_info->default_aw_masks[0])
++		dt_info->default_aw_masks[0] = AM_ARB_MAX_AW_MASK;
 +
 +	for (int i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
-+		int ret = arbitration_sched_init(adev, i);
++		unsigned long pc_aw_mask = dt_info->default_aw_masks[i];
++		u8 aw_id;
++		int ret;
 +
-+		if (ret == -ENODEV)
++		if (!adev->pc[i] || !adev->sched[i])
 +			continue;
 +
++		scoped_guard(spinlock_irqsave, &adev->assignment_lock) {
++			for_each_set_bit(aw_id, &pc_aw_mask, AM_ARB_MAX_AW_COUNT)
++				adev->aw_sched_map[aw_id] = i;
++		}
++
++		ret = arbitration_sched_try_start(adev, i);
 +		if (ret)
 +			return ret;
 +	}
 +
-+	return 0;
-+}
-+
-+int panthor_arbitration_sched_suspend(struct panthor_arbitration *adev)
-+{
-+	int ret;
-+	int i;
-+
-+	for (i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
-+		struct panthor_arbitration_sched *sched = adev->sched[i];
-+
-+		if (!sched)
-+			continue;
-+
-+		panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_PM);
-+		ret = panthor_arbitration_sched_stop(sched);
-+		if (ret)
-+			goto err_rollback;
-+	}
++	arbitration_retry_pending_requests(adev, AM_ARB_MAX_AW_MASK);
 +
 +	return 0;
++}
 +
-+err_rollback:
-+	for (; i >= 0; i--) {
-+		struct panthor_arbitration_sched *sched = adev->sched[i];
+ /* AW to Arbiter events */
+ int panthor_arbitration_on_request(struct panthor_arbitration *adev, u8 aw_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_arbitration_sched_on_request(adev->sched[0], aw_id);
++	int idx;
 +
-+		if (!sched)
-+			continue;
++	guard(spinlock_irqsave)(&adev->assignment_lock);
 +
-+		panthor_arbitration_sched_disable_clear(sched, ARB_SCHED_DISABLE_PM);
-+		panthor_arbitration_sched_start(sched);
++	idx = to_assigned_sched_idx(adev, aw_id);
++
++	if (idx == -ENOENT) {
++		set_bit(aw_id, adev->pending_aw_request_mask);
++
++		return 0;
++	} else if (idx < 0) {
++		return idx;
 +	}
 +
-+	return ret;
-+}
++	return panthor_arbitration_sched_on_request(adev->sched[idx], aw_id);
+ }
+ 
+ int panthor_arbitration_on_idle(struct panthor_arbitration *adev, u8 aw_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_arbitration_sched_on_idle(adev->sched[0], aw_id);
++	int idx;
 +
-+int panthor_arbitration_sched_resume(struct panthor_arbitration *adev)
-+{
-+	int ret;
-+	int i;
++	guard(spinlock_irqsave)(&adev->assignment_lock);
 +
-+	for (i = 0; i < AM_ARB_MAX_PC_COUNT; i++) {
-+		struct panthor_arbitration_sched *sched = adev->sched[i];
++	idx = to_assigned_sched_idx(adev, aw_id);
 +
-+		if (!sched)
-+			continue;
++	if (idx < 0)
++		return idx;
 +
-+		panthor_arbitration_sched_disable_clear(sched, ARB_SCHED_DISABLE_PM);
-+		ret = panthor_arbitration_sched_start(sched);
-+		if (ret)
-+			goto err_rollback;
-+	}
++	return panthor_arbitration_sched_on_idle(adev->sched[idx], aw_id);
+ }
+ 
+ int panthor_arbitration_on_stopped(struct panthor_arbitration *adev, u8 aw_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_arbitration_sched_on_stopped(adev->sched[0], aw_id);
++	int idx;
 +
-+	return 0;
++	guard(spinlock_irqsave)(&adev->assignment_lock);
 +
-+err_rollback:
-+	for (; i >= 0; i--) {
-+		struct panthor_arbitration_sched *sched = adev->sched[i];
++	idx = to_assigned_sched_idx(adev, aw_id);
 +
-+		if (!sched)
-+			continue;
++	if (idx < 0)
++		return idx;
 +
-+		panthor_arbitration_sched_disable_set(sched, ARB_SCHED_DISABLE_PM);
-+		panthor_arbitration_sched_stop(sched);
-+	}
++	return panthor_arbitration_sched_on_stopped(adev->sched[idx], aw_id);
+ }
+ 
+ /* Arbiter to AW events */
+ int panthor_arbitration_on_grant(struct panthor_arbitration *adev, u8 sched_id, u8 aw_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_partition_control_open_window(adev->pc[0], aw_id);
++	return panthor_partition_control_open_window(adev->pc[sched_id], aw_id);
+ }
+ 
+ int panthor_arbitration_on_stop(struct panthor_arbitration *adev, u8 sched_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_partition_control_yield_now(adev->pc[0]);
++	return panthor_partition_control_yield_now(adev->pc[sched_id]);
+ }
+ 
+ int panthor_arbitration_on_close(struct panthor_arbitration *adev, u8 sched_id)
+ {
+-	/* TODO: AW to PC assignment */
+-	return panthor_partition_control_close_window(adev->pc[0]);
++	return panthor_partition_control_close_window(adev->pc[sched_id]);
+ }
+ 
+ static int panthor_arbitration_probe(struct platform_device *pdev)
+@@ -110,8 +333,16 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
+ 
+ 	adev->dev = dev;
+ 
++	spin_lock_init(&adev->assignment_lock);
++	for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++)
++		adev->aw_sched_map[i] = -1;
 +
-+	return ret;
-+}
+ 	dev_set_drvdata(dev, adev);
+ 
++	ret = arbitration_dt_parse_properties(adev);
++	if (ret)
++		return ret;
 +
-+/**
-+ * panthor_arbitration_sched_stop - Stop active aw and pause scheduler
-+ *
-+ * @sched: Pointer to arbitration scheduler
-+ *
-+ * This method is not IRQ safe as it waits for on_stopped() to be called.
-+ */
-+int panthor_arbitration_sched_stop(struct panthor_arbitration_sched *sched)
-+{
-+	int ret;
+ 	pm_runtime_enable(dev);
+ 
+ 	ret = pm_runtime_resume_and_get(dev);
+@@ -130,6 +361,10 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_term;
+ 
++	ret = arbitration_resource_init(adev);
++	if (ret)
++		goto err_term;
 +
-+	arb_sched_request_stop(sched);
-+
-+	/*
-+	 * Provisionally waiting for up to 2x yield_timeout, but path may
-+	 * include time taken for panthor_arbitration_on_grant() to complete
-+	 * if sched_request_stop() is called while in the GRANTING state.
-+	 *
-+	 * Realistically, if granting takes more than yield_timeout, HW is in
-+	 * bad state either way. Best continue and stop the scheduler.
-+	 */
-+	ret = arb_sched_wait_phase(sched, ARB_SCHED_PHASE_IDLE,
-+				   panthor_arbitration_stop_timeout(sched));
-+	if (ret) {
-+		/*
-+		 * TODO: handle the timeout here by escalating the error when
-+		 * reset escalation is supported.
-+		 */
-+		ret = arb_sched_force_close(sched);
-+	}
-+
-+	/* Should no longer have any further activity. Cancel timer. */
-+	hrtimer_cancel(&sched->grant_timer.timer);
-+	hrtimer_cancel(&sched->stop_timer.timer);
-+	hrtimer_cancel(&sched->close_timer.timer);
-+	flush_workqueue(sched->wq);
-+
-+	scoped_guard(spinlock_irqsave, &sched->lock)
-+		if (sched->phase == ARB_SCHED_PHASE_IDLE)
-+			return 0;
-+
-+	return ret;
-+}
-+
-+int panthor_arbitration_sched_start(struct panthor_arbitration_sched *sched)
-+{
-+	return arb_sched_next(sched);
-+}
-+
-+void panthor_arbitration_sched_disable_set(struct panthor_arbitration_sched *sched,
-+					   enum panthor_arb_sched_disable_reason reason)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	sched->disabled |= BIT(reason);
-+}
-+
-+void panthor_arbitration_sched_disable_clear(struct panthor_arbitration_sched *sched,
-+					     enum panthor_arb_sched_disable_reason reason)
-+{
-+	guard(spinlock_irqsave)(&sched->lock);
-+
-+	sched->disabled &= ~BIT(reason);
-+}
+ 	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
+ 	if (ret)
+ 		goto err_depopulate;
+diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
+index 23768739e9ef5..95a7685a5b3d6 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
++++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.c
+@@ -662,6 +662,8 @@ static int arbitration_sched_init(struct panthor_arbitration *adev, int i)
+ 	INIT_KFIFO(sched->queue);
+ 	sched->active_aw_id = -1;
+ 	sched->phase = ARB_SCHED_PHASE_IDLE;
++	/* Scheduler is disabled until its resources are configured */
++	sched->disabled = BIT(ARB_SCHED_DISABLE_RESOURCE);
+ 
+ 	hrtimer_setup(&sched->grant_timer.timer,
+ 		      panthor_arbitration_sched_on_grant_timeout,
 diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
-new file mode 100644
-index 0000000000000..4d0f72838d218
---- /dev/null
+index 4d0f72838d218..187124ac39a5e 100644
+--- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
 +++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_sched.h
-@@ -0,0 +1,38 @@
-+/* SPDX-License-Identifier: GPL-2.0 or MIT */
-+/* Copyright 2026 ARM Limited. All rights reserved. */
+@@ -15,6 +15,9 @@ enum panthor_arb_sched_disable_reason {
+ 
+ 	/** @ARB_SCHED_DISABLE_TERM: scheduler disabled for termination */
+ 	ARB_SCHED_DISABLE_TERM,
 +
-+#ifndef __PANTHOR_ARBITRATION_SCHED_H__
-+#define __PANTHOR_ARBITRATION_SCHED_H__
-+
-+#include <linux/types.h>
-+
-+struct panthor_arbitration;
-+struct panthor_arbitration_sched;
-+
-+enum panthor_arb_sched_disable_reason {
-+	/** @ARB_SCHED_DISABLE_PM: scheduler disabled due to PM suspend */
-+	ARB_SCHED_DISABLE_PM = 0,
-+
-+	/** @ARB_SCHED_DISABLE_TERM: scheduler disabled for termination */
-+	ARB_SCHED_DISABLE_TERM,
-+};
-+
-+int panthor_arbitration_sched_init(struct panthor_arbitration *adev);
-+void panthor_arbitration_sched_term(struct panthor_arbitration *adev);
-+
-+int panthor_arbitration_sched_suspend(struct panthor_arbitration *adev);
-+int panthor_arbitration_sched_resume(struct panthor_arbitration *adev);
-+
-+int panthor_arbitration_sched_stop(struct panthor_arbitration_sched *sched);
-+int panthor_arbitration_sched_start(struct panthor_arbitration_sched *sched);
-+
-+void panthor_arbitration_sched_disable_set(struct panthor_arbitration_sched *sched,
-+					   enum panthor_arb_sched_disable_reason reason);
-+void panthor_arbitration_sched_disable_clear(struct panthor_arbitration_sched *sched,
-+					     enum panthor_arb_sched_disable_reason reason);
-+
-+int panthor_arbitration_sched_on_request(struct panthor_arbitration_sched *sched, u8 aw_id);
-+int panthor_arbitration_sched_on_idle(struct panthor_arbitration_sched *sched, u8 aw_id);
-+int panthor_arbitration_sched_on_stopped(struct panthor_arbitration_sched *sched, u8 aw_id);
-+
-+#endif
++	/** @ARB_SCHED_DISABLE_RESOURCE: No resource assigned. scheduler disabled. */
++	ARB_SCHED_DISABLE_RESOURCE,
+ };
+ 
+ int panthor_arbitration_sched_init(struct panthor_arbitration *adev);
 -- 
 2.43.0
 
