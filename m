@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5394D606A31D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA0E606A6A8
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GayR455n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fT4QMJ6p
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF6CB10EC07;
-	Wed,  9 Dec 2026 16:49:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 772CE112490;
+	Wed,  9 Dec 2026 16:50:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E06110EC07
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:48:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F20381124B4
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:50:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 02A0A412A3;
- Wed,  9 Dec 2026 16:48:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85211F0092B;
- Wed,  9 Dec 2026 16:48:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B6D60418CF;
+ Wed,  9 Dec 2026 16:50:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C351F00936;
+ Wed,  9 Dec 2026 16:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796834934;
- bh=adyVRsX1GaZfH2YykS5gVjgX40jm8afrzCQkgGOlhjE=;
+ s=k20260515; t=1796835019;
+ bh=L/SNSeIBM9HCF+JLiiOnGKjNetaGUnAvHxjH+nrXSnI=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=GayR455nChFCKFPYA+74HTnVOrQ2eQlU6yKGLy6w0WB2rnbR4gNVOOKDaFhmCbxu7
- 2887wvJxsfUDpSLjYVDijX1YAGyb5XkvQDj5XCGC6r/YTJHUObsBnEcsF9jyEeRhhl
- FmeTF9d0wNRlbUzrUbyv7c7/GFWXe/jE1m8PZHrN4p15DJ1zIl+jAoS0AEpbWfvZK1
- 86RU9+imGT1+x9lkvOo2VeB540SrqzxQWDXnnHbb2N9fS/gsSjSFy6Dbr5Z8emj5RM
- 9hacsEZn+1TzykWMoM5guGfTpm5DPxZrd4Sh4JDl4uEnUgPlfB1Hy2GTkvyiYRTBMt
- ZLbYpwCXJTIig==
-Message-ID: <sashiko-outbox-259184@kernel.org>
+ b=fT4QMJ6pgCdJFPVEZqGKW0Db5ux9/jTLaAI6lfuiAKFXe7GMYHHVRqcc4h1Qj+pN4
+ JErO+5a2v3pz1x/JbVUC88Q5yvC2U8JQIlPdl3EZWi7gq0X1OG3tx6DAO9PONqnmb7
+ S7+36ES5/ix7jP4jzFqjdiwZnUErXVg8o9B5FZtfzUKMad67xsqzVYpExUUOVp6u5n
+ 7F/1fA+CliSmlxRow+2Cm19CA1CVnPOYdmKYpFiSyMIN1B8eJ79XkAFcwEVfjJx4Cw
+ nq0vuhAtvLYPIkGc+IYZSIC1Kot7dUdAU0MD+mNkCCNjhjkBI9bj446uATeh+/dF6P
+ +E67YZYnCMhzw==
+Message-ID: <sashiko-outbox-259189@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 12/17] drm/panthor: Synchronize HW component PM
- transitions
+Subject: Re: [PATCH v3 17/17] drm/panthor: Reset partitions before starting
+ arbitration
 To: "Karunika Choo" <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209161518.3540772-13-karunika.choo@arm.com>
+In-Reply-To: <20261209161518.3540772-18-karunika.choo@arm.com>
 References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-13-karunika.choo@arm.com>
+ <20261209161518.3540772-18-karunika.choo@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:48:54 +0000
+Date: Wed, 09 Dec 2026 16:50:19 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,233 +59,100 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/panthor: HW component PM helpers race with system suspend
-  and unplug
-- [High] drm/panthor: panthor_device_reset_work() bypasses HW component
-  PM sync
-- [High] drm/panthor: panthor_sched_suspend() races with HW component
-  suspend
-- [Medium] drm/panthor: missing reset fallback in
-  panthor_device_resume_hw_components()
+- [Medium] drm/panthor: adev->pc[i] left set when
+  partition_ensure_reset() fails
+- [Low] drm/panthor: partition_ensure_reset() polls strictly for
+  WINDOW_OPEN
 --
 
-commit d534462b3b9d0075738352b4c0e8f71b5bf77a1d
+commit b0e0e147c67139493c0bb28fe6779adcc985338f
 Author: Karunika Choo <karunika.choo@arm.com>
 
-drm/panthor: Synchronize HW component PM transitions
+drm/panthor: Reset partitions before starting arbitration
 
-This commit splits hardware component suspend and resume into exported
-helpers protected by ptdev->pm.hw_component_lock and tracked with
-ptdev->pm.hw_component_state.
+This commit masks partition interrupts during initialization and adds
+partition_ensure_reset() to bring each partition back to PART_STATE_RESET
+before enabling interrupts.
 
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/p=
-anthor/panthor_device.c
-> index 98c0dd3ce7bcb..2ccd8ad6318d1 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.c
-> +++ b/drivers/gpu/drm/panthor/panthor_device.c
+> diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_partition_contro=
+l.c b/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
+> index 3b472403f49d1..2c0f8dc0b3bfb 100644
+> --- a/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
+> +++ b/drivers/gpu/drm/panthor/arbitration/panthor_partition_control.c
 
 [ ... ]
 
-> @@ -484,21 +491,55 @@ int panthor_device_mmap_io(struct panthor_device *p=
-tdev, struct vm_area_struct *
->  	return 0;
+> @@ -368,6 +369,54 @@ void panthor_partition_control_term(struct panthor_a=
+rbitration *adev)
+>  	}
 >  }
 > =20
-> -static int panthor_device_resume_hw_components(struct panthor_device *pt=
-dev)
-> +int panthor_device_suspend_hw_components(struct panthor_device *ptdev)
+> +static int partition_ensure_reset(struct panthor_partition_control *pc)
 > +{
-> +	guard(mutex)(&ptdev->pm.hw_component_lock);
+> +	int ret =3D 0;
+> +	int count =3D 0;
 > +
-> +	if (atomic_read(&ptdev->pm.hw_component_state) =3D=3D
-> +	    PANTHOR_DEVICE_PM_STATE_SUSPENDED)
+> +again:
+> +	if ((count >=3D PART_ENSURE_RESET_RETRY_COUNT) &&
+> +	    (partition_state_get(pc) !=3D PART_STATE_RESET))
+> +		return -ETIMEDOUT;
+> +
+> +	count++;
+> +
+> +	switch (partition_state_get(pc)) {
+> +	case PART_STATE_RESET:
+> +		/* clear any remnants of this operation */
+> +		gpu_write(pc->iomem, AM_PART_IRQ_CLEAR, PART_CONTROL_IRQ_MASK);
+> +		pc->closing =3D false;
+> +		pc->last_cmd.aw_id =3D AW_UNASSIGNED;
+> +		pc->last_cmd.cmd =3D 0;
 > +		return 0;
-> +
-> +	if (!pm_runtime_suspended(ptdev->base.dev)) {
-> +		panthor_fw_suspend(ptdev);
-> +		panthor_mmu_suspend(ptdev);
-> +		panthor_gpu_suspend(ptdev);
-> +		panthor_pwr_suspend(ptdev);
-> +	}
-> +
-> +	atomic_set(&ptdev->pm.hw_component_state,
-> +		   PANTHOR_DEVICE_PM_STATE_SUSPENDED);
-> +
-> +	return 0;
-> +}
+> +	case PART_STATE_WINDOW_OPENING:
+> +		ret =3D partition_state_wait(pc, PART_STATE_WINDOW_OPEN);
+> +		fallthrough;
 
-[Severity: High]
-Can panthor_device_resume_hw_components() race with system suspend disabling
-clocks and perform unclocked MMIO?
+[Severity: Low]
+Can this stall probe for the full 5-second timeout if hardware advances past
+PART_STATE_WINDOW_OPEN before partition_state_wait() observes it?
 
-Neither helper checks outer ptdev->pm.state or drm_dev_enter(), and
-panthor_device_suspend() drops hw_component_lock before calling
-clk_disable_unprepare().  During system suspend, pm_runtime_force_suspend()
-increments disable_depth while leaving runtime_status at RPM_ACTIVE, so
-queue_run_job() on sched->wq (wired in commit "drm/panthor: Route HW
-component PM through access windows") gets 0 from
-pm_runtime_resume_and_get() and enters
-panthor_device_resume_hw_components():
+partition_state_wait() polls for strict equality up to
+PART_STATE_TRANSITION_TIMEOUT_US.  If preemption or poll sleep happens while
+an autonomous reset moves the partition on to PART_STATE_WINDOW_CLOSED or
+PART_STATE_RESET, the wait times out before falling through.
 
-CPU0 (system suspend)           CPU1 (sched->wq)
-pm_runtime_force_suspend()
-  pm_runtime_disable()
-  panthor_device_suspend()
-    ...suspend_hw_components()
-      state =3D SUSPENDED
-      unlock(hw_component_lock)
-                                queue_run_job()
-                                  panthor_device_resume_and_get()
-                                    rpm_resume() -> 1 (RPM_ACTIVE)
-                                    ...
-                                    panthor_device_resume_hw_components()
-                                      state =3D ACTIVE
-    clk_disable_unprepare(...)  <-- clocks off while state is ACTIVE
+Polling until the state leaves PART_STATE_WINDOW_OPENING and jumping to aga=
+in
+would avoid that stall.
 
-If CPU1 runs after clk_disable_unprepare(), PWR/GPU/MMU/FW MMIO runs with
-clocks off, which triggers synchronous external aborts on ARM64; if it runs
-before, hw_component_state is left ACTIVE and the next system resume skips
-reinitializing the hardware.
+[ ... ]
 
-In panthor_device_suspend_hw_components(), lockless pm_runtime_suspended()
-also returns false whenever disable_depth > 0 or !CONFIG_PM, so it does not
-guard against unclocked MMIO during or after pm_runtime_force_suspend().
-
-Exporting both helpers without drm_dev_enter() additionally allows callers
-such as queue_run_job() or panthor_query_timestamp_info() to access MMIO
-after panthor_device_unplug().
-
-> +int panthor_device_resume_hw_components(struct panthor_device *ptdev)
->  {
->  	int ret;
+> @@ -429,6 +479,10 @@ static int partition_control_init(struct panthor_arb=
+itration *adev, int i)
 > =20
-> +	guard(mutex)(&ptdev->pm.hw_component_lock);
-> +
-> +	if (atomic_read(&ptdev->pm.hw_component_state) =3D=3D
-> +	    PANTHOR_DEVICE_PM_STATE_ACTIVE)
-> +		return 0;
-> +
->  	panthor_pwr_resume(ptdev);
->  	panthor_gpu_resume(ptdev);
->  	panthor_mmu_resume(ptdev);
+>  	adev->pc[i] =3D pc;
 > =20
->  	ret =3D panthor_fw_resume(ptdev);
-> -	if (!ret)
-> +	if (!ret) {
-> +		atomic_set(&ptdev->pm.hw_component_state,
-> +			   PANTHOR_DEVICE_PM_STATE_ACTIVE);
->  		return 0;
-> +	}
+> +	ret =3D partition_ensure_reset(pc);
+> +	if (ret)
+> +		return ret;
+> +
+>  	partition_irq_resume(pc);
 > =20
->  	panthor_mmu_suspend(ptdev);
->  	panthor_gpu_suspend(ptdev);
->  	panthor_pwr_suspend(ptdev);
-> +
-> +	atomic_set(&ptdev->pm.hw_component_state,
-> +		   PANTHOR_DEVICE_PM_STATE_SUSPENDED);
-> +
->  	return ret;
->  }
-
-[Severity: High]
-What synchronizes panthor_device_reset_work() with
-panthor_device_resume_hw_components() and
-panthor_device_suspend_hw_components()?
-
-panthor_device_reset_work() only checks outer ptdev->pm.state, which now
-stays PANTHOR_DEVICE_PM_STATE_ACTIVE while access-window arbitration
-suspends and resumes hardware components.  Even with commit "drm/panthor:
-Prevent missed post-yield cleanup due to reset", an ioctl path such as
-panthor_query_timestamp_info() transitions aw->state to
-PANTHOR_AW_STATE_GPU_GRANTED before resuming hardware components:
-
-CPU0 (reset.wq)                 CPU1 (ioctl)
-                                panthor_query_timestamp_info()
-                                  ... -> panthor_aw_request()
-                                  panthor_device_resume_hw_components()
-                                    lock(hw_component_lock)
-panthor_device_reset_work()
-  // pm.state =3D=3D ACTIVE
-  panthor_fw_pre_reset()        panthor_fw_resume()  <-- concurrent HW ops
-  panthor_hw_soft_reset()
-
-This races on ptdev->reset.fast, FW/MMU/GPU IRQs, and MCU boot, which can
-leave the GPU wedged with IRQs disabled or cause panthor_fw_post_reset() to
-fail and permanently unplug the device via panthor_device_unplug().
-
-Note that panthor_device_suspend_hw_components() calls
-panthor_fw_suspend() -> cancel_delayed_work_sync(&ptdev->fw->watchdog.ping_=
-work)
-on the ordered ptdev->reset.wq while holding hw_component_lock, so
-panthor_device_reset_work() cannot take hw_component_lock directly without
-an ABBA deadlock against ptdev->reset.wq.
+>  	return 0;
 
 [Severity: Medium]
-Should the ptdev->reset.pending check and fast-to-slow reset fallback move
-inside panthor_device_resume_hw_components()?
+Should adev->pc[i] only be assigned after partition_ensure_reset() succeeds?
 
-Right now both remain in panthor_device_resume() outside hw_component_lock.
-When an access window closes while runtime PM remains active, commit
-"drm/panthor: Tolerate access-window loss during HW waits" makes
-panthor_fw_mcu_halted() return true and set ptdev->reset.fast =3D true
-without a graceful MCU halt, and the next caller resumes via
-panthor_device_resume_hw_components() directly (in commit "drm/panthor:
-Route HW component PM through access windows").
+When partition_ensure_reset() fails, panthor_arbitration_probe() unwinds via
+panthor_partition_control_term() while runtime PM is still active.  With
+adev->pc[i] already set, panthor_partition_control_term() runs window_close=
+()
+and partition_state_wait() under WARN_ON() on the unrecovered partition.
 
-As a result, pending resets are ignored and a failed fast-reset
-panthor_fw_resume() leaves ptdev->reset.fast true across retries instead of
-reloading firmware sections, triggering drm_WARN_ON() in tick_work() and
-queue_run_job().  Moving both checks under hw_component_lock inside
-panthor_device_resume_hw_components() also avoids mutating
-ptdev->reset.fast without hw_component_lock in panthor_device_resume().
-
-[ ... ]
-
-> @@ -609,10 +650,7 @@ int panthor_device_suspend(struct device *dev)
->  		 * The end of the reset will happen in the resume path though.
->  		 */
->  		panthor_sched_suspend(ptdev);
-> -		panthor_fw_suspend(ptdev);
-> -		panthor_mmu_suspend(ptdev);
-> -		panthor_gpu_suspend(ptdev);
-> -		panthor_pwr_suspend(ptdev);
-> +		panthor_device_suspend_hw_components(ptdev);
->  		drm_dev_exit(cookie);
->  	}
-
-[Severity: High]
-Can an external caller invoke panthor_device_suspend_hw_components() while
-panthor_sched_suspend() is running?
-
-panthor_sched_suspend() runs outside hw_component_lock, and
-panthor_device_suspend_hw_components() does not synchronize against bound
-CSG groups.  During pm_runtime_force_suspend(), runtime_status stays
-RPM_ACTIVE with disable_depth > 0, so panthor_aw_post_yield_work() (on a
-non-freezable workqueue in commit "drm/panthor: Route HW component PM
-through access windows") passes pm_runtime_barrier() and
-!pm_runtime_suspended() concurrently with panthor_sched_suspend():
-
-CPU0 (system suspend)           CPU1 (aw->wq)
-pm_runtime_force_suspend()
-  panthor_device_suspend()
-    panthor_sched_suspend()
-                                panthor_aw_post_yield_work()
-                                  panthor_device_suspend_hw_components()
-                                    panthor_mmu_suspend()
-                                      panthor_vm_release_as_locked()
-                                        // active_cnt =3D 0, id =3D -1
-      group_unbind_locked()
-        panthor_vm_idle()
-          refcount_dec_...()    <-- refcount underflow
-
-panthor_vm_idle() then underflows and saturates vm->as.active_cnt so later
-panthor_vm_active() calls skip AS slot assignment and leave vm->as.id =3D=
-=3D -1,
-while concurrent panthor_fw_suspend() halts the MCU and causes CSG suspend
-timeouts that terminate healthy groups.
+That triggers a WARN_ON() splat and, if the partition is stuck in
+PART_STATE_WINDOW_OPEN, adds another 5-second timeout to probe teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209161518.3540=
-772-1-karunika.choo@arm.com?part=3D12
+772-1-karunika.choo@arm.com?part=3D17
