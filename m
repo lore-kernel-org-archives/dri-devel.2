@@ -2,51 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C19960A2628
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E70606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGZxUpBL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0263010EC34;
-	Wed,  9 Dec 2026 16:52:21 +0000 (UTC)
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by gabe.freedesktop.org (Postfix) with ESMTP id 12E7A1124AE
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:52:14 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 897FA1477;
- Wed,  9 Dec 2026 08:52:10 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5B7563F7B4;
- Wed,  9 Dec 2026 08:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1796835133; bh=87GaXy+DMFj6hpZO9M+ggcBmm+dXoMnHAwthGlWmcXA=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=UaiXZEYNyyQ6Q30xr9Sq0nNzvNvxc1qXGe11GTbalBOmZ+pvHG+GMRPDR6LnrPnmU
- 193v2DW2Sn3WPYjFGwbqTKGbZtghd/3p6qZoB+zKpdaDolIpmCQgi4Mh4FC09p20Oq
- /3E4gVXqQZZJToHH2KTOPj6l07Eu5AM8UTRbkBC0=
-Message-ID: <5fd9b23a-2c57-4316-8bf9-693d4c3ccfc5@arm.com>
-Date: Wed, 9 Dec 2026 16:52:06 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92BF311248F;
+	Wed,  9 Dec 2026 16:57:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AEDED11248F
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:57:09 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C06F760DD0;
+ Wed,  9 Dec 2026 16:57:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FDE81F00936;
+ Wed,  9 Dec 2026 16:57:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796835428;
+ bh=rlOPMl7aywwOMQ3Gsqk5wko23Oe46iImkXckK/YPnjs=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=mGZxUpBLmNmZuzhp7x9FOfYgvXxobZlSzG/ChkQiA1PrmyhspsHV0RQoYTccNKtXj
+ cjSRaq5QVXcWJvAJHRt+G/eOwrcsqPRtlncLSD1DJApH3YD7GeElNvW+4nFuMuQPKV
+ dYaXLhxt25CCmi0bRSncV6kwUMPKfmAtKQxRJ/KnPLomPjAZHLhJz8JV4iyGl9oLZ0
+ +bQrWqzUhzPWutVBykJFTOoQZBfrNYwyD2dg7Mo6lju0mEnh5WonE1Dkt9L5pqg9pH
+ ombOoK+CGvwR8OhJQE/wtrBV99MNEFeoH/3I9ReMnSfjf/QE9+MClxfc6LgCazRsim
+ b2rAHwkSn+dOA==
+Message-ID: <sashiko-outbox-259207@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 16/17] drm/panthor: Prevent missed post-yield cleanup
+ due to reset
+To: "Karunika Choo" <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261209161518.3540772-17-karunika.choo@arm.com>
+References: <20261209161518.3540772-1-karunika.choo@arm.com>
+ <20261209161518.3540772-17-karunika.choo@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the
- job affinity
-To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
-Cc: Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
- <adrian.larumbe@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexey Sheplyakov <asheplyakov@basealt.ru>,
- "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <gab396278223.0.1795759679613@nirvanahyj.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <gab396278223.0.1795759679613@nirvanahyj.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 16:57:07 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,187 +50,332 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27/11/2026 06:07, Young-Jun Hong wrote:
-> Hi Steve,
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [High] drm/panthor: reset abort clears reset.pending and loses slow
+  reset
+- [High] drm/panthor: panthor_device_reset_work() races with
+  panthor_aw_resume()
+- [High] drm/panthor: panthor_sched_pre_reset() runs before
+  panthor_aw_pre_reset()
+- [Medium] drm/panthor: TOCTOU on window reopen during reset leaves MCU
+  unbooted
+- [Medium] drm/panthor: panthor_aw_post_reset() sets GPU_GRANTED before
+  window check
+- [Medium] drm/panthor: delayed INT_CLEAR in panthor_aw_irq_raw_hander()
+  drops close IRQ
+- [Medium] drm/panthor: panthor_gpu_suspend() soft reset lacks AW reset
+  state
+- [Medium] drm/panthor: panthor_pwr_reset_soft() and l2_power_on() miss
+  AW check
+- [Medium] drm/panthor: panthor_fw_mcu_halted() sets fast reset on GPU
+  access loss
+- [Low] drm/panthor: panthor_aw_handle_window_closed() misses
+  SUSPEND_PENDING state
+--
 
-Hi,
+commit 0cc2ebafb2439f988852aabccf77839d6555fc6a
+Author: Karunika Choo <karunika.choo@arm.com>
 
-Sorry for the slow response - I'm rather snowed under at the moment.
+drm/panthor: Prevent missed post-yield cleanup due to reset
 
-> Thanks for looking into this.
-> 
-> Regarding (a), I personally ran those experiments on the hardware and reviewed the results.
+This commit adds a PANTHOR_AW_STATE_RESET_ACTIVE access-window state to
+ignore reset-induced window open/close events and schedule post-yield
+cleanup if the window is closed after reset. It also aborts reset
+preparation when the access window is not granted, suppresses firmware
+restart errors after access loss, and clears pending reset flags on
+power resume.
 
-My issue was specifically with the third patch - which claims to be
-fixing something, but AFAICT the thing it was fixing wasn't acually
-broken. Combined with the following patch then effectively undoing the
-change I can't see how the patch makes any sense. Each patch in a series
-is meant to stand alone on it's own merits.
+> diff --git a/drivers/gpu/drm/panthor/panthor_aw.c b/drivers/gpu/drm/panth=
+or/panthor_aw.c
+> index 204ac4d4ffd15..7227be300647f 100644
+> --- a/drivers/gpu/drm/panthor/panthor_aw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_aw.c
+> @@ -280,6 +280,9 @@ static void panthor_aw_handle_window_closed(struct pa=
+nthor_aw *aw)
+>  		return;
+> =20
+>  	switch (atomic_read(&aw->state)) {
+> +	case PANTHOR_AW_STATE_RESET_ACTIVE:
+> +		/* Ignore this WINDOW_CLOSED as part of reset operation. */
+> +		return;
+>  	case PANTHOR_AW_STATE_GPU_GRANTED:
+>  		panthor_aw_schedule_post_yield_work(aw);
+>  		break;
 
-> The purpose of the testing was to determine whether the two non-coherent core groups of the Mali-T628 can be used together safely, whether doing so provides a meaningful performance benefit, and whether any correctness issues can be controlled through userspace scheduling rules.
-> 
-> The accuracy and performance comparison was performed on the same board and software stack at 600 MHz under three conditions:
-> 
->   Control A : job placement equivalent to upstream behaviour, using only core group 0 (4 cores)
->   Control B : both core groups enabled, with the additional userspace filtering rules disabled
->   Filtered  : both core groups enabled, with userspace filtering of known-risk jobs
-> 
-> Control A achieved 25.68 GFLOPS. Enabling both core groups increased throughput to 37.67 GFLOPS in Control B and 37.56 GFLOPS in Filtered, corresponding to roughly a 1.46x-1.47x speedup.
+[Severity: Low]
+Should this switch also handle PANTHOR_AW_STATE_SUSPEND_PENDING?
 
-Yes - fairly obviously we'd expect a speed up in some benchmarks if we
-allow all the cores to be used.
+Now that panthor_aw_post_reset() can transition aw->state to
+PANTHOR_AW_STATE_SUSPEND_PENDING while a WINDOW_CLOSED interrupt is already
+in flight, panthor_aw_handle_window_closed() can observe SUSPEND_PENDING and
+fall into the default case, logging a spurious "Unexpected WINDOW_CLOSED
+received" warning.
 
-> However, Control B also reproduced all three previously observed hazard classes:
-> 
->   - Read-modify-write test (D8): lost updates in 10/10 runs
->   - TLS spill-related test: incorrect results in 2/5 runs
->   - CLBlast FP64 replay (P16): 56/56 replayed program executions produced mismatches
->   - GPU faults: 1
+[ ... ]
 
-Again, as expected - there isn't coherency between the core groups, so
-extra care is required to make this work.
+> @@ -654,5 +661,46 @@ bool panthor_aw_has_gpu_access(struct panthor_device=
+ *ptdev)
+>  	if (!ptdev->aw)
+>  		return true;
+> =20
+> -	return (atomic_read(&ptdev->aw->state) =3D=3D PANTHOR_AW_STATE_GPU_GRAN=
+TED);
+> +	switch (atomic_read(&ptdev->aw->state)) {
+> +	case PANTHOR_AW_STATE_GPU_GRANTED:
+> +		return true;
+> +	case PANTHOR_AW_STATE_RESET_ACTIVE:
+> +		return panthor_aw_is_open(ptdev->aw);
+> +	default:
+> +		break;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +int panthor_aw_pre_reset(struct panthor_device *ptdev)
+> +{
+> +	struct panthor_aw *aw =3D ptdev->aw;
+> +
+> +	if (!aw)
+> +		return 0;
+> +
+> +	guard(spinlock_irqsave)(&aw->lock);
+> +
+> +	if (!panthor_aw_state_try_set(ptdev->aw, PANTHOR_AW_STATE_GPU_GRANTED,
+> +				      PANTHOR_AW_STATE_RESET_ACTIVE))
+> +		return -EAGAIN;
+> +
+> +	return 0;
+> +}
 
-> With userspace filtering enabled, performance remained essentially unchanged while all observed correctness failures and GPU faults were reduced to zero.
-> 
-> Regarding (d), my measurements are consistent with your explanation that the hardware effectively ANDs the job affinity with the powered shader cores.
+[Severity: High]
+Can panthor_aw_pre_reset() race with panthor_aw_resume() and run a GPU reset
+concurrently with panthor_device_resume_hw_components()?
 
-What '(d)'?
+panthor_aw_request() sets aw->state to PANTHOR_AW_STATE_GPU_GRANTED on
+WINDOW_OPENED, before panthor_aw_resume() calls
+panthor_device_resume_hw_components(). Because panthor_aw_pre_reset() does
+not synchronize with ptdev->pm.hw_component_lock or check
+ptdev->pm.hw_component_state, an ioctl path such as
+panthor_query_timestamp_info() can resume hardware components while reset is
+running:
 
-> With core group 1 powered off, writing an affinity of 0x3f still resulted in only 0x0f of shader cores being active during execution. Performance and output correctness were also unchanged. Based on that result, I agree that patch 3/4 does not provide a practical benefit by itself, and I am withdrawing 3/4.
+CPU0                              CPU1
+panthor_aw_resume()
+  panthor_aw_request()
+    state =3D GPU_GRANTED
+  panthor_device_resume_hw_components()
+                                  panthor_device_reset_work()
+                                    panthor_aw_pre_reset()
+                                      state =3D RESET_ACTIVE
+                                    panthor_hw_soft_reset()
+    panthor_pwr_resume()            <-- clears PWR_IRQ_RESET_COMPLETED
+    ... fails, suspends HW ...
+  __panthor_aw_suspend()            <-- RESET_ACTIVE unhandled, 5s timeout
 
-Thanks.
+Besides racing PWR, MMU, and FW register programming, if
+panthor_device_resume_hw_components() fails due to the concurrent reset, its
+error path suspends hardware underneath the reset worker (which can fail
+panthor_fw_post_reset() and permanently unplug the device) and
+__panthor_aw_suspend() stalls for 5 seconds waiting for READY while
+panthor_aw_post_reset() restores GPU_GRANTED with hardware suspended.
 
-> Regarding (b), I also agree that 4/4 effectively subsumes the intent of 3/4. If affinity is explicitly programmed on a per-job basis, there is no need for the change proposed in 3/4.
-> 
-> For (c), the measurements suggest that support for the second core group can provide a substantial performance benefit, but a kernel-side opt-in alone is not sufficient.
+> +void panthor_aw_post_reset(struct panthor_device *ptdev)
+> +{
+> +	struct panthor_aw *aw =3D ptdev->aw;
+> +
+> +	if (!aw)
+> +		return;
+> +
+> +	guard(spinlock_irqsave)(&aw->lock);
+> +
+> +	panthor_aw_state_try_set(aw, PANTHOR_AW_STATE_RESET_ACTIVE,
+> +				 PANTHOR_AW_STATE_GPU_GRANTED);
+> +
+> +	if (!panthor_aw_is_open(aw))
+> +		panthor_aw_schedule_post_yield_work(aw);
+>  }
 
-I'm lost - you seem to be referring to a list other than my two-point list.
+[Severity: Medium]
+Can panthor_aw_post_reset() expose a transient PANTHOR_AW_STATE_GPU_GRANTED
+state when the hardware window is already closed?
 
-> Without additional scheduling rules, D8, TLS and P16 workloads can produce incorrect results and GPU faults. With filtering enabled, the same performance gain is retained while the observed failures disappear.
-> 
-> Therefore, my current view is that a kernel-side opt-in is only meaningful when accompanied by corresponding userspace rules that decide which workloads may be dispatched to both core groups. The userspace side is outside the scope of this kernel series, so I am not proposing such a policy as part of these patches.
-> 
-> If there is interest in supporting this configuration further, I would be happy to share the measurement methodology and observations behind these results.
+panthor_aw_state_try_set() publishes GPU_GRANTED and wakes aw->waitqueue
+before the MMIO read in panthor_aw_is_open(aw) transitions the state to
+PANTHOR_AW_STATE_SUSPEND_PENDING. Lockless readers such as
+panthor_aw_has_gpu_access() and panthor_aw_resume() can observe GPU_GRANTED
+during that window and proceed as if GPU access were active just before
+post_yield_work suspends hardware components.
 
-I'm not against having better support for the T628 - and on the surface
-this series seems like it might help. But as things stand this is
-AI-slop and I don't want to waste my time trying to figure out what's
-valid or not.
+Checking panthor_aw_is_open(aw) first under aw->lock and transitioning
+directly from RESET_ACTIVE to SUSPEND_PENDING when closed avoids the
+transient state and spurious wakeup.
 
-My suspicion is that this reply is generated by AI - parts of it make no
-sense. And it's difficult to move things forward when we're not
-communicating effectively.
+[Severity: Medium]
+Can delayed INT_CLEAR in panthor_aw_irq_raw_hander() drop a WINDOW_CLOSED
+interrupt that arrives right after panthor_aw_post_reset()?
 
-Regards,
-Steve
+panthor_aw_irq_raw_hander() clears INT_CLEAR at the very end, after
+panthor_aw_handle_window_closed() has already released aw->lock:
 
-> Best Regards,
-> YJ
-> 
-> -- 
-> Young-Jun Hong from Hiworks
-> 
-> 
-> 
-> ------------Original Message------------
-> Subject : Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the job affinity
-> Date : 2026-11-24 00:38:00
-> From : Steven Price <steven.price@arm.com>
-> To : Young-Jun Hong <nirvanah@nirvanahyj.com>
-> Cc : Boris Brezillon <boris.brezillon@collabora.com>, Rob Herring <robh@kernel.org>, Adrián Larumbe <adrian.larumbe@collabora.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alexey Sheplyakov <asheplyakov@basealt.ru>, "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-> On 06/11/2026 05:41, Young-Jun Hong wrote:
->>  On GPUs with more than one L2 (core group), panfrost powers only the
->>  first core group (panfrost_get_core_mask()), but the job affinity is
->>  written from shader_present, i.e. it also names the cores of the second,
->>  unpowered group (Mali-T628 MP6 on Exynos 5422: l2_present 0x11, 4+2
->>  cores, affinity 0x3f while only 0x0f is powered).
->>  
->>  Write the affinity from the same mask that was powered, so a job never
->>  names cores that are off.
->>  
->>  Tested on Samsung ARTIK 10 (Exynos 5422), Mali-T628 MP6.
->>  
->>  The analysis, the code and this changelog were produced with Claude
->>  Code (Anthropic), a coding assistant.
->>  
->>  Fixes: 6e55d273708b ("drm/panfrost: initial dual core group GPUs support")
->>  Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
-> 
-> So this patch might be a valid fix. But:
-> 
-> a) It's AI generated and I'm not sure whether any human thought has gone
-> into it.
-> 
-> b) The next patch in the series basically undoes the change.
-> 
-> The T628 is an awkward beast because it has these two (non-coherent)
-> core groups. So far there hasn't been much appetite for trying to
-> support it well because it's pretty rare and AFAIK it's the only GPU
-> which has this setup.
-> 
-> My own understanding is that this patch is also irrelevant in that the
-> GPU hardware will effectively AND the affinity with the powered on
-> shaders. Hence I'd want to see an actual user report (not an AI-report)
-> that this "fix" actually helps. Sadly I don't have hardware to test this.
-> 
-> Thanks,
-> Steve
-> 
->>  ---
->>  drivers/gpu/drm/panfrost/panfrost_gpu.c | 6 ++++++
->>  drivers/gpu/drm/panfrost/panfrost_gpu.h | 1 +
->>  drivers/gpu/drm/panfrost/panfrost_job.c | 2 +-
->>  3 files changed, 8 insertions(+), 1 deletion(-)
->>  
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  index 6081b27829e1..420d224276a5 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  @@ -452,6 +452,12 @@ static u64 panfrost_get_core_mask(struct panfrost_device *pfdev)
->>    return core_mask;
->>  }
->>  
->>  +/* cores that panfrost_gpu_power_on() powers */
->>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev)
->>  +{
->>  + return pfdev->features.shader_present & panfrost_get_core_mask(pfdev);
->>  +}
->>  +
->>  void panfrost_gpu_power_on(struct panfrost_device *pfdev)
->>  {
->>    int ret;
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  index b4fef11211d5..78a6270b7fcb 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  @@ -13,6 +13,7 @@ void panfrost_gpu_fini(struct panfrost_device *pfdev);
->>  u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
->>  
->>  int panfrost_gpu_soft_reset(struct panfrost_device *pfdev);
->>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev);
->>  void panfrost_gpu_power_on(struct panfrost_device *pfdev);
->>  void panfrost_gpu_power_off(struct panfrost_device *pfdev);
->>  void panfrost_gpu_suspend_irq(struct panfrost_device *pfdev);
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
->>  index 4ddf4b722ddf..33da86587db7 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_job.c
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_job.c
->>  @@ -143,7 +143,7 @@ static void panfrost_job_write_affinity(struct panfrost_device *pfdev,
->>    * Eventually we may need to support tiler only jobs and h/w with
->>    * multiple (2) coherent core groups
->>    */
->>  - affinity = pfdev->features.shader_present;
->>  + affinity = panfrost_powered_core_mask(pfdev);
->>  
->>    job_write(pfdev, JS_AFFINITY_NEXT_LO(js), lower_32_bits(affinity));
->>    job_write(pfdev, JS_AFFINITY_NEXT_HI(js), upper_32_bits(affinity));
+CPU0 (aw irq)                     CPU1
+status =3D INT_STAT (CLOSED)
+panthor_aw_handle_window_closed()
+  sees RESET_ACTIVE, returns
+                                  panthor_aw_post_reset()
+                                    state =3D GPU_GRANTED
+                                    panthor_aw_is_open() =3D=3D true
+                                  <window closes, latches new CLOSED>
+gpu_write(..., INT_CLEAR, status) <-- clears newly latched WINDOW_CLOSED
 
+Because no further interrupt fires, aw->state stays stuck in GPU_GRANTED on
+a closed window and post-yield cleanup is missed. Clearing INT_CLEAR before
+processing window events would prevent wiping a newly latched interrupt.
+
+[Severity: Medium]
+When panthor_aw_post_reset() schedules post_yield_work, can
+panthor_fw_mcu_halted() cause the next resume to skip reloading firmware?
+
+panthor_aw_post_yield_work() calls panthor_device_suspend_hw_components() ->
+panthor_fw_suspend() -> panthor_fw_pre_reset(ptdev, false). Because
+panthor_fw_mcu_halted() returns true whenever !panthor_aw_has_gpu_access(),
+panthor_fw_wait_mcu_halted() succeeds immediately and sets
+ptdev->reset.fast =3D true even though the hung MCU was never cleanly halte=
+d.
+
+On the next resume via panthor_aw_ensure_gpu_access() -> panthor_aw_resume()
+-> panthor_fw_post_reset(), which lacks the fast-to-slow fallback of
+panthor_device_resume(), panthor_reload_fw_sections() is skipped on
+corrupted or unhalted firmware RAM.
+
+> diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/p=
+anthor/panthor_device.c
+> index f8549a1baef80..9257ef02acfd7 100644
+> --- a/drivers/gpu/drm/panthor/panthor_device.c
+> +++ b/drivers/gpu/drm/panthor/panthor_device.c
+> @@ -140,14 +140,27 @@ static void panthor_device_reset_work(struct work_s=
+truct *work)
+>  		return;
+> =20
+>  	panthor_sched_pre_reset(ptdev);
+> +	if (panthor_aw_pre_reset(ptdev) =3D=3D -EAGAIN) {
+> +		atomic_set(&ptdev->reset.pending, 0);
+> +		panthor_sched_post_reset(ptdev, false);
+> +		goto out_dev_exit;
+> +	}
+
+[Severity: High]
+Can running panthor_sched_pre_reset() before panthor_aw_pre_reset()
+terminate innocent groups and underflow vm->as.active_cnt when the access
+window is already closed?
+
+panthor_aw_post_yield_work() suspends FW and MMU (resetting
+vm->as.active_cnt to 0 via panthor_vm_release_as_locked()) without calling
+panthor_sched_suspend(), leaving groups bound in sched->csg_slots[]. When
+panthor_sched_pre_reset() runs panthor_sched_suspend() over a closed window,
+every bound CSG slot times out waiting for acks and escalates to termination
+before panthor_aw_pre_reset() returns -EAGAIN, and group_unbind_locked() ->
+panthor_vm_idle() decrements the zeroed vm->as.active_cnt, triggering a
+refcount underflow.
+
+Note that moving panthor_aw_pre_reset() ahead of panthor_sched_pre_reset()
+as-is would stall cancel_delayed_work_sync(&sched->tick_work) while
+RESET_ACTIVE is set, so quiescing scheduler work needs to be separated from
+panthor_sched_suspend().
+
+[Severity: High]
+Does clearing ptdev->reset.pending here (and after panthor_aw_post_reset()
+when GPU access is lost mid-reset) lose the slow-reset requirement after a
+hang?
+
+Unlike the runtime PM suspend bailout earlier in panthor_device_reset_work()
+that leaves ptdev->reset.pending set so panthor_device_resume() forces
+ptdev->reset.fast =3D false, clearing reset.pending to 0 allows
+panthor_aw_post_yield_work() to overwrite ptdev->reset.fast =3D true and
+prevents panthor_device_resume() from forcing a slow reset. Subsequent
+resumes then skip panthor_reload_fw_sections() and can repeatedly fail to
+boot the MCU.
+
+>  	panthor_fw_pre_reset(ptdev, true);
+>  	panthor_mmu_pre_reset(ptdev);
+> +
+>  	panthor_hw_soft_reset(ptdev);
+
+[Severity: Medium]
+Should panthor_gpu_suspend() also transition the access window to
+PANTHOR_AW_STATE_RESET_ACTIVE around panthor_hw_soft_reset()?
+
+panthor_gpu_suspend() is the other caller of panthor_hw_soft_reset() when
+!ptdev->reset.fast, and both panthor_aw_suspend() and the error path of
+panthor_device_resume_hw_components() invoke it while aw->state is
+GPU_GRANTED and aw->irq is active. A reset-induced WINDOW_CLOSED event then
+moves aw->state to SUSPEND_PENDING so __panthor_aw_suspend() returns 0
+without sending VM_ARB_GPU_STOPPED, leaving the arbiter tracking this AW as
+still granted and rejecting future VM_ARB_GPU_REQUEST calls with -EEXIST.
+
+> +
+>  	panthor_hw_l2_power_on(ptdev);
+>  	panthor_mmu_post_reset(ptdev);
+>  	ret =3D panthor_fw_post_reset(ptdev);
+> +	if (ret && !panthor_aw_has_gpu_access(ptdev))
+> +		ret =3D 0;
+> +
+> +	panthor_aw_post_reset(ptdev);
+>  	atomic_set(&ptdev->reset.pending, 0);
+>  	panthor_sched_post_reset(ptdev, ret !=3D 0);
+
+[Severity: Medium]
+Can a transient window close-and-reopen during reset leave L2 off or the
+MCU unbooted?
+
+If WINDOW_STATUS_WINDOW_OPEN is 0 during panthor_hw_l2_power_on() or
+panthor_fw_post_reset(), L2 power-on failure is ignored and
+panthor_fw_post_reset() either fails (suppressed to 0 here) or returns 0
+early with ptdev->fw->booted =3D=3D false. Because panthor_aw_post_reset() =
+does
+a separate live panthor_aw_is_open(aw) read and WINDOW_OPENED was ignored in
+RESET_ACTIVE, a window reopen before panthor_aw_post_reset() skips
+post_yield_work and resumes scheduling on an uninitialized GPU.
+
+> diff --git a/drivers/gpu/drm/panthor/panthor_pwr.c b/drivers/gpu/drm/pant=
+hor/panthor_pwr.c
+> index 66a2c54b070dc..eef400c4bc6fb 100644
+> --- a/drivers/gpu/drm/panthor/panthor_pwr.c
+> +++ b/drivers/gpu/drm/panthor/panthor_pwr.c
+> @@ -113,6 +113,9 @@ static int panthor_pwr_reset(struct panthor_device *p=
+tdev, u32 reset_cmd)
+>  		if (reset_pending(ptdev)) {
+>  			drm_WARN(&ptdev->base, 1, "Reset already pending");
+>  		} else {
+> +			if (!panthor_aw_has_gpu_access(ptdev))
+> +				return 0;
+> +
+>  			ptdev->pwr->pending_reqs |=3D PWR_IRQ_RESET_COMPLETED;
+>  			gpu_write(pwr->irq.iomem, INT_CLEAR, PWR_IRQ_RESET_COMPLETED);
+>  			panthor_pwr_write_command(ptdev, reset_cmd, 0);
+
+[Severity: Medium]
+Can panthor_pwr_reset_soft() and panthor_pwr_l2_power_on() fail with
+spurious errors before reaching this check when the access window is already
+closed?
+
+panthor_pwr_reset()'s sole caller, panthor_pwr_reset_soft(), reads
+PWR_STATUS first and returns -EOPNOTSUPP with a "RESET_SOFT not allowed"
+error when the closed window reads back 0. Likewise,
+panthor_pwr_l2_power_on() lacks the panthor_aw_has_gpu_access() check that
+panthor_pwr_l2_power_off() has, so it logs a spurious warning and returns
+-EPERM on a closed window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209161518.3540=
+772-1-karunika.choo@arm.com?part=3D16
