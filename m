@@ -2,76 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8622B606A681
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67D7606A31D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l/SfNNpt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfGhb1xS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD0D110E6A6;
-	Wed,  9 Dec 2026 11:38:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 55DA810E6A6;
- Wed,  9 Dec 2026 11:37:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796816279; x=1828352279;
- h=mime-version:content-transfer-encoding:in-reply-to:
- references:subject:from:cc:to:date:message-id;
- bh=do5CFug47SOOAfTpxmYjcKVQzq2hSi1m1E30hNtARxg=;
- b=l/SfNNptMTG4RE6tZkM0/nHJSH/hZenn5GXYoHcgHTXKXLwGPt2NyPTo
- M2OEn/n+OcgP7KfDoWLjkw1bXBd69KjhyOsRv0nm+rvQlCqCNdKQhU/mA
- 9eBvkEWdgzl3FdFrvME+MsoVFeJSm1PFUh9JK3aW2c5/lZanfAC/qpwJe
- nn2Ps19svASPG5IYj1aN52IfUE/y4mmbsCtqaZ2gHSH6BiJ5IubpLf4MB
- pCFWkMYo1fxXEgFjQtJ9BhF2anXgF36zcJdZNynGPNp1D3/IDzQMtprqu
- xUXcmPz6F+eCXr7XKB8CnyQyOCc2aCJTCIStSlpc3HJdIIMUxd4QKk/wc A==;
-X-CSE-ConnectionGUID: oS+xQHxsTY+mwV6JL3T1pw==
-X-CSE-MsgGUID: F1euwP5RTFGqM3GJ8hDbNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5720839"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5720839"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:37:59 -0800
-X-CSE-ConnectionGUID: loPZkBjeTrie5pFincOikg==
-X-CSE-MsgGUID: 8VWVRvdqSFOr41tRcaHyyA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15847189"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.29])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:37:54 -0800
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3413C112235;
+	Wed,  9 Dec 2026 11:40:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E7F3112235;
+ Wed,  9 Dec 2026 11:40:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A57A642388;
+ Wed,  9 Dec 2026 11:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560B51F00936;
+ Wed,  9 Dec 2026 11:40:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796816449;
+ bh=XldpeO4/zMr/gZ5Gc6qriAJmSV3hCSqH6Zz0mletvj0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=BfGhb1xSKKhBtwETdBg5E/CK9aEk9v/esRo8EWfbFeICd14X8bRJmG05RAFJcB0Ku
+ UP+AZ6kZ+GPpETlZdeza3BkDdlZ2z6weTJyrtSw3+w84PwkZzxHmvKmuYc6n31jyud
+ X8cLhHGVJ5GpUa1yQIpD7BYO7XEZGunKOK3juik4y5Ws0QmnC2lCJsqNiMQpKelim6
+ 9N7+746uM+KkOkJt/VsBKQY3V+ry+IMWH7/WW3mQhPOqVOGoGkpvD7aMkGja07XeF+
+ n6G4NF77KK839CjQ3630RxsJdLLswtCm/uLlvRZvDyMg1I8FcWvtrYWei/1uYOKkNv
+ PUt9pNNePo90w==
+Message-ID: <sashiko-outbox-258607@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/9] drm/intel-display: introduce new kernel module for
+ Intel display
+To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <d755c4cd95ac857a6309c08c9ea1dcdc3d89da1d.1796814624.git.jani.nikula@intel.com>
+References: <cover.1796814624.git.jani.nikula@intel.com>
+ <d755c4cd95ac857a6309c08c9ea1dcdc3d89da1d.1796814624.git.jani.nikula@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <20261109135549.4128280-15-mika.kuoppala@linux.intel.com>
- <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
- <179490363459.14567.17741084775869143840@jlahtine-mobl>
- <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
- <axgqFgwcrnPY1wmI@phenom.ffwll.local>
- <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
- <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
- <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
-Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: David Airlie <airlied@gmail.com>,
- Mika Kuoppala <mika.kuoppala@linux.intel.com>, intel-xe@lists.freedesktop.org,
- matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
- gustavo.sousa@intel.com, jan.maslak@intel.com,
- dominik.karol.piatkowski@intel.com, rodrigo.vivi@intel.com,
- andrzej.hajda@intel.com, matthew.auld@intel.com, maciej.patelczyk@intel.com,
- gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
- dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Date: Wed, 09 Dec 2026 13:37:51 +0200
-Message-ID: <179681627134.87011.16250073802184723229@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
+Date: Wed, 09 Dec 2026 11:40:48 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,211 +52,369 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Quoting Christian K=C3=B6nig (2026-12-09 11:05:17)
-> On 12/8/26 17:37, David Hildenbrand (Arm) wrote:
-> > On 12/8/26 17:28, Christian K=C3=B6nig wrote:
-> >> On 12/8/26 17:02, Simona Vetter wrote:
-> >>> On Mon, Nov 30, 2026 at 03:26:53PM +0100, Christian K=C3=B6nig wrote:
-> >> ...
-> >>>>
-> >>>> Yes, I agree as well.
-> >>>>
-> >>>> The core point is that David Hildebrand just recently restricted the
-> >>>> vm_ops->access() rules which also results in more ttm_bo_access()
-> >>>> restrictions.
-> >>>>
-> >>>> The problem is now when you access the buffers from the GPU point of
-> >>>> view and using the HW/driver specific security rules instead then you
-> >>>> are bypassing all those SW checks again.
-> >>>>
-> >>>> I clearly see the use case as well why you want to do that, I'm just=
- not
-> >>>> sure if core memory management people will also agree.
-> >>>>
-> >>>> Adding David Hildebrand to comment.
-> >>>
-> >>> Since it took me a while to dig out what exact discussion this is
-> >>> referencing, here's the link:
-> >>>
-> >>> https://lore.kernel.org/all/20261112-access_shite-v1-5-988a5c470db2@k=
-ernel.org/
-> >>>
-> >>> I haven't dug into the entire thing entirely, but I think as long as
-> >>> drivers use the core remote-access helpers we should be fine, no matt=
-er
-> >>> how/what core-mm changes with the exact access rules. But alternative=
-ly
-> >>> just resolving the userptr range to the userspace address and letting=
- the
-> >>> debugger do the access directly (with a syscall or proc files or what=
-ever)
-> >>> should be equivalent.
-> >>
-> >> The problem I see is what David has fixed is that the core helpers now=
- uses the restrictions from the VMA and not the ones the device sees.
-> >>
-> >> So for example it can happen that the debugger interface sees somethin=
-g read-only but the device can write to it.
-> >=20
-> > Yeah, but that's usually a setup error.
->=20
-> Unfortunately not, for an acceleration/GPU debugger some of those are act=
-ually a perfectly valid use case.
->=20
-> For example shaders and IBs are often made read-only by the application a=
-fter compiling is done to catch accidentally modifying them. But debuggers =
-still want to poke break points into them.
->=20
-> The same is true for fence, end of pipe events etc... those are read only=
- by the application and written by the HW, but a debugger want to circumven=
-t that to make it look like the HW has finished some processing for example.
+Thank you for your contribution! Sashiko AI review found 14 potential
+issues to consider:
+- [High] drm/intel-display: missing Kconfig selects on DRM_INTEL_DISPLAY
+  break builds
+- [High] drm/intel-display: -DI915 breaks PREEMPT_RT and adds mmio.lock
+  on xe vblank
+- [High] drm/intel-display: intel_audio_component_ops.owner fails to pin
+  i915 and xe
+- [High] drm/intel-display: GMBUS/SDVO I2C owner fails to pin i915 and
+  xe on rmmod
+- [High] drm/intel-display: intelfb_ops fails to pin parent i915/xe
+  module
+- [High] drm/intel-display: I2C adapters pin intel-display instead of
+  parent driver
+- [Medium] drm/intel-display: default m drops or downgrades i915 and xe
+  on olddefconfig
+- [Medium] drm/intel-display: DRM_INTEL_DISPLAY_DP_TUNNEL drops default
+  y on new configs
+- [Medium] drm/i915: DRM_I915_KUNIT_TEST orphaned and i915/.kunitconfig
+  broken
+- [Medium] drm/intel-display: param rename breaks i915 boot params and
+  mismatches docs
+- [Medium] drm/intel-display: debugfs params UAF on rmmod i915 or xe
+- [Medium] drm/intel-display: debugfs_create_file_unsafe() UAF on rmmod
+  i915 or xe
+- [Low] drm/i915: DRM_I915_DEBUG still checks transitional
+  DRM_I915_DP_TUNNEL symbol
+- [Low] drm/intel-display: misplaced EXPORT_SYMBOL_NS() for pm_suspend
+  functions
+--
 
-And further, for GPUs we can make the GPU page tables
-pages read-only independently on newer platforms.
+commit d88d284c5aeafc93d6d630a9907591889b6dd95a
+Author: Jani Nikula <jani.nikula@intel.com>
 
-So for userptr we have:
+drm/intel-display: introduce new kernel module for Intel display
 
-CPU VMA read-only, GPU VMA read-only
-	=3D> Straightforward before debugger. However this
-	   would be used for EU instructions which we want
-	   to protect from accidental CPU or GPU writes after
-	   compilation, but still need to allow debugger to
-	   write breakpoints.
-	=3D> I believe our challenge here is the CoW pages
-	   shared with others in page-cache.
-	   ptrace() and process_vm_writev() do solve this by
-	   making a private copy of the page for the debuggee
-	   process and writing to it via shadow mapping?
-	   CPU VMA would remain read-only, ptrace just uses
-	   own mapping to write to the now private copy.
-	=3D> We can emulate this by using process_vm_writev() I
-	   but there will be limitations (see the end).
+This commit moves the shared Intel display code out of the i915 and xe
+drivers into a dedicated intel-display kernel module, exporting the
+required entry points in the INTEL_DISPLAY namespace and introducing
+Kconfig options for it.
 
-CPU VMA read-only, GPU VMA read-write
-	=3D> Goes to complex territory if the userptr was created
-	   before mprotect()'ing the memory. Might work?
-	=3D> This would be desireable for when CPU should
-	   only be reading and GPU writing.
-	=3D> I think alternatively this could be established by
-	   creating a BO and mmaping + mprotecting it into CPU
-	   address space. But that'll limit fopen() and mmaping
-	   that, which is  also a desirable feature for future.
+> diff --git a/drivers/gpu/drm/i915/Kconfig b/drivers/gpu/drm/i915/Kconfig
+> index 71426b9c91f00..f1b259be557c7 100644
+> --- a/drivers/gpu/drm/i915/Kconfig
+> +++ b/drivers/gpu/drm/i915/Kconfig
 
-CPU VMA read-write, GPU VMA read-only
-	=3D> For cases where GPU should only be reading
-	   and CPU writing. I believe this works OK.
-	=3D> We could allow debugger to bypass the GPU
-	   page table RO flag as the CPU VMA is RW.
+[ ... ]
 
-CPU VMA read-write, GPU VMA read-write
-	=3D> The old and simpler times. No issues here.
+> @@ -154,20 +155,6 @@ config DRM_I915_PXP
+>  	  protected session and manage the status of the alive software session,
+>  	  as well as its life cycle.
+> =20
+> -config DRM_I915_DP_TUNNEL
+> -	bool "Enable DP tunnel support"
+> -	depends on DRM_I915
+> -	depends on USB4
+> -	select DRM_DISPLAY_DP_TUNNEL
+> -	default y
 
-Then we of course have the BOs where the memory is not
-visible to CPU at all but may be backed on system memory.
+[Severity: Low]
+Should DRM_I915_DEBUG in drivers/gpu/drm/i915/Kconfig.debug also be
+updated to check DRM_INTEL_DISPLAY_DP_TUNNEL?
 
-Different GPU page tables may have different layouts in GPU,
-there's no 1-to-1 address mapping with CPU addresses and the
-GPU page table VMAs do not even necessarily fit to CPU page
-tables. So mmaping() everything to CPU process VM is not option.
+It still has "select DRM_DISPLAY_DP_TUNNEL_STATE_DEBUG if
+DRM_I915_DP_TUNNEL".  Because DRM_I915_DP_TUNNEL is now a transitional
+symbol that evaluates to n on new or re-saved configs, DP tunnel state
+debugging will no longer be selected under DRM_I915_DEBUG.
 
-I think implicitly all BO backing storage is RW however
-they could still be bound as RO to page tables:
+[ ... ]
 
-BO, GPU VMA read-only
-	=3D> GPU will not be able to write here.
-	   There's no way to write via process_vm_writev()
-	   as not present in CPU address space, only GPU PTEs.
-	   Debugger should be able to modify to set breakpoints.
-BO, GPU VMA read-write
-	=3D> No way to access via process_vm_writev() as not
-	   present in CPU address space, only GPU PTEs.
+> diff --git a/drivers/gpu/drm/i915/display/Kconfig b/drivers/gpu/drm/i915/=
+display/Kconfig
+> new file mode 100644
+> index 0000000000000..26bb628e7a38c
+> --- /dev/null
+> +++ b/drivers/gpu/drm/i915/display/Kconfig
+> @@ -0,0 +1,44 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +# Copyright =C2=A9 2026 Intel Corporation
+> +
+> +config DRM_INTEL_DISPLAY
+> +	tristate "Enable Intel display support for i915 and xe drivers"
+> +	depends on DRM
+> +	depends on PCI
+> +	depends on HAS_IOPORT
 
-So we absolutely do need this interface for the BO memory access,
-and I'm hoping to utilize the same interface for the rest of the GPU
-page table contents to avoid races or exposing interface to query
-userptr CPU VA from the GPU PTEs as that exposes information that
-the executing GPU workload couldn't otherwise retrieve.
+[Severity: High]
+Does DRM_INTEL_DISPLAY need to select the helper subsystems that
+intel-display.o directly links against?
 
-> > If your process does not have permissions to write, then the debugger t=
-hrough
-> > your process does not have permission to write.
-> >=20
-> > I'm hoping we won't have to hack around that.
->=20
-> Agree completely.
->=20
-> We already have uAPI like pidfd_getfd()/mmap() which can be used by a deb=
-ugger to avoid read-only restrictions applications made to a VMA in a clean=
- and secure way.
+All the display helper selects (DRM_KMS_HELPER, DRM_DISPLAY_HELPER and
+its DP/DSC/HDCP/HDMI sub-helpers, DRM_PANEL, DRM_MIPI_DSI, I2C,
+I2C_ALGOBIT, DRM_CLIENT_SELECTION, FB_IOMEM_HELPERS, ACPI_VIDEO and its
+dependencies, CEC_CORE, and SND_HDA_I915) still live only on DRM_I915,
+DRM_XE, and DRM_XE_DISPLAY.
 
-Per Markus from GDB project, Ubuntu for example is moving towards only
-allowing PTRACE_TRACEME by default. That means you have to launch the
-application via debugger to be able to ptrace() it. You can't attach to
-already running process.
+With DRM_INTEL_DISPLAY=3Dm and both DRM_I915=3Dn and DRM_XE=3Dn, or with
+DRM_INTEL_DISPLAY=3Dy and modular drivers, those dependencies are either
+missing or modular, causing unmet direct dependency warnings (such as
+DRM_DISPLAY_DP_TUNNEL without DRM_DISPLAY_HELPER) and vmlinux link
+failures.
 
-Because process_vm_writev() requires PTRACE_ATTACH permission,
-this causes the suggested process_vm_writev()/_readv() access mechanism
-to simply not work at all on such systems.
+> +	default m
 
-Additionally, in order to use process_vm_writev()/_readv() for userptr
-reads, we'll need to add a readback of the userptr VAs from the GPU PTEs
-which we've so far been able to avoid. So to me that is a higher ASLR
-concern.
+[Severity: Medium]
+Can "default m" silently drop or downgrade existing i915 and xe
+configurations on make olddefconfig?
 
-And combining that with the race mentioned in the original patch here
-as described by Mika:
+Kconfig rewrites literal m to "m && MODULES", so on a monolithic config
+(CONFIG_MODULES=3Dn) with DRM_I915=3Dy, DRM_INTEL_DISPLAY evaluates to n
+and silently disables DRM_I915 because of its new dependency.  On a
+modular config with built-in DRM_I915=3Dy or DRM_XE=3Dy, it silently
+downgrades both to m, and on unrelated PCI/DRM configs it enables
+building intel-display.ko unconditionally.
 
-+		 * Going through the task means the address space is resolved
-+		 * from it on every access, and the task outlives its mm: after
-+		 * an execve the same task carries a different address space,
-+		 * and after the thread exits it carries none at all even
-+		 * though the process and this mapping are still alive.
+[ ... ]
 
-So even if the access is granted for process_vm_write() we
-may still be accessing different memory than the GPU is
-accessing due to such a race. I don't exactly fancy that we
-can't trust the debugger to access right memory.
+> +config DRM_INTEL_DISPLAY_DP_TUNNEL
+> +	bool "Enable Intel display DP tunnel support"
+> +	depends on DRM_INTEL_DISPLAY
+> +	depends on USB4
+> +	select DRM_DISPLAY_DP_TUNNEL
+> +	default DRM_I915_DP_TUNNEL || DRM_XE_DP_TUNNEL
 
-So in this light, I do see the GPU specific debugger access
-pread/pwrite across GPU page-table as the best option in the
-ocean of moderately bad options.
+[Severity: Medium]
+Does this default disable DP tunnel support on fresh configurations?
 
-It is avoiding the race and it's also limiting the access to
-contents of memory that can be reached via GPU page tables.
+Both DRM_I915_DP_TUNNEL and DRM_XE_DP_TUNNEL previously defaulted to y,
+but without a fallback "default y" here they evaluate to n when absent
+from an existing .config.  In addition, prop_get_symbol() in
+scripts/kconfig/symbol.c only recognizes a single symbol expression, so
+this compound OR expression does not suppress the oldconfig prompt
+during migration.
 
->=20
-> It's just that I've now heard the argument from multiple directions that =
-debugger people don't want to have a pthread dependency and when the HW can=
- write to some resource the debugger should be allowed to do so as well wit=
-hout checking additional limitations.
+[ ... ]
 
-I do understand the push-back to implementing the writes to pages that
-would need CoW via this path. We could reject that for now, if the other
-scenarios can be agreed upon from the suggested path.
+> diff --git a/drivers/gpu/drm/i915/display/Makefile b/drivers/gpu/drm/i915=
+/display/Makefile
+> new file mode 100644
+> index 0000000000000..e931949a07389
+> --- /dev/null
+> +++ b/drivers/gpu/drm/i915/display/Makefile
+> @@ -0,0 +1,175 @@
 
-> At least for AMD I will systematically push back on that because it just =
-adds hacks.
+[ ... ]
 
-From my perspective, it's the process_vm_write() that is a hack given
-it's racy, requires to expose userptr VAs from GPU PTEs via IOCTL and
-requires PTRACE_ATTACH which seems to trend to be disallowed in future.
+> +# FIXME: Remove this.
+> +subdir-ccflags-y +=3D -DI915
 
-Doing it in the kernel space, avoids the race, strictly only exposes the
-memory contents (as the GPU would see it) not the VA (so no ASLR concern)
-and is scoped to exactly just what has been bound to ppGTT, so no access
-to all of CPU process memory is given. And the trend to use PTRACE_TRACEME
-seems to highlight that's the safer path.
+[Severity: High]
+Does defining -DI915 unconditionally here break CONFIG_PREEMPT_RT on xe
+and add unnecessary spinlock overhead to xe vblank paths?
 
-Regards, Joonas
+Previously xe compiled intel_vblank.o without -DI915, making
+intel_vblank_section_enter() a no-op.  With -DI915 enabled,
+i915_get_crtc_scanoutpos() and intel_get_crtc_scanline() disable
+hardware interrupts via local_irq_save() and then acquire the sleeping
+spinlock_t display->mmio.lock, triggering sleeping-in-atomic bugs on
+PREEMPT_RT (including from display tracepoints, since -DNOTRACE is not
+set here either).
 
->=20
-> Regards,
-> Christian.
+Even on non-RT kernels, xe platforms (DISPLAY_VER >=3D 12) never use
+display->mmio.lock for register access, so this adds a display-wide
+spinlock across all pipes on every vblank IRQ and pageflip.
+
+[ ... ]
+
+> +	intel_audio.o \
+
+[Severity: High]
+Does moving intel_audio.o into intel-display.ko break snd_hda_intel
+module pinning of i915.ko and xe.ko?
+
+intel_audio_component_ops sets .owner =3D THIS_MODULE, which now resolves
+to intel-display.ko.  hdac_component_master_bind() calls
+try_module_get(acomp->ops->owner) to keep the GPU driver loaded while
+lockless HDA callbacks run, so rmmod i915 or rmmod xe is no longer
+blocked with -EBUSY while audio is bound:
+
+CPU0                              CPU1
+snd_hdac_display_power()
+  if (acomp->ops) ...
+                                  rmmod i915 / xe
+                                    intel_audio_component_unbind()
+                                    intel_display_device_remove()
+                                      kfree(display)
+  acomp->ops->get_power(...)
+    display->parent->rpm->get()   <-- use-after-free / unloaded text
+
+This can dereference freed struct intel_display and jump into unloaded
+parent module text.  The audio component ops should pin the parent GPU
+driver module instead.
+
+[ ... ]
+
+> +	intel_display_params.o \
+
+[Severity: Medium]
+Will moving intel_display_params.o into intel-display.ko without
+compatibility aliases break existing i915 and xe boot parameters?
+
+Every display parameter moves from i915.<param> or xe.<param> to
+intel-display.<param>, breaking documented options such as
+i915.invert_brightness=3D in
+Documentation/admin-guide/kernel-parameters.txt as well as other
+non-unsafe parameters.
+
+In-tree references were also not updated, so
+intel_display_snapshot_print(), intel_display_debugfs.c,
+intel_de_arm_unclaimed_mmio_detection(), intel_dp_aux_backlight.c, and
+Kconfig.debug still refer to i915.<param> or xe.<param>.
+
+[ ... ]
+
+> +intel-display-$(CONFIG_DRM_FBDEV_EMULATION) +=3D \
+> +	intel_fbdev.o
+
+[Severity: High]
+Can rmmod i915 or rmmod xe now succeed while /dev/fb0 is open, leading
+to a use-after-free when /dev/fb0 is later mmapped or closed?
+
+intelfb_ops sets .owner =3D THIS_MODULE (now intel-display.ko) and lacks
+.fb_open and .fb_release callbacks to pin
+fb_helper->dev->driver->fops->owner like drm_fbdev_ttm_fb_ops does.
+When /dev/fb0 is open, fb_open() pins only intel-display.ko, so
+unloading i915.ko or xe.ko proceeds and frees the parent driver module
+while fb_info stays alive.
+
+A subsequent mmap() or close() then invokes intel_fbdev_mmap() or
+intel_fbdev_fb_destroy(), calling through display->parent and
+dev->driver->release() into unloaded module text.
+
+> +
+> +intel-display-$(CONFIG_DEBUG_FS) +=3D \
+> +	intel_display_debugfs.o \
+> +	intel_display_debugfs_params.o \
+> +	intel_pipe_crc.o
+
+[Severity: Medium]
+Can keeping an open int parameter file under debugfs across rmmod i915
+or rmmod xe trigger a use-after-free?
+
+intel_display_debugfs_create_int() registers &display->params.x with
+debugfs_create_file_unsafe() and intel_display_param_int_fops, which
+sets .owner =3D THIS_MODULE and omits debugfs_file_get() on read and
+write.  Because THIS_MODULE now pins intel-display.ko rather than
+i915.ko or xe.ko, rmmod frees display via intel_display_device_remove()
+while the fd remains open, leaving subsequent reads and writes to
+dereference freed memory.
+
+[Severity: Medium]
+Does intel_display_debugfs_create_uint() have the same use-after-free
+lifetime bug when unloading i915 or xe?
+
+It also uses debugfs_create_file_unsafe() with .owner =3D THIS_MODULE on
+intel_display_param_uint_fops and no debugfs_file_get() protection in
+its show or write callbacks, so a read or 4-byte write on an open fd
+after rmmod i915 or rmmod xe accesses freed struct intel_display slab
+memory.
+
+[ ... ]
+
+> +	intel_gmbus.o \
+
+[Severity: High]
+Will rmmod i915 or rmmod xe now hang in uninterruptible sleep if a
+GMBUS /dev/i2c-N device is open?
+
+intel_gmbus_setup() sets bus->adapter.owner =3D THIS_MODULE, which now
+pins intel-display.ko instead of the parent GPU driver when userspace
+opens /dev/i2c-N.  Instead of returning -EBUSY, rmmod proceeds past
+intel_irq_uninstall() and blocks indefinitely in
+intel_gmbus_teardown() -> i2c_del_adapter() ->
+wait_for_completion(&adap->dev_released) while the open fd can still
+issue transfers against the partially torn-down device.
+
+[ ... ]
+
+> +	intel_sdvo.o \
+
+[Severity: High]
+Does intel_sdvo_init_ddc_proxy() suffer the same I2C adapter owner
+mismatch on rmmod i915?
+
+It sets ddc->ddc.owner =3D THIS_MODULE, so an open /dev/i2c-N descriptor
+on an SDVO DDC proxy adapter pins intel-display.ko instead of i915.ko.
+Unloading i915 then proceeds through intel_irq_uninstall() and
+intel_mode_config_cleanup() and hangs indefinitely in i2c_del_adapter()
+while concurrent I2C transfers can still run against the torn-down
+device.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/driver=
+s/gpu/drm/i915/display/intel_display_driver.c
+> index c13471a5a10e7..861b23e0446d6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display_driver.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
+
+[ ... ]
+
+> @@ -784,11 +797,13 @@ static int __intel_display_driver_pm_suspend(struct=
+ intel_display *display, bool
+> =20
+>  	return ret;
+>  }
+> +EXPORT_SYMBOL_NS(intel_display_driver_pm_suspend, "INTEL_DISPLAY");
+> =20
+>  int intel_display_driver_pm_suspend(struct intel_display *display)
+>  {
+>  	return __intel_display_driver_pm_suspend(display, false);
+>  }
+> +EXPORT_SYMBOL_NS(intel_display_driver_pm_suspend_late, "INTEL_DISPLAY");
+> =20
+>  void intel_display_driver_pm_suspend_late(struct intel_display *display,=
+ bool s2idle)
+>  {
+
+[Severity: Low]
+Both EXPORT_SYMBOL_NS() directives here are shifted up by one function:
+intel_display_driver_pm_suspend is exported after the static helper
+__intel_display_driver_pm_suspend(), and
+intel_display_driver_pm_suspend_late is exported after
+intel_display_driver_pm_suspend().  Each export should immediately
+follow its own function definition.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/tests/Makefile b/drivers/gpu/dr=
+m/i915/display/tests/Makefile
+> index ad250974160f6..a19f39fa58f38 100644
+> --- a/drivers/gpu/drm/i915/display/tests/Makefile
+> +++ b/drivers/gpu/drm/i915/display/tests/Makefile
+> @@ -2,6 +2,6 @@
+> =20
+>  subdir-ccflags-y +=3D -I$(srctree)/drivers/gpu/drm/i915/display/
+> =20
+> -obj-$(CONFIG_DRM_I915_KUNIT_TEST) +=3D i915_display_test.o
+> +obj-$(CONFIG_DRM_INTEL_DISPLAY_KUNIT_TEST) +=3D i915_display_test.o
+>  i915_display_test-y =3D \
+>  	intel_dp_link_test.o
+
+[Severity: Medium]
+Does switching the KUnit build gate here break
+drivers/gpu/drm/i915/.kunitconfig and leave DRM_I915_KUNIT_TEST
+orphaned?
+
+drivers/gpu/drm/i915/.kunitconfig still sets CONFIG_DRM_I915=3Dy and
+CONFIG_DRM_I915_KUNIT_TEST=3Dy without CONFIG_DRM_INTEL_DISPLAY=3Dy or
+CONFIG_DRM_INTEL_DISPLAY_KUNIT_TEST=3Dy, so running kunit.py with it
+downgrades DRM_I915 to m and builds no display KUnit tests.
+DRM_I915_KUNIT_TEST in drivers/gpu/drm/i915/Kconfig.debug is also no
+longer referenced by any Makefile.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796814624.gi=
+t.jani.nikula@intel.com?part=3D7
