@@ -2,44 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C392606A68F
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 09:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC21606A32D
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 09:49:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hB+pp81z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDezXcR+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E67341120D4;
-	Wed,  9 Dec 2026 09:47:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 34BEE1120D7;
+	Wed,  9 Dec 2026 09:49:40 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C22E61120EA;
- Wed,  9 Dec 2026 09:47:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C3F81120D7;
+ Wed,  9 Dec 2026 09:49:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BBED3620D1;
- Wed,  9 Dec 2026 09:47:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56EB51F0092B;
- Wed,  9 Dec 2026 09:47:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 81799620D1;
+ Wed,  9 Dec 2026 09:49:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D07B1F0092B;
+ Wed,  9 Dec 2026 09:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796809635;
- bh=vLtIVAJm0cgugAEwk3Ui03Oc5i11Invj1WT1HNmzW5o=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=hB+pp81zkBXohzbUcOT+hWQl4+sh5NArc+D6iN+zOY6L0/Y/XTLzs6jfwqcWBaYgi
- +OaLoMi3LG34qPMtt2n7N2eLWcD96SEoJcSRluZZUyhAjKBwSboDfsWqA+Kt6VjjLc
- ETyAV/f+Iyc6kcvw3iT/HKks6U0YNs9yfUQtwrbXsC2BIN77JDatJoCAteEXeRLPCb
- eJ++Ln+4paZ50lCFzaBBPKeLCyPw2mU/0nzfjAUAfQRFyy1WYUxO7r96B84Y+9lVLz
- ZnbBI25SKAtr9pN0+1cek1P9aM5EEVtNdgLJTwURZsKh1qKrLrZUcmnrksHKESKMY3
- dUgUK7WjkCFpg==
-Message-ID: <sashiko-outbox-258434@kernel.org>
+ s=k20260515; t=1796809773;
+ bh=UpbAiX1H2v6lbq3yy1wDqZA78+QAR/jZELuIrGK4/ZQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=mDezXcR+zaIWEVRtMmwoMfSs0PuTSIL/ncu2EY9bKgPdqGr1XRAodkgwjX/Gkxf2Q
+ KNizNtzab0kChrr4fx2/4sVvhTaaUkECiTj2WxaxPFzEaWN6om2jghd5UQi4OyFH9B
+ FO69QWzfYjnfvbBmZMyffMSm+sONQBBC7lGMr5zRD7RsobxrW2TXeCzfanZoLGh/yg
+ nJgGVktbeA77r6XlqQ25m8QCLCfs+W51JqQ1yYxpSY2yWw6HucrMBXogv7DHtr4hkY
+ JiP+2dNYN+Lh6b5gcmD5SGj9D3tGR/rvo1niEvlTR54yEgrVbQ9frzADgHW9OLesa1
+ V+ML5JrBsxACQ==
+Message-ID: <sashiko-outbox-258441@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] drm/xe/svm: Fix VMA use-after-free during AUTORESET
-To: "Arvind Yadav" <arvind.yadav@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261209083755.3298600-3-arvind.yadav@intel.com>
-References: <20261209083755.3298600-1-arvind.yadav@intel.com>
- <20261209083755.3298600-3-arvind.yadav@intel.com>
+Subject: Re: [PATCH 1/2] drm/edid: prefer the highest vrefresh native mode
+ for adaptive sync panels
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261209093611.1839943-2-cengjianeng@huaqin.corp-partner.google.com>
+References: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
+ <20261209093611.1839943-1-cengjianeng@huaqin.corp-partner.google.com>
+ <20261209093611.1839943-2-cengjianeng@huaqin.corp-partner.google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:47:14 +0000
+Date: Wed, 09 Dec 2026 09:49:32 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,125 +56,274 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] drm/xe/svm: stale AUTORESET VMA causes spurious -EACCES on
-  atomic faults
-- [Medium] drm/xe/svm: unmasked access_type in xe_svm_handle_pagefault()
-  rejects prefetch
+- [Medium] drm/edid: EDID quirk overrides DRM_MODE_TYPE_PREFERRED before
+  mode validation
+- [Medium] drm/edid: edid_prefer_displayid_mode() clobbers
+  higher-refresh preferred mode
+- [Medium] drm/edid: edid_prefer_displayid_mode() skips timing checks on
+  early branches
+- [Low] drm/edid: mode_is_valid_timing() omits sync ordering and clock >
+  0 checks
+- [Low] drm/edid: edid_fixup_preferred_max_vrefresh() assumes first mode
+  is preferred
+- [Low] drm/edid: mode_vrefresh_gt() ignores interlace, doublescan, and
+  vscan
+- [Low] drm/edid: commit message misstates DisplayID parsing order vs
+  base EDID
+- [Low] drm/edid: public quirk entries misplaced in internal quirk
+  section
+- [Low] drm/edid: commit message contradicts DisplayID execution order
 --
 
-commit e199d191236ab5222a2f8614ed10ff97317f83f0
-Author: Arvind Yadav <arvind.yadav@intel.com>
+commit 5c755684fd73051427b863fc26af909f0b69b5b7
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-drm/xe/svm: Fix VMA use-after-free during AUTORESET
+drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
 
-This commit holds VMA references during page fault handling and SVM
-prefetch, replaces AUTORESET VMAs instead of modifying their attributes
-in place, and revalidates the fault VMA against concurrent garbage
-collection.
+This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE quirk
+and entries for five eDP panels so EDID probing promotes the highest
+refresh rate mode at the preferred resolution across detailed and
+DisplayID timings.
 
-> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-> index bc6902b5bf57b..ca06c692b922e 100644
-> --- a/drivers/gpu/drm/xe/xe_svm.c
-> +++ b/drivers/gpu/drm/xe/xe_svm.c
+> The DisplayID paths can also provide the preferred mode, and they run both
+> before and after the base EDID block, depending on the block order.
+
+[Severity: Low]
+Is this description of DisplayID parsing order accurate?  In
+_drm_edid_connector_add_modes(), add_detailed_modes() and
+edid_fixup_preferred_max_vrefresh() always run before
+add_displayid_detailed_modes(), regardless of EDID extension block order.
+
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index 51e855d34adcf..a8af2c5bad4b8 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -196,6 +196,17 @@ static const struct edid_quirk {
+>  	/* BOE model on HP Pavilion 15-n233sl reports 8 bpc, but is a 6 bpc pan=
+el */
+>  	EDID_QUIRK('B', 'O', 'E', 0x78b, BIT(EDID_QUIRK_FORCE_6BPC)),
+> =20
+> +	/* BOE NE140QD0-ML1: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('B', 'O', 'E', 0x390f, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* BOE NS140WU1-M62: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('B', 'O', 'E', 0x3921, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* CSOT MNE007DX1-1: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('C', 'S', 'W', 0x1481, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* CSOT MNE007QB5-1: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('C', 'S', 'W', 0x1491, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* TMA TM140ADXY02: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('T', 'M', 'A', 0x2153, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +
+>  	/* CPT panel of Asus UX303LA reports 8 bpc, but is a 6 bpc panel */
+>  	EDID_QUIRK('C', 'P', 'T', 0x17df, BIT(EDID_QUIRK_FORCE_6BPC)),
+
+[Severity: Low]
+Should these five DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE entries
+sit at the bottom of edid_quirk_list[] alongside
+DRM_EDID_QUIRK_DP_DPCD_PROBE?  Placing them here contradicts the table
+comment stating that drm_edid_internal_quirk entries end before the
+drm_edid_quirk entries.
 
 [ ... ]
 
-> @@ -1459,42 +1452,61 @@ static int __xe_svm_handle_pagefault(struct xe_vm=
- *vm, struct xe_vma *vma,
+> @@ -3139,6 +3150,147 @@ static void edid_fixup_preferred(struct drm_conne=
+ctor *connector)
+>  	preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
+>  }
+> =20
+> +/* Returns true if @a has a strictly higher refresh rate than @b. */
+> +static bool mode_vrefresh_gt(const struct drm_display_mode *a,
+> +			     const struct drm_display_mode *b)
+> +{
+> +	/* Avoid integer truncation of the vrefresh computation. */
+> +	return (u64)a->clock * b->htotal * b->vtotal >
+> +	       (u64)b->clock * a->htotal * a->vtotal;
+> +}
+
+[Severity: Low]
+Can mode_vrefresh_gt() misorder interlaced, doublescan, or vscan modes?
+Unlike drm_mode_vrefresh(), it omits the DRM_MODE_FLAG_INTERLACE,
+DRM_MODE_FLAG_DBLSCAN, and mode->vscan scaling factors, which can skew
+the comparison by a factor of two or more, and candidate selection does
+not filter out interlaced modes when replacing a progressive preferred
+mode.
+
+> +
+> +static bool mode_is_valid_timing(const struct drm_display_mode *mode)
+> +{
+> +	return mode->clock && mode->htotal && mode->vtotal &&
+> +	       mode->hdisplay && mode->vdisplay &&
+> +	       mode->hdisplay <=3D mode->htotal &&
+> +	       mode->vdisplay <=3D mode->vtotal &&
+> +	       mode->hsync_start <=3D mode->htotal &&
+> +	       mode->hsync_end <=3D mode->htotal &&
+> +	       mode->hsync_start <=3D mode->hsync_end &&
+> +	       mode->vsync_start <=3D mode->vtotal &&
+> +	       mode->vsync_end <=3D mode->vtotal &&
+> +	       mode->vsync_start <=3D mode->vsync_end;
+> +}
+
+[Severity: Low]
+Could mode_is_valid_timing() reuse drm_mode_validate_basic() instead of
+duplicating it with weaker checks?  This helper omits
+mode->hdisplay <=3D mode->hsync_start, mode->vdisplay <=3D mode->vsync_star=
+t,
+and mode->clock > 0.
+
+If a malformed DisplayID timing wraps u16 hsync_start below hdisplay, it
+passes mode_is_valid_timing(), steals DRM_MODE_TYPE_PREFERRED, and is
+then pruned by drm_mode_validate_basic(), leaving no preferred mode.  A
+negative signed int mode->clock also passes mode->clock !=3D 0 and
+sign-extends to a huge u64 in mode_vrefresh_gt().
 
 [ ... ]
 
-> -int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
-> +int xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma **vmap,
->  			    struct xe_pagefault *pf, struct xe_gt *gt,
->  			    u64 fault_addr, bool atomic)
->  {
-> +	struct xe_vma *vma;
-> +	bool lookup_vma =3D false;
->  	int need_vram, ret;
+> +static void
+> +edid_fixup_preferred_max_vrefresh(struct drm_connector *connector)
+> +{
+> +	struct drm_display_mode *cur_mode, *preferred_mode, *candidate =3D NULL;
 > +
->  retry:
-> +	ret =3D xe_svm_garbage_collector(vm);
-> +	if (ret && ret !=3D -EAGAIN) {
-> +		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_GARBAGE_COLLECTOR);
-> +		return ret;
+> +	if (list_empty(&connector->probed_modes))
+> +		return;
+> +
+> +	preferred_mode =3D list_first_entry(&connector->probed_modes,
+> +					  struct drm_display_mode, head);
+
+[Severity: Low]
+Can preferred_mode end up pointing to a non-preferred mode here?  On EDID
+revision < 4 without DRM_EDID_FEATURE_PREFERRED_TIMING,
+add_detailed_modes() does not set DRM_MODE_TYPE_PREFERRED, and if a
+driver already added modes to connector->probed_modes, list_first_entry()
+is not the EDID preferred timing.  Searching connector->probed_modes for
+DRM_MODE_TYPE_PREFERRED and returning if none is found avoids both cases.
+
+[ ... ]
+
+> +	list_for_each_entry(cur_mode, &connector->probed_modes, head)
+> +		cur_mode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +
+> +	candidate->type |=3D DRM_MODE_TYPE_PREFERRED;
+> +}
+
+[Severity: Medium]
+Should drm_edid.c be overriding the UAPI-visible DRM_MODE_TYPE_PREFERRED
+flag via a per-panel quirk list before mode validation runs?  Advertising
+a lower-refresh native timing as preferred is valid EDID 1.4, and
+mutating DRM_MODE_TYPE_PREFERRED forces every driver and userspace client
+to default to the highest refresh rate even when VRR is unused.
+
+Because __drm_helper_update_and_validate() runs drm_mode_validate_driver()
+and drm_mode_validate_pipeline() after _drm_edid_connector_add_modes(),
+pruning the promoted high-refresh mode leaves the connector with no
+preferred mode at all.  Drivers such as amdgpu
+(amdgpu_dm_get_highest_refresh_rate_mode()) and i915
+(intel_panel_highest_mode()) already pick the highest-refresh native VRR
+anchor in the driver without rewriting DRM_MODE_TYPE_PREFERRED or
+maintaining a per-panel EDID allowlist.
+
+[ ... ]
+
+> +static void edid_prefer_displayid_mode(struct drm_connector *connector,
+> +				       struct drm_display_mode *newmode)
+> +{
+> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL;
+> +
+> +	if (!newmode)
+> +		return;
+> +
+> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
+> +			preferred_mode =3D cur_mode;
+> +			break;
+> +		}
 > +	}
 > +
-> +	/* The inner handler revalidates the VMA before acquiring backing. */
-> +	if (lookup_vma || ret =3D=3D -EAGAIN) {
-> +		vma =3D xe_vm_get_vma_by_addr(vm, fault_addr);
-> +		xe_vma_put(*vmap);
-> +		*vmap =3D vma;
-> +	}
-> +	vma =3D *vmap;
-> +	if (!vma) {
-> +		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_VMA_NOT_FOUND);
-> +		return -EINVAL;
+> +	if (!preferred_mode) {
+> +		if (newmode->type & DRM_MODE_TYPE_PREFERRED)
+> +			return;
+> +
+> +		newmode->type |=3D DRM_MODE_TYPE_PREFERRED;
+> +		return;
 > +	}
 > +
-> +	if (xe_vma_read_only(vma) &&
-> +	    pf->consumer.access_type !=3D XE_PAGEFAULT_ACCESS_TYPE_READ) {
-> +		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_READ_ONLY_VIOLATION);
-> +		return -EPERM;
+> +	if (newmode->type & DRM_MODE_TYPE_PREFERRED) {
+> +		list_for_each_entry(cur_mode, &connector->probed_modes, head)
+> +			cur_mode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +
+> +		newmode->type |=3D DRM_MODE_TYPE_PREFERRED;
+> +		return;
 > +	}
 
 [Severity: Medium]
-Should pf->consumer.access_type be masked with
-XE_PAGEFAULT_ACCESS_TYPE_MASK here?
-
-xe_guc_pagefault_handler() ORs XE_PAGEFAULT_ACCESS_PREFETCH (bit 7) into
-pf->consumer.access_type alongside the 2-bit access type.  Without the
-mask, a hardware read-prefetch fault on a read-only mirror VMA evaluates
-non-zero and is rejected with -EPERM as a read-only violation.  The
-companion check in xe_pagefault_service() has the same omission.
+Does this branch demote an already-promoted higher-refresh preferred mode?
+Because add_displayid_detailed_modes() runs after
+edid_fixup_preferred_max_vrefresh(), a DisplayID Type I or Type VII
+descriptor flagged preferred (timings->flags & 0x80) at a lower refresh
+rate strips DRM_MODE_TYPE_PREFERRED from the higher-refresh mode of the
+same resolution without comparing refresh rates, defeating the quirk.
 
 > +
->  	need_vram =3D xe_vma_need_vram_for_atomic(vm->xe, vma, atomic);
->  	if (need_vram < 0) {
->  		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_NEEDS_VRAM_CHECK);
->  		return need_vram;
->  	}
+> +	if (newmode->hdisplay !=3D preferred_mode->hdisplay ||
+> +	    newmode->vdisplay !=3D preferred_mode->vdisplay)
+> +		return;
+> +
+> +	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_m=
+ode))
+> +		return;
 
 [Severity: Medium]
-Can xe_vma_need_vram_for_atomic() return a spurious -EACCES here if
-concurrent garbage collection replaces an AUTORESET VMA before
-xe_svm_garbage_collector() runs?
+Why does mode_is_valid_timing(newmode) run only after the two early
+returns above?  drm_mode_displayid_detailed() copies raw descriptor
+fields without clamping, so a malformed DisplayID preferred descriptor
+strips DRM_MODE_TYPE_PREFERRED from a valid existing preferred mode and
+is later pruned by drm_mode_validate_basic(), leaving no preferred mode.
 
-Because this patch replaces AUTORESET VMAs instead of clearing their
-attributes in place, a referenced stale VMA keeps its old
-DRM_XE_ATOMIC_CPU attribute:
+In the !preferred_mode branch, edid_prefer_displayid_mode() also marks
+unvalidated non-preferred detailed or Type IX/X formula timings as
+preferred, and if that mode is invalid, !mode_is_valid_timing(preferred_mod=
+e)
+blocks later valid DisplayID modes from replacing it.
 
-CPU0 (fault worker)               CPU1 (GC worker)
-xe_pagefault_service()
-  v1 =3D xe_vm_get_vma_by_addr()
-  /* DRM_XE_ATOMIC_CPU */
-                                  xe_svm_garbage_collector()
-                                    drain range_list
-                                    xe_svm_range_set_default_attr()
-                                      replace v1 with v2
-xe_svm_handle_pagefault()
-  ret =3D xe_svm_garbage_collector()
-  /* empty list -> ret =3D=3D 0 */
-  /* vma still points to v1 */
-  xe_vma_need_vram_for_atomic()   <-- returns -EACCES on stale v1
+[ ... ]
 
-Because CPU1 already drained range_list, xe_svm_garbage_collector() on
-CPU0 returns 0 instead of -EAGAIN, so *vmap is not refreshed.  The
-atomic fault is then rejected with -EACCES and nacked before
-__xe_svm_handle_pagefault() can detect that v1 is no longer current.
+> @@ -7292,6 +7450,14 @@ static int _drm_edid_connector_add_modes(struct dr=
+m_connector *connector,
+>  	 * XXX order for additional mode types in extension blocks?
+>  	 */
+>  	num_modes +=3D add_detailed_modes(connector, drm_edid);
+> +
+> +	/*
+> +	 * Do this right after the detailed timings were added, so that the
+> +	 * candidates are limited to the panel's own timing descriptors.
+> +	 */
+> +	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH=
+_NATIVE))
+> +		edid_fixup_preferred_max_vrefresh(connector);
+> +
+>  	num_modes +=3D add_cvt_modes(connector, drm_edid);
+>  	num_modes +=3D add_standard_modes(connector, drm_edid);
+>  	num_modes +=3D add_established_modes(connector, drm_edid);
 
-The same window exists on the retry path between xe_vm_get_vma_by_addr()
-dropping garbage_collector.lock and xe_vma_need_vram_for_atomic().
-Revalidating the VMA on -EACCES before failing would avoid rejecting a
-valid atomic fault against the replacement VMA.
+[Severity: Low]
+In _drm_edid_connector_add_modes(), add_detailed_modes() and
+edid_fixup_preferred_max_vrefresh() always execute before
+add_displayid_detailed_modes() (the only caller of
+add_displayid_detailed_1_modes() and add_displayid_formula_modes()).
+Should the commit message be updated so it does not claim DisplayID mode
+parsing can run before the base EDID block?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209083755.3298=
-600-1-arvind.yadav@intel.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209093611.1839=
+943-1-cengjianeng@huaqin.corp-partner.google.com?part=3D1
