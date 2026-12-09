@@ -2,69 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B50A606A31A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AEE606A31A
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxVCGhx2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBySyH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C4DFC10EC4E;
-	Wed,  9 Dec 2026 19:13:44 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCEFC10E283;
- Wed,  9 Dec 2026 19:13:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 338EF11258C;
+	Wed,  9 Dec 2026 19:16:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7694811258C
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:16:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7DC4E45539;
- Wed,  9 Dec 2026 19:13:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B9C1F00A06;
- Wed,  9 Dec 2026 19:13:35 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5B05360101;
+ Wed,  9 Dec 2026 19:16:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6181F0092B;
+ Wed,  9 Dec 2026 19:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796843617;
- bh=SUTimaM6JZAkfNNH+dmKp5+NHTFN/NgriS+plzX1CXI=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=YxVCGhx2zGQNEtEml13jRsCpFA/Ko/AKK4H+cwQQzzh0HoH7qwBJ5S1HGB+ajzMs9
- msHorDZkAuvSoFm0dzEeFSoej7S9lOQp2yFieGj2dYf5NoAHfeIqcuNPla6IAkEABK
- gwfPoKmi9uDiA49HwKNIWWKxUhIbG6qOMazPPyOnZF68Cl5clHQpdR8ubOPTES/+CI
- 7K1gGf69jIX7kGGI4rttRrjwkI3pkDQx9U2CNwRut/TsOv6Ld1s4Ewem19MA7cHbf2
- 4Q9jVsTU2OUVKOK1xPQn1TWe0MF57lVPp+VAP2P6Kpv/SZJtQNzPeGbue8wxmYdmkx
- UbZixZbyHwihA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Krishna Manikandan <quic_mkrishn@quicinc.com>,
- Abel Vesa <abelvesa@kernel.org>,
- Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Del Regno <angelogioacchino.delregno@somainline.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Danila Tikhonov <danila@mainlining.org>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v6 0/3] drm/msm/dpu: Add INT2 GDSC power domain
- support for Kaanapali
-Date: Wed,  9 Dec 2026 13:13:22 -0600
-Message-ID: <179684360140.665079.12887816165203332815.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113-msm_gdsc2-v6-0-17adbce47220@oss.qualcomm.com>
-References: <20261113-msm_gdsc2-v6-0-17adbce47220@oss.qualcomm.com>
+ s=k20260515; t=1796843787;
+ bh=YAnWFF5cuKG0lDScYws0IvSu0d9v13SU8HUZtPASSrE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fQQBySyHlxmw/R04QD3ZieCWjrX04hgf1jOjRv6Re17s83i2Glb4fgUKBTuUtfOw5
+ CMMv4WTRmZkQf6PTf2LwFnjIXDkFFHuKJvaMzmOa2jxK/UD/5rqi3yqLeS0D0KcKGw
+ +YOM+JeKCdsUyrxhQtaFeoK7JFD3+mqoXFGWlfbM4DaOu4o/GwS+QypKjK6Wly7E8f
+ /y9PG3nsqR0Gj/BnmAFKDVfrNpjwG+gg2ZNHvXPmStw4U8NT8SuN1Uahcui5vkUL8y
+ +aGe63dAeSgcb7N8RfL8WD8ecb9eeZ6DpPNcx9mOgcDO9J6TQYE1a9WanPfWgC/kC9
+ xoSw7VC6wm+6Q==
+Message-ID: <sashiko-outbox-259433@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/5] rust: clk: use the type-state pattern
+To: "Daniel Almeida" <daniel.almeida@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-pwm@vger.kernel.org,
+ linux-clk@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261209-clk-type-state-v7-3-98ad23e9dc4d@collabora.com>
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-3-98ad23e9dc4d@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 19:16:26 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,32 +51,67 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: clk: Clk doc comment omits Unprepared from atomic-context
+  drop rule
+--
 
-On Fri, 13 Nov 2026 16:28:50 +0800, Yongxing Mou wrote:
-> Kaanapali (SM8850) has an additional INT2 GDSC that powers a
-> subset of DPU source pipes (VIG2/VIG3/DMA5). Without enabling
-> it, those pipes remain inaccessible.
-> 
-> This series describes CORE and INT2 as the DPU power domains,
-> updates the DT bindings accordingly, and explicitly attaches both
-> domains in the DPU driver. DPU performance-state votes on CORE
-> are propagated through the genpd hierarchy to MMCX.
-> 
-> [...]
+commit 6bee4a273bbe9a28bd95edb47378adf8691a97f1
+Author: Daniel Almeida <daniel.almeida@collabora.com>
 
-Applied, thanks!
+rust: clk: use the type-state pattern
 
-[3/3] arm64: dts: qcom: Add INT2 GDSC to Kaanapali DPU
-      commit: 92581d4fe83a584c0013bee5937cc4d3baf919c9
+This commit converts the Rust Clk abstraction to a type-state pattern
+with Unprepared, Prepared, and Enabled states that automatically release
+clock references on drop, and updates its in-tree users.
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+> diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
+> index a16bca9c1bb51..5ea2f04f8e6e3 100644
+> --- a/rust/kernel/clk.rs
+> +++ b/rust/kernel/clk.rs
+
+[ ... ]
+
+> @@ -103,12 +106,116 @@ mod common_clk {
+
+[ ... ]
+
+>      /// A reference-counted clock.
+>      ///
+>      /// Rust abstraction for the C [`struct clk`].
+>      ///
+> +    /// A [`Clk`] instance represents a clock that can be in one of seve=
+ral
+> +    /// states: [`Unprepared`], [`Prepared`], or [`Enabled`].
+> +    ///
+> +    /// No action needs to be taken when a [`Clk`] is dropped. The calls=
+ to
+> +    /// `clk_disable()` and `clk_unprepare()` will be made as applicable.
+> +    /// Since `clk_unprepare()` may sleep, a [`Clk<Prepared>`] or a
+> +    /// [`Clk<Enabled>`] must not be dropped in atomic context.
+
+[Severity: Low]
+Can Clk<Unprepared> really be dropped in atomic context?
+
+Drop for Clk<T> unconditionally calls clk_put(), which reaches
+__clk_put() -> clk_prepare_lock() -> mutex_lock(&prepare_lock) under
+CONFIG_COMMON_CLK and may sleep.  Relying on this doc comment to drop
+Clk<Unprepared> under a spinlock or in an interrupt handler would trigger
+a sleep-in-atomic bug.
+
+Should this note state that Clk must not be dropped in atomic context in
+any state?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-clk-type-s=
+tate-v7-0-98ad23e9dc4d@collabora.com?part=3D3
