@@ -2,211 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520F3606A32D
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BD3606A330
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Be7LbXHZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eiznl4bN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B9DE211239B;
-	Wed,  9 Dec 2026 15:34:24 +0000 (UTC)
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 217D211239D
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:34:17 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796830456; mf=PGRlbGxlckBnbXguZGU+;
- rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:YwtMNzXiOpU8HJ2b1ljH/FbZ9XQ7
- SG54fjc5KY5GoEMndbxd2h/zpu19M/x1JF7JoklgK29R0ByQ9Rg7UyLKOPx4n+4mLtVBktv/8I2
- W3a82/sMvjOlDuylY6PrFVpqhzK6XYuVmHGRA+NBbnhrvVUM/Y2717CL7X0c/uNJqEii5EmkA33
- vMosaWRtx3RNHw0g0PZ1Pj6gRDEeE6sugAxg4VK87CUU5wOdFEDqy+NV0ptGEeyQRw4Gf9H6NVh
- ee9R8Ay33cM3DKUFzIygZPc+z4fpwBcDIeOPtQO5NckSomiLOSGsdVRU/SrOoBT6LDdu0/1VNl5
- MO8gxEzyEnu6Ng==;
-Message-Instance: m=1; h=sha256: yggRc/srCkJm1K1VDKSOMIixxfPz0Giyzm5msM6Oi30=:
- Ldz7ukXjIG/HhouZdrHQgh0KqTeUlfz21NfRK8rt4KA=, sha512:
- wdm0vdZ46NHGjs3KA/+Pb57Y+Qb77TZirD2TCHQCsQLOrGU+Nw0JIROvIbuWOVJPz+rJT7U7nnsdhCBOZzCYbw==:
- XycrExQihTkap34Wgh0pzMzUcrJhQCP8agno7aj+XD2g3DkN+UJJcQI05qvvmCa9SEosBzCTeloxps5jRsnsDQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1796830450; x=1797435250; i=deller@gmx.de;
- bh=PUUYmXGRzqZz1Esfgp6/fGksR93Uq6r7tSLZ5nCyRPw=;
- h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
- References:From:In-Reply-To:Content-Type:
- Content-Transfer-Encoding:cc:content-transfer-encoding:
- content-type:date:from:message-id:mime-version:reply-to:subject:
- to;
- b=Be7LbXHZCmoj0/0ntwoGnFNQZvx9XXmZBf+L3IK3kI/AuQXJGUwisho4NQcdGpTD
- P+mwVgY0T3v3n4/D+PdiCiPqYm0vVtmB4cJgFtcYKNR4MKturT+kX4QhJB+RlEPK1
- YePwfzqPwRg0MRb+qZJnNqaIKamCco/8EKVaOOnQmIlgUE9LnThxFw9JTxGoI/L4k
- evtapVQ7/KZ5OpzaPtzThFq9kPrXCGVfgnbnMm30c7IrciPmkXpcx1tPY4taMZRAh
- bysDxR3tL48kBklx801jfbMBUTJcvpM8mAT0++6n9M0fWPMhrfhjRCG3k6DoBhXIt
- WWRG3HPKNzUXbJ9Z2A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M8hZD-1xWcqZ2M7N-00GoKp; Wed, 09
- Dec 2026 16:34:10 +0100
-Message-ID: <e04924c1-ef30-4c21-971a-e864940ed66a@gmx.de>
-Date: Wed, 9 Dec 2026 16:34:09 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7AD2F11239D;
+	Wed,  9 Dec 2026 15:34:32 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C5A5411239D
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 15:34:26 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1261862515;
+ Wed,  9 Dec 2026 15:34:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894771F0092B;
+ Wed,  9 Dec 2026 15:34:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796830465;
+ bh=UuYV4yddJtF9cK9Z/HooOdr1z29Ds9r3cYkEDCtDK2M=;
+ h=Subject:From:In-Reply-To:Date:Cc:References:To;
+ b=Eiznl4bNMFXgl8IywUinckwixakZ6IDobM20Zti0kcwGwenWPCb3qrK6VeeDIIDIA
+ hbik4BaCx39ZBhAgJlthN2mUzotf7QiCFDiVu5lae90J6n/wHRL3i8BV6ziB8DhOzw
+ W3VJcm3ToRBIL1wU3jWu6uf4/KOAmXRS6FZcwtA+dCNUId3PqLydl9bbhH1Pp4TM0g
+ lKsGGkFWuzX1XsnUl0aSHH3+JHGpt4z3wuMXrEl5WGnwzZPe5mGitLvoKsYFo/Uwbr
+ uTi4Zm+687tUQMZ9+pjje5PgohqjjxpeYMOXb5Re//mwM+OFJu56YiJ1777XZW40Y7
+ +NnikHvhirPgg==
+Received: from smtpclient.apple (localhost [127.0.0.1])
+ by Daniels-MacBook-Air-2.local (Postfix) with ESMTP id C6B006976E95;
+ Wed,  9 Dec 2026 12:34:22 -0300 (-03)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] video: mmpfb: destroy modelist on probe error handling
- path
-To: Haoxiang Li <haoxiang_li2024@163.com>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261127061458.387484-1-haoxiang_li2024@163.com>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <20261127061458.387484-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
+From: Daniel Almeida <daniel.almeida@kernel.org>
+In-Reply-To: <bdcd1d986e007a67.1796804438@smtp.migadu.com>
+Date: Wed, 9 Dec 2026 12:34:16 -0300
+Cc: Danilo Krummrich <dakr@kernel.org>,
+ Deborah Brouwer <deborah.brouwer@collabora.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Ke Sun <sunke@kylinos.cn>,
+ rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ driver-core@lists.linux.dev
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:7arPYiBvn9PHCPOW6vmkSQ9oOcssDpcMtLtogjfpGaqgfs3eaq2
- g9UeU+mX8ykLnqKAt5+sV6gFbwNvXL07voJlhnI0AjmFyafI/DmJTfsEXJYFvUDEVretjGK
- G40Rb2HoRiSCgj1cYNQLpZYLtZUJdfs68UeFM9r04ASvSKBoIyA6ndPr1ecgUyZnzh0enXy
- R3BqCHNLl3kRcDNbVKLPw==
-UI-OutboundReport: notjunk:1;M01:P0:hONx98+F9Z8=;9kFig2vMCNcq0iyWr+Kr3J2n/Vp
- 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
- pD4=
+Message-Id: <BFF57EDD-D5E3-4426-B58E-EC97A9CC2546@kernel.org>
+References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
+ <1103933C-C9A7-48C8-8890-449313716EB5@collabora.com>
+ <bdcd1d986e007a67.1796804438@smtp.migadu.com>
+To: Alvin Sun <alvin.sun@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -218,26 +73,70 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 07:14, Haoxiang Li wrote:
-> In modes_setup(), fb_videomode_to_modelist() allocates memory
-> for modelist. These memory should be freed if something fails in
-> modes_setup() after modes_setup() succeeds. Add a goto label and
-> call fb_destroy_modelist to do so.
->=20
-> Fixes: d2e8bae6d72f ("video: mmp fb support")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->   drivers/video/fbdev/mmp/fb/mmpfb.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-applied.
+Hi Alvin,
 
-Thanks!
-Helge
+> On 9 Dec 2026, at 05:20, Alvin Sun <alvin.sun@linux.dev> wrote:
+>=20
+> On Mon, 2026-11-23 at 19:25 -0300, Daniel Almeida wrote:
+>> Alvin, can we have your thoughts on this [0]?
+>>=20
+>> See my reply, which is directly applicable to your patchset [1].
+>>=20
+>> =E2=80=94 Daniel
+>>=20
+>> [0] =
+https://lore.kernel.org/rust-for-linux/084F476A-BD3F-4FAA-B47C-E875B542AA1=
+B@collabora.com/T/#m14abaa8f4cffe0475a8ee9c1387d61c077ff7533
+>> [1] =
+https://lore.kernel.org/rust-for-linux/084F476A-BD3F-4FAA-B47C-E875B542AA1=
+B@collabora.com/
+>>=20
+>=20
+> Hi Daniel,
+>=20
+> I rebased the series onto drm-rust-next and it no longer builds. The =
+DRM file
+> private data can't store a Vm anymore: Vm now has a second lifetime, =
+the
+> MMU's resource lifetime ('iomem). It is an existential lifetime only
+> reachable through with_mmu(), so it can't be named in the pool's =
+element
+> type.
+>=20
+> Danilo, you said the pool "can (and should) stay in the drm::File =
+private
+> data". What did you have in mind?
+>=20
+> Best regards,
+> Alvin
+>=20
+>=20
+
+
+What we discussed in the last meeting was to have Groups and VMs owned =
+by the
+registration data, and store indices in the file data. A user could then =
+use
+the index to retrieve a borrow to the vm from the registration. This =
+shape fits
+tyr better, since our per-CSG scheduler will later have to borrow groups =
+and
+this gets complicated if groups are owned by the file. Same reasoning =
+for VMs.
+
+I expect only patches 4 and 7 to change. Note that Danilo is also =
+working on a
+SrcuTable abstraction that could be useful in the future, for a separate =
+patch
+series. You can pick up the tyr conversion later, if you want.
+
+
+-- Daniel
+
