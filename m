@@ -2,87 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AA0606A32A
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D88D606A339
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:26:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H5iSf9Vo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dlkfo6H5
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p49g7ZSb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MVPA2P8z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D72781125DF;
-	Wed,  9 Dec 2026 19:25:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 945CD1125EE;
+	Wed,  9 Dec 2026 19:26:01 +0000 (UTC)
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F31921125E7
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:25:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 41AD51125ED
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 19:25:50 +0000 (UTC)
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B9Ioe0t1658702
- for <dri-devel@lists.freedesktop.org>; Wed, 9 Dec 2026 19:25:40 GMT
+ 6B9J57tL1658565
+ for <dri-devel@lists.freedesktop.org>; Wed, 9 Dec 2026 19:25:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=raA8N23KTyt
- 51Uo57ZWV4DhwcUMb75H8CO2sfTWj0lg=; b=H5iSf9VouDzspnm6Izpb82yMAIs
- zhjtV+FHuLqoJ5wm2NWkFkB/W3HezmvvzWFT0EBmwMvIHxjw6rHxnfA6GVEWtCOm
- uwK+2laLWiwScFYgz2jRl/dcQENWFYeaw9426Y3UILqRCBjXrZbq3fK4QVh6zTft
- 3bwSaWN1jZb4Cqy5WQBB5ujYDFRDgE2L6R9yBdOPo2U8Fzyq2IRdBv3/b98WmTrC
- Ip1pthT1fKVK97PfMjcAOalEEDz2+DqWGmyMnA0ExRHBxdom79onNRvhE264w6p/
- mkt2Cnt1fgCWYEu/HR2uw/mIFIT+7Rw/N9q2rUGkQCKkFN8PclO82TB+YTQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9gr2-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=qC2Ve+aFDHr
+ CUFuttd6zXBarStZ3Fr0x3OUCQZDwAiA=; b=p49g7ZSbIju1rW6Nk4BU33zIoOB
+ ovlzXgEi5b5zrkU9/eyar3fFKhw5b61awP7evkRlw7C/S5/8y4FLhJrHZPEjTkYY
+ iU5o8LlvFzDwHeWlBFaEk1STgAdZUKQZCh8OzB1Yy8q6b8NR5Y4SKM+E89i6cWrY
+ OB/zdx15wQf9A/fkBEr2aJdw8nQpclit4637TzFSrbeERHSoFuSThZfzQOBTZPP7
+ FM9l7rKUAee/v1cjduu4ITkN9kXL58U0MKjJV4B10KqPzJnkNEpAu8mnEgCZbTLl
+ gABgdQnbrNU/EwBowGoRlf1Y3hMdUiXS7CEMUMMK+8KUFS85Yo4NZaxKDMg==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
+ [209.85.210.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9gs0-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 19:25:39 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b7f8421792so854676a91.2
- for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:25:39 -0800 (PST)
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 19:25:49 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id
+ d2e1a72fcca58-8e052d513b9so944067b3a.2
+ for <dri-devel@lists.freedesktop.org>; Wed, 09 Dec 2026 11:25:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796844338; x=1797449138;
+ d=oss.qualcomm.com; s=google; t=1796844348; x=1797449148;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=raA8N23KTyt51Uo57ZWV4DhwcUMb75H8CO2sfTWj0lg=;
- b=dlkfo6H5r2/Bxz7BnJ1q0VlkoXngXkWRRndLDUxaCNXeOZXGRSF9eKggfgBMAPl5V+
- vgA4fdggLfNTWlfFbKQ/Fu5I9Fp6R90O/Kibq2v/HEXArcbfqrh6RKzNm2HElpIN75T+
- tY9oPveNxDUd8MxsoUIboukSnXUA/bEZ94m3ejRca8owcIWhLEbGucITU8DXxonGY+Hp
- Kn2t8K19V51joIInSd/L2HH7miSsl/tKtVaPHVM9N949uN5YMpEkYab5fPgYQKx1Cpfe
- wTX9yPhrBR47YzmKrYKUTrtObrNGYixcWBHr+/Gfgk1RgL7nz1jeO4LWL72AmBaiP7xE
- 4j+Q==
+ bh=qC2Ve+aFDHrCUFuttd6zXBarStZ3Fr0x3OUCQZDwAiA=;
+ b=MVPA2P8zaI9VBdRSdbtv2kZznqjtHWK2jj7rJdhKHsuVcgpMlWURUM2Wyssve0Ym4U
+ d6b8aifb4RJtIYyju5RuA6dHgq/Uue96I3LesuEn8Lk4dmbkC3SNV7wWNTmNuSR2GnzV
+ LkxDvX3EOso1snqROwO3gYQ5a4E5qrJ1qpICo3VRQ0dF0EWHR9yp498Dgl5cq0Czmr9L
+ nLz5mwJ5VgE1wiVfpc5fpzWabCEQ8/9KuP0m/M9FQsffb2piCye+bKXKd3snrKt5aeHq
+ bVKiOJ95JiwCbBoX49yhR085kLRia1M2FAlgKgeEwx68bTvR69tzqY2iU4YBizeVdSJN
+ +/FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796844338; x=1797449138;
+ d=1e100.net; s=20260707; t=1796844348; x=1797449148;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=raA8N23KTyt51Uo57ZWV4DhwcUMb75H8CO2sfTWj0lg=;
- b=PWdt6u3di1OHEqQN7pIosLGxoQprT/z8YZVXKk6QZoNmYw30OgNUhiFbvNYvofdoDw
- CfSihoDxlo8PwWuEpPvdj6ZwxF5uDitAGReZjuluLMWzxtC/c1/4crC7dA+jrJcSzpgA
- iy2r9WFa8mwIp6lsJBN/R1kxgCKajSwGBefBhk1JK8TSih0ZSpf2ZiOwG8HEEVDn0Pzj
- 3KhyjkpLMUhx0WDOWPiQ8CeSbp3MdH/4+EnTL28ra4++CF2iWxr4c4BNEuBFUODna7VV
- cveodILUTYIweyUfIinwexs+khAfaqsnk3C+RoKcqD6bYCjAM9ravzf0XyJ8Ei5/F+ay
- KA7Q==
+ bh=qC2Ve+aFDHrCUFuttd6zXBarStZ3Fr0x3OUCQZDwAiA=;
+ b=Wtt1oy0lqLns3tsxIaCWkqJRoF7TMSp3zQ9w+694A+ErOfoPyoehuLyRkfvWa2QXSg
+ 4FEeLIsdFztPPS8mOSZ0AuvuhstWXUNTyXQJHK+7O5sSb7V3XijGkk//KsyKPdA/cH+V
+ vJpntNqYNUmOTUucq1bhFPK1GGiblmxb24XTRPSADgDajeFjE0TBTA3u/2gucox9iyJf
+ PprPlesn0cggKu0lihndMb6NVvNYgjXauRyVR5mxkUelJkbGEr8+/fvR86Bx7bp6mAsU
+ eFu2CW5emOfTTA/ARSFQi4JPPq4FlKQQdKiMIjbeCFRiZRY3R66eSMJgoA8oiqrWy7Fr
+ v7UA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGVSK00GSp/Sp8bpkGfE5QDpad0/FisMonh9bWK467Q13MQdGd5xpvef+IgfmvaX14PJ53TjvRYGGI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEBym/cfJzb+6IfQH7BPpNA7AuJLqTeuosxrGzkm2qAHBn8VaGq
- CsAV+QMvJ9I6DuhX+dJFuFED6hgn4RxTWk6ZfbNZf8STr0OnDPzg7wKBdLJjmrvcb68ZxyaxXz9
- sQEqfr8SxKGz2pfRu6RmUM+pxdzJRj6bBJOZk6C+iWJLXwrOXBWgq6qFFJ63r28AhccXKLu8=
-X-Gm-Gg: AZFdTZdrd2Rl6LOwD87qo3jf/r6g6N2kGnHlOMrNOdQK4SPuIAnPVu9oCE2KsEJe5wt
- LufSNBlsv5pbzuSCHSWtZ0BJbvYJ2YiTDSVSf3dLEJSgO9VPfJieLNP6CuLNGe6+63mJA4Y+mb3
- S9njkZo3M9KrjWAI1W/FSGqSDAb4Nis0K8RmK8H71z1D+5UnzWXywAJn8GiSFh9AwCg+UGB4uhf
- ZndrKWUpwadRydBFq8+DGo0g1F8Hu45LK+qVlnuHszA22mihuWvzTmpgpXVI7MaBe1UUDiVWL45
- VAinhX409eyFTVCrvIcU26tZ/IoenEm9S4EVB1U3nqvifzRrkgiUVSJxlGb7MZPO0CijEQ1nnVA
- NRztLmR9ahA8htGBFzByn06/E0ZSH4f56XduXfvfS1lwW17SoF2vV/OkBCfgAQSQrxI8w48h1NC
- 2L
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a797:4dbc with SMTP id
- 98e67ed59e1d1-3b86f6db0e1mr3953858a91.32.1796844338291; 
- Wed, 09 Dec 2026 11:25:38 -0800 (PST)
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a797:4dbc with SMTP id
- 98e67ed59e1d1-3b86f6db0e1mr3953828a91.32.1796844337615; 
- Wed, 09 Dec 2026 11:25:37 -0800 (PST)
+ AL+hErGW1t3oE3WbAtq+ob++LHBaNNasGJZQy+vnyC8jsxJUbUZEhoS7jhwGXtw2fqyJiPPHQQfz8EEwdD4=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGOsQJ8MhKT0vlPQr83FIdOtbSsPkyD/ePC3t9bOxzccN4e+Mnj
+ 2adFnnOPFegDi+pyE5k+8YGIA+7hvikoESs+n1Mabq7O6N0ouxZTQu4p+epUsYTB4RaqAvtzMpn
+ f8UsLbtzHKZvAE5WEzaHopMshOfXhqSpvvyTV5AlgyuXZaZGW/sa7n0n0W7HbPxvVw5rLAgg=
+X-Gm-Gg: AZFdTZchc8g8gBW0Ky9vdYJbHYyS9sESiDw9j3iQjGODwqRp83NI60+SXnRQcw01ZvU
+ JSnOV2smkX9BpJkpwhflF8zpqiuhO7JdwzV+EhLtxJN0cGRkKFzSDig7ytxbwgk9qMrE/vFbqC5
+ ey2qqK8MvZ/Oiop7Dz94bxfMPN+9xKrSfgb8M38fvnMKBUeCX0nLa+jJaqGiktHuMNECUOBA7X/
+ nqWZ0tKnJxnkkWGEKjUH0FUUNkFh2DI6zDxuSaZ0f+uziLtb+BVg7xBWJalkBiI39mG042yvc5r
+ VKbCFHOE0UeRHaqeDEok+9ZKM5JMmkz6vxLea+SdR740zCvYx/AHFNixW5PZe4h8ckoslgP3fSH
+ MuolzvM9XBifl4TGiteIWCihVNyJShM3HkuXOOCHanX+0jci+A1AYUCT7Q16qIBxw1sfwNBXdJ1
+ 7G
+X-Received: by 2002:a17:90b:1652:b0:3ab:189b:6981 with SMTP id
+ 98e67ed59e1d1-3b86f35ed02mr3924120a91.48.1796844347700; 
+ Wed, 09 Dec 2026 11:25:47 -0800 (PST)
+X-Received: by 2002:a17:90b:1652:b0:3ab:189b:6981 with SMTP id
+ 98e67ed59e1d1-3b86f35ed02mr3924096a91.48.1796844347156; 
+ Wed, 09 Dec 2026 11:25:47 -0800 (PST)
 Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.25.28
+ 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.25.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 11:25:37 -0800 (PST)
+ Wed, 09 Dec 2026 11:25:46 -0800 (PST)
 From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
@@ -108,35 +108,36 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
  freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
  netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
  ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
- Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: [PATCH v4 3/9] drm/msm/adreno: migrate zap shader loading to
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+ Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: [PATCH v4 4/9] media: iris: migrate firmware loading to
  qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-Date: Thu, 10 Dec 2026 00:54:45 +0530
-Message-ID: <20261209192451.2978605-4-mukesh.ojha@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 00:54:46 +0530
+Message-ID: <20261209192451.2978605-5-mukesh.ojha@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXyXV3vy+5NUDN
- s5RtvFgTGzo3Cg06AG3WO469voQZsNjPyk2PfWfsoCaVBRAX/ddd+sOsAtVcknYbw3+gl8d6L2K
- M0UNVWYAXKgpXSIpURmrFfIBbckq+Us=
-X-Proofpoint-ORIG-GUID: 1-oljfcDZVdyt2qjT1NjinY5vQteER4l
-X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19ab33 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX8JwBY9hpqXk3
+ c3Q+cBwzA0aDEqvihJ6woQjyTEoZy6kyy478YKPLtn1RHBOWmkkrUv/mCM1GDrqkrfX/NhGxlmv
+ yeidqS2bxJFhyTofVyhOacVQq5fZURk=
+X-Proofpoint-ORIG-GUID: soCn4k6emCHPmaJNC7wTB07IBlxmPfzZ
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19ab3d cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=zg618T-2U28-L6wfSYIA:9 a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-GUID: 1-oljfcDZVdyt2qjT1NjinY5vQteER4l
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfXyPOAXbS6cZh+
- biwUHPsPwFQ5zZzkG77wh9tfbXqzM6PaiZFzIKdkKgYbqsdGr5ZmcrOU3wUgkXr2rgPm8G1XeRM
- 5U9xgiKgbfNRIvjU4UHq+HyqdqQkZYLU3NgKFHPiW77rC0LJ166hV36ms9tWNlt1Z5r2xFI2sTT
- oluEfN7nzneVIRWcvI4E3FCDHDYrQbE9Adbysjfz6FrJALXRVLUEJcWpzAJojPEPwz3BaaOwt1f
- v3f/z16bFoIsZ+0winWXbEuwrQeCGJy4TGoDpcX/Zsnb+c8vEe8kiSEcDR5As5IF/IGJlRLBl/J
- 1BPsloZXycPuIKBI1N1uiS2/cLuPHC2hNEojcxiOpvqXYQLayxQzku5faUzjK2MjilVHiFIP+pR
- 7+lvHsiByusjdvmmPk9PJmClU+Ohv9oh6xugOU0QLBakLEgCirVDV8TPuAxTcOWeGVn06J7LuW5
- Rwks+SuxhVFkMuswE4A==
+ a=0taKFLn-hLWpjNWZEgwA:9 a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-GUID: soCn4k6emCHPmaJNC7wTB07IBlxmPfzZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX1h95VPMOUjqD
+ iF7XvZgQUGhQetGVvM1Ex+8PLm6jj3Eq9/DdBV+v3GxJ52yWQ98Q4vEQNPrsTuZ8tzJ2ffIShvy
+ 5yBSr5zY//vXFKCJBeq7vh2RntMmUd5JXiw3Qrb/XrF6ScJu8shUAIj/ELLV7RqjJ0rqXRKJLlw
+ toAk0LcTmn6df9WoS0x6dRicrBFJ1QTZ9gldrKFh1TkenLBMH2bRmedwEwM27O4/9fwKC2UtUpA
+ AyFP2gu8RpyNj4t63JnM5vU7rpEFDh9wBJZP4nAKTZ4jTLaqphJ2T3QdxPROCyMRJjlt95igKVl
+ QLkdA+HJ4NTVfy3n0h7FKG6sGpCr+oneOBR1FdROPmDLvEc5HTlpxU3yCLa0tKYNzOmQPs65bsX
+ M588KDLimTPROBbKiIrXQYTH0jbvfXKvxVEGUYjGb1cjx3tUkQsb+Sget6b/bRtJCi2Y+DS8WJf
+ aXSINAKLyUP8z+9g3QQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
@@ -164,101 +165,95 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-zap_shader_load_mdt() calls qcom_mdt_load(), which bundles metadata
-initialization, memory setup, and segment loading into a single API that
-does not expose a PAS context.  zap_shader_load_mdt() also calls
-qcom_pas_auth_and_reset() for TrustZone authentication, which is the
-intended behaviour.  However, a new qcom_mdt_pas_load() has recently been
-introduced that works with a PAS context and can handle everything
-qcom_mdt_load() provides, along with additional functionality such as
-shmbridge creation and retrieving memory from the shmbridge buffer when the
-same remote processor needs to run while Linux runs at EL2.
+iris_load_fw_to_memory() calls qcom_mdt_load(), which bundles
+metadata initialization, memory setup, and segment loading into a
+single API that does not expose a PAS context.  iris_fw_load()
+calls qcom_pas_auth_and_reset() for TrustZone authentication,
+which is the intended behaviour. However, a new
+qcom_mdt_pas_load() has recently been introduced that works with
+a PAS context and can handle everything qcom_mdt_load() provides,
+along with additional functionality such as shmbridge creation
+and retrieving memory from the shmbridge buffer when the same
+remote processor needs to run while Linux runs at EL2.
 
-Replace both with qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-using a stack-allocated struct qcom_pas_context initialized by
-qcom_pas_context_init().  zap_shader_load_mdt() is guarded by a
-'static bool loaded' flag so it only runs once; the stack allocation is
-sufficient and avoids any heap overhead.  The manual memremap/memunmap
-pair is removed because qcom_mdt_pas_load() handles memory mapping
-internally.
+Embed a struct qcom_pas_context directly in struct iris_core and
+initialize it with qcom_pas_context_init() inside
+iris_load_fw_to_memory() on each call.  Replace qcom_mdt_load()
+with qcom_mdt_pas_load() and replace qcom_pas_auth_and_reset()
+with qcom_pas_prepare_and_auth_reset().  The
+iris_detect_firmware() scan retains a separate memremap window
+after qcom_mdt_pas_load() completes, since it needs to read back
+the loaded image data.
 
+Reviewed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+ drivers/media/platform/qcom/iris/iris_core.h     | 3 +++
+ drivers/media/platform/qcom/iris/iris_firmware.c | 9 +++++----
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-index f527ea1aaab9..63a572a15620 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-@@ -34,11 +34,11 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname,
- 	struct device *dev = &gpu->pdev->dev;
- 	const struct firmware *fw;
- 	const char *signed_fwname = NULL;
-+	struct qcom_pas_context ctx;
- 	struct device_node *np;
- 	struct resource r;
- 	phys_addr_t mem_phys;
- 	ssize_t mem_size;
--	void *mem_region = NULL;
- 	int ret;
+diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+index 3e4cf652bf39..01d1e4377812 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.h
++++ b/drivers/media/platform/qcom/iris/iris_core.h
+@@ -9,6 +9,7 @@
+ #include <linux/types.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/pm_domain.h>
++#include <linux/firmware/qcom/qcom_pas.h>
+ #include <media/v4l2-device.h>
  
- 	if (!IS_ENABLED(CONFIG_ARCH_QCOM)) {
-@@ -121,39 +121,32 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname,
- 		goto out;
+ #include "iris_hfi_common.h"
+@@ -82,6 +83,7 @@ struct qcom_ubwc_cfg_data;
+  * @inst_fw_caps_dec: an array of supported instance capabilities by decoder
+  * @inst_fw_caps_enc: an array of supported instance capabilities by encoder
+  * @iova_state: a pointer to an array of dma_iova_state entries reserved for restricted IOVA region
++ * @pas_ctx: PAS context for firmware authentication
+  */
+ 
+ struct iris_core {
+@@ -129,6 +131,7 @@ struct iris_core {
+ 	struct platform_inst_fw_cap		inst_fw_caps_dec[INST_FW_CAP_MAX];
+ 	struct platform_inst_fw_cap		inst_fw_caps_enc[INST_FW_CAP_MAX];
+ 	struct dma_iova_state			*iova_state;
++	struct qcom_pas_context			pas_ctx;
+ };
+ 
+ int iris_core_init(struct iris_core *core);
+diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/media/platform/qcom/iris/iris_firmware.c
+index 16e19c65c7ba..b0f07a9e5a05 100644
+--- a/drivers/media/platform/qcom/iris/iris_firmware.c
++++ b/drivers/media/platform/qcom/iris/iris_firmware.c
+@@ -200,6 +200,9 @@ static int iris_load_fw_to_memory(struct iris_core *core)
+ 		goto err_release_fw;
  	}
  
--	/* Allocate memory for the firmware image */
--	mem_region = memremap(mem_phys, mem_size,  MEMREMAP_WC);
--	if (!mem_region) {
--		ret = -ENOMEM;
--		goto out;
--	}
-+	qcom_pas_context_init(&ctx, dev, pasid, mem_phys, mem_size);
++	qcom_pas_context_init(&core->pas_ctx, dev, IRIS_PAS_ID, mem_phys,
++			      res_size);
++
+ 	mem_virt = memremap(mem_phys, res_size, MEMREMAP_WC);
+ 	if (!mem_virt) {
+ 		ret = -ENOMEM;
+@@ -208,9 +211,7 @@ static int iris_load_fw_to_memory(struct iris_core *core)
  
- 	/*
- 	 * Load the rest of the MDT
- 	 *
- 	 * Note that we could be dealing with two different paths, since
- 	 * with upstream linux-firmware it would be in a qcom/ subdir..
--	 * adreno_request_fw() handles this, but qcom_mdt_load() does
-+	 * adreno_request_fw() handles this, but qcom_mdt_pas_load() does
- 	 * not.  But since we've already gotten through adreno_request_fw()
- 	 * we know which of the two cases it is:
- 	 */
- 	if (signed_fwname || (to_adreno_gpu(gpu)->fwloc == FW_LOCATION_LEGACY)) {
--		ret = qcom_mdt_load(dev, fw, fwname, pasid,
--				mem_region, mem_phys, mem_size, NULL);
-+		ret = qcom_mdt_pas_load(&ctx, fw, fwname, NULL);
- 	} else {
- 		char *newname;
+ 	memset(mem_virt, 0, res_size);
  
- 		newname = kasprintf(GFP_KERNEL, "qcom/%s", fwname);
- 
--		ret = qcom_mdt_load(dev, fw, newname, pasid,
--				mem_region, mem_phys, mem_size, NULL);
-+		ret = qcom_mdt_pas_load(&ctx, fw, newname, NULL);
- 		kfree(newname);
- 	}
- 	if (ret)
- 		goto out;
- 
- 	/* Send the image to the secure world */
--	ret = qcom_pas_auth_and_reset(pasid);
-+	ret = qcom_pas_prepare_and_auth_reset(&ctx);
- 
- 	/*
- 	 * If the pas call returns -EOPNOTSUPP we assume that this target
-@@ -165,9 +158,6 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname,
- 		DRM_DEV_ERROR(dev, "Unable to authorize the image\n");
- 
- out:
--	if (mem_region)
--		memunmap(mem_region);
+-	ret = qcom_mdt_load(dev, firmware, fw_name,
+-			    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
 -
- 	release_firmware(fw);
++	ret = qcom_mdt_pas_load(&core->pas_ctx, firmware, fw_name, NULL);
+ 	if (!ret)
+ 		iris_detect_firmware(core, fw_name, mem_virt, res_size, desc);
  
- 	return ret;
+@@ -232,7 +233,7 @@ int iris_fw_load(struct iris_core *core)
+ 		return ret;
+ 	}
+ 
+-	ret = qcom_pas_auth_and_reset(IRIS_PAS_ID);
++	ret = qcom_pas_prepare_and_auth_reset(&core->pas_ctx);
+ 	if (ret)  {
+ 		dev_err(core->dev, "auth and reset failed: %d\n", ret);
+ 		return ret;
 -- 
 2.56.1
 
