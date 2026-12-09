@@ -2,72 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C337606A69B
-	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C19960A2628
+	for <dri-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mdr4HvKx
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DC82112496;
-	Wed,  9 Dec 2026 16:51:37 +0000 (UTC)
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com
- [213.167.242.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CD58112493
- for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:51:13 +0000 (UTC)
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi
- [91.158.153.178])
- by perceval.ideasonboard.com (Postfix) with ESMTPSA id E56932456;
- Wed,  9 Dec 2026 17:48:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
- s=mail; t=1796834908;
- bh=FC3xYUw+bMgWMTLmkJMIHNxDAKuAlplxDKjnaonbNoM=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=mdr4HvKxDmSb+B7HyL3uOozsKPpFVINvQCJF4QWkZekEyle87zlnYvJdG8ZzaWzBP
- SwITIyYZIUSTCK/+ShxX/exTgLVHs5VWMpCCeDLU+lqUj1EmnSIk3PT8KE5M1Ud5Hg
- GxehYZiapvNRzBsA2c3AGybiyxmzofzSUQODI84Y=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:34 +0200
-Subject: [PATCH v6 11/12] arm64: dts: ti: k3-am62p-j722s-common-main: Add
- support for DSS
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0263010EC34;
+	Wed,  9 Dec 2026 16:52:21 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 12E7A1124AE
+ for <dri-devel@lists.freedesktop.org>; Wed,  9 Dec 2026 16:52:14 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 897FA1477;
+ Wed,  9 Dec 2026 08:52:10 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5B7563F7B4;
+ Wed,  9 Dec 2026 08:52:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1796835133; bh=87GaXy+DMFj6hpZO9M+ggcBmm+dXoMnHAwthGlWmcXA=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=UaiXZEYNyyQ6Q30xr9Sq0nNzvNvxc1qXGe11GTbalBOmZ+pvHG+GMRPDR6LnrPnmU
+ 193v2DW2Sn3WPYjFGwbqTKGbZtghd/3p6qZoB+zKpdaDolIpmCQgi4Mh4FC09p20Oq
+ /3E4gVXqQZZJToHH2KTOPj6l07Eu5AM8UTRbkBC0=
+Message-ID: <5fd9b23a-2c57-4316-8bf9-693d4c3ccfc5@arm.com>
+Date: Wed, 9 Dec 2026 16:52:06 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-11-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9741;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=9ARa7NqU4+8+sSvQ3V5rMez0lHEvyca7Ajr1a+kXiHY=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbuCiiaZxL+Du1xFGv8kQ66ygCWI1WamtQP4
- mpIsb0DfwyJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7gAKCRD6PaqMvJYe
- 9fhHD/9GKkwyeaRqWhPwxQx8lRIBjmjMGMipsPGYdA4tVC+Ap5WhHMPJhQb477+UXjBMcOxhph3
- 137dTqfOBCOYk17GUK6RWH0UgRd05MTuHPJCk5WpJxwx/VdacFvz5j2Kdw+IOQCFWl0UhXbT+KA
- Tr1VUaNXdTQny6xUFbLkRV1jpSrYGWncNXWKq2yp+u4dg1HQiXa64BnCtWxhkiOlxvMYK1/VuLZ
- zcVwgp4UeBNqxODDjeOdCHhoROHWvlcu67DLG0TGvMDjOzusM8hvjeUIhpomGxZTelDKE9G4y1J
- Z4644JtpJGaXk1/yGG7W/8z95misk0Q32J/ic3wXn4CjsMtxsFWm1x8jRXt3uYN+PWzRceaL7Ex
- BYSASzeAWyAWEa70Gt++rJBiDmxP+zEfh1CSUynsF9Cs84WrXRrDtBKPqaELq52Y9oYUkUj1O0r
- hdJFgCxPBlCaJeG4K6LVVrk8aPdufF6Kja3pMs40+EqLV1mlU7v2wvO8Vn+JzNGpWZR2l6XKkqW
- 4h57egwRLx4XWhLlHeZOaM9aA9Jw/TJ/f5iRxUXExi2m4eEUKrwFcoFYYo18azmh0lz2vwtpKsz
- vK8vQJz5aLcfMfQVx1WPBvBrvFBuY1zL51LBtQbTyTgDLKUg11ledtmgoupJxHUv2DNC27hgFJ7
- eA/uko0se9qrAlw==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the
+ job affinity
+To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexey Sheplyakov <asheplyakov@basealt.ru>,
+ "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <gab396278223.0.1795759679613@nirvanahyj.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <gab396278223.0.1795759679613@nirvanahyj.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,279 +58,186 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jayesh Choudhary <j-choudhary@ti.com>
+On 27/11/2026 06:07, Young-Jun Hong wrote:
+> Hi Steve,
 
-TI's AM62P and J722S SoCs support 2 display subsystems (DSS), DSS0 and
-DSS1, each with two video ports (VP) and two video planes. The outputs
-from the DSS VPs can be routed to two OLDI TXes (OLDI0, OLDI1), a DSI
-TX, or parallel DPI output.
+Hi,
 
-DSS0 supports:
-- VP0: OLDI0 in single-link mode or OLDI0 and OLDI1 in dual-link or
-  clone mode.
-- VP1: DPI
+Sorry for the slow response - I'm rather snowed under at the moment.
 
-DSS1 supports:
-- VP0: OLDI1 in single-link mode, or DPI
-- VP1: DPI or DSI
+> Thanks for looking into this.
+> 
+> Regarding (a), I personally ran those experiments on the hardware and reviewed the results.
 
-The DSI is only connected to VP1 of DSS1, but OLDI and DPI are shared
-between the DSS instances. Thus only a single VP can output to DPI, and
-a single VP can use an OLDI block. Note that in single-link
-configuration OLDI0 can be used by DSS0, and at the same time OLDI1 can
-be used by DSS1.
+My issue was specifically with the third patch - which claims to be
+fixing something, but AFAICT the thing it was fixing wasn't acually
+broken. Combined with the following patch then effectively undoing the
+change I can't see how the patch makes any sense. Each patch in a series
+is meant to stand alone on it's own merits.
 
-Add the necessary nodes to k3-am62p-j722s-common-main.dtsi, including
-DSS0, DSS1, OLDI0, OLDI1, DPHY and DSI.
+> The purpose of the testing was to determine whether the two non-coherent core groups of the Mali-T628 can be used together safely, whether doing so provides a meaningful performance benefit, and whether any correctness issues can be controlled through userspace scheduling rules.
+> 
+> The accuracy and performance comparison was performed on the same board and software stack at 600 MHz under three conditions:
+> 
+>   Control A : job placement equivalent to upstream behaviour, using only core group 0 (4 cores)
+>   Control B : both core groups enabled, with the additional userspace filtering rules disabled
+>   Filtered  : both core groups enabled, with userspace filtering of known-risk jobs
+> 
+> Control A achieved 25.68 GFLOPS. Enabling both core groups increased throughput to 37.67 GFLOPS in Control B and 37.56 GFLOPS in Filtered, corresponding to roughly a 1.46x-1.47x speedup.
 
-An important note about OLDIs:
+Yes - fairly obviously we'd expect a speed up in some benchmarks if we
+allow all the cores to be used.
 
-We have two OLDI hardware blocks. Each OLDI has certain configuration
-that has to be done before it can be used. The OLDI blocks get this
-configuration directly from the DSS block, via DSS registers. However,
-as a single OLDI block can be used either with DSS0 or DSS1, the
-source for the configuration changes according to (probably, this is
-unclear) a DSS related clock mux.
+> However, Control B also reproduced all three previously observed hazard classes:
+> 
+>   - Read-modify-write test (D8): lost updates in 10/10 runs
+>   - TLS spill-related test: incorrect results in 2/5 runs
+>   - CLBlast FP64 replay (P16): 56/56 replayed program executions produced mismatches
+>   - GPU faults: 1
 
-So, afaics, when thinking about Linux device hierarchy wrt. control
-busses, OLDI blocks are children of DSS blocks, and they reside in a
-special DSS bus. And the OLDI parent changes according to the mux. As
-far as I know, there is no way we can represent this in the DT.
+Again, as expected - there isn't coherency between the core groups, so
+extra care is required to make this work.
 
-Thus the solution used here (and in the driver) is that each DSS node
-contains the OLDI nodes that can be used with that DSS. Thus the DSS0
-node has two child nodes, OLDI0 and OLDI1, and the DSS1 node has one
-child node, OLDI1. The OLDI1 nodes thus refer to the same piece of
-hardware, and they cannot be used at the same time. The selection which
-OLDI nodes to use are chosen in the board dts files, so assuming the dts
-files are correct, no resource conflict can happen.
+> With userspace filtering enabled, performance remained essentially unchanged while all observed correctness failures and GPU faults were reduced to zero.
+> 
+> Regarding (d), my measurements are consistent with your explanation that the hardware effectively ANDs the job affinity with the powered shader cores.
 
-This is not a very nice solution, but the hardware doesn't make it easy
-to have a clean solution, and, most importantly, this works.
+What '(d)'?
 
-Signed-off-by: Aradhya Bhatia <a-bhatia1@ti.com>
-Signed-off-by: Jayesh Choudhary <j-choudhary@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: various fixes and improvements]
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++++++++++++++++
- arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++++
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +++
- 3 files changed, 146 insertions(+)
+> With core group 1 powered off, writing an affinity of 0x3f still resulted in only 0x0f of shader cores being active during execution. Performance and output correctness were also unchanged. Based on that result, I agree that patch 3/4 does not provide a practical benefit by itself, and I am withdrawing 3/4.
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-index e93f4ddbb2dd..378459164a91 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-@@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
- 			#clock-cells = <0>;
- 		};
- 
-+		dss_oldi_io_ctrl: oldi-io-controller@8600 {
-+			compatible = "ti,am625-dss-oldi-io-ctrl", "syscon";
-+			reg = <0x8600 0x200>;
-+		};
-+
- 		phy_gmii_sel: phy@4044 {
- 			compatible = "ti,am654-phy-gmii-sel";
- 			reg = <0x4044 0x8>;
-@@ -1111,6 +1116,63 @@ dphy0: phy@30110000 {
- 		status = "disabled";
- 	};
- 
-+	dphy_tx0: phy@301c0000 {
-+		compatible = "ti,j721e-dphy";
-+		reg = <0x0 0x301c0000 0x0 0x1000>;
-+		clocks = <&k3_clks 238 16>, <&k3_clks 238 1>;
-+		clock-names = "psm", "pll_ref";
-+		#phy-cells = <0>;
-+		power-domains = <&k3_pds 238 TI_SCI_PD_EXCLUSIVE>;
-+		assigned-clocks = <&k3_clks 238 1>;
-+		assigned-clock-parents = <&k3_clks 238 2>;
-+		assigned-clock-rates = <25000000>;
-+		status = "disabled";
-+	};
-+
-+	dss0: dss@30200000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30200000 0x00 0x1000>, /* common */
-+		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30206000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
-+		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
-+		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
-+		clocks = <&k3_clks 186 6>,
-+			 <&dss0_vp1_clk>,
-+			 <&k3_clks 186 2>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss0_oldi0: oldi@0 {
-+				reg = <0>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
-+				status = "disabled";
-+			};
-+
-+			dss0_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
- 	gpu: gpu@fd80000 {
- 		compatible = "ti,am62p-gpu", "img,img-bxs-4-64", "img,img-rogue";
- 		reg = <0x00 0x0fd80000 0x00 0x80000>;
-@@ -1131,6 +1193,54 @@ vpu: video-codec@30210000 {
- 		sram = <&oc_sram>;
- 	};
- 
-+	dss1: dss@30220000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30220000 0x00 0x1000>, /* common */
-+		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30226000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
-+		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
-+		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
-+		clocks = <&k3_clks 232 8>,
-+			 <&dss1_vp1_clk>,
-+			 <&k3_clks 232 4>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss1_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 232 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
-+	dsi0: dsi@30500000 {
-+		compatible = "ti,j721e-dsi";
-+		reg = <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
-+		clocks = <&k3_clks 231 2>, <&k3_clks 231 5>;
-+		clock-names = "dsi_p_clk", "dsi_sys_clk";
-+		power-domains = <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
-+		interrupt-parent = <&gic500>;
-+		interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
-+		phys = <&dphy_tx0>;
-+		phy-names = "dphy";
-+		status = "disabled";
-+	};
-+
- 	hsm: remoteproc@43c00000 {
- 		compatible = "ti,hsm-m4fss";
- 		/* contiguous regions but instantiated separately in HW */
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-index 9d6266d6ddb8..08541e615fb6 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-@@ -89,9 +89,13 @@ cbass_main: bus@f0000 {
- 			 <0x00 0x0fd80000 0x00 0x0fd80000 0x00 0x00080000>, /* GPU */
- 			 <0x00 0x20000000 0x00 0x20000000 0x00 0x0a008000>, /* Third peripheral window */
- 			 <0x00 0x30040000 0x00 0x30040000 0x00 0x00080000>, /* PRUSS-M */
-+			 <0x00 0x301c0000 0x00 0x301c0000 0x00 0x00001000>, /* DPHY-TX */
- 			 <0x00 0x30101000 0x00 0x30101000 0x00 0x00010100>, /* CSI window */
- 			 <0x00 0x30200000 0x00 0x30200000 0x00 0x00010000>, /* DSS */
- 			 <0x00 0x30210000 0x00 0x30210000 0x00 0x00010000>, /* VPU */
-+			 <0x00 0x30220000 0x00 0x30220000 0x00 0x00010000>, /* DSS1 */
-+			 <0x00 0x30270000 0x00 0x30270000 0x00 0x00010000>, /* DSI-base1 */
-+			 <0x00 0x30500000 0x00 0x30500000 0x00 0x00100000>, /* DSI-base2 */
- 			 <0x00 0x31000000 0x00 0x31000000 0x00 0x00050000>, /* USB0 DWC3 Core window */
- 			 <0x00 0x31100000 0x00 0x31100000 0x00 0x00050000>, /* USB1 DWC3 Core window */
- 			 <0x00 0x40900000 0x00 0x40900000 0x00 0x00030000>, /* SA3UL */
-@@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
- 
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
- 
-diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-index ca10c6904b69..dd04accfc518 100644
---- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-@@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
- 
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
- 
+Thanks.
 
--- 
-2.53.0
+> Regarding (b), I also agree that 4/4 effectively subsumes the intent of 3/4. If affinity is explicitly programmed on a per-job basis, there is no need for the change proposed in 3/4.
+> 
+> For (c), the measurements suggest that support for the second core group can provide a substantial performance benefit, but a kernel-side opt-in alone is not sufficient.
+
+I'm lost - you seem to be referring to a list other than my two-point list.
+
+> Without additional scheduling rules, D8, TLS and P16 workloads can produce incorrect results and GPU faults. With filtering enabled, the same performance gain is retained while the observed failures disappear.
+> 
+> Therefore, my current view is that a kernel-side opt-in is only meaningful when accompanied by corresponding userspace rules that decide which workloads may be dispatched to both core groups. The userspace side is outside the scope of this kernel series, so I am not proposing such a policy as part of these patches.
+> 
+> If there is interest in supporting this configuration further, I would be happy to share the measurement methodology and observations behind these results.
+
+I'm not against having better support for the T628 - and on the surface
+this series seems like it might help. But as things stand this is
+AI-slop and I don't want to waste my time trying to figure out what's
+valid or not.
+
+My suspicion is that this reply is generated by AI - parts of it make no
+sense. And it's difficult to move things forward when we're not
+communicating effectively.
+
+Regards,
+Steve
+
+> Best Regards,
+> YJ
+> 
+> -- 
+> Young-Jun Hong from Hiworks
+> 
+> 
+> 
+> ------------Original Message------------
+> Subject : Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the job affinity
+> Date : 2026-11-24 00:38:00
+> From : Steven Price <steven.price@arm.com>
+> To : Young-Jun Hong <nirvanah@nirvanahyj.com>
+> Cc : Boris Brezillon <boris.brezillon@collabora.com>, Rob Herring <robh@kernel.org>, Adrián Larumbe <adrian.larumbe@collabora.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alexey Sheplyakov <asheplyakov@basealt.ru>, "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+> On 06/11/2026 05:41, Young-Jun Hong wrote:
+>>  On GPUs with more than one L2 (core group), panfrost powers only the
+>>  first core group (panfrost_get_core_mask()), but the job affinity is
+>>  written from shader_present, i.e. it also names the cores of the second,
+>>  unpowered group (Mali-T628 MP6 on Exynos 5422: l2_present 0x11, 4+2
+>>  cores, affinity 0x3f while only 0x0f is powered).
+>>  
+>>  Write the affinity from the same mask that was powered, so a job never
+>>  names cores that are off.
+>>  
+>>  Tested on Samsung ARTIK 10 (Exynos 5422), Mali-T628 MP6.
+>>  
+>>  The analysis, the code and this changelog were produced with Claude
+>>  Code (Anthropic), a coding assistant.
+>>  
+>>  Fixes: 6e55d273708b ("drm/panfrost: initial dual core group GPUs support")
+>>  Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> 
+> So this patch might be a valid fix. But:
+> 
+> a) It's AI generated and I'm not sure whether any human thought has gone
+> into it.
+> 
+> b) The next patch in the series basically undoes the change.
+> 
+> The T628 is an awkward beast because it has these two (non-coherent)
+> core groups. So far there hasn't been much appetite for trying to
+> support it well because it's pretty rare and AFAIK it's the only GPU
+> which has this setup.
+> 
+> My own understanding is that this patch is also irrelevant in that the
+> GPU hardware will effectively AND the affinity with the powered on
+> shaders. Hence I'd want to see an actual user report (not an AI-report)
+> that this "fix" actually helps. Sadly I don't have hardware to test this.
+> 
+> Thanks,
+> Steve
+> 
+>>  ---
+>>  drivers/gpu/drm/panfrost/panfrost_gpu.c | 6 ++++++
+>>  drivers/gpu/drm/panfrost/panfrost_gpu.h | 1 +
+>>  drivers/gpu/drm/panfrost/panfrost_job.c | 2 +-
+>>  3 files changed, 8 insertions(+), 1 deletion(-)
+>>  
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  index 6081b27829e1..420d224276a5 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  @@ -452,6 +452,12 @@ static u64 panfrost_get_core_mask(struct panfrost_device *pfdev)
+>>    return core_mask;
+>>  }
+>>  
+>>  +/* cores that panfrost_gpu_power_on() powers */
+>>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev)
+>>  +{
+>>  + return pfdev->features.shader_present & panfrost_get_core_mask(pfdev);
+>>  +}
+>>  +
+>>  void panfrost_gpu_power_on(struct panfrost_device *pfdev)
+>>  {
+>>    int ret;
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  index b4fef11211d5..78a6270b7fcb 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  @@ -13,6 +13,7 @@ void panfrost_gpu_fini(struct panfrost_device *pfdev);
+>>  u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
+>>  
+>>  int panfrost_gpu_soft_reset(struct panfrost_device *pfdev);
+>>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_power_on(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_power_off(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_suspend_irq(struct panfrost_device *pfdev);
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  index 4ddf4b722ddf..33da86587db7 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  @@ -143,7 +143,7 @@ static void panfrost_job_write_affinity(struct panfrost_device *pfdev,
+>>    * Eventually we may need to support tiler only jobs and h/w with
+>>    * multiple (2) coherent core groups
+>>    */
+>>  - affinity = pfdev->features.shader_present;
+>>  + affinity = panfrost_powered_core_mask(pfdev);
+>>  
+>>    job_write(pfdev, JS_AFFINITY_NEXT_LO(js), lower_32_bits(affinity));
+>>    job_write(pfdev, JS_AFFINITY_NEXT_HI(js), upper_32_bits(affinity));
 
